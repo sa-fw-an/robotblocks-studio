@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "entry": ["scripts/*.ts"],
+      "project": ["scripts/*.ts", "scripts/tests/*.ts", "*.{js,ts}"]
+    },
+    "apps/studio": {
+      "project": ["src/**/*.{ts,tsx}", "e2e/**/*.ts"]
+    }
+  }
+}

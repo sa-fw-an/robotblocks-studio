@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - base/*
+  - plugins/*
+
+# lefthook installs its hooks through the "prepare" script instead.
+ignoredBuiltDependencies:
+  - lefthook

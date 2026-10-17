@@ -1,0 +1,44 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+
+const GRAB_BAG_NAMES = ['utils', 'util', 'helpers', 'helper', 'common', 'manager', 'misc'];
+const MAX_README_LINES = 150;
+
+// No grab-bag file names (13 §3.1).
+export function findBadName(path: string): string | undefined {
+  const nameParts = path.toLowerCase().split(/[/._-]/);
+  const badPart = nameParts.find((part) => GRAB_BAG_NAMES.includes(part));
+  if (badPart === undefined) return undefined;
+  return `"${badPart}" is a grab-bag name: name the file after what it does`;
+}
+
+export function findLongReadme(fileText: string): string | undefined {
+  const lineCount = fileText.trimEnd().split('\n').length;
+  if (lineCount <= MAX_README_LINES) return undefined;
+  return `README has ${lineCount} lines; keep it under ${MAX_README_LINES}`;
+}
+
+function listFiles(): string[] {
+  const output = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], {
+    encoding: 'utf8',
+  });
+  return output.split('\n').filter((path) => path !== '' && !path.startsWith('scripts/fixtures/'));
+}
+
+function checkFile(path: string): string | undefined {
+  const badName = findBadName(path);
+  if (badName !== undefined) return badName;
+  if (!path.endsWith('README.md')) return undefined;
+  return findLongReadme(readFileSync(path, 'utf8'));
+}
+
+function checkAllFiles(): void {
+  for (const path of listFiles()) {
+    const problem = checkFile(path);
+    if (problem === undefined) continue;
+    process.stderr.write(`${path}  ${problem}\n`);
+    process.exitCode = 1;
+  }
+}
+
+if (import.meta.main) checkAllFiles();

@@ -1,0 +1,95 @@
+# RobotBlocks Studio: rules for every agent
+
+RobotBlocks Studio is a fresh rebuild of Music Blocks v3: you snap blocks together to make music and drawings, in the browser. The base is small and every feature is a plugin. Nothing is built yet. The plan is in `docs/`.
+
+**The owner of this project is learning to code.** They read and review every change. Write code a beginner can follow from top to bottom. When in doubt, choose the plainer way.
+
+## Where things are
+
+| Path | What |
+|---|---|
+| `docs/README.md` | Start here. Which doc covers which part, in reading order. |
+| `docs/glossary.md` | One word for one thing. Use these exact words in code, tests and docs. |
+| `docs/13-code-rules.md` | These rules in full, with good and bad examples. |
+| `docs/decisions.md` | The big decisions and why we made them. |
+| `docs/pages/` | The illustrated guide for people (HTML). Not a spec. **Local files only: never publish it online.** How it's built: `docs/pages/README.md`. |
+| `Context/mbv3`, `Context/mbv4` | The old apps, for reference only. Never import from them. Never paste large chunks. Rewrite in our style. |
+
+Code will live in `apps/studio`, `base/*` and `plugins/*` (see `docs/10-browser-and-offline.md` §3.1).
+
+## Before you write code
+
+1. Read the doc for the part you are changing. If it doesn't answer your question, stop and ask. Don't invent a design.
+2. Make the smallest change that does the job. One change, one idea.
+3. Search first (`rg`). Reuse what already exists.
+
+## Simple code
+
+- Write the plainest code that works. No clever tricks, no metaprogramming, no home-made frameworks.
+- Build only what is needed now. No options, flags, layers or abstractions that today's code doesn't use. Copying three lines is fine. Make a helper when the third real use appears.
+- Keep pieces small. A function does one thing and fits on one screen (aim for 40 lines or fewer). A file holds one idea (aim for 300 lines or fewer).
+- Names say what a thing is: `noteLength`, not `nl`, `data2` or `tmp`. Yes/no values read like questions: `isRunning`, `hasMouth`. Use the glossary words. Code uses American spelling (`color`).
+- Prefer plain data and plain functions. Use a class only when something really keeps state and behaviour together.
+- Return early instead of nesting. No more than 3 levels of nesting.
+- Name your numbers: `const LOOK_AHEAD_SECONDS = 0.1`, defined once, in the file that owns it.
+- TypeScript is strict. No `any`. No `as` casts to quiet the compiler, except at a checked boundary (a file, user input), with a one-line reason.
+
+## No slop
+
+- No dead code, no commented-out code, no unused exports, no `TODO` without an issue link.
+- No checks for things the types already rule out. Check input only at the edges: files, user input, data from another plugin.
+- Don't catch an error you can't handle. No empty `catch`. No `catch` that only logs and carries on. Let the error reach the part that owns it (for example, the engine turns a block's error into a red block).
+- No `console.log` left behind. Real warnings go through the base's dev-only logger.
+- No wrapper that only calls another function. No grab-bag files called `utils`, `helpers` or `manager`. Name a file after what it does.
+- No new library without a written reason and the owner's OK. Allowed today: React, Tone.js (only inside the `sound` plugin), zustand (only for editor view state), fflate (zip files), vite-plugin-pwa and its Workbox parts (only in `apps/studio`).
+- Dev tools (only on our computers and in CI): Vite, Vitest, Playwright, ESLint with typescript-eslint, Prettier, commitlint, lefthook, dependency-cruiser, jscpd, knip, markdownlint-cli2.
+- Don't reformat, rename or "tidy" code outside your task.
+- No compatibility shims for versions that don't exist yet.
+
+## Comments
+
+- Default to no comment. Good names and small functions already say *what* the code does.
+- Write a comment only for *why*: a reason that isn't obvious, a browser quirk, a rule from the docs. Point to the doc: `// Use the raw audio time, not Tone.now() (07 §3.1).`
+- One line. Two at most. No banner blocks, no `// =====` dividers, no ASCII art.
+- Never restate the code (`// add 1 to i`), the types (`@param name the name`) or the history (`// new version`, `// fixed by X`). History belongs in git.
+- Each public export of `@rbs/plugin-api`, and each function in a plugin's `services.ts`, gets one short doc line saying what it is for.
+- When you change code, fix or delete the comments next to it.
+
+## Architecture rules (lint checks most of these)
+
+- Each base layer imports only the layers below it: Plugin API → Kernel → Program → Engine → App. The base never imports a plugin and never uses a feature word. Lint fails the build on these in `base/`: note, pitch, tempo, beat, turtle, drum, instrument, music, broadcast.
+- A plugin imports only: `@rbs/plugin-api`, its own files, allowed libraries, and `import type` from another plugin's `services.ts`.
+- Plugins talk to each other through **services** ("do this for me") and **messages** ("this happened"). Nothing else.
+- The base reaches plugins through the `api` object (in `start` and the run hooks) and the `ctx` object (in a block's `run`).
+- Change the project only with **edit steps**. Nothing else writes project data.
+- No `Math.random()`: use `ctx.random()`. No `Date.now()` or `setTimeout` for program timing: use the clock.
+- No colour values outside a plugin's `colors.ts` and the base's theme files. No words shown to users outside `text/` files.
+- Project files and presets are data. Never run, eval or inject anything from them.
+- A released name (block, slot, mouth, setting) never changes. A rename is a new name plus an upgrade step.
+
+## Tests
+
+- Every change comes with a test that fails without it. Test what a user or another plugin can see, not private details.
+- Keep tests short: set up, do one thing, check. One idea per test. Name tests as sentences: `"repeat runs its mouth 4 times"`.
+- Never weaken or delete a test to make it pass. Never update a golden trace without saying why in the change description.
+
+## Docs
+
+- If your change alters a rule in `docs/`, update that doc in the same change. If code and docs disagree, stop and fix one of them.
+- Write in plain words. Short sentences. Explain a word before you use it. One word for one thing (`docs/glossary.md`).
+
+## Commits
+
+- Message: `type(scope): summary`, like `feat(engine): add pause`. Types: `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci`, `chore`. Scope: a folder in `apps/`, `base/` or `plugins/`, or `repo`, `docs`, `ci`, `deps`. Summary: 72 characters or fewer, small first letter, no full stop.
+- One commit, one idea. Pull requests are merged with a plain merge, never squashed, so every commit must stand on its own.
+- Never skip the hooks (`--no-verify`). Never switch a check off to make it pass. Full rules: `docs/13-code-rules.md` §9.
+- `docs/` and `Context/` are local only and never committed.
+
+## Before you say you're done
+
+- [ ] Could a beginner read every file you touched from top to bottom and follow it?
+- [ ] Did you add anything that nothing uses yet? Remove it.
+- [ ] Does any comment say what the code already says? Remove it.
+- [ ] Did you touch anything outside the task? Undo it.
+- [ ] Is every new word in the glossary, and every changed rule in its doc?
+- [ ] Does `pnpm check` pass? Say exactly what you ran and what it printed.

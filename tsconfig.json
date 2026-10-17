@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "allowJs": true,
+    "types": ["node"]
+  },
+  "include": ["scripts", "*.ts", "*.js"],
+  "exclude": ["scripts/fixtures", "scripts/plugin-template"]
+}

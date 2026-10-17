@@ -1,0 +1,48 @@
+{
+  "name": "robotblocks-studio",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "prepare": "lefthook install",
+    "new-plugin": "node scripts/new-plugin.ts",
+    "build": "pnpm --recursive build",
+    "typecheck": "tsc --noEmit && pnpm --recursive typecheck",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "pnpm lint:code && pnpm lint:imports && pnpm lint:comments && pnpm lint:files && pnpm lint:docs && pnpm lint:copies && pnpm lint:unused",
+    "lint:code": "eslint .",
+    "lint:imports": "depcruise .",
+    "lint:comments": "node scripts/check-comments.ts",
+    "lint:files": "node scripts/check-files.ts",
+    "lint:docs": "markdownlint-cli2",
+    "lint:copies": "jscpd .",
+    "lint:unused": "knip",
+    "check": "pnpm format:check && pnpm typecheck && pnpm lint && pnpm test"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.3",
+    "@commitlint/config-conventional": "^21.2.3",
+    "@commitlint/lint": "^21.2.3",
+    "@commitlint/load": "^21.2.3",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^26.6.5",
+    "dependency-cruiser": "^18.6.0",
+    "eslint": "^10.13.0",
+    "globals": "^17.13.0",
+    "jscpd": "^5.4.1",
+    "knip": "^6.41.0",
+    "lefthook": "^2.2.2",
+    "markdownlint-cli2": "^0.23.3",
+    "prettier": "^3.9.10",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.71.2",
+    "vitest": "^5.0.5"
+  }
+}

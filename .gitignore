@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.DS_Store
+
+# The old apps, kept on this computer for reference only.
+Context/
+
+# The plan docs and the illustrated guide stay on this computer. They are never published online.
+docs/

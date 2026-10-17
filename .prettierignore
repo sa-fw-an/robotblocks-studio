@@ -1,0 +1,5 @@
+Context/
+docs/
+pnpm-lock.yaml
+scripts/fixtures/
+*.md
