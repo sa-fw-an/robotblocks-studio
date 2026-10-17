@@ -14,7 +14,7 @@ pre-commit:
       stage_fixed: true
     - name: code
       glob: '*.{ts,tsx,js}'
-      run: pnpm exec eslint {staged_files}
+      run: pnpm exec eslint --no-warn-ignored {staged_files}
     - name: comments
       glob: '*.{ts,tsx,js}'
       run: pnpm lint:comments
