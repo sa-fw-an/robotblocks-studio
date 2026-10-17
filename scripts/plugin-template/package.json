@@ -1,0 +1,11 @@
+{
+  "name": "@rbs/plugin-__name__",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rbs/plugin-api": "workspace:*"
+  }
+}
