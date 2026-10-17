@@ -1,0 +1,19 @@
+{
+  "globs": ["**/*.md"],
+  "ignores": ["**/node_modules/**", "Context/**", "docs/pages/**", "scripts/fixtures/**"],
+  "gitignore": true,
+  "config": {
+    // Docs put one sentence or one table row on a line, so lines can be long.
+    "MD013": false,
+    // Each roadmap step repeats the same small headings (Tasks, Demo, Done when).
+    "MD024": { "siblings_only": true },
+    // Docs use a bold word as a label inside a section, not as a heading.
+    "MD036": false,
+    // A code span may need a space to show one, like `score `.
+    "MD038": false,
+    // CLAUDE.md is a single @import line, not a page.
+    "MD041": false,
+    // Tables use plain pipes without padding, which is easier to edit by hand.
+    "MD060": false,
+  },
+}

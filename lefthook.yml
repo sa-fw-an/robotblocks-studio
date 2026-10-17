@@ -1,0 +1,32 @@
+# Git hooks. They run on your computer; CI runs the same checks again (13 §9.3).
+
+commit-msg:
+  jobs:
+    - name: commit message
+      run: pnpm exec commitlint --edit {1}
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: format
+      glob: '*.{ts,tsx,js,json,yml,yaml,css,html}'
+      run: pnpm exec prettier --write {staged_files}
+      stage_fixed: true
+    - name: code
+      glob: '*.{ts,tsx,js}'
+      run: pnpm exec eslint {staged_files}
+    - name: comments
+      glob: '*.{ts,tsx,js}'
+      run: pnpm lint:comments
+    - name: files
+      run: pnpm lint:files
+    - name: docs
+      glob: '*.md'
+      run: pnpm exec markdownlint-cli2 {staged_files}
+
+pre-push:
+  jobs:
+    - name: types
+      run: pnpm typecheck
+    - name: tests
+      run: pnpm test
