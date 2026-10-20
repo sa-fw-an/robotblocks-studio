@@ -87,7 +87,8 @@ export default defineConfig([
     rules: { 'no-restricted-syntax': ['error', ...USER_TEXT_RULES] },
   },
   {
-    files: ['base/**', 'plugins/**'],
+    // Only program timing must use the clock. UI code may use page timers (13 §5).
+    files: ['base/engine/**', 'plugins/*/blocks/**'],
     rules: {
       'no-restricted-properties': [
         'error',
