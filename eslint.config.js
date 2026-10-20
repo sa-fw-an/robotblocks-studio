@@ -2,6 +2,7 @@ import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import noFeatureWords from './scripts/no-feature-words.ts';
 
 const USER_TEXT_RULES = [
   {
@@ -23,18 +24,6 @@ const COLOR_RULES = [
   {
     selector: `TemplateElement[value.raw=${COLOR_VALUE}]`,
     message: "Colour values live only in a plugin's colors.ts or a base theme file (04 §9).",
-  },
-];
-
-const FEATURE_WORD = '/note|pitch|tempo|beat|turtle|drum|instrument|music|broadcast/i';
-const FEATURE_WORD_RULES = [
-  {
-    selector: `Identifier[name=${FEATURE_WORD}]`,
-    message: 'The base never uses a feature word. Feature code belongs in a plugin (13 §5).',
-  },
-  {
-    selector: `Literal[value=${FEATURE_WORD}]`,
-    message: 'The base never uses a feature word. Feature code belongs in a plugin (13 §5).',
   },
 ];
 
@@ -114,12 +103,11 @@ export default defineConfig([
   },
   {
     files: ['base/**'],
-    rules: {
-      'no-restricted-syntax': ['error', ...USER_TEXT_RULES, ...COLOR_RULES, ...FEATURE_WORD_RULES],
-    },
+    plugins: { rbs: { rules: { 'no-feature-words': noFeatureWords } } },
+    rules: { 'rbs/no-feature-words': 'error' },
   },
   {
     files: ['base/**/themes/**'],
-    rules: { 'no-restricted-syntax': ['error', ...USER_TEXT_RULES, ...FEATURE_WORD_RULES] },
+    rules: { 'no-restricted-syntax': ['error', ...USER_TEXT_RULES] },
   },
 ]);
