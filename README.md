@@ -2,7 +2,7 @@
 
 A fresh rebuild of [Music Blocks](https://github.com/sugarlabs/musicblocks): snap blocks together to make music and drawings, in the browser. The base is small and every feature is a plugin.
 
-Nothing is built yet.
+Step 0 (the setup) is done. The app itself isn't built yet.
 
 ## Start
 
@@ -26,4 +26,4 @@ Commit messages look like `type(scope): summary`, for example `feat(engine): add
 | scope | a folder name in `apps/`, `base/` or `plugins/`, or `repo`, `docs`, `ci`, `deps` |
 | summary | 72 characters or fewer, no full stop at the end |
 
-A git hook refuses a commit that breaks these rules. CI checks every commit again. Pull requests are merged with a plain merge, never squashed, so every commit lands on `main` as it is.
+A git hook refuses a commit that breaks these rules. Today there is no remote, so commits go to `main` once the hooks and `pnpm check` pass. When the repo gets a remote, CI checks every commit again, and pull requests are merged with a plain merge, never squashed, so every commit lands on `main` as it is.

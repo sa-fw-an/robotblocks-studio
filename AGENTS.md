@@ -1,6 +1,6 @@
 # RobotBlocks Studio: rules for every agent
 
-RobotBlocks Studio is a fresh rebuild of Music Blocks v3: you snap blocks together to make music and drawings, in the browser. The base is small and every feature is a plugin. Nothing is built yet. The plan is in `docs/`.
+RobotBlocks Studio is a fresh rebuild of Music Blocks v3: you snap blocks together to make music and drawings, in the browser. The base is small and every feature is a plugin. Step 0 (the setup) is done. The app itself isn't built yet. The plan is in `docs/`.
 
 **The owner of this project is learning to code.** They read and review every change. Write code a beginner can follow from top to bottom. When in doubt, choose the plainer way.
 
@@ -42,7 +42,7 @@ Code will live in `apps/studio`, `base/*` and `plugins/*` (see `docs/10-browser-
 - No `console.log` left behind. Real warnings go through the base's dev-only logger.
 - No wrapper that only calls another function. No grab-bag files called `utils`, `helpers` or `manager`. Name a file after what it does.
 - No new library without a written reason and the owner's OK. Allowed today: React, Tone.js (only inside the `sound` plugin), zustand (only for editor view state), fflate (zip files), vite-plugin-pwa and its Workbox parts (only in `apps/studio`).
-- Dev tools (only on our computers and in CI): Vite, Vitest, Playwright, ESLint with typescript-eslint, Prettier, commitlint, lefthook, dependency-cruiser, jscpd, knip, markdownlint-cli2.
+- Dev tools (only on our computers and in CI): Vite with @vitejs/plugin-react, Vitest, Playwright, ESLint with typescript-eslint, Prettier, commitlint, lefthook, dependency-cruiser, jscpd, knip, markdownlint-cli2. Also allowed, added when a step needs them: React Testing Library with happy-dom (editor tests, Step 2), @axe-core/playwright (accessibility checks), rollup-plugin-visualizer (bundle size check).
 - Don't reformat, rename or "tidy" code outside your task.
 - No compatibility shims for versions that don't exist yet.
 
@@ -57,7 +57,7 @@ Code will live in `apps/studio`, `base/*` and `plugins/*` (see `docs/10-browser-
 
 ## Architecture rules (lint checks most of these)
 
-- Each base layer imports only the layers below it: Plugin API → Kernel → Program → Engine → App. The base never imports a plugin and never uses a feature word. Lint fails the build on these in `base/`: note, pitch, tempo, beat, turtle, drum, instrument, music, broadcast.
+- Each base layer imports only the layers below it: Plugin API → Kernel → Program → Engine → App. The base never imports a plugin and never uses a feature word. Lint fails the build on these whole words (and their plurals) inside any name or text in `base/`: note, pitch, tempo, beat, turtle, drum, instrument, music, broadcast. So `noteLength` fails, but `heartbeat`, `notebook` and the browser's `BroadcastChannel` pass.
 - A plugin imports only: `@rbs/plugin-api`, its own files, allowed libraries, and `import type` from another plugin's `services.ts`.
 - Plugins talk to each other through **services** ("do this for me") and **messages** ("this happened"). Nothing else.
 - The base reaches plugins through the `api` object (in `start` and the run hooks) and the `ctx` object (in a block's `run`).
@@ -81,7 +81,8 @@ Code will live in `apps/studio`, `base/*` and `plugins/*` (see `docs/10-browser-
 ## Commits
 
 - Message: `type(scope): summary`, like `feat(engine): add pause`. Types: `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci`, `chore`. Scope: a folder in `apps/`, `base/` or `plugins/`, or `repo`, `docs`, `ci`, `deps`. Summary: 72 characters or fewer, small first letter, no full stop.
-- One commit, one idea. Pull requests are merged with a plain merge, never squashed, so every commit must stand on its own.
+- One commit, one idea. Every commit must stand on its own.
+- Today there is no remote: commits go to `main` once the hooks and `pnpm check` pass. When the repo gets a remote, changes go through pull requests, merged with a plain merge, never squashed.
 - Never skip the hooks (`--no-verify`). Never switch a check off to make it pass. Full rules: `docs/13-code-rules.md` §9.
 - `docs/` and `Context/` are local only and never committed.
 
