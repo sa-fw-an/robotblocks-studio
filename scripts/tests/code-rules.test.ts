@@ -16,7 +16,8 @@ async function findBrokenRules(fixturePath: string): Promise<(string | null)[]> 
 }
 
 test.each([
-  { fixture: 'base/kernel/feature-word.ts', rule: 'no-restricted-syntax' },
+  { fixture: 'base/kernel/feature-word-first.ts', rule: 'rbs/no-feature-words' },
+  { fixture: 'base/kernel/feature-word-last.ts', rule: 'rbs/no-feature-words' },
   { fixture: 'base/kernel/date-now.ts', rule: 'no-restricted-properties' },
   { fixture: 'base/kernel/set-timeout.ts', rule: 'no-restricted-globals' },
   { fixture: 'plugins/music/math-random.ts', rule: 'no-restricted-properties' },
@@ -34,6 +35,14 @@ test.each([
 
 test('a colour value is allowed in colors.ts', async () => {
   expect(await findBrokenRules('plugins/music/colors.ts')).toEqual([]);
+});
+
+test('a feature word inside a longer word is allowed in the base', async () => {
+  expect(await findBrokenRules('base/kernel/word-inside-word.ts')).toEqual([]);
+});
+
+test('BroadcastChannel is allowed in the base', async () => {
+  expect(await findBrokenRules('base/kernel/broadcast-channel.ts')).toEqual([]);
 });
 
 test('a disable comment does not switch a rule off', async () => {
