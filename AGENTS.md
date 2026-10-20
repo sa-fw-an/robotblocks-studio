@@ -62,7 +62,7 @@ Code will live in `apps/studio`, `base/*` and `plugins/*` (see `docs/10-browser-
 - Plugins talk to each other through **services** ("do this for me") and **messages** ("this happened"). Nothing else.
 - The base reaches plugins through the `api` object (in `start` and the run hooks) and the `ctx` object (in a block's `run`).
 - Change the project only with **edit steps**. Nothing else writes project data.
-- No `Math.random()`: use `ctx.random()`. No `Date.now()` or `setTimeout` for program timing: use the clock.
+- No `Math.random()`: use `ctx.random()`. No `Date.now()`, `setTimeout` or `setInterval` for program timing: use the clock. Lint checks this in `base/engine/` and in plugin `blocks/` folders; other UI code may use page timers.
 - No colour values outside a plugin's `colors.ts` and the base's theme files. No words shown to users outside `text/` files.
 - Project files and presets are data. Never run, eval or inject anything from them.
 - A released name (block, slot, mouth, setting) never changes. A rename is a new name plus an upgrade step.
