@@ -13,7 +13,7 @@ engine's memory, `findStacks`, `runStack` and triggers.
 | Boxes | `set`, `get`, `change-by` |
 | Number | `plus`, `minus`, `times`, `divide`, `mod`, `power`, `sqrt`, `abs`, `negative`, `round-down`, `random`, `one-of`, `distance` |
 | Boolean | `and`, `or`, `not`, `xor`, `equal`, `not-equal`, `less`, `more`, `at-most`, `at-least`, `yes-no` |
-| Extras | `wait`, `print`, `comment`, `breakpoint` |
+| Extras | `wait`, `print`, `comment`, `breakpoint`, `as-fraction`, `to-letter` |
 
 `plus`, `minus`, `times` and `divide` keep fractions exact, so 1/3 stays 1/3.
 

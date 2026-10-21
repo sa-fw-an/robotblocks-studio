@@ -273,5 +273,15 @@
   "breakpoint": {
     "label": "breakpoint",
     "help": "Pauses the whole program here, so you can look around. Press Resume or Step to carry on."
+  },
+  "as-fraction": {
+    "label": "as fraction",
+    "slots": { "value": "number" },
+    "help": "Gives back the number as a fraction: 0.5 becomes 1/2."
+  },
+  "to-letter": {
+    "label": "to letter",
+    "slots": { "value": "number" },
+    "help": "Gives back the letter with this number: 65 is A, 97 is a."
   }
 }

@@ -50,6 +50,8 @@ import waitBlock from './blocks/wait';
 import printBlock from './blocks/print';
 import commentBlock from './blocks/comment';
 import breakpointBlock from './blocks/breakpoint';
+import asFractionBlock from './blocks/as-fraction';
+import toLetterBlock from './blocks/to-letter';
 import memory from './memory';
 
 export default definePlugin({
@@ -105,6 +107,8 @@ export default definePlugin({
     printBlock,
     commentBlock,
     breakpointBlock,
+    asFractionBlock,
+    toLetterBlock,
   ],
   memory,
   messages: ['printed'],
