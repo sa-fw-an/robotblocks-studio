@@ -1,0 +1,14 @@
+{
+  "title": "Bare test page",
+  "projectFile": "Project file",
+  "play": "Play",
+  "pause": "Pause",
+  "resume": "Resume",
+  "step": "Step",
+  "stop": "Stop",
+  "stopped": "Stopped",
+  "running": "Running",
+  "paused": "Paused",
+  "cantOpen": "This file can't be opened.",
+  "printed": "Printed"
+}
