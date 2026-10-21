@@ -16,7 +16,7 @@ import { endThreadsOnRemovedBlocks } from './program-edits';
 export type Engine = {
   status(): RunStatus;
   play(seed: number): Promise<void>;
-  // The seed is used only when there has been no run yet (06 §3).
+  // The seed is used only when the click starts a new run (06 §3).
   clickStack(top: BlockId, seed: number): Promise<void>;
   stop(): void;
   pause(): void;

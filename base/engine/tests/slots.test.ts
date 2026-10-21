@@ -77,7 +77,9 @@ function runBlock(
     { s1: { name: 'test.start', inside: { do: 'b1' } }, b1: block, ...extra },
     ['s1'],
   );
-  const parts = makeRunParts(project, [{ name: 'slots', contents: { blocks: slotBlocks } }]);
+  const parts = makeRunParts(project, [
+    { name: 'slots', contents: { blocks: slotBlocks, messages: ['shown'] } },
+  ]);
   return runHeadless(parts, { seed: 1 });
 }
 

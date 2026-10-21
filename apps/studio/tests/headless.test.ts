@@ -1,10 +1,13 @@
 import { formatTrace, runHeadless } from '@rbs/engine';
+import { defineBlock, definePlugin } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import {
   makeTestPlugin,
+  openProject,
   printedLines,
   readTestFile,
   startTestBase,
+  startWithImpostor,
   startWithProject,
 } from './test-base';
 
@@ -52,4 +55,36 @@ test('Break a plugin on purpose: it turns off, the rest still loads.', async () 
     { plugin: 'leaning', reason: 'needOff', need: 'broken' },
   ]);
   expect(printedLines(result.messages)).toEqual(['1', '10', '20', '30', '2', '3']);
+});
+
+test('a block gets undefined, not an error, for a service whose optional need is off', async () => {
+  const asker = definePlugin({
+    blocks: [
+      defineBlock({
+        name: 'ask',
+        palette: 'test',
+        shape: 'command',
+        run: (ctx) => {
+          if (ctx.service<object | undefined>('ghost') !== undefined) ctx.fail('ghostIsOn');
+        },
+      }),
+    ],
+  });
+  const entry = makeTestPlugin('asker', [], asker);
+  const base = await startTestBase(
+    ['logic', 'asker'],
+    [{ ...entry, info: { ...entry.info, optionalNeeds: ['ghost'] } }],
+  );
+  openProject(base, readTestFile('projects/optional-need.json'));
+  const result = await runHeadless(base.runParts, { seed: 1 });
+
+  expect(result.errors).toEqual([]);
+});
+
+test("a block that sends another plugin's message goes red in a headless run too", async () => {
+  const base = await startWithImpostor();
+  const result = await runHeadless(base.runParts, { seed: 1 });
+
+  expect(printedLines(result.messages)).toEqual([]);
+  expect(result.errors).toMatchObject([{ data: { block: 'a1', code: 'pluginBug' } }]);
 });

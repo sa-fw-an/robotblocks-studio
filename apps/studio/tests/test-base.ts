@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createTestClock } from '@rbs/engine';
 import type { TestClock } from '@rbs/engine';
 import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
+import { defineBlock, definePlugin, PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import type { PlainValue, PluginContents, SentMessage } from '@rbs/plugin-api';
 import { catalog } from '../src/catalog';
 import { startBase } from '../src/start-base';
@@ -51,6 +51,29 @@ export function openProject(base: Base, fileText: string): void {
   if (problems.length > 0) throw new Error(`The project has problems: ${JSON.stringify(problems)}`);
 }
 
+// A plugin whose block sends logic's message, which it may not do (03 §7).
+const impostor = definePlugin({
+  blocks: [
+    defineBlock({
+      name: 'pretend',
+      palette: 'test',
+      shape: 'command',
+      run: (ctx) => {
+        ctx.send('logic.printed', { text: 'fake', thread: ctx.thread.id });
+      },
+    }),
+  ],
+});
+
+export async function startWithImpostor(): Promise<TestBase> {
+  const base = await startTestBase(
+    ['logic', 'impostor'],
+    [makeTestPlugin('impostor', [], impostor)],
+  );
+  openProject(base, readTestFile('projects/impostor.json'));
+  return base;
+}
+
 export async function startWithProject(fileName: string): Promise<TestBase> {
   const base = await startTestBase(['logic']);
   openProject(base, readTestFile(`projects/${fileName}`));
@@ -67,6 +90,9 @@ export async function runLive(base: TestBase): Promise<void> {
   await base.engine.play(1);
   for (let tick = 0; tick < MOST_TICKS && base.engine.status() !== 'stopped'; tick++) {
     base.clock.advance(TICK_SECONDS);
+  }
+  if (base.engine.status() !== 'stopped') {
+    throw new Error(`The run is still running after ${MOST_TICKS} ticks`);
   }
   await messagesDelivered();
 }

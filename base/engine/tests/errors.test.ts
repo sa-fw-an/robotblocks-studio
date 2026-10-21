@@ -1,3 +1,4 @@
+import { defineBlock } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { runHeadless } from '../src/index';
 import { makeProject, makeRunParts, saidWords } from './test-program';
@@ -83,6 +84,21 @@ test('a range error outside any action call is still a plugin bug', async () => 
   expect(result.errors[0]?.data).toMatchObject({ block: 'a1', code: 'pluginBug' });
 });
 
+test('a range error inside an action call that is not about the stack is a plugin bug', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'a1' } },
+      a1: { name: 'test.call', slots: { name: 'bad' } },
+      d1: { name: 'test.action', slots: { name: 'bad' }, inside: { do: 'd2' } },
+      d2: { name: 'test.badRepeat' },
+    },
+    ['s1', 'd1'],
+  );
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+
+  expect(result.errors[0]?.data).toMatchObject({ block: 'd2', code: 'pluginBug' });
+});
+
 test('recursion through helper generators and a loop fails as tooDeep, not as a plugin bug', async () => {
   const project = makeProject(
     {
@@ -159,4 +175,24 @@ test('the same error from the same block counts up instead of being new each tim
     { count: 2 },
     { count: 3 },
   ]);
+});
+
+test("a block that sends another plugin's message goes red and the message is not sent", async () => {
+  const project = makeProject(
+    { s1: { name: 'test.start', inside: { do: 'a1' } }, a1: { name: 'other.pretend' } },
+    ['s1'],
+  );
+  const pretend = defineBlock({
+    name: 'pretend',
+    palette: 'other',
+    shape: 'command',
+    run(ctx) {
+      ctx.send('test.said', 'fake');
+    },
+  });
+  const parts = makeRunParts(project, [{ name: 'other', contents: { blocks: [pretend] } }]);
+  const result = await runHeadless(parts, { seed: 1 });
+
+  expect(saidWords(result.messages)).toEqual([]);
+  expect(result.errors).toMatchObject([{ data: { block: 'a1', code: 'pluginBug' } }]);
 });

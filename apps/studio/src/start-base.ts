@@ -71,7 +71,11 @@ function makeProgramSetup(kernel: Kernel): ProgramSetup {
 /** The parts a run needs from the Kernel and the Program, for live and headless runs. */
 function makeRunParts(kernel: Kernel, program: Program): RunParts {
   return {
-    plugins: kernel.plugins.map(({ info, contents }) => ({ name: info.name, contents })),
+    plugins: kernel.plugins.map(({ info, contents }) => ({
+      name: info.name,
+      contents,
+      optionalNeeds: info.optionalNeeds,
+    })),
     readProject: () => program.read(),
     apiFor: (plugin) => kernel.apiFor(plugin),
   };
@@ -96,8 +100,8 @@ export async function startBase(setup: BaseSetup): Promise<Base> {
   const runParts = makeRunParts(kernel, program);
   const engine = createEngine({
     ...runParts,
-    sendMessage: ({ sender, name, data, runTime }) => {
-      kernel.messages.sendFor(sender, { name, data, runTime });
+    sendMessage: ({ name, data, runTime }) => {
+      kernel.messages.sendFromRun({ name, data, runTime });
     },
     clock: setup.clock,
     timer: setup.timer,

@@ -21,7 +21,6 @@ export function clearThreads(state: EngineState, seed: number): void {
   state.currentTime = 0;
   state.latestTime = 0;
   state.failureCounts.clear();
-  state.seed = seed;
   state.random = createRandom(seed);
 }
 
