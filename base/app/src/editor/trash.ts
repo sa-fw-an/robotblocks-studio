@@ -29,7 +29,7 @@ export function makeTrash(source: Pick<ProjectSource, 'subscribe'>): Trash {
       trash.setState({ items: [] });
       return;
     }
-    if (update.change.source !== 'undo') return;
+    if (update.kind !== 'changed' || update.change.source !== 'undo') return;
     const added = new Set(update.change.added);
     trash.setState({ items: trash.getState().items.filter((item) => !added.has(item.top)) });
   });
