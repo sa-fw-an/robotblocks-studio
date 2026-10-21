@@ -1,0 +1,101 @@
+// @vitest-environment happy-dom
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { connectProgram } from '../src/index';
+import type { SaveState } from '../src/index';
+import { startAutosave } from '../src/storage/autosave';
+import { makeMemoryDatabase } from './memory-database';
+import { addSwim, makeProgram, messagesDelivered, startSea } from './test-base';
+
+beforeEach(() => {
+  vi.useFakeTimers();
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+async function startAutosaving() {
+  const kernel = await startSea();
+  const program = makeProgram(kernel);
+  const source = connectProgram(program, kernel.messages);
+  const database = makeMemoryDatabase();
+  const autosave = startAutosave({ database, source, program });
+  const states: SaveState[] = [];
+  autosave.onSaveState((state) => states.push(state));
+  return { database, program, source, autosave, states };
+}
+
+function storedText(database: ReturnType<typeof makeMemoryDatabase>): unknown {
+  return database.stores.get('projects')?.get('p1');
+}
+
+test('a change is saved 1 s after the last edit step', async () => {
+  const { database, program, source } = await startAutosaving();
+
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+  await vi.advanceTimersByTimeAsync(900);
+  expect(storedText(database)).toBeUndefined();
+  await vi.advanceTimersByTimeAsync(100);
+
+  expect(storedText(database)).toBe(program.save());
+});
+
+test('edits that keep coming are saved at least every 5 s', async () => {
+  const { database, source } = await startAutosaving();
+
+  for (let i = 0; i < 6; i++) {
+    source.apply(addSwim(`b${i}`));
+    await messagesDelivered();
+    await vi.advanceTimersByTimeAsync(900);
+  }
+
+  expect(storedText(database)).toContain('"b4"');
+});
+
+test('closing the tab saves a waiting change at once', async () => {
+  const { database, program, source } = await startAutosaving();
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+
+  window.dispatchEvent(new Event('pagehide'));
+  await vi.advanceTimersByTimeAsync(0);
+
+  expect(storedText(database)).toBe(program.save());
+});
+
+test('each autosave updates the last-changed time and says Saving, then Saved', async () => {
+  vi.setSystemTime(new Date('2026-10-01T09:00:00Z'));
+  const { program, source, states } = await startAutosaving();
+
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+  await vi.advanceTimersByTimeAsync(1000);
+
+  expect(program.read().modified).toBe('2026-10-01T09:00:01.000Z');
+  expect(states).toEqual(['saving', 'saved']);
+});
+
+test('A quota error never loses the open project', async () => {
+  const { database, program, source, states } = await startAutosaving();
+  database.failWith = new DOMException('The disk is full', 'QuotaExceededError');
+
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+  await vi.advanceTimersByTimeAsync(1000);
+
+  expect(states).toEqual(['saving', 'failed']);
+  expect(program.read().blocks.b1).toBeDefined();
+});
+
+test('flush saves a waiting change now, and does nothing when nothing is waiting', async () => {
+  const { database, source, autosave, states } = await startAutosaving();
+  await autosave.flush();
+  expect(states).toEqual([]);
+
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+  await autosave.flush();
+
+  expect(storedText(database)).toContain('"b1"');
+});

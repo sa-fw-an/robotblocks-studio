@@ -8,3 +8,8 @@ export type { InstalledPlugin, ProgramSetup } from './program-setup';
 export { markStack, pluggedBlockId } from './links';
 export { ProjectFileError } from './read-project-file';
 export type { ProjectFileProblem } from './read-project-file';
+export { readSaveFile, writeSaveFile } from './save-file';
+export type { AssetFiles, SaveFileContents } from './save-file';
+export { copyBlocks } from './copy-blocks';
+export { pasteFragment } from './paste-fragment';
+export type { Paste, PasteSetup } from './paste-fragment';

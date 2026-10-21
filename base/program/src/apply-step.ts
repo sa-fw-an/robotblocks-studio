@@ -12,6 +12,24 @@ export function applyStep(project: Project, step: EditStep, setup: ProgramSetup)
   return copy;
 }
 
+type BeforeAndAfterChange = Extract<
+  Change,
+  { kind: 'setLink' | 'setSlot' | 'moveStack' | 'setPluginData' }
+>;
+
+function swapBeforeAndAfter(change: BeforeAndAfterChange): Change {
+  switch (change.kind) {
+    case 'setLink':
+      return { ...change, before: change.after, after: change.before };
+    case 'setSlot':
+      return { ...change, before: change.after, after: change.before };
+    case 'moveStack':
+      return { ...change, before: change.after, after: change.before };
+    case 'setPluginData':
+      return { ...change, before: change.after, after: change.before };
+  }
+}
+
 function reverseChange(change: Change): Change {
   switch (change.kind) {
     case 'addBlock':
@@ -22,14 +40,12 @@ function reverseChange(change: Change): Change {
       return { ...change, kind: 'removeStack' };
     case 'removeStack':
       return { ...change, kind: 'addStack' };
-    case 'setLink':
-      return { ...change, before: change.after, after: change.before };
-    case 'setSlot':
-      return { ...change, before: change.after, after: change.before };
-    case 'moveStack':
-      return { ...change, before: change.after, after: change.before };
-    case 'setPluginData':
-      return { ...change, before: change.after, after: change.before };
+    case 'addAsset':
+      return { ...change, kind: 'removeAsset' };
+    case 'removeAsset':
+      return { ...change, kind: 'addAsset' };
+    default:
+      return swapBeforeAndAfter(change);
   }
 }
 

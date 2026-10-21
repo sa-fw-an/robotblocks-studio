@@ -20,7 +20,8 @@ export type OpenProblem =
   | { kind: 'unknownBlock'; block: BlockId; name: string }
   | { kind: 'unknownMouth'; block: BlockId; mouth: string }
   | { kind: 'newerPlugin'; plugin: string }
-  | { kind: 'upgradeFailed'; plugin: string };
+  | { kind: 'upgradeFailed'; plugin: string }
+  | { kind: 'missingAsset'; name: string };
 
 function findPlaceholderProblem(
   project: Project,

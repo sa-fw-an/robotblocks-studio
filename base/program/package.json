@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@rbs/plugin-api": "workspace:*"
+    "@rbs/plugin-api": "workspace:*",
+    "fflate": "^0.8.3"
   }
 }

@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./storage": "./src/storage/index.ts",
+    "./text/en.json": "./text/en.json"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
@@ -13,6 +15,7 @@
     "@rbs/kernel": "workspace:*",
     "@rbs/plugin-api": "workspace:*",
     "@rbs/program": "workspace:*",
+    "fflate": "^0.8.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zustand": "^5.0.15"
