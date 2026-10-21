@@ -11,7 +11,12 @@ import type {
 import { createRandom } from './random';
 import type { Thread } from './thread';
 
-export type EnginePlugin = { name: string; contents: PluginContents };
+export type EnginePlugin = {
+  name: string;
+  contents: PluginContents;
+  // From its plugin.ts: a service from these may be off (03 §6).
+  optionalNeeds?: readonly string[];
+};
 
 // What the engine needs from the layers around it. The Kernel and Program fill this in at the join.
 export type RunParts = {
