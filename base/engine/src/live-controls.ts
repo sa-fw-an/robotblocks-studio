@@ -1,11 +1,11 @@
 import type { BlockId, Clock, PlainValue } from '@rbs/plugin-api';
 import { sendRunMessage } from './engine-state';
-import { horizonRunTime, LOOK_AHEAD_SECONDS } from './live-run';
+import { horizonRunTime, LOOK_AHEAD_SECONDS, runTimeNow } from './live-run';
 import type { LiveRun } from './live-run';
 import { finishIfDone, runOneBlock, tick } from './live-tick';
 import { clearThreads, prepareRun, startPlayRun } from './run-start';
 import { isToolStack } from './stack-lookup';
-import { endThread, startThread, startTriggeredStacks } from './threads';
+import { endThread, startThreadFromOutside, startTriggeredStacksFromOutside } from './threads';
 
 // The clock is picked at the start of each run; an audio clock that isn't ready falls back (07 §3.1).
 async function chooseClock(live: LiveRun): Promise<Clock> {
@@ -62,12 +62,15 @@ export async function play(live: LiveRun, seed: number): Promise<void> {
 export async function clickStack(live: LiveRun, top: BlockId, seed: number): Promise<void> {
   if (isToolStack(live.state, top)) return;
   if (live.status !== 'stopped') {
-    startThread(live.state, { top, time: horizonRunTime(live) });
+    startThreadFromOutside(live.state, { top, time: horizonRunTime(live) });
     return;
   }
+  // The newest start wins: this cancels a Play still getting ready, as Play cancels a click (06 §3).
+  live.runNumber += 1;
   if (!(await getReady(live))) return;
-  clearThreads(live.state, seed);
-  startThread(live.state, { top, time: 0 });
+  // A clicked stack keeps the last run's seed; the App's seed is only for the very first run (06 §3).
+  clearThreads(live.state, live.state.seed ?? seed);
+  startThreadFromOutside(live.state, { top, time: 0 });
   sendRunMessage(live.state, 'run.started', {}, { runTime: 0 });
   beginRun(live);
 }
@@ -89,8 +92,13 @@ export function resume(live: LiveRun): void {
   sendRunMessage(live.state, 'run.resumed', {});
 }
 
-export function step(live: LiveRun): void {
-  if (live.status === 'stopped') return;
+// Step while stopped starts a run held before its first block (06 §11).
+export async function step(live: LiveRun, seed: number): Promise<void> {
+  if (live.status === 'stopped') {
+    await play(live, seed);
+    pause(live);
+    return;
+  }
   pause(live);
   runOneBlock(live);
   finishIfDone(live);
@@ -109,7 +117,7 @@ export function triggerFromOutside(
   options: { at?: number } = {},
 ): void {
   if (live.status === 'stopped') return;
-  const now = live.runClock.now() - live.offset;
-  const time = options.at === undefined ? horizonRunTime(live) : Math.max(options.at, now);
-  startTriggeredStacks(live.state, name, data, { time });
+  const time =
+    options.at === undefined ? horizonRunTime(live) : Math.max(options.at, runTimeNow(live));
+  startTriggeredStacksFromOutside(live.state, name, data, time);
 }

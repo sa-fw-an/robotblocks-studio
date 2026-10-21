@@ -1,5 +1,5 @@
 import { defineBlock, definePlugin } from '@rbs/plugin-api';
-import type { PluginMemory, Signal } from '@rbs/plugin-api';
+import type { BlockCtx, BlockId, MayPause, PluginMemory, Signal } from '@rbs/plugin-api';
 
 // A tiny plugin the engine has never seen, so the tests only use what any plugin could.
 const testMemory: PluginMemory<{ mood: string; stack: string }, { total: number }> = {
@@ -9,6 +9,17 @@ const testMemory: PluginMemory<{ mood: string; stack: string }, { total: number 
 };
 
 const name = { type: 'text', default: '' } as const;
+
+function* runFoundStack(ctx: BlockCtx, top: BlockId): MayPause<Signal | undefined> {
+  return yield* ctx.runStack(top);
+}
+
+// Helper generators nest a few deep per call, like a real plugin's `do` block.
+function* findAndRunAction(ctx: BlockCtx, actionName: string): MayPause<Signal | undefined> {
+  const action = ctx.findStacks('test.action').find((stack) => stack.slots.name === actionName);
+  if (action === undefined) return ctx.fail('noAction', { name: actionName });
+  return yield* runFoundStack(ctx, action.id);
+}
 
 const blocks = [
   defineBlock({ name: 'start', palette: 'test', shape: 'start', trigger: 'play', slots: { name } }),
@@ -95,6 +106,15 @@ const blocks = [
       if (action === undefined) return ctx.fail('noAction', { name: slots.name });
       yield* ctx.runStack(action.id);
       return undefined;
+    },
+  }),
+  defineBlock({
+    name: 'callThroughHelpers',
+    palette: 'test',
+    shape: 'command',
+    slots: { name },
+    *run(ctx, slots) {
+      yield* findAndRunAction(ctx, slots.name);
     },
   }),
   defineBlock({

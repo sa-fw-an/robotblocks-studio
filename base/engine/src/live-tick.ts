@@ -4,6 +4,7 @@ import type { LiveRun } from './live-run';
 import { runThread } from './run-thread';
 import { nextThread } from './scheduler';
 import { isListening } from './stack-lookup';
+import type { Thread } from './thread';
 
 const TICK_BUDGET_MILLISECONDS = 8; // 06 §9, not final
 
@@ -33,8 +34,11 @@ function runToHorizon(live: LiveRun): void {
 export function runOneBlock(live: LiveRun): void {
   const { state } = live;
   state.blocksAllowed = 1;
+  // An empty loop waits without entering a block, so each thread gets one go per step at most.
+  const triedThreads = new Set<Thread>();
   let thread = nextThread(state);
-  while (thread !== undefined && state.blocksAllowed === 1) {
+  while (thread !== undefined && state.blocksAllowed === 1 && !triedThreads.has(thread)) {
+    triedThreads.add(thread);
     // Its sounds happen right away: Step moves the offset, never run time (07 §4.4).
     live.offset = live.runClock.now() + LOOK_AHEAD_SECONDS - thread.time;
     runThread(state, thread);
