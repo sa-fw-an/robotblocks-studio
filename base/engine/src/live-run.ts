@@ -25,7 +25,7 @@ export type LiveRun = {
   pausedAt: number;
   slowSeconds: number | undefined;
   lastSlowStep: number;
-  // Goes up on every Stop, so a Play still waiting for `prepare` knows it was cancelled.
+  // Goes up on every Stop and click, so a start still waiting for `prepare` knows it was cancelled.
   runNumber: number;
 };
 
