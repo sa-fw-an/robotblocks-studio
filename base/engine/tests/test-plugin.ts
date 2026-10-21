@@ -197,6 +197,14 @@ const blocks = [
     },
   }),
   defineBlock({
+    name: 'overflow',
+    palette: 'test',
+    shape: 'command',
+    run() {
+      throw new RangeError('Maximum call stack size exceeded');
+    },
+  }),
+  defineBlock({
     name: 'breakpoint',
     palette: 'test',
     shape: 'command',

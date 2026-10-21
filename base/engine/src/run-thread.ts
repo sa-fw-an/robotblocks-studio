@@ -6,13 +6,22 @@ import type { EngineState } from './engine-state';
 import type { Thread } from './thread';
 import { endThread } from './threads';
 
+// Chrome and Safari throw a RangeError when the stack runs out; Firefox throws an InternalError.
+function isStackOverflow(error: unknown): boolean {
+  return error instanceof RangeError || (error instanceof Error && error.name === 'InternalError');
+}
+
+function toBlockFailure(thread: Thread, error: unknown): BlockFailure {
+  if (error instanceof BlockFailure) return error;
+  // Deep recursion can run out of stack before the depth limit, depending on the browser (06 §12).
+  if (isStackOverflow(error) && thread.calledFrom.length > 0) return new BlockFailure('tooDeep');
+  return new BlockFailure('pluginBug', { detail: String(error) });
+}
+
 // Only the failing thread ends; everything else keeps going (06 §13).
 function failThread(state: EngineState, thread: Thread, error: unknown): void {
   const block = thread.activeBlocks.at(-1)?.block ?? thread.info.stack;
-  const failure =
-    error instanceof BlockFailure
-      ? error
-      : new BlockFailure('pluginBug', { detail: String(error) });
+  const failure = toBlockFailure(thread, error);
   const data = {
     block,
     code: failure.code,
