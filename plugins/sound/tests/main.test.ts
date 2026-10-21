@@ -24,6 +24,7 @@ function makeFakeApi() {
     },
     messages: { send: vi.fn(), on: vi.fn() },
     settings: { read: (setting) => setting.default },
+    text: { find: (key) => key },
     program: { read: vi.fn<() => Project>(), apply: vi.fn(), findSlotValues: vi.fn() },
     engine: { trigger: vi.fn() },
     time: { ...time, provideClock: (clock) => clocks.push(clock) },

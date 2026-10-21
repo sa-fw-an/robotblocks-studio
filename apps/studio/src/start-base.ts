@@ -26,10 +26,17 @@ export type Base = {
   programSetup: ProgramSetup;
   engine: Engine;
   runParts: RunParts;
+  /** The App hands over its words for the chosen language, and again whenever the language changes (09 §9.3). */
+  setWords(findText: (fullKey: string) => string): void;
 };
 
 // The Program and the Engine, once they exist.
-type LateParts = { program?: Program; engine?: Engine; providedClock?: Clock };
+type LateParts = {
+  program?: Program;
+  engine?: Engine;
+  providedClock?: Clock;
+  findText?: (fullKey: string) => string;
+};
 
 function joined<Part>(part: Part | undefined): Part {
   if (part === undefined) throw new Error('The base is still starting: wait until start is done');
@@ -39,6 +46,8 @@ function joined<Part>(part: Part | undefined): Part {
 // Plugins start before the Program and Engine exist, so the Kernel gets parts that pass calls on later.
 function makeForwardingParts(late: LateParts): BaseParts {
   return {
+    // Until the App hands over its words, a key stands in for its words, as when a word is missing (09 §9.2).
+    findText: (fullKey) => late.findText?.(fullKey) ?? fullKey,
     // User and preset values are not joined yet, so a user setting reads its default (03 §12).
     readSetting: (fullName, setting) =>
       settingValue(setting, storedValue(fullName, setting, {}, joined(late.program).read())),
@@ -129,5 +138,8 @@ export async function startBase(setup: BaseSetup): Promise<Base> {
   kernel.messages.on('program.changed', () => {
     engine.checkRunningBlocks();
   });
-  return { kernel, program, programSetup, engine, runParts };
+  const setWords = (findText: (fullKey: string) => string) => {
+    late.findText = findText;
+  };
+  return { kernel, program, programSetup, engine, runParts, setWords };
 }

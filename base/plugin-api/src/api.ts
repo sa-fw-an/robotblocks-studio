@@ -5,6 +5,7 @@ import type { Project } from './project';
 import type { ServicesApi } from './services';
 import type { SettingsApi } from './settings';
 import type { SlotTypeName } from './slots';
+import type { TextApi } from './text';
 import type { TimeApi } from './time';
 
 /** Reading the project and changing it with edit steps (05 §14). */
@@ -28,6 +29,7 @@ export type PluginApi = {
   services: ServicesApi;
   messages: MessagesApi;
   settings: SettingsApi;
+  text: TextApi;
   program: ProgramApi;
   engine: EngineApi;
   time: TimeApi;

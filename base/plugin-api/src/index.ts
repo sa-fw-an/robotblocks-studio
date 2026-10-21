@@ -66,5 +66,6 @@ export type {
   ValueOfSlot,
 } from './slots';
 export type { MayPause, Pause, RunResult, Signal, SignalRun, ThreadId, ThreadInfo } from './thread';
+export type { TextApi } from './text';
 export type { Clock, TimeApi } from './time';
 export type { BaseValueTypeName, Value, ValueTypeDefinition, ValueTypeName } from './values';

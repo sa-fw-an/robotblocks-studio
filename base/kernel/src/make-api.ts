@@ -20,6 +20,8 @@ const BASE_TOPICS = ['run', 'time', 'program', 'app', 'settings', 'plugins', 'ne
 export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time'> & {
   /** A setting's value by full name, like `stage.keepDrawing`: the stored value if it fits the setting, else its default (03 §12). */
   readSetting(fullName: string, setting: SettingDefinition): PlainValue;
+  /** The words for a full text key, like `logic.title`, in the current language (09 §9). */
+  findText(fullKey: string): string;
 };
 
 /** A plugin whose `main.ts` has downloaded. `isStarting` is true only while its `start` runs. */
@@ -112,6 +114,8 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
     services: makeServices(plugin, parts.registry),
     messages: makeMessages(plugin, parts.bus),
     settings: makeSettings(plugin, parts.base),
+    // A plugin finds only its own words: the Kernel puts its name in front of the key (03 §4.3).
+    text: { find: (key) => parts.base.findText(`${plugin.info.name}.${key}`) },
     program: parts.base.program,
     engine: parts.base.engine,
     time: parts.base.time,
