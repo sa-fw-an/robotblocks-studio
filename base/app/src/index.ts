@@ -17,3 +17,11 @@ export {
   uiColorVariable,
 } from './themes/theme';
 export type { BlockColors, Theme, UiColorName } from './themes/theme';
+export { FileChooser } from './pickers/file-chooser';
+export { findPicker } from './pickers/find-picker';
+export { FractionWheel } from './pickers/fraction-wheel';
+export { DropdownList, YesNoSwitch } from './pickers/list-pickers';
+export { NameList } from './pickers/name-list';
+export { NumberPad } from './pickers/number-pad';
+export { PickerHost } from './pickers/picker-host';
+export { AnythingBox, TextBox } from './pickers/text-pickers';
