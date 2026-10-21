@@ -21,7 +21,8 @@ export function makeProject(blocks: Record<BlockId, ProjectBlock>, tops: BlockId
   };
 }
 
-function makeApi(project: () => Project, services: Record<string, object> = {}): PluginApi {
+// A plugin api for tests: it reads the project and gives the services handed in by name.
+export function makeApi(project: () => Project, services: Record<string, object> = {}): PluginApi {
   return {
     services: {
       provide: () => undefined,

@@ -27,18 +27,18 @@ export type BlockRunners = {
   runStack: (top: BlockId) => MayPause<Signal | undefined>;
 };
 
-// A block can only reach its own plugin's memory (06 §5.1).
-function readOwnMemory(
+// A plugin's memory.ts is the key to its memory. Only that plugin's code can import it, so another
+// plugin's block reaches it only through that plugin's service, which passes the block's ctx (06 §5.1).
+function readMemoryOf(
   state: EngineState,
   memories: Map<string, PlainObject>,
-  plugin: string,
   definition: PluginMemory,
 ): PlainObject {
-  const memory = memories.get(plugin);
-  if (memory === undefined || state.memories.get(plugin) !== definition) {
-    throw new Error(`A ${plugin} block can only use the memory.ts of the ${plugin} plugin`);
+  for (const [plugin, pluginMemory] of state.memories) {
+    const memory = memories.get(plugin);
+    if (pluginMemory === definition && memory !== undefined) return memory;
   }
-  return memory;
+  throw new Error('This memory.ts is not the memory of a plugin that is on');
 }
 
 // Only a service from an optional need may be missing; any other is got, or fails clearly (03 §6).
@@ -121,9 +121,9 @@ export function makeBlockCtx(
     thread: thread.info,
     // Both memories were made from this same memory.ts, which is what gives them their types.
     memory: <Memory extends PlainObject>(definition: PluginMemory<Memory>) =>
-      readOwnMemory(state, thread.memory, place.plugin, definition) as Memory,
+      readMemoryOf(state, thread.memory, definition) as Memory,
     sharedMemory: <Shared extends PlainObject>(definition: PluginMemory<PlainObject, Shared>) =>
-      readOwnMemory(state, state.sharedMemory, place.plugin, definition) as Shared,
+      readMemoryOf(state, state.sharedMemory, definition) as Shared,
     service: (name) => useService(state, place.plugin, name),
     runStack: runners.runStack,
     program: state.apiFor(place.plugin).program,

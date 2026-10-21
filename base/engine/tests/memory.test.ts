@@ -121,7 +121,7 @@ test('a clicked stack gets default thread memory: it has no starter', async () =
   expect(saidWords(messages)).toEqual([{ mood: 'calm', stack: 'c1' }]);
 });
 
-test("a block can only use its own plugin's memory", async () => {
+test("a block can't use a memory.ts that belongs to no plugin", async () => {
   const project = makeProject(
     { s1: { name: 'test.start', inside: { do: 'a1' } }, a1: { name: 'other.peek' } },
     ['s1'],

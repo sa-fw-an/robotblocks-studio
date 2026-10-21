@@ -39,9 +39,9 @@ export type BlockCtx<Slots extends SlotDefinitions = SlotDefinitions> = {
   random(): number;
   /** This thread's id, name and stack. */
   readonly thread: ThreadInfo;
-  /** This plugin's thread memory for this thread. Pass the plugin's own memory.ts. */
+  /** A plugin's thread memory for this thread. Pass that plugin's memory.ts: only its own code holds it. */
   memory<Thread extends PlainObject>(definition: PluginMemory<Thread>): Thread;
-  /** This plugin's shared memory. Pass the plugin's own memory.ts. */
+  /** A plugin's shared memory. Pass that plugin's memory.ts: only its own code holds it. */
   sharedMemory<Shared extends PlainObject>(definition: PluginMemory<PlainObject, Shared>): Shared;
   /** Another plugin's service. For an optional need, write `Service | undefined`: it is undefined when off. */
   service<Service>(name: ServiceName<Service>): Service;
