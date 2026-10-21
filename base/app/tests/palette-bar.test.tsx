@@ -12,7 +12,7 @@ function paletteBlocks(): string[] {
   const list = within(screen.getByRole('navigation', { name: 'Palettes' })).getByRole('list');
   return within(list)
     .getAllByRole('button')
-    .map((button) => button.getAttribute('aria-label') ?? '');
+    .map((button) => button.querySelector('.rbs-palette-name')?.textContent ?? '');
 }
 
 test('the palette bar groups palettes under their plugin and shows the first palette', async () => {
@@ -21,7 +21,7 @@ test('the palette bar groups palettes under their plugin and shows the first pal
   const group = screen.getByRole('region', { name: 'Toys' });
 
   expect(within(group).getByRole('button', { name: 'Moves', pressed: true })).toBeTruthy();
-  expect(paletteBlocks()).toContain('repeat');
+  expect(paletteBlocks()).toContain('repeat 4');
 });
 
 test('choosing a palette shows its blocks', async () => {
@@ -29,7 +29,7 @@ test('choosing a palette shows its blocks', async () => {
 
   fireEvent.click(screen.getByRole('button', { name: 'Sums' }));
 
-  expect(paletteBlocks()).toEqual(['+', 'word', 'and', 'sum']);
+  expect(paletteBlocks()).toEqual(['+ 0 0', 'word', 'and no no', 'sum 0 0']);
 });
 
 test('search finds blocks by label and by full name', async () => {
@@ -37,16 +37,16 @@ test('search finds blocks by label and by full name', async () => {
   const search = screen.getByRole('searchbox', { name: 'Search blocks' });
 
   fireEvent.change(search, { target: { value: 'rep' } });
-  expect(paletteBlocks()).toEqual(['repeat']);
+  expect(paletteBlocks()).toEqual(['repeat 4']);
 
   fireEvent.change(search, { target: { value: 'toy.both' } });
-  expect(paletteBlocks()).toEqual(['and']);
+  expect(paletteBlocks()).toEqual(['and no no']);
 });
 
 test('a tap on a palette block adds it with its defaults as one edit step', async () => {
   const mounted = await mountEditor(emptyProject);
 
-  fireEvent.click(screen.getByRole('button', { name: 'repeat' }));
+  fireEvent.click(screen.getByRole('button', { name: 'repeat 4' }));
 
   const project = mounted.source.read();
   const added = Object.values(project.blocks);
@@ -59,7 +59,7 @@ test('dragging a block out of the palette onto the workspace adds it there', asy
   const mounted = await mountEditor(emptyProject);
   const pointer = { pointerId: 2, pointerType: 'touch', button: 0 };
 
-  fireEvent.pointerDown(screen.getByRole('button', { name: 'step' }), {
+  fireEvent.pointerDown(screen.getByRole('button', { name: 'step 0' }), {
     ...pointer,
     clientX: 0,
     clientY: 0,
@@ -72,7 +72,7 @@ test('dragging a block out of the palette onto the workspace adds it there', asy
 
 test('a drag that ends on its own palette block adds no block', async () => {
   const mounted = await mountEditor(emptyProject);
-  const button = screen.getByRole('button', { name: 'step' });
+  const button = screen.getByRole('button', { name: 'step 0' });
   const pointer = { pointerId: 2, pointerType: 'mouse', button: 0 };
 
   // The palette is left of the workspace, which starts at x = 0 in these tests.

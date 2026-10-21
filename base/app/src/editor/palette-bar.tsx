@@ -10,6 +10,7 @@ import { BlockPicture } from './block-parts';
 import { makeNewBlock } from './block-steps';
 import { cancelDrag, endDrag, moveDrag, startDrag } from './drag-control';
 import { makeMoveStep } from './move-step';
+import type { StackLayout } from './layout-types';
 import type { MovingBlocks } from './moving-blocks';
 import { followPress } from './pointer-press';
 import { toWorld } from './workspace-view';
@@ -64,6 +65,12 @@ function pressPaletteBlock(
   });
 }
 
+// Named by its label and the values it shows, like "repeat 4": the words a screen reader reads for the picture (08 §14).
+function paletteBlockName(layout: StackLayout): string {
+  const top = layout.boxes.find((box) => box.id === layout.top);
+  return [top?.label ?? '', ...(top?.slots.map((slot) => slot.fullText) ?? [])].join(' ').trim();
+}
+
 // A palette block is drawn like the new block it adds, laid out once.
 function usePaletteLayout(editor: BlockEditor, fullName: string) {
   return useMemo(() => {
@@ -84,7 +91,6 @@ function PaletteBlock(props: { editor: BlockEditor; fullName: string }) {
       <button
         type="button"
         className="rbs-palette-block"
-        aria-label={editor.findLook(fullName)?.text.label ?? fullName}
         style={{ width: layout.width, height: layout.height }}
         onPointerDown={(event) => {
           wasDragged.current = false;
@@ -106,6 +112,7 @@ function PaletteBlock(props: { editor: BlockEditor; fullName: string }) {
         {layout.boxes.map((box) => (
           <BlockPicture key={box.id} box={box} />
         ))}
+        <span className="rbs-palette-name">{paletteBlockName(layout)}</span>
       </button>
     </li>
   );

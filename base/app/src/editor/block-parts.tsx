@@ -20,15 +20,23 @@ export function outlineStyle(look: BlockLook | undefined, isRunning: boolean): C
   return { fill: `var(${colors.fill})`, stroke: `var(${colors.stroke})`, filter: glow };
 }
 
+// Words drawn on a block are a picture: the CSS shows `data-words`, and the block's own name says them,
+// so a block's name always holds the words a reader sees (08 §14, WCAG 2.5.3).
+function DrawnWords(props: { className: string; words: string; style: CSSProperties }) {
+  return <span className={props.className} data-words={props.words} style={props.style} />;
+}
+
 /** A slot's short name, small beside it inside the block, when the block has two or more slots (04 §9.1). */
 export function SlotName(props: { box: BlockBox; slot: SlotBox }) {
   const { box, slot } = props;
   if (slot.name === undefined) return null;
   const right = box.width - box.bodyWidth + PLUG_WIDTH + TEXT_PADDING;
   return (
-    <span className="rbs-slot-name" style={{ top: slot.y - box.y, right }}>
-      {slot.name}
-    </span>
+    <DrawnWords
+      className="rbs-slot-name"
+      words={slot.name}
+      style={{ top: slot.y - box.y, right }}
+    />
   );
 }
 
@@ -90,17 +98,18 @@ function ValueBoxDrawing(props: { box: BlockBox; slot: SlotBox }) {
       <svg width={slot.boxWidth} height={ROW_HEIGHT} aria-hidden="true">
         <path d={slot.boxOutline} style={outline} />
       </svg>
-      <span>{shortText(slot.fullText)}</span>
+      <span aria-hidden="true">{shortText(slot.fullText)}</span>
     </>
   );
 }
 
-/** A block drawn only to be looked at, in the palette or under the pointer while dragging. It has no buttons. */
+/** A block drawn only to be looked at, in the palette or under the pointer while dragging. It has no buttons; what holds it gives the name. */
 export function BlockPicture(props: { box: BlockBox }) {
   const { box } = props;
   return (
     <div
       className="rbs-block"
+      aria-hidden="true"
       style={{ left: box.x, top: box.y, width: box.width, height: box.height }}
     >
       <svg className="rbs-outline" width={box.bodyWidth} height={box.height + NOTCH_DEPTH}>
@@ -129,18 +138,19 @@ export function BlockWords(props: { box: BlockBox }) {
   const labelLeft = (isValue ? PLUG_WIDTH : 0) + TEXT_PADDING;
   return (
     <>
-      <span className="rbs-block-label" style={{ left: labelLeft, top: box.labelY - box.y }}>
-        {box.label}
-      </span>
+      <DrawnWords
+        className="rbs-block-label"
+        words={box.label}
+        style={{ left: labelLeft, top: box.labelY - box.y }}
+      />
       {box.mouths.map((mouth) =>
         mouth.label === undefined ? null : (
-          <span
+          <DrawnWords
             key={mouth.mouth}
             className="rbs-block-label"
+            words={mouth.label}
             style={{ left: TEXT_PADDING, top: mouth.labelY - box.y }}
-          >
-            {mouth.label}
-          </span>
+          />
         ),
       )}
     </>
