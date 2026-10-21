@@ -1,0 +1,38 @@
+import { makeSharedMemory, sendRunMessage } from './engine-state';
+import type { EngineState } from './engine-state';
+import { createRandom } from './random';
+import { findPlayStacks } from './stack-lookup';
+import { startThread } from './threads';
+
+// The run waits for every plugin to get ready, like loading sounds (06 §3 step 2).
+export async function prepareRun(state: EngineState): Promise<void> {
+  await Promise.all(
+    state.plugins.map(
+      (plugin) => plugin.contents.run?.prepare?.(state.apiFor(plugin.name)) ?? Promise.resolve(),
+    ),
+  );
+}
+
+// Thread ids and turns start again on every run; a clicked stack keeps memory and seed (06 §3).
+export function clearThreads(state: EngineState, seed: number): void {
+  state.threads.clear();
+  state.nextThreadId = 1;
+  state.nextTurn = 1;
+  state.currentTime = 0;
+  state.latestTime = 0;
+  state.failureCounts.clear();
+  state.seed ??= seed;
+  state.random = createRandom(state.seed);
+}
+
+// Play's steps 3 to 7: clear, reset, start the Play stacks in stack order (06 §3).
+export function startPlayRun(state: EngineState, seed: number, isHeadless: boolean): void {
+  state.seed = seed;
+  clearThreads(state, seed);
+  state.sharedMemory = makeSharedMemory(state.memories);
+  for (const plugin of state.plugins) {
+    plugin.contents.run?.reset?.(state.apiFor(plugin.name), { isHeadless });
+  }
+  for (const top of findPlayStacks(state)) startThread(state, { top, time: 0 });
+  sendRunMessage(state, 'run.started', {}, { runTime: 0 });
+}

@@ -1,0 +1,121 @@
+import { expect, test } from 'vitest';
+import { runHeadless } from '../src/index';
+import { makeProject, makeRunParts, saidWords } from './test-program';
+
+test('an error stops only its own thread; the others keep going', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'a1' } },
+      a1: { name: 'test.fail', next: 'a2' },
+      a2: { name: 'test.say', slots: { words: 'never' } },
+      s2: { name: 'test.start', inside: { do: 'b1' } },
+      b1: { name: 'test.wait', slots: { seconds: 1 }, next: 'b2' },
+      b2: { name: 'test.say', slots: { words: 'still going' } },
+    },
+    ['s1', 's2'],
+  );
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+
+  expect(result.errors).toMatchObject([
+    {
+      thread: 1,
+      runTime: 0,
+      data: { block: 'a1', code: 'testFailed', params: { why: 'asked to' } },
+    },
+  ]);
+  expect(saidWords(result.messages)).toEqual(['still going']);
+});
+
+test('a block that throws is caught and reported as a plugin bug', async () => {
+  const project = makeProject(
+    { s1: { name: 'test.start', inside: { do: 'a1' } }, a1: { name: 'test.crash' } },
+    ['s1'],
+  );
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+
+  expect(result.errors).toMatchObject([
+    { data: { block: 'a1', code: 'pluginBug', params: { detail: 'Error: broken on purpose' } } },
+  ]);
+});
+
+test('Recursion past the depth limit stops only that stack, with a friendly error.', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'a1' } },
+      a1: { name: 'test.call', slots: { name: 'down' } },
+      d1: { name: 'test.action', slots: { name: 'down' }, inside: { do: 'd2' } },
+      d2: { name: 'test.call', slots: { name: 'down' } },
+      s2: { name: 'test.start', inside: { do: 'b1' } },
+      b1: { name: 'test.say', slots: { words: 'unharmed' } },
+    },
+    ['s1', 'd1', 's2'],
+  );
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+  const error = result.errors[0];
+
+  expect(error?.data).toMatchObject({ block: 'd2', code: 'tooDeep' });
+  expect(error?.data).toHaveProperty('calledFrom.length', 500);
+  expect(saidWords(result.messages)).toEqual(['unharmed']);
+});
+
+test('an error inside an action lists the blocks that called it', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'a1' } },
+      a1: { name: 'test.call', slots: { name: 'boom' } },
+      d1: { name: 'test.action', slots: { name: 'boom' }, inside: { do: 'd2' } },
+      d2: { name: 'test.fail' },
+    },
+    ['s1', 'd1'],
+  );
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+
+  expect(result.errors).toMatchObject([{ data: { block: 'd2', calledFrom: ['a1'] } }]);
+});
+
+test('an error inside a plugged-in Value block marks that Value block', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'a1' } },
+      a1: { name: 'test.say', slots: { words: { block: 'v1' } } },
+      v1: { name: 'test.broken' },
+    },
+    ['s1'],
+  );
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+
+  expect(result.errors).toMatchObject([{ data: { block: 'v1', code: 'brokenValue' } }]);
+});
+
+test('a block whose plugin is off fails with a missing plugin error', async () => {
+  const project = makeProject(
+    { s1: { name: 'test.start', inside: { do: 'a1' } }, a1: { name: 'gone.block' } },
+    ['s1'],
+  );
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+
+  expect(result.errors).toMatchObject([
+    { data: { block: 'a1', code: 'missingPlugin', params: { block: 'gone.block' } } },
+  ]);
+});
+
+test('the same error from the same block counts up instead of being new each time', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'a1' } },
+      a1: { name: 'test.repeat', slots: { times: 3 }, inside: { do: 'a2' } },
+      a2: { name: 'test.signal', slots: { name: 'go' }, next: 'a3' },
+      a3: { name: 'test.wait', slots: { seconds: 1 } },
+      r1: { name: 'test.receive', slots: { name: 'go' }, inside: { do: 'r2' } },
+      r2: { name: 'test.fail' },
+    },
+    ['s1', 'r1'],
+  );
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+
+  expect(result.errors.map((error) => error.data)).toMatchObject([
+    { count: 1 },
+    { count: 2 },
+    { count: 3 },
+  ]);
+});
