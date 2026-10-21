@@ -1,3 +1,4 @@
+import { isList } from '@rbs/plugin-api';
 import type {
   AnySlotValues,
   BlockCtx,
@@ -15,7 +16,7 @@ import { pluggedBlockId } from '@rbs/program';
 import { makeBlockCtx } from './block-ctx';
 import { BlockFailure } from './block-failure';
 import type { EngineState } from './engine-state';
-import { checkPluggedValue, isList, readSavedValue } from './slot-value';
+import { checkPluggedValue, readSavedValue } from './slot-value';
 import type { Thread } from './thread';
 
 const LOOP_GUARD_BLOCKS = 10_000; // 06 §12

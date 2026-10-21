@@ -1,6 +1,6 @@
+import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue, SlotDefinition } from '@rbs/plugin-api';
 import { isSameName } from './names';
-import { isPlainObject } from './values';
 
 // A broadcast is a trigger, not a plugin message: the program talking to itself (06 §6.4).
 export const BROADCAST_TRIGGER = 'logic.broadcast';

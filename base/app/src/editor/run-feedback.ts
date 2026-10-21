@@ -1,6 +1,7 @@
+import { isPlainObject } from '@rbs/plugin-api';
 import type { Highlight } from '@rbs/engine';
 import type { Kernel } from '@rbs/kernel';
-import type { BlockId, PlainObject, PlainValue, SentMessage, ThreadId } from '@rbs/plugin-api';
+import type { BlockId, PlainObject, SentMessage, ThreadId } from '@rbs/plugin-api';
 import { createStore } from 'zustand/vanilla';
 import type { StoreApi } from 'zustand/vanilla';
 import type { FindText } from '../find-text';
@@ -27,10 +28,6 @@ export type RunFeedbackParts = {
   source: Pick<ProjectSource, 'subscribe' | 'read'>;
   findText: FindText;
 };
-
-function isPlainObject(value: PlainValue | undefined): value is PlainObject {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
 
 // The kid-friendly words come from the failing block's plugin, or from the base for the engine's own errors (06 §13).
 function failureWords(

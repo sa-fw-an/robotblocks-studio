@@ -1,4 +1,4 @@
-import { START_MOUTH } from '@rbs/plugin-api';
+import { START_MOUTH, isList } from '@rbs/plugin-api';
 import type { BlockId, Position, Project, Shape, SlotDefinition } from '@rbs/plugin-api';
 import { pluggedBlockId } from '@rbs/program';
 import type { Spot } from '../spots';
@@ -6,7 +6,7 @@ import type { BlockForm } from './block-form';
 import { readBlockForm } from './block-form';
 import { formOf, listMovingIds, movingLast, movingTop } from './moving-blocks';
 import type { BlockRegistry, MovingBlocks } from './moving-blocks';
-import { findPlaces, isGrowing, listChain, slotItems } from './project-places';
+import { findPlaces, listChain, slotItems } from './project-places';
 import type { Places } from './project-places';
 import { slotWants, valueFits } from './value-fit';
 
@@ -76,7 +76,7 @@ function slotSpotsOf(search: SpotSearch, id: BlockId, form: BlockForm): SlotSpot
   for (const [slot, definition] of Object.entries(form.slots)) {
     if (!fitsSlot(search, definition)) continue;
     const saved = search.project.blocks[id]?.slots?.[slot];
-    if (!isGrowing(saved)) spots.push({ kind: 'slot', block: id, slot });
+    if (!isList(saved)) spots.push({ kind: 'slot', block: id, slot });
     else saved.forEach((_item, index) => spots.push({ kind: 'slot', block: id, slot, index }));
   }
   return spots;

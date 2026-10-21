@@ -1,3 +1,4 @@
+import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue } from '@rbs/plugin-api';
 
 /** Finds the words for a text key, like `logic.repeat.label` (09 §9.1). */
@@ -5,10 +6,6 @@ export type FindText = (key: string) => string;
 
 /** One language's words, by topic: each plugin's text/<language>.json under the plugin's name (09 §9.1). */
 export type LanguageFiles = Record<string, PlainObject>;
-
-function isPlainObject(value: PlainValue | undefined): value is PlainObject {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
 
 // The key's first part picks the file; the other parts walk into it.
 function findIn(files: LanguageFiles, key: string): string | undefined {

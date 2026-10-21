@@ -1,7 +1,8 @@
+import { isPlainObject } from '@rbs/plugin-api';
 import type { BlockCtx, PlainValue, SlotDefinition, Value } from '@rbs/plugin-api';
 import memory from './memory';
 import { isSameName, nameKey } from './names';
-import { isPlainObject, isValue } from './values';
+import { isValue } from './values';
 
 type VariableInfo = { name: string; startingValue: Value; isJustForThisThread: boolean };
 

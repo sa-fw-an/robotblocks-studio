@@ -1,3 +1,4 @@
+import { isList } from '@rbs/plugin-api';
 import type { BlockId, ProjectBlock, ProjectSlotValue, SlotDefinition } from '@rbs/plugin-api';
 import { pluggedBlockId } from '@rbs/program';
 import type { BlockForm } from './block-form';
@@ -10,7 +11,7 @@ import {
 } from './geometry';
 import { drawOutline } from './outline';
 import type { SocketKind } from './outline';
-import { isGrowing, slotItems } from './project-places';
+import { slotItems } from './project-places';
 import { shortText, slotValueText } from './slot-text';
 import type { LayoutParts, SlotBox } from './layout-types';
 
@@ -36,7 +37,7 @@ function listSlotRows(form: BlockForm, block: ProjectBlock): SlotRow[] {
     const items = slotItems(saved);
     return items.map((value, index) => ({
       slot,
-      index: isGrowing(saved) ? index : undefined,
+      index: isList(saved) ? index : undefined,
       definition,
       value,
     }));

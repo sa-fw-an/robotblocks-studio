@@ -1,3 +1,4 @@
+import { isList } from '@rbs/plugin-api';
 import type {
   AssetRef,
   BlockDefinition,
@@ -10,7 +11,7 @@ import type {
 import { markStack, pluggedBlockId } from '@rbs/program';
 import type { BlockLook } from '../block-looks';
 import type { FindText } from '../find-text';
-import { isList, listMouths, listSlots } from './block-places';
+import { listMouths, listSlots } from './block-places';
 import type { BlockPlace, Holder } from './block-places';
 import { fillWords } from '../window/language-files';
 

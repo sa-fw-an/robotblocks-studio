@@ -1,12 +1,8 @@
 import { fractionToNumber, fractionToText, isFraction } from '@rbs/plugin-api';
-import type { PlainObject, PlainValue, Value } from '@rbs/plugin-api';
+import type { PlainValue, Value } from '@rbs/plugin-api';
 
 export function isValue(plain: PlainValue): plain is Value {
   return plain !== null && !Array.isArray(plain);
-}
-
-export function isPlainObject(plain: PlainValue | undefined): plain is PlainObject {
-  return typeof plain === 'object' && plain !== null && !Array.isArray(plain);
 }
 
 export function valueToText(value: Value): string {

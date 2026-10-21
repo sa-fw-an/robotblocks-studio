@@ -1,17 +1,15 @@
 import type {
   BlockDefinition,
   BlockId,
-  PlainValue,
   Project,
   ProjectBlock,
   ProjectSlotValue,
   Stack,
 } from '@rbs/plugin-api';
-import { mouthsOf } from '@rbs/plugin-api';
+import { isList, mouthsOf } from '@rbs/plugin-api';
 import { pluggedBlockId } from '@rbs/program';
-
-/** Finds a block's definition by full name, or undefined for a placeholder (05 §9). */
-export type FindBlock = (fullName: string) => BlockDefinition | undefined;
+import type { FindBlock } from '../editor/block-form';
+import { listChain } from '../editor/project-places';
 
 /** The block a block sits in: in one of its mouths, or plugged into one of its slots. */
 export type Holder = { block: BlockId; mouth: string } | { block: BlockId; slot: string };
@@ -37,25 +35,12 @@ export function listSlots(block: ProjectBlock, definition: BlockDefinition | und
   return Object.keys(definition?.slots ?? block.slots ?? {});
 }
 
-/** True for the list a slot that grows holds (04 §5.5). */
-export function isList(value: ProjectSlotValue): value is readonly PlainValue[] {
-  return Array.isArray(value);
-}
-
 /** The Values plugged into one slot. A slot that grows can hold several (04 §5.5). */
 export function listPlugged(block: ProjectBlock, slot: string): BlockId[] {
   const value = block.slots?.[slot];
   if (value === undefined) return [];
   const items: readonly ProjectSlotValue[] = isList(value) ? value : [value];
   return items.flatMap((item) => pluggedBlockId(item) ?? []);
-}
-
-function listRow(project: Project, first: BlockId): BlockId[] {
-  const row: BlockId[] = [];
-  for (let id: BlockId | undefined = first; id !== undefined; id = project.blocks[id]?.next) {
-    row.push(id);
-  }
-  return row;
 }
 
 type Walk = { project: Project; findBlock: FindBlock; places: Map<BlockId, BlockPlace> };
@@ -67,7 +52,7 @@ function addInside(walk: Walk, id: BlockId, place: BlockPlace): void {
   for (const mouth of listMouths(block, definition)) {
     const first = block.inside?.[mouth];
     if (first === undefined) continue;
-    const row = listRow(walk.project, first);
+    const row = listChain(walk.project.blocks, first);
     addRow(walk, row, { ...place, holder: { block: id, mouth }, row, level: place.level + 1 });
   }
   const slots = listSlots(block, definition);
@@ -92,7 +77,7 @@ function addRow(walk: Walk, ids: BlockId[], place: BlockPlace): void {
 export function mapPlaces(project: Project, findBlock: FindBlock): Map<BlockId, BlockPlace> {
   const walk: Walk = { project, findBlock, places: new Map() };
   for (const stack of project.stacks) {
-    const row = listRow(project, stack.top);
+    const row = listChain(project.blocks, stack.top);
     addRow(walk, row, { stackTop: stack.top, holder: undefined, row, level: 1 });
   }
   return walk.places;

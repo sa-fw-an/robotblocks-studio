@@ -1,7 +1,8 @@
 import type { BlockId, Project } from '@rbs/plugin-api';
 import type { EditorView } from '../editor-view';
 import { listMouths, listPlugged, listSlots, sortStacks } from './block-places';
-import type { BlockPlace, FindBlock } from './block-places';
+import type { FindBlock } from '../editor/block-form';
+import type { BlockPlace } from './block-places';
 
 /** A block, or one slot on it, that the keyboard can stand on (08 §13.3). */
 export type Focus = NonNullable<EditorView['focus']>;
