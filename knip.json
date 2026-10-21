@@ -6,7 +6,14 @@
       "project": ["scripts/*.ts", "scripts/tests/*.ts", "*.{js,ts}"]
     },
     "apps/studio": {
-      "project": ["src/**/*.{ts,tsx}", "tests/**/*.ts", "e2e/**/*.ts"]
+      "entry": ["sw/sw.ts"],
+      "project": [
+        "src/**/*.{ts,tsx}",
+        "sw/**/*.ts",
+        "checks/**/*.ts",
+        "tests/**/*.ts",
+        "e2e/**/*.ts"
+      ]
     }
   }
 }

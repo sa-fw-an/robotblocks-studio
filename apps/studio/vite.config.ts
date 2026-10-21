@@ -1,14 +1,60 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import type { Rolldown } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
+// The config runs in Node before the build, so it reads the Light theme's file itself.
+import lightTheme from '../../base/app/src/themes/light.json' with { type: 'json' };
+import { entryWithoutPlugins } from './checks/entry-without-plugins';
+
+const PLUGIN_MAIN = /\/plugins\/([^/]+)\/main\.ts$/;
+const MEDIA_FILE = /\.(wav|mp3|ogg|m4a|flac|png|jpe?g|gif|webp|svg)$/;
+
+// Plugin code goes to assets/plugins/, so the service worker can tell it from the shell (10 §3.3).
+function chunkFileName(chunk: Rolldown.PreRenderedChunk): string {
+  const plugin = PLUGIN_MAIN.exec(chunk.facadeModuleId ?? '')?.[1];
+  return plugin === undefined ? 'assets/[name]-[hash].js' : `assets/plugins/${plugin}-[hash].js`;
+}
+
+function assetFileName(asset: Rolldown.PreRenderedAsset): string {
+  const isMedia = asset.names.some((name) => MEDIA_FILE.test(name));
+  return isMedia ? 'assets/media/[name]-[hash][extname]' : 'assets/[name]-[hash][extname]';
+}
+
+// Manifest URLs are relative, so one build installs from any folder (10 §9).
+const offline = VitePWA({
+  strategies: 'injectManifest',
+  srcDir: 'sw',
+  filename: 'sw.ts',
+  registerType: 'prompt',
+  injectRegister: false,
+  injectManifest: { globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'] },
+  manifest: {
+    name: 'RobotBlocks Studio',
+    short_name: 'RobotBlocks',
+    start_url: './',
+    scope: './',
+    display: 'standalone',
+    orientation: 'any',
+    background_color: lightTheme.ui.bg,
+    theme_color: lightTheme.ui.panel,
+    icons: [
+      { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+      { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+      { src: 'icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      { src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml' },
+    ],
+  },
+});
 
 export default defineConfig({
   // Relative paths, so the app works from any folder on any static host (10 §4).
   base: './',
-  plugins: [react()],
+  plugins: [react(), offline, entryWithoutPlugins()],
   build: {
     rolldownOptions: {
-      // The Step 1 test pages are built next to the app (12 §5).
-      input: ['index.html', 'bare.html', 'sound-check.html'],
+      // The test pages are built next to the app (12 §5, §6).
+      input: ['index.html', 'bare.html', 'sound-check.html', 'storage-check.html'],
+      output: { chunkFileNames: chunkFileName, assetFileNames: assetFileName },
     },
   },
 });

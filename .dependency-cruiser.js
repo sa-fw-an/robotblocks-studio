@@ -97,7 +97,8 @@ const SAFETY_RULES = [
   {
     name: 'no-unresolvable',
     from: {},
-    to: { couldNotResolve: true },
+    // `virtual:` modules are made by a Vite plugin during the build, like vite-plugin-pwa's register code.
+    to: { couldNotResolve: true, pathNot: '^virtual:' },
   },
 ];
 
