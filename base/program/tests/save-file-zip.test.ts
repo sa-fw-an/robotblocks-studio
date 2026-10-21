@@ -67,6 +67,14 @@ test('a broken zip is damaged', () => {
   expect(problemOf(() => readSaveFile(new Uint8Array([0x50, 0x4b, 1, 2, 3])))).toBe('damaged');
 });
 
+test('a zip whose packed data is broken is damaged', () => {
+  const zip = zipSync({ 'project.json': strToU8('{"format": 1}'.repeat(50)) });
+  const dataStart = 30 + 'project.json'.length;
+  zip.fill(0xff, dataStart, dataStart + 4);
+
+  expect(problemOf(() => readSaveFile(zip))).toBe('damaged');
+});
+
 test('a zip with a path that climbs out of its folder is refused before unpacking', () => {
   const zip = zipSync({ 'project.json': strToU8('{}'), '../evil.wav': BELL_BYTES });
 
@@ -87,4 +95,33 @@ test('an asset over 20 MB is refused', () => {
   });
 
   expect(problemOf(() => readSaveFile(zip))).toBe('assetTooBig');
+});
+
+// Writes a smaller size into the zip's list of entries, as a file made to fool the checks would.
+function claimSize(zip: Uint8Array, claimedBytes: number): Uint8Array {
+  const view = new DataView(zip.buffer, zip.byteOffset, zip.byteLength);
+  const CENTRAL_ENTRY = 0x02014b50;
+  const SIZE_OFFSET = 24;
+  for (let offset = 0; offset < zip.length - 4; offset++) {
+    if (view.getUint32(offset, true) !== CENTRAL_ENTRY) continue;
+    if (view.getUint32(offset + SIZE_OFFSET, true) > 20 * MEGABYTE) {
+      view.setUint32(offset + SIZE_OFFSET, claimedBytes, true);
+    }
+  }
+  return zip;
+}
+
+test('an asset over 20 MB is refused even when the zip claims it is small', () => {
+  const zip = zipSync({
+    'project.json': strToU8('{}'),
+    'assets/big.wav': [new Uint8Array(20 * MEGABYTE + 1), { level: 0 }],
+  });
+
+  expect(problemOf(() => readSaveFile(claimSize(zip, 10)))).toBe('assetTooBig');
+});
+
+test('a bare project.json over 20 MB is refused', () => {
+  const text = new Uint8Array(20 * MEGABYTE + 1).fill(0x20);
+
+  expect(problemOf(() => readSaveFile(text))).toBe('projectTooBig');
 });

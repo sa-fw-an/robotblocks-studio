@@ -97,6 +97,28 @@ test('an asset with the same hash as one in the target project is reused', () =>
   ]);
 });
 
+test('a block and an asset with the same id each keep their own new id', () => {
+  const { setup } = makeSetup();
+  const project = makeProject(
+    { a1: { name: 'paint.stamp', slots: { picture: { asset: 'a1' } } } },
+    [{ top: 'a1', x: 40, y: 40 }],
+  );
+  const source = {
+    ...project,
+    plugins: [...project.plugins, { name: 'paint', version: 3 }],
+    assets: [BELL],
+  };
+  const target = { ...makeProject({}, []), assets: [{ ...BELL, id: 'mine' }] };
+
+  const paste = pasteFragment(copyBlocks(source, ['a1'], setup), target, setup, pasteSetup());
+
+  expect(paste?.step.changes[0]).toEqual({
+    kind: 'addBlock',
+    id: 'n1',
+    block: { name: 'paint.stamp', slots: { picture: { asset: 'mine' } } },
+  });
+});
+
 test('an asset whose bytes are stored in this browser is added to the target project', () => {
   const { setup } = makeSetup();
   const fragment = copyBlocks(makeStampProject(), ['s1'], setup);

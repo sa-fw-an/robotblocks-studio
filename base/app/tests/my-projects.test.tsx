@@ -6,6 +6,7 @@ import english from '../text/en.json' with { type: 'json' };
 import { makeFindText } from '../src/index';
 import { MyProjects } from '../src/storage/index';
 import { startStorage } from './storage-base';
+import { makeHugeLookingBackup } from './zip-sizes';
 
 const findText = makeFindText({}, english);
 
@@ -101,4 +102,14 @@ test('a file that is not a project shows a plain message', async () => {
   fireEvent.change(screen.getByLabelText('Open a file…'), { target: { files: [notAProject] } });
 
   expect(await screen.findByText("This isn't a RobotBlocks project.")).toBeDefined();
+});
+
+test('a backup that is too big shows a plain message', async () => {
+  await showMyProjects();
+  // Copied, since a File wants bytes on a plain ArrayBuffer.
+  const backup = new File([new Uint8Array(makeHugeLookingBackup())], 'backup.zip');
+
+  fireEvent.change(screen.getByLabelText('Import backup…'), { target: { files: [backup] } });
+
+  expect(await screen.findByText(/This backup is too big to open/)).toBeDefined();
 });

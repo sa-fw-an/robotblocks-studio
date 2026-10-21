@@ -31,7 +31,7 @@ export type RunParts = {
   findBlock: (fullName: string) => BlockDefinition | undefined;
 };
 
-const RUN_MESSAGES = ['run.started', 'run.stopped', 'run.paused', 'run.resumed'];
+const RUN_MESSAGES = ['run.started', 'run.stopped', 'run.finished', 'run.paused', 'run.resumed'];
 
 // Page randomness is fine here: the seed only has to differ between runs (06 §10).
 function newSeed(): number {

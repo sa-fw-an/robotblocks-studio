@@ -1,7 +1,7 @@
 import { STORE_NAMES } from './database';
 import type { Database, StoreName, Write } from './database';
 
-const DATABASE_VERSION = 1;
+const DATABASE_VERSION = 2; // 2 added the appState store
 
 function finished(request: IDBRequest): Promise<unknown> {
   return new Promise((resolve, reject) => {
@@ -56,14 +56,32 @@ function write(database: IDBDatabase, writes: readonly Write[]): Promise<void> {
   return committed(transaction);
 }
 
+// Blocked means a tab of an older version still holds the database open, so the upgrade can't run.
+function opened(request: IDBOpenDBRequest): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    request.onsuccess = () => {
+      resolve(request.result);
+    };
+    request.onerror = () => {
+      reject(request.error ?? new Error('Browser storage could not be opened'));
+    };
+    request.onblocked = () => {
+      reject(new Error('Browser storage is blocked by another tab of an older version'));
+    };
+  });
+}
+
 /** Opens this app folder's IndexedDB database. A database from a newer app version is refused, never deleted (10 §6.4). */
 export async function openBrowserDatabase(name: string): Promise<Database> {
   const request = indexedDB.open(name, DATABASE_VERSION);
   request.onupgradeneeded = () => {
     makeStores(request.result);
   };
-  await finished(request);
-  const database = request.result;
+  const database = await opened(request);
+  // A newer version in another tab wants to upgrade: let go, so this tab never blocks it.
+  database.onversionchange = () => {
+    database.close();
+  };
   return {
     read: (store, key) => finished(database.transaction(store).objectStore(store).get(key)),
     readAll: (store) => readAll(database, store),
