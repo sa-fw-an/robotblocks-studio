@@ -1,3 +1,4 @@
+import { START_MOUTH } from '@rbs/plugin-api';
 import type { BlockId, EditStep, LinkPlace, Project } from '@rbs/plugin-api';
 import { pluggedBlockId } from '@rbs/program';
 import type { Spot } from '../spots';
@@ -63,7 +64,7 @@ function placeAboveStack(
   const topBlock = getBlock(builder, top);
   const shape = readBlockForm((name) => registry.blocks.get(name), topBlock, false).shape;
   // A moving Start takes the stack into its mouth (08 §6.2).
-  if (shape === 'start') setLink(builder, top, { kind: 'mouth', mouth: 'do' }, below);
+  if (shape === 'start') setLink(builder, top, { kind: 'mouth', mouth: START_MOUTH }, below);
   else setLink(builder, movingLast(builder.project.blocks, moving), { kind: 'next' }, below);
   addStack(builder, { top, x: stack.x, y: stack.y }, index);
 }

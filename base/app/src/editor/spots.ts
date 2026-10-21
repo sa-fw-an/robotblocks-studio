@@ -1,3 +1,4 @@
+import { START_MOUTH } from '@rbs/plugin-api';
 import type { BlockId, Position, Project, Shape, SlotDefinition } from '@rbs/plugin-api';
 import { pluggedBlockId } from '@rbs/program';
 import type { Spot } from '../spots';
@@ -135,7 +136,7 @@ function readMovingForm(
   return {
     form: read(top),
     endsWithEnd: read(last).shape === 'end',
-    hasEmptyMouth: blocks[top]?.inside?.do === undefined,
+    hasEmptyMouth: blocks[top]?.inside?.[START_MOUTH] === undefined,
   };
 }
 

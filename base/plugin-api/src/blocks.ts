@@ -74,6 +74,17 @@ export type BlockDefinition<Slots extends SlotDefinitions = SlotDefinitions> =
   | ValueBlock<Slots>
   | YesNoBlock<Slots>;
 
+/** The one mouth of every Start block. A released name, so it never changes (04 §4.3). */
+export const START_MOUTH = 'do';
+
+/** A block's mouths in the order its definition lists them. A Start's one mouth is `START_MOUTH` (04 §4.3). */
+export function mouthsOf(definition: BlockDefinition): readonly string[] {
+  if (definition.shape === 'holder') return definition.mouths;
+  if (definition.shape === 'start') return [START_MOUTH];
+  if (definition.shape === 'end') return definition.mouths ?? [];
+  return [];
+}
+
 /** Gives back the block as it is. It is only there so TypeScript knows each slot's value type inside `run`. */
 export function defineBlock<const Slots extends SlotDefinitions>(
   block: BlockDefinition<Slots>,
