@@ -91,6 +91,39 @@ function setPluginData(project: Project, change: ChangeOf<'setPluginData'>): voi
   }
 }
 
+function addAsset(project: Project, change: ChangeOf<'addAsset'>): void {
+  if (project.assets.some((asset) => asset.id === change.asset.id)) {
+    throw new Error(`Asset ${change.asset.id} already exists`);
+  }
+  project.assets.push({ ...change.asset });
+}
+
+function removeAsset(project: Project, change: ChangeOf<'removeAsset'>): void {
+  const index = project.assets.findIndex((asset) => asset.id === change.asset.id);
+  checkBefore(
+    index !== -1 && isSameValue(project.assets[index], change.asset),
+    `Asset ${change.asset.id}`,
+  );
+  project.assets.splice(index, 1);
+}
+
+function applyStackChange(project: Project, change: Change): void {
+  switch (change.kind) {
+    case 'addStack':
+      addStack(project, change);
+      break;
+    case 'removeStack':
+      removeStack(project, change);
+      break;
+    case 'moveStack':
+      moveStack(project, change);
+      break;
+    default:
+      // Edit steps come from plugins, so a change the types rule out can still arrive (05 §4.1).
+      throw new Error(`There is no kind of change like ${JSON.stringify(change)}`);
+  }
+}
+
 // Changes the project in place. Only call it on a copy: `applyStep` throws the copy away on error.
 export function applyChange(project: Project, change: Change, setup: ProgramSetup): void {
   switch (change.kind) {
@@ -106,20 +139,16 @@ export function applyChange(project: Project, change: Change, setup: ProgramSetu
     case 'setSlot':
       setSlot(project, change, setup);
       break;
-    case 'addStack':
-      addStack(project, change);
-      break;
-    case 'removeStack':
-      removeStack(project, change);
-      break;
-    case 'moveStack':
-      moveStack(project, change);
-      break;
     case 'setPluginData':
       setPluginData(project, change);
       break;
+    case 'addAsset':
+      addAsset(project, change);
+      break;
+    case 'removeAsset':
+      removeAsset(project, change);
+      break;
     default:
-      // Edit steps come from plugins, so a change the types rule out can still arrive (05 §4.1).
-      throw new Error(`There is no kind of change like ${JSON.stringify(change)}`);
+      applyStackChange(project, change);
   }
 }
