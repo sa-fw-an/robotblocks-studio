@@ -103,3 +103,42 @@ test('focus goes back to the block when its menu closes', async () => {
 
   expect(document.activeElement).toBe(block);
 });
+
+// The palette blocks in the Tab order, by the words drawn on them.
+function paletteTabStops(): string[] {
+  return [...document.querySelectorAll('.rbs-palette-block[tabindex="0"]')].map(
+    (button) => button.querySelector('.rbs-palette-name')?.textContent ?? '',
+  );
+}
+
+test('P in the workspace goes to the palette, and arrow keys choose a block there', async () => {
+  await mountEditor(project);
+  const user = userEvent.setup();
+  act(() => {
+    findBlock('start').focus();
+  });
+
+  await user.keyboard('p');
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'start' }));
+  await user.keyboard('{ArrowDown}{ArrowDown}');
+
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'step 0' }));
+  expect(paletteTabStops()).toEqual(['step 0']);
+});
+
+test('the palette blocks are one Tab stop, and the arrow keys stop at either end', async () => {
+  await mountEditor(project);
+  const user = userEvent.setup();
+  act(() => {
+    screen.getByRole('button', { name: 'start' }).focus();
+  });
+
+  await user.keyboard('{ArrowUp}');
+  expect(paletteTabStops()).toEqual(['start']);
+  await user.keyboard('{End}');
+  const last = paletteTabStops();
+  await user.keyboard('{ArrowDown}');
+
+  expect(paletteTabStops()).toEqual(last);
+  expect(last).not.toEqual(['start']);
+});

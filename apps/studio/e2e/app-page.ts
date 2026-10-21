@@ -13,6 +13,16 @@ export async function openApp(page: Page, path = '/'): Promise<void> {
   await expect(page.getByRole('tree')).toBeVisible();
 }
 
+/** Opens a project file through My Projects, as a user picking it from their computer would. */
+export async function openFile(
+  page: Page,
+  file: { name: string; mimeType: string; buffer: Buffer },
+): Promise<void> {
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.getByRole('menuitem', { name: 'My projects…' }).click();
+  await page.getByLabel('Open a file…').setInputFiles(file);
+}
+
 export function workspace(page: Page): Locator {
   return page.getByRole('tree');
 }
@@ -29,6 +39,31 @@ export function paletteBlocks(page: Page): Locator {
 
 export async function choosePalette(page: Page, name: string): Promise<void> {
   await page.getByRole('region', { name: 'Logic' }).getByRole('button', { name }).click();
+}
+
+// More key presses than the window has spaces or the palette bar has stops.
+const MAX_KEY_PRESSES = 20;
+
+function isFocused(element: Locator): Promise<boolean> {
+  return element.evaluate((node) => node === document.activeElement);
+}
+
+// Presses a key until the element has focus, as a keyboard user would.
+async function pressUntilFocused(page: Page, key: string, element: Locator): Promise<void> {
+  for (let presses = 0; presses < MAX_KEY_PRESSES; presses++) {
+    if (await isFocused(element)) return;
+    await page.keyboard.press(key);
+  }
+  throw new Error(`${key} never reached the element`);
+}
+
+/** With the keyboard alone: F6 to the palette bar, Tab to the palette's chip, Enter, then Tab to its first block (09 §13.1). */
+export async function choosePaletteWithKeys(page: Page, name: string): Promise<void> {
+  const bar = page.getByRole('region', { name: 'Palettes' });
+  await pressUntilFocused(page, 'F6', bar);
+  await pressUntilFocused(page, 'Tab', bar.getByRole('button', { name, exact: true }));
+  await page.keyboard.press('Enter');
+  await pressUntilFocused(page, 'Tab', paletteBlocks(page).first());
 }
 
 /** The middle of an element on the page, after scrolling it into view. */

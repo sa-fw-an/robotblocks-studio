@@ -1,13 +1,15 @@
 import { render, screen, within } from '@testing-library/react';
+import type { ReactNode } from 'react';
 import type { Highlight } from '@rbs/engine';
 import type { BlockId, PlainValue, Project, SentMessage } from '@rbs/plugin-api';
 import appText from '../text/en.json' with { type: 'json' };
 import { listPalettes, makeEditorView, makeFindText } from '../src/index';
-import type { LanguageFiles } from '../src/index';
+import type { EditorViewStore, LanguageFiles } from '../src/index';
 import { AccessProvider } from '../src/access/access-provider';
 import { makeAnnouncer } from '../src/access/announcer';
-import { makeBlockEditor } from '../src/editor/block-editor';
-import type { BlockEditor } from '../src/editor/block-editor';
+import type { Announcer } from '../src/access/announcer';
+import { makeBlockEditor, makeEditorState } from '../src/editor/block-editor';
+import type { BlockEditor, EditorState } from '../src/editor/block-editor';
 import { makeFragments } from '../src/editor/fragments';
 import { makeKeyboardParts } from '../src/editor/keyboard-parts';
 import { PaletteBar } from '../src/editor/palette-bar';
@@ -26,7 +28,12 @@ type FakeRun = {
   highlights: Highlight[];
 };
 
-export type MountedEditor = ToyWorld & { editor: BlockEditor; run: FakeRun; ranStacks: BlockId[] };
+export type MountedEditor = ToyWorld & {
+  editor: BlockEditor;
+  run: FakeRun;
+  ranStacks: BlockId[];
+  changeWords: (chosenWords: LanguageFiles) => void;
+};
 
 function makeFakeRun(): FakeRun & {
   on: (name: string, listener: (message: SentMessage) => void) => void;
@@ -52,40 +59,75 @@ function placeElements(editor: BlockEditor): void {
   if (trashButton !== null) trashButton.getBoundingClientRect = () => DOMRect.fromRect(TRASH_RECT);
 }
 
+type ToyEditorParts = {
+  world: ToyWorld;
+  state: EditorState;
+  view: EditorViewStore;
+  ranStacks: BlockId[];
+};
+
+function makeToyEditor(parts: ToyEditorParts, chosenWords: LanguageFiles): BlockEditor {
+  const { world, ranStacks } = parts;
+  const findText = makeFindText(chosenWords, { ...TOY_TEXT, ...appText });
+  const editorParts = {
+    source: world.source,
+    registry: world.kernel.registry,
+    apiFor: (plugin: string) => world.kernel.apiFor(plugin),
+    findText,
+    palettes: listPalettes(world.kernel, findText),
+    view: parts.view,
+    measureText: (text: string) => text.length * LETTER_WIDTH,
+    runStack: (top: BlockId) => ranStacks.push(top),
+    fragments: makeFragments({
+      setup: world.setup,
+      readProject: () => world.source.read(),
+      storedAssetHashes: () => Promise.resolve(new Set()),
+      reportProblems: () => undefined,
+    }),
+  };
+  return makeBlockEditor(editorParts, parts.state);
+}
+
+function drawEditor(editor: BlockEditor, announcer: Announcer): ReactNode {
+  return (
+    <AccessProvider parts={makeKeyboardParts(editor, announcer)}>
+      <PaletteBar editor={editor} />
+      <Workspace editor={editor} />
+    </AccessProvider>
+  );
+}
+
 /** Mounts the workspace and the palette bar on a project, with the toy plugin and a fake run. Words come from `chosenWords`, then English. */
 export async function mountEditor(
   project: Project,
   chosenWords: LanguageFiles = {},
 ): Promise<MountedEditor> {
   const world = await makeToyWorld(project);
-  const findText = makeFindText(chosenWords, { ...TOY_TEXT, ...appText });
   const run = makeFakeRun();
-  const ranStacks: BlockId[] = [];
-  const editor = makeBlockEditor({
-    source: world.source,
-    registry: world.kernel.registry,
-    apiFor: (plugin) => world.kernel.apiFor(plugin),
-    findText,
-    palettes: listPalettes(world.kernel, findText),
+  const takeDueHighlights = () => run.highlights.splice(0);
+  const parts: ToyEditorParts = {
+    world,
+    state: makeEditorState({ messages: run, takeDueHighlights, source: world.source }),
     view: makeEditorView(),
-    measureText: (text) => text.length * LETTER_WIDTH,
-    runStack: (top) => ranStacks.push(top),
-    messages: run,
-    takeDueHighlights: () => run.highlights.splice(0),
-    fragments: makeFragments({
-      setup: world.setup,
-      readProject: () => world.source.read(),
-      storedAssetHashes: () => Promise.resolve(new Set()),
-    }),
-  });
-  render(
-    <AccessProvider parts={makeKeyboardParts(editor, makeAnnouncer())}>
-      <PaletteBar editor={editor} />
-      <Workspace editor={editor} />
-    </AccessProvider>,
-  );
+    ranStacks: [],
+  };
+  const announcer = makeAnnouncer();
+  const editor = makeToyEditor(parts, chosenWords);
+  const { rerender } = render(drawEditor(editor, announcer));
   placeElements(editor);
-  return { ...world, editor, run, ranStacks };
+  const mounted: MountedEditor = {
+    ...world,
+    editor,
+    run,
+    ranStacks: parts.ranStacks,
+    // As the app does when the language changes: a new editor with new words, on the same state.
+    changeWords(newWords) {
+      mounted.editor = makeToyEditor(parts, newWords);
+      rerender(drawEditor(mounted.editor, announcer));
+      placeElements(mounted.editor);
+    },
+  };
+  return mounted;
 }
 
 /** A block's spoken name starts with its label and values, like "repeat 4", then says its shape and place. */

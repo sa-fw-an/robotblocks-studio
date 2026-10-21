@@ -54,6 +54,8 @@ import asFractionBlock from './blocks/as-fraction';
 import toLetterBlock from './blocks/to-letter';
 import colors from './colors';
 import memory from './memory';
+import { findPrintedLine, startPrintedLine } from './printed-line';
+import { PrintedStatus } from './printed-status';
 
 export default definePlugin({
   blocks: [
@@ -123,4 +125,22 @@ export default definePlugin({
   memory,
   messages: ['printed'],
   triggers: [{ name: 'broadcast' }],
+  pieces: [
+    {
+      name: 'printed',
+      space: 'status.bar',
+      order: 400,
+      label: 'logic.printed',
+      view: PrintedStatus,
+    },
+  ],
+  start(api) {
+    startPrintedLine(api);
+  },
+  run: {
+    // Each Play starts with an empty line, so old output is never mistaken for new (11 §5.1).
+    reset(api) {
+      findPrintedLine(api).show('');
+    },
+  },
 });

@@ -36,6 +36,10 @@ None.
 
 - `logic.broadcast` (`{ name }`): starts every `when-i-receive` stack with that name.
 
+## Pieces
+
+- `logic.printed` in the status bar: the last text a `print` block showed. Play clears it.
+
 ## Memory
 
 - Thread memory: "just for this thread" variables, the inputs of each action call, and the

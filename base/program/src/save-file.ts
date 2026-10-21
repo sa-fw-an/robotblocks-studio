@@ -15,8 +15,8 @@ const MAX_ASSET_BYTES = 20 * MEGABYTE;
 const MAX_ALL_ASSETS_BYTES = 100 * MEGABYTE;
 const MAX_PROJECT_BYTES = 20 * MEGABYTE;
 const MAX_ENTRIES = 1000;
-// A fixed time in every entry, so the same project always makes the same bytes (05 §7.4).
-const ENTRY_TIME = new Date(1980, 0, 1);
+/** A fixed time in every zip entry, so the same project always makes the same bytes (05 §7.4). */
+export const ZIP_ENTRY_TIME = new Date(1980, 0, 1);
 const ZIP_START = [0x50, 0x4b];
 
 /** Packs project.json and its asset files into one `.rbs` save file (05 §7.1). */
@@ -27,7 +27,7 @@ export function writeSaveFile(contents: SaveFileContents): Uint8Array {
     const bytes = contents.assetFiles.get(path);
     if (bytes !== undefined) entries[path] = bytes;
   }
-  return zipSync(entries, { mtime: ENTRY_TIME });
+  return zipSync(entries, { mtime: ZIP_ENTRY_TIME });
 }
 
 function isZip(bytes: Uint8Array): boolean {

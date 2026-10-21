@@ -8,10 +8,13 @@ import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import { fillWords } from '../window/language-files';
 
-/** What the workspace shows about the run: the block each thread runs, and failed blocks with their message (08 §12). */
+/** A failed block's error as the engine sent it. It becomes words when drawn, so it follows the language (06 §13). */
+export type Failure = { blockName: string; code: string; params: PlainObject };
+
+/** What the workspace shows about the run: the block each thread runs, and failed blocks with their error (08 §12). */
 type RunFeedback = {
   running: ReadonlyMap<ThreadId, BlockId>;
-  failures: Record<BlockId, string>;
+  failures: Record<BlockId, Failure>;
 };
 
 /** The run feedback, kept up to date from the engine's messages and highlights. */
@@ -26,34 +29,28 @@ export type RunFeedbackParts = {
   messages: Pick<Kernel['messages'], 'on'>;
   takeDueHighlights: () => Highlight[];
   source: Pick<ProjectSource, 'subscribe' | 'read'>;
-  findText: FindText;
 };
 
-// The kid-friendly words come from the failing block's plugin, or from the base for the engine's own errors (06 §13).
-function failureWords(
-  findText: FindText,
-  blockName: string,
-  code: string,
-  params: PlainObject,
-): string {
-  const plugin = blockName.slice(0, blockName.indexOf('.'));
-  const pluginKey = `${plugin}.errors.${code}`;
+/** The kid-friendly words for a failure: from the failing block's plugin, or from the base for the engine's own errors (06 §13). */
+export function failureWords(findText: FindText, failure: Failure): string {
+  const plugin = failure.blockName.slice(0, failure.blockName.indexOf('.'));
+  const pluginKey = `${plugin}.errors.${failure.code}`;
   const pluginWords = findText(pluginKey);
-  const words = pluginWords === pluginKey ? findText(`editor.errors.${code}`) : pluginWords;
-  return fillWords(words, params);
+  const words = pluginWords === pluginKey ? findText(`editor.errors.${failure.code}`) : pluginWords;
+  return fillWords(words, failure.params);
 }
 
 // Messages carry plain data, so the failure is read field by field (06 §13).
 function readFailure(
   parts: RunFeedbackParts,
   message: SentMessage,
-): { block: BlockId; words: string } | undefined {
+): { block: BlockId; failure: Failure } | undefined {
   const data = message.data;
   if (!isPlainObject(data) || typeof data.block !== 'string' || typeof data.code !== 'string')
     return undefined;
   const blockName = parts.source.read().blocks[data.block]?.name ?? '';
   const params = isPlainObject(data.params) ? data.params : {};
-  return { block: data.block, words: failureWords(parts.findText, blockName, data.code, params) };
+  return { block: data.block, failure: { blockName, code: data.code, params } };
 }
 
 function applyHighlights(
@@ -72,10 +69,10 @@ function applyHighlights(
 export function makeRunFeedback(parts: RunFeedbackParts): RunFeedbackSource {
   const store = createStore<RunFeedback>()(() => ({ running: new Map(), failures: {} }));
   parts.messages.on('run.blockFailed', (message) => {
-    const failure = readFailure(parts, message);
-    if (failure === undefined) return;
+    const failed = readFailure(parts, message);
+    if (failed === undefined) return;
     store.setState((state) => ({
-      failures: { ...state.failures, [failure.block]: failure.words },
+      failures: { ...state.failures, [failed.block]: failed.failure },
     }));
   });
   // An error clears on the next Play; glows clear when the run ends (08 §12).

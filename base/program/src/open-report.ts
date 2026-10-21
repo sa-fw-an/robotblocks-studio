@@ -1,6 +1,7 @@
+import { mouthsOf } from '@rbs/plugin-api';
 import type { BlockId, Project, ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
 import { sortedBlocks } from './block-order';
-import { findDefinition, mouthNamesOf, pluginNameOf } from './placeholders';
+import { findDefinition, pluginNameOf } from './placeholders';
 import type { ProgramSetup } from './program-setup';
 
 // One thing the open check found. The App turns each kind into plain words from its text files (05 §6).
@@ -37,7 +38,7 @@ function findPlaceholderProblem(
   const definition = setup.findBlock(block.name);
   if (definition === undefined) return { kind: 'unknownBlock', block: id, name: block.name };
 
-  const mouths = mouthNamesOf(definition);
+  const mouths = mouthsOf(definition);
   const unknownMouth = Object.keys(block.inside ?? {}).find((mouth) => !mouths.includes(mouth));
   // No mouth problem means the plugin's upgrade failed, which is already reported once.
   return unknownMouth === undefined

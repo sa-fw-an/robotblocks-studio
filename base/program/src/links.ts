@@ -1,4 +1,5 @@
-import type { BlockId, PlainValue, Project, ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
+import { isList } from '@rbs/plugin-api';
+import type { BlockId, Project, ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
 import { withoutField } from './without-field';
 
 // Where a link starts on its parent. `index` is set for one item of a slot that grows (04 §5.5).
@@ -8,10 +9,6 @@ export type LinkSpot =
   | { kind: 'slot'; slot: string; index?: number };
 
 export type Link = { spot: LinkSpot; child: BlockId };
-
-export function isList(value: ProjectSlotValue): value is readonly PlainValue[] {
-  return Array.isArray(value);
-}
 
 export function pluggedBlockId(value: ProjectSlotValue): BlockId | undefined {
   if (typeof value !== 'object' || value === null || isList(value)) return undefined;

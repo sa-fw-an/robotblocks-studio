@@ -1,5 +1,6 @@
+import { isList } from '@rbs/plugin-api';
 import type { BlockId, Project, ProjectBlock, ProjectSlotValue, Stack } from '@rbs/plugin-api';
-import { isList, markStack } from './links';
+import { markStack } from './links';
 import { pluginNameOf } from './placeholders';
 import type { ProgramSetup } from './program-setup';
 import { writeProjectFile } from './write-project-file';

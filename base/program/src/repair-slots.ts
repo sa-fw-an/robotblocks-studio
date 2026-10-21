@@ -1,4 +1,4 @@
-import { readFraction } from '@rbs/plugin-api';
+import { isList, readFraction } from '@rbs/plugin-api';
 import type {
   BlockId,
   Project,
@@ -7,7 +7,7 @@ import type {
   SlotDefinition,
 } from '@rbs/plugin-api';
 import { sortedBlocks } from './block-order';
-import { isList, pluggedBlockId } from './links';
+import { pluggedBlockId } from './links';
 import type { OpenProblem } from './open-report';
 import { findDefinition } from './placeholders';
 import type { ProgramSetup } from './program-setup';
