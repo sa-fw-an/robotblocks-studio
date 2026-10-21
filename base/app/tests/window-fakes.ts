@@ -23,33 +23,33 @@ type FakeMessages = ReturnType<typeof makeFakeMessages>;
 export function makeFakeEngine(messages: FakeMessages) {
   let status: RunStatus = 'stopped';
   const calls: (string | number | undefined)[][] = [];
-  function become(next: RunStatus, message: string): void {
+  function become(call: (string | number)[], next: RunStatus, message: string): void {
+    calls.push(call);
     status = next;
     messages.send(message);
   }
   const engine: RunEngine = {
     status: () => status,
     play: (seed) => {
-      calls.push(['play', seed]);
-      become('running', 'run.started');
+      become(['play', seed], 'running', 'run.started');
       return Promise.resolve();
     },
     step: (seed) => {
-      calls.push(['step', seed]);
-      become('paused', 'run.paused');
+      become(['step', seed], 'paused', 'run.paused');
+      return Promise.resolve();
+    },
+    clickStack: (top, seed) => {
+      become(['clickStack', top, seed], 'running', 'run.started');
       return Promise.resolve();
     },
     stop: () => {
-      calls.push(['stop']);
-      become('stopped', 'run.stopped');
+      become(['stop'], 'stopped', 'run.stopped');
     },
     pause: () => {
-      calls.push(['pause']);
-      become('paused', 'run.paused');
+      become(['pause'], 'paused', 'run.paused');
     },
     resume: () => {
-      calls.push(['resume']);
-      become('running', 'run.resumed');
+      become(['resume'], 'running', 'run.resumed');
     },
     setSlow: (seconds) => {
       calls.push(['setSlow', seconds]);
