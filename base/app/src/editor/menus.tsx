@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { KeyboardEvent } from 'react';
 import type { BlockId, Position } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
+import { useFocusReturn } from '../focus-return';
 import { copyToClipboard, deleteBlocks, duplicateBlocks, pasteClipboard } from './block-actions';
 import type { BlockEditor } from './block-editor';
 import { goHome } from './pan-zoom';
@@ -111,6 +112,7 @@ function moveFocus(event: KeyboardEvent<HTMLDivElement>): void {
 // A normal list with arrow-key focus; Escape closes it (08 §10).
 function Menu(props: { label: string; at: Position; items: MenuItem[]; close: () => void }) {
   const list = useRef<HTMLDivElement>(null);
+  useFocusReturn();
   useEffect(() => {
     list.current?.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus();
   }, []);

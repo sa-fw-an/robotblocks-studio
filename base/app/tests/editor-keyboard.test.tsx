@@ -73,3 +73,33 @@ test('an Escape that closes a menu is marked as used, so the window does not als
   expect(wasLeftForOthers).toBe(false);
   expect(screen.queryByRole('menu')).toBeNull();
 });
+
+test('focus goes back to the slot when its picker closes', async () => {
+  await mountEditor(project);
+  const slot = screen.getByRole('button', { name: /^far: 1/ });
+  const user = userEvent.setup();
+
+  act(() => {
+    slot.focus();
+  });
+  await user.keyboard('{Enter}');
+  expect(screen.getByRole('dialog', { name: 'far' })).toBeTruthy();
+  await user.keyboard('{Escape}');
+
+  expect(screen.queryByRole('dialog', { name: 'far' })).toBeNull();
+  expect(document.activeElement).toBe(slot);
+});
+
+test('focus goes back to the block when its menu closes', async () => {
+  await mountEditor(project);
+  const block = findBlock('step 1');
+  act(() => {
+    block.focus();
+  });
+
+  await userEvent.setup().keyboard('{Shift>}{F10}{/Shift}');
+  expect(screen.getByRole('menu')).toBeTruthy();
+  fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' });
+
+  expect(document.activeElement).toBe(block);
+});

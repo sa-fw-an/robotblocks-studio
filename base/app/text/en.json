@@ -203,14 +203,12 @@
     }
   },
   "editor": {
-    "workspace": "Workspace",
     "palettes": "Palettes",
     "search": "Search blocks",
     "searchResults": "Search results",
     "yes": "yes",
     "no": "no",
     "file": "file",
-    "picker": "Choose a value",
     "close": "Close",
     "trash": "Trash",
     "trashEmpty": "The trash is empty.",
@@ -244,7 +242,8 @@
       "restore": "Restore blocks",
       "duplicate": "Duplicate blocks",
       "paste": "Paste blocks",
-      "tidy": "Tidy up"
+      "tidy": "Tidy up",
+      "setSlot": "Change value"
     },
     "errors": {
       "pluginBug": "Something went wrong inside this block.",

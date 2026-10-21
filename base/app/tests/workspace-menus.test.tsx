@@ -86,13 +86,18 @@ test('copy and paste in the workspace add a copy with new ids as one edit step',
   expect(pasted?.top).not.toBe('a2');
 });
 
-test('tapping a slot opens the place for its picker', async () => {
+test('tapping a slot opens its picker, and a picked value is one edit step', async () => {
   const mounted = await mountEditor(project);
 
   fireEvent.click(screen.getByRole('button', { name: 'far: 1' }));
+  const picker = screen.getByRole('dialog', { name: 'far' });
+  fireEvent.click(within(picker).getByRole('button', { name: '7' }));
+  fireEvent.click(within(picker).getByRole('button', { name: 'OK' }));
 
-  expect(mounted.editor.view.getState().openPicker).toEqual({ block: 'a1', slot: 'far' });
-  expect(screen.getByTestId('picker-mount').dataset.slotType).toBe('number');
+  expect(mounted.source.read().blocks.a1?.slots?.far).toBe(7);
+  expect(screen.queryByRole('dialog', { name: 'far' })).toBeNull();
+  mounted.source.undo();
+  expect(mounted.source.read().blocks.a1?.slots?.far).toBe(1);
 });
 
 test('a "belongs inside" block shows a warning badge with its message', async () => {

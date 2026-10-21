@@ -4,6 +4,7 @@ import { useStore } from 'zustand';
 import type { Registry } from '@rbs/kernel';
 import type { PickerProps, PlainValue } from '@rbs/plugin-api';
 import type { EditorViewStore, SlotPlace } from '../editor-view';
+import { useFocusReturn } from '../focus-return';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import { findOpenSlot } from './open-slot';
@@ -40,6 +41,7 @@ function OpenPicker({ place, openSlot, Picker, close, findText, ...host }: OpenP
   // Measured once, when the picker opens.
   const [slotBox] = useState(() => host.findSlotBox(place));
   const lastPreview = useRef<{ value: PlainValue } | undefined>(undefined);
+  useFocusReturn();
   const findOptionWord = (id: string) => findText(`${openSlot.blockName}.options.${id}`);
 
   function commit(value: PlainValue): void {

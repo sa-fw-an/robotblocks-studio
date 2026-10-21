@@ -245,14 +245,6 @@
   min-height: 44px;
 }
 
-.rbs-picker-mount {
-  position: absolute;
-  padding: 8px;
-  border: 1px solid var(--ui-border);
-  border-radius: 8px;
-  background: var(--ui-panel);
-}
-
 .rbs-palette-bar {
   display: flex;
   flex-direction: column;
