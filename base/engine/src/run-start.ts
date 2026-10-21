@@ -13,7 +13,7 @@ export async function prepareRun(state: EngineState): Promise<void> {
   );
 }
 
-// Thread ids and turns start again on every run; a clicked stack keeps memory and seed (06 §3).
+// Thread ids, turns and the random numbers start again on every run (06 §3).
 export function clearThreads(state: EngineState, seed: number): void {
   state.threads.clear();
   state.nextThreadId = 1;
@@ -21,13 +21,12 @@ export function clearThreads(state: EngineState, seed: number): void {
   state.currentTime = 0;
   state.latestTime = 0;
   state.failureCounts.clear();
-  state.seed ??= seed;
-  state.random = createRandom(state.seed);
+  state.seed = seed;
+  state.random = createRandom(seed);
 }
 
 // Play's steps 3 to 7: clear, reset, start the Play stacks in stack order (06 §3).
 export function startPlayRun(state: EngineState, seed: number, isHeadless: boolean): void {
-  state.seed = seed;
   clearThreads(state, seed);
   state.sharedMemory = makeSharedMemory(state.memories);
   for (const plugin of state.plugins) {
