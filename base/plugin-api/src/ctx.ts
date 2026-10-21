@@ -1,3 +1,4 @@
+import type { ProgramApi } from './api';
 import type { PluginMemory } from './memory';
 import type { PlainObject, PlainValue } from './plain-value';
 import type { BlockId } from './project';
@@ -56,6 +57,8 @@ export type BlockCtx<Slots extends SlotDefinitions = SlotDefinitions> = {
   startThread(top: BlockId, options?: StartThreadOptions): ThreadId;
   /** Ends another thread. */
   stopThread(id: ThreadId): void;
+  /** The project: read it, or change it with edit steps (06 §15). */
+  readonly program: ProgramApi;
   /** Pauses the whole program, like a breakpoint (06 §11). */
   pause(): void;
   /** Stops this thread with a kind error. The code picks the words from the plugin's text files (06 §13). */
