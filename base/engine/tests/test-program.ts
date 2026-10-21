@@ -1,5 +1,6 @@
 import type { BlockId, PluginApi, Project, ProjectBlock, ServiceName } from '@rbs/plugin-api';
-import type { EnginePlugin, RunMessage, RunParts } from '../src/index';
+import { createEngine, createTestClock } from '../src/index';
+import type { Engine, EnginePlugin, RunMessage, RunParts, TestClock } from '../src/index';
 import { testPlugin } from './test-plugin';
 
 // A hand-built project: the blocks, and the stack tops in stack order.
@@ -47,6 +48,20 @@ export function makeRunParts(
   const readProject = typeof project === 'function' ? project : () => project;
   const plugins: EnginePlugin[] = [{ name: 'test', contents: testPlugin }, ...extraPlugins];
   return { plugins, readProject, apiFor: () => makeApi(readProject) };
+}
+
+export type LiveTest = { engine: Engine; clock: TestClock; messages: RunMessage[] };
+
+export function makeLiveEngine(parts: RunParts): LiveTest {
+  const clock = createTestClock();
+  const messages: RunMessage[] = [];
+  const engine = createEngine({
+    ...parts,
+    sendMessage: (message) => messages.push(message),
+    clock,
+    timer: clock,
+  });
+  return { engine, clock, messages };
 }
 
 export function saidWords(messages: readonly RunMessage[]): unknown[] {

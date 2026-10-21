@@ -64,6 +64,18 @@ export function findPlayStacks(state: EngineState): BlockId[] {
     .map((stack) => stack.top);
 }
 
+// An outside trigger stack keeps a run listening after all threads end (06 §6.1).
+export function isListening(state: EngineState): boolean {
+  return listStartStacks(state).some((stack) => {
+    const trigger = stack.definition.trigger;
+    return typeof trigger === 'object' && state.outsideTriggers.has(trigger.on);
+  });
+}
+
+export function isToolStack(state: EngineState, top: BlockId): boolean {
+  return triggerOf(state, top) === 'tool';
+}
+
 export function readThreadName(state: EngineState, top: BlockId): string {
   if (triggerOf(state, top) === undefined) return '';
   const name = state.readProject().blocks[top]?.slots?.name;

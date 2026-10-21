@@ -14,7 +14,7 @@ export async function prepareRun(state: EngineState): Promise<void> {
 }
 
 // Thread ids and turns start again on every run; a clicked stack keeps memory and seed (06 §3).
-function clearThreads(state: EngineState, seed: number): void {
+export function clearThreads(state: EngineState, seed: number): void {
   state.threads.clear();
   state.nextThreadId = 1;
   state.nextTurn = 1;

@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { runHeadless } from '../src/index';
-import { makeProject, makeRunParts, saidWords } from './test-program';
+import { makeLiveEngine, makeProject, makeRunParts, saidWords } from './test-program';
 
 test('Play threads get fresh thread memory from memory.ts, made for their own thread', async () => {
   const project = makeProject(
@@ -35,6 +35,54 @@ test('a started thread copies only the copyFromStarter fields from the thread th
   const result = await runHeadless(makeRunParts(project), { seed: 1 });
 
   expect(saidWords(result.messages)).toEqual([{ mood: 'excited', stack: 'r1' }]);
+});
+
+const totalProject = makeProject(
+  {
+    s1: { name: 'test.start', inside: { do: 'a1' } },
+    a1: { name: 'test.addToTotal' },
+    c1: { name: 'test.addToTotal' },
+  },
+  ['s1', 'c1'],
+);
+
+test('shared memory is made fresh on every Play', async () => {
+  const { engine, clock, messages } = makeLiveEngine(makeRunParts(totalProject));
+  await engine.play(1);
+  clock.advance(0);
+  await engine.play(1);
+  clock.advance(0);
+
+  expect(saidWords(messages)).toEqual([1, 1]);
+});
+
+test('shared memory is kept for a clicked stack', async () => {
+  const { engine, clock, messages } = makeLiveEngine(makeRunParts(totalProject));
+  await engine.play(1);
+  clock.advance(1);
+  await engine.clickStack('c1', 1);
+  clock.advance(0);
+
+  expect(saidWords(messages)).toEqual([1, 2]);
+});
+
+test('a clicked stack gets default thread memory: it has no starter', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'a1' } },
+      a1: { name: 'test.setMood', slots: { mood: 'grumpy' }, next: 'a2' },
+      a2: { name: 'test.wait', slots: { seconds: 5 } },
+      c1: { name: 'test.sayMemory' },
+    },
+    ['s1', 'c1'],
+  );
+  const { engine, clock, messages } = makeLiveEngine(makeRunParts(project));
+  await engine.play(1);
+  clock.advance(0);
+  await engine.clickStack('c1', 1);
+  clock.advance(0.1);
+
+  expect(saidWords(messages)).toEqual([{ mood: 'calm', stack: 'c1' }]);
 });
 
 test("a block can only use its own plugin's memory", async () => {
