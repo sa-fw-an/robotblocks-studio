@@ -3,6 +3,7 @@ import type { Highlight } from '@rbs/engine';
 import type { BlockId, PlainValue, Project, SentMessage } from '@rbs/plugin-api';
 import appText from '../text/en.json' with { type: 'json' };
 import { listPalettes, makeEditorView, makeFindText } from '../src/index';
+import type { LanguageFiles } from '../src/index';
 import { AccessProvider } from '../src/access/access-provider';
 import { makeAnnouncer } from '../src/access/announcer';
 import { makeBlockEditor } from '../src/editor/block-editor';
@@ -51,10 +52,13 @@ function placeElements(editor: BlockEditor): void {
   if (trashButton !== null) trashButton.getBoundingClientRect = () => DOMRect.fromRect(TRASH_RECT);
 }
 
-/** Mounts the workspace and the palette bar on a project, with the toy plugin and a fake run. */
-export async function mountEditor(project: Project): Promise<MountedEditor> {
+/** Mounts the workspace and the palette bar on a project, with the toy plugin and a fake run. Words come from `chosenWords`, then English. */
+export async function mountEditor(
+  project: Project,
+  chosenWords: LanguageFiles = {},
+): Promise<MountedEditor> {
   const world = await makeToyWorld(project);
-  const findText = makeFindText({ ...TOY_TEXT, ...appText }, { ...TOY_TEXT, ...appText });
+  const findText = makeFindText(chosenWords, { ...TOY_TEXT, ...appText });
   const run = makeFakeRun();
   const ranStacks: BlockId[] = [];
   const editor = makeBlockEditor({

@@ -3,7 +3,7 @@ import { cleanup, screen, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { drawOutline } from '../src/editor/outline';
 import type { OutlinePlan } from '../src/editor/outline';
-import { makeToyProject } from './editor-test-base';
+import { TOY_TEXT, makeToyProject } from './editor-test-base';
 import { blockNameOf, findBlock, mountEditor } from './editor-mount';
 
 afterEach(cleanup);
@@ -103,6 +103,19 @@ test('a holder with two mouths shows a label row for each mouth', async () => {
     row.getAttribute('data-words'),
   );
   expect(rows).toEqual(expect.arrayContaining(['if', 'then', 'else']));
+});
+
+test('A pseudo-language with reversed word order lays out correctly', async () => {
+  const repeat = { label: 'times many it do', slots: { times: 'times' } };
+  await mountEditor(everyShape, { toy: { ...TOY_TEXT.toy, repeat } });
+
+  const block = findBlock('times many it do 3');
+  const label = block.querySelector(`[data-words="${repeat.label}"]`);
+  const valueBox = within(block).getByRole('button', { name: /^times: 3/ });
+
+  expect(label).not.toBeNull();
+  // Text is 8 px a letter here, so the value box starts after the whole label, down the right edge.
+  expect(parseFloat(valueBox.style.left)).toBeGreaterThanOrEqual(8 * repeat.label.length);
 });
 
 const PLANS: OutlinePlan[] = [
