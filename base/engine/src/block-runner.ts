@@ -181,8 +181,9 @@ function* runBlocks(run: StackRun, first: BlockId | undefined): MayPause<Signal 
 
 function listChain(run: StackRun, first: BlockId | undefined): BlockId[] {
   const ids: BlockId[] = [];
-  for (let id = first; id !== undefined; id = run.state.readProject().blocks[id]?.next)
+  for (let id = first; id !== undefined; id = run.state.readProject().blocks[id]?.next) {
     ids.push(id);
+  }
   return ids;
 }
 
