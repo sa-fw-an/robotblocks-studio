@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { defineBlock } from '@rbs/plugin-api';
 import type { Project } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
-import { makeFindText } from '../src/index';
+import { makeAnnouncer, makeFindText } from '../src/index';
 import { BASE_ENGLISH } from '../src/window/language-files';
 import { RunControls } from '../src/window/RunControls';
 import { connectRun } from '../src/window/run-source';
@@ -23,8 +23,17 @@ function showControls(project: Project = makeStartProject()) {
     readProject: () => project,
     findBlock: (fullName) => (fullName === 'sea.start' ? START : undefined),
   });
-  render(<RunControls run={run} engine={engine} slowSeconds={0.5} findText={findText} />);
-  return { calls };
+  const announcer = makeAnnouncer();
+  render(
+    <RunControls
+      run={run}
+      engine={engine}
+      slowSeconds={0.5}
+      announcer={announcer}
+      findText={findText}
+    />,
+  );
+  return { calls, announcer };
 }
 
 test('Play starts a run, and Pause shows only while running', async () => {
@@ -59,11 +68,14 @@ test('Stop always works, even when nothing runs', () => {
 });
 
 test('Play with no Start block shows a short hint instead of doing nothing', async () => {
-  showControls({ ...makeStartProject(), stacks: [] });
+  const { announcer } = showControls({ ...makeStartProject(), stacks: [] });
 
   fireEvent.click(screen.getByRole('button', { name: 'Play' }));
 
   expect(await screen.findByText('Add a Start block, then press Play.')).toBeTruthy();
+  await waitFor(() => {
+    expect(announcer.read().polite).toBe('Add a Start block, then press Play.');
+  });
 });
 
 test('the Slow switch hands the Engine the slow speed, and Normal takes it away', () => {

@@ -1,6 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import type { RunStatus } from '@rbs/engine';
+import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import { Icon, IconButton } from './icons';
 import type { RunEngine, RunSource } from './run-source';
@@ -10,6 +11,7 @@ type RunControlsProps = {
   engine: RunEngine;
   // From the `app.slowSpeed` user setting (09 §12).
   slowSeconds: number;
+  announcer: Announcer;
   findText: FindText;
 };
 
@@ -63,18 +65,26 @@ function PauseButton({ status, engine, findText }: PauseButtonProps): ReactNode 
   );
 }
 
+// Play with no Start stack shows a hint, also said out loud through the app's one announcer (09 §5, §13.1).
+function usePlay({ run, announcer, findText }: RunControlsProps) {
+  const [needsStartHint, setNeedsStartHint] = useState(false);
+  async function pressPlay(): Promise<void> {
+    const hasStarted = await run.play();
+    setNeedsStartHint(!hasStarted);
+    if (!hasStarted) announcer.announce(findText('window.noStartHint'));
+  }
+  return { needsStartHint, pressPlay };
+}
+
 /** Play, Stop, Pause or Resume, Step and the Normal/Slow switch: the `toolbar.run` space (09 §3, §5). */
-export function RunControls({ run, engine, slowSeconds, findText }: RunControlsProps): ReactNode {
+export function RunControls(props: RunControlsProps): ReactNode {
+  const { run, engine, slowSeconds, findText } = props;
   const { status } = useSyncExternalStore(run.subscribe, run.read);
   const [isSlow, setIsSlow] = useState(false);
-  const [needsStartHint, setNeedsStartHint] = useState(false);
+  const { needsStartHint, pressPlay } = usePlay(props);
   useEffect(() => {
     engine.setSlow(isSlow ? slowSeconds : undefined);
   }, [engine, isSlow, slowSeconds]);
-
-  async function pressPlay(): Promise<void> {
-    setNeedsStartHint(!(await run.play()));
-  }
 
   return (
     <div

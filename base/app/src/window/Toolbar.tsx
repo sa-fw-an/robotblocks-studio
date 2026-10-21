@@ -1,7 +1,7 @@
 import type { Registry } from '@rbs/kernel';
 import type { ReactNode } from 'react';
+import type { Announcer } from '../access/announcer';
 import type { ProjectSource } from '../project-source';
-import type { AppStorage } from '../storage';
 import { IconButton } from './icons';
 import { listPieces } from './piece-order';
 import { SharedSpaceItems } from './PieceView';
@@ -22,21 +22,22 @@ export type ToolbarProps = {
   engine: RunEngine;
   slowSeconds: number;
   project: ProjectSource;
-  storage: AppStorage;
+  announcer: Announcer;
   registry: Pick<Registry, 'pieces'>;
   parts: PieceParts;
   menu: ReactNode;
+  saveStatus: ReactNode;
   openSettings: () => void;
 };
 
-function startItems({ menu, project, storage, parts }: ToolbarProps): BuiltInItem[] {
+function startItems({ menu, project, saveStatus, parts }: ToolbarProps): BuiltInItem[] {
   const { findText } = parts;
   return [
     { order: MENU_ORDER, name: 'menu', view: menu },
     {
       order: TITLE_ORDER,
       name: 'title',
-      view: <ProjectTitle project={project} storage={storage} findText={findText} />,
+      view: <ProjectTitle project={project} saveStatus={saveStatus} findText={findText} />,
     },
     {
       order: UNDO_REDO_ORDER,
@@ -78,6 +79,7 @@ export function Toolbar(props: ToolbarProps): ReactNode {
         run={props.run}
         engine={props.engine}
         slowSeconds={props.slowSeconds}
+        announcer={props.announcer}
         findText={parts.findText}
       />
       <div className="rbs-toolbar-end">

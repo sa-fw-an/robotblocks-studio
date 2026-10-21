@@ -1,6 +1,7 @@
 import type { Kernel } from '@rbs/kernel';
 import { useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
+import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import type { AppStorage } from '../storage';
@@ -34,8 +35,11 @@ export type AppWindowProps = {
   findText: FindText;
   // Each language the base has words for, by code, with its name in that language (09 §9.1).
   languages: Readonly<Record<string, string>>;
-  // The app menu (New, Open, Save…), the palette bar and the workspace come from other App parts.
+  // The app's one screen-reader voice (09 §13.1).
+  announcer: Announcer;
+  // The app menu (New, Open, Save…), the save state under the title, the palette bar and the workspace come from other App parts.
   menu: ReactNode;
+  saveStatus: ReactNode;
   palettes: ReactNode;
   workspace: ReactNode;
 };
@@ -65,6 +69,17 @@ function useBaseSettings(props: AppWindowProps): BaseSettingValues {
   return settings;
 }
 
+// The settings screen lists the App's own sections, then one per plugin (09 §12).
+function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
+  const { kernel } = props;
+  const sections = listSettingSections(
+    listBaseSettings(Object.keys(props.languages)),
+    kernel.registry.settings,
+    kernel.plugins,
+  );
+  return <SettingsScreen {...props} sections={sections} />;
+}
+
 /** The whole window: its nine named spaces, filled by the base, the editor and the plugins' pieces (09 §3). */
 export function AppWindow(props: AppWindowProps): ReactNode {
   const { kernel, findText } = props;
@@ -74,11 +89,6 @@ export function AppWindow(props: AppWindowProps): ReactNode {
   const settings = useBaseSettings(props);
   useWindowKeys(rootRef, props);
   const parts: PieceParts = { kernel, findText };
-  const sections = listSettingSections(
-    listBaseSettings(Object.keys(props.languages)),
-    kernel.registry.settings,
-    kernel.plugins,
-  );
 
   return (
     <div ref={rootRef} className="rbs-window">
@@ -96,9 +106,8 @@ export function AppWindow(props: AppWindowProps): ReactNode {
       <WindowMiddle {...props} registry={kernel.registry} parts={parts} />
       <StatusBar {...props} pieces={listPieces(kernel.registry, 'status.bar')} parts={parts} />
       {isSettingsOpen && (
-        <SettingsScreen
+        <Settings
           {...props}
-          sections={sections}
           close={() => {
             setIsSettingsOpen(false);
           }}
