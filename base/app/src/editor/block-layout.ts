@@ -1,0 +1,170 @@
+import type { BlockId, ProjectBlock, Stack } from '@rbs/plugin-api';
+import type { BlockLook } from '../block-looks';
+import { readBlockForm } from './block-form';
+import type { BlockForm } from './block-form';
+import {
+  ARM_WIDTH,
+  BLOCK_FONT_SIZE,
+  END_POINT_DEPTH,
+  FOOT_HEIGHT,
+  MIN_BODY_WIDTH,
+  PLUG_WIDTH,
+  ROW_HEIGHT,
+  SLOT_NAME_FONT_SIZE,
+  START_CAP_HEIGHT,
+  TEXT_PADDING,
+} from './geometry';
+import type { BlockBox, LayoutParts, StackLayout } from './layout-types';
+import { drawOutline } from './outline';
+import { listChain } from './project-places';
+import { layoutSlots } from './slot-layout';
+import type { SlotColumn } from './slot-layout';
+
+type Size = { width: number; height: number };
+type Layout = LayoutParts & { boxes: BlockBox[] };
+type Place = { x: number; y: number; depth: number; isInSlot: boolean };
+type MouthColumn = {
+  places: BlockBox['mouths'];
+  plan: { top: number; bottom: number }[];
+  width: number;
+  bottom: number;
+};
+
+function widest(layout: Layout, words: readonly string[], fontSize: number): number {
+  return Math.max(0, ...words.map((word) => layout.measureText(word, fontSize)));
+}
+
+// One block of the project, read once: its data, form, look and label.
+type Reading = {
+  id: BlockId;
+  block: ProjectBlock;
+  form: BlockForm;
+  look: BlockLook | undefined;
+  label: string;
+};
+
+function readBlock(layout: Layout, id: BlockId, isInSlot: boolean): Reading {
+  const block = layout.project.blocks[id];
+  if (block === undefined) throw new Error(`There is no block with the id ${id}`);
+  const look = layout.findLook(block.name);
+  const form = readBlockForm((name) => layout.findLook(name)?.definition, block, isInSlot);
+  // A placeholder is labelled with its full name (08 §4.4).
+  return { id, block, form, look, label: look?.text.label ?? block.name };
+}
+
+// The words sit on the left and the block is as wide as they need, down to a minimum (08 §4.2).
+function measureBody(layout: Layout, { form, look, label }: Reading): number {
+  const slotNames = Object.keys(form.slots).map((slot) => look?.text.slots[slot] ?? slot);
+  const nameWidth =
+    slotNames.length >= 2 ? widest(layout, slotNames, SLOT_NAME_FONT_SIZE) + TEXT_PADDING : 0;
+  const labelWidth = layout.measureText(label, BLOCK_FONT_SIZE) + 2 * TEXT_PADDING + nameWidth;
+  const mouthLabels = Object.values(look?.text.mouths ?? {});
+  const mouthWidth = widest(layout, mouthLabels, BLOCK_FONT_SIZE) + 2 * TEXT_PADDING;
+  const plug = form.shape === 'value' || form.shape === 'yes-no' ? PLUG_WIDTH : 0;
+  return plug + Math.max(MIN_BODY_WIDTH, labelWidth, mouthWidth);
+}
+
+// Each mouth grows with the stack inside it; with two or more, each has its own label row (08 §4.2).
+function layoutMouths(layout: Layout, { block, form, look }: Reading, place: Place): MouthColumn {
+  const column: MouthColumn = { places: [], plan: [], width: 0, bottom: place.y };
+  const innerPlace = { ...place, x: place.x + ARM_WIDTH, depth: place.depth + 1 };
+  for (const mouth of form.mouths) {
+    const label = look?.text.mouths[mouth];
+    const labelY = column.bottom;
+    if (label !== undefined) column.bottom += ROW_HEIGHT;
+    const inner = layoutChain(layout, block.inside?.[mouth], { ...innerPlace, y: column.bottom });
+    // An empty mouth keeps a minimum height, so there is a place to drop (08 §4.2).
+    const height = Math.max(ROW_HEIGHT, inner.height);
+    column.places.push({ mouth, x: innerPlace.x, y: column.bottom, label, labelY });
+    column.plan.push({ top: column.bottom, bottom: column.bottom + height });
+    column.bottom += height;
+    column.width = Math.max(column.width, ARM_WIDTH + inner.width);
+  }
+  return column;
+}
+
+// A foot closes the last mouth; Start and End end in a point (04 §4).
+function heightBelowMouths(form: BlockForm): number {
+  const foot = form.mouths.length > 0 ? FOOT_HEIGHT : 0;
+  const point = form.shape === 'start' || form.shape === 'end' ? END_POINT_DEPTH : 0;
+  return foot + point;
+}
+
+type Measured = {
+  bodyWidth: number;
+  capHeight: number;
+  size: Size;
+  slots: SlotColumn;
+  mouths: MouthColumn;
+};
+
+function makeBox(reading: Reading, place: Place, measured: Measured): BlockBox {
+  const { bodyWidth, capHeight, size, slots, mouths } = measured;
+  const plan = mouths.plan.map((space) => ({
+    top: space.top - place.y,
+    bottom: space.bottom - place.y,
+  }));
+  const shape = reading.form.shape;
+  return {
+    id: reading.id,
+    x: place.x,
+    y: place.y,
+    ...size,
+    bodyWidth,
+    shape,
+    depth: place.depth,
+    label: reading.label,
+    labelY: place.y + capHeight,
+    look: reading.look,
+    outline: drawOutline({
+      shape,
+      bodyWidth,
+      height: size.height,
+      sockets: slots.sockets,
+      mouths: plan,
+    }),
+    slots: slots.boxes,
+    mouths: mouths.places,
+  };
+}
+
+function layoutBlock(layout: Layout, id: BlockId, place: Place): Size {
+  const reading = readBlock(layout, id, place.isInSlot);
+  const bodyWidth = measureBody(layout, reading);
+  const capHeight = reading.form.shape === 'start' ? START_CAP_HEIGHT : 0;
+  const corner = {
+    left: place.x + bodyWidth - PLUG_WIDTH,
+    top: place.y + capHeight,
+    blockTop: place.y,
+  };
+  const slots = layoutSlots(layout, reading, corner, (child, x, y) =>
+    layoutBlock(layout, child, { x, y, depth: place.depth + 1, isInSlot: true }),
+  );
+  const mouthsTop = place.y + capHeight + Math.max(ROW_HEIGHT, slots.height);
+  const mouths = layoutMouths(layout, reading, { ...place, y: mouthsTop });
+  const size = {
+    width: Math.max(bodyWidth, bodyWidth - PLUG_WIDTH + slots.width, mouths.width),
+    height: mouths.bottom - place.y + heightBelowMouths(reading.form),
+  };
+  layout.boxes.push(makeBox(reading, place, { bodyWidth, capHeight, size, slots, mouths }));
+  return size;
+}
+
+function layoutChain(layout: Layout, first: BlockId | undefined, place: Place): Size {
+  const size: Size = { width: 0, height: 0 };
+  for (const id of listChain(layout.project.blocks, first)) {
+    const block = layoutBlock(layout, id, { ...place, y: place.y + size.height });
+    size.height += block.height;
+    size.width = Math.max(size.width, block.width);
+  }
+  return size;
+}
+
+/** Lays out one stack at 100%: blocks are laid out once, and zoom is only a CSS scale (08 §7). */
+export function layoutStack(parts: LayoutParts, stack: Stack): StackLayout {
+  const layout: Layout = { ...parts, boxes: [] };
+  const size = layoutChain(layout, stack.top, { x: 0, y: 0, depth: 1, isInSlot: false });
+  // Outer blocks first, so the blocks inside them are drawn on top.
+  const boxes = layout.boxes.toSorted((first, second) => first.depth - second.depth);
+  return { top: stack.top, x: stack.x, y: stack.y, ...size, boxes };
+}

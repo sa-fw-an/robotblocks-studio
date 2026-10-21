@@ -1,0 +1,146 @@
+import type { CSSProperties } from 'react';
+import type { BlockLook } from '../block-looks';
+import { blockColorVariables, uiColorVariable } from '../themes/theme';
+import type { BlockActions } from './block-view';
+import { NOTCH_DEPTH, PLUG_WIDTH, ROW_HEIGHT, TEXT_PADDING } from './geometry';
+import type { BlockBox, SlotBox } from './layout-types';
+import { shortText } from './slot-text';
+
+/** Colours come only from the theme's CSS variables. A placeholder is grey (08 §4.1, §4.4). */
+export function outlineStyle(look: BlockLook | undefined, isRunning: boolean): CSSProperties {
+  if (look === undefined) {
+    return {
+      fill: `var(${uiColorVariable('border')})`,
+      stroke: `var(${uiColorVariable('muted')})`,
+    };
+  }
+  const colors = blockColorVariables(look.colorName);
+  const glow = isRunning ? `drop-shadow(0 0 6px var(${colors.highlight}))` : undefined;
+  return { fill: `var(${colors.fill})`, stroke: `var(${colors.stroke})`, filter: glow };
+}
+
+/** A slot's short name, small beside it inside the block, when the block has two or more slots (04 §9.1). */
+export function SlotName(props: { box: BlockBox; slot: SlotBox }) {
+  const { box, slot } = props;
+  if (slot.name === undefined) return null;
+  const right = box.width - box.bodyWidth + PLUG_WIDTH + TEXT_PADDING;
+  return (
+    <span className="rbs-slot-name" style={{ top: slot.y - box.y, right }}>
+      {slot.name}
+    </span>
+  );
+}
+
+/** A typed value as a value box: square corners, a plug, the value in the middle. A tap opens its picker (04 §9.1, 08 §6.1). */
+export function ValueBox(props: {
+  box: BlockBox;
+  slot: SlotBox;
+  isTarget: boolean;
+  actions: BlockActions;
+}) {
+  const { box, slot, isTarget, actions } = props;
+  if (slot.plugged !== undefined) return null;
+  return (
+    <button
+      type="button"
+      className={isTarget ? 'rbs-value-box is-target' : 'rbs-value-box'}
+      style={{ left: slot.x - box.x, top: slot.y - box.y, width: slot.boxWidth }}
+      aria-label={`${slot.name ?? slot.slot}: ${slot.fullText}`}
+      title={slot.fullText}
+      data-slot={slot.slot}
+      onPointerDown={(event) => {
+        event.stopPropagation();
+      }}
+      onClick={() => {
+        actions.onSlotTap(box, slot);
+      }}
+    >
+      <ValueBoxDrawing box={box} slot={slot} />
+    </button>
+  );
+}
+
+function ValueBoxDrawing(props: { box: BlockBox; slot: SlotBox }) {
+  const { box, slot } = props;
+  const outline = {
+    fill: `var(${uiColorVariable('panel')})`,
+    stroke: outlineStyle(box.look, false).stroke,
+  };
+  return (
+    <>
+      <svg width={slot.boxWidth} height={ROW_HEIGHT} aria-hidden="true">
+        <path d={slot.boxOutline} style={outline} />
+      </svg>
+      <span>{shortText(slot.fullText)}</span>
+    </>
+  );
+}
+
+/** A block drawn only to be looked at, in the palette or under the pointer while dragging. It has no buttons. */
+export function BlockPicture(props: { box: BlockBox }) {
+  const { box } = props;
+  return (
+    <div
+      className="rbs-block"
+      style={{ left: box.x, top: box.y, width: box.width, height: box.height }}
+    >
+      <svg className="rbs-outline" width={box.bodyWidth} height={box.height + NOTCH_DEPTH}>
+        <path d={box.outline} style={outlineStyle(box.look, false)} />
+      </svg>
+      <BlockWords box={box} />
+      {box.slots.map((slot) =>
+        slot.plugged === undefined ? (
+          <span
+            key={`${slot.slot} ${slot.index ?? ''}`}
+            className="rbs-value-box"
+            style={{ left: slot.x - box.x, top: slot.y - box.y, width: slot.boxWidth }}
+          >
+            <ValueBoxDrawing box={box} slot={slot} />
+          </span>
+        ) : null,
+      )}
+    </div>
+  );
+}
+
+/** The label on the left, and a label row for each mouth when there are two or more (08 §4.2). */
+export function BlockWords(props: { box: BlockBox }) {
+  const { box } = props;
+  const isValue = box.shape === 'value' || box.shape === 'yes-no';
+  const labelLeft = (isValue ? PLUG_WIDTH : 0) + TEXT_PADDING;
+  return (
+    <>
+      <span className="rbs-block-label" style={{ left: labelLeft, top: box.labelY - box.y }}>
+        {box.label}
+      </span>
+      {box.mouths.map((mouth) =>
+        mouth.label === undefined ? null : (
+          <span
+            key={mouth.mouth}
+            className="rbs-block-label"
+            style={{ left: TEXT_PADDING, top: mouth.labelY - box.y }}
+          >
+            {mouth.label}
+          </span>
+        ),
+      )}
+    </>
+  );
+}
+
+/** A small yellow badge; tapping it shows "This works best inside…" (08 §12). */
+export function WarningBadge(props: { box: BlockBox; words: string; actions: BlockActions }) {
+  return (
+    <button
+      type="button"
+      className="rbs-warning-badge"
+      aria-label={props.words}
+      onPointerDown={(event) => {
+        event.stopPropagation();
+      }}
+      onClick={() => {
+        props.actions.onWarningTap(props.box);
+      }}
+    />
+  );
+}

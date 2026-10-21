@@ -1,0 +1,75 @@
+import { render } from '@testing-library/react';
+import type { Highlight } from '@rbs/engine';
+import type { BlockId, PlainValue, Project, SentMessage } from '@rbs/plugin-api';
+import appText from '../text/en.json' with { type: 'json' };
+import { listPalettes, makeEditorView, makeFindText } from '../src/index';
+import { makeBlockEditor } from '../src/editor/block-editor';
+import type { BlockEditor } from '../src/editor/block-editor';
+import { PaletteBar } from '../src/editor/palette-bar';
+import { Workspace } from '../src/editor/workspace';
+import { TOY_TEXT, makeToyWorld } from './editor-test-base';
+import type { ToyWorld } from './editor-test-base';
+
+// Text is as wide as 8 px per letter, so sizes are easy to reason about.
+const LETTER_WIDTH = 8;
+const WORKSPACE_RECT = { x: 0, y: 0, width: 800, height: 600 };
+const TRASH_RECT = { x: 900, y: 900, width: 50, height: 50 };
+
+/** Sends run messages to the editor by hand, as the engine would. */
+type FakeRun = {
+  send: (name: string, data: PlainValue) => void;
+  highlights: Highlight[];
+};
+
+export type MountedEditor = ToyWorld & { editor: BlockEditor; run: FakeRun; ranStacks: BlockId[] };
+
+function makeFakeRun(): FakeRun & {
+  on: (name: string, listener: (message: SentMessage) => void) => void;
+} {
+  const listeners: { name: string; listener: (message: SentMessage) => void }[] = [];
+  const highlights: Highlight[] = [];
+  const run = {
+    highlights,
+    on: (name: string, listener: (message: SentMessage) => void) => {
+      listeners.push({ name, listener });
+    },
+    send: (name: string, data: PlainValue) => {
+      for (const entry of listeners) if (entry.name === name) entry.listener({ name, data });
+    },
+  };
+  return run;
+}
+
+// happy-dom has no layout, so the workspace and the trash button get fixed places on the page.
+function placeElements(editor: BlockEditor): void {
+  const { workspace, trashButton } = editor.elements;
+  if (workspace !== null) workspace.getBoundingClientRect = () => DOMRect.fromRect(WORKSPACE_RECT);
+  if (trashButton !== null) trashButton.getBoundingClientRect = () => DOMRect.fromRect(TRASH_RECT);
+}
+
+/** Mounts the workspace and the palette bar on a project, with the toy plugin and a fake run. */
+export async function mountEditor(project: Project): Promise<MountedEditor> {
+  const world = await makeToyWorld(project);
+  const findText = makeFindText({ ...TOY_TEXT, ...appText }, { ...TOY_TEXT, ...appText });
+  const run = makeFakeRun();
+  const ranStacks: BlockId[] = [];
+  const editor = makeBlockEditor({
+    source: world.source,
+    registry: world.kernel.registry,
+    findText,
+    palettes: listPalettes(world.kernel, findText),
+    view: makeEditorView(),
+    measureText: (text) => text.length * LETTER_WIDTH,
+    runStack: (top) => ranStacks.push(top),
+    messages: run,
+    takeDueHighlights: () => run.highlights.splice(0),
+  });
+  render(
+    <>
+      <PaletteBar editor={editor} />
+      <Workspace editor={editor} />
+    </>,
+  );
+  placeElements(editor);
+  return { ...world, editor, run, ranStacks };
+}

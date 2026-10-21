@@ -1,0 +1,102 @@
+import type { Position } from '@rbs/plugin-api';
+
+// A drag starts only after the pointer moves 4 px (mouse) or 8 px (touch); less is a tap (08 §6.1).
+const MOUSE_DRAG_DISTANCE = 4;
+const TOUCH_DRAG_DISTANCE = 8;
+// A long press is 500 ms, moving less than 8 px (08 §13.1).
+const LONG_PRESS_MILLISECONDS = 500;
+const LONG_PRESS_BUZZ_MILLISECONDS = 10;
+
+/** What a press on a block, a palette block or empty space turns into. Mouse, pen and touch use this one path (08 §13.1). */
+export type PressHandlers = {
+  onTap: () => void;
+  onLongPress: (at: Position) => void;
+  onDragStart: (event: PointerEvent) => void;
+  onDragMove: (event: PointerEvent) => void;
+  onDragEnd: (event: PointerEvent) => void;
+  onDragCancel: () => void;
+};
+
+/** The pointer that started a press: where it went down and what kind it is. */
+export type PressStart = {
+  pointerId: number;
+  clientX: number;
+  clientY: number;
+  pointerType: string;
+};
+
+type Press = {
+  start: PressStart;
+  handlers: PressHandlers;
+  stage: 'pressing' | 'dragging' | 'done';
+  longPressTimer: number;
+  listen: (event: PointerEvent) => void;
+};
+
+// Only one press at a time: a second finger never moves the first block (08 §13.1, §16).
+let isPressing = false;
+
+function finish(press: Press): void {
+  press.stage = 'done';
+  isPressing = false;
+  window.clearTimeout(press.longPressTimer);
+  window.removeEventListener('pointermove', press.listen);
+  window.removeEventListener('pointerup', press.listen);
+  window.removeEventListener('pointercancel', press.listen);
+}
+
+function longPress(press: Press): void {
+  if (press.stage !== 'pressing') return;
+  finish(press);
+  // A short buzz where the device has one; Safari has no vibrate (08 §13.1).
+  if ('vibrate' in navigator) navigator.vibrate(LONG_PRESS_BUZZ_MILLISECONDS);
+  press.handlers.onLongPress({ x: press.start.clientX, y: press.start.clientY });
+}
+
+function move(press: Press, event: PointerEvent): void {
+  const { start } = press;
+  const reach = start.pointerType === 'mouse' ? MOUSE_DRAG_DISTANCE : TOUCH_DRAG_DISTANCE;
+  const distance = Math.hypot(event.clientX - start.clientX, event.clientY - start.clientY);
+  if (press.stage === 'pressing' && distance >= reach) {
+    press.stage = 'dragging';
+    window.clearTimeout(press.longPressTimer);
+    press.handlers.onDragStart(event);
+  }
+  if (press.stage === 'dragging') press.handlers.onDragMove(event);
+}
+
+// A cancel comes when the browser takes the pointer away, like a lost tab focus (08 §16).
+function end(press: Press, event: PointerEvent): void {
+  const wasDragging = press.stage === 'dragging';
+  finish(press);
+  if (event.type === 'pointercancel') {
+    if (wasDragging) press.handlers.onDragCancel();
+    return;
+  }
+  if (wasDragging) press.handlers.onDragEnd(event);
+  else press.handlers.onTap();
+}
+
+/** Follows one pointer from down to up and calls the handler for a tap, a long press or a drag. */
+export function followPress(start: PressStart, handlers: PressHandlers): void {
+  if (isPressing) return;
+  isPressing = true;
+  const press: Press = {
+    start,
+    handlers,
+    stage: 'pressing',
+    longPressTimer: 0,
+    listen: () => undefined,
+  };
+  press.listen = (event) => {
+    if (event.pointerId !== start.pointerId) return;
+    if (event.type === 'pointermove') move(press, event);
+    else end(press, event);
+  };
+  press.longPressTimer = window.setTimeout(() => {
+    longPress(press);
+  }, LONG_PRESS_MILLISECONDS);
+  window.addEventListener('pointermove', press.listen);
+  window.addEventListener('pointerup', press.listen);
+  window.addEventListener('pointercancel', press.listen);
+}

@@ -1,0 +1,120 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { afterEach, expect, test } from 'vitest';
+import { makeToyProject } from './editor-test-base';
+import { mountEditor } from './editor-mount';
+import type { MountedEditor } from './editor-mount';
+
+afterEach(cleanup);
+
+// start → [a1, a2]; a loose step b1 far to the right.
+function makeProject() {
+  return makeToyProject(
+    {
+      go: { name: 'toy.start', inside: { do: 'a1' } },
+      a1: { name: 'toy.step', slots: { far: 1 }, next: 'a2' },
+      a2: { name: 'toy.say', slots: { words: 'hi' } },
+      b1: { name: 'toy.repeat', slots: { times: 4 } },
+    },
+    [
+      { top: 'go', x: 0, y: 0 },
+      { top: 'b1', x: 400, y: 0 },
+    ],
+  );
+}
+
+type Point = { x: number; y: number };
+
+function block(name: string): HTMLElement {
+  return within(screen.getByRole('tree', { name: 'Workspace' })).getByRole('treeitem', { name });
+}
+
+// happy-dom has no layout, so the pressed block's box starts at 0, 0 and the grab point is the press point.
+function drag(element: HTMLElement, from: Point, to: Point): void {
+  const pointer = { pointerId: 1, pointerType: 'mouse', button: 0 };
+  fireEvent.pointerDown(element, { ...pointer, clientX: from.x, clientY: from.y });
+  fireEvent.pointerMove(window, { ...pointer, clientX: to.x, clientY: to.y });
+  fireEvent.pointerUp(window, { ...pointer, clientX: to.x, clientY: to.y });
+}
+
+// Where a spot under a block is in the world, from the editor's own layout.
+function pointUnder(mounted: MountedEditor, id: string): Point {
+  const project = mounted.source.read();
+  for (const stack of mounted.editor.layoutsFor(project)) {
+    const box = stack.boxes.find((candidate) => candidate.id === id);
+    if (box !== undefined) return { x: stack.x + box.x, y: stack.y + box.y + box.height };
+  }
+  throw new Error(`No block ${id}`);
+}
+
+test('One drag = one undo step.', async () => {
+  const mounted = await mountEditor(makeProject());
+  const before = mounted.source.read();
+
+  drag(block('repeat 4'), { x: 10, y: 10 }, { x: 110, y: 210 });
+
+  expect(mounted.source.read().stacks[1]).toEqual({ top: 'b1', x: 100, y: 200 });
+  mounted.source.undo();
+  expect(mounted.source.read()).toEqual(before);
+  expect(mounted.source.canUndo()).toBe(false);
+});
+
+test('a block dropped near a spot snaps there', async () => {
+  const mounted = await mountEditor(makeProject());
+  const spot = pointUnder(mounted, 'a2');
+
+  drag(block('repeat 4'), { x: 5, y: 5 }, { x: spot.x + 10, y: spot.y + 8 });
+
+  expect(mounted.source.read().blocks.a2?.next).toBe('b1');
+});
+
+test('dragging a block from the middle of a stack takes the blocks below it', async () => {
+  const mounted = await mountEditor(makeProject());
+
+  drag(block('step 1'), { x: 0, y: 0 }, { x: 300, y: 400 });
+
+  const project = mounted.source.read();
+  expect(project.blocks.go?.inside).toBeUndefined();
+  expect(project.stacks.at(-1)).toEqual({ top: 'a1', x: 300, y: 400 });
+  expect(project.blocks.a1?.next).toBe('a2');
+});
+
+test('a short press is a tap: it runs the stack and moves nothing', async () => {
+  const mounted = await mountEditor(makeProject());
+
+  drag(block('say hi'), { x: 0, y: 0 }, { x: 2, y: 1 });
+
+  expect(mounted.ranStacks).toEqual(['go']);
+  expect(mounted.source.canUndo()).toBe(false);
+});
+
+test('blocks dropped on the trash are deleted, and Restore puts them back', async () => {
+  const mounted = await mountEditor(makeProject());
+
+  drag(block('repeat 4'), { x: 0, y: 0 }, { x: 920, y: 920 });
+  expect(mounted.source.read().blocks.b1).toBeUndefined();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Trash' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Restore' }));
+
+  expect(mounted.source.read().blocks.b1).toEqual({ name: 'toy.repeat', slots: { times: 4 } });
+  expect(mounted.source.read().stacks.at(-1)).toEqual({ top: 'b1', x: 400, y: 0 });
+});
+
+test('undoing a delete takes it back out of the trash', async () => {
+  const mounted = await mountEditor(makeProject());
+  drag(block('repeat 4'), { x: 0, y: 0 }, { x: 920, y: 920 });
+
+  mounted.source.undo();
+  await Promise.resolve();
+
+  expect(mounted.editor.trash.getState().items).toEqual([]);
+});
+
+test('a drag that leaves the workspace is cancelled and makes no edit step', async () => {
+  const mounted = await mountEditor(makeProject());
+
+  drag(block('repeat 4'), { x: 0, y: 0 }, { x: 700, y: 2000 });
+
+  expect(mounted.source.canUndo()).toBe(false);
+});
