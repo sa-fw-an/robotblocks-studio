@@ -86,9 +86,17 @@ function checkEntries(entries: readonly UnzipFileInfo[]): void {
   );
 }
 
+function unzipAll(bytes: Uint8Array): Record<string, Uint8Array> {
+  try {
+    return unzipSync(bytes);
+  } catch {
+    throw new ProjectFileError('damaged');
+  }
+}
+
 // A zip can claim a smaller size than an entry really has, so the real bytes are checked too (05 §12).
 function unpack(bytes: Uint8Array): SaveFileContents {
-  const files = unzipSync(bytes);
+  const files = unzipAll(bytes);
   const assetFiles = new Map<string, Uint8Array>();
   for (const [path, fileBytes] of Object.entries(files)) {
     if (path !== PROJECT_ENTRY && !path.endsWith('/')) assetFiles.set(path, fileBytes);
