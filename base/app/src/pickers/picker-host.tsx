@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import type { ComponentType } from 'react';
 import { useStore } from 'zustand';
 import type { Registry } from '@rbs/kernel';
-import type { PickerProps, PlainValue } from '@rbs/plugin-api';
+import type { PickerParts, PickerProps, PlainValue, PluginApi } from '@rbs/plugin-api';
 import type { EditorViewStore, SlotPlace } from '../editor-view';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
@@ -12,12 +12,15 @@ import { findPicker } from './find-picker';
 import { PickerPanel } from './picker-panel';
 import type { ScreenBox } from './picker-place';
 import { PickerWordsContext } from './picker-words';
+import { Wheel } from './wheel';
 
 type PickerHostProps = {
   view: EditorViewStore;
   source: ProjectSource;
   registry: Registry;
   findText: FindText;
+  // The api of a plugin that is on, handed to its pickers (08 §11.1).
+  apiFor: (plugin: string) => PluginApi;
   // Where the slot is drawn now, so the picker opens next to it.
   findSlotBox: (place: SlotPlace) => ScreenBox | undefined;
   // Called once per committed change; the caller makes it one `setSlot` edit step (05 §4.3).
@@ -31,12 +34,25 @@ type OpenPickerProps = Omit<PickerHostProps, 'view' | 'source' | 'registry'> & {
   close: () => void;
 };
 
+const PICKER_PARTS: PickerParts = { Wheel };
+
+function pluginOf(fullName: string): string {
+  return fullName.split('.')[0] ?? fullName;
+}
+
+// A plugin's slot type, like `music.pitch`, has a dot; a base slot type has none (04 §5.2).
+function pickerPluginOf(openSlot: OpenSlot): string {
+  const slotType = openSlot.definition.type;
+  return slotType.includes('.') ? pluginOf(slotType) : pluginOf(openSlot.blockName);
+}
+
 // Plain data from the project, so comparing the JSON text is enough.
 function isSameValue(first: PlainValue, second: PlainValue): boolean {
   return JSON.stringify(first) === JSON.stringify(second);
 }
 
-function OpenPicker({ place, openSlot, Picker, close, findText, ...host }: OpenPickerProps) {
+function OpenPicker(props: OpenPickerProps) {
+  const { place, openSlot, Picker, close, findText, apiFor, ...host } = props;
   // Measured once, when the picker opens.
   const [slotBox] = useState(() => host.findSlotBox(place));
   const lastPreview = useRef<{ value: PlainValue } | undefined>(undefined);
@@ -66,6 +82,9 @@ function OpenPicker({ place, openSlot, Picker, close, findText, ...host }: OpenP
           rules={openSlot.definition.rules ?? {}}
           quickPicks={openSlot.quickPicks}
           options={openSlot.definition.options}
+          pickerOptions={openSlot.definition.pickerOptions ?? {}}
+          api={apiFor(pickerPluginOf(openSlot))}
+          parts={PICKER_PARTS}
           preview={(value) => {
             lastPreview.current = { value };
           }}

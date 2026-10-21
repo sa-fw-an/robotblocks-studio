@@ -37,6 +37,7 @@ async function openPickerOn(place: SlotPlace, blocks: Record<string, ProjectBloc
       source={source}
       registry={kernel.registry}
       findText={findText}
+      apiFor={(plugin) => kernel.apiFor(plugin)}
       findSlotBox={() => undefined}
       onCommit={(changed, before, after) => {
         source.apply({
@@ -149,4 +150,12 @@ test('A test plugin registers a new slot type with a wheel picker, with no edito
   );
   fireEvent.click(screen.getByRole('radio', { name: 'big' }));
   expect(source.read().blocks.s1?.slots?.wave).toBe('big');
+});
+
+test('a plugin picker gets its own plugin api and the slot picker options', async () => {
+  await openPickerOn(
+    { block: 't1', slot: 'tide' },
+    { t1: { name: 'sea.turn-tide', slots: { tide: 'high' } } },
+  );
+  expect(screen.getByText('sea heard fifths')).toBeTruthy();
 });

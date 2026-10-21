@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 import type { Fraction } from './fraction';
 import type { PickerProps } from './pickers';
-import type { PlainValue } from './plain-value';
+import type { PlainObject, PlainValue } from './plain-value';
 import type { AssetRef } from './project';
 import type { Value, ValueTypeName } from './values';
 
@@ -41,6 +41,8 @@ export type SlotDefinition = {
   quickPicks?: readonly PlainValue[];
   // A dropdown's fixed list of ids, or the kind of name a name slot holds, like `logic.variable` (04 §5.4).
   options?: readonly string[] | { kind: string };
+  // Settings for the slot type's picker, like `{ order: 'fifths' }`. Only that picker reads them (08 §11.1).
+  pickerOptions?: PlainObject;
   lazy?: boolean;
   many?: SlotGrowth;
   whenBroken?: 'error' | 'fix';

@@ -1,6 +1,6 @@
 import type { Highlight } from '@rbs/engine';
 import type { Kernel, Registry } from '@rbs/kernel';
-import type { BlockId, Project } from '@rbs/plugin-api';
+import type { BlockId, PluginApi, Project } from '@rbs/plugin-api';
 import { lookUpBlock } from '../block-looks';
 import type { BlockLook } from '../block-looks';
 import type { EditorViewStore } from '../editor-view';
@@ -22,6 +22,8 @@ import type { WorkspaceViewStore } from './workspace-view';
 export type BlockEditorParts = {
   source: ProjectSource;
   registry: Registry;
+  /** The api of a plugin that is on, for its pickers (08 §11.1). */
+  apiFor: (plugin: string) => PluginApi;
   findText: FindText;
   palettes: PaletteGroup[];
   view: EditorViewStore;
