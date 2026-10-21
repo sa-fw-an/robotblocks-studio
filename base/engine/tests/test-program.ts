@@ -1,0 +1,54 @@
+import type { BlockId, PluginApi, Project, ProjectBlock, ServiceName } from '@rbs/plugin-api';
+import type { EnginePlugin, RunMessage, RunParts } from '../src/index';
+import { testPlugin } from './test-plugin';
+
+// A hand-built project: the blocks, and the stack tops in stack order.
+export function makeProject(blocks: Record<BlockId, ProjectBlock>, tops: BlockId[]): Project {
+  return {
+    format: 1,
+    id: 'test-project',
+    title: 'Test',
+    created: '2026-10-22T00:00:00Z',
+    modified: '2026-10-22T00:00:00Z',
+    app: 'test',
+    plugins: [{ name: 'test', version: 1 }],
+    settings: {},
+    pluginData: {},
+    assets: [],
+    stacks: tops.map((top, index) => ({ top, x: 0, y: index * 100 })),
+    blocks,
+  };
+}
+
+function makeApi(project: () => Project, services: Record<string, object> = {}): PluginApi {
+  return {
+    services: {
+      provide: () => undefined,
+      get: <Service>(name: ServiceName<Service>): Service => {
+        const service = services[name];
+        if (service === undefined) throw new Error(`No service called ${name}`);
+        // The test hands in the service it asks for by name.
+        return service as Service;
+      },
+      find: () => undefined,
+    },
+    messages: { send: () => undefined, on: () => undefined },
+    program: { read: project, apply: () => undefined },
+    engine: { trigger: () => undefined },
+    time: { now: () => 0, toClockTime: (runTime) => runTime, provideClock: () => undefined },
+  };
+}
+
+// The parts a run needs, with the test plugin first and any extra plugins after it.
+export function makeRunParts(
+  project: Project | (() => Project),
+  extraPlugins: EnginePlugin[] = [],
+): RunParts {
+  const readProject = typeof project === 'function' ? project : () => project;
+  const plugins: EnginePlugin[] = [{ name: 'test', contents: testPlugin }, ...extraPlugins];
+  return { plugins, readProject, apiFor: () => makeApi(readProject) };
+}
+
+export function saidWords(messages: readonly RunMessage[]): unknown[] {
+  return messages.filter((message) => message.name === 'test.said').map((message) => message.data);
+}
