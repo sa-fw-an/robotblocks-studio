@@ -1,6 +1,6 @@
 import type { BlockId, Clock, PlainValue } from '@rbs/plugin-api';
 import { sendRunMessage } from './engine-state';
-import { horizonRunTime, LOOK_AHEAD_SECONDS } from './live-run';
+import { horizonRunTime, LOOK_AHEAD_SECONDS, runTimeNow } from './live-run';
 import type { LiveRun } from './live-run';
 import { finishIfDone, runOneBlock, tick } from './live-tick';
 import { clearThreads, prepareRun, startPlayRun } from './run-start';
@@ -111,7 +111,7 @@ export function triggerFromOutside(
   options: { at?: number } = {},
 ): void {
   if (live.status === 'stopped') return;
-  const now = live.runClock.now() - live.offset;
-  const time = options.at === undefined ? horizonRunTime(live) : Math.max(options.at, now);
+  const time =
+    options.at === undefined ? horizonRunTime(live) : Math.max(options.at, runTimeNow(live));
   startTriggeredStacks(live.state, name, data, { time });
 }

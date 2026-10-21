@@ -86,6 +86,34 @@ test('a stack clicked with no run going starts a run with just that stack', asyn
   expect(saidWords(messages)).toEqual(['clicked']);
 });
 
+test('a stack clicked while paused starts where the run was paused, not later', async () => {
+  const project = makeProject(
+    { ...keyProject.blocks, c1: { name: 'test.say', slots: { words: 'clicked' } } },
+    ['k1', 'c1'],
+  );
+  const { engine, clock, messages } = makeLiveEngine(makeRunParts(project));
+  await engine.play(1);
+  clock.advance(2);
+  engine.pause();
+  clock.advance(5);
+  await engine.clickStack('c1', 1);
+  engine.resume();
+  clock.advance(0);
+
+  expect(saidWithTimes(messages)).toEqual([['clicked', 2]]);
+});
+
+test('an outside trigger while paused starts where the run was paused', async () => {
+  const { engine, clock, messages } = makeLiveEngine(makeRunParts(keyProject));
+  await engine.play(1);
+  clock.advance(1);
+  engine.pause();
+  clock.advance(5);
+  engine.trigger('test.keyPressed', null, { at: 0.2 });
+
+  expect(messages.at(-1)?.runTime).toBeCloseTo(1 - LOOK_AHEAD_SECONDS);
+});
+
 test('clicking a tool stack runs nothing', async () => {
   const project = makeProject({ t1: { name: 'test.tool' } }, ['t1']);
   const { engine } = makeLiveEngine(makeRunParts(project));
