@@ -14,12 +14,16 @@ export type UiColorName =
   | 'focus'
   | 'error'
   | 'warning'
-  | 'success';
+  | 'success'
+  // Words on a filled coloured button, like Play.
+  | 'textOnColor';
 
 /** A theme: the window colours, the colour of words on blocks, and the colours of each block colour name it lists (09 §8). */
 export type Theme = {
   ui: Record<UiColorName, string>;
   blockText: string;
+  // How much contrast words need in this theme: 4.5 in Light and Dark, 7 in High contrast (09 §8).
+  minimumContrast: number;
   // By colour name, like `logic.flow`. A name it doesn't list uses the fallback rule (09 §8).
   blocks: Record<string, BlockColors>;
 };
