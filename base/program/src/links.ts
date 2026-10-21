@@ -2,18 +2,18 @@ import type { BlockId, PlainValue, Project, ProjectBlock, ProjectSlotValue } fro
 import { withoutField } from './without-field';
 
 // Where a link starts on its parent. `index` is set for one item of a slot that grows (04 §5.5).
-type LinkSpot =
+export type LinkSpot =
   | { kind: 'next' }
   | { kind: 'mouth'; mouth: string }
   | { kind: 'slot'; slot: string; index?: number };
 
 export type Link = { spot: LinkSpot; child: BlockId };
 
-function isList(value: ProjectSlotValue): value is readonly PlainValue[] {
+export function isList(value: ProjectSlotValue): value is readonly PlainValue[] {
   return Array.isArray(value);
 }
 
-function pluggedBlockId(value: ProjectSlotValue): BlockId | undefined {
+export function pluggedBlockId(value: ProjectSlotValue): BlockId | undefined {
   if (typeof value !== 'object' || value === null || isList(value)) return undefined;
   if (!('block' in value)) return undefined;
   return typeof value.block === 'string' ? value.block : undefined;

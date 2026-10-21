@@ -13,7 +13,7 @@ type ShapeProblem = Extract<
 >;
 
 // Rules 4 and 5 of 05 §3.5. Placeholders have no known shape, so they pass (05 §9.1).
-function findShapeProblem(
+export function findShapeProblem(
   parentId: BlockId,
   parent: BlockDefinition | undefined,
   link: Link,

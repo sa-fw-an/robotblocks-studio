@@ -1,7 +1,7 @@
 import type { BlockDefinition, Project, ProjectBlock } from '@rbs/plugin-api';
 import type { ProgramSetup } from './program-setup';
 
-function pluginNameOf(fullName: string): string {
+export function pluginNameOf(fullName: string): string {
   const dot = fullName.indexOf('.');
   return dot === -1 ? fullName : fullName.slice(0, dot);
 }

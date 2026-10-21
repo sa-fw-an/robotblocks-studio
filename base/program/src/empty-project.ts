@@ -1,6 +1,6 @@
 import type { Project } from '@rbs/plugin-api';
 
-const SAVE_FORMAT = 1; // 05 §7.3
+export const SAVE_FORMAT = 1; // 05 §7.3
 
 export type NewProjectDetails = {
   id: string;
