@@ -71,7 +71,11 @@ function makeProgramSetup(kernel: Kernel): ProgramSetup {
 /** The parts a run needs from the Kernel and the Program, for live and headless runs. */
 function makeRunParts(kernel: Kernel, program: Program): RunParts {
   return {
-    plugins: kernel.plugins.map(({ info, contents }) => ({ name: info.name, contents })),
+    plugins: kernel.plugins.map(({ info, contents }) => ({
+      name: info.name,
+      contents,
+      optionalNeeds: info.optionalNeeds,
+    })),
     readProject: () => program.read(),
     apiFor: (plugin) => kernel.apiFor(plugin),
   };
