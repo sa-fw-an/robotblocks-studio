@@ -55,7 +55,11 @@ export function makeFakeEngine(messages: FakeMessages) {
       calls.push(['setSlow', seconds]);
     },
   };
-  return { engine, calls };
+  // A run that ends by itself: the Engine stops and sends `run.finished` (06 §3).
+  function finish(): void {
+    become('stopped', 'run.finished');
+  }
+  return { engine, calls, finish };
 }
 
 /** A project with one stack whose top block is `sea.start`, and any project settings. */
