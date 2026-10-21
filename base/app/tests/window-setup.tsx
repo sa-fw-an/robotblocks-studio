@@ -1,0 +1,135 @@
+import { render } from '@testing-library/react';
+import type {
+  EditStep,
+  PieceDefinition,
+  PieceProps,
+  PieceSpace,
+  PlainObject,
+  PlainValue,
+  PluginContents,
+} from '@rbs/plugin-api';
+import { connectProgram, makeFindText } from '../src/index';
+import type { FindText } from '../src/index';
+import { AppWindow } from '../src/window/AppWindow';
+import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
+import { connectRun } from '../src/window/run-source';
+import { loadUserSettings } from '../src/window/user-settings';
+import { makeProgram, SEA_CONTENTS, startSea } from './test-base';
+import { makeFakeEngine, makeFakeMessages, makeFakeStorage } from './window-fakes';
+
+/** The sea plugin's own words, as its text/en.json would hold them. */
+export const SEA_WORDS: PlainObject = {
+  title: 'Sea',
+  map: 'Map',
+  depth: { label: 'Depth', help: 'How deep the sea is.' },
+  calm: { label: 'Calm' },
+  boat: 'Boat',
+  harbour: 'Harbour',
+  log: 'Log',
+  waves: 'Waves',
+  tide: 'Tide',
+  broken: 'Broken',
+};
+
+function Words({ text }: { text: string }) {
+  return <span>{text}</span>;
+}
+
+function Broken(): never {
+  throw new Error('This piece is broken');
+}
+
+/** A status item whose view throws while drawing. */
+export const BROKEN_PIECE: PieceDefinition = {
+  name: 'broken',
+  space: 'status.bar',
+  order: 500,
+  label: 'sea.broken',
+  view: Broken,
+};
+
+// Each piece shows its name only if it was handed its plugin's api.
+function piece(name: string, space: PieceSpace, order: number) {
+  return {
+    name,
+    space,
+    order,
+    label: `sea.${name}`,
+    view: ({ api }: PieceProps) => (
+      <Words text={typeof api.program.read === 'function' ? name : ''} />
+    ),
+  };
+}
+
+/** The sea plugin with a piece in every space a plugin may fill, and two settings. */
+export const SEA_WITH_PIECES: PluginContents = {
+  ...SEA_CONTENTS,
+  // The test colours are names, not #RRGGBB, so the window gets none; the theme tests cover colours.
+  colors: {},
+  pieces: [
+    piece('boat', 'toolbar.start', 400),
+    piece('harbour', 'toolbar.end', 850),
+    piece('map', 'stage', 20),
+    piece('waves', 'stage', 10),
+    piece('log', 'side.panels', 10),
+    piece('tide', 'status.bar', 400),
+  ],
+  settings: [
+    { name: 'depth', label: 'sea.depth.label', scope: 'project', type: 'number', default: 3 },
+    { name: 'calm', label: 'sea.calm.label', scope: 'user', type: 'yes-no', default: false },
+  ],
+};
+
+/** An edit step that adds a `sea.start` stack, so Play has something to start. */
+export function addStart(id: string): EditStep {
+  return {
+    label: 'Add start',
+    source: 'user',
+    changes: [
+      { kind: 'addBlock', id, block: { name: 'sea.start' } },
+      { kind: 'addStack', index: 0, stack: { top: id, x: 0, y: 0 } },
+    ],
+    focus: [id],
+  };
+}
+
+type WindowOptions = {
+  contents?: PluginContents;
+  stored?: Record<string, PlainValue>;
+  findText?: FindText;
+};
+
+const ENGLISH = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
+
+/** Starts the sea plugin with the Kernel and draws the whole window around it. */
+export async function showWindow(options: WindowOptions = {}) {
+  const kernel = await startSea(options.contents ?? SEA_WITH_PIECES);
+  const program = makeProgram(kernel);
+  const project = connectProgram(program, kernel.messages);
+  const messages = makeFakeMessages();
+  const { engine, calls } = makeFakeEngine(messages);
+  const run = connectRun({
+    engine,
+    messages,
+    readProject: () => program.read(),
+    findBlock: (name) => kernel.registry.blocks.get(name),
+  });
+  const { storage, written, sendSaveState } = makeFakeStorage(options.stored);
+  const userSettings = await loadUserSettings(storage);
+  render(
+    <AppWindow
+      kernel={kernel}
+      engine={engine}
+      run={run}
+      project={project}
+      storage={storage}
+      userSettings={userSettings}
+      findText={options.findText ?? makeFindText(ENGLISH, ENGLISH)}
+      languages={{ en: 'English' }}
+      menu={<Words text="menu" />}
+      palettes={<Words text="palettes" />}
+      workspace={<Words text="workspace" />}
+    />,
+  );
+  return { kernel, program, project, calls, written, sendSaveState, userSettings };
+}

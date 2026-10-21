@@ -1,0 +1,47 @@
+import { useLayoutEffect } from 'react';
+import { lightTheme } from '../themes/theme';
+import { THEMES } from '../themes/theme-list';
+import { themeVariables } from '../themes/theme-variables';
+import { useMediaQuery } from './use-media-query';
+
+// Percent of the browser's own text size, so the window still follows browser zoom (09 §8.1).
+const TEXT_SCALES: Record<string, string> = {
+  small: '87.5%',
+  normal: '100%',
+  large: '112.5%',
+  'extra-large': '125%',
+};
+
+/** What decides how the window looks: the user's choices, the colour defaults and the language. */
+export type WindowLook = {
+  themeChoice: string;
+  textSize: string;
+  colorDefaults: ReadonlyMap<string, string>;
+  language: string;
+  direction: string;
+};
+
+// "Follow system" picks High contrast for "more contrast", else Light or Dark from the device (09 §8).
+function useThemeName(themeChoice: string): string {
+  const isDarkPreferred = useMediaQuery('(prefers-color-scheme: dark)');
+  const isMoreContrastPreferred = useMediaQuery('(prefers-contrast: more)');
+  if (themeChoice !== 'system') return themeChoice;
+  if (isMoreContrastPreferred) return 'high-contrast';
+  return isDarkPreferred ? 'dark' : 'light';
+}
+
+/** Puts the theme's CSS variables, the text size, the language and its direction on the page. All switch live (09 §8, §13.2). */
+export function useWindowLook(look: WindowLook): void {
+  const theme = THEMES[useThemeName(look.themeChoice)] ?? lightTheme;
+  const { textSize, colorDefaults, language, direction } = look;
+  // The whole page gets them, so pickers and menus drawn outside the window get them too.
+  useLayoutEffect(() => {
+    const page = document.documentElement;
+    for (const [name, value] of themeVariables(theme, colorDefaults)) {
+      page.style.setProperty(name, value);
+    }
+    page.style.fontSize = TEXT_SCALES[textSize] ?? '100%';
+    page.lang = language;
+    page.dir = direction;
+  }, [theme, textSize, colorDefaults, language, direction]);
+}

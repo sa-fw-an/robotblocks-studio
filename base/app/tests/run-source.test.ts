@@ -1,0 +1,81 @@
+import { defineBlock } from '@rbs/plugin-api';
+import type { Project } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import { connectRun } from '../src/window/run-source';
+import { makeFakeEngine, makeFakeMessages, makeStartProject } from './window-fakes';
+
+const START = defineBlock({ name: 'start', palette: 'waves', shape: 'start', trigger: 'play' });
+
+function setUp(project: Project = makeStartProject()) {
+  const messages = makeFakeMessages();
+  const { engine, calls } = makeFakeEngine(messages);
+  const run = connectRun({
+    engine,
+    messages,
+    readProject: () => project,
+    findBlock: (fullName) => (fullName === 'sea.start' ? START : undefined),
+  });
+  return { run, engine, calls };
+}
+
+test('Play hands the Engine a new seed and shows it', async () => {
+  const { run, calls } = setUp();
+
+  await run.play();
+
+  const seed = run.read().seed;
+  expect(typeof seed).toBe('number');
+  expect(calls).toEqual([['play', seed]]);
+});
+
+test('a fixed app.seed in the project makes every Play use it', async () => {
+  const { run, calls } = setUp(makeStartProject({ app: { seed: 42 } }));
+
+  await run.play();
+  await run.play();
+
+  expect(calls).toEqual([
+    ['play', 42],
+    ['play', 42],
+  ]);
+});
+
+test('Play with no Start stack plays nothing and says so', async () => {
+  const { run, calls } = setUp({ ...makeStartProject(), stacks: [] });
+
+  expect(await run.play()).toBe(false);
+  expect(calls).toEqual([]);
+});
+
+test('the status follows the Engine run messages', async () => {
+  const { run, engine } = setUp();
+
+  await run.play();
+  expect(run.read().status).toBe('running');
+  engine.pause();
+  expect(run.read().status).toBe('paused');
+  engine.stop();
+  expect(run.read().status).toBe('stopped');
+});
+
+test('listeners hear every change of the run', async () => {
+  const { run } = setUp();
+  let heard = 0;
+  run.subscribe(() => heard++);
+
+  await run.play();
+
+  expect(heard).toBeGreaterThan(0);
+});
+
+test('Step while stopped picks a seed; Step while paused keeps the run going', async () => {
+  const { run, calls } = setUp(makeStartProject({ app: { seed: 7 } }));
+
+  await run.step();
+  await run.step();
+
+  expect(calls).toEqual([
+    ['step', 7],
+    ['step', 7],
+  ]);
+});

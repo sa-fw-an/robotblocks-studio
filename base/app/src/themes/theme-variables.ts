@@ -1,0 +1,69 @@
+import { contrastRatio, mixColors } from './contrast';
+import { BLOCK_TEXT_VARIABLE, blockColorVariables, uiColorVariable } from './theme';
+import type { BlockColors, Theme, UiColorName } from './theme';
+
+const WHITE = '#FFFFFF';
+const BLACK = '#000000';
+const SHADE_STEPS = 20;
+const STROKE_SHADE = 0.2;
+const UI_COLOR_NAMES: readonly UiColorName[] = [
+  'bg',
+  'panel',
+  'border',
+  'text',
+  'muted',
+  'accent',
+  'focus',
+  'error',
+  'warning',
+  'success',
+  'textOnColor',
+];
+
+// Mixes white into the colour under dark words, or black under light words, until the words read well.
+function readableFill(defaultColor: string, theme: Theme): string {
+  const isTextDark = contrastRatio(theme.blockText, WHITE) > contrastRatio(theme.blockText, BLACK);
+  const toward = isTextDark ? WHITE : BLACK;
+  for (let step = 0; step < SHADE_STEPS; step++) {
+    const fill = mixColors(defaultColor, toward, step / SHADE_STEPS);
+    if (contrastRatio(fill, theme.blockText) >= theme.minimumContrast) return fill;
+  }
+  return toward;
+}
+
+/** The fallback rule: a colour name the theme doesn't list gets colours made from the plugin's default (09 §8). */
+export function fallbackColors(defaultColor: string, theme: Theme): BlockColors {
+  const fill = readableFill(defaultColor, theme);
+  const stroke = mixColors(fill, BLACK, STROKE_SHADE);
+  return { fill, stroke, highlight: stroke };
+}
+
+function blockColorsFor(
+  name: string,
+  theme: Theme,
+  colorDefaults: ReadonlyMap<string, string>,
+): BlockColors {
+  const listed = theme.blocks[name];
+  if (listed !== undefined) return listed;
+  const defaultColor = colorDefaults.get(name);
+  if (defaultColor === undefined) throw new Error(`The colour name ${name} has no default`);
+  return fallbackColors(defaultColor, theme);
+}
+
+/** Every CSS variable a theme sets, by variable name, for the window and for each colour name the plugins added (08 §4.1). */
+export function themeVariables(
+  theme: Theme,
+  colorDefaults: ReadonlyMap<string, string>,
+): Map<string, string> {
+  const variables = new Map<string, string>();
+  for (const name of UI_COLOR_NAMES) variables.set(uiColorVariable(name), theme.ui[name]);
+  variables.set(BLOCK_TEXT_VARIABLE, theme.blockText);
+  for (const name of new Set([...Object.keys(theme.blocks), ...colorDefaults.keys()])) {
+    const names = blockColorVariables(name);
+    const colors = blockColorsFor(name, theme, colorDefaults);
+    variables.set(names.fill, colors.fill);
+    variables.set(names.stroke, colors.stroke);
+    variables.set(names.highlight, colors.highlight);
+  }
+  return variables;
+}
