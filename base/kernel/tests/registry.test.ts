@@ -17,6 +17,12 @@ const CONTRIBUTIONS: ContributionCase[] = [
     addedName: 'sea.wave',
   },
   {
+    contribution: 'palettes',
+    contents: { palettes: [{ name: 'waves', color: 'waves' }] },
+    addedName: 'sea.waves',
+  },
+  { contribution: 'colors', contents: { colors: { waves: 'blue' } }, addedName: 'sea.waves' },
+  {
     contribution: 'slotTypes',
     contents: {
       slotTypes: [{ name: 'depth', holds: 'number', toText: String, fromText: Number }],
@@ -42,6 +48,24 @@ const CONTRIBUTIONS: ContributionCase[] = [
       },
     }),
     addedName: 'sea',
+  },
+  {
+    contribution: 'pieces',
+    contents: {
+      pieces: [
+        { name: 'tide', space: 'status.bar', order: 50, label: 'sea.tide', view: () => null },
+      ],
+    },
+    addedName: 'sea.tide',
+  },
+  {
+    contribution: 'settings',
+    contents: {
+      settings: [
+        { name: 'salty', label: 'sea.salty', scope: 'user', type: 'yes-no', default: true },
+      ],
+    },
+    addedName: 'sea.salty',
   },
   { contribution: 'memory', contents: { memory: { shared: { fish: 0 } } }, addedName: 'sea' },
   {
