@@ -39,6 +39,8 @@ function makeState(parts: AccessParts, project: Project, moveStore: MoveStore): 
 // Any change ends move mode, because its spots were worked out for the old project.
 function listenToProject(parts: AccessParts, moveStore: MoveStore): () => void {
   return parts.source.subscribe((update) => {
+    // A new title changes no block, so move mode goes on.
+    if (update.kind === 'renamed') return;
     if (moveStore.getState().move !== undefined) cancelMove({ ...parts, moveStore });
     if (update.kind !== 'changed') return;
     const { source, label } = update.change;

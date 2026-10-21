@@ -23,33 +23,25 @@ type FakeMessages = ReturnType<typeof makeFakeMessages>;
 export function makeFakeEngine(messages: FakeMessages) {
   let status: RunStatus = 'stopped';
   const calls: (string | number | undefined)[][] = [];
-  function become(call: (string | number)[], next: RunStatus, message: string): void {
+  function become(call: (string | number)[], next: RunStatus, message: string): Promise<void> {
     calls.push(call);
     status = next;
     messages.send(message);
+    return Promise.resolve();
   }
   const engine: RunEngine = {
     status: () => status,
-    play: (seed) => {
-      become(['play', seed], 'running', 'run.started');
-      return Promise.resolve();
-    },
-    step: (seed) => {
-      become(['step', seed], 'paused', 'run.paused');
-      return Promise.resolve();
-    },
-    clickStack: (top, seed) => {
-      become(['clickStack', top, seed], 'running', 'run.started');
-      return Promise.resolve();
-    },
+    play: (seed) => become(['play', seed], 'running', 'run.started'),
+    step: (seed) => become(['step', seed], 'paused', 'run.paused'),
+    clickStack: (top, seed) => become(['clickStack', top, seed], 'running', 'run.started'),
     stop: () => {
-      become(['stop'], 'stopped', 'run.stopped');
+      void become(['stop'], 'stopped', 'run.stopped');
     },
     pause: () => {
-      become(['pause'], 'paused', 'run.paused');
+      void become(['pause'], 'paused', 'run.paused');
     },
     resume: () => {
-      become(['resume'], 'running', 'run.resumed');
+      void become(['resume'], 'running', 'run.resumed');
     },
     setSlow: (seconds) => {
       calls.push(['setSlow', seconds]);
@@ -57,7 +49,8 @@ export function makeFakeEngine(messages: FakeMessages) {
   };
   // A run that ends by itself: the Engine stops and sends `run.finished` (06 §3).
   function finish(): void {
-    become('stopped', 'run.finished');
+    status = 'stopped';
+    messages.send('run.finished');
   }
   return { engine, calls, finish };
 }
