@@ -11,10 +11,11 @@ import type {
   SlotDefinition,
   Value,
 } from '@rbs/plugin-api';
+import { pluggedBlockId } from '@rbs/program';
 import { makeBlockCtx } from './block-ctx';
 import { BlockFailure } from './block-failure';
 import type { EngineState } from './engine-state';
-import { checkPluggedValue, isList, isPluggedBlock, readSavedValue } from './slot-value';
+import { checkPluggedValue, isList, readSavedValue } from './slot-value';
 import type { Thread } from './thread';
 
 const LOOP_GUARD_BLOCKS = 10_000; // 06 §12
@@ -65,8 +66,9 @@ function* workOutOneValue(
   slot: SlotDefinition,
   saved: ProjectSlotValue,
 ): MayPause<Value> {
-  if (!isPluggedBlock(saved)) return readSavedValue(slot, saved);
-  const value = yield* runValue(run, saved.block);
+  const plugged = pluggedBlockId(saved);
+  if (plugged === undefined) return readSavedValue(slot, saved);
+  const value = yield* runValue(run, plugged);
   return checkPluggedValue(slot, value);
 }
 

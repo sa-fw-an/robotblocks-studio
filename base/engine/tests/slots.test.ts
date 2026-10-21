@@ -100,6 +100,15 @@ test('a plugged text that reads as a number fills a number slot', async () => {
   expect(shown(result)).toEqual([3]);
 });
 
+test('a plugged block with an extra field runs, as the open check keeps it as a link', async () => {
+  const result = await runBlock(
+    { name: 'slots.showNumber', slots: { value: { block: 'v1', extra: true } } },
+    pluggedText('3'),
+  );
+
+  expect(shown(result)).toEqual([3]);
+});
+
 test('a plugged text that is not a number fails the block it is plugged into', async () => {
   const result = await runBlock(
     { name: 'slots.showNumber', slots: { value: { block: 'v1' } } },

@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@rbs/plugin-api": "workspace:*"
+    "@rbs/plugin-api": "workspace:*",
+    "@rbs/program": "workspace:*"
   }
 }

@@ -8,18 +8,12 @@ import {
 import type {
   Fraction,
   PlainValue,
-  PluggedBlock,
   ProjectSlotValue,
   SlotDefinition,
   SlotRules,
   Value,
 } from '@rbs/plugin-api';
 import { BlockFailure } from './block-failure';
-
-export function isPluggedBlock(saved: ProjectSlotValue): saved is PluggedBlock {
-  if (typeof saved !== 'object' || saved === null) return false;
-  return 'block' in saved && typeof saved.block === 'string' && Object.keys(saved).length === 1;
-}
 
 export function isList(saved: ProjectSlotValue): saved is readonly PlainValue[] {
   return Array.isArray(saved);
