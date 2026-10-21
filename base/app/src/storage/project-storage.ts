@@ -1,0 +1,152 @@
+import { makeEmptyProject, readSaveFile } from '@rbs/program';
+import type { OpenProblem, Program } from '@rbs/program';
+import type { ProjectSource } from '../project-source';
+import type { AppStorage } from '../storage';
+import { blobWrites, listBlobHashes } from './asset-blobs';
+import { startAutosave } from './autosave';
+import type { Autosave } from './autosave';
+import { exportAll, importBackup } from './backup';
+import type { Database } from './database';
+import { watchOtherTabs } from './other-tabs';
+import type { OtherTabs } from './other-tabs';
+import { fileNameFor, makeSaveFile, newProjectId, settleSameProject } from './project-files';
+import type { ChooseForSameProject } from './project-files';
+import * as store from './project-store';
+import type { ProjectSummary } from './project-store';
+import { makeUserSettings } from './user-settings';
+
+/** What the storage part works with. `channelName` is usually `storageName(location.href)`. */
+export type ProjectStorageParts = {
+  database: Database;
+  program: Program;
+  source: ProjectSource;
+  channelName: string;
+  appVersion: string;
+  onOpenElsewhere: (projectId: string) => void;
+};
+
+/** Everything My Projects, the app menu and the update prompt need from browser storage (05 §11, 10 §7). */
+export type ProjectStorage = {
+  appStorage: AppStorage;
+  listProjects(): Promise<ProjectSummary[]>;
+  /** Opens the last changed project, or a new one if none is stored. Call it once at start. */
+  openLastProject(): Promise<OpenProblem[]>;
+  openProject(id: string): Promise<OpenProblem[]>;
+  newProject(): Promise<void>;
+  renameProject(id: string, title: string): Promise<void>;
+  deleteProject(id: string): Promise<void>;
+  saveToFile(untitled: string): Promise<{ fileName: string; bytes: Uint8Array }>;
+  openFromFile(bytes: Uint8Array, choose: ChooseForSameProject): Promise<OpenProblem[]>;
+  exportAll(): Promise<Uint8Array>;
+  importBackup(bytes: Uint8Array, choose: ChooseForSameProject): Promise<void>;
+  /** Hashes of the assets stored in this browser, for `pasteFragment` (05 §10). */
+  storedAssetHashes(): Promise<Set<string>>;
+  /** Saves any waiting change now: before a reload or a plugin rebuild (10 §6.2, §7.2). */
+  flush(): Promise<void>;
+};
+
+type Running = ProjectStorageParts & { autosave: Autosave; otherTabs: OtherTabs };
+
+// Anything waiting for the old project is saved before another one replaces it.
+async function openText(running: Running, projectText: string): Promise<OpenProblem[]> {
+  await running.autosave.flush();
+  const problems = running.program.open(projectText);
+  running.otherTabs.announce(running.program.read().id);
+  return problems;
+}
+
+async function openProject(running: Running, id: string): Promise<OpenProblem[]> {
+  const text = await store.readProjectText(running.database, id);
+  if (text === undefined) throw new Error(`Project ${id} is not stored`);
+  return openText(running, text);
+}
+
+// Asked when the first project is made, never on first load. Missing over plain http (10 §7.3, §13).
+function askToKeepStorageSafe(): void {
+  if ('storage' in navigator) void navigator.storage.persist();
+}
+
+async function newProject(running: Running): Promise<void> {
+  if ((await store.listProjects(running.database)).length === 0) askToKeepStorageSafe();
+  const project = makeEmptyProject({
+    id: newProjectId(),
+    title: '',
+    now: new Date().toISOString(),
+    appVersion: running.appVersion,
+  });
+  await openText(running, JSON.stringify(project));
+  await running.database.write(store.projectWrites(running.program.save()));
+}
+
+async function openLastProject(running: Running): Promise<OpenProblem[]> {
+  const [last] = await store.listProjects(running.database);
+  if (last !== undefined) return openProject(running, last.id);
+  await newProject(running);
+  return [];
+}
+
+async function renameProject(running: Running, id: string, title: string): Promise<void> {
+  if (running.program.read().id !== id) {
+    await store.renameStoredProject(running.database, id, title);
+    return;
+  }
+  running.program.setTitle(title);
+  await running.database.write(store.projectWrites(running.program.save()));
+}
+
+// Another project opens first, so a waiting autosave can't bring the deleted one back.
+async function deleteProject(running: Running, id: string): Promise<void> {
+  if (running.program.read().id === id) {
+    const projects = await store.listProjects(running.database);
+    const other = projects.find((project) => project.id !== id);
+    if (other === undefined) await newProject(running);
+    else await openProject(running, other.id);
+  }
+  await store.deleteProject(running.database, id);
+}
+
+async function saveToFile(running: Running, untitled: string) {
+  const project = running.program.read();
+  const bytes = await makeSaveFile(running.database, running.program.save(), project.assets);
+  return { fileName: fileNameFor(project.title, untitled), bytes };
+}
+
+// Opening a file adds it to My Projects as its own entry, with its asset files (05 §11.3).
+async function openFromFile(
+  running: Running,
+  bytes: Uint8Array,
+  choose: ChooseForSameProject,
+): Promise<OpenProblem[]> {
+  const contents = readSaveFile(bytes);
+  const projectText = await settleSameProject(running.database, contents.projectText, choose);
+  const problems = await openText(running, projectText);
+  const project = running.program.read();
+  const blobs = await blobWrites(project.assets, contents.assetFiles);
+  await running.database.write([...store.projectWrites(running.program.save()), ...blobs]);
+  return problems;
+}
+
+/** Starts autosave and the other-tab warning, and gives back the storage part's actions. */
+export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage {
+  const autosave = startAutosave(parts);
+  const otherTabs = watchOtherTabs(parts.channelName, parts.onOpenElsewhere);
+  const running: Running = { ...parts, autosave, otherTabs };
+  return {
+    appStorage: {
+      ...makeUserSettings(parts.database),
+      onSaveState: (listener) => autosave.onSaveState(listener),
+    },
+    listProjects: () => store.listProjects(parts.database),
+    openLastProject: () => openLastProject(running),
+    openProject: (id) => openProject(running, id),
+    newProject: () => newProject(running),
+    renameProject: (id, title) => renameProject(running, id, title),
+    deleteProject: (id) => deleteProject(running, id),
+    saveToFile: (untitled) => saveToFile(running, untitled),
+    openFromFile: (bytes, choose) => openFromFile(running, bytes, choose),
+    exportAll: () => exportAll(parts.database),
+    importBackup: (bytes, choose) => importBackup(parts.database, bytes, choose),
+    storedAssetHashes: () => listBlobHashes(parts.database),
+    flush: () => autosave.flush(),
+  };
+}
