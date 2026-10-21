@@ -102,10 +102,9 @@ export function makeBlockCtx(
     now: () => thread.time,
     random: () => state.random(),
     thread: thread.info,
-    // It was made from this same memory.ts, which is what gives it this type.
+    // Both memories were made from this same memory.ts, which is what gives them their types.
     memory: <Memory extends PlainObject>(definition: PluginMemory<Memory>) =>
       readOwnMemory(state, thread.memory, place.plugin, definition) as Memory,
-    // It was made from this same memory.ts, which is what gives it this type.
     sharedMemory: <Shared extends PlainObject>(definition: PluginMemory<PlainObject, Shared>) =>
       readOwnMemory(state, state.sharedMemory, place.plugin, definition) as Shared,
     // A missing need turns the plugin off, so only an optional need can be undefined; its type says so (03 §6).
