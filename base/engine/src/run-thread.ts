@@ -6,9 +6,14 @@ import type { EngineState } from './engine-state';
 import type { Thread } from './thread';
 import { endThread } from './threads';
 
+const STACK_OVERFLOW_MESSAGE = /call stack|too much recursion/i;
+
 // Chrome and Safari throw a RangeError when the stack runs out; Firefox throws an InternalError.
+// The message is checked too, because other mistakes, like 'x'.repeat(-1), also throw a RangeError.
 function isStackOverflow(error: unknown): boolean {
-  return error instanceof RangeError || (error instanceof Error && error.name === 'InternalError');
+  const isOverflowKind =
+    error instanceof RangeError || (error instanceof Error && error.name === 'InternalError');
+  return isOverflowKind && STACK_OVERFLOW_MESSAGE.test(error.message);
 }
 
 function toBlockFailure(thread: Thread, error: unknown): BlockFailure {
