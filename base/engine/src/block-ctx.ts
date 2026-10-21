@@ -10,6 +10,7 @@ import type {
   ThreadId,
   Value,
 } from '@rbs/plugin-api';
+import { checkCanSend } from '@rbs/kernel';
 import { BlockFailure } from './block-failure';
 import type { EngineState } from './engine-state';
 import { findStacks } from './stack-lookup';
@@ -40,6 +41,20 @@ function readOwnMemory(
   return memory;
 }
 
+// Only a service from an optional need may be missing; any other is got, or fails clearly (03 §6).
+function useService<Service>(
+  state: EngineState,
+  plugin: string,
+  name: ServiceName<Service>,
+): Service {
+  const services = state.apiFor(plugin).services;
+  const owner = name.split('.')[0] ?? name;
+  const info = state.plugins.find((candidate) => candidate.name === plugin);
+  if (info?.optionalNeeds?.includes(owner) !== true) return services.get(name);
+  // For an optional need the block writes `Service | undefined`, so undefined fits its type (03 §6).
+  return services.find(name) as Service;
+}
+
 function startHelperOrThread(
   state: EngineState,
   thread: Thread,
@@ -64,6 +79,8 @@ type ThreadControls = Pick<
 function makeThreadControls(state: EngineState, thread: Thread, plugin: string): ThreadControls {
   return {
     send: (name, data) => {
+      const sender = state.plugins.find((candidate) => candidate.name === plugin);
+      checkCanSend(plugin, name, sender?.contents.messages);
       state.sendMessage({
         sender: plugin,
         name,
@@ -107,9 +124,7 @@ export function makeBlockCtx(
       readOwnMemory(state, thread.memory, place.plugin, definition) as Memory,
     sharedMemory: <Shared extends PlainObject>(definition: PluginMemory<PlainObject, Shared>) =>
       readOwnMemory(state, state.sharedMemory, place.plugin, definition) as Shared,
-    // A missing need turns the plugin off, so only an optional need can be undefined; its type says so (03 §6).
-    service: <Service>(name: ServiceName<Service>) =>
-      state.apiFor(place.plugin).services.find(name) as Service,
+    service: (name) => useService(state, place.plugin, name),
     runStack: runners.runStack,
     program: state.apiFor(place.plugin).program,
     pause: () => {

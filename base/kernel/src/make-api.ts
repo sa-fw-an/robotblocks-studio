@@ -25,14 +25,13 @@ function ownerOf(name: string): string {
   return name.split('.')[0] ?? name;
 }
 
-/** Tells whether a topic, like `run`, belongs to the base. */
-export function isBaseTopic(topic: string): boolean {
+function isBaseTopic(topic: string): boolean {
   return BASE_TOPICS.includes(topic);
 }
 
-/** Throws unless the plugin owns this message's topic and lists it in its messages (03 §7). */
-export function checkCanSend(plugin: string, name: string, registry: Registry): void {
-  const isMine = ownerOf(name) === plugin && registry.messages.has(name);
+/** Throws unless the message is `<plugin>.<a short name in the plugin's messages>` (03 §7). */
+export function checkCanSend(plugin: string, name: string, messages: readonly string[] = []): void {
+  const isMine = ownerOf(name) === plugin && messages.includes(name.slice(plugin.length + 1));
   if (!isMine) throw new Error(`${plugin} can't send "${name}": it isn't in its messages`);
 }
 
@@ -75,10 +74,11 @@ function makeServices(plugin: LoadedPlugin, registry: Registry): ServicesApi {
   };
 }
 
-function makeMessages(info: PluginInfo, { registry, bus }: KernelParts): MessagesApi {
+function makeMessages(plugin: LoadedPlugin, bus: MessageBus): MessagesApi {
+  const info = plugin.info;
   return {
     send(name, data) {
-      checkCanSend(info.name, name, registry);
+      checkCanSend(info.name, name, plugin.contents.messages);
       bus.send({ name, data });
     },
     on(name, hear) {
@@ -95,7 +95,7 @@ function makeMessages(info: PluginInfo, { registry, bus }: KernelParts): Message
 export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginApi {
   return {
     services: makeServices(plugin, parts.registry),
-    messages: makeMessages(plugin.info, parts),
+    messages: makeMessages(plugin, parts.bus),
     program: parts.base.program,
     engine: parts.base.engine,
     time: parts.base.time,

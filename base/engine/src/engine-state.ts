@@ -11,7 +11,12 @@ import type {
 import { createRandom } from './random';
 import type { Thread } from './thread';
 
-export type EnginePlugin = { name: string; contents: PluginContents };
+export type EnginePlugin = {
+  name: string;
+  contents: PluginContents;
+  // From its plugin.ts: a service from these may be off (03 §6).
+  optionalNeeds?: readonly string[];
+};
 
 // What the engine needs from the layers around it. The Kernel and Program fill this in at the join.
 export type RunParts = {
@@ -37,7 +42,6 @@ export type EngineState = RunParts & {
   threads: Map<ThreadId, Thread>;
   nextThreadId: number;
   nextTurn: number;
-  seed: number | undefined;
   random: () => number;
   // How many more blocks may run: Infinity normally, 0 while paused, 1 for a step (06 §11).
   blocksAllowed: number;
@@ -95,7 +99,6 @@ export function createEngineState(parts: StateParts): EngineState {
     threads: new Map(),
     nextThreadId: 1,
     nextTurn: 1,
-    seed: undefined,
     random: createRandom(0),
     blocksAllowed: Infinity,
     currentTime: 0,

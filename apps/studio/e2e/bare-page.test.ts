@@ -27,6 +27,8 @@ test('A saved project file runs in tests and in the bare page with the same prin
   await page.getByLabel('Project file').setInputFiles(PROJECT_FILE);
   await page.getByRole('button', { name: 'Play' }).click();
 
+  // The page shows Stopped before Play too, so Running must come first.
+  await expect(page.getByText('Running')).toBeVisible();
   await expect(page.locator('ol li')).toHaveText(printedInTrace());
   await expect(page.getByText('Stopped')).toBeVisible();
   expect(errors).toEqual([]);

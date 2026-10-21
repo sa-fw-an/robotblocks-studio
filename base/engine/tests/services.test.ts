@@ -15,6 +15,7 @@ const askerPlugin = definePlugin({
       },
     }),
   ],
+  messages: ['found'],
 });
 
 test('ctx.service gives undefined for an optional need that is off', async () => {
@@ -22,9 +23,30 @@ test('ctx.service gives undefined for an optional need that is off', async () =>
     { s1: { name: 'test.start', inside: { do: 'a1' } }, a1: { name: 'asker.ask' } },
     ['s1'],
   );
-  const parts = makeRunParts(project, [{ name: 'asker', contents: askerPlugin }]);
+  const parts = makeRunParts(project, [
+    { name: 'asker', contents: askerPlugin, optionalNeeds: ['helper'] },
+  ]);
   const result = await runHeadless(parts, { seed: 1 });
 
   expect(result.errors).toEqual([]);
   expect(result.messages.find((message) => message.name === 'asker.found')?.data).toBe('off');
+});
+
+test('ctx.service fails the block clearly when a need that is not optional lacks the service', async () => {
+  const project = makeProject(
+    { s1: { name: 'test.start', inside: { do: 'a1' } }, a1: { name: 'asker.ask' } },
+    ['s1'],
+  );
+  const parts = makeRunParts(project, [{ name: 'asker', contents: askerPlugin }]);
+  const result = await runHeadless(parts, { seed: 1 });
+
+  expect(result.errors).toMatchObject([
+    {
+      data: {
+        block: 'a1',
+        code: 'pluginBug',
+        params: { detail: 'Error: No service called helper' },
+      },
+    },
+  ]);
 });

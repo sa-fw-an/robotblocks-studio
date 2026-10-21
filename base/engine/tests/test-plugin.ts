@@ -205,6 +205,14 @@ const blocks = [
     },
   }),
   defineBlock({
+    name: 'badRepeat',
+    palette: 'test',
+    shape: 'command',
+    run(ctx) {
+      ctx.send('test.said', 'x'.repeat(-1));
+    },
+  }),
+  defineBlock({
     name: 'breakpoint',
     palette: 'test',
     shape: 'command',
