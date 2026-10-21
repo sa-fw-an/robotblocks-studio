@@ -25,6 +25,14 @@ function freezeAll(value: PlainValue): PlainValue {
 
 type ReportError = (error: Error) => void;
 
+// An echo is a message a listener sent while another message was being delivered.
+type Waiting = { message: SentMessage; isEcho: boolean };
+
+function removeEchoes(waiting: Waiting[]): void {
+  const kept = waiting.filter((item) => !item.isEcho);
+  waiting.splice(0, waiting.length, ...kept);
+}
+
 function deliver(message: SentMessage, listeners: Listener[], reportError: ReportError): void {
   for (const listener of listeners.filter((candidate) => candidate.name === message.name)) {
     try {
@@ -39,29 +47,33 @@ function deliver(message: SentMessage, listeners: Listener[], reportError: Repor
 
 export function makeMessageBus(reportError: ReportError): MessageBus {
   const listeners: Listener[] = [];
-  const waiting: SentMessage[] = [];
+  const waiting: Waiting[] = [];
   let isDeliveryBooked = false;
+  let isDelivering = false;
 
+  // Only echoes count toward the limit, so a run that prints a lot never loses output (03 §7).
   function deliverWaiting(): void {
     isDeliveryBooked = false;
-    let deliveredCount = 0;
-    for (let message = waiting.shift(); message !== undefined; message = waiting.shift()) {
-      if (deliveredCount === MESSAGE_LIMIT_PER_DELIVERY) {
+    isDelivering = true;
+    let echoCount = 0;
+    for (let next = waiting.shift(); next !== undefined; next = waiting.shift()) {
+      if (next.isEcho && echoCount === MESSAGE_LIMIT_PER_DELIVERY) {
         reportError(new Error(`Over ${MESSAGE_LIMIT_PER_DELIVERY} messages in a row: dropped`));
-        waiting.length = 0;
-        break;
+        removeEchoes(waiting);
+        continue;
       }
-      deliver(message, listeners, reportError);
-      deliveredCount++;
+      if (next.isEcho) echoCount++;
+      deliver(next.message, listeners, reportError);
     }
+    isDelivering = false;
   }
 
   return {
     send(message) {
       // A copy, so freezing it never freezes the sender's own object (03 §7).
       const data = freezeAll(structuredClone(message.data));
-      waiting.push({ ...message, data });
-      if (isDeliveryBooked) return;
+      waiting.push({ message: { ...message, data }, isEcho: isDelivering });
+      if (isDeliveryBooked || isDelivering) return;
       isDeliveryBooked = true;
       // Delivered after the sender's current step, never in the middle of another listener (03 §7).
       queueMicrotask(deliverWaiting);
