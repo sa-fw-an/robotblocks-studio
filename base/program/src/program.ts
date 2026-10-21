@@ -104,8 +104,9 @@ export function createProgram(setup: ProgramSetup, firstProject: Project): Progr
     setTitle: (title) => {
       state.project = { ...state.project, title };
     },
+    // Changed in place: views compare project objects, and the time is not something they show (05 §4.2).
     setModified: (modified) => {
-      state.project = { ...state.project, modified };
+      state.project.modified = modified;
     },
   };
 }
