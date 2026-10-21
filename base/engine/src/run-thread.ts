@@ -24,7 +24,7 @@ function failThread(state: EngineState, thread: Thread, error: unknown): void {
   endThread(state, thread);
 }
 
-function takePause(state: EngineState, thread: Thread, pause: Pause): void {
+function applyPause(state: EngineState, thread: Thread, pause: Pause): void {
   if (thread.isHeld) {
     thread.isHeld = false;
     return;
@@ -61,5 +61,5 @@ export function runThread(state: EngineState, thread: Thread): void {
     endThread(state, thread);
     return;
   }
-  takePause(state, thread, result.value);
+  applyPause(state, thread, result.value);
 }
