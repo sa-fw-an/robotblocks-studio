@@ -61,16 +61,20 @@ export function makeMessageBus(reportError: ReportError): MessageBus {
     isDeliveryBooked = false;
     isDelivering = true;
     let echoCount = 0;
-    for (let next = waiting.shift(); next !== undefined; next = waiting.shift()) {
-      if (next.isEcho && echoCount === MESSAGE_LIMIT_PER_DELIVERY) {
-        reportError(new Error(`Over ${MESSAGE_LIMIT_PER_DELIVERY} messages in a row: dropped`));
-        removeEchoes(waiting);
-        continue;
+    try {
+      for (let next = waiting.shift(); next !== undefined; next = waiting.shift()) {
+        if (next.isEcho && echoCount === MESSAGE_LIMIT_PER_DELIVERY) {
+          reportError(new Error(`Over ${MESSAGE_LIMIT_PER_DELIVERY} messages in a row: dropped`));
+          removeEchoes(waiting);
+          continue;
+        }
+        if (next.isEcho) echoCount++;
+        deliver(next.message, listeners, reportError);
       }
-      if (next.isEcho) echoCount++;
-      deliver(next.message, listeners, reportError);
+    } finally {
+      // Even if reporting an error throws, later messages must still be delivered.
+      isDelivering = false;
     }
-    isDelivering = false;
   }
 
   return {
