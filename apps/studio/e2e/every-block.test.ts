@@ -1,0 +1,170 @@
+import { expect, test } from '@playwright/test';
+import type { CDPSession, Locator, Page } from '@playwright/test';
+import {
+  LOGIC_PALETTES,
+  bodyOf,
+  choosePalette,
+  inWorkspace,
+  middleOf,
+  mouseDrag,
+  openApp,
+  paletteBlocks,
+  pickNewValue,
+  typedValueFor,
+  workspaceBlocks,
+} from './app-page';
+import type { Point } from './app-page';
+
+const DONE_WHEN =
+  'Every Logic block can be added, moved, edited and deleted by mouse, touch and keyboard alone.';
+// Each test walks all of Logic's blocks, so it takes longer than a usual test.
+const EVERY_BLOCK_TIMEOUT_MS = 240_000;
+const LONG_PRESS_MS = 650;
+const MOVE_BY = { x: 160, y: 120 };
+
+/** One way of using the app: how it drags, taps and long-presses. */
+type Hand = {
+  drag(from: Point, to: Point): Promise<void>;
+  tap(target: Locator): Promise<void>;
+  openMenu(block: Locator): Promise<void>;
+};
+
+function mouseHand(page: Page): Hand {
+  return {
+    drag: (from, to) => mouseDrag(page, from, to),
+    tap: (target) => target.click(),
+    openMenu: async (block) => {
+      const at = await bodyOf(block);
+      await page.mouse.click(at.x, at.y, { button: 'right' });
+    },
+  };
+}
+
+// Playwright's touchscreen only taps, so drags and long presses send raw touches.
+function touchHand(page: Page, touches: CDPSession): Hand {
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', points: Point[]) =>
+    touches.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+  return {
+    // A finger first moves sideways, so the palette's own up-and-down scrolling doesn't take the touch (08 §13.1).
+    drag: async (from, to) => {
+      await touch('touchStart', [from]);
+      await touch('touchMove', [{ x: from.x + 20, y: from.y }]);
+      for (let step = 1; step <= 8; step++) {
+        const x = from.x + ((to.x - from.x) * step) / 8;
+        await touch('touchMove', [{ x, y: from.y + ((to.y - from.y) * step) / 8 }]);
+      }
+      await touch('touchEnd', []);
+    },
+    tap: async (target) => {
+      const at = await middleOf(target);
+      await page.touchscreen.tap(at.x, at.y);
+    },
+    openMenu: async (block) => {
+      await touch('touchStart', [await bodyOf(block)]);
+      await page.waitForTimeout(LONG_PRESS_MS);
+      await touch('touchEnd', []);
+    },
+  };
+}
+
+// A block's typed values, not its warning badge.
+function valueBoxes(block: Locator): Locator {
+  return block.locator('button[data-slot]');
+}
+
+async function addMoveEditDelete(page: Page, hand: Hand, paletteBlock: Locator): Promise<void> {
+  await hand.drag(await middleOf(paletteBlock), await inWorkspace(page, { x: 200, y: 160 }));
+  const block = workspaceBlocks(page);
+  await expect(block).toHaveCount(1);
+
+  const before = await bodyOf(block);
+  await hand.drag(before, { x: before.x + MOVE_BY.x, y: before.y + MOVE_BY.y });
+  await expect.poll(async () => (await bodyOf(block)).x).toBeCloseTo(before.x + MOVE_BY.x, -1);
+
+  const slot = valueBoxes(block).first();
+  if ((await slot.count()) > 0) {
+    const name = await slot.getAttribute('aria-label');
+    await hand.tap(slot);
+    await pickNewValue(page, (target) => hand.tap(target));
+    await expect(valueBoxes(block).first()).not.toHaveAttribute('aria-label', name ?? '');
+  }
+
+  await hand.openMenu(block);
+  await hand.tap(page.getByRole('menuitem', { name: 'Delete' }));
+  await expect(workspaceBlocks(page)).toHaveCount(0);
+}
+
+async function forEveryLogicBlock(page: Page, act: (block: Locator) => Promise<void>) {
+  for (const palette of LOGIC_PALETTES) {
+    await choosePalette(page, palette);
+    const count = await paletteBlocks(page).count();
+    for (let index = 0; index < count; index++) await act(paletteBlocks(page).nth(index));
+  }
+}
+
+test.describe('mouse', () => {
+  test(`${DONE_WHEN} (mouse)`, async ({ page }) => {
+    test.setTimeout(EVERY_BLOCK_TIMEOUT_MS);
+    await openApp(page);
+    await forEveryLogicBlock(page, (block) => addMoveEditDelete(page, mouseHand(page), block));
+  });
+});
+
+test.describe('touch', () => {
+  test.use({ hasTouch: true });
+
+  test(`${DONE_WHEN} (touch)`, async ({ page }) => {
+    test.setTimeout(EVERY_BLOCK_TIMEOUT_MS);
+    await openApp(page);
+    const hand = touchHand(page, await page.context().newCDPSession(page));
+    await forEveryLogicBlock(page, (block) => addMoveEditDelete(page, hand, block));
+  });
+});
+
+// Enter on a slot opens its picker with focus inside: type into its box, or step to the other choice.
+async function editWithKeys(page: Page): Promise<void> {
+  const picker = page.getByRole('dialog');
+  await expect(picker).toBeVisible();
+  const box = picker.getByRole('textbox');
+  if ((await box.count()) > 0) {
+    await box.focus();
+    await page.keyboard.press('ControlOrMeta+A');
+    await page.keyboard.type(typedValueFor((await box.getAttribute('aria-label')) ?? ''));
+  } else {
+    await page.keyboard.press('ArrowDown');
+  }
+  await page.keyboard.press('Enter');
+  await expect(picker).toHaveCount(0);
+}
+
+async function keyboardOnly(page: Page, paletteBlock: Locator): Promise<void> {
+  await paletteBlock.focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Enter');
+  const block = workspaceBlocks(page);
+  await expect(block).toHaveCount(1);
+  await expect(block).toBeFocused();
+
+  const before = await bodyOf(block);
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Enter');
+  await expect.poll(async () => (await bodyOf(block)).x).not.toBe(before.x);
+
+  if ((await valueBoxes(block).count()) > 0) {
+    await page.keyboard.press('ArrowRight');
+    const name = await valueBoxes(block).first().getAttribute('aria-label');
+    await page.keyboard.press('Enter');
+    await editWithKeys(page);
+    await expect(valueBoxes(block).first()).not.toHaveAttribute('aria-label', name ?? '');
+    await page.keyboard.press('ArrowLeft');
+  }
+
+  await page.keyboard.press('Delete');
+  await expect(workspaceBlocks(page)).toHaveCount(0);
+}
+
+test(`${DONE_WHEN} (keyboard)`, async ({ page }) => {
+  test.setTimeout(EVERY_BLOCK_TIMEOUT_MS);
+  await openApp(page);
+  await forEveryLogicBlock(page, (block) => keyboardOnly(page, block));
+});
