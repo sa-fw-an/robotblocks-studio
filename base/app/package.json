@@ -1,0 +1,17 @@
+{
+  "name": "@rbs/app",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rbs/kernel": "workspace:*",
+    "@rbs/plugin-api": "workspace:*",
+    "@rbs/program": "workspace:*",
+    "zustand": "^5.0.15"
+  }
+}
