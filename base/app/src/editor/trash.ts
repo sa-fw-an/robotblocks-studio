@@ -1,35 +1,42 @@
-import type { Position, Project } from '@rbs/plugin-api';
+import type { BlockId, Position, Project } from '@rbs/plugin-api';
 import { createStore } from 'zustand/vanilla';
 import type { StoreApi } from 'zustand/vanilla';
 import type { ProjectSource } from '../project-source';
-import { makeAddStep } from './block-steps';
-import type { LooseBlocks } from './block-steps';
+import type { Fragments } from './fragments';
 
 // The trash keeps the last 50 deletes per project; the oldest drop off (08 §9).
 const TRASH_LIMIT = 50;
 // A restored stack that would land exactly on another one is moved by this much, until the place is free.
 const RESTORE_NUDGE = 20;
 
-/** One delete in the trash: the deleted blocks and where their stack was. */
-export type TrashItem = { deleted: LooseBlocks; at: Position };
+/** One delete in the trash: the deleted blocks as fragment text, their top block, and where their stack was. */
+export type TrashItem = {
+  text: string;
+  top: BlockId;
+  blockName: string;
+  count: number;
+  at: Position;
+};
 
-/** The trash: memory only for now, newest first (08 §3, §9). */
+/** The trash is editor view state, like zoom and pan: memory only for now, newest first (08 §3, §9). */
 export type Trash = StoreApi<{ items: TrashItem[] }>;
 
-/** Makes the trash. Undoing a delete takes it back out, so the blocks never exist twice (08 §9). */
+/** Makes the trash. Undoing a delete takes it back out, and another project starts with an empty trash (08 §9). */
 export function makeTrash(source: Pick<ProjectSource, 'subscribe'>): Trash {
   const trash = createStore<{ items: TrashItem[] }>()(() => ({ items: [] }));
   source.subscribe((update) => {
-    if (update.kind !== 'changed' || update.change.source !== 'undo') return;
+    if (update.kind === 'opened') {
+      trash.setState({ items: [] });
+      return;
+    }
+    if (update.change.source !== 'undo') return;
     const added = new Set(update.change.added);
-    const items = trash.getState().items.filter((item) => !added.has(item.deleted.top));
-    trash.setState({ items });
+    trash.setState({ items: trash.getState().items.filter((item) => !added.has(item.top)) });
   });
   return trash;
 }
 
-export function putInTrash(trash: Trash, deleted: LooseBlocks, at: Position): void {
-  const item = { deleted, at };
+export function putInTrash(trash: Trash, item: TrashItem): void {
   trash.setState((state) => ({ items: [item, ...state.items].slice(0, TRASH_LIMIT) }));
 }
 
@@ -41,15 +48,15 @@ function findFreePlace(project: Project, at: Position): Position {
   return place;
 }
 
-/** Puts a trash item back as a stack where it was, or next to it, as one "add" edit step (08 §9). */
-export function restoreFromTrash(
+/** Puts a trash item back as a stack where it was, or next to it, as one "add" edit step with new ids (08 §9). */
+export async function restoreFromTrash(
   trash: Trash,
   item: TrashItem,
-  source: Pick<ProjectSource, 'read' | 'apply'>,
-): void {
-  const project = source.read();
-  const at = findFreePlace(project, item.at);
-  source.apply(makeAddStep(project, item.deleted, at, 'editor.steps.restore'));
+  parts: { source: Pick<ProjectSource, 'read' | 'apply'>; fragments: Fragments },
+): Promise<void> {
+  const at = findFreePlace(parts.source.read(), item.at);
+  const step = await parts.fragments.paste(item.text, at, 'editor.steps.restore');
+  if (step !== undefined) parts.source.apply(step);
   trash.setState((state) => ({ items: state.items.filter((other) => other !== item) }));
 }
 

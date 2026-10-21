@@ -36,15 +36,15 @@ function showHelp({ editor, block }: MenuFor): void {
 }
 
 function duplicateWithBelow({ editor, block }: MenuFor): void {
-  duplicateBlocks(editor, block, false);
+  void duplicateBlocks(editor, block, false);
 }
 
 function duplicateJustThis({ editor, block }: MenuFor): void {
-  duplicateBlocks(editor, block, true);
+  void duplicateBlocks(editor, block, true);
 }
 
 function copy({ editor, block }: MenuFor): void {
-  copyToClipboard(editor, block);
+  void copyToClipboard(editor, block);
 }
 
 // The menu's Delete is the Delete key's: just this block, and the blocks below move up (08 §8).
@@ -66,7 +66,7 @@ function hasClipboard({ editor }: MenuFor): boolean {
 }
 
 function paste({ editor, world }: MenuFor): void {
-  pasteClipboard(editor, world);
+  void pasteClipboard(editor, world);
 }
 
 function tidyUp({ editor }: MenuFor): void {

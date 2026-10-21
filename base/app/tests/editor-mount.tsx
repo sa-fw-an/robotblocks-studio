@@ -7,6 +7,7 @@ import { AccessProvider } from '../src/access/access-provider';
 import { makeAnnouncer } from '../src/access/announcer';
 import { makeBlockEditor } from '../src/editor/block-editor';
 import type { BlockEditor } from '../src/editor/block-editor';
+import { makeFragments } from '../src/editor/fragments';
 import { makeKeyboardParts } from '../src/editor/keyboard-parts';
 import { PaletteBar } from '../src/editor/palette-bar';
 import { Workspace } from '../src/editor/workspace';
@@ -66,6 +67,11 @@ export async function mountEditor(project: Project): Promise<MountedEditor> {
     runStack: (top) => ranStacks.push(top),
     messages: run,
     takeDueHighlights: () => run.highlights.splice(0),
+    fragments: makeFragments({
+      setup: world.setup,
+      readProject: () => world.source.read(),
+      storedAssetHashes: () => Promise.resolve(new Set()),
+    }),
   });
   render(
     <AccessProvider parts={makeKeyboardParts(editor, makeAnnouncer())}>

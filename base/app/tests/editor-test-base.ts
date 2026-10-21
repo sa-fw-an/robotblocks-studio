@@ -11,7 +11,7 @@ import type {
   Value,
 } from '@rbs/plugin-api';
 import { createProgram } from '@rbs/program';
-import type { Program } from '@rbs/program';
+import type { Program, ProgramSetup } from '@rbs/program';
 import { connectProgram } from '../src/index';
 import type { ProjectSource } from '../src/index';
 
@@ -164,7 +164,12 @@ export function makeToyProject(blocks: Record<BlockId, ProjectBlock>, stacks: St
   };
 }
 
-export type ToyWorld = { kernel: Kernel; program: Program; source: ProjectSource };
+export type ToyWorld = {
+  kernel: Kernel;
+  program: Program;
+  source: ProjectSource;
+  setup: ProgramSetup;
+};
 
 export async function makeToyWorld(project: Project): Promise<ToyWorld> {
   const kernel = await startToys();
@@ -176,5 +181,5 @@ export async function makeToyWorld(project: Project): Promise<ToyWorld> {
     },
   };
   const program = createProgram(setup, project);
-  return { kernel, program, source: connectProgram(program, kernel.messages) };
+  return { kernel, program, source: connectProgram(program, kernel.messages), setup };
 }

@@ -8,6 +8,7 @@ import type { FindText } from '../find-text';
 import type { PaletteGroup } from '../palette-list';
 import type { ProjectSource } from '../project-source';
 import { layoutStack } from './block-layout';
+import type { Fragments } from './fragments';
 import type { MeasureText, StackLayout } from './layout-types';
 import type { MovingBlocks } from './moving-blocks';
 import { makeRunFeedback } from './run-feedback';
@@ -29,6 +30,7 @@ export type BlockEditorParts = {
   runStack: (top: BlockId) => void;
   messages: Pick<Kernel['messages'], 'on'>;
   takeDueHighlights: () => Highlight[];
+  fragments: Fragments;
 };
 
 // The page elements the drag needs to hit-test. The components fill these in when they mount.

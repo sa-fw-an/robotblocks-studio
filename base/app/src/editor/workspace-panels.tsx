@@ -10,9 +10,8 @@ import type { TrashItem } from './trash';
 
 function TrashRow(props: { editor: BlockEditor; item: TrashItem }) {
   const { editor, item } = props;
-  const top = item.deleted.blocks[item.deleted.top];
-  const label = top === undefined ? '' : (editor.findLook(top.name)?.text.label ?? top.name);
-  const count = Object.keys(item.deleted.blocks).length;
+  const label = editor.findLook(item.blockName)?.text.label ?? item.blockName;
+  const { count } = item;
   return (
     <li>
       <span>{label}</span>
@@ -20,7 +19,7 @@ function TrashRow(props: { editor: BlockEditor; item: TrashItem }) {
       <button
         type="button"
         onClick={() => {
-          restoreFromTrash(editor.trash, item, editor.source);
+          void restoreFromTrash(editor.trash, item, editor);
         }}
       >
         {editor.findText('editor.restore')}
@@ -80,7 +79,7 @@ export function TrashPanel(props: { editor: BlockEditor }) {
       {items.length === 0 ? <p>{editor.findText('editor.trashEmpty')}</p> : null}
       <ul>
         {items.map((item) => (
-          <TrashRow key={item.deleted.top} editor={editor} item={item} />
+          <TrashRow key={item.top} editor={editor} item={item} />
         ))}
       </ul>
       {items.length > 0 ? <EmptyTrashButton editor={editor} /> : null}

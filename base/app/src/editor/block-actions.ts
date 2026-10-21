@@ -1,7 +1,7 @@
 import type { BlockId, Position } from '@rbs/plugin-api';
+import { markStack } from '@rbs/program';
 import type { BlockEditor } from './block-editor';
-import { copyBlocks, giveNewIds, makeAddStep, makeDeleteStep } from './block-steps';
-import type { MovingBlocks } from './moving-blocks';
+import { makeDeleteStep, withoutBlocksBelow } from './block-steps';
 import { putInTrash } from './trash';
 
 // A duplicate appears a little to the right and below the block it copies (08 §8).
@@ -18,33 +18,62 @@ function findBlockPosition(editor: BlockEditor, block: BlockId): Position {
 
 /** Deletes a block (and, unless `justThis`, the blocks below it) as one edit step, into the trash (08 §8, §9). */
 export function deleteBlocks(editor: BlockEditor, block: BlockId, justThis: boolean): void {
-  const at = findBlockPosition(editor, block);
-  const moving: MovingBlocks = { kind: 'existing', block, justThis };
-  const { step, deleted } = makeDeleteStep(editor.source.read(), editor.registry, moving);
-  editor.source.apply(step);
-  putInTrash(editor.trash, deleted, at);
+  const project = editor.source.read();
+  const deleted = justThis ? withoutBlocksBelow(project, block) : project;
+  const ids = new Set<BlockId>();
+  markStack(deleted, block, ids);
+  const item = {
+    text: editor.fragments.copy(deleted, block),
+    top: block,
+    blockName: project.blocks[block]?.name ?? '',
+    count: ids.size,
+    at: findBlockPosition(editor, block),
+  };
+  editor.source.apply(
+    makeDeleteStep(project, editor.registry, { kind: 'existing', block, justThis }),
+  );
+  putInTrash(editor.trash, item);
 }
 
 /** Copies a block and the blocks below it, or just the block, as a new stack beside it (08 §8). */
-export function duplicateBlocks(editor: BlockEditor, block: BlockId, justThis: boolean): void {
+export async function duplicateBlocks(
+  editor: BlockEditor,
+  block: BlockId,
+  justThis: boolean,
+): Promise<void> {
   const project = editor.source.read();
-  const copy = giveNewIds(copyBlocks(project, block, justThis), project);
+  const copied = justThis ? withoutBlocksBelow(project, block) : project;
   const from = findBlockPosition(editor, block);
   const at = { x: from.x + DUPLICATE_OFFSET, y: from.y + DUPLICATE_OFFSET };
-  editor.source.apply(makeAddStep(project, copy, at, 'editor.steps.duplicate'));
+  const step = await editor.fragments.paste(
+    editor.fragments.copy(copied, block),
+    at,
+    'editor.steps.duplicate',
+  );
+  if (step !== undefined) editor.source.apply(step);
 }
 
-/** Keeps a copy of a block and the blocks below it, for paste in this workspace. */
-export function copyToClipboard(editor: BlockEditor, block: BlockId): void {
-  editor.workspace.setState({ clipboard: copyBlocks(editor.source.read(), block, false) });
+/** Copies a block and the blocks below it to the system clipboard, so it pastes in other tabs too (08 §8). */
+export async function copyToClipboard(editor: BlockEditor, block: BlockId): Promise<void> {
+  const text = editor.fragments.copy(editor.source.read(), block);
+  editor.workspace.setState({ clipboard: text });
+  // When the browser blocks the system clipboard, the in-app copy just made is used instead (08 §8).
+  await navigator.clipboard.writeText(text).catch(() => undefined);
+}
+
+// The system clipboard first, so a copy from another tab pastes; the in-app copy when it is blocked or holds no blocks.
+async function readClipboard(editor: BlockEditor): Promise<string[]> {
+  const inApp = editor.workspace.getState().clipboard;
+  const system = await navigator.clipboard.readText().catch(() => undefined);
+  return [system, inApp].filter((text) => text !== undefined);
 }
 
 /** Pastes the copied blocks as a new stack at a world position, with new ids (05 §10). */
-export function pasteClipboard(editor: BlockEditor, at: Position): void {
-  const clipboard = editor.workspace.getState().clipboard;
-  if (clipboard === undefined) return;
-  const project = editor.source.read();
-  editor.source.apply(
-    makeAddStep(project, giveNewIds(clipboard, project), at, 'editor.steps.paste'),
-  );
+export async function pasteClipboard(editor: BlockEditor, at: Position): Promise<void> {
+  for (const text of await readClipboard(editor)) {
+    const step = await editor.fragments.paste(text, at, 'editor.steps.paste');
+    if (step === undefined) continue;
+    editor.source.apply(step);
+    return;
+  }
 }

@@ -1,7 +1,6 @@
 import type { BlockId, Position } from '@rbs/plugin-api';
 import { createStore } from 'zustand/vanilla';
 import type { StoreApi } from 'zustand/vanilla';
-import type { LooseBlocks } from './block-steps';
 import type { StackLayout } from './layout-types';
 import type { MovingBlocks } from './moving-blocks';
 import type { SpotTarget } from './spot-targets';
@@ -42,7 +41,8 @@ type WorkspaceView = {
   // A block whose "belongs inside" badge was tapped, so its message shows.
   warningBlock: BlockId | undefined;
   isTrashOpen: boolean;
-  clipboard: LooseBlocks | undefined;
+  // The last copy as fragment text, for when the browser blocks the system clipboard (08 §8).
+  clipboard: string | undefined;
 };
 
 export type WorkspaceViewStore = StoreApi<WorkspaceView>;
