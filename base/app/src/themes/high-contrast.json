@@ -1,0 +1,25 @@
+{
+  "ui": {
+    "bg": "#000000",
+    "panel": "#000000",
+    "border": "#FFFFFF",
+    "text": "#FFFFFF",
+    "muted": "#E0E0E0",
+    "accent": "#00FFFF",
+    "focus": "#FFFF00",
+    "error": "#FF6666",
+    "warning": "#FFAA00",
+    "success": "#00FF00",
+    "textOnColor": "#000000"
+  },
+  "blockText": "#000000",
+  "minimumContrast": 7,
+  "blocks": {
+    "logic.flow": { "fill": "#FFFF00", "stroke": "#CCCC00", "highlight": "#CCCC00" },
+    "logic.action": { "fill": "#FFFF00", "stroke": "#CCCC00", "highlight": "#CCCC00" },
+    "logic.boxes": { "fill": "#FFFF00", "stroke": "#CCCC00", "highlight": "#CCCC00" },
+    "logic.number": { "fill": "#FF29FF", "stroke": "#FF8CFF", "highlight": "#FFB3FF" },
+    "logic.boolean": { "fill": "#FF29FF", "stroke": "#FF8CFF", "highlight": "#FFB3FF" },
+    "logic.extras": { "fill": "#FFFFFF", "stroke": "#CCCCCC", "highlight": "#CCCCCC" }
+  }
+}
