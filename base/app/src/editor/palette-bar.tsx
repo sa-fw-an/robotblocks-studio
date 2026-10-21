@@ -198,7 +198,7 @@ export function PaletteBar(props: { editor: BlockEditor }) {
       ref={(element) => {
         editor.elements.palette = element;
       }}
-      className="rbs-palette-bar"
+      className="rbs-palettes"
       aria-label={findText('editor.palettes')}
     >
       <SearchBox words={findText('editor.search')} query={query} setQuery={setQuery} />
