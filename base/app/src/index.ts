@@ -41,6 +41,7 @@ export { NumberPad } from './pickers/number-pad';
 export { PickerHost } from './pickers/picker-host';
 export { AnythingBox, TextBox } from './pickers/text-pickers';
 export { THEMES } from './themes/theme-list';
+export { AppMenu } from './window/AppMenu';
 export { AppWindow } from './window/AppWindow';
 export type { AppWindowProps } from './window/AppWindow';
 export { readBaseSettings } from './window/base-settings';
