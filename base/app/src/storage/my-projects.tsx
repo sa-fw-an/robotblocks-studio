@@ -1,0 +1,137 @@
+import { useId } from 'react';
+import type { ChangeEvent } from 'react';
+import type { OpenProblem } from '@rbs/program';
+import type { FindText } from '../find-text';
+import { downloadFile } from './download-file';
+import type { ChooseForSameProject } from './project-files';
+import { ProjectRow } from './project-row';
+import type { ProjectStorage } from './project-storage';
+import type { ProjectSummary } from './project-store';
+import { SameProjectQuestion } from './same-project-question';
+import { useMyProjects } from './use-my-projects';
+
+export type MyProjectsProps = {
+  storage: ProjectStorage;
+  findText: FindText;
+  /** Called after a project opens, with what the open check found, for the open report (05 §6). */
+  onOpened: (problems: OpenProblem[]) => void;
+};
+
+// Reads the picked file and clears the input, so picking the same file again still counts.
+async function readPickedFile(
+  event: ChangeEvent<HTMLInputElement>,
+): Promise<Uint8Array | undefined> {
+  const file = event.target.files?.[0];
+  event.target.value = '';
+  return file === undefined ? undefined : new Uint8Array(await file.arrayBuffer());
+}
+
+function FileButton(props: {
+  label: string;
+  accept: string;
+  onBytes: (bytes: Uint8Array) => Promise<void>;
+}) {
+  async function onChange(event: ChangeEvent<HTMLInputElement>): Promise<void> {
+    const bytes = await readPickedFile(event);
+    if (bytes !== undefined) await props.onBytes(bytes);
+  }
+  return (
+    <label>
+      {props.label}
+      <input type="file" accept={props.accept} onChange={(event) => void onChange(event)} />
+    </label>
+  );
+}
+
+type Attempt = (action: () => Promise<void>) => Promise<void>;
+
+function BackupButtons(props: {
+  storage: ProjectStorage;
+  findText: FindText;
+  attempt: Attempt;
+  choose: ChooseForSameProject;
+}) {
+  const { storage, findText } = props;
+  async function exportEverything(): Promise<void> {
+    downloadFile(findText('storage.backupFileName'), await storage.exportAll(), 'application/zip');
+  }
+  return (
+    <div>
+      <button type="button" onClick={() => void exportEverything()}>
+        {findText('storage.exportAll')}
+      </button>
+      <FileButton
+        label={findText('storage.importBackup')}
+        accept=".zip"
+        onBytes={(bytes) => props.attempt(() => storage.importBackup(bytes, props.choose))}
+      />
+    </div>
+  );
+}
+
+function ProjectList(props: {
+  projects: ProjectSummary[];
+  findText: FindText;
+  storage: ProjectStorage;
+  attempt: Attempt;
+  openAndReport: (open: () => Promise<OpenProblem[]>) => Promise<void>;
+}) {
+  const { storage, attempt } = props;
+  if (props.projects.length === 0) return <p>{props.findText('storage.noProjects')}</p>;
+  return (
+    <ul>
+      {props.projects.map((project) => (
+        <ProjectRow
+          key={project.id}
+          project={project}
+          findText={props.findText}
+          onOpen={() => void props.openAndReport(() => storage.openProject(project.id))}
+          onRename={(title) => void attempt(() => storage.renameProject(project.id, title))}
+          onDelete={() => void attempt(() => storage.deleteProject(project.id))}
+        />
+      ))}
+    </ul>
+  );
+}
+
+/** The My Projects screen: projects stored in this browser, with new, open, rename, delete and backups (09 §5, 05 §11.2). */
+export function MyProjects({ storage, findText, onOpened }: MyProjectsProps) {
+  const { projects, pendingChoice, problemText, choose, attempt } = useMyProjects(
+    storage,
+    findText,
+  );
+  const headingId = useId();
+  const openAndReport = (open: () => Promise<OpenProblem[]>) =>
+    attempt(async () => {
+      onOpened(await open());
+    });
+  return (
+    <section aria-labelledby={headingId}>
+      <h2 id={headingId}>{findText('storage.myProjects')}</h2>
+      <button type="button" onClick={() => void attempt(() => storage.newProject())}>
+        {findText('storage.newProject')}
+      </button>
+      <FileButton
+        label={findText('storage.openFile')}
+        accept=".rbs,.json"
+        onBytes={(bytes) => openAndReport(() => storage.openFromFile(bytes, choose))}
+      />
+      <p role="alert">{problemText}</p>
+      <ProjectList
+        projects={projects}
+        findText={findText}
+        storage={storage}
+        attempt={attempt}
+        openAndReport={openAndReport}
+      />
+      <BackupButtons storage={storage} findText={findText} attempt={attempt} choose={choose} />
+      {pendingChoice !== undefined && (
+        <SameProjectQuestion
+          title={pendingChoice.title}
+          findText={findText}
+          onAnswer={pendingChoice.answer}
+        />
+      )}
+    </section>
+  );
+}

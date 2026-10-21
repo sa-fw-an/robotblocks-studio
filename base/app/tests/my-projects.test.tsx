@@ -1,0 +1,104 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, expect, test } from 'vitest';
+import type { OpenProblem } from '@rbs/program';
+import english from '../text/en.json' with { type: 'json' };
+import { makeFindText } from '../src/index';
+import { MyProjects } from '../src/storage/index';
+import { startStorage } from './storage-base';
+
+const findText = makeFindText({}, english);
+
+afterEach(() => {
+  cleanup();
+});
+
+async function showMyProjects() {
+  const started = await startStorage();
+  await started.storage.openLastProject();
+  const reports: OpenProblem[][] = [];
+  render(
+    <MyProjects
+      storage={started.storage}
+      findText={findText}
+      onOpened={(problems) => reports.push(problems)}
+    />,
+  );
+  await screen.findByText('Untitled');
+  return { ...started, reports };
+}
+
+test('My Projects lists the stored projects, with Untitled for an empty title', async () => {
+  await showMyProjects();
+
+  expect(screen.getByRole('heading', { name: 'My Projects' })).toBeDefined();
+  expect(screen.getAllByRole('listitem')).toHaveLength(1);
+});
+
+test('each action button is named with the project it acts on', async () => {
+  await showMyProjects();
+
+  expect(screen.getByRole('button', { name: 'Open Untitled' })).toBeDefined();
+  expect(screen.getByRole('button', { name: 'Rename Untitled' })).toBeDefined();
+  expect(screen.getByRole('button', { name: 'Delete Untitled' })).toBeDefined();
+});
+
+test('New project adds a project to the list', async () => {
+  await showMyProjects();
+
+  fireEvent.click(screen.getByRole('button', { name: 'New project' }));
+
+  await waitFor(() => {
+    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+  });
+});
+
+test('a project is renamed by typing a name and pressing Enter', async () => {
+  await showMyProjects();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Rename Untitled' }));
+  const nameBox = screen.getByLabelText('Project name');
+  fireEvent.change(nameBox, { target: { value: 'Counting' } });
+  fireEvent.submit(nameBox);
+
+  expect(await screen.findByText('Counting')).toBeDefined();
+});
+
+test('Escape stops renaming without changing the name', async () => {
+  await showMyProjects();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Rename Untitled' }));
+  fireEvent.keyDown(screen.getByLabelText('Project name'), { key: 'Escape' });
+
+  expect(screen.queryByLabelText('Project name')).toBeNull();
+  expect(screen.getByText('Untitled')).toBeDefined();
+});
+
+test('delete asks first, and Cancel keeps the project', async () => {
+  await showMyProjects();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Delete Untitled' }));
+  expect(screen.getByText("Delete this project? This can't be undone.")).toBeDefined();
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+  expect(screen.getAllByRole('listitem')).toHaveLength(1);
+});
+
+test('opening a project passes on what the open check found', async () => {
+  const { reports } = await showMyProjects();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Open Untitled' }));
+
+  await waitFor(() => {
+    expect(reports).toEqual([[]]);
+  });
+});
+
+test('a file that is not a project shows a plain message', async () => {
+  await showMyProjects();
+  const notAProject = new File([new Uint8Array([0xff, 0xfe])], 'photo.rbs');
+
+  fireEvent.change(screen.getByLabelText('Open a file…'), { target: { files: [notAProject] } });
+
+  expect(await screen.findByText("This isn't a RobotBlocks project.")).toBeDefined();
+});

@@ -1,6 +1,15 @@
 import { describe, expect, test } from 'vitest';
-import type { Change, Project } from '@rbs/plugin-api';
+import type { Change, EditStep, Project } from '@rbs/plugin-api';
 import { makeSmallProgram } from './test-setup';
+
+const BELL = {
+  id: 'a1',
+  name: 'bell.wav',
+  type: 'audio/wav',
+  size: 4,
+  hash: 'abcd',
+  file: 'assets/a1.wav',
+};
 
 // Each case is one edit step on the small program (start → repeat 4 { print "hi" }) and what it should do.
 const STEP_CASES: [string, Change[], (project: Project) => void][] = [
@@ -87,6 +96,13 @@ const STEP_CASES: [string, Change[], (project: Project) => void][] = [
       expect(project.pluginData).toEqual({ logic: { variables: ['count'] } });
     },
   ],
+  [
+    'adding an asset',
+    [{ kind: 'addAsset', asset: BELL }],
+    (project) => {
+      expect(project.assets).toEqual([BELL]);
+    },
+  ],
 ];
 
 describe('Undo/redo round-trips every edit step type; a grouped step undoes as one.', () => {
@@ -102,4 +118,40 @@ describe('Undo/redo round-trips every edit step type; a grouped step undoes as o
     program.redo();
     expect(program.read()).toEqual(after);
   });
+});
+
+test('removing an asset is undone by adding it back', () => {
+  const { program } = makeSmallProgram();
+  program.apply({
+    label: 'Add',
+    source: 'user',
+    changes: [{ kind: 'addAsset', asset: BELL }],
+    focus: [],
+  });
+
+  program.apply({
+    label: 'Remove',
+    source: 'user',
+    changes: [{ kind: 'removeAsset', asset: BELL }],
+    focus: [],
+  });
+  expect(program.read().assets).toEqual([]);
+  program.undo();
+
+  expect(program.read().assets).toEqual([BELL]);
+});
+
+test('adding an asset whose id is already used is refused', () => {
+  const { program } = makeSmallProgram();
+  const step: EditStep = {
+    label: 'Add',
+    source: 'user',
+    changes: [{ kind: 'addAsset', asset: BELL }],
+    focus: [],
+  };
+  program.apply(step);
+
+  expect(() => {
+    program.apply(step);
+  }).toThrow('Asset a1 already exists');
 });
