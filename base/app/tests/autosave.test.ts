@@ -99,3 +99,14 @@ test('flush saves a waiting change now, and does nothing when nothing is waiting
 
   expect(storedText(database)).toContain('"b1"');
 });
+
+test('opening a project saves nothing, so its last-changed time stays as it was', async () => {
+  const { database, program, states } = await startAutosaving();
+
+  program.open(program.save());
+  await messagesDelivered();
+  await vi.advanceTimersByTimeAsync(5000);
+
+  expect(storedText(database)).toBeUndefined();
+  expect(states).toEqual([]);
+});

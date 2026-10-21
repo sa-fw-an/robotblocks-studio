@@ -102,8 +102,9 @@ export function startAutosave(parts: AutosaveParts): Autosave {
     return timers.isWaiting() ? saveNow() : Promise.resolve();
   }
 
-  const stopListening = parts.source.subscribe(() => {
-    timers.schedule();
+  // Only edits are saved: opening or renaming a project must not change its last-changed time.
+  const stopListening = parts.source.subscribe((update) => {
+    if (update.kind === 'changed') timers.schedule();
   });
   const stopPageListeners = saveWhenPageHides(flush);
   return {
