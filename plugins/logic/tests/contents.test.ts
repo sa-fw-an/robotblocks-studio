@@ -62,11 +62,21 @@ test('every mouth of a block with two or more mouths has an English label', () =
   }
 });
 
+test('every block sits in a palette that main.ts lists', () => {
+  const paletteNames = (main.palettes ?? []).map((palette) => palette.name);
+
+  for (const block of blocks) expect(paletteNames).toContain(block.palette);
+});
+
 test('every palette has a colour in colors.ts and an English name', () => {
-  for (const block of blocks) {
-    expect(colors).toHaveProperty(block.palette);
-    expect(english.palettes).toHaveProperty(block.palette);
+  for (const palette of main.palettes ?? []) {
+    expect(colors).toHaveProperty(palette.color);
+    expect(english.palettes).toHaveProperty(palette.name);
   }
+});
+
+test('main.ts hands over the colours from colors.ts', () => {
+  expect(main.colors).toBe(colors);
 });
 
 test('every error code the blocks use has English words, and no words are left unused', () => {
