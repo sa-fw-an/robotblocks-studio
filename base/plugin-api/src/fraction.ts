@@ -1,0 +1,121 @@
+import type { Value } from './values';
+
+/** An exact fraction, like 1/3: a whole-number top and bottom, always reduced, so it never rounds (07 §6). */
+export type Fraction = { readonly top: number; readonly bottom: number };
+
+const LARGEST_PART = 1_000_000_000; // 07 §6.2
+const ROUNDING_STEPS = 100_000; // 07 §6.2: round to the nearest 1/100,000
+const LARGEST_BOTTOM_FROM_NUMBER = 10_000; // 07 §6.2
+
+const WHOLE_OR_DECIMAL = /^(-?)(\d+)(?:\.(\d+))?$/;
+const PLAIN_OR_MIXED = /^(-?)(?:(\d+)\s+)?(\d+)\/(\d+)$/;
+
+function greatestCommonDivisor(first: number, second: number): number {
+  let larger = Math.abs(first);
+  let smaller = Math.abs(second);
+  while (smaller !== 0) {
+    const remainder = larger % smaller;
+    larger = smaller;
+    smaller = remainder;
+  }
+  return larger;
+}
+
+function reduce(top: number, bottom: number): Fraction {
+  if (top === 0) return { top: 0, bottom: 1 };
+  const sign = bottom < 0 ? -1 : 1;
+  const divisor = greatestCommonDivisor(top, bottom);
+  return { top: (sign * top) / divisor, bottom: (sign * bottom) / divisor };
+}
+
+/** Makes a reduced fraction from a whole-number top and bottom. A bottom of 0 is a bug and throws. */
+export function makeFraction(top: number, bottom: number): Fraction {
+  if (!Number.isInteger(top) || !Number.isInteger(bottom)) {
+    throw new Error(`A fraction needs whole numbers, but got ${top}/${bottom}`);
+  }
+  if (bottom === 0) throw new Error(`A fraction can't have 0 as its bottom: ${top}/0`);
+  const reduced = reduce(top, bottom);
+  if (Math.abs(reduced.top) <= LARGEST_PART && reduced.bottom <= LARGEST_PART) return reduced;
+  return reduce(Math.round((top / bottom) * ROUNDING_STEPS), ROUNDING_STEPS);
+}
+
+/** Turns any number into the nearest fraction with a bottom of at most 10,000 (07 §6.2). */
+export function fractionFromNumber(value: number): Fraction {
+  if (!Number.isFinite(value)) throw new Error(`${value} can't be made into a fraction`);
+  let bestTop = Math.round(value);
+  let bestBottom = 1;
+  for (let bottom = 1; bottom <= LARGEST_BOTTOM_FROM_NUMBER; bottom++) {
+    const top = Math.round(value * bottom);
+    if (Math.abs(value - top / bottom) < Math.abs(value - bestTop / bestBottom)) {
+      bestTop = top;
+      bestBottom = bottom;
+    }
+    if (top / bottom === value) break;
+  }
+  return makeFraction(bestTop, bestBottom);
+}
+
+/** Gives the fraction as a normal number, which may round. */
+export function fractionToNumber(fraction: Fraction): number {
+  return fraction.top / fraction.bottom;
+}
+
+function readDecimal(text: string): Fraction | undefined {
+  const match = WHOLE_OR_DECIMAL.exec(text);
+  if (!match) return undefined;
+  const [, minus = '', whole = '', digits = ''] = match;
+  return makeFraction(Number(minus + whole + digits), 10 ** digits.length);
+}
+
+function readPlainOrMixed(text: string): Fraction | undefined {
+  const match = PLAIN_OR_MIXED.exec(text);
+  if (!match) return undefined;
+  const [, minus = '', whole = '0', top = '', bottom = ''] = match;
+  if (Number(bottom) === 0) return undefined;
+  const sign = minus === '-' ? -1 : 1;
+  return makeFraction(sign * (Number(whole) * Number(bottom) + Number(top)), Number(bottom));
+}
+
+/** Reads text like `3`, `-2.5`, `1/4` or `1 1/2` exactly. Gives undefined if it doesn't read as a number (04 §6.1). */
+export function readFraction(text: string): Fraction | undefined {
+  const trimmed = text.trim();
+  return readDecimal(trimmed) ?? readPlainOrMixed(trimmed);
+}
+
+/** Writes the fraction as text, like `1/3`, or `3` when it is whole. This is how project files save it (05 §3.1). */
+export function fractionToText(fraction: Fraction): string {
+  if (fraction.bottom === 1) return String(fraction.top);
+  return `${fraction.top}/${fraction.bottom}`;
+}
+
+/** Tells whether a running value is an exact fraction. */
+export function isFraction(value: Value): value is Fraction {
+  if (typeof value !== 'object') return false;
+  return typeof value.top === 'number' && typeof value.bottom === 'number';
+}
+
+/** Adds two fractions exactly. */
+export function addFractions(left: Fraction, right: Fraction): Fraction {
+  return makeFraction(
+    left.top * right.bottom + right.top * left.bottom,
+    left.bottom * right.bottom,
+  );
+}
+
+/** Takes the right fraction away from the left one, exactly. */
+export function subtractFractions(left: Fraction, right: Fraction): Fraction {
+  return makeFraction(
+    left.top * right.bottom - right.top * left.bottom,
+    left.bottom * right.bottom,
+  );
+}
+
+/** Multiplies two fractions exactly. */
+export function multiplyFractions(left: Fraction, right: Fraction): Fraction {
+  return makeFraction(left.top * right.top, left.bottom * right.bottom);
+}
+
+/** Divides the left fraction by the right one, exactly. Dividing by 0 is a bug and throws. */
+export function divideFractions(left: Fraction, right: Fraction): Fraction {
+  return makeFraction(left.top * right.bottom, left.bottom * right.top);
+}
