@@ -1,29 +1,22 @@
 import { useState } from 'react';
-import type { KeyboardEvent, ReactNode } from 'react';
+import type { KeyboardEvent } from 'react';
+import type { WheelProps, WheelRing, WheelWedge } from '@rbs/plugin-api';
 import { themeColor } from './picker-styles';
 import { useRovingFocus } from './roving-focus';
+import { useTypedValue } from './typed-value';
+import { TypedValueBox } from './typed-value-box';
 import { wedgeMiddle, wedgePath } from './wedge-shape';
 import type { Ring } from './wedge-shape';
 
-/** One wedge on the wheel: a key for React and the word it shows and is read out as. */
-type Wedge = { key: string; word: string };
-
-type WheelProps = {
-  label: string;
-  wedges: readonly Wedge[];
-  pickedKey: string | undefined;
-  onPick: (key: string) => void;
-  // The middle of the wheel, which holds the typed-value box and OK (08 §11.2).
-  children: ReactNode;
-};
-
-// The ring is 56 px deep, more than the 44 px touch minimum (08 §11.2). pickers.css sizes the wheel to match.
-const RING: Ring = { center: 140, inner: 84, outer: 140 };
-const WHEEL_SIZE_PX = RING.center * 2;
+// Each ring is 56 px deep, more than the 44 px touch minimum (08 §11.2).
+const RING_DEPTH_PX = 56;
+// The middle holds the typed-value box and OK.
+const MIDDLE_RADIUS_PX = 84;
 const FOCUS_STROKE_PX = 3;
 
 type WedgeViewProps = {
-  wedge: Wedge;
+  wedge: WheelWedge;
+  ring: Ring;
   index: number;
   count: number;
   isPicked: boolean;
@@ -36,12 +29,12 @@ type WedgeViewProps = {
 };
 
 function WedgeView(props: WedgeViewProps) {
-  const middle = wedgeMiddle(RING, props.index, props.count);
+  const middle = wedgeMiddle(props.ring, props.index, props.count);
   return (
     <g>
       <path
         ref={props.setElement}
-        d={wedgePath(RING, props.index, props.count)}
+        d={wedgePath(props.ring, props.index, props.count)}
         role="radio"
         aria-label={props.wedge.word}
         aria-checked={props.isPicked}
@@ -73,39 +66,79 @@ function WedgeView(props: WedgeViewProps) {
   );
 }
 
-/** A ring of wedges around a middle. Arrows move between wedges, Enter or a tap picks one (08 §11.2). */
-export function Wheel({ label, wedges, pickedKey, onPick, children }: WheelProps) {
-  const roving = useRovingFocus(wedges.length, 0);
+type RingViewProps = { ring: WheelRing; shape: Ring; onPick: (key: string) => void };
+
+// One ring is one Tab stop, so Tab moves to the next ring; arrows move round its wedges (08 §11.2).
+function RingView({ ring, shape, onPick }: RingViewProps) {
+  const roving = useRovingFocus(ring.wedges.length, 0);
   const [hasFocus, setHasFocus] = useState(false);
   return (
-    <div className="rbs-wheel">
-      <svg width={WHEEL_SIZE_PX} height={WHEEL_SIZE_PX} role="radiogroup" aria-label={label}>
-        {wedges.map((wedge, index) => (
-          <WedgeView
-            key={wedge.key}
-            wedge={wedge}
-            index={index}
-            count={wedges.length}
-            isPicked={wedge.key === pickedKey}
-            isFocused={hasFocus && index === roving.focusIndex}
-            isTabStop={index === roving.focusIndex}
-            setElement={(element) => {
-              roving.setElement(index, element);
-            }}
-            onPick={() => {
-              roving.setFocusIndex(index);
+    <g role="radiogroup" aria-label={ring.label}>
+      {ring.wedges.map((wedge, index) => (
+        <WedgeView
+          key={wedge.key}
+          wedge={wedge}
+          ring={shape}
+          index={index}
+          count={ring.wedges.length}
+          isPicked={wedge.key === ring.picked}
+          isFocused={hasFocus && index === roving.focusIndex}
+          isTabStop={index === roving.focusIndex}
+          setElement={(element) => {
+            roving.setElement(index, element);
+          }}
+          onPick={() => {
+            roving.setFocusIndex(index);
+            onPick(wedge.key);
+          }}
+          onKeyDown={(event) => {
+            roving.handleKey(event, () => {
               onPick(wedge.key);
+            });
+          }}
+          onFocusChange={setHasFocus}
+        />
+      ))}
+    </g>
+  );
+}
+
+function ringShape(index: number, ringCount: number): Ring {
+  const inner = MIDDLE_RADIUS_PX + index * RING_DEPTH_PX;
+  return {
+    center: MIDDLE_RADIUS_PX + ringCount * RING_DEPTH_PX,
+    inner,
+    outer: inner + RING_DEPTH_PX,
+  };
+}
+
+/** Rings of wedges around a typed-value box with OK. A wedge previews; OK or Enter in the box commits (08 §11.2). */
+export function Wheel({ picker, label, rings, startText, onPick, read }: WheelProps) {
+  const typed = useTypedValue(picker, startText, read);
+  const outerRadius = MIDDLE_RADIUS_PX + rings.length * RING_DEPTH_PX;
+  const size = outerRadius * 2;
+  return (
+    <div
+      className="rbs-wheel"
+      role="group"
+      aria-label={label}
+      style={{ width: size, height: size }}
+    >
+      <svg width={size} height={size}>
+        {rings.map((ring, index) => (
+          <RingView
+            key={ring.label}
+            ring={ring}
+            shape={ringShape(index, rings.length)}
+            onPick={(key) => {
+              typed.change(onPick(index, key));
             }}
-            onKeyDown={(event) => {
-              roving.handleKey(event, () => {
-                onPick(wedge.key);
-              });
-            }}
-            onFocusChange={setHasFocus}
           />
         ))}
       </svg>
-      <div className="rbs-wheel-middle">{children}</div>
+      <div className="rbs-wheel-middle" style={{ inset: rings.length * RING_DEPTH_PX }}>
+        <TypedValueBox typed={typed} />
+      </div>
     </div>
   );
 }

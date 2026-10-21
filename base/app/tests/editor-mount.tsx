@@ -64,6 +64,7 @@ export async function mountEditor(
   const editor = makeBlockEditor({
     source: world.source,
     registry: world.kernel.registry,
+    apiFor: (plugin) => world.kernel.apiFor(plugin),
     findText,
     palettes: listPalettes(world.kernel, findText),
     view: makeEditorView(),

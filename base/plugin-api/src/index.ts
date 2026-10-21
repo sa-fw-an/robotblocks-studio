@@ -33,7 +33,7 @@ export type { Fraction } from './fraction';
 export type { PluginMemory } from './memory';
 export type { MessagesApi, SentMessage } from './messages';
 export type { PaletteDefinition } from './palettes';
-export type { PickerProps } from './pickers';
+export type { PickerParts, PickerProps, WheelProps, WheelRing, WheelWedge } from './pickers';
 export type { PieceDefinition, PieceProps, PieceSpace } from './pieces';
 export { isList, isPlainObject } from './plain-value';
 export type { PlainObject, PlainValue } from './plain-value';

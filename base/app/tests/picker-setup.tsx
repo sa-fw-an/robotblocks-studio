@@ -1,8 +1,9 @@
 import { render } from '@testing-library/react';
 import type { ComponentType } from 'react';
-import type { PickerProps, PlainValue } from '@rbs/plugin-api';
+import type { PickerProps, PlainValue, PluginApi } from '@rbs/plugin-api';
 import { makeFindText } from '../src/index';
 import { PickerWordsContext } from '../src/pickers/picker-words';
+import { Wheel } from '../src/pickers/wheel';
 import english from '../text/en.json' with { type: 'json' };
 
 const findText = makeFindText(english, english);
@@ -10,10 +11,27 @@ const findText = makeFindText(english, english);
 /** What a picker sent back: every preview and every commit. */
 export type PickerCalls = { previews: PlainValue[]; commits: PlainValue[] };
 
+function notInThisTest(): never {
+  throw new Error('This picker test hands no plugin api');
+}
+
+// The base pickers never use the api, so every part of it throws.
+const NO_API: PluginApi = {
+  services: { provide: notInThisTest, get: notInThisTest, find: notInThisTest },
+  messages: { send: notInThisTest, on: notInThisTest },
+  program: { read: notInThisTest, apply: notInThisTest },
+  engine: { trigger: notInThisTest },
+  time: { now: notInThisTest, toClockTime: notInThisTest, provideClock: notInThisTest },
+};
+
+type GivenProps = Partial<
+  Pick<PickerProps, 'value' | 'rules' | 'quickPicks' | 'options' | 'pickerOptions'>
+>;
+
 /** Draws one picker on its own, with English words, and records what it sends back. */
 export function renderPicker(
   Picker: ComponentType<PickerProps>,
-  given: Partial<Pick<PickerProps, 'value' | 'rules' | 'quickPicks' | 'options'>> = {},
+  given: GivenProps = {},
 ): PickerCalls {
   const calls: PickerCalls = { previews: [], commits: [] };
   const words = { findText, findOptionWord: (id: string) => `${id} word` };
@@ -24,6 +42,9 @@ export function renderPicker(
         rules={given.rules ?? {}}
         quickPicks={given.quickPicks ?? []}
         options={given.options}
+        pickerOptions={given.pickerOptions ?? {}}
+        api={NO_API}
+        parts={{ Wheel }}
         preview={(value) => {
           calls.previews.push(value);
         }}

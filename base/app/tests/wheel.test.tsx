@@ -1,0 +1,66 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { useState } from 'react';
+import type { PickerProps } from '@rbs/plugin-api';
+import { afterEach, expect, test } from 'vitest';
+import { renderPicker } from './picker-setup';
+
+afterEach(cleanup);
+
+const NAMES = ['do', 're', 'mi'];
+const OCTAVES = ['3', '4', '5'];
+
+type Picked = { name: string; octave: string };
+
+function wedgesOf(words: readonly string[]) {
+  return words.map((word) => ({ key: word, word }));
+}
+
+// A picker with two rings: a ring of names and a ring of octaves (08 §11.2).
+function NameAndOctave(props: PickerProps) {
+  const { Wheel } = props.parts;
+  const [picked, setPicked] = useState<Picked>({ name: 'do', octave: '4' });
+  return (
+    <Wheel
+      picker={props}
+      label="name and octave"
+      rings={[
+        { label: 'name', wedges: wedgesOf(NAMES), picked: picked.name },
+        { label: 'octave', wedges: wedgesOf(OCTAVES), picked: picked.octave },
+      ]}
+      startText="do 4"
+      onPick={(ring, key) => {
+        const next = ring === 0 ? { ...picked, name: key } : { ...picked, octave: key };
+        setPicked(next);
+        return `${next.name} ${next.octave}`;
+      }}
+      read={(text) => (text.trim() === '' ? undefined : text)}
+    />
+  );
+}
+
+test('each ring of the wheel is read out by its own label', () => {
+  renderPicker(NameAndOctave);
+  const rings = screen.getAllByRole('radiogroup');
+  expect(rings.map((ring) => ring.getAttribute('aria-label'))).toEqual(['name', 'octave']);
+});
+
+test('each ring is one stop in the Tab order', () => {
+  renderPicker(NameAndOctave);
+  const tabStops = screen.getAllByRole('radio').filter((wedge) => wedge.tabIndex === 0);
+  expect(tabStops.map((wedge) => wedge.getAttribute('aria-label'))).toEqual(['do', '3']);
+});
+
+test('picking a wedge shows the text the picker gives back and previews it', () => {
+  const calls = renderPicker(NameAndOctave);
+  fireEvent.click(screen.getByRole('radio', { name: 'mi' }));
+  expect(screen.getByRole('textbox')).toHaveProperty('value', 'mi 4');
+  expect(calls.previews).toEqual(['mi 4']);
+});
+
+test('OK commits the text in the middle of the wheel', () => {
+  const calls = renderPicker(NameAndOctave);
+  fireEvent.click(screen.getByRole('radio', { name: '5' }));
+  fireEvent.click(screen.getByRole('button', { name: 'OK' }));
+  expect(calls.commits).toEqual(['do 5']);
+});

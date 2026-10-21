@@ -80,16 +80,13 @@
   color: var(--ui-muted);
 }
 
-/* The wheel is twice its ring's outer radius; the middle sits inside the ring (wheel.tsx RING). */
+/* wheel.tsx sets the wheel's size and the middle's inset from how many rings it has. */
 .rbs-wheel {
   position: relative;
-  width: 280px;
-  height: 280px;
 }
 
 .rbs-wheel-middle {
   position: absolute;
-  inset: 56px;
   display: flex;
   align-items: center;
   justify-content: center;

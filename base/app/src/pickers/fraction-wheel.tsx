@@ -1,27 +1,29 @@
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import type { PickerProps } from '@rbs/plugin-api';
 import { PickerWordsContext } from './picker-words';
 import { readFractionValue, valueToText } from './read-typed';
-import { useTypedValue } from './typed-value';
-import { TypedValueBox } from './typed-value-box';
 import { Wheel } from './wheel';
 
 /** The picker for a `fraction` slot: quick picks on a wheel, and a box for any exact fraction, like 1/3 (04 §5.2). */
 export function FractionWheel(props: PickerProps) {
   const { findText } = useContext(PickerWordsContext);
-  const typed = useTypedValue(props, valueToText(props.value), readFractionValue);
+  const [picked, setPicked] = useState(valueToText(props.value));
   const wedges = props.quickPicks.map((pick) => ({
     key: valueToText(pick),
     word: valueToText(pick),
   }));
+  const label = findText('pickers.quickPicks');
   return (
     <Wheel
-      label={findText('pickers.quickPicks')}
-      wedges={wedges}
-      pickedKey={typed.text}
-      onPick={typed.change}
-    >
-      <TypedValueBox typed={typed} inputMode="decimal" />
-    </Wheel>
+      picker={props}
+      label={label}
+      rings={[{ label, wedges, picked }]}
+      startText={valueToText(props.value)}
+      onPick={(_ring, key) => {
+        setPicked(key);
+        return key;
+      }}
+      read={readFractionValue}
+    />
   );
 }

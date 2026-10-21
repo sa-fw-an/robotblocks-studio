@@ -70,6 +70,7 @@ function useEditor(parts: AppParts, findText: FindText): BlockEditor {
       makeBlockEditor({
         source,
         registry: base.kernel.registry,
+        apiFor: (plugin) => base.kernel.apiFor(plugin),
         findText,
         palettes: listPalettes(base.kernel, findText),
         view: parts.view,
