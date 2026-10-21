@@ -1,6 +1,6 @@
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import type { UnzipFileInfo } from 'fflate';
-import { ProjectFileError, readSaveFile } from '@rbs/program';
+import { ProjectFileError, readSaveFile, ZIP_ENTRY_TIME } from '@rbs/program';
 import { blobWrites } from './asset-blobs';
 import type { Database, Write } from './database';
 import { makeSaveFile, settleSameProject } from './project-files';
@@ -9,7 +9,6 @@ import { assetsOf, listProjects, projectWrites, readProjectText, summaryOf } fro
 
 const PROJECTS_FOLDER = 'projects/';
 const SETTINGS_ENTRY = 'settings.json';
-const ENTRY_TIME = new Date(1980, 0, 1);
 const MEGABYTE = 1024 * 1024;
 const MAX_ENTRY_BYTES = 120 * MEGABYTE; // one save file at its limits (05 §12)
 // Not in the docs yet: the same entry limit as a save file, and a total a browser tab can hold.
@@ -30,7 +29,7 @@ export async function exportAll(database: Database): Promise<Uint8Array> {
   }
   const settings = Object.fromEntries(await database.readAll('settings'));
   entries[SETTINGS_ENTRY] = strToU8(JSON.stringify(settings));
-  return zipSync(entries, { mtime: ENTRY_TIME });
+  return zipSync(entries, { mtime: ZIP_ENTRY_TIME });
 }
 
 async function projectFileWrites(
