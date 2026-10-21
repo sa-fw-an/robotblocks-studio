@@ -65,6 +65,8 @@ export async function clickStack(live: LiveRun, top: BlockId, seed: number): Pro
     startThread(live.state, { top, time: horizonRunTime(live) });
     return;
   }
+  // The newest start wins: this cancels a Play still getting ready, as Play cancels a click (06 §3).
+  live.runNumber += 1;
   if (!(await getReady(live))) return;
   clearThreads(live.state, seed);
   startThread(live.state, { top, time: 0 });

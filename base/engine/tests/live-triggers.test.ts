@@ -93,3 +93,26 @@ test('clicking a tool stack runs nothing', async () => {
 
   expect(engine.status()).toBe('stopped');
 });
+
+test('a stack clicked while Play is getting ready starts the only run', async () => {
+  let finishPreparing = (): void => undefined;
+  const preparing = new Promise<void>((resolve) => {
+    finishPreparing = resolve;
+  });
+  const project = makeProject(
+    { ...sayWaitSay.blocks, c1: { name: 'test.say', slots: { words: 'clicked' } } },
+    ['s1', 'c1'],
+  );
+  const parts = makeRunParts(project, [
+    { name: 'slow', contents: { run: { prepare: () => preparing } } },
+  ]);
+  const { engine, clock, messages } = makeLiveEngine(parts);
+  const playing = engine.play(1);
+  const clicking = engine.clickStack('c1', 1);
+  finishPreparing();
+  await Promise.all([playing, clicking]);
+  clock.advance(0);
+
+  expect(saidWords(messages)).toEqual(['clicked']);
+  expect(messages.filter((message) => message.name === 'run.started')).toHaveLength(1);
+});
