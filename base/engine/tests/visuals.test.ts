@@ -12,6 +12,9 @@ const sayWaitSay = makeProject(
   ['s1'],
 );
 
+// Its one thread ends at once, so the run never slides later while a test moves the clock (07 §4.3).
+const emptyStart = makeProject({ s1: { name: 'test.start' } }, ['s1']);
+
 test('a highlight arrives only when the clock reaches the time its block ran', async () => {
   const { engine, clock } = makeLiveEngine(makeRunParts(sayWaitSay));
   await engine.play(1);
@@ -74,4 +77,49 @@ test('stop throws away every booked highlight', async () => {
   clock.advance(1);
 
   expect(engine.takeDueHighlights()).toEqual([]);
+});
+
+test('a booked drawing is shown only when the clock reaches its run time', async () => {
+  const { engine, clock } = makeLiveEngine(makeRunParts(emptyStart));
+  const shown: string[] = [];
+  await engine.play(1);
+  clock.advance(0);
+  engine.time.bookVisual(0.5, () => shown.push('line'));
+
+  clock.advance(0.5);
+  engine.showDueDrawings();
+  expect(shown).toEqual([]);
+
+  clock.advance(0.1);
+  engine.showDueDrawings();
+  expect(shown).toEqual(['line']);
+});
+
+test('every due drawing is shown, oldest first, so no line is lost', async () => {
+  const { engine, clock } = makeLiveEngine(makeRunParts(emptyStart));
+  const shown: string[] = [];
+  await engine.play(1);
+  clock.advance(0);
+  engine.time.bookVisual(0.2, () => shown.push('second'));
+  engine.time.bookVisual(0.1, () => shown.push('first'));
+  engine.time.bookVisual(0.2, () => shown.push('third'));
+
+  clock.advance(1);
+  engine.showDueDrawings();
+
+  expect(shown).toEqual(['first', 'second', 'third']);
+});
+
+test('stop throws away every booked drawing', async () => {
+  const { engine, clock } = makeLiveEngine(makeRunParts(emptyStart));
+  const shown: string[] = [];
+  await engine.play(1);
+  clock.advance(0);
+  engine.time.bookVisual(0.5, () => shown.push('line'));
+
+  engine.stop();
+  clock.advance(1);
+  engine.showDueDrawings();
+
+  expect(shown).toEqual([]);
 });

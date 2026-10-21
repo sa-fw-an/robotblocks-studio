@@ -16,4 +16,6 @@ export type TimeApi = {
   toClockTime(runTime: number): number;
   /** Makes this clock the master clock from the next run on. Only the sound plugin calls it. */
   provideClock(clock: Clock): void;
+  /** Books a change to the picture at a run time, so it shows with the sound booked at that time (07 §5). */
+  bookVisual(runTime: number, show: () => void): void;
 };

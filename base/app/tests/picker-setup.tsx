@@ -21,7 +21,12 @@ const NO_API: PluginApi = {
   messages: { send: notInThisTest, on: notInThisTest },
   program: { read: notInThisTest, apply: notInThisTest },
   engine: { trigger: notInThisTest },
-  time: { now: notInThisTest, toClockTime: notInThisTest, provideClock: notInThisTest },
+  time: {
+    now: notInThisTest,
+    toClockTime: notInThisTest,
+    provideClock: notInThisTest,
+    bookVisual: notInThisTest,
+  },
 };
 
 type GivenProps = Partial<

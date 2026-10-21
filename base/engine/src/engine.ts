@@ -13,7 +13,13 @@ import {
 import type { EngineParts, LiveRun, RunStatus } from './live-run';
 import { dueRunTime } from './live-run';
 import { endThreadsOnRemovedBlocks } from './program-edits';
-import { bookHighlight, makeVisualQueue, takeDueHighlights } from './visual-queue';
+import {
+  bookDrawing,
+  bookHighlight,
+  makeVisualQueue,
+  showDueDrawings,
+  takeDueHighlights,
+} from './visual-queue';
 import type { Highlight } from './visual-queue';
 
 export type Engine = {
@@ -32,6 +38,8 @@ export type Engine = {
   checkRunningBlocks(): void;
   // The App calls this on every screen frame and draws what it gets (07 §5).
   takeDueHighlights(): Highlight[];
+  // The App calls this on every screen frame too: it shows every drawing that is due (07 §5).
+  showDueDrawings(): void;
   time: TimeApi;
 };
 
@@ -67,6 +75,9 @@ function makeTimeApi(live: LiveRun): TimeApi {
     provideClock: (clock) => {
       live.providedClock = clock;
     },
+    bookVisual: (runTime, show) => {
+      bookDrawing(live.visuals, runTime, show);
+    },
   };
 }
 
@@ -96,6 +107,9 @@ export function createEngine(parts: EngineParts): Engine {
       endThreadsOnRemovedBlocks(live.state);
     },
     takeDueHighlights: () => takeDueHighlights(live.visuals, dueRunTime(live)),
+    showDueDrawings: () => {
+      showDueDrawings(live.visuals, dueRunTime(live));
+    },
     time: makeTimeApi(live),
   };
 }
