@@ -58,7 +58,7 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       // The test pages are built next to the app (12 §5, §6).
-      input: ['index.html', 'bare.html', 'sound-check.html', 'storage-check.html'],
+      input: ['index.html', 'bare.html', 'sound-check.html'],
       output: { chunkFileNames: chunkFileName, assetFileNames: assetFileName },
     },
   },
