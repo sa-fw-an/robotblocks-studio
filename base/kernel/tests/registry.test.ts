@@ -1,0 +1,94 @@
+import { definePlugin } from '@rbs/plugin-api';
+import type { PluginContents } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import type { Registry } from '../src/index';
+import { makePlugin, startTestPlugins } from './test-plugins';
+
+type ContributionCase = {
+  contribution: keyof Registry;
+  contents: PluginContents;
+  addedName: string;
+};
+
+const CONTRIBUTIONS: ContributionCase[] = [
+  {
+    contribution: 'blocks',
+    contents: { blocks: [{ name: 'wave', palette: 'waves', shape: 'command' }] },
+    addedName: 'sea.wave',
+  },
+  {
+    contribution: 'slotTypes',
+    contents: {
+      slotTypes: [{ name: 'depth', holds: 'number', toText: String, fromText: Number }],
+    },
+    addedName: 'sea.depth',
+  },
+  {
+    contribution: 'valueTypes',
+    contents: { valueTypes: [{ name: 'tide', toText: String }] },
+    addedName: 'sea.tide',
+  },
+  { contribution: 'messages', contents: { messages: ['splashed'] }, addedName: 'sea.splashed' },
+  {
+    contribution: 'triggers',
+    contents: { triggers: [{ name: 'waveCame', outside: true }] },
+    addedName: 'sea.waveCame',
+  },
+  {
+    contribution: 'services',
+    contents: definePlugin({
+      start(api) {
+        api.services.provide('sea', {});
+      },
+    }),
+    addedName: 'sea',
+  },
+  { contribution: 'memory', contents: { memory: { shared: { fish: 0 } } }, addedName: 'sea' },
+  {
+    contribution: 'upgrades',
+    contents: { upgrades: [{ to: 2, run: () => undefined }] },
+    addedName: 'sea',
+  },
+  { contribution: 'runHooks', contents: { run: { stopped: () => undefined } }, addedName: 'sea' },
+];
+
+test.each(CONTRIBUTIONS)('$contribution are added as $addedName', async (example) => {
+  const kernel = await startTestPlugins(
+    [makePlugin('sea', { contents: example.contents })],
+    ['sea'],
+  );
+
+  expect(kernel.registry[example.contribution].has(example.addedName)).toBe(true);
+});
+
+test.each(CONTRIBUTIONS)('$contribution are fully removed on stop', async (example) => {
+  const kernel = await startTestPlugins(
+    [makePlugin('sea', { contents: example.contents })],
+    ['sea'],
+  );
+
+  kernel.stopPlugins();
+
+  expect(kernel.registry[example.contribution].size).toBe(0);
+});
+
+test('two plugins can each add a block with the same short name', async () => {
+  const wave = { name: 'wave', palette: 'waves', shape: 'command' } as const;
+  const catalog = [
+    makePlugin('sea', { contents: { blocks: [wave] } }),
+    makePlugin('seaside', { contents: { blocks: [wave] } }),
+  ];
+  const kernel = await startTestPlugins(catalog, ['sea', 'seaside']);
+
+  expect([...kernel.registry.blocks.keys()]).toEqual(['sea.wave', 'seaside.wave']);
+});
+
+test('a plugin that adds two blocks with one name is switched off', async () => {
+  const wave = { name: 'wave', palette: 'waves', shape: 'command' } as const;
+  const catalog = [makePlugin('sea', { contents: { blocks: [wave, wave] } })];
+
+  const kernel = await startTestPlugins(catalog, ['sea']);
+
+  expect(kernel.turnedOff[0]?.reason).toBe('crashed');
+  expect(kernel.registry.blocks.size).toBe(0);
+});

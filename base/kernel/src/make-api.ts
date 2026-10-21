@@ -1,0 +1,93 @@
+import type {
+  MessagesApi,
+  PluginApi,
+  PluginContents,
+  PluginInfo,
+  ServiceName,
+  ServicesApi,
+} from '@rbs/plugin-api';
+import type { MessageBus } from './message-bus';
+import { isOwnedBy } from './registry';
+import type { Registry } from './registry';
+
+// The base's own topics. Any plugin may listen to them; only the base sends them (03 §7).
+const BASE_TOPICS = ['run', 'time', 'program', 'app', 'settings', 'plugins', 'network'];
+
+/** The parts of the upper layers that the entry hands the Kernel, so they show up on each `api` (02 §1). */
+export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time'>;
+
+/** A plugin whose `main.ts` has downloaded. `isStarting` is true only while its `start` runs. */
+export type LoadedPlugin = { info: PluginInfo; contents: PluginContents; isStarting: boolean };
+
+type KernelParts = { registry: Registry; bus: MessageBus; base: BaseParts };
+
+function ownerOf(name: string): string {
+  return name.split('.')[0] ?? name;
+}
+
+// A plugin may use only itself and the plugins it lists in needs or optional needs (03 §6, §7).
+function canUse(info: PluginInfo, otherPlugin: string): boolean {
+  if (otherPlugin === info.name || info.needs.includes(otherPlugin)) return true;
+  return info.optionalNeeds?.includes(otherPlugin) ?? false;
+}
+
+function checkCanProvide(plugin: LoadedPlugin, name: string, registry: Registry): void {
+  const me = plugin.info.name;
+  if (!plugin.isStarting) throw new Error(`${me} gave "${name}" after start`);
+  if (!isOwnedBy(name, me)) throw new Error(`${me} can't give "${name}": it isn't ${me}'s name`);
+  if (registry.services.has(name)) throw new Error(`${me} gave "${name}" twice`);
+}
+
+function makeServices(plugin: LoadedPlugin, registry: Registry): ServicesApi {
+  const me = plugin.info.name;
+  function checkCanUse(name: string): void {
+    if (canUse(plugin.info, ownerOf(name))) return;
+    throw new Error(`${me} asked for "${name}", but ${ownerOf(name)} is not in its needs`);
+  }
+
+  return {
+    provide(name, service) {
+      checkCanProvide(plugin, name, registry);
+      registry.services.set(name, service);
+    },
+    get<Service>(name: ServiceName<Service>): Service {
+      checkCanUse(name);
+      const service = registry.services.get(name);
+      if (service === undefined) throw new Error(`${me} needs "${name}", but it is off`);
+      // The name carries the service's type, which comes from its provider's services.ts (03 §6).
+      return service as Service;
+    },
+    find<Service>(name: ServiceName<Service>): Service | undefined {
+      checkCanUse(name);
+      return registry.services.get(name) as Service | undefined;
+    },
+  };
+}
+
+function makeMessages(info: PluginInfo, { registry, bus }: KernelParts): MessagesApi {
+  return {
+    send(name, data) {
+      const isMine = ownerOf(name) === info.name && registry.messages.has(name);
+      if (!isMine) throw new Error(`${info.name} can't send "${name}": it isn't in its messages`);
+      bus.send({ name, data });
+    },
+    on(name, hear) {
+      const topic = ownerOf(name);
+      if (!BASE_TOPICS.includes(topic) && !canUse(info, topic)) {
+        throw new Error(`${info.name} can't listen to "${name}": ${topic} is not in its needs`);
+      }
+      bus.on(name, hear, info.name);
+    },
+  };
+}
+
+/** Makes the `api` object for one plugin. It knows who is calling, so it can check names (03 §4.3). */
+export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginApi {
+  return {
+    services: makeServices(plugin, parts.registry),
+    messages: makeMessages(plugin.info, parts),
+    program: parts.base.program,
+    engine: parts.base.engine,
+    time: parts.base.time,
+  };
+}
