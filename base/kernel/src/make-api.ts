@@ -1,10 +1,13 @@
 import type {
   MessagesApi,
+  PlainValue,
   PluginApi,
   PluginContents,
   PluginInfo,
   ServiceName,
   ServicesApi,
+  SettingDefinition,
+  SettingsApi,
 } from '@rbs/plugin-api';
 import type { MessageBus } from './message-bus';
 import { isOwnedBy } from './registry';
@@ -14,7 +17,10 @@ import type { Registry } from './registry';
 const BASE_TOPICS = ['run', 'time', 'program', 'app', 'settings', 'plugins', 'network'];
 
 /** The parts of the upper layers that the entry hands the Kernel, so they show up on each `api` (02 §1). */
-export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time'>;
+export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time'> & {
+  /** A setting's value by full name, like `stage.keepDrawing`: the stored value if it fits the setting, else its default (03 §12). */
+  readSetting(fullName: string, setting: SettingDefinition): PlainValue;
+};
 
 /** A plugin whose `main.ts` has downloaded. `isStarting` is true only while its `start` runs. */
 export type LoadedPlugin = { info: PluginInfo; contents: PluginContents; isStarting: boolean };
@@ -74,6 +80,15 @@ function makeServices(plugin: LoadedPlugin, registry: Registry): ServicesApi {
   };
 }
 
+function makeSettings(plugin: LoadedPlugin, base: BaseParts): SettingsApi {
+  return {
+    read<Setting extends SettingDefinition>(setting: Setting): Setting['default'] {
+      // The entry gives back the stored value only if it fits the setting, else its default (03 §12).
+      return base.readSetting(`${plugin.info.name}.${setting.name}`, setting) as Setting['default'];
+    },
+  };
+}
+
 function makeMessages(plugin: LoadedPlugin, bus: MessageBus): MessagesApi {
   const info = plugin.info;
   return {
@@ -96,6 +111,7 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
   return {
     services: makeServices(plugin, parts.registry),
     messages: makeMessages(plugin, parts.bus),
+    settings: makeSettings(plugin, parts.base),
     program: parts.base.program,
     engine: parts.base.engine,
     time: parts.base.time,

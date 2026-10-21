@@ -124,6 +124,7 @@ export function makeBlockCtx(
       readMemoryOf(state, thread.memory, definition) as Memory,
     sharedMemory: <Shared extends PlainObject>(definition: PluginMemory<PlainObject, Shared>) =>
       readMemoryOf(state, state.sharedMemory, definition) as Shared,
+    setting: (setting) => state.apiFor(place.plugin).settings.read(setting),
     service: (name) => useService(state, place.plugin, name),
     runStack: runners.runStack,
     program: state.apiFor(place.plugin).program,

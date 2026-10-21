@@ -52,7 +52,7 @@ export type {
 } from './project';
 export type { RunHooks, RunInfo } from './run-hooks';
 export type { ServiceName, ServicesApi } from './services';
-export type { SettingDefinition } from './settings';
+export type { SettingDefinition, SettingsApi } from './settings';
 export type {
   AnySlotValues,
   BaseSlotValues,

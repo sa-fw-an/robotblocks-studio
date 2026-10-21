@@ -16,3 +16,9 @@ export type SettingDefinition = SettingBasics &
     | { type: 'text'; default: string }
     | { type: 'choice'; default: string; choices: readonly string[] }
   );
+
+/** Reading this plugin's own settings (03 §12). */
+export type SettingsApi = {
+  /** The value now: the project's or the user's, else the preset's, else the default. Pass one of the plugin's own settings. */
+  read<Setting extends SettingDefinition>(setting: Setting): Setting['default'];
+};

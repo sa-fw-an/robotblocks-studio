@@ -3,6 +3,7 @@ import type { MessagesApi } from './messages';
 import type { PlainValue } from './plain-value';
 import type { Project } from './project';
 import type { ServicesApi } from './services';
+import type { SettingsApi } from './settings';
 import type { SlotTypeName } from './slots';
 import type { TimeApi } from './time';
 
@@ -26,6 +27,7 @@ export type EngineApi = {
 export type PluginApi = {
   services: ServicesApi;
   messages: MessagesApi;
+  settings: SettingsApi;
   program: ProgramApi;
   engine: EngineApi;
   time: TimeApi;
