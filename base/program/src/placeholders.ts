@@ -1,22 +1,10 @@
+import { mouthsOf } from '@rbs/plugin-api';
 import type { BlockDefinition, Project, ProjectBlock } from '@rbs/plugin-api';
 import type { ProgramSetup } from './program-setup';
 
 export function pluginNameOf(fullName: string): string {
   const dot = fullName.indexOf('.');
   return dot === -1 ? fullName : fullName.slice(0, dot);
-}
-
-export function mouthNamesOf(definition: BlockDefinition): readonly string[] {
-  switch (definition.shape) {
-    case 'holder':
-      return definition.mouths;
-    case 'start':
-      return ['do'];
-    case 'end':
-      return definition.mouths ?? [];
-    default:
-      return [];
-  }
 }
 
 // A plugin whose upgrade failed keeps its old saved version, so its blocks stay placeholders (05 §13).
@@ -37,7 +25,7 @@ export function findDefinition(
   if (definition === undefined) return undefined;
   if (!isPluginUpToDate(project, pluginNameOf(block.name), setup)) return undefined;
 
-  const mouths = mouthNamesOf(definition);
+  const mouths = mouthsOf(definition);
   const hasUnknownMouth = Object.keys(block.inside ?? {}).some((mouth) => !mouths.includes(mouth));
   return hasUnknownMouth ? undefined : definition;
 }

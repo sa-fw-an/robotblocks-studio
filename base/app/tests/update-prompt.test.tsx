@@ -15,17 +15,20 @@ afterEach(() => {
 
 function showPrompt(props: Partial<UpdatePromptProps>) {
   const reloads: string[] = [];
+  const heard: string[] = [];
   const allProps: UpdatePromptProps = {
     isUpdateReady: false,
     isFileMissing: false,
     isRunning: false,
     findText,
+    announcer: { announce: (words) => heard.push(words) },
     onReload: () => reloads.push('reload'),
     ...props,
   };
   const { rerender } = render(<UpdatePrompt {...allProps} />);
   return {
     reloads,
+    heard,
     rerender: (more: Partial<UpdatePromptProps>) => {
       rerender(<UpdatePrompt {...allProps} {...more} />);
     },
@@ -64,4 +67,13 @@ test('An old tab that needs a deleted plugin file shows "Update ready — reload
   showPrompt({ isFileMissing: true });
 
   expect(screen.getByText('Update ready — reload')).toBeDefined();
+});
+
+test('the prompt is heard once through the one announcer, with no live region of its own', () => {
+  const { heard, rerender } = showPrompt({ isUpdateReady: true });
+
+  rerender({ findText: makeFindText({ storage: { updateReady: 'Ready!' } }, english) });
+
+  expect(heard).toEqual([READY]);
+  expect(screen.queryByRole('status')).toBeNull();
 });

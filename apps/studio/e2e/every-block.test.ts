@@ -4,6 +4,7 @@ import {
   LOGIC_PALETTES,
   bodyOf,
   choosePalette,
+  choosePaletteWithKeys,
   inWorkspace,
   middleOf,
   mouseDrag,
@@ -137,8 +138,8 @@ async function editWithKeys(page: Page): Promise<void> {
   await expect(picker).toHaveCount(0);
 }
 
-async function keyboardOnly(page: Page, paletteBlock: Locator): Promise<void> {
-  await paletteBlock.focus();
+// Starts with the palette block focused: Enter picks it up, Enter drops it.
+async function keyboardOnly(page: Page): Promise<void> {
   await page.keyboard.press('Enter');
   await page.keyboard.press('Enter');
   const block = workspaceBlocks(page);
@@ -163,8 +164,20 @@ async function keyboardOnly(page: Page, paletteBlock: Locator): Promise<void> {
   await expect(workspaceBlocks(page)).toHaveCount(0);
 }
 
+// P goes back to the palette block used last; one ArrowDown is the next block (08 §13.3).
 test(`${DONE_WHEN} (keyboard)`, async ({ page }) => {
   test.setTimeout(EVERY_BLOCK_TIMEOUT_MS);
   await openApp(page);
-  await forEveryLogicBlock(page, (block) => keyboardOnly(page, block));
+  for (const palette of LOGIC_PALETTES) {
+    await choosePaletteWithKeys(page, palette);
+    const count = await paletteBlocks(page).count();
+    for (let index = 0; index < count; index++) {
+      if (index > 0) {
+        await page.keyboard.press('p');
+        await page.keyboard.press('ArrowDown');
+      }
+      await expect(paletteBlocks(page).nth(index)).toBeFocused();
+      await keyboardOnly(page);
+    }
+  }
 });

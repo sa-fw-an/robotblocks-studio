@@ -1,5 +1,6 @@
+import { isList } from '@rbs/plugin-api';
 import type { PlainValue, Project, ProjectSlotValue, SlotTypeName } from '@rbs/plugin-api';
-import { isList, pluggedBlockId } from './links';
+import { pluggedBlockId } from './links';
 import type { ProgramSetup } from './program-setup';
 
 // A plugged block's value is only known when it runs, so it is left out (07 §10.2).

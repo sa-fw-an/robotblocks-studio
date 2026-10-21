@@ -1,4 +1,6 @@
 import type { ProjectAsset } from '@rbs/plugin-api';
+import { isFields } from '@rbs/program';
+import type { Fields } from '@rbs/program';
 import type { Database, Write } from './database';
 
 /** One row of My Projects, read without opening the whole project (10 §7.1). */
@@ -11,12 +13,6 @@ export type ProjectSummary = {
 };
 
 const JSON_INDENT = 2; // the same layout the Program writes (05 §7.4)
-
-type Fields = Record<string, unknown>;
-
-function isFields(value: unknown): value is Fields {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
 
 function pluginNames(plugins: unknown): string[] {
   if (!Array.isArray(plugins)) return [];

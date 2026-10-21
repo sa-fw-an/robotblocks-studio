@@ -1,3 +1,4 @@
+import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue } from '@rbs/plugin-api';
 import type { AppStorage } from '../storage';
 import type { Database } from './database';
@@ -8,12 +9,6 @@ function isPlainValue(value: unknown): value is PlainValue {
   if (Array.isArray(value)) return value.every(isPlainValue);
   if (typeof value !== 'object' || Object.getPrototypeOf(value) !== Object.prototype) return false;
   return Object.values(value).every(isPlainValue);
-}
-
-function isPlainObject(value: unknown): value is PlainObject {
-  return (
-    isPlainValue(value) && typeof value === 'object' && value !== null && !Array.isArray(value)
-  );
 }
 
 async function readUserSettings(database: Database): Promise<Record<string, PlainValue>> {
@@ -29,7 +24,7 @@ async function readViewState(
   projectId: string,
 ): Promise<PlainObject | undefined> {
   const viewState = await database.read('viewState', projectId);
-  return isPlainObject(viewState) ? viewState : undefined;
+  return isPlainValue(viewState) && isPlainObject(viewState) ? viewState : undefined;
 }
 
 /** User settings and view state in browser storage: everything AppStorage asks for except the save state. */

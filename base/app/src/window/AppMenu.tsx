@@ -3,7 +3,7 @@ import type { KeyboardEvent, ReactNode } from 'react';
 import { Menu } from '../editor/menus';
 import type { FindText } from '../find-text';
 import { useFocusReturn } from '../focus-return';
-import { downloadFile, MyProjects } from '../storage/index';
+import { downloadProject, MyProjects } from '../storage/index';
 import type { ProjectStorage } from '../storage/index';
 import { IconButton } from './icons';
 
@@ -30,17 +30,15 @@ function MyProjectsDialog({ storage, findText, close }: AppMenuProps & { close: 
   );
 }
 
-async function saveToFile({ storage, findText }: AppMenuProps): Promise<void> {
-  const file = await storage.saveToFile(findText('storage.untitled'));
-  downloadFile(file.fileName, file.bytes, 'application/zip');
-}
-
 function listMenuItems(props: AppMenuProps, openMyProjects: () => void) {
   const { storage, findText } = props;
   return [
     { words: findText('window.menu.newProject'), act: () => void storage.newProject() },
     { words: findText('window.menu.myProjects'), act: openMyProjects },
-    { words: findText('window.menu.saveToFile'), act: () => void saveToFile(props) },
+    {
+      words: findText('window.menu.saveToFile'),
+      act: () => void downloadProject(storage, findText('storage.untitled')),
+    },
   ];
 }
 

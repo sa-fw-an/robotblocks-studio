@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import {
   AccessProvider,
@@ -6,6 +6,7 @@ import {
   AppWindow,
   BASE_ENGLISH,
   LiveRegions,
+  OpenReportNotice,
   PaletteBar,
   Workspace,
   listPalettes,
@@ -16,10 +17,21 @@ import {
   makeLanguageFiles,
   makePageTextMeasurer,
   readBaseSettings,
+  useAnnounceOnce,
 } from '@rbs/app';
-import type { Announcer, BlockEditor, EditorViewStore, FindText, LanguageFiles } from '@rbs/app';
-import type { ProjectSource, RunSource, UserSettings } from '@rbs/app';
-import { downloadFile, SaveStatus, UpdatePrompt } from '@rbs/app/storage';
+import type {
+  Announcer,
+  BlockEditor,
+  EditorState,
+  EditorViewStore,
+  FindText,
+  LanguageFiles,
+  OpenReport,
+  ProjectSource,
+  RunSource,
+  UserSettings,
+} from '@rbs/app';
+import { downloadProject, SaveStatus, UpdatePrompt } from '@rbs/app/storage';
 import type { ProjectStorage } from '@rbs/app/storage';
 import { useAppUpdate } from '../offline/app-update';
 import type { Base } from '../start-base';
@@ -36,9 +48,9 @@ export type AppParts = {
   view: EditorViewStore;
   announcer: Announcer;
   otherTab: OtherTabWarning;
+  openReport: OpenReport;
   pluginWords: PluginWords;
-  // The editor on screen, so the wake-up tick can show its highlights while the tab is hidden.
-  shownEditor: { current: BlockEditor | undefined };
+  editorState: EditorState;
 };
 
 // A language is offered when the base has its words file (09 §9.1).
@@ -63,38 +75,34 @@ function useFindText(parts: AppParts): FindText {
 }
 
 // A new language lays every block out again, so the editor is made again with the new words (08 §4.3).
+// Its state is made once, in startApp, so the trash, zoom and run feedback stay.
 function useEditor(parts: AppParts, findText: FindText): BlockEditor {
   const { base, source, storage, run } = parts;
-  const editor = useMemo(
+  return useMemo(
     () =>
-      makeBlockEditor({
-        source,
-        registry: base.kernel.registry,
-        apiFor: (plugin) => base.kernel.apiFor(plugin),
-        findText,
-        palettes: listPalettes(base.kernel, findText),
-        view: parts.view,
-        measureText: makePageTextMeasurer(),
-        runStack: (top) => void run.runStack(top),
-        messages: base.kernel.messages,
-        takeDueHighlights: () => base.engine.takeDueHighlights(),
-        fragments: makeFragments({
-          setup: base.programSetup,
-          readProject: () => source.read(),
-          storedAssetHashes: () => storage.storedAssetHashes(),
-        }),
-      }),
+      makeBlockEditor(
+        {
+          source,
+          registry: base.kernel.registry,
+          apiFor: (plugin) => base.kernel.apiFor(plugin),
+          findText,
+          palettes: listPalettes(base.kernel, findText),
+          view: parts.view,
+          measureText: makePageTextMeasurer(),
+          runStack: (top) => void run.runStack(top),
+          fragments: makeFragments({
+            setup: base.programSetup,
+            readProject: () => source.read(),
+            storedAssetHashes: () => storage.storedAssetHashes(),
+            reportProblems: (problems) => {
+              parts.openReport.show(problems);
+            },
+          }),
+        },
+        parts.editorState,
+      ),
     [parts, base, source, storage, run, findText],
   );
-  useEffect(() => {
-    parts.shownEditor.current = editor;
-  }, [parts, editor]);
-  return editor;
-}
-
-async function downloadProject(storage: ProjectStorage, findText: FindText): Promise<void> {
-  const file = await storage.saveToFile(findText('storage.untitled'));
-  downloadFile(file.fileName, file.bytes, 'application/zip');
 }
 
 // The other-tab warning and the update prompt stay at the top of the window while they apply (09 §10).
@@ -102,10 +110,12 @@ function Notices({ parts, findText }: { parts: AppParts; findText: FindText }): 
   const isOpenElsewhere = useSyncExternalStore(parts.otherTab.subscribe, parts.otherTab.read);
   const { status } = useSyncExternalStore(parts.run.subscribe, parts.run.read);
   const update = useAppUpdate();
-  useEffect(() => {
-    if (isOpenElsewhere)
-      parts.announcer.announce(findText('storage.openInAnotherTab'), 'assertive');
-  }, [isOpenElsewhere, parts, findText]);
+  useAnnounceOnce(
+    isOpenElsewhere,
+    findText('storage.openInAnotherTab'),
+    parts.announcer,
+    'assertive',
+  );
   // Stop the run and save any waiting change before the new version loads (10 §6.2).
   async function beforeReload(): Promise<void> {
     parts.base.engine.stop();
@@ -114,11 +124,13 @@ function Notices({ parts, findText }: { parts: AppParts; findText: FindText }): 
   return (
     <>
       {isOpenElsewhere && <p className="rbs-notice">{findText('storage.openInAnotherTab')}</p>}
+      <OpenReportNotice report={parts.openReport} findText={findText} announcer={parts.announcer} />
       <UpdatePrompt
         isUpdateReady={update.isUpdateReady}
         isFileMissing={update.isFileMissing}
         isRunning={status !== 'stopped'}
         findText={findText}
+        announcer={parts.announcer}
         onReload={() => void update.reload(beforeReload)}
       />
     </>
@@ -135,7 +147,8 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
     <SaveStatus
       appStorage={storage.appStorage}
       findText={findText}
-      onDownload={() => void downloadProject(storage, findText)}
+      announcer={parts.announcer}
+      onDownload={() => void downloadProject(storage, findText('storage.untitled'))}
     />
   );
   return (

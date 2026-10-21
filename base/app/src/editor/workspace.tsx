@@ -11,6 +11,7 @@ import { DragGhost } from './drag-ghost';
 import { OpenMenu } from './menus';
 import { listMovingIds } from './moving-blocks';
 import { panToBlock } from './pan-zoom';
+import { failureWords } from './run-feedback';
 import { findSpotPoint } from './spot-targets';
 import { SlotPicker } from './slot-picker';
 import { StackView } from './stack-view';
@@ -109,6 +110,16 @@ function useWorkspaceStatus(
   target: Spot | undefined,
 ): WorkspaceStatus {
   const feedback = useStore(editor.feedback.store);
+  const failures = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(feedback.failures).map(([block, failure]) => [
+          block,
+          failureWords(editor.findText, failure),
+        ]),
+      ),
+    [feedback.failures, editor],
+  );
   const misplaced = useMemo(() => listMisplacedBlocks(project, editor.registry), [project, editor]);
   const moving = useMemo(
     () =>
@@ -117,7 +128,7 @@ function useWorkspaceStatus(
   );
   return {
     running: new Set(feedback.running.values()),
-    failures: feedback.failures,
+    failures,
     misplaced,
     moving,
     isSlotTarget: (box, slot) =>
