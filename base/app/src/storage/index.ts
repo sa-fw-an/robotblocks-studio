@@ -10,3 +10,5 @@ export type { ProjectStorage, ProjectStorageParts } from './project-storage';
 export type { ProjectSummary } from './project-store';
 export { SaveStatus } from './save-status';
 export type { SaveStatusProps } from './save-status';
+export { UpdatePrompt } from './update-prompt';
+export type { UpdatePromptProps } from './update-prompt';

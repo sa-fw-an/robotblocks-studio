@@ -26,6 +26,7 @@
     "updateReady": "A new version is ready. Reload when you're done?",
     "updateNeeded": "Update ready — reload",
     "reload": "Reload",
+    "later": "Later",
     "fileProblems": {
       "notAProject": "This isn't a RobotBlocks project.",
       "damaged": "This project file is damaged.",
