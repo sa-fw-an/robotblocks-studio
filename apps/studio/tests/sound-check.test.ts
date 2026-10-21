@@ -1,17 +1,17 @@
 import { createTestClock, runHeadless } from '@rbs/engine';
 import { expect, test } from 'vitest';
-import type { SoundBooking } from '../../../plugins/sound/services';
+import type { NoteBooking } from '../../../plugins/sound/services';
 import { catalog } from '../src/catalog';
 import { beepPlugin } from '../src/sound-check/beep-plugin';
 import { startBase } from '../src/start-base';
 import { makeTestPlugin, openProject, readTestFile } from './test-base';
 
 // A stand-in for the sound plugin that writes down what was booked, so tests make no sound.
-function makeRecordingSound(bookings: SoundBooking[]) {
+function makeRecordingSound(bookings: NoteBooking[]) {
   return makeTestPlugin('sound', [], {
     start(api) {
       api.services.provide('sound', {
-        play: (booking: SoundBooking) => bookings.push(booking),
+        play: (booking: NoteBooking) => bookings.push(booking),
         silence: () => undefined,
       });
     },
@@ -19,7 +19,7 @@ function makeRecordingSound(bookings: SoundBooking[]) {
 }
 
 test('the sound check books a steady beat from two threads at exact run times', async () => {
-  const bookings: SoundBooking[] = [];
+  const bookings: NoteBooking[] = [];
   const logic = catalog.filter((entry) => entry.info.name === 'logic');
   const clock = createTestClock();
   const base = await startBase({

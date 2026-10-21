@@ -1,5 +1,5 @@
 import type { TimeApi } from '@rbs/plugin-api';
-import type { SoundBooking, SoundService } from './services';
+import type { NoteBooking, SoundService } from './services';
 import type { SoundOutput } from './sound-output';
 
 // One limit for the whole app, so many threads can't make the audio crackle (07 §12.1).
@@ -17,10 +17,13 @@ function pickVoiceToSteal(soundingVoices: Voice[], channel: string): Voice | und
   return oldestFirst.find((voice) => voice.channel === channel) ?? oldestFirst[0];
 }
 
-export function makeSoundService(time: TimeApi, output: SoundOutput): SoundService {
+// The Step 1 sound check: only `play` (as a plain tone) and `silence` are built so far (07 §9.4).
+export type SoundCheckService = Pick<SoundService, 'play' | 'silence'>;
+
+export function makeSoundService(time: TimeApi, output: SoundOutput): SoundCheckService {
   let voices: Voice[] = [];
 
-  function play(booking: SoundBooking): void {
+  function play(booking: NoteBooking): void {
     // A booking that is already late plays now, never in the past (07 §4.3).
     const start = Math.max(time.toClockTime(booking.at), time.now());
     voices = voices.filter((voice) => voice.end > time.now());

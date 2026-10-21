@@ -1,16 +1,65 @@
-/** One sound to book: a pitch in hertz, at a run time, for a length in seconds (07 §9.1). */
-export type SoundBooking = {
-  // When too many voices sound at once, the oldest in the same channel goes first (07 §12.1).
+/** The Tone.js sounds an instrument can be made from. None of them needs an audio worklet (07 §9.3). */
+export type SynthName =
+  | 'sine'
+  | 'square'
+  | 'triangle'
+  | 'sawtooth'
+  | 'am'
+  | 'fm'
+  | 'duo'
+  | 'membrane'
+  | 'metal'
+  | 'noise';
+
+/** Where an instrument's sound comes from (07 §9.1, §10.3). */
+export type InstrumentSource =
+  // A recording of one note at `hz`, shifted to play any pitch. It loads only when a project uses it.
+  | { kind: 'sample'; url: string; hz: number }
+  // A sound Tone.js makes. A hit plays it at `hz`, for sounds with no pitch of their own, like drums.
+  | { kind: 'synth'; synth: SynthName; hz: number };
+
+/** A sound with a pitch, booked at an exact run time (07 §9.1). */
+export type NoteBooking = {
+  // One thread's line into the sound system. Voice stealing looks here first (07 §12.1).
   channel: string;
+  // An instrument's full name, like `sound.piano`.
+  instrument: string;
   hz: number;
   at: number;
+  // In seconds. A sound shorter than about 10 ms sounds for 10 ms (07 §12.1).
   length: number;
+  // 0 to 100, the same numbers the volume blocks use.
+  volume: number;
+  // `depth` is 0 to 100; `rateHz` is how many wobbles a second.
+  vibrato?: { depth: number; rateHz: number };
 };
 
-/** The `sound` service: "play this sound at this time" (07 §9). */
+/** A sound with no pitch of its own, like a drum or a dog's bark, booked at an exact run time (07 §9.1). */
+export type HitBooking = {
+  channel: string;
+  instrument: string;
+  at: number;
+  length: number;
+  volume: number;
+};
+
+/** What loading found. A failed instrument falls back to a simple synth, so the music still plays (07 §10.3). */
+export type LoadReport = { failed: string[] };
+
+/** The `sound` service: "play this sound at this time". Every `at` is a run time (07 §9). */
 export type SoundService = {
-  /** Books a sound at its exact run time. A time already past plays at once, never earlier. */
-  play(booking: SoundBooking): void;
-  /** Fades out every sound and cancels everything booked (07 §12.3). */
+  /** Adds an instrument by full name, like `sound.piano` or `drums.kick`. Nothing loads until it is needed. */
+  registerInstrument(name: string, source: InstrumentSource): void;
+  /** Every instrument added so far, in the order they were added, for the instrument and drum pickers. */
+  listInstruments(): string[];
+  /** Gets these instruments ready, for a `prepare` hook. An unknown name falls back to a simple synth (07 §10). */
+  load(instruments: readonly string[]): Promise<LoadReport>;
+  /** Books a note. A time already past plays at once, never earlier (07 §4.3). */
+  play(note: NoteBooking): void;
+  /** Books a hit of a sound with no pitch, at the instrument's own `hz`. */
+  hit(hit: HitBooking): void;
+  /** Sets the volume of everything, 0 to 100, from this run time on (11 §5.5). */
+  setMasterVolume(volume: number, at: number): void;
+  /** Fades out every sound in about 30 ms and cancels everything booked (07 §12.3). */
   silence(): void;
 };
