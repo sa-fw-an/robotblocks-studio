@@ -1,0 +1,113 @@
+import { expect, test } from 'vitest';
+import { mapPlaces } from '../../src/access/block-places';
+import { describeBlock, describeSlot, nameBlock } from '../../src/access/block-words';
+import type { Reading } from '../../src/access/block-words';
+import { describeSpot } from '../../src/access/spot-words';
+import { makeSeaProject, readSea, startSeaProject } from './sea-project';
+
+async function readSeaProject(language = {}) {
+  const sea = await startSeaProject(makeSeaProject(), language);
+  const reading = readSea(sea);
+  const places = mapPlaces(reading.project, (fullName) => sea.lookUp(fullName)?.definition);
+  return { reading, places };
+}
+
+function describe(reading: Reading, places: ReturnType<typeof mapPlaces>, id: string): string {
+  const place = places.get(id);
+  if (place === undefined) throw new Error(`no place for ${id}`);
+  return describeBlock(reading, id, place);
+}
+
+test('a block is named by its label followed by its slot values', async () => {
+  const { reading } = await readSeaProject();
+
+  expect(nameBlock(reading, 'l1')).toBe('loop 2');
+});
+
+test('a plugged-in Value is read in its slot by its own name', async () => {
+  const { reading } = await readSeaProject();
+
+  expect(nameBlock(reading, 'b1')).toBe('swim depth');
+});
+
+test('a slot is read as its name and value, and yes/no values as words', async () => {
+  const { reading } = await readSeaProject();
+
+  expect(describeSlot(reading, 'a1', 'far')).toBe('how far: 4');
+  expect(describeSlot(reading, 'w1', 'test')).toBe('test: yes');
+});
+
+test('an empty text slot is read as empty', async () => {
+  const { reading } = await readSeaProject();
+  const project = structuredClone(reading.project);
+  project.blocks.a1 = { name: 'sea.swim', slots: { far: '' } };
+
+  expect(describeSlot({ ...reading, project }, 'a1', 'far')).toBe('how far: empty');
+});
+
+test('a block label says its name, shape, holder and place in its row', async () => {
+  const { reading, places } = await readSeaProject();
+
+  expect(describe(reading, places, 'l1')).toBe(
+    'loop 2, holder, 1 mouth, inside start, block 2 of 2',
+  );
+});
+
+test('a block in a labelled mouth says which mouth it is in', async () => {
+  const { reading, places } = await readSeaProject();
+
+  expect(describe(reading, places, 'c2')).toBe(
+    'swim 2, command, inside if wet yes, else, block 1 of 1',
+  );
+});
+
+test('a plugged-in Value says which slot it is in', async () => {
+  const { reading, places } = await readSeaProject();
+
+  expect(describe(reading, places, 'v1')).toBe('depth, value, number, in how far of swim depth');
+});
+
+test('a placeholder is read by its full name as not available', async () => {
+  const { reading, places } = await readSeaProject();
+  const project = structuredClone(reading.project);
+  project.blocks.d1 = { name: 'ocean.kit' };
+
+  expect(describe({ ...reading, project }, places, 'd1')).toBe(
+    'ocean.kit, not available, block 1 of 1',
+  );
+});
+
+test('a collapsed block says how many blocks it hides', async () => {
+  const { reading, places } = await readSeaProject();
+  const project = structuredClone(reading.project);
+  project.blocks.l1 = { ...project.blocks.l1, name: 'sea.loop', collapsed: true };
+
+  expect(describe({ ...reading, project }, places, 'l1')).toContain('2 blocks hidden');
+});
+
+test('a spot after a block also says what holds that block', async () => {
+  const { reading, places } = await readSeaProject();
+
+  expect(describeSpot(reading, places, { kind: 'next', block: 'a1' })).toBe(
+    'after swim 4, inside start',
+  );
+  expect(describeSpot(reading, places, { kind: 'mouth', block: 'w1', mouth: 'else' })).toBe(
+    'inside if wet yes, else',
+  );
+  expect(describeSpot(reading, places, { kind: 'newStack', x: 0, y: 0 })).toBe('new stack here');
+});
+
+test('A pseudo-language with reversed word order lays out correctly', async () => {
+  const reversed = {
+    access: {
+      nameWithValues: '{values} {label}',
+      insideBlock: '{block} inside',
+      spots: { next: '{block} after' },
+    },
+  };
+  const { reading, places } = await readSeaProject(reversed);
+
+  expect(describeSpot(reading, places, { kind: 'next', block: 'a1' })).toBe(
+    '4 swim after, start inside',
+  );
+});

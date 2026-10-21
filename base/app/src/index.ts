@@ -1,3 +1,18 @@
+export {
+  useBlockKeyboard,
+  useKeyboardMove,
+  useSlotKeyboard,
+  useStackGroup,
+  useStartAdding,
+  useWorkspaceTree,
+} from './access/access-hooks';
+export { AccessProvider } from './access/access-provider';
+export type { AccessParts } from './access/access-state';
+export { makeAnnouncer } from './access/announcer';
+export type { Announcer, Loudness } from './access/announcer';
+export type { LookUp } from './access/block-words';
+export type { EditorActions, EditRules, Moving } from './access/edit-rules';
+export { LiveRegions } from './access/live-regions';
 export { lookUpBlock } from './block-looks';
 export type { BlockLook } from './block-looks';
 export { makeEditorView } from './editor-view';
