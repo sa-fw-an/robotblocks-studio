@@ -18,6 +18,9 @@ export type Program = ProgramApi & {
   open(fileText: string): OpenProblem[];
   // Gives project.json text (05 §7).
   save(): string;
+  // The title and the last-changed time are not edit steps, so they change no history and send nothing (05 §4.2).
+  setTitle(title: string): void;
+  setModified(modified: string): void;
 };
 
 type ProgramState = {
@@ -98,5 +101,11 @@ export function createProgram(setup: ProgramSetup, firstProject: Project): Progr
     canRedo: () => state.redoSteps.length > 0,
     open: (fileText) => open(state, fileText),
     save: () => writeProjectFile(state.project, setup),
+    setTitle: (title) => {
+      state.project = { ...state.project, title };
+    },
+    setModified: (modified) => {
+      state.project = { ...state.project, modified };
+    },
   };
 }
