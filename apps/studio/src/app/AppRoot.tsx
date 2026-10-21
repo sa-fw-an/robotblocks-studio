@@ -70,7 +70,10 @@ function useFindText(parts: AppParts): FindText {
     const english = makeLanguageFiles(BASE_ENGLISH, parts.pluginWords.en ?? {});
     const chosenBase = BASE_LANGUAGES[language] ?? BASE_ENGLISH;
     const chosen = makeLanguageFiles(chosenBase, parts.pluginWords[language] ?? {});
-    return makeFindText(chosen, english);
+    const findText = makeFindText(chosen, english);
+    // Plugins find their words through api.text, so they follow the language too.
+    parts.base.setWords(findText);
+    return findText;
   }, [language, parts]);
 }
 

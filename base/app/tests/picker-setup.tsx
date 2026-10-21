@@ -20,6 +20,7 @@ const NO_API: PluginApi = {
   services: { provide: notInThisTest, get: notInThisTest, find: notInThisTest },
   messages: { send: notInThisTest, on: notInThisTest },
   settings: { read: notInThisTest },
+  text: { find: notInThisTest },
   program: { read: notInThisTest, apply: notInThisTest, findSlotValues: notInThisTest },
   engine: { trigger: notInThisTest },
   time: {
