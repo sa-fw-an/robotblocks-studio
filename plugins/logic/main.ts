@@ -6,6 +6,9 @@ import ifElseBlock from './blocks/if-else';
 import whileBlock from './blocks/while';
 import untilBlock from './blocks/until';
 import waitUntilBlock from './blocks/wait-until';
+import switchBlock from './blocks/switch';
+import caseBlock from './blocks/case';
+import defaultBlock from './blocks/default';
 import stopBlock from './blocks/stop';
 import startBlock from './blocks/start';
 import actionBlock from './blocks/action';
@@ -58,6 +61,9 @@ export default definePlugin({
     whileBlock,
     untilBlock,
     waitUntilBlock,
+    switchBlock,
+    caseBlock,
+    defaultBlock,
     stopBlock,
     startBlock,
     actionBlock,
