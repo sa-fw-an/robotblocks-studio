@@ -1,0 +1,50 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { openApp, workspace } from './app-page';
+
+const SERIOUS = ['serious', 'critical'];
+
+// Lists each serious failure with the elements it was found on, so a failing test says what to fix.
+async function seriousFailures(page: Page): Promise<string[]> {
+  const results = await new AxeBuilder({ page }).analyze();
+  return results.violations
+    .filter((violation) => SERIOUS.includes(violation.impact ?? ''))
+    .map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.html).join(' | ')}`);
+}
+
+const DONE_WHEN = 'Zero serious accessibility failures in automated checks.';
+
+test(`${DONE_WHEN} (main screen with blocks)`, async ({ page }) => {
+  await openApp(page);
+  await page.getByRole('button', { name: 'repeat 4', exact: true }).click();
+  await expect(workspace(page).getByRole('treeitem')).toHaveCount(1);
+
+  expect(await seriousFailures(page)).toEqual([]);
+});
+
+test(`${DONE_WHEN} (settings)`, async ({ page }) => {
+  await openApp(page);
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+
+  expect(await seriousFailures(page)).toEqual([]);
+});
+
+test(`${DONE_WHEN} (My Projects)`, async ({ page }) => {
+  await openApp(page);
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.getByRole('menuitem', { name: 'My projects…' }).click();
+  await expect(page.getByRole('dialog', { name: 'My Projects' })).toBeVisible();
+
+  expect(await seriousFailures(page)).toEqual([]);
+});
+
+test(`${DONE_WHEN} (an open picker)`, async ({ page }) => {
+  await openApp(page);
+  await page.getByRole('button', { name: 'repeat 4', exact: true }).click();
+  await workspace(page).getByRole('button', { name: 'times: 4' }).click();
+  await expect(page.getByRole('dialog', { name: 'times' })).toBeVisible();
+
+  expect(await seriousFailures(page)).toEqual([]);
+});

@@ -25,6 +25,6 @@ test('after one visit, the app reloads and runs its plugins while offline', asyn
   await page.reload();
 
   await expect(workspace(page)).toBeVisible();
-  await expect(page.getByRole('button', { name: 'repeat', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'repeat 4', exact: true })).toBeVisible();
   expect(errors).toEqual([]);
 });

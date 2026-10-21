@@ -29,7 +29,7 @@ test('Screen reader announces block name, slot values and where a block will dro
   await addWithKeyboard(page, 'start');
   await choosePalette(page, 'Flow');
 
-  await page.getByRole('button', { name: 'repeat', exact: true }).focus();
+  await page.getByRole('button', { name: 'repeat 4', exact: true }).focus();
   await page.keyboard.press('Enter');
   await expect.poll(() => politeWords(page)).toContain('Moving repeat');
   const firstSpot = await politeWords(page);
@@ -37,7 +37,7 @@ test('Screen reader announces block name, slot values and where a block will dro
   await expect.poll(() => politeWords(page)).not.toBe(firstSpot);
   await page.keyboard.press('Enter');
 
-  const repeat = workspaceBlocks(page).filter({ hasText: 'repeat' });
+  const repeat = workspace(page).getByRole('treeitem', { name: /^repeat 4,/ });
   await expect(repeat).toBeFocused();
   await expect(repeat).toHaveAccessibleName(/^repeat 4, holder/);
   await page.keyboard.press('ArrowRight');
@@ -50,7 +50,7 @@ test('One drag = one undo step. Picker edits are one step each.', async ({ page 
   const undo = page.getByRole('button', { name: 'Undo' });
   await mouseDrag(
     page,
-    await middleOf(page.getByRole('button', { name: 'repeat', exact: true })),
+    await middleOf(page.getByRole('button', { name: 'repeat 4', exact: true })),
     await inWorkspace(page, { x: 200, y: 160 }),
   );
   const times = workspace(page).getByRole('button', { name: 'times: 4' });
@@ -88,7 +88,7 @@ test('Save → reopen gives an identical project (byte-for-byte after re-save).'
   await choosePalette(page, 'Action');
   await addWithKeyboard(page, 'start');
   await choosePalette(page, 'Flow');
-  await addWithKeyboard(page, 'repeat');
+  await addWithKeyboard(page, 'repeat 4');
   await expect(page.getByText('Saved', { exact: true }).first()).toBeVisible();
   const saved = await saveToFile(page);
 
