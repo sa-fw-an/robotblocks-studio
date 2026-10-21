@@ -23,5 +23,51 @@
       "notAllowed": "Pick one of these: {allowed}.",
       "empty": "This can't be empty."
     }
+  },
+  "access": {
+    "workspace": "Blocks",
+    "emptyWorkspace": "Blocks, empty",
+    "stack": "Stack {number}",
+    "nameWithValues": "{label} {values}",
+    "slot": "{name}: {value}",
+    "empty": "empty",
+    "yes": "yes",
+    "no": "no",
+    "placeholder": "{name}, not available",
+    "hiddenBlocks": "{count} blocks hidden",
+    "insideBlock": "inside {block}",
+    "insideMouth": "inside {block}, {mouth}",
+    "inSlot": "in {slot} of {block}",
+    "position": "block {position} of {count}",
+    "shapes": {
+      "command": "command",
+      "holder": "holder",
+      "start": "start",
+      "end": "end",
+      "value": "value, {type}",
+      "yes-no": "yes or no"
+    },
+    "mouthsOne": "1 mouth",
+    "mouthsMany": "{count} mouths",
+    "types": {
+      "number": "number",
+      "text": "text",
+      "yes-no": "yes or no",
+      "anything": "anything"
+    },
+    "spots": {
+      "next": "after {block}",
+      "aboveStack": "above {block}",
+      "newStack": "new stack here"
+    },
+    "onlyChoice": "{spot}, the only choice",
+    "pickedUp": "Moving {block}. Arrow keys choose a spot, Enter drops, Escape cancels.",
+    "nowhereToMove": "{block} can't move anywhere",
+    "moved": "Moved {block}",
+    "notMoved": "{block} stayed where it was",
+    "moveCancelled": "Move cancelled",
+    "deleted": "Deleted {block}",
+    "undid": "Undid: {label}",
+    "redid": "Redid: {label}"
   }
 }
