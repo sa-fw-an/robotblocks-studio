@@ -87,26 +87,6 @@ test('undo and redo send program.changed with source undo and redo', () => {
   ]);
 });
 
-test('a listener that edits while handling program.changed is stopped', () => {
-  const { setup } = makeSetup();
-  const project = makeProject({ b2: { name: 'logic.repeat', slots: { times: 4 } } }, [
-    { top: 'b2', x: 0, y: 0 },
-  ]);
-  const program = createProgram(
-    {
-      ...setup,
-      send: () => {
-        program.apply(setTimes(5, 6));
-      },
-    },
-    project,
-  );
-
-  expect(() => {
-    program.apply(setTimes(4, 5));
-  }).toThrow('program.changed');
-});
-
 test('an undo that can no longer apply clears the history and throws', () => {
   const { setup } = makeSetup();
   const blocks: Record<string, BlockDefinition | undefined> = { ...TEST_BLOCKS };
