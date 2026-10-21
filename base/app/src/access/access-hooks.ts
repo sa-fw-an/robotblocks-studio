@@ -8,7 +8,7 @@ import { listMouths, sortStacks } from './block-places';
 import type { Focus } from './block-tree';
 import { describeBlock, describeSlot } from './block-words';
 import type { Moving } from './edit-rules';
-import { fillWords } from './fill-words';
+import { fillWords } from '../window/language-files';
 import { startMove } from './move-mode';
 import { handleWorkspaceKey } from './workspace-keys';
 

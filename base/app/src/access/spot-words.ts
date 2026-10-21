@@ -3,7 +3,7 @@ import type { Spot } from '../spots';
 import type { BlockPlace } from './block-places';
 import { describeHolder, nameBlock } from './block-words';
 import type { Reading } from './block-words';
-import { fillWords } from './fill-words';
+import { fillWords } from '../window/language-files';
 
 // Adds where the spot's block sits, so "after forward 100" becomes "after forward 100, inside repeat 4".
 function withHolder(reading: Reading, words: string, place: BlockPlace | undefined): string {

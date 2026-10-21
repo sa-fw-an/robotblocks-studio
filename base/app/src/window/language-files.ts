@@ -1,4 +1,4 @@
-import type { PlainObject } from '@rbs/plugin-api';
+import type { PlainObject, PlainValue } from '@rbs/plugin-api';
 import type { LanguageFiles } from '../find-text';
 import english from '../../text/en.json' with { type: 'json' };
 
@@ -19,10 +19,11 @@ export function makeLanguageFiles(
 /** Puts values into words at their `{name}` marks, so a language can put them in any order (09 §9.4). */
 export function fillWords(
   words: string,
-  values: Readonly<Record<string, string | number>>,
+  values: Readonly<Record<string, PlainValue | undefined>>,
 ): string {
   return words.replaceAll(/\{(\w+)\}/g, (mark, name: string) => {
     const value = values[name];
-    return value === undefined ? mark : String(value);
+    if (value === undefined) return mark;
+    return typeof value === 'object' ? JSON.stringify(value) : String(value);
   });
 }
