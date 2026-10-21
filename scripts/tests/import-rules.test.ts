@@ -28,6 +28,10 @@ test.each([
     fixture: 'plugins/music/uses-sound-code.ts',
     rule: 'plugin-imports-other-plugins-services-as-types',
   },
+  {
+    fixture: 'plugins/music/tests/uses-engine.test.ts',
+    rule: 'plugin-tests-import-only-plugin-api-and-kernel',
+  },
   { fixture: 'plugins/music/uses-node.ts', rule: 'plugin-uses-only-allowed-libraries' },
   { fixture: 'plugins/cycle/first.ts', rule: 'no-circular' },
 ])('$fixture breaks $rule', async ({ fixture, rule }) => {
@@ -40,4 +44,8 @@ test("a plugin may import types from another plugin's services.ts", async () => 
 
 test("a plugin's tests may use test libraries", async () => {
   expect(await findBrokenRules('plugins/music/tests/reads-files.test.ts')).toEqual([]);
+});
+
+test("a plugin's tests may use the Kernel", async () => {
+  expect(await findBrokenRules('plugins/music/tests/uses-kernel.test.ts')).toEqual([]);
 });

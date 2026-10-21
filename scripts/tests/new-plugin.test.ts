@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
@@ -26,6 +26,13 @@ test('a new plugin has its name filled in everywhere', () => {
   expect(readFileSync(join(pluginFolder, 'plugin.ts'), 'utf8')).toContain("name: 'demo'");
   expect(readFileSync(join(pluginFolder, 'package.json'), 'utf8')).toContain('@rbs/plugin-demo');
   expect(readFileSync(join(pluginFolder, 'text/en.json'), 'utf8')).not.toContain('__name__');
+});
+
+test('a new plugin comes with main.ts and a test that it loads', () => {
+  const pluginFolder = createPlugin('demo', makeEmptyFolder());
+
+  expect(existsSync(join(pluginFolder, 'main.ts'))).toBe(true);
+  expect(existsSync(join(pluginFolder, 'tests/loads.test.ts'))).toBe(true);
 });
 
 test('making a plugin that already exists fails', () => {

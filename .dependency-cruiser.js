@@ -37,8 +37,14 @@ const PLUGIN_RULES = [
   },
   {
     name: 'plugin-imports-only-plugin-api',
-    from: { path: '^plugins/' },
+    from: { path: '^plugins/', pathNot: '^plugins/[^/]+/tests/' },
     to: { path: '^(base|apps)/', pathNot: '^base/plugin-api/' },
+  },
+  {
+    // A plugin's tests may also use the Kernel, to load the plugin with only its needs (03 §13).
+    name: 'plugin-tests-import-only-plugin-api-and-kernel',
+    from: { path: '^plugins/[^/]+/tests/' },
+    to: { path: '^(base|apps)/', pathNot: '^base/(plugin-api|kernel)/' },
   },
   {
     name: 'plugin-imports-only-other-plugins-services',
