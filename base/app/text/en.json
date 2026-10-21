@@ -168,6 +168,19 @@
       "myProjects": "My projects…",
       "saveToFile": "Save to a file",
       "close": "Close My Projects"
+    },
+    "openReport": {
+      "label": "What we changed when opening",
+      "close": "OK, close",
+      "fixedOne": "We fixed 1 problem in this project.",
+      "fixedMany": "We fixed {count} problems in this project.",
+      "needsPluginOne": "1 block needs the {plugin} plugin.",
+      "needsPluginMany": "{count} blocks need the {plugin} plugin.",
+      "unknownOne": "1 block is new to this version of RobotBlocks Studio, so it can't be used.",
+      "unknownMany": "{count} blocks are new to this version of RobotBlocks Studio, so they can't be used.",
+      "newerPlugin": "This project uses a newer {plugin} plugin, so some blocks can't be used yet.",
+      "upgradeFailed": "We couldn't update the {plugin} blocks, so they can't be used for now.",
+      "missingAsset": "The file {name} is missing."
     }
   },
   "storage": {

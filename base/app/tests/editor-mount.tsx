@@ -75,6 +75,7 @@ export async function mountEditor(
       setup: world.setup,
       readProject: () => world.source.read(),
       storedAssetHashes: () => Promise.resolve(new Set()),
+      reportProblems: () => undefined,
     }),
   });
   render(

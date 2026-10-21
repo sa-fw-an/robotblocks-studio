@@ -6,6 +6,7 @@ import {
   loadUserSettings,
   makeAnnouncer,
   makeEditorView,
+  makeOpenReport,
 } from '@rbs/app';
 import { openBrowserDatabase, startProjectStorage, storageName } from '@rbs/app/storage';
 import { baseClock } from '@rbs/engine';
@@ -63,6 +64,8 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   });
   const source = connectProgram(base.program, base.kernel.messages);
   const otherTab = makeOtherTabWarning();
+  // Made before storage opens the last project, so it hears what that open finds (05 §6).
+  const openReport = makeOpenReport(base.kernel.messages);
   const storage = await startStorage(base, { source, otherTab });
   const parts: AppParts = {
     base,
@@ -73,6 +76,7 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
     view: makeEditorView(),
     announcer: makeAnnouncer(),
     otherTab,
+    openReport,
     pluginWords: await loadPluginWords(CHOSEN_PLUGINS, ['en']),
     shownEditor,
   };
