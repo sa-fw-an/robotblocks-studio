@@ -5,7 +5,7 @@ import type { LiveRun } from './live-run';
 import { finishIfDone, runOneBlock, tick } from './live-tick';
 import { clearThreads, prepareRun, startPlayRun } from './run-start';
 import { isToolStack } from './stack-lookup';
-import { endThread, startThread, startTriggeredStacks } from './threads';
+import { endThread, startThreadFromOutside, startTriggeredStacksFromOutside } from './threads';
 
 // The clock is picked at the start of each run; an audio clock that isn't ready falls back (07 §3.1).
 async function chooseClock(live: LiveRun): Promise<Clock> {
@@ -62,14 +62,14 @@ export async function play(live: LiveRun, seed: number): Promise<void> {
 export async function clickStack(live: LiveRun, top: BlockId, seed: number): Promise<void> {
   if (isToolStack(live.state, top)) return;
   if (live.status !== 'stopped') {
-    startThread(live.state, { top, time: horizonRunTime(live) });
+    startThreadFromOutside(live.state, { top, time: horizonRunTime(live) });
     return;
   }
   // The newest start wins: this cancels a Play still getting ready, as Play cancels a click (06 §3).
   live.runNumber += 1;
   if (!(await getReady(live))) return;
   clearThreads(live.state, seed);
-  startThread(live.state, { top, time: 0 });
+  startThreadFromOutside(live.state, { top, time: 0 });
   sendRunMessage(live.state, 'run.started', {}, { runTime: 0 });
   beginRun(live);
 }
@@ -113,5 +113,5 @@ export function triggerFromOutside(
   if (live.status === 'stopped') return;
   const time =
     options.at === undefined ? horizonRunTime(live) : Math.max(options.at, runTimeNow(live));
-  startTriggeredStacks(live.state, name, data, { time });
+  startTriggeredStacksFromOutside(live.state, name, data, time);
 }
