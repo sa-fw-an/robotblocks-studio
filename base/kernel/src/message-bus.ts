@@ -50,27 +50,35 @@ function frozenCopy(message: SentMessage): SentMessage {
   return { ...message, data: freezeAll(structuredClone(message.data)) };
 }
 
+// Only echoes count toward the limit, so a run that prints a lot never loses output (03 §7).
+function deliverAll(
+  waiting: Waiting[],
+  readListeners: () => Listener[],
+  reportError: ReportError,
+): void {
+  let echoCount = 0;
+  for (let next = waiting.shift(); next !== undefined; next = waiting.shift()) {
+    if (next.isEcho && echoCount === MESSAGE_LIMIT_PER_DELIVERY) {
+      reportError(new Error(`Over ${MESSAGE_LIMIT_PER_DELIVERY} messages in a row: dropped`));
+      removeEchoes(waiting);
+      continue;
+    }
+    if (next.isEcho) echoCount++;
+    deliver(next.message, readListeners(), reportError);
+  }
+}
+
 export function makeMessageBus(reportError: ReportError): MessageBus {
   let listeners: Listener[] = [];
   const waiting: Waiting[] = [];
   let isDeliveryBooked = false;
   let isDelivering = false;
 
-  // Only echoes count toward the limit, so a run that prints a lot never loses output (03 §7).
   function deliverWaiting(): void {
     isDeliveryBooked = false;
     isDelivering = true;
-    let echoCount = 0;
     try {
-      for (let next = waiting.shift(); next !== undefined; next = waiting.shift()) {
-        if (next.isEcho && echoCount === MESSAGE_LIMIT_PER_DELIVERY) {
-          reportError(new Error(`Over ${MESSAGE_LIMIT_PER_DELIVERY} messages in a row: dropped`));
-          removeEchoes(waiting);
-          continue;
-        }
-        if (next.isEcho) echoCount++;
-        deliver(next.message, listeners, reportError);
-      }
+      deliverAll(waiting, () => listeners, reportError);
     } finally {
       // Even if reporting an error throws, later messages must still be delivered.
       isDelivering = false;
