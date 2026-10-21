@@ -10,9 +10,9 @@ import { makeBlockActions } from './block-press';
 import { DragGhost } from './drag-ghost';
 import { OpenMenu } from './menus';
 import { listMovingIds } from './moving-blocks';
-import { PickerMount } from './picker-mount';
 import { panToBlock } from './pan-zoom';
 import { findSpotPoint } from './spot-targets';
+import { SlotPicker } from './slot-picker';
 import { StackView } from './stack-view';
 import type { DrawnArea, WorkspaceStatus } from './stack-view';
 import { openWorkspaceMenu, useWorkspaceGestures } from './use-workspace-gestures';
@@ -154,7 +154,6 @@ function World(props: { editor: BlockEditor; project: Project }) {
         <StackView key={layout.top} layout={layout} area={area} status={status} actions={actions} />
       ))}
       <DropMark preview={preview} />
-      <PickerMount editor={editor} project={project} />
     </div>
   );
 }
@@ -196,6 +195,7 @@ export function Workspace(props: { editor: BlockEditor }) {
       <BlockBubble editor={editor} />
       <OpenMenu editor={editor} />
       <DragGhost editor={editor} />
+      <SlotPicker editor={editor} />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import type { FindText } from '../find-text';
+import { useFocusReturn } from '../focus-return';
 import { Icon } from './icons';
 import { SettingsPage } from './SettingsPage';
 import type { SettingsScreenProps } from './SettingsPage';
@@ -74,18 +75,6 @@ function SettingsHeader({ titleId, findText, close }: SettingsHeaderProps): Reac
         <Icon name="close" />
       </button>
     </div>
-  );
-}
-
-// Brings focus back to what opened the screen when it closes (09 §13.1).
-function useFocusReturn(): void {
-  // Read while drawing, before the search box takes focus in its effect.
-  const [opener] = useState(() => document.activeElement);
-  useEffect(
-    () => () => {
-      if (opener instanceof HTMLElement) opener.focus();
-    },
-    [opener],
   );
 }
 
