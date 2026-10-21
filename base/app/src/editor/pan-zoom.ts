@@ -1,6 +1,6 @@
 import type { BlockId, Position } from '@rbs/plugin-api';
 import type { BlockEditor } from './block-editor';
-import { limitZoom, zoomAround } from './workspace-view';
+import { limitZoom, toWorld, zoomAround } from './workspace-view';
 import type { Camera } from './workspace-view';
 
 const WHEEL_ZOOM_SPEED = 0.01;
@@ -26,6 +26,11 @@ function setCamera(editor: BlockEditor, camera: Camera): void {
 function inWorkspace(editor: BlockEditor, point: Position): Position {
   const rect = editor.elements.workspace?.getBoundingClientRect();
   return { x: point.x - (rect?.left ?? 0), y: point.y - (rect?.top ?? 0) };
+}
+
+/** The world point under a point on the page. */
+export function screenToWorld(editor: BlockEditor, point: Position): Position {
+  return toWorld(editor.workspace.getState().camera, inWorkspace(editor, point));
 }
 
 /** Pans by how far the pointer moved. Only while one finger is down: two fingers pinch instead. */

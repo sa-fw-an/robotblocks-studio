@@ -69,7 +69,10 @@ export function findNearestTarget(
       corner.x + target.offset.x - target.point.x,
       corner.y + target.offset.y - target.point.y,
     );
-    if (distance > nearestDistance) continue;
+    // On a tie a slot wins over a stack spot (08 §6.2 step 4).
+    const isTieWinner = target.spot.kind === 'slot' && nearest?.spot.kind !== 'slot';
+    const isNearer = nearest === undefined ? distance <= reach : distance < nearestDistance;
+    if (!isNearer && !(distance === nearestDistance && isTieWinner)) continue;
     nearest = target;
     nearestDistance = distance;
   }
