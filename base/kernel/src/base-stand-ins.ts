@@ -9,6 +9,11 @@ export function makeBaseStandIns(): BaseParts {
   return {
     program: { read: notJoinedYet, apply: notJoinedYet },
     engine: { trigger: notJoinedYet },
-    time: { now: notJoinedYet, toClockTime: notJoinedYet, provideClock: notJoinedYet },
+    time: {
+      now: notJoinedYet,
+      toClockTime: notJoinedYet,
+      provideClock: notJoinedYet,
+      bookVisual: notJoinedYet,
+    },
   };
 }

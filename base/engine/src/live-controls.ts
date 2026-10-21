@@ -5,6 +5,7 @@ import type { LiveRun } from './live-run';
 import { finishIfDone, runOneBlock, tick } from './live-tick';
 import { clearThreads, prepareRun, startPlayRun } from './run-start';
 import { isToolStack } from './stack-lookup';
+import { clearVisualQueue } from './visual-queue';
 import { endThread, startThreadFromOutside, startTriggeredStacksFromOutside } from './threads';
 
 // The clock is picked at the start of each run; an audio clock that isn't ready falls back (07 §3.1).
@@ -30,8 +31,7 @@ function freeBlocks(live: LiveRun): number {
 
 function beginRun(live: LiveRun): void {
   live.status = 'running';
-  // Thread ids start again at 1, so an old run's highlights must not reach the new one.
-  live.visuals.booked = [];
+  clearVisualQueue(live.visuals);
   // Run time 0 is clock now plus the look-ahead (07 §3.2).
   live.offset = live.runClock.now() + LOOK_AHEAD_SECONDS;
   live.state.blocksAllowed = freeBlocks(live);
@@ -48,7 +48,7 @@ export function stop(live: LiveRun): void {
     plugin.contents.run?.stopped?.(live.state.apiFor(plugin.name));
   }
   live.status = 'stopped';
-  live.visuals.booked = [];
+  clearVisualQueue(live.visuals);
   live.parts.timer.stop();
   sendRunMessage(live.state, 'run.stopped', {});
 }

@@ -57,6 +57,9 @@ function makeForwardingParts(late: LateParts): BaseParts {
         late.providedClock = clock;
         late.engine?.time.provideClock(clock);
       },
+      bookVisual: (runTime, show) => {
+        joined(late.engine).time.bookVisual(runTime, show);
+      },
     },
   };
 }

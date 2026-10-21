@@ -45,6 +45,7 @@ export function makeFakeTime(offset: number): { time: TimeApi; clock: { now: num
     now: () => clock.now,
     toClockTime: (runTime) => runTime + offset,
     provideClock: () => undefined,
+    bookVisual: () => undefined,
   };
   return { time, clock };
 }

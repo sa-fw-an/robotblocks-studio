@@ -36,7 +36,12 @@ function makeApi(project: () => Project, services: Record<string, object> = {}):
     messages: { send: () => undefined, on: () => undefined },
     program: { read: project, apply: () => undefined },
     engine: { trigger: () => undefined },
-    time: { now: () => 0, toClockTime: (runTime) => runTime, provideClock: () => undefined },
+    time: {
+      now: () => 0,
+      toClockTime: (runTime) => runTime,
+      provideClock: () => undefined,
+      bookVisual: () => undefined,
+    },
   };
 }
 
