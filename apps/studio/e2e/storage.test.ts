@@ -29,7 +29,7 @@ test('Autosave survives a tab crash (kill tab in Playwright, reopen)', async ({
   await openApp(page);
   await expect(workspaceBlocks(page)).toHaveCount(0);
 
-  await page.getByRole('button', { name: 'repeat', exact: true }).click();
+  await page.getByRole('button', { name: 'repeat 4', exact: true }).click();
   await expect.poll(() => storedRepeatCount(page)).toBe(1);
   const session = await context.newCDPSession(page);
   const crashed = page.waitForEvent('crash');
