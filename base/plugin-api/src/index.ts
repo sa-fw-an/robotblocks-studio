@@ -1,5 +1,5 @@
 export type { EngineApi, PluginApi, ProgramApi } from './api';
-export { defineBlock } from './blocks';
+export { START_MOUTH, defineBlock, mouthsOf } from './blocks';
 export type {
   BlockDefinition,
   CommandBlock,

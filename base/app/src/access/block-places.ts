@@ -7,6 +7,7 @@ import type {
   ProjectSlotValue,
   Stack,
 } from '@rbs/plugin-api';
+import { mouthsOf } from '@rbs/plugin-api';
 import { pluggedBlockId } from '@rbs/program';
 
 /** Finds a block's definition by full name, or undefined for a placeholder (05 §9). */
@@ -28,9 +29,7 @@ export type BlockPlace = {
 
 /** A block's mouths, in definition order. A Start's one mouth is `do` (04 §4.3). */
 export function listMouths(block: ProjectBlock, definition: BlockDefinition | undefined): string[] {
-  if (definition === undefined) return Object.keys(block.inside ?? {});
-  if (definition.shape === 'start') return ['do'];
-  return 'mouths' in definition ? [...(definition.mouths ?? [])] : [];
+  return definition === undefined ? Object.keys(block.inside ?? {}) : [...mouthsOf(definition)];
 }
 
 /** A block's slots, in definition order (04 §9.1). */

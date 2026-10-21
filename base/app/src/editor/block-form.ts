@@ -1,3 +1,4 @@
+import { mouthsOf } from '@rbs/plugin-api';
 import type {
   BlockDefinition,
   ProjectBlock,
@@ -20,13 +21,6 @@ export type BlockForm = {
   isPlaceholder: boolean;
   belongsInside: readonly string[];
 };
-
-function mouthsOf(definition: BlockDefinition): readonly string[] {
-  if (definition.shape === 'holder') return definition.mouths;
-  if (definition.shape === 'start') return ['do'];
-  if (definition.shape === 'end') return definition.mouths ?? [];
-  return [];
-}
 
 function givesOf(definition: BlockDefinition): ValueTypeName | undefined {
   if (definition.shape === 'value') return definition.gives;
