@@ -5,7 +5,15 @@ import { hasProjectShape, isFields } from './project-shape';
 import type { Fields } from './project-shape';
 import { repairFields } from './repair-fields';
 
-export type ProjectFileProblem = 'notAProject' | 'damaged' | 'newerFormat';
+export type ProjectFileProblem =
+  | 'notAProject'
+  | 'damaged'
+  | 'newerFormat'
+  | 'badPath'
+  | 'tooManyFiles'
+  | 'projectTooBig'
+  | 'assetTooBig'
+  | 'assetsTooBig';
 
 // A file we can't open at all. The App shows words for `problem` from its text files (05 §12).
 export class ProjectFileError extends Error {
