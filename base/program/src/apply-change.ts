@@ -1,6 +1,7 @@
+import { mouthsOf } from '@rbs/plugin-api';
 import type { BlockId, Change, LinkPlace, Project, ProjectBlock } from '@rbs/plugin-api';
 import { writeMouth } from './links';
-import { findDefinition, mouthNamesOf } from './placeholders';
+import { findDefinition } from './placeholders';
 import type { ProgramSetup } from './program-setup';
 import { isSameValue } from './same-value';
 import { withoutField } from './without-field';
@@ -41,7 +42,7 @@ function setLink(project: Project, change: ChangeOf<'setLink'>, setup: ProgramSe
     return;
   }
   const definition = findDefinition(project, parent, setup);
-  if (definition !== undefined && !mouthNamesOf(definition).includes(change.place.mouth)) {
+  if (definition !== undefined && !mouthsOf(definition).includes(change.place.mouth)) {
     throw new Error(`Block ${change.parent} has no mouth called ${change.place.mouth}`);
   }
   writeMouth(parent, change.place.mouth, change.after);
