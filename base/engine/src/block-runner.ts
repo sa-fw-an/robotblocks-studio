@@ -27,7 +27,6 @@ type StackRun = { state: EngineState; thread: Thread; top: BlockId };
 
 type EnteredBlock = { definition: BlockDefinition; ctx: BlockCtx; slots: AnySlotValues };
 
-// Mouths count too, so `forever` with an empty mouth still gets the tiny wait (06 §12).
 // A run that never pauses gives back its result straight away instead of a generator (06 §7.1).
 function* finishRun<Result>(result: RunResult<Result>): MayPause<Result> {
   if (isGenerator(result)) return yield* result;
@@ -191,6 +190,7 @@ function* runMouth(
   mouth: string,
   isReversed: boolean,
 ): MayPause<Signal | undefined> {
+  // Mouths count too, so `forever` with an empty mouth still gets the tiny wait (06 §12).
   yield* passLoopGuard(run);
   const first = run.state.readProject().blocks[holder]?.inside?.[mouth];
   if (!isReversed) return yield* runBlocks(run, first);
