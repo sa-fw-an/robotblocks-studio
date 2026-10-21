@@ -7,6 +7,13 @@ async function runProjectFile(fileName: string) {
   return runHeadless(base.runParts, { seed: 1 });
 }
 
+test('Recursion past the depth limit stops only that stack, with a friendly error', async () => {
+  const result = await runProjectFile('deep-action.json');
+
+  expect(result.errors).toMatchObject([{ data: { code: 'tooDeep' } }]);
+  expect(printedLines(result.messages)).toEqual(['still here']);
+});
+
 test('broadcast and wait to yourself restarts your own thread, so the wait is gone with it', async () => {
   const result = await runProjectFile('wait-for-myself.json');
 
