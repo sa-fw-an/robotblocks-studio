@@ -9,6 +9,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@rbs/engine": "workspace:*",
+    "@rbs/kernel": "workspace:*",
+    "@rbs/plugin-api": "workspace:*",
+    "@rbs/program": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
