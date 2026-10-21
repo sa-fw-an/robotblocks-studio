@@ -25,6 +25,17 @@ function ownerOf(name: string): string {
   return name.split('.')[0] ?? name;
 }
 
+/** Tells whether a topic, like `run`, belongs to the base. */
+export function isBaseTopic(topic: string): boolean {
+  return BASE_TOPICS.includes(topic);
+}
+
+/** Throws unless the plugin owns this message's topic and lists it in its messages (03 §7). */
+export function checkCanSend(plugin: string, name: string, registry: Registry): void {
+  const isMine = ownerOf(name) === plugin && registry.messages.has(name);
+  if (!isMine) throw new Error(`${plugin} can't send "${name}": it isn't in its messages`);
+}
+
 // A plugin may use only itself and the plugins it lists in needs or optional needs (03 §6, §7).
 function canUse(info: PluginInfo, otherPlugin: string): boolean {
   if (otherPlugin === info.name || info.needs.includes(otherPlugin)) return true;
@@ -67,13 +78,12 @@ function makeServices(plugin: LoadedPlugin, registry: Registry): ServicesApi {
 function makeMessages(info: PluginInfo, { registry, bus }: KernelParts): MessagesApi {
   return {
     send(name, data) {
-      const isMine = ownerOf(name) === info.name && registry.messages.has(name);
-      if (!isMine) throw new Error(`${info.name} can't send "${name}": it isn't in its messages`);
+      checkCanSend(info.name, name, registry);
       bus.send({ name, data });
     },
     on(name, hear) {
       const topic = ownerOf(name);
-      if (!BASE_TOPICS.includes(topic) && !canUse(info, topic)) {
+      if (!isBaseTopic(topic) && !canUse(info, topic)) {
         throw new Error(`${info.name} can't listen to "${name}": ${topic} is not in its needs`);
       }
       bus.on(name, hear, info.name);
