@@ -35,12 +35,12 @@ function pressCopyKey(editor: BlockEditor, event: KeyboardEvent): boolean {
   const focused = editor.view.getState().focus?.block;
   if (event.key === 'c' && focused !== undefined) {
     event.preventDefault();
-    copyToClipboard(editor, focused);
+    void copyToClipboard(editor, focused);
     return true;
   }
   if (event.key !== 'v') return false;
   event.preventDefault();
-  pasteClipboard(editor, viewMiddle(editor));
+  void pasteClipboard(editor, viewMiddle(editor));
   return true;
 }
 

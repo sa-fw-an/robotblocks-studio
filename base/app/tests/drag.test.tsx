@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { makeToyProject } from './editor-test-base';
 import { findBlock, mountEditor } from './editor-mount';
@@ -108,8 +108,14 @@ test('blocks dropped on the trash are deleted, and Restore puts them back', asyn
   fireEvent.click(screen.getByRole('button', { name: 'Trash' }));
   fireEvent.click(screen.getByRole('button', { name: 'Restore' }));
 
-  expect(mounted.source.read().blocks.b1).toEqual({ name: 'toy.repeat', slots: { times: 4 } });
-  expect(mounted.source.read().stacks.at(-1)).toEqual({ top: 'b1', x: 400, y: 0 });
+  await waitFor(() => {
+    expect(mounted.source.read().stacks).toHaveLength(2);
+  });
+  const restored = mounted.source.read().stacks.at(-1);
+  expect(restored).toMatchObject({ x: 400, y: 0 });
+  const top = mounted.source.read().blocks[restored?.top ?? ''];
+  expect(top).toEqual({ name: 'toy.repeat', slots: { times: 4 } });
+  expect(mounted.editor.trash.getState().items).toEqual([]);
 });
 
 test('undoing a delete takes it back out of the trash', async () => {
@@ -117,6 +123,17 @@ test('undoing a delete takes it back out of the trash', async () => {
   drag(block('repeat 4'), { x: 0, y: 0 }, { x: 920, y: 920 });
 
   mounted.source.undo();
+  await Promise.resolve();
+
+  expect(mounted.editor.trash.getState().items).toEqual([]);
+});
+
+test('opening another project empties the trash, which belongs to one project', async () => {
+  const mounted = await mountEditor(makeProject());
+  const otherProject = mounted.program.save();
+  drag(block('repeat 4'), { x: 0, y: 0 }, { x: 920, y: 920 });
+
+  mounted.program.open(otherProject);
   await Promise.resolve();
 
   expect(mounted.editor.trash.getState().items).toEqual([]);

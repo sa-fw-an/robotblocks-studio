@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { makeToyProject } from './editor-test-base';
 import { findBlock, mountEditor } from './editor-mount';
@@ -47,9 +47,10 @@ test('Duplicate copies the block and the blocks below it as one new stack', asyn
   fireEvent.contextMenu(block('step 1'), { clientX: 20, clientY: 20 });
   fireEvent.click(screen.getByRole('menuitem', { name: 'Duplicate' }));
 
-  const project2 = mounted.source.read();
-  expect(Object.keys(project2.blocks)).toHaveLength(6);
-  expect(project2.stacks).toHaveLength(3);
+  await waitFor(() => {
+    expect(mounted.source.read().stacks).toHaveLength(3);
+  });
+  expect(Object.keys(mounted.source.read().blocks)).toHaveLength(6);
 });
 
 test('a long press opens the block menu, for touch', async () => {
@@ -88,6 +89,9 @@ test('copy and paste in the workspace add a copy with new ids as one edit step',
   const mounted = await mountEditor(project);
   fireEvent.contextMenu(block('say hi'), { clientX: 20, clientY: 20 });
   fireEvent.click(screen.getByRole('menuitem', { name: 'Copy' }));
+  await waitFor(() => {
+    expect(mounted.editor.workspace.getState().clipboard).toBeDefined();
+  });
 
   fireEvent.contextMenu(screen.getByRole('tree'), {
     clientX: 300,
@@ -95,6 +99,10 @@ test('copy and paste in the workspace add a copy with new ids as one edit step',
   });
   fireEvent.click(screen.getByRole('menuitem', { name: 'Paste' }));
 
+  await waitFor(() => {
+    expect(mounted.source.read().stacks).toHaveLength(3);
+  });
+  expect(mounted.source.canUndo()).toBe(true);
   const pasted = mounted.source.read().stacks.at(-1);
   expect(pasted).toMatchObject({ x: 300, y: 300 });
   expect(pasted?.top).not.toBe('a2');
