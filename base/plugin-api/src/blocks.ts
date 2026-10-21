@@ -1,7 +1,7 @@
 import type { BlockCtx } from './ctx';
 import type { PlainValue } from './plain-value';
 import type { SlotDefinitions, SlotValues } from './slots';
-import type { MayPause, SignalRun } from './thread';
+import type { RunResult, SignalRun } from './thread';
 import type { Value, ValueTypeName } from './values';
 
 /** One of the six block shapes. The shape decides where a block connects (04 §4). */
@@ -56,13 +56,13 @@ export type EndBlock<Slots extends SlotDefinitions = SlotDefinitions> = BlockBas
 export type ValueBlock<Slots extends SlotDefinitions = SlotDefinitions> = BlockBasics<Slots> & {
   shape: 'value';
   gives: ValueTypeName;
-  run(ctx: BlockCtx<Slots>, slots: SlotValues<Slots>): MayPause<Value>;
+  run(ctx: BlockCtx<Slots>, slots: SlotValues<Slots>): RunResult<Value>;
 };
 
 /** A Yes/No block: a Value that always gives back yes or no (04 §4.4). */
 export type YesNoBlock<Slots extends SlotDefinitions = SlotDefinitions> = BlockBasics<Slots> & {
   shape: 'yes-no';
-  run(ctx: BlockCtx<Slots>, slots: SlotValues<Slots>): MayPause<boolean>;
+  run(ctx: BlockCtx<Slots>, slots: SlotValues<Slots>): RunResult<boolean>;
 };
 
 /** A block definition: the one form a plugin fills in for each block, one per file (04 §3). */

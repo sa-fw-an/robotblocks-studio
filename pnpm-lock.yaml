@@ -96,6 +96,12 @@ importers:
 
   base/plugin-api: {}
 
+  plugins/logic:
+    dependencies:
+      '@rbs/plugin-api':
+        specifier: workspace:*
+        version: link:../../base/plugin-api
+
   plugins/sound:
     dependencies:
       '@rbs/plugin-api':
