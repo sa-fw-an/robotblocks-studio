@@ -108,8 +108,10 @@ test('Undo is greyed until there is an edit step, then walks it back', async () 
   expect(screen.getByRole('button', { name: 'Redo' })).toHaveProperty('disabled', false);
 });
 
-test('the project title shows, or "Untitled project" when it has none', async () => {
+test('the project title shows, or "Untitled project" when it has none, with the save state under it', async () => {
   await showWindow({ contents: SEA_WITH_PIECES });
 
-  expect(screen.getByText('Untitled project')).toBeTruthy();
+  const toolbar = screen.getByRole('banner', { name: 'Toolbar' });
+  expect(within(toolbar).getByText('Untitled project')).toBeTruthy();
+  expect(within(toolbar).getByText('Saved')).toBeTruthy();
 });

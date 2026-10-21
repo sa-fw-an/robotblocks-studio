@@ -10,6 +10,7 @@ import type {
 } from '@rbs/plugin-api';
 import { connectProgram, makeFindText } from '../src/index';
 import type { FindText } from '../src/index';
+import { makeAnnouncer } from '../src/access/announcer';
 import { AppWindow } from '../src/window/AppWindow';
 import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
 import { connectRun } from '../src/window/run-source';
@@ -126,7 +127,9 @@ export async function showWindow(options: WindowOptions = {}) {
       userSettings={userSettings}
       findText={options.findText ?? makeFindText(ENGLISH, ENGLISH)}
       languages={{ en: 'English' }}
+      announcer={makeAnnouncer()}
       menu={<Words text="menu" />}
+      saveStatus={<Words text="Saved" />}
       palettes={<Words text="palettes" />}
       workspace={<Words text="workspace" />}
     />,
