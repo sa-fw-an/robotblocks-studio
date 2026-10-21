@@ -66,8 +66,9 @@ function placeStacksWithoutPosition(stacks: unknown[]): OpenProblem[] {
     if (typeof stack.x === 'number' && typeof stack.y === 'number') continue;
     const placedYs = placed.flatMap((other) => (typeof other.y === 'number' ? [other.y] : []));
     Object.assign(stack, findFreeSpace(placedYs));
-    if (typeof stack.top === 'string')
+    if (typeof stack.top === 'string') {
       problems.push({ kind: 'stackWithoutPosition', block: stack.top });
+    }
   }
   return problems;
 }
