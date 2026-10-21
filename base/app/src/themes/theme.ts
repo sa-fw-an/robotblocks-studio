@@ -1,0 +1,42 @@
+import light from './light.json' with { type: 'json' };
+
+/** One block colour name's colours in a theme, copied from v3's table for that theme (04 §9.1). */
+export type BlockColors = { fill: string; stroke: string; highlight: string };
+
+/** The window colour names every theme sets, like `ui.bg` (09 §8). */
+export type UiColorName =
+  | 'bg'
+  | 'panel'
+  | 'border'
+  | 'text'
+  | 'muted'
+  | 'accent'
+  | 'focus'
+  | 'error'
+  | 'warning'
+  | 'success';
+
+/** A theme: the window colours, the colour of words on blocks, and the colours of each block colour name it lists (09 §8). */
+export type Theme = {
+  ui: Record<UiColorName, string>;
+  blockText: string;
+  // By colour name, like `logic.flow`. A name it doesn't list uses the fallback rule (09 §8).
+  blocks: Record<string, BlockColors>;
+};
+
+/** The default theme (09 §8). */
+export const lightTheme: Theme = light;
+
+/** The CSS variable a theme sets for a window colour, like `--ui-bg`. Views use only these (08 §4.1). */
+export function uiColorVariable(name: UiColorName): string {
+  return `--ui-${name}`;
+}
+
+/** The CSS variables a theme sets for a block colour name, like `--block-logic-flow-fill` (08 §4.1). */
+export function blockColorVariables(colorName: string): BlockColors {
+  const start = `--block-${colorName.replaceAll('.', '-')}`;
+  return { fill: `${start}-fill`, stroke: `${start}-stroke`, highlight: `${start}-highlight` };
+}
+
+/** The CSS variable a theme sets for the colour of words on blocks. */
+export const BLOCK_TEXT_VARIABLE = '--block-text';
