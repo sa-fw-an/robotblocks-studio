@@ -13,6 +13,7 @@ export type { Announcer, Loudness } from './access/announcer';
 export type { LookUp } from './access/block-words';
 export type { EditorActions, EditRules, Moving } from './access/edit-rules';
 export { LiveRegions } from './access/live-regions';
+export { useAnnounceOnce } from './access/use-announce-once';
 export { lookUpBlock } from './block-looks';
 export type { BlockLook } from './block-looks';
 export { makeEditorView } from './editor-view';

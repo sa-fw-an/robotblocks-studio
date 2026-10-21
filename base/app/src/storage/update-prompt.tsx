@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import type { Announcer } from '../access/announcer';
+import { useAnnounceOnce } from '../access/use-announce-once';
 import type { FindText } from '../find-text';
 
 export type UpdatePromptProps = {
@@ -8,6 +10,7 @@ export type UpdatePromptProps = {
   isFileMissing: boolean;
   isRunning: boolean;
   findText: FindText;
+  announcer: Pick<Announcer, 'announce'>;
   /** Stops the run, saves, then reloads into the new version (10 §6.2). */
   onReload: () => void;
 };
@@ -17,10 +20,12 @@ export function UpdatePrompt(props: UpdatePromptProps) {
   const { findText } = props;
   const [isClosed, setIsClosed] = useState(false);
   const isShown = props.isFileMissing || (props.isUpdateReady && !isClosed && !props.isRunning);
+  const words = findText(props.isFileMissing ? 'storage.updateNeeded' : 'storage.updateReady');
+  useAnnounceOnce(isShown, words, props.announcer);
   if (!isShown) return null;
   return (
-    <div role="status">
-      <p>{findText(props.isFileMissing ? 'storage.updateNeeded' : 'storage.updateReady')}</p>
+    <div>
+      <p>{words}</p>
       <button type="button" onClick={props.onReload}>
         {findText('storage.reload')}
       </button>

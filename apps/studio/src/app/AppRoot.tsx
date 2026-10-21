@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import {
   AccessProvider,
@@ -17,6 +17,7 @@ import {
   makeLanguageFiles,
   makePageTextMeasurer,
   readBaseSettings,
+  useAnnounceOnce,
 } from '@rbs/app';
 import type {
   Announcer,
@@ -108,10 +109,12 @@ function Notices({ parts, findText }: { parts: AppParts; findText: FindText }): 
   const isOpenElsewhere = useSyncExternalStore(parts.otherTab.subscribe, parts.otherTab.read);
   const { status } = useSyncExternalStore(parts.run.subscribe, parts.run.read);
   const update = useAppUpdate();
-  useEffect(() => {
-    if (isOpenElsewhere)
-      parts.announcer.announce(findText('storage.openInAnotherTab'), 'assertive');
-  }, [isOpenElsewhere, parts, findText]);
+  useAnnounceOnce(
+    isOpenElsewhere,
+    findText('storage.openInAnotherTab'),
+    parts.announcer,
+    'assertive',
+  );
   // Stop the run and save any waiting change before the new version loads (10 §6.2).
   async function beforeReload(): Promise<void> {
     parts.base.engine.stop();
@@ -126,6 +129,7 @@ function Notices({ parts, findText }: { parts: AppParts; findText: FindText }): 
         isFileMissing={update.isFileMissing}
         isRunning={status !== 'stopped'}
         findText={findText}
+        announcer={parts.announcer}
         onReload={() => void update.reload(beforeReload)}
       />
     </>
