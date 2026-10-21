@@ -1,5 +1,5 @@
 import type { PlainValue } from './plain-value';
-import type { BlockId, ProjectBlock, ProjectSlotValue, Stack } from './project';
+import type { BlockId, ProjectAsset, ProjectBlock, ProjectSlotValue, Stack } from './project';
 
 /** Where a block hangs below its parent: the block under it, or the first block in one of its mouths. */
 export type LinkPlace = { kind: 'next' } | { kind: 'mouth'; mouth: string };
@@ -22,7 +22,10 @@ export type Change =
   | { kind: 'addStack'; index: number; stack: Stack }
   | { kind: 'removeStack'; index: number; stack: Stack }
   | { kind: 'moveStack'; top: BlockId; before: Position; after: Position }
-  | { kind: 'setPluginData'; plugin: string; before?: PlainValue; after?: PlainValue };
+  | { kind: 'setPluginData'; plugin: string; before?: PlainValue; after?: PlainValue }
+  // The asset's bytes stay in browser storage by hash, so undo can bring the asset back (05 §3.4).
+  | { kind: 'addAsset'; asset: ProjectAsset }
+  | { kind: 'removeAsset'; asset: ProjectAsset };
 
 /** One undoable change to the project: the only way the project ever changes (05 §4). */
 export type EditStep = {
