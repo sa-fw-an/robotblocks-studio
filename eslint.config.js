@@ -36,6 +36,7 @@ const NO_MATH_RANDOM = {
 export default defineConfig([
   globalIgnores([
     '**/dist/',
+    '.claude/',
     'Context/',
     'docs/',
     'scripts/fixtures/',
