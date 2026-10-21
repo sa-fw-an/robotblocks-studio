@@ -4,6 +4,7 @@ import { ProjectFileError } from '@rbs/program';
 import { catalog } from '../catalog';
 import { startBase } from '../start-base';
 import type { Base } from '../start-base';
+import { addButton, addElement } from '../page-elements';
 import { makeWorkerTimer } from '../wake-up-timer';
 import words from './text/en.json';
 
@@ -12,21 +13,6 @@ const SEED = 1;
 const RUN_MESSAGES = ['run.started', 'run.paused', 'run.resumed', 'run.stopped', 'run.finished'];
 
 type Page = { controls: HTMLElement; status: HTMLElement; printed: HTMLElement };
-
-function addElement<Tag extends keyof HTMLElementTagNameMap>(
-  parent: HTMLElement,
-  tag: Tag,
-  text = '',
-): HTMLElementTagNameMap[Tag] {
-  const element = document.createElement(tag);
-  element.textContent = text;
-  parent.append(element);
-  return element;
-}
-
-function addButton(parent: HTMLElement, text: string, onClick: () => void): void {
-  addElement(parent, 'button', text).addEventListener('click', onClick);
-}
 
 function showStatus(base: Base, page: Page): void {
   page.status.textContent = words[base.engine.status()];

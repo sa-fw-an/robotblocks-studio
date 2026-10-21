@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "p_steadybeat",
+  "title": "Steady beat",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "beep", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "s1", "x": 20, "y": 20 },
+    { "top": "s2", "x": 320, "y": 20 }
+  ],
+  "blocks": {
+    "s1": { "name": "logic.start", "slots": { "name": "high" }, "inside": { "do": "a1" } },
+    "a1": { "name": "logic.forever", "inside": { "do": "a2" } },
+    "a2": { "name": "beep.tone", "slots": { "hz": 880, "seconds": 0.1 }, "next": "a3" },
+    "a3": { "name": "logic.wait", "slots": { "seconds": 0.5 } },
+    "s2": { "name": "logic.start", "slots": { "name": "low" }, "inside": { "do": "b1" } },
+    "b1": { "name": "logic.wait", "slots": { "seconds": 0.25 }, "next": "b2" },
+    "b2": { "name": "logic.forever", "inside": { "do": "b3" } },
+    "b3": { "name": "beep.tone", "slots": { "hz": 440, "seconds": 0.1 }, "next": "b4" },
+    "b4": { "name": "logic.wait", "slots": { "seconds": 0.5 } }
+  }
+}
