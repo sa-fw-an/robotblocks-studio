@@ -58,7 +58,7 @@ export async function play(live: LiveRun, seed: number): Promise<void> {
   beginRun(live);
 }
 
-// A clicked stack joins a run at the horizon, or starts a run without clearing anything (06 §3).
+// A clicked stack joins a run at the horizon, or starts a new run that keeps shared memory (06 §3).
 export async function clickStack(live: LiveRun, top: BlockId, seed: number): Promise<void> {
   if (isToolStack(live.state, top)) return;
   if (live.status !== 'stopped') {
@@ -68,8 +68,7 @@ export async function clickStack(live: LiveRun, top: BlockId, seed: number): Pro
   // The newest start wins: this cancels a Play still getting ready, as Play cancels a click (06 §3).
   live.runNumber += 1;
   if (!(await getReady(live))) return;
-  // A clicked stack keeps the last run's seed; the App's seed is only for the very first run (06 §3).
-  clearThreads(live.state, live.state.seed ?? seed);
+  clearThreads(live.state, seed);
   startThreadFromOutside(live.state, { top, time: 0 });
   sendRunMessage(live.state, 'run.started', {}, { runTime: 0 });
   beginRun(live);
