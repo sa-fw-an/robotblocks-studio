@@ -78,8 +78,8 @@ test('logic sends logic.printed and reports the broadcast trigger', () => {
   expect(main.triggers).toEqual([{ name: 'broadcast' }]);
 });
 
-test('a new thread starts with no thread variables and no action calls', () => {
-  expect(memory.thread).toEqual({ variables: {}, calls: [] });
+test('a new thread starts with no thread variables, no action calls and no switches', () => {
+  expect(memory.thread).toEqual({ variables: {}, calls: [], switches: [] });
 });
 
 test('shared memory starts with no global variables, so Play starts from the starting values', () => {

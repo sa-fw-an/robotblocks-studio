@@ -1,10 +1,17 @@
 import type { PluginMemory, Value } from '@rbs/plugin-api';
 
+type SwitchState = {
+  value: Value;
+  isMatched: boolean;
+};
+
 type LogicThreadMemory = {
   // "Just for this thread" variables, by name key (06 §6.2).
   variables: Record<string, Value>;
   // The inputs of each action call this thread is inside, newest last (06 §6.3).
   calls: Value[][];
+  // The `switch` blocks this thread is inside, newest last, so a switch can sit inside a case.
+  switches: SwitchState[];
 };
 
 type LogicSharedMemory = {
@@ -12,7 +19,7 @@ type LogicSharedMemory = {
 };
 
 const memory: PluginMemory<LogicThreadMemory, LogicSharedMemory> = {
-  thread: { variables: {}, calls: [] },
+  thread: { variables: {}, calls: [], switches: [] },
   shared: { variables: {} },
 };
 

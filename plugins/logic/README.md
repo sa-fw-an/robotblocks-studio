@@ -8,7 +8,7 @@ engine's memory, `findStacks`, `runStack` and triggers.
 
 | Palette | Blocks |
 |---|---|
-| Flow | `repeat`, `forever`, `if`, `if-else`, `while`, `until`, `wait-until`, `stop` |
+| Flow | `repeat`, `forever`, `if`, `if-else`, `while`, `until`, `wait-until`, `switch`, `case`, `default`, `stop` |
 | Action | `start`, `action`, `do`, `calc`, `input`, `return`, `when-i-receive`, `broadcast`, `broadcast-and-wait` |
 | Boxes | `set`, `get`, `change-by` |
 | Number | `plus`, `minus`, `times`, `divide`, `mod`, `power`, `sqrt`, `abs`, `negative`, `round-down`, `random`, `one-of`, `distance` |
@@ -16,6 +16,9 @@ engine's memory, `findStacks`, `runStack` and triggers.
 | Extras | `wait`, `print`, `comment`, `breakpoint` |
 
 `plus`, `minus`, `times` and `divide` keep fractions exact, so 1/3 stays 1/3.
+
+`switch` runs the first `case` inside it whose value matches, or else the `default` (put it last).
+`case` and `default` only work inside a `switch`.
 
 ## Needs
 
@@ -35,11 +38,13 @@ None.
 
 ## Memory
 
-- Thread memory: "just for this thread" variables, and the inputs of each action call.
+- Thread memory: "just for this thread" variables, the inputs of each action call, and the
+  `switch` blocks the thread is inside.
 - Shared memory: global variables. Play makes it fresh, so every variable goes back to its
   starting value.
 
 ## Plugin data
 
 `pluginData.logic.variables` lists the project's variables:
-`{ name, startingValue, justForThisThread }`. A starting value left out is 0.
+`{ name, startingValue, justForThisThread }`. A starting value left out is 0;
+`justForThisThread` left out is `false`.

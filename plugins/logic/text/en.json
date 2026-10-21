@@ -16,6 +16,7 @@
     "twoActions": "There are two actions called '{name}'.",
     "noReturnValue": "The action '{name}' didn't give back a value.",
     "notInAction": "This only works inside an action.",
+    "notInSwitch": "This only works inside a switch.",
     "noInput": "This action wasn't given an input number {number}.",
     "divideByZero": "You can't divide by zero.",
     "noAnswer": "There's no answer for that.",
@@ -55,6 +56,20 @@
     "label": "wait until",
     "slots": { "test": "test" },
     "help": "Waits until the test is yes, then carries on."
+  },
+  "switch": {
+    "label": "switch",
+    "slots": { "value": "value" },
+    "help": "Put 'case' blocks inside. Runs the first case whose value is the same as this value."
+  },
+  "case": {
+    "label": "case",
+    "slots": { "value": "value" },
+    "help": "Goes inside 'switch'. Runs the blocks inside if this value is the same as the switch's value."
+  },
+  "default": {
+    "label": "default",
+    "help": "Goes last inside 'switch'. Runs the blocks inside if no case above it matched."
   },
   "stop": {
     "label": "stop",
