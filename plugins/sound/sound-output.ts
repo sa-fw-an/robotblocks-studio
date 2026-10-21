@@ -5,4 +5,6 @@ export type SoundOutput = Clock & {
   startVoice(hz: number, at: number, length: number): number;
   stopVoice(voice: number, at: number): void;
   silence(): void;
+  // Lets go of the audio nodes when the plugin is switched off.
+  dispose(): void;
 };
