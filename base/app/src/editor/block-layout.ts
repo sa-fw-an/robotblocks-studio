@@ -55,8 +55,11 @@ function readBlock(layout: Layout, id: BlockId, isInSlot: boolean): Reading {
 // The words sit on the left and the block is as wide as they need, down to a minimum (08 §4.2).
 function measureBody(layout: Layout, { form, look, label }: Reading): number {
   const slotNames = Object.keys(form.slots).map((slot) => look?.text.slots[slot] ?? slot);
+  // Slot names end where the value boxes' plugs start, a plug's width inside the body (04 §9.1).
   const nameWidth =
-    slotNames.length >= 2 ? widest(layout, slotNames, SLOT_NAME_FONT_SIZE) + TEXT_PADDING : 0;
+    slotNames.length >= 2
+      ? widest(layout, slotNames, SLOT_NAME_FONT_SIZE) + TEXT_PADDING + PLUG_WIDTH
+      : 0;
   const labelWidth = layout.measureText(label, BLOCK_FONT_SIZE) + 2 * TEXT_PADDING + nameWidth;
   const mouthLabels = Object.values(look?.text.mouths ?? {});
   const mouthWidth = widest(layout, mouthLabels, BLOCK_FONT_SIZE) + 2 * TEXT_PADDING;

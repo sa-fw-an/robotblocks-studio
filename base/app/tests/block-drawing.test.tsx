@@ -105,6 +105,22 @@ test('a holder with two mouths shows a label row for each mouth', async () => {
   expect(rows).toEqual(expect.arrayContaining(['if', 'then', 'else']));
 });
 
+test('slot names never cover the block label', async () => {
+  await mountEditor(everyShape);
+  const block = findBlock('and yes no');
+  const width = parseFloat(block.style.width);
+  const label = block.querySelector<HTMLElement>('.rbs-block-label');
+  const names = [...block.querySelectorAll<HTMLElement>('.rbs-slot-name')];
+
+  // Text is 8 px a letter in these tests.
+  const labelEnd = parseFloat(label?.style.left ?? '0') + 8 * 'and'.length;
+  for (const name of names) {
+    const nameStart = width - parseFloat(name.style.right) - 8 * (name.dataset.words ?? '').length;
+    expect(nameStart).toBeGreaterThanOrEqual(labelEnd);
+  }
+  expect(names).toHaveLength(2);
+});
+
 test('A pseudo-language with reversed word order lays out correctly', async () => {
   const repeat = { label: 'times many it do', slots: { times: 'times' } };
   await mountEditor(everyShape, { toy: { ...TOY_TEXT.toy, repeat } });
