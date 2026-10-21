@@ -1,0 +1,45 @@
+{
+  "format": "rbs-preset",
+  "formatVersion": 1,
+  "id": "starter",
+  "name": "Starter",
+  "plugins": ["logic", "stage", "turtle", "sound", "music", "drums"],
+  "blocks": {
+    "logic": {
+      "only": [
+        "start",
+        "repeat",
+        "forever",
+        "if",
+        "wait",
+        "broadcast",
+        "when-i-receive",
+        "set",
+        "get",
+        "plus",
+        "minus",
+        "random",
+        "equal"
+      ]
+    },
+    "turtle": {
+      "only": [
+        "forward",
+        "back",
+        "left",
+        "right",
+        "set-xy",
+        "set-color",
+        "pen-up",
+        "pen-down",
+        "set-pen-size",
+        "clear"
+      ]
+    },
+    "music": {
+      "only": ["note", "pitch", "rest", "set-instrument", "set-tempo", "set-volume"]
+    },
+    "drums": { "only": ["play-drum"] }
+  },
+  "settings": { "app": { "blockSize": "large" } }
+}

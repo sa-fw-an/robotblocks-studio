@@ -1,0 +1,9 @@
+{
+  "format": "rbs-preset",
+  "formatVersion": 1,
+  "id": "art",
+  "name": "Art",
+  "plugins": ["logic", "stage", "turtle"],
+  "blocks": {},
+  "settings": {}
+}

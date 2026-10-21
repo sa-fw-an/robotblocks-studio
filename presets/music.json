@@ -1,0 +1,9 @@
+{
+  "format": "rbs-preset",
+  "formatVersion": 1,
+  "id": "music",
+  "name": "Music",
+  "plugins": ["logic", "stage", "turtle", "sound", "music", "drums"],
+  "blocks": {},
+  "settings": {}
+}
