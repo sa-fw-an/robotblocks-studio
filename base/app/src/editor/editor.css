@@ -73,13 +73,15 @@
   content: attr(data-words);
 }
 
-.rbs-value-box {
+/* A value box is drawn in the window's panel colour, so its words take the window's text colour.
+   `.rbs-block` in front wins over the window's rule that buttons inherit their colour. */
+.rbs-block .rbs-value-box {
   position: absolute;
   height: 31.5px;
   padding: 0;
   border: 0;
   background: none;
-  color: var(--block-text);
+  color: var(--ui-text);
   font: inherit;
   pointer-events: auto;
   touch-action: none;
@@ -283,7 +285,8 @@
   gap: 4px;
 }
 
-.rbs-chip {
+/* A chip is drawn in its palette's block colour, so its words take the block words' colour. */
+.rbs-palettes .rbs-chip {
   min-height: 32px;
   border: 2px solid transparent;
   border-radius: 6px;
