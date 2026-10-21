@@ -1,0 +1,116 @@
+import type {
+  BlockDefinition,
+  PlainObject,
+  PluginApi,
+  PluginContents,
+  PluginMemory,
+  Project,
+  SentMessage,
+  ThreadId,
+} from '@rbs/plugin-api';
+import { createRandom } from './random';
+import type { Thread } from './thread';
+
+export type EnginePlugin = { name: string; contents: PluginContents };
+
+// What the engine needs from the layers around it. The Kernel and Program fill this in at the join.
+export type RunParts = {
+  // In load order (03 §8).
+  plugins: readonly EnginePlugin[];
+  // The live project: the engine reads it fresh, so edits take effect while running (06 §14).
+  readProject(): Project;
+  apiFor(plugin: string): PluginApi;
+};
+
+export type RunMessage = SentMessage & { sender: string; thread?: ThreadId };
+
+type FoundBlock = { definition: BlockDefinition; plugin: string };
+
+export type EngineState = RunParts & {
+  sendMessage(message: RunMessage): void;
+  // Called by a breakpoint block. A headless run never pauses.
+  pauseRun(): void;
+  blocks: Map<string, FoundBlock>;
+  outsideTriggers: Set<string>;
+  memories: Map<string, PluginMemory>;
+  sharedMemory: Map<string, PlainObject>;
+  threads: Map<ThreadId, Thread>;
+  nextThreadId: number;
+  nextTurn: number;
+  seed: number | undefined;
+  random: () => number;
+  // How many more blocks may run: Infinity normally, 0 while paused, 1 for a step (06 §11).
+  blocksAllowed: number;
+  // The run time of the thread that ran last.
+  currentTime: number;
+  latestTime: number;
+  failureCounts: Map<string, number>;
+};
+
+type StateParts = RunParts & Pick<EngineState, 'sendMessage' | 'pauseRun'>;
+
+function listBlocks(plugins: readonly EnginePlugin[]): Map<string, FoundBlock> {
+  const blocks = new Map<string, FoundBlock>();
+  for (const plugin of plugins) {
+    for (const definition of plugin.contents.blocks ?? []) {
+      blocks.set(`${plugin.name}.${definition.name}`, { definition, plugin: plugin.name });
+    }
+  }
+  return blocks;
+}
+
+function listOutsideTriggers(plugins: readonly EnginePlugin[]): Set<string> {
+  const names = new Set<string>();
+  for (const plugin of plugins) {
+    for (const trigger of plugin.contents.triggers ?? []) {
+      if (trigger.outside === true) names.add(`${plugin.name}.${trigger.name}`);
+    }
+  }
+  return names;
+}
+
+function listMemories(plugins: readonly EnginePlugin[]): Map<string, PluginMemory> {
+  const memories = new Map<string, PluginMemory>();
+  for (const plugin of plugins) {
+    if (plugin.contents.memory !== undefined) memories.set(plugin.name, plugin.contents.memory);
+  }
+  return memories;
+}
+
+export function makeSharedMemory(memories: Map<string, PluginMemory>): Map<string, PlainObject> {
+  const shared = new Map<string, PlainObject>();
+  for (const [plugin, memory] of memories) shared.set(plugin, structuredClone(memory.shared ?? {}));
+  return shared;
+}
+
+export function createEngineState(parts: StateParts): EngineState {
+  const memories = listMemories(parts.plugins);
+  return {
+    ...parts,
+    blocks: listBlocks(parts.plugins),
+    outsideTriggers: listOutsideTriggers(parts.plugins),
+    memories,
+    // Shared memory is first made when the plugins start, so a clicked stack always has it (06 §3).
+    sharedMemory: makeSharedMemory(memories),
+    threads: new Map(),
+    nextThreadId: 1,
+    nextTurn: 1,
+    seed: undefined,
+    random: createRandom(0),
+    blocksAllowed: Infinity,
+    currentTime: 0,
+    latestTime: 0,
+    failureCounts: new Map(),
+  };
+}
+
+// A message about a thread carries that thread's run time (03 §7).
+export function sendRunMessage(
+  state: EngineState,
+  name: string,
+  data: PlainObject,
+  about: { thread?: Thread; runTime?: number } = {},
+): void {
+  const runTime = about.runTime ?? about.thread?.time;
+  state.sendMessage({ sender: 'run', name, data, runTime, thread: about.thread?.info.id });
+}
