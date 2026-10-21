@@ -65,6 +65,9 @@ importers:
 
   apps/studio:
     dependencies:
+      '@rbs/app':
+        specifier: workspace:*
+        version: link:../../base/app
       '@rbs/engine':
         specifier: workspace:*
         version: link:../../base/engine

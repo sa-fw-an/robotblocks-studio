@@ -10,3 +10,10 @@ export { connectProgram } from './project-source';
 export type { ProjectSource, ProjectUpdate } from './project-source';
 export type { Spot } from './spots';
 export type { AppStorage, SaveState } from './storage';
+export {
+  BLOCK_TEXT_VARIABLE,
+  blockColorVariables,
+  lightTheme,
+  uiColorVariable,
+} from './themes/theme';
+export type { BlockColors, Theme, UiColorName } from './themes/theme';
