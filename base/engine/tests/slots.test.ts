@@ -1,0 +1,174 @@
+import { defineBlock } from '@rbs/plugin-api';
+import type { ProjectBlock } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import { runHeadless } from '../src/index';
+import type { HeadlessResult } from '../src/index';
+import { makeProject, makeRunParts } from './test-program';
+
+const slotBlocks = [
+  defineBlock({
+    name: 'showNumber',
+    palette: 'slots',
+    shape: 'command',
+    slots: { value: { type: 'number', default: 0, rules: { min: 0, max: 10, whole: true } } },
+    run(ctx, { value }) {
+      ctx.send('slots.shown', value);
+    },
+  }),
+  defineBlock({
+    name: 'showFixed',
+    palette: 'slots',
+    shape: 'command',
+    slots: {
+      value: { type: 'number', default: 0, rules: { min: 0, max: 10 }, whenBroken: 'fix' },
+    },
+    run(ctx, { value }) {
+      ctx.send('slots.shown', value);
+    },
+  }),
+  defineBlock({
+    name: 'showFraction',
+    palette: 'slots',
+    shape: 'command',
+    slots: { value: { type: 'fraction', default: '1/4' } },
+    run(ctx, { value }) {
+      ctx.send('slots.shown', value);
+    },
+  }),
+  defineBlock({
+    name: 'showText',
+    palette: 'slots',
+    shape: 'command',
+    slots: { value: { type: 'text', default: '' } },
+    run(ctx, { value }) {
+      ctx.send('slots.shown', value);
+    },
+  }),
+  defineBlock({
+    name: 'showList',
+    palette: 'slots',
+    shape: 'command',
+    slots: { values: { type: 'number', default: 0, many: { min: 1, max: 5, count: 2 } } },
+    run(ctx, { values }) {
+      ctx.send('slots.shown', values);
+    },
+  }),
+  defineBlock({
+    name: 'askTwice',
+    palette: 'slots',
+    shape: 'command',
+    slots: {
+      first: { type: 'anything', default: '' },
+      later: { type: 'anything', default: '', lazy: true },
+    },
+    *run(ctx, slots) {
+      ctx.send('slots.shown', Object.keys(slots));
+      ctx.send('slots.shown', yield* ctx.value('later'));
+      ctx.send('slots.shown', yield* ctx.value('later'));
+    },
+  }),
+];
+
+function runBlock(
+  block: ProjectBlock,
+  extra: Record<string, ProjectBlock> = {},
+): Promise<HeadlessResult> {
+  const project = makeProject(
+    { s1: { name: 'test.start', inside: { do: 'b1' } }, b1: block, ...extra },
+    ['s1'],
+  );
+  const parts = makeRunParts(project, [{ name: 'slots', contents: { blocks: slotBlocks } }]);
+  return runHeadless(parts, { seed: 1 });
+}
+
+function shown(result: HeadlessResult): unknown[] {
+  return result.messages
+    .filter((message) => message.name === 'slots.shown')
+    .map((message) => message.data);
+}
+
+const pluggedText = (text: string): Record<string, ProjectBlock> => ({
+  v1: { name: 'test.text', slots: { value: text } },
+});
+
+test('a plugged text that reads as a number fills a number slot', async () => {
+  const result = await runBlock(
+    { name: 'slots.showNumber', slots: { value: { block: 'v1' } } },
+    pluggedText('3'),
+  );
+
+  expect(shown(result)).toEqual([3]);
+});
+
+test('a plugged text that is not a number fails the block it is plugged into', async () => {
+  const result = await runBlock(
+    { name: 'slots.showNumber', slots: { value: { block: 'v1' } } },
+    pluggedText('cat'),
+  );
+
+  expect(result.errors).toMatchObject([
+    { data: { block: 'b1', code: 'needsNumber', params: { value: 'cat' } } },
+  ]);
+});
+
+test('a plugged value that breaks a slot rule fails with a kind error', async () => {
+  const result = await runBlock(
+    { name: 'slots.showNumber', slots: { value: { block: 'v1' } } },
+    pluggedText('2.5'),
+  );
+
+  expect(result.errors).toMatchObject([{ data: { code: 'needsWhole', params: { value: 2.5 } } }]);
+});
+
+test("a slot set to 'fix' clamps a plugged value to its limits", async () => {
+  const result = await runBlock(
+    { name: 'slots.showFixed', slots: { value: { block: 'v1' } } },
+    pluggedText('42'),
+  );
+
+  expect(shown(result)).toEqual([10]);
+});
+
+test('a fraction slot keeps a saved fraction exact', async () => {
+  const result = await runBlock({ name: 'slots.showFraction', slots: { value: '1/3' } });
+
+  expect(shown(result)).toEqual([{ top: 1, bottom: 3 }]);
+});
+
+test('a number slot turns a plugged fraction into a number', async () => {
+  const result = await runBlock(
+    { name: 'slots.showFixed', slots: { value: { block: 'v1' } } },
+    { v1: { name: 'test.text', slots: { value: '1/4' } } },
+  );
+
+  expect(shown(result)).toEqual([0.25]);
+});
+
+test('a text slot turns a plugged number into text', async () => {
+  const result = await runBlock(
+    { name: 'slots.showText', slots: { value: { block: 'v1' } } },
+    { v1: { name: 'test.random' } },
+  );
+
+  expect(typeof shown(result)[0]).toBe('string');
+});
+
+test('a slot that grows gives the block a list, with plugged values worked out', async () => {
+  const result = await runBlock(
+    { name: 'slots.showList', slots: { values: [1, { block: 'v1' }, 3] } },
+    pluggedText('2'),
+  );
+
+  expect(shown(result)).toEqual([[1, 2, 3]]);
+});
+
+test('a lazy slot is left out before run, and worked out each time the block asks', async () => {
+  const result = await runBlock(
+    { name: 'slots.askTwice', slots: { first: 'now', later: { block: 'v1' } } },
+    { v1: { name: 'test.random' } },
+  );
+  const [keys, firstAsk, secondAsk] = shown(result);
+
+  expect(keys).toEqual(['first']);
+  expect(firstAsk).not.toBe(secondAsk);
+});

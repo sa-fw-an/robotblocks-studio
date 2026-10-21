@@ -1,0 +1,49 @@
+import { expect, test } from 'vitest';
+import { runHeadless } from '../src/index';
+import { makeProject, makeRunParts, saidWords } from './test-program';
+
+test("'break' leaves a loop, and the blocks after the loop still run", async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'a1' } },
+      a1: { name: 'test.repeat', slots: { times: 5 }, inside: { do: 'a2' }, next: 'a4' },
+      a2: { name: 'test.say', slots: { words: 'inside' }, next: 'a3' },
+      a3: { name: 'test.stop' },
+      a4: { name: 'test.say', slots: { words: 'after' } },
+    },
+    ['s1'],
+  );
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+
+  expect(saidWords(result.messages)).toEqual(['inside', 'after']);
+});
+
+test('a signal that nobody catches ends the thread', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'a1' } },
+      a1: { name: 'test.say', slots: { words: 'before' }, next: 'a2' },
+      a2: { name: 'test.stop' },
+    },
+    ['s1'],
+  );
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+
+  expect(saidWords(result.messages)).toEqual(['before']);
+  expect(result.endReason).toBe('finished');
+});
+
+test('an empty mouth runs nothing, with no error', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'a1' } },
+      a1: { name: 'test.repeat', slots: { times: 3 }, next: 'a2' },
+      a2: { name: 'test.say', slots: { words: 'done' } },
+    },
+    ['s1'],
+  );
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+
+  expect(saidWords(result.messages)).toEqual(['done']);
+  expect(result.errors).toEqual([]);
+});

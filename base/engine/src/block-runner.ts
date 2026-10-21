@@ -1,0 +1,213 @@
+import type {
+  AnySlotValues,
+  BlockCtx,
+  BlockDefinition,
+  BlockId,
+  MayPause,
+  RunResult,
+  ProjectBlock,
+  ProjectSlotValue,
+  Signal,
+  SlotDefinition,
+  Value,
+} from '@rbs/plugin-api';
+import { makeBlockCtx } from './block-ctx';
+import { BlockFailure } from './block-failure';
+import type { EngineState } from './engine-state';
+import { checkPluggedValue, isList, isPluggedBlock, readSavedValue } from './slot-value';
+import type { Thread } from './thread';
+
+const LOOP_GUARD_BLOCKS = 10_000; // 06 §12
+const LOOP_GUARD_WAIT_SECONDS = 1 / 60; // 06 §12
+const MAX_STACK_DEPTH = 500; // 06 §12: still to be measured on Safari
+
+// One thread running the blocks of the stack whose top is `top`.
+type StackRun = { state: EngineState; thread: Thread; top: BlockId };
+
+type EnteredBlock = { definition: BlockDefinition; ctx: BlockCtx; slots: AnySlotValues };
+
+// Mouths count too, so `forever` with an empty mouth still gets the tiny wait (06 §12).
+// A run that never pauses gives back its result straight away instead of a generator (06 §7.1).
+function* finishRun<Result>(result: RunResult<Result>): MayPause<Result> {
+  if (isGenerator(result)) return yield* result;
+  return result;
+}
+
+function isGenerator<Result>(result: RunResult<Result>): result is MayPause<Result> {
+  if (typeof result !== 'object' || result === null || !('next' in result)) return false;
+  return typeof result.next === 'function';
+}
+
+function* passLoopGuard({ thread }: StackRun): MayPause<void> {
+  if (thread.blocksSinceWait >= LOOP_GUARD_BLOCKS) {
+    yield { kind: 'until', time: thread.time + LOOP_GUARD_WAIT_SECONDS };
+  }
+  thread.blocksSinceWait += 1;
+}
+
+function* waitUntilAllowed({ state, thread }: StackRun): MayPause<void> {
+  while (thread.hasEnded || state.blocksAllowed === 0) {
+    // A held thread keeps its time and turn, so Pause and Step don't change the order (06 §11).
+    thread.isHeld = true;
+    yield { kind: 'until', time: thread.time };
+  }
+  state.blocksAllowed -= 1;
+}
+
+function readBlock(state: EngineState, id: BlockId): ProjectBlock {
+  const block = state.readProject().blocks[id];
+  if (block === undefined) throw new Error(`There is no block with the id ${id}`);
+  return block;
+}
+
+function* workOutOneValue(
+  run: StackRun,
+  slot: SlotDefinition,
+  saved: ProjectSlotValue,
+): MayPause<Value> {
+  if (!isPluggedBlock(saved)) return readSavedValue(slot, saved);
+  const value = yield* runValue(run, saved.block);
+  return checkPluggedValue(slot, value);
+}
+
+function* workOutSlot(
+  run: StackRun,
+  slot: SlotDefinition,
+  saved: ProjectSlotValue,
+): MayPause<Value | Value[]> {
+  if (slot.many === undefined) return yield* workOutOneValue(run, slot, saved);
+  if (!isList(saved)) throw new Error(`A growing slot needs a list, not ${JSON.stringify(saved)}`);
+  const values: Value[] = [];
+  for (const item of saved) values.push(yield* workOutOneValue(run, slot, item));
+  return values;
+}
+
+// Slots are worked out in definition order, not label order (04 §8.1).
+function* workOutSlots(
+  run: StackRun,
+  block: ProjectBlock,
+  definition: BlockDefinition,
+): MayPause<AnySlotValues> {
+  const values: AnySlotValues = {};
+  for (const [name, slot] of Object.entries(definition.slots ?? {})) {
+    if (slot.lazy === true) continue;
+    values[name] = yield* workOutSlot(run, slot, block.slots?.[name] ?? slot.default);
+  }
+  return values;
+}
+
+function workOutLazySlot(
+  run: StackRun,
+  block: ProjectBlock,
+  definition: BlockDefinition,
+  name: string,
+): MayPause<Value> {
+  const slot = definition.slots?.[name];
+  if (slot === undefined) throw new Error(`${block.name} has no slot called ${name}`);
+  return workOutOneValue(run, slot, block.slots?.[name] ?? slot.default);
+}
+
+function* runStackInThread(
+  run: StackRun,
+  caller: BlockId,
+  top: BlockId,
+): MayPause<Signal | undefined> {
+  if (run.thread.calledFrom.length >= MAX_STACK_DEPTH) throw new BlockFailure('tooDeep');
+  run.thread.calledFrom.push(caller);
+  const signal = yield* runStack(run.state, run.thread, top);
+  run.thread.calledFrom.pop();
+  return signal;
+}
+
+function* enterBlock(run: StackRun, id: BlockId): MayPause<EnteredBlock> {
+  run.thread.activeBlocks.push({ block: id, top: run.top });
+  yield* passLoopGuard(run);
+  yield* waitUntilAllowed(run);
+  const block = readBlock(run.state, id);
+  const found = run.state.blocks.get(block.name);
+  if (found === undefined) throw new BlockFailure('missingPlugin', { block: block.name });
+  const { definition, plugin } = found;
+  const slots = yield* workOutSlots(run, block, definition);
+  const ctx = makeBlockCtx(
+    run.state,
+    run.thread,
+    { id, top: run.top, plugin },
+    {
+      value: (name) => workOutLazySlot(run, block, definition, name),
+      runMouth: (mouth, isReversed) => runMouth(run, id, mouth, isReversed),
+      runStack: (top) => runStackInThread(run, id, top),
+    },
+  );
+  return { definition, ctx, slots };
+}
+
+function* runCommand(run: StackRun, id: BlockId): MayPause<Signal | undefined> {
+  const { definition, ctx, slots } = yield* enterBlock(run, id);
+  if (
+    definition.shape === 'value' ||
+    definition.shape === 'yes-no' ||
+    definition.shape === 'start'
+  ) {
+    throw new Error(`${definition.name} can't run in a stack: it is a ${definition.shape} block`);
+  }
+  const signal =
+    definition.run === undefined ? undefined : yield* finishRun(definition.run(ctx, slots));
+  run.thread.activeBlocks.pop();
+  return signal ?? undefined;
+}
+
+function* runValue(run: StackRun, id: BlockId): MayPause<Value> {
+  const { definition, ctx, slots } = yield* enterBlock(run, id);
+  if (definition.shape !== 'value' && definition.shape !== 'yes-no') {
+    throw new Error(`${definition.name} can't go in a slot: it is a ${definition.shape} block`);
+  }
+  const value = yield* finishRun(definition.run(ctx, slots));
+  run.thread.activeBlocks.pop();
+  return value;
+}
+
+// The project is read again after each block, so edits below a running block are used (06 §14).
+function* runBlocks(run: StackRun, first: BlockId | undefined): MayPause<Signal | undefined> {
+  let id = first;
+  while (id !== undefined) {
+    const signal = yield* runCommand(run, id);
+    if (signal !== undefined) return signal;
+    id = run.state.readProject().blocks[id]?.next;
+  }
+  return undefined;
+}
+
+function listChain(run: StackRun, first: BlockId | undefined): BlockId[] {
+  const ids: BlockId[] = [];
+  for (let id = first; id !== undefined; id = run.state.readProject().blocks[id]?.next)
+    ids.push(id);
+  return ids;
+}
+
+function* runMouth(
+  run: StackRun,
+  holder: BlockId,
+  mouth: string,
+  isReversed: boolean,
+): MayPause<Signal | undefined> {
+  yield* passLoopGuard(run);
+  const first = run.state.readProject().blocks[holder]?.inside?.[mouth];
+  if (!isReversed) return yield* runBlocks(run, first);
+  for (const id of listChain(run, first).reverse()) {
+    const signal = yield* runCommand(run, id);
+    if (signal !== undefined) return signal;
+  }
+  return undefined;
+}
+
+// A Start block's blocks sit in its `do` mouth; any other stack runs from its top (06 §4.1).
+export function* runStack(
+  state: EngineState,
+  thread: Thread,
+  top: BlockId,
+): MayPause<Signal | undefined> {
+  const run = { state, thread, top };
+  const topBlock = readBlock(state, top);
+  const isStart = state.blocks.get(topBlock.name)?.definition.shape === 'start';
+  return yield* runBlocks(run, isStart ? topBlock.inside?.do : top);
+}

@@ -1,0 +1,10 @@
+0.000 thread1 run.threadStarted {"stack":"s1","name":"counter"}
+0.000 thread2 run.threadStarted {"stack":"s2","name":""}
+0.000 run.started {}
+0.000 thread1 test.said 1
+0.000 thread2 test.said "tick"
+0.250 thread2 test.said "tick"
+0.500 thread1 test.said 2
+0.500 thread1 run.threadEnded {"stack":"s1"}
+0.500 thread2 run.threadEnded {"stack":"s2"}
+0.500 run.finished {}
