@@ -15,13 +15,24 @@ async function seriousFailures(page: Page): Promise<string[]> {
 
 const DONE_WHEN = 'Zero serious accessibility failures in automated checks.';
 
-test(`${DONE_WHEN} (main screen with blocks)`, async ({ page }) => {
-  await openApp(page);
-  await page.getByRole('button', { name: 'repeat 4', exact: true }).click();
-  await expect(workspace(page).getByRole('treeitem')).toHaveCount(1);
+async function chooseTheme(page: Page, theme: string): Promise<void> {
+  await page.getByRole('button', { name: 'Settings' }).click();
+  const settings = page.getByRole('dialog', { name: 'Settings' });
+  await settings.getByText('Look and size', { exact: true }).click();
+  await settings.getByRole('radio', { name: theme, exact: true }).check({ force: true });
+  await page.keyboard.press('Escape');
+}
 
-  expect(await seriousFailures(page)).toEqual([]);
-});
+for (const theme of ['Light', 'Dark', 'High contrast']) {
+  test(`${DONE_WHEN} (main screen with blocks, ${theme})`, async ({ page }) => {
+    await openApp(page);
+    await chooseTheme(page, theme);
+    await page.getByRole('button', { name: 'repeat 4', exact: true }).click();
+    await expect(workspace(page).getByRole('treeitem')).toHaveCount(1);
+
+    expect(await seriousFailures(page)).toEqual([]);
+  });
+}
 
 test(`${DONE_WHEN} (settings)`, async ({ page }) => {
   await openApp(page);
@@ -48,18 +59,3 @@ test(`${DONE_WHEN} (an open picker)`, async ({ page }) => {
 
   expect(await seriousFailures(page)).toEqual([]);
 });
-
-for (const theme of ['Dark', 'High contrast']) {
-  test(`${DONE_WHEN} (main screen with blocks, ${theme})`, async ({ page }) => {
-    await openApp(page);
-    await page.getByRole('button', { name: 'Settings' }).click();
-    const settings = page.getByRole('dialog', { name: 'Settings' });
-    await settings.getByText('Look and size', { exact: true }).click();
-    await settings.getByRole('radio', { name: theme, exact: true }).check({ force: true });
-    await page.keyboard.press('Escape');
-    await page.getByRole('button', { name: 'repeat 4', exact: true }).click();
-    await expect(workspace(page).getByRole('treeitem')).toHaveCount(1);
-
-    expect(await seriousFailures(page)).toEqual([]);
-  });
-}
