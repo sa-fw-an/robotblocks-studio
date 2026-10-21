@@ -1,0 +1,93 @@
+import type { RunStatus } from '@rbs/engine';
+import type { PlainObject, PlainValue, Project, SentMessage } from '@rbs/plugin-api';
+import { makeEmptyProject } from '@rbs/program';
+import type { AppStorage, SaveState } from '../src/index';
+import type { RunEngine } from '../src/window/run-source';
+
+/** The base's messages without the Kernel: `on` to listen, `send` to deliver at once. */
+export function makeFakeMessages() {
+  const listeners = new Map<string, ((message: SentMessage) => void)[]>();
+  return {
+    on(name: string, hear: (message: SentMessage) => void) {
+      listeners.set(name, [...(listeners.get(name) ?? []), hear]);
+    },
+    send(name: string) {
+      for (const hear of listeners.get(name) ?? []) hear({ name, data: null });
+    },
+  };
+}
+
+type FakeMessages = ReturnType<typeof makeFakeMessages>;
+
+/** An Engine that only records calls and sends the run messages a real one would. */
+export function makeFakeEngine(messages: FakeMessages) {
+  let status: RunStatus = 'stopped';
+  const calls: (string | number | undefined)[][] = [];
+  function become(next: RunStatus, message: string): void {
+    status = next;
+    messages.send(message);
+  }
+  const engine: RunEngine = {
+    status: () => status,
+    play: (seed) => {
+      calls.push(['play', seed]);
+      become('running', 'run.started');
+      return Promise.resolve();
+    },
+    step: (seed) => {
+      calls.push(['step', seed]);
+      become('paused', 'run.paused');
+      return Promise.resolve();
+    },
+    stop: () => {
+      calls.push(['stop']);
+      become('stopped', 'run.stopped');
+    },
+    pause: () => {
+      calls.push(['pause']);
+      become('paused', 'run.paused');
+    },
+    resume: () => {
+      calls.push(['resume']);
+      become('running', 'run.resumed');
+    },
+    setSlow: (seconds) => {
+      calls.push(['setSlow', seconds]);
+    },
+  };
+  return { engine, calls };
+}
+
+/** A project with one stack whose top block is `sea.start`, and any project settings. */
+export function makeStartProject(settings: Record<string, PlainObject> = {}): Project {
+  const empty = makeEmptyProject({ id: 'p1', title: 'Waves', now: '', appVersion: '0.1.0' });
+  return {
+    ...empty,
+    settings,
+    stacks: [{ top: 'b1', x: 0, y: 0 }],
+    blocks: { b1: { name: 'sea.start' } },
+  };
+}
+
+/** Browser storage kept in memory, with a way to send save states. */
+export function makeFakeStorage(stored: Record<string, PlainValue> = {}) {
+  const written: [string, PlainValue][] = [];
+  const saveListeners = new Set<(state: SaveState) => void>();
+  const storage: AppStorage = {
+    readUserSettings: () => Promise.resolve(stored),
+    writeUserSetting: (name, value) => {
+      written.push([name, value]);
+      return Promise.resolve();
+    },
+    readViewState: () => Promise.resolve(undefined),
+    writeViewState: () => Promise.resolve(),
+    onSaveState(listener) {
+      saveListeners.add(listener);
+      return () => saveListeners.delete(listener);
+    },
+  };
+  function sendSaveState(state: SaveState): void {
+    for (const listener of saveListeners) listener(state);
+  }
+  return { storage, written, sendSaveState };
+}
