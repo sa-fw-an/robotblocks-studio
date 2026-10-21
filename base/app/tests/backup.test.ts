@@ -47,3 +47,23 @@ test('a backup that would unpack to more than 500 MB is refused before unpacking
     'backupTooBig',
   );
 });
+
+test('a backup that is not a zip is damaged', async () => {
+  expect(await importProblem(new Uint8Array([1, 2, 3]))).toBe('damaged');
+});
+
+test('a backup whose settings are not JSON is damaged', async () => {
+  expect(await importProblem(zipSync({ 'settings.json': strToU8('{oops') }))).toBe('damaged');
+});
+
+test('a backup whose packed data is broken is damaged', async () => {
+  const zip = zipSync({ 'settings.json': strToU8('{"app.theme": "dark"}'.repeat(50)) });
+  const dataStart = 30 + 'settings.json'.length;
+  zip.fill(0xff, dataStart, dataStart + 4);
+
+  expect(await importProblem(zip)).toBe('damaged');
+});
+
+test('a backup with a project that has no id is damaged', async () => {
+  expect(await importProblem(zipSync({ 'projects/p1.rbs': strToU8('{}') }))).toBe('damaged');
+});

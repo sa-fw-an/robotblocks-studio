@@ -5,7 +5,7 @@ import { blobWrites } from './asset-blobs';
 import type { Database, Write } from './database';
 import { makeSaveFile, settleSameProject } from './project-files';
 import type { ChooseForSameProject } from './project-files';
-import { assetsOf, listProjects, projectWrites, readProjectText } from './project-store';
+import { assetsOf, listProjects, projectWrites, readProjectText, summaryOf } from './project-store';
 
 const PROJECTS_FOLDER = 'projects/';
 const SETTINGS_ENTRY = 'settings.json';
@@ -39,6 +39,7 @@ async function projectFileWrites(
   choose: ChooseForSameProject,
 ): Promise<Write[]> {
   const contents = readSaveFile(fileBytes);
+  if (summaryOf(contents.projectText) === undefined) throw new ProjectFileError('damaged');
   const projectText = await settleSameProject(database, contents.projectText, choose);
   const blobs = await blobWrites(assetsOf(projectText), contents.assetFiles);
   return [...projectWrites(projectText), ...blobs];
@@ -48,9 +49,17 @@ function isBackupEntry(path: string): boolean {
   return path === SETTINGS_ENTRY || (path.startsWith(PROJECTS_FOLDER) && path.endsWith('.rbs'));
 }
 
+function parseSettings(settingsBytes: Uint8Array): unknown {
+  try {
+    return JSON.parse(strFromU8(settingsBytes));
+  } catch {
+    throw new ProjectFileError('damaged');
+  }
+}
+
 function settingsWrites(settingsBytes: Uint8Array | undefined): Write[] {
   if (settingsBytes === undefined) return [];
-  const settings: unknown = JSON.parse(strFromU8(settingsBytes));
+  const settings = parseSettings(settingsBytes);
   if (typeof settings !== 'object' || settings === null) return [];
   const entries: [string, unknown][] = Object.entries(settings);
   return entries.map(([key, value]) => ({ store: 'settings', key, value }));
@@ -69,6 +78,14 @@ function listBackupEntries(backupBytes: Uint8Array): UnzipFileInfo[] {
     throw new ProjectFileError('damaged');
   }
   return entries;
+}
+
+function unpackBackup(backupBytes: Uint8Array): Record<string, Uint8Array> {
+  try {
+    return unzipSync(backupBytes, { filter: (entry) => isBackupEntry(entry.name) });
+  } catch {
+    throw new ProjectFileError('damaged');
+  }
 }
 
 // Checked before unpacking, so a "zip bomb" never gets unpacked (05 §12).
@@ -90,7 +107,7 @@ export async function importBackup(
   choose: ChooseForSameProject,
 ): Promise<void> {
   checkBackupEntries(listBackupEntries(backupBytes));
-  const files = unzipSync(backupBytes, { filter: (entry) => isBackupEntry(entry.name) });
+  const files = unpackBackup(backupBytes);
   const writes = settingsWrites(files[SETTINGS_ENTRY]);
   for (const [path, fileBytes] of Object.entries(files)) {
     if (path === SETTINGS_ENTRY) continue;
