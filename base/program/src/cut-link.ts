@@ -1,6 +1,7 @@
+import { isList } from '@rbs/plugin-api';
 import type { BlockId, Project, ProjectBlock } from '@rbs/plugin-api';
 import { findFreeSpace } from './free-space';
-import { isList, writeMouth } from './links';
+import { writeMouth } from './links';
 import type { LinkSpot } from './links';
 import { findDefinition } from './placeholders';
 import type { ProgramSetup } from './program-setup';
