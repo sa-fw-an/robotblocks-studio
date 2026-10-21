@@ -5,6 +5,8 @@ import type { ProgramSetup } from './program-setup';
 
 // One thing the open check found. The App turns each kind into plain words from its text files (05 §6).
 export type OpenProblem =
+  | { kind: 'badField'; field: string }
+  | { kind: 'badBlock'; block: BlockId }
   | { kind: 'brokenLink'; block: BlockId }
   | { kind: 'twoParents'; block: BlockId }
   | { kind: 'loop'; block: BlockId }

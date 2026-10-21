@@ -1,8 +1,9 @@
 import type { Project } from '@rbs/plugin-api';
 import { SAVE_FORMAT } from './empty-project';
-import { findFreeSpace } from './free-space';
 import type { OpenProblem } from './open-report';
 import { hasProjectShape, isFields } from './project-shape';
+import type { Fields } from './project-shape';
+import { repairFields } from './repair-fields';
 
 export type ProjectFileProblem = 'notAProject' | 'damaged' | 'newerFormat';
 
@@ -33,20 +34,9 @@ function checkFormat(format: unknown): void {
   if (format > SAVE_FORMAT) throw new ProjectFileError('newerFormat');
 }
 
-function placeStacksWithoutPosition(savedStacks: unknown): OpenProblem[] {
-  if (!Array.isArray(savedStacks)) return [];
-  const stacks: unknown[] = savedStacks;
-  const problems: OpenProblem[] = [];
-  for (const stack of stacks) {
-    if (!isFields(stack) || typeof stack.top !== 'string') continue;
-    if (typeof stack.x === 'number' && typeof stack.y === 'number') continue;
-    const placedYs = stacks.flatMap((other) =>
-      isFields(other) && typeof other.y === 'number' ? [other.y] : [],
-    );
-    Object.assign(stack, findFreeSpace(placedYs));
-    problems.push({ kind: 'stackWithoutPosition', block: stack.top });
-  }
-  return problems;
+// A file with neither blocks nor stacks has nothing we can repair from (D15).
+function checkHasProgram(data: Fields): void {
+  if (!isFields(data.blocks) && !Array.isArray(data.stacks)) throw new ProjectFileError('damaged');
 }
 
 // The edge where a project file comes in: checks its shape before anything trusts it (13 §3.3).
@@ -54,8 +44,9 @@ export function readProjectFile(fileText: string): { project: Project; problems:
   const data = parseJson(fileText);
   if (!isFields(data) || data.format === undefined) throw new ProjectFileError('notAProject');
   checkFormat(data.format);
-  const problems = placeStacksWithoutPosition(data.stacks);
-  if (!hasProjectShape(data)) throw new ProjectFileError('damaged');
+  checkHasProgram(data);
+  const problems = repairFields(data);
+  if (!hasProjectShape(data)) throw new Error('The repaired project file still has a bad field');
   // Checked: hasProjectShape just looked at every field Project has.
   return { project: data as Project, problems };
 }

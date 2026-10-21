@@ -19,9 +19,9 @@ test('JSON that is not a project is refused', () => {
   expect(() => program.open('[1, 2, 3]')).toThrow(new ProjectFileError('notAProject'));
 });
 
-test('a field with the wrong type is a damaged file', () => {
+test('a file with neither usable blocks nor usable stacks is a damaged file', () => {
   const program = makeOpenProgram();
-  const file = { ...makeProject({}, []), blocks: [] };
+  const file = { ...makeProject({}, []), blocks: [], stacks: 'none' };
 
   expect(() => program.open(JSON.stringify(file))).toThrow(new ProjectFileError('damaged'));
 });
