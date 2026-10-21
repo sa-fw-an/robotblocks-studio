@@ -5,6 +5,7 @@ import {
   connectRun,
   loadUserSettings,
   makeAnnouncer,
+  makeEditorState,
   makeEditorView,
   makeOpenReport,
 } from '@rbs/app';
@@ -50,24 +51,14 @@ async function startStorage(base: Base, parts: Pick<AppParts, 'source' | 'otherT
   return storage;
 }
 
-/** Starts the base with the chosen plugins, opens storage and the last project, then draws the app. */
-export async function startApp(rootElement: HTMLElement): Promise<void> {
-  const shownEditor: AppParts['shownEditor'] = { current: undefined };
-  const base = await startBase({
-    catalog,
-    chosen: CHOSEN_PLUGINS,
-    clock: baseClock,
-    timer: makeAppTimer(() => shownEditor.current?.feedback.showDueHighlights()),
-    reportError: (error) => {
-      window.reportError(error);
-    },
-  });
+// Everything the app root needs once the base has started. Storage opens the last project here.
+async function startParts(base: Base): Promise<AppParts> {
   const source = connectProgram(base.program, base.kernel.messages);
   const otherTab = makeOtherTabWarning();
   // Made before storage opens the last project, so it hears what that open finds (05 §6).
   const openReport = makeOpenReport(base.kernel.messages);
   const storage = await startStorage(base, { source, otherTab });
-  const parts: AppParts = {
+  return {
     base,
     source,
     storage,
@@ -78,8 +69,29 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
     otherTab,
     openReport,
     pluginWords: await loadPluginWords(CHOSEN_PLUGINS, ['en']),
-    shownEditor,
+    editorState: makeEditorState({
+      source,
+      messages: base.kernel.messages,
+      takeDueHighlights: () => base.engine.takeDueHighlights(),
+    }),
   };
+}
+
+/** Starts the base with the chosen plugins, opens storage and the last project, then draws the app. */
+export async function startApp(rootElement: HTMLElement): Promise<void> {
+  // The timer is made before the base and the editor state after it, so a tick finds the state here.
+  const started: { parts?: AppParts } = {};
+  const base = await startBase({
+    catalog,
+    chosen: CHOSEN_PLUGINS,
+    clock: baseClock,
+    timer: makeAppTimer(() => started.parts?.editorState.feedback.showDueHighlights()),
+    reportError: (error) => {
+      window.reportError(error);
+    },
+  });
+  const parts = await startParts(base);
+  started.parts = parts;
   createRoot(rootElement).render(
     <StrictMode>
       <AppRoot parts={parts} />
