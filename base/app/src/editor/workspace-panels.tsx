@@ -3,7 +3,7 @@ import { useStore } from 'zustand';
 import type { BlockEditor } from './block-editor';
 import { ButtonIcon } from './button-icons';
 import type { IconName } from './button-icons';
-import { fillWords } from './fill-words';
+import { fillWords } from '../window/language-files';
 import { goHome, zoomStep } from './pan-zoom';
 import { emptyTrash, restoreFromTrash } from './trash';
 import type { TrashItem } from './trash';

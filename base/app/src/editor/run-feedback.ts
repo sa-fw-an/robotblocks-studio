@@ -5,7 +5,7 @@ import { createStore } from 'zustand/vanilla';
 import type { StoreApi } from 'zustand/vanilla';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
-import { fillWords } from './fill-words';
+import { fillWords } from '../window/language-files';
 
 /** What the workspace shows about the run: the block each thread runs, and failed blocks with their message (08 §12). */
 type RunFeedback = {

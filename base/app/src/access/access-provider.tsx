@@ -9,7 +9,7 @@ import type { AccessParts, AccessState, MoveStore } from './access-state';
 import { mapPlaces } from './block-places';
 import { findFirstBlock } from './block-tree';
 import type { Focus } from './block-tree';
-import { fillWords } from './fill-words';
+import { fillWords } from '../window/language-files';
 import { cancelMove } from './move-mode';
 
 type AccessContextValue = {

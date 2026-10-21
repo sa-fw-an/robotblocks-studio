@@ -23,6 +23,10 @@ test('a mark with no value stays as it is', () => {
   expect(fillWords('Seed {seed}', {})).toBe('Seed {seed}');
 });
 
+test('a value that is plain data, like an error detail, is written as its data', () => {
+  expect(fillWords('got {value}', { value: [1, 2] })).toBe('got [1,2]');
+});
+
 test('the base names its language and its direction', () => {
   const findText = makeFindText(BASE_ENGLISH, BASE_ENGLISH);
 

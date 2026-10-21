@@ -3,7 +3,7 @@ import type { Spot } from '../spots';
 import type { AccessState, KeyboardMove } from './access-state';
 import { nameBlock } from './block-words';
 import type { Moving } from './edit-rules';
-import { fillWords } from './fill-words';
+import { fillWords } from '../window/language-files';
 import { describeSpot } from './spot-words';
 
 function nameMoving(state: AccessState, moving: Moving): string {

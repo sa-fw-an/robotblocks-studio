@@ -3,7 +3,7 @@ import type { AccessState, KeyboardMove } from './access-state';
 import { findNextFocus } from './block-tree';
 import type { Focus, FocusStep } from './block-tree';
 import { nameBlock } from './block-words';
-import { fillWords } from './fill-words';
+import { fillWords } from '../window/language-files';
 import { cancelMove, dropMove, startMove, stepMove } from './move-mode';
 
 const TYPING_TAGS = ['INPUT', 'TEXTAREA', 'SELECT'];

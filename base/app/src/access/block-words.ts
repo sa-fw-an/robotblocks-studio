@@ -12,7 +12,7 @@ import type { BlockLook } from '../block-looks';
 import type { FindText } from '../find-text';
 import { isList, listMouths, listSlots } from './block-places';
 import type { BlockPlace, Holder } from './block-places';
-import { fillWords } from './fill-words';
+import { fillWords } from '../window/language-files';
 
 /** Gives a block's look by full name, or undefined for a placeholder. The join passes `lookUpBlock` here. */
 export type LookUp = (fullName: string) => BlockLook | undefined;
