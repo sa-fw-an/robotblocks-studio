@@ -4,10 +4,11 @@ import type { Rolldown } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 // The config runs in Node before the build, so it reads the Light theme's file itself.
 import lightTheme from '../../base/app/src/themes/light.json' with { type: 'json' };
+import { BUILD_FILE_PATTERNS, MEDIA_FILE } from './checks/build-files';
 import { entryWithoutPlugins } from './checks/entry-without-plugins';
 
 const PLUGIN_MAIN = /\/plugins\/([^/]+)\/main\.ts$/;
-const MEDIA_FILE = /\.(wav|mp3|ogg|m4a|flac|png|jpe?g|gif|webp|svg)$/;
+const MAX_LISTED_FILE_BYTES = 20 * 1024 * 1024;
 
 // Plugin code goes to assets/plugins/, so the service worker can tell it from the shell (10 §3.3).
 function chunkFileName(chunk: Rolldown.PreRenderedChunk): string {
@@ -27,7 +28,11 @@ const offline = VitePWA({
   filename: 'sw.ts',
   registerType: 'prompt',
   injectRegister: false,
-  injectManifest: { globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'] },
+  injectManifest: {
+    globPatterns: BUILD_FILE_PATTERNS,
+    // Workbox leaves files over 2 MB out of the list; one sound may be up to 20 MB (05 §12).
+    maximumFileSizeToCacheInBytes: MAX_LISTED_FILE_BYTES,
+  },
   manifest: {
     name: 'RobotBlocks Studio',
     short_name: 'RobotBlocks',
