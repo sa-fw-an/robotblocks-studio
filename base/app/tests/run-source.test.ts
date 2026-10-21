@@ -8,14 +8,14 @@ const START = defineBlock({ name: 'start', palette: 'waves', shape: 'start', tri
 
 function setUp(project: Project = makeStartProject()) {
   const messages = makeFakeMessages();
-  const { engine, calls } = makeFakeEngine(messages);
+  const { engine, calls, finish } = makeFakeEngine(messages);
   const run = connectRun({
     engine,
     messages,
     readProject: () => project,
     findBlock: (fullName) => (fullName === 'sea.start' ? START : undefined),
   });
-  return { run, engine, calls };
+  return { run, engine, calls, finish };
 }
 
 test('Play hands the Engine a new seed and shows it', async () => {
@@ -55,6 +55,15 @@ test('the status follows the Engine run messages', async () => {
   engine.pause();
   expect(run.read().status).toBe('paused');
   engine.stop();
+  expect(run.read().status).toBe('stopped');
+});
+
+test('a run that finishes by itself shows as stopped', async () => {
+  const { run, finish } = setUp();
+
+  await run.play();
+  finish();
+
   expect(run.read().status).toBe('stopped');
 });
 
