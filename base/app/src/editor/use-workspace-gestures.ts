@@ -2,17 +2,13 @@ import { useEffect, useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { Position } from '@rbs/plugin-api';
 import type { BlockEditor } from './block-editor';
-import { makeGesture, movePinch, panBy, startPinch, turnWheel } from './pan-zoom';
+import { makeGesture, movePinch, panBy, screenToWorld, startPinch, turnWheel } from './pan-zoom';
 import type { Gesture } from './pan-zoom';
 import { cancelPress, followPress } from './pointer-press';
-import { toWorld } from './workspace-view';
 
 /** Opens the workspace menu at a point on the page (08 §7). */
 export function openWorkspaceMenu(editor: BlockEditor, at: Position): void {
-  const rect = editor.elements.workspace?.getBoundingClientRect();
-  const camera = editor.workspace.getState().camera;
-  const world = toWorld(camera, { x: at.x - (rect?.left ?? 0), y: at.y - (rect?.top ?? 0) });
-  editor.workspace.setState({ menu: { kind: 'workspace', at, world } });
+  editor.workspace.setState({ menu: { kind: 'workspace', at, world: screenToWorld(editor, at) } });
 }
 
 // Clicking empty space closes menus and clears the selection (08 §8).

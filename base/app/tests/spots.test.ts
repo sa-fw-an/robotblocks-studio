@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { findNearestTarget } from '../src/editor/spot-targets';
 import type { Spot } from '../src/index';
 import type { MovingBlocks } from '../src/editor/moving-blocks';
 import { findSpots } from '../src/editor/spots';
@@ -151,4 +152,20 @@ test('spots come in reading order: top-left stack first, then down each stack', 
     { kind: 'next', block: 'a2' },
     { kind: 'aboveStack', top: 'r1' },
   ]);
+});
+
+test('on a tie, a slot wins over a stack spot', () => {
+  const stackSpot = {
+    spot: { kind: 'next', block: 'a' } as const,
+    point: { x: 10, y: 0 },
+    offset: { x: 0, y: 0 },
+  };
+  const slotSpot = {
+    spot: { kind: 'slot', block: 'b', slot: 'far' } as const,
+    point: { x: -10, y: 0 },
+    offset: { x: 0, y: 0 },
+  };
+
+  expect(findNearestTarget([stackSpot, slotSpot], { x: 0, y: 0 }, 30)).toBe(slotSpot);
+  expect(findNearestTarget([slotSpot, stackSpot], { x: 0, y: 0 }, 30)).toBe(slotSpot);
 });

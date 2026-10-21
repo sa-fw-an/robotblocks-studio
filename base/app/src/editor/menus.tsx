@@ -5,7 +5,7 @@ import { useStore } from 'zustand';
 import { useFocusReturn } from '../focus-return';
 import { copyToClipboard, deleteBlocks, duplicateBlocks, pasteClipboard } from './block-actions';
 import type { BlockEditor } from './block-editor';
-import { goHome } from './pan-zoom';
+import { goHome, screenToWorld } from './pan-zoom';
 import { makeTidyStep } from './tidy-up';
 
 type MenuItem = { words: string; act: () => void };
@@ -158,7 +158,7 @@ export function OpenMenu(props: { editor: BlockEditor }) {
   const menuFor: MenuFor = {
     editor,
     block: isBlock ? menu.block : '',
-    world: isBlock ? menu.at : menu.world,
+    world: isBlock ? screenToWorld(editor, menu.at) : menu.world,
   };
   const items = (isBlock ? BLOCK_MENU : WORKSPACE_MENU)
     .filter((entry) => entry.isShown(menuFor))
