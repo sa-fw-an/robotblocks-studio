@@ -91,8 +91,13 @@ export function resume(live: LiveRun): void {
   sendRunMessage(live.state, 'run.resumed', {});
 }
 
-export function step(live: LiveRun): void {
-  if (live.status === 'stopped') return;
+// Step while stopped starts a run held before its first block (06 §11).
+export async function step(live: LiveRun, seed: number): Promise<void> {
+  if (live.status === 'stopped') {
+    await play(live, seed);
+    pause(live);
+    return;
+  }
   pause(live);
   runOneBlock(live);
   finishIfDone(live);

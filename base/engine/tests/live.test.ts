@@ -175,13 +175,24 @@ test('Step runs one block at a time, in the same order as a normal run', async (
   const { engine, clock, messages } = makeLiveEngine(makeRunParts(twoStacks));
   await engine.play(1);
   engine.pause();
-  engine.step();
+  await engine.step(1);
   expect(saidWords(messages)).toEqual(['a1']);
-  engine.step();
+  await engine.step(1);
   expect(saidWords(messages)).toEqual(['a1', 'a2']);
-  engine.step();
+  await engine.step(1);
   clock.advance(1);
   expect(saidWords(messages)).toEqual(['a1', 'a2']);
+});
+
+test('Pressing Step while stopped starts a run in Step mode, paused before the first block', async () => {
+  const { engine, clock, messages } = makeLiveEngine(makeRunParts(twoStacks));
+  await engine.step(1);
+  clock.advance(1);
+  expect(engine.status()).toBe('paused');
+  expect(saidWords(messages)).toEqual([]);
+
+  await engine.step(1);
+  expect(saidWords(messages)).toEqual(['a1']);
 });
 
 test('Step ends when a thread comes back without running a block, so an empty loop cannot freeze it', async () => {
@@ -196,8 +207,8 @@ test('Step ends when a thread comes back without running a block, so an empty lo
   const { engine, messages } = makeLiveEngine(makeRunParts(project));
   await engine.play(1);
   engine.pause();
-  engine.step();
-  engine.step();
+  await engine.step(1);
+  await engine.step(1);
 
   expect(saidWords(messages)).toEqual([]);
 });
@@ -207,7 +218,7 @@ test('Step and Slow runs give the same messages, with the same run times, as a n
   const stepped = makeLiveEngine(makeRunParts(twoStacks));
   await stepped.engine.play(1);
   stepped.engine.pause();
-  for (let i = 0; i < 20; i++) stepped.engine.step();
+  for (let i = 0; i < 20; i++) await stepped.engine.step(1);
   const slow = makeLiveEngine(makeRunParts(twoStacks));
   slow.engine.setSlow(0.5);
   await slow.engine.play(1);
