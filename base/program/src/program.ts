@@ -25,27 +25,14 @@ type ProgramState = {
   project: Project;
   undoSteps: EditStep[];
   redoSteps: EditStep[];
-  isSendingChanged: boolean;
 };
 
-// A listener that edits while handling program.changed could start an endless loop (05 §5).
-function checkNotSending(state: ProgramState): void {
-  if (state.isSendingChanged) {
-    throw new Error('Wait until program.changed is handled before editing');
-  }
-}
-
+// Listeners hear this after the step is done, so an edit they make starts a new step (05 §5).
 function sendChanged(state: ProgramState, step: EditStep, source: ChangeSource): void {
-  state.isSendingChanged = true;
-  try {
-    state.setup.send('program.changed', describeStep(step, source));
-  } finally {
-    state.isSendingChanged = false;
-  }
+  state.setup.send('program.changed', describeStep(step, source));
 }
 
 function applyNewStep(state: ProgramState, step: EditStep): void {
-  checkNotSending(state);
   if (isEmptyStep(step)) return;
   const savedStep = structuredClone(step);
   state.project = applyStep(state.project, savedStep, state.setup);
@@ -67,7 +54,6 @@ function applyFromHistory(state: ProgramState, step: EditStep, source: ChangeSou
 }
 
 function undo(state: ProgramState): void {
-  checkNotSending(state);
   const step = state.undoSteps.pop();
   if (step === undefined) return;
   state.redoSteps.push(step);
@@ -75,7 +61,6 @@ function undo(state: ProgramState): void {
 }
 
 function redo(state: ProgramState): void {
-  checkNotSending(state);
   const step = state.redoSteps.pop();
   if (step === undefined) return;
   state.undoSteps.push(step);
@@ -97,7 +82,6 @@ export function createProgram(setup: ProgramSetup, firstProject: Project): Progr
     project: firstProject,
     undoSteps: [],
     redoSteps: [],
-    isSendingChanged: false,
   };
   return {
     read: () => state.project,
