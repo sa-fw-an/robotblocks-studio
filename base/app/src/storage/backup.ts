@@ -100,12 +100,12 @@ function checkBackupEntries(entries: readonly UnzipFileInfo[]): void {
   }
 }
 
-/** Adds the projects and settings from an Export all zip. A same-id project is never replaced without asking. */
+/** Adds the projects and settings from an Export all zip, and gives back the ids of the projects it stored. A same-id project is never replaced without asking. */
 export async function importBackup(
   database: Database,
   backupBytes: Uint8Array,
   choose: ChooseForSameProject,
-): Promise<void> {
+): Promise<string[]> {
   checkBackupEntries(listBackupEntries(backupBytes));
   const files = unpackBackup(backupBytes);
   const writes = settingsWrites(files[SETTINGS_ENTRY]);
@@ -114,4 +114,5 @@ export async function importBackup(
     writes.push(...(await projectFileWrites(database, fileBytes, choose)));
   }
   await database.write(writes);
+  return writes.filter((entry) => entry.store === 'projects').map((entry) => entry.key);
 }

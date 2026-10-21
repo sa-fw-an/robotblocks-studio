@@ -3,9 +3,12 @@ import { strToU8, zipSync } from 'fflate';
 import { expect, test } from 'vitest';
 import { ProjectFileError } from '@rbs/program';
 import type { ChooseForSameProject } from '../src/storage/index';
+import { makeMemoryDatabase } from './memory-database';
 import { startStorage } from './storage-base';
+import { addSwim, messagesDelivered } from './test-base';
 
 const keepBoth: ChooseForSameProject = () => Promise.resolve('keepBoth');
+const replace: ChooseForSameProject = () => Promise.resolve('replace');
 const MEGABYTE = 1024 * 1024;
 
 async function importProblem(backup: Uint8Array): Promise<string | undefined> {
@@ -46,6 +49,34 @@ test('a backup that would unpack to more than 500 MB is refused before unpacking
   expect(await importProblem(claimEverySize(zipSync(entries), 110 * MEGABYTE))).toBe(
     'backupTooBig',
   );
+});
+
+test('Export all includes a change that was still waiting to be saved', async () => {
+  const first = await startStorage();
+  await first.storage.openLastProject();
+  first.source.apply(addSwim('b1'));
+  await messagesDelivered();
+
+  const backup = await first.storage.exportAll();
+
+  const second = await startStorage(makeMemoryDatabase());
+  await second.storage.importBackup(backup, keepBoth);
+  await second.storage.openLastProject();
+  expect(second.program.read().blocks.b1).toBeDefined();
+});
+
+test('Import backup with replace over the open project opens the backup copy', async () => {
+  const { storage, program, source, database } = await startStorage();
+  await storage.openLastProject();
+  const backup = await storage.exportAll();
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+
+  await storage.importBackup(backup, replace);
+  await storage.flush();
+
+  expect(program.read().blocks.b1).toBeUndefined();
+  expect(database.stores.get('projects')?.get(program.read().id)).not.toContain('"b1"');
 });
 
 test('a backup that is not a zip is damaged', async () => {
