@@ -1,0 +1,115 @@
+import { makeFraction } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import abs from '../blocks/abs';
+import distance from '../blocks/distance';
+import divide from '../blocks/divide';
+import minus from '../blocks/minus';
+import mod from '../blocks/mod';
+import negative from '../blocks/negative';
+import oneOf from '../blocks/one-of';
+import plus from '../blocks/plus';
+import power from '../blocks/power';
+import random from '../blocks/random';
+import roundDown from '../blocks/round-down';
+import sqrt from '../blocks/sqrt';
+import times from '../blocks/times';
+import { FakeFailure, makeFakeWorld, runBlock } from './fake-ctx';
+
+const THIRD = makeFraction(1, 3);
+const HALF = makeFraction(1, 2);
+
+test('plus adds exactly: 1/3 + 1/3 is 2/3', () => {
+  expect(runBlock(plus, makeFakeWorld(), { left: THIRD, right: THIRD })).toEqual(
+    makeFraction(2, 3),
+  );
+});
+
+test('minus takes away exactly: 1/2 − 1/3 is 1/6', () => {
+  expect(runBlock(minus, makeFakeWorld(), { left: HALF, right: THIRD })).toEqual(
+    makeFraction(1, 6),
+  );
+});
+
+test('times multiplies exactly: 1/2 × 1/3 is 1/6', () => {
+  expect(runBlock(times, makeFakeWorld(), { left: HALF, right: THIRD })).toEqual(
+    makeFraction(1, 6),
+  );
+});
+
+test('divide divides exactly: 1/2 ÷ 1/3 is 3/2', () => {
+  expect(runBlock(divide, makeFakeWorld(), { left: HALF, right: THIRD })).toEqual(
+    makeFraction(3, 2),
+  );
+});
+
+test('divide fails kindly when dividing by zero', () => {
+  const zero = makeFraction(0, 1);
+
+  expect(() => runBlock(divide, makeFakeWorld(), { left: HALF, right: zero })).toThrow(
+    new FakeFailure('divideByZero', undefined),
+  );
+});
+
+test('mod gives back what is left over', () => {
+  expect(runBlock(mod, makeFakeWorld(), { left: 10, right: 3 })).toBe(1);
+});
+
+test('mod fails kindly when dividing by zero', () => {
+  expect(() => runBlock(mod, makeFakeWorld(), { left: 10, right: 0 })).toThrow(FakeFailure);
+});
+
+test('power multiplies a number by itself: 2 to the power 3 is 8', () => {
+  expect(runBlock(power, makeFakeWorld(), { left: 2, right: 3 })).toBe(8);
+});
+
+test('power fails kindly when there is no answer', () => {
+  expect(() => runBlock(power, makeFakeWorld(), { left: -8, right: 0.5 })).toThrow(
+    new FakeFailure('noAnswer', undefined),
+  );
+});
+
+test('sqrt gives back the square root', () => {
+  expect(runBlock(sqrt, makeFakeWorld(), { value: 64 })).toBe(8);
+});
+
+test('sqrt fails kindly for a number below zero', () => {
+  expect(() => runBlock(sqrt, makeFakeWorld(), { value: -4 })).toThrow(
+    new FakeFailure('negativeSquareRoot', { value: -4 }),
+  );
+});
+
+test('abs drops the minus sign', () => {
+  expect(runBlock(abs, makeFakeWorld(), { value: -5 })).toBe(5);
+});
+
+test('negative flips the sign', () => {
+  expect(runBlock(negative, makeFakeWorld(), { value: 5 })).toBe(-5);
+});
+
+test('round-down gives back the whole number at or below', () => {
+  expect(runBlock(roundDown, makeFakeWorld(), { value: -2.5 })).toBe(-3);
+});
+
+test('random uses ctx.random to pick a whole number from the first number to the second', () => {
+  const world = makeFakeWorld({ randomNumbers: [0, 0.99] });
+
+  expect(runBlock(random, world, { from: 3, to: 5 })).toBe(3);
+  expect(runBlock(random, world, { from: 3, to: 5 })).toBe(5);
+});
+
+test('random works when the numbers are the other way round', () => {
+  const world = makeFakeWorld({ randomNumbers: [0.99] });
+
+  expect(runBlock(random, world, { from: 5, to: 3 })).toBe(5);
+});
+
+test('one-of uses ctx.random to pick one of its two values', () => {
+  const world = makeFakeWorld({ randomNumbers: [0.2, 0.7] });
+
+  expect(runBlock(oneOf, world, { left: 'heads', right: 'tails' })).toBe('heads');
+  expect(runBlock(oneOf, world, { left: 'heads', right: 'tails' })).toBe('tails');
+});
+
+test('distance gives back how far apart two points are', () => {
+  expect(runBlock(distance, makeFakeWorld(), { x1: 0, y1: 0, x2: 3, y2: 4 })).toBe(5);
+});
