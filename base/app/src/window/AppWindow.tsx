@@ -40,6 +40,8 @@ export type AppWindowProps = {
   // The app menu (New, Open, Save…), the save state under the title, the palette bar and the workspace come from other App parts.
   menu: ReactNode;
   saveStatus: ReactNode;
+  // Warnings that stay while they apply, like an update or the project open in another tab (09 §10).
+  notices: ReactNode;
   palettes: ReactNode;
   workspace: ReactNode;
 };
@@ -94,6 +96,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
     <div ref={rootRef} className="rbs-window">
       <SkipLinks findText={findText} hasStage={listPieces(kernel.registry, 'stage').length > 0} />
       {isPhone && <p className="rbs-phone-message">{findText('window.phoneMessage')}</p>}
+      {props.notices}
       <Toolbar
         {...props}
         slowSeconds={settings.slowSpeed}
