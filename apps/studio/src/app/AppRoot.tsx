@@ -134,6 +134,7 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
     <SaveStatus
       appStorage={storage.appStorage}
       findText={findText}
+      announcer={parts.announcer}
       onDownload={() => void downloadProject(storage, findText)}
     />
   );
