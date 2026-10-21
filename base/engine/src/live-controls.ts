@@ -68,7 +68,8 @@ export async function clickStack(live: LiveRun, top: BlockId, seed: number): Pro
   // The newest start wins: this cancels a Play still getting ready, as Play cancels a click (06 §3).
   live.runNumber += 1;
   if (!(await getReady(live))) return;
-  clearThreads(live.state, seed);
+  // A clicked stack keeps the last run's seed; the App's seed is only for the very first run (06 §3).
+  clearThreads(live.state, live.state.seed ?? seed);
   startThreadFromOutside(live.state, { top, time: 0 });
   sendRunMessage(live.state, 'run.started', {}, { runTime: 0 });
   beginRun(live);

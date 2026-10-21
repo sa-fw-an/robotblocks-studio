@@ -66,6 +66,27 @@ test('shared memory is kept for a clicked stack', async () => {
   expect(saidWords(messages)).toEqual([1, 2]);
 });
 
+test("a stack clicked after a run uses that run's seed, not the one handed in", async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'a1' } },
+      a1: { name: 'test.say', slots: { words: { block: 'r1' } } },
+      r1: { name: 'test.random' },
+      c1: { name: 'test.say', slots: { words: { block: 'r2' } } },
+      r2: { name: 'test.random' },
+    },
+    ['s1', 'c1'],
+  );
+  const { engine, clock, messages } = makeLiveEngine(makeRunParts(project));
+  await engine.play(7);
+  clock.advance(1);
+  await engine.clickStack('c1', 99);
+  clock.advance(0);
+
+  const [played, clicked] = saidWords(messages);
+  expect(clicked).toBe(played);
+});
+
 test('a clicked stack gets default thread memory: it has no starter', async () => {
   const project = makeProject(
     {
