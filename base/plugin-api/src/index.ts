@@ -1,12 +1,63 @@
-/** The Plugin API version. A plugin built for another version is not loaded (03 §9.1). */
-export const PLUGIN_API_VERSION = 1;
-
-/** The label in a plugin's plugin.ts: plain values only, read before the plugin's code (03 §4.1). */
-export type PluginInfo = {
-  name: string;
-  version: number;
-  api: number;
-  title: string;
-  description: string;
-  needs: string[];
-};
+export type { EngineApi, PluginApi, ProgramApi } from './api';
+export { defineBlock } from './blocks';
+export type {
+  BlockDefinition,
+  CommandBlock,
+  EndBlock,
+  HolderBlock,
+  Shape,
+  StartBlock,
+  Trigger,
+  ValueBlock,
+  YesNoBlock,
+} from './blocks';
+export type { BlockCtx, FoundStack, StartThreadOptions } from './ctx';
+export { definePlugin } from './define-plugin';
+export type { PluginContents, TriggerDefinition, UpgradeStep } from './define-plugin';
+export type { Change, EditStep, LinkPlace, Position } from './edit-steps';
+export {
+  addFractions,
+  divideFractions,
+  fractionFromNumber,
+  fractionToNumber,
+  fractionToText,
+  isFraction,
+  makeFraction,
+  multiplyFractions,
+  readFraction,
+  subtractFractions,
+} from './fraction';
+export type { Fraction } from './fraction';
+export type { PluginMemory } from './memory';
+export type { MessagesApi, SentMessage } from './messages';
+export type { PlainObject, PlainValue } from './plain-value';
+export { PLUGIN_API_VERSION } from './plugin-info';
+export type { PluginInfo } from './plugin-info';
+export type {
+  AssetRef,
+  BlockId,
+  PluggedBlock,
+  Project,
+  ProjectAsset,
+  ProjectBlock,
+  ProjectPlugin,
+  ProjectSlotValue,
+  Stack,
+} from './project';
+export type { RunHooks, RunInfo } from './run-hooks';
+export type { ServiceName, ServicesApi } from './services';
+export type {
+  AnySlotValues,
+  BaseSlotValues,
+  SlotDefinition,
+  SlotDefinitions,
+  SlotGrowth,
+  SlotRules,
+  SlotTypeDefinition,
+  SlotTypeName,
+  SlotValues,
+  ValueOfSlot,
+} from './slots';
+export type { MayPause, Pause, Signal, SignalRun, ThreadId, ThreadInfo } from './thread';
+export type { Clock, TimeApi } from './time';
+export type { BaseValueTypeName, Value, ValueTypeDefinition, ValueTypeName } from './values';

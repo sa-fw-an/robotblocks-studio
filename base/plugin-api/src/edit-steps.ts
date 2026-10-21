@@ -1,0 +1,34 @@
+import type { PlainValue } from './plain-value';
+import type { BlockId, ProjectBlock, ProjectSlotValue, Stack } from './project';
+
+/** Where a block hangs below its parent: the block under it, or the first block in one of its mouths. */
+export type LinkPlace = { kind: 'next' } | { kind: 'mouth'; mouth: string };
+
+/** A stack's place in the workspace. */
+export type Position = { x: number; y: number };
+
+/** One small change inside an edit step. Each keeps what it needs to undo itself (05 §4.1). */
+export type Change =
+  | { kind: 'addBlock'; id: BlockId; block: ProjectBlock }
+  | { kind: 'removeBlock'; id: BlockId; block: ProjectBlock }
+  | { kind: 'setLink'; parent: BlockId; place: LinkPlace; before?: BlockId; after?: BlockId }
+  | {
+      kind: 'setSlot';
+      id: BlockId;
+      slot: string;
+      before: ProjectSlotValue;
+      after: ProjectSlotValue;
+    }
+  | { kind: 'addStack'; index: number; stack: Stack }
+  | { kind: 'removeStack'; index: number; stack: Stack }
+  | { kind: 'moveStack'; top: BlockId; before: Position; after: Position }
+  | { kind: 'setPluginData'; plugin: string; before?: PlainValue; after?: PlainValue };
+
+/** One undoable change to the project: the only way the project ever changes (05 §4). */
+export type EditStep = {
+  label: string;
+  source: 'user' | 'tool' | 'run';
+  // Applied in order, all or nothing, and undone in reverse order (05 §4.1).
+  changes: Change[];
+  focus: BlockId[];
+};

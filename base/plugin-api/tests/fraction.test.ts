@@ -1,0 +1,106 @@
+import { expect, test } from 'vitest';
+import {
+  addFractions,
+  divideFractions,
+  fractionFromNumber,
+  fractionToNumber,
+  fractionToText,
+  isFraction,
+  makeFraction,
+  multiplyFractions,
+  readFraction,
+  subtractFractions,
+} from '../src/index';
+
+test('a fraction is kept reduced, so 2/8 becomes 1/4', () => {
+  expect(makeFraction(2, 8)).toEqual({ top: 1, bottom: 4 });
+});
+
+test('a negative bottom moves the minus sign to the top', () => {
+  expect(makeFraction(1, -3)).toEqual({ top: -1, bottom: 3 });
+});
+
+test('zero is always 0/1', () => {
+  expect(makeFraction(0, -7)).toEqual({ top: 0, bottom: 1 });
+});
+
+test('a bottom of 0 is a bug and throws', () => {
+  expect(() => makeFraction(1, 0)).toThrow('0 as its bottom');
+});
+
+test('a fraction with a huge top and bottom is rounded to the nearest 1/100,000', () => {
+  expect(makeFraction(3_000_000_001, 2_000_000_000)).toEqual({ top: 3, bottom: 2 });
+});
+
+test('1/3 plus 1/3 is exactly 2/3', () => {
+  const third = makeFraction(1, 3);
+  expect(addFractions(third, third)).toEqual({ top: 2, bottom: 3 });
+});
+
+test('1/2 minus 3/4 is exactly -1/4', () => {
+  expect(subtractFractions(makeFraction(1, 2), makeFraction(3, 4))).toEqual({ top: -1, bottom: 4 });
+});
+
+test('1/4 times 3/2 is exactly 3/8', () => {
+  expect(multiplyFractions(makeFraction(1, 4), makeFraction(3, 2))).toEqual({ top: 3, bottom: 8 });
+});
+
+test('1/12 divided by 1/3 is exactly 1/4', () => {
+  expect(divideFractions(makeFraction(1, 12), makeFraction(1, 3))).toEqual({ top: 1, bottom: 4 });
+});
+
+test('dividing by 0 is a bug and throws', () => {
+  expect(() => divideFractions(makeFraction(1, 2), makeFraction(0, 1))).toThrow();
+});
+
+test('typed text 0.3 reads as exactly 3/10', () => {
+  expect(readFraction('0.3')).toEqual({ top: 3, bottom: 10 });
+});
+
+test('typed text -2.5 reads as exactly -5/2', () => {
+  expect(readFraction('-2.5')).toEqual({ top: -5, bottom: 2 });
+});
+
+test('typed text 1/4 reads as exactly 1/4', () => {
+  expect(readFraction(' 1/4 ')).toEqual({ top: 1, bottom: 4 });
+});
+
+test('typed text 1 1/2 reads as exactly 3/2', () => {
+  expect(readFraction('1 1/2')).toEqual({ top: 3, bottom: 2 });
+});
+
+test('typed text "3 apples" does not read as a number', () => {
+  expect(readFraction('3 apples')).toBeUndefined();
+});
+
+test('typed text 1/0 does not read as a number', () => {
+  expect(readFraction('1/0')).toBeUndefined();
+});
+
+test('empty text does not read as a number', () => {
+  expect(readFraction('')).toBeUndefined();
+});
+
+test('a neat number like 0.75 becomes exactly 3/4', () => {
+  expect(fractionFromNumber(0.75)).toEqual({ top: 3, bottom: 4 });
+});
+
+test('pi becomes 355/113, the nearest fraction with a bottom of at most 10,000', () => {
+  expect(fractionFromNumber(Math.PI)).toEqual({ top: 355, bottom: 113 });
+});
+
+test('a fraction turns into a normal number', () => {
+  expect(fractionToNumber(makeFraction(1, 8))).toBe(0.125);
+});
+
+test('a fraction is written as text like 1/3, and a whole one as 3', () => {
+  expect(fractionToText(makeFraction(1, 3))).toBe('1/3');
+  expect(fractionToText(makeFraction(6, 2))).toBe('3');
+});
+
+test('isFraction tells a fraction from a number, text or another object', () => {
+  expect(isFraction(makeFraction(1, 3))).toBe(true);
+  expect(isFraction(0.5)).toBe(false);
+  expect(isFraction('1/3')).toBe(false);
+  expect(isFraction({ hue: 50 })).toBe(false);
+});

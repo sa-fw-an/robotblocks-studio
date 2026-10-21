@@ -1,0 +1,63 @@
+import type { PluginMemory } from './memory';
+import type { PlainObject, PlainValue } from './plain-value';
+import type { BlockId } from './project';
+import type { ServiceName } from './services';
+import type { AnySlotValues, SlotDefinitions, ValueOfSlot } from './slots';
+import type { MayPause, Signal, ThreadId, ThreadInfo } from './thread';
+
+/** A stack found by its Start block, with that block's worked-out slot values (06 §7.3). */
+export type FoundStack = {
+  id: BlockId;
+  slots: AnySlotValues;
+};
+
+/** How to start a stack as a new thread from a block (06 §7.3). */
+export type StartThreadOptions = {
+  // A helper thread ends when this thread ends (06 §5.2).
+  helper?: boolean;
+  at?: number;
+};
+
+/** The object a block's run gets: its only way to wait, use memory, reach services or start threads (06 §7.3). */
+export type BlockCtx<Slots extends SlotDefinitions = SlotDefinitions> = {
+  /** Works out a lazy slot. It may pause inside. */
+  value<Name extends keyof Slots & string>(slot: Name): MayPause<ValueOfSlot<Slots[Name]>>;
+  /** Runs one of this block's mouths, and gives back a signal if one came up. */
+  runMouth(mouth: string, options?: { reverse?: boolean }): MayPause<Signal | undefined>;
+  /** Moves this thread's time forward by this many seconds. */
+  wait(seconds: number): MayPause<void>;
+  /** Carries on at this exact run time, in seconds (07 §4.2). */
+  waitUntil(runTime: number): MayPause<void>;
+  /** Checks again every 1/60 s of run time until the check is true. */
+  waitUntilTrue(check: () => boolean): MayPause<void>;
+  /** Carries on when all these threads have ended. */
+  waitForThreads(ids: readonly ThreadId[]): MayPause<void>;
+  /** This thread's run time, in seconds. */
+  now(): number;
+  /** The seeded random source, from 0 up to (not including) 1 (06 §10). */
+  random(): number;
+  /** This thread's id, name and stack. */
+  readonly thread: ThreadInfo;
+  /** This plugin's thread memory for this thread. Pass the plugin's own memory.ts. */
+  memory<Thread extends PlainObject>(definition: PluginMemory<Thread>): Thread;
+  /** This plugin's shared memory. Pass the plugin's own memory.ts. */
+  sharedMemory<Shared extends PlainObject>(definition: PluginMemory<PlainObject, Shared>): Shared;
+  /** Another plugin's service. For an optional need, write `Service | undefined`: it is undefined when off. */
+  service<Service>(name: ServiceName<Service>): Service;
+  /** Sends a message by full name, stamped with this thread's run time. */
+  send(name: string, data: PlainValue): void;
+  /** Starts every stack that matches this trigger, at this thread's time, and gives back their thread ids. */
+  trigger(name: string, data: PlainValue): ThreadId[];
+  /** The stacks whose top is this Start block, by full name, like `logic.action`. */
+  findStacks(startBlock: string): FoundStack[];
+  /** Runs that stack's blocks inside this thread, and gives back a signal if one came up. */
+  runStack(top: BlockId): MayPause<Signal | undefined>;
+  /** Starts that stack as a new thread, at this thread's time unless `at` says otherwise. */
+  startThread(top: BlockId, options?: StartThreadOptions): ThreadId;
+  /** Ends another thread. */
+  stopThread(id: ThreadId): void;
+  /** Pauses the whole program, like a breakpoint (06 §11). */
+  pause(): void;
+  /** Stops this thread with a kind error. The code picks the words from the plugin's text files (06 §13). */
+  fail(code: string, params?: PlainObject): never;
+};
