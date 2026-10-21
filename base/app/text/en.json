@@ -1,0 +1,27 @@
+{
+  "pickers": {
+    "ok": "OK",
+    "typeValue": "Type a value",
+    "quickPicks": "Quick picks",
+    "choices": "Choices",
+    "keys": "Number keys",
+    "deleteLast": "Delete the last digit",
+    "changeSign": "Change plus or minus",
+    "point": "Point",
+    "yes": "yes",
+    "no": "no",
+    "names": "Names",
+    "newName": "New name",
+    "files": "Files",
+    "noFiles": "This project has no files yet.",
+    "problems": {
+      "unreadable": "That can't be read, so the last good value stays.",
+      "tooSmall": "Pick {min} or more.",
+      "notMoreThan": "Pick a number more than {more}.",
+      "tooBig": "Pick {max} or less.",
+      "notWhole": "Pick a whole number.",
+      "notAllowed": "Pick one of these: {allowed}.",
+      "empty": "This can't be empty."
+    }
+  }
+}
