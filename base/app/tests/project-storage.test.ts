@@ -47,6 +47,19 @@ test('renaming the open project changes its title in the project and in My Proje
   expect((await storage.listProjects())[0]?.title).toBe('Two counters');
 });
 
+test('renaming the open project tells listeners, so the title bar shows the new title', async () => {
+  const { storage, program, source } = await startStorage();
+  await storage.openLastProject();
+  const heard: string[] = [];
+  source.subscribe((update) => heard.push(update.kind));
+
+  await storage.renameProject(program.read().id, 'Two counters');
+  await messagesDelivered();
+
+  expect(heard).toEqual(['renamed']);
+  expect(source.read().title).toBe('Two counters');
+});
+
 test('renaming a project that is not open changes only the stored copy', async () => {
   const { storage, program } = await startStorage();
   await storage.openLastProject();
