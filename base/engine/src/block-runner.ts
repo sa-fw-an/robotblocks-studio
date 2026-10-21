@@ -19,7 +19,8 @@ import type { Thread } from './thread';
 
 const LOOP_GUARD_BLOCKS = 10_000; // 06 §12
 const LOOP_GUARD_WAIT_SECONDS = 1 / 60; // 06 §12
-const MAX_STACK_DEPTH = 500; // 06 §12: still to be measured on Safari
+// Leaves room for the generators each level nests, and for Safari's smaller stack (06 §12).
+const MAX_STACK_DEPTH = 200;
 
 // One thread running the blocks of the stack whose top is `top`.
 type StackRun = { state: EngineState; thread: Thread; top: BlockId };
