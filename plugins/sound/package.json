@@ -1,0 +1,12 @@
+{
+  "name": "@rbs/plugin-sound",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rbs/plugin-api": "workspace:*",
+    "tone": "^15.1.22"
+  }
+}
