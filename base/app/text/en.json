@@ -199,7 +199,8 @@
       "tooManyFiles": "This file has too many parts (more than 1,000).",
       "projectTooBig": "This project is too big to open (over 20 MB).",
       "assetTooBig": "A sound or picture in this file is too big (over 20 MB).",
-      "assetsTooBig": "The sounds and pictures in this file are too big together (over 100 MB)."
+      "assetsTooBig": "The sounds and pictures in this file are too big together (over 100 MB).",
+      "backupTooBig": "This backup is too big to open (over 500 MB, or one project over 120 MB)."
     }
   },
   "editor": {
