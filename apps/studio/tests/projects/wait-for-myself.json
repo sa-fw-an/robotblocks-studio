@@ -1,0 +1,120 @@
+{
+  "format": 1,
+  "id": "p_self",
+  "title": "Wait for myself",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    {
+      "name": "logic",
+      "version": 1
+    }
+  ],
+  "settings": {},
+  "pluginData": {
+    "logic": {
+      "variables": [
+        {
+          "name": "heard",
+          "startingValue": 0,
+          "justForThisThread": false
+        }
+      ]
+    }
+  },
+  "assets": [],
+  "stacks": [
+    {
+      "top": "s1",
+      "x": 20,
+      "y": 20
+    },
+    {
+      "top": "s2",
+      "x": 320,
+      "y": 20
+    }
+  ],
+  "blocks": {
+    "s1": {
+      "name": "logic.start",
+      "slots": {
+        "name": ""
+      },
+      "inside": {
+        "do": "a1"
+      }
+    },
+    "a1": {
+      "name": "logic.broadcast",
+      "slots": {
+        "name": "go"
+      }
+    },
+    "s2": {
+      "name": "logic.when-i-receive",
+      "slots": {
+        "name": "go"
+      },
+      "inside": {
+        "do": "r1"
+      }
+    },
+    "r1": {
+      "name": "logic.change-by",
+      "slots": {
+        "name": "heard",
+        "by": 1
+      },
+      "next": "r2"
+    },
+    "r2": {
+      "name": "logic.if",
+      "slots": {
+        "test": {
+          "block": "r3"
+        }
+      },
+      "inside": {
+        "do": "r5"
+      },
+      "next": "r6"
+    },
+    "r3": {
+      "name": "logic.less",
+      "slots": {
+        "left": {
+          "block": "r4"
+        },
+        "right": 3
+      }
+    },
+    "r4": {
+      "name": "logic.get",
+      "slots": {
+        "name": "heard"
+      }
+    },
+    "r5": {
+      "name": "logic.broadcast-and-wait",
+      "slots": {
+        "name": "go"
+      }
+    },
+    "r6": {
+      "name": "logic.print",
+      "slots": {
+        "value": {
+          "block": "r7"
+        }
+      }
+    },
+    "r7": {
+      "name": "logic.get",
+      "slots": {
+        "name": "heard"
+      }
+    }
+  }
+}

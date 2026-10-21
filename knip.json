@@ -6,7 +6,7 @@
       "project": ["scripts/*.ts", "scripts/tests/*.ts", "*.{js,ts}"]
     },
     "apps/studio": {
-      "project": ["src/**/*.{ts,tsx}", "e2e/**/*.ts"]
+      "project": ["src/**/*.{ts,tsx}", "tests/**/*.ts", "e2e/**/*.ts"]
     }
   }
 }

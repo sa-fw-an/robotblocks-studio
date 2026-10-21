@@ -1,0 +1,90 @@
+import { readFileSync } from 'node:fs';
+import { createTestClock } from '@rbs/engine';
+import type { TestClock } from '@rbs/engine';
+import type { CatalogEntry } from '@rbs/kernel';
+import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
+import type { PlainValue, PluginContents, SentMessage } from '@rbs/plugin-api';
+import { catalog } from '../src/catalog';
+import { startBase } from '../src/start-base';
+import type { Base } from '../src/start-base';
+
+const TICK_SECONDS = 0.025;
+const MOST_TICKS = 1000;
+
+// The base, its test clock, and the errors the Kernel skipped past.
+export type TestBase = Base & { clock: TestClock; errors: Error[] };
+
+export function readTestFile(name: string): string {
+  return readFileSync(new URL(name, import.meta.url), 'utf8');
+}
+
+// A plugin made inside a test, to add to the real catalog.
+export function makeTestPlugin(
+  name: string,
+  needs: string[],
+  contents: PluginContents,
+): CatalogEntry {
+  const info = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '', needs };
+  return { info, load: () => Promise.resolve(contents) };
+}
+
+// The real Kernel, Program and Engine, with the real plugins, on the test clock.
+export async function startTestBase(
+  chosen: string[],
+  extraPlugins: CatalogEntry[] = [],
+): Promise<TestBase> {
+  const clock = createTestClock();
+  const errors: Error[] = [];
+  const base = await startBase({
+    catalog: [...catalog, ...extraPlugins],
+    chosen,
+    clock,
+    timer: clock,
+    reportError: (error) => errors.push(error),
+  });
+  return { ...base, clock, errors };
+}
+
+// Opens project file text and checks it needed no repairs.
+export function openProject(base: Base, fileText: string): void {
+  const problems = base.program.open(fileText);
+  if (problems.length > 0) throw new Error(`The project has problems: ${JSON.stringify(problems)}`);
+}
+
+export async function startWithProject(fileName: string): Promise<TestBase> {
+  const base = await startTestBase(['logic']);
+  openProject(base, readTestFile(`projects/${fileName}`));
+  return base;
+}
+
+// Messages are delivered after the current step (03 §7), so tests wait one step.
+export function messagesDelivered(): Promise<void> {
+  return Promise.resolve();
+}
+
+// Presses Play and ticks the test clock like the page's timer, until the run finishes.
+export async function runLive(base: TestBase): Promise<void> {
+  await base.engine.play(1);
+  for (let tick = 0; tick < MOST_TICKS && base.engine.status() !== 'stopped'; tick++) {
+    base.clock.advance(TICK_SECONDS);
+  }
+  await messagesDelivered();
+}
+
+export function hearMessages(base: Base, name: string): SentMessage[] {
+  const heard: SentMessage[] = [];
+  base.kernel.messages.on(name, (message) => heard.push(message));
+  return heard;
+}
+
+function readText(data: PlainValue): PlainValue {
+  if (typeof data !== 'object' || data === null || !('text' in data)) return null;
+  return data.text ?? null;
+}
+
+// The words logic's print blocks printed, in order.
+export function printedLines(messages: readonly SentMessage[]): PlainValue[] {
+  return messages
+    .filter((message) => message.name === 'logic.printed')
+    .map((message) => readText(message.data));
+}

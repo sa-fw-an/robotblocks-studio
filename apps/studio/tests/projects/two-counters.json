@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "p_twocounters",
+  "title": "Two counters",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [{ "name": "logic", "version": 1 }],
+  "settings": {},
+  "pluginData": {
+    "logic": {
+      "variables": [{ "name": "count", "startingValue": 0, "justForThisThread": true }]
+    }
+  },
+  "assets": [],
+  "stacks": [
+    { "top": "s1", "x": 20, "y": 20 },
+    { "top": "s2", "x": 320, "y": 20 }
+  ],
+  "blocks": {
+    "s1": { "name": "logic.start", "slots": { "name": "slow" }, "inside": { "do": "a1" } },
+    "a1": { "name": "logic.repeat", "slots": { "times": 3 }, "inside": { "do": "a2" } },
+    "a2": { "name": "logic.change-by", "slots": { "name": "count", "by": 1 }, "next": "a3" },
+    "a3": { "name": "logic.print", "slots": { "value": { "block": "a4" } }, "next": "a5" },
+    "a4": { "name": "logic.get", "slots": { "name": "count" } },
+    "a5": { "name": "logic.wait", "slots": { "seconds": 0.5 } },
+    "s2": { "name": "logic.start", "slots": { "name": "fast" }, "inside": { "do": "b1" } },
+    "b1": { "name": "logic.repeat", "slots": { "times": 3 }, "inside": { "do": "b2" } },
+    "b2": { "name": "logic.change-by", "slots": { "name": "count", "by": 10 }, "next": "b3" },
+    "b3": { "name": "logic.print", "slots": { "value": { "block": "b4" } } },
+    "b4": { "name": "logic.get", "slots": { "name": "count" } }
+  }
+}

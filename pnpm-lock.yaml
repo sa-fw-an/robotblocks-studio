@@ -65,6 +65,18 @@ importers:
 
   apps/studio:
     dependencies:
+      '@rbs/engine':
+        specifier: workspace:*
+        version: link:../../base/engine
+      '@rbs/kernel':
+        specifier: workspace:*
+        version: link:../../base/kernel
+      '@rbs/plugin-api':
+        specifier: workspace:*
+        version: link:../../base/plugin-api
+      '@rbs/program':
+        specifier: workspace:*
+        version: link:../../base/program
       react:
         specifier: ^19.3.1
         version: 19.3.1

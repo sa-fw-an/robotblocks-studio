@@ -24,6 +24,21 @@ test("a plugin's needs are added and start before it", async () => {
   expect(started).toEqual(['sound', 'mixer']);
 });
 
+test('the kernel lists the plugins that are on, in load order, with their contents', async () => {
+  const blocks = [{ name: 'say', palette: 'speech', shape: 'command' as const }];
+  const catalog = [
+    makePlugin('mixer', { needs: ['sound'] }),
+    makePlugin('sound'),
+    makePlugin('art'),
+  ];
+  catalog.push(makePlugin('speech', { contents: { blocks } }));
+
+  const kernel = await startTestPlugins(catalog, ['mixer', 'speech']);
+
+  expect(kernel.plugins.map((plugin) => plugin.info.name)).toEqual(['sound', 'mixer', 'speech']);
+  expect(kernel.plugins[2]?.contents.blocks).toBe(blocks);
+});
+
 test('plugins with no needs between them start in name order', async () => {
   const started: string[] = [];
   const makeRecorded = makeStartRecorder(started);
