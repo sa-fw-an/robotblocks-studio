@@ -1,0 +1,92 @@
+import type { BlockId, EngineApi, TimeApi } from '@rbs/plugin-api';
+import { createEngineState } from './engine-state';
+import {
+  clickStack,
+  pause,
+  play,
+  resume,
+  setSlow,
+  step,
+  stop,
+  triggerFromOutside,
+} from './live-controls';
+import type { EngineParts, LiveRun, RunStatus } from './live-run';
+import { endThreadsOnRemovedBlocks } from './program-edits';
+
+export type Engine = {
+  status(): RunStatus;
+  play(seed: number): Promise<void>;
+  // The seed is used only when there has been no run yet (06 §3).
+  clickStack(top: BlockId, seed: number): Promise<void>;
+  stop(): void;
+  pause(): void;
+  resume(): void;
+  step(): void;
+  setSlow(secondsPerBlock: number | undefined): void;
+  trigger: EngineApi['trigger'];
+  // The Program calls this after every edit step (06 §14).
+  checkRunningBlocks(): void;
+  time: TimeApi;
+};
+
+function createLiveRun(parts: EngineParts): LiveRun {
+  const live: LiveRun = {
+    state: createEngineState({
+      ...parts,
+      pauseRun: () => {
+        pause(live);
+      },
+    }),
+    parts,
+    status: 'stopped',
+    runClock: parts.clock,
+    providedClock: undefined,
+    offset: 0,
+    pausedAt: 0,
+    slowSeconds: undefined,
+    lastSlowStep: -Infinity,
+    runNumber: 0,
+  };
+  return live;
+}
+
+function makeTimeApi(live: LiveRun): TimeApi {
+  return {
+    now: () => live.runClock.now(),
+    toClockTime: (runTime) => runTime + live.offset,
+    provideClock: (clock) => {
+      live.providedClock = clock;
+    },
+  };
+}
+
+export function createEngine(parts: EngineParts): Engine {
+  const live = createLiveRun(parts);
+  return {
+    status: () => live.status,
+    play: (seed) => play(live, seed),
+    clickStack: (top, seed) => clickStack(live, top, seed),
+    stop: () => {
+      stop(live);
+    },
+    pause: () => {
+      pause(live);
+    },
+    resume: () => {
+      resume(live);
+    },
+    step: () => {
+      step(live);
+    },
+    setSlow: (secondsPerBlock) => {
+      setSlow(live, secondsPerBlock);
+    },
+    trigger: (name, data, options) => {
+      triggerFromOutside(live, name, data, options);
+    },
+    checkRunningBlocks: () => {
+      endThreadsOnRemovedBlocks(live.state);
+    },
+    time: makeTimeApi(live),
+  };
+}
