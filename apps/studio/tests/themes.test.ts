@@ -1,4 +1,4 @@
-import { lightTheme } from '@rbs/app';
+import { THEMES } from '@rbs/app';
 import { expect, test } from 'vitest';
 import { catalog } from '../src/catalog';
 
@@ -12,8 +12,11 @@ async function listColorNames(): Promise<string[]> {
   return names;
 }
 
-test('the Light theme has v3 colours for every colour name in the repo', async () => {
-  const missing = (await listColorNames()).filter((name) => !(name in lightTheme.blocks));
+test.each(Object.entries(THEMES))(
+  'the %s theme has v3 colours for every colour name in the repo',
+  async (_themeName, theme) => {
+    const missing = (await listColorNames()).filter((name) => !(name in theme.blocks));
 
-  expect(missing).toEqual([]);
-});
+    expect(missing).toEqual([]);
+  },
+);
