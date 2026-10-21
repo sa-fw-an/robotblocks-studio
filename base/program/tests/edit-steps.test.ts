@@ -1,0 +1,105 @@
+import { describe, expect, test } from 'vitest';
+import type { Change, Project } from '@rbs/plugin-api';
+import { makeSmallProgram } from './test-setup';
+
+// Each case is one edit step on the small program (start → repeat 4 { print "hi" }) and what it should do.
+const STEP_CASES: [string, Change[], (project: Project) => void][] = [
+  [
+    'adding a block from the palette makes a new stack at the end',
+    [
+      { kind: 'addBlock', id: 'b9', block: { name: 'logic.print', slots: { words: 'new' } } },
+      { kind: 'addStack', index: 1, stack: { top: 'b9', x: 200, y: 50 } },
+    ],
+    (project) => {
+      expect(project.stacks.map((stack) => stack.top)).toEqual(['b1', 'b9']);
+    },
+  ],
+  [
+    'adding a value block straight into a slot',
+    [
+      { kind: 'addBlock', id: 'b9', block: { name: 'logic.random', slots: { from: 1, to: 6 } } },
+      { kind: 'setSlot', id: 'b2', slot: 'times', before: 4, after: { block: 'b9' } },
+    ],
+    (project) => {
+      expect(project.blocks.b2?.slots).toEqual({ times: { block: 'b9' } });
+    },
+  ],
+  [
+    'moving a block from a mouth to below another block',
+    [
+      { kind: 'setLink', parent: 'b2', place: { kind: 'mouth', mouth: 'do' }, before: 'b3' },
+      { kind: 'setLink', parent: 'b2', place: { kind: 'next' }, after: 'b3' },
+    ],
+    (project) => {
+      expect(project.blocks.b2).toEqual({ name: 'logic.repeat', slots: { times: 4 }, next: 'b3' });
+    },
+  ],
+  [
+    'moving a stack changes only its place in the workspace',
+    [{ kind: 'moveStack', top: 'b1', before: { x: 10, y: 20 }, after: { x: 300, y: 400 } }],
+    (project) => {
+      expect(project.stacks).toEqual([{ top: 'b1', x: 300, y: 400 }]);
+    },
+  ],
+  [
+    'changing a slot value',
+    [{ kind: 'setSlot', id: 'b2', slot: 'times', before: 4, after: 8 }],
+    (project) => {
+      expect(project.blocks.b2?.slots).toEqual({ times: 8 });
+    },
+  ],
+  [
+    'deleting a block with a block inside it, as one grouped step',
+    [
+      { kind: 'setLink', parent: 'b1', place: { kind: 'mouth', mouth: 'do' }, before: 'b2' },
+      {
+        kind: 'removeBlock',
+        id: 'b2',
+        block: { name: 'logic.repeat', slots: { times: 4 }, inside: { do: 'b3' } },
+      },
+      { kind: 'removeBlock', id: 'b3', block: { name: 'logic.print', slots: { words: 'hi' } } },
+    ],
+    (project) => {
+      expect(Object.keys(project.blocks)).toEqual(['b1']);
+    },
+  ],
+  [
+    'deleting a whole stack',
+    [
+      { kind: 'removeStack', index: 0, stack: { top: 'b1', x: 10, y: 20 } },
+      { kind: 'removeBlock', id: 'b1', block: { name: 'logic.start', inside: { do: 'b2' } } },
+      {
+        kind: 'removeBlock',
+        id: 'b2',
+        block: { name: 'logic.repeat', slots: { times: 4 }, inside: { do: 'b3' } },
+      },
+      { kind: 'removeBlock', id: 'b3', block: { name: 'logic.print', slots: { words: 'hi' } } },
+    ],
+    (project) => {
+      expect(project.stacks).toEqual([]);
+      expect(project.blocks).toEqual({});
+    },
+  ],
+  [
+    'setting plugin data',
+    [{ kind: 'setPluginData', plugin: 'logic', after: { variables: ['count'] } }],
+    (project) => {
+      expect(project.pluginData).toEqual({ logic: { variables: ['count'] } });
+    },
+  ],
+];
+
+describe('Undo/redo round-trips every edit step type; a grouped step undoes as one.', () => {
+  test.each(STEP_CASES)('%s', (_name, changes, checkAfter) => {
+    const { program } = makeSmallProgram();
+    const before = structuredClone(program.read());
+
+    program.apply({ label: 'Edit', source: 'user', changes, focus: [] });
+    const after = structuredClone(program.read());
+    checkAfter(after);
+    program.undo();
+    expect(program.read()).toEqual(before);
+    program.redo();
+    expect(program.read()).toEqual(after);
+  });
+});

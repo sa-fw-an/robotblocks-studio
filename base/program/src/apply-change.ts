@@ -1,0 +1,122 @@
+import type { BlockId, Change, LinkPlace, Project, ProjectBlock } from '@rbs/plugin-api';
+import { writeMouth } from './links';
+import { findDefinition, mouthNamesOf } from './placeholders';
+import type { ProgramSetup } from './program-setup';
+import { isSameValue } from './same-value';
+import { withoutField } from './without-field';
+
+type ChangeOf<Kind extends Change['kind']> = Extract<Change, { kind: Kind }>;
+
+function getBlock(project: Project, id: BlockId): ProjectBlock {
+  const block = project.blocks[id];
+  if (block === undefined) throw new Error(`Block ${id} doesn't exist`);
+  return block;
+}
+
+// Each change checks that the project still holds its `before`, so its reverse is always right (05 §4.1).
+function checkBefore(isSame: boolean, what: string): void {
+  if (!isSame) throw new Error(`${what} doesn't match the project`);
+}
+
+function addBlock(project: Project, change: ChangeOf<'addBlock'>): void {
+  if (project.blocks[change.id] !== undefined) throw new Error(`Block ${change.id} already exists`);
+  project.blocks[change.id] = structuredClone(change.block);
+}
+
+function removeBlock(project: Project, change: ChangeOf<'removeBlock'>): void {
+  checkBefore(isSameValue(getBlock(project, change.id), change.block), `Block ${change.id}`);
+  project.blocks = withoutField(project.blocks, change.id);
+}
+
+function readLink(block: ProjectBlock, place: LinkPlace): BlockId | undefined {
+  return place.kind === 'next' ? block.next : block.inside?.[place.mouth];
+}
+
+function setLink(project: Project, change: ChangeOf<'setLink'>, setup: ProgramSetup): void {
+  const parent = getBlock(project, change.parent);
+  checkBefore(readLink(parent, change.place) === change.before, `The link on ${change.parent}`);
+  if (change.place.kind === 'next') {
+    if (change.after === undefined) delete parent.next;
+    else parent.next = change.after;
+    return;
+  }
+  const definition = findDefinition(project, parent, setup);
+  if (definition !== undefined && !mouthNamesOf(definition).includes(change.place.mouth)) {
+    throw new Error(`Block ${change.parent} has no mouth called ${change.place.mouth}`);
+  }
+  writeMouth(parent, change.place.mouth, change.after);
+}
+
+function setSlot(project: Project, change: ChangeOf<'setSlot'>, setup: ProgramSetup): void {
+  const block = getBlock(project, change.id);
+  const definition = findDefinition(project, block, setup);
+  if (definition !== undefined && definition.slots?.[change.slot] === undefined) {
+    throw new Error(`Block ${change.id} has no slot called ${change.slot}`);
+  }
+  const slots = block.slots;
+  if (slots?.[change.slot] === undefined) {
+    throw new Error(`Block ${change.id} has no saved value for slot ${change.slot}`);
+  }
+  checkBefore(isSameValue(slots[change.slot], change.before), `Slot ${change.slot}`);
+  slots[change.slot] = structuredClone(change.after);
+}
+
+function addStack(project: Project, change: ChangeOf<'addStack'>): void {
+  if (change.index < 0 || change.index > project.stacks.length) {
+    throw new Error(`There is no stack place ${change.index}`);
+  }
+  project.stacks.splice(change.index, 0, { ...change.stack });
+}
+
+function removeStack(project: Project, change: ChangeOf<'removeStack'>): void {
+  checkBefore(isSameValue(project.stacks[change.index], change.stack), `Stack ${change.index}`);
+  project.stacks.splice(change.index, 1);
+}
+
+function moveStack(project: Project, change: ChangeOf<'moveStack'>): void {
+  const stack = project.stacks.find((candidate) => candidate.top === change.top);
+  if (stack === undefined) throw new Error(`No stack starts with block ${change.top}`);
+  checkBefore(stack.x === change.before.x && stack.y === change.before.y, `Stack ${change.top}`);
+  stack.x = change.after.x;
+  stack.y = change.after.y;
+}
+
+function setPluginData(project: Project, change: ChangeOf<'setPluginData'>): void {
+  const current = project.pluginData[change.plugin];
+  checkBefore(isSameValue(current, change.before), `Plugin data of ${change.plugin}`);
+  if (change.after === undefined) {
+    project.pluginData = withoutField(project.pluginData, change.plugin);
+  } else {
+    project.pluginData[change.plugin] = structuredClone(change.after);
+  }
+}
+
+// Changes the project in place. Only call it on a copy: `applyStep` throws the copy away on error.
+export function applyChange(project: Project, change: Change, setup: ProgramSetup): void {
+  switch (change.kind) {
+    case 'addBlock':
+      addBlock(project, change);
+      break;
+    case 'removeBlock':
+      removeBlock(project, change);
+      break;
+    case 'setLink':
+      setLink(project, change, setup);
+      break;
+    case 'setSlot':
+      setSlot(project, change, setup);
+      break;
+    case 'addStack':
+      addStack(project, change);
+      break;
+    case 'removeStack':
+      removeStack(project, change);
+      break;
+    case 'moveStack':
+      moveStack(project, change);
+      break;
+    case 'setPluginData':
+      setPluginData(project, change);
+      break;
+  }
+}
