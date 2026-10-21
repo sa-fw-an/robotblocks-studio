@@ -130,6 +130,7 @@ export async function showWindow(options: WindowOptions = {}) {
       announcer={makeAnnouncer()}
       menu={<Words text="menu" />}
       saveStatus={<Words text="Saved" />}
+      notices={<Words text="notices" />}
       palettes={<Words text="palettes" />}
       workspace={<Words text="workspace" />}
     />,
