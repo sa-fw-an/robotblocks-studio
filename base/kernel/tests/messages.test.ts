@@ -1,9 +1,13 @@
 import { definePlugin } from '@rbs/plugin-api';
 import type { PlainValue, SentMessage } from '@rbs/plugin-api';
-import { expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { makePlugin, messagesDelivered, startTestPlugins } from './test-plugins';
 
 const bellPlugin = makePlugin('bell', { contents: { messages: ['rang'] } });
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 async function startBellAndListener() {
   const catalog = [bellPlugin, makePlugin('clock', { needs: ['bell'] })];
@@ -92,6 +96,26 @@ test('a listener that throws is skipped and reported, and the others still hear'
 
   expect(heard).toEqual([1]);
   expect(errors.map((error) => error.message)).toEqual(['the base failed on run.started']);
+});
+
+test('messages still arrive after reporting an error threw', async () => {
+  const deliveries: (() => void)[] = [];
+  vi.stubGlobal('queueMicrotask', (deliver: () => void) => deliveries.push(deliver));
+  const kernel = await startTestPlugins([], []);
+  const heard: string[] = [];
+  kernel.messages.on('run.started', () => {
+    throw new Error('broken on purpose');
+  });
+  kernel.messages.on('run.stopped', (message) => heard.push(message.name));
+  // Delivers plugins.ready, which the Kernel sends when start is done.
+  deliveries.shift()?.();
+
+  kernel.messages.send('run.started', null);
+  expect(deliveries.shift()).toThrow('the base failed on run.started');
+  kernel.messages.send('run.stopped', null);
+  deliveries.shift()?.();
+
+  expect(heard).toEqual(['run.stopped']);
 });
 
 test('a listener that keeps sending what it hears is stopped by the limit', async () => {
