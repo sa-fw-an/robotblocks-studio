@@ -25,7 +25,7 @@ test('Loader handles: crash at start. The plugin is off with the plugins that ne
     { plugin: 'sound', reason: 'crashed' },
     { plugin: 'mixer', reason: 'needOff' },
   ]);
-  expect(kernel.apiFor('logic')).toBeDefined();
+  expect(kernel.plugins.map(({ info }) => info.name)).toEqual(['logic']);
 });
 
 test('a plugin that only optionally needs a crashed plugin keeps running without it', async () => {
