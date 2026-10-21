@@ -45,8 +45,13 @@ function deliver(message: SentMessage, listeners: Listener[], reportError: Repor
   }
 }
 
+// A copy, so freezing it never freezes the sender's own object (03 §7).
+function frozenCopy(message: SentMessage): SentMessage {
+  return { ...message, data: freezeAll(structuredClone(message.data)) };
+}
+
 export function makeMessageBus(reportError: ReportError): MessageBus {
-  const listeners: Listener[] = [];
+  let listeners: Listener[] = [];
   const waiting: Waiting[] = [];
   let isDeliveryBooked = false;
   let isDelivering = false;
@@ -70,9 +75,7 @@ export function makeMessageBus(reportError: ReportError): MessageBus {
 
   return {
     send(message) {
-      // A copy, so freezing it never freezes the sender's own object (03 §7).
-      const data = freezeAll(structuredClone(message.data));
-      waiting.push({ message: { ...message, data }, isEcho: isDelivering });
+      waiting.push({ message: frozenCopy(message), isEcho: isDelivering });
       if (isDeliveryBooked || isDelivering) return;
       isDeliveryBooked = true;
       // Delivered after the sender's current step, never in the middle of another listener (03 §7).
@@ -82,8 +85,7 @@ export function makeMessageBus(reportError: ReportError): MessageBus {
       listeners.push({ name, hear, plugin });
     },
     removeListeners(plugin) {
-      const kept = listeners.filter((listener) => listener.plugin !== plugin);
-      listeners.splice(0, listeners.length, ...kept);
+      listeners = listeners.filter((listener) => listener.plugin !== plugin);
     },
   };
 }
