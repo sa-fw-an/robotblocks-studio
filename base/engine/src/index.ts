@@ -8,3 +8,4 @@ export type { EndReason, HeadlessInput, HeadlessOptions, HeadlessResult } from '
 export { LOOK_AHEAD_SECONDS } from './live-run';
 export type { EngineParts, RunStatus } from './live-run';
 export { formatTrace } from './trace';
+export type { Highlight } from './visual-queue';

@@ -1,0 +1,90 @@
+import { useEffect, useRef } from 'react';
+import type { PointerEvent as ReactPointerEvent } from 'react';
+import type { Position } from '@rbs/plugin-api';
+import type { BlockEditor } from './block-editor';
+import { makeGesture, movePinch, panBy, startPinch, turnWheel } from './pan-zoom';
+import type { Gesture } from './pan-zoom';
+import { followPress } from './pointer-press';
+import { toWorld } from './workspace-view';
+
+/** Opens the workspace menu at a point on the page (08 §7). */
+export function openWorkspaceMenu(editor: BlockEditor, at: Position): void {
+  const rect = editor.elements.workspace?.getBoundingClientRect();
+  const camera = editor.workspace.getState().camera;
+  const world = toWorld(camera, { x: at.x - (rect?.left ?? 0), y: at.y - (rect?.top ?? 0) });
+  editor.workspace.setState({ menu: { kind: 'workspace', at, world } });
+}
+
+// Clicking empty space closes menus and clears the selection (08 §8).
+function tapEmptySpace(editor: BlockEditor): void {
+  editor.workspace.setState({ menu: undefined, helpBlock: undefined, warningBlock: undefined });
+  editor.view.setState({ selection: [] });
+}
+
+// One finger or the mouse pans; a second finger makes it a pinch (08 §7, §13.1).
+function pressEmptySpace(editor: BlockEditor, gesture: Gesture, event: ReactPointerEvent): void {
+  const point = { x: event.clientX, y: event.clientY };
+  gesture.pointers.set(event.pointerId, point);
+  if (gesture.pointers.size > 1) {
+    startPinch(editor, gesture);
+    return;
+  }
+  let last = point;
+  followPress(event, {
+    onTap: () => {
+      tapEmptySpace(editor);
+    },
+    onLongPress: (at) => {
+      openWorkspaceMenu(editor, at);
+    },
+    onDragStart: () => undefined,
+    onDragMove: (moved) => {
+      panBy(editor, gesture, { x: moved.clientX - last.x, y: moved.clientY - last.y });
+      last = { x: moved.clientX, y: moved.clientY };
+    },
+    onDragEnd: () => undefined,
+    onDragCancel: () => undefined,
+  });
+}
+
+function followPointers(editor: BlockEditor, gesture: Gesture): () => void {
+  const move = (event: PointerEvent): void => {
+    if (!gesture.pointers.has(event.pointerId)) return;
+    gesture.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    movePinch(editor, gesture);
+  };
+  const lift = (event: PointerEvent): void => {
+    gesture.pointers.delete(event.pointerId);
+    if (gesture.pointers.size < 2) gesture.pinch = undefined;
+  };
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', lift);
+  window.addEventListener('pointercancel', lift);
+  return () => {
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', lift);
+    window.removeEventListener('pointercancel', lift);
+  };
+}
+
+/** Pan, pinch zoom, wheel zoom and the workspace menu on empty space. Gives the handler for a press there. */
+export function useWorkspaceGestures(editor: BlockEditor): (event: ReactPointerEvent) => void {
+  const gesture = useRef(makeGesture());
+  useEffect(() => followPointers(editor, gesture.current), [editor]);
+  useEffect(() => {
+    const element = editor.elements.workspace;
+    if (element === null) return undefined;
+    // React's own wheel listener is passive, so it could not stop the page from zooming.
+    const wheel = (event: WheelEvent): void => {
+      turnWheel(editor, event);
+    };
+    element.addEventListener('wheel', wheel, { passive: false });
+    return () => {
+      element.removeEventListener('wheel', wheel);
+    };
+  }, [editor]);
+  return (event) => {
+    if (event.button !== 0) return;
+    pressEmptySpace(editor, gesture.current, event);
+  };
+}

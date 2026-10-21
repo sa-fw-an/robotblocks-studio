@@ -1,0 +1,170 @@
+import { useEffect, useRef } from 'react';
+import type { KeyboardEvent } from 'react';
+import type { BlockId, Position } from '@rbs/plugin-api';
+import { useStore } from 'zustand';
+import { copyToClipboard, deleteBlocks, duplicateBlocks, pasteClipboard } from './block-actions';
+import type { BlockEditor } from './block-editor';
+import { goHome } from './pan-zoom';
+import { makeTidyStep } from './tidy-up';
+
+type MenuItem = { words: string; act: () => void };
+
+// What a menu item may depend on: the editor, and the block or the world point the menu is for.
+type MenuFor = { editor: BlockEditor; block: BlockId; world: Position };
+type MenuEntry = {
+  words: string;
+  isShown: (menu: MenuFor) => boolean;
+  act: (menu: MenuFor) => void;
+};
+
+function isRealBlock({ editor, block }: MenuFor): boolean {
+  const saved = editor.source.read().blocks[block];
+  return saved !== undefined && editor.findLook(saved.name) !== undefined;
+}
+
+function hasBlockBelow(menu: MenuFor): boolean {
+  return isRealBlock(menu) && menu.editor.source.read().blocks[menu.block]?.next !== undefined;
+}
+
+function always(): boolean {
+  return true;
+}
+
+function showHelp({ editor, block }: MenuFor): void {
+  editor.workspace.setState({ helpBlock: block });
+}
+
+function duplicateWithBelow({ editor, block }: MenuFor): void {
+  duplicateBlocks(editor, block, false);
+}
+
+function duplicateJustThis({ editor, block }: MenuFor): void {
+  duplicateBlocks(editor, block, true);
+}
+
+function copy({ editor, block }: MenuFor): void {
+  copyToClipboard(editor, block);
+}
+
+// The menu's Delete is the Delete key's: just this block, and the blocks below move up (08 §8).
+function deleteJustThis({ editor, block }: MenuFor): void {
+  deleteBlocks(editor, block, true);
+}
+
+// Items that don't apply are hidden, not greyed out, so the menu stays short (08 §10).
+const BLOCK_MENU: readonly MenuEntry[] = [
+  { words: 'editor.help', isShown: always, act: showHelp },
+  { words: 'editor.duplicate', isShown: always, act: duplicateWithBelow },
+  { words: 'editor.duplicateJustThis', isShown: hasBlockBelow, act: duplicateJustThis },
+  { words: 'editor.copy', isShown: isRealBlock, act: copy },
+  { words: 'editor.delete', isShown: always, act: deleteJustThis },
+];
+
+function hasClipboard({ editor }: MenuFor): boolean {
+  return editor.workspace.getState().clipboard !== undefined;
+}
+
+function paste({ editor, world }: MenuFor): void {
+  pasteClipboard(editor, world);
+}
+
+function tidyUp({ editor }: MenuFor): void {
+  const project = editor.source.read();
+  editor.source.apply(makeTidyStep(project, editor.layoutsFor(project)));
+}
+
+function home({ editor }: MenuFor): void {
+  goHome(editor);
+}
+
+function canUndo({ editor }: MenuFor): boolean {
+  return editor.source.canUndo();
+}
+
+function undo({ editor }: MenuFor): void {
+  editor.source.undo();
+}
+
+function canRedo({ editor }: MenuFor): boolean {
+  return editor.source.canRedo();
+}
+
+function redo({ editor }: MenuFor): void {
+  editor.source.redo();
+}
+
+const WORKSPACE_MENU: readonly MenuEntry[] = [
+  { words: 'editor.paste', isShown: hasClipboard, act: paste },
+  { words: 'editor.tidyUp', isShown: always, act: tidyUp },
+  { words: 'editor.home', isShown: always, act: home },
+  { words: 'editor.undo', isShown: canUndo, act: undo },
+  { words: 'editor.redo', isShown: canRedo, act: redo },
+];
+
+function moveFocus(event: KeyboardEvent<HTMLDivElement>): void {
+  const items = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')];
+  const index = items.findIndex((item) => item === document.activeElement);
+  const step = event.key === 'ArrowDown' ? 1 : -1;
+  items[(index + step + items.length) % items.length]?.focus();
+}
+
+// A normal list with arrow-key focus; Escape closes it (08 §10).
+function Menu(props: { label: string; at: Position; items: MenuItem[]; close: () => void }) {
+  const list = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    list.current?.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus();
+  }, []);
+  return (
+    <div
+      ref={list}
+      role="menu"
+      aria-label={props.label}
+      className="rbs-menu"
+      style={{ left: props.at.x, top: props.at.y }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') props.close();
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') moveFocus(event);
+      }}
+    >
+      {props.items.map((item) => (
+        <button
+          key={item.words}
+          type="button"
+          role="menuitem"
+          onClick={() => {
+            props.close();
+            item.act();
+          }}
+        >
+          {item.words}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** The block menu or the workspace menu, whichever is open (08 §7, §10). */
+export function OpenMenu(props: { editor: BlockEditor }) {
+  const { editor } = props;
+  const menu = useStore(editor.workspace, (state) => state.menu);
+  if (menu === undefined) return null;
+  const isBlock = menu.kind === 'block';
+  const menuFor: MenuFor = {
+    editor,
+    block: isBlock ? menu.block : '',
+    world: isBlock ? menu.at : menu.world,
+  };
+  const items = (isBlock ? BLOCK_MENU : WORKSPACE_MENU)
+    .filter((entry) => entry.isShown(menuFor))
+    .map((entry) => ({
+      words: editor.findText(entry.words),
+      act: () => {
+        entry.act(menuFor);
+      },
+    }));
+  const close = (): void => {
+    editor.workspace.setState({ menu: undefined });
+  };
+  const label = editor.findText(isBlock ? 'editor.blockMenu' : 'editor.workspaceMenu');
+  return <Menu label={label} at={menu.at} items={items} close={close} />;
+}

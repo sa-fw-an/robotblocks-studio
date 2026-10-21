@@ -1,0 +1,180 @@
+import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import type { Kernel } from '@rbs/kernel';
+import { PLUGIN_API_VERSION, defineBlock } from '@rbs/plugin-api';
+import type {
+  BlockId,
+  PlainValue,
+  PluginContents,
+  Project,
+  ProjectBlock,
+  Stack,
+  Value,
+} from '@rbs/plugin-api';
+import { createProgram } from '@rbs/program';
+import type { Program } from '@rbs/program';
+import { connectProgram } from '../src/index';
+import type { ProjectSource } from '../src/index';
+
+function giveZero(): Value {
+  return 0;
+}
+
+function giveNo(): boolean {
+  return false;
+}
+
+const NUMBER_SLOT = { type: 'number', default: 0 } as const;
+
+// One block of every shape, with slots of several types and one "belongs inside" hint.
+const TOY_BLOCKS = [
+  defineBlock({ name: 'start', palette: 'moves', shape: 'start', trigger: 'play' }),
+  defineBlock({
+    name: 'action',
+    palette: 'moves',
+    shape: 'start',
+    trigger: 'call',
+    slots: { name: { type: 'text', default: 'jump' } },
+  }),
+  defineBlock({ name: 'step', palette: 'moves', shape: 'command', slots: { far: NUMBER_SLOT } }),
+  defineBlock({
+    name: 'say',
+    palette: 'moves',
+    shape: 'command',
+    slots: { words: { type: 'text', default: 'hi' } },
+  }),
+  defineBlock({
+    name: 'repeat',
+    palette: 'moves',
+    shape: 'holder',
+    mouths: ['do'],
+    slots: { times: { type: 'number', default: 4 } },
+    run: () => undefined,
+  }),
+  defineBlock({
+    name: 'if-else',
+    palette: 'moves',
+    shape: 'holder',
+    mouths: ['then', 'else'],
+    slots: { test: { type: 'yes-no', default: false } },
+    run: () => undefined,
+  }),
+  defineBlock({ name: 'stop', palette: 'moves', shape: 'end', run: () => undefined }),
+  defineBlock({
+    name: 'forever',
+    palette: 'moves',
+    shape: 'end',
+    mouths: ['do'],
+    run: () => undefined,
+  }),
+  defineBlock({
+    name: 'tag',
+    palette: 'moves',
+    shape: 'command',
+    belongsInside: ['toy.repeat'],
+  }),
+  defineBlock({
+    name: 'plus',
+    palette: 'sums',
+    shape: 'value',
+    gives: 'number',
+    slots: { left: NUMBER_SLOT, right: NUMBER_SLOT },
+    run: giveZero,
+  }),
+  defineBlock({ name: 'word', palette: 'sums', shape: 'value', gives: 'text', run: giveZero }),
+  defineBlock({
+    name: 'both',
+    palette: 'sums',
+    shape: 'yes-no',
+    slots: { left: { type: 'yes-no', default: false }, right: { type: 'yes-no', default: false } },
+    run: giveNo,
+  }),
+  defineBlock({
+    name: 'sum',
+    palette: 'sums',
+    shape: 'value',
+    gives: 'number',
+    slots: { items: { type: 'number', default: 0, many: { min: 2, max: 4, count: 2 } } },
+    run: giveZero,
+  }),
+];
+
+const TOY_CONTENTS: PluginContents = {
+  blocks: TOY_BLOCKS,
+  palettes: [
+    { name: 'moves', color: 'moves' },
+    { name: 'sums', color: 'sums' },
+  ],
+  colors: { moves: 'orange', sums: 'pink' },
+};
+
+export const TOY_TEXT = {
+  toy: {
+    title: 'Toys',
+    palettes: { moves: 'Moves', sums: 'Sums' },
+    errors: { tooFar: 'That is too far.' },
+    start: { label: 'start', help: 'Starts on Play.' },
+    step: { label: 'step', slots: { far: 'far' }, help: 'Steps forward.' },
+    say: { label: 'say', slots: { words: 'words' }, help: 'Says words.' },
+    repeat: { label: 'repeat', slots: { times: 'times' }, help: 'Repeats.' },
+    'if-else': { label: 'if', mouths: { then: 'then', else: 'else' }, help: 'Chooses.' },
+    stop: { label: 'stop', help: 'Stops.' },
+    forever: { label: 'forever', help: 'Forever.' },
+    tag: { label: 'tag', help: 'Works best inside repeat.' },
+    plus: { label: '+', slots: { left: 'left', right: 'right' }, help: 'Adds.' },
+    word: { label: 'word', help: 'A word.' },
+    both: { label: 'and', slots: { left: 'left', right: 'right' }, help: 'Both.' },
+    sum: { label: 'sum', slots: { items: 'items' }, help: 'Adds them all.' },
+  },
+};
+
+export function startToys(): Promise<Kernel> {
+  const info = {
+    name: 'toy',
+    version: 1,
+    api: PLUGIN_API_VERSION,
+    title: 'toy.title',
+    description: 'toy.description',
+    needs: [],
+  };
+  return startPlugins({
+    catalog: [{ info, load: () => Promise.resolve(TOY_CONTENTS) }],
+    chosen: ['toy'],
+    base: makeBaseStandIns(),
+    reportError: (error) => {
+      throw error;
+    },
+  });
+}
+
+/** A hand-built project: the blocks, and each stack's top and position, in stack order. */
+export function makeToyProject(blocks: Record<BlockId, ProjectBlock>, stacks: Stack[]): Project {
+  return {
+    format: 1,
+    id: 'toys',
+    title: '',
+    created: '',
+    modified: '',
+    app: '0.1.0',
+    plugins: [{ name: 'toy', version: 1 }],
+    settings: {},
+    pluginData: {},
+    assets: [],
+    stacks,
+    blocks,
+  };
+}
+
+export type ToyWorld = { kernel: Kernel; program: Program; source: ProjectSource };
+
+export async function makeToyWorld(project: Project): Promise<ToyWorld> {
+  const kernel = await startToys();
+  const setup = {
+    plugins: [{ name: 'toy', version: 1, upgrades: [] }],
+    findBlock: (fullName: string) => kernel.registry.blocks.get(fullName),
+    send: (name: string, data: PlainValue) => {
+      kernel.messages.send(name, data);
+    },
+  };
+  const program = createProgram(setup, project);
+  return { kernel, program, source: connectProgram(program, kernel.messages) };
+}

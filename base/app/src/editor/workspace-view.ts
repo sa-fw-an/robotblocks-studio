@@ -1,0 +1,78 @@
+import type { BlockId, Position } from '@rbs/plugin-api';
+import { createStore } from 'zustand/vanilla';
+import type { StoreApi } from 'zustand/vanilla';
+import type { LooseBlocks } from './block-steps';
+import type { StackLayout } from './layout-types';
+import type { MovingBlocks } from './moving-blocks';
+import type { SpotTarget } from './spot-targets';
+
+// Zoom goes from 25% to 300% (08 §7).
+const MIN_ZOOM = 0.25;
+const MAX_ZOOM = 3;
+
+/** Pan and zoom. A world point shows on screen at `world * zoom + (x, y)`, inside the workspace (08 §7). */
+export type Camera = { x: number; y: number; zoom: number };
+
+/** A drag in progress. It lives only in the view: the project changes on the drop, as one edit step (08 §3). */
+export type DragState = {
+  moving: MovingBlocks;
+  // The moving blocks laid out on their own, at 0, 0.
+  chunk: StackLayout;
+  // From the moving blocks' top-left corner to the pointer, in world px.
+  grab: Position;
+  // The pointer on the page, in screen px.
+  pointer: Position;
+  targets: SpotTarget[];
+  target: SpotTarget | undefined;
+  isOverTrash: boolean;
+  isTouch: boolean;
+};
+
+/** The open block menu, or the workspace menu, at a point on the page (08 §7, §10). */
+type MenuState =
+  | { kind: 'block'; block: BlockId; at: Position }
+  | { kind: 'workspace'; at: Position; world: Position };
+
+/** The workspace's own view state: memory only, never in the project, never undone (08 §3). */
+type WorkspaceView = {
+  camera: Camera;
+  drag: DragState | undefined;
+  menu: MenuState | undefined;
+  helpBlock: BlockId | undefined;
+  // A block whose "belongs inside" badge was tapped, so its message shows.
+  warningBlock: BlockId | undefined;
+  isTrashOpen: boolean;
+  clipboard: LooseBlocks | undefined;
+};
+
+export type WorkspaceViewStore = StoreApi<WorkspaceView>;
+
+export function makeWorkspaceView(): WorkspaceViewStore {
+  return createStore<WorkspaceView>()(() => ({
+    camera: { x: 0, y: 0, zoom: 1 },
+    drag: undefined,
+    menu: undefined,
+    helpBlock: undefined,
+    warningBlock: undefined,
+    isTrashOpen: false,
+    clipboard: undefined,
+  }));
+}
+
+/** The zoom, kept between 25% and 300%. */
+export function limitZoom(zoom: number): number {
+  return Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom));
+}
+
+/** Zooms so the world point under `around` (workspace px) stays where it is (08 §7). */
+export function zoomAround(camera: Camera, around: Position, zoom: number): Camera {
+  const newZoom = limitZoom(zoom);
+  const worldX = (around.x - camera.x) / camera.zoom;
+  const worldY = (around.y - camera.y) / camera.zoom;
+  return { x: around.x - worldX * newZoom, y: around.y - worldY * newZoom, zoom: newZoom };
+}
+
+/** The world point under a point in the workspace (workspace px). */
+export function toWorld(camera: Camera, point: Position): Position {
+  return { x: (point.x - camera.x) / camera.zoom, y: (point.y - camera.y) / camera.zoom };
+}

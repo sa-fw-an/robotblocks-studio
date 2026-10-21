@@ -1,0 +1,117 @@
+// @vitest-environment happy-dom
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
+import { makeToyProject } from './editor-test-base';
+import { mountEditor } from './editor-mount';
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
+
+// start → [a1, a2]; a misplaced tag t1 on its own.
+const project = makeToyProject(
+  {
+    go: { name: 'toy.start', inside: { do: 'a1' } },
+    a1: { name: 'toy.step', slots: { far: 1 }, next: 'a2' },
+    a2: { name: 'toy.say', slots: { words: 'hi' } },
+    t1: { name: 'toy.tag' },
+  },
+  [
+    { top: 'go', x: 0, y: 0 },
+    { top: 't1', x: 400, y: 0 },
+  ],
+);
+
+function block(name: string): HTMLElement {
+  return within(screen.getByRole('tree', { name: 'Workspace' })).getByRole('treeitem', { name });
+}
+
+test('right-clicking a block opens its menu; Delete removes just that block', async () => {
+  const mounted = await mountEditor(project);
+
+  fireEvent.contextMenu(block('step 1'), { clientX: 20, clientY: 20 });
+  fireEvent.click(
+    within(screen.getByRole('menu', { name: 'Block menu' })).getByRole('menuitem', {
+      name: 'Delete',
+    }),
+  );
+
+  expect(mounted.source.read().blocks.a1).toBeUndefined();
+  expect(mounted.source.read().blocks.go?.inside?.do).toBe('a2');
+});
+
+test('Duplicate copies the block and the blocks below it as one new stack', async () => {
+  const mounted = await mountEditor(project);
+
+  fireEvent.contextMenu(block('step 1'), { clientX: 20, clientY: 20 });
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Duplicate' }));
+
+  const project2 = mounted.source.read();
+  expect(Object.keys(project2.blocks)).toHaveLength(6);
+  expect(project2.stacks).toHaveLength(3);
+});
+
+test('a long press opens the block menu, for touch', async () => {
+  vi.useFakeTimers();
+  await mountEditor(project);
+
+  fireEvent.pointerDown(block('say hi'), {
+    pointerId: 3,
+    pointerType: 'touch',
+    button: 0,
+    clientX: 5,
+    clientY: 5,
+  });
+  act(() => {
+    vi.advanceTimersByTime(600);
+  });
+
+  expect(screen.getByRole('menu', { name: 'Block menu' })).toBeTruthy();
+});
+
+test('copy and paste in the workspace add a copy with new ids as one edit step', async () => {
+  const mounted = await mountEditor(project);
+  fireEvent.contextMenu(block('say hi'), { clientX: 20, clientY: 20 });
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Copy' }));
+
+  fireEvent.contextMenu(screen.getByRole('tree', { name: 'Workspace' }), {
+    clientX: 300,
+    clientY: 300,
+  });
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Paste' }));
+
+  const pasted = mounted.source.read().stacks.at(-1);
+  expect(pasted).toMatchObject({ x: 300, y: 300 });
+  expect(pasted?.top).not.toBe('a2');
+});
+
+test('tapping a slot opens the place for its picker', async () => {
+  const mounted = await mountEditor(project);
+
+  fireEvent.click(screen.getByRole('button', { name: 'far: 1' }));
+
+  expect(mounted.editor.view.getState().openPicker).toEqual({ block: 'a1', slot: 'far' });
+  expect(screen.getByTestId('picker-mount').dataset.slotType).toBe('number');
+});
+
+test('a "belongs inside" block shows a warning badge with its message', async () => {
+  await mountEditor(project);
+
+  fireEvent.click(
+    within(block('tag')).getByRole('button', { name: 'This works best inside a repeat block.' }),
+  );
+
+  expect(screen.getByRole('dialog', { name: 'Warning' }).textContent).toContain(
+    'works best inside a repeat',
+  );
+});
+
+test('Help shows the block help from its plugin text', async () => {
+  await mountEditor(project);
+
+  fireEvent.contextMenu(block('say hi'), { clientX: 20, clientY: 20 });
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Help' }));
+
+  expect(screen.getByRole('dialog', { name: 'Help' }).textContent).toContain('Says words.');
+});

@@ -56,6 +56,7 @@ export async function runHeadless(
     ...parts,
     sendMessage: (message) => messages.push(message),
     pauseRun: () => undefined,
+    bookHighlight: () => undefined,
   });
   await prepareRun(state);
   startPlayRun(state, options.seed, true);

@@ -30,6 +30,8 @@ function freeBlocks(live: LiveRun): number {
 
 function beginRun(live: LiveRun): void {
   live.status = 'running';
+  // Thread ids start again at 1, so an old run's highlights must not reach the new one.
+  live.visuals.booked = [];
   // Run time 0 is clock now plus the look-ahead (07 §3.2).
   live.offset = live.runClock.now() + LOOK_AHEAD_SECONDS;
   live.state.blocksAllowed = freeBlocks(live);
@@ -46,6 +48,7 @@ export function stop(live: LiveRun): void {
     plugin.contents.run?.stopped?.(live.state.apiFor(plugin.name));
   }
   live.status = 'stopped';
+  live.visuals.booked = [];
   live.parts.timer.stop();
   sendRunMessage(live.state, 'run.stopped', {});
 }

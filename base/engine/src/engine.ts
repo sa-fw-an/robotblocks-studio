@@ -11,7 +11,10 @@ import {
   triggerFromOutside,
 } from './live-controls';
 import type { EngineParts, LiveRun, RunStatus } from './live-run';
+import { dueRunTime } from './live-run';
 import { endThreadsOnRemovedBlocks } from './program-edits';
+import { bookHighlight, makeVisualQueue, takeDueHighlights } from './visual-queue';
+import type { Highlight } from './visual-queue';
 
 export type Engine = {
   status(): RunStatus;
@@ -27,6 +30,8 @@ export type Engine = {
   trigger: EngineApi['trigger'];
   // The Program calls this after every edit step (06 §14).
   checkRunningBlocks(): void;
+  // The App calls this on every screen frame and draws what it gets (07 §5).
+  takeDueHighlights(): Highlight[];
   time: TimeApi;
 };
 
@@ -37,6 +42,9 @@ function createLiveRun(parts: EngineParts): LiveRun {
       pauseRun: () => {
         pause(live);
       },
+      bookHighlight: (runTime, highlight) => {
+        bookHighlight(live.visuals, runTime, highlight);
+      },
     }),
     parts,
     status: 'stopped',
@@ -46,6 +54,7 @@ function createLiveRun(parts: EngineParts): LiveRun {
     pausedAt: 0,
     slowSeconds: undefined,
     lastSlowStep: -Infinity,
+    visuals: makeVisualQueue(),
     runNumber: 0,
   };
   return live;
@@ -86,6 +95,7 @@ export function createEngine(parts: EngineParts): Engine {
     checkRunningBlocks: () => {
       endThreadsOnRemovedBlocks(live.state);
     },
+    takeDueHighlights: () => takeDueHighlights(live.visuals, dueRunTime(live)),
     time: makeTimeApi(live),
   };
 }
