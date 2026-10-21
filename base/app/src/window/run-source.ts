@@ -1,11 +1,11 @@
 import type { Engine, RunStatus } from '@rbs/engine';
 import type { Kernel } from '@rbs/kernel';
-import type { BlockDefinition, Project } from '@rbs/plugin-api';
+import type { BlockDefinition, BlockId, Project } from '@rbs/plugin-api';
 
 /** The parts of the Engine the run controls use (06 §11). */
 export type RunEngine = Pick<
   Engine,
-  'play' | 'stop' | 'pause' | 'resume' | 'step' | 'setSlow' | 'status'
+  'play' | 'stop' | 'pause' | 'resume' | 'step' | 'setSlow' | 'status' | 'clickStack'
 >;
 
 /** What the run controls show: the run's status, and the seed of the last run (06 §10). */
@@ -19,6 +19,8 @@ export type RunSource = {
   play: () => Promise<boolean>;
   /** Step starts a run when stopped, so it picks a seed as Play does (06 §11). */
   step: () => Promise<void>;
+  /** Runs one stack, as a tap on it does. When stopped it starts a run, so it picks a seed as Play does (06 §3). */
+  runStack: (top: BlockId) => Promise<void>;
 };
 
 /** What `connectRun` needs: the Engine, the base's messages, the project, and the block definitions. */
@@ -50,6 +52,11 @@ function hasPlayStack(parts: RunParts): boolean {
   });
 }
 
+// The buttons never guess: the status is read again whenever the Engine says it changed (09 §5).
+function followStatus(parts: RunParts, onChange: () => void): void {
+  for (const name of RUN_MESSAGES) parts.messages.on(name, onChange);
+}
+
 /** Joins the Engine and its run messages into the one run source the window's parts share. */
 export function connectRun(parts: RunParts): RunSource {
   let view: RunView = { status: parts.engine.status() };
@@ -58,16 +65,17 @@ export function connectRun(parts: RunParts): RunSource {
     view = next;
     for (const listener of listeners) listener();
   }
-  // The buttons never guess: the status is read again whenever the Engine says it changed (09 §5).
-  for (const name of RUN_MESSAGES) {
-    parts.messages.on(name, () => {
-      update({ ...view, status: parts.engine.status() });
-    });
-  }
+  followStatus(parts, () => {
+    update({ ...view, status: parts.engine.status() });
+  });
   function startWithSeed(): number {
     const seed = chooseSeed(parts.readProject());
     update({ ...view, seed });
     return seed;
+  }
+  // The Engine uses the seed only when the call starts a run (06 §3, §11).
+  function seedForJoining(): number {
+    return view.status === 'stopped' ? startWithSeed() : (view.seed ?? 0);
   }
   return {
     read: () => view,
@@ -83,9 +91,10 @@ export function connectRun(parts: RunParts): RunSource {
       return true;
     },
     async step() {
-      // The Engine uses the seed only when Step starts a run (06 §11).
-      const seed = view.status === 'stopped' ? startWithSeed() : (view.seed ?? 0);
-      await parts.engine.step(seed);
+      await parts.engine.step(seedForJoining());
+    },
+    async runStack(top) {
+      await parts.engine.clickStack(top, seedForJoining());
     },
   };
 }

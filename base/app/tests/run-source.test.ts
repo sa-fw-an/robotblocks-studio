@@ -79,3 +79,16 @@ test('Step while stopped picks a seed; Step while paused keeps the run going', a
     ['step', 7],
   ]);
 });
+
+test('a tapped stack starts a run with a seed, and joins a running one with the same seed', async () => {
+  const { run, calls } = setUp(makeStartProject({ app: { seed: 7 } }));
+
+  await run.runStack('top');
+  await run.runStack('top');
+
+  expect(calls).toEqual([
+    ['clickStack', 'top', 7],
+    ['clickStack', 'top', 7],
+  ]);
+  expect(run.read().seed).toBe(7);
+});
