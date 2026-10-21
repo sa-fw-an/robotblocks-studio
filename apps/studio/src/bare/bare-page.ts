@@ -54,7 +54,7 @@ function addRunButtons(base: Base, page: Page): void {
     base.engine.resume();
   });
   addButton(page.controls, words.step, () => {
-    base.engine.step();
+    void base.engine.step(SEED);
   });
   addButton(page.controls, words.stop, () => {
     base.engine.stop();
