@@ -69,3 +69,17 @@ test('dragging a block out of the palette onto the workspace adds it there', asy
 
   expect(mounted.source.read().stacks).toEqual([expect.objectContaining({ x: 200, y: 150 })]);
 });
+
+test('a drag that ends on its own palette block adds no block', async () => {
+  const mounted = await mountEditor(emptyProject);
+  const button = screen.getByRole('button', { name: 'step' });
+  const pointer = { pointerId: 2, pointerType: 'mouse', button: 0 };
+
+  // The palette is left of the workspace, which starts at x = 0 in these tests.
+  fireEvent.pointerDown(button, { ...pointer, clientX: -20, clientY: 0 });
+  fireEvent.pointerMove(window, { ...pointer, clientX: -10, clientY: 0 });
+  fireEvent.pointerUp(window, { ...pointer, clientX: -19, clientY: 0 });
+  fireEvent.click(button);
+
+  expect(Object.keys(mounted.source.read().blocks)).toHaveLength(0);
+});

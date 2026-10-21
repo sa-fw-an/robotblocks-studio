@@ -88,6 +88,17 @@ test('a short press is a tap: it runs the stack and moves nothing', async () => 
   expect(mounted.source.canUndo()).toBe(false);
 });
 
+test('a press whose pointerup was lost does not block the next press', async () => {
+  const mounted = await mountEditor(makeProject());
+  const mouse = { pointerId: 1, pointerType: 'mouse', button: 0, isPrimary: true };
+
+  fireEvent.pointerDown(block('say hi'), { ...mouse, clientX: 0, clientY: 0 });
+  fireEvent.pointerDown(block('say hi'), { ...mouse, clientX: 0, clientY: 0 });
+  fireEvent.pointerUp(window, { ...mouse, clientX: 0, clientY: 0 });
+
+  expect(mounted.ranStacks).toEqual(['go']);
+});
+
 test('blocks dropped on the trash are deleted, and Restore puts them back', async () => {
   const mounted = await mountEditor(makeProject());
 

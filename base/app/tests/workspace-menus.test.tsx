@@ -70,6 +70,20 @@ test('a long press opens the block menu, for touch', async () => {
   expect(screen.getByRole('menu', { name: 'Block menu' })).toBeTruthy();
 });
 
+test('a pinch on empty space never opens the workspace menu, however long it lasts', async () => {
+  vi.useFakeTimers();
+  await mountEditor(project);
+  const finger = { pointerType: 'touch', button: 0, clientY: 300 };
+
+  fireEvent.pointerDown(screen.getByRole('tree'), { ...finger, pointerId: 5, clientX: 300 });
+  fireEvent.pointerDown(screen.getByRole('tree'), { ...finger, pointerId: 6, clientX: 400 });
+  act(() => {
+    vi.advanceTimersByTime(600);
+  });
+
+  expect(screen.queryByRole('menu')).toBeNull();
+});
+
 test('copy and paste in the workspace add a copy with new ids as one edit step', async () => {
   const mounted = await mountEditor(project);
   fireEvent.contextMenu(block('say hi'), { clientX: 20, clientY: 20 });

@@ -4,7 +4,7 @@ import type { Position } from '@rbs/plugin-api';
 import type { BlockEditor } from './block-editor';
 import { makeGesture, movePinch, panBy, startPinch, turnWheel } from './pan-zoom';
 import type { Gesture } from './pan-zoom';
-import { followPress } from './pointer-press';
+import { cancelPress, followPress } from './pointer-press';
 import { toWorld } from './workspace-view';
 
 /** Opens the workspace menu at a point on the page (08 §7). */
@@ -26,6 +26,8 @@ function pressEmptySpace(editor: BlockEditor, gesture: Gesture, event: ReactPoin
   const point = { x: event.clientX, y: event.clientY };
   gesture.pointers.set(event.pointerId, point);
   if (gesture.pointers.size > 1) {
+    // The first finger's press ends, so its long-press timer can't open a menu mid-pinch.
+    cancelPress();
     startPinch(editor, gesture);
     return;
   }
