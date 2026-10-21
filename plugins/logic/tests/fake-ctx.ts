@@ -179,7 +179,11 @@ function otherParts(record: FakeRecord, setup: FakeSetup) {
     },
     startThread: () => notInThisFake('startThread'),
     stopThread: () => notInThisFake('stopThread'),
-    program: { read: () => project, apply: () => notInThisFake('edit steps') },
+    program: {
+      read: () => project,
+      apply: () => notInThisFake('edit steps'),
+      findSlotValues: () => notInThisFake('slot values'),
+    },
     pause: () => {
       record.pauseCount++;
     },
