@@ -1,6 +1,7 @@
 import type { Clock } from '@rbs/plugin-api';
 import type { WakeUpTimer } from './clock';
 import type { EngineState, RunMessage, RunParts } from './engine-state';
+import type { VisualQueue } from './visual-queue';
 
 export const LOOK_AHEAD_SECONDS = 0.1; // 07 §4.1
 
@@ -25,6 +26,7 @@ export type LiveRun = {
   pausedAt: number;
   slowSeconds: number | undefined;
   lastSlowStep: number;
+  visuals: VisualQueue;
   // Goes up on every Stop and click, so a start still waiting for `prepare` knows it was cancelled.
   runNumber: number;
 };
@@ -41,4 +43,9 @@ export function runTimeNow(live: LiveRun): number {
 // The horizon: the run time of clock now plus the look-ahead (07 §4.1).
 export function horizonRunTime(live: LiveRun): number {
   return runClockNow(live) + LOOK_AHEAD_SECONDS - live.offset;
+}
+
+// Due once the clock passes its time plus the output delay, so the picture waits for the sound (07 §5).
+export function dueRunTime(live: LiveRun): number {
+  return runClockNow(live) - live.runClock.outputDelay() - live.offset;
 }

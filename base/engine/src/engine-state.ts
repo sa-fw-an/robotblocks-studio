@@ -10,6 +10,7 @@ import type {
 } from '@rbs/plugin-api';
 import { createRandom } from './random';
 import type { Thread } from './thread';
+import type { Highlight } from './visual-queue';
 
 export type EnginePlugin = {
   name: string;
@@ -35,6 +36,8 @@ export type EngineState = RunParts & {
   sendMessage(message: RunMessage): void;
   // Called by a breakpoint block. A headless run never pauses.
   pauseRun(): void;
+  // A headless run has no screen, so it books nothing (07 §5).
+  bookHighlight(runTime: number, highlight: Highlight): void;
   blocks: Map<string, FoundBlock>;
   outsideTriggers: Set<string>;
   memories: Map<string, PluginMemory>;
@@ -51,7 +54,7 @@ export type EngineState = RunParts & {
   failureCounts: Map<string, number>;
 };
 
-type StateParts = RunParts & Pick<EngineState, 'sendMessage' | 'pauseRun'>;
+type StateParts = RunParts & Pick<EngineState, 'sendMessage' | 'pauseRun' | 'bookHighlight'>;
 
 function listBlocks(plugins: readonly EnginePlugin[]): Map<string, FoundBlock> {
   const blocks = new Map<string, FoundBlock>();
