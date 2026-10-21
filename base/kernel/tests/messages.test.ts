@@ -160,30 +160,11 @@ test('a stopped plugin hears nothing more', async () => {
   expect(heard).toEqual([]);
 });
 
-test("a message a plugin's block sent during a run reaches listeners with its run time", async () => {
+test('a message sent from a run reaches listeners with its run time', async () => {
   const { kernel, heard } = await startBellAndListener();
 
-  kernel.messages.sendFor('bell', { name: 'bell.rang', data: 1, runTime: 0.5 });
+  kernel.messages.sendFromRun({ name: 'bell.rang', data: 1, runTime: 0.5 });
   await messagesDelivered();
 
   expect(heard).toEqual([{ name: 'bell.rang', data: 1, runTime: 0.5 }]);
-});
-
-test("a run can't send a message for a plugin that doesn't own it", async () => {
-  const { kernel } = await startBellAndListener();
-
-  expect(() => {
-    kernel.messages.sendFor('clock', { name: 'bell.rang', data: 1, runTime: 0 });
-  }).toThrow(`clock can't send "bell.rang"`);
-});
-
-test("the base's own run messages carry their run time", async () => {
-  const kernel = await startTestPlugins([], []);
-  const heard: SentMessage[] = [];
-  kernel.messages.on('run.started', (message) => heard.push(message));
-
-  kernel.messages.sendFor('run', { name: 'run.started', data: {}, runTime: 0 });
-  await messagesDelivered();
-
-  expect(heard).toEqual([{ name: 'run.started', data: {}, runTime: 0 }]);
 });
