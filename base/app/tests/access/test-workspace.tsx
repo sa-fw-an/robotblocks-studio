@@ -13,7 +13,7 @@ import {
 import { AccessProvider } from '../../src/access/access-provider';
 import { makeAnnouncer } from '../../src/access/announcer';
 import { LiveRegions } from '../../src/access/live-regions';
-import { makeFakeRules } from './fake-rules';
+import { makeFakeDeleteStep, makeFakeRules } from './fake-rules';
 import { startSeaProject } from './sea-project';
 
 // A plain stand-in for the editor's drawing: each part spreads the keyboard props on itself.
@@ -92,6 +92,9 @@ export async function renderWorkspace(project?: Project) {
   const ran: BlockId[] = [];
   const actions = {
     runStack: (top: BlockId) => ran.push(top),
+    deleteBlock: (block: BlockId) => {
+      source.apply(makeFakeDeleteStep(source.read(), block));
+    },
     openBlockMenu: () => undefined,
     focusPalettes: () => {
       screen.getByRole('button', { name: 'swim' }).focus();

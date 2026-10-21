@@ -48,7 +48,8 @@ function movingId(moving: Moving): BlockId {
   return moving.kind === 'blocks' ? moving.top : 'new1';
 }
 
-function makeDeleteStep(project: Project, block: BlockId): EditStep {
+/** The step the Delete key's editor action applies: the block goes, the blocks below move up. */
+export function makeFakeDeleteStep(project: Project, block: BlockId): EditStep {
   const found = project.blocks[block];
   if (found === undefined) throw new Error(`${block} doesn't exist`);
   const changes: Change[] = [...unlink(project, block, found.next)];
@@ -58,7 +59,7 @@ function makeDeleteStep(project: Project, block: BlockId): EditStep {
   const removed = structuredClone(found);
   delete removed.next;
   changes.push({ kind: 'removeBlock', id: block, block: removed });
-  return { label: 'Delete swim', source: 'user', changes, focus: [] };
+  return { label: 'editor.steps.delete', source: 'user', changes, focus: [] };
 }
 
 /** Edit rules for single blocks with nothing below them, enough to test the keyboard. */
@@ -87,6 +88,5 @@ export function makeFakeRules(): EditRules & { madeSteps: EditStep[] } {
       madeSteps.push(step);
       return step;
     },
-    makeDeleteStep,
   };
 }

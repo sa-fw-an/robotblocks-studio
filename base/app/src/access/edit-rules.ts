@@ -10,13 +10,13 @@ export type EditRules = {
   findSpots(project: Project, moving: Moving): Spot[];
   /** The one edit step that drops the moving blocks on a spot, or undefined when they would stay where they are (08 §6.4). */
   makeMoveStep(project: Project, moving: Moving, spot: Spot): EditStep | undefined;
-  /** The one edit step that deletes a block with its mouths and slots; the blocks below move up (08 §8). */
-  makeDeleteStep(project: Project, block: BlockId): EditStep;
 };
 
 /** Editor actions a key starts but the keyboard layer doesn't do itself (08 §13.3). */
 export type EditorActions = {
   runStack(top: BlockId): void;
+  /** Deletes a block with its mouths and slots as one edit step, into the trash; the blocks below move up (08 §8, §9). */
+  deleteBlock(block: BlockId): void;
   openBlockMenu(block: BlockId): void;
   focusPalettes(): void;
 };
