@@ -67,6 +67,14 @@ test('a broken zip is damaged', () => {
   expect(problemOf(() => readSaveFile(new Uint8Array([0x50, 0x4b, 1, 2, 3])))).toBe('damaged');
 });
 
+test('a zip whose packed data is broken is damaged', () => {
+  const zip = zipSync({ 'project.json': strToU8('{"format": 1}'.repeat(50)) });
+  const dataStart = 30 + 'project.json'.length;
+  zip.fill(0xff, dataStart, dataStart + 4);
+
+  expect(problemOf(() => readSaveFile(zip))).toBe('damaged');
+});
+
 test('a zip with a path that climbs out of its folder is refused before unpacking', () => {
   const zip = zipSync({ 'project.json': strToU8('{}'), '../evil.wav': BELL_BYTES });
 
