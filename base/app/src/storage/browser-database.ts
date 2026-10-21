@@ -1,7 +1,7 @@
 import { STORE_NAMES } from './database';
 import type { Database, StoreName, Write } from './database';
 
-const DATABASE_VERSION = 1;
+const DATABASE_VERSION = 2; // 2 added the appState store
 
 function finished(request: IDBRequest): Promise<unknown> {
   return new Promise((resolve, reject) => {
