@@ -3,7 +3,6 @@ import { useContext } from 'react';
 import type { PickerProps, PlainValue } from '@rbs/plugin-api';
 import { ChoiceList } from './choice-list';
 import type { Choice } from './choice-list';
-import { MUTED_STYLE } from './picker-styles';
 import { PickerWordsContext } from './picker-words';
 
 /** A quick pick for a file slot: an asset's id and its name to show. The slot saves only the id. */
@@ -25,7 +24,8 @@ function pickedAsset(value: PlainValue): string | undefined {
 export function FileChooser(props: PickerProps) {
   const { findText } = useContext(PickerWordsContext);
   const choices = props.quickPicks.flatMap((pick) => readFileChoice(pick) ?? []);
-  if (choices.length === 0) return <p style={MUTED_STYLE}>{findText('pickers.noFiles')}</p>;
+  if (choices.length === 0)
+    return <p className="rbs-picker-muted">{findText('pickers.noFiles')}</p>;
   return (
     <ChoiceList
       label={findText('pickers.files')}

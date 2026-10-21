@@ -1,0 +1,96 @@
+/* The pickers' looks. Colours come only from the theme's CSS variables (08 §11, 09 §8). */
+
+/* The backdrop sits over the workspace and takes the closing tap; the panel sits over it (08 §11.2). */
+.rbs-picker-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.rbs-picker-panel {
+  position: fixed;
+  z-index: 1001;
+  padding: 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+  background: var(--ui-panel);
+  color: var(--ui-text);
+}
+
+/* Touch targets are at least 44 px on screen (08 §13.1). */
+.rbs-picker-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font: inherit;
+}
+
+.rbs-picker-button.is-picked {
+  border: 2px solid var(--ui-accent);
+}
+
+.rbs-picker-button:focus-visible,
+.rbs-picker-input:focus-visible {
+  outline: 3px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+
+.rbs-picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rbs-picker-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rbs-picker-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.rbs-picker-input {
+  width: 8em;
+  min-height: 44px;
+  border: 1px solid var(--ui-border);
+  border-radius: 4px;
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font: inherit;
+}
+
+.rbs-picker-problem {
+  margin: 0;
+  color: var(--ui-error);
+}
+
+.rbs-picker-muted {
+  margin: 0;
+  color: var(--ui-muted);
+}
+
+/* The wheel is twice its ring's outer radius; the middle sits inside the ring (wheel.tsx RING). */
+.rbs-wheel {
+  position: relative;
+  width: 280px;
+  height: 280px;
+}
+
+.rbs-wheel-middle {
+  position: absolute;
+  inset: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

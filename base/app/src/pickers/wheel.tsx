@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import { themeColor } from './picker-styles';
 import { useRovingFocus } from './roving-focus';
 import { wedgeMiddle, wedgePath } from './wedge-shape';
@@ -17,23 +17,10 @@ type WheelProps = {
   children: ReactNode;
 };
 
-// The ring is 56 px deep, more than the 44 px touch minimum (08 §11.2).
+// The ring is 56 px deep, more than the 44 px touch minimum (08 §11.2). pickers.css sizes the wheel to match.
 const RING: Ring = { center: 140, inner: 84, outer: 140 };
 const WHEEL_SIZE_PX = RING.center * 2;
 const FOCUS_STROKE_PX = 3;
-
-const WHEEL_STYLE: CSSProperties = {
-  position: 'relative',
-  width: WHEEL_SIZE_PX,
-  height: WHEEL_SIZE_PX,
-};
-const MIDDLE_STYLE: CSSProperties = {
-  position: 'absolute',
-  inset: RING.center - RING.inner,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-};
 
 type WedgeViewProps = {
   wedge: Wedge;
@@ -91,7 +78,7 @@ export function Wheel({ label, wedges, pickedKey, onPick, children }: WheelProps
   const roving = useRovingFocus(wedges.length, 0);
   const [hasFocus, setHasFocus] = useState(false);
   return (
-    <div style={WHEEL_STYLE}>
+    <div className="rbs-wheel">
       <svg width={WHEEL_SIZE_PX} height={WHEEL_SIZE_PX} role="radiogroup" aria-label={label}>
         {wedges.map((wedge, index) => (
           <WedgeView
@@ -118,7 +105,7 @@ export function Wheel({ label, wedges, pickedKey, onPick, children }: WheelProps
           />
         ))}
       </svg>
-      <div style={MIDDLE_STYLE}>{children}</div>
+      <div className="rbs-wheel-middle">{children}</div>
     </div>
   );
 }

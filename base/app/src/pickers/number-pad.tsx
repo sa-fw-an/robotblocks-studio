@@ -1,18 +1,10 @@
 import { useContext, useState } from 'react';
-import type { CSSProperties } from 'react';
 import type { PickerProps } from '@rbs/plugin-api';
-import { BUTTON_STYLE, COLUMN_STYLE, PICKED_BUTTON_STYLE, ROW_STYLE } from './picker-styles';
 import { PickerWordsContext } from './picker-words';
 import { readNumber, valueToText } from './read-typed';
 import { useTypedValue } from './typed-value';
 import type { TypedValue } from './typed-value';
 import { TypedValueBox } from './typed-value-box';
-
-const KEY_GRID_STYLE: CSSProperties = {
-  display: 'grid',
-  gridTemplateColumns: 'repeat(3, 1fr)',
-  gap: 8,
-};
 
 // One key: what it shows, its spoken name when the sign alone isn't clear, and how it changes the text.
 // A typing key starts a new value when it is the first key pressed, so tapping 8 gives 8, not 48.
@@ -52,12 +44,12 @@ function QuickPicks({ picker, onPick }: { picker: PickerProps; onPick: (text: st
   const { findText } = useContext(PickerWordsContext);
   if (picker.quickPicks.length === 0) return null;
   return (
-    <div role="group" aria-label={findText('pickers.quickPicks')} style={ROW_STYLE}>
+    <div role="group" aria-label={findText('pickers.quickPicks')} className="rbs-picker-row">
       {picker.quickPicks.map((pick) => (
         <button
           key={valueToText(pick)}
           type="button"
-          style={pick === picker.value ? PICKED_BUTTON_STYLE : BUTTON_STYLE}
+          className={pick === picker.value ? 'rbs-picker-button is-picked' : 'rbs-picker-button'}
           onClick={() => {
             onPick(valueToText(pick));
           }}
@@ -78,12 +70,12 @@ function NumberKeys({ typed }: { typed: TypedValue }) {
     typed.change(padKey.apply(startText));
   }
   return (
-    <div role="group" aria-label={findText('pickers.keys')} style={KEY_GRID_STYLE}>
+    <div role="group" aria-label={findText('pickers.keys')} className="rbs-picker-keys">
       {PAD_KEYS.map((padKey) => (
         <button
           key={padKey.word}
           type="button"
-          style={BUTTON_STYLE}
+          className="rbs-picker-button"
           aria-label={padKey.labelKey === undefined ? undefined : findText(padKey.labelKey)}
           onClick={() => {
             press(padKey);
@@ -100,7 +92,7 @@ function NumberKeys({ typed }: { typed: TypedValue }) {
 export function NumberPad(props: PickerProps) {
   const typed = useTypedValue(props, valueToText(props.value), readNumber);
   return (
-    <div style={COLUMN_STYLE}>
+    <div className="rbs-picker-column">
       <QuickPicks picker={props} onPick={typed.change} />
       <TypedValueBox typed={typed} inputMode="decimal" />
       <NumberKeys typed={typed} />
