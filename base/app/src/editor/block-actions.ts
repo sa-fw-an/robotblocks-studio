@@ -1,7 +1,8 @@
 import type { BlockId, Position } from '@rbs/plugin-api';
 import { markStack } from '@rbs/program';
 import type { BlockEditor } from './block-editor';
-import { makeDeleteStep, withoutBlocksBelow } from './block-steps';
+import { makeDeleteStep } from './block-steps';
+import { withoutBlocksBelow } from './moving-blocks';
 import { putInTrash } from './trash';
 
 // A duplicate appears a little to the right and below the block it copies (08 §8).
