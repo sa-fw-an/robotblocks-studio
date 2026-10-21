@@ -1,5 +1,6 @@
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
-import { readSaveFile } from '@rbs/program';
+import type { UnzipFileInfo } from 'fflate';
+import { ProjectFileError, readSaveFile } from '@rbs/program';
 import { blobWrites } from './asset-blobs';
 import type { Database, Write } from './database';
 import { makeSaveFile, settleSameProject } from './project-files';
@@ -9,7 +10,11 @@ import { assetsOf, listProjects, projectWrites, readProjectText } from './projec
 const PROJECTS_FOLDER = 'projects/';
 const SETTINGS_ENTRY = 'settings.json';
 const ENTRY_TIME = new Date(1980, 0, 1);
-const MAX_ENTRY_BYTES = 120 * 1024 * 1024; // one save file at its limits (05 §12)
+const MEGABYTE = 1024 * 1024;
+const MAX_ENTRY_BYTES = 120 * MEGABYTE; // one save file at its limits (05 §12)
+// Not in the docs yet: the same entry limit as a save file, and a total a browser tab can hold.
+const MAX_BACKUP_ENTRIES = 1000;
+const MAX_BACKUP_BYTES = 500 * MEGABYTE;
 
 /** One zip with every stored project as a save file, plus the user settings. Nothing is uploaded (10 §7.5). */
 export async function exportAll(database: Database): Promise<Uint8Array> {
@@ -51,16 +56,41 @@ function settingsWrites(settingsBytes: Uint8Array | undefined): Write[] {
   return entries.map(([key, value]) => ({ store: 'settings', key, value }));
 }
 
+function listBackupEntries(backupBytes: Uint8Array): UnzipFileInfo[] {
+  const entries: UnzipFileInfo[] = [];
+  try {
+    unzipSync(backupBytes, {
+      filter: (entry) => {
+        entries.push(entry);
+        return false;
+      },
+    });
+  } catch {
+    throw new ProjectFileError('damaged');
+  }
+  return entries;
+}
+
+// Checked before unpacking, so a "zip bomb" never gets unpacked (05 §12).
+function checkBackupEntries(entries: readonly UnzipFileInfo[]): void {
+  if (entries.length > MAX_BACKUP_ENTRIES) throw new ProjectFileError('tooManyFiles');
+  const sizes = entries
+    .filter((entry) => isBackupEntry(entry.name))
+    .map((entry) => entry.originalSize);
+  const allBytes = sizes.reduce((total, size) => total + size, 0);
+  if (sizes.some((size) => size > MAX_ENTRY_BYTES) || allBytes > MAX_BACKUP_BYTES) {
+    throw new ProjectFileError('backupTooBig');
+  }
+}
+
 /** Adds the projects and settings from an Export all zip. A same-id project is never replaced without asking. */
 export async function importBackup(
   database: Database,
   backupBytes: Uint8Array,
   choose: ChooseForSameProject,
 ): Promise<void> {
-  // Only known entries are unpacked, and none bigger than a save file can be (05 §12).
-  const files = unzipSync(backupBytes, {
-    filter: (entry) => isBackupEntry(entry.name) && entry.originalSize <= MAX_ENTRY_BYTES,
-  });
+  checkBackupEntries(listBackupEntries(backupBytes));
+  const files = unzipSync(backupBytes, { filter: (entry) => isBackupEntry(entry.name) });
   const writes = settingsWrites(files[SETTINGS_ENTRY]);
   for (const [path, fileBytes] of Object.entries(files)) {
     if (path === SETTINGS_ENTRY) continue;
