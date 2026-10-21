@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { useFocusReturn } from '../focus-return';
 import './pickers.css';
 import { placePicker } from './picker-place';
 import type { ScreenBox } from './picker-place';
@@ -16,6 +17,7 @@ type PickerPanelProps = {
 export function PickerPanel({ label, slotBox, onTapAway, onEscape, children }: PickerPanelProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const [spot, setSpot] = useState({ left: 0, top: 0 });
+  useFocusReturn();
 
   // Measured before the first paint, so the panel never shows in the wrong spot.
   useLayoutEffect(() => {

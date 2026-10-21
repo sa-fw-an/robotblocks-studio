@@ -64,15 +64,20 @@ function pressPaletteBlock(
   });
 }
 
+// A palette block is drawn like the new block it adds, laid out once.
+function usePaletteLayout(editor: BlockEditor, fullName: string) {
+  return useMemo(() => {
+    const moving = newBlocks(editor, fullName);
+    return moving === undefined ? undefined : editor.layoutMoving(editor.source.read(), moving);
+  }, [editor, fullName]);
+}
+
 function PaletteBlock(props: { editor: BlockEditor; fullName: string }) {
   const { editor, fullName } = props;
   const startAdding = useStartAdding();
   // A drag that ends on its own palette button also clicks it; that click must not add a second block.
   const wasDragged = useRef(false);
-  const layout = useMemo(() => {
-    const moving = newBlocks(editor, fullName);
-    return moving === undefined ? undefined : editor.layoutMoving(editor.source.read(), moving);
-  }, [editor, fullName]);
+  const layout = usePaletteLayout(editor, fullName);
   if (layout === undefined) return null;
   return (
     <li>
