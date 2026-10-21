@@ -79,7 +79,9 @@ function makeEditorActions(editor: BlockEditor): EditorActions {
       openBlockMenu(editor, block);
     },
     focusPalettes: () => {
-      editor.elements.palette?.querySelector<HTMLElement>('.rbs-palette-block')?.focus();
+      editor.elements.palette
+        ?.querySelector<HTMLElement>('.rbs-palette-block[tabindex="0"]')
+        ?.focus();
     },
   };
 }

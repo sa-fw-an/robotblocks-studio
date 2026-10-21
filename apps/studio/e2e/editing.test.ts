@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import {
-  choosePalette,
+  choosePaletteWithKeys,
   inWorkspace,
   middleOf,
   mouseDrag,
@@ -15,9 +15,9 @@ function politeWords(page: Page): Promise<string> {
   return page.getByRole('status').first().innerText();
 }
 
-// Picks a palette block up with Enter and drops it on the first spot offered.
-async function addWithKeyboard(page: Page, label: string): Promise<void> {
-  await page.getByRole('button', { name: label, exact: true }).focus();
+// Goes to a palette's first block with the keyboard, picks it up with Enter and drops it on the first spot offered.
+async function addFirstBlockWithKeyboard(page: Page, palette: string): Promise<void> {
+  await choosePaletteWithKeys(page, palette);
   await page.keyboard.press('Enter');
   await page.keyboard.press('Enter');
 }
@@ -26,11 +26,10 @@ test('Screen reader announces block name, slot values and where a block will dro
   page,
 }) => {
   await openApp(page);
-  await choosePalette(page, 'Action');
-  await addWithKeyboard(page, 'start');
-  await choosePalette(page, 'Flow');
+  await addFirstBlockWithKeyboard(page, 'Action');
+  await choosePaletteWithKeys(page, 'Flow');
 
-  await page.getByRole('button', { name: 'repeat 4', exact: true }).focus();
+  await expect(page.getByRole('button', { name: 'repeat 4', exact: true })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect.poll(() => politeWords(page)).toContain('Moving repeat');
   const firstSpot = await politeWords(page);
@@ -86,10 +85,8 @@ test('Save → reopen gives an identical project (byte-for-byte after re-save).'
   page,
 }) => {
   await openApp(page);
-  await choosePalette(page, 'Action');
-  await addWithKeyboard(page, 'start');
-  await choosePalette(page, 'Flow');
-  await addWithKeyboard(page, 'repeat 4');
+  await addFirstBlockWithKeyboard(page, 'Action');
+  await addFirstBlockWithKeyboard(page, 'Flow');
   await expect(page.getByText('Saved', { exact: true }).first()).toBeVisible();
   const saved = await saveToFile(page);
 
