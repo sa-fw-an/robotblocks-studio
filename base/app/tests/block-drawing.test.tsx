@@ -99,8 +99,10 @@ test('a holder with two mouths shows a label row for each mouth', async () => {
 
   const ifElse = findBlock('if and yes no');
 
-  expect(within(ifElse).getByText('then')).toBeTruthy();
-  expect(within(ifElse).getByText('else')).toBeTruthy();
+  const rows = [...ifElse.querySelectorAll('[data-words]')].map((row) =>
+    row.getAttribute('data-words'),
+  );
+  expect(rows).toEqual(expect.arrayContaining(['if', 'then', 'else']));
 });
 
 const PLANS: OutlinePlan[] = [
