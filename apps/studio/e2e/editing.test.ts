@@ -6,6 +6,7 @@ import {
   middleOf,
   mouseDrag,
   openApp,
+  openFile,
   workspace,
   workspaceBlocks,
 } from './app-page';
@@ -92,9 +93,7 @@ test('Save → reopen gives an identical project (byte-for-byte after re-save).'
   await expect(page.getByText('Saved', { exact: true }).first()).toBeVisible();
   const saved = await saveToFile(page);
 
-  await page.getByRole('button', { name: 'Menu' }).click();
-  await page.getByRole('menuitem', { name: 'My projects…' }).click();
-  await page.getByLabel('Open a file…').setInputFiles({
+  await openFile(page, {
     name: 'project.rbs',
     mimeType: 'application/zip',
     buffer: saved,
