@@ -1,24 +1,6 @@
 import { useContext, useId } from 'react';
-import type { CSSProperties } from 'react';
-import {
-  BUTTON_STYLE,
-  PROBLEM_STYLE,
-  ROW_STYLE,
-  TOUCH_TARGET_PX,
-  themeColor,
-} from './picker-styles';
 import { PickerWordsContext } from './picker-words';
 import type { TypedValue } from './typed-value';
-
-const INPUT_STYLE: CSSProperties = {
-  minHeight: TOUCH_TARGET_PX,
-  width: '8em',
-  font: 'inherit',
-  color: themeColor('text'),
-  background: themeColor('panel'),
-  border: `1px solid ${themeColor('border')}`,
-  borderRadius: 4,
-};
 
 type TypedValueBoxProps = {
   typed: TypedValue;
@@ -33,14 +15,14 @@ export function TypedValueBox({ typed, label, inputMode = 'text' }: TypedValueBo
   const hasProblem = typed.problem !== undefined;
   return (
     <form
-      style={ROW_STYLE}
+      className="rbs-picker-row"
       onSubmit={(event) => {
         event.preventDefault();
         typed.commitText();
       }}
     >
       <input
-        style={INPUT_STYLE}
+        className="rbs-picker-input"
         aria-label={label ?? findText('pickers.typeValue')}
         aria-invalid={hasProblem}
         aria-describedby={hasProblem ? problemId : undefined}
@@ -51,11 +33,11 @@ export function TypedValueBox({ typed, label, inputMode = 'text' }: TypedValueBo
         }}
         autoFocus
       />
-      <button type="submit" style={BUTTON_STYLE}>
+      <button type="submit" className="rbs-picker-button">
         {findText('pickers.ok')}
       </button>
       {hasProblem && (
-        <p id={problemId} role="alert" style={PROBLEM_STYLE}>
+        <p id={problemId} role="alert" className="rbs-picker-problem">
           {typed.problem}
         </p>
       )}

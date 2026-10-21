@@ -1,7 +1,6 @@
 import { useContext } from 'react';
 import type { PickerProps, PlainValue } from '@rbs/plugin-api';
 import { ChoiceList } from './choice-list';
-import { COLUMN_STYLE } from './picker-styles';
 import { PickerWordsContext } from './picker-words';
 import { useTypedValue } from './typed-value';
 import { TypedValueBox } from './typed-value-box';
@@ -27,7 +26,7 @@ export function NameList(props: PickerProps) {
     .filter(isText)
     .map((name) => ({ key: name, word: name, value: name }));
   return (
-    <div style={COLUMN_STYLE}>
+    <div className="rbs-picker-column">
       <ChoiceList
         label={findText('pickers.names')}
         choices={choices}

@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import type { PlainValue } from '@rbs/plugin-api';
-import { BUTTON_STYLE, COLUMN_STYLE, PICKED_BUTTON_STYLE } from './picker-styles';
 import { useRovingFocus } from './roving-focus';
 
 /** One choice in a list picker: a key for React, the word to show, and the value it picks. */
@@ -12,9 +11,6 @@ type ChoiceListProps = {
   pickedKey: string | undefined;
   onChoose: (value: PlainValue) => void;
 };
-
-const OPTION_STYLE = { ...BUTTON_STYLE, display: 'flex', alignItems: 'center' };
-const PICKED_OPTION_STYLE = { ...PICKED_BUTTON_STYLE, display: 'flex', alignItems: 'center' };
 
 /** A list of choices. Arrows move, and Enter, Space or a tap chooses one. */
 export function ChoiceList({ label, choices, pickedKey, onChoose }: ChoiceListProps) {
@@ -30,7 +26,7 @@ export function ChoiceList({ label, choices, pickedKey, onChoose }: ChoiceListPr
   }, []);
 
   return (
-    <div role="listbox" aria-label={label} style={COLUMN_STYLE}>
+    <div role="listbox" aria-label={label} className="rbs-picker-column">
       {choices.map((choice, index) => (
         <div
           key={choice.key}
@@ -40,7 +36,7 @@ export function ChoiceList({ label, choices, pickedKey, onChoose }: ChoiceListPr
           role="option"
           aria-selected={choice.key === pickedKey}
           tabIndex={index === roving.focusIndex ? 0 : -1}
-          style={choice.key === pickedKey ? PICKED_OPTION_STYLE : OPTION_STYLE}
+          className={choice.key === pickedKey ? 'rbs-picker-button is-picked' : 'rbs-picker-button'}
           onClick={() => {
             onChoose(choice.value);
           }}
