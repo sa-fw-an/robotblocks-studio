@@ -36,6 +36,7 @@ function isZip(bytes: Uint8Array): boolean {
 
 // A bare project.json is opened too, for tests and examples (05 §7.1).
 function readBareText(bytes: Uint8Array): SaveFileContents {
+  if (bytes.length > MAX_PROJECT_BYTES) throw new ProjectFileError('projectTooBig');
   try {
     return {
       projectText: new TextDecoder('utf-8', { fatal: true }).decode(bytes),
@@ -65,29 +66,47 @@ function isSafePath(path: string): boolean {
   return !path.startsWith('/') && !path.includes('\\') && !path.split('/').includes('..');
 }
 
+function checkSizes(projectBytes: number, assetSizes: readonly number[]): void {
+  if (projectBytes > MAX_PROJECT_BYTES) throw new ProjectFileError('projectTooBig');
+  if (assetSizes.some((size) => size > MAX_ASSET_BYTES)) throw new ProjectFileError('assetTooBig');
+  const allAssetsBytes = assetSizes.reduce((total, size) => total + size, 0);
+  if (allAssetsBytes > MAX_ALL_ASSETS_BYTES) throw new ProjectFileError('assetsTooBig');
+}
+
 // Checked before unpacking, so a "zip bomb" or an odd path never gets unpacked (05 §12).
 function checkEntries(entries: readonly UnzipFileInfo[]): void {
   if (entries.length > MAX_ENTRIES) throw new ProjectFileError('tooManyFiles');
   if (!entries.every((entry) => isSafePath(entry.name))) throw new ProjectFileError('badPath');
-  const assets = entries.filter((entry) => entry.name !== PROJECT_ENTRY);
   const project = entries.find((entry) => entry.name === PROJECT_ENTRY);
   if (project === undefined) throw new ProjectFileError('notAProject');
-  if (project.originalSize > MAX_PROJECT_BYTES) throw new ProjectFileError('projectTooBig');
-  if (assets.some((entry) => entry.originalSize > MAX_ASSET_BYTES)) {
-    throw new ProjectFileError('assetTooBig');
-  }
-  const allAssetsBytes = assets.reduce((total, entry) => total + entry.originalSize, 0);
-  if (allAssetsBytes > MAX_ALL_ASSETS_BYTES) throw new ProjectFileError('assetsTooBig');
+  const assets = entries.filter((entry) => entry.name !== PROJECT_ENTRY);
+  checkSizes(
+    project.originalSize,
+    assets.map((entry) => entry.originalSize),
+  );
 }
 
+function unzipAll(bytes: Uint8Array): Record<string, Uint8Array> {
+  try {
+    return unzipSync(bytes);
+  } catch {
+    throw new ProjectFileError('damaged');
+  }
+}
+
+// A zip can claim a smaller size than an entry really has, so the real bytes are checked too (05 §12).
 function unpack(bytes: Uint8Array): SaveFileContents {
-  const files = unzipSync(bytes);
+  const files = unzipAll(bytes);
   const assetFiles = new Map<string, Uint8Array>();
   for (const [path, fileBytes] of Object.entries(files)) {
     if (path !== PROJECT_ENTRY && !path.endsWith('/')) assetFiles.set(path, fileBytes);
   }
   const projectBytes = files[PROJECT_ENTRY];
   if (projectBytes === undefined) throw new ProjectFileError('notAProject');
+  checkSizes(
+    projectBytes.length,
+    [...assetFiles.values()].map((fileBytes) => fileBytes.length),
+  );
   return { projectText: strFromU8(projectBytes), assetFiles };
 }
 

@@ -26,8 +26,8 @@ export type PasteSetup = {
 /** The one edit step a paste makes, and what the open check found in the fragment. */
 export type Paste = { step: EditStep; problems: OpenProblem[] };
 
-// Old id → new id, for blocks and for assets.
-type IdMap = Map<string, string>;
+// Old id → new id. Blocks and assets have their own maps: a block and an asset may share an id.
+type IdMaps = { blocks: Map<string, string>; assets: Map<string, string> };
 
 function isFragment(text: string): boolean {
   try {
@@ -46,20 +46,20 @@ function newIdFor(taken: Set<string>, makeId: () => string): string {
   return id;
 }
 
-function remapValue(value: ProjectSlotValue, ids: IdMap): ProjectSlotValue {
+function remapValue(value: ProjectSlotValue, ids: IdMaps): ProjectSlotValue {
   if (isList(value)) return value.map((item) => remapValue(item, ids));
   const plugged = pluggedBlockId(value);
-  if (plugged !== undefined) return { block: ids.get(plugged) ?? plugged };
+  if (plugged !== undefined) return { block: ids.blocks.get(plugged) ?? plugged };
   const asset = assetIdOf(value);
-  if (asset !== undefined) return { asset: ids.get(asset) ?? asset };
+  if (asset !== undefined) return { asset: ids.assets.get(asset) ?? asset };
   return value;
 }
 
-function remapBlock(block: ProjectBlock, ids: IdMap): ProjectBlock {
+function remapBlock(block: ProjectBlock, ids: IdMaps): ProjectBlock {
   const copy = structuredClone(block);
-  if (copy.next !== undefined) copy.next = ids.get(copy.next) ?? copy.next;
+  if (copy.next !== undefined) copy.next = ids.blocks.get(copy.next) ?? copy.next;
   for (const [mouth, child] of Object.entries(copy.inside ?? {})) {
-    if (copy.inside !== undefined) copy.inside[mouth] = ids.get(child) ?? child;
+    if (copy.inside !== undefined) copy.inside[mouth] = ids.blocks.get(child) ?? child;
   }
   for (const [slot, value] of Object.entries(copy.slots ?? {})) {
     if (copy.slots !== undefined) copy.slots[slot] = remapValue(value, ids);
@@ -73,14 +73,14 @@ function fileFor(asset: ProjectAsset, id: string): string {
 }
 
 // Same hash: reuse it. Bytes in this browser: add it. Neither: the blocks show "missing file" (05 §10).
-function pasteAssets(fragment: Project, target: Project, setup: PasteSetup, ids: IdMap) {
+function pasteAssets(fragment: Project, target: Project, setup: PasteSetup, ids: IdMaps) {
   const taken = new Set(target.assets.map((asset) => asset.id));
   const changes: Change[] = [];
   const problems: OpenProblem[] = [];
   for (const asset of fragment.assets) {
     const same = target.assets.find((candidate) => candidate.hash === asset.hash);
     const id = same?.id ?? newIdFor(taken, setup.makeId);
-    ids.set(asset.id, id);
+    ids.assets.set(asset.id, id);
     if (same !== undefined) continue;
     if (setup.storedAssetHashes.has(asset.hash)) {
       changes.push({ kind: 'addAsset', asset: { ...asset, id, file: fileFor(asset, id) } });
@@ -91,26 +91,26 @@ function pasteAssets(fragment: Project, target: Project, setup: PasteSetup, ids:
   return { changes, problems };
 }
 
-function pasteBlocks(fragment: Project, target: Project, setup: PasteSetup, ids: IdMap): Change[] {
+function pasteBlocks(fragment: Project, target: Project, setup: PasteSetup, ids: IdMaps): Change[] {
   const taken = new Set(Object.keys(target.blocks));
   const entries = sortedBlocks(fragment);
-  for (const [id] of entries) ids.set(id, newIdFor(taken, setup.makeId));
+  for (const [id] of entries) ids.blocks.set(id, newIdFor(taken, setup.makeId));
   return entries.map(([id, block]) => ({
     kind: 'addBlock',
-    id: ids.get(id) ?? id,
+    id: ids.blocks.get(id) ?? id,
     block: remapBlock(block, ids),
   }));
 }
 
 // The first stack lands at `at`; the others keep their places around it.
-function pasteStacks(fragment: Project, target: Project, setup: PasteSetup, ids: IdMap): Change[] {
+function pasteStacks(fragment: Project, target: Project, setup: PasteSetup, ids: IdMaps): Change[] {
   const first = fragment.stacks[0];
   if (first === undefined) return [];
   return fragment.stacks.map((stack, index) => ({
     kind: 'addStack',
     index: target.stacks.length + index,
     stack: {
-      top: ids.get(stack.top) ?? stack.top,
+      top: ids.blocks.get(stack.top) ?? stack.top,
       x: setup.at.x + stack.x - first.x,
       y: setup.at.y + stack.y - first.y,
     },
@@ -126,7 +126,7 @@ export function pasteFragment(
 ): Paste | undefined {
   if (!isFragment(text)) return undefined;
   const opened = openProjectFile(text, setup);
-  const ids: IdMap = new Map();
+  const ids: IdMaps = { blocks: new Map(), assets: new Map() };
   const assets = pasteAssets(opened.project, target, paste, ids);
   const blockChanges = pasteBlocks(opened.project, target, paste, ids);
   const stackChanges = pasteStacks(opened.project, target, paste, ids);
@@ -134,7 +134,7 @@ export function pasteFragment(
     label: paste.label,
     source: 'user',
     changes: [...assets.changes, ...blockChanges, ...stackChanges],
-    focus: opened.project.stacks.map((stack) => ids.get(stack.top) ?? stack.top),
+    focus: opened.project.stacks.map((stack) => ids.blocks.get(stack.top) ?? stack.top),
   };
   return { step, problems: [...opened.problems, ...assets.problems] };
 }

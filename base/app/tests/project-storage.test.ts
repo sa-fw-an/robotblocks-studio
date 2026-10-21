@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { readSaveFile, writeSaveFile } from '@rbs/program';
 import type { ChooseForSameProject } from '../src/storage/index';
 import { hashBytes } from '../src/storage/asset-blobs';
@@ -37,6 +37,37 @@ test('a start after a reload opens the last changed project', async () => {
   expect(second.program.read().blocks.b1).toBeDefined();
 });
 
+test('a start after a reload opens the last opened project, even if it was not changed', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-10-01T09:00:00Z'));
+  const first = await startStorage();
+  await first.storage.openLastProject();
+  const firstId = first.program.read().id;
+  vi.setSystemTime(new Date('2026-10-01T10:00:00Z'));
+  await first.storage.newProject();
+  await first.storage.openProject(firstId);
+  vi.useRealTimers();
+
+  const second = await startStorage(first.database);
+  await second.storage.openLastProject();
+
+  expect(second.program.read().id).toBe(firstId);
+});
+
+test('opening a project keeps its place in My Projects', async () => {
+  const { storage, program } = await startStorage();
+  await storage.openLastProject();
+  const firstId = program.read().id;
+  await storage.newProject();
+  const before = await storage.listProjects();
+
+  await storage.openProject(firstId);
+  await messagesDelivered();
+  await storage.flush();
+
+  expect(await storage.listProjects()).toEqual(before);
+});
+
 test('renaming the open project changes its title in the project and in My Projects', async () => {
   const { storage, program } = await startStorage();
   await storage.openLastProject();
@@ -45,6 +76,19 @@ test('renaming the open project changes its title in the project and in My Proje
 
   expect(program.read().title).toBe('Two counters');
   expect((await storage.listProjects())[0]?.title).toBe('Two counters');
+});
+
+test('renaming the open project tells listeners, so the title bar shows the new title', async () => {
+  const { storage, program, source } = await startStorage();
+  await storage.openLastProject();
+  const heard: string[] = [];
+  source.subscribe((update) => heard.push(update.kind));
+
+  await storage.renameProject(program.read().id, 'Two counters');
+  await messagesDelivered();
+
+  expect(heard).toEqual(['renamed']);
+  expect(source.read().title).toBe('Two counters');
 });
 
 test('renaming a project that is not open changes only the stored copy', async () => {

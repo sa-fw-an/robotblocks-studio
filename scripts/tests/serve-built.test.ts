@@ -14,3 +14,7 @@ test('a folder address without its last slash still gets the page, like a simple
 test('a path that climbs out of the built folder is refused', () => {
   expect(fileForPath('/dist', '/../secret.txt')).toBeUndefined();
 });
+
+test('a path into a sibling folder whose name starts the same is refused', () => {
+  expect(fileForPath('/dist', '/../dist2/secret.txt')).toBeUndefined();
+});

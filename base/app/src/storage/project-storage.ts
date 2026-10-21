@@ -29,7 +29,7 @@ export type ProjectStorageParts = {
 export type ProjectStorage = {
   appStorage: AppStorage;
   listProjects(): Promise<ProjectSummary[]>;
-  /** Opens the last changed project, or a new one if none is stored. Call it once at start. */
+  /** Opens the last opened project, or a new one if none is stored. Call it once at start. */
   openLastProject(): Promise<OpenProblem[]>;
   openProject(id: string): Promise<OpenProblem[]>;
   newProject(): Promise<void>;
@@ -47,11 +47,15 @@ export type ProjectStorage = {
 
 type Running = ProjectStorageParts & { autosave: Autosave; otherTabs: OtherTabs };
 
+const LAST_PROJECT_KEY = 'lastProject';
+
 // Anything waiting for the old project is saved before another one replaces it.
 async function openText(running: Running, projectText: string): Promise<OpenProblem[]> {
   await running.autosave.flush();
   const problems = running.program.open(projectText);
-  running.otherTabs.announce(running.program.read().id);
+  const id = running.program.read().id;
+  running.otherTabs.announce(id);
+  await running.database.write([{ store: 'appState', key: LAST_PROJECT_KEY, value: id }]);
   return problems;
 }
 
@@ -78,8 +82,11 @@ async function newProject(running: Running): Promise<void> {
   await running.database.write(store.projectWrites(running.program.save()));
 }
 
+// The last opened project if it is still stored, else the last changed one, else a new one.
 async function openLastProject(running: Running): Promise<OpenProblem[]> {
-  const [last] = await store.listProjects(running.database);
+  const lastOpened = await running.database.read('appState', LAST_PROJECT_KEY);
+  const projects = await store.listProjects(running.database);
+  const last = projects.find((project) => project.id === lastOpened) ?? projects[0];
   if (last !== undefined) return openProject(running, last.id);
   await newProject(running);
   return [];
@@ -126,6 +133,18 @@ async function openFromFile(
   return problems;
 }
 
+// The open project is saved first, and opened again if the backup replaced it, so autosave can't write the old copy back.
+async function importBackupOver(
+  running: Running,
+  bytes: Uint8Array,
+  choose: ChooseForSameProject,
+): Promise<void> {
+  await running.autosave.flush();
+  const storedIds = await importBackup(running.database, bytes, choose);
+  const openId = running.program.read().id;
+  if (storedIds.includes(openId)) await openProject(running, openId);
+}
+
 /** Starts autosave and the other-tab warning, and gives back the storage part's actions. */
 export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage {
   const autosave = startAutosave(parts);
@@ -144,8 +163,11 @@ export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage 
     deleteProject: (id) => deleteProject(running, id),
     saveToFile: (untitled) => saveToFile(running, untitled),
     openFromFile: (bytes, choose) => openFromFile(running, bytes, choose),
-    exportAll: () => exportAll(parts.database),
-    importBackup: (bytes, choose) => importBackup(parts.database, bytes, choose),
+    exportAll: async () => {
+      await autosave.flush();
+      return exportAll(parts.database);
+    },
+    importBackup: (bytes, choose) => importBackupOver(running, bytes, choose),
     storedAssetHashes: () => listBlobHashes(parts.database),
     flush: () => autosave.flush(),
   };
