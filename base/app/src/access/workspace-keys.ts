@@ -8,8 +8,8 @@ import { cancelMove, dropMove, startMove, stepMove } from './move-mode';
 
 const TYPING_TAGS = ['INPUT', 'TEXTAREA', 'SELECT'];
 
-// Keys are ignored while a text box, picker or search box has focus (08 §13.3). An open picker is checked too.
-function isTyping(target: EventTarget): boolean {
+/** Keys are ignored while a text box, picker or search box has focus (08 §13.3). */
+export function isTyping(target: EventTarget): boolean {
   if (!(target instanceof HTMLElement)) return false;
   return TYPING_TAGS.includes(target.tagName) || target.isContentEditable;
 }

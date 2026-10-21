@@ -1,5 +1,6 @@
+import { isPlainObject } from '@rbs/plugin-api';
 import { useContext } from 'react';
-import type { PickerProps, PlainObject, PlainValue } from '@rbs/plugin-api';
+import type { PickerProps, PlainValue } from '@rbs/plugin-api';
 import { ChoiceList } from './choice-list';
 import type { Choice } from './choice-list';
 import { MUTED_STYLE } from './picker-styles';
@@ -7,10 +8,6 @@ import { PickerWordsContext } from './picker-words';
 
 /** A quick pick for a file slot: an asset's id and its name to show. The slot saves only the id. */
 export type FileChoice = { asset: string; name: string };
-
-function isPlainObject(value: PlainValue): value is PlainObject {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
 
 function readFileChoice(pick: PlainValue): Choice | undefined {
   if (!isPlainObject(pick)) return undefined;

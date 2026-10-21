@@ -1,3 +1,4 @@
+import { isList } from '@rbs/plugin-api';
 import type {
   BlockId,
   Change,
@@ -9,7 +10,6 @@ import type {
   ProjectSlotValue,
   Stack,
 } from '@rbs/plugin-api';
-import { isGrowing } from './project-places';
 
 // Builds one edit step. Each change is also made on a copy, so the next change knows its `before` (05 §4.1).
 export type StepBuilder = { project: Project; changes: Change[] };
@@ -63,7 +63,7 @@ export function readSlot(block: ProjectBlock, slot: string, index?: number): Pro
   const saved = block.slots?.[slot];
   if (saved === undefined) throw new Error(`${block.name} has no saved value for ${slot}`);
   if (index === undefined) return saved;
-  if (!isGrowing(saved)) throw new Error(`${block.name}'s ${slot} is not a slot that grows`);
+  if (!isList(saved)) throw new Error(`${block.name}'s ${slot} is not a slot that grows`);
   const item = saved[index];
   if (item === undefined) throw new Error(`${block.name}'s ${slot} has no item ${index}`);
   return item;
@@ -78,7 +78,7 @@ export function setSlot(
   const block = getBlock(builder, place.block);
   const before = readSlot(block, place.slot);
   let after = value;
-  if (place.index !== undefined && isGrowing(before)) {
+  if (place.index !== undefined && isList(before)) {
     after = before.map((item, index) => (index === place.index ? value : item));
   }
   builder.changes.push({ kind: 'setSlot', id: place.block, slot: place.slot, before, after });

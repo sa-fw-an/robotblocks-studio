@@ -1,25 +1,21 @@
-import type { BlockId, PlainValue, Project, ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
+import { isList } from '@rbs/plugin-api';
+import type { BlockId, Project, ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
 import { pluggedBlockId } from '@rbs/program';
 import type { Spot } from '../spots';
 
 /** Where every block sits now, as the spot it fills. A stack top fills a `newStack` spot at its position. */
 export type Places = Map<BlockId, Spot>;
 
-/** Whether a saved slot value is the list of a slot that grows (04 §5.5). */
-export function isGrowing(value: ProjectSlotValue | undefined): value is readonly PlainValue[] {
-  return Array.isArray(value);
-}
-
 /** A slot's saved items: its one value, or each item of a slot that grows. */
 export function slotItems(value: ProjectSlotValue): readonly ProjectSlotValue[] {
-  return isGrowing(value) ? value : [value];
+  return isList(value) ? value : [value];
 }
 
 function addSlotPlaces(places: Places, id: BlockId, slot: string, value: ProjectSlotValue): void {
   slotItems(value).forEach((item, index) => {
     const plugged = pluggedBlockId(item);
     if (plugged === undefined) return;
-    const place: Spot = isGrowing(value)
+    const place: Spot = isList(value)
       ? { kind: 'slot', block: id, slot, index }
       : { kind: 'slot', block: id, slot };
     places.set(plugged, place);

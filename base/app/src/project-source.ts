@@ -1,3 +1,4 @@
+import { isList, isPlainObject } from '@rbs/plugin-api';
 import type { Kernel } from '@rbs/kernel';
 import type { BlockId, EditStep, PlainObject, PlainValue, Project } from '@rbs/plugin-api';
 import type { ChangedMessage, ChangeSource, Program } from '@rbs/program';
@@ -20,14 +21,6 @@ export type ProjectSource = {
 };
 
 const CHANGE_SOURCES: readonly ChangeSource[] = ['user', 'tool', 'run', 'undo', 'redo'];
-
-function isPlainObject(value: PlainValue | undefined): value is PlainObject {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function isList(value: PlainValue | undefined): value is readonly PlainValue[] {
-  return Array.isArray(value);
-}
 
 function readIds(data: PlainObject, field: string): BlockId[] {
   const ids = data[field];

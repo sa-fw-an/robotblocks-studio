@@ -3,21 +3,11 @@ import {
   fractionToNumber,
   fractionToText,
   isFraction,
+  isList,
   readFraction,
 } from '@rbs/plugin-api';
-import type {
-  Fraction,
-  PlainValue,
-  ProjectSlotValue,
-  SlotDefinition,
-  SlotRules,
-  Value,
-} from '@rbs/plugin-api';
+import type { Fraction, ProjectSlotValue, SlotDefinition, SlotRules, Value } from '@rbs/plugin-api';
 import { BlockFailure } from './block-failure';
-
-export function isList(saved: ProjectSlotValue): saved is readonly PlainValue[] {
-  return Array.isArray(saved);
-}
 
 function toNumber(value: Value): number {
   if (typeof value === 'number') return value;

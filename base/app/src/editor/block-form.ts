@@ -7,7 +7,7 @@ import type {
   ValueTypeName,
 } from '@rbs/plugin-api';
 
-/** Finds a block's definition by full name, like the Kernel registry's `blocks.get`. */
+/** Finds a block's definition by full name, like the Kernel registry's `blocks.get`; undefined for a placeholder (05 §9). */
 export type FindBlock = (fullName: string) => BlockDefinition | undefined;
 
 /** What the editor needs to know about one block in the project: its shape, mouths, slots and what it gives. */

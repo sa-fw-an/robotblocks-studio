@@ -1,12 +1,9 @@
 import type { KeyboardEvent } from 'react';
+import { isTyping } from '../access/workspace-keys';
 import { copyToClipboard, pasteClipboard } from './block-actions';
 import type { BlockEditor } from './block-editor';
 import { cancelDrag } from './drag-control';
 import { toWorld } from './workspace-view';
-
-function isTyping(target: EventTarget): boolean {
-  return target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
-}
 
 function viewMiddle(editor: BlockEditor): { x: number; y: number } {
   const rect = editor.elements.workspace?.getBoundingClientRect();
