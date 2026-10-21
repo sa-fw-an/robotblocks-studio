@@ -1,6 +1,6 @@
 import type { BlockId, EditStep, Position, Project } from '@rbs/plugin-api';
 import { copyBlocks, pasteFragment } from '@rbs/program';
-import type { ProgramSetup } from '@rbs/program';
+import type { OpenProblem, ProgramSetup } from '@rbs/program';
 
 const ID_LETTERS = 'abcdefghijklmnopqrstuvwxyz0123456789';
 const ID_LENGTH = 6;
@@ -19,11 +19,13 @@ export type Fragments = {
   paste(text: string, at: Position, label: string): Promise<EditStep | undefined>;
 };
 
-/** What copy and paste need: the Program's setup, the project now, and the file hashes stored in this browser. */
+/** What copy and paste need: the Program's setup, the project now, the file hashes stored in this browser, and the open report. */
 export type FragmentParts = {
   setup: ProgramSetup;
   readProject: () => Project;
   storedAssetHashes: () => Promise<ReadonlySet<string>>;
+  // A paste runs the same open check as a file, so what it finds is shown the same way (05 §10).
+  reportProblems: (problems: readonly OpenProblem[]) => void;
 };
 
 /** Makes copy and paste for one workspace. The join makes it once. */
@@ -35,7 +37,9 @@ export function makeFragments(parts: FragmentParts): Fragments {
       // Read after the wait, so the step fits the project as it is now.
       const target = parts.readProject();
       const pasteSetup = { label, at, makeId: makeBlockId, storedAssetHashes };
-      return pasteFragment(text, target, parts.setup, pasteSetup)?.step;
+      const pasted = pasteFragment(text, target, parts.setup, pasteSetup);
+      if (pasted !== undefined && pasted.problems.length > 0) parts.reportProblems(pasted.problems);
+      return pasted?.step;
     },
   };
 }

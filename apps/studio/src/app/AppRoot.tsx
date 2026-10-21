@@ -6,6 +6,7 @@ import {
   AppWindow,
   BASE_ENGLISH,
   LiveRegions,
+  OpenReportNotice,
   PaletteBar,
   Workspace,
   listPalettes,
@@ -18,6 +19,7 @@ import {
   readBaseSettings,
 } from '@rbs/app';
 import type { Announcer, BlockEditor, EditorViewStore, FindText, LanguageFiles } from '@rbs/app';
+import type { OpenReport } from '@rbs/app';
 import type { ProjectSource, RunSource, UserSettings } from '@rbs/app';
 import { downloadFile, SaveStatus, UpdatePrompt } from '@rbs/app/storage';
 import type { ProjectStorage } from '@rbs/app/storage';
@@ -36,6 +38,7 @@ export type AppParts = {
   view: EditorViewStore;
   announcer: Announcer;
   otherTab: OtherTabWarning;
+  openReport: OpenReport;
   pluginWords: PluginWords;
   // The editor on screen, so the wake-up tick can show its highlights while the tab is hidden.
   shownEditor: { current: BlockEditor | undefined };
@@ -81,6 +84,9 @@ function useEditor(parts: AppParts, findText: FindText): BlockEditor {
           setup: base.programSetup,
           readProject: () => source.read(),
           storedAssetHashes: () => storage.storedAssetHashes(),
+          reportProblems: (problems) => {
+            parts.openReport.show(problems);
+          },
         }),
       }),
     [parts, base, source, storage, run, findText],
@@ -113,6 +119,7 @@ function Notices({ parts, findText }: { parts: AppParts; findText: FindText }): 
   return (
     <>
       {isOpenElsewhere && <p className="rbs-notice">{findText('storage.openInAnotherTab')}</p>}
+      <OpenReportNotice report={parts.openReport} findText={findText} announcer={parts.announcer} />
       <UpdatePrompt
         isUpdateReady={update.isUpdateReady}
         isFileMissing={update.isFileMissing}

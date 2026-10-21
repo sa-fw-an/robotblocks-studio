@@ -50,6 +50,9 @@ export { BASE_ENGLISH, fillWords, makeLanguageFiles } from './window/language-fi
 export { connectRun } from './window/run-source';
 export type { RunEngine, RunParts, RunSource } from './window/run-source';
 export { loadUserSettings } from './window/user-settings';
+export { makeOpenReport } from './window/open-report';
+export type { OpenReport } from './window/open-report';
+export { OpenReportNotice } from './window/OpenReportNotice';
 export type { UserSettings } from './window/user-settings';
 export { makeBlockEditor } from './editor/block-editor';
 export { makeFragments } from './editor/fragments';

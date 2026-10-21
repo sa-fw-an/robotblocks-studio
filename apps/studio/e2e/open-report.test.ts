@@ -1,0 +1,44 @@
+import { expect, test } from '@playwright/test';
+import { openApp, openFile } from './app-page';
+
+// One block from a plugin that isn't on, and one link to a block that isn't there.
+const PROJECT_WITH_PROBLEMS = {
+  format: 1,
+  id: 'p_problems',
+  title: 'Problems',
+  created: '2026-10-22T00:00:00Z',
+  modified: '2026-10-22T00:00:00Z',
+  app: '0.1.0',
+  plugins: [{ name: 'logic', version: 1 }],
+  settings: {},
+  pluginData: {},
+  assets: [],
+  stacks: [{ top: 's1', x: 20, y: 20 }],
+  blocks: {
+    s1: { name: 'logic.start', slots: { name: 'go' }, inside: { do: 'b1' } },
+    b1: { name: 'paint.brush', next: 'gone' },
+  },
+};
+
+test('a project opened with problems says so kindly, once, and can be closed by keyboard', async ({
+  page,
+}) => {
+  await openApp(page);
+  await openFile(page, {
+    name: 'problems.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(PROJECT_WITH_PROBLEMS)),
+  });
+  const report = page.getByRole('region', { name: 'What we changed when opening' });
+
+  await expect(report).toContainText('We fixed 1 problem in this project.');
+  await expect(report).toContainText('1 block needs the paint plugin.');
+  await expect(page.getByRole('status').first()).toContainText('1 block needs the paint plugin.');
+  const close = report.getByRole('button', { name: 'OK, close' });
+  // Focus is back on the Menu button; the report sits just before the toolbar.
+  await page.keyboard.press('Shift+Tab');
+  await expect(close).toBeFocused();
+  await page.keyboard.press('Enter');
+
+  await expect(report).toHaveCount(0);
+});
