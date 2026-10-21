@@ -62,7 +62,7 @@ Code will live in `apps/studio`, `base/*` and `plugins/*` (see `docs/10-browser-
 - Plugins talk to each other through **services** ("do this for me") and **messages** ("this happened"). Nothing else.
 - The base reaches plugins through the `api` object (in `start` and the run hooks) and the `ctx` object (in a block's `run`).
 - Change the project only with **edit steps**. Nothing else writes project data.
-- No `Math.random()`: use `ctx.random()`. No `Date.now()`, `setTimeout` or `setInterval` for program timing: use the clock. Lint checks this in `base/engine/` and in plugin `blocks/` folders; other UI code may use page timers.
+- No `Math.random()`: use `ctx.random()`. No `Date.now()`, `setTimeout` or `setInterval` for program timing: use the clock. Lint checks this in `base/engine/` and in plugin `blocks/` folders; other UI code may use page timers. The one timer that wakes the engine lives in the App layer and is handed to the engine; it never decides when a block runs.
 - No colour values outside a plugin's `colors.ts` and the base's theme files. No words shown to users outside `text/` files.
 - Project files and presets are data. Never run, eval or inject anything from them.
 - A released name (block, slot, mouth, setting) never changes. A rename is a new name plus an upgrade step.
@@ -82,7 +82,7 @@ Code will live in `apps/studio`, `base/*` and `plugins/*` (see `docs/10-browser-
 
 - Message: `type(scope): summary`, like `feat(engine): add pause`. Types: `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci`, `chore`. Scope: a folder in `apps/`, `base/` or `plugins/`, or `repo`, `docs`, `ci`, `deps`. Summary: 72 characters or fewer, small first letter, no full stop.
 - One commit, one idea. Every commit must stand on its own.
-- Today there is no remote: commits go to `main` once the hooks and `pnpm check` pass. When the repo gets a remote, changes go through pull requests, merged with a plain merge, never squashed.
+- Today there is no remote: commits go to `main` once the hooks and `pnpm check` pass. When the repo gets a remote, changes go through pull requests, merged with a plain merge, never squashed or rebased.
 - Never skip the hooks (`--no-verify`). Never switch a check off to make it pass. Full rules: `docs/13-code-rules.md` §9.
 - `docs/` and `Context/` are local only and never committed.
 
