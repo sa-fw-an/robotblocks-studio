@@ -18,11 +18,19 @@ import {
   makePageTextMeasurer,
   readBaseSettings,
 } from '@rbs/app';
-import type { Announcer, BlockEditor, EditorState, EditorViewStore } from '@rbs/app';
-import type { FindText, LanguageFiles } from '@rbs/app';
-import type { OpenReport } from '@rbs/app';
-import type { ProjectSource, RunSource, UserSettings } from '@rbs/app';
-import { downloadFile, SaveStatus, UpdatePrompt } from '@rbs/app/storage';
+import type {
+  Announcer,
+  BlockEditor,
+  EditorState,
+  EditorViewStore,
+  FindText,
+  LanguageFiles,
+  OpenReport,
+  ProjectSource,
+  RunSource,
+  UserSettings,
+} from '@rbs/app';
+import { downloadProject, SaveStatus, UpdatePrompt } from '@rbs/app/storage';
 import type { ProjectStorage } from '@rbs/app/storage';
 import { useAppUpdate } from '../offline/app-update';
 import type { Base } from '../start-base';
@@ -95,11 +103,6 @@ function useEditor(parts: AppParts, findText: FindText): BlockEditor {
   );
 }
 
-async function downloadProject(storage: ProjectStorage, findText: FindText): Promise<void> {
-  const file = await storage.saveToFile(findText('storage.untitled'));
-  downloadFile(file.fileName, file.bytes, 'application/zip');
-}
-
 // The other-tab warning and the update prompt stay at the top of the window while they apply (09 §10).
 function Notices({ parts, findText }: { parts: AppParts; findText: FindText }): ReactNode {
   const isOpenElsewhere = useSyncExternalStore(parts.otherTab.subscribe, parts.otherTab.read);
@@ -140,7 +143,7 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
       appStorage={storage.appStorage}
       findText={findText}
       announcer={parts.announcer}
-      onDownload={() => void downloadProject(storage, findText)}
+      onDownload={() => void downloadProject(storage, findText('storage.untitled'))}
     />
   );
   return (
