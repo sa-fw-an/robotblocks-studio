@@ -18,7 +18,8 @@ export type Program = ProgramApi & {
   open(fileText: string): OpenProblem[];
   // Gives project.json text (05 §7).
   save(): string;
-  // The title and the last-changed time are not edit steps, so they change no history and send nothing (05 §4.2).
+  // The title and the last-changed time are not edit steps, so they change no history (05 §4.2).
+  // A new title sends `program.titleChanged`, so the title bar can show it.
   setTitle(title: string): void;
   setModified(modified: string): void;
 };
@@ -103,6 +104,7 @@ export function createProgram(setup: ProgramSetup, firstProject: Project): Progr
     save: () => writeProjectFile(state.project, setup),
     setTitle: (title) => {
       state.project = { ...state.project, title };
+      setup.send('program.titleChanged', { title });
     },
     // Changed in place: views compare project objects, and the time is not something they show (05 §4.2).
     setModified: (modified) => {
