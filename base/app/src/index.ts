@@ -17,3 +17,12 @@ export {
   uiColorVariable,
 } from './themes/theme';
 export type { BlockColors, Theme, UiColorName } from './themes/theme';
+export { makeBlockEditor } from './editor/block-editor';
+export type { BlockEditor, BlockEditorParts } from './editor/block-editor';
+export type { MeasureText } from './editor/layout-types';
+export { makeMoveStep } from './editor/move-step';
+export type { BlockRegistry, MovingBlocks } from './editor/moving-blocks';
+export { PaletteBar } from './editor/palette-bar';
+export { findSpots } from './editor/spots';
+export { makePageTextMeasurer } from './editor/text-width';
+export { Workspace } from './editor/workspace';
