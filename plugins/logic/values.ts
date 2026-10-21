@@ -1,0 +1,33 @@
+import { fractionToNumber, fractionToText, isFraction } from '@rbs/plugin-api';
+import type { PlainObject, PlainValue, Value } from '@rbs/plugin-api';
+
+export function isValue(plain: PlainValue): plain is Value {
+  return plain !== null && !Array.isArray(plain);
+}
+
+export function isPlainObject(plain: PlainValue | undefined): plain is PlainObject {
+  return typeof plain === 'object' && plain !== null && !Array.isArray(plain);
+}
+
+export function valueToText(value: Value): string {
+  if (typeof value === 'string') return value;
+  if (typeof value === 'number') return String(value);
+  // Fixed words, not translated, so a program acts the same in every language (04 §18).
+  if (typeof value === 'boolean') return value ? 'yes' : 'no';
+  if (isFraction(value)) return fractionToText(value);
+  return JSON.stringify(value);
+}
+
+function valueToNumber(value: Value): number | undefined {
+  if (typeof value === 'number') return value;
+  if (isFraction(value)) return fractionToNumber(value);
+  return undefined;
+}
+
+// Numbers and fractions compare by size; anything else compares as text, so 3 equals "3".
+export function isSameValue(left: Value, right: Value): boolean {
+  const leftNumber = valueToNumber(left);
+  const rightNumber = valueToNumber(right);
+  if (leftNumber !== undefined && rightNumber !== undefined) return leftNumber === rightNumber;
+  return valueToText(left) === valueToText(right);
+}

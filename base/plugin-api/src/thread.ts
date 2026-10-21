@@ -21,6 +21,10 @@ export type Pause = { kind: 'until'; time: number } | { kind: 'threads'; ids: re
 /** A run that may pause: call it with `yield*` (06 §7.1). */
 export type MayPause<Result> = Generator<Pause, Result, unknown>;
 
+// A run that never pauses has no `yield`, and lint bans a generator without one, so it may return straight away.
+/** What a block's run gives back: its result now, or a generator to call with `yield*` if it may pause (06 §7.1). */
+export type RunResult<Result> = Result | MayPause<Result>;
+
 // A run with no `return` gives back void, so both forms are allowed.
 /** What a Command, Holder or End block's run gives back: a signal, or nothing (06 §7.2). */
-export type SignalRun = MayPause<Signal | undefined> | MayPause<void>;
+export type SignalRun = RunResult<Signal | undefined> | RunResult<void>;
