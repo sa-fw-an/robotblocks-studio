@@ -1,0 +1,130 @@
+import { createTestClock, runHeadless } from '@rbs/engine';
+import { defineBlock, definePlugin } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import {
+  hearMessages,
+  makeTestPlugin,
+  messagesDelivered,
+  openProject,
+  printedLines,
+  readTestFile,
+  runLive,
+  startTestBase,
+  startWithProject,
+} from './test-base';
+
+const TICK_SECONDS = 0.025;
+
+test('a live run prints the same lines, in the same order, as a headless run', async () => {
+  const base = await startWithProject('two-counters.json');
+  const heard = hearMessages(base, 'logic.printed');
+  const headless = await runHeadless(base.runParts, { seed: 1 });
+
+  await runLive(base);
+
+  expect(printedLines(heard)).toEqual(printedLines(headless.messages));
+});
+
+test("a block's message reaches listeners with its run time", async () => {
+  const base = await startWithProject('two-counters.json');
+  const heard = hearMessages(base, 'logic.printed');
+
+  await runLive(base);
+
+  expect(heard.map((message) => message.runTime)).toEqual([0, 0, 0, 0, 0.5, 1]);
+});
+
+test('logic: every variable goes back to its starting value on Play', async () => {
+  const base = await startWithProject('score.json');
+  const heard = hearMessages(base, 'logic.printed');
+
+  await runLive(base);
+  await runLive(base);
+
+  expect(printedLines(heard)).toEqual(['1', '1']);
+});
+
+test("a block that sends another plugin's message goes red and nobody hears it", async () => {
+  const impostor = definePlugin({
+    blocks: [
+      defineBlock({
+        name: 'pretend',
+        palette: 'test',
+        shape: 'command',
+        run: (ctx) => {
+          ctx.send('logic.printed', { text: 'fake', thread: ctx.thread.id });
+        },
+      }),
+    ],
+  });
+  const base = await startTestBase(
+    ['logic', 'impostor'],
+    [makeTestPlugin('impostor', [], impostor)],
+  );
+  openProject(base, readTestFile('projects/impostor.json'));
+  const heard = hearMessages(base, 'logic.printed');
+  const failures = hearMessages(base, 'run.blockFailed');
+
+  await runLive(base);
+
+  expect(heard).toEqual([]);
+  expect(failures).toMatchObject([{ data: { block: 'a1', code: 'pluginBug' } }]);
+});
+
+test('moving away the block a thread is running ends that thread', async () => {
+  const base = await startWithProject('two-counters.json');
+  const heard = hearMessages(base, 'logic.printed');
+  await base.engine.play(1);
+  base.clock.advance(TICK_SECONDS);
+  base.program.apply({
+    label: 'move',
+    source: 'user',
+    changes: [
+      { kind: 'setLink', parent: 's1', place: { kind: 'mouth', mouth: 'do' }, before: 'a1' },
+      { kind: 'addStack', index: 2, stack: { top: 'a1', x: 20, y: 300 } },
+    ],
+    focus: ['a1'],
+  });
+  await messagesDelivered();
+  base.clock.advance(2);
+  await messagesDelivered();
+
+  expect(printedLines(heard)).toEqual(['1', '10', '20', '30']);
+});
+
+test('a listener that edits on every program.changed is stopped by the message limit', async () => {
+  const base = await startWithProject('score.json');
+  const editScore = (before: number) => {
+    base.program.apply({
+      label: 'edit',
+      source: 'tool',
+      changes: [{ kind: 'setSlot', id: 'a1', slot: 'by', before, after: before + 1 }],
+      focus: [],
+    });
+  };
+  base.kernel.messages.on('program.changed', () => {
+    editScore(Number(base.program.read().blocks.a1?.slots?.by));
+  });
+
+  editScore(1);
+  await messagesDelivered();
+
+  expect(base.errors.map((error) => error.message)).toContain(
+    'Over 1000 messages in a row: dropped',
+  );
+});
+
+test('a clock a plugin hands over in start is used from the next run on', async () => {
+  const audioClock = createTestClock();
+  audioClock.advance(100);
+  const clockPlugin = makeTestPlugin('clocks', [], {
+    start(api) {
+      api.time.provideClock(audioClock);
+    },
+  });
+  const base = await startTestBase(['clocks'], [clockPlugin]);
+
+  await base.engine.play(1);
+
+  expect(base.engine.time.now()).toBe(100);
+});

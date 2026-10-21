@@ -1,0 +1,11 @@
+0.000 thread1 run.threadStarted {"stack":"s1","name":""}
+0.000 run.started {}
+0.000 thread1 logic.printed {"text":"3","thread":1}
+0.000 thread1 logic.printed {"text":"4","thread":1}
+0.000 thread1 logic.printed {"text":"8","thread":1}
+0.000 thread2 run.threadStarted {"stack":"s3","name":"done"}
+0.000 thread1 logic.printed {"text":"sent done","thread":1}
+0.000 thread1 run.threadEnded {"stack":"s1"}
+0.000 thread2 logic.printed {"text":"got done","thread":2}
+0.000 thread2 run.threadEnded {"stack":"s3"}
+0.000 run.finished {}

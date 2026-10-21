@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "p_score",
+  "title": "Score",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    {
+      "name": "logic",
+      "version": 1
+    }
+  ],
+  "settings": {},
+  "pluginData": {
+    "logic": {
+      "variables": [
+        {
+          "name": "score",
+          "startingValue": 0,
+          "justForThisThread": false
+        }
+      ]
+    }
+  },
+  "assets": [],
+  "stacks": [
+    {
+      "top": "s1",
+      "x": 20,
+      "y": 20
+    }
+  ],
+  "blocks": {
+    "s1": {
+      "name": "logic.start",
+      "slots": {
+        "name": ""
+      },
+      "inside": {
+        "do": "a1"
+      }
+    },
+    "a1": {
+      "name": "logic.change-by",
+      "slots": {
+        "name": "score",
+        "by": 1
+      },
+      "next": "a2"
+    },
+    "a2": {
+      "name": "logic.print",
+      "slots": {
+        "value": {
+          "block": "a3"
+        }
+      }
+    },
+    "a3": {
+      "name": "logic.get",
+      "slots": {
+        "name": "score"
+      }
+    }
+  }
+}
