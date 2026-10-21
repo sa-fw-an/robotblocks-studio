@@ -43,6 +43,7 @@ function makeForwardingParts(late: LateParts): BaseParts {
       apply: (step) => {
         joined(late.program).apply(step);
       },
+      findSlotValues: (slotType) => joined(late.program).findSlotValues(slotType),
     },
     engine: {
       trigger: (name, data, options) => {

@@ -3,6 +3,7 @@ import type { MessagesApi } from './messages';
 import type { PlainValue } from './plain-value';
 import type { Project } from './project';
 import type { ServicesApi } from './services';
+import type { SlotTypeName } from './slots';
 import type { TimeApi } from './time';
 
 /** Reading the project and changing it with edit steps (05 §14). */
@@ -11,6 +12,8 @@ export type ProgramApi = {
   read(): Project;
   /** Checks an edit step and applies all of it, or throws and changes nothing (05 §4.1). */
   apply(step: EditStep): void;
+  /** Every value typed into a slot of this type, each once, so `prepare` can load what a project names (07 §10.1). */
+  findSlotValues(slotType: SlotTypeName): PlainValue[];
 };
 
 /** Reaching the engine from outside a block (06 §6.1). */

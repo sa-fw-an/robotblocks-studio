@@ -5,6 +5,7 @@ import type { ChangeSource } from './changed-message';
 import { openProjectFile } from './open-project-file';
 import type { OpenProblem } from './open-report';
 import type { ProgramSetup } from './program-setup';
+import { findSlotValues } from './slot-values';
 import { writeProjectFile } from './write-project-file';
 
 const HISTORY_LIMIT = 200; // not final (05 §4.5)
@@ -98,6 +99,7 @@ export function createProgram(setup: ProgramSetup, firstProject: Project): Progr
     redo: () => {
       redo(state);
     },
+    findSlotValues: (slotType) => findSlotValues(state.project, setup, slotType),
     canUndo: () => state.undoSteps.length > 0,
     canRedo: () => state.redoSteps.length > 0,
     open: (fileText) => open(state, fileText),
