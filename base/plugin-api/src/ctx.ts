@@ -3,6 +3,7 @@ import type { PluginMemory } from './memory';
 import type { PlainObject, PlainValue } from './plain-value';
 import type { BlockId } from './project';
 import type { ServiceName } from './services';
+import type { SettingDefinition } from './settings';
 import type { AnySlotValues, SlotDefinitions, ValueOfSlot } from './slots';
 import type { MayPause, Signal, ThreadId, ThreadInfo } from './thread';
 
@@ -43,6 +44,8 @@ export type BlockCtx<Slots extends SlotDefinitions = SlotDefinitions> = {
   memory<Thread extends PlainObject>(definition: PluginMemory<Thread>): Thread;
   /** A plugin's shared memory. Pass that plugin's memory.ts: only its own code holds it. */
   sharedMemory<Shared extends PlainObject>(definition: PluginMemory<PlainObject, Shared>): Shared;
+  /** One of this plugin's settings, as `api.settings.read` gives it (03 §12). */
+  setting<Setting extends SettingDefinition>(setting: Setting): Setting['default'];
   /** Another plugin's service. For an optional need, write `Service | undefined`: it is undefined when off. */
   service<Service>(name: ServiceName<Service>): Service;
   /** Sends a message by full name, stamped with this thread's run time. */

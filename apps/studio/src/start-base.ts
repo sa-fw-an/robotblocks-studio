@@ -1,3 +1,4 @@
+import { settingValue, storedValue } from '@rbs/app';
 import { createEngine } from '@rbs/engine';
 import type { Engine, RunParts, WakeUpTimer } from '@rbs/engine';
 import { startPlugins } from '@rbs/kernel';
@@ -38,6 +39,9 @@ function joined<Part>(part: Part | undefined): Part {
 // Plugins start before the Program and Engine exist, so the Kernel gets parts that pass calls on later.
 function makeForwardingParts(late: LateParts): BaseParts {
   return {
+    // User and preset values are not joined yet, so a user setting reads its default (03 §12).
+    readSetting: (fullName, setting) =>
+      settingValue(setting, storedValue(fullName, setting, {}, joined(late.program).read())),
     program: {
       read: () => joined(late.program).read(),
       apply: (step) => {

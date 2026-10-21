@@ -19,6 +19,7 @@ function notInThisTest(): never {
 const NO_API: PluginApi = {
   services: { provide: notInThisTest, get: notInThisTest, find: notInThisTest },
   messages: { send: notInThisTest, on: notInThisTest },
+  settings: { read: notInThisTest },
   program: { read: notInThisTest, apply: notInThisTest, findSlotValues: notInThisTest },
   engine: { trigger: notInThisTest },
   time: {

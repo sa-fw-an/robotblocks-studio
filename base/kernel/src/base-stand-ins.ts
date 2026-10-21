@@ -7,6 +7,7 @@ function notJoinedYet(): never {
 /** Base parts that throw when used: for loading plugins with no upper layers, as in a plugin's loads test. */
 export function makeBaseStandIns(): BaseParts {
   return {
+    readSetting: notJoinedYet,
     program: { read: notJoinedYet, apply: notJoinedYet, findSlotValues: notJoinedYet },
     engine: { trigger: notJoinedYet },
     time: {
