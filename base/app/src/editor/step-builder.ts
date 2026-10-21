@@ -90,6 +90,14 @@ export function addBlock(builder: StepBuilder, id: BlockId, block: ProjectBlock)
   builder.project.blocks[id] = structuredClone(block);
 }
 
+export function removeBlock(builder: StepBuilder, id: BlockId): void {
+  const block = getBlock(builder, id);
+  builder.changes.push({ kind: 'removeBlock', id, block });
+  builder.project.blocks = Object.fromEntries(
+    Object.entries(builder.project.blocks).filter(([otherId]) => otherId !== id),
+  );
+}
+
 // A new stack goes at the end of the stack order unless a place is given (05 §3.2).
 export function addStack(builder: StepBuilder, stack: Stack, index?: number): void {
   const at = index ?? builder.project.stacks.length;

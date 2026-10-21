@@ -43,7 +43,7 @@ function listChildren(block: ProjectBlock): BlockId[] {
 }
 
 /** The block with what is inside its mouths and slots, and, unless `withoutNext`, every block under it. */
-function collectBlocks(
+export function collectBlocks(
   blocks: Record<BlockId, ProjectBlock>,
   top: BlockId,
   withoutNext: boolean,

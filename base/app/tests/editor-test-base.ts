@@ -107,6 +107,26 @@ const TOY_CONTENTS: PluginContents = {
   colors: { moves: 'orange', sums: 'pink' },
 };
 
+export const TOY_TEXT = {
+  toy: {
+    title: 'Toys',
+    palettes: { moves: 'Moves', sums: 'Sums' },
+    errors: { tooFar: 'That is too far.' },
+    start: { label: 'start', help: 'Starts on Play.' },
+    step: { label: 'step', slots: { far: 'far' }, help: 'Steps forward.' },
+    say: { label: 'say', slots: { words: 'words' }, help: 'Says words.' },
+    repeat: { label: 'repeat', slots: { times: 'times' }, help: 'Repeats.' },
+    'if-else': { label: 'if', mouths: { then: 'then', else: 'else' }, help: 'Chooses.' },
+    stop: { label: 'stop', help: 'Stops.' },
+    forever: { label: 'forever', help: 'Forever.' },
+    tag: { label: 'tag', help: 'Works best inside repeat.' },
+    plus: { label: '+', slots: { left: 'left', right: 'right' }, help: 'Adds.' },
+    word: { label: 'word', help: 'A word.' },
+    both: { label: 'and', slots: { left: 'left', right: 'right' }, help: 'Both.' },
+    sum: { label: 'sum', slots: { items: 'items' }, help: 'Adds them all.' },
+  },
+};
+
 export function startToys(): Promise<Kernel> {
   const info = {
     name: 'toy',
