@@ -7,6 +7,18 @@ import whileBlock from './blocks/while';
 import untilBlock from './blocks/until';
 import waitUntilBlock from './blocks/wait-until';
 import stopBlock from './blocks/stop';
+import startBlock from './blocks/start';
+import actionBlock from './blocks/action';
+import doBlock from './blocks/do';
+import calcBlock from './blocks/calc';
+import inputBlock from './blocks/input';
+import returnBlock from './blocks/return';
+import whenIReceiveBlock from './blocks/when-i-receive';
+import broadcastBlock from './blocks/broadcast';
+import broadcastAndWaitBlock from './blocks/broadcast-and-wait';
+import setBlock from './blocks/set';
+import getBlock from './blocks/get';
+import changeByBlock from './blocks/change-by';
 import plusBlock from './blocks/plus';
 import minusBlock from './blocks/minus';
 import timesBlock from './blocks/times';
@@ -35,6 +47,7 @@ import waitBlock from './blocks/wait';
 import printBlock from './blocks/print';
 import commentBlock from './blocks/comment';
 import breakpointBlock from './blocks/breakpoint';
+import memory from './memory';
 
 export default definePlugin({
   blocks: [
@@ -46,6 +59,18 @@ export default definePlugin({
     untilBlock,
     waitUntilBlock,
     stopBlock,
+    startBlock,
+    actionBlock,
+    doBlock,
+    calcBlock,
+    inputBlock,
+    returnBlock,
+    whenIReceiveBlock,
+    broadcastBlock,
+    broadcastAndWaitBlock,
+    setBlock,
+    getBlock,
+    changeByBlock,
     plusBlock,
     minusBlock,
     timesBlock,
@@ -75,5 +100,7 @@ export default definePlugin({
     commentBlock,
     breakpointBlock,
   ],
+  memory,
   messages: ['printed'],
+  triggers: [{ name: 'broadcast' }],
 });
