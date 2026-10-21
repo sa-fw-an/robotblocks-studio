@@ -90,6 +90,12 @@ importers:
 
   base/plugin-api: {}
 
+  plugins/logic:
+    dependencies:
+      '@rbs/plugin-api':
+        specifier: workspace:*
+        version: link:../../base/plugin-api
+
 packages:
 
   '@babel/code-frame@7.29.7':
