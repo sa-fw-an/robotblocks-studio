@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { makeToyProject } from './editor-test-base';
-import { mountEditor } from './editor-mount';
+import { findBlock, mountEditor } from './editor-mount';
 
 afterEach(() => {
   cleanup();
@@ -24,7 +24,7 @@ const project = makeToyProject(
 );
 
 function block(name: string): HTMLElement {
-  return within(screen.getByRole('tree', { name: 'Workspace' })).getByRole('treeitem', { name });
+  return findBlock(name);
 }
 
 test('right-clicking a block opens its menu; Delete removes just that block', async () => {
@@ -75,7 +75,7 @@ test('copy and paste in the workspace add a copy with new ids as one edit step',
   fireEvent.contextMenu(block('say hi'), { clientX: 20, clientY: 20 });
   fireEvent.click(screen.getByRole('menuitem', { name: 'Copy' }));
 
-  fireEvent.contextMenu(screen.getByRole('tree', { name: 'Workspace' }), {
+  fireEvent.contextMenu(screen.getByRole('tree'), {
     clientX: 300,
     clientY: 300,
   });

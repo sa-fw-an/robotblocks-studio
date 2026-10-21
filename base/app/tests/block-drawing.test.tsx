@@ -4,7 +4,7 @@ import { afterEach, expect, test } from 'vitest';
 import { drawOutline } from '../src/editor/outline';
 import type { OutlinePlan } from '../src/editor/outline';
 import { makeToyProject } from './editor-test-base';
-import { mountEditor } from './editor-mount';
+import { blockNameOf, findBlock, mountEditor } from './editor-mount';
 
 afterEach(cleanup);
 
@@ -30,22 +30,20 @@ const everyShape = makeToyProject(
 );
 
 function workspace(): HTMLElement {
-  return screen.getByRole('tree', { name: 'Workspace' });
+  return screen.getByRole('tree');
 }
 
 test('all six shapes draw as blocks with their labels and slot values', async () => {
   await mountEditor(everyShape);
 
-  const names = within(workspace())
-    .getAllByRole('treeitem')
-    .map((item) => item.getAttribute('aria-label'));
+  const names = within(workspace()).getAllByRole('treeitem').map(blockNameOf);
 
   expect(names).toEqual(
     expect.arrayContaining([
       'start',
-      'step',
+      'step + 1 2',
       'repeat 3',
-      'if',
+      'if and yes no',
       'stop',
       'forever',
       '+ 1 2',
@@ -65,8 +63,8 @@ test('every block is a page element with an SVG outline', async () => {
 test('a plugged-in value sits one level deeper than the block that holds it', async () => {
   await mountEditor(everyShape);
 
-  const step = within(workspace()).getByRole('treeitem', { name: 'step' });
-  const plus = within(workspace()).getByRole('treeitem', { name: '+ 1 2' });
+  const step = findBlock('step + 1 2');
+  const plus = findBlock('+ 1 2');
 
   expect(step.getAttribute('aria-level')).toBe('2');
   expect(plus.getAttribute('aria-level')).toBe('3');
@@ -82,7 +80,7 @@ test('slots down the right edge show their value, read as "slot: value"', async 
 test('a block whose plugin is off draws grey, labelled with its full name', async () => {
   await mountEditor(everyShape);
 
-  const placeholder = within(workspace()).getByRole('treeitem', { name: 'gone.kit 2' });
+  const placeholder = findBlock('gone.kit');
   const path = placeholder.querySelector('path');
 
   expect(path?.style.fill).toBe('var(--ui-border)');
@@ -91,7 +89,7 @@ test('a block whose plugin is off draws grey, labelled with its full name', asyn
 test('block colours come only from the theme CSS variables', async () => {
   await mountEditor(everyShape);
 
-  const repeat = within(workspace()).getByRole('treeitem', { name: 'repeat 3' });
+  const repeat = findBlock('repeat 3');
 
   expect(repeat.querySelector('path')?.style.fill).toBe('var(--block-toy-moves-fill)');
 });
@@ -99,7 +97,7 @@ test('block colours come only from the theme CSS variables', async () => {
 test('a holder with two mouths shows a label row for each mouth', async () => {
   await mountEditor(everyShape);
 
-  const ifElse = within(workspace()).getByRole('treeitem', { name: 'if' });
+  const ifElse = findBlock('if and yes no');
 
   expect(within(ifElse).getByText('then')).toBeTruthy();
   expect(within(ifElse).getByText('else')).toBeTruthy();

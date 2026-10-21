@@ -1,7 +1,9 @@
 import './editor.css';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
-import type { BlockId, Project } from '@rbs/plugin-api';
+import type { BlockId, Position, Project } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
+import { useKeyboardMove, useWorkspaceTree } from '../access/access-hooks';
+import type { Spot } from '../spots';
 import { listMisplacedBlocks } from './belongs-inside';
 import type { BlockEditor } from './block-editor';
 import { makeBlockActions } from './block-press';
@@ -9,6 +11,8 @@ import { DragGhost } from './drag-ghost';
 import { OpenMenu } from './menus';
 import { listMovingIds } from './moving-blocks';
 import { PickerMount } from './picker-mount';
+import { panToBlock } from './pan-zoom';
+import { findSpotPoint } from './spot-targets';
 import { StackView } from './stack-view';
 import type { DrawnArea, WorkspaceStatus } from './stack-view';
 import { openWorkspaceMenu, useWorkspaceGestures } from './use-workspace-gestures';
@@ -17,6 +21,12 @@ import { BlockBubble, TrashPanel, WorkspaceButtons, belongsInsideWords } from '.
 import type { Camera, DragState } from './workspace-view';
 
 type Size = { width: number; height: number };
+
+// Where the moving blocks would drop now, from a drag or from keyboard move mode (08 §6.3, §13.3).
+type DropPreview = { spot: Spot; point: Position; width: number };
+
+// The keyboard's preview bar has no dragged blocks to take its width from.
+const KEYBOARD_MARK_WIDTH = 120;
 
 // Before the workspace is measured, everything is drawn, so nothing is ever missing.
 function findDrawnArea(camera: Camera, size: Size): DrawnArea | undefined {
@@ -64,10 +74,39 @@ function useHighlightFrames(editor: BlockEditor): void {
   }, [editor]);
 }
 
+// Off-screen blocks are not drawn, so a block that gets keyboard focus is brought into view first (08 §15).
+function useFocusInView(editor: BlockEditor): void {
+  useEffect(
+    () =>
+      editor.view.subscribe((state, before) => {
+        const block = state.focus?.block;
+        if (block !== undefined && block !== before.focus?.block) panToBlock(editor, block);
+      }),
+    [editor],
+  );
+}
+
+function useDropPreview(
+  editor: BlockEditor,
+  project: Project,
+  drag: DragState | undefined,
+): DropPreview | undefined {
+  const keyboardMove = useKeyboardMove();
+  if (drag?.target !== undefined) {
+    return { spot: drag.target.spot, point: drag.target.point, width: drag.chunk.width };
+  }
+  if (keyboardMove === undefined) return undefined;
+  const point = findSpotPoint(keyboardMove.spot, editor.layoutsFor(project));
+  return point === undefined
+    ? undefined
+    : { spot: keyboardMove.spot, point, width: KEYBOARD_MARK_WIDTH };
+}
+
 function useWorkspaceStatus(
   editor: BlockEditor,
   project: Project,
   drag: DragState | undefined,
+  target: Spot | undefined,
 ): WorkspaceStatus {
   const feedback = useStore(editor.feedback.store);
   const misplaced = useMemo(() => listMisplacedBlocks(project, editor.registry), [project, editor]);
@@ -76,7 +115,6 @@ function useWorkspaceStatus(
       drag?.moving.kind === 'existing' ? listMovingIds(project, drag.moving) : new Set<BlockId>(),
     [project, drag?.moving],
   );
-  const target = drag?.target?.spot;
   return {
     running: new Set(feedback.running.values()),
     failures: feedback.failures,
@@ -92,10 +130,10 @@ function useWorkspaceStatus(
 }
 
 // Stack spots show a bar where the blocks will go; slot spots get a thick outline instead (08 §6.3).
-function DropMark(props: { drag: DragState | undefined }) {
-  const target = props.drag?.target;
-  if (props.drag === undefined || target === undefined || target.spot.kind === 'slot') return null;
-  const style = { left: target.point.x, top: target.point.y, width: props.drag.chunk.width };
+function DropMark(props: { preview: DropPreview | undefined }) {
+  const { preview } = props;
+  if (preview === undefined || preview.spot.kind === 'slot') return null;
+  const style = { left: preview.point.x, top: preview.point.y, width: preview.width };
   return <div className="rbs-drop-mark" style={style} />;
 }
 
@@ -105,7 +143,8 @@ function World(props: { editor: BlockEditor; project: Project }) {
   const camera = useStore(editor.workspace, (state) => state.camera);
   const drag = useStore(editor.workspace, (state) => state.drag);
   const size = useWorkspaceSize(editor);
-  const status = useWorkspaceStatus(editor, project, drag);
+  const preview = useDropPreview(editor, project, drag);
+  const status = useWorkspaceStatus(editor, project, drag, preview?.spot);
   const actions = makeBlockActions(editor, project);
   const area = findDrawnArea(camera, size);
   const transform = `translate(${camera.x}px, ${camera.y}px) scale(${camera.zoom})`;
@@ -114,7 +153,7 @@ function World(props: { editor: BlockEditor; project: Project }) {
       {editor.layoutsFor(project).map((layout) => (
         <StackView key={layout.top} layout={layout} area={area} status={status} actions={actions} />
       ))}
-      <DropMark drag={drag} />
+      <DropMark preview={preview} />
       <PickerMount editor={editor} project={project} />
     </div>
   );
@@ -128,24 +167,26 @@ export function Workspace(props: { editor: BlockEditor }) {
     () => editor.source.read(),
   );
   const pressEmptySpace = useWorkspaceGestures(editor);
+  const tree = useWorkspaceTree();
   useHighlightFrames(editor);
+  useFocusInView(editor);
   return (
     <div className="rbs-workspace">
       <div
+        {...tree}
         ref={(element) => {
           editor.elements.workspace = element;
+          tree.ref(element);
         }}
         className="rbs-surface"
-        role="tree"
-        aria-label={editor.findText('editor.workspace')}
-        tabIndex={0}
         onPointerDown={pressEmptySpace}
         onContextMenu={(event) => {
           event.preventDefault();
           openWorkspaceMenu(editor, { x: event.clientX, y: event.clientY });
         }}
         onKeyDown={(event) => {
-          pressWorkspaceKey(editor, event);
+          tree.onKeyDown(event);
+          if (!event.defaultPrevented) pressWorkspaceKey(editor, event);
         }}
       >
         <World editor={editor} project={project} />

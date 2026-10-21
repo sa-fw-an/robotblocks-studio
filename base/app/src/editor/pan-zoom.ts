@@ -1,4 +1,4 @@
-import type { Position } from '@rbs/plugin-api';
+import type { BlockId, Position } from '@rbs/plugin-api';
 import type { BlockEditor } from './block-editor';
 import { limitZoom, zoomAround } from './workspace-view';
 import type { Camera } from './workspace-view';
@@ -6,6 +6,7 @@ import type { Camera } from './workspace-view';
 const WHEEL_ZOOM_SPEED = 0.01;
 const BUTTON_ZOOM_STEP = 1.25;
 const HOME_MARGIN = 40;
+const SHOW_MARGIN = 40;
 
 /** The pointers down on empty workspace, and the pinch they make when there are two (08 §13.1). */
 export type Gesture = {
@@ -103,4 +104,28 @@ export function goHome(editor: BlockEditor): void {
   );
   const zoom = limitZoom(Math.min(1, fit));
   setCamera(editor, { x: HOME_MARGIN - left * zoom, y: HOME_MARGIN - top * zoom, zoom });
+}
+
+/** Pans so a block is on screen when it is not, keeping the zoom. Off-screen blocks are not drawn (08 §15). */
+export function panToBlock(editor: BlockEditor, block: BlockId): void {
+  const rect = editor.elements.workspace?.getBoundingClientRect();
+  const stack = editor
+    .layoutsFor(editor.source.read())
+    .find((layout) => layout.boxes.some((box) => box.id === block));
+  const box = stack?.boxes.find((candidate) => candidate.id === block);
+  if (rect === undefined || stack === undefined || box === undefined) return;
+  const camera = editor.workspace.getState().camera;
+  const left = (stack.x + box.x) * camera.zoom + camera.x;
+  const top = (stack.y + box.y) * camera.zoom + camera.y;
+  const isShown =
+    left >= 0 &&
+    top >= 0 &&
+    left + box.width * camera.zoom <= rect.width &&
+    top + box.height * camera.zoom <= rect.height;
+  if (isShown) return;
+  setCamera(editor, {
+    ...camera,
+    x: camera.x + SHOW_MARGIN - left,
+    y: camera.y + SHOW_MARGIN - top,
+  });
 }

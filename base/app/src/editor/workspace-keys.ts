@@ -14,21 +14,40 @@ function viewMiddle(editor: BlockEditor): { x: number; y: number } {
   return toWorld(editor.workspace.getState().camera, middle);
 }
 
-/** The editor's own keys in the workspace: copy, paste and Escape. Ignored while a text box has focus (08 §13.3). */
-export function pressWorkspaceKey(editor: BlockEditor, event: KeyboardEvent): void {
-  if (isTyping(event.target)) return;
-  const hasCommandKey = event.ctrlKey || event.metaKey;
-  const focused = editor.view.getState().focus?.block;
-  if (hasCommandKey && event.key === 'c' && focused !== undefined) {
-    copyToClipboard(editor, focused);
-    return;
-  }
-  if (hasCommandKey && event.key === 'v') {
-    pasteClipboard(editor, viewMiddle(editor));
-    return;
-  }
-  if (event.key !== 'Escape') return;
+// Escape closes the first open thing; only when nothing is open does it reach the app's Stop key (09 §7.1).
+function hasSomethingOpen(editor: BlockEditor): boolean {
+  const view = editor.workspace.getState();
+  const isOpen = [view.drag, view.menu, view.helpBlock, view.warningBlock].some(
+    (open) => open !== undefined,
+  );
+  return isOpen || editor.view.getState().openPicker !== undefined;
+}
+
+function closeEverything(editor: BlockEditor): void {
   cancelDrag(editor);
   editor.workspace.setState({ menu: undefined, helpBlock: undefined, warningBlock: undefined });
   editor.view.setState({ openPicker: undefined });
+}
+
+// Gives back true when the key was copy or paste. A key the editor uses is marked as used (09 §7.1).
+function pressCopyKey(editor: BlockEditor, event: KeyboardEvent): boolean {
+  if (!event.ctrlKey && !event.metaKey) return false;
+  const focused = editor.view.getState().focus?.block;
+  if (event.key === 'c' && focused !== undefined) {
+    event.preventDefault();
+    copyToClipboard(editor, focused);
+    return true;
+  }
+  if (event.key !== 'v') return false;
+  event.preventDefault();
+  pasteClipboard(editor, viewMiddle(editor));
+  return true;
+}
+
+/** The editor's own keys in the workspace: copy, paste and Escape. Ignored while a text box has focus (08 §13.3). */
+export function pressWorkspaceKey(editor: BlockEditor, event: KeyboardEvent): void {
+  if (isTyping(event.target) || pressCopyKey(editor, event)) return;
+  if (event.key !== 'Escape' || !hasSomethingOpen(editor)) return;
+  event.preventDefault();
+  closeEverything(editor);
 }

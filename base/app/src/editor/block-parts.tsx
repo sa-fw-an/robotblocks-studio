@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { useSlotKeyboard } from '../access/access-hooks';
 import type { BlockLook } from '../block-looks';
 import { blockColorVariables, uiColorVariable } from '../themes/theme';
 import type { BlockActions } from './block-view';
@@ -31,21 +32,39 @@ export function SlotName(props: { box: BlockBox; slot: SlotBox }) {
   );
 }
 
+type SlotProps = { box: BlockBox; slot: SlotBox; isTarget: boolean; actions: BlockActions };
+type SlotFocusProps = ReturnType<typeof useSlotKeyboard> | { tabIndex: -1 };
+
+// The keyboard stands on a whole slot, so only the first item of a slot that grows takes focus (08 §13.3).
+function takesFocus(slot: SlotBox): boolean {
+  return slot.index === undefined || slot.index === 0;
+}
+
+/** A slot's place for the keyboard: its value box, or a small spot at the plug of a plugged-in Value (08 §11.3, §14). */
+export function SlotSpot(props: SlotProps) {
+  const { box, slot } = props;
+  const keyboard = useSlotKeyboard(box.id, slot.slot);
+  const focusProps: SlotFocusProps = takesFocus(slot) ? keyboard : { tabIndex: -1 };
+  if (slot.plugged === undefined) return <ValueBox {...props} focusProps={focusProps} />;
+  return (
+    <span
+      {...focusProps}
+      className="rbs-plugged-slot"
+      style={{ left: slot.x - box.x, top: slot.y - box.y }}
+    />
+  );
+}
+
 /** A typed value as a value box: square corners, a plug, the value in the middle. A tap opens its picker (04 §9.1, 08 §6.1). */
-export function ValueBox(props: {
-  box: BlockBox;
-  slot: SlotBox;
-  isTarget: boolean;
-  actions: BlockActions;
-}) {
+function ValueBox(props: SlotProps & { focusProps: SlotFocusProps }) {
   const { box, slot, isTarget, actions } = props;
-  if (slot.plugged !== undefined) return null;
   return (
     <button
       type="button"
       className={isTarget ? 'rbs-value-box is-target' : 'rbs-value-box'}
       style={{ left: slot.x - box.x, top: slot.y - box.y, width: slot.boxWidth }}
       aria-label={`${slot.name ?? slot.slot}: ${slot.fullText}`}
+      {...props.focusProps}
       title={slot.fullText}
       data-slot={slot.slot}
       onPointerDown={(event) => {

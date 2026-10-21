@@ -1,6 +1,7 @@
 import './editor.css';
 import { useMemo, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
+import { useStartAdding } from '../access/access-hooks';
 import type { PaletteLook } from '../palette-list';
 import type { Spot } from '../spots';
 import { blockColorVariables } from '../themes/theme';
@@ -23,7 +24,7 @@ function newBlocks(editor: BlockEditor, fullName: string): MovingBlocks | undefi
   return { kind: 'new', top: loose.top, blocks: loose.blocks };
 }
 
-// A tap or Enter adds the block as a new stack in view, as one edit step: the keyboard and touch path.
+// A tap adds the block as a new stack in view, as one edit step: the touch path.
 function addToView(editor: BlockEditor, fullName: string): void {
   const moving = newBlocks(editor, fullName);
   if (moving === undefined) return;
@@ -59,6 +60,7 @@ function pressPaletteBlock(editor: BlockEditor, fullName: string, event: ReactPo
 
 function PaletteBlock(props: { editor: BlockEditor; fullName: string }) {
   const { editor, fullName } = props;
+  const startAdding = useStartAdding();
   const layout = useMemo(() => {
     const moving = newBlocks(editor, fullName);
     return moving === undefined ? undefined : editor.layoutMoving(editor.source.read(), moving);
@@ -76,6 +78,12 @@ function PaletteBlock(props: { editor: BlockEditor; fullName: string }) {
         }}
         onClick={() => {
           addToView(editor, fullName);
+        }}
+        onKeyDown={(event) => {
+          // Enter adds the block at the focused spot, in keyboard move mode (08 §13.3 "P").
+          if (event.key !== 'Enter') return;
+          event.preventDefault();
+          startAdding(fullName);
         }}
       >
         {layout.boxes.map((box) => (

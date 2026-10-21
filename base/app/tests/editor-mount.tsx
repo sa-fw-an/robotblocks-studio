@@ -1,10 +1,13 @@
-import { render } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import type { Highlight } from '@rbs/engine';
 import type { BlockId, PlainValue, Project, SentMessage } from '@rbs/plugin-api';
 import appText from '../text/en.json' with { type: 'json' };
 import { listPalettes, makeEditorView, makeFindText } from '../src/index';
+import { AccessProvider } from '../src/access/access-provider';
+import { makeAnnouncer } from '../src/access/announcer';
 import { makeBlockEditor } from '../src/editor/block-editor';
 import type { BlockEditor } from '../src/editor/block-editor';
+import { makeKeyboardParts } from '../src/editor/keyboard-parts';
 import { PaletteBar } from '../src/editor/palette-bar';
 import { Workspace } from '../src/editor/workspace';
 import { TOY_TEXT, makeToyWorld } from './editor-test-base';
@@ -65,11 +68,24 @@ export async function mountEditor(project: Project): Promise<MountedEditor> {
     takeDueHighlights: () => run.highlights.splice(0),
   });
   render(
-    <>
+    <AccessProvider parts={makeKeyboardParts(editor, makeAnnouncer())}>
       <PaletteBar editor={editor} />
       <Workspace editor={editor} />
-    </>,
+    </AccessProvider>,
   );
   placeElements(editor);
   return { ...world, editor, run, ranStacks };
+}
+
+/** A block's spoken name starts with its label and values, like "repeat 4", then says its shape and place. */
+export function blockNameOf(item: HTMLElement): string {
+  return item.getAttribute('aria-label')?.split(',')[0] ?? '';
+}
+
+/** The drawn workspace block whose spoken name starts with these words, like "repeat 4". */
+export function findBlock(name: string): HTMLElement {
+  const items = within(screen.getByRole('tree')).getAllByRole('treeitem');
+  const found = items.find((item) => blockNameOf(item) === name);
+  if (found === undefined) throw new Error(`No block is named ${name}`);
+  return found;
 }

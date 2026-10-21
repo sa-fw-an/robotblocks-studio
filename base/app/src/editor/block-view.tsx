@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
-import { BlockWords, SlotName, ValueBox, WarningBadge, outlineStyle } from './block-parts';
+import { useBlockKeyboard } from '../access/access-hooks';
+import { BlockWords, SlotName, SlotSpot, WarningBadge, outlineStyle } from './block-parts';
 import { NOTCH_DEPTH } from './geometry';
 import type { BlockBox, SlotBox } from './layout-types';
 
@@ -20,11 +21,6 @@ export type BlockActions = {
   onSlotTap: (box: BlockBox, slot: SlotBox) => void;
   onWarningTap: (box: BlockBox) => void;
 };
-
-// The label with its values, like "repeat 4" (08 §14).
-function blockName(box: BlockBox): string {
-  return [box.label, ...box.slots.map((slot) => slot.fullText)].join(' ').trim();
-}
 
 function blockClass(status: BlockStatus): string {
   const classes = ['rbs-block'];
@@ -48,7 +44,7 @@ function Slots(props: { box: BlockBox; status: BlockStatus; actions: BlockAction
   return box.slots.map((slot) => (
     <Fragment key={`${slot.slot} ${slot.index ?? ''}`}>
       <SlotName box={box} slot={slot} />
-      <ValueBox box={box} slot={slot} isTarget={status.isSlotTarget(slot)} actions={actions} />
+      <SlotSpot box={box} slot={slot} isTarget={status.isSlotTarget(slot)} actions={actions} />
     </Fragment>
   ));
 }
@@ -60,15 +56,12 @@ type BlockViewProps = {
   warningWords: string;
 };
 
-/** One block: a real page element holding its SVG outline, its words and its slots (08 §4.1). */
+/** One block: a real page element holding its SVG outline, its words and its slots (08 §4.1). It is a tree item for the keyboard (08 §14). */
 export function BlockView(props: BlockViewProps) {
   const { box, status, actions } = props;
   return (
     <div
-      role="treeitem"
-      aria-level={box.depth}
-      aria-label={blockName(box)}
-      aria-selected={false}
+      {...useBlockKeyboard(box.id)}
       data-block={box.id}
       className={blockClass(status)}
       style={{ left: box.x, top: box.y, width: box.width, height: box.height }}

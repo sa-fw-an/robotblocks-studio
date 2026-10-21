@@ -122,7 +122,11 @@ function Menu(props: { label: string; at: Position; items: MenuItem[]; close: ()
       className="rbs-menu"
       style={{ left: props.at.x, top: props.at.y }}
       onKeyDown={(event) => {
-        if (event.key === 'Escape') props.close();
+        // Escape closes the menu only; it must not also stop the program (09 §7.1).
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          props.close();
+        }
         if (event.key === 'ArrowDown' || event.key === 'ArrowUp') moveFocus(event);
       }}
     >

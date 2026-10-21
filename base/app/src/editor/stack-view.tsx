@@ -1,4 +1,5 @@
 import type { BlockId } from '@rbs/plugin-api';
+import { useStackGroup } from '../access/access-hooks';
 import { BlockView } from './block-view';
 import type { BlockActions, BlockStatus } from './block-view';
 import type { BlockBox, SlotBox, StackLayout } from './layout-types';
@@ -46,11 +47,9 @@ export function StackView(props: {
   actions: BlockActions;
 }) {
   const { layout, area, status, actions } = props;
-  const topLabel = layout.boxes.find((box) => box.id === layout.top)?.label;
   return (
     <div
-      role="group"
-      aria-label={topLabel}
+      {...useStackGroup(layout.top)}
       className="rbs-stack"
       style={{ left: layout.x, top: layout.y }}
     >
