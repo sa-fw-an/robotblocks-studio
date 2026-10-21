@@ -93,6 +93,9 @@ importers:
       '@rbs/plugin-api':
         specifier: workspace:*
         version: link:../plugin-api
+      '@rbs/program':
+        specifier: workspace:*
+        version: link:../program
 
   base/kernel:
     dependencies:

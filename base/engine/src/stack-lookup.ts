@@ -8,7 +8,8 @@ import type {
   Trigger,
 } from '@rbs/plugin-api';
 import type { EngineState } from './engine-state';
-import { isPluggedBlock, readSavedValue } from './slot-value';
+import { pluggedBlockId } from '@rbs/program';
+import { readSavedValue } from './slot-value';
 
 type StartStack = { top: BlockId; block: ProjectBlock; definition: StartBlock };
 
@@ -30,7 +31,7 @@ function readStartSlots({ block, definition }: StartStack): AnySlotValues {
   for (const [name, slot] of Object.entries(definition.slots ?? {})) {
     const saved = block.slots?.[name] ?? slot.default;
     // A Start block's slots are read before its thread exists, so a plugged block can't run there.
-    values[name] = readSavedValue(slot, isPluggedBlock(saved) ? slot.default : saved);
+    values[name] = readSavedValue(slot, pluggedBlockId(saved) === undefined ? saved : slot.default);
   }
   return values;
 }
