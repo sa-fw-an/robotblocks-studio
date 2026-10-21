@@ -4,6 +4,7 @@ import type {
   MayPause,
   PlainObject,
   PluginMemory,
+  ServiceName,
   Signal,
   StartThreadOptions,
   ThreadId,
@@ -107,7 +108,9 @@ export function makeBlockCtx(
     // It was made from this same memory.ts, which is what gives it this type.
     sharedMemory: <Shared extends PlainObject>(definition: PluginMemory<PlainObject, Shared>) =>
       readOwnMemory(state, state.sharedMemory, place.plugin, definition) as Shared,
-    service: (name) => state.apiFor(place.plugin).services.get(name),
+    // A missing need turns the plugin off, so only an optional need can be undefined; its type says so (03 §6).
+    service: <Service>(name: ServiceName<Service>) =>
+      state.apiFor(place.plugin).services.find(name) as Service,
     runStack: runners.runStack,
     program: state.apiFor(place.plugin).program,
     pause: () => {
