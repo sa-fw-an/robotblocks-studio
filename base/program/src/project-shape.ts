@@ -1,0 +1,60 @@
+export type Fields = Record<string, unknown>;
+
+export function isFields(value: unknown): value is Fields {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isListOf(value: unknown, isItem: (item: unknown) => boolean): boolean {
+  return Array.isArray(value) && value.every(isItem);
+}
+
+function areFieldsOf(value: unknown, isField: (field: unknown) => boolean): boolean {
+  return isFields(value) && Object.values(value).every(isField);
+}
+
+function isOptional(value: unknown, isGiven: (given: unknown) => boolean): boolean {
+  return value === undefined || isGiven(value);
+}
+
+const isText = (value: unknown): boolean => typeof value === 'string';
+const isNumber = (value: unknown): boolean => typeof value === 'number';
+const isAnything = (): boolean => true;
+
+export function isPluginEntry(value: unknown): boolean {
+  return isFields(value) && isText(value.name) && Number.isInteger(value.version);
+}
+
+export function isAsset(value: unknown): boolean {
+  if (!isFields(value)) return false;
+  const texts = [value.id, value.name, value.type, value.hash, value.file];
+  return texts.every(isText) && isNumber(value.size);
+}
+
+function isStack(value: unknown): boolean {
+  return isFields(value) && isText(value.top) && isNumber(value.x) && isNumber(value.y);
+}
+
+// Unknown fields are allowed and kept: a newer app may have written them (05 §9.2).
+export function isBlock(value: unknown): boolean {
+  if (!isFields(value) || !isText(value.name)) return false;
+  return (
+    isOptional(value.slots, (slots) => areFieldsOf(slots, isAnything)) &&
+    isOptional(value.next, isText) &&
+    isOptional(value.inside, (inside) => areFieldsOf(inside, isText)) &&
+    isOptional(value.collapsed, (collapsed) => typeof collapsed === 'boolean')
+  );
+}
+
+// Checks every field of a project.json's top level. Values came from JSON.parse, so they are plain data.
+export function hasProjectShape(data: Fields): boolean {
+  const texts = [data.id, data.title, data.created, data.modified, data.app];
+  return (
+    texts.every(isText) &&
+    isListOf(data.plugins, isPluginEntry) &&
+    areFieldsOf(data.settings, isFields) &&
+    isFields(data.pluginData) &&
+    isListOf(data.assets, isAsset) &&
+    isListOf(data.stacks, isStack) &&
+    areFieldsOf(data.blocks, isBlock)
+  );
+}
