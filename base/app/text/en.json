@@ -161,6 +161,13 @@
         "label": "Slow speed",
         "help": "Seconds to wait between blocks when Slow is on."
       }
+    },
+    "menu": {
+      "label": "Menu",
+      "newProject": "New project",
+      "myProjects": "My projects…",
+      "saveToFile": "Save to a file",
+      "close": "Close My Projects"
     }
   },
   "storage": {

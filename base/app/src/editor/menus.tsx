@@ -109,8 +109,8 @@ function moveFocus(event: KeyboardEvent<HTMLDivElement>): void {
   items[(index + step + items.length) % items.length]?.focus();
 }
 
-// A normal list with arrow-key focus; Escape closes it (08 §10).
-function Menu(props: { label: string; at: Position; items: MenuItem[]; close: () => void }) {
+/** A normal list with arrow-key focus at a point on the page; Escape closes it (08 §10, 09 §7). */
+export function Menu(props: { label: string; at: Position; items: MenuItem[]; close: () => void }) {
   const list = useRef<HTMLDivElement>(null);
   useFocusReturn();
   useEffect(() => {
