@@ -1,0 +1,56 @@
+import type { Change, EditStep, Project } from '@rbs/plugin-api';
+import { applyChange } from './apply-change';
+import { checkProjectRules } from './project-rules';
+import type { ProgramSetup } from './program-setup';
+import { isSameValue } from './same-value';
+
+// All or nothing: the changes go on a copy, and the copy is used only if every rule still holds (05 §4.1).
+export function applyStep(project: Project, step: EditStep, setup: ProgramSetup): Project {
+  const copy = structuredClone(project);
+  for (const change of step.changes) applyChange(copy, change, setup);
+  checkProjectRules(copy, setup);
+  return copy;
+}
+
+function reverseChange(change: Change): Change {
+  switch (change.kind) {
+    case 'addBlock':
+      return { ...change, kind: 'removeBlock' };
+    case 'removeBlock':
+      return { ...change, kind: 'addBlock' };
+    case 'addStack':
+      return { ...change, kind: 'removeStack' };
+    case 'removeStack':
+      return { ...change, kind: 'addStack' };
+    case 'setLink':
+      return { ...change, before: change.after, after: change.before };
+    case 'setSlot':
+      return { ...change, before: change.after, after: change.before };
+    case 'moveStack':
+      return { ...change, before: change.after, after: change.before };
+    case 'setPluginData':
+      return { ...change, before: change.after, after: change.before };
+  }
+}
+
+// Undo walks the changes backwards, each one reversed (05 §4.1).
+export function reverseStep(step: EditStep): EditStep {
+  return { ...step, changes: step.changes.toReversed().map(reverseChange) };
+}
+
+function isNoChange(change: Change): boolean {
+  switch (change.kind) {
+    case 'setLink':
+    case 'setSlot':
+    case 'moveStack':
+    case 'setPluginData':
+      return isSameValue(change.before, change.after);
+    default:
+      return false;
+  }
+}
+
+// A step that sets things to what they already are is dropped (05 §4.3).
+export function isEmptyStep(step: EditStep): boolean {
+  return step.changes.every(isNoChange);
+}
