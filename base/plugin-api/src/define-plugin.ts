@@ -1,8 +1,12 @@
 import type { PluginApi } from './api';
 import type { BlockDefinition } from './blocks';
+import type { ColorDefaults } from './colors';
 import type { PluginMemory } from './memory';
+import type { PaletteDefinition } from './palettes';
+import type { PieceDefinition } from './pieces';
 import type { Project } from './project';
 import type { RunHooks } from './run-hooks';
+import type { SettingDefinition } from './settings';
 import type { SlotTypeDefinition } from './slots';
 import type { ValueTypeDefinition } from './values';
 
@@ -19,6 +23,10 @@ export type UpgradeStep = {
 /** What a plugin's main.ts holds: everything it adds, plus its code (03 §4.1). */
 export type PluginContents = {
   blocks?: BlockDefinition[];
+  // In the order the palette bar shows them (08 §5).
+  palettes?: PaletteDefinition[];
+  // From colors.ts. The theme decides the real colours; these are only for names it doesn't list (04 §9).
+  colors?: ColorDefaults;
   slotTypes?: SlotTypeDefinition[];
   valueTypes?: ValueTypeDefinition[];
   memory?: PluginMemory;
@@ -26,6 +34,8 @@ export type PluginContents = {
   messages?: string[];
   triggers?: TriggerDefinition[];
   upgrades?: UpgradeStep[];
+  pieces?: PieceDefinition[];
+  settings?: SettingDefinition[];
   run?: RunHooks;
   /** Runs once when the plugin is switched on: provide services, listen to messages (03 §4.3). */
   start?(api: PluginApi): void | Promise<void>;
