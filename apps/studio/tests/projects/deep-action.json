@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "id": "p_deep",
+  "title": "Deep action",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    {
+      "name": "logic",
+      "version": 1
+    }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    {
+      "top": "s1",
+      "x": 20,
+      "y": 20
+    },
+    {
+      "top": "s2",
+      "x": 320,
+      "y": 20
+    },
+    {
+      "top": "s3",
+      "x": 620,
+      "y": 20
+    }
+  ],
+  "blocks": {
+    "s1": {
+      "name": "logic.start",
+      "slots": {
+        "name": ""
+      },
+      "inside": {
+        "do": "a1"
+      }
+    },
+    "a1": {
+      "name": "logic.do",
+      "slots": {
+        "name": "dive",
+        "inputs": []
+      },
+      "next": "a2"
+    },
+    "a2": {
+      "name": "logic.print",
+      "slots": {
+        "value": "never"
+      }
+    },
+    "s2": {
+      "name": "logic.action",
+      "slots": {
+        "name": "dive"
+      },
+      "inside": {
+        "do": "d1"
+      }
+    },
+    "d1": {
+      "name": "logic.do",
+      "slots": {
+        "name": "dive",
+        "inputs": []
+      }
+    },
+    "s3": {
+      "name": "logic.start",
+      "slots": {
+        "name": ""
+      },
+      "inside": {
+        "do": "b1"
+      }
+    },
+    "b1": {
+      "name": "logic.wait",
+      "slots": {
+        "seconds": 1
+      },
+      "next": "b2"
+    },
+    "b2": {
+      "name": "logic.print",
+      "slots": {
+        "value": "still here"
+      }
+    }
+  }
+}
