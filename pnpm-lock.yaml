@@ -116,6 +116,10 @@ importers:
       '@rbs/plugin-api':
         specifier: workspace:*
         version: link:../../base/plugin-api
+    devDependencies:
+      '@rbs/kernel':
+        specifier: workspace:*
+        version: link:../../base/kernel
 
   plugins/sound:
     dependencies:
