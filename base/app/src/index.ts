@@ -17,3 +17,13 @@ export {
   uiColorVariable,
 } from './themes/theme';
 export type { BlockColors, Theme, UiColorName } from './themes/theme';
+export { THEMES } from './themes/theme-list';
+export { AppWindow } from './window/AppWindow';
+export type { AppWindowProps } from './window/AppWindow';
+export { readBaseSettings } from './window/base-settings';
+export type { BaseSettingValues } from './window/base-settings';
+export { BASE_ENGLISH, fillWords, makeLanguageFiles } from './window/language-files';
+export { connectRun } from './window/run-source';
+export type { RunEngine, RunParts, RunSource } from './window/run-source';
+export { loadUserSettings } from './window/user-settings';
+export type { UserSettings } from './window/user-settings';
