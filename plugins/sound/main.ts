@@ -1,6 +1,6 @@
 import { definePlugin } from '@rbs/plugin-api';
-import type { SoundService } from './services';
 import { makeSoundService } from './sound-service';
+import type { SoundCheckService } from './sound-service';
 import { makeToneOutput } from './tone-output';
 
 // `stop` is handed no api, so this is its only way to reach what `start` made (03 §4.3).
@@ -36,7 +36,7 @@ export default definePlugin({
   },
   run: {
     stopped(api) {
-      api.services.get<SoundService>('sound').silence();
+      api.services.get<SoundCheckService>('sound').silence();
     },
   },
 });

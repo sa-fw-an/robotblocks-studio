@@ -12,7 +12,15 @@ const toneBlock = defineBlock({
   },
   run(ctx, { hz, seconds }) {
     const sound = ctx.service<SoundService>('sound');
-    sound.play({ channel: `thread${ctx.thread.id}`, hz, at: ctx.now(), length: seconds });
+    const channel = `thread${ctx.thread.id}`;
+    sound.play({
+      channel,
+      instrument: 'sound.sine',
+      hz,
+      at: ctx.now(),
+      length: seconds,
+      volume: 100,
+    });
   },
 });
 

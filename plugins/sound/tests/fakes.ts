@@ -1,6 +1,9 @@
 import type { TimeApi } from '@rbs/plugin-api';
 import type { SoundOutput } from '../sound-output';
 
+/** The instrument and volume of a plain test tone. The sound check plays every sound as a sine tone today. */
+export const TONE = { instrument: 'sound.sine', volume: 100 };
+
 type RecordedEvent =
   | { kind: 'start'; voice: number; hz: number; at: number; length: number }
   | { kind: 'stop'; voice: number; at: number }

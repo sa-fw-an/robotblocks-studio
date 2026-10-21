@@ -1,8 +1,8 @@
 import type { Clock, PluginApi, Project, ServiceName } from '@rbs/plugin-api';
 import { beforeEach, expect, test, vi } from 'vitest';
 import plugin from '../main';
-import type { SoundService } from '../services';
-import { makeFakeOutput, makeFakeTime } from './fakes';
+import type { SoundCheckService } from '../sound-service';
+import { makeFakeOutput, makeFakeTime, TONE } from './fakes';
 
 const fake = makeFakeOutput();
 vi.mock('../tone-output', () => ({ makeToneOutput: () => fake.output }));
@@ -31,7 +31,7 @@ function makeFakeApi() {
   return { api, provided, clocks };
 }
 
-function isSoundService(service: object | undefined): service is SoundService {
+function isSoundService(service: object | undefined): service is SoundCheckService {
   return service !== undefined && 'play' in service && 'silence' in service;
 }
 
@@ -51,7 +51,7 @@ test('start provides the sound service, which books on the audio output', async 
   await plugin.start?.(api);
   const sound = provided.get('sound');
   if (!isSoundService(sound)) throw new Error('no sound service');
-  sound.play({ channel: 'a', hz: 440, at: 1, length: 0.5 });
+  sound.play({ ...TONE, channel: 'a', hz: 440, at: 1, length: 0.5 });
   expect(fake.events).toEqual([{ kind: 'start', voice: 0, hz: 440, at: 1, length: 0.5 }]);
 });
 
