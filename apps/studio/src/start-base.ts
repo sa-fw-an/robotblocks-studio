@@ -6,7 +6,8 @@ import type { Clock } from '@rbs/plugin-api';
 import { createProgram, makeEmptyProject } from '@rbs/program';
 import type { Program, ProgramSetup } from '@rbs/program';
 
-const APP_VERSION = '0.1.0';
+/** The app's own version, written into every project it saves (05 §3). */
+export const APP_VERSION = '0.1.0';
 
 /** What the entry needs to start the base: which plugins, and the clock and timer for live runs. */
 type BaseSetup = {
@@ -17,8 +18,14 @@ type BaseSetup = {
   reportError: (error: Error) => void;
 };
 
-/** Every layer of the base, wired together (02 §1). */
-export type Base = { kernel: Kernel; program: Program; engine: Engine; runParts: RunParts };
+/** Every layer of the base, wired together (02 §1). Copy and paste use the Program's setup too (05 §10). */
+export type Base = {
+  kernel: Kernel;
+  program: Program;
+  programSetup: ProgramSetup;
+  engine: Engine;
+  runParts: RunParts;
+};
 
 // The Program and the Engine, once they exist.
 type LateParts = { program?: Program; engine?: Engine; providedClock?: Clock };
@@ -96,7 +103,8 @@ export async function startBase(setup: BaseSetup): Promise<Base> {
     base: makeForwardingParts(late),
     reportError: setup.reportError,
   });
-  const program = createProgram(makeProgramSetup(kernel), makeFirstProject());
+  const programSetup = makeProgramSetup(kernel);
+  const program = createProgram(programSetup, makeFirstProject());
   const runParts = makeRunParts(kernel, program);
   const engine = createEngine({
     ...runParts,
@@ -113,5 +121,5 @@ export async function startBase(setup: BaseSetup): Promise<Base> {
   kernel.messages.on('program.changed', () => {
     engine.checkRunningBlocks();
   });
-  return { kernel, program, engine, runParts };
+  return { kernel, program, programSetup, engine, runParts };
 }
