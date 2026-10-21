@@ -2,8 +2,9 @@ import type { Kernel } from '@rbs/kernel';
 import type { BlockId, EditStep, PlainObject, PlainValue, Project } from '@rbs/plugin-api';
 import type { ChangedMessage, ChangeSource, Program } from '@rbs/program';
 
-/** What happened to the project: an edit step, undo or redo changed it, or a whole project was opened (05 §5). */
-export type ProjectUpdate = { kind: 'changed'; change: ChangedMessage } | { kind: 'opened' };
+/** What happened to the project: an edit step, undo or redo changed it, a whole project was opened, or it got a new title (05 §5). */
+export type ProjectUpdate =
+  { kind: 'changed'; change: ChangedMessage } | { kind: 'opened' } | { kind: 'renamed' };
 
 /** The App's one way to the project: read it, hear about changes, and change it only with edit steps (08 §3). */
 export type ProjectSource = {
@@ -62,6 +63,9 @@ export function connectProgram(
   });
   messages.on('program.opened', () => {
     tellEveryone({ kind: 'opened' });
+  });
+  messages.on('program.titleChanged', () => {
+    tellEveryone({ kind: 'renamed' });
   });
   return {
     read: () => program.read(),
