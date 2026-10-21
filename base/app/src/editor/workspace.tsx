@@ -170,7 +170,7 @@ export function Workspace(props: { editor: BlockEditor }) {
   useHighlightFrames(editor);
   useFocusInView(editor);
   return (
-    <div className="rbs-workspace">
+    <div className="rbs-editor-workspace">
       <div
         {...tree}
         ref={(element) => {
