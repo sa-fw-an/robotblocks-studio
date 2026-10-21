@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import colors from '../colors';
 import main from '../main';
+import memory from '../memory';
 import english from '../text/en.json' with { type: 'json' };
 
 const PLUGIN_FOLDER = new URL('..', import.meta.url);
@@ -72,6 +73,15 @@ test('every error code the blocks use has English words, and no words are left u
   expect(findErrorCodes()).toEqual(Object.keys(english.errors).sort());
 });
 
-test('logic sends logic.printed', () => {
+test('logic sends logic.printed and reports the broadcast trigger', () => {
   expect(main.messages).toEqual(['printed']);
+  expect(main.triggers).toEqual([{ name: 'broadcast' }]);
+});
+
+test('a new thread starts with no thread variables and no action calls', () => {
+  expect(memory.thread).toEqual({ variables: {}, calls: [] });
+});
+
+test('shared memory starts with no global variables, so Play starts from the starting values', () => {
+  expect(memory.shared).toEqual({ variables: {} });
 });
