@@ -13,6 +13,16 @@ export async function openApp(page: Page, path = '/'): Promise<void> {
   await expect(page.getByRole('tree')).toBeVisible();
 }
 
+/** Opens a project file through My Projects, as a user picking it from their computer would. */
+export async function openFile(
+  page: Page,
+  file: { name: string; mimeType: string; buffer: Buffer },
+): Promise<void> {
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.getByRole('menuitem', { name: 'My projects…' }).click();
+  await page.getByLabel('Open a file…').setInputFiles(file);
+}
+
 export function workspace(page: Page): Locator {
   return page.getByRole('tree');
 }

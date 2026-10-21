@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { bodyOf, openApp, workspace } from './app-page';
+import { bodyOf, openApp, openFile, workspace } from './app-page';
 
 const STACKS = 100;
 const BLOCKS_PER_STACK = 10;
@@ -57,9 +57,7 @@ function makeThousandBlocks(): string {
 }
 
 async function openThousandBlocks(page: Page): Promise<void> {
-  await page.getByRole('button', { name: 'Menu' }).click();
-  await page.getByRole('menuitem', { name: 'My projects…' }).click();
-  await page.getByLabel('Open a file…').setInputFiles({
+  await openFile(page, {
     name: 'thousand.json',
     mimeType: 'application/json',
     buffer: Buffer.from(makeThousandBlocks()),
