@@ -1,8 +1,10 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import asFraction from '../blocks/as-fraction';
 import breakpoint from '../blocks/breakpoint';
 import comment from '../blocks/comment';
 import print from '../blocks/print';
+import toLetter from '../blocks/to-letter';
 import wait from '../blocks/wait';
 import { makeFakeWorld, runBlock } from './fake-ctx';
 
@@ -46,4 +48,21 @@ test('breakpoint pauses the whole program', () => {
 
 test('comment does nothing when it runs', () => {
   expect('run' in comment).toBe(false);
+});
+
+test('as-fraction turns 0.5 into the exact fraction 1/2', () => {
+  expect(runBlock(asFraction, makeFakeWorld(), { value: 0.5 })).toEqual(makeFraction(1, 2));
+});
+
+test('as-fraction turns 0.333333 into 1/3', () => {
+  expect(runBlock(asFraction, makeFakeWorld(), { value: 0.333333 })).toEqual(makeFraction(1, 3));
+});
+
+test('to-letter turns 65 into A and 97 into a', () => {
+  expect(runBlock(toLetter, makeFakeWorld(), { value: 65 })).toBe('A');
+  expect(runBlock(toLetter, makeFakeWorld(), { value: 97 })).toBe('a');
+});
+
+test('to-letter only takes whole numbers from 1', () => {
+  expect(toLetter.slots?.value.rules).toMatchObject({ min: 1, whole: true });
 });
