@@ -184,6 +184,24 @@ test('Step runs one block at a time, in the same order as a normal run', async (
   expect(saidWords(messages)).toEqual(['a1', 'a2']);
 });
 
+test('Step ends when a thread comes back without running a block, so an empty loop cannot freeze it', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'r1' } },
+      r1: { name: 'test.repeat', slots: { times: 30_000 }, next: 'a1' },
+      a1: { name: 'test.say', slots: { words: 'after' } },
+    },
+    ['s1'],
+  );
+  const { engine, messages } = makeLiveEngine(makeRunParts(project));
+  await engine.play(1);
+  engine.pause();
+  engine.step();
+  engine.step();
+
+  expect(saidWords(messages)).toEqual([]);
+});
+
 test('Step and Slow runs give the same messages, with the same run times, as a normal run', async () => {
   const headless = await runHeadless(makeRunParts(twoStacks), { seed: 1 });
   const stepped = makeLiveEngine(makeRunParts(twoStacks));
