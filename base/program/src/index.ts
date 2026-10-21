@@ -5,5 +5,6 @@ export type { OpenProblem } from './open-report';
 export { createProgram } from './program';
 export type { Program } from './program';
 export type { InstalledPlugin, ProgramSetup } from './program-setup';
+export { markStack, pluggedBlockId } from './links';
 export { ProjectFileError } from './read-project-file';
 export type { ProjectFileProblem } from './read-project-file';

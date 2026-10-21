@@ -1,4 +1,4 @@
-import type { Clock, PluginApi, Project } from '@rbs/plugin-api';
+import type { Clock, PluginApi, Project, ServiceName } from '@rbs/plugin-api';
 import { beforeEach, expect, test, vi } from 'vitest';
 import plugin from '../main';
 import type { SoundService } from '../services';
@@ -14,7 +14,12 @@ function makeFakeApi() {
   const api: PluginApi = {
     services: {
       provide: (name, service) => provided.set(name, service),
-      get: vi.fn(),
+      get: <Service>(name: ServiceName<Service>): Service => {
+        const service = provided.get(name);
+        if (service === undefined) throw new Error(`No service called ${name}`);
+        // The test hands back the service the plugin provided under that name.
+        return service as Service;
+      },
       find: vi.fn(),
     },
     messages: { send: vi.fn(), on: vi.fn() },
@@ -61,4 +66,12 @@ test('the first click on the page asks the browser to start sound', async () => 
   await plugin.start?.(api);
   window.dispatchEvent(new Event('click'));
   expect(fake.events).toEqual([{ kind: 'unlock' }]);
+});
+
+test('switching the plugin off stops listening for clicks and lets go of the audio output', async () => {
+  const { api } = makeFakeApi();
+  await plugin.start?.(api);
+  plugin.stop?.();
+  window.dispatchEvent(new Event('click'));
+  expect(fake.events).toEqual([{ kind: 'dispose' }]);
 });

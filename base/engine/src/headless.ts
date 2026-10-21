@@ -4,7 +4,7 @@ import type { EngineState, RunMessage, RunParts } from './engine-state';
 import { prepareRun, startPlayRun } from './run-start';
 import { runThread } from './run-thread';
 import { nextThread } from './scheduler';
-import { startTriggeredStacks } from './threads';
+import { startTriggeredStacksFromOutside } from './threads';
 
 const DEFAULT_MAX_TIME_SECONDS = 600; // 06 §16
 const DEFAULT_MAX_BLOCKS = 5_000_000; // 06 §16
@@ -37,7 +37,7 @@ function runToEnd(state: EngineState, options: HeadlessOptions): EndReason {
     if (input !== undefined && (thread === undefined || input.at <= thread.time)) {
       inputs.shift();
       state.currentTime = input.at;
-      startTriggeredStacks(state, input.trigger, input.data, { time: input.at });
+      startTriggeredStacksFromOutside(state, input.trigger, input.data, input.at);
       continue;
     }
     if (thread === undefined) return 'finished';

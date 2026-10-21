@@ -11,22 +11,23 @@ import type {
   SlotDefinition,
   Value,
 } from '@rbs/plugin-api';
+import { pluggedBlockId } from '@rbs/program';
 import { makeBlockCtx } from './block-ctx';
 import { BlockFailure } from './block-failure';
 import type { EngineState } from './engine-state';
-import { checkPluggedValue, isList, isPluggedBlock, readSavedValue } from './slot-value';
+import { checkPluggedValue, isList, readSavedValue } from './slot-value';
 import type { Thread } from './thread';
 
 const LOOP_GUARD_BLOCKS = 10_000; // 06 §12
 const LOOP_GUARD_WAIT_SECONDS = 1 / 60; // 06 §12
-const MAX_STACK_DEPTH = 500; // 06 §12: still to be measured on Safari
+// Leaves room for the generators each level nests, and for Safari's smaller stack (06 §12).
+const MAX_STACK_DEPTH = 200;
 
 // One thread running the blocks of the stack whose top is `top`.
 type StackRun = { state: EngineState; thread: Thread; top: BlockId };
 
 type EnteredBlock = { definition: BlockDefinition; ctx: BlockCtx; slots: AnySlotValues };
 
-// Mouths count too, so `forever` with an empty mouth still gets the tiny wait (06 §12).
 // A run that never pauses gives back its result straight away instead of a generator (06 §7.1).
 function* finishRun<Result>(result: RunResult<Result>): MayPause<Result> {
   if (isGenerator(result)) return yield* result;
@@ -65,8 +66,9 @@ function* workOutOneValue(
   slot: SlotDefinition,
   saved: ProjectSlotValue,
 ): MayPause<Value> {
-  if (!isPluggedBlock(saved)) return readSavedValue(slot, saved);
-  const value = yield* runValue(run, saved.block);
+  const plugged = pluggedBlockId(saved);
+  if (plugged === undefined) return readSavedValue(slot, saved);
+  const value = yield* runValue(run, plugged);
   return checkPluggedValue(slot, value);
 }
 
@@ -179,8 +181,9 @@ function* runBlocks(run: StackRun, first: BlockId | undefined): MayPause<Signal 
 
 function listChain(run: StackRun, first: BlockId | undefined): BlockId[] {
   const ids: BlockId[] = [];
-  for (let id = first; id !== undefined; id = run.state.readProject().blocks[id]?.next)
+  for (let id = first; id !== undefined; id = run.state.readProject().blocks[id]?.next) {
     ids.push(id);
+  }
   return ids;
 }
 
@@ -190,6 +193,7 @@ function* runMouth(
   mouth: string,
   isReversed: boolean,
 ): MayPause<Signal | undefined> {
+  // Mouths count too, so `forever` with an empty mouth still gets the tiny wait (06 §12).
   yield* passLoopGuard(run);
   const first = run.state.readProject().blocks[holder]?.inside?.[mouth];
   if (!isReversed) return yield* runBlocks(run, first);

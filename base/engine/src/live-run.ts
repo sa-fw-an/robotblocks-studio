@@ -25,11 +25,20 @@ export type LiveRun = {
   pausedAt: number;
   slowSeconds: number | undefined;
   lastSlowStep: number;
-  // Goes up on every Stop, so a Play still waiting for `prepare` knows it was cancelled.
+  // Goes up on every Stop and click, so a start still waiting for `prepare` knows it was cancelled.
   runNumber: number;
 };
 
+// While paused the offset only catches up on Resume, so the paused time must not count (07 §3.2).
+function runClockNow(live: LiveRun): number {
+  return live.status === 'paused' ? live.pausedAt : live.runClock.now();
+}
+
+export function runTimeNow(live: LiveRun): number {
+  return runClockNow(live) - live.offset;
+}
+
 // The horizon: the run time of clock now plus the look-ahead (07 §4.1).
 export function horizonRunTime(live: LiveRun): number {
-  return live.runClock.now() + LOOK_AHEAD_SECONDS - live.offset;
+  return runClockNow(live) + LOOK_AHEAD_SECONDS - live.offset;
 }
