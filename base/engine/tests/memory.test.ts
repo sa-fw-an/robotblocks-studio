@@ -66,25 +66,40 @@ test('shared memory is kept for a clicked stack', async () => {
   expect(saidWords(messages)).toEqual([1, 2]);
 });
 
-test("a stack clicked after a run uses that run's seed, not the one handed in", async () => {
-  const project = makeProject(
-    {
-      s1: { name: 'test.start', inside: { do: 'a1' } },
-      a1: { name: 'test.say', slots: { words: { block: 'r1' } } },
-      r1: { name: 'test.random' },
-      c1: { name: 'test.say', slots: { words: { block: 'r2' } } },
-      r2: { name: 'test.random' },
-    },
-    ['s1', 'c1'],
-  );
-  const { engine, clock, messages } = makeLiveEngine(makeRunParts(project));
+const randomProject = makeProject(
+  {
+    s1: { name: 'test.start', inside: { do: 'a1' } },
+    a1: { name: 'test.say', slots: { words: { block: 'r1' } }, next: 'a2' },
+    r1: { name: 'test.random' },
+    a2: { name: 'test.wait', slots: { seconds: 5 } },
+    c1: { name: 'test.say', slots: { words: { block: 'r2' } } },
+    r2: { name: 'test.random' },
+  },
+  ['s1', 'c1'],
+);
+
+test('a stack clicked while stopped starts a new run with the seed handed in', async () => {
+  const { engine, clock, messages } = makeLiveEngine(makeRunParts(randomProject));
+  await engine.clickStack('c1', 1);
+  clock.advance(1);
+  await engine.clickStack('c1', 2);
+  clock.advance(1);
+
+  const [first, second] = saidWords(messages);
+  expect(second).not.toBe(first);
+});
+
+async function clickWhileRunning(clickSeed: number): Promise<unknown> {
+  const { engine, clock, messages } = makeLiveEngine(makeRunParts(randomProject));
   await engine.play(7);
   clock.advance(1);
-  await engine.clickStack('c1', 99);
+  await engine.clickStack('c1', clickSeed);
   clock.advance(0);
+  return saidWords(messages)[1];
+}
 
-  const [played, clicked] = saidWords(messages);
-  expect(clicked).toBe(played);
+test("a stack clicked while running keeps the run's seed", async () => {
+  expect(await clickWhileRunning(1)).toBe(await clickWhileRunning(2));
 });
 
 test('a clicked stack gets default thread memory: it has no starter', async () => {
