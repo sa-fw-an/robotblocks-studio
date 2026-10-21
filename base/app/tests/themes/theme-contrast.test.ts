@@ -1,0 +1,52 @@
+import { describe, expect, test } from 'vitest';
+import { contrastRatio } from '../../src/themes/contrast';
+import { THEMES } from '../../src/themes/theme-list';
+import type { UiColorName } from '../../src/themes/theme';
+
+// Lines, icons and the focus ring need 3:1 against what is behind them (WCAG 1.4.11).
+const NON_TEXT_CONTRAST = 3;
+const WORD_COLORS: UiColorName[] = ['text', 'muted', 'accent', 'warning'];
+const NON_TEXT_COLORS: UiColorName[] = ['focus', 'error', 'success'];
+const BACKGROUNDS: UiColorName[] = ['bg', 'panel'];
+
+test('black on white has the largest contrast, 21:1', () => {
+  expect(contrastRatio('#000000', '#FFFFFF')).toBeCloseTo(21);
+});
+
+describe.each(Object.entries(THEMES))(
+  '"Light, Dark and High contrast pass contrast tests": %s',
+  (_name, theme) => {
+    test.each(BACKGROUNDS.flatMap((background) => WORD_COLORS.map((word) => [word, background])))(
+      'words in %s read well on %s',
+      (word, background) => {
+        const ratio = contrastRatio(theme.ui[word], theme.ui[background]);
+        expect(ratio).toBeGreaterThanOrEqual(theme.minimumContrast);
+      },
+    );
+
+    test.each(
+      BACKGROUNDS.flatMap((background) => NON_TEXT_COLORS.map((icon) => [icon, background])),
+    )('icons in %s stand out on %s', (icon, background) => {
+      expect(contrastRatio(theme.ui[icon], theme.ui[background])).toBeGreaterThanOrEqual(
+        NON_TEXT_CONTRAST,
+      );
+    });
+
+    test.each(['success', 'error'] as const)('words on a %s button read well', (fill) => {
+      const ratio = contrastRatio(theme.ui.textOnColor, theme.ui[fill]);
+      expect(ratio).toBeGreaterThanOrEqual(theme.minimumContrast);
+    });
+
+    test.each(Object.entries(theme.blocks))('block words read well on %s', (_colorName, colors) => {
+      expect(contrastRatio(theme.blockText, colors.fill)).toBeGreaterThanOrEqual(
+        theme.minimumContrast,
+      );
+    });
+  },
+);
+
+test('High contrast asks for 7:1 and the others for 4.5:1', () => {
+  expect(THEMES['high-contrast']?.minimumContrast).toBe(7);
+  expect(THEMES.light?.minimumContrast).toBe(4.5);
+  expect(THEMES.dark?.minimumContrast).toBe(4.5);
+});
