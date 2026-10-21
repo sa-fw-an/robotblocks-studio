@@ -133,6 +133,18 @@ async function openFromFile(
   return problems;
 }
 
+// The open project is saved first, and opened again if the backup replaced it, so autosave can't write the old copy back.
+async function importBackupOver(
+  running: Running,
+  bytes: Uint8Array,
+  choose: ChooseForSameProject,
+): Promise<void> {
+  await running.autosave.flush();
+  const storedIds = await importBackup(running.database, bytes, choose);
+  const openId = running.program.read().id;
+  if (storedIds.includes(openId)) await openProject(running, openId);
+}
+
 /** Starts autosave and the other-tab warning, and gives back the storage part's actions. */
 export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage {
   const autosave = startAutosave(parts);
@@ -151,8 +163,11 @@ export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage 
     deleteProject: (id) => deleteProject(running, id),
     saveToFile: (untitled) => saveToFile(running, untitled),
     openFromFile: (bytes, choose) => openFromFile(running, bytes, choose),
-    exportAll: () => exportAll(parts.database),
-    importBackup: (bytes, choose) => importBackup(parts.database, bytes, choose),
+    exportAll: async () => {
+      await autosave.flush();
+      return exportAll(parts.database);
+    },
+    importBackup: (bytes, choose) => importBackupOver(running, bytes, choose),
     storedAssetHashes: () => listBlobHashes(parts.database),
     flush: () => autosave.flush(),
   };
