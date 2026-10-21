@@ -54,8 +54,24 @@ test('Recursion past the depth limit stops only that stack, with a friendly erro
   const error = result.errors[0];
 
   expect(error?.data).toMatchObject({ block: 'd2', code: 'tooDeep' });
-  expect(error?.data).toHaveProperty('calledFrom.length', 500);
+  expect(error?.data).toHaveProperty('calledFrom.length', 200);
   expect(saidWords(result.messages)).toEqual(['unharmed']);
+});
+
+test('recursion through helper generators and a loop fails as tooDeep, not as a plugin bug', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'a1' } },
+      a1: { name: 'test.callThroughHelpers', slots: { name: 'dive' } },
+      d1: { name: 'test.action', slots: { name: 'dive' }, inside: { do: 'd2' } },
+      d2: { name: 'test.repeat', slots: { times: 1 }, inside: { do: 'd3' } },
+      d3: { name: 'test.callThroughHelpers', slots: { name: 'dive' } },
+    },
+    ['s1', 'd1'],
+  );
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+
+  expect(result.errors[0]?.data).toMatchObject({ block: 'd3', code: 'tooDeep' });
 });
 
 test('an error inside an action lists the blocks that called it', async () => {
