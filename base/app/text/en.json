@@ -1,0 +1,40 @@
+{
+  "storage": {
+    "myProjects": "My Projects",
+    "newProject": "New project",
+    "openFile": "Open a file…",
+    "open": "Open",
+    "rename": "Rename",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "untitled": "Untitled",
+    "projectName": "Project name",
+    "noProjects": "No projects yet. Make a new one to start.",
+    "deleteQuestion": "Delete this project? This can't be undone.",
+    "exportAll": "Export all",
+    "importBackup": "Import backup…",
+    "backupFileName": "robotblocks-backup.zip",
+    "sameProject": "This project is already in My Projects:",
+    "replace": "Replace it",
+    "keepBoth": "Keep both",
+    "saved": "Saved",
+    "saving": "Saving…",
+    "full": "We couldn't save. Your browser is out of space. Download your project now.",
+    "download": "Download",
+    "openInAnotherTab": "This project is open in another tab.",
+    "updateReady": "A new version is ready. Reload when you're done?",
+    "updateNeeded": "Update ready — reload",
+    "reload": "Reload",
+    "fileProblems": {
+      "notAProject": "This isn't a RobotBlocks project.",
+      "damaged": "This project file is damaged.",
+      "newerFormat": "This project was made with a newer RobotBlocks Studio. Reload to update.",
+      "badPath": "This file has parts in odd places, so we didn't open it.",
+      "tooManyFiles": "This file has too many parts (more than 1,000).",
+      "projectTooBig": "This project is too big to open (over 20 MB).",
+      "assetTooBig": "A sound or picture in this file is too big (over 20 MB).",
+      "assetsTooBig": "The sounds and pictures in this file are too big together (over 100 MB)."
+    }
+  }
+}

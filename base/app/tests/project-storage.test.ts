@@ -1,0 +1,143 @@
+// @vitest-environment happy-dom
+import { expect, test } from 'vitest';
+import { readSaveFile, writeSaveFile } from '@rbs/program';
+import type { ChooseForSameProject } from '../src/storage/index';
+import { hashBytes } from '../src/storage/asset-blobs';
+import { makeMemoryDatabase } from './memory-database';
+import { startStorage } from './storage-base';
+import { addSwim, messagesDelivered } from './test-base';
+
+const keepBoth: ChooseForSameProject = () => Promise.resolve('keepBoth');
+const replace: ChooseForSameProject = () => Promise.resolve('replace');
+
+test('the first start makes a new project and lists it in My Projects', async () => {
+  const { storage, program } = await startStorage();
+
+  await storage.openLastProject();
+
+  const projects = await storage.listProjects();
+  expect(projects.map((project) => project.id)).toEqual([program.read().id]);
+  expect(program.read().id).toMatch(/^p_/);
+});
+
+test('a start after a reload opens the last changed project', async () => {
+  const first = await startStorage();
+  await first.storage.openLastProject();
+  const firstId = first.program.read().id;
+  await first.storage.newProject();
+  await first.storage.openProject(firstId);
+  first.source.apply(addSwim('b1'));
+  await messagesDelivered();
+  await first.storage.flush();
+
+  const second = await startStorage(first.database);
+  await second.storage.openLastProject();
+
+  expect(second.program.read().id).toBe(firstId);
+  expect(second.program.read().blocks.b1).toBeDefined();
+});
+
+test('renaming the open project changes its title in the project and in My Projects', async () => {
+  const { storage, program } = await startStorage();
+  await storage.openLastProject();
+
+  await storage.renameProject(program.read().id, 'Two counters');
+
+  expect(program.read().title).toBe('Two counters');
+  expect((await storage.listProjects())[0]?.title).toBe('Two counters');
+});
+
+test('renaming a project that is not open changes only the stored copy', async () => {
+  const { storage, program } = await startStorage();
+  await storage.openLastProject();
+  const firstId = program.read().id;
+  await storage.newProject();
+
+  await storage.renameProject(firstId, 'Old one');
+
+  const renamed = (await storage.listProjects()).find((project) => project.id === firstId);
+  expect(renamed?.title).toBe('Old one');
+  expect(program.read().title).toBe('');
+});
+
+test('deleting the open project opens another one', async () => {
+  const { storage, program } = await startStorage();
+  await storage.openLastProject();
+  const firstId = program.read().id;
+  await storage.newProject();
+
+  await storage.deleteProject(program.read().id);
+
+  expect(program.read().id).toBe(firstId);
+  expect((await storage.listProjects()).map((project) => project.id)).toEqual([firstId]);
+});
+
+test('a saved file opened again asks first, and keep both adds a second entry', async () => {
+  const { storage, program } = await startStorage();
+  await storage.openLastProject();
+  const firstId = program.read().id;
+  const saved = await storage.saveToFile('Untitled');
+
+  await storage.openFromFile(saved.bytes, keepBoth);
+
+  expect(await storage.listProjects()).toHaveLength(2);
+  expect(saved.fileName).toBe('Untitled.rbs');
+  expect(program.read().id).not.toBe(firstId);
+});
+
+test('replace opens the file over the stored project with the same id', async () => {
+  const { storage, program } = await startStorage();
+  await storage.openLastProject();
+  const saved = await storage.saveToFile('Untitled');
+
+  await storage.openFromFile(saved.bytes, replace);
+
+  expect((await storage.listProjects()).map((project) => project.id)).toEqual([program.read().id]);
+});
+
+test('Save → reopen from a file keeps its sounds and pictures, byte for byte', async () => {
+  const bell = new Uint8Array([1, 2, 3, 4]);
+  const { storage, program } = await startStorage();
+  await storage.openLastProject();
+  const hash = await hashBytes(bell);
+  const asset = {
+    id: 'a1',
+    name: 'bell.wav',
+    type: 'audio/wav',
+    size: 4,
+    hash,
+    file: 'assets/a1.wav',
+  };
+  const projectText = JSON.stringify({ ...program.read(), id: 'p_bell', assets: [asset] });
+  const file = writeSaveFile({ projectText, assetFiles: new Map([['assets/a1.wav', bell]]) });
+
+  await storage.openFromFile(file, replace);
+  const saved = await storage.saveToFile('Untitled');
+
+  expect(readSaveFile(saved.bytes).assetFiles.get('assets/a1.wav')).toEqual(bell);
+  expect(await storage.storedAssetHashes()).toEqual(new Set([hash]));
+});
+
+test('Export all and Import backup round-trip every project, preset and setting', async () => {
+  const first = await startStorage();
+  await first.storage.openLastProject();
+  await first.storage.renameProject(first.program.read().id, 'Counting');
+  await first.storage.appStorage.writeUserSetting('app.theme', 'dark');
+  const backup = await first.storage.exportAll();
+
+  const second = await startStorage(makeMemoryDatabase());
+  await second.storage.importBackup(backup, keepBoth);
+
+  expect(await second.storage.listProjects()).toEqual(await first.storage.listProjects());
+  expect(await second.storage.appStorage.readUserSettings()).toEqual({ 'app.theme': 'dark' });
+});
+
+test('view state is kept per project, and broken stored values are left out', async () => {
+  const { storage, database } = await startStorage();
+  await storage.appStorage.writeViewState('p1', { zoom: 2 });
+  await database.write([{ store: 'settings', key: 'app.broken', value: new Date() }]);
+
+  expect(await storage.appStorage.readViewState('p1')).toEqual({ zoom: 2 });
+  expect(await storage.appStorage.readViewState('p2')).toBeUndefined();
+  expect(await storage.appStorage.readUserSettings()).toEqual({});
+});

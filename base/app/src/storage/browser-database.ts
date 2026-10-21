@@ -1,0 +1,72 @@
+import { STORE_NAMES } from './database';
+import type { Database, StoreName, Write } from './database';
+
+const DATABASE_VERSION = 1;
+
+function finished(request: IDBRequest): Promise<unknown> {
+  return new Promise((resolve, reject) => {
+    request.onsuccess = () => {
+      resolve(request.result);
+    };
+    request.onerror = () => {
+      reject(request.error ?? new Error('A browser storage request failed'));
+    };
+  });
+}
+
+function committed(transaction: IDBTransaction): Promise<void> {
+  return new Promise((resolve, reject) => {
+    transaction.oncomplete = () => {
+      resolve();
+    };
+    // A full disk shows up here as a QuotaExceededError (10 §7.4).
+    transaction.onerror = () => {
+      reject(transaction.error ?? new Error('A browser storage write failed'));
+    };
+    transaction.onabort = () => {
+      reject(transaction.error ?? new Error('A browser storage write was stopped'));
+    };
+  });
+}
+
+function makeStores(database: IDBDatabase): void {
+  for (const store of STORE_NAMES) {
+    if (!database.objectStoreNames.contains(store)) database.createObjectStore(store);
+  }
+}
+
+async function readAll(database: IDBDatabase, store: StoreName): Promise<[string, unknown][]> {
+  const objects = database.transaction(store).objectStore(store);
+  const [keys, values] = await Promise.all([
+    finished(objects.getAllKeys()),
+    finished(objects.getAll()),
+  ]);
+  if (!Array.isArray(keys) || !Array.isArray(values)) throw new Error('Storage gave back no list');
+  return keys.map((key, index) => [String(key), values[index]]);
+}
+
+function write(database: IDBDatabase, writes: readonly Write[]): Promise<void> {
+  const stores = [...new Set(writes.map((entry) => entry.store))];
+  const transaction = database.transaction(stores, 'readwrite');
+  for (const entry of writes) {
+    const objects = transaction.objectStore(entry.store);
+    if ('remove' in entry) objects.delete(entry.key);
+    else objects.put(entry.value, entry.key);
+  }
+  return committed(transaction);
+}
+
+/** Opens this app folder's IndexedDB database. A database from a newer app version is refused, never deleted (10 §6.4). */
+export async function openBrowserDatabase(name: string): Promise<Database> {
+  const request = indexedDB.open(name, DATABASE_VERSION);
+  request.onupgradeneeded = () => {
+    makeStores(request.result);
+  };
+  await finished(request);
+  const database = request.result;
+  return {
+    read: (store, key) => finished(database.transaction(store).objectStore(store).get(key)),
+    readAll: (store) => readAll(database, store),
+    write: (writes) => write(database, writes),
+  };
+}
