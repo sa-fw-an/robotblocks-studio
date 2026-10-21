@@ -1,4 +1,4 @@
-type Fields = Record<string, unknown>;
+export type Fields = Record<string, unknown>;
 
 export function isFields(value: unknown): value is Fields {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -20,11 +20,11 @@ const isText = (value: unknown): boolean => typeof value === 'string';
 const isNumber = (value: unknown): boolean => typeof value === 'number';
 const isAnything = (): boolean => true;
 
-function isPluginEntry(value: unknown): boolean {
+export function isPluginEntry(value: unknown): boolean {
   return isFields(value) && isText(value.name) && Number.isInteger(value.version);
 }
 
-function isAsset(value: unknown): boolean {
+export function isAsset(value: unknown): boolean {
   if (!isFields(value)) return false;
   const texts = [value.id, value.name, value.type, value.hash, value.file];
   return texts.every(isText) && isNumber(value.size);
@@ -35,7 +35,7 @@ function isStack(value: unknown): boolean {
 }
 
 // Unknown fields are allowed and kept: a newer app may have written them (05 §9.2).
-function isBlock(value: unknown): boolean {
+export function isBlock(value: unknown): boolean {
   if (!isFields(value) || !isText(value.name)) return false;
   return (
     isOptional(value.slots, (slots) => areFieldsOf(slots, isAnything)) &&
