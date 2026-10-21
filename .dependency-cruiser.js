@@ -110,7 +110,7 @@ export default {
   options: {
     doNotFollow: { path: 'node_modules' },
     exclude: {
-      path: '^(Context|docs|scripts/fixtures|scripts/plugin-template)/|(^|/)(dist|node_modules)/',
+      path: '^([.]claude|Context|docs|scripts/fixtures|scripts/plugin-template)/|(^|/)(dist|node_modules)/',
     },
     tsPreCompilationDeps: true,
     tsConfig: { fileName: 'tsconfig.base.json' },

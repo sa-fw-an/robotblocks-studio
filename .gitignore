@@ -11,3 +11,6 @@ Context/
 
 # The plan docs and the illustrated guide stay on this computer. They are never published online.
 docs/
+
+# Claude Code keeps its local settings and agent worktrees here.
+.claude/
