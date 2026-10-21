@@ -1,4 +1,6 @@
+import type { ComponentType } from 'react';
 import type { Fraction } from './fraction';
+import type { PickerProps } from './pickers';
 import type { PlainValue } from './plain-value';
 import type { AssetRef } from './project';
 import type { Value, ValueTypeName } from './values';
@@ -68,11 +70,13 @@ export type SlotValues<Slots extends SlotDefinitions> = string extends keyof Slo
       >;
     };
 
-/** A slot type a plugin adds: which value type it holds, and how its values turn into text and back (04 §5.2). */
+/** A slot type a plugin adds: which value type it holds, how its values turn into text and back, and its picker (04 §5.2). */
 export type SlotTypeDefinition = {
   name: string;
   holds: ValueTypeName;
   toText(value: PlainValue): string;
   // Gives undefined when the typed text can't be read, so the slot keeps its last good value (04 §5.3).
   fromText(text: string): PlainValue | undefined;
+  // Without one, the slot is edited as typed text (08 §11.1).
+  picker?: ComponentType<PickerProps>;
 };
