@@ -1,17 +1,10 @@
 import type { Pause, Signal } from '@rbs/plugin-api';
-import { BlockFailure } from './block-failure';
+import { BlockFailure, countFailure } from './block-failure';
 import { runStack } from './block-runner';
 import { sendRunMessage } from './engine-state';
 import type { EngineState } from './engine-state';
 import type { Thread } from './thread';
 import { endThread } from './threads';
-
-function countFailure(state: EngineState, block: string, code: string): number {
-  const key = `${block} ${code}`;
-  const count = (state.failureCounts.get(key) ?? 0) + 1;
-  state.failureCounts.set(key, count);
-  return count;
-}
 
 // Only the failing thread ends; everything else keeps going (06 §13).
 function failThread(state: EngineState, thread: Thread, error: unknown): void {

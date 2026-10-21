@@ -146,6 +146,35 @@ test('when too many threads would run, the starting block fails and the rest kee
   expect(saidWords(result.messages)).toHaveLength(499);
 });
 
+function makeBusyProject(extraBlocks: Record<string, ProjectBlock>, extraTops: string[]) {
+  const blocks: Record<string, ProjectBlock> = { ...extraBlocks };
+  const tops: string[] = [];
+  for (let i = 0; i < 500; i++) {
+    blocks[`s${i}`] = { name: 'test.start', inside: { do: `w${i}` } };
+    blocks[`w${i}`] = { name: 'test.wait', slots: { seconds: 1 } };
+    tops.push(`s${i}`);
+  }
+  return makeProject(blocks, [...tops, ...extraTops]);
+}
+
+test('a Play stack past the thread limit is reported, and the other stacks run', async () => {
+  const extra = { x1: { name: 'test.start' } };
+  const result = await runHeadless(makeRunParts(makeBusyProject(extra, ['x1'])), { seed: 1 });
+
+  expect(result.errors).toMatchObject([{ data: { block: 'x1', code: 'tooManyThreads' } }]);
+  expect(namedMessages(result.messages, 'run.threadEnded')).toHaveLength(500);
+});
+
+test('an outside trigger past the thread limit is reported instead of thrown', async () => {
+  const extra = { k1: { name: 'test.key' } };
+  const result = await runHeadless(makeRunParts(makeBusyProject(extra, ['k1'])), {
+    seed: 1,
+    inputs: [{ at: 0.5, trigger: 'test.keyPressed', data: null }],
+  });
+
+  expect(result.errors).toMatchObject([{ data: { block: 'k1', code: 'tooManyThreads' } }]);
+});
+
 const waitingProject = makeProject(
   {
     s1: { name: 'test.start', inside: { do: 'a1' } },

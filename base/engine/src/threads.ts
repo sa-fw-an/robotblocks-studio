@@ -1,5 +1,5 @@
 import type { BlockId, PlainObject, PlainValue, ThreadId, ThreadInfo } from '@rbs/plugin-api';
-import { BlockFailure } from './block-failure';
+import { BlockFailure, countFailure } from './block-failure';
 import { sendRunMessage } from './engine-state';
 import type { EngineState } from './engine-state';
 import { findTriggeredStacks, readThreadName } from './stack-lookup';
@@ -41,10 +41,15 @@ function findRunningThread(state: EngineState, start: ThreadStart): Thread | und
   return undefined;
 }
 
+// Restarting a running stack ends it first, so it never adds a thread.
+function isOverThreadLimit(state: EngineState, start: ThreadStart): boolean {
+  return findRunningThread(state, start) === undefined && state.threads.size >= MAX_THREADS;
+}
+
 export function startThread(state: EngineState, start: ThreadStart): Thread {
+  if (isOverThreadLimit(state, start)) throw new BlockFailure('tooManyThreads');
   const running = findRunningThread(state, start);
   if (running !== undefined) endThread(state, running);
-  if (state.threads.size >= MAX_THREADS) throw new BlockFailure('tooManyThreads');
   const info = {
     id: state.nextThreadId++,
     name: readThreadName(state, start.top),
@@ -104,4 +109,27 @@ export function startTriggeredStacks(
   start: { time: number; starter?: Thread },
 ): Thread[] {
   return findTriggeredStacks(state, name, data).map((top) => startThread(state, { top, ...start }));
+}
+
+// Play, a click or an outside trigger has no block to fail, so the stack that can't start is named.
+export function startThreadFromOutside(state: EngineState, start: ThreadStart): void {
+  if (!isOverThreadLimit(state, start)) {
+    startThread(state, start);
+    return;
+  }
+  const code = 'tooManyThreads';
+  const count = countFailure(state, start.top, code);
+  const data = { block: start.top, code, params: {}, calledFrom: [], count };
+  sendRunMessage(state, 'run.blockFailed', data, { runTime: start.time });
+}
+
+export function startTriggeredStacksFromOutside(
+  state: EngineState,
+  name: string,
+  data: PlainValue,
+  time: number,
+): void {
+  for (const top of findTriggeredStacks(state, name, data)) {
+    startThreadFromOutside(state, { top, time });
+  }
 }
