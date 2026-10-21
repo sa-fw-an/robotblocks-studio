@@ -2,7 +2,10 @@ import type { EditStep, Project, ProgramApi } from '@rbs/plugin-api';
 import { applyStep, isEmptyStep, reverseStep } from './apply-step';
 import { describeStep } from './changed-message';
 import type { ChangeSource } from './changed-message';
+import { openProjectFile } from './open-project-file';
+import type { OpenProblem } from './open-report';
 import type { ProgramSetup } from './program-setup';
+import { writeProjectFile } from './write-project-file';
 
 const HISTORY_LIMIT = 200; // not final (05 §4.5)
 
@@ -11,6 +14,10 @@ export type Program = ProgramApi & {
   redo(): void;
   canUndo(): boolean;
   canRedo(): boolean;
+  // Reads project.json text, replaces the project and clears the undo history (05 §4.5, §6).
+  open(fileText: string): OpenProblem[];
+  // Gives project.json text (05 §7).
+  save(): string;
 };
 
 type ProgramState = {
@@ -75,6 +82,15 @@ function redo(state: ProgramState): void {
   applyFromHistory(state, step, 'redo');
 }
 
+function open(state: ProgramState, fileText: string): OpenProblem[] {
+  const opened = openProjectFile(fileText, state.setup);
+  state.project = opened.project;
+  state.undoSteps = [];
+  state.redoSteps = [];
+  state.setup.send('program.opened', { id: opened.project.id, problems: opened.problems });
+  return opened.problems;
+}
+
 export function createProgram(setup: ProgramSetup, firstProject: Project): Program {
   const state: ProgramState = {
     setup,
@@ -96,5 +112,7 @@ export function createProgram(setup: ProgramSetup, firstProject: Project): Progr
     },
     canUndo: () => state.undoSteps.length > 0,
     canRedo: () => state.redoSteps.length > 0,
+    open: (fileText) => open(state, fileText),
+    save: () => writeProjectFile(state.project, setup),
   };
 }
