@@ -5,7 +5,8 @@ type RecordedEvent =
   | { kind: 'start'; voice: number; hz: number; at: number; length: number }
   | { kind: 'stop'; voice: number; at: number }
   | { kind: 'silence' }
-  | { kind: 'unlock' };
+  | { kind: 'unlock' }
+  | { kind: 'dispose' };
 
 // Records what the plugin asks of the audio device, so tests never touch real audio (12 §11).
 export function makeFakeOutput(): { output: SoundOutput; events: RecordedEvent[] } {
@@ -29,6 +30,9 @@ export function makeFakeOutput(): { output: SoundOutput; events: RecordedEvent[]
     },
     silence() {
       events.push({ kind: 'silence' });
+    },
+    dispose() {
+      events.push({ kind: 'dispose' });
     },
   };
   return { output, events };

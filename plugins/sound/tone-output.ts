@@ -59,6 +59,12 @@ export function makeToneOutput(): SoundOutput {
     });
   }
 
+  function dispose(): void {
+    for (const synth of synths.values()) synth.dispose();
+    synths.clear();
+    master.dispose();
+  }
+
   return {
     now: () => getContext().rawContext.currentTime,
     ready: unlockSound,
@@ -66,5 +72,6 @@ export function makeToneOutput(): SoundOutput {
     startVoice,
     stopVoice,
     silence,
+    dispose,
   };
 }
