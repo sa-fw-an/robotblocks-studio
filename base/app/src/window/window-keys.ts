@@ -1,0 +1,36 @@
+/** What a key press asks the window to do, from the base's reserved shortcuts (09 §7.1). */
+export type WindowKeyAction =
+  'playOrStop' | 'play' | 'stop' | 'undo' | 'redo' | 'nextSpace' | 'previousSpace';
+
+/** The parts of a key press the window looks at. A browser `KeyboardEvent` has all of them. */
+export type KeyPress = Pick<
+  KeyboardEvent,
+  'key' | 'ctrlKey' | 'metaKey' | 'shiftKey' | 'target' | 'defaultPrevented'
+>;
+
+const TYPING_FIELDS = 'input, textarea, select, [contenteditable="true"]';
+// Space presses a focused control, so it only plays when the focus is on no control.
+const CONTROLS = `${TYPING_FIELDS}, button, a[href], [role="button"], [role="tab"], [role="switch"], [role="radio"]`;
+
+function isInside(target: EventTarget | null, selector: string): boolean {
+  return target instanceof Element && target.closest(selector) !== null;
+}
+
+function findCommandAction(press: KeyPress): WindowKeyAction | undefined {
+  const key = press.key.toLowerCase();
+  if (key === 'enter') return 'play';
+  if (key === 'z') return press.shiftKey ? 'redo' : 'undo';
+  if (key === 'y' && press.ctrlKey) return 'redo';
+  return undefined;
+}
+
+/** The action for a key press, or undefined. A press another part already used, or one made while typing, does nothing (09 §7.1). */
+export function findWindowKeyAction(press: KeyPress): WindowKeyAction | undefined {
+  if (press.defaultPrevented) return undefined;
+  if (press.key === 'F6') return press.shiftKey ? 'previousSpace' : 'nextSpace';
+  if (isInside(press.target, TYPING_FIELDS)) return undefined;
+  if (press.ctrlKey || press.metaKey) return findCommandAction(press);
+  if (press.key === 'Escape') return 'stop';
+  if (press.key === ' ' && !isInside(press.target, CONTROLS)) return 'playOrStop';
+  return undefined;
+}
