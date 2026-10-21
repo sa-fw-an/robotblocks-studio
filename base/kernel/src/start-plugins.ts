@@ -29,9 +29,14 @@ export type KernelInputs = {
   reportError: (error: Error) => void;
 };
 
+/** A plugin that is on: its `plugin.ts` info and its `main.ts` contents. */
+export type PluginOn = { info: PluginInfo; contents: PluginContents };
+
 /** The loaded plugins: what they added, which ones are off and why, and how to stop them all. */
 export type Kernel = {
   registry: Registry;
+  // In load order. The entry hands them to the Program and the Engine (02 §1).
+  plugins: readonly PluginOn[];
   turnedOff: TurnedOff[];
   /** Gives the `api` object of a plugin that is on, for its run hooks. */
   apiFor(plugin: string): PluginApi;
@@ -182,6 +187,7 @@ export async function startPlugins(inputs: KernelInputs): Promise<Kernel> {
 
   return {
     registry: state.registry,
+    plugins: started,
     turnedOff: state.turnedOff,
     apiFor(plugin) {
       const api = state.apis.get(plugin);
