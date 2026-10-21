@@ -1,0 +1,491 @@
+/* The window's layout. Colours come only from the theme's CSS variables (09 §8). */
+
+.rbs-window {
+  --rbs-touch: 2.75rem; /* 44 px: the smallest touch target (09 §8.1) */
+  --rbs-gap: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font-family: system-ui, sans-serif;
+}
+
+.rbs-window :focus-visible {
+  outline: 3px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+
+.rbs-window button,
+.rbs-window select,
+.rbs-window input {
+  font: inherit;
+  color: inherit;
+}
+
+.rbs-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Skip links show only when focused (09 §13.1). */
+.rbs-skip-links a {
+  position: absolute;
+  inset-inline-start: var(--rbs-gap);
+  top: -10rem;
+  padding: var(--rbs-gap);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  z-index: 10;
+}
+
+.rbs-skip-links a:focus {
+  top: var(--rbs-gap);
+}
+
+.rbs-phone-message {
+  margin: 0;
+  padding: var(--rbs-gap);
+  text-align: center;
+  background: var(--ui-panel);
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.rbs-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rbs-gap);
+  padding: 0.25rem var(--rbs-gap);
+  background: var(--ui-panel);
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.rbs-toolbar-start,
+.rbs-toolbar-end {
+  display: flex;
+  align-items: center;
+  gap: var(--rbs-gap);
+  min-width: 0;
+}
+
+.rbs-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 14rem;
+}
+
+/* A long title is cut with "…"; the whole title is in its tip (09 §14). */
+.rbs-title-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rbs-title-save {
+  color: var(--ui-muted);
+  font-size: 0.8125rem;
+}
+
+.rbs-undo-redo {
+  display: flex;
+}
+
+.rbs-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rbs-icon-play,
+.rbs-icon-stop,
+.rbs-icon-step {
+  fill: currentColor;
+}
+
+.rbs-icon-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--rbs-touch);
+  min-height: var(--rbs-touch);
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rbs-icon-button:disabled {
+  color: var(--ui-muted);
+  cursor: default;
+}
+
+/* An icon's words show on hover and on keyboard focus (09 §11.2). */
+.rbs-icon-button[data-tip]:hover::after,
+.rbs-icon-button[data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--ui-text);
+  color: var(--ui-panel);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.rbs-run {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.75rem;
+}
+
+.rbs-window .rbs-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: var(--rbs-touch);
+  padding: 0 0.875rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: var(--ui-success);
+  color: var(--ui-textOnColor);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rbs-run .rbs-icon-stop {
+  color: var(--ui-error);
+}
+
+.rbs-speed {
+  display: flex;
+  border-radius: 0.5rem;
+  background: var(--ui-bg);
+}
+
+.rbs-speed button {
+  min-height: var(--rbs-touch);
+  padding: 0 0.75rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--ui-muted);
+  cursor: pointer;
+}
+
+.rbs-speed button[aria-pressed='true'] {
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font-weight: 600;
+}
+
+.rbs-run-hint:empty {
+  display: none;
+}
+
+.rbs-run-hint {
+  color: var(--ui-warning);
+  font-size: 0.8125rem;
+}
+
+.rbs-middle {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.rbs-palette-bar {
+  width: 17rem;
+  overflow: auto;
+  background: var(--ui-panel);
+  border-inline-end: 1px solid var(--ui-border);
+}
+
+.rbs-workspace {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* The stage card floats in the top corner of the workspace (09 §3.3, §4). */
+.rbs-stage-card {
+  position: absolute;
+  top: 1rem;
+  inset-inline-end: 1rem;
+  width: min(32rem, 60%);
+  min-width: 15rem;
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.rbs-stage-title {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.rbs-side-panels {
+  width: 20rem;
+  overflow: auto;
+  background: var(--ui-panel);
+  border-inline-start: 1px solid var(--ui-border);
+}
+
+.rbs-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+}
+
+.rbs-tabs button {
+  min-height: var(--rbs-touch);
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rbs-tabs button[aria-selected='true'] {
+  color: var(--ui-accent);
+  font-weight: 600;
+}
+
+.rbs-status-bar {
+  display: flex;
+  gap: 1rem;
+  padding: 0.25rem var(--rbs-gap);
+  color: var(--ui-muted);
+  font-size: 0.8125rem;
+  background: var(--ui-panel);
+  border-block-start: 1px solid var(--ui-border);
+}
+
+.rbs-space-item:empty {
+  display: none;
+}
+
+.rbs-piece-failed {
+  color: var(--ui-error);
+  font-weight: 700;
+}
+
+/* The settings screen is a window over the app. It is not modal, so Stop still works (09 §5). */
+.rbs-settings {
+  position: fixed;
+  inset-block: 5vh;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: min(60rem, 94vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-border);
+  border-radius: 1rem;
+  z-index: 20;
+}
+
+.rbs-settings-header,
+.rbs-settings-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+}
+
+.rbs-settings-header {
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.rbs-settings-header h2,
+.rbs-settings-page-header h3 {
+  margin: 0;
+}
+
+.rbs-settings-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.rbs-settings-sections {
+  width: 16rem;
+  padding: 1rem;
+  overflow: auto;
+  border-inline-end: 1px solid var(--ui-border);
+}
+
+.rbs-settings-sections input {
+  width: 100%;
+  min-height: var(--rbs-touch);
+  box-sizing: border-box;
+  padding: 0 0.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.5rem;
+  background: var(--ui-bg);
+}
+
+.rbs-settings-group h3 {
+  margin: 1rem 0 0.25rem;
+  color: var(--ui-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.rbs-settings-group button {
+  display: block;
+  width: 100%;
+  min-height: var(--rbs-touch);
+  padding: 0 0.75rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+
+.rbs-settings-group button[aria-current='true'] {
+  color: var(--ui-accent);
+  font-weight: 600;
+}
+
+.rbs-settings-page {
+  flex: 1;
+  padding: 0 1rem 1rem;
+  overflow: auto;
+}
+
+.rbs-settings-page-header button {
+  min-height: var(--rbs-touch);
+  padding: 0 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.5rem;
+  background: var(--ui-panel);
+  cursor: pointer;
+}
+
+.rbs-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.rbs-setting-words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+}
+
+.rbs-setting-name {
+  font-weight: 600;
+}
+
+.rbs-setting-scope {
+  padding: 0 0.375rem;
+  border-radius: 0.25rem;
+  background: var(--ui-bg);
+  color: var(--ui-muted);
+  font-size: 0.8125rem;
+}
+
+.rbs-setting-help {
+  flex-basis: 100%;
+  color: var(--ui-muted);
+  font-size: 0.875rem;
+}
+
+.rbs-choice-buttons {
+  display: flex;
+  margin: 0;
+  padding: 0.125rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: var(--ui-bg);
+}
+
+.rbs-choice-buttons label {
+  display: flex;
+  align-items: center;
+  min-height: var(--rbs-touch);
+  padding: 0 0.75rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.rbs-choice-buttons input {
+  position: absolute;
+  opacity: 0;
+}
+
+.rbs-choice-buttons label:has(input:checked) {
+  background: var(--ui-panel);
+  font-weight: 600;
+}
+
+.rbs-choice-buttons label:has(input:focus-visible) {
+  outline: 3px solid var(--ui-focus);
+}
+
+.rbs-setting-row select,
+.rbs-setting-row input[type='number'],
+.rbs-setting-row input[type='text'] {
+  min-height: var(--rbs-touch);
+  padding: 0 0.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.5rem;
+  background: var(--ui-panel);
+}
+
+/* Tablet, portrait: the card docks across the top of the workspace (09 §4). */
+@media (max-width: 1023px) and (orientation: portrait) {
+  .rbs-stage-card {
+    position: static;
+    width: auto;
+    border-radius: 0;
+  }
+
+  .rbs-workspace {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+}
+
+/* Tablet: a narrower palette bar and smaller card leave room for blocks (09 §4). */
+@media (max-width: 1023px) {
+  .rbs-palette-bar {
+    width: 13rem;
+  }
+
+  .rbs-stage-card {
+    width: min(22rem, 50%);
+  }
+
+  .rbs-toolbar {
+    flex-wrap: wrap;
+  }
+}

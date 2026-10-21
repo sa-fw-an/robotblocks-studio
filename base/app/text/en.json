@@ -69,5 +69,98 @@
     "deleted": "Deleted {block}",
     "undid": "Undid: {label}",
     "redid": "Redid: {label}"
+  },
+  "window": {
+    "languageName": "English",
+    "direction": "ltr",
+    "phoneMessage": "Works best on a bigger screen",
+    "skipToBlocks": "Skip to blocks",
+    "skipToStage": "Skip to stage",
+    "skipToRunControls": "Skip to run controls",
+    "spaces": {
+      "toolbar": "Toolbar",
+      "palettes": "Palettes",
+      "workspace": "Workspace",
+      "stage": "Stage",
+      "panels": "Panels",
+      "status": "Status"
+    },
+    "untitled": "Untitled project",
+    "undo": "Undo",
+    "redo": "Redo",
+    "runControls": "Run controls",
+    "play": "Play",
+    "stop": "Stop",
+    "pause": "Pause",
+    "resume": "Resume",
+    "step": "Step",
+    "speed": "Speed",
+    "normal": "Normal",
+    "slow": "Slow",
+    "noStartHint": "Add a Start block, then press Play.",
+    "runStatus": {
+      "running": "Running",
+      "paused": "Paused",
+      "stopped": "Stopped"
+    },
+    "saveState": {
+      "saved": "Saved",
+      "saving": "Saving…",
+      "failed": "Not saved"
+    },
+    "seed": "Seed {seed}",
+    "pieceFailed": "This part stopped working",
+    "openSettings": "Settings",
+    "settings": {
+      "title": "Settings",
+      "close": "Close settings",
+      "search": "Search settings",
+      "noMatches": "No settings match your search.",
+      "sectionGroups": {
+        "app": "App",
+        "plugins": "Plugins"
+      },
+      "sections": {
+        "general": "General",
+        "look": "Look and size"
+      },
+      "reset": "Reset to defaults",
+      "scope": {
+        "user": "You",
+        "project": "This project"
+      },
+      "projectLater": "Shown for now. Changing project settings comes later.",
+      "theme": {
+        "label": "Theme",
+        "help": "Light, Dark, or High contrast. Changes right away.",
+        "light": "Light",
+        "dark": "Dark",
+        "high-contrast": "High contrast",
+        "system": "Follow system"
+      },
+      "language": {
+        "label": "Language",
+        "help": "Words on blocks and in the window."
+      },
+      "textSize": {
+        "label": "Text size",
+        "help": "Size of the words in the window.",
+        "small": "Small",
+        "normal": "Normal",
+        "large": "Large",
+        "extra-large": "Extra large"
+      },
+      "blockSize": {
+        "label": "Block size",
+        "help": "Bigger blocks are easier to tap.",
+        "normal": "Normal",
+        "large": "Large",
+        "extra-large": "Extra large"
+      },
+      "slowSpeed": {
+        "label": "Slow speed",
+        "help": "Seconds to wait between blocks when Slow is on."
+      }
+    }
   }
 }

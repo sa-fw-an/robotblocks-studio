@@ -9,9 +9,11 @@
     "focus": "#2563EB",
     "error": "#DC2626",
     "warning": "#B45309",
-    "success": "#15803D"
+    "success": "#15803D",
+    "textOnColor": "#FFFFFF"
   },
   "blockText": "#282828",
+  "minimumContrast": 4.5,
   "blocks": {
     "logic.flow": { "fill": "#D98A43", "stroke": "#B7651A", "highlight": "#B7651A" },
     "logic.action": { "fill": "#F3C800", "stroke": "#DAAF30", "highlight": "#DAAF30" },

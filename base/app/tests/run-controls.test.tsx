@@ -1,0 +1,89 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { defineBlock } from '@rbs/plugin-api';
+import type { Project } from '@rbs/plugin-api';
+import { afterEach, expect, test } from 'vitest';
+import { makeFindText } from '../src/index';
+import { BASE_ENGLISH } from '../src/window/language-files';
+import { RunControls } from '../src/window/RunControls';
+import { connectRun } from '../src/window/run-source';
+import { makeFakeEngine, makeFakeMessages, makeStartProject } from './window-fakes';
+
+afterEach(cleanup);
+
+const START = defineBlock({ name: 'start', palette: 'waves', shape: 'start', trigger: 'play' });
+const findText = makeFindText(BASE_ENGLISH, BASE_ENGLISH);
+
+function showControls(project: Project = makeStartProject()) {
+  const messages = makeFakeMessages();
+  const { engine, calls } = makeFakeEngine(messages);
+  const run = connectRun({
+    engine,
+    messages,
+    readProject: () => project,
+    findBlock: (fullName) => (fullName === 'sea.start' ? START : undefined),
+  });
+  render(<RunControls run={run} engine={engine} slowSeconds={0.5} findText={findText} />);
+  return { calls };
+}
+
+test('Play starts a run, and Pause shows only while running', async () => {
+  const { calls } = showControls();
+  expect(screen.queryByRole('button', { name: 'Pause' })).toBeNull();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+
+  expect(await screen.findByRole('button', { name: 'Pause' })).toBeTruthy();
+  expect(calls).toContainEqual(['play', expect.any(Number)]);
+});
+
+test('Pause turns into Resume on the same button, so focus stays', async () => {
+  showControls();
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  const pause = await screen.findByRole('button', { name: 'Pause' });
+  pause.focus();
+
+  fireEvent.click(pause);
+
+  const resume = screen.getByRole('button', { name: 'Resume' });
+  expect(resume).toBe(pause);
+  expect(document.activeElement).toBe(resume);
+});
+
+test('Stop always works, even when nothing runs', () => {
+  const { calls } = showControls();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+
+  expect(calls).toContainEqual(['stop']);
+});
+
+test('Play with no Start block shows a short hint instead of doing nothing', async () => {
+  showControls({ ...makeStartProject(), stacks: [] });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+
+  expect(await screen.findByText('Add a Start block, then press Play.')).toBeTruthy();
+});
+
+test('the Slow switch hands the Engine the slow speed, and Normal takes it away', () => {
+  const { calls } = showControls();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Slow' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Normal' }));
+
+  expect(calls).toEqual([
+    ['setSlow', undefined],
+    ['setSlow', 0.5],
+    ['setSlow', undefined],
+  ]);
+});
+
+test('Step while stopped starts a run held before its first block', async () => {
+  const { calls } = showControls();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Step' }));
+
+  expect(await screen.findByRole('button', { name: 'Resume' })).toBeTruthy();
+  expect(calls).toContainEqual(['step', expect.any(Number)]);
+});
