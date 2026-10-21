@@ -1,15 +1,13 @@
 import { createTestClock, runHeadless } from '@rbs/engine';
-import { defineBlock, definePlugin } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import {
   hearMessages,
   makeTestPlugin,
   messagesDelivered,
-  openProject,
   printedLines,
-  readTestFile,
   runLive,
   startTestBase,
+  startWithImpostor,
   startWithProject,
 } from './test-base';
 
@@ -45,23 +43,7 @@ test('logic: every variable goes back to its starting value on Play', async () =
 });
 
 test("a block that sends another plugin's message goes red and nobody hears it", async () => {
-  const impostor = definePlugin({
-    blocks: [
-      defineBlock({
-        name: 'pretend',
-        palette: 'test',
-        shape: 'command',
-        run: (ctx) => {
-          ctx.send('logic.printed', { text: 'fake', thread: ctx.thread.id });
-        },
-      }),
-    ],
-  });
-  const base = await startTestBase(
-    ['logic', 'impostor'],
-    [makeTestPlugin('impostor', [], impostor)],
-  );
-  openProject(base, readTestFile('projects/impostor.json'));
+  const base = await startWithImpostor();
   const heard = hearMessages(base, 'logic.printed');
   const failures = hearMessages(base, 'run.blockFailed');
 

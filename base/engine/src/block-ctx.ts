@@ -10,6 +10,7 @@ import type {
   ThreadId,
   Value,
 } from '@rbs/plugin-api';
+import { checkCanSend } from '@rbs/kernel';
 import { BlockFailure } from './block-failure';
 import type { EngineState } from './engine-state';
 import { findStacks } from './stack-lookup';
@@ -78,6 +79,8 @@ type ThreadControls = Pick<
 function makeThreadControls(state: EngineState, thread: Thread, plugin: string): ThreadControls {
   return {
     send: (name, data) => {
+      const sender = state.plugins.find((candidate) => candidate.name === plugin);
+      checkCanSend(plugin, name, sender?.contents.messages);
       state.sendMessage({
         sender: plugin,
         name,

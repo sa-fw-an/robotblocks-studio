@@ -100,8 +100,8 @@ export async function startBase(setup: BaseSetup): Promise<Base> {
   const runParts = makeRunParts(kernel, program);
   const engine = createEngine({
     ...runParts,
-    sendMessage: ({ sender, name, data, runTime }) => {
-      kernel.messages.sendFor(sender, { name, data, runTime });
+    sendMessage: ({ name, data, runTime }) => {
+      kernel.messages.sendFromRun({ name, data, runTime });
     },
     clock: setup.clock,
     timer: setup.timer,

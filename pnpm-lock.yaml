@@ -102,6 +102,9 @@ importers:
 
   base/engine:
     dependencies:
+      '@rbs/kernel':
+        specifier: workspace:*
+        version: link:../kernel
       '@rbs/plugin-api':
         specifier: workspace:*
         version: link:../plugin-api

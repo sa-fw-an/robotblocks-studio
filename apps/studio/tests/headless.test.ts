@@ -7,6 +7,7 @@ import {
   printedLines,
   readTestFile,
   startTestBase,
+  startWithImpostor,
   startWithProject,
 } from './test-base';
 
@@ -78,4 +79,12 @@ test('a block gets undefined, not an error, for a service whose optional need is
   const result = await runHeadless(base.runParts, { seed: 1 });
 
   expect(result.errors).toEqual([]);
+});
+
+test("a block that sends another plugin's message goes red in a headless run too", async () => {
+  const base = await startWithImpostor();
+  const result = await runHeadless(base.runParts, { seed: 1 });
+
+  expect(printedLines(result.messages)).toEqual([]);
+  expect(result.errors).toMatchObject([{ data: { block: 'a1', code: 'pluginBug' } }]);
 });

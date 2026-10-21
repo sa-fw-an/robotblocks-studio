@@ -7,7 +7,7 @@ import type {
 } from '@rbs/plugin-api';
 import { findNeedThatIsOff, planLoad } from './load-order';
 import type { TurnedOff } from './load-order';
-import { checkCanSend, isBaseTopic, makePluginApi } from './make-api';
+import { makePluginApi } from './make-api';
 import type { BaseParts, LoadedPlugin } from './make-api';
 import { makeMessageBus } from './message-bus';
 import type { MessageBus } from './message-bus';
@@ -44,8 +44,8 @@ export type Kernel = {
   messages: {
     send(name: string, data: PlainValue): void;
     on(name: string, hear: (message: SentMessage) => void): void;
-    /** Sends a message from a run, with its run time: the base's own, or one a plugin's block sent (03 §7). */
-    sendFor(sender: string, message: SentMessage): void;
+    /** Sends a message from a run, with its run time. The Engine has checked who may send it (03 §7). */
+    sendFromRun(message: SentMessage): void;
   };
   /** Stops every plugin, in reverse load order, and removes everything they added (03 §11.2). */
   stopPlugins(): void;
@@ -185,8 +185,7 @@ function makeKernel(state: KernelState, started: LoadedPlugin[]): Kernel {
       on: (name, hear) => {
         state.bus.on(name, hear);
       },
-      sendFor: (sender, message) => {
-        if (!isBaseTopic(sender)) checkCanSend(sender, message.name, state.registry);
+      sendFromRun: (message) => {
         state.bus.send(message);
       },
     },

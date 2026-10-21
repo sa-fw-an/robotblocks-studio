@@ -15,6 +15,7 @@ const askerPlugin = definePlugin({
       },
     }),
   ],
+  messages: ['found'],
 });
 
 test('ctx.service gives undefined for an optional need that is off', async () => {
