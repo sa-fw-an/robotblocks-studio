@@ -1,0 +1,55 @@
+import type { Value } from '@rbs/plugin-api';
+
+/** A point on the stage in stage units, not pixels: the origin is in the middle and y goes up (11 §5.2). */
+export type StagePoint = { x: number; y: number };
+
+/** A colour in v3's numbers, each 0 to 100: hue goes round the colour wheel, shade from black to white, grey from grey to full colour (11 §5.3). */
+export type StageColor = { hue: number; shade: number; grey: number };
+
+/** How a line is drawn. `translucency` is 0 (solid) to 100 (see-through). */
+export type StagePen = { color: StageColor; translucency: number; size: number };
+
+/** One change to the drawing, booked at a run time (07 §5). */
+export type StageDrawing =
+  // A line through these points. Arcs and curves are sent as many short steps.
+  | { kind: 'line'; points: readonly StagePoint[]; pen: StagePen }
+  // A shape filled in. An open shape is closed from the last point to the first (11 §9).
+  | { kind: 'fill'; points: readonly StagePoint[]; color: StageColor; translucency: number }
+  // `heading` is in degrees, clockwise from up; `size` is in stage units.
+  | {
+      kind: 'text';
+      at: StagePoint;
+      text: string;
+      heading: number;
+      font: string;
+      size: number;
+      pen: StagePen;
+    }
+  // Clears the drawing, but not the background.
+  | { kind: 'clear' };
+
+/** A picture that moves over the drawing, like a turtle. The stage only draws it: it has no idea what it is. */
+export type StageSprite = {
+  // A picture the plugin ships, imported in its main.ts so it has a hashed URL (10 §3.2).
+  image: string;
+  at: StagePoint;
+  heading: number;
+  size: number;
+};
+
+/** The edges of the stage, in stage units. */
+export type StageEdges = { left: number; right: number; top: number; bottom: number };
+
+/** The `stage` service: draw on the one shared picture, in time with the sound (11 §5.2). */
+export type StageService = {
+  /** Books a change to the drawing at a run time, so it shows with the sounds booked then (07 §5). */
+  draw(at: number, drawing: StageDrawing): void;
+  /** Books where a sprite is, by an id the caller picks. The first booking for an id shows it. */
+  showSprite(at: number, id: string, sprite: StageSprite): void;
+  /** Books taking a sprite off the stage. */
+  hideSprite(at: number, id: string): void;
+  /** The edges of the stage, so a turtle can wrap round or stop at the edge (11 §9). */
+  edges(): StageEdges;
+  /** Reads a value as a colour: a number is a hue, text like `#ff0000` is read, a colour value is kept. Undefined when it isn't one (04 §6.1). */
+  readColor(value: Value): StageColor | undefined;
+};
