@@ -23,6 +23,8 @@ export type PressStart = {
   clientX: number;
   clientY: number;
   pointerType: string;
+  // True for the mouse, and for a finger when no other finger is down.
+  isPrimary: boolean;
 };
 
 type Press = {
@@ -34,11 +36,11 @@ type Press = {
 };
 
 // Only one press at a time: a second finger never moves the first block (08 §13.1, §16).
-let isPressing = false;
+let current: Press | undefined;
 
 function finish(press: Press): void {
   press.stage = 'done';
-  isPressing = false;
+  if (current === press) current = undefined;
   window.clearTimeout(press.longPressTimer);
   window.removeEventListener('pointermove', press.listen);
   window.removeEventListener('pointerup', press.listen);
@@ -77,10 +79,20 @@ function end(press: Press, event: PointerEvent): void {
   else press.handlers.onTap();
 }
 
+/** Ends the press now, as if the browser took the pointer away: a pinch starting takes over from it (08 §13.1). */
+export function cancelPress(): void {
+  if (current === undefined) return;
+  const wasDragging = current.stage === 'dragging';
+  const { handlers } = current;
+  finish(current);
+  if (wasDragging) handlers.onDragCancel();
+}
+
 /** Follows one pointer from down to up and calls the handler for a tap, a long press or a drag. */
 export function followPress(start: PressStart, handlers: PressHandlers): void {
-  if (isPressing) return;
-  isPressing = true;
+  // A primary pointer means nothing else is down, so an older press missed its pointerup and is stale.
+  if (start.isPrimary) cancelPress();
+  if (current !== undefined) return;
   const press: Press = {
     start,
     handlers,
@@ -88,6 +100,7 @@ export function followPress(start: PressStart, handlers: PressHandlers): void {
     longPressTimer: 0,
     listen: () => undefined,
   };
+  current = press;
   press.listen = (event) => {
     if (event.pointerId !== start.pointerId) return;
     if (event.type === 'pointermove') move(press, event);

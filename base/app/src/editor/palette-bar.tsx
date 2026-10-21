@@ -1,5 +1,5 @@
 import './editor.css';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { useStartAdding } from '../access/access-hooks';
 import type { PaletteLook } from '../palette-list';
@@ -35,7 +35,12 @@ function addToView(editor: BlockEditor, fullName: string): void {
 }
 
 // Dragging a palette block out makes a new block with its slots' defaults (08 §5, §6.1).
-function pressPaletteBlock(editor: BlockEditor, fullName: string, event: ReactPointerEvent): void {
+function pressPaletteBlock(
+  editor: BlockEditor,
+  fullName: string,
+  event: ReactPointerEvent,
+  onDragStart: () => void,
+): void {
   if (event.button !== 0) return;
   const rect = event.currentTarget.getBoundingClientRect();
   const grab = { x: event.clientX - rect.left, y: event.clientY - rect.top };
@@ -43,6 +48,7 @@ function pressPaletteBlock(editor: BlockEditor, fullName: string, event: ReactPo
     onTap: () => undefined,
     onLongPress: () => undefined,
     onDragStart: (moved) => {
+      onDragStart();
       const moving = newBlocks(editor, fullName);
       if (moving !== undefined) startDrag(editor, moving, moved, grab);
     },
@@ -61,6 +67,8 @@ function pressPaletteBlock(editor: BlockEditor, fullName: string, event: ReactPo
 function PaletteBlock(props: { editor: BlockEditor; fullName: string }) {
   const { editor, fullName } = props;
   const startAdding = useStartAdding();
+  // A drag that ends on its own palette button also clicks it; that click must not add a second block.
+  const wasDragged = useRef(false);
   const layout = useMemo(() => {
     const moving = newBlocks(editor, fullName);
     return moving === undefined ? undefined : editor.layoutMoving(editor.source.read(), moving);
@@ -74,10 +82,14 @@ function PaletteBlock(props: { editor: BlockEditor; fullName: string }) {
         aria-label={editor.findLook(fullName)?.text.label ?? fullName}
         style={{ width: layout.width, height: layout.height }}
         onPointerDown={(event) => {
-          pressPaletteBlock(editor, fullName, event);
+          wasDragged.current = false;
+          pressPaletteBlock(editor, fullName, event, () => {
+            wasDragged.current = true;
+          });
         }}
         onClick={() => {
-          addToView(editor, fullName);
+          if (!wasDragged.current) addToView(editor, fullName);
+          wasDragged.current = false;
         }}
         onKeyDown={(event) => {
           // Enter adds the block at the focused spot, in keyboard move mode (08 §13.3 "P").
