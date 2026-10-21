@@ -52,6 +52,7 @@ import commentBlock from './blocks/comment';
 import breakpointBlock from './blocks/breakpoint';
 import asFractionBlock from './blocks/as-fraction';
 import toLetterBlock from './blocks/to-letter';
+import colors from './colors';
 import memory from './memory';
 
 export default definePlugin({
@@ -110,6 +111,15 @@ export default definePlugin({
     asFractionBlock,
     toLetterBlock,
   ],
+  palettes: [
+    { name: 'flow', color: 'flow' },
+    { name: 'action', color: 'action' },
+    { name: 'boxes', color: 'boxes' },
+    { name: 'number', color: 'number' },
+    { name: 'boolean', color: 'boolean' },
+    { name: 'extras', color: 'extras' },
+  ],
+  colors,
   memory,
   messages: ['printed'],
   triggers: [{ name: 'broadcast' }],
