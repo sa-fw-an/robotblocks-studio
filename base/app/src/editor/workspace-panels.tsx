@@ -1,0 +1,211 @@
+import { useState } from 'react';
+import { useStore } from 'zustand';
+import type { BlockEditor } from './block-editor';
+import { ButtonIcon } from './button-icons';
+import type { IconName } from './button-icons';
+import { fillWords } from './fill-words';
+import { goHome, zoomStep } from './pan-zoom';
+import { emptyTrash, restoreFromTrash } from './trash';
+import type { TrashItem } from './trash';
+
+function TrashRow(props: { editor: BlockEditor; item: TrashItem }) {
+  const { editor, item } = props;
+  const top = item.deleted.blocks[item.deleted.top];
+  const label = top === undefined ? '' : (editor.findLook(top.name)?.text.label ?? top.name);
+  const count = Object.keys(item.deleted.blocks).length;
+  return (
+    <li>
+      <span>{label}</span>
+      <span>{fillWords(editor.findText('editor.blocksInTrash'), { count })}</span>
+      <button
+        type="button"
+        onClick={() => {
+          restoreFromTrash(editor.trash, item, editor.source);
+        }}
+      >
+        {editor.findText('editor.restore')}
+      </button>
+    </li>
+  );
+}
+
+// Empty trash asks first (08 §9).
+function EmptyTrashButton(props: { editor: BlockEditor }) {
+  const { editor } = props;
+  const [isAsking, setIsAsking] = useState(false);
+  if (!isAsking) {
+    return (
+      <button
+        type="button"
+        onClick={() => {
+          setIsAsking(true);
+        }}
+      >
+        {editor.findText('editor.emptyTrash')}
+      </button>
+    );
+  }
+  return (
+    <p>
+      {editor.findText('editor.emptyTrashAsk')}
+      <button
+        type="button"
+        onClick={() => {
+          emptyTrash(editor.trash);
+          setIsAsking(false);
+        }}
+      >
+        {editor.findText('editor.emptyTrashYes')}
+      </button>
+      <button
+        type="button"
+        onClick={() => {
+          setIsAsking(false);
+        }}
+      >
+        {editor.findText('editor.emptyTrashNo')}
+      </button>
+    </p>
+  );
+}
+
+/** The open trash: each delete with a Restore button, newest first (08 §9). */
+export function TrashPanel(props: { editor: BlockEditor }) {
+  const { editor } = props;
+  const isOpen = useStore(editor.workspace, (state) => state.isTrashOpen);
+  const items = useStore(editor.trash, (state) => state.items);
+  if (!isOpen) return null;
+  return (
+    <section className="rbs-trash-panel" aria-label={editor.findText('editor.trash')}>
+      {items.length === 0 ? <p>{editor.findText('editor.trashEmpty')}</p> : null}
+      <ul>
+        {items.map((item) => (
+          <TrashRow key={item.deleted.top} editor={editor} item={item} />
+        ))}
+      </ul>
+      {items.length > 0 ? <EmptyTrashButton editor={editor} /> : null}
+    </section>
+  );
+}
+
+function SquareButton(props: { kind: IconName; words: string; onPress: () => void }) {
+  return (
+    <button
+      type="button"
+      className="rbs-square-button"
+      aria-label={props.words}
+      onClick={props.onPress}
+    >
+      <ButtonIcon name={props.kind} />
+    </button>
+  );
+}
+
+function TrashButton(props: { editor: BlockEditor }) {
+  const { editor } = props;
+  const isTrashOpen = useStore(editor.workspace, (state) => state.isTrashOpen);
+  // While blocks are dragged over it, the trash opens (08 §6.3).
+  const isOverTrash = useStore(editor.workspace, (state) => state.drag?.isOverTrash === true);
+  return (
+    <button
+      ref={(element) => {
+        editor.elements.trashButton = element;
+      }}
+      type="button"
+      className={isOverTrash ? 'rbs-square-button is-open' : 'rbs-square-button'}
+      aria-label={editor.findText('editor.trash')}
+      aria-expanded={isTrashOpen}
+      onClick={() => {
+        editor.workspace.setState({ isTrashOpen: !isTrashOpen });
+      }}
+    >
+      <ButtonIcon name="trash" />
+    </button>
+  );
+}
+
+/** The square buttons in the workspace corner: trash, Home, zoom out and zoom in (09 §3.3). */
+export function WorkspaceButtons(props: { editor: BlockEditor }) {
+  const { editor } = props;
+  const { findText } = editor;
+  return (
+    <div className="rbs-workspace-buttons">
+      <TrashButton editor={editor} />
+      <SquareButton
+        kind="home"
+        words={findText('editor.home')}
+        onPress={() => {
+          goHome(editor);
+        }}
+      />
+      <SquareButton
+        kind="zoom-out"
+        words={findText('editor.zoomOut')}
+        onPress={() => {
+          zoomStep(editor, false);
+        }}
+      />
+      <SquareButton
+        kind="zoom-in"
+        words={findText('editor.zoomIn')}
+        onPress={() => {
+          zoomStep(editor, true);
+        }}
+      />
+    </div>
+  );
+}
+
+function Bubble(props: { editor: BlockEditor; label: string; words: string }) {
+  const { editor } = props;
+  return (
+    <div role="dialog" className="rbs-bubble" aria-label={props.label}>
+      <p>{props.words}</p>
+      <button
+        type="button"
+        onClick={() => {
+          editor.workspace.setState({ helpBlock: undefined, warningBlock: undefined });
+        }}
+      >
+        {editor.findText('editor.close')}
+      </button>
+    </div>
+  );
+}
+
+// A placeholder's help says which plugin it needs (08 §10).
+function helpWords(editor: BlockEditor, blockName: string): string {
+  const help = editor.findLook(blockName)?.text.help;
+  if (help !== undefined) return help;
+  const plugin = blockName.slice(0, blockName.indexOf('.'));
+  return fillWords(editor.findText('editor.needsPlugin'), { plugin });
+}
+
+/** The "belongs inside" message for a block, naming the block it works best in (08 §12). */
+export function belongsInsideWords(editor: BlockEditor, blockName: string): string {
+  const hint = editor.findLook(blockName)?.definition.belongsInside?.[0] ?? '';
+  const block = editor.findLook(hint)?.text.label ?? hint;
+  return fillWords(editor.findText('editor.belongsInside'), { block });
+}
+
+/** A block's help from its plugin's text, or the "belongs inside" message when its badge was tapped (08 §10, §12). */
+export function BlockBubble(props: { editor: BlockEditor }) {
+  const { editor } = props;
+  const helpBlock = useStore(editor.workspace, (state) => state.helpBlock);
+  const warningBlock = useStore(editor.workspace, (state) => state.warningBlock);
+  const blocks = editor.source.read().blocks;
+  const helpName = helpBlock === undefined ? undefined : blocks[helpBlock]?.name;
+  if (helpName !== undefined) {
+    return (
+      <Bubble
+        editor={editor}
+        label={editor.findText('editor.help')}
+        words={helpWords(editor, helpName)}
+      />
+    );
+  }
+  const warningName = warningBlock === undefined ? undefined : blocks[warningBlock]?.name;
+  if (warningName === undefined) return null;
+  const words = belongsInsideWords(editor, warningName);
+  return <Bubble editor={editor} label={editor.findText('editor.warning')} words={words} />;
+}

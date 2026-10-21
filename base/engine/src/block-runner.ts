@@ -145,6 +145,7 @@ function* enterBlock(run: StackRun, id: BlockId): MayPause<EnteredBlock> {
 
 function* runCommand(run: StackRun, id: BlockId): MayPause<Signal | undefined> {
   const { definition, ctx, slots } = yield* enterBlock(run, id);
+  run.state.bookHighlight(run.thread.time, { thread: run.thread.info.id, block: id });
   if (
     definition.shape === 'value' ||
     definition.shape === 'yes-no' ||

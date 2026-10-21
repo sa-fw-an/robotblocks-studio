@@ -1,0 +1,322 @@
+/* The block editor's looks. Colours come only from the theme's CSS variables (08 §4.1, 09 §8). */
+
+.rbs-workspace {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ui-bg);
+}
+
+/* The browser must not scroll or zoom the page while blocks are dragged or the view is pinched (08 §13.1). */
+.rbs-surface {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.rbs-surface:focus-visible {
+  outline: 3px solid var(--ui-focus);
+  outline-offset: -3px;
+}
+
+.rbs-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+.rbs-stack {
+  position: absolute;
+}
+
+/* Only the drawn outline, words and slots take the pointer, not the empty corners of the block's box. */
+.rbs-block {
+  position: absolute;
+  pointer-events: none;
+  color: var(--block-text);
+  font-family: sans-serif;
+  font-size: 15px;
+}
+
+.rbs-outline {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--ui-text) 20%, transparent));
+}
+
+.rbs-outline path {
+  stroke-width: 1.5px;
+  pointer-events: visiblePainted;
+}
+
+.rbs-block-label,
+.rbs-slot-name {
+  position: absolute;
+  line-height: 31.5px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.rbs-slot-name {
+  font-size: 10px;
+}
+
+.rbs-value-box {
+  position: absolute;
+  height: 31.5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--block-text);
+  font: inherit;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.rbs-value-box svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+
+.rbs-value-box span {
+  position: relative;
+  display: block;
+  padding-left: 12px;
+  line-height: 31.5px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.rbs-value-box:focus-visible,
+.rbs-value-box.is-target {
+  outline: 3px solid var(--ui-focus);
+}
+
+.rbs-block.is-moving {
+  opacity: 0.35;
+}
+
+.rbs-block.is-failed .rbs-outline path {
+  stroke: var(--ui-error);
+  stroke-width: 3px;
+}
+
+.rbs-failure {
+  position: absolute;
+  top: -8px;
+  max-width: 240px;
+  padding: 6px 10px;
+  border: 2px solid var(--ui-error);
+  border-radius: 10px;
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font-size: 13px;
+  pointer-events: auto;
+}
+
+.rbs-warning-badge {
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ui-warning);
+  color: var(--ui-panel);
+  pointer-events: auto;
+}
+
+.rbs-warning-badge::after {
+  content: '!';
+  font-weight: bold;
+}
+
+.rbs-drop-mark {
+  position: absolute;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ui-focus);
+  pointer-events: none;
+}
+
+.rbs-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  transform-origin: 0 0;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.rbs-ghost.is-over-trash {
+  opacity: 0.3;
+}
+
+.rbs-workspace-buttons {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+}
+
+/* Hit targets are at least 44 × 44 px (08 §13.1). */
+.rbs-square-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  background: var(--ui-panel);
+  color: var(--ui-text);
+}
+
+.rbs-square-button.is-open {
+  border-color: var(--ui-error);
+  color: var(--ui-error);
+}
+
+.rbs-square-button:focus-visible,
+.rbs-menu button:focus-visible,
+.rbs-chip:focus-visible,
+.rbs-palette-block:focus-visible,
+.rbs-search:focus-visible {
+  outline: 3px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+
+.rbs-menu {
+  position: fixed;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  padding: 4px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  background: var(--ui-panel);
+}
+
+.rbs-menu button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--ui-text);
+  font: inherit;
+  text-align: left;
+}
+
+.rbs-trash-panel,
+.rbs-bubble {
+  position: absolute;
+  right: 12px;
+  bottom: 68px;
+  max-width: 320px;
+  padding: 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  background: var(--ui-panel);
+  color: var(--ui-text);
+}
+
+.rbs-trash-panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rbs-trash-panel li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+}
+
+.rbs-picker-mount {
+  position: absolute;
+  padding: 8px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  background: var(--ui-panel);
+}
+
+.rbs-palette-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 8px;
+  overflow-y: auto;
+  background: var(--ui-panel);
+  color: var(--ui-text);
+}
+
+.rbs-search {
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--ui-border);
+  border-radius: 6px;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+}
+
+.rbs-palette-group h2 {
+  margin: 4px 0;
+  color: var(--ui-muted);
+  font-size: 12px;
+}
+
+.rbs-chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.rbs-chip {
+  min-height: 32px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  color: var(--block-text);
+}
+
+.rbs-chip[aria-pressed='true'] {
+  outline: 2px solid var(--ui-text);
+}
+
+.rbs-palette-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The palette list keeps normal scrolling; a block drag starts only after the pointer moves (08 §13.1). */
+.rbs-palette-block {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.rbs-palette-block .rbs-outline path {
+  pointer-events: none;
+}
