@@ -13,6 +13,7 @@ export type Thread = {
   helperOwner: ThreadId | undefined;
   generator: MayPause<Signal | undefined> | undefined;
   waitingFor: readonly ThreadId[] | undefined;
+  // Held by Pause or Step before its next block, so that pause must not change its time or turn.
   isHeld: boolean;
   hasEnded: boolean;
   blocksSinceWait: number;
