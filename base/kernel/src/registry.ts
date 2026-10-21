@@ -1,8 +1,11 @@
 import type {
   BlockDefinition,
+  PaletteDefinition,
+  PieceDefinition,
   PluginContents,
   PluginMemory,
   RunHooks,
+  SettingDefinition,
   SlotTypeDefinition,
   TriggerDefinition,
   UpgradeStep,
@@ -12,11 +15,17 @@ import type {
 /** Everything the plugins that are on have added (03 §5). Names are full names, like `logic.repeat`. */
 export type Registry = {
   blocks: Map<string, BlockDefinition>;
+  // In load order, then in the order each plugin lists them (08 §5).
+  palettes: Map<string, PaletteDefinition>;
+  // Each colour name's default colour, from the plugin's colors.ts (04 §9).
+  colors: Map<string, string>;
   slotTypes: Map<string, SlotTypeDefinition>;
   valueTypes: Map<string, ValueTypeDefinition>;
   messages: Set<string>;
   triggers: Map<string, TriggerDefinition>;
   services: Map<string, object>;
+  pieces: Map<string, PieceDefinition>;
+  settings: Map<string, SettingDefinition>;
   // These three are kept by plugin name, in load order.
   memory: Map<string, PluginMemory>;
   upgrades: Map<string, UpgradeStep[]>;
@@ -26,11 +35,15 @@ export type Registry = {
 export function makeEmptyRegistry(): Registry {
   return {
     blocks: new Map(),
+    palettes: new Map(),
+    colors: new Map(),
     slotTypes: new Map(),
     valueTypes: new Map(),
     messages: new Set(),
     triggers: new Map(),
     services: new Map(),
+    pieces: new Map(),
+    settings: new Map(),
     memory: new Map(),
     upgrades: new Map(),
     runHooks: new Map(),
@@ -49,11 +62,21 @@ function addByFullName<Item extends { name: string }>(
   }
 }
 
+function addColors(registry: Registry, plugin: string, contents: PluginContents): void {
+  for (const [name, color] of Object.entries(contents.colors ?? {})) {
+    registry.colors.set(`${plugin}.${name}`, color);
+  }
+}
+
 export function register(registry: Registry, plugin: string, contents: PluginContents): void {
   addByFullName(registry.blocks, plugin, contents.blocks);
+  addByFullName(registry.palettes, plugin, contents.palettes);
+  addColors(registry, plugin, contents);
   addByFullName(registry.slotTypes, plugin, contents.slotTypes);
   addByFullName(registry.valueTypes, plugin, contents.valueTypes);
   addByFullName(registry.triggers, plugin, contents.triggers);
+  addByFullName(registry.pieces, plugin, contents.pieces);
+  addByFullName(registry.settings, plugin, contents.settings);
   for (const message of contents.messages ?? []) registry.messages.add(`${plugin}.${message}`);
   if (contents.memory) registry.memory.set(plugin, contents.memory);
   if (contents.upgrades) registry.upgrades.set(plugin, contents.upgrades);
@@ -71,11 +94,15 @@ function removeOwned(added: Map<string, unknown> | Set<string>, plugin: string):
 
 export function removePlugin(registry: Registry, plugin: string): void {
   removeOwned(registry.blocks, plugin);
+  removeOwned(registry.palettes, plugin);
+  removeOwned(registry.colors, plugin);
   removeOwned(registry.slotTypes, plugin);
   removeOwned(registry.valueTypes, plugin);
   removeOwned(registry.messages, plugin);
   removeOwned(registry.triggers, plugin);
   removeOwned(registry.services, plugin);
+  removeOwned(registry.pieces, plugin);
+  removeOwned(registry.settings, plugin);
   registry.memory.delete(plugin);
   registry.upgrades.delete(plugin);
   registry.runHooks.delete(plugin);
