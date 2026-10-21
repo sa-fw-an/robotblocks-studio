@@ -21,7 +21,8 @@ export type Engine = {
   stop(): void;
   pause(): void;
   resume(): void;
-  step(): void;
+  // The seed is used only when Step starts a run, as Play does (06 §11).
+  step(seed: number): Promise<void>;
   setSlow(secondsPerBlock: number | undefined): void;
   trigger: EngineApi['trigger'];
   // The Program calls this after every edit step (06 §14).
@@ -75,9 +76,7 @@ export function createEngine(parts: EngineParts): Engine {
     resume: () => {
       resume(live);
     },
-    step: () => {
-      step(live);
-    },
+    step: (seed) => step(live, seed),
     setSlow: (secondsPerBlock) => {
       setSlow(live, secondsPerBlock);
     },
