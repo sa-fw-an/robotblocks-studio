@@ -40,7 +40,7 @@ function deleteBlock(state: AccessState, focus: Focus): void {
     findNextFocus(state.tree, focus, 'down') ??
     findNextFocus(state.tree, focus, 'up') ??
     findNextFocus(state.tree, focus, 'outside');
-  state.source.apply(state.rules.makeDeleteStep(state.project, focus.block));
+  state.actions.deleteBlock(focus.block);
   state.view.setState({ focus: nextFocus });
   state.announcer.announce(fillWords(state.findText('access.deleted'), { block: name }));
 }

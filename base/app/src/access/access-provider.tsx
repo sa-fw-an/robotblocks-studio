@@ -44,7 +44,8 @@ function listenToProject(parts: AccessParts, moveStore: MoveStore): () => void {
     const { source, label } = update.change;
     if (source !== 'undo' && source !== 'redo') return;
     const words = parts.findText(source === 'undo' ? 'access.undid' : 'access.redid');
-    parts.announcer.announce(fillWords(words, { label }));
+    // Step labels are text keys, like `editor.steps.move` (05 §4.5).
+    parts.announcer.announce(fillWords(words, { label: parts.findText(label) }));
   });
 }
 

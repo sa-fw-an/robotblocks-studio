@@ -131,7 +131,7 @@ test('Delete removes the focused block and focus moves to the block below', asyn
   expect(screen.getByRole('status').textContent).toBe('Deleted swim 4');
 });
 
-test('undo is announced with the label of the step it undid', async () => {
+test('undo is announced with the words for the label of the step it undid', async () => {
   const { source } = await renderWorkspace();
   const user = userEvent.setup();
   await user.tab();
@@ -143,7 +143,7 @@ test('undo is announced with the label of the step it undid', async () => {
   });
   await settle();
 
-  expect(screen.getByRole('status').textContent).toBe('Undid: Delete swim');
+  expect(screen.getByRole('status').textContent).toBe('Undid: Delete blocks');
 });
 
 test('Every Logic block can be added, moved, edited and deleted by mouse, touch and keyboard alone.', async () => {
