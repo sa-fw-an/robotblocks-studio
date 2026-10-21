@@ -18,7 +18,8 @@ import {
   makePageTextMeasurer,
   readBaseSettings,
 } from '@rbs/app';
-import type { Announcer, BlockEditor, EditorViewStore, FindText, LanguageFiles } from '@rbs/app';
+import type { Announcer, BlockEditor, EditorState, EditorViewStore } from '@rbs/app';
+import type { FindText, LanguageFiles } from '@rbs/app';
 import type { OpenReport } from '@rbs/app';
 import type { ProjectSource, RunSource, UserSettings } from '@rbs/app';
 import { downloadFile, SaveStatus, UpdatePrompt } from '@rbs/app/storage';
@@ -40,8 +41,7 @@ export type AppParts = {
   otherTab: OtherTabWarning;
   openReport: OpenReport;
   pluginWords: PluginWords;
-  // The editor on screen, so the wake-up tick can show its highlights while the tab is hidden.
-  shownEditor: { current: BlockEditor | undefined };
+  editorState: EditorState;
 };
 
 // A language is offered when the base has its words file (09 §9.1).
@@ -66,35 +66,33 @@ function useFindText(parts: AppParts): FindText {
 }
 
 // A new language lays every block out again, so the editor is made again with the new words (08 §4.3).
+// Its state is made once, in startApp, so the trash, zoom and run feedback stay.
 function useEditor(parts: AppParts, findText: FindText): BlockEditor {
   const { base, source, storage, run } = parts;
-  const editor = useMemo(
+  return useMemo(
     () =>
-      makeBlockEditor({
-        source,
-        registry: base.kernel.registry,
-        findText,
-        palettes: listPalettes(base.kernel, findText),
-        view: parts.view,
-        measureText: makePageTextMeasurer(),
-        runStack: (top) => void run.runStack(top),
-        messages: base.kernel.messages,
-        takeDueHighlights: () => base.engine.takeDueHighlights(),
-        fragments: makeFragments({
-          setup: base.programSetup,
-          readProject: () => source.read(),
-          storedAssetHashes: () => storage.storedAssetHashes(),
-          reportProblems: (problems) => {
-            parts.openReport.show(problems);
-          },
-        }),
-      }),
+      makeBlockEditor(
+        {
+          source,
+          registry: base.kernel.registry,
+          findText,
+          palettes: listPalettes(base.kernel, findText),
+          view: parts.view,
+          measureText: makePageTextMeasurer(),
+          runStack: (top) => void run.runStack(top),
+          fragments: makeFragments({
+            setup: base.programSetup,
+            readProject: () => source.read(),
+            storedAssetHashes: () => storage.storedAssetHashes(),
+            reportProblems: (problems) => {
+              parts.openReport.show(problems);
+            },
+          }),
+        },
+        parts.editorState,
+      ),
     [parts, base, source, storage, run, findText],
   );
-  useEffect(() => {
-    parts.shownEditor.current = editor;
-  }, [parts, editor]);
-  return editor;
 }
 
 async function downloadProject(storage: ProjectStorage, findText: FindText): Promise<void> {
