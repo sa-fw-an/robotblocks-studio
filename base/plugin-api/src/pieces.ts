@@ -15,4 +15,6 @@ export type PieceDefinition = {
   // A full text key, like `logic.title`.
   label: string;
   view: ComponentType<PieceProps>;
+  // Only for the stage space: width ÷ height. The stage card keeps it and never stretches the view (09 §4.1).
+  aspectRatio?: number;
 };
