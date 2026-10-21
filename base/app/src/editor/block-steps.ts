@@ -35,15 +35,6 @@ export function makeNewBlock(
   return { top: id, blocks: { [id]: block } };
 }
 
-/** The project as it would be copied for "just this block": the block without the blocks below it (08 §8). */
-export function withoutBlocksBelow(project: Project, block: BlockId): Project {
-  const found = project.blocks[block];
-  if (found?.next === undefined) return project;
-  const alone = { ...found };
-  delete alone.next;
-  return { ...project, blocks: { ...project.blocks, [block]: alone } };
-}
-
 /** Deletes the moving blocks as one edit step (08 §8). */
 export function makeDeleteStep(
   project: Project,

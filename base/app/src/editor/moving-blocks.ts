@@ -1,10 +1,10 @@
 import type { Registry } from '@rbs/kernel';
 import type { BlockId, Project, ProjectBlock } from '@rbs/plugin-api';
 import type { Spot } from '../spots';
-import { pluggedBlockId } from '@rbs/program';
+import { markStack } from '@rbs/program';
 import { readBlockForm } from './block-form';
 import type { BlockForm } from './block-form';
-import { findPlaces, listChain, slotItems } from './project-places';
+import { findPlaces, listChain } from './project-places';
 import type { Places } from './project-places';
 import { addBlock, addStack, getBlock, removeStack, setLink, setSlot } from './step-builder';
 import type { StepBuilder } from './step-builder';
@@ -31,40 +31,22 @@ export function formOf(
   return readBlockForm((name) => registry.blocks.get(name), block, isInSlot);
 }
 
-function listChildren(block: ProjectBlock): BlockId[] {
-  const children = Object.values(block.inside ?? {});
-  for (const value of Object.values(block.slots ?? {})) {
-    for (const item of slotItems(value)) {
-      const plugged = pluggedBlockId(item);
-      if (plugged !== undefined) children.push(plugged);
-    }
-  }
-  return children;
-}
-
-/** The block with what is inside its mouths and slots, and, unless `withoutNext`, every block under it. */
-export function collectBlocks(
-  blocks: Record<BlockId, ProjectBlock>,
-  top: BlockId,
-  withoutNext: boolean,
-): Set<BlockId> {
-  const found = new Set<BlockId>();
-  const waiting = [top];
-  for (let id = waiting.pop(); id !== undefined; id = waiting.pop()) {
-    const block = blocks[id];
-    if (found.has(id) || block === undefined) continue;
-    found.add(id);
-    waiting.push(...listChildren(block));
-    const isTopWithoutNext = id === top && withoutNext;
-    if (block.next !== undefined && !isTopWithoutNext) waiting.push(block.next);
-  }
-  return found;
+/** The project as it would be copied for "just this block": the block without the blocks below it (08 §8). */
+export function withoutBlocksBelow(project: Project, block: BlockId): Project {
+  const found = project.blocks[block];
+  if (found?.next === undefined) return project;
+  const alone = { ...found };
+  delete alone.next;
+  return { ...project, blocks: { ...project.blocks, [block]: alone } };
 }
 
 /** The ids of every block that moves. They are never spots for themselves (08 §16). */
 export function listMovingIds(project: Project, moving: MovingBlocks): Set<BlockId> {
   if (moving.kind === 'new') return new Set(Object.keys(moving.blocks));
-  return collectBlocks(project.blocks, moving.block, moving.justThis);
+  const ids = new Set<BlockId>();
+  const moved = moving.justThis ? withoutBlocksBelow(project, moving.block) : project;
+  markStack(moved, moving.block, ids);
+  return ids;
 }
 
 export function movingTop(moving: MovingBlocks): BlockId {
