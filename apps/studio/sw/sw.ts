@@ -36,11 +36,15 @@ precacheAndRoute(
   BUILD_FILES.filter((entry) => !isExtra(new URL(entry.url, self.location.href).href)),
 );
 
+// A module import asks with an Origin header and the server answers `Vary: Origin`; a hashed file is the same for every asker.
+const MATCH_ANY_ASKER = { ignoreVary: true };
+
 // Hashed names never change, so a cached copy is always right. Errors and partial answers are never kept.
 registerRoute(
   ({ url }) => url.href.startsWith(PLUGINS_FOLDER),
   new CacheFirst({
     cacheName: PLUGINS_CACHE,
+    matchOptions: MATCH_ANY_ASKER,
     plugins: [new CacheableResponsePlugin({ statuses: [200] })],
   }),
 );
@@ -49,6 +53,7 @@ registerRoute(
   ({ url }) => url.href.startsWith(MEDIA_FOLDER),
   new CacheFirst({
     cacheName: MEDIA_CACHE,
+    matchOptions: MATCH_ANY_ASKER,
     plugins: [new CacheableResponsePlugin({ statuses: [200] }), new RangeRequestsPlugin()],
   }),
 );
