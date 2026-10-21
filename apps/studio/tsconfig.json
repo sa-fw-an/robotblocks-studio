@@ -1,7 +1,8 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "types": ["vite/client"]
+    "resolveJsonModule": true,
+    "types": ["vite/client", "node"]
   },
-  "include": ["src", "e2e", "vite.config.ts"]
+  "include": ["src", "tests", "e2e", "vite.config.ts"]
 }

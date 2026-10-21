@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "p_logictour",
+  "title": "Logic tour",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [{ "name": "logic", "version": 1 }],
+  "settings": {},
+  "pluginData": {
+    "logic": {
+      "variables": [{ "name": "score", "startingValue": 0, "justForThisThread": false }]
+    }
+  },
+  "assets": [],
+  "stacks": [
+    { "top": "s1", "x": 20, "y": 20 },
+    { "top": "s2", "x": 320, "y": 20 },
+    { "top": "s3", "x": 620, "y": 20 }
+  ],
+  "blocks": {
+    "s1": { "name": "logic.start", "slots": { "name": "" }, "inside": { "do": "t1" } },
+    "t1": {
+      "name": "logic.repeat",
+      "slots": { "times": 4 },
+      "inside": { "do": "t2" },
+      "next": "t6"
+    },
+    "t2": { "name": "logic.change-by", "slots": { "name": "score", "by": 1 }, "next": "t3" },
+    "t3": { "name": "logic.if", "slots": { "test": { "block": "t4" } }, "inside": { "do": "t5" } },
+    "t4": { "name": "logic.more", "slots": { "left": { "block": "t4g" }, "right": 2 } },
+    "t4g": { "name": "logic.get", "slots": { "name": "score" } },
+    "t5": { "name": "logic.print", "slots": { "value": { "block": "t5g" } } },
+    "t5g": { "name": "logic.get", "slots": { "name": "score" } },
+    "t6": { "name": "logic.print", "slots": { "value": { "block": "t7" } }, "next": "t8" },
+    "t7": { "name": "logic.calc", "slots": { "name": "double", "inputs": [{ "block": "t7g" }] } },
+    "t7g": { "name": "logic.get", "slots": { "name": "score" } },
+    "t8": { "name": "logic.broadcast", "slots": { "name": "done" }, "next": "t9" },
+    "t9": { "name": "logic.print", "slots": { "value": "sent done" } },
+    "s2": { "name": "logic.action", "slots": { "name": "double" }, "inside": { "do": "d1" } },
+    "d1": { "name": "logic.return", "slots": { "value": { "block": "d2" } } },
+    "d2": {
+      "name": "logic.plus",
+      "slots": { "left": { "block": "d3" }, "right": { "block": "d4" } }
+    },
+    "d3": { "name": "logic.input", "slots": { "number": 1 } },
+    "d4": { "name": "logic.input", "slots": { "number": 1 } },
+    "s3": { "name": "logic.when-i-receive", "slots": { "name": "done" }, "inside": { "do": "r1" } },
+    "r1": { "name": "logic.print", "slots": { "value": "got done" } }
+  }
+}

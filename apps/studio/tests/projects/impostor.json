@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "p_impostor",
+  "title": "Impostor",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "impostor", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "s1", "x": 20, "y": 20 }],
+  "blocks": {
+    "s1": { "name": "logic.start", "slots": { "name": "" }, "inside": { "do": "a1" } },
+    "a1": { "name": "impostor.pretend" }
+  }
+}

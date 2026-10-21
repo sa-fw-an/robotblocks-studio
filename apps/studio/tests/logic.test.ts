@@ -1,0 +1,23 @@
+import { runHeadless } from '@rbs/engine';
+import { expect, test } from 'vitest';
+import { printedLines, startWithProject } from './test-base';
+
+async function runProjectFile(fileName: string) {
+  const base = await startWithProject(fileName);
+  return runHeadless(base.runParts, { seed: 1 });
+}
+
+test('broadcast and wait to yourself restarts your own thread, so the wait is gone with it', async () => {
+  const result = await runProjectFile('wait-for-myself.json');
+
+  expect(result.errors).toEqual([]);
+  expect(printedLines(result.messages)).toEqual(['3']);
+});
+
+test('variables start at their starting value in every headless run', async () => {
+  const base = await startWithProject('score.json');
+  const first = await runHeadless(base.runParts, { seed: 1 });
+  const second = await runHeadless(base.runParts, { seed: 1 });
+
+  expect([...printedLines(first.messages), ...printedLines(second.messages)]).toEqual(['1', '1']);
+});

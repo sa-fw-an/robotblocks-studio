@@ -7,7 +7,7 @@ import type {
 } from '@rbs/plugin-api';
 import { findNeedThatIsOff, planLoad } from './load-order';
 import type { TurnedOff } from './load-order';
-import { makePluginApi } from './make-api';
+import { checkCanSend, isBaseTopic, makePluginApi } from './make-api';
 import type { BaseParts, LoadedPlugin } from './make-api';
 import { makeMessageBus } from './message-bus';
 import type { MessageBus } from './message-bus';
@@ -29,9 +29,14 @@ export type KernelInputs = {
   reportError: (error: Error) => void;
 };
 
+/** A plugin that is on: its `plugin.ts` info and its `main.ts` contents. */
+export type PluginOn = { info: PluginInfo; contents: PluginContents };
+
 /** The loaded plugins: what they added, which ones are off and why, and how to stop them all. */
 export type Kernel = {
   registry: Registry;
+  // In load order. The entry hands them to the Program and the Engine (02 §1).
+  plugins: readonly PluginOn[];
   turnedOff: TurnedOff[];
   /** Gives the `api` object of a plugin that is on, for its run hooks. */
   apiFor(plugin: string): PluginApi;
@@ -39,6 +44,8 @@ export type Kernel = {
   messages: {
     send(name: string, data: PlainValue): void;
     on(name: string, hear: (message: SentMessage) => void): void;
+    /** Sends a message from a run, with its run time: the base's own, or one a plugin's block sent (03 §7). */
+    sendFor(sender: string, message: SentMessage): void;
   };
   /** Stops every plugin, in reverse load order, and removes everything they added (03 §11.2). */
   stopPlugins(): void;
@@ -161,6 +168,34 @@ function stopAll(state: KernelState, started: LoadedPlugin[]): void {
   }
 }
 
+function makeKernel(state: KernelState, started: LoadedPlugin[]): Kernel {
+  return {
+    registry: state.registry,
+    plugins: started,
+    turnedOff: state.turnedOff,
+    apiFor(plugin) {
+      const api = state.apis.get(plugin);
+      if (api === undefined) throw new Error(`${plugin} is not on`);
+      return api;
+    },
+    messages: {
+      send: (name, data) => {
+        state.bus.send({ name, data });
+      },
+      on: (name, hear) => {
+        state.bus.on(name, hear);
+      },
+      sendFor: (sender, message) => {
+        if (!isBaseTopic(sender)) checkCanSend(sender, message.name, state.registry);
+        state.bus.send(message);
+      },
+    },
+    stopPlugins: () => {
+      stopAll(state, started);
+    },
+  };
+}
+
 /** Loads the chosen plugins and their needs, in load order, and starts them (03 §8.1). */
 export async function startPlugins(inputs: KernelInputs): Promise<Kernel> {
   const plan = planLoad(
@@ -179,25 +214,5 @@ export async function startPlugins(inputs: KernelInputs): Promise<Kernel> {
   const downloads = await Promise.all(plan.order.map((info) => downloadOne(inputs.catalog, info)));
   const started = await startAll(state, registerAll(state, downloads));
   state.bus.send({ name: 'plugins.ready', data: null });
-
-  return {
-    registry: state.registry,
-    turnedOff: state.turnedOff,
-    apiFor(plugin) {
-      const api = state.apis.get(plugin);
-      if (api === undefined) throw new Error(`${plugin} is not on`);
-      return api;
-    },
-    messages: {
-      send: (name, data) => {
-        state.bus.send({ name, data });
-      },
-      on: (name, hear) => {
-        state.bus.on(name, hear);
-      },
-    },
-    stopPlugins: () => {
-      stopAll(state, started);
-    },
-  };
+  return makeKernel(state, started);
 }

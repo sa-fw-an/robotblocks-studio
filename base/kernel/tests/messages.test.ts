@@ -107,6 +107,19 @@ test('a listener that keeps sending what it hears is stopped by the limit', asyn
   expect(errors.map((error) => error.message)).toEqual(['Over 1000 messages in a row: dropped']);
 });
 
+test('many messages sent from outside delivery all arrive: only echoes count toward the limit', async () => {
+  const errors: Error[] = [];
+  const kernel = await startTestPlugins([], [], (error) => errors.push(error));
+  const heard: PlainValue[] = [];
+  kernel.messages.on('run.started', (message) => heard.push(message.data));
+
+  for (let count = 0; count < 2000; count++) kernel.messages.send('run.started', count);
+  await messagesDelivered();
+
+  expect(heard).toHaveLength(2000);
+  expect(errors).toEqual([]);
+});
+
 test('a stopped plugin hears nothing more', async () => {
   const heard: string[] = [];
   const listener = definePlugin({
@@ -121,4 +134,32 @@ test('a stopped plugin hears nothing more', async () => {
   await messagesDelivered();
 
   expect(heard).toEqual([]);
+});
+
+test("a message a plugin's block sent during a run reaches listeners with its run time", async () => {
+  const { kernel, heard } = await startBellAndListener();
+
+  kernel.messages.sendFor('bell', { name: 'bell.rang', data: 1, runTime: 0.5 });
+  await messagesDelivered();
+
+  expect(heard).toEqual([{ name: 'bell.rang', data: 1, runTime: 0.5 }]);
+});
+
+test("a run can't send a message for a plugin that doesn't own it", async () => {
+  const { kernel } = await startBellAndListener();
+
+  expect(() => {
+    kernel.messages.sendFor('clock', { name: 'bell.rang', data: 1, runTime: 0 });
+  }).toThrow(`clock can't send "bell.rang"`);
+});
+
+test("the base's own run messages carry their run time", async () => {
+  const kernel = await startTestPlugins([], []);
+  const heard: SentMessage[] = [];
+  kernel.messages.on('run.started', (message) => heard.push(message));
+
+  kernel.messages.sendFor('run', { name: 'run.started', data: {}, runTime: 0 });
+  await messagesDelivered();
+
+  expect(heard).toEqual([{ name: 'run.started', data: {}, runTime: 0 }]);
 });

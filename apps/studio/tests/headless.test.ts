@@ -1,0 +1,55 @@
+import { formatTrace, runHeadless } from '@rbs/engine';
+import { expect, test } from 'vitest';
+import {
+  makeTestPlugin,
+  printedLines,
+  readTestFile,
+  startTestBase,
+  startWithProject,
+} from './test-base';
+
+async function runProjectFile(fileName: string) {
+  const base = await startWithProject(fileName);
+  return runHeadless(base.runParts, { seed: 1 });
+}
+
+test('A saved project file runs in tests and in the bare page with the same printed output and order. Two counters match their trace', async () => {
+  const result = await runProjectFile('two-counters.json');
+
+  expect(formatTrace(result.messages)).toBe(readTestFile('two-counters.trace').trimEnd());
+});
+
+test('variables, repeat, if, actions and broadcasts run as the logic tour trace says', async () => {
+  const result = await runProjectFile('logic-tour.json');
+
+  expect(result.endReason).toBe('finished');
+  expect(formatTrace(result.messages)).toBe(readTestFile('logic-tour.trace').trimEnd());
+});
+
+test('Same program + same seed = same trace, 100 runs in a row.', async () => {
+  const base = await startWithProject('dice.json');
+  const first = formatTrace((await runHeadless(base.runParts, { seed: 7 })).messages);
+
+  for (let run = 0; run < 100; run++) {
+    const again = await runHeadless(base.runParts, { seed: 7 });
+    expect(formatTrace(again.messages)).toBe(first);
+  }
+});
+
+test('Break a plugin on purpose: it turns off, the rest still loads.', async () => {
+  const brokenPlugin = makeTestPlugin('broken', [], {
+    start() {
+      throw new Error('broken on purpose');
+    },
+  });
+  const leaningPlugin = makeTestPlugin('leaning', ['broken'], {});
+  const base = await startTestBase(['logic', 'broken', 'leaning'], [brokenPlugin, leaningPlugin]);
+  base.program.open(readTestFile('projects/two-counters.json'));
+  const result = await runHeadless(base.runParts, { seed: 1 });
+
+  expect(base.kernel.turnedOff).toMatchObject([
+    { plugin: 'broken', reason: 'crashed' },
+    { plugin: 'leaning', reason: 'needOff', need: 'broken' },
+  ]);
+  expect(printedLines(result.messages)).toEqual(['1', '10', '20', '30', '2', '3']);
+});
