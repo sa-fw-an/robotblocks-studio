@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { makeToyProject } from './editor-test-base';
-import { mountEditor } from './editor-mount';
+import { findBlock, mountEditor } from './editor-mount';
 import type { MountedEditor } from './editor-mount';
 
 afterEach(cleanup);
@@ -26,7 +26,7 @@ function makeProject() {
 type Point = { x: number; y: number };
 
 function block(name: string): HTMLElement {
-  return within(screen.getByRole('tree', { name: 'Workspace' })).getByRole('treeitem', { name });
+  return findBlock(name);
 }
 
 // happy-dom has no layout, so the pressed block's box starts at 0, 0 and the grab point is the press point.

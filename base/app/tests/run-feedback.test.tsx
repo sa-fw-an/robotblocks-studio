@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
-import { act, cleanup, screen, within } from '@testing-library/react';
+import { act, cleanup, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { makeToyProject } from './editor-test-base';
-import { mountEditor } from './editor-mount';
+import { findBlock, mountEditor } from './editor-mount';
 
 afterEach(cleanup);
 
@@ -15,9 +15,7 @@ const project = makeToyProject(
 );
 
 function step(): HTMLElement {
-  return within(screen.getByRole('tree', { name: 'Workspace' })).getByRole('treeitem', {
-    name: 'step 1',
-  });
+  return findBlock('step 1');
 }
 
 function nextFrame(): Promise<void> {

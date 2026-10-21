@@ -51,6 +51,7 @@ export type { RunEngine, RunParts, RunSource } from './window/run-source';
 export { loadUserSettings } from './window/user-settings';
 export type { UserSettings } from './window/user-settings';
 export { makeBlockEditor } from './editor/block-editor';
+export { makeKeyboardParts } from './editor/keyboard-parts';
 export type { BlockEditor, BlockEditorParts } from './editor/block-editor';
 export type { MeasureText } from './editor/layout-types';
 export { makeMoveStep } from './editor/move-step';

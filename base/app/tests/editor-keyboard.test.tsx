@@ -1,0 +1,75 @@
+// @vitest-environment happy-dom
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, expect, test } from 'vitest';
+import { makeToyProject } from './editor-test-base';
+import { findBlock, mountEditor } from './editor-mount';
+
+afterEach(cleanup);
+
+// start → [a1, a2]
+const project = makeToyProject(
+  {
+    go: { name: 'toy.start', inside: { do: 'a1' } },
+    a1: { name: 'toy.step', slots: { far: 1 }, next: 'a2' },
+    a2: { name: 'toy.say', slots: { words: 'hi' } },
+  },
+  [{ top: 'go', x: 0, y: 0 }],
+);
+
+// Announcements and messages arrive a moment after the key.
+async function settle(): Promise<void> {
+  await act(async () => {
+    await Promise.resolve();
+    await Promise.resolve();
+  });
+}
+
+test('the drawn workspace is one Tab stop: its first block', async () => {
+  await mountEditor(project);
+
+  const tabStops = screen
+    .getAllByRole('treeitem')
+    .filter((item) => item.getAttribute('tabindex') === '0');
+
+  expect(tabStops).toEqual([findBlock('start')]);
+});
+
+test('Enter on a palette block picks it up in move mode, and Enter in the workspace drops it as one edit step', async () => {
+  const mounted = await mountEditor(project);
+  const user = userEvent.setup();
+
+  screen.getByRole('button', { name: 'stop' }).focus();
+  await user.keyboard('{Enter}');
+  await settle();
+  expect(document.querySelector('.rbs-drop-mark')).not.toBeNull();
+  await user.keyboard('{Enter}');
+
+  const names = Object.values(mounted.source.read().blocks).map((block) => block.name);
+  expect(names).toContain('toy.stop');
+  mounted.source.undo();
+  expect(Object.keys(mounted.source.read().blocks)).toHaveLength(3);
+});
+
+test('Delete on a focused block deletes it into the trash', async () => {
+  const mounted = await mountEditor(project);
+  const user = userEvent.setup();
+
+  act(() => {
+    findBlock('start').focus();
+  });
+  await user.keyboard('{ArrowRight}{Delete}');
+
+  expect(mounted.source.read().blocks.a1).toBeUndefined();
+  expect(mounted.editor.trash.getState().items).toHaveLength(1);
+});
+
+test('an Escape that closes a menu is marked as used, so the window does not also stop the run', async () => {
+  await mountEditor(project);
+  fireEvent.contextMenu(findBlock('step 1'), { clientX: 20, clientY: 20 });
+
+  const wasLeftForOthers = fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' });
+
+  expect(wasLeftForOthers).toBe(false);
+  expect(screen.queryByRole('menu')).toBeNull();
+});

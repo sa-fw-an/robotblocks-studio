@@ -43,7 +43,7 @@ test('search finds blocks by label and by full name', async () => {
   expect(paletteBlocks()).toEqual(['and']);
 });
 
-test('a tap or Enter on a palette block adds it with its defaults as one edit step', async () => {
+test('a tap on a palette block adds it with its defaults as one edit step', async () => {
   const mounted = await mountEditor(emptyProject);
 
   fireEvent.click(screen.getByRole('button', { name: 'repeat' }));

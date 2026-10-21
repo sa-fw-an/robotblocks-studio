@@ -29,6 +29,12 @@ function spotPoint(spot: Spot, boxes: Map<BlockId, FoundBox>): Position | undefi
   return part === undefined ? undefined : { x: stack.x + part.x, y: stack.y + part.y };
 }
 
+/** Where one spot is in the world, for the keyboard's drop preview. A new stack is at its own place. */
+export function findSpotPoint(spot: Spot, layouts: readonly StackLayout[]): Position | undefined {
+  if (spot.kind === 'newStack') return { x: spot.x, y: spot.y };
+  return spotPoint(spot, indexBoxes(layouts));
+}
+
 // Above a stack, the bottom of the moving blocks meets it; a moving Start meets it with its mouth (08 §6.2).
 function movingOffset(spot: Spot, chunk: StackLayout): Position {
   if (spot.kind !== 'aboveStack') return { x: 0, y: 0 };

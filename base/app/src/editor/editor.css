@@ -320,3 +320,21 @@
 .rbs-palette-block .rbs-outline path {
   pointer-events: none;
 }
+
+.rbs-block:focus-visible {
+  outline: 3px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+
+/* A plugged-in Value's slot is a small spot at its plug, so the keyboard can stand on the slot (08 §11.3). */
+.rbs-plugged-slot {
+  position: absolute;
+  width: 12px;
+  height: 31.5px;
+  margin-left: -12px;
+  pointer-events: none;
+}
+
+.rbs-plugged-slot:focus-visible {
+  outline: 3px solid var(--ui-focus);
+}
