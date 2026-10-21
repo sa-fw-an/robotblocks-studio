@@ -118,5 +118,8 @@ export function applyChange(project: Project, change: Change, setup: ProgramSetu
     case 'setPluginData':
       setPluginData(project, change);
       break;
+    default:
+      // Edit steps come from plugins, so a change the types rule out can still arrive (05 §4.1).
+      throw new Error(`There is no kind of change like ${JSON.stringify(change)}`);
   }
 }

@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { defineBlock } from '@rbs/plugin-api';
-import type { BlockDefinition, EditStep } from '@rbs/plugin-api';
+import type { BlockDefinition, Change, EditStep } from '@rbs/plugin-api';
 import { createProgram } from '../src/index';
 import { makeProject, makeSetup, makeSmallProgram, TEST_BLOCKS } from './test-setup';
 
@@ -121,5 +121,16 @@ test('an undo that can no longer apply clears the history and throws', () => {
   expect(() => {
     program.undo();
   }).toThrow('no slot called times');
+  expect(program.canUndo()).toBe(false);
+});
+
+test('an edit step with an unknown change kind is refused and never reaches the history', () => {
+  const { program } = makeSmallProgram();
+  // A plugin's edit step comes from outside, so its kind may be one the types don't know.
+  const unknownChange = { kind: 'paintBlock', id: 'b2' } as unknown as Change;
+
+  expect(() => {
+    program.apply({ label: 'Paint', source: 'user', changes: [unknownChange], focus: [] });
+  }).toThrow('paintBlock');
   expect(program.canUndo()).toBe(false);
 });
