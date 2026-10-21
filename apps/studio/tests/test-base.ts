@@ -91,6 +91,9 @@ export async function runLive(base: TestBase): Promise<void> {
   for (let tick = 0; tick < MOST_TICKS && base.engine.status() !== 'stopped'; tick++) {
     base.clock.advance(TICK_SECONDS);
   }
+  if (base.engine.status() !== 'stopped') {
+    throw new Error(`The run is still running after ${MOST_TICKS} ticks`);
+  }
   await messagesDelivered();
 }
 

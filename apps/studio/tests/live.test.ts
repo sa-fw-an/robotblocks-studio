@@ -110,3 +110,9 @@ test('a clock a plugin hands over in start is used from the next run on', async 
 
   expect(base.engine.time.now()).toBe(100);
 });
+
+test('runLive gives up loudly when the run never stops', async () => {
+  const base = await startWithProject('forever.json');
+
+  await expect(runLive(base)).rejects.toThrow('still running');
+});
