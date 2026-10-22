@@ -1,0 +1,165 @@
+{
+  "title": "منطق",
+  "palettes": {
+    "flow": "بہاؤ",
+    "action": "کارروائی",
+    "boxes": "بکس",
+    "number": "نمبر",
+    "boolean": "بولین",
+    "extras": "ایکسٹرا"
+  },
+  "forever": {
+    "label": "ہمیشہ کے لئے"
+  },
+  "if-else": {
+    "mouths": {
+      "then": "پھر",
+      "else": "ورنہ"
+    }
+  },
+  "switch": {
+    "label": "سوئچ",
+    "slots": {
+      "value": "قدر"
+    }
+  },
+  "case": {
+    "label": "کیس",
+    "slots": {
+      "value": "قدر"
+    }
+  },
+  "default": {
+    "label": "پہلے سے طے شدہ"
+  },
+  "stop": {
+    "label": "رکو"
+  },
+  "start": {
+    "label": "شروع کریں",
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "action": {
+    "label": "کارروائی",
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "do": {
+    "label": "کرو",
+    "slots": {
+      "name": "نام",
+      "inputs": "ان پٹ"
+    }
+  },
+  "calc": {
+    "label": "حساب لگانا",
+    "slots": {
+      "name": "نام",
+      "inputs": "ان پٹ"
+    }
+  },
+  "input": {
+    "label": "ان پٹ",
+    "slots": {
+      "number": "نمبر"
+    }
+  },
+  "return": {
+    "label": "واپسی",
+    "slots": {
+      "value": "قدر"
+    }
+  },
+  "when-i-receive": {
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "broadcast": {
+    "label": "نشر",
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "broadcast-and-wait": {
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "set": {
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "get": {
+    "label": "باکس",
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "change-by": {
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "sqrt": {
+    "label": "مربع",
+    "slots": {
+      "value": "نمبر"
+    }
+  },
+  "abs": {
+    "label": "ایبس",
+    "slots": {
+      "value": "نمبر"
+    }
+  },
+  "negative": {
+    "slots": {
+      "value": "نمبر"
+    }
+  },
+  "round-down": {
+    "label": "انٹ",
+    "slots": {
+      "value": "نمبر"
+    }
+  },
+  "not": {
+    "label": "نہیں",
+    "slots": {
+      "value": "قدر"
+    }
+  },
+  "yes-no": {
+    "slots": {
+      "value": "قدر"
+    }
+  },
+  "print": {
+    "label": "تبصرہ",
+    "slots": {
+      "value": "قدر"
+    }
+  },
+  "comment": {
+    "label": "تبصرہ",
+    "slots": {
+      "text": "متن"
+    }
+  },
+  "as-fraction": {
+    "slots": {
+      "value": "نمبر"
+    }
+  },
+  "to-letter": {
+    "label": "ASCII کو",
+    "slots": {
+      "value": "نمبر"
+    }
+  }
+}

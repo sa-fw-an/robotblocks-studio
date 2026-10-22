@@ -1,0 +1,165 @@
+{
+  "title": "Lógica rehegua",
+  "palettes": {
+    "flow": "Syry",
+    "action": "Apopy",
+    "boxes": "Mba’eryru",
+    "number": "Papaha",
+    "boolean": "Boleano",
+    "extras": "Ijykepegua"
+  },
+  "forever": {
+    "label": "tapiã guarã"
+  },
+  "if-else": {
+    "mouths": {
+      "then": "upéicharõ",
+      "else": "osino"
+    }
+  },
+  "switch": {
+    "label": "myandyha",
+    "slots": {
+      "value": "tepy"
+    }
+  },
+  "case": {
+    "label": "ojehúva",
+    "slots": {
+      "value": "tepy"
+    }
+  },
+  "default": {
+    "label": "upevakuére"
+  },
+  "stop": {
+    "label": "Joko"
+  },
+  "start": {
+    "label": "ñepyrũ",
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "action": {
+    "label": "apopy",
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "do": {
+    "label": "japo",
+    "slots": {
+      "name": "Téra",
+      "inputs": "entrada"
+    }
+  },
+  "calc": {
+    "label": "papa",
+    "slots": {
+      "name": "Téra",
+      "inputs": "entrada"
+    }
+  },
+  "input": {
+    "label": "entrada",
+    "slots": {
+      "number": "papaha"
+    }
+  },
+  "return": {
+    "label": "oú jevy",
+    "slots": {
+      "value": "tepy"
+    }
+  },
+  "when-i-receive": {
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "broadcast": {
+    "label": "ome’ẽ",
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "broadcast-and-wait": {
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "set": {
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "get": {
+    "label": "mba’eryru",
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "change-by": {
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "sqrt": {
+    "label": "hapó",
+    "slots": {
+      "value": "papaha"
+    }
+  },
+  "abs": {
+    "label": "abs",
+    "slots": {
+      "value": "papaha"
+    }
+  },
+  "negative": {
+    "slots": {
+      "value": "papaha"
+    }
+  },
+  "round-down": {
+    "label": "convertir un número real a un entero",
+    "slots": {
+      "value": "papaha"
+    }
+  },
+  "not": {
+    "label": "nahániri",
+    "slots": {
+      "value": "tepy"
+    }
+  },
+  "yes-no": {
+    "slots": {
+      "value": "tepy"
+    }
+  },
+  "print": {
+    "label": "imprimir",
+    "slots": {
+      "value": "tepy"
+    }
+  },
+  "comment": {
+    "label": "mombe’u",
+    "slots": {
+      "text": "haipyre"
+    }
+  },
+  "as-fraction": {
+    "slots": {
+      "value": "papaha"
+    }
+  },
+  "to-letter": {
+    "label": "ASCII pe",
+    "slots": {
+      "value": "papaha"
+    }
+  }
+}

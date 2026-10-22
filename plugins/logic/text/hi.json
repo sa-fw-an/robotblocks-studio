@@ -1,0 +1,163 @@
+{
+  "title": "तर्क",
+  "palettes": {
+    "flow": "बहाव",
+    "boxes": "बॉक्स",
+    "number": "संख्या",
+    "boolean": "बूलियन",
+    "extras": "अतिरिक्त"
+  },
+  "forever": {
+    "label": "हमेशा के लिए"
+  },
+  "if-else": {
+    "mouths": {
+      "then": "तब",
+      "else": "अन्यथा"
+    }
+  },
+  "switch": {
+    "label": "स्विच",
+    "slots": {
+      "value": "मान"
+    }
+  },
+  "case": {
+    "label": "केस",
+    "slots": {
+      "value": "मान"
+    }
+  },
+  "default": {
+    "label": "डिफ़ॉल्ट"
+  },
+  "stop": {
+    "label": "रुकें"
+  },
+  "start": {
+    "label": "प्रारंभ",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "action": {
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "do": {
+    "label": "करें",
+    "slots": {
+      "name": "नाम",
+      "inputs": "इनपुट"
+    }
+  },
+  "calc": {
+    "label": "गणना",
+    "slots": {
+      "name": "नाम",
+      "inputs": "इनपुट"
+    }
+  },
+  "input": {
+    "label": "इनपुट",
+    "slots": {
+      "number": "संख्या"
+    }
+  },
+  "return": {
+    "label": "लौटाएं",
+    "slots": {
+      "value": "मान"
+    }
+  },
+  "when-i-receive": {
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "broadcast": {
+    "label": "प्रसारण",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "broadcast-and-wait": {
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "set": {
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "get": {
+    "label": "बक्सा",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "change-by": {
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "sqrt": {
+    "label": "वर्गमूल",
+    "slots": {
+      "value": "संख्या"
+    }
+  },
+  "abs": {
+    "label": "एब्स",
+    "slots": {
+      "value": "संख्या"
+    }
+  },
+  "negative": {
+    "slots": {
+      "value": "संख्या"
+    }
+  },
+  "round-down": {
+    "label": "पूर्णांक",
+    "slots": {
+      "value": "संख्या"
+    }
+  },
+  "not": {
+    "label": "नहीं",
+    "slots": {
+      "value": "मान"
+    }
+  },
+  "yes-no": {
+    "slots": {
+      "value": "मान"
+    }
+  },
+  "print": {
+    "label": "छापें",
+    "slots": {
+      "value": "मान"
+    }
+  },
+  "comment": {
+    "label": "टिप्पणी",
+    "slots": {
+      "text": "पाठ"
+    }
+  },
+  "as-fraction": {
+    "slots": {
+      "value": "संख्या"
+    }
+  },
+  "to-letter": {
+    "label": "एस्की में",
+    "slots": {
+      "value": "संख्या"
+    }
+  }
+}

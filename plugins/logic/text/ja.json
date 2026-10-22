@@ -1,0 +1,165 @@
+{
+  "title": "論理",
+  "palettes": {
+    "flow": "実行手順",
+    "action": "アクション",
+    "boxes": "数の箱",
+    "number": "すうち",
+    "boolean": "比べる",
+    "extras": "その他"
+  },
+  "forever": {
+    "label": "ずっとくり返す"
+  },
+  "if-else": {
+    "mouths": {
+      "then": "ならば",
+      "else": "でなければ"
+    }
+  },
+  "switch": {
+    "label": "スイッチ",
+    "slots": {
+      "value": "値"
+    }
+  },
+  "case": {
+    "label": "ケース",
+    "slots": {
+      "value": "値"
+    }
+  },
+  "default": {
+    "label": "ひょうじゅん"
+  },
+  "stop": {
+    "label": "停止"
+  },
+  "start": {
+    "label": "スタート",
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "action": {
+    "label": "アクション",
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "do": {
+    "label": "アクション",
+    "slots": {
+      "name": "名前",
+      "inputs": "インプット"
+    }
+  },
+  "calc": {
+    "label": "計算する",
+    "slots": {
+      "name": "名前",
+      "inputs": "インプット"
+    }
+  },
+  "input": {
+    "label": "インプット",
+    "slots": {
+      "number": "すうち"
+    }
+  },
+  "return": {
+    "label": "リターン",
+    "slots": {
+      "value": "値"
+    }
+  },
+  "when-i-receive": {
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "broadcast": {
+    "label": "イベント発生",
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "broadcast-and-wait": {
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "set": {
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "get": {
+    "label": "箱",
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "change-by": {
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "sqrt": {
+    "label": "平方根",
+    "slots": {
+      "value": "すうち"
+    }
+  },
+  "abs": {
+    "label": "絶対値",
+    "slots": {
+      "value": "すうち"
+    }
+  },
+  "negative": {
+    "slots": {
+      "value": "すうち"
+    }
+  },
+  "round-down": {
+    "label": "整数に",
+    "slots": {
+      "value": "すうち"
+    }
+  },
+  "not": {
+    "label": "ではない",
+    "slots": {
+      "value": "値"
+    }
+  },
+  "yes-no": {
+    "slots": {
+      "value": "値"
+    }
+  },
+  "print": {
+    "label": "結果を表示",
+    "slots": {
+      "value": "値"
+    }
+  },
+  "comment": {
+    "label": "コメント",
+    "slots": {
+      "text": "文字そざい"
+    }
+  },
+  "as-fraction": {
+    "slots": {
+      "value": "すうち"
+    }
+  },
+  "to-letter": {
+    "label": "ASCIIに",
+    "slots": {
+      "value": "すうち"
+    }
+  }
+}
