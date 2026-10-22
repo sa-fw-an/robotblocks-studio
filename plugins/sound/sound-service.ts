@@ -121,12 +121,8 @@ function book(
   else bookLoaded();
 }
 
-export function makeSoundService(
-  time: TimeApi,
-  engine: EngineApi,
-  output: SoundOutput,
-): FullSoundService {
-  const state: SoundState = {
+function makeState(time: TimeApi, engine: EngineApi, output: SoundOutput): SoundState {
+  return {
     time,
     engine,
     output,
@@ -137,6 +133,14 @@ export function makeSoundService(
     waiting: [],
     quiet: Promise.resolve(),
   };
+}
+
+export function makeSoundService(
+  time: TimeApi,
+  engine: EngineApi,
+  output: SoundOutput,
+): FullSoundService {
+  const state = makeState(time, engine, output);
   return {
     registerInstrument(name, source) {
       state.registered.set(name, source);
