@@ -1,4 +1,323 @@
 {
   "title": "Music",
-  "description": "Notes, rests, pitch, tempo, meter, key, instrument and volume."
+  "description": "Notes, rests, pitch, tempo, meter, key, instrument and volume.",
+  "palettes": {
+    "rhythm": "Rhythm",
+    "meter": "Meter",
+    "pitch": "Pitch",
+    "intervals": "Intervals",
+    "tone": "Tone",
+    "ornament": "Ornament",
+    "volume": "Volume"
+  },
+  "errors": {
+    "notNoteValue": "A note value needs to be a number, like 1/4, but got '{value}'.",
+    "noteValueNotPositive": "A note length must be more than 0.",
+    "notPitch": "'{value}' isn't a pitch. Try a name and an octave, like sol 4 or G4.",
+    "notInstrument": "'{value}' isn't an instrument.",
+    "noAction": "There's no action called '{name}'."
+  },
+  "settings": {
+    "tempo": {
+      "label": "Tempo",
+      "help": "Beats per minute for every turtle that doesn't set its own tempo."
+    },
+    "meter": {
+      "label": "Meter",
+      "help": "How many beats make a bar, and which note gets one beat.",
+      "2/4": "2/4",
+      "3/4": "3/4",
+      "4/4": "4/4",
+      "6/8": "6/8"
+    },
+    "key": {
+      "label": "Key",
+      "help": "The key songs start in.",
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "Ab": "A♭",
+      "A": "A",
+      "Bb": "B♭",
+      "B": "B"
+    },
+    "mode": {
+      "label": "Mode",
+      "help": "The scale songs start in.",
+      "major": "major",
+      "minor": "minor",
+      "dorian": "dorian",
+      "phrygian": "phrygian",
+      "lydian": "lydian",
+      "mixolydian": "mixolydian",
+      "locrian": "locrian"
+    },
+    "instrument": {
+      "label": "Instrument",
+      "help": "The instrument notes play with, until a block picks another."
+    },
+    "pitch-names": {
+      "label": "Pitch names",
+      "help": "Show pitches as solfège (do, re, mi) or letters (C, D, E).",
+      "solfege": "Solfège",
+      "letters": "Letters"
+    },
+    "a4": {
+      "label": "A4 tuning",
+      "help": "How many hertz the A above middle C is."
+    },
+    "movable-do": {
+      "label": "Movable do",
+      "help": "When on, do is the first note of the key. When off, do is always C."
+    }
+  },
+  "pitch-wheel": {
+    "label": "Pitch",
+    "name": "Name",
+    "accidental": "Sharp or flat",
+    "octave": "Octave"
+  },
+  "note-value-wheel": {
+    "label": "Note value",
+    "note": "Note",
+    "kind": "Dotted or triplet",
+    "plain": "plain",
+    "dotted": "dotted",
+    "triplet": "triplet"
+  },
+  "note": {
+    "label": "note",
+    "slots": {
+      "value": "value"
+    },
+    "help": "Plays the pitches inside it together, for this note value: 1/4 is a quarter note."
+  },
+  "rest": {
+    "label": "rest",
+    "help": "Put it inside a note to be quiet for that note's length."
+  },
+  "dot": {
+    "label": "dot",
+    "slots": {
+      "dots": "dots"
+    },
+    "help": "Makes the notes inside half as long again: a dotted 1/4 lasts 3/8."
+  },
+  "tie": {
+    "label": "tie",
+    "help": "Joins notes of the same pitch inside it into one long note."
+  },
+  "note-value": {
+    "label": "note value",
+    "help": "The value of the note this block is inside, like 1/4."
+  },
+  "set-tempo": {
+    "label": "set tempo",
+    "slots": {
+      "bpm": "beats per minute",
+      "beat-value": "beat value"
+    },
+    "help": "Sets how fast this turtle plays, from its next note on."
+  },
+  "master-tempo": {
+    "label": "master tempo",
+    "slots": {
+      "bpm": "beats per minute",
+      "beat-value": "beat value"
+    },
+    "help": "Sets how fast every turtle plays, unless it has set its own tempo."
+  },
+  "set-meter": {
+    "label": "set meter",
+    "slots": {
+      "beats": "beats",
+      "value": "beat value"
+    },
+    "help": "Sets how many beats make a bar, and which note gets one beat, like 3 beats of 1/4."
+  },
+  "on-every-beat": {
+    "label": "on every beat do",
+    "slots": {
+      "action": "action"
+    },
+    "help": "Runs the action at the start of every beat while this turtle plays."
+  },
+  "on-every-note": {
+    "label": "on every note do",
+    "slots": {
+      "action": "action"
+    },
+    "help": "Runs the action at the start of every note this turtle plays."
+  },
+  "beat-count": {
+    "label": "beat count",
+    "help": "The number of the current beat in the bar, like 1, 2, 3 or 4."
+  },
+  "notes-played": {
+    "label": "notes played",
+    "slots": {
+      "value": "value"
+    },
+    "help": "How many notes of this value this turtle has played so far."
+  },
+  "whole-notes-played": {
+    "label": "whole notes played",
+    "help": "How many whole notes this turtle has played so far."
+  },
+  "pitch": {
+    "label": "pitch",
+    "slots": {
+      "pitch": "pitch"
+    },
+    "help": "Adds a pitch, like sol 4, to the note it is inside."
+  },
+  "pitch-number": {
+    "label": "pitch number",
+    "slots": {
+      "number": "number"
+    },
+    "help": "Adds a pitch by its number: 0 is C4, 7 is G4, and each step is a semitone."
+  },
+  "hertz": {
+    "label": "hertz",
+    "slots": {
+      "hz": "hertz"
+    },
+    "help": "Adds a pitch given in hertz, like 440, to the note it is inside."
+  },
+  "step-pitch": {
+    "label": "scalar step",
+    "slots": {
+      "steps": "steps"
+    },
+    "help": "Adds the pitch this many steps of the scale from the last pitch: 1 after sol is la."
+  },
+  "sharp": {
+    "label": "sharp ♯",
+    "help": "Makes the pitches inside it one semitone higher."
+  },
+  "flat": {
+    "label": "flat ♭",
+    "help": "Makes the pitches inside it one semitone lower."
+  },
+  "current-pitch": {
+    "label": "current pitch",
+    "help": "The last pitch this turtle played."
+  },
+  "pitch-as": {
+    "label": "pitch as",
+    "slots": {
+      "pitch": "pitch",
+      "as": "as"
+    },
+    "help": "Gives a pitch as a letter, a solfège name, hertz or a pitch number.",
+    "options": {
+      "letter": "letter",
+      "solfege": "solfège",
+      "hertz": "hertz",
+      "pitch-number": "pitch number"
+    }
+  },
+  "set-key": {
+    "label": "set key",
+    "slots": {
+      "key": "key",
+      "mode": "mode"
+    },
+    "help": "Sets the key and mode, like C major. Scalar steps and intervals use it.",
+    "options": {
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "Ab": "A♭",
+      "A": "A",
+      "Bb": "B♭",
+      "B": "B",
+      "major": "major",
+      "minor": "minor",
+      "dorian": "dorian",
+      "phrygian": "phrygian",
+      "lydian": "lydian",
+      "mixolydian": "mixolydian",
+      "locrian": "locrian"
+    }
+  },
+  "movable-do": {
+    "label": "movable do",
+    "slots": {
+      "on": "on"
+    },
+    "help": "When on, do is the first note of the key. When off, do is always C."
+  },
+  "scalar-interval": {
+    "label": "scalar interval",
+    "slots": {
+      "steps": "steps"
+    },
+    "help": "Each pitch inside also plays this many scale steps away: 4 steps up is a fifth."
+  },
+  "set-instrument": {
+    "label": "set instrument",
+    "slots": {
+      "instrument": "instrument"
+    },
+    "help": "The notes inside play with this instrument."
+  },
+  "vibrato": {
+    "label": "vibrato",
+    "slots": {
+      "intensity": "intensity",
+      "rate": "rate"
+    },
+    "help": "Makes the notes inside wobble up and down in pitch."
+  },
+  "staccato": {
+    "label": "staccato",
+    "slots": {
+      "length": "length"
+    },
+    "help": "Makes the notes inside short and separate."
+  },
+  "slur": {
+    "label": "slur",
+    "slots": {
+      "length": "length"
+    },
+    "help": "Makes the notes inside run smoothly into each other."
+  },
+  "set-volume": {
+    "label": "set volume",
+    "slots": {
+      "volume": "volume"
+    },
+    "help": "The notes inside play at this volume, from 0 (silent) to 100 (loudest)."
+  },
+  "crescendo": {
+    "label": "crescendo",
+    "slots": {
+      "change": "change"
+    },
+    "help": "Each note inside gets louder by this much. A negative number gets softer."
+  },
+  "set-master-volume": {
+    "label": "master volume",
+    "slots": {
+      "volume": "volume"
+    },
+    "help": "Sets the volume of every sound, from 0 (silent) to 100 (loudest)."
+  }
 }

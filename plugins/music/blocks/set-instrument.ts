@@ -1,0 +1,15 @@
+import { defineBlock } from '@rbs/plugin-api';
+import { runMouthWith } from '../run-mouth-with';
+import { INSTRUMENT_SETTING } from '../settings';
+
+export default defineBlock({
+  name: 'set-instrument',
+  palette: 'tone',
+  shape: 'holder',
+  slots: { instrument: { type: 'sound.instrument', default: INSTRUMENT_SETTING.default } },
+  mouths: ['do'],
+  *run(ctx, { instrument }) {
+    if (typeof instrument !== 'string') return ctx.fail('notInstrument', { value: instrument });
+    return yield* runMouthWith(ctx, 'instrument', instrument);
+  },
+});

@@ -1,0 +1,113 @@
+import { makeFraction } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import beatCount from '../blocks/beat-count';
+import masterTempo from '../blocks/master-tempo';
+import note from '../blocks/note';
+import notesPlayed from '../blocks/notes-played';
+import onEveryBeat from '../blocks/on-every-beat';
+import onEveryNote from '../blocks/on-every-note';
+import setMeter from '../blocks/set-meter';
+import setTempo from '../blocks/set-tempo';
+import wholeNotesPlayed from '../blocks/whole-notes-played';
+import { makeFakeWorld, runBlock } from './fake-world';
+
+const ACTIONS = { 'logic.action': [{ id: 'act1', slots: { name: 'Clap' } }] };
+
+test('set tempo changes this thread from its next note on, and says so', () => {
+  const world = makeFakeWorld();
+
+  runBlock(setTempo, world, { bpm: 120, 'beat-value': '1/4' });
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.now).toBe(0.5);
+  expect(world.sent[0]).toEqual({
+    name: 'music.tempoChanged',
+    runTime: 0,
+    data: { thread: 1, bpm: 120, isMaster: false },
+  });
+});
+
+test('Tempo changes in the middle of a song: the next notes start where the old tempo left off', () => {
+  const world = makeFakeWorld();
+
+  runBlock(note, world, { value: '1/4' });
+  runBlock(setTempo, world, { bpm: 60, 'beat-value': '1/4' });
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.now).toBe(2 / 3 + 1);
+});
+
+test('master tempo changes the tempo every thread follows, unless it set its own', () => {
+  const world = makeFakeWorld();
+  runBlock(masterTempo, world, { bpm: 120, 'beat-value': '1/4' });
+  runBlock(note, world, { value: '1/4' });
+  expect(world.now).toBe(0.5);
+
+  runBlock(setTempo, world, { bpm: 60, 'beat-value': '1/4' });
+  runBlock(masterTempo, world, { bpm: 240, 'beat-value': '1/4' });
+  runBlock(note, world, { value: '1/4' });
+  expect(world.now).toBe(1.5);
+});
+
+test('set meter changes the beats per bar and the beat value, and says so', () => {
+  const world = makeFakeWorld();
+
+  runBlock(setMeter, world, { beats: 3, value: '1/4' });
+
+  expect(world.sent).toMatchObject([
+    { name: 'music.meterChanged', data: { beatsPerBar: 3, beatValue: '1/4' } },
+  ]);
+});
+
+test('beat count is the beat of the bar, from 1, counted exactly', () => {
+  const world = makeFakeWorld();
+  runBlock(setMeter, world, { beats: 3, value: '1/4' });
+  const counts: unknown[] = [];
+
+  for (let beat = 0; beat < 4; beat++) {
+    counts.push(runBlock(beatCount, world));
+    runBlock(note, world, { value: '1/4' });
+  }
+
+  expect(counts).toEqual([1, 2, 3, 1]);
+});
+
+test('notes played and whole notes played count what this thread has played, exactly', () => {
+  const world = makeFakeWorld();
+  runBlock(note, world, { value: '1/12' });
+  runBlock(note, world, { value: '1/4' });
+
+  expect(runBlock(wholeNotesPlayed, world)).toEqual(makeFraction(1, 3));
+  expect(runBlock(notesPlayed, world, { value: '1/4' })).toEqual(makeFraction(4, 3));
+  expect(runBlock(notesPlayed, world, { value: '1/12' })).toEqual(makeFraction(4, 1));
+});
+
+test('on every beat starts the action as a helper thread at the exact time of each beat', () => {
+  const world = makeFakeWorld({ stacks: ACTIONS });
+
+  runBlock(onEveryBeat, world, { action: 'clap' });
+  runBlock(note, world, { value: '1/2' });
+  runBlock(note, world, { value: '1/8' });
+  runBlock(note, world, { value: '1/8' });
+
+  expect(world.started).toEqual([
+    { top: 'act1', runTime: 0, isHelper: true },
+    { top: 'act1', runTime: 2 / 3, isHelper: true },
+    { top: 'act1', runTime: 4 / 3, isHelper: true },
+  ]);
+});
+
+test('on every note starts the action as a helper thread at the start of each note', () => {
+  const world = makeFakeWorld({ stacks: ACTIONS });
+
+  runBlock(onEveryNote, world, { action: 'Clap' });
+  runBlock(onEveryNote, world, { action: 'Clap' });
+  runBlock(note, world, { value: '1/2' });
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.started.map((started) => started.runTime)).toEqual([0, 4 / 3]);
+});
+
+test('a beat hook naming an action that does not exist stops the thread with a kind error', () => {
+  expect(() => runBlock(onEveryBeat, makeFakeWorld(), { action: 'nothing' })).toThrow('noAction');
+});

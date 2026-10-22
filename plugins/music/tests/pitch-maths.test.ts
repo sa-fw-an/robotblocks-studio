@@ -1,0 +1,99 @@
+import { expect, test } from 'vitest';
+import { hertzOf, pitchFromSemitone, semitoneFromHertz, semitoneOf } from '../pitch-hertz';
+import type { Tuning } from '../pitch-hertz';
+import { pitchToText, readPitchName, readPitchText, writePitchName } from '../pitch-names';
+import { shiftPitch, stepPitch } from '../pitch-moves';
+import { stepInScale } from '../scales';
+
+const C_MAJOR: Tuning = { key: { tonic: 'C', mode: 'major' }, isMovableDo: false, a4: 440 };
+const G_MAJOR: Tuning = { ...C_MAJOR, key: { tonic: 'G', mode: 'major' } };
+
+function hertzOfPitch(name: string, octave: number, tuning = C_MAJOR): number {
+  const semitone = semitoneOf({ name, octave }, tuning);
+  if (semitone === undefined) throw new Error(`${name} is not a pitch`);
+  return hertzOf(semitone, tuning.a4);
+}
+
+test('pitch names are read in any case, with sharps and flats as # b ♯ ♭', () => {
+  expect(readPitchName('sol')).toEqual({ base: 'sol', accidental: 0 });
+  expect(readPitchName('Fa♯')).toEqual({ base: 'fa', accidental: 1 });
+  expect(readPitchName('bb')).toEqual({ base: 'B', accidental: -1 });
+  expect(readPitchName('G##')).toEqual({ base: 'G', accidental: 2 });
+  expect(readPitchName('sol###')).toBeUndefined();
+  expect(readPitchName('pa')).toBeUndefined();
+});
+
+test('a pitch is saved in one fixed form and shown with ♯ and ♭', () => {
+  expect(writePitchName({ base: 'ti', accidental: -1 })).toBe('tib');
+  expect(readPitchText('Fa♯ 5')).toEqual({ name: 'fa#', octave: 5 });
+  expect(readPitchText('C4')).toEqual({ name: 'C', octave: 4 });
+  expect(readPitchText('sol')).toEqual({ name: 'sol', octave: 4 });
+  expect(pitchToText({ name: 'tib', octave: 3 })).toBe('ti♭ 3');
+});
+
+// Ported from the v4 singer tests (11 §12): sol 4, G4 and g4 are all 392 Hz.
+test('The pitch maths passes the v4 singer tests, ported: sol 4, G4 and g4 are 392 Hz', () => {
+  expect(Math.round(hertzOfPitch('sol', 4))).toBe(392);
+  expect(Math.round(hertzOfPitch('G', 4))).toBe(392);
+  expect(Math.round(hertzOfPitch('g', 4))).toBe(392);
+  expect(Math.round(hertzOf(55, 440))).toBe(392);
+});
+
+test('The pitch maths passes the v4 singer tests, ported: tuning A4 sets C0', () => {
+  expect(hertzOfPitch('A', 4)).toBe(440);
+  expect(hertzOfPitch('C', 0)).toBeCloseTo(16.35, 2);
+  expect(hertzOfPitch('C', 0, { ...C_MAJOR, a4: 441 })).toBeCloseTo(16.39, 2);
+});
+
+test('The pitch maths passes the v4 singer tests, ported: scalar and semitone moves from sol', () => {
+  const la = stepPitch({ name: 'sol', octave: 4 }, 1, C_MAJOR);
+  expect(la).toEqual({ name: 'la', octave: 4 });
+  expect(Math.round(hertzOfPitch(la.name, la.octave))).toBe(440);
+  expect(stepPitch(la, -1, C_MAJOR)).toEqual({ name: 'sol', octave: 4 });
+  expect(Math.round(hertzOf((semitoneOf(la, C_MAJOR) ?? 0) - 2, 440))).toBe(392);
+});
+
+test('The pitch maths passes the v4 singer tests, ported: scalar transforms in C and G major', () => {
+  const c4 = 48;
+  expect(stepInScale(c4, C_MAJOR.key, 2)).toBe(c4 + 4);
+  expect(stepInScale(c4 + 1, C_MAJOR.key, 2)).toBe(c4 + 5);
+  expect(stepInScale(c4 + 7, G_MAJOR.key, 3)).toBe(c4 + 12);
+  expect(stepPitch({ name: 'G', octave: 4 }, 3, G_MAJOR)).toEqual({ name: 'C', octave: 5 });
+});
+
+test('walking up the G major scale crosses into the next octave at C', () => {
+  let pitch = { name: 'G', octave: 4 };
+  const names: string[] = [];
+  for (let step = 0; step < 7; step++) {
+    pitch = stepPitch(pitch, 1, G_MAJOR);
+    names.push(pitchToText(pitch));
+  }
+  expect(names).toEqual(['A 4', 'B 4', 'C 5', 'D 5', 'E 5', 'F♯ 5', 'G 5']);
+});
+
+test('with movable do, do is the tonic of the key; without it, do is always C', () => {
+  const movable = { ...G_MAJOR, isMovableDo: true };
+  expect(semitoneOf({ name: 'do', octave: 4 }, movable)).toBe(55);
+  expect(semitoneOf({ name: 'do', octave: 4 }, G_MAJOR)).toBe(48);
+  expect(semitoneOf({ name: 'G', octave: 4 }, movable)).toBe(55);
+});
+
+test('a semitone is named with sharps, or with flats in a flat key, and reads back the same', () => {
+  const fMajor = { ...C_MAJOR, key: { tonic: 'F', mode: 'major' } };
+  expect(pitchFromSemitone(58, 'letters', C_MAJOR)).toEqual({ name: 'A#', octave: 4 });
+  expect(pitchFromSemitone(58, 'solfege', fMajor)).toEqual({ name: 'tib', octave: 4 });
+  for (let semitone = 40; semitone < 64; semitone++) {
+    expect(semitoneOf(pitchFromSemitone(semitone, 'solfege', G_MAJOR), G_MAJOR)).toBe(semitone);
+  }
+});
+
+test('sharps and flats change the accidental, and past two they spell the pitch again', () => {
+  expect(shiftPitch({ name: 'sol', octave: 4 }, 1, C_MAJOR)).toEqual({ name: 'sol#', octave: 4 });
+  expect(shiftPitch({ name: 'sol#', octave: 4 }, -2, C_MAJOR)).toEqual({ name: 'solb', octave: 4 });
+  expect(shiftPitch({ name: 'ti##', octave: 4 }, 1, C_MAJOR)).toEqual({ name: 're', octave: 5 });
+});
+
+test('hertz turn back into the nearest semitone', () => {
+  expect(semitoneFromHertz(440, 440)).toBe(57);
+  expect(semitoneFromHertz(395, 440)).toBe(55);
+});

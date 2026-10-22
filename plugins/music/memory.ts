@@ -1,0 +1,103 @@
+import type { Fraction, PluginMemory } from '@rbs/plugin-api';
+import type { PitchValue } from './pitch-names';
+import type { Key } from './scales';
+
+/** A run of notes at one tempo. Seconds are worked out fresh from its start, so they never drift (07 §6.3). */
+export type TempoStretch = { seconds: number; wholeNotes: Fraction; bpm: number };
+
+/** How many beats make a bar, and the note value of one beat, like 4 and 1/4 for 4/4. */
+export type Meter = { beatsPerBar: number; beatValue: Fraction };
+
+/** One pitch ready to play: its hertz, and the words the `music.notePlayed` message uses for it. */
+type SoundingPitch = { hz: number; text: string };
+
+/** What the pitch, drum and other blocks inside a `note` add to it (11 §5.5). */
+export type NoteBeingBuilt = { value: Fraction; pitches: SoundingPitch[]; drums: string[] };
+
+/** A helper thread to start at a run time while a note plays: an "on every beat" or "on every note" action (11 §5.5). */
+export type HelperStart = { time: number; stack: string };
+
+/** A note worked out to seconds, ready to book. `soundLength` differs from `end - start` for staccato and slur. */
+export type PlannedNote = {
+  pitches: SoundingPitch[];
+  drums: string[];
+  instrument: string;
+  volume: number;
+  vibrato: { depth: number; rateHz: number } | null;
+  start: number;
+  end: number;
+  soundLength: number;
+  wholeNotesBefore: Fraction;
+  noteValue: Fraction;
+  helperStarts: HelperStart[];
+};
+
+/** An action that starts as a helper thread on every beat or every note of this thread (11 §5.5). */
+export type BeatHook = { every: 'beat' | 'note'; action: string };
+
+/** Music's memory for one thread: its place in the music, its sound, and the note it is building (11 §5.5). */
+export type MusicThreadMemory = {
+  // The thread's place in the music, in whole notes, kept exact (07 §6.2).
+  wholeNotesPlayed: Fraction;
+  // Null until the first note, which starts it at the thread's own time (07 §6.3).
+  stretch: TempoStretch | null;
+  // Fields that are null follow the master tempo or the plugin's settings.
+  tempo: number | null;
+  meter: Meter | null;
+  key: Key | null;
+  movableDo: boolean | null;
+  instrument: string | null;
+  volume: number;
+  crescendo: number;
+  vibrato: { intensity: number; rate: Fraction } | null;
+  staccato: Fraction | null;
+  slur: Fraction | null;
+  // Dots multiply every note value inside them.
+  lengthFactor: Fraction;
+  // Semitones added by the sharp and flat blocks around this point.
+  accidental: number;
+  // Scale steps each added pitch is also played at, from `scalar-interval`.
+  intervals: number[];
+  building: NoteBeingBuilt | null;
+  lastPitch: PitchValue | null;
+  // From the drums plugin's `set-drum`: every pitch plays this drum instead (11 §5.6).
+  drumForPitches: string | null;
+  // Notes inside a `tie` wait here, so notes of the same pitch can join before they are booked.
+  tied: PlannedNote[] | null;
+  beatHooks: BeatHook[];
+};
+
+type MusicSharedMemory = {
+  // A list of changes, so every thread that follows it gets a change at once (07 §7).
+  masterTempo: { at: number; bpm: number }[];
+};
+
+const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
+  thread: {
+    wholeNotesPlayed: { top: 0, bottom: 1 },
+    stretch: null,
+    tempo: null,
+    meter: null,
+    key: null,
+    movableDo: null,
+    instrument: null,
+    volume: 50,
+    crescendo: 0,
+    vibrato: null,
+    staccato: null,
+    slur: null,
+    lengthFactor: { top: 1, bottom: 1 },
+    accidental: 0,
+    intervals: [],
+    building: null,
+    lastPitch: null,
+    drumForPitches: null,
+    tied: null,
+    beatHooks: [],
+  },
+  // Made fresh on every Play, so the master tempo goes back to the setting (06 §5.1).
+  shared: { masterTempo: [] },
+  copyFromStarter: ['tempo', 'meter', 'key', 'movableDo', 'instrument', 'volume'],
+};
+
+export default memory;

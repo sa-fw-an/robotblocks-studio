@@ -1,0 +1,84 @@
+import type { SettingDefinition } from '@rbs/plugin-api';
+import { KEY_NAMES, MODE_NAMES } from './scales';
+
+// The starting values a thread uses until a block changes them (11 §5.5).
+export const TEMPO_SETTING = {
+  name: 'tempo',
+  label: 'music.settings.tempo.label',
+  scope: 'project',
+  type: 'number',
+  default: 90,
+  rules: { min: 1, max: 1000 },
+} satisfies SettingDefinition;
+
+export const METER_SETTING = {
+  name: 'meter',
+  label: 'music.settings.meter.label',
+  scope: 'project',
+  type: 'choice',
+  default: '4/4',
+  choices: ['2/4', '3/4', '4/4', '6/8'],
+} satisfies SettingDefinition;
+
+export const KEY_SETTING = {
+  name: 'key',
+  label: 'music.settings.key.label',
+  scope: 'project',
+  type: 'choice',
+  default: 'C',
+  choices: KEY_NAMES,
+} satisfies SettingDefinition;
+
+export const MODE_SETTING = {
+  name: 'mode',
+  label: 'music.settings.mode.label',
+  scope: 'project',
+  type: 'choice',
+  default: 'major',
+  choices: MODE_NAMES,
+} satisfies SettingDefinition;
+
+export const INSTRUMENT_SETTING = {
+  name: 'instrument',
+  label: 'music.settings.instrument.label',
+  scope: 'project',
+  type: 'text',
+  default: 'sound.electronic-synth',
+} satisfies SettingDefinition;
+
+export const PITCH_NAMES_SETTING = {
+  name: 'pitch-names',
+  label: 'music.settings.pitch-names.label',
+  scope: 'user',
+  type: 'choice',
+  default: 'solfege',
+  choices: ['solfege', 'letters'],
+} satisfies SettingDefinition;
+
+export const A4_SETTING = {
+  name: 'a4',
+  label: 'music.settings.a4.label',
+  scope: 'project',
+  type: 'number',
+  default: 440,
+  rules: { min: 20, max: 20000 },
+} satisfies SettingDefinition;
+
+export const MOVABLE_DO_SETTING = {
+  name: 'movable-do',
+  label: 'music.settings.movable-do.label',
+  scope: 'project',
+  type: 'yes-no',
+  default: false,
+} satisfies SettingDefinition;
+
+export const MUSIC_SETTINGS = [
+  TEMPO_SETTING,
+  METER_SETTING,
+  KEY_SETTING,
+  MODE_SETTING,
+  INSTRUMENT_SETTING,
+  PITCH_NAMES_SETTING,
+  A4_SETTING,
+  MOVABLE_DO_SETTING,
+];

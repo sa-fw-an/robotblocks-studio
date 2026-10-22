@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "id": "p_musictriplets",
+  "title": "Triplets, dots and a tie",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    {
+      "name": "logic",
+      "version": 1
+    },
+    {
+      "name": "music",
+      "version": 1
+    }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    {
+      "top": "s1",
+      "x": 20,
+      "y": 20
+    }
+  ],
+  "blocks": {
+    "b3": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "sol",
+          "octave": 4
+        }
+      }
+    },
+    "b2": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b3"
+      },
+      "next": "b4"
+    },
+    "b6": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "la",
+          "octave": 4
+        }
+      }
+    },
+    "b5": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/12"
+      },
+      "inside": {
+        "do": "b6"
+      }
+    },
+    "b4": {
+      "name": "logic.repeat",
+      "slots": {
+        "times": 3
+      },
+      "inside": {
+        "do": "b5"
+      },
+      "next": "b7"
+    },
+    "b9": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "ti",
+          "octave": 4
+        }
+      }
+    },
+    "b8": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b9"
+      }
+    },
+    "b7": {
+      "name": "music.dot",
+      "slots": {
+        "dots": 1
+      },
+      "inside": {
+        "do": "b8"
+      },
+      "next": "b10"
+    },
+    "b11": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 5
+        }
+      }
+    },
+    "b10": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/8"
+      },
+      "inside": {
+        "do": "b11"
+      },
+      "next": "b12"
+    },
+    "b14": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "sol",
+          "octave": 4
+        }
+      }
+    },
+    "b13": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b14"
+      },
+      "next": "b15"
+    },
+    "b16": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "sol",
+          "octave": 4
+        }
+      }
+    },
+    "b15": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b16"
+      }
+    },
+    "b12": {
+      "name": "music.tie",
+      "slots": {},
+      "inside": {
+        "do": "b13"
+      }
+    },
+    "s1": {
+      "name": "logic.start",
+      "slots": {
+        "name": "triplets"
+      },
+      "inside": {
+        "do": "b2"
+      }
+    }
+  }
+}

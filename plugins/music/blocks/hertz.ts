@@ -1,0 +1,19 @@
+import { defineBlock } from '@rbs/plugin-api';
+import { addHertz } from '../add-pitch';
+import musicMemory from '../memory';
+import { addToNote } from '../play-note';
+import { playerForBlock } from '../player';
+
+export default defineBlock({
+  name: 'hertz',
+  palette: 'pitch',
+  shape: 'command',
+  slots: { hz: { type: 'number', default: 392, rules: { more: 0 }, quickPicks: [220, 392, 440] } },
+  belongsInside: ['music.note'],
+  *run(ctx, { hz }) {
+    const thread = ctx.memory(musicMemory);
+    yield* addToNote(playerForBlock(ctx), (note) => {
+      addHertz(thread, note, hz);
+    });
+  },
+});

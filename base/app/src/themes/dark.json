@@ -64,6 +64,41 @@
       "fill": "#3949AB",
       "stroke": "#283593",
       "highlight": "#283593"
+    },
+    "music.rhythm": {
+      "fill": "#BF360C",
+      "stroke": "#8C2A0B",
+      "highlight": "#8C2A0B"
+    },
+    "music.meter": {
+      "fill": "#BF360C",
+      "stroke": "#8C2A0B",
+      "highlight": "#8C2A0B"
+    },
+    "music.pitch": {
+      "fill": "#2E7D32",
+      "stroke": "#1B5E20",
+      "highlight": "#1B5E20"
+    },
+    "music.intervals": {
+      "fill": "#2E7D32",
+      "stroke": "#1B5E20",
+      "highlight": "#1B5E20"
+    },
+    "music.tone": {
+      "fill": "#00838F",
+      "stroke": "#005662",
+      "highlight": "#005662"
+    },
+    "music.ornament": {
+      "fill": "#00838F",
+      "stroke": "#005662",
+      "highlight": "#005662"
+    },
+    "music.volume": {
+      "fill": "#00838F",
+      "stroke": "#005662",
+      "highlight": "#005662"
     }
   }
 }
