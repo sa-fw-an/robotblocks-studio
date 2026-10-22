@@ -48,6 +48,15 @@ test('a voice that is already fading out is stolen first', async () => {
   expect(stops(events)).toEqual([{ kind: 'stop', voice: 1, at: whileFading }]);
 });
 
+test('a sound booked before a full set of later voices still keeps to the voice limit', async () => {
+  const { sound, events } = await makeTestSound();
+  for (let index = 0; index < VOICE_LIMIT; index += 1) {
+    sound.play({ ...TONE, channel: 'a', hz: 440, at: 1, length: 1 });
+  }
+  sound.play({ ...TONE, channel: 'b', hz: 440, at: 0, length: 2 });
+  expect(stops(events)).toEqual([{ kind: 'stop', voice: 0, at: 1 }]);
+});
+
 test('voices that have faded out do not count toward the limit', async () => {
   const { sound, events, clock } = await makeTestSound();
   fillEveryVoice(sound, Array<string>(VOICE_LIMIT).fill('a'));
