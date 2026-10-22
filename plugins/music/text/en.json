@@ -16,7 +16,6 @@
     "notPitch": "'{value}' isn't a pitch. Try a name and an octave, like sol 4 or G4.",
     "notInstrument": "'{value}' isn't an instrument.",
     "noAction": "There's no action called '{name}'.",
-    "swingTooLong": "The swing amount must be shorter than the note value it swings.",
     "notTemperament": "'{value}' isn't a temperament this block can use. A custom one needs ratios like 1/1 9/8 5/4 in the custom temperament setting.",
     "notChoice": "'{value}' isn't one of this block's choices."
   },

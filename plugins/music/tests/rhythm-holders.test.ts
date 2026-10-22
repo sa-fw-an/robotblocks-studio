@@ -9,7 +9,7 @@ import pitch from '../blocks/pitch';
 import skipNotes from '../blocks/skip-notes';
 import swing from '../blocks/swing';
 import tuplet from '../blocks/tuplet';
-import { FakeFailure, makeFakeWorld, mouthOf, runBlock } from './fake-world';
+import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
 import type { FakeWorld } from './fake-world';
 
 const SOL_4 = { name: 'sol', octave: 4 };
@@ -63,7 +63,7 @@ test('swing makes the first note of each pair longer and the second shorter, kee
   expect(world.now).toBe(SECONDS_PER_WHOLE_NOTE / 2);
 });
 
-test('swing leaves notes of other values alone, and they start the pairs again', () => {
+test('swing leaves notes of other values alone, and they do not break the pair, as in v3', () => {
   const world = makeFakeWorld({
     mouths: [
       mouthOf([note, { value: '1/8' }], [note, { value: '1/4' }], [note, { value: '1/8' }]),
@@ -75,7 +75,7 @@ test('swing leaves notes of other values alone, and they start the pairs again',
 
   runBlock(swing, world, { amount: '1/24', value: '1/8' });
 
-  expect(noteValues(world)).toEqual(['1/6', '1/4', '1/6']);
+  expect(noteValues(world)).toEqual(['1/6', '1/4', '1/12']);
 });
 
 test('a define-mode inside swing does not start the pairs again', () => {
@@ -93,12 +93,12 @@ test('a define-mode inside swing does not start the pairs again', () => {
   expect(noteValues(world)).toEqual(['1/6', '1/12']);
 });
 
-test('a swing amount as long as its note value stops the thread with a kind error', () => {
-  const world = makeFakeWorld();
+test('a swing amount longer than its note value makes the second note 0 long, as v3 does', () => {
+  const world = makeFakeWorld({ mouths: notesOfSol(2, '1/8') });
 
-  expect(() => runBlock(swing, world, { amount: '1/8', value: '1/8' })).toThrow(
-    new FakeFailure('swingTooLong'),
-  );
+  runBlock(swing, world, { amount: '1/4', value: '1/8' });
+
+  expect(noteValues(world)).toEqual(['3/8', '0']);
 });
 
 test('duplicate plays each note inside that many times in a row: sol, la becomes sol, sol, la, la', () => {
