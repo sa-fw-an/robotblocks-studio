@@ -8,11 +8,13 @@ import {
   makeEditorState,
   makeEditorView,
   makeOpenReport,
+  makeToolStore,
   readBaseSettings,
   showDueVisuals,
 } from '@rbs/app';
-import type { Announcer } from '@rbs/app';
+import type { Announcer, ToolStore } from '@rbs/app';
 import {
+  makeAssetStore,
   openBrowserDatabase,
   readUserSettings,
   startProjectStorage,
@@ -23,7 +25,7 @@ import { baseClock } from '@rbs/engine';
 import { choosePlugins } from '@rbs/kernel';
 import { catalog } from '../catalog';
 import { keepLoadedFilesOffline } from '../offline/keep-files-offline';
-import { readPresetChoice } from '../presets/preset-choice';
+import { readCustomPresets, readPresetChoice } from '../presets/preset-choice';
 import { DEFAULT_PRESET_ID, findPreset } from '../presets/shipped-presets';
 import { APP_VERSION, startBase } from '../start-base';
 import type { Base } from '../start-base';
@@ -86,6 +88,13 @@ function startPluginSet(
   });
 }
 
+// The opener stays with the base across rebuilds, so plugins' api.tools.open always reaches it.
+function startToolStore(base: Base): ToolStore {
+  const toolStore = makeToolStore();
+  base.setToolOpener(toolStore.open);
+  return toolStore;
+}
+
 // Everything the app root needs once the base has started. Storage opens the last project here.
 async function startParts(
   first: PluginSetView,
@@ -104,6 +113,7 @@ async function startParts(
   const userSettings = withPresetUnderneath(storedSettings, pluginSet);
   const { language } = readBaseSettings(userSettings.read(), Object.keys(OFFERED_LANGUAGES));
   return {
+    toolStore: startToolStore(base),
     pluginSet,
     source,
     storage,
@@ -140,7 +150,7 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   // The preset choice is stored with the user's settings, and picks the plugins to start (03 §11.3).
   const firstValues = await readUserSettings(database);
   const choice = readPresetChoice(firstValues);
-  const preset = findPreset(choice.presetId ?? DEFAULT_PRESET_ID);
+  const preset = findPreset(choice.presetId ?? DEFAULT_PRESET_ID, readCustomPresets(firstValues));
   // The timer is made before the base and the editor state after it, so a tick finds the state here.
   const started: { parts?: AppParts } = {};
   // Made before the base, so plugins can speak from their start (09 §13.1).
@@ -155,6 +165,7 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
       showHiddenTabVisuals(started.parts);
     }),
     announce: announcer.announce,
+    assets: makeAssetStore(database),
     reportError: (error) => {
       window.reportError(error);
     },

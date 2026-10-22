@@ -19,12 +19,25 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
     text: { find: (key) => key },
     announce: () => undefined,
     program: { read: () => ({}) as never, apply: () => undefined, findSlotValues: () => [] },
-    engine: { trigger: () => undefined, holdRunUntil: () => Promise.resolve() },
+    engine: {
+      trigger: () => undefined,
+      holdRunUntil: () => Promise.resolve(),
+      renderHeadless: () => Promise.reject(new Error('Music tests render nothing')),
+      isRendering: () => false,
+      status: () => 'stopped',
+      listThreads: () => [],
+      record: () => undefined,
+    },
     time: {
       now: () => CLOCK_NOW,
       toClockTime: (runTime) => runTime + OFFSET,
       provideClock: () => undefined,
       bookVisual: () => undefined,
+    },
+    tools: { open: () => undefined },
+    assets: {
+      store: () => Promise.reject(new Error('Music keeps no assets')),
+      read: () => Promise.resolve(undefined),
     },
   };
   return { api, sound, sent };

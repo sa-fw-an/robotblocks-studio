@@ -54,6 +54,7 @@ export function PaletteSpace({ palettes, userSettings, findText }: PaletteSpaceP
       <section
         id="rbs-palette-bar"
         className="rbs-palette-bar"
+        data-rbs-target="palette.bar"
         aria-label={findText('window.spaces.palettes')}
         data-space
         data-closed={isClosed ? 'true' : undefined}

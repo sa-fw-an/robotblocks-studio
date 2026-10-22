@@ -8,14 +8,17 @@ import type {
   PlainValue,
   PluginContents,
 } from '@rbs/plugin-api';
-import { connectProgram, makeFindText } from '../src/index';
-import type { ExampleProject, FindText } from '../src/index';
+import { connectProgram, makeFindText, makeToolStore } from '../src/index';
+import type { ExampleProject, FindText, PresetActions } from '../src/index';
 import { makeAnnouncer } from '../src/access/announcer';
 import { AppWindow } from '../src/window/AppWindow';
 import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
 import { connectRun } from '../src/window/run-source';
 import { loadUserSettings } from '../src/window/user-settings';
 import { startProjectStorage } from '../src/storage/index';
+import { makeBaseStandIns } from '@rbs/kernel';
+import type { BaseParts } from '@rbs/kernel';
+import type { Program } from '@rbs/program';
 import { makeMemoryDatabase } from './memory-database';
 import { makeProgram, SEA_CONTENTS, startSea } from './test-base';
 import { makeFakeEngine, makeFakeMessages, makeFakeStorage } from './window-fakes';
@@ -32,6 +35,11 @@ export const SEA_WORDS: PlainObject = {
   waves: 'Waves',
   tide: 'Tide',
   broken: 'Broken',
+  net: 'Net',
+  crab: 'Crab',
+  adder: 'Adder',
+  count: 'Count',
+  rendered: 'Rendered',
 };
 
 function Words({ text }: { text: string }) {
@@ -107,9 +115,28 @@ type WindowOptions = {
 const ENGLISH = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
 
 // The window's parts: the sea plugin started by the Kernel, a fake engine, and storage in memory.
+// Plugins start before the Program exists, so their api reaches it once it is made, as in the app.
+function joinedProgram(late: { program?: Program }): BaseParts['program'] {
+  const program = (): Program => {
+    if (late.program === undefined) throw new Error('The Program is not made yet');
+    return late.program;
+  };
+  return {
+    read: () => program().read(),
+    apply: (step) => {
+      program().apply(step);
+    },
+    findSlotValues: (slotType) => program().findSlotValues(slotType),
+  };
+}
+
 async function startWindowParts(options: WindowOptions) {
-  const kernel = await startSea(options.contents ?? SEA_WITH_PIECES);
+  const late: { program?: Program } = {};
+  const toolStore = makeToolStore();
+  const base = { ...makeBaseStandIns(), program: joinedProgram(late), openTool: toolStore.open };
+  const kernel = await startSea(options.contents ?? SEA_WITH_PIECES, base);
   const program = makeProgram(kernel);
+  late.program = program;
   const project = connectProgram(program, kernel.messages);
   const messages = makeFakeMessages();
   const fakeEngine = makeFakeEngine(messages);
@@ -131,47 +158,83 @@ async function startWindowParts(options: WindowOptions) {
     appVersion: '0.1.0',
     onOpenElsewhere: () => undefined,
   });
-  return { kernel, program, project, run, userSettings, projectStorage, fakeEngine, fakeStorage };
+  return {
+    kernel,
+    program,
+    project,
+    run,
+    userSettings,
+    projectStorage,
+    fakeEngine,
+    fakeStorage,
+    toolStore,
+  };
+}
+
+type WindowParts = Awaited<ReturnType<typeof startWindowParts>>;
+
+// Teachers' presets as plain text: a file is `preset <name>`, and switching is only noted.
+function makeFakePresets(switched: string[]): PresetActions {
+  return {
+    save: (name) => `preset ${name}`,
+    open: (text) => {
+      if (!text.startsWith('preset ')) throw new Error('This is not a preset file');
+      const name = text.slice('preset '.length);
+      return { name, switchTo: () => switched.push(name) };
+    },
+  };
+}
+
+// Everything the window is handed; the editor's spaces are plain words in these tests.
+function windowProps(
+  parts: WindowParts,
+  options: WindowOptions,
+  noted: { openedPlugins: string[]; switchedPresets: string[] },
+) {
+  const { kernel, fakeEngine, fakeStorage } = parts;
+  return {
+    kernel,
+    messages: kernel.messages,
+    engine: fakeEngine.engine,
+    run: parts.run,
+    project: parts.project,
+    storage: fakeStorage.storage,
+    userSettings: parts.userSettings,
+    findText: options.findText ?? makeFindText(ENGLISH, ENGLISH),
+    wordsLanguage: options.wordsLanguage ?? 'en',
+    languages: { en: 'English' },
+    announcer: makeAnnouncer(),
+    projectStorage: parts.projectStorage,
+    examples: options.examples ?? [],
+    openPlugins: () => noted.openedPlugins.push('plugins'),
+    saveStatus: <Words text="Saved" />,
+    notices: <Words text="notices" />,
+    palettes: <Words text="palettes" />,
+    workspace: <Words text="workspace" />,
+    isDragging: false,
+    toolStore: parts.toolStore,
+    presets: makeFakePresets(noted.switchedPresets),
+  };
 }
 
 /** Starts the sea plugin with the Kernel and draws the whole window around it. */
 export async function showWindow(options: WindowOptions = {}) {
   const parts = await startWindowParts(options);
-  const { kernel, program, project, run, userSettings, projectStorage, fakeEngine, fakeStorage } =
-    parts;
   const openedPlugins: string[] = [];
-  const announcer = makeAnnouncer();
-  render(
-    <AppWindow
-      kernel={kernel}
-      engine={fakeEngine.engine}
-      run={run}
-      project={project}
-      storage={fakeStorage.storage}
-      userSettings={userSettings}
-      findText={options.findText ?? makeFindText(ENGLISH, ENGLISH)}
-      wordsLanguage={options.wordsLanguage ?? 'en'}
-      languages={{ en: 'English' }}
-      announcer={announcer}
-      projectStorage={projectStorage}
-      examples={options.examples ?? []}
-      openPlugins={() => openedPlugins.push('plugins')}
-      saveStatus={<Words text="Saved" />}
-      notices={<Words text="notices" />}
-      palettes={<Words text="palettes" />}
-      workspace={<Words text="workspace" />}
-      isDragging={false}
-    />,
-  );
+  const switchedPresets: string[] = [];
+  const props = windowProps(parts, options, { openedPlugins, switchedPresets });
+  render(<AppWindow {...props} />);
   return {
-    kernel,
-    program,
-    project,
-    userSettings,
-    projectStorage,
+    kernel: parts.kernel,
+    program: parts.program,
+    project: parts.project,
+    userSettings: parts.userSettings,
+    projectStorage: parts.projectStorage,
     openedPlugins,
-    announcer,
-    ...fakeEngine,
-    ...fakeStorage,
+    switchedPresets,
+    announcer: props.announcer,
+    toolStore: props.toolStore,
+    ...parts.fakeEngine,
+    ...parts.fakeStorage,
   };
 }

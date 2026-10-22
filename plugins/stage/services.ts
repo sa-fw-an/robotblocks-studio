@@ -37,6 +37,21 @@ export type StageSprite = {
   size: number;
 };
 
+/** What the stage records in a headless render instead of drawing, by booking name, so exporters see the same picture as live play (07 §13.2). */
+export type StageBookings = {
+  'stage.drawing': StageDrawing;
+  'stage.sprite': { id: string; sprite: StageSprite };
+  'stage.spriteHidden': { id: string };
+  'stage.background': StageColor;
+  // `none`, `cartesian` or `polar`.
+  'stage.grid': string;
+  // How far the view moved, in stage units.
+  'stage.scroll': StagePoint;
+};
+
+/** The name of one booking the stage records. */
+export type StageBookingName = keyof StageBookings;
+
 /** The edges of the stage, in stage units. */
 export type StageEdges = { left: number; right: number; top: number; bottom: number };
 
@@ -52,4 +67,21 @@ export type StageService = {
   edges(): StageEdges;
   /** Reads a value as a colour: a number is a hue, text like `#ff0000` is read, a colour value is kept. Undefined when it isn't one (04 §6.1). */
   readColor(value: Value): StageColor | undefined;
+};
+
+/** Something the pointer did on the stage. `sprite` is the id of the sprite under it, like `turtle.s1`, if any. */
+export type StagePointerEvent = {
+  kind: 'down' | 'up' | 'click' | 'enterSprite' | 'leaveSprite';
+  at: StagePoint;
+  sprite: string | undefined;
+};
+
+/** The `stage.pointer` service: the pointer over the stage, for the sensors plugin's blocks (11 §6.3). */
+export type StagePointerService = {
+  /** Where the pointer is, in stage units, and whether a button is down; undefined while it is off the stage. */
+  read(): { at: StagePoint; isDown: boolean } | undefined;
+  /** Hears each pointer event on the stage as it happens. Gives back a function that stops listening. */
+  listen(hear: (event: StagePointerEvent) => void): () => void;
+  /** The colour of the picture at a point, for `pixel-color`. */
+  colorAt(at: StagePoint): StageColor;
 };

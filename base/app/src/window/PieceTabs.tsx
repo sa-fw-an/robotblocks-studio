@@ -60,7 +60,13 @@ export function PieceTabs({ pieces, parts, label }: PieceTabsProps): ReactNode {
   const [chosenName, setChosenName] = useState(pieces[0]?.fullName);
   const chosen = pieces.find((placed) => placed.fullName === chosenName) ?? pieces[0];
   if (chosen === undefined) return null;
-  if (pieces.length === 1) return <PieceView placed={chosen} parts={parts} />;
+  if (pieces.length === 1) {
+    return (
+      <div data-rbs-target={chosen.fullName}>
+        <PieceView placed={chosen} parts={parts} />
+      </div>
+    );
+  }
   return (
     <>
       <TabList
@@ -77,6 +83,7 @@ export function PieceTabs({ pieces, parts, label }: PieceTabsProps): ReactNode {
         role="tabpanel"
         aria-labelledby={`${idStart}-${chosen.fullName}`}
         className="rbs-tab-panel"
+        data-rbs-target={chosen.fullName}
       >
         <PieceView placed={chosen} parts={parts} />
       </div>

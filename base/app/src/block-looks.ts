@@ -1,6 +1,7 @@
 import type { Registry } from '@rbs/kernel';
 import type { BlockDefinition, BlockText } from '@rbs/plugin-api';
 import type { FindText } from './find-text';
+import { paletteOfBlock } from './palette-list';
 
 /** One kind of block as the editor draws and reads it out: its form, its words and its colour name (08 §4.1). */
 export type BlockLook = {
@@ -36,10 +37,14 @@ function readBlockText(
   };
 }
 
-// A palette the plugin doesn't list still gives a colour name; the theme's fallback colours it (09 §8).
-function findColorName(registry: Registry, plugin: string, palette: string): string {
-  const color = registry.palettes.get(`${plugin}.${palette}`)?.color ?? palette;
-  return `${plugin}.${color}`;
+// A block takes its palette's colour, even in another plugin's palette. A palette no plugin
+// lists still gives a colour name; the theme's fallback colours it (09 §8).
+function findColorName(registry: Registry, fullName: string, palette: string): string {
+  const paletteFullName = paletteOfBlock(fullName, palette);
+  const owner = paletteFullName.slice(0, paletteFullName.indexOf('.'));
+  const shortName = paletteFullName.slice(owner.length + 1);
+  const color = registry.palettes.get(paletteFullName)?.color ?? shortName;
+  return `${owner}.${color}`;
 }
 
 /** Gives a registered block's look, or undefined for a block no plugin that is on adds (a placeholder, 05 §9). */
@@ -50,11 +55,10 @@ export function lookUpBlock(
 ): BlockLook | undefined {
   const definition = registry.blocks.get(fullName);
   if (definition === undefined) return undefined;
-  const plugin = fullName.slice(0, fullName.indexOf('.'));
   return {
     fullName,
     definition,
     text: readBlockText(findText, fullName, definition),
-    colorName: findColorName(registry, plugin, definition.palette),
+    colorName: findColorName(registry, fullName, definition.palette),
   };
 }

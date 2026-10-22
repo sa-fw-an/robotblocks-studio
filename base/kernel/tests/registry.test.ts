@@ -59,6 +59,28 @@ const CONTRIBUTIONS: ContributionCase[] = [
     addedName: 'sea.tide',
   },
   {
+    contribution: 'tools',
+    contents: {
+      tools: [{ name: 'net', title: 'sea.net', view: () => null, minWidth: 200, minHeight: 100 }],
+    },
+    addedName: 'sea.net',
+  },
+  {
+    contribution: 'exporters',
+    contents: {
+      exporters: [
+        {
+          name: 'map',
+          label: 'sea.map',
+          extension: 'txt',
+          mimeType: 'text/plain',
+          run: () => Promise.resolve(''),
+        },
+      ],
+    },
+    addedName: 'sea.map',
+  },
+  {
     contribution: 'settings',
     contents: {
       settings: [
@@ -115,4 +137,25 @@ test('a plugin that adds two blocks with one name is switched off', async () => 
 
   expect(kernel.turnedOff[0]?.reason).toBe('crashed');
   expect(kernel.registry.blocks.size).toBe(0);
+});
+
+test("a block may sit in a palette of a plugin it needs, like a tool block in the tools' palette (03 §5)", async () => {
+  const toolBlock = { name: 'net-maker', palette: 'sea.waves', shape: 'command' } as const;
+  const catalog = [
+    makePlugin('sea'),
+    makePlugin('net', { needs: ['sea'], contents: { blocks: [toolBlock] } }),
+  ];
+
+  const kernel = await startTestPlugins(catalog, ['sea', 'net']);
+
+  expect(kernel.registry.blocks.get('net.net-maker')).toBe(toolBlock);
+});
+
+test("a block in the palette of a plugin it doesn't need is switched off with its plugin", async () => {
+  const strayBlock = { name: 'net-maker', palette: 'sea.waves', shape: 'command' } as const;
+  const catalog = [makePlugin('sea'), makePlugin('net', { contents: { blocks: [strayBlock] } })];
+
+  const kernel = await startTestPlugins(catalog, ['sea', 'net']);
+
+  expect(kernel.turnedOff).toMatchObject([{ plugin: 'net', reason: 'crashed' }]);
 });

@@ -187,7 +187,11 @@
       "saveToFile": "Save to a file",
       "close": "Close My Projects",
       "plugins": "Plugins and presets…",
-      "shortcuts": "Keyboard shortcuts"
+      "shortcuts": "Keyboard shortcuts",
+      "export": "Export…",
+      "tools": "Tools…",
+      "savePreset": "Save as preset…",
+      "openPreset": "Open preset…"
     },
     "examples": {
       "title": "Examples",
@@ -253,7 +257,49 @@
     "stageFullScreen": "Full screen",
     "stageLeaveFullScreen": "Leave full screen",
     "stageHide": "Hide the stage",
-    "stageMoveHelp": "Arrow keys move the stage. Shift and arrow keys change its size."
+    "stageMoveHelp": "Arrow keys move the stage. Shift and arrow keys change its size.",
+    "tools": {
+      "rollUp": "Roll up",
+      "rollDown": "Roll down",
+      "maximize": "Maximize",
+      "restore": "Restore size",
+      "dock": "Dock beside the side panels",
+      "undock": "Float over the window",
+      "close": "Close",
+      "docked": "Docked tools",
+      "moveHelp": "Alt and arrow keys move this window. Alt, Shift and arrow keys change its size.",
+      "stopped": "This tool stopped working.",
+      "reopen": "Reopen",
+      "closeQuestion": "Close {tool} without making blocks?",
+      "closeYes": "Close",
+      "closeNo": "Keep open"
+    },
+    "export": {
+      "title": "Export",
+      "close": "Close Export",
+      "working": "Making {name}…",
+      "done": "{name} is ready.",
+      "failed": "{name} couldn't be made."
+    },
+    "toolsList": {
+      "title": "Tools",
+      "close": "Close Tools"
+    },
+    "presets": {
+      "saveTitle": "Save as preset",
+      "openTitle": "Open preset",
+      "close": "Close",
+      "saveIntro": "Saves the plugins that are on now as a preset file you can share with your class.",
+      "nameLabel": "Preset name",
+      "save": "Save preset",
+      "untitled": "My preset",
+      "saved": "{name} is saved. Share the file with your class.",
+      "fileLabel": "Preset file",
+      "notPreset": "This isn't a preset file.",
+      "switchQuestion": "Switch to {name}? Your project stays open.",
+      "switchYes": "Switch",
+      "switchNo": "Cancel"
+    }
   },
   "storage": {
     "myProjects": "My Projects",
@@ -345,7 +391,9 @@
       "missingPlugin": "This block needs a plugin that is off.",
       "needsNumber": "This needs a number, but got {value}.",
       "needsText": "This needs text, but got {value}.",
-      "needsYesNo": "This needs yes or no, but got {value}."
+      "needsYesNo": "This needs yes or no, but got {value}.",
+      "runningBlock": "Can't remove a block that is running.",
+      "tooManyEdits": "This program made too many changes to itself."
     }
   },
   "plugins": {

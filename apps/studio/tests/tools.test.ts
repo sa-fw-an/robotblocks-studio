@@ -1,0 +1,19 @@
+import { makeToolStore } from '@rbs/app';
+import { expect, test } from 'vitest';
+import { makeTestPlugin, startTestBase } from './test-base';
+
+test("a plugin's api.tools.open reaches the App's tool windows, and keeps reaching them after a rebuild", async () => {
+  const sea = makeTestPlugin('sea', [], {});
+  const base = await startTestBase(['logic', 'sea'], [sea]);
+  const store = makeToolStore();
+  base.setToolOpener(store.open);
+
+  base.kernel.apiFor('sea').tools.open('net', { openedFrom: 'b1' });
+  const rebuilt = await base.rebuild({ chosen: ['logic', 'sea'], presetSettings: {} });
+  rebuilt.kernel.apiFor('sea').tools.open('chart');
+
+  expect(store.read().map((open) => [open.tool, open.openedFrom])).toEqual([
+    ['sea.net', 'b1'],
+    ['sea.chart', undefined],
+  ]);
+});

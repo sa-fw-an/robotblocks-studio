@@ -4,6 +4,8 @@ import { expect, test } from 'vitest';
 import contents from '../main';
 import { startDrums } from './start-drums';
 
+const LIVE_RUN = { isHeadless: false };
+
 const drumSlotType = contents.slotTypes?.[0];
 const SAMPLES_FOLDER = new URL('../samples/', import.meta.url);
 
@@ -67,7 +69,7 @@ test("kit sounds keep v3's default volumes, so volume 50 plays the gong at 70", 
 test('before Play, the drums typed into drum slots are loaded with sound.load()', async () => {
   const { kernel, record } = await startDrums(['snare', 'clang']);
 
-  await contents.run?.prepare?.(kernel.apiFor('drums'));
+  await contents.run?.prepare?.(kernel.apiFor('drums'), LIVE_RUN);
 
   expect(record.loads).toEqual([['drums.snare', 'drums.clang']]);
 });
@@ -75,7 +77,7 @@ test('before Play, the drums typed into drum slots are loaded with sound.load()'
 test('before Play, the noises picked in dropdown slots are loaded too, and other dropdown values are not', async () => {
   const { kernel, record } = await startDrums(['kick'], ['brown-noise', 'letter']);
 
-  await contents.run?.prepare?.(kernel.apiFor('drums'));
+  await contents.run?.prepare?.(kernel.apiFor('drums'), LIVE_RUN);
 
   expect(record.loads).toEqual([['drums.kick', 'drums.brown-noise']]);
 });
@@ -83,7 +85,7 @@ test('before Play, the noises picked in dropdown slots are loaded too, and other
 test('a drum slot value the kit lacks is not loaded', async () => {
   const { kernel, record } = await startDrums(['kick', 'banjo', 7]);
 
-  await contents.run?.prepare?.(kernel.apiFor('drums'));
+  await contents.run?.prepare?.(kernel.apiFor('drums'), LIVE_RUN);
 
   expect(record.loads).toEqual([['drums.kick']]);
 });

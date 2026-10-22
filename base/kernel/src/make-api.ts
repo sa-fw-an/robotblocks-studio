@@ -1,4 +1,6 @@
 import type {
+  BlockId,
+  EngineApi,
   MessagesApi,
   PlainValue,
   PluginApi,
@@ -17,7 +19,9 @@ import type { Registry } from './registry';
 const BASE_TOPICS = ['run', 'time', 'program', 'app', 'settings', 'plugins', 'network'];
 
 /** The parts of the upper layers that the entry hands the Kernel, so they show up on each `api` (02 §1). */
-export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time'> & {
+export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time' | 'assets'> & {
+  /** Opens a tool window by the tool's full name, like `phrase-maker.grid` (09 §6.2). */
+  openTool(fullName: string, options?: { openedFrom?: BlockId }): void;
   /** A setting's value by full name, like `stage.keepDrawing`: the stored value if it fits the setting, else its default (03 §12). */
   readSetting(fullName: string, setting: SettingDefinition): PlainValue;
   /** The words for a full text key, like `logic.title`, in the current language (09 §9). */
@@ -110,6 +114,20 @@ function makeMessages(plugin: LoadedPlugin, bus: MessageBus): MessagesApi {
   };
 }
 
+// A plugin records bookings only under its own names, like `sound.note` (07 §13.2).
+function makeEngine(plugin: LoadedPlugin, base: BaseParts): EngineApi {
+  const me = plugin.info.name;
+  return {
+    ...base.engine,
+    record(name, runTime, data) {
+      if (!isOwnedBy(name, me) || name === me) {
+        throw new Error(`${me} can't record "${name}": it isn't ${me}'s name`);
+      }
+      base.engine.record(name, runTime, data);
+    },
+  };
+}
+
 /** Makes the `api` object for one plugin. It knows who is calling, so it can check names (03 §4.3). */
 export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginApi {
   return {
@@ -119,8 +137,15 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
     // A plugin finds only its own words: the Kernel puts its name in front of the key (03 §4.3).
     text: { find: (key) => parts.base.findText(`${plugin.info.name}.${key}`) },
     program: parts.base.program,
-    engine: parts.base.engine,
+    engine: makeEngine(plugin, parts.base),
     time: parts.base.time,
+    assets: parts.base.assets,
+    // A plugin opens only its own tools, by short name (03 §4.3).
+    tools: {
+      open: (name, options) => {
+        parts.base.openTool(`${plugin.info.name}.${name}`, options);
+      },
+    },
     announce: (key, loudness) => {
       parts.base.announce(parts.base.findText(`${plugin.info.name}.${key}`), loudness);
     },

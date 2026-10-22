@@ -42,3 +42,13 @@ test('Play clears the printed text', async () => {
 
   expect(findPrintedLine(api).read()).toBe('');
 });
+
+test('a headless run, like an export, leaves the printed text on screen alone', async () => {
+  const api = await startLogic();
+  api.messages.send('logic.printed', { text: 'hello', thread: 1 });
+  await waitForMessages();
+
+  contents.run?.reset?.(api, { isHeadless: true });
+
+  expect(findPrintedLine(api).read()).toBe('hello');
+});

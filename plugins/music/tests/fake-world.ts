@@ -170,6 +170,8 @@ export function makeFakeWorld(setup: FakeSetup = {}): FakeWorld {
     // The fake keeps one memory per memory.ts, made from that same file, so the type matches.
     memory: (definition) => memoryIn(record.threadMemories, definition, 'thread') as never,
     sharedMemory: (definition) => memoryIn(record.sharedMemories, definition, 'shared') as never,
+    memoryOf: () => undefined,
+    listThreads: () => [],
     setting: <Setting extends SettingDefinition>(setting: Setting) =>
       (setup.settings?.[setting.name] ?? setting.default) as Setting['default'],
     // Music asks only for the sound service.

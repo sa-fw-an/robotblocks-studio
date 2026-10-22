@@ -1,7 +1,7 @@
 import { baseClock } from '@rbs/engine';
 import { catalog } from '../catalog';
 import { addButton, addElement } from '../page-elements';
-import { startBase } from '../start-base';
+import { NO_ASSETS, startBase } from '../start-base';
 import type { Base } from '../start-base';
 import { makeWorkerTimer } from '../wake-up-timer';
 import { beepPlugin } from './beep-plugin';
@@ -32,6 +32,7 @@ async function startPage(): Promise<void> {
     chosen: ['logic', 'sound', 'music', 'drums', 'beep'],
     // This test page has no live regions, so what plugins announce goes nowhere.
     announce: () => undefined,
+    assets: NO_ASSETS,
     presetSettings: {},
     readUserValues: () => ({}),
     clock: baseClock,

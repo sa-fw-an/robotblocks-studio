@@ -1,3 +1,5 @@
+import type { Booking } from '@rbs/plugin-api';
+
 /** The Tone.js sounds an instrument can be made from. None of them needs an audio worklet (07 §9.3). */
 export type SynthName =
   | 'sine'
@@ -92,4 +94,44 @@ export type SoundService = {
   setMasterVolume(volume: number, at: number): void;
   /** Fades out every sound in about 30 ms and cancels everything booked (07 §12.3). */
   silence(): void;
+};
+
+/** What the sound plugin records in a headless render instead of playing, by booking name (07 §13.2). */
+export type SoundBookings = {
+  'sound.note': NoteBooking;
+  'sound.hit': HitBooking;
+  // 0 to 100, from this run time on.
+  'sound.masterVolume': { volume: number };
+};
+
+/** Sound made offline: one list of samples per channel, left then right, each from -1 to 1. */
+export type RenderedSound = { sampleRate: number; channels: Float32Array[] };
+
+/** The `sound.render` service: turns a render's bookings into sound, faster than real time, with the same instruments as live play (07 §13.2). */
+export type SoundRenderService = {
+  /** Loads every instrument the bookings name, plays them into an offline audio graph `seconds` long, and gives back the samples. Other bookings are skipped. */
+  renderOffline(
+    bookings: readonly Booking[],
+    seconds: number,
+    sampleRate: number,
+  ): Promise<RenderedSound>;
+};
+
+/** What the microphone hears now. All 0 while it is closed or permission was refused (07 §14). */
+export type MicReading = {
+  // 0 to 100.
+  loudness: number;
+  hz: number;
+  // How sure the pitch is, 0 to 1.
+  sureness: number;
+};
+
+/** The `sound.mic` service: the one microphone, shared by the mic blocks and the tuner (07 §14). */
+export type SoundMicService = {
+  /** Asks for the microphone, after a click like Play. Resolves to false if the user says no or there is none (04 §11.6). */
+  open(): Promise<boolean>;
+  /** What it hears at this moment. */
+  read(): MicReading;
+  /** Lets go of the microphone. Stop and turning the plugin off let go too (07 §14). */
+  close(): void;
 };

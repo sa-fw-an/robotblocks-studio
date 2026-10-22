@@ -112,6 +112,35 @@ test('the master volume is booked at its run time turned into clock time', async
   expect(events).toEqual([{ kind: 'masterVolume', loudness: 0.25, at: 12 }]);
 });
 
+test('"WAV export sounds the same as live play (same bookings)": a render records each booking as it was made, and plays nothing', async () => {
+  const { sound, events, render } = await makeTestSound(OFFSET);
+  const note = { ...TONE, channel: 'a', hz: 440, at: 0.5, length: 0.25, pan: -50 };
+  const hit = { ...TONE, channel: 'a', at: 1, length: 0.25 };
+  render.isOn = true;
+
+  sound.play(note);
+  sound.hit(hit);
+  sound.setMasterVolume(25, 2);
+
+  expect(events).toEqual([]);
+  expect(render.bookings).toEqual([
+    { name: 'sound.note', runTime: 0.5, data: note },
+    { name: 'sound.hit', runTime: 1, data: hit },
+    { name: 'sound.masterVolume', runTime: 2, data: { volume: 25 } },
+  ]);
+});
+
+test('a render loads nothing, even for an instrument that is not loaded yet', async () => {
+  const { sound, holds, loadedUrls, render } = await makeTestSound();
+  sound.registerInstrument('sound.piano', { kind: 'unpitched-sample', url: 'piano.mp3' });
+  render.isOn = true;
+
+  sound.play({ ...TONE, instrument: 'sound.piano', channel: 'a', hz: 440, at: 0, length: 1 });
+
+  expect(holds).toEqual([]);
+  expect(loadedUrls).toEqual([]);
+});
+
 test('every instrument added is listed, in the order it was added', async () => {
   const { sound } = await makeTestSound();
   sound.registerInstrument('drums.kick', { kind: 'synth', synth: 'fm', hz: 50 });

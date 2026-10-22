@@ -45,6 +45,7 @@ function StageBody({ chosen, tabId, ratio, isHidden, parts }: StageBodyProps): R
     <div className="rbs-stage-body" style={style} hidden={isHidden}>
       <div
         className="rbs-stage-frame"
+        data-rbs-target={chosen.fullName}
         role={tabId === undefined ? undefined : 'tabpanel'}
         aria-labelledby={tabId}
       >
@@ -105,12 +106,12 @@ function ShownCard(props: ShownCardProps): ReactNode {
   });
   const modes = useStageModes(card, memory, remember);
   const isMovable = memory.mode === 'card' && !props.isFixed;
-
   return (
     <section
       ref={setCard}
       id="rbs-stage"
       className="rbs-stage-card"
+      data-rbs-target="stage"
       data-mode={memory.mode}
       aria-label={parts.findText('window.spaces.stage')}
       data-space

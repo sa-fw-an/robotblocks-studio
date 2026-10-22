@@ -22,7 +22,31 @@ const ICON_PATHS = {
   blocks: 'M4 5h10v5H4zM4 14h16v5H4z',
   stage: 'M3 5h18v14H3zM7 15l3-4 3 3 2-2 3 3',
   panels: 'M3 4h18v16H3zM15 4v16',
+  // The tool window's own buttons (09 §6.2).
+  rollUp: 'M6 15l6-6 6 6',
+  rollDown: 'M6 9l6 6 6-6',
+  maximize: 'M5 5h14v14H5z',
+  restore: 'M8 8h11v11H8zM5 16V5h11',
+  dock: 'M3 4h18v16H3zM15 4v16M7 12h5M10 9l3 3-3 3',
+  undock: 'M3 4h18v16H3zM15 4v16M12 12H7M9 9l-3 3 3 3',
+  // A tool names one of these as its icon; a name not here shows the plain tool icon (03 §4.1).
+  tool: 'M14 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z',
+  grid: 'M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16',
+  ruler: 'M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4',
+  keys: 'M3 5h18v14H3zM8 5v8M13 5v8M18 5v8M8 13v6M13 13v6M18 13v6',
+  wheel: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4',
+  dial: 'M4 18a8 8 0 1 1 16 0M12 18l4-6',
+  wave: 'M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0',
+  table: 'M3 5h18v14H3zM3 10h18M3 15h18M9 5v14',
+  slider: 'M4 8h16M4 16h16M9 5v6M15 13v6',
+  stairs: 'M4 20h4v-4h4v-4h4V8h4V4',
+  mic: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
 };
+
+/** Whether a name is one of the window's icons, like the icon a tool names (03 §4.1). */
+export function isIconName(name: string | undefined): name is IconName {
+  return name !== undefined && name in ICON_PATHS;
+}
 
 /** The names of the window's own icons. */
 export type IconName = keyof typeof ICON_PATHS;

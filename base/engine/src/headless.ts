@@ -1,4 +1,4 @@
-import type { PlainValue } from '@rbs/plugin-api';
+import type { Booking, EndReason, PlainValue } from '@rbs/plugin-api';
 import { createEngineState, sendRunMessage } from './engine-state';
 import type { EngineState, RunMessage, RunParts } from './engine-state';
 import { prepareRun, startPlayRun } from './run-start';
@@ -19,13 +19,16 @@ export type HeadlessOptions = {
   inputs?: readonly HeadlessInput[];
 };
 
-export type EndReason = 'finished' | 'timeLimit' | 'blockLimit' | 'error';
-
 export type HeadlessResult = {
   messages: RunMessage[];
   errors: RunMessage[];
+  bookings: Booking[];
   endReason: EndReason;
+  endTime: number;
 };
+
+/** A headless run whose plugins are ready: what it has sent so far, and its engine state. */
+export type PreparedRun = { state: EngineState; messages: RunMessage[] };
 
 // No real clock: time jumps straight to the next waiting thread (06 §16).
 function runToEnd(state: EngineState, options: HeadlessOptions): EndReason {
@@ -47,10 +50,8 @@ function runToEnd(state: EngineState, options: HeadlessOptions): EndReason {
   }
 }
 
-export async function runHeadless(
-  parts: RunParts,
-  options: HeadlessOptions,
-): Promise<HeadlessResult> {
+/** The waiting part of a headless run: every plugin gets ready, like loading sounds (06 §3). */
+export async function prepareHeadless(parts: RunParts): Promise<PreparedRun> {
   const messages: RunMessage[] = [];
   const state = createEngineState({
     ...parts,
@@ -58,12 +59,26 @@ export async function runHeadless(
     pauseRun: () => undefined,
     bookHighlight: () => undefined,
   });
-  await prepareRun(state);
+  await prepareRun(state, { isHeadless: true });
+  return { state, messages };
+}
+
+/** The rest of a headless run, with no waiting at all, so nothing else runs while it goes (06 §16). */
+export function finishHeadless(prepared: PreparedRun, options: HeadlessOptions): HeadlessResult {
+  const { state, messages } = prepared;
   startPlayRun(state, options.seed, true);
   state.blocksAllowed = options.maxBlocks ?? DEFAULT_MAX_BLOCKS;
   const reason = runToEnd(state, options);
   const errors = messages.filter((message) => message.name === 'run.blockFailed');
-  if (reason !== 'finished') return { messages, errors, endReason: reason };
+  const result = { messages, errors, bookings: state.bookings, endTime: state.latestTime };
+  if (reason !== 'finished') return { ...result, endReason: reason };
   sendRunMessage(state, 'run.finished', {}, { runTime: state.latestTime });
-  return { messages, errors, endReason: errors.length > 0 ? 'error' : 'finished' };
+  return { ...result, endReason: errors.length > 0 ? 'error' : 'finished' };
+}
+
+export async function runHeadless(
+  parts: RunParts,
+  options: HeadlessOptions,
+): Promise<HeadlessResult> {
+  return finishHeadless(await prepareHeadless(parts), options);
 }

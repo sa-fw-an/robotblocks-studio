@@ -15,6 +15,8 @@ import type {
 import { checkCanSend } from '@rbs/kernel';
 import { BlockFailure } from './block-failure';
 import type { EngineState } from './engine-state';
+import { makeRunProgram } from './run-edits';
+import { listThreads } from './thread-list';
 import { findStacks } from './stack-lookup';
 import type { Thread } from './thread';
 import { endThread, startThread, startTriggeredStacks } from './threads';
@@ -137,12 +139,18 @@ export function makeBlockCtx(
     // Both memories were made from this same memory.ts, which is what gives them their types.
     memory: <Memory extends PlainObject>(definition: PluginMemory<Memory>) =>
       readMemoryOf(state, thread.memory, definition) as Memory,
+    memoryOf: <Memory extends PlainObject>(id: ThreadId, definition: PluginMemory<Memory>) => {
+      const other = state.threads.get(id);
+      if (other === undefined) return undefined;
+      return readMemoryOf(state, other.memory, definition) as Memory;
+    },
+    listThreads: () => listThreads(state),
     sharedMemory: <Shared extends PlainObject>(definition: PluginMemory<PlainObject, Shared>) =>
       readMemoryOf(state, state.sharedMemory, definition) as Shared,
     setting: (setting) => state.apiFor(place.plugin).settings.read(setting),
     service: (name) => useService(state, place.plugin, name),
     runStack: runners.runStack,
-    program: state.apiFor(place.plugin).program,
+    program: makeRunProgram(state, state.program ?? state.apiFor(place.plugin).program),
     pause: () => {
       state.pauseRun();
     },

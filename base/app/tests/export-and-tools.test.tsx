@@ -1,0 +1,117 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import type { ExporterDefinition, PluginContents, Project } from '@rbs/plugin-api';
+import { afterEach, expect, test, vi } from 'vitest';
+import { showWindow, SEA_WITH_PIECES } from './window-setup';
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
+
+const exported: Project[] = [];
+
+// Writes the project's stack count as text.
+const COUNT: ExporterDefinition = {
+  name: 'count',
+  label: 'sea.count',
+  extension: 'txt',
+  mimeType: 'text/plain',
+  run: (project) => {
+    exported.push(project);
+    return Promise.resolve(`stacks: ${project.stacks.length}`);
+  },
+};
+
+// Asks for a headless render, which this window test has no engine for, so it fails.
+const RENDERED: ExporterDefinition = {
+  ...COUNT,
+  name: 'rendered',
+  label: 'sea.rendered',
+  extension: 'mid',
+  run: async (_project, ctx) => JSON.stringify(await ctx.render()),
+};
+
+const SEA_WITH_EXTRAS: PluginContents = {
+  ...SEA_WITH_PIECES,
+  exporters: [COUNT, RENDERED],
+  tools: [{ name: 'net', title: 'sea.net', view: () => null, minWidth: 200, minHeight: 100 }],
+};
+
+function openSettings(): HTMLElement {
+  fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+  return screen.getByRole('dialog', { name: 'Settings' });
+}
+
+// Downloads go through a link the browser clicks; the test keeps what would be saved.
+function catchDownloads(): { names: string[] } {
+  const downloads = { names: [] as string[] };
+  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:test');
+  vi.spyOn(URL, 'revokeObjectURL').mockReturnValue(undefined);
+  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+    this: HTMLAnchorElement,
+  ) {
+    downloads.names.push(this.download);
+  });
+  return downloads;
+}
+
+test('Export… and Tools… show in Settings › Project once plugins add exporters and tools', async () => {
+  await showWindow({ contents: SEA_WITH_EXTRAS });
+
+  const actions = within(openSettings())
+    .getAllByRole('listitem')
+    .map((item) => item.textContent);
+
+  expect(actions).toEqual([
+    'New project',
+    'My projects…',
+    'Examples…',
+    'Save to a file',
+    'Export…',
+    'Tools…',
+    'Plugins and presets…',
+    'Save as preset…',
+    'Open preset…',
+    'Keyboard shortcuts',
+  ]);
+});
+
+test('Tools… lists the tools; picking one opens its window and closes Settings', async () => {
+  const shown = await showWindow({ contents: SEA_WITH_EXTRAS });
+  fireEvent.click(within(openSettings()).getByRole('button', { name: 'Tools…' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Net' }));
+
+  expect(screen.queryByRole('dialog', { name: 'Settings' })).toBeNull();
+  expect(shown.toolStore.read().map((open) => open.tool)).toEqual(['sea.net']);
+});
+
+test('"An Export… action lists the exporters and downloads the result", named after the project', async () => {
+  const shown = await showWindow({ contents: SEA_WITH_EXTRAS });
+  const downloads = catchDownloads();
+  fireEvent.click(within(openSettings()).getByRole('button', { name: 'Export…' }));
+  const list = screen.getByRole('dialog', { name: 'Export' });
+
+  fireEvent.click(within(list).getByRole('button', { name: 'Count .txt' }));
+
+  await waitFor(() => {
+    expect(downloads.names).toEqual(['Untitled.txt']);
+  });
+  expect(exported.at(-1)).toBe(shown.program.read());
+  expect(within(list).getByText('Count is ready.')).toBeTruthy();
+  expect(shown.calls).toContainEqual(['stop']);
+});
+
+test('an exporter that fails says so, and nothing downloads', async () => {
+  await showWindow({ contents: SEA_WITH_EXTRAS });
+  const downloads = catchDownloads();
+  fireEvent.click(within(openSettings()).getByRole('button', { name: 'Export…' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Rendered .mid' }));
+
+  await waitFor(() => {
+    expect(screen.getByText("Rendered couldn't be made.")).toBeTruthy();
+  });
+  expect(downloads.names).toEqual([]);
+});

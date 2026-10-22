@@ -1,4 +1,5 @@
 export type { EngineApi, PluginApi, ProgramApi } from './api';
+export type { AddedFile, AssetsApi } from './assets';
 export { START_MOUTH, defineBlock, mouthsOf } from './blocks';
 export type {
   BlockDefinition,
@@ -15,6 +16,7 @@ export type { BlockText } from './block-text';
 export type { ColorDefaults } from './colors';
 export type { BlockCtx, FoundStack, StartThreadOptions } from './ctx';
 export { definePlugin } from './define-plugin';
+export type { ExportCtx, ExporterDefinition } from './exporters';
 export type { PluginContents, TriggerDefinition, UpgradeStep } from './define-plugin';
 export type { Change, EditStep, LinkPlace, Position } from './edit-steps';
 export {
@@ -30,6 +32,7 @@ export {
   subtractFractions,
 } from './fraction';
 export type { Fraction } from './fraction';
+export type { Booking, EndReason, HeadlessRender, RenderOptions } from './headless-render';
 export type { PluginMemory } from './memory';
 export type { MessagesApi, SentMessage } from './messages';
 export type { PaletteDefinition } from './palettes';
@@ -65,7 +68,18 @@ export type {
   SlotValues,
   ValueOfSlot,
 } from './slots';
-export type { MayPause, Pause, RunResult, Signal, SignalRun, ThreadId, ThreadInfo } from './thread';
+export type {
+  MayPause,
+  Pause,
+  RunResult,
+  RunState,
+  Signal,
+  SignalRun,
+  ThreadId,
+  ThreadInfo,
+  ThreadStatus,
+} from './thread';
 export type { TextApi } from './text';
+export type { ToolDefinition, ToolProps, ToolsApi, ToolWindow, ToolWindowMode } from './tools';
 export type { Clock, TimeApi } from './time';
 export type { BaseValueTypeName, Value, ValueTypeDefinition, ValueTypeName } from './values';

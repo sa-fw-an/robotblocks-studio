@@ -25,13 +25,23 @@ const NO_API: PluginApi = {
   text: { find: notInThisTest },
   announce: notInThisTest,
   program: { read: notInThisTest, apply: notInThisTest, findSlotValues: notInThisTest },
-  engine: { trigger: notInThisTest, holdRunUntil: notInThisTest },
+  engine: {
+    trigger: notInThisTest,
+    holdRunUntil: notInThisTest,
+    renderHeadless: notInThisTest,
+    isRendering: notInThisTest,
+    status: notInThisTest,
+    listThreads: notInThisTest,
+    record: notInThisTest,
+  },
   time: {
     now: notInThisTest,
     toClockTime: notInThisTest,
     provideClock: notInThisTest,
     bookVisual: notInThisTest,
   },
+  tools: { open: notInThisTest },
+  assets: { store: notInThisTest, read: notInThisTest },
 };
 
 type GivenProps = Partial<

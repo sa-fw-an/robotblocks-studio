@@ -31,7 +31,7 @@ function makeMemorySettings(): UserSettings {
 }
 
 async function startPluginSet(presetId: string) {
-  const preset = findPreset(presetId);
+  const preset = findPreset(presetId, []);
   const base = await startTestBase(choosePlugins(preset, NO_CHANGES), [], {
     presetSettings: preset.settings,
   });

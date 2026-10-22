@@ -10,4 +10,6 @@ export type PluginMemory<
   shared?: Shared;
   // Thread-memory fields a new thread copies from the thread that started it (06 §5.1).
   copyFromStarter?: readonly string[];
+  // Thread-memory fields the Status tool shows for each running thread (06 §5.1).
+  showInStatus?: readonly string[];
 };

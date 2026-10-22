@@ -48,7 +48,8 @@ export function storedStageCard(memory: StageCardMemory): PlainObject {
   return { mode: memory.mode, place: { ...memory.place } };
 }
 
-function clamp(value: number, smallest: number, biggest: number): number {
+/** The value kept between smallest and biggest; when biggest is below smallest, smallest wins. */
+export function clamp(value: number, smallest: number, biggest: number): number {
   return Math.min(Math.max(value, smallest), Math.max(smallest, biggest));
 }
 

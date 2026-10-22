@@ -185,7 +185,11 @@
       "saveToFile": "Guardar en un archivo",
       "close": "Cerrar Mis proyectos",
       "plugins": "Complementos y perfiles…",
-      "shortcuts": "Atajos de teclado"
+      "shortcuts": "Atajos de teclado",
+      "export": "Exportar…",
+      "tools": "Herramientas…",
+      "savePreset": "Guardar como perfil…",
+      "openPreset": "Abrir perfil…"
     },
     "examples": {
       "title": "Ejemplos",
@@ -211,6 +215,48 @@
     "stageLeaveFullScreen": "Salir de pantalla completa",
     "stageHide": "Ocultar el escenario",
     "stageMoveHelp": "Las flechas mueven el escenario. Mayúsculas y las flechas cambian su tamaño.",
+    "tools": {
+      "rollUp": "Enrollar",
+      "rollDown": "Desenrollar",
+      "maximize": "Maximizar",
+      "restore": "Restaurar tamaño",
+      "dock": "Acoplar junto a los paneles laterales",
+      "undock": "Flotar sobre la ventana",
+      "close": "Cerrar",
+      "docked": "Herramientas acopladas",
+      "moveHelp": "Alt y las flechas mueven esta ventana. Alt, Mayúsculas y las flechas cambian su tamaño.",
+      "stopped": "Esta herramienta dejó de funcionar.",
+      "reopen": "Volver a abrir",
+      "closeQuestion": "¿Cerrar {tool} sin crear bloques?",
+      "closeYes": "Cerrar",
+      "closeNo": "Dejar abierta"
+    },
+    "export": {
+      "title": "Exportar",
+      "close": "Cerrar Exportar",
+      "working": "Creando {name}…",
+      "done": "{name} está listo.",
+      "failed": "No se pudo crear {name}."
+    },
+    "toolsList": {
+      "title": "Herramientas",
+      "close": "Cerrar Herramientas"
+    },
+    "presets": {
+      "saveTitle": "Guardar como perfil",
+      "openTitle": "Abrir perfil",
+      "close": "Cerrar",
+      "saveIntro": "Guarda los complementos activos como un archivo de perfil que puedes compartir con tu clase.",
+      "nameLabel": "Nombre del perfil",
+      "save": "Guardar perfil",
+      "untitled": "Mi perfil",
+      "saved": "{name} está guardado. Comparte el archivo con tu clase.",
+      "fileLabel": "Archivo de perfil",
+      "notPreset": "Este no es un archivo de perfil.",
+      "switchQuestion": "¿Cambiar a {name}? Tu proyecto sigue abierto.",
+      "switchYes": "Cambiar",
+      "switchNo": "Cancelar"
+    },
     "spaceWithOneBlock": "{space}, 1 bloque",
     "spaceWithBlocks": "{space}, {count} bloques",
     "shortcuts": {
@@ -417,7 +463,9 @@
       "missingPlugin": "Este bloque necesita un complemento que está apagado.",
       "needsNumber": "Esto necesita un número, pero recibió {value}.",
       "needsText": "Esto necesita texto, pero recibió {value}.",
-      "needsYesNo": "Esto necesita sí o no, pero recibió {value}."
+      "needsYesNo": "Esto necesita sí o no, pero recibió {value}.",
+      "runningBlock": "No se puede quitar un bloque que se está ejecutando.",
+      "tooManyEdits": "Este programa se cambió a sí mismo demasiadas veces."
     }
   },
   "plugins": {
