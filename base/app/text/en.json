@@ -73,6 +73,7 @@
   "window": {
     "languageName": "English",
     "direction": "ltr",
+    "palettesButton": "Palettes",
     "phone": {
       "bar": "Views",
       "views": "Main area",

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp, workspaceBlocks } from './app-page';
+import { openApp, paletteBlock, workspaceBlocks } from './app-page';
 
 // Reads browser storage itself, so the test knows the project really reached IndexedDB.
 function storedRepeatCount(page: Page): Promise<number> {
@@ -29,7 +29,7 @@ test('Autosave survives a tab crash (kill tab in Playwright, reopen)', async ({
   await openApp(page);
   await expect(workspaceBlocks(page)).toHaveCount(0);
 
-  await page.getByRole('button', { name: 'repeat 4', exact: true }).click();
+  await paletteBlock(page, 'repeat 4').click();
   await expect.poll(() => storedRepeatCount(page)).toBe(1);
   const session = await context.newCDPSession(page);
   const crashed = page.waitForEvent('crash');

@@ -200,7 +200,7 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
           openPlugins={plugins.open}
           saveStatus={<SaveStatusUnderTitle parts={parts} findText={findText} />}
           notices={<Notices parts={parts} findText={findText} />}
-          palettes={<PaletteBar editor={editor} />}
+          palettes={<PaletteBar editor={editor} userSettings={parts.userSettings} />}
           workspace={<Workspace editor={editor} />}
           isDragging={isDragging}
         />

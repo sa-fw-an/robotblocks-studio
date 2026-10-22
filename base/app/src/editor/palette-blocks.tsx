@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef } from 'react';
 import type { KeyboardEvent, PointerEvent as ReactPointerEvent } from 'react';
 import { useStore } from 'zustand';
 import { useStartAdding } from '../access/access-hooks';
@@ -41,7 +41,9 @@ function pressPaletteBlock(
   onDragStart: () => void,
 ): void {
   if (event.button !== 0) return;
-  const rect = event.currentTarget.getBoundingClientRect();
+  // Measured from the drawn block, not from its row, which is indented in the tree.
+  const picture = event.currentTarget.querySelector('.rbs-palette-frame') ?? event.currentTarget;
+  const rect = picture.getBoundingClientRect();
   // The grab is in world px, and the palette draws blocks at the block size (09 §8.1).
   const scale = editor.workspace.getState().blockScale;
   const grab = { x: (event.clientX - rect.left) / scale, y: (event.clientY - rect.top) / scale };
@@ -93,93 +95,54 @@ function PalettePicture(props: { layout: StackLayout; scale: number }) {
 type PaletteBlockProps = {
   editor: BlockEditor;
   fullName: string;
-  // Only one block of the list is in the Tab order at a time (08 §13.3).
+  // The row's own name in the tree; a block can sit in more than one palette.
+  rowKey: string;
+  // How deep the block sits in the palette tree: 3 under a plugin and a palette, 1 in search results.
+  level: number;
+  // Only one row of the tree is in the Tab order at a time (08 §13.3).
   isTabStop: boolean;
-  onFocus: () => void;
 };
 
-function PaletteBlock(props: PaletteBlockProps) {
+/** One block in the palette tree. Tap adds it, drag takes it out, Enter adds it at the focused spot (08 §5, §13.3). */
+export function PaletteBlock(props: PaletteBlockProps) {
   const { editor, fullName } = props;
   const startAdding = useStartAdding();
-  // A drag that ends on its own palette button also clicks it; that click must not add a second block.
+  // A drag that ends on its own palette row also clicks it; that click must not add a second block.
   const wasDragged = useRef(false);
   const layout = usePaletteLayout(editor, fullName);
   const scale = useStore(editor.workspace, (state) => state.blockScale);
   if (layout === undefined) return null;
   return (
-    <li>
-      <button
-        type="button"
-        className="rbs-palette-block"
+    <li
+      role="treeitem"
+      aria-level={props.level}
+      data-key={props.rowKey}
+      className="rbs-palette-block"
+      tabIndex={props.isTabStop ? 0 : -1}
+      onPointerDown={(event) => {
+        wasDragged.current = false;
+        pressPaletteBlock(editor, fullName, event, () => {
+          wasDragged.current = true;
+        });
+      }}
+      onClick={() => {
+        if (!wasDragged.current) addToView(editor, fullName);
+        wasDragged.current = false;
+      }}
+      onKeyDown={(event: KeyboardEvent) => {
+        // Enter adds the block at the focused spot, in keyboard move mode (08 §13.3 "P").
+        if (event.key !== 'Enter') return;
+        event.preventDefault();
+        startAdding(fullName);
+      }}
+    >
+      <span
+        className="rbs-palette-frame"
         style={{ width: layout.width * scale, height: layout.height * scale }}
-        tabIndex={props.isTabStop ? 0 : -1}
-        onFocus={props.onFocus}
-        onPointerDown={(event) => {
-          wasDragged.current = false;
-          pressPaletteBlock(editor, fullName, event, () => {
-            wasDragged.current = true;
-          });
-        }}
-        onClick={() => {
-          if (!wasDragged.current) addToView(editor, fullName);
-          wasDragged.current = false;
-        }}
-        onKeyDown={(event) => {
-          // Enter adds the block at the focused spot, in keyboard move mode (08 §13.3 "P").
-          if (event.key !== 'Enter') return;
-          event.preventDefault();
-          startAdding(fullName);
-        }}
       >
         <PalettePicture layout={layout} scale={scale} />
-        <span className="rbs-palette-name">{paletteBlockName(layout)}</span>
-      </button>
+      </span>
+      <span className="rbs-palette-name">{paletteBlockName(layout)}</span>
     </li>
-  );
-}
-
-// Arrow keys step through the blocks and stop at either end; Home and End jump there (08 §13.3).
-const STEP_BY_KEY: Record<string, number> = {
-  ArrowDown: 1,
-  ArrowRight: 1,
-  ArrowUp: -1,
-  ArrowLeft: -1,
-};
-
-function findNextIndex(key: string, index: number, count: number): number | undefined {
-  if (key === 'Home') return 0;
-  if (key === 'End') return count - 1;
-  const step = STEP_BY_KEY[key];
-  if (step === undefined) return undefined;
-  return Math.min(count - 1, Math.max(0, index + step));
-}
-
-type PaletteBlockListProps = { editor: BlockEditor; blocks: string[]; label: string | undefined };
-
-/** The chosen palette's blocks: one Tab stop, where arrow keys choose a block and Enter adds it (08 §13.3 "P"). */
-export function PaletteBlockList({ editor, blocks, label }: PaletteBlockListProps) {
-  const [focusIndex, setFocusIndex] = useState(0);
-  const list = useRef<HTMLUListElement>(null);
-  function moveFocus(event: KeyboardEvent): void {
-    const next = findNextIndex(event.key, focusIndex, blocks.length);
-    if (next === undefined) return;
-    event.preventDefault();
-    setFocusIndex(next);
-    list.current?.querySelectorAll<HTMLElement>('.rbs-palette-block')[next]?.focus();
-  }
-  return (
-    <ul ref={list} className="rbs-palette-blocks" aria-label={label} onKeyDown={moveFocus}>
-      {blocks.map((fullName, index) => (
-        <PaletteBlock
-          key={fullName}
-          editor={editor}
-          fullName={fullName}
-          isTabStop={index === focusIndex}
-          onFocus={() => {
-            setFocusIndex(index);
-          }}
-        />
-      ))}
-    </ul>
   );
 }

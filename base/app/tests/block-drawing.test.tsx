@@ -30,7 +30,7 @@ const everyShape = makeToyProject(
 );
 
 function workspace(): HTMLElement {
-  return screen.getByRole('tree');
+  return screen.getByRole('tree', { name: /^Blocks/ });
 }
 
 test('all six shapes draw as blocks with their labels and slot values', async () => {

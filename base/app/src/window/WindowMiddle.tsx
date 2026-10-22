@@ -2,6 +2,7 @@ import type { Registry } from '@rbs/kernel';
 import type { ReactNode } from 'react';
 import { listPieces } from './piece-order';
 import type { PlacedPiece } from './piece-order';
+import { PaletteSpace } from './PaletteSpace';
 import { PieceTabs } from './PieceTabs';
 import type { PieceParts } from './PieceView';
 import { StageCard } from './StageCard';
@@ -30,21 +31,6 @@ function SidePanels({ pieces, parts, phoneStatusBar }: SidePanelsProps): ReactNo
   );
 }
 
-// On a phone this is the drawer the bottom bar opens (08 §13.2).
-function PaletteSpace({ palettes, label }: { palettes: ReactNode; label: string }): ReactNode {
-  return (
-    <section
-      id="rbs-palette-bar"
-      className="rbs-palette-bar"
-      aria-label={label}
-      data-space
-      tabIndex={-1}
-    >
-      {palettes}
-    </section>
-  );
-}
-
 type WindowMiddleProps = {
   registry: Pick<Registry, 'pieces'>;
   parts: PieceParts;
@@ -67,7 +53,7 @@ export function WindowMiddle({
   const { findText } = parts;
   return (
     <div className="rbs-middle">
-      <PaletteSpace palettes={palettes} label={findText('window.spaces.palettes')} />
+      <PaletteSpace palettes={palettes} userSettings={userSettings} findText={findText} />
       <main
         id="rbs-workspace"
         className="rbs-workspace"

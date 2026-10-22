@@ -22,14 +22,6 @@ export async function showView(page: Page, name: 'Blocks' | 'Stage' | 'Panels'):
   await bottomBar(page).getByRole('tab', { name }).tap();
 }
 
-/** The palette block button for a block label, like "forward 100". */
-export function paletteBlock(page: Page, name: string): Locator {
-  return page.getByRole('navigation', { name: 'Palettes', exact: true }).getByRole('button', {
-    name,
-    exact: true,
-  });
-}
-
 /** Taps the middle of an element, as a finger would. */
 export async function tap(page: Page, target: Locator): Promise<void> {
   const at = await middleOf(target);

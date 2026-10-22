@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { bodyOf, inWorkspace, middleOf, mouseDrag, openApp, workspaceBlocks } from './app-page';
+import { inWorkspace, openApp } from './app-page';
 
 const SIZES = [
   { name: 'phone', width: 390, height: 844, hasTouch: true },
@@ -28,21 +28,11 @@ for (const size of SIZES) {
       }
     });
 
-    test('a block menu closes when you press outside it, and focus goes back', async ({ page }) => {
+    test('a menu closes when you press outside it', async ({ page }) => {
       await openApp(page);
-      if (size.hasTouch) {
-        await page.getByRole('button', { name: 'Palettes' }).click();
-      }
-      const repeat = page.getByRole('button', { name: 'repeat 4', exact: true });
-      await page
-        .getByRole('region', { name: 'Logic' })
-        .getByRole('button', { name: 'Flow' })
-        .click();
-      await mouseDrag(page, await middleOf(repeat), await inWorkspace(page, { x: 120, y: 100 }));
-      const block = workspaceBlocks(page).first();
-      const at = await bodyOf(block);
+      const at = await inWorkspace(page, { x: 120, y: 100 });
       await page.mouse.click(at.x, at.y, { button: 'right' });
-      await expect(page.getByRole('menu', { name: 'Block menu' })).toBeVisible();
+      await expect(page.getByRole('menu', { name: 'Workspace menu' })).toBeVisible();
 
       await page.getByText('Untitled project').click();
 

@@ -27,7 +27,9 @@ test('the workspace is one Tab stop that lands on the first block', async () => 
 
   expect(focusedLabel()).toBe('start, start, block 1 of 1');
   await user.tab();
-  expect(screen.getByRole('tree').contains(document.activeElement)).toBe(false);
+  expect(screen.getByRole('tree', { name: /^Blocks/ }).contains(document.activeElement)).toBe(
+    false,
+  );
 });
 
 test('arrow keys walk into the stack and out again', async () => {

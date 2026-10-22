@@ -197,7 +197,6 @@
 
 .rbs-square-button:focus-visible,
 .rbs-menu button:focus-visible,
-.rbs-chip:focus-visible,
 .rbs-palette-block:focus-visible,
 .rbs-search:focus-visible {
   outline: 3px solid var(--ui-focus);
@@ -265,57 +264,110 @@
 }
 
 .rbs-search {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 8px;
   border: 1px solid var(--ui-border);
-  border-radius: 6px;
+  border-radius: var(--control-radius, 8px);
   background: var(--ui-bg);
   color: var(--ui-text);
 }
 
-.rbs-palette-group h2 {
-  margin: 4px 0;
-  color: var(--ui-muted);
-  font-size: 12px;
-}
-
-.rbs-chips {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-}
-
-/* A chip is drawn in its palette's block colour, so its words take the block words' colour. */
-.rbs-palettes .rbs-chip {
-  min-height: 32px;
-  border: 2px solid transparent;
-  border-radius: 6px;
-  color: var(--block-text);
-}
-
-.rbs-chip[aria-pressed='true'] {
-  outline: 2px solid var(--ui-text);
-}
-
-.rbs-palette-blocks {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+/* The palette tree: plugins open to palettes, palettes open to blocks (08 §5). */
+.rbs-palette-tree,
+.rbs-palette-tree ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Rows show at once when a row opens, with a short fade; nothing changes height on its own. */
+.rbs-palette-tree [role='treeitem'] {
+  animation: rbs-fade-in var(--motion-fast) var(--ease-out);
+}
+
+@keyframes rbs-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Each row says its depth with aria-level, so the indent follows it. */
+.rbs-palette-tree [aria-level='2'] {
+  padding-inline-start: 16px;
+}
+
+.rbs-palette-tree [aria-level='3'] {
+  padding-inline-start: 32px;
+}
+
+.rbs-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 4px 8px;
+  border-radius: var(--control-radius, 8px);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color var(--motion-fast) var(--ease-out);
+}
+
+.rbs-tree-row:hover {
+  background: color-mix(in srgb, var(--ui-accent) 8%, transparent);
+}
+
+.rbs-tree-row[aria-level='1'] {
+  color: var(--ui-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* A small arrow: pointing along the line when closed, down when open. */
+.rbs-tree-arrow {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline: 4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+
+.rbs-tree-arrow:dir(rtl) {
+  transform: rotate(135deg);
+}
+
+.rbs-tree-row[aria-expanded='true'] > .rbs-tree-arrow {
+  transform: rotate(45deg);
+}
+
+.rbs-tree-swatch {
+  width: 14px;
+  height: 14px;
+  border: 2px solid transparent;
+  border-radius: var(--badge-radius, 6px);
+}
+
+.rbs-tree-row:focus-visible {
+  outline: 3px solid var(--ui-focus);
+  outline-offset: -3px;
+}
+
 /* The palette list keeps normal scrolling; a block drag starts only after the pointer moves (08 §13.1). */
 .rbs-palette-block {
   position: relative;
-  padding: 0;
-  border: 0;
-  background: none;
+  padding-block: 5px;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
+}
+
+.rbs-palette-frame {
+  position: relative;
+  display: block;
 }
 
 .rbs-palette-picture {

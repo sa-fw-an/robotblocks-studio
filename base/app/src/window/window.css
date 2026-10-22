@@ -240,6 +240,19 @@ body {
   border-inline-end: 1px solid var(--ui-border);
 }
 
+/* Folded, the palette bar is a thin strip with just its button (09 §3.3). */
+.rbs-palette-fold {
+  margin: 0.25rem;
+}
+
+.rbs-palette-bar[data-closed] {
+  width: auto;
+}
+
+.rbs-palette-bar[data-closed] .rbs-palettes {
+  display: none;
+}
+
 .rbs-workspace {
   position: relative;
   flex: 1;

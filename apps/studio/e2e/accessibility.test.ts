@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { chooseProjectAction, openApp, workspace } from './app-page';
+import { chooseProjectAction, openApp, paletteBlock, workspace } from './app-page';
 
 const SERIOUS = ['serious', 'critical'];
 
@@ -27,7 +27,7 @@ for (const theme of ['Light', 'Dark', 'High contrast']) {
   test(`${DONE_WHEN} (main screen with blocks, ${theme})`, async ({ page }) => {
     await openApp(page);
     await chooseTheme(page, theme);
-    await page.getByRole('button', { name: 'repeat 4', exact: true }).click();
+    await paletteBlock(page, 'repeat 4').click();
     await expect(workspace(page).getByRole('treeitem')).toHaveCount(1);
 
     expect(await seriousFailures(page)).toEqual([]);
@@ -61,7 +61,7 @@ test(`${DONE_WHEN} (plugins screen with a question)`, async ({ page }) => {
 
 test(`${DONE_WHEN} (an open picker)`, async ({ page }) => {
   await openApp(page);
-  await page.getByRole('button', { name: 'repeat 4', exact: true }).click();
+  await paletteBlock(page, 'repeat 4').click();
   await workspace(page).getByRole('button', { name: 'times: 4' }).click();
   await expect(page.getByRole('dialog', { name: 'times' })).toBeVisible();
 
