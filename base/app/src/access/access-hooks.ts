@@ -4,7 +4,7 @@ import { useStore } from 'zustand';
 import type { BlockId } from '@rbs/plugin-api';
 import type { Spot } from '../spots';
 import { useAccess } from './access-provider';
-import { listMouths, sortStacks } from './block-places';
+import { listMouths } from './block-places';
 import type { Focus } from './block-tree';
 import { describeBlock, describeSlot } from './block-words';
 import type { Moving } from './edit-rules';
@@ -79,7 +79,7 @@ export function useWorkspaceTree() {
 /** Props for the element around one stack: a named group in the tree (08 §14). */
 export function useStackGroup(top: BlockId) {
   const { state } = useAccess();
-  const number = sortStacks(state.project.stacks).findIndex((stack) => stack.top === top) + 1;
+  const number = state.stackNumbers.get(top) ?? 0;
   return { role: 'group', 'aria-label': fillWords(state.findText('access.stack'), { number }) };
 }
 
