@@ -14,6 +14,13 @@ const PRESET_AND_PLUGIN = SHIPPED_PRESETS.flatMap((preset) =>
   CATALOG_INFOS.map((info) => ({ preset, plugin: info.name })),
 );
 
+// Studio lists plugins other lanes are still building; the Kernel turns those off (03 §10.2).
+function notInCatalog(preset: Preset) {
+  return preset.plugins
+    .filter((plugin) => !CATALOG_INFOS.some((info) => info.name === plugin))
+    .map((plugin) => ({ plugin, reason: 'notInCatalog' }));
+}
+
 function pluginsOn(base: Base): string[] {
   return base.kernel.plugins.map(({ info }) => info.name);
 }
@@ -36,9 +43,11 @@ test.each(SHIPPED_PRESETS)(
   'the $id preset loads all its plugins, with none turned off',
   async (preset) => {
     const base = await startPreset(preset);
+    const missing = notInCatalog(preset);
+    const built = preset.plugins.filter((plugin) => !missing.some((off) => off.plugin === plugin));
 
-    expect(base.kernel.turnedOff).toEqual([]);
-    expect(pluginsOn(base)).toEqual(expect.arrayContaining(preset.plugins));
+    expect(base.kernel.turnedOff).toEqual(missing);
+    expect(pluginsOn(base)).toEqual(expect.arrayContaining(built));
   },
 );
 
@@ -57,7 +66,7 @@ test.each(PRESET_AND_PLUGIN)(
     const flipped = await flipWithRebuild(base, preset, plugin);
 
     expect(pluginsOn(flipped).includes(plugin)).toBe(!wasOn);
-    expect(flipped.kernel.turnedOff).toEqual([]);
+    expect(flipped.kernel.turnedOff).toEqual(notInCatalog(preset));
     expect(flipped.program.read().blocks).toBe(blocks);
   },
 );
