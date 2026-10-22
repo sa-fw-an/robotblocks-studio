@@ -62,6 +62,27 @@ test('tie keeps notes of different pitches apart, each booked and told at its ow
   expect(world.sent.map((sent) => sent.runTime)).toEqual([0, QUARTER_SECONDS]);
 });
 
+test("known limit: blocks inside a tie run at the tie's start, and only its notes wait", () => {
+  const timesSeen: number[] = [];
+  const world = makeFakeWorld({
+    mouths: [
+      function* (ctx) {
+        yield* runInside(note, ctx, { value: '1/4' });
+        timesSeen.push(ctx.now());
+        yield* runInside(note, ctx, { value: '1/4' });
+        return undefined;
+      },
+      mouthOf([pitch, { pitch: SOL_4 }]),
+      mouthOf([pitch, { pitch: LA_4 }]),
+    ],
+  });
+
+  runBlock(tie, world);
+
+  expect(timesSeen).toEqual([0]);
+  expect(world.sound.notes.map((booking) => booking.at)).toEqual([0, QUARTER_SECONDS]);
+});
+
 test('a tie inside a tie joins all the notes as one tie', () => {
   const world = makeFakeWorld({
     mouths: [
