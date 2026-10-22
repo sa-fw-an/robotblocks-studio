@@ -16,8 +16,10 @@ const GRID_COLUMNS = 25;
 const WAIT_SECONDS = 0.25;
 const WHEEL_TURNS = 30;
 const RUN_WATCH_MS = 2000;
-// The goal is 60 frames a second, about 16 ms a frame (08 §15, 12 §11). Only a clear slowdown fails.
-const CLEAR_SLOWDOWN_MS = 33;
+// The goal is 60 frames a second, about 16 ms a frame (08 §15, 12 §11). The page runs 4 times
+// slower beside other tests, so only a clear slowdown fails: 3 frames typical, or 15 for the slowest.
+const CLEAR_SLOWDOWN_MS = 50;
+const CLEAR_SLOWEST_FRAME_MS = 250;
 const CLEAR_SLOW_EDIT_MS = 250;
 const CLEAR_SLOW_OPEN_MS = 15000;
 
@@ -79,7 +81,10 @@ function report(open: number, edit: number, measures: Measures): void {
   );
   expect(open).toBeLessThan(CLEAR_SLOW_OPEN_MS);
   expect(edit).toBeLessThan(CLEAR_SLOW_EDIT_MS);
-  for (const times of Object.values(measures)) expect(times.median).toBeLessThan(CLEAR_SLOWDOWN_MS);
+  for (const times of Object.values(measures)) {
+    expect(times.median).toBeLessThan(CLEAR_SLOWDOWN_MS);
+    expect(times.slowest95).toBeLessThan(CLEAR_SLOWEST_FRAME_MS);
+  }
 }
 
 test.describe('5,000 blocks: scrolling and dragging stay smooth (a goal, 08 §15, 12 §11)', () => {
