@@ -93,3 +93,26 @@ for (const viewport of VIEWPORTS) {
     }
   });
 }
+
+test('a press on an inner wedge, in a corner of the square around the middle, picks it', async ({
+  page,
+}) => {
+  await openApp(page);
+  await openTestProject(page, 'every-picker.json');
+  await expect(page.getByRole('dialog', { name: 'My Projects' })).toBeHidden();
+  await workspace(page)
+    .getByRole('button', { name: /^colour: / })
+    .focus();
+  await page.keyboard.press('Enter');
+  const wheel = page.locator('.rbs-picker-panel .rbs-wheel');
+  const box = await wheel.boundingBox();
+  const viewBox = await wheel.locator('svg').getAttribute('viewBox');
+  if (box === null || viewBox === null) throw new Error('The wheel is not on the page');
+  // Just outside the middle's 84 px, up and to the right: the inner ring's second wedge.
+  const scale = box.width / Number(viewBox.split(' ')[2]);
+  const reach = (84 + 10) * Math.SQRT1_2 * scale;
+  await page.mouse.click(box.x + box.width / 2 + reach, box.y + box.height / 2 - reach);
+
+  const innerWedges = wheel.getByRole('radiogroup').first().getByRole('radio');
+  await expect(innerWedges.nth(1)).toHaveAttribute('aria-checked', 'true');
+});
