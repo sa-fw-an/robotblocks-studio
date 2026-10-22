@@ -1,0 +1,69 @@
+import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
+import type { HeadlessRender, Project } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import contents from '../main';
+import info from '../plugin';
+import type { ScoreService } from '../services';
+
+const EMPTY_PROJECT: Project = {
+  format: 1,
+  id: 'p',
+  title: 'Quiet',
+  created: '',
+  modified: '',
+  app: '',
+  plugins: [],
+  settings: {},
+  pluginData: {},
+  assets: [],
+  stacks: [],
+  blocks: {},
+};
+
+// A plugin's tests may not import another plugin, so `music` is an empty stand-in (03 §13).
+const musicStandIn = {
+  info: {
+    name: 'music',
+    version: 1,
+    api: PLUGIN_API_VERSION,
+    title: '',
+    description: '',
+    needs: [],
+  },
+  load: () => Promise.resolve({}),
+};
+
+function startWithOnlyItsNeeds() {
+  return startPlugins({
+    catalog: [musicStandIn, { info, load: () => Promise.resolve(contents) }],
+    chosen: ['music', info.name],
+    base: makeBaseStandIns(),
+    reportError: (error) => {
+      throw error;
+    },
+  });
+}
+
+const EMPTY_RENDER: HeadlessRender = {
+  bookings: [],
+  messages: [],
+  endReason: 'finished',
+  endTime: 0,
+};
+
+test('the plugin loads and starts with only its needs, and its score service reads a render', async () => {
+  const kernel = await startWithOnlyItsNeeds();
+  const score = kernel.apiFor(info.name).services.get<ScoreService>('score');
+
+  expect(kernel.turnedOff).toEqual([]);
+  expect(score.read(EMPTY_PROJECT, EMPTY_RENDER)).toEqual({ title: 'Quiet', tempo: 90, parts: [] });
+});
+
+test('stopping the plugin leaves nothing behind', async () => {
+  const kernel = await startWithOnlyItsNeeds();
+
+  kernel.stopPlugins();
+
+  for (const added of Object.values(kernel.registry)) expect(added.size).toBe(0);
+});

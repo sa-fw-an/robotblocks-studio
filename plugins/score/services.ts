@@ -1,0 +1,61 @@
+import type { Fraction, HeadlessRender, Project } from '@rbs/plugin-api';
+
+/** A written pitch: a letter `C` to `B`, how many semitones it is raised (1) or lowered (-1), and its octave, where C4 is middle C. */
+export type ScorePitch = { step: string; alter: number; octave: number };
+
+/** A drum as sheet music writes it: its standard short name, like `sn` for a snare drum, and its line on a drum staff. */
+export type ScoreDrum = { shortName: string; step: string; octave: number };
+
+/** Notes played in the time of fewer, like 3 in the time of 2. `place` says where in the group this note is. */
+export type ScoreTuplet = {
+  actual: number;
+  normal: number;
+  place: 'first' | 'middle' | 'last' | 'only';
+};
+
+/** One note head (or rest) as it is written. A played note that no single note head can show is written as several, tied. */
+export type WrittenNote = {
+  // Empty in both lists: a rest.
+  pitches: ScorePitch[];
+  drums: ScoreDrum[];
+  // The note head's value: 1 is a whole note, 1/4 a quarter note. Always one over a power of two.
+  value: Fraction;
+  dots: number;
+  // How long it really lasts, in whole notes, after dots and tuplets.
+  length: Fraction;
+  isTiedToNext: boolean;
+  tuplet?: ScoreTuplet;
+};
+
+/** One bar of a part. */
+export type ScoreMeasure = { notes: WrittenNote[] };
+
+/** A key signature: `fifths` counts sharps (more than 0) or flats (less than 0). */
+export type ScoreKey = { tonic: { step: string; alter: number }; mode: string; fifths: number };
+
+/** A time signature, like 3 beats of 1/4. */
+export type ScoreMeter = { beatsPerBar: number; beatValue: Fraction };
+
+/** The pitches or the drums of one thread, as one staff. */
+export type ScorePart = {
+  // The thread's name, from its Start block; empty when it has none.
+  name: string;
+  clef: 'treble' | 'bass' | 'percussion';
+  key: ScoreKey;
+  meter: ScoreMeter;
+  measures: ScoreMeasure[];
+};
+
+/** A project's music as sheet music: one part for each thread's pitches, and one for its drums. */
+export type Score = {
+  title: string;
+  // Quarter notes per minute at the start.
+  tempo: number;
+  parts: ScorePart[];
+};
+
+/** The `score` service: reads what a headless render played as sheet music, for the sheet music exporters (11 §6.2). */
+export type ScoreService = {
+  /** Turns the `music.notePlayed` messages of a render of this project into a score. */
+  read(project: Project, render: HeadlessRender): Score;
+};
