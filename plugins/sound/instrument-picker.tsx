@@ -27,10 +27,8 @@ function instrumentWord(api: PluginApi, instrument: string): string {
   return text === instrument ? instrument : api.text.find(`instruments.${text}`);
 }
 
-// A preview plays at once: a run time already past plays now (07 §4.3).
 function previewInstrument(api: PluginApi, instrument: string): void {
-  const runTimeNow = api.time.now() - api.time.toClockTime(0);
-  findSound(api).play({ ...PREVIEW, instrument, at: runTimeNow });
+  findSound(api).playNow({ ...PREVIEW, instrument });
 }
 
 function makeRings(api: PluginApi, family: Family, picked: string | undefined): WheelRing[] {

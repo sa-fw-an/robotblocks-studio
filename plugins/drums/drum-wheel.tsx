@@ -20,18 +20,11 @@ function listFor(pickerOptions: PlainObject): 'drums' | 'effects' {
 }
 
 function playPreview(api: PluginApi, sound: KitSound): void {
-  const soundService = api.services.get<SoundService>('sound');
-  const instrument = instrumentName(sound);
-  void soundService.load([instrument]).then(() => {
-    // The run time of "now": a booking that isn't ahead of the clock plays at once (07 §4.4).
-    const runTimeNow = api.time.now() - api.time.toClockTime(0);
-    soundService.hit({
-      channel: PREVIEW_CHANNEL,
-      instrument,
-      at: runTimeNow,
-      length: PREVIEW_SECONDS,
-      volume: PREVIEW_VOLUME,
-    });
+  api.services.get<SoundService>('sound').hitNow({
+    channel: PREVIEW_CHANNEL,
+    instrument: instrumentName(sound),
+    length: PREVIEW_SECONDS,
+    volume: PREVIEW_VOLUME,
   });
 }
 

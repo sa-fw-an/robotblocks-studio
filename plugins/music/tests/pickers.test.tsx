@@ -4,7 +4,7 @@ import type { PickerProps, PlainValue, WheelProps } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import { NoteValueWheel } from '../slots/note-value-wheel';
 import { PitchWheel } from '../slots/pitch-wheel';
-import { CLOCK_NOW, makeFakeApi, OFFSET } from './fake-api';
+import { makeFakeApi } from './fake-api';
 
 afterEach(cleanup);
 
@@ -82,7 +82,8 @@ test('picking a wedge changes one part of the pitch and plays it at once through
 
   expect(text).toBe('la 4');
   expect(wheelOf(shown).rings[0]?.picked).toBe('la');
-  expect(sound.notes).toMatchObject([{ hz: 440, at: CLOCK_NOW - OFFSET, length: 0.5 }]);
+  expect(sound.previewNotes).toMatchObject([{ hz: 440, length: 0.5 }]);
+  expect(sound.notes).toEqual([]);
 });
 
 test('the pitch wheel reads typed pitches and hertz', () => {

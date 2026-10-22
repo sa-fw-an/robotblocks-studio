@@ -72,15 +72,8 @@ test('picking a drum previews it and plays a hit of it through the sound service
   await Promise.resolve();
 
   expect(previews).toEqual(['snare']);
-  expect(record.loads).toEqual([['drums.snare']]);
-  expect(record.hits).toMatchObject([{ instrument: 'drums.snare', channel: 'drums.picker' }]);
-});
-
-test('a drum preview is booked at the run time of now, like the pitch and instrument previews', async () => {
-  const { record } = await showDrumWheel({ list: 'drums' });
-
-  fireEvent.click(screen.getByRole('button', { name: 'snare drum' }));
-  await Promise.resolve();
-
-  expect(record.hits).toMatchObject([{ at: 6 }]);
+  expect(record.previewHits).toMatchObject([
+    { instrument: 'drums.snare', channel: 'drums.picker' },
+  ]);
+  expect(record.hits).toEqual([]);
 });
