@@ -1,0 +1,53 @@
+import { exportProject } from '@rbs/app';
+import { definePlugin } from '@rbs/plugin-api';
+import type { NoteBooking, SoundService } from '../../../plugins/sound/services';
+import { makeTestPlugin, openProject, readTestFile, startTestBase } from './test-base';
+
+// A sound plugin that records each sound in a render, as the real one does, but needs no audio (07 §13.2).
+const recordingSound = definePlugin({
+  start(api) {
+    const record = (name: string, at: number, data: NoteBooking | object) => {
+      if (api.engine.isRendering()) api.engine.record(name, at, { ...data });
+    };
+    const sound: SoundService = {
+      registerInstrument: () => undefined,
+      listInstruments: () => [],
+      listTunedInstruments: () => [],
+      load: () => Promise.resolve({ failed: [] }),
+      play: (note) => {
+        record('sound.note', note.at, note);
+      },
+      hit: (hit) => {
+        record('sound.hit', hit.at, hit);
+      },
+      setMasterVolume: () => undefined,
+      playNow: () => undefined,
+      hitNow: () => undefined,
+      silence: () => undefined,
+    };
+    api.services.provide('sound', sound);
+  },
+});
+
+const SHEET_MUSIC_PLUGINS = ['logic', 'music', 'drums', 'score'];
+
+/** Exports a project file from `projects/` with one exporter, by full name, and gives back the text. */
+export async function exportSheetMusic(projectFile: string, exporter: string): Promise<string> {
+  const sound = makeTestPlugin('sound', [], recordingSound);
+  const exporterPlugin = exporter.split('.')[0] ?? exporter;
+  const base = await startTestBase([...SHEET_MUSIC_PLUGINS, exporterPlugin], [sound]);
+  openProject(base, readTestFile(`projects/${projectFile}`));
+  const file = await exportProject(
+    {
+      kernel: base.kernel,
+      readProject: () => base.program.read(),
+      lastSeed: () => 1,
+      stopRun: () => {
+        base.engine.stop();
+      },
+    },
+    exporter,
+    'Untitled',
+  );
+  return new TextDecoder().decode(file.bytes);
+}

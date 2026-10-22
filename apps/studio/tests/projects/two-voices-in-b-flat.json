@@ -1,0 +1,361 @@
+{
+  "format": 1,
+  "id": "p_sheetflatkey",
+  "title": "Two voices in B flat",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.3.0",
+  "plugins": [
+    {
+      "name": "logic",
+      "version": 1
+    },
+    {
+      "name": "music",
+      "version": 2
+    }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    {
+      "top": "s23",
+      "x": 20,
+      "y": 20
+    },
+    {
+      "top": "s36",
+      "x": 360,
+      "y": 20
+    }
+  ],
+  "blocks": {
+    "c1": {
+      "name": "music.set-key",
+      "slots": {
+        "key": "Bb",
+        "mode": "major"
+      },
+      "next": "c2"
+    },
+    "c2": {
+      "name": "music.set-meter",
+      "slots": {
+        "beats": 3,
+        "value": "1/4"
+      },
+      "next": "c3"
+    },
+    "c3": {
+      "name": "music.set-tempo",
+      "slots": {
+        "bpm": 100,
+        "beat-value": "1/4"
+      },
+      "next": "n5"
+    },
+    "p4": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "Bb",
+          "octave": 4
+        }
+      }
+    },
+    "n5": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "p4"
+      },
+      "next": "n7"
+    },
+    "p6": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 5
+        }
+      }
+    },
+    "n7": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/8"
+      },
+      "inside": {
+        "do": "p6"
+      },
+      "next": "n9"
+    },
+    "p8": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "re",
+          "octave": 5
+        }
+      }
+    },
+    "n9": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/8"
+      },
+      "inside": {
+        "do": "p8"
+      },
+      "next": "n11"
+    },
+    "p10": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "mib",
+          "octave": 5
+        }
+      }
+    },
+    "n11": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "p10"
+      },
+      "next": "n13"
+    },
+    "p12": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "fa",
+          "octave": 5
+        }
+      }
+    },
+    "n13": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/2"
+      },
+      "inside": {
+        "do": "p12"
+      },
+      "next": "n15"
+    },
+    "r14": {
+      "name": "music.rest"
+    },
+    "n15": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/8"
+      },
+      "inside": {
+        "do": "r14"
+      },
+      "next": "n17"
+    },
+    "p16": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "Eb",
+          "octave": 5
+        }
+      }
+    },
+    "n17": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/8"
+      },
+      "inside": {
+        "do": "p16"
+      },
+      "next": "n20"
+    },
+    "p18": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "re",
+          "octave": 5
+        }
+      },
+      "next": "p19"
+    },
+    "p19": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "fa",
+          "octave": 5
+        }
+      }
+    },
+    "n20": {
+      "name": "music.note",
+      "slots": {
+        "value": "3/4"
+      },
+      "inside": {
+        "do": "p18"
+      },
+      "next": "n22"
+    },
+    "p21": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "Bb",
+          "octave": 4
+        }
+      }
+    },
+    "n22": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "p21"
+      }
+    },
+    "s23": {
+      "name": "logic.start",
+      "slots": {
+        "name": "Melody"
+      },
+      "inside": {
+        "do": "c1"
+      }
+    },
+    "c24": {
+      "name": "music.set-key",
+      "slots": {
+        "key": "Bb",
+        "mode": "major"
+      },
+      "next": "c25"
+    },
+    "c25": {
+      "name": "music.set-meter",
+      "slots": {
+        "beats": 3,
+        "value": "1/4"
+      },
+      "next": "n27"
+    },
+    "p26": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "Bb",
+          "octave": 2
+        }
+      }
+    },
+    "n27": {
+      "name": "music.note",
+      "slots": {
+        "value": "3/4"
+      },
+      "inside": {
+        "do": "p26"
+      },
+      "next": "n29"
+    },
+    "p28": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "Eb",
+          "octave": 3
+        }
+      }
+    },
+    "n29": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/2"
+      },
+      "inside": {
+        "do": "p28"
+      },
+      "next": "n31"
+    },
+    "p30": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "fa",
+          "octave": 2
+        }
+      }
+    },
+    "n31": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "p30"
+      },
+      "next": "n33"
+    },
+    "p32": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "Bb",
+          "octave": 2
+        }
+      }
+    },
+    "n33": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/2"
+      },
+      "inside": {
+        "do": "p32"
+      },
+      "next": "n35"
+    },
+    "p34": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "fa",
+          "octave": 3
+        }
+      }
+    },
+    "n35": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/2"
+      },
+      "inside": {
+        "do": "p34"
+      }
+    },
+    "s36": {
+      "name": "logic.start",
+      "slots": {
+        "name": "Bass"
+      },
+      "inside": {
+        "do": "c24"
+      }
+    }
+  }
+}
