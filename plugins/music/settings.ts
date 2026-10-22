@@ -1,14 +1,21 @@
 import type { SettingDefinition } from '@rbs/plugin-api';
 import { KEY_NAMES, MODE_NAMES } from './scales';
 
+// Every tempo, from a setting, a slot or a plugged block, is kept to 1–1000 quarter notes per minute (07 §7).
+export const LOWEST_TEMPO = 1;
+export const HIGHEST_TEMPO = 1000;
+export const DEFAULT_TEMPO = 90;
+// A thread's volume, 0 to 100, until a volume block changes it (11 §5.5).
+export const DEFAULT_VOLUME = 50;
+
 // The starting values a thread uses until a block changes them (11 §5.5).
 export const TEMPO_SETTING = {
   name: 'tempo',
   label: 'music.settings.tempo.label',
   scope: 'project',
   type: 'number',
-  default: 90,
-  rules: { min: 1, max: 1000 },
+  default: DEFAULT_TEMPO,
+  rules: { min: LOWEST_TEMPO, max: HIGHEST_TEMPO },
 } satisfies SettingDefinition;
 
 export const METER_SETTING = {

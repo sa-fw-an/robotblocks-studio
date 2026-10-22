@@ -1,6 +1,6 @@
 # RobotBlocks Studio: rules for every agent
 
-RobotBlocks Studio is a fresh rebuild of Music Blocks v3: you snap blocks together to make music and drawings, in the browser. The base is small and every feature is a plugin. Step 0 (the setup) is done. The app itself isn't built yet. The plan is in `docs/`.
+RobotBlocks Studio is a fresh rebuild of Music Blocks v3: you snap blocks together to make music and drawings, in the browser. The base is small and every feature is a plugin. Steps 0 to 3, the first release, are built: the base, the block editor, saving and offline use, and the logic, sound, music, drums, stage and turtle plugins. The plan is in `docs/`.
 
 **The owner of this project is learning to code.** They read and review every change. Write code a beginner can follow from top to bottom. When in doubt, choose the plainer way.
 
@@ -15,7 +15,7 @@ RobotBlocks Studio is a fresh rebuild of Music Blocks v3: you snap blocks togeth
 | `docs/pages/` | The illustrated guide for people (HTML). Not a spec. **Local files only: never publish it online.** How it's built: `docs/pages/README.md`. |
 | `Context/mbv3`, `Context/mbv4` | The old apps, for reference only. Never import from them. Never paste large chunks. Rewrite in our style. |
 
-Code will live in `apps/studio`, `base/*` and `plugins/*` (see `docs/10-browser-and-offline.md` §3.1).
+Code lives in `apps/studio`, `base/*` and `plugins/*` (see `docs/10-browser-and-offline.md` §3.1).
 
 ## Before you write code
 

@@ -45,8 +45,10 @@ export async function startStageWorld(settings: Record<string, PlainValue> = {})
     showBooked: () => {
       for (const booking of bookings.splice(0)) booking.show();
     },
-    playAgain: (isHeadless = false) => {
+    playAgain: async (isHeadless = false) => {
+      await contents.run?.prepare?.(api);
       contents.run?.reset?.(api, { isHeadless });
     },
+    clickStack: () => contents.run?.prepare?.(api),
   };
 }
