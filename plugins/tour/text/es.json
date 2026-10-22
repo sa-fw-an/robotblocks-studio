@@ -1,0 +1,17 @@
+{
+  "title": "Visita guiada",
+  "description": "Un recorrido corto por la ventana para tu primera visita, y otra vez cuando quieras.",
+  "start": "Empezar la visita guiada",
+  "stepCount": "Paso {number} de {count}",
+  "back": "Atrás",
+  "skip": "Saltar la visita",
+  "next": "Siguiente",
+  "done": "Listo",
+  "steps": {
+    "palettes": "Estas son las paletas. Cada una guarda bloques: arrastra un bloque fuera o pulsa Intro sobre él.",
+    "workspace": "Este es el área de trabajo. Une bloques aquí para hacer tu programa.",
+    "play": "Pulsa Reproducir para ejecutar tu programa, y Detener para terminarlo.",
+    "stage": "El escenario muestra lo que tu programa dibuja y mueve.",
+    "settings": "Ajustes guarda tus proyectos, el aspecto y el tamaño de la ventana y los complementos. Puedes empezar esta visita otra vez con el botón de al lado."
+  }
+}

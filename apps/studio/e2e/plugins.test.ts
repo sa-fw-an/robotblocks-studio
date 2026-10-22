@@ -36,6 +36,7 @@ test('Welcome picks a preset, once per user (09 §11.4)', async ({ page }) => {
 
   await welcome.getByRole('button', { name: /Starter/ }).click();
   await expect(welcome).toHaveCount(0);
+  await page.getByRole('button', { name: 'Skip tour' }).click();
   const screen = await openPluginsScreen(page);
   await expect(screen.getByRole('radio', { name: /Starter/ })).toBeChecked();
   await page.reload();
