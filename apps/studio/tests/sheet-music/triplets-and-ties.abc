@@ -1,0 +1,8 @@
+X:1
+T:Triplets, dots and a tie
+L:1/16
+Q:1/4=90
+V:1 clef=treble name="triplets"
+K:C
+[V:1] [M:4/4] [K:C clef=treble]
+G4 (3:2:3A2 A2 A2 B6 c2 | G8 |]

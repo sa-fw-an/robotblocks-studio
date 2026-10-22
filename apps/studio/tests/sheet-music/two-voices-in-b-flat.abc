@@ -1,0 +1,11 @@
+X:1
+T:Two voices in B flat
+L:1/16
+Q:1/4=100
+V:1 clef=treble name="Melody"
+V:2 clef=bass name="Bass"
+K:Bb
+[V:1] [M:3/4] [K:Bb clef=treble]
+B4 c2 d2 e4 | f8 z2 e2 | [df]12 | B4 |]
+[V:2] [M:3/4] [K:Bb clef=bass]
+B,,12 | E,8 F,,4 | B,,8 F,4- | F,4 |]
