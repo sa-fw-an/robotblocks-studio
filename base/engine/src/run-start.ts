@@ -23,6 +23,7 @@ export function clearThreads(state: EngineState, seed: number): void {
   state.currentTime = 0;
   state.latestTime = 0;
   state.failureCounts.clear();
+  state.runEdits = 0;
   state.random = createRandom(seed);
 }
 

@@ -6,6 +6,7 @@ import {
   openProject,
   printedLines,
   readTestFile,
+  runLive,
   startTestBase,
   startWithImpostor,
   startWithProject,
@@ -100,33 +101,51 @@ test('a plugin renders the open project headless and gets the same lines as a te
   expect(api.engine.isRendering()).toBe(false);
 });
 
-test('edit steps made during a render never reach the real project', async () => {
-  const editor = definePlugin({
-    blocks: [
-      defineBlock({
-        name: 'move',
-        palette: 'test',
-        shape: 'command',
-        run(ctx) {
-          const before = ctx.program.read().stacks[0];
-          if (before === undefined) return;
-          const after = { x: before.x + 10, y: before.y };
-          ctx.program.apply({
-            label: 'move',
-            source: 'run',
-            changes: [{ kind: 'moveStack', top: before.top, before, after }],
-            focus: [],
-          });
-        },
-      }),
-    ],
-  });
-  const base = await startTestBase(['logic', 'editor'], [makeTestPlugin('editor', [], editor)]);
+// A block that moves its own stack 10 to the right, with an edit step.
+const mover = definePlugin({
+  blocks: [
+    defineBlock({
+      name: 'move',
+      palette: 'test',
+      shape: 'command',
+      run(ctx) {
+        const before = ctx.program.read().stacks[0];
+        if (before === undefined) return;
+        const after = { x: before.x + 10, y: before.y };
+        ctx.program.apply({
+          label: 'move',
+          source: 'run',
+          changes: [{ kind: 'moveStack', top: before.top, before, after }],
+          focus: [],
+        });
+      },
+    }),
+  ],
+});
+
+async function startWithMover() {
+  const base = await startTestBase(['logic', 'editor'], [makeTestPlugin('editor', [], mover)]);
   openProject(base, readTestFile('projects/move-myself.json'));
+  return base;
+}
+
+test('edit steps made during a render never reach the real project', async () => {
+  const base = await startWithMover();
   const before = base.program.read();
 
   const render = await base.kernel.apiFor('editor').engine.renderHeadless(before);
 
   expect(render.endReason).toBe('finished');
   expect(base.program.read()).toBe(before);
+});
+
+test('the edits one live run makes undo in one step', async () => {
+  const base = await startWithMover();
+
+  await runLive(base);
+  expect(base.program.read().stacks[0]).toMatchObject({ x: 40 });
+  base.program.undo();
+
+  expect(base.program.read().stacks[0]).toMatchObject({ x: 20 });
+  expect(base.program.canUndo()).toBe(false);
 });
