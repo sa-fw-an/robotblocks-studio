@@ -1,0 +1,41 @@
+{
+  "title": "Tambores",
+  "description": "Tambores y efectos de sonido que suenan a tiempo con las notas.",
+  "palettes": {
+    "drum": "Tambor"
+  },
+  "errors": {
+    "unknownDrum": "No hay ningún tambor ni efecto de sonido llamado '{name}'."
+  },
+  "picker": {
+    "drums": "Tambores",
+    "effects": "Efectos de sonido"
+  },
+  "sounds": {
+    "kick": "bombo",
+    "snare": "redoblante",
+    "tom": "tom",
+    "floor-tom": "tom de piso",
+    "hi-hat": "charles",
+    "ride-bell": "campana del ride",
+    "cow-bell": "cencerro",
+    "clang": "clang",
+    "bubbles": "burbujas",
+    "raindrop": "gota de lluvia"
+  },
+  "play-drum": {
+    "label": "tambor",
+    "slots": { "drum": "tambor" },
+    "help": "Toca un tambor. Dentro de una nota dura lo mismo que la nota; solo, suena como una nota de 1/4."
+  },
+  "set-drum": {
+    "label": "poner tambor",
+    "slots": { "drum": "tambor" },
+    "help": "Cada altura de adentro toca este tambor en su lugar, con el mismo ritmo."
+  },
+  "play-effect": {
+    "label": "efecto de sonido",
+    "slots": { "effect": "efecto" },
+    "help": "Toca un efecto de sonido. Dentro de una nota dura lo mismo que la nota; solo, suena como una nota de 1/4."
+  }
+}
