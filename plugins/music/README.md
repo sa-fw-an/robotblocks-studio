@@ -20,6 +20,10 @@ Notes, rests, pitch, tempo, meter, key, instrument and volume. It keeps beats as
 
 Each thread keeps its place in the music as an exact fraction of whole notes. A note's start and end in seconds are worked out fresh from the start of the current tempo stretch, so long songs never drift. The note books its sounds at its start and waits until its end.
 
+## Known limits
+
+- **Inside a `tie`, only the notes keep time.** A tie has to see the next note before it can join two notes, so it collects its notes first and books them when its mouth ends. While the mouth runs, the thread's time stays at the tie's start. Anything else inside the tie, like a turtle drawing or a print, happens at the tie's start, not beside the note it sits next to. Keep drawing blocks outside a tie.
+
 ## Needs
 
 - `sound`: plays every note at its exact time.
