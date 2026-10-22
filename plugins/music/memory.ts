@@ -1,5 +1,6 @@
 import type { Fraction, PluginMemory } from '@rbs/plugin-api';
 import type { SoundEffect } from '../sound/services';
+import type { ChordNote } from './chords';
 import { C4_SEMITONE } from './pitch-hertz';
 import type { PitchValue } from './pitch-names';
 import type { Key } from './scales';
@@ -20,6 +21,8 @@ export type NoteBeingBuilt = {
   pitches: SoundingPitch[];
   drums: string[];
   neighbours: SoundingPitch[];
+  // Inside `arpeggio`, the pitches for each note of the chord, played one after another.
+  arpeggio: NoteBeingBuilt[];
 };
 
 /** A helper thread to start at a run time while a note plays: an "on every beat" or "on every note" action (11 §5.5). */
@@ -127,8 +130,12 @@ export type MusicThreadMemory = {
   scalarTransposition: number;
   // Semitones every pitch inside `transpose` or `arpeggio` is moved by, spelled to suit the key.
   transposition: number;
-  // Each pitch also plays this many semitones away, from `semitone-interval` and `chord`.
+  // Each pitch also plays this many semitones away, from `semitone-interval`.
   semitoneIntervals: number[];
+  // Each pitch also plays these chord notes above it, from `chord`.
+  chordIntervals: ChordNote[];
+  // Each note inside `arpeggio` plays once for each of these chord notes, in a row.
+  arpeggio: ChordNote[];
   // Each pitch also plays at its hertz times each of these, from `ratio-interval`.
   ratioIntervals: number[];
   // Every pitch plays at its hertz times this, from `ratio-transpose`.
@@ -184,6 +191,8 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     scalarTransposition: 0,
     transposition: 0,
     semitoneIntervals: [],
+    chordIntervals: [],
+    arpeggio: [],
     ratioIntervals: [],
     ratio: 1,
     pitchBeforeLast: null,

@@ -692,6 +692,15 @@
     },
     "help": "Cada altura de adentro suena como la nota más baja de este acorde.",
     "options": {
+      "triad-root": "tríada (estado fundamental)",
+      "triad-first-inversion": "tríada (1.ª inversión)",
+      "triad-second-inversion": "tríada (2.ª inversión)",
+      "seventh-root": "séptima (estado fundamental)",
+      "seventh-first-inversion": "séptima (1.ª inversión)",
+      "seventh-second-inversion": "séptima (2.ª inversión)",
+      "seventh-third-inversion": "séptima (3.ª inversión)",
+      "ninth-root": "novena (estado fundamental)",
+      "thirteenth-root": "decimotercera (estado fundamental)",
       "major": "mayor",
       "minor": "menor",
       "augmented": "aumentado",
@@ -701,7 +710,9 @@
       "major-seventh": "séptima mayor",
       "minor-seventh": "menor con séptima",
       "dominant-seventh": "séptima de dominante",
-      "diminished-seventh": "séptima disminuida"
+      "minor-major-seventh": "menor con séptima mayor",
+      "diminished-seventh": "séptima disminuida",
+      "half-diminished-seventh": "séptima semidisminuida"
     }
   },
   "arpeggio": {
@@ -709,8 +720,17 @@
     "slots": {
       "chord": "acorde"
     },
-    "help": "Toca los bloques de adentro una vez por cada nota de este acorde, subidos hasta esa nota.",
+    "help": "Toca cada nota de adentro una vez por cada nota de este acorde, una tras otra: do en mayor toca do, mi, sol.",
     "options": {
+      "triad-root": "tríada (estado fundamental)",
+      "triad-first-inversion": "tríada (1.ª inversión)",
+      "triad-second-inversion": "tríada (2.ª inversión)",
+      "seventh-root": "séptima (estado fundamental)",
+      "seventh-first-inversion": "séptima (1.ª inversión)",
+      "seventh-second-inversion": "séptima (2.ª inversión)",
+      "seventh-third-inversion": "séptima (3.ª inversión)",
+      "ninth-root": "novena (estado fundamental)",
+      "thirteenth-root": "decimotercera (estado fundamental)",
       "major": "mayor",
       "minor": "menor",
       "augmented": "aumentado",
@@ -720,7 +740,9 @@
       "major-seventh": "séptima mayor",
       "minor-seventh": "menor con séptima",
       "dominant-seventh": "séptima de dominante",
-      "diminished-seventh": "séptima disminuida"
+      "minor-major-seventh": "menor con séptima mayor",
+      "diminished-seventh": "séptima disminuida",
+      "half-diminished-seventh": "séptima semidisminuida"
     }
   },
   "doubly": {

@@ -692,6 +692,15 @@
     },
     "help": "كل طبقة بداخلها تُعزف كأخفض نوتة في هذا الكورد.",
     "options": {
+      "triad-root": "ثلاثي (الوضع الأساسي)",
+      "triad-first-inversion": "ثلاثي (القلب الأول)",
+      "triad-second-inversion": "ثلاثي (القلب الثاني)",
+      "seventh-root": "سابعة (الوضع الأساسي)",
+      "seventh-first-inversion": "سابعة (القلب الأول)",
+      "seventh-second-inversion": "سابعة (القلب الثاني)",
+      "seventh-third-inversion": "سابعة (القلب الثالث)",
+      "ninth-root": "تاسعة (الوضع الأساسي)",
+      "thirteenth-root": "ثالثة عشرة (الوضع الأساسي)",
       "major": "كبير",
       "minor": "صغير",
       "augmented": "زائد",
@@ -701,7 +710,9 @@
       "major-seventh": "سابعة كبيرة",
       "minor-seventh": "سابعة صغيرة",
       "dominant-seventh": "سابعة مسيطرة",
-      "diminished-seventh": "سابعة ناقصة"
+      "minor-major-seventh": "صغير بسابعة كبيرة",
+      "diminished-seventh": "سابعة ناقصة",
+      "half-diminished-seventh": "سابعة نصف ناقصة"
     }
   },
   "arpeggio": {
@@ -709,8 +720,17 @@
     "slots": {
       "chord": "كورد"
     },
-    "help": "تشغّل الكتل التي بداخلها مرة لكل نوتة في هذا الكورد، مرفوعة إلى تلك النوتة.",
+    "help": "تعزف كل نوتة بداخلها مرة لكل نوتة في هذا الكورد، واحدة بعد الأخرى: دو في الكبير تعزف دو، مي، صول.",
     "options": {
+      "triad-root": "ثلاثي (الوضع الأساسي)",
+      "triad-first-inversion": "ثلاثي (القلب الأول)",
+      "triad-second-inversion": "ثلاثي (القلب الثاني)",
+      "seventh-root": "سابعة (الوضع الأساسي)",
+      "seventh-first-inversion": "سابعة (القلب الأول)",
+      "seventh-second-inversion": "سابعة (القلب الثاني)",
+      "seventh-third-inversion": "سابعة (القلب الثالث)",
+      "ninth-root": "تاسعة (الوضع الأساسي)",
+      "thirteenth-root": "ثالثة عشرة (الوضع الأساسي)",
       "major": "كبير",
       "minor": "صغير",
       "augmented": "زائد",
@@ -720,7 +740,9 @@
       "major-seventh": "سابعة كبيرة",
       "minor-seventh": "سابعة صغيرة",
       "dominant-seventh": "سابعة مسيطرة",
-      "diminished-seventh": "سابعة ناقصة"
+      "minor-major-seventh": "صغير بسابعة كبيرة",
+      "diminished-seventh": "سابعة ناقصة",
+      "half-diminished-seventh": "سابعة نصف ناقصة"
     }
   },
   "doubly": {

@@ -5,7 +5,7 @@ import { bookSounds, sendNotePlayed } from './book-note';
 import musicMemory from './memory';
 import type { MusicThreadMemory, NoteBeingBuilt, PlannedNote } from './memory';
 import { noteLength } from './note-length';
-import { isSkipped, neighbourParts, silenced } from './note-parts';
+import { arpeggioParts, isSkipped, neighbourParts, silenced } from './note-parts';
 import { planNote, planSecondsNote } from './note-plan';
 import type { Player } from './player';
 import { joinTiedNotes } from './tie-join';
@@ -15,7 +15,7 @@ const LONE_NOTE_VALUE = makeFraction(1, 4);
 
 /** A note of this value with nothing in it yet. */
 export function emptyNote(value: Fraction): NoteBeingBuilt {
-  return { value, pitches: [], drums: [], neighbours: [] };
+  return { value, pitches: [], drums: [], neighbours: [], arpeggio: [] };
 }
 
 /** An empty note of this value, made longer or shorter by the dots, tuplets and swing around it. */
@@ -49,9 +49,11 @@ function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
 export function* playNote(player: Player, built: NoteBeingBuilt): MayPause<void> {
   const thread = player.ctx.memory(musicMemory);
   for (let copy = 0; copy < thread.copies; copy++) {
-    const heard = isSkipped(thread) ? silenced(built) : built;
-    for (const part of neighbourParts(thread, heard)) {
-      yield* playPlanned(player, planNote(player, part));
+    for (const chordPart of arpeggioParts(thread, built)) {
+      const heard = isSkipped(thread) ? silenced(chordPart) : chordPart;
+      for (const part of neighbourParts(thread, heard)) {
+        yield* playPlanned(player, planNote(player, part));
+      }
     }
   }
 }

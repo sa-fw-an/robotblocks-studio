@@ -1,3 +1,4 @@
+import type { ChordNote } from './chords';
 import type { Inversion } from './memory';
 import { pitchFromSemitone, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
@@ -58,4 +59,12 @@ export function invertPitch(pitch: PitchValue, inversion: Inversion, tuning: Tun
     scalar: stepInScale(center, tuning.scale, -scaleSteps),
   }[style];
   return pitchFromSemitone(mirrored, styleOf(pitch), tuning);
+}
+
+/** Moves a pitch to one note of a chord built on it: scale steps first, then semitones, as v3's chords do. */
+export function chordPitch(pitch: PitchValue, chordNote: ChordNote, tuning: Tuning): PitchValue {
+  const semitone = semitoneOf(pitch, tuning);
+  if (semitone === undefined) return pitch;
+  const stepped = stepInScale(semitone, tuning.scale, chordNote.steps);
+  return pitchFromSemitone(stepped + chordNote.semitones, styleOf(pitch), tuning);
 }
