@@ -8,6 +8,8 @@ import type { SpotTarget } from './spot-targets';
 // Zoom goes from 25% to 300% (08 §7).
 const MIN_ZOOM = 0.25;
 const MAX_ZOOM = 3;
+// The block size setting raises the 100% size by these (08 §13.2, 09 §8.1).
+const BLOCK_SCALES: Record<string, number> = { normal: 1, large: 1.25, 'extra-large': 1.5 };
 
 /** Pan and zoom. A world point shows on screen at `world * zoom + (x, y)`, inside the workspace (08 §7). */
 export type Camera = { x: number; y: number; zoom: number };
@@ -35,6 +37,8 @@ type MenuState =
 /** The workspace's own view state: memory only, never in the project, never undone (08 §3). */
 type WorkspaceView = {
   camera: Camera;
+  // The zoom that counts as 100%: 1, or more when the block size setting is large.
+  blockScale: number;
   drag: DragState | undefined;
   menu: MenuState | undefined;
   helpBlock: BlockId | undefined;
@@ -50,6 +54,7 @@ export type WorkspaceViewStore = StoreApi<WorkspaceView>;
 export function makeWorkspaceView(): WorkspaceViewStore {
   return createStore<WorkspaceView>()(() => ({
     camera: { x: 0, y: 0, zoom: 1 },
+    blockScale: 1,
     drag: undefined,
     menu: undefined,
     helpBlock: undefined,
@@ -75,4 +80,13 @@ export function zoomAround(camera: Camera, around: Position, zoom: number): Came
 /** The world point under a point in the workspace (workspace px). */
 export function toWorld(camera: Camera, point: Position): Position {
   return { x: (point.x - camera.x) / camera.zoom, y: (point.y - camera.y) / camera.zoom };
+}
+
+/** Follows the block size setting live: the view zooms by the change, so blocks show at the new size. */
+export function changeBlockSize(workspace: WorkspaceViewStore, blockSize: string): void {
+  const { camera, blockScale } = workspace.getState();
+  const newScale = BLOCK_SCALES[blockSize] ?? 1;
+  if (newScale === blockScale) return;
+  const zoom = (camera.zoom * newScale) / blockScale;
+  workspace.setState({ blockScale: newScale, camera: zoomAround(camera, { x: 0, y: 0 }, zoom) });
 }

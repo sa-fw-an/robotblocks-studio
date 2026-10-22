@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent as ReactPointerEvent } from 'react';
+import { useStore } from 'zustand';
 import { useStartAdding } from '../access/access-hooks';
 import type { Spot } from '../spots';
 import type { BlockEditor } from './block-editor';
@@ -41,7 +42,9 @@ function pressPaletteBlock(
 ): void {
   if (event.button !== 0) return;
   const rect = event.currentTarget.getBoundingClientRect();
-  const grab = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+  // The grab is in world px, and the palette draws blocks at the block size (09 §8.1).
+  const scale = editor.workspace.getState().blockScale;
+  const grab = { x: (event.clientX - rect.left) / scale, y: (event.clientY - rect.top) / scale };
   followPress(event, {
     onTap: () => undefined,
     onLongPress: () => undefined,
@@ -76,6 +79,17 @@ function usePaletteLayout(editor: BlockEditor, fullName: string) {
   }, [editor, fullName]);
 }
 
+// Drawn at the block size setting, as the workspace draws blocks at 100% (09 §8.1).
+function PalettePicture(props: { layout: StackLayout; scale: number }) {
+  return (
+    <span className="rbs-palette-picture" style={{ transform: `scale(${props.scale})` }}>
+      {props.layout.boxes.map((box) => (
+        <BlockPicture key={box.id} box={box} />
+      ))}
+    </span>
+  );
+}
+
 type PaletteBlockProps = {
   editor: BlockEditor;
   fullName: string;
@@ -90,13 +104,14 @@ function PaletteBlock(props: PaletteBlockProps) {
   // A drag that ends on its own palette button also clicks it; that click must not add a second block.
   const wasDragged = useRef(false);
   const layout = usePaletteLayout(editor, fullName);
+  const scale = useStore(editor.workspace, (state) => state.blockScale);
   if (layout === undefined) return null;
   return (
     <li>
       <button
         type="button"
         className="rbs-palette-block"
-        style={{ width: layout.width, height: layout.height }}
+        style={{ width: layout.width * scale, height: layout.height * scale }}
         tabIndex={props.isTabStop ? 0 : -1}
         onFocus={props.onFocus}
         onPointerDown={(event) => {
@@ -116,9 +131,7 @@ function PaletteBlock(props: PaletteBlockProps) {
           startAdding(fullName);
         }}
       >
-        {layout.boxes.map((box) => (
-          <BlockPicture key={box.id} box={box} />
-        ))}
+        <PalettePicture layout={layout} scale={scale} />
         <span className="rbs-palette-name">{paletteBlockName(layout)}</span>
       </button>
     </li>

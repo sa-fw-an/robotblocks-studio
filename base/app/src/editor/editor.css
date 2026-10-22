@@ -318,6 +318,13 @@
   -webkit-touch-callout: none;
 }
 
+.rbs-palette-picture {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
 .rbs-palette-block .rbs-outline path {
   pointer-events: none;
 }

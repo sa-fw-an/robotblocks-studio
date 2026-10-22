@@ -74,3 +74,4 @@ export { PaletteBar } from './editor/palette-bar';
 export { findSpots } from './editor/spots';
 export { makePageTextMeasurer } from './editor/text-width';
 export { Workspace } from './editor/workspace';
+export { changeBlockSize } from './editor/workspace-view';
