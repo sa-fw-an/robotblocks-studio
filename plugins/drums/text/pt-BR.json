@@ -1,0 +1,70 @@
+{
+  "palettes": {
+    "drum": "Bateria"
+  },
+  "sounds": {
+    "kick": "bumbo",
+    "snare": "tarola",
+    "tom": "tom tom",
+    "floor-tom": "tom baixo",
+    "bass-drum": "bumbo",
+    "cup-drum": "tambor de taça",
+    "darbuka-drum": "tambor de darbuka",
+    "taiko": "taiko",
+    "hi-hat": "hi hat",
+    "ride-bell": "pequeno sino",
+    "cow-bell": "sino de vaca",
+    "triangle-bell": "sino triângular",
+    "finger-cymbals": "estalar de dedos",
+    "chime": "carrilhão",
+    "gong": "gong",
+    "clang": "clang",
+    "crash": "bater",
+    "bottle": "garrafa",
+    "clap": "palmas",
+    "slap": "tapa",
+    "splash": "splash",
+    "bubbles": "bolhas",
+    "raindrop": "gota de chuva",
+    "cat": "gato",
+    "cricket": "grilo",
+    "dog": "cachorro",
+    "duck": "pato"
+  },
+  "play-drum": {
+    "label": "bateria",
+    "slots": {
+      "drum": "bateria"
+    }
+  },
+  "set-drum": {
+    "label": "definir bateria",
+    "slots": {
+      "drum": "bateria"
+    }
+  },
+  "play-effect": {
+    "label": "efeito de som",
+    "slots": {
+      "effect": "efeito"
+    }
+  },
+  "play-noise": {
+    "label": "ruído",
+    "slots": {
+      "noise": "ruído"
+    },
+    "options": {
+      "white-noise": "ruído branco",
+      "pink-noise": "ruído rosa",
+      "brown-noise": "ruído marrom"
+    }
+  },
+  "set-drum-volume": {
+    "label": "definir volume da bateria",
+    "slots": {
+      "drum": "bateria",
+      "volume": "volume"
+    }
+  }
+}

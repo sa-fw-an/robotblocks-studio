@@ -1,0 +1,70 @@
+{
+  "palettes": {
+    "drum": "ড্রাম"
+  },
+  "sounds": {
+    "kick": "কিক ড্রাম",
+    "snare": "ফাঁদ ড্রাম",
+    "tom": "খালি খালি",
+    "floor-tom": "মেঝে টম",
+    "bass-drum": "খাদ ড্রাম",
+    "cup-drum": "কাপ ড্রাম",
+    "darbuka-drum": "দরবুকা ড্রাম",
+    "taiko": "তাইকো",
+    "hi-hat": "হাই টুপি",
+    "ride-bell": "রাইড বেল",
+    "cow-bell": "গরুর ঘণ্টা",
+    "triangle-bell": "ত্রিভুজ ঘণ্টা",
+    "finger-cymbals": "আঙুল করতাল",
+    "chime": "ঝনঝন",
+    "gong": "গং",
+    "clang": "ঝনঝন",
+    "crash": "ক্র্যাশ",
+    "bottle": "বোতল",
+    "clap": "হাততালি",
+    "slap": "চড়",
+    "splash": "স্প্ল্যাশ",
+    "bubbles": "বুদবুদ",
+    "raindrop": "বৃষ্টির ফোঁটা",
+    "cat": "বিড়াল",
+    "cricket": "ক্রিকেট",
+    "dog": "কুকুর",
+    "duck": "হাঁস"
+  },
+  "play-drum": {
+    "label": "ড্রাম",
+    "slots": {
+      "drum": "ড্রাম"
+    }
+  },
+  "set-drum": {
+    "label": "সেট ড্রাম",
+    "slots": {
+      "drum": "ড্রাম"
+    }
+  },
+  "play-effect": {
+    "label": "শব্দ প্রভাব",
+    "slots": {
+      "effect": "প্রভাব"
+    }
+  },
+  "play-noise": {
+    "label": "গোলমাল",
+    "slots": {
+      "noise": "গোলমাল"
+    },
+    "options": {
+      "white-noise": "সাদা গোলমাল",
+      "pink-noise": "গোলাপী আওয়াজ",
+      "brown-noise": "বাদামী শব্দ"
+    }
+  },
+  "set-drum-volume": {
+    "label": "ড্রাম ভলিউম সেট করুন",
+    "slots": {
+      "drum": "ড্রাম",
+      "volume": "আয়তন"
+    }
+  }
+}

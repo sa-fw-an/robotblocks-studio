@@ -1,0 +1,70 @@
+{
+  "palettes": {
+    "drum": "תוֹף"
+  },
+  "sounds": {
+    "kick": "בעיטה בתוף",
+    "snare": "תוף סנר",
+    "tom": "ריק ריק",
+    "floor-tom": "טום קומה",
+    "bass-drum": "תוף בס",
+    "cup-drum": "תוף כוס",
+    "darbuka-drum": "תוף דרבוקה",
+    "taiko": "taiko",
+    "hi-hat": "היי כובע",
+    "ride-bell": "לרכוב על פעמון",
+    "cow-bell": "פעמון פרה",
+    "triangle-bell": "פעמון משולש",
+    "finger-cymbals": "מצלתיים אצבע",
+    "chime": "צִלצוּל",
+    "gong": "גוֹנג",
+    "clang": "צלצל",
+    "crash": "לְהִתְרַסֵק",
+    "bottle": "בַּקבּוּק",
+    "clap": "לִטפּוֹחַ",
+    "slap": "סְטִירָה",
+    "splash": "סֶנסַצִיָה",
+    "bubbles": "בועות",
+    "raindrop": "טיפת גשם",
+    "cat": "חָתוּל",
+    "cricket": "קרִיקֶט",
+    "dog": "כֶּלֶב",
+    "duck": "ברווז"
+  },
+  "play-drum": {
+    "label": "תוֹף",
+    "slots": {
+      "drum": "תוֹף"
+    }
+  },
+  "set-drum": {
+    "label": "להגדיר תוף",
+    "slots": {
+      "drum": "תוֹף"
+    }
+  },
+  "play-effect": {
+    "label": "אפקט קול",
+    "slots": {
+      "effect": "אפקט שמע"
+    }
+  },
+  "play-noise": {
+    "label": "רַעַשׁ",
+    "slots": {
+      "noise": "רַעַשׁ"
+    },
+    "options": {
+      "white-noise": "רעש לבן",
+      "pink-noise": "רעש ורוד",
+      "brown-noise": "רעש חום"
+    }
+  },
+  "set-drum-volume": {
+    "label": "להגדיר את עוצמת הקול של התוף",
+    "slots": {
+      "drum": "תוֹף",
+      "volume": "עָצמָה"
+    }
+  }
+}

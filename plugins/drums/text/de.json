@@ -1,0 +1,70 @@
+{
+  "palettes": {
+    "drum": "Trommel"
+  },
+  "sounds": {
+    "kick": "Basstrommel",
+    "snare": "Snare",
+    "tom": "Tomtom",
+    "floor-tom": "Tomtom",
+    "bass-drum": "Basstrommel",
+    "cup-drum": "Bechertrommel",
+    "darbuka-drum": "Darbuka",
+    "taiko": "Taiko",
+    "hi-hat": "Hi-Hat",
+    "ride-bell": "Ride-Becken",
+    "cow-bell": "Kuhglocke",
+    "triangle-bell": "Triangel",
+    "finger-cymbals": "Zimbel",
+    "chime": "Glockenspiel",
+    "gong": "Gong",
+    "clang": "Klang",
+    "crash": "Krachen",
+    "bottle": "Flasche",
+    "clap": "Klatschen",
+    "slap": "Schlag",
+    "splash": "Spritzen",
+    "bubbles": "Blasen",
+    "raindrop": "Regentropfen",
+    "cat": "Katze",
+    "cricket": "Grille",
+    "dog": "Hund",
+    "duck": "Ente"
+  },
+  "play-drum": {
+    "label": "Trommel",
+    "slots": {
+      "drum": "Trommel"
+    }
+  },
+  "set-drum": {
+    "label": "Trommel Auswahlen",
+    "slots": {
+      "drum": "Trommel"
+    }
+  },
+  "play-effect": {
+    "label": "Soundeffekt",
+    "slots": {
+      "effect": "Wirkung"
+    }
+  },
+  "play-noise": {
+    "label": "Lärm",
+    "slots": {
+      "noise": "Lärm"
+    },
+    "options": {
+      "white-noise": "weißes Rauschen",
+      "pink-noise": "Rosa Rauschen",
+      "brown-noise": "braunes Rauschen"
+    }
+  },
+  "set-drum-volume": {
+    "label": "Trommellautstärke einstellen",
+    "slots": {
+      "drum": "Trommel",
+      "volume": "Volumen"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "palettes": {
+    "drum": "ड्रम"
+  },
+  "sounds": {
+    "kick": "किक ड्रम.",
+    "snare": "स्नेर ड्रम.",
+    "tom": "टॉम टॉम.",
+    "floor-tom": "फ्लोर टॉम.",
+    "bass-drum": "बास ड्रम.",
+    "cup-drum": "कप ड्रम.",
+    "darbuka-drum": "दारबुका ड्रम.",
+    "taiko": "ताईको.",
+    "hi-hat": "हाय हॅट.",
+    "ride-bell": "राइड बेल.",
+    "cow-bell": "काऊ बेल.",
+    "triangle-bell": "त्रिकोण बेल.",
+    "finger-cymbals": "फिंगर सिम्बल्स.",
+    "chime": "चाइम.",
+    "gong": "गाँग.",
+    "clang": "क्लँग.",
+    "crash": "क्रॅश.",
+    "bottle": "बॉटल.",
+    "clap": "क्लॅप.",
+    "slap": "स्लॅप.",
+    "splash": "स्प्लॅश.",
+    "bubbles": "बुडबुडे",
+    "raindrop": "पावसाचा थेंब",
+    "cat": "मांजर",
+    "cricket": "झिंगे",
+    "dog": "कुत्रा",
+    "duck": "बदक"
+  },
+  "play-drum": {
+    "label": "ड्रम",
+    "slots": {
+      "drum": "ड्रम"
+    }
+  },
+  "set-drum": {
+    "label": "ड्रम सेट करा",
+    "slots": {
+      "drum": "ड्रम"
+    }
+  },
+  "play-effect": {
+    "label": "ध्वनी प्रभाव",
+    "slots": {
+      "effect": "प्रभाव"
+    }
+  },
+  "play-noise": {
+    "label": "गोंगाट",
+    "slots": {
+      "noise": "गोंगाट"
+    },
+    "options": {
+      "white-noise": "पांढरा आवाज.",
+      "pink-noise": "गुलाबी आवाज.",
+      "brown-noise": "तपकिरी आवाज."
+    }
+  },
+  "set-drum-volume": {
+    "label": "ड्रम आवाज सेट करा",
+    "slots": {
+      "drum": "ड्रम",
+      "volume": "व्हॉल्यूम"
+    }
+  }
+}

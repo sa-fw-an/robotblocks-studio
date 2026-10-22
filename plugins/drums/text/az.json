@@ -1,0 +1,70 @@
+{
+  "palettes": {
+    "drum": "Təbil"
+  },
+  "sounds": {
+    "kick": "pedallı təbil",
+    "snare": "kiçik təbil",
+    "tom": "tom təbili",
+    "floor-tom": "yerüstü tom təbili",
+    "bass-drum": "bas təbili",
+    "cup-drum": "qədəhşəkilli təbil",
+    "darbuka-drum": "darbuka təbili",
+    "taiko": "tayko",
+    "hi-hat": "pedallı qoşa zil",
+    "ride-bell": "zil göbəyinin səsi",
+    "cow-bell": "inək zınqırovu",
+    "triangle-bell": "üçbucaq zəng",
+    "finger-cymbals": "barmaq zilləri",
+    "chime": "zəng səsi",
+    "gong": "qonq",
+    "clang": "cingilti",
+    "crash": "gurultu",
+    "bottle": "şüşə butulka",
+    "clap": "əl çalma",
+    "slap": "şillə",
+    "splash": "su şappıltısı",
+    "bubbles": "qabarcıqlar",
+    "raindrop": "yağış damcısı",
+    "cat": "pişik",
+    "cricket": "cırcırama",
+    "dog": "it",
+    "duck": "ördək"
+  },
+  "play-drum": {
+    "label": "təbil",
+    "slots": {
+      "drum": "təbil"
+    }
+  },
+  "set-drum": {
+    "label": "Təbili təyin et",
+    "slots": {
+      "drum": "təbil"
+    }
+  },
+  "play-effect": {
+    "label": "səs effekti",
+    "slots": {
+      "effect": "effekt"
+    }
+  },
+  "play-noise": {
+    "label": "küy",
+    "slots": {
+      "noise": "küy"
+    },
+    "options": {
+      "white-noise": "ağ küy",
+      "pink-noise": "çəhrayı küy",
+      "brown-noise": "qəhvəyi küy"
+    }
+  },
+  "set-drum-volume": {
+    "label": "Təbilin səs səviyyəsini təyin et",
+    "slots": {
+      "drum": "təbil",
+      "volume": "səsin guruluğu"
+    }
+  }
+}
