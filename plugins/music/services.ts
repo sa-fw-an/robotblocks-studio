@@ -6,4 +6,6 @@ export type MusicService = {
   playDrum(ctx: BlockCtx, drum: string): MayPause<void>;
   /** From now on this thread plays each pitch as this drum, or as pitches again when undefined. Gives back the drum it replaced (`set-drum`, 11 §5.6). */
   setDrumForPitches(ctx: BlockCtx, drum: string | undefined): string | undefined;
+  /** From now on this thread plays this drum, by instrument name, at this volume (0 to 100) instead of the note's volume (`set-drum-volume`, 11 §5.6). */
+  setDrumVolume(ctx: BlockCtx, drum: string, volume: number): void;
 };
