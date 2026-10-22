@@ -717,5 +717,16 @@
   "temperament-length": {
     "label": "temperament length",
     "help": "How many steps the current temperament has in one octave: 12 for equal temperament."
+  },
+  "pickup": {
+    "label": "pickup",
+    "slots": {
+      "length": "length"
+    },
+    "help": "Notes that come before the first bar, like a 1/4 note before a song starts on beat 1. Beats and bars count from its end."
+  },
+  "bar-count": {
+    "label": "bar count",
+    "help": "The number of the bar this turtle is in, from 1. It is 0 during a pickup."
   }
 }

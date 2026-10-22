@@ -63,6 +63,8 @@ export type MusicThreadMemory = {
   wholeNotesPlayed: Fraction;
   // Null until the first note, which starts it at the thread's own time (07 §6.3).
   stretch: TempoStretch | null;
+  // How long the music before bar 1 is, in whole notes, from `pickup` (07 §7).
+  pickup: Fraction;
   // Fields that are null follow the master tempo or the plugin's settings.
   tempo: number | null;
   meter: Meter | null;
@@ -135,6 +137,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
   thread: {
     wholeNotesPlayed: { top: 0, bottom: 1 },
     stretch: null,
+    pickup: { top: 0, bottom: 1 },
     tempo: null,
     meter: null,
     key: null,

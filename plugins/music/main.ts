@@ -81,6 +81,9 @@ import tremoloBlock from './blocks/tremolo';
 import chorusBlock from './blocks/chorus';
 import phaserBlock from './blocks/phaser';
 import distortionBlock from './blocks/distortion';
+// Step 4: the rest of the Meter and Volume palettes.
+import pickupBlock from './blocks/pickup';
+import barCountBlock from './blocks/bar-count';
 import colors from './colors';
 import memory from './memory';
 import { makeMusicService } from './music-service';
@@ -171,6 +174,8 @@ export default definePlugin({
     chorusBlock,
     phaserBlock,
     distortionBlock,
+    pickupBlock,
+    barCountBlock,
   ],
   palettes: [
     { name: 'rhythm', color: 'rhythm' },
