@@ -22,6 +22,7 @@ function exportParts(base: TestBase): ExportParts {
       base.engine.stop();
     },
     blocksPicture: () => '',
+    playerPage: () => Promise.resolve(''),
   };
 }
 

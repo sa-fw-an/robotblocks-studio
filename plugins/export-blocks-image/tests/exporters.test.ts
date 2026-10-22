@@ -39,11 +39,12 @@ async function findExporter(
   });
   const exporter = kernel.registry.exporters.get(`${info.name}.${name}`);
   if (exporter === undefined) throw new Error(`No exporter called ${name}`);
-  // Exporters of the blocks never render the program, so the render fails if it is used.
+  // Exporters of the blocks need only the picture, so the other parts fail if they are used.
   const ctx: ExportCtx = {
     api: kernel.apiFor(info.name),
     render: () => Promise.reject(new Error('The blocks picture needs no render')),
     blocksPicture: () => PICTURE,
+    playerPage: () => Promise.reject(new Error('The blocks picture needs no page')),
   };
   return { exporter, ctx };
 }

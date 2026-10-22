@@ -5,6 +5,8 @@ export const PROJECT_ELEMENT_ID = 'rbs-project';
 
 const EMPTY_PROJECT_ELEMENT = `<script type="application/json" id="${PROJECT_ELEMENT_ID}"></script>`;
 const PAGE_TITLE = /<title>[^<]*<\/title>/;
+// The app's build ships the page beside index.html and the service worker keeps it, so this works offline (10 §6).
+const PLAYER_PAGE_URL = './player.html';
 
 // JSON reads `\u003c` back as "<", so no words in the project can end the script element early (05 §12).
 function projectAsData(project: Project): string {
@@ -29,4 +31,11 @@ export function fillPlayerPage(page: string, project: Project): string {
   return page
     .replace(EMPTY_PROJECT_ELEMENT, () => filled)
     .replace(PAGE_TITLE, () => `<title>${escapeHtml(project.title)}</title>`);
+}
+
+/** Loads the app's own play-only page and puts the project in it, for the HTML exporter. */
+export async function makePlayerFile(project: Project): Promise<string> {
+  const response = await fetch(PLAYER_PAGE_URL);
+  if (!response.ok) throw new Error(`The play-only page did not load (${response.status})`);
+  return fillPlayerPage(await response.text(), project);
 }

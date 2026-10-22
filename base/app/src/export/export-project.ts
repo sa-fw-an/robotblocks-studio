@@ -14,6 +14,8 @@ export type ExportParts = {
   stopRun: () => void;
   // The editor that lays out the blocks is the join's, so it draws the picture (11 §6.2).
   blocksPicture: () => string;
+  // The play-only page is built by the join, so the join puts the project in it (05 §11.4).
+  playerPage: (project: Project) => Promise<string>;
 };
 
 /** A file ready to download. */
@@ -45,6 +47,7 @@ export async function exportProject(
         maxTime: options?.maxTime ?? EXPORT_SECONDS,
       }),
     blocksPicture: parts.blocksPicture,
+    playerPage: () => parts.playerPage(project),
   };
   const bytes = await toBytes(await definition.run(project, ctx));
   const fileName = fileNameFor(project.title, untitled, definition.extension);
