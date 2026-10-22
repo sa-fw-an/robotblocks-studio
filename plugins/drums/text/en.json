@@ -37,7 +37,11 @@
     "slap": "slap",
     "splash": "splash",
     "bubbles": "bubbles",
-    "raindrop": "raindrop"
+    "raindrop": "raindrop",
+    "cat": "cat",
+    "cricket": "cricket",
+    "dog": "dog",
+    "duck": "duck"
   },
   "play-drum": {
     "label": "drum",
