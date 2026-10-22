@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "p_example_turtle-card-17",
+  "title": "Turtle Blocks: Card 17",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 800, "y": 160 },
+    { "top": "b1", "x": 440, "y": 200 }
+  ],
+  "blocks": {
+    "b27": { "name": "turtle.pen-up", "next": "b29" },
+    "b31": { "name": "stage.left" },
+    "b29": {
+      "name": "turtle.set-xy",
+      "slots": { "x": { "block": "b31" }, "y": -100 },
+      "next": "b28"
+    },
+    "b28": { "name": "turtle.pen-down", "next": "b5" },
+    "b14": { "name": "stage.width" },
+    "b15": { "name": "logic.divide", "slots": { "left": { "block": "b14" }, "right": 10 } },
+    "b5": {
+      "name": "logic.set",
+      "slots": { "name": "diameter", "value": { "block": "b15" } },
+      "next": "b3"
+    },
+    "b7": { "name": "logic.do", "slots": { "name": "circle" } },
+    "b3": { "name": "logic.repeat", "slots": { "times": 10 }, "inside": { "do": "b7" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b27" } },
+    "b12": { "name": "logic.get", "slots": { "name": "diameter" } },
+    "b21": { "name": "logic.divide", "slots": { "left": { "block": "b12" }, "right": 2 } },
+    "b18": {
+      "name": "turtle.arc",
+      "slots": { "angle": 360, "radius": { "block": "b21" } },
+      "next": "b22"
+    },
+    "b22": { "name": "turtle.pen-up", "next": "b24" },
+    "b25": { "name": "turtle.x" },
+    "b9": { "name": "logic.get", "slots": { "name": "diameter" } },
+    "b11": {
+      "name": "logic.plus",
+      "slots": { "left": { "block": "b25" }, "right": { "block": "b9" } }
+    },
+    "b26": { "name": "turtle.y" },
+    "b24": {
+      "name": "turtle.set-xy",
+      "slots": { "x": { "block": "b11" }, "y": { "block": "b26" } },
+      "next": "b23"
+    },
+    "b23": { "name": "turtle.pen-down" },
+    "b1": { "name": "logic.action", "slots": { "name": "circle" }, "inside": { "do": "b18" } }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "id": "p_example_interactive-scales",
+  "title": "Interactive scales",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 145, "y": 145 },
+    { "top": "b24", "x": 436, "y": 145 },
+    { "top": "b28", "x": 727, "y": 145 }
+  ],
+  "blocks": {
+    "b6": { "name": "logic.set", "slots": { "name": "box", "value": 220 }, "next": "b34" },
+    "b35": { "name": "v3.mousey", "slots": { "value": null } },
+    "b36": { "name": "logic.more", "slots": { "left": { "block": "b35" }, "right": 0 } },
+    "b61": { "name": "v3.mousex", "slots": { "value": null } },
+    "b64": { "name": "logic.abs", "slots": { "value": { "block": "b61" } } },
+    "b69": { "name": "logic.plus", "slots": { "left": { "block": "b64" }, "right": 30 } },
+    "b27": { "name": "logic.do", "slots": { "name": "up scale" } },
+    "b62": {
+      "name": "music.tempo-for",
+      "slots": { "bpm": { "block": "b69" } },
+      "inside": { "do": "b27" }
+    },
+    "b67": { "name": "v3.mousex", "slots": { "value": null } },
+    "b66": { "name": "logic.abs", "slots": { "value": { "block": "b67" } } },
+    "b71": { "name": "logic.plus", "slots": { "left": { "block": "b66" }, "right": 30 } },
+    "b31": { "name": "logic.do", "slots": { "name": "down scale" } },
+    "b65": {
+      "name": "music.tempo-for",
+      "slots": { "bpm": { "block": "b71" } },
+      "inside": { "do": "b31" }
+    },
+    "b32": {
+      "name": "logic.if-else",
+      "slots": { "test": { "block": "b36" } },
+      "inside": { "then": "b62", "else": "b65" }
+    },
+    "b34": { "name": "logic.forever", "inside": { "do": "b32" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b6" } },
+    "b58": { "name": "logic.get", "slots": { "name": "box" } },
+    "b59": { "name": "logic.round-down", "slots": { "value": { "block": "b58" } } },
+    "b73": { "name": "v3.plus", "slots": { "arg1": { "block": "b59" }, "arg2": " Hz" } },
+    "b22": { "name": "logic.print", "slots": { "value": { "block": "b73" } }, "next": "b10" },
+    "b9": { "name": "logic.get", "slots": { "name": "box" } },
+    "b15": { "name": "music.hertz", "slots": { "hz": { "block": "b9" } } },
+    "b10": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b15" },
+      "next": "b17"
+    },
+    "b19": { "name": "logic.get", "slots": { "name": "box" } },
+    "b1": { "name": "logic.power", "slots": { "left": 2, "right": 0.08333333333333333 } },
+    "b20": {
+      "name": "logic.times",
+      "slots": { "left": { "block": "b19" }, "right": { "block": "b1" } }
+    },
+    "b17": { "name": "logic.set", "slots": { "name": "box", "value": { "block": "b20" } } },
+    "b24": { "name": "logic.action", "slots": { "name": "up scale" }, "inside": { "do": "b22" } },
+    "b23": { "name": "logic.get", "slots": { "name": "box" } },
+    "b60": { "name": "logic.round-down", "slots": { "value": { "block": "b23" } } },
+    "b76": { "name": "v3.plus", "slots": { "arg1": { "block": "b60" }, "arg2": " Hz" } },
+    "b57": { "name": "logic.print", "slots": { "value": { "block": "b76" } }, "next": "b37" },
+    "b44": { "name": "logic.get", "slots": { "name": "box" } },
+    "b42": { "name": "music.hertz", "slots": { "hz": { "block": "b44" } } },
+    "b37": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b42" },
+      "next": "b45"
+    },
+    "b53": { "name": "logic.get", "slots": { "name": "box" } },
+    "b49": { "name": "logic.power", "slots": { "left": 0.5, "right": 0.08333333333333333 } },
+    "b47": {
+      "name": "logic.times",
+      "slots": { "left": { "block": "b53" }, "right": { "block": "b49" } }
+    },
+    "b45": { "name": "logic.set", "slots": { "name": "box", "value": { "block": "b47" } } },
+    "b28": { "name": "logic.action", "slots": { "name": "down scale" }, "inside": { "do": "b57" } }
+  }
+}

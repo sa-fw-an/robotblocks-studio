@@ -1,0 +1,114 @@
+{
+  "format": 1,
+  "id": "p_example_earth-song",
+  "title": "Earth song",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 104, "y": 104 },
+    { "top": "b57", "x": 876, "y": 110 },
+    { "top": "b59", "x": 518, "y": 188 },
+    { "top": "b63", "x": 878, "y": 184 },
+    { "top": "b65", "x": 880, "y": 259 }
+  ],
+  "blocks": {
+    "b128": {
+      "name": "logic.print",
+      "slots": { "value": "This melody demonstrates a first and second ending of a phrase." },
+      "next": "b126"
+    },
+    "b126": { "name": "logic.wait", "slots": { "seconds": 2 }, "next": "b121" },
+    "b38": { "name": "logic.set", "slots": { "name": "box", "value": 1 }, "next": "b36" },
+    "b61": { "name": "logic.do", "slots": { "name": "part1" }, "next": "b62" },
+    "b62": { "name": "logic.do", "slots": { "name": "part2" } },
+    "b36": { "name": "logic.repeat", "slots": { "times": 2 }, "inside": { "do": "b61" } },
+    "b121": {
+      "name": "music.set-instrument",
+      "slots": { "instrument": "sound.flute" },
+      "inside": { "do": "b38" }
+    },
+    "b0": { "name": "logic.start", "inside": { "do": "b128" } },
+    "b3": { "name": "music.pitch", "slots": { "pitch": { "name": "re", "octave": 4 } } },
+    "b1": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b3" },
+      "next": "b6"
+    },
+    "b8": { "name": "music.pitch", "slots": { "pitch": { "name": "fa", "octave": 4 } } },
+    "b6": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b8" },
+      "next": "b11"
+    },
+    "b13": { "name": "music.pitch", "slots": { "pitch": { "name": "mi", "octave": 4 } } },
+    "b11": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b13" },
+      "next": "b16"
+    },
+    "b18": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
+    "b16": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b18" },
+      "next": "b21"
+    },
+    "b23": { "name": "music.pitch", "slots": { "pitch": { "name": "tib", "octave": 4 } } },
+    "b21": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b23" } },
+    "b57": { "name": "logic.action", "slots": { "name": "part1" }, "inside": { "do": "b1" } },
+    "b45": { "name": "logic.get", "slots": { "name": "box" } },
+    "b43": { "name": "logic.equal", "slots": { "left": { "block": "b45" }, "right": 2 } },
+    "b67": { "name": "logic.do", "slots": { "name": "part2b" } },
+    "b68": { "name": "logic.do", "slots": { "name": "part2a" } },
+    "b46": {
+      "name": "logic.if-else",
+      "slots": { "test": { "block": "b43" } },
+      "inside": { "then": "b67", "else": "b68" },
+      "next": "b41"
+    },
+    "b41": { "name": "logic.change-by", "slots": { "name": "box", "by": 1 } },
+    "b59": { "name": "logic.action", "slots": { "name": "part2" }, "inside": { "do": "b46" } },
+    "b124": { "name": "logic.print", "slots": { "value": "First Ending" }, "next": "b26" },
+    "b28": { "name": "music.pitch", "slots": { "pitch": { "name": "la", "octave": 4 } } },
+    "b26": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b28" },
+      "next": "b84"
+    },
+    "b33": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 3 } } },
+    "b31": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b33" } },
+    "b84": {
+      "name": "music.duplicate",
+      "slots": { "times": 2 },
+      "inside": { "do": "b31" },
+      "next": "b78"
+    },
+    "b80": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 4 } } },
+    "b78": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b80" } },
+    "b63": { "name": "logic.action", "slots": { "name": "part2a" }, "inside": { "do": "b124" } },
+    "b130": { "name": "logic.print", "slots": { "value": "Second Ending" }, "next": "b50" },
+    "b47": { "name": "music.pitch", "slots": { "pitch": { "name": "la", "octave": 4 } } },
+    "b50": {
+      "name": "music.note",
+      "slots": { "value": "1/2" },
+      "inside": { "do": "b47" },
+      "next": "b52"
+    },
+    "b54": { "name": "music.pitch", "slots": { "pitch": { "name": "fa", "octave": 4 } } },
+    "b52": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "b54" } },
+    "b65": { "name": "logic.action", "slots": { "name": "part2b" }, "inside": { "do": "b130" } }
+  }
+}

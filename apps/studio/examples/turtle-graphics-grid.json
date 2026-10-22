@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "p_example_turtle-graphics-grid",
+  "title": "Turtle Blocks: Graphics grid",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 180, "y": 180 },
+    { "top": "b8", "x": 460, "y": 180 },
+    { "top": "b12", "x": 794, "y": 183 }
+  ],
+  "blocks": {
+    "b1": { "name": "turtle.pen-up", "next": "b3" },
+    "b3": { "name": "turtle.set-xy", "slots": { "x": -100, "y": 200 }, "next": "b2" },
+    "b2": { "name": "turtle.pen-down", "next": "b6" },
+    "b6": { "name": "turtle.set-pen-size", "slots": { "size": 30 }, "next": "b35" },
+    "b35": { "name": "logic.do", "slots": { "name": "action" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b1" } },
+    "b34": { "name": "logic.do", "slots": { "name": "row" }, "next": "b14" },
+    "b14": { "name": "turtle.pen-up", "next": "b16" },
+    "b19": { "name": "turtle.y" },
+    "b20": { "name": "logic.minus", "slots": { "left": { "block": "b19" }, "right": 60 } },
+    "b16": {
+      "name": "turtle.set-xy",
+      "slots": { "x": -100, "y": { "block": "b20" } },
+      "next": "b15"
+    },
+    "b15": { "name": "turtle.pen-down" },
+    "b10": { "name": "logic.repeat", "slots": { "times": 5 }, "inside": { "do": "b34" } },
+    "b8": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b10" } },
+    "b21": { "name": "turtle.forward", "slots": { "steps": 1 }, "next": "b23" },
+    "b23": { "name": "turtle.back", "slots": { "steps": 1 }, "next": "b27" },
+    "b27": { "name": "turtle.pen-up", "next": "b29" },
+    "b32": { "name": "turtle.x" },
+    "b33": { "name": "logic.plus", "slots": { "left": { "block": "b32" }, "right": 60 } },
+    "b31": { "name": "turtle.y" },
+    "b29": {
+      "name": "turtle.set-xy",
+      "slots": { "x": { "block": "b33" }, "y": { "block": "b31" } },
+      "next": "b28"
+    },
+    "b28": { "name": "turtle.pen-down" },
+    "b25": { "name": "logic.repeat", "slots": { "times": 5 }, "inside": { "do": "b21" } },
+    "b12": { "name": "logic.action", "slots": { "name": "row" }, "inside": { "do": "b25" } }
+  }
+}

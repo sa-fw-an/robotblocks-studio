@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "p_example_scale-degree-improv",
+  "title": "Scale Degree Improv",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "b0", "x": 616, "y": 82 }],
+  "blocks": {
+    "b18": { "name": "music.set-key", "slots": { "key": "C", "mode": "major" }, "next": "b16" },
+    "b16": { "name": "logic.set", "slots": { "value": 1, "name": "box" }, "next": "b1" },
+    "b4": { "name": "logic.get", "slots": { "name": "box" } },
+    "b3": { "name": "logic.equal", "slots": { "left": { "block": "b4" }, "right": 4 } },
+    "b11": { "name": "logic.get", "slots": { "name": "box" } },
+    "b10": { "name": "v3.plus", "slots": { "arg1": { "block": "b11" }, "arg2": "sharp" } },
+    "b7": { "name": "music.pitch", "slots": { "pitch": { "block": "b10" } } },
+    "b21": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "b7" } },
+    "b43": {
+      "name": "music.vibrato",
+      "slots": { "intensity": 5, "rate": "1/16" },
+      "inside": { "do": "b21" }
+    },
+    "b6": { "name": "logic.get", "slots": { "name": "box" } },
+    "b9": { "name": "v3.plus", "slots": { "arg1": { "block": "b6" }, "arg2": "natural" } },
+    "b13": { "name": "music.pitch", "slots": { "pitch": { "block": "b9" } } },
+    "b27": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b13" } },
+    "b2": {
+      "name": "logic.if-else",
+      "slots": { "test": { "block": "b3" } },
+      "inside": { "then": "b43", "else": "b27" },
+      "next": "b37"
+    },
+    "b39": { "name": "logic.random", "slots": { "from": 1, "to": 5 } },
+    "b37": {
+      "name": "logic.set",
+      "slots": { "name": "box", "value": { "block": "b39" } },
+      "next": "b35"
+    },
+    "b36": { "name": "logic.get", "slots": { "name": "box" } },
+    "b35": { "name": "logic.print", "slots": { "value": { "block": "b36" } } },
+    "b1": { "name": "logic.repeat", "slots": { "times": 20 }, "inside": { "do": "b2" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b18" } }
+  }
+}

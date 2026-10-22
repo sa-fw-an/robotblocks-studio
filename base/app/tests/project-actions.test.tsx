@@ -1,6 +1,8 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
+import { makeEmptyProject } from '@rbs/program';
+import type { ExampleProject } from '../src/index';
 import { showWindow } from './window-setup';
 
 afterEach(cleanup);
@@ -23,6 +25,7 @@ test('there is no separate app menu: Settings opens on its Project section with 
   expect(actions).toEqual([
     'New project',
     'My projects…',
+    'Examples…',
     'Save to a file',
     'Plugins and presets…',
     'Keyboard shortcuts',
@@ -55,6 +58,40 @@ test('My projects opens over Settings; Escape closes only it and gives focus bac
   expect(screen.queryByRole('dialog', { name: 'My Projects' })).toBeNull();
   expect(screen.getByRole('dialog', { name: 'Settings' })).toBeTruthy();
   expect(document.activeElement).toBe(myProjectsButton);
+});
+
+function makeExample(title: string, hasMissingBlocks: boolean): ExampleProject {
+  const project = makeEmptyProject({ id: 'p_example', title, now: '', appVersion: '0.1.0' });
+  return { title, hasMissingBlocks, read: () => Promise.resolve(JSON.stringify(project)) };
+}
+
+test('picking an example opens a copy as a new project, and closes Examples and Settings', async () => {
+  const examples = [makeExample('Swim', false)];
+  const { projectStorage, program } = await showWindow({ examples });
+  await projectStorage.openLastProject();
+
+  fireEvent.click(within(openSettings()).getByRole('button', { name: 'Examples…' }));
+  const dialog = screen.getByRole('dialog', { name: 'Examples' });
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Swim' }));
+
+  await waitFor(() => {
+    expect(program.read().title).toBe('Swim');
+  });
+  expect(program.read().id).not.toBe('p_example');
+  expect(await projectStorage.listProjects()).toHaveLength(2);
+  expect(screen.queryByRole('dialog', { name: 'Examples' })).toBeNull();
+  expect(screen.queryByRole('dialog', { name: 'Settings' })).toBeNull();
+});
+
+test('an example with blocks the app lacks says so under its title', async () => {
+  await showWindow({ examples: [makeExample('Mouse trap', true)] });
+
+  fireEvent.click(within(openSettings()).getByRole('button', { name: 'Examples…' }));
+
+  const dialog = screen.getByRole('dialog', { name: 'Examples' });
+  expect(within(dialog).getByRole('button', { name: /^Mouse trap/ }).textContent).toBe(
+    "Mouse trapSome of its blocks aren't in the app yet",
+  );
 });
 
 test('Plugins and presets in Settings closes Settings and opens the plugins screen (09 §5)', async () => {

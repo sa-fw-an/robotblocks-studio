@@ -9,7 +9,7 @@ import type {
   PluginContents,
 } from '@rbs/plugin-api';
 import { connectProgram, makeFindText } from '../src/index';
-import type { FindText } from '../src/index';
+import type { ExampleProject, FindText } from '../src/index';
 import { makeAnnouncer } from '../src/access/announcer';
 import { AppWindow } from '../src/window/AppWindow';
 import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
@@ -100,6 +100,7 @@ type WindowOptions = {
   contents?: PluginContents;
   stored?: Record<string, PlainValue>;
   findText?: FindText;
+  examples?: readonly ExampleProject[];
 };
 
 const ENGLISH = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
@@ -151,6 +152,7 @@ export async function showWindow(options: WindowOptions = {}) {
       languages={{ en: 'English' }}
       announcer={announcer}
       projectStorage={projectStorage}
+      examples={options.examples ?? []}
       openPlugins={() => openedPlugins.push('plugins')}
       saveStatus={<Words text="Saved" />}
       notices={<Words text="notices" />}

@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "p_example_newton-color-model",
+  "title": "Newton color model",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 118, "y": 118 },
+    { "top": "b8", "x": 458, "y": 118 }
+  ],
+  "blocks": {
+    "b13": { "name": "logic.set", "slots": { "name": "color", "value": 0 }, "next": "b24" },
+    "b25": { "name": "logic.get", "slots": { "name": "color" } },
+    "b24": { "name": "turtle.set-hue", "slots": { "hue": { "block": "b25" } }, "next": "b26" },
+    "b26": { "name": "v3.background", "next": "b4" },
+    "b6": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 4 } } },
+    "b4": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b6" },
+      "next": "b2"
+    },
+    "b17": { "name": "logic.change-by", "slots": { "name": "color", "by": 15 }, "next": "b10" },
+    "b10": { "name": "logic.do", "slots": { "name": "transpose1" } },
+    "b2": { "name": "logic.repeat", "slots": { "times": 7 }, "inside": { "do": "b17" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b13" } },
+    "b16": { "name": "logic.get", "slots": { "name": "color" } },
+    "b11": { "name": "turtle.set-hue", "slots": { "hue": { "block": "b16" } }, "next": "b12" },
+    "b12": { "name": "v3.background", "next": "b27" },
+    "b29": { "name": "music.step-pitch", "slots": { "steps": 1 } },
+    "b27": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b29" } },
+    "b8": { "name": "logic.action", "slots": { "name": "transpose1" }, "inside": { "do": "b11" } }
+  }
+}

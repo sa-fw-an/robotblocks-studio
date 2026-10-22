@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "p_example_turtle-confusion-08",
+  "title": "Turtle Blocks: Confusion 08",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 160, "y": 80 },
+    { "top": "b5", "x": 400, "y": 80 }
+  ],
+  "blocks": {
+    "b1": { "name": "turtle.set-grey", "slots": { "grey": 0 }, "next": "b3" },
+    "b3": { "name": "turtle.set-pen-size", "slots": { "size": 15 }, "next": "b16" },
+    "b16": { "name": "logic.do", "slots": { "name": "action" }, "next": "b18" },
+    "b18": { "name": "turtle.right", "slots": { "degrees": 90 }, "next": "b17" },
+    "b17": { "name": "logic.do", "slots": { "name": "action" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b1" } },
+    "b8": { "name": "turtle.forward", "slots": { "steps": 100 }, "next": "b10" },
+    "b10": { "name": "turtle.right", "slots": { "degrees": 90 }, "next": "b12" },
+    "b12": { "name": "turtle.forward", "slots": { "steps": 100 } },
+    "b14": { "name": "logic.repeat", "slots": { "times": 4 }, "inside": { "do": "b8" } },
+    "b5": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b14" } }
+  }
+}

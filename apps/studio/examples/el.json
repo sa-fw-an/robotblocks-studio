@@ -1,0 +1,89 @@
+{
+  "format": 1,
+  "id": "p_example_el",
+  "title": "El",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 625, "y": 539 },
+    { "top": "b13", "x": 542, "y": 204 },
+    { "top": "b14", "x": 348, "y": 313 },
+    { "top": "b15", "x": 128, "y": 128 },
+    { "top": "b54", "x": 749, "y": 96 },
+    { "top": "b60", "x": 1139, "y": 258 },
+    { "top": "b62", "x": 1465, "y": 233 }
+  ],
+  "blocks": {
+    "b11": { "name": "v3.media", "slots": { "value": "" } },
+    "b9": {
+      "name": "v3.turtleshell",
+      "slots": { "arg1": 55, "arg2": { "block": "b11" } },
+      "next": "b46"
+    },
+    "b46": { "name": "turtle.set-heading", "slots": { "degrees": 270 }, "next": "b30" },
+    "b30": { "name": "turtle.pen-up", "next": "b38" },
+    "b38": { "name": "turtle.set-xy", "slots": { "x": 27.5, "y": -27.5 }, "next": "b86" },
+    "b59": { "name": "logic.do", "slots": { "name": "action" } },
+    "b86": { "name": "logic.repeat", "slots": { "times": 40 }, "inside": { "do": "b59" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b9" } },
+    "b18": { "name": "v3.media", "slots": { "value": "" } },
+    "b16": {
+      "name": "v3.turtleshell",
+      "slots": { "arg1": 55, "arg2": { "block": "b18" } },
+      "next": "b44"
+    },
+    "b44": { "name": "turtle.set-heading", "slots": { "degrees": 0 }, "next": "b28" },
+    "b28": { "name": "turtle.pen-up", "next": "b32" },
+    "b32": { "name": "turtle.set-xy", "slots": { "x": -27.5, "y": -27.5 }, "next": "b88" },
+    "b58": { "name": "logic.do", "slots": { "name": "action" } },
+    "b88": { "name": "logic.repeat", "slots": { "times": 40 }, "inside": { "do": "b58" } },
+    "b13": { "name": "logic.start", "inside": { "do": "b16" } },
+    "b21": { "name": "v3.media", "slots": { "value": "" } },
+    "b19": {
+      "name": "v3.turtleshell",
+      "slots": { "arg1": 55, "arg2": { "block": "b21" } },
+      "next": "b48"
+    },
+    "b48": { "name": "turtle.set-heading", "slots": { "degrees": 90 }, "next": "b31" },
+    "b31": { "name": "turtle.pen-up", "next": "b41" },
+    "b41": { "name": "turtle.set-xy", "slots": { "x": -27.5, "y": 27.5 }, "next": "b84" },
+    "b57": { "name": "logic.do", "slots": { "name": "action" } },
+    "b84": { "name": "logic.repeat", "slots": { "times": 40 }, "inside": { "do": "b57" } },
+    "b14": { "name": "logic.start", "inside": { "do": "b19" } },
+    "b24": { "name": "v3.media", "slots": { "value": "" } },
+    "b22": {
+      "name": "v3.turtleshell",
+      "slots": { "arg1": 55, "arg2": { "block": "b24" } },
+      "next": "b50"
+    },
+    "b50": { "name": "turtle.set-heading", "slots": { "degrees": 180 }, "next": "b29" },
+    "b29": { "name": "turtle.pen-up", "next": "b35" },
+    "b35": { "name": "turtle.set-xy", "slots": { "x": 27.5, "y": 27.5 }, "next": "b82" },
+    "b56": { "name": "logic.do", "slots": { "name": "action" } },
+    "b82": { "name": "logic.repeat", "slots": { "times": 40 }, "inside": { "do": "b56" } },
+    "b15": { "name": "logic.start", "inside": { "do": "b22" } },
+    "b71": { "name": "logic.one-of", "slots": { "left": "cw", "right": "ccw" } },
+    "b64": { "name": "logic.do", "slots": { "name": { "block": "b71" } } },
+    "b1": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b64" } },
+    "b54": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b1" } },
+    "b76": { "name": "logic.one-of", "slots": { "left": "do", "right": "re" } },
+    "b67": { "name": "music.pitch", "slots": { "pitch": { "block": "b76" } }, "next": "b69" },
+    "b69": { "name": "turtle.left", "slots": { "degrees": 90 } },
+    "b60": { "name": "logic.action", "slots": { "name": "ccw" }, "inside": { "do": "b67" } },
+    "b73": { "name": "logic.one-of", "slots": { "left": "sol", "right": "la" } },
+    "b6": { "name": "music.pitch", "slots": { "pitch": { "block": "b73" } }, "next": "b52" },
+    "b52": { "name": "turtle.right", "slots": { "degrees": 90 } },
+    "b62": { "name": "logic.action", "slots": { "name": "cw" }, "inside": { "do": "b6" } }
+  }
+}

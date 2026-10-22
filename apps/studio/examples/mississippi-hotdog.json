@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "id": "p_example_mississippi-hotdog",
+  "title": "Mississippi Hotdog",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 785, "y": 86 },
+    { "top": "b1", "x": 178, "y": 77 }
+  ],
+  "blocks": {
+    "b33": { "name": "logic.do", "slots": { "name": "chunk", "inputs": [0] }, "next": "b36" },
+    "b36": { "name": "logic.do", "slots": { "name": "chunk", "inputs": [7] }, "next": "b39" },
+    "b39": { "name": "logic.do", "slots": { "name": "chunk", "inputs": [9] }, "next": "b42" },
+    "b42": { "name": "logic.do", "slots": { "name": "chunk", "inputs": [7] }, "next": "b45" },
+    "b45": { "name": "logic.do", "slots": { "name": "chunk", "inputs": [5] }, "next": "b48" },
+    "b48": { "name": "logic.do", "slots": { "name": "chunk", "inputs": [4] }, "next": "b51" },
+    "b51": { "name": "logic.do", "slots": { "name": "chunk", "inputs": [2] }, "next": "b54" },
+    "b54": { "name": "logic.do", "slots": { "name": "chunk", "inputs": [0] } },
+    "b24": {
+      "name": "music.multiply-note-value",
+      "slots": { "factor": 2 },
+      "inside": { "do": "b33" }
+    },
+    "b0": { "name": "logic.start", "inside": { "do": "b24" } },
+    "b35": { "name": "logic.input", "slots": { "number": 1 } },
+    "b5": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 4 } } },
+    "b3": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b5" } },
+    "b27": {
+      "name": "music.duplicate",
+      "slots": { "times": 4 },
+      "inside": { "do": "b3" },
+      "next": "b30"
+    },
+    "b10": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 4 } } },
+    "b8": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "b10" } },
+    "b30": { "name": "music.duplicate", "slots": { "times": 2 }, "inside": { "do": "b8" } },
+    "b13": {
+      "name": "music.transpose",
+      "slots": { "semitones": { "block": "b35" } },
+      "inside": { "do": "b27" }
+    },
+    "b1": { "name": "logic.action", "slots": { "name": "chunk" }, "inside": { "do": "b13" } }
+  }
+}

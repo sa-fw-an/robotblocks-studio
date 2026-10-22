@@ -1,0 +1,250 @@
+import {
+  addBlock,
+  applyRule,
+  convertChain,
+  docksOf,
+  findBlock,
+  ourId,
+  placeholder,
+  slotValue,
+} from './conversion.ts';
+import type { Conversion, Made, OurBlock, SpecialRule } from './conversion.ts';
+import { convertPitch, readPitchPair } from './pitch-blocks.ts';
+import type { Plain, V3Block } from './read-v3-file.ts';
+import { BLOCK_RULES } from './v3-block-table.ts';
+import { asText, isLiteral, readLiteral } from './v3-literals.ts';
+
+/** The text or number in a v3 literal block at this dock, as text. Undefined when it isn't a literal. */
+function literalText(conversion: Conversion, dock: number | null): string | undefined {
+  const block = findBlock(conversion, dock);
+  if (block === undefined || !isLiteral(block.name)) return undefined;
+  const value = readLiteral(block.name, block.value);
+  return typeof value === 'string' || typeof value === 'number' ? String(value) : undefined;
+}
+
+function convertStart(conversion: Conversion, block: V3Block): Made {
+  const start: OurBlock = { name: 'logic.start', slots: {} };
+  conversion.start = start;
+  const inside = convertChain(conversion, docksOf(block)[0] ?? null);
+  conversion.start = undefined;
+  addBlock(conversion, ourId(block), {
+    ...start,
+    inside: inside === undefined ? {} : { do: inside },
+  });
+  return { id: ourId(block), nextDock: null };
+}
+
+// v3 names a turtle with "set name". In a start stack, the first name becomes our start block's name.
+function setTurtleName(conversion: Conversion, block: V3Block): Made {
+  const [nameDock = null, nextDock = null] = docksOf(block);
+  const turtleName = literalText(conversion, nameDock);
+  const start = conversion.start;
+  if (turtleName === undefined || start === undefined || start.slots?.name !== undefined) {
+    return placeholder(conversion, block, true);
+  }
+  start.slots = { name: turtleName };
+  return { id: undefined, nextDock };
+}
+
+function boxName(conversion: Conversion, box: V3Block | undefined): string | undefined {
+  if (box?.name === 'namedbox') return asText(box.value);
+  if (box?.name === 'box') return literalText(conversion, box.connections[1] ?? null);
+  return undefined;
+}
+
+// v3's "add" blocks can change a turtle value too; our turtle has a block that sets each one.
+const TURTLE_SETTERS: Record<string, [setter: string, slot: string]> = {
+  color: ['turtle.set-hue', 'hue'],
+  shade: ['turtle.set-shade', 'shade'],
+  grey: ['turtle.set-grey', 'grey'],
+  pensize: ['turtle.set-pen-size', 'size'],
+  x: ['turtle.set-xy', 'x'],
+  y: ['turtle.set-xy', 'y'],
+};
+
+function addToTurtleValue(
+  conversion: Conversion,
+  block: V3Block,
+  target: V3Block,
+  by: Plain,
+): string | undefined {
+  const setter = TURTLE_SETTERS[target.name];
+  if (setter === undefined) return undefined;
+  const id = ourId(block);
+  const valueRule = BLOCK_RULES[target.name];
+  addBlock(conversion, `${id}v`, { name: valueRule?.name ?? '' });
+  addBlock(conversion, `${id}p`, {
+    name: 'logic.plus',
+    slots: { left: { block: `${id}v` }, right: by },
+  });
+  const slots: Record<string, Plain> = { [setter[1]]: { block: `${id}p` } };
+  if (setter[0] === 'turtle.set-xy') {
+    const other = setter[1] === 'x' ? 'y' : 'x';
+    addBlock(conversion, `${id}o`, { name: `turtle.${other}` });
+    slots[other] = { block: `${id}o` };
+  }
+  addBlock(conversion, id, { name: setter[0], slots });
+  return id;
+}
+
+// v3's "add 1", "subtract 1" and "add" change a box, or a turtle value, by an amount.
+function changeBy(
+  conversion: Conversion,
+  block: V3Block,
+  by: Plain,
+  nextDock: number | null,
+): Made {
+  const target = findBlock(conversion, docksOf(block)[0] ?? null);
+  const name = boxName(conversion, target);
+  if (name !== undefined) {
+    addBlock(conversion, ourId(block), { name: 'logic.change-by', slots: { name, by } });
+    return { id: ourId(block), nextDock };
+  }
+  const id = target === undefined ? undefined : addToTurtleValue(conversion, block, target, by);
+  return id === undefined ? placeholder(conversion, block, true) : { id, nextDock };
+}
+
+function addAmount(conversion: Conversion, block: V3Block): Made {
+  const [, amountDock = null, nextDock = null] = docksOf(block);
+  return changeBy(
+    conversion,
+    block,
+    slotValue(conversion, amountDock, 'logic.change-by by') ?? 1,
+    nextDock,
+  );
+}
+
+// v3's "do" and "calculate" with inputs: the name, then any number of inputs, then the next block.
+function callWithInputs(blockName: string, hasNameDock: boolean, isValue: boolean): SpecialRule {
+  return (conversion, block) => {
+    const docks = docksOf(block);
+    const nextDock = isValue ? null : (docks.pop() ?? null);
+    const nameDock = hasNameDock ? docks.shift() : undefined;
+    const name = hasNameDock ? literalText(conversion, nameDock ?? null) : asText(block.value);
+    if (name === undefined) return placeholder(conversion, block, !isValue);
+    const inputs = docks.map((dock) => slotValue(conversion, dock, '') ?? 0);
+    addBlock(conversion, ourId(block), { name: blockName, slots: { name, inputs } });
+    return { id: ourId(block), nextDock };
+  };
+}
+
+// v3's "on event do action" becomes a "when I receive" stack that does the action (11 §7.1).
+function listen(conversion: Conversion, block: V3Block): Made {
+  const [eventDock = null, actionDock = null, nextDock = null] = docksOf(block);
+  const event = literalText(conversion, eventDock);
+  const action = literalText(conversion, actionDock);
+  if (event === undefined || action === undefined) return placeholder(conversion, block, true);
+  const hasSame = Object.values(conversion.blocks).some(
+    (made) =>
+      made.name === 'logic.when-i-receive' &&
+      made.slots?.name === event &&
+      conversion.blocks[made.inside?.do ?? '']?.slots?.name === action,
+  );
+  if (!hasSame) {
+    addBlock(conversion, ourId(block, 'w'), {
+      name: 'logic.when-i-receive',
+      slots: { name: event },
+      inside: { do: ourId(block, 'd') },
+    });
+    addBlock(conversion, ourId(block, 'd'), {
+      name: 'logic.do',
+      slots: { name: action, inputs: [] },
+    });
+    conversion.stacks.push({ top: ourId(block, 'w'), x: block.x, y: block.y });
+  }
+  return { id: undefined, nextDock };
+}
+
+// v3's "pitch number" value is the current pitch as a number.
+function currentPitchNumber(conversion: Conversion, block: V3Block): Made {
+  const id = ourId(block);
+  addBlock(conversion, `${id}c`, { name: 'music.current-pitch' });
+  addBlock(conversion, id, {
+    name: 'music.pitch-as',
+    slots: { pitch: { block: `${id}c` }, as: 'pitch-number' },
+  });
+  return { id, nextDock: null };
+}
+
+// v3's rhythm blocks give the note value as the bottom of a fraction: 8 means 1/8.
+function rhythm(conversion: Conversion, block: V3Block): Made {
+  const [countDock = null, bottomDock = null, nextDock = null] = docksOf(block);
+  const bottom = slotValue(conversion, bottomDock, '');
+  const value = typeof bottom === 'number' ? (bottom === 1 ? 1 : `1/${String(bottom)}`) : '1/4';
+  const slots: Record<string, Plain> = { value };
+  const count = slotValue(conversion, countDock, '');
+  if (count !== undefined) slots.count = count;
+  addBlock(conversion, ourId(block), { name: 'music.rhythm', slots });
+  return { id: ourId(block), nextDock };
+}
+
+// v3's tuplet fits the notes inside into a number of notes of one value, like 1 × 1/8.
+function tuplet(conversion: Conversion, block: V3Block): Made {
+  const [countDock = null, bottomDock = null, insideDock = null, nextDock = null] = docksOf(block);
+  const count = slotValue(conversion, countDock, '');
+  const bottom = slotValue(conversion, bottomDock, '');
+  const isFixed = typeof count === 'number' && typeof bottom === 'number';
+  const inside = convertChain(conversion, insideDock);
+  addBlock(conversion, ourId(block), {
+    name: 'music.tuplet',
+    slots: { value: isFixed ? `${String(count)}/${String(bottom)}` : '1/2' },
+    inside: inside === undefined ? {} : { do: inside },
+  });
+  return { id: ourId(block), nextDock };
+}
+
+function withPitch(blockName: string, slotName: string, pitchFirst: boolean): SpecialRule {
+  return (conversion, block) => {
+    const docks = docksOf(block);
+    const pitchDocks = pitchFirst ? docks.slice(0, 2) : docks.slice(1, 3);
+    const pitch = readPitchPair(conversion, pitchDocks[0] ?? null, pitchDocks[1] ?? null);
+    if (pitch === undefined) return placeholder(conversion, block, true);
+    const slots: Record<string, Plain> = { [slotName]: pitch };
+    if (!pitchFirst) slots.temperament = slotValue(conversion, docks[0] ?? null, '') ?? 'equal';
+    addBlock(conversion, ourId(block), { name: blockName, slots });
+    return { id: ourId(block), nextDock: docks[pitchFirst ? 2 : 3] ?? null };
+  };
+}
+
+// v3's repeat rounds a worked-out count down; ours needs a whole number, so a round-down block does it.
+function repeat(conversion: Conversion, block: V3Block): Made {
+  const made = applyRule(conversion, block, BLOCK_RULES.repeat ?? { name: 'logic.repeat' });
+  const slots = conversion.blocks[ourId(block)]?.slots;
+  const times = slots?.times;
+  if (slots === undefined || typeof times !== 'object' || times === null) return made;
+  addBlock(conversion, ourId(block, 'r'), { name: 'logic.round-down', slots: { value: times } });
+  slots.times = { block: ourId(block, 'r') };
+  return made;
+}
+
+// Our key slot is a list of keys, so only a key v3 names outright fits it.
+function setKey(conversion: Conversion, block: V3Block): Made {
+  const keyBlock = findBlock(conversion, docksOf(block)[0] ?? null);
+  const isNamed = keyBlock === undefined || isLiteral(keyBlock.name);
+  const rule = BLOCK_RULES.setkey2;
+  if (!isNamed || rule === undefined) return placeholder(conversion, block, true);
+  return applyRule(conversion, block, rule);
+}
+
+/** The v3 blocks that need more than a plain rule, by v3 name. */
+export const SPECIAL_RULES: Readonly<Record<string, SpecialRule>> = {
+  start: convertStart,
+  setturtlename2: setTurtleName,
+  pitch: convertPitch,
+  repeat,
+  setkey2: setKey,
+  incrementOne: (conversion, block) => changeBy(conversion, block, 1, docksOf(block)[1] ?? null),
+  decrementOne: (conversion, block) => changeBy(conversion, block, -1, docksOf(block)[1] ?? null),
+  increment: addAmount,
+  doArg: callWithInputs('logic.do', true, false),
+  nameddoArg: callWithInputs('logic.do', false, false),
+  calcArg: callWithInputs('logic.calc', true, true),
+  namedcalcArg: callWithInputs('logic.calc', false, true),
+  listen,
+  mypitch: currentPitchNumber,
+  rhythm,
+  rhythm2: rhythm,
+  tuplet2: tuplet,
+  settemperament: withPitch('music.set-temperament', 'base', false),
+  setpitchnumberoffset: withPitch('music.set-pitch-number-offset', 'pitch', true),
+};

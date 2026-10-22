@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "id": "p_example_step-pitch-and-note-values",
+  "title": "Step pitch and note values",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 189, "y": 89 },
+    { "top": "b60", "x": 877, "y": 125 },
+    { "top": "b90", "x": 451, "y": 90 },
+    { "top": "b124", "x": 452, "y": 148 },
+    { "top": "b134", "x": 455, "y": 208 }
+  ],
+  "blocks": {
+    "b36": {
+      "name": "logic.print",
+      "slots": { "value": "Note values expressed in exponents!" },
+      "next": "b34"
+    },
+    "b34": { "name": "logic.wait", "slots": { "seconds": 2 }, "next": "b6" },
+    "b6": { "name": "logic.set", "slots": { "name": "denom", "value": 0 }, "next": "b14" },
+    "b137": { "name": "logic.do", "slots": { "name": "scroll and set" }, "next": "b21" },
+    "b13": { "name": "logic.get", "slots": { "name": "denom" } },
+    "b18": { "name": "logic.power", "slots": { "left": 2, "right": { "block": "b13" } } },
+    "b21": {
+      "name": "logic.set",
+      "slots": { "name": "note_val", "value": { "block": "b18" } },
+      "next": "b93"
+    },
+    "b93": { "name": "logic.do", "slots": { "name": "determine suffix" }, "next": "b20" },
+    "b41": { "name": "logic.get", "slots": { "name": "denom" } },
+    "b42": { "name": "v3.plus", "slots": { "arg1": { "block": "b41" }, "arg2": " = " } },
+    "b39": { "name": "v3.plus", "slots": { "arg1": "2^", "arg2": { "block": "b42" } } },
+    "b25": { "name": "logic.get", "slots": { "name": "note_val" } },
+    "b89": { "name": "logic.get", "slots": { "name": "suffix" } },
+    "b26": {
+      "name": "logic.plus",
+      "slots": { "left": { "block": "b25" }, "right": { "block": "b89" } }
+    },
+    "b38": {
+      "name": "logic.plus",
+      "slots": { "left": { "block": "b39" }, "right": { "block": "b26" } }
+    },
+    "b20": { "name": "logic.print", "slots": { "value": { "block": "b38" } }, "next": "b45" },
+    "b45": { "name": "logic.set", "slots": { "name": "degree", "value": 1 }, "next": "b12" },
+    "b24": { "name": "logic.get", "slots": { "name": "note_val" } },
+    "b127": { "name": "logic.do", "slots": { "name": "set color" }, "next": "b62" },
+    "b9": { "name": "logic.get", "slots": { "name": "denom" } },
+    "b58": { "name": "logic.get", "slots": { "name": "degree" } },
+    "b62": {
+      "name": "logic.do",
+      "slots": { "name": "run scale", "inputs": [{ "block": "b9" }, { "block": "b58" }] },
+      "next": "b48"
+    },
+    "b48": { "name": "logic.change-by", "slots": { "name": "degree", "by": 1 } },
+    "b12": {
+      "name": "logic.repeat",
+      "slots": { "times": { "block": "b12r" } },
+      "inside": { "do": "b127" },
+      "next": "b10"
+    },
+    "b12r": { "name": "logic.round-down", "slots": { "value": { "block": "b24" } } },
+    "b10": { "name": "logic.change-by", "slots": { "name": "denom", "by": 1 } },
+    "b14": {
+      "name": "logic.repeat",
+      "slots": { "times": 6 },
+      "inside": { "do": "b137" },
+      "next": "b31"
+    },
+    "b31": { "name": "logic.wait", "slots": { "seconds": 2 }, "next": "b30" },
+    "b30": { "name": "logic.print", "slots": { "value": "Thank you!" }, "next": "b29" },
+    "b29": { "name": "turtle.clear" },
+    "b0": { "name": "logic.start", "inside": { "do": "b36" } },
+    "b63": { "name": "logic.input", "slots": { "number": 1 } },
+    "b1": { "name": "logic.power", "slots": { "left": 2, "right": { "block": "b63" } } },
+    "b16": { "name": "logic.divide", "slots": { "left": 1, "right": { "block": "b1" } } },
+    "b64": { "name": "logic.input", "slots": { "number": 2 } },
+    "b56": { "name": "logic.equal", "slots": { "left": { "block": "b64" }, "right": 1 } },
+    "b50": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "do", "octave": 4 } },
+      "next": "b97"
+    },
+    "b105": { "name": "logic.get", "slots": { "name": "note_val" } },
+    "b99": { "name": "logic.divide", "slots": { "left": 400, "right": { "block": "b105" } } },
+    "b97": { "name": "turtle.forward", "slots": { "steps": { "block": "b99" } } },
+    "b53": { "name": "music.step-pitch", "slots": { "steps": 1 }, "next": "b101" },
+    "b106": { "name": "logic.get", "slots": { "name": "note_val" } },
+    "b102": { "name": "logic.divide", "slots": { "left": 400, "right": { "block": "b106" } } },
+    "b101": { "name": "turtle.forward", "slots": { "steps": { "block": "b102" } } },
+    "b55": {
+      "name": "logic.if-else",
+      "slots": { "test": { "block": "b56" } },
+      "inside": { "then": "b50", "else": "b53" }
+    },
+    "b3": {
+      "name": "music.note",
+      "slots": { "value": { "block": "b16" } },
+      "inside": { "do": "b55" }
+    },
+    "b60": { "name": "logic.action", "slots": { "name": "run scale" }, "inside": { "do": "b3" } },
+    "b72": { "name": "logic.get", "slots": { "name": "denom" } },
+    "b68": { "name": "logic.equal", "slots": { "left": { "block": "b72" }, "right": 0 } },
+    "b78": { "name": "logic.set", "slots": { "name": "suffix", "value": " (whole note)" } },
+    "b73": { "name": "logic.get", "slots": { "name": "denom" } },
+    "b69": { "name": "logic.equal", "slots": { "left": { "block": "b73" }, "right": 1 } },
+    "b86": { "name": "logic.set", "slots": { "name": "suffix", "value": " (half notes)" } },
+    "b76": { "name": "logic.get", "slots": { "name": "denom" } },
+    "b75": { "name": "logic.equal", "slots": { "left": { "block": "b76" }, "right": 2 } },
+    "b83": { "name": "logic.set", "slots": { "name": "suffix", "value": " (quarter notes)" } },
+    "b81": { "name": "logic.set", "slots": { "name": "suffix", "value": "th notes" } },
+    "b74": {
+      "name": "logic.if-else",
+      "slots": { "test": { "block": "b75" } },
+      "inside": { "then": "b83", "else": "b81" }
+    },
+    "b67": {
+      "name": "logic.if-else",
+      "slots": { "test": { "block": "b69" } },
+      "inside": { "then": "b86", "else": "b74" }
+    },
+    "b66": {
+      "name": "logic.if-else",
+      "slots": { "test": { "block": "b68" } },
+      "inside": { "then": "b78", "else": "b67" }
+    },
+    "b90": {
+      "name": "logic.action",
+      "slots": { "name": "determine suffix" },
+      "inside": { "do": "b66" }
+    },
+    "b129": { "name": "logic.get", "slots": { "name": "degree" } },
+    "b130": { "name": "logic.equal", "slots": { "left": { "block": "b129" }, "right": 1 } },
+    "b132": { "name": "logic.set", "slots": { "value": 0, "name": "color" } },
+    "b119": { "name": "logic.get", "slots": { "name": "color" } },
+    "b115": { "name": "logic.get", "slots": { "name": "note_val" } },
+    "b138": { "name": "logic.divide", "slots": { "left": 100, "right": { "block": "b115" } } },
+    "b120": {
+      "name": "logic.plus",
+      "slots": { "left": { "block": "b119" }, "right": { "block": "b138" } }
+    },
+    "b117": {
+      "name": "logic.set",
+      "slots": { "name": "color", "value": { "block": "b120" } },
+      "next": "b114"
+    },
+    "b122": { "name": "logic.get", "slots": { "name": "color" } },
+    "b114": { "name": "turtle.set-hue", "slots": { "hue": { "block": "b122" } } },
+    "b128": {
+      "name": "logic.if-else",
+      "slots": { "test": { "block": "b130" } },
+      "inside": { "then": "b132", "else": "b117" }
+    },
+    "b124": {
+      "name": "logic.action",
+      "slots": { "name": "set color" },
+      "inside": { "do": "b128" }
+    },
+    "b112": { "name": "turtle.pen-up", "next": "b109" },
+    "b109": { "name": "stage.scroll", "slots": { "x": 100, "y": 0 }, "next": "b113" },
+    "b113": { "name": "turtle.pen-down", "next": "b95" },
+    "b95": { "name": "turtle.pen-up", "next": "b107" },
+    "b107": { "name": "turtle.set-xy", "slots": { "x": 0, "y": -200 }, "next": "b96" },
+    "b96": { "name": "turtle.pen-down" },
+    "b134": {
+      "name": "logic.action",
+      "slots": { "name": "scroll and set" },
+      "inside": { "do": "b112" }
+    }
+  }
+}
