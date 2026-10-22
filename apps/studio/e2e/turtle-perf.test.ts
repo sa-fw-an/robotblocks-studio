@@ -100,9 +100,7 @@ test('50 turtles drawing together stay under about 16 ms per screen frame', asyn
     mimeType: 'application/json',
     buffer: Buffer.from(makeFiftyTurtles()),
   });
-  // The stage piece is mounted when Stage and Turtle join the app; until then there is nothing to watch.
-  const stage = page.locator('canvas');
-  test.skip((await stage.count()) === 0, 'The stage piece is not in the app yet');
+  await expect(page.getByRole('img', { name: 'The stage picture' })).toBeVisible();
 
   await page.getByRole('button', { name: 'Play' }).click();
   const frames = await watchFrames(page);
