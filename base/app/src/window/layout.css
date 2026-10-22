@@ -12,6 +12,9 @@
   overflow: auto;
   background: var(--ui-panel);
   border-inline-end: 1px solid var(--ui-border);
+  /* A thin, quiet scrollbar that doesn't pull the eye from the blocks. */
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ui-text) 22%, transparent) transparent;
 }
 
 /* PaletteSpace.tsx sets the bar's width. Its end edge is a thin line to drag, wider to grab than it looks. */
