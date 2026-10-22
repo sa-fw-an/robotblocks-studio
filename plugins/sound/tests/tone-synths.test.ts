@@ -12,8 +12,6 @@ const heard = vi.hoisted(() => ({
     'FMSynth',
     'Gain',
     'LFO',
-    'MembraneSynth',
-    'MetalSynth',
     'NoiseSynth',
     'Synth',
     'Chorus',
@@ -164,11 +162,4 @@ test('white and brown noise each make their own kind of noise', () => {
     { noise: { type: 'white' } },
     { noise: { type: 'brown' } },
   ]);
-});
-
-test('plain noise stays a short burst, as the snare drum needs', () => {
-  startSynthVoice('noise', { ...NOTE, hz: 200, at: 0, length: 1, loudness: 1 }, OUTPUT);
-
-  expect(heard.noiseOptions.at(-1)).not.toHaveProperty('noise');
-  expect(heard.noiseOptions.at(-1)).not.toHaveProperty(['envelope', 'sustain']);
 });

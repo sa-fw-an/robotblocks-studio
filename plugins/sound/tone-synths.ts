@@ -1,14 +1,4 @@
-import {
-  AMSynth,
-  DuoSynth,
-  FMSynth,
-  Gain,
-  LFO,
-  MembraneSynth,
-  MetalSynth,
-  NoiseSynth,
-  Synth,
-} from 'tone';
+import { AMSynth, DuoSynth, FMSynth, Gain, LFO, NoiseSynth, Synth } from 'tone';
 import type { InputNode } from 'tone';
 import type { SynthName } from './services';
 import { RELEASE_SECONDS } from './sound-output';
@@ -20,20 +10,18 @@ import type { ToneVoice } from './tone-voice';
 const CENTS_AT_FULL_DEPTH = 100;
 const FULL_DEPTH = 100;
 
-type PitchedSynth = Synth | AMSynth | FMSynth | DuoSynth | MembraneSynth | MetalSynth;
+type PitchedSynth = Synth | AMSynth | FMSynth | DuoSynth;
 
 const envelope = { release: RELEASE_SECONDS };
 const heldEnvelope = { sustain: 1, release: RELEASE_SECONDS };
 
-type NoiseName = 'noise' | 'white-noise' | 'pink-noise' | 'brown-noise';
+type NoiseName = 'white-noise' | 'pink-noise' | 'brown-noise';
 
 function isNoise(name: SynthName): name is NoiseName {
-  return (
-    name === 'noise' || name === 'white-noise' || name === 'pink-noise' || name === 'brown-noise'
-  );
+  return name === 'white-noise' || name === 'pink-noise' || name === 'brown-noise';
 }
 
-// Plain 'noise' fades at once, like a drum; the others hold until the sound's length is over.
+// Noise holds until the sound's length is over.
 function makeNoise(name: NoiseName): NoiseSynth {
   switch (name) {
     case 'white-noise':
@@ -42,8 +30,6 @@ function makeNoise(name: NoiseName): NoiseSynth {
       return new NoiseSynth({ noise: { type: 'pink' }, envelope: heldEnvelope });
     case 'brown-noise':
       return new NoiseSynth({ noise: { type: 'brown' }, envelope: heldEnvelope });
-    default:
-      return new NoiseSynth({ envelope });
   }
 }
 
@@ -55,10 +41,6 @@ function makePitchedSynth(name: Exclude<SynthName, NoiseName>): PitchedSynth {
       return new FMSynth({ envelope });
     case 'duo':
       return new DuoSynth({ voice0: { envelope }, voice1: { envelope } });
-    case 'membrane':
-      return new MembraneSynth({ envelope });
-    case 'metal':
-      return new MetalSynth({ envelope });
     default:
       return new Synth({ oscillator: { type: name }, envelope });
   }

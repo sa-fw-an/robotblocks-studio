@@ -7,10 +7,6 @@ export type SynthName =
   | 'am'
   | 'fm'
   | 'duo'
-  | 'membrane'
-  | 'metal'
-  // A short burst of noise, like a snare's rattle.
-  | 'noise'
   // Noise that lasts the whole length of the sound, for the `play-noise` block (11 §5.6).
   | 'white-noise'
   | 'pink-noise'

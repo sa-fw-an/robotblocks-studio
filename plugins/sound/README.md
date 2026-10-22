@@ -23,7 +23,7 @@ Nothing.
 - Each instrument may have a default volume, from v3: volume 50 plays at it. The viola and violin are quiet (20), the piano loud (100).
 - Where each recording came from, and its licence as v3 states it, is in `samples/CREDITS.md`. Four of them (double bass, oboe, trombone, trumpet) are from the Philharmonia Orchestra, whose terms may not allow sharing them freely. Check them before a public release.
 - Other plugins add their own, like the drums plugin's kit, with `registerInstrument`. A source is a synth, a pitched sample (recordings and their notes) or an unpitched sample, which plays as recorded to its end, like a drum.
-- Synths for sounds with no pitch: `membrane`, `metal`, `noise` (a short burst), and `white-noise`, `pink-noise` and `brown-noise`, which last the whole length of the sound.
+- Synths for noise: `white-noise`, `pink-noise` and `brown-noise`, which last the whole length of the sound.
 - An unknown instrument, or one whose file fails to load, plays a simple synth instead, and `load` reports it.
 
 ## Messages it sends
