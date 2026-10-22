@@ -1,0 +1,47 @@
+0.000 thread1 music.tempoChanged {"thread":1,"bpm":240,"isMaster":false}
+0.000 thread1 music.notePlayed {"thread":1,"pitches":["do 4"],"drums":[],"instrument":"sound.electronic-synth","start":0,"length":0.25,"wholeNotesPlayed":"0","noteValue":"1/4"}
+0.000 thread2 music.tempoChanged {"thread":2,"bpm":240,"isMaster":false}
+0.000 thread2 music.notePlayed {"thread":2,"pitches":[],"drums":[],"instrument":"sound.electronic-synth","start":0,"length":2,"wholeNotesPlayed":"0","noteValue":"2"}
+0.000 thread3 music.tempoChanged {"thread":3,"bpm":240,"isMaster":false}
+0.000 thread3 music.notePlayed {"thread":3,"pitches":[],"drums":[],"instrument":"sound.electronic-synth","start":0,"length":4,"wholeNotesPlayed":"0","noteValue":"4"}
+0.250 thread1 music.notePlayed {"thread":1,"pitches":["re 4"],"drums":[],"instrument":"sound.electronic-synth","start":0.25,"length":0.25,"wholeNotesPlayed":"1/4","noteValue":"1/4"}
+0.500 thread1 music.notePlayed {"thread":1,"pitches":["mi 4"],"drums":[],"instrument":"sound.electronic-synth","start":0.5,"length":0.25,"wholeNotesPlayed":"1/2","noteValue":"1/4"}
+0.750 thread1 music.notePlayed {"thread":1,"pitches":["do 4"],"drums":[],"instrument":"sound.electronic-synth","start":0.75,"length":0.25,"wholeNotesPlayed":"3/4","noteValue":"1/4"}
+1.000 thread1 music.notePlayed {"thread":1,"pitches":["do 4"],"drums":[],"instrument":"sound.electronic-synth","start":1,"length":0.25,"wholeNotesPlayed":"1","noteValue":"1/4"}
+1.250 thread1 music.notePlayed {"thread":1,"pitches":["re 4"],"drums":[],"instrument":"sound.electronic-synth","start":1.25,"length":0.25,"wholeNotesPlayed":"5/4","noteValue":"1/4"}
+1.500 thread1 music.notePlayed {"thread":1,"pitches":["mi 4"],"drums":[],"instrument":"sound.electronic-synth","start":1.5,"length":0.25,"wholeNotesPlayed":"3/2","noteValue":"1/4"}
+1.750 thread1 music.notePlayed {"thread":1,"pitches":["do 4"],"drums":[],"instrument":"sound.electronic-synth","start":1.75,"length":0.25,"wholeNotesPlayed":"7/4","noteValue":"1/4"}
+2.000 thread2 music.notePlayed {"thread":2,"pitches":["do 4"],"drums":[],"instrument":"sound.electronic-synth","start":2,"length":0.25,"wholeNotesPlayed":"2","noteValue":"1/4"}
+2.000 thread1 music.notePlayed {"thread":1,"pitches":["mi 4"],"drums":[],"instrument":"sound.electronic-synth","start":2,"length":0.25,"wholeNotesPlayed":"2","noteValue":"1/4"}
+2.250 thread2 music.notePlayed {"thread":2,"pitches":["re 4"],"drums":[],"instrument":"sound.electronic-synth","start":2.25,"length":0.25,"wholeNotesPlayed":"9/4","noteValue":"1/4"}
+2.250 thread1 music.notePlayed {"thread":1,"pitches":["fa 4"],"drums":[],"instrument":"sound.electronic-synth","start":2.25,"length":0.25,"wholeNotesPlayed":"9/4","noteValue":"1/4"}
+2.500 thread2 music.notePlayed {"thread":2,"pitches":["mi 4"],"drums":[],"instrument":"sound.electronic-synth","start":2.5,"length":0.25,"wholeNotesPlayed":"5/2","noteValue":"1/4"}
+2.500 thread1 music.notePlayed {"thread":1,"pitches":["sol 4"],"drums":[],"instrument":"sound.electronic-synth","start":2.5,"length":0.5,"wholeNotesPlayed":"5/2","noteValue":"1/2"}
+2.750 thread2 music.notePlayed {"thread":2,"pitches":["do 4"],"drums":[],"instrument":"sound.electronic-synth","start":2.75,"length":0.25,"wholeNotesPlayed":"11/4","noteValue":"1/4"}
+3.000 thread1 music.notePlayed {"thread":1,"pitches":["mi 4"],"drums":[],"instrument":"sound.electronic-synth","start":3,"length":0.25,"wholeNotesPlayed":"3","noteValue":"1/4"}
+3.000 thread2 music.notePlayed {"thread":2,"pitches":["do 4"],"drums":[],"instrument":"sound.electronic-synth","start":3,"length":0.25,"wholeNotesPlayed":"3","noteValue":"1/4"}
+3.250 thread1 music.notePlayed {"thread":1,"pitches":["fa 4"],"drums":[],"instrument":"sound.electronic-synth","start":3.25,"length":0.25,"wholeNotesPlayed":"13/4","noteValue":"1/4"}
+3.250 thread2 music.notePlayed {"thread":2,"pitches":["re 4"],"drums":[],"instrument":"sound.electronic-synth","start":3.25,"length":0.25,"wholeNotesPlayed":"13/4","noteValue":"1/4"}
+3.500 thread1 music.notePlayed {"thread":1,"pitches":["sol 4"],"drums":[],"instrument":"sound.electronic-synth","start":3.5,"length":0.5,"wholeNotesPlayed":"7/2","noteValue":"1/2"}
+3.500 thread2 music.notePlayed {"thread":2,"pitches":["mi 4"],"drums":[],"instrument":"sound.electronic-synth","start":3.5,"length":0.25,"wholeNotesPlayed":"7/2","noteValue":"1/4"}
+3.750 thread2 music.notePlayed {"thread":2,"pitches":["do 4"],"drums":[],"instrument":"sound.electronic-synth","start":3.75,"length":0.25,"wholeNotesPlayed":"15/4","noteValue":"1/4"}
+4.000 thread3 music.notePlayed {"thread":3,"pitches":["do 4"],"drums":[],"instrument":"sound.electronic-synth","start":4,"length":0.25,"wholeNotesPlayed":"4","noteValue":"1/4"}
+4.000 thread2 music.notePlayed {"thread":2,"pitches":["mi 4"],"drums":[],"instrument":"sound.electronic-synth","start":4,"length":0.25,"wholeNotesPlayed":"4","noteValue":"1/4"}
+4.250 thread3 music.notePlayed {"thread":3,"pitches":["re 4"],"drums":[],"instrument":"sound.electronic-synth","start":4.25,"length":0.25,"wholeNotesPlayed":"17/4","noteValue":"1/4"}
+4.250 thread2 music.notePlayed {"thread":2,"pitches":["fa 4"],"drums":[],"instrument":"sound.electronic-synth","start":4.25,"length":0.25,"wholeNotesPlayed":"17/4","noteValue":"1/4"}
+4.500 thread3 music.notePlayed {"thread":3,"pitches":["mi 4"],"drums":[],"instrument":"sound.electronic-synth","start":4.5,"length":0.25,"wholeNotesPlayed":"9/2","noteValue":"1/4"}
+4.500 thread2 music.notePlayed {"thread":2,"pitches":["sol 4"],"drums":[],"instrument":"sound.electronic-synth","start":4.5,"length":0.5,"wholeNotesPlayed":"9/2","noteValue":"1/2"}
+4.750 thread3 music.notePlayed {"thread":3,"pitches":["do 4"],"drums":[],"instrument":"sound.electronic-synth","start":4.75,"length":0.25,"wholeNotesPlayed":"19/4","noteValue":"1/4"}
+5.000 thread2 music.notePlayed {"thread":2,"pitches":["mi 4"],"drums":[],"instrument":"sound.electronic-synth","start":5,"length":0.25,"wholeNotesPlayed":"5","noteValue":"1/4"}
+5.000 thread3 music.notePlayed {"thread":3,"pitches":["do 4"],"drums":[],"instrument":"sound.electronic-synth","start":5,"length":0.25,"wholeNotesPlayed":"5","noteValue":"1/4"}
+5.250 thread2 music.notePlayed {"thread":2,"pitches":["fa 4"],"drums":[],"instrument":"sound.electronic-synth","start":5.25,"length":0.25,"wholeNotesPlayed":"21/4","noteValue":"1/4"}
+5.250 thread3 music.notePlayed {"thread":3,"pitches":["re 4"],"drums":[],"instrument":"sound.electronic-synth","start":5.25,"length":0.25,"wholeNotesPlayed":"21/4","noteValue":"1/4"}
+5.500 thread2 music.notePlayed {"thread":2,"pitches":["sol 4"],"drums":[],"instrument":"sound.electronic-synth","start":5.5,"length":0.5,"wholeNotesPlayed":"11/2","noteValue":"1/2"}
+5.500 thread3 music.notePlayed {"thread":3,"pitches":["mi 4"],"drums":[],"instrument":"sound.electronic-synth","start":5.5,"length":0.25,"wholeNotesPlayed":"11/2","noteValue":"1/4"}
+5.750 thread3 music.notePlayed {"thread":3,"pitches":["do 4"],"drums":[],"instrument":"sound.electronic-synth","start":5.75,"length":0.25,"wholeNotesPlayed":"23/4","noteValue":"1/4"}
+6.000 thread3 music.notePlayed {"thread":3,"pitches":["mi 4"],"drums":[],"instrument":"sound.electronic-synth","start":6,"length":0.25,"wholeNotesPlayed":"6","noteValue":"1/4"}
+6.250 thread3 music.notePlayed {"thread":3,"pitches":["fa 4"],"drums":[],"instrument":"sound.electronic-synth","start":6.25,"length":0.25,"wholeNotesPlayed":"25/4","noteValue":"1/4"}
+6.500 thread3 music.notePlayed {"thread":3,"pitches":["sol 4"],"drums":[],"instrument":"sound.electronic-synth","start":6.5,"length":0.5,"wholeNotesPlayed":"13/2","noteValue":"1/2"}
+7.000 thread3 music.notePlayed {"thread":3,"pitches":["mi 4"],"drums":[],"instrument":"sound.electronic-synth","start":7,"length":0.25,"wholeNotesPlayed":"7","noteValue":"1/4"}
+7.250 thread3 music.notePlayed {"thread":3,"pitches":["fa 4"],"drums":[],"instrument":"sound.electronic-synth","start":7.25,"length":0.25,"wholeNotesPlayed":"29/4","noteValue":"1/4"}
+7.500 thread3 music.notePlayed {"thread":3,"pitches":["sol 4"],"drums":[],"instrument":"sound.electronic-synth","start":7.5,"length":0.5,"wholeNotesPlayed":"15/2","noteValue":"1/2"}

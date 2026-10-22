@@ -1,0 +1,723 @@
+{
+  "format": 1,
+  "id": "p_frere_jacques",
+  "title": "Frère Jacques round",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    {
+      "name": "logic",
+      "version": 1
+    },
+    {
+      "name": "stage",
+      "version": 1
+    },
+    {
+      "name": "turtle",
+      "version": 1
+    },
+    {
+      "name": "sound",
+      "version": 1
+    },
+    {
+      "name": "music",
+      "version": 1
+    }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    {
+      "top": "melody",
+      "x": 20,
+      "y": 20
+    },
+    {
+      "top": "voice1",
+      "x": 20,
+      "y": 900
+    },
+    {
+      "top": "voice2",
+      "x": 300,
+      "y": 900
+    },
+    {
+      "top": "voice3",
+      "x": 580,
+      "y": 900
+    }
+  ],
+  "blocks": {
+    "note1": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "pitch1"
+      },
+      "next": "note2"
+    },
+    "pitch1": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      },
+      "next": "forward1"
+    },
+    "forward1": {
+      "name": "turtle.forward",
+      "slots": {
+        "steps": 25
+      },
+      "next": "right1"
+    },
+    "right1": {
+      "name": "turtle.right",
+      "slots": {
+        "degrees": 25.714285714285715
+      }
+    },
+    "note2": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "pitch2"
+      },
+      "next": "note3"
+    },
+    "pitch2": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "re",
+          "octave": 4
+        }
+      },
+      "next": "forward2"
+    },
+    "forward2": {
+      "name": "turtle.forward",
+      "slots": {
+        "steps": 25
+      },
+      "next": "right2"
+    },
+    "right2": {
+      "name": "turtle.right",
+      "slots": {
+        "degrees": 25.714285714285715
+      }
+    },
+    "note3": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "pitch3"
+      },
+      "next": "note4"
+    },
+    "pitch3": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "mi",
+          "octave": 4
+        }
+      },
+      "next": "forward3"
+    },
+    "forward3": {
+      "name": "turtle.forward",
+      "slots": {
+        "steps": 25
+      },
+      "next": "right3"
+    },
+    "right3": {
+      "name": "turtle.right",
+      "slots": {
+        "degrees": 25.714285714285715
+      }
+    },
+    "note4": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "pitch4"
+      },
+      "next": "note5"
+    },
+    "pitch4": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      },
+      "next": "forward4"
+    },
+    "forward4": {
+      "name": "turtle.forward",
+      "slots": {
+        "steps": 25
+      },
+      "next": "right4"
+    },
+    "right4": {
+      "name": "turtle.right",
+      "slots": {
+        "degrees": 25.714285714285715
+      }
+    },
+    "note5": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "pitch5"
+      },
+      "next": "note6"
+    },
+    "pitch5": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      },
+      "next": "forward5"
+    },
+    "forward5": {
+      "name": "turtle.forward",
+      "slots": {
+        "steps": 25
+      },
+      "next": "right5"
+    },
+    "right5": {
+      "name": "turtle.right",
+      "slots": {
+        "degrees": 25.714285714285715
+      }
+    },
+    "note6": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "pitch6"
+      },
+      "next": "note7"
+    },
+    "pitch6": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "re",
+          "octave": 4
+        }
+      },
+      "next": "forward6"
+    },
+    "forward6": {
+      "name": "turtle.forward",
+      "slots": {
+        "steps": 25
+      },
+      "next": "right6"
+    },
+    "right6": {
+      "name": "turtle.right",
+      "slots": {
+        "degrees": 25.714285714285715
+      }
+    },
+    "note7": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "pitch7"
+      },
+      "next": "note8"
+    },
+    "pitch7": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "mi",
+          "octave": 4
+        }
+      },
+      "next": "forward7"
+    },
+    "forward7": {
+      "name": "turtle.forward",
+      "slots": {
+        "steps": 25
+      },
+      "next": "right7"
+    },
+    "right7": {
+      "name": "turtle.right",
+      "slots": {
+        "degrees": 25.714285714285715
+      }
+    },
+    "note8": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "pitch8"
+      },
+      "next": "note9"
+    },
+    "pitch8": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      },
+      "next": "forward8"
+    },
+    "forward8": {
+      "name": "turtle.forward",
+      "slots": {
+        "steps": 25
+      },
+      "next": "right8"
+    },
+    "right8": {
+      "name": "turtle.right",
+      "slots": {
+        "degrees": 25.714285714285715
+      }
+    },
+    "note9": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "pitch9"
+      },
+      "next": "note10"
+    },
+    "pitch9": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "mi",
+          "octave": 4
+        }
+      },
+      "next": "forward9"
+    },
+    "forward9": {
+      "name": "turtle.forward",
+      "slots": {
+        "steps": 25
+      },
+      "next": "right9"
+    },
+    "right9": {
+      "name": "turtle.right",
+      "slots": {
+        "degrees": 25.714285714285715
+      }
+    },
+    "note10": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "pitch10"
+      },
+      "next": "note11"
+    },
+    "pitch10": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "fa",
+          "octave": 4
+        }
+      },
+      "next": "forward10"
+    },
+    "forward10": {
+      "name": "turtle.forward",
+      "slots": {
+        "steps": 25
+      },
+      "next": "right10"
+    },
+    "right10": {
+      "name": "turtle.right",
+      "slots": {
+        "degrees": 25.714285714285715
+      }
+    },
+    "note11": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/2"
+      },
+      "inside": {
+        "do": "pitch11"
+      },
+      "next": "note12"
+    },
+    "pitch11": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "sol",
+          "octave": 4
+        }
+      },
+      "next": "forward11"
+    },
+    "forward11": {
+      "name": "turtle.forward",
+      "slots": {
+        "steps": 25
+      },
+      "next": "right11"
+    },
+    "right11": {
+      "name": "turtle.right",
+      "slots": {
+        "degrees": 25.714285714285715
+      }
+    },
+    "note12": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "pitch12"
+      },
+      "next": "note13"
+    },
+    "pitch12": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "mi",
+          "octave": 4
+        }
+      },
+      "next": "forward12"
+    },
+    "forward12": {
+      "name": "turtle.forward",
+      "slots": {
+        "steps": 25
+      },
+      "next": "right12"
+    },
+    "right12": {
+      "name": "turtle.right",
+      "slots": {
+        "degrees": 25.714285714285715
+      }
+    },
+    "note13": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "pitch13"
+      },
+      "next": "note14"
+    },
+    "pitch13": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "fa",
+          "octave": 4
+        }
+      },
+      "next": "forward13"
+    },
+    "forward13": {
+      "name": "turtle.forward",
+      "slots": {
+        "steps": 25
+      },
+      "next": "right13"
+    },
+    "right13": {
+      "name": "turtle.right",
+      "slots": {
+        "degrees": 25.714285714285715
+      }
+    },
+    "note14": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/2"
+      },
+      "inside": {
+        "do": "pitch14"
+      }
+    },
+    "pitch14": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "sol",
+          "octave": 4
+        }
+      },
+      "next": "forward14"
+    },
+    "forward14": {
+      "name": "turtle.forward",
+      "slots": {
+        "steps": 25
+      },
+      "next": "right14"
+    },
+    "right14": {
+      "name": "turtle.right",
+      "slots": {
+        "degrees": 25.714285714285715
+      }
+    },
+    "melody": {
+      "name": "logic.action",
+      "slots": {
+        "name": "frere jacques"
+      },
+      "inside": {
+        "do": "note1"
+      }
+    },
+    "v1tempo": {
+      "name": "music.set-tempo",
+      "slots": {
+        "bpm": 240,
+        "beat-value": "1/4"
+      },
+      "next": "v1penup"
+    },
+    "v1penup": {
+      "name": "turtle.pen-up",
+      "slots": {},
+      "next": "v1place"
+    },
+    "v1place": {
+      "name": "turtle.set-xy",
+      "slots": {
+        "x": -170,
+        "y": -40
+      },
+      "next": "v1pendown"
+    },
+    "v1pendown": {
+      "name": "turtle.pen-down",
+      "slots": {},
+      "next": "v1color"
+    },
+    "v1color": {
+      "name": "turtle.set-color",
+      "slots": {
+        "color": 0
+      },
+      "next": "v1size"
+    },
+    "v1size": {
+      "name": "turtle.set-pen-size",
+      "slots": {
+        "size": 6
+      },
+      "next": "v1sing"
+    },
+    "v1sing": {
+      "name": "logic.do",
+      "slots": {
+        "name": "frere jacques",
+        "inputs": []
+      }
+    },
+    "voice1": {
+      "name": "logic.start",
+      "slots": {
+        "name": "voice 1"
+      },
+      "inside": {
+        "do": "v1tempo"
+      }
+    },
+    "v2rest": {
+      "name": "music.rest",
+      "slots": {}
+    },
+    "v2tempo": {
+      "name": "music.set-tempo",
+      "slots": {
+        "bpm": 240,
+        "beat-value": "1/4"
+      },
+      "next": "v2penup"
+    },
+    "v2penup": {
+      "name": "turtle.pen-up",
+      "slots": {},
+      "next": "v2place"
+    },
+    "v2place": {
+      "name": "turtle.set-xy",
+      "slots": {
+        "x": -55,
+        "y": -40
+      },
+      "next": "v2pendown"
+    },
+    "v2pendown": {
+      "name": "turtle.pen-down",
+      "slots": {},
+      "next": "v2color"
+    },
+    "v2color": {
+      "name": "turtle.set-color",
+      "slots": {
+        "color": 35
+      },
+      "next": "v2size"
+    },
+    "v2size": {
+      "name": "turtle.set-pen-size",
+      "slots": {
+        "size": 6
+      },
+      "next": "v2wait"
+    },
+    "v2wait": {
+      "name": "music.note",
+      "slots": {
+        "value": "2"
+      },
+      "inside": {
+        "do": "v2rest"
+      },
+      "next": "v2sing"
+    },
+    "v2sing": {
+      "name": "logic.do",
+      "slots": {
+        "name": "frere jacques",
+        "inputs": []
+      }
+    },
+    "voice2": {
+      "name": "logic.start",
+      "slots": {
+        "name": "voice 2"
+      },
+      "inside": {
+        "do": "v2tempo"
+      }
+    },
+    "v3rest": {
+      "name": "music.rest",
+      "slots": {}
+    },
+    "v3tempo": {
+      "name": "music.set-tempo",
+      "slots": {
+        "bpm": 240,
+        "beat-value": "1/4"
+      },
+      "next": "v3penup"
+    },
+    "v3penup": {
+      "name": "turtle.pen-up",
+      "slots": {},
+      "next": "v3place"
+    },
+    "v3place": {
+      "name": "turtle.set-xy",
+      "slots": {
+        "x": 60,
+        "y": -40
+      },
+      "next": "v3pendown"
+    },
+    "v3pendown": {
+      "name": "turtle.pen-down",
+      "slots": {},
+      "next": "v3color"
+    },
+    "v3color": {
+      "name": "turtle.set-color",
+      "slots": {
+        "color": 70
+      },
+      "next": "v3size"
+    },
+    "v3size": {
+      "name": "turtle.set-pen-size",
+      "slots": {
+        "size": 6
+      },
+      "next": "v3wait"
+    },
+    "v3wait": {
+      "name": "music.note",
+      "slots": {
+        "value": "4"
+      },
+      "inside": {
+        "do": "v3rest"
+      },
+      "next": "v3sing"
+    },
+    "v3sing": {
+      "name": "logic.do",
+      "slots": {
+        "name": "frere jacques",
+        "inputs": []
+      }
+    },
+    "voice3": {
+      "name": "logic.start",
+      "slots": {
+        "name": "voice 3"
+      },
+      "inside": {
+        "do": "v3tempo"
+      }
+    }
+  }
+}
