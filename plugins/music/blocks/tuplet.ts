@@ -1,29 +1,32 @@
-import { defineBlock, makeFraction, multiplyFractions } from '@rbs/plugin-api';
+import { addFractions, defineBlock, multiplyFractions } from '@rbs/plugin-api';
+import { noteValueSlot } from '../block-slots';
 import musicMemory from '../memory';
-import { runMouthWith } from '../run-mouth-with';
+import { noteValueOrFail } from '../note-value';
+import { playCollectedNotes } from '../play-note';
+import { playerForBlock } from '../player';
+import { fitTuplet } from '../tuplet-fit';
 
 export default defineBlock({
   name: 'tuplet',
   palette: 'rhythm',
   shape: 'holder',
-  slots: {
-    notes: { type: 'number', default: 3, rules: { min: 1, whole: true }, quickPicks: [3, 5, 6, 7] },
-    'in-time-of': {
-      type: 'number',
-      default: 2,
-      rules: { min: 1, whole: true },
-      quickPicks: [2, 3, 4],
-    },
-  },
+  slots: { value: noteValueSlot('1/2') },
   mouths: ['do'],
-  // Fits `notes` notes in the time of `in-time-of`: 3 in the time of 2 multiplies each note value by 2/3 (07 §6.2).
-  *run(ctx, { notes, 'in-time-of': inTimeOf }) {
+  // As v3's tuplet: the notes inside are collected first, then all fit into this one value, each keeping its share (07 §6.2).
+  *run(ctx, { value }) {
     const thread = ctx.memory(musicMemory);
-    const tupletFactor = makeFraction(inTimeOf, notes);
-    return yield* runMouthWith(
-      ctx,
-      'lengthFactor',
-      multiplyFractions(thread.lengthFactor, tupletFactor),
-    );
+    const total = multiplyFractions(noteValueOrFail(ctx, value), thread.lengthFactor);
+    const outer = thread.tied;
+    const collected = outer ?? [];
+    const first = collected.length;
+    const startPlace = thread.wholeNotesPlayed;
+    thread.tied = collected;
+    const signal = yield* ctx.runMouth('do');
+    const fitted = fitTuplet(playerForBlock(ctx), collected.slice(first), startPlace, total);
+    collected.splice(first, collected.length - first, ...fitted);
+    if (fitted.length > 0) thread.wholeNotesPlayed = addFractions(startPlace, total);
+    thread.tied = outer;
+    if (outer === null) yield* playCollectedNotes(playerForBlock(ctx), collected);
+    return signal;
   },
 });

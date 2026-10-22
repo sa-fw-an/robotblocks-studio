@@ -1,7 +1,8 @@
 import { defineBlock } from '@rbs/plugin-api';
 import musicMemory from '../memory';
-import { playTiedNotes } from '../play-note';
+import { playCollectedNotes } from '../play-note';
 import { playerForBlock } from '../player';
+import { joinTiedNotes } from '../tie-join';
 
 export default defineBlock({
   name: 'tie',
@@ -16,7 +17,7 @@ export default defineBlock({
     const signal = yield* ctx.runMouth('do');
     const tied = thread.tied;
     thread.tied = null;
-    yield* playTiedNotes(playerForBlock(ctx), tied);
+    yield* playCollectedNotes(playerForBlock(ctx), joinTiedNotes(tied));
     return signal;
   },
 });

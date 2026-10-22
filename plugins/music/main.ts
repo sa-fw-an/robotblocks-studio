@@ -100,6 +100,7 @@ import colors from './colors';
 import memory from './memory';
 import { makeMusicService } from './music-service';
 import { MUSIC_SETTINGS } from './settings';
+import { upgrades } from './upgrades';
 import { noteValueSlotType } from './slots/note-value';
 import { pitchSlotType, pitchValueType } from './slots/pitch';
 
@@ -218,6 +219,7 @@ export default definePlugin({
   memory,
   messages: ['notePlayed', 'tempoChanged', 'meterChanged'],
   settings: MUSIC_SETTINGS,
+  upgrades,
   start(api) {
     api.services.provide('music', makeMusicService(api));
   },

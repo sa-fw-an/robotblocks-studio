@@ -8,7 +8,6 @@ import { lengthBeforeSwing, noteLength } from './note-length';
 import { arpeggioParts, isSkipped, silenced } from './note-parts';
 import { planNote, planSecondsNote } from './note-plan';
 import type { Player } from './player';
-import { joinTiedNotes } from './tie-join';
 
 // A pitch or drum outside a note plays as a 1/4 note (11 §9).
 const LONE_NOTE_VALUE = makeFraction(1, 4);
@@ -34,7 +33,7 @@ export function* collectNote(ctx: BlockCtx, built: NoteBeingBuilt): MayPause<Sig
   return signal;
 }
 
-// Inside a tie, notes are only collected; the tie books them when its mouth ends.
+// Inside a tie or tuplet, notes are only collected; it books them when its mouth ends.
 function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
   const thread = player.ctx.memory(musicMemory);
   if (thread.tied !== null) {
@@ -90,11 +89,10 @@ export function* addToNote(player: Player, add: (note: NoteBeingBuilt) => void):
   yield* playNote(player, lone);
 }
 
-/** Plays the notes a `tie` collected, joining back-to-back notes that sound the same. */
-export function* playTiedNotes(player: Player, tied: readonly PlannedNote[]): MayPause<void> {
-  const joined = joinTiedNotes(tied);
-  for (const note of joined) bookSounds(player, note);
-  for (const note of joined) {
+/** Plays the notes a `tie` or `tuplet` collected: books them all, then says each played at its time. */
+export function* playCollectedNotes(player: Player, notes: readonly PlannedNote[]): MayPause<void> {
+  for (const note of notes) bookSounds(player, note);
+  for (const note of notes) {
     yield* player.ctx.waitUntil(note.start);
     sendNotePlayed(player, note);
     player.ctx.memory(musicMemory).lastNoteValue = note.noteValue;

@@ -11,8 +11,8 @@ const NOTES_PER_LOOP = 11;
 
 // One whole note made four ways: triplets, quintuplets, a swung pair and a halved 1/2 note.
 const ONE_WHOLE_NOTE = [
-  block('music.tuplet', { notes: 3, 'in-time-of': 2 }, times(3, noteOf('1/8'))),
-  block('music.tuplet', { notes: 5, 'in-time-of': 4 }, times(5, noteOf('1/16', 're'))),
+  block('music.tuplet', { value: '1/4' }, times(3, noteOf('1/8'))),
+  block('music.tuplet', { value: '1/4' }, times(5, noteOf('1/16', 're'))),
   block('music.swing', { amount: '1/24', value: '1/8' }, times(2, noteOf('1/8', 'mi'))),
   block('music.multiply-note-value', { factor: '1/2' }, [noteOf('1/2', 'fa')]),
 ];
