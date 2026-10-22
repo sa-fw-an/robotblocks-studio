@@ -6,6 +6,7 @@ import type { Base } from '../start-base';
 import { makeWorkerTimer } from '../wake-up-timer';
 import { beepPlugin } from './beep-plugin';
 import steadyBeat from './steady-beat.json?raw';
+import { addTryASound } from './try-a-sound';
 import words from './text/en.json';
 
 const SEED = 1;
@@ -28,7 +29,7 @@ async function startPage(): Promise<void> {
   const status = addElement(root, 'p', words.stopped);
   const base = await startBase({
     catalog: [...catalog, beepPlugin],
-    chosen: ['logic', 'sound', 'beep'],
+    chosen: ['logic', 'sound', 'music', 'drums', 'beep'],
     // This test page has no live regions, so what plugins announce goes nowhere.
     announce: () => undefined,
     presetSettings: {},
@@ -48,6 +49,7 @@ async function startPage(): Promise<void> {
     base.engine.stop();
   });
   listenForStatus(base, status);
+  addTryASound(root, base);
 }
 
 void startPage();
