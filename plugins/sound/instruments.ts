@@ -31,7 +31,8 @@ export const BUILT_IN_INSTRUMENTS: readonly BuiltInInstrument[] = [
   { name: 'sitar', family: 'plucked', synth: 'fm' },
   { name: 'koto', family: 'plucked', synth: 'fm' },
   { name: 'dulcimer', family: 'plucked', synth: 'fm' },
-  { name: 'flute', family: 'wind', synth: 'sine' },
+  // Not a pure sine: small speakers can't play a low pure tone, so it needs overtones to be heard.
+  { name: 'flute', family: 'wind', synth: 'triangle' },
   { name: 'clarinet', family: 'wind', synth: 'square' },
   { name: 'saxophone', family: 'wind', synth: 'sawtooth' },
   { name: 'oboe', family: 'wind', synth: 'am' },
