@@ -1,0 +1,6 @@
+{
+  "title": "Imagen de los bloques",
+  "description": "Guarda una imagen de tus bloques, como archivo SVG o PNG.",
+  "svgLabel": "Imagen de los bloques (SVG)",
+  "pngLabel": "Imagen de los bloques (PNG)"
+}
