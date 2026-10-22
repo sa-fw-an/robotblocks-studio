@@ -43,6 +43,7 @@ export async function runMusicProject(fileName: string, extraPlugins: CatalogEnt
     timer: clock,
     presetSettings: {},
     readUserValues: () => ({}),
+    announce: () => undefined,
     reportError: (error) => {
       throw error;
     },

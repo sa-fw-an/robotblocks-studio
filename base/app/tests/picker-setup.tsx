@@ -21,6 +21,7 @@ const NO_API: PluginApi = {
   messages: { send: notInThisTest, on: notInThisTest },
   settings: { read: notInThisTest },
   text: { find: notInThisTest },
+  announce: notInThisTest,
   program: { read: notInThisTest, apply: notInThisTest, findSlotValues: notInThisTest },
   engine: { trigger: notInThisTest, holdRunUntil: notInThisTest },
   time: {

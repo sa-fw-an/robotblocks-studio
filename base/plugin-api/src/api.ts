@@ -35,4 +35,6 @@ export type PluginApi = {
   program: ProgramApi;
   engine: EngineApi;
   time: TimeApi;
+  /** Says one of this plugin's text keys out loud through the app's one screen-reader announcer. Assertive is for errors (09 §13.1). */
+  announce(key: string, loudness?: 'polite' | 'assertive'): void;
 };
