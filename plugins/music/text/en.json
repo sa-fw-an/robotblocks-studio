@@ -3,12 +3,14 @@
   "description": "Notes, rests, pitch, tempo, meter, key, instrument and volume.",
   "palettes": {
     "rhythm": "Rhythm",
+    "meter": "Meter",
     "pitch": "Pitch"
   },
   "errors": {
     "notNoteValue": "A note value needs to be a number, like 1/4, but got '{value}'.",
     "noteValueNotPositive": "A note length must be more than 0.",
-    "notPitch": "'{value}' isn't a pitch. Try a name and an octave, like sol 4 or G4."
+    "notPitch": "'{value}' isn't a pitch. Try a name and an octave, like sol 4 or G4.",
+    "noAction": "There's no action called '{name}'."
   },
   "settings": {
     "tempo": {
@@ -110,6 +112,59 @@
   "note-value": {
     "label": "note value",
     "help": "The value of the note this block is inside, like 1/4."
+  },
+  "set-tempo": {
+    "label": "set tempo",
+    "slots": {
+      "bpm": "beats per minute",
+      "beat-value": "beat value"
+    },
+    "help": "Sets how fast this turtle plays, from its next note on."
+  },
+  "master-tempo": {
+    "label": "master tempo",
+    "slots": {
+      "bpm": "beats per minute",
+      "beat-value": "beat value"
+    },
+    "help": "Sets how fast every turtle plays, unless it has set its own tempo."
+  },
+  "set-meter": {
+    "label": "set meter",
+    "slots": {
+      "beats": "beats",
+      "value": "beat value"
+    },
+    "help": "Sets how many beats make a bar, and which note gets one beat, like 3 beats of 1/4."
+  },
+  "on-every-beat": {
+    "label": "on every beat do",
+    "slots": {
+      "action": "action"
+    },
+    "help": "Runs the action at the start of every beat while this turtle plays."
+  },
+  "on-every-note": {
+    "label": "on every note do",
+    "slots": {
+      "action": "action"
+    },
+    "help": "Runs the action at the start of every note this turtle plays."
+  },
+  "beat-count": {
+    "label": "beat count",
+    "help": "The number of the current beat in the bar, like 1, 2, 3 or 4."
+  },
+  "notes-played": {
+    "label": "notes played",
+    "slots": {
+      "value": "value"
+    },
+    "help": "How many notes of this value this turtle has played so far."
+  },
+  "whole-notes-played": {
+    "label": "whole notes played",
+    "help": "How many whole notes this turtle has played so far."
   },
   "pitch": {
     "label": "pitch",
