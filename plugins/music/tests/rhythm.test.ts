@@ -4,7 +4,10 @@ import dot from '../blocks/dot';
 import note from '../blocks/note';
 import noteValue from '../blocks/note-value';
 import pitch from '../blocks/pitch';
+import setPan from '../blocks/set-pan';
+import setVolume from '../blocks/set-volume';
 import tie from '../blocks/tie';
+import tremolo from '../blocks/tremolo';
 import { makeFakeWorld, mouthOf, runBlock, runInside } from './fake-world';
 import type { FakeWorld } from './fake-world';
 
@@ -60,6 +63,55 @@ test('tie keeps notes of different pitches apart, each booked and told at its ow
 
   expect(world.sound.notes.map((booking) => booking.at)).toEqual([0, QUARTER_SECONDS]);
   expect(world.sent.map((sent) => sent.runTime)).toEqual([0, QUARTER_SECONDS]);
+});
+
+test('tie keeps notes apart when the second one sounds from another place', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      function* (ctx) {
+        yield* runInside(note, ctx, { value: '1/4' });
+        yield* runInside(setPan, ctx, { pan: 100 });
+        yield* runInside(note, ctx, { value: '1/4' });
+        return undefined;
+      },
+      mouthOf([pitch, { pitch: SOL_4 }]),
+      mouthOf([pitch, { pitch: SOL_4 }]),
+    ],
+  });
+
+  runBlock(tie, world);
+
+  expect(world.sound.notes.map((booking) => booking.pan ?? 0)).toEqual([0, 100]);
+});
+
+test('tie keeps notes apart when the second one is louder', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([note, { value: '1/4' }], [setVolume, { volume: 80 }]),
+      mouthOf([pitch, { pitch: SOL_4 }]),
+      mouthOf([note, { value: '1/4' }]),
+      mouthOf([pitch, { pitch: SOL_4 }]),
+    ],
+  });
+
+  runBlock(tie, world);
+
+  expect(world.sound.notes).toHaveLength(2);
+});
+
+test('tie keeps notes apart when only the second one has an effect', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([note, { value: '1/4' }], [tremolo, { rate: 10, depth: 50 }]),
+      mouthOf([pitch, { pitch: SOL_4 }]),
+      mouthOf([note, { value: '1/4' }]),
+      mouthOf([pitch, { pitch: SOL_4 }]),
+    ],
+  });
+
+  runBlock(tie, world);
+
+  expect(world.sound.notes).toHaveLength(2);
 });
 
 test("known limit: blocks inside a tie run at the tie's start, and only its notes wait", () => {

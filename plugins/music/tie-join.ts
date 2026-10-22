@@ -1,13 +1,33 @@
 import { addFractions } from '@rbs/plugin-api';
+import type { SoundEffect } from '../sound/services';
 import type { PlannedNote } from './memory';
 
 function isSameList<Item>(first: readonly Item[], second: readonly Item[]): boolean {
   return first.length === second.length && first.every((item, index) => item === second[index]);
 }
 
+// Effects and drum volumes are flat records of plain values, so the same fields and values mean the same.
+function isSameRecord(first: object, second: object): boolean {
+  return isSameList(Object.entries(first).flat(), Object.entries(second).flat());
+}
+
+function isSameEffects(first: readonly SoundEffect[], second: readonly SoundEffect[]): boolean {
+  return (
+    first.length === second.length &&
+    first.every((effect, index) => {
+      const other = second[index];
+      return other !== undefined && isSameRecord(effect, other);
+    })
+  );
+}
+
 function soundsTheSame(first: PlannedNote, second: PlannedNote): boolean {
   return (
     first.instrument === second.instrument &&
+    first.volume === second.volume &&
+    first.pan === second.pan &&
+    isSameEffects(first.effects, second.effects) &&
+    isSameRecord(first.drumVolumes, second.drumVolumes) &&
     isSameList(
       first.pitches.map((pitch) => pitch.hz),
       second.pitches.map((pitch) => pitch.hz),
