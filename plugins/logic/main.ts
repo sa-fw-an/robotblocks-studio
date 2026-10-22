@@ -139,8 +139,9 @@ export default definePlugin({
   },
   run: {
     // Each Play starts with an empty line, so old output is never mistaken for new (11 §5.1).
-    reset(api) {
-      findPrintedLine(api).show('');
+    // A headless run, like an export, has no screen, so it leaves the line alone (06 §16).
+    reset(api, run) {
+      if (!run.isHeadless) findPrintedLine(api).show('');
     },
   },
 });
