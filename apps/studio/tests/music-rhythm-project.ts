@@ -22,6 +22,11 @@ export function withPlug(made: TestBlock, slot: string, plugged: TestBlock): Tes
   return { ...made, plugs: { ...made.plugs, [slot]: plugged } };
 }
 
+/** A `logic.print` that prints what this Value block gives. */
+export function printOf(valueBlock: string): TestBlock {
+  return withPlug(block('logic.print'), 'value', block(valueBlock));
+}
+
 /** A note of this value with one pitch inside, sol 4 unless another is named. */
 export function noteOf(value: ProjectSlotValue, pitchName = 'sol', octave = 4): TestBlock {
   return block('music.note', { value }, [
@@ -59,13 +64,21 @@ function makeBlockList(blocks: Record<string, ProjectBlock>) {
   return addOne;
 }
 
-/** Project file text with one `logic.start` stack for each list of blocks, all starting on Play. */
-export function projectText(stacks: TestBlock[][]): string {
+/** Project file text with one `logic.start` stack for each list of blocks, all starting on Play, and a `logic.action` stack for each named action. */
+export function projectText(
+  stacks: TestBlock[][],
+  actions: Record<string, TestBlock[]> = {},
+): string {
   const blocks: Record<string, ProjectBlock> = {};
   const addOne = makeBlockList(blocks);
-  const tops = stacks.map((chain, index) =>
-    addOne(block('logic.start', { name: `voice ${String(index + 1)}` }, chain)),
-  );
+  const tops = [
+    ...stacks.map((chain, index) =>
+      addOne(block('logic.start', { name: `voice ${String(index + 1)}` }, chain)),
+    ),
+    ...Object.entries(actions).map(([name, chain]) =>
+      addOne(block('logic.action', { name }, chain)),
+    ),
+  ];
   const project: Project = {
     format: 1,
     id: 'p_rhythmtest',
