@@ -1,0 +1,82 @@
+import { expect, test } from 'vitest';
+import consonantStepDown from '../blocks/consonant-step-down';
+import consonantStepUp from '../blocks/consonant-step-up';
+import deltaPitch from '../blocks/delta-pitch';
+import numberToOctave from '../blocks/number-to-octave';
+import numberToPitch from '../blocks/number-to-pitch';
+import pitch from '../blocks/pitch';
+import pitchToHertz from '../blocks/pitch-to-hertz';
+import setPitchNumberOffset from '../blocks/set-pitch-number-offset';
+import setTemperament from '../blocks/set-temperament';
+import yToPitch from '../blocks/y-to-pitch';
+import { C4_SEMITONE, hertzOf } from '../pitch-hertz';
+import { FakeFailure, makeFakeWorld, runBlock } from './fake-world';
+
+const C4 = { name: 'C', octave: 4 };
+
+test('number-to-pitch names the pitch `pitch-number` plays: 7 is sol 4', () => {
+  const world = makeFakeWorld();
+
+  expect(runBlock(numberToPitch, world, { number: 7 })).toEqual({ name: 'sol', octave: 4 });
+  expect(runBlock(numberToPitch, world, { number: -1 })).toEqual({ name: 'ti', octave: 3 });
+});
+
+test('number-to-octave gives the octave of that pitch, and both follow the pitch number offset', () => {
+  const world = makeFakeWorld();
+  expect(runBlock(numberToOctave, world, { number: 12 })).toBe(5);
+
+  runBlock(setPitchNumberOffset, world, { pitch: { name: 'C', octave: 2 } });
+
+  expect(runBlock(numberToOctave, world, { number: 12 })).toBe(3);
+  expect(runBlock(numberToPitch, world, { number: 0 })).toEqual({ name: 'do', octave: 2 });
+});
+
+test('y-to-pitch gives the staff pitch at a height: C4 at 0, one letter up every 12.5', () => {
+  const world = makeFakeWorld();
+  const pitchAt = (y: number) => runBlock(yToPitch, world, { y });
+
+  expect(pitchAt(0)).toEqual(C4);
+  expect(pitchAt(12.5)).toEqual({ name: 'D', octave: 4 });
+  expect(pitchAt(87.5)).toEqual({ name: 'C', octave: 5 });
+  expect(pitchAt(-12.5)).toEqual({ name: 'B', octave: 3 });
+});
+
+test('pitch-to-hertz gives the hertz in the thread’s temperament: A4 is 440, or 5/3 above C4 in just intonation', () => {
+  const world = makeFakeWorld();
+  expect(runBlock(pitchToHertz, world, { pitch: 'A4' })).toBe(440);
+  expect(runBlock(pitchToHertz, world, { pitch: 300 })).toBe(300);
+
+  runBlock(setTemperament, world, { temperament: 'just', base: C4 });
+
+  expect(runBlock(pitchToHertz, world, { pitch: 'A4' })).toBeCloseTo(
+    (hertzOf(C4_SEMITONE, 440) * 5) / 3,
+    10,
+  );
+});
+
+test('pitch-to-hertz stops the thread when its value is not a pitch', () => {
+  expect(() => runBlock(pitchToHertz, makeFakeWorld(), { pitch: 'loud' })).toThrow(
+    new FakeFailure('notPitch'),
+  );
+});
+
+test('delta-pitch gives the semitones between the last two pitches, 0 before two have played', () => {
+  const world = makeFakeWorld();
+  runBlock(pitch, world, { pitch: 'sol 4' });
+  expect(runBlock(deltaPitch, world)).toBe(0);
+
+  runBlock(pitch, world, { pitch: 'mi 4' });
+
+  expect(runBlock(deltaPitch, world)).toBe(-3);
+});
+
+test('consonant-step-up and -down give the semitones to the next scale notes from the last pitch', () => {
+  const world = makeFakeWorld();
+  expect(runBlock(consonantStepUp, world)).toBe(2);
+
+  runBlock(pitch, world, { pitch: 'ti 4' });
+  expect(runBlock(consonantStepUp, world)).toBe(1);
+
+  runBlock(pitch, world, { pitch: 'do 5' });
+  expect(runBlock(consonantStepDown, world)).toBe(-1);
+});

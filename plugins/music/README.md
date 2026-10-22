@@ -10,11 +10,18 @@ Notes, rests, pitch, tempo, meter, key, instrument and volume. It keeps beats as
   - Meter: `set-tempo`, `master-tempo`, `set-meter`, `on-every-beat`, `on-every-note`, `beat-count`, `notes-played`, `whole-notes-played`.
   - Pitch: `pitch`, `pitch-number`, `hertz`, `step-pitch`, `sharp`, `flat`, `current-pitch`, `pitch-as`.
   - Intervals: `set-key`, `movable-do`, `scalar-interval`.
+- **Blocks (Step 4, pitch and tuning):**
+  - Pitch: `scale-degree`, `nth-modal-pitch`, `accidental`, `transpose`, `scalar-transpose`, `ratio-transpose`, `set-octave`, `invert`, `set-pitch-number-offset`, values `number-to-pitch`, `number-to-octave`, `y-to-pitch`, `pitch-to-hertz`, `delta-pitch`, `consonant-step-up`, `consonant-step-down`.
+  - Intervals: `define-mode`, `semitone-interval`, `ratio-interval`, `chord`, `arpeggio`, `set-temperament`, values `doubly`, `key`, `current-mode`, `mode-length`, `interval-number`, `current-interval`, `measure-semitones`, `measure-scalar`, `temperament-length`.
   - Tone: `set-instrument`, `vibrato`. Ornament: `staccato`, `slur`.
   - Volume: `set-volume`, `crescendo`, `set-master-volume`.
 - **Slot types:** `music.pitch` (the pitch wheel: name, sharp or flat, octave) and `music.note-value` (the note wheel: 1/1 to 1/64, plain, dotted or triplet).
 - **Value type:** `music.pitch`, saved as `{ name, octave }`, like `{ name: 'sol', octave: 4 }`.
-- **Settings:** tempo, meter, key, mode, instrument, pitch names (solfège or letters), A4 tuning, movable do.
+- **Settings:** tempo, meter, key, mode, instrument, pitch names (solfège or letters), A4 tuning, movable do, temperament, custom temperament (ratios like `1/1 9/8 5/4`).
+
+## How tuning works
+
+Every pitch is turned into hertz with the thread's temperament: equal (12, 5, 7, 17, 19 or 31 steps), just, Pythagorean, quarter-comma meantone, or custom ratios from the setting. A temperament counts from its base pitch (C4 unless `set-temperament` picks another), which keeps its equal-temperament hertz from the A4 setting. A temperament with other than 12 steps plays each named pitch at its nearest step.
 
 ## How time works
 

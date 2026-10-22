@@ -15,7 +15,9 @@
     "noteValueNotPositive": "A note length must be more than 0.",
     "notPitch": "'{value}' isn't a pitch. Try a name and an octave, like sol 4 or G4.",
     "notInstrument": "'{value}' isn't an instrument.",
-    "noAction": "There's no action called '{name}'."
+    "noAction": "There's no action called '{name}'.",
+    "notTemperament": "'{value}' isn't a temperament this block can use. A custom one needs ratios like 1/1 9/8 5/4 in the custom temperament setting.",
+    "notChoice": "'{value}' isn't one of this block's choices."
   },
   "settings": {
     "tempo": {
@@ -76,6 +78,24 @@
     "movable-do": {
       "label": "Movable do",
       "help": "When on, do is the first note of the key. When off, do is always C."
+    },
+    "temperament": {
+      "label": "Temperament",
+      "help": "How pitches are tuned: equal temperament, or another tuning system.",
+      "equal": "equal (12 steps)",
+      "just": "just intonation",
+      "pythagorean": "Pythagorean",
+      "meantone": "meantone (quarter-comma)",
+      "equal-5": "equal (5 steps)",
+      "equal-7": "equal (7 steps)",
+      "equal-17": "equal (17 steps)",
+      "equal-19": "equal (19 steps)",
+      "equal-31": "equal (31 steps)",
+      "custom": "custom"
+    },
+    "custom-temperament": {
+      "label": "Custom temperament",
+      "help": "The ratio above the base pitch of each step in one octave, starting with 1/1, like 1/1 9/8 5/4 4/3 3/2 5/3 15/8."
     }
   },
   "pitch-wheel": {
@@ -319,5 +339,249 @@
       "volume": "volume"
     },
     "help": "Sets the volume of every sound, from 0 (silent) to 100 (loudest)."
+  },
+  "scale-degree": {
+    "label": "scale degree",
+    "slots": {
+      "degree": "degree",
+      "octave": "octave"
+    },
+    "help": "Adds the pitch at this degree of the key's scale: degree 1 is the tonic, so 5 in C major is sol."
+  },
+  "nth-modal-pitch": {
+    "label": "nth modal pitch",
+    "slots": {
+      "number": "number",
+      "octave": "octave"
+    },
+    "help": "Adds the pitch this many notes up the key's mode, counting the tonic as 0."
+  },
+  "accidental": {
+    "label": "accidental",
+    "slots": {
+      "accidental": "accidental"
+    },
+    "help": "Gives every pitch inside this sharp or flat instead of its own. Natural takes them away.",
+    "options": {
+      "natural": "natural ♮",
+      "sharp": "sharp ♯",
+      "flat": "flat ♭",
+      "double-sharp": "double sharp 𝄪",
+      "double-flat": "double flat 𝄫"
+    }
+  },
+  "transpose": {
+    "label": "semitone transpose",
+    "slots": {
+      "semitones": "semitones"
+    },
+    "help": "Moves every pitch inside up this many semitones, or down if the number is less than 0."
+  },
+  "scalar-transpose": {
+    "label": "scalar transpose",
+    "slots": {
+      "steps": "steps"
+    },
+    "help": "Moves every pitch inside this many steps along the key's scale: 1 makes sol into la."
+  },
+  "ratio-transpose": {
+    "label": "transpose by ratio",
+    "slots": {
+      "ratio": "ratio"
+    },
+    "help": "Multiplies the hertz of every pitch inside by this ratio: 2 is an octave up, 1.5 a pure fifth."
+  },
+  "set-octave": {
+    "label": "set octave",
+    "slots": {
+      "octaves": "octaves"
+    },
+    "help": "Every pitch after this block plays this many octaves higher, or lower if less than 0. 0 puts them back."
+  },
+  "invert": {
+    "label": "invert",
+    "slots": {
+      "pitch": "pitch",
+      "style": "style"
+    },
+    "help": "Mirrors every pitch inside around this pitch. Even mirrors around it, odd around the half step above it, scalar by scale steps.",
+    "options": {
+      "even": "even",
+      "odd": "odd",
+      "scalar": "scalar"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "set pitch number offset",
+    "slots": {
+      "pitch": "pitch"
+    },
+    "help": "From here on, pitch number 0 is this pitch instead of C4."
+  },
+  "number-to-pitch": {
+    "label": "number to pitch",
+    "slots": {
+      "number": "number"
+    },
+    "help": "The pitch for a pitch number: 0 is C4, 7 is G4."
+  },
+  "number-to-octave": {
+    "label": "number to octave",
+    "slots": {
+      "number": "number"
+    },
+    "help": "The octave of the pitch for a pitch number: 7 is G4, so 4."
+  },
+  "y-to-pitch": {
+    "label": "y to pitch",
+    "slots": {
+      "y": "y"
+    },
+    "help": "The staff pitch at this height on the stage: C4 at 0, one note up for every 12.5."
+  },
+  "pitch-to-hertz": {
+    "label": "pitch to hertz",
+    "slots": {
+      "pitch": "pitch"
+    },
+    "help": "How many hertz this pitch plays at, in the current temperament."
+  },
+  "delta-pitch": {
+    "label": "change in pitch",
+    "help": "How many semitones the last pitch moved from the one before it."
+  },
+  "consonant-step-up": {
+    "label": "scalar step up",
+    "help": "How many semitones up it is from the last pitch to the next note of the scale."
+  },
+  "consonant-step-down": {
+    "label": "scalar step down",
+    "help": "How many semitones down it is from the last pitch to the note of the scale below it, as a number less than 0."
+  },
+  "define-mode": {
+    "label": "define mode",
+    "slots": {
+      "name": "name"
+    },
+    "help": "Makes a mode from the pitches inside, by name. Use the name in set key."
+  },
+  "semitone-interval": {
+    "label": "semitone interval",
+    "slots": {
+      "semitones": "semitones"
+    },
+    "help": "Each pitch inside also plays this many semitones away: 7 is a fifth."
+  },
+  "ratio-interval": {
+    "label": "ratio interval",
+    "slots": {
+      "ratio": "ratio"
+    },
+    "help": "Each pitch inside also plays at its hertz times this ratio: 1.5 is a pure fifth."
+  },
+  "chord": {
+    "label": "chord",
+    "slots": {
+      "chord": "chord"
+    },
+    "help": "Each pitch inside plays as the bottom note of this chord.",
+    "options": {
+      "major": "major",
+      "minor": "minor",
+      "augmented": "augmented",
+      "diminished": "diminished",
+      "suspended-second": "suspended 2nd",
+      "suspended-fourth": "suspended 4th",
+      "major-seventh": "major 7th",
+      "minor-seventh": "minor 7th",
+      "dominant-seventh": "dominant 7th",
+      "diminished-seventh": "diminished 7th"
+    }
+  },
+  "arpeggio": {
+    "label": "arpeggio",
+    "slots": {
+      "chord": "chord"
+    },
+    "help": "Plays the blocks inside once for each note of this chord, moved up to that note.",
+    "options": {
+      "major": "major",
+      "minor": "minor",
+      "augmented": "augmented",
+      "diminished": "diminished",
+      "suspended-second": "suspended 2nd",
+      "suspended-fourth": "suspended 4th",
+      "major-seventh": "major 7th",
+      "minor-seventh": "minor 7th",
+      "dominant-seventh": "dominant 7th",
+      "diminished-seventh": "diminished 7th"
+    }
+  },
+  "doubly": {
+    "label": "doubly",
+    "slots": {
+      "interval": "interval"
+    },
+    "help": "Doubles the size of an interval."
+  },
+  "set-temperament": {
+    "label": "set temperament",
+    "slots": {
+      "temperament": "temperament",
+      "base": "base pitch"
+    },
+    "help": "From here on, pitches are tuned in this temperament, starting from the base pitch.",
+    "options": {
+      "equal": "equal (12 steps)",
+      "just": "just intonation",
+      "pythagorean": "Pythagorean",
+      "meantone": "meantone (quarter-comma)",
+      "equal-5": "equal (5 steps)",
+      "equal-7": "equal (7 steps)",
+      "equal-17": "equal (17 steps)",
+      "equal-19": "equal (19 steps)",
+      "equal-31": "equal (31 steps)",
+      "custom": "custom"
+    }
+  },
+  "key": {
+    "label": "current key",
+    "help": "The first note of the current key, like C."
+  },
+  "current-mode": {
+    "label": "current mode",
+    "help": "The mode of the current key, like major."
+  },
+  "mode-length": {
+    "label": "mode length",
+    "help": "How many notes the current scale has: 7 for major."
+  },
+  "interval-number": {
+    "label": "interval number",
+    "help": "The number of scale steps in the scalar interval this block is inside."
+  },
+  "current-interval": {
+    "label": "current interval",
+    "help": "The scalar interval this block is inside, from the last pitch, like P5 (perfect fifth) or M3 (major third)."
+  },
+  "measure-semitones": {
+    "label": "semitones between",
+    "slots": {
+      "from": "from",
+      "to": "to"
+    },
+    "help": "How many semitones it is from the first pitch to the second."
+  },
+  "measure-scalar": {
+    "label": "scale steps between",
+    "slots": {
+      "from": "from",
+      "to": "to"
+    },
+    "help": "How many steps of the scale it is from the first pitch to the second."
+  },
+  "temperament-length": {
+    "label": "temperament length",
+    "help": "How many steps the current temperament has in one octave: 12 for equal temperament."
   }
 }
