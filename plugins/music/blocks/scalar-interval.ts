@@ -9,7 +9,7 @@ export default defineBlock({
   slots: {
     steps: {
       type: 'number',
-      default: 4,
+      default: 5,
       rules: { whole: true },
       quickPicks: [-4, -3, -2, 2, 3, 4, 5, 7],
     },

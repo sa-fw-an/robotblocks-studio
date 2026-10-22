@@ -34,6 +34,7 @@ import numberToOctaveBlock from './blocks/number-to-octave';
 import yToPitchBlock from './blocks/y-to-pitch';
 import pitchToHertzBlock from './blocks/pitch-to-hertz';
 import deltaPitchBlock from './blocks/delta-pitch';
+import scalarDeltaPitchBlock from './blocks/scalar-delta-pitch';
 import consonantStepUpBlock from './blocks/consonant-step-up';
 import consonantStepDownBlock from './blocks/consonant-step-down';
 import setKeyBlock from './blocks/set-key';
@@ -50,6 +51,7 @@ import keyBlock from './blocks/key';
 import currentModeBlock from './blocks/current-mode';
 import modeLengthBlock from './blocks/mode-length';
 import intervalNumberBlock from './blocks/interval-number';
+import intervalNameBlock from './blocks/interval-name';
 import currentIntervalBlock from './blocks/current-interval';
 import measureSemitonesBlock from './blocks/measure-semitones';
 import measureScalarBlock from './blocks/measure-scalar';
@@ -60,10 +62,12 @@ import staccatoBlock from './blocks/staccato';
 import slurBlock from './blocks/slur';
 import setVolumeBlock from './blocks/set-volume';
 import crescendoBlock from './blocks/crescendo';
+import decrescendoBlock from './blocks/decrescendo';
 import setMasterVolumeBlock from './blocks/set-master-volume';
 import multiplyNoteValueBlock from './blocks/multiply-note-value';
 import swingBlock from './blocks/swing';
 import tupletBlock from './blocks/tuplet';
+import simpleTupletBlock from './blocks/simple-tuplet';
 import rhythmBlock from './blocks/rhythm';
 import skipNotesBlock from './blocks/skip-notes';
 import backwardBlock from './blocks/backward';
@@ -71,6 +75,7 @@ import duplicateBlock from './blocks/duplicate';
 import noteSecondsBlock from './blocks/note-seconds';
 import waitBeatsBlock from './blocks/wait-beats';
 import neighbourBlock from './blocks/neighbour';
+import semitoneNeighbourBlock from './blocks/semitone-neighbour';
 import glideBlock from './blocks/glide';
 import staccatoFactorBlock from './blocks/staccato-factor';
 import slurFactorBlock from './blocks/slur-factor';
@@ -98,6 +103,7 @@ import colors from './colors';
 import memory from './memory';
 import { makeMusicService } from './music-service';
 import { MUSIC_SETTINGS } from './settings';
+import { upgrades } from './upgrades';
 import { noteValueSlotType } from './slots/note-value';
 import { pitchSlotType, pitchValueType } from './slots/pitch';
 
@@ -138,6 +144,7 @@ export default definePlugin({
     yToPitchBlock,
     pitchToHertzBlock,
     deltaPitchBlock,
+    scalarDeltaPitchBlock,
     consonantStepUpBlock,
     consonantStepDownBlock,
     setKeyBlock,
@@ -154,6 +161,7 @@ export default definePlugin({
     currentModeBlock,
     modeLengthBlock,
     intervalNumberBlock,
+    intervalNameBlock,
     currentIntervalBlock,
     measureSemitonesBlock,
     measureScalarBlock,
@@ -164,10 +172,12 @@ export default definePlugin({
     slurBlock,
     setVolumeBlock,
     crescendoBlock,
+    decrescendoBlock,
     setMasterVolumeBlock,
     multiplyNoteValueBlock,
     swingBlock,
     tupletBlock,
+    simpleTupletBlock,
     rhythmBlock,
     skipNotesBlock,
     backwardBlock,
@@ -175,6 +185,7 @@ export default definePlugin({
     noteSecondsBlock,
     waitBeatsBlock,
     neighbourBlock,
+    semitoneNeighbourBlock,
     glideBlock,
     staccatoFactorBlock,
     slurFactorBlock,
@@ -214,6 +225,7 @@ export default definePlugin({
   memory,
   messages: ['notePlayed', 'tempoChanged', 'meterChanged'],
   settings: MUSIC_SETTINGS,
+  upgrades,
   start(api) {
     api.services.provide('music', makeMusicService(api));
   },

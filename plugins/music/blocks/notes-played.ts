@@ -1,17 +1,19 @@
 import { defineBlock, divideFractions } from '@rbs/plugin-api';
-import { noteValueSlot } from '../block-slots';
 import musicMemory from '../memory';
-import { noteValueOrFail } from '../note-value';
+import { readNoteValue } from '../note-value';
 
 export default defineBlock({
   name: 'notes-played',
   palette: 'meter',
   shape: 'value',
   gives: 'number',
-  slots: { value: noteValueSlot('1/4') },
-  // How many notes of this value fit in what this thread has played so far, kept exact.
+  // No rule against 0 here: v3 gives 0 for it.
+  slots: { value: { type: 'music.note-value', default: '1/4' } },
+  // How many notes of this value fit in what this thread has played so far, kept exact; 0 for a value of 0, as in v3.
   run(ctx, { value }) {
-    const thread = ctx.memory(musicMemory);
-    return divideFractions(thread.wholeNotesPlayed, noteValueOrFail(ctx, value));
+    const noteValue = readNoteValue(value);
+    if (noteValue === undefined) return ctx.fail('notNoteValue', { value });
+    if (noteValue.top === 0) return 0;
+    return divideFractions(ctx.memory(musicMemory).wholeNotesPlayed, noteValue);
   },
 });

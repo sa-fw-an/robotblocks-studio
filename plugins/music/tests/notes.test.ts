@@ -8,8 +8,11 @@ import pitch from '../blocks/pitch';
 import pitchAs from '../blocks/pitch-as';
 import pitchNumber from '../blocks/pitch-number';
 import rest from '../blocks/rest';
+import scalarDeltaPitch from '../blocks/scalar-delta-pitch';
+import setKey from '../blocks/set-key';
 import sharp from '../blocks/sharp';
 import stepPitch from '../blocks/step-pitch';
+import transpose from '../blocks/transpose';
 import { FakeFailure, makeFakeWorld, mouthOf, runBlock } from './fake-world';
 
 const SOL_4 = { name: 'sol', octave: 4 };
@@ -85,7 +88,7 @@ test('A note with no pitch inside: acts as a rest of that length', () => {
   expect(world.now).toBe(2 * QUARTER_SECONDS);
 });
 
-test('rest inside a note keeps it silent; outside a note it rests for a 1/4 note', () => {
+test('rest inside a note keeps it silent; outside a note it does nothing and takes no time, as in v3', () => {
   const inside = makeFakeWorld({ mouths: [mouthOf([rest])] });
   runBlock(note, inside, { value: 1 });
   const outside = makeFakeWorld();
@@ -93,7 +96,8 @@ test('rest inside a note keeps it silent; outside a note it rests for a 1/4 note
 
   expect(inside.sound.notes).toEqual([]);
   expect(inside.now).toBe(4 * QUARTER_SECONDS);
-  expect(outside.now).toBe(QUARTER_SECONDS);
+  expect(outside.now).toBe(0);
+  expect(outside.sent).toEqual([]);
 });
 
 test('A note inside a note: the inner one plays first, then the outer one plays its own pitches', () => {
@@ -146,6 +150,42 @@ test('Very short notes (1/256 at 300 BPM): booked, and the thread time stays exa
   expect(world.now).toBe(240 / (256 * 300));
 });
 
+test('hertz inside a transpose moves too, as v3 reads hertz as its nearest pitch: 440 up 12 is 880', () => {
+  const world = makeFakeWorld({ mouths: [mouthOf([hertz, { hz: 440 }])] });
+
+  runBlock(transpose, world, { semitones: 12 });
+
+  expect(world.sound.notes).toMatchObject([{ hz: 880 }]);
+});
+
+test('a number up to 12 in the pitch block is a degree of the scale, as in v3: 5 is G4, and 4 in G major is C4', () => {
+  const world = makeFakeWorld();
+  runBlock(pitch, world, { pitch: 5 });
+  runBlock(setKey, world, { key: 'G', mode: 'major' });
+  runBlock(pitch, world, { pitch: 4 });
+
+  expect(world.sent.map((sent) => sent.data)).toMatchObject([
+    { pitches: ['G 4'] },
+    { pitches: ['C 4'] },
+  ]);
+});
+
+test('a number in the pitch block is hertz from 27.5 to 4186.01, and 392 outside that, as in v3', () => {
+  const world = makeFakeWorld();
+  runBlock(pitch, world, { pitch: 440 });
+  runBlock(pitch, world, { pitch: 5000 });
+
+  expect(world.sound.notes.map((booking) => booking.hz)).toEqual([440, 392]);
+});
+
+test('a named pitch below octave 1 plays in octave 1, as v3 keeps pitches to octaves 1 to 10', () => {
+  const world = makeFakeWorld();
+
+  runBlock(pitch, world, { pitch: { name: 'do', octave: -2 } });
+
+  expect(world.sent[0]?.data).toMatchObject({ pitches: ['do 1'] });
+});
+
 test('hertz adds a pitch given in hertz', () => {
   const world = makeFakeWorld({ mouths: [mouthOf([hertz, { hz: 440 }])] });
 
@@ -169,6 +209,51 @@ test('pitch number 7 is G4, as in v3, and is named the same whatever the pitch-n
   expect(letters.sent[0]?.data).toMatchObject({ pitches: ['do 4'] });
 });
 
+test('pitch number 1 in C major is named re♭ 4, as v3 spells pitch numbers with flats in a natural key', () => {
+  const world = makeFakeWorld({ mouths: [mouthOf([pitchNumber, { number: 1 }])] });
+
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.sent[0]?.data).toMatchObject({ pitches: ['re♭ 4'] });
+});
+
+test('sharp mi is fa, as v3 respells a moved pitch', () => {
+  const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: { name: 'mi', octave: 4 } }])] });
+
+  runBlock(sharp, world);
+
+  expect(world.sent[0]?.data).toMatchObject({ pitches: ['fa 4'] });
+});
+
+test('scalar step outside a note steps from sol 4 every time, as v3 does', () => {
+  const world = makeFakeWorld();
+
+  runBlock(stepPitch, world, { steps: 1 });
+  runBlock(stepPitch, world, { steps: 1 });
+
+  expect(world.sent.map((sent) => sent.data)).toMatchObject([
+    { pitches: ['la 4'] },
+    { pitches: ['la 4'] },
+  ]);
+});
+
+test('the last pitch is the first pitch of the last note played, as v3 keeps it', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([pitch, { pitch: 'do 4' }], [pitch, { pitch: 'mi 4' }]),
+      mouthOf([stepPitch, { steps: 1 }], [stepPitch, { steps: 2 }]),
+    ],
+  });
+
+  runBlock(note, world, { value: '1/4' });
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.sent.map((sent) => sent.data)).toMatchObject([
+    { pitches: ['do 4', 'mi 4'] },
+    { pitches: ['re 4', 'mi 4'] },
+  ]);
+});
+
 test('scalar step moves along the scale from the last pitch: one step up from sol is la', () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([pitch, { pitch: SOL_4 }]), mouthOf([stepPitch, { steps: 1 }])],
@@ -184,7 +269,7 @@ test('scalar step moves along the scale from the last pitch: one step up from so
   expect(world.sound.notes[1]?.hz).toBe(440);
 });
 
-test('sharp and flat move the pitches inside them a semitone up or down', () => {
+test('sharp and flat move the pitches inside a semitone, spelled by the key as v3 does: flat sol in C major is fa♯', () => {
   const world = makeFakeWorld({
     mouths: [
       mouthOf([note, { value: '1/4' }]),
@@ -199,7 +284,7 @@ test('sharp and flat move the pitches inside them a semitone up or down', () => 
 
   expect(world.sent.map((sent) => sent.data)).toMatchObject([
     { pitches: ['sol♯ 4'] },
-    { pitches: ['sol♭ 4'] },
+    { pitches: ['fa♯ 4'] },
   ]);
 });
 
@@ -220,6 +305,32 @@ test('pitch as gives a letter, a solfège name, hertz or a pitch number', () => 
   expect(runBlock(pitchAs, world, { pitch: 'A4', as: 'hertz' })).toBe(440);
   expect(runBlock(pitchAs, world, { pitch: 440, as: 'pitch-number' })).toBe(9);
   expect(runBlock(pitchAs, world, { pitch: SOL_4, as: 'pitch-number' })).toBe(7);
+});
+
+test('pitch as gives what v3 pitch converter gives: fa♯ 4 in G major is scale degree 7, pitch class 6, staff y 37.5', () => {
+  const world = makeFakeWorld();
+  runBlock(setKey, world, { key: 'G', mode: 'major' });
+  const as = (fact: string) => runBlock(pitchAs, world, { pitch: 'F#4', as: fact });
+
+  expect(
+    ['alphabet', 'letter-class', 'scale-degree', 'scalar-class', 'nth-degree'].map(as),
+  ).toEqual(['F♯', 'F', '7', 7, 6]);
+  expect(['pitch-class', 'staff-y', 'pitch-to-shade'].map(as)).toEqual([6, 37.5, 50]);
+});
+
+test('scalar change in pitch counts scale steps between the last two notes, as v3 does: sol to do 5 is 3', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([pitch, { pitch: SOL_4 }]),
+      mouthOf([pitch, { pitch: { name: 'do', octave: 5 } }]),
+    ],
+  });
+  expect(runBlock(scalarDeltaPitch, world)).toBe(0);
+
+  runBlock(note, world, { value: '1/4' });
+  runBlock(note, world, { value: '1/4' });
+
+  expect(runBlock(scalarDeltaPitch, world)).toBe(3);
 });
 
 test('two notes in a row start exactly where the last one ended', () => {

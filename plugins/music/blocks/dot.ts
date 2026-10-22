@@ -1,6 +1,11 @@
-import { defineBlock, makeFraction, multiplyFractions } from '@rbs/plugin-api';
+import { defineBlock, divideFractions, makeFraction, multiplyFractions } from '@rbs/plugin-api';
+import type { Fraction } from '@rbs/plugin-api';
 import musicMemory from '../memory';
-import { runMouthWith } from '../run-mouth-with';
+
+// One dot adds half the note again, two add a half and a quarter: 3/2, then 7/4 of the length.
+function dotFactor(dots: number): Fraction {
+  return makeFraction(2 ** (dots + 1) - 1, 2 ** dots);
+}
 
 export default defineBlock({
   name: 'dot',
@@ -8,14 +13,16 @@ export default defineBlock({
   shape: 'holder',
   slots: { dots: { type: 'number', default: 1, rules: { min: 0, max: 4, whole: true } } },
   mouths: ['do'],
-  // One dot adds half the note again, two add a half and a quarter: 3/2, then 7/4 of the length.
+  // As in v3, dots inside dots add up: a dot inside a dot is two dots, 7/4 of the length, not 3/2 × 3/2.
   *run(ctx, { dots }) {
     const thread = ctx.memory(musicMemory);
-    const dotFactor = makeFraction(2 ** (dots + 1) - 1, 2 ** dots);
-    return yield* runMouthWith(
-      ctx,
-      'lengthFactor',
-      multiplyFractions(thread.lengthFactor, dotFactor),
-    );
+    const before = { lengthFactor: thread.lengthFactor, dotCount: thread.dotCount };
+    thread.dotCount = before.dotCount + dots;
+    const withoutOuterDots = divideFractions(before.lengthFactor, dotFactor(before.dotCount));
+    thread.lengthFactor = multiplyFractions(withoutOuterDots, dotFactor(thread.dotCount));
+    const signal = yield* ctx.runMouth('do');
+    thread.lengthFactor = before.lengthFactor;
+    thread.dotCount = before.dotCount;
+    return signal;
   },
 });

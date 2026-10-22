@@ -144,6 +144,6 @@ test('A thread started by when-i-receive copies tempo, key, instrument and volum
   );
 });
 
-test('shared memory starts with no master tempo changes, so Play goes back to the setting', () => {
-  expect(memory.shared).toEqual({ masterTempo: [] });
+test('shared memory starts with no master tempo changes and full master volume, as the sound plugin does on Play', () => {
+  expect(memory.shared).toEqual({ masterTempo: [], masterVolume: 100 });
 });
