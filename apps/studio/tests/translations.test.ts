@@ -45,6 +45,15 @@ test.each(translations)('$path has only keys that English has', (translation) =>
   expect(extraKeys).toEqual([]);
 });
 
+test.each(translations)('$path has every key that English has', (translation) => {
+  const keys = new Set(listEntries(translation.words).map(([key]) => key));
+  const missingKeys = listEntries(translation.english)
+    .map(([key]) => key)
+    .filter((key) => !keys.has(key));
+
+  expect(missingKeys).toEqual([]);
+});
+
 test.each(translations)('$path keeps every {mark} of the English words', (translation) => {
   const english = new Map(listEntries(translation.english));
   const changed = listEntries(translation.words)
