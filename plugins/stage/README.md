@@ -1,9 +1,30 @@
 # stage plugin
 
-The stage: the one shared picture that turtles and other plugins draw on, in time with the sound. It owns the drawing, the background, the grids and the `color` value type. It has no idea turtles exist.
+The stage: the one shared picture that turtles and other plugins draw on, in time with the sound. It owns the drawing, the background, the grids and the `color` value type. It has no idea turtles exist: it only draws the lines, fills, text and sprites it is asked to.
 
-Its blocks are not built yet: this folder holds the plugin's label and its service types, so
-the Step 3 lanes can build against them.
+## Blocks
+
+| Palette | Blocks |
+|---|---|
+| Stage | `set-background`, `show-grid`, `scroll`, values `left`, `right`, `top`, `bottom`, `width`, `height` |
+
+## Stage units
+
+The stage is 1200 by 900 stage units, not pixels. The origin is in the middle and y goes up.
+The canvas fills the stage card and keeps the 4:3 shape, so resizing the card scales the drawing
+but never moves it. `scroll` moves the view; the edges move with it.
+
+## Colours
+
+A colour is v3's three numbers, each 0 to 100: hue, shade and grey (`StageColor` in `services.ts`).
+Hue wraps around; shade and grey are clamped. The CSS colour comes from v3's Munsell table
+(`munsell.json`). A colour slot reads:
+
+- a number as a hue, with shade 50 and grey 100, like a new turtle;
+- text like `70, 50, 100` as hue, shade and grey;
+- text like `#ff0000` as the nearest colour in the table.
+
+The colour picker has rings for hue, shade and grey, a box for any colour, and a swatch.
 
 ## Needs
 
@@ -11,8 +32,21 @@ Nothing.
 
 ## Services it gives
 
-- `stage`: books drawings and sprites at run times, gives the stage edges, and reads values as colours. Types in `services.ts`.
+- `stage`: books drawings and sprites at run times, gives the stage edges, and reads values as colours. Types in `services.ts`. Every change is booked with `api.time.bookVisual`, never drawn at once. A headless run books nothing.
 
 ## Messages it sends
 
-None yet.
+None.
+
+## Pieces
+
+- `stage.stage` in the stage space: the drawing, with sprites on top. Painted once per batch of due changes.
+
+## Settings
+
+- `stage.keepDrawing` (project, default off): Play keeps the drawing, background and view.
+- `stage.background` (project, default white): the background before a block sets one.
+
+## Run hooks
+
+- `reset`: takes every sprite off the stage. Unless "keep drawing" is on, it also clears the drawing, puts back the default background and moves the view home.
