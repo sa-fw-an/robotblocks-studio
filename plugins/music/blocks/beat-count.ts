@@ -1,4 +1,5 @@
-import { defineBlock, divideFractions } from '@rbs/plugin-api';
+import { defineBlock } from '@rbs/plugin-api';
+import { beatOfBar } from '../bar-place';
 import musicMemory from '../memory';
 import { settingsOf } from '../player';
 import { meterOf } from '../thread-state';
@@ -11,8 +12,6 @@ export default defineBlock({
   // The beat of the bar this thread is on, from 1, counted from the exact place in the music (07 §7).
   run(ctx) {
     const thread = ctx.memory(musicMemory);
-    const meter = meterOf(settingsOf(ctx), thread);
-    const beats = divideFractions(thread.wholeNotesPlayed, meter.beatValue);
-    return (Math.floor(beats.top / beats.bottom) % meter.beatsPerBar) + 1;
+    return beatOfBar(thread.wholeNotesPlayed, thread.pickup, meterOf(settingsOf(ctx), thread));
   },
 });

@@ -81,6 +81,21 @@ import tremoloBlock from './blocks/tremolo';
 import chorusBlock from './blocks/chorus';
 import phaserBlock from './blocks/phaser';
 import distortionBlock from './blocks/distortion';
+// Step 4: the rest of the Meter and Volume palettes.
+import pickupBlock from './blocks/pickup';
+import barCountBlock from './blocks/bar-count';
+import onStrongBeatBlock from './blocks/on-strong-beat';
+import onWeakBeatBlock from './blocks/on-weak-beat';
+import tempoForBlock from './blocks/tempo-for';
+import freeTimeBlock from './blocks/free-time';
+import tempoBlock from './blocks/tempo';
+import beatFactorBlock from './blocks/beat-factor';
+import currentMeterBlock from './blocks/current-meter';
+import accentBlock from './blocks/accent';
+import setInstrumentVolumeBlock from './blocks/set-instrument-volume';
+import setPanBlock from './blocks/set-pan';
+import volumeBlock from './blocks/volume';
+import instrumentVolumeBlock from './blocks/instrument-volume';
 import colors from './colors';
 import memory from './memory';
 import { makeMusicService } from './music-service';
@@ -171,6 +186,20 @@ export default definePlugin({
     chorusBlock,
     phaserBlock,
     distortionBlock,
+    pickupBlock,
+    barCountBlock,
+    onStrongBeatBlock,
+    onWeakBeatBlock,
+    tempoForBlock,
+    freeTimeBlock,
+    tempoBlock,
+    beatFactorBlock,
+    currentMeterBlock,
+    accentBlock,
+    setInstrumentVolumeBlock,
+    setPanBlock,
+    volumeBlock,
+    instrumentVolumeBlock,
   ],
   palettes: [
     { name: 'rhythm', color: 'rhythm' },

@@ -1,6 +1,7 @@
 import type { BlockId, Project, Shape } from '@rbs/plugin-api';
 import type { BlockLook } from '../block-looks';
 import type { FindText } from '../find-text';
+import type { PieceCache } from './block-pieces';
 import type { FindSlotType } from './value-fit';
 
 /** Gives the width in px of words at a font size. Text widths are cached by the caller (08 §15). */
@@ -13,6 +14,7 @@ export type LayoutParts = {
   findSlotType: FindSlotType;
   findText: FindText;
   measureText: MeasureText;
+  pieces: PieceCache;
 };
 
 /** Where one slot's content sits: a plugged block, or the value box of its typed value (04 §9.1). */
@@ -49,6 +51,9 @@ export type BlockBox = {
   mouths: { mouth: string; x: number; y: number; label: string | undefined; labelY: number }[];
 };
 
+/** One block laid out on its own at 0, 0: its size, and its boxes with those of the blocks it holds. */
+export type Piece = { width: number; height: number; boxes: readonly BlockBox[] };
+
 /** A stack laid out at 100%: every block's box, relative to the stack's own position. */
 export type StackLayout = {
   top: BlockId;
@@ -57,4 +62,6 @@ export type StackLayout = {
   width: number;
   height: number;
   boxes: BlockBox[];
+  // The pieces of the stack's own blocks, so an unchanged stack keeps its layout object (08 §15).
+  pieces: readonly Piece[];
 };

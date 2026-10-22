@@ -7,7 +7,7 @@ import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import type { Spot } from '../spots';
 import type { Announcer } from './announcer';
-import { mapPlaces } from './block-places';
+import { mapPlaces, sortStacks } from './block-places';
 import type { BlockPlace } from './block-places';
 import type { BlockTree } from './block-tree';
 import type { LookUp, Reading } from './block-words';
@@ -35,6 +35,8 @@ export type MoveStore = StoreApi<{ move: KeyboardMove | undefined }>;
 export type AccessState = AccessParts & {
   project: Project;
   places: ReadonlyMap<BlockId, BlockPlace>;
+  // Each stack's number in reading order, by its top block, worked out once rather than for every stack.
+  stackNumbers: ReadonlyMap<BlockId, number>;
   tree: BlockTree;
   reading: Reading;
   moveStore: MoveStore;
@@ -52,10 +54,14 @@ export function makeAccessState(
 ): AccessState {
   const findBlock = (fullName: string) => parts.lookUp(fullName)?.definition;
   const places = mapPlaces(project, findBlock);
+  const stackNumbers = new Map(
+    sortStacks(project.stacks).map((stack, index) => [stack.top, index + 1]),
+  );
   return {
     ...parts,
     project,
     places,
+    stackNumbers,
     moveStore,
     tree: { project, places, findBlock },
     reading: {

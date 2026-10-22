@@ -17,6 +17,7 @@ const heard = vi.hoisted(() => ({
     'Synth',
     'Chorus',
     'Distortion',
+    'Panner',
     'Phaser',
     'Tremolo',
   ],
@@ -93,6 +94,29 @@ test('a gliding note starts at the pitch it slides from, and reaches its own pit
   expect(heard.calls).toEqual(
     expect.arrayContaining(['Synth plays [392,1,2,1]', 'Synth slides to 440 by 2.25']),
   );
+});
+
+test('a panned voice plays through a panner after its effects, counting -100 to 100 as -1 to 1', () => {
+  startToneVoice({ ...NOTE, effects: [{ kind: 'distortion', amount: 40 }], pan: -50 }, OUTPUT);
+
+  expect(heard.calls).toEqual(
+    expect.arrayContaining(['new Panner [-0.5]', 'Synth plays through 2 effects']),
+  );
+  expect(heard.calls.indexOf('new Panner [-0.5]')).toBeGreaterThan(
+    heard.calls.indexOf('new Distortion [0.4]'),
+  );
+});
+
+test('a pan past either side is kept to that side', () => {
+  startToneVoice({ ...NOTE, pan: 250 }, OUTPUT);
+
+  expect(heard.calls).toContain('new Panner [1]');
+});
+
+test('a voice with no pan makes no panner', () => {
+  startToneVoice(NOTE, OUTPUT);
+
+  expect(heard.calls.some((call) => call.startsWith('new Panner'))).toBe(false);
 });
 
 test('letting go of a voice lets go of its effects too', () => {
