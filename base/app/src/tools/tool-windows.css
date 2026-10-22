@@ -85,6 +85,55 @@
   overflow: auto;
 }
 
+/* A tool's own controls are full touch targets in the theme's colours, like the dialogs' (09 §8.1). */
+.rbs-tool-body :is(button, input, select) {
+  min-height: var(--rbs-touch);
+  padding: 0 0.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font: inherit;
+}
+
+.rbs-tool-body button {
+  cursor: pointer;
+}
+
+.rbs-tool-body button:disabled {
+  color: var(--ui-muted);
+  cursor: default;
+}
+
+/* A button that is on, like a playing metronome or a held key, takes the accent colour. */
+.rbs-tool-body button[aria-pressed='true'] {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent);
+  color: var(--ui-textOnColor);
+}
+
+/* Only a real mouse hovers; hovering changes only the border (09 §8.3). */
+@media (hover: hover) {
+  .rbs-tool-body button:not(:disabled):hover {
+    border-color: var(--ui-accent);
+  }
+}
+
+.rbs-tool-body :is(button, input, select):focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 1px;
+}
+
+.rbs-tool-body table {
+  border-collapse: collapse;
+}
+
+.rbs-tool-body :is(th, td) {
+  padding: 0.25rem 0.5rem;
+  border-block-end: 1px solid var(--ui-border);
+  text-align: start;
+}
+
 .rbs-tool-failed {
   padding: 1rem;
 }
