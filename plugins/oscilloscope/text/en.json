@@ -1,0 +1,12 @@
+{
+  "title": "Oscilloscope",
+  "description": "See the shape of the sound being heard now, as a moving wave.",
+  "oscilloscope": {
+    "label": "oscilloscope",
+    "help": "Click to open the Oscilloscope: the shape of the sound being heard now."
+  },
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "pause": "Pause",
+  "wave": "The wave of the sound being heard now"
+}
