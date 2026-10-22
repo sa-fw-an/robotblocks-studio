@@ -1,0 +1,64 @@
+import { makeFraction } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import type { Score, ScoreKey, ScorePart, WrittenNote } from '../../score/services';
+import { writeAbc } from '../write-abc';
+
+const F_MAJOR: ScoreKey = { tonic: { step: 'F', alter: 0 }, mode: 'major', fifths: -1 };
+const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4) };
+
+function eighth(pitches: WrittenNote['pitches'], extra: Partial<WrittenNote> = {}): WrittenNote {
+  const value = makeFraction(1, 8);
+  return { pitches, drums: [], value, dots: 0, length: value, isTiedToNext: false, ...extra };
+}
+
+function scoreOf(part: Partial<ScorePart>): Score {
+  const whole: ScorePart = {
+    name: 'Fox',
+    clef: 'treble',
+    key: F_MAJOR,
+    meter: FOUR_FOUR,
+    measures: [],
+    ...part,
+  };
+  return { title: '100% fun', tempo: 120, parts: [whole] };
+}
+
+const B_FLAT = { step: 'B', alter: -1, octave: 4 };
+const B_NATURAL = { step: 'B', alter: 0, octave: 4 };
+
+test('the key gives B flat, so only a B natural needs a sign, and it lasts to the bar line', () => {
+  const bars = [
+    { notes: [eighth([B_FLAT]), eighth([B_NATURAL]), eighth([B_NATURAL])] },
+    { notes: [eighth([B_NATURAL])] },
+  ];
+
+  const text = writeAbc(scoreOf({ measures: bars }));
+
+  expect(text).toContain('B2 =B2 B2 | =B2 |]');
+});
+
+test('a tuplet opens with its counts and a tie is a dash after the note', () => {
+  const tuplet = (place: 'first' | 'middle' | 'last') => ({ actual: 3, normal: 2, place });
+  const notes = [
+    eighth([B_FLAT], { tuplet: tuplet('first') }),
+    eighth([B_FLAT], { tuplet: tuplet('middle') }),
+    eighth([B_FLAT], { tuplet: tuplet('last'), isTiedToNext: true }),
+  ];
+
+  const text = writeAbc(scoreOf({ measures: [{ notes }] }));
+
+  expect(text).toContain('(3:2:3B2 B2 B2-');
+});
+
+test('the header names the voice, its clef and the key, and % in a title cannot start a comment', () => {
+  const text = writeAbc(scoreOf({ measures: [{ notes: [eighth([])] }] }));
+
+  expect(text.split('\n').slice(0, 6)).toEqual([
+    'X:1',
+    'T:100％ fun',
+    'L:1/16',
+    'Q:1/4=120',
+    'V:1 clef=treble name="Fox"',
+    'K:F',
+  ]);
+});
