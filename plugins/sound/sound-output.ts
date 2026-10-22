@@ -14,6 +14,7 @@ export type VoiceRequest = {
   vibrato?: { depth: number; rateHz: number };
   effects?: SoundEffect[];
   glide?: { fromHz: number; seconds: number };
+  pan?: number;
 };
 
 // The audio device is also the clock (07 §3.1). Tests use a recorded fake, never real audio.
