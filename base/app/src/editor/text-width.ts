@@ -3,15 +3,23 @@ import type { MeasureText } from './layout-types';
 // The same font the editor's CSS gives block words.
 const FONT_FAMILY = 'sans-serif';
 
-/** Measures words with a page canvas. Each width is kept, so the same words are measured once (08 §15). */
-export function makePageTextMeasurer(): MeasureText {
-  const canvas = document.createElement('canvas');
+// One canvas serves every measurer, so each rebuild doesn't leave another canvas on the page.
+let pageCanvas: HTMLCanvasElement | undefined;
+
+function findPageCanvas(): HTMLCanvasElement {
+  if (pageCanvas !== undefined) return pageCanvas;
+  pageCanvas = document.createElement('canvas');
   // On the page, the canvas takes the page's language, which picks the font behind sans-serif (Japanese picks a wider one).
-  canvas.width = 0;
-  canvas.height = 0;
-  canvas.style.position = 'absolute';
-  document.body.append(canvas);
-  const context = canvas.getContext('2d');
+  pageCanvas.width = 0;
+  pageCanvas.height = 0;
+  pageCanvas.style.position = 'absolute';
+  document.body.append(pageCanvas);
+  return pageCanvas;
+}
+
+/** Measures words with the page canvas. Each width is kept, so the same words are measured once (08 §15). */
+export function makePageTextMeasurer(): MeasureText {
+  const context = findPageCanvas().getContext('2d');
   if (context === null) throw new Error('This browser cannot measure text on a canvas');
   const widths = new Map<string, number>();
   return (text, fontSize) => {
