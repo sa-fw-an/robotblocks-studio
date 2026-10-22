@@ -859,7 +859,7 @@
   },
   "current-meter": {
     "label": "current meter",
-    "help": "This turtle's meter, like 4/4 or 3/4."
+    "help": "This turtle's meter, written as v3 writes it: 4:4 is 4 beats of a 1/4 note."
   },
   "accent": {
     "label": "accent",

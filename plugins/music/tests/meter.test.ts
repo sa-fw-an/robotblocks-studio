@@ -80,6 +80,10 @@ test('beat count halfway through a beat gives the part of the beat too, as v3 do
   expect(runBlock(beatCount, world)).toEqual(makeFraction(3, 2));
 });
 
+test('notes played of a value of 0 gives 0, as in v3', () => {
+  expect(runBlock(notesPlayed, makeFakeWorld(), { value: 0 })).toBe(0);
+});
+
 test('notes played and whole notes played count what this thread has played, exactly', () => {
   const world = makeFakeWorld();
   runBlock(note, world, { value: '1/12' });
