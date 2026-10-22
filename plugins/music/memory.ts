@@ -9,7 +9,7 @@ export type TempoStretch = { seconds: number; wholeNotes: Fraction; bpm: number 
 export type Meter = { beatsPerBar: number; beatValue: Fraction };
 
 /** One pitch ready to play: its hertz, and the words the `music.notePlayed` message uses for it. */
-export type SoundingPitch = { hz: number; text: string };
+type SoundingPitch = { hz: number; text: string };
 
 /** What the pitch, drum and other blocks inside a `note` add to it (11 §5.5). */
 export type NoteBeingBuilt = { value: Fraction; pitches: SoundingPitch[]; drums: string[] };
@@ -67,7 +67,7 @@ export type MusicThreadMemory = {
   beatHooks: BeatHook[];
 };
 
-export type MusicSharedMemory = {
+type MusicSharedMemory = {
   // A list of changes, so every thread that follows it gets a change at once (07 §7).
   masterTempo: { at: number; bpm: number }[];
 };

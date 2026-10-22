@@ -12,7 +12,7 @@ function isSameName(first: string, second: string): boolean {
 }
 
 /** The top block of the action with this name, if the project has one. */
-export function findActionStack(ctx: BlockCtx, name: string): BlockId | undefined {
+function findActionStack(ctx: BlockCtx, name: string): BlockId | undefined {
   const found = ctx.findStacks(ACTION_BLOCK).find((stack) => {
     return typeof stack.slots.name === 'string' && isSameName(stack.slots.name, name);
   });
