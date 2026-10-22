@@ -22,3 +22,14 @@ export function readJoinedSetting(
   const isStoredFine = stored !== undefined && settingValue(setting, stored) === stored;
   return isStoredFine ? stored : fromPreset;
 }
+
+/** The preset's settings by full name, like `app.textSize`, as the user's values are kept (03 §12). */
+export function presetValuesByFullName(
+  presetSettings: Readonly<Record<string, PlainObject>>,
+): Record<string, PlainValue> {
+  const values: Record<string, PlainValue> = {};
+  for (const [owner, ownerValues] of Object.entries(presetSettings)) {
+    for (const [name, value] of Object.entries(ownerValues)) values[`${owner}.${name}`] = value;
+  }
+  return values;
+}

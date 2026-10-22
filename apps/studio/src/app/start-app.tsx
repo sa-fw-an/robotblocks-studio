@@ -9,38 +9,55 @@ import {
   makeEditorView,
   makeOpenReport,
 } from '@rbs/app';
-import { openBrowserDatabase, startProjectStorage, storageName } from '@rbs/app/storage';
+import {
+  openBrowserDatabase,
+  readUserSettings,
+  startProjectStorage,
+  storageName,
+} from '@rbs/app/storage';
+import type { Database } from '@rbs/app/storage';
 import { baseClock } from '@rbs/engine';
+import { choosePlugins } from '@rbs/kernel';
 import { catalog } from '../catalog';
 import { keepLoadedFilesOffline } from '../offline/keep-files-offline';
+import { readPresetChoice } from '../presets/preset-choice';
+import { DEFAULT_PRESET_ID, findPreset } from '../presets/shipped-presets';
 import { APP_VERSION, startBase } from '../start-base';
 import type { Base } from '../start-base';
 import { makeAppTimer } from './app-timer';
 import { AppRoot } from './AppRoot';
 import type { AppParts } from './AppRoot';
+import { followCurrentEngine } from './current-engine';
 import { makeOtherTabWarning } from './other-tab-warning';
+import { makePluginOffer } from './plugin-offer';
+import { makePluginSet } from './plugin-set';
+import type { PluginSet, PluginSetView } from './plugin-set';
 import { loadPluginWords } from './plugin-words';
+import { withPresetUnderneath } from './settings-with-preset';
 
-// Steps 0 to 2 have only the Logic plugin; sound and the others come with the presets (12 §6).
-const CHOSEN_PLUGINS = ['logic'];
+type Opened = { database: Database; channelName: string };
 
-function connectRunSource(base: Base) {
+function connectRunSource(base: Base, pluginSet: PluginSet) {
   return connectRun({
-    engine: base.engine,
+    engine: followCurrentEngine(pluginSet),
+    // The base's listeners stay across rebuilds, so the first Kernel's messages always work (03 §11.2).
     messages: base.kernel.messages,
     readProject: () => base.program.read(),
-    findBlock: (fullName) => base.kernel.registry.blocks.get(fullName),
+    findBlock: (fullName) => pluginSet.read().base.kernel.registry.blocks.get(fullName),
   });
 }
 
 // Storage opens the last project once, before the window draws, so it never flashes an empty one (10 §7).
-async function startStorage(base: Base, parts: Pick<AppParts, 'source' | 'otherTab'>) {
-  const channelName = storageName(location.href);
+async function startStorage(
+  base: Base,
+  opened: Opened,
+  parts: Pick<AppParts, 'source' | 'otherTab'>,
+) {
   const storage = startProjectStorage({
-    database: await openBrowserDatabase(channelName),
+    database: opened.database,
     program: base.program,
     source: parts.source,
-    channelName,
+    channelName: opened.channelName,
     appVersion: APP_VERSION,
     onOpenElsewhere: () => {
       parts.otherTab.show();
@@ -52,47 +69,71 @@ async function startStorage(base: Base, parts: Pick<AppParts, 'source' | 'otherT
 }
 
 // Everything the app root needs once the base has started. Storage opens the last project here.
-async function startParts(base: Base): Promise<AppParts> {
+async function startParts(first: PluginSetView, opened: Opened): Promise<AppParts> {
+  const base = first.base;
   const source = connectProgram(base.program, base.kernel.messages);
   const otherTab = makeOtherTabWarning();
-  // Made before storage opens the last project, so it hears what that open finds (05 §6).
+  // Made before storage opens the last project, so they hear what that open finds (05 §6, 03 §11.4).
   const openReport = makeOpenReport(base.kernel.messages);
-  const storage = await startStorage(base, { source, otherTab });
+  const offer = makePluginOffer(base.kernel.messages, () => base.program.read());
+  const storage = await startStorage(base, opened, { source, otherTab });
+  const storedSettings = await loadUserSettings(storage.appStorage);
+  const pluginSet = makePluginSet({
+    first,
+    userSettings: storedSettings,
+    // The rebuild stops the run itself; waiting changes are saved first (10 §7.2).
+    beforeRebuild: () => storage.flush(),
+    afterRebuild: () => void keepLoadedFilesOffline(),
+  });
   return {
-    base,
+    pluginSet,
     source,
     storage,
-    userSettings: await loadUserSettings(storage.appStorage),
-    run: connectRunSource(base),
+    userSettings: withPresetUnderneath(storedSettings, pluginSet),
+    run: connectRunSource(base, pluginSet),
     view: makeEditorView(),
     announcer: makeAnnouncer(),
     otherTab,
     openReport,
-    pluginWords: await loadPluginWords(CHOSEN_PLUGINS, ['en']),
+    offer,
+    // Every plugin's words, so the Plugins screen can name plugins that are off (09 §5.1).
+    pluginWords: await loadPluginWords(
+      catalog.map((entry) => entry.info.name),
+      ['en'],
+    ),
     editorState: makeEditorState({
       source,
       messages: base.kernel.messages,
-      takeDueHighlights: () => base.engine.takeDueHighlights(),
+      takeDueHighlights: () => pluginSet.read().base.engine.takeDueHighlights(),
     }),
   };
 }
 
-/** Starts the base with the chosen plugins, opens storage and the last project, then draws the app. */
+/** Reads the chosen preset, starts the base with its plugins, opens storage and the last project, then draws the app. */
 export async function startApp(rootElement: HTMLElement): Promise<void> {
+  const channelName = storageName(location.href);
+  const database = await openBrowserDatabase(channelName);
+  // The preset choice is stored with the user's settings, and picks the plugins to start (03 §11.3).
+  const firstValues = await readUserSettings(database);
+  const choice = readPresetChoice(firstValues);
+  const preset = findPreset(choice.presetId ?? DEFAULT_PRESET_ID);
   // The timer is made before the base and the editor state after it, so a tick finds the state here.
   const started: { parts?: AppParts } = {};
   const base = await startBase({
     catalog,
-    chosen: CHOSEN_PLUGINS,
-    presetSettings: {},
-    readUserValues: () => started.parts?.userSettings.read() ?? {},
+    chosen: choosePlugins(preset, choice.changes),
+    presetSettings: preset.settings,
+    readUserValues: () => started.parts?.userSettings.read() ?? firstValues,
     clock: baseClock,
     timer: makeAppTimer(() => started.parts?.editorState.feedback.showDueHighlights()),
     reportError: (error) => {
       window.reportError(error);
     },
   });
-  const parts = await startParts(base);
+  const parts = await startParts(
+    { base, preset, changes: choice.changes },
+    { database, channelName },
+  );
   started.parts = parts;
   createRoot(rootElement).render(
     <StrictMode>
