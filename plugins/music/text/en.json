@@ -172,7 +172,7 @@
   },
   "note-value": {
     "label": "note value",
-    "help": "The value of the note this block is inside, like 1/4."
+    "help": "The value of the note this block is inside, like 1/4. Outside a note, the value of the last note played."
   },
   "set-tempo": {
     "label": "set tempo",
@@ -855,7 +855,7 @@
   },
   "beat-factor": {
     "label": "beat factor",
-    "help": "How many beats the note this block is inside lasts: a 1/8 note in 4/4 is 1/2 a beat."
+    "help": "How many beats the note this block is inside lasts: a 1/8 note in 4/4 is 1/2 a beat. Outside a note, the last note played."
   },
   "current-meter": {
     "label": "current meter",

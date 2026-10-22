@@ -16,8 +16,12 @@ function swung(swing: Swing, noteValue: Fraction): Fraction {
   return shorter.top < 0 ? makeFraction(0, 1) : shorter;
 }
 
+/** A note value made longer or shorter by the dots and tuplets around it, kept exact (07 §6.2). */
+export function lengthBeforeSwing(thread: MusicThreadMemory, noteValue: Fraction): Fraction {
+  return multiplyFractions(noteValue, thread.lengthFactor);
+}
+
 /** A note value made longer or shorter by the dots, tuplets and swing around it, kept exact (07 §6.2). */
-export function noteLength(thread: MusicThreadMemory, noteValue: Fraction): Fraction {
-  const length = multiplyFractions(noteValue, thread.lengthFactor);
-  return thread.swing === null ? length : swung(thread.swing, length);
+export function noteLength(thread: MusicThreadMemory, beforeSwing: Fraction): Fraction {
+  return thread.swing === null ? beforeSwing : swung(thread.swing, beforeSwing);
 }

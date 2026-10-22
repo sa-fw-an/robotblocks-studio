@@ -18,6 +18,8 @@ type SoundingPitch = { hz: number; text: string };
 /** What the pitch, drum and other blocks inside a `note` add to it. `neighbours` are for `neighbour` (11 §5.5). */
 export type NoteBeingBuilt = {
   value: Fraction;
+  // The value before swing changed it, which `note-value` gives, as in v3.
+  beforeSwing: Fraction;
   pitches: SoundingPitch[];
   drums: string[];
   neighbours: SoundingPitch[];
@@ -105,6 +107,8 @@ export type MusicThreadMemory = {
   intervals: number[];
   building: NoteBeingBuilt | null;
   lastPitch: PitchValue | null;
+  // The value of the last note this thread played, after swing and tie, which `note-value` gives outside a note, as in v3.
+  lastNoteValue: Fraction | null;
   // From the drums plugin's `set-drum`: every pitch plays this drum instead (11 §5.6).
   drumForPitches: string | null;
   // From the drums plugin's `set-drum-volume`: a drum named here plays at this volume, not the note's.
@@ -189,6 +193,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     intervals: [],
     building: null,
     lastPitch: null,
+    lastNoteValue: null,
     drumForPitches: null,
     drumVolumes: {},
     instrumentVolumes: {},

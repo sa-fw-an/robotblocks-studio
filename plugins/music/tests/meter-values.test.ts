@@ -45,7 +45,7 @@ test("tempo is this thread's tempo, else the master tempo, in quarter notes per 
   expect(runBlock(tempo, world)).toBe(100);
 });
 
-test('beat factor is how many beats the note it is inside lasts, and 0 outside a note', () => {
+test('beat factor is how many beats the note it is inside lasts; outside, the last note, as in v3', () => {
   let insideNote: unknown;
   const world = makeFakeWorld({
     mouths: [
@@ -60,7 +60,8 @@ test('beat factor is how many beats the note it is inside lasts, and 0 outside a
   runBlock(note, world, { value: '1/4' });
 
   expect(insideNote).toEqual(makeFraction(2, 1));
-  expect(runBlock(beatFactor, world)).toBe(0);
+  expect(runBlock(beatFactor, world)).toEqual(makeFraction(2, 1));
+  expect(runBlock(beatFactor, makeFakeWorld())).toBe(0);
 });
 
 test('current meter is written like the meter setting', () => {

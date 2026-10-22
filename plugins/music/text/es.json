@@ -172,7 +172,7 @@
   },
   "note-value": {
     "label": "figura",
-    "help": "La figura de la nota donde está este bloque, como 1/4."
+    "help": "La figura de la nota donde está este bloque, como 1/4. Fuera de una nota, la figura de la última nota tocada."
   },
   "set-tempo": {
     "label": "poner tempo",
@@ -855,7 +855,7 @@
   },
   "beat-factor": {
     "label": "factor de pulso",
-    "help": "Cuántos pulsos dura la nota donde está este bloque: una nota de 1/8 en 4/4 dura 1/2 pulso."
+    "help": "Cuántos pulsos dura la nota donde está este bloque: una nota de 1/8 en 4/4 dura 1/2 pulso. Fuera de una nota, la última nota tocada."
   },
   "current-meter": {
     "label": "compás actual",

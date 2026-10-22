@@ -4,7 +4,7 @@ import { waitThroughNote } from './beat-hooks';
 import { bookSounds, sendNotePlayed } from './book-note';
 import musicMemory from './memory';
 import type { MusicThreadMemory, NoteBeingBuilt, PlannedNote } from './memory';
-import { noteLength } from './note-length';
+import { lengthBeforeSwing, noteLength } from './note-length';
 import { arpeggioParts, isSkipped, silenced } from './note-parts';
 import { planNote, planSecondsNote } from './note-plan';
 import type { Player } from './player';
@@ -15,12 +15,13 @@ const LONE_NOTE_VALUE = makeFraction(1, 4);
 
 /** A note of this value with nothing in it yet. */
 export function emptyNote(value: Fraction): NoteBeingBuilt {
-  return { value, pitches: [], drums: [], neighbours: [], arpeggio: [] };
+  return { value, beforeSwing: value, pitches: [], drums: [], neighbours: [], arpeggio: [] };
 }
 
 /** An empty note of this value, made longer or shorter by the dots, tuplets and swing around it. */
 export function startNote(thread: MusicThreadMemory, noteValue: Fraction): NoteBeingBuilt {
-  return emptyNote(noteLength(thread, noteValue));
+  const beforeSwing = lengthBeforeSwing(thread, noteValue);
+  return { ...emptyNote(noteLength(thread, beforeSwing)), beforeSwing };
 }
 
 /** Runs a note Holder's mouth with `built` as the note being built, so the blocks inside add to it (11 §5.5). */
@@ -42,6 +43,7 @@ function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
   }
   bookSounds(player, note);
   sendNotePlayed(player, note);
+  thread.lastNoteValue = note.noteValue;
   yield* waitThroughNote(player.ctx, note);
 }
 
@@ -95,6 +97,7 @@ export function* playTiedNotes(player: Player, tied: readonly PlannedNote[]): Ma
   for (const note of joined) {
     yield* player.ctx.waitUntil(note.start);
     sendNotePlayed(player, note);
+    player.ctx.memory(musicMemory).lastNoteValue = note.noteValue;
     yield* waitThroughNote(player.ctx, note);
   }
 }
