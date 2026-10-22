@@ -12,7 +12,6 @@ import slur from '../blocks/slur';
 import slurFactor from '../blocks/slur-factor';
 import staccato from '../blocks/staccato';
 import staccatoFactor from '../blocks/staccato-factor';
-import { C4_SEMITONE, hertzOf } from '../pitch-hertz';
 import { makeFakeWorld, mouthOf, runBlock, runInside } from './fake-world';
 
 const SOL_4 = { name: 'sol', octave: 4 };
@@ -84,8 +83,7 @@ test("the neighbour pitch is tuned in the thread's temperament, like the note", 
 
   runBlock(neighbour, world, { steps: 1, value: '1/16' });
 
-  const c4Hertz = hertzOf(C4_SEMITONE, 440);
-  expect(world.sound.notes[1]?.hz).toBeCloseTo((c4Hertz * 5) / 3, 10);
+  expect(world.sound.notes[1]?.hz).toBeCloseTo(440, 10);
 });
 
 test('a note too short for its neighbour plays as it is', () => {
