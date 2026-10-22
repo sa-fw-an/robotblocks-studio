@@ -72,6 +72,15 @@ for (const size of SIZES) {
 test.describe('laptop, 1280 × 800', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
+  test('the palette bar scrolls with a thin, quiet scrollbar', async ({ page }) => {
+    await openApp(page);
+
+    await expect(page.getByRole('region', { name: 'Palettes' })).toHaveCSS(
+      'scrollbar-width',
+      'thin',
+    );
+  });
+
   test('the palette button folds the whole palette bar to a strip and back', async ({ page }) => {
     await openApp(page);
     const bar = page.getByRole('region', { name: 'Palettes' });
