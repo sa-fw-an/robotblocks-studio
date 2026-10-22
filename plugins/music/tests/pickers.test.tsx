@@ -72,6 +72,34 @@ test('the pitch wheel shows names as solfège or letters, as the pitch-names set
   ]);
 });
 
+test('the pitch wheel can show solfège with v3 East Indian names, keeping the solfège underneath', () => {
+  const { shown } = renderPicker(
+    PitchWheel,
+    { name: 'sol', octave: 4 },
+    { 'pitch-names': 'east-indian' },
+  );
+  const nameRing = wheelOf(shown).rings[0];
+
+  expect(nameRing?.wedges.map((wedge) => wedge.word)).toEqual([
+    'sa',
+    're',
+    'ga',
+    'ma',
+    'pa',
+    'dha',
+    'ni',
+  ]);
+  expect(nameRing?.wedges.map((wedge) => wedge.key)).toEqual([
+    'do',
+    're',
+    'mi',
+    'fa',
+    'sol',
+    'la',
+    'ti',
+  ]);
+});
+
 test('picking a wedge changes one part of the pitch and plays it at once through the sound service', () => {
   const { shown, sound } = renderPicker(PitchWheel, { name: 'sol', octave: 4 });
 

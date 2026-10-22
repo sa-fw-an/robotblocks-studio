@@ -103,9 +103,10 @@
     },
     "pitch-names": {
       "label": "Pitch names",
-      "help": "Show pitches as solfège (do, re, mi) or letters (C, D, E).",
+      "help": "Show pitches as solfège (do, re, mi), letters (C, D, E) or East Indian names (sa, re, ga).",
       "solfege": "Solfège",
-      "letters": "Letters"
+      "letters": "Letters",
+      "east-indian": "East Indian (sa, re, ga)"
     },
     "a4": {
       "label": "A4 tuning",

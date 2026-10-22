@@ -61,7 +61,7 @@ export const PITCH_NAMES_SETTING = {
   scope: 'user',
   type: 'choice',
   default: 'solfege',
-  choices: ['solfege', 'letters'],
+  choices: ['solfege', 'letters', 'east-indian'],
 } satisfies SettingDefinition;
 
 export const A4_SETTING = {

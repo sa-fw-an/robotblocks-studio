@@ -1,5 +1,5 @@
 import type { WheelRing } from '@rbs/plugin-api';
-import { LETTERS, readPitchName, SOLFEGE, writePitchName } from '../pitch-names';
+import { EAST_INDIAN, LETTERS, readPitchName, SOLFEGE, writePitchName } from '../pitch-names';
 import type { PitchValue } from '../pitch-names';
 
 // Inside out, like v3's pitch wheel: name, then sharps and flats, then octave (08 §11.2).
@@ -12,9 +12,11 @@ const OCTAVES = [1, 2, 3, 4, 5, 6, 7, 8];
 /** What the wheel reads out for each ring as a whole. */
 export type PitchRingLabels = { name: string; accidental: string; octave: string };
 
-/** The wheel's rings for a pitch: names in the chosen style (solfège or letters), sharps and flats, and octave. */
+/** The wheel's rings for a pitch: names in the chosen style (solfège, letters or East Indian), sharps and flats, and octave. */
 export function pitchRings(pitch: PitchValue, style: string, labels: PitchRingLabels): WheelRing[] {
+  // East Indian names show do to ti as sa to ni, and the pitch keeps its solfège name, as in v3.
   const names = style === 'letters' ? LETTERS : SOLFEGE;
+  const words = style === 'east-indian' ? EAST_INDIAN : names;
   const name = readPitchName(pitch.name);
   const accidentals = ACCIDENTAL_SIGNS.map((sign, index) => ({
     key: String(index + LOWEST_ACCIDENTAL),
@@ -23,7 +25,7 @@ export function pitchRings(pitch: PitchValue, style: string, labels: PitchRingLa
   return [
     {
       label: labels.name,
-      wedges: names.map((base) => ({ key: base, word: base })),
+      wedges: names.map((base, index) => ({ key: base, word: words[index] ?? base })),
       picked: name?.base,
     },
     { label: labels.accidental, wedges: accidentals, picked: String(name?.accidental ?? 0) },
