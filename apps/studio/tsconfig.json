@@ -1,6 +1,7 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
     "types": ["vite/client", "vite-plugin-pwa/react", "node"]
   },
