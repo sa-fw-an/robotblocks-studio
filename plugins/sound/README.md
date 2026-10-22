@@ -15,6 +15,7 @@ Nothing.
 ## Services it gives
 
 - `sound`: add and list instruments, load them, book notes and hits, set the master volume, and silence everything. Types in `services.ts`.
+- Planned, typed in `services.ts` but not given yet: `sound.render` turns a headless render's bookings into samples, for WAV export; `sound.mic` shares the one microphone (07 §14).
 
 ## Instruments
 
@@ -36,6 +37,7 @@ None yet.
 - The `prepare` hook waits for any Stop fade to end, then loads every instrument named in the project's `sound.instrument` slots.
 - A sample's files are fetched and decoded only when a project or picker first needs the instrument, and stay in memory after. The service worker keeps them for offline use.
 - An instrument the scan couldn't see loads when first played. The whole run waits for it (`api.engine.holdRunUntil`), so threads stay in sync.
+- In a headless render (`api.engine.isRendering()`), notes, hits and master volume changes are recorded with `api.engine.record` as `sound.note`, `sound.hit` and `sound.masterVolume`, and nothing plays or loads. Exporters read the same bookings Play would have played (07 §13.2).
 - Bookings turn run time into clock time (`api.time.toClockTime`). A time already past plays at once. A sound shorter than 10 ms sounds for 10 ms.
 - A note may carry vibrato, effects (tremolo, chorus, phaser, distortion), a glide from another pitch and a pan (-100 left to 100 right; a hit may carry a pan too). Each voice gets its own effect nodes, so one thread's effects never change another's.
 - At most 32 voices sound at once. One more steals a voice that is already fading out, else the oldest in the same channel, else the oldest overall. A stolen voice fades out over 10 ms.
