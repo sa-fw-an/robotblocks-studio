@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, onTestFinished, test } from 'vitest';
 import { makeSeaProject } from './sea-project';
 import { renderWorkspace } from './test-workspace';
 
@@ -225,4 +225,20 @@ test('a change to the project while moving ends move mode', async () => {
   await user.keyboard('{Enter}');
 
   expect(screen.getByRole('status').textContent).toContain('Moving swim 8');
+});
+
+test('right to left, the arrow keys are mirrored: Left walks into the stack and Right walks out', async () => {
+  document.documentElement.dir = 'rtl';
+  onTestFinished(() => {
+    document.documentElement.dir = '';
+  });
+  const { view } = await renderWorkspace();
+  const user = userEvent.setup();
+  await user.tab();
+
+  await user.keyboard('{ArrowLeft}{ArrowDown}');
+  expect(view.getState().focus).toEqual({ block: 'l1' });
+  await user.keyboard('{ArrowRight}');
+
+  expect(view.getState().focus).toEqual({ block: 's1' });
 });

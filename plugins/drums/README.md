@@ -1,30 +1,40 @@
 # drums plugin
 
-Drums and sound effects that play in time with the notes. The first release has a basic kit,
-made by Tone.js synths (no sample files ship yet).
+Drums and sound effects that play in time with the notes. The kit is made by Tone.js synths (no
+sample files ship yet).
 
 ## Blocks
 
 | Palette | Blocks |
 |---|---|
-| Drum | `play-drum`, `set-drum` (Holder), `play-effect` |
+| Drum | `play-drum`, `set-drum` (Holder), `play-effect`, `play-noise`, `set-drum-volume` |
 
-- `play-drum` and `play-effect` ask `music` to add the sound to the note being built. Outside a
-  note it plays as a 1/4 note (a "belongs inside a note" hint shows).
+- `play-drum`, `play-effect` and `play-noise` ask `music` to add the sound to the note being
+  built. Outside a note it plays as a 1/4 note (a "belongs inside a note" hint shows).
+- `play-noise` has a dropdown slot `noise`: `white-noise`, `pink-noise` or `brown-noise`. Noise
+  lasts the whole length of the note.
 - `set-drum` makes every pitch inside its mouth play the drum instead, then puts back what was
   there before.
+- `set-drum-volume` (slots `drum` and `volume`, 0 to 100) makes that drum play at that volume from
+  here on in this thread, also when pitches play as it. Other drums keep the note's volume. The
+  volume lives in music's thread memory, set through the `music` service.
 
 ## The kit
 
 Each sound is added to the `sound` service in `start`, by full name, like `drums.kick`.
 
-- Drums: `kick`, `snare`, `tom`, `floor-tom`, `hi-hat`, `ride-bell`, `cow-bell`.
-- Sound effects: `clang`, `bubbles`, `raindrop`.
+- Drums: `kick`, `snare`, `tom`, `floor-tom`, `bass-drum`, `cup-drum`, `darbuka-drum`, `taiko`.
+- Bells: `hi-hat`, `ride-bell`, `cow-bell`, `triangle-bell`, `finger-cymbals`, `chime`, `gong`.
+- Sound effects: `clang`, `crash`, `bottle`, `clap`, `slap`, `splash`, `bubbles`, `raindrop`.
+- v3's animal sounds (cat, cricket, dog, duck) are left out: synths can't make them well.
+- Noises, for `play-noise`: `white-noise`, `pink-noise`, `brown-noise`. They are added as
+  `drums.white-noise` and so on, but a `drums.drum` slot can't name them.
 
 ## Slot types
 
-- `drums.drum` holds a kit sound's id as text, like `kick`. Its picker is a wheel of drums, or of
-  sound effects when the slot's `pickerOptions` is `{ list: 'effects' }`. Picking one plays it.
+- `drums.drum` holds a kit sound's id as text, like `kick`. Its picker is a wheel with drums or
+  bells on the inner ring, then the sounds of that family. When the slot's `pickerOptions` is
+  `{ list: 'effects' }`, it is one ring of sound effects instead. Picking a sound plays it.
 
 ## Needs
 
@@ -33,7 +43,8 @@ Each sound is added to the `sound` service in `start`, by full name, like `drums
 
 ## Run hooks
 
-- `prepare`: loads every kit sound typed into a `drums.drum` slot, with `sound.load()`.
+- `prepare`: loads every kit sound typed into a `drums.drum` slot, and every noise picked in a
+  dropdown slot, with `sound.load()`.
 
 ## Services it gives
 

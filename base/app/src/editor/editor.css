@@ -51,15 +51,20 @@
   filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--ui-text) 20%, transparent));
 }
 
+/* 2 px outlines on whole-px edges cover whole pixels at 1x, 2x and 3x, so they stay crisp (04 §9.1). */
+.rbs-outline path,
+.rbs-value-box path {
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
 .rbs-outline path {
-  stroke-width: 1.5px;
   pointer-events: visiblePainted;
 }
 
 .rbs-block-label,
 .rbs-slot-name {
   position: absolute;
-  line-height: 31.5px;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -77,7 +82,6 @@
    `.rbs-block` in front wins over the window's rule that buttons inherit their colour. */
 .rbs-block .rbs-value-box {
   position: absolute;
-  height: 31.5px;
   padding: 0;
   border: 0;
   background: none;
@@ -97,10 +101,22 @@
 .rbs-value-box span {
   position: relative;
   display: block;
-  padding-left: 12px;
-  line-height: 31.5px;
+  padding-inline-start: 12px;
   text-align: center;
   white-space: nowrap;
+  /* Numbers, fractions and note names read left to right in every language; words keep their own way (08 §4.3). */
+  unicode-bidi: plaintext;
+}
+
+/* Right to left, the workspace and the palette blocks are mirrored: shapes, places and slots (08 §4.3).
+   Their words are flipped back, so they still read. The drag ghost mirrors itself in drag-ghost.tsx. */
+[dir='rtl'] .rbs-surface,
+[dir='rtl'] .rbs-palette-block,
+[dir='rtl'] .rbs-block .rbs-block-label,
+[dir='rtl'] .rbs-block .rbs-slot-name,
+[dir='rtl'] .rbs-block .rbs-failure,
+[dir='rtl'] .rbs-value-box span {
+  transform: scaleX(-1);
 }
 
 .rbs-value-box:focus-visible,
@@ -123,7 +139,7 @@
   max-width: 240px;
   padding: 6px 10px;
   border: 2px solid var(--ui-error);
-  border-radius: 10px;
+  border-radius: var(--rbs-radius-panel);
   background: var(--ui-panel);
   color: var(--ui-text);
   font-size: 13px;
@@ -137,7 +153,7 @@
   width: 22px;
   height: 22px;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--rbs-radius-badge);
   background: var(--ui-warning);
   color: var(--ui-panel);
   pointer-events: auto;
@@ -172,7 +188,7 @@
 
 .rbs-workspace-buttons {
   position: absolute;
-  right: 12px;
+  inset-inline-end: 12px;
   bottom: 12px;
   display: flex;
   gap: 6px;
@@ -185,7 +201,7 @@
   width: 44px;
   height: 44px;
   border: 1px solid var(--ui-border);
-  border-radius: 8px;
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
   color: var(--ui-text);
 }
@@ -211,8 +227,13 @@
   min-width: 200px;
   padding: 4px;
   border: 1px solid var(--ui-border);
-  border-radius: 8px;
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
+}
+
+/* Right to left, a menu hangs to the left of the point it opens at (09 §9.5). */
+[dir='rtl'] .rbs-menu {
+  transform: translateX(-100%);
 }
 
 .rbs-menu button {
@@ -222,18 +243,18 @@
   background: none;
   color: var(--ui-text);
   font: inherit;
-  text-align: left;
+  text-align: start;
 }
 
 .rbs-trash-panel,
 .rbs-bubble {
   position: absolute;
-  right: 12px;
+  inset-inline-end: 12px;
   bottom: 68px;
   max-width: 320px;
   padding: 12px;
   border: 1px solid var(--ui-border);
-  border-radius: 8px;
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
   color: var(--ui-text);
 }
@@ -267,7 +288,7 @@
   min-height: 44px;
   padding: 0 8px;
   border: 1px solid var(--ui-border);
-  border-radius: var(--control-radius, 8px);
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-bg);
   color: var(--ui-text);
 }
@@ -281,13 +302,9 @@
 }
 
 /* Rows show at once when a row opens, with a short fade; nothing changes height on its own. */
-.rbs-palette-tree [role='treeitem'] {
-  animation: rbs-fade-in var(--motion-fast) var(--ease-out);
-}
-
-@keyframes rbs-fade-in {
-  from {
-    opacity: 0;
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-palette-tree [role='treeitem'] {
+    animation: rbs-fade-in var(--rbs-motion-fast) var(--rbs-ease-out);
   }
 }
 
@@ -306,11 +323,10 @@
   gap: 8px;
   min-height: 44px;
   padding-inline: 4px 8px;
-  border-radius: var(--control-radius, 8px);
+  border-radius: var(--rbs-radius-control);
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
-  transition: background-color var(--motion-fast) var(--ease-out);
 }
 
 .rbs-tree-row:hover {
@@ -335,7 +351,7 @@
   transform: rotate(-45deg);
 }
 
-.rbs-tree-arrow:dir(rtl) {
+[dir='rtl'] .rbs-tree-arrow {
   transform: rotate(135deg);
 }
 
@@ -347,7 +363,7 @@
   width: 14px;
   height: 14px;
   border: 2px solid transparent;
-  border-radius: var(--badge-radius, 6px);
+  border-radius: var(--rbs-radius-badge);
 }
 
 .rbs-tree-row:focus-visible {
@@ -390,7 +406,6 @@
 .rbs-plugged-slot {
   position: absolute;
   width: 12px;
-  height: 31.5px;
   margin-left: -12px;
   pointer-events: none;
 }

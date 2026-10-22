@@ -3,6 +3,7 @@ import { createStore } from 'zustand/vanilla';
 import type { StoreApi } from 'zustand/vanilla';
 import type { StackLayout } from './layout-types';
 import type { MovingBlocks } from './moving-blocks';
+import type { SpotGrid } from './spot-grid';
 import type { SpotTarget } from './spot-targets';
 
 // Zoom goes from 25% to 300% (08 §7).
@@ -23,7 +24,7 @@ export type DragState = {
   grab: Position;
   // The pointer on the page, in screen px.
   pointer: Position;
-  targets: SpotTarget[];
+  targets: SpotGrid;
   target: SpotTarget | undefined;
   isOverTrash: boolean;
   isTouch: boolean;

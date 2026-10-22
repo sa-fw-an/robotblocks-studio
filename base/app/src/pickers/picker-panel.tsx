@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useFocusReturn } from '../focus-return';
+import { isRightToLeft } from '../reading-direction';
 import { useLayoutSize } from '../window/layout-size';
 import './pickers.css';
 import { placePicker } from './picker-place';
@@ -22,7 +23,8 @@ function usePanelSpot(slotBox: ScreenBox | undefined) {
     const panel = panelRef.current;
     if (panel === null) return;
     const size = { width: panel.offsetWidth, height: panel.offsetHeight };
-    setSpot(placePicker(slotBox, size, { width: window.innerWidth, height: window.innerHeight }));
+    const windowSize = { width: window.innerWidth, height: window.innerHeight };
+    setSpot(placePicker(slotBox, size, windowSize, isRightToLeft(panel)));
   }, [slotBox]);
   return { panelRef, spot };
 }

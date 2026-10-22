@@ -3,6 +3,7 @@ import type { AccessState, KeyboardMove } from './access-state';
 import { findNextFocus } from './block-tree';
 import type { Focus, FocusStep } from './block-tree';
 import { nameBlock } from './block-words';
+import { keyAsLeftToRight } from '../reading-direction';
 import { fillWords } from '../window/language-files';
 import { cancelMove, dropMove, startMove, stepMove } from './move-mode';
 
@@ -16,7 +17,7 @@ export function isTyping(target: EventTarget): boolean {
 
 function readFocusStep(event: KeyboardEvent): FocusStep | undefined {
   const isStackKey = event.ctrlKey || event.metaKey;
-  switch (event.key) {
+  switch (keyAsLeftToRight(event)) {
     case 'ArrowDown':
       return isStackKey ? 'nextStack' : 'down';
     case 'ArrowUp':
@@ -117,7 +118,7 @@ function doNavigateKey(state: AccessState, event: KeyboardEvent): boolean {
 
 // Gives back true when the key was one of ours. Tab is not, so move mode is no keyboard trap.
 function doMoveKey(state: AccessState, event: KeyboardEvent, move: KeyboardMove): boolean {
-  switch (event.key) {
+  switch (keyAsLeftToRight(event)) {
     case 'ArrowDown':
     case 'ArrowRight':
       stepMove(state, move, 1);

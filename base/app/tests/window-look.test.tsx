@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
-import type { PlainObject, PlainValue } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { makeFindText } from '../src/index';
 import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
 import { PHONE_QUERY } from '../src/window/layout-size';
+import { BASE_LANGUAGES } from '../src/window/languages';
+import { makePseudoLanguage } from '../src/window/pseudo-languages';
 import { addStart, SEA_WORDS, showWindow } from './window-setup';
 
 afterEach(() => {
@@ -65,27 +66,10 @@ test('the page language follows the language setting', async () => {
   expect(document.documentElement.dir).toBe('ltr');
 });
 
-function isWordGroup(value: PlainValue): value is PlainObject {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-// Every text file holds only words and groups of words.
-function reverseWords(words: PlainObject): PlainObject {
-  const reversed: PlainObject = {};
-  for (const [key, value] of Object.entries(words)) {
-    if (typeof value === 'string') reversed[key] = value.split(' ').reverse().join(' ');
-    if (isWordGroup(value)) reversed[key] = reverseWords(value);
-  }
-  return reversed;
-}
-
 test('"A pseudo-language with reversed word order lays out correctly"', async () => {
   matchOnly([PHONE_QUERY]);
   const english = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
-  const pseudo = makeLanguageFiles(
-    { window: reverseWords(BASE_ENGLISH.window ?? {}) },
-    { sea: reverseWords(SEA_WORDS) },
-  );
+  const pseudo = makePseudoLanguage('en-x-reversed', english);
 
   const { project } = await showWindow({ findText: makeFindText(pseudo, english) });
   project.apply(addStart('b1'));
@@ -96,4 +80,27 @@ test('"A pseudo-language with reversed word order lays out correctly"', async ()
   expect(screen.getByText('project Untitled')).toBeTruthy();
   // The seed's mark moved to the front, and the number went with it.
   expect(await screen.findByText(/^\d+ Seed$/)).toBeTruthy();
+});
+
+test('"A right-to-left language lays out correctly": Arabic puts the page right to left, in Arabic words', async () => {
+  matchOnly([]);
+  const english = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
+  const arabic = makeLanguageFiles(BASE_LANGUAGES.ar ?? {}, {});
+  const findText = makeFindText(arabic, english);
+
+  await showWindow({ findText });
+
+  expect(document.documentElement.dir).toBe('rtl');
+  expect(screen.getByRole('button', { name: findText('window.play') })).toBeTruthy();
+  expect(findText('window.play')).not.toBe('Play');
+});
+
+test('"A right-to-left pseudo-language lays out correctly": English words, with the page right to left', async () => {
+  matchOnly([]);
+  const english = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
+
+  await showWindow({ findText: makeFindText(makePseudoLanguage('en-x-rtl', english), english) });
+
+  expect(document.documentElement.dir).toBe('rtl');
+  expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
 });

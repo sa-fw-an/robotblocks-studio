@@ -82,6 +82,8 @@
       "stage": "Stage",
       "panels": "Panels"
     },
+    "pseudoReversedName": "English, words reversed (test)",
+    "pseudoRightToLeftName": "English, right to left (test)",
     "skipToBlocks": "Skip to blocks",
     "skipToStage": "Skip to stage",
     "skipToRunControls": "Skip to run controls",

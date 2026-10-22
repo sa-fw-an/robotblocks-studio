@@ -1,5 +1,6 @@
 import type { SettingDefinition } from '@rbs/plugin-api';
 import { KEY_NAMES, MODE_NAMES } from './scales';
+import { TEMPERAMENT_NAMES } from './temperaments';
 
 // Every tempo, from a setting, a slot or a plugged block, is kept to 1–1000 quarter notes per minute (07 §7).
 export const LOWEST_TEMPO = 1;
@@ -79,6 +80,24 @@ export const MOVABLE_DO_SETTING = {
   default: false,
 } satisfies SettingDefinition;
 
+export const TEMPERAMENT_SETTING = {
+  name: 'temperament',
+  label: 'music.settings.temperament.label',
+  scope: 'project',
+  type: 'choice',
+  default: 'equal',
+  choices: TEMPERAMENT_NAMES,
+} satisfies SettingDefinition;
+
+// The ratios of each step above the base pitch; it starts as just intonation for people to change (07 §8).
+export const CUSTOM_TEMPERAMENT_SETTING = {
+  name: 'custom-temperament',
+  label: 'music.settings.custom-temperament.label',
+  scope: 'project',
+  type: 'text',
+  default: '1/1 16/15 9/8 6/5 5/4 4/3 45/32 3/2 8/5 5/3 9/5 15/8',
+} satisfies SettingDefinition;
+
 export const MUSIC_SETTINGS = [
   TEMPO_SETTING,
   METER_SETTING,
@@ -88,4 +107,6 @@ export const MUSIC_SETTINGS = [
   PITCH_NAMES_SETTING,
   A4_SETTING,
   MOVABLE_DO_SETTING,
+  TEMPERAMENT_SETTING,
+  CUSTOM_TEMPERAMENT_SETTING,
 ];

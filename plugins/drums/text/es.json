@@ -1,0 +1,83 @@
+{
+  "title": "Tambores",
+  "description": "Tambores y efectos de sonido que suenan a tiempo con las notas.",
+  "palettes": {
+    "drum": "Tambor"
+  },
+  "errors": {
+    "unknownDrum": "No hay ningún tambor, efecto de sonido ni ruido llamado '{name}'."
+  },
+  "picker": {
+    "drums": "Tambores",
+    "bells": "Campanas",
+    "effects": "Efectos de sonido",
+    "families": "Tipo de sonido",
+    "sounds": "Sonido"
+  },
+  "sounds": {
+    "kick": "bombo",
+    "snare": "redoblante",
+    "tom": "tom",
+    "floor-tom": "tom de piso",
+    "bass-drum": "bombo grande",
+    "cup-drum": "tambor de copa",
+    "darbuka-drum": "darbuka",
+    "taiko": "taiko",
+    "hi-hat": "charles",
+    "ride-bell": "campana del ride",
+    "cow-bell": "cencerro",
+    "triangle-bell": "triángulo",
+    "finger-cymbals": "crótalos",
+    "chime": "carillón",
+    "gong": "gong",
+    "clang": "clang",
+    "crash": "platillo crash",
+    "bottle": "botella",
+    "clap": "palmada",
+    "slap": "manotazo",
+    "splash": "platillo splash",
+    "bubbles": "burbujas",
+    "raindrop": "gota de lluvia"
+  },
+  "play-drum": {
+    "label": "tambor",
+    "slots": {
+      "drum": "tambor"
+    },
+    "help": "Toca un tambor. Dentro de una nota dura lo mismo que la nota; solo, suena como una nota de 1/4."
+  },
+  "set-drum": {
+    "label": "poner tambor",
+    "slots": {
+      "drum": "tambor"
+    },
+    "help": "Cada altura de adentro toca este tambor en su lugar, con el mismo ritmo."
+  },
+  "play-effect": {
+    "label": "efecto de sonido",
+    "slots": {
+      "effect": "efecto"
+    },
+    "help": "Toca un efecto de sonido. Dentro de una nota dura lo mismo que la nota; solo, suena como una nota de 1/4."
+  },
+  "play-noise": {
+    "label": "ruido",
+    "slots": {
+      "noise": "ruido"
+    },
+    "help": "Toca ruido blanco, rosa o marrón. Dentro de una nota dura lo mismo que la nota; solo, suena como una nota de 1/4.",
+    "options": {
+      "white-noise": "ruido blanco",
+      "pink-noise": "ruido rosa",
+      "brown-noise": "ruido marrón"
+    }
+  },
+  "set-drum-volume": {
+    "label": "poner volumen del tambor",
+    "slots": {
+      "drum": "tambor",
+      "volume": "volumen"
+    },
+    "help": "Desde aquí, este tambor suena con este volumen: 0 es silencio, 100 es lo más fuerte. Los demás tambores siguen con el volumen de la nota."
+  }
+}

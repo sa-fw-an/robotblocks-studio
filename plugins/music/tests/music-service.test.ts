@@ -2,6 +2,7 @@ import type { MayPause } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import note from '../blocks/note';
 import pitch from '../blocks/pitch';
+import setPan from '../blocks/set-pan';
 import { makeMusicService } from '../music-service';
 import { makeFakeApi } from './fake-api';
 import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
@@ -68,4 +69,44 @@ test('set drum for pitches makes every pitch play that drum, and gives back the 
 
   expect(world.sound.hits).toMatchObject([{ instrument: 'drums.kick' }]);
   expect(world.sound.notes).toMatchObject([{ at: 2 / 3 }]);
+});
+
+test('a drum volume makes that drum play at its own volume, and leaves other drums at the note volume', () => {
+  const world: FakeWorld = makeFakeWorld({
+    mouths: [
+      function* (ctx) {
+        yield* musicFor(world).playDrum(ctx, 'drums.kick');
+        yield* musicFor(world).playDrum(ctx, 'drums.snare');
+        return undefined;
+      },
+    ],
+  });
+
+  musicFor(world).setDrumVolume(world.ctx, 'drums.kick', 90);
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.sound.hits).toMatchObject([
+    { instrument: 'drums.kick', volume: 90 },
+    { instrument: 'drums.snare', volume: 50 },
+  ]);
+});
+
+test('a drum volume also sets the volume of pitches played as that drum', () => {
+  const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: SOL_4 }])] });
+  const music = musicFor(world);
+
+  music.setDrumVolume(world.ctx, 'drums.tom', 20);
+  music.setDrumForPitches(world.ctx, 'drums.tom');
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.sound.hits).toMatchObject([{ instrument: 'drums.tom', volume: 20 }]);
+});
+
+test('set pan pans the drums a thread plays too', () => {
+  const world: FakeWorld = makeFakeWorld();
+
+  runBlock(setPan, world, { pan: 40 });
+  runToEnd(musicFor(world).playDrum(world.ctx, 'drums.kick'));
+
+  expect(world.sound.hits).toMatchObject([{ instrument: 'drums.kick', pan: 40 }]);
 });

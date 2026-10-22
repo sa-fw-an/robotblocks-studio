@@ -9,7 +9,12 @@ export type SynthName =
   | 'duo'
   | 'membrane'
   | 'metal'
-  | 'noise';
+  // A short burst of noise, like a snare's rattle.
+  | 'noise'
+  // Noise that lasts the whole length of the sound, for the `play-noise` block (11 §5.6).
+  | 'white-noise'
+  | 'pink-noise'
+  | 'brown-noise';
 
 /** Where an instrument's sound comes from (07 §9.1, §10.3). */
 export type InstrumentSource =
@@ -17,6 +22,13 @@ export type InstrumentSource =
   | { kind: 'sample'; url: string; hz: number }
   // A sound Tone.js makes. A hit plays it at `hz`, for sounds with no pitch of their own, like drums.
   | { kind: 'synth'; synth: SynthName; hz: number };
+
+/** An effect on one note. Rates are wobbles a second; `depth`, `amount` and `delayMs` follow v3's chorus, tremolo and distortion blocks (07 §9.1). */
+export type SoundEffect =
+  | { kind: 'tremolo'; rateHz: number; depth: number }
+  | { kind: 'chorus'; rateHz: number; delayMs: number; depth: number }
+  | { kind: 'phaser'; rateHz: number; octaves: number; baseHz: number }
+  | { kind: 'distortion'; amount: number };
 
 /** A sound with a pitch, booked at an exact run time (07 §9.1). */
 export type NoteBooking = {
@@ -32,6 +44,12 @@ export type NoteBooking = {
   volume: number;
   // `depth` is 0 to 100; `rateHz` is how many wobbles a second.
   vibrato?: { depth: number; rateHz: number };
+  // `depth` and `amount` are 0 to 100. Effects apply in this order.
+  effects?: SoundEffect[];
+  // The note starts at `fromHz` and slides to `hz` over `seconds`.
+  glide?: { fromHz: number; seconds: number };
+  // -100 is all the way left, 0 the middle, 100 all the way right.
+  pan?: number;
 };
 
 /** A sound with no pitch of its own, like a drum or a dog's bark, booked at an exact run time (07 §9.1). */
@@ -41,6 +59,8 @@ export type HitBooking = {
   at: number;
   length: number;
   volume: number;
+  // -100 is all the way left, 0 the middle, 100 all the way right.
+  pan?: number;
 };
 
 /** What loading found. A failed instrument falls back to a simple synth, so the music still plays (07 §10.3). */

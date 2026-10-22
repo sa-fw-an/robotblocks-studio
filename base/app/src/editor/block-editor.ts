@@ -7,6 +7,7 @@ import type { FindText } from '../find-text';
 import type { PaletteGroup } from '../palette-list';
 import type { ProjectSource } from '../project-source';
 import { layoutStack } from './block-layout';
+import { makePieceCache, turnPieceCache } from './block-pieces';
 import type { Fragments } from './fragments';
 import type { MeasureText, StackLayout } from './layout-types';
 import type { MovingBlocks } from './moving-blocks';
@@ -73,9 +74,11 @@ function makeLookFinder(registry: Registry, findText: FindText): BlockEditor['fi
   };
 }
 
-/** Makes the block editor the join mounts. It adds no listeners, so a new language can make a new one on the same state. */
-export function makeBlockEditor(parts: BlockEditorParts, state: EditorState): BlockEditor {
-  const findLook = makeLookFinder(parts.registry, parts.findText);
+type Layouts = Pick<BlockEditor, 'layoutsFor' | 'layoutMoving'>;
+
+// Blocks are kept as pieces between layouts, so an edit re-measures only what changed (08 §15).
+function makeLayouts(parts: BlockEditorParts, findLook: BlockEditor['findLook']): Layouts {
+  const pieces = makePieceCache();
   const layoutParts = {
     findLook,
     findSlotType: (name: string) => parts.registry.slotTypes.get(name),
@@ -86,13 +89,14 @@ export function makeBlockEditor(parts: BlockEditorParts, state: EditorState): Bl
   let lastProject: Project | undefined;
   let lastLayouts: StackLayout[] = [];
   return {
-    ...parts,
-    ...state,
-    findLook,
     layoutsFor(project) {
       if (project === lastProject) return lastLayouts;
+      turnPieceCache(pieces);
+      const lastByTop = new Map(lastLayouts.map((layout) => [layout.top, layout]));
       lastProject = project;
-      lastLayouts = project.stacks.map((stack) => layoutStack({ ...layoutParts, project }, stack));
+      lastLayouts = project.stacks.map((stack) =>
+        layoutStack({ ...layoutParts, pieces, project }, stack, lastByTop.get(stack.top)),
+      );
       return lastLayouts;
     },
     layoutMoving(project, moving) {
@@ -102,8 +106,22 @@ export function makeBlockEditor(parts: BlockEditorParts, state: EditorState): Bl
       if (moving.kind === 'existing' && moving.justThis && topBlock !== undefined) {
         blocks[top] = { ...topBlock, next: undefined };
       }
-      return layoutStack({ ...layoutParts, project: { ...project, blocks } }, { top, x: 0, y: 0 });
+      // The moving blocks reuse the pieces of the newest layout, but keep nothing for the next one.
+      const movingPieces = { last: pieces.next, next: new Map() };
+      const movingParts = { ...layoutParts, pieces: movingPieces, project: { ...project, blocks } };
+      return layoutStack(movingParts, { top, x: 0, y: 0 }, undefined);
     },
+  };
+}
+
+/** Makes the block editor the join mounts. It adds no listeners, so a new language can make a new one on the same state. */
+export function makeBlockEditor(parts: BlockEditorParts, state: EditorState): BlockEditor {
+  const findLook = makeLookFinder(parts.registry, parts.findText);
+  return {
+    ...parts,
+    ...state,
+    findLook,
+    ...makeLayouts(parts, findLook),
     elements: { workspace: null, palette: null, trashButton: null },
   };
 }

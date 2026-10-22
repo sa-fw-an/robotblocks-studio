@@ -2,7 +2,7 @@ import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { Position, Project } from '@rbs/plugin-api';
 import type { BlockEditor } from './block-editor';
 import type { BlockActions } from './block-view';
-import { cancelDrag, endDrag, moveDrag, startDrag } from './drag-control';
+import { cancelDrag, endDrag, findGrab, moveDrag, startDrag } from './drag-control';
 import type { BlockBox, SlotBox } from './layout-types';
 import type { MovingBlocks } from './moving-blocks';
 import { followPress } from './pointer-press';
@@ -21,9 +21,7 @@ function pressBlock(
 ): void {
   if (event.button !== 0) return;
   event.stopPropagation();
-  const rect = event.currentTarget.getBoundingClientRect();
-  const zoom = editor.workspace.getState().camera.zoom;
-  const grab = { x: (event.clientX - rect.left) / zoom, y: (event.clientY - rect.top) / zoom };
+  const grab = findGrab(event, event.currentTarget, editor.workspace.getState().camera.zoom);
   // Alt/Option-drag moves only this block (08 §6.1).
   const moving: MovingBlocks = { kind: 'existing', block: box.id, justThis: event.altKey };
   followPress(event, {

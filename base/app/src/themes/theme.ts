@@ -16,7 +16,9 @@ export type UiColorName =
   | 'warning'
   | 'success'
   // Words on a filled coloured button, like Play.
-  | 'textOnColor';
+  | 'textOnColor'
+  // The soft shadow under menus, pickers and dialogs.
+  | 'shadow';
 
 /** A theme: the window colours, the colour of words on blocks, and the colours of each block colour name it lists (09 §8). */
 export type Theme = {

@@ -1,12 +1,15 @@
+import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { Position } from '@rbs/plugin-api';
+import { distanceFromStart, isRightToLeft } from '../reading-direction';
 import type { Spot } from '../spots';
 import { deleteBlocks } from './block-actions';
 import type { BlockEditor } from './block-editor';
 import { makeMoveStep } from './move-step';
 import type { MovingBlocks } from './moving-blocks';
+import { findTargetsNear, makeSpotGrid } from './spot-grid';
 import { findNearestTarget, placeSpots } from './spot-targets';
 import { findSpots } from './spots';
-import { toWorld } from './workspace-view';
+import { screenToWorld } from './pan-zoom';
 import type { DragState } from './workspace-view';
 
 // The snap distance is measured on screen, so it feels the same at any zoom (08 §6.2).
@@ -27,14 +30,16 @@ function isOver(element: HTMLElement | null, point: Position): boolean {
 
 // Where the moving blocks' top-left corner is in the world, with the pointer at `point`.
 function movingCorner(editor: BlockEditor, drag: DragState, point: Position): Position | undefined {
-  const workspace = editor.elements.workspace;
-  if (workspace === null) return undefined;
-  const rect = workspace.getBoundingClientRect();
-  const world = toWorld(editor.workspace.getState().camera, {
-    x: point.x - rect.left,
-    y: point.y - rect.top,
-  });
+  if (editor.elements.workspace === null) return undefined;
+  const world = screenToWorld(editor, point);
   return { x: world.x - drag.grab.x, y: world.y - drag.grab.y };
+}
+
+/** Where the pointer holds the pressed block, in world px from the drawn block's top-left corner, or top-right when mirrored (08 §4.3). */
+export function findGrab(event: ReactPointerEvent, drawn: Element, scale: number): Position {
+  const rect = drawn.getBoundingClientRect();
+  const across = distanceFromStart(rect, event.clientX, isRightToLeft(drawn));
+  return { x: across / scale, y: (event.clientY - rect.top) / scale };
 }
 
 /** Follows the pointer: finds the closest valid spot, or notices the trash or palette under it (08 §6.2, §6.3). */
@@ -48,7 +53,9 @@ export function moveDrag(editor: BlockEditor, event: PointerEvent): void {
   const zoom = editor.workspace.getState().camera.zoom;
   const reach = (drag.isTouch ? TOUCH_SNAP_DISTANCE : MOUSE_SNAP_DISTANCE) / zoom;
   const canSnap = !isOverTrash && corner !== undefined && isOver(editor.elements.workspace, point);
-  const target = canSnap ? findNearestTarget(drag.targets, corner, reach) : undefined;
+  const target = canSnap
+    ? findNearestTarget(findTargetsNear(drag.targets, corner, reach), corner, reach)
+    : undefined;
   editor.workspace.setState({ drag: { ...drag, pointer: point, target, isOverTrash } });
 }
 
@@ -62,7 +69,7 @@ export function startDrag(
   const project = editor.source.read();
   const chunk = editor.layoutMoving(project, moving);
   const spots = findSpots(project, editor.registry, moving, { x: 0, y: 0 });
-  const targets = placeSpots(spots, editor.layoutsFor(project), chunk);
+  const targets = makeSpotGrid(placeSpots(spots, editor.layoutsFor(project), chunk));
   // A drag that starts while a picker is open closes it first (08 §16).
   editor.view.setState({ openPicker: undefined });
   const isTouch = event.pointerType !== 'mouse';

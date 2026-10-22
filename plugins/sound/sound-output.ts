@@ -1,5 +1,5 @@
 import type { Clock } from '@rbs/plugin-api';
-import type { SynthName } from './services';
+import type { SoundEffect, SynthName } from './services';
 
 // After its length, every voice fades out over this, so a note never ends with a click.
 export const RELEASE_SECONDS = 0.2;
@@ -12,6 +12,9 @@ export type VoiceRequest = {
   length: number;
   loudness: number;
   vibrato?: { depth: number; rateHz: number };
+  effects?: SoundEffect[];
+  glide?: { fromHz: number; seconds: number };
+  pan?: number;
 };
 
 // The audio device is also the clock (07 §3.1). Tests use a recorded fake, never real audio.
