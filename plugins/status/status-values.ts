@@ -1,0 +1,33 @@
+import { isList } from '@rbs/plugin-api';
+import type { PlainValue, ThreadStatus } from '@rbs/plugin-api';
+
+// Shown for a field with no value yet, like a tempo that follows the master tempo.
+const NO_VALUE = '–';
+const MOST_DECIMALS = 2;
+
+function numberText(number: number): string {
+  return String(Math.round(number * 10 ** MOST_DECIMALS) / 10 ** MOST_DECIMALS);
+}
+
+// The Status tool knows no plugin's types, so it reads plain shapes: a fraction, a pitch, or any list of values.
+/** A field's value as short text: `1/4` for a fraction, `sol 4` for a pitch, the parts joined for anything else. */
+export function valueText(value: PlainValue, yesNo: { yes: string; no: string }): string {
+  if (value === null) return NO_VALUE;
+  if (typeof value === 'number') return numberText(value);
+  if (typeof value === 'boolean') return value ? yesNo.yes : yesNo.no;
+  if (typeof value === 'string') return value;
+  if (isList(value)) return value.map((item) => valueText(item, yesNo)).join(', ');
+  const { top, bottom } = value;
+  if (typeof top === 'number' && typeof bottom === 'number') {
+    return `${numberText(top)}/${numberText(bottom)}`;
+  }
+  const parts = Object.values(value).map((part) => valueText(part, yesNo));
+  return parts.length === 0 ? NO_VALUE : parts.join(' ');
+}
+
+/** Every field any running thread shows, by full name like `music.tempo`, in the order they first appear. */
+export function listFields(threads: readonly ThreadStatus[]): string[] {
+  const fields = new Set<string>();
+  for (const thread of threads) for (const field of Object.keys(thread.fields)) fields.add(field);
+  return [...fields];
+}

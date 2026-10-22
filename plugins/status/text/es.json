@@ -1,0 +1,25 @@
+{
+  "title": "Estado",
+  "description": "Una tabla en vivo con los valores de cada tortuga, como su tempo y su última altura, mientras corre el programa.",
+  "status": {
+    "label": "estado",
+    "help": "Haz clic para abrir la herramienta Estado: una tabla en vivo con los valores de cada tortuga mientras corre el programa."
+  },
+  "nothingRunning": "No hay nada en marcha. Pulsa Tocar para ver aquí los valores de cada tortuga.",
+  "caption": "Los valores de cada tortuga mientras corre el programa",
+  "thread": "Tortuga",
+  "time": "Tiempo (s)",
+  "yes": "sí",
+  "no": "no",
+  "fields": {
+    "music": {
+      "tempo": "Tempo",
+      "meter": "Compás",
+      "key": "Tonalidad",
+      "instrument": "Instrumento",
+      "volume": "Volumen",
+      "wholeNotesPlayed": "Redondas tocadas",
+      "lastPitch": "Última altura"
+    }
+  }
+}
