@@ -20,6 +20,8 @@
     "logic.boxes": { "fill": "#CF4900", "stroke": "#AC310B", "highlight": "#AC310B" },
     "logic.number": { "fill": "#AD1457", "stroke": "#880E4F", "highlight": "#880E4F" },
     "logic.boolean": { "fill": "#7B1FA2", "stroke": "#4A0072", "highlight": "#4A0072" },
-    "logic.extras": { "fill": "#424242", "stroke": "#212121", "highlight": "#212121" }
+    "logic.extras": { "fill": "#424242", "stroke": "#212121", "highlight": "#212121" },
+    "turtle.graphics": { "fill": "#3949AB", "stroke": "#283593", "highlight": "#283593" },
+    "turtle.pen": { "fill": "#3949AB", "stroke": "#283593", "highlight": "#283593" }
   }
 }
