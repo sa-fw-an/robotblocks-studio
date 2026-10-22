@@ -9,6 +9,10 @@ import { HERTZ_SYMBOL } from './pitch-value';
 import { tunedHertz } from './temperaments';
 import { tuningOf } from './thread-state';
 
+// v3 plays every named pitch in octave 1 to 10 (v3 getNote).
+const LOWEST_OCTAVE = 1;
+const HIGHEST_OCTAVE = 10;
+
 function hertzText(hz: number): string {
   return `${String(hz)} ${HERTZ_SYMBOL}`;
 }
@@ -69,17 +73,19 @@ function applyChange(pitch: PitchValue, change: PitchChange, tuning: Tuning): Pi
 }
 
 // v3 applies a sharp or transposition inside an invert before the invert, and one outside after it: so the innermost goes first.
-/** A pitch changed by the pitch Holders around this point, innermost first, then moved by `set-octave`. */
-export function changePitch(
-  thread: MusicThreadMemory,
-  pitch: PitchValue,
-  tuning: Tuning,
-): PitchValue {
+function movedPitch(thread: MusicThreadMemory, pitch: PitchValue, tuning: Tuning): PitchValue {
   let changed = pitch;
-  for (const change of thread.pitchChanges.toReversed())
+  for (const change of thread.pitchChanges.toReversed()) {
     changed = applyChange(changed, change, tuning);
-  if (thread.octaveShift === 0) return changed;
+  }
   return { name: changed.name, octave: changed.octave + thread.octaveShift };
+}
+
+/** A pitch changed by the pitch Holders around this point, innermost first, then moved by `set-octave` and kept to octaves 1 to 10. */
+function changePitch(thread: MusicThreadMemory, pitch: PitchValue, tuning: Tuning): PitchValue {
+  const moved = movedPitch(thread, pitch, tuning);
+  const octave = Math.min(Math.max(moved.octave, LOWEST_OCTAVE), HIGHEST_OCTAVE);
+  return { name: moved.name, octave };
 }
 
 function addIntervals(
@@ -157,7 +163,8 @@ export function addHertz(
   const tuning = tuningOf(settings, thread);
   const nearestSemitone = semitoneFromHertz(hz, tuning.a4);
   const nearest = pitchFromSemitone(nearestSemitone, 'letters', tuning, 'flat');
-  const changed = changePitch(thread, nearest, tuning);
+  // Hertz keep their own octave, so a pitch people can't hear stays unheard (07 §8).
+  const changed = movedPitch(thread, nearest, tuning);
   note.firstPitch ??= nearest;
   const changedSemitone = semitoneOf(changed, tuning) ?? nearestSemitone;
   const shift = isSamePitch(changed, nearest)

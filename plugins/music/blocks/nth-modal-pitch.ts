@@ -7,8 +7,14 @@ export default defineBlock({
   palette: 'pitch',
   shape: 'command',
   slots: {
-    number: { type: 'number', default: 4, rules: { whole: true }, quickPicks: [0, 2, 4, 7] },
-    octave: { type: 'number', default: 4, rules: { whole: true } },
+    number: {
+      type: 'number',
+      default: 4,
+      rules: { whole: true },
+      quickPicks: [0, 2, 4, 7],
+      whenBroken: 'fix',
+    },
+    octave: { type: 'number', default: 4, rules: { whole: true }, whenBroken: 'fix' },
   },
   belongsInside: ['music.note'],
   // Counts notes of the mode from 0, the tonic; past the end of the mode it goes on into the next octave.

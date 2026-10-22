@@ -11,7 +11,13 @@ export default defineBlock({
   palette: 'pitch',
   shape: 'command',
   slots: {
-    number: { type: 'number', default: 7, rules: { whole: true }, quickPicks: [0, 4, 7, 12] },
+    number: {
+      type: 'number',
+      default: 7,
+      rules: { whole: true },
+      quickPicks: [0, 4, 7, 12],
+      whenBroken: 'fix',
+    },
   },
   belongsInside: ['music.note'],
   // 0 is C4 (until `set-pitch-number-offset`) and each step a semitone, as in v3, so 7 is G4. Named
