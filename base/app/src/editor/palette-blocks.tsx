@@ -90,6 +90,13 @@ function PalettePicture(props: { layout: StackLayout; scale: number }) {
   );
 }
 
+// Enter adds the block at the focused spot, in keyboard move mode (08 §13.3 "P"); the key is then used up.
+function takeEnter(event: KeyboardEvent): boolean {
+  if (event.key !== 'Enter') return false;
+  event.preventDefault();
+  return true;
+}
+
 type PaletteBlockProps = {
   editor: BlockEditor;
   fullName: string;
@@ -127,11 +134,8 @@ export function PaletteBlock(props: PaletteBlockProps) {
         if (!wasDragged.current) addToView(editor, fullName);
         wasDragged.current = false;
       }}
-      onKeyDown={(event: KeyboardEvent) => {
-        // Enter adds the block at the focused spot, in keyboard move mode (08 §13.3 "P").
-        if (event.key !== 'Enter') return;
-        event.preventDefault();
-        startAdding(fullName);
+      onKeyDown={(event) => {
+        if (takeEnter(event)) startAdding(fullName);
       }}
     >
       <span

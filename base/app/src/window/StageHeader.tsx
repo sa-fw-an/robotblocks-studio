@@ -31,17 +31,13 @@ function ModeButton({ name, icon, label, onClick }: ModeButtonProps): ReactNode 
   );
 }
 
-type ModeButtonsProps = {
-  mode: StageMode;
-  changeMode: (mode: StageMode) => void;
-  canHide: boolean;
-  parts: PieceParts;
-};
+type ModeButtonsProps = Pick<StageHeaderProps, 'memory' | 'modes' | 'canHide' | 'parts'>;
 
 // The App owns full screen and hide; a stage piece draws its own buttons, like grid and clear (09 §3.3).
-function ModeButtons({ mode, changeMode, canHide, parts }: ModeButtonsProps): ReactNode {
+function ModeButtons({ memory, modes, canHide, parts }: ModeButtonsProps): ReactNode {
   const { findText } = parts;
-  if (mode === 'full') {
+  const { changeMode } = modes;
+  if (memory.mode === 'full') {
     return (
       <div className="rbs-stage-buttons">
         <ModeButton
@@ -175,12 +171,7 @@ export function StageHeader(props: StageHeaderProps): ReactNode {
           label={label}
         />
       )}
-      <ModeButtons
-        mode={memory.mode}
-        changeMode={modes.changeMode}
-        canHide={props.canHide}
-        parts={parts}
-      />
+      <ModeButtons {...props} />
     </div>
   );
 }
