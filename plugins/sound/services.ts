@@ -76,6 +76,8 @@ export type SoundService = {
   registerInstrument(name: string, source: InstrumentSource): void;
   /** Every instrument added so far, in the order they were added, for the instrument and drum pickers. */
   listInstruments(): string[];
+  /** The instruments that play a tune, for the instrument picker: no drum or effect recordings, and no noises. */
+  listTunedInstruments(): string[];
   /** Gets these instruments ready, for a `prepare` hook. An unknown name falls back to a simple synth (07 §10). */
   load(instruments: readonly string[]): Promise<LoadReport>;
   /** Books a note. A time already past plays at once, never earlier (07 §4.3). */

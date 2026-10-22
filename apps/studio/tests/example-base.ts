@@ -40,6 +40,7 @@ function makeRecordingSound(notes: (NoteBooking | HitBooking)[]): CatalogEntry {
   const sound: SoundService = {
     registerInstrument: () => undefined,
     listInstruments: () => [],
+    listTunedInstruments: () => [],
     load: () => Promise.resolve({ failed: [] }),
     play: (note) => notes.push(note),
     hit: (hit) => notes.push(hit),

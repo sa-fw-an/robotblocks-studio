@@ -117,3 +117,11 @@ test('every instrument added is listed, in the order it was added', async () => 
   sound.registerInstrument('drums.kick', { kind: 'synth', synth: 'fm', hz: 50 });
   expect(sound.listInstruments()).toEqual([TONE.instrument, 'drums.kick']);
 });
+
+test('tuned instruments leave out sounds with no pitch of their own: drum recordings and noises', async () => {
+  const { sound } = await makeTestSound();
+  sound.registerInstrument('drums.kick', { kind: 'unpitched-sample', url: 'kick.mp3' });
+  sound.registerInstrument('drums.white-noise', { kind: 'synth', synth: 'white-noise', hz: 0 });
+  sound.registerInstrument('other.harp', { kind: 'sample', recordings: [] });
+  expect(sound.listTunedInstruments()).toEqual([TONE.instrument, 'other.harp']);
+});
