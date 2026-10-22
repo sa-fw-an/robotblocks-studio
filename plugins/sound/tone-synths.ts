@@ -19,9 +19,12 @@ const RICH_ENVELOPE = { attack: 0.01, decay: 0.01, sustain: 1, release: 0.5 };
 const MODULATION = { type: 'square' } as const;
 const MODULATION_ENVELOPE = { attack: 0.5, decay: 0.001, sustain: 1, release: 0.5 };
 const DUO_ENVELOPE = { attack: 0.01, decay: 0.001, sustain: 1, release: 0.5 };
+// Improved over v3, whose duo voices and AM carrier are pure sines: small speakers can't play a
+// low pure sine, so these are triangle waves, whose overtones they can.
+const OVERTONES = { type: 'triangle' } as const;
 const DUO_VOICE = {
   volume: -10,
-  oscillator: { type: 'sine' },
+  oscillator: OVERTONES,
   envelope: DUO_ENVELOPE,
   filterEnvelope: DUO_ENVELOPE,
 } as const;
@@ -53,7 +56,12 @@ function makePitchedSynth(name: Exclude<SynthName, NoiseName>): PitchedSynth {
     case 'electronic':
       return new AMSynth();
     case 'am':
-      return new AMSynth({ ...modulated, harmonicity: 1, modulationEnvelope: MODULATION_ENVELOPE });
+      return new AMSynth({
+        ...modulated,
+        oscillator: OVERTONES,
+        harmonicity: 1,
+        modulationEnvelope: MODULATION_ENVELOPE,
+      });
     case 'fm':
       return new FMSynth({
         ...modulated,
