@@ -1,19 +1,25 @@
-import { settingValue, storedValue } from '@rbs/app';
 import { createEngine } from '@rbs/engine';
 import type { Engine, RunParts, WakeUpTimer } from '@rbs/engine';
 import { startPlugins } from '@rbs/kernel';
 import type { BaseParts, CatalogEntry, Kernel } from '@rbs/kernel';
-import type { Clock } from '@rbs/plugin-api';
+import type { Clock, PlainObject, PlainValue } from '@rbs/plugin-api';
 import { createProgram, makeEmptyProject } from '@rbs/program';
 import type { Program, ProgramSetup } from '@rbs/program';
+import { readJoinedSetting } from './joined-settings';
 
 /** The app's own version, written into every project it saves (05 §3). */
 export const APP_VERSION = '0.1.0';
 
-/** What the entry needs to start the base: which plugins, and the clock and timer for live runs. */
-type BaseSetup = {
-  catalog: readonly CatalogEntry[];
+/** Which plugins to switch on, and the preset's starting settings (03 §10). The Kernel adds their needs. */
+type PluginChoice = {
   chosen: readonly string[];
+  presetSettings: Readonly<Record<string, PlainObject>>;
+};
+
+/** What the entry needs to start the base: which plugins, the user's settings, and the clock and timer for live runs. */
+type BaseSetup = PluginChoice & {
+  catalog: readonly CatalogEntry[];
+  readUserValues: () => Readonly<Record<string, PlainValue>>;
   clock: Clock;
   timer: WakeUpTimer;
   reportError: (error: Error) => void;
@@ -28,10 +34,13 @@ export type Base = {
   runParts: RunParts;
   /** The App hands over its words for the chosen language, and again whenever the language changes (09 §9.3). */
   setWords(findText: (fullKey: string) => string): void;
+  /** Stops the run and every plugin, then loads a new set. The project and undo history stay (03 §11.2). Use the new base from then on. */
+  rebuild(choice: PluginChoice): Promise<Base>;
 };
 
-// The Program and the Engine, once they exist.
+// The parts that change in a rebuild, and the ones that exist only once start is done.
 type LateParts = {
+  presetSettings: Readonly<Record<string, PlainObject>>;
   program?: Program;
   engine?: Engine;
   providedClock?: Clock;
@@ -44,13 +53,16 @@ function joined<Part>(part: Part | undefined): Part {
 }
 
 // Plugins start before the Program and Engine exist, so the Kernel gets parts that pass calls on later.
-function makeForwardingParts(late: LateParts): BaseParts {
+function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
   return {
     // Until the App hands over its words, a key stands in for its words, as when a word is missing (09 §9.2).
     findText: (fullKey) => late.findText?.(fullKey) ?? fullKey,
-    // User and preset values are not joined yet, so a user setting reads its default (03 §12).
     readSetting: (fullName, setting) =>
-      settingValue(setting, storedValue(fullName, setting, {}, joined(late.program).read())),
+      readJoinedSetting(fullName, setting, {
+        userValues: setup.readUserValues(),
+        presetSettings: late.presetSettings,
+        project: joined(late.program).read(),
+      }),
     program: {
       read: () => joined(late.program).read(),
       apply: (step) => {
@@ -112,17 +124,17 @@ function makeFirstProject() {
   return makeEmptyProject({ id: 'new', title: '', now, appVersion: APP_VERSION });
 }
 
-/** Starts the Kernel with the chosen plugins, then makes the Program and the Engine (02 §1). */
-export async function startBase(setup: BaseSetup): Promise<Base> {
-  const late: LateParts = {};
-  const kernel = await startPlugins({
-    catalog: setup.catalog,
-    chosen: setup.chosen,
-    base: makeForwardingParts(late),
-    reportError: setup.reportError,
-  });
-  const programSetup = makeProgramSetup(kernel);
-  const program = createProgram(programSetup, makeFirstProject());
+type Layers = {
+  kernel: Kernel;
+  program: Program;
+  programSetup: ProgramSetup;
+  late: LateParts;
+  setup: BaseSetup;
+};
+
+// The Engine is made for one plugin set, so a rebuild makes a new one (03 §11.2).
+function joinEngine(layers: Layers): Base {
+  const { kernel, program, late, setup } = layers;
   const runParts = makeRunParts(kernel, program);
   const engine = createEngine({
     ...runParts,
@@ -132,15 +144,50 @@ export async function startBase(setup: BaseSetup): Promise<Base> {
     clock: setup.clock,
     timer: setup.timer,
   });
-  late.program = program;
   late.engine = engine;
   if (late.providedClock !== undefined) engine.time.provideClock(late.providedClock);
-  // The Engine ends threads whose block an edit step took away (06 §14).
-  kernel.messages.on('program.changed', () => {
-    engine.checkRunningBlocks();
-  });
-  const setWords = (findText: (fullKey: string) => string) => {
-    late.findText = findText;
+  return {
+    kernel,
+    program,
+    programSetup: layers.programSetup,
+    engine,
+    runParts,
+    setWords: (findText) => {
+      late.findText = findText;
+    },
+    rebuild: (choice) => rebuildLayers(layers, choice),
   };
-  return { kernel, program, programSetup, engine, runParts, setWords };
+}
+
+// Steps 1, 3, 4 and 5 of 03 §11.2. The App finishes any edit in progress first (step 2).
+async function rebuildLayers(layers: Layers, choice: PluginChoice): Promise<Base> {
+  const { late } = layers;
+  late.engine?.stop();
+  late.engine = undefined;
+  // The new set's sound plugin, if any, hands over its clock again in start.
+  late.providedClock = undefined;
+  late.presetSettings = choice.presetSettings;
+  const kernel = await layers.kernel.rebuild(choice.chosen);
+  const programSetup = makeProgramSetup(kernel);
+  layers.program.changeSetup(programSetup);
+  return joinEngine({ ...layers, kernel, programSetup });
+}
+
+/** Starts the Kernel with the chosen plugins, then makes the Program and the Engine (02 §1). */
+export async function startBase(setup: BaseSetup): Promise<Base> {
+  const late: LateParts = { presetSettings: setup.presetSettings };
+  const kernel = await startPlugins({
+    catalog: setup.catalog,
+    chosen: setup.chosen,
+    base: makeForwardingParts(late, setup),
+    reportError: setup.reportError,
+  });
+  const programSetup = makeProgramSetup(kernel);
+  const program = createProgram(programSetup, makeFirstProject());
+  late.program = program;
+  // The Engine ends threads whose block an edit step took away (06 §14). The listener stays across rebuilds.
+  kernel.messages.on('program.changed', () => {
+    late.engine?.checkRunningBlocks();
+  });
+  return joinEngine({ kernel, program, programSetup, late, setup });
 }

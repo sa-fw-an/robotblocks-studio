@@ -167,7 +167,8 @@
       "newProject": "New project",
       "myProjects": "My projects…",
       "saveToFile": "Save to a file",
-      "close": "Close My Projects"
+      "close": "Close My Projects",
+      "plugins": "Plugins and presets…"
     },
     "openReport": {
       "label": "What we changed when opening",
@@ -279,5 +280,26 @@
       "needsText": "This needs text, but got {value}.",
       "needsYesNo": "This needs yes or no, but got {value}."
     }
+  },
+  "plugins": {
+    "title": "Plugins and presets",
+    "close": "Close plugins and presets",
+    "presets": "Preset",
+    "pluginList": "Plugins",
+    "search": "Find a plugin",
+    "noMatches": "No plugins match your search.",
+    "reset": "Reset to preset",
+    "tagNeeds": "needs {names}",
+    "tagNeededBy": "needed by {names}",
+    "askTurnOn": "{plugin} also needs {names}. Turn them on too?",
+    "askTurnOff": "{names} need {plugin}. Turn them all off?",
+    "placeholders": "Blocks from these plugins will show as grey placeholders until you turn them back on.",
+    "yes": "Yes",
+    "no": "No",
+    "offer": "This project uses {names}. Turn on now?",
+    "turnOn": "Turn on",
+    "notNow": "Not now",
+    "welcome": "Who is using RobotBlocks Studio today?",
+    "skip": "Skip"
   }
 }

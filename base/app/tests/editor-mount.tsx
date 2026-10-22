@@ -74,7 +74,7 @@ function makeToyEditor(parts: ToyEditorParts, chosenWords: LanguageFiles): Block
     registry: world.kernel.registry,
     apiFor: (plugin: string) => world.kernel.apiFor(plugin),
     findText,
-    palettes: listPalettes(world.kernel, findText),
+    palettes: listPalettes(world.kernel, findText, () => true),
     view: parts.view,
     measureText: (text: string) => text.length * LETTER_WIDTH,
     runStack: (top: BlockId) => ranStacks.push(top),
