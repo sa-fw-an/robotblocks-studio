@@ -1,0 +1,122 @@
+{
+  "palettes": {
+    "graphics": "Grafica",
+    "pen": "Penna"
+  },
+  "set-xy": {
+    "label": "selezionare xy",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "arc": {
+    "label": "arco",
+    "slots": {
+      "angle": "angolo",
+      "radius": "raggio"
+    }
+  },
+  "bezier": {
+    "label": "bezier",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-1": {
+    "label": "punto di controllo 1",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-2": {
+    "label": "punto di controllo 2",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "clear": {
+    "label": "Chiaro"
+  },
+  "wrap": {
+    "label": "avvolgere",
+    "slots": {
+      "mode": "avvolgere"
+    },
+    "options": {
+      "off": "spento"
+    }
+  },
+  "x": {
+    "label": "x"
+  },
+  "y": {
+    "label": "y"
+  },
+  "heading": {
+    "label": "direzione"
+  },
+  "pen-up": {
+    "label": "caricare penna"
+  },
+  "pen-down": {
+    "label": "scendere penna"
+  },
+  "set-pen-size": {
+    "label": "selezionare dimensione della penna",
+    "slots": {
+      "size": "dimensione"
+    }
+  },
+  "set-color": {
+    "label": "selezionare colore",
+    "slots": {
+      "color": "colore"
+    }
+  },
+  "set-shade": {
+    "label": "selezionare ombreggiatura",
+    "slots": {
+      "shade": "ombreggiatura"
+    }
+  },
+  "set-grey": {
+    "label": "selezionare grigio",
+    "slots": {
+      "grey": "grigio"
+    }
+  },
+  "fill": {
+    "label": "riempire"
+  },
+  "hollow-line": {
+    "label": "linea cava"
+  },
+  "set-font": {
+    "label": "impostare il carattere",
+    "slots": {
+      "font": "font"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "testo",
+      "size": "dimensione"
+    }
+  },
+  "color": {
+    "label": "colore"
+  },
+  "shade": {
+    "label": "ombreggiatura"
+  },
+  "grey": {
+    "label": "grigio"
+  },
+  "pen-size": {
+    "label": "dimensione della penna"
+  }
+}

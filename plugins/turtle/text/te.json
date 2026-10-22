@@ -1,0 +1,122 @@
+{
+  "palettes": {
+    "graphics": "గ్రాఫిక్స్",
+    "pen": "పెన్"
+  },
+  "set-xy": {
+    "label": "xy లను అమర్చు",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "arc": {
+    "label": "జ్యా",
+    "slots": {
+      "angle": "కోణం",
+      "radius": "వ్యాసార్ధం"
+    }
+  },
+  "bezier": {
+    "label": "బేజియర్",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-1": {
+    "label": "కంట్రోల్ పాయింట్ 1",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-2": {
+    "label": "కంట్రోల్ పాయింట్ 2",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "clear": {
+    "label": "క్లియర్"
+  },
+  "wrap": {
+    "label": "ర్యాప్",
+    "slots": {
+      "mode": "ర్యాప్"
+    },
+    "options": {
+      "off": "ఆఫ్"
+    }
+  },
+  "x": {
+    "label": "x"
+  },
+  "y": {
+    "label": "y"
+  },
+  "heading": {
+    "label": "పీఠిక"
+  },
+  "pen-up": {
+    "label": "కలం పట్టుకొను"
+  },
+  "pen-down": {
+    "label": "కలం పక్కనపెట్టు"
+  },
+  "set-pen-size": {
+    "label": "కలం పరిమాణాన్ని అమర్చు",
+    "slots": {
+      "size": "పరిమాణం"
+    }
+  },
+  "set-color": {
+    "label": "వర్ణాన్ని  అమర్చు",
+    "slots": {
+      "color": "రంగు"
+    }
+  },
+  "set-shade": {
+    "label": "ఛాయను అమర్చు",
+    "slots": {
+      "shade": "ఛాయ"
+    }
+  },
+  "set-grey": {
+    "label": "గ్రే ను సెట్ చేయండి.",
+    "slots": {
+      "grey": "రంగులు"
+    }
+  },
+  "fill": {
+    "label": "భరించు"
+  },
+  "hollow-line": {
+    "label": "హాలో లైన్"
+  },
+  "set-font": {
+    "label": "ఫాంట్‌ను సెట్ చేయండి",
+    "slots": {
+      "font": "ఫాంట్"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "పాఠము",
+      "size": "పరిమాణం"
+    }
+  },
+  "color": {
+    "label": "రంగు"
+  },
+  "shade": {
+    "label": "ఛాయ"
+  },
+  "grey": {
+    "label": "రంగులు"
+  },
+  "pen-size": {
+    "label": "పెన్ పరిమాణం"
+  }
+}

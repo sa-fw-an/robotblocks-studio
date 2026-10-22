@@ -1,0 +1,122 @@
+{
+  "palettes": {
+    "graphics": "กราฟิก",
+    "pen": "ปากกา"
+  },
+  "set-xy": {
+    "label": "ตั้งค่าแกน xy",
+    "slots": {
+      "x": "แกน x",
+      "y": "แกน y"
+    }
+  },
+  "arc": {
+    "label": "เส้นโค้ง",
+    "slots": {
+      "angle": "มุม",
+      "radius": "รัศมี"
+    }
+  },
+  "bezier": {
+    "label": "เบซิเยร์",
+    "slots": {
+      "x": "แกน x",
+      "y": "แกน y"
+    }
+  },
+  "control-point-1": {
+    "label": "จุดควบคุมที่ 1",
+    "slots": {
+      "x": "แกน x",
+      "y": "แกน y"
+    }
+  },
+  "control-point-2": {
+    "label": "จุดควบคุม 2",
+    "slots": {
+      "x": "แกน x",
+      "y": "แกน y"
+    }
+  },
+  "clear": {
+    "label": "ชัดเจน"
+  },
+  "wrap": {
+    "label": "ห่อ",
+    "slots": {
+      "mode": "ห่อ"
+    },
+    "options": {
+      "off": "ปิด"
+    }
+  },
+  "x": {
+    "label": "แกน x"
+  },
+  "y": {
+    "label": "แกน y"
+  },
+  "heading": {
+    "label": "ทิศทางปัจจุบัน"
+  },
+  "pen-up": {
+    "label": "ยกปากกาขึ้น"
+  },
+  "pen-down": {
+    "label": "จรดปากกา"
+  },
+  "set-pen-size": {
+    "label": "ตั้งค่าขนาดปากกา",
+    "slots": {
+      "size": "ขนาด"
+    }
+  },
+  "set-color": {
+    "label": "ตั้งค่าสี",
+    "slots": {
+      "color": "สี"
+    }
+  },
+  "set-shade": {
+    "label": "ตั้งค่าเฉดสี",
+    "slots": {
+      "shade": "เฉดสี"
+    }
+  },
+  "set-grey": {
+    "label": "ตั้งเป็นสีเทา",
+    "slots": {
+      "grey": "เทา"
+    }
+  },
+  "fill": {
+    "label": "เติม"
+  },
+  "hollow-line": {
+    "label": "เส้นช่องโพรง"
+  },
+  "set-font": {
+    "label": "ตั้งค่าแบบอักษร",
+    "slots": {
+      "font": "แบบอักษร"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "ถ้ดไป",
+      "size": "ขนาด"
+    }
+  },
+  "color": {
+    "label": "สี"
+  },
+  "shade": {
+    "label": "เฉดสี"
+  },
+  "grey": {
+    "label": "เทา"
+  },
+  "pen-size": {
+    "label": "ขนาดปากกา"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "palettes": {
+    "graphics": "கிராபிக்ஸ்",
+    "pen": "பேனா"
+  },
+  "set-xy": {
+    "label": "ஒழுங்கு  படுத்துக",
+    "slots": {
+      "x": "எக்ஸ்",
+      "y": "y"
+    }
+  },
+  "arc": {
+    "label": "வில்",
+    "slots": {
+      "angle": "கோணம்",
+      "radius": "குறை"
+    }
+  },
+  "bezier": {
+    "label": "பெஜியர்",
+    "slots": {
+      "x": "எக்ஸ்",
+      "y": "y"
+    }
+  },
+  "control-point-1": {
+    "label": "கட்டுப்பாட்டு புள்ளி 1",
+    "slots": {
+      "x": "எக்ஸ்",
+      "y": "y"
+    }
+  },
+  "control-point-2": {
+    "label": "கட்டுப்பாட்டு புள்ளி 2",
+    "slots": {
+      "x": "எக்ஸ்",
+      "y": "y"
+    }
+  },
+  "clear": {
+    "label": "தெளிவு"
+  },
+  "wrap": {
+    "label": "மடக்கு",
+    "slots": {
+      "mode": "மடக்கு"
+    },
+    "options": {
+      "off": "ஆஃப்"
+    }
+  },
+  "x": {
+    "label": "எக்ஸ்"
+  },
+  "y": {
+    "label": "y"
+  },
+  "heading": {
+    "label": "தலைப்பு"
+  },
+  "pen-up": {
+    "label": "பேனை மேலே"
+  },
+  "pen-down": {
+    "label": "பேனை கீழே"
+  },
+  "set-pen-size": {
+    "label": "பேனையின் அளவினை ஒழுங்குபடுத்து",
+    "slots": {
+      "size": "அளவு"
+    }
+  },
+  "set-color": {
+    "label": "நிறத்தை  ஒழுங்கு படுத்து",
+    "slots": {
+      "color": "நிறம்"
+    }
+  },
+  "set-shade": {
+    "label": "நிழலை ஒழுங்கு படுத்து",
+    "slots": {
+      "shade": "நிழல்"
+    }
+  },
+  "set-grey": {
+    "label": "சாம்பல் அமைக்க",
+    "slots": {
+      "grey": "சாம்பல்"
+    }
+  },
+  "fill": {
+    "label": "நிரப்பவும்"
+  },
+  "hollow-line": {
+    "label": "வெற்று கோடு"
+  },
+  "set-font": {
+    "label": "எழுத்துருவை அமைக்கவும்",
+    "slots": {
+      "font": "எழுத்துரு"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "உரை",
+      "size": "அளவு"
+    }
+  },
+  "color": {
+    "label": "நிறம்"
+  },
+  "shade": {
+    "label": "நிழல்"
+  },
+  "grey": {
+    "label": "சாம்பல்"
+  },
+  "pen-size": {
+    "label": "பேனை அளவு"
+  }
+}
