@@ -207,6 +207,7 @@ type JoinedWindowProps = {
   shownLanguage: string;
   editor: BlockEditor;
   openPlugins: () => void;
+  isDragging: boolean;
 };
 
 // The window, with the editor, saving and the notices joined in.
@@ -234,7 +235,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       notices={<Notices parts={parts} findText={findText} />}
       palettes={<PaletteBar editor={editor} userSettings={parts.userSettings} />}
       workspace={<Workspace editor={editor} />}
-      isDragging={useIsDragging(parts)}
+      isDragging={props.isDragging}
       toolStore={parts.toolStore}
       presets={presets}
     />
@@ -251,6 +252,8 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
   const editor = useEditor(parts, set, kernel, findText);
   const keyboard = useMemo(() => makeKeyboardParts(editor, parts.announcer), [editor, parts]);
   const plugins = usePluginsDialog(parts, findText);
+  // Read here, above the keyboard layer, so a drop redraws the layer and the blocks together.
+  const isDragging = useIsDragging(parts);
   return (
     <>
       <LiveRegions announcer={parts.announcer} />
@@ -263,6 +266,7 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
           shownLanguage={shownLanguage}
           editor={editor}
           openPlugins={plugins.open}
+          isDragging={isDragging}
         />
         {plugins.dialog}
       </AccessProvider>
