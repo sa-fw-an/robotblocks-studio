@@ -86,9 +86,8 @@ test.describe('laptop, 1280 × 800, the palette bar’s look', () => {
     const bar = page.getByRole('region', { name: 'Palettes' });
     const barTop = (await bar.boundingBox())?.y ?? 0;
 
-    // At once, not with the bar's smooth scrolling, so the box is measured where it ends up.
     await bar.evaluate((element) => {
-      element.scrollTo({ top: element.scrollHeight, behavior: 'instant' });
+      element.scrollTop = element.scrollHeight;
     });
     const searchBox = await bar.getByRole('searchbox').boundingBox();
 
