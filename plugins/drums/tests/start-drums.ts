@@ -29,6 +29,8 @@ export async function startDrums(drumSlotValues: PlainValue[] = []) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.program.findSlotValues = (slotType) => (slotType === 'drums.drum' ? drumSlotValues : []);
+  // The clock reads 10 s and run time 0 was at clock time 4, so "now" is run time 6.
+  base.time = { ...base.time, now: () => 10, toClockTime: (runTime) => runTime + 4 };
   const kernel = await startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
