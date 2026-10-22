@@ -1,0 +1,57 @@
+import type { BlockCtx } from '@rbs/plugin-api';
+import type { StagePen } from '../stage/services';
+import memory from './memory';
+import type { Turtle } from './memory';
+
+const HUE_STEP_PER_TURTLE = 10;
+const PEN_COLORS = 10;
+const HOME_SHADE = 50;
+const HOME_GREY = 100;
+const HOME_PEN_SIZE = 5;
+const HOME_FONT = 'sans-serif';
+// v3's bezier control points, so its lessons draw the same curves.
+const HOME_CONTROL_POINT_1 = { x: 100, y: 75 };
+const HOME_CONTROL_POINT_2 = { x: 100, y: 25 };
+const DEGREES_IN_A_TURN = 360;
+
+/** A turtle at home: centre, facing up, pen down, size 5, and a pen colour by turtle number (11 §5.3). */
+export function makeTurtleAtHome(stack: string, number: number): Turtle {
+  return {
+    stack,
+    number,
+    x: 0,
+    y: 0,
+    heading: 0,
+    isPenDown: true,
+    hue: (number % PEN_COLORS) * HUE_STEP_PER_TURTLE,
+    shade: HOME_SHADE,
+    grey: HOME_GREY,
+    translucency: 0,
+    penSize: HOME_PEN_SIZE,
+    font: HOME_FONT,
+    controlPoint1: { ...HOME_CONTROL_POINT_1 },
+    controlPoint2: { ...HOME_CONTROL_POINT_2 },
+  };
+}
+
+/** The turtle this thread drives. A stack's turtle is made at home the first time it is used. */
+export function findTurtle(ctx: BlockCtx): Turtle {
+  const stack = ctx.memory(memory).turtle;
+  const turtles = ctx.sharedMemory(memory).turtles;
+  const found = turtles[stack];
+  if (found !== undefined) return found;
+  const made = makeTurtleAtHome(stack, Object.keys(turtles).length);
+  turtles[stack] = made;
+  return made;
+}
+
+/** The turtle's pen as the stage draws it. */
+export function penOf(turtle: Turtle): StagePen {
+  const color = { hue: turtle.hue, shade: turtle.shade, grey: turtle.grey };
+  return { color, translucency: turtle.translucency, size: turtle.penSize };
+}
+
+/** Any angle in degrees as 0 up to (not including) 360. */
+export function normalHeading(degrees: number): number {
+  return ((degrees % DEGREES_IN_A_TURN) + DEGREES_IN_A_TURN) % DEGREES_IN_A_TURN;
+}
