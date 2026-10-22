@@ -2,6 +2,7 @@ import type { BlockId, Position, Project } from '@rbs/plugin-api';
 import type { AccessParts } from '../access/access-state';
 import type { Announcer } from '../access/announcer';
 import type { EditorActions, EditRules, Moving } from '../access/edit-rules';
+import { isRightToLeft, startEdge } from '../reading-direction';
 import type { Spot } from '../spots';
 import { deleteBlocks } from './block-actions';
 import type { BlockEditor } from './block-editor';
@@ -62,7 +63,9 @@ function makeEditRules(editor: BlockEditor): EditRules {
 function openBlockMenu(editor: BlockEditor, block: BlockId): void {
   const element = editor.elements.workspace?.querySelector(`[data-block="${block}"]`);
   const rect = element?.getBoundingClientRect();
-  const at = rect === undefined ? { x: 0, y: 0 } : { x: rect.left, y: rect.bottom };
+  const isMirrored = isRightToLeft(element ?? null);
+  const at =
+    rect === undefined ? { x: 0, y: 0 } : { x: startEdge(rect, isMirrored), y: rect.bottom };
   editor.workspace.setState({ menu: { kind: 'block', block, at } });
 }
 
