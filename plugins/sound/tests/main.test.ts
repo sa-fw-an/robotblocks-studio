@@ -1,78 +1,128 @@
-import type { Clock, PluginApi, Project, ServiceName } from '@rbs/plugin-api';
+import type { PlainValue } from '@rbs/plugin-api';
 import { beforeEach, expect, test, vi } from 'vitest';
 import plugin from '../main';
-import type { SoundCheckService } from '../sound-service';
-import { makeFakeOutput, makeFakeTime, TONE } from './fakes';
+import { BUILT_IN_INSTRUMENTS } from '../instruments';
+import { findSoundStatus, showWhileLoading } from '../sound-status';
+import { makeFakeApi, makeFakeOutput } from './fakes';
 
 const fake = makeFakeOutput();
 vi.mock('../tone-output', () => ({ makeToneOutput: () => fake.output }));
 
-function makeFakeApi() {
-  const provided = new Map<string, object>();
-  const clocks: Clock[] = [];
-  const { time } = makeFakeTime(0);
-  const api: PluginApi = {
-    services: {
-      provide: (name, service) => provided.set(name, service),
-      get: <Service>(name: ServiceName<Service>): Service => {
-        const service = provided.get(name);
-        if (service === undefined) throw new Error(`No service called ${name}`);
-        // The test hands back the service the plugin provided under that name.
-        return service as Service;
-      },
-      find: vi.fn(),
-    },
-    messages: { send: vi.fn(), on: vi.fn() },
-    settings: { read: (setting) => setting.default },
-    text: { find: (key) => key },
-    program: { read: vi.fn<() => Project>(), apply: vi.fn(), findSlotValues: vi.fn() },
-    engine: { trigger: vi.fn(), holdRunUntil: vi.fn() },
-    time: { ...time, provideClock: (clock) => clocks.push(clock) },
-  };
-  return { api, provided, clocks };
-}
-
-function isSoundService(service: object | undefined): service is SoundCheckService {
-  return service !== undefined && 'play' in service && 'silence' in service;
+function startedApi(slotValues: PlainValue[] = []) {
+  const parts = makeFakeApi(fake.clock, slotValues);
+  void plugin.start?.(parts.api);
+  return parts;
 }
 
 beforeEach(() => {
   fake.events.length = 0;
+  fake.setUnlocked(false);
   vi.stubGlobal('window', new EventTarget());
 });
 
-test('"the sound plugin swaps in the audio clock"', async () => {
-  const { api, clocks } = makeFakeApi();
-  await plugin.start?.(api);
+test('"the sound plugin swaps in the audio clock"', () => {
+  const { clocks } = startedApi();
   expect(clocks).toEqual([fake.output]);
 });
 
-test('start provides the sound service, which books on the audio output', async () => {
-  const { api, provided } = makeFakeApi();
-  await plugin.start?.(api);
-  const sound = provided.get('sound');
-  if (!isSoundService(sound)) throw new Error('no sound service');
-  sound.play({ ...TONE, channel: 'a', hz: 440, at: 1, length: 0.5 });
-  expect(fake.events).toEqual([{ kind: 'start', voice: 0, hz: 440, at: 1, length: 0.5 }]);
+test('start adds the named instruments, like sound.piano and the simple synths', () => {
+  const { sound } = startedApi();
+  expect(sound().listInstruments()).toEqual(expect.arrayContaining(['sound.piano', 'sound.sine']));
 });
 
-test('pressing Stop silences every sound', async () => {
-  const { api } = makeFakeApi();
-  await plugin.start?.(api);
+test('"First note of every instrument is heard (preload test)."', async () => {
+  const everyInstrument = BUILT_IN_INSTRUMENTS.map(({ name }) => `sound.${name}`);
+  const { api, holds, sound } = startedApi(everyInstrument);
+  await plugin.run?.prepare?.(api);
+
+  for (const instrument of everyInstrument) {
+    sound().play({ channel: 'a', instrument, hz: 440, at: 1, length: 0.5, volume: 100 });
+  }
+  expect(holds).toEqual([]);
+  expect(fake.events.filter((event) => event.kind === 'start')).toHaveLength(
+    everyInstrument.length,
+  );
+});
+
+test('prepare skips slot values that are not names', async () => {
+  const { api } = startedApi([42, true]);
+  await expect(plugin.run?.prepare?.(api)).resolves.toBeUndefined();
+});
+
+test('"Play pressed during the Stop fade waits", then gets ready', async () => {
+  const { api } = startedApi();
   plugin.run?.stopped?.(api);
-  expect(fake.events).toEqual([{ kind: 'silence' }]);
+  let isReady = false;
+  void plugin.run?.prepare?.(api).then(() => {
+    isReady = true;
+  });
+  await Promise.resolve();
+  expect(isReady).toBe(false);
+
+  fake.finishFade();
+  await vi.waitFor(() => {
+    expect(isReady).toBe(true);
+  });
 });
 
-test('the first click on the page asks the browser to start sound', async () => {
-  const { api } = makeFakeApi();
-  await plugin.start?.(api);
+test('pressing Stop silences every sound', () => {
+  const { api } = startedApi();
+  plugin.run?.stopped?.(api);
+  expect(fake.events).toMatchObject([{ kind: 'silence' }]);
+});
+
+test('the first click on the page asks the browser to start sound', () => {
+  startedApi();
   window.dispatchEvent(new Event('click'));
   expect(fake.events).toEqual([{ kind: 'unlock' }]);
 });
 
-test('switching the plugin off stops listening for clicks and lets go of the audio output', async () => {
-  const { api } = makeFakeApi();
-  await plugin.start?.(api);
+test('a click after the system stopped sound, as for a phone call, turns it back on', () => {
+  startedApi();
+  fake.setUnlocked(true);
+  window.dispatchEvent(new Event('click'));
+  fake.setUnlocked(false);
+  window.dispatchEvent(new Event('keydown'));
+  expect(fake.events).toEqual([{ kind: 'unlock' }]);
+});
+
+test('the status says "Tap to turn on sound" until sound is on, then nothing', () => {
+  const { api } = startedApi();
+  const status = findSoundStatus(api);
+  expect(status.hint()).toBe('tapToTurnOn');
+  fake.setUnlocked(true);
+  expect(status.hint()).toBe('none');
+});
+
+test('the status says sound was paused when the system stops it', () => {
+  const { api } = startedApi();
+  fake.setUnlocked(true);
+  fake.setUnlocked(false);
+  expect(findSoundStatus(api).hint()).toBe('pausedByDevice');
+});
+
+test('"Loading sounds…" shows only when loading takes longer than about 0.3 s', async () => {
+  const { api } = startedApi();
+  const status = findSoundStatus(api);
+  vi.useFakeTimers();
+  let finishLoading = (): void => undefined;
+  const loading = new Promise<void>((resolve) => {
+    finishLoading = resolve;
+  });
+  const shown = showWhileLoading(api, loading);
+  vi.advanceTimersByTime(200);
+  expect(status.hint()).toBe('tapToTurnOn');
+  vi.advanceTimersByTime(200);
+  expect(status.hint()).toBe('loading');
+
+  finishLoading();
+  await shown;
+  vi.useRealTimers();
+  expect(status.hint()).toBe('tapToTurnOn');
+});
+
+test('switching the plugin off stops listening for clicks and lets go of the audio output', () => {
+  startedApi();
   plugin.stop?.();
   window.dispatchEvent(new Event('click'));
   expect(fake.events).toEqual([{ kind: 'dispose' }]);

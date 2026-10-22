@@ -1,11 +1,15 @@
-import { Gain, Synth, getContext, start } from 'tone';
-import type { SoundOutput } from './sound-output';
+import { Gain, getContext, start } from 'tone';
+import { RELEASE_SECONDS } from './sound-output';
+import type { SoundOutput, VoiceRequest } from './sound-output';
+import { disposeToneVoice, startToneVoice } from './tone-synths';
+import type { ToneVoice } from './tone-synths';
 
 // Without a click the browser never answers the unlock, so the run goes on silently (07 §11).
 const UNLOCK_WAIT_SECONDS = 1;
-// Fades instead of cuts, because cutting a sound makes a click (07 §12.3).
-const STOP_FADE_SECONDS = 0.03;
+// Fades instead of cuts, because cutting a sound makes a click (07 §12.1).
 const STEAL_FADE_SECONDS = 0.01;
+// A voice is let go a little after its fade-out ends, so it is silent by then.
+const LET_GO_MARGIN_SECONDS = 0.1;
 const MILLISECONDS_PER_SECOND = 1000;
 
 function waitSeconds(seconds: number): Promise<void> {
@@ -14,71 +18,91 @@ function waitSeconds(seconds: number): Promise<void> {
   });
 }
 
+// Tone's own times add its look-ahead, so we read the raw audio time (07 §3.1).
+function rawNow(): number {
+  return getContext().rawContext.currentTime;
+}
+
 function readOutputDelay(): number {
   const rawContext = getContext().rawContext;
   // Safari doesn't report outputLatency yet, and then the delay is 0 (07 §3.1).
   return 'outputLatency' in rawContext ? rawContext.outputLatency : 0;
 }
 
+// Safari's audio session is newer than TypeScript's list of browser parts.
+type AudioSessionNavigator = Navigator & { audioSession: { type: string } };
+
+function hasAudioSession(browser: Navigator): browser is AudioSessionNavigator {
+  return 'audioSession' in browser;
+}
+
 async function unlockSound(): Promise<boolean> {
+  // "Playback" sound plays even with the iPhone silent switch on, where Safari allows it (07 §11).
+  if (hasAudioSession(navigator)) navigator.audioSession.type = 'playback';
   await Promise.race([start(), waitSeconds(UNLOCK_WAIT_SECONDS)]);
   return getContext().state === 'running';
 }
 
 // Every sound goes through one master volume, so Stop can fade them all at once (07 §12.3).
-type ToneVoices = { master: Gain; synths: Map<number, Synth>; nextVoice: number };
+type ToneVoices = { master: Gain; playing: Map<number, ToneVoice>; nextVoice: number };
 
-function startVoice(voices: ToneVoices, hz: number, at: number, length: number): number {
-  const voice = voices.nextVoice;
+function letGoOfVoice(voices: ToneVoices, id: number): void {
+  const voice = voices.playing.get(id);
+  if (voice === undefined) return;
+  voices.playing.delete(id);
+  disposeToneVoice(voice);
+}
+
+function startVoice(voices: ToneVoices, request: VoiceRequest): number {
+  const id = voices.nextVoice;
   voices.nextVoice += 1;
-  const synth = new Synth().connect(voices.master);
-  synth.onsilence = () => {
-    synth.dispose();
-    voices.synths.delete(voice);
-  };
-  synth.triggerAttackRelease(hz, length, at);
-  voices.synths.set(voice, synth);
-  return voice;
+  voices.playing.set(id, startToneVoice(request, voices.master));
+  const silentAt = request.at + request.length + RELEASE_SECONDS + LET_GO_MARGIN_SECONDS;
+  getContext().setTimeout(() => {
+    letGoOfVoice(voices, id);
+  }, silentAt - rawNow());
+  return id;
 }
 
-function stopVoice(voices: ToneVoices, voice: number, at: number): void {
-  voices.synths.get(voice)?.volume.rampTo(-Infinity, STEAL_FADE_SECONDS, at);
-}
-
-function silenceVoices({ master, synths }: ToneVoices): void {
-  const fadingSynths = [...synths.values()];
-  synths.clear();
-  // Tone's own times add its look-ahead, so give the raw time to fade at once (07 §3.1).
-  master.gain.rampTo(0, STOP_FADE_SECONDS, getContext().currentTime);
-  void waitSeconds(STOP_FADE_SECONDS).then(() => {
-    for (const synth of fadingSynths) synth.dispose();
-    master.gain.cancelScheduledValues(getContext().currentTime);
-    master.gain.setValueAtTime(1, getContext().currentTime);
+function silenceVoices({ master, playing }: ToneVoices, fadeSeconds: number): Promise<void> {
+  const fading = [...playing.values()];
+  playing.clear();
+  master.gain.cancelScheduledValues(rawNow());
+  master.gain.rampTo(0, fadeSeconds, rawNow());
+  return waitSeconds(fadeSeconds).then(() => {
+    for (const voice of fading) disposeToneVoice(voice);
+    master.gain.cancelScheduledValues(rawNow());
+    master.gain.setValueAtTime(1, rawNow());
   });
 }
 
-function disposeVoices({ master, synths }: ToneVoices): void {
-  for (const synth of synths.values()) synth.dispose();
-  synths.clear();
+function disposeVoices({ master, playing }: ToneVoices): void {
+  for (const voice of playing.values()) disposeToneVoice(voice);
+  playing.clear();
   master.dispose();
 }
 
 export function makeToneOutput(): SoundOutput {
   const voices: ToneVoices = {
     master: new Gain(1).toDestination(),
-    synths: new Map(),
+    playing: new Map(),
     nextVoice: 0,
   };
   return {
-    now: () => getContext().rawContext.currentTime,
+    now: rawNow,
     ready: unlockSound,
     outputDelay: readOutputDelay,
-    startVoice: (hz, at, length) => startVoice(voices, hz, at, length),
-    stopVoice: (voice, at) => {
-      stopVoice(voices, voice, at);
+    startVoice: (request) => startVoice(voices, request),
+    stopVoice: (id, at) => {
+      voices.playing.get(id)?.synth.volume.rampTo(-Infinity, STEAL_FADE_SECONDS, at);
     },
-    silence: () => {
-      silenceVoices(voices);
+    setMasterVolume: (loudness, at) => {
+      voices.master.gain.setValueAtTime(loudness, at);
+    },
+    silence: (fadeSeconds) => silenceVoices(voices, fadeSeconds),
+    isUnlocked: () => getContext().state === 'running',
+    onUnlockChange: (listener) => {
+      getContext().on('statechange', listener);
     },
     dispose: () => {
       disposeVoices(voices);

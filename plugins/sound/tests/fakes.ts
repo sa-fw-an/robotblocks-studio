@@ -1,54 +1,150 @@
-import type { TimeApi } from '@rbs/plugin-api';
-import type { SoundOutput } from '../sound-output';
+import type {
+  Clock,
+  EngineApi,
+  PlainValue,
+  PluginApi,
+  ServiceName,
+  TimeApi,
+} from '@rbs/plugin-api';
+import type { SoundService } from '../services';
+import type { SoundOutput, VoiceRequest } from '../sound-output';
+import { makeSoundService } from '../sound-service';
 
-/** The instrument and volume of a plain test tone. The sound check plays every sound as a sine tone today. */
+/** The instrument and volume of a plain test tone. */
 export const TONE = { instrument: 'sound.sine', volume: 100 };
 
 type RecordedEvent =
-  | { kind: 'start'; voice: number; hz: number; at: number; length: number }
+  | ({ kind: 'start'; voice: number } & VoiceRequest)
   | { kind: 'stop'; voice: number; at: number }
-  | { kind: 'silence' }
+  | { kind: 'masterVolume'; loudness: number; at: number }
+  | { kind: 'silence'; fadeSeconds: number }
   | { kind: 'unlock' }
   | { kind: 'dispose' };
 
-// Records what the plugin asks of the audio device, so tests never touch real audio (12 §11).
-export function makeFakeOutput(): { output: SoundOutput; events: RecordedEvent[] } {
+/** A fake audio device: it records what the plugin asks of it, so tests never touch real audio (12 §11). */
+export type FakeOutput = {
+  output: SoundOutput;
+  events: RecordedEvent[];
+  clock: { now: number };
+  // Turns sound on or off, as a click or a phone call would.
+  setUnlocked(isOn: boolean): void;
+  // Ends the fade that the last silence started.
+  finishFade(): void;
+};
+
+// Whether sound is on, and who hears when that changes.
+function makeFakeUnlock() {
+  const listeners: (() => void)[] = [];
+  let isOn = false;
+  return {
+    isUnlocked: () => isOn,
+    onUnlockChange: (listener: () => void) => listeners.push(listener),
+    setUnlocked: (turnOn: boolean): void => {
+      isOn = turnOn;
+      for (const listener of listeners) listener();
+    },
+  };
+}
+
+export function makeFakeOutput(): FakeOutput {
   const events: RecordedEvent[] = [];
+  const clock = { now: 0 };
+  const { setUnlocked, ...unlock } = makeFakeUnlock();
   let nextVoice = 0;
+  let finishFade = (): void => undefined;
   const output: SoundOutput = {
-    now: () => 0,
+    now: () => clock.now,
     ready: () => {
       events.push({ kind: 'unlock' });
       return Promise.resolve(true);
     },
     outputDelay: () => 0,
-    startVoice(hz, at, length) {
-      const voice = nextVoice;
+    startVoice(request) {
+      events.push({ kind: 'start', voice: nextVoice, ...request });
       nextVoice += 1;
-      events.push({ kind: 'start', voice, hz, at, length });
-      return voice;
+      return nextVoice - 1;
     },
-    stopVoice(voice, at) {
-      events.push({ kind: 'stop', voice, at });
+    stopVoice: (voice, at) => events.push({ kind: 'stop', voice, at }),
+    setMasterVolume: (loudness, at) => events.push({ kind: 'masterVolume', loudness, at }),
+    silence(fadeSeconds) {
+      events.push({ kind: 'silence', fadeSeconds });
+      return new Promise((resolve) => {
+        finishFade = resolve;
+      });
     },
-    silence() {
-      events.push({ kind: 'silence' });
-    },
-    dispose() {
-      events.push({ kind: 'dispose' });
+    ...unlock,
+    dispose: () => events.push({ kind: 'dispose' }),
+  };
+  return {
+    output,
+    events,
+    clock,
+    setUnlocked,
+    finishFade: () => {
+      finishFade();
     },
   };
-  return { output, events };
 }
 
 // Clock time is run time + offset (07 §3.2). Tests move `clock.now` by hand.
-export function makeFakeTime(offset: number): { time: TimeApi; clock: { now: number } } {
-  const clock = { now: 0 };
-  const time: TimeApi = {
+function makeFakeTime(clock: { now: number }, offset: number): TimeApi {
+  return {
     now: () => clock.now,
     toClockTime: (runTime) => runTime + offset,
     provideClock: () => undefined,
     bookVisual: () => undefined,
   };
-  return { time, clock };
+}
+
+/** An engine api that records every hold. A hold ends when what it waits for is ready. */
+function makeFakeEngine(): { engine: EngineApi; holds: Promise<unknown>[] } {
+  const holds: Promise<unknown>[] = [];
+  const engine: EngineApi = {
+    trigger: () => undefined,
+    holdRunUntil(ready) {
+      holds.push(ready);
+      return ready.then(() => undefined);
+    },
+  };
+  return { engine, holds };
+}
+
+/** A plugin api whose services are the ones provided to it, with the given slot values in the project. */
+export function makeFakeApi(clock: { now: number }, slotValues: PlainValue[] = []) {
+  const provided = new Map<string, object>();
+  const clocks: Clock[] = [];
+  const { engine, holds } = makeFakeEngine();
+  const api: PluginApi = {
+    services: {
+      provide: (name, service) => provided.set(name, service),
+      get: <Service>(name: ServiceName<Service>): Service => {
+        const service = provided.get(name);
+        if (service === undefined) throw new Error(`No service called ${name}`);
+        // The test hands back the service provided under that name.
+        return service as Service;
+      },
+      find: () => undefined,
+    },
+    messages: { send: () => undefined, on: () => undefined },
+    settings: { read: (setting) => setting.default },
+    text: { find: (key) => key },
+    program: { read: notInTheseTests, apply: notInTheseTests, findSlotValues: () => slotValues },
+    engine,
+    time: { ...makeFakeTime(clock, 0), provideClock: (given) => clocks.push(given) },
+  };
+  return { api, holds, clocks, sound: () => api.services.get<SoundService>('sound') };
+}
+
+function notInTheseTests(): never {
+  throw new Error('The sound plugin never reads or changes the project');
+}
+
+/** The sound service on a fake output, with the plain test tone already loaded. */
+export async function makeTestSound(offset = 0) {
+  const fake = makeFakeOutput();
+  const { engine, holds } = makeFakeEngine();
+  const sound = makeSoundService(makeFakeTime(fake.clock, offset), engine, fake.output);
+  sound.registerInstrument(TONE.instrument, { kind: 'synth', synth: 'sine', hz: 440 });
+  await sound.load([TONE.instrument]);
+  return { ...fake, sound, holds };
 }

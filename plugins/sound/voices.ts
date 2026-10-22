@@ -1,0 +1,44 @@
+import { RELEASE_SECONDS } from './sound-output';
+
+// One limit for the whole app, so many threads can't make the audio crackle (07 §12.1).
+export const VOICE_LIMIT = 32;
+
+/** One sound the output is playing or will play. Times are clock times. */
+export type Voice = {
+  id: number;
+  channel: string;
+  start: number;
+  // When the sound's length ends and its fade-out begins.
+  end: number;
+};
+
+function fadedOutBy(voice: Voice): number {
+  return voice.end + RELEASE_SECONDS;
+}
+
+function oldestFirst(voices: Voice[]): Voice[] {
+  return voices.toSorted((first, second) => first.start - second.start);
+}
+
+/** The voices still sounding at clock time `at`, fading ones included. */
+export function soundingAt(voices: Voice[], at: number): Voice[] {
+  return voices.filter((voice) => voice.start <= at && fadedOutBy(voice) > at);
+}
+
+/** Forgets voices that have faded out by clock time `now`. */
+export function forgetFinished(voices: Voice[], now: number): Voice[] {
+  return voices.filter((voice) => fadedOutBy(voice) > now);
+}
+
+/** Which voice a new sound steals, in the order of 07 §12.1: fading, then same channel, then oldest. */
+export function pickVoiceToSteal(
+  sounding: Voice[],
+  channel: string,
+  at: number,
+): Voice | undefined {
+  const fading = sounding.filter((voice) => voice.end <= at);
+  const oldestFading = fading.toSorted((first, second) => first.end - second.end)[0];
+  if (oldestFading !== undefined) return oldestFading;
+  const byAge = oldestFirst(sounding);
+  return byAge.find((voice) => voice.channel === channel) ?? byAge[0];
+}

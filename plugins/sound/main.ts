@@ -1,30 +1,49 @@
 import { definePlugin } from '@rbs/plugin-api';
+import type { PluginApi } from '@rbs/plugin-api';
+import { instrumentSlot } from './instrument-slot';
+import { BUILT_IN_INSTRUMENTS, MIDDLE_C_HZ } from './instruments';
+import type { SoundService } from './services';
+import { SoundHint } from './sound-hint';
 import { makeSoundService } from './sound-service';
-import type { SoundCheckService } from './sound-service';
+import type { FullSoundService } from './sound-service';
+import { showWhileLoading, startSoundStatus } from './sound-status';
 import { makeToneOutput } from './tone-output';
+import { unlockOnTouch } from './unlock';
 
 // `stop` is handed no api, so this is its only way to reach what `start` made (03 §4.3).
 let letGoOfSound: (() => void) | undefined;
 
-function unlockOnFirstTouch(unlock: () => Promise<boolean>): () => void {
-  // Browsers start sound only during a click or key press; any one on the page will do (07 §11).
-  const listener = (): void => {
-    void unlock();
-  };
-  window.addEventListener('click', listener, { once: true });
-  window.addEventListener('keydown', listener, { once: true });
-  return () => {
-    window.removeEventListener('click', listener);
-    window.removeEventListener('keydown', listener);
-  };
+function addBuiltInInstruments(sound: SoundService): void {
+  for (const { name, synth } of BUILT_IN_INSTRUMENTS) {
+    sound.registerInstrument(`sound.${name}`, { kind: 'synth', synth, hz: MIDDLE_C_HZ });
+  }
+}
+
+function findSound(api: PluginApi): FullSoundService {
+  return api.services.get<FullSoundService>('sound');
+}
+
+// Every instrument the project names loads before run time 0 (07 §10.1).
+async function loadProjectInstruments(api: PluginApi): Promise<void> {
+  const sound = findSound(api);
+  // Play pressed during the Stop fade waits for the fade to end (07 §12.3).
+  await sound.untilQuiet();
+  const values = api.program.findSlotValues('sound.instrument');
+  const instruments = values.filter((value) => typeof value === 'string');
+  await showWhileLoading(api, sound.load(instruments));
 }
 
 export default definePlugin({
+  slotTypes: [instrumentSlot],
+  pieces: [{ name: 'hint', space: 'status.bar', order: 450, label: 'sound.hint', view: SoundHint }],
   start(api) {
     const output = makeToneOutput();
     api.time.provideClock(output);
-    api.services.provide('sound', makeSoundService(api.time, output));
-    const stopListening = unlockOnFirstTouch(() => output.ready());
+    const sound = makeSoundService(api.time, api.engine, output);
+    addBuiltInInstruments(sound);
+    api.services.provide('sound', sound);
+    startSoundStatus(api, output);
+    const stopListening = unlockOnTouch(output);
     letGoOfSound = () => {
       stopListening();
       output.dispose();
@@ -35,8 +54,9 @@ export default definePlugin({
     letGoOfSound = undefined;
   },
   run: {
+    prepare: loadProjectInstruments,
     stopped(api) {
-      api.services.get<SoundCheckService>('sound').silence();
+      findSound(api).silence();
     },
   },
 });
