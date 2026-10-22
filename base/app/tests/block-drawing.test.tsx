@@ -41,13 +41,13 @@ test('all six shapes draw as blocks with their labels and slot values', async ()
   expect(names).toEqual(
     expect.arrayContaining([
       'start',
-      'step + 1 2',
+      'step + left 1 right 2',
       'repeat 3',
-      'if and yes no',
+      'if and left yes right no',
       'stop',
       'forever',
-      '+ 1 2',
-      'and yes no',
+      '+ left 1 right 2',
+      'and left yes right no',
     ]),
   );
 });
@@ -63,8 +63,8 @@ test('every block is a page element with an SVG outline', async () => {
 test('a plugged-in value sits one level deeper than the block that holds it', async () => {
   await mountEditor(everyShape);
 
-  const step = findBlock('step + 1 2');
-  const plus = findBlock('+ 1 2');
+  const step = findBlock('step + left 1 right 2');
+  const plus = findBlock('+ left 1 right 2');
 
   expect(step.getAttribute('aria-level')).toBe('2');
   expect(plus.getAttribute('aria-level')).toBe('3');
@@ -97,7 +97,7 @@ test('block colours come only from the theme CSS variables', async () => {
 test('a holder with two mouths shows a label row for each mouth', async () => {
   await mountEditor(everyShape);
 
-  const ifElse = findBlock('if and yes no');
+  const ifElse = findBlock('if and left yes right no');
 
   const rows = [...ifElse.querySelectorAll('[data-words]')].map((row) =>
     row.getAttribute('data-words'),
@@ -107,7 +107,7 @@ test('a holder with two mouths shows a label row for each mouth', async () => {
 
 test('slot names never cover the block label', async () => {
   await mountEditor(everyShape);
-  const block = findBlock('and yes no');
+  const block = findBlock('and left yes right no');
   const width = parseFloat(block.style.width);
   const label = block.querySelector<HTMLElement>('.rbs-block-label');
   const names = [...block.querySelectorAll<HTMLElement>('.rbs-slot-name')];
