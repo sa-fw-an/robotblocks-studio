@@ -87,6 +87,22 @@ test('every setting has an English label, and every background choice a word', (
   }
 });
 
+// Comments may say what a sprite is for; code may not know it.
+function findCodeLinesNaming(word: RegExp): string[] {
+  const files = readdirSync(PLUGIN_FOLDER, { recursive: true, encoding: 'utf8' }).filter(
+    (file) => /\.tsx?$/.test(file) && !file.startsWith('tests') && !file.includes('node_modules'),
+  );
+  return files.flatMap((file) =>
+    readFileSync(new URL(file, PLUGIN_FOLDER), 'utf8')
+      .split('\n')
+      .filter((line) => !/^\s*(\/\/|\/\*\*|\*)/.test(line) && word.test(line)),
+  );
+}
+
+test('"Stage has no idea turtles exist": no stage code names turtles', () => {
+  expect(findCodeLinesNaming(/turtle/i)).toEqual([]);
+});
+
 test('stage gives the color value type and slot type', () => {
   expect(main.valueTypes?.map((type) => type.name)).toEqual(['color']);
   expect(main.slotTypes?.map((type) => [type.name, type.holds])).toEqual([
