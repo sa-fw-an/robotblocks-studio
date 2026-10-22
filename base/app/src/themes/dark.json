@@ -1,16 +1,17 @@
 {
   "ui": {
-    "bg": "#0E1014",
-    "panel": "#161920",
-    "border": "#2A2F38",
-    "text": "#E8EAEE",
-    "muted": "#A1A8B5",
-    "accent": "#60A5FA",
-    "focus": "#60A5FA",
-    "error": "#DC2626",
-    "warning": "#F59E0B",
-    "success": "#15803D",
-    "textOnColor": "#FFFFFF"
+    "bg": "#0E0F15",
+    "panel": "#16181F",
+    "border": "#282B36",
+    "text": "#E8E9F2",
+    "muted": "#B4B8C6",
+    "accent": "#8B93F8",
+    "focus": "#8B93F8",
+    "error": "#F08A7A",
+    "warning": "#F0C46B",
+    "success": "#56D6A0",
+    "textOnColor": "#0E0F15",
+    "shadow": "#0000005C"
   },
   "blockText": "#FFFFFF",
   "minimumContrast": 4.5,

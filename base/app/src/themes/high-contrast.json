@@ -10,7 +10,8 @@
     "error": "#FF6666",
     "warning": "#FFAA00",
     "success": "#00FF00",
-    "textOnColor": "#000000"
+    "textOnColor": "#000000",
+    "shadow": "#00000000"
   },
   "blockText": "#000000",
   "minimumContrast": 7,
