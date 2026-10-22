@@ -134,44 +134,49 @@ async function startWindowParts(options: WindowOptions) {
   return { kernel, program, project, run, userSettings, projectStorage, fakeEngine, fakeStorage };
 }
 
+type WindowParts = Awaited<ReturnType<typeof startWindowParts>>;
+
+// Everything the window is handed; the editor's spaces are plain words in these tests.
+function windowProps(parts: WindowParts, options: WindowOptions, openedPlugins: string[]) {
+  const { kernel, fakeEngine, fakeStorage } = parts;
+  return {
+    kernel,
+    messages: kernel.messages,
+    engine: fakeEngine.engine,
+    run: parts.run,
+    project: parts.project,
+    storage: fakeStorage.storage,
+    userSettings: parts.userSettings,
+    findText: options.findText ?? makeFindText(ENGLISH, ENGLISH),
+    wordsLanguage: options.wordsLanguage ?? 'en',
+    languages: { en: 'English' },
+    announcer: makeAnnouncer(),
+    projectStorage: parts.projectStorage,
+    examples: options.examples ?? [],
+    openPlugins: () => openedPlugins.push('plugins'),
+    saveStatus: <Words text="Saved" />,
+    notices: <Words text="notices" />,
+    palettes: <Words text="palettes" />,
+    workspace: <Words text="workspace" />,
+    isDragging: false,
+  };
+}
+
 /** Starts the sea plugin with the Kernel and draws the whole window around it. */
 export async function showWindow(options: WindowOptions = {}) {
   const parts = await startWindowParts(options);
-  const { kernel, program, project, run, userSettings, projectStorage, fakeEngine, fakeStorage } =
-    parts;
   const openedPlugins: string[] = [];
-  const announcer = makeAnnouncer();
-  render(
-    <AppWindow
-      kernel={kernel}
-      engine={fakeEngine.engine}
-      run={run}
-      project={project}
-      storage={fakeStorage.storage}
-      userSettings={userSettings}
-      findText={options.findText ?? makeFindText(ENGLISH, ENGLISH)}
-      wordsLanguage={options.wordsLanguage ?? 'en'}
-      languages={{ en: 'English' }}
-      announcer={announcer}
-      projectStorage={projectStorage}
-      examples={options.examples ?? []}
-      openPlugins={() => openedPlugins.push('plugins')}
-      saveStatus={<Words text="Saved" />}
-      notices={<Words text="notices" />}
-      palettes={<Words text="palettes" />}
-      workspace={<Words text="workspace" />}
-      isDragging={false}
-    />,
-  );
+  const props = windowProps(parts, options, openedPlugins);
+  render(<AppWindow {...props} />);
   return {
-    kernel,
-    program,
-    project,
-    userSettings,
-    projectStorage,
+    kernel: parts.kernel,
+    program: parts.program,
+    project: parts.project,
+    userSettings: parts.userSettings,
+    projectStorage: parts.projectStorage,
     openedPlugins,
-    announcer,
-    ...fakeEngine,
-    ...fakeStorage,
+    announcer: props.announcer,
+    ...parts.fakeEngine,
+    ...parts.fakeStorage,
   };
 }

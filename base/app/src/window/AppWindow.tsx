@@ -39,6 +39,8 @@ import './look.css';
 /** Everything the join hands the window: the base's parts, the words, and the editor's views. */
 export type AppWindowProps = {
   kernel: Pick<Kernel, 'registry' | 'apiFor' | 'plugins'>;
+  // The base's own messages, like `app.keyPressed`, go out here (09 §7.1).
+  messages: Pick<Kernel['messages'], 'send'>;
   // The run controls drive it, and the window shows its booked drawings on every screen frame (07 §5).
   engine: RunEngine & DrawingEngine;
   run: RunSource;
