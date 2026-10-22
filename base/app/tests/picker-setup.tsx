@@ -30,6 +30,8 @@ const NO_API: PluginApi = {
     holdRunUntil: notInThisTest,
     renderHeadless: notInThisTest,
     isRendering: notInThisTest,
+    status: notInThisTest,
+    listThreads: notInThisTest,
     record: notInThisTest,
   },
   time: {

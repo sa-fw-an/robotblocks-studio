@@ -1,4 +1,4 @@
-import type { PlainObject } from './plain-value';
+import type { PlainObject, PlainValue } from './plain-value';
 import type { BlockId } from './project';
 
 /** A thread's id: 1, 2, 3… in the order threads were made in this run, never reused (06 §4). */
@@ -10,6 +10,17 @@ export type ThreadInfo = {
   name: string;
   // The id of the top block of the stack this thread runs.
   stack: BlockId;
+};
+
+/** Whether a program is running now (06 §11). */
+export type RunState = 'stopped' | 'running' | 'paused';
+
+/** A running thread as the Status tool and ensemble see it (06 §5.1, 11 §6.1). */
+export type ThreadStatus = ThreadInfo & {
+  // The run time it has reached, in seconds.
+  time: number;
+  // A copy of each thread-memory field a plugin lists in `showInStatus`, by full name like `music.tempo`.
+  fields: Record<string, PlainValue>;
 };
 
 /** A plain value a block returns to cut a mouth short, like `'break'` or `{ return: 5 }` (06 §7.2). */

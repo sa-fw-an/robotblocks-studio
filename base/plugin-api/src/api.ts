@@ -6,6 +6,7 @@ import type { Project } from './project';
 import type { ServicesApi } from './services';
 import type { SettingsApi } from './settings';
 import type { SlotTypeName } from './slots';
+import type { RunState, ThreadStatus } from './thread';
 import type { TextApi } from './text';
 import type { TimeApi } from './time';
 import type { ToolsApi } from './tools';
@@ -30,6 +31,10 @@ export type EngineApi = {
   renderHeadless(project: Project, options?: RenderOptions): Promise<HeadlessRender>;
   /** True while a headless render runs blocks: a booking service then records each booking instead of playing or drawing it (07 §13.2). */
   isRendering(): boolean;
+  /** Whether the program is running, paused or stopped now. */
+  status(): RunState;
+  /** Every thread running now, with the fields plugins list in `showInStatus`, for the Status tool (11 §6.1). */
+  listThreads(): ThreadStatus[];
   /** Records a booking in the headless render that is running, by a full name this plugin owns, like `sound.note`. Throws outside one. */
   record(name: string, runTime: number, data: PlainValue): void;
 };

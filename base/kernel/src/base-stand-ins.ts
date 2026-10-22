@@ -17,6 +17,8 @@ export function makeBaseStandIns(): BaseParts {
       holdRunUntil: notJoinedYet,
       renderHeadless: notJoinedYet,
       isRendering: notJoinedYet,
+      status: notJoinedYet,
+      listThreads: notJoinedYet,
       record: notJoinedYet,
     },
     time: {

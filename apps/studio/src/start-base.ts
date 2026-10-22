@@ -73,6 +73,8 @@ function makeForwardingEngine(late: LateParts): BaseParts['engine'] {
     renderHeadless: (project, options) =>
       joined(late.engine).render(makeThrowawayProgram(late, project), options),
     isRendering: () => late.engine?.isRendering() ?? false,
+    status: () => late.engine?.status() ?? 'stopped',
+    listThreads: () => late.engine?.listThreads() ?? [],
     record: (name, runTime, data) => {
       joined(late.engine).record({ name, runTime, data });
     },

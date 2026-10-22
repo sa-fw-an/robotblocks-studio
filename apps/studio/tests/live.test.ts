@@ -25,6 +25,18 @@ test('a live run prints the same lines, in the same order, as a headless run', a
   expect(printedLines(heard)).toEqual(printedLines(headless.messages));
 });
 
+test('a plugin reads the run state and the running threads through its api', async () => {
+  const base = await startWithProject('two-counters.json');
+  const engine = base.kernel.apiFor('logic').engine;
+  expect(engine.status()).toBe('stopped');
+
+  await base.engine.play(1);
+  base.clock.advance(TICK_SECONDS);
+
+  expect(engine.status()).toBe('running');
+  expect(engine.listThreads().map((thread) => thread.name)).toEqual(['slow']);
+});
+
 test("a block's message reaches listeners with its run time", async () => {
   const base = await startWithProject('two-counters.json');
   const heard = hearMessages(base, 'logic.printed');

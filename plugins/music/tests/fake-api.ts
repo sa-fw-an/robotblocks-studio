@@ -24,6 +24,8 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
       holdRunUntil: () => Promise.resolve(),
       renderHeadless: () => Promise.reject(new Error('Music tests render nothing')),
       isRendering: () => false,
+      status: () => 'stopped',
+      listThreads: () => [],
       record: () => undefined,
     },
     time: {

@@ -134,6 +134,8 @@ function makeFakeEngine(): { engine: EngineApi; holds: Promise<unknown>[]; rende
     },
     renderHeadless: () => Promise.reject(new Error('Sound tests render nothing')),
     isRendering: () => render.isOn,
+    status: () => 'stopped',
+    listThreads: () => [],
     record: (name, runTime, data) => render.bookings.push({ name, runTime, data }),
   };
   return { engine, holds, render };

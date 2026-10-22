@@ -4,6 +4,7 @@ import type {
   EngineApi,
   ProgramApi,
   RenderOptions,
+  ThreadStatus,
   TimeApi,
 } from '@rbs/plugin-api';
 import { createEngineState } from './engine-state';
@@ -24,6 +25,7 @@ import type { EngineParts, LiveRun, RunStatus } from './live-run';
 import { dueRunTime } from './live-run';
 import { endThreadsOnRemovedBlocks } from './program-edits';
 import { holdRunUntil } from './run-hold';
+import { listThreads } from './thread-list';
 import {
   bookDrawing,
   bookHighlight,
@@ -54,6 +56,8 @@ export type Engine = {
   // The App calls this on every screen frame too: it shows every drawing that is due (07 §5).
   showDueDrawings(): void;
   time: TimeApi;
+  // Every thread of the live run, for the Status tool (11 §6.1).
+  listThreads(): ThreadStatus[];
   // A headless render of the project in `program`, a throwaway copy (06 §15, §16).
   render(program: ProgramApi, options?: RenderOptions): Promise<HeadlessResult>;
   // True only while a render runs blocks, so booking services know to record (07 §13.2).
@@ -167,6 +171,7 @@ export function createEngine(parts: EngineParts): Engine {
       showDueDrawings(live.visuals, dueRunTime(live));
     },
     time: makeTimeApi(live),
+    listThreads: () => listThreads(live.state),
     render: (program, options) => render(live, renders, program, options),
     isRendering: () => renders.running !== undefined,
     record: (booking) => {
