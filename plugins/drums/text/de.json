@@ -3,11 +3,7 @@
     "drum": "Trommel"
   },
   "sounds": {
-    "kick": "Basstrommel",
     "snare": "Snare",
-    "tom": "Tomtom",
-    "floor-tom": "Tomtom",
-    "bass-drum": "Basstrommel",
     "cup-drum": "Bechertrommel",
     "darbuka-drum": "Darbuka",
     "taiko": "Taiko",

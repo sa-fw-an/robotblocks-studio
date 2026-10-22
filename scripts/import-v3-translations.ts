@@ -73,7 +73,20 @@ function translateWords(
       translated[key] = words;
     }
   }
-  return translated;
+  return dropSharedWords(translated, english);
+}
+
+// Two choices side by side, like the palettes Rhythm and Meter, must not end up with the same words.
+function dropSharedWords(translated: Words, english: Words): Words {
+  const kept: Words = {};
+  for (const [key, words] of Object.entries(translated)) {
+    const isShared = Object.entries(translated).some(
+      ([otherKey, otherWords]) =>
+        typeof words === 'string' && otherWords === words && english[otherKey] !== english[key],
+    );
+    if (!isShared) kept[key] = words;
+  }
+  return kept;
 }
 
 // A block's label goes only with a name for each of its slots (09 §9.4), so a label without them is dropped.

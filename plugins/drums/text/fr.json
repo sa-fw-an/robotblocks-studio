@@ -3,11 +3,9 @@
     "drum": "Tambour"
   },
   "sounds": {
-    "kick": "grosse caisse",
     "snare": "caisse claire",
     "tom": "tom-tom",
     "floor-tom": "tom de sol",
-    "bass-drum": "grosse caisse",
     "cup-drum": "tambour en coupe",
     "darbuka-drum": "darbouka",
     "taiko": "taiko",
