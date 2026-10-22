@@ -50,3 +50,12 @@ test('the measuring canvas is on the page, so it takes the page language', () =>
 
   expect(document.body.querySelector('canvas')).not.toBeNull();
 });
+
+test('a rebuild makes a new measurer but no new canvas: the page keeps one', () => {
+  fakeCanvas([]);
+  makePageTextMeasurer();
+  makePageTextMeasurer();
+  makePageTextMeasurer();
+
+  expect(document.body.querySelectorAll('canvas')).toHaveLength(1);
+});

@@ -33,16 +33,20 @@ export type FakeOutput = {
   // Every recording asked for, in order, and the addresses that fail to load, as a missing file would.
   loadedUrls: string[];
   missingUrls: Set<string>;
+  // How long each recording lasts, in seconds. A recording not listed lasts 0 s.
+  recordingSeconds: Map<string, number>;
 };
 
 function makeFakeFiles() {
   const loadedUrls: string[] = [];
   const missingUrls = new Set<string>();
-  const loadSample = (url: string): Promise<void> => {
+  const recordingSeconds = new Map<string, number>();
+  const loadSample = (url: string): Promise<number> => {
     loadedUrls.push(url);
-    return missingUrls.has(url) ? Promise.reject(new Error(`No ${url}`)) : Promise.resolve();
+    if (missingUrls.has(url)) return Promise.reject(new Error(`No ${url}`));
+    return Promise.resolve(recordingSeconds.get(url) ?? 0);
   };
-  return { loadSample, loadedUrls, missingUrls };
+  return { loadSample, loadedUrls, missingUrls, recordingSeconds };
 }
 
 // Whether sound is on, and who hears when that changes.

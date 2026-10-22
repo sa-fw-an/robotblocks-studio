@@ -1,7 +1,7 @@
 import { readdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp, paletteBlock, workspace } from './app-page';
+import { openApp, openExample, paletteBlock, workspace } from './app-page';
 
 // How many plugin files the service worker keeps for offline use.
 function cachedPluginFiles(page: Page): Promise<number> {
@@ -29,14 +29,18 @@ function decodeInPage(address: string): Promise<number> {
     .then((recording) => recording.duration);
 }
 
-test('a recording loaded once still loads and decodes while offline', async ({ page, context }) => {
-  await openApp(page);
+// The first visit installs the service worker; from the next load on, it answers every request.
+async function reloadUnderServiceWorker(page: Page): Promise<void> {
   await page.evaluate(() => navigator.serviceWorker.ready);
-  // The first visit installs the service worker; from the next load on, it answers every request.
   await page.reload();
   await expect
     .poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null))
     .toBe(true);
+}
+
+test('a recording loaded once still loads and decodes while offline', async ({ page, context }) => {
+  await openApp(page);
+  await reloadUnderServiceWorker(page);
   const address = pianoAddress();
   expect(await page.evaluate(decodeInPage, address)).toBeGreaterThan(1);
 
@@ -60,4 +64,46 @@ test('after one visit, the app reloads and runs its plugins while offline', asyn
   await expect(workspace(page)).toBeVisible();
   await expect(paletteBlock(page, 'repeat 4')).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+// The shell was about 1.1 MB before the 2.3 MB of examples came: room to grow, not to take them in again.
+const SHELL_BUDGET_BYTES = 1.5 * 1024 * 1024;
+
+// What the service worker keeps up front: the address and size of every file in its shell cache.
+function readShellCache(page: Page) {
+  return page.evaluate(async () => {
+    const shellName = (await caches.keys()).find((name) => name.includes('-shell'));
+    if (shellName === undefined) return [];
+    const shell = await caches.open(shellName);
+    const requests = await shell.keys();
+    return Promise.all(
+      requests.map(async (request) => {
+        const answer = await shell.match(request);
+        return { address: request.url, bytes: (await answer?.arrayBuffer())?.byteLength ?? 0 };
+      }),
+    );
+  });
+}
+
+test('the shell the service worker keeps up front has no examples, and stays small', async ({
+  page,
+}) => {
+  await openApp(page);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+
+  const shell = await readShellCache(page);
+
+  expect(shell.length).toBeGreaterThan(0);
+  expect(shell.filter((file) => file.address.includes('/assets/examples/'))).toEqual([]);
+  expect(shell.reduce((total, file) => total + file.bytes, 0)).toBeLessThan(SHELL_BUDGET_BYTES);
+});
+
+test('an example opened once opens again while offline', async ({ page, context }) => {
+  await openApp(page);
+  await reloadUnderServiceWorker(page);
+  await openExample(page, 'Frere Jacques');
+
+  await context.setOffline(true);
+  await page.reload();
+  await openExample(page, 'Frere Jacques');
 });

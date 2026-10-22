@@ -191,7 +191,8 @@
       "title": "Ejemplos",
       "close": "Cerrar Ejemplos",
       "intro": "Elige un ejemplo para abrir una copia como proyecto nuevo.",
-      "missingBlocks": "Algunos de sus bloques aún no están en la aplicación"
+      "missingBlocks": "Algunos de sus bloques aún no están en la aplicación",
+      "openFailed": "No se pudo abrir este ejemplo. Comprueba que tienes conexión e inténtalo de nuevo."
     },
     "openReport": {
       "label": "Lo que cambiamos al abrir",

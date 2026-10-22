@@ -37,6 +37,8 @@ type SoundState = {
   loaded: Map<string, InstrumentSource>;
   // Each instrument's load, so two asks for one instrument fetch its files once.
   loading: Map<string, Promise<boolean>>;
+  // How long each loaded recording lasts, in seconds.
+  recordingSeconds: Map<string, number>;
   voices: Voice[];
   // How many instruments are loading mid-run. Until none are, bookings wait in `waiting`.
   loadsMidRun: number;
@@ -82,7 +84,9 @@ function loadOne(state: SoundState, instrument: string): Promise<boolean> {
     state.loaded.set(instrument, source ?? FALLBACK);
     return Promise.resolve(source !== undefined);
   }
-  const files = filesOf(source).map((url) => state.output.loadSample(url));
+  const files = filesOf(source).map((url) =>
+    state.output.loadSample(url).then((seconds) => state.recordingSeconds.set(url, seconds)),
+  );
   return Promise.all(files).then(
     () => {
       state.loaded.set(instrument, source);
@@ -139,14 +143,21 @@ function makeRoom(state: SoundState, channel: string, start: number, end: number
   state.voices = state.voices.filter((voice) => voice !== stolen);
 }
 
+// An unpitched recording, like a gong, plays to its end however short its booking is.
+function soundingSeconds(state: SoundState, sound: VoiceSound, length: number): number {
+  if (sound.kind !== 'unpitched-sample') return length;
+  return Math.max(length, state.recordingSeconds.get(sound.url) ?? 0);
+}
+
 // `start` is a clock time.
 function bookAt(state: SoundState, sound: Untimed<Sound>, start: number): void {
   const { channel, volume, defaultVolume, ...voice } = sound;
   const length = Math.max(voice.length, SHORTEST_SECONDS);
-  makeRoom(state, channel, start, start + length);
+  const end = start + soundingSeconds(state, voice.sound, length);
+  makeRoom(state, channel, start, end);
   const loudness = toLoudness(volume, defaultVolume);
   const id = state.output.startVoice({ ...voice, at: start, length, loudness });
-  state.voices.push({ id, channel, start, end: start + length });
+  state.voices.push({ id, channel, start, end });
 }
 
 function bookNow(state: SoundState, { at, ...sound }: Sound): void {
@@ -207,6 +218,7 @@ function makeState(time: TimeApi, engine: EngineApi, output: SoundOutput): Sound
     registered: new Map(),
     loaded: new Map(),
     loading: new Map(),
+    recordingSeconds: new Map(),
     voices: [],
     loadsMidRun: 0,
     waiting: [],

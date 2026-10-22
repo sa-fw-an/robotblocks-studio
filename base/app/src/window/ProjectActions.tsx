@@ -68,6 +68,7 @@ function ExamplesDialog(props: ProjectDialogProps) {
         examples={props.examples}
         storage={props.storage}
         findText={findText}
+        announcer={props.announcer}
         onOpened={() => {
           close();
           props.closeSettings();

@@ -114,6 +114,34 @@ test("v3's plus joining words becomes a placeholder, since our plus adds only nu
   expect(unsupported).toEqual(new Map([['plus', 1]]));
 });
 
+test("v3's tuplet with a worked-out count becomes a placeholder that keeps its blocks", () => {
+  const { project, unsupported } = convert([
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, 'tuplet2', 0, 0, [0, 2, 5, null, null]],
+    [2, 'plus', 0, 0, [1, 3, 4]],
+    [3, ['number', { value: 1 }], 0, 0, [2]],
+    [4, ['number', { value: 2 }], 0, 0, [2]],
+    [5, ['number', { value: 8 }], 0, 0, [1]],
+  ]);
+
+  expect(project.blocks.b1).toEqual({
+    name: 'v3.tuplet2',
+    slots: { arg1: { block: 'b2' }, arg2: 8 },
+  });
+  expect(unsupported).toEqual(new Map([['tuplet2', 1]]));
+});
+
+test("v3's empty tuplet becomes our tuplet with no mouth saved", () => {
+  const { project } = convert([
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, 'tuplet2', 0, 0, [0, 2, 3, null, null]],
+    [2, ['number', { value: 1 }], 0, 0, [1]],
+    [3, ['number', { value: 8 }], 0, 0, [1]],
+  ]);
+
+  expect(project.blocks.b1).toEqual({ name: 'music.tuplet', slots: { value: '1/8' } });
+});
+
 test("an example page's escaped project code is read, and a recording of the turtle is left out", () => {
   const code = '[[0,[&quot;start&quot;,{}],0,0,[null,null,null]],[1,4,[0,&quot;penup&quot;]]]';
   const page = `<html><div class="code" id="codeBlock">${code}</div></html>`;

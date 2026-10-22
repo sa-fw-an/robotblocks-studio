@@ -100,6 +100,7 @@ type WindowOptions = {
   contents?: PluginContents;
   stored?: Record<string, PlainValue>;
   findText?: FindText;
+  wordsLanguage?: string;
   examples?: readonly ExampleProject[];
 };
 
@@ -149,6 +150,7 @@ export async function showWindow(options: WindowOptions = {}) {
       storage={fakeStorage.storage}
       userSettings={userSettings}
       findText={options.findText ?? makeFindText(ENGLISH, ENGLISH)}
+      wordsLanguage={options.wordsLanguage ?? 'en'}
       languages={{ en: 'English' }}
       announcer={announcer}
       projectStorage={projectStorage}

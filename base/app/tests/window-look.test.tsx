@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { makeFindText } from '../src/index';
 import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
-import { BASE_LANGUAGES } from '../src/window/languages';
+import { loadBaseWords } from '../src/window/languages';
 import { makePseudoLanguage } from '../src/window/pseudo-languages';
 import { addStart, SEA_WORDS, showWindow } from './window-setup';
 import { fakePhoneScreen } from './window-fakes';
@@ -66,6 +66,14 @@ test('the page language follows the language setting', async () => {
   expect(document.documentElement.dir).toBe('ltr');
 });
 
+test('the page language is the language the words are in, while a newly chosen one loads', async () => {
+  matchOnly([]);
+
+  await showWindow({ wordsLanguage: 'de' });
+
+  expect(document.documentElement.lang).toBe('de');
+});
+
 test('"A pseudo-language with reversed word order lays out correctly"', async () => {
   fakePhoneScreen();
   const english = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
@@ -85,7 +93,7 @@ test('"A pseudo-language with reversed word order lays out correctly"', async ()
 test('"A right-to-left language lays out correctly": Arabic puts the page right to left, in Arabic words', async () => {
   matchOnly([]);
   const english = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
-  const arabic = makeLanguageFiles(BASE_LANGUAGES.ar ?? {}, {});
+  const arabic = makeLanguageFiles(await loadBaseWords('ar'), {});
   const findText = makeFindText(arabic, english);
 
   await showWindow({ findText });

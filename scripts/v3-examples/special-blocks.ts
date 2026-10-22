@@ -178,11 +178,17 @@ function rhythm(conversion: Conversion, block: V3Block): Made {
   return { id: ourId(block), nextDock };
 }
 
+function isPlugged(value: Plain | undefined): boolean {
+  return typeof value === 'object' && value !== null;
+}
+
 // v3's tuplet fits the notes inside into a number of notes of one value, like 1 × 1/8.
+// Our tuplet's value is one fraction, so a worked-out count or value can't fit it.
 function tuplet(conversion: Conversion, block: V3Block): Made {
   const [countDock = null, bottomDock = null, insideDock = null, nextDock = null] = docksOf(block);
   const count = slotValue(conversion, countDock, '');
   const bottom = slotValue(conversion, bottomDock, '');
+  if (isPlugged(count) || isPlugged(bottom)) return placeholder(conversion, block, true);
   const isFixed = typeof count === 'number' && typeof bottom === 'number';
   const inside = convertChain(conversion, insideDock);
   addBlock(conversion, ourId(block), {
