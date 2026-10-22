@@ -54,8 +54,10 @@ export type TemperamentChoice = { name: string; base: number };
 /** An `invert` around a pitch, in semitones from C0: even, odd (around the half step above) or by scale steps. */
 export type Inversion = { center: number; style: 'even' | 'odd' | 'scalar' };
 
-/** An action that starts as a helper thread on every beat or every note of this thread (11 §5.5). */
-export type BeatHook = { every: 'beat' | 'note'; action: string };
+/** An action that starts as a helper thread on every beat or note of this thread, on one beat of each bar, or on the weak beats (11 §5.5). */
+export type BeatHook =
+  | { every: 'beat' | 'note' | 'weak-beat'; action: string }
+  | { every: 'strong-beat'; beat: number; action: string };
 
 /** Music's memory for one thread: its place in the music, its sound, and the note it is building (11 §5.5). */
 export type MusicThreadMemory = {

@@ -728,5 +728,20 @@
   "bar-count": {
     "label": "bar count",
     "help": "The number of the bar this turtle is in, from 1. It is 0 during a pickup."
+  },
+  "on-strong-beat": {
+    "label": "on strong beat",
+    "slots": {
+      "beat": "beat",
+      "action": "do"
+    },
+    "help": "Runs the action at the start of this beat of every bar while this turtle plays, like beat 1."
+  },
+  "on-weak-beat": {
+    "label": "on weak beat do",
+    "slots": {
+      "action": "action"
+    },
+    "help": "Runs the action at the start of every beat except beat 1, and except beats an on strong beat block has picked."
   }
 }

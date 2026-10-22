@@ -6,6 +6,7 @@ import {
   subtractFractions,
 } from '@rbs/plugin-api';
 import type { BlockCtx, BlockId, Fraction, MayPause } from '@rbs/plugin-api';
+import { beatOfBar } from './bar-place';
 import { secondsAt } from './beat-time';
 import musicMemory from './memory';
 import type { BeatHook, HelperStart, Meter, MusicThreadMemory, TempoStretch } from './memory';
@@ -25,12 +26,24 @@ function findActionStack(ctx: BlockCtx, name: string): BlockId | undefined {
   return found?.id;
 }
 
+// The beat of the bar a strong-beat hook waits for, or 0 for every other hook.
+function strongBeatOf(hook: BeatHook): number {
+  return hook.every === 'strong-beat' ? hook.beat : 0;
+}
+
+function isSameHook(first: BeatHook, second: BeatHook): boolean {
+  return (
+    first.every === second.every &&
+    first.action === second.action &&
+    strongBeatOf(first) === strongBeatOf(second)
+  );
+}
+
 /** Records a beat hook in this thread's music memory. Setting the same one twice keeps one (11 §5.5). */
 export function addBeatHook(ctx: BlockCtx, hook: BeatHook): void {
   if (findActionStack(ctx, hook.action) === undefined) ctx.fail('noAction', { name: hook.action });
   const hooks = ctx.memory(musicMemory).beatHooks;
-  const isSet = hooks.some((other) => other.every === hook.every && other.action === hook.action);
-  if (!isSet) hooks.push(hook);
+  if (!hooks.some((other) => isSameHook(other, hook))) hooks.push(hook);
 }
 
 function isBefore(first: Fraction, second: Fraction): boolean {
@@ -46,14 +59,36 @@ function firstBeatFrom(place: Fraction, pickup: Fraction, beatValue: Fraction): 
   return Math.ceil(beats.top / beats.bottom);
 }
 
-// The run time of every beat that starts inside the note, counted exactly from the end of the pickup (07 §7).
-function beatTimes(note: NoteSpan, pickup: Fraction): number[] {
+/** A beat that starts inside a note: its run time, and its beat of the bar (0 in the pickup). */
+type Beat = { time: number; beatOfBar: number };
+
+// Every beat that starts inside the note, counted exactly from the end of the pickup (07 §7).
+function beatsInside(note: NoteSpan, pickup: Fraction): Beat[] {
   const { beatValue } = note.meter;
-  const times: number[] = [];
+  const beats: Beat[] = [];
   for (let beat = firstBeatFrom(note.before, pickup, beatValue); ; beat++) {
     const place = addFractions(pickup, multiplyFractions(makeFraction(beat, 1), beatValue));
-    if (!isBefore(place, note.after)) return times;
-    times.push(secondsAt(note.stretch, place));
+    if (!isBefore(place, note.after)) return beats;
+    beats.push({
+      time: secondsAt(note.stretch, place),
+      beatOfBar: beatOfBar(place, pickup, note.meter),
+    });
+  }
+}
+
+// As in v3, a weak beat is any beat but the first of the bar that has no strong-beat hook of its own.
+function hookTimes(hook: BeatHook, note: NoteSpan, beats: Beat[], strongBeats: number[]) {
+  switch (hook.every) {
+    case 'note':
+      return [secondsAt(note.stretch, note.before)];
+    case 'beat':
+      return beats.map((beat) => beat.time);
+    case 'strong-beat':
+      return beats.filter((beat) => beat.beatOfBar === hook.beat).map((beat) => beat.time);
+    case 'weak-beat':
+      return beats
+        .filter((beat) => beat.beatOfBar > 1 && !strongBeats.includes(beat.beatOfBar))
+        .map((beat) => beat.time);
   }
 }
 
@@ -63,15 +98,14 @@ export function findHelperStarts(
   thread: MusicThreadMemory,
   note: NoteSpan,
 ): HelperStart[] {
+  if (thread.beatHooks.length === 0) return [];
+  const beats = beatsInside(note, thread.pickup);
+  const strongBeats = thread.beatHooks.map(strongBeatOf);
   const starts: HelperStart[] = [];
   for (const hook of thread.beatHooks) {
     const stack = findActionStack(ctx, hook.action);
     if (stack === undefined) continue;
-    const times =
-      hook.every === 'note'
-        ? [secondsAt(note.stretch, note.before)]
-        : beatTimes(note, thread.pickup);
-    for (const time of times) starts.push({ time, stack });
+    for (const time of hookTimes(hook, note, beats, strongBeats)) starts.push({ time, stack });
   }
   return starts.toSorted((first, second) => first.time - second.time);
 }
