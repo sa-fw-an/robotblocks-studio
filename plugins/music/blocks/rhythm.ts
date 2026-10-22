@@ -1,12 +1,8 @@
 import { defineBlock } from '@rbs/plugin-api';
-import { addPitch } from '../add-pitch';
 import { noteValueSlot } from '../block-slots';
-import musicMemory from '../memory';
-import { noteLength } from '../note-length';
 import { noteValueOrFail } from '../note-value';
-import { FIRST_PITCH } from '../pitch-names';
-import { emptyNote, playNote } from '../play-note';
 import { playerForBlock } from '../player';
+import { playRhythmNotes } from '../rhythm-notes';
 
 // v3 plays at most 128 notes from one rhythm block.
 const MOST_NOTES = 128;
@@ -25,18 +21,8 @@ export default defineBlock({
     },
     value: noteValueSlot('1/4'),
   },
-  // As v3's rhythm: notes of one value on sol 4, or the drum `set-drum` picked. Swing changes them; dots don't, and no beat hook starts.
+  // As v3's rhythm: swing changes its notes, but dots and tuplets around it don't.
   *run(ctx, { count, value }) {
-    const noteValue = noteValueOrFail(ctx, value);
-    const player = playerForBlock(ctx);
-    const thread = ctx.memory(musicMemory);
-    const hooks = thread.beatHooks;
-    thread.beatHooks = [];
-    for (let played = 0; played < count; played++) {
-      const built = { ...emptyNote(noteLength(thread, noteValue)), beforeSwing: noteValue };
-      addPitch(player.settings, thread, built, FIRST_PITCH);
-      yield* playNote(player, built);
-    }
-    thread.beatHooks = hooks;
+    yield* playRhythmNotes(playerForBlock(ctx), count, noteValueOrFail(ctx, value));
   },
 });

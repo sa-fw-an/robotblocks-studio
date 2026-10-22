@@ -7,6 +7,7 @@ import noteValue from '../blocks/note-value';
 import pitch from '../blocks/pitch';
 import onEveryNote from '../blocks/on-every-note';
 import rhythm from '../blocks/rhythm';
+import simpleTuplet from '../blocks/simple-tuplet';
 import swing from '../blocks/swing';
 import waitBeats from '../blocks/wait-beats';
 import { makeFakeWorld, mouthOf, runBlock, runInside } from './fake-world';
@@ -117,4 +118,17 @@ test('rhythm starts no beat hooks, as v3 rhythm notes never fire them', () => {
   runBlock(note, world, { value: '1/4' });
 
   expect(world.started.map((started) => started.runTime)).toEqual([4 / 3]);
+});
+
+test('simple tuplet plays that many notes in one value, as v3 simple tuplet: 3 in a 1/2 are 1/6 each', () => {
+  const world = makeFakeWorld();
+
+  runBlock(simpleTuplet, world, { count: 3, value: '1/2' });
+
+  expect(world.sent.map((sent) => sent.data)).toMatchObject([
+    { pitches: ['sol 4'], noteValue: '1/6' },
+    { pitches: ['sol 4'], noteValue: '1/6' },
+    { pitches: ['sol 4'], noteValue: '1/6' },
+  ]);
+  expect(world.now).toBe(2 * QUARTER_SECONDS);
 });

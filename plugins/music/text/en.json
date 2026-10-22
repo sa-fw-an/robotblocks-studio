@@ -907,5 +907,13 @@
       "value": "value"
     },
     "help": "Each note inside visits the pitch this many semitones away and comes back: note, neighbour, note."
+  },
+  "simple-tuplet": {
+    "label": "simple tuplet",
+    "slots": {
+      "count": "notes",
+      "value": "value"
+    },
+    "help": "Plays this many notes on sol 4 in the time of one value: 3 in a 1/2 makes triplets."
   }
 }
