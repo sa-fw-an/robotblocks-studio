@@ -1,10 +1,8 @@
 import type { Score, ScoreKey, ScorePart } from '../score/services';
 import { noteElements, xmlText } from './musicxml-notes';
 
-const XML_HEAD = [
-  '<?xml version="1.0" encoding="UTF-8" standalone="no"?>',
-  '<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">',
-];
+// No DOCTYPE: its address would be a link outside the app, and notation programs know the file by its root element (10 §4).
+const XML_HEAD = '<?xml version="1.0" encoding="UTF-8"?>';
 // The modes MusicXML names. Others are written as the major or minor key that gives their signature.
 const MUSICXML_MODES = [
   'major',
@@ -92,7 +90,7 @@ function partListEntry(part: ScorePart, index: number): string {
 /** Writes a score as a MusicXML 4.0 file, which notation programs like MuseScore open (11 §6.2). */
 export function writeMusicXml(score: Score): string {
   const lines = [
-    ...XML_HEAD,
+    XML_HEAD,
     '<score-partwise version="4.0">',
     `  <work><work-title>${xmlText(score.title)}</work-title></work>`,
     '  <identification><encoding><software>RobotBlocks Studio</software></encoding></identification>',
