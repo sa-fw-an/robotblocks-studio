@@ -1,4 +1,5 @@
 import { useStore } from 'zustand';
+import { isRightToLeft } from '../reading-direction';
 import type { BlockEditor } from './block-editor';
 import { BlockPicture } from './block-parts';
 
@@ -8,12 +9,15 @@ export function DragGhost(props: { editor: BlockEditor }) {
   const drag = useStore(editor.workspace, (state) => state.drag);
   const zoom = useStore(editor.workspace, (state) => state.camera.zoom);
   if (drag === undefined) return null;
-  const left = drag.pointer.x - drag.grab.x * zoom;
+  // Mirrored, the ghost hangs to the left of its top-right corner, like the workspace's blocks (08 §4.3).
+  const isMirrored = isRightToLeft(editor.elements.workspace);
+  const across = isMirrored ? -zoom : zoom;
+  const corner = drag.pointer.x - drag.grab.x * across;
   const top = drag.pointer.y - drag.grab.y * zoom;
   return (
     <div
       className={drag.isOverTrash ? 'rbs-ghost is-over-trash' : 'rbs-ghost'}
-      style={{ transform: `translate(${left}px, ${top}px) scale(${zoom})` }}
+      style={{ transform: `translate(${corner}px, ${top}px) scale(${across}, ${zoom})` }}
       aria-hidden="true"
       data-testid="drag-ghost"
     >
