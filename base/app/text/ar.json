@@ -68,7 +68,9 @@
     "moveCancelled": "أُلغي التحريك",
     "deleted": "تم حذف {block}",
     "undid": "تم التراجع: {label}",
-    "redid": "تمت الإعادة: {label}"
+    "redid": "تمت الإعادة: {label}",
+    "failed": "مشكلة في {block}: {problem}",
+    "cut": "تم قص {block}"
   },
   "window": {
     "languageName": "العربية",
@@ -168,7 +170,8 @@
       "myProjects": "مشاريعي…",
       "saveToFile": "احفظ في ملف",
       "close": "أغلق «مشاريعي»",
-      "plugins": "الإضافات والإعدادات الجاهزة…"
+      "plugins": "الإضافات والإعدادات الجاهزة…",
+      "shortcuts": "اختصارات لوحة المفاتيح"
     },
     "openReport": {
       "label": "ما غيّرناه عند الفتح",
@@ -186,7 +189,122 @@
     "stageFullScreen": "ملء الشاشة",
     "stageLeaveFullScreen": "الخروج من ملء الشاشة",
     "stageHide": "أخفِ المسرح",
-    "stageMoveHelp": "أزرار الأسهم تحرك المسرح. Shift مع أزرار الأسهم يغير حجمه."
+    "stageMoveHelp": "أزرار الأسهم تحرك المسرح. Shift مع أزرار الأسهم يغير حجمه.",
+    "spaceWithOneBlock": "{space}، كتلة واحدة",
+    "spaceWithBlocks": "{space}، {count} كتل",
+    "shortcuts": {
+      "title": "اختصارات لوحة المفاتيح",
+      "close": "إغلاق اختصارات لوحة المفاتيح",
+      "keys": "المفاتيح",
+      "action": "يفعل",
+      "groups": {
+        "app": "في كل مكان",
+        "editor": "الكتل",
+        "moving": "نقل كتلة"
+      },
+      "rows": {
+        "playOrStop": {
+          "keys": "مسافة",
+          "action": "تشغيل أو إيقاف"
+        },
+        "play": {
+          "keys": "Ctrl/Cmd Enter",
+          "action": "تشغيل"
+        },
+        "escape": {
+          "keys": "Escape",
+          "action": "إغلاق المفتوح، أو الإيقاف"
+        },
+        "undo": {
+          "keys": "Ctrl/Cmd Z",
+          "action": "تراجع"
+        },
+        "redo": {
+          "keys": "Ctrl/Cmd Shift Z, Ctrl Y",
+          "action": "إعادة"
+        },
+        "spaces": {
+          "keys": "F6, Shift F6",
+          "action": "الانتقال إلى الجزء التالي أو السابق من النافذة"
+        },
+        "help": {
+          "keys": "?",
+          "action": "مساعدة الكتلة المحددة"
+        },
+        "upDown": {
+          "keys": "↓, ↑",
+          "action": "الكتلة التالية أو السابقة"
+        },
+        "inside": {
+          "keys": "→",
+          "action": "الدخول إلى كتلة"
+        },
+        "outside": {
+          "keys": "←",
+          "action": "الخروج إلى الكتلة التي تحتويها"
+        },
+        "homeEnd": {
+          "keys": "Home, End",
+          "action": "أول أو آخر كتلة في الكومة"
+        },
+        "stacks": {
+          "keys": "Ctrl/Cmd ↓, Ctrl/Cmd ↑",
+          "action": "الكومة التالية أو السابقة"
+        },
+        "enter": {
+          "keys": "Enter",
+          "action": "فتح منتقي الخانة، أو حمل كتلة"
+        },
+        "run": {
+          "keys": "R",
+          "action": "تشغيل هذه الكومة"
+        },
+        "delete": {
+          "keys": "Delete, Backspace",
+          "action": "حذف الكتلة"
+        },
+        "menu": {
+          "keys": "Shift F10, مفتاح القائمة",
+          "action": "قائمة الكتلة"
+        },
+        "palettes": {
+          "keys": "P",
+          "action": "الذهاب إلى اللوحات"
+        },
+        "search": {
+          "keys": "/",
+          "action": "البحث في اللوحات"
+        },
+        "pan": {
+          "keys": "Alt + الأسهم",
+          "action": "تحريك العرض"
+        },
+        "clipboard": {
+          "keys": "Ctrl/Cmd C, X, V, D",
+          "action": "نسخ، قص، لصق، تكرار"
+        },
+        "zoom": {
+          "keys": "Ctrl/Cmd Alt +, −, 0",
+          "action": "تكبير، تصغير، العودة إلى 100%"
+        },
+        "fitAll": {
+          "keys": "Shift 1",
+          "action": "إظهار كل الكتل (الرئيسية)"
+        },
+        "chooseSpot": {
+          "keys": "الأسهم",
+          "action": "اختيار مكان الكتلة"
+        },
+        "drop": {
+          "keys": "Enter",
+          "action": "إفلاتها هناك"
+        },
+        "cancel": {
+          "keys": "Escape",
+          "action": "إعادتها كما كانت"
+        }
+      }
+    }
   },
   "storage": {
     "myProjects": "مشاريعي",

@@ -1,4 +1,6 @@
 import type { KeyboardEvent } from 'react';
+import type { BlockId } from '@rbs/plugin-api';
+import { makeAccessState } from './access-state';
 import type { AccessState, KeyboardMove } from './access-state';
 import { findNextFocus } from './block-tree';
 import type { Focus, FocusStep } from './block-tree';
@@ -46,6 +48,24 @@ function deleteBlock(state: AccessState, focus: Focus): void {
   state.announcer.announce(fillWords(state.findText('access.deleted'), { block: name }));
 }
 
+// Cut takes the blocks below too, as copy does, so focus goes up or out, never down (08 §8).
+function cutBlocks(state: AccessState, focus: Focus): void {
+  const name = nameBlock(state.reading, focus.block);
+  const nextFocus =
+    findNextFocus(state.tree, focus, 'up') ?? findNextFocus(state.tree, focus, 'outside');
+  state.actions.cutBlocks(focus.block);
+  state.view.setState({ focus: nextFocus });
+  state.announcer.announce(fillWords(state.findText('access.cut'), { block: name }));
+}
+
+// With the keyboard, a duplicate goes straight into move mode (08 §8). Its spots are found in the project with the copy.
+async function duplicateIntoMove(state: AccessState, block: BlockId): Promise<void> {
+  const copy = await state.actions.duplicateBlocks(block);
+  if (copy === undefined) return;
+  const withCopy = makeAccessState(state, state.source.read(), state.moveStore);
+  startMove(withCopy, { kind: 'blocks', top: copy });
+}
+
 // Enter on a slot opens its picker. A slot holding a Value has no picker: Enter goes to the Value (08 §11.3).
 function enterSlot(state: AccessState, block: string, slot: string): void {
   const inside = findNextFocus(state.tree, { block, slot }, 'inside');
@@ -59,9 +79,9 @@ function enterSlot(state: AccessState, block: string, slot: string): void {
   state.view.setState({ openPicker: { block, slot } });
 }
 
-type BlockKey = 'enter' | 'delete' | 'run' | 'menu' | 'palettes';
+type BlockKey = 'enter' | 'delete' | 'run' | 'menu' | 'help' | 'cut' | 'duplicate' | 'palettes';
 
-// Keys pressed without Ctrl, Cmd or Alt (08 §13.3).
+// Keys pressed without Ctrl, Cmd or Alt (08 §13.3). `?` is the app's help key (09 §11.1).
 const PLAIN_KEYS: Record<string, BlockKey> = {
   Enter: 'enter',
   Delete: 'delete',
@@ -70,30 +90,47 @@ const PLAIN_KEYS: Record<string, BlockKey> = {
   R: 'run',
   p: 'palettes',
   P: 'palettes',
+  '?': 'help',
 };
+
+// Keys pressed with Ctrl or Cmd (08 §13.3).
+const COMMAND_KEYS: Record<string, BlockKey> = { x: 'cut', d: 'duplicate' };
 
 function readBlockKey(event: KeyboardEvent): BlockKey | undefined {
   if (event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey)) return 'menu';
-  if (event.ctrlKey || event.metaKey || event.altKey) return undefined;
+  if (event.altKey) return undefined;
+  if (event.ctrlKey || event.metaKey) return COMMAND_KEYS[event.key.toLowerCase()];
   return PLAIN_KEYS[event.key];
 }
 
-function doBlockKey(state: AccessState, key: Exclude<BlockKey, 'palettes'>, focus: Focus): void {
-  switch (key) {
-    case 'enter':
-      if (focus.slot === undefined) startMove(state, { kind: 'blocks', top: focus.block });
-      else enterSlot(state, focus.block, focus.slot);
-      return;
-    case 'delete':
-      if (focus.slot === undefined) deleteBlock(state, focus);
-      return;
-    case 'run':
-      state.actions.runStack(state.places.get(focus.block)?.stackTop ?? focus.block);
-      return;
-    case 'menu':
-      state.actions.openBlockMenu(focus.block);
-  }
-}
+// What each key does to the focused block or slot. A slot can't be deleted, cut or duplicated on its own.
+const BLOCK_KEY_ACTIONS: Record<
+  Exclude<BlockKey, 'palettes'>,
+  (state: AccessState, focus: Focus) => void
+> = {
+  enter: (state, focus) => {
+    if (focus.slot === undefined) startMove(state, { kind: 'blocks', top: focus.block });
+    else enterSlot(state, focus.block, focus.slot);
+  },
+  delete: (state, focus) => {
+    if (focus.slot === undefined) deleteBlock(state, focus);
+  },
+  cut: (state, focus) => {
+    if (focus.slot === undefined) cutBlocks(state, focus);
+  },
+  duplicate: (state, focus) => {
+    if (focus.slot === undefined) void duplicateIntoMove(state, focus.block);
+  },
+  run: (state, focus) => {
+    state.actions.runStack(state.places.get(focus.block)?.stackTop ?? focus.block);
+  },
+  menu: (state, focus) => {
+    state.actions.openBlockMenu(focus.block);
+  },
+  help: (state, focus) => {
+    state.actions.showHelp(focus.block);
+  },
+};
 
 // Gives back true when the key was one of ours.
 function doNavigateKey(state: AccessState, event: KeyboardEvent): boolean {
@@ -112,7 +149,7 @@ function doNavigateKey(state: AccessState, event: KeyboardEvent): boolean {
     if (nextFocus !== undefined) state.view.setState({ focus: nextFocus });
     return true;
   }
-  if (key !== undefined) doBlockKey(state, key, focus);
+  if (key !== undefined) BLOCK_KEY_ACTIONS[key](state, focus);
   return key !== undefined;
 }
 

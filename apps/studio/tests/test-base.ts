@@ -79,6 +79,7 @@ export async function startTestBase(
     readUserValues: () => settings.userValues ?? {},
     clock,
     timer: clock,
+    announce: () => undefined,
     reportError: (error) => errors.push(error),
   });
   return { ...base, clock, errors };

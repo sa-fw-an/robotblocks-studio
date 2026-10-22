@@ -11,6 +11,7 @@ import {
   makeOpenReport,
   showDueVisuals,
 } from '@rbs/app';
+import type { Announcer } from '@rbs/app';
 import {
   openBrowserDatabase,
   readUserSettings,
@@ -70,8 +71,26 @@ async function startStorage(
   return storage;
 }
 
+function startPluginSet(
+  first: PluginSetView,
+  storage: AppParts['storage'],
+  storedSettings: AppParts['userSettings'],
+) {
+  return makePluginSet({
+    first,
+    userSettings: storedSettings,
+    // The rebuild stops the run itself; waiting changes are saved first (10 §7.2).
+    beforeRebuild: () => storage.flush(),
+    afterRebuild: () => void keepLoadedFilesOffline(),
+  });
+}
+
 // Everything the app root needs once the base has started. Storage opens the last project here.
-async function startParts(first: PluginSetView, opened: Opened): Promise<AppParts> {
+async function startParts(
+  first: PluginSetView,
+  opened: Opened,
+  announcer: Announcer,
+): Promise<AppParts> {
   const base = first.base;
   const source = connectProgram(base.program, base.kernel.messages);
   const otherTab = makeOtherTabWarning();
@@ -80,13 +99,7 @@ async function startParts(first: PluginSetView, opened: Opened): Promise<AppPart
   const offer = makePluginOffer(base.kernel.messages, () => base.program.read());
   const storage = await startStorage(base, opened, { source, otherTab });
   const storedSettings = await loadUserSettings(storage.appStorage);
-  const pluginSet = makePluginSet({
-    first,
-    userSettings: storedSettings,
-    // The rebuild stops the run itself; waiting changes are saved first (10 §7.2).
-    beforeRebuild: () => storage.flush(),
-    afterRebuild: () => void keepLoadedFilesOffline(),
-  });
+  const pluginSet = startPluginSet(first, storage, storedSettings);
   return {
     pluginSet,
     source,
@@ -94,7 +107,7 @@ async function startParts(first: PluginSetView, opened: Opened): Promise<AppPart
     userSettings: withPresetUnderneath(storedSettings, pluginSet),
     run: connectRunSource(base, pluginSet),
     view: makeEditorView(),
-    announcer: makeAnnouncer(),
+    announcer,
     otherTab,
     openReport,
     offer,
@@ -127,6 +140,8 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   const preset = findPreset(choice.presetId ?? DEFAULT_PRESET_ID);
   // The timer is made before the base and the editor state after it, so a tick finds the state here.
   const started: { parts?: AppParts } = {};
+  // Made before the base, so plugins can speak from their start (09 §13.1).
+  const announcer = makeAnnouncer();
   const base = await startBase({
     catalog,
     chosen: choosePlugins(preset, choice.changes),
@@ -136,6 +151,9 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
     timer: makeAppTimer(() => {
       showHiddenTabVisuals(started.parts);
     }),
+    announce: (words, loudness) => {
+      announcer.announce(words, loudness);
+    },
     reportError: (error) => {
       window.reportError(error);
     },
@@ -143,6 +161,7 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   const parts = await startParts(
     { base, preset, changes: choice.changes },
     { database, channelName },
+    announcer,
   );
   started.parts = parts;
   createRoot(rootElement).render(

@@ -22,6 +22,8 @@ type BaseSetup = PluginChoice & {
   readUserValues: () => Readonly<Record<string, PlainValue>>;
   clock: Clock;
   timer: WakeUpTimer;
+  // The app's one screen-reader announcer, which plugins speak through (09 §13.1).
+  announce: BaseParts['announce'];
   reportError: (error: Error) => void;
 };
 
@@ -57,6 +59,7 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
   return {
     // Until the App hands over its words, a key stands in for its words, as when a word is missing (09 §9.2).
     findText: (fullKey) => late.findText?.(fullKey) ?? fullKey,
+    announce: setup.announce,
     readSetting: (fullName, setting) =>
       readJoinedSetting(fullName, setting, {
         userValues: setup.readUserValues(),

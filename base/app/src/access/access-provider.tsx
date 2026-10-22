@@ -4,9 +4,8 @@ import type { ReactNode, RefObject } from 'react';
 import { useStore } from 'zustand';
 import type { Project } from '@rbs/plugin-api';
 import type { ProjectSource } from '../project-source';
-import { makeMoveStore } from './access-state';
+import { makeAccessState, makeMoveStore } from './access-state';
 import type { AccessParts, AccessState, MoveStore } from './access-state';
-import { mapPlaces, sortStacks } from './block-places';
 import { findFirstBlock } from './block-tree';
 import type { Focus } from './block-tree';
 import { fillWords } from '../window/language-files';
@@ -22,23 +21,6 @@ type AccessContextValue = {
 };
 
 const AccessContext = createContext<AccessContextValue | undefined>(undefined);
-
-function makeState(parts: AccessParts, project: Project, moveStore: MoveStore): AccessState {
-  const findBlock = (fullName: string) => parts.lookUp(fullName)?.definition;
-  const places = mapPlaces(project, findBlock);
-  const stackNumbers = new Map(
-    sortStacks(project.stacks).map((stack, index) => [stack.top, index + 1]),
-  );
-  return {
-    ...parts,
-    project,
-    places,
-    stackNumbers,
-    moveStore,
-    tree: { project, places, findBlock },
-    reading: { project, findText: parts.findText, lookUp: parts.lookUp },
-  };
-}
 
 // Any change ends move mode, because its spots were worked out for the old project.
 function listenToProject(parts: AccessParts, moveStore: MoveStore): () => void {
@@ -68,7 +50,10 @@ export function AccessProvider({ parts, children }: { parts: AccessParts; childr
   const focus = useStore(parts.view, (view) => view.focus);
   const treeElement = useRef<HTMLElement>(null);
   const hasFocusInside = useRef(false);
-  const state = useMemo(() => makeState(parts, project, moveStore), [parts, project, moveStore]);
+  const state = useMemo(
+    () => makeAccessState(parts, project, moveStore),
+    [parts, project, moveStore],
+  );
   useEffect(() => listenToProject(parts, moveStore), [parts, moveStore]);
 
   const firstBlock = findFirstBlock(project);

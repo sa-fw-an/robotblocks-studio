@@ -55,7 +55,7 @@ test('the name list makes a new name from typed text', () => {
 test('the name list refuses a blank new name', () => {
   const calls = renderPicker(NameList, { value: 'box', quickPicks: ['box'] });
   fireEvent.submit(screen.getByRole('textbox', { name: 'New name' }));
-  expect(screen.getByRole('alert').textContent).toBe("This can't be empty.");
+  expect(screen.getByText("This can't be empty.")).toBeDefined();
   expect(calls.commits).toEqual([]);
 });
 

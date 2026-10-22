@@ -1,4 +1,5 @@
 import type { PlainValue } from '@rbs/plugin-api';
+import { useAccess } from '../access/access-provider';
 import type { SlotPlace } from '../editor-view';
 import { PickerHost } from '../pickers/picker-host';
 import type { ScreenBox } from '../pickers/picker-place';
@@ -31,12 +32,14 @@ function commitSlot(
 /** The picker for the open slot, from the slot type's picker, next to the slot (08 §11). */
 export function SlotPicker(props: { editor: BlockEditor }) {
   const { editor } = props;
+  const { announcer } = useAccess().state;
   return (
     <PickerHost
       view={editor.view}
       source={editor.source}
       registry={editor.registry}
       findText={editor.findText}
+      announcer={announcer}
       apiFor={editor.apiFor}
       findSlotBox={(place) => findSlotBox(editor, place)}
       onCommit={(place, before, after) => {

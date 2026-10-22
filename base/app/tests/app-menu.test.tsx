@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import english from '../text/en.json' with { type: 'json' };
-import { makeFindText } from '../src/index';
+import { makeAnnouncer, makeFindText } from '../src/index';
 import { AppMenu } from '../src/window/AppMenu';
 import { startStorage } from './storage-base';
 
@@ -13,7 +13,14 @@ afterEach(cleanup);
 async function showMenu(openPlugins = () => undefined) {
   const started = await startStorage();
   await started.storage.openLastProject();
-  render(<AppMenu storage={started.storage} findText={findText} openPlugins={openPlugins} />);
+  render(
+    <AppMenu
+      storage={started.storage}
+      findText={findText}
+      announcer={makeAnnouncer()}
+      openPlugins={openPlugins}
+    />,
+  );
   return started;
 }
 
@@ -43,6 +50,19 @@ test('My projects opens as a dialog, and Escape closes it and gives focus back',
   expect(wasLeftForOthers).toBe(false);
   expect(screen.queryByRole('dialog', { name: 'My Projects' })).toBeNull();
   expect(document.activeElement).toBe(menuButton);
+});
+
+test('Keyboard shortcuts in the app menu lists the keys in groups, in a dialog that takes focus', async () => {
+  await showMenu();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Keyboard shortcuts' }));
+
+  const dialog = screen.getByRole('dialog', { name: 'Keyboard shortcuts' });
+  const blocks = within(dialog).getByRole('table', { name: 'Blocks' });
+  expect(within(blocks).getByRole('row', { name: 'Alt + arrow keys Move the view' })).toBeDefined();
+  expect(within(dialog).getAllByRole('table')).toHaveLength(3);
+  expect(document.activeElement).toBe(dialog);
 });
 
 test('Plugins and presets in the app menu opens the plugins screen (09 §5)', async () => {

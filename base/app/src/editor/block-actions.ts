@@ -36,12 +36,12 @@ export function deleteBlocks(editor: BlockEditor, block: BlockId, justThis: bool
   putInTrash(editor.trash, item);
 }
 
-/** Copies a block and the blocks below it, or just the block, as a new stack beside it (08 §8). */
+/** Copies a block and the blocks below it, or just the block, as a new stack beside it. Gives back the copy's top block (08 §8). */
 export async function duplicateBlocks(
   editor: BlockEditor,
   block: BlockId,
   justThis: boolean,
-): Promise<void> {
+): Promise<BlockId | undefined> {
   const project = editor.source.read();
   const copied = justThis ? withoutBlocksBelow(project, block) : project;
   const from = findBlockPosition(editor, block);
@@ -51,7 +51,9 @@ export async function duplicateBlocks(
     at,
     'editor.steps.duplicate',
   );
-  if (step !== undefined) editor.source.apply(step);
+  if (step === undefined) return undefined;
+  editor.source.apply(step);
+  return step.focus[0];
 }
 
 /** Copies a block and the blocks below it to the system clipboard, so it pastes in other tabs too (08 §8). */
