@@ -1,6 +1,7 @@
 import type { Fraction, PluginMemory } from '@rbs/plugin-api';
 import type { PitchValue } from './pitch-names';
 import type { Key } from './scales';
+import { DEFAULT_VOLUME } from './settings';
 
 /** A run of notes at one tempo. Seconds are worked out fresh from its start, so they never drift (07 §6.3). */
 export type TempoStretch = { seconds: number; wholeNotes: Fraction; bpm: number };
@@ -81,7 +82,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     key: null,
     movableDo: null,
     instrument: null,
-    volume: 50,
+    volume: DEFAULT_VOLUME,
     crescendo: 0,
     vibrato: null,
     staccato: null,

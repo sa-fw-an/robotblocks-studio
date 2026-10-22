@@ -55,11 +55,16 @@ export default definePlugin({
     startStage(api);
   },
   run: {
+    // Every run, a clicked stack too, gets ready first, so a finished headless run never hides the next one.
+    prepare(api) {
+      findStage(api).headless = null;
+      return Promise.resolve();
+    },
     reset(api, run) {
       const stage = findStage(api);
       // A headless run has no screen, so the stage books nothing in it (06 §16).
-      stage.isHeadless = run.isHeadless;
-      if (!run.isHeadless) resetStage(stage, api.settings.read(keepDrawingSetting));
+      if (run.isHeadless) stage.headless = { middle: { x: 0, y: 0 } };
+      else resetStage(stage, api.settings.read(keepDrawingSetting));
     },
   },
 });

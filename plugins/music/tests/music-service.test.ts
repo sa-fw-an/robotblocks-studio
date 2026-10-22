@@ -40,13 +40,21 @@ test('a drum inside a note plays as a hit at the note time, for the note length'
 
 test('A drum outside a note: plays as a 1/4 note, and the thread waits for it', () => {
   const world = makeFakeWorld();
+
+  runToEnd(musicFor(world).playDrum(world.ctx, 'drums.snare'));
+
+  expect(world.sound.hits).toMatchObject([{ instrument: 'drums.snare', at: 0, length: 2 / 3 }]);
+  expect(world.now).toBe(2 / 3);
+});
+
+test("a drum outside a note is reported on the calling block's thread, at its run time", () => {
+  const world = makeFakeWorld();
   const { api, sent } = makeFakeApi({ sound: world.sound });
 
   runToEnd(makeMusicService(api).playDrum(world.ctx, 'drums.snare'));
 
-  expect(world.sound.hits).toMatchObject([{ instrument: 'drums.snare', at: 0, length: 2 / 3 }]);
-  expect(world.now).toBe(2 / 3);
-  expect(sent).toEqual(['music.notePlayed']);
+  expect(sent).toEqual([]);
+  expect(world.sent).toMatchObject([{ name: 'music.notePlayed', runTime: 0 }]);
 });
 
 test('set drum for pitches makes every pitch play that drum, and gives back the one it replaced', () => {
