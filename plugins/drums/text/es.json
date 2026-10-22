@@ -37,7 +37,11 @@
     "slap": "manotazo",
     "splash": "platillo splash",
     "bubbles": "burbujas",
-    "raindrop": "gota de lluvia"
+    "raindrop": "gota de lluvia",
+    "cat": "gato",
+    "cricket": "grillo",
+    "dog": "perro",
+    "duck": "pato"
   },
   "play-drum": {
     "label": "tambor",

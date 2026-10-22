@@ -13,6 +13,7 @@ import type { Recording } from './stage-page';
 
 // Three voices of 14 notes, at 240 beats a minute: about 8 seconds.
 const NOTES_IN_ROUND = 3 * 14;
+const OSCILLATORS_PER_NOTE = 2;
 const ROUND_TIMEOUT_MS = 20_000;
 // A line shows on the first screen frame at or after its time, so a little after the note starts.
 const EARLIEST_PAINT_SECONDS = -0.005;
@@ -45,11 +46,19 @@ function isEveryPluginFileKept(page: Page): Promise<boolean> {
   });
 }
 
+// The round plays the electronic synth, v3's AM synth: each note starts two oscillators at the
+// same time, its tone and the wave that shapes it. Sorted, each pair sits side by side.
+function oneStartPerNote(oscillatorStarts: number[]): number[] {
+  const sorted = oscillatorStarts.toSorted((first, second) => first - second);
+  return sorted.filter((_start, index) => index % OSCILLATORS_PER_NOTE === 0);
+}
+
 async function playRound(page: Page): Promise<Recording> {
   await openTestProject(page, 'frere-jacques-round.json');
   await page.getByRole('button', { name: 'Play' }).click();
   await waitForRunToEnd(page, ROUND_TIMEOUT_MS);
-  return readRecording(page);
+  const recording = await readRecording(page);
+  return { ...recording, noteStarts: oneStartPerNote(recording.noteStarts) };
 }
 
 test('the 12 §7 demo, a turtle round: Drawing and notes line up (visual and sound bookings share the same times).', async ({

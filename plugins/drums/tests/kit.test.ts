@@ -1,10 +1,13 @@
+import { existsSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { expect, test } from 'vitest';
 import contents from '../main';
 import { startDrums } from './start-drums';
 
 const drumSlotType = contents.slotTypes?.[0];
+const SAMPLES_FOLDER = new URL('../samples/', import.meta.url);
 
-test('starting adds the full kit and the noises to the sound service as synths, with no samples', async () => {
+test("starting adds v3's full kit, animals too, as recordings, then the noises as synths", async () => {
   const { record } = await startDrums();
 
   expect(record.registered.map((instrument) => instrument.name)).toEqual([
@@ -31,11 +34,34 @@ test('starting adds the full kit and the noises to the sound service as synths, 
     'drums.splash',
     'drums.bubbles',
     'drums.raindrop',
+    'drums.cat',
+    'drums.cricket',
+    'drums.dog',
+    'drums.duck',
     'drums.white-noise',
     'drums.pink-noise',
     'drums.brown-noise',
   ]);
-  for (const instrument of record.registered) expect(instrument.source.kind).toBe('synth');
+  const kinds = record.registered.map((instrument) => instrument.source.kind);
+  expect(kinds).toEqual([...Array<string>(27).fill('unpitched-sample'), 'synth', 'synth', 'synth']);
+});
+
+test('every kit sound plays a recording that is a file in samples/, and every file there is used', async () => {
+  const { record } = await startDrums();
+  const urls = record.registered.flatMap(({ source }) =>
+    source.kind === 'unpitched-sample' ? [source.url] : [],
+  );
+
+  for (const url of urls) expect(existsSync(fileURLToPath(url))).toBe(true);
+  const files = readdirSync(SAMPLES_FOLDER).filter((file) => file.endsWith('.mp3'));
+  expect(files.map((file) => new URL(file, SAMPLES_FOLDER).href).sort()).toEqual(urls.sort());
+});
+
+test("kit sounds keep v3's default volumes, so volume 50 plays the gong at 70", async () => {
+  const { record } = await startDrums();
+  const gong = record.registered.find((instrument) => instrument.name === 'drums.gong');
+
+  expect(gong?.source).toMatchObject({ defaultVolume: 70 });
 });
 
 test('before Play, the drums typed into drum slots are loaded with sound.load()', async () => {

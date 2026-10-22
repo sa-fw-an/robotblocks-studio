@@ -38,8 +38,8 @@ function makeSoundApi() {
   const fake = makeFakeOutput();
   const { api } = makeFakeApi(fake.clock);
   const sound = makeSoundService(api.time, api.engine, fake.output);
-  for (const { name, synth } of BUILT_IN_INSTRUMENTS) {
-    sound.registerInstrument(`sound.${name}`, { kind: 'synth', synth, hz: 262 });
+  for (const { name, source } of BUILT_IN_INSTRUMENTS) {
+    sound.registerInstrument(`sound.${name}`, source);
   }
   void sound.load(sound.listInstruments());
   api.services.provide('sound', sound);
@@ -90,8 +90,9 @@ test('picking an instrument plays a note on it, through the sound service', asyn
   const { events } = showPicker('sound.piano');
   fireEvent.click(screen.getByRole('button', { name: 'families.wind' }));
   fireEvent.click(screen.getByRole('button', { name: 'instruments.flute' }));
-  await Promise.resolve();
-  expect(events).toMatchObject([{ kind: 'start', synth: 'triangle' }]);
+  await vi.waitFor(() => {
+    expect(events).toMatchObject([{ kind: 'start', sound: { kind: 'sample' } }]);
+  });
   expect(typedTexts.at(-1)).toBe('flute');
 });
 

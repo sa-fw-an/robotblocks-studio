@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 const PREVIEW_PORT = 4173;
 const STATIC_PORT = 4174; // the plain static server for the subfolder checks (10 §4)
-const OTHER_BROWSER_TESTS = /(sound-check|music-round|drawing|presets)\.test/;
+const OTHER_BROWSER_TESTS = /(sound-check|every-sound|music-round|drawing|presets)\.test/;
 
 export default defineConfig({
   testDir: 'apps/studio/e2e',

@@ -37,7 +37,11 @@
     "slap": "صفعة",
     "splash": "رذاذ",
     "bubbles": "فقاعات",
-    "raindrop": "قطرة مطر"
+    "raindrop": "قطرة مطر",
+    "cat": "قطة",
+    "cricket": "صرصور الليل",
+    "dog": "كلب",
+    "duck": "بطة"
   },
   "play-drum": {
     "label": "طبل",
