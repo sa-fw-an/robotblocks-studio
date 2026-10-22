@@ -1,16 +1,9 @@
 import { useEffect, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
+import { ARROW_MOVES, ARROW_STEP } from './arrow-steps';
 import { followDrag } from './follow-drag';
 import { keepInside } from './stage-card-place';
 import type { AreaSize, CardPlace } from './stage-card-place';
-
-const KEY_STEP = 16;
-const KEY_MOVES: Record<string, { x: number; y: number }> = {
-  ArrowLeft: { x: -1, y: 0 },
-  ArrowRight: { x: 1, y: 0 },
-  ArrowUp: { x: 0, y: -1 },
-  ArrowDown: { x: 0, y: 1 },
-};
 
 type CardMoveParts = {
   card: HTMLElement | null;
@@ -40,10 +33,10 @@ function measurePlace(card: HTMLElement): CardPlace {
 
 // Arrow keys move the card; Shift and arrow keys make it wider or narrower (09 §4.1).
 function placeAfterKey(start: CardPlace, event: KeyboardEvent): CardPlace | undefined {
-  const move = KEY_MOVES[event.key];
+  const move = ARROW_MOVES[event.key];
   if (move === undefined) return undefined;
-  if (event.shiftKey) return { ...start, width: start.width + (move.x + move.y) * KEY_STEP };
-  return { ...start, x: start.x + move.x * KEY_STEP, y: start.y + move.y * KEY_STEP };
+  if (event.shiftKey) return { ...start, width: start.width + (move.x + move.y) * ARROW_STEP };
+  return { ...start, x: start.x + move.x * ARROW_STEP, y: start.y + move.y * ARROW_STEP };
 }
 
 // When the workspace gets smaller, the card is pushed back inside it; the remembered place stays for later (09 §4.1).
