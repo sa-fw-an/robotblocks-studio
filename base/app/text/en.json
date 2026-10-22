@@ -183,10 +183,17 @@
     "project": {
       "newProject": "New project",
       "myProjects": "My projects…",
+      "examples": "Examples…",
       "saveToFile": "Save to a file",
       "close": "Close My Projects",
       "plugins": "Plugins and presets…",
       "shortcuts": "Keyboard shortcuts"
+    },
+    "examples": {
+      "title": "Examples",
+      "close": "Close Examples",
+      "intro": "Pick an example to open a copy of it as a new project.",
+      "missingBlocks": "Some of its blocks aren't in the app yet"
     },
     "shortcuts": {
       "title": "Keyboard shortcuts",
