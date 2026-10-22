@@ -8,19 +8,77 @@
 }
 
 .rbs-palette-bar {
-  width: 17rem;
+  flex: none;
   overflow: auto;
   background: var(--ui-panel);
   border-inline-end: 1px solid var(--ui-border);
+  /* A thin, quiet scrollbar that doesn't pull the eye from the blocks. */
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ui-text) 22%, transparent) transparent;
 }
 
-/* Folded, the palette bar is a thin strip with just its button (09 §3.3). */
+/* PaletteSpace.tsx sets the bar's width. Its end edge is a thin line to drag, wider to grab than it looks. */
+.rbs-palette-resizer {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: 0;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+/* The grab area reaches mostly into the workspace, so it leaves the bar's scrollbar free. */
+.rbs-palette-resizer::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -4px;
+  width: 16px;
+}
+
+.rbs-palette-resizer::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -1px;
+  width: 2px;
+}
+
+.rbs-palette-resizer:hover::after,
+.rbs-palette-resizer:active::after {
+  background: var(--ui-accent);
+}
+
+.rbs-palette-resizer:focus-visible {
+  outline: none;
+}
+
+.rbs-palette-resizer:focus-visible::after {
+  inset-inline-start: -2px;
+  width: 4px;
+  background: var(--ui-focus);
+}
+
+/* Folded, the palette bar is a thin strip with just its button (09 §3.3).
+   The button's edge lines up with the search box's edge below it. */
 .rbs-palette-fold {
-  margin: 0.25rem;
+  margin: 4px 8px 0;
 }
 
 .rbs-palette-bar[data-closed] {
+  position: relative;
+  z-index: 3;
   width: auto;
+  /* So the button's tip can show past the thin strip, over the workspace. */
+  overflow: visible;
+}
+
+/* The fold button's tip shows beside it, toward the workspace, not over the search box. */
+.rbs-icon-button.rbs-palette-fold[data-tip]:hover::after,
+.rbs-icon-button.rbs-palette-fold[data-tip]:focus-visible::after {
+  top: 50%;
+  inset-inline-start: calc(100% + 0.25rem);
+  translate: 0 -50%;
 }
 
 .rbs-palette-bar[data-closed] .rbs-palettes {
@@ -79,12 +137,8 @@
   font-weight: 700;
 }
 
-/* Tablet: a narrower palette bar and smaller card leave room for blocks (09 §4). */
+/* Tablet: a smaller card leaves room for blocks; the palette bar starts narrower too (palette-width.ts, 09 §4). */
 @media (max-width: 1023px) {
-  .rbs-palette-bar {
-    width: 13rem;
-  }
-
   .rbs-stage-card {
     width: min(22rem, 50%);
   }

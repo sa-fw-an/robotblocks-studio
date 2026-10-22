@@ -40,6 +40,7 @@ export function SlotPicker(props: { editor: BlockEditor }) {
       registry={editor.registry}
       findText={editor.findText}
       announcer={announcer}
+      measureText={editor.measureText}
       apiFor={editor.apiFor}
       findSlotBox={(place) => findSlotBox(editor, place)}
       onCommit={(place, before, after) => {

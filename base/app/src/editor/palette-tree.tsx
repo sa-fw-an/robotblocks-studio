@@ -16,6 +16,11 @@ export function paletteKey(palette: PaletteLook): string {
   return `palette:${palette.fullName}`;
 }
 
+/** True for a palette's tree row name, not a plugin's or a block's. */
+export function isPaletteKey(key: string): boolean {
+  return key.startsWith('palette:');
+}
+
 function blockKey(palette: PaletteLook, fullName: string): string {
   return `block:${palette.fullName}/${fullName}`;
 }

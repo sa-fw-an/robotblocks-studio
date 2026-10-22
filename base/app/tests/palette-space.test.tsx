@@ -27,3 +27,86 @@ test('a folded palette bar stays folded the next time the window opens', async (
 
   expect(paletteSpace().dataset.closed).toBe('true');
 });
+
+test('the palette button’s tip and icon say what a press does: hide the palettes, or show them', async () => {
+  await showWindow();
+  const button = within(paletteSpace()).getByRole('button', { name: 'Palettes' });
+  expect(button.dataset.tip).toBe('Hide palettes');
+  expect(button.querySelector('.rbs-icon-hidePalettes')).not.toBeNull();
+
+  fireEvent.click(button);
+  expect(button.dataset.tip).toBe('Show palettes');
+  expect(button.querySelector('.rbs-icon-showPalettes')).not.toBeNull();
+});
+
+const MOUSE = { pointerId: 1, pointerType: 'mouse', button: 0 };
+
+function paletteEdge(): HTMLElement {
+  return screen.getByRole('separator', { name: 'Palette bar width' });
+}
+
+test('the palette bar starts 256 px wide, with an edge that says its width', async () => {
+  await showWindow();
+
+  expect(paletteSpace().style.width).toBe('256px');
+  expect(paletteEdge().getAttribute('aria-orientation')).toBe('vertical');
+  expect(paletteEdge().getAttribute('aria-valuenow')).toBe('256');
+});
+
+test('the arrow keys widen and narrow the palette bar, and the width is remembered for this user', async () => {
+  const { written } = await showWindow();
+
+  fireEvent.keyDown(paletteEdge(), { key: 'ArrowRight' });
+  expect(paletteSpace().style.width).toBe('272px');
+  expect(written.at(-1)).toEqual(['app.paletteBarWidth', 272]);
+
+  fireEvent.keyDown(paletteEdge(), { key: 'ArrowLeft' });
+  expect(paletteEdge().getAttribute('aria-valuenow')).toBe('256');
+});
+
+test('right to left, the bar sits on the right, so the left arrow widens it', async () => {
+  await showWindow();
+  // The window sets the page's direction from its language, so this test sets it after.
+  document.documentElement.dir = 'rtl';
+
+  fireEvent.keyDown(paletteEdge(), { key: 'ArrowLeft' });
+  document.documentElement.dir = '';
+
+  expect(paletteSpace().style.width).toBe('272px');
+});
+
+test('dragging the edge resizes the bar as it moves, and stores only where the drag ends', async () => {
+  const { written } = await showWindow();
+
+  fireEvent.pointerDown(paletteEdge(), { ...MOUSE, clientX: 256 });
+  fireEvent.pointerMove(paletteEdge(), { ...MOUSE, clientX: 300 });
+  expect(paletteSpace().style.width).toBe('300px');
+  expect(written).toEqual([]);
+
+  fireEvent.pointerUp(paletteEdge(), { ...MOUSE, clientX: 320 });
+  expect(written).toEqual([['app.paletteBarWidth', 320]]);
+});
+
+test('the palette bar stays between its narrowest and widest', async () => {
+  await showWindow({ stored: { 'app.paletteBarWidth': 9999 } });
+  expect(paletteSpace().style.width).toBe('440px');
+
+  fireEvent.pointerDown(paletteEdge(), { ...MOUSE, clientX: 440 });
+  fireEvent.pointerMove(paletteEdge(), { ...MOUSE, clientX: 0 });
+  expect(paletteSpace().style.width).toBe('200px');
+});
+
+test('a double-click on the edge puts the bar back to its starting width', async () => {
+  const { written } = await showWindow({ stored: { 'app.paletteBarWidth': 320 } });
+  expect(paletteSpace().style.width).toBe('320px');
+
+  fireEvent.doubleClick(paletteEdge());
+  expect(paletteSpace().style.width).toBe('256px');
+  expect(written.at(-1)).toEqual(['app.paletteBarWidth', null]);
+});
+
+test('a folded palette bar has no edge to drag', async () => {
+  await showWindow({ stored: { 'app.paletteBarClosed': true } });
+
+  expect(screen.queryByRole('separator')).toBeNull();
+});
