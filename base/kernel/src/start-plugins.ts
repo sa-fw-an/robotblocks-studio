@@ -49,6 +49,8 @@ export type Kernel = {
   };
   /** Stops every plugin, in reverse load order, and removes everything they added (03 §11.2). */
   stopPlugins(): void;
+  /** Stops every plugin, then loads a new set. The base's listeners stay. Use the new Kernel from then on (03 §11.2). */
+  rebuild(chosen: readonly string[]): Promise<Kernel>;
 };
 
 type KernelState = {
@@ -168,7 +170,7 @@ function stopAll(state: KernelState, started: LoadedPlugin[]): void {
   }
 }
 
-function makeKernel(state: KernelState, started: LoadedPlugin[]): Kernel {
+function makeKernel(inputs: KernelInputs, state: KernelState, started: LoadedPlugin[]): Kernel {
   return {
     registry: state.registry,
     plugins: started,
@@ -192,18 +194,22 @@ function makeKernel(state: KernelState, started: LoadedPlugin[]): Kernel {
     stopPlugins: () => {
       stopAll(state, started);
     },
+    rebuild: (chosen) => {
+      stopAll(state, started);
+      // The same bus, so the base's listeners keep hearing messages after the rebuild.
+      return loadPlugins({ ...inputs, chosen }, state.bus);
+    },
   };
 }
 
-/** Loads the chosen plugins and their needs, in load order, and starts them (03 §8.1). */
-export async function startPlugins(inputs: KernelInputs): Promise<Kernel> {
+async function loadPlugins(inputs: KernelInputs, bus: MessageBus): Promise<Kernel> {
   const plan = planLoad(
     inputs.catalog.map((entry) => entry.info),
     inputs.chosen,
   );
   const state: KernelState = {
     registry: makeEmptyRegistry(),
-    bus: makeMessageBus(inputs.reportError),
+    bus,
     base: inputs.base,
     turnedOff: plan.turnedOff,
     apis: new Map(),
@@ -213,5 +219,10 @@ export async function startPlugins(inputs: KernelInputs): Promise<Kernel> {
   const downloads = await Promise.all(plan.order.map((info) => downloadOne(inputs.catalog, info)));
   const started = await startAll(state, registerAll(state, downloads));
   state.bus.send({ name: 'plugins.ready', data: null });
-  return makeKernel(state, started);
+  return makeKernel(inputs, state, started);
+}
+
+/** Loads the chosen plugins and their needs, in load order, and starts them (03 §8.1). */
+export function startPlugins(inputs: KernelInputs): Promise<Kernel> {
+  return loadPlugins(inputs, makeMessageBus(inputs.reportError));
 }
