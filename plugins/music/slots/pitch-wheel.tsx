@@ -18,13 +18,10 @@ function playPreview(api: PluginApi, pitch: PitchValue): void {
   const tuning = defaultTuning(api.settings);
   const semitone = semitoneOf(pitch, tuning);
   if (semitone === undefined) return;
-  // The run time of "now": a booking that isn't ahead of the clock plays at once (07 §4.4).
-  const runTimeNow = api.time.now() - api.time.toClockTime(0);
-  api.services.get<SoundService>('sound').play({
+  api.services.get<SoundService>('sound').playNow({
     channel: PREVIEW_CHANNEL,
     instrument: api.settings.read(INSTRUMENT_SETTING),
     hz: hertzOf(semitone, tuning.a4),
-    at: runTimeNow,
     length: PREVIEW_SECONDS,
     volume: PREVIEW_VOLUME,
   });

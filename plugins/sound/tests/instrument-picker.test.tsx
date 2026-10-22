@@ -86,10 +86,11 @@ test('picking a family shows its instruments', () => {
   expect(wedgeWords('picker.instruments')).toContain('instruments.flute');
 });
 
-test('picking an instrument plays a note on it, through the sound service', () => {
+test('picking an instrument plays a note on it, through the sound service', async () => {
   const { events } = showPicker('sound.piano');
   fireEvent.click(screen.getByRole('button', { name: 'families.wind' }));
   fireEvent.click(screen.getByRole('button', { name: 'instruments.flute' }));
+  await Promise.resolve();
   expect(events).toMatchObject([{ kind: 'start', synth: 'sine' }]);
   expect(typedTexts.at(-1)).toBe('flute');
 });

@@ -3,8 +3,8 @@ import { makeFakeSound } from './fake-world';
 import type { FakeSound } from './fake-world';
 
 /** The clock reads 10 s and the offset is 4 s, so "now" is run time 6. */
-export const CLOCK_NOW = 10;
-export const OFFSET = 4;
+const CLOCK_NOW = 10;
+const OFFSET = 4;
 
 type FakeApiSetup = { settings?: Record<string, PlainValue>; sound?: FakeSound };
 
