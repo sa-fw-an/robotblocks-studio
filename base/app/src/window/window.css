@@ -497,6 +497,25 @@ body {
   justify-content: space-between;
 }
 
+.rbs-shortcuts {
+  width: 100%;
+  margin-block-end: 1rem;
+  border-collapse: collapse;
+}
+
+.rbs-shortcuts caption {
+  padding-block: 0.5rem;
+  font-weight: bold;
+  text-align: start;
+}
+
+.rbs-shortcuts th,
+.rbs-shortcuts td {
+  padding: 0.25rem 0.5rem;
+  border-block-end: 1px solid var(--ui-border);
+  text-align: start;
+}
+
 /* A warning that stays until it no longer applies, like the project being open in another tab. */
 .rbs-notice {
   margin: 0;
