@@ -1,6 +1,7 @@
 import { makeFraction } from '@rbs/plugin-api';
 import type { AnySlotValues, BlockDefinition } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import defineMode from '../blocks/define-mode';
 import duplicate from '../blocks/duplicate';
 import multiplyNoteValue from '../blocks/multiply-note-value';
 import note from '../blocks/note';
@@ -75,6 +76,21 @@ test('swing leaves notes of other values alone, and they start the pairs again',
   runBlock(swing, world, { amount: '1/24', value: '1/8' });
 
   expect(noteValues(world)).toEqual(['1/6', '1/4', '1/6']);
+});
+
+test('a define-mode inside swing does not start the pairs again', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([note, { value: '1/8' }], [defineMode, { name: 'custom' }], [note, { value: '1/8' }]),
+      PITCH_OF_SOL,
+      PITCH_OF_SOL,
+      PITCH_OF_SOL,
+    ],
+  });
+
+  runBlock(swing, world, { amount: '1/24', value: '1/8' });
+
+  expect(noteValues(world)).toEqual(['1/6', '1/12']);
 });
 
 test('a swing amount as long as its note value stops the thread with a kind error', () => {

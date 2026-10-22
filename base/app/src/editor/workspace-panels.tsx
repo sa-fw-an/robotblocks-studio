@@ -180,11 +180,17 @@ export function WorkspaceButtons(props: { editor: BlockEditor }) {
   );
 }
 
-type BubbleProps = { editor: BlockEditor; block: BlockId; label: string; words: string };
+type BubbleProps = {
+  editor: BlockEditor;
+  block: BlockId;
+  label: string;
+  words: string;
+  opener?: HTMLElement | null;
+};
 
 // The bubble takes focus when it opens. Escape or Close shuts it and gives focus back to its block (09 §13.1).
 // A press outside shuts it and leaves focus where the press put it (08 §10).
-function Bubble({ editor, block, label, words }: BubbleProps) {
+function Bubble({ editor, block, label, words, opener }: BubbleProps) {
   const bubble = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -197,7 +203,7 @@ function Bubble({ editor, block, label, words }: BubbleProps) {
     hide();
     editor.elements.workspace?.querySelector<HTMLElement>(`[data-block="${block}"]`)?.focus();
   }
-  useCloseOnPressOutside(bubble, hide);
+  useCloseOnPressOutside(bubble, hide, opener);
   return (
     <div
       ref={bubble}
@@ -252,5 +258,9 @@ export function BlockBubble(props: { editor: BlockEditor }) {
   if (warningBlock === undefined || warningName === undefined) return null;
   const words = belongsInsideWords(editor, warningName);
   const label = editor.findText('editor.warning');
-  return <Bubble editor={editor} block={warningBlock} label={label} words={words} />;
+  // A tap on the badge that opened the message closes it, so a press there is not a press outside.
+  const badge = editor.elements.workspace?.querySelector<HTMLElement>(
+    `[data-block="${warningBlock}"] > .rbs-warning-badge`,
+  );
+  return <Bubble editor={editor} block={warningBlock} label={label} words={words} opener={badge} />;
 }

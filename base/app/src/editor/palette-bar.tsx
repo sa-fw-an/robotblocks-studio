@@ -1,4 +1,5 @@
 import './editor.css';
+import './palette-tree.css';
 import { useState, useSyncExternalStore } from 'react';
 import type { PlainValue } from '@rbs/plugin-api';
 import type { PaletteGroup } from '../palette-list';

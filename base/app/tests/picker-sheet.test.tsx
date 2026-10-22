@@ -2,7 +2,7 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { PickerPanel } from '../src/pickers/picker-panel';
-import { PHONE_QUERY } from '../src/window/layout-size';
+import { fakePhoneScreen } from './window-fakes';
 
 afterEach(() => {
   cleanup();
@@ -28,7 +28,7 @@ function showPanel(): HTMLElement {
 }
 
 test('"Pickers open as bottom sheets" on a phone', () => {
-  matchOnly([PHONE_QUERY]);
+  fakePhoneScreen();
 
   const panel = showPanel();
 

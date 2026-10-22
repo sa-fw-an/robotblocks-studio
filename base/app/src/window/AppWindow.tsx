@@ -28,6 +28,10 @@ import { useWindowKeys } from './use-window-keys';
 import { useWindowLook } from './use-window-look';
 import { WindowMiddle } from './WindowMiddle';
 import './window.css';
+import './toolbar.css';
+import './layout.css';
+import './settings.css';
+import './dialogs.css';
 import './phone.css';
 import './look.css';
 

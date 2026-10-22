@@ -84,6 +84,8 @@
       "stage": "المسرح",
       "panels": "الألواح"
     },
+    "pseudoReversedName": "الإنجليزية، كلمات معكوسة (اختبار)",
+    "pseudoRightToLeftName": "الإنجليزية، من اليمين إلى اليسار (اختبار)",
     "skipToBlocks": "انتقل إلى الكتل",
     "skipToStage": "انتقل إلى المسرح",
     "skipToRunControls": "انتقل إلى أزرار التشغيل",

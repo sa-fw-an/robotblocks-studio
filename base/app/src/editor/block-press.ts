@@ -65,7 +65,8 @@ export function makeBlockActions(editor: BlockEditor, project: Project): BlockAc
       tapSlot(editor, box, slot);
     },
     onWarningTap: (box) => {
-      editor.workspace.setState({ warningBlock: box.id });
+      const isOpen = editor.workspace.getState().warningBlock === box.id;
+      editor.workspace.setState({ warningBlock: isOpen ? undefined : box.id });
     },
   };
 }

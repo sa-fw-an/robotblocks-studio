@@ -1,0 +1,157 @@
+/* The toolbar: title, undo and redo, icon buttons and the run controls. Colours come only from the theme (09 §8). */
+
+.rbs-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rbs-gap);
+  padding: 0.25rem var(--rbs-gap);
+  background: var(--ui-panel);
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.rbs-toolbar-start,
+.rbs-toolbar-end {
+  display: flex;
+  align-items: center;
+  gap: var(--rbs-gap);
+  min-width: 0;
+}
+
+.rbs-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 14rem;
+}
+
+/* A long title is cut with "…"; the whole title is in its tip (09 §14). */
+.rbs-title-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rbs-title-save {
+  color: var(--ui-muted);
+  font-size: 0.8125rem;
+}
+
+.rbs-undo-redo {
+  display: flex;
+}
+
+.rbs-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rbs-icon-play,
+.rbs-icon-stop,
+.rbs-icon-step {
+  fill: currentColor;
+}
+
+/* Icons that point a way flip in right to left; Play and Step don't (09 §9.5). */
+[dir='rtl'] .rbs-icon-undo,
+[dir='rtl'] .rbs-icon-redo {
+  transform: scaleX(-1);
+}
+
+.rbs-icon-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--rbs-touch);
+  min-height: var(--rbs-touch);
+  border: none;
+  border-radius: var(--rbs-radius-control);
+  background: transparent;
+  cursor: pointer;
+}
+
+.rbs-icon-button:disabled {
+  color: var(--ui-muted);
+  cursor: default;
+}
+
+/* An icon's words show on hover and on keyboard focus (09 §11.2). */
+.rbs-icon-button[data-tip]:hover::after,
+.rbs-icon-button[data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--rbs-radius-badge);
+  background: var(--ui-text);
+  color: var(--ui-panel);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.rbs-run {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+}
+
+.rbs-window .rbs-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: var(--rbs-touch);
+  padding: 0 0.875rem;
+  border: none;
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-success);
+  color: var(--ui-textOnColor);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rbs-run .rbs-icon-stop {
+  color: var(--ui-error);
+}
+
+.rbs-speed {
+  display: flex;
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-bg);
+}
+
+.rbs-speed button {
+  min-height: var(--rbs-touch);
+  padding: 0 0.75rem;
+  border: none;
+  border-radius: var(--rbs-radius-control);
+  background: transparent;
+  color: var(--ui-muted);
+  cursor: pointer;
+}
+
+.rbs-speed button[aria-pressed='true'] {
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font-weight: 600;
+}
+
+.rbs-run-hint:empty {
+  display: none;
+}
+
+.rbs-run-hint {
+  color: var(--ui-warning);
+  font-size: 0.8125rem;
+}
