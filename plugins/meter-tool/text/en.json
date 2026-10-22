@@ -1,0 +1,19 @@
+{
+  "title": "Meter",
+  "description": "Choose the beats in a bar and which of them are strong, hear them, and keep them as blocks.",
+  "meter": {
+    "label": "meter",
+    "help": "Click to open the Meter tool. Put a set meter block inside to start from its meter."
+  },
+  "play": "Play",
+  "stop": "Stop",
+  "makeBlocks": "Make blocks",
+  "beats": "Beats in a bar",
+  "beatNote": "Beat value 1/",
+  "hint": "Press a beat to make it strong or weak. Strong beats play higher.",
+  "strongBeats": "Strong beats",
+  "beat": "Beat {number}",
+  "steps": {
+    "makeMeter": "Make meter blocks"
+  }
+}

@@ -1,0 +1,65 @@
+// @vitest-environment happy-dom
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
+import type { FoundBlock } from '../../tools/services';
+import { showMeter } from './show-meter';
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
+
+const THREE_FOUR: FoundBlock[] = [
+  { id: 'b2', block: { name: 'music.set-meter', slots: { beats: 3, value: '1/4' } } },
+];
+
+function strongBeats(): string[] {
+  const beats = screen.getAllByRole('button', { name: /^Beat / });
+  return beats
+    .filter((beat) => beat.getAttribute('aria-pressed') === 'true')
+    .map((beat) => beat.textContent);
+}
+
+test('a set-meter block inside the tool block gives the meter the tool starts with', async () => {
+  await showMeter(THREE_FOUR);
+
+  expect(screen.getAllByRole('button', { name: /^Beat / })).toHaveLength(3);
+  expect(strongBeats()).toEqual(['1']);
+});
+
+test('pressing a beat makes it strong and marks unsaved work', async () => {
+  const record = await showMeter(THREE_FOUR);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Beat 2' }));
+
+  expect(strongBeats()).toEqual(['1', '2']);
+  expect(record.unsavedWork).toEqual([true]);
+});
+
+test('Play goes round the bar, high on strong beats and low on weak beats', async () => {
+  vi.useFakeTimers();
+  const record = await showMeter(THREE_FOUR);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  act(() => {
+    vi.advanceTimersByTime(1400);
+  });
+
+  expect(record.played.map((note) => note.hz)).toEqual([880, 440, 440]);
+});
+
+test('"Every tool that writes blocks undoes in one step": Make blocks writes the meter in one edit step', async () => {
+  const record = await showMeter(THREE_FOUR);
+  fireEvent.change(screen.getByRole('spinbutton', { name: 'Beats in a bar' }), {
+    target: { value: '4' },
+  });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  expect(record.applied).toHaveLength(1);
+  expect(record.written[0]?.map((block) => block.slots)).toEqual([
+    { beats: 4, value: '1/4' },
+    { beat: 1, action: 'action' },
+    { beat: 3, action: 'action' },
+  ]);
+});
