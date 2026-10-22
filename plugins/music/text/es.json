@@ -16,7 +16,9 @@
     "notPitch": "'{value}' no es una altura. Prueba un nombre y una octava, como sol 4 o G4.",
     "notInstrument": "'{value}' no es un instrumento.",
     "noAction": "No hay ninguna acción llamada '{name}'.",
-    "swingTooLong": "El swing debe ser más corto que la figura a la que da swing."
+    "swingTooLong": "El swing debe ser más corto que la figura a la que da swing.",
+    "notTemperament": "'{value}' no es un temperamento que este bloque pueda usar. Uno personalizado necesita razones como 1/1 9/8 5/4 en el ajuste de temperamento personalizado.",
+    "notChoice": "'{value}' no es una de las opciones de este bloque."
   },
   "settings": {
     "tempo": {
@@ -77,6 +79,24 @@
     "movable-do": {
       "label": "Do móvil",
       "help": "Si está encendido, do es la primera nota de la tonalidad. Si está apagado, do es siempre C."
+    },
+    "temperament": {
+      "label": "Temperamento",
+      "help": "Cómo se afinan las alturas: temperamento igual u otro sistema de afinación.",
+      "equal": "igual (12 pasos)",
+      "just": "entonación justa",
+      "pythagorean": "pitagórico",
+      "meantone": "mesotónico (de 1/4 de coma)",
+      "equal-5": "igual (5 pasos)",
+      "equal-7": "igual (7 pasos)",
+      "equal-17": "igual (17 pasos)",
+      "equal-19": "igual (19 pasos)",
+      "equal-31": "igual (31 pasos)",
+      "custom": "personalizado"
+    },
+    "custom-temperament": {
+      "label": "Temperamento personalizado",
+      "help": "La razón sobre la altura base de cada paso en una octava, empezando por 1/1, como 1/1 9/8 5/4 4/3 3/2 5/3 15/8."
     }
   },
   "pitch-wheel": {
@@ -453,5 +473,249 @@
       "amount": "cantidad"
     },
     "help": "Hace que las notas de adentro suenen ásperas y rasposas."
+  },
+  "scale-degree": {
+    "label": "grado de la escala",
+    "slots": {
+      "degree": "grado",
+      "octave": "octava"
+    },
+    "help": "Agrega la altura de este grado de la escala de la tonalidad: el grado 1 es la tónica, así que 5 en Do mayor es sol."
+  },
+  "nth-modal-pitch": {
+    "label": "enésima altura del modo",
+    "slots": {
+      "number": "número",
+      "octave": "octava"
+    },
+    "help": "Agrega la altura que está tantas notas arriba en el modo de la tonalidad, contando la tónica como 0."
+  },
+  "accidental": {
+    "label": "alteración",
+    "slots": {
+      "accidental": "alteración"
+    },
+    "help": "Pone este sostenido o bemol a cada altura de adentro en lugar del suyo. Becuadro los quita.",
+    "options": {
+      "natural": "becuadro ♮",
+      "sharp": "sostenido ♯",
+      "flat": "bemol ♭",
+      "double-sharp": "doble sostenido 𝄪",
+      "double-flat": "doble bemol 𝄫"
+    }
+  },
+  "transpose": {
+    "label": "transportar semitonos",
+    "slots": {
+      "semitones": "semitonos"
+    },
+    "help": "Sube cada altura de adentro tantos semitonos, o la baja si el número es menor que 0."
+  },
+  "scalar-transpose": {
+    "label": "transportar en la escala",
+    "slots": {
+      "steps": "pasos"
+    },
+    "help": "Mueve cada altura de adentro tantos pasos por la escala de la tonalidad: 1 convierte sol en la."
+  },
+  "ratio-transpose": {
+    "label": "transportar por razón",
+    "slots": {
+      "ratio": "razón"
+    },
+    "help": "Multiplica los hercios de cada altura de adentro por esta razón: 2 es una octava arriba, 1.5 una quinta justa pura."
+  },
+  "set-octave": {
+    "label": "poner octava",
+    "slots": {
+      "octaves": "octavas"
+    },
+    "help": "Cada altura después de este bloque suena tantas octavas más arriba, o más abajo si es menor que 0. 0 las devuelve a su lugar."
+  },
+  "invert": {
+    "label": "invertir",
+    "slots": {
+      "pitch": "altura",
+      "style": "estilo"
+    },
+    "help": "Refleja cada altura de adentro alrededor de esta altura. Par refleja alrededor de ella, impar alrededor del semitono de arriba, en la escala por pasos de la escala.",
+    "options": {
+      "even": "par",
+      "odd": "impar",
+      "scalar": "en la escala"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "poner inicio del número de altura",
+    "slots": {
+      "pitch": "altura"
+    },
+    "help": "Desde aquí, el número de altura 0 es esta altura en lugar de C4."
+  },
+  "number-to-pitch": {
+    "label": "número a altura",
+    "slots": {
+      "number": "número"
+    },
+    "help": "La altura de un número de altura: 0 es C4, 7 es G4."
+  },
+  "number-to-octave": {
+    "label": "número a octava",
+    "slots": {
+      "number": "número"
+    },
+    "help": "La octava de la altura de un número de altura: 7 es G4, así que 4."
+  },
+  "y-to-pitch": {
+    "label": "y a altura",
+    "slots": {
+      "y": "y"
+    },
+    "help": "La altura del pentagrama a esta altura del escenario: C4 en 0, una nota más arriba cada 12.5."
+  },
+  "pitch-to-hertz": {
+    "label": "altura a hercios",
+    "slots": {
+      "pitch": "altura"
+    },
+    "help": "Con cuántos hercios suena esta altura, en el temperamento actual."
+  },
+  "delta-pitch": {
+    "label": "cambio de altura",
+    "help": "Cuántos semitonos se movió la última altura desde la anterior."
+  },
+  "consonant-step-up": {
+    "label": "paso arriba en la escala",
+    "help": "Cuántos semitonos hay hacia arriba desde la última altura hasta la siguiente nota de la escala."
+  },
+  "consonant-step-down": {
+    "label": "paso abajo en la escala",
+    "help": "Cuántos semitonos hay hacia abajo desde la última altura hasta la nota de la escala que está debajo, como un número menor que 0."
+  },
+  "define-mode": {
+    "label": "definir modo",
+    "slots": {
+      "name": "nombre"
+    },
+    "help": "Crea un modo con un nombre a partir de las alturas de adentro. Usa el nombre en poner tonalidad."
+  },
+  "semitone-interval": {
+    "label": "intervalo en semitonos",
+    "slots": {
+      "semitones": "semitonos"
+    },
+    "help": "Cada altura de adentro también suena a tantos semitonos: 7 es una quinta."
+  },
+  "ratio-interval": {
+    "label": "intervalo por razón",
+    "slots": {
+      "ratio": "razón"
+    },
+    "help": "Cada altura de adentro también suena a sus hercios por esta razón: 1.5 es una quinta justa pura."
+  },
+  "chord": {
+    "label": "acorde",
+    "slots": {
+      "chord": "acorde"
+    },
+    "help": "Cada altura de adentro suena como la nota más baja de este acorde.",
+    "options": {
+      "major": "mayor",
+      "minor": "menor",
+      "augmented": "aumentado",
+      "diminished": "disminuido",
+      "suspended-second": "suspendido de 2.ª",
+      "suspended-fourth": "suspendido de 4.ª",
+      "major-seventh": "séptima mayor",
+      "minor-seventh": "menor con séptima",
+      "dominant-seventh": "séptima de dominante",
+      "diminished-seventh": "séptima disminuida"
+    }
+  },
+  "arpeggio": {
+    "label": "arpegio",
+    "slots": {
+      "chord": "acorde"
+    },
+    "help": "Toca los bloques de adentro una vez por cada nota de este acorde, subidos hasta esa nota.",
+    "options": {
+      "major": "mayor",
+      "minor": "menor",
+      "augmented": "aumentado",
+      "diminished": "disminuido",
+      "suspended-second": "suspendido de 2.ª",
+      "suspended-fourth": "suspendido de 4.ª",
+      "major-seventh": "séptima mayor",
+      "minor-seventh": "menor con séptima",
+      "dominant-seventh": "séptima de dominante",
+      "diminished-seventh": "séptima disminuida"
+    }
+  },
+  "doubly": {
+    "label": "doble",
+    "slots": {
+      "interval": "intervalo"
+    },
+    "help": "Duplica el tamaño de un intervalo."
+  },
+  "set-temperament": {
+    "label": "poner temperamento",
+    "slots": {
+      "temperament": "temperamento",
+      "base": "altura base"
+    },
+    "help": "Desde aquí, las alturas se afinan en este temperamento, empezando por la altura base.",
+    "options": {
+      "equal": "igual (12 pasos)",
+      "just": "entonación justa",
+      "pythagorean": "pitagórico",
+      "meantone": "mesotónico (de 1/4 de coma)",
+      "equal-5": "igual (5 pasos)",
+      "equal-7": "igual (7 pasos)",
+      "equal-17": "igual (17 pasos)",
+      "equal-19": "igual (19 pasos)",
+      "equal-31": "igual (31 pasos)",
+      "custom": "personalizado"
+    }
+  },
+  "key": {
+    "label": "tonalidad actual",
+    "help": "La primera nota de la tonalidad actual, como C."
+  },
+  "current-mode": {
+    "label": "modo actual",
+    "help": "El modo de la tonalidad actual, como mayor."
+  },
+  "mode-length": {
+    "label": "largo del modo",
+    "help": "Cuántas notas tiene la escala actual: 7 en mayor."
+  },
+  "interval-number": {
+    "label": "número del intervalo",
+    "help": "El número de pasos de la escala del intervalo en la escala donde está este bloque."
+  },
+  "current-interval": {
+    "label": "intervalo actual",
+    "help": "El intervalo en la escala donde está este bloque, desde la última altura, como P5 (quinta justa) o M3 (tercera mayor)."
+  },
+  "measure-semitones": {
+    "label": "semitonos entre",
+    "slots": {
+      "from": "desde",
+      "to": "hasta"
+    },
+    "help": "Cuántos semitonos hay desde la primera altura hasta la segunda."
+  },
+  "measure-scalar": {
+    "label": "pasos de la escala entre",
+    "slots": {
+      "from": "desde",
+      "to": "hasta"
+    },
+    "help": "Cuántos pasos de la escala hay desde la primera altura hasta la segunda."
+  },
+  "temperament-length": {
+    "label": "largo del temperamento",
+    "help": "Cuántos pasos tiene el temperamento actual en una octava: 12 en el temperamento igual."
   }
 }
