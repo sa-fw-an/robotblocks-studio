@@ -4,6 +4,14 @@ import restBlock from './blocks/rest';
 import dotBlock from './blocks/dot';
 import tieBlock from './blocks/tie';
 import noteValueBlock from './blocks/note-value';
+import setTempoBlock from './blocks/set-tempo';
+import masterTempoBlock from './blocks/master-tempo';
+import setMeterBlock from './blocks/set-meter';
+import onEveryBeatBlock from './blocks/on-every-beat';
+import onEveryNoteBlock from './blocks/on-every-note';
+import beatCountBlock from './blocks/beat-count';
+import notesPlayedBlock from './blocks/notes-played';
+import wholeNotesPlayedBlock from './blocks/whole-notes-played';
 import pitchBlock from './blocks/pitch';
 import pitchNumberBlock from './blocks/pitch-number';
 import hertzBlock from './blocks/hertz';
@@ -26,6 +34,14 @@ export default definePlugin({
     dotBlock,
     tieBlock,
     noteValueBlock,
+    setTempoBlock,
+    masterTempoBlock,
+    setMeterBlock,
+    onEveryBeatBlock,
+    onEveryNoteBlock,
+    beatCountBlock,
+    notesPlayedBlock,
+    wholeNotesPlayedBlock,
     pitchBlock,
     pitchNumberBlock,
     hertzBlock,
@@ -37,12 +53,13 @@ export default definePlugin({
   ],
   palettes: [
     { name: 'rhythm', color: 'rhythm' },
+    { name: 'meter', color: 'meter' },
     { name: 'pitch', color: 'pitch' },
   ],
   colors,
   slotTypes: [pitchSlotType, noteValueSlotType],
   valueTypes: [pitchValueType],
   memory,
-  messages: ['notePlayed'],
+  messages: ['notePlayed', 'tempoChanged', 'meterChanged'],
   settings: MUSIC_SETTINGS,
 });
