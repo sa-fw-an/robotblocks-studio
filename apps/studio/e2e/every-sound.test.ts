@@ -1,0 +1,81 @@
+import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { KIT, NOISES, instrumentName } from '../../../plugins/drums/kit';
+import { BUILT_IN_INSTRUMENTS } from '../../../plugins/sound/instruments';
+import { listen, tapSoundOutput } from './sound-tap';
+import type { Loudness } from './sound-tap';
+
+const OCTAVES = ['2', '4', '6'];
+// A sound starts within this, and the loudest part of a drum or note is in it.
+const LISTEN_MS = 700;
+// Quieter than this, the output is silent.
+const SILENCE_DECIBELS = -80;
+// The least a sound must reach at its loudest, so it is clearly playing.
+const PLAYING_DECIBELS = -50;
+// The least a sound must have above 200 Hz while it sounds, for small speakers to play it.
+// A pure low sine, like the old 87 Hz flute that laptops couldn't play, is far below this.
+const SMALL_SPEAKERS_DECIBELS = -60;
+// The gong rings for 5 s; each sound waits until the last one is quiet.
+const QUIET_BEFORE_NEXT_MS = 6000;
+
+async function openSoundCheck(page: Page): Promise<void> {
+  await tapSoundOutput(page);
+  await page.goto('/sound-check.html');
+  await expect(page.getByRole('button', { name: 'Play sound' })).toBeVisible();
+}
+
+async function waitForQuiet(page: Page): Promise<void> {
+  await expect
+    .poll(async () => (await listen(page, 100)).allDecibels, { timeout: QUIET_BEFORE_NEXT_MS })
+    .toBeLessThan(SILENCE_DECIBELS);
+}
+
+async function playAndListen(page: Page, sound: string, octave: string): Promise<Loudness> {
+  await waitForQuiet(page);
+  await page.getByLabel('Sound').selectOption(sound);
+  await page.getByLabel('Octave').selectOption(octave);
+  await page.getByRole('button', { name: 'Play sound' }).click();
+  const loudness = await listen(page, LISTEN_MS);
+  test
+    .info()
+    .annotations.push({ type: `${sound} ${octave}`, description: JSON.stringify(loudness) });
+  return loudness;
+}
+
+function expectHeard(loudness: Loudness, what: string): void {
+  expect(loudness.allDecibels, `${what} plays`).toBeGreaterThan(PLAYING_DECIBELS);
+  expect(loudness.highDecibels, `${what} on small speakers`).toBeGreaterThan(
+    SMALL_SPEAKERS_DECIBELS,
+  );
+}
+
+// The sine instrument is a pure tone on purpose, so its low C is the check's own test, below.
+const instruments = BUILT_IN_INSTRUMENTS.map(({ name }) => `sound.${name}`);
+const isPureLowSine = (instrument: string, octave: string) =>
+  instrument === 'sound.sine' && octave === '2';
+
+for (const instrument of instruments) {
+  test(`${instrument} is heard on small speakers at octaves 2, 4 and 6`, async ({ page }) => {
+    await openSoundCheck(page);
+    for (const octave of OCTAVES.filter((each) => !isPureLowSine(instrument, each))) {
+      expectHeard(await playAndListen(page, instrument, octave), `octave ${octave}`);
+    }
+  });
+}
+
+for (const sound of [...KIT, ...NOISES].map(instrumentName)) {
+  test(`${sound} is heard on small speakers`, async ({ page }) => {
+    await openSoundCheck(page);
+    expectHeard(await playAndListen(page, sound, '4'), sound);
+  });
+}
+
+test('the check catches a pure low sine: it plays, but small speakers get nothing', async ({
+  page,
+}) => {
+  await openSoundCheck(page);
+  const loudness = await playAndListen(page, 'sound.sine', '2');
+
+  expect(loudness.allDecibels).toBeGreaterThan(PLAYING_DECIBELS);
+  expect(loudness.highDecibels).toBeLessThan(SMALL_SPEAKERS_DECIBELS);
+});
