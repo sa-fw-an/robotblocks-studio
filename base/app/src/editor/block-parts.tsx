@@ -7,6 +7,8 @@ import { NOTCH_DEPTH, PLUG_WIDTH, ROW_HEIGHT, TEXT_PADDING } from './geometry';
 import type { BlockBox, SlotBox } from './layout-types';
 import { shortText } from './slot-text';
 
+const EMPTY_SLOT_FILL_PERCENT = 60;
+
 /** Colours come only from the theme's CSS variables. A placeholder is grey (08 §4.1, §4.4). */
 export function outlineStyle(look: BlockLook | undefined, isRunning: boolean): CSSProperties {
   if (look === undefined) {
@@ -23,7 +25,8 @@ export function outlineStyle(look: BlockLook | undefined, isRunning: boolean): C
 // Words drawn on a block are a picture: the CSS shows `data-words`, and the block's own name says them,
 // so a block's name always holds the words a reader sees (08 §14, WCAG 2.5.3).
 function DrawnWords(props: { className: string; words: string; style: CSSProperties }) {
-  return <span className={props.className} data-words={props.words} style={props.style} />;
+  const style = { lineHeight: `${ROW_HEIGHT}px`, ...props.style };
+  return <span className={props.className} data-words={props.words} style={style} />;
 }
 
 /** A slot's short name, small beside it inside the block, when the block has two or more slots (04 §9.1). */
@@ -58,7 +61,7 @@ export function SlotSpot(props: SlotProps) {
     <span
       {...focusProps}
       className="rbs-plugged-slot"
-      style={{ left: slot.x - box.x, top: slot.y - box.y }}
+      style={{ left: slot.x - box.x, top: slot.y - box.y, height: ROW_HEIGHT }}
     />
   );
 }
@@ -70,7 +73,7 @@ function ValueBox(props: SlotProps & { focusProps: SlotFocusProps }) {
     <button
       type="button"
       className={isTarget ? 'rbs-value-box is-target' : 'rbs-value-box'}
-      style={{ left: slot.x - box.x, top: slot.y - box.y, width: slot.boxWidth }}
+      style={valueBoxPlace(box, slot)}
       aria-label={`${slot.name ?? slot.slot}: ${slot.fullText}`}
       {...props.focusProps}
       title={slot.fullText}
@@ -87,18 +90,30 @@ function ValueBox(props: SlotProps & { focusProps: SlotFocusProps }) {
   );
 }
 
+function valueBoxPlace(box: BlockBox, slot: SlotBox): CSSProperties {
+  return { left: slot.x - box.x, top: slot.y - box.y, width: slot.boxWidth, height: ROW_HEIGHT };
+}
+
+// An empty value box is drawn as a dent, a shade between the block's fill and outline, so it reads as a place to fill.
+function valueBoxColors(box: BlockBox, slot: SlotBox): CSSProperties {
+  const stroke = outlineStyle(box.look, false).stroke;
+  const panel = { fill: `var(${uiColorVariable('panel')})`, stroke };
+  if (slot.fullText !== '' || box.look === undefined) return panel;
+  const colors = blockColorVariables(box.look.colorName);
+  const dent = `color-mix(in srgb, var(${colors.fill}) ${EMPTY_SLOT_FILL_PERCENT}%, var(${colors.stroke}))`;
+  return { fill: dent, stroke };
+}
+
 function ValueBoxDrawing(props: { box: BlockBox; slot: SlotBox }) {
   const { box, slot } = props;
-  const outline = {
-    fill: `var(${uiColorVariable('panel')})`,
-    stroke: outlineStyle(box.look, false).stroke,
-  };
   return (
     <>
       <svg width={slot.boxWidth} height={ROW_HEIGHT} aria-hidden="true">
-        <path d={slot.boxOutline} style={outline} />
+        <path d={slot.boxOutline} style={valueBoxColors(box, slot)} />
       </svg>
-      <span aria-hidden="true">{shortText(slot.fullText)}</span>
+      <span aria-hidden="true" style={{ lineHeight: `${ROW_HEIGHT}px` }}>
+        {shortText(slot.fullText)}
+      </span>
     </>
   );
 }
@@ -121,7 +136,7 @@ export function BlockPicture(props: { box: BlockBox }) {
           <span
             key={`${slot.slot} ${slot.index ?? ''}`}
             className="rbs-value-box"
-            style={{ left: slot.x - box.x, top: slot.y - box.y, width: slot.boxWidth }}
+            style={valueBoxPlace(box, slot)}
           >
             <ValueBoxDrawing box={box} slot={slot} />
           </span>
