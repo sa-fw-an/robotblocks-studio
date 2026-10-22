@@ -3,11 +3,9 @@
     "drum": "Batteria"
   },
   "sounds": {
-    "kick": "grancassa",
     "snare": "rullante",
     "tom": "vuoto vuoto",
     "floor-tom": "timpano",
-    "bass-drum": "grancassa",
     "cup-drum": "tamburo a tazza",
     "darbuka-drum": "tamburo darbuka",
     "taiko": "taiko",

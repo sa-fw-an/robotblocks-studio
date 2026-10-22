@@ -3,11 +3,9 @@
     "drum": "Bateria"
   },
   "sounds": {
-    "kick": "bumbo",
     "snare": "tarola",
     "tom": "tom tom",
     "floor-tom": "tom baixo",
-    "bass-drum": "bumbo",
     "cup-drum": "tambor de taça",
     "darbuka-drum": "tambor de darbuka",
     "taiko": "taiko",

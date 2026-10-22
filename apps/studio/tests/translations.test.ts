@@ -89,6 +89,27 @@ test.each(translations)('$path names every slot of each block it labels', (trans
   expect(unnamed).toEqual([]);
 });
 
+test.each(translations)(
+  '$path gives different words to different choices side by side',
+  (translation) => {
+    const english = new Map(listEntries(translation.english));
+    const parentOf = (key: string) => key.replace(/[^.]+$/, '');
+    const entries = listEntries(translation.words);
+    const shared = entries
+      .filter(([key, words]) =>
+        entries.some(
+          ([otherKey, otherWords]) =>
+            otherWords === words &&
+            parentOf(otherKey) === parentOf(key) &&
+            english.get(otherKey) !== english.get(key),
+        ),
+      )
+      .map(([key]) => key);
+
+    expect(shared).toEqual([]);
+  },
+);
+
 test('every plugin carries a words file for each language the base offers', () => {
   const englishFiles = Object.keys(WORDS_FILES).filter((path) => path.endsWith('/en.json'));
   const missing = englishFiles.flatMap((path) =>
