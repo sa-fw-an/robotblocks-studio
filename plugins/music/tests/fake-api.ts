@@ -1,0 +1,30 @@
+import type { PlainValue, PluginApi } from '@rbs/plugin-api';
+import { makeFakeSound } from './fake-world';
+import type { FakeSound } from './fake-world';
+
+/** The clock reads 10 s and the offset is 4 s, so "now" is run time 6. */
+export const CLOCK_NOW = 10;
+export const OFFSET = 4;
+
+type FakeApiSetup = { settings?: Record<string, PlainValue>; sound?: FakeSound };
+
+/** A fake of music's own api: its settings, its messages, its words, the clock and the sound service it needs. */
+export function makeFakeApi(setup: FakeApiSetup = {}) {
+  const sound = setup.sound ?? makeFakeSound();
+  const sent: string[] = [];
+  const api: PluginApi = {
+    services: { provide: () => undefined, get: () => sound as never, find: () => sound as never },
+    messages: { send: (name) => sent.push(name), on: () => undefined },
+    settings: { read: (setting) => (setup.settings?.[setting.name] ?? setting.default) as never },
+    text: { find: (key) => key },
+    program: { read: () => ({}) as never, apply: () => undefined, findSlotValues: () => [] },
+    engine: { trigger: () => undefined },
+    time: {
+      now: () => CLOCK_NOW,
+      toClockTime: (runTime) => runTime + OFFSET,
+      provideClock: () => undefined,
+      bookVisual: () => undefined,
+    },
+  };
+  return { api, sound, sent };
+}

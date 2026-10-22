@@ -1,41 +1,14 @@
 // @vitest-environment happy-dom
 import { act, cleanup, render } from '@testing-library/react';
-import type { PickerProps, PlainValue, PluginApi, WheelProps } from '@rbs/plugin-api';
+import type { PickerProps, PlainValue, WheelProps } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import { NoteValueWheel } from '../slots/note-value-wheel';
 import { PitchWheel } from '../slots/pitch-wheel';
-import { makeFakeSound } from './fake-world';
+import { CLOCK_NOW, makeFakeApi, OFFSET } from './fake-api';
 
 afterEach(cleanup);
 
-// The clock reads 10 s and the offset is 4 s, so "now" is run time 6.
-const CLOCK_NOW = 10;
-const OFFSET = 4;
-
 type Shown = { wheel: WheelProps | undefined };
-
-function makeApi(settings: Record<string, PlainValue>) {
-  const sound = makeFakeSound();
-  const api: PluginApi = {
-    services: { provide: () => undefined, get: () => sound as never, find: () => sound as never },
-    messages: { send: () => undefined, on: () => undefined },
-    settings: { read: (setting) => (settings[setting.name] ?? setting.default) as never },
-    text: { find: (key) => key },
-    program: {
-      read: () => ({}) as never,
-      apply: () => undefined,
-      findSlotValues: () => [],
-    },
-    engine: { trigger: () => undefined },
-    time: {
-      now: () => CLOCK_NOW,
-      toClockTime: (runTime) => runTime + OFFSET,
-      provideClock: () => undefined,
-      bookVisual: () => undefined,
-    },
-  };
-  return { api, sound };
-}
 
 // A stand-in for the App's Wheel that keeps the props it was last shown with.
 function renderPicker(
@@ -48,7 +21,7 @@ function renderPicker(
     shown.wheel = props;
     return null;
   };
-  const { api, sound } = makeApi(settings);
+  const { api, sound } = makeFakeApi({ settings });
   const Picker = picker;
   render(
     <Picker
