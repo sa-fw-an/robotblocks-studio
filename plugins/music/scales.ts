@@ -70,26 +70,43 @@ export function usesFlats(key: Key): boolean {
   return FLAT_MAJOR_KEYS.includes(relativeMajor);
 }
 
-// Semitones above the tonic of each note of the mode, like 0, 2, 4, 5, 7, 9, 11 for major.
-function modeOffsets(mode: string): number[] {
+/** Semitones above the tonic of each note of a mode, like 0, 2, 4, 5, 7, 9, 11 for major. An unknown mode is major. */
+export function modeOffsets(mode: string): number[] {
   const steps = MODE_STEPS[mode] ?? MODE_STEPS.major ?? [];
   const offsets = [0];
   for (const step of steps.slice(0, -1)) offsets.push((offsets.at(-1) ?? 0) + step);
   return offsets;
 }
 
+/** A key's tonic and the semitones above it of each note of its scale. */
+export type Scale = { tonic: number; offsets: readonly number[] };
+
 // A pitch outside the scale keeps its distance from the scale note just below it, as in v3.
-/** Moves a pitch (in semitones from C0) by steps of the key's scale, skipping notes outside it. */
-export function stepInScale(semitone: number, key: Key, steps: number): number {
-  const offsets = modeOffsets(key.mode);
-  const fromTonic = semitone - tonicStep(key);
+function placeInScale(semitone: number, scale: Scale) {
+  const fromTonic = semitone - scale.tonic;
   const octave = Math.floor(fromTonic / SEMITONES_PER_OCTAVE);
   const withinScale = withinOctave(fromTonic);
-  const degree = offsets.findLastIndex((offset) => offset <= withinScale);
-  const leftOver = withinScale - (offsets[degree] ?? 0);
-  const target = degree + steps;
-  const targetOctave = octave + Math.floor(target / offsets.length);
-  const targetDegree = ((target % offsets.length) + offsets.length) % offsets.length;
-  const targetOffset = offsets[targetDegree] ?? 0;
-  return tonicStep(key) + targetOctave * SEMITONES_PER_OCTAVE + targetOffset + leftOver;
+  const index = scale.offsets.findLastIndex((offset) => offset <= withinScale);
+  return {
+    degree: octave * scale.offsets.length + index,
+    leftOver: withinScale - (scale.offsets[index] ?? 0),
+  };
+}
+
+/** The semitone (from C0) of a scale note, counted from the tonic in octave 0, so 0 is the tonic and 7 is it one octave up in a 7-note scale. */
+export function semitoneOfDegree(degree: number, scale: Scale): number {
+  const octave = Math.floor(degree / scale.offsets.length);
+  const offset = scale.offsets[degree - octave * scale.offsets.length] ?? 0;
+  return scale.tonic + octave * SEMITONES_PER_OCTAVE + offset;
+}
+
+/** Moves a pitch (in semitones from C0) by steps of the scale, skipping notes outside it. */
+export function stepInScale(semitone: number, scale: Scale, steps: number): number {
+  const place = placeInScale(semitone, scale);
+  return semitoneOfDegree(place.degree + steps, scale) + place.leftOver;
+}
+
+/** How many scale steps it is from one pitch up to another (less than 0 when it goes down). */
+export function scaleStepsBetween(from: number, to: number, scale: Scale): number {
+  return placeInScale(to, scale).degree - placeInScale(from, scale).degree;
 }
