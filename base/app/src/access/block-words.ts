@@ -68,7 +68,7 @@ export function nameBlock(reading: Reading, id: BlockId): string {
   const block = reading.project.blocks[id];
   if (block === undefined) return id;
   const look = reading.lookUp(block.name);
-  // A placeholder is named by its full name, like `drums.kit` (08 §4.4).
+  // A placeholder is named by its full name, like `extras.sparkle` (08 §4.4).
   if (look === undefined) return block.name;
   const slots = look.definition.slots ?? {};
   const values = listSlots(block, look.definition).map((slot) =>
