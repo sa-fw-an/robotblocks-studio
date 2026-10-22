@@ -97,6 +97,10 @@ test('the effect picker shows only the sound effects, on one ring', async () => 
     'splash',
     'bubbles',
     'raindrop',
+    'cat',
+    'cricket',
+    'dog',
+    'duck',
   ]);
 });
 

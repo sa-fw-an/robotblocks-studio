@@ -8,15 +8,26 @@ import playNoiseBlock from './blocks/play-noise';
 import setDrumVolumeBlock from './blocks/set-drum-volume';
 import colors from './colors';
 import { DrumWheel, readDrum } from './drum-wheel';
-import { KIT, NOISES, findKitSound, instrumentName } from './kit';
+import { KIT, NOISES, findKitSound, instrumentName, sampleUrl } from './kit';
 
+// Noise has no pitch, so the hz a synth's hit plays at is never used.
+const NO_PITCH_HZ = 0;
+
+// Drums play as recorded, to their end, as in v3. Nothing loads until a project uses it (07 §10.3).
 function registerKit(api: PluginApi): void {
   const sound = api.services.get<SoundService>('sound');
-  for (const kitSound of [...KIT, ...NOISES]) {
+  for (const kitSound of KIT) {
     sound.registerInstrument(instrumentName(kitSound), {
+      kind: 'unpitched-sample',
+      url: sampleUrl(kitSound),
+      defaultVolume: kitSound.defaultVolume,
+    });
+  }
+  for (const noise of NOISES) {
+    sound.registerInstrument(instrumentName(noise), {
       kind: 'synth',
-      synth: kitSound.synth,
-      hz: kitSound.hz,
+      synth: noise.synth,
+      hz: NO_PITCH_HZ,
     });
   }
 }
