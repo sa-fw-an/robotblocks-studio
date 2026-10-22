@@ -1,17 +1,10 @@
 import type { KeyboardEvent, ReactNode } from 'react';
 import type { FindText } from '../find-text';
 import { Icon } from './icons';
-import type { IconName } from './icons';
 import { tabAfterArrow } from './tab-arrows';
 
 /** The one main area a phone shows at a time (09 §4). */
 export type PhoneView = 'blocks' | 'stage' | 'panels';
-
-const VIEW_ICONS: Record<PhoneView, IconName> = {
-  blocks: 'blocks',
-  stage: 'stage',
-  panels: 'panels',
-};
 
 // The window area each tab shows.
 const VIEW_AREAS: Record<PhoneView, string> = {
@@ -54,7 +47,7 @@ function ViewTabs({ views, chosen, choose, findText }: ViewTabsProps): ReactNode
             choose(view);
           }}
         >
-          <Icon name={VIEW_ICONS[view]} />
+          <Icon name={view} />
           {findText(`window.phone.${view}`)}
         </button>
       ))}
