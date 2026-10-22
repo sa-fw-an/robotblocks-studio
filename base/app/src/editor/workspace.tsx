@@ -1,8 +1,9 @@
 import './editor.css';
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import type { BlockId, Position, Project } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import { useKeyboardMove, useWorkspaceTree } from '../access/access-hooks';
+import { useScreenFrames } from '../screen-frames';
 import type { Spot } from '../spots';
 import { listMisplacedBlocks } from './belongs-inside';
 import type { BlockEditor } from './block-editor';
@@ -62,17 +63,10 @@ function useWorkspaceSize(editor: BlockEditor): Size {
 
 // Highlights are applied once per screen frame, so a glow costs a class change at most (07 §5, 08 §12).
 function useHighlightFrames(editor: BlockEditor): void {
-  useEffect(() => {
-    let frame = 0;
-    const showFrame = (): void => {
-      editor.feedback.showDueHighlights();
-      frame = requestAnimationFrame(showFrame);
-    };
-    frame = requestAnimationFrame(showFrame);
-    return () => {
-      cancelAnimationFrame(frame);
-    };
+  const showFrame = useCallback(() => {
+    editor.feedback.showDueHighlights();
   }, [editor]);
+  useScreenFrames(showFrame);
 }
 
 // Off-screen blocks are not drawn, so a block that gets keyboard focus is brought into view first (08 §15).
