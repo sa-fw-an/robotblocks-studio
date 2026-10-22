@@ -1,0 +1,5 @@
+{
+  "title": "Exportar SVG",
+  "description": "Guarda el dibujo del escenario como un archivo SVG: líneas, rellenos y palabras como formas que se ven nítidas a cualquier tamaño.",
+  "label": "Dibujo del escenario (SVG)"
+}
