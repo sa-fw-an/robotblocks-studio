@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
+import { showDueVisuals } from '../src/index';
 import { showWindow } from './window-setup';
 
 afterEach(cleanup);
@@ -43,4 +44,15 @@ test('the screen frames stop when the window closes', async () => {
   await nextFrame();
 
   expect(shown.drawings.shown).toBe(afterClose);
+});
+
+test('the hidden-tab timer shows due drawings and due glows at once', () => {
+  const shownParts: string[] = [];
+
+  showDueVisuals(
+    { showDueDrawings: () => shownParts.push('drawings') },
+    { showDueHighlights: () => shownParts.push('highlights') },
+  );
+
+  expect(shownParts).toEqual(['drawings', 'highlights']);
 });
