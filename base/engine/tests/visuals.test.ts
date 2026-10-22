@@ -148,3 +148,41 @@ test('a drawing booked while plugins reset for Play is shown, not thrown away', 
 
   expect(shown).toEqual(['home']);
 });
+
+test('after Step, the stepped block highlight and its drawing are due right away', async () => {
+  const { engine } = makeLiveEngine(makeRunParts(sayWaitSay));
+  const shown: string[] = [];
+  await engine.play(1);
+  engine.pause();
+  engine.time.bookVisual(0, () => shown.push('line'));
+
+  await engine.step(1);
+  engine.showDueDrawings();
+
+  expect(engine.takeDueHighlights()).toEqual([{ thread: 1, block: 'a1' }]);
+  expect(shown).toEqual(['line']);
+});
+
+test('pressing Step while stopped shows what was booked for run time 0', async () => {
+  const { engine } = makeLiveEngine(makeRunParts(emptyStart));
+  const shown: string[] = [];
+  await engine.step(1);
+  engine.time.bookVisual(0, () => shown.push('home'));
+
+  engine.showDueDrawings();
+
+  expect(shown).toEqual(['home']);
+});
+
+test('a paused run shows nothing booked after the moment it was paused', async () => {
+  const { engine, clock } = makeLiveEngine(makeRunParts(emptyStart));
+  const shown: string[] = [];
+  await engine.play(1);
+  engine.pause();
+  engine.time.bookVisual(0, () => shown.push('line'));
+
+  clock.advance(1);
+  engine.showDueDrawings();
+
+  expect(shown).toEqual([]);
+});

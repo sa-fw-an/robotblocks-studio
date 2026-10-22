@@ -2,6 +2,7 @@ import type { BlockId, Clock, PlainValue } from '@rbs/plugin-api';
 import { sendRunMessage } from './engine-state';
 import {
   freeBlocks,
+  freezeAtRunTime,
   freezeRunTime,
   horizonRunTime,
   LOOK_AHEAD_SECONDS,
@@ -104,6 +105,7 @@ export async function step(live: LiveRun, seed: number): Promise<void> {
   if (live.status === 'stopped') {
     await play(live, seed);
     pause(live);
+    freezeAtRunTime(live, 0);
     return;
   }
   pause(live);

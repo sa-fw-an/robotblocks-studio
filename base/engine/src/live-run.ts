@@ -23,7 +23,7 @@ export type LiveRun = {
   providedClock: Clock | undefined;
   // Clock time = run time + offset. Pause, Step and Slow only move this (07 §3.2).
   offset: number;
-  // The clock time when the run was last paused or held: the offset catches up from here.
+  // The clock time where run time stops while paused or held: the offset catches up from here.
   frozenAt: number;
   // How many plugins are holding the run while something loads (07 §10.2).
   holds: number;
@@ -52,6 +52,11 @@ export function thawRunTime(live: LiveRun): void {
 // None while held. In Slow mode none either: each slow step allows one (06 §11).
 export function freeBlocks(live: LiveRun): number {
   return live.slowSeconds === undefined && live.holds === 0 ? Infinity : 0;
+}
+
+// Step stops run time at the stepped block, so its highlight and drawing show right away (06 §11).
+export function freezeAtRunTime(live: LiveRun, runTime: number): void {
+  live.frozenAt = runTime + live.offset;
 }
 
 // While frozen the offset only catches up later, so the frozen time must not count (07 §3.2).

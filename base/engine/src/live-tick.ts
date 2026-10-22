@@ -1,5 +1,5 @@
 import { sendRunMessage } from './engine-state';
-import { horizonRunTime, LOOK_AHEAD_SECONDS } from './live-run';
+import { freezeAtRunTime, horizonRunTime, LOOK_AHEAD_SECONDS } from './live-run';
 import type { LiveRun } from './live-run';
 import { runThread } from './run-thread';
 import { nextThread } from './scheduler';
@@ -41,11 +41,11 @@ export function runOneBlock(live: LiveRun): void {
     triedThreads.add(thread);
     // Its sounds happen right away: Step moves the offset, never run time (07 §4.4).
     live.offset = live.runClock.now() + LOOK_AHEAD_SECONDS - thread.time;
+    freezeAtRunTime(live, thread.time);
     runThread(state, thread);
     thread = nextThread(state);
   }
   state.blocksAllowed = 0;
-  live.frozenAt = live.runClock.now();
 }
 
 function runSlowStep(live: LiveRun, slowSeconds: number): void {
