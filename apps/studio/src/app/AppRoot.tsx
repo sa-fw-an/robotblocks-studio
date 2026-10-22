@@ -89,7 +89,7 @@ function useEditor(parts: AppParts, findText: FindText): BlockEditor {
           registry: base.kernel.registry,
           apiFor: (plugin) => base.kernel.apiFor(plugin),
           findText,
-          palettes: listPalettes(base.kernel, findText),
+          palettes: listPalettes(base.kernel, findText, () => true),
           view: parts.view,
           measureText: makePageTextMeasurer(),
           runStack: (top) => void run.runStack(top),
