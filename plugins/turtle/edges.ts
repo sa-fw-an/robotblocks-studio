@@ -1,4 +1,5 @@
 import type { StageEdges, StagePoint } from '../stage/services';
+import { wrapIntoRange } from './wrap-into-range';
 
 /** A straight piece of a line, from one point to another. */
 export type Segment = { from: StagePoint; to: StagePoint };
@@ -34,16 +35,11 @@ export function clipToEdges(segment: Segment, edges: StageEdges): Segment | unde
   return { from: pointAlong(from, dx, dy, enter), to: pointAlong(from, dx, dy, leave) };
 }
 
-function wrapNumber(value: number, low: number, high: number): number {
-  const size = high - low;
-  return low + ((((value - low) % size) + size) % size);
-}
-
 /** Where a point lands when the stage wraps round: off one side, on at the other. */
 export function wrapPoint(point: StagePoint, edges: StageEdges): StagePoint {
   return {
-    x: wrapNumber(point.x, edges.left, edges.right),
-    y: wrapNumber(point.y, edges.bottom, edges.top),
+    x: wrapIntoRange(point.x, edges.left, edges.right),
+    y: wrapIntoRange(point.y, edges.bottom, edges.top),
   };
 }
 
