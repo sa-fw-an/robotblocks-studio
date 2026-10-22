@@ -12,6 +12,8 @@ function makeRecordingSound(bookings: NoteBooking[]) {
     start(api) {
       api.services.provide('sound', {
         play: (booking: NoteBooking) => bookings.push(booking),
+        playNow: () => undefined,
+        hitNow: () => undefined,
         silence: () => undefined,
       });
     },

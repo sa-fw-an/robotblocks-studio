@@ -58,6 +58,10 @@ export type SoundService = {
   play(note: NoteBooking): void;
   /** Books a hit of a sound with no pitch, at the instrument's own `hz`. */
   hit(hit: HitBooking): void;
+  /** Plays a preview right now, outside any run, for pickers. */
+  playNow(note: Omit<NoteBooking, 'at'>): void;
+  /** Plays a preview hit right now, outside any run, for pickers. */
+  hitNow(hit: Omit<HitBooking, 'at'>): void;
   /** Sets the volume of everything, 0 to 100, from this run time on (11 §5.5). */
   setMasterVolume(volume: number, at: number): void;
   /** Fades out every sound in about 30 ms and cancels everything booked (07 §12.3). */
