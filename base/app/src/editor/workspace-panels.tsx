@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import type { KeyboardEvent } from 'react';
 import { useStore } from 'zustand';
 import type { BlockEditor } from './block-editor';
 import { ButtonIcon } from './button-icons';
 import type { IconName } from './button-icons';
+import { useCloseOnPressOutside } from '../press-outside';
 import { fillWords } from '../window/language-files';
 import { goHome, zoomStep } from './pan-zoom';
 import { emptyTrash, restoreFromTrash } from './trash';
@@ -68,14 +70,30 @@ function EmptyTrashButton(props: { editor: BlockEditor }) {
   );
 }
 
-/** The open trash: each delete with a Restore button, newest first (08 §9). */
-export function TrashPanel(props: { editor: BlockEditor }) {
+// Escape closes a panel only; it must not also stop the program (09 §7.1).
+function closeOnEscape(event: KeyboardEvent, close: () => void): void {
+  if (event.key !== 'Escape') return;
+  event.preventDefault();
+  close();
+}
+
+function OpenTrash(props: { editor: BlockEditor }) {
   const { editor } = props;
-  const isOpen = useStore(editor.workspace, (state) => state.isTrashOpen);
+  const panel = useRef<HTMLElement>(null);
   const items = useStore(editor.trash, (state) => state.items);
-  if (!isOpen) return null;
+  const close = (): void => {
+    editor.workspace.setState({ isTrashOpen: false });
+  };
+  useCloseOnPressOutside(panel, close, editor.elements.trashButton);
   return (
-    <section className="rbs-trash-panel" aria-label={editor.findText('editor.trash')}>
+    <section
+      ref={panel}
+      className="rbs-trash-panel"
+      aria-label={editor.findText('editor.trash')}
+      onKeyDown={(event) => {
+        closeOnEscape(event, close);
+      }}
+    >
       {items.length === 0 ? <p>{editor.findText('editor.trashEmpty')}</p> : null}
       <ul>
         {items.map((item) => (
@@ -85,6 +103,12 @@ export function TrashPanel(props: { editor: BlockEditor }) {
       {items.length > 0 ? <EmptyTrashButton editor={editor} /> : null}
     </section>
   );
+}
+
+/** The open trash: each delete with a Restore button, newest first. A press outside or Escape closes it (08 §9). */
+export function TrashPanel(props: { editor: BlockEditor }) {
+  const isOpen = useStore(props.editor.workspace, (state) => state.isTrashOpen);
+  return isOpen ? <OpenTrash editor={props.editor} /> : null;
 }
 
 function SquareButton(props: { kind: IconName; words: string; onPress: () => void }) {
@@ -155,17 +179,26 @@ export function WorkspaceButtons(props: { editor: BlockEditor }) {
   );
 }
 
+// A press outside or Escape closes the bubble, like a menu (08 §10).
 function Bubble(props: { editor: BlockEditor; label: string; words: string }) {
   const { editor } = props;
+  const bubble = useRef<HTMLDivElement>(null);
+  const close = (): void => {
+    editor.workspace.setState({ helpBlock: undefined, warningBlock: undefined });
+  };
+  useCloseOnPressOutside(bubble, close);
   return (
-    <div role="dialog" className="rbs-bubble" aria-label={props.label}>
+    <div
+      ref={bubble}
+      role="dialog"
+      className="rbs-bubble"
+      aria-label={props.label}
+      onKeyDown={(event) => {
+        closeOnEscape(event, close);
+      }}
+    >
       <p>{props.words}</p>
-      <button
-        type="button"
-        onClick={() => {
-          editor.workspace.setState({ helpBlock: undefined, warningBlock: undefined });
-        }}
-      >
+      <button type="button" onClick={close}>
         {editor.findText('editor.close')}
       </button>
     </div>
