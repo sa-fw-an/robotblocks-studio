@@ -1,12 +1,4 @@
-import { defineBlock } from '@rbs/plugin-api';
-import musicMemory from '../memory';
+import { articulationFactorBlock } from '../articulation-factor';
 
-export default defineBlock({
-  name: 'staccato-factor',
-  palette: 'ornament',
-  shape: 'value',
-  gives: 'number',
-  belongsInside: ['music.staccato'],
-  // The length the staccato around this block gives each note, or 0 outside a staccato.
-  run: (ctx) => ctx.memory(musicMemory).staccato ?? 0,
-});
+// 32 inside a 1/32 staccato, as in v3.
+export default articulationFactorBlock('staccato-factor', 'staccato');

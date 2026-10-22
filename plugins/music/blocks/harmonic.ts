@@ -1,5 +1,4 @@
 import { defineBlock } from '@rbs/plugin-api';
-import musicMemory from '../memory';
 import { runMouthWith } from '../run-mouth-with';
 
 export default defineBlock({
@@ -7,12 +6,11 @@ export default defineBlock({
   palette: 'tone',
   shape: 'holder',
   slots: {
-    harmonic: { type: 'number', default: 1, rules: { min: 1, whole: true }, quickPicks: [1, 2, 3] },
+    harmonic: { type: 'number', default: 1, rules: { min: 0, whole: true }, quickPicks: [1, 2, 3] },
   },
   mouths: ['do'],
-  // Each pitch inside also plays its harmonic: harmonic 1 is twice its hertz, harmonic 2 three times.
+  // Each pitch inside plays as its nth harmonic instead (v3 harmonic2): 1 is twice its hertz, 2 three times.
   *run(ctx, { harmonic }) {
-    const harmonics = [...ctx.memory(musicMemory).harmonics, harmonic];
-    return yield* runMouthWith(ctx, 'harmonics', harmonics);
+    return yield* runMouthWith(ctx, 'harmonic', harmonic);
   },
 });

@@ -18,9 +18,9 @@ test('golden timing: multiply note value turns 1/4 and 1/2 notes into 1/8 and 1/
   expectExactNotes(messages, ['1/8', '1/4']);
 });
 
-test('golden timing: a 3-in-2 tuplet fits three 1/8 notes in a 1/4, then time carries on exactly', async () => {
+test('golden timing: a tuplet of 1/4 fits three 1/8 notes in a 1/4, then time carries on exactly', async () => {
   const { messages } = await runStacks([
-    [block('music.tuplet', { notes: 3, 'in-time-of': 2 }, times(3, noteOf('1/8'))), noteOf('1/4')],
+    [block('music.tuplet', { value: '1/4' }, times(3, noteOf('1/8'))), noteOf('1/4')],
   ]);
 
   expectExactNotes(messages, ['1/12', '1/12', '1/12', '1/4']);
@@ -43,14 +43,14 @@ test('golden timing: rhythm plays 4 notes of 1/8 one after another', async () =>
   expectExactNotes(messages, ['1/8', '1/8', '1/8', '1/8']);
 });
 
-test('golden timing: skip notes keeps every note in time, and only the first of each 2 sounds', async () => {
+test('golden timing: skip notes 2 keeps every note in time, and sounds one note, then skips 2, as v3', async () => {
   const { messages, bookings } = await runStacks([
     [block('music.skip-notes', { every: 2 }, times(4, noteOf('1/4')))],
   ]);
   const starts = exactStarts(['1/4', '1/4', '1/4', '1/4']);
 
   expectExactNotes(messages, ['1/4', '1/4', '1/4', '1/4']);
-  expect(bookings.notes.map((booking) => booking.at)).toEqual([starts[0], starts[2]]);
+  expect(bookings.notes.map((booking) => booking.at)).toEqual([starts[0], starts[3]]);
 });
 
 test('golden timing: backward plays the notes inside from the bottom up, each at its exact time', async () => {
@@ -98,4 +98,12 @@ test('golden timing: wait beats moves the next note on by exactly that many beat
     { start: first, wholeNotesPlayed: '0' },
     { start: second, wholeNotesPlayed: '5/8' },
   ]);
+});
+
+test('golden timing: simple tuplet plays 5 notes in a 1/2, then time carries on exactly', async () => {
+  const { messages } = await runStacks([
+    [block('music.simple-tuplet', { count: 5, value: '1/2' }), noteOf('1/4')],
+  ]);
+
+  expectExactNotes(messages, ['1/10', '1/10', '1/10', '1/10', '1/10', '1/4']);
 });

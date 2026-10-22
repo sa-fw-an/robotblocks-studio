@@ -1,23 +1,33 @@
 import { expect, test } from 'vitest';
+import { edoNoteNames } from '../edo-names';
 import { intervalName } from '../interval-names';
 import { C4_SEMITONE, hertzOf } from '../pitch-hertz';
+import type { Tuning } from '../pitch-hertz';
+import type { PitchValue } from '../pitch-names';
 import { scaleStepsBetween, semitoneOfDegree } from '../scales';
-import { EQUAL_TEMPERAMENT, ratiosOf, TEMPERAMENT_NAMES, tunedHertz } from '../temperaments';
+import { EQUAL_TEMPERAMENT, ratiosOf, TEMPERAMENT_NAMES } from '../temperaments';
+import { tunedHertz } from '../tuned-hertz';
 
-const C4_HZ = hertzOf(C4_SEMITONE, 440);
+const C4: PitchValue = { name: 'C', octave: 4 };
 const C_MAJOR = { tonic: 0, offsets: [0, 2, 4, 5, 7, 9, 11] };
 
-function temperament(name: string) {
-  const ratios = ratiosOf(name, '');
+function tuningIn(name: string, base = C4): Tuning {
+  const ratios = ratiosOf(name, '1/1 9/8 5/4');
   if (ratios === undefined) throw new Error(`${name} is not a temperament`);
-  return { name, ratios, base: C4_SEMITONE };
+  return {
+    key: { tonic: 'C', mode: 'major' },
+    scale: C_MAJOR,
+    isMovableDo: false,
+    a4: 440,
+    temperament: { name, ratios, base },
+  };
 }
 
-function ratioAbove(name: string, semitones: number): number {
-  return tunedHertz(C4_SEMITONE + semitones, temperament(name), 440) / C4_HZ;
+function hertzIn(name: string, pitchName: string, octave: number, base = C4): number {
+  return tunedHertz({ name: pitchName, octave }, tuningIn(name, base));
 }
 
-test('the temperaments are the ones 07 §8 lists: equal (12, 5, 7, 17, 19, 31 steps), just, Pythagorean, meantone and custom', () => {
+test('the temperaments are the ones 07 §8 lists, with v3 two meantones: 19 and 21 steps', () => {
   expect(TEMPERAMENT_NAMES).toEqual([
     'equal',
     'just',
@@ -28,50 +38,67 @@ test('the temperaments are the ones 07 §8 lists: equal (12, 5, 7, 17, 19, 31 st
     'equal-17',
     'equal-19',
     'equal-31',
+    'meantone-third',
+    'meantone-quarter',
     'custom',
   ]);
   expect(TEMPERAMENT_NAMES.map((name) => ratiosOf(name, '1/1 9/8')?.length)).toEqual([
-    12, 12, 12, 12, 5, 7, 17, 19, 31, 2,
+    12, 12, 12, 12, 5, 7, 17, 19, 31, 19, 21, 2,
   ]);
 });
 
 test('equal temperament gives exactly the first-release hertz for every pitch', () => {
-  for (let semitone = 0; semitone < 120; semitone++) {
-    expect(tunedHertz(semitone, EQUAL_TEMPERAMENT, 440)).toBe(hertzOf(semitone, 440));
+  const tuning = { ...tuningIn('equal'), temperament: EQUAL_TEMPERAMENT };
+  for (let octave = 0; octave < 10; octave++) {
+    expect(tunedHertz({ name: 'G', octave }, tuning)).toBe(hertzOf(octave * 12 + 7, 440));
   }
 });
 
-test('just intonation has a pure fifth (3/2) and a pure major third (5/4) above its base', () => {
-  expect(ratioAbove('just', 7)).toBeCloseTo(3 / 2, 12);
-  expect(ratioAbove('just', 4)).toBeCloseTo(5 / 4, 12);
-  expect(ratioAbove('just', 12 + 9)).toBeCloseTo(2 * (5 / 3), 12);
+test('just intonation counts from A as v3 does, so C4 is 264 Hz, with a pure fifth and third above it', () => {
+  expect(hertzIn('just', 'C', 4)).toBeCloseTo(264, 9);
+  expect(hertzIn('just', 'G', 4)).toBeCloseTo(396, 9);
+  expect(hertzIn('just', 'E', 4)).toBeCloseTo(330, 9);
+  expect(hertzIn('just', 'A', 5)).toBeCloseTo(880, 9);
 });
 
-test('Pythagorean tuning has pure fifths, and its major third is 81/64', () => {
-  expect(ratioAbove('pythagorean', 7)).toBeCloseTo(3 / 2, 12);
-  expect(ratioAbove('pythagorean', 4)).toBeCloseTo(81 / 64, 12);
+test('v3 tunes by the interval above the base: in just intonation B♭ is a minor seventh, 16/9', () => {
+  expect(hertzIn('just', 'Bb', 4)).toBeCloseTo((264 * 16) / 9, 9);
 });
 
-test('quarter-comma meantone has a pure major third, from four fifths of 5^(1/4)', () => {
-  expect(ratioAbove('meantone', 4)).toBeCloseTo(5 / 4, 12);
-  expect(ratioAbove('meantone', 7)).toBeCloseTo(5 ** (1 / 4), 12);
-  expect(ratioAbove('meantone', 12)).toBeCloseTo(2, 12);
+test('Pythagorean tuning counts from A, and its major third is 81/64', () => {
+  const c4 = (440 * 16) / 27;
+  expect(hertzIn('pythagorean', 'C', 4)).toBeCloseTo(c4, 9);
+  expect(hertzIn('pythagorean', 'E', 4)).toBeCloseTo((c4 * 81) / 64, 9);
 });
 
-test('a temperament with other than 12 steps plays each named pitch at its nearest step', () => {
-  expect(ratioAbove('equal-19', 1)).toBeCloseTo(2 ** (2 / 19), 12);
-  expect(ratioAbove('equal-19', 7)).toBeCloseTo(2 ** (11 / 19), 12);
-  expect(ratioAbove('equal-5', -12)).toBeCloseTo(1 / 2, 12);
+test('v3 1/3-comma meantone tells C♯ from D♭', () => {
+  const c4 = hertzIn('meantone-third', 'C', 4);
+  expect(hertzIn('meantone-third', 'C#', 4) / c4).toBeCloseTo(1.037156, 9);
+  expect(hertzIn('meantone-third', 'Db', 4) / c4).toBeCloseTo(1.075693, 9);
 });
 
-test('the base pitch keeps its equal-temperament hertz, so a temperament can start from any pitch', () => {
-  const fromG4 = { ...temperament('just'), base: C4_SEMITONE + 7 };
+test('our quarter-comma meantone has a pure major third, from four fifths of 5^(1/4)', () => {
+  const c4 = hertzIn('meantone', 'C', 4);
+  expect(c4).toBeCloseTo(hertzOf(C4_SEMITONE, 440), 9);
+  expect(hertzIn('meantone', 'E', 4) / c4).toBeCloseTo(5 / 4, 12);
+  expect(hertzIn('meantone', 'G', 4) / c4).toBeCloseTo(5 ** (1 / 4), 12);
+});
 
-  expect(tunedHertz(C4_SEMITONE + 7, fromG4, 440)).toBeCloseTo(hertzOf(C4_SEMITONE + 7, 440), 12);
-  expect(tunedHertz(C4_SEMITONE + 14, fromG4, 440)).toBeCloseTo(
-    (hertzOf(C4_SEMITONE + 7, 440) * 3) / 2,
-    12,
-  );
+test('v3 equal temperaments keep A4 at the A4 setting and step by each name: 19 steps tell C♯ from D♭', () => {
+  expect(edoNoteNames(19)).toEqual([
+    ...['C', 'C♯', 'D♭', 'D', 'D♯', 'E♭', 'E', 'E♯', 'F', 'F♯'],
+    ...['G♭', 'G', 'G♯', 'A♭', 'A', 'A♯', 'B♭', 'B', 'B♯'],
+  ]);
+  expect(hertzIn('equal-19', 'A', 4)).toBeCloseTo(440, 9);
+  expect(hertzIn('equal-19', 'C#', 5) / hertzIn('equal-19', 'C', 5)).toBeCloseTo(2 ** (1 / 19), 12);
+  expect(hertzIn('equal-19', 'Db', 5) / hertzIn('equal-19', 'C', 5)).toBeCloseTo(2 ** (2 / 19), 12);
+  expect(hertzIn('equal-5', 'A', 4)).toBeCloseTo(440, 9);
+});
+
+test('a base pitch other than C takes its hertz from A too: G4 is 396 in just intonation, and D5 a fifth above', () => {
+  const g4 = { name: 'G', octave: 4 };
+  expect(hertzIn('just', 'G', 4, g4)).toBeCloseTo(396, 9);
+  expect(hertzIn('just', 'D', 5, g4)).toBeCloseTo(594, 9);
 });
 
 test('a custom temperament reads ratios starting at 1/1, each bigger than the last, all below 2/1', () => {

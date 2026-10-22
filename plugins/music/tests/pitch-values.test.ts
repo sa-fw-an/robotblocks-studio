@@ -7,9 +7,9 @@ import numberToPitch from '../blocks/number-to-pitch';
 import pitch from '../blocks/pitch';
 import pitchToHertz from '../blocks/pitch-to-hertz';
 import setPitchNumberOffset from '../blocks/set-pitch-number-offset';
+import setKey from '../blocks/set-key';
 import setTemperament from '../blocks/set-temperament';
 import yToPitch from '../blocks/y-to-pitch';
-import { C4_SEMITONE, hertzOf } from '../pitch-hertz';
 import { FakeFailure, makeFakeWorld, runBlock } from './fake-world';
 
 const C4 = { name: 'C', octave: 4 };
@@ -41,17 +41,21 @@ test('y-to-pitch gives the staff pitch at a height: C4 at 0, one letter up every
   expect(pitchAt(-12.5)).toEqual({ name: 'B', octave: 3 });
 });
 
-test('pitch-to-hertz gives the hertz in the thread’s temperament: A4 is 440, or 5/3 above C4 in just intonation', () => {
+test('y-to-pitch spells the staff pitch as the key does, as in v3: F in G major is F♯', () => {
+  const world = makeFakeWorld();
+  runBlock(setKey, world, { key: 'G', mode: 'major' });
+
+  expect(runBlock(yToPitch, world, { y: 37.5 })).toEqual({ name: 'F#', octave: 4 });
+});
+
+test('pitch-to-hertz gives the hertz in the thread’s temperament: E4 is 5/4 above C4, which is 264, in just intonation', () => {
   const world = makeFakeWorld();
   expect(runBlock(pitchToHertz, world, { pitch: 'A4' })).toBe(440);
   expect(runBlock(pitchToHertz, world, { pitch: 300 })).toBe(300);
 
   runBlock(setTemperament, world, { temperament: 'just', base: C4 });
 
-  expect(runBlock(pitchToHertz, world, { pitch: 'A4' })).toBeCloseTo(
-    (hertzOf(C4_SEMITONE, 440) * 5) / 3,
-    10,
-  );
+  expect(runBlock(pitchToHertz, world, { pitch: 'E4' })).toBeCloseTo((264 * 5) / 4, 10);
 });
 
 test('pitch-to-hertz stops the thread when its value is not a pitch', () => {

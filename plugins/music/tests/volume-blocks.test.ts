@@ -5,6 +5,7 @@ import note from '../blocks/note';
 import pitch from '../blocks/pitch';
 import setInstrument from '../blocks/set-instrument';
 import setInstrumentVolume from '../blocks/set-instrument-volume';
+import setMasterVolume from '../blocks/set-master-volume';
 import setPan from '../blocks/set-pan';
 import setVolume from '../blocks/set-volume';
 import volume from '../blocks/volume';
@@ -34,6 +35,15 @@ test('accent below 0 makes the notes softer, and never louder than 100', () => {
   expect(world.sound.notes.map((booking) => booking.volume)).toEqual([25, 100]);
 });
 
+test('accent also scales an instrument with its own volume, as v3 scales every instrument', () => {
+  const world = makeFakeWorld({ mouths: [PITCH_SOL] });
+  runBlock(setInstrumentVolume, world, { instrument: 'sound.electronic-synth', volume: 40 });
+
+  runBlock(accent, world, { change: 50 });
+
+  expect(world.sound.notes.map((booking) => booking.volume)).toEqual([60]);
+});
+
 test('set pan pans every note this thread plays from then on', () => {
   const world = makeFakeWorld();
   runBlock(pitch, world, { pitch: SOL_4 });
@@ -54,9 +64,18 @@ test("set instrument volume plays that instrument at its own volume, and others 
   expect(world.sound.notes.map((booking) => booking.volume)).toEqual([90, 50]);
 });
 
-test('volume and instrument volume give the volumes notes play at now', () => {
+test('volume gives the master volume, as v3 master volume does: 100 until set master volume runs', () => {
   const world = makeFakeWorld();
-  expect(runBlock(volume, world)).toBe(50);
+  expect(runBlock(volume, world)).toBe(100);
+
+  runBlock(setMasterVolume, world, { volume: 30 });
+  runBlock(setVolume, world, { volume: 80 });
+
+  expect(runBlock(volume, world)).toBe(30);
+});
+
+test('instrument volume gives the volume notes on that instrument play at now', () => {
+  const world = makeFakeWorld();
   expect(runBlock(instrumentVolume, world, { instrument: 'sound.piano' })).toBe(50);
 
   runBlock(setInstrumentVolume, world, { instrument: 'sound.piano', volume: 20 });
@@ -72,4 +91,10 @@ test('an instrument slot holding something that is not a name stops the thread',
     'notInstrument',
   );
   expect(() => runBlock(instrumentVolume, world, { instrument: 3 })).toThrow('notInstrument');
+});
+
+test('the volume quick picks are v3 dynamics, ppp 10 to fff 100', () => {
+  expect(setVolume.slots).toMatchObject({
+    volume: { quickPicks: [10, 20, 30, 40, 50, 60, 80, 100] },
+  });
 });

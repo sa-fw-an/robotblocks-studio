@@ -9,6 +9,8 @@ export const FIRST_PITCH: PitchValue = { name: 'sol', octave: 4 };
 
 export const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 export const SOLFEGE = ['do', 're', 'mi', 'fa', 'sol', 'la', 'ti'];
+// The East Indian names of do to ti, which v3 shows for solfège; a pitch keeps its solfège name (v3 WESTERN2EISOLFEGENAMES).
+export const EAST_INDIAN = ['sa', 're', 'ga', 'ma', 'pa', 'dha', 'ni'];
 // Semitones above C (or above do) for each of the seven names, in the same order.
 export const NAME_STEPS = [0, 2, 4, 5, 7, 9, 11];
 
@@ -17,26 +19,38 @@ const MOST_ACCIDENTALS = 2;
 const DEFAULT_OCTAVE = 4;
 const PITCH_WITH_OCTAVE = /^(.*?)\s*(-?\d+)$/;
 
+// v3 also reads x, * and 𝄪 as a double sharp, and 𝄫 as a double flat.
+const DOUBLE_SHARPS = ['x', '*', '𝄪'];
+const DOUBLE_FLAT = '𝄫';
+
 function readAccidental(text: string): number | undefined {
+  if (DOUBLE_SHARPS.includes(text)) return MOST_ACCIDENTALS;
+  if (text === DOUBLE_FLAT) return -MOST_ACCIDENTALS;
   if (text.length > MOST_ACCIDENTALS) return undefined;
   if (/^[#♯]*$/.test(text)) return text.length;
   if (/^[b♭]+$/.test(text)) return -text.length;
   return undefined;
 }
 
-function findBase(lowerText: string): string | undefined {
+// Solfège first, so `sol` isn't `sa`; then East Indian names, read as their solfège; then letters.
+function findBase(lowerText: string): { base: string; typed: string } | undefined {
   const solfege = SOLFEGE.find((name) => lowerText.startsWith(name));
-  if (solfege !== undefined) return solfege;
-  return LETTERS.find((letter) => lowerText.startsWith(letter.toLowerCase()));
+  if (solfege !== undefined) return { base: solfege, typed: solfege };
+  const eastIndian = EAST_INDIAN.findIndex((name) => lowerText.startsWith(name));
+  const eastIndianName = EAST_INDIAN[eastIndian];
+  if (eastIndianName !== undefined)
+    return { base: SOLFEGE[eastIndian] ?? 'do', typed: eastIndianName };
+  const letter = LETTERS.find((name) => lowerText.startsWith(name.toLowerCase()));
+  return letter === undefined ? undefined : { base: letter, typed: letter };
 }
 
-/** Reads a name like `sol`, `fa#`, `Bb` or `G♯`. Gives undefined when it isn't one. */
+/** Reads a name like `sol`, `fa#`, `Bb`, `G♯`, `Cx` or the East Indian `pa`. Gives undefined when it isn't one. */
 export function readPitchName(text: string): PitchName | undefined {
   const lowerText = text.trim().toLowerCase();
-  const base = findBase(lowerText);
-  if (base === undefined) return undefined;
-  const accidental = readAccidental(lowerText.slice(base.length));
-  return accidental === undefined ? undefined : { base, accidental };
+  const found = findBase(lowerText);
+  if (found === undefined) return undefined;
+  const accidental = readAccidental(lowerText.slice(found.typed.length));
+  return accidental === undefined ? undefined : { base: found.base, accidental };
 }
 
 function accidentalSigns(accidental: number, sharp: string, flat: string): string {
@@ -48,11 +62,16 @@ export function writePitchName(name: PitchName): string {
   return name.base + accidentalSigns(name.accidental, '#', 'b');
 }
 
+/** A pitch name as people read it, with ♯ and ♭, like `fa♯` or `B♭`. */
+export function pitchNameToText(text: string): string {
+  const name = readPitchName(text);
+  if (name === undefined) return text;
+  return `${name.base}${accidentalSigns(name.accidental, '♯', '♭')}`;
+}
+
 /** The pitch as people read it, like `fa♯ 4`. */
 export function pitchToText(pitch: PitchValue): string {
-  const name = readPitchName(pitch.name);
-  if (name === undefined) return `${pitch.name} ${pitch.octave}`;
-  return `${name.base}${accidentalSigns(name.accidental, '♯', '♭')} ${pitch.octave}`;
+  return `${pitchNameToText(pitch.name)} ${String(pitch.octave)}`;
 }
 
 /** Reads text like `sol 4`, `G#4` or `sol` (octave 4) as a pitch in the fixed form. */

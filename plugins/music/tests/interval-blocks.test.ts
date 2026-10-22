@@ -5,19 +5,22 @@ import currentInterval from '../blocks/current-interval';
 import currentMode from '../blocks/current-mode';
 import defineMode from '../blocks/define-mode';
 import doubly from '../blocks/doubly';
+import intervalName from '../blocks/interval-name';
 import intervalNumber from '../blocks/interval-number';
 import key from '../blocks/key';
 import measureScalar from '../blocks/measure-scalar';
 import measureSemitones from '../blocks/measure-semitones';
 import modeLength from '../blocks/mode-length';
+import note from '../blocks/note';
 import pitch from '../blocks/pitch';
 import pitchNumber from '../blocks/pitch-number';
 import ratioInterval from '../blocks/ratio-interval';
+import rest from '../blocks/rest';
 import scalarInterval from '../blocks/scalar-interval';
 import semitoneInterval from '../blocks/semitone-interval';
 import setKey from '../blocks/set-key';
 import stepPitch from '../blocks/step-pitch';
-import { FakeFailure, makeFakeWorld, mouthOf, runBlock, runInside } from './fake-world';
+import { FakeFailure, makeFakeWorld, mouthOf, runBlock } from './fake-world';
 import type { FakeWorld } from './fake-world';
 
 function playedPitches(world: FakeWorld): unknown[] {
@@ -29,16 +32,39 @@ test('define-mode collects the pitches inside without playing them, and set-key 
     pitchNumber,
     { number },
   ]);
-  const world = makeFakeWorld({ mouths: [mouthOf(...pentatonic)] });
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf(...pentatonic),
+      mouthOf([pitch, { pitch: 'mi 4' }]),
+      mouthOf([stepPitch, { steps: 1 }]),
+    ],
+  });
 
   runBlock(defineMode, world, { name: 'pentatonic' });
   runBlock(setKey, world, { key: 'C', mode: 'pentatonic' });
-  runBlock(pitch, world, { pitch: 'mi 4' });
-  runBlock(stepPitch, world, { steps: 1 });
+  runBlock(note, world, { value: '1/4' });
+  runBlock(note, world, { value: '1/4' });
 
   expect(playedPitches(world)).toEqual([['mi 4'], ['sol 4']]);
   expect(runBlock(modeLength, world)).toBe(5);
   expect(runBlock(currentMode, world)).toBe('pentatonic');
+});
+
+test('define-mode counts each pitch as its pitch number in the octave and adds 0, as v3 does', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf(
+        [pitchNumber, { number: 4 }],
+        [pitchNumber, { number: 7 }],
+        [pitchNumber, { number: 16 }],
+      ),
+    ],
+  });
+
+  runBlock(defineMode, world, { name: 'triad' });
+  runBlock(setKey, world, { key: 'C', mode: 'triad' });
+
+  expect(runBlock(modeLength, world)).toBe(3);
 });
 
 test('semitone-interval also plays each pitch this many semitones away: 7 above sol 4 is re 5', () => {
@@ -49,13 +75,26 @@ test('semitone-interval also plays each pitch this many semitones away: 7 above 
   expect(playedPitches(world)).toEqual([['sol 4', 're 5']]);
 });
 
+test('a semitone interval of 0 adds no pitch, as in v3', () => {
+  const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: 'sol 4' }])] });
+
+  runBlock(semitoneInterval, world, { semitones: 0 });
+
+  expect(playedPitches(world)).toEqual([['sol 4']]);
+});
+
+test('scalar interval and semitone interval start at v3 defaults of 5', () => {
+  expect(scalarInterval.slots).toMatchObject({ steps: { default: 5 } });
+  expect(semitoneInterval.slots).toMatchObject({ semitones: { default: 5 } });
+});
+
 test('ratio-interval also plays each pitch at its hertz times the ratio', () => {
   const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: 'A4' }])] });
 
   runBlock(ratioInterval, world, { ratio: 1.5 });
 
   expect(world.sound.notes.map((booking) => booking.hz)).toEqual([440, 660]);
-  expect(playedPitches(world)).toEqual([['A 4', '660 Hz']]);
+  expect(playedPitches(world)).toEqual([['A 4', 'E 5 +2¢']]);
 });
 
 test('chord plays each pitch as the root of the chord, all at the same time', () => {
@@ -73,14 +112,64 @@ test('chord with a name it does not know stops the thread with an error', () => 
   );
 });
 
-test('arpeggio runs its mouth once per chord note, moved up to it, one after another', () => {
-  const playSol = mouthOf([pitch, { pitch: 'sol 4' }]);
-  const world = makeFakeWorld({ mouths: [playSol, playSol, playSol] });
+test('arpeggio plays each note once per chord note, in a row, as v3 does: do, sol gives do mi sol, sol ti re', () => {
+  const doThenSol = mouthOf([note, { value: '1/4' }], [note, { value: '1/4' }]);
+  const world = makeFakeWorld({
+    mouths: [doThenSol, mouthOf([pitch, { pitch: 'do 4' }]), mouthOf([pitch, { pitch: 'sol 4' }])],
+  });
 
   runBlock(arpeggio, world, { chord: 'major' });
 
-  expect(playedPitches(world)).toEqual([['sol 4'], ['ti 4'], ['re 5']]);
-  expect(world.sound.notes.map((booking) => booking.at)).toEqual([0, 2 / 3, 4 / 3]);
+  expect(playedPitches(world)).toEqual([
+    ['do 4'],
+    ['mi 4'],
+    ['sol 4'],
+    ['sol 4'],
+    ['ti 4'],
+    ['re 5'],
+  ]);
+  expect(world.sound.notes.map((booking) => booking.at)).toEqual([
+    0,
+    2 / 3,
+    4 / 3,
+    2,
+    8 / 3,
+    10 / 3,
+  ]);
+});
+
+test('a rest inside an arpeggio also repeats once per chord note, as each block does in v3', () => {
+  const world = makeFakeWorld({ mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([rest])] });
+
+  runBlock(arpeggio, world, { chord: 'major' });
+
+  expect(world.now).toBe(2);
+});
+
+test('v3 scalar chords follow the key: a triad on re in C major plays re, fa, la', () => {
+  const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: 're 4' }])] });
+
+  runBlock(chord, world, { chord: 'triad-root' });
+
+  expect(playedPitches(world)).toEqual([['re 4', 'fa 4', 'la 4']]);
+});
+
+test('a v3 chord whose table has no root still plays the root, as v3 chord does', () => {
+  const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: 'do 4' }])] });
+
+  runBlock(chord, world, { chord: 'triad-first-inversion' });
+
+  expect(playedPitches(world)).toEqual([['do 4', 'mi 4', 'sol 4', 'do 5']]);
+});
+
+test('interval name gives the semitones of v3 named intervals: a perfect fifth is 7, an augmented octave 13', () => {
+  const world = makeFakeWorld();
+
+  expect(runBlock(intervalName, world, { interval: 'perfect-5' })).toBe(7);
+  expect(runBlock(intervalName, world, { interval: 'augmented-8' })).toBe(13);
+  expect(() => runBlock(intervalName, world, { interval: 'huge' })).toThrow(
+    new FakeFailure('notChoice'),
+  );
 });
 
 test('doubly doubles an interval', () => {
@@ -97,24 +186,39 @@ test('key and current-mode give the thread’s key, else the settings’', () =>
   expect(runBlock(modeLength, world)).toBe(7);
 });
 
-test('interval-number and current-interval describe the scalar interval they are inside', () => {
-  const answers: unknown[] = [];
+test('set key offers the keys of v3 key lists, C♭ and G♯, D♯, A♯ too', () => {
+  const keys: readonly string[] = setKey.slots?.key.options ?? [];
+
+  expect(['Cb', 'G#', 'D#', 'A#'].every((name) => keys.includes(name))).toBe(true);
+});
+
+test('key gives the tonic with ♯ and ♭, as v3 does: B♭', () => {
+  const world = makeFakeWorld();
+
+  runBlock(setKey, world, { key: 'Bb', mode: 'major' });
+
+  expect(runBlock(key, world)).toBe('B♭');
+});
+
+test('interval-number and current-interval measure the first two pitches of the last note, as in v3', () => {
   const world = makeFakeWorld({
-    mouths: [
-      function* (ctx) {
-        answers.push(yield* runInside(intervalNumber, ctx));
-        answers.push(yield* runInside(currentInterval, ctx));
-        return undefined;
-      },
-    ],
+    mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: 're 4' }])],
   });
-  runBlock(pitch, world, { pitch: 're 4' });
+  expect([runBlock(intervalNumber, world), runBlock(currentInterval, world)]).toEqual([0, 'P1']);
 
   runBlock(scalarInterval, world, { steps: 2 });
 
-  expect(answers).toEqual([2, 'm3']);
-  expect(runBlock(intervalNumber, world)).toBe(0);
-  expect(runBlock(currentInterval, world)).toBe('P1');
+  expect([runBlock(intervalNumber, world), runBlock(currentInterval, world)]).toEqual([3, 'm3']);
+});
+
+test('current-interval says when the second pitch is below the first, as v3 says below', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: 'do 4' }])],
+  });
+
+  runBlock(scalarInterval, world, { steps: -4 });
+
+  expect([runBlock(intervalNumber, world), runBlock(currentInterval, world)]).toEqual([7, 'P5↓']);
 });
 
 test('measure-semitones and measure-scalar measure from one pitch up to another', () => {

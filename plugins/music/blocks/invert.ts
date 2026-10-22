@@ -1,9 +1,8 @@
 import { defineBlock } from '@rbs/plugin-api';
 import { PITCH_SLOT } from '../block-slots';
-import musicMemory from '../memory';
 import type { Inversion } from '../memory';
 import { semitoneOfSlot, tuningForBlock } from '../pitch-for-blocks';
-import { runMouthWith } from '../run-mouth-with';
+import { runMouthWithPitchChange } from '../run-mouth-with';
 
 const STYLES: readonly Inversion['style'][] = ['even', 'odd', 'scalar'];
 
@@ -21,7 +20,9 @@ export default defineBlock({
     const chosen = STYLES.find((name) => name === style);
     if (chosen === undefined) return ctx.fail('notChoice', { value: style });
     const center = semitoneOfSlot(ctx, pitch, tuningForBlock(ctx));
-    const inversions = [...ctx.memory(musicMemory).inversions, { center, style: chosen }];
-    return yield* runMouthWith(ctx, 'inversions', inversions);
+    return yield* runMouthWithPitchChange(ctx, {
+      kind: 'invert',
+      inversion: { center, style: chosen },
+    });
   },
 });

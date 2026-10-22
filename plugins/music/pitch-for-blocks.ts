@@ -8,7 +8,7 @@ import type { PitchValue } from './pitch-names';
 import { readPitch } from './pitch-value';
 import { addToNote } from './play-note';
 import { playerForBlock, settingsOf } from './player';
-import { stepInScale } from './scales';
+import { stepAlongScale } from './scales';
 import { tuningOf } from './thread-state';
 
 /** The tuning of one of music's own blocks: its thread's key and temperament, else the settings'. */
@@ -25,15 +25,15 @@ export function* addPitchFromBlock(ctx: BlockCtx, pitch: PitchValue): MayPause<v
   });
 }
 
-/** Names a semitone count in solfège, as `pitch-number` does, so every user's trace is the same. */
+/** Names a semitone count in solfège, as the scale-degree blocks do, so every user's trace is the same. */
 export function solfegePitch(semitone: number, tuning: Tuning): PitchValue {
   return pitchFromSemitone(semitone, 'solfege', tuning);
 }
 
-/** The pitch a pitch number names: semitones from C4, or from the pitch `set-pitch-number-offset` chose. */
+/** The pitch a pitch number names: semitones from C4, or from the pitch `set-pitch-number-offset` chose. Spelled with flats in a natural key, as in v3. */
 export function pitchOfNumber(ctx: BlockCtx, pitchNumber: number): PitchValue {
   const semitone = ctx.memory(musicMemory).pitchNumberZero + pitchNumber;
-  return solfegePitch(semitone, tuningForBlock(ctx));
+  return pitchFromSemitone(semitone, 'solfege', tuningForBlock(ctx), 'flat');
 }
 
 /** A pitch slot's value in semitones from C0; hertz go to the nearest semitone. Stops the thread when it isn't a pitch. */
@@ -44,15 +44,26 @@ export function semitoneOfSlot(ctx: BlockCtx, value: Value, tuning: Tuning): num
   return semitoneOf(read, tuning) ?? ctx.fail('notPitch', { value });
 }
 
-/** The semitone (from C0) of the last pitch this thread played, or of sol 4 before any. */
-export function lastSemitone(ctx: BlockCtx, tuning: Tuning): number {
+// The semitone (from C0) of the last pitch this thread played, or of sol 4 before any.
+function lastSemitone(ctx: BlockCtx, tuning: Tuning): number {
   const last = ctx.memory(musicMemory).lastPitch ?? FIRST_PITCH;
   return semitoneOf(last, tuning) ?? 0;
+}
+
+/** The semitones (from C0) of the last two notes' pitches, earlier one first, or null until two notes have played. */
+export function lastTwoSemitones(ctx: BlockCtx): { before: number; last: number } | null {
+  const { lastPitch, pitchBeforeLast } = ctx.memory(musicMemory);
+  if (lastPitch === null || pitchBeforeLast === null) return null;
+  const tuning = tuningForBlock(ctx);
+  return {
+    before: semitoneOf(pitchBeforeLast, tuning) ?? 0,
+    last: semitoneOf(lastPitch, tuning) ?? 0,
+  };
 }
 
 /** Semitones from the last pitch to the note this many steps along the key's scale: 1 is the next note up. */
 export function scaleStepSize(ctx: BlockCtx, steps: number): number {
   const tuning = tuningForBlock(ctx);
   const last = lastSemitone(ctx, tuning);
-  return stepInScale(last, tuning.scale, steps) - last;
+  return stepAlongScale(last, tuning.scale, steps) - last;
 }

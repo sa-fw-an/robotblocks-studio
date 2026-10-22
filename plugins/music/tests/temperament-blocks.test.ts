@@ -15,24 +15,25 @@ function bookedHertz(world: FakeWorld): number[] {
   return world.sound.notes.map((booking) => booking.hz);
 }
 
-test('set-temperament tunes the later pitches: la 4 is 5/3 above C4 in just intonation', () => {
+test('set-temperament tunes the later pitches: in just intonation mi 4 is 5/4 above C4, which is 264 as in v3', () => {
   const world = makeFakeWorld();
-  runBlock(pitch, world, { pitch: 'la 4' });
+  runBlock(pitch, world, { pitch: 'mi 4' });
 
   runBlock(setTemperament, world, { temperament: 'just', base: C4 });
-  runBlock(pitch, world, { pitch: 'la 4' });
+  runBlock(pitch, world, { pitch: 'mi 4' });
 
-  expect(bookedHertz(world)[0]).toBe(440);
-  expect(bookedHertz(world)[1]).toBeCloseTo((C4_HZ * 5) / 3, 10);
+  expect(bookedHertz(world)[0]).toBeCloseTo(hertzOf(C4_SEMITONE + 4, 440), 10);
+  expect(bookedHertz(world)[1]).toBeCloseTo((264 * 5) / 4, 10);
 });
 
-test('set-temperament counts from its base pitch: re 5 is a pure fifth above G4', () => {
+test('set-temperament counts from its base pitch: re 5 is a pure fifth above G4, which takes its hertz from A', () => {
   const world = makeFakeWorld();
 
   runBlock(setTemperament, world, { temperament: 'pythagorean', base: { name: 'G', octave: 4 } });
   runBlock(pitch, world, { pitch: 're 5' });
 
-  expect(bookedHertz(world)[0]).toBeCloseTo((hertzOf(C4_SEMITONE + 7, 440) * 3) / 2, 10);
+  const g4 = (440 * 16) / 27;
+  expect(bookedHertz(world)[0]).toBeCloseTo(((g4 * 3) / 2) * (3 / 2), 10);
 });
 
 test('a custom temperament comes from its setting and may have any number of steps', () => {
@@ -80,7 +81,7 @@ test('the A4 tuning setting moves every temperament with it', () => {
 
   runBlock(pitch, world, { pitch: 'do 4' });
 
-  expect(bookedHertz(world)[0]).toBeCloseTo(hertzOf(C4_SEMITONE, 432), 10);
+  expect(bookedHertz(world)[0]).toBeCloseTo((432 * 3) / 5, 10);
 });
 
 test('A thread started by when-i-receive copies the temperament and modes from the sender', () => {
