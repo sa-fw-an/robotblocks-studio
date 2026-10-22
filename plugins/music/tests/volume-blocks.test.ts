@@ -92,3 +92,9 @@ test('an instrument slot holding something that is not a name stops the thread',
   );
   expect(() => runBlock(instrumentVolume, world, { instrument: 3 })).toThrow('notInstrument');
 });
+
+test('the volume quick picks are v3 dynamics, ppp 10 to fff 100', () => {
+  expect(setVolume.slots).toMatchObject({
+    volume: { quickPicks: [10, 20, 30, 40, 50, 60, 80, 100] },
+  });
+});
