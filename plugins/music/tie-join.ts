@@ -23,6 +23,8 @@ function isSameEffects(first: readonly SoundEffect[], second: readonly SoundEffe
 
 function soundsTheSame(first: PlannedNote, second: PlannedNote): boolean {
   return (
+    first.neighbour === null &&
+    second.neighbour === null &&
     first.instrument === second.instrument &&
     first.volume === second.volume &&
     first.pan === second.pan &&

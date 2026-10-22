@@ -5,7 +5,7 @@ import { bookSounds, sendNotePlayed } from './book-note';
 import musicMemory from './memory';
 import type { MusicThreadMemory, NoteBeingBuilt, PlannedNote } from './memory';
 import { noteLength } from './note-length';
-import { arpeggioParts, isSkipped, neighbourParts, silenced } from './note-parts';
+import { arpeggioParts, isSkipped, silenced } from './note-parts';
 import { planNote, planSecondsNote } from './note-plan';
 import type { Player } from './player';
 import { joinTiedNotes } from './tie-join';
@@ -51,9 +51,7 @@ export function* playNote(player: Player, built: NoteBeingBuilt): MayPause<void>
   for (let copy = 0; copy < thread.copies; copy++) {
     for (const chordPart of arpeggioParts(thread, built)) {
       const heard = isSkipped(thread) ? silenced(chordPart) : chordPart;
-      for (const part of neighbourParts(thread, heard)) {
-        yield* playPlanned(player, planNote(player, part));
-      }
+      yield* playPlanned(player, planNote(player, heard));
     }
   }
 }

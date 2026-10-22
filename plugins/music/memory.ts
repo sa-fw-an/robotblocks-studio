@@ -31,6 +31,12 @@ export type HelperStart = { time: number; stack: string };
 /** How a note slides into its pitch inside a `glide`: each pitch starts at `fromRatio` times its own hertz. */
 export type PlannedGlide = { fromRatio: number; seconds: number };
 
+/** A `neighbour` (scale steps) or `semitone-neighbour` (semitones) around the notes inside, each part lasting `value`. */
+export type Neighbour = { move: 'scalar' | 'semitone'; steps: number; value: Fraction };
+
+/** Inside `neighbour`, the note sounds as three parts: its pitches for `seconds`, these pitches for `seconds`, then its pitches again. */
+export type PlannedNeighbour = { pitches: SoundingPitch[]; seconds: number };
+
 /** A note worked out to seconds, ready to book. `soundLength` differs from `end - start` for staccato and slur. */
 export type PlannedNote = {
   pitches: SoundingPitch[];
@@ -43,6 +49,7 @@ export type PlannedNote = {
   vibrato: { depth: number; rateHz: number } | null;
   effects: SoundEffect[];
   glide: PlannedGlide | null;
+  neighbour: PlannedNeighbour | null;
   start: number;
   end: number;
   soundLength: number;
@@ -112,7 +119,7 @@ export type MusicThreadMemory = {
   skip: { every: number; count: number } | null;
   // How many times each note plays, from `duplicate`.
   copies: number;
-  neighbour: { steps: number; value: Fraction } | null;
+  neighbour: Neighbour | null;
   // `lastHz` is the first pitch of the last note inside the glide, which the next note slides from.
   glide: { length: Fraction; lastHz: number | null } | null;
   // Each pitch inside plays as this harmonic instead: 1 is twice its hertz, 2 three times, 0 the pitch itself.

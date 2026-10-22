@@ -35,7 +35,7 @@ function addSound(thread: MusicThreadMemory, note: NoteBeingBuilt, hz: number, t
   note.pitches.push({ hz: harmonicHz, text: hertzText(harmonicHz) });
 }
 
-// Inside `neighbour`, each pitch also has the pitch a few scale steps away, for the note's middle part.
+// Inside `neighbour`, each pitch also has the pitch a few scale steps (or semitones) away, for the note's middle part.
 function addNeighbour(
   thread: MusicThreadMemory,
   note: NoteBeingBuilt,
@@ -43,7 +43,9 @@ function addNeighbour(
   tuning: Tuning,
 ) {
   if (thread.neighbour === null || thread.drumForPitches !== null) return;
-  const neighbour = stepPitch(pitch, thread.neighbour.steps, tuning);
+  const { move, steps } = thread.neighbour;
+  const neighbour =
+    move === 'scalar' ? stepPitch(pitch, steps, tuning) : transposePitch(pitch, steps, tuning);
   const semitone = semitoneOf(neighbour, tuning);
   if (semitone === undefined) return;
   const hz = tunedHertz(semitone, tuning.temperament, tuning.a4) * thread.ratio;
