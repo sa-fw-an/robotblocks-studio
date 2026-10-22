@@ -407,7 +407,7 @@
     "help": "Each note inside is this much louder than the one before. Afterwards the volume goes back."
   },
   "set-master-volume": {
-    "label": "master volume",
+    "label": "set master volume",
     "slots": {
       "volume": "volume"
     },
@@ -885,8 +885,8 @@
     "help": "From here on, this turtle's notes sound from the left (-100), the middle (0) or the right (100)."
   },
   "volume": {
-    "label": "volume",
-    "help": "The volume this turtle's next note plays at, from 0 to 100."
+    "label": "master volume",
+    "help": "The master volume of every sound, from 0 to 100, as the last set master volume left it."
   },
   "instrument-volume": {
     "label": "instrument volume",

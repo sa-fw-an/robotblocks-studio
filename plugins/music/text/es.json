@@ -407,7 +407,7 @@
     "help": "Cada nota de adentro suena tanto más fuerte que la anterior. Después, el volumen vuelve a como estaba."
   },
   "set-master-volume": {
-    "label": "volumen general",
+    "label": "fijar volumen general",
     "slots": {
       "volume": "volumen"
     },
@@ -885,8 +885,8 @@
     "help": "Desde aquí, las notas de esta tortuga suenan desde la izquierda (-100), el centro (0) o la derecha (100)."
   },
   "volume": {
-    "label": "volumen",
-    "help": "El volumen con el que suena la próxima nota de esta tortuga, de 0 a 100."
+    "label": "volumen general",
+    "help": "El volumen general de todos los sonidos, de 0 a 100, como lo dejó el último fijar volumen general."
   },
   "instrument-volume": {
     "label": "volumen del instrumento",
