@@ -34,7 +34,7 @@ export function playerForService(api: PluginApi, ctx: BlockCtx): Player {
     settings: api.settings,
     sound: api.services.get<SoundService>('sound'),
     send: (name, data) => {
-      api.messages.send(name, data);
+      ctx.sendFrom(api, name, data);
     },
   };
 }

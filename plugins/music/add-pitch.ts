@@ -5,6 +5,7 @@ import type { Tuning } from './pitch-hertz';
 import { pitchToText } from './pitch-names';
 import type { PitchValue } from './pitch-names';
 import { shiftPitch, stepPitch } from './pitch-moves';
+import { HERTZ_SYMBOL } from './pitch-value';
 import { tuningOf } from './thread-state';
 
 // Inside the drums plugin's `set-drum`, every pitch plays that drum instead (11 §5.6).
@@ -45,5 +46,5 @@ export function addPitch(
 
 /** Adds a pitch given in hertz, as the `hertz` block does. */
 export function addHertz(thread: MusicThreadMemory, note: NoteBeingBuilt, hz: number): void {
-  addSound(thread, note, hz, `${String(hz)} Hz`);
+  addSound(thread, note, hz, `${String(hz)} ${HERTZ_SYMBOL}`);
 }

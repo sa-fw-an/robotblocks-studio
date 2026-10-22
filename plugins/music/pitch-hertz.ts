@@ -7,7 +7,7 @@ import {
   writePitchName,
 } from './pitch-names';
 import type { PitchValue } from './pitch-names';
-import { SEMITONES_PER_OCTAVE, tonicStep, withinOctave } from './scales';
+import { SEMITONES_PER_OCTAVE, tonicStep, usesFlats, withinOctave } from './scales';
 import type { Key } from './scales';
 
 // Pitches are counted in semitones from C0, so A4 is 57 and C4 is 48.
@@ -40,10 +40,6 @@ export function hertzOf(semitone: number, a4: number): number {
 /** The nearest semitone (from C0) to a number of hertz. */
 export function semitoneFromHertz(hz: number, a4: number): number {
   return Math.round(A4_SEMITONE + SEMITONES_PER_OCTAVE * Math.log2(hz / a4));
-}
-
-function usesFlats(key: Key): boolean {
-  return key.tonic === 'F' || key.tonic.endsWith('b');
 }
 
 /** Names a semitone count as solfège or letters, spelled with sharps or flats to suit the key. */

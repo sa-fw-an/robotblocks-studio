@@ -69,6 +69,7 @@ export function makeFakeThread(mouthSignal?: Signal): FakeThread {
     sharedMemory: notInThisFake,
     setting: notInThisFake,
     send: notInThisFake,
+    sendFrom: notInThisFake,
     trigger: notInThisFake,
     findStacks: notInThisFake,
     runStack: notInThisFake,

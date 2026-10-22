@@ -1,4 +1,4 @@
-import type { ProgramApi } from './api';
+import type { PluginApi, ProgramApi } from './api';
 import type { PluginMemory } from './memory';
 import type { PlainObject, PlainValue } from './plain-value';
 import type { BlockId } from './project';
@@ -50,6 +50,8 @@ export type BlockCtx<Slots extends SlotDefinitions = SlotDefinitions> = {
   service<Service>(name: ServiceName<Service>): Service;
   /** Sends a message by full name, stamped with this thread's run time. */
   send(name: string, data: PlainValue): void;
+  /** Sends a message owned by the plugin of `api`, stamped with this thread: how a service reports for the block that called it. */
+  sendFrom(api: PluginApi, name: string, data: PlainValue): void;
   /** Starts every stack that matches this trigger, at this thread's time, and gives back their thread ids. */
   trigger(name: string, data: PlainValue): ThreadId[];
   /** The stacks whose top is this Start block, by full name, like `logic.action`. */
