@@ -31,12 +31,18 @@ test('define-mode collects the pitches inside without playing them, and set-key 
     pitchNumber,
     { number },
   ]);
-  const world = makeFakeWorld({ mouths: [mouthOf(...pentatonic)] });
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf(...pentatonic),
+      mouthOf([pitch, { pitch: 'mi 4' }]),
+      mouthOf([stepPitch, { steps: 1 }]),
+    ],
+  });
 
   runBlock(defineMode, world, { name: 'pentatonic' });
   runBlock(setKey, world, { key: 'C', mode: 'pentatonic' });
-  runBlock(pitch, world, { pitch: 'mi 4' });
-  runBlock(stepPitch, world, { steps: 1 });
+  runBlock(note, world, { value: '1/4' });
+  runBlock(note, world, { value: '1/4' });
 
   expect(playedPitches(world)).toEqual([['mi 4'], ['sol 4']]);
   expect(runBlock(modeLength, world)).toBe(5);
