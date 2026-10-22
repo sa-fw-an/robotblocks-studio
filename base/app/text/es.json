@@ -68,7 +68,9 @@
     "moveCancelled": "Movimiento cancelado",
     "deleted": "Se borró {block}",
     "undid": "Deshecho: {label}",
-    "redid": "Rehecho: {label}"
+    "redid": "Rehecho: {label}",
+    "failed": "Problema en {block}: {problem}",
+    "cut": "Cortado {block}"
   },
   "window": {
     "languageName": "Español",
@@ -168,7 +170,8 @@
       "myProjects": "Mis proyectos…",
       "saveToFile": "Guardar en un archivo",
       "close": "Cerrar Mis proyectos",
-      "plugins": "Complementos y perfiles…"
+      "plugins": "Complementos y perfiles…",
+      "shortcuts": "Atajos de teclado"
     },
     "openReport": {
       "label": "Lo que cambiamos al abrir",
@@ -186,7 +189,122 @@
     "stageFullScreen": "Pantalla completa",
     "stageLeaveFullScreen": "Salir de pantalla completa",
     "stageHide": "Ocultar el escenario",
-    "stageMoveHelp": "Las flechas mueven el escenario. Mayúsculas y las flechas cambian su tamaño."
+    "stageMoveHelp": "Las flechas mueven el escenario. Mayúsculas y las flechas cambian su tamaño.",
+    "spaceWithOneBlock": "{space}, 1 bloque",
+    "spaceWithBlocks": "{space}, {count} bloques",
+    "shortcuts": {
+      "title": "Atajos de teclado",
+      "close": "Cerrar atajos de teclado",
+      "keys": "Teclas",
+      "action": "Hace",
+      "groups": {
+        "app": "En todas partes",
+        "editor": "Bloques",
+        "moving": "Mover un bloque"
+      },
+      "rows": {
+        "playOrStop": {
+          "keys": "Espacio",
+          "action": "Reproducir o parar"
+        },
+        "play": {
+          "keys": "Ctrl/Cmd Intro",
+          "action": "Reproducir"
+        },
+        "escape": {
+          "keys": "Escape",
+          "action": "Cerrar lo que está abierto, o parar"
+        },
+        "undo": {
+          "keys": "Ctrl/Cmd Z",
+          "action": "Deshacer"
+        },
+        "redo": {
+          "keys": "Ctrl/Cmd Mayús Z, Ctrl Y",
+          "action": "Rehacer"
+        },
+        "spaces": {
+          "keys": "F6, Mayús F6",
+          "action": "Ir a la parte siguiente o anterior de la ventana"
+        },
+        "help": {
+          "keys": "?",
+          "action": "Ayuda del bloque con el foco"
+        },
+        "upDown": {
+          "keys": "↓, ↑",
+          "action": "Bloque siguiente o anterior"
+        },
+        "inside": {
+          "keys": "→",
+          "action": "Entrar en un bloque"
+        },
+        "outside": {
+          "keys": "←",
+          "action": "Salir al bloque que contiene este"
+        },
+        "homeEnd": {
+          "keys": "Inicio, Fin",
+          "action": "Primer o último bloque de la pila"
+        },
+        "stacks": {
+          "keys": "Ctrl/Cmd ↓, Ctrl/Cmd ↑",
+          "action": "Pila siguiente o anterior"
+        },
+        "enter": {
+          "keys": "Intro",
+          "action": "Abrir el selector de una ranura, o tomar un bloque"
+        },
+        "run": {
+          "keys": "R",
+          "action": "Ejecutar esta pila"
+        },
+        "delete": {
+          "keys": "Supr, Retroceso",
+          "action": "Borrar el bloque"
+        },
+        "menu": {
+          "keys": "Mayús F10, tecla Menú",
+          "action": "Menú del bloque"
+        },
+        "palettes": {
+          "keys": "P",
+          "action": "Ir a las paletas"
+        },
+        "search": {
+          "keys": "/",
+          "action": "Buscar en las paletas"
+        },
+        "pan": {
+          "keys": "Alt + flechas",
+          "action": "Mover la vista"
+        },
+        "clipboard": {
+          "keys": "Ctrl/Cmd C, X, V, D",
+          "action": "Copiar, cortar, pegar, duplicar"
+        },
+        "zoom": {
+          "keys": "Ctrl/Cmd Alt +, −, 0",
+          "action": "Acercar, alejar, volver al 100%"
+        },
+        "fitAll": {
+          "keys": "Mayús 1",
+          "action": "Mostrar todos los bloques (Inicio)"
+        },
+        "chooseSpot": {
+          "keys": "Flechas",
+          "action": "Elegir adónde va el bloque"
+        },
+        "drop": {
+          "keys": "Intro",
+          "action": "Soltarlo ahí"
+        },
+        "cancel": {
+          "keys": "Escape",
+          "action": "Devolverlo a su sitio"
+        }
+      }
+    }
   },
   "storage": {
     "myProjects": "Mis proyectos",
