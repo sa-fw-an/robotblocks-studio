@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp, paletteTree } from './app-page';
+import { middleOf, mouseDrag, openApp, paletteTree, touchDrag } from './app-page';
 
 const SIZES = [
   { name: 'phone', width: 390, height: 844, hasTouch: true },
@@ -14,6 +14,24 @@ async function showPalettes(page: Page, isPhone: boolean): Promise<void> {
     .getByRole('navigation', { name: 'Views' })
     .getByRole('button', { name: 'Palettes' })
     .click();
+}
+
+// Reads browser storage itself, so the test knows the setting really reached IndexedDB.
+function storedSetting(page: Page, name: string): Promise<unknown> {
+  return page.evaluate(
+    (key) =>
+      new Promise<unknown>((resolve) => {
+        const opening = indexedDB.open(`robotblocks:${new URL('./', location.href).pathname}`);
+        opening.onsuccess = () => {
+          const reading = opening.result.transaction('settings').objectStore('settings').get(key);
+          reading.onsuccess = () => {
+            const value: unknown = reading.result;
+            resolve(value);
+          };
+        };
+      }),
+    name,
+  );
 }
 
 for (const size of SIZES) {
@@ -66,6 +84,38 @@ test.describe('laptop, 1280 × 800', () => {
 
     await fold.click();
     await expect(paletteTree(page)).toBeVisible();
+  });
+
+  test('dragging the palette bar’s edge widens it, and the width is kept after a reload', async ({
+    page,
+  }) => {
+    await openApp(page);
+    const bar = page.getByRole('region', { name: 'Palettes' });
+    const edge = page.getByRole('separator', { name: 'Palette bar width' });
+    const wider = String(Number(await edge.getAttribute('aria-valuenow')) + 80);
+    const from = await middleOf(edge);
+
+    await mouseDrag(page, from, { x: from.x + 80, y: from.y });
+    await expect(edge).toHaveAttribute('aria-valuenow', wider);
+    // The width is written to browser storage a moment after the drag ends.
+    await expect.poll(() => storedSetting(page, 'app.paletteBarWidth')).toBe(Number(wider));
+
+    await page.reload();
+    await expect(bar).toHaveCSS('width', `${wider}px`);
+  });
+});
+
+test.describe('tablet with touch, 1024 × 768', () => {
+  test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
+
+  test('a finger drags the palette bar’s edge too', async ({ page }) => {
+    await openApp(page);
+    const edge = page.getByRole('separator', { name: 'Palette bar width' });
+    const from = await middleOf(edge);
+    const before = Number(await edge.getAttribute('aria-valuenow'));
+
+    await touchDrag(await page.context().newCDPSession(page), from, { x: from.x + 100, y: from.y });
+    await expect(edge).toHaveAttribute('aria-valuenow', String(before + 100));
   });
 });
 

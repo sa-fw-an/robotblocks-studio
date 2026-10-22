@@ -76,6 +76,7 @@
     "languageName": "Español",
     "direction": "ltr",
     "palettesButton": "Paletas",
+    "paletteWidth": "Ancho de la barra de paletas",
     "phone": {
       "bar": "Vistas",
       "views": "Zona principal",
