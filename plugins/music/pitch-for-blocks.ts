@@ -25,15 +25,15 @@ export function* addPitchFromBlock(ctx: BlockCtx, pitch: PitchValue): MayPause<v
   });
 }
 
-/** Names a semitone count in solfège, as `pitch-number` does, so every user's trace is the same. */
+/** Names a semitone count in solfège, as the scale-degree blocks do, so every user's trace is the same. */
 export function solfegePitch(semitone: number, tuning: Tuning): PitchValue {
   return pitchFromSemitone(semitone, 'solfege', tuning);
 }
 
-/** The pitch a pitch number names: semitones from C4, or from the pitch `set-pitch-number-offset` chose. */
+/** The pitch a pitch number names: semitones from C4, or from the pitch `set-pitch-number-offset` chose. Spelled with flats in a natural key, as in v3. */
 export function pitchOfNumber(ctx: BlockCtx, pitchNumber: number): PitchValue {
   const semitone = ctx.memory(musicMemory).pitchNumberZero + pitchNumber;
-  return solfegePitch(semitone, tuningForBlock(ctx));
+  return pitchFromSemitone(semitone, 'solfege', tuningForBlock(ctx), 'flat');
 }
 
 /** A pitch slot's value in semitones from C0; hertz go to the nearest semitone. Stops the thread when it isn't a pitch. */

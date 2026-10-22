@@ -170,6 +170,14 @@ test('pitch number 7 is G4, as in v3, and is named the same whatever the pitch-n
   expect(letters.sent[0]?.data).toMatchObject({ pitches: ['do 4'] });
 });
 
+test('pitch number 1 in C major is named re♭ 4, as v3 spells pitch numbers with flats in a natural key', () => {
+  const world = makeFakeWorld({ mouths: [mouthOf([pitchNumber, { number: 1 }])] });
+
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.sent[0]?.data).toMatchObject({ pitches: ['re♭ 4'] });
+});
+
 test('scalar step moves along the scale from the last pitch: one step up from sol is la', () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([pitch, { pitch: SOL_4 }]), mouthOf([stepPitch, { steps: 1 }])],

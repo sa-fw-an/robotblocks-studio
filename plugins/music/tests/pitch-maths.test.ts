@@ -110,6 +110,23 @@ test('a pitch is spelled by the key signature of the tonic and mode: D minor and
   expect(pitchFromSemitone(54, 'letters', fSharpMinor)).toEqual({ name: 'F#', octave: 4 });
 });
 
+test('modes with no v3 key list are natural and spell moved pitches with sharps: F major pentatonic', () => {
+  const fPentatonic = { ...C_MAJOR, key: { tonic: 'F', mode: 'major-pentatonic' } };
+  expect(pitchFromSemitone(58, 'letters', fPentatonic)).toEqual({ name: 'A#', octave: 4 });
+});
+
+test('v3 spells D harmonic minor with flats but E harmonic minor as natural, with sharps', () => {
+  const dHarmonicMinor = { ...C_MAJOR, key: { tonic: 'D', mode: 'harmonic-minor' } };
+  const eHarmonicMinor = { ...C_MAJOR, key: { tonic: 'E', mode: 'harmonic-minor' } };
+  expect(pitchFromSemitone(58, 'letters', dHarmonicMinor)).toEqual({ name: 'Bb', octave: 4 });
+  expect(pitchFromSemitone(51, 'letters', eHarmonicMinor)).toEqual({ name: 'D#', octave: 4 });
+});
+
+test('a natural key like C major spells a pitch number with flats, as v3 does, but a sharp key with sharps', () => {
+  expect(pitchFromSemitone(49, 'letters', C_MAJOR, 'flat')).toEqual({ name: 'Db', octave: 4 });
+  expect(pitchFromSemitone(49, 'letters', G_MAJOR, 'flat')).toEqual({ name: 'C#', octave: 4 });
+});
+
 test('sharps and flats change the accidental, and past two they spell the pitch again', () => {
   expect(shiftPitch({ name: 'sol', octave: 4 }, 1, C_MAJOR)).toEqual({ name: 'sol#', octave: 4 });
   expect(shiftPitch({ name: 'sol#', octave: 4 }, -2, C_MAJOR)).toEqual({ name: 'solb', octave: 4 });
