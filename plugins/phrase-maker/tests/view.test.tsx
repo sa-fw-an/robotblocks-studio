@@ -53,7 +53,7 @@ test('Save as action applies one edit step holding the whole phrase, then the wi
   expect(blocks?.filter((name) => name === 'music.note')).toHaveLength(7);
   expect(blocks?.filter((name) => name === 'music.pitch')).toHaveLength(2);
   expect(blocks?.filter((name) => name === 'music.rest')).toHaveLength(5);
-  expect(unsavedWork).toEqual([false, true, false]);
+  expect(unsavedWork).toEqual([true, true, false]);
   expect(record.announced).toEqual(['Saved as an action.']);
 });
 

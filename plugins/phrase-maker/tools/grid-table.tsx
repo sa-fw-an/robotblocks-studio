@@ -7,7 +7,7 @@ import { fillWords } from './fill-words';
 
 // Like v3, a column is as wide as its note is long, so a 1/2 note looks twice as long as a 1/4 note.
 const WHOLE_NOTE_WIDTH_PX = 192;
-const NARROWEST_COLUMN_PX = 40;
+const NARROWEST_COLUMN_PX = 44;
 
 /** The row or column picked for the edit bar, if any. */
 export type Selection = { kind: 'row' | 'column'; index: number } | undefined;
@@ -68,7 +68,7 @@ function GridRows(props: GridTableProps): ReactNode {
 
 function ValueRow(props: GridTableProps): ReactNode {
   return (
-    <tr>
+    <tr className="phrase-maker-values">
       <td />
       {props.grid.columns.map((column, columnIndex) => {
         const value = fractionToText(column.value);

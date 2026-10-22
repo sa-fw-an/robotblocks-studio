@@ -3,8 +3,8 @@ import phraseMakerBlock from './blocks/phrase-maker';
 import { PhraseMakerView } from './tools/phrase-maker-view';
 
 // The window is wide enough for the toolbar and a few columns; the grid scrolls inside it (09 §6.2).
-const MIN_WIDTH = 480;
-const MIN_HEIGHT = 320;
+const MIN_WIDTH = 560;
+const MIN_HEIGHT = 480;
 
 export default definePlugin({
   blocks: [phraseMakerBlock],
