@@ -1,0 +1,63 @@
+{
+  "settings": {
+    "background": {
+      "white": "سفید",
+      "grey": "سرمئی",
+      "black": "سیاہ .",
+      "red": "سرخ",
+      "orange": "نارنجی",
+      "yellow": "پیلا",
+      "green": "سبز",
+      "blue": "نیلا",
+      "purple": "جامنی"
+    }
+  },
+  "picker": {
+    "label": "رنگ",
+    "shade": "سایہ",
+    "grey": "سرمئی",
+    "colors": {
+      "red": "سرخ",
+      "orange": "نارنجی",
+      "yellow": "پیلا",
+      "green": "سبز",
+      "blue": "نیلا",
+      "purple": "جامنی"
+    }
+  },
+  "set-background": {
+    "label": "پس منظر",
+    "slots": {
+      "color": "رنگ"
+    }
+  },
+  "show-grid": {
+    "slots": {
+      "grid": "گرڈ"
+    },
+    "options": {
+      "none": "کوئی نہیں",
+      "cartesian": "کارٹیسیان",
+      "polar": "قطبی"
+    }
+  },
+  "scroll": {
+    "label": "اسکرول xy",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "left": {
+    "label": "بائیں"
+  },
+  "right": {
+    "label": "دائیں"
+  },
+  "width": {
+    "label": "چوڑائی"
+  },
+  "height": {
+    "label": "اونچائی"
+  }
+}

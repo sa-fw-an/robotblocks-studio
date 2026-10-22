@@ -1,0 +1,63 @@
+{
+  "settings": {
+    "background": {
+      "white": "Blanc",
+      "grey": "Gris",
+      "black": "Noir",
+      "red": "Rouge",
+      "orange": "Orange",
+      "yellow": "Jaune",
+      "green": "Vert",
+      "blue": "Bleu",
+      "purple": "Violet"
+    }
+  },
+  "picker": {
+    "label": "La couleur",
+    "shade": "l'ombre",
+    "grey": "gris",
+    "colors": {
+      "red": "rouge",
+      "orange": "orange",
+      "yellow": "jaune",
+      "green": "vert",
+      "blue": "bleu",
+      "purple": "violet"
+    }
+  },
+  "set-background": {
+    "label": "le fond",
+    "slots": {
+      "color": "la couleur"
+    }
+  },
+  "show-grid": {
+    "slots": {
+      "grid": "Grille"
+    },
+    "options": {
+      "none": "aucun",
+      "cartesian": "Coordonnées cartésiennes",
+      "polar": "polaire"
+    }
+  },
+  "scroll": {
+    "label": "défiler xy",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "left": {
+    "label": "gauche"
+  },
+  "right": {
+    "label": "droite"
+  },
+  "width": {
+    "label": "largeur"
+  },
+  "height": {
+    "label": "hauteur"
+  }
+}
