@@ -19,6 +19,8 @@ function exportParts(base: TestBase): ExportParts {
     stopRun: () => {
       base.engine.stop();
     },
+    blocksPicture: () => '',
+    playerPage: () => Promise.resolve(''),
   };
 }
 

@@ -78,3 +78,34 @@ test('PNG and SVG export from the Export… dialog as pictures of the stage draw
   expect(svg.name).toBe('Two squares.svg');
   expect(svg.bytes.toString('utf8')).toContain('<polyline');
 });
+
+test('the blocks picture exports from the Export… dialog as SVG and PNG', async ({ page }) => {
+  await openApp(page);
+  await turnOn(page, ['Stage', 'Turtle', 'Blocks picture']);
+  await openFile(page, projectFile('two-squares.json'));
+
+  const svg = await exportAs(page, 'Picture of the blocks (SVG)');
+  const png = await exportAs(page, 'Picture of the blocks (PNG)');
+
+  expect(svg.name).toBe('Two squares.svg');
+  expect(svg.bytes.toString('utf8')).toContain('<svg');
+  expect(png.name).toBe('Two squares.png');
+  expect([...png.bytes.subarray(0, PNG_SIGNATURE.length)]).toEqual(PNG_SIGNATURE);
+});
+
+test('the web page exports from the Export… dialog and opens on its own with a Play button', async ({
+  page,
+  context,
+}) => {
+  await openApp(page);
+  await turnOn(page, ['Stage', 'Turtle', 'Web page']);
+  await openFile(page, projectFile('two-squares.json'));
+
+  const html = await exportAs(page, 'Web page that plays it (HTML)');
+
+  expect(html.name).toBe('Two squares.html');
+  expect(html.bytes.toString('utf8')).toContain('id="rbs-project"');
+  const player = await context.newPage();
+  await player.setContent(html.bytes.toString('utf8'));
+  await expect(player.getByRole('button', { name: 'Play' })).toBeVisible();
+});
