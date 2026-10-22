@@ -87,6 +87,17 @@ test('a semitone is named with sharps, or with flats in a flat key, and reads ba
   }
 });
 
+test('a pitch is spelled by the key signature of the tonic and mode: D minor and C minor use flats', () => {
+  const dMinor = { ...C_MAJOR, key: { tonic: 'D', mode: 'minor' } };
+  const cMinor = { ...C_MAJOR, key: { tonic: 'C', mode: 'minor' } };
+  const aMinor = { ...C_MAJOR, key: { tonic: 'A', mode: 'minor' } };
+  const fSharpMinor = { ...C_MAJOR, key: { tonic: 'F#', mode: 'minor' } };
+  expect(pitchFromSemitone(58, 'letters', dMinor)).toEqual({ name: 'Bb', octave: 4 });
+  expect(pitchFromSemitone(51, 'letters', cMinor)).toEqual({ name: 'Eb', octave: 4 });
+  expect(pitchFromSemitone(56, 'letters', aMinor)).toEqual({ name: 'G#', octave: 4 });
+  expect(pitchFromSemitone(54, 'letters', fSharpMinor)).toEqual({ name: 'F#', octave: 4 });
+});
+
 test('sharps and flats change the accidental, and past two they spell the pitch again', () => {
   expect(shiftPitch({ name: 'sol', octave: 4 }, 1, C_MAJOR)).toEqual({ name: 'sol#', octave: 4 });
   expect(shiftPitch({ name: 'sol#', octave: 4 }, -2, C_MAJOR)).toEqual({ name: 'solb', octave: 4 });
