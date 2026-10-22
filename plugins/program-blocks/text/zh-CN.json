@@ -1,0 +1,24 @@
+{
+  "title": "程序",
+  "palettes": {
+    "program": "程序"
+  },
+  "make-block": {
+    "label": "创建块",
+    "slots": {
+      "name": "名称",
+      "inputs": "输入"
+    }
+  },
+  "connect-block": {
+    "options": {
+      "next": "下方"
+    }
+  },
+  "move-block": {
+    "slots": {
+      "x": "X座標",
+      "y": "Y座標"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Programma",
+  "palettes": {
+    "program": "Programma"
+  },
+  "make-block": {
+    "label": "fare blocco",
+    "slots": {
+      "name": "nome",
+      "inputs": "ingresso"
+    }
+  },
+  "connect-block": {
+    "options": {
+      "next": "sotto"
+    }
+  },
+  "move-block": {
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  }
+}
