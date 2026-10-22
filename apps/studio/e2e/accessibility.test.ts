@@ -2,8 +2,10 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { openApp, workspace } from './app-page';
+import { openTestProject } from './stage-page';
 
 const SERIOUS = ['serious', 'critical'];
+const THEMES = ['Light', 'Dark', 'High contrast'];
 
 // Lists each serious failure with the elements it was found on, so a failing test says what to fix.
 async function seriousFailures(page: Page): Promise<string[]> {
@@ -23,49 +25,118 @@ async function chooseTheme(page: Page, theme: string): Promise<void> {
   await page.keyboard.press('Escape');
 }
 
-for (const theme of ['Light', 'Dark', 'High contrast']) {
-  test(`${DONE_WHEN} (main screen with blocks, ${theme})`, async ({ page }) => {
-    await openApp(page);
-    await chooseTheme(page, theme);
-    await page.getByRole('button', { name: 'repeat 4', exact: true }).click();
-    await expect(workspace(page).getByRole('treeitem')).toHaveCount(1);
-
-    expect(await seriousFailures(page)).toEqual([]);
-  });
+async function addRepeat(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'repeat 4', exact: true }).click();
+  await expect(workspace(page).getByRole('treeitem')).toHaveCount(1);
 }
 
-test(`${DONE_WHEN} (settings)`, async ({ page }) => {
-  await openApp(page);
-  await page.getByRole('button', { name: 'Settings' }).click();
-  await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
-
-  expect(await seriousFailures(page)).toEqual([]);
-});
-
-test(`${DONE_WHEN} (My Projects)`, async ({ page }) => {
-  await openApp(page);
+async function chooseFromAppMenu(page: Page, item: string): Promise<void> {
   await page.getByRole('button', { name: 'Menu' }).click();
-  await page.getByRole('menuitem', { name: 'My projects…' }).click();
-  await expect(page.getByRole('dialog', { name: 'My Projects' })).toBeVisible();
+  await page.getByRole('menuitem', { name: item }).click();
+}
 
-  expect(await seriousFailures(page)).toEqual([]);
-});
+/** One screen of the app, and how to open it from a fresh start. */
+type Screen = { name: string; open: (page: Page) => Promise<void> };
 
-test(`${DONE_WHEN} (plugins screen with a question)`, async ({ page }) => {
-  await openApp(page);
-  await page.getByRole('button', { name: 'Menu' }).click();
-  await page.getByRole('menuitem', { name: 'Plugins and presets…' }).click();
-  await page.getByRole('switch', { name: 'Sound' }).click();
-  await expect(page.getByRole('alertdialog')).toBeVisible();
+const SCREENS: Screen[] = [
+  { name: 'main screen with blocks', open: addRepeat },
+  {
+    name: 'settings',
+    open: async (page) => {
+      await page.getByRole('button', { name: 'Settings' }).click();
+      await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+    },
+  },
+  {
+    name: 'My Projects',
+    open: async (page) => {
+      await chooseFromAppMenu(page, 'My projects…');
+      await expect(page.getByRole('dialog', { name: 'My Projects' })).toBeVisible();
+    },
+  },
+  {
+    name: 'keyboard shortcuts',
+    open: async (page) => {
+      await chooseFromAppMenu(page, 'Keyboard shortcuts');
+      await expect(page.getByRole('dialog', { name: 'Keyboard shortcuts' })).toBeVisible();
+    },
+  },
+  {
+    name: 'plugins screen with a question',
+    open: async (page) => {
+      await chooseFromAppMenu(page, 'Plugins and presets…');
+      await page.getByRole('switch', { name: 'Sound' }).click();
+      await expect(page.getByRole('alertdialog')).toBeVisible();
+    },
+  },
+  {
+    name: 'block menu',
+    open: async (page) => {
+      await addRepeat(page);
+      await workspace(page).getByRole('treeitem').focus();
+      await page.keyboard.press('Shift+F10');
+      await expect(page.getByRole('menu')).toBeVisible();
+    },
+  },
+  {
+    name: 'block help',
+    open: async (page) => {
+      await addRepeat(page);
+      await workspace(page).getByRole('treeitem').focus();
+      await page.keyboard.press('?');
+      await expect(page.getByRole('dialog', { name: 'Help' })).toBeVisible();
+    },
+  },
+  {
+    name: 'open trash',
+    open: async (page) => {
+      await addRepeat(page);
+      await workspace(page).getByRole('treeitem').focus();
+      await page.keyboard.press('Delete');
+      await page.getByRole('button', { name: 'Trash' }).click();
+      await expect(page.getByRole('region', { name: 'Trash' })).toBeVisible();
+    },
+  },
+];
 
-  expect(await seriousFailures(page)).toEqual([]);
-});
+// Every slot type's picker, by the slot each one opens from in the test project.
+const PICKER_SLOTS = [
+  /^times: 4$/,
+  /^name: box$/,
+  /^by: 1$/,
+  /^text: hello$/,
+  /^on: yes$/,
+  /^value: hello$/,
+  /^wrap: on$/,
+  /^colour: /,
+  /^pitch: sol/,
+  /^value: 1\/4$/,
+  /^instrument: /,
+  /^drum: /,
+];
 
-test(`${DONE_WHEN} (an open picker)`, async ({ page }) => {
-  await openApp(page);
-  await page.getByRole('button', { name: 'repeat 4', exact: true }).click();
-  await workspace(page).getByRole('button', { name: 'times: 4' }).click();
-  await expect(page.getByRole('dialog', { name: 'times' })).toBeVisible();
+for (const theme of THEMES) {
+  for (const screen of SCREENS) {
+    test(`${DONE_WHEN} (${screen.name}, ${theme})`, async ({ page }) => {
+      await openApp(page);
+      await chooseTheme(page, theme);
+      await screen.open(page);
 
-  expect(await seriousFailures(page)).toEqual([]);
-});
+      expect(await seriousFailures(page)).toEqual([]);
+    });
+  }
+
+  for (const slot of PICKER_SLOTS) {
+    test(`${DONE_WHEN} (the picker for ${slot.source}, ${theme})`, async ({ page }) => {
+      await openApp(page);
+      await chooseTheme(page, theme);
+      await openTestProject(page, 'every-picker.json');
+      // By keyboard, so no banner or card over the slot can take the press.
+      await workspace(page).getByRole('button', { name: slot }).focus();
+      await page.keyboard.press('Enter');
+      await expect(page.getByRole('dialog')).toBeVisible();
+
+      expect(await seriousFailures(page)).toEqual([]);
+    });
+  }
+}
