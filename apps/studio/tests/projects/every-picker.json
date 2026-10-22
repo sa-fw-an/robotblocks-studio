@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "p_every_picker",
+  "title": "Every picker",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 1 },
+    { "name": "drums", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "repeat", "x": 20, "y": 20 },
+    { "top": "change", "x": 20, "y": 120 },
+    { "top": "write", "x": 20, "y": 200 },
+    { "top": "movable", "x": 20, "y": 300 },
+    { "top": "print", "x": 20, "y": 380 },
+    { "top": "wrap", "x": 20, "y": 460 },
+    { "top": "color", "x": 360, "y": 20 },
+    { "top": "pitch", "x": 360, "y": 100 },
+    { "top": "note", "x": 360, "y": 180 },
+    { "top": "instrument", "x": 360, "y": 280 },
+    { "top": "drum", "x": 360, "y": 360 }
+  ],
+  "blocks": {
+    "repeat": { "name": "logic.repeat", "slots": { "times": 4 } },
+    "change": { "name": "logic.change-by", "slots": { "name": "box", "by": 1 } },
+    "write": { "name": "turtle.write", "slots": { "text": "hello", "size": 20 } },
+    "movable": { "name": "music.movable-do", "slots": { "on": true } },
+    "print": { "name": "logic.print", "slots": { "value": "hello" } },
+    "wrap": { "name": "turtle.wrap", "slots": { "mode": "on" } },
+    "color": { "name": "turtle.set-color", "slots": { "color": 0 } },
+    "pitch": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
+    "note": { "name": "music.note", "slots": { "value": "1/4" } },
+    "instrument": {
+      "name": "music.set-instrument",
+      "slots": { "instrument": "sound.electronic-synth" }
+    },
+    "drum": { "name": "drums.play-drum", "slots": { "drum": "kick" } }
+  }
+}
