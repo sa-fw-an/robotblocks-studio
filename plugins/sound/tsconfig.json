@@ -3,5 +3,5 @@
   "compilerOptions": {
     "resolveJsonModule": true
   },
-  "include": ["**/*.ts", "text/*.json", "package.json"]
+  "include": ["**/*.ts", "**/*.tsx", "text/*.json", "package.json"]
 }

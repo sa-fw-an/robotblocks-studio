@@ -21,7 +21,7 @@ function catchUpIfBehind(live: LiveRun): void {
 function runToHorizon(live: LiveRun): void {
   const horizon = horizonRunTime(live);
   const tickStart = performance.now();
-  while (live.status === 'running') {
+  while (live.status === 'running' && live.holds === 0) {
     const thread = nextThread(live.state);
     if (thread === undefined || thread.time > horizon) return;
     runThread(live.state, thread);
@@ -45,7 +45,7 @@ export function runOneBlock(live: LiveRun): void {
     thread = nextThread(state);
   }
   state.blocksAllowed = 0;
-  live.pausedAt = live.runClock.now();
+  live.frozenAt = live.runClock.now();
 }
 
 function runSlowStep(live: LiveRun, slowSeconds: number): void {
@@ -66,7 +66,7 @@ export function finishIfDone(live: LiveRun): void {
 }
 
 export function tick(live: LiveRun): void {
-  if (live.status !== 'running') return;
+  if (live.status !== 'running' || live.holds > 0) return;
   if (live.slowSeconds === undefined) {
     catchUpIfBehind(live);
     runToHorizon(live);

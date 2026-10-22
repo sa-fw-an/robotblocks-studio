@@ -13,6 +13,7 @@ import {
 import type { EngineParts, LiveRun, RunStatus } from './live-run';
 import { dueRunTime } from './live-run';
 import { endThreadsOnRemovedBlocks } from './program-edits';
+import { holdRunUntil } from './run-hold';
 import {
   bookDrawing,
   bookHighlight,
@@ -34,6 +35,8 @@ export type Engine = {
   step(seed: number): Promise<void>;
   setSlow(secondsPerBlock: number | undefined): void;
   trigger: EngineApi['trigger'];
+  // Run time stands still until `ready` settles, then every thread carries on in step (07 §10.2).
+  holdRunUntil(ready: Promise<unknown>): Promise<void>;
   // The Program calls this after every edit step (06 §14).
   checkRunningBlocks(): void;
   // The App calls this on every screen frame and draws what it gets (07 §5).
@@ -59,7 +62,8 @@ function createLiveRun(parts: EngineParts): LiveRun {
     runClock: parts.clock,
     providedClock: undefined,
     offset: 0,
-    pausedAt: 0,
+    frozenAt: 0,
+    holds: 0,
     slowSeconds: undefined,
     lastSlowStep: -Infinity,
     visuals: makeVisualQueue(),
@@ -103,6 +107,7 @@ export function createEngine(parts: EngineParts): Engine {
     trigger: (name, data, options) => {
       triggerFromOutside(live, name, data, options);
     },
+    holdRunUntil: (ready) => holdRunUntil(live, ready),
     checkRunningBlocks: () => {
       endThreadsOnRemovedBlocks(live.state);
     },

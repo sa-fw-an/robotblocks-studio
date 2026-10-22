@@ -3,6 +3,8 @@ import { expect, test } from 'vitest';
 import {
   hearMessages,
   makeTestPlugin,
+  openProject,
+  readTestFile,
   messagesDelivered,
   printedLines,
   runLive,
@@ -109,6 +111,25 @@ test('a clock a plugin hands over in start is used from the next run on', async 
   await base.engine.play(1);
 
   expect(base.engine.time.now()).toBe(100);
+});
+
+test("a plugin's api can hold the whole run while something loads", async () => {
+  const holdForever: (() => void)[] = [];
+  const holder = makeTestPlugin('holder', [], {
+    start(api) {
+      holdForever.push(() => void api.engine.holdRunUntil(new Promise(() => undefined)));
+    },
+  });
+  const base = await startTestBase(['logic', 'holder'], [holder]);
+  openProject(base, readTestFile('projects/two-counters.json'));
+  const heard = hearMessages(base, 'logic.printed');
+
+  await base.engine.play(1);
+  for (const hold of holdForever) hold();
+  base.clock.advance(1);
+  await messagesDelivered();
+
+  expect(heard).toEqual([]);
 });
 
 test('runLive gives up loudly when the run never stops', async () => {

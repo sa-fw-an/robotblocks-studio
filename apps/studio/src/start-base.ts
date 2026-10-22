@@ -62,6 +62,7 @@ function makeForwardingParts(late: LateParts): BaseParts {
       trigger: (name, data, options) => {
         joined(late.engine).trigger(name, data, options);
       },
+      holdRunUntil: (ready) => joined(late.engine).holdRunUntil(ready),
     },
     time: {
       now: () => joined(late.engine).time.now(),
