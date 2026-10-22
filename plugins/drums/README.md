@@ -25,8 +25,8 @@ Each sound is added to the `sound` service in `start`, by full name, like `drums
 
 - Drums: `kick`, `snare`, `tom`, `floor-tom`, `bass-drum`, `cup-drum`, `darbuka-drum`, `taiko`.
 - Bells: `hi-hat`, `ride-bell`, `cow-bell`, `triangle-bell`, `finger-cymbals`, `chime`, `gong`.
-- Sound effects: `clang`, `crash`, `bottle`, `clap`, `slap`, `splash`, `bubbles`, `raindrop`, and
-  v3's animal sounds `cat`, `cricket`, `dog`, `duck`.
+- Sound effects: `clang`, `crash`, `bottle`, `clap`, `slap`, `splash`, `bubbles`, `raindrop`.
+- Animals, a family of their own as in v3: `cat`, `cricket`, `dog`, `duck`.
 - Each kit sound is an unpitched sample: it plays as recorded, to its end, however short the note,
   as in v3. Its file loads only when a project or the picker first needs it.
 - Each has v3's default volume: volume 50 plays the kick at 100 and the gong at 70.
@@ -40,7 +40,8 @@ Each sound is added to the `sound` service in `start`, by full name, like `drums
 
 - `drums.drum` holds a kit sound's id as text, like `kick`. Its picker is a wheel with drums or
   bells on the inner ring, then the sounds of that family. When the slot's `pickerOptions` is
-  `{ list: 'effects' }`, it is one ring of sound effects instead. Picking a sound plays it.
+  `{ list: 'effects' }`, the inner ring is sound effects or animals instead. Picking a sound
+  plays it.
 
 ## Needs
 

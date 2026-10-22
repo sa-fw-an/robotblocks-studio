@@ -1,5 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { inWorkspace, openApp } from './app-page';
+import { chooseProjectAction, inWorkspace, openApp } from './app-page';
+
+// Each button in My Projects that opens a project, and what it does.
+const OPENING_BUTTONS = [
+  { name: 'Open Untitled', does: 'opening a project' },
+  { name: 'New project', does: 'starting a new project' },
+];
 
 const SIZES = [
   { name: 'phone', width: 390, height: 844, hasTouch: true },
@@ -38,5 +44,27 @@ for (const size of SIZES) {
 
       await expect(page.getByRole('menu')).toHaveCount(0);
     });
+  });
+}
+
+for (const size of SIZES) {
+  test.describe(`${size.name}, My Projects inside Settings`, () => {
+    test.use({ viewport: { width: size.width, height: size.height }, hasTouch: size.hasTouch });
+
+    for (const button of OPENING_BUTTONS) {
+      test(`${button.does} closes My Projects and Settings, and focus goes back to the Settings button`, async ({
+        page,
+      }) => {
+        await openApp(page);
+        await chooseProjectAction(page, 'My projects…');
+        const myProjects = page.getByRole('dialog', { name: 'My projects' });
+
+        await myProjects.getByRole('button', { name: button.name }).click();
+
+        await expect(myProjects).toHaveCount(0);
+        await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCount(0);
+        await expect(page.getByRole('button', { name: 'Settings', exact: true })).toBeFocused();
+      });
+    }
   });
 }

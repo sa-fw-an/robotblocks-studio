@@ -87,6 +87,16 @@ test('delete asks first, and Cancel keeps the project', async () => {
   expect(screen.getAllByRole('listitem')).toHaveLength(1);
 });
 
+test('New project counts as opening a project, so whoever showed My Projects can close it', async () => {
+  const { reports } = await showMyProjects();
+
+  fireEvent.click(screen.getByRole('button', { name: 'New project' }));
+
+  await waitFor(() => {
+    expect(reports).toEqual([[]]);
+  });
+});
+
 test('opening a project passes on what the open check found', async () => {
   const { reports } = await showMyProjects();
 
