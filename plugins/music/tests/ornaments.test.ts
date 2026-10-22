@@ -5,10 +5,12 @@ import glide from '../blocks/glide';
 import neighbour from '../blocks/neighbour';
 import note from '../blocks/note';
 import pitch from '../blocks/pitch';
+import setTemperament from '../blocks/set-temperament';
 import slur from '../blocks/slur';
 import slurFactor from '../blocks/slur-factor';
 import staccato from '../blocks/staccato';
 import staccatoFactor from '../blocks/staccato-factor';
+import { C4_SEMITONE, hertzOf } from '../pitch-hertz';
 import { makeFakeWorld, mouthOf, runBlock, runInside } from './fake-world';
 
 const SOL_4 = { name: 'sol', octave: 4 };
@@ -47,6 +49,18 @@ test('neighbour plays each note as three: the note, the pitch a step away, then 
     SIXTEENTH_SECONDS,
     SIXTEENTH_SECONDS * 2,
   ]);
+});
+
+test("the neighbour pitch is tuned in the thread's temperament, like the note", () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: SOL_4 }])],
+  });
+  runBlock(setTemperament, world, { temperament: 'just', base: { name: 'C', octave: 4 } });
+
+  runBlock(neighbour, world, { steps: 1, value: '1/16' });
+
+  const c4Hertz = hertzOf(C4_SEMITONE, 440);
+  expect(world.sound.notes[1]?.hz).toBeCloseTo((c4Hertz * 5) / 3, 10);
 });
 
 test('a note too short for its neighbour plays as it is', () => {

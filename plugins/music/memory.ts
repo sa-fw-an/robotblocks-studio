@@ -1,5 +1,6 @@
 import type { Fraction, PluginMemory } from '@rbs/plugin-api';
 import type { SoundEffect } from '../sound/services';
+import { C4_SEMITONE } from './pitch-hertz';
 import type { PitchValue } from './pitch-names';
 import type { Key } from './scales';
 import { DEFAULT_VOLUME } from './settings';
@@ -47,6 +48,11 @@ export type PlannedNote = {
 
 /** In each pair of notes of `value`, the first is longer by `amount` and the second shorter by it (`swing`). */
 export type Swing = { amount: Fraction; value: Fraction; isSecond: boolean };
+/** The temperament a thread chose with `set-temperament`, and its base pitch in semitones from C0 (07 §8). */
+export type TemperamentChoice = { name: string; base: number };
+
+/** An `invert` around a pitch, in semitones from C0: even, odd (around the half step above) or by scale steps. */
+export type Inversion = { center: number; style: 'even' | 'odd' | 'scalar' };
 
 /** An action that starts as a helper thread on every beat or every note of this thread (11 §5.5). */
 export type BeatHook = { every: 'beat' | 'note'; action: string };
@@ -94,6 +100,30 @@ export type MusicThreadMemory = {
   // Each pitch inside also plays at these harmonics: 1 is twice its hertz, 2 three times.
   harmonics: number[];
   effects: SoundEffect[];
+  // Null follows the temperament setting.
+  temperament: TemperamentChoice | null;
+  // The semitone (from C0) that pitch number 0 names: C4 until `set-pitch-number-offset`.
+  pitchNumberZero: number;
+  // Modes made by `define-mode`, by name: semitones above the tonic of each note.
+  modes: Record<string, number[]>;
+  // While `define-mode` runs its mouth, the pitches inside are collected here instead of played.
+  definingMode: number[] | null;
+  // From `accidental`: the sharps (more than 0) or flats every pitch inside has instead of its own.
+  accidentalOverride: number | null;
+  // Octaves added to every pitch from `set-octave` on.
+  octaveShift: number;
+  inversions: Inversion[];
+  // Scale steps every pitch inside `scalar-transpose` is moved by.
+  scalarTransposition: number;
+  // Semitones every pitch inside `transpose` or `arpeggio` is moved by, spelled to suit the key.
+  transposition: number;
+  // Each pitch also plays this many semitones away, from `semitone-interval` and `chord`.
+  semitoneIntervals: number[];
+  // Each pitch also plays at its hertz times each of these, from `ratio-interval`.
+  ratioIntervals: number[];
+  // Every pitch plays at its hertz times this, from `ratio-transpose`.
+  ratio: number;
+  pitchBeforeLast: PitchValue | null;
 };
 
 type MusicSharedMemory = {
@@ -131,10 +161,33 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     glide: null,
     harmonics: [],
     effects: [],
+    temperament: null,
+    pitchNumberZero: C4_SEMITONE,
+    modes: {},
+    definingMode: null,
+    accidentalOverride: null,
+    octaveShift: 0,
+    inversions: [],
+    scalarTransposition: 0,
+    transposition: 0,
+    semitoneIntervals: [],
+    ratioIntervals: [],
+    ratio: 1,
+    pitchBeforeLast: null,
   },
   // Made fresh on every Play, so the master tempo goes back to the setting (06 §5.1).
   shared: { masterTempo: [] },
-  copyFromStarter: ['tempo', 'meter', 'key', 'movableDo', 'instrument', 'volume'],
+  copyFromStarter: [
+    'tempo',
+    'meter',
+    'key',
+    'movableDo',
+    'instrument',
+    'volume',
+    'temperament',
+    'modes',
+    'pitchNumberZero',
+  ],
 };
 
 export default memory;
