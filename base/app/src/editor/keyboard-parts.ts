@@ -93,6 +93,7 @@ export function makeKeyboardParts(editor: BlockEditor, announcer: Announcer): Ac
     view: editor.view,
     findText: editor.findText,
     lookUp: editor.findLook,
+    findSlotType: (fullName) => editor.registry.slotTypes.get(fullName),
     rules: makeEditRules(editor),
     actions: makeEditorActions(editor),
     announcer,

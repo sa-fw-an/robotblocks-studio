@@ -2,6 +2,7 @@ import type { BlockId, Project } from '@rbs/plugin-api';
 import { createStore } from 'zustand/vanilla';
 import type { StoreApi } from 'zustand/vanilla';
 import type { EditorViewStore } from '../editor-view';
+import type { FindSlotType } from '../editor/value-fit';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import type { Spot } from '../spots';
@@ -17,6 +18,7 @@ export type AccessParts = {
   view: EditorViewStore;
   findText: FindText;
   lookUp: LookUp;
+  findSlotType: FindSlotType;
   rules: EditRules;
   actions: EditorActions;
   announcer: Announcer;

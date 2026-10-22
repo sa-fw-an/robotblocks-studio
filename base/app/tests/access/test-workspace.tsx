@@ -105,6 +105,7 @@ export async function renderWorkspace(project?: Project) {
     view,
     findText: sea.findText,
     lookUp: sea.lookUp,
+    findSlotType: (fullName: string) => sea.kernel.registry.slotTypes.get(fullName),
     rules,
     actions,
     announcer,

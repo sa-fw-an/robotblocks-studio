@@ -4,13 +4,16 @@ import type {
   BlockDefinition,
   BlockId,
   PlainObject,
+  PlainValue,
   PluggedBlock,
   Project,
   ProjectSlotValue,
+  SlotTypeName,
 } from '@rbs/plugin-api';
 import { markStack, pluggedBlockId } from '@rbs/program';
 import type { BlockLook } from '../block-looks';
 import type { FindText } from '../find-text';
+import type { FindSlotType } from '../editor/value-fit';
 import { listMouths, listSlots } from './block-places';
 import type { BlockPlace, Holder } from './block-places';
 import { fillWords } from '../window/language-files';
@@ -18,8 +21,13 @@ import { fillWords } from '../window/language-files';
 /** Gives a block's look by full name, or undefined for a placeholder. The join passes `lookUpBlock` here. */
 export type LookUp = (fullName: string) => BlockLook | undefined;
 
-/** What reading a block out loud needs: the project now, the words, and the block looks. */
-export type Reading = { project: Project; findText: FindText; lookUp: LookUp };
+/** What reading a block out loud needs: the project now, the words, the block looks and the plugins' slot types. */
+export type Reading = {
+  project: Project;
+  findText: FindText;
+  lookUp: LookUp;
+  findSlotType: FindSlotType;
+};
 
 const BASE_TYPES = ['number', 'text', 'yes-no', 'anything'];
 
@@ -33,13 +41,26 @@ function readObject(reading: Reading, value: PlainObject | PluggedBlock | AssetR
   return asset?.name ?? JSON.stringify(value);
 }
 
-function readValue(reading: Reading, value: ProjectSlotValue | undefined): string {
-  const { findText } = reading;
-  if (value === undefined || value === null || value === '') return findText('access.empty');
-  if (typeof value === 'boolean') return findText(value ? 'access.yes' : 'access.no');
-  if (typeof value === 'string' || typeof value === 'number') return String(value);
-  if (isList(value)) return value.map((item) => readValue(reading, item)).join(', ');
-  return readObject(reading, value);
+function readBaseValue(reading: Reading, value: PlainValue): string {
+  if (typeof value === 'boolean') return reading.findText(value ? 'access.yes' : 'access.no');
+  if (typeof value === 'object') return JSON.stringify(value);
+  return String(value);
+}
+
+// A plugin's slot type turns its own values into words, like "sol 4" for a pitch (04 §5.2).
+function readValue(
+  reading: Reading,
+  value: ProjectSlotValue | undefined,
+  slotType: SlotTypeName | undefined,
+): string {
+  if (value === undefined || value === null || value === '')
+    return reading.findText('access.empty');
+  if (isList(value)) return value.map((item) => readValue(reading, item, slotType)).join(', ');
+  if (typeof value === 'object' && (pluggedBlockId(value) !== undefined || 'asset' in value)) {
+    return readObject(reading, value);
+  }
+  const pluginType = slotType === undefined ? undefined : reading.findSlotType(slotType);
+  return pluginType === undefined ? readBaseValue(reading, value) : pluginType.toText(value);
 }
 
 /** A block's name with its slot values, like "repeat 4": its label, then its values in slot order (08 §14). */
@@ -49,8 +70,9 @@ export function nameBlock(reading: Reading, id: BlockId): string {
   const look = reading.lookUp(block.name);
   // A placeholder is named by its full name, like `drums.kit` (08 §4.4).
   if (look === undefined) return block.name;
+  const slots = look.definition.slots ?? {};
   const values = listSlots(block, look.definition).map((slot) =>
-    readValue(reading, block.slots?.[slot]),
+    readValue(reading, block.slots?.[slot], slots[slot]?.type),
   );
   if (values.length === 0) return look.text.label;
   const nameWithValues = reading.findText('access.nameWithValues');
@@ -63,7 +85,7 @@ export function describeSlot(reading: Reading, id: BlockId, slot: string): strin
   const look = block === undefined ? undefined : reading.lookUp(block.name);
   return fillWords(reading.findText('access.slot'), {
     name: look?.text.slots[slot] ?? slot,
-    value: readValue(reading, block?.slots?.[slot]),
+    value: readValue(reading, block?.slots?.[slot], look?.definition.slots?.[slot]?.type),
   });
 }
 
@@ -71,9 +93,10 @@ function describeShape(reading: Reading, definition: BlockDefinition): string {
   const { findText } = reading;
   const shape = findText(`access.shapes.${definition.shape}`);
   if (definition.shape === 'value') {
+    // A plugin's value type has no words of its own yet, so it is read by its short name, like "pitch".
     const type = BASE_TYPES.includes(definition.gives)
       ? findText(`access.types.${definition.gives}`)
-      : definition.gives;
+      : definition.gives.slice(definition.gives.indexOf('.') + 1);
     return fillWords(shape, { type });
   }
   if (definition.shape !== 'holder') return shape;
