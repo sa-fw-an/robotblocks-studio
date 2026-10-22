@@ -76,14 +76,14 @@
     "forward1": {
       "name": "turtle.forward",
       "slots": {
-        "steps": 25
+        "steps": 50
       },
       "next": "right1"
     },
     "right1": {
       "name": "turtle.right",
       "slots": {
-        "degrees": 25.714285714285715
+        "degrees": 25
       }
     },
     "note2": {
@@ -109,14 +109,14 @@
     "forward2": {
       "name": "turtle.forward",
       "slots": {
-        "steps": 25
+        "steps": 50
       },
       "next": "right2"
     },
     "right2": {
       "name": "turtle.right",
       "slots": {
-        "degrees": 25.714285714285715
+        "degrees": 25
       }
     },
     "note3": {
@@ -142,14 +142,14 @@
     "forward3": {
       "name": "turtle.forward",
       "slots": {
-        "steps": 25
+        "steps": 50
       },
       "next": "right3"
     },
     "right3": {
       "name": "turtle.right",
       "slots": {
-        "degrees": 25.714285714285715
+        "degrees": 25
       }
     },
     "note4": {
@@ -175,14 +175,14 @@
     "forward4": {
       "name": "turtle.forward",
       "slots": {
-        "steps": 25
+        "steps": 50
       },
       "next": "right4"
     },
     "right4": {
       "name": "turtle.right",
       "slots": {
-        "degrees": 25.714285714285715
+        "degrees": 25
       }
     },
     "note5": {
@@ -208,14 +208,14 @@
     "forward5": {
       "name": "turtle.forward",
       "slots": {
-        "steps": 25
+        "steps": 50
       },
       "next": "right5"
     },
     "right5": {
       "name": "turtle.right",
       "slots": {
-        "degrees": 25.714285714285715
+        "degrees": 25
       }
     },
     "note6": {
@@ -241,14 +241,14 @@
     "forward6": {
       "name": "turtle.forward",
       "slots": {
-        "steps": 25
+        "steps": 50
       },
       "next": "right6"
     },
     "right6": {
       "name": "turtle.right",
       "slots": {
-        "degrees": 25.714285714285715
+        "degrees": 25
       }
     },
     "note7": {
@@ -274,14 +274,14 @@
     "forward7": {
       "name": "turtle.forward",
       "slots": {
-        "steps": 25
+        "steps": 50
       },
       "next": "right7"
     },
     "right7": {
       "name": "turtle.right",
       "slots": {
-        "degrees": 25.714285714285715
+        "degrees": 25
       }
     },
     "note8": {
@@ -307,14 +307,14 @@
     "forward8": {
       "name": "turtle.forward",
       "slots": {
-        "steps": 25
+        "steps": 50
       },
       "next": "right8"
     },
     "right8": {
       "name": "turtle.right",
       "slots": {
-        "degrees": 25.714285714285715
+        "degrees": 25
       }
     },
     "note9": {
@@ -340,14 +340,14 @@
     "forward9": {
       "name": "turtle.forward",
       "slots": {
-        "steps": 25
+        "steps": 50
       },
       "next": "right9"
     },
     "right9": {
       "name": "turtle.right",
       "slots": {
-        "degrees": 25.714285714285715
+        "degrees": 25
       }
     },
     "note10": {
@@ -373,14 +373,14 @@
     "forward10": {
       "name": "turtle.forward",
       "slots": {
-        "steps": 25
+        "steps": 50
       },
       "next": "right10"
     },
     "right10": {
       "name": "turtle.right",
       "slots": {
-        "degrees": 25.714285714285715
+        "degrees": 25
       }
     },
     "note11": {
@@ -406,14 +406,14 @@
     "forward11": {
       "name": "turtle.forward",
       "slots": {
-        "steps": 25
+        "steps": 50
       },
       "next": "right11"
     },
     "right11": {
       "name": "turtle.right",
       "slots": {
-        "degrees": 25.714285714285715
+        "degrees": 25
       }
     },
     "note12": {
@@ -439,14 +439,14 @@
     "forward12": {
       "name": "turtle.forward",
       "slots": {
-        "steps": 25
+        "steps": 50
       },
       "next": "right12"
     },
     "right12": {
       "name": "turtle.right",
       "slots": {
-        "degrees": 25.714285714285715
+        "degrees": 25
       }
     },
     "note13": {
@@ -472,14 +472,14 @@
     "forward13": {
       "name": "turtle.forward",
       "slots": {
-        "steps": 25
+        "steps": 50
       },
       "next": "right13"
     },
     "right13": {
       "name": "turtle.right",
       "slots": {
-        "degrees": 25.714285714285715
+        "degrees": 25
       }
     },
     "note14": {
@@ -504,14 +504,14 @@
     "forward14": {
       "name": "turtle.forward",
       "slots": {
-        "steps": 25
+        "steps": 50
       },
       "next": "right14"
     },
     "right14": {
       "name": "turtle.right",
       "slots": {
-        "degrees": 25.714285714285715
+        "degrees": 25
       }
     },
     "melody": {
@@ -539,8 +539,8 @@
     "v1place": {
       "name": "turtle.set-xy",
       "slots": {
-        "x": -170,
-        "y": -40
+        "x": -380,
+        "y": -110
       },
       "next": "v1pendown"
     },
@@ -599,8 +599,8 @@
     "v2place": {
       "name": "turtle.set-xy",
       "slots": {
-        "x": -55,
-        "y": -40
+        "x": -120,
+        "y": -110
       },
       "next": "v2pendown"
     },
@@ -669,8 +669,8 @@
     "v3place": {
       "name": "turtle.set-xy",
       "slots": {
-        "x": 60,
-        "y": -40
+        "x": 140,
+        "y": -110
       },
       "next": "v3pendown"
     },
