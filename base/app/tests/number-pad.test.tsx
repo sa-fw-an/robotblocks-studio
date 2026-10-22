@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { NumberPad } from '../src/pickers/number-pad';
-import { renderPicker } from './picker-setup';
+import { renderPicker, shownProblem } from './picker-setup';
 
 afterEach(cleanup);
 
@@ -55,9 +55,7 @@ test('a quick pick previews its value', () => {
 test('text that is not a number shows why and keeps the last good value', () => {
   const calls = renderPicker(NumberPad, { value: 4 });
   typeAndPressEnter('four');
-  expect(screen.getByRole('alert').textContent).toBe(
-    "That can't be read, so the last good value stays.",
-  );
+  expect(shownProblem().textContent).toBe("That can't be read, so the last good value stays.");
   expect(calls.previews).toEqual([]);
   expect(calls.commits).toEqual([]);
 });
@@ -65,37 +63,37 @@ test('text that is not a number shows why and keeps the last good value', () => 
 test('a number below the min shows a friendly message and is not committed', () => {
   const calls = renderPicker(NumberPad, { value: 4, rules: { min: 1 } });
   typeAndPressEnter('0');
-  expect(screen.getByRole('alert').textContent).toBe('Pick 1 or more.');
+  expect(shownProblem().textContent).toBe('Pick 1 or more.');
   expect(calls.commits).toEqual([]);
 });
 
 test('a number that is not more than the limit is refused', () => {
   renderPicker(NumberPad, { value: 4, rules: { more: 0 } });
   typeAndPressEnter('0');
-  expect(screen.getByRole('alert').textContent).toBe('Pick a number more than 0.');
+  expect(shownProblem().textContent).toBe('Pick a number more than 0.');
 });
 
 test('a number above the max is refused', () => {
   renderPicker(NumberPad, { value: 4, rules: { max: 10 } });
   typeAndPressEnter('11');
-  expect(screen.getByRole('alert').textContent).toBe('Pick 10 or less.');
+  expect(shownProblem().textContent).toBe('Pick 10 or less.');
 });
 
 test('a slot for whole numbers refuses 2.5', () => {
   renderPicker(NumberPad, { value: 4, rules: { whole: true } });
   typeAndPressEnter('2.5');
-  expect(screen.getByRole('alert').textContent).toBe('Pick a whole number.');
+  expect(shownProblem().textContent).toBe('Pick a whole number.');
 });
 
 test('a slot with allowed values refuses any other value and lists the allowed ones', () => {
   renderPicker(NumberPad, { value: 4, rules: { allowed: [1, 2, 4] } });
   typeAndPressEnter('3');
-  expect(screen.getByRole('alert').textContent).toBe('Pick one of these: 1, 2, 4.');
+  expect(shownProblem().textContent).toBe('Pick one of these: 1, 2, 4.');
 });
 
 test('the problem is joined to the box, so screen readers hear it', () => {
   renderPicker(NumberPad, { value: 4, rules: { min: 1 } });
   typeAndPressEnter('0');
   const box = screen.getByRole('textbox', { name: 'Type a value' });
-  expect(box.getAttribute('aria-describedby')).toBe(screen.getByRole('alert').id);
+  expect(box.getAttribute('aria-describedby')).toBe(screen.getByText('Pick 1 or more.').id);
 });

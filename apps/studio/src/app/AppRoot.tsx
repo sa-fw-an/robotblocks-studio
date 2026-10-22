@@ -140,6 +140,7 @@ function MenuWithPlugins({ parts, findText }: { parts: AppParts; findText: FindT
       <AppMenu
         storage={parts.storage}
         findText={findText}
+        announcer={parts.announcer}
         openPlugins={() => {
           setIsPluginsOpen(true);
         }}

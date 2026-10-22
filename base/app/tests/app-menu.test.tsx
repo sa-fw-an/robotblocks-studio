@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import english from '../text/en.json' with { type: 'json' };
-import { makeFindText } from '../src/index';
+import { makeAnnouncer, makeFindText } from '../src/index';
 import { AppMenu } from '../src/window/AppMenu';
 import { startStorage } from './storage-base';
 
@@ -13,7 +13,14 @@ afterEach(cleanup);
 async function showMenu(openPlugins = () => undefined) {
   const started = await startStorage();
   await started.storage.openLastProject();
-  render(<AppMenu storage={started.storage} findText={findText} openPlugins={openPlugins} />);
+  render(
+    <AppMenu
+      storage={started.storage}
+      findText={findText}
+      announcer={makeAnnouncer()}
+      openPlugins={openPlugins}
+    />,
+  );
   return started;
 }
 

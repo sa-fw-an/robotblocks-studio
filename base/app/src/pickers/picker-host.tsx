@@ -3,6 +3,7 @@ import type { ComponentType } from 'react';
 import { useStore } from 'zustand';
 import type { Registry } from '@rbs/kernel';
 import type { PickerParts, PickerProps, PlainValue, PluginApi } from '@rbs/plugin-api';
+import type { Announcer } from '../access/announcer';
 import type { EditorViewStore, SlotPlace } from '../editor-view';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
@@ -19,6 +20,7 @@ type PickerHostProps = {
   source: ProjectSource;
   registry: Registry;
   findText: FindText;
+  announcer: Pick<Announcer, 'announce'>;
   // The api of a plugin that is on, handed to its pickers (08 §11.1).
   apiFor: (plugin: string) => PluginApi;
   // Where the slot is drawn now, so the picker opens next to it.
@@ -69,7 +71,7 @@ function usePickerEnding({ place, openSlot, close, onCommit }: OpenPickerProps) 
 }
 
 function OpenPicker(props: OpenPickerProps) {
-  const { place, openSlot, Picker, close, findText, apiFor, findSlotBox } = props;
+  const { place, openSlot, Picker, close, findText, announcer, apiFor, findSlotBox } = props;
   // Measured once, when the picker opens.
   const [slotBox] = useState(() => findSlotBox(place));
   const { commit, tapAway, preview } = usePickerEnding(props);
@@ -82,7 +84,7 @@ function OpenPicker(props: OpenPickerProps) {
       onTapAway={tapAway}
       onEscape={close}
     >
-      <PickerWordsContext.Provider value={{ findText, findOptionWord }}>
+      <PickerWordsContext.Provider value={{ findText, findOptionWord, announcer }}>
         <Picker
           value={openSlot.value}
           rules={openSlot.definition.rules ?? {}}

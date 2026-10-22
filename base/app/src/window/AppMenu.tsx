@@ -1,5 +1,6 @@
 import { useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
+import type { Announcer } from '../access/announcer';
 import { Menu } from '../editor/menus';
 import type { FindText } from '../find-text';
 import { useFocusReturn } from '../focus-return';
@@ -10,12 +11,14 @@ import { IconButton } from './icons';
 type AppMenuProps = {
   storage: ProjectStorage;
   findText: FindText;
+  announcer: Pick<Announcer, 'announce'>;
   // The Plugins and presets screen is the join's, since it rebuilds the app (03 §11.2).
   openPlugins: () => void;
 };
 
 // My Projects opens as a dialog over the window; Escape or Close shuts it (09 §5, §13.1).
-function MyProjectsDialog({ storage, findText, close }: AppMenuProps & { close: () => void }) {
+function MyProjectsDialog(props: AppMenuProps & { close: () => void }) {
+  const { findText, close } = props;
   const titleId = useId();
   useFocusReturn();
   function closeOnEscape(event: KeyboardEvent): void {
@@ -30,7 +33,12 @@ function MyProjectsDialog({ storage, findText, close }: AppMenuProps & { close: 
         <h2 id={titleId}>{findText('storage.myProjects')}</h2>
         <IconButton icon="close" label={findText('window.menu.close')} onClick={close} />
       </div>
-      <MyProjects storage={storage} findText={findText} onOpened={close} />
+      <MyProjects
+        storage={props.storage}
+        findText={findText}
+        announcer={props.announcer}
+        onOpened={close}
+      />
     </div>
   );
 }

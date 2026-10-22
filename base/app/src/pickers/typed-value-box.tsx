@@ -1,4 +1,4 @@
-import { useContext, useId } from 'react';
+import { useContext, useEffect, useId } from 'react';
 import { PickerWordsContext } from './picker-words';
 import type { TypedValue } from './typed-value';
 
@@ -10,9 +10,13 @@ type TypedValueBoxProps = {
 
 /** A text box with OK. Enter or OK commits; a problem shows below and keeps the last good value (08 §11.1). */
 export function TypedValueBox({ typed, label, inputMode = 'text' }: TypedValueBoxProps) {
-  const { findText } = useContext(PickerWordsContext);
+  const { findText, announcer } = useContext(PickerWordsContext);
   const problemId = useId();
   const hasProblem = typed.problem !== undefined;
+  // The problem is said through the one announcer, not by a live region of its own (09 §13.1).
+  useEffect(() => {
+    if (typed.problem !== undefined) announcer.announce(typed.problem, 'assertive');
+  }, [typed.problem, announcer]);
   return (
     <form
       className="rbs-picker-row"
@@ -37,7 +41,7 @@ export function TypedValueBox({ typed, label, inputMode = 'text' }: TypedValueBo
         {findText('pickers.ok')}
       </button>
       {hasProblem && (
-        <p id={problemId} role="alert" className="rbs-picker-problem">
+        <p id={problemId} className="rbs-picker-problem">
           {typed.problem}
         </p>
       )}
