@@ -123,3 +123,28 @@ test('stop throws away every booked drawing', async () => {
 
   expect(shown).toEqual([]);
 });
+
+test('a drawing booked while plugins reset for Play is shown, not thrown away', async () => {
+  const shown: string[] = [];
+  const bookOnReset = { book: (): void => undefined };
+  const resetPlugin = {
+    name: 'painter',
+    contents: {
+      run: {
+        reset: () => {
+          bookOnReset.book();
+        },
+      },
+    },
+  };
+  const { engine, clock } = makeLiveEngine(makeRunParts(emptyStart, [resetPlugin]));
+  bookOnReset.book = () => {
+    engine.time.bookVisual(0, () => shown.push('home'));
+  };
+
+  await engine.play(1);
+  clock.advance(0.2);
+  engine.showDueDrawings();
+
+  expect(shown).toEqual(['home']);
+});

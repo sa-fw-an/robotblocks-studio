@@ -35,7 +35,6 @@ async function getReady(live: LiveRun): Promise<boolean> {
 function beginRun(live: LiveRun): void {
   live.status = 'running';
   live.holds = 0;
-  clearVisualQueue(live.visuals);
   // Run time 0 is clock now plus the look-ahead (07 §3.2).
   live.offset = live.runClock.now() + LOOK_AHEAD_SECONDS;
   live.state.blocksAllowed = freeBlocks(live);
@@ -61,6 +60,8 @@ export function stop(live: LiveRun): void {
 export async function play(live: LiveRun, seed: number): Promise<void> {
   stop(live);
   if (!(await getReady(live))) return;
+  // Cleared before the reset hooks run, so what they book for run time 0 still shows.
+  clearVisualQueue(live.visuals);
   startPlayRun(live.state, seed, false);
   beginRun(live);
 }
@@ -75,6 +76,7 @@ export async function clickStack(live: LiveRun, top: BlockId, seed: number): Pro
   // The newest start wins: this cancels a Play still getting ready, as Play cancels a click (06 §3).
   live.runNumber += 1;
   if (!(await getReady(live))) return;
+  clearVisualQueue(live.visuals);
   clearThreads(live.state, seed);
   startThreadFromOutside(live.state, { top, time: 0 });
   sendRunMessage(live.state, 'run.started', {}, { runTime: 0 });
