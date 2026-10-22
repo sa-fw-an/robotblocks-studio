@@ -89,7 +89,7 @@
   "do": {
     "label": "hacer",
     "slots": { "name": "nombre", "inputs": "entrada" },
-    "help": "Ejecuta la acción con este nombre y le da estas entradas."
+    "help": "Ejecuta la acción con este nombre y le da estas entradas. Sin entradas, dentro de una acción, pasa las entradas de esa acción."
   },
   "calc": {
     "label": "calcular",

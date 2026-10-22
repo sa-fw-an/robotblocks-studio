@@ -19,6 +19,10 @@ engine's memory, `findStacks`, `runStack` and triggers.
 joins words when either side isn't a number: `'pitch ' + 4` is `'pitch 4'`. Text that reads as a
 number, like `"3"` or `"1/3"`, still adds.
 
+Like v3, a `do` with no inputs, inside an action, passes on that action's inputs, so `input 1`
+in the action it calls reads the caller's first input. A `do` with inputs, and every `calc`,
+gives the action only its own inputs.
+
 `switch` runs the first `case` inside it whose value matches, or else the `default` (put it last).
 `case` and `default` only work inside a `switch`.
 
