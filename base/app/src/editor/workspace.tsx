@@ -83,15 +83,31 @@ function useHighlightFrames(editor: BlockEditor): void {
 }
 
 // Off-screen blocks are not drawn, so a block that gets keyboard focus is brought into view first (08 §15).
+// A press on the workspace focuses what it pressed; panning then would move it from under the finger.
 function useFocusInView(editor: BlockEditor): void {
-  useEffect(
-    () =>
-      editor.view.subscribe((state, before) => {
-        const block = state.focus?.block;
-        if (block !== undefined && block !== before.focus?.block) panToBlock(editor, block);
-      }),
-    [editor],
-  );
+  useEffect(() => {
+    let isPressOnWorkspace = false;
+    function rememberPress(event: PointerEvent): void {
+      const workspace = editor.elements.workspace;
+      isPressOnWorkspace =
+        event.target instanceof Node && workspace?.contains(event.target) === true;
+    }
+    function rememberKey(): void {
+      isPressOnWorkspace = false;
+    }
+    window.addEventListener('pointerdown', rememberPress, true);
+    window.addEventListener('keydown', rememberKey, true);
+    const stopListening = editor.view.subscribe((state, before) => {
+      const block = state.focus?.block;
+      if (block === undefined || block === before.focus?.block || isPressOnWorkspace) return;
+      panToBlock(editor, block);
+    });
+    return () => {
+      window.removeEventListener('pointerdown', rememberPress, true);
+      window.removeEventListener('keydown', rememberKey, true);
+      stopListening();
+    };
+  }, [editor]);
 }
 
 function useDropPreview(
