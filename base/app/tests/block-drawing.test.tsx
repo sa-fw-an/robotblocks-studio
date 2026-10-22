@@ -134,6 +134,19 @@ test('A pseudo-language with reversed word order lays out correctly', async () =
   expect(parseFloat(valueBox.style.left)).toBeGreaterThanOrEqual(8 * repeat.label.length);
 });
 
+test('a long label ends one padding before the value box, so the slot never covers it', async () => {
+  const repeat = { label: 'repeat this many times', slots: { times: 'times' } };
+  await mountEditor(everyShape, { toy: { ...TOY_TEXT.toy, repeat } });
+
+  const block = findBlock('repeat this many times 3');
+  const label = block.querySelector<HTMLElement>('.rbs-block-label');
+  const valueBox = within(block).getByRole('button', { name: /^times: 3/ });
+
+  // Text is 8 px a letter here, and the padding is 8 px.
+  const labelEnd = parseFloat(label?.style.left ?? '0') + 8 * repeat.label.length;
+  expect(parseFloat(valueBox.style.left)).toBeGreaterThanOrEqual(labelEnd + 8);
+});
+
 const PLANS: OutlinePlan[] = [
   {
     shape: 'command',
