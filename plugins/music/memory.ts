@@ -71,6 +71,12 @@ export type TemperamentChoice = { name: string; base: number };
 /** An `invert` around a pitch, in semitones from C0: even, odd (around the half step above) or by scale steps. */
 export type Inversion = { center: number; style: 'even' | 'odd' | 'scalar' };
 
+/** A change to every pitch inside a Holder: semitones (`sharp`, `flat`, `accidental`, `transpose`), scale steps (`scalar-transpose`) or an `invert`. */
+export type PitchChange =
+  | { kind: 'semitones'; semitones: number }
+  | { kind: 'scale-steps'; steps: number }
+  | { kind: 'invert'; inversion: Inversion };
+
 /** An action that starts as a helper thread on every beat or note of this thread, on one beat of each bar, or on the weak beats (11 §5.5). */
 export type BeatHook =
   | { every: 'beat' | 'note' | 'weak-beat'; action: string }
@@ -101,8 +107,6 @@ export type MusicThreadMemory = {
   lengthFactor: Fraction;
   // The dots around this point, counted together, as v3 does.
   dotCount: number;
-  // Semitones added by the sharp and flat blocks around this point.
-  accidental: number;
   // Scale steps each added pitch is also played at, from `scalar-interval`.
   intervals: number[];
   building: NoteBeingBuilt | null;
@@ -140,15 +144,10 @@ export type MusicThreadMemory = {
   modes: Record<string, number[]>;
   // While `define-mode` runs its mouth, the pitches inside are collected here instead of played.
   definingMode: number[] | null;
-  // From `accidental`: the sharps (more than 0) or flats every pitch inside has instead of its own.
-  accidentalOverride: number | null;
-  // Octaves added to every pitch from `set-octave` on.
+  // Octaves added to every pitch from `set-octave` on, after its other changes, like v3's register.
   octaveShift: number;
-  inversions: Inversion[];
-  // Scale steps every pitch inside `scalar-transpose` is moved by.
-  scalarTransposition: number;
-  // Semitones every pitch inside `transpose` or `arpeggio` is moved by, spelled to suit the key.
-  transposition: number;
+  // The pitch changes of the Holders around this point, outermost first. The innermost changes a pitch first, as in v3.
+  pitchChanges: PitchChange[];
   // Each pitch also plays this many semitones away, from `semitone-interval`.
   semitoneIntervals: number[];
   // Each pitch also plays these chord notes above it, from `chord`.
@@ -189,7 +188,6 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     articulation: null,
     lengthFactor: { top: 1, bottom: 1 },
     dotCount: 0,
-    accidental: 0,
     intervals: [],
     building: null,
     lastPitch: null,
@@ -211,11 +209,8 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     pitchNumberZero: C4_SEMITONE,
     modes: {},
     definingMode: null,
-    accidentalOverride: null,
     octaveShift: 0,
-    inversions: [],
-    scalarTransposition: 0,
-    transposition: 0,
+    pitchChanges: [],
     semitoneIntervals: [],
     chordIntervals: [],
     arpeggio: [],

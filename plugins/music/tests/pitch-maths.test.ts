@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { hertzOf, pitchFromSemitone, semitoneFromHertz, semitoneOf } from '../pitch-hertz';
 import type { Tuning } from '../pitch-hertz';
 import { pitchToText, readPitchName, readPitchText, writePitchName } from '../pitch-names';
-import { shiftPitch, stepPitch } from '../pitch-moves';
+import { stepPitch } from '../pitch-moves';
 import { stepInScale } from '../scales';
 import { EQUAL_TEMPERAMENT } from '../temperaments';
 
@@ -144,12 +144,6 @@ test('v3 spells D harmonic minor with flats but E harmonic minor as natural, wit
 test('a natural key like C major spells a pitch number with flats, as v3 does, but a sharp key with sharps', () => {
   expect(pitchFromSemitone(49, 'letters', C_MAJOR, 'flat')).toEqual({ name: 'Db', octave: 4 });
   expect(pitchFromSemitone(49, 'letters', G_MAJOR, 'flat')).toEqual({ name: 'C#', octave: 4 });
-});
-
-test('sharps and flats change the accidental, and past two they spell the pitch again', () => {
-  expect(shiftPitch({ name: 'sol', octave: 4 }, 1, C_MAJOR)).toEqual({ name: 'sol#', octave: 4 });
-  expect(shiftPitch({ name: 'sol#', octave: 4 }, -2, C_MAJOR)).toEqual({ name: 'solb', octave: 4 });
-  expect(shiftPitch({ name: 'ti##', octave: 4 }, 1, C_MAJOR)).toEqual({ name: 're', octave: 5 });
 });
 
 test('hertz turn back into the nearest semitone', () => {

@@ -178,6 +178,14 @@ test('pitch number 1 in C major is named re♭ 4, as v3 spells pitch numbers wit
   expect(world.sent[0]?.data).toMatchObject({ pitches: ['re♭ 4'] });
 });
 
+test('sharp mi is fa, as v3 respells a moved pitch', () => {
+  const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: { name: 'mi', octave: 4 } }])] });
+
+  runBlock(sharp, world);
+
+  expect(world.sent[0]?.data).toMatchObject({ pitches: ['fa 4'] });
+});
+
 test('scalar step moves along the scale from the last pitch: one step up from sol is la', () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([pitch, { pitch: SOL_4 }]), mouthOf([stepPitch, { steps: 1 }])],
@@ -193,7 +201,7 @@ test('scalar step moves along the scale from the last pitch: one step up from so
   expect(world.sound.notes[1]?.hz).toBe(440);
 });
 
-test('sharp and flat move the pitches inside them a semitone up or down', () => {
+test('sharp and flat move the pitches inside a semitone, spelled by the key as v3 does: flat sol in C major is fa♯', () => {
   const world = makeFakeWorld({
     mouths: [
       mouthOf([note, { value: '1/4' }]),
@@ -208,7 +216,7 @@ test('sharp and flat move the pitches inside them a semitone up or down', () => 
 
   expect(world.sent.map((sent) => sent.data)).toMatchObject([
     { pitches: ['sol♯ 4'] },
-    { pitches: ['sol♭ 4'] },
+    { pitches: ['fa♯ 4'] },
   ]);
 });
 

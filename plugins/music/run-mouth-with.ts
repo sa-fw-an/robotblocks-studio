@@ -1,7 +1,7 @@
 import type { BlockCtx, MayPause, Signal } from '@rbs/plugin-api';
 import type { SoundEffect } from '../sound/services';
 import musicMemory from './memory';
-import type { MusicThreadMemory } from './memory';
+import type { MusicThreadMemory, PitchChange } from './memory';
 
 /** Runs a Holder's mouth with one field of music's thread memory changed, then puts it back, so the change is only for the blocks inside. */
 export function* runMouthWith<Field extends keyof MusicThreadMemory>(
@@ -15,6 +15,15 @@ export function* runMouthWith<Field extends keyof MusicThreadMemory>(
   const signal = yield* ctx.runMouth('do');
   thread[field] = before;
   return signal;
+}
+
+/** Runs a Holder's mouth with one more pitch change on every pitch inside, applied before the ones around it. */
+export function* runMouthWithPitchChange(
+  ctx: BlockCtx,
+  change: PitchChange,
+): MayPause<Signal | undefined> {
+  const pitchChanges = [...ctx.memory(musicMemory).pitchChanges, change];
+  return yield* runMouthWith(ctx, 'pitchChanges', pitchChanges);
 }
 
 /** Runs a Holder's mouth after `change` has changed the volumes, then puts the volume, every instrument's and every drum's back, as v3 does. */

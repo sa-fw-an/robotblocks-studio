@@ -57,13 +57,30 @@ test('nth-modal-pitch counts the mode from 0 and goes on into the next and last 
   expect(playedPitches(world)).toEqual([['do 4'], ['do 5'], ['ti 3']]);
 });
 
-test('accidental replaces each pitch’s own sharp or flat: natural makes fa# into fa', () => {
+test('accidental moves each pitch by its semitones, as v3 does, so natural leaves fa# as it is', () => {
   expect(playedPitches(holderAroundPitch(accidental, { accidental: 'natural' }, 'fa# 4'))).toEqual([
-    ['fa 4'],
+    ['fa♯ 4'],
   ]);
   expect(playedPitches(holderAroundPitch(accidental, { accidental: 'flat' }, 'ti 4'))).toEqual([
-    ['ti♭ 4'],
+    ['la♯ 4'],
   ]);
+});
+
+test('a transpose inside an invert is mirrored, and one outside it is not, as v3 orders them', () => {
+  const center = { name: 'sol', octave: 4 };
+  const inside = makeFakeWorld({
+    mouths: [mouthOf([transpose, { semitones: 2 }]), mouthOf([pitch, { pitch: 'sol 4' }])],
+  });
+  runBlock(invert, inside, { pitch: center, style: 'even' });
+  const outside = makeFakeWorld({
+    mouths: [
+      mouthOf([invert, { pitch: center, style: 'even' }]),
+      mouthOf([pitch, { pitch: 'sol 4' }]),
+    ],
+  });
+  runBlock(transpose, outside, { semitones: 2 });
+
+  expect([...playedPitches(inside), ...playedPitches(outside)]).toEqual([['fa 4'], ['la 4']]);
 });
 
 test('accidental with a choice it does not know stops the thread with an error', () => {

@@ -1,6 +1,5 @@
 import { defineBlock } from '@rbs/plugin-api';
-import musicMemory from '../memory';
-import { runMouthWith } from '../run-mouth-with';
+import { runMouthWithPitchChange } from '../run-mouth-with';
 
 export default defineBlock({
   name: 'transpose',
@@ -17,7 +16,6 @@ export default defineBlock({
   mouths: ['do'],
   // Moves each pitch inside by semitones, spelled to suit the key: 2 makes sol into la.
   *run(ctx, { semitones }) {
-    const transposition = ctx.memory(musicMemory).transposition + semitones;
-    return yield* runMouthWith(ctx, 'transposition', transposition);
+    return yield* runMouthWithPitchChange(ctx, { kind: 'semitones', semitones });
   },
 });
