@@ -1,0 +1,83 @@
+{
+  "title": "Sensors",
+  "description": "Blocks that react to the keyboard, the mouse and clicks on turtles, and ask for typed answers.",
+  "palettes": {
+    "sensors": "Sensors"
+  },
+  "ask-box": {
+    "label": "Question",
+    "question": "Type an answer",
+    "ok": "OK"
+  },
+  "when-key-pressed": {
+    "label": "when key pressed",
+    "slots": { "key": "key" },
+    "help": "Runs its stack each time a key is pressed while the program runs. Type a key, like a or ArrowUp, or leave it empty for any key."
+  },
+  "when-clicked": {
+    "label": "when stage clicked",
+    "help": "Runs its stack each time the stage is clicked while the program runs."
+  },
+  "when-turtle-clicked": {
+    "label": "when turtle clicked",
+    "slots": { "turtle": "turtle" },
+    "help": "Runs its stack when a turtle is clicked. Type the name of the turtle's start block, or leave it empty for any turtle."
+  },
+  "when-cursor-over": {
+    "label": "when cursor over turtle",
+    "slots": { "turtle": "turtle" },
+    "help": "Runs its stack when the mouse moves onto a turtle. Type the name of the turtle's start block, or leave it empty for any turtle."
+  },
+  "when-cursor-out": {
+    "label": "when cursor leaves turtle",
+    "slots": { "turtle": "turtle" },
+    "help": "Runs its stack when the mouse moves off a turtle. Type the name of the turtle's start block, or leave it empty for any turtle."
+  },
+  "when-cursor-down": {
+    "label": "when button down on turtle",
+    "slots": { "turtle": "turtle" },
+    "help": "Runs its stack when the mouse button is pressed on a turtle. Type the name of the turtle's start block, or leave it empty for any turtle."
+  },
+  "when-cursor-up": {
+    "label": "when button up on turtle",
+    "slots": { "turtle": "turtle" },
+    "help": "Runs its stack when the mouse button is let go on a turtle. Type the name of the turtle's start block, or leave it empty for any turtle."
+  },
+  "key": {
+    "label": "key",
+    "help": "The last key pressed, like a or ArrowLeft. Empty until a key is pressed."
+  },
+  "key-code": {
+    "label": "key code",
+    "help": "The number of the last key pressed, like 65 for A or 37 for the left arrow. Reading it uses it up, so it is 0 until the next key."
+  },
+  "mouse-x": {
+    "label": "cursor x",
+    "help": "Where the mouse is across the stage. 0 when it is off the stage."
+  },
+  "mouse-y": {
+    "label": "cursor y",
+    "help": "Where the mouse is up and down the stage. 0 when it is off the stage."
+  },
+  "mouse-down": {
+    "label": "mouse button",
+    "help": "Yes while the mouse button is pressed on the stage."
+  },
+  "time": {
+    "label": "time",
+    "help": "How many seconds this thread has been running."
+  },
+  "pixel-color": {
+    "label": "pixel colour",
+    "help": "The colour of the stage under the turtle, as a hue from 0 to 100."
+  },
+  "ask": {
+    "label": "ask",
+    "slots": { "question": "question" },
+    "help": "Shows a question in the status bar and waits until it is answered. The answer block then gives what was typed."
+  },
+  "answer": {
+    "label": "answer",
+    "help": "The last answer typed for an ask block in this thread: a number if it reads as one, else text. 0 before any."
+  }
+}

@@ -100,6 +100,11 @@
       "fill": "#00FFFF",
       "stroke": "#00CCCC",
       "highlight": "#00CCCC"
+    },
+    "sensors.sensors": {
+      "fill": "#FF29FF",
+      "stroke": "#FF8CFF",
+      "highlight": "#FFB3FF"
     }
   }
 }
