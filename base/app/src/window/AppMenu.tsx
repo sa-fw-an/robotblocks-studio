@@ -3,6 +3,7 @@ import type { KeyboardEvent, ReactNode } from 'react';
 import { Menu } from '../editor/menus';
 import type { FindText } from '../find-text';
 import { useFocusReturn } from '../focus-return';
+import { isRightToLeft, startEdge } from '../reading-direction';
 import { downloadProject, MyProjects } from '../storage/index';
 import type { ProjectStorage } from '../storage/index';
 import { IconButton } from './icons';
@@ -58,8 +59,10 @@ export function AppMenu(props: AppMenuProps): ReactNode {
     setIsMyProjectsOpen(true);
   });
   function open(): void {
-    const rect = button.current?.getBoundingClientRect();
-    setOpenAt({ x: rect?.left ?? 0, y: rect?.bottom ?? 0 });
+    const element = button.current;
+    if (element === null) return;
+    const rect = element.getBoundingClientRect();
+    setOpenAt({ x: startEdge(rect, isRightToLeft(element)), y: rect.bottom });
   }
   return (
     <div ref={button}>

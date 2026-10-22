@@ -19,3 +19,8 @@ export function keyAsLeftToRight(event: {
 export function distanceFromStart(box: DOMRect, pageX: number, isMirrored: boolean): number {
   return isMirrored ? box.right - pageX : pageX - box.left;
 }
+
+/** A box's starting edge on the page: its left edge, or its right edge when mirrored. */
+export function startEdge(box: DOMRect, isMirrored: boolean): number {
+  return isMirrored ? box.right : box.left;
+}
