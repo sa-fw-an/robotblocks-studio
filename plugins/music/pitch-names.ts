@@ -48,11 +48,16 @@ export function writePitchName(name: PitchName): string {
   return name.base + accidentalSigns(name.accidental, '#', 'b');
 }
 
+/** A pitch name as people read it, with ♯ and ♭, like `fa♯` or `B♭`. */
+export function pitchNameToText(text: string): string {
+  const name = readPitchName(text);
+  if (name === undefined) return text;
+  return `${name.base}${accidentalSigns(name.accidental, '♯', '♭')}`;
+}
+
 /** The pitch as people read it, like `fa♯ 4`. */
 export function pitchToText(pitch: PitchValue): string {
-  const name = readPitchName(pitch.name);
-  if (name === undefined) return `${pitch.name} ${pitch.octave}`;
-  return `${name.base}${accidentalSigns(name.accidental, '♯', '♭')} ${pitch.octave}`;
+  return `${pitchNameToText(pitch.name)} ${String(pitch.octave)}`;
 }
 
 /** Reads text like `sol 4`, `G#4` or `sol` (octave 4) as a pitch in the fixed form. */

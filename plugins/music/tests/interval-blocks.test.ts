@@ -175,6 +175,14 @@ test('key and current-mode give the thread’s key, else the settings’', () =>
   expect(runBlock(modeLength, world)).toBe(7);
 });
 
+test('key gives the tonic with ♯ and ♭, as v3 does: B♭', () => {
+  const world = makeFakeWorld();
+
+  runBlock(setKey, world, { key: 'Bb', mode: 'major' });
+
+  expect(runBlock(key, world)).toBe('B♭');
+});
+
 test('interval-number and current-interval measure the first two pitches of the last note, as in v3', () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: 're 4' }])],
