@@ -784,11 +784,11 @@
   },
   "interval-number": {
     "label": "interval number",
-    "help": "The number of scale steps in the scalar interval this block is inside."
+    "help": "How many semitones apart the first two pitches of the last note are, like 7 for do and sol."
   },
   "current-interval": {
     "label": "current interval",
-    "help": "The scalar interval this block is inside, from the last pitch, like P5 (perfect fifth) or M3 (major third)."
+    "help": "The interval between the first two pitches of the last note, like P5 (perfect fifth) or m3 (minor third). ↓ means the second is lower."
   },
   "measure-semitones": {
     "label": "semitones between",

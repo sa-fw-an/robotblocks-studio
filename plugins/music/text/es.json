@@ -784,11 +784,11 @@
   },
   "interval-number": {
     "label": "número del intervalo",
-    "help": "El número de pasos de la escala del intervalo en la escala donde está este bloque."
+    "help": "A cuántos semitonos están las dos primeras alturas de la última nota, como 7 para do y sol."
   },
   "current-interval": {
     "label": "intervalo actual",
-    "help": "El intervalo en la escala donde está este bloque, desde la última altura, como P5 (quinta justa) o M3 (tercera mayor)."
+    "help": "El intervalo entre las dos primeras alturas de la última nota, como P5 (quinta justa) o m3 (tercera menor). ↓ significa que la segunda es más baja."
   },
   "measure-semitones": {
     "label": "semitonos entre",

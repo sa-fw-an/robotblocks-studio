@@ -19,7 +19,7 @@ import scalarInterval from '../blocks/scalar-interval';
 import semitoneInterval from '../blocks/semitone-interval';
 import setKey from '../blocks/set-key';
 import stepPitch from '../blocks/step-pitch';
-import { FakeFailure, makeFakeWorld, mouthOf, runBlock, runInside } from './fake-world';
+import { FakeFailure, makeFakeWorld, mouthOf, runBlock } from './fake-world';
 import type { FakeWorld } from './fake-world';
 
 function playedPitches(world: FakeWorld): unknown[] {
@@ -158,24 +158,25 @@ test('key and current-mode give the thread’s key, else the settings’', () =>
   expect(runBlock(modeLength, world)).toBe(7);
 });
 
-test('interval-number and current-interval describe the scalar interval they are inside', () => {
-  const answers: unknown[] = [];
+test('interval-number and current-interval measure the first two pitches of the last note, as in v3', () => {
   const world = makeFakeWorld({
-    mouths: [
-      function* (ctx) {
-        answers.push(yield* runInside(intervalNumber, ctx));
-        answers.push(yield* runInside(currentInterval, ctx));
-        return undefined;
-      },
-    ],
+    mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: 're 4' }])],
   });
-  runBlock(pitch, world, { pitch: 're 4' });
+  expect([runBlock(intervalNumber, world), runBlock(currentInterval, world)]).toEqual([0, 'P1']);
 
   runBlock(scalarInterval, world, { steps: 2 });
 
-  expect(answers).toEqual([2, 'm3']);
-  expect(runBlock(intervalNumber, world)).toBe(0);
-  expect(runBlock(currentInterval, world)).toBe('P1');
+  expect([runBlock(intervalNumber, world), runBlock(currentInterval, world)]).toEqual([3, 'm3']);
+});
+
+test('current-interval says when the second pitch is below the first, as v3 says below', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: 'do 4' }])],
+  });
+
+  runBlock(scalarInterval, world, { steps: -4 });
+
+  expect([runBlock(intervalNumber, world), runBlock(currentInterval, world)]).toEqual([7, 'P5↓']);
 });
 
 test('measure-semitones and measure-scalar measure from one pitch up to another', () => {

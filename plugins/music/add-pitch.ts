@@ -59,6 +59,7 @@ function addNamedPitch(
   const semitone = semitoneOf(pitch, tuning);
   if (semitone === undefined) return;
   const hz = tunedHertz(semitone, tuning.temperament, tuning.a4) * thread.ratio;
+  note.namedPitches.push(pitch);
   addSound(thread, note, hz, thread.ratio === 1 ? pitchToText(pitch) : hertzText(hz));
   addNeighbour(thread, note, pitch, tuning);
   for (const ratio of thread.ratioIntervals) {
@@ -142,6 +143,7 @@ export function addPitch(
       neighbours: [],
       arpeggio: [],
       firstPitch: null,
+      namedPitches: [],
     };
     note.arpeggio[index] = part;
     addChangedPitch(thread, part, chordPitch(changed, chordNote, tuning), tuning);

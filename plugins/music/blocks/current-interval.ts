@@ -1,19 +1,19 @@
 import { defineBlock } from '@rbs/plugin-api';
 import { intervalName } from '../interval-names';
-import musicMemory from '../memory';
-import { lastSemitone, tuningForBlock } from '../pitch-for-blocks';
-import { intervalInScale } from '../scales';
+import { lastInterval } from '../last-interval';
+
+// Written in music notation, the same in every language, like ♯ and ♭.
+const BELOW = '↓';
 
 export default defineBlock({
   name: 'current-interval',
   palette: 'intervals',
   shape: 'value',
   gives: 'text',
-  // Names the innermost `scalar-interval` from the last pitch, like P5 for 4 steps up from do, or P1 outside one.
+  // As in v3, names the interval between the first two pitches of the last note: P5 for do and sol, P5↓ for do and fa below.
   run(ctx) {
-    const steps = ctx.memory(musicMemory).intervals.at(-1) ?? 0;
-    const tuning = tuningForBlock(ctx);
-    const from = lastSemitone(ctx, tuning);
-    return intervalName(steps, intervalInScale(from, tuning.scale, steps) - from);
+    const { letterSteps, semitones } = lastInterval(ctx);
+    const name = intervalName(letterSteps, semitones);
+    return semitones < 0 ? `${name}${BELOW}` : name;
   },
 });

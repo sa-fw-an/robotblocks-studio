@@ -27,6 +27,8 @@ export type NoteBeingBuilt = {
   arpeggio: NoteBeingBuilt[];
   // The first pitch added, which becomes the thread's last pitch when the note plays, as in v3.
   firstPitch: PitchValue | null;
+  // Every named pitch it plays, intervals too, in order, which `interval-number` and `current-interval` measure.
+  namedPitches: PitchValue[];
 };
 
 /** A helper thread to start at a run time while a note plays: an "on every beat" or "on every note" action (11 §5.5). */
@@ -114,6 +116,8 @@ export type MusicThreadMemory = {
   building: NoteBeingBuilt | null;
   // The first pitch of the last note played, and of the note before it (v3 lastNotePlayed, previousNotePlayed).
   lastPitch: PitchValue | null;
+  // The named pitches of the last note played that had any (v3 noteStatus).
+  lastNotePitches: PitchValue[];
   // The value of the last note this thread played, after swing and tie, which `note-value` gives outside a note, as in v3.
   lastNoteValue: Fraction | null;
   // From the drums plugin's `set-drum`: every pitch plays this drum instead (11 §5.6).
@@ -194,6 +198,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     intervals: [],
     building: null,
     lastPitch: null,
+    lastNotePitches: [],
     lastNoteValue: null,
     drumForPitches: null,
     drumVolumes: {},

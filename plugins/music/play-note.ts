@@ -22,6 +22,7 @@ export function emptyNote(value: Fraction): NoteBeingBuilt {
     neighbours: [],
     arpeggio: [],
     firstPitch: null,
+    namedPitches: [],
   };
 }
 
@@ -58,6 +59,7 @@ function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
 function rememberPitch(thread: MusicThreadMemory, built: NoteBeingBuilt): void {
   thread.pitchBeforeLast = thread.lastPitch;
   thread.lastPitch = built.firstPitch ?? thread.lastPitch;
+  if (built.namedPitches.length > 0) thread.lastNotePitches = built.namedPitches;
 }
 
 /** Books a built note at this thread's exact time, says it played, and waits until it ends (11 §5.5). */
