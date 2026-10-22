@@ -1,3 +1,83 @@
 import { definePlugin } from '@rbs/plugin-api';
+import forwardBlock from './blocks/forward';
+import backBlock from './blocks/back';
+import leftBlock from './blocks/left';
+import rightBlock from './blocks/right';
+import setHeadingBlock from './blocks/set-heading';
+import setXyBlock from './blocks/set-xy';
+import arcBlock from './blocks/arc';
+import bezierBlock from './blocks/bezier';
+import controlPoint1Block from './blocks/control-point-1';
+import controlPoint2Block from './blocks/control-point-2';
+import clearBlock from './blocks/clear';
+import wrapBlock from './blocks/wrap';
+import xBlock from './blocks/x';
+import yBlock from './blocks/y';
+import headingBlock from './blocks/heading';
+import penUpBlock from './blocks/pen-up';
+import penDownBlock from './blocks/pen-down';
+import setPenSizeBlock from './blocks/set-pen-size';
+import setColorBlock from './blocks/set-color';
+import setHueBlock from './blocks/set-hue';
+import setShadeBlock from './blocks/set-shade';
+import setGreyBlock from './blocks/set-grey';
+import setTranslucencyBlock from './blocks/set-translucency';
+import fillBlock from './blocks/fill';
+import hollowLineBlock from './blocks/hollow-line';
+import setFontBlock from './blocks/set-font';
+import writeBlock from './blocks/write';
+import colorBlock from './blocks/color';
+import shadeBlock from './blocks/shade';
+import greyBlock from './blocks/grey';
+import penSizeBlock from './blocks/pen-size';
+import colors from './colors';
+import memory from './memory';
+import { hideTurtles } from './sprites';
 
-export default definePlugin({});
+export default definePlugin({
+  blocks: [
+    forwardBlock,
+    backBlock,
+    leftBlock,
+    rightBlock,
+    setHeadingBlock,
+    setXyBlock,
+    arcBlock,
+    bezierBlock,
+    controlPoint1Block,
+    controlPoint2Block,
+    clearBlock,
+    wrapBlock,
+    xBlock,
+    yBlock,
+    headingBlock,
+    penUpBlock,
+    penDownBlock,
+    setPenSizeBlock,
+    setColorBlock,
+    setHueBlock,
+    setShadeBlock,
+    setGreyBlock,
+    setTranslucencyBlock,
+    fillBlock,
+    hollowLineBlock,
+    setFontBlock,
+    writeBlock,
+    colorBlock,
+    shadeBlock,
+    greyBlock,
+    penSizeBlock,
+  ],
+  palettes: [
+    { name: 'graphics', color: 'graphics' },
+    { name: 'pen', color: 'pen' },
+  ],
+  colors,
+  memory,
+  run: {
+    // Play makes fresh shared memory, so every turtle starts again at home; the old ones leave the stage (11 §5.3).
+    reset(api) {
+      hideTurtles(api);
+    },
+  },
+});
