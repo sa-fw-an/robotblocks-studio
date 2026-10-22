@@ -4,6 +4,7 @@ import type {
   PaletteDefinition,
   PieceDefinition,
   PluginContents,
+  PluginInfo,
   PluginMemory,
   RunHooks,
   SettingDefinition,
@@ -71,6 +72,17 @@ function addByFullName<Item extends { name: string }>(
 function addColors(registry: Registry, plugin: string, contents: PluginContents): void {
   for (const [name, color] of Object.entries(contents.colors ?? {})) {
     registry.colors.set(`${plugin}.${name}`, color);
+  }
+}
+
+/** Throws if a block sits in another plugin's palette, like `tools.tools`, without that plugin in its needs (03 §5). */
+export function checkBlockPalettes(info: PluginInfo, contents: PluginContents): void {
+  for (const block of contents.blocks ?? []) {
+    const owner = block.palette.includes('.') ? (block.palette.split('.')[0] ?? '') : info.name;
+    if (owner === info.name || info.needs.includes(owner)) continue;
+    throw new Error(
+      `${info.name}.${block.name} sits in ${block.palette}, but ${owner} is not in its needs`,
+    );
   }
 }
 

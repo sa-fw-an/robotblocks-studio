@@ -11,7 +11,7 @@ import { makePluginApi } from './make-api';
 import type { BaseParts, LoadedPlugin } from './make-api';
 import { makeMessageBus } from './message-bus';
 import type { MessageBus } from './message-bus';
-import { makeEmptyRegistry, register, removePlugin } from './registry';
+import { checkBlockPalettes, makeEmptyRegistry, register, removePlugin } from './registry';
 import type { Registry } from './registry';
 
 const START_TIME_LIMIT_SECONDS = 10; // 03 §8.3
@@ -92,6 +92,7 @@ async function downloadOne(catalog: readonly CatalogEntry[], info: PluginInfo): 
 
 function registerOne(state: KernelState, loaded: LoadedPlugin[], plugin: LoadedPlugin): void {
   try {
+    checkBlockPalettes(plugin.info, plugin.contents);
     register(state.registry, plugin.info.name, plugin.contents);
     loaded.push(plugin);
   } catch (error) {

@@ -20,6 +20,7 @@ export type Trigger<Slots extends SlotDefinitions = SlotDefinitions> =
 
 type BlockBasics<Slots extends SlotDefinitions> = {
   name: string;
+  // This plugin's palette by short name, or a palette of a plugin it needs by full name, like `tools.tools` (03 §5).
   palette: string;
   slots?: Slots;
   // Full names of blocks this one works best inside. A soft hint only (04 §7).
