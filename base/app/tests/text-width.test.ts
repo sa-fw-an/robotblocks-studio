@@ -30,3 +30,23 @@ test('words are measured with the page canvas, each once', () => {
   expect(measureText('repeat', 15)).toBe(42);
   expect(measured).toEqual(['repeat']);
 });
+
+test('the same words are measured again in another language, whose font may be wider', () => {
+  const measured: string[] = [];
+  fakeCanvas(measured);
+  const measureText = makePageTextMeasurer();
+
+  document.documentElement.lang = 'en';
+  measureText('repeat', 15);
+  document.documentElement.lang = 'ja';
+  measureText('repeat', 15);
+
+  expect(measured).toEqual(['repeat', 'repeat']);
+});
+
+test('the measuring canvas is on the page, so it takes the page language', () => {
+  fakeCanvas([]);
+  makePageTextMeasurer();
+
+  expect(document.body.querySelector('canvas')).not.toBeNull();
+});
