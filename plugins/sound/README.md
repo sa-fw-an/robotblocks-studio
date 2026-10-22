@@ -15,7 +15,8 @@ Nothing.
 ## Services it gives
 
 - `sound`: add and list instruments, load them, book notes and hits, set the master volume, and silence everything. Types in `services.ts`.
-- Planned, typed in `services.ts` but not given yet: `sound.render` turns a headless render's bookings into samples, for WAV export; `sound.mic` shares the one microphone (07 §14).
+- `sound.mic`: the one microphone, shared by the mic blocks and the tuner (07 §14). `open()` asks for it after a click like Play and gives false if the user says no; `read()` gives the loudness now (0 to 100, the wave's root mean square times 100, as in v3), the loudest frequency in Hz and how sure that pitch is; `close()` lets go. It listens through a plain Web Audio analyser in `mic.ts`, outside Tone, and reads 0 while closed or refused. Turning the plugin off lets go too.
+- Planned, typed in `services.ts` but not given yet: `sound.render` turns a headless render's bookings into samples, for WAV export.
 
 ## Instruments
 
