@@ -1,6 +1,13 @@
 import type { BlockId, Clock, PlainValue } from '@rbs/plugin-api';
 import { sendRunMessage } from './engine-state';
-import { horizonRunTime, LOOK_AHEAD_SECONDS, runTimeNow } from './live-run';
+import {
+  freeBlocks,
+  freezeRunTime,
+  horizonRunTime,
+  LOOK_AHEAD_SECONDS,
+  runTimeNow,
+  thawRunTime,
+} from './live-run';
 import type { LiveRun } from './live-run';
 import { finishIfDone, runOneBlock, tick } from './live-tick';
 import { clearThreads, prepareRun, startPlayRun } from './run-start';
@@ -25,12 +32,9 @@ async function getReady(live: LiveRun): Promise<boolean> {
   return true;
 }
 
-function freeBlocks(live: LiveRun): number {
-  return live.slowSeconds === undefined ? Infinity : 0;
-}
-
 function beginRun(live: LiveRun): void {
   live.status = 'running';
+  live.holds = 0;
   clearVisualQueue(live.visuals);
   // Run time 0 is clock now plus the look-ahead (07 §3.2).
   live.offset = live.runClock.now() + LOOK_AHEAD_SECONDS;
@@ -79,18 +83,17 @@ export async function clickStack(live: LiveRun, top: BlockId, seed: number): Pro
 
 export function pause(live: LiveRun): void {
   if (live.status !== 'running') return;
+  freezeRunTime(live);
   live.status = 'paused';
   live.state.blocksAllowed = 0;
-  live.pausedAt = live.runClock.now();
   sendRunMessage(live.state, 'run.paused', {});
 }
 
 export function resume(live: LiveRun): void {
   if (live.status !== 'paused') return;
-  // Every thread moves on together by how long the run was paused (07 §3.2).
-  live.offset += live.runClock.now() - live.pausedAt;
   live.status = 'running';
   live.state.blocksAllowed = freeBlocks(live);
+  thawRunTime(live);
   sendRunMessage(live.state, 'run.resumed', {});
 }
 
@@ -102,6 +105,8 @@ export async function step(live: LiveRun, seed: number): Promise<void> {
     return;
   }
   pause(live);
+  // While something loads, Step only pauses, so no block runs before it is ready (07 §10.2).
+  if (live.holds > 0) return;
   runOneBlock(live);
   finishIfDone(live);
 }
