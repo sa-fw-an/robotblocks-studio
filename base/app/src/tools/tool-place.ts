@@ -1,0 +1,81 @@
+import { isPlainObject } from '@rbs/plugin-api';
+import type { PlainObject, PlainValue } from '@rbs/plugin-api';
+import type { LayoutSize } from '../window/layout-size';
+import { clamp } from '../window/stage-card-place';
+
+/** Where a floating tool window sits, in pixels from the top and from the starting edge of the window's middle, and its size. */
+export type ToolPlace = { x: number; y: number; width: number; height: number };
+
+/** What the window remembers about one tool for one layout size: docked or floating, and where (09 §6.2). */
+export type ToolMemory = { isDocked: boolean; place?: ToolPlace };
+
+/** The smallest size a tool allows, and the size of the area it must stay inside. */
+export type Size = { width: number; height: number };
+
+const FIRST_GAP = 16;
+// Each new window starts a little below and after the last, so none hides another completely.
+const CASCADE_STEP = 32;
+const FIRST_WIDTH = 420;
+const FIRST_HEIGHT = 320;
+
+/** The user setting that remembers every tool's window for one layout size. Never in the project (09 §6.2). */
+export function toolWindowsSetting(size: LayoutSize): string {
+  return `app.toolWindows.${size}`;
+}
+
+/** The user setting that keeps what one tool saved, like its grid size (09 §12). */
+export function toolSavedSetting(tool: string): string {
+  return `app.toolSaved.${tool}`;
+}
+
+function readPlace(value: PlainValue | undefined): ToolPlace | undefined {
+  if (!isPlainObject(value)) return undefined;
+  const { x, y, width, height } = value;
+  if (typeof x !== 'number' || typeof y !== 'number') return undefined;
+  if (typeof width !== 'number' || typeof height !== 'number') return undefined;
+  return { x, y, width, height };
+}
+
+/** Reads one tool's stored memory. Stored data may be old or broken, so anything odd falls back to floating in its first place. */
+export function readToolMemory(stored: PlainValue | undefined, tool: string): ToolMemory {
+  const value = isPlainObject(stored) ? stored[tool] : undefined;
+  if (!isPlainObject(value)) return { isDocked: false };
+  const place = readPlace(value.place);
+  const isDocked = value.isDocked === true;
+  return place === undefined ? { isDocked } : { isDocked, place };
+}
+
+/** Every tool's memory for one layout size, with one tool's changed, ready to store. */
+export function withToolMemory(
+  stored: PlainValue | undefined,
+  tool: string,
+  memory: ToolMemory,
+): PlainObject {
+  const all = isPlainObject(stored) ? stored : {};
+  const value: PlainObject = { isDocked: memory.isDocked };
+  if (memory.place !== undefined) value.place = { ...memory.place };
+  return { ...all, [tool]: value };
+}
+
+/** The place moved and sized so the window fits: never smaller than the tool allows, and inside the area (09 §6.2). */
+export function keepInside(place: ToolPlace, area: Size, smallest: Size): ToolPlace {
+  const width = clamp(place.width, smallest.width, area.width);
+  const height = clamp(place.height, smallest.height, area.height);
+  return {
+    x: clamp(place.x, 0, area.width - width),
+    y: clamp(place.y, 0, area.height - height),
+    width,
+    height,
+  };
+}
+
+/** Where a tool's window first opens: the n-th open window steps down and along from the top corner. */
+export function firstPlace(openBefore: number, smallest: Size): ToolPlace {
+  const step = FIRST_GAP + openBefore * CASCADE_STEP;
+  return {
+    x: step,
+    y: step,
+    width: Math.max(smallest.width, FIRST_WIDTH),
+    height: Math.max(smallest.height, FIRST_HEIGHT),
+  };
+}

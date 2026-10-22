@@ -8,7 +8,7 @@ import type {
   PlainValue,
   PluginContents,
 } from '@rbs/plugin-api';
-import { connectProgram, makeFindText } from '../src/index';
+import { connectProgram, makeFindText, makeToolStore } from '../src/index';
 import type { ExampleProject, FindText } from '../src/index';
 import { makeAnnouncer } from '../src/access/announcer';
 import { AppWindow } from '../src/window/AppWindow';
@@ -32,6 +32,8 @@ export const SEA_WORDS: PlainObject = {
   waves: 'Waves',
   tide: 'Tide',
   broken: 'Broken',
+  net: 'Net',
+  crab: 'Crab',
 };
 
 function Words({ text }: { text: string }) {
@@ -159,6 +161,7 @@ function windowProps(parts: WindowParts, options: WindowOptions, openedPlugins: 
     palettes: <Words text="palettes" />,
     workspace: <Words text="workspace" />,
     isDragging: false,
+    toolStore: makeToolStore(),
   };
 }
 
@@ -176,6 +179,7 @@ export async function showWindow(options: WindowOptions = {}) {
     projectStorage: parts.projectStorage,
     openedPlugins,
     announcer: props.announcer,
+    toolStore: props.toolStore,
     ...parts.fakeEngine,
     ...parts.fakeStorage,
   };

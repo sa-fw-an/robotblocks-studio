@@ -1,0 +1,152 @@
+/* Tool windows. Colours come only from the theme's CSS variables (09 §8). */
+
+/* The floating windows' layer covers the window's middle; only the windows themselves take presses. */
+.rbs-tool-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.rbs-tool-window {
+  display: flex;
+  flex-direction: column;
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.rbs-tool-window[hidden] {
+  display: none;
+}
+
+/* A floating window floats over the window, so it gets the one soft shadow (09 §8.3). */
+.rbs-tool-window[data-mode='floating'] {
+  position: absolute;
+  box-shadow: var(--rbs-shadow);
+}
+
+/* Maximize fills the window's middle (09 §6.2). */
+.rbs-tool-window[data-mode='floating'][data-maximized] {
+  inset: 0;
+}
+
+/* On a phone a tool is a full-screen sheet (09 §6.1). */
+.rbs-tool-window[data-mode='sheet'] {
+  position: fixed;
+  inset: 0;
+  border: none;
+  border-radius: 0;
+}
+
+.rbs-tool-window:focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: -2px;
+}
+
+/* Dragging the title bar moves the window, so the browser must not scroll the page (08 §13.1). */
+.rbs-tool-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 0.75rem 0.25rem;
+  border-block-end: 1px solid var(--ui-border);
+  background: var(--ui-bg);
+  touch-action: none;
+  user-select: none;
+}
+
+.rbs-tool-window[data-mode='floating']:not([data-maximized]) .rbs-tool-header {
+  cursor: grab;
+}
+
+.rbs-tool-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 1rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rbs-tool-buttons {
+  display: flex;
+  flex: none;
+}
+
+.rbs-tool-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.rbs-tool-failed {
+  padding: 1rem;
+}
+
+.rbs-tool-failed button {
+  min-height: var(--rbs-touch);
+  margin-inline-end: 0.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  cursor: pointer;
+}
+
+/* The resize corner is a full touch target at the inline end, so it mirrors in right to left (09 §9.5). */
+.rbs-tool-resize {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  width: var(--rbs-touch);
+  height: var(--rbs-touch);
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+[dir='rtl'] .rbs-tool-resize {
+  cursor: nesw-resize;
+}
+
+.rbs-tool-resize::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 0.375rem;
+  bottom: 0.375rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-inline-end: 2px solid var(--ui-muted);
+  border-bottom: 2px solid var(--ui-muted);
+}
+
+/* Docked windows stack in their own panel beside the side panels. */
+.rbs-docked-tools {
+  display: flex;
+  flex-direction: column;
+  width: 22rem;
+  overflow: auto;
+  background: var(--ui-panel);
+  border-inline-start: 1px solid var(--ui-border);
+}
+
+.rbs-docked-tools .rbs-tool-window {
+  flex: 1;
+  min-height: 12rem;
+  border: none;
+  border-block-end: 1px solid var(--ui-border);
+  border-radius: 0;
+}
+
+/* Opening fades in, like the window's other panels (09 §8.3). */
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-tool-window {
+    animation: rbs-fade-in var(--rbs-motion-normal) var(--rbs-ease-out);
+  }
+}

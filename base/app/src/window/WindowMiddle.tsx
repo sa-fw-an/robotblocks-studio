@@ -1,5 +1,7 @@
 import type { Registry } from '@rbs/kernel';
 import type { ReactNode } from 'react';
+import { DockedTools, FloatingTools } from '../tools/ToolWindows';
+import type { ToolParts } from '../tools/ToolWindows';
 import { listPieces } from './piece-order';
 import type { PlacedPiece } from './piece-order';
 import { PaletteSpace } from './PaletteSpace';
@@ -39,6 +41,7 @@ type WindowMiddleProps = {
   userSettings: UserSettings;
   // On a phone the status items show in the Panels tab; elsewhere this is undefined (09 §4).
   phoneStatusBar: ReactNode;
+  toolParts: ToolParts;
 };
 
 /** The palette bar, the workspace with the stage card over it, and the side panels (09 §3). */
@@ -49,6 +52,7 @@ export function WindowMiddle({
   workspace,
   userSettings,
   phoneStatusBar,
+  toolParts,
 }: WindowMiddleProps): ReactNode {
   const { findText } = parts;
   return (
@@ -73,6 +77,8 @@ export function WindowMiddle({
         parts={parts}
         phoneStatusBar={phoneStatusBar}
       />
+      <DockedTools parts={toolParts} />
+      <FloatingTools parts={toolParts} />
     </div>
   );
 }

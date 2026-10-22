@@ -25,6 +25,7 @@ import { StatusBar } from './StatusBar';
 import { Toolbar } from './Toolbar';
 import { usePhoneView } from './use-phone-view';
 import type { UserSettings } from './user-settings';
+import type { ToolStore } from '../tools/tool-store';
 import { useWindowKeys } from './use-window-keys';
 import { useWindowLook } from './use-window-look';
 import { WindowMiddle } from './WindowMiddle';
@@ -68,6 +69,8 @@ export type AppWindowProps = {
   workspace: ReactNode;
   // True while blocks are being dragged: on a phone the palette drawer then slides away (08 §13.2).
   isDragging: boolean;
+  // The open tool windows, kept by the App across rebuilds (09 §6).
+  toolStore: ToolStore;
 };
 
 function SkipLinks({ findText, hasStage }: { findText: FindText; hasStage: boolean }): ReactNode {
@@ -197,6 +200,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
         {...props}
         registry={kernel.registry}
         parts={parts}
+        toolParts={{ ...props, store: props.toolStore }}
         phoneStatusBar={isPhone ? statusBar : undefined}
       />
       {isPhone ? bottomBar : statusBar}

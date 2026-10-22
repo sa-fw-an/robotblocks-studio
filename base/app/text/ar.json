@@ -211,6 +211,22 @@
     "stageLeaveFullScreen": "الخروج من ملء الشاشة",
     "stageHide": "أخفِ المسرح",
     "stageMoveHelp": "أزرار الأسهم تحرك المسرح. Shift مع أزرار الأسهم يغير حجمه.",
+    "tools": {
+      "rollUp": "طي",
+      "rollDown": "فرد",
+      "maximize": "تكبير",
+      "restore": "استعادة الحجم",
+      "dock": "تثبيت بجانب اللوحات الجانبية",
+      "undock": "تعويم فوق النافذة",
+      "close": "إغلاق",
+      "docked": "الأدوات المثبتة",
+      "moveHelp": "Alt مع أزرار الأسهم يحرك هذه النافذة. Alt وShift مع أزرار الأسهم يغير حجمها.",
+      "stopped": "توقفت هذه الأداة عن العمل.",
+      "reopen": "إعادة الفتح",
+      "closeQuestion": "إغلاق {tool} بدون إنشاء كتل؟",
+      "closeYes": "إغلاق",
+      "closeNo": "إبقاؤها مفتوحة"
+    },
     "spaceWithOneBlock": "{space}، كتلة واحدة",
     "spaceWithBlocks": "{space}، {count} كتل",
     "shortcuts": {

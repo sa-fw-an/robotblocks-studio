@@ -1,0 +1,165 @@
+import { useId } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import type { PluginApi, ToolDefinition, ToolWindow, ToolWindowMode } from '@rbs/plugin-api';
+import type { FindText } from '../find-text';
+import { QuestionBox } from '../plugins-screen/QuestionBox';
+import { fillWords } from '../window/language-files';
+import type { UserSettings } from '../window/user-settings';
+import { ToolBoundary } from './ToolBoundary';
+import { ToolHeader } from './ToolHeader';
+import { toolSavedSetting } from './tool-place';
+import type { ToolMemory, ToolPlace } from './tool-place';
+import type { OpenTool, ToolStore } from './tool-store';
+import { useToolFrame } from './use-tool-frame';
+import { moveWindow, resizeWindow } from './use-tool-moves';
+
+/** What every tool window needs from the App. */
+export type ToolFrameParts = { store: ToolStore; findText: FindText; userSettings: UserSettings };
+
+/** One open tool, ready to show: its window, its definition and its plugin's api. */
+export type ShownTool = { open: OpenTool; definition: ToolDefinition; api: PluginApi };
+
+type ToolFrameProps = ToolFrameParts & {
+  shown: ShownTool;
+  mode: ToolWindowMode;
+  // Stacked by z-index, so a window never moves in the page and keeps its focus (09 §6.2).
+  layer: number;
+  // On a phone only the top sheet shows (09 §14).
+  isHidden: boolean;
+  memory: ToolMemory;
+  place: ToolPlace;
+  remember: (memory: ToolMemory) => void;
+};
+
+type Frame = ReturnType<typeof useToolFrame>;
+
+// What the tool's view may do with its own window (09 §6.2).
+function makeToolWindow(props: ToolFrameProps): ToolWindow {
+  const { store, userSettings, shown, mode } = props;
+  const { tool, openedFrom } = shown.open;
+  return {
+    openedFrom,
+    mode,
+    saved: userSettings.read()[toolSavedSetting(tool)],
+    save: (value) => void userSettings.change(toolSavedSetting(tool), value),
+    setUnsavedWork: (hasUnsavedWork) => {
+      store.setUnsavedWork(tool, hasUnsavedWork);
+    },
+    close: () => {
+      store.askToClose(tool);
+    },
+  };
+}
+
+function frameStyle(props: ToolFrameProps, frame: Frame): CSSProperties {
+  const style: CSSProperties = { zIndex: props.layer };
+  if (!frame.isMovable) return style;
+  const { x, y, width, height } = frame.moves.shownPlace;
+  const shownHeight = frame.isRolledUp ? 'auto' : height;
+  return { ...style, insetInlineStart: x, top: y, width, height: shownHeight };
+}
+
+function CloseQuestion({ store, findText, shown }: ToolFrameProps): ReactNode {
+  const title = findText(shown.definition.title);
+  return (
+    <QuestionBox
+      lines={[fillWords(findText('window.tools.closeQuestion'), { tool: title })]}
+      yesWords={findText('window.tools.closeYes')}
+      noWords={findText('window.tools.closeNo')}
+      answer={(isYes) => {
+        store.answerClose(shown.open.tool, isYes);
+      }}
+    />
+  );
+}
+
+function ToolBody(props: ToolFrameProps): ReactNode {
+  const { findText, shown } = props;
+  const View = shown.definition.view;
+  return (
+    <div className="rbs-tool-body">
+      <ToolBoundary
+        failedWords={findText('window.tools.stopped')}
+        closeWords={findText('window.tools.close')}
+        reopenWords={findText('window.tools.reopen')}
+        close={() => {
+          props.store.askToClose(shown.open.tool);
+        }}
+      >
+        <View api={shown.api} toolWindow={makeToolWindow(props)} />
+      </ToolBoundary>
+    </div>
+  );
+}
+
+// The title bar, the move help for screen readers, the tool itself, the resize corner and the close question.
+function FrameInside(props: ToolFrameProps & { frame: Frame; titleId: string }): ReactNode {
+  const { frame, titleId, findText, shown } = props;
+  return (
+    <>
+      <ToolHeader
+        titleId={titleId}
+        title={findText(shown.definition.title)}
+        icon={shown.definition.icon}
+        mode={props.mode}
+        isRolledUp={frame.isRolledUp}
+        isMaximized={frame.isMaximized}
+        findText={findText}
+        actions={frame.actions}
+        startDrag={
+          frame.isMovable
+            ? (event) => {
+                frame.moves.followPointer(event, moveWindow);
+              }
+            : undefined
+        }
+      />
+      <p id={`${titleId}-help`} hidden>
+        {findText('window.tools.moveHelp')}
+      </p>
+      {!frame.isRolledUp && <ToolBody {...props} />}
+      {frame.isMovable && !frame.isRolledUp && (
+        <div
+          className="rbs-tool-resize"
+          aria-hidden="true"
+          onPointerDown={(event) => {
+            frame.moves.followPointer(event, resizeWindow);
+          }}
+        />
+      )}
+      {shown.open.isAskingToClose && <CloseQuestion {...props} />}
+    </>
+  );
+}
+
+/** One tool window: floating, docked or a phone sheet. A dialog that takes focus when it opens, closes on Escape and gives focus back (09 §6). */
+export function ToolFrame(props: ToolFrameProps): ReactNode {
+  const { store, shown, mode } = props;
+  const { tool } = shown.open;
+  const titleId = useId();
+  const smallest = { width: shown.definition.minWidth, height: shown.definition.minHeight };
+  const frame = useToolFrame({ ...props, tool, smallest });
+  return (
+    <section
+      ref={frame.setFrame}
+      className="rbs-tool-window"
+      role="dialog"
+      aria-labelledby={titleId}
+      aria-modal={mode === 'sheet'}
+      aria-describedby={frame.isMovable ? `${titleId}-help` : undefined}
+      data-mode={mode}
+      data-maximized={frame.isMaximized || undefined}
+      data-space
+      data-rbs-target={`tool.${tool}`}
+      tabIndex={-1}
+      hidden={props.isHidden}
+      style={frameStyle(props, frame)}
+      onKeyDown={frame.hearKey}
+      onPointerDown={() => {
+        store.bringToFront(tool);
+      }}
+    >
+      <FrameInside {...props} frame={frame} titleId={titleId} />
+    </section>
+  );
+}

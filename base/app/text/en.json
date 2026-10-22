@@ -253,7 +253,23 @@
     "stageFullScreen": "Full screen",
     "stageLeaveFullScreen": "Leave full screen",
     "stageHide": "Hide the stage",
-    "stageMoveHelp": "Arrow keys move the stage. Shift and arrow keys change its size."
+    "stageMoveHelp": "Arrow keys move the stage. Shift and arrow keys change its size.",
+    "tools": {
+      "rollUp": "Roll up",
+      "rollDown": "Roll down",
+      "maximize": "Maximize",
+      "restore": "Restore size",
+      "dock": "Dock beside the side panels",
+      "undock": "Float over the window",
+      "close": "Close",
+      "docked": "Docked tools",
+      "moveHelp": "Alt and arrow keys move this window. Alt, Shift and arrow keys change its size.",
+      "stopped": "This tool stopped working.",
+      "reopen": "Reopen",
+      "closeQuestion": "Close {tool} without making blocks?",
+      "closeYes": "Close",
+      "closeNo": "Keep open"
+    }
   },
   "storage": {
     "myProjects": "My Projects",

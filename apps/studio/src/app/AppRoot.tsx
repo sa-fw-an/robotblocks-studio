@@ -9,6 +9,7 @@ import {
   Workspace,
   changeBlockSize,
   chooseLanguageFiles,
+  findToolOfStack,
   listPalettes,
   makeBlockEditor,
   makeFindText,
@@ -28,11 +29,13 @@ import type {
   OpenReport,
   ProjectSource,
   RunSource,
+  ToolStore,
   UserSettings,
 } from '@rbs/app';
 import { downloadProject, SaveStatus } from '@rbs/app/storage';
 import type { ProjectStorage } from '@rbs/app/storage';
 import { isBlockShown } from '@rbs/kernel';
+import type { BlockId } from '@rbs/plugin-api';
 import { SHIPPED_EXAMPLES } from '../examples/shipped-examples';
 import { keepLoadedFilesOffline } from '../offline/keep-files-offline';
 import { PRESET_WORDS } from '../presets/preset-words';
@@ -61,6 +64,8 @@ export type AppParts = {
   offer: PluginOffer;
   languageWords: LanguageWords;
   editorState: EditorState;
+  // The open tool windows. Made once, so they stay open across rebuilds (09 §14).
+  toolStore: ToolStore;
 };
 
 // Reads the App's own settings, and draws blocks at the block size setting, live (09 §8.1).
@@ -106,6 +111,14 @@ function useFindText(parts: AppParts, set: PluginSetView, language: string): Fin
   }, [language, parts, set]);
 }
 
+// A click on a tool block opens its tool instead of running anything (04 §11.4).
+function runOrOpenTool(parts: AppParts, kernel: KernelSnapshot, top: BlockId): void {
+  const findBlock = (fullName: string) => kernel.registry.blocks.get(fullName);
+  const tool = findToolOfStack(parts.source.read(), findBlock, top);
+  if (tool === undefined) void parts.run.runStack(top);
+  else parts.toolStore.open(tool, { openedFrom: top });
+}
+
 // A new language or a rebuild lays every block out again, so the editor is made again (08 §4.3, 03 §11.2).
 // Its state is made once, in startApp, so the selection, trash, zoom and run feedback stay.
 function useEditor(
@@ -127,7 +140,9 @@ function useEditor(
           palettes: listPalettes(kernel, findText, (name) => isBlockShown(preset, name)),
           view: parts.view,
           measureText: makePageTextMeasurer(),
-          runStack: (top) => void run.runStack(top),
+          runStack: (top) => {
+            runOrOpenTool(parts, kernel, top);
+          },
           fragments: makeFragments({
             setup: base.programSetup,
             readProject: () => source.read(),
@@ -218,6 +233,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       palettes={<PaletteBar editor={editor} userSettings={parts.userSettings} />}
       workspace={<Workspace editor={editor} />}
       isDragging={useIsDragging(parts)}
+      toolStore={parts.toolStore}
     />
   );
 }

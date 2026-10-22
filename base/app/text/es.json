@@ -211,6 +211,22 @@
     "stageLeaveFullScreen": "Salir de pantalla completa",
     "stageHide": "Ocultar el escenario",
     "stageMoveHelp": "Las flechas mueven el escenario. Mayúsculas y las flechas cambian su tamaño.",
+    "tools": {
+      "rollUp": "Enrollar",
+      "rollDown": "Desenrollar",
+      "maximize": "Maximizar",
+      "restore": "Restaurar tamaño",
+      "dock": "Acoplar junto a los paneles laterales",
+      "undock": "Flotar sobre la ventana",
+      "close": "Cerrar",
+      "docked": "Herramientas acopladas",
+      "moveHelp": "Alt y las flechas mueven esta ventana. Alt, Mayúsculas y las flechas cambian su tamaño.",
+      "stopped": "Esta herramienta dejó de funcionar.",
+      "reopen": "Volver a abrir",
+      "closeQuestion": "¿Cerrar {tool} sin crear bloques?",
+      "closeYes": "Cerrar",
+      "closeNo": "Dejar abierta"
+    },
     "spaceWithOneBlock": "{space}, 1 bloque",
     "spaceWithBlocks": "{space}, {count} bloques",
     "shortcuts": {

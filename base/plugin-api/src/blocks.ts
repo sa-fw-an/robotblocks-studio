@@ -43,6 +43,8 @@ export type HolderBlock<Slots extends SlotDefinitions = SlotDefinitions> = Block
 export type StartBlock<Slots extends SlotDefinitions = SlotDefinitions> = BlockBasics<Slots> & {
   shape: 'start';
   trigger: Trigger<Slots>;
+  // Only for the trigger `'tool'`: the short name of this plugin's tool a click opens (04 §11.4).
+  tool?: string;
 };
 
 /** An End block: nothing goes below it. Only `forever` has a mouth (04 §4.2). */
