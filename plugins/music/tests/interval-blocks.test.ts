@@ -49,6 +49,23 @@ test('define-mode collects the pitches inside without playing them, and set-key 
   expect(runBlock(currentMode, world)).toBe('pentatonic');
 });
 
+test('define-mode counts each pitch as its pitch number in the octave and adds 0, as v3 does', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf(
+        [pitchNumber, { number: 4 }],
+        [pitchNumber, { number: 7 }],
+        [pitchNumber, { number: 16 }],
+      ),
+    ],
+  });
+
+  runBlock(defineMode, world, { name: 'triad' });
+  runBlock(setKey, world, { key: 'C', mode: 'triad' });
+
+  expect(runBlock(modeLength, world)).toBe(3);
+});
+
 test('semitone-interval also plays each pitch this many semitones away: 7 above sol 4 is re 5', () => {
   const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: 'sol 4' }])] });
 
