@@ -447,9 +447,9 @@
   "skip-notes": {
     "label": "skip notes",
     "slots": {
-      "every": "every"
+      "every": "how many"
     },
-    "help": "Only the first of every few notes inside plays. The others are quiet but keep their time."
+    "help": "After each note inside that plays, this many notes are quiet but keep their time: 2 plays one note, then skips two."
   },
   "backward": {
     "label": "backward",

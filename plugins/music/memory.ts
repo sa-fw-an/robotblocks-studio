@@ -116,7 +116,8 @@ export type MusicThreadMemory = {
   beatHooks: BeatHook[];
   // From the rhythm, ornament and tone Holders. Each is only for the blocks inside its Holder.
   swing: Swing | null;
-  skip: { every: number; count: number } | null;
+  // Of every `factor` notes inside `skip-notes`, only the first sounds; `count` counts the notes.
+  skip: { factor: number; count: number } | null;
   // How many times each note plays, from `duplicate`.
   copies: number;
   neighbour: Neighbour | null;

@@ -121,7 +121,7 @@ test('duplicate plays each note inside that many times in a row: sol, la becomes
   expect(world.now).toBe(SECONDS_PER_WHOLE_NOTE);
 });
 
-test('skip notes plays only the first of every 2 notes, and the quiet ones keep their time', () => {
+test('skip notes 2 plays one note, then 2 quiet ones that keep their time, as v3 does', () => {
   const world = makeFakeWorld({ mouths: notesOfSol(4, '1/4') });
 
   runBlock(skipNotes, world, { every: 2 });
@@ -129,9 +129,26 @@ test('skip notes plays only the first of every 2 notes, and the quiet ones keep 
   expect(notesPlayed(world)).toMatchObject([
     { pitches: ['sol 4'] },
     { pitches: [] },
+    { pitches: [] },
+    { pitches: ['sol 4'] },
+  ]);
+  expect(world.sound.notes.map((booking) => booking.at)).toEqual([
+    0,
+    (SECONDS_PER_WHOLE_NOTE * 3) / 4,
+  ]);
+  expect(world.now).toBe(SECONDS_PER_WHOLE_NOTE);
+});
+
+test('skip notes inside skip notes adds up, as v3 adds its skip factors: 1 and 1 plays 1 of every 3', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([skipNotes, { every: 1 }]), ...notesOfSol(3, '1/4')],
+  });
+
+  runBlock(skipNotes, world, { every: 1 });
+
+  expect(notesPlayed(world)).toMatchObject([
     { pitches: ['sol 4'] },
     { pitches: [] },
+    { pitches: [] },
   ]);
-  expect(world.sound.notes.map((booking) => booking.at)).toEqual([0, SECONDS_PER_WHOLE_NOTE / 2]);
-  expect(world.now).toBe(SECONDS_PER_WHOLE_NOTE);
 });

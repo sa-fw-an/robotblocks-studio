@@ -1,10 +1,10 @@
 import type { MusicThreadMemory, NoteBeingBuilt } from './memory';
 
-/** Whether `skip-notes` makes this note quiet: of every few notes, only the first sounds. It counts the note. */
+/** Whether `skip-notes` makes this note quiet: of every `factor` notes, only the first sounds. It counts the note. */
 export function isSkipped(thread: MusicThreadMemory): boolean {
   const skip = thread.skip;
   if (skip === null) return false;
-  const isFirst = skip.count % skip.every === 0;
+  const isFirst = skip.count % skip.factor === 0;
   skip.count += 1;
   return !isFirst;
 }

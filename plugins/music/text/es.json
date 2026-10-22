@@ -447,9 +447,9 @@
   "skip-notes": {
     "label": "saltar notas",
     "slots": {
-      "every": "cada"
+      "every": "cuántas"
     },
-    "help": "Solo suena la primera de cada grupo de notas de adentro. Las demás se callan, pero guardan su tiempo."
+    "help": "Tras cada nota de adentro que suena, tantas notas se callan, pero guardan su tiempo: 2 toca una nota y salta dos."
   },
   "backward": {
     "label": "al revés",

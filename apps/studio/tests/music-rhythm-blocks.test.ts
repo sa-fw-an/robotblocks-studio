@@ -43,14 +43,14 @@ test('golden timing: rhythm plays 4 notes of 1/8 one after another', async () =>
   expectExactNotes(messages, ['1/8', '1/8', '1/8', '1/8']);
 });
 
-test('golden timing: skip notes keeps every note in time, and only the first of each 2 sounds', async () => {
+test('golden timing: skip notes 2 keeps every note in time, and sounds one note, then skips 2, as v3', async () => {
   const { messages, bookings } = await runStacks([
     [block('music.skip-notes', { every: 2 }, times(4, noteOf('1/4')))],
   ]);
   const starts = exactStarts(['1/4', '1/4', '1/4', '1/4']);
 
   expectExactNotes(messages, ['1/4', '1/4', '1/4', '1/4']);
-  expect(bookings.notes.map((booking) => booking.at)).toEqual([starts[0], starts[2]]);
+  expect(bookings.notes.map((booking) => booking.at)).toEqual([starts[0], starts[3]]);
 });
 
 test('golden timing: backward plays the notes inside from the bottom up, each at its exact time', async () => {
