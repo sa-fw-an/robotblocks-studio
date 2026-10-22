@@ -18,9 +18,9 @@ test('golden timing: multiply note value turns 1/4 and 1/2 notes into 1/8 and 1/
   expectExactNotes(messages, ['1/8', '1/4']);
 });
 
-test('golden timing: a 3-in-2 tuplet fits three 1/8 notes in a 1/4, then time carries on exactly', async () => {
+test('golden timing: a tuplet of 1/4 fits three 1/8 notes in a 1/4, then time carries on exactly', async () => {
   const { messages } = await runStacks([
-    [block('music.tuplet', { notes: 3, 'in-time-of': 2 }, times(3, noteOf('1/8'))), noteOf('1/4')],
+    [block('music.tuplet', { value: '1/4' }, times(3, noteOf('1/8'))), noteOf('1/4')],
   ]);
 
   expectExactNotes(messages, ['1/12', '1/12', '1/12', '1/4']);

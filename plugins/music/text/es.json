@@ -430,10 +430,9 @@
   "tuplet": {
     "label": "grupo irregular",
     "slots": {
-      "notes": "notas",
-      "in-time-of": "en el tiempo de"
+      "value": "figura"
     },
-    "help": "Mete tantas notas en el tiempo de menos notas: 3 en el tiempo de 2 hace tresillos."
+    "help": "Junta las notas de adentro y las mete todas en esta figura, cada una con su parte: tres notas de 1/8 en un 1/4 hacen tresillos."
   },
   "rhythm": {
     "label": "ritmo",

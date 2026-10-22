@@ -430,10 +430,9 @@
   "tuplet": {
     "label": "tuplet",
     "slots": {
-      "notes": "notes",
-      "in-time-of": "in the time of"
+      "value": "value"
     },
-    "help": "Fits this many notes in the time of fewer: 3 in the time of 2 makes triplets."
+    "help": "Collects the notes inside, then fits them all into this one value, each keeping its share: three 1/8 notes in a 1/4 make triplets."
   },
   "rhythm": {
     "label": "rhythm",
