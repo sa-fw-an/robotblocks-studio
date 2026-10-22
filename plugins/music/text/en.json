@@ -493,11 +493,11 @@
   },
   "staccato-factor": {
     "label": "staccato factor",
-    "help": "How long the staccato around this block makes each note sound."
+    "help": "1 over the length of the staccato around this block: 32 for 1/32. Inside a slur it is less than 0."
   },
   "slur-factor": {
     "label": "slur factor",
-    "help": "How much longer the slur around this block makes each note sound."
+    "help": "1 over the length of the slur around this block: 16 for 1/16. Inside a staccato it is less than 0."
   },
   "set-default-instrument": {
     "label": "set default instrument",

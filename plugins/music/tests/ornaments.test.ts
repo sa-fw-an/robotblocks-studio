@@ -89,12 +89,30 @@ test('glide slides each note in from the first pitch of the note before it', () 
   expect(second?.glide).toEqual({ fromHz: first?.hz, seconds: SIXTEENTH_SECONDS });
 });
 
-test('staccato factor gives the staccato length around it, and 0 outside a staccato', () => {
-  expect(readInside(staccato, staccatoFactor, '1/32')).toEqual(makeFraction(1, 32));
+test('staccato factor gives 1 over the staccato length, as v3 does: 32 for 1/32, and 0 outside', () => {
+  expect(readInside(staccato, staccatoFactor, '1/32')).toEqual(makeFraction(32, 1));
   expect(runBlock(staccatoFactor, makeFakeWorld())).toBe(0);
 });
 
-test('slur factor gives the slur length around it, and 0 outside a slur', () => {
-  expect(readInside(slur, slurFactor, '1/16')).toEqual(makeFraction(1, 16));
+test('slur factor gives 1 over the slur length, as v3 does: 16 for 1/16, and 0 outside', () => {
+  expect(readInside(slur, slurFactor, '1/16')).toEqual(makeFraction(16, 1));
   expect(runBlock(slurFactor, makeFakeWorld())).toBe(0);
+});
+
+test('inside a slur, staccato factor is minus the slur factor, as on the one v3 list', () => {
+  expect(readInside(slur, staccatoFactor, '1/16')).toEqual(makeFraction(-16, 1));
+});
+
+test('the innermost of staccato and slur decides, as in v3: a slur inside a staccato slurs', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([slur, { length: '1/16' }]),
+      mouthOf([note, { value: '1/4' }]),
+      mouthOf([pitch, { pitch: SOL_4 }]),
+    ],
+  });
+
+  runBlock(staccato, world, { length: '1/32' });
+
+  expect(world.sound.notes[0]?.length).toBeCloseTo((2 / 3) * (5 / 4));
 });
