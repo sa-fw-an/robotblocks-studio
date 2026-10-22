@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "p_svg_clear",
+  "title": "Clear and scroll",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "s0", "x": 20, "y": 20 }],
+  "blocks": {
+    "s0": { "name": "logic.start", "slots": { "name": "" }, "inside": { "do": "bg" } },
+    "bg": { "name": "stage.set-background", "slots": { "color": 70 }, "next": "fw1" },
+    "fw1": { "name": "turtle.forward", "slots": { "steps": 100 }, "next": "clear" },
+    "clear": { "name": "turtle.clear", "slots": {}, "next": "col" },
+    "col": { "name": "turtle.set-color", "slots": { "color": 0 }, "next": "rt" },
+    "rt": { "name": "turtle.right", "slots": { "degrees": 45 }, "next": "fw2" },
+    "fw2": { "name": "turtle.forward", "slots": { "steps": 100 }, "next": "scroll" },
+    "scroll": { "name": "stage.scroll", "slots": { "x": 50, "y": -25 } }
+  }
+}

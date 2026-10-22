@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "p_svg_shapes",
+  "title": "Filled shapes",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "s0", "x": 20, "y": 20 }],
+  "blocks": {
+    "s0": { "name": "logic.start", "slots": { "name": "" }, "inside": { "do": "bg" } },
+    "bg": { "name": "stage.set-background", "slots": { "color": 20 }, "next": "col" },
+    "col": { "name": "turtle.set-color", "slots": { "color": 40 }, "next": "see" },
+    "see": { "name": "turtle.set-translucency", "slots": { "translucency": 50 }, "next": "fill" },
+    "fill": { "name": "turtle.fill", "slots": {}, "inside": { "do": "rep" }, "next": "solid" },
+    "rep": { "name": "logic.repeat", "slots": { "times": 3 }, "inside": { "do": "fw" } },
+    "fw": { "name": "turtle.forward", "slots": { "steps": 150 }, "next": "rt" },
+    "rt": { "name": "turtle.right", "slots": { "degrees": 120 } },
+    "solid": { "name": "turtle.set-translucency", "slots": { "translucency": 0 }, "next": "up" },
+    "up": { "name": "turtle.pen-up", "slots": {}, "next": "xy" },
+    "xy": { "name": "turtle.set-xy", "slots": { "x": -300, "y": 200 }, "next": "down" },
+    "down": { "name": "turtle.pen-down", "slots": {}, "next": "size" },
+    "size": { "name": "turtle.set-pen-size", "slots": { "size": 3 }, "next": "arc" },
+    "arc": { "name": "turtle.arc", "slots": { "angle": 90, "radius": 80 }, "next": "font" },
+    "font": { "name": "turtle.set-font", "slots": { "font": "serif" }, "next": "write" },
+    "write": { "name": "turtle.write", "slots": { "text": "Tom & \"Jerry\" <3", "size": 32 } }
+  }
+}
