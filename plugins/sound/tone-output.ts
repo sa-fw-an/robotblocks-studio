@@ -88,6 +88,7 @@ export function makeToneOutput(): SoundOutput {
     playing: new Map(),
     nextVoice: 0,
   };
+  const unlockListeners: (() => void)[] = [];
   return {
     now: rawNow,
     ready: unlockSound,
@@ -103,8 +104,11 @@ export function makeToneOutput(): SoundOutput {
     isUnlocked: () => getContext().state === 'running',
     onUnlockChange: (listener) => {
       getContext().on('statechange', listener);
+      unlockListeners.push(listener);
     },
+    // Tone's audio context outlives this output, so its listeners must go too, or they pile up.
     dispose: () => {
+      for (const listener of unlockListeners) getContext().off('statechange', listener);
       disposeVoices(voices);
     },
   };
