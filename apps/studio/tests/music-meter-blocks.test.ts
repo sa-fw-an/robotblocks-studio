@@ -55,7 +55,7 @@ test('golden timing: on strong beat 2 in 3/4 starts its action at exactly beats 
       [
         block('music.set-meter', { beats: 3, value: '1/4' }),
         block('music.on-strong-beat', { beat: 2, action: 'boom' }),
-        block('music.rhythm', { count: 6, value: '1/4' }),
+        ...times(6, noteOf('1/4')),
       ],
     ],
     { boom: PRINT_ACTION('boom') },
