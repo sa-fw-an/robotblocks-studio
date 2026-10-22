@@ -113,6 +113,7 @@ function makeFakeEngine(): { engine: EngineApi; holds: Promise<unknown>[] } {
 export function makeFakeApi(clock: { now: number }, slotValues: PlainValue[] = []) {
   const provided = new Map<string, object>();
   const clocks: Clock[] = [];
+  const announced: string[] = [];
   const { engine, holds } = makeFakeEngine();
   const api: PluginApi = {
     services: {
@@ -128,12 +129,18 @@ export function makeFakeApi(clock: { now: number }, slotValues: PlainValue[] = [
     messages: { send: () => undefined, on: () => undefined },
     settings: { read: (setting) => setting.default },
     text: { find: (key) => key },
-    announce: () => undefined,
+    announce: (key) => announced.push(key),
     program: { read: notInTheseTests, apply: notInTheseTests, findSlotValues: () => slotValues },
     engine,
     time: { ...makeFakeTime(clock, 0), provideClock: (given) => clocks.push(given) },
   };
-  return { api, holds, clocks, sound: () => api.services.get<SoundService>('sound') };
+  return {
+    api,
+    holds,
+    clocks,
+    announced,
+    sound: () => api.services.get<SoundService>('sound'),
+  };
 }
 
 function notInTheseTests(): never {

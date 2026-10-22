@@ -109,6 +109,13 @@ test('the status says "Tap to turn on sound" until sound is on, then nothing', (
   expect(status.hint()).toBe('none');
 });
 
+test('a new sound hint is said through the one announcer; the first one stays quiet', () => {
+  const { announced } = startedApi();
+  fake.setUnlocked(true);
+  fake.setUnlocked(false);
+  expect(announced).toEqual(['hints.pausedByDevice']);
+});
+
 test('the status says sound was paused when the system stops it', () => {
   const { api } = startedApi();
   fake.setUnlocked(true);
