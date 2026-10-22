@@ -4,6 +4,12 @@ export { checkCanSend } from './make-api';
 export type { BaseParts } from './make-api';
 export type { Registry } from './registry';
 export { findPluginsToOffer } from './plugins-to-offer';
+export {
+  findNeedsThatAreOff,
+  findPluginsThatNeed,
+  turnPluginsOff,
+  turnPluginsOn,
+} from './plugin-toggles';
 export type { PluginsToOffer } from './plugins-to-offer';
 export { choosePlugins, isBlockShown, readPresetFile } from './presets';
 export type { BlockChoice, Preset, PresetChanges } from './presets';
