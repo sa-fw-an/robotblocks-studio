@@ -57,6 +57,19 @@ test('semitone-interval also plays each pitch this many semitones away: 7 above 
   expect(playedPitches(world)).toEqual([['sol 4', 're 5']]);
 });
 
+test('a semitone interval of 0 adds no pitch, as in v3', () => {
+  const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: 'sol 4' }])] });
+
+  runBlock(semitoneInterval, world, { semitones: 0 });
+
+  expect(playedPitches(world)).toEqual([['sol 4']]);
+});
+
+test('scalar interval and semitone interval start at v3 defaults of 5', () => {
+  expect(scalarInterval.slots).toMatchObject({ steps: { default: 5 } });
+  expect(semitoneInterval.slots).toMatchObject({ semitones: { default: 5 } });
+});
+
 test('ratio-interval also plays each pitch at its hertz times the ratio', () => {
   const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: 'A4' }])] });
 
