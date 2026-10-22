@@ -9,6 +9,7 @@ import type { StageColor } from '../services';
 const SCREEN_CHANNEL_MAX = 255;
 const HUE_RANGE = 100;
 const ROUND_TRIP_TOLERANCE = 1.5;
+const PALE_TINT_CHROMA = 0.05;
 
 // We check what the eye sees: the OKLCH hue angle (in degrees) and lightness of the screen colour.
 function seen(color: StageColor) {
@@ -81,6 +82,14 @@ test('each step up in shade looks lighter than the one before', () => {
   }
 });
 
+test('light shades are an even pale tint across every hue', () => {
+  const hues = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95];
+  const chromaAt = (shade: number) => hues.map((hue) => seen({ hue, shade, grey: 100 }).chroma);
+
+  expect(Math.max(...chromaAt(90))).toBeLessThan(PALE_TINT_CHROMA);
+  expect(Math.max(...chromaAt(80))).toBeLessThan(2 * PALE_TINT_CHROMA);
+});
+
 test('"Hue, shade or grey outside 0 to 100": hue wraps around; shade and grey are clamped', () => {
   const blue = { hue: 70, shade: 50, grey: 100 };
   expect(colorToCss({ ...blue, hue: 170 })).toBe(colorToCss(blue));
@@ -96,6 +105,7 @@ test('a colour turned into a screen colour reads back as nearly the same colour'
     { hue: 47.5, shade: 65, grey: 50 },
     { hue: 72, shade: 30, grey: 90 },
     { hue: 91, shade: 55, grey: 30 },
+    { hue: 25, shade: 80, grey: 70 },
   ];
 
   colors.forEach((color) => {

@@ -88,11 +88,19 @@ function isOnScreen({ red, green, blue }: ScreenRgb): boolean {
   return [red, green, blue].every((channel) => channel >= 0 && channel <= 1);
 }
 
+// Lighter than the full colour, chroma fades evenly to none at white, so light tints never glare.
+// Shade 50 is never lighter than this, so it keeps its full chroma.
+function tintChroma(lightness: number, hueLightness: number): number {
+  const fullLightness = Math.max(hueLightness, NEUTRAL_LIGHTNESS);
+  if (lightness <= fullLightness) return HIGHEST_CHROMA;
+  return (HIGHEST_CHROMA * (1 - lightness)) / (1 - fullLightness);
+}
+
 // Grey 100 is the most colour the screen can show at this lightness and angle, so no colour is
 // ever off the screen: we lower the chroma, never change the hue.
-function fullChroma(lightness: number, angle: number): number {
+function fullChroma(lightness: number, angle: number, hueLightness: number): number {
   let lowest = 0;
-  let highest = HIGHEST_CHROMA;
+  let highest = tintChroma(lightness, hueLightness);
   if (isOnScreen(oklchToScreen({ lightness, chroma: highest, angle }))) return highest;
   for (let step = 0; step < CHROMA_SEARCH_STEPS; step += 1) {
     const chroma = (lowest + highest) / 2;
@@ -119,7 +127,7 @@ export function colorToRgb({ hue, shade, grey }: StageColor): RgbBytes {
   const anchor = anchorAtHue(wrappedHue);
   const middle = middleLightness(anchor.lightness, greyAmount);
   const lightness = shadeToLightness(clamp(shade, 0, COLOR_RANGE), middle);
-  const chroma = (greyAmount / COLOR_RANGE) * fullChroma(lightness, anchor.angle);
+  const chroma = (greyAmount / COLOR_RANGE) * fullChroma(lightness, anchor.angle, anchor.lightness);
   const { red, green, blue } = oklchToScreen({ lightness, chroma, angle: anchor.angle });
   return { red: toChannel(red), green: toChannel(green), blue: toChannel(blue) };
 }
@@ -135,7 +143,7 @@ export function rgbToColor(red: number, green: number, blue: number): StageColor
   const isGrey = chroma < GREY_CHROMA;
   const hue = isGrey ? 0 : hueAtAngle(angle);
   const anchor = anchorAtHue(hue);
-  const grey = isGrey ? 0 : greyFromChroma(chroma, fullChroma(lightness, angle));
+  const grey = isGrey ? 0 : greyFromChroma(chroma, fullChroma(lightness, angle, anchor.lightness));
   const shade = lightnessToShade(lightness, middleLightness(anchor.lightness, grey));
   return { hue, shade: clamp(shade, 0, COLOR_RANGE), grey };
 }
