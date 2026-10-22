@@ -24,6 +24,7 @@ export function clipToEdges(segment: Segment, edges: StageEdges): Segment | unde
     { outward: -dy, room: from.y - edges.bottom },
     { outward: dy, room: edges.top - from.y },
   ];
+  // Shares of the move, 0 at its start and 1 at its end: each edge can only push them closer together.
   let enter = 0;
   let leave = 1;
   for (const { outward, room } of checks) {
@@ -50,6 +51,7 @@ function shareBeforeEdge(position: number, move: number, low: number, high: numb
   return Infinity;
 }
 
+// Cut at each edge, the rest goes on from the opposite edge in the same direction, as in v3 (11 §9).
 /** A straight move with wrap on: each time it reaches an edge, it carries on from the other side. */
 export function wrapAcrossEdges(segment: Segment, edges: StageEdges): Segment[] {
   const pieces: Segment[] = [];
