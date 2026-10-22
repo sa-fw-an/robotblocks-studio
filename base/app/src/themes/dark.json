@@ -110,6 +110,11 @@
       "fill": "#AD1457",
       "stroke": "#880E4F",
       "highlight": "#880E4F"
+    },
+    "media.media": {
+      "fill": "#3949AB",
+      "stroke": "#283593",
+      "highlight": "#283593"
     }
   }
 }
