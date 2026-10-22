@@ -11,7 +11,8 @@ function isPlainValue(value: unknown): value is PlainValue {
   return Object.values(value).every(isPlainValue);
 }
 
-async function readUserSettings(database: Database): Promise<Record<string, PlainValue>> {
+/** The user's stored settings, by name. Read before the plugins start too, since the chosen preset is kept here (10 §7.1). */
+export async function readUserSettings(database: Database): Promise<Record<string, PlainValue>> {
   const settings: Record<string, PlainValue> = {};
   for (const [name, value] of await database.readAll('settings')) {
     if (isPlainValue(value)) settings[name] = value;

@@ -41,5 +41,5 @@
     },
     "drums": { "only": ["play-drum"] }
   },
-  "settings": { "app": { "blockSize": "large" } }
+  "settings": { "app": { "blockSize": "large", "textSize": "large" } }
 }

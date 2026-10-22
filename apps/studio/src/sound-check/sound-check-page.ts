@@ -29,6 +29,8 @@ async function startPage(): Promise<void> {
   const base = await startBase({
     catalog: [...catalog, beepPlugin],
     chosen: ['logic', 'sound', 'beep'],
+    presetSettings: {},
+    readUserValues: () => ({}),
     clock: baseClock,
     timer: makeWorkerTimer(),
     reportError: (error) => {

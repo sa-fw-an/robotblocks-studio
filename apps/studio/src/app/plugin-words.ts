@@ -1,6 +1,6 @@
 import type { PlainObject } from '@rbs/plugin-api';
 
-// Text files load like plugin code: only for the plugins that are on, never in the entry file (09 §9.1, 10 §3.2).
+// Text files load like plugin code: each in its own file, never in the entry file (09 §9.1, 10 §3.2).
 const textLoaders = import.meta.glob<unknown>('../../../../plugins/*/text/*.json', {
   import: 'default',
 });
@@ -19,7 +19,7 @@ function readWords(fileText: unknown, path: string): PlainObject {
   return fileText as PlainObject;
 }
 
-/** Loads the text files of the chosen plugins for these languages (09 §9.1). */
+/** Loads the text files of these plugins for these languages (09 §9.1). */
 export async function loadPluginWords(
   plugins: readonly string[],
   languages: readonly string[],

@@ -25,6 +25,8 @@ test('the sound check books a steady beat from two threads at exact run times', 
   const base = await startBase({
     catalog: [...logic, makeRecordingSound(bookings), beepPlugin],
     chosen: ['logic', 'beep'],
+    presetSettings: {},
+    readUserValues: () => ({}),
     clock,
     timer: clock,
     reportError: (error) => {
