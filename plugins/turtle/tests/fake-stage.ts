@@ -8,7 +8,7 @@ import type {
 } from '../../stage/services';
 
 /** One thing a plugin booked on the fake stage, with the run time it was booked for. */
-export type StageBooking =
+type StageBooking =
   | { at: number; kind: 'draw'; drawing: StageDrawing }
   | { at: number; kind: 'showSprite'; id: string; sprite: StageSprite }
   | { at: number; kind: 'hideSprite'; id: string };
