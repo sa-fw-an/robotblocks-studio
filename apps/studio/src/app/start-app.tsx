@@ -8,6 +8,7 @@ import {
   makeEditorState,
   makeEditorView,
   makeOpenReport,
+  showDueVisuals,
 } from '@rbs/app';
 import {
   openBrowserDatabase,
@@ -109,6 +110,12 @@ async function startParts(first: PluginSetView, opened: Opened): Promise<AppPart
   };
 }
 
+// The Engine of the newest rebuild, since each rebuild makes a new one (03 §11.2).
+function showHiddenTabVisuals(parts: AppParts | undefined): void {
+  if (parts === undefined) return;
+  showDueVisuals(parts.pluginSet.read().base.engine, parts.editorState.feedback);
+}
+
 /** Reads the chosen preset, starts the base with its plugins, opens storage and the last project, then draws the app. */
 export async function startApp(rootElement: HTMLElement): Promise<void> {
   const channelName = storageName(location.href);
@@ -125,7 +132,9 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
     presetSettings: preset.settings,
     readUserValues: () => started.parts?.userSettings.read() ?? firstValues,
     clock: baseClock,
-    timer: makeAppTimer(() => started.parts?.editorState.feedback.showDueHighlights()),
+    timer: makeAppTimer(() => {
+      showHiddenTabVisuals(started.parts);
+    }),
     reportError: (error) => {
       window.reportError(error);
     },
