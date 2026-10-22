@@ -54,6 +54,16 @@
       "fill": "#92A9FF",
       "stroke": "#5370DC",
       "highlight": "#5370DC"
+    },
+    "turtle.graphics": {
+      "fill": "#92A9FF",
+      "stroke": "#5370DC",
+      "highlight": "#5370DC"
+    },
+    "turtle.pen": {
+      "fill": "#92A9FF",
+      "stroke": "#5370DC",
+      "highlight": "#5370DC"
     }
   }
 }

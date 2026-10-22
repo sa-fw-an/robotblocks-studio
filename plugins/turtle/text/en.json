@@ -1,4 +1,155 @@
 {
   "title": "Turtle",
-  "description": "A turtle for each stack that moves and draws with its pen."
+  "description": "A turtle for each stack that moves and draws with its pen.",
+  "palettes": {
+    "graphics": "Graphics",
+    "pen": "Pen"
+  },
+  "errors": {
+    "notColor": "That isn't a colour the pen can use."
+  },
+  "forward": {
+    "label": "forward",
+    "slots": { "steps": "steps" },
+    "help": "Moves the turtle forward. With its pen down, it draws a line."
+  },
+  "back": {
+    "label": "back",
+    "slots": { "steps": "steps" },
+    "help": "Moves the turtle backward, without turning round. With its pen down, it draws a line."
+  },
+  "left": {
+    "label": "left",
+    "slots": { "degrees": "degrees" },
+    "help": "Turns the turtle to the left by this many degrees."
+  },
+  "right": {
+    "label": "right",
+    "slots": { "degrees": "degrees" },
+    "help": "Turns the turtle to the right by this many degrees."
+  },
+  "set-heading": {
+    "label": "set heading",
+    "slots": { "degrees": "degrees" },
+    "help": "Turns the turtle to face this way: 0 is up, 90 is right, 180 is down and 270 is left."
+  },
+  "set-xy": {
+    "label": "set xy",
+    "slots": { "x": "x", "y": "y" },
+    "help": "Moves the turtle to this place on the stage. The middle is x 0, y 0."
+  },
+  "arc": {
+    "label": "arc",
+    "slots": { "angle": "angle", "radius": "radius" },
+    "help": "Moves the turtle along part of a circle. A positive angle curves right, a negative one curves left."
+  },
+  "bezier": {
+    "label": "bezier",
+    "slots": { "x": "x", "y": "y" },
+    "help": "Draws a smooth curve to this place, pulled towards control points 1 and 2."
+  },
+  "control-point-1": {
+    "label": "control point 1",
+    "slots": { "x": "x", "y": "y" },
+    "help": "Sets the first control point of the next bezier curve."
+  },
+  "control-point-2": {
+    "label": "control point 2",
+    "slots": { "x": "x", "y": "y" },
+    "help": "Sets the second control point of the next bezier curve."
+  },
+  "clear": {
+    "label": "clear",
+    "help": "Clears the drawing and sends the turtle home with a fresh pen."
+  },
+  "wrap": {
+    "label": "wrap",
+    "slots": { "mode": "wrap" },
+    "options": { "on": "on", "off": "off" },
+    "help": "With wrap on, a turtle that goes off one edge of the stage comes back on the other side, for the blocks inside."
+  },
+  "x": {
+    "label": "x",
+    "help": "Gives the turtle's place across the stage. The middle is 0."
+  },
+  "y": {
+    "label": "y",
+    "help": "Gives the turtle's place up and down the stage. The middle is 0."
+  },
+  "heading": {
+    "label": "heading",
+    "help": "Gives the way the turtle faces, in degrees: 0 is up and 90 is right."
+  },
+  "pen-up": {
+    "label": "pen up",
+    "help": "Lifts the pen, so the turtle moves without drawing."
+  },
+  "pen-down": {
+    "label": "pen down",
+    "help": "Puts the pen down, so the turtle draws as it moves."
+  },
+  "set-pen-size": {
+    "label": "set pen size",
+    "slots": { "size": "size" },
+    "help": "Changes how thick the pen draws."
+  },
+  "set-color": {
+    "label": "set colour",
+    "slots": { "color": "colour" },
+    "help": "Changes the pen colour."
+  },
+  "set-hue": {
+    "label": "set hue",
+    "slots": { "hue": "hue" },
+    "help": "Changes the pen colour round the colour wheel, from 0 to 100: 0 is red, 20 is yellow, 40 is green, 70 is blue and 90 is purple."
+  },
+  "set-shade": {
+    "label": "set shade",
+    "slots": { "shade": "shade" },
+    "help": "Changes the pen colour from dark to light: 0 is black, 50 is the colour itself, 100 is white."
+  },
+  "set-grey": {
+    "label": "set grey",
+    "slots": { "grey": "grey" },
+    "help": "Changes how bright the pen colour is: 0 is grey, 100 is full colour."
+  },
+  "set-translucency": {
+    "label": "set translucency",
+    "slots": { "translucency": "translucency" },
+    "help": "Changes how see-through the pen is: 0 is solid, 100 can't be seen."
+  },
+  "fill": {
+    "label": "fill",
+    "help": "Fills in the shape the turtle draws with the blocks inside, using the pen colour."
+  },
+  "hollow-line": {
+    "label": "hollow line",
+    "help": "Draws lines with a hollow centre, for the blocks inside."
+  },
+  "set-font": {
+    "label": "set font",
+    "slots": { "font": "font" },
+    "help": "Changes the font that 'write' uses."
+  },
+  "write": {
+    "label": "write",
+    "slots": { "text": "text", "size": "size" },
+    "help": "Writes text on the stage where the turtle is, facing the way the turtle faces."
+  },
+  "color": {
+    "label": "colour",
+    "help": "Gives the pen's hue, from 0 to 100."
+  },
+  "shade": {
+    "label": "shade",
+    "help": "Gives the pen's shade, from 0 (black) to 100 (white)."
+  },
+  "grey": {
+    "label": "grey",
+    "help": "Gives the pen's grey, from 0 (grey) to 100 (full colour)."
+  },
+  "pen-size": {
+    "label": "pen size",
+    "help": "Gives how thick the pen draws."
+  }
 }

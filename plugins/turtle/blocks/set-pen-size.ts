@@ -1,0 +1,20 @@
+import { defineBlock } from '@rbs/plugin-api';
+import { findTurtle } from '../turtles';
+
+export default defineBlock({
+  name: 'set-pen-size',
+  palette: 'pen',
+  shape: 'command',
+  slots: {
+    size: {
+      type: 'number',
+      default: 5,
+      rules: { min: 0 },
+      quickPicks: [1, 5, 10, 20],
+      whenBroken: 'fix',
+    },
+  },
+  run(ctx, { size }) {
+    findTurtle(ctx).penSize = size;
+  },
+});
