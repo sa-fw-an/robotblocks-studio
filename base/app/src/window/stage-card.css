@@ -23,6 +23,7 @@
   padding-inline: 0.75rem 0.25rem;
   border-block-end: 1px solid var(--ui-border);
   touch-action: none;
+  user-select: none;
 }
 
 .rbs-stage-card[data-mode='card'] .rbs-stage-header {

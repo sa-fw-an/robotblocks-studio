@@ -446,20 +446,6 @@ body {
   background: var(--ui-panel);
 }
 
-/* Tablet, portrait: the card docks across the top of the workspace (09 §4). */
-@media (max-width: 1023px) and (orientation: portrait) {
-  .rbs-stage-card {
-    position: static;
-    width: auto;
-    border-radius: 0;
-  }
-
-  .rbs-workspace {
-    display: flex;
-    flex-direction: column-reverse;
-  }
-}
-
 /* Tablet: a narrower palette bar and smaller card leave room for blocks (09 §4). */
 @media (max-width: 1023px) {
   .rbs-palette-bar {
@@ -472,6 +458,20 @@ body {
 
   .rbs-toolbar {
     flex-wrap: wrap;
+  }
+}
+
+/* Tablet, portrait: the card docks across the top of the workspace (09 §4). After the tablet rules, so its width wins. */
+@media (max-width: 1023px) and (orientation: portrait) {
+  .rbs-stage-card {
+    position: static;
+    width: auto;
+    border-radius: 0;
+  }
+
+  .rbs-workspace {
+    display: flex;
+    flex-direction: column-reverse;
   }
 }
 
