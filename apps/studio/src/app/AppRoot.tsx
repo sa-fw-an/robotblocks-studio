@@ -183,9 +183,47 @@ function useIsDragging(parts: AppParts): boolean {
   return useSyncExternalStore(view.subscribe, () => view.getState().drag !== undefined);
 }
 
+type JoinedWindowProps = {
+  parts: AppParts;
+  set: PluginSetView;
+  kernel: KernelSnapshot;
+  findText: FindText;
+  shownLanguage: string;
+  editor: BlockEditor;
+  openPlugins: () => void;
+};
+
+// The window, with the editor, saving and the notices joined in.
+function JoinedWindow(props: JoinedWindowProps): ReactNode {
+  const { parts, set, findText, editor } = props;
+  const { storage } = parts;
+  return (
+    <AppWindow
+      kernel={props.kernel}
+      messages={set.base.kernel.messages}
+      engine={set.base.engine}
+      run={parts.run}
+      project={parts.source}
+      storage={storage.appStorage}
+      userSettings={parts.userSettings}
+      findText={findText}
+      wordsLanguage={props.shownLanguage}
+      languages={OFFERED_LANGUAGES}
+      announcer={parts.announcer}
+      projectStorage={storage}
+      examples={SHIPPED_EXAMPLES}
+      openPlugins={props.openPlugins}
+      saveStatus={<SaveStatusUnderTitle parts={parts} findText={findText} />}
+      notices={<Notices parts={parts} findText={findText} />}
+      palettes={<PaletteBar editor={editor} userSettings={parts.userSettings} />}
+      workspace={<Workspace editor={editor} />}
+      isDragging={useIsDragging(parts)}
+    />
+  );
+}
+
 /** The whole app: the window with the editor, saving and the keyboard layer joined in (12 §6). */
 export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
-  const { storage } = parts;
   const set = useSyncExternalStore(parts.pluginSet.subscribe, parts.pluginSet.read);
   const kernel = useMemo(() => snapshotKernel(set.base.kernel), [set]);
   const settings = useBaseSettings(parts);
@@ -193,31 +231,19 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
   const findText = useFindText(parts, set, shownLanguage);
   const editor = useEditor(parts, set, kernel, findText);
   const keyboard = useMemo(() => makeKeyboardParts(editor, parts.announcer), [editor, parts]);
-  const isDragging = useIsDragging(parts);
   const plugins = usePluginsDialog(parts, findText);
   return (
     <>
       <LiveRegions announcer={parts.announcer} />
       <AccessProvider parts={keyboard}>
-        <AppWindow
+        <JoinedWindow
+          parts={parts}
+          set={set}
           kernel={kernel}
-          engine={set.base.engine}
-          run={parts.run}
-          project={parts.source}
-          storage={storage.appStorage}
-          userSettings={parts.userSettings}
           findText={findText}
-          wordsLanguage={shownLanguage}
-          languages={OFFERED_LANGUAGES}
-          announcer={parts.announcer}
-          projectStorage={storage}
-          examples={SHIPPED_EXAMPLES}
+          shownLanguage={shownLanguage}
+          editor={editor}
           openPlugins={plugins.open}
-          saveStatus={<SaveStatusUnderTitle parts={parts} findText={findText} />}
-          notices={<Notices parts={parts} findText={findText} />}
-          palettes={<PaletteBar editor={editor} userSettings={parts.userSettings} />}
-          workspace={<Workspace editor={editor} />}
-          isDragging={isDragging}
         />
         {plugins.dialog}
       </AccessProvider>
