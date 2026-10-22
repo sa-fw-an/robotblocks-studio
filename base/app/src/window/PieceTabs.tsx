@@ -1,11 +1,9 @@
 import { useId, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
-import { keyAsLeftToRight } from '../reading-direction';
 import { PieceView } from './PieceView';
 import type { PieceParts } from './PieceView';
 import type { PlacedPiece } from './piece-order';
-
-const ARROW_STEPS: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
+import { tabAfterArrow } from './tab-arrows';
 
 type TabListProps = {
   pieces: PlacedPiece[];
@@ -26,9 +24,7 @@ export function TabList({
   label,
 }: TabListProps): ReactNode {
   function moveWithArrows(event: KeyboardEvent): void {
-    const step = ARROW_STEPS[keyAsLeftToRight(event)];
-    if (step === undefined) return;
-    const next = pieces[(pieces.indexOf(chosen) + step + pieces.length) % pieces.length];
+    const next = tabAfterArrow(event, pieces, chosen);
     if (next === undefined) return;
     choose(next);
     document.getElementById(`${idStart}-${next.fullName}`)?.focus();

@@ -45,12 +45,7 @@ export function screenToWorld(editor: BlockEditor, point: Position): Position {
 /** Pans by how far the pointer moved. Only while one finger is down: two fingers pinch instead. */
 export function panBy(editor: BlockEditor, gesture: Gesture, moved: Position): void {
   if (gesture.pointers.size > 1) return;
-  const camera = editor.workspace.getState().camera;
-  setCamera(editor, {
-    ...camera,
-    x: camera.x + acrossView(editor, moved.x),
-    y: camera.y + moved.y,
-  });
+  panView(editor, moved);
 }
 
 function twoPointers(gesture: Gesture): [Position, Position] | undefined {
@@ -119,7 +114,11 @@ export function resetZoom(editor: BlockEditor): void {
 /** Moves the view by screen px, keeping the zoom and the keyboard focus (08 §13.3 "Alt + arrows"). */
 export function panView(editor: BlockEditor, moved: Position): void {
   const camera = editor.workspace.getState().camera;
-  setCamera(editor, { ...camera, x: camera.x + moved.x, y: camera.y + moved.y });
+  setCamera(editor, {
+    ...camera,
+    x: camera.x + acrossView(editor, moved.x),
+    y: camera.y + moved.y,
+  });
 }
 
 /** Home fits all blocks on screen, never zooming out past 25%. An empty project goes back to the start at 100% (08 §7). */

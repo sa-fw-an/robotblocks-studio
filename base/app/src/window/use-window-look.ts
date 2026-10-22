@@ -21,13 +21,21 @@ export type WindowLook = {
   direction: string;
 };
 
-// "Follow system" picks High contrast for "more contrast", else Light or Dark from the device (09 §8).
-function useThemeName(themeChoice: string): string {
-  const isDarkPreferred = useMediaQuery('(prefers-color-scheme: dark)');
-  const isMoreContrastPreferred = useMediaQuery('(prefers-contrast: more)');
+/** The theme a theme choice shows. "Follow system" picks High contrast for "more contrast", else Light or Dark from the device (09 §8). */
+export function themeShown(
+  themeChoice: string,
+  isDarkPreferred: boolean,
+  isMoreContrastPreferred: boolean,
+): string {
   if (themeChoice !== 'system') return themeChoice;
   if (isMoreContrastPreferred) return 'high-contrast';
   return isDarkPreferred ? 'dark' : 'light';
+}
+
+function useThemeName(themeChoice: string): string {
+  const isDarkPreferred = useMediaQuery('(prefers-color-scheme: dark)');
+  const isMoreContrastPreferred = useMediaQuery('(prefers-contrast: more)');
+  return themeShown(themeChoice, isDarkPreferred, isMoreContrastPreferred);
 }
 
 /** Puts the theme's CSS variables, the text size, the language and its direction on the page. All switch live (09 §8, §13.2). */

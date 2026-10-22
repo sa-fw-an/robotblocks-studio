@@ -6,7 +6,7 @@ type Announcements = Record<Loudness, string>;
 
 /** The app's one shared voice for screen readers (09 §13.1). Everything speaks through `announce`. */
 export type Announcer = {
-  announce(words: string, loudness?: Loudness): void;
+  announce: (words: string, loudness?: Loudness) => void;
   read(): Announcements;
   subscribe(listener: () => void): () => void;
 };
@@ -30,7 +30,7 @@ export function makeAnnouncer(): Announcer {
   }
 
   return {
-    announce(words, loudness = 'polite') {
+    announce: (words, loudness = 'polite') => {
       waiting[loudness].push(words);
       if (waiting[loudness].length > 1) return;
       queueMicrotask(() => {

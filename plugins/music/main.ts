@@ -61,7 +61,6 @@ import slurBlock from './blocks/slur';
 import setVolumeBlock from './blocks/set-volume';
 import crescendoBlock from './blocks/crescendo';
 import setMasterVolumeBlock from './blocks/set-master-volume';
-// Step 4: the rest of the Rhythm, Ornament and Tone palettes.
 import multiplyNoteValueBlock from './blocks/multiply-note-value';
 import swingBlock from './blocks/swing';
 import tupletBlock from './blocks/tuplet';
@@ -81,7 +80,6 @@ import tremoloBlock from './blocks/tremolo';
 import chorusBlock from './blocks/chorus';
 import phaserBlock from './blocks/phaser';
 import distortionBlock from './blocks/distortion';
-// Step 4: the rest of the Meter and Volume palettes.
 import pickupBlock from './blocks/pickup';
 import barCountBlock from './blocks/bar-count';
 import onStrongBeatBlock from './blocks/on-strong-beat';

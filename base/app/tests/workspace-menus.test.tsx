@@ -142,6 +142,17 @@ test('a "belongs inside" block shows a warning badge with its message', async ()
   );
 });
 
+test('tapping the warning badge again closes its message', async () => {
+  await mountEditor(project);
+  const badge = within(block('tag')).getByRole('button');
+  fireEvent.click(badge);
+
+  fireEvent.pointerDown(badge);
+  fireEvent.click(badge);
+
+  expect(screen.queryByRole('dialog', { name: 'Warning' })).toBeNull();
+});
+
 test('a "belongs inside" warning is read after the block name, and its badge is no extra Tab stop', async () => {
   await mountEditor(project);
 

@@ -1,0 +1,109 @@
+/* The window's areas: palette bar, workspace, side panels and status bar, and their tablet sizes (09 §4). Colours come only from the theme (09 §8). */
+
+.rbs-middle {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.rbs-palette-bar {
+  width: 17rem;
+  overflow: auto;
+  background: var(--ui-panel);
+  border-inline-end: 1px solid var(--ui-border);
+}
+
+/* Folded, the palette bar is a thin strip with just its button (09 §3.3). */
+.rbs-palette-fold {
+  margin: 0.25rem;
+}
+
+.rbs-palette-bar[data-closed] {
+  width: auto;
+}
+
+.rbs-palette-bar[data-closed] .rbs-palettes {
+  display: none;
+}
+
+.rbs-workspace {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.rbs-side-panels {
+  width: 20rem;
+  overflow: auto;
+  background: var(--ui-panel);
+  border-inline-start: 1px solid var(--ui-border);
+}
+
+.rbs-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+}
+
+.rbs-tabs button {
+  min-height: var(--rbs-touch);
+  border: none;
+  border-radius: var(--rbs-radius-control);
+  background: transparent;
+  cursor: pointer;
+}
+
+.rbs-tabs button[aria-selected='true'] {
+  color: var(--ui-accent);
+  font-weight: 600;
+}
+
+.rbs-status-bar {
+  display: flex;
+  gap: 1rem;
+  padding: 0.25rem var(--rbs-gap);
+  color: var(--ui-muted);
+  font-size: 0.8125rem;
+  background: var(--ui-panel);
+  border-block-start: 1px solid var(--ui-border);
+}
+
+.rbs-space-item:empty {
+  display: none;
+}
+
+.rbs-piece-failed {
+  color: var(--ui-error);
+  font-weight: 700;
+}
+
+/* Tablet: a narrower palette bar and smaller card leave room for blocks (09 §4). */
+@media (max-width: 1023px) {
+  .rbs-palette-bar {
+    width: 13rem;
+  }
+
+  .rbs-stage-card {
+    width: min(22rem, 50%);
+  }
+
+  .rbs-toolbar {
+    flex-wrap: wrap;
+  }
+}
+
+/* Tablet, portrait: the card docks across the top of the workspace (09 §4). After the tablet rules, so its width wins. */
+@media (max-width: 1023px) and (orientation: portrait) {
+  .rbs-stage-card {
+    position: static;
+    width: auto;
+    border-radius: 0;
+  }
+
+  .rbs-workspace {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+}

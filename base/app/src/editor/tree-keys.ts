@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { FocusEvent, KeyboardEvent } from 'react';
+import { keyAsLeftToRight } from '../reading-direction';
 
 /** Opens or closes the row with this key. */
 export type ToggleRow = (key: string, isOpen: boolean) => void;
@@ -12,13 +13,6 @@ function rowOf(target: EventTarget): HTMLElement | undefined {
 // Rows under a closed row are not drawn, so every row on the page is one the user can reach.
 function shownRows(tree: HTMLElement): HTMLElement[] {
   return [...tree.querySelectorAll<HTMLElement>('[role="treeitem"]')];
-}
-
-// In a right-to-left language the tree opens towards the left (09 §9).
-function arrowMeaning(key: string, tree: HTMLElement): string {
-  if (getComputedStyle(tree).direction !== 'rtl') return key;
-  if (key === 'ArrowRight') return 'ArrowLeft';
-  return key === 'ArrowLeft' ? 'ArrowRight' : key;
 }
 
 function openOrGoIn(row: HTMLElement, next: HTMLElement | undefined, toggle: ToggleRow): void {
@@ -48,7 +42,8 @@ export function pressTreeKey(event: KeyboardEvent<HTMLElement>, toggle: ToggleRo
   const rows = shownRows(tree);
   const index = rows.indexOf(row);
   const isToggleKey = event.key === 'Enter' || event.key === ' ';
-  const key = arrowMeaning(event.key, tree);
+  // In a right-to-left language the tree opens towards the left (09 §9).
+  const key = keyAsLeftToRight(event);
   const moveTo: Record<string, number> = {
     ArrowDown: index + 1,
     ArrowUp: index - 1,

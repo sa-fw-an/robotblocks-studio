@@ -151,9 +151,7 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
     timer: makeAppTimer(() => {
       showHiddenTabVisuals(started.parts);
     }),
-    announce: (words, loudness) => {
-      announcer.announce(words, loudness);
-    },
+    announce: announcer.announce,
     reportError: (error) => {
       window.reportError(error);
     },

@@ -21,8 +21,7 @@ export function makeToneEffect(effect: SoundEffect, at: number): ToneEffect {
   }
 }
 
-// Pan comes from other plugins' blocks, so it is kept inside -100 to 100 here; Tone.js counts from -1 to 1.
-/** The panner a voice plays through last: one when the voice has a pan, none when it has not. */
+/** The panner a voice plays through last, if it has a pan. Pan comes from other plugins, so it is kept inside -100 to 100. */
 export function makePanners(pan: number | undefined): Panner[] {
   if (pan === undefined) return [];
   const kept = Math.min(Math.max(pan, -FULL_AMOUNT), FULL_AMOUNT);
