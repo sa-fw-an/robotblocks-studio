@@ -6,6 +6,7 @@ import { expect, test } from 'vitest';
 import { makePluginSet } from '../src/app/plugin-set';
 import type { PluginSet } from '../src/app/plugin-set';
 import { withPresetUnderneath } from '../src/app/settings-with-preset';
+import { answerWelcome } from '../src/app/welcome-answer';
 import { readPresetChoice } from '../src/presets/preset-choice';
 import { findPreset } from '../src/presets/shipped-presets';
 import { startTestBase } from './test-base';
@@ -62,7 +63,7 @@ function pluginsOn(pluginSet: PluginSet): string[] {
 test('choosing a preset rebuilds with its plugins and stores the choice (03 §11.3)', async () => {
   const { pluginSet, userSettings } = await startPluginSet('music');
 
-  pluginSet.choosePreset('art');
+  void pluginSet.choosePreset('art');
   await rebuilt(pluginSet);
 
   expect(pluginsOn(pluginSet)).not.toContain('sound');
@@ -74,7 +75,7 @@ test("the user's changes stay on top when the preset changes (03 §11.3)", async
   pluginSet.turnOn(['music']);
   await rebuilt(pluginSet);
 
-  pluginSet.choosePreset('starter');
+  void pluginSet.choosePreset('starter');
   await rebuilt(pluginSet);
 
   expect(readPresetChoice(userSettings.read()).changes.pluginsOn).toEqual(['music']);
@@ -116,4 +117,25 @@ test("the window's settings show the preset's values until the user changes them
 
   expect(textSizeFromPreset).toBe('large');
   expect(windowSettings.read()['app.textSize']).toBe('small');
+});
+
+test('choosing a preset settles once the app is built for it', async () => {
+  const { pluginSet } = await startPluginSet('music');
+
+  await pluginSet.choosePreset('art');
+
+  expect(pluginsOn(pluginSet)).not.toContain('sound');
+});
+
+test('answering the welcome tells the plugins of the chosen preset, after the rebuild (09 §11.4)', async () => {
+  const { pluginSet } = await startPluginSet('music');
+  const heardBy: string[][] = [];
+  pluginSet.read().base.kernel.messages.on('app.welcomed', () => {
+    heardBy.push(pluginsOn(pluginSet));
+  });
+
+  await answerWelcome(pluginSet, 'art');
+
+  expect(heardBy).toHaveLength(1);
+  expect(heardBy[0]).not.toContain('sound');
 });
