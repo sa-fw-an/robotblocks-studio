@@ -4,7 +4,7 @@ import { useMediaQuery } from './use-media-query';
 export type LayoutSize = 'desktop' | 'tablet' | 'phone';
 
 // A phone held sideways is wide but short, so a short window gets the phone layout too (09 §4).
-export const PHONE_QUERY = '(max-width: 599px), (max-height: 499px)';
+const PHONE_QUERY = '(max-width: 599px), (max-height: 499px)';
 const TABLET_QUERY = '(max-width: 1023px)';
 
 /** Which layout the window has now. Draws again when the window changes size. */
