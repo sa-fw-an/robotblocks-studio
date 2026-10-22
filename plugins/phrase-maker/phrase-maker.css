@@ -18,9 +18,9 @@
   gap: 0.5rem;
 }
 
-/* Controls are 40 px tall with a small radius; hovering changes only the border (09 §8.3). */
+/* Controls are a full touch target with a small radius; hovering changes only the border (09 §8.1, §8.3). */
 .phrase-maker button {
-  min-height: 2.5rem;
+  min-height: var(--rbs-touch);
   padding: 0 0.875rem;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-control);
@@ -52,7 +52,7 @@
 
 /* The grid scrolls inside the window, so a long phrase fits a phone's sheet too (09 §6.1). */
 .phrase-maker-scroll {
-  flex: 1;
+  flex: 0 1 auto;
   min-height: 0;
   overflow: auto;
   border: 1px solid var(--ui-border);
@@ -71,12 +71,25 @@
   padding: 0;
 }
 
-/* The row names stay in view while the notes scroll past. */
-.phrase-maker-grid th {
+/* The row names and the note values stay in view while the grid scrolls past. */
+.phrase-maker-grid th,
+.phrase-maker-values td {
   position: sticky;
-  inset-inline-start: 0;
   z-index: 1;
   background: var(--ui-bg);
+}
+
+.phrase-maker-grid th {
+  inset-inline-start: 0;
+}
+
+.phrase-maker-values td {
+  bottom: 0;
+}
+
+.phrase-maker-values td:first-child {
+  inset-inline-start: 0;
+  z-index: 2;
 }
 
 .phrase-maker .phrase-maker-row {

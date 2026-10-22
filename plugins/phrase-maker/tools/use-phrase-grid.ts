@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { BlockId, PluginApi, ToolWindow } from '@rbs/plugin-api';
 import type { SoundService } from '../../sound/services';
 import { gridAsHtml } from '../export-grid';
@@ -45,18 +45,14 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
     readSetup(api.program.read(), openedFrom, hasDrums(sound)),
   );
   const [selection, setSelection] = useState<Selection>(undefined);
-  const [isUnsaved, setIsUnsaved] = useState(false);
   const preview = usePreview(sound);
 
-  useEffect(() => {
-    toolWindow.setUnsavedWork(isUnsaved);
-  }, [toolWindow, isUnsaved]);
-
+  // Told from the click itself, not an effect: the App hands over a new toolWindow each time it draws.
   const change = (next: Grid, nextSelection: Selection = selection) => {
     preview.stop();
     setGrid(next);
     setSelection(nextSelection);
-    setIsUnsaved(true);
+    toolWindow.setUnsavedWork(true);
   };
   const toggle = (column: number, row: number) => {
     const next = toggleCell(grid, column, row);
@@ -65,7 +61,7 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   };
   const save = () => {
     saveGrid(api, grid, openedFrom);
-    setIsUnsaved(false);
+    toolWindow.setUnsavedWork(false);
   };
   const exportPage = () => {
     exportGrid(api, grid);
