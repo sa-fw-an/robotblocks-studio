@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import type { PlainObject, PlainValue, WheelProps } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import { DrumWheel } from '../drum-wheel';
@@ -7,39 +7,44 @@ import { startDrums } from './start-drums';
 
 afterEach(cleanup);
 
-// The App's Wheel is not ours to import, so this stand-in shows each wedge as a button.
+// The App's Wheel is not ours to import, so this stand-in shows each ring as a group of buttons.
 function FakeWheel(props: WheelProps) {
   return (
     <div role="group" aria-label={props.label}>
-      {props.rings[0]?.wedges.map((wedge) => (
-        <button
-          key={wedge.key}
-          onClick={() => {
-            const value = props.read(props.onPick(0, wedge.key));
-            if (value !== undefined) props.picker.preview(value);
-          }}
-        >
-          {wedge.word}
-        </button>
+      {props.rings.map((ring, ringIndex) => (
+        <div role="group" aria-label={ring.label} key={ring.label}>
+          {ring.wedges.map((wedge) => (
+            <button
+              key={wedge.key}
+              aria-pressed={wedge.key === ring.picked}
+              onClick={() => {
+                const value = props.read(props.onPick(ringIndex, wedge.key));
+                if (value !== undefined) props.picker.preview(value);
+              }}
+            >
+              {wedge.word}
+            </button>
+          ))}
+        </div>
       ))}
     </div>
   );
 }
 
-async function showDrumWheel(pickerOptions: PlainObject) {
+async function showDrumWheel(pickerOptions: PlainObject, value = 'kick') {
   const { kernel, record } = await startDrums();
   const previews: PlainValue[] = [];
   render(
     <DrumWheel
-      value="kick"
+      value={value}
       rules={{}}
       quickPicks={[]}
       options={undefined}
       pickerOptions={pickerOptions}
       api={kernel.apiFor('drums')}
       parts={{ Wheel: FakeWheel }}
-      preview={(value) => {
-        previews.push(value);
+      preview={(picked) => {
+        previews.push(picked);
       }}
       commit={() => undefined}
       cancel={() => undefined}
@@ -48,18 +53,48 @@ async function showDrumWheel(pickerOptions: PlainObject) {
   return { record, previews };
 }
 
-test('the drum picker shows each drum by its English name', async () => {
+function wordsInRing(label: string): (string | null)[] {
+  const ring = screen.getByRole('group', { name: label });
+  return within(ring)
+    .getAllByRole('button')
+    .map((button) => button.textContent);
+}
+
+test('the drum picker shows the families on the inner ring, then the drums by their English names', async () => {
   await showDrumWheel({ list: 'drums' });
 
-  expect(screen.getByRole('button', { name: 'kick drum' })).toBeDefined();
-  expect(screen.queryByRole('button', { name: 'bubbles' })).toBeNull();
+  expect(wordsInRing('Kind of sound')).toEqual(['Drums', 'Bells']);
+  expect(wordsInRing('Sound')).toContain('kick drum');
+  expect(wordsInRing('Sound')).not.toContain('cow bell');
 });
 
-test('the effect picker shows only the sound effects', async () => {
-  await showDrumWheel({ list: 'effects' });
+test('picking the bells family shows the bells, and keeps the drum picked so far', async () => {
+  const { previews } = await showDrumWheel({ list: 'drums' });
 
-  expect(screen.getAllByRole('button').map((button) => button.textContent)).toEqual([
+  fireEvent.click(screen.getByRole('button', { name: 'Bells' }));
+
+  expect(wordsInRing('Sound')).toContain('cow bell');
+  expect(wordsInRing('Sound')).not.toContain('kick drum');
+  expect(previews).toEqual(['kick']);
+});
+
+test('a slot holding a bell opens the drum picker on the bells family', async () => {
+  await showDrumWheel({ list: 'drums' }, 'gong');
+
+  expect(screen.getByRole('button', { name: 'gong', pressed: true })).toBeDefined();
+});
+
+test('the effect picker shows only the sound effects, on one ring', async () => {
+  await showDrumWheel({ list: 'effects' }, 'clang');
+
+  expect(screen.queryByRole('group', { name: 'Kind of sound' })).toBeNull();
+  expect(wordsInRing('Sound')).toEqual([
     'clang',
+    'crash',
+    'bottle',
+    'clap',
+    'slap',
+    'splash',
     'bubbles',
     'raindrop',
   ]);

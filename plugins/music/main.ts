@@ -20,9 +20,40 @@ import sharpBlock from './blocks/sharp';
 import flatBlock from './blocks/flat';
 import currentPitchBlock from './blocks/current-pitch';
 import pitchAsBlock from './blocks/pitch-as';
+import scaleDegreeBlock from './blocks/scale-degree';
+import nthModalPitchBlock from './blocks/nth-modal-pitch';
+import accidentalBlock from './blocks/accidental';
+import transposeBlock from './blocks/transpose';
+import scalarTransposeBlock from './blocks/scalar-transpose';
+import ratioTransposeBlock from './blocks/ratio-transpose';
+import setOctaveBlock from './blocks/set-octave';
+import invertBlock from './blocks/invert';
+import setPitchNumberOffsetBlock from './blocks/set-pitch-number-offset';
+import numberToPitchBlock from './blocks/number-to-pitch';
+import numberToOctaveBlock from './blocks/number-to-octave';
+import yToPitchBlock from './blocks/y-to-pitch';
+import pitchToHertzBlock from './blocks/pitch-to-hertz';
+import deltaPitchBlock from './blocks/delta-pitch';
+import consonantStepUpBlock from './blocks/consonant-step-up';
+import consonantStepDownBlock from './blocks/consonant-step-down';
 import setKeyBlock from './blocks/set-key';
 import movableDoBlock from './blocks/movable-do';
 import scalarIntervalBlock from './blocks/scalar-interval';
+import defineModeBlock from './blocks/define-mode';
+import semitoneIntervalBlock from './blocks/semitone-interval';
+import ratioIntervalBlock from './blocks/ratio-interval';
+import chordBlock from './blocks/chord';
+import arpeggioBlock from './blocks/arpeggio';
+import doublyBlock from './blocks/doubly';
+import setTemperamentBlock from './blocks/set-temperament';
+import keyBlock from './blocks/key';
+import currentModeBlock from './blocks/current-mode';
+import modeLengthBlock from './blocks/mode-length';
+import intervalNumberBlock from './blocks/interval-number';
+import currentIntervalBlock from './blocks/current-interval';
+import measureSemitonesBlock from './blocks/measure-semitones';
+import measureScalarBlock from './blocks/measure-scalar';
+import temperamentLengthBlock from './blocks/temperament-length';
 import setInstrumentBlock from './blocks/set-instrument';
 import vibratoBlock from './blocks/vibrato';
 import staccatoBlock from './blocks/staccato';
@@ -30,6 +61,26 @@ import slurBlock from './blocks/slur';
 import setVolumeBlock from './blocks/set-volume';
 import crescendoBlock from './blocks/crescendo';
 import setMasterVolumeBlock from './blocks/set-master-volume';
+// Step 4: the rest of the Rhythm, Ornament and Tone palettes.
+import multiplyNoteValueBlock from './blocks/multiply-note-value';
+import swingBlock from './blocks/swing';
+import tupletBlock from './blocks/tuplet';
+import rhythmBlock from './blocks/rhythm';
+import skipNotesBlock from './blocks/skip-notes';
+import backwardBlock from './blocks/backward';
+import duplicateBlock from './blocks/duplicate';
+import noteSecondsBlock from './blocks/note-seconds';
+import waitBeatsBlock from './blocks/wait-beats';
+import neighbourBlock from './blocks/neighbour';
+import glideBlock from './blocks/glide';
+import staccatoFactorBlock from './blocks/staccato-factor';
+import slurFactorBlock from './blocks/slur-factor';
+import setDefaultInstrumentBlock from './blocks/set-default-instrument';
+import harmonicBlock from './blocks/harmonic';
+import tremoloBlock from './blocks/tremolo';
+import chorusBlock from './blocks/chorus';
+import phaserBlock from './blocks/phaser';
+import distortionBlock from './blocks/distortion';
 import colors from './colors';
 import memory from './memory';
 import { makeMusicService } from './music-service';
@@ -37,7 +88,6 @@ import { MUSIC_SETTINGS } from './settings';
 import { noteValueSlotType } from './slots/note-value';
 import { pitchSlotType, pitchValueType } from './slots/pitch';
 
-// The first release has only the core set of music blocks; the rest come in Step 4 (11 §5.5).
 export default definePlugin({
   blocks: [
     noteBlock,
@@ -61,9 +111,40 @@ export default definePlugin({
     flatBlock,
     currentPitchBlock,
     pitchAsBlock,
+    scaleDegreeBlock,
+    nthModalPitchBlock,
+    accidentalBlock,
+    transposeBlock,
+    scalarTransposeBlock,
+    ratioTransposeBlock,
+    setOctaveBlock,
+    invertBlock,
+    setPitchNumberOffsetBlock,
+    numberToPitchBlock,
+    numberToOctaveBlock,
+    yToPitchBlock,
+    pitchToHertzBlock,
+    deltaPitchBlock,
+    consonantStepUpBlock,
+    consonantStepDownBlock,
     setKeyBlock,
     movableDoBlock,
     scalarIntervalBlock,
+    defineModeBlock,
+    semitoneIntervalBlock,
+    ratioIntervalBlock,
+    chordBlock,
+    arpeggioBlock,
+    doublyBlock,
+    setTemperamentBlock,
+    keyBlock,
+    currentModeBlock,
+    modeLengthBlock,
+    intervalNumberBlock,
+    currentIntervalBlock,
+    measureSemitonesBlock,
+    measureScalarBlock,
+    temperamentLengthBlock,
     setInstrumentBlock,
     vibratoBlock,
     staccatoBlock,
@@ -71,6 +152,25 @@ export default definePlugin({
     setVolumeBlock,
     crescendoBlock,
     setMasterVolumeBlock,
+    multiplyNoteValueBlock,
+    swingBlock,
+    tupletBlock,
+    rhythmBlock,
+    skipNotesBlock,
+    backwardBlock,
+    duplicateBlock,
+    noteSecondsBlock,
+    waitBeatsBlock,
+    neighbourBlock,
+    glideBlock,
+    staccatoFactorBlock,
+    slurFactorBlock,
+    setDefaultInstrumentBlock,
+    harmonicBlock,
+    tremoloBlock,
+    chorusBlock,
+    phaserBlock,
+    distortionBlock,
   ],
   palettes: [
     { name: 'rhythm', color: 'rhythm' },

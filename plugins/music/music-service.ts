@@ -18,5 +18,8 @@ export function makeMusicService(api: PluginApi): MusicService {
       thread.drumForPitches = drum ?? null;
       return replaced;
     },
+    setDrumVolume(ctx, drum, volume) {
+      ctx.memory(musicMemory).drumVolumes[drum] = volume;
+    },
   };
 }

@@ -19,6 +19,12 @@ export const PITCH_SLOT = {
   default: FIRST_PITCH,
 } satisfies SlotDefinition;
 
+// The two pitches `measure-semitones` and `measure-scalar` measure between.
+export const MEASURE_SLOTS = {
+  from: PITCH_SLOT,
+  to: { type: 'music.pitch', default: { name: 'do', octave: 5 } },
+} satisfies Record<string, SlotDefinition>;
+
 // Volumes are 0 to 100; the quick picks stand for ppp to fff, but they are just numbers (11 §5.5).
 export const VOLUME_SLOT = {
   type: 'number',
