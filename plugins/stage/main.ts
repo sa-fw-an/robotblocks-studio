@@ -11,8 +11,9 @@ import heightBlock from './blocks/height';
 import { ColorPicker } from './color-picker';
 import { colorFromText, colorToText } from './color-reading';
 import colors from './colors';
-import { backgroundSetting, keepDrawingSetting } from './settings';
+import { backgroundSetting, keepDrawingSetting, readDefaultBackground } from './settings';
 import { findStage, resetStage, startStage } from './stage-booking';
+import { startPointer } from './stage-pointer';
 import { STAGE_HEIGHT, STAGE_WIDTH } from './stage-size';
 import { startSprites } from './stage-sprites';
 import { StageView } from './stage-view';
@@ -55,6 +56,7 @@ export default definePlugin({
   start(api) {
     startStage(api);
     startSprites(api);
+    startPointer(api, () => readDefaultBackground(api));
   },
   run: {
     // Every run, a clicked stack too, gets ready first, so a finished headless run never hides the next one.
