@@ -21,7 +21,7 @@ function pressBlock(
 ): void {
   if (event.button !== 0) return;
   event.stopPropagation();
-  const grab = findGrab(event, editor.workspace.getState().camera.zoom);
+  const grab = findGrab(event, event.currentTarget, editor.workspace.getState().camera.zoom);
   // Alt/Option-drag moves only this block (08 §6.1).
   const moving: MovingBlocks = { kind: 'existing', block: box.id, justThis: event.altKey };
   followPress(event, {

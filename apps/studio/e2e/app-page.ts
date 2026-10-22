@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import type { Locator, Page } from '@playwright/test';
+import type { CDPSession, Locator, Page } from '@playwright/test';
 
 /** The Logic palettes, in the order the palette bar shows them. */
 export const LOGIC_PALETTES = ['Flow', 'Action', 'Boxes', 'Number', 'Boolean', 'Extras'];
@@ -20,7 +20,13 @@ export async function pickPreset(page: Page, preset: string): Promise<void> {
 /** Opens the real app and waits until the workspace is drawn. */
 export async function openApp(page: Page, path = '/'): Promise<void> {
   await page.goto(path);
-  await expect(page.getByRole('tree')).toBeVisible();
+  await expect(workspace(page)).toBeVisible();
+}
+
+/** Opens Settings and presses one of its project actions, like "My projects…" (09 §5). */
+export async function chooseProjectAction(page: Page, name: string): Promise<void> {
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  await page.getByRole('dialog', { name: 'Settings' }).getByRole('button', { name }).click();
 }
 
 /** Opens a project file through My Projects, as a user picking it from their computer would. */
@@ -28,13 +34,23 @@ export async function openFile(
   page: Page,
   file: { name: string; mimeType: string; buffer: Buffer },
 ): Promise<void> {
-  await page.getByRole('button', { name: 'Menu' }).click();
-  await page.getByRole('menuitem', { name: 'My projects…' }).click();
+  await chooseProjectAction(page, 'My projects…');
   await page.getByLabel('Open a file…').setInputFiles(file);
 }
 
+/** The workspace's tree of blocks, in any language. */
 export function workspace(page: Page): Locator {
-  return page.getByRole('tree');
+  return page.locator('#rbs-workspace').getByRole('tree');
+}
+
+/** The palette tree: plugins, their palettes, and the palettes' blocks, in any language. */
+export function paletteTree(page: Page): Locator {
+  return page.locator('#rbs-palette-bar').getByRole('tree');
+}
+
+/** One block in the palette tree, by the words on it, like "repeat 4". */
+export function paletteBlock(page: Page, name: string): Locator {
+  return paletteTree(page).getByRole('treeitem', { name, exact: true });
 }
 
 /** The blocks drawn in the workspace, as tree items. */
@@ -42,24 +58,30 @@ export function workspaceBlocks(page: Page): Locator {
   return workspace(page).getByRole('treeitem');
 }
 
-/** The blocks of the chosen palette, as buttons. */
+/** The blocks of the open palettes, as tree rows. */
 export function paletteBlocks(page: Page): Locator {
-  return page.getByRole('navigation', { name: 'Palettes' }).getByRole('list').getByRole('button');
+  return paletteTree(page).getByRole('treeitem', { level: 3 });
 }
 
+/** Opens one palette in the tree and closes the others, so only its blocks show. */
 export async function choosePalette(page: Page, name: string): Promise<void> {
-  await page.getByRole('region', { name: 'Logic' }).getByRole('button', { name }).click();
+  const openPalettes = paletteTree(page).getByRole('treeitem', { level: 2, expanded: true });
+  while ((await openPalettes.count()) > 0) {
+    await openPalettes.first().click();
+  }
+  const palette = paletteTree(page).getByRole('treeitem', { level: 2, name, exact: true });
+  await palette.click();
 }
 
-// More key presses than the window has spaces or the palette bar has stops.
-const MAX_KEY_PRESSES = 20;
+// More key presses than the window has spaces or the palette tree has rows.
+const MAX_KEY_PRESSES = 80;
 
 function isFocused(element: Locator): Promise<boolean> {
   return element.evaluate((node) => node === document.activeElement);
 }
 
-// Presses a key until the element has focus, as a keyboard user would.
-async function pressUntilFocused(page: Page, key: string, element: Locator): Promise<void> {
+/** Presses a key until the element has focus, as a keyboard user would. */
+export async function pressUntilFocused(page: Page, key: string, element: Locator): Promise<void> {
   for (let presses = 0; presses < MAX_KEY_PRESSES; presses++) {
     if (await isFocused(element)) return;
     await page.keyboard.press(key);
@@ -67,13 +89,29 @@ async function pressUntilFocused(page: Page, key: string, element: Locator): Pro
   throw new Error(`${key} never reached the element`);
 }
 
-/** With the keyboard alone: F6 to the palette bar, Tab to the palette's chip, Enter, then Tab to its first block (09 §13.1). */
+// Walks down the tree with the keys, closing every other open palette on the way, until the palette has focus.
+async function walkToPalette(page: Page, palette: Locator): Promise<void> {
+  for (let presses = 0; presses < MAX_KEY_PRESSES; presses++) {
+    if (await isFocused(palette)) return;
+    const focused = page.locator(':focus');
+    const isOpenPalette =
+      (await focused.getAttribute('aria-level')) === '2' &&
+      (await focused.getAttribute('aria-expanded')) === 'true';
+    await page.keyboard.press(isOpenPalette ? 'ArrowLeft' : 'ArrowDown');
+  }
+  throw new Error('The keys never reached the palette');
+}
+
+/** With the keyboard alone: F6 to the palette bar, Tab into the tree, then open only this palette and go to its first block (09 §13.1). */
 export async function choosePaletteWithKeys(page: Page, name: string): Promise<void> {
   const bar = page.getByRole('region', { name: 'Palettes' });
+  const palette = paletteTree(page).getByRole('treeitem', { level: 2, name, exact: true });
   await pressUntilFocused(page, 'F6', bar);
-  await pressUntilFocused(page, 'Tab', bar.getByRole('button', { name, exact: true }));
-  await page.keyboard.press('Enter');
-  await pressUntilFocused(page, 'Tab', paletteBlocks(page).first());
+  await pressUntilFocused(page, 'Tab', paletteTree(page).locator('[tabindex="0"]'));
+  await page.keyboard.press('Home');
+  await walkToPalette(page, palette);
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
 }
 
 /** The middle of an element on the page, after scrolling it into view. */
@@ -122,4 +160,18 @@ export async function pickNewValue(page: Page, tap: (target: Locator) => Promise
     await tap(picker.getByRole('option', { selected: false }).first());
   }
   await expect(picker).toHaveCount(0);
+}
+
+/** Drags with one finger in small steps. Playwright's touchscreen only taps, so this sends raw touches. */
+export async function touchDrag(touches: CDPSession, from: Point, to: Point): Promise<void> {
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', points: Point[]) =>
+    touches.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+  await touch('touchStart', [from]);
+  // The finger first moves sideways, so the palette's own up-and-down scrolling doesn't take it (08 §13.1).
+  await touch('touchMove', [{ x: from.x + 20, y: from.y }]);
+  for (let step = 1; step <= 8; step++) {
+    const x = from.x + ((to.x - from.x) * step) / 8;
+    await touch('touchMove', [{ x, y: from.y + ((to.y - from.y) * step) / 8 }]);
+  }
+  await touch('touchEnd', []);
 }

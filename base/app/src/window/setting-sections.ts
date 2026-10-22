@@ -13,7 +13,11 @@ export type SettingSection = {
   entries: SettingEntry[];
 };
 
+/** The Project section holds actions, not settings: New project, My projects and the rest (09 §5). */
+export const PROJECT_SECTION = 'project';
+
 const APP_SECTIONS = [
+  { name: PROJECT_SECTION, settings: [] },
   { name: 'general', settings: ['app.language', 'app.slowSpeed'] },
   { name: 'look', settings: ['app.theme', 'app.textSize', 'app.blockSize'] },
 ];

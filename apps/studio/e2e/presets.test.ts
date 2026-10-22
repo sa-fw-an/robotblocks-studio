@@ -17,7 +17,7 @@ async function lookWithPreset(page: Page, preset: string): Promise<PresetLook> {
 }
 
 async function repeatHeight(page: Page): Promise<number> {
-  const repeat = paletteBlocks(page).and(page.getByRole('button', { name: /^repeat\b/ }));
+  const repeat = paletteBlocks(page).and(page.getByRole('treeitem', { name: /^repeat\b/ }));
   return (await repeat.boundingBox())?.height ?? 0;
 }
 

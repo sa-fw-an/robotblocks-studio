@@ -2,7 +2,6 @@ import type { Registry } from '@rbs/kernel';
 import type { ReactNode } from 'react';
 import type { Announcer } from '../access/announcer';
 import type { ProjectSource } from '../project-source';
-import { IconButton } from './icons';
 import { listPieces } from './piece-order';
 import { SharedSpaceItems } from './PieceView';
 import type { BuiltInItem, PieceParts } from './PieceView';
@@ -11,12 +10,11 @@ import { RunControls } from './RunControls';
 import type { RunEngine, RunSource } from './run-source';
 
 // The base's round order numbers, so plugins can fit pieces between them (09 §3.2).
-const MENU_ORDER = 100;
 const TITLE_ORDER = 200;
 const UNDO_REDO_ORDER = 300;
 const SETTINGS_ORDER = 900;
 
-/** What the toolbar needs: the run, the project, storage, plugin pieces, and the app menu the join gives. */
+/** What the toolbar needs: the run, the project, plugin pieces, the save state and the settings button. */
 export type ToolbarProps = {
   run: RunSource;
   engine: RunEngine;
@@ -25,15 +23,14 @@ export type ToolbarProps = {
   announcer: Announcer;
   registry: Pick<Registry, 'pieces'>;
   parts: PieceParts;
-  menu: ReactNode;
   saveStatus: ReactNode;
-  openSettings: () => void;
+  // The gear button, which opens the settings screen (09 §12).
+  settingsButton: ReactNode;
 };
 
-function startItems({ menu, project, saveStatus, parts }: ToolbarProps): BuiltInItem[] {
+function startItems({ project, saveStatus, parts }: ToolbarProps): BuiltInItem[] {
   const { findText } = parts;
   return [
-    { order: MENU_ORDER, name: 'menu', view: menu },
     {
       order: TITLE_ORDER,
       name: 'title',
@@ -47,15 +44,8 @@ function startItems({ menu, project, saveStatus, parts }: ToolbarProps): BuiltIn
   ];
 }
 
-function endItems({ openSettings, parts }: ToolbarProps): BuiltInItem[] {
-  const label = parts.findText('window.openSettings');
-  return [
-    {
-      order: SETTINGS_ORDER,
-      name: 'settings',
-      view: <IconButton icon="settings" label={label} onClick={openSettings} />,
-    },
-  ];
+function endItems({ settingsButton }: ToolbarProps): BuiltInItem[] {
+  return [{ order: SETTINGS_ORDER, name: 'settings', view: settingsButton }];
 }
 
 /** The toolbar: `toolbar.start`, the base's `toolbar.run`, then `toolbar.end` (09 §3). */

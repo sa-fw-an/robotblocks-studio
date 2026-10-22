@@ -76,8 +76,16 @@ test('a pinch on empty space never opens the workspace menu, however long it las
   await mountEditor(project);
   const finger = { pointerType: 'touch', button: 0, clientY: 300 };
 
-  fireEvent.pointerDown(screen.getByRole('tree'), { ...finger, pointerId: 5, clientX: 300 });
-  fireEvent.pointerDown(screen.getByRole('tree'), { ...finger, pointerId: 6, clientX: 400 });
+  fireEvent.pointerDown(screen.getByRole('tree', { name: /^Blocks/ }), {
+    ...finger,
+    pointerId: 5,
+    clientX: 300,
+  });
+  fireEvent.pointerDown(screen.getByRole('tree', { name: /^Blocks/ }), {
+    ...finger,
+    pointerId: 6,
+    clientX: 400,
+  });
   act(() => {
     vi.advanceTimersByTime(600);
   });
@@ -93,7 +101,7 @@ test('copy and paste in the workspace add a copy with new ids as one edit step',
     expect(mounted.editor.workspace.getState().clipboard).toBeDefined();
   });
 
-  fireEvent.contextMenu(screen.getByRole('tree'), {
+  fireEvent.contextMenu(screen.getByRole('tree', { name: /^Blocks/ }), {
     clientX: 300,
     clientY: 300,
   });
@@ -150,4 +158,29 @@ test('Help shows the block help from its plugin text', async () => {
   fireEvent.click(screen.getByRole('menuitem', { name: 'Help' }));
 
   expect(screen.getByRole('dialog', { name: 'Help' }).textContent).toContain('Says words.');
+});
+
+test('a press outside the help bubble and the open trash closes them', async () => {
+  await mountEditor(project);
+  fireEvent.contextMenu(block('say hi'), { clientX: 20, clientY: 20 });
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Help' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Trash' }));
+  expect(screen.getByRole('region', { name: 'Trash' })).toBeTruthy();
+
+  fireEvent.pointerDown(document.body);
+  expect(screen.queryByRole('dialog', { name: 'Help' })).toBeNull();
+  expect(screen.queryByRole('region', { name: 'Trash' })).toBeNull();
+});
+
+test('a press outside a menu closes it and gives focus back', async () => {
+  await mountEditor(project);
+  const sayHi = block('say hi');
+  sayHi.focus();
+  fireEvent.contextMenu(sayHi, { clientX: 20, clientY: 20 });
+  expect(screen.getByRole('menu', { name: 'Block menu' })).toBeTruthy();
+
+  fireEvent.pointerDown(document.body);
+
+  expect(screen.queryByRole('menu')).toBeNull();
+  expect(document.activeElement).toBe(sayHi);
 });

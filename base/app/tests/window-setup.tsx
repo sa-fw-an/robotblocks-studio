@@ -15,6 +15,8 @@ import { AppWindow } from '../src/window/AppWindow';
 import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
 import { connectRun } from '../src/window/run-source';
 import { loadUserSettings } from '../src/window/user-settings';
+import { startProjectStorage } from '../src/storage/index';
+import { makeMemoryDatabase } from './memory-database';
 import { makeProgram, SEA_CONTENTS, startSea } from './test-base';
 import { makeFakeEngine, makeFakeMessages, makeFakeStorage } from './window-fakes';
 
@@ -102,8 +104,8 @@ type WindowOptions = {
 
 const ENGLISH = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
 
-/** Starts the sea plugin with the Kernel and draws the whole window around it. */
-export async function showWindow(options: WindowOptions = {}) {
+// The window's parts: the sea plugin started by the Kernel, a fake engine, and storage in memory.
+async function startWindowParts(options: WindowOptions) {
   const kernel = await startSea(options.contents ?? SEA_WITH_PIECES);
   const program = makeProgram(kernel);
   const project = connectProgram(program, kernel.messages);
@@ -119,24 +121,53 @@ export async function showWindow(options: WindowOptions = {}) {
   const fakeStorage = makeFakeStorage(options.stored);
   const { storage } = fakeStorage;
   const userSettings = await loadUserSettings(storage);
+  const projectStorage = startProjectStorage({
+    database: makeMemoryDatabase(),
+    program,
+    source: project,
+    channelName: 'window-test',
+    appVersion: '0.1.0',
+    onOpenElsewhere: () => undefined,
+  });
+  return { kernel, program, project, run, userSettings, projectStorage, fakeEngine, fakeStorage };
+}
+
+/** Starts the sea plugin with the Kernel and draws the whole window around it. */
+export async function showWindow(options: WindowOptions = {}) {
+  const parts = await startWindowParts(options);
+  const { kernel, program, project, run, userSettings, projectStorage, fakeEngine, fakeStorage } =
+    parts;
+  const openedPlugins: string[] = [];
   const announcer = makeAnnouncer();
   render(
     <AppWindow
       kernel={kernel}
-      engine={engine}
+      engine={fakeEngine.engine}
       run={run}
       project={project}
-      storage={storage}
+      storage={fakeStorage.storage}
       userSettings={userSettings}
       findText={options.findText ?? makeFindText(ENGLISH, ENGLISH)}
       languages={{ en: 'English' }}
       announcer={announcer}
-      menu={<Words text="menu" />}
+      projectStorage={projectStorage}
+      openPlugins={() => openedPlugins.push('plugins')}
       saveStatus={<Words text="Saved" />}
       notices={<Words text="notices" />}
       palettes={<Words text="palettes" />}
       workspace={<Words text="workspace" />}
+      isDragging={false}
     />,
   );
-  return { kernel, program, project, userSettings, announcer, ...fakeEngine, ...fakeStorage };
+  return {
+    kernel,
+    program,
+    project,
+    userSettings,
+    projectStorage,
+    openedPlugins,
+    announcer,
+    ...fakeEngine,
+    ...fakeStorage,
+  };
 }

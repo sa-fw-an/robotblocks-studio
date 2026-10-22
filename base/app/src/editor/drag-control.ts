@@ -35,10 +35,10 @@ function movingCorner(editor: BlockEditor, drag: DragState, point: Position): Po
   return { x: world.x - drag.grab.x, y: world.y - drag.grab.y };
 }
 
-/** Where the pointer holds the pressed block, in world px from the block's top-left corner, or top-right when mirrored (08 §4.3). */
-export function findGrab(event: ReactPointerEvent, scale: number): Position {
-  const rect = event.currentTarget.getBoundingClientRect();
-  const across = distanceFromStart(rect, event.clientX, isRightToLeft(event.currentTarget));
+/** Where the pointer holds the pressed block, in world px from the drawn block's top-left corner, or top-right when mirrored (08 §4.3). */
+export function findGrab(event: ReactPointerEvent, drawn: Element, scale: number): Position {
+  const rect = drawn.getBoundingClientRect();
+  const across = distanceFromStart(rect, event.clientX, isRightToLeft(drawn));
   return { x: across / scale, y: (event.clientY - rect.top) / scale };
 }
 

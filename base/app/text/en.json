@@ -75,9 +75,17 @@
   "window": {
     "languageName": "English",
     "direction": "ltr",
+    "palettesButton": "Palettes",
+    "phone": {
+      "bar": "Views",
+      "views": "Main area",
+      "palettes": "Palettes",
+      "blocks": "Blocks",
+      "stage": "Stage",
+      "panels": "Panels"
+    },
     "pseudoReversedName": "English, words reversed (test)",
     "pseudoRightToLeftName": "English, right to left (test)",
-    "phoneMessage": "Works best on a bigger screen",
     "skipToBlocks": "Skip to blocks",
     "skipToStage": "Skip to stage",
     "skipToRunControls": "Skip to run controls",
@@ -127,6 +135,7 @@
         "plugins": "Plugins"
       },
       "sections": {
+        "project": "Project",
         "general": "General",
         "look": "Look and size"
       },
@@ -168,8 +177,7 @@
         "help": "Seconds to wait between blocks when Slow is on."
       }
     },
-    "menu": {
-      "label": "Menu",
+    "project": {
       "newProject": "New project",
       "myProjects": "My projects…",
       "saveToFile": "Save to a file",

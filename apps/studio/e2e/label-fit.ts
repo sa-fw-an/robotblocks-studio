@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { choosePalette, paletteTree } from './app-page';
 
 // Runs in the page: each palette block's words, when they run past the block or under a slot on their row.
 // Right to left the blocks are mirrored, so the words run toward the left instead (08 §4.3).
@@ -7,7 +8,7 @@ function findLabelOverflows(): string[] {
   const farEdge = (box: DOMRect) => (isMirrored ? -box.left : box.right);
   const nearEdge = (box: DOMRect) => (isMirrored ? -box.right : box.left);
   const overflows: string[] = [];
-  for (const block of document.querySelectorAll('.rbs-palette-blocks .rbs-block')) {
+  for (const block of document.querySelectorAll('.rbs-palette-tree .rbs-block')) {
     const outline = block.querySelector('.rbs-outline')?.getBoundingClientRect();
     const blockEnd = outline === undefined ? 0 : farEdge(outline);
     const valueBoxes = [...block.querySelectorAll('.rbs-value-box')].map((box) =>
@@ -27,12 +28,12 @@ function findLabelOverflows(): string[] {
   return overflows;
 }
 
-/** Shows every palette in turn and lists the labels that don't fit, each with its palette's name. */
+/** Opens every palette in turn and lists the labels that don't fit, each with its palette's name. */
 export async function listPaletteOverflows(page: Page): Promise<string[]> {
   const overflows: string[] = [];
-  for (const chip of await page.locator('.rbs-chip').all()) {
-    await chip.click();
-    const palette = await chip.innerText();
+  for (const row of await paletteTree(page).getByRole('treeitem', { level: 2 }).all()) {
+    const palette = (await row.innerText()).trim();
+    await choosePalette(page, palette);
     const labels = await page.evaluate(findLabelOverflows);
     overflows.push(...labels.map((label) => `${palette}: ${label}`));
   }
