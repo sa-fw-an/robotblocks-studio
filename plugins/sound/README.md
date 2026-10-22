@@ -21,6 +21,7 @@ Nothing.
 - v3's instrument names, like `sound.piano` and `sound.flute`, plus the simple synths (`sound.sine`, `sound.square`, `sound.triangle`, `sound.sawtooth`, `sound.am`, `sound.fm`, `sound.duo`) and `sound.electronic-synth`. The list is in `instruments.ts`.
 - Every instrument is a Tone.js synth for now. No sample files ship until their licences are agreed.
 - Other plugins add their own, like the drums plugin's kit, with `registerInstrument`.
+- Synths for sounds with no pitch: `membrane`, `metal`, `noise` (a short burst), and `white-noise`, `pink-noise` and `brown-noise`, which last the whole length of the sound.
 - An unknown instrument, or a sample instrument, plays a simple synth instead, and `load` reports it.
 
 ## Messages it sends

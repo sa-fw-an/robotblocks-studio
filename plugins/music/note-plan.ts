@@ -15,7 +15,7 @@ const HIGHEST_VOLUME = 100;
 
 type NoteSounds = Pick<
   PlannedNote,
-  'pitches' | 'drums' | 'instrument' | 'volume' | 'vibrato' | 'effects' | 'glide'
+  'pitches' | 'drums' | 'instrument' | 'volume' | 'drumVolumes' | 'vibrato' | 'effects' | 'glide'
 >;
 
 function soundLength(thread: MusicThreadMemory, bpm: number, noteSeconds: number): number {
@@ -59,6 +59,7 @@ function soundsOf(player: Player, thread: MusicThreadMemory, built: NoteBeingBui
     drums: built.drums,
     instrument: instrumentOf(player.settings, thread),
     volume: takeVolume(thread),
+    drumVolumes: { ...thread.drumVolumes },
     vibrato: vibratoOf(thread, bpm),
     effects: thread.effects,
     glide: glideOf(thread, bpm, pitches),
