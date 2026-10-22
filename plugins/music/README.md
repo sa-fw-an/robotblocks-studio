@@ -39,7 +39,7 @@ Each thread keeps its place in the music as an exact fraction of whole notes. A 
 
 ## Services it gives
 
-- `music`: lets drums add a drum to the note a thread is building, and play pitches as a drum. Types in `services.ts`.
+- `music`: lets drums add a drum to the note a thread is building, play pitches as a drum, and give a drum its own volume. Types in `services.ts`.
 
 ## Messages it sends
 

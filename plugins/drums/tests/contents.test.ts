@@ -2,6 +2,7 @@ import { readdirSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import colors from '../colors';
 import { KIT } from '../kit';
+import playNoise from '../blocks/play-noise';
 import main from '../main';
 import english from '../text/en.json' with { type: 'json' };
 
@@ -14,11 +15,13 @@ test('main.ts lists every block file, each under its own file name', () => {
   expect(blocks.map((block) => block.name).sort()).toEqual(fileNames.sort());
 });
 
-test('the first release has play-drum, set-drum and play-effect in the Drum palette', () => {
+test('the Drum palette has the first-release blocks, then play-noise and set-drum-volume', () => {
   expect(blocks.map((block) => [block.name, block.shape, block.palette])).toEqual([
     ['play-drum', 'command', 'drum'],
     ['set-drum', 'holder', 'drum'],
     ['play-effect', 'command', 'drum'],
+    ['play-noise', 'command', 'drum'],
+    ['set-drum-volume', 'command', 'drum'],
   ]);
 });
 
@@ -32,17 +35,27 @@ test('every block has an English label, help text and slot names', () => {
   }
 });
 
-test('every block slot is a drums.drum slot that starts on a kit sound', () => {
-  for (const block of blocks) {
-    for (const slot of Object.values(block.slots ?? {})) {
-      expect(slot.type).toBe('drums.drum');
-      expect(KIT.map((sound) => sound.id)).toContain(slot.default);
-    }
-  }
+test('every drums.drum slot starts on a kit sound', () => {
+  const slots = blocks.flatMap((block) => Object.values(block.slots ?? {}));
+  const drumSlots = slots.filter((slot) => slot.type === 'drums.drum');
+
+  expect(drumSlots).toHaveLength(4);
+  for (const slot of drumSlots) expect(KIT.map((sound) => sound.id)).toContain(slot.default);
+});
+
+test('play-noise offers white, pink and brown noise, each with English words', () => {
+  const options = ['white-noise', 'pink-noise', 'brown-noise'];
+
+  expect(playNoise.slots?.noise).toMatchObject({
+    type: 'dropdown',
+    default: 'white-noise',
+    options,
+  });
+  expect(Object.keys(english['play-noise'].options)).toEqual(options);
 });
 
 test('a drum played outside a note gets the "belongs inside a note" hint', () => {
-  const playBlocks = blocks.filter((block) => block.name !== 'set-drum');
+  const playBlocks = blocks.filter((block) => block.name.startsWith('play-'));
 
   for (const block of playBlocks) expect(block.belongsInside).toEqual(['music.note']);
 });
