@@ -12,10 +12,10 @@ export type ChooseForSameProject = (title: string) => Promise<SameProjectChoice>
 
 const NOT_ALLOWED_IN_FILE_NAMES = /[<>:"/\\|?*]|\p{Cc}/gu;
 
-/** A file name made from the title, without characters Windows, macOS or iPadOS refuse (10 §8). */
-export function fileNameFor(title: string, untitled: string): string {
+/** A file name made from the title and an extension like `rbs`, without characters Windows, macOS or iPadOS refuse (10 §8). */
+export function fileNameFor(title: string, untitled: string, extension: string): string {
   const cleaned = title.replace(NOT_ALLOWED_IN_FILE_NAMES, '').trim().replace(/^\.+/, '');
-  return `${cleaned === '' ? untitled : cleaned}.rbs`;
+  return `${cleaned === '' ? untitled : cleaned}.${extension}`;
 }
 
 /** Makes the `.rbs` save file for a project, with its asset files from browser storage (05 §7). */

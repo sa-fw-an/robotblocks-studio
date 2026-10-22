@@ -125,6 +125,17 @@ function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
       examples={props.examples}
       openPlugins={props.openPlugins}
       closeSettings={props.close}
+      exportParts={{
+        kernel,
+        readProject: () => props.project.read(),
+        lastSeed: () => props.run.read().seed,
+        stopRun: () => {
+          props.engine.stop();
+        },
+      }}
+      openTool={(tool) => {
+        props.toolStore.open(tool);
+      }}
     />
   );
   return <SettingsScreen {...props} sections={sections} projectActions={projectActions} />;

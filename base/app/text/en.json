@@ -187,7 +187,9 @@
       "saveToFile": "Save to a file",
       "close": "Close My Projects",
       "plugins": "Plugins and presets…",
-      "shortcuts": "Keyboard shortcuts"
+      "shortcuts": "Keyboard shortcuts",
+      "export": "Export…",
+      "tools": "Tools…"
     },
     "examples": {
       "title": "Examples",
@@ -269,6 +271,17 @@
       "closeQuestion": "Close {tool} without making blocks?",
       "closeYes": "Close",
       "closeNo": "Keep open"
+    },
+    "export": {
+      "title": "Export",
+      "close": "Close Export",
+      "working": "Making {name}…",
+      "done": "{name} is ready.",
+      "failed": "{name} couldn't be made."
+    },
+    "toolsList": {
+      "title": "Tools",
+      "close": "Close Tools"
     }
   },
   "storage": {

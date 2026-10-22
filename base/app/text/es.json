@@ -185,7 +185,9 @@
       "saveToFile": "Guardar en un archivo",
       "close": "Cerrar Mis proyectos",
       "plugins": "Complementos y perfiles…",
-      "shortcuts": "Atajos de teclado"
+      "shortcuts": "Atajos de teclado",
+      "export": "Exportar…",
+      "tools": "Herramientas…"
     },
     "examples": {
       "title": "Ejemplos",
@@ -226,6 +228,17 @@
       "closeQuestion": "¿Cerrar {tool} sin crear bloques?",
       "closeYes": "Cerrar",
       "closeNo": "Dejar abierta"
+    },
+    "export": {
+      "title": "Exportar",
+      "close": "Cerrar Exportar",
+      "working": "Creando {name}…",
+      "done": "{name} está listo.",
+      "failed": "No se pudo crear {name}."
+    },
+    "toolsList": {
+      "title": "Herramientas",
+      "close": "Cerrar Herramientas"
     },
     "spaceWithOneBlock": "{space}, 1 bloque",
     "spaceWithBlocks": "{space}, {count} bloques",
