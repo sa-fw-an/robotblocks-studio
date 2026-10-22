@@ -50,13 +50,14 @@
   scroll-margin-top: 60px;
 }
 
-/* Each row says its depth with aria-level, so the indent follows it. */
+/* Each row says its depth with aria-level, so the indent follows it. A palette lines up under its
+   plugin's heading, and its blocks under the palette's swatch. */
 .rbs-palette-tree [aria-level='2'] {
-  padding-inline-start: 16px;
+  padding-inline-start: 4px;
 }
 
 .rbs-palette-tree [aria-level='3'] {
-  padding-inline-start: 32px;
+  padding-inline-start: 26px;
 }
 
 .rbs-tree-row {
@@ -75,11 +76,37 @@
   background: color-mix(in srgb, var(--ui-accent) 8%, transparent);
 }
 
+/* A plugin's row is a light section heading over its palettes: small muted words, a hairline above. */
 .rbs-tree-row[aria-level='1'] {
+  min-height: 32px;
   color: var(--ui-muted);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.04em;
+}
+
+.rbs-tree-row[aria-level='1']:not(:first-child) {
+  margin-block-start: 8px;
+  border-block-start: 1px solid var(--ui-border);
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+.rbs-tree-row[aria-level='1']:hover {
+  background: transparent;
+  color: var(--ui-text);
+}
+
+.rbs-tree-row[aria-level='1'] > .rbs-tree-arrow {
+  width: 5px;
+  height: 5px;
+}
+
+/* A finger still gets a 44 px row (08 §13.1). */
+@media (pointer: coarse) {
+  .rbs-tree-row[aria-level='1'] {
+    min-height: 44px;
+  }
 }
 
 /* A small arrow: pointing along the line when closed, down when open. */
