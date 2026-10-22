@@ -1,0 +1,582 @@
+{
+  "title": "Musiqi",
+  "palettes": {
+    "rhythm": "Ritm",
+    "meter": "Metr",
+    "pitch": "Səsin yüksəkliyi",
+    "intervals": "İntervallar",
+    "tone": "Ton",
+    "ornament": "Bəzək",
+    "volume": "Səsin guruluğu"
+  },
+  "settings": {
+    "tempo": {
+      "label": "Temp"
+    },
+    "meter": {
+      "label": "Metr"
+    },
+    "key": {
+      "label": "Açar"
+    },
+    "mode": {
+      "label": "Lad",
+      "major": "major",
+      "minor": "minor",
+      "dorian": "dorik",
+      "phrygian": "frigik",
+      "lydian": "lidik",
+      "mixolydian": "miksolidik",
+      "locrian": "lokrik",
+      "ionian": "ionik",
+      "aeolian": "eolik",
+      "harmonic-major": "harmonik major",
+      "natural-minor": "bekar minor",
+      "harmonic-minor": "harmonik minor",
+      "melodic-minor": "melodik minor",
+      "jazz-minor": "caz minoru",
+      "arabic": "ərəb",
+      "byzantine": "Bizans",
+      "enigmatic": "müəmmalı",
+      "ethiopian": "Efiopiya",
+      "geez": "geez",
+      "hindu": "hind",
+      "hungarian": "macar",
+      "maqam": "məqam",
+      "romanian-minor": "rumın minoru",
+      "spanish-gypsy": "ispan qaraçı",
+      "octatonic": "səkkiztonlu",
+      "spanish": "ispan",
+      "bebop": "bibop",
+      "diminished": "əskildilmiş",
+      "algerian": "Əlcəzair",
+      "chromatic": "xromatik",
+      "minor-blues": "minor bluzu",
+      "major-blues": "major bluzu",
+      "whole-tone": "bütöv ton",
+      "minor-pentatonic": "minor pentatonikası",
+      "major-pentatonic": "major pentatonikası",
+      "chinese": "Çin",
+      "egyptian": "Misir",
+      "hirajoshi": "hirajoshi",
+      "in": "in",
+      "minyo": "minyo",
+      "fibonacci": "fibonacci",
+      "custom": "Fərdi"
+    },
+    "instrument": {
+      "label": "Musiqi aləti"
+    },
+    "movable-do": {
+      "label": "Hərəkətli Do"
+    },
+    "temperament": {
+      "label": "Temperasiya",
+      "just": "xalis kökləmə",
+      "pythagorean": "Pifaqor",
+      "custom": "Fərdi"
+    }
+  },
+  "pitch-wheel": {
+    "label": "Səsin yüksəkliyi",
+    "name": "Ad",
+    "octave": "Oktava"
+  },
+  "note-value-wheel": {
+    "label": "Nota dəyəri",
+    "note": "Nota",
+    "triplet": "üçlü bölgü"
+  },
+  "note": {
+    "label": "nota",
+    "slots": {
+      "value": "dəyər"
+    }
+  },
+  "rest": {
+    "label": "pauza"
+  },
+  "tie": {
+    "label": "birləşdir"
+  },
+  "note-value": {
+    "label": "nota dəyəri"
+  },
+  "set-tempo": {
+    "slots": {
+      "bpm": "dəqiqədə zərb sayı",
+      "beat-value": "zərb dəyəri"
+    }
+  },
+  "master-tempo": {
+    "slots": {
+      "bpm": "dəqiqədə zərb sayı",
+      "beat-value": "zərb dəyəri"
+    }
+  },
+  "set-meter": {
+    "slots": {
+      "value": "zərb dəyəri"
+    }
+  },
+  "on-every-beat": {
+    "label": "Hər zərbdə icra et",
+    "slots": {
+      "action": "əməliyyat"
+    }
+  },
+  "on-every-note": {
+    "label": "Hər notada icra et",
+    "slots": {
+      "action": "əməliyyat"
+    }
+  },
+  "beat-count": {
+    "label": "zərb sayı"
+  },
+  "notes-played": {
+    "label": "çalınmış notalar",
+    "slots": {
+      "value": "dəyər"
+    }
+  },
+  "whole-notes-played": {
+    "label": "çalınmış bütöv notalar"
+  },
+  "pitch": {
+    "label": "səsin yüksəkliyi",
+    "slots": {
+      "pitch": "səsin yüksəkliyi"
+    }
+  },
+  "pitch-number": {
+    "label": "səsin yüksəkliyi nömrəsi",
+    "slots": {
+      "number": "ədəd"
+    }
+  },
+  "hertz": {
+    "label": "hers",
+    "slots": {
+      "hz": "hers"
+    }
+  },
+  "step-pitch": {
+    "label": "qamma addımı",
+    "slots": {
+      "steps": "pillələr"
+    }
+  },
+  "sharp": {
+    "label": "diyez ♯"
+  },
+  "flat": {
+    "label": "bemol ♭"
+  },
+  "current-pitch": {
+    "label": "cari səsin yüksəkliyi"
+  },
+  "pitch-as": {
+    "slots": {
+      "pitch": "səsin yüksəkliyi"
+    },
+    "options": {
+      "hertz": "hers",
+      "pitch-number": "səsin yüksəkliyi nömrəsi",
+      "alphabet": "əlifba",
+      "letter-class": "hərf sinfi",
+      "pitch-class": "səsin yüksəkliyi sinfi",
+      "scalar-class": "qamma sinfi",
+      "scale-degree": "qamma pilləsi",
+      "nth-degree": "n-ci pillə",
+      "staff-y": "nota sətrinin y koordinatı",
+      "pitch-to-color": "səsin yüksəkliyini rəngə çevir",
+      "pitch-to-shade": "səsin yüksəkliyini çalara çevir"
+    }
+  },
+  "set-key": {
+    "label": "Tonallığı təyin et",
+    "slots": {
+      "key": "açar",
+      "mode": "lad"
+    },
+    "options": {
+      "major": "major",
+      "minor": "minor",
+      "dorian": "dorik",
+      "phrygian": "frigik",
+      "lydian": "lidik",
+      "mixolydian": "miksolidik",
+      "locrian": "lokrik",
+      "ionian": "ionik",
+      "aeolian": "eolik",
+      "harmonic-major": "harmonik major",
+      "natural-minor": "bekar minor",
+      "harmonic-minor": "harmonik minor",
+      "melodic-minor": "melodik minor",
+      "jazz-minor": "caz minoru",
+      "arabic": "ərəb",
+      "byzantine": "Bizans",
+      "enigmatic": "müəmmalı",
+      "ethiopian": "Efiopiya",
+      "geez": "geez",
+      "hindu": "hind",
+      "hungarian": "macar",
+      "maqam": "məqam",
+      "romanian-minor": "rumın minoru",
+      "spanish-gypsy": "ispan qaraçı",
+      "octatonic": "səkkiztonlu",
+      "spanish": "ispan",
+      "bebop": "bibop",
+      "diminished": "əskildilmiş",
+      "algerian": "Əlcəzair",
+      "chromatic": "xromatik",
+      "minor-blues": "minor bluzu",
+      "major-blues": "major bluzu",
+      "whole-tone": "bütöv ton",
+      "minor-pentatonic": "minor pentatonikası",
+      "major-pentatonic": "major pentatonikası",
+      "chinese": "Çin",
+      "egyptian": "Misir",
+      "hirajoshi": "hirajoshi",
+      "in": "in",
+      "minyo": "minyo",
+      "fibonacci": "fibonacci",
+      "custom": "Fərdi"
+    }
+  },
+  "scalar-interval": {
+    "label": "qamma intervalı",
+    "slots": {
+      "steps": "pillələr"
+    }
+  },
+  "set-instrument": {
+    "label": "musiqi alətini təyin et",
+    "slots": {
+      "instrument": "musiqi aləti"
+    }
+  },
+  "vibrato": {
+    "label": "vibrato",
+    "slots": {
+      "intensity": "intensivlik",
+      "rate": "tezlik"
+    }
+  },
+  "set-volume": {
+    "slots": {
+      "volume": "səsin guruluğu"
+    }
+  },
+  "set-master-volume": {
+    "label": "Ümumi səs səviyyəsini təyin et",
+    "slots": {
+      "volume": "səsin guruluğu"
+    }
+  },
+  "swing": {
+    "slots": {
+      "value": "nota dəyəri"
+    }
+  },
+  "tuplet": {
+    "label": "xüsusi ritmik bölgü",
+    "slots": {
+      "value": "dəyər"
+    }
+  },
+  "rhythm": {
+    "label": "ritm",
+    "slots": {
+      "count": "notaların sayı",
+      "value": "nota dəyəri"
+    }
+  },
+  "backward": {
+    "label": "tərsinə"
+  },
+  "neighbour": {
+    "label": "qonşu",
+    "slots": {
+      "steps": "pillələr",
+      "value": "nota dəyəri"
+    }
+  },
+  "staccato-factor": {
+    "label": "staccato əmsalı"
+  },
+  "slur-factor": {
+    "label": "bağlı ifa əmsalı"
+  },
+  "set-default-instrument": {
+    "label": "standart musiqi alətini təyin et",
+    "slots": {
+      "instrument": "musiqi aləti"
+    }
+  },
+  "harmonic": {
+    "label": "harmonik",
+    "slots": {
+      "harmonic": "harmonik"
+    }
+  },
+  "tremolo": {
+    "slots": {
+      "depth": "dərinlik"
+    }
+  },
+  "chorus": {
+    "slots": {
+      "delay": "gecikmə (ms)",
+      "depth": "dərinlik"
+    }
+  },
+  "phaser": {
+    "slots": {
+      "octaves": "oktavalar",
+      "base": "əsas tezlik"
+    }
+  },
+  "scale-degree": {
+    "slots": {
+      "octave": "oktava"
+    }
+  },
+  "nth-modal-pitch": {
+    "label": "ladın n-ci səsinin yüksəkliyi",
+    "slots": {
+      "number": "ədəd",
+      "octave": "oktava"
+    }
+  },
+  "accidental": {
+    "label": "alterasiya işarəsi",
+    "slots": {
+      "accidental": "alterasiya işarəsi"
+    },
+    "options": {
+      "natural": "bekar ♮",
+      "sharp": "diyez ♯",
+      "flat": "bemol ♭",
+      "double-sharp": "ikiqat diyez 𝄪",
+      "double-flat": "ikiqat bemol 𝄫"
+    }
+  },
+  "scalar-transpose": {
+    "label": "Qamma üzrə transpozisiya et",
+    "slots": {
+      "steps": "pillələr"
+    }
+  },
+  "ratio-transpose": {
+    "label": "Nisbətlə transpozisiya et",
+    "slots": {
+      "ratio": "nisbət"
+    }
+  },
+  "set-octave": {
+    "slots": {
+      "octaves": "oktavalar"
+    }
+  },
+  "invert": {
+    "slots": {
+      "pitch": "səsin yüksəkliyi"
+    },
+    "options": {
+      "even": "cüt",
+      "odd": "tək",
+      "scalar": "qamma üzrə"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "Səsin yüksəkliyi nömrəsinin sürüşməsini təyin et",
+    "slots": {
+      "pitch": "səsin yüksəkliyi"
+    }
+  },
+  "number-to-pitch": {
+    "label": "ədədi səsin yüksəkliyinə çevir",
+    "slots": {
+      "number": "ədəd"
+    }
+  },
+  "number-to-octave": {
+    "label": "ədədi oktavaya çevir",
+    "slots": {
+      "number": "ədəd"
+    }
+  },
+  "y-to-pitch": {
+    "label": "y koordinatını səsin yüksəkliyinə çevir",
+    "slots": {
+      "y": "y koordinatı"
+    }
+  },
+  "pitch-to-hertz": {
+    "slots": {
+      "pitch": "səsin yüksəkliyi"
+    }
+  },
+  "delta-pitch": {
+    "label": "səsin yüksəkliyinin dəyişməsi"
+  },
+  "consonant-step-up": {
+    "label": "qamma üzrə yuxarı addım"
+  },
+  "consonant-step-down": {
+    "label": "qamma üzrə aşağı addım"
+  },
+  "define-mode": {
+    "label": "Ladı müəyyən et",
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "ratio-interval": {
+    "label": "nisbət intervalı",
+    "slots": {
+      "ratio": "nisbət"
+    }
+  },
+  "chord": {
+    "label": "akkord",
+    "slots": {
+      "chord": "akkord"
+    },
+    "options": {
+      "major": "major",
+      "minor": "minor",
+      "augmented": "artırılmış",
+      "diminished": "əskildilmiş",
+      "major-seventh": "böyük septakkord",
+      "minor-seventh": "kiçik septakkord",
+      "dominant-seventh": "dominant septakkord",
+      "minor-major-seventh": "minor major septakkordu",
+      "half-diminished-seventh": "yarım əskildilmiş septakkord"
+    }
+  },
+  "arpeggio": {
+    "label": "arpecio",
+    "slots": {
+      "chord": "akkord"
+    },
+    "options": {
+      "major": "major",
+      "minor": "minor",
+      "augmented": "artırılmış",
+      "diminished": "əskildilmiş",
+      "major-seventh": "böyük septakkord",
+      "minor-seventh": "kiçik septakkord",
+      "dominant-seventh": "dominant septakkord",
+      "minor-major-seventh": "minor major septakkordu",
+      "half-diminished-seventh": "yarım əskildilmiş septakkord"
+    }
+  },
+  "doubly": {
+    "label": "ikiqat",
+    "slots": {
+      "interval": "interval"
+    }
+  },
+  "set-temperament": {
+    "slots": {
+      "temperament": "temperasiya"
+    },
+    "options": {
+      "just": "xalis kökləmə",
+      "pythagorean": "Pifaqor",
+      "custom": "Fərdi"
+    }
+  },
+  "key": {
+    "label": "cari tonallıq"
+  },
+  "current-mode": {
+    "label": "cari lad"
+  },
+  "mode-length": {
+    "label": "ladın uzunluğu"
+  },
+  "interval-number": {
+    "label": "intervalın nömrəsi"
+  },
+  "current-interval": {
+    "label": "cari interval"
+  },
+  "temperament-length": {
+    "label": "kök sisteminin uzunluğu"
+  },
+  "bar-count": {
+    "label": "xanə sayı"
+  },
+  "on-strong-beat": {
+    "label": "güclü zərbdə",
+    "slots": {
+      "beat": "zərb",
+      "action": "İcra et"
+    }
+  },
+  "on-weak-beat": {
+    "label": "Zəif zərbdə icra et",
+    "slots": {
+      "action": "əməliyyat"
+    }
+  },
+  "tempo-for": {
+    "slots": {
+      "bpm": "dəqiqədə zərb sayı",
+      "beat-value": "zərb dəyəri"
+    }
+  },
+  "tempo": {
+    "label": "temp"
+  },
+  "beat-factor": {
+    "label": "zərb əmsalı"
+  },
+  "current-meter": {
+    "label": "cari metr"
+  },
+  "set-instrument-volume": {
+    "label": "Sintezatorun səs səviyyəsini təyin et",
+    "slots": {
+      "instrument": "musiqi aləti",
+      "volume": "səsin guruluğu"
+    }
+  },
+  "volume": {
+    "label": "ümumi səs səviyyəsi"
+  },
+  "instrument-volume": {
+    "label": "sintezatorun səs səviyyəsi",
+    "slots": {
+      "instrument": "musiqi aləti"
+    }
+  },
+  "semitone-neighbour": {
+    "slots": {
+      "value": "dəyər"
+    }
+  },
+  "simple-tuplet": {
+    "slots": {
+      "value": "dəyər"
+    }
+  },
+  "scalar-delta-pitch": {
+    "label": "səsin yüksəkliyinin qamma üzrə dəyişməsi"
+  },
+  "interval-name": {
+    "label": "interval",
+    "slots": {
+      "interval": "interval"
+    },
+    "options": {
+      "whole-tone": "bütöv ton",
+      "diminished-octave": "Əskildilmiş oktava",
+      "octave": "oktava"
+    }
+  }
+}

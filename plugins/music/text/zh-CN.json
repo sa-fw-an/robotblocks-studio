@@ -1,0 +1,562 @@
+{
+  "title": "音乐",
+  "palettes": {
+    "rhythm": "节奏",
+    "meter": "节拍",
+    "pitch": "音高",
+    "intervals": "音程",
+    "tone": "音调",
+    "ornament": "装饰音",
+    "volume": "音量"
+  },
+  "settings": {
+    "tempo": {
+      "label": "速度"
+    },
+    "meter": {
+      "label": "节拍"
+    },
+    "key": {
+      "label": "调"
+    },
+    "mode": {
+      "label": "调式",
+      "major": "大调音阶",
+      "minor": "小调音阶",
+      "dorian": "多利安调式",
+      "phrygian": "弗利几亚调式",
+      "lydian": "利底亚调式",
+      "mixolydian": "米克索利底亚调式",
+      "locrian": "洛克利亚调式",
+      "ionian": "艾奥尼安调式",
+      "aeolian": "伊奥利安调式",
+      "harmonic-major": "和声大调",
+      "natural-minor": "自然小调",
+      "harmonic-minor": "和声小调",
+      "melodic-minor": "旋律小调",
+      "jazz-minor": "爵士小调",
+      "arabic": "阿拉伯调式",
+      "byzantine": "拜占庭调式",
+      "enigmatic": "谜样调式",
+      "ethiopian": "埃塞俄比亚调式",
+      "geez": "geez",
+      "hindu": "印度调式",
+      "hungarian": "匈牙利调式",
+      "maqam": "maqam",
+      "romanian-minor": "罗马尼亚小调",
+      "spanish-gypsy": "西班牙吉普赛调式",
+      "octatonic": "八音阶",
+      "spanish": "西班牙调式",
+      "bebop": "bebop",
+      "diminished": "减音程",
+      "algerian": "algerian",
+      "chromatic": "半音阶",
+      "minor-blues": "小调布鲁斯",
+      "major-blues": "大调布鲁斯",
+      "whole-tone": "全音音阶",
+      "minor-pentatonic": "小调五声音阶",
+      "major-pentatonic": "大调五声音阶",
+      "chinese": "中国调式",
+      "egyptian": "埃及调式",
+      "hirajoshi": "平调式",
+      "in": "in",
+      "minyo": "民谣调式",
+      "fibonacci": "斐波那契",
+      "custom": "自定义"
+    },
+    "instrument": {
+      "label": "乐器"
+    },
+    "movable-do": {
+      "label": "可移调的Do"
+    },
+    "temperament": {
+      "label": "音律",
+      "just": "纯律",
+      "pythagorean": "毕达哥拉斯律",
+      "custom": "自定义"
+    }
+  },
+  "pitch-wheel": {
+    "label": "音高",
+    "name": "名称",
+    "octave": "八度"
+  },
+  "note-value-wheel": {
+    "label": "音符值",
+    "note": "音符",
+    "triplet": "三连音"
+  },
+  "note": {
+    "label": "音符",
+    "slots": {
+      "value": "值"
+    }
+  },
+  "rest": {
+    "label": "休止符"
+  },
+  "tie": {
+    "label": "连音"
+  },
+  "note-value": {
+    "label": "音符时值"
+  },
+  "set-tempo": {
+    "slots": {
+      "bpm": "每分钟节拍数",
+      "beat-value": "节拍值"
+    }
+  },
+  "master-tempo": {
+    "slots": {
+      "bpm": "每分钟节拍数",
+      "beat-value": "节拍值"
+    }
+  },
+  "set-meter": {
+    "slots": {
+      "value": "节拍值"
+    }
+  },
+  "on-every-beat": {
+    "label": "在每个拍子执行",
+    "slots": {
+      "action": "動作"
+    }
+  },
+  "on-every-note": {
+    "label": "在每个音符执行",
+    "slots": {
+      "action": "動作"
+    }
+  },
+  "beat-count": {
+    "label": "节拍计数"
+  },
+  "notes-played": {
+    "label": "演奏的音符数",
+    "slots": {
+      "value": "值"
+    }
+  },
+  "whole-notes-played": {
+    "label": "演奏的全音符数"
+  },
+  "pitch": {
+    "label": "音高",
+    "slots": {
+      "pitch": "音高"
+    }
+  },
+  "pitch-number": {
+    "label": "音高编号",
+    "slots": {
+      "number": "數字"
+    }
+  },
+  "hertz": {
+    "label": "赫兹",
+    "slots": {
+      "hz": "赫兹"
+    }
+  },
+  "sharp": {
+    "label": "升号 ♯"
+  },
+  "flat": {
+    "label": "降号 ♭"
+  },
+  "current-pitch": {
+    "label": "当前音高"
+  },
+  "pitch-as": {
+    "slots": {
+      "pitch": "音高"
+    },
+    "options": {
+      "hertz": "赫兹",
+      "pitch-number": "音高编号",
+      "alphabet": "字母表",
+      "letter-class": "字母类别",
+      "pitch-class": "音高类别",
+      "scalar-class": "标量类别",
+      "scale-degree": "音级",
+      "nth-degree": "第n度音",
+      "staff-y": "五线谱Y坐标",
+      "pitch-to-color": "音高到颜色",
+      "pitch-to-shade": "音高到阴影"
+    }
+  },
+  "set-key": {
+    "label": "设置调",
+    "slots": {
+      "key": "调",
+      "mode": "调式"
+    },
+    "options": {
+      "major": "大调音阶",
+      "minor": "小调音阶",
+      "dorian": "多利安调式",
+      "phrygian": "弗利几亚调式",
+      "lydian": "利底亚调式",
+      "mixolydian": "米克索利底亚调式",
+      "locrian": "洛克利亚调式",
+      "ionian": "艾奥尼安调式",
+      "aeolian": "伊奥利安调式",
+      "harmonic-major": "和声大调",
+      "natural-minor": "自然小调",
+      "harmonic-minor": "和声小调",
+      "melodic-minor": "旋律小调",
+      "jazz-minor": "爵士小调",
+      "arabic": "阿拉伯调式",
+      "byzantine": "拜占庭调式",
+      "enigmatic": "谜样调式",
+      "ethiopian": "埃塞俄比亚调式",
+      "geez": "geez",
+      "hindu": "印度调式",
+      "hungarian": "匈牙利调式",
+      "maqam": "maqam",
+      "romanian-minor": "罗马尼亚小调",
+      "spanish-gypsy": "西班牙吉普赛调式",
+      "octatonic": "八音阶",
+      "spanish": "西班牙调式",
+      "bebop": "bebop",
+      "diminished": "减音程",
+      "algerian": "algerian",
+      "chromatic": "半音阶",
+      "minor-blues": "小调布鲁斯",
+      "major-blues": "大调布鲁斯",
+      "whole-tone": "全音音阶",
+      "minor-pentatonic": "小调五声音阶",
+      "major-pentatonic": "大调五声音阶",
+      "chinese": "中国调式",
+      "egyptian": "埃及调式",
+      "hirajoshi": "平调式",
+      "in": "in",
+      "minyo": "民谣调式",
+      "fibonacci": "斐波那契",
+      "custom": "自定义"
+    }
+  },
+  "set-instrument": {
+    "label": "设置乐器",
+    "slots": {
+      "instrument": "乐器"
+    }
+  },
+  "vibrato": {
+    "label": "颤音",
+    "slots": {
+      "intensity": "强度",
+      "rate": "速率"
+    }
+  },
+  "set-volume": {
+    "slots": {
+      "volume": "音量"
+    }
+  },
+  "set-master-volume": {
+    "label": "设置主音量",
+    "slots": {
+      "volume": "音量"
+    }
+  },
+  "swing": {
+    "slots": {
+      "value": "音符时值"
+    }
+  },
+  "tuplet": {
+    "label": "复音符组",
+    "slots": {
+      "value": "值"
+    }
+  },
+  "rhythm": {
+    "label": "节奏",
+    "slots": {
+      "count": "音符数量",
+      "value": "音符时值"
+    }
+  },
+  "backward": {
+    "label": "后退"
+  },
+  "neighbour": {
+    "slots": {
+      "value": "音符时值"
+    }
+  },
+  "staccato-factor": {
+    "label": "断音因子"
+  },
+  "slur-factor": {
+    "label": "连音因子"
+  },
+  "set-default-instrument": {
+    "label": "设置默认乐器",
+    "slots": {
+      "instrument": "乐器"
+    }
+  },
+  "harmonic": {
+    "label": "谐波",
+    "slots": {
+      "harmonic": "谐波"
+    }
+  },
+  "tremolo": {
+    "slots": {
+      "depth": "深度"
+    }
+  },
+  "chorus": {
+    "slots": {
+      "delay": "延迟（毫秒）",
+      "depth": "深度"
+    }
+  },
+  "phaser": {
+    "slots": {
+      "octaves": "八度",
+      "base": "基频"
+    }
+  },
+  "scale-degree": {
+    "slots": {
+      "octave": "八度"
+    }
+  },
+  "nth-modal-pitch": {
+    "label": "第n阶音高",
+    "slots": {
+      "number": "數字",
+      "octave": "八度"
+    }
+  },
+  "accidental": {
+    "label": "意外音符",
+    "slots": {
+      "accidental": "意外音符"
+    },
+    "options": {
+      "natural": "还原音符 ♮",
+      "sharp": "升号 ♯",
+      "flat": "降号 ♭",
+      "double-sharp": "双升音符 𝄪",
+      "double-flat": "双降音符 𝄫"
+    }
+  },
+  "ratio-transpose": {
+    "label": "按比例移调",
+    "slots": {
+      "ratio": "比率"
+    }
+  },
+  "set-octave": {
+    "slots": {
+      "octaves": "八度"
+    }
+  },
+  "invert": {
+    "slots": {
+      "pitch": "音高"
+    },
+    "options": {
+      "even": "偶数",
+      "odd": "奇数",
+      "scalar": "标量"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "设置音高编号偏移",
+    "slots": {
+      "pitch": "音高"
+    }
+  },
+  "number-to-pitch": {
+    "label": "数字转音高",
+    "slots": {
+      "number": "數字"
+    }
+  },
+  "number-to-octave": {
+    "label": "数字转八度",
+    "slots": {
+      "number": "數字"
+    }
+  },
+  "y-to-pitch": {
+    "label": "y坐标转音高",
+    "slots": {
+      "y": "Y座標"
+    }
+  },
+  "pitch-to-hertz": {
+    "slots": {
+      "pitch": "音高"
+    }
+  },
+  "delta-pitch": {
+    "label": "音高变化"
+  },
+  "consonant-step-up": {
+    "label": "音阶上行"
+  },
+  "consonant-step-down": {
+    "label": "音阶下行"
+  },
+  "define-mode": {
+    "label": "定义调式",
+    "slots": {
+      "name": "名称"
+    }
+  },
+  "ratio-interval": {
+    "label": "比例音程",
+    "slots": {
+      "ratio": "比率"
+    }
+  },
+  "chord": {
+    "label": "和弦",
+    "slots": {
+      "chord": "和弦"
+    },
+    "options": {
+      "major": "大调音阶",
+      "minor": "小调音阶",
+      "augmented": "增音程",
+      "diminished": "减音程",
+      "major-seventh": "大七度",
+      "minor-seventh": "小七度",
+      "dominant-seventh": "属七度",
+      "minor-major-seventh": "小大七度",
+      "half-diminished-seventh": "半减七度"
+    }
+  },
+  "arpeggio": {
+    "label": "琶音",
+    "slots": {
+      "chord": "和弦"
+    },
+    "options": {
+      "major": "大调音阶",
+      "minor": "小调音阶",
+      "augmented": "增音程",
+      "diminished": "减音程",
+      "major-seventh": "大七度",
+      "minor-seventh": "小七度",
+      "dominant-seventh": "属七度",
+      "minor-major-seventh": "小大七度",
+      "half-diminished-seventh": "半减七度"
+    }
+  },
+  "doubly": {
+    "label": "双倍",
+    "slots": {
+      "interval": "音程"
+    }
+  },
+  "set-temperament": {
+    "slots": {
+      "temperament": "音律"
+    },
+    "options": {
+      "just": "纯律",
+      "pythagorean": "毕达哥拉斯律",
+      "custom": "自定义"
+    }
+  },
+  "key": {
+    "label": "当前调"
+  },
+  "current-mode": {
+    "label": "当前调式"
+  },
+  "mode-length": {
+    "label": "调式长度"
+  },
+  "interval-number": {
+    "label": "音程编号"
+  },
+  "current-interval": {
+    "label": "当前音程"
+  },
+  "temperament-length": {
+    "label": "音律长度"
+  },
+  "bar-count": {
+    "label": "小节数"
+  },
+  "on-strong-beat": {
+    "label": "在强拍执行",
+    "slots": {
+      "beat": "节拍",
+      "action": "执行"
+    }
+  },
+  "on-weak-beat": {
+    "label": "在弱拍执行",
+    "slots": {
+      "action": "動作"
+    }
+  },
+  "tempo-for": {
+    "slots": {
+      "bpm": "每分钟节拍数",
+      "beat-value": "节拍值"
+    }
+  },
+  "tempo": {
+    "label": "速度"
+  },
+  "beat-factor": {
+    "label": "节拍因子"
+  },
+  "current-meter": {
+    "label": "当前拍号"
+  },
+  "set-instrument-volume": {
+    "label": "设置合成器音量",
+    "slots": {
+      "instrument": "乐器",
+      "volume": "音量"
+    }
+  },
+  "volume": {
+    "label": "主音量"
+  },
+  "instrument-volume": {
+    "label": "合成器音量",
+    "slots": {
+      "instrument": "乐器"
+    }
+  },
+  "semitone-neighbour": {
+    "slots": {
+      "value": "值"
+    }
+  },
+  "simple-tuplet": {
+    "slots": {
+      "value": "值"
+    }
+  },
+  "scalar-delta-pitch": {
+    "label": "音阶音高变化"
+  },
+  "interval-name": {
+    "label": "音程",
+    "slots": {
+      "interval": "音程"
+    },
+    "options": {
+      "whole-tone": "全音音阶",
+      "diminished-octave": "减八度",
+      "octave": "八度"
+    }
+  }
+}

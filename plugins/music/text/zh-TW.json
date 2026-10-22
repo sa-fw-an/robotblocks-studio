@@ -1,0 +1,562 @@
+{
+  "title": "音樂",
+  "palettes": {
+    "rhythm": "韻律",
+    "meter": "儀表",
+    "pitch": "瀝青",
+    "intervals": "間隔",
+    "tone": "語氣",
+    "ornament": "裝飾品",
+    "volume": "體積"
+  },
+  "settings": {
+    "tempo": {
+      "label": "速度"
+    },
+    "meter": {
+      "label": "儀表"
+    },
+    "key": {
+      "label": "鑰匙"
+    },
+    "mode": {
+      "label": "模式",
+      "major": "主要的",
+      "minor": "次要的",
+      "dorian": "多里安",
+      "phrygian": "弗里吉亞語",
+      "lydian": "呂底亞",
+      "mixolydian": "混合呂底亞語",
+      "locrian": "洛克里安",
+      "ionian": "愛奧尼亞人",
+      "aeolian": "風成的",
+      "harmonic-major": "和聲大調",
+      "natural-minor": "自然小調",
+      "harmonic-minor": "和聲小調",
+      "melodic-minor": "旋律小調",
+      "jazz-minor": "爵士小調",
+      "arabic": "阿拉伯",
+      "byzantine": "拜占庭式的",
+      "enigmatic": "神秘的",
+      "ethiopian": "衣索比亞",
+      "geez": "哎呀",
+      "hindu": "印度教",
+      "hungarian": "匈牙利",
+      "maqam": "木卡姆",
+      "romanian-minor": "羅馬尼亞小調",
+      "spanish-gypsy": "西班牙吉普賽人",
+      "octatonic": "八音階",
+      "spanish": "西班牙語",
+      "bebop": "貝博普",
+      "diminished": "減少了",
+      "algerian": "阿爾及利亞的",
+      "chromatic": "半音階的",
+      "minor-blues": "小調布魯斯",
+      "major-blues": "大藍調",
+      "whole-tone": "全音",
+      "minor-pentatonic": "小調五聲音階",
+      "major-pentatonic": "大調五聲音階",
+      "chinese": "中國人",
+      "egyptian": "埃及人",
+      "hirajoshi": "平城",
+      "in": "在",
+      "minyo": "已婚",
+      "fibonacci": "斐波那契",
+      "custom": "風俗"
+    },
+    "instrument": {
+      "label": "樂器"
+    },
+    "movable-do": {
+      "label": "可動做"
+    },
+    "temperament": {
+      "label": "氣質",
+      "just": "只是語調",
+      "pythagorean": "畢達哥拉斯學派",
+      "custom": "風俗"
+    }
+  },
+  "pitch-wheel": {
+    "label": "瀝青",
+    "name": "姓名",
+    "octave": "八度"
+  },
+  "note-value-wheel": {
+    "label": "註釋值",
+    "note": "筆記",
+    "triplet": "三聯體"
+  },
+  "note": {
+    "label": "筆記",
+    "slots": {
+      "value": "值"
+    }
+  },
+  "rest": {
+    "label": "休息"
+  },
+  "tie": {
+    "label": "領帶"
+  },
+  "note-value": {
+    "label": "票據價值"
+  },
+  "set-tempo": {
+    "slots": {
+      "bpm": "每分鐘節拍數",
+      "beat-value": "節拍值"
+    }
+  },
+  "master-tempo": {
+    "slots": {
+      "bpm": "每分鐘節拍數",
+      "beat-value": "節拍值"
+    }
+  },
+  "set-meter": {
+    "slots": {
+      "value": "節拍值"
+    }
+  },
+  "on-every-beat": {
+    "label": "在每一個節拍上",
+    "slots": {
+      "action": "動作"
+    }
+  },
+  "on-every-note": {
+    "label": "在每一個音符上做",
+    "slots": {
+      "action": "動作"
+    }
+  },
+  "beat-count": {
+    "label": "節拍數"
+  },
+  "notes-played": {
+    "label": "演奏的音符",
+    "slots": {
+      "value": "值"
+    }
+  },
+  "whole-notes-played": {
+    "label": "演奏整個音符"
+  },
+  "pitch": {
+    "label": "瀝青",
+    "slots": {
+      "pitch": "瀝青"
+    }
+  },
+  "pitch-number": {
+    "label": "節數",
+    "slots": {
+      "number": "數字"
+    }
+  },
+  "hertz": {
+    "label": "赫茲",
+    "slots": {
+      "hz": "赫茲"
+    }
+  },
+  "sharp": {
+    "label": "鋒利的 ♯"
+  },
+  "flat": {
+    "label": "平坦的 ♭"
+  },
+  "current-pitch": {
+    "label": "目前音高"
+  },
+  "pitch-as": {
+    "slots": {
+      "pitch": "瀝青"
+    },
+    "options": {
+      "hertz": "赫茲",
+      "pitch-number": "節數",
+      "alphabet": "字母",
+      "letter-class": "字母類",
+      "pitch-class": "音級",
+      "scalar-class": "標量類",
+      "scale-degree": "規模度",
+      "nth-degree": "n級",
+      "staff-y": "那裡的工作人員",
+      "pitch-to-color": "音調到顏色",
+      "pitch-to-shade": "間距到陰影"
+    }
+  },
+  "set-key": {
+    "label": "設定鍵",
+    "slots": {
+      "key": "鑰匙",
+      "mode": "模式"
+    },
+    "options": {
+      "major": "主要的",
+      "minor": "次要的",
+      "dorian": "多里安",
+      "phrygian": "弗里吉亞語",
+      "lydian": "呂底亞",
+      "mixolydian": "混合呂底亞語",
+      "locrian": "洛克里安",
+      "ionian": "愛奧尼亞人",
+      "aeolian": "風成的",
+      "harmonic-major": "和聲大調",
+      "natural-minor": "自然小調",
+      "harmonic-minor": "和聲小調",
+      "melodic-minor": "旋律小調",
+      "jazz-minor": "爵士小調",
+      "arabic": "阿拉伯",
+      "byzantine": "拜占庭式的",
+      "enigmatic": "神秘的",
+      "ethiopian": "衣索比亞",
+      "geez": "哎呀",
+      "hindu": "印度教",
+      "hungarian": "匈牙利",
+      "maqam": "木卡姆",
+      "romanian-minor": "羅馬尼亞小調",
+      "spanish-gypsy": "西班牙吉普賽人",
+      "octatonic": "八音階",
+      "spanish": "西班牙語",
+      "bebop": "貝博普",
+      "diminished": "減少了",
+      "algerian": "阿爾及利亞的",
+      "chromatic": "半音階的",
+      "minor-blues": "小調布魯斯",
+      "major-blues": "大藍調",
+      "whole-tone": "全音",
+      "minor-pentatonic": "小調五聲音階",
+      "major-pentatonic": "大調五聲音階",
+      "chinese": "中國人",
+      "egyptian": "埃及人",
+      "hirajoshi": "平城",
+      "in": "在",
+      "minyo": "已婚",
+      "fibonacci": "斐波那契",
+      "custom": "風俗"
+    }
+  },
+  "set-instrument": {
+    "label": "設定儀器",
+    "slots": {
+      "instrument": "樂器"
+    }
+  },
+  "vibrato": {
+    "label": "顫音",
+    "slots": {
+      "intensity": "強度",
+      "rate": "速度"
+    }
+  },
+  "set-volume": {
+    "slots": {
+      "volume": "體積"
+    }
+  },
+  "set-master-volume": {
+    "label": "設定主音量",
+    "slots": {
+      "volume": "體積"
+    }
+  },
+  "swing": {
+    "slots": {
+      "value": "票據價值"
+    }
+  },
+  "tuplet": {
+    "label": "連音符",
+    "slots": {
+      "value": "值"
+    }
+  },
+  "rhythm": {
+    "label": "韻律",
+    "slots": {
+      "count": "筆記數量",
+      "value": "票據價值"
+    }
+  },
+  "backward": {
+    "label": "落後"
+  },
+  "neighbour": {
+    "slots": {
+      "value": "票據價值"
+    }
+  },
+  "staccato-factor": {
+    "label": "斷奏因子"
+  },
+  "slur-factor": {
+    "label": "模糊因素"
+  },
+  "set-default-instrument": {
+    "label": "設定默認儀器",
+    "slots": {
+      "instrument": "樂器"
+    }
+  },
+  "harmonic": {
+    "label": "諧波",
+    "slots": {
+      "harmonic": "諧波"
+    }
+  },
+  "tremolo": {
+    "slots": {
+      "depth": "深度"
+    }
+  },
+  "chorus": {
+    "slots": {
+      "delay": "延遲（毫秒）",
+      "depth": "深度"
+    }
+  },
+  "phaser": {
+    "slots": {
+      "octaves": "八度",
+      "base": "基頻"
+    }
+  },
+  "scale-degree": {
+    "slots": {
+      "octave": "八度"
+    }
+  },
+  "nth-modal-pitch": {
+    "label": "第 n 階模態音調",
+    "slots": {
+      "number": "數字",
+      "octave": "八度"
+    }
+  },
+  "accidental": {
+    "label": "偶然",
+    "slots": {
+      "accidental": "偶然"
+    },
+    "options": {
+      "natural": "自然的 ♮",
+      "sharp": "鋒利的 ♯",
+      "flat": "平坦的 ♭",
+      "double-sharp": "雙尖 𝄪",
+      "double-flat": "雙平 𝄫"
+    }
+  },
+  "ratio-transpose": {
+    "label": "按比例轉置",
+    "slots": {
+      "ratio": "比率"
+    }
+  },
+  "set-octave": {
+    "slots": {
+      "octaves": "八度"
+    }
+  },
+  "invert": {
+    "slots": {
+      "pitch": "瀝青"
+    },
+    "options": {
+      "even": "甚至",
+      "odd": "奇怪的",
+      "scalar": "標量"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "設定節距數偏移",
+    "slots": {
+      "pitch": "瀝青"
+    }
+  },
+  "number-to-pitch": {
+    "label": "投球數",
+    "slots": {
+      "number": "數字"
+    }
+  },
+  "number-to-octave": {
+    "label": "數字到八度",
+    "slots": {
+      "number": "數字"
+    }
+  },
+  "y-to-pitch": {
+    "label": "y 俯仰",
+    "slots": {
+      "y": "Y座標"
+    }
+  },
+  "pitch-to-hertz": {
+    "slots": {
+      "pitch": "瀝青"
+    }
+  },
+  "delta-pitch": {
+    "label": "音高變化"
+  },
+  "consonant-step-up": {
+    "label": "標量步進"
+  },
+  "consonant-step-down": {
+    "label": "標量下降"
+  },
+  "define-mode": {
+    "label": "定義模式",
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "ratio-interval": {
+    "label": "比率區間",
+    "slots": {
+      "ratio": "比率"
+    }
+  },
+  "chord": {
+    "label": "弦",
+    "slots": {
+      "chord": "弦"
+    },
+    "options": {
+      "major": "主要的",
+      "minor": "次要的",
+      "augmented": "增強的",
+      "diminished": "減少了",
+      "major-seventh": "大七號",
+      "minor-seventh": "小七度",
+      "dominant-seventh": "主導的第七名",
+      "minor-major-seventh": "小調大調第七",
+      "half-diminished-seventh": "減半7號"
+    }
+  },
+  "arpeggio": {
+    "label": "琶音",
+    "slots": {
+      "chord": "弦"
+    },
+    "options": {
+      "major": "主要的",
+      "minor": "次要的",
+      "augmented": "增強的",
+      "diminished": "減少了",
+      "major-seventh": "大七號",
+      "minor-seventh": "小七度",
+      "dominant-seventh": "主導的第七名",
+      "minor-major-seventh": "小調大調第七",
+      "half-diminished-seventh": "減半7號"
+    }
+  },
+  "doubly": {
+    "label": "雙重地",
+    "slots": {
+      "interval": "間隔"
+    }
+  },
+  "set-temperament": {
+    "slots": {
+      "temperament": "氣質"
+    },
+    "options": {
+      "just": "只是語調",
+      "pythagorean": "畢達哥拉斯學派",
+      "custom": "風俗"
+    }
+  },
+  "key": {
+    "label": "當前鍵"
+  },
+  "current-mode": {
+    "label": "目前模式"
+  },
+  "mode-length": {
+    "label": "模式長度"
+  },
+  "interval-number": {
+    "label": "間隔數"
+  },
+  "current-interval": {
+    "label": "目前間隔"
+  },
+  "temperament-length": {
+    "label": "音律長度"
+  },
+  "bar-count": {
+    "label": "測量計數"
+  },
+  "on-strong-beat": {
+    "label": "強節奏",
+    "slots": {
+      "beat": "打",
+      "action": "做"
+    }
+  },
+  "on-weak-beat": {
+    "label": "弱拍做",
+    "slots": {
+      "action": "動作"
+    }
+  },
+  "tempo-for": {
+    "slots": {
+      "bpm": "每分鐘節拍數",
+      "beat-value": "節拍值"
+    }
+  },
+  "tempo": {
+    "label": "速度"
+  },
+  "beat-factor": {
+    "label": "節拍因子"
+  },
+  "current-meter": {
+    "label": "電流表"
+  },
+  "set-instrument-volume": {
+    "label": "設定合成器音量",
+    "slots": {
+      "instrument": "樂器",
+      "volume": "體積"
+    }
+  },
+  "volume": {
+    "label": "主音量"
+  },
+  "instrument-volume": {
+    "label": "合成音量",
+    "slots": {
+      "instrument": "樂器"
+    }
+  },
+  "semitone-neighbour": {
+    "slots": {
+      "value": "值"
+    }
+  },
+  "simple-tuplet": {
+    "slots": {
+      "value": "值"
+    }
+  },
+  "scalar-delta-pitch": {
+    "label": "音調的標量變化"
+  },
+  "interval-name": {
+    "label": "間隔",
+    "slots": {
+      "interval": "間隔"
+    },
+    "options": {
+      "whole-tone": "全音",
+      "diminished-octave": "減八度",
+      "octave": "八度"
+    }
+  }
+}
