@@ -1,0 +1,40 @@
+# rhythm-maker plugin
+
+The Rhythm Maker tool, from v3's `widgets/rhythmruler.js`. One ruler for each drum: split its pieces, join them, make them rests or tap a rhythm into them, hear it, and save it as blocks.
+
+The `rhythm-maker` block sits in the Tools palette. Clicking it opens the rulers, set up by the blocks in its mouth: each `drums.set-drum` makes a ruler, as long as the `music.rhythm` blocks inside it. Without any, v3's defaults fill in: a snare drum ruler and a kick drum ruler, each one whole note.
+
+A click on a piece does what the mode says:
+
+- **Split**: cuts it into equal parts (2 unless the number box says otherwise, up to 128);
+- **Join**: ties it to the next piece;
+- **Rest**: makes it silent, or sounding again;
+- **Tap**: counts in four hits, then splits it where you tap it, rounded to 1/16 notes.
+
+Undo takes back the tool's own changes. Saving writes one edit step, so one undo in the workspace takes it all back:
+
+- **Save rhythms**: one action of `music.rhythm` blocks, merged from every ruler;
+- **Save drum machine**: an action for each ruler, of `music.note` blocks holding its drum or a rest, with `logic.repeat` around pieces in a row that are alike.
+
+The parts, each in its own file:
+
+- `rulers.ts`: the ruler model, plain data and plain functions;
+- `read-setup.ts`: the tool block's blocks into rulers;
+- `write-blocks.ts`: the rulers into one edit step;
+- `playback.ts`: the preview, through the `sound` service;
+- `tools/`: the window's view.
+
+## Needs
+
+- `tools`: its block sits in the Tools palette.
+- `sound`: the preview plays through `hitNow`.
+- `music`, `drums`: the saved blocks are rhythm, note and drum blocks.
+- `logic`: the saved blocks are in `logic.action`s, with `logic.repeat`.
+
+## Services it gives
+
+None.
+
+## Messages it sends
+
+None.
