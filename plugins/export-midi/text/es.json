@@ -1,0 +1,5 @@
+{
+  "title": "Exportar MIDI",
+  "description": "Guarda las notas que toca tu programa como un archivo MIDI, para otros programas de música.",
+  "label": "Archivo MIDI"
+}
