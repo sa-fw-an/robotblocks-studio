@@ -1,0 +1,70 @@
+{
+  "palettes": {
+    "drum": "ढोल"
+  },
+  "sounds": {
+    "kick": "किक ड्रम",
+    "snare": "स्नेयर ड्रम",
+    "tom": "टॉम टॉम",
+    "floor-tom": "फ्लोर टॉम",
+    "bass-drum": "बेस ड्रम",
+    "cup-drum": "कप ड्रम",
+    "darbuka-drum": "दरबूका ड्रम",
+    "taiko": "ताइको",
+    "hi-hat": "हाई हैट",
+    "ride-bell": "राइड बेल",
+    "cow-bell": "काउ बेल",
+    "triangle-bell": "त्रिकोण बेल",
+    "finger-cymbals": "फिंगर सिम्बल्स",
+    "chime": "चाइम",
+    "gong": "गॉंग",
+    "clang": "क्लैंग",
+    "crash": "क्रैश",
+    "bottle": "बॉटल",
+    "clap": "क्लैप",
+    "slap": "स्लैप",
+    "splash": "स्प्लैश",
+    "bubbles": "बबल्स",
+    "raindrop": "रेनड्रॉप",
+    "cat": "बिल्ली",
+    "cricket": "क्रिकेट",
+    "dog": "कुत्ता",
+    "duck": "बतख"
+  },
+  "play-drum": {
+    "label": "ढोल",
+    "slots": {
+      "drum": "ढोल"
+    }
+  },
+  "set-drum": {
+    "label": "ड्रम सेट करें",
+    "slots": {
+      "drum": "ढोल"
+    }
+  },
+  "play-effect": {
+    "label": "ध्वनि प्रभाव",
+    "slots": {
+      "effect": "प्रभाव"
+    }
+  },
+  "play-noise": {
+    "label": "शोर",
+    "slots": {
+      "noise": "शोर"
+    },
+    "options": {
+      "white-noise": "व्हाइट नॉइज़",
+      "pink-noise": "पिंक नॉइज़",
+      "brown-noise": "ब्राउन नॉइज़"
+    }
+  },
+  "set-drum-volume": {
+    "label": "ड्रम वॉल्यूम सेट करें",
+    "slots": {
+      "drum": "ढोल",
+      "volume": "आवृत्ति"
+    }
+  }
+}

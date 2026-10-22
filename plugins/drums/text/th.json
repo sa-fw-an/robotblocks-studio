@@ -1,0 +1,70 @@
+{
+  "palettes": {
+    "drum": "กลอง"
+  },
+  "sounds": {
+    "kick": "เตะกลอง",
+    "snare": "กลองสแนร์",
+    "tom": "ว่างเปล่า",
+    "floor-tom": "ทอมชั้น",
+    "bass-drum": "กลองเบส",
+    "cup-drum": "ถ้วยกลอง",
+    "darbuka-drum": "กลองดาร์บูก้า",
+    "taiko": "ไทโกะ",
+    "hi-hat": "สวัสดีหมวก",
+    "ride-bell": "ขี่ระฆัง",
+    "cow-bell": "ระฆังวัว",
+    "triangle-bell": "ระฆังสามเหลี่ยม",
+    "finger-cymbals": "ฉิ่งนิ้ว",
+    "chime": "ตีระฆัง",
+    "gong": "ฆ้อง",
+    "clang": "เสียงดังกราว",
+    "crash": "ชน",
+    "bottle": "ขวด",
+    "clap": "ตบมือ",
+    "slap": "ตบ",
+    "splash": "สาด",
+    "bubbles": "ฟองอากาศ",
+    "raindrop": "น้ำฝน",
+    "cat": "แมว",
+    "cricket": "คริกเก็ต",
+    "dog": "สุนัข",
+    "duck": "เป็ด"
+  },
+  "play-drum": {
+    "label": "กลอง",
+    "slots": {
+      "drum": "กลอง"
+    }
+  },
+  "set-drum": {
+    "label": "ตั้งกลอง",
+    "slots": {
+      "drum": "กลอง"
+    }
+  },
+  "play-effect": {
+    "label": "เอฟเฟกต์เสียง",
+    "slots": {
+      "effect": "ผล"
+    }
+  },
+  "play-noise": {
+    "label": "เสียงรบกวน",
+    "slots": {
+      "noise": "เสียงรบกวน"
+    },
+    "options": {
+      "white-noise": "เสียงสีขาว",
+      "pink-noise": "เสียงสีชมพู",
+      "brown-noise": "เสียงสีน้ำตาล"
+    }
+  },
+  "set-drum-volume": {
+    "label": "ตั้งระดับเสียงของดรัม",
+    "slots": {
+      "drum": "กลอง",
+      "volume": "ปริมาณ"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "palettes": {
+    "drum": "Angu’atarara"
+  },
+  "sounds": {
+    "kick": "kick tambor rehegua",
+    "snare": "mbaraka ñuhã rehegua",
+    "tom": "vacío vacío",
+    "floor-tom": "tom tom yvy atã pegua",
+    "bass-drum": "tambor bajo rehegua",
+    "cup-drum": "mba’yru mbaraka",
+    "darbuka-drum": "darbuka mbaraka",
+    "taiko": "taiko",
+    "hi-hat": "hi sombrero",
+    "ride-bell": "montaña campana rehegua",
+    "cow-bell": "vaka campana",
+    "triangle-bell": "campana triángulo rehegua",
+    "finger-cymbals": "castañuelas",
+    "chime": "chime",
+    "gong": "gong",
+    "clang": "sunu",
+    "crash": "ombeti",
+    "bottle": "liméta",
+    "clap": "popete",
+    "slap": "tovapete",
+    "splash": "hypyi",
+    "bubbles": "tyjúi",
+    "raindrop": "ama gota",
+    "cat": "mbarakaja",
+    "cricket": "kyju",
+    "dog": "jagua",
+    "duck": "ype"
+  },
+  "play-drum": {
+    "label": "angu’atarara",
+    "slots": {
+      "drum": "angu’atarara"
+    }
+  },
+  "set-drum": {
+    "label": "emoĩ angu’atarara",
+    "slots": {
+      "drum": "angu’atarara"
+    }
+  },
+  "play-effect": {
+    "label": "efecto sonoro rehegua",
+    "slots": {
+      "effect": "hahykuere"
+    }
+  },
+  "play-noise": {
+    "label": "tyapu",
+    "slots": {
+      "noise": "tyapu"
+    },
+    "options": {
+      "white-noise": "tyapu morotĩ",
+      "pink-noise": "ruido rosa rehegua",
+      "brown-noise": "ruido marrón rehegua"
+    }
+  },
+  "set-drum-volume": {
+    "label": "omohenda volumen tambor rehegua",
+    "slots": {
+      "drum": "angu’atarara",
+      "volume": "tuichakue"
+    }
+  }
+}

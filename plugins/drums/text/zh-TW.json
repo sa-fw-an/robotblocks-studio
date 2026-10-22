@@ -1,0 +1,70 @@
+{
+  "palettes": {
+    "drum": "鼓"
+  },
+  "sounds": {
+    "kick": "底鼓",
+    "snare": "小鼓",
+    "tom": "空 空",
+    "floor-tom": "地板湯姆",
+    "bass-drum": "低音鼓",
+    "cup-drum": "杯鼓",
+    "darbuka-drum": "達爾布卡鼓",
+    "taiko": "太鼓",
+    "hi-hat": "嗨帽",
+    "ride-bell": "騎鈴",
+    "cow-bell": "牛鈴",
+    "triangle-bell": "三角鈴",
+    "finger-cymbals": "指鈸",
+    "chime": "鐘聲",
+    "gong": "鑼",
+    "clang": "鐺",
+    "crash": "碰撞",
+    "bottle": "瓶子",
+    "clap": "拍",
+    "slap": "拍擊",
+    "splash": "濺",
+    "bubbles": "氣泡",
+    "raindrop": "雨滴",
+    "cat": "貓",
+    "cricket": "蟋蟀",
+    "dog": "狗",
+    "duck": "鴨子"
+  },
+  "play-drum": {
+    "label": "鼓",
+    "slots": {
+      "drum": "鼓"
+    }
+  },
+  "set-drum": {
+    "label": "設定鼓",
+    "slots": {
+      "drum": "鼓"
+    }
+  },
+  "play-effect": {
+    "label": "音效",
+    "slots": {
+      "effect": "影響"
+    }
+  },
+  "play-noise": {
+    "label": "噪音",
+    "slots": {
+      "noise": "噪音"
+    },
+    "options": {
+      "white-noise": "白噪音",
+      "pink-noise": "粉紅噪音",
+      "brown-noise": "棕色噪音"
+    }
+  },
+  "set-drum-volume": {
+    "label": "設定鼓音量",
+    "slots": {
+      "drum": "鼓",
+      "volume": "體積"
+    }
+  }
+}

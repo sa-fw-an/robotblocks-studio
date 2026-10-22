@@ -1,0 +1,70 @@
+{
+  "palettes": {
+    "drum": "பறை"
+  },
+  "sounds": {
+    "kick": "உதை பறை",
+    "snare": "செண்டை மேளம்",
+    "tom": "காலி காலி",
+    "floor-tom": "தரை டாம்",
+    "bass-drum": "பாஸ் டிரம்",
+    "cup-drum": "கப் டிரம்",
+    "darbuka-drum": "தர்புகா பறை",
+    "taiko": "டைகோ",
+    "hi-hat": "ஹாய் தொப்பி",
+    "ride-bell": "சவாரி மணி",
+    "cow-bell": "மாட்டு மணி",
+    "triangle-bell": "முக்கோண மணி",
+    "finger-cymbals": "விரல் சங்குகள்",
+    "chime": "ஓசை",
+    "gong": "காங்",
+    "clang": "கணகண வென்ற சப்தம்",
+    "crash": "விபத்து",
+    "bottle": "பாட்டில்",
+    "clap": "கைதட்டல்",
+    "slap": "அறைதல்",
+    "splash": "தெறித்தல்",
+    "bubbles": "குமிழ்கள்",
+    "raindrop": "மழைத்துளி",
+    "cat": "பூனை",
+    "cricket": "கிரிக்கெட்",
+    "dog": "நாய்",
+    "duck": "வாத்து"
+  },
+  "play-drum": {
+    "label": "பறை",
+    "slots": {
+      "drum": "பறை"
+    }
+  },
+  "set-drum": {
+    "label": "செட் டிரம்",
+    "slots": {
+      "drum": "பறை"
+    }
+  },
+  "play-effect": {
+    "label": "ஒலி விளைவு",
+    "slots": {
+      "effect": "விளைவு"
+    }
+  },
+  "play-noise": {
+    "label": "சத்தம்",
+    "slots": {
+      "noise": "சத்தம்"
+    },
+    "options": {
+      "white-noise": "வெள்ளை சத்தம்",
+      "pink-noise": "இளஞ்சிவப்பு சத்தம்",
+      "brown-noise": "பழுப்பு சத்தம்"
+    }
+  },
+  "set-drum-volume": {
+    "label": "டிரம் தொகுதி அமைக்க",
+    "slots": {
+      "drum": "பறை",
+      "volume": "தொகுதி"
+    }
+  }
+}

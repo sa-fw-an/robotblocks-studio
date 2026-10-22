@@ -1,0 +1,70 @@
+{
+  "palettes": {
+    "drum": "Drum"
+  },
+  "sounds": {
+    "kick": "gbaa drum",
+    "snare": "ịgbà ọnyà",
+    "tom": "efu efu",
+    "floor-tom": "n'ala tom",
+    "bass-drum": "bass drum",
+    "cup-drum": "iko drum",
+    "darbuka-drum": "drum drum",
+    "taiko": "taiko",
+    "hi-hat": "ndewo okpu",
+    "ride-bell": "gbaa mgbịrịgba",
+    "cow-bell": "mgbịrịgba ehi",
+    "triangle-bell": "mgbịrịgba triangle",
+    "finger-cymbals": "ájà mkpịsị aka",
+    "chime": "chime",
+    "gong": "gong",
+    "clang": "agba",
+    "crash": "okuku",
+    "bottle": "karama",
+    "clap": "kụọ aka",
+    "slap": "tie aka",
+    "splash": "ifesa",
+    "bubbles": "afụ",
+    "raindrop": "mmiri ozuzo",
+    "cat": "pusi",
+    "cricket": "cricket",
+    "dog": "nkịta",
+    "duck": "ọbọgwụ"
+  },
+  "play-drum": {
+    "label": "drum",
+    "slots": {
+      "drum": "drum"
+    }
+  },
+  "set-drum": {
+    "label": "tọọ ilu",
+    "slots": {
+      "drum": "drum"
+    }
+  },
+  "play-effect": {
+    "label": "mmetụta ụda",
+    "slots": {
+      "effect": "mmetụta"
+    }
+  },
+  "play-noise": {
+    "label": "mkpọtụ",
+    "slots": {
+      "noise": "mkpọtụ"
+    },
+    "options": {
+      "white-noise": "mkpọtụ ọcha",
+      "pink-noise": "ụda pink",
+      "brown-noise": "mkpọtụ aja aja"
+    }
+  },
+  "set-drum-volume": {
+    "label": "tọọ olu ilu",
+    "slots": {
+      "drum": "drum",
+      "volume": "olu"
+    }
+  }
+}
