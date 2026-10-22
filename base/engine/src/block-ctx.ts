@@ -3,6 +3,8 @@ import type {
   BlockId,
   MayPause,
   PlainObject,
+  PlainValue,
+  PluginApi,
   PluginMemory,
   ServiceName,
   Signal,
@@ -73,21 +75,34 @@ function startHelperOrThread(
 
 type ThreadControls = Pick<
   BlockCtx,
-  'send' | 'trigger' | 'findStacks' | 'startThread' | 'stopThread'
+  'send' | 'sendFrom' | 'trigger' | 'findStacks' | 'startThread' | 'stopThread'
 >;
+
+function sendOnThread(
+  state: EngineState,
+  thread: Thread,
+  plugin: string,
+  message: { name: string; data: PlainValue },
+): void {
+  const sender = state.plugins.find((candidate) => candidate.name === plugin);
+  checkCanSend(plugin, message.name, sender?.contents.messages);
+  state.sendMessage({ sender: plugin, ...message, runTime: thread.time, thread: thread.info.id });
+}
+
+// Each plugin gets its own api object, so the api says which plugin is sending (03 §4.3).
+function ownerOfApi(state: EngineState, api: PluginApi): string {
+  const owner = state.plugins.find((plugin) => state.apiFor(plugin.name) === api);
+  if (owner === undefined) throw new Error('This api is not the api of a plugin that is on');
+  return owner.name;
+}
 
 function makeThreadControls(state: EngineState, thread: Thread, plugin: string): ThreadControls {
   return {
     send: (name, data) => {
-      const sender = state.plugins.find((candidate) => candidate.name === plugin);
-      checkCanSend(plugin, name, sender?.contents.messages);
-      state.sendMessage({
-        sender: plugin,
-        name,
-        data,
-        runTime: thread.time,
-        thread: thread.info.id,
-      });
+      sendOnThread(state, thread, plugin, { name, data });
+    },
+    sendFrom: (api, name, data) => {
+      sendOnThread(state, thread, ownerOfApi(state, api), { name, data });
     },
     trigger: (name, data) =>
       startTriggeredStacks(state, name, data, { time: thread.time, starter: thread }).map(
