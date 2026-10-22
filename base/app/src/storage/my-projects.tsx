@@ -15,7 +15,7 @@ export type MyProjectsProps = {
   storage: ProjectStorage;
   findText: FindText;
   announcer: Pick<Announcer, 'announce'>;
-  /** Called after a project opens, with what the open check found, for the open report (05 §6). */
+  /** Called after a project opens or a new one starts, with what the open check found (05 §6). */
   onOpened: (problems: OpenProblem[]) => void;
 };
 
@@ -96,19 +96,31 @@ function ProjectList(props: {
   );
 }
 
+// A new project counts as opened too, so whoever showed My Projects can close it.
+function openingActions({ storage, onOpened }: MyProjectsProps, attempt: Attempt) {
+  return {
+    openAndReport: (open: () => Promise<OpenProblem[]>) =>
+      attempt(async () => {
+        onOpened(await open());
+      }),
+    startNewProject: () =>
+      attempt(async () => {
+        await storage.newProject();
+        onOpened([]);
+      }),
+  };
+}
+
 /** The My Projects screen: projects stored in this browser, with new, open, rename, delete and backups (09 §5, 05 §11.2). */
 export function MyProjects(props: MyProjectsProps) {
-  const { storage, findText, onOpened } = props;
+  const { storage, findText } = props;
   const { projects, pendingChoice, problemText, choose, attempt } = useMyProjects(props);
+  const { openAndReport, startNewProject } = openingActions(props, attempt);
   const headingId = useId();
-  const openAndReport = (open: () => Promise<OpenProblem[]>) =>
-    attempt(async () => {
-      onOpened(await open());
-    });
   return (
     <section aria-labelledby={headingId}>
       <h2 id={headingId}>{findText('storage.myProjects')}</h2>
-      <button type="button" onClick={() => void attempt(() => storage.newProject())}>
+      <button type="button" onClick={() => void startNewProject()}>
         {findText('storage.newProject')}
       </button>
       <FileButton
