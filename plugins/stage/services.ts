@@ -37,6 +37,21 @@ export type StageSprite = {
   size: number;
 };
 
+/** What the stage records in a headless render instead of drawing, by booking name, so exporters see the same picture as live play (07 §13.2). */
+export type StageBookings = {
+  'stage.drawing': StageDrawing;
+  'stage.sprite': { id: string; sprite: StageSprite };
+  'stage.spriteHidden': { id: string };
+  'stage.background': StageColor;
+  // `none`, `cartesian` or `polar`.
+  'stage.grid': string;
+  // How far the view moved, in stage units.
+  'stage.scroll': StagePoint;
+};
+
+/** The name of one booking the stage records. */
+export type StageBookingName = keyof StageBookings;
+
 /** The edges of the stage, in stage units. */
 export type StageEdges = { left: number; right: number; top: number; bottom: number };
 

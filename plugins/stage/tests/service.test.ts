@@ -95,6 +95,30 @@ test('a headless run books nothing', async () => {
   expect(world.bookings).toEqual([]);
 });
 
+test('a headless render records every picture change as data, and books nothing', async () => {
+  const world = await startStageWorld();
+  await world.playAgain(true);
+  world.render.isOn = true;
+  const black = { hue: 0, shade: 0, grey: 0 };
+
+  world.service.draw(0.5, LINE);
+  world.service.showSprite(0.5, 'stack-1', SPRITE);
+  world.service.hideSprite(1, 'stack-1');
+  world.service.setBackground(1, black);
+  world.service.showGrid(1, 'polar');
+  world.service.scroll(2, { x: 10, y: 0 });
+
+  expect(world.bookings).toEqual([]);
+  expect(world.render.recorded).toEqual([
+    { name: 'stage.drawing', runTime: 0.5, data: LINE },
+    { name: 'stage.sprite', runTime: 0.5, data: { id: 'stack-1', sprite: SPRITE } },
+    { name: 'stage.spriteHidden', runTime: 1, data: { id: 'stack-1' } },
+    { name: 'stage.background', runTime: 1, data: black },
+    { name: 'stage.grid', runTime: 1, data: 'polar' },
+    { name: 'stage.scroll', runTime: 2, data: { x: 10, y: 0 } },
+  ]);
+});
+
 test('the service reads colours the same way the colour slot does', async () => {
   const world = await startStageWorld();
 

@@ -1,6 +1,6 @@
-import type { PluginApi } from '@rbs/plugin-api';
+import type { PlainValue, PluginApi } from '@rbs/plugin-api';
 import { readColor } from './color-reading';
-import type { StageColor, StagePoint, StageService } from './services';
+import type { StageBookingName, StageColor, StagePoint, StageService } from './services';
 import {
   addDrawing,
   makePicture,
@@ -30,7 +30,8 @@ export type Stage = {
   headless: { middle: StagePoint } | null;
 };
 
-type Book = (at: number, show: () => void) => void;
+// In a headless render the booking is recorded as data instead; on screen `show` runs when due (07 §5, §13.2).
+type Book = (at: number, booking: [StageBookingName, PlainValue], show: () => void) => void;
 
 // A piece's view and the run hooks get only the plugin's `api`, so each stage is found by it (09 §3.1).
 const stages = new WeakMap<PluginApi, Stage>();
@@ -39,17 +40,17 @@ function makeSharedPart(stage: Stage, book: Book): StageService {
   const picture = stage.picture;
   return {
     draw: (at, drawing) => {
-      book(at, () => {
+      book(at, ['stage.drawing', drawing], () => {
         addDrawing(picture, drawing);
       });
     },
     showSprite: (at, id, sprite) => {
-      book(at, () => {
+      book(at, ['stage.sprite', { id, sprite }], () => {
         placeSprite(picture, id, sprite);
       });
     },
     hideSprite: (at, id) => {
-      book(at, () => {
+      book(at, ['stage.spriteHidden', { id }], () => {
         removeSprite(picture, id);
       });
     },
@@ -60,33 +61,36 @@ function makeSharedPart(stage: Stage, book: Book): StageService {
 
 function makeService(api: PluginApi, stage: Stage): StageBlocksService {
   // Every picture change is booked at its run time, never drawn now (07 §5).
-  const book: Book = (at, show) => {
-    if (stage.headless === null) api.time.bookVisual(at, show);
+  const book: Book = (at, [name, data], show) => {
+    if (api.engine.isRendering()) api.engine.record(name, at, data);
+    else if (stage.headless === null) api.time.bookVisual(at, show);
   };
   const picture = stage.picture;
   return {
     ...makeSharedPart(stage, book),
     setBackground: (at, color) => {
-      book(at, () => {
+      book(at, ['stage.background', color], () => {
         setBackground(picture, color);
       });
     },
     showGrid: (at, grid) => {
-      book(at, () => {
+      book(at, ['stage.grid', grid], () => {
         setGrid(picture, grid);
       });
     },
     scroll: (at, by) => {
       const headless = stage.headless;
-      if (headless !== null) {
-        headless.middle = { x: headless.middle.x + by.x, y: headless.middle.y + by.y };
+      if (headless === null) {
+        const middle = { x: stage.middle.x + by.x, y: stage.middle.y + by.y };
+        stage.middle = middle;
+        book(at, ['stage.scroll', by], () => {
+          setMiddle(picture, middle);
+        });
         return;
       }
-      const middle = { x: stage.middle.x + by.x, y: stage.middle.y + by.y };
-      stage.middle = middle;
-      book(at, () => {
-        setMiddle(picture, middle);
-      });
+      // A headless run moves only its own middle, so the screen stays as it was (06 §16).
+      headless.middle = { x: headless.middle.x + by.x, y: headless.middle.y + by.y };
+      if (api.engine.isRendering()) api.engine.record('stage.scroll', at, by);
     },
   };
 }
