@@ -186,6 +186,35 @@ test('sharp mi is fa, as v3 respells a moved pitch', () => {
   expect(world.sent[0]?.data).toMatchObject({ pitches: ['fa 4'] });
 });
 
+test('scalar step outside a note steps from sol 4 every time, as v3 does', () => {
+  const world = makeFakeWorld();
+
+  runBlock(stepPitch, world, { steps: 1 });
+  runBlock(stepPitch, world, { steps: 1 });
+
+  expect(world.sent.map((sent) => sent.data)).toMatchObject([
+    { pitches: ['la 4'] },
+    { pitches: ['la 4'] },
+  ]);
+});
+
+test('the last pitch is the first pitch of the last note played, as v3 keeps it', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([pitch, { pitch: 'do 4' }], [pitch, { pitch: 'mi 4' }]),
+      mouthOf([stepPitch, { steps: 1 }], [stepPitch, { steps: 2 }]),
+    ],
+  });
+
+  runBlock(note, world, { value: '1/4' });
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.sent.map((sent) => sent.data)).toMatchObject([
+    { pitches: ['do 4', 'mi 4'] },
+    { pitches: ['re 4', 'mi 4'] },
+  ]);
+});
+
 test('scalar step moves along the scale from the last pitch: one step up from sol is la', () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([pitch, { pitch: SOL_4 }]), mouthOf([stepPitch, { steps: 1 }])],

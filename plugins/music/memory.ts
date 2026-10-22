@@ -25,6 +25,8 @@ export type NoteBeingBuilt = {
   neighbours: SoundingPitch[];
   // Inside `arpeggio`, the pitches for each note of the chord, played one after another.
   arpeggio: NoteBeingBuilt[];
+  // The first pitch added, which becomes the thread's last pitch when the note plays, as in v3.
+  firstPitch: PitchValue | null;
 };
 
 /** A helper thread to start at a run time while a note plays: an "on every beat" or "on every note" action (11 §5.5). */
@@ -110,6 +112,7 @@ export type MusicThreadMemory = {
   // Scale steps each added pitch is also played at, from `scalar-interval`.
   intervals: number[];
   building: NoteBeingBuilt | null;
+  // The first pitch of the last note played, and of the note before it (v3 lastNotePlayed, previousNotePlayed).
   lastPitch: PitchValue | null;
   // The value of the last note this thread played, after swing and tie, which `note-value` gives outside a note, as in v3.
   lastNoteValue: Fraction | null;

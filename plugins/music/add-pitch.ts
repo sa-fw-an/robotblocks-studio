@@ -123,8 +123,7 @@ export function addPitch(
     thread.definingMode.push(semitone);
     return;
   }
-  thread.pitchBeforeLast = thread.lastPitch;
-  thread.lastPitch = changed;
+  note.firstPitch ??= changed;
   if (thread.arpeggio.length === 0) {
     addChangedPitch(thread, note, changed, tuning);
     return;
@@ -136,6 +135,7 @@ export function addPitch(
       drums: [],
       neighbours: [],
       arpeggio: [],
+      firstPitch: null,
     };
     note.arpeggio[index] = part;
     addChangedPitch(thread, part, chordPitch(changed, chordNote, tuning), tuning);

@@ -14,7 +14,15 @@ const LONE_NOTE_VALUE = makeFraction(1, 4);
 
 /** A note of this value with nothing in it yet. */
 export function emptyNote(value: Fraction): NoteBeingBuilt {
-  return { value, beforeSwing: value, pitches: [], drums: [], neighbours: [], arpeggio: [] };
+  return {
+    value,
+    beforeSwing: value,
+    pitches: [],
+    drums: [],
+    neighbours: [],
+    arpeggio: [],
+    firstPitch: null,
+  };
 }
 
 /** An empty note of this value, made longer or shorter by the dots, tuplets and swing around it. */
@@ -46,10 +54,17 @@ function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
   yield* waitThroughNote(player.ctx, note);
 }
 
+// As in v3, a note with no pitch, like a rest, makes the pitch before the last one the same as the last one.
+function rememberPitch(thread: MusicThreadMemory, built: NoteBeingBuilt): void {
+  thread.pitchBeforeLast = thread.lastPitch;
+  thread.lastPitch = built.firstPitch ?? thread.lastPitch;
+}
+
 /** Books a built note at this thread's exact time, says it played, and waits until it ends (11 §5.5). */
 export function* playNote(player: Player, built: NoteBeingBuilt): MayPause<void> {
   const thread = player.ctx.memory(musicMemory);
   for (let copy = 0; copy < thread.copies; copy++) {
+    rememberPitch(thread, built);
     for (const chordPart of arpeggioParts(thread, built)) {
       const heard = isSkipped(thread) ? silenced(chordPart) : chordPart;
       yield* playPlanned(player, planNote(player, heard));
@@ -63,6 +78,7 @@ export function* playSecondsNote(
   built: NoteBeingBuilt,
   seconds: number,
 ): MayPause<void> {
+  rememberPitch(player.ctx.memory(musicMemory), built);
   yield* playPlanned(player, planSecondsNote(player, built, seconds));
 }
 
