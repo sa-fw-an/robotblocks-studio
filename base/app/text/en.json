@@ -76,6 +76,9 @@
     "languageName": "English",
     "direction": "ltr",
     "palettesButton": "Palettes",
+    "paletteWidth": "Palette bar width",
+    "hidePalettes": "Hide palettes",
+    "showPalettes": "Show palettes",
     "phone": {
       "bar": "Views",
       "views": "Main area",

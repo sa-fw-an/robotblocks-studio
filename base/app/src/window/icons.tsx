@@ -16,6 +16,9 @@ const ICON_PATHS = {
   leaveFullScreen: 'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5',
   hide: 'M5 12h14',
   palettes: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  // A side bar with an arrow that folds it away, or brings it back.
+  hidePalettes: 'M4 5h16v14H4zM9 5v14M16 9.5 13.5 12l2.5 2.5',
+  showPalettes: 'M4 5h16v14H4zM9 5v14M13.5 9.5 16 12l-2.5 2.5',
   blocks: 'M4 5h10v5H4zM4 14h16v5H4z',
   stage: 'M3 5h18v14H3zM7 15l3-4 3 3 2-2 3 3',
   panels: 'M3 4h18v16H3zM15 4v16',

@@ -60,7 +60,9 @@
 
 /* Icons that point a way flip in right to left; Play and Step don't (09 §9.5). */
 [dir='rtl'] .rbs-icon-undo,
-[dir='rtl'] .rbs-icon-redo {
+[dir='rtl'] .rbs-icon-redo,
+[dir='rtl'] .rbs-icon-hidePalettes,
+[dir='rtl'] .rbs-icon-showPalettes {
   transform: scaleX(-1);
 }
 

@@ -12,7 +12,8 @@ function pointAt(ring: Ring, radius: number, angle: number): string {
   return `${x.toFixed(2)} ${y.toFixed(2)}`;
 }
 
-function wedgeAngles(index: number, count: number): { start: number; end: number } {
+/** Where one of `count` equal wedges starts and ends, in radians, clockwise from the top. */
+export function wedgeAngles(index: number, count: number): { start: number; end: number } {
   const span = Math.min((2 * Math.PI) / count, LONGEST_SPAN);
   const start = START_ANGLE + index * span;
   return { start, end: start + span };
