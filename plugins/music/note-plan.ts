@@ -15,7 +15,15 @@ const HIGHEST_VOLUME = 100;
 
 type NoteSounds = Pick<
   PlannedNote,
-  'pitches' | 'drums' | 'instrument' | 'volume' | 'drumVolumes' | 'vibrato' | 'effects' | 'glide'
+  | 'pitches'
+  | 'drums'
+  | 'instrument'
+  | 'volume'
+  | 'drumVolumes'
+  | 'pan'
+  | 'vibrato'
+  | 'effects'
+  | 'glide'
 >;
 
 function soundLength(thread: MusicThreadMemory, bpm: number, noteSeconds: number): number {
@@ -52,14 +60,22 @@ function glideOf(
   return { fromRatio: fromHz / first.hz, seconds: secondsFor(glide.length, bpm) };
 }
 
+// Each drum plays at its own volume from `set-drum-volume`, else at the thread's volume (11 §5.6).
+function drumVolumesOf(thread: MusicThreadMemory, drums: readonly string[], volume: number) {
+  return Object.fromEntries(drums.map((drum) => [drum, thread.drumVolumes[drum] ?? volume]));
+}
+
 function soundsOf(player: Player, thread: MusicThreadMemory, built: NoteBeingBuilt, bpm: number) {
   const pitches = built.pitches.filter(({ hz }) => hz >= LOWEST_HEARD_HZ && hz <= HIGHEST_HEARD_HZ);
+  const instrument = instrumentOf(player.settings, thread);
+  const volume = takeVolume(thread);
   const sounds: NoteSounds = {
     pitches,
     drums: built.drums,
-    instrument: instrumentOf(player.settings, thread),
-    volume: takeVolume(thread),
-    drumVolumes: { ...thread.drumVolumes },
+    instrument,
+    volume: thread.instrumentVolumes[instrument] ?? volume,
+    drumVolumes: drumVolumesOf(thread, built.drums, volume),
+    pan: thread.pan,
     vibrato: vibratoOf(thread, bpm),
     effects: thread.effects,
     glide: glideOf(thread, bpm, pitches),
