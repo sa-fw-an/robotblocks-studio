@@ -1,0 +1,122 @@
+{
+  "palettes": {
+    "graphics": "گرافکس",
+    "pen": "قلم"
+  },
+  "set-xy": {
+    "label": "xy سیٹ کریں۔",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "arc": {
+    "label": "قوس",
+    "slots": {
+      "angle": "زاویہ",
+      "radius": "رداس"
+    }
+  },
+  "bezier": {
+    "label": "bezier",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-1": {
+    "label": "کنٹرول پوائنٹ 1",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-2": {
+    "label": "کنٹرول پوائنٹ 2",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "clear": {
+    "label": "صاف"
+  },
+  "wrap": {
+    "label": "لپیٹ",
+    "slots": {
+      "mode": "لپیٹ"
+    },
+    "options": {
+      "off": "آف"
+    }
+  },
+  "x": {
+    "label": "x"
+  },
+  "y": {
+    "label": "y"
+  },
+  "heading": {
+    "label": "سرخی"
+  },
+  "pen-up": {
+    "label": "قلم اٹھاو"
+  },
+  "pen-down": {
+    "label": "قلم نیچے"
+  },
+  "set-pen-size": {
+    "label": "قلم کا سائز مقرر کریں",
+    "slots": {
+      "size": "سائز"
+    }
+  },
+  "set-color": {
+    "label": "رنگ مقرر کریں",
+    "slots": {
+      "color": "رنگ"
+    }
+  },
+  "set-shade": {
+    "label": "سایہ مقرر کریں",
+    "slots": {
+      "shade": "سایہ"
+    }
+  },
+  "set-grey": {
+    "label": "سرمئی سیٹ کریں",
+    "slots": {
+      "grey": "سرمئی"
+    }
+  },
+  "fill": {
+    "label": "بھرنا"
+  },
+  "hollow-line": {
+    "label": "کھوکھلی لائن"
+  },
+  "set-font": {
+    "label": "فونٹ سیٹ کریں",
+    "slots": {
+      "font": "فونٹ"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "متن",
+      "size": "سائز"
+    }
+  },
+  "color": {
+    "label": "رنگ"
+  },
+  "shade": {
+    "label": "سایہ"
+  },
+  "grey": {
+    "label": "سرمئی"
+  },
+  "pen-size": {
+    "label": "قلم کا سائز"
+  }
+}

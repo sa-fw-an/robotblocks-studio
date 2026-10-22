@@ -1,0 +1,122 @@
+{
+  "palettes": {
+    "graphics": "Graphismes",
+    "pen": "Stylo"
+  },
+  "set-xy": {
+    "label": "fixer xy",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "arc": {
+    "label": "arc",
+    "slots": {
+      "angle": "angle",
+      "radius": "rayon"
+    }
+  },
+  "bezier": {
+    "label": "bezier",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-1": {
+    "label": "point de contrôle 1",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-2": {
+    "label": "point de contrôle 2",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "clear": {
+    "label": "Effacer"
+  },
+  "wrap": {
+    "label": "envelopper",
+    "slots": {
+      "mode": "envelopper"
+    },
+    "options": {
+      "off": "arrêt"
+    }
+  },
+  "x": {
+    "label": "x"
+  },
+  "y": {
+    "label": "y"
+  },
+  "heading": {
+    "label": "le cap"
+  },
+  "pen-up": {
+    "label": "crayon levé"
+  },
+  "pen-down": {
+    "label": "crayon abaissé"
+  },
+  "set-pen-size": {
+    "label": "fixe l'épaisseur du crayon",
+    "slots": {
+      "size": "taille"
+    }
+  },
+  "set-color": {
+    "label": "fixer la couleur",
+    "slots": {
+      "color": "la couleur"
+    }
+  },
+  "set-shade": {
+    "label": "fixer l'ombre",
+    "slots": {
+      "shade": "l'ombre"
+    }
+  },
+  "set-grey": {
+    "label": "fixer gris",
+    "slots": {
+      "grey": "gris"
+    }
+  },
+  "fill": {
+    "label": "remplir"
+  },
+  "hollow-line": {
+    "label": "ligne creuse"
+  },
+  "set-font": {
+    "label": "définir la police",
+    "slots": {
+      "font": "police"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "texte",
+      "size": "taille"
+    }
+  },
+  "color": {
+    "label": "la couleur"
+  },
+  "shade": {
+    "label": "l'ombre"
+  },
+  "grey": {
+    "label": "gris"
+  },
+  "pen-size": {
+    "label": "épaisseur du trait"
+  }
+}

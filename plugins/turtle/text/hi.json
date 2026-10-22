@@ -1,0 +1,122 @@
+{
+  "palettes": {
+    "graphics": "ग्राफिक्स",
+    "pen": "क़लम"
+  },
+  "set-xy": {
+    "label": "xy सेट करें",
+    "slots": {
+      "x": "एक्स",
+      "y": "वाई"
+    }
+  },
+  "arc": {
+    "label": "चाप",
+    "slots": {
+      "angle": "कोण",
+      "radius": "त्रिज्या"
+    }
+  },
+  "bezier": {
+    "label": "बेज़ियर",
+    "slots": {
+      "x": "एक्स",
+      "y": "वाई"
+    }
+  },
+  "control-point-1": {
+    "label": "नियंत्रण बिंदु 1",
+    "slots": {
+      "x": "एक्स",
+      "y": "वाई"
+    }
+  },
+  "control-point-2": {
+    "label": "नियंत्रण बिंदु 2",
+    "slots": {
+      "x": "एक्स",
+      "y": "वाई"
+    }
+  },
+  "clear": {
+    "label": "हटाएं"
+  },
+  "wrap": {
+    "label": "लपेटें",
+    "slots": {
+      "mode": "लपेटें"
+    },
+    "options": {
+      "off": "ऑफ"
+    }
+  },
+  "x": {
+    "label": "एक्स"
+  },
+  "y": {
+    "label": "वाई"
+  },
+  "heading": {
+    "label": "शीर्षक"
+  },
+  "pen-up": {
+    "label": "पेन ऊपर"
+  },
+  "pen-down": {
+    "label": "पेन नीचे"
+  },
+  "set-pen-size": {
+    "label": "पेन आकार सेट करें",
+    "slots": {
+      "size": "आकार"
+    }
+  },
+  "set-color": {
+    "label": "रंग सेट करें",
+    "slots": {
+      "color": "रंग"
+    }
+  },
+  "set-shade": {
+    "label": "छाया सेट करें",
+    "slots": {
+      "shade": "छाया"
+    }
+  },
+  "set-grey": {
+    "label": "ग्रे सेट करें",
+    "slots": {
+      "grey": "ग्रे"
+    }
+  },
+  "fill": {
+    "label": "भरें"
+  },
+  "hollow-line": {
+    "label": "होलो रेखा"
+  },
+  "set-font": {
+    "label": "फॉन्ट सेट करें",
+    "slots": {
+      "font": "फ़ॉन्ट"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "पाठ",
+      "size": "आकार"
+    }
+  },
+  "color": {
+    "label": "रंग"
+  },
+  "shade": {
+    "label": "छाया"
+  },
+  "grey": {
+    "label": "ग्रे"
+  },
+  "pen-size": {
+    "label": "पेन आकार"
+  }
+}

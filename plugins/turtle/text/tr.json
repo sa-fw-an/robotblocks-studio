@@ -1,0 +1,122 @@
+{
+  "palettes": {
+    "graphics": "Grafik",
+    "pen": "Kalem"
+  },
+  "set-xy": {
+    "label": "xy'yi ayarla",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "arc": {
+    "label": "yay",
+    "slots": {
+      "angle": "açı",
+      "radius": "yarıçap"
+    }
+  },
+  "bezier": {
+    "label": "bezier",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-1": {
+    "label": "kontrol noktası 1",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-2": {
+    "label": "kontrol noktası 2",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "clear": {
+    "label": "Temizle"
+  },
+  "wrap": {
+    "label": "sarma",
+    "slots": {
+      "mode": "sarma"
+    },
+    "options": {
+      "off": "kapalı"
+    }
+  },
+  "x": {
+    "label": "x"
+  },
+  "y": {
+    "label": "y"
+  },
+  "heading": {
+    "label": "başlık"
+  },
+  "pen-up": {
+    "label": "kalem yukarı"
+  },
+  "pen-down": {
+    "label": "kalem aşağı"
+  },
+  "set-pen-size": {
+    "label": "kalem boyutunu ayarla",
+    "slots": {
+      "size": "boyut"
+    }
+  },
+  "set-color": {
+    "label": "renk ayarla",
+    "slots": {
+      "color": "renk"
+    }
+  },
+  "set-shade": {
+    "label": "gölge ayarla",
+    "slots": {
+      "shade": "gölge"
+    }
+  },
+  "set-grey": {
+    "label": "griyi ayarla",
+    "slots": {
+      "grey": "gri"
+    }
+  },
+  "fill": {
+    "label": "doldur"
+  },
+  "hollow-line": {
+    "label": "içi boş çizgi"
+  },
+  "set-font": {
+    "label": "yazı tipini ayarla",
+    "slots": {
+      "font": "yazı tipi"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "metin",
+      "size": "boyut"
+    }
+  },
+  "color": {
+    "label": "renk"
+  },
+  "shade": {
+    "label": "gölge"
+  },
+  "grey": {
+    "label": "gri"
+  },
+  "pen-size": {
+    "label": "kalem boyutu"
+  }
+}
