@@ -39,12 +39,19 @@ function vibratoOf(thread: MusicThreadMemory, bpm: number): PlannedNote['vibrato
   return { depth: thread.vibrato.intensity, rateHz: 1 / secondsFor(thread.vibrato.rate, bpm) };
 }
 
-// A crescendo makes each note louder (or softer) than the one before it (11 §5.5).
-function takeVolume(thread: MusicThreadMemory): number {
-  const volume = thread.volume;
-  const next = volume + thread.crescendo;
-  thread.volume = Math.min(Math.max(next, LOWEST_VOLUME), HIGHEST_VOLUME);
-  return volume;
+function changedVolume(volume: number, change: number): number {
+  return Math.min(Math.max(volume + change, LOWEST_VOLUME), HIGHEST_VOLUME);
+}
+
+// A crescendo makes each note louder (or softer) than the one before it, every instrument's and drum's volume too, as in v3.
+function stepCrescendo(thread: MusicThreadMemory): void {
+  const change = thread.crescendo;
+  if (change === 0) return;
+  thread.volume = changedVolume(thread.volume, change);
+  for (const volumes of [thread.instrumentVolumes, thread.drumVolumes]) {
+    for (const name of Object.keys(volumes))
+      volumes[name] = changedVolume(volumes[name] ?? 0, change);
+  }
 }
 
 // Inside a glide, each note slides in from the first pitch of the note before it, as in v3.
@@ -70,7 +77,7 @@ function drumVolumesOf(thread: MusicThreadMemory, drums: readonly string[], volu
 function soundsOf(player: Player, thread: MusicThreadMemory, built: NoteBeingBuilt, bpm: number) {
   const pitches = built.pitches.filter(({ hz }) => hz >= LOWEST_HEARD_HZ && hz <= HIGHEST_HEARD_HZ);
   const instrument = instrumentOf(player.settings, thread);
-  const volume = takeVolume(thread);
+  const volume = thread.volume;
   const sounds: NoteSounds = {
     pitches,
     drums: built.drums,
@@ -82,6 +89,7 @@ function soundsOf(player: Player, thread: MusicThreadMemory, built: NoteBeingBui
     effects: thread.effects,
     glide: glideOf(thread, bpm, pitches),
   };
+  stepCrescendo(thread);
   return sounds;
 }
 

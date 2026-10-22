@@ -1,10 +1,12 @@
 import { expect, test } from 'vitest';
 import crescendo from '../blocks/crescendo';
+import decrescendo from '../blocks/decrescendo';
 import movableDo from '../blocks/movable-do';
 import note from '../blocks/note';
 import pitch from '../blocks/pitch';
 import scalarInterval from '../blocks/scalar-interval';
 import setInstrument from '../blocks/set-instrument';
+import setInstrumentVolume from '../blocks/set-instrument-volume';
 import setKey from '../blocks/set-key';
 import setMasterVolume from '../blocks/set-master-volume';
 import setVolume from '../blocks/set-volume';
@@ -113,6 +115,38 @@ test('crescendo makes each note louder than the one before, and a negative chang
 
   expect(louder.sound.notes.map((booking) => booking.volume)).toEqual([50, 60, 70]);
   expect(softer.sound.notes.map((booking) => booking.volume)).toEqual([50, 0]);
+});
+
+test('after a crescendo the volume goes back to what it was before, as in v3', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([pitch, { pitch: SOL_4 }], [pitch, { pitch: SOL_4 }])],
+  });
+
+  runBlock(crescendo, world, { change: 10 });
+  runBlock(pitch, world, { pitch: SOL_4 });
+
+  expect(world.sound.notes.map((booking) => booking.volume)).toEqual([50, 60, 50]);
+});
+
+test('crescendo also makes an instrument with its own volume louder each note, as in v3', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([pitch, { pitch: SOL_4 }], [pitch, { pitch: SOL_4 }])],
+  });
+  runBlock(setInstrumentVolume, world, { instrument: 'sound.electronic-synth', volume: 30 });
+
+  runBlock(crescendo, world, { change: 10 });
+
+  expect(world.sound.notes.map((booking) => booking.volume)).toEqual([30, 40]);
+});
+
+test('decrescendo makes each note softer than the one before, like v3 decrescendo', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([pitch, { pitch: SOL_4 }], [pitch, { pitch: SOL_4 }])],
+  });
+
+  runBlock(decrescendo, world, { change: 5 });
+
+  expect(world.sound.notes.map((booking) => booking.volume)).toEqual([50, 45]);
 });
 
 test('master volume sets the volume of every sound from this thread time on', () => {

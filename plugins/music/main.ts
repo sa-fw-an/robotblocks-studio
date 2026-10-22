@@ -60,6 +60,7 @@ import staccatoBlock from './blocks/staccato';
 import slurBlock from './blocks/slur';
 import setVolumeBlock from './blocks/set-volume';
 import crescendoBlock from './blocks/crescendo';
+import decrescendoBlock from './blocks/decrescendo';
 import setMasterVolumeBlock from './blocks/set-master-volume';
 import multiplyNoteValueBlock from './blocks/multiply-note-value';
 import swingBlock from './blocks/swing';
@@ -164,6 +165,7 @@ export default definePlugin({
     slurBlock,
     setVolumeBlock,
     crescendoBlock,
+    decrescendoBlock,
     setMasterVolumeBlock,
     multiplyNoteValueBlock,
     swingBlock,
