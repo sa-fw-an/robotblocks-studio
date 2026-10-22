@@ -23,9 +23,10 @@ export const SHIPPED_PRESETS: readonly Preset[] = Object.values(presetFiles)
   .map((fileText) => readPresetFile(fileText))
   .toSorted(byShippedOrder);
 
-/** The shipped preset with this id, or the default one if no preset has it (03 §10.2). */
-export function findPreset(id: string): Preset {
-  const preset = SHIPPED_PRESETS.find((candidate) => candidate.id === id);
+/** The preset with this id, opened from a file or shipped, or the default one if no preset has it (03 §10.2). */
+export function findPreset(id: string, customPresets: readonly Preset[]): Preset {
+  const all = [...customPresets, ...SHIPPED_PRESETS];
+  const preset = all.find((candidate) => candidate.id === id);
   const fallback = SHIPPED_PRESETS.find((candidate) => candidate.id === DEFAULT_PRESET_ID);
   if (preset !== undefined) return preset;
   if (fallback === undefined) throw new Error(`The ${DEFAULT_PRESET_ID} preset did not ship`);

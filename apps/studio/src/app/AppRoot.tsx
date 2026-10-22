@@ -42,6 +42,7 @@ import { PRESET_WORDS } from '../presets/preset-words';
 import { snapshotKernel } from './kernel-snapshot';
 import type { KernelSnapshot } from './kernel-snapshot';
 import type { LanguageWords } from './language-words';
+import { makePresetActions } from './custom-presets';
 import { Notices } from './Notices';
 import type { OtherTabWarning } from './other-tab-warning';
 import type { PluginOffer } from './plugin-offer';
@@ -212,6 +213,7 @@ type JoinedWindowProps = {
 function JoinedWindow(props: JoinedWindowProps): ReactNode {
   const { parts, set, findText, editor } = props;
   const { storage } = parts;
+  const presets = useMemo(() => makePresetActions(parts.pluginSet), [parts]);
   return (
     <AppWindow
       kernel={props.kernel}
@@ -234,6 +236,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       workspace={<Workspace editor={editor} />}
       isDragging={useIsDragging(parts)}
       toolStore={parts.toolStore}
+      presets={presets}
     />
   );
 }

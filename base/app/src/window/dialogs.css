@@ -107,3 +107,21 @@
   font-size: 0.875em;
   letter-spacing: 0.01em;
 }
+
+/* Saving or opening a preset: a label above each field, one field per row. */
+.rbs-preset-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.rbs-preset-form input:not([type='file']) {
+  width: 100%;
+  min-height: var(--rbs-touch);
+  padding: 0 0.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+}

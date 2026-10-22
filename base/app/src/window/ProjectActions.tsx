@@ -7,6 +7,8 @@ import type { FindText } from '../find-text';
 import { downloadProject, MyProjects } from '../storage/index';
 import type { ProjectStorage } from '../storage/index';
 import { ExamplesList } from './ExamplesList';
+import { OpenPresetForm, SavePresetForm } from './PresetForms';
+import type { PresetActions } from './PresetForms';
 import type { ExampleProject } from './ExamplesList';
 import { ToolsList } from '../tools/ToolsList';
 import { ShortcutsDialog } from './ShortcutsDialog';
@@ -24,10 +26,20 @@ export type ProjectActionsProps = {
   // Export… lists the plugins' exporters; Tools… lists their tools (09 §6, §7).
   exportParts: ExportParts;
   openTool: (tool: string) => void;
+  // Teachers save the plugins that are on as a preset file, and students open it (03 §11.5).
+  presets: PresetActions;
 };
 
 // The dialogs the project actions open over Settings.
-type OpenDialog = 'myProjects' | 'examples' | 'shortcuts' | 'export' | 'tools' | undefined;
+type OpenDialog =
+  | 'myProjects'
+  | 'examples'
+  | 'shortcuts'
+  | 'export'
+  | 'tools'
+  | 'savePreset'
+  | 'openPreset'
+  | undefined;
 
 type ProjectAction = { words: string; act: () => void };
 
@@ -77,6 +89,8 @@ function listActions(props: ProjectActionsProps, openDialog: (dialog: OpenDialog
         props.openPlugins();
       },
     },
+    { words: findText('window.project.savePreset'), act: opens('savePreset') },
+    { words: findText('window.project.openPreset'), act: opens('openPreset') },
     { words: findText('window.project.shortcuts'), act: opens('shortcuts') },
   ];
 }
@@ -141,6 +155,32 @@ function ToolsDialog(props: ProjectDialogProps) {
   );
 }
 
+// Switching to an opened preset closes the dialog and Settings, so the rebuilt app is in view.
+function PresetDialog(props: ProjectDialogProps) {
+  const { findText, presets } = props;
+  const isSaving = props.dialog === 'savePreset';
+  return (
+    <WindowDialog
+      title={findText(isSaving ? 'window.presets.saveTitle' : 'window.presets.openTitle')}
+      closeLabel={findText('window.presets.close')}
+      close={props.close}
+    >
+      {isSaving ? (
+        <SavePresetForm presets={presets} findText={findText} />
+      ) : (
+        <OpenPresetForm
+          presets={presets}
+          findText={findText}
+          onSwitched={() => {
+            props.close();
+            props.closeSettings();
+          }}
+        />
+      )}
+    </WindowDialog>
+  );
+}
+
 // Escape or Close shuts only the dialog, not Settings (09 §7.1).
 function ProjectDialog(props: ProjectDialogProps) {
   const { findText, close } = props;
@@ -148,6 +188,9 @@ function ProjectDialog(props: ProjectDialogProps) {
   if (props.dialog === 'examples') return <ExamplesDialog {...props} />;
   if (props.dialog === 'export') return <ExportDialog {...props} />;
   if (props.dialog === 'tools') return <ToolsDialog {...props} />;
+  if (props.dialog === 'savePreset' || props.dialog === 'openPreset') {
+    return <PresetDialog {...props} />;
+  }
   if (props.dialog === undefined) return null;
   return (
     <WindowDialog

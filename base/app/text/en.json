@@ -189,7 +189,9 @@
       "plugins": "Plugins and presets…",
       "shortcuts": "Keyboard shortcuts",
       "export": "Export…",
-      "tools": "Tools…"
+      "tools": "Tools…",
+      "savePreset": "Save as preset…",
+      "openPreset": "Open preset…"
     },
     "examples": {
       "title": "Examples",
@@ -282,6 +284,21 @@
     "toolsList": {
       "title": "Tools",
       "close": "Close Tools"
+    },
+    "presets": {
+      "saveTitle": "Save as preset",
+      "openTitle": "Open preset",
+      "close": "Close",
+      "saveIntro": "Saves the plugins that are on now as a preset file you can share with your class.",
+      "nameLabel": "Preset name",
+      "save": "Save preset",
+      "untitled": "My preset",
+      "saved": "{name} is saved. Share the file with your class.",
+      "fileLabel": "Preset file",
+      "notPreset": "This isn't a preset file.",
+      "switchQuestion": "Switch to {name}? Your project stays open.",
+      "switchYes": "Switch",
+      "switchNo": "Cancel"
     }
   },
   "storage": {

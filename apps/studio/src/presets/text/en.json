@@ -10,5 +10,8 @@
   "art": {
     "name": "Art",
     "about": "For drawing and maths, with no sound."
+  },
+  "custom": {
+    "about": "Opened from a preset file."
   }
 }
