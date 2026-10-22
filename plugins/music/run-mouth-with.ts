@@ -17,11 +17,17 @@ export function* runMouthWith<Field extends keyof MusicThreadMemory>(
   return signal;
 }
 
-/** Runs a Holder's mouth with one more sound effect on every note inside, after the effects already there. */
+// v3 chains the effects in this order, and keeps only the innermost of each kind (v3 synthutils.js).
+const EFFECT_ORDER: readonly SoundEffect['kind'][] = ['distortion', 'tremolo', 'phaser', 'chorus'];
+
+/** Runs a Holder's mouth with this sound effect on every note inside, in place of one of the same kind. */
 export function* runMouthWithEffect(
   ctx: BlockCtx,
   effect: SoundEffect,
 ): MayPause<Signal | undefined> {
-  const effects = [...ctx.memory(musicMemory).effects, effect];
+  const others = ctx.memory(musicMemory).effects.filter((other) => other.kind !== effect.kind);
+  const effects = [...others, effect].toSorted(
+    (first, second) => EFFECT_ORDER.indexOf(first.kind) - EFFECT_ORDER.indexOf(second.kind),
+  );
   return yield* runMouthWith(ctx, 'effects', effects);
 }
