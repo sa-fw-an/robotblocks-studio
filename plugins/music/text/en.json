@@ -743,5 +743,29 @@
       "action": "action"
     },
     "help": "Runs the action at the start of every beat except beat 1, and except beats an on strong beat block has picked."
+  },
+  "tempo-for": {
+    "label": "tempo for",
+    "slots": {
+      "bpm": "beats per minute",
+      "beat-value": "beat value"
+    },
+    "help": "The notes inside play at this tempo. After them, this turtle goes back to its tempo before."
+  },
+  "free-time": {
+    "label": "free time",
+    "help": "Kept so Music Blocks projects open. Notes always keep exact time here, so the blocks inside play as usual."
+  },
+  "tempo": {
+    "label": "tempo",
+    "help": "How fast this turtle plays now, in quarter notes per minute."
+  },
+  "beat-factor": {
+    "label": "beat factor",
+    "help": "How many beats the note this block is inside lasts: a 1/8 note in 4/4 is 1/2 a beat."
+  },
+  "current-meter": {
+    "label": "current meter",
+    "help": "This turtle's meter, like 4/4 or 3/4."
   }
 }
