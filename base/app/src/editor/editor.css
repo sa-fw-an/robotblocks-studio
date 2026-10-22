@@ -97,10 +97,23 @@
 .rbs-value-box span {
   position: relative;
   display: block;
-  padding-left: 12px;
+  padding-inline-start: 12px;
   line-height: 31.5px;
   text-align: center;
   white-space: nowrap;
+  /* Numbers, fractions and note names read left to right in every language; words keep their own way (08 §4.3). */
+  unicode-bidi: plaintext;
+}
+
+/* Right to left, the workspace and the palette blocks are mirrored: shapes, places and slots (08 §4.3).
+   Their words are flipped back, so they still read. The drag ghost mirrors itself in drag-ghost.tsx. */
+[dir='rtl'] .rbs-surface,
+[dir='rtl'] .rbs-palette-block,
+[dir='rtl'] .rbs-block .rbs-block-label,
+[dir='rtl'] .rbs-block .rbs-slot-name,
+[dir='rtl'] .rbs-block .rbs-failure,
+[dir='rtl'] .rbs-value-box span {
+  transform: scaleX(-1);
 }
 
 .rbs-value-box:focus-visible,
@@ -172,7 +185,7 @@
 
 .rbs-workspace-buttons {
   position: absolute;
-  right: 12px;
+  inset-inline-end: 12px;
   bottom: 12px;
   display: flex;
   gap: 6px;
@@ -223,13 +236,13 @@
   background: none;
   color: var(--ui-text);
   font: inherit;
-  text-align: left;
+  text-align: start;
 }
 
 .rbs-trash-panel,
 .rbs-bubble {
   position: absolute;
-  right: 12px;
+  inset-inline-end: 12px;
   bottom: 68px;
   max-width: 320px;
   padding: 12px;
