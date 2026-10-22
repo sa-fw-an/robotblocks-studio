@@ -1,0 +1,121 @@
+import { makeFraction } from '@rbs/plugin-api';
+import type { AnySlotValues, BlockDefinition } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import duplicate from '../blocks/duplicate';
+import multiplyNoteValue from '../blocks/multiply-note-value';
+import note from '../blocks/note';
+import pitch from '../blocks/pitch';
+import skipNotes from '../blocks/skip-notes';
+import swing from '../blocks/swing';
+import tuplet from '../blocks/tuplet';
+import { FakeFailure, makeFakeWorld, mouthOf, runBlock } from './fake-world';
+import type { FakeWorld } from './fake-world';
+
+const SOL_4 = { name: 'sol', octave: 4 };
+const LA_4 = { name: 'la', octave: 4 };
+const PITCH_OF_SOL = mouthOf([pitch, { pitch: SOL_4 }]);
+// At the default 90 beats per minute a whole note lasts 8/3 s.
+const SECONDS_PER_WHOLE_NOTE = 8 / 3;
+
+function notesPlayed(world: FakeWorld) {
+  return world.sent.filter((sent) => sent.name === 'music.notePlayed').map((sent) => sent.data);
+}
+
+function noteValues(world: FakeWorld) {
+  return notesPlayed(world).map((data) =>
+    typeof data === 'object' && data !== null && 'noteValue' in data ? data.noteValue : null,
+  );
+}
+
+function notesOfSol(count: number, value: string) {
+  const notes = Array.from({ length: count }, (): [BlockDefinition, AnySlotValues] => [
+    note,
+    { value },
+  ]);
+  return [mouthOf(...notes), ...notes.map(() => PITCH_OF_SOL)];
+}
+
+test('multiply note value multiplies each note inside exactly: 1/2 turns a 1/4 note into 1/8', () => {
+  const world = makeFakeWorld({ mouths: notesOfSol(1, '1/4') });
+
+  runBlock(multiplyNoteValue, world, { factor: makeFraction(1, 2) });
+
+  expect(noteValues(world)).toEqual(['1/8']);
+  expect(world.now).toBe(SECONDS_PER_WHOLE_NOTE / 8);
+});
+
+test('a 3-in-2 tuplet multiplies each note value by 2/3, so three 1/8 notes take a 1/4 note', () => {
+  const world = makeFakeWorld({ mouths: notesOfSol(3, '1/8') });
+
+  runBlock(tuplet, world, { notes: 3, 'in-time-of': 2 });
+
+  expect(noteValues(world)).toEqual(['1/12', '1/12', '1/12']);
+  expect(world.now).toBe(SECONDS_PER_WHOLE_NOTE / 4);
+});
+
+test('swing makes the first note of each pair longer and the second shorter, keeping the pair exact', () => {
+  const world = makeFakeWorld({ mouths: notesOfSol(4, '1/8') });
+
+  runBlock(swing, world, { amount: '1/24', value: '1/8' });
+
+  expect(noteValues(world)).toEqual(['1/6', '1/12', '1/6', '1/12']);
+  expect(world.now).toBe(SECONDS_PER_WHOLE_NOTE / 2);
+});
+
+test('swing leaves notes of other values alone, and they start the pairs again', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([note, { value: '1/8' }], [note, { value: '1/4' }], [note, { value: '1/8' }]),
+      PITCH_OF_SOL,
+      PITCH_OF_SOL,
+      PITCH_OF_SOL,
+    ],
+  });
+
+  runBlock(swing, world, { amount: '1/24', value: '1/8' });
+
+  expect(noteValues(world)).toEqual(['1/6', '1/4', '1/6']);
+});
+
+test('a swing amount as long as its note value stops the thread with a kind error', () => {
+  const world = makeFakeWorld();
+
+  expect(() => runBlock(swing, world, { amount: '1/8', value: '1/8' })).toThrow(
+    new FakeFailure('swingTooLong'),
+  );
+});
+
+test('duplicate plays each note inside that many times in a row: sol, la becomes sol, sol, la, la', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([note, { value: '1/4' }], [note, { value: '1/4' }]),
+      PITCH_OF_SOL,
+      mouthOf([pitch, { pitch: LA_4 }]),
+    ],
+  });
+
+  runBlock(duplicate, world, { times: 2 });
+
+  expect(notesPlayed(world)).toMatchObject([
+    { pitches: ['sol 4'] },
+    { pitches: ['sol 4'] },
+    { pitches: ['la 4'] },
+    { pitches: ['la 4'] },
+  ]);
+  expect(world.now).toBe(SECONDS_PER_WHOLE_NOTE);
+});
+
+test('skip notes plays only the first of every 2 notes, and the quiet ones keep their time', () => {
+  const world = makeFakeWorld({ mouths: notesOfSol(4, '1/4') });
+
+  runBlock(skipNotes, world, { every: 2 });
+
+  expect(notesPlayed(world)).toMatchObject([
+    { pitches: ['sol 4'] },
+    { pitches: [] },
+    { pitches: ['sol 4'] },
+    { pitches: [] },
+  ]);
+  expect(world.sound.notes.map((booking) => booking.at)).toEqual([0, SECONDS_PER_WHOLE_NOTE / 2]);
+  expect(world.now).toBe(SECONDS_PER_WHOLE_NOTE);
+});

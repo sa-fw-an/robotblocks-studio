@@ -1,0 +1,70 @@
+import { makeFraction } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import note from '../blocks/note';
+import noteSeconds from '../blocks/note-seconds';
+import noteValue from '../blocks/note-value';
+import pitch from '../blocks/pitch';
+import rhythm from '../blocks/rhythm';
+import waitBeats from '../blocks/wait-beats';
+import { makeFakeWorld, mouthOf, runBlock, runInside } from './fake-world';
+
+const PITCH_OF_SOL = mouthOf([pitch, { pitch: { name: 'sol', octave: 4 } }]);
+// At the default 90 beats per minute a 1/4 note lasts 2/3 s.
+const QUARTER_SECONDS = 2 / 3;
+
+test('rhythm plays that many notes of one value on sol 4, one after another', () => {
+  const world = makeFakeWorld();
+
+  runBlock(rhythm, world, { count: 3, value: '1/8' });
+
+  expect(world.sound.notes.map((booking) => booking.at)).toEqual([
+    0,
+    QUARTER_SECONDS / 2,
+    QUARTER_SECONDS,
+  ]);
+  expect(world.sent.map((sent) => sent.data)).toMatchObject([
+    { pitches: ['sol 4'], noteValue: '1/8' },
+    { pitches: ['sol 4'], noteValue: '1/8' },
+    { pitches: ['sol 4'], noteValue: '1/8' },
+  ]);
+});
+
+test('note in seconds lasts that many seconds and leaves the place in the music where it was', () => {
+  const world = makeFakeWorld({ mouths: [PITCH_OF_SOL, PITCH_OF_SOL] });
+
+  runBlock(noteSeconds, world, { seconds: 1.5 });
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.sound.notes).toMatchObject([{ at: 0, length: 1.5 }, { at: 1.5 }]);
+  expect(world.now).toBe(1.5 + QUARTER_SECONDS);
+  expect(world.sent.map((sent) => sent.data)).toMatchObject([
+    { wholeNotesPlayed: '0', noteValue: '0' },
+    { wholeNotesPlayed: '0', noteValue: '1/4' },
+  ]);
+});
+
+test('note value gives 0 inside a note in seconds, which has no note value', () => {
+  let inside: unknown;
+  const world = makeFakeWorld({
+    mouths: [
+      function* (ctx) {
+        inside = yield* runInside(noteValue, ctx);
+        return undefined;
+      },
+    ],
+  });
+
+  runBlock(noteSeconds, world, { seconds: 1 });
+
+  expect(inside).toEqual(makeFraction(0, 1));
+});
+
+test('wait beats waits that many beats of the meter, plays nothing and tells nothing', () => {
+  const world = makeFakeWorld({ settings: { meter: '6/8' }, mouths: [PITCH_OF_SOL] });
+
+  runBlock(waitBeats, world, { beats: makeFraction(3, 1) });
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.sound.notes).toMatchObject([{ at: QUARTER_SECONDS * 1.5 }]);
+  expect(world.sent).toMatchObject([{ data: { wholeNotesPlayed: '3/8' } }]);
+});
