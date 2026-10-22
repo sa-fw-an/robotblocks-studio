@@ -48,6 +48,8 @@ export type NoteBooking = {
   effects?: SoundEffect[];
   // The note starts at `fromHz` and slides to `hz` over `seconds`.
   glide?: { fromHz: number; seconds: number };
+  // -100 is all the way left, 0 the middle, 100 all the way right.
+  pan?: number;
 };
 
 /** A sound with no pitch of its own, like a drum or a dog's bark, booked at an exact run time (07 §9.1). */
@@ -57,6 +59,8 @@ export type HitBooking = {
   at: number;
   length: number;
   volume: number;
+  // -100 is all the way left, 0 the middle, 100 all the way right.
+  pan?: number;
 };
 
 /** What loading found. A failed instrument falls back to a simple synth, so the music still plays (07 §10.3). */
