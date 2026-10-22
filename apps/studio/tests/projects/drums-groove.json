@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "id": "p_drumsgroove",
+  "title": "Drum groove with a melody",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "music", "version": 1 },
+    { "name": "drums", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "s1", "x": 20, "y": 20 },
+    { "top": "s2", "x": 320, "y": 20 }
+  ],
+  "blocks": {
+    "s1": { "name": "logic.start", "inside": { "do": "v1" } },
+    "v1": {
+      "name": "drums.set-drum-volume",
+      "slots": { "drum": "hi-hat", "volume": 30 },
+      "next": "r1"
+    },
+    "r1": {
+      "name": "logic.repeat",
+      "slots": { "times": 2 },
+      "inside": { "do": "n1" },
+      "next": "d9"
+    },
+    "n1": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "d1" },
+      "next": "n2"
+    },
+    "d1": { "name": "drums.play-drum", "slots": { "drum": "kick" }, "next": "d2" },
+    "d2": { "name": "drums.play-drum", "slots": { "drum": "hi-hat" } },
+    "n2": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "d3" },
+      "next": "n3"
+    },
+    "d3": { "name": "drums.play-drum", "slots": { "drum": "hi-hat" } },
+    "n3": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "d4" },
+      "next": "n4"
+    },
+    "d4": { "name": "drums.play-noise", "slots": { "noise": "pink-noise" } },
+    "n4": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "d5" },
+      "next": "n5"
+    },
+    "d5": { "name": "drums.play-effect", "slots": { "effect": "clap" } },
+    "n5": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "d6" }
+    },
+    "d6": { "name": "drums.set-drum", "slots": { "drum": "snare" }, "inside": { "do": "p1" } },
+    "p1": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
+    "d9": { "name": "drums.play-drum", "slots": { "drum": "floor-tom" } },
+    "s2": { "name": "logic.start", "inside": { "do": "r2" } },
+    "r2": {
+      "name": "logic.repeat",
+      "slots": { "times": 2 },
+      "inside": { "do": "m1" },
+      "next": "m3"
+    },
+    "m1": {
+      "name": "music.note",
+      "slots": { "value": "1/2" },
+      "inside": { "do": "q1" },
+      "next": "m2"
+    },
+    "q1": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 4 } } },
+    "m2": {
+      "name": "music.note",
+      "slots": { "value": "1/2" },
+      "inside": { "do": "q2" }
+    },
+    "q2": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
+    "m3": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "q3" }
+    },
+    "q3": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 5 } } }
+  }
+}
