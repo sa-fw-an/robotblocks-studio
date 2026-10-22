@@ -4,7 +4,7 @@ import { startDrums } from './start-drums';
 
 const drumSlotType = contents.slotTypes?.[0];
 
-test('starting adds every kit sound to the sound service as a synth, with no sample files', async () => {
+test('starting adds the full kit and the noises to the sound service as synths, with no samples', async () => {
   const { record } = await startDrums();
 
   expect(record.registered.map((instrument) => instrument.name)).toEqual([
@@ -12,12 +12,28 @@ test('starting adds every kit sound to the sound service as a synth, with no sam
     'drums.snare',
     'drums.tom',
     'drums.floor-tom',
+    'drums.bass-drum',
+    'drums.cup-drum',
+    'drums.darbuka-drum',
+    'drums.taiko',
     'drums.hi-hat',
     'drums.ride-bell',
     'drums.cow-bell',
+    'drums.triangle-bell',
+    'drums.finger-cymbals',
+    'drums.chime',
+    'drums.gong',
     'drums.clang',
+    'drums.crash',
+    'drums.bottle',
+    'drums.clap',
+    'drums.slap',
+    'drums.splash',
     'drums.bubbles',
     'drums.raindrop',
+    'drums.white-noise',
+    'drums.pink-noise',
+    'drums.brown-noise',
   ]);
   for (const instrument of record.registered) expect(instrument.source.kind).toBe('synth');
 });
@@ -28,6 +44,14 @@ test('before Play, the drums typed into drum slots are loaded with sound.load()'
   await contents.run?.prepare?.(kernel.apiFor('drums'));
 
   expect(record.loads).toEqual([['drums.snare', 'drums.clang']]);
+});
+
+test('before Play, the noises picked in dropdown slots are loaded too, and other dropdown values are not', async () => {
+  const { kernel, record } = await startDrums(['kick'], ['brown-noise', 'letter']);
+
+  await contents.run?.prepare?.(kernel.apiFor('drums'));
+
+  expect(record.loads).toEqual([['drums.kick', 'drums.brown-noise']]);
 });
 
 test('a drum slot value the kit lacks is not loaded', async () => {
@@ -45,4 +69,13 @@ test('typed text in a drum slot is read as a kit sound, or not at all', () => {
 
 test('a drum slot shows its value as the drum id', () => {
   expect(drumSlotType?.toText('floor-tom')).toBe('floor-tom');
+});
+
+test('every kit sound released in v0.1.0 keeps its id', () => {
+  const releasedDrums = ['kick', 'snare', 'tom', 'floor-tom', 'hi-hat', 'ride-bell', 'cow-bell'];
+  const releasedEffects = ['clang', 'bubbles', 'raindrop'];
+
+  for (const id of [...releasedDrums, ...releasedEffects]) {
+    expect(drumSlotType?.fromText(id)).toBe(id);
+  }
 });

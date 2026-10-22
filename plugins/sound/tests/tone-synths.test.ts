@@ -21,6 +21,8 @@ const heard = vi.hoisted(() => ({
     'Tremolo',
   ],
   calls: [] as string[],
+  // The options each NoiseSynth was made with.
+  noiseOptions: [] as unknown[],
 }));
 
 vi.mock('tone', () => {
@@ -33,6 +35,7 @@ vi.mock('tone', () => {
       };
       constructor(...args: unknown[]) {
         heard.calls.push(`new ${name} ${JSON.stringify(args)}`);
+        if (name === 'NoiseSynth') heard.noiseOptions.push(args[0]);
       }
       start(time: number) {
         heard.calls.push(`${name} starts at ${String(time)}`);
@@ -59,6 +62,7 @@ const NOTE: VoiceRequest = { synth: 'sine', hz: 440, at: 2, length: 1, loudness:
 
 beforeEach(() => {
   heard.calls.length = 0;
+  heard.noiseOptions.length = 0;
 });
 
 test('a voice plays through its effects, and each wobble starts with the note', () => {
@@ -97,4 +101,31 @@ test('letting go of a voice lets go of its effects too', () => {
   disposeToneVoice(voice);
 
   expect(heard.calls).toEqual(expect.arrayContaining(['Synth lets go', 'Distortion lets go']));
+});
+
+test('pink noise is a noise synth of pink noise that holds for the whole length', () => {
+  startToneVoice({ synth: 'pink-noise', hz: 0, at: 2, length: 1.5, loudness: 0.5 }, OUTPUT);
+
+  expect(heard.noiseOptions.at(-1)).toMatchObject({
+    noise: { type: 'pink' },
+    envelope: { sustain: 1 },
+  });
+  expect(heard.calls).toContain('NoiseSynth plays [1.5,2,0.5]');
+});
+
+test('white and brown noise each make their own kind of noise', () => {
+  startToneVoice({ synth: 'white-noise', hz: 0, at: 0, length: 1, loudness: 1 }, OUTPUT);
+  startToneVoice({ synth: 'brown-noise', hz: 0, at: 0, length: 1, loudness: 1 }, OUTPUT);
+
+  expect(heard.noiseOptions).toMatchObject([
+    { noise: { type: 'white' } },
+    { noise: { type: 'brown' } },
+  ]);
+});
+
+test('plain noise stays a short burst, as the snare drum needs', () => {
+  startToneVoice({ synth: 'noise', hz: 200, at: 0, length: 1, loudness: 1 }, OUTPUT);
+
+  expect(heard.noiseOptions.at(-1)).not.toHaveProperty('noise');
+  expect(heard.noiseOptions.at(-1)).not.toHaveProperty(['envelope', 'sustain']);
 });

@@ -34,7 +34,7 @@ export function bookSounds(player: Player, note: PlannedNote): void {
       instrument: drum,
       at: note.start,
       length: note.soundLength,
-      volume: note.volume,
+      volume: note.drumVolumes[drum] ?? note.volume,
     });
   }
 }
