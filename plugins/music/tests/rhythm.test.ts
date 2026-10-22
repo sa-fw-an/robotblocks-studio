@@ -79,26 +79,7 @@ test('tie keeps notes of different pitches apart, each booked and told at its ow
   expect(world.sent.map((sent) => sent.runTime)).toEqual([0, QUARTER_SECONDS]);
 });
 
-test('tie keeps notes apart when the second one sounds from another place', () => {
-  const world = makeFakeWorld({
-    mouths: [
-      function* (ctx) {
-        yield* runInside(note, ctx, { value: '1/4' });
-        yield* runInside(setPan, ctx, { pan: 100 });
-        yield* runInside(note, ctx, { value: '1/4' });
-        return undefined;
-      },
-      mouthOf([pitch, { pitch: SOL_4 }]),
-      mouthOf([pitch, { pitch: SOL_4 }]),
-    ],
-  });
-
-  runBlock(tie, world);
-
-  expect(world.sound.notes.map((booking) => booking.pan ?? 0)).toEqual([0, 100]);
-});
-
-test('tie keeps notes apart when the second one is louder', () => {
+test('tie joins notes of the same pitch even when the second is louder, as v3 compares only pitches', () => {
   const world = makeFakeWorld({
     mouths: [
       mouthOf([note, { value: '1/4' }], [setVolume, { volume: 80 }]),
@@ -110,13 +91,18 @@ test('tie keeps notes apart when the second one is louder', () => {
 
   runBlock(tie, world);
 
-  expect(world.sound.notes).toHaveLength(2);
+  expect(world.sound.notes).toMatchObject([{ at: 0, length: HALF_SECONDS, volume: 80 }]);
 });
 
-test('tie keeps notes apart when only the second one has an effect', () => {
+test('a tied note sounds like the second note, which v3 plays the pair with: its pan and effects', () => {
   const world = makeFakeWorld({
     mouths: [
-      mouthOf([note, { value: '1/4' }], [tremolo, { rate: 10, depth: 50 }]),
+      function* (ctx) {
+        yield* runInside(note, ctx, { value: '1/4' });
+        yield* runInside(setPan, ctx, { pan: 100 });
+        yield* runInside(tremolo, ctx, { rate: 10, depth: 50 });
+        return undefined;
+      },
       mouthOf([pitch, { pitch: SOL_4 }]),
       mouthOf([note, { value: '1/4' }]),
       mouthOf([pitch, { pitch: SOL_4 }]),
@@ -125,7 +111,9 @@ test('tie keeps notes apart when only the second one has an effect', () => {
 
   runBlock(tie, world);
 
-  expect(world.sound.notes).toHaveLength(2);
+  expect(world.sound.notes).toMatchObject([
+    { at: 0, pan: 100, effects: [{ kind: 'tremolo', rateHz: 10, depth: 50 }] },
+  ]);
 });
 
 test("known limit: blocks inside a tie run at the tie's start, and only its notes wait", () => {
