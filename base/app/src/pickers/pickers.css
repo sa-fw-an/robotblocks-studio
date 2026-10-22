@@ -112,10 +112,16 @@
   color: var(--ui-muted);
 }
 
+/* A wheel alone sits in a round panel that hugs it, with no empty corners. */
+.rbs-picker-panel:not(.is-sheet):has(> .rbs-wheel) {
+  padding: 6px;
+  border-radius: 50%;
+}
+
 /* wheel.tsx sets the wheel's size and the middle's inset; on a narrow screen it shrinks to fit. */
 .rbs-wheel {
   position: relative;
-  max-width: calc(100vw - 48px);
+  max-width: calc(100vw - 24px);
   aspect-ratio: 1;
   font-size: 14px;
 }
@@ -125,9 +131,10 @@
   overflow: visible;
 }
 
-/* The gaps between wedges are the panel showing through a wide outline, so every wedge looks the same size. */
+/* The gaps between wedges are the panel showing through a wide outline, so every wedge looks the same size.
+   Wedges are the panel tinted a little toward the text, so they stand apart from it in every theme. */
 .rbs-wheel-wedge {
-  fill: var(--ui-bg);
+  fill: color-mix(in srgb, var(--ui-text) 5%, var(--ui-panel));
   stroke: var(--ui-panel);
   stroke-width: 2px;
   stroke-linejoin: round;
@@ -137,13 +144,13 @@
 }
 
 .rbs-wheel-ring.is-alternate .rbs-wheel-wedge {
-  fill: color-mix(in srgb, var(--ui-bg) 70%, var(--ui-border));
+  fill: color-mix(in srgb, var(--ui-text) 10%, var(--ui-panel));
 }
 
 /* Only a real mouse hovers; on touch a tapped wedge would keep its hover colour. */
 @media (hover: hover) {
   .rbs-wheel-wedge:hover {
-    fill: color-mix(in srgb, var(--ui-bg) 82%, var(--ui-accent));
+    fill: color-mix(in srgb, var(--ui-accent) 18%, var(--ui-panel));
   }
 }
 
@@ -199,6 +206,8 @@
 .rbs-wheel-middle .rbs-picker-input {
   box-sizing: border-box;
   width: 100%;
+  padding-inline: 4px;
+  font-size: 12px;
   text-align: center;
 }
 

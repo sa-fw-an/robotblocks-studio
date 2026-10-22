@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { openApp, workspace } from './app-page';
 import { openTestProject } from './stage-page';
 
@@ -63,22 +64,28 @@ function findWordsUnderMiddle(): string[] {
     .map((word) => word.textContent);
 }
 
+// Opens the test project, then the wheel picker of one of its slots.
+async function openWheel(page: Page, slot: RegExp): Promise<Locator> {
+  await openApp(page);
+  await openTestProject(page, 'every-picker.json');
+  // Settings closes with My Projects and hands focus back to its button, so wait for that first.
+  await expect(page.getByRole('dialog', { name: 'My Projects' })).toBeHidden();
+  // By keyboard, so no banner or card over the slot can take the press.
+  await workspace(page).getByRole('button', { name: slot }).focus();
+  await page.keyboard.press('Enter');
+  // Found by its class, as on a phone the Settings dialog can still be open behind it.
+  const wheel = page.locator('.rbs-picker-panel .rbs-wheel');
+  await expect(wheel).toBeVisible();
+  return wheel;
+}
+
 for (const viewport of VIEWPORTS) {
   test.describe(`at ${viewport.width} × ${viewport.height}`, () => {
     test.use({ viewport });
 
     for (const slot of WHEEL_SLOTS) {
       test(`every word on the wheel for ${slot.source} fits inside its wedge`, async ({ page }) => {
-        await openApp(page);
-        await openTestProject(page, 'every-picker.json');
-        // Settings closes with My Projects and hands focus back to its button, so wait for that first.
-        await expect(page.getByRole('dialog', { name: 'My Projects' })).toBeHidden();
-        // By keyboard, so no banner or card over the slot can take the press.
-        await workspace(page).getByRole('button', { name: slot }).focus();
-        await page.keyboard.press('Enter');
-        // Found by its class, as on a phone the Settings dialog can still be open behind it.
-        const wheel = page.locator('.rbs-picker-panel .rbs-wheel');
-        await expect(wheel).toBeVisible();
+        const wheel = await openWheel(page, slot);
 
         expect(await page.evaluate(findWordsOutsideWedges)).toEqual([]);
         expect(await page.evaluate(findWordsUnderMiddle)).toEqual([]);
@@ -97,14 +104,7 @@ for (const viewport of VIEWPORTS) {
 test('a press on an inner wedge, in a corner of the square around the middle, picks it', async ({
   page,
 }) => {
-  await openApp(page);
-  await openTestProject(page, 'every-picker.json');
-  await expect(page.getByRole('dialog', { name: 'My Projects' })).toBeHidden();
-  await workspace(page)
-    .getByRole('button', { name: /^colour: / })
-    .focus();
-  await page.keyboard.press('Enter');
-  const wheel = page.locator('.rbs-picker-panel .rbs-wheel');
+  const wheel = await openWheel(page, /^colour: /);
   const box = await wheel.boundingBox();
   const viewBox = await wheel.locator('svg').getAttribute('viewBox');
   if (box === null || viewBox === null) throw new Error('The wheel is not on the page');
@@ -115,4 +115,17 @@ test('a press on an inner wedge, in a corner of the square around the middle, pi
 
   const innerWedges = wheel.getByRole('radiogroup').first().getByRole('radio');
   await expect(innerWedges.nth(1)).toHaveAttribute('aria-checked', 'true');
+});
+
+test('a wheel alone sits in a round panel that hugs it, with no empty corners', async ({
+  page,
+}) => {
+  const wheel = await openWheel(page, /^drum: /);
+  const panel = page.locator('.rbs-picker-panel');
+  const wheelBox = await wheel.boundingBox();
+  const panelBox = await panel.boundingBox();
+
+  await expect(panel).toHaveCSS('border-radius', '50%');
+  // Only a thin rim of panel shows round the wheel.
+  expect((panelBox?.width ?? 0) - (wheelBox?.width ?? 0)).toBeLessThan(20);
 });
