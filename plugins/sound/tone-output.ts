@@ -56,9 +56,12 @@ type ToneVoices = {
   recordings: Map<string, ToneAudioBuffer>;
 };
 
-async function loadSample(voices: ToneVoices, url: string): Promise<void> {
-  if (voices.recordings.has(url)) return;
-  voices.recordings.set(url, trimSilentStart(await ToneAudioBuffer.fromUrl(url)));
+async function loadSample(voices: ToneVoices, url: string): Promise<number> {
+  const kept = voices.recordings.get(url);
+  if (kept !== undefined) return kept.duration;
+  const recording = trimSilentStart(await ToneAudioBuffer.fromUrl(url));
+  voices.recordings.set(url, recording);
+  return recording.duration;
 }
 
 function letGoOfVoice(voices: ToneVoices, id: number): void {

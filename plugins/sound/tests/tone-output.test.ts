@@ -21,6 +21,7 @@ const recording = vi.hoisted(() => {
   const made = {
     numberOfChannels: 1,
     sampleRate: 1000,
+    duration: 0.005,
     getChannelData: () => Float32Array.from([0, 0.0001, 0, 0.5, 0.2]),
     slice: (start: number) => {
       heard.wiring.push(`recording cut from ${String(start)} s`);
@@ -96,6 +97,13 @@ test('a recording is fetched once, then kept', async () => {
   await output.loadSample('piano.mp3');
 
   expect(heard.fetched).toEqual(['piano.mp3']);
+});
+
+test('loading a recording tells its length in seconds, also when it was already kept', async () => {
+  const output = makeToneOutput();
+
+  expect(await output.loadSample('piano.mp3')).toBe(0.005);
+  expect(await output.loadSample('piano.mp3')).toBe(0.005);
 });
 
 test('a recording that cannot be fetched fails to load', async () => {

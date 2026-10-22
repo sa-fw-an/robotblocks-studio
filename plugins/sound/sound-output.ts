@@ -28,8 +28,9 @@ export type VoiceRequest = {
 
 // The audio device is also the clock (07 §3.1). Tests use a recorded fake, never real audio.
 export type SoundOutput = Clock & {
-  // Fetches and decodes a recording, so voices can play it. Fails if the file can't be had.
-  loadSample(url: string): Promise<void>;
+  // Fetches and decodes a recording, so voices can play it, and resolves to its length in seconds.
+  // Fails if the file can't be had.
+  loadSample(url: string): Promise<number>;
   startVoice(voice: VoiceRequest): number;
   // Fades the voice out quickly from `at`, for voice stealing (07 §12.1).
   stopVoice(voice: number, at: number): void;
