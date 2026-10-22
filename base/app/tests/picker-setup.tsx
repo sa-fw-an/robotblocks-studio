@@ -22,7 +22,7 @@ const NO_API: PluginApi = {
   settings: { read: notInThisTest },
   text: { find: notInThisTest },
   program: { read: notInThisTest, apply: notInThisTest, findSlotValues: notInThisTest },
-  engine: { trigger: notInThisTest },
+  engine: { trigger: notInThisTest, holdRunUntil: notInThisTest },
   time: {
     now: notInThisTest,
     toClockTime: notInThisTest,
