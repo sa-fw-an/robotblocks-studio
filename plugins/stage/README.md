@@ -35,6 +35,7 @@ Nothing.
 ## Services it gives
 
 - `stage`: books drawings and sprites at run times, gives the stage edges, and reads values as colours. Types in `services.ts`. Every change is booked with `api.time.bookVisual`, never drawn at once. A headless run books nothing and changes nothing on screen, even with `scroll`. In a headless render every change is recorded instead, as the bookings listed in `StageBookings`, so picture exporters see what Play would have drawn.
+- `stage.sprites`: dresses a sprite in another picture by its id (a costume, like a turtle's avatar, booked as `stage.costume`), and says where a sprite was last booked, so another plugin can put things beside it. Play takes every costume off.
 - Planned, typed in `services.ts` but not given yet: `stage.pointer`, the pointer over the stage, for the sensors plugin (11 §6.3).
 
 ## Messages it sends

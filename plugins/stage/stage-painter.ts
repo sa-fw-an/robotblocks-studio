@@ -4,6 +4,7 @@ import type { StageContext, StageFrame } from './paint-drawing';
 import { paintSprites } from './paint-sprites';
 import type { FindImage } from './paint-sprites';
 import type { StageColor } from './services';
+import { dressedSprites } from './stage-picture';
 import type { StagePicture } from './stage-picture';
 
 /** What the painter paints from, and the two canvases it paints on: the drawing, and sprites on top. */
@@ -53,7 +54,7 @@ export function makeStagePainter(parts: PainterParts): StagePainter {
 
   function paint(): void {
     paintDrawingCanvas(parts, frameFor(parts.drawingContext), painted);
-    paintSprites(frameFor(parts.spriteContext), picture.sprites.values(), parts.findImage);
+    paintSprites(frameFor(parts.spriteContext), dressedSprites(picture), parts.findImage);
   }
 
   return {
