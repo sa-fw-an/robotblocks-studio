@@ -1,0 +1,25 @@
+{
+  "title": "Status",
+  "description": "A live table of each turtle's values, like its tempo and last pitch, while the program runs.",
+  "status": {
+    "label": "status",
+    "help": "Click to open the Status tool: a live table of each turtle's values while the program runs."
+  },
+  "nothingRunning": "Nothing is running. Press Play to see each turtle's values here.",
+  "caption": "Each turtle's values while the program runs",
+  "thread": "Turtle",
+  "time": "Time (s)",
+  "yes": "yes",
+  "no": "no",
+  "fields": {
+    "music": {
+      "tempo": "Tempo",
+      "meter": "Meter",
+      "key": "Key",
+      "instrument": "Instrument",
+      "volume": "Volume",
+      "wholeNotesPlayed": "Whole notes played",
+      "lastPitch": "Last pitch"
+    }
+  }
+}
