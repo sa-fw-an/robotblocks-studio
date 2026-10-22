@@ -1,0 +1,96 @@
+{
+  "title": "Datos",
+  "description": "Una pila de valores para cada grupo de bloques, y diccionarios de valores con nombre.",
+  "palettes": {
+    "heap": "Pila",
+    "dictionary": "Diccionario"
+  },
+  "errors": {
+    "notAHeap": "Esto no es una pila. Una pila es una lista entre corchetes, como [1, 2, 3].",
+    "notADictionary": "Esto no es un diccionario. Un diccionario va entre llaves, como {\"clave\": 0}.",
+    "reservedName": "'{key}' no se puede usar como nombre aquí. Elige otro."
+  },
+  "push": {
+    "label": "empujar",
+    "slots": { "value": "valor" },
+    "help": "Pone un valor encima de la pila."
+  },
+  "pop": {
+    "label": "sacar",
+    "help": "Quita el valor de encima de la pila y lo devuelve. Una pila vacía da 0."
+  },
+  "index": {
+    "label": "índice de la pila",
+    "slots": { "index": "índice" },
+    "help": "Devuelve el valor en este lugar de la pila, contando desde 1. -1 es el último valor."
+  },
+  "set-entry": {
+    "label": "poner en la pila",
+    "slots": { "index": "índice", "value": "valor" },
+    "help": "Pone un valor en este lugar de la pila, contando desde 1."
+  },
+  "length": {
+    "label": "largo de la pila",
+    "help": "Devuelve cuántos valores hay en la pila."
+  },
+  "is-empty": {
+    "label": "¿pila vacía?",
+    "help": "Sí si la pila no tiene ningún valor."
+  },
+  "empty": {
+    "label": "vaciar pila",
+    "help": "Quita todos los valores de la pila."
+  },
+  "reverse": {
+    "label": "invertir pila",
+    "help": "Da la vuelta a la pila: el valor de arriba pasa abajo."
+  },
+  "heap": {
+    "label": "pila",
+    "help": "Devuelve toda la pila como texto, como [1, 2, 3]."
+  },
+  "show-heap": {
+    "label": "mostrar pila",
+    "help": "Escribe toda la pila, como [1, 2, 3]."
+  },
+  "save-heap": {
+    "label": "guardar pila",
+    "slots": { "file": "archivo" },
+    "help": "Guarda la pila en un archivo de tu computadora."
+  },
+  "set-heap": {
+    "label": "fijar pila",
+    "slots": { "heap": "pila" },
+    "help": "Llena la pila con una lista entre corchetes, como [1, 2, 3]."
+  },
+  "set": {
+    "label": "fijar valor",
+    "slots": { "name": "nombre", "key": "clave", "value": "valor" },
+    "help": "Guarda un valor bajo esta clave en el diccionario con este nombre."
+  },
+  "get": {
+    "label": "obtener valor",
+    "slots": { "name": "nombre", "key": "clave" },
+    "help": "Devuelve el valor bajo esta clave en el diccionario con este nombre, o 0 si no hay ninguno."
+  },
+  "dictionary": {
+    "label": "diccionario",
+    "slots": { "name": "nombre" },
+    "help": "Devuelve todo el diccionario como texto, como {\"clave\": 0}."
+  },
+  "show-dictionary": {
+    "label": "mostrar diccionario",
+    "slots": { "name": "nombre" },
+    "help": "Escribe todo el diccionario, como {\"clave\": 0}."
+  },
+  "save-dictionary": {
+    "label": "guardar diccionario",
+    "slots": { "name": "nombre", "file": "archivo" },
+    "help": "Guarda el diccionario en un archivo de tu computadora."
+  },
+  "set-dictionary": {
+    "label": "fijar diccionario",
+    "slots": { "name": "nombre", "dictionary": "diccionario" },
+    "help": "Llena el diccionario con texto entre llaves, como {\"clave\": 0}."
+  }
+}

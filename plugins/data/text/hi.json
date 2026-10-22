@@ -1,0 +1,97 @@
+{
+  "palettes": {
+    "heap": "हीप",
+    "dictionary": "शब्दकोश"
+  },
+  "push": {
+    "label": "दबाएँ",
+    "slots": {
+      "value": "मान"
+    }
+  },
+  "pop": {
+    "label": "पॉप"
+  },
+  "index": {
+    "slots": {
+      "index": "सूची"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "सूची",
+      "value": "मान"
+    }
+  },
+  "length": {
+    "label": "हीप लंबाई"
+  },
+  "is-empty": {
+    "label": "हीप खाली है?"
+  },
+  "empty": {
+    "label": "खाली हीप"
+  },
+  "reverse": {
+    "label": "हीप उलटें"
+  },
+  "heap": {
+    "label": "हीप"
+  },
+  "show-heap": {
+    "label": "हीप दिखाएँ"
+  },
+  "save-heap": {
+    "label": "हीप सेव करें",
+    "slots": {
+      "file": "फाइल"
+    }
+  },
+  "set-heap": {
+    "label": "ढेर लगाओ",
+    "slots": {
+      "heap": "हीप"
+    }
+  },
+  "set": {
+    "label": "मूल्य सेट करें",
+    "slots": {
+      "name": "नाम",
+      "key": "कुंजी",
+      "value": "मान"
+    }
+  },
+  "get": {
+    "label": "मूल्य प्राप्त करें",
+    "slots": {
+      "name": "नाम",
+      "key": "कुंजी"
+    }
+  },
+  "dictionary": {
+    "label": "शब्दकोश",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "show-dictionary": {
+    "label": "डिक्शनरी दिखाएं",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "save-dictionary": {
+    "label": "शब्दकोश सेव करें",
+    "slots": {
+      "name": "नाम",
+      "file": "फाइल"
+    }
+  },
+  "set-dictionary": {
+    "label": "शब्दकोश सेट करें",
+    "slots": {
+      "name": "नाम",
+      "dictionary": "शब्दकोश"
+    }
+  }
+}

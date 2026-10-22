@@ -212,6 +212,16 @@ importers:
         specifier: ^0.8.3
         version: 0.8.3
 
+  plugins/data:
+    dependencies:
+      '@rbs/plugin-api':
+        specifier: workspace:*
+        version: link:../../base/plugin-api
+    devDependencies:
+      '@rbs/kernel':
+        specifier: workspace:*
+        version: link:../../base/kernel
+
   plugins/drums:
     dependencies:
       '@rbs/plugin-api':

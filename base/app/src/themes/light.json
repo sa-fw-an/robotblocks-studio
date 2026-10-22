@@ -100,6 +100,16 @@
       "fill": "#3EDCDD",
       "stroke": "#1DBCBD",
       "highlight": "#1DBCBD"
+    },
+    "data.heap": {
+      "fill": "#D98A43",
+      "stroke": "#B7651A",
+      "highlight": "#B7651A"
+    },
+    "data.dictionary": {
+      "fill": "#D98A43",
+      "stroke": "#B7651A",
+      "highlight": "#B7651A"
     }
   }
 }
