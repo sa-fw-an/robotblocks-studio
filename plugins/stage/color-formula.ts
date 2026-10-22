@@ -73,6 +73,8 @@ function middleLightness(hueLightness: number, grey: number): number {
   return between(NEUTRAL_LIGHTNESS, hueLightness, grey / COLOR_RANGE);
 }
 
+// Two straight pieces meeting at shade 50, so shade 50 is always the full colour, as in v3:
+// below it the colour darkens to black at 0, above it it lightens to white at 100.
 function shadeToLightness(shade: number, middle: number): number {
   if (shade <= FULL_COLOR_SHADE) return (shade / FULL_COLOR_SHADE) * middle;
   return between(middle, 1, (shade - FULL_COLOR_SHADE) / (COLOR_RANGE - FULL_COLOR_SHADE));
@@ -99,6 +101,7 @@ function tintChroma(lightness: number, hueLightness: number): number {
 // Grey 100 is the most colour the screen can show at this lightness and angle, so no colour is
 // ever off the screen: we lower the chroma, never change the hue.
 function fullChroma(lightness: number, angle: number, hueLightness: number): number {
+  // No formula gives the screen's edge in OKLCH, so we halve the gap between too much and enough.
   let lowest = 0;
   let highest = tintChroma(lightness, hueLightness);
   if (isOnScreen(oklchToScreen({ lightness, chroma: highest, angle }))) return highest;
