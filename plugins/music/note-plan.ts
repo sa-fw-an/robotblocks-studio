@@ -3,7 +3,7 @@ import type { Fraction } from '@rbs/plugin-api';
 import { findHelperStarts } from './beat-hooks';
 import { secondsAt, secondsFor, stretchAt } from './beat-time';
 import musicMemory from './memory';
-import type { MusicThreadMemory, NoteBeingBuilt, PlannedNote, TempoStretch } from './memory';
+import type { MusicThreadMemory, NoteBeingBuilt, PlannedNote } from './memory';
 import type { Player } from './player';
 import { instrumentOf, meterOf, tempoAt } from './thread-state';
 
@@ -40,7 +40,7 @@ function nextStartTime(player: Player, thread: MusicThreadMemory): number {
 function placeNote(player: Player, thread: MusicThreadMemory, noteValue: Fraction) {
   const startTime = nextStartTime(player, thread);
   const bpm = tempoAt(player.ctx, player.settings, thread, startTime);
-  const stretch: TempoStretch = stretchAt(thread, startTime, bpm);
+  const stretch = stretchAt(thread, startTime, bpm);
   const before = thread.wholeNotesPlayed;
   const after = addFractions(before, noteValue);
   thread.wholeNotesPlayed = after;
