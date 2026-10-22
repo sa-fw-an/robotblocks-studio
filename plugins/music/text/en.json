@@ -565,7 +565,7 @@
     "slots": {
       "accidental": "accidental"
     },
-    "help": "Gives every pitch inside this sharp or flat instead of its own. Natural takes them away.",
+    "help": "Moves every pitch inside up or down by this sharp or flat, like the sharp and flat blocks. Natural leaves pitches as they are.",
     "options": {
       "natural": "natural ♮",
       "sharp": "sharp ♯",
