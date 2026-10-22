@@ -30,6 +30,26 @@ import slurBlock from './blocks/slur';
 import setVolumeBlock from './blocks/set-volume';
 import crescendoBlock from './blocks/crescendo';
 import setMasterVolumeBlock from './blocks/set-master-volume';
+// Step 4: the rest of the Rhythm, Ornament and Tone palettes.
+import multiplyNoteValueBlock from './blocks/multiply-note-value';
+import swingBlock from './blocks/swing';
+import tupletBlock from './blocks/tuplet';
+import rhythmBlock from './blocks/rhythm';
+import skipNotesBlock from './blocks/skip-notes';
+import backwardBlock from './blocks/backward';
+import duplicateBlock from './blocks/duplicate';
+import noteSecondsBlock from './blocks/note-seconds';
+import waitBeatsBlock from './blocks/wait-beats';
+import neighbourBlock from './blocks/neighbour';
+import glideBlock from './blocks/glide';
+import staccatoFactorBlock from './blocks/staccato-factor';
+import slurFactorBlock from './blocks/slur-factor';
+import setDefaultInstrumentBlock from './blocks/set-default-instrument';
+import harmonicBlock from './blocks/harmonic';
+import tremoloBlock from './blocks/tremolo';
+import chorusBlock from './blocks/chorus';
+import phaserBlock from './blocks/phaser';
+import distortionBlock from './blocks/distortion';
 import colors from './colors';
 import memory from './memory';
 import { makeMusicService } from './music-service';
@@ -37,7 +57,6 @@ import { MUSIC_SETTINGS } from './settings';
 import { noteValueSlotType } from './slots/note-value';
 import { pitchSlotType, pitchValueType } from './slots/pitch';
 
-// The first release has only the core set of music blocks; the rest come in Step 4 (11 §5.5).
 export default definePlugin({
   blocks: [
     noteBlock,
@@ -71,6 +90,25 @@ export default definePlugin({
     setVolumeBlock,
     crescendoBlock,
     setMasterVolumeBlock,
+    multiplyNoteValueBlock,
+    swingBlock,
+    tupletBlock,
+    rhythmBlock,
+    skipNotesBlock,
+    backwardBlock,
+    duplicateBlock,
+    noteSecondsBlock,
+    waitBeatsBlock,
+    neighbourBlock,
+    glideBlock,
+    staccatoFactorBlock,
+    slurFactorBlock,
+    setDefaultInstrumentBlock,
+    harmonicBlock,
+    tremoloBlock,
+    chorusBlock,
+    phaserBlock,
+    distortionBlock,
   ],
   palettes: [
     { name: 'rhythm', color: 'rhythm' },

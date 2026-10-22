@@ -3,7 +3,7 @@ import type { Fraction } from '@rbs/plugin-api';
 import { findHelperStarts } from './beat-hooks';
 import { secondsAt, secondsFor, stretchAt } from './beat-time';
 import musicMemory from './memory';
-import type { MusicThreadMemory, NoteBeingBuilt, PlannedNote } from './memory';
+import type { MusicThreadMemory, NoteBeingBuilt, PlannedGlide, PlannedNote } from './memory';
 import type { Player } from './player';
 import { instrumentOf, meterOf, tempoAt } from './thread-state';
 
@@ -12,6 +12,11 @@ const LOWEST_HEARD_HZ = 20;
 const HIGHEST_HEARD_HZ = 20_000;
 const LOWEST_VOLUME = 0;
 const HIGHEST_VOLUME = 100;
+
+type NoteSounds = Pick<
+  PlannedNote,
+  'pitches' | 'drums' | 'instrument' | 'volume' | 'vibrato' | 'effects' | 'glide'
+>;
 
 function soundLength(thread: MusicThreadMemory, bpm: number, noteSeconds: number): number {
   if (thread.staccato !== null) return Math.min(noteSeconds, secondsFor(thread.staccato, bpm));
@@ -30,6 +35,35 @@ function takeVolume(thread: MusicThreadMemory): number {
   const next = volume + thread.crescendo;
   thread.volume = Math.min(Math.max(next, LOWEST_VOLUME), HIGHEST_VOLUME);
   return volume;
+}
+
+// Inside a glide, each note slides in from the first pitch of the note before it, as in v3.
+function glideOf(
+  thread: MusicThreadMemory,
+  bpm: number,
+  pitches: NoteSounds['pitches'],
+): PlannedGlide | null {
+  const glide = thread.glide;
+  const first = pitches[0];
+  if (glide === null || first === undefined) return null;
+  const fromHz = glide.lastHz;
+  glide.lastHz = first.hz;
+  if (fromHz === null) return null;
+  return { fromRatio: fromHz / first.hz, seconds: secondsFor(glide.length, bpm) };
+}
+
+function soundsOf(player: Player, thread: MusicThreadMemory, built: NoteBeingBuilt, bpm: number) {
+  const pitches = built.pitches.filter(({ hz }) => hz >= LOWEST_HEARD_HZ && hz <= HIGHEST_HEARD_HZ);
+  const sounds: NoteSounds = {
+    pitches,
+    drums: built.drums,
+    instrument: instrumentOf(player.settings, thread),
+    volume: takeVolume(thread),
+    vibrato: vibratoOf(thread, bpm),
+    effects: thread.effects,
+    glide: glideOf(thread, bpm, pitches),
+  };
+  return sounds;
 }
 
 // Notes in a tie don't wait, so the next one starts where the last tied note ends.
@@ -55,11 +89,7 @@ export function planNote(player: Player, built: NoteBeingBuilt): PlannedNote {
   const end = secondsAt(stretch, after);
   const { beatValue } = meterOf(player.settings, thread);
   return {
-    pitches: built.pitches.filter(({ hz }) => hz >= LOWEST_HEARD_HZ && hz <= HIGHEST_HEARD_HZ),
-    drums: built.drums,
-    instrument: instrumentOf(player.settings, thread),
-    volume: takeVolume(thread),
-    vibrato: vibratoOf(thread, bpm),
+    ...soundsOf(player, thread, built, bpm),
     start,
     end,
     soundLength: soundLength(thread, bpm, end - start),
@@ -67,4 +97,30 @@ export function planNote(player: Player, built: NoteBeingBuilt): PlannedNote {
     noteValue: built.value,
     helperStarts: findHelperStarts(player.ctx, thread, { stretch, before, after, beatValue }),
   };
+}
+
+/** Works out a note that lasts a number of seconds (`note-seconds`). Like a wait in seconds, it leaves the place in the music where it was. */
+export function planSecondsNote(player: Player, built: NoteBeingBuilt, seconds: number) {
+  const thread = player.ctx.memory(musicMemory);
+  const start = nextStartTime(player, thread);
+  const bpm = tempoAt(player.ctx, player.settings, thread, start);
+  const place = thread.wholeNotesPlayed;
+  const stretch = { seconds: start, wholeNotes: place, bpm };
+  const { beatValue } = meterOf(player.settings, thread);
+  const note: PlannedNote = {
+    ...soundsOf(player, thread, built, bpm),
+    start,
+    end: start + seconds,
+    soundLength: soundLength(thread, bpm, seconds),
+    wholeNotesBefore: place,
+    noteValue: built.value,
+    // It takes no room in the music, so no beat starts inside it; only "on every note" hooks start.
+    helperStarts: findHelperStarts(player.ctx, thread, {
+      stretch,
+      before: place,
+      after: place,
+      beatValue,
+    }),
+  };
+  return note;
 }

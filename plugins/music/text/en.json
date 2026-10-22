@@ -15,7 +15,8 @@
     "noteValueNotPositive": "A note length must be more than 0.",
     "notPitch": "'{value}' isn't a pitch. Try a name and an octave, like sol 4 or G4.",
     "notInstrument": "'{value}' isn't an instrument.",
-    "noAction": "There's no action called '{name}'."
+    "noAction": "There's no action called '{name}'.",
+    "swingTooLong": "The swing amount must be shorter than the note value it swings."
   },
   "settings": {
     "tempo": {
@@ -319,5 +320,138 @@
       "volume": "volume"
     },
     "help": "Sets the volume of every sound, from 0 (silent) to 100 (loudest)."
+  },
+  "multiply-note-value": {
+    "label": "multiply note value",
+    "slots": {
+      "factor": "factor"
+    },
+    "help": "Multiplies every note value inside by this: 1/2 turns 1/4 notes into 1/8 notes."
+  },
+  "swing": {
+    "label": "swing",
+    "slots": {
+      "amount": "swing amount",
+      "value": "note value"
+    },
+    "help": "In each pair of notes of this value, the first gets longer and the second shorter, for a bouncy beat."
+  },
+  "tuplet": {
+    "label": "tuplet",
+    "slots": {
+      "notes": "notes",
+      "in-time-of": "in the time of"
+    },
+    "help": "Fits this many notes in the time of fewer: 3 in the time of 2 makes triplets."
+  },
+  "rhythm": {
+    "label": "rhythm",
+    "slots": {
+      "count": "number of notes",
+      "value": "note value"
+    },
+    "help": "Plays this many notes of one value, like 3 notes of 1/4."
+  },
+  "skip-notes": {
+    "label": "skip notes",
+    "slots": {
+      "every": "every"
+    },
+    "help": "Only the first of every few notes inside plays. The others are quiet but keep their time."
+  },
+  "backward": {
+    "label": "backward",
+    "help": "Runs the blocks inside from the bottom to the top, so a tune plays backwards."
+  },
+  "duplicate": {
+    "label": "duplicate",
+    "slots": {
+      "times": "times"
+    },
+    "help": "Plays each note inside this many times in a row."
+  },
+  "note-seconds": {
+    "label": "note in seconds",
+    "slots": {
+      "seconds": "seconds"
+    },
+    "help": "Like a note, but it lasts this many seconds, whatever the tempo."
+  },
+  "wait-beats": {
+    "label": "wait beats",
+    "slots": {
+      "beats": "beats"
+    },
+    "help": "Waits this many beats before going on, keeping in time with the music."
+  },
+  "neighbour": {
+    "label": "neighbour",
+    "slots": {
+      "steps": "steps",
+      "value": "note value"
+    },
+    "help": "Each note inside quickly visits a nearby pitch and comes back, like sol la sol."
+  },
+  "glide": {
+    "label": "glide",
+    "slots": {
+      "length": "length"
+    },
+    "help": "Each note inside slides smoothly into its pitch from the note before."
+  },
+  "staccato-factor": {
+    "label": "staccato factor",
+    "help": "How long the staccato around this block makes each note sound."
+  },
+  "slur-factor": {
+    "label": "slur factor",
+    "help": "How much longer the slur around this block makes each note sound."
+  },
+  "set-default-instrument": {
+    "label": "set default instrument",
+    "slots": {
+      "instrument": "instrument"
+    },
+    "help": "From here on, notes play with this instrument."
+  },
+  "harmonic": {
+    "label": "harmonic",
+    "slots": {
+      "harmonic": "harmonic"
+    },
+    "help": "Each pitch inside also plays a harmonic above it: 1 is an octave higher."
+  },
+  "tremolo": {
+    "label": "tremolo",
+    "slots": {
+      "rate": "rate (hertz)",
+      "depth": "depth"
+    },
+    "help": "Makes the notes inside pulse louder and quieter."
+  },
+  "chorus": {
+    "label": "chorus",
+    "slots": {
+      "rate": "rate (hertz)",
+      "delay": "delay (ms)",
+      "depth": "depth"
+    },
+    "help": "Makes the notes inside sound like several instruments playing together."
+  },
+  "phaser": {
+    "label": "phaser",
+    "slots": {
+      "rate": "rate (hertz)",
+      "octaves": "octaves",
+      "base": "base frequency"
+    },
+    "help": "Adds a sweeping sound to the notes inside."
+  },
+  "distortion": {
+    "label": "distortion",
+    "slots": {
+      "amount": "amount"
+    },
+    "help": "Makes the notes inside sound rough and fuzzy."
   }
 }
