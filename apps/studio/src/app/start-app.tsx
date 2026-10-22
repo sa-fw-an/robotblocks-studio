@@ -71,6 +71,20 @@ async function startStorage(
   return storage;
 }
 
+function startPluginSet(
+  first: PluginSetView,
+  storage: AppParts['storage'],
+  storedSettings: AppParts['userSettings'],
+) {
+  return makePluginSet({
+    first,
+    userSettings: storedSettings,
+    // The rebuild stops the run itself; waiting changes are saved first (10 §7.2).
+    beforeRebuild: () => storage.flush(),
+    afterRebuild: () => void keepLoadedFilesOffline(),
+  });
+}
+
 // Everything the app root needs once the base has started. Storage opens the last project here.
 async function startParts(
   first: PluginSetView,
@@ -85,13 +99,7 @@ async function startParts(
   const offer = makePluginOffer(base.kernel.messages, () => base.program.read());
   const storage = await startStorage(base, opened, { source, otherTab });
   const storedSettings = await loadUserSettings(storage.appStorage);
-  const pluginSet = makePluginSet({
-    first,
-    userSettings: storedSettings,
-    // The rebuild stops the run itself; waiting changes are saved first (10 §7.2).
-    beforeRebuild: () => storage.flush(),
-    afterRebuild: () => void keepLoadedFilesOffline(),
-  });
+  const pluginSet = startPluginSet(first, storage, storedSettings);
   return {
     pluginSet,
     source,
