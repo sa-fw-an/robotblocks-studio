@@ -1,5 +1,5 @@
 import { defineBlock } from '@rbs/plugin-api';
-import { runMouthWith } from '../run-mouth-with';
+import { runMouthWithCrescendo } from '../run-mouth-with';
 
 export default defineBlock({
   name: 'crescendo',
@@ -7,8 +7,8 @@ export default defineBlock({
   shape: 'holder',
   slots: { change: { type: 'number', default: 5, quickPicks: [-10, -5, 1, 2, 5, 10, 20] } },
   mouths: ['do'],
-  // Each note inside is this much louder than the one before; a negative change gets softer (11 §5.5).
+  // Each note inside is this much louder than the one before (softer below 0); afterwards the volume goes back, as in v3.
   *run(ctx, { change }) {
-    return yield* runMouthWith(ctx, 'crescendo', change);
+    return yield* runMouthWithCrescendo(ctx, change);
   },
 });

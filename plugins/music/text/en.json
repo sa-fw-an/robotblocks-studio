@@ -404,7 +404,7 @@
     "slots": {
       "change": "change"
     },
-    "help": "Each note inside gets louder by this much. A negative number gets softer."
+    "help": "Each note inside is this much louder than the one before. Afterwards the volume goes back."
   },
   "set-master-volume": {
     "label": "master volume",
@@ -894,5 +894,12 @@
       "instrument": "instrument"
     },
     "help": "The volume this turtle's notes on this instrument play at, from 0 to 100."
+  },
+  "decrescendo": {
+    "label": "decrescendo",
+    "slots": {
+      "change": "change"
+    },
+    "help": "Each note inside is this much softer than the one before. Afterwards the volume goes back."
   }
 }

@@ -17,6 +17,39 @@ export function* runMouthWith<Field extends keyof MusicThreadMemory>(
   return signal;
 }
 
+/** Runs a Holder's mouth after `change` has changed the volumes, then puts the volume, every instrument's and every drum's back, as v3 does. */
+export function* runMouthKeepingVolumes(
+  ctx: BlockCtx,
+  change: (thread: MusicThreadMemory) => void,
+): MayPause<Signal | undefined> {
+  const thread = ctx.memory(musicMemory);
+  const before = {
+    volume: thread.volume,
+    instrumentVolumes: { ...thread.instrumentVolumes },
+    drumVolumes: { ...thread.drumVolumes },
+  };
+  change(thread);
+  const signal = yield* ctx.runMouth('do');
+  thread.volume = before.volume;
+  thread.instrumentVolumes = before.instrumentVolumes;
+  thread.drumVolumes = before.drumVolumes;
+  return signal;
+}
+
+/** Runs a Holder's mouth with each note this much louder than the one before (softer below 0), then puts the volumes back, as v3's crescendo does. */
+export function* runMouthWithCrescendo(
+  ctx: BlockCtx,
+  change: number,
+): MayPause<Signal | undefined> {
+  const thread = ctx.memory(musicMemory);
+  const before = thread.crescendo;
+  const signal = yield* runMouthKeepingVolumes(ctx, () => {
+    thread.crescendo = change;
+  });
+  thread.crescendo = before;
+  return signal;
+}
+
 // v3 chains the effects in this order, and keeps only the innermost of each kind (v3 synthutils.js).
 const EFFECT_ORDER: readonly SoundEffect['kind'][] = ['distortion', 'tremolo', 'phaser', 'chorus'];
 

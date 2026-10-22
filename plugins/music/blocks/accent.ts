@@ -1,6 +1,5 @@
 import { defineBlock } from '@rbs/plugin-api';
-import musicMemory from '../memory';
-import { runMouthWith } from '../run-mouth-with';
+import { runMouthKeepingVolumes } from '../run-mouth-with';
 
 const LOUDEST = 100;
 const WHOLE_PERCENT = 100;
@@ -19,9 +18,15 @@ export default defineBlock({
     },
   },
   mouths: ['do'],
-  // v3's "set relative volume": the notes inside are `change` percent louder, or softer below 0, kept to 0–100.
+  // v3's "set relative volume": the notes inside, on every instrument and drum, are `change` percent louder (softer below 0), kept to 100.
   *run(ctx, { change }) {
-    const volume = (ctx.memory(musicMemory).volume * (WHOLE_PERCENT + change)) / WHOLE_PERCENT;
-    return yield* runMouthWith(ctx, 'volume', Math.min(volume, LOUDEST));
+    const scaled = (volume: number) =>
+      Math.min((volume * (WHOLE_PERCENT + change)) / WHOLE_PERCENT, LOUDEST);
+    return yield* runMouthKeepingVolumes(ctx, (thread) => {
+      thread.volume = scaled(thread.volume);
+      for (const volumes of [thread.instrumentVolumes, thread.drumVolumes]) {
+        for (const name of Object.keys(volumes)) volumes[name] = scaled(volumes[name] ?? 0);
+      }
+    });
   },
 });

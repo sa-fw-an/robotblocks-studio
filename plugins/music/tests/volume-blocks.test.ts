@@ -34,6 +34,15 @@ test('accent below 0 makes the notes softer, and never louder than 100', () => {
   expect(world.sound.notes.map((booking) => booking.volume)).toEqual([25, 100]);
 });
 
+test('accent also scales an instrument with its own volume, as v3 scales every instrument', () => {
+  const world = makeFakeWorld({ mouths: [PITCH_SOL] });
+  runBlock(setInstrumentVolume, world, { instrument: 'sound.electronic-synth', volume: 40 });
+
+  runBlock(accent, world, { change: 50 });
+
+  expect(world.sound.notes.map((booking) => booking.volume)).toEqual([60]);
+});
+
 test('set pan pans every note this thread plays from then on', () => {
   const world = makeFakeWorld();
   runBlock(pitch, world, { pitch: SOL_4 });

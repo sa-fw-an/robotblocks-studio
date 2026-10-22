@@ -404,7 +404,7 @@
     "slots": {
       "change": "cambio"
     },
-    "help": "Cada nota de adentro suena más fuerte en esta cantidad. Un número negativo suena más suave."
+    "help": "Cada nota de adentro suena tanto más fuerte que la anterior. Después, el volumen vuelve a como estaba."
   },
   "set-master-volume": {
     "label": "volumen general",
@@ -894,5 +894,12 @@
       "instrument": "instrumento"
     },
     "help": "El volumen con el que suenan las notas de esta tortuga con este instrumento, de 0 a 100."
+  },
+  "decrescendo": {
+    "label": "decrescendo",
+    "slots": {
+      "change": "cambio"
+    },
+    "help": "Cada nota de adentro suena tanto más suave que la anterior. Después, el volumen vuelve a como estaba."
   }
 }
