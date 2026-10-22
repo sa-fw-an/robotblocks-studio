@@ -29,6 +29,14 @@ export async function chooseProjectAction(page: Page, name: string): Promise<voi
   await page.getByRole('dialog', { name: 'Settings' }).getByRole('button', { name }).click();
 }
 
+/** Picks an example in Settings and waits until it is open. */
+export async function openExample(page: Page, title: string): Promise<void> {
+  await chooseProjectAction(page, 'Examples…');
+  const examples = page.getByRole('dialog', { name: 'Examples' });
+  await examples.getByRole('button', { name: title, exact: true }).click();
+  await expect(page.locator('.rbs-title-name')).toHaveText(title);
+}
+
 /** Checks Settings has closed and given focus back to its button (09 §7.1). */
 export async function expectSettingsClosed(page: Page): Promise<void> {
   await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCount(0);

@@ -12,10 +12,12 @@ declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: (string | Precac
 const CACHE_PREFIX = `robotblocks:${new URL('./', self.location.href).pathname}`;
 const PLUGINS_CACHE = `${CACHE_PREFIX}-plugins`;
 const MEDIA_CACHE = `${CACHE_PREFIX}-media`;
+const EXAMPLES_CACHE = `${CACHE_PREFIX}-examples`;
 const PLUGINS_FOLDER = new URL('./assets/plugins/', self.location.href).href;
 const MEDIA_FOLDER = new URL('./assets/media/', self.location.href).href;
+const EXAMPLES_FOLDER = new URL('./assets/examples/', self.location.href).href;
 
-// The list holds every built file. Plugin code and media are left out of the shell (10 §5.1).
+// The list holds every built file. Plugin code, media and examples are left out of the shell (10 §5.1).
 const BUILD_FILES = self.__WB_MANIFEST.map((entry) =>
   typeof entry === 'string' ? { url: entry } : entry,
 );
@@ -24,11 +26,15 @@ const BUILD_ADDRESSES = new Set(
 );
 
 function isExtra(address: string): boolean {
-  return address.startsWith(PLUGINS_FOLDER) || address.startsWith(MEDIA_FOLDER);
+  return [PLUGINS_FOLDER, MEDIA_FOLDER, EXAMPLES_FOLDER].some((folder) =>
+    address.startsWith(folder),
+  );
 }
 
 function cacheFor(address: string): string {
-  return address.startsWith(MEDIA_FOLDER) ? MEDIA_CACHE : PLUGINS_CACHE;
+  if (address.startsWith(MEDIA_FOLDER)) return MEDIA_CACHE;
+  if (address.startsWith(EXAMPLES_FOLDER)) return EXAMPLES_CACHE;
+  return PLUGINS_CACHE;
 }
 
 setCacheNameDetails({ prefix: CACHE_PREFIX, precache: 'shell' });
@@ -44,6 +50,15 @@ registerRoute(
   ({ url }) => url.href.startsWith(PLUGINS_FOLDER),
   new CacheFirst({
     cacheName: PLUGINS_CACHE,
+    matchOptions: MATCH_ANY_ASKER,
+    plugins: [new CacheableResponsePlugin({ statuses: [200] })],
+  }),
+);
+// An example is kept once it has been opened, like plugin code (10 §5.1).
+registerRoute(
+  ({ url }) => url.href.startsWith(EXAMPLES_FOLDER),
+  new CacheFirst({
+    cacheName: EXAMPLES_CACHE,
     matchOptions: MATCH_ANY_ASKER,
     plugins: [new CacheableResponsePlugin({ statuses: [200] })],
   }),
@@ -65,9 +80,9 @@ async function cacheFiles(addresses: readonly string[]): Promise<void> {
   }
 }
 
-// Old plugin files are dropped once this version starts: only this build's files stay (10 §6.3).
+// Old plugin, media and example files are dropped once this version starts: only this build's files stay (10 §6.3).
 async function dropOldFiles(): Promise<void> {
-  for (const cacheName of [PLUGINS_CACHE, MEDIA_CACHE]) {
+  for (const cacheName of [PLUGINS_CACHE, MEDIA_CACHE, EXAMPLES_CACHE]) {
     const cache = await caches.open(cacheName);
     const requests = await cache.keys();
     const old = requests.filter((request) => !BUILD_ADDRESSES.has(request.url));
