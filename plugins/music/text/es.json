@@ -907,5 +907,13 @@
       "value": "figura"
     },
     "help": "Cada nota de adentro visita la altura a tantos semitonos y vuelve: nota, vecina, nota."
+  },
+  "simple-tuplet": {
+    "label": "grupo irregular simple",
+    "slots": {
+      "count": "notas",
+      "value": "figura"
+    },
+    "help": "Toca tantas notas en sol 4 en el tiempo de una figura: 3 en un 1/2 hacen tresillos."
   }
 }

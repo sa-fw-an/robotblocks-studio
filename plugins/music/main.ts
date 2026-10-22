@@ -65,6 +65,7 @@ import setMasterVolumeBlock from './blocks/set-master-volume';
 import multiplyNoteValueBlock from './blocks/multiply-note-value';
 import swingBlock from './blocks/swing';
 import tupletBlock from './blocks/tuplet';
+import simpleTupletBlock from './blocks/simple-tuplet';
 import rhythmBlock from './blocks/rhythm';
 import skipNotesBlock from './blocks/skip-notes';
 import backwardBlock from './blocks/backward';
@@ -172,6 +173,7 @@ export default definePlugin({
     multiplyNoteValueBlock,
     swingBlock,
     tupletBlock,
+    simpleTupletBlock,
     rhythmBlock,
     skipNotesBlock,
     backwardBlock,

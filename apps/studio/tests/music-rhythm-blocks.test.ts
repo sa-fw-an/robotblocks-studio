@@ -99,3 +99,11 @@ test('golden timing: wait beats moves the next note on by exactly that many beat
     { start: second, wholeNotesPlayed: '5/8' },
   ]);
 });
+
+test('golden timing: simple tuplet plays 5 notes in a 1/2, then time carries on exactly', async () => {
+  const { messages } = await runStacks([
+    [block('music.simple-tuplet', { count: 5, value: '1/2' }), noteOf('1/4')],
+  ]);
+
+  expectExactNotes(messages, ['1/10', '1/10', '1/10', '1/10', '1/10', '1/4']);
+});
