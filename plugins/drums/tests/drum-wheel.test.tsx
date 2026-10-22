@@ -84,10 +84,10 @@ test('a slot holding a bell opens the drum picker on the bells family', async ()
   expect(screen.getByRole('button', { name: 'gong', pressed: true })).toBeDefined();
 });
 
-test('the effect picker shows only the sound effects, on one ring', async () => {
+test('the effect picker shows sound effects and animals on the inner ring, then the sound effects', async () => {
   await showDrumWheel({ list: 'effects' }, 'clang');
 
-  expect(screen.queryByRole('group', { name: 'Kind of sound' })).toBeNull();
+  expect(wordsInRing('Kind of sound')).toEqual(['Sound effects', 'Animals']);
   expect(wordsInRing('Sound')).toEqual([
     'clang',
     'crash',
@@ -97,11 +97,22 @@ test('the effect picker shows only the sound effects, on one ring', async () => 
     'splash',
     'bubbles',
     'raindrop',
-    'cat',
-    'cricket',
-    'dog',
-    'duck',
   ]);
+});
+
+test('picking the animals family shows the animals, and keeps the effect picked so far', async () => {
+  const { previews } = await showDrumWheel({ list: 'effects' }, 'clang');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Animals' }));
+
+  expect(wordsInRing('Sound')).toEqual(['cat', 'cricket', 'dog', 'duck']);
+  expect(previews).toEqual(['clang']);
+});
+
+test('a slot holding an animal opens the effect picker on the animals family', async () => {
+  await showDrumWheel({ list: 'effects' }, 'duck');
+
+  expect(screen.getByRole('button', { name: 'duck', pressed: true })).toBeDefined();
 });
 
 test('picking a drum previews it and plays a hit of it through the sound service', async () => {

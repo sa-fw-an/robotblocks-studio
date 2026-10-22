@@ -41,6 +41,7 @@ function makeSoundApi() {
   for (const { name, source } of BUILT_IN_INSTRUMENTS) {
     sound.registerInstrument(`sound.${name}`, source);
   }
+  sound.registerInstrument('drums.kick', { kind: 'unpitched-sample', url: 'kick.mp3' });
   void sound.load(sound.listInstruments());
   api.services.provide('sound', sound);
   return { api, events: fake.events };
@@ -96,7 +97,7 @@ test('picking an instrument plays a note on it, through the sound service', asyn
   expect(typedTexts.at(-1)).toBe('flute');
 });
 
-test('only families that have instruments are shown', () => {
+test('only families with tuned instruments are shown, so drums, which have their own wheel, are left out', () => {
   showPicker('sound.piano');
   expect(wedgeWords('picker.families')).not.toContain('families.more');
 });

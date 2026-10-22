@@ -32,7 +32,7 @@ function previewInstrument(api: PluginApi, instrument: string): void {
 }
 
 function makeRings(api: PluginApi, family: Family, picked: string | undefined): WheelRing[] {
-  const instruments = findSound(api).listInstruments();
+  const instruments = findSound(api).listTunedInstruments();
   const families = FAMILIES.filter((each) => instruments.some((name) => familyOf(name) === each));
   const inFamily = instruments.filter((name) => familyOf(name) === family);
   return [
