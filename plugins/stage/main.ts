@@ -11,6 +11,7 @@ import heightBlock from './blocks/height';
 import { ColorPicker } from './color-picker';
 import { colorFromText, colorToText } from './color-reading';
 import colors from './colors';
+import { makePictureService } from './picture-service';
 import { backgroundSetting, keepDrawingSetting } from './settings';
 import { findStage, resetStage, startStage } from './stage-booking';
 import { STAGE_HEIGHT, STAGE_WIDTH } from './stage-size';
@@ -53,6 +54,7 @@ export default definePlugin({
   settings: [keepDrawingSetting, backgroundSetting],
   start(api) {
     startStage(api);
+    api.services.provide('stage.picture', makePictureService(api));
   },
   run: {
     // Every run, a clicked stack too, gets ready first, so a finished headless run never hides the next one.
