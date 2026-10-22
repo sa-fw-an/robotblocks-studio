@@ -8,8 +8,10 @@ import pitch from '../blocks/pitch';
 import pitchAs from '../blocks/pitch-as';
 import pitchNumber from '../blocks/pitch-number';
 import rest from '../blocks/rest';
+import setKey from '../blocks/set-key';
 import sharp from '../blocks/sharp';
 import stepPitch from '../blocks/step-pitch';
+import transpose from '../blocks/transpose';
 import { FakeFailure, makeFakeWorld, mouthOf, runBlock } from './fake-world';
 
 const SOL_4 = { name: 'sol', octave: 4 };
@@ -145,6 +147,34 @@ test('Very short notes (1/256 at 300 BPM): booked, and the thread time stays exa
 
   expect(world.sound.notes).toMatchObject([{ at: 0, length: 240 / (256 * 300) }]);
   expect(world.now).toBe(240 / (256 * 300));
+});
+
+test('hertz inside a transpose moves too, as v3 reads hertz as its nearest pitch: 440 up 12 is 880', () => {
+  const world = makeFakeWorld({ mouths: [mouthOf([hertz, { hz: 440 }])] });
+
+  runBlock(transpose, world, { semitones: 12 });
+
+  expect(world.sound.notes).toMatchObject([{ hz: 880 }]);
+});
+
+test('a number up to 12 in the pitch block is a degree of the scale, as in v3: 5 is G4, and 4 in G major is C4', () => {
+  const world = makeFakeWorld();
+  runBlock(pitch, world, { pitch: 5 });
+  runBlock(setKey, world, { key: 'G', mode: 'major' });
+  runBlock(pitch, world, { pitch: 4 });
+
+  expect(world.sent.map((sent) => sent.data)).toMatchObject([
+    { pitches: ['G 4'] },
+    { pitches: ['C 4'] },
+  ]);
+});
+
+test('a number in the pitch block is hertz from 27.5 to 4186.01, and 392 outside that, as in v3', () => {
+  const world = makeFakeWorld();
+  runBlock(pitch, world, { pitch: 440 });
+  runBlock(pitch, world, { pitch: 5000 });
+
+  expect(world.sound.notes.map((booking) => booking.hz)).toEqual([440, 392]);
 });
 
 test('hertz adds a pitch given in hertz', () => {
