@@ -9,16 +9,18 @@ import { entryWithoutPlugins } from './checks/entry-without-plugins.ts';
 
 const PLUGIN_MAIN = /\/plugins\/([^/]+)\/main\.ts$/;
 const EXAMPLE_FILE = /\/apps\/studio\/examples\/([^/]+)\.json\?raw$/;
+const WORDS_FILE = /\/text\/[^/]+\.json$/;
 const MAX_LISTED_FILE_BYTES = 20 * 1024 * 1024;
 const SOUND_FILE = /\.(wav|mp3|ogg|m4a|flac)$/;
 
-// Plugin code and examples get their own folders, so the service worker can tell them from the shell (10 §3.3).
+// Plugin code, examples and words files get their own folders, so the service worker can tell them from the shell (10 §3.3).
 function chunkFileName(chunk: Rolldown.PreRenderedChunk): string {
   const moduleId = chunk.facadeModuleId ?? '';
   const plugin = PLUGIN_MAIN.exec(moduleId)?.[1];
   if (plugin !== undefined) return `assets/plugins/${plugin}-[hash].js`;
   const example = EXAMPLE_FILE.exec(moduleId)?.[1];
   if (example !== undefined) return `assets/examples/${example}-[hash].js`;
+  if (WORDS_FILE.test(moduleId)) return 'assets/text/[name]-[hash].js';
   return 'assets/[name]-[hash].js';
 }
 

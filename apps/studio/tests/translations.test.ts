@@ -1,11 +1,16 @@
-import { BASE_LANGUAGES } from '@rbs/app';
+import { listLanguageNames } from '@rbs/app';
 import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainObject } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 
 // Every words file: each plugin's, the base's and the preset cards' (09 §9.1).
 const WORDS_FILES = import.meta.glob<PlainObject>(
-  ['../../../plugins/*/text/*.json', '../../../base/app/text/*.json', '../src/presets/text/*.json'],
+  [
+    '../../../plugins/*/text/*.json',
+    '../../../base/app/text/*.json',
+    '!../../../base/app/text/languages.json',
+    '../src/presets/text/*.json',
+  ],
   { eager: true, import: 'default' },
 );
 
@@ -113,7 +118,7 @@ test.each(translations)(
 test('every plugin carries a words file for each language the base offers', () => {
   const englishFiles = Object.keys(WORDS_FILES).filter((path) => path.endsWith('/en.json'));
   const missing = englishFiles.flatMap((path) =>
-    Object.keys(BASE_LANGUAGES)
+    Object.keys(listLanguageNames(false))
       .map((language) => path.replace(/en\.json$/, `${language}.json`))
       .filter((languagePath) => !(languagePath in WORDS_FILES)),
   );

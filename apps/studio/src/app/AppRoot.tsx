@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import {
   AccessProvider,
@@ -9,7 +9,6 @@ import {
   Workspace,
   changeBlockSize,
   chooseLanguageFiles,
-  listLanguageNames,
   listPalettes,
   makeBlockEditor,
   makeFindText,
@@ -35,14 +34,16 @@ import { downloadProject, SaveStatus } from '@rbs/app/storage';
 import type { ProjectStorage } from '@rbs/app/storage';
 import { isBlockShown } from '@rbs/kernel';
 import { SHIPPED_EXAMPLES } from '../examples/shipped-examples';
+import { keepLoadedFilesOffline } from '../offline/keep-files-offline';
 import { PRESET_WORDS } from '../presets/preset-words';
 import { snapshotKernel } from './kernel-snapshot';
 import type { KernelSnapshot } from './kernel-snapshot';
+import type { LanguageWords } from './language-words';
 import { Notices } from './Notices';
 import type { OtherTabWarning } from './other-tab-warning';
 import type { PluginOffer } from './plugin-offer';
+import { OFFERED_LANGUAGES } from './offered-languages';
 import type { PluginSet, PluginSetView } from './plugin-set';
-import type { PluginWords } from './plugin-words';
 import { PluginsDialog } from './PluginsDialog';
 
 /** Everything the app root is handed once the base and storage have started. */
@@ -58,33 +59,47 @@ export type AppParts = {
   otherTab: OtherTabWarning;
   openReport: OpenReport;
   offer: PluginOffer;
-  pluginWords: PluginWords;
+  languageWords: LanguageWords;
   editorState: EditorState;
 };
-
-// The test languages are offered only when the page address asks for them, as in `?pseudo-languages` (12 §8).
-const LANGUAGE_NAMES = listLanguageNames(
-  new URLSearchParams(location.search).has('pseudo-languages'),
-);
 
 // Reads the App's own settings, and draws blocks at the block size setting, live (09 §8.1).
 function useBaseSettings(parts: AppParts): BaseSettingValues {
   const values = useSyncExternalStore(parts.userSettings.subscribe, parts.userSettings.read);
-  const settings = readBaseSettings(values, Object.keys(LANGUAGE_NAMES));
+  const settings = readBaseSettings(values, Object.keys(OFFERED_LANGUAGES));
   useLayoutEffect(() => {
     changeBlockSize(parts.editorState.workspace, settings.blockSize);
   }, [parts, settings.blockSize]);
   return settings;
 }
 
+// A newly chosen language shows once its words have loaded; until then the last one stays (10 §3.2).
+function useShownLanguage(parts: AppParts, chosen: string): string {
+  const [shown, setShown] = useState(chosen);
+  useEffect(() => {
+    let isStillChosen = true;
+    void parts.languageWords.load(chosen).then(() => {
+      if (isStillChosen) setShown(chosen);
+      void keepLoadedFilesOffline();
+    });
+    return () => {
+      isStillChosen = false;
+    };
+  }, [parts, chosen]);
+  return shown;
+}
+
 // The words follow the language setting live, without a reload (09 §9.3).
 function useFindText(parts: AppParts, set: PluginSetView, language: string): FindText {
   return useMemo(() => {
+    const { english: englishWords } = parts.languageWords;
+    const chosenWords = parts.languageWords.read(language) ?? englishWords;
     // The preset cards' words sit with the plugins' words, under `presets`.
-    const englishWords = { ...parts.pluginWords.en, presets: PRESET_WORDS.en ?? {} };
-    const english = makeLanguageFiles(BASE_ENGLISH, englishWords);
-    const chosenWords = { ...parts.pluginWords[language], presets: PRESET_WORDS[language] ?? {} };
-    const findText = makeFindText(chooseLanguageFiles(language, english, chosenWords), english);
+    const englishPlugins = { ...englishWords.plugins, presets: PRESET_WORDS.en ?? {} };
+    const english = makeLanguageFiles(BASE_ENGLISH, englishPlugins);
+    const chosenPlugins = { ...chosenWords.plugins, presets: PRESET_WORDS[language] ?? {} };
+    const files = chooseLanguageFiles(language, english, chosenWords.base, chosenPlugins);
+    const findText = makeFindText(files, english);
     // Plugins find their words through api.text, so they follow the language too.
     set.base.setWords(findText);
     return findText;
@@ -174,7 +189,8 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
   const set = useSyncExternalStore(parts.pluginSet.subscribe, parts.pluginSet.read);
   const kernel = useMemo(() => snapshotKernel(set.base.kernel), [set]);
   const settings = useBaseSettings(parts);
-  const findText = useFindText(parts, set, settings.language);
+  const shownLanguage = useShownLanguage(parts, settings.language);
+  const findText = useFindText(parts, set, shownLanguage);
   const editor = useEditor(parts, set, kernel, findText);
   const keyboard = useMemo(() => makeKeyboardParts(editor, parts.announcer), [editor, parts]);
   const isDragging = useIsDragging(parts);
@@ -191,7 +207,8 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
           storage={storage.appStorage}
           userSettings={parts.userSettings}
           findText={findText}
-          languages={LANGUAGE_NAMES}
+          wordsLanguage={shownLanguage}
+          languages={OFFERED_LANGUAGES}
           announcer={parts.announcer}
           projectStorage={storage}
           examples={SHIPPED_EXAMPLES}

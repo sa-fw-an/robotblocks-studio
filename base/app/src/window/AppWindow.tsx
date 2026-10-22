@@ -46,6 +46,8 @@ export type AppWindowProps = {
   storage: AppStorage;
   userSettings: UserSettings;
   findText: FindText;
+  // The language findText speaks: the setting's, once its words have arrived (10 §3.2).
+  wordsLanguage: string;
   // Each language the base has words for, by code, with its name in that language (09 §9.1).
   languages: Readonly<Record<string, string>>;
   // The app's one screen-reader voice (09 §13.1).
@@ -76,7 +78,7 @@ function SkipLinks({ findText, hasStage }: { findText: FindText; hasStage: boole
   );
 }
 
-// Reads the App's own settings and puts the theme, text size and language on the page.
+// Reads the App's own settings and puts the theme, text size and the words' language on the page.
 function useBaseSettings(props: AppWindowProps): BaseSettingValues {
   const { userSettings, kernel, findText, languages } = props;
   const userValues = useSyncExternalStore(userSettings.subscribe, userSettings.read);
@@ -85,7 +87,7 @@ function useBaseSettings(props: AppWindowProps): BaseSettingValues {
     themeChoice: settings.theme,
     textSize: settings.textSize,
     colorDefaults: kernel.registry.colors,
-    language: settings.language,
+    language: props.wordsLanguage,
     direction: findText('window.direction'),
   });
   return settings;
