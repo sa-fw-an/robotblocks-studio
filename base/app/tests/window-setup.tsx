@@ -213,6 +213,7 @@ function windowProps(
     workspace: <Words text="workspace" />,
     isDragging: false,
     toolStore: parts.toolStore,
+    blocksPicture: () => '<svg>blocks</svg>',
     presets: makeFakePresets(noted.switchedPresets),
   };
 }

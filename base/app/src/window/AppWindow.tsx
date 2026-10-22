@@ -72,6 +72,8 @@ export type AppWindowProps = {
   isDragging: boolean;
   // The open tool windows, kept by the App across rebuilds (09 §6).
   toolStore: ToolStore;
+  // Exporters get the blocks as an SVG; the editor that lays them out is the join's (11 §6.2).
+  blocksPicture: () => string;
   // Teachers' presets are the join's, since switching preset rebuilds the app (03 §11.5).
   presets: PresetActions;
 };
@@ -135,6 +137,7 @@ function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
         stopRun: () => {
           props.engine.stop();
         },
+        blocksPicture: props.blocksPicture,
       }}
       openTool={(tool) => {
         props.toolStore.open(tool);

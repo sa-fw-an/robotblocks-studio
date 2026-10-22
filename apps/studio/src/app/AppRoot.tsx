@@ -9,6 +9,7 @@ import {
   Workspace,
   changeBlockSize,
   chooseLanguageFiles,
+  drawEditorBlocks,
   findToolOfStack,
   listPalettes,
   makeBlockEditor,
@@ -237,6 +238,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       workspace={<Workspace editor={editor} />}
       isDragging={props.isDragging}
       toolStore={parts.toolStore}
+      blocksPicture={() => drawEditorBlocks(editor, parts.source.read())}
       presets={presets}
     />
   );
