@@ -1,4 +1,5 @@
 import type { Fraction, PluginMemory } from '@rbs/plugin-api';
+import type { SoundEffect } from '../sound/services';
 import type { PitchValue } from './pitch-names';
 import type { Key } from './scales';
 import { DEFAULT_VOLUME } from './settings';
@@ -12,11 +13,19 @@ export type Meter = { beatsPerBar: number; beatValue: Fraction };
 /** One pitch ready to play: its hertz, and the words the `music.notePlayed` message uses for it. */
 type SoundingPitch = { hz: number; text: string };
 
-/** What the pitch, drum and other blocks inside a `note` add to it (11 §5.5). */
-export type NoteBeingBuilt = { value: Fraction; pitches: SoundingPitch[]; drums: string[] };
+/** What the pitch, drum and other blocks inside a `note` add to it. `neighbours` are for `neighbour` (11 §5.5). */
+export type NoteBeingBuilt = {
+  value: Fraction;
+  pitches: SoundingPitch[];
+  drums: string[];
+  neighbours: SoundingPitch[];
+};
 
 /** A helper thread to start at a run time while a note plays: an "on every beat" or "on every note" action (11 §5.5). */
 export type HelperStart = { time: number; stack: string };
+
+/** How a note slides into its pitch inside a `glide`: each pitch starts at `fromRatio` times its own hertz. */
+export type PlannedGlide = { fromRatio: number; seconds: number };
 
 /** A note worked out to seconds, ready to book. `soundLength` differs from `end - start` for staccato and slur. */
 export type PlannedNote = {
@@ -24,7 +33,10 @@ export type PlannedNote = {
   drums: string[];
   instrument: string;
   volume: number;
+  drumVolumes: Readonly<Record<string, number>>;
   vibrato: { depth: number; rateHz: number } | null;
+  effects: SoundEffect[];
+  glide: PlannedGlide | null;
   start: number;
   end: number;
   soundLength: number;
@@ -32,6 +44,9 @@ export type PlannedNote = {
   noteValue: Fraction;
   helperStarts: HelperStart[];
 };
+
+/** In each pair of notes of `value`, the first is longer by `amount` and the second shorter by it (`swing`). */
+export type Swing = { amount: Fraction; value: Fraction; isSecond: boolean };
 
 /** An action that starts as a helper thread on every beat or every note of this thread (11 §5.5). */
 export type BeatHook = { every: 'beat' | 'note'; action: string };
@@ -63,9 +78,22 @@ export type MusicThreadMemory = {
   lastPitch: PitchValue | null;
   // From the drums plugin's `set-drum`: every pitch plays this drum instead (11 §5.6).
   drumForPitches: string | null;
+  // From the drums plugin's `set-drum-volume`: a drum named here plays at this volume, not the note's.
+  drumVolumes: Record<string, number>;
   // Notes inside a `tie` wait here, so notes of the same pitch can join before they are booked.
   tied: PlannedNote[] | null;
   beatHooks: BeatHook[];
+  // From the Step 4 rhythm, ornament and tone Holders. Each is only for the blocks inside its Holder.
+  swing: Swing | null;
+  skip: { every: number; count: number } | null;
+  // How many times each note plays, from `duplicate`.
+  copies: number;
+  neighbour: { steps: number; value: Fraction } | null;
+  // `lastHz` is the first pitch of the last note inside the glide, which the next note slides from.
+  glide: { length: Fraction; lastHz: number | null } | null;
+  // Each pitch inside also plays at these harmonics: 1 is twice its hertz, 2 three times.
+  harmonics: number[];
+  effects: SoundEffect[];
 };
 
 type MusicSharedMemory = {
@@ -93,8 +121,16 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     building: null,
     lastPitch: null,
     drumForPitches: null,
+    drumVolumes: {},
     tied: null,
     beatHooks: [],
+    swing: null,
+    skip: null,
+    copies: 1,
+    neighbour: null,
+    glide: null,
+    harmonics: [],
+    effects: [],
   },
   // Made fresh on every Play, so the master tempo goes back to the setting (06 §5.1).
   shared: { masterTempo: [] },

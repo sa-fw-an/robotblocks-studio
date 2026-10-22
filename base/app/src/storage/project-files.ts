@@ -40,7 +40,12 @@ export async function settleSameProject(
   return choice === 'replace' ? projectText : withField(projectText, 'id', newProjectId());
 }
 
+const PROJECT_ID_BYTES = 16;
+
 /** A new random project id, like `p_1b9d6bcd…`. */
 export function newProjectId(): string {
-  return `p_${crypto.randomUUID()}`;
+  // Not randomUUID: browsers leave it out on plain-http pages, like a phone on the local network.
+  const bytes = crypto.getRandomValues(new Uint8Array(PROJECT_ID_BYTES));
+  const hex = [...bytes].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+  return `p_${hex}`;
 }
