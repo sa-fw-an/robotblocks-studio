@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import {
   bodyOf,
   choosePalette,
@@ -26,6 +26,8 @@ const DONE_WHEN = 'Phone layout passes its 390 px tests.';
 const THEMES = ['Light', 'Dark', 'High contrast'];
 // Where a block dropped under a start block's top lands in its mouth.
 const INTO_MOUTH = { x: 24, y: 44 };
+// How far the forward block's top is panned past the workspace's top edge.
+const PAST_TOP_EDGE = 4;
 
 async function chooseTheme(page: Page, theme: string): Promise<void> {
   await page.getByRole('button', { name: 'Settings', exact: true }).tap();
@@ -58,14 +60,36 @@ async function buildProgram(page: Page): Promise<void> {
 
 // "Pickers open as bottom sheets" (08 §13.2).
 async function editStepsInSheet(page: Page): Promise<void> {
-  // Home fits the blocks in view, clear of the edges, as a user would before tapping a small value.
-  await page.getByRole('button', { name: 'Home (fit all)' }).tap();
   await tap(page, workspace(page).getByRole('button', { name: 'steps: 100' }));
   const sheet = page.getByRole('dialog');
   await expect(sheet).toHaveClass(/is-sheet/);
   await sheet.getByRole('textbox').fill('200');
   await sheet.getByRole('button', { name: 'OK' }).tap();
   await expect(workspace(page).getByRole('button', { name: 'steps: 200' })).toBeVisible();
+}
+
+function forwardBlock(page: Page): Locator {
+  return workspace(page).getByRole('treeitem', { name: /^forward/ });
+}
+
+// One finger pans the view up, from empty space at the left, until the forward block's top is past the top edge.
+async function panForwardPastTopEdge(page: Page): Promise<void> {
+  const touches = await page.context().newCDPSession(page);
+  const area = await workspace(page).boundingBox();
+  const forward = await forwardBlock(page).boundingBox();
+  if (area === null || forward === null) throw new Error('The workspace is not on the page');
+  const from = { x: area.x + 20, y: area.y + area.height * 0.75 };
+  const upBy = forward.y - area.y + PAST_TOP_EDGE;
+  await touchDrag(touches, from, { x: from.x, y: from.y - upBy });
+  const panned = await forwardBlock(page).boundingBox();
+  expect(panned?.y).toBeLessThan(area.y);
+}
+
+// The lower half of the value box is on screen, so a finger taps there.
+async function tapLowerHalf(page: Page, target: Locator): Promise<void> {
+  const box = await target.boundingBox();
+  if (box === null) throw new Error('The value box is not on the page');
+  await page.touchscreen.tap(box.x + box.width / 2, box.y + (box.height * 3) / 4);
 }
 
 async function checkEveryView(page: Page): Promise<void> {
@@ -130,6 +154,21 @@ for (const phone of PHONES) {
     }) => {
       await openApp(page);
       await openMyProjectsAndSettings(page);
+    });
+  });
+
+  test.describe(`${phone.name} phone, a value box near the top edge`, () => {
+    test.use({ viewport: phone, hasTouch: true, isMobile: true });
+
+    test('Tapping a value box near the top edge opens its picker', async ({ page }) => {
+      await openApp(page);
+      await buildProgram(page);
+      await page.getByRole('button', { name: 'Skip' }).tap();
+      await panForwardPastTopEdge(page);
+
+      await tapLowerHalf(page, workspace(page).getByRole('button', { name: 'steps: 100' }));
+
+      await expect(page.getByRole('dialog')).toBeVisible();
     });
   });
 }
