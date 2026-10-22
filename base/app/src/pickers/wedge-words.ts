@@ -92,7 +92,7 @@ function fitsAt(place: WedgePlace, fit: WordFit, measure: MeasureText): boolean 
   return isInsideRingBand(place.ring, box) && isBetweenEdges(wedgeEdges(place), box);
 }
 
-// Every way to cut the words in two: at a space, or just after a dot or a dash, like `drums.` and `kick`.
+// Every way to cut the words in two: at a space, or just after a dot or a dash, like `logic.` and `if`.
 function cutsInTwo(word: string): string[][] {
   const cuts: string[][] = [];
   for (let index = 1; index < word.length - 1; index++) {
