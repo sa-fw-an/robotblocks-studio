@@ -14,6 +14,9 @@ const LET_GO_MARGIN_SECONDS = 0.1;
 const MILLISECONDS_PER_SECOND = 1000;
 // Improved over v3: a gentle limiter at the end, so many loud voices together never clip and crackle.
 const LIMIT_DECIBELS = -3;
+// The limiter's compressor holds sound back by 6 ms to look ahead, in Chromium, WebKit and Firefox
+// alike (measured). outputLatency covers only the audio device, so it leaves this out (07 §3.1).
+const LIMITER_DELAY_SECONDS = 0.006;
 
 function waitSeconds(seconds: number): Promise<void> {
   return new Promise((resolve) => {
@@ -28,8 +31,9 @@ function rawNow(): number {
 
 function readOutputDelay(): number {
   const rawContext = getContext().rawContext;
-  // Safari doesn't report outputLatency yet, and then the delay is 0 (07 §3.1).
-  return 'outputLatency' in rawContext ? rawContext.outputLatency : 0;
+  // Safari doesn't report outputLatency yet, and then the browser's part is 0 (07 §3.1).
+  const browserDelay = 'outputLatency' in rawContext ? rawContext.outputLatency : 0;
+  return browserDelay + LIMITER_DELAY_SECONDS;
 }
 
 // Safari's audio session is newer than TypeScript's list of browser parts.
@@ -56,9 +60,12 @@ type ToneVoices = {
   recordings: Map<string, ToneAudioBuffer>;
 };
 
-async function loadSample(voices: ToneVoices, url: string): Promise<void> {
-  if (voices.recordings.has(url)) return;
-  voices.recordings.set(url, trimSilentStart(await ToneAudioBuffer.fromUrl(url)));
+async function loadSample(voices: ToneVoices, url: string): Promise<number> {
+  const kept = voices.recordings.get(url);
+  if (kept !== undefined) return kept.duration;
+  const recording = trimSilentStart(await ToneAudioBuffer.fromUrl(url));
+  voices.recordings.set(url, recording);
+  return recording.duration;
 }
 
 function letGoOfVoice(voices: ToneVoices, id: number): void {

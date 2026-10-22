@@ -1,4 +1,7 @@
+import { useState } from 'react';
 import type { ReactNode } from 'react';
+import { ProjectFileError } from '@rbs/program';
+import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import type { ProjectStorage } from '../storage/index';
 
@@ -13,27 +16,44 @@ type ExamplesListProps = {
   examples: readonly ExampleProject[];
   storage: ProjectStorage;
   findText: FindText;
+  announcer: Pick<Announcer, 'announce'>;
   onOpened: () => void;
 };
 
+// Reading an example fetches its file, which fails offline if this browser hasn't kept it yet.
+function problemText(error: unknown, findText: FindText): string {
+  if (error instanceof ProjectFileError) return findText(`storage.fileProblems.${error.problem}`);
+  return findText('window.examples.openFailed');
+}
+
 /** The examples, as buttons. Picking one opens a copy of it as a new project. */
-export function ExamplesList({
-  examples,
-  storage,
-  findText,
-  onOpened,
-}: ExamplesListProps): ReactNode {
+export function ExamplesList(props: ExamplesListProps): ReactNode {
+  const { examples, storage, findText, announcer, onOpened } = props;
+  const [isOpening, setIsOpening] = useState(false);
+  const [problem, setProblem] = useState('');
+
   async function open(example: ExampleProject): Promise<void> {
-    await storage.openExample(await example.read());
-    onOpened();
+    setIsOpening(true);
+    setProblem('');
+    try {
+      await storage.openExample(await example.read());
+      onOpened();
+    } catch (error) {
+      // The problem is said once through the one announcer, not by a live region of its own (09 §13.1).
+      const words = problemText(error, findText);
+      setProblem(words);
+      announcer.announce(words, 'assertive');
+      setIsOpening(false);
+    }
   }
   return (
     <>
       <p>{findText('window.examples.intro')}</p>
+      <p>{problem}</p>
       <ul className="rbs-examples">
         {examples.map((example) => (
           <li key={example.title}>
-            <button type="button" onClick={() => void open(example)}>
+            <button type="button" disabled={isOpening} onClick={() => void open(example)}>
               <span>{example.title}</span>
               {example.hasMissingBlocks && (
                 <span className="rbs-examples-missing">

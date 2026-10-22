@@ -7,6 +7,9 @@ const LONG_LENGTH = 5;
 const THREADS = 16;
 const CHORD = [262, 330, 392];
 const STOP_SILENT_WITHIN_SECONDS = 0.05;
+// v3's gong recording rings for about 5 s.
+const GONG_SECONDS = 5;
+const GONG = { instrument: 'drums.gong', channel: 'drum', volume: 100 };
 
 type TestSound = Awaited<ReturnType<typeof makeTestSound>>;
 
@@ -92,4 +95,28 @@ test('after silence every voice is forgotten, so new sounds steal nothing', asyn
   sound.silence();
   fillEveryVoice(sound, Array<string>(VOICE_LIMIT).fill('a'));
   expect(stops(events)).toEqual([]);
+});
+
+async function makeGongSound() {
+  const testSound = await makeTestSound();
+  testSound.recordingSeconds.set('gong.mp3', GONG_SECONDS);
+  testSound.sound.registerInstrument('drums.gong', { kind: 'unpitched-sample', url: 'gong.mp3' });
+  await testSound.sound.load(['drums.gong']);
+  return testSound;
+}
+
+test('fast gong hits keep to the voice limit, as each one rings to the end of its recording', async () => {
+  const { sound, events } = await makeGongSound();
+  for (let index = 0; index <= VOICE_LIMIT; index += 1) {
+    sound.hit({ ...GONG, at: index * 0.1, length: 0.1 });
+  }
+  expect(stops(events)).toEqual([{ kind: 'stop', voice: 0, at: VOICE_LIMIT * 0.1 }]);
+});
+
+test('a drum that still rings is not stolen as if it were fading out', async () => {
+  const { sound, events } = await makeGongSound();
+  fillEveryVoice(sound, Array<string>(VOICE_LIMIT - 1).fill('a'));
+  sound.hit({ ...GONG, at: 0.5, length: 0.1 });
+  sound.play({ ...TONE, channel: 'a', hz: 440, at: 1, length: 0.25 });
+  expect(stops(events)).toEqual([{ kind: 'stop', voice: 0, at: 1 }]);
 });

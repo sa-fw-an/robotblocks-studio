@@ -4,6 +4,7 @@ import type { Base } from '../start-base';
 import words from './text/en.json';
 
 const OCTAVES = ['2', '4', '6'];
+// Copied from the sound plugin: importing it would load plugin code with this page, outside the catalog.
 const MIDDLE_C_HZ = 261.63;
 const MIDDLE_OCTAVE = 4;
 const TRY_SECONDS = 0.5;

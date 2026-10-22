@@ -10,12 +10,14 @@ declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: (string | Precac
 
 // Cache names carry the app's folder, so two copies on one site never share caches (10 §4).
 const CACHE_PREFIX = `robotblocks:${new URL('./', self.location.href).pathname}`;
-const PLUGINS_CACHE = `${CACHE_PREFIX}-plugins`;
-const MEDIA_CACHE = `${CACHE_PREFIX}-media`;
-const PLUGINS_FOLDER = new URL('./assets/plugins/', self.location.href).href;
-const MEDIA_FOLDER = new URL('./assets/media/', self.location.href).href;
 
-// The list holds every built file. Plugin code and media are left out of the shell (10 §5.1).
+// Plugin code, media, examples and words are kept the first time they are used, each kind in its own cache (10 §5.1).
+const KEPT_ON_FIRST_USE = ['plugins', 'media', 'examples', 'text'].map((kind) => ({
+  folder: new URL(`./assets/${kind}/`, self.location.href).href,
+  cacheName: `${CACHE_PREFIX}-${kind}`,
+}));
+
+// The list holds every built file. The files kept on first use are left out of the shell (10 §5.1).
 const BUILD_FILES = self.__WB_MANIFEST.map((entry) =>
   typeof entry === 'string' ? { url: entry } : entry,
 );
@@ -23,51 +25,45 @@ const BUILD_ADDRESSES = new Set(
   BUILD_FILES.map((entry) => new URL(entry.url, self.location.href).href),
 );
 
-function isExtra(address: string): boolean {
-  return address.startsWith(PLUGINS_FOLDER) || address.startsWith(MEDIA_FOLDER);
-}
-
-function cacheFor(address: string): string {
-  return address.startsWith(MEDIA_FOLDER) ? MEDIA_CACHE : PLUGINS_CACHE;
+function cacheFor(address: string): string | undefined {
+  return KEPT_ON_FIRST_USE.find(({ folder }) => address.startsWith(folder))?.cacheName;
 }
 
 setCacheNameDetails({ prefix: CACHE_PREFIX, precache: 'shell' });
 precacheAndRoute(
-  BUILD_FILES.filter((entry) => !isExtra(new URL(entry.url, self.location.href).href)),
+  BUILD_FILES.filter(
+    (entry) => cacheFor(new URL(entry.url, self.location.href).href) === undefined,
+  ),
 );
 
 // A module import asks with an Origin header and the server answers `Vary: Origin`; a hashed file is the same for every asker.
 const MATCH_ANY_ASKER = { ignoreVary: true };
 
 // Hashed names never change, so a cached copy is always right. Errors and partial answers are never kept.
-registerRoute(
-  ({ url }) => url.href.startsWith(PLUGINS_FOLDER),
-  new CacheFirst({
-    cacheName: PLUGINS_CACHE,
-    matchOptions: MATCH_ANY_ASKER,
-    plugins: [new CacheableResponsePlugin({ statuses: [200] })],
-  }),
-);
-// Safari asks for byte ranges when it plays media; they are cut from the whole cached file (10 §5.1).
-registerRoute(
-  ({ url }) => url.href.startsWith(MEDIA_FOLDER),
-  new CacheFirst({
-    cacheName: MEDIA_CACHE,
-    matchOptions: MATCH_ANY_ASKER,
-    plugins: [new CacheableResponsePlugin({ statuses: [200] }), new RangeRequestsPlugin()],
-  }),
-);
+for (const { folder, cacheName } of KEPT_ON_FIRST_USE) {
+  registerRoute(
+    ({ url }) => url.href.startsWith(folder),
+    new CacheFirst({
+      cacheName,
+      matchOptions: MATCH_ANY_ASKER,
+      // Safari asks for byte ranges when it plays media; they are cut from the whole cached file (10 §5.1).
+      plugins: [new CacheableResponsePlugin({ statuses: [200] }), new RangeRequestsPlugin()],
+    }),
+  );
+}
 
 async function cacheFiles(addresses: readonly string[]): Promise<void> {
-  for (const address of addresses.filter(isExtra)) {
-    const cache = await caches.open(cacheFor(address));
+  for (const address of addresses) {
+    const cacheName = cacheFor(address);
+    if (cacheName === undefined) continue;
+    const cache = await caches.open(cacheName);
     if ((await cache.match(address)) === undefined) await cache.add(address);
   }
 }
 
-// Old plugin files are dropped once this version starts: only this build's files stay (10 §6.3).
+// Old files are dropped once this version starts: only this build's files stay (10 §6.3).
 async function dropOldFiles(): Promise<void> {
-  for (const cacheName of [PLUGINS_CACHE, MEDIA_CACHE]) {
+  for (const { cacheName } of KEPT_ON_FIRST_USE) {
     const cache = await caches.open(cacheName);
     const requests = await cache.keys();
     const old = requests.filter((request) => !BUILD_ADDRESSES.has(request.url));

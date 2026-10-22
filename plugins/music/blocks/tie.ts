@@ -10,14 +10,17 @@ export default defineBlock({
   shape: 'holder',
   mouths: ['do'],
   // The notes inside are collected first, so back-to-back notes of the same pitch become one long note.
+  // Inside a tuplet, the tie joins only its own part of the tuplet's list.
   *run(ctx) {
     const thread = ctx.memory(musicMemory);
-    if (thread.tied !== null) return yield* ctx.runMouth('do');
-    thread.tied = [];
+    const outer = thread.tied;
+    const collected = outer ?? [];
+    const first = collected.length;
+    thread.tied = collected;
     const signal = yield* ctx.runMouth('do');
-    const tied = thread.tied;
-    thread.tied = null;
-    yield* playCollectedNotes(playerForBlock(ctx), joinTiedNotes(tied));
+    collected.splice(first, collected.length - first, ...joinTiedNotes(collected.slice(first)));
+    thread.tied = outer;
+    if (outer === null) yield* playCollectedNotes(playerForBlock(ctx), collected);
     return signal;
   },
 });

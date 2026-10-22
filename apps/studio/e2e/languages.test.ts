@@ -19,12 +19,13 @@ const WITH_TEST_LANGUAGES = '/?pseudo-languages';
 const LANGUAGES = ['es', 'ar', 'de', 'ta', 'ja', 'he', 'en-x-reversed', 'en-x-rtl'];
 const DONE_WHEN = 'A right-to-left pseudo-language and a right-to-left language lay out correctly';
 
-// Chosen in Settings, as a user would. The settings screen's words change at once, so Escape closes it.
+// Chosen in Settings, as a user would. The new words show once their file has arrived (10 §3.2).
 async function chooseLanguage(page: Page, language: string): Promise<void> {
   await page.getByRole('button', { name: 'Settings' }).click();
   const settings = page.getByRole('dialog', { name: 'Settings' });
   await settings.getByRole('button', { name: 'General' }).click();
   await settings.getByRole('combobox', { name: 'Language' }).selectOption(language);
+  await expect(page.locator('html')).toHaveAttribute('lang', language);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
 }
@@ -188,4 +189,45 @@ test(`"${DONE_WHEN}": the stage card goes full screen, hides and resizes from it
   await page.getByRole('button', { name: 'Leave full screen' }).click();
   await page.getByRole('button', { name: 'Hide the stage' }).click();
   await expect(card).toHaveAttribute('data-mode', 'hidden');
+});
+
+// A words file is built as assets/text/<language>-<8-letter hash>.js.
+const WORDS_FILE = /\/assets\/text\/(.+)-[\w-]{8}\.js$/;
+
+// The language of every words file the page fetches, as it fetches them.
+function watchWordsFiles(page: Page): Set<string> {
+  const languages = new Set<string>();
+  page.on('request', (request) => {
+    const language = WORDS_FILE.exec(request.url())?.[1];
+    if (language !== undefined) languages.add(language);
+  });
+  return languages;
+}
+
+test('the app starts with only the words in use, and fetches a new language when it is chosen', async ({
+  page,
+}) => {
+  const fetched = watchWordsFiles(page);
+  await openApp(page);
+  expect([...fetched]).toEqual(['en']);
+
+  await chooseLanguage(page, 'de');
+
+  await expect(page.getByRole('button', { name: 'Spielen' })).toBeVisible();
+  expect([...fetched]).toEqual(['en', 'de']);
+});
+
+test('a language chosen on the first visit still shows after an offline reload', async ({
+  page,
+  context,
+}) => {
+  await openApp(page);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await chooseLanguage(page, 'de');
+  await expect(page.getByRole('button', { name: 'Spielen' })).toBeVisible();
+
+  await context.setOffline(true);
+  await page.reload();
+
+  await expect(page.getByRole('button', { name: 'Spielen' })).toBeVisible();
 });
