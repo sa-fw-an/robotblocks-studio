@@ -16,6 +16,20 @@ const toneContext = vi.hoisted(() => {
 // How Tone's parts were wired, and which files were fetched.
 const heard = vi.hoisted(() => ({ wiring: [] as string[], fetched: [] as string[] }));
 
+// A recording of 1000 samples a second whose first 3 samples are silent.
+const recording = vi.hoisted(() => {
+  const made = {
+    numberOfChannels: 1,
+    sampleRate: 1000,
+    getChannelData: () => Float32Array.from([0, 0.0001, 0, 0.5, 0.2]),
+    slice: (start: number) => {
+      heard.wiring.push(`recording cut from ${String(start)} s`);
+      return made;
+    },
+  };
+  return made;
+});
+
 vi.mock('tone', () => {
   function standIn(name: string) {
     return class {
@@ -38,7 +52,7 @@ vi.mock('tone', () => {
   }
   const fromUrl = (url: string) => {
     heard.fetched.push(url);
-    return url === 'missing.mp3' ? Promise.reject(new Error('404')) : Promise.resolve({});
+    return url === 'missing.mp3' ? Promise.reject(new Error('404')) : Promise.resolve(recording);
   };
   return {
     getContext: () => toneContext,
@@ -88,4 +102,12 @@ test('a recording that cannot be fetched fails to load', async () => {
   const output = makeToneOutput();
 
   await expect(output.loadSample('missing.mp3')).rejects.toThrow('404');
+});
+
+test('the silence at the start of a loaded recording is cut, so its notes start on time', async () => {
+  const output = makeToneOutput();
+
+  await output.loadSample('piano.mp3');
+
+  expect(heard.wiring).toContain('recording cut from 0.003 s');
 });

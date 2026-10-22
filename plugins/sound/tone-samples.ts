@@ -1,5 +1,6 @@
 import { Gain, ToneBufferSource, Vibrato } from 'tone';
 import type { InputNode, ToneAudioBuffer } from 'tone';
+import { silentStart } from './recordings';
 import type { VoiceRequest } from './sound-output';
 import { makeVoiceEffects } from './tone-effects';
 import type { ToneVoice } from './tone-voice';
@@ -10,6 +11,17 @@ const SAMPLE_RELEASE_SECONDS = 0.1;
 const SAMPLE_ATTACK_SECONDS = 0.003;
 // Vibrato depth comes as 0 to 100; Tone's Vibrato counts from 0 to 1.
 const FULL_DEPTH = 100;
+
+/** The recording without the silence at its start, so a note sounds exactly when it is booked. */
+export function trimSilentStart(recording: ToneAudioBuffer): ToneAudioBuffer {
+  const channels = Array.from({ length: recording.numberOfChannels }, (_slot, channel) =>
+    recording.getChannelData(channel),
+  );
+  const silentSamples = silentStart(channels);
+  // Safari doesn't skip the silence an MP3 encoder adds, so its notes would start up to 40 ms late.
+  if (silentSamples === 0) return recording;
+  return recording.slice(silentSamples / recording.sampleRate);
+}
 
 // A recording has no pitch knob to wobble, so vibrato is Tone's Vibrato effect, as in v3.
 function makeVibrato(request: VoiceRequest): Vibrato[] {

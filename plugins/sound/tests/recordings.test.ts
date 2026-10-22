@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { noteToHz, pickRecording } from '../recordings';
+import { noteToHz, pickRecording, silentStart } from '../recordings';
 
 const MANDOLIN = [
   { url: 'a4.mp3', note: 'A4' },
@@ -28,4 +28,15 @@ test('each pitch plays the nearest recording, like the mandolin with three', () 
 
 test('the picked recording carries the pitch it was made at', () => {
   expect(pickRecording(MANDOLIN, 1000)).toEqual({ url: 'a5.mp3', recordedHz: 880 });
+});
+
+test('the silent start of a recording ends where any channel first makes a sound', () => {
+  const left = Float32Array.from([0, 0, 0, 0.3]);
+  const right = Float32Array.from([0, 0.0005, 0.2, 0]);
+
+  expect(silentStart([left, right])).toBe(2);
+});
+
+test('a recording that never makes a sound is silent all the way', () => {
+  expect(silentStart([new Float32Array(4)])).toBe(4);
 });

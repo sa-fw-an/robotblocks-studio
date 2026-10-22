@@ -1,6 +1,6 @@
 import { Gain, getContext, Limiter, start, ToneAudioBuffer } from 'tone';
 import type { SoundOutput, VoiceRequest } from './sound-output';
-import { startSampleVoice } from './tone-samples';
+import { startSampleVoice, trimSilentStart } from './tone-samples';
 import { startSynthVoice } from './tone-synths';
 import { disposeToneVoice } from './tone-voice';
 import type { ToneVoice } from './tone-voice';
@@ -58,7 +58,7 @@ type ToneVoices = {
 
 async function loadSample(voices: ToneVoices, url: string): Promise<void> {
   if (voices.recordings.has(url)) return;
-  voices.recordings.set(url, await ToneAudioBuffer.fromUrl(url));
+  voices.recordings.set(url, trimSilentStart(await ToneAudioBuffer.fromUrl(url)));
 }
 
 function letGoOfVoice(voices: ToneVoices, id: number): void {
