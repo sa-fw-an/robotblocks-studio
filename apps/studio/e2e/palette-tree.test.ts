@@ -69,7 +69,7 @@ for (const size of SIZES) {
   });
 }
 
-test.describe('laptop, 1280 × 800, scrolling the palettes', () => {
+test.describe('laptop, 1280 × 800, the palette bar’s look', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
   test('the palette bar scrolls with a thin, quiet scrollbar', async ({ page }) => {
@@ -94,6 +94,15 @@ test.describe('laptop, 1280 × 800, scrolling the palettes', () => {
 
     expect(searchBox?.y).toBeGreaterThanOrEqual(barTop);
     expect(searchBox?.y).toBeLessThan(barTop + 20);
+  });
+
+  test('a plugin’s row is a light heading, shorter than its palettes’ rows', async ({ page }) => {
+    await openApp(page);
+    const logic = paletteTree(page).getByRole('treeitem', { name: 'Logic', exact: true });
+    const flow = paletteTree(page).getByRole('treeitem', { name: 'Flow', exact: true });
+
+    const headingHeight = (await logic.boundingBox())?.height ?? 0;
+    expect(headingHeight).toBeLessThan((await flow.boundingBox())?.height ?? 0);
   });
 });
 
