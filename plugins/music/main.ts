@@ -20,9 +20,40 @@ import sharpBlock from './blocks/sharp';
 import flatBlock from './blocks/flat';
 import currentPitchBlock from './blocks/current-pitch';
 import pitchAsBlock from './blocks/pitch-as';
+import scaleDegreeBlock from './blocks/scale-degree';
+import nthModalPitchBlock from './blocks/nth-modal-pitch';
+import accidentalBlock from './blocks/accidental';
+import transposeBlock from './blocks/transpose';
+import scalarTransposeBlock from './blocks/scalar-transpose';
+import ratioTransposeBlock from './blocks/ratio-transpose';
+import setOctaveBlock from './blocks/set-octave';
+import invertBlock from './blocks/invert';
+import setPitchNumberOffsetBlock from './blocks/set-pitch-number-offset';
+import numberToPitchBlock from './blocks/number-to-pitch';
+import numberToOctaveBlock from './blocks/number-to-octave';
+import yToPitchBlock from './blocks/y-to-pitch';
+import pitchToHertzBlock from './blocks/pitch-to-hertz';
+import deltaPitchBlock from './blocks/delta-pitch';
+import consonantStepUpBlock from './blocks/consonant-step-up';
+import consonantStepDownBlock from './blocks/consonant-step-down';
 import setKeyBlock from './blocks/set-key';
 import movableDoBlock from './blocks/movable-do';
 import scalarIntervalBlock from './blocks/scalar-interval';
+import defineModeBlock from './blocks/define-mode';
+import semitoneIntervalBlock from './blocks/semitone-interval';
+import ratioIntervalBlock from './blocks/ratio-interval';
+import chordBlock from './blocks/chord';
+import arpeggioBlock from './blocks/arpeggio';
+import doublyBlock from './blocks/doubly';
+import setTemperamentBlock from './blocks/set-temperament';
+import keyBlock from './blocks/key';
+import currentModeBlock from './blocks/current-mode';
+import modeLengthBlock from './blocks/mode-length';
+import intervalNumberBlock from './blocks/interval-number';
+import currentIntervalBlock from './blocks/current-interval';
+import measureSemitonesBlock from './blocks/measure-semitones';
+import measureScalarBlock from './blocks/measure-scalar';
+import temperamentLengthBlock from './blocks/temperament-length';
 import setInstrumentBlock from './blocks/set-instrument';
 import vibratoBlock from './blocks/vibrato';
 import staccatoBlock from './blocks/staccato';
@@ -80,9 +111,40 @@ export default definePlugin({
     flatBlock,
     currentPitchBlock,
     pitchAsBlock,
+    scaleDegreeBlock,
+    nthModalPitchBlock,
+    accidentalBlock,
+    transposeBlock,
+    scalarTransposeBlock,
+    ratioTransposeBlock,
+    setOctaveBlock,
+    invertBlock,
+    setPitchNumberOffsetBlock,
+    numberToPitchBlock,
+    numberToOctaveBlock,
+    yToPitchBlock,
+    pitchToHertzBlock,
+    deltaPitchBlock,
+    consonantStepUpBlock,
+    consonantStepDownBlock,
     setKeyBlock,
     movableDoBlock,
     scalarIntervalBlock,
+    defineModeBlock,
+    semitoneIntervalBlock,
+    ratioIntervalBlock,
+    chordBlock,
+    arpeggioBlock,
+    doublyBlock,
+    setTemperamentBlock,
+    keyBlock,
+    currentModeBlock,
+    modeLengthBlock,
+    intervalNumberBlock,
+    currentIntervalBlock,
+    measureSemitonesBlock,
+    measureScalarBlock,
+    temperamentLengthBlock,
     setInstrumentBlock,
     vibratoBlock,
     staccatoBlock,
