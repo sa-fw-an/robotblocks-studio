@@ -1,7 +1,8 @@
 import type { EngineApi, TimeApi } from '@rbs/plugin-api';
 import { FALLBACK_SYNTH, MIDDLE_C_HZ } from './instruments';
-import type { InstrumentSource, LoadReport, SoundService, SynthName } from './services';
-import type { SoundOutput, VoiceRequest } from './sound-output';
+import { pickRecording } from './recordings';
+import type { InstrumentSource, LoadReport, SoundService } from './services';
+import type { SoundOutput, VoiceRequest, VoiceSound } from './sound-output';
 import { forgetFinished, pickVoiceToSteal, soundingDuring, VOICE_LIMIT } from './voices';
 import type { Voice } from './voices';
 
@@ -9,6 +10,7 @@ import type { Voice } from './voices';
 const STOP_FADE_SECONDS = 0.03;
 const SHORTEST_SECONDS = 0.01; // 07 §12.1
 export const LOUDEST_VOLUME = 100;
+const MIDDLE_VOLUME = 50;
 
 /** The `sound` service, plus what the plugin's own run hooks need. */
 export type FullSoundService = SoundService & {
@@ -16,13 +18,14 @@ export type FullSoundService = SoundService & {
   untilQuiet(): Promise<void>;
 };
 
-// What a loaded instrument plays: a synth, and the pitch a hit plays at.
-type Playable = { synth: SynthName; hz: number };
-
-const FALLBACK: Playable = { synth: FALLBACK_SYNTH, hz: MIDDLE_C_HZ };
+const FALLBACK: InstrumentSource = { kind: 'synth', synth: FALLBACK_SYNTH, hz: MIDDLE_C_HZ };
 
 // One booking, with run time `at`, once its instrument is known.
-type Sound = Omit<VoiceRequest, 'loudness'> & { channel: string; volume: number };
+type Sound = Omit<VoiceRequest, 'loudness'> & {
+  channel: string;
+  volume: number;
+  defaultVolume?: number;
+};
 type Untimed<Booking> = Omit<Booking, 'at'>;
 
 type SoundState = {
@@ -30,7 +33,10 @@ type SoundState = {
   engine: EngineApi;
   output: SoundOutput;
   registered: Map<string, InstrumentSource>;
-  loaded: Map<string, Playable>;
+  // What each loaded instrument plays: its own source, or the fallback when its files failed.
+  loaded: Map<string, InstrumentSource>;
+  // Each instrument's load, so two asks for one instrument fetch its files once.
+  loading: Map<string, Promise<boolean>>;
   voices: Voice[];
   // How many instruments are loading mid-run. Until none are, bookings wait in `waiting`.
   loadsMidRun: number;
@@ -38,26 +44,81 @@ type SoundState = {
   quiet: Promise<void>;
 };
 
+// v3's volume curve (synthutils.js setVolume): volume 50 plays at the instrument's default volume.
 // Volumes come from other plugins' blocks, so they are kept inside 0 to 100 here.
-function toLoudness(volume: number): number {
-  return Math.min(Math.max(volume, 0), LOUDEST_VOLUME) / LOUDEST_VOLUME;
+function toLoudness(volume: number, defaultVolume = MIDDLE_VOLUME): number {
+  const kept = Math.min(Math.max(volume, 0), LOUDEST_VOLUME);
+  const aboveMiddle = (kept - MIDDLE_VOLUME) / MIDDLE_VOLUME;
+  const level =
+    kept > MIDDLE_VOLUME
+      ? defaultVolume + aboveMiddle * (LOUDEST_VOLUME - defaultVolume)
+      : (kept / MIDDLE_VOLUME) * defaultVolume;
+  return level / LOUDEST_VOLUME;
 }
 
-// Sample files are not built yet (07 §18), so a sample falls back like a missing file (07 §10.3).
-function playableFor(source: InstrumentSource | undefined): Playable | undefined {
-  if (source?.kind !== 'synth') return undefined;
-  return { synth: source.synth, hz: source.hz };
+function filesOf(source: InstrumentSource): string[] {
+  switch (source.kind) {
+    case 'sample':
+      return source.recordings.map((recording) => recording.url);
+    case 'unpitched-sample':
+      return [source.url];
+    case 'synth':
+      return [];
+  }
+}
+
+// Resolves to whether the instrument loaded. A synth is ready at once; a failed file falls back (07 §10.3).
+function loadOne(state: SoundState, instrument: string): Promise<boolean> {
+  const source = state.registered.get(instrument);
+  if (source === undefined || filesOf(source).length === 0) {
+    state.loaded.set(instrument, source ?? FALLBACK);
+    return Promise.resolve(source !== undefined);
+  }
+  const files = filesOf(source).map((url) => state.output.loadSample(url));
+  return Promise.all(files).then(
+    () => {
+      state.loaded.set(instrument, source);
+      return true;
+    },
+    () => {
+      state.loaded.set(instrument, FALLBACK);
+      return false;
+    },
+  );
 }
 
 function load(state: SoundState, instruments: readonly string[]): Promise<LoadReport> {
-  const failed: string[] = [];
-  for (const instrument of new Set(instruments)) {
-    if (state.loaded.has(instrument)) continue;
-    const playable = playableFor(state.registered.get(instrument));
-    if (playable === undefined) failed.push(instrument);
-    state.loaded.set(instrument, playable ?? FALLBACK);
+  const notLoaded = [...new Set(instruments)].filter((instrument) => !state.loaded.has(instrument));
+  const loads = notLoaded.map((instrument) => {
+    const pending = state.loading.get(instrument) ?? loadOne(state, instrument);
+    state.loading.set(instrument, pending);
+    return pending;
+  });
+  return Promise.all(loads).then((results) => ({
+    failed: notLoaded.filter((_instrument, index) => results[index] !== true),
+  }));
+}
+
+// A note on a sampled instrument plays the recording nearest its pitch, shifted to it.
+function voiceSoundFor(source: InstrumentSource, hz: number): VoiceSound {
+  switch (source.kind) {
+    case 'sample':
+      return { kind: 'sample', ...pickRecording(source.recordings, hz) };
+    case 'unpitched-sample':
+      return { kind: 'unpitched-sample', url: source.url };
+    case 'synth':
+      return { kind: 'synth', synth: source.synth };
   }
-  return Promise.resolve({ failed });
+}
+
+// What a note at `hz` plays on this instrument, and how loud its volume 50 is.
+function asNote(source: InstrumentSource, hz: number) {
+  return { sound: voiceSoundFor(source, hz), hz, defaultVolume: source.defaultVolume };
+}
+
+// A hit has no pitch of its own: a synth plays its `hz`, a pitched recording plays middle C.
+function asHit(source: InstrumentSource) {
+  return asNote(source, source.kind === 'synth' ? source.hz : MIDDLE_C_HZ);
 }
 
 function makeRoom(state: SoundState, channel: string, start: number, end: number): void {
@@ -71,11 +132,12 @@ function makeRoom(state: SoundState, channel: string, start: number, end: number
 }
 
 // `start` is a clock time.
-function bookAt(state: SoundState, { channel, volume, ...sound }: Untimed<Sound>, start: number) {
-  const length = Math.max(sound.length, SHORTEST_SECONDS);
+function bookAt(state: SoundState, sound: Untimed<Sound>, start: number): void {
+  const { channel, volume, defaultVolume, ...voice } = sound;
+  const length = Math.max(voice.length, SHORTEST_SECONDS);
   makeRoom(state, channel, start, start + length);
-  const loudness = toLoudness(volume);
-  const id = state.output.startVoice({ ...sound, at: start, length, loudness });
+  const loudness = toLoudness(volume, defaultVolume);
+  const id = state.output.startVoice({ ...voice, at: start, length, loudness });
   state.voices.push({ id, channel, start, end: start + length });
 }
 
@@ -84,15 +146,23 @@ function bookNow(state: SoundState, { at, ...sound }: Sound): void {
   bookAt(state, sound, Math.max(state.time.toClockTime(at), state.time.now()));
 }
 
+function loadedSource(state: SoundState, instrument: string): InstrumentSource {
+  return state.loaded.get(instrument) ?? FALLBACK;
+}
+
 // A preview plays at once, outside any run, so nothing is held while it loads (08 §11.1).
 function preview(
   state: SoundState,
   instrument: string,
-  makeSound: (playable: Playable) => Untimed<Sound>,
+  makeSound: (source: InstrumentSource) => Untimed<Sound>,
 ): void {
-  void load(state, [instrument]).then(() => {
-    bookAt(state, makeSound(state.loaded.get(instrument) ?? FALLBACK), state.time.now());
-  });
+  const loading = load(state, [instrument]);
+  const bookPreview = (): void => {
+    bookAt(state, makeSound(loadedSource(state, instrument)), state.time.now());
+  };
+  // A synth is ready at once; a sample plays as soon as its files are loaded.
+  if (state.loaded.has(instrument)) bookPreview();
+  else void loading.then(bookPreview);
 }
 
 // An instrument the scan before Play couldn't see loads now, while the whole run waits (07 §10.2).
@@ -110,11 +180,11 @@ function loadMidRun(state: SoundState, instrument: string): void {
 function book(
   state: SoundState,
   instrument: string,
-  makeSound: (playable: Playable) => Sound,
+  makeSound: (source: InstrumentSource) => Sound,
 ): void {
   if (!state.loaded.has(instrument)) loadMidRun(state, instrument);
   const bookLoaded = (): void => {
-    bookNow(state, makeSound(state.loaded.get(instrument) ?? FALLBACK));
+    bookNow(state, makeSound(loadedSource(state, instrument)));
   };
   // Every booking waits while something loads, so all of them move with the held run.
   if (state.loadsMidRun > 0) state.waiting.push(bookLoaded);
@@ -128,6 +198,7 @@ function makeState(time: TimeApi, engine: EngineApi, output: SoundOutput): Sound
     output,
     registered: new Map(),
     loaded: new Map(),
+    loading: new Map(),
     voices: [],
     loadsMidRun: 0,
     waiting: [],
@@ -145,20 +216,21 @@ export function makeSoundService(
     registerInstrument(name, source) {
       state.registered.set(name, source);
       state.loaded.delete(name);
+      state.loading.delete(name);
     },
     listInstruments: () => [...state.registered.keys()],
     load: (instruments) => load(state, instruments),
-    play({ instrument, hz, vibrato, ...note }) {
-      book(state, instrument, ({ synth }) => ({ ...note, synth, hz, vibrato }));
+    play: ({ instrument, hz, ...note }) => {
+      book(state, instrument, (source) => ({ ...note, ...asNote(source, hz) }));
     },
-    hit({ instrument, ...hit }) {
-      book(state, instrument, ({ synth, hz }) => ({ ...hit, synth, hz }));
+    hit: ({ instrument, ...hit }) => {
+      book(state, instrument, (source) => ({ ...hit, ...asHit(source) }));
     },
-    playNow({ instrument, hz, vibrato, ...note }) {
-      preview(state, instrument, ({ synth }) => ({ ...note, synth, hz, vibrato }));
+    playNow: ({ instrument, hz, ...note }) => {
+      preview(state, instrument, (source) => ({ ...note, ...asNote(source, hz) }));
     },
-    hitNow({ instrument, ...hit }) {
-      preview(state, instrument, ({ synth, hz }) => ({ ...hit, synth, hz }));
+    hitNow: ({ instrument, ...hit }) => {
+      preview(state, instrument, (source) => ({ ...hit, ...asHit(source) }));
     },
     setMasterVolume(volume, at) {
       output.setMasterVolume(toLoudness(volume), Math.max(time.toClockTime(at), time.now()));

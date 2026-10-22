@@ -1,8 +1,9 @@
-import { Gain, getContext, start } from 'tone';
-import { RELEASE_SECONDS } from './sound-output';
+import { Gain, getContext, start, ToneAudioBuffer } from 'tone';
 import type { SoundOutput, VoiceRequest } from './sound-output';
-import { disposeToneVoice, startToneVoice } from './tone-synths';
-import type { ToneVoice } from './tone-synths';
+import { startSampleVoice } from './tone-samples';
+import { startSynthVoice } from './tone-synths';
+import { disposeToneVoice } from './tone-voice';
+import type { ToneVoice } from './tone-voice';
 
 // Without a click the browser never answers the unlock, so the run goes on silently (07 §11).
 const UNLOCK_WAIT_SECONDS = 1;
@@ -44,7 +45,18 @@ async function unlockSound(): Promise<boolean> {
 }
 
 // Every sound goes through one master volume, so Stop can fade them all at once (07 §12.3).
-type ToneVoices = { master: Gain; playing: Map<number, ToneVoice>; nextVoice: number };
+type ToneVoices = {
+  master: Gain;
+  playing: Map<number, ToneVoice>;
+  nextVoice: number;
+  // Decoded recordings by address. They stay in memory once loaded (07 §10.3).
+  recordings: Map<string, ToneAudioBuffer>;
+};
+
+async function loadSample(voices: ToneVoices, url: string): Promise<void> {
+  if (voices.recordings.has(url)) return;
+  voices.recordings.set(url, await ToneAudioBuffer.fromUrl(url));
+}
 
 function letGoOfVoice(voices: ToneVoices, id: number): void {
   const voice = voices.playing.get(id);
@@ -53,14 +65,26 @@ function letGoOfVoice(voices: ToneVoices, id: number): void {
   disposeToneVoice(voice);
 }
 
+function startToneVoice(voices: ToneVoices, request: VoiceRequest): ToneVoice {
+  const { sound } = request;
+  if (sound.kind === 'synth') return startSynthVoice(sound.synth, request, voices.master);
+  const recording = voices.recordings.get(sound.url);
+  // The sound service only books a recording once loadSample has kept it.
+  if (recording === undefined) throw new Error(`${sound.url} was booked before it loaded`);
+  return startSampleVoice(request, recording, voices.master);
+}
+
 function startVoice(voices: ToneVoices, request: VoiceRequest): number {
   const id = voices.nextVoice;
   voices.nextVoice += 1;
-  voices.playing.set(id, startToneVoice(request, voices.master));
-  const silentAt = request.at + request.length + RELEASE_SECONDS + LET_GO_MARGIN_SECONDS;
-  getContext().setTimeout(() => {
-    letGoOfVoice(voices, id);
-  }, silentAt - rawNow());
+  const voice = startToneVoice(voices, request);
+  voices.playing.set(id, voice);
+  getContext().setTimeout(
+    () => {
+      letGoOfVoice(voices, id);
+    },
+    voice.silentAt + LET_GO_MARGIN_SECONDS - rawNow(),
+  );
   return id;
 }
 
@@ -87,15 +111,17 @@ export function makeToneOutput(): SoundOutput {
     master: new Gain(1).toDestination(),
     playing: new Map(),
     nextVoice: 0,
+    recordings: new Map(),
   };
   const unlockListeners: (() => void)[] = [];
   return {
     now: rawNow,
     ready: unlockSound,
     outputDelay: readOutputDelay,
+    loadSample: (url) => loadSample(voices, url),
     startVoice: (request) => startVoice(voices, request),
     stopVoice: (id, at) => {
-      voices.playing.get(id)?.synth.volume.rampTo(-Infinity, STEAL_FADE_SECONDS, at);
+      voices.playing.get(id)?.fader.gain.rampTo(0, STEAL_FADE_SECONDS, at);
     },
     setMasterVolume: (loudness, at) => {
       voices.master.gain.setValueAtTime(loudness, at);
