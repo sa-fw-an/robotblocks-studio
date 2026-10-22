@@ -51,6 +51,7 @@ export function makeFakeSound(): FakeSound {
     masterVolumes,
     registerInstrument: () => undefined,
     listInstruments: () => [],
+    listTunedInstruments: () => [],
     load: () => Promise.resolve({ failed: [] }),
     play: (note) => notes.push(note),
     hit: (hit) => hits.push(hit),

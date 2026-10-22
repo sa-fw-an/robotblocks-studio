@@ -32,6 +32,7 @@ export function makeTestPlugin(
 const quietSoundService: SoundService = {
   registerInstrument: () => undefined,
   listInstruments: () => [],
+  listTunedInstruments: () => [],
   load: () => Promise.resolve({ failed: [] }),
   play: () => undefined,
   hit: () => undefined,

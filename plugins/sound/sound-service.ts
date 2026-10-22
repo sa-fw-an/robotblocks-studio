@@ -1,7 +1,7 @@
 import type { EngineApi, TimeApi } from '@rbs/plugin-api';
 import { FALLBACK_SYNTH, MIDDLE_C_HZ } from './instruments';
 import { pickRecording } from './recordings';
-import type { InstrumentSource, LoadReport, SoundService } from './services';
+import type { InstrumentSource, LoadReport, SoundService, SynthName } from './services';
 import type { SoundOutput, VoiceRequest, VoiceSound } from './sound-output';
 import { forgetFinished, pickVoiceToSteal, soundingDuring, VOICE_LIMIT } from './voices';
 import type { Voice } from './voices';
@@ -54,6 +54,14 @@ function toLoudness(volume: number, defaultVolume = MIDDLE_VOLUME): number {
       ? defaultVolume + aboveMiddle * (LOUDEST_VOLUME - defaultVolume)
       : (kept / MIDDLE_VOLUME) * defaultVolume;
   return level / LOUDEST_VOLUME;
+}
+
+const NOISES: readonly SynthName[] = ['white-noise', 'pink-noise', 'brown-noise'];
+
+// A drum or effect recording, or a noise, has no pitch of its own, so it can't play a tune.
+function isTuned(source: InstrumentSource): boolean {
+  if (source.kind === 'unpitched-sample') return false;
+  return source.kind === 'sample' || !NOISES.includes(source.synth);
 }
 
 function filesOf(source: InstrumentSource): string[] {
@@ -219,6 +227,8 @@ export function makeSoundService(
       state.loading.delete(name);
     },
     listInstruments: () => [...state.registered.keys()],
+    listTunedInstruments: () =>
+      [...state.registered].filter(([, source]) => isTuned(source)).map(([name]) => name),
     load: (instruments) => load(state, instruments),
     play: ({ instrument, hz, ...note }) => {
       book(state, instrument, (source) => ({ ...note, ...asNote(source, hz) }));

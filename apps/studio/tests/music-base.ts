@@ -16,6 +16,7 @@ function makeRecordingSound(bookings: Bookings): CatalogEntry {
   const sound: SoundService = {
     registerInstrument: () => undefined,
     listInstruments: () => [],
+    listTunedInstruments: () => [],
     load: () => Promise.resolve({ failed: [] }),
     play: (note) => bookings.notes.push(note),
     hit: (hit) => bookings.hits.push(hit),
