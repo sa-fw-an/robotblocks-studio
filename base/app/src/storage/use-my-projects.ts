@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ProjectFileError } from '@rbs/program';
+import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import type { ChooseForSameProject, SameProjectChoice } from './project-files';
 import type { ProjectStorage } from './project-storage';
 import type { ProjectSummary } from './project-store';
 
 /** A "Replace it or keep both?" question waiting for the user. */
-export type PendingChoice = { title: string; answer: (choice: SameProjectChoice) => void };
+type PendingChoice = { title: string; answer: (choice: SameProjectChoice) => void };
 
 // A file that can't be opened shows plain words; any other error goes on to the part that reports it.
 function fileProblemText(error: unknown, findText: FindText): string {
@@ -14,19 +15,9 @@ function fileProblemText(error: unknown, findText: FindText): string {
   throw error;
 }
 
-/** The My Projects list, and a way to run an action that refreshes it and shows file problems. */
-export function useMyProjects(storage: ProjectStorage, findText: FindText) {
-  const [projects, setProjects] = useState<ProjectSummary[]>([]);
+// Opening a file that is already stored asks "Replace it or keep both?" and waits for the answer.
+function useSameProjectChoice() {
   const [pendingChoice, setPendingChoice] = useState<PendingChoice>();
-  const [problemText, setProblemText] = useState('');
-
-  const refresh = useCallback(async () => {
-    setProjects(await storage.listProjects());
-  }, [storage]);
-  useEffect(() => {
-    void refresh();
-  }, [refresh]);
-
   const choose: ChooseForSameProject = (title) =>
     new Promise((resolve) => {
       setPendingChoice({
@@ -37,13 +28,37 @@ export function useMyProjects(storage: ProjectStorage, findText: FindText) {
         },
       });
     });
+  return { pendingChoice, choose };
+}
+
+type MyProjectsParts = {
+  storage: ProjectStorage;
+  findText: FindText;
+  announcer: Pick<Announcer, 'announce'>;
+};
+
+/** The My Projects list, and a way to run an action that refreshes it and shows file problems. */
+export function useMyProjects({ storage, findText, announcer }: MyProjectsParts) {
+  const [projects, setProjects] = useState<ProjectSummary[]>([]);
+  const [problemText, setProblemText] = useState('');
+  const { pendingChoice, choose } = useSameProjectChoice();
+
+  const refresh = useCallback(async () => {
+    setProjects(await storage.listProjects());
+  }, [storage]);
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
 
   async function attempt(action: () => Promise<void>): Promise<void> {
     setProblemText('');
     try {
       await action();
     } catch (error) {
-      setProblemText(fileProblemText(error, findText));
+      // The problem is said once through the one announcer, not by a live region of its own (09 §13.1).
+      const problem = fileProblemText(error, findText);
+      setProblemText(problem);
+      announcer.announce(problem, 'assertive');
     }
     await refresh();
   }

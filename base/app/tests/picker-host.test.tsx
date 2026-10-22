@@ -37,6 +37,7 @@ async function openPickerOn(place: SlotPlace, blocks: Record<string, ProjectBloc
       source={source}
       registry={kernel.registry}
       findText={findText}
+      announcer={{ announce: () => undefined }}
       apiFor={(plugin) => kernel.apiFor(plugin)}
       findSlotBox={() => undefined}
       onCommit={(changed, before, after) => {

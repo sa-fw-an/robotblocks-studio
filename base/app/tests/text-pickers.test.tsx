@@ -27,8 +27,15 @@ test('the text box keeps 12 as text', () => {
 test('a text slot that must not be empty refuses empty text', () => {
   const calls = renderPicker(TextBox, { value: 'hello', rules: { notEmpty: true } });
   typeAndPressEnter('  ');
-  expect(screen.getByRole('alert').textContent).toBe("This can't be empty.");
+  expect(screen.getByText("This can't be empty.")).toBeDefined();
   expect(calls.commits).toEqual([]);
+});
+
+test('a picker problem is said through the one announcer, with no live region of its own', () => {
+  const calls = renderPicker(TextBox, { value: 'hello', rules: { notEmpty: true } });
+  typeAndPressEnter('  ');
+  expect(calls.announced).toEqual(["This can't be empty."]);
+  expect(screen.queryByRole('alert')).toBeNull();
 });
 
 test('the anything box takes a typed number as a number', () => {

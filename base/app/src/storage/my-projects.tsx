@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import type { ChangeEvent } from 'react';
 import type { OpenProblem } from '@rbs/program';
+import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import { downloadFile } from './download-file';
 import type { ChooseForSameProject } from './project-files';
@@ -13,6 +14,7 @@ import { useMyProjects } from './use-my-projects';
 export type MyProjectsProps = {
   storage: ProjectStorage;
   findText: FindText;
+  announcer: Pick<Announcer, 'announce'>;
   /** Called after a project opens, with what the open check found, for the open report (05 §6). */
   onOpened: (problems: OpenProblem[]) => void;
 };
@@ -95,11 +97,9 @@ function ProjectList(props: {
 }
 
 /** The My Projects screen: projects stored in this browser, with new, open, rename, delete and backups (09 §5, 05 §11.2). */
-export function MyProjects({ storage, findText, onOpened }: MyProjectsProps) {
-  const { projects, pendingChoice, problemText, choose, attempt } = useMyProjects(
-    storage,
-    findText,
-  );
+export function MyProjects(props: MyProjectsProps) {
+  const { storage, findText, onOpened } = props;
+  const { projects, pendingChoice, problemText, choose, attempt } = useMyProjects(props);
   const headingId = useId();
   const openAndReport = (open: () => Promise<OpenProblem[]>) =>
     attempt(async () => {
@@ -116,7 +116,7 @@ export function MyProjects({ storage, findText, onOpened }: MyProjectsProps) {
         accept=".rbs,.json"
         onBytes={(bytes) => openAndReport(() => storage.openFromFile(bytes, choose))}
       />
-      <p role="alert">{problemText}</p>
+      <p>{problemText}</p>
       <ProjectList
         projects={projects}
         findText={findText}

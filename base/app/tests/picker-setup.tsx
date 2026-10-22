@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import type { ComponentType } from 'react';
 import type { PickerProps, PlainValue, PluginApi } from '@rbs/plugin-api';
 import { makeFindText } from '../src/index';
@@ -8,8 +8,8 @@ import english from '../text/en.json' with { type: 'json' };
 
 const findText = makeFindText(english, english);
 
-/** What a picker sent back: every preview and every commit. */
-export type PickerCalls = { previews: PlainValue[]; commits: PlainValue[] };
+/** What a picker sent back: every preview and every commit, and the words it announced. */
+export type PickerCalls = { previews: PlainValue[]; commits: PlainValue[]; announced: string[] };
 
 function notInThisTest(): never {
   throw new Error('This picker test hands no plugin api');
@@ -40,8 +40,12 @@ export function renderPicker(
   Picker: ComponentType<PickerProps>,
   given: GivenProps = {},
 ): PickerCalls {
-  const calls: PickerCalls = { previews: [], commits: [] };
-  const words = { findText, findOptionWord: (id: string) => `${id} word` };
+  const calls: PickerCalls = { previews: [], commits: [], announced: [] };
+  const words = {
+    findText,
+    findOptionWord: (id: string) => `${id} word`,
+    announcer: { announce: (announced: string) => calls.announced.push(announced) },
+  };
   render(
     <PickerWordsContext.Provider value={words}>
       <Picker
@@ -63,4 +67,12 @@ export function renderPicker(
     </PickerWordsContext.Provider>,
   );
   return calls;
+}
+
+/** The problem the open picker shows under its box: the part the box's `aria-describedby` names. */
+export function shownProblem(): HTMLElement {
+  const id = screen.getByRole('textbox', { name: 'Type a value' }).getAttribute('aria-describedby');
+  const problem = id === null ? null : document.getElementById(id);
+  if (problem === null) throw new Error('The picker shows no problem');
+  return problem;
 }
