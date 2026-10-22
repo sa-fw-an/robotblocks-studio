@@ -4,7 +4,14 @@ import { semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
 import { pitchToText } from './pitch-names';
 import type { PitchValue } from './pitch-names';
-import { invertPitch, shiftPitch, stepPitch, transposePitch, withAccidental } from './pitch-moves';
+import {
+  chordPitch,
+  invertPitch,
+  shiftPitch,
+  stepPitch,
+  transposePitch,
+  withAccidental,
+} from './pitch-moves';
 import { HERTZ_SYMBOL } from './pitch-value';
 import { tunedHertz } from './temperaments';
 import { tuningOf } from './thread-state';
@@ -89,6 +96,19 @@ function addIntervals(
   for (const semitones of thread.semitoneIntervals) {
     addNamedPitch(thread, note, transposePitch(pitch, semitones, tuning), tuning);
   }
+  for (const chordNote of thread.chordIntervals) {
+    addNamedPitch(thread, note, chordPitch(pitch, chordNote, tuning), tuning);
+  }
+}
+
+function addChangedPitch(
+  thread: MusicThreadMemory,
+  note: NoteBeingBuilt,
+  pitch: PitchValue,
+  tuning: Tuning,
+) {
+  addNamedPitch(thread, note, pitch, tuning);
+  addIntervals(thread, note, pitch, tuning);
 }
 
 /** Adds a pitch to a note, changed by the pitch blocks around it, plus a pitch for each interval around it. */
@@ -107,8 +127,21 @@ export function addPitch(
   }
   thread.pitchBeforeLast = thread.lastPitch;
   thread.lastPitch = changed;
-  addNamedPitch(thread, note, changed, tuning);
-  addIntervals(thread, note, changed, tuning);
+  if (thread.arpeggio.length === 0) {
+    addChangedPitch(thread, note, changed, tuning);
+    return;
+  }
+  thread.arpeggio.forEach((chordNote, index) => {
+    const part = note.arpeggio[index] ?? {
+      ...note,
+      pitches: [],
+      drums: [],
+      neighbours: [],
+      arpeggio: [],
+    };
+    note.arpeggio[index] = part;
+    addChangedPitch(thread, part, chordPitch(changed, chordNote, tuning), tuning);
+  });
 }
 
 /** Adds a pitch given in hertz, as the `hertz` block does. */

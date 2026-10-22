@@ -692,6 +692,15 @@
     },
     "help": "Each pitch inside plays as the bottom note of this chord.",
     "options": {
+      "triad-root": "triad (root position)",
+      "triad-first-inversion": "triad (1st inversion)",
+      "triad-second-inversion": "triad (2nd inversion)",
+      "seventh-root": "seventh (root position)",
+      "seventh-first-inversion": "seventh (1st inversion)",
+      "seventh-second-inversion": "seventh (2nd inversion)",
+      "seventh-third-inversion": "seventh (3rd inversion)",
+      "ninth-root": "ninth (root position)",
+      "thirteenth-root": "thirteenth (root position)",
       "major": "major",
       "minor": "minor",
       "augmented": "augmented",
@@ -701,7 +710,9 @@
       "major-seventh": "major 7th",
       "minor-seventh": "minor 7th",
       "dominant-seventh": "dominant 7th",
-      "diminished-seventh": "diminished 7th"
+      "minor-major-seventh": "minor-major 7th",
+      "diminished-seventh": "diminished 7th",
+      "half-diminished-seventh": "half-diminished 7th"
     }
   },
   "arpeggio": {
@@ -709,8 +720,17 @@
     "slots": {
       "chord": "chord"
     },
-    "help": "Plays the blocks inside once for each note of this chord, moved up to that note.",
+    "help": "Plays each note inside once for each note of this chord, one after another: do in major plays do, mi, sol.",
     "options": {
+      "triad-root": "triad (root position)",
+      "triad-first-inversion": "triad (1st inversion)",
+      "triad-second-inversion": "triad (2nd inversion)",
+      "seventh-root": "seventh (root position)",
+      "seventh-first-inversion": "seventh (1st inversion)",
+      "seventh-second-inversion": "seventh (2nd inversion)",
+      "seventh-third-inversion": "seventh (3rd inversion)",
+      "ninth-root": "ninth (root position)",
+      "thirteenth-root": "thirteenth (root position)",
       "major": "major",
       "minor": "minor",
       "augmented": "augmented",
@@ -720,7 +740,9 @@
       "major-seventh": "major 7th",
       "minor-seventh": "minor 7th",
       "dominant-seventh": "dominant 7th",
-      "diminished-seventh": "diminished 7th"
+      "minor-major-seventh": "minor-major 7th",
+      "diminished-seventh": "diminished 7th",
+      "half-diminished-seventh": "half-diminished 7th"
     }
   },
   "doubly": {

@@ -10,9 +10,11 @@ import key from '../blocks/key';
 import measureScalar from '../blocks/measure-scalar';
 import measureSemitones from '../blocks/measure-semitones';
 import modeLength from '../blocks/mode-length';
+import note from '../blocks/note';
 import pitch from '../blocks/pitch';
 import pitchNumber from '../blocks/pitch-number';
 import ratioInterval from '../blocks/ratio-interval';
+import rest from '../blocks/rest';
 import scalarInterval from '../blocks/scalar-interval';
 import semitoneInterval from '../blocks/semitone-interval';
 import setKey from '../blocks/set-key';
@@ -73,14 +75,54 @@ test('chord with a name it does not know stops the thread with an error', () => 
   );
 });
 
-test('arpeggio runs its mouth once per chord note, moved up to it, one after another', () => {
-  const playSol = mouthOf([pitch, { pitch: 'sol 4' }]);
-  const world = makeFakeWorld({ mouths: [playSol, playSol, playSol] });
+test('arpeggio plays each note once per chord note, in a row, as v3 does: do, sol gives do mi sol, sol ti re', () => {
+  const doThenSol = mouthOf([note, { value: '1/4' }], [note, { value: '1/4' }]);
+  const world = makeFakeWorld({
+    mouths: [doThenSol, mouthOf([pitch, { pitch: 'do 4' }]), mouthOf([pitch, { pitch: 'sol 4' }])],
+  });
 
   runBlock(arpeggio, world, { chord: 'major' });
 
-  expect(playedPitches(world)).toEqual([['sol 4'], ['ti 4'], ['re 5']]);
-  expect(world.sound.notes.map((booking) => booking.at)).toEqual([0, 2 / 3, 4 / 3]);
+  expect(playedPitches(world)).toEqual([
+    ['do 4'],
+    ['mi 4'],
+    ['sol 4'],
+    ['sol 4'],
+    ['ti 4'],
+    ['re 5'],
+  ]);
+  expect(world.sound.notes.map((booking) => booking.at)).toEqual([
+    0,
+    2 / 3,
+    4 / 3,
+    2,
+    8 / 3,
+    10 / 3,
+  ]);
+});
+
+test('a rest inside an arpeggio also repeats once per chord note, as each block does in v3', () => {
+  const world = makeFakeWorld({ mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([rest])] });
+
+  runBlock(arpeggio, world, { chord: 'major' });
+
+  expect(world.now).toBe(2);
+});
+
+test('v3 scalar chords follow the key: a triad on re in C major plays re, fa, la', () => {
+  const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: 're 4' }])] });
+
+  runBlock(chord, world, { chord: 'triad-root' });
+
+  expect(playedPitches(world)).toEqual([['re 4', 'fa 4', 'la 4']]);
+});
+
+test('a v3 chord whose table has no root still plays the root, as v3 chord does', () => {
+  const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: 'do 4' }])] });
+
+  runBlock(chord, world, { chord: 'triad-first-inversion' });
+
+  expect(playedPitches(world)).toEqual([['do 4', 'mi 4', 'sol 4', 'do 5']]);
 });
 
 test('doubly doubles an interval', () => {
