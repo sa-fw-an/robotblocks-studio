@@ -1,7 +1,7 @@
 import { definePlugin } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import { instrumentSlot } from './instrument-slot';
-import { BUILT_IN_INSTRUMENTS, MIDDLE_C_HZ } from './instruments';
+import { BUILT_IN_INSTRUMENTS } from './instruments';
 import type { SoundService } from './services';
 import { SoundHint } from './sound-hint';
 import { LOUDEST_VOLUME, makeSoundService } from './sound-service';
@@ -14,8 +14,8 @@ import { unlockOnTouch } from './unlock';
 let letGoOfSound: (() => void) | undefined;
 
 function addBuiltInInstruments(sound: SoundService): void {
-  for (const { name, synth } of BUILT_IN_INSTRUMENTS) {
-    sound.registerInstrument(`sound.${name}`, { kind: 'synth', synth, hz: MIDDLE_C_HZ });
+  for (const { name, source } of BUILT_IN_INSTRUMENTS) {
+    sound.registerInstrument(`sound.${name}`, source);
   }
 }
 

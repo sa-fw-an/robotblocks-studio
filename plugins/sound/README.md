@@ -18,11 +18,13 @@ Nothing.
 
 ## Instruments
 
-- v3's instrument names, like `sound.piano` and `sound.flute`, plus the simple synths (`sound.sine`, `sound.square`, `sound.triangle`, `sound.sawtooth`, `sound.am`, `sound.fm`, `sound.duo`) and `sound.electronic-synth`. The list is in `instruments.ts`.
-- Every instrument is a Tone.js synth for now. No sample files ship until their licences are agreed.
-- Other plugins add their own, like the drums plugin's kit, with `registerInstrument`.
+- v3's 26 sampled instruments, like `sound.piano` and `sound.flute`, play v3's recordings (MP3 files in `samples/`). Each note plays the nearest recording, shifted to its pitch. The mandolin has three recordings (A4, A5, A6).
+- The simple synths (`sound.sine`, `sound.square`, `sound.triangle`, `sound.sawtooth`, `sound.am`, `sound.fm`, `sound.duo`) and `sound.electronic-synth` stay Tone.js synths. The list is in `instruments.ts`.
+- Each instrument may have a default volume, from v3: volume 50 plays at it. The viola and violin are quiet (20), the piano loud (100).
+- Where each recording came from, and its licence as v3 states it, is in `samples/CREDITS.md`. Four of them (double bass, oboe, trombone, trumpet) are from the Philharmonia Orchestra, whose terms may not allow sharing them freely. Check them before a public release.
+- Other plugins add their own, like the drums plugin's kit, with `registerInstrument`. A source is a synth, a pitched sample (recordings and their notes) or an unpitched sample, which plays as recorded to its end, like a drum.
 - Synths for sounds with no pitch: `membrane`, `metal`, `noise` (a short burst), and `white-noise`, `pink-noise` and `brown-noise`, which last the whole length of the sound.
-- An unknown instrument, or a sample instrument, plays a simple synth instead, and `load` reports it.
+- An unknown instrument, or one whose file fails to load, plays a simple synth instead, and `load` reports it.
 
 ## Messages it sends
 
@@ -32,10 +34,11 @@ None yet.
 
 - `start` makes the audio output, gives it to the engine as the clock (`api.time.provideClock`), adds the instruments and provides the `sound` service.
 - The `prepare` hook waits for any Stop fade to end, then loads every instrument named in the project's `sound.instrument` slots.
+- A sample's files are fetched and decoded only when a project or picker first needs the instrument, and stay in memory after. The service worker keeps them for offline use.
 - An instrument the scan couldn't see loads when first played. The whole run waits for it (`api.engine.holdRunUntil`), so threads stay in sync.
 - Bookings turn run time into clock time (`api.time.toClockTime`). A time already past plays at once. A sound shorter than 10 ms sounds for 10 ms.
 - A note may carry vibrato, effects (tremolo, chorus, phaser, distortion), a glide from another pitch and a pan (-100 left to 100 right; a hit may carry a pan too). Each voice gets its own effect nodes, so one thread's effects never change another's.
 - At most 32 voices sound at once. One more steals a voice that is already fading out, else the oldest in the same channel, else the oldest overall. A stolen voice fades out over 10 ms.
 - The `stopped` run hook fades every sound out in 30 ms.
 - Sound starts on a click or key press on the page, and again after the system stops it.
-- Only `tone-output.ts`, `tone-synths.ts` and `tone-effects.ts` touch Tone.js. Tests use a recorded fake instead, so they never make real sound.
+- Only the `tone-*.ts` files touch Tone.js. Tests use a recorded fake instead, so they never make real sound.
