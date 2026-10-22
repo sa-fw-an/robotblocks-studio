@@ -62,9 +62,10 @@
   }
 }
 
+/* `translate`, not `transform`, so the rise adds to a transform a panel already has, like a right-to-left menu's. */
 @keyframes rbs-fade-in {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    translate: 0 4px;
   }
 }

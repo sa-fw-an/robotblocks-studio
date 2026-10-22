@@ -1,17 +1,22 @@
-import { Fragment, useId } from 'react';
+import { Fragment, memo, useId } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { useBlockKeyboard } from '../access/access-hooks';
 import { BlockWords, SlotName, SlotSpot, WarningBadge, outlineStyle } from './block-parts';
 import { NOTCH_DEPTH } from './geometry';
+import type { Spot } from '../spots';
 import type { BlockBox, SlotBox } from './layout-types';
 
+/** A slot spot that a drop would fill now. */
+export type SlotTarget = Extract<Spot, { kind: 'slot' }>;
+
 /** What a block shows about the run and the drag, beside its own looks (08 §6.3, §12). */
-export type BlockStatus = {
+type BlockStatus = {
   isRunning: boolean;
   failure: string | undefined;
   isMisplaced: boolean;
   isMoving: boolean;
-  isSlotTarget: (slot: SlotBox) => boolean;
+  // Set only on the block that holds the target slot.
+  slotTarget: SlotTarget | undefined;
 };
 
 /** What a block does when it is pressed, right-clicked, or one of its slots or badges is tapped. */
@@ -41,41 +46,45 @@ function FailureBubble(props: { id: string; box: BlockBox; failure: string | und
 }
 
 // A screen reader says the block's error and warning after its name (08 §14).
-function describedBy(id: string, status: BlockStatus): string | undefined {
+function describedBy(id: string, props: BlockViewProps): string | undefined {
   const ids = [];
-  if (status.failure !== undefined) ids.push(`${id}-failure`);
-  if (status.isMisplaced) ids.push(`${id}-warning`);
+  if (props.failure !== undefined) ids.push(`${id}-failure`);
+  if (props.isMisplaced) ids.push(`${id}-warning`);
   return ids.length === 0 ? undefined : ids.join(' ');
 }
 
-function Slots(props: { box: BlockBox; status: BlockStatus; actions: BlockActions }) {
-  const { box, status, actions } = props;
+function isTargetSlot(target: SlotTarget | undefined, slot: SlotBox): boolean {
+  return target?.slot === slot.slot && target.index === slot.index;
+}
+
+function Slots(props: { box: BlockBox; target: SlotTarget | undefined; actions: BlockActions }) {
+  const { box, target, actions } = props;
   return box.slots.map((slot) => (
     <Fragment key={`${slot.slot} ${slot.index ?? ''}`}>
       {/* A space between values, so the words a reader finds are "box 1", as the block's name says (WCAG 2.5.3). */}{' '}
       <SlotName box={box} slot={slot} />
-      <SlotSpot box={box} slot={slot} isTarget={status.isSlotTarget(slot)} actions={actions} />
+      <SlotSpot box={box} slot={slot} isTarget={isTargetSlot(target, slot)} actions={actions} />
     </Fragment>
   ));
 }
 
-type BlockViewProps = {
+type BlockViewProps = BlockStatus & {
   box: BlockBox;
-  status: BlockStatus;
   actions: BlockActions;
   warningWords: string;
 };
 
+// Drawn again only when one of its props changes, so a glow redraws just the glowing blocks (08 §12).
 /** One block: a real page element holding its SVG outline, its words and its slots (08 §4.1). It is a tree item for the keyboard (08 §14). */
-export function BlockView(props: BlockViewProps) {
-  const { box, status, actions } = props;
+export const BlockView = memo(function BlockView(props: BlockViewProps) {
+  const { box, actions } = props;
   const id = useId();
   return (
     <div
       {...useBlockKeyboard(box.id)}
-      aria-describedby={describedBy(id, status)}
+      aria-describedby={describedBy(id, props)}
       data-block={box.id}
-      className={blockClass(status)}
+      className={blockClass(props)}
       style={{ left: box.x, top: box.y, width: box.width, height: box.height }}
       onPointerDown={(event) => {
         actions.onPress(box, event);
@@ -92,14 +101,14 @@ export function BlockView(props: BlockViewProps) {
         height={box.height + NOTCH_DEPTH}
         aria-hidden="true"
       >
-        <path d={box.outline} style={outlineStyle(box.look, status.isRunning)} />
+        <path d={box.outline} style={outlineStyle(box.look, props.isRunning)} />
       </svg>
       <BlockWords box={box} />
-      <Slots box={box} status={status} actions={actions} />
-      {status.isMisplaced ? (
+      <Slots box={box} target={props.slotTarget} actions={actions} />
+      {props.isMisplaced ? (
         <WarningBadge id={`${id}-warning`} box={box} words={props.warningWords} actions={actions} />
       ) : null}
-      <FailureBubble id={`${id}-failure`} box={box} failure={status.failure} />
+      <FailureBubble id={`${id}-failure`} box={box} failure={props.failure} />
     </div>
   );
-}
+});

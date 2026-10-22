@@ -717,5 +717,88 @@
   "temperament-length": {
     "label": "temperament length",
     "help": "How many steps the current temperament has in one octave: 12 for equal temperament."
+  },
+  "pickup": {
+    "label": "pickup",
+    "slots": {
+      "length": "length"
+    },
+    "help": "Notes that come before the first bar, like a 1/4 note before a song starts on beat 1. Beats and bars count from its end."
+  },
+  "bar-count": {
+    "label": "bar count",
+    "help": "The number of the bar this turtle is in, from 1. It is 0 during a pickup."
+  },
+  "on-strong-beat": {
+    "label": "on strong beat",
+    "slots": {
+      "beat": "beat",
+      "action": "do"
+    },
+    "help": "Runs the action at the start of this beat of every bar while this turtle plays, like beat 1."
+  },
+  "on-weak-beat": {
+    "label": "on weak beat do",
+    "slots": {
+      "action": "action"
+    },
+    "help": "Runs the action at the start of every beat except beat 1, and except beats an on strong beat block has picked."
+  },
+  "tempo-for": {
+    "label": "tempo for",
+    "slots": {
+      "bpm": "beats per minute",
+      "beat-value": "beat value"
+    },
+    "help": "The notes inside play at this tempo. After them, this turtle goes back to its tempo before."
+  },
+  "free-time": {
+    "label": "free time",
+    "help": "Kept so Music Blocks projects open. Notes always keep exact time here, so the blocks inside play as usual."
+  },
+  "tempo": {
+    "label": "tempo",
+    "help": "How fast this turtle plays now, in quarter notes per minute."
+  },
+  "beat-factor": {
+    "label": "beat factor",
+    "help": "How many beats the note this block is inside lasts: a 1/8 note in 4/4 is 1/2 a beat."
+  },
+  "current-meter": {
+    "label": "current meter",
+    "help": "This turtle's meter, like 4/4 or 3/4."
+  },
+  "accent": {
+    "label": "accent",
+    "slots": {
+      "change": "change (%)"
+    },
+    "help": "Makes the notes inside louder by this percent, or softer if the number is less than 0."
+  },
+  "set-instrument-volume": {
+    "label": "set instrument volume",
+    "slots": {
+      "instrument": "instrument",
+      "volume": "volume"
+    },
+    "help": "From here on, this turtle's notes on this instrument play at this volume, from 0 (silent) to 100 (loudest)."
+  },
+  "set-pan": {
+    "label": "set pan",
+    "slots": {
+      "pan": "pan"
+    },
+    "help": "From here on, this turtle's notes sound from the left (-100), the middle (0) or the right (100)."
+  },
+  "volume": {
+    "label": "volume",
+    "help": "The volume this turtle's next note plays at, from 0 to 100."
+  },
+  "instrument-volume": {
+    "label": "instrument volume",
+    "slots": {
+      "instrument": "instrument"
+    },
+    "help": "The volume this turtle's notes on this instrument play at, from 0 to 100."
   }
 }

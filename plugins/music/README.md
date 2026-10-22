@@ -19,6 +19,9 @@ Notes, rests, pitch, tempo, meter, key, instrument and volume. It keeps beats as
   - Rhythm: `multiply-note-value`, `swing`, `tuplet`, `rhythm`, `skip-notes`, `backward`, `duplicate`, `note-seconds`, `wait-beats`.
   - Ornament: `neighbour`, `glide`, `staccato-factor`, `slur-factor`.
   - Tone: `set-default-instrument`, `harmonic`, `tremolo`, `chorus`, `phaser`, `distortion`.
+- **Blocks (Step 4, Meter and Volume):**
+  - Meter: `pickup`, `tempo-for`, `on-strong-beat`, `on-weak-beat`, `free-time`, values `bar-count`, `tempo`, `beat-factor`, `current-meter`.
+  - Volume: `accent`, `set-instrument-volume`, `set-pan`, values `volume`, `instrument-volume`.
 - **Slot types:** `music.pitch` (the pitch wheel: name, sharp or flat, octave) and `music.note-value` (the note wheel: 1/1 to 1/64, plain, dotted or triplet).
 - **Value type:** `music.pitch`, saved as `{ name, octave }`, like `{ name: 'sol', octave: 4 }`.
 - **Settings:** tempo, meter, key, mode, instrument, pitch names (solfège or letters), A4 tuning, movable do, temperament, custom temperament (ratios like `1/1 9/8 5/4`).
@@ -32,6 +35,8 @@ Every pitch is turned into hertz with the thread's temperament: equal (12, 5, 7,
 Each thread keeps its place in the music as an exact fraction of whole notes. A note's start and end in seconds are worked out fresh from the start of the current tempo stretch, so long songs never drift. The note books its sounds at its start and waits until its end.
 
 Holders that change note lengths (`dot`, `tuplet`, `multiply-note-value`) multiply one exact length factor, so a triplet inside a dot is still exact. `swing` changes each pair of notes of one value, and the pair keeps its length. A `note-seconds` lasts a number of seconds, not a note value, so it leaves the place in the music where it was, like a wait in seconds; the next note starts a new tempo stretch.
+
+A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count` and `bar-count` give 0 while it plays, and the beat hooks fall on beats counted from its end. `on-weak-beat` starts on every beat but beat 1 and the beats an `on-strong-beat` picked, as in v3. `free-time` only runs its blocks: v3 used it to stop catching up with lost time, which we never do.
 
 ## Known limits
 

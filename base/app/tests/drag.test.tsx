@@ -146,3 +146,26 @@ test('a drag that leaves the workspace is cancelled and makes no edit step', asy
 
   expect(mounted.source.canUndo()).toBe(false);
 });
+
+// One stack of 200 steps, far 0 to far 199.
+function makeTallStack() {
+  const blocks = Object.fromEntries(
+    [...Array(200).keys()].map((index) => {
+      const next = index < 199 ? { next: `s${index + 1}` } : {};
+      return [`s${index}`, { name: 'toy.step', slots: { far: index }, ...next }];
+    }),
+  );
+  return makeToyProject(blocks, [{ top: 's0', x: 0, y: 0 }]);
+}
+
+test('dragging a tall stack draws only the ghost blocks that can be on screen', async () => {
+  await mountEditor(makeTallStack());
+  const pointer = { pointerId: 1, pointerType: 'mouse', button: 0, clientX: 0, clientY: 0 };
+
+  fireEvent.pointerDown(block('step 0'), pointer);
+  fireEvent.pointerMove(window, { ...pointer, clientX: 50, clientY: 50 });
+
+  const pictures = screen.getByTestId('drag-ghost').querySelectorAll('.rbs-block');
+  expect(pictures.length).toBeGreaterThan(0);
+  expect(pictures.length).toBeLessThan(200);
+});

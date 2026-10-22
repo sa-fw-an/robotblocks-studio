@@ -18,6 +18,7 @@ import { findSpotPoint } from './spot-targets';
 import { SlotPicker } from './slot-picker';
 import { StackView } from './stack-view';
 import type { DrawnArea, WorkspaceStatus } from './stack-view';
+import type { BlockBox, StackLayout } from './layout-types';
 import { openWorkspaceMenu, useWorkspaceGestures } from './use-workspace-gestures';
 import { pressWorkspaceKey } from './workspace-keys';
 import { BlockBubble, TrashPanel, WorkspaceButtons, belongsInsideWords } from './workspace-panels';
@@ -30,6 +31,17 @@ type DropPreview = { spot: Spot; point: Position; width: number };
 
 // The keyboard's preview bar has no dragged blocks to take its width from.
 const KEYBOARD_MARK_WIDTH = 120;
+// The drawn area grows out to whole steps of this many px, so a small pan or zoom redraws nothing (08 §15).
+const AREA_STEP = 256;
+const NOTHING_RUNNING: ReadonlySet<BlockId> = new Set();
+
+function stepDown(value: number): number {
+  return Math.floor(value / AREA_STEP) * AREA_STEP;
+}
+
+function stepUp(value: number): number {
+  return Math.ceil(value / AREA_STEP) * AREA_STEP;
+}
 
 // Before the workspace is measured, everything is drawn, so nothing is ever missing.
 function findDrawnArea(camera: Camera, size: Size): DrawnArea | undefined {
@@ -39,10 +51,10 @@ function findDrawnArea(camera: Camera, size: Size): DrawnArea | undefined {
   const left = -camera.x / camera.zoom;
   const top = -camera.y / camera.zoom;
   return {
-    left: left - width,
-    top: top - height,
-    right: left + 2 * width,
-    bottom: top + 2 * height,
+    left: stepDown(left - width),
+    top: stepDown(top - height),
+    right: stepUp(left + 2 * width),
+    bottom: stepUp(top + 2 * height),
   };
 }
 
@@ -102,18 +114,17 @@ function useWorkspaceStatus(
   editor: BlockEditor,
   project: Project,
   drag: DragState | undefined,
-  target: Spot | undefined,
 ): WorkspaceStatus {
-  const feedback = useStore(editor.feedback.store);
+  const failed = useStore(editor.feedback.store, (state) => state.failures);
   const failures = useMemo(
     () =>
       Object.fromEntries(
-        Object.entries(feedback.failures).map(([block, failure]) => [
+        Object.entries(failed).map(([block, failure]) => [
           block,
           failureWords(editor.findText, failure),
         ]),
       ),
-    [feedback.failures, editor],
+    [failed, editor],
   );
   const misplaced = useMemo(() => listMisplacedBlocks(project, editor.registry), [project, editor]);
   const moving = useMemo(
@@ -121,18 +132,45 @@ function useWorkspaceStatus(
       drag?.moving.kind === 'existing' ? listMovingIds(project, drag.moving) : new Set<BlockId>(),
     [project, drag?.moving],
   );
-  return {
-    running: new Set(feedback.running.values()),
-    failures,
-    misplaced,
-    moving,
-    isSlotTarget: (box, slot) =>
-      target?.kind === 'slot' &&
-      target.block === box.id &&
-      target.slot === slot.slot &&
-      target.index === slot.index,
-    warningWords: (box) => belongsInsideWords(editor, project.blocks[box.id]?.name ?? ''),
-  };
+  return useMemo(
+    () => ({
+      failures,
+      misplaced,
+      moving,
+      warningWords: (box: BlockBox) =>
+        belongsInsideWords(editor, project.blocks[box.id]?.name ?? ''),
+    }),
+    [failures, misplaced, moving, editor, project],
+  );
+}
+
+// Which stack each block is in, so a glow or a target slot redraws only its own stack (08 §12).
+function useStackOfBlock(layouts: readonly StackLayout[]): ReadonlyMap<BlockId, BlockId> {
+  return useMemo(
+    () =>
+      new Map(
+        layouts.flatMap((layout) =>
+          layout.boxes.map((box): [BlockId, BlockId] => [box.id, layout.top]),
+        ),
+      ),
+    [layouts],
+  );
+}
+
+function useRunningByStack(
+  editor: BlockEditor,
+  stackOf: ReadonlyMap<BlockId, BlockId>,
+): ReadonlyMap<BlockId, ReadonlySet<BlockId>> {
+  const running = useStore(editor.feedback.store, (state) => state.running);
+  return useMemo(() => {
+    const byStack = new Map<BlockId, Set<BlockId>>();
+    for (const block of running.values()) {
+      const top = stackOf.get(block);
+      if (top === undefined) continue;
+      byStack.set(top, (byStack.get(top) ?? new Set()).add(block));
+    }
+    return byStack;
+  }, [running, stackOf]);
 }
 
 // Stack spots show a bar where the blocks will go; slot spots get a thick outline instead (08 §6.3).
@@ -150,15 +188,31 @@ function World(props: { editor: BlockEditor; project: Project }) {
   const drag = useStore(editor.workspace, (state) => state.drag);
   const size = useWorkspaceSize(editor);
   const preview = useDropPreview(editor, project, drag);
-  const status = useWorkspaceStatus(editor, project, drag, preview?.spot);
-  const actions = makeBlockActions(editor, project);
+  const layouts = editor.layoutsFor(project);
+  const stackOf = useStackOfBlock(layouts);
+  const running = useRunningByStack(editor, stackOf);
+  const status = useWorkspaceStatus(editor, project, drag);
+  const actions = useMemo(() => makeBlockActions(editor, project), [editor, project]);
   useAnnounceFailures(editor);
   const area = findDrawnArea(camera, size);
+  const slotTarget = preview?.spot.kind === 'slot' ? preview.spot : undefined;
   const transform = `translate(${camera.x}px, ${camera.y}px) scale(${camera.zoom})`;
   return (
     <div className="rbs-world" style={{ transform }}>
-      {editor.layoutsFor(project).map((layout) => (
-        <StackView key={layout.top} layout={layout} area={area} status={status} actions={actions} />
+      {layouts.map((layout) => (
+        <StackView
+          key={layout.top}
+          layout={layout}
+          area={area}
+          status={status}
+          actions={actions}
+          running={running.get(layout.top) ?? NOTHING_RUNNING}
+          slotTarget={
+            slotTarget !== undefined && stackOf.get(slotTarget.block) === layout.top
+              ? slotTarget
+              : undefined
+          }
+        />
       ))}
       <DropMark preview={preview} />
     </div>

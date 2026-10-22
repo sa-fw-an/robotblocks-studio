@@ -4,8 +4,8 @@ import type { Rolldown } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 // The config runs in Node before the build, so it reads the Light theme's file itself.
 import lightTheme from '../../base/app/src/themes/light.json' with { type: 'json' };
-import { BUILD_FILE_PATTERNS, MEDIA_FILE } from './checks/build-files';
-import { entryWithoutPlugins } from './checks/entry-without-plugins';
+import { BUILD_FILE_PATTERNS, MEDIA_FILE } from './checks/build-files.ts';
+import { entryWithoutPlugins } from './checks/entry-without-plugins.ts';
 
 const PLUGIN_MAIN = /\/plugins\/([^/]+)\/main\.ts$/;
 const MAX_LISTED_FILE_BYTES = 20 * 1024 * 1024;
