@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "p_timbrebell",
+  "title": "Timbre bell",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.3.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "music", "version": 2 },
+    { "name": "tools", "version": 1 },
+    { "name": "timbre", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "t1", "x": 20, "y": 20 },
+    { "top": "s1", "x": 320, "y": 20 }
+  ],
+  "blocks": {
+    "t1": { "name": "timbre.timbre", "slots": { "name": "bell" }, "inside": { "do": "t2" } },
+    "t2": { "name": "timbre.fm-synth", "slots": { "modulation": 15 }, "next": "t3" },
+    "t3": {
+      "name": "timbre.envelope",
+      "slots": { "attack": 5, "decay": 20, "sustain": 40, "release": 30 }
+    },
+    "s1": { "name": "logic.start", "slots": { "name": "" }, "inside": { "do": "s2" } },
+    "s2": {
+      "name": "music.set-instrument",
+      "slots": { "instrument": "timbre.bell" },
+      "inside": { "do": "s3" }
+    },
+    "s3": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "s4" } },
+    "s4": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } }
+  }
+}
