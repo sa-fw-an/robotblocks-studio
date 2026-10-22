@@ -2,14 +2,16 @@ import { defineConfig, devices } from '@playwright/test';
 
 const PREVIEW_PORT = 4173;
 const STATIC_PORT = 4174; // the plain static server for the subfolder checks (10 §4)
+const OTHER_BROWSER_TESTS = /(sound-check|music-round|drawing|presets)\.test/;
 
 export default defineConfig({
   testDir: 'apps/studio/e2e',
   use: { baseURL: `http://localhost:${PREVIEW_PORT}` },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    // Safari's audio quirks come back as sound grows, so the sound check runs in WebKit too (12 §7).
-    { name: 'webkit', use: { ...devices['Desktop Safari'] }, testMatch: /sound-check/ },
+    // Safari's audio quirks come back as sound grows, so sound and drawing run in WebKit and Firefox too (12 §7).
+    { name: 'webkit', use: { ...devices['Desktop Safari'] }, testMatch: OTHER_BROWSER_TESTS },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testMatch: OTHER_BROWSER_TESTS },
   ],
   webServer: [
     {
