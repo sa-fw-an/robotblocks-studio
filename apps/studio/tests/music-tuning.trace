@@ -10,8 +10,8 @@
 4.000 thread1 music.notePlayed {"thread":1,"pitches":["do 5"],"drums":[],"instrument":"sound.electronic-synth","start":4,"length":0.666666666666667,"wholeNotesPlayed":"3/2","noteValue":"1/4"}
 4.667 thread1 music.notePlayed {"thread":1,"pitches":["do 4","mi 4","sol 4"],"drums":[],"instrument":"sound.electronic-synth","start":4.666666666666667,"length":1.333333333333333,"wholeNotesPlayed":"7/4","noteValue":"1/2"}
 6.000 thread1 music.notePlayed {"thread":1,"pitches":["sol 4","sol 5"],"drums":[],"instrument":"sound.electronic-synth","start":6,"length":0.666666666666667,"wholeNotesPlayed":"9/4","noteValue":"1/4"}
-6.667 thread1 music.notePlayed {"thread":1,"pitches":["do 4","396 Hz"],"drums":[],"instrument":"sound.electronic-synth","start":6.666666666666667,"length":0.6666666666666661,"wholeNotesPlayed":"5/2","noteValue":"1/4"}
-7.333 thread1 music.notePlayed {"thread":1,"pitches":["528 Hz"],"drums":[],"instrument":"sound.electronic-synth","start":7.333333333333333,"length":0.666666666666667,"wholeNotesPlayed":"11/4","noteValue":"1/4"}
+6.667 thread1 music.notePlayed {"thread":1,"pitches":["do 4","G 4"],"drums":[],"instrument":"sound.electronic-synth","start":6.666666666666667,"length":0.6666666666666661,"wholeNotesPlayed":"5/2","noteValue":"1/4"}
+7.333 thread1 music.notePlayed {"thread":1,"pitches":["C 5"],"drums":[],"instrument":"sound.electronic-synth","start":7.333333333333333,"length":0.666666666666667,"wholeNotesPlayed":"11/4","noteValue":"1/4"}
 8.000 thread1 music.notePlayed {"thread":1,"pitches":["la 4"],"drums":[],"instrument":"sound.electronic-synth","start":8,"length":0.3333333333333339,"wholeNotesPlayed":"3","noteValue":"1/8"}
 8.333 thread1 music.notePlayed {"thread":1,"pitches":["do 5"],"drums":[],"instrument":"sound.electronic-synth","start":8.333333333333334,"length":0.33333333333333215,"wholeNotesPlayed":"25/8","noteValue":"1/8"}
 8.667 thread1 music.notePlayed {"thread":1,"pitches":["mi 5"],"drums":[],"instrument":"sound.electronic-synth","start":8.666666666666666,"length":0.3333333333333339,"wholeNotesPlayed":"13/4","noteValue":"1/8"}

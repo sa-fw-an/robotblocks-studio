@@ -2,7 +2,7 @@ import { edoNoteNames, edoStepsOf } from './edo-names';
 import { intervalName } from './interval-names';
 import { INTERVAL_TEMPERAMENTS } from './interval-temperaments';
 import type { IntervalTemperament } from './interval-temperaments';
-import { hertzOf, pitchFromSemitone, semitoneOf } from './pitch-hertz';
+import { hertzOf, pitchFromSemitone, semitoneFromHertz, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
 import { isSolfege, LETTERS, pitchNameToText, readPitchName, SOLFEGE } from './pitch-names';
 import type { PitchValue } from './pitch-names';
@@ -118,4 +118,33 @@ export function tunedHertz(pitch: PitchValue, tuning: Tuning): number {
   if (table !== undefined)
     return intervalHertz({ letter: letterPitch(pitch, tuning), semitone }, tuning, table);
   return stepHertz(semitone, tuning);
+}
+
+const CENTS_PER_OCTAVE = 1200;
+
+function centsBetween(hz: number, other: number): number {
+  return CENTS_PER_OCTAVE * Math.log2(hz / other);
+}
+
+// In a tuning with named notes, the nearest is one of its notes; otherwise the nearest of the 12 semitones (v3 frequencyToPitch).
+/** The pitch nearest to some hertz in the thread's tuning, spelled with flats, and how many cents above it they are. */
+export function nearestPitch(hz: number, tuning: Tuning): { pitch: PitchValue; cents: number } {
+  const table = INTERVAL_TEMPERAMENTS[tuning.temperament.name];
+  if (table === undefined) {
+    const semitone = semitoneFromHertz(hz, tuning.a4);
+    const pitch = pitchFromSemitone(semitone, 'letters', tuning, 'flat');
+    return { pitch, cents: centsBetween(hz, hertzOf(semitone, tuning.a4)) };
+  }
+  const a0 = tuning.a4 / OCTAVE_RATIO ** OCTAVES_BELOW_A4;
+  const c0 = a0 / (table.ratios[table.noteNames.indexOf('A')] ?? 1);
+  const octave = Math.floor(Math.log2(hz / c0));
+  const candidates = [octave - 1, octave, octave + 1].flatMap((nearOctave) => {
+    return table.noteNames.map((name, index) => {
+      const noteHz = c0 * (table.ratios[index] ?? 1) * OCTAVE_RATIO ** nearOctave;
+      return { pitch: { name, octave: nearOctave }, cents: centsBetween(hz, noteHz) };
+    });
+  });
+  return candidates.reduce((best, candidate) =>
+    Math.abs(candidate.cents) < Math.abs(best.cents) ? candidate : best,
+  );
 }

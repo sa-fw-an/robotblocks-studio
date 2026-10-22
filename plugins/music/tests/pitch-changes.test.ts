@@ -107,11 +107,13 @@ test('scalar-transpose moves pitches along the scale: 1 makes sol into la, 2 mak
   ]);
 });
 
-test('ratio-transpose multiplies the hertz and writes the note in hertz', () => {
+test('ratio-transpose multiplies the hertz and names the note by its nearest pitch and cents, as v3 does', () => {
   const world = holderAroundPitch(ratioTranspose, { ratio: 2 }, 'A4');
+  const fifth = holderAroundPitch(ratioTranspose, { ratio: 1.5 }, 'A4');
 
   expect(world.sound.notes.map((booking) => booking.hz)).toEqual([880]);
-  expect(playedPitches(world)).toEqual([['880 Hz']]);
+  expect(playedPitches(world)).toEqual([['A 5']]);
+  expect(playedPitches(fifth)).toEqual([['E 5 +2¢']]);
 });
 
 test('set-octave moves every later pitch by octaves until it is set back to 0', () => {

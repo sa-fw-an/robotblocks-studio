@@ -94,7 +94,7 @@ test('ratio-interval also plays each pitch at its hertz times the ratio', () => 
   runBlock(ratioInterval, world, { ratio: 1.5 });
 
   expect(world.sound.notes.map((booking) => booking.hz)).toEqual([440, 660]);
-  expect(playedPitches(world)).toEqual([['A 4', '660 Hz']]);
+  expect(playedPitches(world)).toEqual([['A 4', 'E 5 +2¢']]);
 });
 
 test('chord plays each pitch as the root of the chord, all at the same time', () => {

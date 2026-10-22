@@ -6,12 +6,25 @@ import { pitchToText } from './pitch-names';
 import type { PitchValue } from './pitch-names';
 import { chordPitch, intervalPitch, invertPitch, stepPitch, transposePitch } from './pitch-moves';
 import { HERTZ_SYMBOL } from './pitch-value';
-import { tunedHertz } from './tuned-hertz';
+import { nearestPitch, tunedHertz } from './tuned-hertz';
 import { tuningOf } from './thread-state';
 
 // v3 plays every named pitch in octave 1 to 10 (v3 getNote).
 const LOWEST_OCTAVE = 1;
 const HIGHEST_OCTAVE = 10;
+
+// v3 names a pitch moved by a ratio by its nearest pitch, spelled with flats, and its cents: E 5 +2¢ (v3 frequencyToPitch).
+const CENTS_SYMBOL = '¢';
+const SMALLEST_CENTS = 0.5;
+const CENTS_DECIMALS = 10;
+
+function centsText(hz: number, tuning: Tuning): string {
+  const { pitch, cents } = nearestPitch(hz, tuning);
+  const name = pitchToText(pitch);
+  if (Math.abs(cents) < SMALLEST_CENTS) return name;
+  const rounded = Math.round(cents * CENTS_DECIMALS) / CENTS_DECIMALS;
+  return `${name} ${rounded > 0 ? '+' : ''}${String(rounded)}${CENTS_SYMBOL}`;
+}
 
 function hertzText(hz: number): string {
   return `${String(hz)} ${HERTZ_SYMBOL}`;
@@ -45,10 +58,13 @@ function addNeighbour(
     move === 'scalar' ? stepPitch(pitch, steps, tuning) : transposePitch(pitch, steps, tuning);
   if (semitoneOf(neighbour, tuning) === undefined) return;
   const hz = tunedHertz(neighbour, tuning) * thread.ratio;
-  note.neighbours.push({ hz, text: thread.ratio === 1 ? pitchToText(neighbour) : hertzText(hz) });
+  note.neighbours.push({
+    hz,
+    text: thread.ratio === 1 ? pitchToText(neighbour) : centsText(hz, tuning),
+  });
 }
 
-// Inside `ratio-transpose` the hertz no longer match the pitch's name, so the note is written in hertz.
+// Inside `ratio-transpose` the hertz no longer match the pitch's name, so the note is named by its cents, as in v3.
 function addNamedPitch(
   thread: MusicThreadMemory,
   note: NoteBeingBuilt,
@@ -58,10 +74,10 @@ function addNamedPitch(
   if (semitoneOf(pitch, tuning) === undefined) return;
   const hz = tunedHertz(pitch, tuning) * thread.ratio;
   note.namedPitches.push(pitch);
-  addSound(thread, note, hz, thread.ratio === 1 ? pitchToText(pitch) : hertzText(hz));
+  addSound(thread, note, hz, thread.ratio === 1 ? pitchToText(pitch) : centsText(hz, tuning));
   addNeighbour(thread, note, pitch, tuning);
   for (const ratio of thread.ratioIntervals) {
-    addSound(thread, note, hz * ratio, hertzText(hz * ratio));
+    addSound(thread, note, hz * ratio, centsText(hz * ratio, tuning));
   }
 }
 
