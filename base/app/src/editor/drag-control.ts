@@ -4,6 +4,7 @@ import { deleteBlocks } from './block-actions';
 import type { BlockEditor } from './block-editor';
 import { makeMoveStep } from './move-step';
 import type { MovingBlocks } from './moving-blocks';
+import { findTargetsNear, makeSpotGrid } from './spot-grid';
 import { findNearestTarget, placeSpots } from './spot-targets';
 import { findSpots } from './spots';
 import { toWorld } from './workspace-view';
@@ -48,7 +49,9 @@ export function moveDrag(editor: BlockEditor, event: PointerEvent): void {
   const zoom = editor.workspace.getState().camera.zoom;
   const reach = (drag.isTouch ? TOUCH_SNAP_DISTANCE : MOUSE_SNAP_DISTANCE) / zoom;
   const canSnap = !isOverTrash && corner !== undefined && isOver(editor.elements.workspace, point);
-  const target = canSnap ? findNearestTarget(drag.targets, corner, reach) : undefined;
+  const target = canSnap
+    ? findNearestTarget(findTargetsNear(drag.targets, corner, reach), corner, reach)
+    : undefined;
   editor.workspace.setState({ drag: { ...drag, pointer: point, target, isOverTrash } });
 }
 
@@ -62,7 +65,7 @@ export function startDrag(
   const project = editor.source.read();
   const chunk = editor.layoutMoving(project, moving);
   const spots = findSpots(project, editor.registry, moving, { x: 0, y: 0 });
-  const targets = placeSpots(spots, editor.layoutsFor(project), chunk);
+  const targets = makeSpotGrid(placeSpots(spots, editor.layoutsFor(project), chunk));
   // A drag that starts while a picker is open closes it first (08 §16).
   editor.view.setState({ openPicker: undefined });
   const isTouch = event.pointerType !== 'mouse';
