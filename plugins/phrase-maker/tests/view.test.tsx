@@ -1,0 +1,119 @@
+// @vitest-environment happy-dom
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import type { Project, ToolWindow } from '@rbs/plugin-api';
+import { afterEach, expect, test, vi } from 'vitest';
+import { PhraseMakerView } from '../tools/phrase-maker-view';
+import { makeProject, makeToolProject } from './projects';
+import { startPhraseMaker } from './start-phrase-maker';
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
+
+function makeToolWindow(openedFrom?: string) {
+  const unsavedWork: boolean[] = [];
+  const toolWindow: ToolWindow = {
+    openedFrom,
+    mode: 'floating',
+    saved: undefined,
+    save: () => undefined,
+    setUnsavedWork: (hasUnsavedWork) => unsavedWork.push(hasUnsavedWork),
+    close: () => undefined,
+  };
+  return { toolWindow, unsavedWork };
+}
+
+async function showPhraseMaker(
+  project: Project = makeProject(),
+  hasDrums = true,
+  openedFrom?: string,
+) {
+  const started = await startPhraseMaker(project, hasDrums);
+  const { toolWindow, unsavedWork } = makeToolWindow(openedFrom);
+  render(<PhraseMakerView api={started.api} toolWindow={toolWindow} />);
+  return { ...started, unsavedWork };
+}
+
+function cell(row: string, note: number): HTMLElement {
+  return screen.getByRole('button', { name: `${row}, note ${note}` });
+}
+
+test('Save as action applies one edit step holding the whole phrase, then the window has no unsaved work', async () => {
+  const { record, unsavedWork } = await showPhraseMaker();
+
+  fireEvent.click(cell('sol 4', 1));
+  fireEvent.click(cell('mi 4', 2));
+  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
+
+  expect(record.applied).toHaveLength(1);
+  const blocks = record.applied[0]?.changes.flatMap((change) =>
+    change.kind === 'addBlock' ? [change.block.name] : [],
+  );
+  expect(blocks?.filter((name) => name === 'music.note')).toHaveLength(7);
+  expect(blocks?.filter((name) => name === 'music.pitch')).toHaveLength(2);
+  expect(blocks?.filter((name) => name === 'music.rest')).toHaveLength(5);
+  expect(unsavedWork).toEqual([false, true, false]);
+  expect(record.announced).toEqual(['Saved as an action.']);
+});
+
+test('marking a cell plays its pitch, and unmarking it plays nothing', async () => {
+  const { record } = await showPhraseMaker();
+
+  fireEvent.click(cell('la 4', 3));
+  fireEvent.click(cell('la 4', 3));
+
+  expect(record.notes).toHaveLength(1);
+  expect(record.notes[0]).toMatchObject({ hz: 440, instrument: 'sound.electronic-synth' });
+  expect(cell('la 4', 3).getAttribute('aria-pressed')).toBe('false');
+});
+
+test('Play plays the marked cells column by column, drums as hits, and then turns back into Play', async () => {
+  const { record } = await showPhraseMaker();
+  fireEvent.click(cell('snare', 2));
+  record.hits.length = 0;
+  vi.useFakeTimers();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  act(() => {
+    vi.advanceTimersByTime(1000);
+  });
+  expect(record.hits).toEqual([
+    { channel: 'phrase-maker', instrument: 'drums.snare', length: 2 / 3, volume: 50 },
+  ]);
+  expect(screen.getByRole('button', { name: 'Stop' })).toBeTruthy();
+  act(() => {
+    vi.advanceTimersByTime(10_000);
+  });
+
+  expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
+});
+
+test('picking a note value and Split in 3 turns it into a triplet', async () => {
+  await showPhraseMaker();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Note 1, 1/4' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Split in 3' }));
+
+  expect(screen.getAllByRole('button', { name: /^Note \d, 1\/12$/ })).toHaveLength(3);
+});
+
+test('opened from a tool block, the rows come from the blocks inside it', async () => {
+  const project = makeToolProject([
+    { name: 'music.pitch', slots: { pitch: { name: 'do', octave: 5 } } },
+    { name: 'music.rhythm', slots: { count: 2, value: '1/2' } },
+  ]);
+  await showPhraseMaker(project, true, 't1');
+
+  const cells = screen.getAllByRole('button', { name: /, note \d$/ });
+  expect(cells.map((button) => button.getAttribute('aria-label'))).toEqual([
+    'do 5, note 1',
+    'do 5, note 2',
+  ]);
+});
+
+test('with the drums plugin off, there is no drum row', async () => {
+  await showPhraseMaker(makeProject(), false);
+
+  expect(screen.queryByRole('button', { name: 'snare, note 1' })).toBeNull();
+});

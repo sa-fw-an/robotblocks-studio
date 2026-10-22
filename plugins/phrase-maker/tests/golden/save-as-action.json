@@ -1,0 +1,73 @@
+{
+  "label": "phrase-maker.steps.save",
+  "source": "tool",
+  "changes": [
+    {
+      "kind": "addBlock",
+      "id": "pm1",
+      "block": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "pm2" } }
+    },
+    {
+      "kind": "addBlock",
+      "id": "pm2",
+      "block": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "pm3" },
+        "next": "pm4"
+      }
+    },
+    {
+      "kind": "addBlock",
+      "id": "pm3",
+      "block": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } }
+    },
+    {
+      "kind": "addBlock",
+      "id": "pm4",
+      "block": {
+        "name": "music.note",
+        "slots": { "value": "1/4" },
+        "inside": { "do": "pm5" },
+        "next": "pm7"
+      }
+    },
+    {
+      "kind": "addBlock",
+      "id": "pm5",
+      "block": {
+        "name": "music.pitch",
+        "slots": { "pitch": { "name": "mi", "octave": 4 } },
+        "next": "pm6"
+      }
+    },
+    {
+      "kind": "addBlock",
+      "id": "pm6",
+      "block": { "name": "drums.play-drum", "slots": { "drum": "kick" } }
+    },
+    {
+      "kind": "addBlock",
+      "id": "pm7",
+      "block": {
+        "name": "music.note",
+        "slots": { "value": "1/8" },
+        "inside": { "do": "pm8" },
+        "next": "pm9"
+      }
+    },
+    { "kind": "addBlock", "id": "pm8", "block": { "name": "music.rest" } },
+    {
+      "kind": "addBlock",
+      "id": "pm9",
+      "block": { "name": "music.note", "slots": { "value": "1/12" }, "inside": { "do": "pm10" } }
+    },
+    {
+      "kind": "addBlock",
+      "id": "pm10",
+      "block": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } }
+    },
+    { "kind": "addStack", "index": 1, "stack": { "top": "pm1", "x": 460, "y": 60 } }
+  ],
+  "focus": ["pm1"]
+}
