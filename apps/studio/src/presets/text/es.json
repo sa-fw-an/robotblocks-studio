@@ -1,0 +1,14 @@
+{
+  "starter": {
+    "name": "Inicial",
+    "about": "Para niños pequeños y primeros pasos: menos bloques, botones más grandes."
+  },
+  "music": {
+    "name": "Música",
+    "about": "Para la mayoría de las personas y las clases: música, tambores y dibujo."
+  },
+  "art": {
+    "name": "Arte",
+    "about": "Para dibujar y para matemáticas, sin sonido."
+  }
+}
