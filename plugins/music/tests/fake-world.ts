@@ -6,6 +6,7 @@ import type {
   MayPause,
   PlainObject,
   PlainValue,
+  PluginApi,
   PluginMemory,
   RunResult,
   SettingDefinition,
@@ -111,6 +112,9 @@ function threadParts(record: FakeRecord, setup: FakeSetup) {
       return record.started.length + 1;
     },
     send: (name: string, data: PlainValue) => {
+      record.sent.push({ name, data, runTime: record.now });
+    },
+    sendFrom: (_api: PluginApi, name: string, data: PlainValue) => {
       record.sent.push({ name, data, runTime: record.now });
     },
   } satisfies Partial<BlockCtx>;
