@@ -1,12 +1,13 @@
-import { useId, useRef, useState } from 'react';
-import type { KeyboardEvent, ReactNode } from 'react';
+import { useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import type { Announcer } from '../access/announcer';
 import { Menu } from '../editor/menus';
 import type { FindText } from '../find-text';
-import { useFocusReturn } from '../focus-return';
 import { downloadProject, MyProjects } from '../storage/index';
 import type { ProjectStorage } from '../storage/index';
 import { IconButton } from './icons';
+import { ShortcutsDialog } from './ShortcutsDialog';
+import { WindowDialog } from './WindowDialog';
 
 type AppMenuProps = {
   storage: ProjectStorage;
@@ -16,58 +17,67 @@ type AppMenuProps = {
   openPlugins: () => void;
 };
 
-// My Projects opens as a dialog over the window; Escape or Close shuts it (09 §5, §13.1).
-function MyProjectsDialog(props: AppMenuProps & { close: () => void }) {
+// The dialogs the app menu opens over the window.
+type OpenDialog = 'myProjects' | 'shortcuts' | undefined;
+
+function listMenuItems(props: AppMenuProps, openDialog: (dialog: OpenDialog) => void) {
+  const { storage, findText } = props;
+  return [
+    { words: findText('window.menu.newProject'), act: () => void storage.newProject() },
+    {
+      words: findText('window.menu.myProjects'),
+      act: () => {
+        openDialog('myProjects');
+      },
+    },
+    {
+      words: findText('window.menu.saveToFile'),
+      act: () => void downloadProject(storage, findText('storage.untitled')),
+    },
+    { words: findText('window.menu.plugins'), act: props.openPlugins },
+    {
+      words: findText('window.menu.shortcuts'),
+      act: () => {
+        openDialog('shortcuts');
+      },
+    },
+  ];
+}
+
+function AppMenuDialog(props: AppMenuProps & { dialog: OpenDialog; close: () => void }) {
   const { findText, close } = props;
-  const titleId = useId();
-  useFocusReturn();
-  function closeOnEscape(event: KeyboardEvent): void {
-    if (event.key !== 'Escape') return;
-    // Escape here closes the dialog only; it must not also stop the program (09 §7.1).
-    event.preventDefault();
-    close();
-  }
+  if (props.dialog === 'shortcuts') return <ShortcutsDialog findText={findText} close={close} />;
+  if (props.dialog === undefined) return null;
   return (
-    <div className="rbs-dialog" role="dialog" aria-labelledby={titleId} onKeyDown={closeOnEscape}>
-      <div className="rbs-dialog-header">
-        <h2 id={titleId}>{findText('storage.myProjects')}</h2>
-        <IconButton icon="close" label={findText('window.menu.close')} onClick={close} />
-      </div>
+    <WindowDialog
+      title={findText('storage.myProjects')}
+      closeLabel={findText('window.menu.close')}
+      close={close}
+    >
       <MyProjects
         storage={props.storage}
         findText={findText}
         announcer={props.announcer}
         onOpened={close}
       />
-    </div>
+    </WindowDialog>
   );
 }
 
-function listMenuItems(props: AppMenuProps, openMyProjects: () => void) {
-  const { storage, findText } = props;
-  return [
-    { words: findText('window.menu.newProject'), act: () => void storage.newProject() },
-    { words: findText('window.menu.myProjects'), act: openMyProjects },
-    {
-      words: findText('window.menu.saveToFile'),
-      act: () => void downloadProject(storage, findText('storage.untitled')),
-    },
-    { words: findText('window.menu.plugins'), act: props.openPlugins },
-  ];
-}
-
-/** The app menu: New project, My projects, Save to a file, and Plugins and presets (09 §5). It sits first in `toolbar.start`. */
+/** The app menu: New project, My projects, Save to a file, Plugins and presets, and Keyboard shortcuts (09 §5, §7.1). It sits first in `toolbar.start`. */
 export function AppMenu(props: AppMenuProps): ReactNode {
   const { findText } = props;
   const button = useRef<HTMLDivElement>(null);
   const [openAt, setOpenAt] = useState<{ x: number; y: number }>();
-  const [isMyProjectsOpen, setIsMyProjectsOpen] = useState(false);
-  const items = listMenuItems(props, () => {
-    setIsMyProjectsOpen(true);
-  });
+  const [dialog, setDialog] = useState<OpenDialog>();
   function open(): void {
     const rect = button.current?.getBoundingClientRect();
     setOpenAt({ x: rect?.left ?? 0, y: rect?.bottom ?? 0 });
+  }
+  // The menu item that opened the dialog is gone by now, so focus goes back to the menu button (09 §13.1).
+  function closeDialog(): void {
+    setDialog(undefined);
+    button.current?.querySelector('button')?.focus();
   }
   return (
     <div ref={button}>
@@ -76,20 +86,13 @@ export function AppMenu(props: AppMenuProps): ReactNode {
         <Menu
           label={findText('window.menu.label')}
           at={openAt}
-          items={items}
+          items={listMenuItems(props, setDialog)}
           close={() => {
             setOpenAt(undefined);
           }}
         />
       )}
-      {isMyProjectsOpen && (
-        <MyProjectsDialog
-          {...props}
-          close={() => {
-            setIsMyProjectsOpen(false);
-          }}
-        />
-      )}
+      <AppMenuDialog {...props} dialog={dialog} close={closeDialog} />
     </div>
   );
 }

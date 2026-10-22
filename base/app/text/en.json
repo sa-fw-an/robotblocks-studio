@@ -170,7 +170,49 @@
       "myProjects": "My projects…",
       "saveToFile": "Save to a file",
       "close": "Close My Projects",
-      "plugins": "Plugins and presets…"
+      "plugins": "Plugins and presets…",
+      "shortcuts": "Keyboard shortcuts"
+    },
+    "shortcuts": {
+      "title": "Keyboard shortcuts",
+      "close": "Close keyboard shortcuts",
+      "keys": "Keys",
+      "action": "Does",
+      "groups": {
+        "app": "Everywhere",
+        "editor": "Blocks",
+        "moving": "Moving a block"
+      },
+      "rows": {
+        "playOrStop": { "keys": "Space", "action": "Play or stop" },
+        "play": { "keys": "Ctrl/Cmd Enter", "action": "Play" },
+        "escape": { "keys": "Escape", "action": "Close what is open, or stop" },
+        "undo": { "keys": "Ctrl/Cmd Z", "action": "Undo" },
+        "redo": { "keys": "Ctrl/Cmd Shift Z, Ctrl Y", "action": "Redo" },
+        "spaces": {
+          "keys": "F6, Shift F6",
+          "action": "Go to the next or previous part of the window"
+        },
+        "help": { "keys": "?", "action": "Help for the focused block" },
+        "upDown": { "keys": "↓, ↑", "action": "Next or previous block" },
+        "inside": { "keys": "→", "action": "Go inside a block" },
+        "outside": { "keys": "←", "action": "Go out to the block that holds this one" },
+        "homeEnd": { "keys": "Home, End", "action": "First or last block of the stack" },
+        "stacks": { "keys": "Ctrl/Cmd ↓, Ctrl/Cmd ↑", "action": "Next or previous stack" },
+        "enter": { "keys": "Enter", "action": "Open a slot's picker, or pick up a block" },
+        "run": { "keys": "R", "action": "Run this stack" },
+        "delete": { "keys": "Delete, Backspace", "action": "Delete the block" },
+        "menu": { "keys": "Shift F10, Menu key", "action": "Block menu" },
+        "palettes": { "keys": "P", "action": "Go to the palettes" },
+        "search": { "keys": "/", "action": "Search the palettes" },
+        "pan": { "keys": "Alt + arrow keys", "action": "Move the view" },
+        "clipboard": { "keys": "Ctrl/Cmd C, X, V, D", "action": "Copy, cut, paste, duplicate" },
+        "zoom": { "keys": "Ctrl/Cmd Alt +, −, 0", "action": "Zoom in, zoom out, back to 100%" },
+        "fitAll": { "keys": "Shift 1", "action": "Show all blocks (Home)" },
+        "chooseSpot": { "keys": "Arrow keys", "action": "Choose where the block goes" },
+        "drop": { "keys": "Enter", "action": "Drop it there" },
+        "cancel": { "keys": "Escape", "action": "Put it back" }
+      }
     },
     "openReport": {
       "label": "What we changed when opening",
