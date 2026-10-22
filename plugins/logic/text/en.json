@@ -139,7 +139,7 @@
   "plus": {
     "label": "+",
     "slots": { "left": "left", "right": "right" },
-    "help": "Adds two numbers. Fractions stay exact."
+    "help": "Adds two numbers. Fractions stay exact. If either side is a word, it joins them: 'pitch ' + 4 is 'pitch 4'."
   },
   "minus": {
     "label": "−",

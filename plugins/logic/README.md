@@ -15,7 +15,9 @@ engine's memory, `findStacks`, `runStack` and triggers.
 | Boolean | `and`, `or`, `not`, `xor`, `equal`, `not-equal`, `less`, `more`, `at-most`, `at-least`, `yes-no` |
 | Extras | `wait`, `print`, `comment`, `breakpoint`, `as-fraction`, `to-letter` |
 
-`plus`, `minus`, `times` and `divide` keep fractions exact, so 1/3 stays 1/3.
+`plus`, `minus`, `times` and `divide` keep fractions exact, so 1/3 stays 1/3. Like v3, `plus`
+joins words when either side isn't a number: `'pitch ' + 4` is `'pitch 4'`. Text that reads as a
+number, like `"3"` or `"1/3"`, still adds.
 
 `switch` runs the first `case` inside it whose value matches, or else the `default` (put it last).
 `case` and `default` only work inside a `switch`.
