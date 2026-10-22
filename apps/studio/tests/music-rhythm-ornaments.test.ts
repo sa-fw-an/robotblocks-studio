@@ -50,8 +50,13 @@ test('golden timing: slur sounds each note 1/16 longer and keeps the note starts
   expect(bookings.notes[0]?.length).toBe(QUARTER_SECONDS + SIXTEENTH_SECONDS);
 });
 
-test('golden timing: a note as long as the staccato factor lasts exactly that note value', async () => {
-  const note = withPlug(noteOf('1/4'), 'value', block('music.staccato-factor'));
+// v3 gives a factor as 1 over the length, so 1 ÷ factor is the length again.
+function oneOver(valueBlock: string) {
+  return withPlug(block('logic.divide', { left: 1 }), 'right', block(valueBlock));
+}
+
+test('golden timing: a note of 1 over the staccato factor lasts exactly the staccato length', async () => {
+  const note = withPlug(noteOf('1/4'), 'value', oneOver('music.staccato-factor'));
   const { messages } = await runStacks([
     [block('music.staccato', { length: '1/8' }, [note]), noteOf('1/4')],
   ]);
@@ -59,8 +64,8 @@ test('golden timing: a note as long as the staccato factor lasts exactly that no
   expectExactNotes(messages, ['1/8', '1/4']);
 });
 
-test('golden timing: a note as long as the slur factor lasts exactly that note value', async () => {
-  const note = withPlug(noteOf('1/4'), 'value', block('music.slur-factor'));
+test('golden timing: a note of 1 over the slur factor lasts exactly the slur length', async () => {
+  const note = withPlug(noteOf('1/4'), 'value', oneOver('music.slur-factor'));
   const { messages } = await runStacks([
     [block('music.slur', { length: '1/16' }, [note]), noteOf('1/4')],
   ]);

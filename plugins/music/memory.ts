@@ -51,6 +51,9 @@ export type PlannedNote = {
   helperStarts: HelperStart[];
 };
 
+/** A staccato makes each note sound only `length`; a slur makes it sound `length` longer. */
+export type Articulation = { kind: 'staccato' | 'slur'; length: Fraction };
+
 /** In each pair of notes of `value`, the first is longer by `amount` and the second shorter by it (`swing`). */
 export type Swing = { amount: Fraction; value: Fraction; isSecond: boolean };
 /** The temperament a thread chose with `set-temperament`, and its base pitch in semitones from C0 (07 §8). */
@@ -81,8 +84,8 @@ export type MusicThreadMemory = {
   volume: number;
   crescendo: number;
   vibrato: { intensity: number; rate: Fraction } | null;
-  staccato: Fraction | null;
-  slur: Fraction | null;
+  // From `staccato` or `slur`, whichever is innermost, as in v3, which keeps both on one list.
+  articulation: Articulation | null;
   // Dots multiply every note value inside them.
   lengthFactor: Fraction;
   // Semitones added by the sharp and flat blocks around this point.
@@ -161,8 +164,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     volume: DEFAULT_VOLUME,
     crescendo: 0,
     vibrato: null,
-    staccato: null,
-    slur: null,
+    articulation: null,
     lengthFactor: { top: 1, bottom: 1 },
     accidental: 0,
     intervals: [],

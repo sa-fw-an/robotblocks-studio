@@ -493,11 +493,11 @@
   },
   "staccato-factor": {
     "label": "factor de staccato",
-    "help": "Cuánto hace sonar cada nota el staccato que rodea a este bloque."
+    "help": "1 entre la duración del staccato que rodea a este bloque: 32 para 1/32. Dentro de un legato es menor que 0."
   },
   "slur-factor": {
     "label": "factor de legato",
-    "help": "Cuánto más hace sonar cada nota el legato que rodea a este bloque."
+    "help": "1 entre la duración del legato que rodea a este bloque: 16 para 1/16. Dentro de un staccato es menor que 0."
   },
   "set-default-instrument": {
     "label": "poner instrumento por defecto",

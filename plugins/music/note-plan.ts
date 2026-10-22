@@ -27,9 +27,11 @@ type NoteSounds = Pick<
 >;
 
 function soundLength(thread: MusicThreadMemory, bpm: number, noteSeconds: number): number {
-  if (thread.staccato !== null) return Math.min(noteSeconds, secondsFor(thread.staccato, bpm));
-  if (thread.slur !== null) return noteSeconds + secondsFor(thread.slur, bpm);
-  return noteSeconds;
+  const articulation = thread.articulation;
+  if (articulation === null) return noteSeconds;
+  const seconds = secondsFor(articulation.length, bpm);
+  if (articulation.kind === 'staccato') return Math.min(noteSeconds, seconds);
+  return noteSeconds + seconds;
 }
 
 function vibratoOf(thread: MusicThreadMemory, bpm: number): PlannedNote['vibrato'] {
