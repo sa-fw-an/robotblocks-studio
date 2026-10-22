@@ -15,7 +15,8 @@
     "noteValueNotPositive": "La duración de una nota debe ser mayor que 0.",
     "notPitch": "'{value}' no es una altura. Prueba un nombre y una octava, como sol 4 o G4.",
     "notInstrument": "'{value}' no es un instrumento.",
-    "noAction": "No hay ninguna acción llamada '{name}'."
+    "noAction": "No hay ninguna acción llamada '{name}'.",
+    "swingTooLong": "El swing debe ser más corto que la figura a la que da swing."
   },
   "settings": {
     "tempo": {
@@ -319,5 +320,138 @@
       "volume": "volumen"
     },
     "help": "Elige el volumen de todos los sonidos, de 0 (silencio) a 100 (lo más fuerte)."
+  },
+  "multiply-note-value": {
+    "label": "multiplicar figura",
+    "slots": {
+      "factor": "factor"
+    },
+    "help": "Multiplica por esto cada figura de adentro: 1/2 convierte notas de 1/4 en notas de 1/8."
+  },
+  "swing": {
+    "label": "swing",
+    "slots": {
+      "amount": "cantidad de swing",
+      "value": "figura"
+    },
+    "help": "En cada par de notas de esta figura, la primera dura más y la segunda menos, para un ritmo saltarín."
+  },
+  "tuplet": {
+    "label": "grupo irregular",
+    "slots": {
+      "notes": "notas",
+      "in-time-of": "en el tiempo de"
+    },
+    "help": "Mete tantas notas en el tiempo de menos notas: 3 en el tiempo de 2 hace tresillos."
+  },
+  "rhythm": {
+    "label": "ritmo",
+    "slots": {
+      "count": "número de notas",
+      "value": "figura"
+    },
+    "help": "Toca tantas notas de una figura, como 3 notas de 1/4."
+  },
+  "skip-notes": {
+    "label": "saltar notas",
+    "slots": {
+      "every": "cada"
+    },
+    "help": "Solo suena la primera de cada grupo de notas de adentro. Las demás se callan, pero guardan su tiempo."
+  },
+  "backward": {
+    "label": "al revés",
+    "help": "Ejecuta los bloques de adentro de abajo hacia arriba, así una melodía suena al revés."
+  },
+  "duplicate": {
+    "label": "repetir notas",
+    "slots": {
+      "times": "veces"
+    },
+    "help": "Toca cada nota de adentro tantas veces seguidas."
+  },
+  "note-seconds": {
+    "label": "nota en segundos",
+    "slots": {
+      "seconds": "segundos"
+    },
+    "help": "Como una nota, pero dura tantos segundos, sin importar el tempo."
+  },
+  "wait-beats": {
+    "label": "esperar pulsos",
+    "slots": {
+      "beats": "pulsos"
+    },
+    "help": "Espera tantos pulsos antes de seguir, a tiempo con la música."
+  },
+  "neighbour": {
+    "label": "nota vecina",
+    "slots": {
+      "steps": "pasos",
+      "value": "figura"
+    },
+    "help": "Cada nota de adentro visita rápido una altura cercana y vuelve, como sol la sol."
+  },
+  "glide": {
+    "label": "glissando",
+    "slots": {
+      "length": "duración"
+    },
+    "help": "Cada nota de adentro se desliza suavemente hasta su altura desde la nota anterior."
+  },
+  "staccato-factor": {
+    "label": "factor de staccato",
+    "help": "Cuánto hace sonar cada nota el staccato que rodea a este bloque."
+  },
+  "slur-factor": {
+    "label": "factor de legato",
+    "help": "Cuánto más hace sonar cada nota el legato que rodea a este bloque."
+  },
+  "set-default-instrument": {
+    "label": "poner instrumento por defecto",
+    "slots": {
+      "instrument": "instrumento"
+    },
+    "help": "Desde aquí, las notas suenan con este instrumento."
+  },
+  "harmonic": {
+    "label": "armónico",
+    "slots": {
+      "harmonic": "armónico"
+    },
+    "help": "Cada altura de adentro también toca un armónico encima: 1 es una octava más arriba."
+  },
+  "tremolo": {
+    "label": "trémolo",
+    "slots": {
+      "rate": "rapidez (hercios)",
+      "depth": "profundidad"
+    },
+    "help": "Hace que las notas de adentro suenen más fuerte y más suave, una y otra vez."
+  },
+  "chorus": {
+    "label": "coro",
+    "slots": {
+      "rate": "rapidez (hercios)",
+      "delay": "retraso (ms)",
+      "depth": "profundidad"
+    },
+    "help": "Hace que las notas de adentro suenen como varios instrumentos tocando juntos."
+  },
+  "phaser": {
+    "label": "phaser",
+    "slots": {
+      "rate": "rapidez (hercios)",
+      "octaves": "octavas",
+      "base": "frecuencia base"
+    },
+    "help": "Agrega un sonido que va y viene a las notas de adentro."
+  },
+  "distortion": {
+    "label": "distorsión",
+    "slots": {
+      "amount": "cantidad"
+    },
+    "help": "Hace que las notas de adentro suenen ásperas y rasposas."
   }
 }
