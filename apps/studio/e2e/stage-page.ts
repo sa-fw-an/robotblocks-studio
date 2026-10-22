@@ -32,8 +32,9 @@ function listenInPage(): void {
   const nativeStroke: unknown = Reflect.get(CanvasRenderingContext2D.prototype, 'stroke');
   if (typeof nativeStart !== 'function' || typeof nativeStroke !== 'function') return;
   OscillatorNode.prototype.start = function (...startArguments: [number?]) {
-    const when = startArguments[0];
-    if (when !== undefined && when > 0) recording.noteStarts.push(when);
+    // Tone starts its helper sources at time 0; only notes are booked ahead.
+    const when = startArguments[0] ?? 0;
+    if (when > 0) recording.noteStarts.push(when);
     Reflect.apply(nativeStart, this, startArguments);
   };
   CanvasRenderingContext2D.prototype.stroke = function (...strokeArguments: [Path2D?]) {
