@@ -71,6 +71,21 @@ test('pressing Stop silences every sound', () => {
   expect(fake.events).toMatchObject([{ kind: 'silence' }]);
 });
 
+test('pressing Play puts the master volume back to full, even after a run that ended by itself', () => {
+  const { api, sound } = startedApi();
+  sound().setMasterVolume(20, 0);
+  plugin.run?.reset?.(api, { isHeadless: false });
+  expect(fake.events.filter((event) => event.kind === 'masterVolume').at(-1)).toMatchObject({
+    loudness: 1,
+  });
+});
+
+test('a headless run leaves the live master volume alone', () => {
+  const { api } = startedApi();
+  plugin.run?.reset?.(api, { isHeadless: true });
+  expect(fake.events).toEqual([]);
+});
+
 test('the first click on the page asks the browser to start sound', () => {
   startedApi();
   window.dispatchEvent(new Event('click'));

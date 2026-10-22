@@ -4,7 +4,7 @@ import { instrumentSlot } from './instrument-slot';
 import { BUILT_IN_INSTRUMENTS, MIDDLE_C_HZ } from './instruments';
 import type { SoundService } from './services';
 import { SoundHint } from './sound-hint';
-import { makeSoundService } from './sound-service';
+import { LOUDEST_VOLUME, makeSoundService } from './sound-service';
 import type { FullSoundService } from './sound-service';
 import { showWhileLoading, startSoundStatus } from './sound-status';
 import { makeToneOutput } from './tone-output';
@@ -55,6 +55,11 @@ export default definePlugin({
   },
   run: {
     prepare: loadProjectInstruments,
+    // A run that ends by itself never calls `stopped`, so each Play starts at full volume here (06 §3).
+    reset(api, run) {
+      if (run.isHeadless) return;
+      findSound(api).setMasterVolume(LOUDEST_VOLUME, 0);
+    },
     stopped(api) {
       findSound(api).silence();
     },

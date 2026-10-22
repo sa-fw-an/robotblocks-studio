@@ -8,7 +8,7 @@ import type { Voice } from './voices';
 // The fade is short enough to be silent within about 50 ms of pressing Stop (07 §12.3).
 const STOP_FADE_SECONDS = 0.03;
 const SHORTEST_SECONDS = 0.01; // 07 §12.1
-const LOUDEST_VOLUME = 100;
+export const LOUDEST_VOLUME = 100;
 
 /** The `sound` service, plus what the plugin's own run hooks need. */
 export type FullSoundService = SoundService & {
