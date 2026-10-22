@@ -44,8 +44,8 @@ export function semitoneOfSlot(ctx: BlockCtx, value: Value, tuning: Tuning): num
   return semitoneOf(read, tuning) ?? ctx.fail('notPitch', { value });
 }
 
-/** The semitone (from C0) of the last pitch this thread played, or of sol 4 before any. */
-export function lastSemitone(ctx: BlockCtx, tuning: Tuning): number {
+// The semitone (from C0) of the last pitch this thread played, or of sol 4 before any.
+function lastSemitone(ctx: BlockCtx, tuning: Tuning): number {
   const last = ctx.memory(musicMemory).lastPitch ?? FIRST_PITCH;
   return semitoneOf(last, tuning) ?? 0;
 }
