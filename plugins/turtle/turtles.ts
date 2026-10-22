@@ -2,6 +2,7 @@ import type { BlockCtx } from '@rbs/plugin-api';
 import type { StagePen } from '../stage/services';
 import memory from './memory';
 import type { Turtle } from './memory';
+import { wrapIntoRange } from './wrap-into-range';
 
 const HUE_STEP_PER_TURTLE = 10;
 const PEN_COLORS = 10;
@@ -53,5 +54,5 @@ export function penOf(turtle: Turtle): StagePen {
 
 /** Any angle in degrees as 0 up to (not including) 360. */
 export function normalHeading(degrees: number): number {
-  return ((degrees % DEGREES_IN_A_TURN) + DEGREES_IN_A_TURN) % DEGREES_IN_A_TURN;
+  return wrapIntoRange(degrees, 0, DEGREES_IN_A_TURN);
 }
