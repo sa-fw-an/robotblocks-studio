@@ -79,24 +79,30 @@ function PluginTools({ props, search, setSearch }: PluginToolsProps): ReactNode 
   );
 }
 
+// It takes focus when it opens, like every dialog, so Escape reaches it, and gives it back on close (09 §13.1).
+function useScreenFocus() {
+  const screenRef = useRef<HTMLDivElement>(null);
+  useFocusReturn();
+  useEffect(() => {
+    screenRef.current?.focus();
+  }, []);
+  return screenRef;
+}
+
+// Not modal, so the toolbar's Stop still works while it is open (09 §5).
+function closeOnEscape(event: KeyboardEvent, close: () => void): void {
+  if (event.key !== 'Escape') return;
+  event.preventDefault();
+  close();
+}
+
 /** The Plugins and presets screen: preset cards on top, then every plugin with an on/off switch (09 §5.1). */
 export function PluginsScreen(props: PluginsScreenProps): ReactNode {
   const { findText } = props;
   const titleId = useId();
   const [search, setSearch] = useState('');
   const { question, toggle, answer } = useToggles(props);
-  const screenRef = useRef<HTMLDivElement>(null);
-  useFocusReturn();
-  // It takes focus when it opens, like every dialog, so Escape reaches it (09 §13.1).
-  useEffect(() => {
-    screenRef.current?.focus();
-  }, []);
-  // Not modal, so the toolbar's Stop still works while it is open (09 §5).
-  function closeOnEscape(event: KeyboardEvent): void {
-    if (event.key !== 'Escape') return;
-    event.preventDefault();
-    props.close();
-  }
+  const screenRef = useScreenFocus();
   return (
     <div
       ref={screenRef}
@@ -104,7 +110,9 @@ export function PluginsScreen(props: PluginsScreenProps): ReactNode {
       className="rbs-dialog rbs-plugins-screen"
       role="dialog"
       aria-labelledby={titleId}
-      onKeyDown={closeOnEscape}
+      onKeyDown={(event) => {
+        closeOnEscape(event, props.close);
+      }}
     >
       <PluginsHeader titleId={titleId} props={props} />
       <PresetCards
