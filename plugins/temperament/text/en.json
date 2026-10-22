@@ -1,0 +1,36 @@
+{
+  "title": "Temperament",
+  "description": "See and hear each step of a tuning system, with its ratio and cents, and keep it as a set temperament block.",
+  "temperament": {
+    "label": "temperament",
+    "help": "Click to open the Temperament tool. Put a set temperament block inside to start from its tuning."
+  },
+  "tuning": "Temperament",
+  "base": "Base pitch",
+  "playAll": "Play all",
+  "stop": "Stop",
+  "makeBlocks": "Make blocks",
+  "circle": "Each step of the temperament on a circle of equal semitones",
+  "playStep": "Play step {number}",
+  "table": {
+    "step": "Step",
+    "ratio": "Ratio",
+    "cents": "Cents",
+    "hertz": "Hertz",
+    "nearest": "Nearest equal semitone, cents off"
+  },
+  "temperaments": {
+    "equal": "equal (12 steps)",
+    "just": "just intonation",
+    "pythagorean": "Pythagorean",
+    "meantone": "meantone (quarter-comma, 12 steps)",
+    "equal-5": "equal (5 steps)",
+    "equal-7": "equal (7 steps)",
+    "equal-17": "equal (17 steps)",
+    "equal-19": "equal (19 steps)",
+    "equal-31": "equal (31 steps)"
+  },
+  "steps": {
+    "makeTemperament": "Make a temperament block"
+  }
+}
