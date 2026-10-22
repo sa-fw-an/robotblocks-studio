@@ -1,0 +1,216 @@
+{
+  "format": 1,
+  "id": "p_musictempo",
+  "title": "Tempo changes",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    {
+      "name": "logic",
+      "version": 1
+    },
+    {
+      "name": "music",
+      "version": 1
+    }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    {
+      "top": "s1",
+      "x": 20,
+      "y": 20
+    },
+    {
+      "top": "s12",
+      "x": 320,
+      "y": 20
+    }
+  ],
+  "blocks": {
+    "b2": {
+      "name": "music.set-tempo",
+      "slots": {
+        "bpm": 120,
+        "beat-value": "1/4"
+      },
+      "next": "b3"
+    },
+    "b4": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "sol",
+          "octave": 4
+        }
+      }
+    },
+    "b3": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b4"
+      },
+      "next": "b5"
+    },
+    "b6": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "la",
+          "octave": 4
+        }
+      }
+    },
+    "b5": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b6"
+      },
+      "next": "b7"
+    },
+    "b7": {
+      "name": "music.set-tempo",
+      "slots": {
+        "bpm": 60,
+        "beat-value": "1/4"
+      },
+      "next": "b8"
+    },
+    "b9": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "ti",
+          "octave": 4
+        }
+      }
+    },
+    "b8": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b9"
+      },
+      "next": "b10"
+    },
+    "b11": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 5
+        }
+      }
+    },
+    "b10": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/2"
+      },
+      "inside": {
+        "do": "b11"
+      }
+    },
+    "s1": {
+      "name": "logic.start",
+      "slots": {
+        "name": "own tempo"
+      },
+      "inside": {
+        "do": "b2"
+      }
+    },
+    "b13": {
+      "name": "music.master-tempo",
+      "slots": {
+        "bpm": 180,
+        "beat-value": "1/4"
+      },
+      "next": "b14"
+    },
+    "b15": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      }
+    },
+    "b14": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b15"
+      },
+      "next": "b16"
+    },
+    "b17": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "re",
+          "octave": 4
+        }
+      }
+    },
+    "b16": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b17"
+      },
+      "next": "b18"
+    },
+    "b18": {
+      "name": "music.master-tempo",
+      "slots": {
+        "bpm": 90,
+        "beat-value": "1/4"
+      },
+      "next": "b19"
+    },
+    "b20": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "mi",
+          "octave": 4
+        }
+      }
+    },
+    "b19": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/2"
+      },
+      "inside": {
+        "do": "b20"
+      }
+    },
+    "s12": {
+      "name": "logic.start",
+      "slots": {
+        "name": "master tempo"
+      },
+      "inside": {
+        "do": "b13"
+      }
+    }
+  }
+}

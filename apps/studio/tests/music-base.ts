@@ -1,0 +1,54 @@
+import { createTestClock, runHeadless } from '@rbs/engine';
+import type { CatalogEntry } from '@rbs/kernel';
+import type { HitBooking, NoteBooking, SoundService } from '../../../plugins/sound/services';
+import { catalog } from '../src/catalog';
+import { startBase } from '../src/start-base';
+import { makeTestPlugin, openProject, readTestFile } from './test-base';
+
+// Ten minutes and a little more, so a 10-minute song is never cut short (06 §16).
+const MOST_SECONDS = 700;
+
+/** What the fake sound service was asked to book. */
+export type Bookings = { notes: NoteBooking[]; hits: HitBooking[] };
+
+// A stand-in for the sound plugin that writes down every booking, so tests make no sound (12 §11).
+function makeRecordingSound(bookings: Bookings): CatalogEntry {
+  const sound: SoundService = {
+    registerInstrument: () => undefined,
+    listInstruments: () => [],
+    load: () => Promise.resolve({ failed: [] }),
+    play: (note) => bookings.notes.push(note),
+    hit: (hit) => bookings.hits.push(hit),
+    setMasterVolume: () => undefined,
+    silence: () => undefined,
+  };
+  return makeTestPlugin('sound', [], {
+    start(api) {
+      api.services.provide('sound', sound);
+    },
+  });
+}
+
+/** Runs a project with the real logic and music plugins and a recording sound plugin, with no screen. */
+export async function runMusicProject(fileName: string, extraPlugins: CatalogEntry[] = []) {
+  const bookings: Bookings = { notes: [], hits: [] };
+  const realPlugins = catalog.filter((entry) => ['logic', 'music'].includes(entry.info.name));
+  const clock = createTestClock();
+  const base = await startBase({
+    catalog: [...realPlugins, makeRecordingSound(bookings), ...extraPlugins],
+    chosen: ['logic', 'music', ...extraPlugins.map((entry) => entry.info.name)],
+    clock,
+    timer: clock,
+    reportError: (error) => {
+      throw error;
+    },
+  });
+  openProject(base, readTestFile(`projects/${fileName}`));
+  const result = await runHeadless(base.runParts, { seed: 1, maxTime: MOST_SECONDS });
+  return { ...result, bookings };
+}
+
+/** Only the messages music sent, for golden traces. */
+export function musicMessages<Message extends { name: string }>(messages: readonly Message[]) {
+  return messages.filter((message) => message.name.startsWith('music.'));
+}
