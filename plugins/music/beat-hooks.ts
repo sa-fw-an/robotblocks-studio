@@ -1,8 +1,14 @@
-import { makeFraction, multiplyFractions, subtractFractions } from '@rbs/plugin-api';
+import {
+  addFractions,
+  divideFractions,
+  makeFraction,
+  multiplyFractions,
+  subtractFractions,
+} from '@rbs/plugin-api';
 import type { BlockCtx, BlockId, Fraction, MayPause } from '@rbs/plugin-api';
 import { secondsAt } from './beat-time';
 import musicMemory from './memory';
-import type { BeatHook, HelperStart, MusicThreadMemory, TempoStretch } from './memory';
+import type { BeatHook, HelperStart, Meter, MusicThreadMemory, TempoStretch } from './memory';
 
 // Actions belong to logic, so music finds them by the Start block's full name (06 §6.3).
 const ACTION_BLOCK = 'logic.action';
@@ -31,14 +37,23 @@ function isBefore(first: Fraction, second: Fraction): boolean {
   return subtractFractions(second, first).top > 0;
 }
 
-// The run time of every beat that starts inside the note, counted exactly from the thread's start.
-function beatTimes(stretch: TempoStretch, before: Fraction, after: Fraction, beatValue: Fraction) {
+/** Where a note sits in the music: its tempo stretch, its place before and after, and the meter it plays in. */
+type NoteSpan = { stretch: TempoStretch; before: Fraction; after: Fraction; meter: Meter };
+
+// The first beat at or after `place`, counted from the end of the pickup, so beats in the pickup count below 0.
+function firstBeatFrom(place: Fraction, pickup: Fraction, beatValue: Fraction): number {
+  const beats = divideFractions(subtractFractions(place, pickup), beatValue);
+  return Math.ceil(beats.top / beats.bottom);
+}
+
+// The run time of every beat that starts inside the note, counted exactly from the end of the pickup (07 §7).
+function beatTimes(note: NoteSpan, pickup: Fraction): number[] {
+  const { beatValue } = note.meter;
   const times: number[] = [];
-  const firstBeat = Math.ceil((before.top * beatValue.bottom) / (before.bottom * beatValue.top));
-  for (let beat = firstBeat; ; beat++) {
-    const place = multiplyFractions(makeFraction(beat, 1), beatValue);
-    if (!isBefore(place, after)) return times;
-    times.push(secondsAt(stretch, place));
+  for (let beat = firstBeatFrom(note.before, pickup, beatValue); ; beat++) {
+    const place = addFractions(pickup, multiplyFractions(makeFraction(beat, 1), beatValue));
+    if (!isBefore(place, note.after)) return times;
+    times.push(secondsAt(note.stretch, place));
   }
 }
 
@@ -46,7 +61,7 @@ function beatTimes(stretch: TempoStretch, before: Fraction, after: Fraction, bea
 export function findHelperStarts(
   ctx: BlockCtx,
   thread: MusicThreadMemory,
-  note: { stretch: TempoStretch; before: Fraction; after: Fraction; beatValue: Fraction },
+  note: NoteSpan,
 ): HelperStart[] {
   const starts: HelperStart[] = [];
   for (const hook of thread.beatHooks) {
@@ -55,7 +70,7 @@ export function findHelperStarts(
     const times =
       hook.every === 'note'
         ? [secondsAt(note.stretch, note.before)]
-        : beatTimes(note.stretch, note.before, note.after, note.beatValue);
+        : beatTimes(note, thread.pickup);
     for (const time of times) starts.push({ time, stack });
   }
   return starts.toSorted((first, second) => first.time - second.time);

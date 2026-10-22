@@ -88,7 +88,7 @@ export function planNote(player: Player, built: NoteBeingBuilt): PlannedNote {
   const { stretch, before, after, bpm } = placeNote(player, thread, built.value);
   const start = secondsAt(stretch, before);
   const end = secondsAt(stretch, after);
-  const { beatValue } = meterOf(player.settings, thread);
+  const meter = meterOf(player.settings, thread);
   return {
     ...soundsOf(player, thread, built, bpm),
     start,
@@ -96,7 +96,7 @@ export function planNote(player: Player, built: NoteBeingBuilt): PlannedNote {
     soundLength: soundLength(thread, bpm, end - start),
     wholeNotesBefore: before,
     noteValue: built.value,
-    helperStarts: findHelperStarts(player.ctx, thread, { stretch, before, after, beatValue }),
+    helperStarts: findHelperStarts(player.ctx, thread, { stretch, before, after, meter }),
   };
 }
 
@@ -107,7 +107,7 @@ export function planSecondsNote(player: Player, built: NoteBeingBuilt, seconds: 
   const bpm = tempoAt(player.ctx, player.settings, thread, start);
   const place = thread.wholeNotesPlayed;
   const stretch = { seconds: start, wholeNotes: place, bpm };
-  const { beatValue } = meterOf(player.settings, thread);
+  const meter = meterOf(player.settings, thread);
   const note: PlannedNote = {
     ...soundsOf(player, thread, built, bpm),
     start,
@@ -120,7 +120,7 @@ export function planSecondsNote(player: Player, built: NoteBeingBuilt, seconds: 
       stretch,
       before: place,
       after: place,
-      beatValue,
+      meter,
     }),
   };
   return note;
