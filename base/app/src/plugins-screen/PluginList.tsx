@@ -30,14 +30,12 @@ function tagFor(state: PluginState, chosen: readonly string[], info: PluginInfo)
 type PluginRowProps = { state: PluginState; info: PluginInfo; tag: string; toggle: () => void };
 
 function PluginRow({ state, info, tag, toggle }: PluginRowProps): ReactNode {
-  const nameId = useId();
   const aboutId = useId();
+  const title = state.findText(info.title);
   return (
     <li className="rbs-plugin-row">
       <span className="rbs-plugin-words">
-        <span id={nameId} className="rbs-plugin-name">
-          {state.findText(info.title)}
-        </span>
+        <span className="rbs-plugin-name">{title}</span>
         {tag !== '' && <span className="rbs-plugin-tag">{tag}</span>}
         <span id={aboutId} className="rbs-plugin-about">
           {state.findText(info.description)}
@@ -46,7 +44,7 @@ function PluginRow({ state, info, tag, toggle }: PluginRowProps): ReactNode {
       <input
         type="checkbox"
         role="switch"
-        aria-labelledby={nameId}
+        aria-label={title}
         aria-describedby={aboutId}
         checked={state.on.includes(info.name)}
         onChange={toggle}

@@ -51,6 +51,16 @@ test(`${DONE_WHEN} (My Projects)`, async ({ page }) => {
   expect(await seriousFailures(page)).toEqual([]);
 });
 
+test(`${DONE_WHEN} (plugins screen with a question)`, async ({ page }) => {
+  await openApp(page);
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.getByRole('menuitem', { name: 'Plugins and presets…' }).click();
+  await page.getByRole('switch', { name: 'Sound' }).click();
+  await expect(page.getByRole('alertdialog')).toBeVisible();
+
+  expect(await seriousFailures(page)).toEqual([]);
+});
+
 test(`${DONE_WHEN} (an open picker)`, async ({ page }) => {
   await openApp(page);
   await page.getByRole('button', { name: 'repeat 4', exact: true }).click();
