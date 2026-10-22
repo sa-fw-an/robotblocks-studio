@@ -1,35 +1,84 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { colorToRgb, rgbToColor } from '../color-formula';
 import { colorFromHex, colorToCss } from '../color-model';
 import { colorFromText, colorToText, readColor } from '../color-reading';
-import munsell from '../munsell.json' with { type: 'json' };
+import { screenToOklch } from '../oklch';
+import type { StageColor } from '../services';
 
-// The test reads v3's table rather than writing colour values out (04 §9).
-function tableColor(hueIndex: number, shadeIndex: number, greyIndex: number): string {
-  return munsell[hueIndex]?.[shadeIndex]?.[greyIndex] ?? '';
+const SCREEN_CHANNEL_MAX = 255;
+const HUE_RANGE = 100;
+const ROUND_TRIP_TOLERANCE = 1.5;
+
+// We check what the eye sees: the OKLCH hue angle (in degrees) and lightness of the screen colour.
+function seen(color: StageColor) {
+  const { red, green, blue } = colorToRgb(color);
+  return screenToOklch({
+    red: red / SCREEN_CHANNEL_MAX,
+    green: green / SCREEN_CHANNEL_MAX,
+    blue: blue / SCREEN_CHANNEL_MAX,
+  });
 }
 
-function channels(hex: string): number[] {
-  return [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16));
+// Tests build CSS colours from channels, since colour values live only in colors.ts (04 §9).
+function cssFrom(red: number, green: number, blue: number): string {
+  return `#${[red, green, blue].map((part) => part.toString(16).padStart(2, '0')).join('')}`;
 }
 
-function withBlueRaisedByOne(hex: string): string {
-  const [red = 0, green = 0, blue = 0] = channels(hex);
-  const parts = [red, green, Math.min(blue + 1, 255)];
-  return `#${parts.map((part) => part.toString(16).padStart(2, '0')).join('')}`;
+const BLACK = cssFrom(0, 0, 0);
+const WHITE = cssFrom(255, 255, 255);
+const MIDDLE_GREY = cssFrom(128, 128, 128);
+const SCREEN_RED = cssFrom(255, 0, 0);
+
+function angleOfHue(hue: number): number {
+  return seen({ hue, shade: 50, grey: 100 }).angle;
 }
 
-const BLACK = tableColor(0, 0, 0);
-const WHITE = tableColor(0, 10, 0);
+// Hues go round a wheel, so 99.9 is next to 0.
+function hueGap(first: number, second: number): number {
+  const gap = Math.abs(first - second);
+  return Math.min(gap, HUE_RANGE - gap);
+}
 
-test('hue 0, shade 50, grey 100 is the colour in v3’s table at that place', () => {
-  expect(colorToCss({ hue: 0, shade: 50, grey: 100 })).toBe(tableColor(0, 5, 14));
-  expect(colorToCss({ hue: 70, shade: 50, grey: 100 })).toBe(tableColor(28, 5, 14));
+function isNeutral(hex: string): boolean {
+  return hex.slice(1, 3) === hex.slice(3, 5) && hex.slice(3, 5) === hex.slice(5, 7);
+}
+
+test('hue 0 is red, 10 orange and 20 yellow, like v3', () => {
+  expect(angleOfHue(0)).toBeGreaterThan(10);
+  expect(angleOfHue(0)).toBeLessThan(40);
+  expect(angleOfHue(10)).toBeGreaterThan(40);
+  expect(angleOfHue(10)).toBeLessThan(75);
+  expect(angleOfHue(20)).toBeGreaterThan(80);
+  expect(angleOfHue(20)).toBeLessThan(115);
+});
+
+test('hue 40 is green, 70 blue and 90 purple, like v3', () => {
+  expect(angleOfHue(40)).toBeGreaterThan(125);
+  expect(angleOfHue(40)).toBeLessThan(160);
+  expect(angleOfHue(70)).toBeGreaterThan(240);
+  expect(angleOfHue(70)).toBeLessThan(275);
+  expect(angleOfHue(90)).toBeGreaterThan(295);
+  expect(angleOfHue(90)).toBeLessThan(340);
 });
 
 test('shade 0 is black and shade 100 is white, whatever the hue', () => {
   expect(colorToCss({ hue: 30, shade: 0, grey: 100 })).toBe(BLACK);
   expect(colorToCss({ hue: 30, shade: 100, grey: 100 })).toBe(WHITE);
+});
+
+test('grey 0 is a neutral grey, whatever the hue', () => {
+  expect(isNeutral(colorToCss({ hue: 0, shade: 50, grey: 0 }))).toBe(true);
+  expect(isNeutral(colorToCss({ hue: 70, shade: 30, grey: 0 }))).toBe(true);
+});
+
+test('each step up in shade looks lighter than the one before', () => {
+  const shades = [10, 20, 30, 40, 50, 60, 70, 80, 90];
+  const lightness = shades.map((shade) => seen({ hue: 20, shade, grey: 100 }).lightness);
+
+  for (let index = 1; index < lightness.length; index += 1) {
+    expect(lightness[index]).toBeGreaterThan(lightness[index - 1] ?? 1);
+  }
 });
 
 test('"Hue, shade or grey outside 0 to 100": hue wraps around; shade and grey are clamped', () => {
@@ -40,26 +89,35 @@ test('"Hue, shade or grey outside 0 to 100": hue wraps around; shade and grey ar
   expect(colorToCss({ ...blue, grey: -5 })).toBe(colorToCss({ ...blue, grey: 0 }));
 });
 
-test('a shade between two table rows is blended from both', () => {
-  const [darker = 0] = channels(tableColor(0, 5, 0));
-  const [lighter = 0] = channels(tableColor(0, 6, 0));
+test('a colour turned into a screen colour reads back as nearly the same colour', () => {
+  const colors = [
+    { hue: 0, shade: 50, grey: 100 },
+    { hue: 23, shade: 40, grey: 80 },
+    { hue: 47.5, shade: 65, grey: 50 },
+    { hue: 72, shade: 30, grey: 90 },
+    { hue: 91, shade: 55, grey: 30 },
+  ];
 
-  const [blended] = channels(colorToCss({ hue: 0, shade: 55, grey: 0 }));
-
-  expect(blended).toBe(Math.round((darker + lighter) / 2));
+  colors.forEach((color) => {
+    const { red, green, blue } = colorToRgb(color);
+    const readBack = rgbToColor(red, green, blue);
+    expect(hueGap(readBack.hue, color.hue)).toBeLessThan(ROUND_TRIP_TOLERANCE);
+    expect(Math.abs(readBack.shade - color.shade)).toBeLessThan(ROUND_TRIP_TOLERANCE);
+    expect(Math.abs(readBack.grey - color.grey)).toBeLessThan(ROUND_TRIP_TOLERANCE);
+  });
 });
 
-test('a CSS colour that is in the table reads back as the same colour', () => {
-  const fullRed = tableColor(0, 5, 14);
+test('the screen’s own red, typed in capitals, reads as a full red', () => {
+  const red = colorFromHex(SCREEN_RED.toUpperCase());
 
-  expect(colorToCss(colorFromHex(fullRed))).toBe(fullRed);
-  expect(colorFromHex(WHITE.toUpperCase())).toEqual({ hue: 0, shade: 100, grey: 0 });
+  expect(hueGap(red.hue, 0)).toBeLessThan(5);
+  expect(red.grey).toBe(100);
 });
 
-test('a CSS colour that is not in the table reads as the nearest one', () => {
-  const tableBlue = tableColor(28, 4, 10);
-
-  expect(colorFromHex(withBlueRaisedByOne(tableBlue))).toEqual(colorFromHex(tableBlue));
+test('white, black and a middle grey read as shade 100, 0 and 50 with no colour', () => {
+  expect(colorFromHex(WHITE)).toEqual({ hue: 0, shade: 100, grey: 0 });
+  expect(colorFromHex(BLACK)).toEqual({ hue: 0, shade: 0, grey: 0 });
+  expect(colorFromHex(MIDDLE_GREY)).toEqual({ hue: 0, shade: 50, grey: 0 });
 });
 
 test('a number is read as a hue with a new turtle’s shade and grey', () => {
