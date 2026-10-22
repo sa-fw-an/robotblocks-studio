@@ -4,22 +4,12 @@ import { listPieces } from './piece-order';
 import type { PlacedPiece } from './piece-order';
 import { PieceTabs } from './PieceTabs';
 import type { PieceParts } from './PieceView';
+import { StageCard } from './StageCard';
+import type { UserSettings } from './user-settings';
 
-type StageCardProps = { pieces: PlacedPiece[]; parts: PieceParts };
+type SidePanelsProps = { pieces: PlacedPiece[]; parts: PieceParts };
 
-// The stage card floats over the workspace; with no stage piece it is not shown (09 §3.2, §3.3).
-function StageCard({ pieces, parts }: StageCardProps): ReactNode {
-  if (pieces.length === 0) return null;
-  const label = parts.findText('window.spaces.stage');
-  return (
-    <section id="rbs-stage" className="rbs-stage-card" aria-label={label} data-space tabIndex={-1}>
-      <h2 className="rbs-stage-title">{label}</h2>
-      <PieceTabs pieces={pieces} parts={parts} label={label} />
-    </section>
-  );
-}
-
-function SidePanels({ pieces, parts }: StageCardProps): ReactNode {
+function SidePanels({ pieces, parts }: SidePanelsProps): ReactNode {
   if (pieces.length === 0) return null;
   const label = parts.findText('window.spaces.panels');
   return (
@@ -34,6 +24,7 @@ type WindowMiddleProps = {
   parts: PieceParts;
   palettes: ReactNode;
   workspace: ReactNode;
+  userSettings: UserSettings;
 };
 
 /** The palette bar, the workspace with the stage card over it, and the side panels (09 §3). */
@@ -42,6 +33,7 @@ export function WindowMiddle({
   parts,
   palettes,
   workspace,
+  userSettings,
 }: WindowMiddleProps): ReactNode {
   const { findText } = parts;
   return (
@@ -62,7 +54,11 @@ export function WindowMiddle({
         tabIndex={-1}
       >
         {workspace}
-        <StageCard pieces={listPieces(registry, 'stage')} parts={parts} />
+        <StageCard
+          pieces={listPieces(registry, 'stage')}
+          parts={parts}
+          userSettings={userSettings}
+        />
       </main>
       <SidePanels pieces={listPieces(registry, 'side.panels')} parts={parts} />
     </div>

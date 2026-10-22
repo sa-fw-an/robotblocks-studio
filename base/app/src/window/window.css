@@ -231,26 +231,6 @@ body {
   overflow: hidden;
 }
 
-/* The stage card floats in the top corner of the workspace (09 §3.3, §4). */
-.rbs-stage-card {
-  position: absolute;
-  top: 1rem;
-  inset-inline-end: 1rem;
-  width: min(32rem, 60%);
-  min-width: 15rem;
-  background: var(--ui-panel);
-  border: 1px solid var(--ui-border);
-  border-radius: 0.75rem;
-  overflow: hidden;
-}
-
-.rbs-stage-title {
-  margin: 0;
-  padding: 0.5rem 0.75rem;
-  font-size: 1rem;
-  border-block-end: 1px solid var(--ui-border);
-}
-
 .rbs-side-panels {
   width: 20rem;
   overflow: auto;
