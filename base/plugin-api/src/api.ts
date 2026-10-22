@@ -8,6 +8,7 @@ import type { SettingsApi } from './settings';
 import type { SlotTypeName } from './slots';
 import type { TextApi } from './text';
 import type { TimeApi } from './time';
+import type { ToolsApi } from './tools';
 
 /** Reading the project and changing it with edit steps (05 §14). */
 export type ProgramApi = {
@@ -42,6 +43,7 @@ export type PluginApi = {
   program: ProgramApi;
   engine: EngineApi;
   time: TimeApi;
+  tools: ToolsApi;
   /** Says one of this plugin's text keys out loud through the app's one screen-reader announcer. Assertive is for errors (09 §13.1). */
   announce(key: string, loudness?: 'polite' | 'assertive'): void;
 };

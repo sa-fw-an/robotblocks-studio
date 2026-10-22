@@ -36,6 +36,8 @@ export type Base = {
   runParts: RunParts;
   /** The App hands over its words for the chosen language, and again whenever the language changes (09 §9.3). */
   setWords(findText: (fullKey: string) => string): void;
+  /** The App hands over how it opens tool windows, once its window exists (09 §6.2). */
+  setToolOpener(openTool: BaseParts['openTool']): void;
   /** Stops the run and every plugin, then loads a new set. The project and undo history stay (03 §11.2). Use the new base from then on. */
   rebuild(choice: PluginChoice): Promise<Base>;
 };
@@ -48,6 +50,7 @@ type LateParts = {
   engine?: Engine;
   providedClock?: Clock;
   findText?: (fullKey: string) => string;
+  openTool?: BaseParts['openTool'];
 };
 
 function joined<Part>(part: Part | undefined): Part {
@@ -82,6 +85,9 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
     // Until the App hands over its words, a key stands in for its words, as when a word is missing (09 §9.2).
     findText: (fullKey) => late.findText?.(fullKey) ?? fullKey,
     announce: setup.announce,
+    openTool: (fullName, options) => {
+      joined(late.openTool)(fullName, options);
+    },
     readSetting: (fullName, setting) =>
       readJoinedSetting(fullName, setting, {
         userValues: setup.readUserValues(),
@@ -174,6 +180,9 @@ function joinEngine(layers: Layers): Base {
     runParts,
     setWords: (findText) => {
       late.findText = findText;
+    },
+    setToolOpener: (openTool) => {
+      late.openTool = openTool;
     },
     rebuild: (choice) => rebuildLayers(layers, choice),
   };

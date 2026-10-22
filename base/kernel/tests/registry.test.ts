@@ -59,6 +59,28 @@ const CONTRIBUTIONS: ContributionCase[] = [
     addedName: 'sea.tide',
   },
   {
+    contribution: 'tools',
+    contents: {
+      tools: [{ name: 'net', title: 'sea.net', view: () => null, minWidth: 200, minHeight: 100 }],
+    },
+    addedName: 'sea.net',
+  },
+  {
+    contribution: 'exporters',
+    contents: {
+      exporters: [
+        {
+          name: 'map',
+          label: 'sea.map',
+          extension: 'txt',
+          mimeType: 'text/plain',
+          run: () => Promise.resolve(''),
+        },
+      ],
+    },
+    addedName: 'sea.map',
+  },
+  {
     contribution: 'settings',
     contents: {
       settings: [

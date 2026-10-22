@@ -1,4 +1,5 @@
 import type {
+  BlockId,
   EngineApi,
   MessagesApi,
   PlainValue,
@@ -19,6 +20,8 @@ const BASE_TOPICS = ['run', 'time', 'program', 'app', 'settings', 'plugins', 'ne
 
 /** The parts of the upper layers that the entry hands the Kernel, so they show up on each `api` (02 §1). */
 export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time'> & {
+  /** Opens a tool window by the tool's full name, like `phrase-maker.grid` (09 §6.2). */
+  openTool(fullName: string, options?: { openedFrom?: BlockId }): void;
   /** A setting's value by full name, like `stage.keepDrawing`: the stored value if it fits the setting, else its default (03 §12). */
   readSetting(fullName: string, setting: SettingDefinition): PlainValue;
   /** The words for a full text key, like `logic.title`, in the current language (09 §9). */
@@ -136,6 +139,12 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
     program: parts.base.program,
     engine: makeEngine(plugin, parts.base),
     time: parts.base.time,
+    // A plugin opens only its own tools, by short name (03 §4.3).
+    tools: {
+      open: (name, options) => {
+        parts.base.openTool(`${plugin.info.name}.${name}`, options);
+      },
+    },
     announce: (key, loudness) => {
       parts.base.announce(parts.base.findText(`${plugin.info.name}.${key}`), loudness);
     },

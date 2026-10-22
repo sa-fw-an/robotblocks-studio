@@ -52,6 +52,7 @@ export function makeApi(project: () => Project, services: Record<string, object>
       provideClock: () => undefined,
       bookVisual: () => undefined,
     },
+    tools: { open: () => undefined },
   };
 }
 

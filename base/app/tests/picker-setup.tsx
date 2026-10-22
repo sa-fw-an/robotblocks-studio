@@ -38,6 +38,7 @@ const NO_API: PluginApi = {
     provideClock: notInThisTest,
     bookVisual: notInThisTest,
   },
+  tools: { open: notInThisTest },
 };
 
 type GivenProps = Partial<

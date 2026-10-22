@@ -1,5 +1,6 @@
 import type {
   BlockDefinition,
+  ExporterDefinition,
   PaletteDefinition,
   PieceDefinition,
   PluginContents,
@@ -7,6 +8,7 @@ import type {
   RunHooks,
   SettingDefinition,
   SlotTypeDefinition,
+  ToolDefinition,
   TriggerDefinition,
   UpgradeStep,
   ValueTypeDefinition,
@@ -25,6 +27,8 @@ export type Registry = {
   triggers: Map<string, TriggerDefinition>;
   services: Map<string, object>;
   pieces: Map<string, PieceDefinition>;
+  tools: Map<string, ToolDefinition>;
+  exporters: Map<string, ExporterDefinition>;
   settings: Map<string, SettingDefinition>;
   // These three are kept by plugin name, in load order.
   memory: Map<string, PluginMemory>;
@@ -43,6 +47,8 @@ export function makeEmptyRegistry(): Registry {
     triggers: new Map(),
     services: new Map(),
     pieces: new Map(),
+    tools: new Map(),
+    exporters: new Map(),
     settings: new Map(),
     memory: new Map(),
     upgrades: new Map(),
@@ -76,6 +82,8 @@ export function register(registry: Registry, plugin: string, contents: PluginCon
   addByFullName(registry.valueTypes, plugin, contents.valueTypes);
   addByFullName(registry.triggers, plugin, contents.triggers);
   addByFullName(registry.pieces, plugin, contents.pieces);
+  addByFullName(registry.tools, plugin, contents.tools);
+  addByFullName(registry.exporters, plugin, contents.exporters);
   addByFullName(registry.settings, plugin, contents.settings);
   for (const message of contents.messages ?? []) registry.messages.add(`${plugin}.${message}`);
   if (contents.memory) registry.memory.set(plugin, contents.memory);
@@ -102,6 +110,8 @@ export function removePlugin(registry: Registry, plugin: string): void {
   removeOwned(registry.triggers, plugin);
   removeOwned(registry.services, plugin);
   removeOwned(registry.pieces, plugin);
+  removeOwned(registry.tools, plugin);
+  removeOwned(registry.exporters, plugin);
   removeOwned(registry.settings, plugin);
   registry.memory.delete(plugin);
   registry.upgrades.delete(plugin);

@@ -15,6 +15,7 @@ export type { BlockText } from './block-text';
 export type { ColorDefaults } from './colors';
 export type { BlockCtx, FoundStack, StartThreadOptions } from './ctx';
 export { definePlugin } from './define-plugin';
+export type { ExportCtx, ExporterDefinition } from './exporters';
 export type { PluginContents, TriggerDefinition, UpgradeStep } from './define-plugin';
 export type { Change, EditStep, LinkPlace, Position } from './edit-steps';
 export {
@@ -68,5 +69,6 @@ export type {
 } from './slots';
 export type { MayPause, Pause, RunResult, Signal, SignalRun, ThreadId, ThreadInfo } from './thread';
 export type { TextApi } from './text';
+export type { ToolDefinition, ToolProps, ToolsApi, ToolWindow, ToolWindowMode } from './tools';
 export type { Clock, TimeApi } from './time';
 export type { BaseValueTypeName, Value, ValueTypeDefinition, ValueTypeName } from './values';
