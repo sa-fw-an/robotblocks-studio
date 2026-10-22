@@ -1,8 +1,11 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, onTestFinished, test } from 'vitest';
 import type { PieceDefinition, PlainValue } from '@rbs/plugin-api';
-import { SEA_WITH_PIECES, showWindow } from './window-setup';
+import { makeFindText } from '../src/index';
+import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
+import { makePseudoLanguage } from '../src/window/pseudo-languages';
+import { SEA_WITH_PIECES, SEA_WORDS, showWindow } from './window-setup';
 
 afterEach(cleanup);
 
@@ -147,5 +150,28 @@ test('dragging the header moves the card and remembers where it was dropped', as
   expect(lastWritten(shown.written, 'app.stageCard.desktop')).toEqual({
     mode: 'card',
     place: { x: 140, y: 80, width: 300 },
+  });
+});
+
+test('right to left, the resize corner is on the left, so dragging it left makes the card wider', async () => {
+  onTestFinished(() => {
+    document.documentElement.dir = '';
+  });
+  const english = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
+  const rightToLeft = makeFindText(makePseudoLanguage('en-x-rtl', english), english);
+  const place = { x: 400, y: 50, width: 300 };
+  const stored = { 'app.stageCard.desktop': { mode: 'card', place } };
+  const shown = await showWindow({ stored, findText: rightToLeft });
+  giveSizes(stageCard());
+  const corner = stageCard().querySelector('.rbs-stage-resize');
+  if (corner === null) throw new Error('The card has no resize corner');
+
+  fireEvent.pointerDown(corner, { button: 0, pointerId: 1, clientX: 400, clientY: 0 });
+  fireEvent.pointerMove(corner, { pointerId: 1, clientX: 360, clientY: 0 });
+  fireEvent(corner, new Event('lostpointercapture', { bubbles: true }));
+
+  expect(lastWritten(shown.written, 'app.stageCard.desktop')).toEqual({
+    mode: 'card',
+    place: { x: 360, y: 50, width: 340 },
   });
 });
