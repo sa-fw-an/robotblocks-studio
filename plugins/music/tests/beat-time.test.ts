@@ -96,7 +96,7 @@ test('the key and movable do come from the thread, else from the settings', () =
   const world = makeFakeWorld({ settings: { key: 'G', 'movable-do': true } });
   const thread = world.ctx.memory(musicMemory);
   const settings = settingsOf(world.ctx);
-  expect(tuningOf(settings, thread)).toEqual({
+  expect(tuningOf(settings, thread)).toMatchObject({
     key: { tonic: 'G', mode: 'major' },
     isMovableDo: true,
     a4: 440,

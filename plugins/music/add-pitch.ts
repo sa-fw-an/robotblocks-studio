@@ -1,11 +1,12 @@
 import type { SettingsApi } from '@rbs/plugin-api';
 import type { MusicThreadMemory, NoteBeingBuilt } from './memory';
-import { hertzOf, semitoneOf } from './pitch-hertz';
+import { semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
 import { pitchToText } from './pitch-names';
 import type { PitchValue } from './pitch-names';
-import { shiftPitch, stepPitch } from './pitch-moves';
+import { invertPitch, shiftPitch, stepPitch, transposePitch, withAccidental } from './pitch-moves';
 import { HERTZ_SYMBOL } from './pitch-value';
+import { tunedHertz } from './temperaments';
 import { tuningOf } from './thread-state';
 
 function hertzText(hz: number): string {
@@ -36,9 +37,11 @@ function addNeighbour(
   const neighbour = stepPitch(pitch, thread.neighbour.steps, tuning);
   const semitone = semitoneOf(neighbour, tuning);
   if (semitone === undefined) return;
-  note.neighbours.push({ hz: hertzOf(semitone, tuning.a4), text: pitchToText(neighbour) });
+  const hz = tunedHertz(semitone, tuning.temperament, tuning.a4) * thread.ratio;
+  note.neighbours.push({ hz, text: thread.ratio === 1 ? pitchToText(neighbour) : hertzText(hz) });
 }
 
+// Inside `ratio-transpose` the hertz no longer match the pitch's name, so the note is written in hertz.
 function addNamedPitch(
   thread: MusicThreadMemory,
   note: NoteBeingBuilt,
@@ -47,11 +50,48 @@ function addNamedPitch(
 ) {
   const semitone = semitoneOf(pitch, tuning);
   if (semitone === undefined) return;
-  addSound(thread, note, hertzOf(semitone, tuning.a4), pitchToText(pitch));
+  const hz = tunedHertz(semitone, tuning.temperament, tuning.a4) * thread.ratio;
+  addSound(thread, note, hz, thread.ratio === 1 ? pitchToText(pitch) : hertzText(hz));
   addNeighbour(thread, note, pitch, tuning);
+  for (const ratio of thread.ratioIntervals) {
+    addSound(thread, note, hz * ratio, hertzText(hz * ratio));
+  }
 }
 
-/** Adds a pitch to a note, moved by the sharps and flats around it, plus a pitch for each scalar interval. */
+// The order the pitch blocks around this point apply in (11 §5.5). Each one leaves the pitch alone when unused.
+function changePitch(thread: MusicThreadMemory, pitch: PitchValue, tuning: Tuning): PitchValue {
+  let changed = pitch;
+  if (thread.accidentalOverride !== null) {
+    changed = withAccidental(changed, thread.accidentalOverride);
+  }
+  if (thread.octaveShift !== 0) {
+    changed = { name: changed.name, octave: changed.octave + thread.octaveShift };
+  }
+  for (const inversion of thread.inversions) {
+    changed = invertPitch(changed, inversion, tuning);
+  }
+  if (thread.scalarTransposition !== 0) {
+    changed = stepPitch(changed, thread.scalarTransposition, tuning);
+  }
+  changed = transposePitch(changed, thread.transposition, tuning);
+  return shiftPitch(changed, thread.accidental, tuning);
+}
+
+function addIntervals(
+  thread: MusicThreadMemory,
+  note: NoteBeingBuilt,
+  pitch: PitchValue,
+  tuning: Tuning,
+) {
+  for (const steps of thread.intervals) {
+    addNamedPitch(thread, note, stepPitch(pitch, steps, tuning), tuning);
+  }
+  for (const semitones of thread.semitoneIntervals) {
+    addNamedPitch(thread, note, transposePitch(pitch, semitones, tuning), tuning);
+  }
+}
+
+/** Adds a pitch to a note, changed by the pitch blocks around it, plus a pitch for each interval around it. */
 export function addPitch(
   settings: SettingsApi,
   thread: MusicThreadMemory,
@@ -59,15 +99,19 @@ export function addPitch(
   pitch: PitchValue,
 ): void {
   const tuning = tuningOf(settings, thread);
-  const shifted = shiftPitch(pitch, thread.accidental, tuning);
-  thread.lastPitch = shifted;
-  addNamedPitch(thread, note, shifted, tuning);
-  for (const steps of thread.intervals) {
-    addNamedPitch(thread, note, stepPitch(shifted, steps, tuning), tuning);
+  const changed = changePitch(thread, pitch, tuning);
+  const semitone = semitoneOf(changed, tuning);
+  if (thread.definingMode !== null && semitone !== undefined) {
+    thread.definingMode.push(semitone);
+    return;
   }
+  thread.pitchBeforeLast = thread.lastPitch;
+  thread.lastPitch = changed;
+  addNamedPitch(thread, note, changed, tuning);
+  addIntervals(thread, note, changed, tuning);
 }
 
 /** Adds a pitch given in hertz, as the `hertz` block does. */
 export function addHertz(thread: MusicThreadMemory, note: NoteBeingBuilt, hz: number): void {
-  addSound(thread, note, hz, hertzText(hz));
+  addSound(thread, note, hz * thread.ratio, hertzText(hz * thread.ratio));
 }

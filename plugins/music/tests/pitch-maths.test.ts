@@ -4,9 +4,21 @@ import type { Tuning } from '../pitch-hertz';
 import { pitchToText, readPitchName, readPitchText, writePitchName } from '../pitch-names';
 import { shiftPitch, stepPitch } from '../pitch-moves';
 import { stepInScale } from '../scales';
+import { EQUAL_TEMPERAMENT } from '../temperaments';
 
-const C_MAJOR: Tuning = { key: { tonic: 'C', mode: 'major' }, isMovableDo: false, a4: 440 };
-const G_MAJOR: Tuning = { ...C_MAJOR, key: { tonic: 'G', mode: 'major' } };
+const MAJOR_SCALE = [0, 2, 4, 5, 7, 9, 11];
+const C_MAJOR: Tuning = {
+  key: { tonic: 'C', mode: 'major' },
+  scale: { tonic: 0, offsets: MAJOR_SCALE },
+  isMovableDo: false,
+  a4: 440,
+  temperament: EQUAL_TEMPERAMENT,
+};
+const G_MAJOR: Tuning = {
+  ...C_MAJOR,
+  key: { tonic: 'G', mode: 'major' },
+  scale: { tonic: 7, offsets: MAJOR_SCALE },
+};
 
 function hertzOfPitch(name: string, octave: number, tuning = C_MAJOR): number {
   const semitone = semitoneOf({ name, octave }, tuning);
@@ -55,9 +67,9 @@ test('The pitch maths passes the v4 singer tests, ported: scalar and semitone mo
 
 test('The pitch maths passes the v4 singer tests, ported: scalar transforms in C and G major', () => {
   const c4 = 48;
-  expect(stepInScale(c4, C_MAJOR.key, 2)).toBe(c4 + 4);
-  expect(stepInScale(c4 + 1, C_MAJOR.key, 2)).toBe(c4 + 5);
-  expect(stepInScale(c4 + 7, G_MAJOR.key, 3)).toBe(c4 + 12);
+  expect(stepInScale(c4, C_MAJOR.scale, 2)).toBe(c4 + 4);
+  expect(stepInScale(c4 + 1, C_MAJOR.scale, 2)).toBe(c4 + 5);
+  expect(stepInScale(c4 + 7, G_MAJOR.scale, 3)).toBe(c4 + 12);
   expect(stepPitch({ name: 'G', octave: 4 }, 3, G_MAJOR)).toEqual({ name: 'C', octave: 5 });
 });
 
