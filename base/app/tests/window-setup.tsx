@@ -119,6 +119,7 @@ export async function showWindow(options: WindowOptions = {}) {
   const fakeStorage = makeFakeStorage(options.stored);
   const { storage } = fakeStorage;
   const userSettings = await loadUserSettings(storage);
+  const announcer = makeAnnouncer();
   render(
     <AppWindow
       kernel={kernel}
@@ -129,7 +130,7 @@ export async function showWindow(options: WindowOptions = {}) {
       userSettings={userSettings}
       findText={options.findText ?? makeFindText(ENGLISH, ENGLISH)}
       languages={{ en: 'English' }}
-      announcer={makeAnnouncer()}
+      announcer={announcer}
       menu={<Words text="menu" />}
       saveStatus={<Words text="Saved" />}
       notices={<Words text="notices" />}
@@ -137,5 +138,5 @@ export async function showWindow(options: WindowOptions = {}) {
       workspace={<Words text="workspace" />}
     />,
   );
-  return { kernel, program, project, userSettings, ...fakeEngine, ...fakeStorage };
+  return { kernel, program, project, userSettings, announcer, ...fakeEngine, ...fakeStorage };
 }

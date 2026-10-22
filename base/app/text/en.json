@@ -79,6 +79,8 @@
     "skipToBlocks": "Skip to blocks",
     "skipToStage": "Skip to stage",
     "skipToRunControls": "Skip to run controls",
+    "spaceWithOneBlock": "{space}, 1 block",
+    "spaceWithBlocks": "{space}, {count} blocks",
     "spaces": {
       "toolbar": "Toolbar",
       "palettes": "Palettes",
