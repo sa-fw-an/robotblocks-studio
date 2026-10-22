@@ -142,3 +142,28 @@ test('Help shows the block help from its plugin text', async () => {
 
   expect(screen.getByRole('dialog', { name: 'Help' }).textContent).toContain('Says words.');
 });
+
+test('a press outside the help bubble and the open trash closes them', async () => {
+  await mountEditor(project);
+  fireEvent.contextMenu(block('say hi'), { clientX: 20, clientY: 20 });
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Help' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Trash' }));
+  expect(screen.getByRole('region', { name: 'Trash' })).toBeTruthy();
+
+  fireEvent.pointerDown(document.body);
+  expect(screen.queryByRole('dialog', { name: 'Help' })).toBeNull();
+  expect(screen.queryByRole('region', { name: 'Trash' })).toBeNull();
+});
+
+test('a press outside a menu closes it and gives focus back', async () => {
+  await mountEditor(project);
+  const sayHi = block('say hi');
+  sayHi.focus();
+  fireEvent.contextMenu(sayHi, { clientX: 20, clientY: 20 });
+  expect(screen.getByRole('menu', { name: 'Block menu' })).toBeTruthy();
+
+  fireEvent.pointerDown(document.body);
+
+  expect(screen.queryByRole('menu')).toBeNull();
+  expect(document.activeElement).toBe(sayHi);
+});
