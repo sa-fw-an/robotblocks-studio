@@ -5,6 +5,8 @@ import { BUILT_IN_INSTRUMENTS } from '../instruments';
 import { findSoundStatus, showWhileLoading } from '../sound-status';
 import { makeFakeApi, makeFakeOutput } from './fakes';
 
+const LIVE_RUN = { isHeadless: false };
+
 const fake = makeFakeOutput();
 vi.mock('../tone-output', () => ({ makeToneOutput: () => fake.output }));
 
@@ -33,7 +35,7 @@ test('start adds the named instruments, like sound.piano and the simple synths',
 test('"First note of every instrument is heard (preload test)."', async () => {
   const everyInstrument = BUILT_IN_INSTRUMENTS.map(({ name }) => `sound.${name}`);
   const { api, holds, sound } = startedApi(everyInstrument);
-  await plugin.run?.prepare?.(api);
+  await plugin.run?.prepare?.(api, LIVE_RUN);
 
   for (const instrument of everyInstrument) {
     sound().play({ channel: 'a', instrument, hz: 440, at: 1, length: 0.5, volume: 100 });
@@ -46,14 +48,14 @@ test('"First note of every instrument is heard (preload test)."', async () => {
 
 test('prepare skips slot values that are not names', async () => {
   const { api } = startedApi([42, true]);
-  await expect(plugin.run?.prepare?.(api)).resolves.toBeUndefined();
+  await expect(plugin.run?.prepare?.(api, LIVE_RUN)).resolves.toBeUndefined();
 });
 
 test('"Play pressed during the Stop fade waits", then gets ready', async () => {
   const { api } = startedApi();
   plugin.run?.stopped?.(api);
   let isReady = false;
-  void plugin.run?.prepare?.(api).then(() => {
+  void plugin.run?.prepare?.(api, LIVE_RUN).then(() => {
     isReady = true;
   });
   await Promise.resolve();

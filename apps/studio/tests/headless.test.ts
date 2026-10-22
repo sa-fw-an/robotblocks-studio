@@ -88,3 +88,45 @@ test("a block that sends another plugin's message goes red in a headless run too
   expect(printedLines(result.messages)).toEqual([]);
   expect(result.errors).toMatchObject([{ data: { block: 'a1', code: 'pluginBug' } }]);
 });
+
+test('a plugin renders the open project headless and gets the same lines as a test run', async () => {
+  const base = await startWithProject('two-counters.json');
+  const api = base.kernel.apiFor('logic');
+
+  const render = await api.engine.renderHeadless(base.program.read(), { seed: 1 });
+  const testRun = await runHeadless(base.runParts, { seed: 1 });
+
+  expect(printedLines(render.messages)).toEqual(printedLines(testRun.messages));
+  expect(api.engine.isRendering()).toBe(false);
+});
+
+test('edit steps made during a render never reach the real project', async () => {
+  const editor = definePlugin({
+    blocks: [
+      defineBlock({
+        name: 'move',
+        palette: 'test',
+        shape: 'command',
+        run(ctx) {
+          const before = ctx.program.read().stacks[0];
+          if (before === undefined) return;
+          const after = { x: before.x + 10, y: before.y };
+          ctx.program.apply({
+            label: 'move',
+            source: 'run',
+            changes: [{ kind: 'moveStack', top: before.top, before, after }],
+            focus: [],
+          });
+        },
+      }),
+    ],
+  });
+  const base = await startTestBase(['logic', 'editor'], [makeTestPlugin('editor', [], editor)]);
+  openProject(base, readTestFile('projects/move-myself.json'));
+  const before = base.program.read();
+
+  const render = await base.kernel.apiFor('editor').engine.renderHeadless(before);
+
+  expect(render.endReason).toBe('finished');
+  expect(base.program.read()).toBe(before);
+});

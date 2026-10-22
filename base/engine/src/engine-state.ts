@@ -1,9 +1,11 @@
 import type {
   BlockDefinition,
+  Booking,
   PlainObject,
   PluginApi,
   PluginContents,
   PluginMemory,
+  ProgramApi,
   Project,
   SentMessage,
   ThreadId,
@@ -26,6 +28,8 @@ export type RunParts = {
   // The live project: the engine reads it fresh, so edits take effect while running (06 §14).
   readProject(): Project;
   apiFor(plugin: string): PluginApi;
+  // Only a headless render has this: a throwaway copy, so its edit steps never reach the real project (06 §15).
+  program?: ProgramApi;
 };
 
 export type RunMessage = SentMessage & { sender: string; thread?: ThreadId };
@@ -52,6 +56,8 @@ export type EngineState = RunParts & {
   currentTime: number;
   latestTime: number;
   failureCounts: Map<string, number>;
+  // What plugins recorded instead of playing or drawing. Only a headless render records (07 §13.2).
+  bookings: Booking[];
 };
 
 type StateParts = RunParts & Pick<EngineState, 'sendMessage' | 'pauseRun' | 'bookHighlight'>;
@@ -107,6 +113,7 @@ export function createEngineState(parts: StateParts): EngineState {
     currentTime: 0,
     latestTime: 0,
     failureCounts: new Map(),
+    bookings: [],
   };
 }
 

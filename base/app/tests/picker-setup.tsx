@@ -25,7 +25,13 @@ const NO_API: PluginApi = {
   text: { find: notInThisTest },
   announce: notInThisTest,
   program: { read: notInThisTest, apply: notInThisTest, findSlotValues: notInThisTest },
-  engine: { trigger: notInThisTest, holdRunUntil: notInThisTest },
+  engine: {
+    trigger: notInThisTest,
+    holdRunUntil: notInThisTest,
+    renderHeadless: notInThisTest,
+    isRendering: notInThisTest,
+    record: notInThisTest,
+  },
   time: {
     now: notInThisTest,
     toClockTime: notInThisTest,

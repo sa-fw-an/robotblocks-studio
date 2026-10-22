@@ -1,4 +1,5 @@
 import type { EditStep } from './edit-steps';
+import type { HeadlessRender, RenderOptions } from './headless-render';
 import type { MessagesApi } from './messages';
 import type { PlainValue } from './plain-value';
 import type { Project } from './project';
@@ -24,6 +25,12 @@ export type EngineApi = {
   trigger(name: string, data: PlainValue, options?: { at?: number }): void;
   /** Holds the whole run until `ready` settles, like an instrument loading mid-run, then every thread carries on in step (07 §10.2). */
   holdRunUntil(ready: Promise<unknown>): Promise<void>;
+  /** Runs a project with no screen and no waiting, and gives back what it booked and sent. Its edit steps go to a throwaway copy (06 §15, §16). */
+  renderHeadless(project: Project, options?: RenderOptions): Promise<HeadlessRender>;
+  /** True while a headless render runs blocks: a booking service then records each booking instead of playing or drawing it (07 §13.2). */
+  isRendering(): boolean;
+  /** Records a booking in the headless render that is running, by a full name this plugin owns, like `sound.note`. Throws outside one. */
+  record(name: string, runTime: number, data: PlainValue): void;
 };
 
 /** The object a plugin gets in `start` and its run hooks: its only way to reach the base. Made for that one plugin (03 §4.4). */

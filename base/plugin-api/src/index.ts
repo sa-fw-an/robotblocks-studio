@@ -30,6 +30,7 @@ export {
   subtractFractions,
 } from './fraction';
 export type { Fraction } from './fraction';
+export type { Booking, EndReason, HeadlessRender, RenderOptions } from './headless-render';
 export type { PluginMemory } from './memory';
 export type { MessagesApi, SentMessage } from './messages';
 export type { PaletteDefinition } from './palettes';

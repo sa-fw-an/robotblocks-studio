@@ -142,7 +142,7 @@ export function makeBlockCtx(
     setting: (setting) => state.apiFor(place.plugin).settings.read(setting),
     service: (name) => useService(state, place.plugin, name),
     runStack: runners.runStack,
-    program: state.apiFor(place.plugin).program,
+    program: state.program ?? state.apiFor(place.plugin).program,
     pause: () => {
       state.pauseRun();
     },

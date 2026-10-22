@@ -127,6 +127,9 @@ function makeFakeEngine(): { engine: EngineApi; holds: Promise<unknown>[] } {
       holds.push(ready);
       return ready.then(() => undefined);
     },
+    renderHeadless: () => Promise.reject(new Error('Sound tests render nothing')),
+    isRendering: () => false,
+    record: () => undefined,
   };
   return { engine, holds };
 }

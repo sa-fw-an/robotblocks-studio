@@ -1,3 +1,4 @@
+import type { RunInfo } from '@rbs/plugin-api';
 import { makeSharedMemory, sendRunMessage } from './engine-state';
 import type { EngineState } from './engine-state';
 import { createRandom } from './random';
@@ -5,10 +6,11 @@ import { findPlayStacks } from './stack-lookup';
 import { startThreadFromOutside } from './threads';
 
 // The run waits for every plugin to get ready, like loading sounds (06 §3 step 2).
-export async function prepareRun(state: EngineState): Promise<void> {
+export async function prepareRun(state: EngineState, run: RunInfo): Promise<void> {
   await Promise.all(
     state.plugins.map(
-      (plugin) => plugin.contents.run?.prepare?.(state.apiFor(plugin.name)) ?? Promise.resolve(),
+      (plugin) =>
+        plugin.contents.run?.prepare?.(state.apiFor(plugin.name), run) ?? Promise.resolve(),
     ),
   );
 }
