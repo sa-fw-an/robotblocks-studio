@@ -50,6 +50,12 @@ const testCatalog: CatalogEntry[] = catalog.map((entry) =>
   entry.info.name === 'sound' ? { ...entry, load: () => Promise.resolve(quietSound) } : entry,
 );
 
+// A test's own plugin replaces the catalog's plugin of the same name, like the real sound plugin.
+function withoutReplaced(entries: CatalogEntry[], extraPlugins: CatalogEntry[]): CatalogEntry[] {
+  const replaced = new Set(extraPlugins.map((entry) => entry.info.name));
+  return entries.filter((entry) => !replaced.has(entry.info.name));
+}
+
 // Settings from outside the project: the preset's, grouped by owner, and the user's, by full name.
 type TestSettings = {
   presetSettings?: Record<string, PlainObject>;
@@ -65,7 +71,7 @@ export async function startTestBase(
   const clock = createTestClock();
   const errors: Error[] = [];
   const base = await startBase({
-    catalog: [...testCatalog, ...extraPlugins],
+    catalog: [...withoutReplaced(testCatalog, extraPlugins), ...extraPlugins],
     chosen,
     presetSettings: settings.presetSettings ?? {},
     readUserValues: () => settings.userValues ?? {},
