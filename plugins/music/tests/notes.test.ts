@@ -85,7 +85,7 @@ test('A note with no pitch inside: acts as a rest of that length', () => {
   expect(world.now).toBe(2 * QUARTER_SECONDS);
 });
 
-test('rest inside a note keeps it silent; outside a note it rests for a 1/4 note', () => {
+test('rest inside a note keeps it silent; outside a note it does nothing and takes no time, as in v3', () => {
   const inside = makeFakeWorld({ mouths: [mouthOf([rest])] });
   runBlock(note, inside, { value: 1 });
   const outside = makeFakeWorld();
@@ -93,7 +93,8 @@ test('rest inside a note keeps it silent; outside a note it rests for a 1/4 note
 
   expect(inside.sound.notes).toEqual([]);
   expect(inside.now).toBe(4 * QUARTER_SECONDS);
-  expect(outside.now).toBe(QUARTER_SECONDS);
+  expect(outside.now).toBe(0);
+  expect(outside.sent).toEqual([]);
 });
 
 test('A note inside a note: the inner one plays first, then the outer one plays its own pitches', () => {
