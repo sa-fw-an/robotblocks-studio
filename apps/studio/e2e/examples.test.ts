@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { chooseProjectAction, openApp } from './app-page';
+import { chooseProjectAction, expectSettingsClosed, openApp } from './app-page';
 import { countDrawnPixels, readRecording, recordSoundAndDrawing } from './stage-page';
 
 const PHONE = { width: 390, height: 844 };
@@ -15,7 +15,7 @@ async function openExample(page: Page, title: string): Promise<void> {
 
 async function expectDialogsClosed(page: Page): Promise<void> {
   await expect(page.getByRole('dialog', { name: 'Examples' })).toHaveCount(0);
-  await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCount(0);
+  await expectSettingsClosed(page);
 }
 
 test('picking an example opens it as a new project and closes Examples and Settings', async ({
