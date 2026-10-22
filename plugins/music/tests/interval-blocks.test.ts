@@ -186,6 +186,12 @@ test('key and current-mode give the thread’s key, else the settings’', () =>
   expect(runBlock(modeLength, world)).toBe(7);
 });
 
+test('set key offers the keys of v3 key lists, C♭ and G♯, D♯, A♯ too', () => {
+  const keys: readonly string[] = setKey.slots?.key.options ?? [];
+
+  expect(['Cb', 'G#', 'D#', 'A#'].every((name) => keys.includes(name))).toBe(true);
+});
+
 test('key gives the tonic with ♯ and ♭, as v3 does: B♭', () => {
   const world = makeFakeWorld();
 
