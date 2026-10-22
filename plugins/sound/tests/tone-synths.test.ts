@@ -1,7 +1,8 @@
 import { Gain } from 'tone';
 import { beforeEach, expect, test, vi } from 'vitest';
 import type { VoiceRequest } from '../sound-output';
-import { disposeToneVoice, startToneVoice } from '../tone-synths';
+import { startSynthVoice } from '../tone-synths';
+import { disposeToneVoice } from '../tone-voice';
 
 // Tone's parts that voices use, and what their stand-ins were asked to do, in order.
 const heard = vi.hoisted(() => ({
@@ -38,6 +39,9 @@ vi.mock('tone', () => {
         heard.calls.push(`new ${name} ${JSON.stringify(args)}`);
         if (name === 'NoiseSynth') heard.noiseOptions.push(args[0]);
       }
+      connect() {
+        return this;
+      }
       start(time: number) {
         heard.calls.push(`${name} starts at ${String(time)}`);
         return this;
@@ -59,7 +63,13 @@ vi.mock('tone', () => {
 
 // The mocked Gain, standing in for the master volume that voices play into.
 const OUTPUT = new Gain();
-const NOTE: VoiceRequest = { synth: 'sine', hz: 440, at: 2, length: 1, loudness: 1 };
+const NOTE: VoiceRequest = {
+  sound: { kind: 'synth', synth: 'sine' },
+  hz: 440,
+  at: 2,
+  length: 1,
+  loudness: 1,
+};
 
 beforeEach(() => {
   heard.calls.length = 0;
@@ -67,7 +77,8 @@ beforeEach(() => {
 });
 
 test('a voice plays through its effects, and each wobble starts with the note', () => {
-  startToneVoice(
+  startSynthVoice(
+    'sine',
     {
       ...NOTE,
       effects: [
@@ -89,7 +100,7 @@ test('a voice plays through its effects, and each wobble starts with the note', 
 });
 
 test('a gliding note starts at the pitch it slides from, and reaches its own pitch in time', () => {
-  startToneVoice({ ...NOTE, glide: { fromHz: 392, seconds: 0.25 } }, OUTPUT);
+  startSynthVoice('sine', { ...NOTE, glide: { fromHz: 392, seconds: 0.25 } }, OUTPUT);
 
   expect(heard.calls).toEqual(
     expect.arrayContaining(['Synth plays [392,1,2,1]', 'Synth slides to 440 by 2.25']),
@@ -97,7 +108,11 @@ test('a gliding note starts at the pitch it slides from, and reaches its own pit
 });
 
 test('a panned voice plays through a panner after its effects, counting -100 to 100 as -1 to 1', () => {
-  startToneVoice({ ...NOTE, effects: [{ kind: 'distortion', amount: 40 }], pan: -50 }, OUTPUT);
+  startSynthVoice(
+    'sine',
+    { ...NOTE, effects: [{ kind: 'distortion', amount: 40 }], pan: -50 },
+    OUTPUT,
+  );
 
   expect(heard.calls).toEqual(
     expect.arrayContaining(['new Panner [-0.5]', 'Synth plays through 2 effects']),
@@ -108,19 +123,23 @@ test('a panned voice plays through a panner after its effects, counting -100 to 
 });
 
 test('a pan past either side is kept to that side', () => {
-  startToneVoice({ ...NOTE, pan: 250 }, OUTPUT);
+  startSynthVoice('sine', { ...NOTE, pan: 250 }, OUTPUT);
 
   expect(heard.calls).toContain('new Panner [1]');
 });
 
 test('a voice with no pan makes no panner', () => {
-  startToneVoice(NOTE, OUTPUT);
+  startSynthVoice('sine', NOTE, OUTPUT);
 
   expect(heard.calls.some((call) => call.startsWith('new Panner'))).toBe(false);
 });
 
 test('letting go of a voice lets go of its effects too', () => {
-  const voice = startToneVoice({ ...NOTE, effects: [{ kind: 'distortion', amount: 40 }] }, OUTPUT);
+  const voice = startSynthVoice(
+    'sine',
+    { ...NOTE, effects: [{ kind: 'distortion', amount: 40 }] },
+    OUTPUT,
+  );
 
   disposeToneVoice(voice);
 
@@ -128,7 +147,7 @@ test('letting go of a voice lets go of its effects too', () => {
 });
 
 test('pink noise is a noise synth of pink noise that holds for the whole length', () => {
-  startToneVoice({ synth: 'pink-noise', hz: 0, at: 2, length: 1.5, loudness: 0.5 }, OUTPUT);
+  startSynthVoice('pink-noise', { ...NOTE, hz: 0, at: 2, length: 1.5, loudness: 0.5 }, OUTPUT);
 
   expect(heard.noiseOptions.at(-1)).toMatchObject({
     noise: { type: 'pink' },
@@ -138,8 +157,8 @@ test('pink noise is a noise synth of pink noise that holds for the whole length'
 });
 
 test('white and brown noise each make their own kind of noise', () => {
-  startToneVoice({ synth: 'white-noise', hz: 0, at: 0, length: 1, loudness: 1 }, OUTPUT);
-  startToneVoice({ synth: 'brown-noise', hz: 0, at: 0, length: 1, loudness: 1 }, OUTPUT);
+  startSynthVoice('white-noise', { ...NOTE, hz: 0, at: 0, length: 1, loudness: 1 }, OUTPUT);
+  startSynthVoice('brown-noise', { ...NOTE, hz: 0, at: 0, length: 1, loudness: 1 }, OUTPUT);
 
   expect(heard.noiseOptions).toMatchObject([
     { noise: { type: 'white' } },
@@ -148,7 +167,7 @@ test('white and brown noise each make their own kind of noise', () => {
 });
 
 test('plain noise stays a short burst, as the snare drum needs', () => {
-  startToneVoice({ synth: 'noise', hz: 200, at: 0, length: 1, loudness: 1 }, OUTPUT);
+  startSynthVoice('noise', { ...NOTE, hz: 200, at: 0, length: 1, loudness: 1 }, OUTPUT);
 
   expect(heard.noiseOptions.at(-1)).not.toHaveProperty('noise');
   expect(heard.noiseOptions.at(-1)).not.toHaveProperty(['envelope', 'sustain']);

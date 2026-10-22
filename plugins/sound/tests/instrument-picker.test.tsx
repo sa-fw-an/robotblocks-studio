@@ -91,7 +91,7 @@ test('picking an instrument plays a note on it, through the sound service', asyn
   fireEvent.click(screen.getByRole('button', { name: 'families.wind' }));
   fireEvent.click(screen.getByRole('button', { name: 'instruments.flute' }));
   await Promise.resolve();
-  expect(events).toMatchObject([{ kind: 'start', synth: 'triangle' }]);
+  expect(events).toMatchObject([{ kind: 'start', sound: { kind: 'synth', synth: 'triangle' } }]);
   expect(typedTexts.at(-1)).toBe('flute');
 });
 

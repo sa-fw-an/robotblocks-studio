@@ -4,9 +4,17 @@ import type { SoundEffect, SynthName } from './services';
 // After its length, every voice fades out over this, so a note never ends with a click.
 export const RELEASE_SECONDS = 0.2;
 
+/** What a voice plays: a synth, or a recording that is already loaded (07 §9.1). */
+export type VoiceSound =
+  | { kind: 'synth'; synth: SynthName }
+  // A recording made at `recordedHz`, shifted to the voice's `hz`. It fades out when the length ends.
+  | { kind: 'sample'; url: string; recordedHz: number }
+  // A recording played as it is, to its end, whatever the voice's `hz` and length.
+  | { kind: 'unpitched-sample'; url: string };
+
 /** One sound for the audio device to play. Times are clock times; `loudness` is 0 to 1. */
 export type VoiceRequest = {
-  synth: SynthName;
+  sound: VoiceSound;
   hz: number;
   at: number;
   length: number;
@@ -19,6 +27,8 @@ export type VoiceRequest = {
 
 // The audio device is also the clock (07 §3.1). Tests use a recorded fake, never real audio.
 export type SoundOutput = Clock & {
+  // Fetches and decodes a recording, so voices can play it. Fails if the file can't be had.
+  loadSample(url: string): Promise<void>;
   startVoice(voice: VoiceRequest): number;
   // Fades the voice out quickly from `at`, for voice stealing (07 §12.1).
   stopVoice(voice: number, at: number): void;

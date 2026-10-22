@@ -18,6 +18,7 @@ const quietOutput: SoundOutput = {
   now: () => audio.now,
   ready: () => Promise.resolve(true),
   outputDelay: () => 0,
+  loadSample: () => Promise.resolve(),
   startVoice: () => 0,
   stopVoice: () => undefined,
   setMasterVolume: () => undefined,
