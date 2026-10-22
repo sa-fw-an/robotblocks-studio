@@ -73,7 +73,7 @@
     "b19": { "name": "logic.start", "inside": { "do": "b34" } },
     "b16": { "name": "logic.do", "slots": { "name": "Triangle" }, "next": "b46" },
     "b63": { "name": "logic.get", "slots": { "name": "box" } },
-    "b62": { "name": "v3.plus", "slots": { "arg1": "event", "arg2": { "block": "b63" } } },
+    "b62": { "name": "logic.plus", "slots": { "left": "event", "right": { "block": "b63" } } },
     "b46": { "name": "logic.broadcast", "slots": { "name": { "block": "b62" } }, "next": "b60" },
     "b60": { "name": "logic.change-by", "slots": { "name": "box", "by": 1 } },
     "b54": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b16" } }

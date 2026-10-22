@@ -40,8 +40,8 @@
     },
     "b93": { "name": "logic.do", "slots": { "name": "determine suffix" }, "next": "b20" },
     "b41": { "name": "logic.get", "slots": { "name": "denom" } },
-    "b42": { "name": "v3.plus", "slots": { "arg1": { "block": "b41" }, "arg2": " = " } },
-    "b39": { "name": "v3.plus", "slots": { "arg1": "2^", "arg2": { "block": "b42" } } },
+    "b42": { "name": "logic.plus", "slots": { "left": { "block": "b41" }, "right": " = " } },
+    "b39": { "name": "logic.plus", "slots": { "left": "2^", "right": { "block": "b42" } } },
     "b25": { "name": "logic.get", "slots": { "name": "note_val" } },
     "b89": { "name": "logic.get", "slots": { "name": "suffix" } },
     "b26": {

@@ -8,7 +8,8 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "data", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -22,7 +23,7 @@
   "blocks": {
     "b97": { "name": "logic.do", "slots": { "name": "push keys" }, "next": "b67" },
     "b67": { "name": "music.movable-do", "slots": { "on": true }, "next": "b69" },
-    "b93": { "name": "v3.heapLength", "slots": { "value": 26 } },
+    "b93": { "name": "data.length" },
     "b99": { "name": "logic.divide", "slots": { "left": { "block": "b93" }, "right": 2 } },
     "b70": { "name": "logic.do", "slots": { "name": "scale" }, "next": "b225" },
     "b225": { "name": "logic.do", "slots": { "name": "transition" } },
@@ -33,9 +34,9 @@
     },
     "b69r": { "name": "logic.round-down", "slots": { "value": { "block": "b99" } } },
     "b26": { "name": "logic.start", "inside": { "do": "b97" } },
-    "b98": { "name": "v3.pop", "slots": { "value": "G major with F#" } },
+    "b98": { "name": "data.pop" },
     "b71": { "name": "logic.print", "slots": { "value": { "block": "b98" } }, "next": "b54" },
-    "b63": { "name": "v3.pop", "slots": { "value": "G" } },
+    "b63": { "name": "data.pop" },
     "b54": {
       "name": "v3.setkey2",
       "slots": { "arg1": { "block": "b63" }, "arg2": "major" },
@@ -80,66 +81,70 @@
     "b118": { "name": "music.step-pitch", "slots": { "steps": -1 } },
     "b113": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b118" } },
     "b64": { "name": "logic.action", "slots": { "name": "scale" }, "inside": { "do": "b71" } },
-    "b77": { "name": "v3.push", "slots": { "arg1": "C" }, "next": "b23" },
+    "b77": { "name": "data.push", "slots": { "value": "C" }, "next": "b23" },
     "b23": {
-      "name": "v3.push",
-      "slots": { "arg1": "C major with no sharps or flats" },
+      "name": "data.push",
+      "slots": { "value": "C major with no sharps or flats" },
       "next": "b78"
     },
-    "b78": { "name": "v3.push", "slots": { "arg1": "F" }, "next": "b18" },
-    "b18": { "name": "v3.push", "slots": { "arg1": "F major with B♭" }, "next": "b79" },
-    "b79": { "name": "v3.push", "slots": { "arg1": "Bb" }, "next": "b13" },
-    "b13": { "name": "v3.push", "slots": { "arg1": "B♭ major with B♭, and E♭" }, "next": "b80" },
-    "b80": { "name": "v3.push", "slots": { "arg1": "Eb" }, "next": "b19" },
+    "b78": { "name": "data.push", "slots": { "value": "F" }, "next": "b18" },
+    "b18": { "name": "data.push", "slots": { "value": "F major with B♭" }, "next": "b79" },
+    "b79": { "name": "data.push", "slots": { "value": "Bb" }, "next": "b13" },
+    "b13": { "name": "data.push", "slots": { "value": "B♭ major with B♭, and E♭" }, "next": "b80" },
+    "b80": { "name": "data.push", "slots": { "value": "Eb" }, "next": "b19" },
     "b19": {
-      "name": "v3.push",
-      "slots": { "arg1": "E♭ major with B♭, E♭, and A♭" },
+      "name": "data.push",
+      "slots": { "value": "E♭ major with B♭, E♭, and A♭" },
       "next": "b81"
     },
-    "b81": { "name": "v3.push", "slots": { "arg1": "Ab" }, "next": "b12" },
+    "b81": { "name": "data.push", "slots": { "value": "Ab" }, "next": "b12" },
     "b12": {
-      "name": "v3.push",
-      "slots": { "arg1": "A♭ major with B♭, E♭, A♭, and D♭" },
+      "name": "data.push",
+      "slots": { "value": "A♭ major with B♭, E♭, A♭, and D♭" },
       "next": "b72"
     },
-    "b72": { "name": "v3.push", "slots": { "arg1": "C#" }, "next": "b22" },
+    "b72": { "name": "data.push", "slots": { "value": "C#" }, "next": "b22" },
     "b22": {
-      "name": "v3.push",
+      "name": "data.push",
       "slots": {
-        "arg1": "C# major with F#, C#, G#, D#, A#, E#, and B# or D♭ major with B♭, E♭, A♭, D♭, and G♭"
+        "value": "C# major with F#, C#, G#, D#, A#, E#, and B# or D♭ major with B♭, E♭, A♭, D♭, and G♭"
       },
       "next": "b73"
     },
-    "b73": { "name": "v3.push", "slots": { "arg1": "F#" }, "next": "b15" },
+    "b73": { "name": "data.push", "slots": { "value": "F#" }, "next": "b15" },
     "b15": {
-      "name": "v3.push",
+      "name": "data.push",
       "slots": {
-        "arg1": "F# major with F#, C#, G#, D#, A#, and E# or G♭ major with B♭, E♭, A♭, D♭, G♭, and C♭ "
+        "value": "F# major with F#, C#, G#, D#, A#, and E# or G♭ major with B♭, E♭, A♭, D♭, G♭, and C♭ "
       },
       "next": "b74"
     },
-    "b74": { "name": "v3.push", "slots": { "arg1": "B" }, "next": "b17" },
+    "b74": { "name": "data.push", "slots": { "value": "B" }, "next": "b17" },
     "b17": {
-      "name": "v3.push",
+      "name": "data.push",
       "slots": {
-        "arg1": "B major with F#, C#, G#, D#, and A# or C♭ major with B♭, E♭, A♭, D♭, G♭, C♭, and F♭"
+        "value": "B major with F#, C#, G#, D#, and A# or C♭ major with B♭, E♭, A♭, D♭, G♭, C♭, and F♭"
       },
       "next": "b75"
     },
-    "b75": { "name": "v3.push", "slots": { "arg1": "E" }, "next": "b14" },
+    "b75": { "name": "data.push", "slots": { "value": "E" }, "next": "b14" },
     "b14": {
-      "name": "v3.push",
-      "slots": { "arg1": "E major with F#, C#, G#, and D#" },
+      "name": "data.push",
+      "slots": { "value": "E major with F#, C#, G#, and D#" },
       "next": "b76"
     },
-    "b76": { "name": "v3.push", "slots": { "arg1": "A" }, "next": "b16" },
-    "b16": { "name": "v3.push", "slots": { "arg1": "A major with F#, C#, and G#" }, "next": "b82" },
-    "b82": { "name": "v3.push", "slots": { "arg1": "D" }, "next": "b20" },
-    "b20": { "name": "v3.push", "slots": { "arg1": "D major with F# and C#" }, "next": "b58" },
-    "b58": { "name": "v3.push", "slots": { "arg1": "G" }, "next": "b21" },
-    "b21": { "name": "v3.push", "slots": { "arg1": "G major with F#" }, "next": "b59" },
-    "b59": { "name": "v3.push", "slots": { "arg1": "C" }, "next": "b25" },
-    "b25": { "name": "v3.push", "slots": { "arg1": "C major with no sharps or flats" } },
+    "b76": { "name": "data.push", "slots": { "value": "A" }, "next": "b16" },
+    "b16": {
+      "name": "data.push",
+      "slots": { "value": "A major with F#, C#, and G#" },
+      "next": "b82"
+    },
+    "b82": { "name": "data.push", "slots": { "value": "D" }, "next": "b20" },
+    "b20": { "name": "data.push", "slots": { "value": "D major with F# and C#" }, "next": "b58" },
+    "b58": { "name": "data.push", "slots": { "value": "G" }, "next": "b21" },
+    "b21": { "name": "data.push", "slots": { "value": "G major with F#" }, "next": "b59" },
+    "b59": { "name": "data.push", "slots": { "value": "C" }, "next": "b25" },
+    "b25": { "name": "data.push", "slots": { "value": "C major with no sharps or flats" } },
     "b94": { "name": "logic.action", "slots": { "name": "push keys" }, "inside": { "do": "b77" } },
     "b127": { "name": "logic.print", "slots": { "value": "I" }, "next": "b134" },
     "b134": {

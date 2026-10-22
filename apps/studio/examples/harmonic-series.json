@@ -80,8 +80,8 @@
     },
     "b25": { "name": "logic.get", "slots": { "name": "box1" } },
     "b26": {
-      "name": "v3.plus",
-      "slots": { "arg1": "The Harmonic is ", "arg2": { "block": "b25" } }
+      "name": "logic.plus",
+      "slots": { "left": "The Harmonic is ", "right": { "block": "b25" } }
     },
     "b23": { "name": "logic.print", "slots": { "value": { "block": "b26" } } },
     "b22": { "name": "logic.forever", "inside": { "do": "b47" } },

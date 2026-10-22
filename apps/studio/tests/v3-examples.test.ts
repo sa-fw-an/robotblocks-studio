@@ -46,7 +46,16 @@ function pluggedIds(block: ProjectBlock): string[] {
   });
 }
 
-// The blocks Play reaches: each start stack, and the actions they call by name.
+// The actions a `do` may call: the one it names, or any action when its name is worked out while running.
+function actionsCalledBy(block: ProjectBlock, actionTops: Map<string, string>): string[] {
+  if (block.name !== 'logic.do') return [];
+  const name = block.slots?.name;
+  if (typeof name === 'object' && name !== null) return [...actionTops.values()];
+  const called = actionTops.get(String(name));
+  return called === undefined ? [] : [called];
+}
+
+// The blocks Play reaches: each start stack, and the actions they call.
 function namesPlayReaches(fileText: string): Set<string> {
   // A checked boundary: the converter wrote this file in this shape.
   const blocks = (JSON.parse(fileText) as { blocks: Record<string, ProjectBlock> }).blocks;
@@ -60,10 +69,9 @@ function namesPlayReaches(fileText: string): Set<string> {
     const block = blocks[id];
     if (block === undefined || seen.has(id)) continue;
     seen.add(id);
-    const called =
-      block.name === 'logic.do' ? actionTops.get(String(block.slots?.name)) : undefined;
-    const below = [block.next, called].filter((next) => next !== undefined);
+    const below = block.next === undefined ? [] : [block.next];
     waiting.push(...Object.values(block.inside ?? {}), ...pluggedIds(block), ...below);
+    waiting.push(...actionsCalledBy(block, actionTops));
   }
   return new Set([...seen].map((id) => blocks[id]?.name ?? ''));
 }
