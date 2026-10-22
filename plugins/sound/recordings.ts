@@ -6,6 +6,17 @@ const KEYS_PER_OCTAVE = 12;
 // How many keys each letter is above C.
 const KEYS_ABOVE_C: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const NOTE_NAME = /^([A-G])(#?)(\d)$/;
+// Quieter than this (-60 dB) counts as silence, the same level the build script cuts at.
+const SILENCE_LEVEL = 0.001;
+
+/** How many samples at the start of a decoded recording are silent in every channel. */
+export function silentStart(channels: readonly Float32Array[]): number {
+  const length = Math.min(...channels.map((channel) => channel.length));
+  for (let index = 0; index < length; index += 1) {
+    if (channels.some((channel) => Math.abs(channel[index] ?? 0) > SILENCE_LEVEL)) return index;
+  }
+  return length;
+}
 
 /** The pitch in hertz of a note name like `C4` or `F#5`, as v3's SAMPLECENTERNO writes them, in equal temperament. */
 export function noteToHz(note: string): number {
