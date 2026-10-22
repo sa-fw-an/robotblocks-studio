@@ -9,7 +9,7 @@ const PLUGIN_FOLDER = new URL('..', import.meta.url);
 const NAME_RULE = /^[a-z][a-z0-9-]*$/;
 const blocks = main.blocks ?? [];
 
-// The core set from 11 §5.5: the first release. Step 4 adds the rest.
+// The core set from 11 §5.5, released in v0.1.0.
 const CORE_SET = [
   'note',
   'rest',
@@ -59,7 +59,7 @@ function findErrorCodes(): string[] {
   return [...new Set(codes)].sort();
 }
 
-test('First release: every first-release block in section 5 exists (for music, only the core set in 5.5)', () => {
+test('every block of the first release core set (11 §5.5) is still there, as released names never change', () => {
   expect(blocks.map((block) => block.name)).toEqual(expect.arrayContaining(CORE_SET));
 });
 
