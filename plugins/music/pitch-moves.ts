@@ -1,8 +1,9 @@
+import type { Inversion } from './memory';
 import { pitchFromSemitone, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
 import { isSolfege, readPitchName, writePitchName } from './pitch-names';
 import type { PitchValue } from './pitch-names';
-import { stepInScale } from './scales';
+import { scaleStepsBetween, stepInScale } from './scales';
 
 const MOST_ACCIDENTALS = 2;
 
@@ -27,5 +28,34 @@ export function shiftPitch(pitch: PitchValue, semitones: number, tuning: Tuning)
 export function stepPitch(pitch: PitchValue, steps: number, tuning: Tuning): PitchValue {
   const semitone = semitoneOf(pitch, tuning);
   if (semitone === undefined) return pitch;
-  return pitchFromSemitone(stepInScale(semitone, tuning.key, steps), styleOf(pitch), tuning);
+  return pitchFromSemitone(stepInScale(semitone, tuning.scale, steps), styleOf(pitch), tuning);
+}
+
+/** Moves a pitch by semitones and spells it to suit the key, as `transpose` does: 2 up from `sol` is `la`. */
+export function transposePitch(pitch: PitchValue, semitones: number, tuning: Tuning): PitchValue {
+  const semitone = semitoneOf(pitch, tuning);
+  if (semitones === 0 || semitone === undefined) return pitch;
+  return pitchFromSemitone(semitone + semitones, styleOf(pitch), tuning);
+}
+
+/** Gives a pitch these sharps (more than 0) or flats instead of its own, as `accidental` does: 0 makes it natural. */
+export function withAccidental(pitch: PitchValue, accidental: number): PitchValue {
+  const name = readPitchName(pitch.name);
+  if (name === undefined) return pitch;
+  return { name: writePitchName({ base: name.base, accidental }), octave: pitch.octave };
+}
+
+// Even mirrors around the center; odd around the half step above it; scalar by steps of the scale (11 §5.5).
+/** Mirrors a pitch around the center pitch of an `invert`: around sol 4, la 4 becomes fa 4. */
+export function invertPitch(pitch: PitchValue, inversion: Inversion, tuning: Tuning): PitchValue {
+  const semitone = semitoneOf(pitch, tuning);
+  if (semitone === undefined) return pitch;
+  const { center, style } = inversion;
+  const scaleSteps = scaleStepsBetween(center, semitone, tuning.scale);
+  const mirrored = {
+    even: 2 * center - semitone,
+    odd: 2 * center + 1 - semitone,
+    scalar: stepInScale(center, tuning.scale, -scaleSteps),
+  }[style];
+  return pitchFromSemitone(mirrored, styleOf(pitch), tuning);
 }
