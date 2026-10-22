@@ -84,6 +84,8 @@ async function startTurtles(
     chosen: ['logic', 'turtle'],
     clock,
     timer: clock,
+    presetSettings: {},
+    readUserValues: () => ({}),
     reportError: (error) => {
       throw error;
     },

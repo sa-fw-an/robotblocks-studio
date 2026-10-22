@@ -1,6 +1,7 @@
 import { expect, test, vi } from 'vitest';
 import type { SoundService } from '../../../plugins/sound/services';
 import type { SoundOutput } from '../../../plugins/sound/sound-output';
+import { catalog } from '../src/catalog';
 import { beepPlugin } from '../src/sound-check/beep-plugin';
 import {
   hearMessages,
@@ -36,7 +37,9 @@ const TICKS = 200;
 test('"With the page kept busy, no note is booked late."', async () => {
   // The sound plugin listens for the first click on the page.
   vi.stubGlobal('window', new EventTarget());
-  const base = await startTestBase(['logic', 'sound', 'beep'], [beepPlugin]);
+  // The real sound plugin, with its audio output swapped for the quiet one above.
+  const realSound = catalog.filter((entry) => entry.info.name === 'sound');
+  const base = await startTestBase(['logic', 'sound', 'beep'], [...realSound, beepPlugin]);
   openProject(base, readTestFile('../src/sound-check/steady-beat.json'));
   const behind = hearMessages(base, 'time.behind');
   const sound = base.kernel.apiFor('sound').services.get<SoundService>('sound');

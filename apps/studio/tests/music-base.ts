@@ -39,6 +39,8 @@ export async function runMusicProject(fileName: string, extraPlugins: CatalogEnt
     chosen: ['logic', 'music', ...extraPlugins.map((entry) => entry.info.name)],
     clock,
     timer: clock,
+    presetSettings: {},
+    readUserValues: () => ({}),
     reportError: (error) => {
       throw error;
     },
