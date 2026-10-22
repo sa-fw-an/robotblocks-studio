@@ -1,8 +1,9 @@
 import type { Clock } from '@rbs/plugin-api';
 import type { SoundEffect, SynthName } from './services';
 
-// After its length, every voice fades out over this, so a note never ends with a click.
-export const RELEASE_SECONDS = 0.2;
+// After its length, a voice fades out within this, so a note never ends with a click. It is the
+// longest fade any sound has: v3's AM, FM and duo synths fade out over 0.5 s.
+export const RELEASE_SECONDS = 0.5;
 
 /** What a voice plays: a synth, or a recording that is already loaded (07 §9.1). */
 export type VoiceSound =

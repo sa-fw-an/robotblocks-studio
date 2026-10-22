@@ -29,7 +29,7 @@ function synth(name: SynthName, defaultVolume?: number): InstrumentSource {
 // v3's instruments (synthutils.js VOICENAMES), each with its recording and its default volume
 // (DEFAULTSYNTHVOLUME). Families are the picker's, finer than v3's string, wind and percussion.
 export const BUILT_IN_INSTRUMENTS: readonly BuiltInInstrument[] = [
-  { name: 'electronic-synth', family: 'electronic', source: synth('triangle', 90) },
+  { name: 'electronic-synth', family: 'electronic', source: synth('electronic', 90) },
   { name: 'piano', family: 'keys', source: recorded({ piano: 'C4' }, 100) },
   { name: 'harmonium', family: 'keys', source: recorded({ harmonium: 'C4' }, 100) },
   { name: 'celeste', family: 'keys', source: recorded({ celeste: 'C3' }) },

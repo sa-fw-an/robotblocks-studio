@@ -7,6 +7,8 @@ export type SynthName =
   | 'am'
   | 'fm'
   | 'duo'
+  // v3's electronic synth: an AM synth with Tone's own settings.
+  | 'electronic'
   // Noise that lasts the whole length of the sound, for the `play-noise` block (11 §5.6).
   | 'white-noise'
   | 'pink-noise'

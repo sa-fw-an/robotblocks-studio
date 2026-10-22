@@ -163,3 +163,31 @@ test('white and brown noise each make their own kind of noise', () => {
     { noise: { type: 'brown' } },
   ]);
 });
+
+test("the FM synth uses v3's settings: harmonicity 1, modulation index 10, square modulation", () => {
+  startSynthVoice('fm', NOTE, OUTPUT);
+
+  const made = heard.calls.find((call) => call.startsWith('new FMSynth')) ?? '';
+  expect(JSON.parse(made.slice('new FMSynth '.length))).toMatchObject([
+    {
+      harmonicity: 1,
+      modulationIndex: 10,
+      modulation: { type: 'square' },
+      envelope: { attack: 0.01, release: 0.5 },
+    },
+  ]);
+});
+
+test("the simple synths use v3's quick envelope: 30 ms in and 30 ms out", () => {
+  startSynthVoice('square', NOTE, OUTPUT);
+
+  expect(heard.calls).toContain(
+    'new Synth [{"oscillator":{"type":"square"},"envelope":{"attack":0.03,"decay":0.001,"sustain":1,"release":0.03}}]',
+  );
+});
+
+test("the electronic synth is v3's: Tone's AM synth with Tone's own settings", () => {
+  startSynthVoice('electronic', NOTE, OUTPUT);
+
+  expect(heard.calls).toContain('new AMSynth []');
+});
