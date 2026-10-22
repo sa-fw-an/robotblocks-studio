@@ -1,17 +1,14 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { choosePalette, openApp, paletteBlocks } from './app-page';
-
-const SHIPPED_PRESETS = ['Starter', 'Music', 'Art', 'Skip'];
+import { SHIPPED_PRESETS, choosePalette, openApp, paletteBlocks, pickPreset } from './app-page';
+import { listPaletteOverflows } from './label-fit';
 
 type PresetLook = { flowBlocks: number; textPixels: number };
 
 // Opens the app fresh, picks a preset in the welcome, and reads what the palette and the page show.
 async function lookWithPreset(page: Page, preset: string): Promise<PresetLook> {
   await openApp(page);
-  const welcome = page.getByRole('region', { name: 'Who is using RobotBlocks Studio today?' });
-  await welcome.getByRole('button', { name: new RegExp(`^${preset}`) }).click();
-  await expect(welcome).toHaveCount(0);
+  await pickPreset(page, preset);
   await choosePalette(page, 'Flow');
   const textPixels = await page.evaluate(() =>
     Number.parseFloat(getComputedStyle(document.documentElement).fontSize),
@@ -50,44 +47,12 @@ test('every shipped preset opens with no page errors', async ({ browser }) => {
   }
 });
 
-// Runs in the page: each palette block's words, when they run past the block or under a slot on their row.
-function findLabelOverflows(): string[] {
-  const overflows: string[] = [];
-  for (const block of document.querySelectorAll('.rbs-palette-blocks .rbs-block')) {
-    const blockEnd = block.querySelector('.rbs-outline')?.getBoundingClientRect().right ?? 0;
-    const valueBoxes = [...block.querySelectorAll('.rbs-value-box')].map((box) =>
-      box.getBoundingClientRect(),
-    );
-    for (const label of block.querySelectorAll('.rbs-block-label')) {
-      const words = label.getBoundingClientRect();
-      const valueStarts = valueBoxes
-        .filter((box) => box.top < words.bottom && box.bottom > words.top)
-        .map((box) => box.left);
-      // Half a pixel for rounding.
-      if (words.right > Math.min(blockEnd, ...valueStarts) + 0.5) {
-        overflows.push(label.getAttribute('data-words') ?? '');
-      }
-    }
-  }
-  return overflows;
-}
-
 test('no palette block label runs past its block or under its slot, in any preset', async ({
   browser,
 }) => {
   for (const preset of SHIPPED_PRESETS) {
     const page = await browser.newPage();
     await lookWithPreset(page, preset);
-    const chips = page
-      .getByRole('navigation', { name: 'Palettes' })
-      .getByRole('region')
-      .getByRole('button');
-    for (const chip of await chips.all()) {
-      await chip.click();
-      expect(
-        await page.evaluate(findLabelOverflows),
-        `${preset}, ${await chip.innerText()}`,
-      ).toEqual([]);
-    }
+    expect(await listPaletteOverflows(page), preset).toEqual([]);
   }
 });

@@ -1,0 +1,155 @@
+{
+  "title": "Tortuga",
+  "description": "Una tortuga para cada pila, que se mueve y dibuja con su lápiz.",
+  "palettes": {
+    "graphics": "Gráficos",
+    "pen": "Lápiz"
+  },
+  "errors": {
+    "notColor": "Ese no es un color que el lápiz pueda usar."
+  },
+  "forward": {
+    "label": "adelante",
+    "slots": { "steps": "pasos" },
+    "help": "Mueve la tortuga hacia adelante. Con el lápiz abajo, dibuja una línea."
+  },
+  "back": {
+    "label": "atrás",
+    "slots": { "steps": "pasos" },
+    "help": "Mueve la tortuga hacia atrás, sin darse la vuelta. Con el lápiz abajo, dibuja una línea."
+  },
+  "left": {
+    "label": "izquierda",
+    "slots": { "degrees": "grados" },
+    "help": "Gira la tortuga a la izquierda tantos grados."
+  },
+  "right": {
+    "label": "derecha",
+    "slots": { "degrees": "grados" },
+    "help": "Gira la tortuga a la derecha tantos grados."
+  },
+  "set-heading": {
+    "label": "poner dirección",
+    "slots": { "degrees": "grados" },
+    "help": "Gira la tortuga para que mire hacia aquí: 0 es arriba, 90 es derecha, 180 es abajo y 270 es izquierda."
+  },
+  "set-xy": {
+    "label": "ir a xy",
+    "slots": { "x": "x", "y": "y" },
+    "help": "Mueve la tortuga a este lugar del escenario. El centro es x 0, y 0."
+  },
+  "arc": {
+    "label": "arco",
+    "slots": { "angle": "ángulo", "radius": "radio" },
+    "help": "Mueve la tortuga por una parte de un círculo. Un ángulo positivo curva a la derecha, uno negativo curva a la izquierda."
+  },
+  "bezier": {
+    "label": "bézier",
+    "slots": { "x": "x", "y": "y" },
+    "help": "Dibuja una curva suave hasta este lugar, atraída por los puntos de control 1 y 2."
+  },
+  "control-point-1": {
+    "label": "punto de control 1",
+    "slots": { "x": "x", "y": "y" },
+    "help": "Pone el primer punto de control de la próxima curva bézier."
+  },
+  "control-point-2": {
+    "label": "punto de control 2",
+    "slots": { "x": "x", "y": "y" },
+    "help": "Pone el segundo punto de control de la próxima curva bézier."
+  },
+  "clear": {
+    "label": "borrar",
+    "help": "Borra el dibujo y manda la tortuga a casa con un lápiz nuevo."
+  },
+  "wrap": {
+    "label": "dar la vuelta",
+    "slots": { "mode": "vuelta" },
+    "options": { "on": "sí", "off": "no" },
+    "help": "Con la vuelta activada, una tortuga que sale por un borde del escenario vuelve a entrar por el otro lado, para los bloques de adentro."
+  },
+  "x": {
+    "label": "x",
+    "help": "Da el lugar de la tortuga de izquierda a derecha en el escenario. El centro es 0."
+  },
+  "y": {
+    "label": "y",
+    "help": "Da el lugar de la tortuga de abajo a arriba en el escenario. El centro es 0."
+  },
+  "heading": {
+    "label": "dirección",
+    "help": "Da hacia dónde mira la tortuga, en grados: 0 es arriba y 90 es derecha."
+  },
+  "pen-up": {
+    "label": "subir lápiz",
+    "help": "Levanta el lápiz, así la tortuga se mueve sin dibujar."
+  },
+  "pen-down": {
+    "label": "bajar lápiz",
+    "help": "Baja el lápiz, así la tortuga dibuja mientras se mueve."
+  },
+  "set-pen-size": {
+    "label": "poner grosor",
+    "slots": { "size": "grosor" },
+    "help": "Cambia qué tan grueso dibuja el lápiz."
+  },
+  "set-color": {
+    "label": "poner color",
+    "slots": { "color": "color" },
+    "help": "Cambia el color del lápiz."
+  },
+  "set-hue": {
+    "label": "poner tono",
+    "slots": { "hue": "tono" },
+    "help": "Cambia el color del lápiz dando la vuelta a la rueda de colores, de 0 a 100: 0 es rojo, 20 es amarillo, 40 es verde, 70 es azul y 90 es morado."
+  },
+  "set-shade": {
+    "label": "poner claridad",
+    "slots": { "shade": "claridad" },
+    "help": "Cambia el color del lápiz de oscuro a claro: 0 es negro, 50 es el color mismo, 100 es blanco."
+  },
+  "set-grey": {
+    "label": "poner gris",
+    "slots": { "grey": "gris" },
+    "help": "Cambia qué tan vivo es el color del lápiz: 0 es gris, 100 es color pleno."
+  },
+  "set-translucency": {
+    "label": "poner transparencia",
+    "slots": { "translucency": "transparencia" },
+    "help": "Cambia qué tan transparente es el lápiz: 0 es sólido, 100 no se ve."
+  },
+  "fill": {
+    "label": "rellenar",
+    "help": "Rellena con el color del lápiz la figura que dibuja la tortuga con los bloques de adentro."
+  },
+  "hollow-line": {
+    "label": "línea hueca",
+    "help": "Dibuja líneas huecas por dentro, para los bloques de adentro."
+  },
+  "set-font": {
+    "label": "poner letra",
+    "slots": { "font": "letra" },
+    "help": "Cambia el tipo de letra que usa 'escribir'."
+  },
+  "write": {
+    "label": "escribir",
+    "slots": { "text": "texto", "size": "tamaño" },
+    "help": "Escribe texto en el escenario donde está la tortuga, mirando hacia donde mira la tortuga."
+  },
+  "color": {
+    "label": "color",
+    "help": "Da el tono del lápiz, de 0 a 100."
+  },
+  "shade": {
+    "label": "claridad",
+    "help": "Da la claridad del lápiz, de 0 (negro) a 100 (blanco)."
+  },
+  "grey": {
+    "label": "gris",
+    "help": "Da el gris del lápiz, de 0 (gris) a 100 (color pleno)."
+  },
+  "pen-size": {
+    "label": "grosor del lápiz",
+    "help": "Da qué tan grueso dibuja el lápiz."
+  }
+}

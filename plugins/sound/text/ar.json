@@ -1,0 +1,60 @@
+{
+  "title": "الصوت",
+  "description": "آلات وأصوات إلكترونية، تُعزف في أوقات دقيقة، مع البرنامج.",
+  "hint": "الصوت",
+  "hints": {
+    "loading": "جارٍ تحميل الأصوات…",
+    "tapToTurnOn": "المس لتشغيل الصوت",
+    "pausedByDevice": "توقف الصوت مؤقتًا. المس لتشغيله من جديد."
+  },
+  "picker": {
+    "label": "الآلة",
+    "families": "نوع الآلة",
+    "instruments": "الآلة"
+  },
+  "families": {
+    "keys": "آلات المفاتيح",
+    "bowed": "وتريات بالقوس",
+    "plucked": "وتريات بالنقر",
+    "wind": "آلات النفخ",
+    "percussion": "آلات الإيقاع",
+    "electronic": "إلكترونية",
+    "more": "المزيد"
+  },
+  "instruments": {
+    "electronic-synth": "مُركِّب إلكتروني",
+    "piano": "بيانو",
+    "harmonium": "هارمونيوم",
+    "celeste": "سيليستا",
+    "violin": "كمان",
+    "viola": "فيولا",
+    "cello": "تشيلو",
+    "double-bass": "كونترباص",
+    "guitar": "غيتار",
+    "acoustic-guitar": "غيتار أكوستيك",
+    "electric-guitar": "غيتار كهربائي",
+    "bass": "غيتار باص",
+    "banjo": "بانجو",
+    "mandolin": "ماندولين",
+    "sitar": "سيتار",
+    "koto": "كوتو",
+    "dulcimer": "سنطور",
+    "flute": "فلوت",
+    "clarinet": "كلارينيت",
+    "saxophone": "ساكسفون",
+    "oboe": "أوبوا",
+    "bassoon": "باسون",
+    "trumpet": "ترومبيت",
+    "trombone": "ترومبون",
+    "tuba": "توبا",
+    "xylophone": "إكسيليفون",
+    "vibraphone": "فيبرافون",
+    "sine": "موجة جيبية",
+    "square": "موجة مربعة",
+    "triangle": "موجة مثلثة",
+    "sawtooth": "موجة منشارية",
+    "am": "مُركِّب AM",
+    "fm": "مُركِّب FM",
+    "duo": "مُركِّب ثنائي"
+  }
+}

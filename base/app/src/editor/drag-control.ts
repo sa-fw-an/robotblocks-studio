@@ -1,4 +1,6 @@
+import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { Position } from '@rbs/plugin-api';
+import { distanceFromStart, isRightToLeft } from '../reading-direction';
 import type { Spot } from '../spots';
 import { deleteBlocks } from './block-actions';
 import type { BlockEditor } from './block-editor';
@@ -6,7 +8,7 @@ import { makeMoveStep } from './move-step';
 import type { MovingBlocks } from './moving-blocks';
 import { findNearestTarget, placeSpots } from './spot-targets';
 import { findSpots } from './spots';
-import { toWorld } from './workspace-view';
+import { screenToWorld } from './pan-zoom';
 import type { DragState } from './workspace-view';
 
 // The snap distance is measured on screen, so it feels the same at any zoom (08 §6.2).
@@ -27,14 +29,16 @@ function isOver(element: HTMLElement | null, point: Position): boolean {
 
 // Where the moving blocks' top-left corner is in the world, with the pointer at `point`.
 function movingCorner(editor: BlockEditor, drag: DragState, point: Position): Position | undefined {
-  const workspace = editor.elements.workspace;
-  if (workspace === null) return undefined;
-  const rect = workspace.getBoundingClientRect();
-  const world = toWorld(editor.workspace.getState().camera, {
-    x: point.x - rect.left,
-    y: point.y - rect.top,
-  });
+  if (editor.elements.workspace === null) return undefined;
+  const world = screenToWorld(editor, point);
   return { x: world.x - drag.grab.x, y: world.y - drag.grab.y };
+}
+
+/** Where the pointer holds the pressed block, in world px from the block's top-left corner, or top-right when mirrored (08 §4.3). */
+export function findGrab(event: ReactPointerEvent, scale: number): Position {
+  const rect = event.currentTarget.getBoundingClientRect();
+  const across = distanceFromStart(rect, event.clientX, isRightToLeft(event.currentTarget));
+  return { x: across / scale, y: (event.clientY - rect.top) / scale };
 }
 
 /** Follows the pointer: finds the closest valid spot, or notices the trash or palette under it (08 §6.2, §6.3). */

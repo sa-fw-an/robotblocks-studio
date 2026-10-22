@@ -7,6 +7,16 @@ export const LOGIC_PALETTES = ['Flow', 'Action', 'Boxes', 'Number', 'Boolean', '
 /** A point on the page, in CSS pixels. */
 export type Point = { x: number; y: number };
 
+/** The presets the app ships, as their cards in the welcome name them. */
+export const SHIPPED_PRESETS = ['Starter', 'Music', 'Art', 'Skip'];
+
+/** Picks a preset in the welcome a fresh app shows. */
+export async function pickPreset(page: Page, preset: string): Promise<void> {
+  const welcome = page.getByRole('region', { name: 'Who is using RobotBlocks Studio today?' });
+  await welcome.getByRole('button', { name: new RegExp(`^${preset}`) }).click();
+  await expect(welcome).toHaveCount(0);
+}
+
 /** Opens the real app and waits until the workspace is drawn. */
 export async function openApp(page: Page, path = '/'): Promise<void> {
   await page.goto(path);

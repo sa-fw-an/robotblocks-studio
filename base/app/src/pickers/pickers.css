@@ -58,6 +58,8 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
+  /* Number keys keep their order in every language, like a phone's keypad (09 §9.5). */
+  direction: ltr;
 }
 
 .rbs-picker-input {
@@ -68,6 +70,8 @@
   background: var(--ui-panel);
   color: var(--ui-text);
   font: inherit;
+  /* Typed numbers read left to right in every language; words keep their own way (08 §4.3). */
+  unicode-bidi: plaintext;
 }
 
 .rbs-picker-problem {
