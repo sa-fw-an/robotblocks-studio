@@ -60,35 +60,25 @@ async function addBlock(page: Page, where: Adding) {
   await dropAt(page, where.spot);
 }
 
+// start → note → pitch, then forward after the note: a program with sound and drawing.
+const PROGRAM: Adding[] = [
+  { palette: 'Action', name: 'start', block: 'start', spot: 'new stack here' },
+  { palette: 'Rhythm', name: 'note 1/4', block: 'note', spot: 'inside start' },
+  { palette: 'Pitch', name: 'pitch sol 4', block: 'pitch', spot: 'inside note 1/4' },
+  {
+    palette: 'Graphics',
+    name: 'forward 100',
+    block: 'forward',
+    spot: 'after note 1/4, inside start',
+  },
+];
+
 test('A whole program can be built, edited, run and deleted with the keyboard only: music and turtle', async ({
   page,
 }) => {
   await recordSoundAndDrawing(page);
   await openApp(page);
-  await addBlock(page, {
-    palette: 'Action',
-    name: 'start',
-    block: 'start',
-    spot: 'new stack here',
-  });
-  await addBlock(page, {
-    palette: 'Rhythm',
-    name: 'note 1/4',
-    block: 'note',
-    spot: 'inside start',
-  });
-  await addBlock(page, {
-    palette: 'Pitch',
-    name: 'pitch sol 4',
-    block: 'pitch',
-    spot: 'inside note 1/4',
-  });
-  await addBlock(page, {
-    palette: 'Graphics',
-    name: 'forward 100',
-    block: 'forward',
-    spot: 'after note 1/4, inside start',
-  });
+  for (const adding of PROGRAM) await addBlock(page, adding);
   await expect(workspace(page).getByRole('treeitem')).toHaveCount(4);
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('Enter');
