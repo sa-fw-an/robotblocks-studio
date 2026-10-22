@@ -65,7 +65,19 @@
 }
 
 .rbs-palette-bar[data-closed] {
+  position: relative;
+  z-index: 3;
   width: auto;
+  /* So the button's tip can show past the thin strip, over the workspace. */
+  overflow: visible;
+}
+
+/* The fold button's tip shows beside it, toward the workspace, not over the search box. */
+.rbs-icon-button.rbs-palette-fold[data-tip]:hover::after,
+.rbs-icon-button.rbs-palette-fold[data-tip]:focus-visible::after {
+  top: 50%;
+  inset-inline-start: calc(100% + 0.25rem);
+  translate: 0 -50%;
 }
 
 .rbs-palette-bar[data-closed] .rbs-palettes {

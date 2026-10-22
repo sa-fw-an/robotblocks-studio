@@ -28,6 +28,17 @@ test('a folded palette bar stays folded the next time the window opens', async (
   expect(paletteSpace().dataset.closed).toBe('true');
 });
 
+test('the palette button’s tip and icon say what a press does: hide the palettes, or show them', async () => {
+  await showWindow();
+  const button = within(paletteSpace()).getByRole('button', { name: 'Palettes' });
+  expect(button.dataset.tip).toBe('Hide palettes');
+  expect(button.querySelector('.rbs-icon-hidePalettes')).not.toBeNull();
+
+  fireEvent.click(button);
+  expect(button.dataset.tip).toBe('Show palettes');
+  expect(button.querySelector('.rbs-icon-showPalettes')).not.toBeNull();
+});
+
 const MOUSE = { pointerId: 1, pointerType: 'mouse', button: 0 };
 
 function paletteEdge(): HTMLElement {

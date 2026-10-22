@@ -33,9 +33,10 @@ function FoldButton({ isClosed, userSettings, findText }: FoldButtonProps): Reac
       className="rbs-icon-button rbs-palette-fold"
       aria-label={findText('window.palettesButton')}
       aria-expanded={!isClosed}
+      data-tip={findText(isClosed ? 'window.showPalettes' : 'window.hidePalettes')}
       onClick={() => void userSettings.change(CLOSED_SETTING, !isClosed)}
     >
-      <Icon name="palettes" />
+      <Icon name={isClosed ? 'showPalettes' : 'hidePalettes'} />
     </button>
   );
 }
