@@ -36,6 +36,16 @@ test('Movable do on vs off: changes what "sol" means', () => {
   expect(world.sound.notes.map((booking) => Math.round(booking.hz))).toEqual([392, 440]);
 });
 
+test('Key changes mid-song: the next notes use it; notes already booked keep theirs', () => {
+  const world = makeFakeWorld();
+  runBlock(movableDo, world, { on: true });
+  runBlock(pitch, world, { pitch: SOL_4 });
+  runBlock(setKey, world, { key: 'D', mode: 'major' });
+  runBlock(pitch, world, { pitch: SOL_4 });
+
+  expect(world.sound.notes.map((booking) => Math.round(booking.hz))).toEqual([392, 440]);
+});
+
 test('scalar interval adds the pitch that many scale steps away: 4 steps up from sol is re', () => {
   const world = makeFakeWorld({ mouths: NOTE_OF_SOL });
 
