@@ -22,6 +22,8 @@ export type ProgramApi = {
 export type EngineApi = {
   /** Starts every stack that matches this trigger, by full name, at the horizon or at the run time `at`. */
   trigger(name: string, data: PlainValue, options?: { at?: number }): void;
+  /** Holds the whole run until `ready` settles, like an instrument loading mid-run, then every thread carries on in step (07 §10.2). */
+  holdRunUntil(ready: Promise<unknown>): Promise<void>;
 };
 
 /** The object a plugin gets in `start` and its run hooks: its only way to reach the base. Made for that one plugin (03 §4.4). */
