@@ -91,6 +91,11 @@ import freeTimeBlock from './blocks/free-time';
 import tempoBlock from './blocks/tempo';
 import beatFactorBlock from './blocks/beat-factor';
 import currentMeterBlock from './blocks/current-meter';
+import accentBlock from './blocks/accent';
+import setInstrumentVolumeBlock from './blocks/set-instrument-volume';
+import setPanBlock from './blocks/set-pan';
+import volumeBlock from './blocks/volume';
+import instrumentVolumeBlock from './blocks/instrument-volume';
 import colors from './colors';
 import memory from './memory';
 import { makeMusicService } from './music-service';
@@ -190,6 +195,11 @@ export default definePlugin({
     tempoBlock,
     beatFactorBlock,
     currentMeterBlock,
+    accentBlock,
+    setInstrumentVolumeBlock,
+    setPanBlock,
+    volumeBlock,
+    instrumentVolumeBlock,
   ],
   palettes: [
     { name: 'rhythm', color: 'rhythm' },

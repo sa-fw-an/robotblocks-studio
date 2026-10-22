@@ -767,5 +767,38 @@
   "current-meter": {
     "label": "current meter",
     "help": "This turtle's meter, like 4/4 or 3/4."
+  },
+  "accent": {
+    "label": "accent",
+    "slots": {
+      "change": "change (%)"
+    },
+    "help": "Makes the notes inside louder by this percent, or softer if the number is less than 0."
+  },
+  "set-instrument-volume": {
+    "label": "set instrument volume",
+    "slots": {
+      "instrument": "instrument",
+      "volume": "volume"
+    },
+    "help": "From here on, this turtle's notes on this instrument play at this volume, from 0 (silent) to 100 (loudest)."
+  },
+  "set-pan": {
+    "label": "set pan",
+    "slots": {
+      "pan": "pan"
+    },
+    "help": "From here on, this turtle's notes sound from the left (-100), the middle (0) or the right (100)."
+  },
+  "volume": {
+    "label": "volume",
+    "help": "The volume this turtle's next note plays at, from 0 to 100."
+  },
+  "instrument-volume": {
+    "label": "instrument volume",
+    "slots": {
+      "instrument": "instrument"
+    },
+    "help": "The volume this turtle's notes on this instrument play at, from 0 to 100."
   }
 }

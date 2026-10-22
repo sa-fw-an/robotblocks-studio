@@ -1,5 +1,5 @@
 import { fractionToText } from '@rbs/plugin-api';
-import type { NoteBooking } from '../sound/services';
+import type { HitBooking, NoteBooking } from '../sound/services';
 import type { PlannedNote } from './memory';
 import type { Player } from './player';
 
@@ -17,6 +17,7 @@ function pitchBooking(player: Player, note: PlannedNote, hz: number): NoteBookin
     length: note.soundLength,
     volume: note.volume,
   };
+  if (note.pan !== 0) booking.pan = note.pan;
   if (note.vibrato !== null) booking.vibrato = note.vibrato;
   if (note.effects.length > 0) booking.effects = note.effects;
   if (note.glide !== null) {
@@ -29,13 +30,15 @@ function pitchBooking(player: Player, note: PlannedNote, hz: number): NoteBookin
 export function bookSounds(player: Player, note: PlannedNote): void {
   for (const pitch of note.pitches) player.sound.play(pitchBooking(player, note, pitch.hz));
   for (const drum of note.drums) {
-    player.sound.hit({
+    const hit: HitBooking = {
       channel: channelOf(player, drum),
       instrument: drum,
       at: note.start,
       length: note.soundLength,
       volume: note.drumVolumes[drum] ?? note.volume,
-    });
+    };
+    if (note.pan !== 0) hit.pan = note.pan;
+    player.sound.hit(hit);
   }
 }
 

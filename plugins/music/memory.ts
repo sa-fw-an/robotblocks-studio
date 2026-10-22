@@ -33,8 +33,10 @@ export type PlannedNote = {
   pitches: SoundingPitch[];
   drums: string[];
   instrument: string;
+  // The volume the pitches play at; each drum plays at its own in `drumVolumes`.
   volume: number;
   drumVolumes: Readonly<Record<string, number>>;
+  pan: number;
   vibrato: { depth: number; rateHz: number } | null;
   effects: SoundEffect[];
   glide: PlannedGlide | null;
@@ -90,6 +92,10 @@ export type MusicThreadMemory = {
   drumForPitches: string | null;
   // From the drums plugin's `set-drum-volume`: a drum named here plays at this volume, not the note's.
   drumVolumes: Record<string, number>;
+  // From `set-instrument-volume`: an instrument named here plays at this volume, not the note's.
+  instrumentVolumes: Record<string, number>;
+  // From `set-pan`: -100 is all the way left, 0 the middle, 100 all the way right.
+  pan: number;
   // Notes inside a `tie` wait here, so notes of the same pitch can join before they are booked.
   tied: PlannedNote[] | null;
   beatHooks: BeatHook[];
@@ -157,6 +163,8 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     lastPitch: null,
     drumForPitches: null,
     drumVolumes: {},
+    instrumentVolumes: {},
+    pan: 0,
     tied: null,
     beatHooks: [],
     swing: null,
