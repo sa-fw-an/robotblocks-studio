@@ -1,0 +1,104 @@
+{
+  "title": "Conjunto",
+  "palettes": {
+    "ensemble": "Conjunto"
+  },
+  "name": {
+    "label": "nome da tartaruga"
+  },
+  "set-name": {
+    "label": "Definir nome",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "thread-count": {
+    "label": "contagem de tartarugas"
+  },
+  "nth-thread": {
+    "label": "nome da enésima tartaruga",
+    "slots": {
+      "number": "número"
+    }
+  },
+  "thread-exists": {
+    "label": "tartaruga encontrada",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "as-thread": {
+    "label": "definir tartaruga",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "new-thread": {
+    "label": "nova tartaruga",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "start-thread": {
+    "label": "iniciar tartaruga",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "stop-thread": {
+    "label": "parar tartaruga",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "sync": {
+    "label": "sincronização da tartaruga",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "thread-x": {
+    "label": "tartaruga x",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "thread-y": {
+    "label": "tartaruga y",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "thread-heading": {
+    "label": "direção da tartaruga",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "thread-color": {
+    "label": "cor da tartaruga",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "nome",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "set-thread-color": {
+    "label": "definir cor da tartaruga",
+    "slots": {
+      "color": "cor"
+    }
+  },
+  "thread-heap": {
+    "label": "pilha de índice da tartaruga",
+    "slots": {
+      "name": "nome",
+      "index": "índice"
+    }
+  }
+}

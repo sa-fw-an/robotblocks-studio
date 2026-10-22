@@ -1,0 +1,104 @@
+{
+  "title": "合奏",
+  "palettes": {
+    "ensemble": "合奏"
+  },
+  "name": {
+    "label": "ネズミの名前"
+  },
+  "set-name": {
+    "label": "ネズミに名前をつける",
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "thread-count": {
+    "label": "何匹のタートル"
+  },
+  "nth-thread": {
+    "label": "何匹目のタートルの名前",
+    "slots": {
+      "number": "すうち"
+    }
+  },
+  "thread-exists": {
+    "label": "タートル見つかった",
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "as-thread": {
+    "label": "タートルを設定",
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "new-thread": {
+    "label": "新しいタートル",
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "start-thread": {
+    "label": "ネズミをスタートする",
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "stop-thread": {
+    "label": "ネズミを止める",
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "sync": {
+    "label": "タートルを同期させる",
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "thread-x": {
+    "label": "タートルのx座標",
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "thread-y": {
+    "label": "タートルのy座標",
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "thread-heading": {
+    "label": "タートルの進む角度",
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "thread-color": {
+    "label": "タートルの色",
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "名前",
+      "x": "xざひょう（よこ）",
+      "y": "yざひょう（たて）"
+    }
+  },
+  "set-thread-color": {
+    "label": "タートル色を設定",
+    "slots": {
+      "color": "いろ"
+    }
+  },
+  "thread-heap": {
+    "label": "タートル ヒープに番号をふる",
+    "slots": {
+      "name": "名前",
+      "index": "インデックス"
+    }
+  }
+}

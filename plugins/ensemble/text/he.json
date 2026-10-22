@@ -1,0 +1,104 @@
+{
+  "title": "אנסמבל",
+  "palettes": {
+    "ensemble": "אנסמבל"
+  },
+  "name": {
+    "label": "שם צב"
+  },
+  "set-name": {
+    "label": "להגדיר שם",
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "thread-count": {
+    "label": "ספירת צבים"
+  },
+  "nth-thread": {
+    "label": "שם הצב ה-n",
+    "slots": {
+      "number": "מספר"
+    }
+  },
+  "thread-exists": {
+    "label": "מצא צב",
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "as-thread": {
+    "label": "להגדיר צב",
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "new-thread": {
+    "label": "צב חדש",
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "start-thread": {
+    "label": "התחל צב",
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "stop-thread": {
+    "label": "עצור צב",
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "sync": {
+    "label": "סנכרון צב",
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "thread-x": {
+    "label": "צב x",
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "thread-y": {
+    "label": "y צב",
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "thread-heading": {
+    "label": "כותרת צב",
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "thread-color": {
+    "label": "צבע צב",
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "שם",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "set-thread-color": {
+    "label": "להגדיר צבע צב",
+    "slots": {
+      "color": "צבע"
+    }
+  },
+  "thread-heap": {
+    "label": "ערימת אינדקס צב",
+    "slots": {
+      "name": "שם",
+      "index": "מַדָד"
+    }
+  }
+}
