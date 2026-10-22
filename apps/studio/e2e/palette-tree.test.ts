@@ -69,7 +69,7 @@ for (const size of SIZES) {
   });
 }
 
-test.describe('laptop, 1280 × 800', () => {
+test.describe('laptop, 1280 × 800, scrolling the palettes', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
   test('the palette bar scrolls with a thin, quiet scrollbar', async ({ page }) => {
@@ -80,6 +80,24 @@ test.describe('laptop, 1280 × 800', () => {
       'thin',
     );
   });
+
+  test('the search box stays at the top while the palettes scroll under it', async ({ page }) => {
+    await openApp(page);
+    const bar = page.getByRole('region', { name: 'Palettes' });
+    const barTop = (await bar.boundingBox())?.y ?? 0;
+
+    await bar.evaluate((element) => {
+      element.scrollTop = element.scrollHeight;
+    });
+    const searchBox = await bar.getByRole('searchbox').boundingBox();
+
+    expect(searchBox?.y).toBeGreaterThanOrEqual(barTop);
+    expect(searchBox?.y).toBeLessThan(barTop + 20);
+  });
+});
+
+test.describe('laptop, 1280 × 800', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
 
   test('the palette button folds the whole palette bar to a strip and back', async ({ page }) => {
     await openApp(page);
