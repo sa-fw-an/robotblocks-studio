@@ -275,12 +275,23 @@
       "pitch": "altura",
       "as": "como"
     },
-    "help": "Da una altura como letra, como nombre de solfeo, en hercios o como número de altura.",
+    "help": "Da una altura como letra, nombre de solfeo, hercios, número de altura u otra forma que da el conversor de alturas de v3, como su grado en la escala o su altura en el pentagrama.",
     "options": {
       "letter": "letra",
       "solfege": "solfeo",
       "hertz": "hercios",
-      "pitch-number": "número de altura"
+      "pitch-number": "número de altura",
+      "alphabet": "alfabeto",
+      "letter-class": "clase de letra",
+      "solfege-syllable": "sílaba de solfeo",
+      "solfege-class": "clase de solfeo",
+      "pitch-class": "clase de altura",
+      "scalar-class": "clase escalar",
+      "scale-degree": "grado de la escala",
+      "nth-degree": "enésimo grado",
+      "staff-y": "y del pentagrama",
+      "pitch-to-color": "altura a color",
+      "pitch-to-shade": "altura a tono"
     }
   },
   "set-key": {

@@ -306,6 +306,17 @@ test('pitch as gives a letter, a solfège name, hertz or a pitch number', () => 
   expect(runBlock(pitchAs, world, { pitch: SOL_4, as: 'pitch-number' })).toBe(7);
 });
 
+test('pitch as gives what v3 pitch converter gives: fa♯ 4 in G major is scale degree 7, pitch class 6, staff y 37.5', () => {
+  const world = makeFakeWorld();
+  runBlock(setKey, world, { key: 'G', mode: 'major' });
+  const as = (fact: string) => runBlock(pitchAs, world, { pitch: 'F#4', as: fact });
+
+  expect(
+    ['alphabet', 'letter-class', 'scale-degree', 'scalar-class', 'nth-degree'].map(as),
+  ).toEqual(['F♯', 'F', '7', 7, 6]);
+  expect(['pitch-class', 'staff-y', 'pitch-to-shade'].map(as)).toEqual([6, 37.5, 50]);
+});
+
 test('two notes in a row start exactly where the last one ended', () => {
   const world = makeFakeWorld({ mouths: [mouthOf([rest]), mouthOf([pitch, { pitch: SOL_4 }])] });
 
