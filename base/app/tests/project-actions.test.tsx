@@ -94,6 +94,49 @@ test('an example with blocks the app lacks says so under its title', async () =>
   );
 });
 
+test('an example that fails to open says so through the announcer, and its dialog stays open', async () => {
+  const failing = {
+    title: 'Swim',
+    hasMissingBlocks: false,
+    read: () => Promise.reject(new Error('offline')),
+  };
+  const { announcer } = await showWindow({ examples: [failing] });
+
+  fireEvent.click(within(openSettings()).getByRole('button', { name: 'Examples…' }));
+  const dialog = screen.getByRole('dialog', { name: 'Examples' });
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Swim' }));
+
+  const problem = "This example couldn't be opened. Check you're online, then try again.";
+  expect(await within(dialog).findByText(problem)).toBeTruthy();
+  expect(announcer.read().assertive).toBe(problem);
+  expect(within(dialog).getByRole('button', { name: 'Swim' }).hasAttribute('disabled')).toBe(false);
+});
+
+test('clicking an example twice opens only one copy', async () => {
+  const example = makeExample('Swim', false);
+  let readCount = 0;
+  const counted = {
+    ...example,
+    read: () => {
+      readCount += 1;
+      return example.read();
+    },
+  };
+  const { program } = await showWindow({ examples: [counted] });
+
+  fireEvent.click(within(openSettings()).getByRole('button', { name: 'Examples…' }));
+  const swim = within(screen.getByRole('dialog', { name: 'Examples' })).getByRole('button', {
+    name: 'Swim',
+  });
+  fireEvent.click(swim);
+  fireEvent.click(swim);
+
+  await waitFor(() => {
+    expect(program.read().title).toBe('Swim');
+  });
+  expect(readCount).toBe(1);
+});
+
 test('Plugins and presets in Settings closes Settings and opens the plugins screen (09 §5)', async () => {
   const { openedPlugins } = await showWindow();
 
