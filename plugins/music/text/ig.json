@@ -1,0 +1,562 @@
+{
+  "title": "Egwu",
+  "palettes": {
+    "rhythm": "Rhythm",
+    "meter": "Mita",
+    "pitch": "Pitch",
+    "intervals": "Etiti oge",
+    "tone": "Ụda",
+    "ornament": "Ihe ịchọ mma",
+    "volume": "Olu"
+  },
+  "settings": {
+    "tempo": {
+      "label": "Nwa oge"
+    },
+    "meter": {
+      "label": "Mita"
+    },
+    "key": {
+      "label": "Ntughe"
+    },
+    "mode": {
+      "label": "Ọnọdụ",
+      "major": "isi",
+      "minor": "obere",
+      "dorian": "dorian",
+      "phrygian": "phrygian",
+      "lydian": "lydian",
+      "mixolydian": "mixolydian",
+      "locrian": "locrian",
+      "ionian": "ionian",
+      "aeolian": "aeolian",
+      "harmonic-major": "harmonic isi",
+      "natural-minor": "eke obere",
+      "harmonic-minor": "harmonic obere",
+      "melodic-minor": "obere egwu egwu",
+      "jazz-minor": "obere jazz",
+      "arabic": "arabic",
+      "byzantine": "byzantine",
+      "enigmatic": "enigmatic",
+      "ethiopian": "onye ethiopia",
+      "geez": "geez",
+      "hindu": "Hindu",
+      "hungarian": "onye Hungary",
+      "maqam": "mara",
+      "romanian-minor": "nwa obere Romania",
+      "spanish-gypsy": "Spanish gypsy",
+      "octatonic": "octatonic",
+      "spanish": "Spanish",
+      "bebop": "bebop",
+      "diminished": "belatara",
+      "algerian": "Algeria",
+      "chromatic": "chromatic",
+      "minor-blues": "obere blues",
+      "major-blues": "isi blues",
+      "whole-tone": "dum ụda",
+      "minor-pentatonic": "obere pentatonic",
+      "major-pentatonic": "isi pentatonic",
+      "chinese": "Chinese",
+      "egyptian": "onye Ijipt",
+      "hirajoshi": "hirajoshi",
+      "in": "n'ime",
+      "minyo": "lụrụ di na nwunye",
+      "fibonacci": "fibonacci",
+      "custom": "omenala"
+    },
+    "instrument": {
+      "label": "Ngwa"
+    },
+    "movable-do": {
+      "label": "Mbughari Do"
+    },
+    "temperament": {
+      "label": "Agwa",
+      "just": "naanị innation",
+      "pythagorean": "Pythagorean",
+      "custom": "omenala"
+    }
+  },
+  "pitch-wheel": {
+    "label": "Pitch",
+    "name": "Aha",
+    "octave": "Octave"
+  },
+  "note-value-wheel": {
+    "label": "Uru ndetu",
+    "note": "Dee",
+    "triplet": "atọ"
+  },
+  "note": {
+    "label": "dee",
+    "slots": {
+      "value": "uru"
+    }
+  },
+  "rest": {
+    "label": "zuru ike"
+  },
+  "tie": {
+    "label": "tie"
+  },
+  "note-value": {
+    "label": "dee uru"
+  },
+  "set-tempo": {
+    "slots": {
+      "bpm": "gbagwojuru kwa nkeji",
+      "beat-value": "merie uru"
+    }
+  },
+  "master-tempo": {
+    "slots": {
+      "bpm": "gbagwojuru kwa nkeji",
+      "beat-value": "merie uru"
+    }
+  },
+  "set-meter": {
+    "slots": {
+      "value": "merie uru"
+    }
+  },
+  "on-every-beat": {
+    "label": "na ihe ọ bụla kụrụ eme",
+    "slots": {
+      "action": "edinam"
+    }
+  },
+  "on-every-note": {
+    "label": "na ndetu ọ bụla mee",
+    "slots": {
+      "action": "edinam"
+    }
+  },
+  "beat-count": {
+    "label": "tie ọnụ"
+  },
+  "notes-played": {
+    "label": "ndetu egwuru",
+    "slots": {
+      "value": "uru"
+    }
+  },
+  "whole-notes-played": {
+    "label": "Egwuru ndetu niile"
+  },
+  "pitch": {
+    "label": "pitch",
+    "slots": {
+      "pitch": "pitch"
+    }
+  },
+  "pitch-number": {
+    "label": "nọmba pipụ",
+    "slots": {
+      "number": "nọmba"
+    }
+  },
+  "hertz": {
+    "label": "hertz",
+    "slots": {
+      "hz": "hertz"
+    }
+  },
+  "sharp": {
+    "label": "nkọ ♯"
+  },
+  "flat": {
+    "label": "flaati ♭"
+  },
+  "current-pitch": {
+    "label": "ọkwa dị ugbu a"
+  },
+  "pitch-as": {
+    "slots": {
+      "pitch": "pitch"
+    },
+    "options": {
+      "hertz": "hertz",
+      "pitch-number": "nọmba pipụ",
+      "alphabet": "mkpụrụedemede",
+      "letter-class": "klas akwụkwọ ozi",
+      "pitch-class": "klas nke egwuregwu",
+      "scalar-class": "klas scalar",
+      "scale-degree": "ogo ogo",
+      "nth-degree": "ogo nth",
+      "staff-y": "ndị ọrụ ebe ahụ",
+      "pitch-to-color": "pitch ka agba",
+      "pitch-to-shade": "pitch ka ndo"
+    }
+  },
+  "set-key": {
+    "label": "setịpụụrụ ntughe",
+    "slots": {
+      "key": "ntughe",
+      "mode": "ọnọdụ"
+    },
+    "options": {
+      "major": "isi",
+      "minor": "obere",
+      "dorian": "dorian",
+      "phrygian": "phrygian",
+      "lydian": "lydian",
+      "mixolydian": "mixolydian",
+      "locrian": "locrian",
+      "ionian": "ionian",
+      "aeolian": "aeolian",
+      "harmonic-major": "harmonic isi",
+      "natural-minor": "eke obere",
+      "harmonic-minor": "harmonic obere",
+      "melodic-minor": "obere egwu egwu",
+      "jazz-minor": "obere jazz",
+      "arabic": "arabic",
+      "byzantine": "byzantine",
+      "enigmatic": "enigmatic",
+      "ethiopian": "onye ethiopia",
+      "geez": "geez",
+      "hindu": "Hindu",
+      "hungarian": "onye Hungary",
+      "maqam": "mara",
+      "romanian-minor": "nwa obere Romania",
+      "spanish-gypsy": "Spanish gypsy",
+      "octatonic": "octatonic",
+      "spanish": "Spanish",
+      "bebop": "bebop",
+      "diminished": "belatara",
+      "algerian": "Algeria",
+      "chromatic": "chromatic",
+      "minor-blues": "obere blues",
+      "major-blues": "isi blues",
+      "whole-tone": "dum ụda",
+      "minor-pentatonic": "obere pentatonic",
+      "major-pentatonic": "isi pentatonic",
+      "chinese": "Chinese",
+      "egyptian": "onye Ijipt",
+      "hirajoshi": "hirajoshi",
+      "in": "n'ime",
+      "minyo": "lụrụ di na nwunye",
+      "fibonacci": "fibonacci",
+      "custom": "omenala"
+    }
+  },
+  "set-instrument": {
+    "label": "setịpụrụ ngwá ọrụ",
+    "slots": {
+      "instrument": "ngwa"
+    }
+  },
+  "vibrato": {
+    "label": "vibrato",
+    "slots": {
+      "intensity": "ike",
+      "rate": "ọnụego"
+    }
+  },
+  "set-volume": {
+    "slots": {
+      "volume": "olu"
+    }
+  },
+  "set-master-volume": {
+    "label": "tọọ olu ukwu",
+    "slots": {
+      "volume": "olu"
+    }
+  },
+  "swing": {
+    "slots": {
+      "value": "dee uru"
+    }
+  },
+  "tuplet": {
+    "label": "tuplet",
+    "slots": {
+      "value": "uru"
+    }
+  },
+  "rhythm": {
+    "label": "rhythm",
+    "slots": {
+      "count": "ọnụ ọgụgụ nke ndetu",
+      "value": "dee uru"
+    }
+  },
+  "backward": {
+    "label": "azu azu"
+  },
+  "neighbour": {
+    "slots": {
+      "value": "dee uru"
+    }
+  },
+  "staccato-factor": {
+    "label": "ihe kpatara staccato"
+  },
+  "slur-factor": {
+    "label": "slur ihe"
+  },
+  "set-default-instrument": {
+    "label": "tọọ ngwa ndabara",
+    "slots": {
+      "instrument": "ngwa"
+    }
+  },
+  "harmonic": {
+    "label": "harmonic",
+    "slots": {
+      "harmonic": "harmonic"
+    }
+  },
+  "tremolo": {
+    "slots": {
+      "depth": "omimi"
+    }
+  },
+  "chorus": {
+    "slots": {
+      "delay": "igbu oge (MS)",
+      "depth": "omimi"
+    }
+  },
+  "phaser": {
+    "slots": {
+      "octaves": "octaves",
+      "base": "ugboro ugboro"
+    }
+  },
+  "scale-degree": {
+    "slots": {
+      "octave": "octave"
+    }
+  },
+  "nth-modal-pitch": {
+    "label": "nth modal pitch",
+    "slots": {
+      "number": "nọmba",
+      "octave": "octave"
+    }
+  },
+  "accidental": {
+    "label": "mberede",
+    "slots": {
+      "accidental": "mberede"
+    },
+    "options": {
+      "natural": "eke ♮",
+      "sharp": "nkọ ♯",
+      "flat": "flaati ♭",
+      "double-sharp": "okpukpu abụọ nkọ 𝄪",
+      "double-flat": "okpukpu abụọ 𝄫"
+    }
+  },
+  "ratio-transpose": {
+    "label": "transpose site ruru",
+    "slots": {
+      "ratio": "oke"
+    }
+  },
+  "set-octave": {
+    "slots": {
+      "octaves": "octaves"
+    }
+  },
+  "invert": {
+    "slots": {
+      "pitch": "pitch"
+    },
+    "options": {
+      "even": "ọbụna",
+      "odd": "dị iche",
+      "scalar": "scalar"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "setịpụ nọmba nbipute",
+    "slots": {
+      "pitch": "pitch"
+    }
+  },
+  "number-to-pitch": {
+    "label": "nọmba iji tinye",
+    "slots": {
+      "number": "nọmba"
+    }
+  },
+  "number-to-octave": {
+    "label": "nọmba ka octave",
+    "slots": {
+      "number": "nọmba"
+    }
+  },
+  "y-to-pitch": {
+    "label": "y ịgba",
+    "slots": {
+      "y": "y"
+    }
+  },
+  "pitch-to-hertz": {
+    "slots": {
+      "pitch": "pitch"
+    }
+  },
+  "delta-pitch": {
+    "label": "mgbanwe na pitch"
+  },
+  "consonant-step-up": {
+    "label": "scalar nzọụkwụ elu"
+  },
+  "consonant-step-down": {
+    "label": "scalar gbadaa"
+  },
+  "define-mode": {
+    "label": "kọwaa ọnọdụ",
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "ratio-interval": {
+    "label": "etiti oge ruru",
+    "slots": {
+      "ratio": "oke"
+    }
+  },
+  "chord": {
+    "label": "eriri",
+    "slots": {
+      "chord": "eriri"
+    },
+    "options": {
+      "major": "isi",
+      "minor": "obere",
+      "augmented": "agbakwunyere",
+      "diminished": "belatara",
+      "major-seventh": "isi nke 7",
+      "minor-seventh": "obere 7th",
+      "dominant-seventh": "nke kachasi 7",
+      "minor-major-seventh": "obere-isi 7th",
+      "half-diminished-seventh": "nke ọkara belatara nke asaa"
+    }
+  },
+  "arpeggio": {
+    "label": "apeggio",
+    "slots": {
+      "chord": "eriri"
+    },
+    "options": {
+      "major": "isi",
+      "minor": "obere",
+      "augmented": "agbakwunyere",
+      "diminished": "belatara",
+      "major-seventh": "isi nke 7",
+      "minor-seventh": "obere 7th",
+      "dominant-seventh": "nke kachasi 7",
+      "minor-major-seventh": "obere-isi 7th",
+      "half-diminished-seventh": "nke ọkara belatara nke asaa"
+    }
+  },
+  "doubly": {
+    "label": "okpukpu abụọ",
+    "slots": {
+      "interval": "etiti oge"
+    }
+  },
+  "set-temperament": {
+    "slots": {
+      "temperament": "agwa"
+    },
+    "options": {
+      "just": "naanị innation",
+      "pythagorean": "Pythagorean",
+      "custom": "omenala"
+    }
+  },
+  "key": {
+    "label": "igodo ugbua"
+  },
+  "current-mode": {
+    "label": "ọnọdụ dị ugbu a"
+  },
+  "mode-length": {
+    "label": "ogologo mode"
+  },
+  "interval-number": {
+    "label": "nọmba etiti oge"
+  },
+  "current-interval": {
+    "label": "nkeji oge ugbu a"
+  },
+  "temperament-length": {
+    "label": "ogologo iwe"
+  },
+  "bar-count": {
+    "label": "tụọ ọnụ"
+  },
+  "on-strong-beat": {
+    "label": "na ike iti",
+    "slots": {
+      "beat": "iti",
+      "action": "eme"
+    }
+  },
+  "on-weak-beat": {
+    "label": "na adịghị ike iti eme",
+    "slots": {
+      "action": "edinam"
+    }
+  },
+  "tempo-for": {
+    "slots": {
+      "bpm": "gbagwojuru kwa nkeji",
+      "beat-value": "merie uru"
+    }
+  },
+  "tempo": {
+    "label": "nwa oge"
+  },
+  "beat-factor": {
+    "label": "ụda ihe na-akpata"
+  },
+  "current-meter": {
+    "label": "mita dị ugbu a"
+  },
+  "set-instrument-volume": {
+    "label": "tọọ ụda synth",
+    "slots": {
+      "instrument": "ngwa",
+      "volume": "olu"
+    }
+  },
+  "volume": {
+    "label": "olu ukwu"
+  },
+  "instrument-volume": {
+    "label": "synth olu",
+    "slots": {
+      "instrument": "ngwa"
+    }
+  },
+  "semitone-neighbour": {
+    "slots": {
+      "value": "uru"
+    }
+  },
+  "simple-tuplet": {
+    "slots": {
+      "value": "uru"
+    }
+  },
+  "scalar-delta-pitch": {
+    "label": "mgbanwe scalar na pitch"
+  },
+  "interval-name": {
+    "label": "etiti oge",
+    "slots": {
+      "interval": "etiti oge"
+    },
+    "options": {
+      "whole-tone": "dum ụda",
+      "diminished-octave": "Octave belatara",
+      "octave": "octave"
+    }
+  }
+}

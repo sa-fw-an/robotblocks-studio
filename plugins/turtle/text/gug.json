@@ -1,0 +1,122 @@
+{
+  "palettes": {
+    "graphics": "Gráfico rehegua",
+    "pen": "Guyra rague"
+  },
+  "set-xy": {
+    "label": "emoĩ xy",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "arc": {
+    "label": "yvyrapã",
+    "slots": {
+      "angle": "takamby",
+      "radius": "radio (geometría)"
+    }
+  },
+  "bezier": {
+    "label": "bezier",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-1": {
+    "label": "kyta ñemañaha 1",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-2": {
+    "label": "kyta ñemañaha 2",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "clear": {
+    "label": "Hesakã"
+  },
+  "wrap": {
+    "label": "ape",
+    "slots": {
+      "mode": "ape"
+    },
+    "options": {
+      "off": "oguehápe"
+    }
+  },
+  "x": {
+    "label": "x"
+  },
+  "y": {
+    "label": "y"
+  },
+  "heading": {
+    "label": "rumbo"
+  },
+  "pen-up": {
+    "label": "ehupi haiha"
+  },
+  "pen-down": {
+    "label": "emboguejy haiha"
+  },
+  "set-pen-size": {
+    "label": "emoĩ haiha",
+    "slots": {
+      "size": "jakatuha"
+    }
+  },
+  "set-color": {
+    "label": "embo sa’y",
+    "slots": {
+      "color": "sa’y"
+    }
+  },
+  "set-shade": {
+    "label": "emo ã",
+    "slots": {
+      "shade": "ã"
+    }
+  },
+  "set-grey": {
+    "label": "embo hungy",
+    "slots": {
+      "grey": "hungy"
+    }
+  },
+  "fill": {
+    "label": "myenyhe"
+  },
+  "hollow-line": {
+    "label": "rysýi emyenyhe ýre"
+  },
+  "set-font": {
+    "label": "emoĩ fuente",
+    "slots": {
+      "font": "fuente"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "haipyre",
+      "size": "jakatuha"
+    }
+  },
+  "color": {
+    "label": "sa’y"
+  },
+  "shade": {
+    "label": "ã"
+  },
+  "grey": {
+    "label": "hungy"
+  },
+  "pen-size": {
+    "label": "jakatuha haiha"
+  }
+}

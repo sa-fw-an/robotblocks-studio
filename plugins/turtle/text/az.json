@@ -1,0 +1,134 @@
+{
+  "palettes": {
+    "graphics": "Qrafika",
+    "pen": "Qələm"
+  },
+  "forward": {
+    "label": "irəli get",
+    "slots": {
+      "steps": "pillələr"
+    }
+  },
+  "back": {
+    "label": "geri get",
+    "slots": {
+      "steps": "pillələr"
+    }
+  },
+  "set-xy": {
+    "label": "xy təyin et",
+    "slots": {
+      "x": "x koordinatı",
+      "y": "y koordinatı"
+    }
+  },
+  "arc": {
+    "label": "qövs",
+    "slots": {
+      "angle": "bucaq",
+      "radius": "radius"
+    }
+  },
+  "bezier": {
+    "label": "bezier",
+    "slots": {
+      "x": "x koordinatı",
+      "y": "y koordinatı"
+    }
+  },
+  "control-point-1": {
+    "label": "idarəetmə nöqtəsi 1",
+    "slots": {
+      "x": "x koordinatı",
+      "y": "y koordinatı"
+    }
+  },
+  "control-point-2": {
+    "label": "idarəetmə nöqtəsi 2",
+    "slots": {
+      "x": "x koordinatı",
+      "y": "y koordinatı"
+    }
+  },
+  "clear": {
+    "label": "Təmizlə"
+  },
+  "wrap": {
+    "label": "ekran sərhədindən keçid",
+    "slots": {
+      "mode": "ekran sərhədindən keçid"
+    },
+    "options": {
+      "off": "sönülü"
+    }
+  },
+  "x": {
+    "label": "x koordinatı"
+  },
+  "y": {
+    "label": "y koordinatı"
+  },
+  "heading": {
+    "label": "istiqamət"
+  },
+  "pen-up": {
+    "label": "Qələmi qaldır"
+  },
+  "pen-down": {
+    "label": "Qələmi endir"
+  },
+  "set-pen-size": {
+    "label": "Qələmin ölçüsünü təyin et",
+    "slots": {
+      "size": "Ölçü"
+    }
+  },
+  "set-color": {
+    "label": "Rəngi təyin et",
+    "slots": {
+      "color": "rəng"
+    }
+  },
+  "set-shade": {
+    "label": "Çaları təyin et",
+    "slots": {
+      "shade": "çalar"
+    }
+  },
+  "set-grey": {
+    "label": "Bozluğu təyin et",
+    "slots": {
+      "grey": "boz"
+    }
+  },
+  "fill": {
+    "label": "Doldur"
+  },
+  "hollow-line": {
+    "label": "içi boş xətt"
+  },
+  "set-font": {
+    "label": "Şrifti təyin et",
+    "slots": {
+      "font": "şrift"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "mətn",
+      "size": "Ölçü"
+    }
+  },
+  "color": {
+    "label": "rəng"
+  },
+  "shade": {
+    "label": "çalar"
+  },
+  "grey": {
+    "label": "boz"
+  },
+  "pen-size": {
+    "label": "qələmin ölçüsü"
+  }
+}

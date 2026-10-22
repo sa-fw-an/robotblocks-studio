@@ -1,0 +1,122 @@
+{
+  "palettes": {
+    "graphics": "Eserese",
+    "pen": "Pen"
+  },
+  "set-xy": {
+    "label": "set xy",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "arc": {
+    "label": "aak",
+    "slots": {
+      "angle": "n'akuku",
+      "radius": "okirikiri"
+    }
+  },
+  "bezier": {
+    "label": "bezier",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-1": {
+    "label": "ebe njikwa 1",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-2": {
+    "label": "ebe njikwa 2",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "clear": {
+    "label": "Kpochapụ"
+  },
+  "wrap": {
+    "label": "kechie",
+    "slots": {
+      "mode": "kechie"
+    },
+    "options": {
+      "off": "gbanyụọ"
+    }
+  },
+  "x": {
+    "label": "x"
+  },
+  "y": {
+    "label": "y"
+  },
+  "heading": {
+    "label": "isiokwu"
+  },
+  "pen-up": {
+    "label": "pen elu"
+  },
+  "pen-down": {
+    "label": "pen ala"
+  },
+  "set-pen-size": {
+    "label": "set pen size",
+    "slots": {
+      "size": "size"
+    }
+  },
+  "set-color": {
+    "label": "set agba",
+    "slots": {
+      "color": "agba"
+    }
+  },
+  "set-shade": {
+    "label": "set ndo",
+    "slots": {
+      "shade": "ndo"
+    }
+  },
+  "set-grey": {
+    "label": "set isi awọ",
+    "slots": {
+      "grey": "isi awọ"
+    }
+  },
+  "fill": {
+    "label": "imeju"
+  },
+  "hollow-line": {
+    "label": "oghere ogbara"
+  },
+  "set-font": {
+    "label": "ịtọ font",
+    "slots": {
+      "font": "font"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "ederede",
+      "size": "size"
+    }
+  },
+  "color": {
+    "label": "agba"
+  },
+  "shade": {
+    "label": "ndo"
+  },
+  "grey": {
+    "label": "isi awọ"
+  },
+  "pen-size": {
+    "label": "pen size"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "access": {
+    "shapes": {
+      "start": "啟動"
+    },
+    "types": {
+      "number": "數字",
+      "text": "文字"
+    }
+  },
+  "window": {
+    "spaces": {
+      "toolbar": "工具列",
+      "workspace": "工作空間",
+      "status": "地位"
+    },
+    "undo": "撤銷",
+    "play": "玩",
+    "stop": "停止",
+    "pause": "暫停",
+    "project": {
+      "newProject": "新專案",
+      "myProjects": "我的項目…",
+      "shortcuts": "鍵盤快速鍵"
+    },
+    "shortcuts": {
+      "title": "鍵盤快速鍵",
+      "rows": {
+        "play": {
+          "action": "玩"
+        },
+        "undo": {
+          "action": "撤銷"
+        },
+        "chooseSpot": {
+          "keys": "方向鍵"
+        }
+      }
+    },
+    "languageName": "繁體中文",
+    "direction": "ltr"
+  },
+  "storage": {
+    "myProjects": "我的項目",
+    "newProject": "新專案",
+    "delete": "刪除",
+    "save": "節省",
+    "cancel": "取消"
+  },
+  "editor": {
+    "file": "文件",
+    "close": "關閉",
+    "restore": "恢復",
+    "zoomIn": "放大",
+    "zoomOut": "縮小",
+    "help": "幫助",
+    "delete": "刪除",
+    "paste": "貼上",
+    "undo": "撤銷"
+  }
+}

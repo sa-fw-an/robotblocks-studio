@@ -1,0 +1,68 @@
+{
+  "palettes": {
+    "drum": "Tambour"
+  },
+  "sounds": {
+    "snare": "caisse claire",
+    "tom": "tom-tom",
+    "floor-tom": "tom de sol",
+    "cup-drum": "tambour en coupe",
+    "darbuka-drum": "darbouka",
+    "taiko": "taiko",
+    "hi-hat": "charleston",
+    "ride-bell": "cloche ride",
+    "cow-bell": "cloche de vache",
+    "triangle-bell": "triangle",
+    "finger-cymbals": "cymbalettes",
+    "chime": "carillon",
+    "gong": "gong",
+    "clang": "cliquetis",
+    "crash": "crash",
+    "bottle": "bouteille",
+    "clap": "claquement",
+    "slap": "claque",
+    "splash": "éclaboussure",
+    "bubbles": "bulles",
+    "raindrop": "goutte de pluie",
+    "cat": "chat",
+    "cricket": "grillon",
+    "dog": "chien",
+    "duck": "cane"
+  },
+  "play-drum": {
+    "label": "tambour",
+    "slots": {
+      "drum": "tambour"
+    }
+  },
+  "set-drum": {
+    "label": "définir le tambour",
+    "slots": {
+      "drum": "tambour"
+    }
+  },
+  "play-effect": {
+    "label": "effet sonore",
+    "slots": {
+      "effect": "effet"
+    }
+  },
+  "play-noise": {
+    "label": "bruit",
+    "slots": {
+      "noise": "bruit"
+    },
+    "options": {
+      "white-noise": "bruit blanc",
+      "pink-noise": "bruit rose",
+      "brown-noise": "bruit brun"
+    }
+  },
+  "set-drum-volume": {
+    "label": "régler le volume du tambour",
+    "slots": {
+      "drum": "tambour",
+      "volume": "volume"
+    }
+  }
+}

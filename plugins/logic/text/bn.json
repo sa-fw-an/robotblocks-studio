@@ -1,0 +1,165 @@
+{
+  "title": "যুক্তি",
+  "palettes": {
+    "flow": "প্রবাহ",
+    "action": "অ্যাকশন",
+    "boxes": "বাক্স",
+    "number": "সংখ্যা",
+    "boolean": "বুলিয়ান",
+    "extras": "অতিরিক্ত"
+  },
+  "forever": {
+    "label": "চিরদিন"
+  },
+  "if-else": {
+    "mouths": {
+      "then": "then",
+      "else": "else"
+    }
+  },
+  "switch": {
+    "label": "সুইচ",
+    "slots": {
+      "value": "মান"
+    }
+  },
+  "case": {
+    "label": "মামলা",
+    "slots": {
+      "value": "মান"
+    }
+  },
+  "default": {
+    "label": "ডিফল্ট"
+  },
+  "stop": {
+    "label": "থামুন"
+  },
+  "start": {
+    "label": "শুরু করো",
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "action": {
+    "label": "অ্যাকশন",
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "do": {
+    "label": "করতে",
+    "slots": {
+      "name": "নাম",
+      "inputs": "ইনপুট"
+    }
+  },
+  "calc": {
+    "label": "গণনা করা",
+    "slots": {
+      "name": "নাম",
+      "inputs": "ইনপুট"
+    }
+  },
+  "input": {
+    "label": "ইনপুট",
+    "slots": {
+      "number": "সংখ্যা"
+    }
+  },
+  "return": {
+    "label": "ফিরে",
+    "slots": {
+      "value": "মান"
+    }
+  },
+  "when-i-receive": {
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "broadcast": {
+    "label": "সম্প্রচার",
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "broadcast-and-wait": {
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "set": {
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "get": {
+    "label": "বাক্স",
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "change-by": {
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "sqrt": {
+    "label": "sqrt",
+    "slots": {
+      "value": "সংখ্যা"
+    }
+  },
+  "abs": {
+    "label": "abs",
+    "slots": {
+      "value": "সংখ্যা"
+    }
+  },
+  "negative": {
+    "slots": {
+      "value": "সংখ্যা"
+    }
+  },
+  "round-down": {
+    "label": "int",
+    "slots": {
+      "value": "সংখ্যা"
+    }
+  },
+  "not": {
+    "label": "NOT",
+    "slots": {
+      "value": "মান"
+    }
+  },
+  "yes-no": {
+    "slots": {
+      "value": "মান"
+    }
+  },
+  "print": {
+    "label": "মুদ্রণ করো",
+    "slots": {
+      "value": "মান"
+    }
+  },
+  "comment": {
+    "label": "মন্তব্য",
+    "slots": {
+      "text": "টেক্সট"
+    }
+  },
+  "as-fraction": {
+    "slots": {
+      "value": "সংখ্যা"
+    }
+  },
+  "to-letter": {
+    "label": "ASCII-এর কাছে",
+    "slots": {
+      "value": "সংখ্যা"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "access": {
+    "shapes": {
+      "start": "प्रारंभ"
+    },
+    "types": {
+      "number": "संख्या",
+      "text": "पाठ"
+    }
+  },
+  "window": {
+    "spaces": {
+      "toolbar": "उपकरण पट्टी",
+      "workspace": "कार्यस्थान",
+      "status": "स्थिति"
+    },
+    "undo": "पूर्ववत् करें",
+    "play": "बजाएं",
+    "project": {
+      "newProject": "नया काम",
+      "myProjects": "मेरी परियोजनाएं…",
+      "shortcuts": "कीबोर्ड शॉर्टकट्स"
+    },
+    "shortcuts": {
+      "title": "कीबोर्ड शॉर्टकट्स",
+      "rows": {
+        "play": {
+          "action": "बजाएं"
+        },
+        "undo": {
+          "action": "पूर्ववत् करें"
+        },
+        "chooseSpot": {
+          "keys": "ऐरो कुंजी"
+        }
+      }
+    },
+    "languageName": "हिन्दी",
+    "direction": "ltr"
+  },
+  "storage": {
+    "myProjects": "मेरी परियोजनाएं",
+    "newProject": "नया काम",
+    "delete": "हटाएं",
+    "save": "सहेजें",
+    "cancel": "रद्द करें"
+  },
+  "editor": {
+    "file": "फाइल",
+    "close": "बंद करें",
+    "restore": "पुनर्स्थापित करें",
+    "zoomIn": "ज़ूम इन",
+    "zoomOut": "ज़ूम आउट",
+    "help": "मदद",
+    "duplicate": "डुप्लीकेट",
+    "copy": "नक़ल",
+    "delete": "हटाएं",
+    "paste": "चिपकाएँ",
+    "undo": "पूर्ववत् करें"
+  }
+}

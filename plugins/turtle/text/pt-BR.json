@@ -1,0 +1,122 @@
+{
+  "palettes": {
+    "graphics": "Gráficos",
+    "pen": "Caneta"
+  },
+  "set-xy": {
+    "label": "definir xy",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "arc": {
+    "label": "arc",
+    "slots": {
+      "angle": "ângulo",
+      "radius": "raio"
+    }
+  },
+  "bezier": {
+    "label": "bezier",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-1": {
+    "label": "ponto de controle 1",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-2": {
+    "label": "ponto de controle 2",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "clear": {
+    "label": "Limpar"
+  },
+  "wrap": {
+    "label": "envoltório",
+    "slots": {
+      "mode": "envoltório"
+    },
+    "options": {
+      "off": "desligado"
+    }
+  },
+  "x": {
+    "label": "x"
+  },
+  "y": {
+    "label": "y"
+  },
+  "heading": {
+    "label": "rumo"
+  },
+  "pen-up": {
+    "label": "levantar caneta"
+  },
+  "pen-down": {
+    "label": "baixar caneta"
+  },
+  "set-pen-size": {
+    "label": "definir largura do traço da caneta",
+    "slots": {
+      "size": "tamanho"
+    }
+  },
+  "set-color": {
+    "label": "definir cor",
+    "slots": {
+      "color": "cor"
+    }
+  },
+  "set-shade": {
+    "label": "definir sombra",
+    "slots": {
+      "shade": "sombra"
+    }
+  },
+  "set-grey": {
+    "label": "definir cinza",
+    "slots": {
+      "grey": "cinza"
+    }
+  },
+  "fill": {
+    "label": "preencher"
+  },
+  "hollow-line": {
+    "label": "linha oca"
+  },
+  "set-font": {
+    "label": "definir fonte",
+    "slots": {
+      "font": "fonte"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "texto",
+      "size": "tamanho"
+    }
+  },
+  "color": {
+    "label": "cor"
+  },
+  "shade": {
+    "label": "sombra"
+  },
+  "grey": {
+    "label": "cinza"
+  },
+  "pen-size": {
+    "label": "largura do traço da caneta"
+  }
+}

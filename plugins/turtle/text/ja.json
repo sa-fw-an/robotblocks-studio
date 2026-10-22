@@ -1,0 +1,134 @@
+{
+  "palettes": {
+    "graphics": "ネズミの動き",
+    "pen": "ペン"
+  },
+  "forward": {
+    "label": "前へ進む",
+    "slots": {
+      "steps": "手順"
+    }
+  },
+  "back": {
+    "label": "後ろへ進む",
+    "slots": {
+      "steps": "手順"
+    }
+  },
+  "set-xy": {
+    "label": "指定ざひょうにいどう",
+    "slots": {
+      "x": "xざひょう（よこ）",
+      "y": "yざひょう（たて）"
+    }
+  },
+  "arc": {
+    "label": "円をえがいていどう",
+    "slots": {
+      "angle": "角度",
+      "radius": "半径"
+    }
+  },
+  "bezier": {
+    "label": "ベジェ曲線",
+    "slots": {
+      "x": "xざひょう（よこ）",
+      "y": "yざひょう（たて）"
+    }
+  },
+  "control-point-1": {
+    "label": "コントロール点１",
+    "slots": {
+      "x": "xざひょう（よこ）",
+      "y": "yざひょう（たて）"
+    }
+  },
+  "control-point-2": {
+    "label": "コントロール点２",
+    "slots": {
+      "x": "xざひょう（よこ）",
+      "y": "yざひょう（たて）"
+    }
+  },
+  "clear": {
+    "label": "もとにもどす"
+  },
+  "wrap": {
+    "label": "巻きつける",
+    "slots": {
+      "mode": "巻きつける"
+    },
+    "options": {
+      "off": "オフ"
+    }
+  },
+  "x": {
+    "label": "xざひょう（よこ）"
+  },
+  "y": {
+    "label": "yざひょう（たて）"
+  },
+  "heading": {
+    "label": "向き（ネズミ）"
+  },
+  "pen-up": {
+    "label": "ペンを上げる"
+  },
+  "pen-down": {
+    "label": "ペンを下ろす"
+  },
+  "set-pen-size": {
+    "label": "太さをせってい",
+    "slots": {
+      "size": "大きさ"
+    }
+  },
+  "set-color": {
+    "label": "色をせってい",
+    "slots": {
+      "color": "いろ"
+    }
+  },
+  "set-shade": {
+    "label": "色のこさをせってい",
+    "slots": {
+      "shade": "シェード"
+    }
+  },
+  "set-grey": {
+    "label": "灰色を設定",
+    "slots": {
+      "grey": "灰色"
+    }
+  },
+  "fill": {
+    "label": "ぬりつぶす"
+  },
+  "hollow-line": {
+    "label": "（中空の）線"
+  },
+  "set-font": {
+    "label": "フォントの設定",
+    "slots": {
+      "font": "フォント"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "文字そざい",
+      "size": "大きさ"
+    }
+  },
+  "color": {
+    "label": "いろ"
+  },
+  "shade": {
+    "label": "シェード"
+  },
+  "grey": {
+    "label": "灰色"
+  },
+  "pen-size": {
+    "label": "ペンの大きさ"
+  }
+}

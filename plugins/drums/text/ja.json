@@ -1,0 +1,70 @@
+{
+  "palettes": {
+    "drum": "ドラム"
+  },
+  "sounds": {
+    "kick": "キックドラム",
+    "snare": "スネアドラム",
+    "tom": "タムタム",
+    "floor-tom": "フロアタム",
+    "bass-drum": "バスドラム",
+    "cup-drum": "カップドラム",
+    "darbuka-drum": "ダブカドラム",
+    "taiko": "太鼓",
+    "hi-hat": "ハイハット",
+    "ride-bell": "ライドベル",
+    "cow-bell": "カウベル",
+    "triangle-bell": "トライアングル",
+    "finger-cymbals": "フィンガーシンバル",
+    "chime": "チャイム",
+    "gong": "ドラ",
+    "clang": "カチャカチャ",
+    "crash": "クラッシュ",
+    "bottle": "空きびん",
+    "clap": "てびょうし",
+    "slap": "ピシャリ",
+    "splash": "しぶき",
+    "bubbles": "あわ",
+    "raindrop": "雨のしずく",
+    "cat": "ねこ",
+    "cricket": "こおろぎ",
+    "dog": "いぬ",
+    "duck": "あひる"
+  },
+  "play-drum": {
+    "label": "ドラム",
+    "slots": {
+      "drum": "ドラム"
+    }
+  },
+  "set-drum": {
+    "label": "ドラムをせってい",
+    "slots": {
+      "drum": "ドラム"
+    }
+  },
+  "play-effect": {
+    "label": "こうかおん",
+    "slots": {
+      "effect": "こうかおん"
+    }
+  },
+  "play-noise": {
+    "label": "ノイズ",
+    "slots": {
+      "noise": "ノイズ"
+    },
+    "options": {
+      "white-noise": "ホワイトノイズ",
+      "pink-noise": "ピンクノイズ",
+      "brown-noise": "ブラウンノイズ"
+    }
+  },
+  "set-drum-volume": {
+    "label": "ドラムの音量をせってい",
+    "slots": {
+      "drum": "ドラム",
+      "volume": "音量"
+    }
+  }
+}

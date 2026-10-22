@@ -1,0 +1,63 @@
+{
+  "settings": {
+    "background": {
+      "white": "สีขาว",
+      "grey": "เทา",
+      "black": "สีดำ",
+      "red": "สีแดง",
+      "orange": "สีส้ม",
+      "yellow": "สีเหลือง",
+      "green": "สีเขียว",
+      "blue": "สีฟ้า",
+      "purple": "สีม่วง"
+    }
+  },
+  "picker": {
+    "label": "สี",
+    "shade": "เฉดสี",
+    "grey": "เทา",
+    "colors": {
+      "red": "สีแดง",
+      "orange": "สีส้ม",
+      "yellow": "สีเหลือง",
+      "green": "สีเขียว",
+      "blue": "สีฟ้า",
+      "purple": "สีม่วง"
+    }
+  },
+  "set-background": {
+    "label": "พื้นหลัง",
+    "slots": {
+      "color": "สี"
+    }
+  },
+  "show-grid": {
+    "slots": {
+      "grid": "กริด"
+    },
+    "options": {
+      "none": "ไม่มี",
+      "cartesian": "คาร์ทีเซียน",
+      "polar": "ขั้วโลก"
+    }
+  },
+  "scroll": {
+    "label": "เลื่อน xy",
+    "slots": {
+      "x": "แกน x",
+      "y": "แกน y"
+    }
+  },
+  "left": {
+    "label": "ซ้าย"
+  },
+  "right": {
+    "label": "ขวา"
+  },
+  "width": {
+    "label": "ความกว้าง"
+  },
+  "height": {
+    "label": "ความสูง"
+  }
+}

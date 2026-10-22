@@ -1,0 +1,562 @@
+{
+  "title": "সঙ্গীত",
+  "palettes": {
+    "rhythm": "ছন্দ",
+    "meter": "মিটার",
+    "pitch": "পিচ",
+    "intervals": "বিরতি",
+    "tone": "স্বর",
+    "ornament": "অলঙ্কার",
+    "volume": "আয়তন"
+  },
+  "settings": {
+    "tempo": {
+      "label": "গতি"
+    },
+    "meter": {
+      "label": "মিটার"
+    },
+    "key": {
+      "label": "চাবি"
+    },
+    "mode": {
+      "label": "মোড",
+      "major": "প্রধান",
+      "minor": "নাবালক",
+      "dorian": "ডরিয়ান",
+      "phrygian": "ফ্রিজিয়ান",
+      "lydian": "লিডিয়ান",
+      "mixolydian": "মিক্সোলিডিয়ান",
+      "locrian": "locrian",
+      "ionian": "আয়নীয়",
+      "aeolian": "বায়বীয়",
+      "harmonic-major": "সুরেলা প্রধান",
+      "natural-minor": "প্রাকৃতিক নাবালক",
+      "harmonic-minor": "হারমোনিক মাইনর",
+      "melodic-minor": "সুরেলা নাবালক",
+      "jazz-minor": "জ্যাজ মাইনর",
+      "arabic": "আরবি",
+      "byzantine": "বাইজেন্টাইন",
+      "enigmatic": "রহস্যময়",
+      "ethiopian": "ইথিওপিয়ান",
+      "geez": "গিজ",
+      "hindu": "হিন্দু",
+      "hungarian": "হাঙ্গেরিয়ান",
+      "maqam": "মাকাম",
+      "romanian-minor": "রোমানীয় নাবালক",
+      "spanish-gypsy": "স্প্যানিশ জিপসি",
+      "octatonic": "অক্টোনিক",
+      "spanish": "স্প্যানিশ",
+      "bebop": "বেবপ",
+      "diminished": "হ্রাস",
+      "algerian": "আলজেরিয়ান",
+      "chromatic": "রঙিন",
+      "minor-blues": "ছোট ব্লুজ",
+      "major-blues": "প্রধান ব্লুজ",
+      "whole-tone": "পুরো টোন",
+      "minor-pentatonic": "ক্ষুদ্র পেন্টাটোনিক",
+      "major-pentatonic": "প্রধান pentatonic",
+      "chinese": "চীনা",
+      "egyptian": "মিশরীয়",
+      "hirajoshi": "হিরাজোশি",
+      "in": "মধ্যে",
+      "minyo": "বিবাহিত",
+      "fibonacci": "ফিবোনাচি",
+      "custom": "কাস্টম"
+    },
+    "instrument": {
+      "label": "যন্ত্র"
+    },
+    "movable-do": {
+      "label": "অস্থাবর ডু"
+    },
+    "temperament": {
+      "label": "স্বভাব",
+      "just": "শুধু স্বর",
+      "pythagorean": "পিথাগোরিয়ান",
+      "custom": "কাস্টম"
+    }
+  },
+  "pitch-wheel": {
+    "label": "পিচ",
+    "name": "নাম",
+    "octave": "অষ্টক"
+  },
+  "note-value-wheel": {
+    "label": "নোট মান",
+    "note": "নোট",
+    "triplet": "triplet"
+  },
+  "note": {
+    "label": "নোট",
+    "slots": {
+      "value": "মান"
+    }
+  },
+  "rest": {
+    "label": "বিশ্রাম"
+  },
+  "tie": {
+    "label": "টাই"
+  },
+  "note-value": {
+    "label": "নোট মান"
+  },
+  "set-tempo": {
+    "slots": {
+      "bpm": "প্রতি মিনিটে বীট",
+      "beat-value": "বীট মান"
+    }
+  },
+  "master-tempo": {
+    "slots": {
+      "bpm": "প্রতি মিনিটে বীট",
+      "beat-value": "বীট মান"
+    }
+  },
+  "set-meter": {
+    "slots": {
+      "value": "বীট মান"
+    }
+  },
+  "on-every-beat": {
+    "label": "প্রতিটি বীট করতে",
+    "slots": {
+      "action": "অ্যাকশন"
+    }
+  },
+  "on-every-note": {
+    "label": "প্রতিটি নোটে করবেন",
+    "slots": {
+      "action": "অ্যাকশন"
+    }
+  },
+  "beat-count": {
+    "label": "বীট গণনা"
+  },
+  "notes-played": {
+    "label": "নোট খেলা",
+    "slots": {
+      "value": "মান"
+    }
+  },
+  "whole-notes-played": {
+    "label": "পুরো নোট খেলা"
+  },
+  "pitch": {
+    "label": "পিচ",
+    "slots": {
+      "pitch": "পিচ"
+    }
+  },
+  "pitch-number": {
+    "label": "পিচ নম্বর",
+    "slots": {
+      "number": "সংখ্যা"
+    }
+  },
+  "hertz": {
+    "label": "হার্টজ",
+    "slots": {
+      "hz": "হার্টজ"
+    }
+  },
+  "sharp": {
+    "label": "তীক্ষ্ণ ♯"
+  },
+  "flat": {
+    "label": "সমতল ♭"
+  },
+  "current-pitch": {
+    "label": "বর্তমান পিচ"
+  },
+  "pitch-as": {
+    "slots": {
+      "pitch": "পিচ"
+    },
+    "options": {
+      "hertz": "হার্টজ",
+      "pitch-number": "পিচ নম্বর",
+      "alphabet": "বর্ণমালা",
+      "letter-class": "চিঠি ক্লাস",
+      "pitch-class": "পিচ ক্লাস",
+      "scalar-class": "স্কেলার ক্লাস",
+      "scale-degree": "স্কেল ডিগ্রী",
+      "nth-degree": "nম ডিগ্রী",
+      "staff-y": "সেখানে কর্মীরা",
+      "pitch-to-color": "রঙ থেকে পিচ",
+      "pitch-to-shade": "ছায়ায় পিচ"
+    }
+  },
+  "set-key": {
+    "label": "সেট কী",
+    "slots": {
+      "key": "চাবি",
+      "mode": "মোড"
+    },
+    "options": {
+      "major": "প্রধান",
+      "minor": "নাবালক",
+      "dorian": "ডরিয়ান",
+      "phrygian": "ফ্রিজিয়ান",
+      "lydian": "লিডিয়ান",
+      "mixolydian": "মিক্সোলিডিয়ান",
+      "locrian": "locrian",
+      "ionian": "আয়নীয়",
+      "aeolian": "বায়বীয়",
+      "harmonic-major": "সুরেলা প্রধান",
+      "natural-minor": "প্রাকৃতিক নাবালক",
+      "harmonic-minor": "হারমোনিক মাইনর",
+      "melodic-minor": "সুরেলা নাবালক",
+      "jazz-minor": "জ্যাজ মাইনর",
+      "arabic": "আরবি",
+      "byzantine": "বাইজেন্টাইন",
+      "enigmatic": "রহস্যময়",
+      "ethiopian": "ইথিওপিয়ান",
+      "geez": "গিজ",
+      "hindu": "হিন্দু",
+      "hungarian": "হাঙ্গেরিয়ান",
+      "maqam": "মাকাম",
+      "romanian-minor": "রোমানীয় নাবালক",
+      "spanish-gypsy": "স্প্যানিশ জিপসি",
+      "octatonic": "অক্টোনিক",
+      "spanish": "স্প্যানিশ",
+      "bebop": "বেবপ",
+      "diminished": "হ্রাস",
+      "algerian": "আলজেরিয়ান",
+      "chromatic": "রঙিন",
+      "minor-blues": "ছোট ব্লুজ",
+      "major-blues": "প্রধান ব্লুজ",
+      "whole-tone": "পুরো টোন",
+      "minor-pentatonic": "ক্ষুদ্র পেন্টাটোনিক",
+      "major-pentatonic": "প্রধান pentatonic",
+      "chinese": "চীনা",
+      "egyptian": "মিশরীয়",
+      "hirajoshi": "হিরাজোশি",
+      "in": "মধ্যে",
+      "minyo": "বিবাহিত",
+      "fibonacci": "ফিবোনাচি",
+      "custom": "কাস্টম"
+    }
+  },
+  "set-instrument": {
+    "label": "সেট যন্ত্র",
+    "slots": {
+      "instrument": "যন্ত্র"
+    }
+  },
+  "vibrato": {
+    "label": "ভাইব্রেটো",
+    "slots": {
+      "intensity": "তীব্রতা",
+      "rate": "হার"
+    }
+  },
+  "set-volume": {
+    "slots": {
+      "volume": "আয়তন"
+    }
+  },
+  "set-master-volume": {
+    "label": "মাস্টার ভলিউম সেট করুন",
+    "slots": {
+      "volume": "আয়তন"
+    }
+  },
+  "swing": {
+    "slots": {
+      "value": "নোট মান"
+    }
+  },
+  "tuplet": {
+    "label": "টুপলেট",
+    "slots": {
+      "value": "মান"
+    }
+  },
+  "rhythm": {
+    "label": "ছন্দ",
+    "slots": {
+      "count": "নোট সংখ্যা",
+      "value": "নোট মান"
+    }
+  },
+  "backward": {
+    "label": "পশ্চাদপদ"
+  },
+  "neighbour": {
+    "slots": {
+      "value": "নোট মান"
+    }
+  },
+  "staccato-factor": {
+    "label": "স্ট্যাক্যাটো ফ্যাক্টর"
+  },
+  "slur-factor": {
+    "label": "স্লার ফ্যাক্টর"
+  },
+  "set-default-instrument": {
+    "label": "ডিফল্ট যন্ত্র সেট করুন",
+    "slots": {
+      "instrument": "যন্ত্র"
+    }
+  },
+  "harmonic": {
+    "label": "সুরেলা",
+    "slots": {
+      "harmonic": "সুরেলা"
+    }
+  },
+  "tremolo": {
+    "slots": {
+      "depth": "গভীরতা"
+    }
+  },
+  "chorus": {
+    "slots": {
+      "delay": "বিলম্ব (এমএস)",
+      "depth": "গভীরতা"
+    }
+  },
+  "phaser": {
+    "slots": {
+      "octaves": "অষ্টক",
+      "base": "বেস ফ্রিকোয়েন্সি"
+    }
+  },
+  "scale-degree": {
+    "slots": {
+      "octave": "অষ্টক"
+    }
+  },
+  "nth-modal-pitch": {
+    "label": "nম মডেল পিচ",
+    "slots": {
+      "number": "সংখ্যা",
+      "octave": "অষ্টক"
+    }
+  },
+  "accidental": {
+    "label": "আকস্মিক",
+    "slots": {
+      "accidental": "আকস্মিক"
+    },
+    "options": {
+      "natural": "প্রাকৃতিক ♮",
+      "sharp": "তীক্ষ্ণ ♯",
+      "flat": "সমতল ♭",
+      "double-sharp": "ডবল ধারালো 𝄪",
+      "double-flat": "ডবল ফ্ল্যাট 𝄫"
+    }
+  },
+  "ratio-transpose": {
+    "label": "অনুপাত দ্বারা স্থানান্তর",
+    "slots": {
+      "ratio": "অনুপাত"
+    }
+  },
+  "set-octave": {
+    "slots": {
+      "octaves": "অষ্টক"
+    }
+  },
+  "invert": {
+    "slots": {
+      "pitch": "পিচ"
+    },
+    "options": {
+      "even": "এমনকি",
+      "odd": "অদ্ভুত",
+      "scalar": "স্কেলার"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "সেট পিচ নম্বর অফসেট",
+    "slots": {
+      "pitch": "পিচ"
+    }
+  },
+  "number-to-pitch": {
+    "label": "পিচ নম্বর",
+    "slots": {
+      "number": "সংখ্যা"
+    }
+  },
+  "number-to-octave": {
+    "label": "অষ্টক থেকে সংখ্যা",
+    "slots": {
+      "number": "সংখ্যা"
+    }
+  },
+  "y-to-pitch": {
+    "label": "y পিচ করতে",
+    "slots": {
+      "y": "y"
+    }
+  },
+  "pitch-to-hertz": {
+    "slots": {
+      "pitch": "পিচ"
+    }
+  },
+  "delta-pitch": {
+    "label": "পিচ পরিবর্তন"
+  },
+  "consonant-step-up": {
+    "label": "স্কেলার ধাপ আপ"
+  },
+  "consonant-step-down": {
+    "label": "স্কেলার ধাপ নিচে"
+  },
+  "define-mode": {
+    "label": "মোড সংজ্ঞায়িত করুন",
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "ratio-interval": {
+    "label": "অনুপাতের ব্যবধান",
+    "slots": {
+      "ratio": "অনুপাত"
+    }
+  },
+  "chord": {
+    "label": "জ্যা",
+    "slots": {
+      "chord": "জ্যা"
+    },
+    "options": {
+      "major": "প্রধান",
+      "minor": "নাবালক",
+      "augmented": "বর্ধিত",
+      "diminished": "হ্রাস",
+      "major-seventh": "প্রধান 7 ম",
+      "minor-seventh": "ছোট 7ম",
+      "dominant-seventh": "প্রভাবশালী 7 তম",
+      "minor-major-seventh": "মাইনর-মেজর ৭ম",
+      "half-diminished-seventh": "অর্ধ-হ্রাস 7ম"
+    }
+  },
+  "arpeggio": {
+    "label": "arpeggio",
+    "slots": {
+      "chord": "জ্যা"
+    },
+    "options": {
+      "major": "প্রধান",
+      "minor": "নাবালক",
+      "augmented": "বর্ধিত",
+      "diminished": "হ্রাস",
+      "major-seventh": "প্রধান 7 ম",
+      "minor-seventh": "ছোট 7ম",
+      "dominant-seventh": "প্রভাবশালী 7 তম",
+      "minor-major-seventh": "মাইনর-মেজর ৭ম",
+      "half-diminished-seventh": "অর্ধ-হ্রাস 7ম"
+    }
+  },
+  "doubly": {
+    "label": "দ্বিগুণ",
+    "slots": {
+      "interval": "ব্যবধান"
+    }
+  },
+  "set-temperament": {
+    "slots": {
+      "temperament": "স্বভাব"
+    },
+    "options": {
+      "just": "শুধু স্বর",
+      "pythagorean": "পিথাগোরিয়ান",
+      "custom": "কাস্টম"
+    }
+  },
+  "key": {
+    "label": "বর্তমান কী"
+  },
+  "current-mode": {
+    "label": "বর্তমান মোড"
+  },
+  "mode-length": {
+    "label": "মোড দৈর্ঘ্য"
+  },
+  "interval-number": {
+    "label": "ব্যবধান সংখ্যা"
+  },
+  "current-interval": {
+    "label": "বর্তমান ব্যবধান"
+  },
+  "temperament-length": {
+    "label": "মেজাজের দৈর্ঘ্য"
+  },
+  "bar-count": {
+    "label": "পরিমাপ গণনা"
+  },
+  "on-strong-beat": {
+    "label": "শক্তিশালী বীট উপর",
+    "slots": {
+      "beat": "বীট",
+      "action": "করতে"
+    }
+  },
+  "on-weak-beat": {
+    "label": "দুর্বল বীট উপর না",
+    "slots": {
+      "action": "অ্যাকশন"
+    }
+  },
+  "tempo-for": {
+    "slots": {
+      "bpm": "প্রতি মিনিটে বীট",
+      "beat-value": "বীট মান"
+    }
+  },
+  "tempo": {
+    "label": "গতি"
+  },
+  "beat-factor": {
+    "label": "বীট ফ্যাক্টর"
+  },
+  "current-meter": {
+    "label": "বর্তমান মিটার"
+  },
+  "set-instrument-volume": {
+    "label": "সিন্থ ভলিউম সেট করুন",
+    "slots": {
+      "instrument": "যন্ত্র",
+      "volume": "আয়তন"
+    }
+  },
+  "volume": {
+    "label": "মাস্টার ভলিউম"
+  },
+  "instrument-volume": {
+    "label": "synth ভলিউম",
+    "slots": {
+      "instrument": "যন্ত্র"
+    }
+  },
+  "semitone-neighbour": {
+    "slots": {
+      "value": "মান"
+    }
+  },
+  "simple-tuplet": {
+    "slots": {
+      "value": "মান"
+    }
+  },
+  "scalar-delta-pitch": {
+    "label": "পিচে স্কেলার পরিবর্তন"
+  },
+  "interval-name": {
+    "label": "ব্যবধান",
+    "slots": {
+      "interval": "ব্যবধান"
+    },
+    "options": {
+      "whole-tone": "পুরো টোন",
+      "diminished-octave": "হ্রাসপ্রাপ্ত অষ্টক",
+      "octave": "অষ্টক"
+    }
+  }
+}

@@ -1,0 +1,561 @@
+{
+  "title": "موسیقی",
+  "palettes": {
+    "rhythm": "تال",
+    "meter": "میٹر",
+    "pitch": "پچ",
+    "intervals": "وقفے وقفے",
+    "tone": "سر",
+    "ornament": "زیور",
+    "volume": "حجم"
+  },
+  "settings": {
+    "tempo": {
+      "label": "ٹیمپو"
+    },
+    "meter": {
+      "label": "میٹر"
+    },
+    "key": {
+      "label": "کلید"
+    },
+    "mode": {
+      "label": "موڈ",
+      "major": "بڑا",
+      "minor": "معمولی",
+      "dorian": "ڈورین",
+      "phrygian": "فریگین",
+      "lydian": "لڈیان",
+      "mixolydian": "مکسولیڈین",
+      "locrian": "لوکرین",
+      "ionian": "آئن",
+      "aeolian": "ایولین",
+      "harmonic-major": "ہارمونک میجر",
+      "natural-minor": "قدرتی معمولی",
+      "harmonic-minor": "ہارمونک معمولی",
+      "melodic-minor": "میلوڈک معمولی",
+      "jazz-minor": "جاز معمولی",
+      "arabic": "عربی",
+      "byzantine": "بازنطینی",
+      "enigmatic": "خفیہ",
+      "ethiopian": "ایتھوپیا",
+      "geez": "گیز",
+      "hindu": "ہندو",
+      "hungarian": "ہنگری",
+      "maqam": "مام",
+      "romanian-minor": "رومن معمولی",
+      "spanish-gypsy": "ہسپانوی خانہ بدوش",
+      "octatonic": "آکٹٹونک",
+      "spanish": "ہسپانوی",
+      "bebop": "بیپ",
+      "diminished": "کم",
+      "algerian": "الجزائر",
+      "chromatic": "رنگین",
+      "minor-blues": "معمولی بلیوز",
+      "major-blues": "بڑے بلیوز",
+      "whole-tone": "پورا لہجہ",
+      "minor-pentatonic": "معمولی پینٹاٹونک",
+      "major-pentatonic": "اہم پینٹاٹونک",
+      "chinese": "چینی",
+      "egyptian": "مصری",
+      "hirajoshi": "ہیرجوشی",
+      "in": "میں",
+      "minyo": "منیو",
+      "fibonacci": "فبونیکی",
+      "custom": "کسٹم"
+    },
+    "instrument": {
+      "label": "آلہ"
+    },
+    "movable-do": {
+      "label": "متحرک کریں"
+    },
+    "temperament": {
+      "label": "مزاج",
+      "just": "صرف بدیہی",
+      "pythagorean": "پائیٹاگورین",
+      "custom": "کسٹم"
+    }
+  },
+  "pitch-wheel": {
+    "label": "پچ",
+    "name": "نام",
+    "octave": "آکٹیو"
+  },
+  "note-value-wheel": {
+    "label": "نوٹ ویلیو",
+    "note": "نوٹ",
+    "triplet": "ٹرپلٹ"
+  },
+  "note": {
+    "label": "نوٹ",
+    "slots": {
+      "value": "قدر"
+    }
+  },
+  "rest": {
+    "label": "آرام کرو"
+  },
+  "tie": {
+    "label": "ٹائی"
+  },
+  "note-value": {
+    "label": "نوٹ ویلیو"
+  },
+  "set-tempo": {
+    "slots": {
+      "bpm": "فی منٹ دھڑکتا ہے",
+      "beat-value": "بیٹ ویلیو"
+    }
+  },
+  "master-tempo": {
+    "slots": {
+      "bpm": "فی منٹ دھڑکتا ہے",
+      "beat-value": "بیٹ ویلیو"
+    }
+  },
+  "set-meter": {
+    "slots": {
+      "value": "بیٹ ویلیو"
+    }
+  },
+  "on-every-beat": {
+    "label": "ہر بیٹ پر کرو",
+    "slots": {
+      "action": "کارروائی"
+    }
+  },
+  "on-every-note": {
+    "label": "ہر نوٹ پر کرتے ہیں",
+    "slots": {
+      "action": "کارروائی"
+    }
+  },
+  "beat-count": {
+    "label": "بیٹ گنتی"
+  },
+  "notes-played": {
+    "label": "نوٹ کھیلے گئے",
+    "slots": {
+      "value": "قدر"
+    }
+  },
+  "whole-notes-played": {
+    "label": "پورے نوٹ کھیلے گئے"
+  },
+  "pitch": {
+    "label": "پچ",
+    "slots": {
+      "pitch": "پچ"
+    }
+  },
+  "pitch-number": {
+    "label": "پچ نمبر",
+    "slots": {
+      "number": "نمبر"
+    }
+  },
+  "hertz": {
+    "label": "ہرٹز",
+    "slots": {
+      "hz": "ہرٹز"
+    }
+  },
+  "sharp": {
+    "label": "تیز ♯"
+  },
+  "flat": {
+    "label": "فلیٹ ♭"
+  },
+  "current-pitch": {
+    "label": "موجودہ پچ"
+  },
+  "pitch-as": {
+    "slots": {
+      "pitch": "پچ"
+    },
+    "options": {
+      "hertz": "ہرٹز",
+      "pitch-number": "پچ نمبر",
+      "alphabet": "حروف تہجی",
+      "letter-class": "خط کی کلاس",
+      "pitch-class": "پچ کلاس",
+      "scalar-class": "اسکیلر کلاس",
+      "scale-degree": "پیمانے کی ڈگری",
+      "nth-degree": "نویں ڈگری",
+      "staff-y": "عملہ",
+      "pitch-to-color": "رنگ پر پچ",
+      "pitch-to-shade": "سایہ کرنے کے لئے پچ"
+    }
+  },
+  "set-key": {
+    "label": "سیٹ کلید",
+    "slots": {
+      "key": "کلید",
+      "mode": "موڈ"
+    },
+    "options": {
+      "major": "بڑا",
+      "minor": "معمولی",
+      "dorian": "ڈورین",
+      "phrygian": "فریگین",
+      "lydian": "لڈیان",
+      "mixolydian": "مکسولیڈین",
+      "locrian": "لوکرین",
+      "ionian": "آئن",
+      "aeolian": "ایولین",
+      "harmonic-major": "ہارمونک میجر",
+      "natural-minor": "قدرتی معمولی",
+      "harmonic-minor": "ہارمونک معمولی",
+      "melodic-minor": "میلوڈک معمولی",
+      "jazz-minor": "جاز معمولی",
+      "arabic": "عربی",
+      "byzantine": "بازنطینی",
+      "enigmatic": "خفیہ",
+      "ethiopian": "ایتھوپیا",
+      "geez": "گیز",
+      "hindu": "ہندو",
+      "hungarian": "ہنگری",
+      "maqam": "مام",
+      "romanian-minor": "رومن معمولی",
+      "spanish-gypsy": "ہسپانوی خانہ بدوش",
+      "octatonic": "آکٹٹونک",
+      "spanish": "ہسپانوی",
+      "bebop": "بیپ",
+      "diminished": "کم",
+      "algerian": "الجزائر",
+      "chromatic": "رنگین",
+      "minor-blues": "معمولی بلیوز",
+      "major-blues": "بڑے بلیوز",
+      "whole-tone": "پورا لہجہ",
+      "minor-pentatonic": "معمولی پینٹاٹونک",
+      "major-pentatonic": "اہم پینٹاٹونک",
+      "chinese": "چینی",
+      "egyptian": "مصری",
+      "hirajoshi": "ہیرجوشی",
+      "in": "میں",
+      "minyo": "منیو",
+      "fibonacci": "فبونیکی",
+      "custom": "کسٹم"
+    }
+  },
+  "set-instrument": {
+    "label": "آلہ مقرر کریں",
+    "slots": {
+      "instrument": "آلہ"
+    }
+  },
+  "vibrato": {
+    "label": "وائبراٹو",
+    "slots": {
+      "intensity": "شدت",
+      "rate": "شرح"
+    }
+  },
+  "set-volume": {
+    "slots": {
+      "volume": "حجم"
+    }
+  },
+  "set-master-volume": {
+    "label": "ماسٹر حجم مقرر کریں",
+    "slots": {
+      "volume": "حجم"
+    }
+  },
+  "swing": {
+    "slots": {
+      "value": "نوٹ ویلیو"
+    }
+  },
+  "tuplet": {
+    "label": "ٹیپلیٹ",
+    "slots": {
+      "value": "قدر"
+    }
+  },
+  "rhythm": {
+    "label": "تال",
+    "slots": {
+      "count": "نوٹ کی تعداد",
+      "value": "نوٹ ویلیو"
+    }
+  },
+  "backward": {
+    "label": "پسماندہ"
+  },
+  "neighbour": {
+    "slots": {
+      "value": "نوٹ ویلیو"
+    }
+  },
+  "staccato-factor": {
+    "label": "اسٹیکاٹو عنصر"
+  },
+  "slur-factor": {
+    "label": "سلور عنصر"
+  },
+  "set-default-instrument": {
+    "label": "پہلے سے طے شدہ آلہ مقرر کریں",
+    "slots": {
+      "instrument": "آلہ"
+    }
+  },
+  "harmonic": {
+    "label": "ہارمونک",
+    "slots": {
+      "harmonic": "ہارمونک"
+    }
+  },
+  "tremolo": {
+    "slots": {
+      "depth": "گہرائی"
+    }
+  },
+  "chorus": {
+    "slots": {
+      "delay": "تاخیر (MS)",
+      "depth": "گہرائی"
+    }
+  },
+  "phaser": {
+    "slots": {
+      "octaves": "آکٹیو",
+      "base": "بنیادی تعدد"
+    }
+  },
+  "scale-degree": {
+    "slots": {
+      "octave": "آکٹیو"
+    }
+  },
+  "nth-modal-pitch": {
+    "label": "نویں موڈل پچ",
+    "slots": {
+      "number": "نمبر",
+      "octave": "آکٹیو"
+    }
+  },
+  "accidental": {
+    "label": "حادثاتی",
+    "slots": {
+      "accidental": "حادثاتی"
+    },
+    "options": {
+      "natural": "قدرتی ♮",
+      "sharp": "تیز ♯",
+      "flat": "فلیٹ ♭",
+      "double-sharp": "ڈبل تیز 𝄪",
+      "double-flat": "ڈبل فلیٹ 𝄫"
+    }
+  },
+  "ratio-transpose": {
+    "label": "تناسب کی طرف سے منتقل",
+    "slots": {
+      "ratio": "تناسب"
+    }
+  },
+  "set-octave": {
+    "slots": {
+      "octaves": "آکٹیو"
+    }
+  },
+  "invert": {
+    "slots": {
+      "pitch": "پچ"
+    },
+    "options": {
+      "odd": "عجیب",
+      "scalar": "اسکیلر"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "سیٹ پچ نمبر آفسیٹ",
+    "slots": {
+      "pitch": "پچ"
+    }
+  },
+  "number-to-pitch": {
+    "label": "پچ کرنے کے لئے نمبر",
+    "slots": {
+      "number": "نمبر"
+    }
+  },
+  "number-to-octave": {
+    "label": "نمبر سے آکٹیو",
+    "slots": {
+      "number": "نمبر"
+    }
+  },
+  "y-to-pitch": {
+    "label": "y پچ کرنے کے لئے",
+    "slots": {
+      "y": "y"
+    }
+  },
+  "pitch-to-hertz": {
+    "slots": {
+      "pitch": "پچ"
+    }
+  },
+  "delta-pitch": {
+    "label": "پچ میں تبدیلی"
+  },
+  "consonant-step-up": {
+    "label": "اسکیلر قدم بڑھائیں"
+  },
+  "consonant-step-down": {
+    "label": "اسکیلر قدم نیچے"
+  },
+  "define-mode": {
+    "label": "وضع کی وضاحت کریں",
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "ratio-interval": {
+    "label": "تناسب کا وقفہ",
+    "slots": {
+      "ratio": "تناسب"
+    }
+  },
+  "chord": {
+    "label": "راگ",
+    "slots": {
+      "chord": "راگ"
+    },
+    "options": {
+      "major": "بڑا",
+      "minor": "معمولی",
+      "augmented": "بڑھا ہوا",
+      "diminished": "کم",
+      "major-seventh": "اہم 7 واں",
+      "minor-seventh": "معمولی 7 واں",
+      "dominant-seventh": "غالب 7 واں",
+      "minor-major-seventh": "معمولی میجر 7 واں",
+      "half-diminished-seventh": "نصف جہتی 7 ویں"
+    }
+  },
+  "arpeggio": {
+    "label": "آرپیجیو",
+    "slots": {
+      "chord": "راگ"
+    },
+    "options": {
+      "major": "بڑا",
+      "minor": "معمولی",
+      "augmented": "بڑھا ہوا",
+      "diminished": "کم",
+      "major-seventh": "اہم 7 واں",
+      "minor-seventh": "معمولی 7 واں",
+      "dominant-seventh": "غالب 7 واں",
+      "minor-major-seventh": "معمولی میجر 7 واں",
+      "half-diminished-seventh": "نصف جہتی 7 ویں"
+    }
+  },
+  "doubly": {
+    "label": "دوگنا",
+    "slots": {
+      "interval": "وقفہ وقفہ"
+    }
+  },
+  "set-temperament": {
+    "slots": {
+      "temperament": "مزاج"
+    },
+    "options": {
+      "just": "صرف بدیہی",
+      "pythagorean": "پائیٹاگورین",
+      "custom": "کسٹم"
+    }
+  },
+  "key": {
+    "label": "موجودہ کلید"
+  },
+  "current-mode": {
+    "label": "موجودہ موڈ"
+  },
+  "mode-length": {
+    "label": "موڈ کی لمبائی"
+  },
+  "interval-number": {
+    "label": "وقفہ نمبر"
+  },
+  "current-interval": {
+    "label": "موجودہ وقفہ"
+  },
+  "temperament-length": {
+    "label": "مزاج کی لمبائی"
+  },
+  "bar-count": {
+    "label": "پیمائش گنتی"
+  },
+  "on-strong-beat": {
+    "label": "مضبوط شکست پر",
+    "slots": {
+      "beat": "مارو",
+      "action": "کرو"
+    }
+  },
+  "on-weak-beat": {
+    "label": "کمزور بیٹ پر",
+    "slots": {
+      "action": "کارروائی"
+    }
+  },
+  "tempo-for": {
+    "slots": {
+      "bpm": "فی منٹ دھڑکتا ہے",
+      "beat-value": "بیٹ ویلیو"
+    }
+  },
+  "tempo": {
+    "label": "ٹیمپو"
+  },
+  "beat-factor": {
+    "label": "شکست عنصر"
+  },
+  "current-meter": {
+    "label": "موجودہ میٹر"
+  },
+  "set-instrument-volume": {
+    "label": "synth حجم مقرر کریں",
+    "slots": {
+      "instrument": "آلہ",
+      "volume": "حجم"
+    }
+  },
+  "volume": {
+    "label": "ماسٹر حجم"
+  },
+  "instrument-volume": {
+    "label": "synth حجم",
+    "slots": {
+      "instrument": "آلہ"
+    }
+  },
+  "semitone-neighbour": {
+    "slots": {
+      "value": "قدر"
+    }
+  },
+  "simple-tuplet": {
+    "slots": {
+      "value": "قدر"
+    }
+  },
+  "scalar-delta-pitch": {
+    "label": "پچ میں اسکیلر تبدیلی"
+  },
+  "interval-name": {
+    "label": "وقفہ وقفہ",
+    "slots": {
+      "interval": "وقفہ وقفہ"
+    },
+    "options": {
+      "whole-tone": "پورا لہجہ",
+      "diminished-octave": "متحرک آکٹیو",
+      "octave": "آکٹیو"
+    }
+  }
+}

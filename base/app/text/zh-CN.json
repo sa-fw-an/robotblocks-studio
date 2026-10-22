@@ -1,0 +1,61 @@
+{
+  "access": {
+    "shapes": {
+      "start": "开始"
+    },
+    "types": {
+      "number": "數字",
+      "text": "文本."
+    }
+  },
+  "window": {
+    "spaces": {
+      "toolbar": "工具栏",
+      "workspace": "工作空间",
+      "status": "状态"
+    },
+    "undo": "撤销",
+    "play": "播放",
+    "stop": "停止",
+    "pause": "暂停",
+    "project": {
+      "newProject": "新项目",
+      "myProjects": "我的项目…",
+      "shortcuts": "键盘快捷键"
+    },
+    "shortcuts": {
+      "title": "键盘快捷键",
+      "rows": {
+        "play": {
+          "action": "播放"
+        },
+        "undo": {
+          "action": "撤销"
+        },
+        "chooseSpot": {
+          "keys": "方向键"
+        }
+      }
+    },
+    "languageName": "简体中文",
+    "direction": "ltr"
+  },
+  "storage": {
+    "myProjects": "我的项目",
+    "newProject": "新项目",
+    "delete": "删除",
+    "save": "保存",
+    "cancel": "取消"
+  },
+  "editor": {
+    "file": "文件",
+    "close": "关闭",
+    "restore": "恢复",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "help": "幫助",
+    "delete": "删除",
+    "paste": "貼上",
+    "undo": "撤销"
+  }
+}

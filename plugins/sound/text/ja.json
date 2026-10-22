@@ -1,0 +1,42 @@
+{
+  "picker": {
+    "label": "楽器",
+    "instruments": "楽器"
+  },
+  "instruments": {
+    "electronic-synth": "シンセサイザー",
+    "piano": "ピアノ",
+    "harmonium": "ハルモニウム",
+    "celeste": "セレスタ",
+    "violin": "バイオリン",
+    "viola": "ビオラ",
+    "cello": "チェロ",
+    "double-bass": "ダブルベース",
+    "guitar": "ギター",
+    "acoustic-guitar": "アコースティック",
+    "electric-guitar": "エレキギター",
+    "bass": "コントラバス",
+    "banjo": "バンジョー",
+    "mandolin": "マンドリン",
+    "sitar": "シタール",
+    "koto": "こと",
+    "dulcimer": "ダルシマー",
+    "flute": "フルート",
+    "clarinet": "クラリネット",
+    "saxophone": "サクソフォン",
+    "oboe": "オーボエ",
+    "bassoon": "バスーン",
+    "trumpet": "トランペット",
+    "trombone": "トロンボーン",
+    "tuba": "チューバ",
+    "xylophone": "木琴",
+    "vibraphone": "鉄琴",
+    "sine": "サイン波",
+    "square": "四角の波",
+    "triangle": "三角の波",
+    "sawtooth": "ぎざぎざの波",
+    "am": "AM シンセ",
+    "fm": "FM シンセ",
+    "duo": "シーケンサー込みシンセ"
+  }
+}

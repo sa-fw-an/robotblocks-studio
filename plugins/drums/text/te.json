@@ -1,0 +1,70 @@
+{
+  "palettes": {
+    "drum": "డ్రమ్"
+  },
+  "sounds": {
+    "kick": "కిక్ డ్రమ్",
+    "snare": "స్నేర్ డ్రమ్",
+    "tom": "టామ్ టామ్",
+    "floor-tom": "ఫ్లోర్ టామ్",
+    "bass-drum": "బాస్ డ్రమ్",
+    "cup-drum": "కప్ డ్రం",
+    "darbuka-drum": "డార్బుకా డ్రం",
+    "taiko": "టైకో",
+    "hi-hat": "హై హ్యాట్",
+    "ride-bell": "రైడ్ బెల్",
+    "cow-bell": "కౌ బెల్",
+    "triangle-bell": "ట్రయాంగిల్ బెల్",
+    "finger-cymbals": "ఫింగర్ సింబల్స్",
+    "chime": "చైమ్",
+    "gong": "గాంగ్",
+    "clang": "క్లాంగ్",
+    "crash": "క్రాష్",
+    "bottle": "బాటిల్",
+    "clap": "క్లాప్",
+    "slap": "స్లాప్",
+    "splash": "స్ప్లాష్",
+    "bubbles": "బబుల్స్",
+    "raindrop": "రెయిండ్రాప్",
+    "cat": "క్యాట్",
+    "cricket": "క్రికెట్",
+    "dog": "డాగ్",
+    "duck": "డక్"
+  },
+  "play-drum": {
+    "label": "డ్రమ్",
+    "slots": {
+      "drum": "డ్రమ్"
+    }
+  },
+  "set-drum": {
+    "label": "ప్లేబ్యాక్కు ప్రస్తుత డ్రమ్ ధ్వనిని సెట్ చేయండి",
+    "slots": {
+      "drum": "డ్రమ్"
+    }
+  },
+  "play-effect": {
+    "label": "ధ్వని ప్రభావం",
+    "slots": {
+      "effect": "ప్రభావం"
+    }
+  },
+  "play-noise": {
+    "label": "నాయిజ్",
+    "slots": {
+      "noise": "నాయిజ్"
+    },
+    "options": {
+      "white-noise": "వైట్ నాయిజ్",
+      "pink-noise": "పింక్ నాయిస్",
+      "brown-noise": "బ్రౌన్ నాయిస్"
+    }
+  },
+  "set-drum-volume": {
+    "label": "డ్రం వాల్యూమ్ ను సెట్ చేయండి",
+    "slots": {
+      "drum": "డ్రమ్",
+      "volume": "శబ్దపరిమాణం"
+    }
+  }
+}

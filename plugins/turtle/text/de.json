@@ -1,0 +1,122 @@
+{
+  "palettes": {
+    "graphics": "Grafik",
+    "pen": "Stift"
+  },
+  "set-xy": {
+    "label": "Setze xy",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "arc": {
+    "label": "Kreisbogen",
+    "slots": {
+      "angle": "Winkel",
+      "radius": "Radius"
+    }
+  },
+  "bezier": {
+    "label": "Bezier",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-1": {
+    "label": "Kontrollpunkt 1",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-2": {
+    "label": "Kontrollpunkt 2",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "clear": {
+    "label": "Klar"
+  },
+  "wrap": {
+    "label": "wickeln",
+    "slots": {
+      "mode": "wickeln"
+    },
+    "options": {
+      "off": "aus"
+    }
+  },
+  "x": {
+    "label": "x"
+  },
+  "y": {
+    "label": "y"
+  },
+  "heading": {
+    "label": "Richtung"
+  },
+  "pen-up": {
+    "label": "Stift aus"
+  },
+  "pen-down": {
+    "label": "Stift an"
+  },
+  "set-pen-size": {
+    "label": "Setze Stiftdicke",
+    "slots": {
+      "size": "Größe"
+    }
+  },
+  "set-color": {
+    "label": "Setze Farbe",
+    "slots": {
+      "color": "Farbe"
+    }
+  },
+  "set-shade": {
+    "label": "Setze Schattierung",
+    "slots": {
+      "shade": "Schattierung"
+    }
+  },
+  "set-grey": {
+    "label": "Intensität bestimmen",
+    "slots": {
+      "grey": "grau"
+    }
+  },
+  "fill": {
+    "label": "Füllen"
+  },
+  "hollow-line": {
+    "label": "Bogen"
+  },
+  "set-font": {
+    "label": "Schriftart",
+    "slots": {
+      "font": "Schriftart"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "Text",
+      "size": "Größe"
+    }
+  },
+  "color": {
+    "label": "Farbe"
+  },
+  "shade": {
+    "label": "Schattierung"
+  },
+  "grey": {
+    "label": "grau"
+  },
+  "pen-size": {
+    "label": "Stiftdicke"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "palettes": {
+    "graphics": "圖形",
+    "pen": "筆"
+  },
+  "set-xy": {
+    "label": "指定座標",
+    "slots": {
+      "x": "X座標",
+      "y": "Y座標"
+    }
+  },
+  "arc": {
+    "label": "弧度",
+    "slots": {
+      "angle": "角度",
+      "radius": "半徑"
+    }
+  },
+  "bezier": {
+    "label": "貝塞爾",
+    "slots": {
+      "x": "X座標",
+      "y": "Y座標"
+    }
+  },
+  "control-point-1": {
+    "label": "控制點1",
+    "slots": {
+      "x": "X座標",
+      "y": "Y座標"
+    }
+  },
+  "control-point-2": {
+    "label": "控制點2",
+    "slots": {
+      "x": "X座標",
+      "y": "Y座標"
+    }
+  },
+  "clear": {
+    "label": "清除"
+  },
+  "wrap": {
+    "label": "裹",
+    "slots": {
+      "mode": "裹"
+    },
+    "options": {
+      "off": "離開"
+    }
+  },
+  "x": {
+    "label": "X座標"
+  },
+  "y": {
+    "label": "Y座標"
+  },
+  "heading": {
+    "label": "方向"
+  },
+  "pen-up": {
+    "label": "提筆"
+  },
+  "pen-down": {
+    "label": "落筆"
+  },
+  "set-pen-size": {
+    "label": "設定畫筆大小",
+    "slots": {
+      "size": "尺寸"
+    }
+  },
+  "set-color": {
+    "label": "設定線條顏色",
+    "slots": {
+      "color": "顏色"
+    }
+  },
+  "set-shade": {
+    "label": "設定填滿顏色",
+    "slots": {
+      "shade": "形狀"
+    }
+  },
+  "set-grey": {
+    "label": "設定灰色",
+    "slots": {
+      "grey": "灰色的"
+    }
+  },
+  "fill": {
+    "label": "充滿"
+  },
+  "hollow-line": {
+    "label": "空心線"
+  },
+  "set-font": {
+    "label": "設定字體",
+    "slots": {
+      "font": "字體"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "文字",
+      "size": "尺寸"
+    }
+  },
+  "color": {
+    "label": "顏色"
+  },
+  "shade": {
+    "label": "形狀"
+  },
+  "grey": {
+    "label": "灰色的"
+  },
+  "pen-size": {
+    "label": "畫筆大小"
+  }
+}

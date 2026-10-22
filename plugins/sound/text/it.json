@@ -1,0 +1,42 @@
+{
+  "picker": {
+    "label": "Strumento",
+    "instruments": "Strumento"
+  },
+  "instruments": {
+    "electronic-synth": "sintetizzatore elettronico",
+    "piano": "pianoforte",
+    "harmonium": "armonio",
+    "celeste": "celeste",
+    "violin": "violino",
+    "viola": "viola",
+    "cello": "violoncello",
+    "double-bass": "contrabbasso",
+    "guitar": "chitarra",
+    "acoustic-guitar": "chitarra acustica",
+    "electric-guitar": "chitarra elettrica",
+    "bass": "basso",
+    "banjo": "banjo",
+    "mandolin": "mandolino",
+    "sitar": "sitar",
+    "koto": "koto",
+    "dulcimer": "dulcimer",
+    "flute": "flauto",
+    "clarinet": "clarinetto",
+    "saxophone": "sassofono",
+    "oboe": "oboe",
+    "bassoon": "al basso",
+    "trumpet": "tromba",
+    "trombone": "trombone",
+    "tuba": "tuba",
+    "xylophone": "xilofono",
+    "vibraphone": "vibrafono",
+    "sine": "seno",
+    "square": "piazza",
+    "triangle": "triangolo",
+    "sawtooth": "a dente di sega",
+    "am": "Sintetizzatore AM",
+    "fm": "Sintetizzatore FM",
+    "duo": "duo sintetizzatore"
+  }
+}

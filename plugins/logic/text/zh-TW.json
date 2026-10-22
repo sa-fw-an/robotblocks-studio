@@ -1,0 +1,165 @@
+{
+  "title": "邏輯",
+  "palettes": {
+    "flow": "流動",
+    "action": "動作",
+    "boxes": "盒子",
+    "number": "數字",
+    "boolean": "布林值",
+    "extras": "額外的"
+  },
+  "forever": {
+    "label": "持續執行"
+  },
+  "if-else": {
+    "mouths": {
+      "then": "則",
+      "else": "否則"
+    }
+  },
+  "switch": {
+    "label": "轉變",
+    "slots": {
+      "value": "值"
+    }
+  },
+  "case": {
+    "label": "案件",
+    "slots": {
+      "value": "值"
+    }
+  },
+  "default": {
+    "label": "預設"
+  },
+  "stop": {
+    "label": "停止"
+  },
+  "start": {
+    "label": "啟動",
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "action": {
+    "label": "動作",
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "do": {
+    "label": "做",
+    "slots": {
+      "name": "姓名",
+      "inputs": "輸入"
+    }
+  },
+  "calc": {
+    "label": "計算",
+    "slots": {
+      "name": "姓名",
+      "inputs": "輸入"
+    }
+  },
+  "input": {
+    "label": "輸入",
+    "slots": {
+      "number": "數字"
+    }
+  },
+  "return": {
+    "label": "返回",
+    "slots": {
+      "value": "值"
+    }
+  },
+  "when-i-receive": {
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "broadcast": {
+    "label": "pod送",
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "broadcast-and-wait": {
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "set": {
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "get": {
+    "label": "方塊",
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "change-by": {
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "sqrt": {
+    "label": "開方",
+    "slots": {
+      "value": "數字"
+    }
+  },
+  "abs": {
+    "label": "腹肌",
+    "slots": {
+      "value": "數字"
+    }
+  },
+  "negative": {
+    "slots": {
+      "value": "數字"
+    }
+  },
+  "round-down": {
+    "label": "整數",
+    "slots": {
+      "value": "數字"
+    }
+  },
+  "not": {
+    "label": "否",
+    "slots": {
+      "value": "值"
+    }
+  },
+  "yes-no": {
+    "slots": {
+      "value": "值"
+    }
+  },
+  "print": {
+    "label": "顯示",
+    "slots": {
+      "value": "值"
+    }
+  },
+  "comment": {
+    "label": "註記",
+    "slots": {
+      "text": "文字"
+    }
+  },
+  "as-fraction": {
+    "slots": {
+      "value": "數字"
+    }
+  },
+  "to-letter": {
+    "label": "轉為 ASCII",
+    "slots": {
+      "value": "數字"
+    }
+  }
+}

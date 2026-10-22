@@ -1,0 +1,165 @@
+{
+  "title": "ตรรกะ",
+  "palettes": {
+    "flow": "ความคล่องตัว",
+    "action": "การกระทำ",
+    "boxes": "กล่อง",
+    "number": "ตัวเลข",
+    "boolean": "บูลีน",
+    "extras": "เพิ่มเติม"
+  },
+  "forever": {
+    "label": "ตลอดไป"
+  },
+  "if-else": {
+    "mouths": {
+      "then": "แล้ว",
+      "else": "ไม่งั้นให้ทำ"
+    }
+  },
+  "switch": {
+    "label": "สวิตช์",
+    "slots": {
+      "value": "ค่า"
+    }
+  },
+  "case": {
+    "label": "กรณี",
+    "slots": {
+      "value": "ค่า"
+    }
+  },
+  "default": {
+    "label": "ค่าเริ่มต้น"
+  },
+  "stop": {
+    "label": "หยุด"
+  },
+  "start": {
+    "label": "เริ่ม",
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "action": {
+    "label": "การกระทำ",
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "do": {
+    "label": "ทำ",
+    "slots": {
+      "name": "ชื่อ",
+      "inputs": "ป้อนข้อมูล"
+    }
+  },
+  "calc": {
+    "label": "คำนวณ",
+    "slots": {
+      "name": "ชื่อ",
+      "inputs": "ป้อนข้อมูล"
+    }
+  },
+  "input": {
+    "label": "ป้อนข้อมูล",
+    "slots": {
+      "number": "ตัวเลข"
+    }
+  },
+  "return": {
+    "label": "กลับ",
+    "slots": {
+      "value": "ค่า"
+    }
+  },
+  "when-i-receive": {
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "broadcast": {
+    "label": "ถ่ายทอด",
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "broadcast-and-wait": {
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "set": {
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "get": {
+    "label": "กล่อง",
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "change-by": {
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "sqrt": {
+    "label": "จำนวนรากกำลังสอง",
+    "slots": {
+      "value": "ตัวเลข"
+    }
+  },
+  "abs": {
+    "label": "หน้าท้อง",
+    "slots": {
+      "value": "ตัวเลข"
+    }
+  },
+  "negative": {
+    "slots": {
+      "value": "ตัวเลข"
+    }
+  },
+  "round-down": {
+    "label": "ภายใน",
+    "slots": {
+      "value": "ตัวเลข"
+    }
+  },
+  "not": {
+    "label": "ไม่",
+    "slots": {
+      "value": "ค่า"
+    }
+  },
+  "yes-no": {
+    "slots": {
+      "value": "ค่า"
+    }
+  },
+  "print": {
+    "label": "งานพิมพ์",
+    "slots": {
+      "value": "ค่า"
+    }
+  },
+  "comment": {
+    "label": "หมายเหตุ",
+    "slots": {
+      "text": "ถ้ดไป"
+    }
+  },
+  "as-fraction": {
+    "slots": {
+      "value": "ตัวเลข"
+    }
+  },
+  "to-letter": {
+    "label": "เป็น ASCII",
+    "slots": {
+      "value": "ตัวเลข"
+    }
+  }
+}

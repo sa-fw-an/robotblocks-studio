@@ -1,0 +1,42 @@
+{
+  "picker": {
+    "label": "వాయిద్యం",
+    "instruments": "వాయిద్యం"
+  },
+  "instruments": {
+    "electronic-synth": "ఎలక్ట్రానిక్ సింత్",
+    "piano": "పియానో",
+    "harmonium": "హార్మోనియం",
+    "celeste": "సెలెస్ట్",
+    "violin": "వయలిన్",
+    "viola": "వాయలా",
+    "cello": "సెల్లో",
+    "double-bass": "డబుల్ బాస్",
+    "guitar": "గిటార్",
+    "acoustic-guitar": "ఆకస్టిక్ గిటార్",
+    "electric-guitar": "ఎలక్ట్రిక్ గిటార్",
+    "bass": "బేస్",
+    "banjo": "బ్యాంజో",
+    "mandolin": "మాండలిన్",
+    "sitar": "సితార్",
+    "koto": "కోటో",
+    "dulcimer": "డల్సిమర్",
+    "flute": "ఫ్లూట్",
+    "clarinet": "క్లారినెట్",
+    "saxophone": "సాక్సోఫోన్",
+    "oboe": "ఒబో",
+    "bassoon": "బాసూన్",
+    "trumpet": "ట్రంపెట్",
+    "trombone": "ట్రాంబోన్",
+    "tuba": "ట్యూబా",
+    "xylophone": "జ్యానతి",
+    "vibraphone": "వైబ్రఫోన్",
+    "sine": "సైన్",
+    "square": "చదరం",
+    "triangle": "ముక్కోన",
+    "sawtooth": "ముక్కోని",
+    "am": "AM సింథ్",
+    "fm": "FM సింథ్",
+    "duo": "డ్యూవో సింథ్"
+  }
+}

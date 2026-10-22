@@ -1,0 +1,63 @@
+{
+  "settings": {
+    "background": {
+      "white": "白",
+      "grey": "灰色",
+      "black": "黒",
+      "red": "赤",
+      "orange": "オレンジ",
+      "yellow": "黄色",
+      "green": "緑",
+      "blue": "青",
+      "purple": "紫"
+    }
+  },
+  "picker": {
+    "label": "いろ",
+    "shade": "シェード",
+    "grey": "灰色",
+    "colors": {
+      "red": "赤",
+      "orange": "オレンジ",
+      "yellow": "黄色",
+      "green": "緑",
+      "blue": "青",
+      "purple": "紫"
+    }
+  },
+  "set-background": {
+    "label": "背景",
+    "slots": {
+      "color": "いろ"
+    }
+  },
+  "show-grid": {
+    "slots": {
+      "grid": "グリッド"
+    },
+    "options": {
+      "none": "なし",
+      "cartesian": "ほうがん（ざひょう）を表示",
+      "polar": "極座標を表示"
+    }
+  },
+  "scroll": {
+    "label": "カンバスを動かす",
+    "slots": {
+      "x": "xざひょう（よこ）",
+      "y": "yざひょう（たて）"
+    }
+  },
+  "left": {
+    "label": "ざひょうち（左）"
+  },
+  "right": {
+    "label": "ざひょうち（右）"
+  },
+  "width": {
+    "label": "カンバスのよこはば"
+  },
+  "height": {
+    "label": "カンバスのたてはば"
+  }
+}

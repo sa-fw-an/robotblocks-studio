@@ -1,0 +1,63 @@
+{
+  "settings": {
+    "background": {
+      "white": "வெள்ளை",
+      "grey": "சாம்பல்",
+      "black": "கருப்பு",
+      "red": "சிவப்பு",
+      "orange": "ஆரஞ்சு",
+      "yellow": "மஞ்சள்",
+      "green": "பச்சை",
+      "blue": "நீலம்",
+      "purple": "ஊதா"
+    }
+  },
+  "picker": {
+    "label": "நிறம்",
+    "shade": "நிழல்",
+    "grey": "சாம்பல்",
+    "colors": {
+      "red": "சிவப்பு",
+      "orange": "ஆரஞ்சு",
+      "yellow": "மஞ்சள்",
+      "green": "பச்சை",
+      "blue": "நீலம்",
+      "purple": "ஊதா"
+    }
+  },
+  "set-background": {
+    "label": "பின்னணி",
+    "slots": {
+      "color": "நிறம்"
+    }
+  },
+  "show-grid": {
+    "slots": {
+      "grid": "கட்டம்"
+    },
+    "options": {
+      "none": "எதுவும் இல்லை",
+      "cartesian": "கார்டீஷியன்",
+      "polar": "துருவ"
+    }
+  },
+  "scroll": {
+    "label": "xy ஐ உருட்டவும்",
+    "slots": {
+      "x": "எக்ஸ்",
+      "y": "y"
+    }
+  },
+  "left": {
+    "label": "இடது"
+  },
+  "right": {
+    "label": "வலது"
+  },
+  "width": {
+    "label": "அகலம்"
+  },
+  "height": {
+    "label": "உயரம்"
+  }
+}

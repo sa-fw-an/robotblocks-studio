@@ -1,0 +1,63 @@
+{
+  "access": {
+    "shapes": {
+      "start": "スタート"
+    },
+    "types": {
+      "number": "すうち",
+      "text": "文字そざい"
+    }
+  },
+  "window": {
+    "spaces": {
+      "toolbar": "ツールバー",
+      "workspace": "ワークスペース",
+      "status": "実行じょうきょう"
+    },
+    "undo": "１つもどす",
+    "play": "実行",
+    "stop": "停止",
+    "pause": "止める",
+    "project": {
+      "newProject": "新しいプロジェクト",
+      "myProjects": "自分のプロジェクト…",
+      "shortcuts": "キーボードのショートカット"
+    },
+    "shortcuts": {
+      "title": "キーボードのショートカット",
+      "rows": {
+        "play": {
+          "action": "実行"
+        },
+        "undo": {
+          "action": "１つもどす"
+        },
+        "chooseSpot": {
+          "keys": "矢印キー"
+        }
+      }
+    },
+    "languageName": "日本語",
+    "direction": "ltr"
+  },
+  "storage": {
+    "myProjects": "自分のプロジェクト",
+    "newProject": "新しいプロジェクト",
+    "delete": "消す",
+    "save": "保存する",
+    "cancel": "キャンセル"
+  },
+  "editor": {
+    "file": "ファイル",
+    "close": "閉じる",
+    "restore": "すてたブロックをもどす",
+    "zoomIn": "ズームイン",
+    "zoomOut": "ズームアウト",
+    "help": "説明",
+    "duplicate": "複製する",
+    "copy": "コピー",
+    "delete": "消す",
+    "paste": "貼り付け",
+    "undo": "１つもどす"
+  }
+}

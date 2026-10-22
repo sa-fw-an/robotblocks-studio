@@ -10,6 +10,8 @@ const WORDS_FILES = import.meta.glob<PlainObject>(
 );
 
 const MARK = /\{\w+\}/g;
+// Spanish and Arabic were written for this app, so they have every key. The others come from v3 and fall back to English (09 §9.2).
+const COMPLETE_LANGUAGES = ['es', 'ar'];
 
 type Translation = { path: string; words: PlainObject; english: PlainObject };
 
@@ -35,6 +37,9 @@ function marksOf(words: string | undefined): string[] {
 }
 
 const translations = listTranslations();
+const completeTranslations = translations.filter((translation) =>
+  COMPLETE_LANGUAGES.some((language) => translation.path.endsWith(`/${language}.json`)),
+);
 
 test.each(translations)('$path has only keys that English has', (translation) => {
   const englishKeys = new Set(listEntries(translation.english).map(([key]) => key));
@@ -45,7 +50,13 @@ test.each(translations)('$path has only keys that English has', (translation) =>
   expect(extraKeys).toEqual([]);
 });
 
-test.each(translations)('$path has every key that English has', (translation) => {
+test('Spanish and Arabic are checked for every key, in each words folder', () => {
+  expect(completeTranslations).toHaveLength(
+    2 * (Object.keys(WORDS_FILES).length - translations.length),
+  );
+});
+
+test.each(completeTranslations)('$path has every key that English has', (translation) => {
   const keys = new Set(listEntries(translation.words).map(([key]) => key));
   const missingKeys = listEntries(translation.english)
     .map(([key]) => key)
@@ -77,6 +88,27 @@ test.each(translations)('$path names every slot of each block it labels', (trans
 
   expect(unnamed).toEqual([]);
 });
+
+test.each(translations)(
+  '$path gives different words to different choices side by side',
+  (translation) => {
+    const english = new Map(listEntries(translation.english));
+    const parentOf = (key: string) => key.replace(/[^.]+$/, '');
+    const entries = listEntries(translation.words);
+    const shared = entries
+      .filter(([key, words]) =>
+        entries.some(
+          ([otherKey, otherWords]) =>
+            otherWords === words &&
+            parentOf(otherKey) === parentOf(key) &&
+            english.get(otherKey) !== english.get(key),
+        ),
+      )
+      .map(([key]) => key);
+
+    expect(shared).toEqual([]);
+  },
+);
 
 test('every plugin carries a words file for each language the base offers', () => {
   const englishFiles = Object.keys(WORDS_FILES).filter((path) => path.endsWith('/en.json'));

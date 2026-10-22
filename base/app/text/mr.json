@@ -1,0 +1,58 @@
+{
+  "access": {
+    "shapes": {
+      "start": "सुरूवात"
+    },
+    "types": {
+      "number": "संख्या",
+      "text": "मजकूर"
+    }
+  },
+  "window": {
+    "spaces": {
+      "status": "स्थिति"
+    },
+    "undo": "पूर्ववत",
+    "play": "वाजवा",
+    "stop": "थांबवा",
+    "pause": "थांबा",
+    "project": {
+      "newProject": "नवीन प्रकल्प",
+      "myProjects": "माझे प्रकल्प…",
+      "shortcuts": "कीबोर्ड शॉर्टकट."
+    },
+    "shortcuts": {
+      "title": "कीबोर्ड शॉर्टकट.",
+      "rows": {
+        "play": {
+          "action": "वाजवा"
+        },
+        "undo": {
+          "action": "पूर्ववत"
+        }
+      }
+    },
+    "languageName": "मराठी",
+    "direction": "ltr"
+  },
+  "storage": {
+    "myProjects": "माझे प्रकल्प",
+    "newProject": "नवीन प्रकल्प",
+    "delete": "हटवा",
+    "save": "जतन करा",
+    "cancel": "रद्द करा"
+  },
+  "editor": {
+    "file": "फाईल",
+    "close": "बंद करा",
+    "restore": "पुनर्संचयित करा",
+    "zoomIn": "झूम इन",
+    "zoomOut": "झूम आउट",
+    "help": "मदत",
+    "duplicate": "डुप्लिकेट",
+    "copy": "कॉपी",
+    "delete": "हटवा",
+    "paste": "पेस्ट",
+    "undo": "पूर्ववत"
+  }
+}

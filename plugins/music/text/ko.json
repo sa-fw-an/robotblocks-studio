@@ -1,0 +1,562 @@
+{
+  "title": "음악",
+  "palettes": {
+    "rhythm": "박자",
+    "meter": "미터",
+    "pitch": "정점",
+    "intervals": "간격",
+    "tone": "음정",
+    "ornament": "장식",
+    "volume": "용량"
+  },
+  "settings": {
+    "tempo": {
+      "label": "빠르기."
+    },
+    "meter": {
+      "label": "미터"
+    },
+    "key": {
+      "label": "열쇠"
+    },
+    "mode": {
+      "label": "방법",
+      "major": "주요한",
+      "minor": "미성년자",
+      "dorian": "도리스 사람",
+      "phrygian": "프리지아 인",
+      "lydian": "리디안",
+      "mixolydian": "믹솔리디안의",
+      "locrian": "로크리안",
+      "ionian": "이오니아식",
+      "aeolian": "바람의",
+      "harmonic-major": "하모닉 메이저",
+      "natural-minor": "자연미성년자",
+      "harmonic-minor": "하모닉 마이너",
+      "melodic-minor": "멜로디 마이너",
+      "jazz-minor": "재즈 마이너",
+      "arabic": "아라비아 말",
+      "byzantine": "복잡한",
+      "enigmatic": "수수께끼 같은",
+      "ethiopian": "에티오피아 사람",
+      "geez": "이런",
+      "hindu": "힌두 인",
+      "hungarian": "헝가리 인",
+      "maqam": "마캄",
+      "romanian-minor": "루마니아어 미성년자",
+      "spanish-gypsy": "스페인 집시",
+      "octatonic": "옥타닉",
+      "spanish": "스페인 사람",
+      "bebop": "비밥",
+      "diminished": "감소한",
+      "algerian": "알제리의",
+      "chromatic": "반음계의",
+      "minor-blues": "마이너 블루스",
+      "major-blues": "메이저 블루스",
+      "whole-tone": "온음",
+      "minor-pentatonic": "마이너 펜타토닉",
+      "major-pentatonic": "메이저 펜타토닉",
+      "chinese": "중국인",
+      "egyptian": "이집트 사람",
+      "hirajoshi": "히라조시",
+      "in": "~에",
+      "minyo": "기혼",
+      "fibonacci": "피보나치",
+      "custom": "관습"
+    },
+    "instrument": {
+      "label": "기구"
+    },
+    "movable-do": {
+      "label": "움직일 수 있는 마"
+    },
+    "temperament": {
+      "label": "기질",
+      "just": "그냥 억양",
+      "pythagorean": "피타고라스의",
+      "custom": "관습"
+    }
+  },
+  "pitch-wheel": {
+    "label": "정점",
+    "name": "이름",
+    "octave": "옥타브"
+  },
+  "note-value-wheel": {
+    "label": "메모 값",
+    "note": "음표",
+    "triplet": "셋잇단음표"
+  },
+  "note": {
+    "label": "음표",
+    "slots": {
+      "value": "값"
+    }
+  },
+  "rest": {
+    "label": "나머지"
+  },
+  "tie": {
+    "label": "붙임줄"
+  },
+  "note-value": {
+    "label": "음표 값"
+  },
+  "set-tempo": {
+    "slots": {
+      "bpm": "분당 비트.",
+      "beat-value": "비트 가치"
+    }
+  },
+  "master-tempo": {
+    "slots": {
+      "bpm": "분당 비트.",
+      "beat-value": "비트 가치"
+    }
+  },
+  "set-meter": {
+    "slots": {
+      "value": "비트 가치"
+    }
+  },
+  "on-every-beat": {
+    "label": "매 비트마다 해",
+    "slots": {
+      "action": "행동"
+    }
+  },
+  "on-every-note": {
+    "label": "모든 메모에서",
+    "slots": {
+      "action": "행동"
+    }
+  },
+  "beat-count": {
+    "label": "비트 카운트"
+  },
+  "notes-played": {
+    "label": "연주된 음표",
+    "slots": {
+      "value": "값"
+    }
+  },
+  "whole-notes-played": {
+    "label": "전체 음표 연주"
+  },
+  "pitch": {
+    "label": "정점",
+    "slots": {
+      "pitch": "정점"
+    }
+  },
+  "pitch-number": {
+    "label": "피치 번호",
+    "slots": {
+      "number": "숫자"
+    }
+  },
+  "hertz": {
+    "label": "헤르츠",
+    "slots": {
+      "hz": "헤르츠"
+    }
+  },
+  "sharp": {
+    "label": "날카로운 ♯"
+  },
+  "flat": {
+    "label": "평평한 ♭"
+  },
+  "current-pitch": {
+    "label": "현재 피치"
+  },
+  "pitch-as": {
+    "slots": {
+      "pitch": "정점"
+    },
+    "options": {
+      "hertz": "헤르츠",
+      "pitch-number": "피치 번호",
+      "alphabet": "알파벳",
+      "letter-class": "편지 수업",
+      "pitch-class": "피치 수업",
+      "scalar-class": "스칼라 클래스",
+      "scale-degree": "규모 정도",
+      "nth-degree": "n급",
+      "staff-y": "거기 직원",
+      "pitch-to-color": "색상에 맞게 피치",
+      "pitch-to-shade": "그늘에 피치"
+    }
+  },
+  "set-key": {
+    "label": "키 설정",
+    "slots": {
+      "key": "열쇠",
+      "mode": "방법"
+    },
+    "options": {
+      "major": "주요한",
+      "minor": "미성년자",
+      "dorian": "도리스 사람",
+      "phrygian": "프리지아 인",
+      "lydian": "리디안",
+      "mixolydian": "믹솔리디안의",
+      "locrian": "로크리안",
+      "ionian": "이오니아식",
+      "aeolian": "바람의",
+      "harmonic-major": "하모닉 메이저",
+      "natural-minor": "자연미성년자",
+      "harmonic-minor": "하모닉 마이너",
+      "melodic-minor": "멜로디 마이너",
+      "jazz-minor": "재즈 마이너",
+      "arabic": "아라비아 말",
+      "byzantine": "복잡한",
+      "enigmatic": "수수께끼 같은",
+      "ethiopian": "에티오피아 사람",
+      "geez": "이런",
+      "hindu": "힌두 인",
+      "hungarian": "헝가리 인",
+      "maqam": "마캄",
+      "romanian-minor": "루마니아어 미성년자",
+      "spanish-gypsy": "스페인 집시",
+      "octatonic": "옥타닉",
+      "spanish": "스페인 사람",
+      "bebop": "비밥",
+      "diminished": "감소한",
+      "algerian": "알제리의",
+      "chromatic": "반음계의",
+      "minor-blues": "마이너 블루스",
+      "major-blues": "메이저 블루스",
+      "whole-tone": "온음",
+      "minor-pentatonic": "마이너 펜타토닉",
+      "major-pentatonic": "메이저 펜타토닉",
+      "chinese": "중국인",
+      "egyptian": "이집트 사람",
+      "hirajoshi": "히라조시",
+      "in": "~에",
+      "minyo": "기혼",
+      "fibonacci": "피보나치",
+      "custom": "관습"
+    }
+  },
+  "set-instrument": {
+    "label": "악기 세트",
+    "slots": {
+      "instrument": "기구"
+    }
+  },
+  "vibrato": {
+    "label": "비브라토",
+    "slots": {
+      "intensity": "강함",
+      "rate": "비율"
+    }
+  },
+  "set-volume": {
+    "slots": {
+      "volume": "용량"
+    }
+  },
+  "set-master-volume": {
+    "label": "마스터 볼륨 설정",
+    "slots": {
+      "volume": "용량"
+    }
+  },
+  "swing": {
+    "slots": {
+      "value": "음표 값"
+    }
+  },
+  "tuplet": {
+    "label": "작은잎",
+    "slots": {
+      "value": "값"
+    }
+  },
+  "rhythm": {
+    "label": "박자",
+    "slots": {
+      "count": "음표 개수",
+      "value": "음표 값"
+    }
+  },
+  "backward": {
+    "label": "뒤로"
+  },
+  "neighbour": {
+    "slots": {
+      "value": "음표 값"
+    }
+  },
+  "staccato-factor": {
+    "label": "스타카토 요소"
+  },
+  "slur-factor": {
+    "label": "비방 요인"
+  },
+  "set-default-instrument": {
+    "label": "기본 악기 설정",
+    "slots": {
+      "instrument": "기구"
+    }
+  },
+  "harmonic": {
+    "label": "고조파",
+    "slots": {
+      "harmonic": "고조파"
+    }
+  },
+  "tremolo": {
+    "slots": {
+      "depth": "깊이"
+    }
+  },
+  "chorus": {
+    "slots": {
+      "delay": "지연(MS)",
+      "depth": "깊이"
+    }
+  },
+  "phaser": {
+    "slots": {
+      "octaves": "옥타브",
+      "base": "기본 주파수"
+    }
+  },
+  "scale-degree": {
+    "slots": {
+      "octave": "옥타브"
+    }
+  },
+  "nth-modal-pitch": {
+    "label": "n번째 모달 피치",
+    "slots": {
+      "number": "숫자",
+      "octave": "옥타브"
+    }
+  },
+  "accidental": {
+    "label": "우연한",
+    "slots": {
+      "accidental": "우연한"
+    },
+    "options": {
+      "natural": "자연스러운 ♮",
+      "sharp": "날카로운 ♯",
+      "flat": "평평한 ♭",
+      "double-sharp": "이중 샤프 𝄪",
+      "double-flat": "더블 플랫 𝄫"
+    }
+  },
+  "ratio-transpose": {
+    "label": "비율로 전치하다",
+    "slots": {
+      "ratio": "비율"
+    }
+  },
+  "set-octave": {
+    "slots": {
+      "octaves": "옥타브"
+    }
+  },
+  "invert": {
+    "slots": {
+      "pitch": "정점"
+    },
+    "options": {
+      "even": "심지어",
+      "odd": "이상한",
+      "scalar": "스칼라"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "피치 번호 오프셋 설정",
+    "slots": {
+      "pitch": "정점"
+    }
+  },
+  "number-to-pitch": {
+    "label": "투구할 수",
+    "slots": {
+      "number": "숫자"
+    }
+  },
+  "number-to-octave": {
+    "label": "숫자를 옥타브로",
+    "slots": {
+      "number": "숫자"
+    }
+  },
+  "y-to-pitch": {
+    "label": "y 투구하다",
+    "slots": {
+      "y": "y"
+    }
+  },
+  "pitch-to-hertz": {
+    "slots": {
+      "pitch": "정점"
+    }
+  },
+  "delta-pitch": {
+    "label": "피치의 변화"
+  },
+  "consonant-step-up": {
+    "label": "스칼라 스텝업"
+  },
+  "consonant-step-down": {
+    "label": "스칼라 감소"
+  },
+  "define-mode": {
+    "label": "모드 정의",
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "ratio-interval": {
+    "label": "비율 간격",
+    "slots": {
+      "ratio": "비율"
+    }
+  },
+  "chord": {
+    "label": "현",
+    "slots": {
+      "chord": "현"
+    },
+    "options": {
+      "major": "주요한",
+      "minor": "미성년자",
+      "augmented": "증강된",
+      "diminished": "감소한",
+      "major-seventh": "메이저 7번",
+      "minor-seventh": "마이너 7번",
+      "dominant-seventh": "지배적 인 7 위",
+      "minor-major-seventh": "부전공 7번",
+      "half-diminished-seventh": "반감기 7위"
+    }
+  },
+  "arpeggio": {
+    "label": "아르페지오",
+    "slots": {
+      "chord": "현"
+    },
+    "options": {
+      "major": "주요한",
+      "minor": "미성년자",
+      "augmented": "증강된",
+      "diminished": "감소한",
+      "major-seventh": "메이저 7번",
+      "minor-seventh": "마이너 7번",
+      "dominant-seventh": "지배적 인 7 위",
+      "minor-major-seventh": "부전공 7번",
+      "half-diminished-seventh": "반감기 7위"
+    }
+  },
+  "doubly": {
+    "label": "이중으로",
+    "slots": {
+      "interval": "간격"
+    }
+  },
+  "set-temperament": {
+    "slots": {
+      "temperament": "기질"
+    },
+    "options": {
+      "just": "그냥 억양",
+      "pythagorean": "피타고라스의",
+      "custom": "관습"
+    }
+  },
+  "key": {
+    "label": "현재 키"
+  },
+  "current-mode": {
+    "label": "현재 모드"
+  },
+  "mode-length": {
+    "label": "모드 길이"
+  },
+  "interval-number": {
+    "label": "간격 번호"
+  },
+  "current-interval": {
+    "label": "현재 간격"
+  },
+  "temperament-length": {
+    "label": "기질 길이"
+  },
+  "bar-count": {
+    "label": "측정값 수"
+  },
+  "on-strong-beat": {
+    "label": "강한 비트에",
+    "slots": {
+      "beat": "비트.",
+      "action": "하다"
+    }
+  },
+  "on-weak-beat": {
+    "label": "약한 비트에 할",
+    "slots": {
+      "action": "행동"
+    }
+  },
+  "tempo-for": {
+    "slots": {
+      "bpm": "분당 비트.",
+      "beat-value": "비트 가치"
+    }
+  },
+  "tempo": {
+    "label": "빠르기."
+  },
+  "beat-factor": {
+    "label": "비트 팩터"
+  },
+  "current-meter": {
+    "label": "전류계"
+  },
+  "set-instrument-volume": {
+    "label": "신디사이저 볼륨 설정",
+    "slots": {
+      "instrument": "기구",
+      "volume": "용량"
+    }
+  },
+  "volume": {
+    "label": "마스터 볼륨"
+  },
+  "instrument-volume": {
+    "label": "신디사이저 볼륨",
+    "slots": {
+      "instrument": "기구"
+    }
+  },
+  "semitone-neighbour": {
+    "slots": {
+      "value": "값"
+    }
+  },
+  "simple-tuplet": {
+    "slots": {
+      "value": "값"
+    }
+  },
+  "scalar-delta-pitch": {
+    "label": "피치의 스칼라 변화"
+  },
+  "interval-name": {
+    "label": "간격",
+    "slots": {
+      "interval": "간격"
+    },
+    "options": {
+      "whole-tone": "온음",
+      "diminished-octave": "감소된 옥타브",
+      "octave": "옥타브"
+    }
+  }
+}

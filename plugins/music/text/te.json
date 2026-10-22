@@ -1,0 +1,561 @@
+{
+  "title": "సంగీతం",
+  "palettes": {
+    "rhythm": "రిధం",
+    "meter": "మీటర్",
+    "pitch": "శ్రుతి",
+    "intervals": "అంతరాలాలు",
+    "tone": "టోన్",
+    "ornament": "ఆలంకారము",
+    "volume": "శబ్దపరిమాణం"
+  },
+  "settings": {
+    "tempo": {
+      "label": "టెంపో"
+    },
+    "meter": {
+      "label": "మీటర్"
+    },
+    "key": {
+      "label": "కీ"
+    },
+    "mode": {
+      "label": "మోడ్",
+      "major": "ప్రధాన",
+      "minor": "క్షుద్ర",
+      "dorian": "డోరియన్",
+      "phrygian": "ఫ్రిజియన్",
+      "lydian": "లిడియన్",
+      "mixolydian": "మిక్సొలిడియన్",
+      "locrian": "లొక్రియన్",
+      "ionian": "ఐయోనియన్",
+      "aeolian": "ఏఓలియన్",
+      "harmonic-major": "హార్మోనిక్ మేజర్",
+      "natural-minor": "న్యాచరల్ మైనర్",
+      "harmonic-minor": "హార్మోనిక్ మైనర్",
+      "melodic-minor": "మెలోడిక్ మైనర్",
+      "jazz-minor": "జాజ్ మైనర్",
+      "arabic": "అరబిక్",
+      "byzantine": "బిజంటీన్",
+      "enigmatic": "ఎనిగ్మాటిక్",
+      "ethiopian": "ఇథియోపియన్",
+      "geez": "గీజ్",
+      "hindu": "హిందూ",
+      "hungarian": "హంగేరియన్",
+      "maqam": "మాకం",
+      "romanian-minor": "రొమానియన్ మైనర్",
+      "spanish-gypsy": "స్పానిష్ జిప్సి",
+      "octatonic": "ఆక్టాటోనిక్",
+      "spanish": "స్పానిష్",
+      "bebop": "బిబొప్",
+      "diminished": "తగినిపడించబడింది",
+      "algerian": "అల్జీరియన్",
+      "chromatic": "క్రోమాటిక్",
+      "minor-blues": "మైనర్ బ్లూస్",
+      "major-blues": "మేజర్ బ్లూస్",
+      "whole-tone": "హోల్ టోన్",
+      "minor-pentatonic": "మైనర్ పెంటటోనిక్",
+      "major-pentatonic": "మేజర్ పెంటటోనిక్",
+      "chinese": "చైనీస్",
+      "egyptian": "ఎజిప్షియన్",
+      "hirajoshi": "హిరజోషి",
+      "in": "ఇన్",
+      "minyo": "మిన్యో",
+      "fibonacci": "ఫిబొనాచి",
+      "custom": "అనుకూలం"
+    },
+    "instrument": {
+      "label": "వాయిద్యం"
+    },
+    "movable-do": {
+      "label": "మూవబుల్ డో"
+    },
+    "temperament": {
+      "label": "మానఃస్వారూపము",
+      "just": "కేవల సరళ సమాంతరం",
+      "pythagorean": "పైతాగోరియన్",
+      "custom": "అనుకూలం"
+    }
+  },
+  "pitch-wheel": {
+    "label": "శ్రుతి",
+    "name": "పేరు",
+    "octave": "ఆక్టేవ్"
+  },
+  "note-value-wheel": {
+    "label": "నోట్ విలువ",
+    "note": "నోట్",
+    "triplet": "ట్రిప్లెట్"
+  },
+  "note": {
+    "label": "నోట్",
+    "slots": {
+      "value": "విలువ"
+    }
+  },
+  "rest": {
+    "label": "విశ్రాంతి"
+  },
+  "tie": {
+    "label": "బంధించు"
+  },
+  "note-value": {
+    "label": "నోట్ విల్యూ"
+  },
+  "set-tempo": {
+    "slots": {
+      "bpm": "మినిట్లో బీట్లు",
+      "beat-value": "బీట్ విలువ"
+    }
+  },
+  "master-tempo": {
+    "slots": {
+      "bpm": "మినిట్లో బీట్లు",
+      "beat-value": "బీట్ విలువ"
+    }
+  },
+  "set-meter": {
+    "slots": {
+      "value": "బీట్ విలువ"
+    }
+  },
+  "on-every-beat": {
+    "label": "ప్రతి బీట్పై చర్య చేయండి",
+    "slots": {
+      "action": "చర్య"
+    }
+  },
+  "on-every-note": {
+    "label": "ప్రతి గానాను పైన చేయండి",
+    "slots": {
+      "action": "చర్య"
+    }
+  },
+  "beat-count": {
+    "label": "మీటర్ లో ప్రస్తుత బీట్ సంఖ్య"
+  },
+  "notes-played": {
+    "label": "నోట్లు ప్లే చేయబడ్డాయి",
+    "slots": {
+      "value": "విలువ"
+    }
+  },
+  "whole-notes-played": {
+    "label": "మొత్తం నోట్లు ప్లే చేయబడ్డాయి"
+  },
+  "pitch": {
+    "label": "శ్రుతి",
+    "slots": {
+      "pitch": "శ్రుతి"
+    }
+  },
+  "pitch-number": {
+    "label": "పిచ్ సంఖ్య",
+    "slots": {
+      "number": "సంఖ్య"
+    }
+  },
+  "hertz": {
+    "label": "హర్ట్జ్",
+    "slots": {
+      "hz": "హర్ట్జ్"
+    }
+  },
+  "sharp": {
+    "label": "శార్ప్ ♯"
+  },
+  "flat": {
+    "label": "అలవు తగించు ♭"
+  },
+  "current-pitch": {
+    "label": "ప్రస్తుత పిచ్"
+  },
+  "pitch-as": {
+    "slots": {
+      "pitch": "శ్రుతి"
+    },
+    "options": {
+      "hertz": "హర్ట్జ్",
+      "pitch-number": "పిచ్ సంఖ్య",
+      "alphabet": "అక్షరము",
+      "letter-class": "అక్షర వర్గం",
+      "pitch-class": "పిచ్ వర్గం",
+      "scalar-class": "స్కాలర్ వర్గం",
+      "scale-degree": "స్కేల్ డిగ్రీ",
+      "nth-degree": "ఎన్తో డిగ్రీ",
+      "staff-y": "స్టాఫ్ Y",
+      "pitch-to-color": "పిచ్ ను రంగుకు",
+      "pitch-to-shade": "పిచ్ ను షేడ్ చేయి"
+    }
+  },
+  "set-key": {
+    "slots": {
+      "key": "కీ",
+      "mode": "మోడ్"
+    },
+    "options": {
+      "major": "ప్రధాన",
+      "minor": "క్షుద్ర",
+      "dorian": "డోరియన్",
+      "phrygian": "ఫ్రిజియన్",
+      "lydian": "లిడియన్",
+      "mixolydian": "మిక్సొలిడియన్",
+      "locrian": "లొక్రియన్",
+      "ionian": "ఐయోనియన్",
+      "aeolian": "ఏఓలియన్",
+      "harmonic-major": "హార్మోనిక్ మేజర్",
+      "natural-minor": "న్యాచరల్ మైనర్",
+      "harmonic-minor": "హార్మోనిక్ మైనర్",
+      "melodic-minor": "మెలోడిక్ మైనర్",
+      "jazz-minor": "జాజ్ మైనర్",
+      "arabic": "అరబిక్",
+      "byzantine": "బిజంటీన్",
+      "enigmatic": "ఎనిగ్మాటిక్",
+      "ethiopian": "ఇథియోపియన్",
+      "geez": "గీజ్",
+      "hindu": "హిందూ",
+      "hungarian": "హంగేరియన్",
+      "maqam": "మాకం",
+      "romanian-minor": "రొమానియన్ మైనర్",
+      "spanish-gypsy": "స్పానిష్ జిప్సి",
+      "octatonic": "ఆక్టాటోనిక్",
+      "spanish": "స్పానిష్",
+      "bebop": "బిబొప్",
+      "diminished": "తగినిపడించబడింది",
+      "algerian": "అల్జీరియన్",
+      "chromatic": "క్రోమాటిక్",
+      "minor-blues": "మైనర్ బ్లూస్",
+      "major-blues": "మేజర్ బ్లూస్",
+      "whole-tone": "హోల్ టోన్",
+      "minor-pentatonic": "మైనర్ పెంటటోనిక్",
+      "major-pentatonic": "మేజర్ పెంటటోనిక్",
+      "chinese": "చైనీస్",
+      "egyptian": "ఎజిప్షియన్",
+      "hirajoshi": "హిరజోషి",
+      "in": "ఇన్",
+      "minyo": "మిన్యో",
+      "fibonacci": "ఫిబొనాచి",
+      "custom": "అనుకూలం"
+    }
+  },
+  "set-instrument": {
+    "label": "అనుకూల వాద్యంను సెట్ చేయండి",
+    "slots": {
+      "instrument": "వాయిద్యం"
+    }
+  },
+  "vibrato": {
+    "label": "విబ్రాటో",
+    "slots": {
+      "intensity": "ప్రాధికూత్య",
+      "rate": "వేగం"
+    }
+  },
+  "set-volume": {
+    "slots": {
+      "volume": "శబ్దపరిమాణం"
+    }
+  },
+  "set-master-volume": {
+    "label": "మాస్టర్ వాల్యూమ్ ను సెట్ చేయండి.",
+    "slots": {
+      "volume": "శబ్దపరిమాణం"
+    }
+  },
+  "swing": {
+    "slots": {
+      "value": "నోట్ విల్యూ"
+    }
+  },
+  "tuplet": {
+    "label": "ట్యూప్లెట్",
+    "slots": {
+      "value": "విలువ"
+    }
+  },
+  "rhythm": {
+    "label": "రిధం",
+    "slots": {
+      "count": "గానాల సంఖ్య",
+      "value": "నోట్ విల్యూ"
+    }
+  },
+  "backward": {
+    "label": "ప్రతిపక్షం"
+  },
+  "neighbour": {
+    "slots": {
+      "value": "నోట్ విల్యూ"
+    }
+  },
+  "staccato-factor": {
+    "label": "స్టాకాటో ఫ్యాక్టర్"
+  },
+  "slur-factor": {
+    "label": "స్లర్ ఫ్యాక్టర్"
+  },
+  "set-default-instrument": {
+    "label": "డిఫాల్ట్ వాద్యంను సెట్ చేయండి",
+    "slots": {
+      "instrument": "వాయిద్యం"
+    }
+  },
+  "harmonic": {
+    "label": "హార్మోనిక్",
+    "slots": {
+      "harmonic": "హార్మోనిక్"
+    }
+  },
+  "tremolo": {
+    "slots": {
+      "depth": "గాంభీర్యం"
+    }
+  },
+  "chorus": {
+    "slots": {
+      "delay": "దిగుమతి (MS)",
+      "depth": "గాంభీర్యం"
+    }
+  },
+  "phaser": {
+    "slots": {
+      "octaves": "ఆక్టవ్స్",
+      "base": "బేస్ ఫ్రిక్వెన్సీ"
+    }
+  },
+  "scale-degree": {
+    "slots": {
+      "octave": "ఆక్టేవ్"
+    }
+  },
+  "nth-modal-pitch": {
+    "label": "మోడల్ పిచ్ యొక్క సంఖ్యాత్మక మ్యాపింగ్",
+    "slots": {
+      "number": "సంఖ్య",
+      "octave": "ఆక్టేవ్"
+    }
+  },
+  "accidental": {
+    "label": "అక్కిడెంటల్",
+    "slots": {
+      "accidental": "అక్కిడెంటల్"
+    },
+    "options": {
+      "natural": "స్వాభావిక ♮",
+      "sharp": "శార్ప్ ♯",
+      "flat": "అలవు తగించు ♭",
+      "double-sharp": "రెండు శార్పు 𝄪",
+      "double-flat": "రెండు అలవు తగించు 𝄫"
+    }
+  },
+  "ratio-transpose": {
+    "label": "రేషియో ద్వారా ట్రాన్స్పోజ్",
+    "slots": {
+      "ratio": "అనుపాతం"
+    }
+  },
+  "set-octave": {
+    "slots": {
+      "octaves": "ఆక్టవ్స్"
+    }
+  },
+  "invert": {
+    "slots": {
+      "pitch": "శ్రుతి"
+    },
+    "options": {
+      "even": "సమం",
+      "odd": "అసమం",
+      "scalar": "స్కాలర్"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "పిచ్ సంఖ్య ఆఫ్‌సెట్ సెట్ చేయండి",
+    "slots": {
+      "pitch": "శ్రుతి"
+    }
+  },
+  "number-to-pitch": {
+    "label": "నంబర్ ను పిచ్ కి మార్చండి",
+    "slots": {
+      "number": "సంఖ్య"
+    }
+  },
+  "number-to-octave": {
+    "label": "నంబర్ ను ఒక్టేవ్‌కి మార్చండి",
+    "slots": {
+      "number": "సంఖ్య"
+    }
+  },
+  "y-to-pitch": {
+    "label": "Y ను పిచ్ కి",
+    "slots": {
+      "y": "y"
+    }
+  },
+  "pitch-to-hertz": {
+    "slots": {
+      "pitch": "శ్రుతి"
+    }
+  },
+  "delta-pitch": {
+    "label": "ప్రస్తుత స్వరాన్ని మునుపటి స్వరంలో మారుకోవడానికి అనుమానాంకాల మార్గాన మార్గాన మారుతుంది."
+  },
+  "consonant-step-up": {
+    "label": "ప్రస్తుత సంగీత స్కేల్‌లో ఒక నోట్ పెరిగిపోయి ఉంచిస్తుంది"
+  },
+  "consonant-step-down": {
+    "label": "ప్రస్తుత సంగీత స్కేల్‌లో ఒక నోట్ క్రిందకి ఒక అంశం తగ్గిస్తుంది"
+  },
+  "define-mode": {
+    "label": "కస్టమ్ మోడ్",
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "ratio-interval": {
+    "label": "రేషియో ఇంటర్వల్",
+    "slots": {
+      "ratio": "అనుపాతం"
+    }
+  },
+  "chord": {
+    "label": "చార్డ్",
+    "slots": {
+      "chord": "చార్డ్"
+    },
+    "options": {
+      "major": "ప్రధాన",
+      "minor": "క్షుద్ర",
+      "augmented": "అభ్యంగం",
+      "diminished": "తగినిపడించబడింది",
+      "major-seventh": "మేజర్ 7వ",
+      "minor-seventh": "మైనర్ 7వ",
+      "dominant-seventh": "డామినెంట్ 7వ",
+      "minor-major-seventh": "మైనర్-మేజర్ 7వ",
+      "half-diminished-seventh": "హాఫ్-డిమినిష్డ్ 7వ"
+    }
+  },
+  "arpeggio": {
+    "label": "ఆర్పెజియో",
+    "slots": {
+      "chord": "చార్డ్"
+    },
+    "options": {
+      "major": "ప్రధాన",
+      "minor": "క్షుద్ర",
+      "augmented": "అభ్యంగం",
+      "diminished": "తగినిపడించబడింది",
+      "major-seventh": "మేజర్ 7వ",
+      "minor-seventh": "మైనర్ 7వ",
+      "dominant-seventh": "డామినెంట్ 7వ",
+      "minor-major-seventh": "మైనర్-మేజర్ 7వ",
+      "half-diminished-seventh": "హాఫ్-డిమినిష్డ్ 7వ"
+    }
+  },
+  "doubly": {
+    "label": "రెండుగుండే",
+    "slots": {
+      "interval": "అంతరంవర్తన"
+    }
+  },
+  "set-temperament": {
+    "slots": {
+      "temperament": "మానఃస్వారూపము"
+    },
+    "options": {
+      "just": "కేవల సరళ సమాంతరం",
+      "pythagorean": "పైతాగోరియన్",
+      "custom": "అనుకూలం"
+    }
+  },
+  "key": {
+    "label": "ప్రస్తుత కీ"
+  },
+  "current-mode": {
+    "label": "ప్రస్తుత మోడ్"
+  },
+  "mode-length": {
+    "label": "మోడ్ పొడవు"
+  },
+  "interval-number": {
+    "label": "అంతరాల సంఖ్య"
+  },
+  "current-interval": {
+    "label": "ప్రస్తుత వ్యవధి"
+  },
+  "temperament-length": {
+    "label": "స్వభావము పొడవు"
+  },
+  "bar-count": {
+    "label": "మీటర్ లో ప్రస్తుత సంగీత మెజరు సంఖ్య"
+  },
+  "on-strong-beat": {
+    "label": "బలమైన బీట్పై",
+    "slots": {
+      "beat": "బీట్",
+      "action": "డూ"
+    }
+  },
+  "on-weak-beat": {
+    "label": "బలహీన బీట్పై చర్య చేయండి",
+    "slots": {
+      "action": "చర్య"
+    }
+  },
+  "tempo-for": {
+    "slots": {
+      "bpm": "మినిట్లో బీట్లు",
+      "beat-value": "బీట్ విలువ"
+    }
+  },
+  "tempo": {
+    "label": "టెంపో"
+  },
+  "beat-factor": {
+    "label": "బీట్ ఫ్యాక్టర్"
+  },
+  "current-meter": {
+    "label": "ప్రస్తుత మీటర్"
+  },
+  "set-instrument-volume": {
+    "label": "సింథ్ వాల్యూమ్ ను సెట్ చేయండి.",
+    "slots": {
+      "instrument": "వాయిద్యం",
+      "volume": "శబ్దపరిమాణం"
+    }
+  },
+  "volume": {
+    "label": "మాస్టర్ వాల్యూమ్"
+  },
+  "instrument-volume": {
+    "label": "సింథ్ వాల్యూమ్",
+    "slots": {
+      "instrument": "వాయిద్యం"
+    }
+  },
+  "semitone-neighbour": {
+    "slots": {
+      "value": "విలువ"
+    }
+  },
+  "simple-tuplet": {
+    "slots": {
+      "value": "విలువ"
+    }
+  },
+  "scalar-delta-pitch": {
+    "label": "ధ్వనిలో స్కాలర్ మారుతోంది"
+  },
+  "interval-name": {
+    "label": "అంతరంవర్తన",
+    "slots": {
+      "interval": "అంతరంవర్తన"
+    },
+    "options": {
+      "whole-tone": "హోల్ టోన్",
+      "diminished-octave": "డిమినిష్డ్ ఆక్టవ్",
+      "octave": "ఆక్టేవ్"
+    }
+  }
+}

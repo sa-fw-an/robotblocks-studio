@@ -1,0 +1,122 @@
+{
+  "palettes": {
+    "graphics": "제도법",
+    "pen": "펜"
+  },
+  "set-xy": {
+    "label": "xy 지정하기",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "arc": {
+    "label": "arc",
+    "slots": {
+      "angle": "도",
+      "radius": "라디우스"
+    }
+  },
+  "bezier": {
+    "label": "베지어",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-1": {
+    "label": "제어점 1",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-2": {
+    "label": "제어점 2",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "clear": {
+    "label": "분명한"
+  },
+  "wrap": {
+    "label": "포장하다",
+    "slots": {
+      "mode": "포장하다"
+    },
+    "options": {
+      "off": "끄다"
+    }
+  },
+  "x": {
+    "label": "x"
+  },
+  "y": {
+    "label": "y"
+  },
+  "heading": {
+    "label": "머리방향"
+  },
+  "pen-up": {
+    "label": "펜 그리지 않기."
+  },
+  "pen-down": {
+    "label": "펜 그리기"
+  },
+  "set-pen-size": {
+    "label": "펜 크기 지정",
+    "slots": {
+      "size": "크기"
+    }
+  },
+  "set-color": {
+    "label": "색 지정",
+    "slots": {
+      "color": "색"
+    }
+  },
+  "set-shade": {
+    "label": "명암 지정",
+    "slots": {
+      "shade": "명암"
+    }
+  },
+  "set-grey": {
+    "label": "회색으로 설정",
+    "slots": {
+      "grey": "회색"
+    }
+  },
+  "fill": {
+    "label": "채우기."
+  },
+  "hollow-line": {
+    "label": "빈 선."
+  },
+  "set-font": {
+    "label": "폰트 설정",
+    "slots": {
+      "font": "세례반"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "텍스트",
+      "size": "크기"
+    }
+  },
+  "color": {
+    "label": "색"
+  },
+  "shade": {
+    "label": "명암"
+  },
+  "grey": {
+    "label": "회색"
+  },
+  "pen-size": {
+    "label": "펜 크기"
+  }
+}

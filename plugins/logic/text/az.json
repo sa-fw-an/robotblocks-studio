@@ -1,0 +1,165 @@
+{
+  "title": "Məntiq",
+  "palettes": {
+    "flow": "Axın",
+    "action": "Əməliyyat",
+    "boxes": "Qutular",
+    "number": "Ədəd",
+    "boolean": "Məntiqi dəyər",
+    "extras": "Əlavələr"
+  },
+  "forever": {
+    "label": "həmişə"
+  },
+  "if-else": {
+    "mouths": {
+      "then": "onda",
+      "else": "əks halda"
+    }
+  },
+  "switch": {
+    "label": "seçim",
+    "slots": {
+      "value": "dəyər"
+    }
+  },
+  "case": {
+    "label": "hal",
+    "slots": {
+      "value": "dəyər"
+    }
+  },
+  "default": {
+    "label": "Standart"
+  },
+  "stop": {
+    "label": "Dayandır"
+  },
+  "start": {
+    "label": "başla",
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "action": {
+    "label": "əməliyyat",
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "do": {
+    "label": "İcra et",
+    "slots": {
+      "name": "Ad",
+      "inputs": "Daxil et"
+    }
+  },
+  "calc": {
+    "label": "Hesabla",
+    "slots": {
+      "name": "Ad",
+      "inputs": "Daxil et"
+    }
+  },
+  "input": {
+    "label": "Daxil et",
+    "slots": {
+      "number": "ədəd"
+    }
+  },
+  "return": {
+    "label": "Qaytar",
+    "slots": {
+      "value": "dəyər"
+    }
+  },
+  "when-i-receive": {
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "broadcast": {
+    "label": "Yayımla",
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "broadcast-and-wait": {
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "set": {
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "get": {
+    "label": "qutu",
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "change-by": {
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "sqrt": {
+    "label": "kvadrat kök",
+    "slots": {
+      "value": "ədəd"
+    }
+  },
+  "abs": {
+    "label": "mütləq qiymət",
+    "slots": {
+      "value": "ədəd"
+    }
+  },
+  "negative": {
+    "slots": {
+      "value": "ədəd"
+    }
+  },
+  "round-down": {
+    "label": "tam ədəd",
+    "slots": {
+      "value": "ədəd"
+    }
+  },
+  "not": {
+    "label": "deyil",
+    "slots": {
+      "value": "dəyər"
+    }
+  },
+  "yes-no": {
+    "slots": {
+      "value": "dəyər"
+    }
+  },
+  "print": {
+    "label": "Çap et",
+    "slots": {
+      "value": "dəyər"
+    }
+  },
+  "comment": {
+    "label": "Şərh",
+    "slots": {
+      "text": "mətn"
+    }
+  },
+  "as-fraction": {
+    "slots": {
+      "value": "ədəd"
+    }
+  },
+  "to-letter": {
+    "label": "ASCII-yə çevir",
+    "slots": {
+      "value": "ədəd"
+    }
+  }
+}

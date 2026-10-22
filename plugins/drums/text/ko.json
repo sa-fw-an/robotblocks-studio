@@ -1,0 +1,70 @@
+{
+  "palettes": {
+    "drum": "북"
+  },
+  "sounds": {
+    "kick": "킥 드럼",
+    "snare": "스네어 드럼",
+    "tom": "비어 있음 비어 있음",
+    "floor-tom": "플로어 톰",
+    "bass-drum": "베이스 드럼",
+    "cup-drum": "컵 드럼",
+    "darbuka-drum": "다르부카 드럼",
+    "taiko": "타이코",
+    "hi-hat": "안녕 모자",
+    "ride-bell": "벨을 타다",
+    "cow-bell": "소 종",
+    "triangle-bell": "삼각형 벨",
+    "finger-cymbals": "손가락 심벌즈",
+    "chime": "차임",
+    "gong": "징",
+    "clang": "그 소리",
+    "crash": "충돌",
+    "bottle": "병",
+    "clap": "박수",
+    "slap": "찰싹",
+    "splash": "튀김",
+    "bubbles": "거품",
+    "raindrop": "빗방울",
+    "cat": "고양이",
+    "cricket": "크리켓",
+    "dog": "개",
+    "duck": "오리"
+  },
+  "play-drum": {
+    "label": "북",
+    "slots": {
+      "drum": "북"
+    }
+  },
+  "set-drum": {
+    "label": "드럼 설정.",
+    "slots": {
+      "drum": "북"
+    }
+  },
+  "play-effect": {
+    "label": "음향 효과.",
+    "slots": {
+      "effect": "효과"
+    }
+  },
+  "play-noise": {
+    "label": "소음.",
+    "slots": {
+      "noise": "소음."
+    },
+    "options": {
+      "white-noise": "백색 소음.",
+      "pink-noise": "핑크 노이즈",
+      "brown-noise": "갈색 소음"
+    }
+  },
+  "set-drum-volume": {
+    "label": "드럼 볼륨 설정",
+    "slots": {
+      "drum": "북",
+      "volume": "용량"
+    }
+  }
+}

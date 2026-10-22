@@ -1,0 +1,63 @@
+{
+  "settings": {
+    "background": {
+      "white": "Ağ",
+      "grey": "Boz",
+      "black": "Qara",
+      "red": "Qırmızı",
+      "orange": "Narıncı",
+      "yellow": "Sarı",
+      "green": "Yaşıl",
+      "blue": "Göy",
+      "purple": "Bənövşəyi"
+    }
+  },
+  "picker": {
+    "label": "Rəng",
+    "shade": "çalar",
+    "grey": "boz",
+    "colors": {
+      "red": "qırmızı",
+      "orange": "narıncı",
+      "yellow": "sarı",
+      "green": "yaşıl",
+      "blue": "göy",
+      "purple": "bənövşəyi"
+    }
+  },
+  "set-background": {
+    "label": "fon",
+    "slots": {
+      "color": "rəng"
+    }
+  },
+  "show-grid": {
+    "slots": {
+      "grid": "Tor"
+    },
+    "options": {
+      "none": "Yoxdur",
+      "cartesian": "Dekart",
+      "polar": "qütb"
+    }
+  },
+  "scroll": {
+    "label": "xy üzrə sürüşdür",
+    "slots": {
+      "x": "x koordinatı",
+      "y": "y koordinatı"
+    }
+  },
+  "left": {
+    "label": "sola dön"
+  },
+  "right": {
+    "label": "sağa dön"
+  },
+  "width": {
+    "label": "en"
+  },
+  "height": {
+    "label": "hündürlük"
+  }
+}
