@@ -717,5 +717,88 @@
   "temperament-length": {
     "label": "largo del temperamento",
     "help": "Cuántos pasos tiene el temperamento actual en una octava: 12 en el temperamento igual."
+  },
+  "pickup": {
+    "label": "anacrusa",
+    "slots": {
+      "length": "duración"
+    },
+    "help": "Notas que vienen antes del primer compás, como una nota de 1/4 antes de que la canción empiece en el pulso 1. Los pulsos y los compases se cuentan desde su final."
+  },
+  "bar-count": {
+    "label": "número de compás",
+    "help": "El número del compás donde está esta tortuga, desde 1. Es 0 durante una anacrusa."
+  },
+  "on-strong-beat": {
+    "label": "en pulso fuerte",
+    "slots": {
+      "beat": "pulso",
+      "action": "hacer"
+    },
+    "help": "Ejecuta la acción al empezar este pulso de cada compás mientras esta tortuga toca, como el pulso 1."
+  },
+  "on-weak-beat": {
+    "label": "en pulso débil hacer",
+    "slots": {
+      "action": "acción"
+    },
+    "help": "Ejecuta la acción al empezar cada pulso salvo el pulso 1, y salvo los pulsos que eligió un bloque en pulso fuerte."
+  },
+  "tempo-for": {
+    "label": "tempo para",
+    "slots": {
+      "bpm": "pulsos por minuto",
+      "beat-value": "figura del pulso"
+    },
+    "help": "Las notas de adentro suenan con este tempo. Después, esta tortuga vuelve al tempo que tenía antes."
+  },
+  "free-time": {
+    "label": "tiempo libre",
+    "help": "Existe para que los proyectos de Music Blocks se abran. Aquí las notas siempre guardan el tiempo exacto, así que los bloques de adentro suenan como siempre."
+  },
+  "tempo": {
+    "label": "tempo",
+    "help": "Qué tan rápido toca ahora esta tortuga, en negras por minuto."
+  },
+  "beat-factor": {
+    "label": "factor de pulso",
+    "help": "Cuántos pulsos dura la nota donde está este bloque: una nota de 1/8 en 4/4 dura 1/2 pulso."
+  },
+  "current-meter": {
+    "label": "compás actual",
+    "help": "El compás de esta tortuga, como 4/4 o 3/4."
+  },
+  "accent": {
+    "label": "acento",
+    "slots": {
+      "change": "cambio (%)"
+    },
+    "help": "Hace que las notas de adentro suenen más fuerte en este porcentaje, o más suave si el número es menor que 0."
+  },
+  "set-instrument-volume": {
+    "label": "poner volumen del instrumento",
+    "slots": {
+      "instrument": "instrumento",
+      "volume": "volumen"
+    },
+    "help": "Desde aquí, las notas de esta tortuga con este instrumento suenan con este volumen, de 0 (silencio) a 100 (lo más fuerte)."
+  },
+  "set-pan": {
+    "label": "poner panorama",
+    "slots": {
+      "pan": "panorama"
+    },
+    "help": "Desde aquí, las notas de esta tortuga suenan desde la izquierda (-100), el centro (0) o la derecha (100)."
+  },
+  "volume": {
+    "label": "volumen",
+    "help": "El volumen con el que suena la próxima nota de esta tortuga, de 0 a 100."
+  },
+  "instrument-volume": {
+    "label": "volumen del instrumento",
+    "slots": {
+      "instrument": "instrumento"
+    },
+    "help": "El volumen con el que suenan las notas de esta tortuga con este instrumento, de 0 a 100."
   }
 }
