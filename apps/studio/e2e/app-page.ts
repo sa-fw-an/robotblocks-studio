@@ -13,13 +13,18 @@ export async function openApp(page: Page, path = '/'): Promise<void> {
   await expect(page.getByRole('tree')).toBeVisible();
 }
 
+/** Opens Settings and presses one of its project actions, like "My projects…" (09 §5). */
+export async function chooseProjectAction(page: Page, name: string): Promise<void> {
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  await page.getByRole('dialog', { name: 'Settings' }).getByRole('button', { name }).click();
+}
+
 /** Opens a project file through My Projects, as a user picking it from their computer would. */
 export async function openFile(
   page: Page,
   file: { name: string; mimeType: string; buffer: Buffer },
 ): Promise<void> {
-  await page.getByRole('button', { name: 'Menu' }).click();
-  await page.getByRole('menuitem', { name: 'My projects…' }).click();
+  await chooseProjectAction(page, 'My projects…');
   await page.getByLabel('Open a file…').setInputFiles(file);
 }
 

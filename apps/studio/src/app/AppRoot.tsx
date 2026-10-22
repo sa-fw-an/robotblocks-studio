@@ -2,7 +2,6 @@ import { useLayoutEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import type { ReactNode } from 'react';
 import {
   AccessProvider,
-  AppMenu,
   AppWindow,
   BASE_ENGLISH,
   LiveRegions,
@@ -132,30 +131,25 @@ function useEditor(
   );
 }
 
-// The app menu, and the Plugins screen it opens. The screen sits here, as My Projects sits in the menu.
-function MenuWithPlugins({ parts, findText }: { parts: AppParts; findText: FindText }): ReactNode {
-  const [isPluginsOpen, setIsPluginsOpen] = useState(false);
-  return (
-    <>
-      <AppMenu
-        storage={parts.storage}
-        findText={findText}
-        openPlugins={() => {
-          setIsPluginsOpen(true);
-        }}
-      />
-      {isPluginsOpen && (
-        <PluginsDialog
-          pluginSet={parts.pluginSet}
-          project={parts.source}
-          findText={findText}
-          close={() => {
-            setIsPluginsOpen(false);
-          }}
-        />
-      )}
-    </>
+// The Plugins and presets screen sits here, beside the window, since it rebuilds the app (03 §11.2).
+function usePluginsDialog(parts: AppParts, findText: FindText) {
+  const [isOpen, setIsOpen] = useState(false);
+  const dialog = isOpen && (
+    <PluginsDialog
+      pluginSet={parts.pluginSet}
+      project={parts.source}
+      findText={findText}
+      close={() => {
+        setIsOpen(false);
+      }}
+    />
   );
+  return {
+    open: () => {
+      setIsOpen(true);
+    },
+    dialog,
+  };
 }
 
 // The save state under the project title; while storage is full it offers a download (10 §7.4).
@@ -187,6 +181,7 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
   const editor = useEditor(parts, set, kernel, findText);
   const keyboard = useMemo(() => makeKeyboardParts(editor, parts.announcer), [editor, parts]);
   const isDragging = useIsDragging(parts);
+  const plugins = usePluginsDialog(parts, findText);
   return (
     <>
       <LiveRegions announcer={parts.announcer} />
@@ -201,13 +196,15 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
           findText={findText}
           languages={LANGUAGE_NAMES}
           announcer={parts.announcer}
-          menu={<MenuWithPlugins parts={parts} findText={findText} />}
+          projectStorage={storage}
+          openPlugins={plugins.open}
           saveStatus={<SaveStatusUnderTitle parts={parts} findText={findText} />}
           notices={<Notices parts={parts} findText={findText} />}
           palettes={<PaletteBar editor={editor} />}
           workspace={<Workspace editor={editor} />}
           isDragging={isDragging}
         />
+        {plugins.dialog}
       </AccessProvider>
     </>
   );

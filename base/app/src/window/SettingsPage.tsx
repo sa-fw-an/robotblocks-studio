@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import { SettingRow } from './SettingRow';
-import { nearbyTextKey } from './setting-sections';
+import { nearbyTextKey, PROJECT_SECTION } from './setting-sections';
 import type { SettingEntry, SettingSection } from './setting-sections';
 import { settingValue, storedValue } from './setting-value';
 import { useProject } from './use-project';
@@ -18,6 +18,8 @@ export type SettingsScreenProps = {
   languages: Readonly<Record<string, string>>;
   findText: FindText;
   close: () => void;
+  // New project, My projects and the rest: the Project section's page (09 §5).
+  projectActions: ReactNode;
 };
 
 function matchesSearch(entry: SettingEntry, search: string, findText: FindText): boolean {
@@ -48,6 +50,18 @@ function SettingRows(props: SettingRowsProps): ReactNode {
   ));
 }
 
+// The Project section has actions instead of settings, so it has no Reset button.
+function ProjectPage({ title, actions }: { title: string; actions: ReactNode }): ReactNode {
+  return (
+    <section className="rbs-settings-page">
+      <div className="rbs-settings-page-header">
+        <h3>{title}</h3>
+      </div>
+      {actions}
+    </section>
+  );
+}
+
 type SettingsPageProps = SettingsScreenProps & { chosen: string; search: string };
 
 /** The right side of the settings screen: the chosen section's rows, or while searching, matching rows from every section. */
@@ -70,6 +84,9 @@ export function SettingsPage(props: SettingsPageProps): ReactNode {
   }
 
   const title = isSearching || section === undefined ? 'window.settings.search' : section.title;
+  if (!isSearching && chosen === PROJECT_SECTION) {
+    return <ProjectPage title={findText(title)} actions={props.projectActions} />;
+  }
   return (
     <section className="rbs-settings-page">
       <div className="rbs-settings-page-header">

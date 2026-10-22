@@ -111,7 +111,7 @@ function moveFocus(event: KeyboardEvent<HTMLDivElement>): void {
 }
 
 /** A normal list with arrow-key focus at a point on the page; Escape or a press outside closes it (08 §10, 09 §7). */
-export function Menu(props: { label: string; at: Position; items: MenuItem[]; close: () => void }) {
+function Menu(props: { label: string; at: Position; items: MenuItem[]; close: () => void }) {
   const list = useRef<HTMLDivElement>(null);
   useFocusReturn();
   useEffect(() => {
