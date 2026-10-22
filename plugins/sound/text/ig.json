@@ -1,0 +1,42 @@
+{
+  "picker": {
+    "label": "Ngwa",
+    "instruments": "Ngwa"
+  },
+  "instruments": {
+    "electronic-synth": "electronic synth",
+    "piano": "piano",
+    "harmonium": "harmonium",
+    "celeste": "celeste",
+    "violin": "violin",
+    "viola": "viola",
+    "cello": "cello",
+    "double-bass": "bass abụọ",
+    "guitar": "ụbọ akwara",
+    "acoustic-guitar": "egwu egwu",
+    "electric-guitar": "gita eletrik",
+    "bass": "bass",
+    "banjo": "banjo",
+    "mandolin": "mandolin",
+    "sitar": "sitar",
+    "koto": "koto",
+    "dulcimer": "dulcimer",
+    "flute": "ọjà",
+    "clarinet": "clarinet",
+    "saxophone": "saxophone",
+    "oboe": "obo",
+    "bassoon": "na bass",
+    "trumpet": "opi",
+    "trombone": "trombone",
+    "tuba": "tuba",
+    "xylophone": "xylophone",
+    "vibraphone": "vibraphone",
+    "sine": "sine",
+    "square": "square",
+    "triangle": "triangul",
+    "sawtooth": "sawtooth",
+    "am": "AM synth",
+    "fm": "FM synth",
+    "duo": "duo synth"
+  }
+}

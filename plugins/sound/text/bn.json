@@ -1,0 +1,42 @@
+{
+  "picker": {
+    "label": "যন্ত্র",
+    "instruments": "যন্ত্র"
+  },
+  "instruments": {
+    "electronic-synth": "ইলেকট্রনিক synth",
+    "piano": "পিয়ানো",
+    "harmonium": "হারমোনিয়াম",
+    "celeste": "সেলেস্টে",
+    "violin": "বেহালা",
+    "viola": "ভায়োলা",
+    "cello": "সেলো",
+    "double-bass": "ডবল খাদ",
+    "guitar": "গিটার",
+    "acoustic-guitar": "অ্যাকোস্টিক গিটার",
+    "electric-guitar": "বৈদ্যুতিক গিটার",
+    "bass": "খাদ",
+    "banjo": "ব্যাঞ্জো",
+    "mandolin": "ম্যান্ডোলিন",
+    "sitar": "সেতার",
+    "koto": "কোটো",
+    "dulcimer": "dulcimer",
+    "flute": "বাঁশি",
+    "clarinet": "ক্লারিনেট",
+    "saxophone": "স্যাক্সোফোন",
+    "oboe": "oboe",
+    "bassoon": "খাদের কাছে",
+    "trumpet": "ট্রাম্পেট",
+    "trombone": "ট্রম্বোন",
+    "tuba": "tuba",
+    "xylophone": "জাইলোফোন",
+    "vibraphone": "ভাইব্রফোন",
+    "sine": "সাইন",
+    "square": "বর্গক্ষেত্র",
+    "triangle": "ত্রিভুজ",
+    "sawtooth": "করাত দাঁত",
+    "am": "এএম সিন্থ",
+    "fm": "এফএম সিন্থ",
+    "duo": "duo synth"
+  }
+}

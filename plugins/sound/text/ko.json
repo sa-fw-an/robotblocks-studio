@@ -1,0 +1,42 @@
+{
+  "picker": {
+    "label": "기구",
+    "instruments": "기구"
+  },
+  "instruments": {
+    "electronic-synth": "전자 신디사이저",
+    "piano": "피아노",
+    "harmonium": "하모늄",
+    "celeste": "셀레스트",
+    "violin": "바이올린",
+    "viola": "비올라",
+    "cello": "첼로",
+    "double-bass": "더블베이스",
+    "guitar": "기타",
+    "acoustic-guitar": "어쿠스틱 기타",
+    "electric-guitar": "일렉트릭 기타",
+    "bass": "베이스.",
+    "banjo": "밴조",
+    "mandolin": "만돌린",
+    "sitar": "시타르",
+    "koto": "고토",
+    "dulcimer": "덜시머",
+    "flute": "플루트",
+    "clarinet": "클라리넷",
+    "saxophone": "색소폰",
+    "oboe": "오보에",
+    "bassoon": "베이스에",
+    "trumpet": "트럼펫",
+    "trombone": "트롬본",
+    "tuba": "튜바",
+    "xylophone": "목금",
+    "vibraphone": "비브라폰",
+    "sine": "사인",
+    "square": "정사각형",
+    "triangle": "삼각형",
+    "sawtooth": "톱니",
+    "am": "AM 신디사이저",
+    "fm": "FM 신디사이저",
+    "duo": "듀오 신디사이저"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "picker": {
+    "label": "Tembiporu",
+    "instruments": "Tembiporu"
+  },
+  "instruments": {
+    "electronic-synth": "sintetizador electrónico rehegua",
+    "piano": "piano rehegua",
+    "harmonium": "armónico rehegua",
+    "celeste": "celeste rehegua",
+    "violin": "mbaraka’i hasẽngy",
+    "viola": "viola rehegua",
+    "cello": "violonchelo",
+    "double-bass": "doble bajo rehegua",
+    "guitar": "guitarra rehegua",
+    "acoustic-guitar": "guitarra acústica rehegua",
+    "electric-guitar": "guitarra eléctrica rehegua",
+    "bass": "bajo rehegua",
+    "banjo": "banjo",
+    "mandolin": "mandolina rehegua",
+    "sitar": "sitar",
+    "koto": "koto",
+    "dulcimer": "dulcimero rehegua",
+    "flute": "flauta rehegua",
+    "clarinet": "clarinete rehegua",
+    "saxophone": "saxofón rehegua",
+    "oboe": "oboe rehegua",
+    "bassoon": "pe bajo-pe",
+    "trumpet": "trompeta",
+    "trombone": "trombón rehegua",
+    "tuba": "tuba",
+    "xylophone": "xilófono rehegua",
+    "vibraphone": "vibrafono rehegua",
+    "sine": "pyti’a",
+    "square": "irundy yke",
+    "triangle": "mbohapy takamby",
+    "sawtooth": "tãi akua",
+    "am": "AM sintetizador rehegua",
+    "fm": "FM sintetizador rehegua",
+    "duo": "dúo sintetizador rehegua"
+  }
+}
