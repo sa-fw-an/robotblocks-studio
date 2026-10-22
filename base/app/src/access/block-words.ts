@@ -71,15 +71,9 @@ export function nameBlock(reading: Reading, id: BlockId): string {
   // A placeholder is named by its full name, like `drums.kit` (08 §4.4).
   if (look === undefined) return block.name;
   const slots = look.definition.slots ?? {};
-  const slotNames = listSlots(block, look.definition);
-  // A block with two or more slots shows each slot's name, so it is read too, as it is seen (08 §4.2).
-  const isNamed = slotNames.length >= 2;
-  const values = slotNames.map((slot) => {
-    const value = readValue(reading, block.slots?.[slot], slots[slot]?.type);
-    if (!isNamed) return value;
-    const name = look.text.slots[slot] ?? slot;
-    return fillWords(reading.findText('access.namedValue'), { name, value });
-  });
+  const values = listSlots(block, look.definition).map((slot) =>
+    readValue(reading, block.slots?.[slot], slots[slot]?.type),
+  );
   if (values.length === 0) return look.text.label;
   const nameWithValues = reading.findText('access.nameWithValues');
   return fillWords(nameWithValues, { label: look.text.label, values: values.join(' ') });

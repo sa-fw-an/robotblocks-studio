@@ -29,7 +29,6 @@
     "emptyWorkspace": "Blocks, empty",
     "stack": "Stack {number}",
     "nameWithValues": "{label} {values}",
-    "namedValue": "{name} {value}",
     "slot": "{name}: {value}",
     "empty": "empty",
     "yes": "yes",

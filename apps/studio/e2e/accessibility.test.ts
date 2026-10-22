@@ -9,6 +9,10 @@ const THEMES = ['Light', 'Dark', 'High contrast'];
 
 // Lists each serious failure with the elements it was found on, so a failing test says what to fix.
 async function seriousFailures(page: Page): Promise<string[]> {
+  // A dialog still fading in, or a theme still being revealed, would show half its colours.
+  await page.waitForFunction(() =>
+    document.getAnimations().every((animation) => animation.playState !== 'running'),
+  );
   const results = await new AxeBuilder({ page }).analyze();
   return results.violations
     .filter((violation) => SERIOUS.includes(violation.impact ?? ''))
