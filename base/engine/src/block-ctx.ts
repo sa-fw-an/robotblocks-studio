@@ -15,6 +15,7 @@ import type {
 import { checkCanSend } from '@rbs/kernel';
 import { BlockFailure } from './block-failure';
 import type { EngineState } from './engine-state';
+import { makeRunProgram } from './run-edits';
 import { findStacks } from './stack-lookup';
 import type { Thread } from './thread';
 import { endThread, startThread, startTriggeredStacks } from './threads';
@@ -142,7 +143,7 @@ export function makeBlockCtx(
     setting: (setting) => state.apiFor(place.plugin).settings.read(setting),
     service: (name) => useService(state, place.plugin, name),
     runStack: runners.runStack,
-    program: state.program ?? state.apiFor(place.plugin).program,
+    program: makeRunProgram(state, state.program ?? state.apiFor(place.plugin).program),
     pause: () => {
       state.pauseRun();
     },

@@ -56,6 +56,8 @@ export type EngineState = RunParts & {
   currentTime: number;
   latestTime: number;
   failureCounts: Map<string, number>;
+  // How many edit steps running blocks made in this run, against the limit (05 §4.4).
+  runEdits: number;
   // What plugins recorded instead of playing or drawing. Only a headless render records (07 §13.2).
   bookings: Booking[];
 };
@@ -113,6 +115,7 @@ export function createEngineState(parts: StateParts): EngineState {
     currentTime: 0,
     latestTime: 0,
     failureCounts: new Map(),
+    runEdits: 0,
     bookings: [],
   };
 }

@@ -417,7 +417,9 @@
       "missingPlugin": "Este bloque necesita un complemento que está apagado.",
       "needsNumber": "Esto necesita un número, pero recibió {value}.",
       "needsText": "Esto necesita texto, pero recibió {value}.",
-      "needsYesNo": "Esto necesita sí o no, pero recibió {value}."
+      "needsYesNo": "Esto necesita sí o no, pero recibió {value}.",
+      "runningBlock": "No se puede quitar un bloque que se está ejecutando.",
+      "tooManyEdits": "Este programa se cambió a sí mismo demasiadas veces."
     }
   },
   "plugins": {
