@@ -1,0 +1,5 @@
+{
+  "title": "التصدير إلى LilyPond",
+  "description": "يحفظ الموسيقى التي يعزفها المشروع كملف LilyPond، يحوّله LilyPond إلى نوتة موسيقية مطبوعة.",
+  "label": "نوتة LilyPond الموسيقية"
+}

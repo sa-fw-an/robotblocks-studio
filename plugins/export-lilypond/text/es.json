@@ -1,0 +1,5 @@
+{
+  "title": "Exportar a LilyPond",
+  "description": "Guarda la música que toca un proyecto como un archivo de LilyPond, que LilyPond convierte en una partitura impresa.",
+  "label": "Partitura de LilyPond"
+}
