@@ -23,8 +23,31 @@ type PitchedSynth = Synth | AMSynth | FMSynth | DuoSynth | MembraneSynth | Metal
 export type ToneVoice = { synth: PitchedSynth | NoiseSynth; vibrato?: LFO };
 
 const envelope = { release: RELEASE_SECONDS };
+const heldEnvelope = { sustain: 1, release: RELEASE_SECONDS };
 
-function makePitchedSynth(name: Exclude<SynthName, 'noise'>): PitchedSynth {
+type NoiseName = 'noise' | 'white-noise' | 'pink-noise' | 'brown-noise';
+
+function isNoise(name: SynthName): name is NoiseName {
+  return (
+    name === 'noise' || name === 'white-noise' || name === 'pink-noise' || name === 'brown-noise'
+  );
+}
+
+// Plain 'noise' fades at once, like a drum; the others hold until the sound's length is over.
+function makeNoise(name: NoiseName): NoiseSynth {
+  switch (name) {
+    case 'white-noise':
+      return new NoiseSynth({ noise: { type: 'white' }, envelope: heldEnvelope });
+    case 'pink-noise':
+      return new NoiseSynth({ noise: { type: 'pink' }, envelope: heldEnvelope });
+    case 'brown-noise':
+      return new NoiseSynth({ noise: { type: 'brown' }, envelope: heldEnvelope });
+    default:
+      return new NoiseSynth({ envelope });
+  }
+}
+
+function makePitchedSynth(name: Exclude<SynthName, NoiseName>): PitchedSynth {
   switch (name) {
     case 'am':
       return new AMSynth({ envelope });
@@ -53,8 +76,8 @@ function addVibrato(synth: PitchedSynth, request: VoiceRequest): LFO | undefined
 /** Starts one voice at its clock time, into `output`. */
 export function startToneVoice(request: VoiceRequest, output: InputNode): ToneVoice {
   const { synth: name, hz, at, length, loudness } = request;
-  if (name === 'noise') {
-    const noise = new NoiseSynth({ envelope }).connect(output);
+  if (isNoise(name)) {
+    const noise = makeNoise(name).connect(output);
     noise.triggerAttackRelease(length, at, loudness);
     return { synth: noise };
   }

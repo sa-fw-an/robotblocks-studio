@@ -59,6 +59,7 @@ export function planNote(player: Player, built: NoteBeingBuilt): PlannedNote {
     drums: built.drums,
     instrument: instrumentOf(player.settings, thread),
     volume: takeVolume(thread),
+    drumVolumes: { ...thread.drumVolumes },
     vibrato: vibratoOf(thread, bpm),
     start,
     end,
