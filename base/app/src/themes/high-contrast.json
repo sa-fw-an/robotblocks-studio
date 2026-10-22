@@ -105,6 +105,11 @@
       "fill": "#FF29FF",
       "stroke": "#FF8CFF",
       "highlight": "#FFB3FF"
+    },
+    "mic.mic": {
+      "fill": "#FF29FF",
+      "stroke": "#FF8CFF",
+      "highlight": "#FFB3FF"
     }
   }
 }
