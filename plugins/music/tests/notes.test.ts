@@ -134,6 +134,18 @@ test('Pitch outside hearing range: not played, and the thread keeps its timing',
   expect(world.now).toBe(QUARTER_SECONDS);
 });
 
+test('Very short notes (1/256 at 300 BPM): booked, and the thread time stays exact', () => {
+  const world = makeFakeWorld({
+    settings: { tempo: 300 },
+    mouths: [mouthOf([pitch, { pitch: SOL_4 }])],
+  });
+
+  runBlock(note, world, { value: '1/256' });
+
+  expect(world.sound.notes).toMatchObject([{ at: 0, length: 240 / (256 * 300) }]);
+  expect(world.now).toBe(240 / (256 * 300));
+});
+
 test('hertz adds a pitch given in hertz', () => {
   const world = makeFakeWorld({ mouths: [mouthOf([hertz, { hz: 440 }])] });
 
