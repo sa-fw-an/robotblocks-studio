@@ -1,0 +1,69 @@
+/** A pitch as the `music.pitch` value type holds it, like `{ name: 'sol', octave: 4 }`. Saved in this fixed form (11 §9). */
+export type PitchValue = { name: string; octave: number };
+
+/** A pitch name split into its plain name and its sharps (more than 0) or flats (less than 0): `sol#` is `sol` and 1. */
+export type PitchName = { base: string; accidental: number };
+
+/** The pitch to start from before any pitch has played, like v3's G4. */
+export const FIRST_PITCH: PitchValue = { name: 'sol', octave: 4 };
+
+export const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+export const SOLFEGE = ['do', 're', 'mi', 'fa', 'sol', 'la', 'ti'];
+// Semitones above C (or above do) for each of the seven names, in the same order.
+export const NAME_STEPS = [0, 2, 4, 5, 7, 9, 11];
+
+const MOST_ACCIDENTALS = 2;
+// A typed pitch with no octave, like `sol`, is in octave 4, as in v3.
+const DEFAULT_OCTAVE = 4;
+const PITCH_WITH_OCTAVE = /^(.*?)\s*(-?\d+)$/;
+
+function readAccidental(text: string): number | undefined {
+  if (text.length > MOST_ACCIDENTALS) return undefined;
+  if (/^[#♯]*$/.test(text)) return text.length;
+  if (/^[b♭]+$/.test(text)) return -text.length;
+  return undefined;
+}
+
+function findBase(lowerText: string): string | undefined {
+  const solfege = SOLFEGE.find((name) => lowerText.startsWith(name));
+  if (solfege !== undefined) return solfege;
+  return LETTERS.find((letter) => lowerText.startsWith(letter.toLowerCase()));
+}
+
+/** Reads a name like `sol`, `fa#`, `Bb` or `G♯`. Gives undefined when it isn't one. */
+export function readPitchName(text: string): PitchName | undefined {
+  const lowerText = text.trim().toLowerCase();
+  const base = findBase(lowerText);
+  if (base === undefined) return undefined;
+  const accidental = readAccidental(lowerText.slice(base.length));
+  return accidental === undefined ? undefined : { base, accidental };
+}
+
+function accidentalSigns(accidental: number, sharp: string, flat: string): string {
+  return accidental > 0 ? sharp.repeat(accidental) : flat.repeat(-accidental);
+}
+
+/** The fixed form a project saves, like `fa#` or `Bb`. */
+export function writePitchName(name: PitchName): string {
+  return name.base + accidentalSigns(name.accidental, '#', 'b');
+}
+
+/** The pitch as people read it, like `fa♯ 4`. */
+export function pitchToText(pitch: PitchValue): string {
+  const name = readPitchName(pitch.name);
+  if (name === undefined) return `${pitch.name} ${pitch.octave}`;
+  return `${name.base}${accidentalSigns(name.accidental, '♯', '♭')} ${pitch.octave}`;
+}
+
+/** Reads text like `sol 4`, `G#4` or `sol` (octave 4) as a pitch in the fixed form. */
+export function readPitchText(text: string): PitchValue | undefined {
+  const match = PITCH_WITH_OCTAVE.exec(text.trim());
+  const nameText = match === null ? text : (match[1] ?? '');
+  const octave = match === null ? DEFAULT_OCTAVE : Number(match[2]);
+  const name = readPitchName(nameText);
+  return name === undefined ? undefined : { name: writePitchName(name), octave };
+}
+
+export function isSolfege(name: PitchName): boolean {
+  return SOLFEGE.includes(name.base);
+}
