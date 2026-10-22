@@ -17,6 +17,22 @@ test('a rebuild stops the old plugins and starts the new set', async () => {
   expect(() => kernel.apiFor('sea')).toThrow('sea is not on');
 });
 
+test('a rebuild leaves the old registry whole, so the window can draw from it until the swap', async () => {
+  const kernel = await startTestPlugins(catalog, ['sea']);
+
+  await kernel.rebuild(['shore']);
+
+  expect([...kernel.registry.messages]).toEqual(['sea.splashed']);
+});
+
+test('stopping the plugins removes everything they added', async () => {
+  const kernel = await startTestPlugins(catalog, ['sea']);
+
+  kernel.stopPlugins();
+
+  expect([...kernel.registry.messages]).toEqual([]);
+});
+
 test("the base's listeners still hear messages after a rebuild (03 §11.2)", async () => {
   const kernel = await startTestPlugins(catalog, ['sea']);
   const heard: SentMessage[] = [];
