@@ -83,3 +83,27 @@
   color: var(--ui-muted);
   font-size: 0.875em;
 }
+
+/* Export and Tools: one full-width button each, with the file type or the tool's icon (09 §6, §7). */
+.rbs-export-list,
+.rbs-tools-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rbs-export-list button,
+.rbs-tools-list button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: start;
+}
+
+.rbs-export-extension {
+  margin-inline-start: auto;
+  color: var(--ui-muted);
+  font-size: 0.875em;
+  letter-spacing: 0.01em;
+}

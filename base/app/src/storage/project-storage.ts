@@ -117,7 +117,7 @@ async function deleteProject(running: Running, id: string): Promise<void> {
 async function saveToFile(running: Running, untitled: string) {
   const project = running.program.read();
   const bytes = await makeSaveFile(running.database, running.program.save(), project.assets);
-  return { fileName: fileNameFor(project.title, untitled), bytes };
+  return { fileName: fileNameFor(project.title, untitled, 'rbs'), bytes };
 }
 
 // Opening a file adds it to My Projects as its own entry, with its asset files (05 §11.3).

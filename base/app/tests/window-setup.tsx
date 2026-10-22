@@ -34,6 +34,8 @@ export const SEA_WORDS: PlainObject = {
   broken: 'Broken',
   net: 'Net',
   crab: 'Crab',
+  count: 'Count',
+  rendered: 'Rendered',
 };
 
 function Words({ text }: { text: string }) {

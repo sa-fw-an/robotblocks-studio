@@ -185,7 +185,9 @@
       "saveToFile": "احفظ في ملف",
       "close": "أغلق «مشاريعي»",
       "plugins": "الإضافات والإعدادات الجاهزة…",
-      "shortcuts": "اختصارات لوحة المفاتيح"
+      "shortcuts": "اختصارات لوحة المفاتيح",
+      "export": "تصدير…",
+      "tools": "الأدوات…"
     },
     "examples": {
       "title": "أمثلة",
@@ -226,6 +228,17 @@
       "closeQuestion": "إغلاق {tool} بدون إنشاء كتل؟",
       "closeYes": "إغلاق",
       "closeNo": "إبقاؤها مفتوحة"
+    },
+    "export": {
+      "title": "تصدير",
+      "close": "إغلاق التصدير",
+      "working": "جارٍ إنشاء {name}…",
+      "done": "{name} جاهز.",
+      "failed": "تعذّر إنشاء {name}."
+    },
+    "toolsList": {
+      "title": "الأدوات",
+      "close": "إغلاق الأدوات"
     },
     "spaceWithOneBlock": "{space}، كتلة واحدة",
     "spaceWithBlocks": "{space}، {count} كتل",
