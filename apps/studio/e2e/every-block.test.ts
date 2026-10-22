@@ -11,6 +11,7 @@ import {
   openApp,
   paletteBlocks,
   pickNewValue,
+  touchDrag,
   typedValueFor,
   workspaceBlocks,
 } from './app-page';
@@ -46,16 +47,7 @@ function touchHand(page: Page, touches: CDPSession): Hand {
   const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', points: Point[]) =>
     touches.send('Input.dispatchTouchEvent', { type, touchPoints: points });
   return {
-    // A finger first moves sideways, so the palette's own up-and-down scrolling doesn't take the touch (08 §13.1).
-    drag: async (from, to) => {
-      await touch('touchStart', [from]);
-      await touch('touchMove', [{ x: from.x + 20, y: from.y }]);
-      for (let step = 1; step <= 8; step++) {
-        const x = from.x + ((to.x - from.x) * step) / 8;
-        await touch('touchMove', [{ x, y: from.y + ((to.y - from.y) * step) / 8 }]);
-      }
-      await touch('touchEnd', []);
-    },
+    drag: (from, to) => touchDrag(touches, from, to),
     tap: async (target) => {
       const at = await middleOf(target);
       await page.touchscreen.tap(at.x, at.y);

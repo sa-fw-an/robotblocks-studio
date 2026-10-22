@@ -73,7 +73,14 @@
   "window": {
     "languageName": "English",
     "direction": "ltr",
-    "phoneMessage": "Works best on a bigger screen",
+    "phone": {
+      "bar": "Views",
+      "views": "Main area",
+      "palettes": "Palettes",
+      "blocks": "Blocks",
+      "stage": "Stage",
+      "panels": "Panels"
+    },
     "skipToBlocks": "Skip to blocks",
     "skipToStage": "Skip to stage",
     "skipToRunControls": "Skip to run controls",

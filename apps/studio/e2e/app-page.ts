@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import type { Locator, Page } from '@playwright/test';
+import type { CDPSession, Locator, Page } from '@playwright/test';
 
 /** The Logic palettes, in the order the palette bar shows them. */
 export const LOGIC_PALETTES = ['Flow', 'Action', 'Boxes', 'Number', 'Boolean', 'Extras'];
@@ -112,4 +112,18 @@ export async function pickNewValue(page: Page, tap: (target: Locator) => Promise
     await tap(picker.getByRole('option', { selected: false }).first());
   }
   await expect(picker).toHaveCount(0);
+}
+
+/** Drags with one finger in small steps. Playwright's touchscreen only taps, so this sends raw touches. */
+export async function touchDrag(touches: CDPSession, from: Point, to: Point): Promise<void> {
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', points: Point[]) =>
+    touches.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+  await touch('touchStart', [from]);
+  // The finger first moves sideways, so the palette's own up-and-down scrolling doesn't take it (08 §13.1).
+  await touch('touchMove', [{ x: from.x + 20, y: from.y }]);
+  for (let step = 1; step <= 8; step++) {
+    const x = from.x + ((to.x - from.x) * step) / 8;
+    await touch('touchMove', [{ x, y: from.y + ((to.y - from.y) * step) / 8 }]);
+  }
+  await touch('touchEnd', []);
 }
