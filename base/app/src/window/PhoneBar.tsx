@@ -2,6 +2,7 @@ import type { KeyboardEvent, ReactNode } from 'react';
 import type { FindText } from '../find-text';
 import { Icon } from './icons';
 import type { IconName } from './icons';
+import { tabAfterArrow } from './tab-arrows';
 
 /** The one main area a phone shows at a time (09 §4). */
 export type PhoneView = 'blocks' | 'stage' | 'panels';
@@ -19,8 +20,6 @@ const VIEW_AREAS: Record<PhoneView, string> = {
   panels: 'rbs-side-panels',
 };
 
-const ARROW_STEPS: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
-
 type PhoneBarProps = {
   views: PhoneView[];
   chosen: PhoneView;
@@ -35,9 +34,7 @@ type ViewTabsProps = Omit<PhoneBarProps, 'isPaletteOpen' | 'togglePalettes'>;
 // The views are tabs: arrow keys move between them, Tab moves on (WAI-ARIA tabs pattern).
 function ViewTabs({ views, chosen, choose, findText }: ViewTabsProps): ReactNode {
   function moveWithArrows(event: KeyboardEvent): void {
-    const step = ARROW_STEPS[event.key];
-    if (step === undefined) return;
-    const next = views[(views.indexOf(chosen) + step + views.length) % views.length];
+    const next = tabAfterArrow(event, views, chosen);
     if (next === undefined) return;
     choose(next);
     document.getElementById(`rbs-phone-tab-${next}`)?.focus();
