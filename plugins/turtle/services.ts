@@ -10,6 +10,7 @@ export type TurtleFacts = {
   hue: number;
 };
 
+// It draws through the calling block's ctx, so a caller of `moveTo` or `setShellHue` needs stage too.
 /** The `turtle` service: other threads' turtles, for ensemble's blocks (11 §5.3, §6.3). */
 export type TurtleService = {
   /** The facts of this stack's turtle. A turtle that never moved is at home; a finished thread's turtle keeps its last values. */

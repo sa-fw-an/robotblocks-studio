@@ -31,10 +31,13 @@ test('an ensemble program reads, moves and drives another turtle with no screen'
       printOf('ensemble.thread-y', { name: FIRST }),
       printOf('turtle.y'),
       printOf('ensemble.thread-heap', { name: FIRST, index: 1 }),
+      block('ensemble.set-thread-xy', { name: FIRST, x: 0, y: -20 }),
+      block('ensemble.set-thread-color', { color: 30 }),
+      printOf('ensemble.thread-y', { name: FIRST }),
     ],
   );
 
-  expect(printed).toEqual(['voice 2', '2', 'voice 1', '100', '150', '0', 'sol']);
+  expect(printed).toEqual(['voice 2', '2', 'voice 1', '100', '150', '0', 'sol', '-20']);
 });
 
 test('new turtle adds a named start stack to the project, and it runs', async () => {
