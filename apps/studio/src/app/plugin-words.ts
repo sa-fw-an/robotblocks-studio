@@ -25,11 +25,13 @@ export async function loadPluginWords(
   languages: readonly string[],
 ): Promise<PluginWords> {
   const words: PluginWords = Object.fromEntries(languages.map((language) => [language, {}]));
-  for (const [path, load] of Object.entries(textLoaders)) {
+  // The files load side by side, so each language added costs no extra wait.
+  const loads = Object.entries(textLoaders).map(async ([path, load]) => {
     const [, plugin = '', language = ''] = TEXT_PATH.exec(path) ?? [];
     const forLanguage = words[language];
-    if (!plugins.includes(plugin) || forLanguage === undefined) continue;
+    if (!plugins.includes(plugin) || forLanguage === undefined) return;
     forLanguage[plugin] = readWords(await load(), path);
-  }
+  });
+  await Promise.all(loads);
   return words;
 }

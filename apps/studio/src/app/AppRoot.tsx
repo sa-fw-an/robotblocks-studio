@@ -9,6 +9,8 @@ import {
   PaletteBar,
   Workspace,
   changeBlockSize,
+  chooseLanguageFiles,
+  listLanguageNames,
   listPalettes,
   makeBlockEditor,
   makeFindText,
@@ -25,7 +27,6 @@ import type {
   EditorState,
   EditorViewStore,
   FindText,
-  LanguageFiles,
   OpenReport,
   ProjectSource,
   RunSource,
@@ -34,7 +35,7 @@ import type {
 import { downloadProject, SaveStatus } from '@rbs/app/storage';
 import type { ProjectStorage } from '@rbs/app/storage';
 import { isBlockShown } from '@rbs/kernel';
-import presetEnglish from '../presets/text/en.json' with { type: 'json' };
+import { PRESET_WORDS } from '../presets/preset-words';
 import { snapshotKernel } from './kernel-snapshot';
 import type { KernelSnapshot } from './kernel-snapshot';
 import { Notices } from './Notices';
@@ -61,19 +62,15 @@ export type AppParts = {
   editorState: EditorState;
 };
 
-// A language is offered when the base has its words file (09 §9.1).
-const BASE_LANGUAGES: Record<string, LanguageFiles> = { en: BASE_ENGLISH };
-const LANGUAGE_NAMES = Object.fromEntries(
-  Object.entries(BASE_LANGUAGES).map(([code, files]) => [
-    code,
-    makeFindText(files, files)('window.languageName'),
-  ]),
+// The test languages are offered only when the page address asks for them, as in `?pseudo-languages` (12 §8).
+const LANGUAGE_NAMES = listLanguageNames(
+  new URLSearchParams(location.search).has('pseudo-languages'),
 );
 
 // Reads the App's own settings, and draws blocks at the block size setting, live (09 §8.1).
 function useBaseSettings(parts: AppParts): BaseSettingValues {
   const values = useSyncExternalStore(parts.userSettings.subscribe, parts.userSettings.read);
-  const settings = readBaseSettings(values, Object.keys(BASE_LANGUAGES));
+  const settings = readBaseSettings(values, Object.keys(LANGUAGE_NAMES));
   useLayoutEffect(() => {
     changeBlockSize(parts.editorState.workspace, settings.blockSize);
   }, [parts, settings.blockSize]);
@@ -84,11 +81,10 @@ function useBaseSettings(parts: AppParts): BaseSettingValues {
 function useFindText(parts: AppParts, set: PluginSetView, language: string): FindText {
   return useMemo(() => {
     // The preset cards' words sit with the plugins' words, under `presets`.
-    const englishWords = { ...parts.pluginWords.en, presets: presetEnglish };
+    const englishWords = { ...parts.pluginWords.en, presets: PRESET_WORDS.en ?? {} };
     const english = makeLanguageFiles(BASE_ENGLISH, englishWords);
-    const chosenBase = BASE_LANGUAGES[language] ?? BASE_ENGLISH;
-    const chosen = makeLanguageFiles(chosenBase, parts.pluginWords[language] ?? {});
-    const findText = makeFindText(chosen, english);
+    const chosenWords = { ...parts.pluginWords[language], presets: PRESET_WORDS[language] ?? {} };
+    const findText = makeFindText(chooseLanguageFiles(language, english, chosenWords), english);
     // Plugins find their words through api.text, so they follow the language too.
     set.base.setWords(findText);
     return findText;
