@@ -511,7 +511,7 @@
     "slots": {
       "harmonic": "armónico"
     },
-    "help": "Cada altura de adentro también toca un armónico encima: 1 es una octava más arriba."
+    "help": "Cada altura de adentro suena como su armónico: 1 es una octava más alta, 2 una octava y una quinta."
   },
   "tremolo": {
     "label": "trémolo",
