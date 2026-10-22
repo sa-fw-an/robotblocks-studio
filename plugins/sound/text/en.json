@@ -1,4 +1,60 @@
 {
   "title": "Sound",
-  "description": "Plays sounds at exact times, in time with the program."
+  "description": "Instruments and synths, played at exact times, in time with the program.",
+  "hint": "Sound",
+  "hints": {
+    "loading": "Loading sounds…",
+    "tapToTurnOn": "Tap to turn on sound",
+    "pausedByDevice": "Sound was paused. Tap to turn it back on."
+  },
+  "picker": {
+    "label": "Instrument",
+    "families": "Kind of instrument",
+    "instruments": "Instrument"
+  },
+  "families": {
+    "keys": "keys",
+    "bowed": "bowed strings",
+    "plucked": "plucked strings",
+    "wind": "wind",
+    "percussion": "percussion",
+    "electronic": "electronic",
+    "more": "more"
+  },
+  "instruments": {
+    "electronic-synth": "electronic synth",
+    "piano": "piano",
+    "harmonium": "harmonium",
+    "celeste": "celeste",
+    "violin": "violin",
+    "viola": "viola",
+    "cello": "cello",
+    "double-bass": "double bass",
+    "guitar": "guitar",
+    "acoustic-guitar": "acoustic guitar",
+    "electric-guitar": "electric guitar",
+    "bass": "bass",
+    "banjo": "banjo",
+    "mandolin": "mandolin",
+    "sitar": "sitar",
+    "koto": "koto",
+    "dulcimer": "dulcimer",
+    "flute": "flute",
+    "clarinet": "clarinet",
+    "saxophone": "saxophone",
+    "oboe": "oboe",
+    "bassoon": "bassoon",
+    "trumpet": "trumpet",
+    "trombone": "trombone",
+    "tuba": "tuba",
+    "xylophone": "xylophone",
+    "vibraphone": "vibraphone",
+    "sine": "sine",
+    "square": "square",
+    "triangle": "triangle",
+    "sawtooth": "sawtooth",
+    "am": "AM synth",
+    "fm": "FM synth",
+    "duo": "duo synth"
+  }
 }

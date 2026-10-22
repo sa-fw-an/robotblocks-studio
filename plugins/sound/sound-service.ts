@@ -1,50 +1,147 @@
-import type { TimeApi } from '@rbs/plugin-api';
-import type { NoteBooking, SoundService } from './services';
-import type { SoundOutput } from './sound-output';
+import type { EngineApi, TimeApi } from '@rbs/plugin-api';
+import { FALLBACK_SYNTH, MIDDLE_C_HZ } from './instruments';
+import type { InstrumentSource, LoadReport, SoundService, SynthName } from './services';
+import type { SoundOutput, VoiceRequest } from './sound-output';
+import { forgetFinished, pickVoiceToSteal, soundingAt, VOICE_LIMIT } from './voices';
+import type { Voice } from './voices';
 
-// One limit for the whole app, so many threads can't make the audio crackle (07 §12.1).
-export const VOICE_LIMIT = 32;
+// The fade is short enough to be silent within about 50 ms of pressing Stop (07 §12.3).
+const STOP_FADE_SECONDS = 0.03;
+const SHORTEST_SECONDS = 0.01; // 07 §12.1
+const LOUDEST_VOLUME = 100;
 
-type Voice = {
-  id: number;
-  channel: string;
-  start: number;
-  end: number;
+/** The `sound` service, plus what the plugin's own run hooks need. */
+export type FullSoundService = SoundService & {
+  // Resolves once the last Stop's fade has ended, so a new run never starts during it (07 §12.3).
+  untilQuiet(): Promise<void>;
 };
 
-function pickVoiceToSteal(soundingVoices: Voice[], channel: string): Voice | undefined {
-  const oldestFirst = soundingVoices.toSorted((first, second) => first.start - second.start);
-  return oldestFirst.find((voice) => voice.channel === channel) ?? oldestFirst[0];
+// What a loaded instrument plays: a synth, and the pitch a hit plays at.
+type Playable = { synth: SynthName; hz: number };
+
+const FALLBACK: Playable = { synth: FALLBACK_SYNTH, hz: MIDDLE_C_HZ };
+
+// One booking, with run time `at`, once its instrument is known.
+type Sound = Omit<VoiceRequest, 'loudness'> & { channel: string; volume: number };
+
+type SoundState = {
+  time: TimeApi;
+  engine: EngineApi;
+  output: SoundOutput;
+  registered: Map<string, InstrumentSource>;
+  loaded: Map<string, Playable>;
+  voices: Voice[];
+  // How many instruments are loading mid-run. Until none are, bookings wait in `waiting`.
+  loadsMidRun: number;
+  waiting: (() => void)[];
+  quiet: Promise<void>;
+};
+
+// Volumes come from other plugins' blocks, so they are kept inside 0 to 100 here.
+function toLoudness(volume: number): number {
+  return Math.min(Math.max(volume, 0), LOUDEST_VOLUME) / LOUDEST_VOLUME;
 }
 
-// The Step 1 sound check: only `play` (as a plain tone) and `silence` are built so far (07 §9.4).
-export type SoundCheckService = Pick<SoundService, 'play' | 'silence'>;
+// Sample files are not built yet (07 §18), so a sample falls back like a missing file (07 §10.3).
+function playableFor(source: InstrumentSource | undefined): Playable | undefined {
+  if (source?.kind !== 'synth') return undefined;
+  return { synth: source.synth, hz: source.hz };
+}
 
-export function makeSoundService(time: TimeApi, output: SoundOutput): SoundCheckService {
-  let voices: Voice[] = [];
-
-  function play(booking: NoteBooking): void {
-    // A booking that is already late plays now, never in the past (07 §4.3).
-    const start = Math.max(time.toClockTime(booking.at), time.now());
-    voices = voices.filter((voice) => voice.end > time.now());
-
-    const soundingVoices = voices.filter((voice) => voice.start <= start && voice.end > start);
-    if (soundingVoices.length >= VOICE_LIMIT) {
-      const stolenVoice = pickVoiceToSteal(soundingVoices, booking.channel);
-      if (stolenVoice !== undefined) {
-        output.stopVoice(stolenVoice.id, start);
-        voices = voices.filter((voice) => voice !== stolenVoice);
-      }
-    }
-
-    const id = output.startVoice(booking.hz, start, booking.length);
-    voices.push({ id, channel: booking.channel, start, end: start + booking.length });
+function load(state: SoundState, instruments: readonly string[]): Promise<LoadReport> {
+  const failed: string[] = [];
+  for (const instrument of new Set(instruments)) {
+    if (state.loaded.has(instrument)) continue;
+    const playable = playableFor(state.registered.get(instrument));
+    if (playable === undefined) failed.push(instrument);
+    state.loaded.set(instrument, playable ?? FALLBACK);
   }
+  return Promise.resolve({ failed });
+}
 
-  function silence(): void {
-    voices = [];
-    output.silence();
-  }
+function makeRoom(state: SoundState, channel: string, start: number): void {
+  state.voices = forgetFinished(state.voices, state.time.now());
+  const sounding = soundingAt(state.voices, start);
+  if (sounding.length < VOICE_LIMIT) return;
+  const stolen = pickVoiceToSteal(sounding, channel, start);
+  if (stolen === undefined) return;
+  state.output.stopVoice(stolen.id, start);
+  state.voices = state.voices.filter((voice) => voice !== stolen);
+}
 
-  return { play, silence };
+function bookNow(state: SoundState, { channel, volume, ...sound }: Sound): void {
+  // A booking that is already late plays now, never in the past (07 §4.3).
+  const start = Math.max(state.time.toClockTime(sound.at), state.time.now());
+  const length = Math.max(sound.length, SHORTEST_SECONDS);
+  makeRoom(state, channel, start);
+  const loudness = toLoudness(volume);
+  const id = state.output.startVoice({ ...sound, at: start, length, loudness });
+  state.voices.push({ id, channel, start, end: start + length });
+}
+
+// An instrument the scan before Play couldn't see loads now, while the whole run waits (07 §10.2).
+function loadMidRun(state: SoundState, instrument: string): void {
+  state.loadsMidRun += 1;
+  void state.engine.holdRunUntil(load(state, [instrument])).then(() => {
+    state.loadsMidRun -= 1;
+    if (state.loadsMidRun > 0) return;
+    const waiting = state.waiting;
+    state.waiting = [];
+    for (const bookWaiting of waiting) bookWaiting();
+  });
+}
+
+function book(
+  state: SoundState,
+  instrument: string,
+  makeSound: (playable: Playable) => Sound,
+): void {
+  if (!state.loaded.has(instrument)) loadMidRun(state, instrument);
+  const bookLoaded = (): void => {
+    bookNow(state, makeSound(state.loaded.get(instrument) ?? FALLBACK));
+  };
+  // Every booking waits while something loads, so all of them move with the held run.
+  if (state.loadsMidRun > 0) state.waiting.push(bookLoaded);
+  else bookLoaded();
+}
+
+export function makeSoundService(
+  time: TimeApi,
+  engine: EngineApi,
+  output: SoundOutput,
+): FullSoundService {
+  const state: SoundState = {
+    time,
+    engine,
+    output,
+    registered: new Map(),
+    loaded: new Map(),
+    voices: [],
+    loadsMidRun: 0,
+    waiting: [],
+    quiet: Promise.resolve(),
+  };
+  return {
+    registerInstrument(name, source) {
+      state.registered.set(name, source);
+      state.loaded.delete(name);
+    },
+    listInstruments: () => [...state.registered.keys()],
+    load: (instruments) => load(state, instruments),
+    play({ instrument, hz, vibrato, ...note }) {
+      book(state, instrument, ({ synth }) => ({ ...note, synth, hz, vibrato }));
+    },
+    hit({ instrument, ...hit }) {
+      book(state, instrument, ({ synth, hz }) => ({ ...hit, synth, hz }));
+    },
+    setMasterVolume(volume, at) {
+      output.setMasterVolume(toLoudness(volume), Math.max(time.toClockTime(at), time.now()));
+    },
+    silence() {
+      state.voices = [];
+      state.waiting = [];
+      state.quiet = output.silence(STOP_FADE_SECONDS);
+    },
+    untilQuiet: () => state.quiet,
+  };
 }
