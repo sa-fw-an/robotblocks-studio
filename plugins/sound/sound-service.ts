@@ -23,7 +23,13 @@ const MIDDLE_VOLUME = 50;
 export type FullSoundService = SoundService & {
   // Resolves once the last Stop's fade has ended, so a new run never starts during it (07 §12.3).
   untilQuiet(): Promise<void>;
+  // Every instrument added so far and where its sound comes from, so an offline render plays the same (07 §13.2).
+  instrumentSources(): Map<string, InstrumentSource>;
 };
+
+// Only these parts of the clock and the engine are used, so an offline render can hand in its own (07 §13.2).
+type SoundTime = Pick<TimeApi, 'now' | 'toClockTime'>;
+type SoundEngine = Pick<EngineApi, 'isRendering' | 'record' | 'holdRunUntil'>;
 
 const FALLBACK: InstrumentSource = { kind: 'synth', synth: FALLBACK_SYNTH, hz: MIDDLE_C_HZ };
 
@@ -36,8 +42,8 @@ type Sound = Omit<VoiceRequest, 'loudness'> & {
 type Untimed<Booking> = Omit<Booking, 'at'>;
 
 type SoundState = {
-  time: TimeApi;
-  engine: EngineApi;
+  time: SoundTime;
+  engine: SoundEngine;
   output: SoundOutput;
   registered: Map<string, InstrumentSource>;
   // What each loaded instrument plays: its own source, or the fallback when its files failed.
@@ -240,7 +246,7 @@ function bookMasterVolume(state: SoundState, volume: number, at: number): void {
   output.setMasterVolume(toLoudness(volume), Math.max(time.toClockTime(at), time.now()));
 }
 
-function makeState(time: TimeApi, engine: EngineApi, output: SoundOutput): SoundState {
+function makeState(time: SoundTime, engine: SoundEngine, output: SoundOutput): SoundState {
   return {
     time,
     engine,
@@ -257,8 +263,8 @@ function makeState(time: TimeApi, engine: EngineApi, output: SoundOutput): Sound
 }
 
 export function makeSoundService(
-  time: TimeApi,
-  engine: EngineApi,
+  time: SoundTime,
+  engine: SoundEngine,
   output: SoundOutput,
 ): FullSoundService {
   const state = makeState(time, engine, output);
@@ -294,5 +300,6 @@ export function makeSoundService(
       state.quiet = output.silence(STOP_FADE_SECONDS);
     },
     untilQuiet: () => state.quiet,
+    instrumentSources: () => new Map(state.registered),
   };
 }
