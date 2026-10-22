@@ -35,6 +35,10 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
       bookVisual: () => undefined,
     },
     tools: { open: () => undefined },
+    assets: {
+      store: () => Promise.reject(new Error('Music keeps no assets')),
+      read: () => Promise.resolve(undefined),
+    },
   };
   return { api, sound, sent };
 }

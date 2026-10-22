@@ -55,6 +55,10 @@ export function makeApi(project: () => Project, services: Record<string, object>
       bookVisual: () => undefined,
     },
     tools: { open: () => undefined },
+    assets: {
+      store: () => Promise.reject(new Error('No assets here')),
+      read: () => Promise.resolve(undefined),
+    },
   };
 }
 

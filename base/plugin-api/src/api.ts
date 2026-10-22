@@ -1,3 +1,4 @@
+import type { AssetsApi } from './assets';
 import type { EditStep } from './edit-steps';
 import type { HeadlessRender, RenderOptions } from './headless-render';
 import type { MessagesApi } from './messages';
@@ -49,6 +50,7 @@ export type PluginApi = {
   engine: EngineApi;
   time: TimeApi;
   tools: ToolsApi;
+  assets: AssetsApi;
   /** Says one of this plugin's text keys out loud through the app's one screen-reader announcer. Assertive is for errors (09 §13.1). */
   announce(key: string, loudness?: 'polite' | 'assertive'): void;
 };
