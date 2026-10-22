@@ -246,6 +246,12 @@ function bookMasterVolume(state: SoundState, volume: number, at: number): void {
   output.setMasterVolume(toLoudness(volume), Math.max(time.toClockTime(at), time.now()));
 }
 
+function silence(state: SoundState): void {
+  state.voices = [];
+  state.waiting = [];
+  state.quiet = state.output.silence(STOP_FADE_SECONDS);
+}
+
 function makeState(time: SoundTime, engine: SoundEngine, output: SoundOutput): SoundState {
   return {
     time,
@@ -294,10 +300,8 @@ export function makeSoundService(
       if (engine.isRendering()) engine.record('sound.masterVolume', at, { volume });
       else bookMasterVolume(state, volume, at);
     },
-    silence() {
-      state.voices = [];
-      state.waiting = [];
-      state.quiet = output.silence(STOP_FADE_SECONDS);
+    silence: () => {
+      silence(state);
     },
     untilQuiet: () => state.quiet,
     instrumentSources: () => new Map(state.registered),
