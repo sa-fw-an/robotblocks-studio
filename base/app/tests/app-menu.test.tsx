@@ -10,10 +10,10 @@ const findText = makeFindText({}, english);
 
 afterEach(cleanup);
 
-async function showMenu() {
+async function showMenu(openPlugins = () => undefined) {
   const started = await startStorage();
   await started.storage.openLastProject();
-  render(<AppMenu storage={started.storage} findText={findText} />);
+  render(<AppMenu storage={started.storage} findText={findText} openPlugins={openPlugins} />);
   return started;
 }
 
@@ -43,4 +43,16 @@ test('My projects opens as a dialog, and Escape closes it and gives focus back',
   expect(wasLeftForOthers).toBe(false);
   expect(screen.queryByRole('dialog', { name: 'My Projects' })).toBeNull();
   expect(document.activeElement).toBe(menuButton);
+});
+
+test('Plugins and presets in the app menu opens the plugins screen (09 §5)', async () => {
+  let openCount = 0;
+  await showMenu(() => {
+    openCount += 1;
+  });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Plugins and presets…' }));
+
+  expect(openCount).toBe(1);
 });

@@ -7,7 +7,12 @@ import { downloadProject, MyProjects } from '../storage/index';
 import type { ProjectStorage } from '../storage/index';
 import { IconButton } from './icons';
 
-type AppMenuProps = { storage: ProjectStorage; findText: FindText };
+type AppMenuProps = {
+  storage: ProjectStorage;
+  findText: FindText;
+  // The Plugins and presets screen is the join's, since it rebuilds the app (03 §11.2).
+  openPlugins: () => void;
+};
 
 // My Projects opens as a dialog over the window; Escape or Close shuts it (09 §5, §13.1).
 function MyProjectsDialog({ storage, findText, close }: AppMenuProps & { close: () => void }) {
@@ -39,10 +44,11 @@ function listMenuItems(props: AppMenuProps, openMyProjects: () => void) {
       words: findText('window.menu.saveToFile'),
       act: () => void downloadProject(storage, findText('storage.untitled')),
     },
+    { words: findText('window.menu.plugins'), act: props.openPlugins },
   ];
 }
 
-/** The app menu: New project, My projects and Save to a file (09 §5). It sits first in `toolbar.start`. */
+/** The app menu: New project, My projects, Save to a file, and Plugins and presets (09 §5). It sits first in `toolbar.start`. */
 export function AppMenu(props: AppMenuProps): ReactNode {
   const { findText } = props;
   const button = useRef<HTMLDivElement>(null);
