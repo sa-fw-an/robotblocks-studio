@@ -8,7 +8,7 @@ import {
 } from './pitch-names';
 import type { PitchValue } from './pitch-names';
 import { SEMITONES_PER_OCTAVE, tonicStep, usesFlats, withinOctave } from './scales';
-import type { Key } from './scales';
+import type { Key, Scale } from './scales';
 
 // Pitches are counted in semitones from C0, so A4 is 57 and C4 is 48.
 const A4_SEMITONE = 57;
@@ -19,8 +19,18 @@ export const C4_SEMITONE = 48;
 const SHARP_DEGREES = [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6];
 const FLAT_DEGREES = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];
 
-/** What turning a pitch into hertz depends on: the key, movable do and the tuning of A4. */
-export type Tuning = { key: Key; isMovableDo: boolean; a4: number };
+/** A tuning system: the ratio above its base pitch of each step in one octave (07 §8). */
+export type Temperament = { name: string; ratios: readonly number[]; base: number };
+
+/** What turning a pitch into hertz depends on: the key and its scale, movable do, A4 and the temperament. */
+export type Tuning = {
+  key: Key;
+  // Worked out from the key, or from a mode made with `define-mode` (11 §5.5).
+  scale: Scale;
+  isMovableDo: boolean;
+  a4: number;
+  temperament: Temperament;
+};
 
 /** Semitones from C0. Solfège starts from C, or from the key's tonic when movable do is on (11 §9). */
 export function semitoneOf(pitch: PitchValue, tuning: Tuning): number | undefined {
@@ -32,7 +42,7 @@ export function semitoneOf(pitch: PitchValue, tuning: Tuning): number | undefine
   return pitch.octave * SEMITONES_PER_OCTAVE + tonic + step + name.accidental;
 }
 
-/** Equal temperament, 12 steps to the octave: the only tuning in the first release (07 §8). */
+/** Equal temperament, 12 steps to the octave: the default tuning (07 §8). */
 export function hertzOf(semitone: number, a4: number): number {
   return a4 * 2 ** ((semitone - A4_SEMITONE) / SEMITONES_PER_OCTAVE);
 }
