@@ -1,3 +1,40 @@
 import { definePlugin } from '@rbs/plugin-api';
+import type { PluginApi } from '@rbs/plugin-api';
+import type { SoundService } from '../sound/services';
+import { DrumWheel, readDrum } from './drum-wheel';
+import { KIT, findKitSound, instrumentName } from './kit';
 
-export default definePlugin({});
+function registerKit(api: PluginApi): void {
+  const sound = api.services.get<SoundService>('sound');
+  for (const kitSound of KIT) {
+    sound.registerInstrument(instrumentName(kitSound), {
+      kind: 'synth',
+      synth: kitSound.synth,
+      hz: kitSound.hz,
+    });
+  }
+}
+
+// Only the drums the project names are made ready before Play (07 §10.1).
+async function loadNamedDrums(api: PluginApi): Promise<void> {
+  const instruments: string[] = [];
+  for (const value of api.program.findSlotValues('drums.drum')) {
+    const kitSound = findKitSound(value);
+    if (kitSound !== undefined) instruments.push(instrumentName(kitSound));
+  }
+  await api.services.get<SoundService>('sound').load(instruments);
+}
+
+export default definePlugin({
+  slotTypes: [
+    {
+      name: 'drum',
+      holds: 'text',
+      toText: String,
+      fromText: readDrum,
+      picker: DrumWheel,
+    },
+  ],
+  start: registerKit,
+  run: { prepare: loadNamedDrums },
+});
