@@ -5,21 +5,26 @@ export type Key = { tonic: string; mode: string };
 
 export const SEMITONES_PER_OCTAVE = 12;
 
+// The keys v3's key lists name, C♭ and the minor keys G♯, D♯ and A♯ too (v3 SHARPPREFERENCE, FLATPREFERENCE).
 export const KEY_NAMES = [
   'C',
   'C#',
   'Db',
   'D',
+  'D#',
   'Eb',
   'E',
   'F',
   'F#',
   'Gb',
   'G',
+  'G#',
   'Ab',
   'A',
+  'A#',
   'Bb',
   'B',
+  'Cb',
 ];
 
 /** Keeps a semitone count inside one octave, 0 to 11, for negative numbers too. */
