@@ -44,6 +44,8 @@ export function makeApi(project: () => Project, services: Record<string, object>
       holdRunUntil: (ready) => ready.then(() => undefined),
       renderHeadless: () => Promise.reject(new Error('Engine tests render through the engine')),
       isRendering: () => false,
+      status: () => 'stopped',
+      listThreads: () => [],
       record: () => undefined,
     },
     time: {

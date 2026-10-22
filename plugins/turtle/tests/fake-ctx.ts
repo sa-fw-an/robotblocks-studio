@@ -54,7 +54,10 @@ function* runFakeMouth(thread: ThreadTiming): MayPause<Signal | undefined> {
 }
 
 // The fake keeps one memory per definition, made from that same definition, so the type matches.
-function memoryParts(run: FakeRun, stack: string): Pick<BlockCtx, 'memory' | 'sharedMemory'> {
+function memoryParts(
+  run: FakeRun,
+  stack: string,
+): Pick<BlockCtx, 'memory' | 'sharedMemory' | 'memoryOf' | 'listThreads'> {
   const threadMemories = new Map<PluginMemory, PlainObject>();
   const find = (
     store: Map<PluginMemory, PlainObject>,
@@ -68,6 +71,8 @@ function memoryParts(run: FakeRun, stack: string): Pick<BlockCtx, 'memory' | 'sh
   return {
     memory: (definition) => find(threadMemories, definition, 'thread') as never,
     sharedMemory: (definition) => find(run.shared, definition, 'shared') as never,
+    memoryOf: () => undefined,
+    listThreads: () => [],
   };
 }
 

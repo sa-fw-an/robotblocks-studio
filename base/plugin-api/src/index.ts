@@ -67,7 +67,17 @@ export type {
   SlotValues,
   ValueOfSlot,
 } from './slots';
-export type { MayPause, Pause, RunResult, Signal, SignalRun, ThreadId, ThreadInfo } from './thread';
+export type {
+  MayPause,
+  Pause,
+  RunResult,
+  RunState,
+  Signal,
+  SignalRun,
+  ThreadId,
+  ThreadInfo,
+  ThreadStatus,
+} from './thread';
 export type { TextApi } from './text';
 export type { ToolDefinition, ToolProps, ToolsApi, ToolWindow, ToolWindowMode } from './tools';
 export type { Clock, TimeApi } from './time';

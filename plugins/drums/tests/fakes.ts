@@ -70,6 +70,8 @@ export function makeFakeThread(mouthSignal?: Signal): FakeThread {
     thread: { id: 1, name: 'Stack 1', stack: 'b1' },
     memory: notInThisFake,
     sharedMemory: notInThisFake,
+    memoryOf: notInThisFake,
+    listThreads: notInThisFake,
     setting: notInThisFake,
     send: notInThisFake,
     sendFrom: notInThisFake,

@@ -28,6 +28,8 @@ export function makeFakeCtx(stage: object, now: number): BlockCtx {
     thread: { id: 1, name: 'Stack 1', stack: 'b1' },
     memory: notInThisFake,
     sharedMemory: notInThisFake,
+    memoryOf: notInThisFake,
+    listThreads: notInThisFake,
     setting: notInThisFake,
     // The test hands in the real stage service, so it has the type each block asks for.
     service: () => stage as never,
