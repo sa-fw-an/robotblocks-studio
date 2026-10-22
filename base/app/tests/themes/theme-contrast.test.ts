@@ -32,7 +32,7 @@ describe.each(Object.entries(THEMES))(
       );
     });
 
-    test.each(['success', 'error'] as const)('words on a %s button read well', (fill) => {
+    test.each(['success', 'error', 'accent'] as const)('words on a %s fill read well', (fill) => {
       const ratio = contrastRatio(theme.ui.textOnColor, theme.ui[fill]);
       expect(ratio).toBeGreaterThanOrEqual(theme.minimumContrast);
     });

@@ -9,7 +9,7 @@ test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 const GRAB = { x: 10, y: 10 };
 // A Start's mouth and a holder's mouth start this far in and down from the block's corner (08 §4.1).
 const START_MOUTH = { x: 12, y: 40.5 };
-const HOLDER_MOUTH = { x: 12, y: 31.5 };
+const HOLDER_MOUTH = { x: 12, y: 32 };
 
 async function cornerOf(block: Locator): Promise<Point> {
   const box = await block.boundingBox();
