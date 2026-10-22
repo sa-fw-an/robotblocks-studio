@@ -18,14 +18,14 @@ import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
 const SOL_4 = { name: 'sol', octave: 4 };
 const NOTE_OF_SOL = [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: SOL_4 }])];
 
-test('set key and movable do make do the first note of the key', () => {
+test('set key and movable do make do the first note of the key, G3 for do 4 in G major as in v3', () => {
   const world = makeFakeWorld();
   runBlock(setKey, world, { key: 'G', mode: 'major' });
   runBlock(movableDo, world, { on: true });
 
   runBlock(pitch, world, { pitch: { name: 'do', octave: 4 } });
 
-  expect(Math.round(world.sound.notes[0]?.hz ?? 0)).toBe(392);
+  expect(Math.round(world.sound.notes[0]?.hz ?? 0)).toBe(196);
 });
 
 test('Movable do on vs off: changes what "sol" means', () => {
