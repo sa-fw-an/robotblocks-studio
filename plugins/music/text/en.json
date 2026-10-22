@@ -930,5 +930,9 @@
       "value": "value"
     },
     "help": "Plays this many notes on sol 4 in the time of one value: 3 in a 1/2 makes triplets."
+  },
+  "scalar-delta-pitch": {
+    "label": "scalar change in pitch",
+    "help": "How many scale steps the last note moved from the note before it, less than 0 going down."
   }
 }

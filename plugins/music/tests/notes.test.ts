@@ -8,6 +8,7 @@ import pitch from '../blocks/pitch';
 import pitchAs from '../blocks/pitch-as';
 import pitchNumber from '../blocks/pitch-number';
 import rest from '../blocks/rest';
+import scalarDeltaPitch from '../blocks/scalar-delta-pitch';
 import setKey from '../blocks/set-key';
 import sharp from '../blocks/sharp';
 import stepPitch from '../blocks/step-pitch';
@@ -315,6 +316,21 @@ test('pitch as gives what v3 pitch converter gives: fa♯ 4 in G major is scale 
     ['alphabet', 'letter-class', 'scale-degree', 'scalar-class', 'nth-degree'].map(as),
   ).toEqual(['F♯', 'F', '7', 7, 6]);
   expect(['pitch-class', 'staff-y', 'pitch-to-shade'].map(as)).toEqual([6, 37.5, 50]);
+});
+
+test('scalar change in pitch counts scale steps between the last two notes, as v3 does: sol to do 5 is 3', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([pitch, { pitch: SOL_4 }]),
+      mouthOf([pitch, { pitch: { name: 'do', octave: 5 } }]),
+    ],
+  });
+  expect(runBlock(scalarDeltaPitch, world)).toBe(0);
+
+  runBlock(note, world, { value: '1/4' });
+  runBlock(note, world, { value: '1/4' });
+
+  expect(runBlock(scalarDeltaPitch, world)).toBe(3);
 });
 
 test('two notes in a row start exactly where the last one ended', () => {

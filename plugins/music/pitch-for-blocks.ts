@@ -50,6 +50,17 @@ function lastSemitone(ctx: BlockCtx, tuning: Tuning): number {
   return semitoneOf(last, tuning) ?? 0;
 }
 
+/** The semitones (from C0) of the last two notes' pitches, earlier one first, or null until two notes have played. */
+export function lastTwoSemitones(ctx: BlockCtx): { before: number; last: number } | null {
+  const { lastPitch, pitchBeforeLast } = ctx.memory(musicMemory);
+  if (lastPitch === null || pitchBeforeLast === null) return null;
+  const tuning = tuningForBlock(ctx);
+  return {
+    before: semitoneOf(pitchBeforeLast, tuning) ?? 0,
+    last: semitoneOf(lastPitch, tuning) ?? 0,
+  };
+}
+
 /** Semitones from the last pitch to the note this many steps along the key's scale: 1 is the next note up. */
 export function scaleStepSize(ctx: BlockCtx, steps: number): number {
   const tuning = tuningForBlock(ctx);
