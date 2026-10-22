@@ -10,15 +10,13 @@ export type SpriteImage = { image: CanvasImageSource; width: number; height: num
 /** Gives a sprite's loaded picture by its URL, or undefined while it is still loading. */
 export type FindImage = (url: string) => SpriteImage | undefined;
 
-/** Clears the sprite canvas and paints every sprite, each turned to its heading. */
-export function paintSprites(
+/** Paints every sprite on top of what the canvas shows, each turned to its heading. */
+export function paintSpritesOnTop(
   frame: StageFrame,
   sprites: Iterable<StageSprite>,
   findImage: FindImage,
 ): void {
   const context = frame.context;
-  context.setTransform(1, 0, 0, 1, 0, 0);
-  context.clearRect(0, 0, frame.width, frame.height);
   setStageUnits(frame);
   for (const sprite of sprites) {
     const loaded = findImage(sprite.image);
@@ -32,4 +30,15 @@ export function paintSprites(
     context.drawImage(loaded.image, -sprite.size / 2, -height / 2, sprite.size, height);
     context.restore();
   }
+}
+
+/** Clears the sprite canvas and paints every sprite, each turned to its heading. */
+export function paintSprites(
+  frame: StageFrame,
+  sprites: Iterable<StageSprite>,
+  findImage: FindImage,
+): void {
+  frame.context.setTransform(1, 0, 0, 1, 0, 0);
+  frame.context.clearRect(0, 0, frame.width, frame.height);
+  paintSpritesOnTop(frame, sprites, findImage);
 }

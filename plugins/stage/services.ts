@@ -1,4 +1,5 @@
-import type { Value } from '@rbs/plugin-api';
+import type { Booking, Value } from '@rbs/plugin-api';
+import type { StageContext } from './paint-drawing';
 
 /** A point on the stage in stage units, not pixels: the origin is in the middle and y goes up (11 §5.2). */
 export type StagePoint = { x: number; y: number };
@@ -67,6 +68,36 @@ export type StageService = {
   edges(): StageEdges;
   /** Reads a value as a colour: a number is a hue, text like `#ff0000` is read, a colour value is kept. Undefined when it isn't one (04 §6.1). */
   readColor(value: Value): StageColor | undefined;
+};
+
+/** What the stage shows at the end of a render: the picture a picture exporter saves. */
+export type StageEndPicture = {
+  // The "default background" setting when no block set one.
+  background: StageColor;
+  grid: 'none' | 'cartesian' | 'polar';
+  // The stage point in the middle of the view, moved by `scroll`.
+  middle: StagePoint;
+  // Every line, fill and text since the last clear, oldest first.
+  drawings: StageDrawing[];
+  sprites: StageSprite[];
+};
+
+/** A canvas to paint the stage on, with its size in pixels. */
+export type StageCanvas = {
+  // A browser canvas's 2D context, or anything with the same drawing calls.
+  context: StageContext;
+  width: number;
+  height: number;
+};
+
+/** The `stage.picture` service: the stage's own picture rules, so a picture exporter saves what Play shows (11 §6.2). */
+export type StagePictureService = {
+  /** The CSS colour, like `#ff0068`, of a stage colour. */
+  colorToCss(color: StageColor): string;
+  /** What the stage shows after a render's bookings, from a fresh start. Other plugins' bookings are skipped. */
+  pictureAfter(bookings: readonly Booking[]): StageEndPicture;
+  /** Paints what the stage shows after a render's bookings onto a canvas, sprites included, as the stage piece does. */
+  paint(bookings: readonly Booking[], canvas: StageCanvas): Promise<void>;
 };
 
 /** Something the pointer did on the stage. `sprite` is the id of the sprite under it, like `turtle.s1`, if any. */
