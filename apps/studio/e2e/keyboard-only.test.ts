@@ -17,14 +17,17 @@ function politeWords(page: Page): Promise<string> {
 }
 
 // F6 and Tab to the palette, then the arrow keys to the block, as a keyboard user would.
-async function focusPaletteBlock(page: Page, palette: string, block: string): Promise<void> {
+// A palette block is named by its label and values, like "note 1/4", so "note value" is not taken for it.
+async function focusPaletteBlock(page: Page, palette: string, name: string): Promise<void> {
   await choosePaletteWithKeys(page, palette);
+  const wanted = page
+    .getByRole('list', { name: palette })
+    .getByRole('button', { name, exact: true });
   for (let presses = 0; presses < MAX_PRESSES; presses++) {
-    const focusedText = await page.locator(':focus').innerText();
-    if (focusedText.startsWith(block)) return;
+    if (await wanted.evaluate((node) => node === document.activeElement)) return;
     await page.keyboard.press('ArrowDown');
   }
-  throw new Error(`The ${palette} palette has no block named ${block}`);
+  throw new Error(`The ${palette} palette has no block named ${name}`);
 }
 
 // Presses a key in move mode and waits for the spot it says. Every announcement differs, even a repeat.
@@ -43,12 +46,15 @@ async function dropAt(page: Page, spot: string): Promise<void> {
       words = await stepSpot(page, key);
     }
   }
-  if (!words.includes(spot)) throw new Error(`No spot was read as "${spot}"`);
+  if (!words.includes(spot))
+    throw new Error(`No spot was read as "${spot}"; the last was "${words}"`);
   await page.keyboard.press('Enter');
 }
 
-async function addBlock(page: Page, where: { palette: string; block: string; spot: string }) {
-  await focusPaletteBlock(page, where.palette, where.block);
+type Adding = { palette: string; name: string; block: string; spot: string };
+
+async function addBlock(page: Page, where: Adding) {
+  await focusPaletteBlock(page, where.palette, where.name);
   await page.keyboard.press('Enter');
   await expect.poll(() => politeWords(page)).toContain(`Moving ${where.block}`);
   await dropAt(page, where.spot);
@@ -59,11 +65,27 @@ test('A whole program can be built, edited, run and deleted with the keyboard on
 }) => {
   await recordSoundAndDrawing(page);
   await openApp(page);
-  await addBlock(page, { palette: 'Action', block: 'start', spot: 'new stack here' });
-  await addBlock(page, { palette: 'Rhythm', block: 'note', spot: 'inside start' });
-  await addBlock(page, { palette: 'Pitch', block: 'pitch', spot: 'inside note 1/4' });
+  await addBlock(page, {
+    palette: 'Action',
+    name: 'start',
+    block: 'start',
+    spot: 'new stack here',
+  });
+  await addBlock(page, {
+    palette: 'Rhythm',
+    name: 'note 1/4',
+    block: 'note',
+    spot: 'inside start',
+  });
+  await addBlock(page, {
+    palette: 'Pitch',
+    name: 'pitch sol 4',
+    block: 'pitch',
+    spot: 'inside note 1/4',
+  });
   await addBlock(page, {
     palette: 'Graphics',
+    name: 'forward 100',
     block: 'forward',
     spot: 'after note 1/4, inside start',
   });
