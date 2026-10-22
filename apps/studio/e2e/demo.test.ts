@@ -88,5 +88,5 @@ test('the demo: drag two counting stacks, edit a value with the number pad, run,
 
   await expect(page.locator('.rbs-outline path[style*="drop-shadow"]').first()).toBeAttached();
   await expect(page.getByRole('contentinfo', { name: 'Status' })).toContainText('Running');
-  await expect(workspace(page).getByRole('alert')).toHaveCount(0);
+  await expect(workspace(page).locator('.rbs-failure')).toHaveCount(0);
 });

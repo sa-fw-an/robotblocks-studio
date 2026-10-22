@@ -157,11 +157,16 @@ export function BlockWords(props: { box: BlockBox }) {
   );
 }
 
+type WarningBadgeProps = { id: string; box: BlockBox; words: string; actions: BlockActions };
+
 /** A small yellow badge; tapping it shows "This works best inside…" (08 §12). */
-export function WarningBadge(props: { box: BlockBox; words: string; actions: BlockActions }) {
+// Out of the Tab order, so the workspace stays one Tab stop; the block's description reads it (08 §13.3, §14).
+export function WarningBadge(props: WarningBadgeProps) {
   return (
     <button
+      id={props.id}
       type="button"
+      tabIndex={-1}
       className="rbs-warning-badge"
       aria-label={props.words}
       onPointerDown={(event) => {

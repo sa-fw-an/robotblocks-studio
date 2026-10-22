@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { makeToyProject } from './editor-test-base';
-import { findBlock, mountEditor } from './editor-mount';
+import { descriptionOf, findBlock, mountEditor } from './editor-mount';
 
 afterEach(() => {
   cleanup();
@@ -132,6 +132,15 @@ test('a "belongs inside" block shows a warning badge with its message', async ()
   expect(screen.getByRole('dialog', { name: 'Warning' }).textContent).toContain(
     'works best inside a repeat',
   );
+});
+
+test('a "belongs inside" warning is read after the block name, and its badge is no extra Tab stop', async () => {
+  await mountEditor(project);
+
+  const badge = within(block('tag')).getByRole('button');
+
+  expect(descriptionOf(block('tag'))).toBe('This works best inside a repeat block.');
+  expect(badge.tabIndex).toBe(-1);
 });
 
 test('Help shows the block help from its plugin text', async () => {

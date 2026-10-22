@@ -32,6 +32,7 @@ export type MountedEditor = ToyWorld & {
   editor: BlockEditor;
   run: FakeRun;
   ranStacks: BlockId[];
+  announcer: Announcer;
   changeWords: (chosenWords: LanguageFiles) => void;
 };
 
@@ -120,6 +121,7 @@ export async function mountEditor(
     editor,
     run,
     ranStacks: parts.ranStacks,
+    announcer,
     // As the app does when the language changes: a new editor with new words, on the same state.
     changeWords(newWords) {
       mounted.editor = makeToyEditor(parts, newWords);
@@ -133,6 +135,17 @@ export async function mountEditor(
 /** A block's spoken name starts with its label and values, like "repeat 4", then says its shape and place. */
 export function blockNameOf(item: HTMLElement): string {
   return item.getAttribute('aria-label')?.split(',')[0] ?? '';
+}
+
+/** What a screen reader says after an element's name: the words of the parts its `aria-describedby` names. */
+export function descriptionOf(element: HTMLElement): string {
+  const ids = element.getAttribute('aria-describedby')?.split(' ') ?? [];
+  return ids
+    .map((id) => {
+      const part = document.getElementById(id);
+      return part?.getAttribute('aria-label') ?? part?.textContent ?? '';
+    })
+    .join(' ');
 }
 
 /** The drawn workspace block whose spoken name starts with these words, like "repeat 4". */

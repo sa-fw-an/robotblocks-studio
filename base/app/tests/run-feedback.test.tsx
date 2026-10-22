@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
-import { act, cleanup, within } from '@testing-library/react';
+import { act, cleanup } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { makeToyProject } from './editor-test-base';
-import { findBlock, mountEditor } from './editor-mount';
+import { descriptionOf, findBlock, mountEditor } from './editor-mount';
 
 afterEach(cleanup);
 
@@ -46,7 +46,7 @@ test('the glow goes when its thread ends', async () => {
   expect(step().querySelector('path')?.style.filter).toBe('');
 });
 
-test('a failed block shows a red outline and its plugin message', async () => {
+test('a failed block shows a red outline and its plugin message, read as its description', async () => {
   const mounted = await mountEditor(project);
 
   act(() => {
@@ -54,7 +54,18 @@ test('a failed block shows a red outline and its plugin message', async () => {
   });
 
   expect(step().className).toContain('is-failed');
-  expect(within(step()).getByRole('alert').textContent).toBe('That is too far.');
+  expect(descriptionOf(step())).toBe('That is too far.');
+});
+
+test('a new error is said out loud through the one announcer, as assertive', async () => {
+  const mounted = await mountEditor(project);
+
+  act(() => {
+    mounted.run.send('run.blockFailed', { block: 'a1', code: 'tooFar', params: {} });
+  });
+  await act(() => Promise.resolve());
+
+  expect(mounted.announcer.read().assertive).toBe('Problem in step: That is too far.');
 });
 
 test("an engine error uses the base's own words", async () => {
@@ -68,7 +79,7 @@ test("an engine error uses the base's own words", async () => {
     });
   });
 
-  expect(within(step()).getByRole('alert').textContent).toBe('This needs a number, but got cat.');
+  expect(descriptionOf(step())).toBe('This needs a number, but got cat.');
 });
 
 test('the error clears on the next Play', async () => {
@@ -81,5 +92,5 @@ test('the error clears on the next Play', async () => {
     mounted.run.send('run.started', {});
   });
 
-  expect(within(step()).queryByRole('alert')).toBeNull();
+  expect(step().hasAttribute('aria-describedby')).toBe(false);
 });
