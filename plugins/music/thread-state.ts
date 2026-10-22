@@ -23,7 +23,7 @@ import {
 } from './settings';
 import { EQUAL_TEMPERAMENT, ratiosOf } from './temperaments';
 
-/** Quarter notes per minute from beats per minute and the note value of one beat, kept to 1–1000 (07 §7). */
+/** Quarter notes per minute from beats per minute and the note value of one beat, kept to 30–1000 (07 §7). */
 export function quarterNotesPerMinute(beatsPerMinute: number, beatValue: Fraction): number {
   const quarters = (beatsPerMinute * beatValue.top * QUARTERS_PER_WHOLE_NOTE) / beatValue.bottom;
   return Math.min(Math.max(quarters, LOWEST_TEMPO), HIGHEST_TEMPO);
