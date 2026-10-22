@@ -69,3 +69,34 @@ test('set drum for pitches makes every pitch play that drum, and gives back the 
   expect(world.sound.hits).toMatchObject([{ instrument: 'drums.kick' }]);
   expect(world.sound.notes).toMatchObject([{ at: 2 / 3 }]);
 });
+
+test('a drum volume makes that drum play at its own volume, and leaves other drums at the note volume', () => {
+  const world: FakeWorld = makeFakeWorld({
+    mouths: [
+      function* (ctx) {
+        yield* musicFor(world).playDrum(ctx, 'drums.kick');
+        yield* musicFor(world).playDrum(ctx, 'drums.snare');
+        return undefined;
+      },
+    ],
+  });
+
+  musicFor(world).setDrumVolume(world.ctx, 'drums.kick', 90);
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.sound.hits).toMatchObject([
+    { instrument: 'drums.kick', volume: 90 },
+    { instrument: 'drums.snare', volume: 50 },
+  ]);
+});
+
+test('a drum volume also sets the volume of pitches played as that drum', () => {
+  const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: SOL_4 }])] });
+  const music = musicFor(world);
+
+  music.setDrumVolume(world.ctx, 'drums.tom', 20);
+  music.setDrumForPitches(world.ctx, 'drums.tom');
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.sound.hits).toMatchObject([{ instrument: 'drums.tom', volume: 20 }]);
+});
