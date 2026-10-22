@@ -59,7 +59,7 @@ test('only the innermost harmonic counts, as in v3', () => {
   expect(world.sound.notes.map((booking) => booking.hz)).toEqual([sol * 3]);
 });
 
-test('tremolo and distortion inside it put both effects on the note, outer one first', () => {
+test('tremolo and distortion inside it put both effects on the note, in the v3 order: distortion first', () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([distortion, { amount: 40 }]), ...NOTE_OF_SOL],
   });
@@ -67,9 +67,19 @@ test('tremolo and distortion inside it put both effects on the note, outer one f
   runBlock(tremolo, world, { rate: 10, depth: 50 });
 
   expect(world.sound.notes[0]?.effects).toEqual([
-    { kind: 'tremolo', rateHz: 10, depth: 50 },
     { kind: 'distortion', amount: 40 },
+    { kind: 'tremolo', rateHz: 10, depth: 50 },
   ]);
+});
+
+test('a tremolo inside a tremolo replaces it, as v3 keeps only the innermost of each effect', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([tremolo, { rate: 4, depth: 20 }]), ...NOTE_OF_SOL],
+  });
+
+  runBlock(tremolo, world, { rate: 10, depth: 50 });
+
+  expect(world.sound.notes[0]?.effects).toEqual([{ kind: 'tremolo', rateHz: 4, depth: 20 }]);
 });
 
 test('chorus books its rate, delay and depth with each note inside', () => {
