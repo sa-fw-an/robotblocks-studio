@@ -9,6 +9,7 @@ import { entryWithoutPlugins } from './checks/entry-without-plugins.ts';
 
 const PLUGIN_MAIN = /\/plugins\/([^/]+)\/main\.ts$/;
 const MAX_LISTED_FILE_BYTES = 20 * 1024 * 1024;
+const SOUND_FILE = /\.(wav|mp3|ogg|m4a|flac)$/;
 
 // Plugin code goes to assets/plugins/, so the service worker can tell it from the shell (10 §3.3).
 function chunkFileName(chunk: Rolldown.PreRenderedChunk): string {
@@ -56,6 +57,8 @@ export default defineConfig({
   base: './',
   plugins: [react(), offline, entryWithoutPlugins()],
   build: {
+    // A small sound would be baked into the plugin's code; as a file it loads only when it is played.
+    assetsInlineLimit: (file) => (SOUND_FILE.test(file) ? false : undefined),
     rolldownOptions: {
       // The test pages are built next to the app (12 §5, §6).
       input: ['index.html', 'bare.html', 'sound-check.html'],
