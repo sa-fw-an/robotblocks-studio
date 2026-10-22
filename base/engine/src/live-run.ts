@@ -23,7 +23,10 @@ export type LiveRun = {
   providedClock: Clock | undefined;
   // Clock time = run time + offset. Pause, Step and Slow only move this (07 §3.2).
   offset: number;
-  pausedAt: number;
+  // The clock time when the run was last paused or held: the offset catches up from here.
+  frozenAt: number;
+  // How many plugins are holding the run while something loads (07 §10.2).
+  holds: number;
   slowSeconds: number | undefined;
   lastSlowStep: number;
   visuals: VisualQueue;
@@ -31,9 +34,29 @@ export type LiveRun = {
   runNumber: number;
 };
 
-// While paused the offset only catches up on Resume, so the paused time must not count (07 §3.2).
+// Pause and holds both stop run time; the offset catches up once neither is left (07 §3.2, §10.2).
+function isFrozen(live: LiveRun): boolean {
+  return live.status === 'paused' || live.holds > 0;
+}
+
+// Call before pausing or holding: remembers when run time stopped.
+export function freezeRunTime(live: LiveRun): void {
+  if (!isFrozen(live)) live.frozenAt = live.runClock.now();
+}
+
+// Call after resuming or letting go: every thread moves on together by the frozen time (07 §3.2).
+export function thawRunTime(live: LiveRun): void {
+  if (!isFrozen(live)) live.offset += live.runClock.now() - live.frozenAt;
+}
+
+// None while held. In Slow mode none either: each slow step allows one (06 §11).
+export function freeBlocks(live: LiveRun): number {
+  return live.slowSeconds === undefined && live.holds === 0 ? Infinity : 0;
+}
+
+// While frozen the offset only catches up later, so the frozen time must not count (07 §3.2).
 function runClockNow(live: LiveRun): number {
-  return live.status === 'paused' ? live.pausedAt : live.runClock.now();
+  return isFrozen(live) ? live.frozenAt : live.runClock.now();
 }
 
 export function runTimeNow(live: LiveRun): number {
