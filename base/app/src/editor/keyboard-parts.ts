@@ -3,7 +3,7 @@ import type { AccessParts } from '../access/access-state';
 import type { Announcer } from '../access/announcer';
 import type { EditorActions, EditRules, Moving } from '../access/edit-rules';
 import type { Spot } from '../spots';
-import { deleteBlocks } from './block-actions';
+import { copyToClipboard, deleteBlocks, duplicateBlocks } from './block-actions';
 import type { BlockEditor } from './block-editor';
 import { makeNewBlock } from './block-steps';
 import { makeMoveStep } from './move-step';
@@ -83,6 +83,15 @@ function makeEditorActions(editor: BlockEditor): EditorActions {
         ?.querySelector<HTMLElement>('.rbs-palette-block[tabindex="0"]')
         ?.focus();
     },
+    showHelp: (block) => {
+      editor.workspace.setState({ helpBlock: block });
+    },
+    // The copy is made before the delete, so the clipboard holds what was cut.
+    cutBlocks: (block) => {
+      void copyToClipboard(editor, block);
+      deleteBlocks(editor, block, false);
+    },
+    duplicateBlocks: (block) => duplicateBlocks(editor, block, false),
   };
 }
 

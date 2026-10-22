@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { BlockId } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import type { BlockEditor } from './block-editor';
 import { ButtonIcon } from './button-icons';
@@ -155,17 +156,32 @@ export function WorkspaceButtons(props: { editor: BlockEditor }) {
   );
 }
 
-function Bubble(props: { editor: BlockEditor; label: string; words: string }) {
-  const { editor } = props;
+type BubbleProps = { editor: BlockEditor; block: BlockId; label: string; words: string };
+
+// The bubble takes focus when it opens; Escape or Close shuts it and focus goes back to its block (09 §13.1).
+function Bubble({ editor, block, label, words }: BubbleProps) {
+  const closeButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    closeButton.current?.focus();
+  }, []);
+  function close(): void {
+    editor.workspace.setState({ helpBlock: undefined, warningBlock: undefined });
+    editor.elements.workspace?.querySelector<HTMLElement>(`[data-block="${block}"]`)?.focus();
+  }
   return (
-    <div role="dialog" className="rbs-bubble" aria-label={props.label}>
-      <p>{props.words}</p>
-      <button
-        type="button"
-        onClick={() => {
-          editor.workspace.setState({ helpBlock: undefined, warningBlock: undefined });
-        }}
-      >
+    <div
+      role="dialog"
+      className="rbs-bubble"
+      aria-label={label}
+      onKeyDown={(event) => {
+        // Escape here closes the bubble only; it must not also stop the program (09 §7.1).
+        if (event.key !== 'Escape') return;
+        event.preventDefault();
+        close();
+      }}
+    >
+      <p>{words}</p>
+      <button ref={closeButton} type="button" onClick={close}>
         {editor.findText('editor.close')}
       </button>
     </div>
@@ -194,17 +210,19 @@ export function BlockBubble(props: { editor: BlockEditor }) {
   const warningBlock = useStore(editor.workspace, (state) => state.warningBlock);
   const blocks = editor.source.read().blocks;
   const helpName = helpBlock === undefined ? undefined : blocks[helpBlock]?.name;
-  if (helpName !== undefined) {
+  if (helpBlock !== undefined && helpName !== undefined) {
     return (
       <Bubble
         editor={editor}
+        block={helpBlock}
         label={editor.findText('editor.help')}
         words={helpWords(editor, helpName)}
       />
     );
   }
   const warningName = warningBlock === undefined ? undefined : blocks[warningBlock]?.name;
-  if (warningName === undefined) return null;
+  if (warningBlock === undefined || warningName === undefined) return null;
   const words = belongsInsideWords(editor, warningName);
-  return <Bubble editor={editor} label={editor.findText('editor.warning')} words={words} />;
+  const label = editor.findText('editor.warning');
+  return <Bubble editor={editor} block={warningBlock} label={label} words={words} />;
 }
