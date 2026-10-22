@@ -1,0 +1,58 @@
+import { definePlugin } from '@rbs/plugin-api';
+import imageBlock from './blocks/image';
+import showBlock from './blocks/show';
+import costumeBlock from './blocks/costume';
+import clearMediaBlock from './blocks/clear-media';
+import speakBlock from './blocks/speak';
+import playSoundFileBlock from './blocks/play-sound-file';
+import { AddFileButton } from './add-file-button';
+import colors from './colors';
+import {
+  findMediaState,
+  forgetFiles,
+  loadProjectFiles,
+  startMedia,
+  stopSpeaking,
+} from './media-state';
+import type { MediaState } from './media-state';
+import memory from './memory';
+
+// `stop` is handed no api, so this is its only way to reach what `start` made (03 §4.3).
+let startedState: MediaState | undefined;
+
+export default definePlugin({
+  blocks: [imageBlock, showBlock, costumeBlock, clearMediaBlock, speakBlock, playSoundFileBlock],
+  palettes: [{ name: 'media', color: 'media' }],
+  colors,
+  memory,
+  valueTypes: [{ name: 'picture', toText: () => '' }],
+  pieces: [
+    {
+      name: 'add-file',
+      space: 'toolbar.end',
+      order: 200,
+      label: 'media.add-file.label',
+      view: AddFileButton,
+    },
+  ],
+  start(api) {
+    startedState = startMedia(api);
+  },
+  stop() {
+    if (startedState === undefined) return;
+    stopSpeaking(startedState);
+    forgetFiles(startedState);
+    startedState = undefined;
+  },
+  run: {
+    // A headless run loads nothing and shows nothing (07 §13.2).
+    async prepare(api, run) {
+      const state = findMediaState(api);
+      state.isHeadless = run.isHeadless;
+      if (!run.isHeadless) await loadProjectFiles(api, state);
+    },
+    stopped(api) {
+      stopSpeaking(findMediaState(api));
+    },
+  },
+});

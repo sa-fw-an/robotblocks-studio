@@ -1,0 +1,191 @@
+import { afterEach, expect, test, vi } from 'vitest';
+import clearMediaBlock from '../blocks/clear-media';
+import costumeBlock from '../blocks/costume';
+import imageBlock from '../blocks/image';
+import playSoundFileBlock from '../blocks/play-sound-file';
+import showBlock from '../blocks/show';
+import speakBlock from '../blocks/speak';
+import { FakeFailure, PICTURE, SOUND, runBlock, startMedia } from './start-media';
+
+const TURTLE = { image: 'turtle.svg', at: { x: 30, y: 40 }, heading: 90, size: 40 };
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+async function preparedMedia(options: Parameters<typeof startMedia>[0] = {}) {
+  const world = await startMedia({ assets: [PICTURE, SOUND], turtle: TURTLE, ...options });
+  await world.prepare();
+  return world;
+}
+
+function pictureOf(world: Awaited<ReturnType<typeof preparedMedia>>) {
+  return runBlock(imageBlock, world.ctx, { file: { asset: PICTURE.id } });
+}
+
+test('image gives the picture of a file added to the project', async () => {
+  const world = await preparedMedia();
+
+  expect(pictureOf(world)).toEqual({ picture: expect.stringMatching(/^blob:/) as string });
+});
+
+test('image with no file chosen gives no picture, like v3’s empty media block', async () => {
+  const world = await preparedMedia();
+
+  expect(runBlock(imageBlock, world.ctx, { file: '' })).toEqual({ picture: '' });
+});
+
+test('image whose bytes this browser lacks stops with "missing file"', async () => {
+  const world = await preparedMedia({ hasBytes: false });
+
+  expect(() => pictureOf(world)).toThrow(new FakeFailure('missingFile'));
+});
+
+test('a headless run loads nothing and gives no picture', async () => {
+  const world = await startMedia({ assets: [PICTURE], turtle: TURTLE });
+  await world.prepare(true);
+
+  expect(pictureOf(world)).toEqual({ picture: '' });
+});
+
+test('avatar dresses this thread’s turtle in the picture, size steps wide', async () => {
+  const world = await preparedMedia();
+  const picture = pictureOf(world);
+
+  runBlock(costumeBlock, world.ctx, { size: 55, picture: picture as never });
+
+  expect(world.happened.costumes).toEqual([
+    {
+      at: 1.5,
+      id: 'turtle.s1',
+      costume: { image: expect.stringMatching(/^blob:/) as string, size: 55 },
+    },
+  ]);
+});
+
+test('avatar with no picture keeps the turtle’s own look, as in v3', async () => {
+  const world = await preparedMedia();
+
+  runBlock(costumeBlock, world.ctx, { size: 55, picture: { picture: '' } });
+  runBlock(costumeBlock, world.ctx, { size: 55, picture: '' });
+
+  expect(world.happened.costumes).toEqual([]);
+});
+
+test('avatar with something that is not a picture stops with a kind error', async () => {
+  const world = await preparedMedia();
+
+  expect(() => runBlock(costumeBlock, world.ctx, { size: 55, picture: 12 })).toThrow(
+    new FakeFailure('notAPicture'),
+  );
+});
+
+test('show puts a picture at the turtle, facing its way, as its own sprite', async () => {
+  const world = await preparedMedia();
+
+  runBlock(showBlock, world.ctx, { size: 80, what: pictureOf(world) as never });
+
+  expect(world.happened.sprites).toEqual([
+    {
+      at: 1.5,
+      id: 'media.s1.1',
+      sprite: {
+        image: expect.stringMatching(/^blob:/) as string,
+        size: 80,
+        at: TURTLE.at,
+        heading: 90,
+      },
+    },
+  ]);
+});
+
+test('show draws text and numbers at the turtle, size steps tall', async () => {
+  const world = await preparedMedia();
+
+  runBlock(showBlock, world.ctx, { size: 24, what: 'hello' });
+  runBlock(showBlock, world.ctx, { size: 24, what: 12 });
+
+  expect(world.happened.drawings.map(({ drawing }) => drawing)).toMatchObject([
+    { kind: 'text', text: 'hello', size: 24, at: TURTLE.at, heading: 90 },
+    { kind: 'text', text: '12' },
+  ]);
+});
+
+test('a turtle that hasn’t moved shows things at home', async () => {
+  const world = await startMedia({ turtle: undefined });
+  await world.prepare();
+
+  runBlock(showBlock, world.ctx, { size: 24, what: 'hi' });
+
+  expect(world.happened.drawings[0]?.drawing).toMatchObject({ at: { x: 0, y: 0 }, heading: 0 });
+});
+
+test('erase media takes away the pictures this turtle showed', async () => {
+  const world = await preparedMedia();
+  runBlock(showBlock, world.ctx, { size: 80, what: pictureOf(world) as never });
+  runBlock(showBlock, world.ctx, { size: 80, what: pictureOf(world) as never });
+
+  runBlock(clearMediaBlock, world.ctx);
+
+  const hidden = world.happened.sprites.filter((shown) => shown.sprite === 'hidden');
+  expect(hidden.map((shown) => shown.id)).toEqual(['media.s1.1', 'media.s1.2']);
+});
+
+test('speak reads the text aloud with the browser’s voice when due, and Stop silences it', async () => {
+  const speech = { speak: vi.fn(), cancel: vi.fn() };
+  vi.stubGlobal('speechSynthesis', speech);
+  vi.stubGlobal(
+    'SpeechSynthesisUtterance',
+    class {
+      constructor(readonly text: string) {}
+    },
+  );
+  const world = await preparedMedia();
+
+  runBlock(speakBlock, world.ctx, { text: 'hello' });
+  expect(speech.speak).not.toHaveBeenCalled();
+  for (const show of world.happened.visuals) show();
+
+  expect(speech.speak).toHaveBeenCalledWith({ text: 'hello' });
+  world.pressStop();
+  expect(speech.cancel).toHaveBeenCalled();
+});
+
+test('a headless run speaks nothing', async () => {
+  const world = await startMedia();
+  await world.prepare(true);
+
+  runBlock(speakBlock, world.ctx, { text: 'hello' });
+
+  expect(world.happened.visuals).toEqual([]);
+});
+
+test('play sound file books the file on the sound clock at the thread’s run time', async () => {
+  const world = await preparedMedia();
+
+  runBlock(playSoundFileBlock, world.ctx, { file: { asset: SOUND.id } });
+
+  expect(world.happened.instruments).toEqual(['media.file-a2']);
+  expect(world.happened.hits).toMatchObject([
+    { instrument: 'media.file-a2', at: 1.5, channel: 'media.7' },
+  ]);
+});
+
+test('play sound file with no file plays nothing; with missing bytes it stops', async () => {
+  const world = await preparedMedia();
+  runBlock(playSoundFileBlock, world.ctx, { file: '' });
+  expect(world.happened.hits).toEqual([]);
+
+  const lacking = await preparedMedia({ hasBytes: false });
+  expect(() => runBlock(playSoundFileBlock, lacking.ctx, { file: { asset: SOUND.id } })).toThrow(
+    new FakeFailure('missingFile'),
+  );
+});
+
+test('play sound file with the Sound plugin off stops with a kind error', async () => {
+  const world = await preparedMedia({ isSoundOn: false });
+
+  expect(() => runBlock(playSoundFileBlock, world.ctx, { file: { asset: SOUND.id } })).toThrow(
+    new FakeFailure('noSound'),
+  );
+});
