@@ -187,7 +187,9 @@
       "plugins": "الإضافات والإعدادات الجاهزة…",
       "shortcuts": "اختصارات لوحة المفاتيح",
       "export": "تصدير…",
-      "tools": "الأدوات…"
+      "tools": "الأدوات…",
+      "savePreset": "حفظ كإعداد جاهز…",
+      "openPreset": "فتح إعداد جاهز…"
     },
     "examples": {
       "title": "أمثلة",
@@ -239,6 +241,21 @@
     "toolsList": {
       "title": "الأدوات",
       "close": "إغلاق الأدوات"
+    },
+    "presets": {
+      "saveTitle": "حفظ كإعداد جاهز",
+      "openTitle": "فتح إعداد جاهز",
+      "close": "إغلاق",
+      "saveIntro": "يحفظ الإضافات المفعّلة الآن كملف إعداد جاهز يمكنك مشاركته مع صفك.",
+      "nameLabel": "اسم الإعداد الجاهز",
+      "save": "حفظ الإعداد الجاهز",
+      "untitled": "إعدادي الجاهز",
+      "saved": "تم حفظ {name}. شارك الملف مع صفك.",
+      "fileLabel": "ملف الإعداد الجاهز",
+      "notPreset": "هذا ليس ملف إعداد جاهز.",
+      "switchQuestion": "التبديل إلى {name}؟ يبقى مشروعك مفتوحًا.",
+      "switchYes": "تبديل",
+      "switchNo": "إلغاء"
     },
     "spaceWithOneBlock": "{space}، كتلة واحدة",
     "spaceWithBlocks": "{space}، {count} كتل",

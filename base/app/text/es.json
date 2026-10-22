@@ -187,7 +187,9 @@
       "plugins": "Complementos y perfiles…",
       "shortcuts": "Atajos de teclado",
       "export": "Exportar…",
-      "tools": "Herramientas…"
+      "tools": "Herramientas…",
+      "savePreset": "Guardar como perfil…",
+      "openPreset": "Abrir perfil…"
     },
     "examples": {
       "title": "Ejemplos",
@@ -239,6 +241,21 @@
     "toolsList": {
       "title": "Herramientas",
       "close": "Cerrar Herramientas"
+    },
+    "presets": {
+      "saveTitle": "Guardar como perfil",
+      "openTitle": "Abrir perfil",
+      "close": "Cerrar",
+      "saveIntro": "Guarda los complementos activos como un archivo de perfil que puedes compartir con tu clase.",
+      "nameLabel": "Nombre del perfil",
+      "save": "Guardar perfil",
+      "untitled": "Mi perfil",
+      "saved": "{name} está guardado. Comparte el archivo con tu clase.",
+      "fileLabel": "Archivo de perfil",
+      "notPreset": "Este no es un archivo de perfil.",
+      "switchQuestion": "¿Cambiar a {name}? Tu proyecto sigue abierto.",
+      "switchYes": "Cambiar",
+      "switchNo": "Cancelar"
     },
     "spaceWithOneBlock": "{space}, 1 bloque",
     "spaceWithBlocks": "{space}, {count} bloques",

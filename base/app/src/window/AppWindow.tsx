@@ -26,6 +26,7 @@ import { Toolbar } from './Toolbar';
 import { usePhoneView } from './use-phone-view';
 import type { UserSettings } from './user-settings';
 import type { ToolStore } from '../tools/tool-store';
+import type { PresetActions } from './PresetForms';
 import { useWindowKeys } from './use-window-keys';
 import { useWindowLook } from './use-window-look';
 import { WindowMiddle } from './WindowMiddle';
@@ -71,6 +72,8 @@ export type AppWindowProps = {
   isDragging: boolean;
   // The open tool windows, kept by the App across rebuilds (09 §6).
   toolStore: ToolStore;
+  // Teachers' presets are the join's, since switching preset rebuilds the app (03 §11.5).
+  presets: PresetActions;
 };
 
 function SkipLinks({ findText, hasStage }: { findText: FindText; hasStage: boolean }): ReactNode {
@@ -136,6 +139,7 @@ function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
       openTool={(tool) => {
         props.toolStore.open(tool);
       }}
+      presets={props.presets}
     />
   );
   return <SettingsScreen {...props} sections={sections} projectActions={projectActions} />;

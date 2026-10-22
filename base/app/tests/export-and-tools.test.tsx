@@ -71,6 +71,8 @@ test('Export… and Tools… show in Settings › Project once plugins add expor
     'Export…',
     'Tools…',
     'Plugins and presets…',
+    'Save as preset…',
+    'Open preset…',
     'Keyboard shortcuts',
   ]);
 });

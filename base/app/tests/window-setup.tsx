@@ -9,7 +9,7 @@ import type {
   PluginContents,
 } from '@rbs/plugin-api';
 import { connectProgram, makeFindText, makeToolStore } from '../src/index';
-import type { ExampleProject, FindText } from '../src/index';
+import type { ExampleProject, FindText, PresetActions } from '../src/index';
 import { makeAnnouncer } from '../src/access/announcer';
 import { AppWindow } from '../src/window/AppWindow';
 import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
@@ -140,8 +140,24 @@ async function startWindowParts(options: WindowOptions) {
 
 type WindowParts = Awaited<ReturnType<typeof startWindowParts>>;
 
+// Teachers' presets as plain text: a file is `preset <name>`, and switching is only noted.
+function makeFakePresets(switched: string[]): PresetActions {
+  return {
+    save: (name) => `preset ${name}`,
+    open: (text) => {
+      if (!text.startsWith('preset ')) throw new Error('This is not a preset file');
+      const name = text.slice('preset '.length);
+      return { name, switchTo: () => switched.push(name) };
+    },
+  };
+}
+
 // Everything the window is handed; the editor's spaces are plain words in these tests.
-function windowProps(parts: WindowParts, options: WindowOptions, openedPlugins: string[]) {
+function windowProps(
+  parts: WindowParts,
+  options: WindowOptions,
+  noted: { openedPlugins: string[]; switchedPresets: string[] },
+) {
   const { kernel, fakeEngine, fakeStorage } = parts;
   return {
     kernel,
@@ -157,13 +173,14 @@ function windowProps(parts: WindowParts, options: WindowOptions, openedPlugins: 
     announcer: makeAnnouncer(),
     projectStorage: parts.projectStorage,
     examples: options.examples ?? [],
-    openPlugins: () => openedPlugins.push('plugins'),
+    openPlugins: () => noted.openedPlugins.push('plugins'),
     saveStatus: <Words text="Saved" />,
     notices: <Words text="notices" />,
     palettes: <Words text="palettes" />,
     workspace: <Words text="workspace" />,
     isDragging: false,
     toolStore: makeToolStore(),
+    presets: makeFakePresets(noted.switchedPresets),
   };
 }
 
@@ -171,7 +188,8 @@ function windowProps(parts: WindowParts, options: WindowOptions, openedPlugins: 
 export async function showWindow(options: WindowOptions = {}) {
   const parts = await startWindowParts(options);
   const openedPlugins: string[] = [];
-  const props = windowProps(parts, options, openedPlugins);
+  const switchedPresets: string[] = [];
+  const props = windowProps(parts, options, { openedPlugins, switchedPresets });
   render(<AppWindow {...props} />);
   return {
     kernel: parts.kernel,
@@ -180,6 +198,7 @@ export async function showWindow(options: WindowOptions = {}) {
     userSettings: parts.userSettings,
     projectStorage: parts.projectStorage,
     openedPlugins,
+    switchedPresets,
     announcer: props.announcer,
     toolStore: props.toolStore,
     ...parts.fakeEngine,

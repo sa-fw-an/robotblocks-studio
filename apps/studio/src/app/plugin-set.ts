@@ -1,7 +1,12 @@
-import { choosePlugins, turnPluginsOff, turnPluginsOn } from '@rbs/kernel';
+import { choosePlugins, presetFileData, turnPluginsOff, turnPluginsOn } from '@rbs/kernel';
 import type { Preset, PresetChanges } from '@rbs/kernel';
 import type { UserSettings } from '@rbs/app';
-import { PRESET_CHANGES_KEY, PRESET_KEY } from '../presets/preset-choice';
+import {
+  CUSTOM_PRESETS_KEY,
+  PRESET_CHANGES_KEY,
+  PRESET_KEY,
+  readCustomPresets,
+} from '../presets/preset-choice';
 import { findPreset } from '../presets/shipped-presets';
 import type { Base } from '../start-base';
 
@@ -21,6 +26,8 @@ export type PluginSet = {
   turnOff: (plugins: readonly string[]) => void;
   /** Clears the user's changes (03 §11.3). */
   resetToPreset: () => void;
+  /** Switches to a preset opened from a file, keeps it in browser storage, and clears the user's changes (03 §11.5). */
+  openPreset: (preset: Preset) => void;
 };
 
 type PluginSetParts = {
@@ -73,15 +80,20 @@ function want(state: SetState, parts: PluginSetParts, wanted: Wanted): void {
   if (!state.isRebuilding) void rebuildUntilBuilt(state, parts);
 }
 
+// A student gets the teacher's set exactly, so the user's changes are cleared (03 §11.5).
+// A preset opened again from a file replaces the one with its id.
+function openFromFile(state: SetState, parts: PluginSetParts, preset: Preset): void {
+  const { userSettings } = parts;
+  const others = readCustomPresets(userSettings.read()).filter((kept) => kept.id !== preset.id);
+  void userSettings.change(CUSTOM_PRESETS_KEY, [...others, preset].map(presetFileData));
+  want(state, parts, { preset, changes: { pluginsOn: [], pluginsOff: [] } });
+}
+
 /** Makes the plugin set. Each change builds on the last one wanted, so quick toggles are all kept. */
 export function makePluginSet(parts: PluginSetParts): PluginSet {
   const { first } = parts;
-  const state: SetState = {
-    view: first,
-    wanted: { preset: first.preset, changes: first.changes },
-    isRebuilding: false,
-    listeners: new Set(),
-  };
+  const wanted = { preset: first.preset, changes: first.changes };
+  const state: SetState = { view: first, wanted, isRebuilding: false, listeners: new Set() };
   return {
     read: () => state.view,
     subscribe(listener) {
@@ -91,7 +103,8 @@ export function makePluginSet(parts: PluginSetParts): PluginSet {
       };
     },
     choosePreset: (id) => {
-      want(state, parts, { preset: findPreset(id), changes: state.wanted.changes });
+      const preset = findPreset(id, readCustomPresets(parts.userSettings.read()));
+      want(state, parts, { preset, changes: state.wanted.changes });
     },
     turnOn: (plugins) => {
       const wanted = state.wanted;
@@ -108,6 +121,9 @@ export function makePluginSet(parts: PluginSetParts): PluginSet {
     },
     resetToPreset: () => {
       want(state, parts, { ...state.wanted, changes: { pluginsOn: [], pluginsOff: [] } });
+    },
+    openPreset: (preset) => {
+      openFromFile(state, parts, preset);
     },
   };
 }

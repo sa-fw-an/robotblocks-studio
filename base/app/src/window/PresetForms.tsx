@@ -1,0 +1,92 @@
+import { useId, useState } from 'react';
+import type { ChangeEvent, ReactNode, SyntheticEvent } from 'react';
+import type { FindText } from '../find-text';
+import { QuestionBox } from '../plugins-screen/QuestionBox';
+import { downloadFile } from '../storage/download-file';
+import { fileNameFor } from '../storage/project-files';
+import { fillWords } from './language-files';
+
+/** What Settings › Project needs to save and open teachers' presets. The join builds it, since a preset rebuilds the app (03 §11.5). */
+export type PresetActions = {
+  /** The preset file's text for the plugins that are on now, named `name`. */
+  save(name: string): string;
+  /** Reads a preset file's text: its name, and a way to switch to it. Throws if it isn't a preset file. */
+  open(text: string): { name: string; switchTo: () => void };
+};
+
+type PresetFormProps = { presets: PresetActions; findText: FindText };
+
+/** Saves the plugins that are on now as a preset file to share with a class (03 §11.5). */
+export function SavePresetForm({ presets, findText }: PresetFormProps): ReactNode {
+  const nameId = useId();
+  const [name, setName] = useState('');
+  const [status, setStatus] = useState('');
+  function save(event: SyntheticEvent): void {
+    event.preventDefault();
+    const fileName = fileNameFor(name, findText('window.presets.untitled'), 'json');
+    downloadFile(fileName, new TextEncoder().encode(presets.save(name)), 'application/json');
+    setStatus(fillWords(findText('window.presets.saved'), { name }));
+  }
+  return (
+    <form className="rbs-preset-form" onSubmit={save}>
+      <p>{findText('window.presets.saveIntro')}</p>
+      <label htmlFor={nameId}>{findText('window.presets.nameLabel')}</label>
+      <input
+        id={nameId}
+        required
+        value={name}
+        onChange={(event) => {
+          setName(event.target.value);
+        }}
+      />
+      <button type="submit">{findText('window.presets.save')}</button>
+      <p role="status">{status}</p>
+    </form>
+  );
+}
+
+type OpenPresetFormProps = PresetFormProps & { onSwitched: () => void };
+
+type Found = { name: string; switchTo: () => void };
+
+/** Opens a preset file, then asks before switching to it; the project stays open (03 §11.5). */
+export function OpenPresetForm({ presets, findText, onSwitched }: OpenPresetFormProps): ReactNode {
+  const fileId = useId();
+  const [found, setFound] = useState<Found | undefined>(undefined);
+  const [problem, setProblem] = useState('');
+  async function read(event: ChangeEvent<HTMLInputElement>): Promise<void> {
+    const file = event.target.files?.[0];
+    if (file === undefined) return;
+    setProblem('');
+    try {
+      setFound(presets.open(await file.text()));
+    } catch {
+      setProblem(findText('window.presets.notPreset'));
+    }
+  }
+  return (
+    <div className="rbs-preset-form">
+      <label htmlFor={fileId}>{findText('window.presets.fileLabel')}</label>
+      <input
+        id={fileId}
+        type="file"
+        accept=".json,application/json"
+        onChange={(event) => void read(event)}
+      />
+      <p role="alert">{problem}</p>
+      {found !== undefined && (
+        <QuestionBox
+          lines={[fillWords(findText('window.presets.switchQuestion'), { name: found.name })]}
+          yesWords={findText('window.presets.switchYes')}
+          noWords={findText('window.presets.switchNo')}
+          answer={(isYes) => {
+            setFound(undefined);
+            if (!isYes) return;
+            found.switchTo();
+            onSwitched();
+          }}
+        />
+      )}
+    </div>
+  );
+}
