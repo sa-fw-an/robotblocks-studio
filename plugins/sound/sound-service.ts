@@ -23,6 +23,7 @@ const FALLBACK: Playable = { synth: FALLBACK_SYNTH, hz: MIDDLE_C_HZ };
 
 // One booking, with run time `at`, once its instrument is known.
 type Sound = Omit<VoiceRequest, 'loudness'> & { channel: string; volume: number };
+type Untimed<Booking> = Omit<Booking, 'at'>;
 
 type SoundState = {
   time: TimeApi;
@@ -69,14 +70,29 @@ function makeRoom(state: SoundState, channel: string, start: number, end: number
   state.voices = state.voices.filter((voice) => voice !== stolen);
 }
 
-function bookNow(state: SoundState, { channel, volume, ...sound }: Sound): void {
-  // A booking that is already late plays now, never in the past (07 §4.3).
-  const start = Math.max(state.time.toClockTime(sound.at), state.time.now());
+// `start` is a clock time.
+function bookAt(state: SoundState, { channel, volume, ...sound }: Untimed<Sound>, start: number) {
   const length = Math.max(sound.length, SHORTEST_SECONDS);
   makeRoom(state, channel, start, start + length);
   const loudness = toLoudness(volume);
   const id = state.output.startVoice({ ...sound, at: start, length, loudness });
   state.voices.push({ id, channel, start, end: start + length });
+}
+
+function bookNow(state: SoundState, { at, ...sound }: Sound): void {
+  // A booking that is already late plays now, never in the past (07 §4.3).
+  bookAt(state, sound, Math.max(state.time.toClockTime(at), state.time.now()));
+}
+
+// A preview plays at once, outside any run, so nothing is held while it loads (08 §11.1).
+function preview(
+  state: SoundState,
+  instrument: string,
+  makeSound: (playable: Playable) => Untimed<Sound>,
+): void {
+  void load(state, [instrument]).then(() => {
+    bookAt(state, makeSound(state.loaded.get(instrument) ?? FALLBACK), state.time.now());
+  });
 }
 
 // An instrument the scan before Play couldn't see loads now, while the whole run waits (07 §10.2).
@@ -133,6 +149,12 @@ export function makeSoundService(
     },
     hit({ instrument, ...hit }) {
       book(state, instrument, ({ synth, hz }) => ({ ...hit, synth, hz }));
+    },
+    playNow({ instrument, hz, vibrato, ...note }) {
+      preview(state, instrument, ({ synth }) => ({ ...note, synth, hz, vibrato }));
+    },
+    hitNow({ instrument, ...hit }) {
+      preview(state, instrument, ({ synth, hz }) => ({ ...hit, synth, hz }));
     },
     setMasterVolume(volume, at) {
       output.setMasterVolume(toLoudness(volume), Math.max(time.toClockTime(at), time.now()));

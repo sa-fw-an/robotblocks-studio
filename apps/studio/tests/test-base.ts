@@ -36,6 +36,8 @@ const quietSoundService: SoundService = {
   play: () => undefined,
   hit: () => undefined,
   setMasterVolume: () => undefined,
+  playNow: () => undefined,
+  hitNow: () => undefined,
   silence: () => undefined,
 };
 

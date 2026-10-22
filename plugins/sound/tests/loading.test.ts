@@ -58,3 +58,25 @@ test('Stop while an instrument loads drops the notes still waiting', async () =>
   await Promise.resolve();
   expect(events.filter((event) => event.kind === 'start')).toEqual([]);
 });
+
+test('a preview plays right now on the clock, whatever the run offset, and holds no run', async () => {
+  const { sound, events, holds, clock } = await makeTestSound(100);
+  sound.registerInstrument(PIANO, { kind: 'synth', synth: 'fm', hz: 262 });
+  clock.now = 7;
+
+  sound.playNow({ ...TONE, instrument: PIANO, channel: 'preview', hz: 440, length: 0.5 });
+  await Promise.resolve();
+
+  expect(holds).toEqual([]);
+  expect(events).toMatchObject([{ kind: 'start', synth: 'fm', hz: 440, at: 7 }]);
+});
+
+test("a preview hit plays right now at the instrument's own pitch", async () => {
+  const { sound, events, clock } = await makeTestSound(100);
+  clock.now = 3;
+
+  sound.hitNow({ ...TONE, channel: 'preview', length: 0.5 });
+  await Promise.resolve();
+
+  expect(events).toMatchObject([{ kind: 'start', synth: 'sine', hz: 440, at: 3 }]);
+});

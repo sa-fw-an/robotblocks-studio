@@ -101,11 +101,12 @@ export type SoundRecord = {
   registered: { name: string; source: InstrumentSource }[];
   loads: string[][];
   hits: HitBooking[];
+  previewHits: Omit<HitBooking, 'at'>[];
 };
 
 /** A fake `sound` service that records what it was asked. Loading always works. */
 export function makeFakeSound(): { sound: SoundService; record: SoundRecord } {
-  const record: SoundRecord = { registered: [], loads: [], hits: [] };
+  const record: SoundRecord = { registered: [], loads: [], hits: [], previewHits: [] };
   const sound: SoundService = {
     registerInstrument(name, source) {
       record.registered.push({ name, source });
@@ -118,7 +119,11 @@ export function makeFakeSound(): { sound: SoundService; record: SoundRecord } {
     hit(hit) {
       record.hits.push(hit);
     },
+    hitNow(hit) {
+      record.previewHits.push(hit);
+    },
     play: notInThisFake,
+    playNow: notInThisFake,
     setMasterVolume: notInThisFake,
     silence: notInThisFake,
   };

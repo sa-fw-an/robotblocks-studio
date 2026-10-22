@@ -35,22 +35,27 @@ type FakeSetup = {
 export type FakeSound = SoundService & {
   notes: NoteBooking[];
   hits: HitBooking[];
+  previewNotes: Omit<NoteBooking, 'at'>[];
   masterVolumes: { volume: number; at: number }[];
 };
 
 export function makeFakeSound(): FakeSound {
   const notes: NoteBooking[] = [];
   const hits: HitBooking[] = [];
+  const previewNotes: Omit<NoteBooking, 'at'>[] = [];
   const masterVolumes: { volume: number; at: number }[] = [];
   return {
     notes,
     hits,
+    previewNotes,
     masterVolumes,
     registerInstrument: () => undefined,
     listInstruments: () => [],
     load: () => Promise.resolve({ failed: [] }),
     play: (note) => notes.push(note),
     hit: (hit) => hits.push(hit),
+    playNow: (note) => previewNotes.push(note),
+    hitNow: () => undefined,
     setMasterVolume: (volume, at) => masterVolumes.push({ volume, at }),
     silence: () => undefined,
   };

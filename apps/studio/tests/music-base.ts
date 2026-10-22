@@ -20,6 +20,8 @@ function makeRecordingSound(bookings: Bookings): CatalogEntry {
     play: (note) => bookings.notes.push(note),
     hit: (hit) => bookings.hits.push(hit),
     setMasterVolume: () => undefined,
+    playNow: () => undefined,
+    hitNow: () => undefined,
     silence: () => undefined,
   };
   return makeTestPlugin('sound', [], {
