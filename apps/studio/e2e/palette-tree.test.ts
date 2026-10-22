@@ -106,6 +106,19 @@ test.describe('laptop, 1280 × 800, the palette bar’s look', () => {
   });
 });
 
+test.describe('laptop, 1280 × 800, the palette bar’s top', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('the palette button lines up with the search box under it', async ({ page }) => {
+    await openApp(page);
+    const bar = page.getByRole('region', { name: 'Palettes' });
+
+    const button = await bar.getByRole('button', { name: 'Palettes' }).boundingBox();
+    const searchBox = await bar.getByRole('searchbox').boundingBox();
+    expect(button?.x).toBe(searchBox?.x);
+  });
+});
+
 test.describe('laptop, 1280 × 800', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
