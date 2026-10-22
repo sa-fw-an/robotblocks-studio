@@ -8,28 +8,63 @@ afterEach(cleanup);
 
 const emptyProject = makeToyProject({}, []);
 
-function paletteBlocks(): string[] {
-  const list = within(screen.getByRole('navigation', { name: 'Palettes' })).getByRole('list');
-  return within(list)
-    .getAllByRole('button')
-    .map((button) => button.querySelector('.rbs-palette-name')?.textContent ?? '');
+function paletteTree(): HTMLElement {
+  return screen.getByRole('tree', { name: 'Palettes' });
 }
 
-test('the palette bar groups palettes under their plugin and shows the first palette', async () => {
+function row(name: string): HTMLElement {
+  return within(paletteTree()).getByRole('treeitem', { name: new RegExp(`^${name}`) });
+}
+
+// The blocks shown in the palette tree, by the words a screen reader reads for each.
+function shownBlocks(tree = paletteTree()): string[] {
+  return [...tree.querySelectorAll('.rbs-palette-name')].map((name) => name.textContent);
+}
+
+function pressRow(name: string): void {
+  fireEvent.click(row(name));
+}
+
+test('the palettes are a tree: plugins open to palettes, and the first palette starts open', async () => {
   await mountEditor(emptyProject);
 
-  const group = screen.getByRole('region', { name: 'Toys' });
-
-  expect(within(group).getByRole('button', { name: 'Moves', pressed: true })).toBeTruthy();
-  expect(paletteBlocks()).toContain('repeat 4');
+  expect(row('Toys').getAttribute('aria-expanded')).toBe('true');
+  expect(row('Moves').getAttribute('aria-expanded')).toBe('true');
+  expect(row('Sums').getAttribute('aria-expanded')).toBe('false');
+  expect(shownBlocks()).toContain('repeat 4');
 });
 
-test('choosing a palette shows its blocks', async () => {
+test('a tap on a palette row opens it to show its blocks, and a second tap closes it', async () => {
   await mountEditor(emptyProject);
 
-  fireEvent.click(screen.getByRole('button', { name: 'Sums' }));
+  pressRow('Sums');
+  expect(shownBlocks()).toEqual(expect.arrayContaining(['+ 0 0', 'word', 'and no no', 'sum 0 0']));
 
-  expect(paletteBlocks()).toEqual(['+ 0 0', 'word', 'and no no', 'sum 0 0']);
+  pressRow('Sums');
+  expect(shownBlocks()).not.toContain('word');
+});
+
+test('the arrow keys move, open and close rows (WAI-ARIA tree pattern)', async () => {
+  await mountEditor(emptyProject);
+  const sums = row('Sums');
+  sums.focus();
+
+  fireEvent.keyDown(sums, { key: 'ArrowRight' });
+  expect(row('Sums').getAttribute('aria-expanded')).toBe('true');
+  fireEvent.keyDown(row('Sums'), { key: 'ArrowRight' });
+  expect(document.activeElement?.querySelector('.rbs-palette-name')?.textContent).toBe('+ 0 0');
+  fireEvent.keyDown(document.activeElement ?? sums, { key: 'ArrowLeft' });
+  expect(document.activeElement).toBe(row('Sums'));
+  fireEvent.keyDown(row('Sums'), { key: 'ArrowLeft' });
+  expect(row('Sums').getAttribute('aria-expanded')).toBe('false');
+});
+
+test('which rows are open is remembered as a user setting', async () => {
+  const mounted = await mountEditor(emptyProject);
+
+  pressRow('Moves');
+
+  expect(mounted.userSettings.read()['app.paletteTree']).toEqual(['plugin:toy']);
 });
 
 test('search finds blocks by label and by full name', async () => {
@@ -37,16 +72,17 @@ test('search finds blocks by label and by full name', async () => {
   const search = screen.getByRole('searchbox', { name: 'Search blocks' });
 
   fireEvent.change(search, { target: { value: 'rep' } });
-  expect(paletteBlocks()).toEqual(['repeat 4']);
+  const results = screen.getByRole('tree', { name: 'Search results' });
+  expect(shownBlocks(results)).toEqual(['repeat 4']);
 
   fireEvent.change(search, { target: { value: 'toy.both' } });
-  expect(paletteBlocks()).toEqual(['and no no']);
+  expect(shownBlocks(screen.getByRole('tree', { name: 'Search results' }))).toEqual(['and no no']);
 });
 
 test('a tap on a palette block adds it with its defaults as one edit step', async () => {
   const mounted = await mountEditor(emptyProject);
 
-  fireEvent.click(screen.getByRole('button', { name: 'repeat 4' }));
+  fireEvent.click(row('repeat 4'));
 
   const project = mounted.source.read();
   const added = Object.values(project.blocks);
@@ -59,11 +95,7 @@ test('dragging a block out of the palette onto the workspace adds it there', asy
   const mounted = await mountEditor(emptyProject);
   const pointer = { pointerId: 2, pointerType: 'touch', button: 0 };
 
-  fireEvent.pointerDown(screen.getByRole('button', { name: 'step 0' }), {
-    ...pointer,
-    clientX: 0,
-    clientY: 0,
-  });
+  fireEvent.pointerDown(row('step 0'), { ...pointer, clientX: 0, clientY: 0 });
   fireEvent.pointerMove(window, { ...pointer, clientX: 200, clientY: 150 });
   fireEvent.pointerUp(window, { ...pointer, clientX: 200, clientY: 150 });
 
@@ -72,14 +104,28 @@ test('dragging a block out of the palette onto the workspace adds it there', asy
 
 test('a drag that ends on its own palette block adds no block', async () => {
   const mounted = await mountEditor(emptyProject);
-  const button = screen.getByRole('button', { name: 'step 0' });
+  const block = row('step 0');
   const pointer = { pointerId: 2, pointerType: 'mouse', button: 0 };
 
   // The palette is left of the workspace, which starts at x = 0 in these tests.
-  fireEvent.pointerDown(button, { ...pointer, clientX: -20, clientY: 0 });
+  fireEvent.pointerDown(block, { ...pointer, clientX: -20, clientY: 0 });
   fireEvent.pointerMove(window, { ...pointer, clientX: -10, clientY: 0 });
   fireEvent.pointerUp(window, { ...pointer, clientX: -19, clientY: 0 });
-  fireEvent.click(button);
+  fireEvent.click(block);
 
   expect(Object.keys(mounted.source.read().blocks)).toHaveLength(0);
+});
+
+test('a block dragged from its indented tree row lands where its drawing was grabbed', async () => {
+  const mounted = await mountEditor(emptyProject);
+  const block = row('step 0');
+  const frame = block.querySelector<HTMLElement>('.rbs-palette-frame');
+  if (frame !== null) frame.getBoundingClientRect = () => DOMRect.fromRect({ x: 32, y: 5 });
+  const pointer = { pointerId: 2, pointerType: 'touch', button: 0 };
+
+  fireEvent.pointerDown(block, { ...pointer, clientX: 42, clientY: 15 });
+  fireEvent.pointerMove(window, { ...pointer, clientX: 200, clientY: 150 });
+  fireEvent.pointerUp(window, { ...pointer, clientX: 200, clientY: 150 });
+
+  expect(mounted.source.read().stacks).toEqual([expect.objectContaining({ x: 190, y: 140 })]);
 });

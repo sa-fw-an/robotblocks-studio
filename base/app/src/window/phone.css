@@ -57,11 +57,6 @@
   }
 }
 
-.rbs-window[data-phone-view] .rbs-chip,
-.rbs-window[data-phone-view] .rbs-search {
-  min-height: var(--rbs-touch);
-}
-
 /* The blocks stay laid out under the other tabs, so the view and its size are kept. */
 .rbs-window[data-phone-view] .rbs-workspace {
   display: block;

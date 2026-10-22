@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openApp, openFile } from './app-page';
+import { openApp, openFile, pressUntilFocused } from './app-page';
 
 // One block from a plugin that isn't on, and one link to a block that isn't there.
 const PROJECT_WITH_PROBLEMS = {
@@ -35,8 +35,8 @@ test('a project opened with problems says so kindly, once, and can be closed by 
   await expect(report).toContainText('1 block needs the paint plugin.');
   await expect(page.getByRole('status').first()).toContainText('1 block needs the paint plugin.');
   const close = report.getByRole('button', { name: 'OK, close' });
-  // Focus is back on the Menu button; the report sits just before the toolbar.
-  await page.keyboard.press('Shift+Tab');
+  // Focus is back on the Settings button; the report sits just before the toolbar.
+  await pressUntilFocused(page, 'Shift+Tab', close);
   await expect(close).toBeFocused();
   await page.keyboard.press('Enter');
 

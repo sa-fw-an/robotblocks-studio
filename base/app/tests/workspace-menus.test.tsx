@@ -76,8 +76,16 @@ test('a pinch on empty space never opens the workspace menu, however long it las
   await mountEditor(project);
   const finger = { pointerType: 'touch', button: 0, clientY: 300 };
 
-  fireEvent.pointerDown(screen.getByRole('tree'), { ...finger, pointerId: 5, clientX: 300 });
-  fireEvent.pointerDown(screen.getByRole('tree'), { ...finger, pointerId: 6, clientX: 400 });
+  fireEvent.pointerDown(screen.getByRole('tree', { name: /^Blocks/ }), {
+    ...finger,
+    pointerId: 5,
+    clientX: 300,
+  });
+  fireEvent.pointerDown(screen.getByRole('tree', { name: /^Blocks/ }), {
+    ...finger,
+    pointerId: 6,
+    clientX: 400,
+  });
   act(() => {
     vi.advanceTimersByTime(600);
   });
@@ -93,7 +101,7 @@ test('copy and paste in the workspace add a copy with new ids as one edit step',
     expect(mounted.editor.workspace.getState().clipboard).toBeDefined();
   });
 
-  fireEvent.contextMenu(screen.getByRole('tree'), {
+  fireEvent.contextMenu(screen.getByRole('tree', { name: /^Blocks/ }), {
     clientX: 300,
     clientY: 300,
   });

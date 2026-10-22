@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp, workspace } from './app-page';
+import { openApp, paletteBlock, workspace } from './app-page';
 
 // How many plugin files the service worker keeps for offline use.
 function cachedPluginFiles(page: Page): Promise<number> {
@@ -25,6 +25,6 @@ test('after one visit, the app reloads and runs its plugins while offline', asyn
   await page.reload();
 
   await expect(workspace(page)).toBeVisible();
-  await expect(page.getByRole('button', { name: 'repeat 4', exact: true })).toBeVisible();
+  await expect(paletteBlock(page, 'repeat 4')).toBeVisible();
   expect(errors).toEqual([]);
 });

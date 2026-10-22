@@ -2,9 +2,11 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import {
   bodyOf,
+  choosePalette,
   inWorkspace,
   middleOf,
   openApp,
+  paletteBlock,
   touchDrag,
   workspace,
   workspaceBlocks,
@@ -14,7 +16,6 @@ import {
   bottomBar,
   controlsOffScreen,
   openPalettes,
-  paletteBlock,
   showView,
   sidewaysOverflow,
   smallControls,
@@ -33,13 +34,6 @@ async function chooseTheme(page: Page, theme: string): Promise<void> {
   await page.getByRole('button', { name: 'Close settings' }).tap();
 }
 
-async function choosePalette(page: Page, name: string): Promise<void> {
-  await page
-    .getByRole('navigation', { name: 'Palettes', exact: true })
-    .getByRole('button', { name, exact: true })
-    .tap();
-}
-
 // Builds "start, forward 100" by touch: each block is dragged out of the drawer, which slides away (08 §13.2).
 async function buildProgram(page: Page): Promise<void> {
   const touches = await page.context().newCDPSession(page);
@@ -48,7 +42,7 @@ async function buildProgram(page: Page): Promise<void> {
   await touchDrag(
     touches,
     await middleOf(paletteBlock(page, 'start')),
-    await inWorkspace(page, { x: 120, y: 80 }),
+    await inWorkspace(page, { x: 120, y: 200 }),
   );
   await expect(page.getByRole('navigation', { name: 'Palettes', exact: true })).toBeHidden();
   await expect(workspaceBlocks(page)).toHaveCount(1);
@@ -64,6 +58,8 @@ async function buildProgram(page: Page): Promise<void> {
 
 // "Pickers open as bottom sheets" (08 §13.2).
 async function editStepsInSheet(page: Page): Promise<void> {
+  // Home fits the blocks in view, clear of the edges, as a user would before tapping a small value.
+  await page.getByRole('button', { name: 'Home (fit all)' }).tap();
   await tap(page, workspace(page).getByRole('button', { name: 'steps: 100' }));
   const sheet = page.getByRole('dialog');
   await expect(sheet).toHaveClass(/is-sheet/);

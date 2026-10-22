@@ -80,7 +80,7 @@ function makeEditorActions(editor: BlockEditor): EditorActions {
     },
     focusPalettes: () => {
       editor.elements.palette
-        ?.querySelector<HTMLElement>('.rbs-palette-block[tabindex="0"]')
+        ?.querySelector<HTMLElement>('[role="treeitem"][tabindex="0"]')
         ?.focus();
     },
   };

@@ -11,10 +11,19 @@ const oneRepeat = makeToyProject({ re: { name: 'toy.repeat', slots: { times: 3 }
   { top: 're', x: 0, y: 0 },
 ]);
 
+function paletteRow(name: string): HTMLElement {
+  return within(screen.getByRole('tree', { name: 'Palettes' })).getByRole('treeitem', { name });
+}
+
 function paletteBlockWidth(name: string): number {
-  const palette = screen.getByRole('navigation', { name: 'Palettes' });
-  const button = within(palette).getByRole('button', { name });
-  return parseFloat(button.style.width);
+  const frame = paletteRow(name).querySelector<HTMLElement>('.rbs-palette-frame');
+  return parseFloat(frame?.style.width ?? '');
+}
+
+// The palette picture's CSS scale: how big a palette block shows on screen.
+function paletteScale(name: string): number {
+  const picture = paletteRow(name).querySelector<HTMLElement>('.rbs-palette-picture');
+  return Number(/scale\(([\d.]+)\)/.exec(picture?.style.transform ?? '')?.[1]);
 }
 
 // The world layer's CSS scale: how big a workspace block shows on screen.
@@ -55,4 +64,15 @@ test('going back to the normal block size goes back to the normal zoom', async (
   });
 
   expect(workspaceScale()).toBe(1);
+});
+
+test('palette blocks are drawn as big as workspace blocks at 100% zoom, in every block size', async () => {
+  const { editor } = await mountEditor(oneRepeat);
+  expect(paletteScale('repeat 4')).toBe(workspaceScale());
+
+  act(() => {
+    changeBlockSize(editor.workspace, 'extra-large');
+  });
+
+  expect(paletteScale('repeat 4')).toBe(workspaceScale());
 });

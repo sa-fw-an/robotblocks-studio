@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { choosePalette, openApp, paletteBlocks } from './app-page';
+import { choosePalette, openApp, paletteBlocks, paletteTree } from './app-page';
 
 const SHIPPED_PRESETS = ['Starter', 'Music', 'Art', 'Skip'];
 
@@ -20,7 +20,7 @@ async function lookWithPreset(page: Page, preset: string): Promise<PresetLook> {
 }
 
 async function repeatHeight(page: Page): Promise<number> {
-  const repeat = paletteBlocks(page).and(page.getByRole('button', { name: /^repeat\b/ }));
+  const repeat = paletteBlocks(page).and(page.getByRole('treeitem', { name: /^repeat\b/ }));
   return (await repeat.boundingBox())?.height ?? 0;
 }
 
@@ -53,7 +53,7 @@ test('every shipped preset opens with no page errors', async ({ browser }) => {
 // Runs in the page: each palette block's words, when they run past the block or under a slot on their row.
 function findLabelOverflows(): string[] {
   const overflows: string[] = [];
-  for (const block of document.querySelectorAll('.rbs-palette-blocks .rbs-block')) {
+  for (const block of document.querySelectorAll('.rbs-palette-tree .rbs-block')) {
     const blockEnd = block.querySelector('.rbs-outline')?.getBoundingClientRect().right ?? 0;
     const valueBoxes = [...block.querySelectorAll('.rbs-value-box')].map((box) =>
       box.getBoundingClientRect(),
@@ -78,15 +78,12 @@ test('no palette block label runs past its block or under its slot, in any prese
   for (const preset of SHIPPED_PRESETS) {
     const page = await browser.newPage();
     await lookWithPreset(page, preset);
-    const chips = page
-      .getByRole('navigation', { name: 'Palettes' })
-      .getByRole('region')
-      .getByRole('button');
-    for (const chip of await chips.all()) {
-      await chip.click();
+    const palettes = paletteTree(page).getByRole('treeitem', { level: 2 });
+    for (const palette of await palettes.all()) {
+      await choosePalette(page, (await palette.innerText()).trim());
       expect(
         await page.evaluate(findLabelOverflows),
-        `${preset}, ${await chip.innerText()}`,
+        `${preset}, ${await palette.innerText()}`,
       ).toEqual([]);
     }
   }
