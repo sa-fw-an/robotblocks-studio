@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { makeToyProject } from './editor-test-base';
 import { mountEditor } from './editor-mount';
 
@@ -42,6 +42,17 @@ test('a tap on a palette row opens it to show its blocks, and a second tap close
 
   pressRow('Sums');
   expect(shownBlocks()).not.toContain('word');
+});
+
+test('opening a palette scrolls its row to the top of the bar, so its blocks show at once', async () => {
+  await mountEditor(emptyProject);
+  const scrolled = vi.spyOn(Element.prototype, 'scrollIntoView');
+
+  pressRow('Sums');
+
+  expect(scrolled).toHaveBeenCalledWith({ block: 'start' });
+  expect(scrolled.mock.contexts).toEqual([row('Sums')]);
+  scrolled.mockRestore();
 });
 
 test('the arrow keys move, open and close rows (WAI-ARIA tree pattern)', async () => {

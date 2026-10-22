@@ -1,11 +1,11 @@
 import './editor.css';
 import './palette-tree.css';
-import { useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import type { PlainValue } from '@rbs/plugin-api';
 import type { PaletteGroup } from '../palette-list';
 import type { UserSettings } from '../window/user-settings';
 import type { BlockEditor } from './block-editor';
-import { groupKey, paletteKey, PaletteTree, SearchResults } from './palette-tree';
+import { groupKey, isPaletteKey, paletteKey, PaletteTree, SearchResults } from './palette-tree';
 
 // Which rows of the palette tree are open is kept per user, not in the project (09 §12).
 const OPEN_ROWS_SETTING = 'app.paletteTree';
@@ -52,12 +52,28 @@ function readOpenRows(stored: PlainValue | undefined, groups: PaletteGroup[]): s
   return stored.filter((row) => typeof row === 'string');
 }
 
+// A palette just opened scrolls to the top of the bar, so its blocks show at once, not below the fold.
+function useShowOpenedPalette(editor: BlockEditor) {
+  // A new object each time, so opening the same palette again scrolls again.
+  const [opened, setOpened] = useState<{ key: string } | undefined>(undefined);
+  useEffect(() => {
+    if (opened === undefined) return;
+    const row = editor.elements.palette?.querySelector(`[data-key="${opened.key}"]`);
+    row?.scrollIntoView({ block: 'start' });
+  }, [editor, opened]);
+  return (key: string) => {
+    setOpened({ key });
+  };
+}
+
 function useOpenRows(editor: BlockEditor, userSettings: UserSettings) {
   const values = useSyncExternalStore(userSettings.subscribe, userSettings.read);
   const openKeys = readOpenRows(values[OPEN_ROWS_SETTING], editor.palettes);
+  const showOpenedPalette = useShowOpenedPalette(editor);
   function toggle(key: string, isOpen: boolean): void {
     const others = openKeys.filter((open) => open !== key);
     void userSettings.change(OPEN_ROWS_SETTING, isOpen ? [...others, key] : others);
+    if (isOpen && isPaletteKey(key)) showOpenedPalette(key);
   }
   return { openKeys, toggle };
 }

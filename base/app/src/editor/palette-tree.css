@@ -33,11 +33,21 @@
   list-style: none;
 }
 
-/* Rows show at once when a row opens, with a short fade; nothing changes height on its own. */
+/* Rows show at once when a row opens, with a short fade; nothing changes height on its own.
+   A palette just opened glides to the top of the bar (palette-bar.tsx). */
 @media (prefers-reduced-motion: no-preference) {
   .rbs-palette-tree [role='treeitem'] {
     animation: rbs-fade-in var(--rbs-motion-fast) var(--rbs-ease-out);
   }
+
+  .rbs-palette-bar {
+    scroll-behavior: smooth;
+  }
+}
+
+/* A row scrolled to the top stops below the sticky search box, not under it. */
+.rbs-palette-tree [role='treeitem'] {
+  scroll-margin-top: 60px;
 }
 
 /* Each row says its depth with aria-level, so the indent follows it. */
