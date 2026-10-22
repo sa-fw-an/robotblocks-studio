@@ -39,6 +39,7 @@ None yet.
 - Bookings turn run time into clock time (`api.time.toClockTime`). A time already past plays at once. A sound shorter than 10 ms sounds for 10 ms.
 - A note may carry vibrato, effects (tremolo, chorus, phaser, distortion), a glide from another pitch and a pan (-100 left to 100 right; a hit may carry a pan too). Each voice gets its own effect nodes, so one thread's effects never change another's.
 - At most 32 voices sound at once. One more steals a voice that is already fading out, else the oldest in the same channel, else the oldest overall. A stolen voice fades out over 10 ms.
+- Every voice plays into one master volume, then a gentle limiter (at -3 dB) before the speakers, so many loud voices together never clip.
 - The `stopped` run hook fades every sound out in 30 ms.
 - Sound starts on a click or key press on the page, and again after the system stops it.
 - Only the `tone-*.ts` files touch Tone.js. Tests use a recorded fake instead, so they never make real sound.
