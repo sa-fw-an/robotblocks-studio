@@ -1,5 +1,6 @@
 import type { SlotDefinition } from '@rbs/plugin-api';
 import { FIRST_PITCH } from './pitch-names';
+import { DEFAULT_TEMPO, DEFAULT_VOLUME, HIGHEST_TEMPO, LOWEST_TEMPO } from './settings';
 
 const NOTE_VALUE_PICKS = ['1', '1/2', '1/4', '1/8', '1/16', '1/32'];
 
@@ -21,18 +22,18 @@ export const PITCH_SLOT = {
 // Volumes are 0 to 100; the quick picks stand for ppp to fff, but they are just numbers (11 §5.5).
 export const VOLUME_SLOT = {
   type: 'number',
-  default: 50,
+  default: DEFAULT_VOLUME,
   rules: { min: 0, max: 100 },
   quickPicks: [5, 15, 25, 40, 50, 65, 80, 100],
   whenBroken: 'fix',
 } satisfies SlotDefinition;
 
-// A tempo outside 1 to 1000 is kept to those limits when it comes from a plugged block (07 §7).
+// A tempo outside the limits is kept to them when it comes from a plugged block (07 §7).
 export const TEMPO_SLOTS = {
   bpm: {
     type: 'number',
-    default: 90,
-    rules: { min: 1, max: 1000 },
+    default: DEFAULT_TEMPO,
+    rules: { min: LOWEST_TEMPO, max: HIGHEST_TEMPO },
     quickPicks: [60, 90, 120, 150],
     whenBroken: 'fix',
   },
