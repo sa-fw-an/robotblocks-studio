@@ -1,0 +1,45 @@
+{
+  "title": "Matriz altura-tambor",
+  "description": "Elige el tambor que toca cada altura, escúchalo y guárdalo como bloques.",
+  "pitch-drum-matrix": {
+    "label": "matriz altura-tambor",
+    "help": "Haz clic para abrir la Matriz altura-tambor. Los bloques altura de dentro son sus filas y los bloques tambor sus columnas."
+  },
+  "play": "Tocar",
+  "stop": "Parar",
+  "makeBlocks": "Crear bloques",
+  "clear": "Borrar",
+  "pitch": "Altura",
+  "steps": {
+    "makeDrums": "Crear bloques de altura y tambor"
+  },
+  "drums": {
+    "kick": "bombo",
+    "snare": "redoblante",
+    "tom": "tom",
+    "floor-tom": "tom de piso",
+    "bass-drum": "bombo grande",
+    "cup-drum": "tambor de copa",
+    "darbuka-drum": "darbuka",
+    "taiko": "taiko",
+    "hi-hat": "charles",
+    "ride-bell": "campana del ride",
+    "cow-bell": "cencerro",
+    "triangle-bell": "triángulo",
+    "finger-cymbals": "crótalos",
+    "chime": "carillón",
+    "gong": "gong",
+    "clang": "clang",
+    "crash": "platillo crash",
+    "bottle": "botella",
+    "clap": "palmada",
+    "slap": "manotazo",
+    "splash": "platillo splash",
+    "bubbles": "burbujas",
+    "raindrop": "gota de lluvia",
+    "cat": "gato",
+    "cricket": "grillo",
+    "dog": "perro",
+    "duck": "pato"
+  }
+}

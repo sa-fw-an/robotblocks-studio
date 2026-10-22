@@ -1,0 +1,56 @@
+// @vitest-environment happy-dom
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
+import { showMatrix } from './show-matrix';
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
+
+test('the columns are named by the drums’ words, and the rows by their pitches', async () => {
+  await showMatrix();
+
+  const headers = screen.getAllByRole('columnheader').map((header) => header.textContent);
+  expect(headers).toEqual(['Pitch', 'kick drum', 'snare drum', 'ride bell']);
+  expect(screen.getAllByRole('rowheader').map((header) => header.textContent)).toEqual([
+    'sol 4',
+    'mi 4',
+    're 4',
+  ]);
+});
+
+test('pressing a cell marks it, plays the pitch, then the drum, and marks unsaved work', async () => {
+  vi.useFakeTimers();
+  const record = await showMatrix();
+
+  fireEvent.click(screen.getByRole('button', { name: 'mi 4, snare drum' }));
+  act(() => {
+    vi.advanceTimersByTime(300);
+  });
+
+  expect(
+    screen.getByRole('button', { name: 'mi 4, snare drum' }).getAttribute('aria-pressed'),
+  ).toBe('true');
+  expect(record.played).toHaveLength(1);
+  expect(record.hits.map((hit) => hit.instrument)).toEqual(['drums.snare']);
+  expect(record.unsavedWork).toEqual([true]);
+});
+
+test('Make blocks is off until a cell is marked', async () => {
+  await showMatrix();
+
+  expect(screen.getByRole('button', { name: 'Make blocks' })).toHaveProperty('disabled', true);
+});
+
+test('"Every tool that writes blocks undoes in one step": Make blocks writes every marked row in one edit step', async () => {
+  const record = await showMatrix();
+  fireEvent.click(screen.getByRole('button', { name: 'sol 4, kick drum' }));
+  fireEvent.click(screen.getByRole('button', { name: 're 4, ride bell' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  expect(record.applied).toHaveLength(1);
+  expect(record.written[0]?.map((block) => block.slots?.drum)).toEqual(['kick', 'ride-bell']);
+  expect(record.unsavedWork.at(-1)).toBe(false);
+});
