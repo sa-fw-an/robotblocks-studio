@@ -51,23 +51,29 @@ function isSameValue(first: PlainValue, second: PlainValue): boolean {
   return JSON.stringify(first) === JSON.stringify(second);
 }
 
-function OpenPicker(props: OpenPickerProps) {
-  const { place, openSlot, Picker, close, findText, apiFor, ...host } = props;
-  // Measured once, when the picker opens.
-  const [slotBox] = useState(() => host.findSlotBox(place));
+// A picker ends with a commit, a cancel, or a tap away that commits what was last picked (08 §11.1).
+function usePickerEnding({ place, openSlot, close, onCommit }: OpenPickerProps) {
   const lastPreview = useRef<{ value: PlainValue } | undefined>(undefined);
-  const findOptionWord = (id: string) => findText(`${openSlot.blockName}.options.${id}`);
-
   function commit(value: PlainValue): void {
-    if (!isSameValue(value, openSlot.value)) host.onCommit(place, openSlot.value, value);
+    if (!isSameValue(value, openSlot.value)) onCommit(place, openSlot.value, value);
     close();
   }
-
-  // Tapping away commits what was last picked (08 §11.1).
   function tapAway(): void {
     if (lastPreview.current === undefined) close();
     else commit(lastPreview.current.value);
   }
+  function preview(value: PlainValue): void {
+    lastPreview.current = { value };
+  }
+  return { commit, tapAway, preview };
+}
+
+function OpenPicker(props: OpenPickerProps) {
+  const { place, openSlot, Picker, close, findText, apiFor, findSlotBox } = props;
+  // Measured once, when the picker opens.
+  const [slotBox] = useState(() => findSlotBox(place));
+  const { commit, tapAway, preview } = usePickerEnding(props);
+  const findOptionWord = (id: string) => findText(`${openSlot.blockName}.options.${id}`);
 
   return (
     <PickerPanel
@@ -85,9 +91,7 @@ function OpenPicker(props: OpenPickerProps) {
           pickerOptions={openSlot.definition.pickerOptions ?? {}}
           api={apiFor(pickerPluginOf(openSlot))}
           parts={PICKER_PARTS}
-          preview={(value) => {
-            lastPreview.current = { value };
-          }}
+          preview={preview}
           commit={commit}
           cancel={close}
         />
