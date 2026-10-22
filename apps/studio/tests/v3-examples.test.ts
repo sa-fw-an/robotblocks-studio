@@ -6,8 +6,6 @@ import type { ExampleRun } from './example-base';
 const KNOWN_GAPS: Record<string, string> = {
   // It plays the drum "box", which v3 swaps for its default drum.
   'on-beat.json': 'drums.play-drum',
-  // v3's plain "do" passes on the inputs of the action call around it; ours starts with none.
-  'turtle-tree.json': 'logic.input',
 };
 const PLACEHOLDER_PREFIX = 'v3.';
 // The biggest examples, like a dragon curve of thousands of lines, take a few seconds to run.

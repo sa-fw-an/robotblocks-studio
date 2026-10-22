@@ -89,7 +89,7 @@
   "do": {
     "label": "do",
     "slots": { "name": "name", "inputs": "input" },
-    "help": "Runs the action with this name, and gives it these inputs."
+    "help": "Runs the action with this name, and gives it these inputs. With no inputs, inside an action, it passes on that action's inputs."
   },
   "calc": {
     "label": "calc",
