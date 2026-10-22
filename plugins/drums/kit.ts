@@ -1,4 +1,4 @@
-import type { PlainValue } from '@rbs/plugin-api';
+import type { BlockCtx, PlainValue, Value } from '@rbs/plugin-api';
 import type { SynthName } from '../sound/services';
 
 /** One sound of the kit: its id, saved in projects, and the Tone.js synth that makes it (07 §9.1). */
@@ -32,4 +32,15 @@ export function instrumentName(sound: KitSound): string {
 /** Finds the kit sound a slot value names, or undefined when it names none. */
 export function findKitSound(value: PlainValue): KitSound | undefined {
   return KIT.find((sound) => sound.id === value);
+}
+
+// A drum slot also takes a Value block, so a bad name can only be caught when the block runs.
+/** The instrument name of the kit sound a block's slot names. Stops the thread kindly when it names none. */
+export function findInstrument(ctx: BlockCtx, value: Value): string {
+  const sound = findKitSound(value);
+  if (sound === undefined) {
+    const name = typeof value === 'string' ? value : JSON.stringify(value);
+    ctx.fail('unknownDrum', { name });
+  }
+  return instrumentName(sound);
 }
