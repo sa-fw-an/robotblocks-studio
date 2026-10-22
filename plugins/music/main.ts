@@ -72,6 +72,7 @@ import duplicateBlock from './blocks/duplicate';
 import noteSecondsBlock from './blocks/note-seconds';
 import waitBeatsBlock from './blocks/wait-beats';
 import neighbourBlock from './blocks/neighbour';
+import semitoneNeighbourBlock from './blocks/semitone-neighbour';
 import glideBlock from './blocks/glide';
 import staccatoFactorBlock from './blocks/staccato-factor';
 import slurFactorBlock from './blocks/slur-factor';
@@ -177,6 +178,7 @@ export default definePlugin({
     noteSecondsBlock,
     waitBeatsBlock,
     neighbourBlock,
+    semitoneNeighbourBlock,
     glideBlock,
     staccatoFactorBlock,
     slurFactorBlock,

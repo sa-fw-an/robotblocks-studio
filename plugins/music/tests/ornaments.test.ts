@@ -2,9 +2,11 @@ import { makeFraction } from '@rbs/plugin-api';
 import type { BlockDefinition } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import glide from '../blocks/glide';
+import dot from '../blocks/dot';
 import neighbour from '../blocks/neighbour';
 import note from '../blocks/note';
 import pitch from '../blocks/pitch';
+import semitoneNeighbour from '../blocks/semitone-neighbour';
 import setTemperament from '../blocks/set-temperament';
 import slur from '../blocks/slur';
 import slurFactor from '../blocks/slur-factor';
@@ -32,7 +34,7 @@ function readInside(holder: BlockDefinition, valueBlock: BlockDefinition, length
   return inside;
 }
 
-test('neighbour plays each note as three: the note, the pitch a step away, then the note again', () => {
+test('neighbour plays each note as one note with three parts, as v3 does: the note, a step away, the note', () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: SOL_4 }])],
   });
@@ -40,15 +42,38 @@ test('neighbour plays each note as three: the note, the pitch a step away, then 
   runBlock(neighbour, world, { steps: 1, value: '1/16' });
 
   expect(world.sent.map((sent) => sent.data)).toMatchObject([
-    { pitches: ['sol 4'], noteValue: '1/16' },
-    { pitches: ['la 4'], noteValue: '1/16' },
-    { pitches: ['sol 4'], noteValue: '1/8' },
+    { pitches: ['sol 4'], noteValue: '1/4' },
   ]);
-  expect(world.sound.notes.map((booking) => booking.at)).toEqual([
-    0,
-    SIXTEENTH_SECONDS,
-    SIXTEENTH_SECONDS * 2,
+  expect(world.sound.notes.map((booking) => [booking.at, booking.length])).toEqual([
+    [0, SIXTEENTH_SECONDS],
+    [SIXTEENTH_SECONDS, SIXTEENTH_SECONDS],
+    [SIXTEENTH_SECONDS * 2, SIXTEENTH_SECONDS * 2],
   ]);
+  expect(world.sound.notes[1]?.hz).toBeCloseTo(440);
+});
+
+test('the neighbour parts are made longer by a dot around them, as v3 scales them by the dot', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([dot, { dots: 1 }]),
+      mouthOf([note, { value: '1/2' }]),
+      mouthOf([pitch, { pitch: SOL_4 }]),
+    ],
+  });
+
+  runBlock(neighbour, world, { steps: 1, value: '1/16' });
+
+  expect(world.sound.notes[1]?.at).toBeCloseTo(SIXTEENTH_SECONDS * 1.5);
+});
+
+test('semitone neighbour visits the pitch a semitone away, like v3 semitone neighbor', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: SOL_4 }])],
+  });
+
+  runBlock(semitoneNeighbour, world, { steps: 1, value: '1/16' });
+
+  expect(world.sound.notes[1]?.hz).toBeCloseTo(440 * 2 ** (-1 / 12));
 });
 
 test("the neighbour pitch is tuned in the thread's temperament, like the note", () => {

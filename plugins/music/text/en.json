@@ -901,5 +901,13 @@
       "change": "change"
     },
     "help": "Each note inside is this much softer than the one before. Afterwards the volume goes back."
+  },
+  "semitone-neighbour": {
+    "label": "semitone neighbour",
+    "slots": {
+      "steps": "semitones",
+      "value": "value"
+    },
+    "help": "Each note inside visits the pitch this many semitones away and comes back: note, neighbour, note."
   }
 }

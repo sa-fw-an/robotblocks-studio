@@ -901,5 +901,13 @@
       "change": "cambio"
     },
     "help": "Cada nota de adentro suena tanto más suave que la anterior. Después, el volumen vuelve a como estaba."
+  },
+  "semitone-neighbour": {
+    "label": "nota vecina cromática",
+    "slots": {
+      "steps": "semitonos",
+      "value": "figura"
+    },
+    "help": "Cada nota de adentro visita la altura a tantos semitonos y vuelve: nota, vecina, nota."
   }
 }

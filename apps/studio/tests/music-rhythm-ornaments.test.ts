@@ -9,12 +9,29 @@ const SIXTEENTH_SECONDS = 1 / 6;
 const THIRTY_SECOND_SECONDS = 1 / 12;
 const QUARTER_SECONDS = 2 / 3;
 
-test('golden timing: neighbour splits a 1/4 note into 1/16, 1/16 and 1/8, then time carries on', async () => {
-  const { messages } = await runStacks([
+test('golden timing: neighbour plays a 1/4 note as one note in three parts, 1/16, 1/16 and 1/8, then time carries on', async () => {
+  const { messages, bookings } = await runStacks([
     [block('music.neighbour', { steps: 1, value: '1/16' }, [noteOf('1/4')]), noteOf('1/4')],
   ]);
 
-  expectExactNotes(messages, ['1/16', '1/16', '1/8', '1/4']);
+  expectExactNotes(messages, ['1/4', '1/4']);
+  expect(bookings.notes.map((booking) => booking.at)).toEqual([
+    0,
+    SIXTEENTH_SECONDS,
+    SIXTEENTH_SECONDS * 2,
+    QUARTER_SECONDS,
+  ]);
+});
+
+test('golden timing: semitone neighbour keeps every note in time', async () => {
+  const { messages } = await runStacks([
+    [
+      block('music.semitone-neighbour', { steps: 1, value: '1/16' }, [noteOf('1/4')]),
+      noteOf('1/4'),
+    ],
+  ]);
+
+  expectExactNotes(messages, ['1/4', '1/4']);
 });
 
 test('golden timing: glide keeps every note in time, and each later note slides for 1/16', async () => {

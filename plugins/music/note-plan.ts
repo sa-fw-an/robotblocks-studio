@@ -1,9 +1,15 @@
-import { addFractions } from '@rbs/plugin-api';
+import { addFractions, makeFraction, multiplyFractions, subtractFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import { findHelperStarts } from './beat-hooks';
 import { secondsAt, secondsFor, stretchAt } from './beat-time';
 import musicMemory from './memory';
-import type { MusicThreadMemory, NoteBeingBuilt, PlannedGlide, PlannedNote } from './memory';
+import type {
+  MusicThreadMemory,
+  NoteBeingBuilt,
+  PlannedGlide,
+  PlannedNeighbour,
+  PlannedNote,
+} from './memory';
 import type { Player } from './player';
 import { instrumentOf, meterOf, tempoAt } from './thread-state';
 
@@ -25,6 +31,22 @@ type NoteSounds = Pick<
   | 'effects'
   | 'glide'
 >;
+
+// The note's first part and its neighbour each last one neighbour value (v3 RhythmActions.js).
+const NEIGHBOUR_PARTS = makeFraction(2, 1);
+
+// The neighbour value is made longer or shorter by the dots and tuplets around it, as in v3. A note too short for both parts plays as it is.
+function neighbourOf(
+  thread: MusicThreadMemory,
+  built: NoteBeingBuilt,
+  bpm: number,
+): PlannedNeighbour | null {
+  if (thread.neighbour === null || built.neighbours.length === 0) return null;
+  const partValue = multiplyFractions(thread.neighbour.value, thread.lengthFactor);
+  const rest = subtractFractions(built.value, multiplyFractions(partValue, NEIGHBOUR_PARTS));
+  if (rest.top <= 0) return null;
+  return { pitches: built.neighbours, seconds: secondsFor(partValue, bpm) };
+}
 
 function soundLength(thread: MusicThreadMemory, bpm: number, noteSeconds: number): number {
   const articulation = thread.articulation;
@@ -117,6 +139,7 @@ export function planNote(player: Player, built: NoteBeingBuilt): PlannedNote {
   const meter = meterOf(player.settings, thread);
   return {
     ...soundsOf(player, thread, built, bpm),
+    neighbour: neighbourOf(thread, built, bpm),
     start,
     end,
     soundLength: soundLength(thread, bpm, end - start),
@@ -136,6 +159,7 @@ export function planSecondsNote(player: Player, built: NoteBeingBuilt, seconds: 
   const meter = meterOf(player.settings, thread);
   const note: PlannedNote = {
     ...soundsOf(player, thread, built, bpm),
+    neighbour: null,
     start,
     end: start + seconds,
     soundLength: soundLength(thread, bpm, seconds),
