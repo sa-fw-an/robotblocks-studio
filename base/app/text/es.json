@@ -84,6 +84,8 @@
       "stage": "Escenario",
       "panels": "Paneles"
     },
+    "pseudoReversedName": "Inglés, palabras al revés (prueba)",
+    "pseudoRightToLeftName": "Inglés, de derecha a izquierda (prueba)",
     "skipToBlocks": "Ir a los bloques",
     "skipToStage": "Ir al escenario",
     "skipToRunControls": "Ir a los controles",
