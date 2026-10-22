@@ -1,31 +1,78 @@
-import { makeFraction, multiplyFractions } from '@rbs/plugin-api';
-import type { Fraction, MayPause } from '@rbs/plugin-api';
+import { makeFraction } from '@rbs/plugin-api';
+import type { BlockCtx, Fraction, MayPause, Signal } from '@rbs/plugin-api';
 import { waitThroughNote } from './beat-hooks';
 import { bookSounds, sendNotePlayed } from './book-note';
 import musicMemory from './memory';
 import type { MusicThreadMemory, NoteBeingBuilt, PlannedNote } from './memory';
-import { planNote } from './note-plan';
+import { noteLength } from './note-length';
+import { isSkipped, neighbourParts, silenced } from './note-parts';
+import { planNote, planSecondsNote } from './note-plan';
 import type { Player } from './player';
 import { joinTiedNotes } from './tie-join';
 
 // A pitch or drum outside a note plays as a 1/4 note (11 §9).
 const LONE_NOTE_VALUE = makeFraction(1, 4);
 
-/** An empty note of this value, made longer or shorter by the dots around it. */
-export function startNote(thread: MusicThreadMemory, noteValue: Fraction): NoteBeingBuilt {
-  return { value: multiplyFractions(noteValue, thread.lengthFactor), pitches: [], drums: [] };
+/** A note of this value with nothing in it yet. */
+export function emptyNote(value: Fraction): NoteBeingBuilt {
+  return { value, pitches: [], drums: [], neighbours: [] };
 }
 
-/** Books a built note at this thread's exact time, says it played, and waits until it ends (11 §5.5). */
-export function* playNote(player: Player, built: NoteBeingBuilt): MayPause<void> {
+/** An empty note of this value, made longer or shorter by the dots, tuplets and swing around it. */
+export function startNote(thread: MusicThreadMemory, noteValue: Fraction): NoteBeingBuilt {
+  return emptyNote(noteLength(thread, noteValue));
+}
+
+/** Runs a note Holder's mouth with `built` as the note being built, so the blocks inside add to it (11 §5.5). */
+export function* collectNote(ctx: BlockCtx, built: NoteBeingBuilt): MayPause<Signal | undefined> {
+  const thread = ctx.memory(musicMemory);
+  const outer = thread.building;
+  thread.building = built;
+  const signal = yield* ctx.runMouth('do');
+  thread.building = outer;
+  return signal;
+}
+
+// Inside a tie, notes are only collected; the tie books them when its mouth ends.
+function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
   const thread = player.ctx.memory(musicMemory);
-  const note = planNote(player, built);
   if (thread.tied !== null) {
     thread.tied.push(note);
     return;
   }
   bookSounds(player, note);
   sendNotePlayed(player, note);
+  yield* waitThroughNote(player.ctx, note);
+}
+
+/** Books a built note at this thread's exact time, says it played, and waits until it ends (11 §5.5). */
+export function* playNote(player: Player, built: NoteBeingBuilt): MayPause<void> {
+  const thread = player.ctx.memory(musicMemory);
+  for (let copy = 0; copy < thread.copies; copy++) {
+    const heard = isSkipped(thread) ? silenced(built) : built;
+    for (const part of neighbourParts(thread, heard)) {
+      yield* playPlanned(player, planNote(player, part));
+    }
+  }
+}
+
+/** Plays a built note for a number of seconds, as `note-seconds` does. */
+export function* playSecondsNote(
+  player: Player,
+  built: NoteBeingBuilt,
+  seconds: number,
+): MayPause<void> {
+  yield* playPlanned(player, planSecondsNote(player, built, seconds));
+}
+
+/** Waits for a note value as a rest does, but says nothing played. Inside a tie, it is a rest. */
+export function* waitNoteValue(player: Player, value: Fraction): MayPause<void> {
+  const thread = player.ctx.memory(musicMemory);
+  const note = planNote(player, emptyNote(value));
+  if (thread.tied !== null) {
+    thread.tied.push(note);
+    return;
+  }
   yield* waitThroughNote(player.ctx, note);
 }
 

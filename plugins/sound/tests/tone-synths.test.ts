@@ -1,46 +1,131 @@
-import { expect, test, vi } from 'vitest';
-import { startToneVoice } from '../tone-synths';
+import { Gain } from 'tone';
+import { beforeEach, expect, test, vi } from 'vitest';
+import type { VoiceRequest } from '../sound-output';
+import { disposeToneVoice, startToneVoice } from '../tone-synths';
 
-// A stand-in for Tone's NoiseSynth that keeps the options it was made with and what it was asked.
-const made = vi.hoisted(() => ({ options: [] as unknown[], triggers: [] as unknown[][] }));
-
-vi.mock('tone', () => ({
-  NoiseSynth: class {
-    constructor(options: unknown) {
-      made.options.push(options);
-    }
-    connect() {
-      return this;
-    }
-    triggerAttackRelease(...args: unknown[]) {
-      made.triggers.push(args);
-    }
-  },
+// Tone's parts that voices use, and what their stand-ins were asked to do, in order.
+const heard = vi.hoisted(() => ({
+  parts: [
+    'AMSynth',
+    'DuoSynth',
+    'FMSynth',
+    'Gain',
+    'LFO',
+    'MembraneSynth',
+    'MetalSynth',
+    'NoiseSynth',
+    'Synth',
+    'Chorus',
+    'Distortion',
+    'Phaser',
+    'Tremolo',
+  ],
+  calls: [] as string[],
+  // The options each NoiseSynth was made with.
+  noiseOptions: [] as unknown[],
 }));
 
-// The stand-in synths never use the output, so any object stands in for it.
-const output = {} as never;
+vi.mock('tone', () => {
+  function standIn(name: string) {
+    return class {
+      frequency = {
+        exponentialRampToValueAtTime: (hz: number, time: number) => {
+          heard.calls.push(`${name} slides to ${String(hz)} by ${String(time)}`);
+        },
+      };
+      constructor(...args: unknown[]) {
+        heard.calls.push(`new ${name} ${JSON.stringify(args)}`);
+        if (name === 'NoiseSynth') heard.noiseOptions.push(args[0]);
+      }
+      start(time: number) {
+        heard.calls.push(`${name} starts at ${String(time)}`);
+        return this;
+      }
+      chain(...nodes: unknown[]) {
+        heard.calls.push(`${name} plays through ${String(nodes.length - 1)} effects`);
+        return this;
+      }
+      triggerAttackRelease(...args: unknown[]) {
+        heard.calls.push(`${name} plays ${JSON.stringify(args)}`);
+      }
+      dispose() {
+        heard.calls.push(`${name} lets go`);
+      }
+    };
+  }
+  return Object.fromEntries(heard.parts.map((name) => [name, standIn(name)]));
+});
+
+// The mocked Gain, standing in for the master volume that voices play into.
+const OUTPUT = new Gain();
+const NOTE: VoiceRequest = { synth: 'sine', hz: 440, at: 2, length: 1, loudness: 1 };
+
+beforeEach(() => {
+  heard.calls.length = 0;
+  heard.noiseOptions.length = 0;
+});
+
+test('a voice plays through its effects, and each wobble starts with the note', () => {
+  startToneVoice(
+    {
+      ...NOTE,
+      effects: [
+        { kind: 'tremolo', rateHz: 10, depth: 50 },
+        { kind: 'distortion', amount: 40 },
+      ],
+    },
+    OUTPUT,
+  );
+
+  expect(heard.calls).toEqual(
+    expect.arrayContaining([
+      'new Tremolo [10,0.5]',
+      'Tremolo starts at 2',
+      'new Distortion [0.4]',
+      'Synth plays through 2 effects',
+    ]),
+  );
+});
+
+test('a gliding note starts at the pitch it slides from, and reaches its own pitch in time', () => {
+  startToneVoice({ ...NOTE, glide: { fromHz: 392, seconds: 0.25 } }, OUTPUT);
+
+  expect(heard.calls).toEqual(
+    expect.arrayContaining(['Synth plays [392,1,2,1]', 'Synth slides to 440 by 2.25']),
+  );
+});
+
+test('letting go of a voice lets go of its effects too', () => {
+  const voice = startToneVoice({ ...NOTE, effects: [{ kind: 'distortion', amount: 40 }] }, OUTPUT);
+
+  disposeToneVoice(voice);
+
+  expect(heard.calls).toEqual(expect.arrayContaining(['Synth lets go', 'Distortion lets go']));
+});
 
 test('pink noise is a noise synth of pink noise that holds for the whole length', () => {
-  startToneVoice({ synth: 'pink-noise', hz: 0, at: 2, length: 1.5, loudness: 0.5 }, output);
+  startToneVoice({ synth: 'pink-noise', hz: 0, at: 2, length: 1.5, loudness: 0.5 }, OUTPUT);
 
-  expect(made.options.at(-1)).toMatchObject({ noise: { type: 'pink' }, envelope: { sustain: 1 } });
-  expect(made.triggers.at(-1)).toEqual([1.5, 2, 0.5]);
+  expect(heard.noiseOptions.at(-1)).toMatchObject({
+    noise: { type: 'pink' },
+    envelope: { sustain: 1 },
+  });
+  expect(heard.calls).toContain('NoiseSynth plays [1.5,2,0.5]');
 });
 
 test('white and brown noise each make their own kind of noise', () => {
-  startToneVoice({ synth: 'white-noise', hz: 0, at: 0, length: 1, loudness: 1 }, output);
-  startToneVoice({ synth: 'brown-noise', hz: 0, at: 0, length: 1, loudness: 1 }, output);
+  startToneVoice({ synth: 'white-noise', hz: 0, at: 0, length: 1, loudness: 1 }, OUTPUT);
+  startToneVoice({ synth: 'brown-noise', hz: 0, at: 0, length: 1, loudness: 1 }, OUTPUT);
 
-  expect(made.options.slice(-2)).toMatchObject([
+  expect(heard.noiseOptions).toMatchObject([
     { noise: { type: 'white' } },
     { noise: { type: 'brown' } },
   ]);
 });
 
 test('plain noise stays a short burst, as the snare drum needs', () => {
-  startToneVoice({ synth: 'noise', hz: 200, at: 0, length: 1, loudness: 1 }, output);
+  startToneVoice({ synth: 'noise', hz: 200, at: 0, length: 1, loudness: 1 }, OUTPUT);
 
-  expect(made.options.at(-1)).not.toHaveProperty('noise');
-  expect(made.options.at(-1)).not.toHaveProperty(['envelope', 'sustain']);
+  expect(heard.noiseOptions.at(-1)).not.toHaveProperty('noise');
+  expect(heard.noiseOptions.at(-1)).not.toHaveProperty(['envelope', 'sustain']);
 });

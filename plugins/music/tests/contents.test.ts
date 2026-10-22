@@ -9,7 +9,7 @@ const PLUGIN_FOLDER = new URL('..', import.meta.url);
 const NAME_RULE = /^[a-z][a-z0-9-]*$/;
 const blocks = main.blocks ?? [];
 
-// The core set from 11 §5.5: every other music block waits for Step 4.
+// The core set from 11 §5.5: the first release. Step 4 adds the rest.
 const CORE_SET = [
   'note',
   'rest',
@@ -60,7 +60,7 @@ function findErrorCodes(): string[] {
 }
 
 test('First release: every first-release block in section 5 exists (for music, only the core set in 5.5)', () => {
-  expect(blocks.map((block) => block.name).sort()).toEqual([...CORE_SET].sort());
+  expect(blocks.map((block) => block.name)).toEqual(expect.arrayContaining(CORE_SET));
 });
 
 test('main.ts lists every block file, each under its own file name', () => {
