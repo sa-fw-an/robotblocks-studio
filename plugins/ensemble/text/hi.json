@@ -1,0 +1,104 @@
+{
+  "title": "एंसेंबल",
+  "palettes": {
+    "ensemble": "एंसेंबल"
+  },
+  "name": {
+    "label": "कछुआ नाम"
+  },
+  "set-name": {
+    "label": "नाम सेट करें",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "thread-count": {
+    "label": "कछुआ गणना"
+  },
+  "nth-thread": {
+    "label": "एनथ कछुआ नाम",
+    "slots": {
+      "number": "संख्या"
+    }
+  },
+  "thread-exists": {
+    "label": "मिला हुआ कछुआ",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "as-thread": {
+    "label": "कछुआ सेट करें",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "new-thread": {
+    "label": "नया कछुआ",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "start-thread": {
+    "label": "टरटल चालू करें",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "stop-thread": {
+    "label": "टर्टल रोकें",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "sync": {
+    "label": "कछुआ सिंक",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "thread-x": {
+    "label": "कछुआ एक्स",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "thread-y": {
+    "label": "कछुआ वाई",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "thread-heading": {
+    "label": "कछुआ हेडिंग",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "thread-color": {
+    "label": "कछुआ कलर",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "नाम",
+      "x": "एक्स",
+      "y": "वाई"
+    }
+  },
+  "set-thread-color": {
+    "label": "कछुआ का रंग सेट करें",
+    "slots": {
+      "color": "रंग"
+    }
+  },
+  "thread-heap": {
+    "label": "टर्टल सूची भंडार",
+    "slots": {
+      "name": "नाम",
+      "index": "सूची"
+    }
+  }
+}

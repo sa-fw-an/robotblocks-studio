@@ -1,0 +1,53 @@
+import { runHeadless } from '@rbs/engine';
+import { expect, test } from 'vitest';
+import { block, projectText, withPlug } from './music-rhythm-project';
+import { openProject, printedLines, startTestBase } from './test-base';
+
+// projectText names its start stacks "voice 1", "voice 2" and so on.
+const FIRST = 'voice 1';
+
+function printOf(valueBlock: string, slots = {}) {
+  return withPlug(block('logic.print'), 'value', block(valueBlock, slots));
+}
+
+async function runStacks(...stacks: Parameters<typeof projectText>[0]) {
+  const base = await startTestBase(['logic', 'stage', 'turtle', 'data', 'ensemble']);
+  openProject(base, projectText(stacks));
+  const result = await runHeadless(base.runParts, { seed: 1 });
+  expect(result.errors).toEqual([]);
+  return { printed: printedLines(result.messages), project: base.program.read() };
+}
+
+test('an ensemble program reads, moves and drives another turtle with no screen', async () => {
+  const { printed } = await runStacks(
+    [block('turtle.forward', { steps: 100 }), block('data.push', { value: 'sol' })],
+    [
+      block('logic.wait', { seconds: 1 }),
+      printOf('ensemble.name'),
+      printOf('ensemble.thread-count'),
+      printOf('ensemble.nth-thread', { number: 1 }),
+      printOf('ensemble.thread-y', { name: FIRST }),
+      block('ensemble.as-thread', { name: FIRST }, [block('turtle.forward', { steps: 50 })]),
+      printOf('ensemble.thread-y', { name: FIRST }),
+      printOf('turtle.y'),
+      printOf('ensemble.thread-heap', { name: FIRST, index: 1 }),
+    ],
+  );
+
+  expect(printed).toEqual(['voice 2', '2', 'voice 1', '100', '150', '0', 'sol']);
+});
+
+test('new turtle adds a named start stack to the project, and it runs', async () => {
+  const { printed, project } = await runStacks(
+    [
+      block('ensemble.new-thread', { name: 'Gamera' }),
+      printOf('ensemble.thread-count'),
+      printOf('ensemble.thread-exists', { name: 'Gamera' }),
+    ],
+    [block('logic.wait', { seconds: 1 }), printOf('ensemble.thread-y', { name: 'Gamera' })],
+  );
+
+  expect(printed).toEqual(['3', 'yes', '0']);
+  const newTop = project.stacks.at(-1)?.top ?? '';
+  expect(project.blocks[newTop]).toEqual({ name: 'logic.start', slots: { name: 'Gamera' } });
+});

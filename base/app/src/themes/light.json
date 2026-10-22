@@ -110,6 +110,11 @@
       "fill": "#D98A43",
       "stroke": "#B7651A",
       "highlight": "#B7651A"
+    },
+    "ensemble.ensemble": {
+      "fill": "#92A9FF",
+      "stroke": "#5370DC",
+      "highlight": "#5370DC"
     }
   }
 }
