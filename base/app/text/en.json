@@ -289,7 +289,7 @@
       "saveTitle": "Save as preset",
       "openTitle": "Open preset",
       "close": "Close",
-      "saveIntro": "Saves the plugins that are on now as a preset file you can share with your class.",
+      "saveIntro": "Saves the plugins that are on now, and your settings, as a preset file you can share with your class. Theme and language stay each person's own.",
       "nameLabel": "Preset name",
       "save": "Save preset",
       "untitled": "My preset",
