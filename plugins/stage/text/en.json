@@ -1,4 +1,88 @@
 {
   "title": "Stage",
-  "description": "The drawing area, its background and grids, and colours."
+  "description": "The drawing area, its background and grids, and colours.",
+  "picture": "The stage picture",
+  "palettes": {
+    "stage": "Stage"
+  },
+  "settings": {
+    "keepDrawing": {
+      "label": "Keep the drawing when Play starts again"
+    },
+    "background": {
+      "label": "Default background",
+      "white": "White",
+      "grey": "Grey",
+      "black": "Black",
+      "red": "Red",
+      "orange": "Orange",
+      "yellow": "Yellow",
+      "green": "Green",
+      "blue": "Blue",
+      "purple": "Purple"
+    }
+  },
+  "picker": {
+    "label": "Colour",
+    "hue": "hue",
+    "shade": "shade",
+    "grey": "grey",
+    "swatch": "The colour you picked",
+    "colors": {
+      "red": "red",
+      "orange": "orange",
+      "yellow": "yellow",
+      "green": "green",
+      "blue": "blue",
+      "purple": "purple"
+    }
+  },
+  "errors": {
+    "notAColor": "That isn't a colour. Use a number for a hue, or text like #ff0000.",
+    "noSuchGrid": "There's no grid called '{grid}'."
+  },
+  "set-background": {
+    "label": "background",
+    "slots": { "color": "colour" },
+    "help": "Fills the stage behind the drawing with a colour."
+  },
+  "show-grid": {
+    "label": "show grid",
+    "slots": { "grid": "grid" },
+    "help": "Shows a grid behind the drawing, to help you place things. Pick none to hide it.",
+    "options": {
+      "none": "none",
+      "cartesian": "Cartesian",
+      "polar": "polar"
+    }
+  },
+  "scroll": {
+    "label": "scroll",
+    "slots": { "x": "x", "y": "y" },
+    "help": "Moves the view across the stage by x and y, so you see a different part of the drawing."
+  },
+  "left": {
+    "label": "left",
+    "help": "The x of the left edge of the stage."
+  },
+  "right": {
+    "label": "right",
+    "help": "The x of the right edge of the stage."
+  },
+  "top": {
+    "label": "top",
+    "help": "The y of the top edge of the stage."
+  },
+  "bottom": {
+    "label": "bottom",
+    "help": "The y of the bottom edge of the stage."
+  },
+  "width": {
+    "label": "width",
+    "help": "How wide the stage is, from the left edge to the right edge."
+  },
+  "height": {
+    "label": "height",
+    "help": "How tall the stage is, from the bottom edge to the top edge."
+  }
 }

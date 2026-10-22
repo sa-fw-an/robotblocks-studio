@@ -1,0 +1,101 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { expect, test } from 'vitest';
+import colors from '../colors';
+import main from '../main';
+import { backgroundSetting } from '../settings';
+import { STAGE_HEIGHT, STAGE_WIDTH } from '../stage-size';
+import english from '../text/en.json' with { type: 'json' };
+
+const PLUGIN_FOLDER = new URL('..', import.meta.url);
+const NAME_RULE = /^[a-z][a-z0-9-]*$/;
+const blocks = main.blocks ?? [];
+
+function findErrorCodes(): string[] {
+  const blockFiles = readdirSync(new URL('blocks', PLUGIN_FOLDER));
+  const codes = blockFiles.flatMap((file) => {
+    const code = readFileSync(new URL(`blocks/${file}`, PLUGIN_FOLDER), 'utf8');
+    return [...code.matchAll(/ctx\.fail\('([A-Za-z]+)'/g)].map((match) => match[1] ?? '');
+  });
+  return [...new Set(codes)].sort();
+}
+
+test('"every first-release block in section 5 exists": the stage blocks of 11 §5.2', () => {
+  expect(blocks.map((block) => block.name).sort()).toEqual(
+    [
+      'set-background',
+      'show-grid',
+      'scroll',
+      'left',
+      'right',
+      'top',
+      'bottom',
+      'width',
+      'height',
+    ].sort(),
+  );
+});
+
+test('main.ts lists every block file, each under its own file name', () => {
+  const fileNames = readdirSync(new URL('blocks', PLUGIN_FOLDER)).map((file) => file.slice(0, -3));
+
+  expect(blocks.map((block) => block.name).sort()).toEqual(fileNames.sort());
+});
+
+test('every block and slot name uses lowercase letters, digits and dashes', () => {
+  for (const block of blocks) {
+    for (const name of [block.name, ...Object.keys(block.slots ?? {})])
+      expect(name).toMatch(NAME_RULE);
+  }
+});
+
+test('every block has an English label, help text and slot names', () => {
+  for (const block of blocks) {
+    expect(english).toHaveProperty([block.name, 'label']);
+    expect(english).toHaveProperty([block.name, 'help']);
+    for (const slot of Object.keys(block.slots ?? {})) {
+      expect(english).toHaveProperty([block.name, 'slots', slot]);
+    }
+  }
+});
+
+test('every dropdown choice has an English word', () => {
+  for (const block of blocks) {
+    for (const slot of Object.values(block.slots ?? {})) {
+      if (!Array.isArray(slot.options)) continue;
+      for (const id of slot.options) expect(english).toHaveProperty([block.name, 'options', id]);
+    }
+  }
+});
+
+test('every block sits in the stage palette, which has a colour and an English name', () => {
+  expect(main.palettes).toEqual([{ name: 'stage', color: 'stage' }]);
+  expect(main.colors).toBe(colors);
+  expect(english.palettes).toHaveProperty('stage');
+  for (const block of blocks) expect(block.palette).toBe('stage');
+});
+
+test('every error code the blocks use has English words, and no words are left unused', () => {
+  expect(findErrorCodes()).toEqual(Object.keys(english.errors).sort());
+});
+
+test('every setting has an English label, and every background choice a word', () => {
+  for (const setting of main.settings ?? []) {
+    expect(english).toHaveProperty(setting.label.split('.').slice(1));
+  }
+  for (const choice of backgroundSetting.choices) {
+    expect(english.settings.background).toHaveProperty(choice);
+  }
+});
+
+test('stage gives the color value type and slot type', () => {
+  expect(main.valueTypes?.map((type) => type.name)).toEqual(['color']);
+  expect(main.slotTypes?.map((type) => [type.name, type.holds])).toEqual([
+    ['color', 'stage.color'],
+  ]);
+});
+
+test('the stage piece keeps the stage’s shape in the stage space', () => {
+  expect(main.pieces).toMatchObject([
+    { name: 'stage', space: 'stage', aspectRatio: STAGE_WIDTH / STAGE_HEIGHT },
+  ]);
+});
