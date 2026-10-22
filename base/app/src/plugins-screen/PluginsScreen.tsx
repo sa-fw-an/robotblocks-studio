@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { useFocusReturn } from '../focus-return';
 import { IconButton } from '../window/icons';
@@ -85,7 +85,12 @@ export function PluginsScreen(props: PluginsScreenProps): ReactNode {
   const titleId = useId();
   const [search, setSearch] = useState('');
   const { question, toggle, answer } = useToggles(props);
+  const screenRef = useRef<HTMLDivElement>(null);
   useFocusReturn();
+  // It takes focus when it opens, like every dialog, so Escape reaches it (09 §13.1).
+  useEffect(() => {
+    screenRef.current?.focus();
+  }, []);
   // Not modal, so the toolbar's Stop still works while it is open (09 §5).
   function closeOnEscape(event: KeyboardEvent): void {
     if (event.key !== 'Escape') return;
@@ -94,6 +99,8 @@ export function PluginsScreen(props: PluginsScreenProps): ReactNode {
   }
   return (
     <div
+      ref={screenRef}
+      tabIndex={-1}
       className="rbs-dialog rbs-plugins-screen"
       role="dialog"
       aria-labelledby={titleId}
