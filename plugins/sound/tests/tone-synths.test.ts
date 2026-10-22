@@ -191,3 +191,12 @@ test("the electronic synth is v3's: Tone's AM synth with Tone's own settings", (
 
   expect(heard.calls).toContain('new AMSynth []');
 });
+
+test('the AM synth and both duo voices are triangle waves, so low notes have overtones', () => {
+  startSynthVoice('am', NOTE, OUTPUT);
+  startSynthVoice('duo', NOTE, OUTPUT);
+
+  const made = heard.calls.filter((call) => /^new (AMSynth|DuoSynth) /.test(call)).join();
+  expect(made.match(/"oscillator":\{"type":"triangle"\}/g)).toHaveLength(3);
+  expect(made).not.toContain('"sine"');
+});
