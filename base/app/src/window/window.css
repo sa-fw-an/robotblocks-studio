@@ -534,6 +534,21 @@ body {
   color: var(--ui-text);
 }
 
+/* Buttons in a dialog, like My Projects, are full touch targets (09 §8.1). */
+.rbs-dialog button:not(.rbs-icon-button) {
+  min-height: var(--rbs-touch);
+  margin: 0.125rem;
+  padding: 0 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  cursor: pointer;
+}
+
+.rbs-dialog input[type='file'] {
+  min-height: var(--rbs-touch);
+}
+
 .rbs-dialog-header {
   display: flex;
   align-items: center;

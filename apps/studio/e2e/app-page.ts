@@ -38,14 +38,14 @@ export async function openFile(
   await page.getByLabel('Open a file…').setInputFiles(file);
 }
 
-/** The workspace's tree of blocks. Its name says how many blocks it holds, like "Blocks, empty". */
+/** The workspace's tree of blocks, in any language. */
 export function workspace(page: Page): Locator {
-  return page.getByRole('tree', { name: /^Blocks/ });
+  return page.locator('#rbs-workspace').getByRole('tree');
 }
 
-/** The palette tree: plugins, their palettes, and the palettes' blocks. */
+/** The palette tree: plugins, their palettes, and the palettes' blocks, in any language. */
 export function paletteTree(page: Page): Locator {
-  return page.getByRole('tree', { name: 'Palettes', exact: true });
+  return page.locator('#rbs-palette-bar').getByRole('tree');
 }
 
 /** One block in the palette tree, by the words on it, like "repeat 4". */

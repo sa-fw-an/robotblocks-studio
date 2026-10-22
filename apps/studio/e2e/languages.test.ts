@@ -6,6 +6,7 @@ import {
   inWorkspace,
   mouseDrag,
   openApp,
+  paletteBlock,
   paletteBlocks,
   pickPreset,
   workspaceBlocks,
@@ -21,6 +22,7 @@ const DONE_WHEN = 'A right-to-left pseudo-language and a right-to-left language 
 async function chooseLanguage(page: Page, language: string): Promise<void> {
   await page.getByRole('button', { name: 'Settings' }).click();
   const settings = page.getByRole('dialog', { name: 'Settings' });
+  await settings.getByRole('button', { name: 'General' }).click();
   await settings.getByRole('combobox', { name: 'Language' }).selectOption(language);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -98,10 +100,15 @@ test(`"${DONE_WHEN}": Arabic blocks are mirrored, with the words on the right an
   expect(label.x).toBeGreaterThan(valueBox.x + valueBox.width);
 });
 
-test(`"${DONE_WHEN}": the app menu opens on screen in Arabic`, async ({ page }) => {
+test(`"${DONE_WHEN}": a menu opened near the start edge stays on screen in Arabic`, async ({
+  page,
+}) => {
   await openInLanguage(page, 'ar');
+  const workspace = await boxOf(page.locator('.rbs-surface'));
 
-  await page.locator('.rbs-toolbar .rbs-icon-button').first().click();
+  await page.mouse.click(workspace.x + workspace.width - 20, workspace.y + 200, {
+    button: 'right',
+  });
 
   const menu = await boxOf(page.getByRole('menu'));
   expect(menu.x).toBeGreaterThanOrEqual(0);
@@ -112,7 +119,8 @@ test(`"${DONE_WHEN}": a block dragged from the palette lands under the pointer`,
   page,
 }) => {
   await openInLanguage(page, 'en-x-rtl');
-  const repeat = paletteBlocks(page).and(page.getByRole('button', { name: 'repeat 4' }));
+  // The drawn block, not its tree row, which is indented on the start side.
+  const repeat = paletteBlock(page, 'repeat 4').locator('.rbs-palette-frame');
   await repeat.scrollIntoViewIfNeeded();
   const from = await boxOf(repeat);
   // The words sit at the block's right end when mirrored, so it is held there.
@@ -133,7 +141,7 @@ test(`"${DONE_WHEN}": a picker opens from the slot's right edge, and numbers rea
   await openInLanguage(page, 'en-x-rtl');
   await choosePalette(page, 'Number');
   await paletteBlocks(page)
-    .and(page.getByRole('button', { name: 'abs -5' }))
+    .and(page.getByRole('treeitem', { name: 'abs -5' }))
     .click();
   const shown = workspaceBlocks(page).first().locator('.rbs-value-box span');
   expect(isLeftToRight(await letterLefts(shown))).toBe(true);

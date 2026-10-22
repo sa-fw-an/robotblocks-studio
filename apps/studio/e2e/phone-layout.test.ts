@@ -88,6 +88,7 @@ async function openMyProjectsAndSettings(page: Page): Promise<void> {
   const myProjects = page.getByRole('dialog', { name: 'My projects' });
   await expect(myProjects).toBeVisible();
   expect(await sidewaysOverflow(page)).toBe(0);
+  expect(await smallControls(page)).toEqual([]);
   await myProjects.getByRole('button', { name: 'Close' }).tap();
   await page.getByRole('button', { name: 'Close settings' }).tap();
   await expect(bottomBar(page)).toBeVisible();

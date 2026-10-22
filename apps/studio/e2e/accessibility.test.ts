@@ -7,6 +7,10 @@ const SERIOUS = ['serious', 'critical'];
 
 // Lists each serious failure with the elements it was found on, so a failing test says what to fix.
 async function seriousFailures(page: Page): Promise<string[]> {
+  // A panel that is still fading in has faded colours, so wait until nothing moves.
+  await page.waitForFunction(() =>
+    document.getAnimations().every((animation) => animation.playState !== 'running'),
+  );
   const results = await new AxeBuilder({ page }).analyze();
   return results.violations
     .filter((violation) => SERIOUS.includes(violation.impact ?? ''))
