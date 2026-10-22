@@ -1,12 +1,4 @@
-import { defineBlock } from '@rbs/plugin-api';
-import musicMemory from '../memory';
+import { articulationFactorBlock } from '../articulation-factor';
 
-export default defineBlock({
-  name: 'slur-factor',
-  palette: 'ornament',
-  shape: 'value',
-  gives: 'number',
-  belongsInside: ['music.slur'],
-  // How much longer the slur around this block makes each note sound, or 0 outside a slur.
-  run: (ctx) => ctx.memory(musicMemory).slur ?? 0,
-});
+// 16 inside a 1/16 slur, as in v3.
+export default articulationFactorBlock('slur-factor', 'slur');

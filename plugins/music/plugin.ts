@@ -2,7 +2,7 @@ import type { PluginInfo } from '@rbs/plugin-api';
 
 export default {
   name: 'music',
-  version: 1,
+  version: 2,
   api: 1,
   title: 'music.title',
   description: 'music.description',

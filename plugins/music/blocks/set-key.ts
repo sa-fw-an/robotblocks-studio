@@ -1,6 +1,7 @@
 import { defineBlock } from '@rbs/plugin-api';
 import musicMemory from '../memory';
-import { KEY_NAMES, MODE_NAMES } from '../scales';
+import { MODE_NAMES } from '../modes';
+import { KEY_NAMES } from '../scales';
 
 export default defineBlock({
   name: 'set-key',
