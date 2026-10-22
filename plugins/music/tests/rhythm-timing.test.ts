@@ -1,9 +1,11 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import dot from '../blocks/dot';
 import note from '../blocks/note';
 import noteSeconds from '../blocks/note-seconds';
 import noteValue from '../blocks/note-value';
 import pitch from '../blocks/pitch';
+import onEveryNote from '../blocks/on-every-note';
 import rhythm from '../blocks/rhythm';
 import swing from '../blocks/swing';
 import waitBeats from '../blocks/wait-beats';
@@ -92,4 +94,27 @@ test('note value inside a swung note gives its value before swing, as v3 does', 
   runBlock(swing, world, { amount: '1/24', value: '1/8' });
 
   expect(values).toEqual([makeFraction(1, 8), makeFraction(1, 8)]);
+});
+
+test('rhythm ignores the dots around it, as v3 rhythm does', () => {
+  const world = makeFakeWorld({ mouths: [mouthOf([rhythm, { count: 2, value: '1/8' }])] });
+
+  runBlock(dot, world, { dots: 1 });
+
+  expect(world.sent.map((sent) => sent.data)).toMatchObject([
+    { noteValue: '1/8' },
+    { noteValue: '1/8' },
+  ]);
+});
+
+test('rhythm starts no beat hooks, as v3 rhythm notes never fire them', () => {
+  const world = makeFakeWorld({
+    stacks: { 'logic.action': [{ id: 'clap', slots: { name: 'Clap' } }] },
+  });
+  runBlock(onEveryNote, world, { action: 'Clap' });
+
+  runBlock(rhythm, world, { count: 2, value: '1/4' });
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.started.map((started) => started.runTime)).toEqual([4 / 3]);
 });
