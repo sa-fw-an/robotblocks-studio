@@ -1,0 +1,24 @@
+{
+  "title": "कार्यक्रम",
+  "palettes": {
+    "program": "कार्यक्रम"
+  },
+  "make-block": {
+    "label": "ब्लॉक तयार करा",
+    "slots": {
+      "name": "नाम",
+      "inputs": "इनपुट"
+    }
+  },
+  "connect-block": {
+    "options": {
+      "next": "खाली"
+    }
+  },
+  "move-block": {
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  }
+}

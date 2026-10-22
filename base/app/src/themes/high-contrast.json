@@ -115,6 +115,11 @@
       "fill": "#FF29FF",
       "stroke": "#FF8CFF",
       "highlight": "#FFB3FF"
+    },
+    "program-blocks.program": {
+      "fill": "#FFFFFF",
+      "stroke": "#CCCCCC",
+      "highlight": "#CCCCCC"
     }
   }
 }

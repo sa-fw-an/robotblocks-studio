@@ -1,0 +1,24 @@
+{
+  "title": "プログラム",
+  "palettes": {
+    "program": "プログラム"
+  },
+  "make-block": {
+    "label": "ブロックを作る",
+    "slots": {
+      "name": "名前",
+      "inputs": "インプット"
+    }
+  },
+  "connect-block": {
+    "options": {
+      "next": "下"
+    }
+  },
+  "move-block": {
+    "slots": {
+      "x": "xざひょう（よこ）",
+      "y": "yざひょう（たて）"
+    }
+  }
+}
