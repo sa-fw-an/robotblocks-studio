@@ -95,6 +95,7 @@ export function makeFakeThread(run: FakeRun, stack = 's1'): FakeThread {
     random: () => notInThisFake('random'),
     setting: () => notInThisFake('settings'),
     send: () => notInThisFake('messages'),
+    sendFrom: () => notInThisFake('messages'),
     trigger: () => notInThisFake('triggers'),
     findStacks: () => notInThisFake('findStacks'),
     runStack: () => notInThisFake('runStack'),

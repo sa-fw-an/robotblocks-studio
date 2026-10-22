@@ -1,5 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 import { findTurtle } from '../turtles';
+import { wrapIntoRange } from '../wrap-into-range';
 
 const HUES = 100;
 
@@ -12,6 +13,6 @@ export default defineBlock({
   },
   // Hue goes round the colour wheel, so 110 is the same as 10 (11 §9).
   run(ctx, { hue }) {
-    findTurtle(ctx).hue = ((hue % HUES) + HUES) % HUES;
+    findTurtle(ctx).hue = wrapIntoRange(hue, 0, HUES);
   },
 });

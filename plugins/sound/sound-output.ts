@@ -25,6 +25,6 @@ export type SoundOutput = Clock & {
   isUnlocked(): boolean;
   // Called whenever sound turns on, or the system stops it, as for a phone call (07 §11).
   onUnlockChange(listener: () => void): void;
-  // Lets go of the audio nodes when the plugin is switched off.
+  // Lets go of the audio nodes and the unlock listeners when the plugin is switched off.
   dispose(): void;
 };

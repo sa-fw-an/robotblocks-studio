@@ -26,7 +26,8 @@ export type Stage = {
   picture: StagePicture;
   // Moves at once when `scroll` runs, so `edges` is right straight away; the picture follows when due.
   middle: StagePoint;
-  isHeadless: boolean;
+  // Only while a headless run is going: its own middle, so it changes nothing on screen (06 §16).
+  headless: { middle: StagePoint } | null;
 };
 
 type Book = (at: number, show: () => void) => void;
@@ -52,7 +53,7 @@ function makeSharedPart(stage: Stage, book: Book): StageService {
         removeSprite(picture, id);
       });
     },
-    edges: () => edgesAround(stage.middle),
+    edges: () => edgesAround(stage.headless?.middle ?? stage.middle),
     readColor,
   };
 }
@@ -60,7 +61,7 @@ function makeSharedPart(stage: Stage, book: Book): StageService {
 function makeService(api: PluginApi, stage: Stage): StageBlocksService {
   // Every picture change is booked at its run time, never drawn now (07 §5).
   const book: Book = (at, show) => {
-    if (!stage.isHeadless) api.time.bookVisual(at, show);
+    if (stage.headless === null) api.time.bookVisual(at, show);
   };
   const picture = stage.picture;
   return {
@@ -76,6 +77,11 @@ function makeService(api: PluginApi, stage: Stage): StageBlocksService {
       });
     },
     scroll: (at, by) => {
+      const headless = stage.headless;
+      if (headless !== null) {
+        headless.middle = { x: headless.middle.x + by.x, y: headless.middle.y + by.y };
+        return;
+      }
       const middle = { x: stage.middle.x + by.x, y: stage.middle.y + by.y };
       stage.middle = middle;
       book(at, () => {
@@ -87,7 +93,7 @@ function makeService(api: PluginApi, stage: Stage): StageBlocksService {
 
 /** Makes this start's stage and gives the `stage` service (03 §4.3). Call it once, in `start`. */
 export function startStage(api: PluginApi): void {
-  const stage: Stage = { picture: makePicture(), middle: { x: 0, y: 0 }, isHeadless: false };
+  const stage: Stage = { picture: makePicture(), middle: { x: 0, y: 0 }, headless: null };
   stages.set(api, stage);
   api.services.provide('stage', makeService(api, stage));
 }

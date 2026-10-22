@@ -23,11 +23,12 @@ function playPreview(api: PluginApi, sound: KitSound): void {
   const soundService = api.services.get<SoundService>('sound');
   const instrument = instrumentName(sound);
   void soundService.load([instrument]).then(() => {
-    // A run time already past plays at once, so 0 means "now" (07 §4.3).
+    // The run time of "now": a booking that isn't ahead of the clock plays at once (07 §4.4).
+    const runTimeNow = api.time.now() - api.time.toClockTime(0);
     soundService.hit({
       channel: PREVIEW_CHANNEL,
       instrument,
-      at: 0,
+      at: runTimeNow,
       length: PREVIEW_SECONDS,
       volume: PREVIEW_VOLUME,
     });

@@ -20,9 +20,10 @@ function oldestFirst(voices: Voice[]): Voice[] {
   return voices.toSorted((first, second) => first.start - second.start);
 }
 
-/** The voices still sounding at clock time `at`, fading ones included. */
-export function soundingAt(voices: Voice[], at: number): Voice[] {
-  return voices.filter((voice) => voice.start <= at && fadedOutBy(voice) > at);
+// Bookings can be ahead in time (a tie books ahead), so count every voice in the span, not just started ones.
+/** The voices that sound at some time from clock time `start` until `end` and its fade-out. */
+export function soundingDuring(voices: Voice[], start: number, end: number): Voice[] {
+  return voices.filter((voice) => voice.start < end + RELEASE_SECONDS && fadedOutBy(voice) > start);
 }
 
 /** Forgets voices that have faded out by clock time `now`. */

@@ -32,6 +32,7 @@ export function makeFakeCtx(stage: object, now: number): BlockCtx {
     // The test hands in the real stage service, so it has the type each block asks for.
     service: () => stage as never,
     send: notInThisFake,
+    sendFrom: notInThisFake,
     trigger: notInThisFake,
     findStacks: notInThisFake,
     runStack: notInThisFake,

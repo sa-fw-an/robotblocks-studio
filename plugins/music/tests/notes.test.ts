@@ -155,7 +155,7 @@ test('hertz adds a pitch given in hertz', () => {
   expect(world.sent[0]?.data).toMatchObject({ pitches: ['440 Hz'] });
 });
 
-test('pitch number 7 is G4, as in v3, named by the pitch-names setting', () => {
+test('pitch number 7 is G4, as in v3, and is named the same whatever the pitch-names setting', () => {
   const solfege = makeFakeWorld({ mouths: [mouthOf([pitchNumber, { number: 7 }])] });
   runBlock(note, solfege, { value: '1/4' });
   const letters = makeFakeWorld({
@@ -166,7 +166,7 @@ test('pitch number 7 is G4, as in v3, named by the pitch-names setting', () => {
 
   expect(solfege.sent[0]?.data).toMatchObject({ pitches: ['sol 4'] });
   expect(Math.round(solfege.sound.notes[0]?.hz ?? 0)).toBe(392);
-  expect(letters.sent[0]?.data).toMatchObject({ pitches: ['C 4'] });
+  expect(letters.sent[0]?.data).toMatchObject({ pitches: ['do 4'] });
 });
 
 test('scalar step moves along the scale from the last pitch: one step up from sol is la', () => {

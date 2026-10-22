@@ -6,16 +6,15 @@ import type { Meter, MusicThreadMemory } from './memory';
 import type { Tuning } from './pitch-hertz';
 import {
   A4_SETTING,
+  HIGHEST_TEMPO,
   INSTRUMENT_SETTING,
   KEY_SETTING,
+  LOWEST_TEMPO,
   METER_SETTING,
   MODE_SETTING,
   MOVABLE_DO_SETTING,
   TEMPO_SETTING,
 } from './settings';
-
-const LOWEST_TEMPO = 1; // 07 §7
-const HIGHEST_TEMPO = 1000;
 
 /** Quarter notes per minute from beats per minute and the note value of one beat, kept to 1–1000 (07 §7). */
 export function quarterNotesPerMinute(beatsPerMinute: number, beatValue: Fraction): number {

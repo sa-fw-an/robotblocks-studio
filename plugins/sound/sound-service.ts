@@ -2,13 +2,13 @@ import type { EngineApi, TimeApi } from '@rbs/plugin-api';
 import { FALLBACK_SYNTH, MIDDLE_C_HZ } from './instruments';
 import type { InstrumentSource, LoadReport, SoundService, SynthName } from './services';
 import type { SoundOutput, VoiceRequest } from './sound-output';
-import { forgetFinished, pickVoiceToSteal, soundingAt, VOICE_LIMIT } from './voices';
+import { forgetFinished, pickVoiceToSteal, soundingDuring, VOICE_LIMIT } from './voices';
 import type { Voice } from './voices';
 
 // The fade is short enough to be silent within about 50 ms of pressing Stop (07 §12.3).
 const STOP_FADE_SECONDS = 0.03;
 const SHORTEST_SECONDS = 0.01; // 07 §12.1
-const LOUDEST_VOLUME = 100;
+export const LOUDEST_VOLUME = 100;
 
 /** The `sound` service, plus what the plugin's own run hooks need. */
 export type FullSoundService = SoundService & {
@@ -59,13 +59,13 @@ function load(state: SoundState, instruments: readonly string[]): Promise<LoadRe
   return Promise.resolve({ failed });
 }
 
-function makeRoom(state: SoundState, channel: string, start: number): void {
+function makeRoom(state: SoundState, channel: string, start: number, end: number): void {
   state.voices = forgetFinished(state.voices, state.time.now());
-  const sounding = soundingAt(state.voices, start);
+  const sounding = soundingDuring(state.voices, start, end);
   if (sounding.length < VOICE_LIMIT) return;
   const stolen = pickVoiceToSteal(sounding, channel, start);
   if (stolen === undefined) return;
-  state.output.stopVoice(stolen.id, start);
+  state.output.stopVoice(stolen.id, Math.max(stolen.start, start));
   state.voices = state.voices.filter((voice) => voice !== stolen);
 }
 
@@ -73,7 +73,7 @@ function bookNow(state: SoundState, { channel, volume, ...sound }: Sound): void 
   // A booking that is already late plays now, never in the past (07 §4.3).
   const start = Math.max(state.time.toClockTime(sound.at), state.time.now());
   const length = Math.max(sound.length, SHORTEST_SECONDS);
-  makeRoom(state, channel, start);
+  makeRoom(state, channel, start, start + length);
   const loudness = toLoudness(volume);
   const id = state.output.startVoice({ ...sound, at: start, length, loudness });
   state.voices.push({ id, channel, start, end: start + length });

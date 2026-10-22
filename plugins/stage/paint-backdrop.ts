@@ -1,4 +1,5 @@
 import { colorToCss } from './color-model';
+import { AXIS_COLOR, GRID_LINE_COLOR } from './colors';
 import { setStageUnits } from './paint-drawing';
 import type { StageContext, StageFrame } from './paint-drawing';
 import type { StageColor, StageEdges } from './services';
@@ -10,8 +11,6 @@ const GRID_STEP = 50;
 const SPOKE_DEGREES = 30;
 const GRID_LINE_WIDTH = 2;
 const AXIS_LINE_WIDTH = 4;
-const GRID_LINE_COLOR: StageColor = { hue: 0, shade: 80, grey: 0 };
-const AXIS_COLOR: StageColor = { hue: 0, shade: 50, grey: 0 };
 
 function line(context: StageContext, from: [number, number], to: [number, number]): void {
   context.moveTo(from[0], from[1]);
