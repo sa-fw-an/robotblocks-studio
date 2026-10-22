@@ -32,6 +32,7 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
       provideClock: () => undefined,
       bookVisual: () => undefined,
     },
+    tools: { open: () => undefined },
   };
   return { api, sound, sent };
 }

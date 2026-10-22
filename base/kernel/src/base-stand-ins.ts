@@ -10,6 +10,7 @@ export function makeBaseStandIns(): BaseParts {
     readSetting: notJoinedYet,
     findText: notJoinedYet,
     announce: notJoinedYet,
+    openTool: notJoinedYet,
     program: { read: notJoinedYet, apply: notJoinedYet, findSlotValues: notJoinedYet },
     engine: {
       trigger: notJoinedYet,

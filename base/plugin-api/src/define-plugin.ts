@@ -1,6 +1,7 @@
 import type { PluginApi } from './api';
 import type { BlockDefinition } from './blocks';
 import type { ColorDefaults } from './colors';
+import type { ExporterDefinition } from './exporters';
 import type { PluginMemory } from './memory';
 import type { PaletteDefinition } from './palettes';
 import type { PieceDefinition } from './pieces';
@@ -8,6 +9,7 @@ import type { Project } from './project';
 import type { RunHooks } from './run-hooks';
 import type { SettingDefinition } from './settings';
 import type { SlotTypeDefinition } from './slots';
+import type { ToolDefinition } from './tools';
 import type { ValueTypeDefinition } from './values';
 
 /** A trigger a plugin reports. An outside trigger, like a key press, keeps a run listening (06 §6.1). */
@@ -35,6 +37,8 @@ export type PluginContents = {
   triggers?: TriggerDefinition[];
   upgrades?: UpgradeStep[];
   pieces?: PieceDefinition[];
+  tools?: ToolDefinition[];
+  exporters?: ExporterDefinition[];
   settings?: SettingDefinition[];
   run?: RunHooks;
   /** Runs once when the plugin is switched on: provide services, listen to messages (03 §4.3). */
