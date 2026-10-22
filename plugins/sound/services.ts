@@ -18,6 +18,13 @@ export type InstrumentSource =
   // A sound Tone.js makes. A hit plays it at `hz`, for sounds with no pitch of their own, like drums.
   | { kind: 'synth'; synth: SynthName; hz: number };
 
+/** An effect on one note. Rates are wobbles a second; `depth`, `amount` and `delayMs` follow v3's chorus, tremolo and distortion blocks (07 §9.1). */
+export type SoundEffect =
+  | { kind: 'tremolo'; rateHz: number; depth: number }
+  | { kind: 'chorus'; rateHz: number; delayMs: number; depth: number }
+  | { kind: 'phaser'; rateHz: number; octaves: number; baseHz: number }
+  | { kind: 'distortion'; amount: number };
+
 /** A sound with a pitch, booked at an exact run time (07 §9.1). */
 export type NoteBooking = {
   // One thread's line into the sound system. Voice stealing looks here first (07 §12.1).
@@ -32,6 +39,10 @@ export type NoteBooking = {
   volume: number;
   // `depth` is 0 to 100; `rateHz` is how many wobbles a second.
   vibrato?: { depth: number; rateHz: number };
+  // `depth` and `amount` are 0 to 100. Effects apply in this order.
+  effects?: SoundEffect[];
+  // The note starts at `fromHz` and slides to `hz` over `seconds`.
+  glide?: { fromHz: number; seconds: number };
 };
 
 /** A sound with no pitch of its own, like a drum or a dog's bark, booked at an exact run time (07 §9.1). */

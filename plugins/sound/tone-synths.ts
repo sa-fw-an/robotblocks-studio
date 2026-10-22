@@ -12,6 +12,8 @@ import type { InputNode } from 'tone';
 import type { SynthName } from './services';
 import { RELEASE_SECONDS } from './sound-output';
 import type { VoiceRequest } from './sound-output';
+import { makeToneEffect } from './tone-effects';
+import type { ToneEffect } from './tone-effects';
 
 // Vibrato depth 100 wobbles the pitch a semitone up and down.
 const CENTS_AT_FULL_DEPTH = 100;
@@ -19,8 +21,8 @@ const FULL_DEPTH = 100;
 
 type PitchedSynth = Synth | AMSynth | FMSynth | DuoSynth | MembraneSynth | MetalSynth;
 
-/** One playing voice: its synth, and the wobble that makes its vibrato, if it has one. */
-export type ToneVoice = { synth: PitchedSynth | NoiseSynth; vibrato?: LFO };
+/** One playing voice: its synth, the wobble that makes its vibrato, and the effects it plays through. */
+export type ToneVoice = { synth: PitchedSynth | NoiseSynth; vibrato?: LFO; effects: ToneEffect[] };
 
 const envelope = { release: RELEASE_SECONDS };
 
@@ -50,20 +52,33 @@ function addVibrato(synth: PitchedSynth, request: VoiceRequest): LFO | undefined
   return wobble;
 }
 
-/** Starts one voice at its clock time, into `output`. */
-export function startToneVoice(request: VoiceRequest, output: InputNode): ToneVoice {
-  const { synth: name, hz, at, length, loudness } = request;
-  if (name === 'noise') {
-    const noise = new NoiseSynth({ envelope }).connect(output);
-    noise.triggerAttackRelease(length, at, loudness);
-    return { synth: noise };
+// A glide starts the note at another pitch, then slides the synth's frequency to the note's own.
+function triggerPitched(synth: PitchedSynth, request: VoiceRequest): void {
+  const { hz, at, length, loudness, glide } = request;
+  if (glide === undefined) {
+    synth.triggerAttackRelease(hz, length, at, loudness);
+    return;
   }
-  const synth = makePitchedSynth(name).connect(output);
-  synth.triggerAttackRelease(hz, length, at, loudness);
-  return { synth, vibrato: addVibrato(synth, request) };
+  synth.triggerAttackRelease(glide.fromHz, length, at, loudness);
+  synth.frequency.exponentialRampToValueAtTime(hz, at + glide.seconds);
+}
+
+/** Starts one voice at its clock time, through its effects in order, into `output`. */
+export function startToneVoice(request: VoiceRequest, output: InputNode): ToneVoice {
+  const { synth: name, at, length, loudness } = request;
+  const effects = (request.effects ?? []).map((effect) => makeToneEffect(effect, at));
+  if (name === 'noise') {
+    const noise = new NoiseSynth({ envelope }).chain(...effects, output);
+    noise.triggerAttackRelease(length, at, loudness);
+    return { synth: noise, effects };
+  }
+  const synth = makePitchedSynth(name).chain(...effects, output);
+  triggerPitched(synth, request);
+  return { synth, vibrato: addVibrato(synth, request), effects };
 }
 
 export function disposeToneVoice(voice: ToneVoice): void {
   voice.vibrato?.dispose();
   voice.synth.dispose();
+  for (const effect of voice.effects) effect.dispose();
 }
