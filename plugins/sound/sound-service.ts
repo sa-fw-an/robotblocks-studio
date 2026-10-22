@@ -1,7 +1,14 @@
 import type { EngineApi, TimeApi } from '@rbs/plugin-api';
 import { FALLBACK_SYNTH, MIDDLE_C_HZ } from './instruments';
 import { pickRecording } from './recordings';
-import type { InstrumentSource, LoadReport, SoundService, SynthName } from './services';
+import type {
+  HitBooking,
+  InstrumentSource,
+  LoadReport,
+  NoteBooking,
+  SoundService,
+  SynthName,
+} from './services';
 import type { SoundOutput, VoiceRequest, VoiceSound } from './sound-output';
 import { forgetFinished, pickVoiceToSteal, soundingDuring, VOICE_LIMIT } from './voices';
 import type { Voice } from './voices';
@@ -210,6 +217,29 @@ function book(
   else bookLoaded();
 }
 
+function register(state: SoundState, name: string, source: InstrumentSource): void {
+  state.registered.set(name, source);
+  state.loaded.delete(name);
+  state.loading.delete(name);
+}
+
+function listTuned(state: SoundState): string[] {
+  return [...state.registered].filter(([, source]) => isTuned(source)).map(([name]) => name);
+}
+
+function bookNote(state: SoundState, { instrument, hz, ...note }: NoteBooking): void {
+  book(state, instrument, (source) => ({ ...note, ...asNote(source, hz) }));
+}
+
+function bookHit(state: SoundState, { instrument, ...hit }: HitBooking): void {
+  book(state, instrument, (source) => ({ ...hit, ...asHit(source) }));
+}
+
+function bookMasterVolume(state: SoundState, volume: number, at: number): void {
+  const { time, output } = state;
+  output.setMasterVolume(toLoudness(volume), Math.max(time.toClockTime(at), time.now()));
+}
+
 function makeState(time: TimeApi, engine: EngineApi, output: SoundOutput): SoundState {
   return {
     time,
@@ -233,20 +263,20 @@ export function makeSoundService(
 ): FullSoundService {
   const state = makeState(time, engine, output);
   return {
-    registerInstrument(name, source) {
-      state.registered.set(name, source);
-      state.loaded.delete(name);
-      state.loading.delete(name);
+    registerInstrument: (name, source) => {
+      register(state, name, source);
     },
     listInstruments: () => [...state.registered.keys()],
-    listTunedInstruments: () =>
-      [...state.registered].filter(([, source]) => isTuned(source)).map(([name]) => name),
+    listTunedInstruments: () => listTuned(state),
     load: (instruments) => load(state, instruments),
-    play: ({ instrument, hz, ...note }) => {
-      book(state, instrument, (source) => ({ ...note, ...asNote(source, hz) }));
+    // In a headless render each booking is recorded instead, so an export hears what Play plays (07 §13.2).
+    play(note) {
+      if (engine.isRendering()) engine.record('sound.note', note.at, note);
+      else bookNote(state, note);
     },
-    hit: ({ instrument, ...hit }) => {
-      book(state, instrument, (source) => ({ ...hit, ...asHit(source) }));
+    hit(hit) {
+      if (engine.isRendering()) engine.record('sound.hit', hit.at, hit);
+      else bookHit(state, hit);
     },
     playNow: ({ instrument, hz, ...note }) => {
       preview(state, instrument, (source) => ({ ...note, ...asNote(source, hz) }));
@@ -255,7 +285,8 @@ export function makeSoundService(
       preview(state, instrument, (source) => ({ ...hit, ...asHit(source) }));
     },
     setMasterVolume(volume, at) {
-      output.setMasterVolume(toLoudness(volume), Math.max(time.toClockTime(at), time.now()));
+      if (engine.isRendering()) engine.record('sound.masterVolume', at, { volume });
+      else bookMasterVolume(state, volume, at);
     },
     silence() {
       state.voices = [];
