@@ -1,0 +1,165 @@
+{
+  "title": "తర్కము",
+  "palettes": {
+    "flow": "ఫ్లో",
+    "action": "చర్య",
+    "boxes": "పెట్లు",
+    "number": "సంఖ్య",
+    "boolean": "బూలియన్",
+    "extras": "అదనపు"
+  },
+  "forever": {
+    "label": "ఎప్పటికీ"
+  },
+  "if-else": {
+    "mouths": {
+      "then": "అయితే",
+      "else": "లేకపోతే"
+    }
+  },
+  "switch": {
+    "label": "స్విచ్",
+    "slots": {
+      "value": "విలువ"
+    }
+  },
+  "case": {
+    "label": "కేస్",
+    "slots": {
+      "value": "విలువ"
+    }
+  },
+  "default": {
+    "label": "డిఫాల్ట్"
+  },
+  "stop": {
+    "label": "నిలిపివేయి"
+  },
+  "start": {
+    "label": "ప్రారంభించు",
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "action": {
+    "label": "చర్య",
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "do": {
+    "label": "డూ",
+    "slots": {
+      "name": "పేరు",
+      "inputs": "ఇన్‌పుట్"
+    }
+  },
+  "calc": {
+    "label": "కాలక్యూలేట్",
+    "slots": {
+      "name": "పేరు",
+      "inputs": "ఇన్‌పుట్"
+    }
+  },
+  "input": {
+    "label": "ఇన్‌పుట్",
+    "slots": {
+      "number": "సంఖ్య"
+    }
+  },
+  "return": {
+    "label": "రిటర్న్",
+    "slots": {
+      "value": "విలువ"
+    }
+  },
+  "when-i-receive": {
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "broadcast": {
+    "label": "బ్రాడ్కాస్ట్",
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "broadcast-and-wait": {
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "set": {
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "get": {
+    "label": "పేటిక",
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "change-by": {
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "sqrt": {
+    "label": "వర్గమూలం",
+    "slots": {
+      "value": "సంఖ్య"
+    }
+  },
+  "abs": {
+    "label": "సంపూర్ణాంకం",
+    "slots": {
+      "value": "సంఖ్య"
+    }
+  },
+  "negative": {
+    "slots": {
+      "value": "సంఖ్య"
+    }
+  },
+  "round-down": {
+    "label": "పూర్ణాంకం",
+    "slots": {
+      "value": "సంఖ్య"
+    }
+  },
+  "not": {
+    "label": "కాదు",
+    "slots": {
+      "value": "విలువ"
+    }
+  },
+  "yes-no": {
+    "slots": {
+      "value": "విలువ"
+    }
+  },
+  "print": {
+    "label": "ముద్రణ",
+    "slots": {
+      "value": "విలువ"
+    }
+  },
+  "comment": {
+    "label": "వ్యాఖ్య",
+    "slots": {
+      "text": "పాఠము"
+    }
+  },
+  "as-fraction": {
+    "slots": {
+      "value": "సంఖ్య"
+    }
+  },
+  "to-letter": {
+    "label": "ASCIIకి",
+    "slots": {
+      "value": "సంఖ్య"
+    }
+  }
+}

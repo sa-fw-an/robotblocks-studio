@@ -1,0 +1,165 @@
+{
+  "title": "לוגיקה",
+  "palettes": {
+    "flow": "זרם",
+    "action": "פעולה",
+    "boxes": "קופסאות",
+    "number": "מספר",
+    "boolean": "בוליאני",
+    "extras": "אקסטרה"
+  },
+  "forever": {
+    "label": "תמיד"
+  },
+  "if-else": {
+    "mouths": {
+      "then": "אז",
+      "else": "ואם לא"
+    }
+  },
+  "switch": {
+    "label": "מֶתֶג",
+    "slots": {
+      "value": "ערך"
+    }
+  },
+  "case": {
+    "label": "מִקרֶה",
+    "slots": {
+      "value": "ערך"
+    }
+  },
+  "default": {
+    "label": "בְּרִירַת מֶחדָל"
+  },
+  "stop": {
+    "label": "עצור"
+  },
+  "start": {
+    "label": "התחל",
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "action": {
+    "label": "פעולה",
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "do": {
+    "label": "בצע",
+    "slots": {
+      "name": "שם",
+      "inputs": "קֶלֶט"
+    }
+  },
+  "calc": {
+    "label": "לְחַשֵׁב",
+    "slots": {
+      "name": "שם",
+      "inputs": "קֶלֶט"
+    }
+  },
+  "input": {
+    "label": "קֶלֶט",
+    "slots": {
+      "number": "מספר"
+    }
+  },
+  "return": {
+    "label": "לַחֲזוֹר",
+    "slots": {
+      "value": "ערך"
+    }
+  },
+  "when-i-receive": {
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "broadcast": {
+    "label": "לשדר",
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "broadcast-and-wait": {
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "set": {
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "get": {
+    "label": "תיבה",
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "change-by": {
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "sqrt": {
+    "label": "שורש ריבועי",
+    "slots": {
+      "value": "מספר"
+    }
+  },
+  "abs": {
+    "label": "שרירי הבטן",
+    "slots": {
+      "value": "מספר"
+    }
+  },
+  "negative": {
+    "slots": {
+      "value": "מספר"
+    }
+  },
+  "round-down": {
+    "label": "int",
+    "slots": {
+      "value": "מספר"
+    }
+  },
+  "not": {
+    "label": "לא",
+    "slots": {
+      "value": "ערך"
+    }
+  },
+  "yes-no": {
+    "slots": {
+      "value": "ערך"
+    }
+  },
+  "print": {
+    "label": "הודעה",
+    "slots": {
+      "value": "ערך"
+    }
+  },
+  "comment": {
+    "label": "הערה",
+    "slots": {
+      "text": "טקסט"
+    }
+  },
+  "as-fraction": {
+    "slots": {
+      "value": "מספר"
+    }
+  },
+  "to-letter": {
+    "label": "ל-ASCII",
+    "slots": {
+      "value": "מספר"
+    }
+  }
+}

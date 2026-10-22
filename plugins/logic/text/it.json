@@ -1,0 +1,165 @@
+{
+  "title": "Logica",
+  "palettes": {
+    "flow": "Flusso",
+    "action": "Azione",
+    "boxes": "Scatole",
+    "number": "Numero",
+    "boolean": "Booleano",
+    "extras": "Extras"
+  },
+  "forever": {
+    "label": "per sempre"
+  },
+  "if-else": {
+    "mouths": {
+      "then": "allora",
+      "else": "oppure"
+    }
+  },
+  "switch": {
+    "label": "interruttore",
+    "slots": {
+      "value": "valore"
+    }
+  },
+  "case": {
+    "label": "caso",
+    "slots": {
+      "value": "valore"
+    }
+  },
+  "default": {
+    "label": "predefinito"
+  },
+  "stop": {
+    "label": "Interrompere"
+  },
+  "start": {
+    "label": "inizio",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "action": {
+    "label": "azione",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "do": {
+    "label": "fare",
+    "slots": {
+      "name": "nome",
+      "inputs": "ingresso"
+    }
+  },
+  "calc": {
+    "label": "calcolare",
+    "slots": {
+      "name": "nome",
+      "inputs": "ingresso"
+    }
+  },
+  "input": {
+    "label": "ingresso",
+    "slots": {
+      "number": "numero"
+    }
+  },
+  "return": {
+    "label": "ritorno",
+    "slots": {
+      "value": "valore"
+    }
+  },
+  "when-i-receive": {
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "broadcast": {
+    "label": "trasmissione",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "broadcast-and-wait": {
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "set": {
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "get": {
+    "label": "scatola",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "change-by": {
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "sqrt": {
+    "label": "sqrt",
+    "slots": {
+      "value": "numero"
+    }
+  },
+  "abs": {
+    "label": "addominali",
+    "slots": {
+      "value": "numero"
+    }
+  },
+  "negative": {
+    "slots": {
+      "value": "numero"
+    }
+  },
+  "round-down": {
+    "label": "int",
+    "slots": {
+      "value": "numero"
+    }
+  },
+  "not": {
+    "label": "non",
+    "slots": {
+      "value": "valore"
+    }
+  },
+  "yes-no": {
+    "slots": {
+      "value": "valore"
+    }
+  },
+  "print": {
+    "label": "stampare",
+    "slots": {
+      "value": "valore"
+    }
+  },
+  "comment": {
+    "label": "comentare",
+    "slots": {
+      "text": "testo"
+    }
+  },
+  "as-fraction": {
+    "slots": {
+      "value": "numero"
+    }
+  },
+  "to-letter": {
+    "label": "in ASCII",
+    "slots": {
+      "value": "numero"
+    }
+  }
+}

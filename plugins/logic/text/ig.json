@@ -1,0 +1,165 @@
+{
+  "title": "Mgbagha",
+  "palettes": {
+    "flow": "Igba",
+    "action": "Edinam",
+    "boxes": "Akpati",
+    "number": "Nọmba",
+    "boolean": "Boolean",
+    "extras": "Yana mgbakwunye"
+  },
+  "forever": {
+    "label": "ruo mgbe ebighị ebi"
+  },
+  "if-else": {
+    "mouths": {
+      "then": "mgbe ahụ",
+      "else": "ọzọ"
+    }
+  },
+  "switch": {
+    "label": "ịgbanwee",
+    "slots": {
+      "value": "uru"
+    }
+  },
+  "case": {
+    "label": "ikpe",
+    "slots": {
+      "value": "uru"
+    }
+  },
+  "default": {
+    "label": "ndabara"
+  },
+  "stop": {
+    "label": "kwụsị"
+  },
+  "start": {
+    "label": "bido",
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "action": {
+    "label": "edinam",
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "do": {
+    "label": "eme",
+    "slots": {
+      "name": "aha",
+      "inputs": "ntinye"
+    }
+  },
+  "calc": {
+    "label": "gbakọọ",
+    "slots": {
+      "name": "aha",
+      "inputs": "ntinye"
+    }
+  },
+  "input": {
+    "label": "ntinye",
+    "slots": {
+      "number": "nọmba"
+    }
+  },
+  "return": {
+    "label": "laghachi",
+    "slots": {
+      "value": "uru"
+    }
+  },
+  "when-i-receive": {
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "broadcast": {
+    "label": "agbasa ozi n'ikuku`",
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "broadcast-and-wait": {
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "set": {
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "get": {
+    "label": "igbe",
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "change-by": {
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "sqrt": {
+    "label": "sqrt",
+    "slots": {
+      "value": "nọmba"
+    }
+  },
+  "abs": {
+    "label": "abs",
+    "slots": {
+      "value": "nọmba"
+    }
+  },
+  "negative": {
+    "slots": {
+      "value": "nọmba"
+    }
+  },
+  "round-down": {
+    "label": "int",
+    "slots": {
+      "value": "nọmba"
+    }
+  },
+  "not": {
+    "label": "bụghị",
+    "slots": {
+      "value": "uru"
+    }
+  },
+  "yes-no": {
+    "slots": {
+      "value": "uru"
+    }
+  },
+  "print": {
+    "label": "ebipụta",
+    "slots": {
+      "value": "uru"
+    }
+  },
+  "comment": {
+    "label": "ikwu",
+    "slots": {
+      "text": "ederede"
+    }
+  },
+  "as-fraction": {
+    "slots": {
+      "value": "nọmba"
+    }
+  },
+  "to-letter": {
+    "label": "na ASCII",
+    "slots": {
+      "value": "nọmba"
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "title": "तर्कशास्त्र",
+  "palettes": {
+    "flow": "प्रवाह",
+    "action": "क्रिया",
+    "boxes": "बॉक्सेस",
+    "number": "संख्या",
+    "boolean": "बुलियन",
+    "extras": "अतिरिक्त"
+  },
+  "forever": {
+    "label": "कायमच"
+  },
+  "if-else": {
+    "mouths": {
+      "then": "नंतर",
+      "else": "इतर"
+    }
+  },
+  "switch": {
+    "label": "स्विच",
+    "slots": {
+      "value": "मूल्य"
+    }
+  },
+  "case": {
+    "label": "केस",
+    "slots": {
+      "value": "मूल्य"
+    }
+  },
+  "default": {
+    "label": "मूलभूत"
+  },
+  "stop": {
+    "label": "थांबवा"
+  },
+  "start": {
+    "label": "सुरूवात",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "action": {
+    "label": "क्रिया",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "do": {
+    "label": "करा",
+    "slots": {
+      "name": "नाम",
+      "inputs": "इनपुट"
+    }
+  },
+  "calc": {
+    "label": "गणना करा",
+    "slots": {
+      "name": "नाम",
+      "inputs": "इनपुट"
+    }
+  },
+  "input": {
+    "label": "इनपुट",
+    "slots": {
+      "number": "संख्या"
+    }
+  },
+  "return": {
+    "label": "परत",
+    "slots": {
+      "value": "मूल्य"
+    }
+  },
+  "when-i-receive": {
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "broadcast": {
+    "label": "प्रसारण",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "broadcast-and-wait": {
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "set": {
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "get": {
+    "label": "पेटी",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "change-by": {
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "sqrt": {
+    "label": "वर्गमुळ",
+    "slots": {
+      "value": "संख्या"
+    }
+  },
+  "abs": {
+    "label": "पूर्णांक",
+    "slots": {
+      "value": "संख्या"
+    }
+  },
+  "negative": {
+    "slots": {
+      "value": "संख्या"
+    }
+  },
+  "round-down": {
+    "label": "पूर्णांक",
+    "slots": {
+      "value": "संख्या"
+    }
+  },
+  "not": {
+    "label": "नाही",
+    "slots": {
+      "value": "मूल्य"
+    }
+  },
+  "yes-no": {
+    "slots": {
+      "value": "मूल्य"
+    }
+  },
+  "print": {
+    "label": "छापणे",
+    "slots": {
+      "value": "मूल्य"
+    }
+  },
+  "comment": {
+    "label": "टिप्पणी",
+    "slots": {
+      "text": "मजकूर"
+    }
+  },
+  "as-fraction": {
+    "slots": {
+      "value": "संख्या"
+    }
+  },
+  "to-letter": {
+    "label": "ASCII ला",
+    "slots": {
+      "value": "संख्या"
+    }
+  }
+}
