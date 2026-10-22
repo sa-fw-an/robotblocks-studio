@@ -1,0 +1,5 @@
+{
+  "title": "PNG export",
+  "description": "Saves a picture of the stage as a PNG file, just as the stage shows it at the end of a run.",
+  "label": "Stage picture (PNG)"
+}
