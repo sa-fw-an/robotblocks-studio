@@ -33,6 +33,8 @@ import { downloadProject, SaveStatus } from '@rbs/app/storage';
 import type { ProjectStorage } from '@rbs/app/storage';
 import { isBlockShown } from '@rbs/kernel';
 import presetEnglish from '../presets/text/en.json' with { type: 'json' };
+import { snapshotKernel } from './kernel-snapshot';
+import type { KernelSnapshot } from './kernel-snapshot';
 import { Notices } from './Notices';
 import type { OtherTabWarning } from './other-tab-warning';
 import type { PluginOffer } from './plugin-offer';
@@ -85,7 +87,12 @@ function useFindText(parts: AppParts, set: PluginSetView): FindText {
 
 // A new language or a rebuild lays every block out again, so the editor is made again (08 §4.3, 03 §11.2).
 // Its state is made once, in startApp, so the selection, trash, zoom and run feedback stay.
-function useEditor(parts: AppParts, set: PluginSetView, findText: FindText): BlockEditor {
+function useEditor(
+  parts: AppParts,
+  set: PluginSetView,
+  kernel: KernelSnapshot,
+  findText: FindText,
+): BlockEditor {
   const { source, storage, run } = parts;
   const { base, preset } = set;
   return useMemo(
@@ -93,10 +100,10 @@ function useEditor(parts: AppParts, set: PluginSetView, findText: FindText): Blo
       makeBlockEditor(
         {
           source,
-          registry: base.kernel.registry,
-          apiFor: (plugin) => base.kernel.apiFor(plugin),
+          registry: kernel.registry,
+          apiFor: kernel.apiFor,
           findText,
-          palettes: listPalettes(base.kernel, findText, (name) => isBlockShown(preset, name)),
+          palettes: listPalettes(kernel, findText, (name) => isBlockShown(preset, name)),
           view: parts.view,
           measureText: makePageTextMeasurer(),
           runStack: (top) => void run.runStack(top),
@@ -111,7 +118,7 @@ function useEditor(parts: AppParts, set: PluginSetView, findText: FindText): Blo
         },
         parts.editorState,
       ),
-    [parts, base, preset, source, storage, run, findText],
+    [parts, base, kernel, preset, source, storage, run, findText],
   );
 }
 
@@ -145,8 +152,9 @@ function MenuWithPlugins({ parts, findText }: { parts: AppParts; findText: FindT
 export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
   const { storage } = parts;
   const set = useSyncExternalStore(parts.pluginSet.subscribe, parts.pluginSet.read);
+  const kernel = useMemo(() => snapshotKernel(set.base.kernel), [set]);
   const findText = useFindText(parts, set);
-  const editor = useEditor(parts, set, findText);
+  const editor = useEditor(parts, set, kernel, findText);
   const keyboard = useMemo(() => makeKeyboardParts(editor, parts.announcer), [editor, parts]);
   const saveStatus = (
     <SaveStatus
@@ -161,7 +169,7 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
       <LiveRegions announcer={parts.announcer} />
       <AccessProvider parts={keyboard}>
         <AppWindow
-          kernel={set.base.kernel}
+          kernel={kernel}
           engine={set.base.engine}
           run={parts.run}
           project={parts.source}
