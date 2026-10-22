@@ -31,8 +31,13 @@ function makeRecordingSound(bookings: Bookings): CatalogEntry {
   });
 }
 
-/** Runs a project with the real logic and music plugins and a recording sound plugin, with no screen. */
-export async function runMusicProject(fileName: string, extraPlugins: CatalogEntry[] = []) {
+/** Runs a project file from `projects/` with the real logic and music plugins and a recording sound plugin, with no screen. */
+export function runMusicProject(fileName: string, extraPlugins: CatalogEntry[] = []) {
+  return runMusicText(readTestFile(`projects/${fileName}`), extraPlugins);
+}
+
+/** Runs project file text the same way, for projects a test builds itself. */
+export async function runMusicText(projectText: string, extraPlugins: CatalogEntry[] = []) {
   const bookings: Bookings = { notes: [], hits: [] };
   const realPlugins = catalog.filter((entry) => ['logic', 'music'].includes(entry.info.name));
   const clock = createTestClock();
@@ -48,7 +53,7 @@ export async function runMusicProject(fileName: string, extraPlugins: CatalogEnt
       throw error;
     },
   });
-  openProject(base, readTestFile(`projects/${fileName}`));
+  openProject(base, projectText);
   const result = await runHeadless(base.runParts, { seed: 1, maxTime: MOST_SECONDS });
   return { ...result, bookings };
 }

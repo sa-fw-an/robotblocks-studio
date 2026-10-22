@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
+  BASE_LANGUAGES,
   connectProgram,
   connectRun,
   loadUserSettings,
@@ -105,7 +106,7 @@ async function startParts(
     // Every plugin's words, so the Plugins screen can name plugins that are off (09 §5.1).
     pluginWords: await loadPluginWords(
       catalog.map((entry) => entry.info.name),
-      ['en'],
+      Object.keys(BASE_LANGUAGES),
     ),
     editorState: makeEditorState({
       source,

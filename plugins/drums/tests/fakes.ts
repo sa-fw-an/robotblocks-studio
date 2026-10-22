@@ -35,6 +35,9 @@ function makeFakeMusic(happened: string[]): MusicService {
       drumForPitches = drum;
       return replacedDrum;
     },
+    setDrumVolume(_ctx, drum, volume) {
+      happened.push(`volume of ${drum} is ${String(volume)}`);
+    },
   };
 }
 

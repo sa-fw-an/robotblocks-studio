@@ -1,4 +1,5 @@
 import type { BlockId, Position } from '@rbs/plugin-api';
+import { distanceFromStart, isRightToLeft } from '../reading-direction';
 import type { BlockEditor } from './block-editor';
 import { limitZoom, toWorld, zoomAround } from './workspace-view';
 import type { Camera } from './workspace-view';
@@ -22,10 +23,18 @@ function setCamera(editor: BlockEditor, camera: Camera): void {
   editor.workspace.setState({ camera });
 }
 
-// A point on the page, as px inside the workspace.
+// A point on the page, as px inside the workspace. A right-to-left workspace is mirrored, so x runs from its right edge (08 §4.3).
 function inWorkspace(editor: BlockEditor, point: Position): Position {
-  const rect = editor.elements.workspace?.getBoundingClientRect();
-  return { x: point.x - (rect?.left ?? 0), y: point.y - (rect?.top ?? 0) };
+  const workspace = editor.elements.workspace;
+  if (workspace === null) return point;
+  const rect = workspace.getBoundingClientRect();
+  const x = distanceFromStart(rect, point.x, isRightToLeft(workspace));
+  return { x, y: point.y - rect.top };
+}
+
+// How far the view moves for a move across the page: the other way when the workspace is mirrored.
+function acrossView(editor: BlockEditor, moveX: number): number {
+  return isRightToLeft(editor.elements.workspace) ? -moveX : moveX;
 }
 
 /** The world point under a point on the page. */
@@ -36,7 +45,12 @@ export function screenToWorld(editor: BlockEditor, point: Position): Position {
 /** Pans by how far the pointer moved. Only while one finger is down: two fingers pinch instead. */
 export function panBy(editor: BlockEditor, gesture: Gesture, moved: Position): void {
   if (gesture.pointers.size > 1) return;
-  panView(editor, moved);
+  const camera = editor.workspace.getState().camera;
+  setCamera(editor, {
+    ...camera,
+    x: camera.x + acrossView(editor, moved.x),
+    y: camera.y + moved.y,
+  });
 }
 
 function twoPointers(gesture: Gesture): [Position, Position] | undefined {
@@ -78,7 +92,11 @@ export function turnWheel(editor: BlockEditor, event: WheelEvent): void {
     );
     return;
   }
-  setCamera(editor, { ...camera, x: camera.x - event.deltaX, y: camera.y - event.deltaY });
+  setCamera(editor, {
+    ...camera,
+    x: camera.x - acrossView(editor, event.deltaX),
+    y: camera.y - event.deltaY,
+  });
 }
 
 function zoomAroundMiddle(editor: BlockEditor, zoom: number): void {

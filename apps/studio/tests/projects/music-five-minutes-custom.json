@@ -1,0 +1,150 @@
+{
+  "format": 1,
+  "id": "p_musicfiveminutes",
+  "title": "Five minutes of triplets in a custom temperament",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    {
+      "name": "logic",
+      "version": 1
+    },
+    {
+      "name": "music",
+      "version": 1
+    }
+  ],
+  "settings": {
+    "music": {
+      "custom-temperament": "1/1 9/8 5/4 4/3 3/2 5/3 15/8"
+    }
+  },
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    {
+      "top": "b8",
+      "x": 20,
+      "y": 20
+    },
+    {
+      "top": "b12",
+      "x": 320,
+      "y": 20
+    }
+  ],
+  "blocks": {
+    "b1": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      }
+    },
+    "b2": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/12"
+      },
+      "inside": {
+        "do": "b1"
+      }
+    },
+    "b3": {
+      "name": "logic.repeat",
+      "slots": {
+        "times": 3
+      },
+      "inside": {
+        "do": "b2"
+      },
+      "next": "b5"
+    },
+    "b4": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "mi",
+          "octave": 4
+        }
+      }
+    },
+    "b5": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b4"
+      }
+    },
+    "b6": {
+      "name": "music.set-temperament",
+      "slots": {
+        "temperament": "custom",
+        "base": {
+          "name": "C",
+          "octave": 4
+        }
+      },
+      "next": "b7"
+    },
+    "b7": {
+      "name": "logic.repeat",
+      "slots": {
+        "times": 225
+      },
+      "inside": {
+        "do": "b3"
+      }
+    },
+    "b8": {
+      "name": "logic.start",
+      "slots": {
+        "name": "triplets"
+      },
+      "inside": {
+        "do": "b6"
+      }
+    },
+    "b9": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 3
+        }
+      }
+    },
+    "b10": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b9"
+      }
+    },
+    "b11": {
+      "name": "logic.repeat",
+      "slots": {
+        "times": 450
+      },
+      "inside": {
+        "do": "b10"
+      }
+    },
+    "b12": {
+      "name": "logic.start",
+      "slots": {
+        "name": "quarters"
+      },
+      "inside": {
+        "do": "b11"
+      }
+    }
+  }
+}

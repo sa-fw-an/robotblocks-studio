@@ -1,0 +1,130 @@
+import type { AnySlotValues, BlockDefinition } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import accidental from '../blocks/accidental';
+import invert from '../blocks/invert';
+import nthModalPitch from '../blocks/nth-modal-pitch';
+import pitch from '../blocks/pitch';
+import pitchNumber from '../blocks/pitch-number';
+import ratioTranspose from '../blocks/ratio-transpose';
+import scalarTranspose from '../blocks/scalar-transpose';
+import scaleDegree from '../blocks/scale-degree';
+import setKey from '../blocks/set-key';
+import setOctave from '../blocks/set-octave';
+import setPitchNumberOffset from '../blocks/set-pitch-number-offset';
+import transpose from '../blocks/transpose';
+import { FakeFailure, makeFakeWorld, mouthOf, runBlock } from './fake-world';
+import type { FakeWorld } from './fake-world';
+
+const QUARTER_SECONDS = 2 / 3; // a 1/4 note at the default 90 beats per minute
+
+function playedPitches(world: FakeWorld): unknown[] {
+  return world.sent.map((message) => (message.data as { pitches: string[] }).pitches);
+}
+
+// Runs a Holder around one pitch block, which plays as a 1/4 note on its own.
+function holderAroundPitch(holder: BlockDefinition, slots: AnySlotValues, pitchText: string) {
+  const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: pitchText }])] });
+  runBlock(holder, world, slots);
+  return world;
+}
+
+test('scale-degree 5 in octave 4 of C major adds sol 4, as a 1/4 note outside a note', () => {
+  const world = makeFakeWorld();
+
+  runBlock(scaleDegree, world, { degree: 5, octave: 4 });
+
+  expect(playedPitches(world)).toEqual([['sol 4']]);
+  expect(world.now).toBe(QUARTER_SECONDS);
+});
+
+test('scale-degree follows the key: degree 1 of G major is sol, degree 8 is sol an octave up', () => {
+  const world = makeFakeWorld();
+  runBlock(setKey, world, { key: 'G', mode: 'major' });
+
+  runBlock(scaleDegree, world, { degree: 1, octave: 4 });
+  runBlock(scaleDegree, world, { degree: 8, octave: 4 });
+
+  expect(playedPitches(world)).toEqual([['sol 4'], ['sol 5']]);
+});
+
+test('nth-modal-pitch counts the mode from 0 and goes on into the next and last octaves', () => {
+  const world = makeFakeWorld();
+
+  runBlock(nthModalPitch, world, { number: 0, octave: 4 });
+  runBlock(nthModalPitch, world, { number: 7, octave: 4 });
+  runBlock(nthModalPitch, world, { number: -1, octave: 4 });
+
+  expect(playedPitches(world)).toEqual([['do 4'], ['do 5'], ['ti 3']]);
+});
+
+test('accidental replaces each pitch’s own sharp or flat: natural makes fa# into fa', () => {
+  expect(playedPitches(holderAroundPitch(accidental, { accidental: 'natural' }, 'fa# 4'))).toEqual([
+    ['fa 4'],
+  ]);
+  expect(playedPitches(holderAroundPitch(accidental, { accidental: 'flat' }, 'ti 4'))).toEqual([
+    ['ti♭ 4'],
+  ]);
+});
+
+test('accidental with a choice it does not know stops the thread with an error', () => {
+  expect(() => holderAroundPitch(accidental, { accidental: 'loud' }, 'sol 4')).toThrow(
+    new FakeFailure('notChoice'),
+  );
+});
+
+test('transpose moves pitches by semitones, spelled to suit the key: 2 makes sol into la', () => {
+  expect(playedPitches(holderAroundPitch(transpose, { semitones: 2 }, 'sol 4'))).toEqual([
+    ['la 4'],
+  ]);
+  expect(playedPitches(holderAroundPitch(transpose, { semitones: -12 }, 'sol 4'))).toEqual([
+    ['sol 3'],
+  ]);
+});
+
+test('scalar-transpose moves pitches along the scale: 1 makes sol into la, 2 makes ti into re', () => {
+  expect(playedPitches(holderAroundPitch(scalarTranspose, { steps: 1 }, 'sol 4'))).toEqual([
+    ['la 4'],
+  ]);
+  expect(playedPitches(holderAroundPitch(scalarTranspose, { steps: 2 }, 'ti 4'))).toEqual([
+    ['re 5'],
+  ]);
+});
+
+test('ratio-transpose multiplies the hertz and writes the note in hertz', () => {
+  const world = holderAroundPitch(ratioTranspose, { ratio: 2 }, 'A4');
+
+  expect(world.sound.notes.map((booking) => booking.hz)).toEqual([880]);
+  expect(playedPitches(world)).toEqual([['880 Hz']]);
+});
+
+test('set-octave moves every later pitch by octaves until it is set back to 0', () => {
+  const world = makeFakeWorld();
+
+  runBlock(setOctave, world, { octaves: 1 });
+  runBlock(pitch, world, { pitch: 'sol 4' });
+  runBlock(setOctave, world, { octaves: 0 });
+  runBlock(pitch, world, { pitch: 'sol 4' });
+
+  expect(playedPitches(world)).toEqual([['sol 5'], ['sol 4']]);
+});
+
+test('invert mirrors pitches around its pitch: even, odd (half a step up) and by scale steps', () => {
+  const center = { name: 'sol', octave: 4 };
+  const even = holderAroundPitch(invert, { pitch: center, style: 'even' }, 'la 4');
+  const odd = holderAroundPitch(invert, { pitch: center, style: 'odd' }, 'la 4');
+  const scalar = holderAroundPitch(invert, { pitch: center, style: 'scalar' }, 'ti 4');
+
+  expect(playedPitches(even)).toEqual([['fa 4']]);
+  expect(playedPitches(odd)).toEqual([['fa♯ 4']]);
+  expect(playedPitches(scalar)).toEqual([['mi 4']]);
+});
+
+test('set-pitch-number-offset makes pitch number 0 its pitch instead of C4', () => {
+  const world = makeFakeWorld();
+
+  runBlock(setPitchNumberOffset, world, { pitch: { name: 'G', octave: 4 } });
+  runBlock(pitchNumber, world, { number: 0 });
+  runBlock(pitchNumber, world, { number: 5 });
+
+  expect(playedPitches(world)).toEqual([['sol 4'], ['do 5']]);
+});

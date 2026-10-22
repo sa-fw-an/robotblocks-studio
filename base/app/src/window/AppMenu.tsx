@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { Announcer } from '../access/announcer';
 import { Menu } from '../editor/menus';
 import type { FindText } from '../find-text';
+import { isRightToLeft, startEdge } from '../reading-direction';
 import { downloadProject, MyProjects } from '../storage/index';
 import type { ProjectStorage } from '../storage/index';
 import { IconButton } from './icons';
@@ -71,8 +72,10 @@ export function AppMenu(props: AppMenuProps): ReactNode {
   const [openAt, setOpenAt] = useState<{ x: number; y: number }>();
   const [dialog, setDialog] = useState<OpenDialog>();
   function open(): void {
-    const rect = button.current?.getBoundingClientRect();
-    setOpenAt({ x: rect?.left ?? 0, y: rect?.bottom ?? 0 });
+    const element = button.current;
+    if (element === null) return;
+    const rect = element.getBoundingClientRect();
+    setOpenAt({ x: startEdge(rect, isRightToLeft(element)), y: rect.bottom });
   }
   // The menu item that opened the dialog is gone by now, so focus goes back to the menu button (09 §13.1).
   function closeDialog(): void {

@@ -12,7 +12,7 @@
   z-index: 1001;
   padding: 12px;
   border: 1px solid var(--ui-border);
-  border-radius: 12px;
+  border-radius: var(--rbs-radius-panel);
   background: var(--ui-panel);
   color: var(--ui-text);
 }
@@ -26,7 +26,7 @@
   min-height: 44px;
   padding: 0 8px;
   border: 1px solid var(--ui-border);
-  border-radius: 8px;
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-bg);
   color: var(--ui-text);
   font: inherit;
@@ -58,16 +58,20 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
+  /* Number keys keep their order in every language, like a phone's keypad (09 §9.5). */
+  direction: ltr;
 }
 
 .rbs-picker-input {
   width: 8em;
   min-height: 44px;
   border: 1px solid var(--ui-border);
-  border-radius: 4px;
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
   color: var(--ui-text);
   font: inherit;
+  /* Typed numbers read left to right in every language; words keep their own way (08 §4.3). */
+  unicode-bidi: plaintext;
 }
 
 .rbs-picker-problem {
@@ -80,9 +84,66 @@
   color: var(--ui-muted);
 }
 
-/* wheel.tsx sets the wheel's size and the middle's inset from how many rings it has. */
+/* wheel.tsx sets the wheel's size and the middle's inset; on a narrow screen it shrinks to fit. */
 .rbs-wheel {
   position: relative;
+  max-width: calc(100vw - 48px);
+  aspect-ratio: 1;
+  font-size: 14px;
+}
+
+.rbs-wheel svg {
+  display: block;
+  overflow: visible;
+}
+
+/* The gaps between wedges are the panel showing through a wide outline, so every wedge looks the same size. */
+.rbs-wheel-wedge {
+  fill: var(--ui-bg);
+  stroke: var(--ui-panel);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rbs-wheel-ring.is-alternate .rbs-wheel-wedge {
+  fill: color-mix(in srgb, var(--ui-bg) 70%, var(--ui-border));
+}
+
+/* Only a real mouse hovers; on touch a tapped wedge would keep its hover colour. */
+@media (hover: hover) {
+  .rbs-wheel-wedge:hover {
+    fill: color-mix(in srgb, var(--ui-bg) 82%, var(--ui-accent));
+  }
+}
+
+.rbs-wheel-ring .rbs-wheel-wedge[aria-checked='true'] {
+  fill: var(--ui-accent);
+}
+
+.rbs-wheel-wedge.is-focused {
+  stroke: var(--ui-focus);
+  stroke-width: 3px;
+}
+
+.rbs-wheel-word {
+  fill: var(--ui-text);
+  font-size: 15px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.rbs-wheel-word.is-picked {
+  fill: var(--ui-textOnColor);
+  font-weight: 600;
+}
+
+.rbs-wheel-hub {
+  fill: var(--ui-panel);
+  stroke: var(--ui-border);
+  stroke-width: 1px;
 }
 
 .rbs-wheel-middle {
@@ -90,4 +151,24 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* In the middle, the box sits above OK, both centred in the hub. */
+.rbs-wheel-middle .rbs-picker-row {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  width: 72%;
+}
+
+.rbs-wheel-middle .rbs-picker-input {
+  box-sizing: border-box;
+  width: 100%;
+  text-align: center;
+}
+
+.rbs-wheel-middle .rbs-picker-problem {
+  font-size: 12px;
+  text-align: center;
 }

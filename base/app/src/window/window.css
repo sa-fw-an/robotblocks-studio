@@ -13,7 +13,6 @@ body {
   height: 100dvh;
   background: var(--ui-bg);
   color: var(--ui-text);
-  font-family: system-ui, sans-serif;
 }
 
 .rbs-window :focus-visible {
@@ -118,6 +117,12 @@ body {
   fill: currentColor;
 }
 
+/* Icons that point a way flip in right to left; Play and Step don't (09 §9.5). */
+[dir='rtl'] .rbs-icon-undo,
+[dir='rtl'] .rbs-icon-redo {
+  transform: scaleX(-1);
+}
+
 .rbs-icon-button {
   position: relative;
   display: inline-flex;
@@ -126,7 +131,7 @@ body {
   min-width: var(--rbs-touch);
   min-height: var(--rbs-touch);
   border: none;
-  border-radius: 0.5rem;
+  border-radius: var(--rbs-radius-control);
   background: transparent;
   cursor: pointer;
 }
@@ -143,7 +148,7 @@ body {
   position: absolute;
   top: calc(100% + 0.25rem);
   padding: 0.25rem 0.5rem;
-  border-radius: 0.25rem;
+  border-radius: var(--rbs-radius-badge);
   background: var(--ui-text);
   color: var(--ui-panel);
   font-size: 0.8125rem;
@@ -158,7 +163,7 @@ body {
   gap: 0.25rem;
   padding: 0.125rem;
   border: 1px solid var(--ui-border);
-  border-radius: 0.75rem;
+  border-radius: var(--rbs-radius-panel);
 }
 
 .rbs-window .rbs-play {
@@ -168,7 +173,7 @@ body {
   min-height: var(--rbs-touch);
   padding: 0 0.875rem;
   border: none;
-  border-radius: 0.5rem;
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-success);
   color: var(--ui-textOnColor);
   font-weight: 600;
@@ -181,7 +186,7 @@ body {
 
 .rbs-speed {
   display: flex;
-  border-radius: 0.5rem;
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-bg);
 }
 
@@ -189,7 +194,7 @@ body {
   min-height: var(--rbs-touch);
   padding: 0 0.75rem;
   border: none;
-  border-radius: 0.5rem;
+  border-radius: var(--rbs-radius-control);
   background: transparent;
   color: var(--ui-muted);
   cursor: pointer;
@@ -247,7 +252,7 @@ body {
 .rbs-tabs button {
   min-height: var(--rbs-touch);
   border: none;
-  border-radius: 0.5rem;
+  border-radius: var(--rbs-radius-control);
   background: transparent;
   cursor: pointer;
 }
@@ -287,7 +292,7 @@ body {
   flex-direction: column;
   background: var(--ui-panel);
   border: 1px solid var(--ui-border);
-  border-radius: 1rem;
+  border-radius: var(--rbs-radius-panel);
   z-index: 20;
 }
 
@@ -327,7 +332,7 @@ body {
   box-sizing: border-box;
   padding: 0 0.75rem;
   border: 1px solid var(--ui-border);
-  border-radius: 0.5rem;
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-bg);
 }
 
@@ -344,7 +349,7 @@ body {
   min-height: var(--rbs-touch);
   padding: 0 0.75rem;
   border: none;
-  border-radius: 0.5rem;
+  border-radius: var(--rbs-radius-control);
   background: transparent;
   text-align: start;
   cursor: pointer;
@@ -365,7 +370,7 @@ body {
   min-height: var(--rbs-touch);
   padding: 0 1rem;
   border: 1px solid var(--ui-border);
-  border-radius: 0.5rem;
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
   cursor: pointer;
 }
@@ -392,7 +397,7 @@ body {
 
 .rbs-setting-scope {
   padding: 0 0.375rem;
-  border-radius: 0.25rem;
+  border-radius: var(--rbs-radius-badge);
   background: var(--ui-bg);
   color: var(--ui-muted);
   font-size: 0.8125rem;
@@ -409,7 +414,7 @@ body {
   margin: 0;
   padding: 0.125rem;
   border: none;
-  border-radius: 0.5rem;
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-bg);
 }
 
@@ -418,7 +423,7 @@ body {
   align-items: center;
   min-height: var(--rbs-touch);
   padding: 0 0.75rem;
-  border-radius: 0.5rem;
+  border-radius: var(--rbs-radius-control);
   cursor: pointer;
 }
 
@@ -442,7 +447,7 @@ body {
   min-height: var(--rbs-touch);
   padding: 0 0.75rem;
   border: 1px solid var(--ui-border);
-  border-radius: 0.5rem;
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
 }
 
@@ -486,7 +491,7 @@ body {
   padding: 0 1rem 1rem;
   overflow-y: auto;
   border: 1px solid var(--ui-border);
-  border-radius: 1rem;
+  border-radius: var(--rbs-radius-panel);
   background: var(--ui-panel);
   color: var(--ui-text);
 }

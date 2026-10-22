@@ -1,0 +1,1173 @@
+{
+  "format": 1,
+  "id": "p_musictuning",
+  "title": "Scales, intervals and temperaments",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    {
+      "name": "logic",
+      "version": 1
+    },
+    {
+      "name": "music",
+      "version": 1
+    }
+  ],
+  "settings": {
+    "music": {
+      "custom-temperament": "1/1 9/8 5/4 4/3 3/2 5/3 15/8"
+    }
+  },
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    {
+      "top": "b127",
+      "x": 20,
+      "y": 20
+    }
+  ],
+  "blocks": {
+    "b1": {
+      "name": "music.set-temperament",
+      "slots": {
+        "temperament": "just",
+        "base": {
+          "name": "C",
+          "octave": 4
+        }
+      },
+      "next": "b3"
+    },
+    "b2": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      }
+    },
+    "b3": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b2"
+      },
+      "next": "b5"
+    },
+    "b4": {
+      "name": "music.scale-degree",
+      "slots": {
+        "degree": 3,
+        "octave": 4
+      }
+    },
+    "b5": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b4"
+      },
+      "next": "b7"
+    },
+    "b6": {
+      "name": "music.nth-modal-pitch",
+      "slots": {
+        "number": 4,
+        "octave": 4
+      }
+    },
+    "b7": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/8"
+      },
+      "inside": {
+        "do": "b6"
+      },
+      "next": "b10"
+    },
+    "b8": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "sol",
+          "octave": 4
+        }
+      }
+    },
+    "b9": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/8"
+      },
+      "inside": {
+        "do": "b8"
+      }
+    },
+    "b10": {
+      "name": "music.transpose",
+      "slots": {
+        "semitones": 2
+      },
+      "inside": {
+        "do": "b9"
+      },
+      "next": "b14"
+    },
+    "b11": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      }
+    },
+    "b12": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/12"
+      },
+      "inside": {
+        "do": "b11"
+      }
+    },
+    "b13": {
+      "name": "logic.repeat",
+      "slots": {
+        "times": 3
+      },
+      "inside": {
+        "do": "b12"
+      }
+    },
+    "b14": {
+      "name": "music.scalar-transpose",
+      "slots": {
+        "steps": 1
+      },
+      "inside": {
+        "do": "b13"
+      },
+      "next": "b17"
+    },
+    "b15": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "ti",
+          "octave": 4
+        }
+      }
+    },
+    "b16": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b15"
+      }
+    },
+    "b17": {
+      "name": "music.accidental",
+      "slots": {
+        "accidental": "flat"
+      },
+      "inside": {
+        "do": "b16"
+      },
+      "next": "b20"
+    },
+    "b18": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "la",
+          "octave": 4
+        }
+      }
+    },
+    "b19": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b18"
+      }
+    },
+    "b20": {
+      "name": "music.invert",
+      "slots": {
+        "pitch": {
+          "name": "sol",
+          "octave": 4
+        },
+        "style": "even"
+      },
+      "inside": {
+        "do": "b19"
+      },
+      "next": "b21"
+    },
+    "b21": {
+      "name": "music.set-octave",
+      "slots": {
+        "octaves": 1
+      },
+      "next": "b23"
+    },
+    "b22": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      }
+    },
+    "b23": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b22"
+      },
+      "next": "b24"
+    },
+    "b24": {
+      "name": "music.set-octave",
+      "slots": {
+        "octaves": 0
+      },
+      "next": "b27"
+    },
+    "b25": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      }
+    },
+    "b26": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/2"
+      },
+      "inside": {
+        "do": "b25"
+      }
+    },
+    "b27": {
+      "name": "music.chord",
+      "slots": {
+        "chord": "major"
+      },
+      "inside": {
+        "do": "b26"
+      },
+      "next": "b30"
+    },
+    "b28": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "sol",
+          "octave": 4
+        }
+      }
+    },
+    "b29": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b28"
+      }
+    },
+    "b30": {
+      "name": "music.semitone-interval",
+      "slots": {
+        "semitones": 12
+      },
+      "inside": {
+        "do": "b29"
+      },
+      "next": "b33"
+    },
+    "b31": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      }
+    },
+    "b32": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b31"
+      }
+    },
+    "b33": {
+      "name": "music.ratio-interval",
+      "slots": {
+        "ratio": 1.5
+      },
+      "inside": {
+        "do": "b32"
+      },
+      "next": "b36"
+    },
+    "b34": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      }
+    },
+    "b35": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b34"
+      }
+    },
+    "b36": {
+      "name": "music.ratio-transpose",
+      "slots": {
+        "ratio": 2
+      },
+      "inside": {
+        "do": "b35"
+      },
+      "next": "b39"
+    },
+    "b37": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "la",
+          "octave": 4
+        }
+      }
+    },
+    "b38": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/8"
+      },
+      "inside": {
+        "do": "b37"
+      }
+    },
+    "b39": {
+      "name": "music.arpeggio",
+      "slots": {
+        "chord": "minor"
+      },
+      "inside": {
+        "do": "b38"
+      },
+      "next": "b45"
+    },
+    "b40": {
+      "name": "music.pitch-number",
+      "slots": {
+        "number": 0
+      },
+      "next": "b41"
+    },
+    "b41": {
+      "name": "music.pitch-number",
+      "slots": {
+        "number": 2
+      },
+      "next": "b42"
+    },
+    "b42": {
+      "name": "music.pitch-number",
+      "slots": {
+        "number": 4
+      },
+      "next": "b43"
+    },
+    "b43": {
+      "name": "music.pitch-number",
+      "slots": {
+        "number": 7
+      },
+      "next": "b44"
+    },
+    "b44": {
+      "name": "music.pitch-number",
+      "slots": {
+        "number": 9
+      }
+    },
+    "b45": {
+      "name": "music.define-mode",
+      "slots": {
+        "name": "five"
+      },
+      "inside": {
+        "do": "b40"
+      },
+      "next": "b46"
+    },
+    "b46": {
+      "name": "logic.set",
+      "slots": {
+        "name": "mode",
+        "value": "five"
+      },
+      "next": "b48"
+    },
+    "b47": {
+      "name": "logic.get",
+      "slots": {
+        "name": "mode"
+      }
+    },
+    "b48": {
+      "name": "music.set-key",
+      "slots": {
+        "key": "C",
+        "mode": {
+          "block": "b47"
+        }
+      },
+      "next": "b50"
+    },
+    "b49": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "mi",
+          "octave": 4
+        }
+      }
+    },
+    "b50": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b49"
+      },
+      "next": "b54"
+    },
+    "b51": {
+      "name": "music.mode-length",
+      "slots": {}
+    },
+    "b52": {
+      "name": "music.step-pitch",
+      "slots": {
+        "steps": 1
+      }
+    },
+    "b53": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/16"
+      },
+      "inside": {
+        "do": "b52"
+      }
+    },
+    "b54": {
+      "name": "logic.repeat",
+      "slots": {
+        "times": {
+          "block": "b51"
+        }
+      },
+      "inside": {
+        "do": "b53"
+      },
+      "next": "b55"
+    },
+    "b55": {
+      "name": "music.set-key",
+      "slots": {
+        "key": "C",
+        "mode": "major"
+      },
+      "next": "b59"
+    },
+    "b56": {
+      "name": "music.doubly",
+      "slots": {
+        "interval": 1
+      }
+    },
+    "b57": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      }
+    },
+    "b58": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b57"
+      }
+    },
+    "b59": {
+      "name": "music.scalar-interval",
+      "slots": {
+        "steps": {
+          "block": "b56"
+        }
+      },
+      "inside": {
+        "do": "b58"
+      },
+      "next": "b63"
+    },
+    "b60": {
+      "name": "music.consonant-step-up",
+      "slots": {}
+    },
+    "b61": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "mi",
+          "octave": 4
+        }
+      }
+    },
+    "b62": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b61"
+      }
+    },
+    "b63": {
+      "name": "music.semitone-interval",
+      "slots": {
+        "semitones": {
+          "block": "b60"
+        }
+      },
+      "inside": {
+        "do": "b62"
+      },
+      "next": "b68"
+    },
+    "b64": {
+      "name": "music.interval-number",
+      "slots": {}
+    },
+    "b65": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      }
+    },
+    "b66": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b65"
+      }
+    },
+    "b67": {
+      "name": "music.semitone-interval",
+      "slots": {
+        "semitones": {
+          "block": "b64"
+        }
+      },
+      "inside": {
+        "do": "b66"
+      }
+    },
+    "b68": {
+      "name": "music.scalar-interval",
+      "slots": {
+        "steps": 4
+      },
+      "inside": {
+        "do": "b67"
+      },
+      "next": "b72"
+    },
+    "b69": {
+      "name": "music.delta-pitch",
+      "slots": {}
+    },
+    "b70": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      }
+    },
+    "b71": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b70"
+      }
+    },
+    "b72": {
+      "name": "music.transpose",
+      "slots": {
+        "semitones": {
+          "block": "b69"
+        }
+      },
+      "inside": {
+        "do": "b71"
+      },
+      "next": "b76"
+    },
+    "b73": {
+      "name": "music.measure-semitones",
+      "slots": {
+        "from": {
+          "name": "sol",
+          "octave": 4
+        },
+        "to": {
+          "name": "do",
+          "octave": 5
+        }
+      }
+    },
+    "b74": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      }
+    },
+    "b75": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b74"
+      }
+    },
+    "b76": {
+      "name": "music.transpose",
+      "slots": {
+        "semitones": {
+          "block": "b73"
+        }
+      },
+      "inside": {
+        "do": "b75"
+      },
+      "next": "b80"
+    },
+    "b77": {
+      "name": "music.measure-scalar",
+      "slots": {
+        "from": {
+          "name": "sol",
+          "octave": 4
+        },
+        "to": {
+          "name": "do",
+          "octave": 5
+        }
+      }
+    },
+    "b78": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      }
+    },
+    "b79": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b78"
+      }
+    },
+    "b80": {
+      "name": "music.scalar-transpose",
+      "slots": {
+        "steps": {
+          "block": "b77"
+        }
+      },
+      "inside": {
+        "do": "b79"
+      },
+      "next": "b81"
+    },
+    "b81": {
+      "name": "music.set-pitch-number-offset",
+      "slots": {
+        "pitch": {
+          "name": "G",
+          "octave": 4
+        }
+      },
+      "next": "b83"
+    },
+    "b82": {
+      "name": "music.pitch-number",
+      "slots": {
+        "number": 0
+      }
+    },
+    "b83": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b82"
+      },
+      "next": "b86"
+    },
+    "b84": {
+      "name": "music.number-to-pitch",
+      "slots": {
+        "number": 5
+      }
+    },
+    "b85": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "block": "b84"
+        }
+      }
+    },
+    "b86": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b85"
+      },
+      "next": "b88"
+    },
+    "b87": {
+      "name": "music.number-to-octave",
+      "slots": {
+        "number": -24
+      }
+    },
+    "b88": {
+      "name": "music.set-octave",
+      "slots": {
+        "octaves": {
+          "block": "b87"
+        }
+      },
+      "next": "b90"
+    },
+    "b89": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      }
+    },
+    "b90": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b89"
+      },
+      "next": "b91"
+    },
+    "b91": {
+      "name": "music.set-octave",
+      "slots": {
+        "octaves": 0
+      },
+      "next": "b92"
+    },
+    "b92": {
+      "name": "music.set-pitch-number-offset",
+      "slots": {
+        "pitch": {
+          "name": "C",
+          "octave": 4
+        }
+      },
+      "next": "b95"
+    },
+    "b93": {
+      "name": "music.y-to-pitch",
+      "slots": {
+        "y": 25
+      }
+    },
+    "b94": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "block": "b93"
+        }
+      }
+    },
+    "b95": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b94"
+      },
+      "next": "b98"
+    },
+    "b96": {
+      "name": "music.pitch-to-hertz",
+      "slots": {
+        "pitch": {
+          "name": "la",
+          "octave": 4
+        }
+      }
+    },
+    "b97": {
+      "name": "music.hertz",
+      "slots": {
+        "hz": {
+          "block": "b96"
+        }
+      }
+    },
+    "b98": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b97"
+      },
+      "next": "b104"
+    },
+    "b99": {
+      "name": "music.current-pitch",
+      "slots": {}
+    },
+    "b100": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "block": "b99"
+        }
+      },
+      "next": "b103"
+    },
+    "b101": {
+      "name": "music.consonant-step-down",
+      "slots": {}
+    },
+    "b102": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 5
+        }
+      }
+    },
+    "b103": {
+      "name": "music.semitone-interval",
+      "slots": {
+        "semitones": {
+          "block": "b101"
+        }
+      },
+      "inside": {
+        "do": "b102"
+      }
+    },
+    "b104": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b100"
+      },
+      "next": "b105"
+    },
+    "b105": {
+      "name": "music.set-temperament",
+      "slots": {
+        "temperament": "custom",
+        "base": {
+          "name": "C",
+          "octave": 4
+        }
+      },
+      "next": "b107"
+    },
+    "b106": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "mi",
+          "octave": 4
+        }
+      }
+    },
+    "b107": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b106"
+      },
+      "next": "b109"
+    },
+    "b108": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "sol",
+          "octave": 4
+        }
+      }
+    },
+    "b109": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b108"
+      },
+      "next": "b110"
+    },
+    "b110": {
+      "name": "music.set-temperament",
+      "slots": {
+        "temperament": "equal-5",
+        "base": {
+          "name": "C",
+          "octave": 4
+        }
+      },
+      "next": "b114"
+    },
+    "b111": {
+      "name": "music.temperament-length",
+      "slots": {}
+    },
+    "b112": {
+      "name": "music.step-pitch",
+      "slots": {
+        "steps": 1
+      }
+    },
+    "b113": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/16"
+      },
+      "inside": {
+        "do": "b112"
+      }
+    },
+    "b114": {
+      "name": "logic.repeat",
+      "slots": {
+        "times": {
+          "block": "b111"
+        }
+      },
+      "inside": {
+        "do": "b113"
+      },
+      "next": "b115"
+    },
+    "b115": {
+      "name": "music.set-temperament",
+      "slots": {
+        "temperament": "equal-19",
+        "base": {
+          "name": "C",
+          "octave": 4
+        }
+      },
+      "next": "b117"
+    },
+    "b116": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "re",
+          "octave": 4
+        }
+      }
+    },
+    "b117": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b116"
+      },
+      "next": "b118"
+    },
+    "b118": {
+      "name": "music.set-temperament",
+      "slots": {
+        "temperament": "meantone",
+        "base": {
+          "name": "C",
+          "octave": 4
+        }
+      },
+      "next": "b120"
+    },
+    "b119": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "mi",
+          "octave": 4
+        }
+      }
+    },
+    "b120": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b119"
+      },
+      "next": "b121"
+    },
+    "b121": {
+      "name": "music.set-temperament",
+      "slots": {
+        "temperament": "pythagorean",
+        "base": {
+          "name": "C",
+          "octave": 4
+        }
+      },
+      "next": "b123"
+    },
+    "b122": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "mi",
+          "octave": 4
+        }
+      }
+    },
+    "b123": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b122"
+      },
+      "next": "b124"
+    },
+    "b124": {
+      "name": "music.set-temperament",
+      "slots": {
+        "temperament": "equal",
+        "base": {
+          "name": "C",
+          "octave": 4
+        }
+      },
+      "next": "b126"
+    },
+    "b125": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "la",
+          "octave": 4
+        }
+      }
+    },
+    "b126": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "b125"
+      }
+    },
+    "b127": {
+      "name": "logic.start",
+      "slots": {
+        "name": "tuning"
+      },
+      "inside": {
+        "do": "b1"
+      }
+    }
+  }
+}
