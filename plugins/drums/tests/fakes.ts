@@ -115,6 +115,7 @@ export function makeFakeSound(): { sound: SoundService; record: SoundRecord } {
       record.registered.push({ name, source });
     },
     listInstruments: () => record.registered.map((instrument) => instrument.name),
+    listTunedInstruments: () => [],
     load(instruments) {
       record.loads.push([...instruments]);
       return Promise.resolve({ failed: [] });
