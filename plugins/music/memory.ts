@@ -146,9 +146,14 @@ export type MusicThreadMemory = {
   pitchBeforeLast: PitchValue | null;
 };
 
+// The sound plugin starts every Play at full master volume.
+const LOUDEST_MASTER_VOLUME = 100;
+
 type MusicSharedMemory = {
   // A list of changes, so every thread that follows it gets a change at once (07 §7).
   masterTempo: { at: number; bpm: number }[];
+  // The last `set-master-volume`, which the `volume` block gives, as v3's master volume block does.
+  masterVolume: number;
 };
 
 const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
@@ -200,7 +205,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     pitchBeforeLast: null,
   },
   // Made fresh on every Play, so the master tempo goes back to the setting (06 §5.1).
-  shared: { masterTempo: [] },
+  shared: { masterTempo: [], masterVolume: LOUDEST_MASTER_VOLUME },
   copyFromStarter: [
     'tempo',
     'meter',

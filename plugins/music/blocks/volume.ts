@@ -6,6 +6,6 @@ export default defineBlock({
   palette: 'volume',
   shape: 'value',
   gives: 'number',
-  // The volume this turtle's next note plays at, 0 to 100, as `set-volume`, `accent` and `crescendo` leave it.
-  run: (ctx) => ctx.memory(musicMemory).volume,
+  // v3's "master volume": the volume `set-master-volume` gave every sound, 0 to 100; 100 until one runs.
+  run: (ctx) => ctx.sharedMemory(musicMemory).masterVolume,
 });

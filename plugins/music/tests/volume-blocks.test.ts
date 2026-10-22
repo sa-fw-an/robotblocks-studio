@@ -5,6 +5,7 @@ import note from '../blocks/note';
 import pitch from '../blocks/pitch';
 import setInstrument from '../blocks/set-instrument';
 import setInstrumentVolume from '../blocks/set-instrument-volume';
+import setMasterVolume from '../blocks/set-master-volume';
 import setPan from '../blocks/set-pan';
 import setVolume from '../blocks/set-volume';
 import volume from '../blocks/volume';
@@ -63,9 +64,18 @@ test("set instrument volume plays that instrument at its own volume, and others 
   expect(world.sound.notes.map((booking) => booking.volume)).toEqual([90, 50]);
 });
 
-test('volume and instrument volume give the volumes notes play at now', () => {
+test('volume gives the master volume, as v3 master volume does: 100 until set master volume runs', () => {
   const world = makeFakeWorld();
-  expect(runBlock(volume, world)).toBe(50);
+  expect(runBlock(volume, world)).toBe(100);
+
+  runBlock(setMasterVolume, world, { volume: 30 });
+  runBlock(setVolume, world, { volume: 80 });
+
+  expect(runBlock(volume, world)).toBe(30);
+});
+
+test('instrument volume gives the volume notes on that instrument play at now', () => {
+  const world = makeFakeWorld();
   expect(runBlock(instrumentVolume, world, { instrument: 'sound.piano' })).toBe(50);
 
   runBlock(setInstrumentVolume, world, { instrument: 'sound.piano', volume: 20 });
