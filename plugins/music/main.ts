@@ -84,6 +84,8 @@ import distortionBlock from './blocks/distortion';
 // Step 4: the rest of the Meter and Volume palettes.
 import pickupBlock from './blocks/pickup';
 import barCountBlock from './blocks/bar-count';
+import onStrongBeatBlock from './blocks/on-strong-beat';
+import onWeakBeatBlock from './blocks/on-weak-beat';
 import colors from './colors';
 import memory from './memory';
 import { makeMusicService } from './music-service';
@@ -176,6 +178,8 @@ export default definePlugin({
     distortionBlock,
     pickupBlock,
     barCountBlock,
+    onStrongBeatBlock,
+    onWeakBeatBlock,
   ],
   palettes: [
     { name: 'rhythm', color: 'rhythm' },
