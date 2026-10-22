@@ -86,6 +86,11 @@ import pickupBlock from './blocks/pickup';
 import barCountBlock from './blocks/bar-count';
 import onStrongBeatBlock from './blocks/on-strong-beat';
 import onWeakBeatBlock from './blocks/on-weak-beat';
+import tempoForBlock from './blocks/tempo-for';
+import freeTimeBlock from './blocks/free-time';
+import tempoBlock from './blocks/tempo';
+import beatFactorBlock from './blocks/beat-factor';
+import currentMeterBlock from './blocks/current-meter';
 import colors from './colors';
 import memory from './memory';
 import { makeMusicService } from './music-service';
@@ -180,6 +185,11 @@ export default definePlugin({
     barCountBlock,
     onStrongBeatBlock,
     onWeakBeatBlock,
+    tempoForBlock,
+    freeTimeBlock,
+    tempoBlock,
+    beatFactorBlock,
+    currentMeterBlock,
   ],
   palettes: [
     { name: 'rhythm', color: 'rhythm' },
