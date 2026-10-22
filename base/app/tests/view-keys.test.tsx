@@ -6,7 +6,10 @@ import { makeToyProject } from './editor-test-base';
 import { findBlock, mountEditor } from './editor-mount';
 import type { MountedEditor } from './editor-mount';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  document.documentElement.dir = '';
+});
 
 // start → [a1], far from the top-left, so Home has to move the view.
 const project = makeToyProject(
@@ -38,6 +41,17 @@ test('Alt + arrows pan the view without moving focus', async () => {
   expect(cameraOf(mounted).x).toBeLessThan(before.x);
   expect(cameraOf(mounted).y).toBeLessThan(before.y);
   expect(document.activeElement).toBe(findBlock('step 1'));
+});
+
+test('right to left, Alt + Right still brings in what was beyond the right edge', async () => {
+  document.documentElement.dir = 'rtl';
+  const mounted = await mountWithFocus();
+  const before = cameraOf(mounted);
+
+  await userEvent.setup().keyboard('{Alt>}{ArrowRight}{/Alt}');
+
+  // The mirrored world runs from right to left, so the view moves forward along it.
+  expect(cameraOf(mounted).x).toBeGreaterThan(before.x);
 });
 
 test('Ctrl Alt + zooms in, Ctrl Alt − zooms out, and Ctrl Alt 0 goes back to 100%', async () => {
