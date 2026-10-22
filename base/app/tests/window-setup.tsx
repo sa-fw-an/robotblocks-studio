@@ -108,7 +108,7 @@ export async function showWindow(options: WindowOptions = {}) {
   const program = makeProgram(kernel);
   const project = connectProgram(program, kernel.messages);
   const messages = makeFakeMessages();
-  const { engine, calls } = makeFakeEngine(messages);
+  const { engine, calls, finish, drawings } = makeFakeEngine(messages);
   const run = connectRun({
     engine,
     messages,
@@ -135,5 +135,15 @@ export async function showWindow(options: WindowOptions = {}) {
       workspace={<Words text="workspace" />}
     />,
   );
-  return { kernel, program, project, calls, written, sendSaveState, userSettings };
+  return {
+    kernel,
+    program,
+    project,
+    calls,
+    finish,
+    drawings,
+    written,
+    sendSaveState,
+    userSettings,
+  };
 }
