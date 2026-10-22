@@ -69,6 +69,12 @@ function makeFiftyTurtles(): string {
   });
 }
 
+// The frame time this share of the way up the sorted times, to a tenth of a millisecond.
+function timeAt(sortedTimes: number[], share: number): number {
+  const time = sortedTimes[Math.floor(share * (sortedTimes.length - 1))] ?? 0;
+  return Math.round(time * 10) / 10;
+}
+
 // The time between screen frames while the turtles draw, as the median and the slowest 5%.
 async function watchFrames(page: Page): Promise<{ median: number; slowest95: number }> {
   const frames = await page.evaluate(async (watchMs) => {
@@ -82,9 +88,9 @@ async function watchFrames(page: Page): Promise<{ median: number; slowest95: num
     }
     return times;
   }, WATCH_MS);
+  // The first frame waited for Play itself, so it doesn't count.
   const sorted = frames.slice(1).toSorted((first, second) => first - second);
-  const at = (share: number): number => sorted[Math.floor(share * (sorted.length - 1))] ?? 0;
-  return { median: Math.round(at(0.5) * 10) / 10, slowest95: Math.round(at(0.95) * 10) / 10 };
+  return { median: timeAt(sorted, 0.5), slowest95: timeAt(sorted, 0.95) };
 }
 
 test('50 turtles drawing together stay under about 16 ms per screen frame', async ({ page }) => {

@@ -2,12 +2,27 @@
 
 One turtle for each stack, which moves and draws with its pen as its stack runs. Every turtle goes home on Play.
 
-Its blocks are not built yet: this folder holds the plugin's label, so
-the Step 3 lanes can build against them.
+## What it adds
+
+- **Graphics palette:** `forward`, `back`, `left`, `right`, `set-heading`, `set-xy`, `arc`, `bezier`,
+  `control-point-1`, `control-point-2`, `clear`, `wrap` (holder), and the values `x`, `y`, `heading`.
+- **Pen palette:** `pen-up`, `pen-down`, `set-pen-size`, `set-color`, `set-hue`, `set-shade`, `set-grey`,
+  `set-translucency`, `fill` (holder), `hollow-line` (holder), `set-font`, `write`, and the values
+  `color`, `shade`, `grey`, `pen-size`.
+- **Shared memory:** one turtle per stack, by the stack's top block id. Play makes it fresh, so every
+  turtle starts again at home: centre, facing up, pen down, size 5, shade 50, grey 100, and a pen
+  colour by turtle number (0, 10, 20…). A clicked stack keeps its turtle where it stopped.
+- **Thread memory:** which turtle the thread drives, and what the `fill`, `hollow-line` and `wrap`
+  mouths have switched on.
+- **Run hooks:** `reset` takes the old turtles off the stage.
+
+A turtle's memory changes at once. Only the picture is booked, at the thread's run time, through the
+stage service, so drawing lines up with the sound.
 
 ## Needs
 
-- `stage`: the turtles draw on it, booking each line at its run time.
+- `stage`: the turtles draw on it, booking each line and each move of their picture at its run time.
+  The stage gives the edges for wrapping and reads colours.
 
 ## Services it gives
 

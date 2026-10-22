@@ -1,11 +1,12 @@
 import { defineBlock } from '@rbs/plugin-api';
 import { moveForward } from '../moving';
+import { STEPS_SLOT } from '../slots';
 
 export default defineBlock({
   name: 'back',
   palette: 'graphics',
   shape: 'command',
-  slots: { steps: { type: 'number', default: 100, quickPicks: [10, 50, 100, 200] } },
+  slots: { steps: STEPS_SLOT },
   run(ctx, { steps }) {
     moveForward(ctx, -steps);
   },
