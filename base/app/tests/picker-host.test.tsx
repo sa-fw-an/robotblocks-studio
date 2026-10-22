@@ -13,6 +13,8 @@ import { makeProgram, messagesDelivered, startSea } from './test-base';
 afterEach(cleanup);
 
 const findText = makeFindText({ ...english, sea: { swim: { slots: { far: 'how far' } } } }, {});
+// Every letter is 8 px wide, so word widths are known in tests.
+const LETTER_WIDTH = 8;
 
 function addBlock(id: string, block: ProjectBlock): EditStep {
   return {
@@ -38,6 +40,7 @@ async function openPickerOn(place: SlotPlace, blocks: Record<string, ProjectBloc
       registry={kernel.registry}
       findText={findText}
       announcer={{ announce: () => undefined }}
+      measureText={(text) => text.length * LETTER_WIDTH}
       apiFor={(plugin) => kernel.apiFor(plugin)}
       findSlotBox={() => undefined}
       onCommit={(changed, before, after) => {

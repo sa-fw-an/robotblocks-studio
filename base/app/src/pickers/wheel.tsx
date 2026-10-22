@@ -1,21 +1,24 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import type { WheelProps, WheelRing, WheelWedge } from '@rbs/plugin-api';
+import type { WheelProps, WheelWedge } from '@rbs/plugin-api';
+import { PickerWordsContext } from './picker-words';
 import { useRovingFocus } from './roving-focus';
 import { useTypedValue } from './typed-value';
 import { TypedValueBox } from './typed-value-box';
+import { MIDDLE_RADIUS_PX, layOutWheel } from './wheel-layout';
+import type { RingLayout } from './wheel-layout';
 import { wedgeMiddle, wedgePath } from './wedge-shape';
 import type { Ring } from './wedge-shape';
+import type { WordFit } from './wedge-words';
 
-// Each ring is 56 px deep, more than the 44 px touch minimum (08 §11.2).
-const RING_DEPTH_PX = 56;
-// The middle holds the typed-value box and OK.
-const MIDDLE_RADIUS_PX = 84;
 const PERCENT = 100;
+// Two lines sit one line height apart, centred on the wedge's middle.
+const LINE_HEIGHT_EM = 1.2;
 
 type WedgeViewProps = {
   wedge: WheelWedge;
   ring: Ring;
+  fit: WordFit;
   index: number;
   count: number;
   isPicked: boolean;
@@ -26,6 +29,39 @@ type WedgeViewProps = {
   onKeyDown: (event: KeyboardEvent) => void;
   onFocusChange: (hasFocus: boolean) => void;
 };
+
+// The word on one line, or on two lines around the middle, turned along the radius in a crowded ring.
+function WedgeWord({
+  fit,
+  x,
+  y,
+  isPicked,
+}: {
+  fit: WordFit;
+  x: number;
+  y: number;
+  isPicked: boolean;
+}) {
+  const firstLineShift = ((fit.lines.length - 1) * LINE_HEIGHT_EM) / 2;
+  return (
+    <text
+      className={isPicked ? 'rbs-wheel-word is-picked' : 'rbs-wheel-word'}
+      x={x}
+      y={y}
+      transform={fit.turn === 0 ? undefined : `rotate(${fit.turn} ${x} ${y})`}
+      style={{ fontSize: fit.fontSize }}
+      textAnchor="middle"
+      dominantBaseline="central"
+      aria-hidden
+    >
+      {fit.lines.map((line, index) => (
+        <tspan key={index} x={x} dy={`${index === 0 ? -firstLineShift : LINE_HEIGHT_EM}em`}>
+          {line}
+        </tspan>
+      ))}
+    </text>
+  );
+}
 
 // Colours come from pickers.css: a wedge's fill, its picked and focused looks (09 §8).
 function WedgeView(props: WedgeViewProps) {
@@ -49,40 +85,32 @@ function WedgeView(props: WedgeViewProps) {
           props.onFocusChange(false);
         }}
       />
-      <text
-        className={props.isPicked ? 'rbs-wheel-word is-picked' : 'rbs-wheel-word'}
-        x={middle.x}
-        y={middle.y}
-        textAnchor="middle"
-        dominantBaseline="central"
-        aria-hidden
-      >
-        {props.wedge.word}
-      </text>
+      <WedgeWord fit={props.fit} x={middle.x} y={middle.y} isPicked={props.isPicked} />
     </g>
   );
 }
 
 type RingViewProps = {
-  ring: WheelRing;
-  shape: Ring;
+  layout: RingLayout;
   isAlternate: boolean;
   onPick: (key: string) => void;
 };
 
 // One ring is one Tab stop, so Tab moves to the next ring; arrows move round its wedges (08 §11.2).
-function RingView({ ring, shape, isAlternate, onPick }: RingViewProps) {
+function RingView({ layout, isAlternate, onPick }: RingViewProps) {
+  const { ring } = layout;
   const roving = useRovingFocus(ring.wedges.length, 0);
   const [hasFocus, setHasFocus] = useState(false);
   // Every other ring is a shade darker, so the rings read apart at a glance.
   const className = isAlternate ? 'rbs-wheel-ring is-alternate' : 'rbs-wheel-ring';
   return (
     <g role="radiogroup" aria-label={ring.label} className={className}>
-      {ring.wedges.map((wedge, index) => (
+      {layout.wedges.map(({ wedge, fit }, index) => (
         <WedgeView
           key={wedge.key}
           wedge={wedge}
-          ring={shape}
+          ring={layout.shape}
+          fit={fit}
           index={index}
           count={ring.wedges.length}
           isPicked={wedge.key === ring.picked}
@@ -107,31 +135,23 @@ function RingView({ ring, shape, isAlternate, onPick }: RingViewProps) {
   );
 }
 
-function ringShape(index: number, ringCount: number): Ring {
-  const inner = MIDDLE_RADIUS_PX + index * RING_DEPTH_PX;
-  return {
-    center: MIDDLE_RADIUS_PX + ringCount * RING_DEPTH_PX,
-    inner,
-    outer: inner + RING_DEPTH_PX,
-  };
-}
-
 /** Rings of wedges around a typed-value box with OK. A wedge previews; OK or Enter in the box commits (08 §11.2). */
 export function Wheel({ picker, label, rings, startText, onPick, read }: WheelProps) {
   const typed = useTypedValue(picker, startText, read);
-  const outerRadius = MIDDLE_RADIUS_PX + rings.length * RING_DEPTH_PX;
+  const { measureText } = useContext(PickerWordsContext);
+  const layout = layOutWheel(rings, measureText);
+  const outerRadius = layout.radius;
   const size = outerRadius * 2;
   // The wheel shrinks to fit a narrow screen, so its sizes are a view box and the middle's inset a percentage.
-  const middleInset = `${((rings.length * RING_DEPTH_PX) / size) * PERCENT}%`;
+  const middleInset = `${((outerRadius - MIDDLE_RADIUS_PX) / size) * PERCENT}%`;
   return (
     <div className="rbs-wheel" role="group" aria-label={label} style={{ width: size }}>
       <svg viewBox={`0 0 ${size} ${size}`} width="100%" height="100%">
         <circle className="rbs-wheel-hub" cx={outerRadius} cy={outerRadius} r={MIDDLE_RADIUS_PX} />
-        {rings.map((ring, index) => (
+        {layout.rings.map((ringLayout, index) => (
           <RingView
-            key={ring.label}
-            ring={ring}
-            shape={ringShape(index, rings.length)}
+            key={ringLayout.ring.label}
+            layout={ringLayout}
             isAlternate={index % 2 === 1}
             onPick={(key) => {
               typed.change(onPick(index, key));

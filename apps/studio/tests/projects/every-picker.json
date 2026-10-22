@@ -27,7 +27,8 @@
     { "top": "pitch", "x": 360, "y": 100 },
     { "top": "note", "x": 360, "y": 180 },
     { "top": "instrument", "x": 360, "y": 280 },
-    { "top": "drum", "x": 360, "y": 360 }
+    { "top": "drum", "x": 360, "y": 360 },
+    { "top": "wait", "x": 360, "y": 440 }
   ],
   "blocks": {
     "repeat": { "name": "logic.repeat", "slots": { "times": 4 } },
@@ -43,6 +44,7 @@
       "name": "music.set-instrument",
       "slots": { "instrument": "sound.electronic-synth" }
     },
-    "drum": { "name": "drums.play-drum", "slots": { "drum": "kick" } }
+    "drum": { "name": "drums.play-drum", "slots": { "drum": "kick" } },
+    "wait": { "name": "music.wait-beats", "slots": { "beats": 1 } }
   }
 }

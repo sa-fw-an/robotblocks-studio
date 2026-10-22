@@ -7,6 +7,8 @@ import { Wheel } from '../src/pickers/wheel';
 import english from '../text/en.json' with { type: 'json' };
 
 const findText = makeFindText(english, english);
+// Every letter is this wide, as a share of the font size, so word widths are known in tests.
+const LETTER_WIDTH = 0.6;
 
 /** What a picker sent back: every preview and every commit, and the words it announced. */
 export type PickerCalls = { previews: PlainValue[]; commits: PlainValue[]; announced: string[] };
@@ -46,6 +48,7 @@ export function renderPicker(
     findText,
     findOptionWord: (id: string) => `${id} word`,
     announcer: { announce: (announced: string) => calls.announced.push(announced) },
+    measureText: (text: string, fontSize: number) => text.length * fontSize * LETTER_WIDTH,
   };
   render(
     <PickerWordsContext.Provider value={words}>
