@@ -1,6 +1,6 @@
 import type { SettingsApi } from '@rbs/plugin-api';
 import type { MusicThreadMemory, NoteBeingBuilt, PitchChange } from './memory';
-import { semitoneOf } from './pitch-hertz';
+import { pitchFromSemitone, semitoneFromHertz, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
 import { pitchToText } from './pitch-names';
 import type { PitchValue } from './pitch-names';
@@ -142,7 +142,29 @@ export function addPitch(
   });
 }
 
-/** Adds a pitch given in hertz, as the `hertz` block does. */
-export function addHertz(thread: MusicThreadMemory, note: NoteBeingBuilt, hz: number): void {
-  addSound(thread, note, hz * thread.ratio, hertzText(hz * thread.ratio));
+function isSamePitch(first: PitchValue, second: PitchValue): boolean {
+  return first.name === second.name && first.octave === second.octave;
+}
+
+// v3 turns hertz into the nearest pitch and its cents, so the pitch Holders and intervals change it like a named pitch.
+/** Adds a pitch given in hertz, as the `hertz` block does. Unchanged, it plays at exactly these hertz. */
+export function addHertz(
+  settings: SettingsApi,
+  thread: MusicThreadMemory,
+  note: NoteBeingBuilt,
+  hz: number,
+): void {
+  const tuning = tuningOf(settings, thread);
+  const nearestSemitone = semitoneFromHertz(hz, tuning.a4);
+  const nearest = pitchFromSemitone(nearestSemitone, 'letters', tuning, 'flat');
+  const changed = changePitch(thread, nearest, tuning);
+  note.firstPitch ??= nearest;
+  const changedSemitone = semitoneOf(changed, tuning) ?? nearestSemitone;
+  const shift = isSamePitch(changed, nearest)
+    ? 1
+    : tunedHertz(changedSemitone, tuning.temperament, tuning.a4) /
+      tunedHertz(nearestSemitone, tuning.temperament, tuning.a4);
+  const changedHz = hz * shift * thread.ratio;
+  addSound(thread, note, changedHz, hertzText(changedHz));
+  addIntervals(thread, note, changed, tuning);
 }
