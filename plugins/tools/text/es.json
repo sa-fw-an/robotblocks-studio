@@ -1,0 +1,7 @@
+{
+  "title": "Herramientas",
+  "description": "La paleta Herramientas, donde cada plugin de herramienta pone el bloque que abre su herramienta.",
+  "palettes": {
+    "tools": "Herramientas"
+  }
+}
