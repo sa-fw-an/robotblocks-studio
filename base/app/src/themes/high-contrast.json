@@ -20,6 +20,13 @@
     "logic.boxes": { "fill": "#FFFF00", "stroke": "#CCCC00", "highlight": "#CCCC00" },
     "logic.number": { "fill": "#FF29FF", "stroke": "#FF8CFF", "highlight": "#FFB3FF" },
     "logic.boolean": { "fill": "#FF29FF", "stroke": "#FF8CFF", "highlight": "#FFB3FF" },
-    "logic.extras": { "fill": "#FFFFFF", "stroke": "#CCCCCC", "highlight": "#CCCCCC" }
+    "logic.extras": { "fill": "#FFFFFF", "stroke": "#CCCCCC", "highlight": "#CCCCCC" },
+    "music.rhythm": { "fill": "#FF8C9E", "stroke": "#FFB3C1", "highlight": "#FFD1DC" },
+    "music.meter": { "fill": "#FF8C9E", "stroke": "#FFB3C1", "highlight": "#FFD1DC" },
+    "music.pitch": { "fill": "#00FF00", "stroke": "#00CC00", "highlight": "#00CC00" },
+    "music.intervals": { "fill": "#00FF00", "stroke": "#00CC00", "highlight": "#00CC00" },
+    "music.tone": { "fill": "#00FFFF", "stroke": "#00CCCC", "highlight": "#00CCCC" },
+    "music.ornament": { "fill": "#00FFFF", "stroke": "#00CCCC", "highlight": "#00CCCC" },
+    "music.volume": { "fill": "#00FFFF", "stroke": "#00CCCC", "highlight": "#00CCCC" }
   }
 }
