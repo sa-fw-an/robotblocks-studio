@@ -4,5 +4,8 @@
   "stop": "Stop",
   "stopped": "Stopped",
   "running": "Running",
-  "paused": "Paused"
+  "paused": "Paused",
+  "sound": "Sound",
+  "octave": "Octave",
+  "trySound": "Try sound"
 }

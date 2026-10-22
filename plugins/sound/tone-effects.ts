@@ -1,14 +1,14 @@
 import { Chorus, Distortion, Panner, Phaser, Tremolo } from 'tone';
 import type { SoundEffect } from './services';
+import type { VoiceRequest } from './sound-output';
 
 // Effect blocks count depth and amount from 0 to 100; Tone.js counts from 0 to 1.
 const FULL_AMOUNT = 100;
 
-/** One effect node that a voice plays through. A panner counts as one too. */
-export type ToneEffect = Tremolo | Chorus | Phaser | Distortion | Panner;
+type ToneEffect = Tremolo | Chorus | Phaser | Distortion | Panner;
 
-/** Makes the effect node for one effect, starting its wobble at clock time `at`. */
-export function makeToneEffect(effect: SoundEffect, at: number): ToneEffect {
+// Makes the effect node for one effect, starting its wobble at clock time `at`.
+function makeToneEffect(effect: SoundEffect, at: number): ToneEffect {
   switch (effect.kind) {
     case 'tremolo':
       return new Tremolo(effect.rateHz, effect.depth / FULL_AMOUNT).start(at);
@@ -21,9 +21,15 @@ export function makeToneEffect(effect: SoundEffect, at: number): ToneEffect {
   }
 }
 
-/** The panner a voice plays through last, if it has a pan. Pan comes from other plugins, so it is kept inside -100 to 100. */
-export function makePanners(pan: number | undefined): Panner[] {
+// Pan comes from other plugins, so it is kept inside -100 to 100.
+function makePanners(pan: number | undefined): Panner[] {
   if (pan === undefined) return [];
   const kept = Math.min(Math.max(pan, -FULL_AMOUNT), FULL_AMOUNT);
   return [new Panner(kept / FULL_AMOUNT)];
+}
+
+/** The effect nodes a voice plays through, in the booking's order, then its panner if it has a pan. */
+export function makeVoiceEffects(request: VoiceRequest): ToneEffect[] {
+  const effects = (request.effects ?? []).map((effect) => makeToneEffect(effect, request.at));
+  return [...effects, ...makePanners(request.pan)];
 }

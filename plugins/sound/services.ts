@@ -7,21 +7,25 @@ export type SynthName =
   | 'am'
   | 'fm'
   | 'duo'
-  | 'membrane'
-  | 'metal'
-  // A short burst of noise, like a snare's rattle.
-  | 'noise'
+  // v3's electronic synth: an AM synth with Tone's own settings.
+  | 'electronic'
   // Noise that lasts the whole length of the sound, for the `play-noise` block (11 §5.6).
   | 'white-noise'
   | 'pink-noise'
   | 'brown-noise';
 
-/** Where an instrument's sound comes from (07 §9.1, §10.3). */
+/** One recorded note of an instrument: its file, and the note it was recorded at, like `C4` or `F#5`. */
+export type Recording = { url: string; note: string };
+
+// `defaultVolume` is how loud volume 50 sounds, out of 100, as in v3's DEFAULTSYNTHVOLUME. It is 50 when left out.
+/** Where an instrument's sound comes from (07 §9.1, §10.3). Files load only when a project uses them. */
 export type InstrumentSource =
-  // A recording of one note at `hz`, shifted to play any pitch. It loads only when a project uses it.
-  | { kind: 'sample'; url: string; hz: number }
-  // A sound Tone.js makes. A hit plays it at `hz`, for sounds with no pitch of their own, like drums.
-  | { kind: 'synth'; synth: SynthName; hz: number };
+  // Recorded notes, shifted to play any pitch. Each pitch plays the nearest recording.
+  | { kind: 'sample'; recordings: Recording[]; defaultVolume?: number }
+  // A recording with no pitch of its own, like a drum. It always plays as recorded, to its end.
+  | { kind: 'unpitched-sample'; url: string; defaultVolume?: number }
+  // A sound Tone.js makes. A hit plays it at `hz`.
+  | { kind: 'synth'; synth: SynthName; hz: number; defaultVolume?: number };
 
 /** An effect on one note. Rates are wobbles a second; `depth`, `amount` and `delayMs` follow v3's chorus, tremolo and distortion blocks (07 §9.1). */
 export type SoundEffect =

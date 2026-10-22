@@ -30,7 +30,20 @@ export type FakeOutput = {
   setUnlocked(isOn: boolean): void;
   // Ends the fade that the last silence started.
   finishFade(): void;
+  // Every recording asked for, in order, and the addresses that fail to load, as a missing file would.
+  loadedUrls: string[];
+  missingUrls: Set<string>;
 };
+
+function makeFakeFiles() {
+  const loadedUrls: string[] = [];
+  const missingUrls = new Set<string>();
+  const loadSample = (url: string): Promise<void> => {
+    loadedUrls.push(url);
+    return missingUrls.has(url) ? Promise.reject(new Error(`No ${url}`)) : Promise.resolve();
+  };
+  return { loadSample, loadedUrls, missingUrls };
+}
 
 // Whether sound is on, and who hears when that changes.
 function makeFakeUnlock() {
@@ -50,8 +63,9 @@ export function makeFakeOutput(): FakeOutput {
   const events: RecordedEvent[] = [];
   const clock = { now: 0 };
   const { setUnlocked, ...unlock } = makeFakeUnlock();
+  const { loadSample, ...files } = makeFakeFiles();
+  const { finishFade, ...fade } = makeFakeFade(events);
   let nextVoice = 0;
-  let finishFade = (): void => undefined;
   const output: SoundOutput = {
     now: () => clock.now,
     ready: () => {
@@ -59,6 +73,7 @@ export function makeFakeOutput(): FakeOutput {
       return Promise.resolve(true);
     },
     outputDelay: () => 0,
+    loadSample,
     startVoice(request) {
       events.push({ kind: 'start', voice: nextVoice, ...request });
       nextVoice += 1;
@@ -66,22 +81,25 @@ export function makeFakeOutput(): FakeOutput {
     },
     stopVoice: (voice, at) => events.push({ kind: 'stop', voice, at }),
     setMasterVolume: (loudness, at) => events.push({ kind: 'masterVolume', loudness, at }),
-    silence(fadeSeconds) {
-      events.push({ kind: 'silence', fadeSeconds });
-      return new Promise((resolve) => {
-        finishFade = resolve;
-      });
-    },
+    ...fade,
     ...unlock,
     dispose: () => events.push({ kind: 'dispose' }),
   };
+  return { output, events, clock, ...files, setUnlocked, finishFade };
+}
+
+// A silence that lasts until the test ends its fade.
+function makeFakeFade(events: RecordedEvent[]) {
+  let endFade = (): void => undefined;
   return {
-    output,
-    events,
-    clock,
-    setUnlocked,
+    silence(fadeSeconds: number): Promise<void> {
+      events.push({ kind: 'silence', fadeSeconds });
+      return new Promise((resolve) => {
+        endFade = resolve;
+      });
+    },
     finishFade: () => {
-      finishFade();
+      endFade();
     },
   };
 }

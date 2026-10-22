@@ -12,7 +12,15 @@ test('a note is booked at its run time turned into clock time', async () => {
   const { sound, events } = await makeTestSound(OFFSET);
   sound.play({ ...TONE, channel: 'a', hz: 440, at: 0.5, length: 0.25 });
   expect(events).toEqual([
-    { kind: 'start', voice: 0, synth: 'sine', hz: 440, at: 10.5, length: 0.25, loudness: 1 },
+    {
+      kind: 'start',
+      voice: 0,
+      sound: { kind: 'synth', synth: 'sine' },
+      hz: 440,
+      at: 10.5,
+      length: 0.25,
+      loudness: 1,
+    },
   ]);
 });
 
@@ -39,6 +47,22 @@ test('volume 0 to 100 becomes loudness 0 to 1, kept inside that range', async ()
   }
   const loudness = events.flatMap((event) => (event.kind === 'start' ? [event.loudness] : []));
   expect(loudness).toEqual([0.5, 1, 0]);
+});
+
+test("volume 50 plays at the instrument's default volume, and 0 and 100 stay silent and loudest", async () => {
+  const { sound, events } = await makeTestSound();
+  sound.registerInstrument('sound.viola', {
+    kind: 'synth',
+    synth: 'sine',
+    hz: 440,
+    defaultVolume: 20,
+  });
+  await sound.load(['sound.viola']);
+  for (const volume of [0, 25, 50, 75, 100]) {
+    sound.play({ instrument: 'sound.viola', volume, channel: 'a', hz: 440, at: 0, length: 0.25 });
+  }
+  const loudness = events.flatMap((event) => (event.kind === 'start' ? [event.loudness] : []));
+  expect(loudness).toEqual([0, 0.1, 0.2, 0.6, 1]);
 });
 
 test('a note carries its vibrato to the audio device', async () => {
@@ -74,10 +98,12 @@ test('"a sound shorter than about 10 ms sounds for 10 ms"', async () => {
 
 test("a hit plays at its instrument's own pitch", async () => {
   const { sound, events } = await makeTestSound();
-  sound.registerInstrument('drums.kick', { kind: 'synth', synth: 'membrane', hz: 50 });
+  sound.registerInstrument('drums.kick', { kind: 'synth', synth: 'fm', hz: 50 });
   await sound.load(['drums.kick']);
   sound.hit({ channel: 'a', instrument: 'drums.kick', at: 1, length: 0.25, volume: 100 });
-  expect(events).toMatchObject([{ kind: 'start', synth: 'membrane', hz: 50, at: 1 }]);
+  expect(events).toMatchObject([
+    { kind: 'start', sound: { kind: 'synth', synth: 'fm' }, hz: 50, at: 1 },
+  ]);
 });
 
 test('the master volume is booked at its run time turned into clock time', async () => {
@@ -88,6 +114,6 @@ test('the master volume is booked at its run time turned into clock time', async
 
 test('every instrument added is listed, in the order it was added', async () => {
   const { sound } = await makeTestSound();
-  sound.registerInstrument('drums.kick', { kind: 'synth', synth: 'membrane', hz: 50 });
+  sound.registerInstrument('drums.kick', { kind: 'synth', synth: 'fm', hz: 50 });
   expect(sound.listInstruments()).toEqual([TONE.instrument, 'drums.kick']);
 });

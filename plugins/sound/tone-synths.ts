@@ -1,68 +1,84 @@
-import {
-  AMSynth,
-  DuoSynth,
-  FMSynth,
-  LFO,
-  MembraneSynth,
-  MetalSynth,
-  NoiseSynth,
-  Synth,
-} from 'tone';
+import { AMSynth, DuoSynth, FMSynth, Gain, LFO, NoiseSynth, Synth } from 'tone';
 import type { InputNode } from 'tone';
 import type { SynthName } from './services';
 import { RELEASE_SECONDS } from './sound-output';
 import type { VoiceRequest } from './sound-output';
-import { makePanners, makeToneEffect } from './tone-effects';
-import type { ToneEffect } from './tone-effects';
+import { makeVoiceEffects } from './tone-effects';
+import type { ToneVoice } from './tone-voice';
 
 // Vibrato depth 100 wobbles the pitch a semitone up and down.
 const CENTS_AT_FULL_DEPTH = 100;
 const FULL_DEPTH = 100;
 
-type PitchedSynth = Synth | AMSynth | FMSynth | DuoSynth | MembraneSynth | MetalSynth;
+type PitchedSynth = Synth | AMSynth | FMSynth | DuoSynth;
 
-/** One playing voice: its synth, the wobble that makes its vibrato, and the effects it plays through. */
-export type ToneVoice = { synth: PitchedSynth | NoiseSynth; vibrato?: LFO; effects: ToneEffect[] };
+// v3's settings for each synth (synthutils.js getDefaultParamValues). Every release is at most
+// RELEASE_SECONDS, so a voice is silent by then.
+const SIMPLE_ENVELOPE = { attack: 0.03, decay: 0.001, sustain: 1, release: 0.03 };
+const RICH_ENVELOPE = { attack: 0.01, decay: 0.01, sustain: 1, release: 0.5 };
+const MODULATION = { type: 'square' } as const;
+const MODULATION_ENVELOPE = { attack: 0.5, decay: 0.001, sustain: 1, release: 0.5 };
+const DUO_ENVELOPE = { attack: 0.01, decay: 0.001, sustain: 1, release: 0.5 };
+// Improved over v3, whose duo voices and AM carrier are pure sines: small speakers can't play a
+// low pure sine, so these are triangle waves, whose overtones they can.
+const OVERTONES = { type: 'triangle' } as const;
+const DUO_VOICE = {
+  volume: -10,
+  oscillator: OVERTONES,
+  envelope: DUO_ENVELOPE,
+  filterEnvelope: DUO_ENVELOPE,
+} as const;
+// Improved over v3, whose noise fades out over Tone's default 1 s and smears the rhythm.
+const NOISE_ENVELOPE = { attack: 0.005, decay: 0.1, sustain: 1, release: 0.2 };
 
-const envelope = { release: RELEASE_SECONDS };
-const heldEnvelope = { sustain: 1, release: RELEASE_SECONDS };
-
-type NoiseName = 'noise' | 'white-noise' | 'pink-noise' | 'brown-noise';
+type NoiseName = 'white-noise' | 'pink-noise' | 'brown-noise';
 
 function isNoise(name: SynthName): name is NoiseName {
-  return (
-    name === 'noise' || name === 'white-noise' || name === 'pink-noise' || name === 'brown-noise'
-  );
+  return name === 'white-noise' || name === 'pink-noise' || name === 'brown-noise';
 }
 
-// Plain 'noise' fades at once, like a drum; the others hold until the sound's length is over.
+// Noise holds until the sound's length is over.
 function makeNoise(name: NoiseName): NoiseSynth {
   switch (name) {
     case 'white-noise':
-      return new NoiseSynth({ noise: { type: 'white' }, envelope: heldEnvelope });
+      return new NoiseSynth({ noise: { type: 'white' }, envelope: NOISE_ENVELOPE });
     case 'pink-noise':
-      return new NoiseSynth({ noise: { type: 'pink' }, envelope: heldEnvelope });
+      return new NoiseSynth({ noise: { type: 'pink' }, envelope: NOISE_ENVELOPE });
     case 'brown-noise':
-      return new NoiseSynth({ noise: { type: 'brown' }, envelope: heldEnvelope });
-    default:
-      return new NoiseSynth({ envelope });
+      return new NoiseSynth({ noise: { type: 'brown' }, envelope: NOISE_ENVELOPE });
   }
 }
 
 function makePitchedSynth(name: Exclude<SynthName, NoiseName>): PitchedSynth {
+  const modulated = { envelope: RICH_ENVELOPE, modulation: MODULATION };
   switch (name) {
+    // v3's electronic synth is Tone's AM synth with Tone's own settings.
+    case 'electronic':
+      return new AMSynth();
     case 'am':
-      return new AMSynth({ envelope });
+      return new AMSynth({
+        ...modulated,
+        oscillator: OVERTONES,
+        harmonicity: 1,
+        modulationEnvelope: MODULATION_ENVELOPE,
+      });
     case 'fm':
-      return new FMSynth({ envelope });
+      return new FMSynth({
+        ...modulated,
+        harmonicity: 1,
+        modulationIndex: 10,
+        modulationEnvelope: MODULATION_ENVELOPE,
+      });
     case 'duo':
-      return new DuoSynth({ voice0: { envelope }, voice1: { envelope } });
-    case 'membrane':
-      return new MembraneSynth({ envelope });
-    case 'metal':
-      return new MetalSynth({ envelope });
+      return new DuoSynth({
+        vibratoAmount: 0.5,
+        vibratoRate: 5,
+        harmonicity: 1.5,
+        voice0: DUO_VOICE,
+        voice1: DUO_VOICE,
+      });
     default:
-      return new Synth({ oscillator: { type: name }, envelope });
+      return new Synth({ oscillator: { type: name }, envelope: SIMPLE_ENVELOPE });
   }
 }
 
@@ -85,26 +101,24 @@ function triggerPitched(synth: PitchedSynth, request: VoiceRequest): void {
   synth.triggerAttackRelease(glide.fromHz, length, at, loudness);
   synth.frequency.exponentialRampToValueAtTime(hz, at + glide.seconds);
 }
-
-/** Starts one voice at its clock time, through its effects in order and then its pan, into `output`. */
-export function startToneVoice(request: VoiceRequest, output: InputNode): ToneVoice {
-  const { synth: name, at, length, loudness } = request;
-  const effects = [
-    ...(request.effects ?? []).map((effect) => makeToneEffect(effect, at)),
-    ...makePanners(request.pan),
-  ];
+/** Starts one synth voice at its clock time, through its effects and pan, then its fader, into `output`. */
+export function startSynthVoice(
+  name: SynthName,
+  request: VoiceRequest,
+  output: InputNode,
+): ToneVoice {
+  const { at, length, loudness } = request;
+  const effects = makeVoiceEffects(request);
+  const fader = new Gain(1).connect(output);
+  const silentAt = at + length + RELEASE_SECONDS;
   if (isNoise(name)) {
-    const noise = makeNoise(name).chain(...effects, output);
+    const noise = makeNoise(name).chain(...effects, fader);
     noise.triggerAttackRelease(length, at, loudness);
-    return { synth: noise, effects };
+    return { parts: [noise, ...effects, fader], fader, silentAt };
   }
-  const synth = makePitchedSynth(name).chain(...effects, output);
+  const synth = makePitchedSynth(name).chain(...effects, fader);
   triggerPitched(synth, request);
-  return { synth, vibrato: addVibrato(synth, request), effects };
-}
-
-export function disposeToneVoice(voice: ToneVoice): void {
-  voice.vibrato?.dispose();
-  voice.synth.dispose();
-  for (const effect of voice.effects) effect.dispose();
+  const vibrato = addVibrato(synth, request);
+  const parts = vibrato === undefined ? [synth] : [synth, vibrato];
+  return { parts: [...parts, ...effects, fader], fader, silentAt };
 }
