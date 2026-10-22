@@ -35,6 +35,7 @@ Nothing.
 ## Services it gives
 
 - `stage`: books drawings and sprites at run times, gives the stage edges, and reads values as colours. Types in `services.ts`. Every change is booked with `api.time.bookVisual`, never drawn at once. A headless run books nothing and changes nothing on screen, even with `scroll`. In a headless render every change is recorded instead, as the bookings listed in `StageBookings`, so picture exporters see what Play would have drawn.
+- `stage.picture`: the stage's own picture rules, for picture exporters. It gives the CSS colour of a stage colour, the picture a render's bookings end with (from a fresh stage, with the default background when no block set one), and paints that picture onto a canvas exactly as the stage piece does, sprites included.
 - Planned, typed in `services.ts` but not given yet: `stage.pointer`, the pointer over the stage, for the sensors plugin (11 §6.3).
 
 ## Messages it sends
