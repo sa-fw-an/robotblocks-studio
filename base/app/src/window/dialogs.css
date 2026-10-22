@@ -63,3 +63,23 @@
   background: var(--ui-panel);
   color: var(--ui-text);
 }
+
+/* The examples, one full-width button each; an example with missing blocks says so under its title. */
+.rbs-examples {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rbs-examples button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  text-align: start;
+}
+
+.rbs-examples-missing {
+  color: var(--ui-muted);
+  font-size: 0.875em;
+}

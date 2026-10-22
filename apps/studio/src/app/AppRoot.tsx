@@ -34,6 +34,7 @@ import type {
 import { downloadProject, SaveStatus } from '@rbs/app/storage';
 import type { ProjectStorage } from '@rbs/app/storage';
 import { isBlockShown } from '@rbs/kernel';
+import { SHIPPED_EXAMPLES } from '../examples/shipped-examples';
 import { PRESET_WORDS } from '../presets/preset-words';
 import { snapshotKernel } from './kernel-snapshot';
 import type { KernelSnapshot } from './kernel-snapshot';
@@ -193,6 +194,7 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
           languages={LANGUAGE_NAMES}
           announcer={parts.announcer}
           projectStorage={storage}
+          examples={SHIPPED_EXAMPLES}
           openPlugins={plugins.open}
           saveStatus={<SaveStatusUnderTitle parts={parts} findText={findText} />}
           notices={<Notices parts={parts} findText={findText} />}
