@@ -1,0 +1,91 @@
+import { exportProject } from '@rbs/app';
+import type { Booking, PlainValue } from '@rbs/plugin-api';
+import type { RenderedSound, SoundService } from '../../../plugins/sound/services';
+import { makeTestPlugin, openProject, readTestFile, startTestBase } from './test-base';
+import type { TestBase } from './test-base';
+
+/** What the stand-in `sound.render` was asked to make. */
+type OfflineRender = { bookings: readonly Booking[]; seconds: number; sampleRate: number };
+
+/** The base with the exporters on, and what its stand-in sound plugin booked live and rendered offline. */
+export type ExportBase = {
+  base: TestBase;
+  liveBookings: Booking[];
+  offlineRenders: OfflineRender[];
+};
+
+// Two samples a second of a quiet up-and-down wave, so a WAV file's samples can be checked by hand.
+function makeTestSound(seconds: number, sampleRate: number): RenderedSound {
+  const length = Math.round(seconds * sampleRate);
+  const left = Float32Array.from({ length }, (_unused, index) => (index % 2 === 0 ? 0.5 : -0.5));
+  return { sampleRate, channels: [left, new Float32Array(length)] };
+}
+
+// Like the real sound plugin: a headless render records each booking, live play books it (here: keeps it).
+function makeBookingSound(liveBookings: Booking[], offlineRenders: OfflineRender[]) {
+  return makeTestPlugin('sound', [], {
+    start(api) {
+      const book = (name: string, runTime: number, data: PlainValue): void => {
+        if (api.engine.isRendering()) api.engine.record(name, runTime, data);
+        else liveBookings.push({ name, runTime, data });
+      };
+      const sound: SoundService = {
+        registerInstrument: () => undefined,
+        listInstruments: () => [],
+        listTunedInstruments: () => [],
+        load: () => Promise.resolve({ failed: [] }),
+        play(note) {
+          book('sound.note', note.at, note);
+        },
+        hit(hit) {
+          book('sound.hit', hit.at, hit);
+        },
+        setMasterVolume(volume, at) {
+          book('sound.masterVolume', at, { volume });
+        },
+        playNow: () => undefined,
+        hitNow: () => undefined,
+        silence: () => undefined,
+      };
+      api.services.provide('sound', sound);
+      api.services.provide('sound.render', {
+        renderOffline(bookings: readonly Booking[], seconds: number, sampleRate: number) {
+          offlineRenders.push({ bookings, seconds, sampleRate });
+          return Promise.resolve(makeTestSound(seconds, sampleRate));
+        },
+      });
+    },
+  });
+}
+
+/** The real logic, music, drums and exporter plugins, with a sound plugin that keeps its bookings, and a project from `projects/` open. */
+export async function startExportBase(projectFile: string): Promise<ExportBase> {
+  const liveBookings: Booking[] = [];
+  const offlineRenders: OfflineRender[] = [];
+  const chosen = [
+    'logic',
+    'stage',
+    'turtle',
+    'sound',
+    'music',
+    'drums',
+    'export-midi',
+    'export-wav',
+  ];
+  const base = await startTestBase(chosen, [makeBookingSound(liveBookings, offlineRenders)]);
+  openProject(base, readTestFile(`projects/${projectFile}`));
+  return { base, liveBookings, offlineRenders };
+}
+
+/** Runs one exporter through the App's real Export… path, with the seed of a last run of 1. */
+export function exportWith(base: TestBase, exporter: string) {
+  const parts = {
+    kernel: base.kernel,
+    readProject: () => base.program.read(),
+    lastSeed: () => 1,
+    stopRun: () => {
+      base.engine.stop();
+    },
+  };
+  return exportProject(parts, exporter, 'Untitled');
+}
