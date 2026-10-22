@@ -46,6 +46,7 @@ export { AppMenu } from './window/AppMenu';
 export { AppWindow } from './window/AppWindow';
 export type { AppWindowProps } from './window/AppWindow';
 export { readBaseSettings } from './window/base-settings';
+export { showDueVisuals } from './window/due-visuals';
 export { settingValue, storedValue } from './window/setting-value';
 export type { BaseSettingValues } from './window/base-settings';
 export { BASE_ENGLISH, fillWords, makeLanguageFiles } from './window/language-files';

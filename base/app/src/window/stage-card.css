@@ -1,0 +1,142 @@
+/* The stage card. Colours come only from the theme's CSS variables (09 §8). */
+
+/* It starts in the top corner of the workspace: a panel with a thin border and no shadow (09 §3.3). */
+.rbs-stage-card {
+  position: absolute;
+  top: 1rem;
+  inset-inline-end: 1rem;
+  display: flex;
+  flex-direction: column;
+  width: min(32rem, 60%);
+  min-width: 15rem;
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+/* Dragging the header moves the card, so the browser must not scroll the page (08 §13.1). */
+.rbs-stage-header {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-inline: 0.75rem 0.25rem;
+  border-block-end: 1px solid var(--ui-border);
+  touch-action: none;
+  user-select: none;
+}
+
+.rbs-stage-card[data-mode='card'] .rbs-stage-header {
+  cursor: grab;
+}
+
+.rbs-stage-title {
+  margin: 0;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.rbs-stage-header .rbs-tabs {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.rbs-stage-buttons {
+  display: flex;
+  margin-inline-start: auto;
+}
+
+/* The body keeps the stage's aspect ratio; the piece fills it and is never stretched (09 §4.1). */
+.rbs-stage-body {
+  position: relative;
+  aspect-ratio: var(--rbs-stage-ratio);
+  overflow: hidden;
+}
+
+.rbs-stage-body[hidden] {
+  display: none;
+}
+
+.rbs-stage-frame {
+  width: 100%;
+  height: 100%;
+}
+
+/* The resize corner is a full touch target; only a small mark of it shows (09 §8.1). */
+.rbs-stage-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--rbs-touch);
+  height: var(--rbs-touch);
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+.rbs-stage-resize::after {
+  content: '';
+  position: absolute;
+  right: 0.375rem;
+  bottom: 0.375rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-right: 2px solid var(--ui-muted);
+  border-bottom: 2px solid var(--ui-muted);
+}
+
+/* Full screen fills the page with CSS, so the run controls can float on top (09 §4.1, §14). */
+.rbs-stage-card[data-mode='full'] {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  width: auto;
+  min-width: 0;
+  border: none;
+  border-radius: 0;
+}
+
+.rbs-stage-card[data-mode='full'] .rbs-stage-body {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: auto;
+  container-type: size;
+}
+
+/* Letterboxed: as big as fits, at the stage's own ratio (09 §4.1). */
+.rbs-stage-card[data-mode='full'] .rbs-stage-frame {
+  width: min(100cqw, 100cqh * var(--rbs-stage-ratio));
+  height: auto;
+  aspect-ratio: var(--rbs-stage-ratio);
+}
+
+.rbs-window:has(.rbs-stage-card[data-mode='full']) .rbs-run {
+  position: fixed;
+  top: 0.25rem;
+  left: 50%;
+  z-index: 16;
+  transform: translateX(-50%);
+  background: var(--ui-panel);
+}
+
+/* Hidden, the card folds into a small Stage button in the workspace corner (09 §4.1). */
+.rbs-stage-card[data-mode='hidden'] {
+  width: auto;
+  min-width: 0;
+  border: none;
+  background: transparent;
+}
+
+.rbs-stage-show {
+  min-height: var(--rbs-touch);
+  padding: 0 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.5rem;
+  background: var(--ui-panel);
+  font-weight: 600;
+  cursor: pointer;
+}
