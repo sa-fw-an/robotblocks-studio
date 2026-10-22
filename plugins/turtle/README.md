@@ -26,7 +26,10 @@ stage service, so drawing lines up with the sound.
 
 ## Services it gives
 
-None yet.
+- `turtle` (`services.ts`), for ensemble's blocks: `read` a stack's turtle (x, y, heading, hue;
+  a finished thread's turtle keeps its last values), `drivenStack` and `drive` (which stack's
+  turtle a thread drives, for `as-thread`), `moveTo` another stack's turtle, and `setShellHue`
+  (the shell colour of the turtle's picture).
 
 ## Messages it sends
 

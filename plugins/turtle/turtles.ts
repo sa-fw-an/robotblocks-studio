@@ -1,11 +1,11 @@
-import type { BlockCtx } from '@rbs/plugin-api';
+import type { BlockCtx, BlockId } from '@rbs/plugin-api';
 import type { StagePen } from '../stage/services';
 import memory from './memory';
 import type { Turtle } from './memory';
 import { wrapIntoRange } from './wrap-into-range';
 
-const HUE_STEP_PER_TURTLE = 10;
-const PEN_COLORS = 10;
+export const HUE_STEP_PER_TURTLE = 10;
+export const PEN_COLORS = 10;
 const HOME_SHADE = 50;
 const HOME_GREY = 100;
 const HOME_PEN_SIZE = 5;
@@ -20,6 +20,7 @@ export function makeTurtleAtHome(stack: string, number: number): Turtle {
   return {
     stack,
     number,
+    shell: number % PEN_COLORS,
     x: 0,
     y: 0,
     heading: 0,
@@ -35,15 +36,19 @@ export function makeTurtleAtHome(stack: string, number: number): Turtle {
   };
 }
 
-/** The turtle this thread drives. A stack's turtle is made at home the first time it is used. */
-export function findTurtle(ctx: BlockCtx): Turtle {
-  const stack = ctx.memory(memory).turtle;
+/** The turtle of this stack. A stack's turtle is made at home the first time it is used. */
+export function turtleOfStack(ctx: BlockCtx, stack: BlockId): Turtle {
   const turtles = ctx.sharedMemory(memory).turtles;
   const found = turtles[stack];
   if (found !== undefined) return found;
   const made = makeTurtleAtHome(stack, Object.keys(turtles).length);
   turtles[stack] = made;
   return made;
+}
+
+/** The turtle this thread drives: its own stack's, unless ensemble's `as-thread` lent it another. */
+export function findTurtle(ctx: BlockCtx): Turtle {
+  return turtleOfStack(ctx, ctx.memory(memory).turtle);
 }
 
 /** The turtle's pen as the stage draws it. */
