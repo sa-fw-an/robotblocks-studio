@@ -2,6 +2,7 @@ import type { PlainValue } from '@rbs/plugin-api';
 import { beforeEach, expect, test, vi } from 'vitest';
 import plugin from '../main';
 import { BUILT_IN_INSTRUMENTS } from '../instruments';
+import type { SoundMicService } from '../services';
 import { findSoundStatus, showWhileLoading } from '../sound-status';
 import { makeFakeApi, makeFakeOutput } from './fakes';
 
@@ -150,4 +151,33 @@ test('switching the plugin off stops listening for clicks and lets go of the aud
   plugin.stop?.();
   window.dispatchEvent(new Event('click'));
   expect(fake.events).toEqual([{ kind: 'dispose' }]);
+});
+
+// Just enough of the browser's microphone and Web Audio for the real `sound.mic` to open.
+function stubMicrophone(events: string[]): void {
+  const stream = { getTracks: () => [{ stop: () => events.push('track stopped') }] };
+  vi.stubGlobal('navigator', { mediaDevices: { getUserMedia: () => Promise.resolve(stream) } });
+  vi.stubGlobal(
+    'AudioContext',
+    class {
+      sampleRate = 48_000;
+      createMediaStreamSource = () => ({ connect: () => undefined, disconnect: () => undefined });
+      createAnalyser = () => ({ fftSize: 0 });
+      close = () => {
+        events.push('context closed');
+        return Promise.resolve();
+      };
+    },
+  );
+}
+
+test('"stop() lets go": turning the sound plugin off lets go of the microphone', async () => {
+  const events: string[] = [];
+  stubMicrophone(events);
+  const { api } = startedApi();
+  expect(await api.services.get<SoundMicService>('sound.mic').open()).toBe(true);
+
+  plugin.stop?.();
+
+  expect(events).toEqual(['context closed', 'track stopped']);
 });
