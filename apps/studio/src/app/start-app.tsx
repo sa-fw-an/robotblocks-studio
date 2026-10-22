@@ -1,7 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  BASE_LANGUAGES,
   connectProgram,
   connectRun,
   loadUserSettings,
@@ -9,6 +8,7 @@ import {
   makeEditorState,
   makeEditorView,
   makeOpenReport,
+  readBaseSettings,
   showDueVisuals,
 } from '@rbs/app';
 import type { Announcer } from '@rbs/app';
@@ -31,11 +31,12 @@ import { makeAppTimer } from './app-timer';
 import { AppRoot } from './AppRoot';
 import type { AppParts } from './AppRoot';
 import { followCurrentEngine } from './current-engine';
+import { startLanguageWords } from './language-words';
+import { OFFERED_LANGUAGES } from './offered-languages';
 import { makeOtherTabWarning } from './other-tab-warning';
 import { makePluginOffer } from './plugin-offer';
 import { makePluginSet } from './plugin-set';
 import type { PluginSet, PluginSetView } from './plugin-set';
-import { loadPluginWords } from './plugin-words';
 import { withPresetUnderneath } from './settings-with-preset';
 
 type Opened = { database: Database; channelName: string };
@@ -100,11 +101,13 @@ async function startParts(
   const storage = await startStorage(base, opened, { source, otherTab });
   const storedSettings = await loadUserSettings(storage.appStorage);
   const pluginSet = startPluginSet(first, storage, storedSettings);
+  const userSettings = withPresetUnderneath(storedSettings, pluginSet);
+  const { language } = readBaseSettings(userSettings.read(), Object.keys(OFFERED_LANGUAGES));
   return {
     pluginSet,
     source,
     storage,
-    userSettings: withPresetUnderneath(storedSettings, pluginSet),
+    userSettings,
     run: connectRunSource(base, pluginSet),
     view: makeEditorView(),
     announcer,
@@ -112,9 +115,9 @@ async function startParts(
     openReport,
     offer,
     // Every plugin's words, so the Plugins screen can name plugins that are off (09 §5.1).
-    pluginWords: await loadPluginWords(
+    languageWords: await startLanguageWords(
       catalog.map((entry) => entry.info.name),
-      Object.keys(BASE_LANGUAGES),
+      language,
     ),
     editorState: makeEditorState({
       source,

@@ -1,32 +1,52 @@
 import { expect, test } from 'vitest';
 import { makeFindText } from '../src/index';
 import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
-import { BASE_LANGUAGES, chooseLanguageFiles, listLanguageNames } from '../src/window/languages';
+import type { LanguageFiles } from '../src/index';
+import { chooseLanguageFiles, listLanguageNames, loadBaseWords } from '../src/window/languages';
 
 const ENGLISH = makeLanguageFiles(BASE_ENGLISH, { sea: { swim: { label: 'swim far' } } });
+const OFFERED = Object.keys(listLanguageNames(false));
 
-function wordsOf(language: string, key: string): string {
-  const files = chooseLanguageFiles(language, ENGLISH, { sea: { swim: { label: 'nadar' } } });
+async function wordsOf(language: string, key: string): Promise<string> {
+  const pluginWords = { sea: { swim: { label: 'nadar' } } };
+  const files = chooseLanguageFiles(language, ENGLISH, await loadBaseWords(language), pluginWords);
   return makeFindText(files, ENGLISH)(key);
 }
 
-test('each base language file gives the language its own name', () => {
+// Every offered language's own words, fetched as the app fetches them.
+async function loadEveryLanguage(): Promise<[string, LanguageFiles][]> {
+  return Promise.all(
+    OFFERED.map(async (code): Promise<[string, LanguageFiles]> => [
+      code,
+      await loadBaseWords(code),
+    ]),
+  );
+}
+
+test("the menu's list names each language as its own words file does", async () => {
   const names = listLanguageNames(false);
 
+  for (const [code, files] of await loadEveryLanguage()) {
+    expect(names[code], code).toBe(makeFindText(files, {})('window.languageName'));
+  }
   expect(names).toMatchObject({ en: 'English', es: 'Español', ar: 'العربية', ja: '日本語' });
-  expect(names).toMatchObject({ he: 'עברית', ur: 'اردو', 'zh-CN': '简体中文' });
 });
 
-test('Arabic, Hebrew and Urdu are the right-to-left languages', () => {
-  const rightToLeft = Object.entries(BASE_LANGUAGES)
-    .filter(([, files]) => makeFindText(files, {})('window.direction') === 'rtl')
-    .map(([code]) => code);
-  const withoutDirection = Object.entries(BASE_LANGUAGES)
-    .filter(([, files]) => !['ltr', 'rtl'].includes(makeFindText(files, {})('window.direction')))
-    .map(([code]) => code);
+test('Arabic, Hebrew and Urdu are the right-to-left languages', async () => {
+  const everyLanguage = await loadEveryLanguage();
+  const directionOf = (files: LanguageFiles) => makeFindText(files, {})('window.direction');
+  const rightToLeft = everyLanguage.filter(([, files]) => directionOf(files) === 'rtl');
+  const withoutDirection = everyLanguage.filter(
+    ([, files]) => !['ltr', 'rtl'].includes(directionOf(files)),
+  );
 
-  expect(rightToLeft).toEqual(['ar', 'he', 'ur']);
+  expect(rightToLeft.map(([code]) => code)).toEqual(['ar', 'he', 'ur']);
   expect(withoutDirection).toEqual([]);
+});
+
+test('English and the test languages need no fetch: their words are in the code', async () => {
+  expect(await loadBaseWords('en')).toBe(BASE_ENGLISH);
+  expect(await loadBaseWords('en-x-rtl')).toBe(BASE_ENGLISH);
 });
 
 test('the test languages are offered only when asked for', () => {
@@ -38,17 +58,17 @@ test('the test languages are offered only when asked for', () => {
   expect(names['en-x-rtl']).toBe('English, right to left (test)');
 });
 
-test('a real language joins its base file with the plugins’ files', () => {
-  expect(wordsOf('es', 'window.languageName')).toBe('Español');
-  expect(wordsOf('es', 'sea.swim.label')).toBe('nadar');
+test('a real language joins its base file with the plugins’ files', async () => {
+  expect(await wordsOf('es', 'window.languageName')).toBe('Español');
+  expect(await wordsOf('es', 'sea.swim.label')).toBe('nadar');
 });
 
-test('the reversed test language turns round the word order of every file', () => {
-  expect(wordsOf('en-x-reversed', 'sea.swim.label')).toBe('far swim');
-  expect(wordsOf('en-x-reversed', 'window.seed')).toBe('{seed} Seed');
+test('the reversed test language turns round the word order of every file', async () => {
+  expect(await wordsOf('en-x-reversed', 'sea.swim.label')).toBe('far swim');
+  expect(await wordsOf('en-x-reversed', 'window.seed')).toBe('{seed} Seed');
 });
 
-test('the right-to-left test language keeps the English words and lays them out right to left', () => {
-  expect(wordsOf('en-x-rtl', 'sea.swim.label')).toBe('swim far');
-  expect(wordsOf('en-x-rtl', 'window.direction')).toBe('rtl');
+test('the right-to-left test language keeps the English words and lays them out right to left', async () => {
+  expect(await wordsOf('en-x-rtl', 'sea.swim.label')).toBe('swim far');
+  expect(await wordsOf('en-x-rtl', 'window.direction')).toBe('rtl');
 });
