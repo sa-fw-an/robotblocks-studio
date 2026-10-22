@@ -1,0 +1,20 @@
+{
+  "title": "Tempo",
+  "description": "Metronomes to hear, change and tap a tempo, then keep it as set tempo blocks.",
+  "tempo": {
+    "label": "tempo",
+    "help": "Click to open the Tempo tool. It shows a metronome for each set tempo or master tempo block inside."
+  },
+  "play": "Play",
+  "stop": "Stop",
+  "makeBlocks": "Make blocks",
+  "metronome": "Metronome {number}",
+  "bpm": "Beats per minute",
+  "slower": "Slower",
+  "faster": "Faster",
+  "tap": "Tap",
+  "tapAgain": "Tap again",
+  "steps": {
+    "makeTempo": "Make tempo blocks"
+  }
+}
