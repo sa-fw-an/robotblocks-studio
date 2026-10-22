@@ -177,6 +177,14 @@ test('a number in the pitch block is hertz from 27.5 to 4186.01, and 392 outside
   expect(world.sound.notes.map((booking) => booking.hz)).toEqual([440, 392]);
 });
 
+test('a named pitch below octave 1 plays in octave 1, as v3 keeps pitches to octaves 1 to 10', () => {
+  const world = makeFakeWorld();
+
+  runBlock(pitch, world, { pitch: { name: 'do', octave: -2 } });
+
+  expect(world.sent[0]?.data).toMatchObject({ pitches: ['do 1'] });
+});
+
 test('hertz adds a pitch given in hertz', () => {
   const world = makeFakeWorld({ mouths: [mouthOf([hertz, { hz: 440 }])] });
 
