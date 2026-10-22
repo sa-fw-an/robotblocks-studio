@@ -1,0 +1,114 @@
+import { render } from '@testing-library/react';
+import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import type { CatalogEntry } from '@rbs/kernel';
+import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
+import type { EditStep, PlainValue, PluginContents, Project, ToolWindow } from '@rbs/plugin-api';
+import type { NoteBooking } from '../../sound/services';
+import type { FoundBlock, NewBlock, ToolsService } from '../../tools/services';
+import contents from '../main';
+import { ModeWheelView } from '../mode-wheel-view';
+import info from '../plugin';
+import english from '../text/en.json' with { type: 'json' };
+
+/** What the Mode wheel did: the steps it applied, the blocks it asked the tools service to write, and what it played. */
+export type ModeWheelRecord = {
+  applied: EditStep[];
+  written: NewBlock[][];
+  played: Omit<NoteBooking, 'at'>[];
+  saved: PlainValue[];
+  unsavedWork: boolean[];
+};
+
+// A plugin's tests may not import another plugin, so each need is a stand-in (03 §13).
+function standIn(name: string, start?: PluginContents['start']): CatalogEntry {
+  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
+  return { info: { ...label, needs: [] }, load: () => Promise.resolve({ start }) };
+}
+
+function findEnglish(fullKey: string): string {
+  let found: PlainValue = { 'mode-wheel': english };
+  for (const part of fullKey.split('.')) {
+    if (!isPlainObject(found)) return fullKey;
+    found = found[part] ?? fullKey;
+  }
+  return typeof found === 'string' ? found : fullKey;
+}
+
+const PROJECT: Project = {
+  format: 1,
+  id: 'p1',
+  title: 'Song',
+  created: '',
+  modified: '',
+  app: '',
+  plugins: [],
+  settings: {},
+  pluginData: {},
+  assets: [],
+  stacks: [],
+  blocks: {},
+};
+
+function fakeTools(setup: FoundBlock[], record: ModeWheelRecord): ToolsService {
+  return {
+    listSetup: () => setup,
+    addStackStep: (_project, blocks, label) => {
+      record.written.push([...blocks]);
+      return { label, source: 'tool', changes: [], focus: [] };
+    },
+  };
+}
+
+function fakeWindow(saved: PlainValue | undefined, record: ModeWheelRecord): ToolWindow {
+  return {
+    openedFrom: 'tool1',
+    mode: 'floating',
+    saved,
+    save: (value) => record.saved.push(value),
+    setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
+    close: () => undefined,
+  };
+}
+
+function startModeWheel(setup: FoundBlock[], record: ModeWheelRecord) {
+  const base = makeBaseStandIns();
+  base.findText = findEnglish;
+  base.program = {
+    ...base.program,
+    read: () => PROJECT,
+    apply: (step) => record.applied.push(step),
+  };
+  const sound = { playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note) };
+  return startPlugins({
+    catalog: [
+      { info, load: () => Promise.resolve(contents) },
+      standIn('tools', (api) => {
+        api.services.provide('tools', fakeTools(setup, record));
+      }),
+      standIn('music'),
+      standIn('sound', (api) => {
+        api.services.provide('sound', sound);
+      }),
+    ],
+    chosen: [info.name],
+    base,
+    reportError: (error) => {
+      throw error;
+    },
+  });
+}
+
+/** Shows the Mode wheel with only its needs as stand-ins, opened from a tool block holding `setup`. */
+export async function showModeWheel(setup: FoundBlock[] = [], saved?: PlainValue) {
+  const record: ModeWheelRecord = {
+    applied: [],
+    written: [],
+    played: [],
+    saved: [],
+    unsavedWork: [],
+  };
+  const kernel = await startModeWheel(setup, record);
+  const api = kernel.apiFor('mode-wheel');
+  render(<ModeWheelView api={api} toolWindow={fakeWindow(saved, record)} />);
+  return record;
+}
