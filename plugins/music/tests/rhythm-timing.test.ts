@@ -5,6 +5,7 @@ import noteSeconds from '../blocks/note-seconds';
 import noteValue from '../blocks/note-value';
 import pitch from '../blocks/pitch';
 import rhythm from '../blocks/rhythm';
+import swing from '../blocks/swing';
 import waitBeats from '../blocks/wait-beats';
 import { makeFakeWorld, mouthOf, runBlock, runInside } from './fake-world';
 
@@ -67,4 +68,28 @@ test('wait beats waits that many beats of the meter, plays nothing and tells not
 
   expect(world.sound.notes).toMatchObject([{ at: QUARTER_SECONDS * 1.5 }]);
   expect(world.sent).toMatchObject([{ data: { wholeNotesPlayed: '3/8' } }]);
+});
+
+test('note value outside a note gives the last note value, as v3 does, and 0 before any note', () => {
+  const world = makeFakeWorld({ mouths: [PITCH_OF_SOL] });
+  expect(runBlock(noteValue, world)).toBe(0);
+
+  runBlock(note, world, { value: '1/8' });
+
+  expect(runBlock(noteValue, world)).toEqual(makeFraction(1, 8));
+});
+
+test('note value inside a swung note gives its value before swing, as v3 does', () => {
+  const values: unknown[] = [];
+  const readValue = function* (ctx: Parameters<typeof runInside>[1]) {
+    values.push(yield* runInside(noteValue, ctx));
+    return undefined;
+  };
+  const world = makeFakeWorld({
+    mouths: [mouthOf([note, { value: '1/8' }], [note, { value: '1/8' }]), readValue, readValue],
+  });
+
+  runBlock(swing, world, { amount: '1/24', value: '1/8' });
+
+  expect(values).toEqual([makeFraction(1, 8), makeFraction(1, 8)]);
 });
