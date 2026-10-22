@@ -32,7 +32,8 @@ Nothing.
 
 ## Services it gives
 
-None.
+- `logic` (`services.ts`): `print(ctx, text)` shows text as a `print` block would, for the
+  calling block's thread. The data plugin's `show` blocks use it.
 
 ## Messages it sends
 
