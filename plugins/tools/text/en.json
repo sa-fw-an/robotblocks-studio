@@ -1,0 +1,7 @@
+{
+  "title": "Tools",
+  "description": "The Tools palette, where each tool plugin puts the block that opens its tool.",
+  "palettes": {
+    "tools": "Tools"
+  }
+}
