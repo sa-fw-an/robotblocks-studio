@@ -33,7 +33,7 @@ export function addTryASound(root: HTMLElement, base: Base): void {
   const controls = addElement(root, 'p');
   const instrumentChoice = addChoice(controls, words.sound, sound.listInstruments());
   const octaveChoice = addChoice(controls, words.octave, OCTAVES);
-  addButton(controls, words.playSound, () => {
+  addButton(controls, words.trySound, () => {
     playChoice(sound, instrumentChoice.value, Number(octaveChoice.value));
   });
 }
