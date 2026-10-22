@@ -1,0 +1,63 @@
+{
+  "settings": {
+    "background": {
+      "white": "하양",
+      "grey": "회색",
+      "black": "검정",
+      "red": "빨강",
+      "orange": "주황",
+      "yellow": "노랑",
+      "green": "초록",
+      "blue": "파랑",
+      "purple": "보라"
+    }
+  },
+  "picker": {
+    "label": "색",
+    "shade": "명암",
+    "grey": "회색",
+    "colors": {
+      "red": "빨강",
+      "orange": "주황",
+      "yellow": "노랑",
+      "green": "초록",
+      "blue": "파랑",
+      "purple": "보라"
+    }
+  },
+  "set-background": {
+    "label": "배경",
+    "slots": {
+      "color": "색"
+    }
+  },
+  "show-grid": {
+    "slots": {
+      "grid": "그리드"
+    },
+    "options": {
+      "none": "없음",
+      "cartesian": "데카르",
+      "polar": "극선"
+    }
+  },
+  "scroll": {
+    "label": "xy 스크롤",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "left": {
+    "label": "왼쪽"
+  },
+  "right": {
+    "label": "오른쪽"
+  },
+  "width": {
+    "label": "너비"
+  },
+  "height": {
+    "label": "키"
+  }
+}

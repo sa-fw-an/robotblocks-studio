@@ -1,0 +1,63 @@
+{
+  "settings": {
+    "background": {
+      "white": "सफेद",
+      "grey": "ग्रे",
+      "black": "काला",
+      "red": "लाल",
+      "orange": "नारंगी",
+      "yellow": "पीला",
+      "green": "हरा",
+      "blue": "नीला",
+      "purple": "बैंगनी"
+    }
+  },
+  "picker": {
+    "label": "रंग",
+    "shade": "छाया",
+    "grey": "ग्रे",
+    "colors": {
+      "red": "लाल",
+      "orange": "नारंगी",
+      "yellow": "पीला",
+      "green": "हरा",
+      "blue": "नीला",
+      "purple": "बैंगनी"
+    }
+  },
+  "set-background": {
+    "label": "पृष्ठभूमि",
+    "slots": {
+      "color": "रंग"
+    }
+  },
+  "show-grid": {
+    "slots": {
+      "grid": "ग्रिड"
+    },
+    "options": {
+      "none": "कोई नहीं",
+      "cartesian": "कार्टेसियन",
+      "polar": "पोलर"
+    }
+  },
+  "scroll": {
+    "label": "स्क्रॉल xy",
+    "slots": {
+      "x": "एक्स",
+      "y": "वाई"
+    }
+  },
+  "left": {
+    "label": "बायाँ"
+  },
+  "right": {
+    "label": "दायाँ"
+  },
+  "width": {
+    "label": "चौड़ाई"
+  },
+  "height": {
+    "label": "ऊचाई"
+  }
+}

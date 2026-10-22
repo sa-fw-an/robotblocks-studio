@@ -1,0 +1,63 @@
+{
+  "settings": {
+    "background": {
+      "white": "সাদা",
+      "grey": "ধূসর",
+      "black": "কালো",
+      "red": "লাল",
+      "orange": "কমলা",
+      "yellow": "হলুদ",
+      "green": "সবুজ",
+      "blue": "নীল",
+      "purple": "বেগুনি"
+    }
+  },
+  "picker": {
+    "label": "রং",
+    "shade": "ছায়া",
+    "grey": "ধূসর",
+    "colors": {
+      "red": "লাল",
+      "orange": "কমলা",
+      "yellow": "হলুদ",
+      "green": "সবুজ",
+      "blue": "নীল",
+      "purple": "বেগুনি"
+    }
+  },
+  "set-background": {
+    "label": "পটভূমি",
+    "slots": {
+      "color": "রং"
+    }
+  },
+  "show-grid": {
+    "slots": {
+      "grid": "ঝাঁজরি"
+    },
+    "options": {
+      "none": "কোনটি",
+      "cartesian": "কার্টেসিয়ান",
+      "polar": "পোলার"
+    }
+  },
+  "scroll": {
+    "label": "xy স্ক্রোল করুন",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "left": {
+    "label": "বামে যাও"
+  },
+  "right": {
+    "label": "ডানে যাও"
+  },
+  "width": {
+    "label": "প্রস্থ"
+  },
+  "height": {
+    "label": "উচ্চতা"
+  }
+}

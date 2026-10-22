@@ -1,0 +1,63 @@
+{
+  "settings": {
+    "background": {
+      "white": "Morotĩ",
+      "grey": "Hungy",
+      "black": "Hũ",
+      "red": "Pytã",
+      "orange": "Narãha",
+      "yellow": "Sa'yju",
+      "green": "Hovy hũ",
+      "blue": "Hovy",
+      "purple": "Pytãũ"
+    }
+  },
+  "picker": {
+    "label": "Sa’y",
+    "shade": "ã",
+    "grey": "hungy",
+    "colors": {
+      "red": "pytã",
+      "orange": "narãha",
+      "yellow": "sa'yju",
+      "green": "hovy hũ",
+      "blue": "hovy",
+      "purple": "pytãũ"
+    }
+  },
+  "set-background": {
+    "label": "emyenyhe tendahesaperã",
+    "slots": {
+      "color": "sa’y"
+    }
+  },
+  "show-grid": {
+    "slots": {
+      "grid": "Kora'aty"
+    },
+    "options": {
+      "none": "avave",
+      "cartesian": "Cartesiano",
+      "polar": "polar rehegua"
+    }
+  },
+  "scroll": {
+    "label": "desplazamiento xy rehegua",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "left": {
+    "label": "asúpe"
+  },
+  "right": {
+    "label": "akatúa"
+  },
+  "width": {
+    "label": "ipekue"
+  },
+  "height": {
+    "label": "yvatekue"
+  }
+}

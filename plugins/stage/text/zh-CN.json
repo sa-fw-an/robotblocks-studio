@@ -1,0 +1,63 @@
+{
+  "settings": {
+    "background": {
+      "white": "白色",
+      "grey": "灰色",
+      "black": "黑色",
+      "red": "红色",
+      "orange": "橘色",
+      "yellow": "黄色",
+      "green": "绿色",
+      "blue": "蓝色",
+      "purple": "紫色"
+    }
+  },
+  "picker": {
+    "label": "顏色",
+    "shade": "形狀",
+    "grey": "灰色",
+    "colors": {
+      "red": "红色",
+      "orange": "橘色",
+      "yellow": "黄色",
+      "green": "绿色",
+      "blue": "蓝色",
+      "purple": "紫色"
+    }
+  },
+  "set-background": {
+    "label": "背景",
+    "slots": {
+      "color": "顏色"
+    }
+  },
+  "show-grid": {
+    "slots": {
+      "grid": "网格"
+    },
+    "options": {
+      "none": "无",
+      "cartesian": "笛卡爾",
+      "polar": "极坐标"
+    }
+  },
+  "scroll": {
+    "label": "滚动 xy 块标签",
+    "slots": {
+      "x": "X座標",
+      "y": "Y座標"
+    }
+  },
+  "left": {
+    "label": "左轉"
+  },
+  "right": {
+    "label": "右轉"
+  },
+  "width": {
+    "label": "宽度"
+  },
+  "height": {
+    "label": "高度"
+  }
+}

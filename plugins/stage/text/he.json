@@ -1,0 +1,63 @@
+{
+  "settings": {
+    "background": {
+      "white": "לָבָן",
+      "grey": "אפור",
+      "black": "שָׁחוֹר",
+      "red": "אָדוֹם",
+      "orange": "תפוז",
+      "yellow": "צָהוֹב",
+      "green": "יָרוֹק",
+      "blue": "כְּחוֹל",
+      "purple": "סָגוֹל"
+    }
+  },
+  "picker": {
+    "label": "צבע",
+    "shade": "גוון",
+    "grey": "אפור",
+    "colors": {
+      "red": "אָדוֹם",
+      "orange": "תפוז",
+      "yellow": "צָהוֹב",
+      "green": "יָרוֹק",
+      "blue": "כְּחוֹל",
+      "purple": "סָגוֹל"
+    }
+  },
+  "set-background": {
+    "label": "מלא מסך",
+    "slots": {
+      "color": "צבע"
+    }
+  },
+  "show-grid": {
+    "slots": {
+      "grid": "רֶשֶׁת"
+    },
+    "options": {
+      "none": "אף אחד",
+      "cartesian": "קרטזיאני",
+      "polar": "קוֹטבִי"
+    }
+  },
+  "scroll": {
+    "label": "גלול xy",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "left": {
+    "label": "שמאלה"
+  },
+  "right": {
+    "label": "ימינה"
+  },
+  "width": {
+    "label": "רוֹחַב"
+  },
+  "height": {
+    "label": "גוֹבַה"
+  }
+}

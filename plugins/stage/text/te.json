@@ -1,0 +1,63 @@
+{
+  "settings": {
+    "background": {
+      "white": "తెల్లని",
+      "grey": "రంగులు",
+      "black": "నలుపు",
+      "red": "ఎరుపు",
+      "orange": "ఆరంజ్",
+      "yellow": "పసుపు",
+      "green": "ఆకుపచ్చ",
+      "blue": "నీలం",
+      "purple": "నేరుపు"
+    }
+  },
+  "picker": {
+    "label": "రంగు",
+    "shade": "ఛాయ",
+    "grey": "రంగులు",
+    "colors": {
+      "red": "ఎరుపు",
+      "orange": "ఆరంజ్",
+      "yellow": "పసుపు",
+      "green": "ఆకుపచ్చ",
+      "blue": "నీలం",
+      "purple": "నేరుపు"
+    }
+  },
+  "set-background": {
+    "label": "బ్యాక్‌గ్రౌండ్",
+    "slots": {
+      "color": "రంగు"
+    }
+  },
+  "show-grid": {
+    "slots": {
+      "grid": "గ్రిడ్"
+    },
+    "options": {
+      "none": "ఏమిలేదు",
+      "cartesian": "కార్టీషియన్",
+      "polar": "పోలార్"
+    }
+  },
+  "scroll": {
+    "label": "స్క్రోల్ XY",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "left": {
+    "label": "లెఫ్ట్"
+  },
+  "right": {
+    "label": "రైట్"
+  },
+  "width": {
+    "label": "వెడల్పు"
+  },
+  "height": {
+    "label": "ఎత్తు"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "settings": {
+    "background": {
+      "white": "Beyaz",
+      "grey": "Gri",
+      "black": "Siyah",
+      "red": "Kırmızı",
+      "orange": "Turuncu",
+      "yellow": "Sarı",
+      "green": "Yeşil",
+      "blue": "Mavi",
+      "purple": "Mor"
+    }
+  },
+  "picker": {
+    "label": "Renk",
+    "shade": "gölge",
+    "grey": "gri",
+    "colors": {
+      "red": "kırmızı",
+      "orange": "turuncu",
+      "yellow": "sarı",
+      "green": "yeşil",
+      "blue": "mavi",
+      "purple": "mor"
+    }
+  },
+  "set-background": {
+    "label": "arka plan",
+    "slots": {
+      "color": "renk"
+    }
+  },
+  "show-grid": {
+    "slots": {
+      "grid": "Grid"
+    },
+    "options": {
+      "none": "none",
+      "cartesian": "Kartezyen",
+      "polar": "kutup"
+    }
+  },
+  "scroll": {
+    "label": "kaydırma xy",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "left": {
+    "label": "sol"
+  },
+  "right": {
+    "label": "sağ"
+  },
+  "width": {
+    "label": "genişlik"
+  },
+  "height": {
+    "label": "yükseklik"
+  }
+}
