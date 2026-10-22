@@ -15,12 +15,45 @@
   "blockText": "#FFFFFF",
   "minimumContrast": 4.5,
   "blocks": {
-    "logic.flow": { "fill": "#5D4037", "stroke": "#3E2723", "highlight": "#3E2723" },
-    "logic.action": { "fill": "#A65D00", "stroke": "#A64800", "highlight": "#A64800" },
-    "logic.boxes": { "fill": "#CF4900", "stroke": "#AC310B", "highlight": "#AC310B" },
-    "logic.number": { "fill": "#AD1457", "stroke": "#880E4F", "highlight": "#880E4F" },
-    "logic.boolean": { "fill": "#7B1FA2", "stroke": "#4A0072", "highlight": "#4A0072" },
-    "logic.extras": { "fill": "#424242", "stroke": "#212121", "highlight": "#212121" },
-    "drums.drum": { "fill": "#00838F", "stroke": "#005662", "highlight": "#005662" }
+    "logic.flow": {
+      "fill": "#5D4037",
+      "stroke": "#3E2723",
+      "highlight": "#3E2723"
+    },
+    "logic.action": {
+      "fill": "#A65D00",
+      "stroke": "#A64800",
+      "highlight": "#A64800"
+    },
+    "logic.boxes": {
+      "fill": "#CF4900",
+      "stroke": "#AC310B",
+      "highlight": "#AC310B"
+    },
+    "logic.number": {
+      "fill": "#AD1457",
+      "stroke": "#880E4F",
+      "highlight": "#880E4F"
+    },
+    "logic.boolean": {
+      "fill": "#7B1FA2",
+      "stroke": "#4A0072",
+      "highlight": "#4A0072"
+    },
+    "logic.extras": {
+      "fill": "#424242",
+      "stroke": "#212121",
+      "highlight": "#212121"
+    },
+    "drums.drum": {
+      "fill": "#00838F",
+      "stroke": "#005662",
+      "highlight": "#005662"
+    },
+    "stage.stage": {
+      "fill": "#3949AB",
+      "stroke": "#283593",
+      "highlight": "#283593"
+    }
   }
 }

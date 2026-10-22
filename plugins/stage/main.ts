@@ -1,3 +1,65 @@
 import { definePlugin } from '@rbs/plugin-api';
+import setBackgroundBlock from './blocks/set-background';
+import showGridBlock from './blocks/show-grid';
+import scrollBlock from './blocks/scroll';
+import leftBlock from './blocks/left';
+import rightBlock from './blocks/right';
+import topBlock from './blocks/top';
+import bottomBlock from './blocks/bottom';
+import widthBlock from './blocks/width';
+import heightBlock from './blocks/height';
+import { ColorPicker } from './color-picker';
+import { colorFromText, colorToText } from './color-reading';
+import colors from './colors';
+import { backgroundSetting, keepDrawingSetting } from './settings';
+import { findStage, resetStage, startStage } from './stage-booking';
+import { STAGE_HEIGHT, STAGE_WIDTH } from './stage-size';
+import { StageView } from './stage-view';
 
-export default definePlugin({});
+export default definePlugin({
+  blocks: [
+    setBackgroundBlock,
+    showGridBlock,
+    scrollBlock,
+    leftBlock,
+    rightBlock,
+    topBlock,
+    bottomBlock,
+    widthBlock,
+    heightBlock,
+  ],
+  palettes: [{ name: 'stage', color: 'stage' }],
+  colors,
+  valueTypes: [{ name: 'color', toText: colorToText }],
+  slotTypes: [
+    {
+      name: 'color',
+      holds: 'stage.color',
+      toText: colorToText,
+      fromText: colorFromText,
+      picker: ColorPicker,
+    },
+  ],
+  pieces: [
+    {
+      name: 'stage',
+      space: 'stage',
+      order: 100,
+      label: 'stage.title',
+      view: StageView,
+      aspectRatio: STAGE_WIDTH / STAGE_HEIGHT,
+    },
+  ],
+  settings: [keepDrawingSetting, backgroundSetting],
+  start(api) {
+    startStage(api);
+  },
+  run: {
+    reset(api, run) {
+      const stage = findStage(api);
+      // A headless run has no screen, so the stage books nothing in it (06 §16).
+      stage.isHeadless = run.isHeadless;
+      if (!run.isHeadless) resetStage(stage, api.settings.read(keepDrawingSetting));
+    },
+  },
+});

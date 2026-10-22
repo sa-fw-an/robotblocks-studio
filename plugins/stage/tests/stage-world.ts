@@ -1,0 +1,52 @@
+import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import type { BaseParts } from '@rbs/kernel';
+import type { PlainValue } from '@rbs/plugin-api';
+import contents from '../main';
+import info from '../plugin';
+import { findStage } from '../stage-booking';
+import type { StageBlocksService } from '../stage-booking';
+
+/** One `api.time.bookVisual` call: the run time and the change to show then. */
+type Booking = { at: number; show: () => void };
+
+function makeBase(settings: Record<string, PlainValue>, bookings: Booking[]): BaseParts {
+  const standIns = makeBaseStandIns();
+  return {
+    ...standIns,
+    readSetting: (fullName, setting) => settings[fullName] ?? setting.default,
+    findText: (fullKey) => fullKey,
+    time: {
+      ...standIns.time,
+      bookVisual: (at, show) => {
+        bookings.push({ at, show });
+      },
+    },
+  };
+}
+
+/** Starts the stage plugin alone, with a fake clock that records every booking instead of showing it. */
+export async function startStageWorld(settings: Record<string, PlainValue> = {}) {
+  const bookings: Booking[] = [];
+  const kernel = await startPlugins({
+    catalog: [{ info, load: () => Promise.resolve(contents) }],
+    chosen: [info.name],
+    base: makeBase(settings, bookings),
+    reportError: (error) => {
+      throw error;
+    },
+  });
+  const api = kernel.apiFor(info.name);
+  return {
+    api,
+    bookings,
+    stage: findStage(api),
+    service: api.services.get<StageBlocksService>('stage'),
+    // Shows every booking made so far, as the engine does once they are due.
+    showBooked: () => {
+      for (const booking of bookings.splice(0)) booking.show();
+    },
+    playAgain: (isHeadless = false) => {
+      contents.run?.reset?.(api, { isHeadless });
+    },
+  };
+}

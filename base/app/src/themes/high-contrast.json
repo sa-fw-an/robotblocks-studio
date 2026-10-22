@@ -15,12 +15,45 @@
   "blockText": "#000000",
   "minimumContrast": 7,
   "blocks": {
-    "logic.flow": { "fill": "#FFFF00", "stroke": "#CCCC00", "highlight": "#CCCC00" },
-    "logic.action": { "fill": "#FFFF00", "stroke": "#CCCC00", "highlight": "#CCCC00" },
-    "logic.boxes": { "fill": "#FFFF00", "stroke": "#CCCC00", "highlight": "#CCCC00" },
-    "logic.number": { "fill": "#FF29FF", "stroke": "#FF8CFF", "highlight": "#FFB3FF" },
-    "logic.boolean": { "fill": "#FF29FF", "stroke": "#FF8CFF", "highlight": "#FFB3FF" },
-    "logic.extras": { "fill": "#FFFFFF", "stroke": "#CCCCCC", "highlight": "#CCCCCC" },
-    "drums.drum": { "fill": "#00FFFF", "stroke": "#00CCCC", "highlight": "#00CCCC" }
+    "logic.flow": {
+      "fill": "#FFFF00",
+      "stroke": "#CCCC00",
+      "highlight": "#CCCC00"
+    },
+    "logic.action": {
+      "fill": "#FFFF00",
+      "stroke": "#CCCC00",
+      "highlight": "#CCCC00"
+    },
+    "logic.boxes": {
+      "fill": "#FFFF00",
+      "stroke": "#CCCC00",
+      "highlight": "#CCCC00"
+    },
+    "logic.number": {
+      "fill": "#FF29FF",
+      "stroke": "#FF8CFF",
+      "highlight": "#FFB3FF"
+    },
+    "logic.boolean": {
+      "fill": "#FF29FF",
+      "stroke": "#FF8CFF",
+      "highlight": "#FFB3FF"
+    },
+    "logic.extras": {
+      "fill": "#FFFFFF",
+      "stroke": "#CCCCCC",
+      "highlight": "#CCCCCC"
+    },
+    "drums.drum": {
+      "fill": "#00FFFF",
+      "stroke": "#00CCCC",
+      "highlight": "#00CCCC"
+    },
+    "stage.stage": {
+      "fill": "#FF29FF",
+      "stroke": "#FF8CFF",
+      "highlight": "#FFB3FF"
+    }
   }
 }
