@@ -1,0 +1,27 @@
+{
+  "title": "Music Keyboard",
+  "description": "Play notes on piano keys, on the computer keys or on a MIDI keyboard, and record them into note blocks.",
+  "music-keyboard": {
+    "label": "music keyboard",
+    "help": "Click to open the Music Keyboard: play notes and record them into note blocks."
+  },
+  "play": "Play",
+  "stop": "Stop",
+  "clear": "Clear",
+  "makeBlocks": "Make blocks",
+  "octaveDown": "Octave down",
+  "octaveUp": "Octave up",
+  "tempo": "Tempo (beats per minute)",
+  "keys": "Piano keys",
+  "recorded": "Recorded notes",
+  "rest": "rest",
+  "hint": "Play the keys to record notes. The computer keys A to ; and W to P play them too.",
+  "midi": {
+    "ready": "Connect MIDI",
+    "connected": "MIDI connected",
+    "unavailable": "No MIDI keyboard found"
+  },
+  "steps": {
+    "makeNotes": "Make note blocks"
+  }
+}
