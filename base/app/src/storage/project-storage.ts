@@ -37,6 +37,8 @@ export type ProjectStorage = {
   deleteProject(id: string): Promise<void>;
   saveToFile(untitled: string): Promise<{ fileName: string; bytes: Uint8Array }>;
   openFromFile(bytes: Uint8Array, choose: ChooseForSameProject): Promise<OpenProblem[]>;
+  /** Opens a copy of an example as a new project in My Projects, so the example never changes. */
+  openExample(projectText: string): Promise<OpenProblem[]>;
   exportAll(): Promise<Uint8Array>;
   importBackup(bytes: Uint8Array, choose: ChooseForSameProject): Promise<void>;
   /** Hashes of the assets stored in this browser, for `pasteFragment` (05 §10). */
@@ -133,6 +135,16 @@ async function openFromFile(
   return problems;
 }
 
+// The copy gets a new id and today's date, so it is a project of its own.
+async function openExample(running: Running, projectText: string): Promise<OpenProblem[]> {
+  const now = new Date().toISOString();
+  const withId = store.withField(projectText, 'id', newProjectId());
+  const copyText = store.withField(store.withField(withId, 'created', now), 'modified', now);
+  const problems = await openText(running, copyText);
+  await running.database.write(store.projectWrites(running.program.save()));
+  return problems;
+}
+
 // The open project is saved first, and opened again if the backup replaced it, so autosave can't write the old copy back.
 async function importBackupOver(
   running: Running,
@@ -163,6 +175,7 @@ export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage 
     deleteProject: (id) => deleteProject(running, id),
     saveToFile: (untitled) => saveToFile(running, untitled),
     openFromFile: (bytes, choose) => openFromFile(running, bytes, choose),
+    openExample: (projectText) => openExample(running, projectText),
     exportAll: async () => {
       await autosave.flush();
       return exportAll(parts.database);
