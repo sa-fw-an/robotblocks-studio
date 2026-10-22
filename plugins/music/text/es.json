@@ -16,7 +16,6 @@
     "notPitch": "'{value}' no es una altura. Prueba un nombre y una octava, como sol 4 o G4.",
     "notInstrument": "'{value}' no es un instrumento.",
     "noAction": "No hay ninguna acción llamada '{name}'.",
-    "swingTooLong": "El swing debe ser más corto que la figura a la que da swing.",
     "notTemperament": "'{value}' no es un temperamento que este bloque pueda usar. Uno personalizado necesita razones como 1/1 9/8 5/4 en el ajuste de temperamento personalizado.",
     "notChoice": "'{value}' no es una de las opciones de este bloque."
   },
