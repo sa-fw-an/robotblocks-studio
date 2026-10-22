@@ -64,3 +64,18 @@ test('OK commits the text in the middle of the wheel', () => {
   fireEvent.click(screen.getByRole('button', { name: 'OK' }));
   expect(calls.commits).toEqual(['do 5']);
 });
+
+test('the wheel is drawn in a view box, so it shrinks to fit a narrow screen', () => {
+  renderPicker(NameAndOctave);
+  const wheel = screen.getByRole('group', { name: 'name and octave' });
+  expect(wheel.querySelector('svg')?.getAttribute('viewBox')).toBe('0 0 392 392');
+  expect(wheel.querySelector('svg')?.getAttribute('width')).toBe('100%');
+});
+
+test('the picked wedge and its word take the picked look from the theme', () => {
+  renderPicker(NameAndOctave);
+  const picked = screen.getByRole('radio', { name: 'do' });
+  expect(picked.getAttribute('class')).toBe('rbs-wheel-wedge');
+  expect(picked.getAttribute('fill')).toBeNull();
+  expect(picked.nextElementSibling?.getAttribute('class')).toBe('rbs-wheel-word is-picked');
+});

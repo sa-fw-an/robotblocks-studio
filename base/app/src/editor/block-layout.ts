@@ -64,7 +64,8 @@ function measureBody(layout: Layout, { form, look, label }: Reading): number {
   const mouthLabels = Object.values(look?.text.mouths ?? {});
   const mouthWidth = widest(layout, mouthLabels, BLOCK_FONT_SIZE) + 2 * TEXT_PADDING;
   const plug = form.shape === 'value' || form.shape === 'yes-no' ? PLUG_WIDTH : 0;
-  return plug + Math.max(MIN_BODY_WIDTH, labelWidth, mouthWidth);
+  // Whole px keep the right edge and the slots on the pixel grid (04 §9.1).
+  return plug + Math.ceil(Math.max(MIN_BODY_WIDTH, labelWidth, mouthWidth));
 }
 
 // Each mouth grows with the stack inside it; with two or more, each has its own label row (08 §4.2).
@@ -74,7 +75,8 @@ function layoutMouths(layout: Layout, { block, form, look }: Reading, place: Pla
   for (const mouth of form.mouths) {
     const label = look?.text.mouths[mouth];
     const labelY = column.bottom;
-    if (label !== undefined) column.bottom += ROW_HEIGHT;
+    // A mouth below another always has its own row, so the bar between them has room for its corners.
+    if (label !== undefined || column.places.length > 0) column.bottom += ROW_HEIGHT;
     const inner = layoutChain(layout, block.inside?.[mouth], { ...innerPlace, y: column.bottom });
     // An empty mouth keeps a minimum height, so there is a place to drop (08 §4.2).
     const height = Math.max(ROW_HEIGHT, inner.height);

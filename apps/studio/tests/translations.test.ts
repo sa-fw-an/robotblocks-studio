@@ -1,0 +1,81 @@
+import { BASE_LANGUAGES } from '@rbs/app';
+import { isPlainObject } from '@rbs/plugin-api';
+import type { PlainObject } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+
+// Every words file: each plugin's, the base's and the preset cards' (09 §9.1).
+const WORDS_FILES = import.meta.glob<PlainObject>(
+  ['../../../plugins/*/text/*.json', '../../../base/app/text/*.json', '../src/presets/text/*.json'],
+  { eager: true, import: 'default' },
+);
+
+const MARK = /\{\w+\}/g;
+
+type Translation = { path: string; words: PlainObject; english: PlainObject };
+
+function listTranslations(): Translation[] {
+  return Object.entries(WORDS_FILES)
+    .filter(([path]) => !path.endsWith('/en.json'))
+    .map(([path, words]) => {
+      const english = WORDS_FILES[path.replace(/[^/]+\.json$/, 'en.json')] ?? {};
+      return { path, words, english };
+    });
+}
+
+// Each words entry as its full key and its words, like `repeat.slots.times` → `veces`.
+function listEntries(words: PlainObject, prefix = ''): [string, string][] {
+  return Object.entries(words).flatMap(([key, value]): [string, string][] => {
+    if (typeof value === 'string') return [[`${prefix}${key}`, value]];
+    return isPlainObject(value) ? listEntries(value, `${prefix}${key}.`) : [];
+  });
+}
+
+function marksOf(words: string | undefined): string[] {
+  return [...(words ?? '').matchAll(MARK)].map((found) => found[0]).toSorted();
+}
+
+const translations = listTranslations();
+
+test.each(translations)('$path has only keys that English has', (translation) => {
+  const englishKeys = new Set(listEntries(translation.english).map(([key]) => key));
+  const extraKeys = listEntries(translation.words)
+    .map(([key]) => key)
+    .filter((key) => !englishKeys.has(key));
+
+  expect(extraKeys).toEqual([]);
+});
+
+test.each(translations)('$path keeps every {mark} of the English words', (translation) => {
+  const english = new Map(listEntries(translation.english));
+  const changed = listEntries(translation.words)
+    .filter(([key, words]) => marksOf(words).join() !== marksOf(english.get(key)).join())
+    .map(([key]) => key);
+
+  expect(changed).toEqual([]);
+});
+
+// 09 §9.4: "A translation must give a name for every slot; tests check this."
+test.each(translations)('$path names every slot of each block it labels', (translation) => {
+  const unnamed: string[] = [];
+  for (const [block, entry] of Object.entries(translation.words)) {
+    const englishEntry = translation.english[block];
+    if (!isPlainObject(entry) || !isPlainObject(englishEntry) || entry.label === undefined)
+      continue;
+    const slots = isPlainObject(entry.slots) ? entry.slots : {};
+    const wanted = isPlainObject(englishEntry.slots) ? Object.keys(englishEntry.slots) : [];
+    unnamed.push(...wanted.filter((slot) => !(slot in slots)).map((slot) => `${block}.${slot}`));
+  }
+
+  expect(unnamed).toEqual([]);
+});
+
+test('every plugin carries a words file for each language the base offers', () => {
+  const englishFiles = Object.keys(WORDS_FILES).filter((path) => path.endsWith('/en.json'));
+  const missing = englishFiles.flatMap((path) =>
+    Object.keys(BASE_LANGUAGES)
+      .map((language) => path.replace(/en\.json$/, `${language}.json`))
+      .filter((languagePath) => !(languagePath in WORDS_FILES)),
+  );
+
+  expect(missing).toEqual([]);
+});

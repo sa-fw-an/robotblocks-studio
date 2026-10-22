@@ -1,18 +1,24 @@
-// v3's block sizes: worked out in units, shown at 1.5 times (04 §9.1). Every size here is in screen px at 100%.
-const UNIT = 1.5;
+// v3's block sizes in units, shown at 1.5 times and rounded to whole px (04 §9.1).
+// Whole px keep every edge on the pixel grid, so outlines stay crisp on any screen.
 
-export const ROW_HEIGHT = 21 * UNIT;
-export const CORNER_RADIUS = 4 * UNIT;
-export const NOTCH_X = 8.5 * UNIT;
-export const NOTCH_WIDTH = 10 * UNIT;
-export const NOTCH_DEPTH = 2 * UNIT;
-export const ARM_WIDTH = 8 * UNIT;
-export const PLUG_WIDTH = 8 * UNIT;
-export const PLUG_HEIGHT = 10 * UNIT;
-export const NOSE_RADIUS = 8 * UNIT;
-export const FOOT_HEIGHT = 14 * UNIT;
-export const START_CAP_HEIGHT = 6 * UNIT;
-export const END_POINT_DEPTH = 4 * UNIT;
+export const ROW_HEIGHT = 32;
+export const CORNER_RADIUS = 6;
+export const MOUTH_CORNER_RADIUS = 8;
+export const NOTCH_X = 13;
+export const NOTCH_WIDTH = 15;
+export const NOTCH_DEPTH = 3;
+export const ARM_WIDTH = 12;
+export const FOOT_WIDTH = 52;
+export const FOOT_HEIGHT = 21;
+export const START_CAP_HEIGHT = 9;
+export const END_POINT_DEPTH = 6;
+
+// A Value's plug is a T: a neck, then a wider head. A slot's socket has the same shape (04 §9.1).
+export const PLUG_WIDTH = 12;
+export const PLUG_NECK_WIDTH = 6;
+export const PLUG_NECK_HEIGHT = 6;
+export const PLUG_HEAD_HEIGHT = 16;
+export const NOSE_RADIUS = 12;
 
 export const BLOCK_FONT_SIZE = 15;
 export const SLOT_NAME_FONT_SIZE = 10;

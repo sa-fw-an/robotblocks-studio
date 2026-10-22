@@ -2,11 +2,12 @@ import { useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent as ReactPointerEvent } from 'react';
 import { useStore } from 'zustand';
 import { useStartAdding } from '../access/access-hooks';
+import { keyAsLeftToRight } from '../reading-direction';
 import type { Spot } from '../spots';
 import type { BlockEditor } from './block-editor';
 import { BlockPicture } from './block-parts';
 import { makeNewBlock } from './block-steps';
-import { cancelDrag, endDrag, moveDrag, startDrag } from './drag-control';
+import { cancelDrag, endDrag, findGrab, moveDrag, startDrag } from './drag-control';
 import { makeMoveStep } from './move-step';
 import type { StackLayout } from './layout-types';
 import type { MovingBlocks } from './moving-blocks';
@@ -41,10 +42,8 @@ function pressPaletteBlock(
   onDragStart: () => void,
 ): void {
   if (event.button !== 0) return;
-  const rect = event.currentTarget.getBoundingClientRect();
   // The grab is in world px, and the palette draws blocks at the block size (09 §8.1).
-  const scale = editor.workspace.getState().blockScale;
-  const grab = { x: (event.clientX - rect.left) / scale, y: (event.clientY - rect.top) / scale };
+  const grab = findGrab(event, editor.workspace.getState().blockScale);
   followPress(event, {
     onTap: () => undefined,
     onLongPress: () => undefined,
@@ -161,7 +160,7 @@ export function PaletteBlockList({ editor, blocks, label }: PaletteBlockListProp
   const [focusIndex, setFocusIndex] = useState(0);
   const list = useRef<HTMLUListElement>(null);
   function moveFocus(event: KeyboardEvent): void {
-    const next = findNextIndex(event.key, focusIndex, blocks.length);
+    const next = findNextIndex(keyAsLeftToRight(event), focusIndex, blocks.length);
     if (next === undefined) return;
     event.preventDefault();
     setFocusIndex(next);

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp, openFile } from './app-page';
+import { openApp, openFile, pickPreset } from './app-page';
 import {
   countDrawnPixels,
   openTestProject,
@@ -17,12 +17,6 @@ const WAIT_THEN_DRAW = new URL('../tests/projects/wait-then-draw.json', import.m
 const NO_TURTLE = -1;
 // Enough presses of Step for both turtles to reach their first `forward`.
 const MOST_STEPS = 20;
-
-async function chooseWelcomePreset(page: Page, preset: string): Promise<void> {
-  const welcome = page.getByRole('region', { name: 'Who is using RobotBlocks Studio today?' });
-  await welcome.getByRole('button', { name: new RegExp(`^${preset}`) }).click();
-  await expect(welcome).toHaveCount(0);
-}
 
 // The same project with "keep drawing" on: the Settings screen only shows project settings for now.
 async function openWithKeepDrawing(page: Page): Promise<void> {
@@ -42,7 +36,7 @@ async function openWithKeepDrawing(page: Page): Promise<void> {
 
 async function openArtSquares(page: Page): Promise<void> {
   await openApp(page);
-  await chooseWelcomePreset(page, 'Art');
+  await pickPreset(page, 'Art');
   await openTestProject(page, 'two-squares.json');
 }
 
@@ -60,7 +54,7 @@ test('Stop and re-run: turtles go home; drawing clears unless "keep drawing" is 
   page,
 }) => {
   await openApp(page);
-  await chooseWelcomePreset(page, 'Art');
+  await pickPreset(page, 'Art');
   // The project waits 1.5 s before it draws, so each new run is seen before it draws again.
   await openTestProject(page, 'wait-then-draw.json');
   const play = page.getByRole('button', { name: 'Play' });

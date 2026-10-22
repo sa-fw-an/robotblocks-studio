@@ -11,7 +11,7 @@
   min-width: 15rem;
   background: var(--ui-panel);
   border: 1px solid var(--ui-border);
-  border-radius: 0.75rem;
+  border-radius: var(--rbs-radius-panel);
   overflow: hidden;
 }
 
@@ -33,7 +33,7 @@
 .rbs-stage-title {
   margin: 0;
   padding: 0.25rem;
-  border-radius: 0.25rem;
+  border-radius: var(--rbs-radius-badge);
   font-size: 1rem;
   white-space: nowrap;
 }
@@ -68,7 +68,7 @@
 /* The resize corner is a full touch target; only a small mark of it shows (09 §8.1). */
 .rbs-stage-resize {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
   width: var(--rbs-touch);
   height: var(--rbs-touch);
@@ -76,14 +76,18 @@
   touch-action: none;
 }
 
+[dir='rtl'] .rbs-stage-resize {
+  cursor: nesw-resize;
+}
+
 .rbs-stage-resize::after {
   content: '';
   position: absolute;
-  right: 0.375rem;
+  inset-inline-end: 0.375rem;
   bottom: 0.375rem;
   width: 0.625rem;
   height: 0.625rem;
-  border-right: 2px solid var(--ui-muted);
+  border-inline-end: 2px solid var(--ui-muted);
   border-bottom: 2px solid var(--ui-muted);
 }
 
@@ -135,7 +139,7 @@
   min-height: var(--rbs-touch);
   padding: 0 1rem;
   border: 1px solid var(--ui-border);
-  border-radius: 0.5rem;
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
   font-weight: 600;
   cursor: pointer;

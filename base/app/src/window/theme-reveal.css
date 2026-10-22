@@ -1,0 +1,55 @@
+/* The theme reveal: a circle grows from the theme control, or shrinks into it (theme-reveal.ts). */
+
+:root {
+  --rbs-reveal-time: 620ms;
+  --rbs-reveal-ease: cubic-bezier(0.33, 0, 0.2, 1);
+}
+
+:root.rbs-theme-expand::view-transition-old(root),
+:root.rbs-theme-expand::view-transition-new(root),
+:root.rbs-theme-contract::view-transition-old(root),
+:root.rbs-theme-contract::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* The reveal takes its picture one frame after the swap; a colour still fading then would freeze and jump. */
+:root.rbs-theme-expand *,
+:root.rbs-theme-expand *::before,
+:root.rbs-theme-expand *::after,
+:root.rbs-theme-contract *,
+:root.rbs-theme-contract *::before,
+:root.rbs-theme-contract *::after {
+  transition: none !important;
+  animation-play-state: paused !important;
+}
+
+:root.rbs-theme-expand::view-transition-new(root) {
+  z-index: 2;
+  animation: rbs-reveal-grow var(--rbs-reveal-time) var(--rbs-reveal-ease) forwards;
+}
+
+:root.rbs-theme-contract::view-transition-old(root) {
+  z-index: 2;
+  animation: rbs-reveal-shrink var(--rbs-reveal-time) var(--rbs-reveal-ease) forwards;
+}
+
+@keyframes rbs-reveal-grow {
+  from {
+    clip-path: circle(0 at var(--rbs-reveal-x) var(--rbs-reveal-y));
+  }
+
+  to {
+    clip-path: circle(var(--rbs-reveal-radius) at var(--rbs-reveal-x) var(--rbs-reveal-y));
+  }
+}
+
+@keyframes rbs-reveal-shrink {
+  from {
+    clip-path: circle(var(--rbs-reveal-radius) at var(--rbs-reveal-x) var(--rbs-reveal-y));
+  }
+
+  to {
+    clip-path: circle(0 at var(--rbs-reveal-x) var(--rbs-reveal-y));
+  }
+}

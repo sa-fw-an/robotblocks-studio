@@ -24,11 +24,18 @@ function findEnglish(fullKey: string): string {
 }
 
 /** Starts drums with only its needs: a fake `sound` service, and an empty `music`. */
-export async function startDrums(drumSlotValues: PlainValue[] = []) {
+export async function startDrums(
+  drumSlotValues: PlainValue[] = [],
+  dropdownValues: PlainValue[] = [],
+) {
   const { sound, record } = makeFakeSound();
   const base = makeBaseStandIns();
   base.findText = findEnglish;
-  base.program.findSlotValues = (slotType) => (slotType === 'drums.drum' ? drumSlotValues : []);
+  const slotValues: Record<string, PlainValue[]> = {
+    'drums.drum': drumSlotValues,
+    dropdown: dropdownValues,
+  };
+  base.program.findSlotValues = (slotType) => slotValues[slotType] ?? [];
   // The clock reads 10 s and run time 0 was at clock time 4, so "now" is run time 6.
   base.time = { ...base.time, now: () => 10, toClockTime: (runTime) => runTime + 4 };
   const kernel = await startPlugins({
