@@ -96,11 +96,7 @@ async function openMyProjectsAndSettings(page: Page): Promise<void> {
 
 for (const phone of PHONES) {
   test.describe(`${phone.name} phone, ${phone.width} × ${phone.height}`, () => {
-    test.use({
-      viewport: { width: phone.width, height: phone.height },
-      hasTouch: true,
-      isMobile: true,
-    });
+    test.use({ viewport: phone, hasTouch: true, isMobile: true });
 
     test(`${DONE_WHEN} Build a program by touch, edit a value in a bottom sheet, run it and see the stage`, async ({
       page,

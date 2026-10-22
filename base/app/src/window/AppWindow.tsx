@@ -143,6 +143,15 @@ function phoneViews(hasStage: boolean): PhoneView[] {
   return hasStage ? ['blocks', 'stage', 'panels'] : ['blocks', 'panels'];
 }
 
+// The phone CSS reads which tab shows and whether the palette drawer is open from these (09 §4).
+function phoneAttributes(isPhone: boolean, phone: { view: PhoneView; isPaletteOpen: boolean }) {
+  if (!isPhone) return {};
+  return {
+    'data-phone-view': phone.view,
+    'data-palettes': phone.isPaletteOpen ? 'open' : undefined,
+  };
+}
+
 /** The whole window: its nine named spaces, filled by the base, the editor and the plugins' pieces (09 §3). */
 export function AppWindow(props: AppWindowProps): ReactNode {
   const { kernel, findText } = props;
@@ -161,12 +170,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
   );
 
   return (
-    <div
-      ref={rootRef}
-      className="rbs-window"
-      data-phone-view={isPhone ? phone.view : undefined}
-      data-palettes={isPhone && phone.isPaletteOpen ? 'open' : undefined}
-    >
+    <div ref={rootRef} className="rbs-window" {...phoneAttributes(isPhone, phone)}>
       <SkipLinks findText={findText} hasStage={hasStage} />
       {props.notices}
       <Toolbar
