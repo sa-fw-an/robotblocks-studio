@@ -179,16 +179,15 @@ function* asGenerator<Result>(result: RunResult<Result>): MayPause<Result> {
   return result;
 }
 
-/** Runs one block with these slot values inside a run, for use inside a mouth. */
+/** Runs one block with these slot values inside a run, for use inside a mouth, and gives back its result. */
 export function* runInside(
   block: BlockDefinition,
   ctx: BlockCtx,
   slots: AnySlotValues = {},
-): MayPause<Signal | undefined> {
+): MayPause<unknown> {
   if (block.shape === 'start' || block.run === undefined)
     throw new Error(`${block.name} has no run`);
-  const result: unknown = yield* asGenerator<unknown>(block.run(ctx, slots));
-  return typeof result === 'string' ? result : undefined;
+  return yield* asGenerator<unknown>(block.run(ctx, slots));
 }
 
 /** A mouth that runs these blocks one after another. */
