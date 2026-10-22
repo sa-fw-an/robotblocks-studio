@@ -73,6 +73,8 @@
   "window": {
     "languageName": "English",
     "direction": "ltr",
+    "pseudoReversedName": "English, words reversed (test)",
+    "pseudoRightToLeftName": "English, right to left (test)",
     "phoneMessage": "Works best on a bigger screen",
     "skipToBlocks": "Skip to blocks",
     "skipToStage": "Skip to stage",
