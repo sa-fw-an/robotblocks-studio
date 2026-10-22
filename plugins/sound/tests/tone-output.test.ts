@@ -1,4 +1,4 @@
-import { expect, test, vi } from 'vitest';
+import { beforeEach, expect, test, vi } from 'vitest';
 import { makeToneOutput } from '../tone-output';
 
 // A stand-in for Tone's one shared audio context: it keeps its statechange listeners.
@@ -13,18 +13,46 @@ const toneContext = vi.hoisted(() => {
   };
 });
 
-vi.mock('tone', () => ({
-  getContext: () => toneContext,
-  start: () => Promise.resolve(),
-  Gain: class {
-    toDestination() {
-      return this;
-    }
-    dispose() {
-      return this;
-    }
-  },
-}));
+// How Tone's parts were wired, and which files were fetched.
+const heard = vi.hoisted(() => ({ wiring: [] as string[], fetched: [] as string[] }));
+
+vi.mock('tone', () => {
+  function standIn(name: string) {
+    return class {
+      name = name;
+      constructor(...args: unknown[]) {
+        heard.wiring.push(`new ${name} ${JSON.stringify(args)}`);
+      }
+      connect(next: { name: string }) {
+        heard.wiring.push(`${name} -> ${next.name}`);
+        return this;
+      }
+      toDestination() {
+        heard.wiring.push(`${name} -> speakers`);
+        return this;
+      }
+      dispose() {
+        return this;
+      }
+    };
+  }
+  const fromUrl = (url: string) => {
+    heard.fetched.push(url);
+    return url === 'missing.mp3' ? Promise.reject(new Error('404')) : Promise.resolve({});
+  };
+  return {
+    getContext: () => toneContext,
+    start: () => Promise.resolve(),
+    Gain: standIn('Gain'),
+    Limiter: standIn('Limiter'),
+    ToneAudioBuffer: { fromUrl },
+  };
+});
+
+beforeEach(() => {
+  heard.wiring.length = 0;
+  heard.fetched.length = 0;
+});
 
 test("letting go of the output stops listening to Tone's audio context", () => {
   const output = makeToneOutput();
@@ -34,4 +62,30 @@ test("letting go of the output stops listening to Tone's audio context", () => {
   output.dispose();
 
   expect(toneContext.listeners.size).toBe(0);
+});
+
+test('every sound reaches the speakers through the master volume, then a gentle limiter', () => {
+  makeToneOutput();
+
+  expect(heard.wiring).toEqual([
+    'new Limiter [-3]',
+    'Limiter -> speakers',
+    'new Gain [1]',
+    'Gain -> Limiter',
+  ]);
+});
+
+test('a recording is fetched once, then kept', async () => {
+  const output = makeToneOutput();
+
+  await output.loadSample('piano.mp3');
+  await output.loadSample('piano.mp3');
+
+  expect(heard.fetched).toEqual(['piano.mp3']);
+});
+
+test('a recording that cannot be fetched fails to load', async () => {
+  const output = makeToneOutput();
+
+  await expect(output.loadSample('missing.mp3')).rejects.toThrow('404');
 });

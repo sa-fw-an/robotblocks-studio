@@ -1,4 +1,4 @@
-import { Gain, getContext, start, ToneAudioBuffer } from 'tone';
+import { Gain, getContext, Limiter, start, ToneAudioBuffer } from 'tone';
 import type { SoundOutput, VoiceRequest } from './sound-output';
 import { startSampleVoice } from './tone-samples';
 import { startSynthVoice } from './tone-synths';
@@ -12,6 +12,8 @@ const STEAL_FADE_SECONDS = 0.01;
 // A voice is let go a little after its fade-out ends, so it is silent by then.
 const LET_GO_MARGIN_SECONDS = 0.1;
 const MILLISECONDS_PER_SECOND = 1000;
+// Improved over v3: a gentle limiter at the end, so many loud voices together never clip and crackle.
+const LIMIT_DECIBELS = -3;
 
 function waitSeconds(seconds: number): Promise<void> {
   return new Promise((resolve) => {
@@ -47,6 +49,7 @@ async function unlockSound(): Promise<boolean> {
 // Every sound goes through one master volume, so Stop can fade them all at once (07 §12.3).
 type ToneVoices = {
   master: Gain;
+  limiter: Limiter;
   playing: Map<number, ToneVoice>;
   nextVoice: number;
   // Decoded recordings by address. They stay in memory once loaded (07 §10.3).
@@ -100,15 +103,18 @@ function silenceVoices({ master, playing }: ToneVoices, fadeSeconds: number): Pr
   });
 }
 
-function disposeVoices({ master, playing }: ToneVoices): void {
+function disposeVoices({ master, limiter, playing }: ToneVoices): void {
   for (const voice of playing.values()) disposeToneVoice(voice);
   playing.clear();
   master.dispose();
+  limiter.dispose();
 }
 
 export function makeToneOutput(): SoundOutput {
+  const limiter = new Limiter(LIMIT_DECIBELS).toDestination();
   const voices: ToneVoices = {
-    master: new Gain(1).toDestination(),
+    master: new Gain(1).connect(limiter),
+    limiter,
     playing: new Map(),
     nextVoice: 0,
     recordings: new Map(),
