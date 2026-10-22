@@ -19,4 +19,10 @@ export type EditorActions = {
   deleteBlock(block: BlockId): void;
   openBlockMenu(block: BlockId): void;
   focusPalettes(): void;
+  /** Opens a block's help from its plugin's text (09 §11.1). */
+  showHelp(block: BlockId): void;
+  /** Copies a block and the blocks below it to the clipboard, then deletes them as one edit step (08 §8). */
+  cutBlocks(block: BlockId): void;
+  /** Copies a block and the blocks below it as a new stack beside it. Gives back the copy's top block (08 §8). */
+  duplicateBlocks(block: BlockId): Promise<BlockId | undefined>;
 };

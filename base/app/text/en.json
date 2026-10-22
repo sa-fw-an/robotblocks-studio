@@ -67,6 +67,7 @@
     "notMoved": "{block} stayed where it was",
     "moveCancelled": "Move cancelled",
     "deleted": "Deleted {block}",
+    "cut": "Cut {block}",
     "failed": "Problem in {block}: {problem}",
     "undid": "Undid: {label}",
     "redid": "Redid: {label}"

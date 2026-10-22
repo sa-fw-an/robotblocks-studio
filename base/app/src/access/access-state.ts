@@ -7,6 +7,7 @@ import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import type { Spot } from '../spots';
 import type { Announcer } from './announcer';
+import { mapPlaces } from './block-places';
 import type { BlockPlace } from './block-places';
 import type { BlockTree } from './block-tree';
 import type { LookUp, Reading } from './block-words';
@@ -41,4 +42,27 @@ export type AccessState = AccessParts & {
 
 export function makeMoveStore(): MoveStore {
   return createStore<{ move: KeyboardMove | undefined }>()(() => ({ move: undefined }));
+}
+
+/** The parts with the project as it is now: its places, tree and words (see `AccessState`). */
+export function makeAccessState(
+  parts: AccessParts,
+  project: Project,
+  moveStore: MoveStore,
+): AccessState {
+  const findBlock = (fullName: string) => parts.lookUp(fullName)?.definition;
+  const places = mapPlaces(project, findBlock);
+  return {
+    ...parts,
+    project,
+    places,
+    moveStore,
+    tree: { project, places, findBlock },
+    reading: {
+      project,
+      findText: parts.findText,
+      lookUp: parts.lookUp,
+      findSlotType: parts.findSlotType,
+    },
+  };
 }

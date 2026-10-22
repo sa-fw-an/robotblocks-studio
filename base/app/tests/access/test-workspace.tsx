@@ -82,15 +82,9 @@ function Workspace({ source, paletteLabel }: { source: ProjectSource; paletteLab
   );
 }
 
-/** Draws a project with the keyboard layer around it, with fake edit rules and actions. */
-export async function renderWorkspace(project?: Project) {
-  const sea = await startSeaProject(project);
-  const source = connectProgram(sea.program, sea.kernel.messages);
-  const view = makeEditorView();
-  const announcer = makeAnnouncer();
-  const rules = makeFakeRules();
-  const ran: BlockId[] = [];
-  const actions = {
+// Runs are recorded, and deletes are real edit steps.
+function makeFakeActions(source: ProjectSource, ran: BlockId[]) {
+  return {
     runStack: (top: BlockId) => ran.push(top),
     deleteBlock: (block: BlockId) => {
       source.apply(makeFakeDeleteStep(source.read(), block));
@@ -99,7 +93,22 @@ export async function renderWorkspace(project?: Project) {
     focusPalettes: () => {
       screen.getByRole('button', { name: 'swim' }).focus();
     },
+    // The editor's own tests check help, cut and duplicate with the real editor.
+    showHelp: () => undefined,
+    cutBlocks: () => undefined,
+    duplicateBlocks: () => Promise.resolve(undefined),
   };
+}
+
+/** Draws a project with the keyboard layer around it, with fake edit rules and actions. */
+export async function renderWorkspace(project?: Project) {
+  const sea = await startSeaProject(project);
+  const source = connectProgram(sea.program, sea.kernel.messages);
+  const view = makeEditorView();
+  const announcer = makeAnnouncer();
+  const rules = makeFakeRules();
+  const ran: BlockId[] = [];
+  const actions = makeFakeActions(source, ran);
   const parts = {
     source,
     view,
