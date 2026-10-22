@@ -78,6 +78,12 @@ export function readPresetFile(text: string): Preset {
   };
 }
 
+/** Reads the user's stored changes. A part that isn't a list of names is ignored (03 §12). */
+export function readPresetChanges(value: PlainValue | undefined): PresetChanges {
+  if (!isPlainObject(value)) return { pluginsOn: [], pluginsOff: [] };
+  return { pluginsOn: textList(value.pluginsOn), pluginsOff: textList(value.pluginsOff) };
+}
+
 /** The plugins to switch on: the preset's, with the user's changes on top. The Kernel adds their needs (03 §8.1). */
 export function choosePlugins(preset: Preset, changes: PresetChanges): string[] {
   const chosen = preset.plugins.filter((plugin) => !changes.pluginsOff.includes(plugin));

@@ -1,5 +1,11 @@
 import { expect, test } from 'vitest';
-import { choosePlugins, findPluginsToOffer, isBlockShown, readPresetFile } from '../src/index';
+import {
+  choosePlugins,
+  findPluginsToOffer,
+  isBlockShown,
+  readPresetChanges,
+  readPresetFile,
+} from '../src/index';
 import { makePlugin } from './test-plugins';
 
 function presetFile(fields: object): string {
@@ -46,4 +52,12 @@ test('opening a project sorts the plugins it uses that are off (03 §11.4)', () 
   const catalog = [makePlugin('logic'), makePlugin('paint')].map((entry) => entry.info);
   const offer = findPluginsToOffer(['logic', 'paint', 'robot'], catalog, ['logic']);
   expect(offer).toEqual({ canTurnOn: ['paint'], notInCatalog: ['robot'] });
+});
+
+test("the user's stored changes are read with broken parts left out", () => {
+  expect(readPresetChanges({ pluginsOn: ['paint', 3], pluginsOff: 'poems' })).toEqual({
+    pluginsOn: ['paint'],
+    pluginsOff: [],
+  });
+  expect(readPresetChanges(undefined)).toEqual({ pluginsOn: [], pluginsOff: [] });
 });
