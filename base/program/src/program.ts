@@ -4,6 +4,7 @@ import { describeStep } from './changed-message';
 import type { ChangeSource } from './changed-message';
 import { openProjectFile } from './open-project-file';
 import type { OpenProblem } from './open-report';
+import { listProjectPlugins } from './plugin-list';
 import type { ProgramSetup } from './program-setup';
 import { findSlotValues } from './slot-values';
 import { writeProjectFile } from './write-project-file';
@@ -115,6 +116,9 @@ export function createProgram(setup: ProgramSetup, firstProject: Project): Progr
       state.project.modified = modified;
     },
     changeSetup: (newSetup) => {
+      // The old set's plugins stay listed, so a plugin turned off keeps its version (05 §9.2).
+      const plugins = listProjectPlugins(state.project, state.setup.plugins);
+      state.project = { ...state.project, plugins };
       state.setup = newSetup;
     },
   };
