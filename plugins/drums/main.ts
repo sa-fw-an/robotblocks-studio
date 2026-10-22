@@ -5,6 +5,7 @@ import playDrumBlock from './blocks/play-drum';
 import setDrumBlock from './blocks/set-drum';
 import playEffectBlock from './blocks/play-effect';
 import playNoiseBlock from './blocks/play-noise';
+import setDrumVolumeBlock from './blocks/set-drum-volume';
 import colors from './colors';
 import { DrumWheel, readDrum } from './drum-wheel';
 import { KIT, NOISES, findKitSound, instrumentName } from './kit';
@@ -35,7 +36,7 @@ async function loadNamedDrums(api: PluginApi): Promise<void> {
 }
 
 export default definePlugin({
-  blocks: [playDrumBlock, setDrumBlock, playEffectBlock, playNoiseBlock],
+  blocks: [playDrumBlock, setDrumBlock, playEffectBlock, playNoiseBlock, setDrumVolumeBlock],
   palettes: [{ name: 'drum', color: 'drum' }],
   colors,
   slotTypes: [
