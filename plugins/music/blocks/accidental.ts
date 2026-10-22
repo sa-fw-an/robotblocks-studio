@@ -1,7 +1,7 @@
 import { defineBlock } from '@rbs/plugin-api';
-import { runMouthWith } from '../run-mouth-with';
+import { runMouthWithPitchChange } from '../run-mouth-with';
 
-// The sharps (more than 0) or flats each choice gives every pitch inside.
+// The semitones each choice moves every pitch inside by (v3 ACCIDENTALVALUES).
 const ACCIDENTALS: Record<string, number> = {
   natural: 0,
   sharp: 1,
@@ -18,10 +18,10 @@ export default defineBlock({
     accidental: { type: 'dropdown', default: 'natural', options: Object.keys(ACCIDENTALS) },
   },
   mouths: ['do'],
-  // Replaces each pitch's own sharp or flat: inside `natural`, fa# plays as fa.
+  // As in v3, it moves each pitch inside by its semitones, like sharp and flat, so natural leaves pitches alone.
   *run(ctx, { accidental }) {
-    const sharps = ACCIDENTALS[accidental];
-    if (sharps === undefined) return ctx.fail('notChoice', { value: accidental });
-    return yield* runMouthWith(ctx, 'accidentalOverride', sharps);
+    const semitones = ACCIDENTALS[accidental];
+    if (semitones === undefined) return ctx.fail('notChoice', { value: accidental });
+    return yield* runMouthWithPitchChange(ctx, { kind: 'semitones', semitones });
   },
 });

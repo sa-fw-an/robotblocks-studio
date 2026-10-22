@@ -2,27 +2,13 @@ import type { ChordNote } from './chords';
 import type { Inversion } from './memory';
 import { pitchFromSemitone, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
-import { isSolfege, readPitchName, writePitchName } from './pitch-names';
+import { isSolfege, readPitchName } from './pitch-names';
 import type { PitchValue } from './pitch-names';
 import { scaleStepsBetween, stepInScale } from './scales';
-
-const MOST_ACCIDENTALS = 2;
 
 function styleOf(pitch: PitchValue): 'solfege' | 'letters' {
   const name = readPitchName(pitch.name);
   return name !== undefined && isSolfege(name) ? 'solfege' : 'letters';
-}
-
-/** Moves a pitch up (or down) by semitones, as `sharp` and `flat` do: `sol` becomes `sol#` (11 §5.5). */
-export function shiftPitch(pitch: PitchValue, semitones: number, tuning: Tuning): PitchValue {
-  const name = readPitchName(pitch.name);
-  const semitone = semitoneOf(pitch, tuning);
-  if (semitones === 0 || name === undefined || semitone === undefined) return pitch;
-  const accidental = name.accidental + semitones;
-  if (Math.abs(accidental) <= MOST_ACCIDENTALS) {
-    return { name: writePitchName({ base: name.base, accidental }), octave: pitch.octave };
-  }
-  return pitchFromSemitone(semitone + semitones, styleOf(pitch), tuning);
 }
 
 /** Moves a pitch by steps of the key's scale, as `step-pitch` and `scalar-interval` do: one step up from `sol` is `la`. */
@@ -37,13 +23,6 @@ export function transposePitch(pitch: PitchValue, semitones: number, tuning: Tun
   const semitone = semitoneOf(pitch, tuning);
   if (semitones === 0 || semitone === undefined) return pitch;
   return pitchFromSemitone(semitone + semitones, styleOf(pitch), tuning);
-}
-
-/** Gives a pitch these sharps (more than 0) or flats instead of its own, as `accidental` does: 0 makes it natural. */
-export function withAccidental(pitch: PitchValue, accidental: number): PitchValue {
-  const name = readPitchName(pitch.name);
-  if (name === undefined) return pitch;
-  return { name: writePitchName({ base: name.base, accidental }), octave: pitch.octave };
 }
 
 // Even mirrors around the center; odd around the half step above it; scalar by steps of the scale (11 §5.5).

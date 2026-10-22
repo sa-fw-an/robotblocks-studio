@@ -1,17 +1,10 @@
 import type { SettingsApi } from '@rbs/plugin-api';
-import type { MusicThreadMemory, NoteBeingBuilt } from './memory';
+import type { MusicThreadMemory, NoteBeingBuilt, PitchChange } from './memory';
 import { semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
 import { pitchToText } from './pitch-names';
 import type { PitchValue } from './pitch-names';
-import {
-  chordPitch,
-  invertPitch,
-  shiftPitch,
-  stepPitch,
-  transposePitch,
-  withAccidental,
-} from './pitch-moves';
+import { chordPitch, invertPitch, stepPitch, transposePitch } from './pitch-moves';
 import { HERTZ_SYMBOL } from './pitch-value';
 import { tunedHertz } from './temperaments';
 import { tuningOf } from './thread-state';
@@ -69,23 +62,24 @@ function addNamedPitch(
   }
 }
 
-// The order the pitch blocks around this point apply in (11 §5.5). Each one leaves the pitch alone when unused.
-function changePitch(thread: MusicThreadMemory, pitch: PitchValue, tuning: Tuning): PitchValue {
+function applyChange(pitch: PitchValue, change: PitchChange, tuning: Tuning): PitchValue {
+  if (change.kind === 'semitones') return transposePitch(pitch, change.semitones, tuning);
+  if (change.kind === 'scale-steps') return stepPitch(pitch, change.steps, tuning);
+  return invertPitch(pitch, change.inversion, tuning);
+}
+
+// v3 applies a sharp or transposition inside an invert before the invert, and one outside after it: so the innermost goes first.
+/** A pitch changed by the pitch Holders around this point, innermost first, then moved by `set-octave`. */
+export function changePitch(
+  thread: MusicThreadMemory,
+  pitch: PitchValue,
+  tuning: Tuning,
+): PitchValue {
   let changed = pitch;
-  if (thread.accidentalOverride !== null) {
-    changed = withAccidental(changed, thread.accidentalOverride);
-  }
-  if (thread.octaveShift !== 0) {
-    changed = { name: changed.name, octave: changed.octave + thread.octaveShift };
-  }
-  for (const inversion of thread.inversions) {
-    changed = invertPitch(changed, inversion, tuning);
-  }
-  if (thread.scalarTransposition !== 0) {
-    changed = stepPitch(changed, thread.scalarTransposition, tuning);
-  }
-  changed = transposePitch(changed, thread.transposition, tuning);
-  return shiftPitch(changed, thread.accidental, tuning);
+  for (const change of thread.pitchChanges.toReversed())
+    changed = applyChange(changed, change, tuning);
+  if (thread.octaveShift === 0) return changed;
+  return { name: changed.name, octave: changed.octave + thread.octaveShift };
 }
 
 function addIntervals(
