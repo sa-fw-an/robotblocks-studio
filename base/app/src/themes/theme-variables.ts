@@ -18,6 +18,7 @@ const UI_COLOR_NAMES: readonly UiColorName[] = [
   'warning',
   'success',
   'textOnColor',
+  'shadow',
 ];
 
 // Mixes white into the colour under dark words, or black under light words, until the words read well.

@@ -22,6 +22,7 @@ import { useWindowKeys } from './use-window-keys';
 import { useWindowLook } from './use-window-look';
 import { WindowMiddle } from './WindowMiddle';
 import './window.css';
+import './look.css';
 
 // Phones get a full layout in Step 4; until then the app opens with a message (09 §4).
 const PHONE_WIDTH_QUERY = '(max-width: 599px)';

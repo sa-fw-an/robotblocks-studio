@@ -126,7 +126,7 @@
   max-width: 240px;
   padding: 6px 10px;
   border: 2px solid var(--ui-error);
-  border-radius: 10px;
+  border-radius: var(--rbs-radius-panel);
   background: var(--ui-panel);
   color: var(--ui-text);
   font-size: 13px;
@@ -140,7 +140,7 @@
   width: 22px;
   height: 22px;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--rbs-radius-badge);
   background: var(--ui-warning);
   color: var(--ui-panel);
   pointer-events: auto;
@@ -188,7 +188,7 @@
   width: 44px;
   height: 44px;
   border: 1px solid var(--ui-border);
-  border-radius: 8px;
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
   color: var(--ui-text);
 }
@@ -215,7 +215,7 @@
   min-width: 200px;
   padding: 4px;
   border: 1px solid var(--ui-border);
-  border-radius: 8px;
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
 }
 
@@ -237,7 +237,7 @@
   max-width: 320px;
   padding: 12px;
   border: 1px solid var(--ui-border);
-  border-radius: 8px;
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
   color: var(--ui-text);
 }
@@ -271,7 +271,7 @@
   min-height: 36px;
   padding: 0 8px;
   border: 1px solid var(--ui-border);
-  border-radius: 6px;
+  border-radius: var(--rbs-radius-badge);
   background: var(--ui-bg);
   color: var(--ui-text);
 }
@@ -292,7 +292,7 @@
 .rbs-palettes .rbs-chip {
   min-height: 32px;
   border: 2px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--rbs-radius-badge);
   color: var(--block-text);
 }
 
