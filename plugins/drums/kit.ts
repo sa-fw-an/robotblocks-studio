@@ -30,7 +30,6 @@ export const BELLS: readonly KitSound[] = [
   { id: 'gong', defaultVolume: 70 },
 ];
 
-// v3 keeps its animal sounds in a family of their own; here they sit with the sound effects.
 export const EFFECTS: readonly KitSound[] = [
   { id: 'clang', defaultVolume: 70 },
   { id: 'crash', defaultVolume: 90 },
@@ -40,14 +39,18 @@ export const EFFECTS: readonly KitSound[] = [
   { id: 'splash' },
   { id: 'bubbles' },
   { id: 'raindrop' },
+];
+
+// v3 keeps its animal sounds in a family of their own (synthutils.js DRUMNAMES, "animal").
+export const ANIMALS: readonly KitSound[] = [
   { id: 'cat' },
   { id: 'cricket' },
   { id: 'dog' },
   { id: 'duck' },
 ];
 
-/** Every sound a `drums.drum` slot can name: drums, then bells, then sound effects. */
-export const KIT: readonly KitSound[] = [...DRUMS, ...BELLS, ...EFFECTS];
+/** Every sound a `drums.drum` slot can name: drums, then bells, then sound effects, then animals. */
+export const KIT: readonly KitSound[] = [...DRUMS, ...BELLS, ...EFFECTS, ...ANIMALS];
 
 export const NOISES: readonly Noise[] = [
   { id: 'white-noise', synth: 'white-noise' },
