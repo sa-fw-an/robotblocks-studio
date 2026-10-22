@@ -1,0 +1,95 @@
+import { expect, test } from '@playwright/test';
+import { openApp, workspace } from './app-page';
+import { openTestProject } from './stage-page';
+
+// A laptop and a phone.
+const VIEWPORTS = [
+  { width: 1280, height: 800 },
+  { width: 390, height: 844 },
+];
+
+// Every wheel picker, by the slot each one opens from in the test project.
+const WHEEL_SLOTS = [
+  /^beats: 1$/,
+  /^colour: /,
+  /^pitch: sol/,
+  /^value: 1\/4$/,
+  /^instrument: /,
+  /^drum: /,
+];
+
+// Runs in the page: the words that stick out of their wedge, checked at points all round each word's box.
+function findWordsOutsideWedges(): string[] {
+  const POINTS_PER_EDGE = 6;
+  const outside: string[] = [];
+  for (const word of document.querySelectorAll<SVGTextElement>('.rbs-wheel-word')) {
+    const wedge = word.previousElementSibling;
+    if (!(wedge instanceof SVGPathElement)) throw new Error('A wheel word has no wedge before it');
+    const box = word.getBBox();
+    // A word turned along the radius has its box in its own turned space; this takes it to the wedge's.
+    const toWedge = word.transform.baseVal.consolidate()?.matrix ?? new DOMMatrix();
+    for (let step = 0; step <= POINTS_PER_EDGE; step++) {
+      const across = box.x + (box.width * step) / POINTS_PER_EDGE;
+      const down = box.y + (box.height * step) / POINTS_PER_EDGE;
+      const points = [
+        new DOMPoint(across, box.y),
+        new DOMPoint(across, box.y + box.height),
+        new DOMPoint(box.x, down),
+        new DOMPoint(box.x + box.width, down),
+      ];
+      if (points.some((point) => !wedge.isPointInFill(point.matrixTransform(toWedge)))) {
+        outside.push(word.textContent);
+        break;
+      }
+    }
+  }
+  return outside;
+}
+
+// Runs in the page: the words the typed-value box and OK in the middle lie over.
+function findWordsUnderMiddle(): string[] {
+  const middle = document.querySelector('.rbs-wheel-middle form')?.getBoundingClientRect();
+  if (middle === undefined) throw new Error('The wheel has no box in its middle');
+  return [...document.querySelectorAll('.rbs-wheel-word')]
+    .filter((word) => {
+      const box = word.getBoundingClientRect();
+      const isApart =
+        box.right <= middle.left ||
+        box.left >= middle.right ||
+        box.bottom <= middle.top ||
+        box.top >= middle.bottom;
+      return !isApart;
+    })
+    .map((word) => word.textContent);
+}
+
+for (const viewport of VIEWPORTS) {
+  test.describe(`at ${viewport.width} × ${viewport.height}`, () => {
+    test.use({ viewport });
+
+    for (const slot of WHEEL_SLOTS) {
+      test(`every word on the wheel for ${slot.source} fits inside its wedge`, async ({ page }) => {
+        await openApp(page);
+        await openTestProject(page, 'every-picker.json');
+        // Settings closes with My Projects and hands focus back to its button, so wait for that first.
+        await expect(page.getByRole('dialog', { name: 'My Projects' })).toBeHidden();
+        // By keyboard, so no banner or card over the slot can take the press.
+        await workspace(page).getByRole('button', { name: slot }).focus();
+        await page.keyboard.press('Enter');
+        // Found by its class, as on a phone the Settings dialog can still be open behind it.
+        const wheel = page.locator('.rbs-picker-panel .rbs-wheel');
+        await expect(wheel).toBeVisible();
+
+        expect(await page.evaluate(findWordsOutsideWedges)).toEqual([]);
+        expect(await page.evaluate(findWordsUnderMiddle)).toEqual([]);
+        // A wedge on the inner ring can change the words on the outer ring, like a family of instruments.
+        const innerWedges = wheel.getByRole('radiogroup').first().getByRole('radio');
+        for (const wedge of await innerWedges.all()) {
+          // A dispatched click, as a half-ring wedge's middle lies under the box in the middle.
+          await wedge.dispatchEvent('click');
+          expect(await page.evaluate(findWordsOutsideWedges)).toEqual([]);
+        }
+      });
+    }
+  });
+}
