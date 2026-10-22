@@ -16,7 +16,8 @@ function sampleUrl(file: string): string {
   return new URL(`./samples/${file}.mp3`, import.meta.url).href;
 }
 
-// Each file in samples/ and the note it was recorded at (v3's SAMPLECENTERNO and MULTIPITCH).
+// Each file in samples/ and the note it sounds at: v3's SAMPLECENTERNO and MULTIPITCH, except
+// where measuring the recording found v3 wrong, so a block's note sounds at the pitch it names.
 function recorded(notes: Record<string, string>, defaultVolume?: number): InstrumentSource {
   const recordings = Object.entries(notes).map(([file, note]) => ({ url: sampleUrl(file), note }));
   return { kind: 'sample', recordings, defaultVolume };
@@ -31,8 +32,10 @@ function synth(name: SynthName, defaultVolume?: number): InstrumentSource {
 export const BUILT_IN_INSTRUMENTS: readonly BuiltInInstrument[] = [
   { name: 'electronic-synth', family: 'electronic', source: synth('electronic', 90) },
   { name: 'piano', family: 'keys', source: recorded({ piano: 'C4' }, 100) },
-  { name: 'harmonium', family: 'keys', source: recorded({ harmonium: 'C4' }, 100) },
-  { name: 'celeste', family: 'keys', source: recorded({ celeste: 'C3' }) },
+  // v3 says C4; the recording sounds C3.
+  { name: 'harmonium', family: 'keys', source: recorded({ harmonium: 'C3' }, 100) },
+  // v3 says C3, the written note; the recording sounds C4.
+  { name: 'celeste', family: 'keys', source: recorded({ celeste: 'C4' }) },
   { name: 'violin', family: 'bowed', source: recorded({ violin: 'C5' }, 20) },
   { name: 'viola', family: 'bowed', source: recorded({ viola: 'D4' }, 20) },
   { name: 'cello', family: 'bowed', source: recorded({ cello: 'C3' }) },
@@ -41,7 +44,8 @@ export const BUILT_IN_INSTRUMENTS: readonly BuiltInInstrument[] = [
   { name: 'acoustic-guitar', family: 'plucked', source: recorded({ 'acoustic-guitar': 'C4' }) },
   { name: 'electric-guitar', family: 'plucked', source: recorded({ 'electric-guitar': 'C3' }) },
   { name: 'bass', family: 'plucked', source: recorded({ bass: 'C3' }) },
-  { name: 'banjo', family: 'plucked', source: recorded({ banjo: 'C6' }, 90) },
+  // v3 says C6; the recording sounds C5.
+  { name: 'banjo', family: 'plucked', source: recorded({ banjo: 'C5' }, 90) },
   {
     name: 'mandolin',
     family: 'plucked',
@@ -56,10 +60,13 @@ export const BUILT_IN_INSTRUMENTS: readonly BuiltInInstrument[] = [
   { name: 'saxophone', family: 'wind', source: recorded({ saxophone: 'C5' }) },
   { name: 'oboe', family: 'wind', source: recorded({ oboe: 'C4' }) },
   { name: 'bassoon', family: 'wind', source: recorded({ bassoon: 'D4' }) },
-  { name: 'trumpet', family: 'wind', source: recorded({ trumpet: 'C3' }) },
+  // v3 says C3; the recording sounds C4.
+  { name: 'trumpet', family: 'wind', source: recorded({ trumpet: 'C4' }) },
   { name: 'trombone', family: 'wind', source: recorded({ trombone: 'C3' }) },
-  { name: 'tuba', family: 'wind', source: recorded({ tuba: 'C4' }) },
-  { name: 'xylophone', family: 'percussion', source: recorded({ xylophone: 'C4' }, 100) },
+  // v3 says C4; the recording sounds C3.
+  { name: 'tuba', family: 'wind', source: recorded({ tuba: 'C3' }) },
+  // v3 says C4, the written note; the recording sounds C5.
+  { name: 'xylophone', family: 'percussion', source: recorded({ xylophone: 'C5' }, 100) },
   { name: 'vibraphone', family: 'percussion', source: recorded({ vibraphone: 'C5' }, 100) },
   { name: 'sine', family: 'electronic', source: synth('sine') },
   { name: 'square', family: 'electronic', source: synth('square') },

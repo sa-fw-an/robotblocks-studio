@@ -5,8 +5,18 @@ as a whole). `scripts/extract-v3-samples.ts` turned v3's base64 WAV data into th
 the silence at the start. Nothing else was changed.
 
 The base notes come from v3's `SAMPLECENTERNO` and `MULTIPITCH`, and the default volumes from
-`DEFAULTSYNTHVOLUME`, all in v3's `js/utils/synthutils.js`. The clarinet's base note is G4, not v3's
-C4, because the recording sounds G4.
+`DEFAULTSYNTHVOLUME`, all in v3's `js/utils/synthutils.js`. Measuring each recording's pitch found
+seven of v3's base notes wrong, so these use the note the recording really sounds:
+
+| Recording | v3 says | It sounds |
+| --- | --- | --- |
+| `banjo.mp3` | C6 | C5 |
+| `celeste.mp3` | C3 | C4 |
+| `clarinet.mp3` | C4 | G4 |
+| `harmonium.mp3` | C4 | C3 |
+| `trumpet.mp3` | C3 | C4 |
+| `tuba.mp3` | C4 | C3 |
+| `xylophone.mp3` | C4 | C5 |
 
 "Not recorded in v3" means v3's file carries no comment about where the sound came from.
 
