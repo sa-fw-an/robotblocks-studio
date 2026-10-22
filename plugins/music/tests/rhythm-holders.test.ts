@@ -8,6 +8,7 @@ import note from '../blocks/note';
 import pitch from '../blocks/pitch';
 import skipNotes from '../blocks/skip-notes';
 import swing from '../blocks/swing';
+import tie from '../blocks/tie';
 import tuplet from '../blocks/tuplet';
 import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
 import type { FakeWorld } from './fake-world';
@@ -68,6 +69,17 @@ test('each note keeps its share of a tuplet, as in v3: a 1/4 and a 1/8 in a 1/2 
   expect(noteValues(world)).toEqual(['1/3', '1/6']);
   expect(world.sound.notes.map((booking) => booking.at)).toEqual([0, SECONDS_PER_WHOLE_NOTE / 3]);
   expect(world.now).toBe(SECONDS_PER_WHOLE_NOTE / 2);
+});
+
+test('a tie inside a tuplet joins its notes: two 1/4 sol in a 1/2 tuplet book one note', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([tie, {}]), ...notesOfSol(2, '1/4')],
+  });
+
+  runBlock(tuplet, world, { value: '1/2' });
+
+  expect(world.sound.notes).toHaveLength(1);
+  expect(noteValues(world)).toEqual(['1/2']);
 });
 
 test('swing makes the first note of each pair longer and the second shorter, keeping the pair exact', () => {
