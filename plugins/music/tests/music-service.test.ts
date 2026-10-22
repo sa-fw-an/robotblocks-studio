@@ -1,0 +1,63 @@
+import type { MayPause } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import note from '../blocks/note';
+import pitch from '../blocks/pitch';
+import { makeMusicService } from '../music-service';
+import { makeFakeApi } from './fake-api';
+import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
+import type { FakeWorld } from './fake-world';
+
+const SOL_4 = { name: 'sol', octave: 4 };
+
+// The drums plugin calls the service with its own block's ctx; music's api reaches the same sound.
+function musicFor(world: FakeWorld) {
+  return makeMusicService(makeFakeApi({ sound: world.sound }).api);
+}
+
+function runToEnd(run: MayPause<void>): void {
+  for (;;) {
+    if (run.next().done === true) return;
+  }
+}
+
+test('a drum inside a note plays as a hit at the note time, for the note length', () => {
+  const world: FakeWorld = makeFakeWorld({
+    mouths: [
+      function* (ctx) {
+        yield* musicFor(world).playDrum(ctx, 'drums.kick');
+        return undefined;
+      },
+    ],
+  });
+
+  runBlock(note, world, { value: '1/2' });
+
+  expect(world.sound.hits).toEqual([
+    { channel: '1/drums.kick', instrument: 'drums.kick', at: 0, length: 4 / 3, volume: 50 },
+  ]);
+  expect(world.sent[0]?.data).toMatchObject({ drums: ['drums.kick'] });
+});
+
+test('A drum outside a note: plays as a 1/4 note, and the thread waits for it', () => {
+  const world = makeFakeWorld();
+  const { api, sent } = makeFakeApi({ sound: world.sound });
+
+  runToEnd(makeMusicService(api).playDrum(world.ctx, 'drums.snare'));
+
+  expect(world.sound.hits).toMatchObject([{ instrument: 'drums.snare', at: 0, length: 2 / 3 }]);
+  expect(world.now).toBe(2 / 3);
+  expect(sent).toEqual(['music.notePlayed']);
+});
+
+test('set drum for pitches makes every pitch play that drum, and gives back the one it replaced', () => {
+  const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: SOL_4 }])] });
+  const music = musicFor(world);
+
+  expect(music.setDrumForPitches(world.ctx, 'drums.kick')).toBeUndefined();
+  runBlock(note, world, { value: '1/4' });
+  expect(music.setDrumForPitches(world.ctx, undefined)).toBe('drums.kick');
+  runBlock(pitch, world, { pitch: SOL_4 });
+
+  expect(world.sound.hits).toMatchObject([{ instrument: 'drums.kick' }]);
+  expect(world.sound.notes).toMatchObject([{ at: 2 / 3 }]);
+});
