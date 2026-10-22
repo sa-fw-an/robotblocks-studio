@@ -1,0 +1,16 @@
+0.000 thread1 music.notePlayed {"thread":1,"pitches":[],"drums":["drums.kick","drums.hi-hat"],"instrument":"sound.electronic-synth","start":0,"length":0.6666666666666666,"wholeNotesPlayed":"0","noteValue":"1/4"}
+0.000 thread2 music.notePlayed {"thread":2,"pitches":["do 4"],"drums":[],"instrument":"sound.electronic-synth","start":0,"length":1.3333333333333333,"wholeNotesPlayed":"0","noteValue":"1/2"}
+0.667 thread1 music.notePlayed {"thread":1,"pitches":[],"drums":["drums.hi-hat"],"instrument":"sound.electronic-synth","start":0.6666666666666666,"length":0.33333333333333337,"wholeNotesPlayed":"1/4","noteValue":"1/8"}
+1.000 thread1 music.notePlayed {"thread":1,"pitches":[],"drums":["drums.pink-noise"],"instrument":"sound.electronic-synth","start":1,"length":0.33333333333333326,"wholeNotesPlayed":"3/8","noteValue":"1/8"}
+1.333 thread2 music.notePlayed {"thread":2,"pitches":["sol 4"],"drums":[],"instrument":"sound.electronic-synth","start":1.3333333333333333,"length":1.3333333333333333,"wholeNotesPlayed":"1/2","noteValue":"1/2"}
+1.333 thread1 music.notePlayed {"thread":1,"pitches":[],"drums":["drums.clap"],"instrument":"sound.electronic-synth","start":1.3333333333333333,"length":0.6666666666666667,"wholeNotesPlayed":"1/2","noteValue":"1/4"}
+2.000 thread1 music.notePlayed {"thread":1,"pitches":[],"drums":["drums.snare"],"instrument":"sound.electronic-synth","start":2,"length":0.6666666666666665,"wholeNotesPlayed":"3/4","noteValue":"1/4"}
+2.667 thread2 music.notePlayed {"thread":2,"pitches":["do 4"],"drums":[],"instrument":"sound.electronic-synth","start":2.6666666666666665,"length":1.3333333333333335,"wholeNotesPlayed":"1","noteValue":"1/2"}
+2.667 thread1 music.notePlayed {"thread":1,"pitches":[],"drums":["drums.kick","drums.hi-hat"],"instrument":"sound.electronic-synth","start":2.6666666666666665,"length":0.666666666666667,"wholeNotesPlayed":"1","noteValue":"1/4"}
+3.333 thread1 music.notePlayed {"thread":1,"pitches":[],"drums":["drums.hi-hat"],"instrument":"sound.electronic-synth","start":3.3333333333333335,"length":0.33333333333333304,"wholeNotesPlayed":"5/4","noteValue":"1/8"}
+3.667 thread1 music.notePlayed {"thread":1,"pitches":[],"drums":["drums.pink-noise"],"instrument":"sound.electronic-synth","start":3.6666666666666665,"length":0.3333333333333335,"wholeNotesPlayed":"11/8","noteValue":"1/8"}
+4.000 thread2 music.notePlayed {"thread":2,"pitches":["sol 4"],"drums":[],"instrument":"sound.electronic-synth","start":4,"length":1.333333333333333,"wholeNotesPlayed":"3/2","noteValue":"1/2"}
+4.000 thread1 music.notePlayed {"thread":1,"pitches":[],"drums":["drums.clap"],"instrument":"sound.electronic-synth","start":4,"length":0.666666666666667,"wholeNotesPlayed":"3/2","noteValue":"1/4"}
+4.667 thread1 music.notePlayed {"thread":1,"pitches":[],"drums":["drums.snare"],"instrument":"sound.electronic-synth","start":4.666666666666667,"length":0.6666666666666661,"wholeNotesPlayed":"7/4","noteValue":"1/4"}
+5.333 thread2 music.notePlayed {"thread":2,"pitches":["do 5"],"drums":[],"instrument":"sound.electronic-synth","start":5.333333333333333,"length":0.666666666666667,"wholeNotesPlayed":"2","noteValue":"1/4"}
+5.333 thread1 music.notePlayed {"thread":1,"pitches":[],"drums":["drums.floor-tom"],"instrument":"sound.electronic-synth","start":5.333333333333333,"length":0.666666666666667,"wholeNotesPlayed":"2","noteValue":"1/4"}
