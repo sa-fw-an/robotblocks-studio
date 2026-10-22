@@ -1,9 +1,19 @@
 import type { RunStatus } from '@rbs/engine';
 import type { PlainObject, PlainValue, Project, SentMessage } from '@rbs/plugin-api';
 import { makeEmptyProject } from '@rbs/program';
+import { vi } from 'vitest';
 import type { AppStorage, SaveState } from '../src/index';
 import type { DrawingEngine } from '../src/window/due-visuals';
 import type { RunEngine } from '../src/window/run-source';
+
+/** Pretends the screen is a phone: a narrow screen matches every `max-width` media query. Undo with `vi.unstubAllGlobals`. */
+export function fakePhoneScreen(): void {
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query.includes('max-width'),
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+  }));
+}
 
 /** The base's messages without the Kernel: `on` to listen, `send` to deliver at once. */
 export function makeFakeMessages() {

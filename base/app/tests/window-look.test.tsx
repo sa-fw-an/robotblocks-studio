@@ -3,10 +3,10 @@ import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { makeFindText } from '../src/index';
 import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
-import { PHONE_QUERY } from '../src/window/layout-size';
 import { BASE_LANGUAGES } from '../src/window/languages';
 import { makePseudoLanguage } from '../src/window/pseudo-languages';
 import { addStart, SEA_WORDS, showWindow } from './window-setup';
+import { fakePhoneScreen } from './window-fakes';
 
 afterEach(() => {
   cleanup();
@@ -67,7 +67,7 @@ test('the page language follows the language setting', async () => {
 });
 
 test('"A pseudo-language with reversed word order lays out correctly"', async () => {
-  matchOnly([PHONE_QUERY]);
+  fakePhoneScreen();
   const english = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
   const pseudo = makePseudoLanguage('en-x-reversed', english);
 

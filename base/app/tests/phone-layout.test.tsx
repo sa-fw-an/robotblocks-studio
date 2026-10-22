@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, renderHook, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import { PHONE_QUERY } from '../src/window/layout-size';
 import { usePhoneView } from '../src/window/use-phone-view';
 import { showWindow } from './window-setup';
+import { fakePhoneScreen } from './window-fakes';
 
 afterEach(() => {
   cleanup();
@@ -30,7 +30,7 @@ function bottomBar(): HTMLElement {
 }
 
 test('on a phone there is one bottom bar with Palettes, then the Blocks, Stage and Panels tabs', async () => {
-  matchOnly([PHONE_QUERY]);
+  fakePhoneScreen();
 
   await showWindow();
 
@@ -41,7 +41,7 @@ test('on a phone there is one bottom bar with Palettes, then the Blocks, Stage a
 });
 
 test('a tab shows its own area, one at a time', async () => {
-  matchOnly([PHONE_QUERY]);
+  fakePhoneScreen();
   await showWindow();
 
   fireEvent.click(screen.getByRole('tab', { name: 'Stage' }));
@@ -51,7 +51,7 @@ test('a tab shows its own area, one at a time', async () => {
 });
 
 test('the Palettes button opens the drawer over the blocks', async () => {
-  matchOnly([PHONE_QUERY]);
+  fakePhoneScreen();
   await showWindow();
   fireEvent.click(screen.getByRole('tab', { name: 'Panels' }));
 
@@ -79,7 +79,7 @@ test('the palette drawer slides away as soon as a drag starts', () => {
 });
 
 test('on a phone the status items show in the Panels tab, not in a second bottom bar', async () => {
-  matchOnly([PHONE_QUERY]);
+  fakePhoneScreen();
 
   await showWindow();
 
@@ -88,7 +88,7 @@ test('on a phone the status items show in the Panels tab, not in a second bottom
 });
 
 test('on a phone the stage fills its tab: it has no hide button and is remembered for phones', async () => {
-  matchOnly([PHONE_QUERY]);
+  fakePhoneScreen();
   const shown = await showWindow();
 
   fireEvent.click(screen.getByRole('button', { name: 'Full screen' }));
