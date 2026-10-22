@@ -7,8 +7,9 @@ const FONT_FAMILY = 'sans-serif';
 export function makePageTextMeasurer(): MeasureText {
   const canvas = document.createElement('canvas');
   // On the page, the canvas takes the page's language, which picks the font behind sans-serif (Japanese picks a wider one).
+  canvas.width = 0;
+  canvas.height = 0;
   canvas.style.position = 'absolute';
-  canvas.style.visibility = 'hidden';
   document.body.append(canvas);
   const context = canvas.getContext('2d');
   if (context === null) throw new Error('This browser cannot measure text on a canvas');
