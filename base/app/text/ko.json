@@ -1,0 +1,63 @@
+{
+  "access": {
+    "shapes": {
+      "start": "시작"
+    },
+    "types": {
+      "number": "숫자",
+      "text": "텍스트"
+    }
+  },
+  "window": {
+    "spaces": {
+      "toolbar": "툴바",
+      "workspace": "작업공간",
+      "status": "상태"
+    },
+    "undo": "끄르다",
+    "play": "놀다",
+    "stop": "단계 실행",
+    "pause": "정지시키다",
+    "project": {
+      "newProject": "새 프로젝트",
+      "myProjects": "내 프로젝트…",
+      "shortcuts": "키보드 단축키"
+    },
+    "shortcuts": {
+      "title": "키보드 단축키",
+      "rows": {
+        "play": {
+          "action": "놀다"
+        },
+        "undo": {
+          "action": "끄르다"
+        },
+        "chooseSpot": {
+          "keys": "화살표 키"
+        }
+      }
+    },
+    "languageName": "한국어",
+    "direction": "ltr"
+  },
+  "storage": {
+    "myProjects": "내 프로젝트",
+    "newProject": "새 프로젝트",
+    "delete": "삭제",
+    "save": "구하다",
+    "cancel": "취소"
+  },
+  "editor": {
+    "file": "파일",
+    "close": "닫다",
+    "restore": "복원하다",
+    "zoomIn": "확대",
+    "zoomOut": "축소",
+    "help": "돕다",
+    "duplicate": "복제하다",
+    "copy": "복사",
+    "delete": "삭제",
+    "paste": "반죽",
+    "undo": "끄르다"
+  }
+}

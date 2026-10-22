@@ -1,0 +1,63 @@
+{
+  "access": {
+    "shapes": {
+      "start": "התחל"
+    },
+    "types": {
+      "number": "מספר",
+      "text": "טקסט"
+    }
+  },
+  "window": {
+    "spaces": {
+      "toolbar": "סרגל כלים",
+      "workspace": "סביבת עבודה",
+      "status": "מַצָב"
+    },
+    "undo": "לבטל",
+    "play": "לְשַׂחֵק",
+    "stop": "עצור",
+    "pause": "הַפסָקָה",
+    "project": {
+      "newProject": "פרוייקט חדש",
+      "myProjects": "הפרויקטים שלי…",
+      "shortcuts": "קיצורי דרך במקלדת"
+    },
+    "shortcuts": {
+      "title": "קיצורי דרך במקלדת",
+      "rows": {
+        "play": {
+          "action": "לְשַׂחֵק"
+        },
+        "undo": {
+          "action": "לבטל"
+        },
+        "chooseSpot": {
+          "keys": "מקשי החצים"
+        }
+      }
+    },
+    "languageName": "עברית",
+    "direction": "rtl"
+  },
+  "storage": {
+    "myProjects": "הפרויקטים שלי",
+    "newProject": "פרוייקט חדש",
+    "delete": "מחיקה",
+    "save": "לְהַצִיל",
+    "cancel": "לְבַטֵל"
+  },
+  "editor": {
+    "file": "קוֹבֶץ",
+    "close": "סגור",
+    "restore": "לשחזר",
+    "zoomIn": "לְהִתְמַקֵד",
+    "zoomOut": "זום אאוט",
+    "help": "עזרה",
+    "duplicate": "לְשַׁכְפֵּל",
+    "copy": "העתק",
+    "delete": "מחיקה",
+    "paste": "הדבק",
+    "undo": "לבטל"
+  }
+}

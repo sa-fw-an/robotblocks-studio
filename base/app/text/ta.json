@@ -1,0 +1,63 @@
+{
+  "access": {
+    "shapes": {
+      "start": "ஆரம்பி"
+    },
+    "types": {
+      "number": "எண்",
+      "text": "உரை"
+    }
+  },
+  "window": {
+    "spaces": {
+      "toolbar": "கருவிப்பட்டி",
+      "workspace": "பணியிடம்",
+      "status": "நிலை"
+    },
+    "undo": "செயல்தவிர்",
+    "play": "விளையாடு",
+    "stop": "நிறுத்து",
+    "pause": "இடைநிறுத்தம்",
+    "project": {
+      "newProject": "புதிய திட்டம்",
+      "myProjects": "எனது திட்டங்கள்…",
+      "shortcuts": "விசைப்பலகை குறுக்குவழிகள்"
+    },
+    "shortcuts": {
+      "title": "விசைப்பலகை குறுக்குவழிகள்",
+      "rows": {
+        "play": {
+          "action": "விளையாடு"
+        },
+        "undo": {
+          "action": "செயல்தவிர்"
+        },
+        "chooseSpot": {
+          "keys": "அம்பு விசைகள்"
+        }
+      }
+    },
+    "languageName": "தமிழ்",
+    "direction": "ltr"
+  },
+  "storage": {
+    "myProjects": "எனது திட்டங்கள்",
+    "newProject": "புதிய திட்டம்",
+    "delete": "நீக்கு",
+    "save": "சேமிக்கவும்",
+    "cancel": "ரத்து செய்"
+  },
+  "editor": {
+    "file": "கோப்பு",
+    "close": "மூடு",
+    "restore": "மீட்டமை",
+    "zoomIn": "பெரிதாக்கவும்",
+    "zoomOut": "பெரிதாக்கவும்",
+    "help": "உதவி",
+    "duplicate": "நகல்",
+    "copy": "பிரதி செய்",
+    "delete": "நீக்கு",
+    "paste": "ஒட்டு",
+    "undo": "செயல்தவிர்"
+  }
+}

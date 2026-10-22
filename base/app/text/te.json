@@ -1,0 +1,63 @@
+{
+  "access": {
+    "shapes": {
+      "start": "ప్రారంభించు"
+    },
+    "types": {
+      "number": "సంఖ్య",
+      "text": "పాఠము"
+    }
+  },
+  "window": {
+    "spaces": {
+      "toolbar": "ఉపకరణపట్టీ",
+      "workspace": "కార్యస్థలం",
+      "status": "స్థితి"
+    },
+    "undo": "విస్తరించు",
+    "play": "ప్లే",
+    "stop": "నిలిపివేయి",
+    "pause": "విరామం",
+    "project": {
+      "newProject": "కొత్త ప్రాజెక్టు",
+      "myProjects": "నా ప్రాజెక్టులు…",
+      "shortcuts": "కీబోర్డ్ శార్ట్‌కట్లు"
+    },
+    "shortcuts": {
+      "title": "కీబోర్డ్ శార్ట్‌కట్లు",
+      "rows": {
+        "play": {
+          "action": "ప్లే"
+        },
+        "undo": {
+          "action": "విస్తరించు"
+        },
+        "chooseSpot": {
+          "keys": "బాణం కీలు"
+        }
+      }
+    },
+    "languageName": "తెలుగు",
+    "direction": "ltr"
+  },
+  "storage": {
+    "myProjects": "నా ప్రాజెక్టులు",
+    "newProject": "కొత్త ప్రాజెక్టు",
+    "delete": "తొలగించు",
+    "save": "భద్రపరచు",
+    "cancel": "రద్దు చేయి"
+  },
+  "editor": {
+    "file": "ఫైల్",
+    "close": "మూసివేయి",
+    "restore": "పునఃస్థాపించు",
+    "zoomIn": "పైగా జూమ్ చేయండి",
+    "zoomOut": "దూరంగా జూమ్ చేయండి",
+    "help": "సహాయం",
+    "duplicate": "నకిలీ",
+    "copy": "కాపీ",
+    "delete": "తొలగించు",
+    "paste": "అతికించు",
+    "undo": "విస్తరించు"
+  }
+}
