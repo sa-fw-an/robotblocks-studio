@@ -497,6 +497,16 @@ body {
   justify-content: space-between;
 }
 
+/* Plain buttons in a dialog take the theme's colours, so their words keep contrast in Dark and High contrast. */
+.rbs-dialog button:not(.rbs-icon-button) {
+  min-height: var(--rbs-touch);
+  padding: 0 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.5rem;
+  background: var(--ui-panel);
+  cursor: pointer;
+}
+
 .rbs-shortcuts {
   width: 100%;
   margin-block-end: 1rem;
