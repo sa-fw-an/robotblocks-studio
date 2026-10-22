@@ -3,6 +3,9 @@ import type { PlainValue } from '@rbs/plugin-api';
 import { pitchToText, readPitchName, readPitchText, writePitchName } from './pitch-names';
 import type { PitchValue } from './pitch-names';
 
+// The SI unit symbol, written the same in every language like ♯ and ♭, so it is notation, not words.
+/** How hertz are written after a number, like `440 Hz`, on blocks and in `music.notePlayed`. */
+export const HERTZ_SYMBOL = 'Hz';
 const HERTZ_TEXT = /^(.*?)\s*hz$/i;
 
 function readPitchObject(value: PlainValue): PitchValue | undefined {
@@ -27,7 +30,7 @@ export function readPitch(value: PlainValue): PitchValue | number | undefined {
 export function pitchValueToText(value: PlainValue): string {
   const pitch = readPitch(value);
   if (pitch === undefined) return '';
-  return typeof pitch === 'number' ? `${String(pitch)} Hz` : pitchToText(pitch);
+  return typeof pitch === 'number' ? `${String(pitch)} ${HERTZ_SYMBOL}` : pitchToText(pitch);
 }
 
 /** Reads typed text as a pitch to save: a pitch like `sol 4`, or hertz like `440` or `440 Hz`. */
