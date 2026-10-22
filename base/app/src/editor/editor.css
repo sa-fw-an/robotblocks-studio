@@ -74,8 +74,7 @@
 }
 
 .rbs-block-label::before,
-.rbs-slot-name::before,
-.rbs-value-words::before {
+.rbs-slot-name::before {
   content: attr(data-words);
 }
 

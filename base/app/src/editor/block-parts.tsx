@@ -111,11 +111,9 @@ function ValueBoxDrawing(props: { box: BlockBox; slot: SlotBox }) {
       <svg width={slot.boxWidth} height={ROW_HEIGHT} aria-hidden="true">
         <path d={slot.boxOutline} style={valueBoxColors(box, slot)} />
       </svg>
-      <DrawnWords
-        className="rbs-value-words"
-        words={shortText(slot.fullText)}
-        style={{ lineHeight: `${ROW_HEIGHT}px` }}
-      />
+      <span aria-hidden="true" style={{ lineHeight: `${ROW_HEIGHT}px` }}>
+        {shortText(slot.fullText)}
+      </span>
     </>
   );
 }

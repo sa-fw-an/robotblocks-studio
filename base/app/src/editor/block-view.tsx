@@ -52,6 +52,7 @@ function Slots(props: { box: BlockBox; status: BlockStatus; actions: BlockAction
   const { box, status, actions } = props;
   return box.slots.map((slot) => (
     <Fragment key={`${slot.slot} ${slot.index ?? ''}`}>
+      {/* A space between values, so the words a reader finds are "box 1", as the block's name says (WCAG 2.5.3). */}{' '}
       <SlotName box={box} slot={slot} />
       <SlotSpot box={box} slot={slot} isTarget={status.isSlotTarget(slot)} actions={actions} />
     </Fragment>
