@@ -83,11 +83,30 @@ test('walking up the G major scale crosses into the next octave at C', () => {
   expect(names).toEqual(['A 4', 'B 4', 'C 5', 'D 5', 'E 5', 'F♯ 5', 'G 5']);
 });
 
-test('with movable do, do is the tonic of the key; without it, do is always C', () => {
+test('with movable do, do is the tonic, set an octave down from F♯ to B as v3 does; without it, do is always C', () => {
   const movable = { ...G_MAJOR, isMovableDo: true };
-  expect(semitoneOf({ name: 'do', octave: 4 }, movable)).toBe(55);
+  const dMajor = {
+    ...C_MAJOR,
+    key: { tonic: 'D', mode: 'major' },
+    scale: { tonic: 2, offsets: MAJOR_SCALE },
+    isMovableDo: true,
+  };
+  expect(semitoneOf({ name: 'do', octave: 4 }, movable)).toBe(43);
+  expect(semitoneOf({ name: 'do', octave: 4 }, dMajor)).toBe(50);
   expect(semitoneOf({ name: 'do', octave: 4 }, G_MAJOR)).toBe(48);
   expect(semitoneOf({ name: 'G', octave: 4 }, movable)).toBe(55);
+});
+
+test('with movable do in A minor, la is the tonic A and do is C, as v3 makes minor la-based', () => {
+  const aMinor = {
+    ...C_MAJOR,
+    key: { tonic: 'A', mode: 'minor' },
+    scale: { tonic: 9, offsets: [0, 2, 3, 5, 7, 8, 10] },
+    isMovableDo: true,
+  };
+  expect(semitoneOf({ name: 'la', octave: 4 }, aMinor)).toBe(57);
+  expect(semitoneOf({ name: 'do', octave: 4 }, aMinor)).toBe(48);
+  expect(pitchFromSemitone(57, 'solfege', aMinor)).toEqual({ name: 'la', octave: 4 });
 });
 
 test('a semitone is named with sharps, or with flats in a flat key, and reads back the same', () => {
