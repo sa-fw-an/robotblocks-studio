@@ -86,7 +86,7 @@ test('the background and grid are booked at their run times', async () => {
 
 test('a headless run books nothing', async () => {
   const world = await startStageWorld();
-  world.playAgain(true);
+  await world.playAgain(true);
 
   world.service.draw(0.5, LINE);
   world.service.showSprite(0.5, 'stack-1', SPRITE);
