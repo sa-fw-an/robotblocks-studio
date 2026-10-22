@@ -1,0 +1,103 @@
+import { defineBlock } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import { findToolOfStack } from '../src/tools/tool-blocks';
+import { firstPlace, keepInside, readToolMemory, withToolMemory } from '../src/tools/tool-place';
+import { makeToolStore } from '../src/tools/tool-store';
+import { makeProgram, startSea } from './test-base';
+
+function openTools(store: ReturnType<typeof makeToolStore>): string[] {
+  return store.read().map((open) => open.tool);
+}
+
+test('"One per tool by default": opening a tool again brings its window to the front', () => {
+  const store = makeToolStore();
+  store.open('sea.net');
+  store.open('sea.crab');
+
+  store.open('sea.net', { openedFrom: 'b2' });
+
+  expect(openTools(store)).toEqual(['sea.crab', 'sea.net']);
+  expect(store.read().at(-1)?.openedFrom).toBe('b2');
+});
+
+test('a window with no unsaved work closes at once', () => {
+  const store = makeToolStore();
+  store.open('sea.net');
+
+  store.askToClose('sea.net');
+
+  expect(openTools(store)).toEqual([]);
+});
+
+test('closeAllBut keeps only the windows of tools that are still on', () => {
+  const store = makeToolStore();
+  store.open('sea.net');
+  store.open('lake.boat');
+
+  store.closeAllBut(new Set(['sea.net']));
+
+  expect(openTools(store)).toEqual(['sea.net']);
+});
+
+test('a window keeps at least its minimum size, and stays inside the area', () => {
+  const place = keepInside(
+    { x: 900, y: -20, width: 50, height: 2000 },
+    { width: 1000, height: 600 },
+    { width: 200, height: 120 },
+  );
+
+  expect(place).toEqual({ x: 800, y: 0, width: 200, height: 600 });
+});
+
+test('new windows open stepped down from the corner, at least their minimum size', () => {
+  expect(firstPlace(0, { width: 200, height: 100 })).toEqual({
+    x: 16,
+    y: 16,
+    width: 420,
+    height: 320,
+  });
+  expect(firstPlace(1, { width: 500, height: 400 })).toEqual({
+    x: 48,
+    y: 48,
+    width: 500,
+    height: 400,
+  });
+});
+
+test('broken stored memory falls back to a floating window in its first place', () => {
+  const stored = { 'sea.net': { isDocked: 'yes', place: { x: 'left' } } };
+
+  expect(readToolMemory(stored, 'sea.net')).toEqual({ isDocked: false });
+  expect(readToolMemory('nonsense', 'sea.net')).toEqual({ isDocked: false });
+});
+
+test("changing one tool's memory keeps every other tool's", () => {
+  const stored = withToolMemory(undefined, 'sea.net', { isDocked: true });
+
+  const both = withToolMemory(stored, 'sea.crab', {
+    isDocked: false,
+    place: { x: 1, y: 2, width: 300, height: 200 },
+  });
+
+  expect(readToolMemory(both, 'sea.net')).toEqual({ isDocked: true });
+  expect(readToolMemory(both, 'sea.crab').place).toEqual({ x: 1, y: 2, width: 300, height: 200 });
+});
+
+test("a tool block's stack names the tool its click opens; other stacks name none", async () => {
+  const toolBlock = defineBlock({
+    name: 'net-maker',
+    palette: 'waves',
+    shape: 'start',
+    trigger: 'tool',
+    tool: 'net',
+  });
+  const program = makeProgram(await startSea());
+  const project = {
+    ...program.read(),
+    blocks: { t1: { name: 'sea.net-maker' }, s1: { name: 'sea.start' } },
+  };
+  const findBlock = (name: string) => (name === 'sea.net-maker' ? toolBlock : undefined);
+
+  expect(findToolOfStack(project, findBlock, 't1')).toBe('sea.net');
+  expect(findToolOfStack(project, findBlock, 's1')).toBeUndefined();
+});

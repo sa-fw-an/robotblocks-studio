@@ -8,10 +8,11 @@ import {
   makeEditorState,
   makeEditorView,
   makeOpenReport,
+  makeToolStore,
   readBaseSettings,
   showDueVisuals,
 } from '@rbs/app';
-import type { Announcer } from '@rbs/app';
+import type { Announcer, ToolStore } from '@rbs/app';
 import {
   makeAssetStore,
   openBrowserDatabase,
@@ -87,6 +88,13 @@ function startPluginSet(
   });
 }
 
+// The opener stays with the base across rebuilds, so plugins' api.tools.open always reaches it.
+function startToolStore(base: Base): ToolStore {
+  const toolStore = makeToolStore();
+  base.setToolOpener(toolStore.open);
+  return toolStore;
+}
+
 // Everything the app root needs once the base has started. Storage opens the last project here.
 async function startParts(
   first: PluginSetView,
@@ -105,6 +113,7 @@ async function startParts(
   const userSettings = withPresetUnderneath(storedSettings, pluginSet);
   const { language } = readBaseSettings(userSettings.read(), Object.keys(OFFERED_LANGUAGES));
   return {
+    toolStore: startToolStore(base),
     pluginSet,
     source,
     storage,

@@ -1,0 +1,202 @@
+// @vitest-environment happy-dom
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
+import type { PluginContents, ToolDefinition, ToolProps } from '@rbs/plugin-api';
+import { afterEach, expect, test, vi } from 'vitest';
+import { showWindow, SEA_WITH_PIECES } from './window-setup';
+import { fakePhoneScreen } from './window-fakes';
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+// The net tool's words, as its text file would hold them.
+const NET_WORDS = { start: 'Start a grid', done: 'Done' };
+
+// A tool that shows what its window told it, and can mark unsaved work or close itself.
+function NetView({ api, toolWindow }: ToolProps) {
+  return (
+    <div>
+      <p>{`net from ${toolWindow.openedFrom ?? 'nowhere'}, ${toolWindow.mode}`}</p>
+      <p>{typeof api.program.read === 'function' ? 'has api' : 'no api'}</p>
+      <button
+        type="button"
+        onClick={() => {
+          toolWindow.setUnsavedWork(true);
+        }}
+      >
+        {NET_WORDS.start}
+      </button>
+      <button
+        type="button"
+        onClick={() => {
+          toolWindow.close();
+        }}
+      >
+        {NET_WORDS.done}
+      </button>
+    </div>
+  );
+}
+
+function byTarget(target: string): HTMLElement {
+  const element = document.querySelector<HTMLElement>(`[data-rbs-target="${target}"]`);
+  if (element === null) throw new Error(`Nothing has the target ${target}`);
+  return element;
+}
+
+function BrokenView(): never {
+  throw new Error('This tool is broken');
+}
+
+const NET: ToolDefinition = {
+  name: 'net',
+  title: 'sea.net',
+  icon: 'grid',
+  view: NetView,
+  minWidth: 200,
+  minHeight: 120,
+};
+const CRAB: ToolDefinition = { ...NET, name: 'crab', title: 'sea.crab', view: BrokenView };
+const SEA_WITH_TOOLS: PluginContents = { ...SEA_WITH_PIECES, tools: [NET, CRAB] };
+
+async function showWithTools() {
+  const shown = await showWindow({ contents: SEA_WITH_TOOLS });
+  const open = (tool: string, openedFrom?: string) => {
+    act(() => {
+      shown.toolStore.open(tool, { openedFrom });
+    });
+  };
+  return { ...shown, open };
+}
+
+test('"Tool windows: open": a tool opens as a dialog that takes focus, with its api and its window', async () => {
+  const shown = await showWithTools();
+
+  shown.open('sea.net', 'b7');
+
+  const dialog = screen.getByRole('dialog', { name: 'Net' });
+  expect(document.activeElement).toBe(dialog);
+  expect(within(dialog).getByText('net from b7, floating')).toBeTruthy();
+  expect(within(dialog).getByText('has api')).toBeTruthy();
+});
+
+test('"Turning off a tool plugin removes it cleanly": a window whose tool is gone closes', async () => {
+  const shown = await showWithTools();
+
+  shown.open('sea.gone');
+
+  expect(shown.toolStore.read()).toEqual([]);
+  expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+test('"close": Escape closes the focused tool window and gives focus back to what opened it', async () => {
+  const shown = await showWithTools();
+  const opener = screen.getByRole('button', { name: 'Settings' });
+  opener.focus();
+  shown.open('sea.net');
+
+  fireEvent.keyDown(screen.getByRole('dialog', { name: 'Net' }), { key: 'Escape' });
+
+  expect(screen.queryByRole('dialog', { name: 'Net' })).toBeNull();
+  expect(document.activeElement).toBe(opener);
+});
+
+test('closing a tool with unsaved work asks first; No keeps it open, Yes closes it', async () => {
+  const shown = await showWithTools();
+  shown.open('sea.net');
+  fireEvent.click(screen.getByRole('button', { name: 'Start a grid' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+  expect(screen.getByText('Close Net without making blocks?')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Keep open' }));
+  expect(screen.getByRole('dialog', { name: 'Net' })).toBeTruthy();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+  // The question's Yes is the last Close button in the window.
+  const closeButtons = screen.getAllByRole('button', { name: 'Close' });
+  fireEvent.click(closeButtons[closeButtons.length - 1] ?? document.body);
+  expect(screen.queryByRole('dialog', { name: 'Net' })).toBeNull();
+});
+
+test('"several at once": two tools are open together, and the one clicked last is on top', async () => {
+  const shown = await showWithTools();
+  shown.open('sea.net');
+  shown.open('sea.crab');
+  const net = screen.getByRole('dialog', { name: 'Net' });
+  const crab = screen.getByRole('dialog', { name: 'Crab' });
+
+  fireEvent.pointerDown(net);
+
+  expect(Number(net.style.zIndex)).toBeGreaterThan(Number(crab.style.zIndex));
+});
+
+test('"crash contained": a tool that throws says so, with Reopen and Close, and the window keeps working', async () => {
+  const shown = await showWithTools();
+  vi.spyOn(console, 'error').mockImplementation(() => undefined);
+
+  shown.open('sea.crab');
+
+  const dialog = screen.getByRole('dialog', { name: 'Crab' });
+  expect(within(dialog).getByRole('alert').textContent).toContain('This tool stopped working.');
+  expect(within(dialog).getByRole('button', { name: 'Reopen' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Undo' })).toBeTruthy();
+});
+
+test('"dock": docking moves the window beside the side panels, and the choice is remembered', async () => {
+  const shown = await showWithTools();
+  shown.open('sea.net');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Dock beside the side panels' }));
+
+  const docked = screen.getByRole('complementary', { name: 'Docked tools' });
+  expect(within(docked).getByText('net from nowhere, docked')).toBeTruthy();
+  expect(shown.userSettings.read()['app.toolWindows.desktop']).toEqual({
+    'sea.net': { isDocked: true },
+  });
+});
+
+test('"maximize, roll up": maximize fills the middle; roll up keeps only the title bar', async () => {
+  const shown = await showWithTools();
+  shown.open('sea.net');
+  const dialog = screen.getByRole('dialog', { name: 'Net' });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Maximize' }));
+  expect(dialog.dataset.maximized).toBe('true');
+  fireEvent.keyDown(dialog, { key: 'M', ctrlKey: true, shiftKey: true });
+  expect(dialog.dataset.maximized).toBeUndefined();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Roll up' }));
+  expect(within(dialog).queryByText('Start a grid')).toBeNull();
+});
+
+test('"positions remembered": Alt and arrow keys move the window, and its place is stored for this layout', async () => {
+  const shown = await showWithTools();
+  shown.open('sea.net');
+  const dialog = screen.getByRole('dialog', { name: 'Net' });
+  // happy-dom lays nothing out, so the layer is given a size.
+  const layer = byTarget('tool.sea.net').parentElement ?? document.body;
+  Object.defineProperty(layer, 'clientWidth', { value: 1000 });
+  Object.defineProperty(layer, 'clientHeight', { value: 700 });
+
+  fireEvent.keyDown(dialog, { key: 'ArrowRight', altKey: true });
+  fireEvent.keyDown(dialog, { key: 'ArrowDown', altKey: true, shiftKey: true });
+
+  expect(shown.userSettings.read()['app.toolWindows.desktop']).toEqual({
+    'sea.net': { isDocked: false, place: { x: 32, y: 16, width: 420, height: 336 } },
+  });
+});
+
+test('"sheets on phone": on a phone a tool is a full-screen sheet, and only the top one shows', async () => {
+  fakePhoneScreen();
+  const shown = await showWithTools();
+  shown.open('sea.net');
+  shown.open('sea.crab');
+  vi.spyOn(console, 'error').mockImplementation(() => undefined);
+
+  // A hidden sheet has no accessible name, so it is found by its tour target.
+  const net = byTarget('tool.sea.net');
+  expect(net.dataset.mode).toBe('sheet');
+  expect(net.hidden).toBe(true);
+  expect(screen.getByRole('dialog', { name: 'Crab' }).hidden).toBe(false);
+});
