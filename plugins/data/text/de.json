@@ -1,0 +1,98 @@
+{
+  "palettes": {
+    "heap": "Stapel",
+    "dictionary": "Wörterbuch"
+  },
+  "push": {
+    "label": "Lege ab",
+    "slots": {
+      "value": "Wert"
+    }
+  },
+  "pop": {
+    "label": "Nimm auf"
+  },
+  "index": {
+    "label": "Stapel abrufen",
+    "slots": {
+      "index": "Index"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "Index",
+      "value": "Wert"
+    }
+  },
+  "length": {
+    "label": "Stapellänge"
+  },
+  "is-empty": {
+    "label": "Leerer Stapel?"
+  },
+  "empty": {
+    "label": "leere Stapel"
+  },
+  "reverse": {
+    "label": "Reverse-Heap"
+  },
+  "heap": {
+    "label": "Stapel"
+  },
+  "show-heap": {
+    "label": "Zeige Stapel"
+  },
+  "save-heap": {
+    "label": "Speichere Stapel",
+    "slots": {
+      "file": "Datei"
+    }
+  },
+  "set-heap": {
+    "label": "Stapel bestimmen",
+    "slots": {
+      "heap": "Stapel"
+    }
+  },
+  "set": {
+    "label": "Wert einstellen",
+    "slots": {
+      "name": "Name",
+      "key": "Schlüssel",
+      "value": "Wert"
+    }
+  },
+  "get": {
+    "label": "Wert bekommen",
+    "slots": {
+      "name": "Name",
+      "key": "Schlüssel"
+    }
+  },
+  "dictionary": {
+    "label": "Wörterbuch",
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "show-dictionary": {
+    "label": "Wörterbuch anzeigen",
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "save-dictionary": {
+    "label": "Wörterbuch speichern",
+    "slots": {
+      "name": "Name",
+      "file": "Datei"
+    }
+  },
+  "set-dictionary": {
+    "label": "Wörterbuch festlegen",
+    "slots": {
+      "name": "Name",
+      "dictionary": "Wörterbuch"
+    }
+  }
+}

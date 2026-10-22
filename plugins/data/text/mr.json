@@ -1,0 +1,98 @@
+{
+  "palettes": {
+    "heap": "ढीग",
+    "dictionary": "शब्दकोश"
+  },
+  "push": {
+    "label": "ढकलणे",
+    "slots": {
+      "value": "मूल्य"
+    }
+  },
+  "pop": {
+    "label": "पॉप"
+  },
+  "index": {
+    "label": "इंडेक्स हीप",
+    "slots": {
+      "index": "इंडेक्स"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "इंडेक्स",
+      "value": "मूल्य"
+    }
+  },
+  "length": {
+    "label": "ढिगाची लांबी"
+  },
+  "is-empty": {
+    "label": "ढिग रिक्त आहे का?"
+  },
+  "empty": {
+    "label": "रिक्त ढीग"
+  },
+  "reverse": {
+    "label": "उलट ढीग"
+  },
+  "heap": {
+    "label": "ढीग"
+  },
+  "show-heap": {
+    "label": "ढीग दाखवा"
+  },
+  "save-heap": {
+    "label": "ढीग जतन करा",
+    "slots": {
+      "file": "फाईल"
+    }
+  },
+  "set-heap": {
+    "label": "सेट हीप",
+    "slots": {
+      "heap": "ढीग"
+    }
+  },
+  "set": {
+    "label": "मूल्य सेट करा",
+    "slots": {
+      "name": "नाम",
+      "key": "की",
+      "value": "मूल्य"
+    }
+  },
+  "get": {
+    "label": "मूल्य मिळवा",
+    "slots": {
+      "name": "नाम",
+      "key": "की"
+    }
+  },
+  "dictionary": {
+    "label": "शब्दकोश",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "show-dictionary": {
+    "label": "शब्दकोश दाखवा",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "save-dictionary": {
+    "label": "शब्दकोश जतन करा",
+    "slots": {
+      "name": "नाम",
+      "file": "फाईल"
+    }
+  },
+  "set-dictionary": {
+    "label": "शब्दकोश सेट करा",
+    "slots": {
+      "name": "नाम",
+      "dictionary": "शब्दकोश"
+    }
+  }
+}
