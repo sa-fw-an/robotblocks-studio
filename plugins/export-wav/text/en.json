@@ -1,0 +1,5 @@
+{
+  "title": "WAV export",
+  "description": "Saves the sound of your program as a WAV file, made faster than it plays.",
+  "label": "WAV sound file"
+}
