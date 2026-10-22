@@ -103,8 +103,6 @@ test('a hidden tab still draws: the wake-up timer shows due drawings when no scr
 });
 
 test('the Art preset runs in step mode: each press of Step draws more', async ({ page }) => {
-  // Fails today: a paused run's time stays before 0, so drawings booked while stepping never come due.
-  test.fail();
   await openArtSquares(page);
 
   await stepUntilDrawn(page);
