@@ -15,6 +15,10 @@ const ICON_PATHS = {
   fullScreen: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
   leaveFullScreen: 'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5',
   hide: 'M5 12h14',
+  palettes: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  blocks: 'M4 5h10v5H4zM4 14h16v5H4z',
+  stage: 'M3 5h18v14H3zM7 15l3-4 3 3 2-2 3 3',
+  panels: 'M3 4h18v16H3zM15 4v16',
 };
 
 /** The names of the window's own icons. */

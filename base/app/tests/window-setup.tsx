@@ -135,6 +135,7 @@ export async function showWindow(options: WindowOptions = {}) {
       notices={<Words text="notices" />}
       palettes={<Words text="palettes" />}
       workspace={<Words text="workspace" />}
+      isDragging={false}
     />,
   );
   return { kernel, program, project, userSettings, ...fakeEngine, ...fakeStorage };

@@ -2,7 +2,6 @@ import type { Registry } from '@rbs/kernel';
 import type { ReactNode } from 'react';
 import type { Announcer } from '../access/announcer';
 import type { ProjectSource } from '../project-source';
-import { IconButton } from './icons';
 import { listPieces } from './piece-order';
 import { SharedSpaceItems } from './PieceView';
 import type { BuiltInItem, PieceParts } from './PieceView';
@@ -27,7 +26,8 @@ export type ToolbarProps = {
   parts: PieceParts;
   menu: ReactNode;
   saveStatus: ReactNode;
-  openSettings: () => void;
+  // The gear button, which opens the settings screen (09 §12).
+  settingsButton: ReactNode;
 };
 
 function startItems({ menu, project, saveStatus, parts }: ToolbarProps): BuiltInItem[] {
@@ -47,15 +47,8 @@ function startItems({ menu, project, saveStatus, parts }: ToolbarProps): BuiltIn
   ];
 }
 
-function endItems({ openSettings, parts }: ToolbarProps): BuiltInItem[] {
-  const label = parts.findText('window.openSettings');
-  return [
-    {
-      order: SETTINGS_ORDER,
-      name: 'settings',
-      view: <IconButton icon="settings" label={label} onClick={openSettings} />,
-    },
-  ];
+function endItems({ settingsButton }: ToolbarProps): BuiltInItem[] {
+  return [{ order: SETTINGS_ORDER, name: 'settings', view: settingsButton }];
 }
 
 /** The toolbar: `toolbar.start`, the base's `toolbar.run`, then `toolbar.end` (09 §3). */

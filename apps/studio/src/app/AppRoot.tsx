@@ -158,6 +158,25 @@ function MenuWithPlugins({ parts, findText }: { parts: AppParts; findText: FindT
   );
 }
 
+// The save state under the project title; while storage is full it offers a download (10 §7.4).
+function SaveStatusUnderTitle({ parts, findText }: { parts: AppParts; findText: FindText }) {
+  const { storage } = parts;
+  return (
+    <SaveStatus
+      appStorage={storage.appStorage}
+      findText={findText}
+      announcer={parts.announcer}
+      onDownload={() => void downloadProject(storage, findText('storage.untitled'))}
+    />
+  );
+}
+
+// On a phone the palette drawer slides away when a drag starts, so the window hears about drags (08 §13.2).
+function useIsDragging(parts: AppParts): boolean {
+  const view = parts.editorState.workspace;
+  return useSyncExternalStore(view.subscribe, () => view.getState().drag !== undefined);
+}
+
 /** The whole app: the window with the editor, saving and the keyboard layer joined in (12 §6). */
 export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
   const { storage } = parts;
@@ -167,14 +186,7 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
   const findText = useFindText(parts, set, settings.language);
   const editor = useEditor(parts, set, kernel, findText);
   const keyboard = useMemo(() => makeKeyboardParts(editor, parts.announcer), [editor, parts]);
-  const saveStatus = (
-    <SaveStatus
-      appStorage={storage.appStorage}
-      findText={findText}
-      announcer={parts.announcer}
-      onDownload={() => void downloadProject(storage, findText('storage.untitled'))}
-    />
-  );
+  const isDragging = useIsDragging(parts);
   return (
     <>
       <LiveRegions announcer={parts.announcer} />
@@ -190,10 +202,11 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
           languages={LANGUAGE_NAMES}
           announcer={parts.announcer}
           menu={<MenuWithPlugins parts={parts} findText={findText} />}
-          saveStatus={saveStatus}
+          saveStatus={<SaveStatusUnderTitle parts={parts} findText={findText} />}
           notices={<Notices parts={parts} findText={findText} />}
           palettes={<PaletteBar editor={editor} />}
           workspace={<Workspace editor={editor} />}
+          isDragging={isDragging}
         />
       </AccessProvider>
     </>

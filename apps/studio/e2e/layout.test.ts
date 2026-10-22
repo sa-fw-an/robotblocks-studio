@@ -16,10 +16,13 @@ function pageOverflow(page: Page) {
 test.describe('phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
-  test('On a phone the app opens and shows "Works best on a bigger screen".', async ({ page }) => {
+  test('On a phone the app opens in the phone layout, with one bottom bar and nothing sticking out', async ({
+    page,
+  }) => {
     await openApp(page);
 
-    await expect(page.getByText('Works best on a bigger screen')).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Views' })).toBeVisible();
+    expect(await pageOverflow(page)).toEqual({ sideways: 0, downwards: 0 });
   });
 });
 
@@ -35,7 +38,7 @@ for (const viewport of [
     }) => {
       await openApp(page);
 
-      await expect(page.getByText('Works best on a bigger screen')).toHaveCount(0);
+      await expect(page.getByRole('navigation', { name: 'Views' })).toHaveCount(0);
       expect(await pageOverflow(page)).toEqual({ sideways: 0, downwards: 0 });
     });
   });
