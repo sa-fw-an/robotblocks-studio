@@ -6,6 +6,7 @@ import type {
   PlainObject,
   PluginMemory,
   RunResult,
+  Signal,
 } from '@rbs/plugin-api';
 import { makeFakeStage } from './fake-stage';
 import type { FakeStage } from './fake-stage';
@@ -26,6 +27,8 @@ export type FakeThread = {
   now: number;
   // Runs when a block runs its mouth, like the blocks inside it.
   insideMouth: () => void;
+  // The signal the blocks inside give back, like 'break' from a stop block.
+  mouthSignal: Signal | undefined;
 };
 
 export function makeFakeRun(stage: FakeStage = makeFakeStage()): FakeRun {
@@ -44,10 +47,10 @@ function firstMemory(definition: PluginMemory, part: 'thread' | 'shared', stack:
 
 type ThreadTiming = Omit<FakeThread, 'ctx'>;
 
-function* runFakeMouth(thread: ThreadTiming): MayPause<undefined> {
+function* runFakeMouth(thread: ThreadTiming): MayPause<Signal | undefined> {
   yield { kind: 'until', time: thread.now };
   thread.insideMouth();
-  return undefined;
+  return thread.mouthSignal;
 }
 
 // The fake keeps one memory per definition, made from that same definition, so the type matches.
@@ -70,7 +73,11 @@ function memoryParts(run: FakeRun, stack: string): Pick<BlockCtx, 'memory' | 'sh
 
 /** A thread that runs the stack `stack`, at run time 0, in this fake run. */
 export function makeFakeThread(run: FakeRun, stack = 's1'): FakeThread {
-  const thread: ThreadTiming = { now: 0, insideMouth: () => undefined };
+  const thread: ThreadTiming = {
+    now: 0,
+    insideMouth: () => undefined,
+    mouthSignal: undefined,
+  };
   const ctx: BlockCtx = {
     ...memoryParts(run, stack),
     now: () => thread.now,
