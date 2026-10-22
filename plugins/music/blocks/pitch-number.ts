@@ -20,7 +20,7 @@ export default defineBlock({
     const player = playerForBlock(ctx);
     const thread = ctx.memory(musicMemory);
     const tuning = tuningOf(player.settings, thread);
-    const pitch = pitchFromSemitone(thread.pitchNumberZero + number, 'solfege', tuning);
+    const pitch = pitchFromSemitone(thread.pitchNumberZero + number, 'solfege', tuning, 'flat');
     yield* addToNote(player, (note) => {
       addPitch(player.settings, thread, note, pitch);
     });

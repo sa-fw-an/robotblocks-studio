@@ -7,7 +7,8 @@ import {
   writePitchName,
 } from './pitch-names';
 import type { PitchValue } from './pitch-names';
-import { SEMITONES_PER_OCTAVE, tonicStep, usesFlats, withinOctave } from './scales';
+import { spellingOf } from './key-spelling';
+import { SEMITONES_PER_OCTAVE, tonicStep, withinOctave } from './scales';
 import type { Key, Scale } from './scales';
 
 // Pitches are counted in semitones from C0, so A4 is 57 and C4 is 48.
@@ -52,16 +53,24 @@ export function semitoneFromHertz(hz: number, a4: number): number {
   return Math.round(A4_SEMITONE + SEMITONES_PER_OCTAVE * Math.log2(hz / a4));
 }
 
-/** Names a semitone count as solfège or letters, spelled with sharps or flats to suit the key. */
+// A natural key, like C major, spells a moved pitch with sharps, but v3 spells a pitch number with flats.
+function spellsWithFlats(tuning: Tuning, naturalSpelling: 'sharp' | 'flat'): boolean {
+  const spelling = spellingOf(tuning.key);
+  return spelling === 'flat' || (spelling === 'natural' && naturalSpelling === 'flat');
+}
+
+/** Names a semitone count as solfège or letters, spelled with sharps or flats to suit the key, as v3 does. */
 export function pitchFromSemitone(
   semitone: number,
   style: 'solfege' | 'letters',
   tuning: Tuning,
+  naturalSpelling: 'sharp' | 'flat' = 'sharp',
 ): PitchValue {
   const tonic = style === 'solfege' && tuning.isMovableDo ? tonicStep(tuning.key) : 0;
   const fromDo = semitone - tonic;
   const step = withinOctave(fromDo);
-  const degree = (usesFlats(tuning.key) ? FLAT_DEGREES : SHARP_DEGREES)[step] ?? 0;
+  const degrees = spellsWithFlats(tuning, naturalSpelling) ? FLAT_DEGREES : SHARP_DEGREES;
+  const degree = degrees[step] ?? 0;
   const names = style === 'solfege' ? SOLFEGE : LETTERS;
   const base = names[degree] ?? '';
   const accidental = step - (NAME_STEPS[degree] ?? 0);

@@ -5,19 +5,6 @@ export type Key = { tonic: string; mode: string };
 
 export const SEMITONES_PER_OCTAVE = 12;
 
-// How far each mode's tonic sits above the tonic of the major key with the same notes: D dorian is C major.
-const SEMITONES_ABOVE_RELATIVE_MAJOR: Record<string, number> = {
-  major: 0,
-  dorian: 2,
-  phrygian: 4,
-  lydian: 5,
-  mixolydian: 7,
-  minor: 9,
-  locrian: 11,
-};
-
-// The major keys written with flats, F, Bb, Eb, Ab and Db, as semitones above C.
-const FLAT_MAJOR_KEYS = [5, 10, 3, 8, 1];
 export const KEY_NAMES = [
   'C',
   'C#',
@@ -45,16 +32,6 @@ export function tonicStep(key: Key): number {
   const name = readPitchName(key.tonic);
   if (name === undefined) return 0;
   return withinOctave((NAME_STEPS[LETTERS.indexOf(name.base)] ?? 0) + name.accidental);
-}
-
-/** Whether the key signature of the tonic and mode has flats, like D minor (one flat), so pitches are spelled with flats. */
-export function usesFlats(key: Key): boolean {
-  const tonic = readPitchName(key.tonic);
-  if (tonic !== undefined && tonic.accidental !== 0) return tonic.accidental < 0;
-  const relativeMajor = withinOctave(
-    tonicStep(key) - (SEMITONES_ABOVE_RELATIVE_MAJOR[key.mode] ?? 0),
-  );
-  return FLAT_MAJOR_KEYS.includes(relativeMajor);
 }
 
 /** A key's tonic and the semitones above it of each note of its scale. */
