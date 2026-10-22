@@ -13,6 +13,10 @@ body {
   --motion-normal: 180ms;
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  /* Shapes: no pills. Controls, panels and small tags each have one radius. */
+  --control-radius: 8px;
+  --panel-radius: 12px;
+  --badge-radius: 6px;
   display: flex;
   flex-direction: column;
   height: 100dvh;
@@ -485,6 +489,32 @@ body {
     display: flex;
     flex-direction: column-reverse;
   }
+}
+
+/* Settings' Project section: one full-width row per action (09 §5). */
+.rbs-project-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rbs-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rbs-project-actions button {
+  width: 100%;
+  min-height: var(--rbs-touch);
+  padding: 0 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--control-radius);
+  background: var(--ui-panel);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color var(--motion-fast) var(--ease-out);
+}
+
+.rbs-project-actions button:hover {
+  border-color: var(--ui-accent);
 }
 
 /* A dialog over the window, like My Projects; not modal, so Stop still works (09 §5). */

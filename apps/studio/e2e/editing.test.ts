@@ -9,6 +9,7 @@ import {
   openFile,
   workspace,
   workspaceBlocks,
+  chooseProjectAction,
 } from './app-page';
 
 function politeWords(page: Page): Promise<string> {
@@ -74,8 +75,7 @@ test('One drag = one undo step. Picker edits are one step each.', async ({ page 
 
 async function saveToFile(page: Page): Promise<Buffer> {
   const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Menu' }).click();
-  await page.getByRole('menuitem', { name: 'Save to a file' }).click();
+  await chooseProjectAction(page, 'Save to a file');
   const path = await (await download).path();
   const { readFile } = await import('node:fs/promises');
   return readFile(path);

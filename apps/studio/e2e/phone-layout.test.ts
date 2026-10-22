@@ -84,16 +84,15 @@ async function checkEveryView(page: Page): Promise<void> {
 }
 
 async function openMyProjectsAndSettings(page: Page): Promise<void> {
-  await page.getByRole('button', { name: 'Menu' }).tap();
-  await page.getByRole('menuitem', { name: 'My projects…' }).tap();
+  await page.getByRole('button', { name: 'Settings', exact: true }).tap();
+  expect(await sidewaysOverflow(page)).toBe(0);
+  expect(await smallControls(page)).toEqual([]);
+
+  await page.getByRole('button', { name: 'My projects…' }).tap();
   const myProjects = page.getByRole('dialog', { name: 'My projects' });
   await expect(myProjects).toBeVisible();
   expect(await sidewaysOverflow(page)).toBe(0);
   await myProjects.getByRole('button', { name: 'Close' }).tap();
-
-  await page.getByRole('button', { name: 'Settings', exact: true }).tap();
-  expect(await sidewaysOverflow(page)).toBe(0);
-  expect(await smallControls(page)).toEqual([]);
   await page.getByRole('button', { name: 'Close settings' }).tap();
   await expect(bottomBar(page)).toBeVisible();
 }

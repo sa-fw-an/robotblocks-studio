@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp, workspace } from './app-page';
+import { chooseProjectAction, openApp, workspace } from './app-page';
 
 const SERIOUS = ['serious', 'critical'];
 
@@ -44,8 +44,7 @@ test(`${DONE_WHEN} (settings)`, async ({ page }) => {
 
 test(`${DONE_WHEN} (My Projects)`, async ({ page }) => {
   await openApp(page);
-  await page.getByRole('button', { name: 'Menu' }).click();
-  await page.getByRole('menuitem', { name: 'My projects…' }).click();
+  await chooseProjectAction(page, 'My projects…');
   await expect(page.getByRole('dialog', { name: 'My Projects' })).toBeVisible();
 
   expect(await seriousFailures(page)).toEqual([]);
@@ -53,8 +52,7 @@ test(`${DONE_WHEN} (My Projects)`, async ({ page }) => {
 
 test(`${DONE_WHEN} (plugins screen with a question)`, async ({ page }) => {
   await openApp(page);
-  await page.getByRole('button', { name: 'Menu' }).click();
-  await page.getByRole('menuitem', { name: 'Plugins and presets…' }).click();
+  await chooseProjectAction(page, 'Plugins and presets…');
   await page.getByRole('switch', { name: 'Sound' }).click();
   await expect(page.getByRole('alertdialog')).toBeVisible();
 

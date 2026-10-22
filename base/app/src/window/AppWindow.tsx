@@ -5,6 +5,7 @@ import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import type { AppStorage } from '../storage';
+import type { ProjectStorage } from '../storage/index';
 import { listBaseSettings, readBaseSettings } from './base-settings';
 import type { BaseSettingValues } from './base-settings';
 import { useDrawingFrames } from './due-visuals';
@@ -12,6 +13,7 @@ import { IconButton } from './icons';
 import type { DrawingEngine } from './due-visuals';
 import { useLayoutSize } from './layout-size';
 import { PhoneBar } from './PhoneBar';
+import { ProjectActions } from './ProjectActions';
 import type { PhoneView } from './PhoneBar';
 import { listPieces } from './piece-order';
 import type { PieceParts } from './PieceView';
@@ -42,8 +44,11 @@ export type AppWindowProps = {
   languages: Readonly<Record<string, string>>;
   // The app's one screen-reader voice (09 §13.1).
   announcer: Announcer;
-  // The app menu (New, Open, Save…), the save state under the title, the palette bar and the workspace come from other App parts.
-  menu: ReactNode;
+  // Settings' Project section saves and opens projects here (09 §5).
+  projectStorage: ProjectStorage;
+  // The Plugins and presets screen is the join's, since it rebuilds the app (03 §11.2).
+  openPlugins: () => void;
+  // The save state under the title, the palette bar and the workspace come from other App parts.
   saveStatus: ReactNode;
   // Warnings that stay while they apply, like an update or the project open in another tab (09 §10).
   notices: ReactNode;
@@ -97,10 +102,18 @@ function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
     kernel.registry.settings,
     kernel.plugins,
   );
-  return <SettingsScreen {...props} sections={sections} />;
+  const projectActions = (
+    <ProjectActions
+      storage={props.projectStorage}
+      findText={props.findText}
+      openPlugins={props.openPlugins}
+      closeSettings={props.close}
+    />
+  );
+  return <SettingsScreen {...props} sections={sections} projectActions={projectActions} />;
 }
 
-// The gear button and the screen it opens. Like My Projects in the app menu, it keeps its own open state.
+// The gear button and the screen it opens, with the project actions as its first section (09 §5, §12).
 function SettingsButton(props: AppWindowProps): ReactNode {
   const [isOpen, setIsOpen] = useState(false);
   return (

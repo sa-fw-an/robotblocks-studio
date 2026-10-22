@@ -128,6 +128,7 @@
         "plugins": "Plugins"
       },
       "sections": {
+        "project": "Project",
         "general": "General",
         "look": "Look and size"
       },
@@ -169,8 +170,7 @@
         "help": "Seconds to wait between blocks when Slow is on."
       }
     },
-    "menu": {
-      "label": "Menu",
+    "project": {
       "newProject": "New project",
       "myProjects": "My projects…",
       "saveToFile": "Save to a file",

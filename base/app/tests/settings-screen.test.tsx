@@ -58,6 +58,7 @@ test('a project setting shows its value from the project, tagged "This project"'
 test('a slow speed outside 0.1 to 2 seconds is not kept', async () => {
   const { written } = await showWindow();
   const dialog = openSettings();
+  fireEvent.click(within(dialog).getByRole('button', { name: 'General' }));
 
   fireEvent.change(within(dialog).getByRole('spinbutton', { name: 'Slow speed' }), {
     target: { value: '9' },

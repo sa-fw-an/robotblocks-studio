@@ -88,7 +88,8 @@ export function SettingsScreen(props: SettingsScreenProps): ReactNode {
 
   // Not modal, so the toolbar's Stop still works while it is open (09 §5).
   function closeOnEscape(event: KeyboardEvent): void {
-    if (event.key !== 'Escape') return;
+    // A dialog over Settings, like My Projects, takes its own Escape first.
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
     event.preventDefault();
     close();
   }

@@ -1,14 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { openApp, openFile, workspace, workspaceBlocks } from './app-page';
+import { chooseProjectAction, openApp, openFile, workspace, workspaceBlocks } from './app-page';
 
 const TWO_COUNTERS = readFileSync(new URL('../tests/projects/two-counters.json', import.meta.url));
 const TWO_COUNTERS_BLOCKS = 11;
 
 async function openPluginsScreen(page: Page): Promise<Locator> {
-  await page.getByRole('button', { name: 'Menu' }).click();
-  await page.getByRole('menuitem', { name: 'Plugins and presets…' }).click();
+  await chooseProjectAction(page, 'Plugins and presets…');
   return page.getByRole('dialog', { name: 'Plugins and presets' });
 }
 
