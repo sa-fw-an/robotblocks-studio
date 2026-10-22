@@ -17,12 +17,14 @@ but never moves it. `scroll` moves the view; the edges move with it.
 ## Colours
 
 A colour is v3's three numbers, each 0 to 100: hue, shade and grey (`StageColor` in `services.ts`).
-Hue wraps around; shade and grey are clamped. The CSS colour comes from v3's Munsell table
-(`munsell.json`). A colour slot reads:
+Hue wraps around; shade and grey are clamped. The CSS colour comes from a small formula in
+`color-formula.ts`, worked out in OKLCH (`oklch.ts`), a colour space where equal steps look equal.
+Hues keep v3's meaning (0 red, 10 orange, 20 yellow, 40 green, 70 blue, 90 purple), but every hue
+is bright at shade 50, and grey 100 is the most colour the screen can show. A colour slot reads:
 
 - a number as a hue, with shade 50 and grey 100, like a new turtle;
 - text like `70, 50, 100` as hue, shade and grey;
-- text like `#ff0000` as the nearest colour in the table.
+- text like `#ff0000` as the nearest hue, shade and grey, in whole numbers.
 
 The colour picker has rings for hue, shade and grey, a box for any colour, and a swatch.
 
