@@ -34,7 +34,7 @@ Nothing.
 
 ## Services it gives
 
-- `stage`: books drawings and sprites at run times, gives the stage edges, and reads values as colours. Types in `services.ts`. Every change is booked with `api.time.bookVisual`, never drawn at once. A headless run books nothing and changes nothing on screen, even with `scroll`.
+- `stage`: books drawings and sprites at run times, gives the stage edges, and reads values as colours. Types in `services.ts`. Every change is booked with `api.time.bookVisual`, never drawn at once. A headless run books nothing and changes nothing on screen, even with `scroll`. In a headless render every change is recorded instead, as the bookings listed in `StageBookings`, so picture exporters see what Play would have drawn.
 
 ## Messages it sends
 
