@@ -3,7 +3,7 @@ import type { PlainObject, PlainValue } from '@rbs/plugin-api';
 import type { LayoutSize } from '../window/layout-size';
 import { clamp } from '../window/stage-card-place';
 
-/** Where a floating tool window sits, in pixels from the top and from the starting edge of the window's middle, and its size. */
+/** Where a floating tool window sits, in pixels from the top and from the starting edge of the workspace, and its size. */
 export type ToolPlace = { x: number; y: number; width: number; height: number };
 
 /** What the window remembers about one tool for one layout size: docked or floating, and where (09 §6.2). */

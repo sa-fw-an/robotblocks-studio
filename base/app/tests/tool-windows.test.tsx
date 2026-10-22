@@ -156,13 +156,14 @@ test('"dock": docking moves the window beside the side panels, and the choice is
   });
 });
 
-test('"maximize, roll up": maximize fills the middle; roll up keeps only the title bar', async () => {
+test('"maximize, roll up": maximize fills the workspace; roll up keeps only the title bar', async () => {
   const shown = await showWithTools();
   shown.open('sea.net');
   const dialog = screen.getByRole('dialog', { name: 'Net' });
 
   fireEvent.click(screen.getByRole('button', { name: 'Maximize' }));
   expect(dialog.dataset.maximized).toBe('true');
+  expect(screen.getByRole('main', { name: 'Workspace' }).contains(dialog)).toBe(true);
   fireEvent.keyDown(dialog, { key: 'M', ctrlKey: true, shiftKey: true });
   expect(dialog.dataset.maximized).toBeUndefined();
 
