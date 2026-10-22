@@ -10,7 +10,13 @@
   color: var(--ui-text);
 }
 
+/* The search box stays at the top while the palettes scroll under it (08 §5).
+   A ring of panel colour round it hides the rows passing behind its edges. */
 .rbs-search {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  box-shadow: 0 0 0 8px var(--ui-panel);
   min-height: 44px;
   padding: 0 8px;
   border: 1px solid var(--ui-border);
