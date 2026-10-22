@@ -11,7 +11,8 @@
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 },
-    { "name": "drums", "version": 1 }
+    { "name": "drums", "version": 1 },
+    { "name": "ensemble", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -242,7 +243,7 @@
       "next": "b55"
     },
     "b55": { "name": "turtle.pen-down", "next": "b47" },
-    "b47": { "name": "v3.setturtlename2", "slots": { "arg1": "clang" }, "next": "b16" },
+    "b47": { "name": "ensemble.set-name", "slots": { "name": "clang" }, "next": "b16" },
     "b17": { "name": "v3.myclick", "slots": { "value": null } },
     "b16": { "name": "v3.listen", "slots": { "arg1": { "block": "b17" }, "arg2": "action2" } },
     "b196": {

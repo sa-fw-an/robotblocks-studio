@@ -10,7 +10,8 @@
     { "name": "stage", "version": 1 },
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "ensemble", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -130,8 +131,8 @@
     "b165": { "name": "turtle.set-hue", "slots": { "hue": { "block": "b169" } }, "next": "b149" },
     "b168": { "name": "turtle.color" },
     "b149": {
-      "name": "v3.setturtlecolor",
-      "slots": { "arg1": { "block": "b168" } },
+      "name": "ensemble.set-thread-color",
+      "slots": { "color": { "block": "b168" } },
       "next": "b156"
     },
     "b156": { "name": "turtle.pen-up", "next": "b150" },
