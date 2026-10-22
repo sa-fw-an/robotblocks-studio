@@ -2,13 +2,7 @@ import { expect, test } from 'vitest';
 import { intervalName } from '../interval-names';
 import { C4_SEMITONE, hertzOf } from '../pitch-hertz';
 import { scaleStepsBetween, semitoneOfDegree } from '../scales';
-import {
-  EQUAL_TEMPERAMENT,
-  ratiosOf,
-  readCustomRatios,
-  TEMPERAMENT_NAMES,
-  tunedHertz,
-} from '../temperaments';
+import { EQUAL_TEMPERAMENT, ratiosOf, TEMPERAMENT_NAMES, tunedHertz } from '../temperaments';
 
 const C4_HZ = hertzOf(C4_SEMITONE, 440);
 const C_MAJOR = { tonic: 0, offsets: [0, 2, 4, 5, 7, 9, 11] };
@@ -81,13 +75,13 @@ test('the base pitch keeps its equal-temperament hertz, so a temperament can sta
 });
 
 test('a custom temperament reads ratios starting at 1/1, each bigger than the last, all below 2/1', () => {
-  expect(readCustomRatios('1/1 9/8 5/4 3/2')).toEqual([1, 9 / 8, 5 / 4, 3 / 2]);
-  expect(readCustomRatios(' 1, 1.2, 1.5 ')).toEqual([1, 1.2, 1.5]);
-  expect(readCustomRatios('9/8 5/4')).toBeUndefined();
-  expect(readCustomRatios('1/1 5/4 9/8')).toBeUndefined();
-  expect(readCustomRatios('1/1 3/2 2/1')).toBeUndefined();
-  expect(readCustomRatios('1/1 lots')).toBeUndefined();
-  expect(readCustomRatios('')).toBeUndefined();
+  expect(ratiosOf('custom', '1/1 9/8 5/4 3/2')).toEqual([1, 9 / 8, 5 / 4, 3 / 2]);
+  expect(ratiosOf('custom', ' 1, 1.2, 1.5 ')).toEqual([1, 1.2, 1.5]);
+  expect(ratiosOf('custom', '9/8 5/4')).toBeUndefined();
+  expect(ratiosOf('custom', '1/1 5/4 9/8')).toBeUndefined();
+  expect(ratiosOf('custom', '1/1 3/2 2/1')).toBeUndefined();
+  expect(ratiosOf('custom', '1/1 lots')).toBeUndefined();
+  expect(ratiosOf('custom', '')).toBeUndefined();
   expect(ratiosOf('custom', '1/1 6/5')).toEqual([1, 6 / 5]);
   expect(ratiosOf('no-such-tuning', '1/1')).toBeUndefined();
 });
