@@ -69,8 +69,8 @@ export type Articulation = { kind: 'staccato' | 'slur'; length: Fraction };
 
 /** In each pair of notes of `value`, the first is longer by `amount` and the second shorter by it (`swing`). */
 export type Swing = { amount: Fraction; value: Fraction; isSecond: boolean };
-/** The temperament a thread chose with `set-temperament`, and its base pitch in semitones from C0 (07 §8). */
-export type TemperamentChoice = { name: string; base: number };
+/** The temperament a thread chose with `set-temperament`, and its base pitch (07 §8). */
+export type TemperamentChoice = { name: string; base: PitchValue };
 
 /** An `invert` around a pitch, in semitones from C0: even, odd (around the half step above) or by scale steps. */
 export type Inversion = { center: number; style: 'even' | 'odd' | 'scalar' };

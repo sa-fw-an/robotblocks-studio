@@ -121,13 +121,15 @@
       "equal": "equal (12 steps)",
       "just": "just intonation",
       "pythagorean": "Pythagorean",
-      "meantone": "meantone (quarter-comma)",
+      "meantone": "meantone (quarter-comma, 12 steps)",
       "equal-5": "equal (5 steps)",
       "equal-7": "equal (7 steps)",
       "equal-17": "equal (17 steps)",
       "equal-19": "equal (19 steps)",
       "equal-31": "equal (31 steps)",
-      "custom": "custom"
+      "custom": "custom",
+      "meantone-third": "meantone (1/3 comma, 19 steps)",
+      "meantone-quarter": "meantone (1/4 comma, 21 steps)"
     },
     "custom-temperament": {
       "label": "Custom temperament",
@@ -761,13 +763,15 @@
       "equal": "equal (12 steps)",
       "just": "just intonation",
       "pythagorean": "Pythagorean",
-      "meantone": "meantone (quarter-comma)",
+      "meantone": "meantone (quarter-comma, 12 steps)",
       "equal-5": "equal (5 steps)",
       "equal-7": "equal (7 steps)",
       "equal-17": "equal (17 steps)",
       "equal-19": "equal (19 steps)",
       "equal-31": "equal (31 steps)",
-      "custom": "custom"
+      "custom": "custom",
+      "meantone-third": "meantone (1/3 comma, 19 steps)",
+      "meantone-quarter": "meantone (1/4 comma, 21 steps)"
     }
   },
   "key": {

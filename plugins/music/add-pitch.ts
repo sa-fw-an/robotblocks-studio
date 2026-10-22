@@ -6,7 +6,7 @@ import { pitchToText } from './pitch-names';
 import type { PitchValue } from './pitch-names';
 import { chordPitch, intervalPitch, invertPitch, stepPitch, transposePitch } from './pitch-moves';
 import { HERTZ_SYMBOL } from './pitch-value';
-import { tunedHertz } from './temperaments';
+import { tunedHertz } from './tuned-hertz';
 import { tuningOf } from './thread-state';
 
 // v3 plays every named pitch in octave 1 to 10 (v3 getNote).
@@ -43,9 +43,8 @@ function addNeighbour(
   const { move, steps } = thread.neighbour;
   const neighbour =
     move === 'scalar' ? stepPitch(pitch, steps, tuning) : transposePitch(pitch, steps, tuning);
-  const semitone = semitoneOf(neighbour, tuning);
-  if (semitone === undefined) return;
-  const hz = tunedHertz(semitone, tuning.temperament, tuning.a4) * thread.ratio;
+  if (semitoneOf(neighbour, tuning) === undefined) return;
+  const hz = tunedHertz(neighbour, tuning) * thread.ratio;
   note.neighbours.push({ hz, text: thread.ratio === 1 ? pitchToText(neighbour) : hertzText(hz) });
 }
 
@@ -56,9 +55,8 @@ function addNamedPitch(
   pitch: PitchValue,
   tuning: Tuning,
 ) {
-  const semitone = semitoneOf(pitch, tuning);
-  if (semitone === undefined) return;
-  const hz = tunedHertz(semitone, tuning.temperament, tuning.a4) * thread.ratio;
+  if (semitoneOf(pitch, tuning) === undefined) return;
+  const hz = tunedHertz(pitch, tuning) * thread.ratio;
   note.namedPitches.push(pitch);
   addSound(thread, note, hz, thread.ratio === 1 ? pitchToText(pitch) : hertzText(hz));
   addNeighbour(thread, note, pitch, tuning);
@@ -168,11 +166,9 @@ export function addHertz(
   // Hertz keep their own octave, so a pitch people can't hear stays unheard (07 §8).
   const changed = movedPitch(thread, nearest, tuning);
   note.firstPitch ??= nearest;
-  const changedSemitone = semitoneOf(changed, tuning) ?? nearestSemitone;
   const shift = isSamePitch(changed, nearest)
     ? 1
-    : tunedHertz(changedSemitone, tuning.temperament, tuning.a4) /
-      tunedHertz(nearestSemitone, tuning.temperament, tuning.a4);
+    : tunedHertz(changed, tuning) / tunedHertz(nearest, tuning);
   const changedHz = hz * shift * thread.ratio;
   addSound(thread, note, changedHz, hertzText(changedHz));
   addIntervals(thread, note, changed, tuning);

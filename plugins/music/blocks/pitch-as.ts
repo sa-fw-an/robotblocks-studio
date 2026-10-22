@@ -5,7 +5,7 @@ import { pitchFromSemitone, semitoneFromHertz, semitoneOf } from '../pitch-hertz
 import { pitchToText } from '../pitch-names';
 import { readPitch } from '../pitch-value';
 import { settingsOf } from '../player';
-import { tunedHertz } from '../temperaments';
+import { tunedHertz } from '../tuned-hertz';
 import { tuningOf } from '../thread-state';
 
 export default defineBlock({
@@ -29,8 +29,7 @@ export default defineBlock({
     const semitone =
       typeof read === 'number' ? semitoneFromHertz(read, tuning.a4) : semitoneOf(read, tuning);
     if (semitone === undefined) return ctx.fail('notPitch', { value: pitch });
-    if (as === 'hertz' && typeof read === 'number') return read;
-    if (as === 'hertz') return tunedHertz(semitone, tuning.temperament, tuning.a4);
+    if (as === 'hertz') return typeof read === 'number' ? read : tunedHertz(read, tuning);
     if (as === 'pitch-number') return semitone - ctx.memory(musicMemory).pitchNumberZero;
     const style = as === 'solfege' ? 'solfege' : 'letters';
     return pitchToText(pitchFromSemitone(semitone, style, tuning));

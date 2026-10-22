@@ -3,7 +3,6 @@ import type { BlockCtx, Fraction, SettingsApi } from '@rbs/plugin-api';
 import { QUARTERS_PER_WHOLE_NOTE } from './beat-time';
 import memory from './memory';
 import type { Meter, MusicThreadMemory, TemperamentChoice } from './memory';
-import { C4_SEMITONE } from './pitch-hertz';
 import type { Temperament, Tuning } from './pitch-hertz';
 import { modeOffsets } from './modes';
 import { tonicStep } from './scales';
@@ -61,7 +60,7 @@ function scaleOf(key: Key, modes: Record<string, number[]>): Scale {
 /** The tuning from the settings alone, before any block changes the key, movable do or temperament. */
 export function defaultTuning(settings: SettingsApi): Tuning {
   const key = { tonic: settings.read(KEY_SETTING), mode: settings.read(MODE_SETTING) };
-  const temperament = { name: settings.read(TEMPERAMENT_SETTING), base: C4_SEMITONE };
+  const temperament = { name: settings.read(TEMPERAMENT_SETTING), base: EQUAL_TEMPERAMENT.base };
   return {
     key,
     scale: scaleOf(key, {}),
