@@ -565,7 +565,7 @@
     "slots": {
       "accidental": "alteración"
     },
-    "help": "Pone este sostenido o bemol a cada altura de adentro en lugar del suyo. Becuadro los quita.",
+    "help": "Sube o baja cada altura de adentro según este sostenido o bemol, como los bloques sostenido y bemol. Becuadro deja las alturas como están.",
     "options": {
       "natural": "becuadro ♮",
       "sharp": "sostenido ♯",
