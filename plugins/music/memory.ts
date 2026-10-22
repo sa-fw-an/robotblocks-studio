@@ -33,8 +33,10 @@ export type PlannedNote = {
   pitches: SoundingPitch[];
   drums: string[];
   instrument: string;
+  // The volume the pitches play at; each drum plays at its own in `drumVolumes`.
   volume: number;
   drumVolumes: Readonly<Record<string, number>>;
+  pan: number;
   vibrato: { depth: number; rateHz: number } | null;
   effects: SoundEffect[];
   glide: PlannedGlide | null;
@@ -54,8 +56,10 @@ export type TemperamentChoice = { name: string; base: number };
 /** An `invert` around a pitch, in semitones from C0: even, odd (around the half step above) or by scale steps. */
 export type Inversion = { center: number; style: 'even' | 'odd' | 'scalar' };
 
-/** An action that starts as a helper thread on every beat or every note of this thread (11 §5.5). */
-export type BeatHook = { every: 'beat' | 'note'; action: string };
+/** An action that starts as a helper thread on every beat or note of this thread, on one beat of each bar, or on the weak beats (11 §5.5). */
+export type BeatHook =
+  | { every: 'beat' | 'note' | 'weak-beat'; action: string }
+  | { every: 'strong-beat'; beat: number; action: string };
 
 /** Music's memory for one thread: its place in the music, its sound, and the note it is building (11 §5.5). */
 export type MusicThreadMemory = {
@@ -63,6 +67,8 @@ export type MusicThreadMemory = {
   wholeNotesPlayed: Fraction;
   // Null until the first note, which starts it at the thread's own time (07 §6.3).
   stretch: TempoStretch | null;
+  // How long the music before bar 1 is, in whole notes, from `pickup` (07 §7).
+  pickup: Fraction;
   // Fields that are null follow the master tempo or the plugin's settings.
   tempo: number | null;
   meter: Meter | null;
@@ -86,6 +92,10 @@ export type MusicThreadMemory = {
   drumForPitches: string | null;
   // From the drums plugin's `set-drum-volume`: a drum named here plays at this volume, not the note's.
   drumVolumes: Record<string, number>;
+  // From `set-instrument-volume`: an instrument named here plays at this volume, not the note's.
+  instrumentVolumes: Record<string, number>;
+  // From `set-pan`: -100 is all the way left, 0 the middle, 100 all the way right.
+  pan: number;
   // Notes inside a `tie` wait here, so notes of the same pitch can join before they are booked.
   tied: PlannedNote[] | null;
   beatHooks: BeatHook[];
@@ -135,6 +145,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
   thread: {
     wholeNotesPlayed: { top: 0, bottom: 1 },
     stretch: null,
+    pickup: { top: 0, bottom: 1 },
     tempo: null,
     meter: null,
     key: null,
@@ -152,6 +163,8 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     lastPitch: null,
     drumForPitches: null,
     drumVolumes: {},
+    instrumentVolumes: {},
+    pan: 0,
     tied: null,
     beatHooks: [],
     swing: null,

@@ -9,9 +9,9 @@ import type { TestBlock } from './music-rhythm-project';
 const TEMPO = 90;
 const SECONDS_PER_WHOLE_NOTE_AT_ONE_BPM = 240; // 4 quarter notes × 60 seconds
 
-/** Runs a test project with one stack per list of blocks, and checks nothing went wrong. */
-export async function runStacks(stacks: TestBlock[][]) {
-  const result = await runMusicText(projectText(stacks));
+/** Runs a test project with one stack per list of blocks, plus any named actions, and checks nothing went wrong. */
+export async function runStacks(stacks: TestBlock[][], actions: Record<string, TestBlock[]> = {}) {
+  const result = await runMusicText(projectText(stacks, actions));
   expect(result.errors).toEqual([]);
   return result;
 }
@@ -30,6 +30,22 @@ export function exactStarts(noteValues: readonly string[], startSeconds = 0): nu
 /** The data of every `music.notePlayed` message, in order. */
 export function notesPlayed(messages: readonly { name: string; data: PlainValue }[]) {
   return messages.filter((message) => message.name === 'music.notePlayed').map(({ data }) => data);
+}
+
+function printed(messages: readonly { name: string; data: PlainValue; runTime?: number }[]) {
+  return messages.filter((message) => message.name === 'logic.printed');
+}
+
+/** The run time of every `logic.printed` message, in order. */
+export function printTimes(
+  messages: readonly { name: string; data: PlainValue; runTime?: number }[],
+) {
+  return printed(messages).map((message) => message.runTime);
+}
+
+/** The text of every `logic.printed` message, in order. */
+export function printedTexts(messages: readonly { name: string; data: PlainValue }[]) {
+  return printed(messages).map((message) => fieldOf(message.data, 'text'));
 }
 
 /** One field of a message's data, or null when it has none. */

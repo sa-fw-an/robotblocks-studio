@@ -2,6 +2,7 @@ import type { MayPause } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import note from '../blocks/note';
 import pitch from '../blocks/pitch';
+import setPan from '../blocks/set-pan';
 import { makeMusicService } from '../music-service';
 import { makeFakeApi } from './fake-api';
 import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
@@ -99,4 +100,13 @@ test('a drum volume also sets the volume of pitches played as that drum', () => 
   runBlock(note, world, { value: '1/4' });
 
   expect(world.sound.hits).toMatchObject([{ instrument: 'drums.tom', volume: 20 }]);
+});
+
+test('set pan pans the drums a thread plays too', () => {
+  const world: FakeWorld = makeFakeWorld();
+
+  runBlock(setPan, world, { pan: 40 });
+  runToEnd(musicFor(world).playDrum(world.ctx, 'drums.kick'));
+
+  expect(world.sound.hits).toMatchObject([{ instrument: 'drums.kick', pan: 40 }]);
 });
