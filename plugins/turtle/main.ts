@@ -76,8 +76,9 @@ export default definePlugin({
   memory,
   run: {
     // Play makes fresh shared memory, so every turtle starts again at home; the old ones leave the stage (11 §5.3).
-    reset(api) {
-      hideTurtles(api);
+    // A headless run has no screen, so it leaves the screen's turtles alone, and an export never depends on the run before.
+    reset(api, run) {
+      if (!run.isHeadless) hideTurtles(api);
     },
   },
 });

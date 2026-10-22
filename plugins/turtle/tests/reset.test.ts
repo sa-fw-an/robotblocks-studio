@@ -56,6 +56,19 @@ test('a second reset has no old turtles left to take off', async () => {
   expect(stage.bookings).toHaveLength(bookingsBefore);
 });
 
+test('a headless Play takes no turtles off the screen; the next Play with a screen still does', async () => {
+  const stage = makeFakeStage();
+  const kernel = await startWithFakeStage(stage);
+  runBlock(forward, makeFakeThread(makeFakeRun(stage), 's1'), { steps: 10 });
+  const hidden = () => stage.bookings.filter((booking) => booking.kind === 'hideSprite');
+
+  contents.run?.reset?.(kernel.apiFor('turtle'), { isHeadless: true });
+  expect(hidden()).toEqual([]);
+  contents.run?.reset?.(kernel.apiFor('turtle'), { isHeadless: false });
+
+  expect(hidden()).toEqual([{ at: 0, kind: 'hideSprite', id: 'turtle.s1' }]);
+});
+
 test('turtle needs only the stage, never music or sound', () => {
   expect(info.needs).toEqual(['stage']);
 });
