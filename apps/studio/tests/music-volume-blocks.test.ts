@@ -42,9 +42,9 @@ test('golden timing: set instrument volume keeps every note in time and changes 
   expect(bookings.notes.map((booking) => booking.volume)).toEqual([80, 50]);
 });
 
-test('golden timing: volume reads the set volume at the exact time of the note after', async () => {
+test('golden timing: volume reads the master volume at the exact time of the note after', async () => {
   const { messages } = await runStacks([
-    [block('music.set-volume', { volume: 70 }, [noteOf('1/4'), printOf('music.volume')])],
+    [block('music.set-master-volume', { volume: 70 }), noteOf('1/4'), printOf('music.volume')],
   ]);
 
   expect(printedTexts(messages)).toEqual(['70']);

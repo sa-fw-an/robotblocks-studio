@@ -6,7 +6,7 @@ export default defineBlock({
   palette: 'pitch',
   shape: 'value',
   gives: 'music.pitch',
-  slots: { number: { type: 'number', default: 7, rules: { whole: true } } },
+  slots: { number: { type: 'number', default: 7 } },
   // The same pitch `pitch-number` plays for this number: 7 is sol 4.
-  run: (ctx, { number }) => pitchOfNumber(ctx, number),
+  run: (ctx, { number }) => pitchOfNumber(ctx, Math.floor(number)),
 });

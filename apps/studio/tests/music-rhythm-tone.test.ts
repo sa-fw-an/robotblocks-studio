@@ -49,10 +49,11 @@ test('golden timing: distortion keeps every note in time and books its effect on
   expect(notes[0]?.effects).toEqual([{ kind: 'distortion', amount: 40 }]);
 });
 
-test('golden timing: harmonic keeps every note in time and adds a pitch at twice the hertz', async () => {
+test('golden timing: harmonic keeps every note in time and swaps each pitch for twice its hertz, as v3 does', async () => {
   const notes = await runHolder('music.harmonic', { harmonic: 1 });
 
-  expect(notes[1]?.hz).toBe((notes[0]?.hz ?? 0) * 2);
+  expect(notes).toHaveLength(4);
+  expect(notes[0]?.hz).toBe((notes[3]?.hz ?? 0) * 2);
 });
 
 test('golden timing: vibrato keeps every note in time and wobbles 6 times a second for 1/16', async () => {
@@ -61,10 +62,16 @@ test('golden timing: vibrato keeps every note in time and wobbles 6 times a seco
   expect(notes[0]?.vibrato).toEqual({ depth: 5, rateHz: 6 });
 });
 
-test('golden timing: crescendo keeps every note in time and makes each note louder', async () => {
+test('golden timing: crescendo keeps every note in time, makes each note louder, then the volume goes back as in v3', async () => {
   const notes = await runHolder('music.crescendo', { change: 5 });
 
-  expect(notes.map((booking) => booking.volume)).toEqual([50, 55, 60, 65]);
+  expect(notes.map((booking) => booking.volume)).toEqual([50, 55, 60, 50]);
+});
+
+test('golden timing: decrescendo keeps every note in time and makes each note softer', async () => {
+  const notes = await runHolder('music.decrescendo', { change: 5 });
+
+  expect(notes.map((booking) => booking.volume)).toEqual([50, 45, 40, 50]);
 });
 
 test('golden timing: set default instrument keeps every note in time and changes the instrument', async () => {

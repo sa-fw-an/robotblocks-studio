@@ -6,7 +6,7 @@ import { FIRST_PITCH, pitchToText } from '../pitch-names';
 import type { PitchValue } from '../pitch-names';
 import { pitchValueToText, readPitch, readTypedPitch } from '../pitch-value';
 import { INSTRUMENT_SETTING, PITCH_NAMES_SETTING } from '../settings';
-import { tunedHertz } from '../temperaments';
+import { tunedHertz } from '../tuned-hertz';
 import { defaultTuning } from '../thread-state';
 import { pickPitchPart, pitchRings } from './pitch-rings';
 
@@ -17,12 +17,11 @@ const PREVIEW_CHANNEL = 'music-preview';
 // Picking a wedge plays the pitch at once, with the settings' key, temperament and instrument (08 §11.1).
 function playPreview(api: PluginApi, pitch: PitchValue): void {
   const tuning = defaultTuning(api.settings);
-  const semitone = semitoneOf(pitch, tuning);
-  if (semitone === undefined) return;
+  if (semitoneOf(pitch, tuning) === undefined) return;
   api.services.get<SoundService>('sound').playNow({
     channel: PREVIEW_CHANNEL,
     instrument: api.settings.read(INSTRUMENT_SETTING),
-    hz: tunedHertz(semitone, tuning.temperament, tuning.a4),
+    hz: tunedHertz(pitch, tuning),
     length: PREVIEW_SECONDS,
     volume: PREVIEW_VOLUME,
   });

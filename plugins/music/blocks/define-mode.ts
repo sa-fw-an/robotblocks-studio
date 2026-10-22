@@ -3,10 +3,12 @@ import musicMemory from '../memory';
 import { emptyNote } from '../play-note';
 import { withinOctave } from '../scales';
 
-// Semitones above the first pitch, in order, each once: C4, D4, E4 and C5 make 0, 2, 4.
-function offsetsFrom(semitones: readonly number[]): number[] {
-  const first = semitones[0] ?? 0;
-  const offsets = new Set(semitones.map((semitone) => withinOctave(semitone - first)));
+// As v3 does, each pitch counts as its pitch number within the octave, so D4 is 2; 0 is added if missing, and each counts once.
+function offsetsFrom(semitones: readonly number[], pitchNumberZero: number): number[] {
+  const offsets = new Set([
+    0,
+    ...semitones.map((semitone) => withinOctave(semitone - pitchNumberZero)),
+  ]);
   return [...offsets].sort((left, right) => left - right);
 }
 
@@ -26,7 +28,8 @@ export default defineBlock({
     const signal = yield* ctx.runMouth('do');
     thread.building = outer.building;
     thread.definingMode = outer.definingMode;
-    if (collected.length > 0) thread.modes = { ...thread.modes, [name]: offsetsFrom(collected) };
+    if (collected.length > 0)
+      thread.modes = { ...thread.modes, [name]: offsetsFrom(collected, thread.pitchNumberZero) };
     return signal;
   },
 });

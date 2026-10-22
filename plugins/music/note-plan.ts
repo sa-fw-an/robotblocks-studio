@@ -1,9 +1,15 @@
-import { addFractions } from '@rbs/plugin-api';
+import { addFractions, makeFraction, multiplyFractions, subtractFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import { findHelperStarts } from './beat-hooks';
 import { secondsAt, secondsFor, stretchAt } from './beat-time';
 import musicMemory from './memory';
-import type { MusicThreadMemory, NoteBeingBuilt, PlannedGlide, PlannedNote } from './memory';
+import type {
+  MusicThreadMemory,
+  NoteBeingBuilt,
+  PlannedGlide,
+  PlannedNeighbour,
+  PlannedNote,
+} from './memory';
 import type { Player } from './player';
 import { instrumentOf, meterOf, tempoAt } from './thread-state';
 
@@ -26,10 +32,28 @@ type NoteSounds = Pick<
   | 'glide'
 >;
 
+// The note's first part and its neighbour each last one neighbour value (v3 RhythmActions.js).
+const NEIGHBOUR_PARTS = makeFraction(2, 1);
+
+// The neighbour value is made longer or shorter by the dots and tuplets around it, as in v3. A note too short for both parts plays as it is.
+function neighbourOf(
+  thread: MusicThreadMemory,
+  built: NoteBeingBuilt,
+  bpm: number,
+): PlannedNeighbour | null {
+  if (thread.neighbour === null || built.neighbours.length === 0) return null;
+  const partValue = multiplyFractions(thread.neighbour.value, thread.lengthFactor);
+  const rest = subtractFractions(built.value, multiplyFractions(partValue, NEIGHBOUR_PARTS));
+  if (rest.top <= 0) return null;
+  return { pitches: built.neighbours, seconds: secondsFor(partValue, bpm) };
+}
+
 function soundLength(thread: MusicThreadMemory, bpm: number, noteSeconds: number): number {
-  if (thread.staccato !== null) return Math.min(noteSeconds, secondsFor(thread.staccato, bpm));
-  if (thread.slur !== null) return noteSeconds + secondsFor(thread.slur, bpm);
-  return noteSeconds;
+  const articulation = thread.articulation;
+  if (articulation === null) return noteSeconds;
+  const seconds = secondsFor(articulation.length, bpm);
+  if (articulation.kind === 'staccato') return Math.min(noteSeconds, seconds);
+  return noteSeconds + seconds;
 }
 
 function vibratoOf(thread: MusicThreadMemory, bpm: number): PlannedNote['vibrato'] {
@@ -37,12 +61,19 @@ function vibratoOf(thread: MusicThreadMemory, bpm: number): PlannedNote['vibrato
   return { depth: thread.vibrato.intensity, rateHz: 1 / secondsFor(thread.vibrato.rate, bpm) };
 }
 
-// A crescendo makes each note louder (or softer) than the one before it (11 §5.5).
-function takeVolume(thread: MusicThreadMemory): number {
-  const volume = thread.volume;
-  const next = volume + thread.crescendo;
-  thread.volume = Math.min(Math.max(next, LOWEST_VOLUME), HIGHEST_VOLUME);
-  return volume;
+function changedVolume(volume: number, change: number): number {
+  return Math.min(Math.max(volume + change, LOWEST_VOLUME), HIGHEST_VOLUME);
+}
+
+// A crescendo makes each note louder (or softer) than the one before it, every instrument's and drum's volume too, as in v3.
+function stepCrescendo(thread: MusicThreadMemory): void {
+  const change = thread.crescendo;
+  if (change === 0) return;
+  thread.volume = changedVolume(thread.volume, change);
+  for (const volumes of [thread.instrumentVolumes, thread.drumVolumes]) {
+    for (const name of Object.keys(volumes))
+      volumes[name] = changedVolume(volumes[name] ?? 0, change);
+  }
 }
 
 // Inside a glide, each note slides in from the first pitch of the note before it, as in v3.
@@ -68,7 +99,7 @@ function drumVolumesOf(thread: MusicThreadMemory, drums: readonly string[], volu
 function soundsOf(player: Player, thread: MusicThreadMemory, built: NoteBeingBuilt, bpm: number) {
   const pitches = built.pitches.filter(({ hz }) => hz >= LOWEST_HEARD_HZ && hz <= HIGHEST_HEARD_HZ);
   const instrument = instrumentOf(player.settings, thread);
-  const volume = takeVolume(thread);
+  const volume = thread.volume;
   const sounds: NoteSounds = {
     pitches,
     drums: built.drums,
@@ -80,6 +111,7 @@ function soundsOf(player: Player, thread: MusicThreadMemory, built: NoteBeingBui
     effects: thread.effects,
     glide: glideOf(thread, bpm, pitches),
   };
+  stepCrescendo(thread);
   return sounds;
 }
 
@@ -107,6 +139,7 @@ export function planNote(player: Player, built: NoteBeingBuilt): PlannedNote {
   const meter = meterOf(player.settings, thread);
   return {
     ...soundsOf(player, thread, built, bpm),
+    neighbour: neighbourOf(thread, built, bpm),
     start,
     end,
     soundLength: soundLength(thread, bpm, end - start),
@@ -126,6 +159,7 @@ export function planSecondsNote(player: Player, built: NoteBeingBuilt, seconds: 
   const meter = meterOf(player.settings, thread);
   const note: PlannedNote = {
     ...soundsOf(player, thread, built, bpm),
+    neighbour: null,
     start,
     end: start + seconds,
     soundLength: soundLength(thread, bpm, seconds),

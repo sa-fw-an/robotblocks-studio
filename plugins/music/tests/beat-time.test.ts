@@ -58,9 +58,9 @@ test('a wait in seconds between notes starts a new stretch at the thread time', 
   expect(stretchAt(thread, 5, 90).seconds).toBe(5);
 });
 
-test('Tempo 0, negative or 5000: clamped to 1–1000', () => {
-  expect(quarterNotesPerMinute(0, QUARTER)).toBe(1);
-  expect(quarterNotesPerMinute(-20, QUARTER)).toBe(1);
+test('Tempo 0, negative or 5000: clamped to 30–1000, as v3 clamps it', () => {
+  expect(quarterNotesPerMinute(0, QUARTER)).toBe(30);
+  expect(quarterNotesPerMinute(-20, QUARTER)).toBe(30);
   expect(quarterNotesPerMinute(5000, QUARTER)).toBe(1000);
 });
 

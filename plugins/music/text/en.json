@@ -16,7 +16,6 @@
     "notPitch": "'{value}' isn't a pitch. Try a name and an octave, like sol 4 or G4.",
     "notInstrument": "'{value}' isn't an instrument.",
     "noAction": "There's no action called '{name}'.",
-    "swingTooLong": "The swing amount must be shorter than the note value it swings.",
     "notTemperament": "'{value}' isn't a temperament this block can use. A custom one needs ratios like 1/1 9/8 5/4 in the custom temperament setting.",
     "notChoice": "'{value}' isn't one of this block's choices."
   },
@@ -40,16 +39,20 @@
       "C#": "C♯",
       "Db": "D♭",
       "D": "D",
+      "D#": "D♯",
       "Eb": "E♭",
       "E": "E",
       "F": "F",
       "F#": "F♯",
       "Gb": "G♭",
       "G": "G",
+      "G#": "G♯",
       "Ab": "A♭",
       "A": "A",
+      "A#": "A♯",
       "Bb": "B♭",
-      "B": "B"
+      "B": "B",
+      "Cb": "C♭"
     },
     "mode": {
       "label": "Mode",
@@ -60,7 +63,43 @@
       "phrygian": "phrygian",
       "lydian": "lydian",
       "mixolydian": "mixolydian",
-      "locrian": "locrian"
+      "locrian": "locrian",
+      "ionian": "ionian",
+      "aeolian": "aeolian",
+      "harmonic-major": "harmonic major",
+      "natural-minor": "natural minor",
+      "harmonic-minor": "harmonic minor",
+      "melodic-minor": "melodic minor",
+      "jazz-minor": "jazz minor",
+      "arabic": "arabic",
+      "byzantine": "byzantine",
+      "enigmatic": "enigmatic",
+      "ethiopian": "ethiopian",
+      "geez": "geez",
+      "hindu": "hindu",
+      "hungarian": "hungarian",
+      "maqam": "maqam",
+      "romanian-minor": "romanian minor",
+      "spanish-gypsy": "spanish gypsy",
+      "octatonic": "octatonic",
+      "spanish": "spanish",
+      "bebop": "bebop",
+      "diminished": "diminished",
+      "algerian": "algerian",
+      "chromatic": "chromatic",
+      "minor-blues": "minor blues",
+      "major-blues": "major blues",
+      "whole-tone": "whole tone",
+      "minor-pentatonic": "minor pentatonic",
+      "major-pentatonic": "major pentatonic",
+      "alt-pentatonic": "alt pentatonic",
+      "chinese": "chinese",
+      "egyptian": "egyptian",
+      "hirajoshi": "hirajoshi",
+      "in": "in",
+      "minyo": "minyo",
+      "fibonacci": "fibonacci",
+      "custom": "custom"
     },
     "instrument": {
       "label": "Instrument",
@@ -68,9 +107,10 @@
     },
     "pitch-names": {
       "label": "Pitch names",
-      "help": "Show pitches as solfège (do, re, mi) or letters (C, D, E).",
+      "help": "Show pitches as solfège (do, re, mi), letters (C, D, E) or East Indian names (sa, re, ga).",
       "solfege": "Solfège",
-      "letters": "Letters"
+      "letters": "Letters",
+      "east-indian": "East Indian (sa, re, ga)"
     },
     "a4": {
       "label": "A4 tuning",
@@ -86,13 +126,15 @@
       "equal": "equal (12 steps)",
       "just": "just intonation",
       "pythagorean": "Pythagorean",
-      "meantone": "meantone (quarter-comma)",
+      "meantone": "meantone (quarter-comma, 12 steps)",
       "equal-5": "equal (5 steps)",
       "equal-7": "equal (7 steps)",
       "equal-17": "equal (17 steps)",
       "equal-19": "equal (19 steps)",
       "equal-31": "equal (31 steps)",
-      "custom": "custom"
+      "custom": "custom",
+      "meantone-third": "meantone (1/3 comma, 19 steps)",
+      "meantone-quarter": "meantone (1/4 comma, 21 steps)"
     },
     "custom-temperament": {
       "label": "Custom temperament",
@@ -137,7 +179,7 @@
   },
   "note-value": {
     "label": "note value",
-    "help": "The value of the note this block is inside, like 1/4."
+    "help": "The value of the note this block is inside, like 1/4. Outside a note, the value of the last note played."
   },
   "set-tempo": {
     "label": "set tempo",
@@ -179,7 +221,7 @@
   },
   "beat-count": {
     "label": "beat count",
-    "help": "The number of the current beat in the bar, like 1, 2, 3 or 4."
+    "help": "The beat of the bar this turtle is on, like 1, 2, 3 or 4. Halfway through beat 2 it is 5/2."
   },
   "notes-played": {
     "label": "notes played",
@@ -238,12 +280,23 @@
       "pitch": "pitch",
       "as": "as"
     },
-    "help": "Gives a pitch as a letter, a solfège name, hertz or a pitch number.",
+    "help": "Gives a pitch as a letter, a solfège name, hertz, a pitch number, or another way v3’s pitch converter gives it, like its scale degree or its height on the staff.",
     "options": {
       "letter": "letter",
       "solfege": "solfège",
       "hertz": "hertz",
-      "pitch-number": "pitch number"
+      "pitch-number": "pitch number",
+      "alphabet": "alphabet",
+      "letter-class": "letter class",
+      "solfege-syllable": "solfège syllable",
+      "solfege-class": "solfège class",
+      "pitch-class": "pitch class",
+      "scalar-class": "scalar class",
+      "scale-degree": "scale degree",
+      "nth-degree": "nth degree",
+      "staff-y": "staff y",
+      "pitch-to-color": "pitch to color",
+      "pitch-to-shade": "pitch to shade"
     }
   },
   "set-key": {
@@ -258,23 +311,63 @@
       "C#": "C♯",
       "Db": "D♭",
       "D": "D",
+      "D#": "D♯",
       "Eb": "E♭",
       "E": "E",
       "F": "F",
       "F#": "F♯",
       "Gb": "G♭",
       "G": "G",
+      "G#": "G♯",
       "Ab": "A♭",
       "A": "A",
+      "A#": "A♯",
       "Bb": "B♭",
       "B": "B",
+      "Cb": "C♭",
       "major": "major",
       "minor": "minor",
       "dorian": "dorian",
       "phrygian": "phrygian",
       "lydian": "lydian",
       "mixolydian": "mixolydian",
-      "locrian": "locrian"
+      "locrian": "locrian",
+      "ionian": "ionian",
+      "aeolian": "aeolian",
+      "harmonic-major": "harmonic major",
+      "natural-minor": "natural minor",
+      "harmonic-minor": "harmonic minor",
+      "melodic-minor": "melodic minor",
+      "jazz-minor": "jazz minor",
+      "arabic": "arabic",
+      "byzantine": "byzantine",
+      "enigmatic": "enigmatic",
+      "ethiopian": "ethiopian",
+      "geez": "geez",
+      "hindu": "hindu",
+      "hungarian": "hungarian",
+      "maqam": "maqam",
+      "romanian-minor": "romanian minor",
+      "spanish-gypsy": "spanish gypsy",
+      "octatonic": "octatonic",
+      "spanish": "spanish",
+      "bebop": "bebop",
+      "diminished": "diminished",
+      "algerian": "algerian",
+      "chromatic": "chromatic",
+      "minor-blues": "minor blues",
+      "major-blues": "major blues",
+      "whole-tone": "whole tone",
+      "minor-pentatonic": "minor pentatonic",
+      "major-pentatonic": "major pentatonic",
+      "alt-pentatonic": "alt pentatonic",
+      "chinese": "chinese",
+      "egyptian": "egyptian",
+      "hirajoshi": "hirajoshi",
+      "in": "in",
+      "minyo": "minyo",
+      "fibonacci": "fibonacci",
+      "custom": "custom"
     }
   },
   "movable-do": {
@@ -332,10 +425,10 @@
     "slots": {
       "change": "change"
     },
-    "help": "Each note inside gets louder by this much. A negative number gets softer."
+    "help": "Each note inside is this much louder than the one before. Afterwards the volume goes back."
   },
   "set-master-volume": {
-    "label": "master volume",
+    "label": "set master volume",
     "slots": {
       "volume": "volume"
     },
@@ -359,10 +452,9 @@
   "tuplet": {
     "label": "tuplet",
     "slots": {
-      "notes": "notes",
-      "in-time-of": "in the time of"
+      "value": "value"
     },
-    "help": "Fits this many notes in the time of fewer: 3 in the time of 2 makes triplets."
+    "help": "Collects the notes inside, then fits them all into this one value, each keeping its share: three 1/8 notes in a 1/4 make triplets."
   },
   "rhythm": {
     "label": "rhythm",
@@ -375,9 +467,9 @@
   "skip-notes": {
     "label": "skip notes",
     "slots": {
-      "every": "every"
+      "every": "how many"
     },
-    "help": "Only the first of every few notes inside plays. The others are quiet but keep their time."
+    "help": "After each note inside that plays, this many notes are quiet but keep their time: 2 plays one note, then skips two."
   },
   "backward": {
     "label": "backward",
@@ -421,11 +513,11 @@
   },
   "staccato-factor": {
     "label": "staccato factor",
-    "help": "How long the staccato around this block makes each note sound."
+    "help": "1 over the length of the staccato around this block: 32 for 1/32. Inside a slur it is less than 0."
   },
   "slur-factor": {
     "label": "slur factor",
-    "help": "How much longer the slur around this block makes each note sound."
+    "help": "1 over the length of the slur around this block: 16 for 1/16. Inside a staccato it is less than 0."
   },
   "set-default-instrument": {
     "label": "set default instrument",
@@ -439,7 +531,7 @@
     "slots": {
       "harmonic": "harmonic"
     },
-    "help": "Each pitch inside also plays a harmonic above it: 1 is an octave higher."
+    "help": "Each pitch inside plays as its harmonic instead: 1 is an octave higher, 2 an octave and a fifth."
   },
   "tremolo": {
     "label": "tremolo",
@@ -495,7 +587,7 @@
     "slots": {
       "accidental": "accidental"
     },
-    "help": "Gives every pitch inside this sharp or flat instead of its own. Natural takes them away.",
+    "help": "Moves every pitch inside up or down by this sharp or flat, like the sharp and flat blocks. Natural leaves pitches as they are.",
     "options": {
       "natural": "natural ♮",
       "sharp": "sharp ♯",
@@ -620,6 +712,15 @@
     },
     "help": "Each pitch inside plays as the bottom note of this chord.",
     "options": {
+      "triad-root": "triad (root position)",
+      "triad-first-inversion": "triad (1st inversion)",
+      "triad-second-inversion": "triad (2nd inversion)",
+      "seventh-root": "seventh (root position)",
+      "seventh-first-inversion": "seventh (1st inversion)",
+      "seventh-second-inversion": "seventh (2nd inversion)",
+      "seventh-third-inversion": "seventh (3rd inversion)",
+      "ninth-root": "ninth (root position)",
+      "thirteenth-root": "thirteenth (root position)",
       "major": "major",
       "minor": "minor",
       "augmented": "augmented",
@@ -629,7 +730,9 @@
       "major-seventh": "major 7th",
       "minor-seventh": "minor 7th",
       "dominant-seventh": "dominant 7th",
-      "diminished-seventh": "diminished 7th"
+      "minor-major-seventh": "minor-major 7th",
+      "diminished-seventh": "diminished 7th",
+      "half-diminished-seventh": "half-diminished 7th"
     }
   },
   "arpeggio": {
@@ -637,8 +740,17 @@
     "slots": {
       "chord": "chord"
     },
-    "help": "Plays the blocks inside once for each note of this chord, moved up to that note.",
+    "help": "Plays each note inside once for each note of this chord, one after another: do in major plays do, mi, sol.",
     "options": {
+      "triad-root": "triad (root position)",
+      "triad-first-inversion": "triad (1st inversion)",
+      "triad-second-inversion": "triad (2nd inversion)",
+      "seventh-root": "seventh (root position)",
+      "seventh-first-inversion": "seventh (1st inversion)",
+      "seventh-second-inversion": "seventh (2nd inversion)",
+      "seventh-third-inversion": "seventh (3rd inversion)",
+      "ninth-root": "ninth (root position)",
+      "thirteenth-root": "thirteenth (root position)",
       "major": "major",
       "minor": "minor",
       "augmented": "augmented",
@@ -648,7 +760,9 @@
       "major-seventh": "major 7th",
       "minor-seventh": "minor 7th",
       "dominant-seventh": "dominant 7th",
-      "diminished-seventh": "diminished 7th"
+      "minor-major-seventh": "minor-major 7th",
+      "diminished-seventh": "diminished 7th",
+      "half-diminished-seventh": "half-diminished 7th"
     }
   },
   "doubly": {
@@ -669,13 +783,15 @@
       "equal": "equal (12 steps)",
       "just": "just intonation",
       "pythagorean": "Pythagorean",
-      "meantone": "meantone (quarter-comma)",
+      "meantone": "meantone (quarter-comma, 12 steps)",
       "equal-5": "equal (5 steps)",
       "equal-7": "equal (7 steps)",
       "equal-17": "equal (17 steps)",
       "equal-19": "equal (19 steps)",
       "equal-31": "equal (31 steps)",
-      "custom": "custom"
+      "custom": "custom",
+      "meantone-third": "meantone (1/3 comma, 19 steps)",
+      "meantone-quarter": "meantone (1/4 comma, 21 steps)"
     }
   },
   "key": {
@@ -692,11 +808,11 @@
   },
   "interval-number": {
     "label": "interval number",
-    "help": "The number of scale steps in the scalar interval this block is inside."
+    "help": "How many semitones apart the first two pitches of the last note are, like 7 for do and sol."
   },
   "current-interval": {
     "label": "current interval",
-    "help": "The scalar interval this block is inside, from the last pitch, like P5 (perfect fifth) or M3 (major third)."
+    "help": "The interval between the first two pitches of the last note, like P5 (perfect fifth) or m3 (minor third). ↓ means the second is lower."
   },
   "measure-semitones": {
     "label": "semitones between",
@@ -735,14 +851,14 @@
       "beat": "beat",
       "action": "do"
     },
-    "help": "Runs the action at the start of this beat of every bar while this turtle plays, like beat 1."
+    "help": "Runs the action when one of this turtle's notes starts on this beat of the bar, like beat 1. A beat past the end of the bar, like 8 in 4/4, means every 8 beats."
   },
   "on-weak-beat": {
     "label": "on weak beat do",
     "slots": {
       "action": "action"
     },
-    "help": "Runs the action at the start of every beat except beat 1, and except beats an on strong beat block has picked."
+    "help": "Runs the action when one of this turtle's notes starts after beat 1 of the bar, but not on a strong beat. In 4/4, beats 1 and 3 are strong until an on strong beat picks others."
   },
   "tempo-for": {
     "label": "tempo for",
@@ -762,11 +878,11 @@
   },
   "beat-factor": {
     "label": "beat factor",
-    "help": "How many beats the note this block is inside lasts: a 1/8 note in 4/4 is 1/2 a beat."
+    "help": "How many beats the note this block is inside lasts: a 1/8 note in 4/4 is 1/2 a beat. Outside a note, the last note played."
   },
   "current-meter": {
     "label": "current meter",
-    "help": "This turtle's meter, like 4/4 or 3/4."
+    "help": "This turtle's meter, written as v3 writes it: 4:4 is 4 beats of a 1/4 note."
   },
   "accent": {
     "label": "accent",
@@ -791,8 +907,8 @@
     "help": "From here on, this turtle's notes sound from the left (-100), the middle (0) or the right (100)."
   },
   "volume": {
-    "label": "volume",
-    "help": "The volume this turtle's next note plays at, from 0 to 100."
+    "label": "master volume",
+    "help": "The master volume of every sound, from 0 to 100, as the last set master volume left it."
   },
   "instrument-volume": {
     "label": "instrument volume",
@@ -800,5 +916,72 @@
       "instrument": "instrument"
     },
     "help": "The volume this turtle's notes on this instrument play at, from 0 to 100."
+  },
+  "decrescendo": {
+    "label": "decrescendo",
+    "slots": {
+      "change": "change"
+    },
+    "help": "Each note inside is this much softer than the one before. Afterwards the volume goes back."
+  },
+  "semitone-neighbour": {
+    "label": "semitone neighbour",
+    "slots": {
+      "steps": "semitones",
+      "value": "value"
+    },
+    "help": "Each note inside visits the pitch this many semitones away and comes back: note, neighbour, note."
+  },
+  "simple-tuplet": {
+    "label": "simple tuplet",
+    "slots": {
+      "count": "notes",
+      "value": "value"
+    },
+    "help": "Plays this many notes on sol 4 in the time of one value: 3 in a 1/2 makes triplets."
+  },
+  "scalar-delta-pitch": {
+    "label": "scalar change in pitch",
+    "help": "How many scale steps the last note moved from the note before it, less than 0 going down."
+  },
+  "interval-name": {
+    "label": "interval",
+    "slots": {
+      "interval": "interval"
+    },
+    "help": "The semitones in a named interval, like 7 for a perfect fifth. Plug it into semitone interval or transpose.",
+    "options": {
+      "perfect-1": "perfect 1",
+      "diminished-2": "diminished 2",
+      "augmented-1": "augmented 1",
+      "chromatic-semitone": "chromatic semitone",
+      "minor-2": "minor 2",
+      "major-2": "major 2",
+      "whole-tone": "whole tone",
+      "diminished-3": "diminished 3",
+      "augmented-2": "augmented 2",
+      "minor-3": "minor 3",
+      "major-3": "major 3",
+      "diminished-4": "diminished 4",
+      "augmented-3": "augmented 3",
+      "perfect-4": "perfect 4",
+      "augmented-4": "augmented 4",
+      "diminished-5": "diminished 5",
+      "perfect-5": "perfect 5",
+      "diminished-6": "diminished 6",
+      "augmented-5": "augmented 5",
+      "minor-6": "minor 6",
+      "major-6": "major 6",
+      "diminished-7": "diminished 7",
+      "augmented-6": "augmented 6",
+      "minor-7": "minor 7",
+      "major-7": "major 7",
+      "diminished-8": "diminished 8",
+      "diminished-octave": "diminished octave",
+      "augmented-7": "augmented 7",
+      "perfect-8": "perfect 8",
+      "octave": "octave",
+      "augmented-8": "augmented 8"
+    }
   }
 }

@@ -16,7 +16,6 @@
     "notPitch": "'{value}' no es una altura. Prueba un nombre y una octava, como sol 4 o G4.",
     "notInstrument": "'{value}' no es un instrumento.",
     "noAction": "No hay ninguna acción llamada '{name}'.",
-    "swingTooLong": "El swing debe ser más corto que la figura a la que da swing.",
     "notTemperament": "'{value}' no es un temperamento que este bloque pueda usar. Uno personalizado necesita razones como 1/1 9/8 5/4 en el ajuste de temperamento personalizado.",
     "notChoice": "'{value}' no es una de las opciones de este bloque."
   },
@@ -40,16 +39,20 @@
       "C#": "Do♯",
       "Db": "Re♭",
       "D": "Re",
+      "D#": "D♯",
       "Eb": "Mi♭",
       "E": "Mi",
       "F": "Fa",
       "F#": "Fa♯",
       "Gb": "Sol♭",
       "G": "Sol",
+      "G#": "G♯",
       "Ab": "La♭",
       "A": "La",
+      "A#": "A♯",
       "Bb": "Si♭",
-      "B": "Si"
+      "B": "Si",
+      "Cb": "C♭"
     },
     "mode": {
       "label": "Modo",
@@ -60,7 +63,43 @@
       "phrygian": "frigio",
       "lydian": "lidio",
       "mixolydian": "mixolidio",
-      "locrian": "locrio"
+      "locrian": "locrio",
+      "ionian": "jónico",
+      "aeolian": "eólico",
+      "harmonic-major": "mayor armónico",
+      "natural-minor": "menor natural",
+      "harmonic-minor": "menor armónico",
+      "melodic-minor": "menor melódico",
+      "jazz-minor": "menor de jazz",
+      "arabic": "árabe",
+      "byzantine": "bizantino",
+      "enigmatic": "enigmático",
+      "ethiopian": "etíope",
+      "geez": "ge’ez",
+      "hindu": "hindú",
+      "hungarian": "húngaro",
+      "maqam": "maqam",
+      "romanian-minor": "menor rumano",
+      "spanish-gypsy": "gitano español",
+      "octatonic": "octatónico",
+      "spanish": "español",
+      "bebop": "bebop",
+      "diminished": "disminuido",
+      "algerian": "argelino",
+      "chromatic": "cromático",
+      "minor-blues": "blues menor",
+      "major-blues": "blues mayor",
+      "whole-tone": "tonos enteros",
+      "minor-pentatonic": "pentatónico menor",
+      "major-pentatonic": "pentatónico mayor",
+      "alt-pentatonic": "pentatónico alterno",
+      "chinese": "chino",
+      "egyptian": "egipcio",
+      "hirajoshi": "hirajoshi",
+      "in": "in",
+      "minyo": "min’yō",
+      "fibonacci": "Fibonacci",
+      "custom": "personalizado"
     },
     "instrument": {
       "label": "Instrumento",
@@ -68,9 +107,10 @@
     },
     "pitch-names": {
       "label": "Nombres de las notas",
-      "help": "Muestra las notas en solfeo (do, re, mi) o con letras (C, D, E).",
+      "help": "Muestra las alturas como solfeo (do, re, mi), letras (C, D, E) o nombres indios orientales (sa, re, ga).",
       "solfege": "Solfeo",
-      "letters": "Letras"
+      "letters": "Letras",
+      "east-indian": "indio oriental (sa, re, ga)"
     },
     "a4": {
       "label": "Afinación del La4",
@@ -86,13 +126,15 @@
       "equal": "igual (12 pasos)",
       "just": "entonación justa",
       "pythagorean": "pitagórico",
-      "meantone": "mesotónico (de 1/4 de coma)",
+      "meantone": "mesotónico (de 1/4 de coma, 12 pasos)",
       "equal-5": "igual (5 pasos)",
       "equal-7": "igual (7 pasos)",
       "equal-17": "igual (17 pasos)",
       "equal-19": "igual (19 pasos)",
       "equal-31": "igual (31 pasos)",
-      "custom": "personalizado"
+      "custom": "personalizado",
+      "meantone-third": "mesotónico (de 1/3 de coma, 19 pasos)",
+      "meantone-quarter": "mesotónico (de 1/4 de coma, 21 pasos)"
     },
     "custom-temperament": {
       "label": "Temperamento personalizado",
@@ -137,7 +179,7 @@
   },
   "note-value": {
     "label": "figura",
-    "help": "La figura de la nota donde está este bloque, como 1/4."
+    "help": "La figura de la nota donde está este bloque, como 1/4. Fuera de una nota, la figura de la última nota tocada."
   },
   "set-tempo": {
     "label": "poner tempo",
@@ -179,7 +221,7 @@
   },
   "beat-count": {
     "label": "número de pulso",
-    "help": "El número del pulso actual en el compás, como 1, 2, 3 o 4."
+    "help": "El pulso del compás en el que está esta tortuga, como 1, 2, 3 o 4. A la mitad del pulso 2 es 5/2."
   },
   "notes-played": {
     "label": "notas tocadas",
@@ -238,12 +280,23 @@
       "pitch": "altura",
       "as": "como"
     },
-    "help": "Da una altura como letra, como nombre de solfeo, en hercios o como número de altura.",
+    "help": "Da una altura como letra, nombre de solfeo, hercios, número de altura u otra forma que da el conversor de alturas de v3, como su grado en la escala o su altura en el pentagrama.",
     "options": {
       "letter": "letra",
       "solfege": "solfeo",
       "hertz": "hercios",
-      "pitch-number": "número de altura"
+      "pitch-number": "número de altura",
+      "alphabet": "alfabeto",
+      "letter-class": "clase de letra",
+      "solfege-syllable": "sílaba de solfeo",
+      "solfege-class": "clase de solfeo",
+      "pitch-class": "clase de altura",
+      "scalar-class": "clase escalar",
+      "scale-degree": "grado de la escala",
+      "nth-degree": "enésimo grado",
+      "staff-y": "y del pentagrama",
+      "pitch-to-color": "altura a color",
+      "pitch-to-shade": "altura a tono"
     }
   },
   "set-key": {
@@ -258,23 +311,63 @@
       "C#": "Do♯",
       "Db": "Re♭",
       "D": "Re",
+      "D#": "D♯",
       "Eb": "Mi♭",
       "E": "Mi",
       "F": "Fa",
       "F#": "Fa♯",
       "Gb": "Sol♭",
       "G": "Sol",
+      "G#": "G♯",
       "Ab": "La♭",
       "A": "La",
+      "A#": "A♯",
       "Bb": "Si♭",
       "B": "Si",
+      "Cb": "C♭",
       "major": "mayor",
       "minor": "menor",
       "dorian": "dórico",
       "phrygian": "frigio",
       "lydian": "lidio",
       "mixolydian": "mixolidio",
-      "locrian": "locrio"
+      "locrian": "locrio",
+      "ionian": "jónico",
+      "aeolian": "eólico",
+      "harmonic-major": "mayor armónico",
+      "natural-minor": "menor natural",
+      "harmonic-minor": "menor armónico",
+      "melodic-minor": "menor melódico",
+      "jazz-minor": "menor de jazz",
+      "arabic": "árabe",
+      "byzantine": "bizantino",
+      "enigmatic": "enigmático",
+      "ethiopian": "etíope",
+      "geez": "ge’ez",
+      "hindu": "hindú",
+      "hungarian": "húngaro",
+      "maqam": "maqam",
+      "romanian-minor": "menor rumano",
+      "spanish-gypsy": "gitano español",
+      "octatonic": "octatónico",
+      "spanish": "español",
+      "bebop": "bebop",
+      "diminished": "disminuido",
+      "algerian": "argelino",
+      "chromatic": "cromático",
+      "minor-blues": "blues menor",
+      "major-blues": "blues mayor",
+      "whole-tone": "tonos enteros",
+      "minor-pentatonic": "pentatónico menor",
+      "major-pentatonic": "pentatónico mayor",
+      "alt-pentatonic": "pentatónico alterno",
+      "chinese": "chino",
+      "egyptian": "egipcio",
+      "hirajoshi": "hirajoshi",
+      "in": "in",
+      "minyo": "min’yō",
+      "fibonacci": "Fibonacci",
+      "custom": "personalizado"
     }
   },
   "movable-do": {
@@ -332,10 +425,10 @@
     "slots": {
       "change": "cambio"
     },
-    "help": "Cada nota de adentro suena más fuerte en esta cantidad. Un número negativo suena más suave."
+    "help": "Cada nota de adentro suena tanto más fuerte que la anterior. Después, el volumen vuelve a como estaba."
   },
   "set-master-volume": {
-    "label": "volumen general",
+    "label": "fijar volumen general",
     "slots": {
       "volume": "volumen"
     },
@@ -359,10 +452,9 @@
   "tuplet": {
     "label": "grupo irregular",
     "slots": {
-      "notes": "notas",
-      "in-time-of": "en el tiempo de"
+      "value": "figura"
     },
-    "help": "Mete tantas notas en el tiempo de menos notas: 3 en el tiempo de 2 hace tresillos."
+    "help": "Junta las notas de adentro y las mete todas en esta figura, cada una con su parte: tres notas de 1/8 en un 1/4 hacen tresillos."
   },
   "rhythm": {
     "label": "ritmo",
@@ -375,9 +467,9 @@
   "skip-notes": {
     "label": "saltar notas",
     "slots": {
-      "every": "cada"
+      "every": "cuántas"
     },
-    "help": "Solo suena la primera de cada grupo de notas de adentro. Las demás se callan, pero guardan su tiempo."
+    "help": "Tras cada nota de adentro que suena, tantas notas se callan, pero guardan su tiempo: 2 toca una nota y salta dos."
   },
   "backward": {
     "label": "al revés",
@@ -421,11 +513,11 @@
   },
   "staccato-factor": {
     "label": "factor de staccato",
-    "help": "Cuánto hace sonar cada nota el staccato que rodea a este bloque."
+    "help": "1 entre la duración del staccato que rodea a este bloque: 32 para 1/32. Dentro de un legato es menor que 0."
   },
   "slur-factor": {
     "label": "factor de legato",
-    "help": "Cuánto más hace sonar cada nota el legato que rodea a este bloque."
+    "help": "1 entre la duración del legato que rodea a este bloque: 16 para 1/16. Dentro de un staccato es menor que 0."
   },
   "set-default-instrument": {
     "label": "poner instrumento por defecto",
@@ -439,7 +531,7 @@
     "slots": {
       "harmonic": "armónico"
     },
-    "help": "Cada altura de adentro también toca un armónico encima: 1 es una octava más arriba."
+    "help": "Cada altura de adentro suena como su armónico: 1 es una octava más alta, 2 una octava y una quinta."
   },
   "tremolo": {
     "label": "trémolo",
@@ -495,7 +587,7 @@
     "slots": {
       "accidental": "alteración"
     },
-    "help": "Pone este sostenido o bemol a cada altura de adentro en lugar del suyo. Becuadro los quita.",
+    "help": "Sube o baja cada altura de adentro según este sostenido o bemol, como los bloques sostenido y bemol. Becuadro deja las alturas como están.",
     "options": {
       "natural": "becuadro ♮",
       "sharp": "sostenido ♯",
@@ -620,6 +712,15 @@
     },
     "help": "Cada altura de adentro suena como la nota más baja de este acorde.",
     "options": {
+      "triad-root": "tríada (estado fundamental)",
+      "triad-first-inversion": "tríada (1.ª inversión)",
+      "triad-second-inversion": "tríada (2.ª inversión)",
+      "seventh-root": "séptima (estado fundamental)",
+      "seventh-first-inversion": "séptima (1.ª inversión)",
+      "seventh-second-inversion": "séptima (2.ª inversión)",
+      "seventh-third-inversion": "séptima (3.ª inversión)",
+      "ninth-root": "novena (estado fundamental)",
+      "thirteenth-root": "decimotercera (estado fundamental)",
       "major": "mayor",
       "minor": "menor",
       "augmented": "aumentado",
@@ -629,7 +730,9 @@
       "major-seventh": "séptima mayor",
       "minor-seventh": "menor con séptima",
       "dominant-seventh": "séptima de dominante",
-      "diminished-seventh": "séptima disminuida"
+      "minor-major-seventh": "menor con séptima mayor",
+      "diminished-seventh": "séptima disminuida",
+      "half-diminished-seventh": "séptima semidisminuida"
     }
   },
   "arpeggio": {
@@ -637,8 +740,17 @@
     "slots": {
       "chord": "acorde"
     },
-    "help": "Toca los bloques de adentro una vez por cada nota de este acorde, subidos hasta esa nota.",
+    "help": "Toca cada nota de adentro una vez por cada nota de este acorde, una tras otra: do en mayor toca do, mi, sol.",
     "options": {
+      "triad-root": "tríada (estado fundamental)",
+      "triad-first-inversion": "tríada (1.ª inversión)",
+      "triad-second-inversion": "tríada (2.ª inversión)",
+      "seventh-root": "séptima (estado fundamental)",
+      "seventh-first-inversion": "séptima (1.ª inversión)",
+      "seventh-second-inversion": "séptima (2.ª inversión)",
+      "seventh-third-inversion": "séptima (3.ª inversión)",
+      "ninth-root": "novena (estado fundamental)",
+      "thirteenth-root": "decimotercera (estado fundamental)",
       "major": "mayor",
       "minor": "menor",
       "augmented": "aumentado",
@@ -648,7 +760,9 @@
       "major-seventh": "séptima mayor",
       "minor-seventh": "menor con séptima",
       "dominant-seventh": "séptima de dominante",
-      "diminished-seventh": "séptima disminuida"
+      "minor-major-seventh": "menor con séptima mayor",
+      "diminished-seventh": "séptima disminuida",
+      "half-diminished-seventh": "séptima semidisminuida"
     }
   },
   "doubly": {
@@ -669,13 +783,15 @@
       "equal": "igual (12 pasos)",
       "just": "entonación justa",
       "pythagorean": "pitagórico",
-      "meantone": "mesotónico (de 1/4 de coma)",
+      "meantone": "mesotónico (de 1/4 de coma, 12 pasos)",
       "equal-5": "igual (5 pasos)",
       "equal-7": "igual (7 pasos)",
       "equal-17": "igual (17 pasos)",
       "equal-19": "igual (19 pasos)",
       "equal-31": "igual (31 pasos)",
-      "custom": "personalizado"
+      "custom": "personalizado",
+      "meantone-third": "mesotónico (de 1/3 de coma, 19 pasos)",
+      "meantone-quarter": "mesotónico (de 1/4 de coma, 21 pasos)"
     }
   },
   "key": {
@@ -692,11 +808,11 @@
   },
   "interval-number": {
     "label": "número del intervalo",
-    "help": "El número de pasos de la escala del intervalo en la escala donde está este bloque."
+    "help": "A cuántos semitonos están las dos primeras alturas de la última nota, como 7 para do y sol."
   },
   "current-interval": {
     "label": "intervalo actual",
-    "help": "El intervalo en la escala donde está este bloque, desde la última altura, como P5 (quinta justa) o M3 (tercera mayor)."
+    "help": "El intervalo entre las dos primeras alturas de la última nota, como P5 (quinta justa) o m3 (tercera menor). ↓ significa que la segunda es más baja."
   },
   "measure-semitones": {
     "label": "semitonos entre",
@@ -735,14 +851,14 @@
       "beat": "pulso",
       "action": "hacer"
     },
-    "help": "Ejecuta la acción al empezar este pulso de cada compás mientras esta tortuga toca, como el pulso 1."
+    "help": "Ejecuta la acción cuando una nota de esta tortuga empieza en este pulso del compás, como el pulso 1. Un pulso después del final del compás, como 8 en 4/4, significa cada 8 pulsos."
   },
   "on-weak-beat": {
     "label": "en pulso débil hacer",
     "slots": {
       "action": "acción"
     },
-    "help": "Ejecuta la acción al empezar cada pulso salvo el pulso 1, y salvo los pulsos que eligió un bloque en pulso fuerte."
+    "help": "Ejecuta la acción cuando una nota de esta tortuga empieza después del pulso 1 del compás, pero no en un pulso fuerte. En 4/4, los pulsos 1 y 3 son fuertes hasta que un en pulso fuerte elige otros."
   },
   "tempo-for": {
     "label": "tempo para",
@@ -762,11 +878,11 @@
   },
   "beat-factor": {
     "label": "factor de pulso",
-    "help": "Cuántos pulsos dura la nota donde está este bloque: una nota de 1/8 en 4/4 dura 1/2 pulso."
+    "help": "Cuántos pulsos dura la nota donde está este bloque: una nota de 1/8 en 4/4 dura 1/2 pulso. Fuera de una nota, la última nota tocada."
   },
   "current-meter": {
     "label": "compás actual",
-    "help": "El compás de esta tortuga, como 4/4 o 3/4."
+    "help": "El compás de esta tortuga, escrito como lo escribe v3: 4:4 son 4 pulsos de una nota de 1/4."
   },
   "accent": {
     "label": "acento",
@@ -791,8 +907,8 @@
     "help": "Desde aquí, las notas de esta tortuga suenan desde la izquierda (-100), el centro (0) o la derecha (100)."
   },
   "volume": {
-    "label": "volumen",
-    "help": "El volumen con el que suena la próxima nota de esta tortuga, de 0 a 100."
+    "label": "volumen general",
+    "help": "El volumen general de todos los sonidos, de 0 a 100, como lo dejó el último fijar volumen general."
   },
   "instrument-volume": {
     "label": "volumen del instrumento",
@@ -800,5 +916,72 @@
       "instrument": "instrumento"
     },
     "help": "El volumen con el que suenan las notas de esta tortuga con este instrumento, de 0 a 100."
+  },
+  "decrescendo": {
+    "label": "decrescendo",
+    "slots": {
+      "change": "cambio"
+    },
+    "help": "Cada nota de adentro suena tanto más suave que la anterior. Después, el volumen vuelve a como estaba."
+  },
+  "semitone-neighbour": {
+    "label": "nota vecina cromática",
+    "slots": {
+      "steps": "semitonos",
+      "value": "figura"
+    },
+    "help": "Cada nota de adentro visita la altura a tantos semitonos y vuelve: nota, vecina, nota."
+  },
+  "simple-tuplet": {
+    "label": "grupo irregular simple",
+    "slots": {
+      "count": "notas",
+      "value": "figura"
+    },
+    "help": "Toca tantas notas en sol 4 en el tiempo de una figura: 3 en un 1/2 hacen tresillos."
+  },
+  "scalar-delta-pitch": {
+    "label": "cambio escalar de altura",
+    "help": "Cuántos pasos de la escala se movió la última nota desde la anterior, menos de 0 si baja."
+  },
+  "interval-name": {
+    "label": "intervalo",
+    "slots": {
+      "interval": "intervalo"
+    },
+    "help": "Los semitonos de un intervalo con nombre, como 7 para una quinta justa. Conéctalo a intervalo en semitonos o a transportar.",
+    "options": {
+      "perfect-1": "1.ª justa",
+      "diminished-2": "2.ª disminuida",
+      "augmented-1": "1.ª aumentada",
+      "chromatic-semitone": "semitono cromático",
+      "minor-2": "2.ª menor",
+      "major-2": "2.ª mayor",
+      "whole-tone": "tono entero",
+      "diminished-3": "3.ª disminuida",
+      "augmented-2": "2.ª aumentada",
+      "minor-3": "3.ª menor",
+      "major-3": "3.ª mayor",
+      "diminished-4": "4.ª disminuida",
+      "augmented-3": "3.ª aumentada",
+      "perfect-4": "4.ª justa",
+      "augmented-4": "4.ª aumentada",
+      "diminished-5": "5.ª disminuida",
+      "perfect-5": "5.ª justa",
+      "diminished-6": "6.ª disminuida",
+      "augmented-5": "5.ª aumentada",
+      "minor-6": "6.ª menor",
+      "major-6": "6.ª mayor",
+      "diminished-7": "7.ª disminuida",
+      "augmented-6": "6.ª aumentada",
+      "minor-7": "7.ª menor",
+      "major-7": "7.ª mayor",
+      "diminished-8": "8.ª disminuida",
+      "diminished-octave": "octava disminuida",
+      "augmented-7": "7.ª aumentada",
+      "perfect-8": "8.ª justa",
+      "octave": "octava",
+      "augmented-8": "8.ª aumentada"
+    }
   }
 }

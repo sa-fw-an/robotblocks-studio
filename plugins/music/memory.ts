@@ -1,5 +1,6 @@
 import type { Fraction, PluginMemory } from '@rbs/plugin-api';
 import type { SoundEffect } from '../sound/services';
+import type { ChordNote } from './chords';
 import { C4_SEMITONE } from './pitch-hertz';
 import type { PitchValue } from './pitch-names';
 import type { Key } from './scales';
@@ -17,9 +18,17 @@ type SoundingPitch = { hz: number; text: string };
 /** What the pitch, drum and other blocks inside a `note` add to it. `neighbours` are for `neighbour` (11 §5.5). */
 export type NoteBeingBuilt = {
   value: Fraction;
+  // The value before swing changed it, which `note-value` gives, as in v3.
+  beforeSwing: Fraction;
   pitches: SoundingPitch[];
   drums: string[];
   neighbours: SoundingPitch[];
+  // Inside `arpeggio`, the pitches for each note of the chord, played one after another.
+  arpeggio: NoteBeingBuilt[];
+  // The first pitch added, which becomes the thread's last pitch when the note plays, as in v3.
+  firstPitch: PitchValue | null;
+  // Every named pitch it plays, intervals too, in order, which `interval-number` and `current-interval` measure.
+  namedPitches: PitchValue[];
 };
 
 /** A helper thread to start at a run time while a note plays: an "on every beat" or "on every note" action (11 §5.5). */
@@ -27,6 +36,12 @@ export type HelperStart = { time: number; stack: string };
 
 /** How a note slides into its pitch inside a `glide`: each pitch starts at `fromRatio` times its own hertz. */
 export type PlannedGlide = { fromRatio: number; seconds: number };
+
+/** A `neighbour` (scale steps) or `semitone-neighbour` (semitones) around the notes inside, each part lasting `value`. */
+export type Neighbour = { move: 'scalar' | 'semitone'; steps: number; value: Fraction };
+
+/** Inside `neighbour`, the note sounds as three parts: its pitches for `seconds`, these pitches for `seconds`, then its pitches again. */
+export type PlannedNeighbour = { pitches: SoundingPitch[]; seconds: number };
 
 /** A note worked out to seconds, ready to book. `soundLength` differs from `end - start` for staccato and slur. */
 export type PlannedNote = {
@@ -40,6 +55,7 @@ export type PlannedNote = {
   vibrato: { depth: number; rateHz: number } | null;
   effects: SoundEffect[];
   glide: PlannedGlide | null;
+  neighbour: PlannedNeighbour | null;
   start: number;
   end: number;
   soundLength: number;
@@ -48,13 +64,22 @@ export type PlannedNote = {
   helperStarts: HelperStart[];
 };
 
+/** A staccato makes each note sound only `length`; a slur makes it sound `length` longer. */
+export type Articulation = { kind: 'staccato' | 'slur'; length: Fraction };
+
 /** In each pair of notes of `value`, the first is longer by `amount` and the second shorter by it (`swing`). */
 export type Swing = { amount: Fraction; value: Fraction; isSecond: boolean };
-/** The temperament a thread chose with `set-temperament`, and its base pitch in semitones from C0 (07 §8). */
-export type TemperamentChoice = { name: string; base: number };
+/** The temperament a thread chose with `set-temperament`, and its base pitch (07 §8). */
+export type TemperamentChoice = { name: string; base: PitchValue };
 
 /** An `invert` around a pitch, in semitones from C0: even, odd (around the half step above) or by scale steps. */
 export type Inversion = { center: number; style: 'even' | 'odd' | 'scalar' };
+
+/** A change to every pitch inside a Holder: semitones (`sharp`, `flat`, `accidental`, `transpose`), scale steps (`scalar-transpose`) or an `invert`. */
+export type PitchChange =
+  | { kind: 'semitones'; semitones: number }
+  | { kind: 'scale-steps'; steps: number }
+  | { kind: 'invert'; inversion: Inversion };
 
 /** An action that starts as a helper thread on every beat or note of this thread, on one beat of each bar, or on the weak beats (11 §5.5). */
 export type BeatHook =
@@ -75,19 +100,26 @@ export type MusicThreadMemory = {
   key: Key | null;
   movableDo: boolean | null;
   instrument: string | null;
+  // From `set-default-instrument`: under any `set-instrument`, like the bottom of v3's instrument list.
+  defaultInstrument: string | null;
   volume: number;
   crescendo: number;
   vibrato: { intensity: number; rate: Fraction } | null;
-  staccato: Fraction | null;
-  slur: Fraction | null;
-  // Dots multiply every note value inside them.
+  // From `staccato` or `slur`, whichever is innermost, as in v3, which keeps both on one list.
+  articulation: Articulation | null;
+  // Dots, tuplets and `multiply-note-value` multiply every note value inside them.
   lengthFactor: Fraction;
-  // Semitones added by the sharp and flat blocks around this point.
-  accidental: number;
+  // The dots around this point, counted together, as v3 does.
+  dotCount: number;
   // Scale steps each added pitch is also played at, from `scalar-interval`.
   intervals: number[];
   building: NoteBeingBuilt | null;
+  // The first pitch of the last note played, and of the note before it (v3 lastNotePlayed, previousNotePlayed).
   lastPitch: PitchValue | null;
+  // The named pitches of the last note played that had any (v3 noteStatus).
+  lastNotePitches: PitchValue[];
+  // The value of the last note this thread played, after swing and tie, which `note-value` gives outside a note, as in v3.
+  lastNoteValue: Fraction | null;
   // From the drums plugin's `set-drum`: every pitch plays this drum instead (11 §5.6).
   drumForPitches: string | null;
   // From the drums plugin's `set-drum-volume`: a drum named here plays at this volume, not the note's.
@@ -101,14 +133,15 @@ export type MusicThreadMemory = {
   beatHooks: BeatHook[];
   // From the rhythm, ornament and tone Holders. Each is only for the blocks inside its Holder.
   swing: Swing | null;
-  skip: { every: number; count: number } | null;
+  // Of every `factor` notes inside `skip-notes`, only the first sounds; `count` counts the notes.
+  skip: { factor: number; count: number } | null;
   // How many times each note plays, from `duplicate`.
   copies: number;
-  neighbour: { steps: number; value: Fraction } | null;
+  neighbour: Neighbour | null;
   // `lastHz` is the first pitch of the last note inside the glide, which the next note slides from.
   glide: { length: Fraction; lastHz: number | null } | null;
-  // Each pitch inside also plays at these harmonics: 1 is twice its hertz, 2 three times.
-  harmonics: number[];
+  // Each pitch inside plays as this harmonic instead: 1 is twice its hertz, 2 three times, 0 the pitch itself.
+  harmonic: number;
   effects: SoundEffect[];
   // Null follows the temperament setting.
   temperament: TemperamentChoice | null;
@@ -118,17 +151,16 @@ export type MusicThreadMemory = {
   modes: Record<string, number[]>;
   // While `define-mode` runs its mouth, the pitches inside are collected here instead of played.
   definingMode: number[] | null;
-  // From `accidental`: the sharps (more than 0) or flats every pitch inside has instead of its own.
-  accidentalOverride: number | null;
-  // Octaves added to every pitch from `set-octave` on.
+  // Octaves added to every pitch from `set-octave` on, after its other changes, like v3's register.
   octaveShift: number;
-  inversions: Inversion[];
-  // Scale steps every pitch inside `scalar-transpose` is moved by.
-  scalarTransposition: number;
-  // Semitones every pitch inside `transpose` or `arpeggio` is moved by, spelled to suit the key.
-  transposition: number;
-  // Each pitch also plays this many semitones away, from `semitone-interval` and `chord`.
+  // The pitch changes of the Holders around this point, outermost first. The innermost changes a pitch first, as in v3.
+  pitchChanges: PitchChange[];
+  // Each pitch also plays this many semitones away, from `semitone-interval`.
   semitoneIntervals: number[];
+  // Each pitch also plays these chord notes above it, from `chord`.
+  chordIntervals: ChordNote[];
+  // Each note inside `arpeggio` plays once for each of these chord notes, in a row.
+  arpeggio: ChordNote[];
   // Each pitch also plays at its hertz times each of these, from `ratio-interval`.
   ratioIntervals: number[];
   // Every pitch plays at its hertz times this, from `ratio-transpose`.
@@ -136,9 +168,14 @@ export type MusicThreadMemory = {
   pitchBeforeLast: PitchValue | null;
 };
 
+// The sound plugin starts every Play at full master volume.
+const LOUDEST_MASTER_VOLUME = 100;
+
 type MusicSharedMemory = {
   // A list of changes, so every thread that follows it gets a change at once (07 §7).
   masterTempo: { at: number; bpm: number }[];
+  // The last `set-master-volume`, which the `volume` block gives, as v3's master volume block does.
+  masterVolume: number;
 };
 
 const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
@@ -151,16 +188,18 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     key: null,
     movableDo: null,
     instrument: null,
+    defaultInstrument: null,
     volume: DEFAULT_VOLUME,
     crescendo: 0,
     vibrato: null,
-    staccato: null,
-    slur: null,
+    articulation: null,
     lengthFactor: { top: 1, bottom: 1 },
-    accidental: 0,
+    dotCount: 0,
     intervals: [],
     building: null,
     lastPitch: null,
+    lastNotePitches: [],
+    lastNoteValue: null,
     drumForPitches: null,
     drumVolumes: {},
     instrumentVolumes: {},
@@ -172,30 +211,30 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     copies: 1,
     neighbour: null,
     glide: null,
-    harmonics: [],
+    harmonic: 0,
     effects: [],
     temperament: null,
     pitchNumberZero: C4_SEMITONE,
     modes: {},
     definingMode: null,
-    accidentalOverride: null,
     octaveShift: 0,
-    inversions: [],
-    scalarTransposition: 0,
-    transposition: 0,
+    pitchChanges: [],
     semitoneIntervals: [],
+    chordIntervals: [],
+    arpeggio: [],
     ratioIntervals: [],
     ratio: 1,
     pitchBeforeLast: null,
   },
   // Made fresh on every Play, so the master tempo goes back to the setting (06 §5.1).
-  shared: { masterTempo: [] },
+  shared: { masterTempo: [], masterVolume: LOUDEST_MASTER_VOLUME },
   copyFromStarter: [
     'tempo',
     'meter',
     'key',
     'movableDo',
     'instrument',
+    'defaultInstrument',
     'volume',
     'temperament',
     'modes',

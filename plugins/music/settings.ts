@@ -1,9 +1,10 @@
 import type { SettingDefinition } from '@rbs/plugin-api';
-import { KEY_NAMES, MODE_NAMES } from './scales';
+import { MODE_NAMES } from './modes';
+import { KEY_NAMES } from './scales';
 import { TEMPERAMENT_NAMES } from './temperaments';
 
-// Every tempo, from a setting, a slot or a plugged block, is kept to 1–1000 quarter notes per minute (07 §7).
-export const LOWEST_TEMPO = 1;
+// Every tempo, from a setting, a slot or a plugged block, is kept to 30–1000 quarter notes per minute, as in v3 (07 §7).
+export const LOWEST_TEMPO = 30;
 export const HIGHEST_TEMPO = 1000;
 export const DEFAULT_TEMPO = 90;
 // A thread's volume, 0 to 100, until a volume block changes it (11 §5.5).
@@ -60,7 +61,7 @@ export const PITCH_NAMES_SETTING = {
   scope: 'user',
   type: 'choice',
   default: 'solfege',
-  choices: ['solfege', 'letters'],
+  choices: ['solfege', 'letters', 'east-indian'],
 } satisfies SettingDefinition;
 
 export const A4_SETTING = {

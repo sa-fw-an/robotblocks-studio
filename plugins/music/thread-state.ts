@@ -3,9 +3,9 @@ import type { BlockCtx, Fraction, SettingsApi } from '@rbs/plugin-api';
 import { QUARTERS_PER_WHOLE_NOTE } from './beat-time';
 import memory from './memory';
 import type { Meter, MusicThreadMemory, TemperamentChoice } from './memory';
-import { C4_SEMITONE } from './pitch-hertz';
 import type { Temperament, Tuning } from './pitch-hertz';
-import { modeOffsets, tonicStep } from './scales';
+import { modeOffsets } from './modes';
+import { tonicStep } from './scales';
 import type { Key, Scale } from './scales';
 import {
   A4_SETTING,
@@ -22,7 +22,7 @@ import {
 } from './settings';
 import { EQUAL_TEMPERAMENT, ratiosOf } from './temperaments';
 
-/** Quarter notes per minute from beats per minute and the note value of one beat, kept to 1–1000 (07 §7). */
+/** Quarter notes per minute from beats per minute and the note value of one beat, kept to 30–1000 (07 §7). */
 export function quarterNotesPerMinute(beatsPerMinute: number, beatValue: Fraction): number {
   const quarters = (beatsPerMinute * beatValue.top * QUARTERS_PER_WHOLE_NOTE) / beatValue.bottom;
   return Math.min(Math.max(quarters, LOWEST_TEMPO), HIGHEST_TEMPO);
@@ -60,7 +60,7 @@ function scaleOf(key: Key, modes: Record<string, number[]>): Scale {
 /** The tuning from the settings alone, before any block changes the key, movable do or temperament. */
 export function defaultTuning(settings: SettingsApi): Tuning {
   const key = { tonic: settings.read(KEY_SETTING), mode: settings.read(MODE_SETTING) };
-  const temperament = { name: settings.read(TEMPERAMENT_SETTING), base: C4_SEMITONE };
+  const temperament = { name: settings.read(TEMPERAMENT_SETTING), base: EQUAL_TEMPERAMENT.base };
   return {
     key,
     scale: scaleOf(key, {}),
@@ -86,5 +86,5 @@ export function tuningOf(settings: SettingsApi, thread: MusicThreadMemory): Tuni
 }
 
 export function instrumentOf(settings: SettingsApi, thread: MusicThreadMemory): string {
-  return thread.instrument ?? settings.read(INSTRUMENT_SETTING);
+  return thread.instrument ?? thread.defaultInstrument ?? settings.read(INSTRUMENT_SETTING);
 }

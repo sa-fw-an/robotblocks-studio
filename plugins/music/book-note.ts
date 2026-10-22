@@ -8,13 +8,18 @@ function channelOf(player: Player, instrument: string): string {
   return `${String(player.ctx.thread.id)}/${instrument}`;
 }
 
-function pitchBooking(player: Player, note: PlannedNote, hz: number): NoteBooking {
+function pitchBooking(
+  player: Player,
+  note: PlannedNote,
+  hz: number,
+  part: { at: number; length: number },
+): NoteBooking {
   const booking: NoteBooking = {
     channel: channelOf(player, note.instrument),
     instrument: note.instrument,
     hz,
-    at: note.start,
-    length: note.soundLength,
+    at: part.at,
+    length: part.length,
     volume: note.volume,
   };
   if (note.pan !== 0) booking.pan = note.pan;
@@ -26,9 +31,36 @@ function pitchBooking(player: Player, note: PlannedNote, hz: number): NoteBookin
   return booking;
 }
 
+function bookPitches(
+  player: Player,
+  note: PlannedNote,
+  hzs: readonly number[],
+  part: { at: number; length: number },
+) {
+  for (const hz of hzs) player.sound.play(pitchBooking(player, note, hz, part));
+}
+
+// Like v3, a neighbour note is one note that sounds as three parts; staccato and slur don't change them.
+function bookPitchParts(player: Player, note: PlannedNote): void {
+  const hzs = note.pitches.map((pitch) => pitch.hz);
+  const neighbour = note.neighbour;
+  if (neighbour === null) {
+    bookPitches(player, note, hzs, { at: note.start, length: note.soundLength });
+    return;
+  }
+  const part = neighbour.seconds;
+  const neighbourHzs = neighbour.pitches.map((pitch) => pitch.hz);
+  bookPitches(player, note, hzs, { at: note.start, length: part });
+  bookPitches(player, note, neighbourHzs, { at: note.start + part, length: part });
+  bookPitches(player, note, hzs, {
+    at: note.start + 2 * part,
+    length: note.end - note.start - 2 * part,
+  });
+}
+
 /** Books every pitch and drum of a planned note with the sound service, at the note's exact start (07 §4). */
 export function bookSounds(player: Player, note: PlannedNote): void {
-  for (const pitch of note.pitches) player.sound.play(pitchBooking(player, note, pitch.hz));
+  bookPitchParts(player, note);
   for (const drum of note.drums) {
     const hit: HitBooking = {
       channel: channelOf(player, drum),

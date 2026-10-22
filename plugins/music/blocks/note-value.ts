@@ -7,6 +7,9 @@ export default defineBlock({
   shape: 'value',
   gives: 'number',
   belongsInside: ['music.note'],
-  // Outside a note there is no note value, so it gives 0, as in v3.
-  run: (ctx) => ctx.memory(musicMemory).building?.value ?? 0,
+  // As in v3: inside a note, its value with dots and tuplets but not swing; outside, the last note's value; 0 before any.
+  run(ctx) {
+    const thread = ctx.memory(musicMemory);
+    return thread.building?.beforeSwing ?? thread.lastNoteValue ?? 0;
+  },
 });

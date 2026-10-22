@@ -2,8 +2,8 @@ import { expect, test } from 'vitest';
 import { hertzOf, pitchFromSemitone, semitoneFromHertz, semitoneOf } from '../pitch-hertz';
 import type { Tuning } from '../pitch-hertz';
 import { pitchToText, readPitchName, readPitchText, writePitchName } from '../pitch-names';
-import { shiftPitch, stepPitch } from '../pitch-moves';
-import { stepInScale } from '../scales';
+import { stepPitch } from '../pitch-moves';
+import { intervalInScale, scaleStepsBetween, stepAlongScale } from '../scales';
 import { EQUAL_TEMPERAMENT } from '../temperaments';
 
 const MAJOR_SCALE = [0, 2, 4, 5, 7, 9, 11];
@@ -32,7 +32,20 @@ test('pitch names are read in any case, with sharps and flats as # b ♯ ♭', (
   expect(readPitchName('bb')).toEqual({ base: 'B', accidental: -1 });
   expect(readPitchName('G##')).toEqual({ base: 'G', accidental: 2 });
   expect(readPitchName('sol###')).toBeUndefined();
-  expect(readPitchName('pa')).toBeUndefined();
+  expect(readPitchName('xyz')).toBeUndefined();
+});
+
+test('v3 double sharps and flats are read too: x, * and 𝄪, and 𝄫', () => {
+  expect(readPitchName('Cx')).toEqual({ base: 'C', accidental: 2 });
+  expect(readPitchName('sol*')).toEqual({ base: 'sol', accidental: 2 });
+  expect(readPitchName('F𝄪')).toEqual({ base: 'F', accidental: 2 });
+  expect(readPitchName('B𝄫')).toEqual({ base: 'B', accidental: -2 });
+});
+
+test('East Indian names are read as their solfège, as v3 keeps them: pa is sol, dha♭ is la♭', () => {
+  expect(readPitchName('pa')).toEqual({ base: 'sol', accidental: 0 });
+  expect(readPitchName('dha♭')).toEqual({ base: 'la', accidental: -1 });
+  expect(readPitchText('sa 5')).toEqual({ name: 'do', octave: 5 });
 });
 
 test('a pitch is saved in one fixed form and shown with ♯ and ♭', () => {
@@ -67,10 +80,28 @@ test('The pitch maths passes the v4 singer tests, ported: scalar and semitone mo
 
 test('The pitch maths passes the v4 singer tests, ported: scalar transforms in C and G major', () => {
   const c4 = 48;
-  expect(stepInScale(c4, C_MAJOR.scale, 2)).toBe(c4 + 4);
-  expect(stepInScale(c4 + 1, C_MAJOR.scale, 2)).toBe(c4 + 5);
-  expect(stepInScale(c4 + 7, G_MAJOR.scale, 3)).toBe(c4 + 12);
+  expect(stepAlongScale(c4, C_MAJOR.scale, 2)).toBe(c4 + 4);
+  expect(stepAlongScale(c4 + 7, G_MAJOR.scale, 3)).toBe(c4 + 12);
   expect(stepPitch({ name: 'G', octave: 4 }, 3, G_MAJOR)).toEqual({ name: 'C', octave: 5 });
+});
+
+test('a scalar step from outside the scale lands on the scale first, as v3 steps: C♯ up 2 in C major is E', () => {
+  const c4 = 48;
+  expect(stepAlongScale(c4 + 1, C_MAJOR.scale, 2)).toBe(c4 + 4);
+  expect(stepAlongScale(c4 + 1, C_MAJOR.scale, -1)).toBe(c4);
+});
+
+test('a scalar interval from outside the scale counts from the scale note that way, as v3 does: B♭ up 1 is B', () => {
+  const bFlat3 = 46;
+  expect(intervalInScale(bFlat3, C_MAJOR.scale, 1)).toBe(bFlat3 + 1);
+  expect(intervalInScale(bFlat3, C_MAJOR.scale, -1)).toBe(bFlat3 - 2);
+});
+
+test('scale steps between two pitches count as v3 walks up: an overshoot counts as a step', () => {
+  const c4 = 48;
+  expect(scaleStepsBetween(c4 + 7, c4 + 12, C_MAJOR.scale)).toBe(3);
+  expect(scaleStepsBetween(c4 + 1, c4 + 4, C_MAJOR.scale)).toBe(2);
+  expect(scaleStepsBetween(c4 + 4, c4 + 1, C_MAJOR.scale)).toBe(-2);
 });
 
 test('walking up the G major scale crosses into the next octave at C', () => {
@@ -83,11 +114,30 @@ test('walking up the G major scale crosses into the next octave at C', () => {
   expect(names).toEqual(['A 4', 'B 4', 'C 5', 'D 5', 'E 5', 'F♯ 5', 'G 5']);
 });
 
-test('with movable do, do is the tonic of the key; without it, do is always C', () => {
+test('with movable do, do is the tonic, set an octave down from F♯ to B as v3 does; without it, do is always C', () => {
   const movable = { ...G_MAJOR, isMovableDo: true };
-  expect(semitoneOf({ name: 'do', octave: 4 }, movable)).toBe(55);
+  const dMajor = {
+    ...C_MAJOR,
+    key: { tonic: 'D', mode: 'major' },
+    scale: { tonic: 2, offsets: MAJOR_SCALE },
+    isMovableDo: true,
+  };
+  expect(semitoneOf({ name: 'do', octave: 4 }, movable)).toBe(43);
+  expect(semitoneOf({ name: 'do', octave: 4 }, dMajor)).toBe(50);
   expect(semitoneOf({ name: 'do', octave: 4 }, G_MAJOR)).toBe(48);
   expect(semitoneOf({ name: 'G', octave: 4 }, movable)).toBe(55);
+});
+
+test('with movable do in A minor, la is the tonic A and do is C, as v3 makes minor la-based', () => {
+  const aMinor = {
+    ...C_MAJOR,
+    key: { tonic: 'A', mode: 'minor' },
+    scale: { tonic: 9, offsets: [0, 2, 3, 5, 7, 8, 10] },
+    isMovableDo: true,
+  };
+  expect(semitoneOf({ name: 'la', octave: 4 }, aMinor)).toBe(57);
+  expect(semitoneOf({ name: 'do', octave: 4 }, aMinor)).toBe(48);
+  expect(pitchFromSemitone(57, 'solfege', aMinor)).toEqual({ name: 'la', octave: 4 });
 });
 
 test('a semitone is named with sharps, or with flats in a flat key, and reads back the same', () => {
@@ -110,10 +160,21 @@ test('a pitch is spelled by the key signature of the tonic and mode: D minor and
   expect(pitchFromSemitone(54, 'letters', fSharpMinor)).toEqual({ name: 'F#', octave: 4 });
 });
 
-test('sharps and flats change the accidental, and past two they spell the pitch again', () => {
-  expect(shiftPitch({ name: 'sol', octave: 4 }, 1, C_MAJOR)).toEqual({ name: 'sol#', octave: 4 });
-  expect(shiftPitch({ name: 'sol#', octave: 4 }, -2, C_MAJOR)).toEqual({ name: 'solb', octave: 4 });
-  expect(shiftPitch({ name: 'ti##', octave: 4 }, 1, C_MAJOR)).toEqual({ name: 're', octave: 5 });
+test('modes with no v3 key list are natural and spell moved pitches with sharps: F major pentatonic', () => {
+  const fPentatonic = { ...C_MAJOR, key: { tonic: 'F', mode: 'major-pentatonic' } };
+  expect(pitchFromSemitone(58, 'letters', fPentatonic)).toEqual({ name: 'A#', octave: 4 });
+});
+
+test('v3 spells D harmonic minor with flats but E harmonic minor as natural, with sharps', () => {
+  const dHarmonicMinor = { ...C_MAJOR, key: { tonic: 'D', mode: 'harmonic-minor' } };
+  const eHarmonicMinor = { ...C_MAJOR, key: { tonic: 'E', mode: 'harmonic-minor' } };
+  expect(pitchFromSemitone(58, 'letters', dHarmonicMinor)).toEqual({ name: 'Bb', octave: 4 });
+  expect(pitchFromSemitone(51, 'letters', eHarmonicMinor)).toEqual({ name: 'D#', octave: 4 });
+});
+
+test('a natural key like C major spells a pitch number with flats, as v3 does, but a sharp key with sharps', () => {
+  expect(pitchFromSemitone(49, 'letters', C_MAJOR, 'flat')).toEqual({ name: 'Db', octave: 4 });
+  expect(pitchFromSemitone(49, 'letters', G_MAJOR, 'flat')).toEqual({ name: 'C#', octave: 4 });
 });
 
 test('hertz turn back into the nearest semitone', () => {
