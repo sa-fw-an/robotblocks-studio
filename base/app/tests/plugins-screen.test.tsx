@@ -1,0 +1,206 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { useState } from 'react';
+import type { ReactNode } from 'react';
+import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
+import type { PluginInfo } from '@rbs/plugin-api';
+import { afterEach, expect, test } from 'vitest';
+import { BASE_ENGLISH, makeFindText, makeLanguageFiles, PluginsScreen } from '../src/index';
+
+afterEach(cleanup);
+
+function makeInfo(name: string, needs: string[] = []): PluginInfo {
+  return {
+    name,
+    version: 1,
+    api: PLUGIN_API_VERSION,
+    title: `${name}.title`,
+    description: `${name}.description`,
+    needs,
+  };
+}
+
+const CATALOG = [
+  makeInfo('paint'),
+  makeInfo('poems', ['speaker']),
+  makeInfo('rhymes', ['poems']),
+  makeInfo('speaker'),
+];
+
+const pluginWords = {
+  paint: { title: 'Paint', description: 'Brushes and colours' },
+  poems: { title: 'Poems', description: 'Verses to read out' },
+  rhymes: { title: 'Rhymes', description: 'Words that rhyme' },
+  speaker: { title: 'Speaker', description: 'Says words out loud' },
+};
+const english = makeLanguageFiles(BASE_ENGLISH, pluginWords);
+const findText = makeFindText(english, english);
+
+const PRESETS = [
+  { id: 'small', title: 'Small', about: 'For first steps' },
+  { id: 'big', title: 'Big', about: 'For everything' },
+];
+
+type Calls = { turnedOn: string[][]; turnedOff: string[][]; presets: string[]; resets: number };
+
+function withNeeds(chosen: readonly string[]): string[] {
+  const on = new Set(chosen);
+  for (const name of on) {
+    const needs = CATALOG.find((info) => info.name === name)?.needs ?? [];
+    for (const need of needs) on.add(need);
+  }
+  return [...on];
+}
+
+// Keeps the chosen plugins like the App does, and adds their needs like the Kernel does.
+function Harness(props: { chosen: string[]; usedByProject?: string[]; calls: Calls }): ReactNode {
+  const [chosen, setChosen] = useState(props.chosen);
+  const [isOpen, setIsOpen] = useState(true);
+  if (!isOpen) return null;
+  return (
+    <PluginsScreen
+      catalog={CATALOG}
+      on={withNeeds(chosen)}
+      chosen={chosen}
+      usedByProject={props.usedByProject ?? []}
+      findText={findText}
+      presets={PRESETS}
+      chosenPreset="small"
+      choosePreset={(id) => props.calls.presets.push(id)}
+      turnOn={(plugins) => {
+        props.calls.turnedOn.push([...plugins]);
+        setChosen([...chosen, ...plugins]);
+      }}
+      turnOff={(plugins) => {
+        props.calls.turnedOff.push([...plugins]);
+        setChosen(chosen.filter((name) => !plugins.includes(name)));
+      }}
+      resetToPreset={() => (props.calls.resets += 1)}
+      close={() => {
+        setIsOpen(false);
+      }}
+    />
+  );
+}
+
+function showScreen(chosen: string[], usedByProject: string[] = []): Calls {
+  const calls: Calls = { turnedOn: [], turnedOff: [], presets: [], resets: 0 };
+  render(<Harness chosen={chosen} usedByProject={usedByProject} calls={calls} />);
+  return calls;
+}
+
+function pluginSwitch(name: string): HTMLElement {
+  return screen.getByRole('switch', { name });
+}
+
+test('every plugin has a row with an on/off switch that says whether it is on', () => {
+  showScreen(['paint']);
+
+  expect(pluginSwitch('Paint')).toHaveProperty('checked', true);
+  expect(pluginSwitch('Rhymes')).toHaveProperty('checked', false);
+  expect(screen.getByText('Words that rhyme')).toBeTruthy();
+});
+
+test('turning on a plugin whose needs are on turns it on at once', () => {
+  const calls = showScreen([]);
+
+  fireEvent.click(pluginSwitch('Paint'));
+
+  expect(calls.turnedOn).toEqual([['paint']]);
+  expect(pluginSwitch('Paint')).toHaveProperty('checked', true);
+});
+
+test("A toggle's on prompt lists the needs that are off, and Yes turns them on (03 §11.1)", () => {
+  const calls = showScreen([]);
+
+  fireEvent.click(pluginSwitch('Rhymes'));
+  const question = screen.getByRole('alertdialog', {
+    name: 'Rhymes also needs Poems and Speaker. Turn them on too?',
+  });
+  fireEvent.click(within(question).getByRole('button', { name: 'Yes' }));
+
+  expect(calls.turnedOn).toEqual([['rhymes']]);
+  expect(pluginSwitch('Speaker')).toHaveProperty('checked', true);
+});
+
+test('No to a toggle prompt changes nothing', () => {
+  const calls = showScreen([]);
+
+  fireEvent.click(pluginSwitch('Rhymes'));
+  fireEvent.click(screen.getByRole('button', { name: 'No' }));
+
+  expect(calls.turnedOn).toEqual([]);
+  expect(screen.queryByRole('alertdialog')).toBeNull();
+});
+
+test("A toggle's off prompt lists the plugins that need it, and Yes turns them all off (03 §11.1)", () => {
+  const calls = showScreen(['rhymes', 'speaker']);
+
+  fireEvent.click(pluginSwitch('Speaker'));
+  screen.getByRole('alertdialog', { name: 'Poems and Rhymes need Speaker. Turn them all off?' });
+  fireEvent.click(screen.getByRole('button', { name: 'Yes' }));
+
+  expect(calls.turnedOff).toEqual([['speaker', 'poems', 'rhymes']]);
+});
+
+test('turning off a plugin the project uses warns about placeholders (03 §11.1)', () => {
+  showScreen(['paint'], ['paint']);
+
+  fireEvent.click(pluginSwitch('Paint'));
+
+  const question = screen.getByRole('alertdialog');
+  expect(within(question).getByText(/grey placeholders/)).toBeTruthy();
+});
+
+test('a need that was added by itself is tagged with who needs it (03 §11.1)', () => {
+  showScreen(['poems']);
+
+  expect(screen.getByText('needed by Poems')).toBeTruthy();
+  expect(screen.getByText('needs Speaker')).toBeTruthy();
+});
+
+test('picking a preset card chooses that preset', () => {
+  const calls = showScreen([]);
+
+  expect(screen.getByRole('radio', { name: /Small/ })).toHaveProperty('checked', true);
+  fireEvent.click(screen.getByRole('radio', { name: /Big/ }));
+
+  expect(calls.presets).toEqual(['big']);
+});
+
+test('the search box shows only the plugins whose words match', () => {
+  showScreen([]);
+
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Find a plugin' }), {
+    target: { value: 'rhyme' },
+  });
+
+  expect(screen.getAllByRole('switch')).toHaveLength(1);
+  expect(pluginSwitch('Rhymes')).toBeTruthy();
+});
+
+test('Reset to preset asks the App to clear the changes', () => {
+  const calls = showScreen([]);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Reset to preset' }));
+
+  expect(calls.resets).toBe(1);
+});
+
+test('Escape in a prompt answers No and keeps the screen open', () => {
+  const calls = showScreen([]);
+  fireEvent.click(pluginSwitch('Rhymes'));
+
+  fireEvent.keyDown(screen.getByRole('alertdialog'), { key: 'Escape' });
+
+  expect(calls.turnedOn).toEqual([]);
+  expect(screen.getByRole('dialog', { name: 'Plugins and presets' })).toBeTruthy();
+});
+
+test('Escape closes the screen', () => {
+  showScreen([]);
+
+  fireEvent.keyDown(screen.getByRole('dialog', { name: 'Plugins and presets' }), { key: 'Escape' });
+
+  expect(screen.queryByRole('dialog')).toBeNull();
+});
