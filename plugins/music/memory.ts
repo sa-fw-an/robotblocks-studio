@@ -95,8 +95,10 @@ export type MusicThreadMemory = {
   vibrato: { intensity: number; rate: Fraction } | null;
   // From `staccato` or `slur`, whichever is innermost, as in v3, which keeps both on one list.
   articulation: Articulation | null;
-  // Dots multiply every note value inside them.
+  // Dots, tuplets and `multiply-note-value` multiply every note value inside them.
   lengthFactor: Fraction;
+  // The dots around this point, counted together, as v3 does.
+  dotCount: number;
   // Semitones added by the sharp and flat blocks around this point.
   accidental: number;
   // Scale steps each added pitch is also played at, from `scalar-interval`.
@@ -182,6 +184,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     vibrato: null,
     articulation: null,
     lengthFactor: { top: 1, bottom: 1 },
+    dotCount: 0,
     accidental: 0,
     intervals: [],
     building: null,

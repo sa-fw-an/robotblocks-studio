@@ -34,6 +34,20 @@ test('a dotted 1/4 lasts 3/8, and two dots make it 7/16', () => {
   expect(twoDots.now).toBe(7 / 6);
 });
 
+test('a dot inside a dot adds up to two dots, as v3 counts dots: a 1/4 lasts 7/16, not 9/16', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([dot, { dots: 1 }]),
+      mouthOf([note, { value: '1/4' }]),
+      mouthOf([pitch, { pitch: SOL_4 }]),
+    ],
+  });
+
+  runBlock(dot, world, { dots: 1 });
+
+  expect(notesPlayed(world)).toMatchObject([{ noteValue: '7/16' }]);
+});
+
 test('tie joins back-to-back notes of the same pitch into one long note', () => {
   const world = makeFakeWorld({
     mouths: [
