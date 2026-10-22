@@ -87,5 +87,5 @@ export function tuningOf(settings: SettingsApi, thread: MusicThreadMemory): Tuni
 }
 
 export function instrumentOf(settings: SettingsApi, thread: MusicThreadMemory): string {
-  return thread.instrument ?? settings.read(INSTRUMENT_SETTING);
+  return thread.instrument ?? thread.defaultInstrument ?? settings.read(INSTRUMENT_SETTING);
 }

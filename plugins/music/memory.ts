@@ -81,6 +81,8 @@ export type MusicThreadMemory = {
   key: Key | null;
   movableDo: boolean | null;
   instrument: string | null;
+  // From `set-default-instrument`: under any `set-instrument`, like the bottom of v3's instrument list.
+  defaultInstrument: string | null;
   volume: number;
   crescendo: number;
   vibrato: { intensity: number; rate: Fraction } | null;
@@ -166,6 +168,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     key: null,
     movableDo: null,
     instrument: null,
+    defaultInstrument: null,
     volume: DEFAULT_VOLUME,
     crescendo: 0,
     vibrato: null,
@@ -212,6 +215,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     'key',
     'movableDo',
     'instrument',
+    'defaultInstrument',
     'volume',
     'temperament',
     'modes',

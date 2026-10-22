@@ -41,6 +41,23 @@ test('set default instrument stops the thread when its value is not an instrumen
   );
 });
 
+test('set default instrument inside set instrument changes only the notes after it, as v3 changes the bottom of its list', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([setDefaultInstrument, { instrument: 'sound.piano' }], [note, { value: '1/4' }]),
+      mouthOf([pitch, { pitch: SOL_4 }]),
+    ],
+  });
+
+  runBlock(setInstrument, world, { instrument: 'sound.flute' });
+  runBlock(pitch, world, { pitch: SOL_4 });
+
+  expect(world.sound.notes.map((booking) => booking.instrument)).toEqual([
+    'sound.flute',
+    'sound.piano',
+  ]);
+});
+
 test('harmonic 1 swaps each pitch for its 2nd partial, as v3 harmonic does: sol 4 plays twice its hertz alone', () => {
   const world = makeFakeWorld({ mouths: NOTE_OF_SOL });
 
