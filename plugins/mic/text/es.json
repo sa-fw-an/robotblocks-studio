@@ -1,0 +1,16 @@
+{
+  "title": "Micrófono",
+  "description": "Bloques que oyen lo fuerte que suena la sala y la altura de un sonido, con el micrófono.",
+  "refused": "El micrófono está apagado, así que volumen y altura valen 0. Permite el micrófono en el navegador para usarlos.",
+  "palettes": {
+    "mic": "Micrófono"
+  },
+  "loudness": {
+    "label": "volumen",
+    "help": "Lo fuerte que el micrófono oye la sala ahora, de 0 a 100. El navegador pide el micrófono una vez al pulsar Reproducir."
+  },
+  "pitch-heard": {
+    "label": "altura oída",
+    "help": "La altura que el micrófono oye ahora, en hercios (Hz). 0 cuando no oye nada."
+  }
+}
