@@ -90,6 +90,12 @@ test('every sound reaches the speakers through the master volume, then a gentle 
   ]);
 });
 
+test("the output delay counts the limiter's look-ahead, also where the browser reports no latency", () => {
+  const output = makeToneOutput();
+
+  expect(output.outputDelay()).toBe(0.006);
+});
+
 test('a recording is fetched once, then kept', async () => {
   const output = makeToneOutput();
 
