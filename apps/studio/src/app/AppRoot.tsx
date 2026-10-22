@@ -1,4 +1,4 @@
-import { useMemo, useState, useSyncExternalStore } from 'react';
+import { useLayoutEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import {
   AccessProvider,
@@ -8,6 +8,7 @@ import {
   LiveRegions,
   PaletteBar,
   Workspace,
+  changeBlockSize,
   listPalettes,
   makeBlockEditor,
   makeFindText,
@@ -19,6 +20,7 @@ import {
 } from '@rbs/app';
 import type {
   Announcer,
+  BaseSettingValues,
   BlockEditor,
   EditorState,
   EditorViewStore,
@@ -68,10 +70,18 @@ const LANGUAGE_NAMES = Object.fromEntries(
   ]),
 );
 
-// The words follow the language setting live, without a reload (09 §9.3).
-function useFindText(parts: AppParts, set: PluginSetView): FindText {
+// Reads the App's own settings, and draws blocks at the block size setting, live (09 §8.1).
+function useBaseSettings(parts: AppParts): BaseSettingValues {
   const values = useSyncExternalStore(parts.userSettings.subscribe, parts.userSettings.read);
-  const { language } = readBaseSettings(values, Object.keys(BASE_LANGUAGES));
+  const settings = readBaseSettings(values, Object.keys(BASE_LANGUAGES));
+  useLayoutEffect(() => {
+    changeBlockSize(parts.editorState.workspace, settings.blockSize);
+  }, [parts, settings.blockSize]);
+  return settings;
+}
+
+// The words follow the language setting live, without a reload (09 §9.3).
+function useFindText(parts: AppParts, set: PluginSetView, language: string): FindText {
   return useMemo(() => {
     // The preset cards' words sit with the plugins' words, under `presets`.
     const englishWords = { ...parts.pluginWords.en, presets: presetEnglish };
@@ -153,7 +163,8 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
   const { storage } = parts;
   const set = useSyncExternalStore(parts.pluginSet.subscribe, parts.pluginSet.read);
   const kernel = useMemo(() => snapshotKernel(set.base.kernel), [set]);
-  const findText = useFindText(parts, set);
+  const settings = useBaseSettings(parts);
+  const findText = useFindText(parts, set, settings.language);
   const editor = useEditor(parts, set, kernel, findText);
   const keyboard = useMemo(() => makeKeyboardParts(editor, parts.announcer), [editor, parts]);
   const saveStatus = (

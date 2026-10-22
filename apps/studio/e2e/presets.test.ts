@@ -19,13 +19,24 @@ async function lookWithPreset(page: Page, preset: string): Promise<PresetLook> {
   return { flowBlocks: await paletteBlocks(page).count(), textPixels };
 }
 
-test('the Starter preset shows fewer blocks and bigger text than Music', async ({ browser }) => {
-  const music = await lookWithPreset(await browser.newPage(), 'Music');
-  const starter = await lookWithPreset(await browser.newPage(), 'Starter');
+async function repeatHeight(page: Page): Promise<number> {
+  const repeat = paletteBlocks(page).and(page.getByRole('button', { name: /^repeat\b/ }));
+  return (await repeat.boundingBox())?.height ?? 0;
+}
+
+test('the Starter preset shows fewer blocks, bigger text and bigger blocks than Music', async ({
+  browser,
+}) => {
+  const musicPage = await browser.newPage();
+  const starterPage = await browser.newPage();
+  const music = await lookWithPreset(musicPage, 'Music');
+  const starter = await lookWithPreset(starterPage, 'Starter');
 
   expect(starter.flowBlocks).toBeGreaterThan(0);
   expect(starter.flowBlocks).toBeLessThan(music.flowBlocks);
   expect(starter.textPixels).toBeGreaterThan(music.textPixels);
+  expect(await repeatHeight(musicPage)).toBeGreaterThan(0);
+  expect(await repeatHeight(starterPage)).toBeGreaterThan(await repeatHeight(musicPage));
 });
 
 test('every shipped preset opens with no page errors', async ({ browser }) => {

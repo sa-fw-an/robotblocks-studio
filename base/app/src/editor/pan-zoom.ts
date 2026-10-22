@@ -95,8 +95,9 @@ export function zoomStep(editor: BlockEditor, isIn: boolean): void {
 export function goHome(editor: BlockEditor): void {
   const layouts = editor.layoutsFor(editor.source.read());
   const rect = editor.elements.workspace?.getBoundingClientRect();
+  const fullSize = editor.workspace.getState().blockScale;
   if (layouts.length === 0 || rect === undefined) {
-    setCamera(editor, { x: 0, y: 0, zoom: 1 });
+    setCamera(editor, { x: 0, y: 0, zoom: fullSize });
     return;
   }
   const left = Math.min(...layouts.map((stack) => stack.x));
@@ -107,7 +108,7 @@ export function goHome(editor: BlockEditor): void {
     (rect.width - 2 * HOME_MARGIN) / (right - left),
     (rect.height - 2 * HOME_MARGIN) / (bottom - top),
   );
-  const zoom = limitZoom(Math.min(1, fit));
+  const zoom = limitZoom(Math.min(fullSize, fit));
   setCamera(editor, { x: HOME_MARGIN - left * zoom, y: HOME_MARGIN - top * zoom, zoom });
 }
 
