@@ -1,0 +1,63 @@
+{
+  "access": {
+    "shapes": {
+      "start": "เริ่ม"
+    },
+    "types": {
+      "number": "ตัวเลข",
+      "text": "ถ้ดไป"
+    }
+  },
+  "window": {
+    "spaces": {
+      "toolbar": "แถบเครื่องมือ",
+      "workspace": "พื้นที่ทำงาน",
+      "status": "สถานะ"
+    },
+    "undo": "ยกเลิกคำสั่งเก่า",
+    "play": "เล่น",
+    "stop": "หยุด",
+    "pause": "หยุดชั่วคราว",
+    "project": {
+      "newProject": "โครงการใหม่",
+      "myProjects": "โครงการของฉัน…",
+      "shortcuts": "แป้นพิมพ์ลัด"
+    },
+    "shortcuts": {
+      "title": "แป้นพิมพ์ลัด",
+      "rows": {
+        "play": {
+          "action": "เล่น"
+        },
+        "undo": {
+          "action": "ยกเลิกคำสั่งเก่า"
+        },
+        "chooseSpot": {
+          "keys": "ปุ่มลูกศร"
+        }
+      }
+    },
+    "languageName": "ไทย",
+    "direction": "ltr"
+  },
+  "storage": {
+    "myProjects": "โครงการของฉัน",
+    "newProject": "โครงการใหม่",
+    "delete": "ลบ",
+    "save": "บันทึก",
+    "cancel": "ยกเลิก"
+  },
+  "editor": {
+    "file": "ไฟล์",
+    "close": "ปิด",
+    "restore": "คืนค่า",
+    "zoomIn": "ซูมเข้า",
+    "zoomOut": "ซูมออก",
+    "help": "ช่วยเหลือ",
+    "duplicate": "ทำซ้ำ",
+    "copy": "คัดลอก",
+    "delete": "ลบ",
+    "paste": "วาง",
+    "undo": "ยกเลิกคำสั่งเก่า"
+  }
+}

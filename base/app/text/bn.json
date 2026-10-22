@@ -1,0 +1,63 @@
+{
+  "access": {
+    "shapes": {
+      "start": "শুরু করো"
+    },
+    "types": {
+      "number": "সংখ্যা",
+      "text": "টেক্সট"
+    }
+  },
+  "window": {
+    "spaces": {
+      "toolbar": "টুলবার",
+      "workspace": "কর্মক্ষেত্র",
+      "status": "অবস্থা"
+    },
+    "undo": "পূর্বাবস্থায় ফেরান",
+    "play": "খেলা",
+    "stop": "থামুন",
+    "pause": "বিরতি",
+    "project": {
+      "newProject": "নতুন প্রকল্প",
+      "myProjects": "আমার প্রকল্প…",
+      "shortcuts": "কীবোর্ড শর্টকাট"
+    },
+    "shortcuts": {
+      "title": "কীবোর্ড শর্টকাট",
+      "rows": {
+        "play": {
+          "action": "খেলা"
+        },
+        "undo": {
+          "action": "পূর্বাবস্থায় ফেরান"
+        },
+        "chooseSpot": {
+          "keys": "তীর কী"
+        }
+      }
+    },
+    "languageName": "বাংলা",
+    "direction": "ltr"
+  },
+  "storage": {
+    "myProjects": "আমার প্রকল্প",
+    "newProject": "নতুন প্রকল্প",
+    "delete": "মুছুন",
+    "save": "সংরক্ষণ করুন",
+    "cancel": "বাতিল করুন"
+  },
+  "editor": {
+    "file": "ফাইল",
+    "close": "বন্ধ",
+    "restore": "পুনরুদ্ধার করুন",
+    "zoomIn": "জুম ইন করুন",
+    "zoomOut": "জুম আউট করুন",
+    "help": "সাহায্য",
+    "duplicate": "ডুপ্লিকেট",
+    "copy": "কপি",
+    "delete": "মুছুন",
+    "paste": "পেস্ট",
+    "undo": "পূর্বাবস্থায় ফেরান"
+  }
+}

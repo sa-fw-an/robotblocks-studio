@@ -1,0 +1,63 @@
+{
+  "access": {
+    "shapes": {
+      "start": "Starten"
+    },
+    "types": {
+      "number": "Zahl",
+      "text": "Text"
+    }
+  },
+  "window": {
+    "spaces": {
+      "toolbar": "Symbolleiste",
+      "workspace": "Arbeitsplatz",
+      "status": "Status"
+    },
+    "undo": "Rückgängig machen",
+    "play": "Spielen",
+    "stop": "Anhalten",
+    "pause": "Pause",
+    "project": {
+      "newProject": "Neues Projekt",
+      "myProjects": "Meine Projekte…",
+      "shortcuts": "Tastaturkürzel"
+    },
+    "shortcuts": {
+      "title": "Tastaturkürzel",
+      "rows": {
+        "play": {
+          "action": "Spielen"
+        },
+        "undo": {
+          "action": "Rückgängig machen"
+        },
+        "chooseSpot": {
+          "keys": "Pfeiltasten"
+        }
+      }
+    },
+    "languageName": "Deutsch",
+    "direction": "ltr"
+  },
+  "storage": {
+    "myProjects": "Meine Projekte",
+    "newProject": "Neues Projekt",
+    "delete": "Löschen",
+    "save": "Speichern",
+    "cancel": "Stornieren"
+  },
+  "editor": {
+    "file": "Datei",
+    "close": "Schließen",
+    "restore": "Wiederherstellen",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Herauszoomen",
+    "help": "Hilfe",
+    "duplicate": "Duplikat",
+    "copy": "Kopieren",
+    "delete": "Löschen",
+    "paste": "Einfügen",
+    "undo": "Rückgängig machen"
+  }
+}

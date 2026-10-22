@@ -1,0 +1,63 @@
+{
+  "access": {
+    "shapes": {
+      "start": "ñepyrũ"
+    },
+    "types": {
+      "number": "papaha",
+      "text": "haipyre"
+    }
+  },
+  "window": {
+    "spaces": {
+      "toolbar": "Tembipuru’i ryru",
+      "workspace": "Mba’apoha renda",
+      "status": "Henda"
+    },
+    "undo": "Mosarambi",
+    "play": "Ñembosarái",
+    "stop": "Joko",
+    "pause": "Pa'ũ",
+    "project": {
+      "newProject": "Proyecto pyahu",
+      "myProjects": "Che Proyecto-kuéra…",
+      "shortcuts": "Teclado ñemohenda mbykymi"
+    },
+    "shortcuts": {
+      "title": "Teclado ñemohenda mbykymi",
+      "rows": {
+        "play": {
+          "action": "Ñembosarái"
+        },
+        "undo": {
+          "action": "Mosarambi"
+        },
+        "chooseSpot": {
+          "keys": "Umi tecla de flecha rehegua"
+        }
+      }
+    },
+    "languageName": "Avañeʼẽ",
+    "direction": "ltr"
+  },
+  "storage": {
+    "myProjects": "Che Proyecto-kuéra",
+    "newProject": "Proyecto pyahu",
+    "delete": "mbogue",
+    "save": "Pysyrõ",
+    "cancel": "Heja"
+  },
+  "editor": {
+    "file": "tapykuererekahai",
+    "close": "Mboty",
+    "restore": "Mbohekopyahu",
+    "zoomIn": "Zoom In rehegua",
+    "zoomOut": "Zoom Out",
+    "help": "Ñepytyvõ",
+    "duplicate": "Ojejapo jey jey",
+    "copy": "Mbohesegua",
+    "delete": "mbogue",
+    "paste": "Mboja",
+    "undo": "Mosarambi"
+  }
+}
