@@ -18,8 +18,11 @@ async function cornerOf(block: Locator): Promise<Point> {
 }
 
 // Drags a palette block so its top-left corner lands on `corner`, close enough to snap there.
+// The palette scrolls first: with music and drawing on, its blocks start below a 768 px screen.
 async function dragBlock(page: Page, name: string, corner: Point): Promise<void> {
-  const from = await cornerOf(page.getByRole('button', { name, exact: true }));
+  const paletteBlock = page.getByRole('button', { name, exact: true });
+  await paletteBlock.scrollIntoViewIfNeeded();
+  const from = await cornerOf(paletteBlock);
   await page.mouse.move(from.x + GRAB.x, from.y + GRAB.y);
   await page.mouse.down();
   await page.mouse.move(corner.x + GRAB.x, corner.y + GRAB.y, { steps: 10 });
