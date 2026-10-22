@@ -1,0 +1,99 @@
+import { makeFraction } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import dot from '../blocks/dot';
+import note from '../blocks/note';
+import noteValue from '../blocks/note-value';
+import pitch from '../blocks/pitch';
+import tie from '../blocks/tie';
+import { makeFakeWorld, mouthOf, runBlock, runInside } from './fake-world';
+import type { FakeWorld } from './fake-world';
+
+const SOL_4 = { name: 'sol', octave: 4 };
+const LA_4 = { name: 'la', octave: 4 };
+// At the default 90 beats per minute: a whole note is 8/3 s, so 3/8 of one is 1 s and 7/16 is 7/6 s.
+const QUARTER_SECONDS = 2 / 3;
+const HALF_SECONDS = 4 / 3;
+
+function notesPlayed(world: FakeWorld) {
+  return world.sent.filter((sent) => sent.name === 'music.notePlayed').map((sent) => sent.data);
+}
+
+test('a dotted 1/4 lasts 3/8, and two dots make it 7/16', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: SOL_4 }])],
+  });
+  runBlock(dot, world, { dots: 1 });
+  const twoDots = makeFakeWorld({ mouths: [mouthOf([note, { value: '1/4' }])] });
+  runBlock(dot, twoDots, { dots: 2 });
+
+  expect(notesPlayed(world)).toMatchObject([{ noteValue: '3/8' }]);
+  expect(world.now).toBe(1);
+  expect(twoDots.now).toBe(7 / 6);
+});
+
+test('tie joins back-to-back notes of the same pitch into one long note', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([note, { value: '1/4' }], [note, { value: '1/8' }]),
+      mouthOf([pitch, { pitch: SOL_4 }]),
+      mouthOf([pitch, { pitch: SOL_4 }]),
+    ],
+  });
+
+  runBlock(tie, world);
+
+  expect(world.sound.notes).toMatchObject([{ at: 0, length: 1 }]);
+  expect(notesPlayed(world)).toMatchObject([{ noteValue: '3/8' }]);
+  expect(world.now).toBe(1);
+});
+
+test('tie keeps notes of different pitches apart, each booked and told at its own time', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([note, { value: '1/4' }], [note, { value: '1/4' }]),
+      mouthOf([pitch, { pitch: SOL_4 }]),
+      mouthOf([pitch, { pitch: LA_4 }]),
+    ],
+  });
+
+  runBlock(tie, world);
+
+  expect(world.sound.notes.map((booking) => booking.at)).toEqual([0, QUARTER_SECONDS]);
+  expect(world.sent.map((sent) => sent.runTime)).toEqual([0, QUARTER_SECONDS]);
+});
+
+test('a tie inside a tie joins all the notes as one tie', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      function* (ctx) {
+        yield* runInside(note, ctx, { value: '1/4' });
+        yield* runInside(tie, ctx);
+        return undefined;
+      },
+      mouthOf([pitch, { pitch: SOL_4 }]),
+      mouthOf([note, { value: '1/4' }]),
+      mouthOf([pitch, { pitch: SOL_4 }]),
+    ],
+  });
+
+  runBlock(tie, world);
+
+  expect(world.sound.notes).toMatchObject([{ length: HALF_SECONDS }]);
+});
+
+test('note value gives the value of the note it is inside, and 0 outside a note', () => {
+  let inside: unknown;
+  const world = makeFakeWorld({
+    mouths: [
+      function* (ctx) {
+        inside = yield* runInside(noteValue, ctx);
+        return undefined;
+      },
+    ],
+  });
+
+  runBlock(note, world, { value: '1/8' });
+
+  expect(inside).toEqual(makeFraction(1, 8));
+  expect(runBlock(noteValue, makeFakeWorld())).toBe(0);
+});

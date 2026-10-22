@@ -96,6 +96,21 @@
     "label": "rest",
     "help": "Put it inside a note to be quiet for that note's length."
   },
+  "dot": {
+    "label": "dot",
+    "slots": {
+      "dots": "dots"
+    },
+    "help": "Makes the notes inside half as long again: a dotted 1/4 lasts 3/8."
+  },
+  "tie": {
+    "label": "tie",
+    "help": "Joins notes of the same pitch inside it into one long note."
+  },
+  "note-value": {
+    "label": "note value",
+    "help": "The value of the note this block is inside, like 1/4."
+  },
   "pitch": {
     "label": "pitch",
     "slots": {

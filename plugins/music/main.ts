@@ -1,6 +1,9 @@
 import { definePlugin } from '@rbs/plugin-api';
 import noteBlock from './blocks/note';
 import restBlock from './blocks/rest';
+import dotBlock from './blocks/dot';
+import tieBlock from './blocks/tie';
+import noteValueBlock from './blocks/note-value';
 import pitchBlock from './blocks/pitch';
 import pitchNumberBlock from './blocks/pitch-number';
 import hertzBlock from './blocks/hertz';
@@ -20,6 +23,9 @@ export default definePlugin({
   blocks: [
     noteBlock,
     restBlock,
+    dotBlock,
+    tieBlock,
+    noteValueBlock,
     pitchBlock,
     pitchNumberBlock,
     hertzBlock,
