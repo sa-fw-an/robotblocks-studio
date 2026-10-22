@@ -1,6 +1,12 @@
 {
   "title": "Drums",
   "description": "Drums and sound effects that play in time with the notes.",
+  "palettes": {
+    "drum": "Drum"
+  },
+  "errors": {
+    "unknownDrum": "There's no drum or sound effect called '{name}'."
+  },
   "picker": {
     "drums": "Drums",
     "effects": "Sound effects"
@@ -16,5 +22,20 @@
     "clang": "clang",
     "bubbles": "bubbles",
     "raindrop": "raindrop"
+  },
+  "play-drum": {
+    "label": "drum",
+    "slots": { "drum": "drum" },
+    "help": "Plays a drum. Inside a note it lasts as long as the note; on its own it plays as a 1/4 note."
+  },
+  "set-drum": {
+    "label": "set drum",
+    "slots": { "drum": "drum" },
+    "help": "Every pitch inside plays this drum instead, with the same rhythm."
+  },
+  "play-effect": {
+    "label": "sound effect",
+    "slots": { "effect": "effect" },
+    "help": "Plays a sound effect. Inside a note it lasts as long as the note; on its own it plays as a 1/4 note."
   }
 }

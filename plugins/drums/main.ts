@@ -1,6 +1,10 @@
 import { definePlugin } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { SoundService } from '../sound/services';
+import playDrumBlock from './blocks/play-drum';
+import setDrumBlock from './blocks/set-drum';
+import playEffectBlock from './blocks/play-effect';
+import colors from './colors';
 import { DrumWheel, readDrum } from './drum-wheel';
 import { KIT, findKitSound, instrumentName } from './kit';
 
@@ -26,6 +30,9 @@ async function loadNamedDrums(api: PluginApi): Promise<void> {
 }
 
 export default definePlugin({
+  blocks: [playDrumBlock, setDrumBlock, playEffectBlock],
+  palettes: [{ name: 'drum', color: 'drum' }],
+  colors,
   slotTypes: [
     {
       name: 'drum',

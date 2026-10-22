@@ -1,7 +1,98 @@
+import type {
+  AnySlotValues,
+  BlockCtx,
+  BlockDefinition,
+  PlainObject,
+  RunResult,
+  Signal,
+} from '@rbs/plugin-api';
+import type { MusicService } from '../../music/services';
 import type { HitBooking, InstrumentSource, SoundService } from '../../sound/services';
 
+/** What `ctx.fail` throws in a test, so the test can check the code and its words. */
+export class FakeFailure extends Error {
+  constructor(
+    readonly code: string,
+    readonly params: PlainObject | undefined,
+  ) {
+    super(`ctx.fail('${code}')`);
+  }
+}
+
+/** A thread for block tests: a fake `music` service, and one list of everything that happened, in order. */
+export type FakeThread = { ctx: BlockCtx; happened: string[] };
+
+function makeFakeMusic(happened: string[]): MusicService {
+  let drumForPitches: string | undefined;
+  return {
+    *playDrum(_ctx, drum) {
+      happened.push(`play ${drum}`);
+      yield { kind: 'until', time: 0 };
+    },
+    setDrumForPitches(_ctx, drum) {
+      happened.push(`pitches play ${drum ?? 'pitches'}`);
+      const replacedDrum = drumForPitches;
+      drumForPitches = drum;
+      return replacedDrum;
+    },
+  };
+}
+
 function notInThisFake(): never {
-  throw new Error('The drums tests should not need this part of the sound service');
+  throw new Error('The drums blocks should not need this part of ctx');
+}
+
+/** Makes a thread whose mouths give back `mouthSignal` when they run. */
+export function makeFakeThread(mouthSignal?: Signal): FakeThread {
+  const happened: string[] = [];
+  const music = makeFakeMusic(happened);
+  const ctx: BlockCtx = {
+    // The fake hands out its one service whatever type the block asks for.
+    service: () => music as never,
+    *runMouth(mouth) {
+      happened.push(`mouth ${mouth}`);
+      yield { kind: 'until', time: 0 };
+      return mouthSignal;
+    },
+    fail(code, params) {
+      throw new FakeFailure(code, params);
+    },
+    value: notInThisFake,
+    wait: notInThisFake,
+    waitUntil: notInThisFake,
+    waitUntilTrue: notInThisFake,
+    waitForThreads: notInThisFake,
+    now: notInThisFake,
+    random: notInThisFake,
+    thread: { id: 1, name: 'Stack 1', stack: 'b1' },
+    memory: notInThisFake,
+    sharedMemory: notInThisFake,
+    setting: notInThisFake,
+    send: notInThisFake,
+    trigger: notInThisFake,
+    findStacks: notInThisFake,
+    runStack: notInThisFake,
+    startThread: notInThisFake,
+    stopThread: notInThisFake,
+    program: { read: notInThisFake, apply: notInThisFake, findSlotValues: notInThisFake },
+    pause: notInThisFake,
+  };
+  return { ctx, happened };
+}
+
+function isGenerator(result: RunResult<unknown>): result is Generator<unknown, unknown> {
+  return typeof result === 'object' && result !== null && 'next' in result;
+}
+
+/** Runs one block to its end in the fake thread, as the engine would, and gives back its signal. */
+export function runBlock(block: BlockDefinition, thread: FakeThread, slots: AnySlotValues) {
+  if (block.shape === 'start' || block.run === undefined) throw new Error('no run');
+  const result = block.run(thread.ctx, slots);
+  if (!isGenerator(result)) return result;
+  for (;;) {
+    const step = result.next();
+    if (step.done === true) return step.value;
+  }
 }
 
 /** Everything a fake `sound` service was asked, so tests can check it. */
