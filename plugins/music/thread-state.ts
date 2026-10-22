@@ -5,7 +5,8 @@ import memory from './memory';
 import type { Meter, MusicThreadMemory, TemperamentChoice } from './memory';
 import { C4_SEMITONE } from './pitch-hertz';
 import type { Temperament, Tuning } from './pitch-hertz';
-import { modeOffsets, tonicStep } from './scales';
+import { modeOffsets } from './modes';
+import { tonicStep } from './scales';
 import type { Key, Scale } from './scales';
 import {
   A4_SETTING,

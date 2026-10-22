@@ -1,5 +1,6 @@
 import type { SettingDefinition } from '@rbs/plugin-api';
-import { KEY_NAMES, MODE_NAMES } from './scales';
+import { MODE_NAMES } from './modes';
+import { KEY_NAMES } from './scales';
 import { TEMPERAMENT_NAMES } from './temperaments';
 
 // Every tempo, from a setting, a slot or a plugged block, is kept to 1–1000 quarter notes per minute (07 §7).

@@ -5,19 +5,6 @@ export type Key = { tonic: string; mode: string };
 
 export const SEMITONES_PER_OCTAVE = 12;
 
-// The semitone steps between the notes of each mode, starting from its tonic.
-const MODE_STEPS: Record<string, readonly number[]> = {
-  major: [2, 2, 1, 2, 2, 2, 1],
-  minor: [2, 1, 2, 2, 1, 2, 2],
-  dorian: [2, 1, 2, 2, 2, 1, 2],
-  phrygian: [1, 2, 2, 2, 1, 2, 2],
-  lydian: [2, 2, 2, 1, 2, 2, 1],
-  mixolydian: [2, 2, 1, 2, 2, 1, 2],
-  locrian: [1, 2, 2, 1, 2, 2, 2],
-};
-
-export const MODE_NAMES = Object.keys(MODE_STEPS);
-
 // How far each mode's tonic sits above the tonic of the major key with the same notes: D dorian is C major.
 const SEMITONES_ABOVE_RELATIVE_MAJOR: Record<string, number> = {
   major: 0,
@@ -68,14 +55,6 @@ export function usesFlats(key: Key): boolean {
     tonicStep(key) - (SEMITONES_ABOVE_RELATIVE_MAJOR[key.mode] ?? 0),
   );
   return FLAT_MAJOR_KEYS.includes(relativeMajor);
-}
-
-/** Semitones above the tonic of each note of a mode, like 0, 2, 4, 5, 7, 9, 11 for major. An unknown mode is major. */
-export function modeOffsets(mode: string): number[] {
-  const steps = MODE_STEPS[mode] ?? MODE_STEPS.major ?? [];
-  const offsets = [0];
-  for (const step of steps.slice(0, -1)) offsets.push((offsets.at(-1) ?? 0) + step);
-  return offsets;
 }
 
 /** A key's tonic and the semitones above it of each note of its scale. */
