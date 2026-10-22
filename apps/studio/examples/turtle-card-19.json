@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "p_example_turtle-card-19",
+  "title": "Turtle Blocks: Card 19",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "b0", "x": 411, "y": 221 }],
+  "blocks": {
+    "b1": { "name": "turtle.arc", "slots": { "angle": 180, "radius": 100 }, "next": "b4" },
+    "b4": { "name": "turtle.arc", "slots": { "angle": -180, "radius": 100 } },
+    "b0": { "name": "logic.start", "inside": { "do": "b1" } }
+  }
+}

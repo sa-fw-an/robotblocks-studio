@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "p_example_turtle-graphics-arcs",
+  "title": "Turtle Blocks: Graphics arcs",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "b0", "x": 377, "y": 156 }],
+  "blocks": {
+    "b9": { "name": "turtle.set-pen-size", "slots": { "size": 25 }, "next": "b7" },
+    "b7": { "name": "turtle.set-hue", "slots": { "hue": 0 }, "next": "b1" },
+    "b1": { "name": "turtle.arc", "slots": { "angle": 180, "radius": 100 }, "next": "b11" },
+    "b11": { "name": "turtle.set-pen-size", "slots": { "size": 10 }, "next": "b8" },
+    "b8": { "name": "turtle.set-hue", "slots": { "hue": 20 }, "next": "b15" },
+    "b15": { "name": "turtle.right", "slots": { "degrees": 180 }, "next": "b4" },
+    "b4": { "name": "turtle.arc", "slots": { "angle": -180, "radius": 100 } },
+    "b0": { "name": "logic.start", "inside": { "do": "b9" } }
+  }
+}

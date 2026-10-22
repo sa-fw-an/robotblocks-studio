@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "id": "p_example_music-blocks-demo",
+  "title": "Music Blocks Demo",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 160, "y": 270 },
+    { "top": "b1", "x": 185, "y": 320 },
+    { "top": "b10", "x": 185, "y": 372 },
+    { "top": "b14", "x": 185, "y": 425 },
+    { "top": "b187", "x": 169, "y": 480 }
+  ],
+  "blocks": {
+    "b50": { "name": "turtle.y" },
+    "b9": { "name": "logic.do", "slots": { "name": "action" } },
+    "b5": {
+      "name": "logic.case",
+      "slots": { "value": 0 },
+      "inside": { "do": "b9" },
+      "next": "b18"
+    },
+    "b13": { "name": "logic.do", "slots": { "name": "action1" } },
+    "b18": {
+      "name": "logic.case",
+      "slots": { "value": 150 },
+      "inside": { "do": "b13" },
+      "next": "b7"
+    },
+    "b17": { "name": "logic.do", "slots": { "name": "action2" } },
+    "b7": { "name": "logic.default", "inside": { "do": "b17" } },
+    "b4": {
+      "name": "logic.switch",
+      "slots": { "value": { "block": "b50" } },
+      "inside": { "do": "b5" }
+    },
+    "b0": { "name": "logic.start", "inside": { "do": "b4" } },
+    "b182": { "name": "v3.openpalette", "slots": { "arg1": "rhythm" }, "next": "b190" },
+    "b190": { "name": "turtle.pen-up", "next": "b43" },
+    "b43": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 150 }, "next": "b26" },
+    "b26": {
+      "name": "logic.print",
+      "slots": { "value": "Welcome to Music Blocks" },
+      "next": "b30"
+    },
+    "b30": { "name": "logic.wait", "slots": { "seconds": 2 }, "next": "b66" },
+    "b62": {
+      "name": "v3.makeblock",
+      "slots": { "arg1": "note", "arg2": "sol", "arg3": 4, "arg4": 4 }
+    },
+    "b66": {
+      "name": "logic.set",
+      "slots": { "name": "box", "value": { "block": "b62" } },
+      "next": "b191"
+    },
+    "b191": {
+      "name": "v3.setxyturtle",
+      "slots": { "arg1": "Mr. Mouse", "arg2": 320, "arg3": 75 },
+      "next": "b136"
+    },
+    "b135": { "name": "logic.get", "slots": { "name": "box" } },
+    "b136": { "name": "v3.runblock", "slots": { "arg1": { "block": "b135" } }, "next": "b32" },
+    "b32": {
+      "name": "logic.print",
+      "slots": { "value": "The Note Value block is at the heart of Music Blocks" },
+      "next": "b117"
+    },
+    "b117": { "name": "logic.wait", "slots": { "seconds": 3 }, "next": "b119" },
+    "b119": {
+      "name": "logic.print",
+      "slots": { "value": "If you change the note value to 8, you get an 1/8 note." },
+      "next": "b174"
+    },
+    "b153": { "name": "logic.get", "slots": { "name": "box" } },
+    "b174": { "name": "v3.deleteblock", "slots": { "arg1": { "block": "b153" } }, "next": "b151" },
+    "b168": {
+      "name": "v3.makeblock",
+      "slots": { "arg1": "note", "arg2": "sol", "arg3": 4, "arg4": 8 }
+    },
+    "b151": {
+      "name": "logic.set",
+      "slots": { "name": "box", "value": { "block": "b168" } },
+      "next": "b176"
+    },
+    "b179": { "name": "logic.get", "slots": { "name": "box" } },
+    "b176": { "name": "v3.runblock", "slots": { "arg1": { "block": "b179" } }, "next": "b34" },
+    "b34": { "name": "logic.wait", "slots": { "seconds": 3 }, "next": "b36" },
+    "b36": {
+      "name": "logic.print",
+      "slots": { "value": "If you change it to 2, you get a 1/2 note." },
+      "next": "b175"
+    },
+    "b155": { "name": "logic.get", "slots": { "name": "box" } },
+    "b175": { "name": "v3.deleteblock", "slots": { "arg1": { "block": "b155" } }, "next": "b145" },
+    "b137": {
+      "name": "v3.makeblock",
+      "slots": { "arg1": "note", "arg2": "sol", "arg3": 4, "arg4": 2 }
+    },
+    "b145": {
+      "name": "logic.set",
+      "slots": { "name": "box", "value": { "block": "b137" } },
+      "next": "b178"
+    },
+    "b180": { "name": "logic.get", "slots": { "name": "box" } },
+    "b178": { "name": "v3.runblock", "slots": { "arg1": { "block": "b180" } }, "next": "b38" },
+    "b38": { "name": "logic.wait", "slots": { "seconds": 3 }, "next": "b40" },
+    "b40": {
+      "name": "logic.print",
+      "slots": { "value": "You can also change the pitch inside a note." },
+      "next": "b173"
+    },
+    "b154": { "name": "logic.get", "slots": { "name": "box" } },
+    "b173": { "name": "v3.deleteblock", "slots": { "arg1": { "block": "b154" } }, "next": "b148" },
+    "b141": {
+      "name": "v3.makeblock",
+      "slots": { "arg1": "note", "arg2": "mi", "arg3": 4, "arg4": 4 }
+    },
+    "b148": {
+      "name": "logic.set",
+      "slots": { "name": "box", "value": { "block": "b141" } },
+      "next": "b195"
+    },
+    "b195": {
+      "name": "v3.setxyturtle",
+      "slots": { "arg1": "Mr. Mouse", "arg2": 230, "arg3": 50 },
+      "next": "b177"
+    },
+    "b181": { "name": "logic.get", "slots": { "name": "box" } },
+    "b177": { "name": "v3.runblock", "slots": { "arg1": { "block": "b181" } }, "next": "b105" },
+    "b105": { "name": "logic.wait", "slots": { "seconds": 3 }, "next": "b107" },
+    "b107": { "name": "logic.print", "slots": { "value": "Hit the Play Button to continue." } },
+    "b1": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b182" } },
+    "b69": { "name": "logic.get", "slots": { "name": "box" } },
+    "b70": { "name": "v3.deleteblock", "slots": { "arg1": { "block": "b69" } }, "next": "b54" },
+    "b54": {
+      "name": "logic.print",
+      "slots": { "value": "You can stack multiple notes together." },
+      "next": "b78"
+    },
+    "b20": {
+      "name": "v3.makeblock",
+      "slots": { "arg1": "note", "arg2": "sol", "arg3": 4, "arg4": 4 }
+    },
+    "b78": {
+      "name": "logic.set",
+      "slots": { "name": "box2", "value": { "block": "b20" } },
+      "next": "b127"
+    },
+    "b127": { "name": "logic.wait", "slots": { "seconds": 1 }, "next": "b81" },
+    "b22": {
+      "name": "v3.makeblock",
+      "slots": { "arg1": "note", "arg2": "mi", "arg3": 4, "arg4": 4 }
+    },
+    "b81": {
+      "name": "logic.set",
+      "slots": { "name": "box3", "value": { "block": "b22" } },
+      "next": "b46"
+    },
+    "b101": { "name": "logic.get", "slots": { "name": "box2" } },
+    "b102": { "name": "logic.get", "slots": { "name": "box3" } },
+    "b46": {
+      "name": "v3.dockblock",
+      "slots": { "arg1": { "block": "b101" }, "arg2": 3, "arg3": { "block": "b102" } },
+      "next": "b125"
+    },
+    "b125": { "name": "logic.wait", "slots": { "seconds": 1 }, "next": "b84" },
+    "b56": {
+      "name": "v3.makeblock",
+      "slots": { "arg1": "note", "arg2": "sol", "arg3": 4, "arg4": 4 }
+    },
+    "b84": {
+      "name": "logic.set",
+      "slots": { "name": "box4", "value": { "block": "b56" } },
+      "next": "b60"
+    },
+    "b103": { "name": "logic.get", "slots": { "name": "box3" } },
+    "b104": { "name": "logic.get", "slots": { "name": "box4" } },
+    "b60": {
+      "name": "v3.dockblock",
+      "slots": { "arg1": { "block": "b103" }, "arg2": 3, "arg3": { "block": "b104" } },
+      "next": "b129"
+    },
+    "b129": {
+      "name": "logic.print",
+      "slots": { "value": "Listen to the stack of notes play from top to bottom." },
+      "next": "b133"
+    },
+    "b134": { "name": "logic.get", "slots": { "name": "box2" } },
+    "b133": { "name": "v3.runblock", "slots": { "arg1": { "block": "b134" } }, "next": "b131" },
+    "b131": { "name": "logic.wait", "slots": { "seconds": 2 }, "next": "b51" },
+    "b51": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 100 }, "next": "b113" },
+    "b113": { "name": "logic.wait", "slots": { "seconds": 2 }, "next": "b115" },
+    "b115": {
+      "name": "logic.print",
+      "slots": { "value": "Try adding more notes to the stack." },
+      "next": "b121"
+    },
+    "b121": { "name": "logic.wait", "slots": { "seconds": 2 }, "next": "b123" },
+    "b123": { "name": "logic.print", "slots": { "value": "Hit the Play Button to continue." } },
+    "b10": { "name": "logic.action", "slots": { "name": "action1" }, "inside": { "do": "b70" } },
+    "b24": { "name": "logic.print", "slots": { "value": "Enjoy Music Blocks" }, "next": "b75" },
+    "b75": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 0 }, "next": "b87" },
+    "b88": { "name": "logic.get", "slots": { "name": "box2" } },
+    "b87": { "name": "v3.deleteblock", "slots": { "arg1": { "block": "b88" } }, "next": "b111" },
+    "b111": { "name": "logic.wait", "slots": { "seconds": 2 }, "next": "b109" },
+    "b109": {
+      "name": "logic.print",
+      "slots": { "value": "Click on the Play Button to replay this demo." }
+    },
+    "b14": { "name": "logic.action", "slots": { "name": "action2" }, "inside": { "do": "b24" } },
+    "b186": { "name": "v3.media", "slots": { "value": "" } },
+    "b184": {
+      "name": "v3.turtleshell",
+      "slots": { "arg1": 55, "arg2": { "block": "b186" } },
+      "next": "b42"
+    },
+    "b42": { "name": "turtle.pen-up", "next": "b199" },
+    "b199": { "name": "turtle.set-xy", "slots": { "x": -1000, "y": -1000 } },
+    "b187": { "name": "logic.start", "slots": { "name": "Mr. Mouse" }, "inside": { "do": "b184" } }
+  }
+}

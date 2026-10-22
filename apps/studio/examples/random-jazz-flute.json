@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "id": "p_example_random-jazz-flute",
+  "title": "Random jazz flute",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 171, "y": 81 },
+    { "top": "b37", "x": 693, "y": 96 }
+  ],
+  "blocks": {
+    "b1": { "name": "logic.random", "slots": { "from": 1, "to": 6 } },
+    "b40": { "name": "logic.set", "slots": { "name": "pitch", "value": "do" } },
+    "b7": {
+      "name": "logic.case",
+      "slots": { "value": 1 },
+      "inside": { "do": "b40" },
+      "next": "b10"
+    },
+    "b43": { "name": "logic.set", "slots": { "name": "pitch", "value": "fa" } },
+    "b10": {
+      "name": "logic.case",
+      "slots": { "value": 2 },
+      "inside": { "do": "b43" },
+      "next": "b13"
+    },
+    "b46": { "name": "logic.set", "slots": { "name": "pitch", "value": "sol" } },
+    "b13": {
+      "name": "logic.case",
+      "slots": { "value": 3 },
+      "inside": { "do": "b46" },
+      "next": "b12"
+    },
+    "b49": { "name": "logic.set", "slots": { "name": "pitch", "value": "mib" } },
+    "b12": {
+      "name": "logic.case",
+      "slots": { "value": 4 },
+      "inside": { "do": "b49" },
+      "next": "b11"
+    },
+    "b52": { "name": "logic.set", "slots": { "name": "pitch", "value": "solb" } },
+    "b11": {
+      "name": "logic.case",
+      "slots": { "value": 5 },
+      "inside": { "do": "b52" },
+      "next": "b35"
+    },
+    "b55": { "name": "logic.set", "slots": { "name": "pitch", "value": "tib" } },
+    "b35": { "name": "logic.case", "slots": { "value": 6 }, "inside": { "do": "b55" } },
+    "b6": {
+      "name": "logic.switch",
+      "slots": { "value": { "block": "b1" } },
+      "inside": { "do": "b7" },
+      "next": "b58"
+    },
+    "b58": { "name": "logic.do", "slots": { "name": "action" } },
+    "b4": { "name": "logic.forever", "inside": { "do": "b6" } },
+    "b32": {
+      "name": "music.set-instrument",
+      "slots": { "instrument": "sound.flute" },
+      "inside": { "do": "b4" }
+    },
+    "b0": { "name": "logic.start", "inside": { "do": "b32" } },
+    "b21": { "name": "logic.random", "slots": { "from": 2, "to": 16 } },
+    "b15": { "name": "logic.divide", "slots": { "left": 1, "right": { "block": "b21" } } },
+    "b42": { "name": "logic.get", "slots": { "name": "pitch" } },
+    "b23": { "name": "logic.random", "slots": { "from": 4, "to": 5 } },
+    "b18": {
+      "name": "v3.pitch",
+      "slots": { "arg1": { "block": "b42" }, "arg2": { "block": "b23" } }
+    },
+    "b14": {
+      "name": "music.note",
+      "slots": { "value": { "block": "b15" } },
+      "inside": { "do": "b18" }
+    },
+    "b37": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b14" } }
+  }
+}

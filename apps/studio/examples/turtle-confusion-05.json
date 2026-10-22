@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "p_example_turtle-confusion-05",
+  "title": "Turtle Blocks: Confusion 05",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 160, "y": 80 },
+    { "top": "b1", "x": 400, "y": 80 }
+  ],
+  "blocks": {
+    "b4": { "name": "turtle.set-grey", "slots": { "grey": 0 }, "next": "b6" },
+    "b6": { "name": "turtle.set-pen-size", "slots": { "size": 15 }, "next": "b9" },
+    "b9": { "name": "turtle.pen-up", "next": "b31" },
+    "b31": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 0 }, "next": "b34" },
+    "b34": { "name": "turtle.set-heading", "slots": { "degrees": 0 }, "next": "b10" },
+    "b10": { "name": "turtle.forward", "slots": { "steps": 200 }, "next": "b12" },
+    "b12": { "name": "turtle.right", "slots": { "degrees": 90 }, "next": "b14" },
+    "b14": { "name": "turtle.pen-down", "next": "b19" },
+    "b8": { "name": "logic.do", "slots": { "name": "action" } },
+    "b19": { "name": "logic.repeat", "slots": { "times": 4 }, "inside": { "do": "b8" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b4" } },
+    "b17": { "name": "turtle.forward", "slots": { "steps": 100 }, "next": "b23" },
+    "b23": { "name": "turtle.right", "slots": { "degrees": 90 }, "next": "b15" },
+    "b15": { "name": "turtle.forward", "slots": { "steps": 200 }, "next": "b21" },
+    "b21": { "name": "turtle.left", "slots": { "degrees": 90 }, "next": "b25" },
+    "b25": { "name": "turtle.forward", "slots": { "steps": 200 }, "next": "b27" },
+    "b27": { "name": "turtle.right", "slots": { "degrees": 90 }, "next": "b29" },
+    "b29": { "name": "turtle.forward", "slots": { "steps": 100 } },
+    "b1": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b17" } }
+  }
+}

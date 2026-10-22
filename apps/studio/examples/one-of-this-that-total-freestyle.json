@@ -1,0 +1,157 @@
+{
+  "format": 1,
+  "id": "p_example_one-of-this-that-total-freestyle",
+  "title": "One of This That Total Freestyle",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 },
+    { "name": "drums", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 726, "y": 95 },
+    { "top": "b44", "x": 163, "y": 122 },
+    { "top": "b80", "x": 1158, "y": 20 },
+    { "top": "b164", "x": 429, "y": 59 }
+  ],
+  "blocks": {
+    "b28": {
+      "name": "music.master-tempo",
+      "slots": { "bpm": 208, "beat-value": "1/4" },
+      "next": "b162"
+    },
+    "b162": { "name": "music.on-every-beat", "slots": { "action": "action" }, "next": "b34" },
+    "b152": { "name": "logic.one-of", "slots": { "left": 0, "right": 1 } },
+    "b150": {
+      "name": "music.set-octave",
+      "slots": { "octaves": { "block": "b152" } },
+      "next": "b1"
+    },
+    "b147": { "name": "logic.one-of", "slots": { "left": "sound.flute", "right": "sound.guitar" } },
+    "b36": { "name": "logic.one-of", "slots": { "left": "mi", "right": "sol" } },
+    "b9": { "name": "music.pitch", "slots": { "pitch": { "block": "b36" } } },
+    "b4": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b9" },
+      "next": "b12"
+    },
+    "b63": { "name": "logic.one-of", "slots": { "left": "sol", "right": "fa" } },
+    "b42": { "name": "logic.one-of", "slots": { "left": "re", "right": { "block": "b63" } } },
+    "b17": { "name": "music.pitch", "slots": { "pitch": { "block": "b42" } } },
+    "b12": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b17" },
+      "next": "b20"
+    },
+    "b39": { "name": "logic.one-of", "slots": { "left": "do", "right": "mi" } },
+    "b25": { "name": "music.pitch", "slots": { "pitch": { "block": "b39" } } },
+    "b20": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "b25" } },
+    "b1": {
+      "name": "music.set-instrument",
+      "slots": { "instrument": { "block": "b147" } },
+      "inside": { "do": "b4" }
+    },
+    "b34": { "name": "logic.repeat", "slots": { "times": 8 }, "inside": { "do": "b150" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b28" } },
+    "b145": {
+      "name": "logic.print",
+      "slots": { "value": "Using \"One of This, One of That\" to Code a Free Style!" },
+      "next": "b158"
+    },
+    "b158": { "name": "music.on-every-beat", "slots": { "action": "action" }, "next": "b45" },
+    "b54": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 3 } } },
+    "b49": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b54" },
+      "next": "b57"
+    },
+    "b62": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 2 } } },
+    "b57": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b62" },
+      "next": "b68"
+    },
+    "b155": { "name": "logic.one-of", "slots": { "left": 3, "right": 2 } },
+    "b73": { "name": "v3.pitch", "slots": { "arg1": "do", "arg2": { "block": "b155" } } },
+    "b68": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "b73" } },
+    "b47": { "name": "logic.repeat", "slots": { "times": 8 }, "inside": { "do": "b49" } },
+    "b45": {
+      "name": "music.set-instrument",
+      "slots": { "instrument": "sound.guitar" },
+      "inside": { "do": "b47" }
+    },
+    "b44": { "name": "logic.start", "inside": { "do": "b145" } },
+    "b160": { "name": "music.on-every-beat", "slots": { "action": "action" }, "next": "b81" },
+    "b101": { "name": "drums.play-drum", "slots": { "drum": "kick" } },
+    "b83": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b101" },
+      "next": "b89"
+    },
+    "b95": { "name": "logic.one-of", "slots": { "left": "snare", "right": "hi-hat" } },
+    "b94": {
+      "name": "logic.one-of",
+      "slots": { "left": "ride-bell", "right": { "block": "b95" } }
+    },
+    "b98": { "name": "drums.play-drum", "slots": { "drum": { "block": "b94" } } },
+    "b89": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b98" },
+      "next": "b103"
+    },
+    "b108": { "name": "drums.play-drum", "slots": { "drum": "tom" } },
+    "b103": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b108" },
+      "next": "b111"
+    },
+    "b97": { "name": "logic.one-of", "slots": { "left": "kick", "right": "hi-hat" } },
+    "b116": { "name": "drums.play-drum", "slots": { "drum": { "block": "b97" } } },
+    "b111": {
+      "name": "music.note",
+      "slots": { "value": "3/8" },
+      "inside": { "do": "b116" },
+      "next": "b127"
+    },
+    "b132": { "name": "drums.play-drum", "slots": { "drum": "tom" } },
+    "b127": {
+      "name": "music.note",
+      "slots": { "value": "1/16" },
+      "inside": { "do": "b132" },
+      "next": "b119"
+    },
+    "b124": { "name": "drums.play-drum", "slots": { "drum": "floor-tom" } },
+    "b119": { "name": "music.note", "slots": { "value": "1/16" }, "inside": { "do": "b124" } },
+    "b81": {
+      "name": "logic.repeat",
+      "slots": { "times": 8 },
+      "inside": { "do": "b83" },
+      "next": "b137"
+    },
+    "b142": { "name": "drums.play-drum", "slots": { "drum": "gong" } },
+    "b137": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b142" } },
+    "b80": { "name": "logic.start", "inside": { "do": "b160" } },
+    "b167": { "name": "turtle.forward", "slots": { "steps": 100 }, "next": "b169" },
+    "b171": { "name": "logic.one-of", "slots": { "left": -90, "right": 90 } },
+    "b169": { "name": "turtle.right", "slots": { "degrees": { "block": "b171" } }, "next": "b175" },
+    "b175v": { "name": "turtle.color" },
+    "b175p": { "name": "logic.plus", "slots": { "left": { "block": "b175v" }, "right": 5 } },
+    "b175": { "name": "turtle.set-hue", "slots": { "hue": { "block": "b175p" } } },
+    "b164": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b167" } }
+  }
+}

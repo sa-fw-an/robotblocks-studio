@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "p_example_turtle-graphics-square-spiral",
+  "title": "Turtle Blocks: Graphics square spiral",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "b13", "x": 494, "y": 175 }],
+  "blocks": {
+    "b20": { "name": "turtle.clear", "next": "b14" },
+    "b14": { "name": "logic.set", "slots": { "value": 0, "name": "box" }, "next": "b0" },
+    "b17": { "name": "logic.get", "slots": { "name": "box" } },
+    "b2": { "name": "turtle.forward", "slots": { "steps": { "block": "b17" } }, "next": "b3" },
+    "b3": { "name": "turtle.right", "slots": { "degrees": 91 }, "next": "b16" },
+    "b18": { "name": "logic.get", "slots": { "name": "box" } },
+    "b5": { "name": "logic.plus", "slots": { "left": { "block": "b18" }, "right": 5 } },
+    "b16": {
+      "name": "logic.set",
+      "slots": { "value": { "block": "b5" }, "name": "box" },
+      "next": "b7"
+    },
+    "b10": { "name": "turtle.heading" },
+    "b9": { "name": "logic.divide", "slots": { "left": { "block": "b10" }, "right": 360 } },
+    "b8": { "name": "logic.times", "slots": { "left": { "block": "b9" }, "right": 100 } },
+    "b7": { "name": "turtle.set-hue", "slots": { "hue": { "block": "b8" } } },
+    "b21": { "name": "turtle.wrap", "slots": { "mode": "off" }, "inside": { "do": "b2" } },
+    "b0": { "name": "logic.repeat", "slots": { "times": 300 }, "inside": { "do": "b21" } },
+    "b13": { "name": "logic.start", "inside": { "do": "b20" } }
+  }
+}

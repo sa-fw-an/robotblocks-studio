@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "id": "p_example_worm-game",
+  "title": "Worm game",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 },
+    { "name": "drums", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 318, "y": 74 },
+    { "top": "b17", "x": 1385, "y": 259 },
+    { "top": "b37", "x": 1812, "y": 261 }
+  ],
+  "blocks": {
+    "b58": { "name": "turtle.clear", "next": "b34" },
+    "b34": {
+      "name": "logic.print",
+      "slots": { "value": "Use the mouse button to steer away from the line." },
+      "next": "b14"
+    },
+    "b14": { "name": "turtle.set-pen-size", "slots": { "size": 15 }, "next": "b27" },
+    "b27": { "name": "logic.set", "slots": { "value": 0, "name": "box1" }, "next": "b8" },
+    "b8": { "name": "turtle.set-hue", "slots": { "hue": 10 }, "next": "b5" },
+    "b26": { "name": "logic.do", "slots": { "name": "action" }, "next": "b30" },
+    "b31": { "name": "logic.get", "slots": { "name": "box1" } },
+    "b33": { "name": "logic.equal", "slots": { "left": { "block": "b31" }, "right": 10 } },
+    "b40": { "name": "logic.do", "slots": { "name": "move" }, "next": "b50" },
+    "b55": { "name": "drums.play-drum", "slots": { "drum": "gong" } },
+    "b50": {
+      "name": "music.note",
+      "slots": { "value": 1 },
+      "inside": { "do": "b55" },
+      "next": "b36"
+    },
+    "b36": { "name": "logic.stop" },
+    "b41": { "name": "logic.do", "slots": { "name": "move" }, "next": "b42" },
+    "b47": { "name": "drums.play-drum", "slots": { "drum": "triangle-bell" } },
+    "b42": { "name": "music.note", "slots": { "value": "1/32" }, "inside": { "do": "b47" } },
+    "b30": {
+      "name": "logic.if-else",
+      "slots": { "test": { "block": "b33" } },
+      "inside": { "then": "b40", "else": "b41" }
+    },
+    "b5": { "name": "logic.forever", "inside": { "do": "b26" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b58" } },
+    "b20": { "name": "turtle.pen-up", "next": "b22" },
+    "b22": { "name": "turtle.forward", "slots": { "steps": 15 }, "next": "b29" },
+    "b16": { "name": "v3.getcolorpixel", "slots": { "value": 10 } },
+    "b29": {
+      "name": "logic.set",
+      "slots": { "value": { "block": "b16" }, "name": "box1" },
+      "next": "b24"
+    },
+    "b24": { "name": "turtle.back", "slots": { "steps": 15 }, "next": "b21" },
+    "b21": { "name": "turtle.pen-down" },
+    "b17": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b20" } },
+    "b2": { "name": "v3.mousebutton", "slots": { "value": false } },
+    "b10": { "name": "turtle.left", "slots": { "degrees": 10 }, "next": "b6" },
+    "b6": { "name": "turtle.forward", "slots": { "steps": 10 } },
+    "b3": { "name": "turtle.right", "slots": { "degrees": 10 }, "next": "b12" },
+    "b12": { "name": "turtle.forward", "slots": { "steps": 10 } },
+    "b1": {
+      "name": "logic.if-else",
+      "slots": { "test": { "block": "b2" } },
+      "inside": { "then": "b10", "else": "b3" }
+    },
+    "b37": { "name": "logic.action", "slots": { "name": "move" }, "inside": { "do": "b1" } }
+  }
+}

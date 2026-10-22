@@ -1,0 +1,118 @@
+import { expect, test } from 'vitest';
+import { readExampleFile, readExampleList, runExample } from './example-base';
+import type { ExampleRun } from './example-base';
+
+// Examples that fail a block we do have, because it acts differently from v3's (listed in the change report).
+const KNOWN_GAPS: Record<string, string> = {
+  // v3's plus joins words worked out while running; ours adds only numbers.
+  'fifths-and-sixths.json': 'logic.plus',
+  // It plays the drum "box", which v3 swaps for its default drum.
+  'on-beat.json': 'drums.play-drum',
+  // v3's plain "do" passes on the inputs of the action call around it; ours starts with none.
+  'turtle-tree.json': 'logic.input',
+};
+const PLACEHOLDER_PREFIX = 'v3.';
+// The biggest examples, like a dragon curve of thousands of lines, take a few seconds to run.
+const RUN_TIMEOUT = 30_000;
+const NOTE_BLOCKS = ['music.note', 'music.rhythm', 'music.simple-tuplet'];
+const DRAWING_BLOCKS = [
+  'turtle.forward',
+  'turtle.back',
+  'turtle.arc',
+  'turtle.set-xy',
+  'turtle.bezier',
+];
+
+const examples = readExampleList();
+const runs = new Map<string, Promise<ExampleRun>>();
+
+// Each example runs once; its tests share the run.
+function runOnce(file: string): Promise<ExampleRun> {
+  const run = runs.get(file) ?? runExample(readExampleFile(file));
+  runs.set(file, run);
+  return run;
+}
+
+type ProjectBlock = {
+  name: string;
+  slots?: Record<string, unknown>;
+  next?: string;
+  inside?: Record<string, string>;
+};
+
+function pluggedIds(block: ProjectBlock): string[] {
+  return Object.values(block.slots ?? {}).flatMap((value) => {
+    const values: unknown[] = Array.isArray(value) ? value : [value];
+    return values.flatMap((item) => {
+      const isPlugged = typeof item === 'object' && item !== null && 'block' in item;
+      return isPlugged && typeof item.block === 'string' ? [item.block] : [];
+    });
+  });
+}
+
+// The blocks Play reaches: each start stack, and the actions they call by name.
+function namesPlayReaches(fileText: string): Set<string> {
+  // A checked boundary: the converter wrote this file in this shape.
+  const blocks = (JSON.parse(fileText) as { blocks: Record<string, ProjectBlock> }).blocks;
+  const actionTops = new Map<string, string>();
+  for (const [id, block] of Object.entries(blocks)) {
+    if (block.name === 'logic.action') actionTops.set(String(block.slots?.name), id);
+  }
+  const waiting = Object.keys(blocks).filter((id) => blocks[id]?.name === 'logic.start');
+  const seen = new Set<string>();
+  for (let id = waiting.pop(); id !== undefined; id = waiting.pop()) {
+    const block = blocks[id];
+    if (block === undefined || seen.has(id)) continue;
+    seen.add(id);
+    const called =
+      block.name === 'logic.do' ? actionTops.get(String(block.slots?.name)) : undefined;
+    const below = [block.next, called].filter((next) => next !== undefined);
+    waiting.push(...Object.values(block.inside ?? {}), ...pluggedIds(block), ...below);
+  }
+  return new Set([...seen].map((id) => blocks[id]?.name ?? ''));
+}
+
+test.each(examples)(
+  '$title opens with nothing to repair, apart from blocks we lack',
+  { timeout: RUN_TIMEOUT },
+  async ({ file }) => {
+    const { problems } = await runOnce(file);
+
+    expect(problems.filter((problem) => problem.kind !== 'missingPlugin')).toEqual([]);
+  },
+);
+
+test.each(examples)('$title fails no block, apart from blocks we lack', async ({ file }) => {
+  const { failures } = await runOnce(file);
+
+  const unexpected = failures.filter(
+    (failure) =>
+      !failure.blockName.startsWith(PLACEHOLDER_PREFIX) && failure.blockName !== KNOWN_GAPS[file],
+  );
+  expect(unexpected).toEqual([]);
+});
+
+// A known gap stops a thread early, so those examples are left out here.
+const fullyConverted = examples.filter(
+  (example) => example.unsupported.length === 0 && KNOWN_GAPS[example.file] === undefined,
+);
+
+test.each(fullyConverted)('$title plays notes when Play reaches a note', async ({ file }) => {
+  const reached = namesPlayReaches(readExampleFile(file));
+  const run = await runOnce(file);
+
+  expect(run.noteCount > 0).toBe(NOTE_BLOCKS.some((name) => reached.has(name)));
+});
+
+// A turtle that lifts its pen may move without drawing, so only a pen that stays down must draw.
+test.each(fullyConverted)(
+  '$title draws when Play reaches a move with the pen down',
+  async ({ file }) => {
+    const reached = namesPlayReaches(readExampleFile(file));
+    const run = await runOnce(file);
+
+    const hasMoves = DRAWING_BLOCKS.some((name) => reached.has(name));
+    if (hasMoves && !reached.has('turtle.pen-up')) expect(run.drawingCount).toBeGreaterThan(0);
+    if (!hasMoves) expect(run.drawingCount).toBe(0);
+  },
+);

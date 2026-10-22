@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "p_example_turtle-card-15",
+  "title": "Turtle Blocks: Card 15",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "b0", "x": 920, "y": 240 }],
+  "blocks": {
+    "b1": { "name": "turtle.forward", "slots": { "steps": 200 }, "next": "b3" },
+    "b3": { "name": "turtle.back", "slots": { "steps": 200 }, "next": "b5" },
+    "b5": { "name": "turtle.right", "slots": { "degrees": 10 } },
+    "b7": { "name": "logic.repeat", "slots": { "times": 36 }, "inside": { "do": "b1" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b7" } }
+  }
+}

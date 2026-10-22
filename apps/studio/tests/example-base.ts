@@ -1,0 +1,115 @@
+import { readFileSync } from 'node:fs';
+import { createTestClock, runHeadless } from '@rbs/engine';
+import type { RunMessage } from '@rbs/engine';
+import type { CatalogEntry } from '@rbs/kernel';
+import type { OpenProblem } from '@rbs/program';
+import { isPlainObject } from '@rbs/plugin-api';
+import type { HitBooking, NoteBooking, SoundService } from '../../../plugins/sound/services';
+import { drawingsOn, makeFakeStage } from '../../../plugins/turtle/tests/fake-stage';
+import type { FakeStage } from '../../../plugins/turtle/tests/fake-stage';
+import { catalog } from '../src/catalog';
+import { startBase } from '../src/start-base';
+import { makeTestPlugin } from './test-base';
+
+// About 20 seconds of each example is enough to hear its notes and see it draw.
+const EXAMPLE_SECONDS = 20;
+const EVERY_PLUGIN = ['logic', 'stage', 'turtle', 'sound', 'music', 'drums'];
+
+/** One converted example, as `examples/examples.json` lists it. */
+export type ListedExample = { file: string; title: string; from: string; unsupported: string[] };
+
+/** What a headless run of an example did: what opening found, its failures, its notes and its drawings. */
+export type ExampleRun = {
+  problems: OpenProblem[];
+  failures: { blockName: string; code: string }[];
+  noteCount: number;
+  drawingCount: number;
+};
+
+export function readExampleFile(name: string): string {
+  return readFileSync(new URL(`../examples/${name}`, import.meta.url), 'utf8');
+}
+
+/** The list of converted examples. */
+export function readExampleList(): ListedExample[] {
+  // A checked boundary: the converter wrote this file in this shape.
+  return JSON.parse(readExampleFile('examples.json')) as ListedExample[];
+}
+
+function makeRecordingSound(notes: (NoteBooking | HitBooking)[]): CatalogEntry {
+  const sound: SoundService = {
+    registerInstrument: () => undefined,
+    listInstruments: () => [],
+    load: () => Promise.resolve({ failed: [] }),
+    play: (note) => notes.push(note),
+    hit: (hit) => notes.push(hit),
+    setMasterVolume: () => undefined,
+    playNow: () => undefined,
+    hitNow: () => undefined,
+    silence: () => undefined,
+  };
+  return makeTestPlugin('sound', [], {
+    start(api) {
+      api.services.provide('sound', sound);
+    },
+  });
+}
+
+// The real stage plugin's blocks, but its service is the fake that records each drawing (12 §7).
+// The real run hooks look after the real picture, so they are left out with it.
+function withFakeStage(stage: FakeStage): CatalogEntry {
+  const realStage = catalog.find((entry) => entry.info.name === 'stage');
+  if (realStage === undefined) throw new Error('The catalog has no stage plugin');
+  return {
+    info: realStage.info,
+    load: async () => ({
+      ...(await realStage.load()),
+      run: {},
+      start(api) {
+        // The stage's own blocks also change the background, the grid and the view; the fake ignores those.
+        const ignore = () => undefined;
+        api.services.provide('stage', {
+          ...stage,
+          setBackground: ignore,
+          showGrid: ignore,
+          scroll: ignore,
+        });
+      },
+    }),
+  };
+}
+
+function readFailure(message: RunMessage, blockNameOf: (id: string) => string) {
+  const data = isPlainObject(message.data) ? message.data : {};
+  const id = typeof data.block === 'string' ? data.block : '';
+  return { blockName: blockNameOf(id), code: typeof data.code === 'string' ? data.code : '' };
+}
+
+/** Opens an example with every plugin, a recording sound and a fake stage, and runs it with no screen (06 §16). */
+export async function runExample(fileText: string): Promise<ExampleRun> {
+  const notes: (NoteBooking | HitBooking)[] = [];
+  const stage = makeFakeStage();
+  const realPlugins = catalog.filter((entry) => !['sound', 'stage'].includes(entry.info.name));
+  const clock = createTestClock();
+  const base = await startBase({
+    catalog: [...realPlugins, makeRecordingSound(notes), withFakeStage(stage)],
+    chosen: EVERY_PLUGIN,
+    clock,
+    timer: clock,
+    presetSettings: {},
+    readUserValues: () => ({}),
+    announce: () => undefined,
+    reportError: (error) => {
+      throw error;
+    },
+  });
+  const problems = base.program.open(fileText);
+  const result = await runHeadless(base.runParts, { seed: 1, maxTime: EXAMPLE_SECONDS });
+  const blockNameOf = (id: string) => base.program.read().blocks[id]?.name ?? '';
+  return {
+    problems,
+    failures: result.errors.map((message) => readFailure(message, blockNameOf)),
+    noteCount: notes.length,
+    drawingCount: drawingsOn(stage).length,
+  };
+}
