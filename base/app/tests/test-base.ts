@@ -1,5 +1,5 @@
 import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import type { Kernel } from '@rbs/kernel';
+import type { BaseParts, Kernel } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, defineBlock } from '@rbs/plugin-api';
 import type { EditStep, PlainValue, PluginContents, Value } from '@rbs/plugin-api';
 import { createProgram, makeEmptyProject } from '@rbs/program';
@@ -36,7 +36,10 @@ export const SEA_CONTENTS: PluginContents = {
   colors: { waves: 'blue', night: 'navy' },
 };
 
-export function startSea(contents: PluginContents = SEA_CONTENTS): Promise<Kernel> {
+export function startSea(
+  contents: PluginContents = SEA_CONTENTS,
+  base: BaseParts = makeBaseStandIns(),
+): Promise<Kernel> {
   const info = {
     name: 'sea',
     version: 1,
@@ -48,7 +51,7 @@ export function startSea(contents: PluginContents = SEA_CONTENTS): Promise<Kerne
   return startPlugins({
     catalog: [{ info, load: () => Promise.resolve(contents) }],
     chosen: ['sea'],
-    base: makeBaseStandIns(),
+    base,
     reportError: (error) => {
       throw error;
     },

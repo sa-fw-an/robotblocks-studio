@@ -16,6 +16,9 @@ import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
 import { connectRun } from '../src/window/run-source';
 import { loadUserSettings } from '../src/window/user-settings';
 import { startProjectStorage } from '../src/storage/index';
+import { makeBaseStandIns } from '@rbs/kernel';
+import type { BaseParts } from '@rbs/kernel';
+import type { Program } from '@rbs/program';
 import { makeMemoryDatabase } from './memory-database';
 import { makeProgram, SEA_CONTENTS, startSea } from './test-base';
 import { makeFakeEngine, makeFakeMessages, makeFakeStorage } from './window-fakes';
@@ -34,6 +37,7 @@ export const SEA_WORDS: PlainObject = {
   broken: 'Broken',
   net: 'Net',
   crab: 'Crab',
+  adder: 'Adder',
   count: 'Count',
   rendered: 'Rendered',
 };
@@ -111,9 +115,28 @@ type WindowOptions = {
 const ENGLISH = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
 
 // The window's parts: the sea plugin started by the Kernel, a fake engine, and storage in memory.
+// Plugins start before the Program exists, so their api reaches it once it is made, as in the app.
+function joinedProgram(late: { program?: Program }): BaseParts['program'] {
+  const program = (): Program => {
+    if (late.program === undefined) throw new Error('The Program is not made yet');
+    return late.program;
+  };
+  return {
+    read: () => program().read(),
+    apply: (step) => {
+      program().apply(step);
+    },
+    findSlotValues: (slotType) => program().findSlotValues(slotType),
+  };
+}
+
 async function startWindowParts(options: WindowOptions) {
-  const kernel = await startSea(options.contents ?? SEA_WITH_PIECES);
+  const late: { program?: Program } = {};
+  const toolStore = makeToolStore();
+  const base = { ...makeBaseStandIns(), program: joinedProgram(late), openTool: toolStore.open };
+  const kernel = await startSea(options.contents ?? SEA_WITH_PIECES, base);
   const program = makeProgram(kernel);
+  late.program = program;
   const project = connectProgram(program, kernel.messages);
   const messages = makeFakeMessages();
   const fakeEngine = makeFakeEngine(messages);
@@ -135,7 +158,17 @@ async function startWindowParts(options: WindowOptions) {
     appVersion: '0.1.0',
     onOpenElsewhere: () => undefined,
   });
-  return { kernel, program, project, run, userSettings, projectStorage, fakeEngine, fakeStorage };
+  return {
+    kernel,
+    program,
+    project,
+    run,
+    userSettings,
+    projectStorage,
+    fakeEngine,
+    fakeStorage,
+    toolStore,
+  };
 }
 
 type WindowParts = Awaited<ReturnType<typeof startWindowParts>>;
@@ -179,7 +212,7 @@ function windowProps(
     palettes: <Words text="palettes" />,
     workspace: <Words text="workspace" />,
     isDragging: false,
-    toolStore: makeToolStore(),
+    toolStore: parts.toolStore,
     presets: makeFakePresets(noted.switchedPresets),
   };
 }
