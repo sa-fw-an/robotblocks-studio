@@ -1,4 +1,5 @@
 import './theme-reveal.css';
+import { themeShown } from './use-window-look';
 
 const PERCENT = 100;
 const EXPAND_CLASS = 'rbs-theme-expand';
@@ -40,6 +41,12 @@ function clearReveal(): void {
   for (const name of ORIGIN_VARIABLES) page.style.removeProperty(name);
 }
 
+function isLightNext(nextTheme: string): boolean {
+  const isDarkPreferred = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isMoreContrastPreferred = window.matchMedia('(prefers-contrast: more)').matches;
+  return themeShown(nextTheme, isDarkPreferred, isMoreContrastPreferred) === 'light';
+}
+
 /** Changes the theme with a circle that grows from `origin` (to a dark theme) or shrinks into it (to Light). */
 export async function revealTheme(
   origin: HTMLElement,
@@ -56,7 +63,11 @@ export async function revealTheme(
   setOrigin(origin);
   const page = document.documentElement;
   page.classList.remove(EXPAND_CLASS, CONTRACT_CLASS);
-  page.classList.add(nextTheme === 'light' ? CONTRACT_CLASS : EXPAND_CLASS);
-  await document.startViewTransition(swap).finished;
-  if (reveal === latestReveal) clearReveal();
+  page.classList.add(isLightNext(nextTheme) ? CONTRACT_CLASS : EXPAND_CLASS);
+  try {
+    await document.startViewTransition(swap).finished;
+  } finally {
+    // The reveal pauses every animation on the page, so it is cleared even when the swap fails.
+    if (reveal === latestReveal) clearReveal();
+  }
 }
