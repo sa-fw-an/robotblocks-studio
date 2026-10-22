@@ -33,6 +33,7 @@ import penSizeBlock from './blocks/pen-size';
 import colors from './colors';
 import memory from './memory';
 import { hideTurtles } from './sprites';
+import { turtleService } from './turtle-service';
 
 export default definePlugin({
   blocks: [
@@ -74,6 +75,9 @@ export default definePlugin({
   ],
   colors,
   memory,
+  start(api) {
+    api.services.provide('turtle', turtleService);
+  },
   run: {
     // Play makes fresh shared memory, so every turtle starts again at home; the old ones leave the stage (11 §5.3).
     // A headless run has no screen, so it leaves the screen's turtles alone, and an export never depends on the run before.
