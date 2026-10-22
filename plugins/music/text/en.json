@@ -1,4 +1,153 @@
 {
   "title": "Music",
-  "description": "Notes, rests, pitch, tempo, meter, key, instrument and volume."
+  "description": "Notes, rests, pitch, tempo, meter, key, instrument and volume.",
+  "palettes": {
+    "rhythm": "Rhythm",
+    "pitch": "Pitch"
+  },
+  "errors": {
+    "notNoteValue": "A note value needs to be a number, like 1/4, but got '{value}'.",
+    "noteValueNotPositive": "A note length must be more than 0.",
+    "notPitch": "'{value}' isn't a pitch. Try a name and an octave, like sol 4 or G4."
+  },
+  "settings": {
+    "tempo": {
+      "label": "Tempo",
+      "help": "Beats per minute for every turtle that doesn't set its own tempo."
+    },
+    "meter": {
+      "label": "Meter",
+      "help": "How many beats make a bar, and which note gets one beat.",
+      "2/4": "2/4",
+      "3/4": "3/4",
+      "4/4": "4/4",
+      "6/8": "6/8"
+    },
+    "key": {
+      "label": "Key",
+      "help": "The key songs start in.",
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "Ab": "A♭",
+      "A": "A",
+      "Bb": "B♭",
+      "B": "B"
+    },
+    "mode": {
+      "label": "Mode",
+      "help": "The scale songs start in.",
+      "major": "major",
+      "minor": "minor",
+      "dorian": "dorian",
+      "phrygian": "phrygian",
+      "lydian": "lydian",
+      "mixolydian": "mixolydian",
+      "locrian": "locrian"
+    },
+    "instrument": {
+      "label": "Instrument",
+      "help": "The instrument notes play with, until a block picks another."
+    },
+    "pitch-names": {
+      "label": "Pitch names",
+      "help": "Show pitches as solfège (do, re, mi) or letters (C, D, E).",
+      "solfege": "Solfège",
+      "letters": "Letters"
+    },
+    "a4": {
+      "label": "A4 tuning",
+      "help": "How many hertz the A above middle C is."
+    },
+    "movable-do": {
+      "label": "Movable do",
+      "help": "When on, do is the first note of the key. When off, do is always C."
+    }
+  },
+  "pitch-wheel": {
+    "label": "Pitch",
+    "name": "Name",
+    "accidental": "Sharp or flat",
+    "octave": "Octave"
+  },
+  "note-value-wheel": {
+    "label": "Note value",
+    "note": "Note",
+    "kind": "Dotted or triplet",
+    "plain": "plain",
+    "dotted": "dotted",
+    "triplet": "triplet"
+  },
+  "note": {
+    "label": "note",
+    "slots": {
+      "value": "value"
+    },
+    "help": "Plays the pitches inside it together, for this note value: 1/4 is a quarter note."
+  },
+  "rest": {
+    "label": "rest",
+    "help": "Put it inside a note to be quiet for that note's length."
+  },
+  "pitch": {
+    "label": "pitch",
+    "slots": {
+      "pitch": "pitch"
+    },
+    "help": "Adds a pitch, like sol 4, to the note it is inside."
+  },
+  "pitch-number": {
+    "label": "pitch number",
+    "slots": {
+      "number": "number"
+    },
+    "help": "Adds a pitch by its number: 0 is C4, 7 is G4, and each step is a semitone."
+  },
+  "hertz": {
+    "label": "hertz",
+    "slots": {
+      "hz": "hertz"
+    },
+    "help": "Adds a pitch given in hertz, like 440, to the note it is inside."
+  },
+  "step-pitch": {
+    "label": "scalar step",
+    "slots": {
+      "steps": "steps"
+    },
+    "help": "Adds the pitch this many steps of the scale from the last pitch: 1 after sol is la."
+  },
+  "sharp": {
+    "label": "sharp ♯",
+    "help": "Makes the pitches inside it one semitone higher."
+  },
+  "flat": {
+    "label": "flat ♭",
+    "help": "Makes the pitches inside it one semitone lower."
+  },
+  "current-pitch": {
+    "label": "current pitch",
+    "help": "The last pitch this turtle played."
+  },
+  "pitch-as": {
+    "label": "pitch as",
+    "slots": {
+      "pitch": "pitch",
+      "as": "as"
+    },
+    "help": "Gives a pitch as a letter, a solfège name, hertz or a pitch number.",
+    "options": {
+      "letter": "letter",
+      "solfege": "solfège",
+      "hertz": "hertz",
+      "pitch-number": "pitch number"
+    }
+  }
 }
