@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { expect, test } from 'vitest';
 import { colorToCss } from '../color-model';
+import { AXIS_COLOR } from '../colors';
 import { paintBackdrop } from '../paint-backdrop';
 import { paintDrawing, setStageUnits } from '../paint-drawing';
 import { paintSprites } from '../paint-sprites';
@@ -121,6 +122,14 @@ test('the Cartesian grid draws a line every 50 stage units, plus the two axes', 
 
   const lines = callNames(frame.context).filter((name) => name === 'lineTo');
   expect(lines).toHaveLength(25 + 19 + 2);
+});
+
+test('the grid takes its colours from colors.ts, with the axes drawn last', () => {
+  const frame = frameOf(1200, 900);
+
+  paintBackdrop(frame, WHITE, 'cartesian');
+
+  expect(frame.context.strokeStyle).toBe(colorToCss(AXIS_COLOR));
 });
 
 test('the polar grid draws circles every 50 stage units out to the corners, and spokes', () => {
