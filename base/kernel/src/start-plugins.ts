@@ -49,7 +49,7 @@ export type Kernel = {
   };
   /** Stops every plugin, in reverse load order, and removes everything they added (03 §11.2). */
   stopPlugins(): void;
-  /** Stops every plugin, then loads a new set. The base's listeners stay. Use the new Kernel from then on (03 §11.2). */
+  /** Stops every plugin, then loads a new set. The base's listeners and the old registry stay. Use the new Kernel from then on (03 §11.2). */
   rebuild(chosen: readonly string[]): Promise<Kernel>;
 };
 
@@ -155,19 +155,21 @@ async function startAll(state: KernelState, loaded: LoadedPlugin[]): Promise<Loa
   return started;
 }
 
-function stopAll(state: KernelState, started: LoadedPlugin[]): void {
-  for (const plugin of started.splice(0).reverse()) {
+// Stops every plugin in reverse load order and gives back their names. Their registry entries stay.
+function stopEach(state: KernelState, started: LoadedPlugin[]): string[] {
+  const stopped = started.splice(0).reverse();
+  for (const plugin of stopped) {
     const name = plugin.info.name;
     try {
       plugin.contents.stop?.();
     } catch (error) {
-      // Everything it added is removed anyway, so the error is only reported (03 §8.3).
+      // It counts as stopped anyway, so the error is only reported (03 §8.3).
       state.reportError(new Error(`${name} failed to stop`, { cause: error }));
     }
-    removePlugin(state.registry, name);
     state.bus.removeListeners(name);
     state.apis.delete(name);
   }
+  return stopped.map((plugin) => plugin.info.name);
 }
 
 function makeKernel(inputs: KernelInputs, state: KernelState, started: LoadedPlugin[]): Kernel {
@@ -192,10 +194,11 @@ function makeKernel(inputs: KernelInputs, state: KernelState, started: LoadedPlu
       },
     },
     stopPlugins: () => {
-      stopAll(state, started);
+      for (const name of stopEach(state, started)) removePlugin(state.registry, name);
     },
     rebuild: (chosen) => {
-      stopAll(state, started);
+      // The old registry stays whole: the window draws from it until the new set is in (03 §11.2).
+      stopEach(state, started);
       // The same bus, so the base's listeners keep hearing messages after the rebuild.
       return loadPlugins({ ...inputs, chosen }, state.bus);
     },

@@ -1,6 +1,7 @@
 import { runHeadless } from '@rbs/engine';
 import { defineBlock, definePlugin } from '@rbs/plugin-api';
 import type { EditStep } from '@rbs/plugin-api';
+import type { CatalogEntry } from '@rbs/kernel';
 import { makeEmptyProject } from '@rbs/program';
 import { expect, test } from 'vitest';
 import type { Base } from '../src/start-base';
@@ -42,8 +43,8 @@ const CRAWL_TWO: EditStep = {
 const WITH_SNAIL = { chosen: ['logic', 'snail'], presetSettings: {} };
 const WITHOUT_SNAIL = { chosen: ['logic'], presetSettings: {} };
 
-async function startWithSnailProject() {
-  const base = await startTestBase(['logic', 'snail'], [snail]);
+async function startWithSnailProject(extraPlugins: CatalogEntry[] = []) {
+  const base = await startTestBase(['logic', 'snail'], [snail, ...extraPlugins]);
   const empty = makeEmptyProject({ id: 'p1', title: '', now: '', appVersion: '0.1.0' });
   const blocks = {
     s1: { name: 'snail.go', inside: { do: 'c1' } },
@@ -108,4 +109,31 @@ test("the base's listeners still hear the project change after a rebuild", async
   await messagesDelivered();
 
   expect(heard).toHaveLength(1);
+});
+
+// A plugin whose download waits until the test lets it finish.
+function makeSlowPlugin() {
+  const download = Promise.withResolvers<null>();
+  const entry = makeTestPlugin('slow', [], definePlugin({}));
+  const slow: CatalogEntry = { ...entry, load: () => download.promise.then(entry.load) };
+  return {
+    slow,
+    finishDownload: () => {
+      download.resolve(null);
+    },
+  };
+}
+
+test('a redraw or an edit during a rebuild still sees the old blocks (03 §11.2)', async () => {
+  const { slow, finishDownload } = makeSlowPlugin();
+  const base = await startWithSnailProject([slow]);
+
+  const rebuilding = base.rebuild({ chosen: ['logic', 'slow'], presetSettings: {} });
+  base.program.apply(CRAWL_TWO);
+
+  expect(base.kernel.registry.blocks.has('snail.crawl')).toBe(true);
+  expect(isPlaceholder(base, 'snail.crawl')).toBe(false);
+  expect(base.program.read().blocks.c1?.slots).toEqual({ steps: 2 });
+  finishDownload();
+  await rebuilding;
 });
