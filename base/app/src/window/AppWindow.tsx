@@ -1,14 +1,20 @@
 import type { Kernel } from '@rbs/kernel';
 import { useRef, useState, useSyncExternalStore } from 'react';
-import type { ReactNode } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import type { AppStorage } from '../storage';
+import type { ProjectStorage } from '../storage/index';
 import { listBaseSettings, readBaseSettings } from './base-settings';
 import type { BaseSettingValues } from './base-settings';
 import { useDrawingFrames } from './due-visuals';
+import { IconButton } from './icons';
 import type { DrawingEngine } from './due-visuals';
+import { useLayoutSize } from './layout-size';
+import { PhoneBar } from './PhoneBar';
+import { ProjectActions } from './ProjectActions';
+import type { PhoneView } from './PhoneBar';
 import { listPieces } from './piece-order';
 import type { PieceParts } from './PieceView';
 import type { RunEngine, RunSource } from './run-source';
@@ -16,16 +22,14 @@ import { listSettingSections } from './setting-sections';
 import { SettingsScreen } from './SettingsScreen';
 import { StatusBar } from './StatusBar';
 import { Toolbar } from './Toolbar';
-import { useMediaQuery } from './use-media-query';
+import { usePhoneView } from './use-phone-view';
 import type { UserSettings } from './user-settings';
 import { useWindowKeys } from './use-window-keys';
 import { useWindowLook } from './use-window-look';
 import { WindowMiddle } from './WindowMiddle';
 import './window.css';
+import './phone.css';
 import './look.css';
-
-// Phones get a full layout in Step 4; until then the app opens with a message (09 §4).
-const PHONE_WIDTH_QUERY = '(max-width: 599px)';
 
 /** Everything the join hands the window: the base's parts, the words, and the editor's views. */
 export type AppWindowProps = {
@@ -41,13 +45,18 @@ export type AppWindowProps = {
   languages: Readonly<Record<string, string>>;
   // The app's one screen-reader voice (09 §13.1).
   announcer: Announcer;
-  // The app menu (New, Open, Save…), the save state under the title, the palette bar and the workspace come from other App parts.
-  menu: ReactNode;
+  // Settings' Project section saves and opens projects here (09 §5).
+  projectStorage: ProjectStorage;
+  // The Plugins and presets screen is the join's, since it rebuilds the app (03 §11.2).
+  openPlugins: () => void;
+  // The save state under the title, the palette bar and the workspace come from other App parts.
   saveStatus: ReactNode;
   // Warnings that stay while they apply, like an update or the project open in another tab (09 §10).
   notices: ReactNode;
   palettes: ReactNode;
   workspace: ReactNode;
+  // True while blocks are being dragged: on a phone the palette drawer then slides away (08 §13.2).
+  isDragging: boolean;
 };
 
 function SkipLinks({ findText, hasStage }: { findText: FindText; hasStage: boolean }): ReactNode {
@@ -75,6 +84,17 @@ function useBaseSettings(props: AppWindowProps): BaseSettingValues {
   return settings;
 }
 
+// The window's settings, page-wide keys and drawing frames, which every layout has.
+function useWindowSetup(
+  rootRef: RefObject<HTMLDivElement | null>,
+  props: AppWindowProps,
+): BaseSettingValues {
+  const settings = useBaseSettings(props);
+  useWindowKeys(rootRef, props);
+  useDrawingFrames(props.engine);
+  return settings;
+}
+
 // The settings screen lists the App's own sections, then one per plugin (09 §12).
 function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
   const { kernel } = props;
@@ -83,44 +103,91 @@ function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
     kernel.registry.settings,
     kernel.plugins,
   );
-  return <SettingsScreen {...props} sections={sections} />;
+  const projectActions = (
+    <ProjectActions
+      storage={props.projectStorage}
+      findText={props.findText}
+      announcer={props.announcer}
+      openPlugins={props.openPlugins}
+      closeSettings={props.close}
+    />
+  );
+  return <SettingsScreen {...props} sections={sections} projectActions={projectActions} />;
+}
+
+// The gear button and the screen it opens, with the project actions as its first section (09 §5, §12).
+function SettingsButton(props: AppWindowProps): ReactNode {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <>
+      <IconButton
+        icon="settings"
+        label={props.findText('window.openSettings')}
+        onClick={() => {
+          setIsOpen(true);
+        }}
+      />
+      {isOpen && (
+        <Settings
+          {...props}
+          close={() => {
+            setIsOpen(false);
+          }}
+        />
+      )}
+    </>
+  );
+}
+
+// The Stage tab shows only when a plugin fills the stage space (09 §3.2).
+function phoneViews(hasStage: boolean): PhoneView[] {
+  return hasStage ? ['blocks', 'stage', 'panels'] : ['blocks', 'panels'];
+}
+
+// The phone CSS reads which tab shows and whether the palette drawer is open from these (09 §4).
+function phoneAttributes(isPhone: boolean, phone: { view: PhoneView; isPaletteOpen: boolean }) {
+  if (!isPhone) return {};
+  return {
+    'data-phone-view': phone.view,
+    'data-palettes': phone.isPaletteOpen ? 'open' : undefined,
+  };
 }
 
 /** The whole window: its nine named spaces, filled by the base, the editor and the plugins' pieces (09 §3). */
 export function AppWindow(props: AppWindowProps): ReactNode {
   const { kernel, findText } = props;
   const rootRef = useRef<HTMLDivElement>(null);
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const isPhone = useMediaQuery(PHONE_WIDTH_QUERY);
-  const settings = useBaseSettings(props);
-  useWindowKeys(rootRef, props);
-  useDrawingFrames(props.engine);
+  const isPhone = useLayoutSize() === 'phone';
+  const phone = usePhoneView(props.isDragging);
+  const settings = useWindowSetup(rootRef, props);
   const parts: PieceParts = { kernel, findText };
+  const hasStage = listPieces(kernel.registry, 'stage').length > 0;
+  const statusBar = (
+    <StatusBar {...props} pieces={listPieces(kernel.registry, 'status.bar')} parts={parts} />
+  );
+  // On a phone the one bottom bar is the tab bar, so the status items move into the Panels tab (09 §4).
+  const bottomBar = (
+    <PhoneBar {...phone} views={phoneViews(hasStage)} chosen={phone.view} findText={findText} />
+  );
 
   return (
-    <div ref={rootRef} className="rbs-window">
-      <SkipLinks findText={findText} hasStage={listPieces(kernel.registry, 'stage').length > 0} />
-      {isPhone && <p className="rbs-phone-message">{findText('window.phoneMessage')}</p>}
+    <div ref={rootRef} className="rbs-window" {...phoneAttributes(isPhone, phone)}>
+      <SkipLinks findText={findText} hasStage={hasStage} />
       {props.notices}
       <Toolbar
         {...props}
         slowSeconds={settings.slowSpeed}
         registry={kernel.registry}
         parts={parts}
-        openSettings={() => {
-          setIsSettingsOpen(true);
-        }}
+        settingsButton={<SettingsButton {...props} />}
       />
-      <WindowMiddle {...props} registry={kernel.registry} parts={parts} />
-      <StatusBar {...props} pieces={listPieces(kernel.registry, 'status.bar')} parts={parts} />
-      {isSettingsOpen && (
-        <Settings
-          {...props}
-          close={() => {
-            setIsSettingsOpen(false);
-          }}
-        />
-      )}
+      <WindowMiddle
+        {...props}
+        registry={kernel.registry}
+        parts={parts}
+        phoneStatusBar={isPhone ? statusBar : undefined}
+      />
+      {isPhone ? bottomBar : statusBar}
     </div>
   );
 }

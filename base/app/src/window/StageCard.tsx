@@ -8,14 +8,14 @@ import { StageHeader } from './StageHeader';
 import type { CardPlace, StageCardMemory } from './stage-card-place';
 import { useCardMoves } from './use-card-moves';
 import type { PlaceChange } from './use-card-moves';
+import { useLayoutSize } from './layout-size';
 import { useMediaQuery } from './use-media-query';
 import { useStageModes } from './use-stage-modes';
 import { useStageMemory } from './use-stage-memory';
 import type { UserSettings } from './user-settings';
 import './stage-card.css';
 
-// Layout sizes from 09 §4: a tablet in portrait docks the card across the top of the workspace.
-const TABLET_QUERY = '(max-width: 1023px)';
+// A tablet in portrait docks the card across the top of the workspace (09 §4).
 const DOCKED_QUERY = '(max-width: 1023px) and (orientation: portrait)';
 // Used when a stage piece gives no aspect ratio of its own.
 const DEFAULT_STAGE_RATIO = 4 / 3;
@@ -84,7 +84,10 @@ type ShownCardProps = StageCardProps & {
   choose: (placed: PlacedPiece) => void;
   memory: StageCardMemory;
   remember: (next: StageCardMemory) => void;
-  isDocked: boolean;
+  // Docked on a portrait tablet, or filling the Stage tab on a phone: it can't move (09 §4).
+  isFixed: boolean;
+  // On a phone the stage has its own tab, so there is nothing to hide it from.
+  canHide: boolean;
 };
 
 function ShownCard(props: ShownCardProps): ReactNode {
@@ -101,7 +104,7 @@ function ShownCard(props: ShownCardProps): ReactNode {
     },
   });
   const modes = useStageModes(card, memory, remember);
-  const isMovable = memory.mode === 'card' && !props.isDocked;
+  const isMovable = memory.mode === 'card' && !props.isFixed;
 
   return (
     <section
@@ -130,9 +133,9 @@ function ShownCard(props: ShownCardProps): ReactNode {
 
 /** The stage card: the stage pieces in a card over the workspace that moves, resizes, goes full screen or hides (09 §3.3, §4.1). */
 export function StageCard(props: StageCardProps): ReactNode {
-  const isTablet = useMediaQuery(TABLET_QUERY);
+  const size = useLayoutSize();
   const isDocked = useMediaQuery(DOCKED_QUERY);
-  const [memory, remember] = useStageMemory(props.userSettings, isTablet);
+  const [memory, remember] = useStageMemory(props.userSettings, size);
   // The lowest order is the first tab and the default one (09 §3.2).
   const [chosenName, setChosenName] = useState(props.pieces[0]?.fullName);
   const chosen = props.pieces.find((placed) => placed.fullName === chosenName) ?? props.pieces[0];
@@ -147,7 +150,8 @@ export function StageCard(props: StageCardProps): ReactNode {
       }}
       memory={memory}
       remember={remember}
-      isDocked={isDocked}
+      isFixed={isDocked || size === 'phone'}
+      canHide={size !== 'phone'}
     />
   );
 }

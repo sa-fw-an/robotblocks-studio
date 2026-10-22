@@ -9,6 +9,8 @@ import {
   openFile,
   workspace,
   workspaceBlocks,
+  chooseProjectAction,
+  paletteBlock,
 } from './app-page';
 
 function politeWords(page: Page): Promise<string> {
@@ -29,7 +31,7 @@ test('Screen reader announces block name, slot values and where a block will dro
   await addFirstBlockWithKeyboard(page, 'Action');
   await choosePaletteWithKeys(page, 'Flow');
 
-  await expect(page.getByRole('button', { name: 'repeat 4', exact: true })).toBeFocused();
+  await expect(paletteBlock(page, 'repeat 4')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect.poll(() => politeWords(page)).toContain('Moving repeat');
   const firstSpot = await politeWords(page);
@@ -50,7 +52,7 @@ test('One drag = one undo step. Picker edits are one step each.', async ({ page 
   const undo = page.getByRole('button', { name: 'Undo' });
   await mouseDrag(
     page,
-    await middleOf(page.getByRole('button', { name: 'repeat 4', exact: true })),
+    await middleOf(paletteBlock(page, 'repeat 4')),
     await inWorkspace(page, { x: 200, y: 160 }),
   );
   const times = workspace(page).getByRole('button', { name: 'times: 4' });
@@ -74,8 +76,7 @@ test('One drag = one undo step. Picker edits are one step each.', async ({ page 
 
 async function saveToFile(page: Page): Promise<Buffer> {
   const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Menu' }).click();
-  await page.getByRole('menuitem', { name: 'Save to a file' }).click();
+  await chooseProjectAction(page, 'Save to a file');
   const path = await (await download).path();
   const { readFile } = await import('node:fs/promises');
   return readFile(path);

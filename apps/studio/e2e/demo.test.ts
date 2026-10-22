@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { choosePalette, inWorkspace, openApp, workspace } from './app-page';
+import { choosePalette, inWorkspace, openApp, paletteBlock, workspace } from './app-page';
 import type { Point } from './app-page';
 
 test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
@@ -20,9 +20,10 @@ async function cornerOf(block: Locator): Promise<Point> {
 // Drags a palette block so its top-left corner lands on `corner`, close enough to snap there.
 // The palette scrolls first: with music and drawing on, its blocks start below a 768 px screen.
 async function dragBlock(page: Page, name: string, corner: Point): Promise<void> {
-  const paletteBlock = page.getByRole('button', { name, exact: true });
-  await paletteBlock.scrollIntoViewIfNeeded();
-  const from = await cornerOf(paletteBlock);
+  // The drawn block, not its row in the tree, which is indented.
+  const picture = paletteBlock(page, name).locator('.rbs-palette-frame');
+  await picture.scrollIntoViewIfNeeded();
+  const from = await cornerOf(picture);
   await page.mouse.move(from.x + GRAB.x, from.y + GRAB.y);
   await page.mouse.down();
   await page.mouse.move(corner.x + GRAB.x, corner.y + GRAB.y, { steps: 10 });

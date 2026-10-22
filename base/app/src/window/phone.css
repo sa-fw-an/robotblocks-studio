@@ -1,0 +1,192 @@
+/* The phone layout: one main area at a time, chosen in the one bottom bar (09 §4). Colours come only from the theme's CSS variables (09 §8). */
+
+/* The run controls get their own row, so they stay visible on every tab. */
+.rbs-window[data-phone-view] .rbs-toolbar {
+  flex-wrap: wrap;
+  padding-inline: 0.25rem;
+}
+
+.rbs-window[data-phone-view] .rbs-toolbar-start {
+  flex: 1;
+}
+
+.rbs-window[data-phone-view] .rbs-run {
+  order: 1;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* In full screen the run controls float at the bottom, clear of the stage header. */
+.rbs-window[data-phone-view]:has(.rbs-stage-card[data-mode='full']) .rbs-run {
+  top: auto;
+  bottom: max(0.5rem, env(safe-area-inset-bottom));
+  flex-basis: auto;
+  width: max-content;
+  max-width: calc(100% - 1rem);
+}
+
+/* A touch screen has no hover, and a tip near the edge would stick out of the page; the label stays for screen readers. */
+.rbs-window[data-phone-view] .rbs-icon-button[data-tip]::after {
+  display: none;
+}
+
+.rbs-window[data-phone-view] .rbs-run-hint {
+  flex-basis: 100%;
+  text-align: center;
+}
+
+/* The palette bar is a drawer over the workspace, opened from the bottom bar (08 §13.2). */
+.rbs-window[data-phone-view] .rbs-palette-bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 12;
+  display: none;
+  width: min(20rem, 85%);
+}
+
+/* It fades in; it closes at once, so a drag that closes it can drop where it was (08 §13.2). */
+.rbs-window[data-palettes='open'] .rbs-palette-bar {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-window[data-palettes='open'] .rbs-palette-bar {
+    transition: opacity var(--rbs-motion-normal) var(--rbs-ease-out);
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+
+/* The blocks stay laid out under the other tabs, so the view and its size are kept. */
+.rbs-window[data-phone-view] .rbs-workspace {
+  display: block;
+}
+
+.rbs-window[data-phone-view]:not([data-phone-view='blocks'])
+  .rbs-workspace
+  > :not(.rbs-stage-card) {
+  visibility: hidden;
+}
+
+/* The stage fills its tab and can't move. It stays on the page under the other tabs, so its drawing is kept (09 §4.1). */
+.rbs-window[data-phone-view] .rbs-stage-card:not([data-mode='full']) {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  width: auto;
+  min-width: 0;
+  border: none;
+  border-radius: 0;
+  visibility: hidden;
+}
+
+.rbs-window[data-phone-view='stage'] .rbs-stage-card:not([data-mode='full']) {
+  visibility: visible;
+}
+
+/* Letterboxed in the tab, as in full screen (09 §4.1). */
+.rbs-window[data-phone-view] .rbs-stage-card .rbs-stage-body:not([hidden]) {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: auto;
+  container-type: size;
+}
+
+.rbs-window[data-phone-view] .rbs-stage-card .rbs-stage-frame {
+  width: min(100cqw, 100cqh * var(--rbs-stage-ratio));
+  height: auto;
+  aspect-ratio: var(--rbs-stage-ratio);
+}
+
+/* The Panels tab: the side panels, then the status items as a list. */
+.rbs-window[data-phone-view] .rbs-side-panels {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  display: none;
+  width: auto;
+  border: none;
+}
+
+.rbs-window[data-phone-view='panels'] .rbs-side-panels {
+  display: block;
+}
+
+.rbs-side-panels .rbs-status-bar {
+  flex-direction: column;
+  gap: var(--rbs-gap);
+  padding: 1rem;
+  border: none;
+  font-size: 1rem;
+}
+
+/* The one bottom bar: the palette drawer's button and the view tabs (09 §4). */
+.rbs-phone-bar {
+  display: flex;
+  padding-block-end: env(safe-area-inset-bottom);
+  background: var(--ui-panel);
+  border-block-start: 1px solid var(--ui-border);
+}
+
+.rbs-phone-bar [role='tablist'] {
+  display: flex;
+  flex: 3;
+}
+
+.rbs-phone-bar button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  min-height: 3.5rem;
+  border: none;
+  background: transparent;
+  color: var(--ui-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.rbs-phone-bar button[aria-selected='true'],
+.rbs-phone-bar button[aria-expanded='true'] {
+  color: var(--ui-accent);
+  font-weight: 600;
+}
+
+/* Settings and dialogs fill the screen, with their parts one above the other. */
+.rbs-window[data-phone-view] .rbs-settings,
+.rbs-window[data-phone-view] .rbs-dialog {
+  inset: 0;
+  width: auto;
+  border: none;
+  border-radius: 0;
+}
+
+.rbs-window[data-phone-view] .rbs-settings-body {
+  flex-direction: column;
+  overflow: auto;
+}
+
+.rbs-window[data-phone-view] .rbs-settings-sections {
+  width: auto;
+  overflow: visible;
+  border-inline-end: none;
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.rbs-window[data-phone-view] .rbs-settings-page {
+  overflow: visible;
+}
+
+.rbs-window[data-phone-view] .rbs-setting-row,
+.rbs-window[data-phone-view] .rbs-choice-buttons {
+  flex-wrap: wrap;
+}

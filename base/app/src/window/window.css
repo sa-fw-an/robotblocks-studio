@@ -229,6 +229,19 @@ body {
   border-inline-end: 1px solid var(--ui-border);
 }
 
+/* Folded, the palette bar is a thin strip with just its button (09 §3.3). */
+.rbs-palette-fold {
+  margin: 0.25rem;
+}
+
+.rbs-palette-bar[data-closed] {
+  width: auto;
+}
+
+.rbs-palette-bar[data-closed] .rbs-palettes {
+  display: none;
+}
+
 .rbs-workspace {
   position: relative;
   flex: 1;
@@ -480,6 +493,31 @@ body {
   }
 }
 
+/* Settings' Project section: one full-width row per action (09 §5). */
+.rbs-project-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rbs-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rbs-project-actions button {
+  width: 100%;
+  min-height: var(--rbs-touch);
+  padding: 0 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  text-align: start;
+  cursor: pointer;
+}
+
+.rbs-project-actions button:hover {
+  border-color: var(--ui-accent);
+}
+
 /* A dialog over the window, like My Projects; not modal, so Stop still works (09 §5). */
 .rbs-dialog {
   position: fixed;
@@ -496,20 +534,26 @@ body {
   color: var(--ui-text);
 }
 
+/* Buttons in a dialog are full touch targets (09 §8.1) in the theme's colours, so their words keep contrast. */
+.rbs-dialog button:not(.rbs-icon-button) {
+  min-height: var(--rbs-touch);
+  margin: 0.125rem;
+  padding: 0 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  cursor: pointer;
+}
+
+.rbs-dialog input[type='file'] {
+  min-height: var(--rbs-touch);
+}
+
 .rbs-dialog-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-}
-
-/* Plain buttons in a dialog take the theme's colours, so their words keep contrast in Dark and High contrast. */
-.rbs-dialog button:not(.rbs-icon-button) {
-  min-height: var(--rbs-touch);
-  padding: 0 1rem;
-  border: 1px solid var(--ui-border);
-  border-radius: 0.5rem;
-  background: var(--ui-panel);
-  cursor: pointer;
 }
 
 .rbs-shortcuts {

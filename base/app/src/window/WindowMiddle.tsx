@@ -2,19 +2,31 @@ import type { Registry } from '@rbs/kernel';
 import type { ReactNode } from 'react';
 import { listPieces } from './piece-order';
 import type { PlacedPiece } from './piece-order';
+import { PaletteSpace } from './PaletteSpace';
 import { PieceTabs } from './PieceTabs';
 import type { PieceParts } from './PieceView';
 import { StageCard } from './StageCard';
 import type { UserSettings } from './user-settings';
 
-type SidePanelsProps = { pieces: PlacedPiece[]; parts: PieceParts };
+type SidePanelsProps = {
+  pieces: PlacedPiece[];
+  parts: PieceParts;
+  phoneStatusBar: ReactNode;
+};
 
-function SidePanels({ pieces, parts }: SidePanelsProps): ReactNode {
-  if (pieces.length === 0) return null;
+function SidePanels({ pieces, parts, phoneStatusBar }: SidePanelsProps): ReactNode {
+  if (pieces.length === 0 && phoneStatusBar === undefined) return null;
   const label = parts.findText('window.spaces.panels');
   return (
-    <aside className="rbs-side-panels" aria-label={label} data-space tabIndex={-1}>
-      <PieceTabs pieces={pieces} parts={parts} label={label} />
+    <aside
+      id="rbs-side-panels"
+      className="rbs-side-panels"
+      aria-label={label}
+      data-space
+      tabIndex={-1}
+    >
+      {pieces.length > 0 && <PieceTabs pieces={pieces} parts={parts} label={label} />}
+      {phoneStatusBar}
     </aside>
   );
 }
@@ -25,6 +37,8 @@ type WindowMiddleProps = {
   palettes: ReactNode;
   workspace: ReactNode;
   userSettings: UserSettings;
+  // On a phone the status items show in the Panels tab; elsewhere this is undefined (09 §4).
+  phoneStatusBar: ReactNode;
 };
 
 /** The palette bar, the workspace with the stage card over it, and the side panels (09 §3). */
@@ -34,18 +48,12 @@ export function WindowMiddle({
   palettes,
   workspace,
   userSettings,
+  phoneStatusBar,
 }: WindowMiddleProps): ReactNode {
   const { findText } = parts;
   return (
     <div className="rbs-middle">
-      <section
-        className="rbs-palette-bar"
-        aria-label={findText('window.spaces.palettes')}
-        data-space
-        tabIndex={-1}
-      >
-        {palettes}
-      </section>
+      <PaletteSpace palettes={palettes} userSettings={userSettings} findText={findText} />
       <main
         id="rbs-workspace"
         className="rbs-workspace"
@@ -60,7 +68,11 @@ export function WindowMiddle({
           userSettings={userSettings}
         />
       </main>
-      <SidePanels pieces={listPieces(registry, 'side.panels')} parts={parts} />
+      <SidePanels
+        pieces={listPieces(registry, 'side.panels')}
+        parts={parts}
+        phoneStatusBar={phoneStatusBar}
+      />
     </div>
   );
 }

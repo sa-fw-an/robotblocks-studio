@@ -75,7 +75,15 @@
   "window": {
     "languageName": "العربية",
     "direction": "rtl",
-    "phoneMessage": "يعمل بشكل أفضل على شاشة أكبر",
+    "palettesButton": "اللوحات",
+    "phone": {
+      "bar": "طرق العرض",
+      "views": "المنطقة الرئيسية",
+      "palettes": "اللوحات",
+      "blocks": "الكتل",
+      "stage": "المسرح",
+      "panels": "الألواح"
+    },
     "skipToBlocks": "انتقل إلى الكتل",
     "skipToStage": "انتقل إلى المسرح",
     "skipToRunControls": "انتقل إلى أزرار التشغيل",
@@ -123,6 +131,7 @@
         "plugins": "الإضافات"
       },
       "sections": {
+        "project": "المشروع",
         "general": "عام",
         "look": "الشكل والحجم"
       },
@@ -164,8 +173,7 @@
         "help": "عدد الثواني بين كل كتلة والتي تليها عندما تكون السرعة بطيئة."
       }
     },
-    "menu": {
-      "label": "القائمة",
+    "project": {
       "newProject": "مشروع جديد",
       "myProjects": "مشاريعي…",
       "saveToFile": "احفظ في ملف",

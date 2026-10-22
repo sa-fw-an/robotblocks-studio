@@ -1,5 +1,6 @@
 import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue } from '@rbs/plugin-api';
+import type { LayoutSize } from './layout-size';
 
 /** How the stage is shown: as a floating card, filling the screen, or folded into a small button (09 §4.1). */
 export type StageMode = 'card' | 'full' | 'hidden';
@@ -18,8 +19,8 @@ const MIN_CARD_WIDTH = 240; // 09 §4.1
 const MAX_CARD_SHARE = 0.6; // 09 §4.1: at most 60% of the workspace
 
 /** The user setting that remembers the card. One per layout size, never in the project (09 §4.1). */
-export function stageCardSetting(isTablet: boolean): string {
-  return isTablet ? 'app.stageCard.tablet' : 'app.stageCard.desktop';
+export function stageCardSetting(size: LayoutSize): string {
+  return `app.stageCard.${size}`;
 }
 
 function readPlace(value: PlainValue | undefined): CardPlace | undefined {

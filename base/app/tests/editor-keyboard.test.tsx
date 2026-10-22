@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, expect, test } from 'vitest';
 import { makeToyProject } from './editor-test-base';
@@ -28,7 +28,7 @@ async function settle(): Promise<void> {
 test('the drawn workspace is one Tab stop: its first block', async () => {
   await mountEditor(project);
 
-  const tabStops = screen
+  const tabStops = within(screen.getByRole('tree', { name: /^Blocks/ }))
     .getAllByRole('treeitem')
     .filter((item) => item.getAttribute('tabindex') === '0');
 
@@ -39,7 +39,7 @@ test('Enter on a palette block picks it up in move mode, and Enter in the worksp
   const mounted = await mountEditor(project);
   const user = userEvent.setup();
 
-  screen.getByRole('button', { name: 'stop' }).focus();
+  paletteRow('stop').focus();
   await user.keyboard('{Enter}');
   await settle();
   expect(document.querySelector('.rbs-drop-mark')).not.toBeNull();
@@ -104,11 +104,14 @@ test('focus goes back to the block when its menu closes', async () => {
   expect(document.activeElement).toBe(block);
 });
 
-// The palette blocks in the Tab order, by the words drawn on them.
-function paletteTabStops(): string[] {
-  return [...document.querySelectorAll('.rbs-palette-block[tabindex="0"]')].map(
-    (button) => button.querySelector('.rbs-palette-name')?.textContent ?? '',
-  );
+function paletteRow(name: string): HTMLElement {
+  return within(screen.getByRole('tree', { name: 'Palettes' })).getByRole('treeitem', { name });
+}
+
+// The palette tree's rows in the Tab order: there is always exactly one (08 §13.3).
+function paletteTabStops(): HTMLElement[] {
+  const tree = screen.getByRole('tree', { name: 'Palettes' });
+  return [...tree.querySelectorAll<HTMLElement>('[tabindex="0"]')];
 }
 
 test('P in the workspace goes to the palette, and arrow keys choose a block there', async () => {
@@ -119,26 +122,27 @@ test('P in the workspace goes to the palette, and arrow keys choose a block ther
   });
 
   await user.keyboard('p');
-  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'start' }));
+  expect(document.activeElement).toBe(paletteRow('Toys'));
   await user.keyboard('{ArrowDown}{ArrowDown}');
 
-  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'step 0' }));
-  expect(paletteTabStops()).toEqual(['step 0']);
+  expect(document.activeElement).toBe(paletteRow('start'));
+  expect(paletteTabStops()).toEqual([paletteRow('start')]);
 });
 
-test('the palette blocks are one Tab stop, and the arrow keys stop at either end', async () => {
+test('the palette tree is one Tab stop, and the arrow keys stop at either end', async () => {
   await mountEditor(project);
   const user = userEvent.setup();
   act(() => {
-    screen.getByRole('button', { name: 'start' }).focus();
+    paletteRow('Toys').focus();
   });
 
   await user.keyboard('{ArrowUp}');
-  expect(paletteTabStops()).toEqual(['start']);
+  expect(paletteTabStops()).toEqual([paletteRow('Toys')]);
   await user.keyboard('{End}');
   const last = paletteTabStops();
   await user.keyboard('{ArrowDown}');
 
   expect(paletteTabStops()).toEqual(last);
-  expect(last).not.toEqual(['start']);
+  expect(last).toHaveLength(1);
+  expect(last).not.toEqual([paletteRow('Toys')]);
 });

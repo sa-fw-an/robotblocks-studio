@@ -1,0 +1,81 @@
+import { expect } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
+import { middleOf } from './app-page';
+
+/** The two phone sizes the app is checked at, in portrait (12 §8). */
+export const PHONES = [
+  { name: 'iPhone-size', width: 390, height: 844 },
+  { name: 'Android-size', width: 360, height: 800 },
+];
+
+/** The phone's one bottom bar (09 §4). */
+export function bottomBar(page: Page): Locator {
+  return page.getByRole('navigation', { name: 'Views' });
+}
+
+export async function openPalettes(page: Page): Promise<void> {
+  await bottomBar(page).getByRole('button', { name: 'Palettes' }).tap();
+  await expect(page.getByRole('navigation', { name: 'Palettes', exact: true })).toBeVisible();
+}
+
+export async function showView(page: Page, name: 'Blocks' | 'Stage' | 'Panels'): Promise<void> {
+  await bottomBar(page).getByRole('tab', { name }).tap();
+}
+
+/** Taps the middle of an element, as a finger would. */
+export async function tap(page: Page, target: Locator): Promise<void> {
+  const at = await middleOf(target);
+  await page.touchscreen.tap(at.x, at.y);
+}
+
+/** Every button, text box and tab on screen that is smaller than 44 px either way, by its name (09 §8.1). */
+export function smallControls(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const SMALLEST_TOUCH_PX = 44;
+    const controls = document.querySelectorAll<HTMLElement>(
+      'button:not(.rbs-palette-block), input:not([type="file"], [type="radio"], [type="checkbox"]), select, [role="tab"]',
+    );
+    return (
+      [...controls]
+        .filter((control) => control.checkVisibility({ visibilityProperty: true }))
+        // Blocks in the workspace get their own invisible touch padding (08 §13.1).
+        .filter((control) => control.closest('.rbs-surface') === null)
+        .filter((control) => {
+          const box = control.getBoundingClientRect();
+          return box.width < SMALLEST_TOUCH_PX - 0.5 || box.height < SMALLEST_TOUCH_PX - 0.5;
+        })
+        .map((control) => control.getAttribute('aria-label') ?? control.textContent)
+    );
+  });
+}
+
+/** Every button, text box and tab that sticks out of the screen, by its name. */
+export function controlsOffScreen(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    // A control in a list that scrolls is reached by scrolling, so only fixed controls must be on screen.
+    function isInScrollingArea(control: HTMLElement): boolean {
+      for (let area = control.parentElement; area !== null; area = area.parentElement) {
+        const isScrolling = ['auto', 'scroll'].includes(getComputedStyle(area).overflowY);
+        if (isScrolling && area.scrollHeight > area.clientHeight) return true;
+      }
+      return false;
+    }
+    const controls = document.querySelectorAll<HTMLElement>('button, input, select, [role="tab"]');
+    return [...controls]
+      .filter((control) => control.checkVisibility({ visibilityProperty: true }))
+      .filter((control) => control.closest('.rbs-surface') === null)
+      .filter((control) => !isInScrollingArea(control))
+      .filter((control) => {
+        const box = control.getBoundingClientRect();
+        return box.left < 0 || box.top < 0 || box.right > innerWidth || box.bottom > innerHeight;
+      })
+      .map((control) => control.getAttribute('aria-label') ?? control.textContent);
+  });
+}
+
+/** How far the page scrolls sideways; 0 means nothing sticks out. */
+export function sidewaysOverflow(page: Page): Promise<number> {
+  return page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+}

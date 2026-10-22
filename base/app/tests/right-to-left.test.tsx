@@ -53,7 +53,11 @@ test('right to left, the dragged blocks are drawn mirrored under the pointer', a
 test('right to left, dragging empty space to the right still moves the blocks to the right', async () => {
   const mounted = await mountEditor(makeProject());
 
-  fireEvent.pointerDown(screen.getByRole('tree'), { ...MOUSE, clientX: 300, clientY: 300 });
+  fireEvent.pointerDown(screen.getByRole('tree', { name: /^Blocks/ }), {
+    ...MOUSE,
+    clientX: 300,
+    clientY: 300,
+  });
   fireEvent.pointerMove(window, { ...MOUSE, clientX: 350, clientY: 300 });
   fireEvent.pointerUp(window, { ...MOUSE, clientX: 350, clientY: 300 });
 

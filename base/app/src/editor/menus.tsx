@@ -3,6 +3,7 @@ import type { KeyboardEvent } from 'react';
 import type { BlockId, Position } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import { useFocusReturn } from '../focus-return';
+import { useCloseOnPressOutside } from '../press-outside';
 import { copyToClipboard, deleteBlocks, duplicateBlocks, pasteClipboard } from './block-actions';
 import type { BlockEditor } from './block-editor';
 import { goHome, screenToWorld } from './pan-zoom';
@@ -109,13 +110,14 @@ function moveFocus(event: KeyboardEvent<HTMLDivElement>): void {
   items[(index + step + items.length) % items.length]?.focus();
 }
 
-/** A normal list with arrow-key focus at a point on the page; Escape closes it (08 §10, 09 §7). */
-export function Menu(props: { label: string; at: Position; items: MenuItem[]; close: () => void }) {
+/** A normal list with arrow-key focus at a point on the page; Escape or a press outside closes it (08 §10, 09 §7). */
+function Menu(props: { label: string; at: Position; items: MenuItem[]; close: () => void }) {
   const list = useRef<HTMLDivElement>(null);
   useFocusReturn();
   useEffect(() => {
     list.current?.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus();
   }, []);
+  useCloseOnPressOutside(list, props.close);
   return (
     <div
       ref={list}

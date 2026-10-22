@@ -14,6 +14,7 @@ import { makeFragments } from '../src/editor/fragments';
 import { makeKeyboardParts } from '../src/editor/keyboard-parts';
 import { PaletteBar } from '../src/editor/palette-bar';
 import { Workspace } from '../src/editor/workspace';
+import type { UserSettings } from '../src/window/user-settings';
 import { TOY_TEXT, makeToyWorld } from './editor-test-base';
 import type { ToyWorld } from './editor-test-base';
 
@@ -30,6 +31,7 @@ type FakeRun = {
 
 export type MountedEditor = ToyWorld & {
   editor: BlockEditor;
+  userSettings: UserSettings;
   run: FakeRun;
   ranStacks: BlockId[];
   announcer: Announcer;
@@ -89,10 +91,34 @@ function makeToyEditor(parts: ToyEditorParts, chosenWords: LanguageFiles): Block
   return makeBlockEditor(editorParts, parts.state);
 }
 
-function drawEditor(editor: BlockEditor, announcer: Announcer): ReactNode {
+// User settings kept in memory, as the window keeps them between saves (09 §12).
+function makeMemorySettings(): UserSettings {
+  let values: Record<string, PlainValue> = {};
+  const listeners = new Set<() => void>();
+  return {
+    read: () => values,
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    change(name, value) {
+      values = { ...values, [name]: value };
+      for (const listener of listeners) listener();
+      return Promise.resolve();
+    },
+  };
+}
+
+function drawEditor(
+  editor: BlockEditor,
+  announcer: Announcer,
+  userSettings: UserSettings,
+): ReactNode {
   return (
     <AccessProvider parts={makeKeyboardParts(editor, announcer)}>
-      <PaletteBar editor={editor} />
+      <PaletteBar editor={editor} userSettings={userSettings} />
       <Workspace editor={editor} />
     </AccessProvider>
   );
@@ -114,18 +140,20 @@ export async function mountEditor(
   };
   const announcer = makeAnnouncer();
   const editor = makeToyEditor(parts, chosenWords);
-  const { rerender } = render(drawEditor(editor, announcer));
+  const userSettings = makeMemorySettings();
+  const { rerender } = render(drawEditor(editor, announcer, userSettings));
   placeElements(editor);
   const mounted: MountedEditor = {
     ...world,
     editor,
+    userSettings,
     run,
     ranStacks: parts.ranStacks,
     announcer,
     // As the app does when the language changes: a new editor with new words, on the same state.
     changeWords(newWords) {
       mounted.editor = makeToyEditor(parts, newWords);
-      rerender(drawEditor(mounted.editor, announcer));
+      rerender(drawEditor(mounted.editor, announcer, userSettings));
       placeElements(mounted.editor);
     },
   };
@@ -150,7 +178,7 @@ export function descriptionOf(element: HTMLElement): string {
 
 /** The drawn workspace block whose spoken name starts with these words, like "repeat 4". */
 export function findBlock(name: string): HTMLElement {
-  const items = within(screen.getByRole('tree')).getAllByRole('treeitem');
+  const items = within(screen.getByRole('tree', { name: /^Blocks/ })).getAllByRole('treeitem');
   const found = items.find((item) => blockNameOf(item) === name);
   if (found === undefined) throw new Error(`No block is named ${name}`);
   return found;

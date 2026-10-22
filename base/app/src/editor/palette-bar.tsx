@@ -1,24 +1,13 @@
 import './editor.css';
-import { useState } from 'react';
-import type { PaletteLook } from '../palette-list';
-import { blockColorVariables } from '../themes/theme';
+import { useState, useSyncExternalStore } from 'react';
+import type { PlainValue } from '@rbs/plugin-api';
+import type { PaletteGroup } from '../palette-list';
+import type { UserSettings } from '../window/user-settings';
 import type { BlockEditor } from './block-editor';
-import { PaletteBlockList } from './palette-blocks';
+import { groupKey, paletteKey, PaletteTree, SearchResults } from './palette-tree';
 
-function PaletteChip(props: { palette: PaletteLook; isChosen: boolean; choose: () => void }) {
-  const colors = blockColorVariables(props.palette.colorName);
-  return (
-    <button
-      type="button"
-      className="rbs-chip"
-      aria-pressed={props.isChosen}
-      style={{ background: `var(${colors.fill})`, borderColor: `var(${colors.stroke})` }}
-      onClick={props.choose}
-    >
-      {props.palette.title}
-    </button>
-  );
-}
+// Which rows of the palette tree are open is kept per user, not in the project (09 §12).
+const OPEN_ROWS_SETTING = 'app.paletteTree';
 
 // Search matches the label in the current language and the full name, like `logic.repeat` (08 §5).
 function searchBlocks(editor: BlockEditor, query: string): string[] {
@@ -26,7 +15,8 @@ function searchBlocks(editor: BlockEditor, query: string): string[] {
   const all = editor.palettes.flatMap((group) =>
     group.palettes.flatMap((palette) => palette.blocks),
   );
-  return all.filter((fullName) => {
+  const unique = [...new Set(all)];
+  return unique.filter((fullName) => {
     const label = editor.findLook(fullName)?.text.label ?? '';
     return label.toLowerCase().includes(words) || fullName.toLowerCase().includes(words);
   });
@@ -48,61 +38,50 @@ function SearchBox(props: { words: string; query: string; setQuery: (query: stri
   );
 }
 
-// Palettes are grouped under each plugin's title, like Logic (08 §5).
-function PaletteGroups(props: {
-  editor: BlockEditor;
-  chosen: string | undefined;
-  choose: (palette: string) => void;
-}) {
-  return props.editor.palettes.map((group) => (
-    <section key={group.plugin} className="rbs-palette-group" aria-label={group.title}>
-      <h2>{group.title}</h2>
-      <div className="rbs-chips">
-        {group.palettes.map((palette) => (
-          <PaletteChip
-            key={palette.fullName}
-            palette={palette}
-            isChosen={palette.fullName === props.chosen}
-            choose={() => {
-              props.choose(palette.fullName);
-            }}
-          />
-        ))}
-      </div>
-    </section>
-  ));
+// At first every plugin is open, and so is the first palette, so blocks show straight away.
+function startingRows(groups: PaletteGroup[]): string[] {
+  const firstPalette = groups[0]?.palettes[0];
+  const palettes = firstPalette === undefined ? [] : [paletteKey(firstPalette)];
+  return [...groups.map(groupKey), ...palettes];
 }
 
-/** The palette bar: search, the palettes as chips grouped by plugin, and the chosen palette's blocks. Mount it in `palette.bar` (09 §3.3). */
-export function PaletteBar(props: { editor: BlockEditor }) {
-  const { editor } = props;
-  const { findText } = editor;
-  const allPalettes = editor.palettes.flatMap((group) => group.palettes);
-  const [chosen, setChosen] = useState(allPalettes[0]?.fullName);
+// Stored data may be old or broken, so anything but a list of names starts fresh.
+function readOpenRows(stored: PlainValue | undefined, groups: PaletteGroup[]): string[] {
+  if (!Array.isArray(stored)) return startingRows(groups);
+  return stored.filter((row) => typeof row === 'string');
+}
+
+function useOpenRows(editor: BlockEditor, userSettings: UserSettings) {
+  const values = useSyncExternalStore(userSettings.subscribe, userSettings.read);
+  const openKeys = readOpenRows(values[OPEN_ROWS_SETTING], editor.palettes);
+  function toggle(key: string, isOpen: boolean): void {
+    const others = openKeys.filter((open) => open !== key);
+    void userSettings.change(OPEN_ROWS_SETTING, isOpen ? [...others, key] : others);
+  }
+  return { openKeys, toggle };
+}
+
+type PaletteBarProps = { editor: BlockEditor; userSettings: UserSettings };
+
+/** The palette bar: search, then the palettes as a tree of plugins, palettes and blocks. Mount it in `palette.bar` (09 §3.3). */
+export function PaletteBar({ editor, userSettings }: PaletteBarProps) {
   const [query, setQuery] = useState('');
-  const chosenPalette = allPalettes.find((palette) => palette.fullName === chosen);
+  const { openKeys, toggle } = useOpenRows(editor, userSettings);
   const isSearching = query.trim() !== '';
-  const blocks = isSearching ? searchBlocks(editor, query) : (chosenPalette?.blocks ?? []);
-  const choose = (palette: string): void => {
-    setChosen(palette);
-    setQuery('');
-  };
   return (
     <nav
       ref={(element) => {
         editor.elements.palette = element;
       }}
       className="rbs-palettes"
-      aria-label={findText('editor.palettes')}
+      aria-label={editor.findText('editor.palettes')}
     >
-      <SearchBox words={findText('editor.search')} query={query} setQuery={setQuery} />
-      <PaletteGroups editor={editor} chosen={isSearching ? undefined : chosen} choose={choose} />
-      <PaletteBlockList
-        key={isSearching ? 'search' : chosen}
-        editor={editor}
-        blocks={blocks}
-        label={isSearching ? findText('editor.searchResults') : chosenPalette?.title}
-      />
+      <SearchBox words={editor.findText('editor.search')} query={query} setQuery={setQuery} />
+      {isSearching ? (
+        <SearchResults editor={editor} blocks={searchBlocks(editor, query)} />
+      ) : (
+        <PaletteTree editor={editor} openKeys={openKeys} toggle={toggle} />
+      )}
     </nav>
   );
 }

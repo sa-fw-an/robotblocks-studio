@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp, workspace } from './app-page';
+import { chooseProjectAction, openApp, paletteBlock, workspace } from './app-page';
 import { openTestProject } from './stage-page';
 
 const SERIOUS = ['serious', 'critical'];
@@ -33,13 +33,8 @@ async function chooseTheme(page: Page, theme: string): Promise<void> {
 }
 
 async function addRepeat(page: Page): Promise<void> {
-  await page.getByRole('button', { name: 'repeat 4', exact: true }).click();
+  await paletteBlock(page, 'repeat 4').click();
   await expect(workspace(page).getByRole('treeitem')).toHaveCount(1);
-}
-
-async function chooseFromAppMenu(page: Page, item: string): Promise<void> {
-  await page.getByRole('button', { name: 'Menu' }).click();
-  await page.getByRole('menuitem', { name: item }).click();
 }
 
 /** One screen of the app, and how to open it from a fresh start. */
@@ -57,21 +52,21 @@ const SCREENS: Screen[] = [
   {
     name: 'My Projects',
     open: async (page) => {
-      await chooseFromAppMenu(page, 'My projects…');
+      await chooseProjectAction(page, 'My projects…');
       await expect(page.getByRole('dialog', { name: 'My Projects' })).toBeVisible();
     },
   },
   {
     name: 'keyboard shortcuts',
     open: async (page) => {
-      await chooseFromAppMenu(page, 'Keyboard shortcuts');
+      await chooseProjectAction(page, 'Keyboard shortcuts');
       await expect(page.getByRole('dialog', { name: 'Keyboard shortcuts' })).toBeVisible();
     },
   },
   {
     name: 'plugins screen with a question',
     open: async (page) => {
-      await chooseFromAppMenu(page, 'Plugins and presets…');
+      await chooseProjectAction(page, 'Plugins and presets…');
       await page.getByRole('switch', { name: 'Sound' }).click();
       await expect(page.getByRole('alertdialog')).toBeVisible();
     },

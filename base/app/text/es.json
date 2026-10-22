@@ -75,7 +75,15 @@
   "window": {
     "languageName": "Español",
     "direction": "ltr",
-    "phoneMessage": "Funciona mejor en una pantalla más grande",
+    "palettesButton": "Paletas",
+    "phone": {
+      "bar": "Vistas",
+      "views": "Zona principal",
+      "palettes": "Paletas",
+      "blocks": "Bloques",
+      "stage": "Escenario",
+      "panels": "Paneles"
+    },
     "skipToBlocks": "Ir a los bloques",
     "skipToStage": "Ir al escenario",
     "skipToRunControls": "Ir a los controles",
@@ -123,6 +131,7 @@
         "plugins": "Complementos"
       },
       "sections": {
+        "project": "Proyecto",
         "general": "General",
         "look": "Aspecto y tamaño"
       },
@@ -164,8 +173,7 @@
         "help": "Segundos de espera entre bloques cuando Lento está activado."
       }
     },
-    "menu": {
-      "label": "Menú",
+    "project": {
       "newProject": "Proyecto nuevo",
       "myProjects": "Mis proyectos…",
       "saveToFile": "Guardar en un archivo",

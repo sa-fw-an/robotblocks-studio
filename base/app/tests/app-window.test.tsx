@@ -40,9 +40,9 @@ test('"A test plugin adds a toolbar button, a status item, a stage tab, a side p
 test('pieces sit between the base items by their order numbers', async () => {
   await showWindow();
 
-  const startTexts = textsIn('Toolbar').slice(0, 4);
-  expect(startTexts[0]).toBe('menu');
-  expect(startTexts[3]).toBe('boat');
+  const startTexts = textsIn('Toolbar').slice(0, 3);
+  expect(startTexts[0]).toContain('Untitled project');
+  expect(startTexts[2]).toBe('boat');
 });
 
 test('"two stages" become tabs, and the lowest order is the default tab', async () => {

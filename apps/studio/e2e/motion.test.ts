@@ -40,7 +40,7 @@ test('hovering a button fades only its colours', async ({ page }) => {
 test('with reduced motion nothing in the window moves', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openApp(page);
-  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
 
   const moving = await page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>('body *')]

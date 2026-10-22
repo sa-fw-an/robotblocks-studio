@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
+import { useFocusReturn } from '../focus-return';
 import { IconButton } from './icons';
 
 type WindowDialogProps = {
@@ -9,10 +10,11 @@ type WindowDialogProps = {
   children: ReactNode;
 };
 
-/** A dialog over the window, like My Projects. It takes focus when it opens; Escape or Close shuts it (09 §5, §13.1). */
+/** A dialog over the window, like My Projects. It takes focus when it opens; Escape or Close shuts it and gives focus back (09 §5, §13.1). */
 export function WindowDialog({ title, closeLabel, close, children }: WindowDialogProps): ReactNode {
   const titleId = useId();
   const dialog = useRef<HTMLDivElement>(null);
+  useFocusReturn();
   useEffect(() => {
     dialog.current?.focus();
   }, []);

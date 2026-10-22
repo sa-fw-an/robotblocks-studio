@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { choosePaletteWithKeys, openApp, workspace } from './app-page';
+import { choosePaletteWithKeys, openApp, paletteBlock, workspace } from './app-page';
 import {
   countDrawnPixels,
   readRecording,
@@ -16,13 +16,11 @@ function politeWords(page: Page): Promise<string> {
   return page.getByRole('status').first().innerText();
 }
 
-// F6 and Tab to the palette, then the arrow keys to the block, as a keyboard user would.
+// F6 and Tab to the palette tree, then the arrow keys to the block, as a keyboard user would.
 // A palette block is named by its label and values, like "note 1/4", so "note value" is not taken for it.
 async function focusPaletteBlock(page: Page, palette: string, name: string): Promise<void> {
   await choosePaletteWithKeys(page, palette);
-  const wanted = page
-    .getByRole('list', { name: palette })
-    .getByRole('button', { name, exact: true });
+  const wanted = paletteBlock(page, name);
   for (let presses = 0; presses < MAX_PRESSES; presses++) {
     if (await wanted.evaluate((node) => node === document.activeElement)) return;
     await page.keyboard.press('ArrowDown');

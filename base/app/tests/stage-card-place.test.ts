@@ -31,8 +31,9 @@ test('a card dragged past the edges stays fully inside the workspace', () => {
 });
 
 test('the card is remembered per layout size, as a user setting', () => {
-  expect(stageCardSetting(false)).toBe('app.stageCard.desktop');
-  expect(stageCardSetting(true)).toBe('app.stageCard.tablet');
+  expect(stageCardSetting('desktop')).toBe('app.stageCard.desktop');
+  expect(stageCardSetting('tablet')).toBe('app.stageCard.tablet');
+  expect(stageCardSetting('phone')).toBe('app.stageCard.phone');
 });
 
 test('stored memory reads back the same', () => {
