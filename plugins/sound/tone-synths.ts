@@ -12,8 +12,21 @@ const FULL_DEPTH = 100;
 
 type PitchedSynth = Synth | AMSynth | FMSynth | DuoSynth;
 
-const envelope = { release: RELEASE_SECONDS };
-const heldEnvelope = { sustain: 1, release: RELEASE_SECONDS };
+// v3's settings for each synth (synthutils.js getDefaultParamValues). Every release is at most
+// RELEASE_SECONDS, so a voice is silent by then.
+const SIMPLE_ENVELOPE = { attack: 0.03, decay: 0.001, sustain: 1, release: 0.03 };
+const RICH_ENVELOPE = { attack: 0.01, decay: 0.01, sustain: 1, release: 0.5 };
+const MODULATION = { type: 'square' } as const;
+const MODULATION_ENVELOPE = { attack: 0.5, decay: 0.001, sustain: 1, release: 0.5 };
+const DUO_ENVELOPE = { attack: 0.01, decay: 0.001, sustain: 1, release: 0.5 };
+const DUO_VOICE = {
+  volume: -10,
+  oscillator: { type: 'sine' },
+  envelope: DUO_ENVELOPE,
+  filterEnvelope: DUO_ENVELOPE,
+} as const;
+// Improved over v3, whose noise fades out over Tone's default 1 s and smears the rhythm.
+const NOISE_ENVELOPE = { attack: 0.005, decay: 0.1, sustain: 1, release: 0.2 };
 
 type NoiseName = 'white-noise' | 'pink-noise' | 'brown-noise';
 
@@ -25,24 +38,39 @@ function isNoise(name: SynthName): name is NoiseName {
 function makeNoise(name: NoiseName): NoiseSynth {
   switch (name) {
     case 'white-noise':
-      return new NoiseSynth({ noise: { type: 'white' }, envelope: heldEnvelope });
+      return new NoiseSynth({ noise: { type: 'white' }, envelope: NOISE_ENVELOPE });
     case 'pink-noise':
-      return new NoiseSynth({ noise: { type: 'pink' }, envelope: heldEnvelope });
+      return new NoiseSynth({ noise: { type: 'pink' }, envelope: NOISE_ENVELOPE });
     case 'brown-noise':
-      return new NoiseSynth({ noise: { type: 'brown' }, envelope: heldEnvelope });
+      return new NoiseSynth({ noise: { type: 'brown' }, envelope: NOISE_ENVELOPE });
   }
 }
 
 function makePitchedSynth(name: Exclude<SynthName, NoiseName>): PitchedSynth {
+  const modulated = { envelope: RICH_ENVELOPE, modulation: MODULATION };
   switch (name) {
+    // v3's electronic synth is Tone's AM synth with Tone's own settings.
+    case 'electronic':
+      return new AMSynth();
     case 'am':
-      return new AMSynth({ envelope });
+      return new AMSynth({ ...modulated, harmonicity: 1, modulationEnvelope: MODULATION_ENVELOPE });
     case 'fm':
-      return new FMSynth({ envelope });
+      return new FMSynth({
+        ...modulated,
+        harmonicity: 1,
+        modulationIndex: 10,
+        modulationEnvelope: MODULATION_ENVELOPE,
+      });
     case 'duo':
-      return new DuoSynth({ voice0: { envelope }, voice1: { envelope } });
+      return new DuoSynth({
+        vibratoAmount: 0.5,
+        vibratoRate: 5,
+        harmonicity: 1.5,
+        voice0: DUO_VOICE,
+        voice1: DUO_VOICE,
+      });
     default:
-      return new Synth({ oscillator: { type: name }, envelope });
+      return new Synth({ oscillator: { type: name }, envelope: SIMPLE_ENVELOPE });
   }
 }
 

@@ -63,7 +63,7 @@ test('the simple synths stay synths, and only the sine instrument is a pure sine
     source.kind === 'synth' ? [[name, source.synth]] : [],
   );
   expect(synths).toEqual([
-    ['electronic-synth', 'triangle'],
+    ['electronic-synth', 'electronic'],
     ['sine', 'sine'],
     ['square', 'square'],
     ['triangle', 'triangle'],
