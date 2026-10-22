@@ -1,0 +1,20 @@
+{
+  "title": "Cámara",
+  "description": "Bloques que toman imágenes de la cámara para mostrarlas en el escenario. El vídeo se queda en este dispositivo.",
+  "refused": "La cámara está apagada, así que las imágenes de la cámara están vacías. Permite la cámara en el navegador para usarlas.",
+  "palettes": {
+    "camera": "Cámara"
+  },
+  "camera": {
+    "label": "cámara",
+    "help": "Una imagen de lo que ve la cámara ahora, para los bloques mostrar y avatar. El navegador pide la cámara una vez al pulsar Reproducir."
+  },
+  "video": {
+    "label": "vídeo",
+    "help": "Una imagen nueva de la cámara cada vez que se ejecuta. Muéstrala en un bucle por siempre para ver vídeo en movimiento."
+  },
+  "stop-camera": {
+    "label": "detener cámara",
+    "help": "Suelta la cámara, así se apaga su luz. Detener también lo hace."
+  }
+}
