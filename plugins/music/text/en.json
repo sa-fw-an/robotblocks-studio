@@ -275,12 +275,23 @@
       "pitch": "pitch",
       "as": "as"
     },
-    "help": "Gives a pitch as a letter, a solfège name, hertz or a pitch number.",
+    "help": "Gives a pitch as a letter, a solfège name, hertz, a pitch number, or another way v3’s pitch converter gives it, like its scale degree or its height on the staff.",
     "options": {
       "letter": "letter",
       "solfege": "solfège",
       "hertz": "hertz",
-      "pitch-number": "pitch number"
+      "pitch-number": "pitch number",
+      "alphabet": "alphabet",
+      "letter-class": "letter class",
+      "solfege-syllable": "solfège syllable",
+      "solfege-class": "solfège class",
+      "pitch-class": "pitch class",
+      "scalar-class": "scalar class",
+      "scale-degree": "scale degree",
+      "nth-degree": "nth degree",
+      "staff-y": "staff y",
+      "pitch-to-color": "pitch to color",
+      "pitch-to-shade": "pitch to shade"
     }
   },
   "set-key": {

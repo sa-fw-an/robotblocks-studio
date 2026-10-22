@@ -2,6 +2,7 @@ import { defineBlock } from '@rbs/plugin-api';
 import { PITCH_SLOT } from '../block-slots';
 import musicMemory from '../memory';
 import { pitchFromSemitone, semitoneFromHertz, semitoneOf } from '../pitch-hertz';
+import { pitchFact, PITCH_FACTS } from '../pitch-facts';
 import { pitchToText } from '../pitch-names';
 import { readPitch } from '../pitch-value';
 import { settingsOf } from '../player';
@@ -18,10 +19,10 @@ export default defineBlock({
     as: {
       type: 'dropdown',
       default: 'letter',
-      options: ['letter', 'solfege', 'hertz', 'pitch-number'],
+      options: ['letter', 'solfege', 'hertz', 'pitch-number', ...PITCH_FACTS],
     },
   },
-  // Gives a pitch as a letter name, a solfège name, hertz (in the temperament), or a pitch number.
+  // Gives a pitch as a letter name, a solfège name, hertz (in the temperament), a pitch number, or one of v3's pitch converter facts.
   run(ctx, { pitch, as }) {
     const read = readPitch(pitch);
     if (read === undefined) return ctx.fail('notPitch', { value: pitch });
@@ -31,6 +32,8 @@ export default defineBlock({
     if (semitone === undefined) return ctx.fail('notPitch', { value: pitch });
     if (as === 'hertz') return typeof read === 'number' ? read : tunedHertz(read, tuning);
     if (as === 'pitch-number') return semitone - ctx.memory(musicMemory).pitchNumberZero;
+    const fact = pitchFact(as, semitone, tuning);
+    if (fact !== undefined) return fact;
     const style = as === 'solfege' ? 'solfege' : 'letters';
     return pitchToText(pitchFromSemitone(semitone, style, tuning));
   },
