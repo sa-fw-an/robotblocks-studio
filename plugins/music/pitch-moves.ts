@@ -4,18 +4,25 @@ import { pitchFromSemitone, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
 import { isSolfege, readPitchName } from './pitch-names';
 import type { PitchValue } from './pitch-names';
-import { scaleStepsBetween, stepInScale } from './scales';
+import { intervalInScale, scaleStepsBetween, stepAlongScale } from './scales';
 
 function styleOf(pitch: PitchValue): 'solfege' | 'letters' {
   const name = readPitchName(pitch.name);
   return name !== undefined && isSolfege(name) ? 'solfege' : 'letters';
 }
 
-/** Moves a pitch by steps of the key's scale, as `step-pitch` and `scalar-interval` do: one step up from `sol` is `la`. */
+/** Moves a pitch by steps of the key's scale, as `step-pitch` and `scalar-transpose` do: one step up from `sol` is `la`. */
 export function stepPitch(pitch: PitchValue, steps: number, tuning: Tuning): PitchValue {
   const semitone = semitoneOf(pitch, tuning);
   if (semitone === undefined) return pitch;
-  return pitchFromSemitone(stepInScale(semitone, tuning.scale, steps), styleOf(pitch), tuning);
+  return pitchFromSemitone(stepAlongScale(semitone, tuning.scale, steps), styleOf(pitch), tuning);
+}
+
+/** The pitch an interval of scale steps away, as `scalar-interval` and the scalar chords add: a fifth above `do` is `sol`. */
+export function intervalPitch(pitch: PitchValue, steps: number, tuning: Tuning): PitchValue {
+  const semitone = semitoneOf(pitch, tuning);
+  if (semitone === undefined) return pitch;
+  return pitchFromSemitone(intervalInScale(semitone, tuning.scale, steps), styleOf(pitch), tuning);
 }
 
 /** Moves a pitch by semitones and spells it to suit the key, as `transpose` does: 2 up from `sol` is `la`. */
@@ -35,7 +42,7 @@ export function invertPitch(pitch: PitchValue, inversion: Inversion, tuning: Tun
   const mirrored = {
     even: 2 * center - semitone,
     odd: 2 * center + 1 - semitone,
-    scalar: stepInScale(center, tuning.scale, -scaleSteps),
+    scalar: stepAlongScale(center, tuning.scale, -scaleSteps),
   }[style];
   return pitchFromSemitone(mirrored, styleOf(pitch), tuning);
 }
@@ -44,6 +51,6 @@ export function invertPitch(pitch: PitchValue, inversion: Inversion, tuning: Tun
 export function chordPitch(pitch: PitchValue, chordNote: ChordNote, tuning: Tuning): PitchValue {
   const semitone = semitoneOf(pitch, tuning);
   if (semitone === undefined) return pitch;
-  const stepped = stepInScale(semitone, tuning.scale, chordNote.steps);
+  const stepped = intervalInScale(semitone, tuning.scale, chordNote.steps);
   return pitchFromSemitone(stepped + chordNote.semitones, styleOf(pitch), tuning);
 }

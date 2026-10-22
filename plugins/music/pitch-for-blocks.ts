@@ -8,7 +8,7 @@ import type { PitchValue } from './pitch-names';
 import { readPitch } from './pitch-value';
 import { addToNote } from './play-note';
 import { playerForBlock, settingsOf } from './player';
-import { stepInScale } from './scales';
+import { stepAlongScale } from './scales';
 import { tuningOf } from './thread-state';
 
 /** The tuning of one of music's own blocks: its thread's key and temperament, else the settings'. */
@@ -54,5 +54,5 @@ export function lastSemitone(ctx: BlockCtx, tuning: Tuning): number {
 export function scaleStepSize(ctx: BlockCtx, steps: number): number {
   const tuning = tuningForBlock(ctx);
   const last = lastSemitone(ctx, tuning);
-  return stepInScale(last, tuning.scale, steps) - last;
+  return stepAlongScale(last, tuning.scale, steps) - last;
 }

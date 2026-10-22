@@ -37,18 +37,6 @@ export function tonicStep(key: Key): number {
 /** A key's tonic and the semitones above it of each note of its scale. */
 export type Scale = { tonic: number; offsets: readonly number[] };
 
-// A pitch outside the scale keeps its distance from the scale note just below it, as in v3.
-function placeInScale(semitone: number, scale: Scale) {
-  const fromTonic = semitone - scale.tonic;
-  const octave = Math.floor(fromTonic / SEMITONES_PER_OCTAVE);
-  const withinScale = withinOctave(fromTonic);
-  const index = scale.offsets.findLastIndex((offset) => offset <= withinScale);
-  return {
-    degree: octave * scale.offsets.length + index,
-    leftOver: withinScale - (scale.offsets[index] ?? 0),
-  };
-}
-
 /** The semitone (from C0) of a scale note, counted from the tonic in octave 0, so 0 is the tonic and 7 is it one octave up in a 7-note scale. */
 export function semitoneOfDegree(degree: number, scale: Scale): number {
   const octave = Math.floor(degree / scale.offsets.length);
@@ -56,13 +44,43 @@ export function semitoneOfDegree(degree: number, scale: Scale): number {
   return scale.tonic + octave * SEMITONES_PER_OCTAVE + offset;
 }
 
-/** Moves a pitch (in semitones from C0) by steps of the scale, skipping notes outside it. */
-export function stepInScale(semitone: number, scale: Scale, steps: number): number {
-  const place = placeInScale(semitone, scale);
-  return semitoneOfDegree(place.degree + steps, scale) + place.leftOver;
+function isInScale(semitone: number, scale: Scale): boolean {
+  return scale.offsets.includes(withinOctave(semitone - scale.tonic));
 }
 
-/** How many scale steps it is from one pitch up to another (less than 0 when it goes down). */
+// v3 counts a move from a pitch outside the scale to the scale note next to it as one step (v3 getStepSizeUp).
+function nextScaleNote(semitone: number, scale: Scale, direction: number): number {
+  let next = semitone + direction;
+  while (!isInScale(next, scale)) next += direction;
+  return next;
+}
+
+/** Moves a pitch (in semitones from C0) by steps of the scale, as v3's scalar step does: from outside the scale, the first step lands on the scale. */
+export function stepAlongScale(semitone: number, scale: Scale, steps: number): number {
+  const direction = Math.sign(steps);
+  let moved = semitone;
+  for (let step = 0; step < Math.abs(steps); step++) moved = nextScaleNote(moved, scale, direction);
+  return moved;
+}
+
+/** Moves a pitch by an interval of scale steps, as v3's scalar interval does: from outside the scale, by the steps from the scale note it reaches first going that way. */
+export function intervalInScale(semitone: number, scale: Scale, steps: number): number {
+  const direction = Math.sign(steps);
+  let anchor = semitone;
+  while (direction !== 0 && !isInScale(anchor, scale)) anchor += direction;
+  return semitone + stepAlongScale(anchor, scale, steps) - anchor;
+}
+
+// v3 caps the walk at 100 steps (v3 scalarDistance).
+const MOST_STEPS_COUNTED = 100;
+
+/** How many scale steps it is from one pitch up to another, less than 0 going down, as v3 counts them: walking up from the lower one, a step that passes the higher one counts. */
 export function scaleStepsBetween(from: number, to: number, scale: Scale): number {
-  return placeInScale(to, scale).degree - placeInScale(from, scale).degree;
+  if (from === to) return 0;
+  const [lower, higher] = from < to ? [from, to] : [to, from];
+  let steps = 0;
+  for (let place = lower; place < higher && steps < MOST_STEPS_COUNTED; steps++) {
+    place = nextScaleNote(place, scale, 1);
+  }
+  return from < to ? steps : -steps;
 }
