@@ -1,0 +1,323 @@
+{
+  "title": "Música",
+  "description": "Notas, silencios, altura, tempo, compás, tonalidad, instrumento y volumen.",
+  "palettes": {
+    "rhythm": "Ritmo",
+    "meter": "Compás",
+    "pitch": "Altura",
+    "intervals": "Intervalos",
+    "tone": "Timbre",
+    "ornament": "Adorno",
+    "volume": "Volumen"
+  },
+  "errors": {
+    "notNoteValue": "Una figura necesita ser un número, como 1/4, pero recibió '{value}'.",
+    "noteValueNotPositive": "La duración de una nota debe ser mayor que 0.",
+    "notPitch": "'{value}' no es una altura. Prueba un nombre y una octava, como sol 4 o G4.",
+    "notInstrument": "'{value}' no es un instrumento.",
+    "noAction": "No hay ninguna acción llamada '{name}'."
+  },
+  "settings": {
+    "tempo": {
+      "label": "Tempo",
+      "help": "Pulsos por minuto para cada tortuga que no pone su propio tempo."
+    },
+    "meter": {
+      "label": "Compás",
+      "help": "Cuántos pulsos forman un compás, y qué nota vale un pulso.",
+      "2/4": "2/4",
+      "3/4": "3/4",
+      "4/4": "4/4",
+      "6/8": "6/8"
+    },
+    "key": {
+      "label": "Tonalidad",
+      "help": "La tonalidad en la que empiezan las canciones.",
+      "C": "Do",
+      "C#": "Do♯",
+      "Db": "Re♭",
+      "D": "Re",
+      "Eb": "Mi♭",
+      "E": "Mi",
+      "F": "Fa",
+      "F#": "Fa♯",
+      "Gb": "Sol♭",
+      "G": "Sol",
+      "Ab": "La♭",
+      "A": "La",
+      "Bb": "Si♭",
+      "B": "Si"
+    },
+    "mode": {
+      "label": "Modo",
+      "help": "La escala en la que empiezan las canciones.",
+      "major": "mayor",
+      "minor": "menor",
+      "dorian": "dórico",
+      "phrygian": "frigio",
+      "lydian": "lidio",
+      "mixolydian": "mixolidio",
+      "locrian": "locrio"
+    },
+    "instrument": {
+      "label": "Instrumento",
+      "help": "El instrumento con el que suenan las notas, hasta que un bloque elija otro."
+    },
+    "pitch-names": {
+      "label": "Nombres de las notas",
+      "help": "Muestra las notas en solfeo (do, re, mi) o con letras (C, D, E).",
+      "solfege": "Solfeo",
+      "letters": "Letras"
+    },
+    "a4": {
+      "label": "Afinación del La4",
+      "help": "Cuántos hercios tiene el La que está encima del Do central."
+    },
+    "movable-do": {
+      "label": "Do móvil",
+      "help": "Si está encendido, do es la primera nota de la tonalidad. Si está apagado, do es siempre C."
+    }
+  },
+  "pitch-wheel": {
+    "label": "Altura",
+    "name": "Nombre",
+    "accidental": "Sostenido o bemol",
+    "octave": "Octava"
+  },
+  "note-value-wheel": {
+    "label": "Figura",
+    "note": "Nota",
+    "kind": "Con puntillo o tresillo",
+    "plain": "simple",
+    "dotted": "con puntillo",
+    "triplet": "tresillo"
+  },
+  "note": {
+    "label": "nota",
+    "slots": {
+      "value": "figura"
+    },
+    "help": "Toca juntas las alturas de adentro, con esta figura: 1/4 es una negra."
+  },
+  "rest": {
+    "label": "silencio",
+    "help": "Ponlo dentro de una nota para quedarte callado lo que dura esa nota."
+  },
+  "dot": {
+    "label": "puntillo",
+    "slots": {
+      "dots": "puntillos"
+    },
+    "help": "Hace que las notas de adentro duren la mitad más: una 1/4 con puntillo dura 3/8."
+  },
+  "tie": {
+    "label": "ligadura",
+    "help": "Une en una sola nota larga las notas de la misma altura que tiene adentro."
+  },
+  "note-value": {
+    "label": "figura",
+    "help": "La figura de la nota donde está este bloque, como 1/4."
+  },
+  "set-tempo": {
+    "label": "poner tempo",
+    "slots": {
+      "bpm": "pulsos por minuto",
+      "beat-value": "figura del pulso"
+    },
+    "help": "Elige qué tan rápido toca esta tortuga, desde su próxima nota."
+  },
+  "master-tempo": {
+    "label": "tempo general",
+    "slots": {
+      "bpm": "pulsos por minuto",
+      "beat-value": "figura del pulso"
+    },
+    "help": "Elige qué tan rápido tocan todas las tortugas, salvo las que pusieron su propio tempo."
+  },
+  "set-meter": {
+    "label": "poner compás",
+    "slots": {
+      "beats": "pulsos",
+      "value": "figura del pulso"
+    },
+    "help": "Elige cuántos pulsos forman un compás, y qué nota vale un pulso, como 3 pulsos de 1/4."
+  },
+  "on-every-beat": {
+    "label": "en cada pulso hacer",
+    "slots": {
+      "action": "acción"
+    },
+    "help": "Ejecuta la acción al empezar cada pulso mientras esta tortuga toca."
+  },
+  "on-every-note": {
+    "label": "en cada nota hacer",
+    "slots": {
+      "action": "acción"
+    },
+    "help": "Ejecuta la acción al empezar cada nota que toca esta tortuga."
+  },
+  "beat-count": {
+    "label": "número de pulso",
+    "help": "El número del pulso actual en el compás, como 1, 2, 3 o 4."
+  },
+  "notes-played": {
+    "label": "notas tocadas",
+    "slots": {
+      "value": "figura"
+    },
+    "help": "Cuántas notas de esta figura ha tocado esta tortuga hasta ahora."
+  },
+  "whole-notes-played": {
+    "label": "redondas tocadas",
+    "help": "Cuántas redondas ha tocado esta tortuga hasta ahora."
+  },
+  "pitch": {
+    "label": "altura",
+    "slots": {
+      "pitch": "altura"
+    },
+    "help": "Agrega una altura, como sol 4, a la nota donde está."
+  },
+  "pitch-number": {
+    "label": "número de altura",
+    "slots": {
+      "number": "número"
+    },
+    "help": "Agrega una altura por su número: 0 es C4, 7 es G4, y cada paso es un semitono."
+  },
+  "hertz": {
+    "label": "hercios",
+    "slots": {
+      "hz": "hercios"
+    },
+    "help": "Agrega una altura en hercios, como 440, a la nota donde está."
+  },
+  "step-pitch": {
+    "label": "paso en la escala",
+    "slots": {
+      "steps": "pasos"
+    },
+    "help": "Agrega la altura que está a tantos pasos de la escala de la última altura: 1 después de sol es la."
+  },
+  "sharp": {
+    "label": "sostenido ♯",
+    "help": "Sube un semitono las alturas de adentro."
+  },
+  "flat": {
+    "label": "bemol ♭",
+    "help": "Baja un semitono las alturas de adentro."
+  },
+  "current-pitch": {
+    "label": "altura actual",
+    "help": "La última altura que tocó esta tortuga."
+  },
+  "pitch-as": {
+    "label": "altura como",
+    "slots": {
+      "pitch": "altura",
+      "as": "como"
+    },
+    "help": "Da una altura como letra, como nombre de solfeo, en hercios o como número de altura.",
+    "options": {
+      "letter": "letra",
+      "solfege": "solfeo",
+      "hertz": "hercios",
+      "pitch-number": "número de altura"
+    }
+  },
+  "set-key": {
+    "label": "poner tonalidad",
+    "slots": {
+      "key": "tonalidad",
+      "mode": "modo"
+    },
+    "help": "Elige la tonalidad y el modo, como Do mayor. Los pasos en la escala y los intervalos la usan.",
+    "options": {
+      "C": "Do",
+      "C#": "Do♯",
+      "Db": "Re♭",
+      "D": "Re",
+      "Eb": "Mi♭",
+      "E": "Mi",
+      "F": "Fa",
+      "F#": "Fa♯",
+      "Gb": "Sol♭",
+      "G": "Sol",
+      "Ab": "La♭",
+      "A": "La",
+      "Bb": "Si♭",
+      "B": "Si",
+      "major": "mayor",
+      "minor": "menor",
+      "dorian": "dórico",
+      "phrygian": "frigio",
+      "lydian": "lidio",
+      "mixolydian": "mixolidio",
+      "locrian": "locrio"
+    }
+  },
+  "movable-do": {
+    "label": "do móvil",
+    "slots": {
+      "on": "encendido"
+    },
+    "help": "Si está encendido, do es la primera nota de la tonalidad. Si está apagado, do es siempre C."
+  },
+  "scalar-interval": {
+    "label": "intervalo en la escala",
+    "slots": {
+      "steps": "pasos"
+    },
+    "help": "Cada altura de adentro también suena a tantos pasos de la escala: 4 pasos arriba es una quinta."
+  },
+  "set-instrument": {
+    "label": "poner instrumento",
+    "slots": {
+      "instrument": "instrumento"
+    },
+    "help": "Las notas de adentro suenan con este instrumento."
+  },
+  "vibrato": {
+    "label": "vibrato",
+    "slots": {
+      "intensity": "intensidad",
+      "rate": "rapidez"
+    },
+    "help": "Hace que la altura de las notas de adentro tiemble hacia arriba y hacia abajo."
+  },
+  "staccato": {
+    "label": "staccato",
+    "slots": {
+      "length": "duración"
+    },
+    "help": "Hace que las notas de adentro sean cortas y separadas."
+  },
+  "slur": {
+    "label": "legato",
+    "slots": {
+      "length": "duración"
+    },
+    "help": "Hace que las notas de adentro pasen suavemente de una a otra."
+  },
+  "set-volume": {
+    "label": "poner volumen",
+    "slots": {
+      "volume": "volumen"
+    },
+    "help": "Las notas de adentro suenan con este volumen, de 0 (silencio) a 100 (lo más fuerte)."
+  },
+  "crescendo": {
+    "label": "crescendo",
+    "slots": {
+      "change": "cambio"
+    },
+    "help": "Cada nota de adentro suena más fuerte en esta cantidad. Un número negativo suena más suave."
+  },
+  "set-master-volume": {
+    "label": "volumen general",
+    "slots": {
+      "volume": "volumen"
+    },
+    "help": "Elige el volumen de todos los sonidos, de 0 (silencio) a 100 (lo más fuerte)."
+  }
+}
