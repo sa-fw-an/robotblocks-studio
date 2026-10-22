@@ -4,6 +4,7 @@ import playDrum from '../blocks/play-drum';
 import playEffect from '../blocks/play-effect';
 import playNoise from '../blocks/play-noise';
 import setDrum from '../blocks/set-drum';
+import setDrumVolume from '../blocks/set-drum-volume';
 import { FakeFailure, makeFakeThread, runBlock } from './fakes';
 
 test('play-drum asks music to play that drum of the kit', () => {
@@ -68,5 +69,21 @@ test('play-noise with a drum name instead of a noise stops the thread with a kin
 
   expect(() => runBlock(playNoise, thread, { noise: 'kick' })).toThrow(
     new FakeFailure('unknownDrum', { name: 'kick' }),
+  );
+});
+
+test('set-drum-volume asks music to play that drum at that volume from now on', () => {
+  const thread = makeFakeThread();
+
+  runBlock(setDrumVolume, thread, { drum: 'hi-hat', volume: 80 });
+
+  expect(thread.happened).toEqual(['volume of drums.hi-hat is 80']);
+});
+
+test('set-drum-volume with a name the kit lacks stops the thread with a kind error', () => {
+  const thread = makeFakeThread();
+
+  expect(() => runBlock(setDrumVolume, thread, { drum: 'banjo', volume: 80 })).toThrow(
+    new FakeFailure('unknownDrum', { name: 'banjo' }),
   );
 });

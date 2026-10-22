@@ -7,7 +7,7 @@ sample files ship yet).
 
 | Palette | Blocks |
 |---|---|
-| Drum | `play-drum`, `set-drum` (Holder), `play-effect`, `play-noise` |
+| Drum | `play-drum`, `set-drum` (Holder), `play-effect`, `play-noise`, `set-drum-volume` |
 
 - `play-drum`, `play-effect` and `play-noise` ask `music` to add the sound to the note being
   built. Outside a note it plays as a 1/4 note (a "belongs inside a note" hint shows).
@@ -15,6 +15,9 @@ sample files ship yet).
   lasts the whole length of the note.
 - `set-drum` makes every pitch inside its mouth play the drum instead, then puts back what was
   there before.
+- `set-drum-volume` (slots `drum` and `volume`, 0 to 100) makes that drum play at that volume from
+  here on in this thread, also when pitches play as it. Other drums keep the note's volume. The
+  volume lives in music's thread memory, set through the `music` service.
 
 ## The kit
 

@@ -71,5 +71,13 @@
       "pink-noise": "pink noise",
       "brown-noise": "brown noise"
     }
+  },
+  "set-drum-volume": {
+    "label": "set drum volume",
+    "slots": {
+      "drum": "drum",
+      "volume": "volume"
+    },
+    "help": "From here on, this drum plays at this volume: 0 is silent, 100 is loudest. Other drums keep the note's volume."
   }
 }
