@@ -98,11 +98,11 @@ test('"a sound shorter than about 10 ms sounds for 10 ms"', async () => {
 
 test("a hit plays at its instrument's own pitch", async () => {
   const { sound, events } = await makeTestSound();
-  sound.registerInstrument('drums.kick', { kind: 'synth', synth: 'membrane', hz: 50 });
+  sound.registerInstrument('drums.kick', { kind: 'synth', synth: 'fm', hz: 50 });
   await sound.load(['drums.kick']);
   sound.hit({ channel: 'a', instrument: 'drums.kick', at: 1, length: 0.25, volume: 100 });
   expect(events).toMatchObject([
-    { kind: 'start', sound: { kind: 'synth', synth: 'membrane' }, hz: 50, at: 1 },
+    { kind: 'start', sound: { kind: 'synth', synth: 'fm' }, hz: 50, at: 1 },
   ]);
 });
 
@@ -114,6 +114,6 @@ test('the master volume is booked at its run time turned into clock time', async
 
 test('every instrument added is listed, in the order it was added', async () => {
   const { sound } = await makeTestSound();
-  sound.registerInstrument('drums.kick', { kind: 'synth', synth: 'membrane', hz: 50 });
+  sound.registerInstrument('drums.kick', { kind: 'synth', synth: 'fm', hz: 50 });
   expect(sound.listInstruments()).toEqual([TONE.instrument, 'drums.kick']);
 });
