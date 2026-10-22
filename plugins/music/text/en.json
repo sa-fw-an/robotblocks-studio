@@ -511,7 +511,7 @@
     "slots": {
       "harmonic": "harmonic"
     },
-    "help": "Each pitch inside also plays a harmonic above it: 1 is an octave higher."
+    "help": "Each pitch inside plays as its harmonic instead: 1 is an octave higher, 2 an octave and a fifth."
   },
   "tremolo": {
     "label": "tremolo",

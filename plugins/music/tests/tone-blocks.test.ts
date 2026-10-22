@@ -41,13 +41,22 @@ test('set default instrument stops the thread when its value is not an instrumen
   );
 });
 
-test('harmonic 1 also plays each pitch at twice its hertz', () => {
+test('harmonic 1 swaps each pitch for its 2nd partial, as v3 harmonic does: sol 4 plays twice its hertz alone', () => {
   const world = makeFakeWorld({ mouths: NOTE_OF_SOL });
 
   runBlock(harmonic, world, { harmonic: 1 });
 
-  const [fundamental, overtone] = world.sound.notes.map((booking) => booking.hz);
-  expect(overtone).toBe((fundamental ?? 0) * 2);
+  const sol = 440 * 2 ** (-2 / 12);
+  expect(world.sound.notes.map((booking) => booking.hz)).toEqual([sol * 2]);
+});
+
+test('only the innermost harmonic counts, as in v3', () => {
+  const world = makeFakeWorld({ mouths: [mouthOf([harmonic, { harmonic: 2 }]), ...NOTE_OF_SOL] });
+
+  runBlock(harmonic, world, { harmonic: 1 });
+
+  const sol = 440 * 2 ** (-2 / 12);
+  expect(world.sound.notes.map((booking) => booking.hz)).toEqual([sol * 3]);
 });
 
 test('tremolo and distortion inside it put both effects on the note, outer one first', () => {

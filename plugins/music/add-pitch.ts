@@ -21,16 +21,18 @@ function hertzText(hz: number): string {
 }
 
 // Inside the drums plugin's `set-drum`, every pitch plays that drum instead (11 §5.6).
+// Inside `harmonic`, the pitch plays as that harmonic instead, as v3 does, so its name becomes hertz.
 function addSound(thread: MusicThreadMemory, note: NoteBeingBuilt, hz: number, text: string) {
   if (thread.drumForPitches !== null) {
     note.drums.push(thread.drumForPitches);
     return;
   }
-  note.pitches.push({ hz, text });
-  for (const harmonic of thread.harmonics) {
-    const harmonicHz = hz * (harmonic + 1);
-    note.pitches.push({ hz: harmonicHz, text: hertzText(harmonicHz) });
+  if (thread.harmonic === 0) {
+    note.pitches.push({ hz, text });
+    return;
   }
+  const harmonicHz = hz * (thread.harmonic + 1);
+  note.pitches.push({ hz: harmonicHz, text: hertzText(harmonicHz) });
 }
 
 // Inside `neighbour`, each pitch also has the pitch a few scale steps away, for the note's middle part.

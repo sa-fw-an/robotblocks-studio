@@ -110,8 +110,8 @@ export type MusicThreadMemory = {
   neighbour: { steps: number; value: Fraction } | null;
   // `lastHz` is the first pitch of the last note inside the glide, which the next note slides from.
   glide: { length: Fraction; lastHz: number | null } | null;
-  // Each pitch inside also plays at these harmonics: 1 is twice its hertz, 2 three times.
-  harmonics: number[];
+  // Each pitch inside plays as this harmonic instead: 1 is twice its hertz, 2 three times, 0 the pitch itself.
+  harmonic: number;
   effects: SoundEffect[];
   // Null follows the temperament setting.
   temperament: TemperamentChoice | null;
@@ -179,7 +179,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     copies: 1,
     neighbour: null,
     glide: null,
-    harmonics: [],
+    harmonic: 0,
     effects: [],
     temperament: null,
     pitchNumberZero: C4_SEMITONE,
