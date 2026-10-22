@@ -1,0 +1,42 @@
+{
+  "picker": {
+    "label": "Musiqi aləti",
+    "instruments": "Musiqi aləti"
+  },
+  "instruments": {
+    "electronic-synth": "elektron sintezator",
+    "piano": "pianino",
+    "harmonium": "fisqarmoniya",
+    "celeste": "çelesta",
+    "violin": "skripka",
+    "viola": "alt",
+    "cello": "violonçel",
+    "double-bass": "kontrabas",
+    "guitar": "gitara",
+    "acoustic-guitar": "akustik gitara",
+    "electric-guitar": "elektrik gitara",
+    "bass": "bas",
+    "banjo": "banco",
+    "mandolin": "mandolina",
+    "sitar": "sitar",
+    "koto": "koto",
+    "dulcimer": "simbal",
+    "flute": "fleyta",
+    "clarinet": "klarnet",
+    "saxophone": "saksofon",
+    "oboe": "qaboy",
+    "bassoon": "faqot",
+    "trumpet": "truba",
+    "trombone": "trombon",
+    "tuba": "tuba",
+    "xylophone": "ksilofon",
+    "vibraphone": "vibrafon",
+    "sine": "sinus",
+    "square": "kvadrat",
+    "triangle": "üçbucaq",
+    "sawtooth": "mişar dişi",
+    "am": "amplitud modulyasiyalı sintezator",
+    "fm": "tezlik modulyasiyalı sintezator",
+    "duo": "ikili sintezator"
+  }
+}

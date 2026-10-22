@@ -1,0 +1,42 @@
+{
+  "picker": {
+    "label": "樂器",
+    "instruments": "樂器"
+  },
+  "instruments": {
+    "electronic-synth": "電子合成器",
+    "piano": "鋼琴",
+    "harmonium": "風琴",
+    "celeste": "賽萊斯特",
+    "violin": "小提琴",
+    "viola": "中提琴",
+    "cello": "大提琴",
+    "double-bass": "低音提琴",
+    "guitar": "吉他",
+    "acoustic-guitar": "原聲吉他",
+    "electric-guitar": "電吉他",
+    "bass": "低音",
+    "banjo": "班卓琴",
+    "mandolin": "曼陀林",
+    "sitar": "西塔琴",
+    "koto": "琴",
+    "dulcimer": "洋琴",
+    "flute": "長笛",
+    "clarinet": "單簧管",
+    "saxophone": "薩克斯風",
+    "oboe": "雙簧管",
+    "bassoon": "到低音",
+    "trumpet": "喇叭",
+    "trombone": "長號",
+    "tuba": "大號",
+    "xylophone": "木琴",
+    "vibraphone": "電顫琴",
+    "sine": "正弦",
+    "square": "方塊",
+    "triangle": "三角形",
+    "sawtooth": "鋸齒狀",
+    "am": "AM合成器",
+    "fm": "調頻合成器",
+    "duo": "二重奏合成器"
+  }
+}

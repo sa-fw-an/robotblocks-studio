@@ -1,0 +1,42 @@
+{
+  "picker": {
+    "label": "Rawkana",
+    "instruments": "Rawkana"
+  },
+  "instruments": {
+    "electronic-synth": "sintetizador electronico",
+    "piano": "piano",
+    "harmonium": "armonia nisqa",
+    "celeste": "yuraq anqhas",
+    "violin": "violin",
+    "viola": "viola",
+    "cello": "violonchelo",
+    "double-bass": "Viola takina waqachina",
+    "guitar": "guitarra",
+    "acoustic-guitar": "aswan kunkayuq guitarra",
+    "electric-guitar": "tawtinku phinchikilla",
+    "bass": "bajo",
+    "banjo": "banjo",
+    "mandolin": "mandolina nisqa",
+    "sitar": "sitar",
+    "koto": "koto",
+    "dulcimer": "dulcimer nisqa",
+    "flute": "flauta",
+    "clarinet": "clarinete",
+    "saxophone": "saxofón",
+    "oboe": "oboe nisqa",
+    "bassoon": "bajo nisqaman",
+    "trumpet": "trompeta",
+    "trombone": "trombón",
+    "tuba": "tuba",
+    "xylophone": "xilófono nisqa",
+    "vibraphone": "vibrafono nisqa",
+    "sine": "sinu",
+    "square": "tawa k’uchu",
+    "triangle": "kimsa k’uchu",
+    "sawtooth": "sierra kiru",
+    "am": "AM pisiyachiqnin",
+    "fm": "FM pisiyachiqnin",
+    "duo": "iskayman pisiyachiqnin"
+  }
+}

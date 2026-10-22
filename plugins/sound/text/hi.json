@@ -1,0 +1,42 @@
+{
+  "picker": {
+    "label": "यंत्र",
+    "instruments": "यंत्र"
+  },
+  "instruments": {
+    "electronic-synth": "इलेक्ट्रॉनिक सिंथ",
+    "piano": "पियानो",
+    "harmonium": "हार्मोनियम",
+    "celeste": "सेलेस्ट",
+    "violin": "वायलिन",
+    "viola": "वायोला",
+    "cello": "चेलो",
+    "double-bass": "डबल बास",
+    "guitar": "गिटार",
+    "acoustic-guitar": "एकॉस्टिक गिटार",
+    "electric-guitar": "इलेक्ट्रिक गिटार",
+    "bass": "बास",
+    "banjo": "बैंजो",
+    "mandolin": "मैंडोलिन",
+    "sitar": "सितार",
+    "koto": "कोतो",
+    "dulcimer": "डल्सिमर",
+    "flute": "बांसुरी",
+    "clarinet": "क्लैरिनेट",
+    "saxophone": "सैक्सोफोन",
+    "oboe": "ओबो",
+    "bassoon": "बैसून",
+    "trumpet": "ट्रंपेट",
+    "trombone": "ट्रॉम्बोन",
+    "tuba": "ट्यूबा",
+    "xylophone": "क्सीलोफ़ोन",
+    "vibraphone": "वाइब्राफ़ोन",
+    "sine": "साइन",
+    "square": "वर्ग",
+    "triangle": "त्रिकोण",
+    "sawtooth": "सॉटूथ",
+    "am": "ए।एम। सिंथ",
+    "fm": "एफ।एम। सिंथ",
+    "duo": "ड्यूओ सिंथ"
+  }
+}

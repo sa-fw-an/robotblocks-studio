@@ -1,0 +1,42 @@
+{
+  "picker": {
+    "label": "கருவி",
+    "instruments": "கருவி"
+  },
+  "instruments": {
+    "electronic-synth": "மின்னணு சின்த்",
+    "piano": "பியானோ",
+    "harmonium": "ஹார்மோனியம்",
+    "celeste": "செலஸ்டே",
+    "violin": "வயலின்",
+    "viola": "வயோலா",
+    "cello": "செலோ",
+    "double-bass": "இரட்டை பாஸ்",
+    "guitar": "கிட்டார்",
+    "acoustic-guitar": "ஒலி கிட்டார்",
+    "electric-guitar": "மின்சார கிட்டார்",
+    "bass": "பாஸ்",
+    "banjo": "பஞ்சு",
+    "mandolin": "மாண்டலின்",
+    "sitar": "சித்தார்",
+    "koto": "கோட்டோ",
+    "dulcimer": "டல்சிமர்",
+    "flute": "புல்லாங்குழல்",
+    "clarinet": "கிளாரினெட்",
+    "saxophone": "சாக்ஸபோன்",
+    "oboe": "ஓபோ",
+    "bassoon": "பாஸுக்கு",
+    "trumpet": "எக்காளம்",
+    "trombone": "டிராம்போன்",
+    "tuba": "குழாய்",
+    "xylophone": "சைலோபோன்",
+    "vibraphone": "வைப்ராஃபோன்",
+    "sine": "பாவம்",
+    "square": "சதுரம்",
+    "triangle": "முக்கோணம்",
+    "sawtooth": "மரத்தூள்",
+    "am": "AM சின்த்",
+    "fm": "FM சின்த்",
+    "duo": "இரட்டை சின்த்"
+  }
+}
