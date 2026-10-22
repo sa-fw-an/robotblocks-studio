@@ -13,6 +13,14 @@ const RING_DEPTH_PX = 56;
 // The middle holds the typed-value box and OK.
 const MIDDLE_RADIUS_PX = 84;
 const FOCUS_STROKE_PX = 3;
+// On a narrow screen the wheel shrinks to fit, but its rings stay at least 44 px deep (08 §11.2, §13.2).
+const SMALLEST_RING_PX = 44;
+const SCREEN_MARGIN_PX = 32;
+
+function fitScale(size: number): number {
+  const fit = (window.innerWidth - SCREEN_MARGIN_PX) / size;
+  return Math.max(SMALLEST_RING_PX / RING_DEPTH_PX, Math.min(1, fit));
+}
 
 type WedgeViewProps = {
   wedge: WheelWedge;
@@ -122,7 +130,7 @@ export function Wheel({ picker, label, rings, startText, onPick, read }: WheelPr
       className="rbs-wheel"
       role="group"
       aria-label={label}
-      style={{ width: size, height: size }}
+      style={{ width: size, height: size, zoom: fitScale(size) }}
     >
       <svg width={size} height={size}>
         {rings.map((ring, index) => (
