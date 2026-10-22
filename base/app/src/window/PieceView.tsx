@@ -41,7 +41,7 @@ export function SharedSpaceItems({ builtIns, pieces, parts }: SharedSpaceProps):
   // Sorting keeps the order of equal items, so the base's items stay ahead of a piece with their number.
   items.sort((first, second) => first.order - second.order);
   return items.map((item) => (
-    <div key={item.key} className="rbs-space-item">
+    <div key={item.key} className="rbs-space-item" data-rbs-target={item.key}>
       {item.view}
     </div>
   ));
