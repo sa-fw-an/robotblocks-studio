@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useId } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { useBlockKeyboard } from '../access/access-hooks';
 import { BlockWords, SlotName, SlotSpot, WarningBadge, outlineStyle } from './block-parts';
@@ -30,13 +30,22 @@ function blockClass(status: BlockStatus): string {
 }
 
 // The red error shows in a speech bubble beside the block, with the plugin's kid-friendly words (08 §12).
-function FailureBubble(props: { box: BlockBox; failure: string | undefined }) {
+// It is no live region: the one announcer says it once (09 §13.1), and the block's description repeats it.
+function FailureBubble(props: { id: string; box: BlockBox; failure: string | undefined }) {
   if (props.failure === undefined) return null;
   return (
-    <span role="alert" className="rbs-failure" style={{ left: props.box.bodyWidth }}>
+    <span id={props.id} className="rbs-failure" style={{ left: props.box.bodyWidth }}>
       {props.failure}
     </span>
   );
+}
+
+// A screen reader says the block's error and warning after its name (08 §14).
+function describedBy(id: string, status: BlockStatus): string | undefined {
+  const ids = [];
+  if (status.failure !== undefined) ids.push(`${id}-failure`);
+  if (status.isMisplaced) ids.push(`${id}-warning`);
+  return ids.length === 0 ? undefined : ids.join(' ');
 }
 
 function Slots(props: { box: BlockBox; status: BlockStatus; actions: BlockActions }) {
@@ -59,9 +68,11 @@ type BlockViewProps = {
 /** One block: a real page element holding its SVG outline, its words and its slots (08 §4.1). It is a tree item for the keyboard (08 §14). */
 export function BlockView(props: BlockViewProps) {
   const { box, status, actions } = props;
+  const id = useId();
   return (
     <div
       {...useBlockKeyboard(box.id)}
+      aria-describedby={describedBy(id, status)}
       data-block={box.id}
       className={blockClass(status)}
       style={{ left: box.x, top: box.y, width: box.width, height: box.height }}
@@ -85,9 +96,9 @@ export function BlockView(props: BlockViewProps) {
       <BlockWords box={box} />
       <Slots box={box} status={status} actions={actions} />
       {status.isMisplaced ? (
-        <WarningBadge box={box} words={props.warningWords} actions={actions} />
+        <WarningBadge id={`${id}-warning`} box={box} words={props.warningWords} actions={actions} />
       ) : null}
-      <FailureBubble box={box} failure={status.failure} />
+      <FailureBubble id={`${id}-failure`} box={box} failure={status.failure} />
     </div>
   );
 }
