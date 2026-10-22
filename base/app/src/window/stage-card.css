@@ -11,7 +11,7 @@
   min-width: 15rem;
   background: var(--ui-panel);
   border: 1px solid var(--ui-border);
-  border-radius: 0.75rem;
+  border-radius: var(--rbs-radius-panel);
   overflow: hidden;
 }
 
@@ -33,7 +33,7 @@
 .rbs-stage-title {
   margin: 0;
   padding: 0.25rem;
-  border-radius: 0.25rem;
+  border-radius: var(--rbs-radius-badge);
   font-size: 1rem;
   white-space: nowrap;
 }
@@ -135,7 +135,7 @@
   min-height: var(--rbs-touch);
   padding: 0 1rem;
   border: 1px solid var(--ui-border);
-  border-radius: 0.5rem;
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
   font-weight: 600;
   cursor: pointer;

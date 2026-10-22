@@ -19,7 +19,10 @@ async function chooseTheme(page: Page, theme: string): Promise<void> {
   await page.getByRole('button', { name: 'Settings' }).click();
   const settings = page.getByRole('dialog', { name: 'Settings' });
   await settings.getByText('Look and size', { exact: true }).click();
-  await settings.getByRole('radio', { name: theme, exact: true }).check({ force: true });
+  // The new theme comes in with a reveal, so the choice is ticked a frame after the click.
+  const choice = settings.getByRole('radio', { name: theme, exact: true });
+  await choice.click({ force: true });
+  await expect(choice).toBeChecked();
   await page.keyboard.press('Escape');
 }
 

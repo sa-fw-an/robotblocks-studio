@@ -51,15 +51,20 @@
   filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--ui-text) 20%, transparent));
 }
 
+/* 2 px outlines on whole-px edges cover whole pixels at 1x, 2x and 3x, so they stay crisp (04 §9.1). */
+.rbs-outline path,
+.rbs-value-box path {
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
 .rbs-outline path {
-  stroke-width: 1.5px;
   pointer-events: visiblePainted;
 }
 
 .rbs-block-label,
 .rbs-slot-name {
   position: absolute;
-  line-height: 31.5px;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -77,7 +82,6 @@
    `.rbs-block` in front wins over the window's rule that buttons inherit their colour. */
 .rbs-block .rbs-value-box {
   position: absolute;
-  height: 31.5px;
   padding: 0;
   border: 0;
   background: none;
@@ -98,7 +102,6 @@
   position: relative;
   display: block;
   padding-left: 12px;
-  line-height: 31.5px;
   text-align: center;
   white-space: nowrap;
 }
@@ -123,7 +126,7 @@
   max-width: 240px;
   padding: 6px 10px;
   border: 2px solid var(--ui-error);
-  border-radius: 10px;
+  border-radius: var(--rbs-radius-panel);
   background: var(--ui-panel);
   color: var(--ui-text);
   font-size: 13px;
@@ -137,7 +140,7 @@
   width: 22px;
   height: 22px;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--rbs-radius-badge);
   background: var(--ui-warning);
   color: var(--ui-panel);
   pointer-events: auto;
@@ -185,7 +188,7 @@
   width: 44px;
   height: 44px;
   border: 1px solid var(--ui-border);
-  border-radius: 8px;
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
   color: var(--ui-text);
 }
@@ -212,7 +215,7 @@
   min-width: 200px;
   padding: 4px;
   border: 1px solid var(--ui-border);
-  border-radius: 8px;
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
 }
 
@@ -234,7 +237,7 @@
   max-width: 320px;
   padding: 12px;
   border: 1px solid var(--ui-border);
-  border-radius: 8px;
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
   color: var(--ui-text);
 }
@@ -268,7 +271,7 @@
   min-height: 36px;
   padding: 0 8px;
   border: 1px solid var(--ui-border);
-  border-radius: 6px;
+  border-radius: var(--rbs-radius-badge);
   background: var(--ui-bg);
   color: var(--ui-text);
 }
@@ -289,7 +292,7 @@
 .rbs-palettes .rbs-chip {
   min-height: 32px;
   border: 2px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--rbs-radius-badge);
   color: var(--block-text);
 }
 
@@ -338,7 +341,6 @@
 .rbs-plugged-slot {
   position: absolute;
   width: 12px;
-  height: 31.5px;
   margin-left: -12px;
   pointer-events: none;
 }
