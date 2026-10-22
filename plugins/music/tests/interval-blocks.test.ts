@@ -5,6 +5,7 @@ import currentInterval from '../blocks/current-interval';
 import currentMode from '../blocks/current-mode';
 import defineMode from '../blocks/define-mode';
 import doubly from '../blocks/doubly';
+import intervalName from '../blocks/interval-name';
 import intervalNumber from '../blocks/interval-number';
 import key from '../blocks/key';
 import measureScalar from '../blocks/measure-scalar';
@@ -159,6 +160,16 @@ test('a v3 chord whose table has no root still plays the root, as v3 chord does'
   runBlock(chord, world, { chord: 'triad-first-inversion' });
 
   expect(playedPitches(world)).toEqual([['do 4', 'mi 4', 'sol 4', 'do 5']]);
+});
+
+test('interval name gives the semitones of v3 named intervals: a perfect fifth is 7, an augmented octave 13', () => {
+  const world = makeFakeWorld();
+
+  expect(runBlock(intervalName, world, { interval: 'perfect-5' })).toBe(7);
+  expect(runBlock(intervalName, world, { interval: 'augmented-8' })).toBe(13);
+  expect(() => runBlock(intervalName, world, { interval: 'huge' })).toThrow(
+    new FakeFailure('notChoice'),
+  );
 });
 
 test('doubly doubles an interval', () => {

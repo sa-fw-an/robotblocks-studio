@@ -51,6 +51,7 @@ import keyBlock from './blocks/key';
 import currentModeBlock from './blocks/current-mode';
 import modeLengthBlock from './blocks/mode-length';
 import intervalNumberBlock from './blocks/interval-number';
+import intervalNameBlock from './blocks/interval-name';
 import currentIntervalBlock from './blocks/current-interval';
 import measureSemitonesBlock from './blocks/measure-semitones';
 import measureScalarBlock from './blocks/measure-scalar';
@@ -160,6 +161,7 @@ export default definePlugin({
     currentModeBlock,
     modeLengthBlock,
     intervalNumberBlock,
+    intervalNameBlock,
     currentIntervalBlock,
     measureSemitonesBlock,
     measureScalarBlock,

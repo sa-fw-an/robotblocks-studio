@@ -934,5 +934,45 @@
   "scalar-delta-pitch": {
     "label": "cambio escalar de altura",
     "help": "Cuántos pasos de la escala se movió la última nota desde la anterior, menos de 0 si baja."
+  },
+  "interval-name": {
+    "label": "intervalo",
+    "slots": {
+      "interval": "intervalo"
+    },
+    "help": "Los semitonos de un intervalo con nombre, como 7 para una quinta justa. Conéctalo a intervalo en semitonos o a transportar.",
+    "options": {
+      "perfect-1": "1.ª justa",
+      "diminished-2": "2.ª disminuida",
+      "augmented-1": "1.ª aumentada",
+      "chromatic-semitone": "semitono cromático",
+      "minor-2": "2.ª menor",
+      "major-2": "2.ª mayor",
+      "whole-tone": "tono entero",
+      "diminished-3": "3.ª disminuida",
+      "augmented-2": "2.ª aumentada",
+      "minor-3": "3.ª menor",
+      "major-3": "3.ª mayor",
+      "diminished-4": "4.ª disminuida",
+      "augmented-3": "3.ª aumentada",
+      "perfect-4": "4.ª justa",
+      "augmented-4": "4.ª aumentada",
+      "diminished-5": "5.ª disminuida",
+      "perfect-5": "5.ª justa",
+      "diminished-6": "6.ª disminuida",
+      "augmented-5": "5.ª aumentada",
+      "minor-6": "6.ª menor",
+      "major-6": "6.ª mayor",
+      "diminished-7": "7.ª disminuida",
+      "augmented-6": "6.ª aumentada",
+      "minor-7": "7.ª menor",
+      "major-7": "7.ª mayor",
+      "diminished-8": "8.ª disminuida",
+      "diminished-octave": "octava disminuida",
+      "augmented-7": "7.ª aumentada",
+      "perfect-8": "8.ª justa",
+      "octave": "octava",
+      "augmented-8": "8.ª aumentada"
+    }
   }
 }
