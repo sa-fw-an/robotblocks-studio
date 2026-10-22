@@ -4,13 +4,14 @@ import type { SoundService } from '../sound/services';
 import playDrumBlock from './blocks/play-drum';
 import setDrumBlock from './blocks/set-drum';
 import playEffectBlock from './blocks/play-effect';
+import playNoiseBlock from './blocks/play-noise';
 import colors from './colors';
 import { DrumWheel, readDrum } from './drum-wheel';
-import { KIT, findKitSound, instrumentName } from './kit';
+import { KIT, NOISES, findKitSound, instrumentName } from './kit';
 
 function registerKit(api: PluginApi): void {
   const sound = api.services.get<SoundService>('sound');
-  for (const kitSound of KIT) {
+  for (const kitSound of [...KIT, ...NOISES]) {
     sound.registerInstrument(instrumentName(kitSound), {
       kind: 'synth',
       synth: kitSound.synth,
@@ -26,11 +27,15 @@ async function loadNamedDrums(api: PluginApi): Promise<void> {
     const kitSound = findKitSound(value);
     if (kitSound !== undefined) instruments.push(instrumentName(kitSound));
   }
+  for (const value of api.program.findSlotValues('dropdown')) {
+    const noise = findKitSound(value, NOISES);
+    if (noise !== undefined) instruments.push(instrumentName(noise));
+  }
   await api.services.get<SoundService>('sound').load(instruments);
 }
 
 export default definePlugin({
-  blocks: [playDrumBlock, setDrumBlock, playEffectBlock],
+  blocks: [playDrumBlock, setDrumBlock, playEffectBlock, playNoiseBlock],
   palettes: [{ name: 'drum', color: 'drum' }],
   colors,
   slotTypes: [

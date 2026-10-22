@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 import type { MusicService } from '../../music/services';
 import playDrum from '../blocks/play-drum';
 import playEffect from '../blocks/play-effect';
+import playNoise from '../blocks/play-noise';
 import setDrum from '../blocks/set-drum';
 import { FakeFailure, makeFakeThread, runBlock } from './fakes';
 
@@ -52,4 +53,20 @@ test('set-drum passes on a signal from its mouth, like a break', () => {
 
   expect(runBlock(setDrum, thread, { drum: 'kick' })).toBe('break');
   expect(thread.happened.at(-1)).toBe('pitches play pitches');
+});
+
+test('play-noise asks music to play that noise, the way it plays a drum', () => {
+  const thread = makeFakeThread();
+
+  runBlock(playNoise, thread, { noise: 'pink-noise' });
+
+  expect(thread.happened).toEqual(['play drums.pink-noise']);
+});
+
+test('play-noise with a drum name instead of a noise stops the thread with a kind error', () => {
+  const thread = makeFakeThread();
+
+  expect(() => runBlock(playNoise, thread, { noise: 'kick' })).toThrow(
+    new FakeFailure('unknownDrum', { name: 'kick' }),
+  );
 });

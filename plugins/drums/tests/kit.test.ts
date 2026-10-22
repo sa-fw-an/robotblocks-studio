@@ -4,7 +4,7 @@ import { startDrums } from './start-drums';
 
 const drumSlotType = contents.slotTypes?.[0];
 
-test('starting adds the full kit to the sound service as synths, with no sample files', async () => {
+test('starting adds the full kit and the noises to the sound service as synths, with no samples', async () => {
   const { record } = await startDrums();
 
   expect(record.registered.map((instrument) => instrument.name)).toEqual([
@@ -31,6 +31,9 @@ test('starting adds the full kit to the sound service as synths, with no sample 
     'drums.splash',
     'drums.bubbles',
     'drums.raindrop',
+    'drums.white-noise',
+    'drums.pink-noise',
+    'drums.brown-noise',
   ]);
   for (const instrument of record.registered) expect(instrument.source.kind).toBe('synth');
 });
@@ -41,6 +44,14 @@ test('before Play, the drums typed into drum slots are loaded with sound.load()'
   await contents.run?.prepare?.(kernel.apiFor('drums'));
 
   expect(record.loads).toEqual([['drums.snare', 'drums.clang']]);
+});
+
+test('before Play, the noises picked in dropdown slots are loaded too, and other dropdown values are not', async () => {
+  const { kernel, record } = await startDrums(['kick'], ['brown-noise', 'letter']);
+
+  await contents.run?.prepare?.(kernel.apiFor('drums'));
+
+  expect(record.loads).toEqual([['drums.kick', 'drums.brown-noise']]);
 });
 
 test('a drum slot value the kit lacks is not loaded', async () => {

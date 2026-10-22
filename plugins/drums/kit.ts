@@ -41,20 +41,27 @@ export const EFFECTS: readonly KitSound[] = [
 /** Every sound a `drums.drum` slot can name: drums, then bells, then sound effects. */
 export const KIT: readonly KitSound[] = [...DRUMS, ...BELLS, ...EFFECTS];
 
+// Noise has no pitch, so its hz is never used.
+export const NOISES: readonly KitSound[] = [
+  { id: 'white-noise', synth: 'white-noise', hz: 0 },
+  { id: 'pink-noise', synth: 'pink-noise', hz: 0 },
+  { id: 'brown-noise', synth: 'brown-noise', hz: 0 },
+];
+
 /** The sound's full instrument name in the `sound` service, like `drums.kick`. */
 export function instrumentName(sound: KitSound): string {
   return `drums.${sound.id}`;
 }
 
-/** Finds the kit sound a slot value names, or undefined when it names none. */
-export function findKitSound(value: PlainValue): KitSound | undefined {
-  return KIT.find((sound) => sound.id === value);
+/** Finds the sound a slot value names in `sounds`, or undefined when it names none. */
+export function findKitSound(value: PlainValue, sounds = KIT): KitSound | undefined {
+  return sounds.find((sound) => sound.id === value);
 }
 
-// A drum slot also takes a Value block, so a bad name can only be caught when the block runs.
-/** The instrument name of the kit sound a block's slot names. Stops the thread kindly when it names none. */
-export function findInstrument(ctx: BlockCtx, value: Value): string {
-  const sound = findKitSound(value);
+// A slot also takes a Value block, so a bad name can only be caught when the block runs.
+/** The instrument name of the sound a block's slot names. Stops the thread kindly when it names none. */
+export function findInstrument(ctx: BlockCtx, value: Value, sounds = KIT): string {
+  const sound = findKitSound(value, sounds);
   if (sound === undefined) {
     const name = typeof value === 'string' ? value : JSON.stringify(value);
     ctx.fail('unknownDrum', { name });

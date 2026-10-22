@@ -7,10 +7,12 @@ sample files ship yet).
 
 | Palette | Blocks |
 |---|---|
-| Drum | `play-drum`, `set-drum` (Holder), `play-effect` |
+| Drum | `play-drum`, `set-drum` (Holder), `play-effect`, `play-noise` |
 
-- `play-drum` and `play-effect` ask `music` to add the sound to the note being built. Outside a
-  note it plays as a 1/4 note (a "belongs inside a note" hint shows).
+- `play-drum`, `play-effect` and `play-noise` ask `music` to add the sound to the note being
+  built. Outside a note it plays as a 1/4 note (a "belongs inside a note" hint shows).
+- `play-noise` has a dropdown slot `noise`: `white-noise`, `pink-noise` or `brown-noise`. Noise
+  lasts the whole length of the note.
 - `set-drum` makes every pitch inside its mouth play the drum instead, then puts back what was
   there before.
 
@@ -22,6 +24,8 @@ Each sound is added to the `sound` service in `start`, by full name, like `drums
 - Bells: `hi-hat`, `ride-bell`, `cow-bell`, `triangle-bell`, `finger-cymbals`, `chime`, `gong`.
 - Sound effects: `clang`, `crash`, `bottle`, `clap`, `slap`, `splash`, `bubbles`, `raindrop`.
 - v3's animal sounds (cat, cricket, dog, duck) are left out: synths can't make them well.
+- Noises, for `play-noise`: `white-noise`, `pink-noise`, `brown-noise`. They are added as
+  `drums.white-noise` and so on, but a `drums.drum` slot can't name them.
 
 ## Slot types
 
@@ -36,7 +40,8 @@ Each sound is added to the `sound` service in `start`, by full name, like `drums
 
 ## Run hooks
 
-- `prepare`: loads every kit sound typed into a `drums.drum` slot, with `sound.load()`.
+- `prepare`: loads every kit sound typed into a `drums.drum` slot, and every noise picked in a
+  dropdown slot, with `sound.load()`.
 
 ## Services it gives
 
