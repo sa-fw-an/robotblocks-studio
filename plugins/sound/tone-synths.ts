@@ -12,7 +12,7 @@ import type { InputNode } from 'tone';
 import type { SynthName } from './services';
 import { RELEASE_SECONDS } from './sound-output';
 import type { VoiceRequest } from './sound-output';
-import { makeToneEffect } from './tone-effects';
+import { makePanners, makeToneEffect } from './tone-effects';
 import type { ToneEffect } from './tone-effects';
 
 // Vibrato depth 100 wobbles the pitch a semitone up and down.
@@ -86,10 +86,13 @@ function triggerPitched(synth: PitchedSynth, request: VoiceRequest): void {
   synth.frequency.exponentialRampToValueAtTime(hz, at + glide.seconds);
 }
 
-/** Starts one voice at its clock time, through its effects in order, into `output`. */
+/** Starts one voice at its clock time, through its effects in order and then its pan, into `output`. */
 export function startToneVoice(request: VoiceRequest, output: InputNode): ToneVoice {
   const { synth: name, at, length, loudness } = request;
-  const effects = (request.effects ?? []).map((effect) => makeToneEffect(effect, at));
+  const effects = [
+    ...(request.effects ?? []).map((effect) => makeToneEffect(effect, at)),
+    ...makePanners(request.pan),
+  ];
   if (isNoise(name)) {
     const noise = makeNoise(name).chain(...effects, output);
     noise.triggerAttackRelease(length, at, loudness);
