@@ -179,6 +179,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  /* The middle's square reaches over the inner ring's corners; only its box and OK take presses. */
+  pointer-events: none;
+}
+
+.rbs-wheel-middle form {
+  pointer-events: auto;
 }
 
 /* In the middle, the box sits above OK, both centred in the hub. */
