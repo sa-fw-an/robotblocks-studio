@@ -8,13 +8,18 @@ import { BUILD_FILE_PATTERNS, MEDIA_FILE } from './checks/build-files.ts';
 import { entryWithoutPlugins } from './checks/entry-without-plugins.ts';
 
 const PLUGIN_MAIN = /\/plugins\/([^/]+)\/main\.ts$/;
+const EXAMPLE_FILE = /\/apps\/studio\/examples\/([^/]+)\.json\?raw$/;
 const MAX_LISTED_FILE_BYTES = 20 * 1024 * 1024;
 const SOUND_FILE = /\.(wav|mp3|ogg|m4a|flac)$/;
 
-// Plugin code goes to assets/plugins/, so the service worker can tell it from the shell (10 §3.3).
+// Plugin code and examples get their own folders, so the service worker can tell them from the shell (10 §3.3).
 function chunkFileName(chunk: Rolldown.PreRenderedChunk): string {
-  const plugin = PLUGIN_MAIN.exec(chunk.facadeModuleId ?? '')?.[1];
-  return plugin === undefined ? 'assets/[name]-[hash].js' : `assets/plugins/${plugin}-[hash].js`;
+  const moduleId = chunk.facadeModuleId ?? '';
+  const plugin = PLUGIN_MAIN.exec(moduleId)?.[1];
+  if (plugin !== undefined) return `assets/plugins/${plugin}-[hash].js`;
+  const example = EXAMPLE_FILE.exec(moduleId)?.[1];
+  if (example !== undefined) return `assets/examples/${example}-[hash].js`;
+  return 'assets/[name]-[hash].js';
 }
 
 function assetFileName(asset: Rolldown.PreRenderedAsset): string {

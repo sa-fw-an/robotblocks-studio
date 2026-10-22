@@ -1,17 +1,9 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { chooseProjectAction, expectSettingsClosed, openApp } from './app-page';
+import { expectSettingsClosed, openApp, openExample } from './app-page';
 import { countDrawnPixels, readRecording, recordSoundAndDrawing } from './stage-page';
 
 const PHONE = { width: 390, height: 844 };
-
-// Picks an example and waits until it is open and the dialogs have gone.
-async function openExample(page: Page, title: string): Promise<void> {
-  await chooseProjectAction(page, 'Examples…');
-  const examples = page.getByRole('dialog', { name: 'Examples' });
-  await examples.getByRole('button', { name: title, exact: true }).click();
-  await expect(page.locator('.rbs-title-name')).toHaveText(title);
-}
 
 async function expectDialogsClosed(page: Page): Promise<void> {
   await expect(page.getByRole('dialog', { name: 'Examples' })).toHaveCount(0);
