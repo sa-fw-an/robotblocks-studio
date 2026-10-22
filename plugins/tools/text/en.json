@@ -1,0 +1,7 @@
+{
+  "title": "Tools",
+  "description": "The Tools palette, where tools like the Music Keyboard keep their blocks.",
+  "palettes": {
+    "tools": "Tools"
+  }
+}
