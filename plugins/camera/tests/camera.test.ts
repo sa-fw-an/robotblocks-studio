@@ -1,0 +1,94 @@
+import type { BlockCtx, BlockDefinition } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import cameraBlock from '../blocks/camera';
+import stopCameraBlock from '../blocks/stop-camera';
+import videoBlock from '../blocks/video';
+import type { Camera } from '../camera';
+import { makeFakeDevices, startCamera } from './start-camera';
+
+const USES_CAMERA = { b1: { name: 'camera.camera' } };
+
+// The camera blocks use only `ctx.service`, so the rest of the ctx is left out.
+function runWithCamera(block: BlockDefinition, camera: Camera): unknown {
+  const ctx = { service: () => camera } as unknown as BlockCtx;
+  if (block.shape === 'start' || block.run === undefined)
+    throw new Error(`${block.name} has no run`);
+  return block.run(ctx, {});
+}
+
+async function openCamera() {
+  const fake = makeFakeDevices();
+  const world = await startCamera(fake.devices, USES_CAMERA);
+  const prepared = world.prepare(false);
+  fake.allow();
+  await prepared;
+  return { ...world, events: fake.events };
+}
+
+test('Play asks for the camera when the project uses a camera block, and camera gives a picture', async () => {
+  const world = await openCamera();
+
+  expect(world.events).toEqual(['asked']);
+  expect(runWithCamera(cameraBlock, world.camera)).toEqual({
+    picture: 'data:image/jpeg;base64,AAAA',
+  });
+  expect(runWithCamera(videoBlock, world.camera)).toEqual({
+    picture: 'data:image/jpeg;base64,AAAA',
+  });
+});
+
+test('a closed camera gives no picture', async () => {
+  const world = await startCamera(makeFakeDevices().devices);
+
+  expect(runWithCamera(cameraBlock, world.camera)).toEqual({ picture: '' });
+});
+
+test('a project without camera blocks, or a headless run, never asks', async () => {
+  const fake = makeFakeDevices();
+  const world = await startCamera(fake.devices, { b1: { name: 'logic.start' } });
+  await world.prepare(false);
+  const headless = await startCamera(fake.devices, USES_CAMERA);
+  await headless.prepare(true);
+
+  expect(fake.events).toEqual([]);
+});
+
+test('a refused camera gives one warning and empty pictures', async () => {
+  const world = await startCamera(makeFakeDevices(false).devices, USES_CAMERA);
+
+  await world.prepare(false);
+
+  expect(world.announced).toEqual(['camera.refused']);
+  expect(runWithCamera(cameraBlock, world.camera)).toEqual({ picture: '' });
+});
+
+test('stop camera and Stop let go of the camera', async () => {
+  const world = await openCamera();
+  runWithCamera(stopCameraBlock, world.camera);
+  expect(world.events).toEqual(['asked', 'track stopped', 'video closed']);
+
+  const again = await openCamera();
+  again.pressStop();
+  expect(again.events).toEqual(['asked', 'track stopped', 'video closed']);
+});
+
+test('"stop() lets go": turning the plugin off lets go of the camera', async () => {
+  const world = await openCamera();
+
+  world.kernel.stopPlugins();
+
+  expect(world.events).toEqual(['asked', 'track stopped', 'video closed']);
+});
+
+test('a camera allowed after Stop is let go at once', async () => {
+  const fake = makeFakeDevices();
+  const world = await startCamera(fake.devices, USES_CAMERA);
+  const prepared = world.prepare(false);
+
+  world.pressStop();
+  fake.allow();
+  await prepared;
+
+  expect(fake.events).toEqual(['asked', 'track stopped']);
+  expect(runWithCamera(cameraBlock, world.camera)).toEqual({ picture: '' });
+});

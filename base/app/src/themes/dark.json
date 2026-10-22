@@ -115,6 +115,11 @@
       "fill": "#3949AB",
       "stroke": "#283593",
       "highlight": "#283593"
+    },
+    "camera.camera": {
+      "fill": "#3949AB",
+      "stroke": "#283593",
+      "highlight": "#283593"
     }
   }
 }
