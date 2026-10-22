@@ -3,7 +3,8 @@ import { createTestClock } from '@rbs/engine';
 import type { TestClock } from '@rbs/engine';
 import type { CatalogEntry } from '@rbs/kernel';
 import { defineBlock, definePlugin, PLUGIN_API_VERSION } from '@rbs/plugin-api';
-import type { PlainValue, PluginContents, SentMessage } from '@rbs/plugin-api';
+import type { PlainObject, PlainValue, PluginContents, SentMessage } from '@rbs/plugin-api';
+import type { SoundService } from '../../../plugins/sound/services';
 import { catalog } from '../src/catalog';
 import { startBase } from '../src/start-base';
 import type { Base } from '../src/start-base';
@@ -28,16 +29,46 @@ export function makeTestPlugin(
   return { info, load: () => Promise.resolve(contents) };
 }
 
-// The real Kernel, Program and Engine, with the real plugins, on the test clock.
+const quietSoundService: SoundService = {
+  registerInstrument: () => undefined,
+  listInstruments: () => [],
+  load: () => Promise.resolve({ failed: [] }),
+  play: () => undefined,
+  hit: () => undefined,
+  setMasterVolume: () => undefined,
+  silence: () => undefined,
+};
+
+const quietSound = definePlugin({
+  start(api) {
+    api.services.provide('sound', quietSoundService);
+  },
+});
+
+// The real sound plugin needs a browser's audio, so these tests use one that plays nothing.
+const testCatalog: CatalogEntry[] = catalog.map((entry) =>
+  entry.info.name === 'sound' ? { ...entry, load: () => Promise.resolve(quietSound) } : entry,
+);
+
+// Settings from outside the project: the preset's, grouped by owner, and the user's, by full name.
+type TestSettings = {
+  presetSettings?: Record<string, PlainObject>;
+  userValues?: Record<string, PlainValue>;
+};
+
+// The real Kernel, Program and Engine, with the real plugins but a quiet sound, on the test clock.
 export async function startTestBase(
   chosen: string[],
   extraPlugins: CatalogEntry[] = [],
+  settings: TestSettings = {},
 ): Promise<TestBase> {
   const clock = createTestClock();
   const errors: Error[] = [];
   const base = await startBase({
-    catalog: [...catalog, ...extraPlugins],
+    catalog: [...testCatalog, ...extraPlugins],
     chosen,
+    presetSettings: settings.presetSettings ?? {},
+    readUserValues: () => settings.userValues ?? {},
     clock,
     timer: clock,
     reportError: (error) => errors.push(error),

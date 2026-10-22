@@ -84,6 +84,8 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   const base = await startBase({
     catalog,
     chosen: CHOSEN_PLUGINS,
+    presetSettings: {},
+    readUserValues: () => started.parts?.userSettings.read() ?? {},
     clock: baseClock,
     timer: makeAppTimer(() => started.parts?.editorState.feedback.showDueHighlights()),
     reportError: (error) => {

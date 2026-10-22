@@ -93,6 +93,8 @@ async function startPage(): Promise<void> {
   const base = await startBase({
     catalog,
     chosen: ['logic'],
+    presetSettings: {},
+    readUserValues: () => ({}),
     clock: baseClock,
     timer: makeWorkerTimer(),
     reportError: (error) => {
