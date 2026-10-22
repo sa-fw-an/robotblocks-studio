@@ -99,7 +99,7 @@ export type MusicThreadMemory = {
   // Notes inside a `tie` wait here, so notes of the same pitch can join before they are booked.
   tied: PlannedNote[] | null;
   beatHooks: BeatHook[];
-  // From the Step 4 rhythm, ornament and tone Holders. Each is only for the blocks inside its Holder.
+  // From the rhythm, ornament and tone Holders. Each is only for the blocks inside its Holder.
   swing: Swing | null;
   skip: { every: number; count: number } | null;
   // How many times each note plays, from `duplicate`.
