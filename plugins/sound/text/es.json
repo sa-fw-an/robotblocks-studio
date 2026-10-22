@@ -1,0 +1,60 @@
+{
+  "title": "Sonido",
+  "description": "Instrumentos y sintetizadores que suenan en el momento exacto, a tiempo con el programa.",
+  "hint": "Sonido",
+  "hints": {
+    "loading": "Cargando sonidos…",
+    "tapToTurnOn": "Toca para encender el sonido",
+    "pausedByDevice": "El sonido se pausó. Toca para volver a encenderlo."
+  },
+  "picker": {
+    "label": "Instrumento",
+    "families": "Tipo de instrumento",
+    "instruments": "Instrumento"
+  },
+  "families": {
+    "keys": "teclados",
+    "bowed": "cuerdas frotadas",
+    "plucked": "cuerdas pulsadas",
+    "wind": "viento",
+    "percussion": "percusión",
+    "electronic": "electrónicos",
+    "more": "más"
+  },
+  "instruments": {
+    "electronic-synth": "sintetizador electrónico",
+    "piano": "piano",
+    "harmonium": "armonio",
+    "celeste": "celesta",
+    "violin": "violín",
+    "viola": "viola",
+    "cello": "violonchelo",
+    "double-bass": "contrabajo",
+    "guitar": "guitarra",
+    "acoustic-guitar": "guitarra acústica",
+    "electric-guitar": "guitarra eléctrica",
+    "bass": "bajo",
+    "banjo": "banjo",
+    "mandolin": "mandolina",
+    "sitar": "sitar",
+    "koto": "koto",
+    "dulcimer": "dulcémele",
+    "flute": "flauta",
+    "clarinet": "clarinete",
+    "saxophone": "saxofón",
+    "oboe": "oboe",
+    "bassoon": "fagot",
+    "trumpet": "trompeta",
+    "trombone": "trombón",
+    "tuba": "tuba",
+    "xylophone": "xilófono",
+    "vibraphone": "vibráfono",
+    "sine": "senoidal",
+    "square": "cuadrada",
+    "triangle": "triangular",
+    "sawtooth": "diente de sierra",
+    "am": "sintetizador AM",
+    "fm": "sintetizador FM",
+    "duo": "sintetizador dúo"
+  }
+}
