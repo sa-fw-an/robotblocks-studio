@@ -27,6 +27,8 @@ Each start block is one turtle of the ensemble, named by its start block's name.
 - Optional `turtle`: the turtle blocks read and move turtles through the `turtle` service. With
   the turtle plugin off they stop with a kind error.
 - Optional `data`: `thread-heap` reads another turtle's heap through the `data` service.
+- Optional `stage`: the turtle service draws through the calling block's ctx, so ensemble must be
+  allowed to reach the stage when it moves another turtle.
 
 ## Services it gives
 
