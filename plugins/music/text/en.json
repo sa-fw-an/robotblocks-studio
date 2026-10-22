@@ -214,7 +214,7 @@
   },
   "beat-count": {
     "label": "beat count",
-    "help": "The number of the current beat in the bar, like 1, 2, 3 or 4."
+    "help": "The beat of the bar this turtle is on, like 1, 2, 3 or 4. Halfway through beat 2 it is 5/2."
   },
   "notes-played": {
     "label": "notes played",
@@ -828,14 +828,14 @@
       "beat": "beat",
       "action": "do"
     },
-    "help": "Runs the action at the start of this beat of every bar while this turtle plays, like beat 1."
+    "help": "Runs the action when one of this turtle's notes starts on this beat of the bar, like beat 1. A beat past the end of the bar, like 8 in 4/4, means every 8 beats."
   },
   "on-weak-beat": {
     "label": "on weak beat do",
     "slots": {
       "action": "action"
     },
-    "help": "Runs the action at the start of every beat except beat 1, and except beats an on strong beat block has picked."
+    "help": "Runs the action when one of this turtle's notes starts after beat 1 of the bar, but not on a strong beat. In 4/4, beats 1 and 3 are strong until an on strong beat picks others."
   },
   "tempo-for": {
     "label": "tempo for",

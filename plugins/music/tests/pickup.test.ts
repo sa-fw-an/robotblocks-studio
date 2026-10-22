@@ -36,7 +36,7 @@ test('"A pickup of 1/4 in 4/4 means the first note falls on beat 4 of bar 0": co
   const world = makeFakeWorld();
   runBlock(pickup, world, { length: QUARTER });
 
-  expect(countEachQuarter(world, 3)).toEqual([0, 1, 2]);
+  expect(countEachQuarter(world, 3)).toEqual([0, 1, 2].map((count) => makeFraction(count, 1)));
 });
 
 test('"Each thread counts beats and bars exactly, as fractions, starting after the pickup"', () => {

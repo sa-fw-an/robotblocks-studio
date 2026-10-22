@@ -26,24 +26,21 @@ function findActionStack(ctx: BlockCtx, name: string): BlockId | undefined {
   return found?.id;
 }
 
-// The beat of the bar a strong-beat hook waits for, or 0 for every other hook.
-function strongBeatOf(hook: BeatHook): number {
-  return hook.every === 'strong-beat' ? hook.beat : 0;
+// v3 keeps one action per kind of hook (one per beat for strong beats); a new one replaces it. Every-beat hooks add up.
+function replaces(newHook: BeatHook, oldHook: BeatHook): boolean {
+  if (newHook.every !== oldHook.every) return false;
+  if (newHook.every === 'beat') return newHook.action === oldHook.action;
+  if (newHook.every === 'strong-beat' && oldHook.every === 'strong-beat') {
+    return newHook.beat === oldHook.beat;
+  }
+  return true;
 }
 
-function isSameHook(first: BeatHook, second: BeatHook): boolean {
-  return (
-    first.every === second.every &&
-    first.action === second.action &&
-    strongBeatOf(first) === strongBeatOf(second)
-  );
-}
-
-/** Records a beat hook in this thread's music memory. Setting the same one twice keeps one (11 §5.5). */
+/** Records a beat hook in this thread's music memory, in place of one it replaces (11 §5.5). */
 export function addBeatHook(ctx: BlockCtx, hook: BeatHook): void {
   if (findActionStack(ctx, hook.action) === undefined) ctx.fail('noAction', { name: hook.action });
-  const hooks = ctx.memory(musicMemory).beatHooks;
-  if (!hooks.some((other) => isSameHook(other, hook))) hooks.push(hook);
+  const thread = ctx.memory(musicMemory);
+  thread.beatHooks = [...thread.beatHooks.filter((other) => !replaces(hook, other)), hook];
 }
 
 function isBefore(first: Fraction, second: Fraction): boolean {
@@ -59,37 +56,74 @@ function firstBeatFrom(place: Fraction, pickup: Fraction, beatValue: Fraction): 
   return Math.ceil(beats.top / beats.bottom);
 }
 
-/** A beat that starts inside a note: its run time, and its beat of the bar (0 in the pickup). */
-type Beat = { time: number; beatOfBar: number };
-
 // Every beat that starts inside the note, counted exactly from the end of the pickup (07 §7).
-function beatsInside(note: NoteSpan, pickup: Fraction): Beat[] {
+function beatTimesInside(note: NoteSpan, pickup: Fraction): number[] {
   const { beatValue } = note.meter;
-  const beats: Beat[] = [];
+  const times: number[] = [];
   for (let beat = firstBeatFrom(note.before, pickup, beatValue); ; beat++) {
     const place = addFractions(pickup, multiplyFractions(makeFraction(beat, 1), beatValue));
-    if (!isBefore(place, note.after)) return beats;
-    beats.push({
-      time: secondsAt(note.stretch, place),
-      beatOfBar: beatOfBar(place, pickup, note.meter),
-    });
+    if (!isBefore(place, note.after)) return times;
+    times.push(secondsAt(note.stretch, place));
   }
 }
 
-// As in v3, a weak beat is any beat but the first of the bar that has no strong-beat hook of its own.
-function hookTimes(hook: BeatHook, note: NoteSpan, beats: Beat[], strongBeats: number[]) {
-  switch (hook.every) {
-    case 'note':
-      return [secondsAt(note.stretch, note.before)];
-    case 'beat':
-      return beats.map((beat) => beat.time);
-    case 'strong-beat':
-      return beats.filter((beat) => beat.beatOfBar === hook.beat).map((beat) => beat.time);
-    case 'weak-beat':
-      return beats
-        .filter((beat) => beat.beatOfBar > 1 && !strongBeats.includes(beat.beatOfBar))
-        .map((beat) => beat.time);
+// v3's strong beats before any on-strong-beat runs, from its set meter (v3 MeterActions.js setMeter).
+const DEFAULT_STRONG_BEATS: Record<string, number[]> = {
+  '4/4': [1, 3],
+  '2/4': [1],
+  '3/4': [1],
+  '6/8': [1, 4],
+};
+
+function strongBeatsOf(thread: MusicThreadMemory): number[] {
+  const hookBeats = thread.beatHooks.flatMap((hook) =>
+    hook.every === 'strong-beat' ? [hook.beat] : [],
+  );
+  if (hookBeats.length > 0 || thread.meter === null) return hookBeats;
+  const { beatsPerBar, beatValue } = thread.meter;
+  const meter = `${String(beatsPerBar)}/${String(beatValue.bottom / beatValue.top)}`;
+  return DEFAULT_STRONG_BEATS[meter] ?? [];
+}
+
+function isWholeNumber(fraction: Fraction, wholeNumber: number): boolean {
+  return fraction.top === wholeNumber * fraction.bottom;
+}
+
+// As in v3, strong and weak beats are checked only where a note starts, which may be part way through a beat.
+function startsOnHook(hook: BeatHook, note: NoteSpan, start: NoteStart): boolean {
+  if (start.beatOfBar.top === 0) return false;
+  if (hook.every === 'weak-beat') {
+    const isAfterFirstBeat = isBefore(makeFraction(1, 1), start.beatOfBar);
+    return (
+      isAfterFirstBeat && !start.strongBeats.some((beat) => isWholeNumber(start.beatOfBar, beat))
+    );
   }
+  if (hook.every !== 'strong-beat') return false;
+  // A strong beat past the end of the bar means every so many beats, counted from the first beat (v3 factorList).
+  if (hook.beat > note.meter.beatsPerBar) {
+    const beatNumber = addFractions(start.beatsAfterPickup, makeFraction(1, 1));
+    return beatNumber.bottom === 1 && beatNumber.top % hook.beat === 0;
+  }
+  return isWholeNumber(start.beatOfBar, hook.beat);
+}
+
+/** Where a note starts: its beat of the bar (0 in the pickup), the beats since the pickup, and the strong beats then. */
+type NoteStart = { beatOfBar: Fraction; beatsAfterPickup: Fraction; strongBeats: number[] };
+
+function hookTimes(hook: BeatHook, note: NoteSpan, start: NoteStart, pickup: Fraction): number[] {
+  const startTime = secondsAt(note.stretch, note.before);
+  if (hook.every === 'beat') return beatTimesInside(note, pickup);
+  if (hook.every === 'note') return [startTime];
+  return startsOnHook(hook, note, start) ? [startTime] : [];
+}
+
+function noteStartOf(thread: MusicThreadMemory, note: NoteSpan): NoteStart {
+  const sincePickup = subtractFractions(note.before, thread.pickup);
+  return {
+    beatOfBar: beatOfBar(note.before, thread.pickup, note.meter),
+    beatsAfterPickup: divideFractions(sincePickup, note.meter.beatValue),
+    strongBeats: strongBeatsOf(thread),
+  };
 }
 
 /** The helper threads this thread's beat hooks start while a note plays, earliest first (11 §5.5). */
@@ -99,13 +133,12 @@ export function findHelperStarts(
   note: NoteSpan,
 ): HelperStart[] {
   if (thread.beatHooks.length === 0) return [];
-  const beats = beatsInside(note, thread.pickup);
-  const strongBeats = thread.beatHooks.map(strongBeatOf);
+  const start = noteStartOf(thread, note);
   const starts: HelperStart[] = [];
   for (const hook of thread.beatHooks) {
     const stack = findActionStack(ctx, hook.action);
     if (stack === undefined) continue;
-    for (const time of hookTimes(hook, note, beats, strongBeats)) starts.push({ time, stack });
+    for (const time of hookTimes(hook, note, start, thread.pickup)) starts.push({ time, stack });
   }
   return starts.toSorted((first, second) => first.time - second.time);
 }

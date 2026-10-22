@@ -64,9 +64,9 @@ test('golden timing: on strong beat 2 in 3/4 starts its action at exactly beats 
   expect(printTimes(messages)).toEqual([(1 * 2) / 3, (4 * 2) / 3]);
 });
 
-test('golden timing: on weak beat starts its action at exactly beats 2, 3 and 4 of a 4/4 bar', async () => {
+test('golden timing: on weak beat starts its action at exactly the notes on beats 2, 3 and 4 of a 4/4 bar', async () => {
   const { messages } = await runStacks(
-    [[block('music.on-weak-beat', { action: 'tick' }), noteOf('1')]],
+    [[block('music.on-weak-beat', { action: 'tick' }), ...times(4, noteOf('1/4'))]],
     { tick: PRINT_ACTION('tick') },
   );
 
