@@ -17,6 +17,7 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
     messages: { send: (name) => sent.push(name), on: () => undefined },
     settings: { read: (setting) => (setup.settings?.[setting.name] ?? setting.default) as never },
     text: { find: (key) => key },
+    announce: () => undefined,
     program: { read: () => ({}) as never, apply: () => undefined, findSlotValues: () => [] },
     engine: { trigger: () => undefined, holdRunUntil: () => Promise.resolve() },
     time: {

@@ -97,6 +97,8 @@ async function startPage(): Promise<void> {
     readUserValues: () => ({}),
     clock: baseClock,
     timer: makeWorkerTimer(),
+    // This test page has no live regions, so what plugins announce goes nowhere.
+    announce: () => undefined,
     reportError: (error) => {
       window.reportError(error);
     },

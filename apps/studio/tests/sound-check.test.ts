@@ -31,6 +31,7 @@ test('the sound check books a steady beat from two threads at exact run times', 
     readUserValues: () => ({}),
     clock,
     timer: clock,
+    announce: () => undefined,
     reportError: (error) => {
       throw error;
     },

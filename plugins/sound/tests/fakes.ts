@@ -128,6 +128,7 @@ export function makeFakeApi(clock: { now: number }, slotValues: PlainValue[] = [
     messages: { send: () => undefined, on: () => undefined },
     settings: { read: (setting) => setting.default },
     text: { find: (key) => key },
+    announce: () => undefined,
     program: { read: notInTheseTests, apply: notInTheseTests, findSlotValues: () => slotValues },
     engine,
     time: { ...makeFakeTime(clock, 0), provideClock: (given) => clocks.push(given) },

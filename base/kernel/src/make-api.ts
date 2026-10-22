@@ -22,6 +22,8 @@ export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time'> & {
   readSetting(fullName: string, setting: SettingDefinition): PlainValue;
   /** The words for a full text key, like `logic.title`, in the current language (09 §9). */
   findText(fullKey: string): string;
+  /** Says words out loud through the app's one screen-reader announcer (09 §13.1). */
+  announce(words: string, loudness?: 'polite' | 'assertive'): void;
 };
 
 /** A plugin whose `main.ts` has downloaded. `isStarting` is true only while its `start` runs. */
@@ -119,5 +121,8 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
     program: parts.base.program,
     engine: parts.base.engine,
     time: parts.base.time,
+    announce: (key, loudness) => {
+      parts.base.announce(parts.base.findText(`${plugin.info.name}.${key}`), loudness);
+    },
   };
 }
