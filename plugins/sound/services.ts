@@ -9,7 +9,12 @@ export type SynthName =
   | 'duo'
   | 'membrane'
   | 'metal'
-  | 'noise';
+  // A short burst of noise, like a snare's rattle.
+  | 'noise'
+  // Noise that lasts the whole length of the sound, for the `play-noise` block (11 §5.6).
+  | 'white-noise'
+  | 'pink-noise'
+  | 'brown-noise';
 
 /** Where an instrument's sound comes from (07 §9.1, §10.3). */
 export type InstrumentSource =
