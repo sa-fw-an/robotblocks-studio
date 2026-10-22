@@ -1,6 +1,6 @@
 /* Tool windows. Colours come only from the theme's CSS variables (09 §8). */
 
-/* The floating windows' layer covers the window's middle; only the windows themselves take presses. */
+/* The floating windows' layer covers the workspace, so maximize fills it; only the windows take presses (09 §6.2). */
 .rbs-tool-layer {
   position: absolute;
   inset: 0;
@@ -29,7 +29,7 @@
   box-shadow: var(--rbs-shadow);
 }
 
-/* Maximize fills the window's middle (09 §6.2). */
+/* Maximize fills the workspace (09 §6.2). */
 .rbs-tool-window[data-mode='floating'][data-maximized] {
   inset: 0;
 }

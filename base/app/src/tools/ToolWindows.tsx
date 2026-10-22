@@ -84,7 +84,7 @@ function useToolFrames(parts: ToolParts, isDockedSpace: boolean): ReactNode[] {
   });
 }
 
-/** The floating tool windows, over the palette bar, workspace and side panels; on a phone, the sheets (09 §6.1). */
+/** The floating tool windows, over the workspace; on a phone, the sheets over every tab (09 §6.1). */
 export function FloatingTools({ parts }: { parts: ToolParts }): ReactNode {
   return <div className="rbs-tool-layer">{useToolFrames(parts, false)}</div>;
 }

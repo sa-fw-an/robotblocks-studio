@@ -73,6 +73,7 @@ export function WindowMiddle({
           parts={parts}
           userSettings={userSettings}
         />
+        <FloatingTools parts={toolParts} />
       </main>
       <SidePanels
         pieces={listPieces(registry, 'side.panels')}
@@ -80,7 +81,6 @@ export function WindowMiddle({
         phoneStatusBar={phoneStatusBar}
       />
       <DockedTools parts={toolParts} />
-      <FloatingTools parts={toolParts} />
     </div>
   );
 }
