@@ -4,7 +4,7 @@ import { startDrums } from './start-drums';
 
 const drumSlotType = contents.slotTypes?.[0];
 
-test('starting adds every kit sound to the sound service as a synth, with no sample files', async () => {
+test('starting adds the full kit to the sound service as synths, with no sample files', async () => {
   const { record } = await startDrums();
 
   expect(record.registered.map((instrument) => instrument.name)).toEqual([
@@ -12,10 +12,23 @@ test('starting adds every kit sound to the sound service as a synth, with no sam
     'drums.snare',
     'drums.tom',
     'drums.floor-tom',
+    'drums.bass-drum',
+    'drums.cup-drum',
+    'drums.darbuka-drum',
+    'drums.taiko',
     'drums.hi-hat',
     'drums.ride-bell',
     'drums.cow-bell',
+    'drums.triangle-bell',
+    'drums.finger-cymbals',
+    'drums.chime',
+    'drums.gong',
     'drums.clang',
+    'drums.crash',
+    'drums.bottle',
+    'drums.clap',
+    'drums.slap',
+    'drums.splash',
     'drums.bubbles',
     'drums.raindrop',
   ]);
@@ -45,4 +58,13 @@ test('typed text in a drum slot is read as a kit sound, or not at all', () => {
 
 test('a drum slot shows its value as the drum id', () => {
   expect(drumSlotType?.toText('floor-tom')).toBe('floor-tom');
+});
+
+test('every kit sound released in v0.1.0 keeps its id', () => {
+  const releasedDrums = ['kick', 'snare', 'tom', 'floor-tom', 'hi-hat', 'ride-bell', 'cow-bell'];
+  const releasedEffects = ['clang', 'bubbles', 'raindrop'];
+
+  for (const id of [...releasedDrums, ...releasedEffects]) {
+    expect(drumSlotType?.fromText(id)).toBe(id);
+  }
 });

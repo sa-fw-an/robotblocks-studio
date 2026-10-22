@@ -1,7 +1,7 @@
 # drums plugin
 
-Drums and sound effects that play in time with the notes. The first release has a basic kit,
-made by Tone.js synths (no sample files ship yet).
+Drums and sound effects that play in time with the notes. The kit is made by Tone.js synths (no
+sample files ship yet).
 
 ## Blocks
 
@@ -18,13 +18,16 @@ made by Tone.js synths (no sample files ship yet).
 
 Each sound is added to the `sound` service in `start`, by full name, like `drums.kick`.
 
-- Drums: `kick`, `snare`, `tom`, `floor-tom`, `hi-hat`, `ride-bell`, `cow-bell`.
-- Sound effects: `clang`, `bubbles`, `raindrop`.
+- Drums: `kick`, `snare`, `tom`, `floor-tom`, `bass-drum`, `cup-drum`, `darbuka-drum`, `taiko`.
+- Bells: `hi-hat`, `ride-bell`, `cow-bell`, `triangle-bell`, `finger-cymbals`, `chime`, `gong`.
+- Sound effects: `clang`, `crash`, `bottle`, `clap`, `slap`, `splash`, `bubbles`, `raindrop`.
+- v3's animal sounds (cat, cricket, dog, duck) are left out: synths can't make them well.
 
 ## Slot types
 
-- `drums.drum` holds a kit sound's id as text, like `kick`. Its picker is a wheel of drums, or of
-  sound effects when the slot's `pickerOptions` is `{ list: 'effects' }`. Picking one plays it.
+- `drums.drum` holds a kit sound's id as text, like `kick`. Its picker is a wheel with drums or
+  bells on the inner ring, then the sounds of that family. When the slot's `pickerOptions` is
+  `{ list: 'effects' }`, it is one ring of sound effects instead. Picking a sound plays it.
 
 ## Needs
 
