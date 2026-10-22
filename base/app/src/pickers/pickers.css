@@ -17,6 +17,32 @@
   color: var(--ui-text);
 }
 
+/* On a phone the picker is a bottom sheet across the whole width (08 §13.2). It scrolls if it is taller or wider than the screen. */
+.rbs-picker-panel.is-sheet {
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: safe center;
+  max-height: 75dvh;
+  overflow: auto;
+  padding-block-end: max(12px, env(safe-area-inset-bottom));
+  border-width: 1px 0 0;
+  border-radius: 16px 16px 0 0;
+  transition:
+    opacity var(--motion-normal) var(--ease-out),
+    transform var(--motion-normal) var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.rbs-picker-backdrop:has(+ .is-sheet) {
+  background: color-mix(in srgb, var(--ui-text) 25%, transparent);
+}
+
 /* Touch targets are at least 44 px on screen (08 §13.1). */
 .rbs-picker-button {
   display: flex;
