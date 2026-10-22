@@ -10,6 +10,8 @@ import { findSlotValues } from './slot-values';
 import { writeProjectFile } from './write-project-file';
 
 const HISTORY_LIMIT = 200; // not final (05 §4.5)
+// One run's edits share one undo step with this label, "Changes made while running" (05 §4.4).
+const RUN_GROUP_LABEL = 'program.changesWhileRunning';
 
 export type Program = ProgramApi & {
   undo(): void;
@@ -26,6 +28,8 @@ export type Program = ProgramApi & {
   setModified(modified: string): void;
   // A rebuild hands over the new plugin set; the project and its undo history stay (03 §11.2).
   changeSetup(setup: ProgramSetup): void;
+  // The run stopped or finished: its next edits start a new undo step (05 §4.4).
+  closeRunGroup(): void;
 };
 
 type ProgramState = {
@@ -33,6 +37,8 @@ type ProgramState = {
   project: Project;
   undoSteps: EditStep[];
   redoSteps: EditStep[];
+  // True while the last undo step is the running program's group, still open for more of its edits.
+  isRunGroupOpen: boolean;
 };
 
 // Listeners hear this after the step is done, so an edit they make starts a new step (05 §5).
@@ -40,11 +46,25 @@ function sendChanged(state: ProgramState, step: EditStep, source: ChangeSource):
   state.setup.send('program.changed', describeStep(step, source));
 }
 
+// A running program's edits join its open group, so one undo takes them all back (05 §4.4).
+function addToHistory(state: ProgramState, step: EditStep): void {
+  const group = state.undoSteps.at(-1);
+  if (step.source === 'run' && state.isRunGroupOpen && group !== undefined) {
+    const joined = { ...group, changes: [...group.changes, ...step.changes], focus: step.focus };
+    state.undoSteps = [...state.undoSteps.slice(0, -1), joined];
+    return;
+  }
+  const kept = step.source === 'run' ? { ...step, label: RUN_GROUP_LABEL } : step;
+  state.undoSteps = [...state.undoSteps, kept].slice(-HISTORY_LIMIT);
+  // A user's edit closes the group; the program's next edit starts a new one.
+  state.isRunGroupOpen = step.source === 'run';
+}
+
 function applyNewStep(state: ProgramState, step: EditStep): void {
   if (isEmptyStep(step)) return;
   const savedStep = structuredClone(step);
   state.project = applyStep(state.project, savedStep, state.setup);
-  state.undoSteps = [...state.undoSteps, savedStep].slice(-HISTORY_LIMIT);
+  addToHistory(state, savedStep);
   state.redoSteps = [];
   sendChanged(state, savedStep, savedStep.source);
 }
@@ -62,6 +82,7 @@ function applyFromHistory(state: ProgramState, step: EditStep, source: ChangeSou
 }
 
 function undo(state: ProgramState): void {
+  state.isRunGroupOpen = false;
   const step = state.undoSteps.pop();
   if (step === undefined) return;
   state.redoSteps.push(step);
@@ -69,6 +90,7 @@ function undo(state: ProgramState): void {
 }
 
 function redo(state: ProgramState): void {
+  state.isRunGroupOpen = false;
   const step = state.redoSteps.pop();
   if (step === undefined) return;
   state.undoSteps.push(step);
@@ -80,8 +102,16 @@ function open(state: ProgramState, fileText: string): OpenProblem[] {
   state.project = opened.project;
   state.undoSteps = [];
   state.redoSteps = [];
+  state.isRunGroupOpen = false;
   state.setup.send('program.opened', { id: opened.project.id, problems: opened.problems });
   return opened.problems;
+}
+
+function changeSetup(state: ProgramState, newSetup: ProgramSetup): void {
+  // The old set's plugins stay listed, so a plugin turned off keeps its version (05 §9.2).
+  const plugins = listProjectPlugins(state.project, state.setup.plugins);
+  state.project = { ...state.project, plugins };
+  state.setup = newSetup;
 }
 
 export function createProgram(setup: ProgramSetup, firstProject: Project): Program {
@@ -90,6 +120,7 @@ export function createProgram(setup: ProgramSetup, firstProject: Project): Progr
     project: firstProject,
     undoSteps: [],
     redoSteps: [],
+    isRunGroupOpen: false,
   };
   return {
     read: () => state.project,
@@ -116,10 +147,10 @@ export function createProgram(setup: ProgramSetup, firstProject: Project): Progr
       state.project.modified = modified;
     },
     changeSetup: (newSetup) => {
-      // The old set's plugins stay listed, so a plugin turned off keeps its version (05 §9.2).
-      const plugins = listProjectPlugins(state.project, state.setup.plugins);
-      state.project = { ...state.project, plugins };
-      state.setup = newSetup;
+      changeSetup(state, newSetup);
+    },
+    closeRunGroup: () => {
+      state.isRunGroupOpen = false;
     },
   };
 }

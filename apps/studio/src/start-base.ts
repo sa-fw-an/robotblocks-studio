@@ -220,5 +220,11 @@ export async function startBase(setup: BaseSetup): Promise<Base> {
   kernel.messages.on('program.changed', () => {
     late.engine?.checkRunningBlocks();
   });
+  // A run's edits share one undo step until it stops or finishes (05 §4.4).
+  for (const ended of ['run.stopped', 'run.finished']) {
+    kernel.messages.on(ended, () => {
+      program.closeRunGroup();
+    });
+  }
   return joinEngine({ kernel, program, programSetup, late, setup });
 }
