@@ -6,7 +6,7 @@ import type { Project } from '@rbs/plugin-api';
 import type { ProjectSource } from '../project-source';
 import { makeMoveStore } from './access-state';
 import type { AccessParts, AccessState, MoveStore } from './access-state';
-import { mapPlaces } from './block-places';
+import { mapPlaces, sortStacks } from './block-places';
 import { findFirstBlock } from './block-tree';
 import type { Focus } from './block-tree';
 import { fillWords } from '../window/language-files';
@@ -26,10 +26,14 @@ const AccessContext = createContext<AccessContextValue | undefined>(undefined);
 function makeState(parts: AccessParts, project: Project, moveStore: MoveStore): AccessState {
   const findBlock = (fullName: string) => parts.lookUp(fullName)?.definition;
   const places = mapPlaces(project, findBlock);
+  const stackNumbers = new Map(
+    sortStacks(project.stacks).map((stack, index) => [stack.top, index + 1]),
+  );
   return {
     ...parts,
     project,
     places,
+    stackNumbers,
     moveStore,
     tree: { project, places, findBlock },
     reading: { project, findText: parts.findText, lookUp: parts.lookUp },

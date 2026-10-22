@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import type { SoundEffect } from '../services';
 import { makeTestSound, TONE } from './fakes';
 
 const OFFSET = 10;
@@ -45,6 +46,24 @@ test('a note carries its vibrato to the audio device', async () => {
   const vibrato = { depth: 20, rateHz: 5 };
   sound.play({ ...TONE, channel: 'a', hz: 440, at: 0, length: 1, vibrato });
   expect(events).toMatchObject([{ kind: 'start', vibrato }]);
+});
+
+test('a note carries its effects and its glide to the audio device', async () => {
+  const { sound, events } = await makeTestSound();
+  const effects: SoundEffect[] = [{ kind: 'distortion', amount: 40 }];
+  const glide = { fromHz: 392, seconds: 0.1 };
+  sound.play({ ...TONE, channel: 'a', hz: 440, at: 0, length: 1, effects, glide });
+  expect(events).toMatchObject([{ kind: 'start', effects, glide }]);
+});
+
+test('a note and a hit carry their pan to the audio device', async () => {
+  const { sound, events } = await makeTestSound();
+  sound.play({ ...TONE, channel: 'a', hz: 440, at: 0, length: 1, pan: -40 });
+  sound.hit({ ...TONE, channel: 'b', at: 0, length: 1, pan: 60 });
+  expect(events).toMatchObject([
+    { kind: 'start', pan: -40 },
+    { kind: 'start', pan: 60 },
+  ]);
 });
 
 test('"a sound shorter than about 10 ms sounds for 10 ms"', async () => {

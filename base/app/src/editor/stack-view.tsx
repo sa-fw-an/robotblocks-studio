@@ -1,20 +1,29 @@
+import { memo } from 'react';
 import type { BlockId } from '@rbs/plugin-api';
 import { useStackGroup } from '../access/access-hooks';
 import { BlockView } from './block-view';
-import type { BlockActions, BlockStatus } from './block-view';
-import type { BlockBox, SlotBox, StackLayout } from './layout-types';
+import type { BlockActions, SlotTarget } from './block-view';
+import type { BlockBox, StackLayout } from './layout-types';
 
 /** The part of the world that is drawn: the view with one screen of margin on every side (08 §15). */
 export type DrawnArea = { left: number; top: number; right: number; bottom: number };
 
-/** What every block in the workspace needs to know to draw its status. */
+/** What every block in the workspace needs to know to draw its status. It changes only after an edit or a drag starts. */
 export type WorkspaceStatus = {
-  running: ReadonlySet<BlockId>;
   failures: Record<BlockId, string>;
   misplaced: ReadonlySet<BlockId>;
   moving: ReadonlySet<BlockId>;
-  isSlotTarget: (box: BlockBox, slot: SlotBox) => boolean;
   warningWords: (box: BlockBox) => string;
+};
+
+type StackViewProps = {
+  layout: StackLayout;
+  area: DrawnArea | undefined;
+  status: WorkspaceStatus;
+  actions: BlockActions;
+  // The blocks of this stack that are running now, and the slot here that a drop would fill.
+  running: ReadonlySet<BlockId>;
+  slotTarget: SlotTarget | undefined;
 };
 
 function isDrawn(area: DrawnArea | undefined, stack: StackLayout, box: BlockBox): boolean {
@@ -29,24 +38,31 @@ function isDrawn(area: DrawnArea | undefined, stack: StackLayout, box: BlockBox)
   );
 }
 
-function statusOf(status: WorkspaceStatus, box: BlockBox): BlockStatus {
-  return {
-    isRunning: status.running.has(box.id),
-    failure: status.failures[box.id],
-    isMisplaced: status.misplaced.has(box.id),
-    isMoving: status.moving.has(box.id),
-    isSlotTarget: (slot) => status.isSlotTarget(box, slot),
-  };
+function isSameArea(first: DrawnArea | undefined, second: DrawnArea | undefined): boolean {
+  if (first === undefined || second === undefined) return first === second;
+  return (
+    first.left === second.left &&
+    first.top === second.top &&
+    first.right === second.right &&
+    first.bottom === second.bottom
+  );
+}
+
+// A stack is drawn again only when something it shows changed, so a pan or a glow skips the others (08 §15).
+function isSameStack(before: StackViewProps, after: StackViewProps): boolean {
+  return (
+    before.layout === after.layout &&
+    isSameArea(before.area, after.area) &&
+    before.status === after.status &&
+    before.actions === after.actions &&
+    before.running === after.running &&
+    before.slotTarget === after.slotTarget
+  );
 }
 
 /** One stack as a group. Blocks outside the drawn area are skipped, but the group stays for screen readers (08 §15). */
-export function StackView(props: {
-  layout: StackLayout;
-  area: DrawnArea | undefined;
-  status: WorkspaceStatus;
-  actions: BlockActions;
-}) {
-  const { layout, area, status, actions } = props;
+export const StackView = memo(function StackView(props: StackViewProps) {
+  const { layout, area, status, actions, running, slotTarget } = props;
   return (
     <div
       {...useStackGroup(layout.top)}
@@ -59,11 +75,15 @@ export function StackView(props: {
           <BlockView
             key={box.id}
             box={box}
-            status={statusOf(status, box)}
+            isRunning={running.has(box.id)}
+            failure={status.failures[box.id]}
+            isMisplaced={status.misplaced.has(box.id)}
+            isMoving={status.moving.has(box.id)}
+            slotTarget={slotTarget?.block === box.id ? slotTarget : undefined}
             actions={actions}
             warningWords={status.misplaced.has(box.id) ? status.warningWords(box) : ''}
           />
         ))}
     </div>
   );
-}
+}, isSameStack);

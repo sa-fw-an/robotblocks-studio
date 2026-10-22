@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import type { CSSProperties, PointerEvent, ReactNode } from 'react';
+import { isRightToLeft } from '../reading-direction';
 import type { PlacedPiece } from './piece-order';
 import { PieceView } from './PieceView';
 import type { PieceParts } from './PieceView';
@@ -54,6 +55,12 @@ function StageBody({ chosen, tabId, ratio, isHidden, parts }: StageBodyProps): R
 }
 
 const widenCard: PlaceChange = (start, moveX) => ({ ...start, width: start.width + moveX });
+// Right to left, the handle sits in the bottom-left corner, so the card grows to the left (09 §9.5).
+const widenCardLeftwards: PlaceChange = (start, moveX) => ({
+  ...start,
+  x: start.x + moveX,
+  width: start.width - moveX,
+});
 
 type ResizeHandleProps = {
   followPointer: (event: PointerEvent<HTMLElement>, change: PlaceChange) => void;
@@ -66,7 +73,7 @@ function ResizeHandle({ followPointer }: ResizeHandleProps): ReactNode {
       className="rbs-stage-resize"
       aria-hidden="true"
       onPointerDown={(event) => {
-        followPointer(event, widenCard);
+        followPointer(event, isRightToLeft(event.currentTarget) ? widenCardLeftwards : widenCard);
       }}
     />
   );

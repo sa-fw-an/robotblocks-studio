@@ -3,11 +3,15 @@ import {
   ARM_WIDTH,
   CORNER_RADIUS,
   END_POINT_DEPTH,
+  FOOT_WIDTH,
+  MOUTH_CORNER_RADIUS,
   NOSE_RADIUS,
   NOTCH_DEPTH,
   NOTCH_WIDTH,
   NOTCH_X,
-  PLUG_HEIGHT,
+  PLUG_HEAD_HEIGHT,
+  PLUG_NECK_HEIGHT,
+  PLUG_NECK_WIDTH,
   PLUG_WIDTH,
   ROW_HEIGHT,
   START_CAP_HEIGHT,
@@ -26,11 +30,13 @@ export type OutlinePlan = {
   mouths: { top: number; bottom: number }[];
 };
 
-const RADIUS = CORNER_RADIUS;
-const CAP_END_X = 60;
+// An outside corner turns clockwise; a mouth's inside corner turns the other way.
+function corner(x: number, y: number): string {
+  return `A ${CORNER_RADIUS} ${CORNER_RADIUS} 0 0 1 ${x} ${y}`;
+}
 
-function arcTo(x: number, y: number): string {
-  return `A ${RADIUS} ${RADIUS} 0 0 1 ${x} ${y}`;
+function mouthCorner(x: number, y: number): string {
+  return `A ${MOUTH_CORNER_RADIUS} ${MOUTH_CORNER_RADIUS} 0 0 0 ${x} ${y}`;
 }
 
 // The notch on top, going right: the block above locks its tab in here.
@@ -38,65 +44,93 @@ function notch(x: number): string {
   return `H ${x} v ${NOTCH_DEPTH} h ${NOTCH_WIDTH} v ${-NOTCH_DEPTH}`;
 }
 
-// The tab underneath, going left: it locks into the notch of the block below.
+// The tab underneath, going left: the same size as the notch, so the two outlines lie on each other.
 function tab(x: number): string {
   return `H ${x + NOTCH_WIDTH} v ${NOTCH_DEPTH} h ${-NOTCH_WIDTH} v ${-NOTCH_DEPTH}`;
 }
 
-function socket(bodyWidth: number, top: number, kind: SocketKind): string {
+// The T-shaped dent going down the right edge at `right`, centred on its row (04 §9.1).
+function socket(right: number, top: number, kind: SocketKind): string {
   const middle = top + ROW_HEIGHT / 2;
   if (kind === 'round') {
-    return `V ${middle - NOSE_RADIUS} A ${NOSE_RADIUS} ${NOSE_RADIUS} 0 0 0 ${bodyWidth} ${middle + NOSE_RADIUS}`;
+    return `V ${middle - NOSE_RADIUS} A ${NOSE_RADIUS} ${NOSE_RADIUS} 0 0 0 ${right} ${middle + NOSE_RADIUS}`;
   }
-  return `V ${middle - PLUG_HEIGHT / 2} h ${-PLUG_WIDTH} v ${PLUG_HEIGHT} h ${PLUG_WIDTH}`;
-}
-
-function mouth(bodyWidth: number, top: number, bottom: number): string {
+  const neck = right - PLUG_NECK_WIDTH;
   return [
-    `V ${top}`,
-    tab(ARM_WIDTH + NOTCH_X),
-    `H ${ARM_WIDTH} V ${bottom}`,
-    notch(ARM_WIDTH + NOTCH_X),
-    `H ${bodyWidth}`,
+    `V ${middle - PLUG_NECK_HEIGHT / 2} H ${neck}`,
+    `V ${middle - PLUG_HEAD_HEIGHT / 2} H ${right - PLUG_WIDTH}`,
+    `V ${middle + PLUG_HEAD_HEIGHT / 2} H ${neck}`,
+    `V ${middle + PLUG_NECK_HEIGHT / 2} H ${right}`,
   ].join(' ');
 }
 
+// The last mouth is closed by a short foot; a mouth with another below it, by a bar as wide as the block (04 §9.1).
+function mouth(right: number, space: { top: number; bottom: number }, barRight: number): string {
+  const inside = ARM_WIDTH + MOUTH_CORNER_RADIUS;
+  return [
+    `V ${space.top - CORNER_RADIUS} ${corner(right - CORNER_RADIUS, space.top)}`,
+    tab(ARM_WIDTH + NOTCH_X),
+    `H ${inside} ${mouthCorner(ARM_WIDTH, space.top + MOUTH_CORNER_RADIUS)}`,
+    `V ${space.bottom - MOUTH_CORNER_RADIUS} ${mouthCorner(inside, space.bottom)}`,
+    notch(ARM_WIDTH + NOTCH_X),
+    `H ${barRight - CORNER_RADIUS} ${corner(barRight, space.bottom + CORNER_RADIUS)}`,
+  ].join(' ');
+}
+
+// How far right the block reaches at its bottom: the foot, when it has a mouth.
+function bottomRight(plan: OutlinePlan): number {
+  return plan.mouths.length > 0 ? FOOT_WIDTH : plan.bodyWidth;
+}
+
 function rightEdge(plan: OutlinePlan): string {
-  const sockets = plan.sockets.map((slot) => socket(plan.bodyWidth, slot.top, slot.kind));
-  const mouths = plan.mouths.map((space) => mouth(plan.bodyWidth, space.top, space.bottom));
+  const right = plan.bodyWidth;
+  const sockets = plan.sockets.map((slot) => socket(right, slot.top, slot.kind));
+  const mouths = plan.mouths.map((space, index) => {
+    const isLast = index === plan.mouths.length - 1;
+    return mouth(right, space, isLast ? FOOT_WIDTH : right);
+  });
   return [...sockets, ...mouths].join(' ');
 }
 
-// A Start has a pointed cap on top and nothing above it; the others have the notch (04 §4).
+// A Start has a pointed cap above its notch and nothing above it; the others have the notch (04 §4).
 function topEdge(plan: OutlinePlan): string {
-  const right = plan.bodyWidth - RADIUS;
+  const right = plan.bodyWidth;
   if (plan.shape === 'start') {
-    const capEnd = Math.min(CAP_END_X, right);
-    const capMiddle = (RADIUS + capEnd) / 2;
-    return `M 0 ${START_CAP_HEIGHT + RADIUS} ${arcTo(RADIUS, START_CAP_HEIGHT)} Q ${capMiddle} ${-START_CAP_HEIGHT} ${capEnd} ${START_CAP_HEIGHT} H ${right} ${arcTo(plan.bodyWidth, START_CAP_HEIGHT + RADIUS)}`;
+    const top = START_CAP_HEIGHT;
+    const cap = `H ${NOTCH_X} L ${NOTCH_X + NOTCH_WIDTH / 2} 0 L ${NOTCH_X + NOTCH_WIDTH} ${top}`;
+    return `M 0 ${top + CORNER_RADIUS} ${corner(CORNER_RADIUS, top)} ${cap} H ${right - CORNER_RADIUS} ${corner(right, top + CORNER_RADIUS)}`;
   }
-  return `M 0 ${RADIUS} ${arcTo(RADIUS, 0)} ${notch(NOTCH_X)} H ${right} ${arcTo(plan.bodyWidth, RADIUS)}`;
+  return `M 0 ${CORNER_RADIUS} ${corner(CORNER_RADIUS, 0)} ${notch(NOTCH_X)} H ${right - CORNER_RADIUS} ${corner(right, CORNER_RADIUS)}`;
 }
 
-// Start and End end in a point, so nothing can go below them (04 §4).
+// Start and End end in a point under the notch, so nothing can go below them (04 §4).
 function bottomEdge(plan: OutlinePlan): string {
   const hasPoint = plan.shape === 'start' || plan.shape === 'end';
   const bottom = hasPoint ? plan.height - END_POINT_DEPTH : plan.height;
-  const corner = `V ${bottom - RADIUS} ${arcTo(plan.bodyWidth - RADIUS, bottom)}`;
+  const right = bottomRight(plan);
   const middle = hasPoint
-    ? `H ${NOTCH_X + NOTCH_WIDTH} l ${-NOTCH_WIDTH / 2} ${END_POINT_DEPTH} l ${-NOTCH_WIDTH / 2} ${-END_POINT_DEPTH}`
+    ? `H ${NOTCH_X + NOTCH_WIDTH} L ${NOTCH_X + NOTCH_WIDTH / 2} ${plan.height} L ${NOTCH_X} ${bottom}`
     : tab(NOTCH_X);
-  return `${corner} ${middle} H ${RADIUS} ${arcTo(0, bottom - RADIUS)} Z`;
+  return `V ${bottom - CORNER_RADIUS} ${corner(right - CORNER_RADIUS, bottom)} ${middle} H ${CORNER_RADIUS} ${corner(0, bottom - CORNER_RADIUS)} Z`;
 }
 
-// A Value has square corners and a plug on its left; a Yes/No has a round nose instead (04 §9.1).
-function valueOutline(plan: OutlinePlan): string {
+// The plug going up the left edge at x = PLUG_WIDTH: a T for a Value, a round nose for a Yes/No (04 §9.1).
+function plug(shape: Shape): string {
   const middle = ROW_HEIGHT / 2;
-  const plug =
-    plan.shape === 'yes-no'
-      ? `V ${middle + NOSE_RADIUS} A ${NOSE_RADIUS} ${NOSE_RADIUS} 0 0 1 ${PLUG_WIDTH} ${middle - NOSE_RADIUS}`
-      : `V ${middle + PLUG_HEIGHT / 2} h ${-PLUG_WIDTH} v ${-PLUG_HEIGHT} h ${PLUG_WIDTH}`;
-  return `M ${PLUG_WIDTH} 0 H ${plan.bodyWidth} ${rightEdge(plan)} V ${plan.height} H ${PLUG_WIDTH} ${plug} Z`;
+  if (shape === 'yes-no') {
+    return `V ${middle + NOSE_RADIUS} A ${NOSE_RADIUS} ${NOSE_RADIUS} 0 0 1 ${PLUG_WIDTH} ${middle - NOSE_RADIUS}`;
+  }
+  return [
+    `V ${middle + PLUG_NECK_HEIGHT / 2} H ${PLUG_WIDTH - PLUG_NECK_WIDTH}`,
+    `V ${middle + PLUG_HEAD_HEIGHT / 2} H 0`,
+    `V ${middle - PLUG_HEAD_HEIGHT / 2} H ${PLUG_WIDTH - PLUG_NECK_WIDTH}`,
+    `V ${middle - PLUG_NECK_HEIGHT / 2} H ${PLUG_WIDTH}`,
+  ].join(' ');
+}
+
+// Values and value boxes have square corners (04 §9.1).
+function valueOutline(plan: OutlinePlan): string {
+  return `M ${PLUG_WIDTH} 0 H ${plan.bodyWidth} ${rightEdge(plan)} V ${plan.height} H ${PLUG_WIDTH} ${plug(plan.shape)} Z`;
 }
 
 /** Draws a block's outline as one SVG path, from its shape and sizes (08 §4.1). */

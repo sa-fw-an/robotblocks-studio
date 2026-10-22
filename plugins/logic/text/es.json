@@ -1,0 +1,288 @@
+{
+  "title": "Lógica",
+  "description": "Bucles, decisiones, acciones, variables, anuncios, números, sí/no e imprimir.",
+  "printed": "Texto impreso",
+  "palettes": {
+    "flow": "Flujo",
+    "action": "Acción",
+    "boxes": "Cajas",
+    "number": "Número",
+    "boolean": "Booleano",
+    "extras": "Extras"
+  },
+  "errors": {
+    "noVariable": "No hay ninguna variable llamada '{name}'.",
+    "variableNotNumber": "La variable '{name}' necesita tener un número para poder cambiarla.",
+    "noAction": "No hay ninguna acción llamada '{name}'.",
+    "twoActions": "Hay dos acciones llamadas '{name}'.",
+    "noReturnValue": "La acción '{name}' no devolvió ningún valor.",
+    "notInAction": "Esto solo funciona dentro de una acción.",
+    "notInSwitch": "Esto solo funciona dentro de un según.",
+    "noInput": "Esta acción no recibió la entrada número {number}.",
+    "divideByZero": "No se puede dividir entre cero.",
+    "noAnswer": "No hay respuesta para eso.",
+    "negativeSquareRoot": "No se puede sacar la raíz cuadrada de {value}, porque es menor que cero."
+  },
+  "repeat": {
+    "label": "repetir",
+    "slots": { "times": "veces" },
+    "help": "Ejecuta los bloques de adentro una y otra vez, tantas veces como digas."
+  },
+  "forever": {
+    "label": "siempre",
+    "help": "Ejecuta los bloques de adentro una y otra vez, hasta que el programa se detenga."
+  },
+  "if": {
+    "label": "si",
+    "slots": { "test": "prueba" },
+    "help": "Ejecuta los bloques de adentro solo si la prueba da sí."
+  },
+  "if-else": {
+    "label": "si",
+    "slots": { "test": "prueba" },
+    "mouths": { "then": "entonces", "else": "si no" },
+    "help": "Si la prueba da sí, ejecuta los bloques de 'entonces'. Si no, ejecuta los bloques de 'si no'."
+  },
+  "while": {
+    "label": "mientras",
+    "slots": { "test": "prueba" },
+    "help": "Ejecuta los bloques de adentro una y otra vez, mientras la prueba dé sí."
+  },
+  "until": {
+    "label": "hasta",
+    "slots": { "test": "prueba" },
+    "help": "Ejecuta los bloques de adentro una y otra vez, hasta que la prueba dé sí."
+  },
+  "wait-until": {
+    "label": "esperar hasta",
+    "slots": { "test": "prueba" },
+    "help": "Espera hasta que la prueba dé sí, y luego sigue."
+  },
+  "switch": {
+    "label": "según",
+    "slots": { "value": "valor" },
+    "help": "Pon bloques 'caso' adentro. Ejecuta el primer caso cuyo valor sea igual a este valor."
+  },
+  "case": {
+    "label": "caso",
+    "slots": { "value": "valor" },
+    "help": "Va dentro de 'según'. Ejecuta los bloques de adentro si este valor es igual al valor del según."
+  },
+  "default": {
+    "label": "si ninguno",
+    "help": "Va al final dentro de 'según'. Ejecuta los bloques de adentro si ningún caso de arriba coincidió."
+  },
+  "stop": {
+    "label": "parar",
+    "help": "Sale del bucle o de la acción donde está. Fuera de ellos, detiene esta pila."
+  },
+  "start": {
+    "label": "inicio",
+    "slots": { "name": "nombre" },
+    "help": "Los bloques de adentro se ejecutan cuando pulsas Reproducir."
+  },
+  "action": {
+    "label": "acción",
+    "slots": { "name": "nombre" },
+    "help": "Un grupo de bloques con nombre. Ejecútalo con 'hacer' o 'calcular'."
+  },
+  "do": {
+    "label": "hacer",
+    "slots": { "name": "nombre", "inputs": "entrada" },
+    "help": "Ejecuta la acción con este nombre y le da estas entradas."
+  },
+  "calc": {
+    "label": "calcular",
+    "slots": { "name": "nombre", "inputs": "entrada" },
+    "help": "Ejecuta la acción con este nombre y devuelve el valor que da."
+  },
+  "input": {
+    "label": "entrada",
+    "slots": { "number": "número" },
+    "help": "Una de las entradas que recibió esta acción: la entrada 1 es la primera."
+  },
+  "return": {
+    "label": "devolver",
+    "slots": { "value": "valor" },
+    "help": "Termina la acción y le devuelve este valor a 'calcular'."
+  },
+  "when-i-receive": {
+    "label": "al recibir",
+    "slots": { "name": "nombre" },
+    "help": "Los bloques de adentro se ejecutan cada vez que se anuncia este nombre."
+  },
+  "broadcast": {
+    "label": "anunciar",
+    "slots": { "name": "nombre" },
+    "help": "Inicia cada pila 'al recibir' con este nombre, y sigue enseguida."
+  },
+  "broadcast-and-wait": {
+    "label": "anunciar y esperar",
+    "slots": { "name": "nombre" },
+    "help": "Inicia cada pila 'al recibir' con este nombre, y espera hasta que todas terminen."
+  },
+  "set": {
+    "label": "poner",
+    "slots": { "name": "nombre", "value": "en" },
+    "help": "Guarda un valor en una variable."
+  },
+  "get": {
+    "label": "caja",
+    "slots": { "name": "nombre" },
+    "help": "Devuelve el valor de una variable."
+  },
+  "change-by": {
+    "label": "cambiar",
+    "slots": { "name": "nombre", "by": "en" },
+    "help": "Suma este número al número de una variable. Usa un número negativo para restar."
+  },
+  "plus": {
+    "label": "+",
+    "slots": { "left": "izquierda", "right": "derecha" },
+    "help": "Suma dos números. Las fracciones quedan exactas."
+  },
+  "minus": {
+    "label": "−",
+    "slots": { "left": "izquierda", "right": "derecha" },
+    "help": "Le resta el número de la derecha al de la izquierda. Las fracciones quedan exactas."
+  },
+  "times": {
+    "label": "×",
+    "slots": { "left": "izquierda", "right": "derecha" },
+    "help": "Multiplica dos números. Las fracciones quedan exactas."
+  },
+  "divide": {
+    "label": "÷",
+    "slots": { "left": "izquierda", "right": "derecha" },
+    "help": "Divide el número de la izquierda entre el de la derecha. Las fracciones quedan exactas."
+  },
+  "mod": {
+    "label": "resto",
+    "slots": { "left": "izquierda", "right": "derecha" },
+    "help": "Devuelve lo que sobra al dividir el número de la izquierda entre el de la derecha."
+  },
+  "power": {
+    "label": "potencia",
+    "slots": { "left": "número", "right": "potencia" },
+    "help": "Multiplica un número por sí mismo tantas veces: 2 a la potencia 3 es 8."
+  },
+  "sqrt": {
+    "label": "raíz cuadrada",
+    "slots": { "value": "número" },
+    "help": "Devuelve el número que, multiplicado por sí mismo, da este número."
+  },
+  "abs": {
+    "label": "abs",
+    "slots": { "value": "número" },
+    "help": "Devuelve el número sin su signo menos."
+  },
+  "negative": {
+    "label": "−",
+    "slots": { "value": "número" },
+    "help": "Devuelve el número con el signo cambiado: 5 se vuelve −5."
+  },
+  "round-down": {
+    "label": "redondear abajo",
+    "slots": { "value": "número" },
+    "help": "Devuelve el número entero igual o menor que este número: 2.5 se vuelve 2."
+  },
+  "random": {
+    "label": "al azar",
+    "slots": { "from": "de", "to": "a" },
+    "help": "Devuelve un número entero elegido al azar, desde el primer número hasta el segundo."
+  },
+  "one-of": {
+    "label": "uno de",
+    "slots": { "left": "esto", "right": "aquello" },
+    "help": "Devuelve uno de los dos valores, elegido al azar."
+  },
+  "distance": {
+    "label": "distancia",
+    "slots": { "x1": "x1", "y1": "y1", "x2": "x2", "y2": "y2" },
+    "help": "Devuelve qué tan lejos están dos puntos."
+  },
+  "and": {
+    "label": "y",
+    "slots": { "left": "izquierda", "right": "derecha" },
+    "help": "Sí si los dos son sí."
+  },
+  "or": {
+    "label": "o",
+    "slots": { "left": "izquierda", "right": "derecha" },
+    "help": "Sí si uno o los dos son sí."
+  },
+  "not": {
+    "label": "no",
+    "slots": { "value": "valor" },
+    "help": "Convierte sí en no, y no en sí."
+  },
+  "xor": {
+    "label": "o exclusivo",
+    "slots": { "left": "izquierda", "right": "derecha" },
+    "help": "Sí si exactamente uno de los dos es sí."
+  },
+  "equal": {
+    "label": "=",
+    "slots": { "left": "izquierda", "right": "derecha" },
+    "help": "Sí si los dos valores son iguales."
+  },
+  "not-equal": {
+    "label": "≠",
+    "slots": { "left": "izquierda", "right": "derecha" },
+    "help": "Sí si los dos valores son diferentes."
+  },
+  "less": {
+    "label": "<",
+    "slots": { "left": "izquierda", "right": "derecha" },
+    "help": "Sí si el número de la izquierda es menor que el de la derecha."
+  },
+  "more": {
+    "label": ">",
+    "slots": { "left": "izquierda", "right": "derecha" },
+    "help": "Sí si el número de la izquierda es mayor que el de la derecha."
+  },
+  "at-most": {
+    "label": "≤",
+    "slots": { "left": "izquierda", "right": "derecha" },
+    "help": "Sí si el número de la izquierda es menor o igual que el de la derecha."
+  },
+  "at-least": {
+    "label": "≥",
+    "slots": { "left": "izquierda", "right": "derecha" },
+    "help": "Sí si el número de la izquierda es mayor o igual que el de la derecha."
+  },
+  "yes-no": {
+    "label": "sí/no",
+    "slots": { "value": "valor" },
+    "help": "Un sí o un no fijo."
+  },
+  "wait": {
+    "label": "esperar",
+    "slots": { "seconds": "segundos" },
+    "help": "Espera tantos segundos, y luego sigue."
+  },
+  "print": {
+    "label": "imprimir",
+    "slots": { "value": "valor" },
+    "help": "Muestra un valor en la barra de estado."
+  },
+  "comment": {
+    "label": "comentario",
+    "slots": { "text": "texto" },
+    "help": "Una nota para las personas que leen tu programa. No hace nada cuando se ejecuta."
+  },
+  "breakpoint": {
+    "label": "punto de pausa",
+    "help": "Pausa todo el programa aquí, para que puedas mirar. Pulsa Seguir o Paso para continuar."
+  },
+  "as-fraction": {
+    "label": "como fracción",
+    "slots": { "value": "número" },
+    "help": "Devuelve el número como fracción: 0.5 se vuelve 1/2."
+  },
+  "to-letter": {
+    "label": "a letra",
+    "slots": { "value": "número" },
+    "help": "Devuelve la letra con este número: 65 es A, 97 es a."
+  }
+}

@@ -1,0 +1,71 @@
+/* The window's shared shapes, shadow, type and motion. Colours stay in the theme files (09 §8). */
+
+:root {
+  --rbs-font: 'IBM Plex Sans', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  /* Badges and tags are small rounded boxes, never pills; controls and panels round a little more. */
+  --rbs-radius-badge: 6px;
+  --rbs-radius-control: 8px;
+  --rbs-radius-panel: 12px;
+  /* One soft, wide shadow, only under things that float over the window. */
+  --rbs-shadow: 0 18px 50px var(--ui-shadow);
+  /* Motion is short and calm: things fade in, nothing bounces or jumps. */
+  --rbs-motion-fast: 120ms;
+  --rbs-motion-normal: 180ms;
+  --rbs-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --rbs-ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+.rbs-window,
+.rbs-picker-panel,
+.rbs-menu {
+  font-family: var(--rbs-font);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.rbs-menu,
+.rbs-picker-panel,
+.rbs-settings,
+.rbs-dialog,
+.rbs-bubble,
+.rbs-trash-panel {
+  box-shadow: var(--rbs-shadow);
+}
+
+/* Motion only for people who have not asked for less (WCAG 2.3.3). */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hovering changes only a colour or a border; nothing moves. */
+  .rbs-window button,
+  .rbs-window label,
+  .rbs-window input,
+  .rbs-window select,
+  .rbs-menu button,
+  .rbs-picker-button,
+  .rbs-wheel-wedge {
+    transition:
+      background-color var(--rbs-motion-fast) var(--rbs-ease-out),
+      border-color var(--rbs-motion-fast) var(--rbs-ease-out),
+      color var(--rbs-motion-fast) var(--rbs-ease-out),
+      fill var(--rbs-motion-fast) var(--rbs-ease-out);
+  }
+
+  /* Things that open over the window fade in and rise a few px. */
+  .rbs-menu,
+  .rbs-picker-panel,
+  .rbs-settings,
+  .rbs-dialog,
+  .rbs-bubble,
+  .rbs-trash-panel,
+  .rbs-notice {
+    animation: rbs-fade-in var(--rbs-motion-normal) var(--rbs-ease-out);
+  }
+}
+
+/* `translate`, not `transform`, so the rise adds to a transform a panel already has, like a right-to-left menu's. */
+@keyframes rbs-fade-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}

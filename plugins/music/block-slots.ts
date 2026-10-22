@@ -1,6 +1,12 @@
 import type { SlotDefinition } from '@rbs/plugin-api';
 import { FIRST_PITCH } from './pitch-names';
-import { DEFAULT_TEMPO, DEFAULT_VOLUME, HIGHEST_TEMPO, LOWEST_TEMPO } from './settings';
+import {
+  DEFAULT_TEMPO,
+  DEFAULT_VOLUME,
+  HIGHEST_TEMPO,
+  INSTRUMENT_SETTING,
+  LOWEST_TEMPO,
+} from './settings';
 
 const NOTE_VALUE_PICKS = ['1', '1/2', '1/4', '1/8', '1/16', '1/32'];
 
@@ -18,6 +24,12 @@ export const PITCH_SLOT = {
   type: 'music.pitch',
   default: FIRST_PITCH,
 } satisfies SlotDefinition;
+
+// The two pitches `measure-semitones` and `measure-scalar` measure between.
+export const MEASURE_SLOTS = {
+  from: PITCH_SLOT,
+  to: { type: 'music.pitch', default: { name: 'do', octave: 5 } },
+} satisfies Record<string, SlotDefinition>;
 
 // Volumes are 0 to 100; the quick picks stand for ppp to fff, but they are just numbers (11 §5.5).
 export const VOLUME_SLOT = {
@@ -39,6 +51,11 @@ export const TEMPO_SLOTS = {
   },
   'beat-value': noteValueSlot('1/4'),
 } satisfies Record<string, SlotDefinition>;
+
+export const INSTRUMENT_SLOT = {
+  type: 'sound.instrument',
+  default: INSTRUMENT_SETTING.default,
+} satisfies SlotDefinition;
 
 export const ACTION_SLOT = {
   type: 'name',

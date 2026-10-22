@@ -1,6 +1,8 @@
 import type { PlainValue, SettingDefinition } from '@rbs/plugin-api';
-import type { ReactNode } from 'react';
+import type { ChangeEvent, ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { settingValue } from './setting-value';
+import { revealTheme } from './theme-reveal';
 
 // The design shows up to four choices as a row of buttons; more become a dropdown.
 const MOST_CHOICE_BUTTONS = 4;
@@ -17,6 +19,20 @@ export type SettingControlProps = {
 };
 
 type ChoiceProps = SettingControlProps & { choices: readonly string[] };
+
+// A new theme grows as a circle from the button that chose it; the swap must happen inside the reveal.
+function chooseTheme(
+  event: ChangeEvent<HTMLInputElement>,
+  choice: string,
+  change: (value: PlainValue) => void,
+) {
+  const origin = event.currentTarget.closest('label') ?? event.currentTarget;
+  void revealTheme(origin, choice, () => {
+    flushSync(() => {
+      change(choice);
+    });
+  });
+}
 
 function ChoiceButtons({
   fullName,
@@ -36,8 +52,9 @@ function ChoiceButtons({
             type="radio"
             name={fullName}
             checked={value === choice}
-            onChange={() => {
-              change(choice);
+            onChange={(event) => {
+              if (fullName === 'app.theme') chooseTheme(event, choice, change);
+              else change(choice);
             }}
           />
           <span>{choiceWords(choice)}</span>

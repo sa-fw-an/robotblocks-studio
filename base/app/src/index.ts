@@ -55,6 +55,7 @@ export { showDueVisuals } from './window/due-visuals';
 export { settingValue, storedValue } from './window/setting-value';
 export type { BaseSettingValues } from './window/base-settings';
 export { BASE_ENGLISH, fillWords, makeLanguageFiles } from './window/language-files';
+export { BASE_LANGUAGES, chooseLanguageFiles, listLanguageNames } from './window/languages';
 export { connectRun } from './window/run-source';
 export type { RunEngine, RunParts, RunSource } from './window/run-source';
 export { loadUserSettings } from './window/user-settings';

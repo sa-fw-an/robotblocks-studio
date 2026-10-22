@@ -29,6 +29,7 @@ import { useWindowLook } from './use-window-look';
 import { WindowMiddle } from './WindowMiddle';
 import './window.css';
 import './phone.css';
+import './look.css';
 
 /** Everything the join hands the window: the base's parts, the words, and the editor's views. */
 export type AppWindowProps = {

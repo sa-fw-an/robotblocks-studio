@@ -32,6 +32,8 @@ export type MoveStore = StoreApi<{ move: KeyboardMove | undefined }>;
 export type AccessState = AccessParts & {
   project: Project;
   places: ReadonlyMap<BlockId, BlockPlace>;
+  // Each stack's number in reading order, by its top block, worked out once rather than for every stack.
+  stackNumbers: ReadonlyMap<BlockId, number>;
   tree: BlockTree;
   reading: Reading;
   moveStore: MoveStore;

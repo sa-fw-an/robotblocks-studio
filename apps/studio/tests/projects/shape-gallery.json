@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "p_shapegallery",
+  "title": "Shape gallery",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "music", "version": 1 },
+    { "name": "drums", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "s1", "x": 20, "y": 20 },
+    { "top": "s2", "x": 260, "y": 20 },
+    { "top": "s3", "x": 20, "y": 280 }
+  ],
+  "blocks": {
+    "s1": { "name": "logic.start", "inside": { "do": "r1" } },
+    "r1": { "name": "logic.repeat", "slots": { "times": 4 }, "inside": { "do": "n1" } },
+    "n1": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "p1" } },
+    "p1": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
+    "s2": { "name": "logic.start", "inside": { "do": "r2" } },
+    "r2": { "name": "logic.repeat", "slots": { "times": 4 }, "inside": { "do": "d2" } },
+    "d2": { "name": "drums.set-drum", "slots": { "drum": "floor-tom" }, "inside": { "do": "n2" } },
+    "n2": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "p2" } },
+    "p2": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
+    "s3": { "name": "logic.start", "slots": { "name": "gallery" }, "inside": { "do": "i3" } },
+    "i3": {
+      "name": "logic.if",
+      "slots": { "test": { "block": "m3" } },
+      "inside": { "do": "r3" },
+      "next": "f3"
+    },
+    "m3": { "name": "logic.more", "slots": { "left": { "block": "pl3" }, "right": 3 } },
+    "pl3": { "name": "logic.plus", "slots": { "left": 1, "right": 2 } },
+    "r3": { "name": "logic.repeat", "slots": { "times": 2 }, "inside": { "do": "st3" } },
+    "st3": {
+      "name": "logic.set",
+      "slots": { "name": "box", "value": { "block": "no3" } },
+      "next": "pr3"
+    },
+    "no3": { "name": "logic.not", "slots": { "value": { "block": "an3" } } },
+    "an3": { "name": "logic.and" },
+    "pr3": { "name": "logic.print", "slots": { "value": "" }, "next": "sp3" },
+    "sp3": { "name": "logic.stop" },
+    "f3": { "name": "logic.forever", "inside": { "do": "pr4" } },
+    "pr4": { "name": "logic.print", "slots": { "value": "hi" } }
+  }
+}

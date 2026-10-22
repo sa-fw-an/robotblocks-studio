@@ -6,7 +6,7 @@ import type { Spot } from '../spots';
 import type { BlockEditor } from './block-editor';
 import { BlockPicture } from './block-parts';
 import { makeNewBlock } from './block-steps';
-import { cancelDrag, endDrag, moveDrag, startDrag } from './drag-control';
+import { cancelDrag, endDrag, findGrab, moveDrag, startDrag } from './drag-control';
 import { makeMoveStep } from './move-step';
 import type { StackLayout } from './layout-types';
 import type { MovingBlocks } from './moving-blocks';
@@ -41,12 +41,10 @@ function pressPaletteBlock(
   onDragStart: () => void,
 ): void {
   if (event.button !== 0) return;
-  // Measured from the drawn block, not from its row, which is indented in the tree.
-  const picture = event.currentTarget.querySelector('.rbs-palette-frame') ?? event.currentTarget;
-  const rect = picture.getBoundingClientRect();
   // The grab is in world px, and the palette draws blocks at the block size (09 §8.1).
-  const scale = editor.workspace.getState().blockScale;
-  const grab = { x: (event.clientX - rect.left) / scale, y: (event.clientY - rect.top) / scale };
+  // Measured from the drawn block, not from its row, which is indented in the tree.
+  const drawn = event.currentTarget.querySelector('.rbs-palette-frame') ?? event.currentTarget;
+  const grab = findGrab(event, drawn, editor.workspace.getState().blockScale);
   followPress(event, {
     onTap: () => undefined,
     onLongPress: () => undefined,
