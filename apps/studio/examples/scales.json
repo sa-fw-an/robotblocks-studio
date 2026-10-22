@@ -1,0 +1,89 @@
+{
+  "format": 1,
+  "id": "p_example_scales",
+  "title": "Scales",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 188, "y": 85 },
+    { "top": "b32", "x": 192, "y": 417 },
+    { "top": "b49", "x": 828, "y": 76 },
+    { "top": "b58", "x": 192, "y": 480 }
+  ],
+  "blocks": {
+    "b67": { "name": "logic.set", "slots": { "name": "key", "value": 48 }, "next": "b36" },
+    "b36": { "name": "music.movable-do", "slots": { "on": true }, "next": "b53" },
+    "b35": { "name": "logic.do", "slots": { "name": "set key" }, "next": "b52" },
+    "b52": { "name": "logic.do", "slots": { "name": "scale" }, "next": "b61" },
+    "b61": { "name": "logic.do", "slots": { "name": "transpose" } },
+    "b53": { "name": "logic.repeat", "slots": { "times": 13 }, "inside": { "do": "b35" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b67" } },
+    "b72": { "name": "logic.get", "slots": { "name": "key" } },
+    "b63": { "name": "music.number-to-pitch", "slots": { "number": { "block": "b72" } } },
+    "b27": { "name": "v3.setkey2", "slots": { "arg1": { "block": "b63" }, "arg2": "major" } },
+    "b32": { "name": "logic.action", "slots": { "name": "set key" }, "inside": { "do": "b27" } },
+    "b3": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "do", "octave": 4 } },
+      "next": "b62"
+    },
+    "b78": { "name": "music.key" },
+    "b77": { "name": "v3.plus", "slots": { "arg1": "Key of ", "arg2": { "block": "b78" } } },
+    "b62": { "name": "logic.print", "slots": { "value": { "block": "b77" } } },
+    "b1": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b3" },
+      "next": "b17"
+    },
+    "b29": { "name": "music.mode-length" },
+    "b9": { "name": "music.step-pitch", "slots": { "steps": 1 } },
+    "b7": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b9" } },
+    "b17": {
+      "name": "logic.repeat",
+      "slots": { "times": { "block": "b17r" } },
+      "inside": { "do": "b7" },
+      "next": "b18"
+    },
+    "b17r": { "name": "logic.round-down", "slots": { "value": { "block": "b29" } } },
+    "b30": { "name": "music.mode-length" },
+    "b47": { "name": "logic.minus", "slots": { "left": { "block": "b30" }, "right": 1 } },
+    "b14": { "name": "music.step-pitch", "slots": { "steps": -1 } },
+    "b12": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b14" } },
+    "b18": {
+      "name": "logic.repeat",
+      "slots": { "times": { "block": "b18r" } },
+      "inside": { "do": "b12" },
+      "next": "b38"
+    },
+    "b18r": { "name": "logic.round-down", "slots": { "value": { "block": "b47" } } },
+    "b43": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 4 } } },
+    "b38": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b43" } },
+    "b49": { "name": "logic.action", "slots": { "name": "scale" }, "inside": { "do": "b1" } },
+    "b31c": { "name": "music.current-pitch" },
+    "b31": {
+      "name": "music.pitch-as",
+      "slots": { "pitch": { "block": "b31c" }, "as": "pitch-number" }
+    },
+    "b56": { "name": "logic.less", "slots": { "left": { "block": "b31" }, "right": 35 } },
+    "b73": { "name": "logic.change-by", "slots": { "name": "key", "by": 7 }, "next": "b70" },
+    "b70": { "name": "logic.do", "slots": { "name": "set key" } },
+    "b75": { "name": "logic.change-by", "slots": { "name": "key", "by": -5 }, "next": "b71" },
+    "b71": { "name": "logic.do", "slots": { "name": "set key" } },
+    "b55": {
+      "name": "logic.if-else",
+      "slots": { "test": { "block": "b56" } },
+      "inside": { "then": "b73", "else": "b75" }
+    },
+    "b58": { "name": "logic.action", "slots": { "name": "transpose" }, "inside": { "do": "b55" } }
+  }
+}

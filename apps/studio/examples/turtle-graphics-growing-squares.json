@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "p_example_turtle-graphics-growing-squares",
+  "title": "Turtle Blocks: Graphics growing squares",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 920, "y": 240 },
+    { "top": "b1", "x": 440, "y": 320 }
+  ],
+  "blocks": {
+    "b13": { "name": "logic.set", "slots": { "value": 10, "name": "box" }, "next": "b8" },
+    "b11": { "name": "logic.do", "slots": { "name": "action" }, "next": "b12" },
+    "b12": { "name": "logic.change-by", "slots": { "name": "box", "by": 20 } },
+    "b8": { "name": "logic.repeat", "slots": { "times": 12 }, "inside": { "do": "b11" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b13" } },
+    "b16": { "name": "logic.get", "slots": { "name": "box" } },
+    "b3": { "name": "turtle.forward", "slots": { "steps": { "block": "b16" } }, "next": "b4" },
+    "b4": { "name": "turtle.right", "slots": { "degrees": 90 } },
+    "b6": { "name": "logic.repeat", "slots": { "times": 4 }, "inside": { "do": "b3" } },
+    "b1": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b6" } }
+  }
+}

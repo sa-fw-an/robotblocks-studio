@@ -1,0 +1,87 @@
+{
+  "format": 1,
+  "id": "p_example_note-values",
+  "title": "Note values",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 218, "y": 120 },
+    { "top": "b40", "x": 670, "y": 128 },
+    { "top": "b62", "x": 948, "y": 313 },
+    { "top": "b66", "x": 684, "y": 402 }
+  ],
+  "blocks": {
+    "b64": { "name": "logic.do", "slots": { "name": "setup" }, "next": "b17" },
+    "b16": { "name": "logic.get", "slots": { "name": "exponent" } },
+    "b21": { "name": "logic.power", "slots": { "left": 2, "right": { "block": "b16" } } },
+    "b24": {
+      "name": "logic.set",
+      "slots": { "name": "note value", "value": { "block": "b21" } },
+      "next": "b23"
+    },
+    "b65": { "name": "logic.get", "slots": { "name": "exponent" } },
+    "b28": { "name": "logic.plus", "slots": { "left": { "block": "b65" }, "right": 1 } },
+    "b51": { "name": "v3.indexHeap", "slots": { "arg1": { "block": "b28" } } },
+    "b23": { "name": "logic.print", "slots": { "value": { "block": "b51" } }, "next": "b15" },
+    "b27": { "name": "logic.get", "slots": { "name": "note value" } },
+    "b12": { "name": "logic.get", "slots": { "name": "exponent" } },
+    "b39": { "name": "logic.do", "slots": { "name": "action", "inputs": [{ "block": "b12" }] } },
+    "b15": {
+      "name": "logic.repeat",
+      "slots": { "times": { "block": "b15r" } },
+      "inside": { "do": "b39" },
+      "next": "b13"
+    },
+    "b15r": { "name": "logic.round-down", "slots": { "value": { "block": "b27" } } },
+    "b13": { "name": "logic.change-by", "slots": { "name": "exponent", "by": 1 }, "next": "b42" },
+    "b47": { "name": "music.rest" },
+    "b42": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b47" } },
+    "b17": {
+      "name": "logic.repeat",
+      "slots": { "times": 5 },
+      "inside": { "do": "b24" },
+      "next": "b68"
+    },
+    "b68": { "name": "logic.do", "slots": { "name": "finish" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b64" } },
+    "b38": { "name": "logic.input", "slots": { "number": 1 } },
+    "b1": { "name": "logic.power", "slots": { "left": 2, "right": { "block": "b38" } } },
+    "b19": { "name": "logic.divide", "slots": { "left": 1, "right": { "block": "b1" } } },
+    "b5": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
+    "b3": {
+      "name": "music.note",
+      "slots": { "value": { "block": "b19" } },
+      "inside": { "do": "b5" }
+    },
+    "b40": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b3" } },
+    "b36": {
+      "name": "logic.print",
+      "slots": { "value": "Note values expressed in exponents" },
+      "next": "b34"
+    },
+    "b34": { "name": "logic.wait", "slots": { "seconds": 1 }, "next": "b9" },
+    "b9": { "name": "logic.set", "slots": { "name": "exponent", "value": 0 }, "next": "b50" },
+    "b50": { "name": "v3.emptyHeap", "next": "b49" },
+    "b49": { "name": "v3.push", "slots": { "arg1": "1 whole note" }, "next": "b53" },
+    "b53": { "name": "v3.push", "slots": { "arg1": "2 half notes" }, "next": "b54" },
+    "b54": { "name": "v3.push", "slots": { "arg1": "4 quarter notes" }, "next": "b55" },
+    "b55": { "name": "v3.push", "slots": { "arg1": "8 eighth notes" }, "next": "b56" },
+    "b56": { "name": "v3.push", "slots": { "arg1": "16 sixteenth notes" } },
+    "b62": { "name": "logic.action", "slots": { "name": "setup" }, "inside": { "do": "b36" } },
+    "b31": { "name": "logic.wait", "slots": { "seconds": 1 }, "next": "b30" },
+    "b30": { "name": "logic.print", "slots": { "value": "Thank you!" }, "next": "b29" },
+    "b29": { "name": "turtle.clear" },
+    "b66": { "name": "logic.action", "slots": { "name": "finish" }, "inside": { "do": "b31" } }
+  }
+}

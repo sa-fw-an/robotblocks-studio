@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "p_example_turtle-card-31",
+  "title": "Turtle Blocks: Card 31",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 180, "y": 180 },
+    { "top": "b16", "x": 740, "y": 180 },
+    { "top": "b20", "x": 440, "y": 180 }
+  ],
+  "blocks": {
+    "b31": { "name": "turtle.set-pen-size", "slots": { "size": 20 }, "next": "b27" },
+    "b27": { "name": "turtle.set-hue", "slots": { "hue": 20 }, "next": "b22" },
+    "b22": { "name": "logic.do", "slots": { "name": "bumps" }, "next": "b29" },
+    "b29": { "name": "turtle.set-pen-size", "slots": { "size": 5 }, "next": "b28" },
+    "b28": { "name": "turtle.set-hue", "slots": { "hue": 0 }, "next": "b24" },
+    "b24": { "name": "logic.do", "slots": { "name": "bumps" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b31" } },
+    "b3": { "name": "turtle.arc", "slots": { "angle": 90, "radius": 50 }, "next": "b6" },
+    "b6": { "name": "turtle.left", "slots": { "degrees": 90 } },
+    "b1": {
+      "name": "logic.repeat",
+      "slots": { "times": 3 },
+      "inside": { "do": "b3" },
+      "next": "b8"
+    },
+    "b8": { "name": "turtle.left", "slots": { "degrees": 180 } },
+    "b10": { "name": "logic.repeat", "slots": { "times": 2 }, "inside": { "do": "b1" } },
+    "b16": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b10" } },
+    "b18": { "name": "logic.do", "slots": { "name": "action" }, "next": "b14" },
+    "b14": { "name": "turtle.right", "slots": { "degrees": 30 } },
+    "b12": { "name": "logic.repeat", "slots": { "times": 12 }, "inside": { "do": "b18" } },
+    "b20": { "name": "logic.action", "slots": { "name": "bumps" }, "inside": { "do": "b12" } }
+  }
+}

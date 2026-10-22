@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "p_example_ascending-notes-color-spiral",
+  "title": "Ascending notes color spiral",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "b0", "x": 160, "y": 160 }],
+  "blocks": {
+    "b44": { "name": "turtle.pen-up", "next": "b41" },
+    "b41": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 0 }, "next": "b45" },
+    "b45": { "name": "turtle.pen-down", "next": "b15" },
+    "b15": { "name": "turtle.set-pen-size", "slots": { "size": 5 }, "next": "b23" },
+    "b23": { "name": "turtle.set-hue", "slots": { "hue": 0 }, "next": "b9" },
+    "b19": { "name": "music.pitch-number", "slots": { "number": 0 }, "next": "b38" },
+    "b38": { "name": "turtle.arc", "slots": { "angle": 45, "radius": 0 } },
+    "b9": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b19" },
+      "next": "b7"
+    },
+    "b17": { "name": "music.step-pitch", "slots": { "steps": 1 }, "next": "b21" },
+    "b37c": { "name": "music.current-pitch" },
+    "b37": {
+      "name": "music.pitch-as",
+      "slots": { "pitch": { "block": "b37c" }, "as": "pitch-number" }
+    },
+    "b36": { "name": "logic.power", "slots": { "left": 1.16, "right": { "block": "b37" } } },
+    "b21": { "name": "turtle.arc", "slots": { "angle": 45, "radius": { "block": "b36" } } },
+    "b1": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b17" },
+      "next": "b25"
+    },
+    "b29c": { "name": "music.current-pitch" },
+    "b29": {
+      "name": "music.pitch-as",
+      "slots": { "pitch": { "block": "b29c" }, "as": "pitch-number" }
+    },
+    "b26": { "name": "logic.times", "slots": { "left": { "block": "b29" }, "right": 2.5 } },
+    "b25": { "name": "turtle.set-hue", "slots": { "hue": { "block": "b26" } }, "next": "b30" },
+    "b31c": { "name": "music.current-pitch" },
+    "b31": {
+      "name": "music.pitch-as",
+      "slots": { "pitch": { "block": "b31c" }, "as": "pitch-number" }
+    },
+    "b32": { "name": "logic.times", "slots": { "left": { "block": "b31" }, "right": 0.4 } },
+    "b30": { "name": "turtle.set-pen-size", "slots": { "size": { "block": "b32" } } },
+    "b7": { "name": "logic.repeat", "slots": { "times": 24 }, "inside": { "do": "b1" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b44" } }
+  }
+}

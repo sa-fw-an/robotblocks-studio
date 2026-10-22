@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "p_example_turtle-card-25",
+  "title": "Turtle Blocks: Card 25",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 180, "y": 180 },
+    { "top": "b8", "x": 460, "y": 180 },
+    { "top": "b14", "x": 794, "y": 183 }
+  ],
+  "blocks": {
+    "b1": { "name": "turtle.pen-up", "next": "b3" },
+    "b3": { "name": "turtle.set-xy", "slots": { "x": -100, "y": 200 }, "next": "b2" },
+    "b2": { "name": "turtle.pen-down", "next": "b6" },
+    "b6": { "name": "turtle.set-pen-size", "slots": { "size": 30 }, "next": "b10" },
+    "b10": { "name": "logic.do", "slots": { "name": "action" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b1" } },
+    "b16": { "name": "logic.do", "slots": { "name": "line" }, "next": "b18" },
+    "b18": { "name": "turtle.pen-up", "next": "b20" },
+    "b23": { "name": "turtle.y" },
+    "b24": { "name": "logic.minus", "slots": { "left": { "block": "b23" }, "right": 60 } },
+    "b20": {
+      "name": "turtle.set-xy",
+      "slots": { "x": -100, "y": { "block": "b24" } },
+      "next": "b19"
+    },
+    "b19": { "name": "turtle.pen-down" },
+    "b12": { "name": "logic.repeat", "slots": { "times": 5 }, "inside": { "do": "b16" } },
+    "b8": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b12" } },
+    "b25": { "name": "turtle.forward", "slots": { "steps": 1 }, "next": "b27" },
+    "b27": { "name": "turtle.back", "slots": { "steps": 1 }, "next": "b31" },
+    "b31": { "name": "turtle.pen-up", "next": "b33" },
+    "b36": { "name": "turtle.x" },
+    "b37": { "name": "logic.plus", "slots": { "left": { "block": "b36" }, "right": 60 } },
+    "b35": { "name": "turtle.y" },
+    "b33": {
+      "name": "turtle.set-xy",
+      "slots": { "x": { "block": "b37" }, "y": { "block": "b35" } },
+      "next": "b32"
+    },
+    "b32": { "name": "turtle.pen-down" },
+    "b29": { "name": "logic.repeat", "slots": { "times": 5 }, "inside": { "do": "b25" } },
+    "b14": { "name": "logic.action", "slots": { "name": "line" }, "inside": { "do": "b29" } }
+  }
+}

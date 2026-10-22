@@ -1,0 +1,238 @@
+{
+  "format": 1,
+  "id": "p_example_stocks",
+  "title": "Stocks",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 160, "y": 118 },
+    { "top": "b1", "x": 353, "y": 118 },
+    { "top": "b34", "x": 736, "y": 118 }
+  ],
+  "blocks": {
+    "b221": { "name": "logic.do", "slots": { "name": "stocks" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b221" } },
+    "b9": { "name": "logic.input", "slots": { "number": 1 } },
+    "b8": { "name": "music.hertz", "slots": { "hz": { "block": "b9" } } },
+    "b3": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b8" },
+      "next": "b11"
+    },
+    "b17": { "name": "logic.input", "slots": { "number": 2 } },
+    "b16": { "name": "music.hertz", "slots": { "hz": { "block": "b17" } } },
+    "b11": {
+      "name": "music.note",
+      "slots": { "value": "1/16" },
+      "inside": { "do": "b16" },
+      "next": "b19"
+    },
+    "b25": { "name": "logic.input", "slots": { "number": 3 } },
+    "b24": { "name": "music.hertz", "slots": { "hz": { "block": "b25" } } },
+    "b19": {
+      "name": "music.note",
+      "slots": { "value": "1/16" },
+      "inside": { "do": "b24" },
+      "next": "b27"
+    },
+    "b32": { "name": "logic.input", "slots": { "number": 4 } },
+    "b31": { "name": "music.hertz", "slots": { "hz": { "block": "b32" } } },
+    "b27": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b31" } },
+    "b1": { "name": "logic.action", "slots": { "name": "action1" }, "inside": { "do": "b3" } },
+    "b36": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [743, 752, 713, 714.47] },
+      "next": "b41"
+    },
+    "b41": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [716.61, 734.74, 685.37, 694.45] },
+      "next": "b46"
+    },
+    "b46": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [703.3, 728.13, 673.26, 725.25] },
+      "next": "b51"
+    },
+    "b51": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [723.58, 744.9899, 694.39, 742.95] },
+      "next": "b56"
+    },
+    "b56": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [750.46, 789.8699, 680.15, 683.57] },
+      "next": "b61"
+    },
+    "b61": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [667.85, 701.31, 663.06, 682.4] },
+      "next": "b66"
+    },
+    "b66": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [692.98, 712.35, 685.05, 700.91] },
+      "next": "b71"
+    },
+    "b71": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [707.45, 713.43, 680.78, 705.07] },
+      "next": "b76"
+    },
+    "b76": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [700.32, 720, 697.68, 710.89] },
+      "next": "b81"
+    },
+    "b81": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [706.9, 726.92, 685.34, 726.82] },
+      "next": "b86"
+    },
+    "b86": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [726.81, 743.07, 724.51, 737.6] },
+      "next": "b91"
+    },
+    "b91": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [736.5, 745.7199, 731, 735.3] },
+      "next": "b96"
+    },
+    "b96": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [736.79, 757.88, 728.76, 749.91] },
+      "next": "b101"
+    },
+    "b101": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [750.06, 752.8, 735.37, 739.15] },
+      "next": "b106"
+    },
+    "b106": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [743.02, 761, 731.01, 759] },
+      "next": "b111"
+    },
+    "b111": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [760.46, 769.9, 713.61, 718.77] },
+      "next": "b116"
+    },
+    "b116": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [716.1, 725.766, 689, 693.01] },
+      "next": "b121"
+    },
+    "b121": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [697.63, 711.86, 689.01, 711.12] },
+      "next": "b126"
+    },
+    "b126": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [712, 724.48, 709, 710.83] },
+      "next": "b131"
+    },
+    "b131": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [709.13, 721.52, 696.8, 709.74] },
+      "next": "b136"
+    },
+    "b136": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [706.53, 733.936, 704.18, 732.66] },
+      "next": "b141"
+    },
+    "b141": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [731.74, 739.73, 720.56, 722.34] },
+      "next": "b146"
+    },
+    "b146": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [724.91, 729.54, 714.61, 719.41] },
+      "next": "b151"
+    },
+    "b151": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [716.51, 725.44, 688.4515, 691.72] },
+      "next": "b156"
+    },
+    "b156": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [698.77, 702.77, 673.45, 675.22] },
+      "next": "b161"
+    },
+    "b161": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [671, 700.65, 663.284, 699.21] },
+      "next": "b166"
+    },
+    "b166": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [696.06, 705.71, 688.215, 705.63] },
+      "next": "b171"
+    },
+    "b171": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [708.05, 725.74, 707.24, 719.85] },
+      "next": "b176"
+    },
+    "b176": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [722.71, 743.24, 721.19, 742.74] },
+      "next": "b181"
+    },
+    "b181": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [740.67, 778.55, 734.27, 768.79] },
+      "next": "b186"
+    },
+    "b186": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [761.09, 783.04, 761.09, 782.22] },
+      "next": "b191"
+    },
+    "b191": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [782, 789.75, 778.091, 783.22] },
+      "next": "b196"
+    },
+    "b196": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [783.75, 787.49, 773.13, 775.42] },
+      "next": "b201"
+    },
+    "b201": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [773.27, 776.44, 763.1846, 769.54] },
+      "next": "b206"
+    },
+    "b206": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [768.74, 774.99, 764.3, 771.46] },
+      "next": "b211"
+    },
+    "b211": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [773.45, 782.73, 759.66, 759.66] },
+      "next": "b216"
+    },
+    "b216": {
+      "name": "logic.do",
+      "slots": { "name": "action1", "inputs": [755.13, 773.8, 754.0001, 768.88] }
+    },
+    "b34": { "name": "logic.action", "slots": { "name": "stocks" }, "inside": { "do": "b36" } }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "p_example_turtle-flashingspirals",
+  "title": "Turtle Blocks: FlashingSpirals",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b12", "x": 480, "y": 160 },
+    { "top": "b18", "x": 160, "y": 160 }
+  ],
+  "blocks": {
+    "b27": { "name": "turtle.forward", "slots": { "steps": 1 }, "next": "b29" },
+    "b29": { "name": "turtle.back", "slots": { "steps": 1 }, "next": "b0" },
+    "b0": { "name": "turtle.right", "slots": { "degrees": 9 }, "next": "b2" },
+    "b2": { "name": "turtle.forward", "slots": { "steps": 10 }, "next": "b11" },
+    "b6": { "name": "turtle.shade" },
+    "b4": { "name": "logic.equal", "slots": { "left": { "block": "b6" }, "right": 100 } },
+    "b7": { "name": "turtle.set-shade", "slots": { "shade": 0 } },
+    "b8": { "name": "turtle.set-shade", "slots": { "shade": 100 }, "next": "b16" },
+    "b14": { "name": "turtle.pen-size" },
+    "b17": { "name": "logic.minus", "slots": { "left": { "block": "b14" }, "right": 1 } },
+    "b16": { "name": "turtle.set-pen-size", "slots": { "size": { "block": "b17" } } },
+    "b11": {
+      "name": "logic.if-else",
+      "slots": { "test": { "block": "b4" } },
+      "inside": { "then": "b7", "else": "b8" }
+    },
+    "b12": { "name": "logic.action", "slots": { "name": "the core" }, "inside": { "do": "b27" } },
+    "b35": { "name": "turtle.pen-up", "next": "b32" },
+    "b32": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 0 }, "next": "b31" },
+    "b31": { "name": "turtle.pen-down", "next": "b19" },
+    "b19": { "name": "turtle.set-pen-size", "slots": { "size": 1500 }, "next": "b21" },
+    "b21": { "name": "turtle.set-shade", "slots": { "shade": 100 }, "next": "b25" },
+    "b23": { "name": "logic.do", "slots": { "name": "the core" } },
+    "b25": { "name": "logic.repeat", "slots": { "times": 3000 }, "inside": { "do": "b23" } },
+    "b18": { "name": "logic.start", "inside": { "do": "b35" } }
+  }
+}

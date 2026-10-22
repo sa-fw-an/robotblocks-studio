@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "id": "p_example_arpeggios-extended-to-13th",
+  "title": "Arpeggios extended to 13th",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "b0", "x": 480, "y": 90 }],
+  "blocks": {
+    "b56": {
+      "name": "music.master-tempo",
+      "slots": { "bpm": 144, "beat-value": "1/4" },
+      "next": "b13"
+    },
+    "b13": { "name": "logic.set", "slots": { "value": 0, "name": "box" }, "next": "b1" },
+    "b37": { "name": "logic.get", "slots": { "name": "box" } },
+    "b66": { "name": "logic.times", "slots": { "left": 0, "right": 12 } },
+    "b64": {
+      "name": "logic.plus",
+      "slots": { "left": { "block": "b37" }, "right": { "block": "b66" } }
+    },
+    "b9": { "name": "music.nth-modal-pitch", "slots": { "number": 0, "octave": 5 } },
+    "b4": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b9" },
+      "next": "b34"
+    },
+    "b20": { "name": "music.step-pitch", "slots": { "steps": 2 } },
+    "b15": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b20" } },
+    "b34": {
+      "name": "logic.repeat",
+      "slots": { "times": 6 },
+      "inside": { "do": "b15" },
+      "next": "b38"
+    },
+    "b45": { "name": "music.step-pitch", "slots": { "steps": -2 } },
+    "b40": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b45" } },
+    "b38": { "name": "logic.repeat", "slots": { "times": 5 }, "inside": { "do": "b40" } },
+    "b23": {
+      "name": "music.swing",
+      "slots": { "amount": "1/24", "value": "1/8" },
+      "inside": { "do": "b4" },
+      "next": "b48"
+    },
+    "b53": { "name": "music.nth-modal-pitch", "slots": { "number": 0, "octave": 5 } },
+    "b48": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "b53" } },
+    "b63": {
+      "name": "music.transpose",
+      "slots": { "semitones": { "block": "b64" } },
+      "inside": { "do": "b23" },
+      "next": "b73"
+    },
+    "b73": { "name": "logic.change-by", "slots": { "name": "box", "by": -2 } },
+    "b36": { "name": "logic.repeat", "slots": { "times": 7 }, "inside": { "do": "b63" } },
+    "b1": {
+      "name": "music.set-instrument",
+      "slots": { "instrument": "sound.saxophone" },
+      "inside": { "do": "b36" }
+    },
+    "b0": { "name": "logic.start", "inside": { "do": "b56" } }
+  }
+}

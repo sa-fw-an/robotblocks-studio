@@ -1,0 +1,100 @@
+{
+  "format": 1,
+  "id": "p_example_musical-tree",
+  "title": "Musical tree",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b13", "x": 145, "y": 145 },
+    { "top": "b19", "x": 730, "y": 145 }
+  ],
+  "blocks": {
+    "b92": { "name": "turtle.clear", "next": "b25" },
+    "b25": { "name": "logic.set", "slots": { "name": "length", "value": 256 }, "next": "b60" },
+    "b40": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "do", "octave": 4 } },
+      "next": "b11"
+    },
+    "b11": { "name": "turtle.clear", "next": "b63" },
+    "b63": { "name": "turtle.back", "slots": { "steps": 256 } },
+    "b35": {
+      "name": "music.note",
+      "slots": { "value": "1/16" },
+      "inside": { "do": "b40" },
+      "next": "b32"
+    },
+    "b32": { "name": "logic.do", "slots": { "name": "tree" } },
+    "b60": { "name": "music.free-time", "inside": { "do": "b35" } },
+    "b13": { "name": "logic.start", "inside": { "do": "b92" } },
+    "b31": { "name": "logic.get", "slots": { "name": "length" } },
+    "b1": { "name": "logic.more", "slots": { "left": { "block": "b31" }, "right": 8 } },
+    "b54": { "name": "music.step-pitch", "slots": { "steps": 1 }, "next": "b67" },
+    "b67": { "name": "turtle.set-shade", "slots": { "shade": 50 }, "next": "b65" },
+    "b65": { "name": "turtle.set-pen-size", "slots": { "size": 8 }, "next": "b3" },
+    "b27": { "name": "logic.get", "slots": { "name": "length" } },
+    "b3": { "name": "turtle.forward", "slots": { "steps": { "block": "b27" } } },
+    "b52": {
+      "name": "music.note",
+      "slots": { "value": "1/16" },
+      "inside": { "do": "b54" },
+      "next": "b23"
+    },
+    "b28": { "name": "logic.get", "slots": { "name": "length" } },
+    "b16": { "name": "logic.divide", "slots": { "left": { "block": "b28" }, "right": 2 } },
+    "b23": {
+      "name": "logic.set",
+      "slots": { "name": "length", "value": { "block": "b16" } },
+      "next": "b74"
+    },
+    "b4": { "name": "turtle.right", "slots": { "degrees": 30 } },
+    "b74": {
+      "name": "music.note",
+      "slots": { "value": "1/64" },
+      "inside": { "do": "b4" },
+      "next": "b33"
+    },
+    "b33": { "name": "logic.do", "slots": { "name": "tree" }, "next": "b80" },
+    "b6": { "name": "turtle.left", "slots": { "degrees": 60 } },
+    "b80": {
+      "name": "music.note",
+      "slots": { "value": "1/32" },
+      "inside": { "do": "b6" },
+      "next": "b34"
+    },
+    "b34": { "name": "logic.do", "slots": { "name": "tree" }, "next": "b86" },
+    "b8": { "name": "turtle.right", "slots": { "degrees": 30 } },
+    "b86": {
+      "name": "music.note",
+      "slots": { "value": "1/64" },
+      "inside": { "do": "b8" },
+      "next": "b21"
+    },
+    "b29": { "name": "logic.get", "slots": { "name": "length" } },
+    "b14": { "name": "logic.times", "slots": { "left": { "block": "b29" }, "right": 2 } },
+    "b21": {
+      "name": "logic.set",
+      "slots": { "name": "length", "value": { "block": "b14" } },
+      "next": "b44"
+    },
+    "b46": { "name": "music.step-pitch", "slots": { "steps": -1 }, "next": "b69" },
+    "b69": { "name": "turtle.set-shade", "slots": { "shade": 25 }, "next": "b71" },
+    "b71": { "name": "turtle.set-pen-size", "slots": { "size": 2 }, "next": "b10" },
+    "b30": { "name": "logic.get", "slots": { "name": "length" } },
+    "b10": { "name": "turtle.back", "slots": { "steps": { "block": "b30" } } },
+    "b44": { "name": "music.note", "slots": { "value": "1/16" }, "inside": { "do": "b46" } },
+    "b0": { "name": "logic.if", "slots": { "test": { "block": "b1" } }, "inside": { "do": "b52" } },
+    "b19": { "name": "logic.action", "slots": { "name": "tree" }, "inside": { "do": "b0" } }
+  }
+}

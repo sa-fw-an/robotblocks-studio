@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "p_example_turtle-card-36",
+  "title": "Turtle Blocks: Card 36",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "b0", "x": 761, "y": 62 }],
+  "blocks": {
+    "b1": { "name": "turtle.clear", "next": "b19" },
+    "b19": { "name": "logic.set", "slots": { "name": "my box_1", "value": 1 }, "next": "b3" },
+    "b3": { "name": "turtle.set-pen-size", "slots": { "size": 20 }, "next": "b5" },
+    "b21": { "name": "logic.get", "slots": { "name": "my box_1" } },
+    "b7": { "name": "turtle.forward", "slots": { "steps": { "block": "b21" } }, "next": "b8" },
+    "b8": { "name": "turtle.right", "slots": { "degrees": 91 }, "next": "b10" },
+    "b12": { "name": "turtle.x" },
+    "b11": { "name": "logic.divide", "slots": { "left": { "block": "b12" }, "right": 6 } },
+    "b10": { "name": "turtle.set-hue", "slots": { "hue": { "block": "b11" } }, "next": "b14" },
+    "b15": { "name": "turtle.heading" },
+    "b27": { "name": "logic.divide", "slots": { "left": { "block": "b15" }, "right": 3.6 } },
+    "b14": { "name": "turtle.set-shade", "slots": { "shade": { "block": "b27" } }, "next": "b23" },
+    "b25": { "name": "logic.get", "slots": { "name": "my box_1" } },
+    "b16": { "name": "logic.plus", "slots": { "left": { "block": "b25" }, "right": 1 } },
+    "b23": { "name": "logic.set", "slots": { "name": "my box_1", "value": { "block": "b16" } } },
+    "b5": { "name": "logic.repeat", "slots": { "times": 500 }, "inside": { "do": "b7" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b1" } }
+  }
+}

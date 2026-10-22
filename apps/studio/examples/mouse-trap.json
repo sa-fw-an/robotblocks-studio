@@ -1,0 +1,156 @@
+{
+  "format": 1,
+  "id": "p_example_mouse-trap",
+  "title": "Mouse trap",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 },
+    { "name": "drums", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 330, "y": 844 },
+    { "top": "b13", "x": 233, "y": 119 },
+    { "top": "b40w", "x": 1587, "y": 367 },
+    { "top": "b63w", "x": 1587, "y": 430 },
+    { "top": "b27", "x": 1573, "y": 167 },
+    { "top": "b30", "x": 1574, "y": 544 },
+    { "top": "b43", "x": 1249, "y": 118 },
+    { "top": "b68", "x": 664, "y": 290 },
+    { "top": "b73", "x": 697, "y": 414 }
+  ],
+  "blocks": {
+    "b23": { "name": "turtle.pen-up", "next": "b24" },
+    "b24": { "name": "turtle.set-xy", "slots": { "x": 0, "y": -100 }, "next": "b18" },
+    "b20": { "name": "v3.myclick", "slots": { "value": "clickMr. Mouse" } },
+    "b18": { "name": "v3.listen", "slots": { "arg1": { "block": "b20" }, "arg2": "play sol" } },
+    "b0": { "name": "logic.start", "slots": { "name": "Mr. Mouse" }, "inside": { "do": "b23" } },
+    "b9": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "sol", "octave": 4 } },
+      "next": "b114"
+    },
+    "b114v": { "name": "turtle.x" },
+    "b114p": { "name": "logic.plus", "slots": { "left": { "block": "b114v" }, "right": 150 } },
+    "b114o": { "name": "turtle.y" },
+    "b114": {
+      "name": "turtle.set-xy",
+      "slots": { "x": { "block": "b114p" }, "y": { "block": "b114o" } }
+    },
+    "b4": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b9" },
+      "next": "b21"
+    },
+    "b21": { "name": "logic.broadcast", "slots": { "name": "reset sol trap" }, "next": "b118" },
+    "b123": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "sol", "octave": 4 } },
+      "next": "b113"
+    },
+    "b113v": { "name": "turtle.x" },
+    "b113p": { "name": "logic.plus", "slots": { "left": { "block": "b113v" }, "right": -150 } },
+    "b113o": { "name": "turtle.y" },
+    "b113": {
+      "name": "turtle.set-xy",
+      "slots": { "x": { "block": "b113p" }, "y": { "block": "b113o" } }
+    },
+    "b118": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b123" } },
+    "b37": { "name": "music.free-time", "inside": { "do": "b4" } },
+    "b1": {
+      "name": "music.set-instrument",
+      "slots": { "instrument": "sound.guitar" },
+      "inside": { "do": "b37" }
+    },
+    "b13": { "name": "logic.action", "slots": { "name": "play sol" }, "inside": { "do": "b1" } },
+    "b101": { "name": "v3.media", "slots": { "value": "" } },
+    "b99": {
+      "name": "v3.turtleshell",
+      "slots": { "arg1": 150, "arg2": { "block": "b101" } },
+      "next": "b39"
+    },
+    "b39": { "name": "logic.do", "slots": { "name": "sol reset" } },
+    "b40w": {
+      "name": "logic.when-i-receive",
+      "slots": { "name": "drop sol trap" },
+      "inside": { "do": "b40d" }
+    },
+    "b40d": { "name": "logic.do", "slots": { "name": "sol drop", "inputs": [] } },
+    "b63w": {
+      "name": "logic.when-i-receive",
+      "slots": { "name": "reset sol trap" },
+      "inside": { "do": "b63d" }
+    },
+    "b63d": { "name": "logic.do", "slots": { "name": "sol reset", "inputs": [] } },
+    "b27": {
+      "name": "logic.start",
+      "slots": { "name": "sol mouse trap" },
+      "inside": { "do": "b99" }
+    },
+    "b79": { "name": "logic.set", "slots": { "name": "sol", "value": 0 }, "next": "b33" },
+    "b33": { "name": "turtle.pen-up", "next": "b34" },
+    "b34": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 300 }, "next": "b94" },
+    "b94": { "name": "turtle.pen-down" },
+    "b30": { "name": "logic.action", "slots": { "name": "sol reset" }, "inside": { "do": "b79" } },
+    "b82": { "name": "logic.set", "slots": { "name": "sol", "value": 1 }, "next": "b107" },
+    "b86": { "name": "logic.get", "slots": { "name": "sol" } },
+    "b85": { "name": "logic.equal", "slots": { "left": { "block": "b86" }, "right": 1 } },
+    "b52": { "name": "drums.play-drum", "slots": { "drum": "kick" }, "next": "b110" },
+    "b110": { "name": "turtle.back", "slots": { "steps": 10 } },
+    "b47": { "name": "music.note", "slots": { "value": "1/16" }, "inside": { "do": "b52" } },
+    "b71": { "name": "music.free-time", "inside": { "do": "b47" } },
+    "b109": {
+      "name": "logic.if",
+      "slots": { "test": { "block": "b85" } },
+      "inside": { "do": "b71" }
+    },
+    "b107": {
+      "name": "logic.repeat",
+      "slots": { "times": 30 },
+      "inside": { "do": "b109" },
+      "next": "b88"
+    },
+    "b90": { "name": "logic.get", "slots": { "name": "sol" } },
+    "b89": { "name": "logic.equal", "slots": { "left": { "block": "b90" }, "right": 1 } },
+    "b60": { "name": "drums.play-drum", "slots": { "drum": "gong" } },
+    "b55": { "name": "music.note", "slots": { "value": 1 }, "inside": { "do": "b60" } },
+    "b92": { "name": "music.free-time", "inside": { "do": "b55" }, "next": "b46" },
+    "b46": { "name": "logic.do", "slots": { "name": "sol reset" } },
+    "b88": {
+      "name": "logic.if",
+      "slots": { "test": { "block": "b89" } },
+      "inside": { "do": "b92" }
+    },
+    "b43": { "name": "logic.action", "slots": { "name": "sol drop" }, "inside": { "do": "b82" } },
+    "b66": { "name": "logic.broadcast", "slots": { "name": "drop sol trap" } },
+    "b68": {
+      "name": "logic.action",
+      "slots": { "name": "start action" },
+      "inside": { "do": "b66" }
+    },
+    "b103": { "name": "turtle.pen-up", "next": "b104" },
+    "b104": { "name": "turtle.set-xy", "slots": { "x": 200, "y": 0 }, "next": "b95" },
+    "b97": { "name": "v3.media", "slots": { "value": "" } },
+    "b95": {
+      "name": "v3.turtleshell",
+      "slots": { "arg1": 55, "arg2": { "block": "b97" } },
+      "next": "b74"
+    },
+    "b78": { "name": "v3.myclick", "slots": { "value": "clickstart button" } },
+    "b74": { "name": "v3.listen", "slots": { "arg1": { "block": "b78" }, "arg2": "start action" } },
+    "b73": {
+      "name": "logic.start",
+      "slots": { "name": "start button" },
+      "inside": { "do": "b103" }
+    }
+  }
+}

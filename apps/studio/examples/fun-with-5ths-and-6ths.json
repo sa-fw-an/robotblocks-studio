@@ -1,0 +1,86 @@
+{
+  "format": 1,
+  "id": "p_example_fun-with-5ths-and-6ths",
+  "title": "Fun with 5ths and 6ths",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 124, "y": 124 },
+    { "top": "b20", "x": 751, "y": 121 }
+  ],
+  "blocks": {
+    "b15": { "name": "logic.set", "slots": { "name": "box", "value": 0 }, "next": "b54" },
+    "b54": { "name": "logic.set", "slots": { "name": "bpm", "value": 60 }, "next": "b24" },
+    "b57": { "name": "logic.get", "slots": { "name": "bpm" } },
+    "b38": { "name": "logic.change-by", "slots": { "name": "bpm", "by": 15 }, "next": "b37" },
+    "b36": { "name": "music.volume" },
+    "b37": {
+      "name": "v3.increment",
+      "slots": { "arg1": { "block": "b36" }, "arg2": 5 },
+      "next": "b23"
+    },
+    "b23": { "name": "logic.do", "slots": { "name": "5-6" }, "next": "b26" },
+    "b26": { "name": "logic.change-by", "slots": { "name": "box", "by": 1 }, "next": "b50" },
+    "b50v": { "name": "turtle.color" },
+    "b50p": { "name": "logic.plus", "slots": { "left": { "block": "b50v" }, "right": 4 } },
+    "b50": { "name": "turtle.set-hue", "slots": { "hue": { "block": "b50p" } } },
+    "b52": {
+      "name": "music.tempo-for",
+      "slots": { "bpm": { "block": "b57" } },
+      "inside": { "do": "b38" }
+    },
+    "b24": { "name": "logic.repeat", "slots": { "times": 12 }, "inside": { "do": "b52" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b15" } },
+    "b19": { "name": "logic.get", "slots": { "name": "box" } },
+    "b61": {
+      "name": "music.nth-modal-pitch",
+      "slots": { "number": { "block": "b19" }, "octave": 3 }
+    },
+    "b28": {
+      "name": "music.scalar-interval",
+      "slots": { "steps": 4 },
+      "inside": { "do": "b61" },
+      "next": "b43"
+    },
+    "b59": { "name": "logic.get", "slots": { "name": "bpm" } },
+    "b43": { "name": "turtle.forward", "slots": { "steps": { "block": "b59" } }, "next": "b44" },
+    "b60": { "name": "logic.get", "slots": { "name": "bpm" } },
+    "b44": { "name": "turtle.back", "slots": { "steps": { "block": "b60" } }, "next": "b39" },
+    "b39": { "name": "turtle.right", "slots": { "degrees": 15 } },
+    "b1": {
+      "name": "music.note",
+      "slots": { "value": "1/2" },
+      "inside": { "do": "b28" },
+      "next": "b7"
+    },
+    "b18": { "name": "logic.get", "slots": { "name": "box" } },
+    "b62": {
+      "name": "music.nth-modal-pitch",
+      "slots": { "number": { "block": "b18" }, "octave": 3 }
+    },
+    "b30": {
+      "name": "music.scalar-interval",
+      "slots": { "steps": 5 },
+      "inside": { "do": "b62" },
+      "next": "b46"
+    },
+    "b48": { "name": "music.volume" },
+    "b46": { "name": "turtle.forward", "slots": { "steps": { "block": "b48" } }, "next": "b45" },
+    "b47": { "name": "music.volume" },
+    "b45": { "name": "turtle.back", "slots": { "steps": { "block": "b47" } }, "next": "b41" },
+    "b41": { "name": "turtle.right", "slots": { "degrees": 15 } },
+    "b7": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "b30" } },
+    "b20": { "name": "logic.action", "slots": { "name": "5-6" }, "inside": { "do": "b1" } }
+  }
+}

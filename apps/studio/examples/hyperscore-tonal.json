@@ -1,0 +1,278 @@
+{
+  "format": 1,
+  "id": "p_example_hyperscore-tonal",
+  "title": "HyperScore Tonal",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 189, "y": 116 },
+    { "top": "b12", "x": 630, "y": 90 },
+    { "top": "b30", "x": 904, "y": 52 },
+    { "top": "b47", "x": 394, "y": 366 },
+    { "top": "b137", "x": 1365, "y": 188 },
+    { "top": "b159", "x": 1681, "y": 182 }
+  ],
+  "blocks": {
+    "b79": { "name": "turtle.set-hue", "slots": { "hue": 1 }, "next": "b97" },
+    "b100": { "name": "stage.height" },
+    "b98": { "name": "logic.divide", "slots": { "left": { "block": "b100" }, "right": 16 } },
+    "b97": {
+      "name": "turtle.set-pen-size",
+      "slots": { "size": { "block": "b98" } },
+      "next": "b37"
+    },
+    "b37": { "name": "v3.emptyHeap", "next": "b34" },
+    "b33": { "name": "v3.push", "slots": { "arg1": 0 } },
+    "b34": {
+      "name": "logic.repeat",
+      "slots": { "times": 960 },
+      "inside": { "do": "b33" },
+      "next": "b162"
+    },
+    "b162": { "name": "logic.do", "slots": { "name": "record" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b79" } },
+    "b13": { "name": "turtle.pen-up", "next": "b14" },
+    "b17": { "name": "stage.top" },
+    "b16": { "name": "logic.minus", "slots": { "left": { "block": "b17" }, "right": 100 } },
+    "b14": {
+      "name": "turtle.set-xy",
+      "slots": { "x": 200, "y": { "block": "b16" } },
+      "next": "b20"
+    },
+    "b20": { "name": "turtle.pen-down", "next": "b23" },
+    "b24": { "name": "v3.myclick", "slots": { "value": "click1737732012506" } },
+    "b23": {
+      "name": "v3.listen",
+      "slots": { "arg1": { "block": "b24" }, "arg2": "play" },
+      "next": "b26"
+    },
+    "b28": { "name": "v3.media", "slots": { "value": "" } },
+    "b26": { "name": "v3.turtleshell", "slots": { "arg1": 55, "arg2": { "block": "b28" } } },
+    "b12": { "name": "logic.start", "slots": { "name": "play" }, "inside": { "do": "b13" } },
+    "b41": { "name": "logic.set", "slots": { "name": "recording", "value": 0 } },
+    "b30": { "name": "logic.action", "slots": { "name": "play" }, "inside": { "do": "b41" } },
+    "b177": { "name": "v3.mousey", "slots": { "value": 392 } },
+    "b173": { "name": "stage.top" },
+    "b174": { "name": "logic.minus", "slots": { "left": { "block": "b173" }, "right": 155 } },
+    "b176": {
+      "name": "logic.less",
+      "slots": { "left": { "block": "b177" }, "right": { "block": "b174" } }
+    },
+    "b5": { "name": "v3.mousebutton", "slots": { "value": false } },
+    "b6": { "name": "turtle.pen-down", "next": "b1" },
+    "b2": { "name": "v3.mousex", "slots": { "value": 689 } },
+    "b3": { "name": "v3.mousey", "slots": { "value": -400 } },
+    "b1": {
+      "name": "turtle.set-xy",
+      "slots": { "x": { "block": "b2" }, "y": { "block": "b3" } },
+      "next": "b92"
+    },
+    "b54": { "name": "v3.mousey", "slots": { "value": -400 } },
+    "b52": { "name": "stage.height" },
+    "b56": {
+      "name": "logic.divide",
+      "slots": { "left": { "block": "b54" }, "right": { "block": "b52" } }
+    },
+    "b59": { "name": "logic.times", "slots": { "left": 7, "right": { "block": "b56" } } },
+    "b66": { "name": "logic.round-down", "slots": { "value": { "block": "b59" } } },
+    "b63": { "name": "logic.plus", "slots": { "left": 3, "right": { "block": "b66" } } },
+    "b92": {
+      "name": "logic.set",
+      "slots": { "name": "pitchno", "value": { "block": "b63" } },
+      "next": "b74"
+    },
+    "b95": { "name": "logic.get", "slots": { "name": "pitchno" } },
+    "b53": { "name": "v3.mousex", "slots": { "value": 689 } },
+    "b51": { "name": "stage.width" },
+    "b55": {
+      "name": "logic.divide",
+      "slots": { "left": { "block": "b53" }, "right": { "block": "b51" } }
+    },
+    "b57": { "name": "logic.times", "slots": { "left": 80, "right": { "block": "b55" } } },
+    "b65": { "name": "logic.round-down", "slots": { "value": { "block": "b57" } } },
+    "b61": { "name": "logic.plus", "slots": { "left": 40, "right": { "block": "b65" } } },
+    "b67": { "name": "logic.times", "slots": { "left": 7, "right": { "block": "b61" } } },
+    "b69": {
+      "name": "logic.plus",
+      "slots": { "left": { "block": "b95" }, "right": { "block": "b67" } }
+    },
+    "b72": { "name": "logic.plus", "slots": { "left": 1, "right": { "block": "b69" } } },
+    "b74": {
+      "name": "logic.set",
+      "slots": { "name": "idx", "value": { "block": "b72" } },
+      "next": "b83"
+    },
+    "b82": { "name": "logic.get", "slots": { "name": "idx" } },
+    "b81": { "name": "v3.indexHeap", "slots": { "arg1": { "block": "b82" } } },
+    "b84": { "name": "logic.equal", "slots": { "left": { "block": "b81" }, "right": 0 } },
+    "b85": { "name": "logic.not", "slots": { "value": { "block": "b84" } } },
+    "b96": { "name": "logic.get", "slots": { "name": "pitchno" } },
+    "b192": {
+      "name": "music.scale-degree",
+      "slots": { "degree": { "block": "b96" }, "octave": 4 },
+      "next": "b198"
+    },
+    "b199": { "name": "logic.get", "slots": { "name": "pitchno" } },
+    "b198": { "name": "logic.print", "slots": { "value": { "block": "b199" } } },
+    "b86": { "name": "music.note", "slots": { "value": "1/32" }, "inside": { "do": "b192" } },
+    "b83": {
+      "name": "logic.if",
+      "slots": { "test": { "block": "b85" } },
+      "inside": { "do": "b86" },
+      "next": "b70"
+    },
+    "b77": { "name": "logic.get", "slots": { "name": "idx" } },
+    "b71": { "name": "turtle.color" },
+    "b70": {
+      "name": "v3.setHeapEntry",
+      "slots": { "arg1": { "block": "b77" }, "arg2": { "block": "b71" } }
+    },
+    "b7": { "name": "turtle.pen-up", "next": "b168" },
+    "b187": { "name": "v3.mousex", "slots": { "value": 548 } },
+    "b188": { "name": "v3.mousey", "slots": { "value": -153 } },
+    "b168": {
+      "name": "turtle.set-xy",
+      "slots": { "x": { "block": "b187" }, "y": { "block": "b188" } }
+    },
+    "b4": {
+      "name": "logic.if-else",
+      "slots": { "test": { "block": "b5" } },
+      "inside": { "then": "b6", "else": "b7" }
+    },
+    "b178": {
+      "name": "logic.if",
+      "slots": { "test": { "block": "b176" } },
+      "inside": { "do": "b4" }
+    },
+    "b201": { "name": "music.free-time", "inside": { "do": "b178" } },
+    "b47": { "name": "logic.action", "slots": { "name": "paint" }, "inside": { "do": "b201" } },
+    "b171": { "name": "v3.media", "slots": { "value": "" } },
+    "b169": {
+      "name": "v3.turtleshell",
+      "slots": { "arg1": 55, "arg2": { "block": "b171" } },
+      "next": "b143"
+    },
+    "b143": { "name": "turtle.pen-up", "next": "b106" },
+    "b106": { "name": "logic.set", "slots": { "name": "column", "value": 0 }, "next": "b102" },
+    "b154": { "name": "stage.width" },
+    "b152": { "name": "logic.divide", "slots": { "left": { "block": "b154" }, "right": 40 } },
+    "b150": { "name": "logic.get", "slots": { "name": "column" } },
+    "b147": { "name": "stage.width" },
+    "b148": { "name": "logic.divide", "slots": { "left": { "block": "b147" }, "right": 80 } },
+    "b146": {
+      "name": "logic.times",
+      "slots": { "left": { "block": "b150" }, "right": { "block": "b148" } }
+    },
+    "b151": {
+      "name": "logic.plus",
+      "slots": { "left": { "block": "b152" }, "right": { "block": "b146" } }
+    },
+    "b158": { "name": "stage.width" },
+    "b156": { "name": "logic.divide", "slots": { "left": { "block": "b158" }, "right": 2 } },
+    "b155": {
+      "name": "logic.minus",
+      "slots": { "left": { "block": "b151" }, "right": { "block": "b156" } }
+    },
+    "b144": {
+      "name": "turtle.set-xy",
+      "slots": { "x": { "block": "b155" }, "y": 0 },
+      "next": "b109"
+    },
+    "b109": { "name": "logic.set", "slots": { "name": "row", "value": 1 }, "next": "b120" },
+    "b133": { "name": "logic.get", "slots": { "name": "row" } },
+    "b132": { "name": "logic.get", "slots": { "name": "column" } },
+    "b129": { "name": "logic.times", "slots": { "left": 7, "right": { "block": "b132" } } },
+    "b131": {
+      "name": "logic.plus",
+      "slots": { "left": { "block": "b133" }, "right": { "block": "b129" } }
+    },
+    "b128": {
+      "name": "logic.set",
+      "slots": { "value": { "block": "b131" }, "name": "idx" },
+      "next": "b112"
+    },
+    "b135": { "name": "logic.get", "slots": { "name": "idx" } },
+    "b136": { "name": "v3.indexHeap", "slots": { "arg1": { "block": "b135" } } },
+    "b113": { "name": "logic.case", "slots": { "value": 0 }, "next": "b186" },
+    "b126": { "name": "logic.get", "slots": { "name": "row" } },
+    "b205": { "name": "logic.minus", "slots": { "left": { "block": "b126" }, "right": 1 } },
+    "b194": {
+      "name": "music.nth-modal-pitch",
+      "slots": { "number": { "block": "b205" }, "octave": 4 },
+      "next": "b200"
+    },
+    "b204": { "name": "music.current-pitch" },
+    "b203": {
+      "name": "music.pitch-as",
+      "slots": { "pitch": { "block": "b204" }, "as": "nth-degree" }
+    },
+    "b200": { "name": "logic.print", "slots": { "value": { "block": "b203" } } },
+    "b186": { "name": "logic.default", "inside": { "do": "b194" } },
+    "b112": {
+      "name": "logic.switch",
+      "slots": { "value": { "block": "b136" } },
+      "inside": { "do": "b113" },
+      "next": "b119"
+    },
+    "b119": { "name": "logic.change-by", "slots": { "name": "row", "by": 1 } },
+    "b104": { "name": "logic.repeat", "slots": { "times": 7 }, "inside": { "do": "b128" } },
+    "b120": {
+      "name": "music.note",
+      "slots": { "value": "1/32" },
+      "inside": { "do": "b104" },
+      "next": "b117"
+    },
+    "b117": { "name": "logic.change-by", "slots": { "name": "column", "by": 1 } },
+    "b102": {
+      "name": "logic.repeat",
+      "slots": { "times": 80 },
+      "inside": { "do": "b144" },
+      "next": "b142"
+    },
+    "b142": { "name": "turtle.pen-down" },
+    "b137": { "name": "logic.action", "slots": { "name": "playback" }, "inside": { "do": "b169" } },
+    "b179": { "name": "turtle.pen-up", "next": "b181" },
+    "b182": { "name": "v3.mousex", "slots": { "value": -879 } },
+    "b183": { "name": "v3.mousey", "slots": { "value": -403 } },
+    "b181": {
+      "name": "turtle.set-xy",
+      "slots": { "x": { "block": "b182" }, "y": { "block": "b183" } },
+      "next": "b180"
+    },
+    "b180": { "name": "turtle.pen-down", "next": "b8" },
+    "b10": { "name": "v3.media", "slots": { "value": "" } },
+    "b8": {
+      "name": "v3.turtleshell",
+      "slots": { "arg1": 55, "arg2": { "block": "b10" } },
+      "next": "b38"
+    },
+    "b38": { "name": "logic.set", "slots": { "name": "recording", "value": 1 }, "next": "b196" },
+    "b196": { "name": "logic.print", "slots": { "value": "Start painting." }, "next": "b46" },
+    "b76": { "name": "logic.get", "slots": { "name": "recording" } },
+    "b44": { "name": "logic.equal", "slots": { "left": { "block": "b76" }, "right": 1 } },
+    "b50": { "name": "logic.do", "slots": { "name": "paint" }, "next": "b185" },
+    "b185v": { "name": "turtle.color" },
+    "b185p": { "name": "logic.plus", "slots": { "left": { "block": "b185v" }, "right": 1 } },
+    "b185": { "name": "turtle.set-hue", "slots": { "hue": { "block": "b185p" } } },
+    "b46": {
+      "name": "logic.while",
+      "slots": { "test": { "block": "b44" } },
+      "inside": { "do": "b50" },
+      "next": "b140"
+    },
+    "b140": { "name": "logic.do", "slots": { "name": "playback" }, "next": "b163" },
+    "b163": { "name": "logic.do", "slots": { "name": "record" } },
+    "b159": { "name": "logic.action", "slots": { "name": "record" }, "inside": { "do": "b179" } }
+  }
+}
