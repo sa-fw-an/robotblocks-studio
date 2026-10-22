@@ -137,3 +137,13 @@ test('a redraw or an edit during a rebuild still sees the old blocks (03 §11.2)
   finishDownload();
   await rebuilding;
 });
+
+// The Program lists the old set's plugins in the project, so autosave has nothing new to write (05 §9.2).
+test('a rebuild leaves the saved file as it was, so autosave needs no new save', async () => {
+  const base = await startWithSnailProject();
+  const savedBefore = base.program.save();
+
+  const rebuilt = await base.rebuild(WITHOUT_SNAIL);
+
+  expect(rebuilt.program.save()).toBe(savedBefore);
+});
