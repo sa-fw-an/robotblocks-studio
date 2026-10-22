@@ -3,7 +3,7 @@ import { hertzOf, pitchFromSemitone, semitoneFromHertz, semitoneOf } from '../pi
 import type { Tuning } from '../pitch-hertz';
 import { pitchToText, readPitchName, readPitchText, writePitchName } from '../pitch-names';
 import { stepPitch } from '../pitch-moves';
-import { stepInScale } from '../scales';
+import { intervalInScale, scaleStepsBetween, stepAlongScale } from '../scales';
 import { EQUAL_TEMPERAMENT } from '../temperaments';
 
 const MAJOR_SCALE = [0, 2, 4, 5, 7, 9, 11];
@@ -67,10 +67,28 @@ test('The pitch maths passes the v4 singer tests, ported: scalar and semitone mo
 
 test('The pitch maths passes the v4 singer tests, ported: scalar transforms in C and G major', () => {
   const c4 = 48;
-  expect(stepInScale(c4, C_MAJOR.scale, 2)).toBe(c4 + 4);
-  expect(stepInScale(c4 + 1, C_MAJOR.scale, 2)).toBe(c4 + 5);
-  expect(stepInScale(c4 + 7, G_MAJOR.scale, 3)).toBe(c4 + 12);
+  expect(stepAlongScale(c4, C_MAJOR.scale, 2)).toBe(c4 + 4);
+  expect(stepAlongScale(c4 + 7, G_MAJOR.scale, 3)).toBe(c4 + 12);
   expect(stepPitch({ name: 'G', octave: 4 }, 3, G_MAJOR)).toEqual({ name: 'C', octave: 5 });
+});
+
+test('a scalar step from outside the scale lands on the scale first, as v3 steps: C♯ up 2 in C major is E', () => {
+  const c4 = 48;
+  expect(stepAlongScale(c4 + 1, C_MAJOR.scale, 2)).toBe(c4 + 4);
+  expect(stepAlongScale(c4 + 1, C_MAJOR.scale, -1)).toBe(c4);
+});
+
+test('a scalar interval from outside the scale counts from the scale note that way, as v3 does: B♭ up 1 is B', () => {
+  const bFlat3 = 46;
+  expect(intervalInScale(bFlat3, C_MAJOR.scale, 1)).toBe(bFlat3 + 1);
+  expect(intervalInScale(bFlat3, C_MAJOR.scale, -1)).toBe(bFlat3 - 2);
+});
+
+test('scale steps between two pitches count as v3 walks up: an overshoot counts as a step', () => {
+  const c4 = 48;
+  expect(scaleStepsBetween(c4 + 7, c4 + 12, C_MAJOR.scale)).toBe(3);
+  expect(scaleStepsBetween(c4 + 1, c4 + 4, C_MAJOR.scale)).toBe(2);
+  expect(scaleStepsBetween(c4 + 4, c4 + 1, C_MAJOR.scale)).toBe(-2);
 });
 
 test('walking up the G major scale crosses into the next octave at C', () => {

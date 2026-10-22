@@ -2,7 +2,7 @@ import { defineBlock } from '@rbs/plugin-api';
 import { intervalName } from '../interval-names';
 import musicMemory from '../memory';
 import { lastSemitone, tuningForBlock } from '../pitch-for-blocks';
-import { stepInScale } from '../scales';
+import { intervalInScale } from '../scales';
 
 export default defineBlock({
   name: 'current-interval',
@@ -14,6 +14,6 @@ export default defineBlock({
     const steps = ctx.memory(musicMemory).intervals.at(-1) ?? 0;
     const tuning = tuningForBlock(ctx);
     const from = lastSemitone(ctx, tuning);
-    return intervalName(steps, stepInScale(from, tuning.scale, steps) - from);
+    return intervalName(steps, intervalInScale(from, tuning.scale, steps) - from);
   },
 });

@@ -4,7 +4,7 @@ import { semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
 import { pitchToText } from './pitch-names';
 import type { PitchValue } from './pitch-names';
-import { chordPitch, invertPitch, stepPitch, transposePitch } from './pitch-moves';
+import { chordPitch, intervalPitch, invertPitch, stepPitch, transposePitch } from './pitch-moves';
 import { HERTZ_SYMBOL } from './pitch-value';
 import { tunedHertz } from './temperaments';
 import { tuningOf } from './thread-state';
@@ -89,7 +89,7 @@ function addIntervals(
   tuning: Tuning,
 ) {
   for (const steps of thread.intervals) {
-    addNamedPitch(thread, note, stepPitch(pitch, steps, tuning), tuning);
+    addNamedPitch(thread, note, intervalPitch(pitch, steps, tuning), tuning);
   }
   for (const semitones of thread.semitoneIntervals) {
     addNamedPitch(thread, note, transposePitch(pitch, semitones, tuning), tuning);
