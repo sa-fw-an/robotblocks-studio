@@ -7,6 +7,8 @@ export type ExportCtx = {
   api: PluginApi;
   /** Renders the project being exported with no screen, using the seed of the last run. `maxTime` defaults to 60 s (07 §13.2). */
   render(options?: { maxTime?: number }): Promise<HeadlessRender>;
+  /** An SVG picture of the project's blocks as the editor draws them, in the theme's colours (11 §6.2). */
+  blocksPicture(): string;
 };
 
 /** A file type a plugin can save the project as, listed in Settings › Project › Export (05 §2, 09 §7). */

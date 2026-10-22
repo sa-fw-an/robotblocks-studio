@@ -12,6 +12,8 @@ export type ExportParts = {
   // The seed of the last run, so the export matches what was heard (07 §13.2).
   lastSeed: () => number | undefined;
   stopRun: () => void;
+  // The editor that lays out the blocks is the join's, so it draws the picture (11 §6.2).
+  blocksPicture: () => string;
 };
 
 /** A file ready to download. */
@@ -42,6 +44,7 @@ export async function exportProject(
         seed: parts.lastSeed(),
         maxTime: options?.maxTime ?? EXPORT_SECONDS,
       }),
+    blocksPicture: parts.blocksPicture,
   };
   const bytes = await toBytes(await definition.run(project, ctx));
   const fileName = fileNameFor(project.title, untitled, definition.extension);
