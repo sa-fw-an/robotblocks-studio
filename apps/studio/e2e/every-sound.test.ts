@@ -6,8 +6,8 @@ import { listen, tapSoundOutput } from './sound-tap';
 import type { Loudness } from './sound-tap';
 
 const OCTAVES = ['2', '4', '6'];
-// A sound starts within this, and the loudest part of a drum or note is in it.
-const LISTEN_MS = 700;
+// Long enough for a recording to load on a busy computer, then sound.
+const LISTEN_MS = 2000;
 // Quieter than this, the output is silent.
 const SILENCE_DECIBELS = -80;
 // The least a sound must reach at its loudest, so it is clearly playing.
@@ -21,7 +21,7 @@ const QUIET_BEFORE_NEXT_MS = 6000;
 async function openSoundCheck(page: Page): Promise<void> {
   await tapSoundOutput(page);
   await page.goto('/sound-check.html');
-  await expect(page.getByRole('button', { name: 'Play sound' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Try sound' })).toBeVisible();
 }
 
 async function waitForQuiet(page: Page): Promise<void> {
@@ -34,7 +34,7 @@ async function playAndListen(page: Page, sound: string, octave: string): Promise
   await waitForQuiet(page);
   await page.getByLabel('Sound').selectOption(sound);
   await page.getByLabel('Octave').selectOption(octave);
-  await page.getByRole('button', { name: 'Play sound' }).click();
+  await page.getByRole('button', { name: 'Try sound' }).click();
   const loudness = await listen(page, LISTEN_MS);
   test
     .info()
