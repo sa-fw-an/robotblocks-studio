@@ -214,7 +214,7 @@ type JoinedWindowProps = {
 function JoinedWindow(props: JoinedWindowProps): ReactNode {
   const { parts, set, findText, editor } = props;
   const { storage } = parts;
-  const presets = useMemo(() => makePresetActions(parts.pluginSet), [parts]);
+  const presets = useMemo(() => makePresetActions(parts.pluginSet, parts.userSettings), [parts]);
   return (
     <AppWindow
       kernel={props.kernel}

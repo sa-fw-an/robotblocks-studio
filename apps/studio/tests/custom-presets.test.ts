@@ -1,4 +1,4 @@
-import { choosePlugins } from '@rbs/kernel';
+import { choosePlugins, readPresetFile } from '@rbs/kernel';
 import type { PresetChanges } from '@rbs/kernel';
 import type { UserSettings } from '@rbs/app';
 import type { PlainValue } from '@rbs/plugin-api';
@@ -36,7 +36,7 @@ async function startBrowser(presetId: string) {
     beforeRebuild: () => Promise.resolve(),
     afterRebuild: () => undefined,
   });
-  return { pluginSet, userSettings, presets: makePresetActions(pluginSet) };
+  return { pluginSet, userSettings, presets: makePresetActions(pluginSet, userSettings) };
 }
 
 function rebuilt(pluginSet: PluginSet): Promise<void> {
@@ -77,6 +77,28 @@ test('an opened preset is kept in browser storage and chosen again on the next s
 
   expect(nextStart.name).toBe('Drawing club');
   expect(readPresetChoice(values).changes).toEqual(NO_CHANGES);
+});
+
+test("the teacher's settings travel in the preset, but theme and language stay each person's own", async () => {
+  const teacher = await startBrowser('music');
+  await teacher.userSettings.change('app.blockSize', 'large');
+  await teacher.userSettings.change('music.pitch-names', 'letters');
+  await teacher.userSettings.change('app.theme', 'dark');
+  await teacher.userSettings.change('app.language', 'es');
+
+  const preset = readPresetFile(teacher.presets.save('My Class'));
+
+  expect(preset.settings.app).toEqual({ blockSize: 'large' });
+  expect(preset.settings.music).toEqual({ 'pitch-names': 'letters' });
+});
+
+test('a setting value that breaks its rules stays out of the preset', async () => {
+  const teacher = await startBrowser('starter');
+  await teacher.userSettings.change('app.textSize', 'enormous');
+
+  const preset = readPresetFile(teacher.presets.save('My Class'));
+
+  expect(preset.settings.app).toEqual({ blockSize: 'large', textSize: 'large' });
 });
 
 test('opening a file that is not a preset is refused', async () => {
