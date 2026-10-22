@@ -20,6 +20,16 @@ import sharpBlock from './blocks/sharp';
 import flatBlock from './blocks/flat';
 import currentPitchBlock from './blocks/current-pitch';
 import pitchAsBlock from './blocks/pitch-as';
+import setKeyBlock from './blocks/set-key';
+import movableDoBlock from './blocks/movable-do';
+import scalarIntervalBlock from './blocks/scalar-interval';
+import setInstrumentBlock from './blocks/set-instrument';
+import vibratoBlock from './blocks/vibrato';
+import staccatoBlock from './blocks/staccato';
+import slurBlock from './blocks/slur';
+import setVolumeBlock from './blocks/set-volume';
+import crescendoBlock from './blocks/crescendo';
+import setMasterVolumeBlock from './blocks/set-master-volume';
 import colors from './colors';
 import memory from './memory';
 import { MUSIC_SETTINGS } from './settings';
@@ -50,11 +60,25 @@ export default definePlugin({
     flatBlock,
     currentPitchBlock,
     pitchAsBlock,
+    setKeyBlock,
+    movableDoBlock,
+    scalarIntervalBlock,
+    setInstrumentBlock,
+    vibratoBlock,
+    staccatoBlock,
+    slurBlock,
+    setVolumeBlock,
+    crescendoBlock,
+    setMasterVolumeBlock,
   ],
   palettes: [
     { name: 'rhythm', color: 'rhythm' },
     { name: 'meter', color: 'meter' },
     { name: 'pitch', color: 'pitch' },
+    { name: 'intervals', color: 'intervals' },
+    { name: 'tone', color: 'tone' },
+    { name: 'ornament', color: 'ornament' },
+    { name: 'volume', color: 'volume' },
   ],
   colors,
   slotTypes: [pitchSlotType, noteValueSlotType],

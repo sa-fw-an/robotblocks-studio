@@ -4,12 +4,17 @@
   "palettes": {
     "rhythm": "Rhythm",
     "meter": "Meter",
-    "pitch": "Pitch"
+    "pitch": "Pitch",
+    "intervals": "Intervals",
+    "tone": "Tone",
+    "ornament": "Ornament",
+    "volume": "Volume"
   },
   "errors": {
     "notNoteValue": "A note value needs to be a number, like 1/4, but got '{value}'.",
     "noteValueNotPositive": "A note length must be more than 0.",
     "notPitch": "'{value}' isn't a pitch. Try a name and an octave, like sol 4 or G4.",
+    "notInstrument": "'{value}' isn't an instrument.",
     "noAction": "There's no action called '{name}'."
   },
   "settings": {
@@ -219,5 +224,100 @@
       "hertz": "hertz",
       "pitch-number": "pitch number"
     }
+  },
+  "set-key": {
+    "label": "set key",
+    "slots": {
+      "key": "key",
+      "mode": "mode"
+    },
+    "help": "Sets the key and mode, like C major. Scalar steps and intervals use it.",
+    "options": {
+      "C": "C",
+      "C#": "C♯",
+      "Db": "D♭",
+      "D": "D",
+      "Eb": "E♭",
+      "E": "E",
+      "F": "F",
+      "F#": "F♯",
+      "Gb": "G♭",
+      "G": "G",
+      "Ab": "A♭",
+      "A": "A",
+      "Bb": "B♭",
+      "B": "B",
+      "major": "major",
+      "minor": "minor",
+      "dorian": "dorian",
+      "phrygian": "phrygian",
+      "lydian": "lydian",
+      "mixolydian": "mixolydian",
+      "locrian": "locrian"
+    }
+  },
+  "movable-do": {
+    "label": "movable do",
+    "slots": {
+      "on": "on"
+    },
+    "help": "When on, do is the first note of the key. When off, do is always C."
+  },
+  "scalar-interval": {
+    "label": "scalar interval",
+    "slots": {
+      "steps": "steps"
+    },
+    "help": "Each pitch inside also plays this many scale steps away: 4 steps up is a fifth."
+  },
+  "set-instrument": {
+    "label": "set instrument",
+    "slots": {
+      "instrument": "instrument"
+    },
+    "help": "The notes inside play with this instrument."
+  },
+  "vibrato": {
+    "label": "vibrato",
+    "slots": {
+      "intensity": "intensity",
+      "rate": "rate"
+    },
+    "help": "Makes the notes inside wobble up and down in pitch."
+  },
+  "staccato": {
+    "label": "staccato",
+    "slots": {
+      "length": "length"
+    },
+    "help": "Makes the notes inside short and separate."
+  },
+  "slur": {
+    "label": "slur",
+    "slots": {
+      "length": "length"
+    },
+    "help": "Makes the notes inside run smoothly into each other."
+  },
+  "set-volume": {
+    "label": "set volume",
+    "slots": {
+      "volume": "volume"
+    },
+    "help": "The notes inside play at this volume, from 0 (silent) to 100 (loudest)."
+  },
+  "crescendo": {
+    "label": "crescendo",
+    "slots": {
+      "change": "change"
+    },
+    "help": "Each note inside gets louder by this much. A negative number gets softer."
+  },
+  "set-master-volume": {
+    "label": "master volume",
+    "slots": {
+      "volume": "volume"
+    },
+    "help": "Sets the volume of every sound, from 0 (silent) to 100 (loudest)."
   }
 }
