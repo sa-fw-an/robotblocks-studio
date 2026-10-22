@@ -214,7 +214,7 @@
   },
   "beat-count": {
     "label": "número de pulso",
-    "help": "El número del pulso actual en el compás, como 1, 2, 3 o 4."
+    "help": "El pulso del compás en el que está esta tortuga, como 1, 2, 3 o 4. A la mitad del pulso 2 es 5/2."
   },
   "notes-played": {
     "label": "notas tocadas",
@@ -828,14 +828,14 @@
       "beat": "pulso",
       "action": "hacer"
     },
-    "help": "Ejecuta la acción al empezar este pulso de cada compás mientras esta tortuga toca, como el pulso 1."
+    "help": "Ejecuta la acción cuando una nota de esta tortuga empieza en este pulso del compás, como el pulso 1. Un pulso después del final del compás, como 8 en 4/4, significa cada 8 pulsos."
   },
   "on-weak-beat": {
     "label": "en pulso débil hacer",
     "slots": {
       "action": "acción"
     },
-    "help": "Ejecuta la acción al empezar cada pulso salvo el pulso 1, y salvo los pulsos que eligió un bloque en pulso fuerte."
+    "help": "Ejecuta la acción cuando una nota de esta tortuga empieza después del pulso 1 del compás, pero no en un pulso fuerte. En 4/4, los pulsos 1 y 3 son fuertes hasta que un en pulso fuerte elige otros."
   },
   "tempo-for": {
     "label": "tempo para",

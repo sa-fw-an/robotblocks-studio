@@ -69,7 +69,15 @@ test('beat count is the beat of the bar, from 1, counted exactly', () => {
     runBlock(note, world, { value: '1/4' });
   }
 
-  expect(counts).toEqual([1, 2, 3, 1]);
+  expect(counts).toEqual([1, 2, 3, 1].map((count) => makeFraction(count, 1)));
+});
+
+test('beat count halfway through a beat gives the part of the beat too, as v3 does: 3/2', () => {
+  const world = makeFakeWorld();
+
+  runBlock(note, world, { value: '1/8' });
+
+  expect(runBlock(beatCount, world)).toEqual(makeFraction(3, 2));
 });
 
 test('notes played and whole notes played count what this thread has played, exactly', () => {
