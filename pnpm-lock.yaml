@@ -247,6 +247,29 @@ importers:
         specifier: workspace:*
         version: link:../../base/kernel
 
+  plugins/export-blocks-image:
+    dependencies:
+      '@rbs/plugin-api':
+        specifier: workspace:*
+        version: link:../../base/plugin-api
+    devDependencies:
+      '@rbs/kernel':
+        specifier: workspace:*
+        version: link:../../base/kernel
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+
+  plugins/export-html:
+    dependencies:
+      '@rbs/plugin-api':
+        specifier: workspace:*
+        version: link:../../base/plugin-api
+    devDependencies:
+      '@rbs/kernel':
+        specifier: workspace:*
+        version: link:../../base/kernel
+
   plugins/export-lilypond:
     dependencies:
       '@rbs/plugin-api':

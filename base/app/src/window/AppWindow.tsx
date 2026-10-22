@@ -1,4 +1,5 @@
 import type { Kernel } from '@rbs/kernel';
+import type { Project } from '@rbs/plugin-api';
 import { useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import type { Announcer } from '../access/announcer';
@@ -72,6 +73,10 @@ export type AppWindowProps = {
   isDragging: boolean;
   // The open tool windows, kept by the App across rebuilds (09 §6).
   toolStore: ToolStore;
+  // Exporters get the blocks as an SVG; the editor that lays them out is the join's (11 §6.2).
+  blocksPicture: () => string;
+  // The play-only page for the HTML exporter is the join's build, so the join fills it (05 §11.4).
+  playerPage: (project: Project) => Promise<string>;
   // Teachers' presets are the join's, since switching preset rebuilds the app (03 §11.5).
   presets: PresetActions;
 };
@@ -135,6 +140,8 @@ function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
         stopRun: () => {
           props.engine.stop();
         },
+        blocksPicture: props.blocksPicture,
+        playerPage: props.playerPage,
       }}
       openTool={(tool) => {
         props.toolStore.open(tool);

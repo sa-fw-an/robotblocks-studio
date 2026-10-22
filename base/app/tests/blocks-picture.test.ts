@@ -1,0 +1,87 @@
+import { readFileSync } from 'node:fs';
+import { expect, test } from 'vitest';
+import appText from '../text/en.json' with { type: 'json' };
+import { makeEditorView, makeFindText } from '../src/index';
+import { makeBlockEditor, makeEditorState } from '../src/editor/block-editor';
+import { drawBlocksPicture } from '../src/export/blocks-picture';
+import { makeFragments } from '../src/editor/fragments';
+import { TOY_TEXT, makeToyProject, makeToyWorld } from './editor-test-base';
+
+// start { step 10, say "a < b & c" } and, beside it, if { } else { stop } with "+" in its slot.
+const PROJECT = makeToyProject(
+  {
+    go: { name: 'toy.start', inside: { do: 'st' } },
+    st: { name: 'toy.step', slots: { far: 10 }, next: 'sa' },
+    sa: { name: 'toy.say', slots: { words: 'a < b & c' } },
+    ch: { name: 'toy.if-else', slots: { test: false }, inside: { else: 'sp' } },
+    sp: { name: 'toy.stop' },
+    pl: { name: 'toy.plus', slots: { left: 1, right: 2 } },
+    gone: { name: 'old.block' },
+  },
+  [
+    { top: 'go', x: 0, y: 0 },
+    { top: 'ch', x: 300, y: -40 },
+    { top: 'pl', x: 20, y: 200 },
+    { top: 'gone', x: 300, y: 200 },
+  ],
+);
+
+// Every colour is its variable's name, so the test reads which colour went where.
+function findColor(variable: string): string {
+  return `[${variable}]`;
+}
+
+async function layoutsOf() {
+  const world = await makeToyWorld(PROJECT);
+  const editor = makeBlockEditor(
+    {
+      source: world.source,
+      registry: world.kernel.registry,
+      apiFor: (plugin) => world.kernel.apiFor(plugin),
+      findText: makeFindText({}, { ...TOY_TEXT, ...appText }),
+      palettes: [],
+      view: makeEditorView(),
+      // Eight px a letter, so the layout is the same on every computer.
+      measureText: (text) => text.length * 8,
+      runStack: () => undefined,
+      fragments: makeFragments({
+        setup: world.setup,
+        readProject: () => world.source.read(),
+        storedAssetHashes: () => Promise.resolve(new Set()),
+        reportProblems: () => undefined,
+      }),
+    },
+    makeEditorState({
+      messages: world.kernel.messages,
+      takeDueHighlights: () => [],
+      source: world.source,
+    }),
+  );
+  return editor.layoutsFor(world.source.read());
+}
+
+test('the blocks picture matches its golden file: outlines, words, slots and a placeholder', async () => {
+  const picture = drawBlocksPicture(await layoutsOf(), findColor);
+
+  const golden = readFileSync(new URL('blocks-picture.svg', import.meta.url), 'utf8');
+  expect(picture).toBe(golden);
+});
+
+test('the blocks picture escapes words, so a project can never add markup to it', async () => {
+  const picture = drawBlocksPicture(await layoutsOf(), findColor);
+
+  expect(picture).toContain('>a &lt; b &amp; c</text>');
+  expect(picture).not.toContain('a < b');
+});
+
+test('the picture is as big as its stacks plus a margin, even where a stack sits above 0', async () => {
+  const picture = drawBlocksPicture(await layoutsOf(), findColor);
+
+  expect(picture).toMatch(/^<svg [^>]*viewBox="-16 -56 /);
+});
+
+test('a project with no blocks gives an empty picture of just the margin', () => {
+  expect(drawBlocksPicture([], findColor)).toContain(
+    'width="32" height="32" viewBox="-16 -16 32 32"',
+  );
+});
