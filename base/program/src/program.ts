@@ -23,6 +23,8 @@ export type Program = ProgramApi & {
   // A new title sends `program.titleChanged`, so the title bar can show it.
   setTitle(title: string): void;
   setModified(modified: string): void;
+  // A rebuild hands over the new plugin set; the project and its undo history stay (03 §11.2).
+  changeSetup(setup: ProgramSetup): void;
 };
 
 type ProgramState = {
@@ -99,18 +101,21 @@ export function createProgram(setup: ProgramSetup, firstProject: Project): Progr
     redo: () => {
       redo(state);
     },
-    findSlotValues: (slotType) => findSlotValues(state.project, setup, slotType),
+    findSlotValues: (slotType) => findSlotValues(state.project, state.setup, slotType),
     canUndo: () => state.undoSteps.length > 0,
     canRedo: () => state.redoSteps.length > 0,
     open: (fileText) => open(state, fileText),
-    save: () => writeProjectFile(state.project, setup),
+    save: () => writeProjectFile(state.project, state.setup),
     setTitle: (title) => {
       state.project = { ...state.project, title };
-      setup.send('program.titleChanged', { title });
+      state.setup.send('program.titleChanged', { title });
     },
     // Changed in place: views compare project objects, and the time is not something they show (05 §4.2).
     setModified: (modified) => {
       state.project.modified = modified;
+    },
+    changeSetup: (newSetup) => {
+      state.setup = newSetup;
     },
   };
 }
