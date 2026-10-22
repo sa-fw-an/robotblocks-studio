@@ -39,12 +39,25 @@ export function makeApi(project: () => Project, services: Record<string, object>
     text: { find: (key) => key },
     announce: () => undefined,
     program: { read: project, apply: () => undefined, findSlotValues: () => [] },
-    engine: { trigger: () => undefined, holdRunUntil: (ready) => ready.then(() => undefined) },
+    engine: {
+      trigger: () => undefined,
+      holdRunUntil: (ready) => ready.then(() => undefined),
+      renderHeadless: () => Promise.reject(new Error('Engine tests render through the engine')),
+      isRendering: () => false,
+      status: () => 'stopped',
+      listThreads: () => [],
+      record: () => undefined,
+    },
     time: {
       now: () => 0,
       toClockTime: (runTime) => runTime,
       provideClock: () => undefined,
       bookVisual: () => undefined,
+    },
+    tools: { open: () => undefined },
+    assets: {
+      store: () => Promise.reject(new Error('No assets here')),
+      read: () => Promise.resolve(undefined),
     },
   };
 }

@@ -53,16 +53,9 @@ function readSettings(value: PlainValue | undefined): Record<string, PlainObject
   return settings;
 }
 
-function parsePlainObject(text: string): PlainObject {
-  // JSON.parse only ever makes plain values; this is the file's checked boundary.
-  const parsed = JSON.parse(text) as PlainValue;
-  if (!isPlainObject(parsed)) throw new Error('A preset file must hold one JSON object');
-  return parsed;
-}
-
-/** Reads a preset file. Throws if it isn't a preset; drops parts it can't read, so an older app still opens it (03 §10.2). */
-export function readPresetFile(text: string): Preset {
-  const file = parsePlainObject(text);
+/** Reads a preset kept as plain data, like one in browser storage. Throws if it isn't a preset; drops parts it can't read, so an older app still opens it (03 §10.2). */
+export function readPreset(file: PlainValue): Preset {
+  if (!isPlainObject(file)) throw new Error('A preset file must hold one JSON object');
   if (file.format !== PRESET_FORMAT || file.formatVersion !== PRESET_FORMAT_VERSION) {
     throw new Error(`This is not a ${PRESET_FORMAT} file of version ${PRESET_FORMAT_VERSION}`);
   }
@@ -75,6 +68,45 @@ export function readPresetFile(text: string): Preset {
     plugins: textList(file.plugins),
     blocks: readBlocks(file.blocks),
     settings: readSettings(file.settings),
+  };
+}
+
+/** Reads a preset file's text. Throws if it isn't a preset file (03 §10.1). */
+export function readPresetFile(text: string): Preset {
+  // JSON.parse only ever makes plain values; this is the file's checked boundary.
+  return readPreset(JSON.parse(text) as PlainValue);
+}
+
+/** A preset as the plain data of its file: what a preset file and browser storage hold (03 §10.1). */
+export function presetFileData(preset: Preset): PlainObject {
+  return {
+    format: PRESET_FORMAT,
+    formatVersion: PRESET_FORMAT_VERSION,
+    id: preset.id,
+    name: preset.name,
+    plugins: [...preset.plugins],
+    blocks: structuredClone(preset.blocks),
+    settings: structuredClone(preset.settings),
+  };
+}
+
+/** A preset file's text, laid out for people to read. */
+export function writePresetFile(preset: Preset): string {
+  return `${JSON.stringify(presetFileData(preset), null, 2)}\n`;
+}
+
+/** A teacher's own preset: the chosen preset with the user's changes on top, as one complete preset (03 §11.5). */
+export function makeCustomPreset(preset: Preset, changes: PresetChanges, name: string): Preset {
+  const words = name
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '-')
+    .replace(/^-|-$/g, '');
+  return {
+    id: `custom-${words === '' ? 'preset' : words}`,
+    name,
+    plugins: choosePlugins(preset, changes),
+    blocks: structuredClone(preset.blocks),
+    settings: structuredClone(preset.settings),
   };
 }
 

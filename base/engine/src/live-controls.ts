@@ -26,7 +26,7 @@ async function chooseClock(live: LiveRun): Promise<Clock> {
 // Gives false when Stop was pressed while the plugins were getting ready (06 §17).
 async function getReady(live: LiveRun): Promise<boolean> {
   const runNumber = live.runNumber;
-  await prepareRun(live.state);
+  await prepareRun(live.state, { isHeadless: false });
   const clock = await chooseClock(live);
   if (runNumber !== live.runNumber) return false;
   live.runClock = clock;

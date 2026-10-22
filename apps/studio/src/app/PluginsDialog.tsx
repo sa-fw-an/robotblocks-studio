@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { PluginsScreen } from '@rbs/app';
 import type { FindText, PresetCard, ProjectSource } from '@rbs/app';
 import { choosePlugins } from '@rbs/kernel';
+import type { Preset } from '@rbs/kernel';
 import { catalog } from '../catalog';
 import { SHIPPED_PRESETS } from '../presets/shipped-presets';
 import { listPluginsUsedBy } from './plugin-offer';
@@ -17,6 +18,13 @@ export function listPresetCards(findText: FindText): PresetCard[] {
     title: findText(`presets.${preset.id}.name`),
     about: findText(`presets.${preset.id}.about`),
   }));
+}
+
+// A preset opened from a file shows as one more card, with the name its teacher gave it (03 §11.5).
+function listCardsWith(chosen: Preset, findText: FindText): PresetCard[] {
+  const cards = listPresetCards(findText);
+  if (cards.some((card) => card.id === chosen.id)) return cards;
+  return [...cards, { id: chosen.id, title: chosen.name, about: findText('presets.custom.about') }];
 }
 
 type PluginsDialogProps = {
@@ -41,7 +49,7 @@ export function PluginsDialog({
       chosen={choosePlugins(preset, changes)}
       usedByProject={listPluginsUsedBy(project.read())}
       findText={findText}
-      presets={listPresetCards(findText)}
+      presets={listCardsWith(preset, findText)}
       chosenPreset={preset.id}
       choosePreset={pluginSet.choosePreset}
       turnOn={pluginSet.turnOn}

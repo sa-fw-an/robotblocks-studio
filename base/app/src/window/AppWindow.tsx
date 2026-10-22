@@ -25,6 +25,8 @@ import { StatusBar } from './StatusBar';
 import { Toolbar } from './Toolbar';
 import { usePhoneView } from './use-phone-view';
 import type { UserSettings } from './user-settings';
+import type { ToolStore } from '../tools/tool-store';
+import type { PresetActions } from './PresetForms';
 import { useWindowKeys } from './use-window-keys';
 import { useWindowLook } from './use-window-look';
 import { WindowMiddle } from './WindowMiddle';
@@ -39,6 +41,8 @@ import './look.css';
 /** Everything the join hands the window: the base's parts, the words, and the editor's views. */
 export type AppWindowProps = {
   kernel: Pick<Kernel, 'registry' | 'apiFor' | 'plugins'>;
+  // The base's own messages, like `app.keyPressed`, go out here (09 §7.1).
+  messages: Pick<Kernel['messages'], 'send'>;
   // The run controls drive it, and the window shows its booked drawings on every screen frame (07 §5).
   engine: RunEngine & DrawingEngine;
   run: RunSource;
@@ -66,6 +70,10 @@ export type AppWindowProps = {
   workspace: ReactNode;
   // True while blocks are being dragged: on a phone the palette drawer then slides away (08 §13.2).
   isDragging: boolean;
+  // The open tool windows, kept by the App across rebuilds (09 §6).
+  toolStore: ToolStore;
+  // Teachers' presets are the join's, since switching preset rebuilds the app (03 §11.5).
+  presets: PresetActions;
 };
 
 function SkipLinks({ findText, hasStage }: { findText: FindText; hasStage: boolean }): ReactNode {
@@ -120,6 +128,18 @@ function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
       examples={props.examples}
       openPlugins={props.openPlugins}
       closeSettings={props.close}
+      exportParts={{
+        kernel,
+        readProject: () => props.project.read(),
+        lastSeed: () => props.run.read().seed,
+        stopRun: () => {
+          props.engine.stop();
+        },
+      }}
+      openTool={(tool) => {
+        props.toolStore.open(tool);
+      }}
+      presets={props.presets}
     />
   );
   return <SettingsScreen {...props} sections={sections} projectActions={projectActions} />;
@@ -195,6 +215,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
         {...props}
         registry={kernel.registry}
         parts={parts}
+        toolParts={{ ...props, store: props.toolStore }}
         phoneStatusBar={isPhone ? statusBar : undefined}
       />
       {isPhone ? bottomBar : statusBar}

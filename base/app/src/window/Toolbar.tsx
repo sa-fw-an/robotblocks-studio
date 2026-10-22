@@ -54,6 +54,7 @@ export function Toolbar(props: ToolbarProps): ReactNode {
   return (
     <header
       className="rbs-toolbar"
+      data-rbs-target="toolbar"
       aria-label={parts.findText('window.spaces.toolbar')}
       data-space
       tabIndex={-1}

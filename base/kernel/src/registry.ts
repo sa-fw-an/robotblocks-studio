@@ -1,12 +1,15 @@
 import type {
   BlockDefinition,
+  ExporterDefinition,
   PaletteDefinition,
   PieceDefinition,
   PluginContents,
+  PluginInfo,
   PluginMemory,
   RunHooks,
   SettingDefinition,
   SlotTypeDefinition,
+  ToolDefinition,
   TriggerDefinition,
   UpgradeStep,
   ValueTypeDefinition,
@@ -25,6 +28,8 @@ export type Registry = {
   triggers: Map<string, TriggerDefinition>;
   services: Map<string, object>;
   pieces: Map<string, PieceDefinition>;
+  tools: Map<string, ToolDefinition>;
+  exporters: Map<string, ExporterDefinition>;
   settings: Map<string, SettingDefinition>;
   // These three are kept by plugin name, in load order.
   memory: Map<string, PluginMemory>;
@@ -43,6 +48,8 @@ export function makeEmptyRegistry(): Registry {
     triggers: new Map(),
     services: new Map(),
     pieces: new Map(),
+    tools: new Map(),
+    exporters: new Map(),
     settings: new Map(),
     memory: new Map(),
     upgrades: new Map(),
@@ -68,6 +75,17 @@ function addColors(registry: Registry, plugin: string, contents: PluginContents)
   }
 }
 
+/** Throws if a block sits in another plugin's palette, like `tools.tools`, without that plugin in its needs (03 §5). */
+export function checkBlockPalettes(info: PluginInfo, contents: PluginContents): void {
+  for (const block of contents.blocks ?? []) {
+    const owner = block.palette.includes('.') ? (block.palette.split('.')[0] ?? '') : info.name;
+    if (owner === info.name || info.needs.includes(owner)) continue;
+    throw new Error(
+      `${info.name}.${block.name} sits in ${block.palette}, but ${owner} is not in its needs`,
+    );
+  }
+}
+
 export function register(registry: Registry, plugin: string, contents: PluginContents): void {
   addByFullName(registry.blocks, plugin, contents.blocks);
   addByFullName(registry.palettes, plugin, contents.palettes);
@@ -76,6 +94,8 @@ export function register(registry: Registry, plugin: string, contents: PluginCon
   addByFullName(registry.valueTypes, plugin, contents.valueTypes);
   addByFullName(registry.triggers, plugin, contents.triggers);
   addByFullName(registry.pieces, plugin, contents.pieces);
+  addByFullName(registry.tools, plugin, contents.tools);
+  addByFullName(registry.exporters, plugin, contents.exporters);
   addByFullName(registry.settings, plugin, contents.settings);
   for (const message of contents.messages ?? []) registry.messages.add(`${plugin}.${message}`);
   if (contents.memory) registry.memory.set(plugin, contents.memory);
@@ -102,6 +122,8 @@ export function removePlugin(registry: Registry, plugin: string): void {
   removeOwned(registry.triggers, plugin);
   removeOwned(registry.services, plugin);
   removeOwned(registry.pieces, plugin);
+  removeOwned(registry.tools, plugin);
+  removeOwned(registry.exporters, plugin);
   removeOwned(registry.settings, plugin);
   registry.memory.delete(plugin);
   registry.upgrades.delete(plugin);

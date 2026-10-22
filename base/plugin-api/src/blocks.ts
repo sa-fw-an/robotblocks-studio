@@ -20,6 +20,7 @@ export type Trigger<Slots extends SlotDefinitions = SlotDefinitions> =
 
 type BlockBasics<Slots extends SlotDefinitions> = {
   name: string;
+  // This plugin's palette by short name, or a palette of a plugin it needs by full name, like `tools.tools` (03 §5).
   palette: string;
   slots?: Slots;
   // Full names of blocks this one works best inside. A soft hint only (04 §7).
@@ -43,6 +44,8 @@ export type HolderBlock<Slots extends SlotDefinitions = SlotDefinitions> = Block
 export type StartBlock<Slots extends SlotDefinitions = SlotDefinitions> = BlockBasics<Slots> & {
   shape: 'start';
   trigger: Trigger<Slots>;
+  // Only for the trigger `'tool'`: the short name of this plugin's tool a click opens (04 §11.4).
+  tool?: string;
 };
 
 /** An End block: nothing goes below it. Only `forever` has a mouth (04 §4.2). */

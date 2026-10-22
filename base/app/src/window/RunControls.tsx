@@ -89,6 +89,7 @@ export function RunControls(props: RunControlsProps): ReactNode {
   return (
     <div
       id="run-controls"
+      data-rbs-target="run.controls"
       className="rbs-run"
       role="group"
       aria-label={findText('window.runControls')}

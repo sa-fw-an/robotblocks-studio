@@ -10,5 +10,8 @@
   "art": {
     "name": "Arte",
     "about": "Para dibujar y para matemáticas, sin sonido."
+  },
+  "custom": {
+    "about": "Abierto desde un archivo de perfil."
   }
 }

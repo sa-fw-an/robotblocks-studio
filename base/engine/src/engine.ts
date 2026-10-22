@@ -1,5 +1,16 @@
-import type { BlockId, EngineApi, TimeApi } from '@rbs/plugin-api';
+import type {
+  BlockId,
+  Booking,
+  EngineApi,
+  ProgramApi,
+  RenderOptions,
+  ThreadStatus,
+  TimeApi,
+} from '@rbs/plugin-api';
 import { createEngineState } from './engine-state';
+import type { EngineState } from './engine-state';
+import { finishHeadless, prepareHeadless } from './headless';
+import type { HeadlessResult } from './headless';
 import {
   clickStack,
   pause,
@@ -14,6 +25,7 @@ import type { EngineParts, LiveRun, RunStatus } from './live-run';
 import { dueRunTime } from './live-run';
 import { endThreadsOnRemovedBlocks } from './program-edits';
 import { holdRunUntil } from './run-hold';
+import { listThreads } from './thread-list';
 import {
   bookDrawing,
   bookHighlight,
@@ -44,7 +56,18 @@ export type Engine = {
   // The App calls this on every screen frame too: it shows every drawing that is due (07 §5).
   showDueDrawings(): void;
   time: TimeApi;
+  // Every thread of the live run, for the Status tool (11 §6.1).
+  listThreads(): ThreadStatus[];
+  // A headless render of the project in `program`, a throwaway copy (06 §15, §16).
+  render(program: ProgramApi, options?: RenderOptions): Promise<HeadlessResult>;
+  // True only while a render runs blocks, so booking services know to record (07 §13.2).
+  isRendering(): boolean;
+  // The Kernel has already checked the name belongs to the plugin that records it.
+  record(booking: Booking): void;
 };
+
+// Only one render runs blocks at a time: that part never waits, so nothing else can start meanwhile.
+type Renders = { running: EngineState | undefined };
 
 function createLiveRun(parts: EngineParts): LiveRun {
   const live: LiveRun = {
@@ -85,8 +108,40 @@ function makeTimeApi(live: LiveRun): TimeApi {
   };
 }
 
+// The seed is the one asked for, else the project's fixed `app.seed`, else 0 (06 §10).
+function renderSeed(program: ProgramApi, options: RenderOptions): number {
+  const fixedSeed = program.read().settings.app?.seed;
+  return options.seed ?? (typeof fixedSeed === 'number' ? fixedSeed : 0);
+}
+
+async function render(
+  live: LiveRun,
+  renders: Renders,
+  program: ProgramApi,
+  options: RenderOptions = {},
+): Promise<HeadlessResult> {
+  const prepared = await prepareHeadless({
+    ...live.parts,
+    readProject: () => program.read(),
+    program,
+  });
+  renders.running = prepared.state;
+  try {
+    return finishHeadless(prepared, { ...options, seed: renderSeed(program, options) });
+  } finally {
+    renders.running = undefined;
+  }
+}
+
+function record(renders: Renders, booking: Booking): void {
+  if (renders.running === undefined)
+    throw new Error(`${booking.name} was recorded outside a render`);
+  renders.running.bookings.push(booking);
+}
+
 export function createEngine(parts: EngineParts): Engine {
   const live = createLiveRun(parts);
+  const renders: Renders = { running: undefined };
   return {
     status: () => live.status,
     play: (seed) => play(live, seed),
@@ -116,5 +171,11 @@ export function createEngine(parts: EngineParts): Engine {
       showDueDrawings(live.visuals, dueRunTime(live));
     },
     time: makeTimeApi(live),
+    listThreads: () => listThreads(live.state),
+    render: (program, options) => render(live, renders, program, options),
+    isRendering: () => renders.running !== undefined,
+    record: (booking) => {
+      record(renders, booking);
+    },
   };
 }

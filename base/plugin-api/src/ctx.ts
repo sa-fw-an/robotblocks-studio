@@ -5,7 +5,7 @@ import type { BlockId } from './project';
 import type { ServiceName } from './services';
 import type { SettingDefinition } from './settings';
 import type { AnySlotValues, SlotDefinitions, ValueOfSlot } from './slots';
-import type { MayPause, Signal, ThreadId, ThreadInfo } from './thread';
+import type { MayPause, Signal, ThreadId, ThreadInfo, ThreadStatus } from './thread';
 
 /** A stack found by its Start block, with that block's worked-out slot values (06 §7.3). */
 export type FoundStack = {
@@ -42,6 +42,13 @@ export type BlockCtx<Slots extends SlotDefinitions = SlotDefinitions> = {
   readonly thread: ThreadInfo;
   /** A plugin's thread memory for this thread. Pass that plugin's memory.ts: only its own code holds it. */
   memory<Thread extends PlainObject>(definition: PluginMemory<Thread>): Thread;
+  /** Another running thread's memory of a plugin, or undefined once that thread has ended. For services that report on other threads, like ensemble's (11 §6.3). */
+  memoryOf<Thread extends PlainObject>(
+    thread: ThreadId,
+    definition: PluginMemory<Thread>,
+  ): Thread | undefined;
+  /** Every thread running now, this one included, in the order they started (11 §6.3). */
+  listThreads(): ThreadStatus[];
   /** A plugin's shared memory. Pass that plugin's memory.ts: only its own code holds it. */
   sharedMemory<Shared extends PlainObject>(definition: PluginMemory<PlainObject, Shared>): Shared;
   /** One of this plugin's settings, as `api.settings.read` gives it (03 §12). */

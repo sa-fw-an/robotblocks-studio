@@ -134,10 +134,14 @@ function memoryIn(
 }
 
 // The fake keeps one memory per definition, made from that same definition, so the type matches.
-function memoryParts(record: FakeRecord): Pick<BlockCtx, 'memory' | 'sharedMemory'> {
+function memoryParts(
+  record: FakeRecord,
+): Pick<BlockCtx, 'memory' | 'sharedMemory' | 'memoryOf' | 'listThreads'> {
   return {
     memory: (definition) => memoryIn(record.threadMemories, definition, 'thread') as never,
     sharedMemory: (definition) => memoryIn(record.sharedMemories, definition, 'shared') as never,
+    memoryOf: () => undefined,
+    listThreads: () => [],
   };
 }
 

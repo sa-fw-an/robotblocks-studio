@@ -2,7 +2,7 @@ import { createEngine } from '@rbs/engine';
 import type { Engine, RunParts, WakeUpTimer } from '@rbs/engine';
 import { startPlugins } from '@rbs/kernel';
 import type { BaseParts, CatalogEntry, Kernel } from '@rbs/kernel';
-import type { Clock, PlainObject, PlainValue } from '@rbs/plugin-api';
+import type { Clock, PlainObject, PlainValue, Project } from '@rbs/plugin-api';
 import { createProgram, makeEmptyProject } from '@rbs/program';
 import type { Program, ProgramSetup } from '@rbs/program';
 import { readJoinedSetting } from './joined-settings';
@@ -16,6 +16,12 @@ type PluginChoice = {
   presetSettings: Readonly<Record<string, PlainObject>>;
 };
 
+/** For pages and tests with no browser storage: storing a file refuses, and nothing is ever found. */
+export const NO_ASSETS: BaseParts['assets'] = {
+  store: () => Promise.reject(new Error('This page keeps no pictures or sounds')),
+  read: () => Promise.resolve(undefined),
+};
+
 /** What the entry needs to start the base: which plugins, the user's settings, and the clock and timer for live runs. */
 type BaseSetup = PluginChoice & {
   catalog: readonly CatalogEntry[];
@@ -24,6 +30,8 @@ type BaseSetup = PluginChoice & {
   timer: WakeUpTimer;
   // The app's one screen-reader announcer, which plugins speak through (09 §13.1).
   announce: BaseParts['announce'];
+  // Where the pictures and sounds users add are kept (05 §3.4).
+  assets: BaseParts['assets'];
   reportError: (error: Error) => void;
 };
 
@@ -36,6 +44,8 @@ export type Base = {
   runParts: RunParts;
   /** The App hands over its words for the chosen language, and again whenever the language changes (09 §9.3). */
   setWords(findText: (fullKey: string) => string): void;
+  /** The App hands over how it opens tool windows, once its window exists (09 §6.2). */
+  setToolOpener(openTool: BaseParts['openTool']): void;
   /** Stops the run and every plugin, then loads a new set. The project and undo history stay (03 §11.2). Use the new base from then on. */
   rebuild(choice: PluginChoice): Promise<Base>;
 };
@@ -44,14 +54,39 @@ export type Base = {
 type LateParts = {
   presetSettings: Readonly<Record<string, PlainObject>>;
   program?: Program;
+  programSetup?: ProgramSetup;
   engine?: Engine;
   providedClock?: Clock;
   findText?: (fullKey: string) => string;
+  openTool?: BaseParts['openTool'];
 };
 
 function joined<Part>(part: Part | undefined): Part {
   if (part === undefined) throw new Error('The base is still starting: wait until start is done');
   return part;
+}
+
+// A render gets its own copy of the project, which tells no one about its edits (06 §15).
+function makeThrowawayProgram(late: LateParts, project: Project): Program {
+  const setup = { ...joined(late.programSetup), send: () => undefined };
+  return createProgram(setup, structuredClone(project));
+}
+
+function makeForwardingEngine(late: LateParts): BaseParts['engine'] {
+  return {
+    trigger: (name, data, options) => {
+      joined(late.engine).trigger(name, data, options);
+    },
+    holdRunUntil: (ready) => joined(late.engine).holdRunUntil(ready),
+    renderHeadless: (project, options) =>
+      joined(late.engine).render(makeThrowawayProgram(late, project), options),
+    isRendering: () => late.engine?.isRendering() ?? false,
+    status: () => late.engine?.status() ?? 'stopped',
+    listThreads: () => late.engine?.listThreads() ?? [],
+    record: (name, runTime, data) => {
+      joined(late.engine).record({ name, runTime, data });
+    },
+  };
 }
 
 // Plugins start before the Program and Engine exist, so the Kernel gets parts that pass calls on later.
@@ -60,6 +95,10 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
     // Until the App hands over its words, a key stands in for its words, as when a word is missing (09 §9.2).
     findText: (fullKey) => late.findText?.(fullKey) ?? fullKey,
     announce: setup.announce,
+    assets: setup.assets,
+    openTool: (fullName, options) => {
+      joined(late.openTool)(fullName, options);
+    },
     readSetting: (fullName, setting) =>
       readJoinedSetting(fullName, setting, {
         userValues: setup.readUserValues(),
@@ -73,12 +112,7 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
       },
       findSlotValues: (slotType) => joined(late.program).findSlotValues(slotType),
     },
-    engine: {
-      trigger: (name, data, options) => {
-        joined(late.engine).trigger(name, data, options);
-      },
-      holdRunUntil: (ready) => joined(late.engine).holdRunUntil(ready),
-    },
+    engine: makeForwardingEngine(late),
     time: {
       now: () => joined(late.engine).time.now(),
       toClockTime: (runTime) => joined(late.engine).time.toClockTime(runTime),
@@ -158,6 +192,9 @@ function joinEngine(layers: Layers): Base {
     setWords: (findText) => {
       late.findText = findText;
     },
+    setToolOpener: (openTool) => {
+      late.openTool = openTool;
+    },
     rebuild: (choice) => rebuildLayers(layers, choice),
   };
 }
@@ -172,6 +209,7 @@ async function rebuildLayers(layers: Layers, choice: PluginChoice): Promise<Base
   late.presetSettings = choice.presetSettings;
   const kernel = await layers.kernel.rebuild(choice.chosen);
   const programSetup = makeProgramSetup(kernel);
+  late.programSetup = programSetup;
   layers.program.changeSetup(programSetup);
   return joinEngine({ ...layers, kernel, programSetup });
 }
@@ -186,11 +224,18 @@ export async function startBase(setup: BaseSetup): Promise<Base> {
     reportError: setup.reportError,
   });
   const programSetup = makeProgramSetup(kernel);
+  late.programSetup = programSetup;
   const program = createProgram(programSetup, makeFirstProject());
   late.program = program;
   // The Engine ends threads whose block an edit step took away (06 §14). The listener stays across rebuilds.
   kernel.messages.on('program.changed', () => {
     late.engine?.checkRunningBlocks();
   });
+  // A run's edits share one undo step until it stops or finishes (05 §4.4).
+  for (const ended of ['run.stopped', 'run.finished']) {
+    kernel.messages.on(ended, () => {
+      program.closeRunGroup();
+    });
+  }
   return joinEngine({ kernel, program, programSetup, late, setup });
 }

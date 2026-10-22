@@ -8,7 +8,7 @@ import type { StageService } from '../../../plugins/stage/services';
 import { linesOn, makeFakeStage } from '../../../plugins/turtle/tests/fake-stage';
 import type { FakeStage } from '../../../plugins/turtle/tests/fake-stage';
 import { catalog } from '../src/catalog';
-import { startBase } from '../src/start-base';
+import { NO_ASSETS, startBase } from '../src/start-base';
 import type { Base } from '../src/start-base';
 
 type TestBlock = { name: string; slots: Record<string, PlainValue> };
@@ -87,6 +87,7 @@ async function startTurtles(
     presetSettings: {},
     readUserValues: () => ({}),
     announce: () => undefined,
+    assets: NO_ASSETS,
     reportError: (error) => {
       throw error;
     },

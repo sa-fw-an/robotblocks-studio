@@ -1,0 +1,49 @@
+import type { Kernel } from '@rbs/kernel';
+import type { ExportCtx, Project } from '@rbs/plugin-api';
+import { fileNameFor } from '../storage/project-files';
+
+// A program with `forever` is cut here unless the exporter asks for another length (07 §13.2).
+const EXPORT_SECONDS = 60;
+
+/** What an export needs from the App: the plugins, the project, the last run's seed and a way to stop the run. */
+export type ExportParts = {
+  kernel: Pick<Kernel, 'registry' | 'apiFor'>;
+  readProject: () => Project;
+  // The seed of the last run, so the export matches what was heard (07 §13.2).
+  lastSeed: () => number | undefined;
+  stopRun: () => void;
+};
+
+/** A file ready to download. */
+export type ExportedFile = { fileName: string; bytes: Uint8Array; type: string };
+
+async function toBytes(made: Blob | Uint8Array | string): Promise<Uint8Array> {
+  if (typeof made === 'string') return new TextEncoder().encode(made);
+  if (made instanceof Uint8Array) return made;
+  return new Uint8Array(await made.arrayBuffer());
+}
+
+/** Runs one exporter, by full name like `export-midi.midi`, on the open project, and gives back its file (05 §11, 07 §13.2). */
+export async function exportProject(
+  parts: ExportParts,
+  exporter: string,
+  untitled: string,
+): Promise<ExportedFile> {
+  const definition = parts.kernel.registry.exporters.get(exporter);
+  if (definition === undefined) throw new Error(`There is no exporter called ${exporter}`);
+  const api = parts.kernel.apiFor(exporter.split('.')[0] ?? exporter);
+  const project = parts.readProject();
+  // The render uses the same plugins as live play, so a running program stops first (06 §16).
+  parts.stopRun();
+  const ctx: ExportCtx = {
+    api,
+    render: (options) =>
+      api.engine.renderHeadless(project, {
+        seed: parts.lastSeed(),
+        maxTime: options?.maxTime ?? EXPORT_SECONDS,
+      }),
+  };
+  const bytes = await toBytes(await definition.run(project, ctx));
+  const fileName = fileNameFor(project.title, untitled, definition.extension);
+  return { fileName, bytes, type: definition.mimeType };
+}

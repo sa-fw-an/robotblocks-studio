@@ -1,4 +1,5 @@
 import type {
+  Booking,
   Clock,
   EngineApi,
   PlainValue,
@@ -118,17 +119,26 @@ function makeFakeTime(clock: { now: number }, offset: number): TimeApi {
   };
 }
 
-/** An engine api that records every hold. A hold ends when what it waits for is ready. */
-function makeFakeEngine(): { engine: EngineApi; holds: Promise<unknown>[] } {
+/** A headless render the test can switch on: while it is on, booking services record into `bookings`. */
+type FakeRender = { isOn: boolean; bookings: Booking[] };
+
+/** An engine api that records every hold, and every booking while the fake render is on. */
+function makeFakeEngine(): { engine: EngineApi; holds: Promise<unknown>[]; render: FakeRender } {
   const holds: Promise<unknown>[] = [];
+  const render: FakeRender = { isOn: false, bookings: [] };
   const engine: EngineApi = {
     trigger: () => undefined,
     holdRunUntil(ready) {
       holds.push(ready);
       return ready.then(() => undefined);
     },
+    renderHeadless: () => Promise.reject(new Error('Sound tests render nothing')),
+    isRendering: () => render.isOn,
+    status: () => 'stopped',
+    listThreads: () => [],
+    record: (name, runTime, data) => render.bookings.push({ name, runTime, data }),
   };
-  return { engine, holds };
+  return { engine, holds, render };
 }
 
 /** A plugin api whose services are the ones provided to it, with the given slot values in the project. */
@@ -155,6 +165,8 @@ export function makeFakeApi(clock: { now: number }, slotValues: PlainValue[] = [
     program: { read: notInTheseTests, apply: notInTheseTests, findSlotValues: () => slotValues },
     engine,
     time: { ...makeFakeTime(clock, 0), provideClock: (given) => clocks.push(given) },
+    tools: { open: notInTheseTests },
+    assets: { store: notInTheseTests, read: notInTheseTests },
   };
   return {
     api,
@@ -172,9 +184,9 @@ function notInTheseTests(): never {
 /** The sound service on a fake output, with the plain test tone already loaded. */
 export async function makeTestSound(offset = 0) {
   const fake = makeFakeOutput();
-  const { engine, holds } = makeFakeEngine();
+  const { engine, holds, render } = makeFakeEngine();
   const sound = makeSoundService(makeFakeTime(fake.clock, offset), engine, fake.output);
   sound.registerInstrument(TONE.instrument, { kind: 'synth', synth: 'sine', hz: 440 });
   await sound.load([TONE.instrument]);
-  return { ...fake, sound, holds };
+  return { ...fake, sound, holds, render };
 }

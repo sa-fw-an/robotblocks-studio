@@ -1,0 +1,93 @@
+import type { BlockId } from '@rbs/plugin-api';
+
+/** One open tool window. There is one per tool, named by the tool's full name (09 §6.2). */
+export type OpenTool = {
+  tool: string;
+  openedFrom: BlockId | undefined;
+  hasUnsavedWork: boolean;
+  // True while the window asks "close without making blocks?" (09 §6.2).
+  isAskingToClose: boolean;
+};
+
+/** The open tool windows, the last one on top, and the ways to change them. */
+export type ToolStore = {
+  read: () => readonly OpenTool[];
+  /** Calls `listener` after every change. Gives back a function that stops listening. */
+  subscribe: (listener: () => void) => () => void;
+  /** Opens a tool, or brings its open window to the front. */
+  open: (tool: string, options?: { openedFrom?: BlockId }) => void;
+  bringToFront: (tool: string) => void;
+  setUnsavedWork: (tool: string, hasUnsavedWork: boolean) => void;
+  /** Closes the window, or asks first while the tool has unsaved work. */
+  askToClose: (tool: string) => void;
+  /** The answer to that question: yes closes, no keeps the window open. */
+  answerClose: (tool: string, isYes: boolean) => void;
+  /** Closes every window whose tool is no longer on, as after a plugin is turned off (09 §14). */
+  closeAllBut: (tools: ReadonlySet<string>) => void;
+};
+
+type Change = (open: readonly OpenTool[]) => readonly OpenTool[];
+
+function without(open: readonly OpenTool[], tool: string): OpenTool[] {
+  return open.filter((shown) => shown.tool !== tool);
+}
+
+// The one clicked last is on top: it is drawn last (09 §6.2).
+function toFront(open: readonly OpenTool[], tool: string): readonly OpenTool[] {
+  const shown = open.find((candidate) => candidate.tool === tool);
+  if (shown === undefined || open.at(-1) === shown) return open;
+  return [...without(open, tool), shown];
+}
+
+function update(open: readonly OpenTool[], tool: string, fields: Partial<OpenTool>): OpenTool[] {
+  return open.map((shown) => (shown.tool === tool ? { ...shown, ...fields } : shown));
+}
+
+function openTool(open: readonly OpenTool[], tool: string, openedFrom?: BlockId): OpenTool[] {
+  const shown = open.find((candidate) => candidate.tool === tool);
+  const fresh = { tool, openedFrom, hasUnsavedWork: false, isAskingToClose: false };
+  return [...without(open, tool), shown === undefined ? fresh : { ...shown, openedFrom }];
+}
+
+function askToClose(open: readonly OpenTool[], tool: string): readonly OpenTool[] {
+  const shown = open.find((candidate) => candidate.tool === tool);
+  if (shown?.hasUnsavedWork === true) return update(open, tool, { isAskingToClose: true });
+  return without(open, tool);
+}
+
+/** Makes the store of open tool windows. The App keeps one for the whole visit, across rebuilds. */
+export function makeToolStore(): ToolStore {
+  let open: readonly OpenTool[] = [];
+  const listeners = new Set<() => void>();
+  function change(next: Change): void {
+    open = next(open);
+    for (const listener of listeners) listener();
+  }
+  return {
+    read: () => open,
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    open: (tool, options) => {
+      change((now) => openTool(now, tool, options?.openedFrom));
+    },
+    bringToFront: (tool) => {
+      change((now) => toFront(now, tool));
+    },
+    setUnsavedWork: (tool, hasUnsavedWork) => {
+      change((now) => update(now, tool, { hasUnsavedWork }));
+    },
+    askToClose: (tool) => {
+      change((now) => askToClose(now, tool));
+    },
+    answerClose: (tool, isYes) => {
+      change((now) => (isYes ? without(now, tool) : update(now, tool, { isAskingToClose: false })));
+    },
+    closeAllBut: (tools) => {
+      change((now) => now.filter((shown) => tools.has(shown.tool)));
+    },
+  };
+}

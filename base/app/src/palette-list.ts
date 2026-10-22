@@ -13,9 +13,16 @@ type IsBlockShown = (fullName: string) => boolean;
 
 type PaletteParts = { registry: Registry; findText: FindText; isShown: IsBlockShown };
 
-function listBlocksIn(parts: PaletteParts, plugin: string, palette: string): string[] {
+/** The full name of the palette a block sits in: its own plugin's, by short name, or one of its needs', by full name, like `tools.tools` (03 §5). */
+export function paletteOfBlock(blockFullName: string, palette: string): string {
+  if (palette.includes('.')) return palette;
+  return `${blockFullName.slice(0, blockFullName.indexOf('.'))}.${palette}`;
+}
+
+// In load order, so the palette's own blocks come first, then those other plugins add to it.
+function listBlocksIn(parts: PaletteParts, paletteFullName: string): string[] {
   return [...parts.registry.blocks]
-    .filter(([fullName, block]) => fullName.startsWith(`${plugin}.`) && block.palette === palette)
+    .filter(([fullName, block]) => paletteOfBlock(fullName, block.palette) === paletteFullName)
     .map(([fullName]) => fullName)
     .filter(parts.isShown);
 }
@@ -29,7 +36,7 @@ function lookAtPalette(
     fullName: `${plugin}.${palette.name}`,
     title: parts.findText(`${plugin}.palettes.${palette.name}`),
     colorName: `${plugin}.${palette.color}`,
-    blocks: listBlocksIn(parts, plugin, palette.name),
+    blocks: listBlocksIn(parts, `${plugin}.${palette.name}`),
   };
 }
 

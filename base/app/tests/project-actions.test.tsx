@@ -28,6 +28,8 @@ test('there is no separate app menu: Settings opens on its Project section with 
     'Examples…',
     'Save to a file',
     'Plugins and presets…',
+    'Save as preset…',
+    'Open preset…',
     'Keyboard shortcuts',
   ]);
 });

@@ -67,9 +67,10 @@
   display: block;
 }
 
+/* Tool sheets cover every tab, so their layer stays visible too (09 §6.1). */
 .rbs-window[data-phone-view]:not([data-phone-view='blocks'])
   .rbs-workspace
-  > :not(.rbs-stage-card) {
+  > :not(.rbs-stage-card, .rbs-tool-layer) {
   visibility: hidden;
 }
 

@@ -5,7 +5,7 @@ export type WindowKeyAction =
 /** The parts of a key press the window looks at. A browser `KeyboardEvent` has all of them. */
 export type KeyPress = Pick<
   KeyboardEvent,
-  'key' | 'ctrlKey' | 'metaKey' | 'shiftKey' | 'target' | 'defaultPrevented'
+  'key' | 'code' | 'ctrlKey' | 'metaKey' | 'shiftKey' | 'target' | 'defaultPrevented'
 >;
 
 const TYPING_FIELDS = 'input, textarea, select, [contenteditable="true"]';
@@ -33,4 +33,10 @@ export function findWindowKeyAction(press: KeyPress): WindowKeyAction | undefine
   if (press.key === 'Escape') return 'stop';
   if (press.key === ' ' && !isInside(press.target, CONTROLS)) return 'playOrStop';
   return undefined;
+}
+
+/** Whether a key press goes on to plugins as `app.keyPressed`: only one nothing else used, made while not typing, with no Ctrl or Cmd (09 §7.1, 11 §6.3). */
+export function isKeyForPlugins(press: KeyPress): boolean {
+  if (press.defaultPrevented || press.ctrlKey || press.metaKey) return false;
+  return !isInside(press.target, TYPING_FIELDS);
 }
