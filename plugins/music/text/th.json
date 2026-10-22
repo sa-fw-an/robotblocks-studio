@@ -1,0 +1,562 @@
+{
+  "title": "ดนตรี",
+  "palettes": {
+    "rhythm": "จังหวะ",
+    "meter": "อัตราจังหวะ",
+    "pitch": "ระดับเสียง",
+    "intervals": "ช่วงเวลา",
+    "tone": "โทน",
+    "ornament": "เครื่องประดับ",
+    "volume": "ปริมาณ"
+  },
+  "settings": {
+    "tempo": {
+      "label": "จังหวะ"
+    },
+    "meter": {
+      "label": "อัตราจังหวะ"
+    },
+    "key": {
+      "label": "คีย์"
+    },
+    "mode": {
+      "label": "โหมด",
+      "major": "วิชาเอก",
+      "minor": "ส่วนน้อย",
+      "dorian": "โดเรียน",
+      "phrygian": "ฟรีเกียน",
+      "lydian": "ลิเดียน",
+      "mixolydian": "มิกโซลิเดียน",
+      "locrian": "ล็อกเรียน",
+      "ionian": "โยน",
+      "aeolian": "ชาวเอโอเลียน",
+      "harmonic-major": "ฮาร์มอนิกเมเจอร์",
+      "natural-minor": "ผู้เยาว์ตามธรรมชาติ",
+      "harmonic-minor": "ฮาร์มอนิกไมเนอร์",
+      "melodic-minor": "ไพเราะเล็กน้อย",
+      "jazz-minor": "แจ๊สไมเนอร์",
+      "arabic": "ภาษาอาหรับ",
+      "byzantine": "ไบเซนไทน์",
+      "enigmatic": "ลึกลับ",
+      "ethiopian": "ชาวเอธิโอเปีย",
+      "geez": "แหวะ",
+      "hindu": "ฮินดู",
+      "hungarian": "ฮังการี",
+      "maqam": "มาคัม",
+      "romanian-minor": "ผู้เยาว์ชาวโรมาเนีย",
+      "spanish-gypsy": "ยิปซีสเปน",
+      "octatonic": "ออคโทนิก",
+      "spanish": "สเปน",
+      "bebop": "บีบอป",
+      "diminished": "ลดลง",
+      "algerian": "ชาวแอลจีเรีย",
+      "chromatic": "รงค์",
+      "minor-blues": "ไมเนอร์บลูส์",
+      "major-blues": "เมเจอร์บลูส์",
+      "whole-tone": "ทั้งโทนเสียง",
+      "minor-pentatonic": "เพนทาโทนิกเล็กน้อย",
+      "major-pentatonic": "เพนทาโทนิกที่สำคัญ",
+      "chinese": "ชาวจีน",
+      "egyptian": "ชาวอียิปต์",
+      "hirajoshi": "ฮิราโจชิ",
+      "in": "ใน",
+      "minyo": "แต่งงานแล้ว",
+      "fibonacci": "ฟีโบนัชชี",
+      "custom": "กำหนดเอง"
+    },
+    "instrument": {
+      "label": "อุปกรณ์"
+    },
+    "movable-do": {
+      "label": "เคลื่อนย้ายได้"
+    },
+    "temperament": {
+      "label": "อารมณ์",
+      "just": "แค่น้ำเสียง",
+      "pythagorean": "พีทาโกรัส",
+      "custom": "กำหนดเอง"
+    }
+  },
+  "pitch-wheel": {
+    "label": "ระดับเสียง",
+    "name": "ชื่อ",
+    "octave": "เสียงแปดคู่"
+  },
+  "note-value-wheel": {
+    "label": "ค่าหมายเหตุ",
+    "note": "โน้ต",
+    "triplet": "แฝดสาม"
+  },
+  "note": {
+    "label": "โน้ต",
+    "slots": {
+      "value": "ค่า"
+    }
+  },
+  "rest": {
+    "label": "พัก"
+  },
+  "tie": {
+    "label": "รวม"
+  },
+  "note-value": {
+    "label": "ค่าของโน้ต"
+  },
+  "set-tempo": {
+    "slots": {
+      "bpm": "บีทต่อนาที",
+      "beat-value": "เอาชนะคุณค่า"
+    }
+  },
+  "master-tempo": {
+    "slots": {
+      "bpm": "บีทต่อนาที",
+      "beat-value": "เอาชนะคุณค่า"
+    }
+  },
+  "set-meter": {
+    "slots": {
+      "value": "เอาชนะคุณค่า"
+    }
+  },
+  "on-every-beat": {
+    "label": "ในทุกจังหวะทำ",
+    "slots": {
+      "action": "การกระทำ"
+    }
+  },
+  "on-every-note": {
+    "label": "ในทุกโน้ตทำ",
+    "slots": {
+      "action": "การกระทำ"
+    }
+  },
+  "beat-count": {
+    "label": "เอาชนะการนับ"
+  },
+  "notes-played": {
+    "label": "เล่นโน้ตแล้ว",
+    "slots": {
+      "value": "ค่า"
+    }
+  },
+  "whole-notes-played": {
+    "label": "เล่นโน้ตทั้งหมดแล้ว"
+  },
+  "pitch": {
+    "label": "ระดับเสียง",
+    "slots": {
+      "pitch": "ระดับเสียง"
+    }
+  },
+  "pitch-number": {
+    "label": "หมายเลขสนาม",
+    "slots": {
+      "number": "ตัวเลข"
+    }
+  },
+  "hertz": {
+    "label": "เฮิรตซ์",
+    "slots": {
+      "hz": "เฮิรตซ์"
+    }
+  },
+  "sharp": {
+    "label": "เสียงแหลม ♯"
+  },
+  "flat": {
+    "label": "ราบ ♭"
+  },
+  "current-pitch": {
+    "label": "สนามปัจจุบัน"
+  },
+  "pitch-as": {
+    "slots": {
+      "pitch": "ระดับเสียง"
+    },
+    "options": {
+      "hertz": "เฮิรตซ์",
+      "pitch-number": "หมายเลขสนาม",
+      "alphabet": "ตัวอักษร",
+      "letter-class": "ชั้นเรียนจดหมาย",
+      "pitch-class": "ระดับการเสนอขาย",
+      "scalar-class": "คลาสสเกลาร์",
+      "scale-degree": "ระดับระดับ",
+      "nth-degree": "ระดับที่ n",
+      "staff-y": "พนักงานที่นั่น",
+      "pitch-to-color": "ปรับระดับสี",
+      "pitch-to-shade": "ขว้างเพื่อให้ร่มเงา"
+    }
+  },
+  "set-key": {
+    "label": "ตั้งคีย์",
+    "slots": {
+      "key": "คีย์",
+      "mode": "โหมด"
+    },
+    "options": {
+      "major": "วิชาเอก",
+      "minor": "ส่วนน้อย",
+      "dorian": "โดเรียน",
+      "phrygian": "ฟรีเกียน",
+      "lydian": "ลิเดียน",
+      "mixolydian": "มิกโซลิเดียน",
+      "locrian": "ล็อกเรียน",
+      "ionian": "โยน",
+      "aeolian": "ชาวเอโอเลียน",
+      "harmonic-major": "ฮาร์มอนิกเมเจอร์",
+      "natural-minor": "ผู้เยาว์ตามธรรมชาติ",
+      "harmonic-minor": "ฮาร์มอนิกไมเนอร์",
+      "melodic-minor": "ไพเราะเล็กน้อย",
+      "jazz-minor": "แจ๊สไมเนอร์",
+      "arabic": "ภาษาอาหรับ",
+      "byzantine": "ไบเซนไทน์",
+      "enigmatic": "ลึกลับ",
+      "ethiopian": "ชาวเอธิโอเปีย",
+      "geez": "แหวะ",
+      "hindu": "ฮินดู",
+      "hungarian": "ฮังการี",
+      "maqam": "มาคัม",
+      "romanian-minor": "ผู้เยาว์ชาวโรมาเนีย",
+      "spanish-gypsy": "ยิปซีสเปน",
+      "octatonic": "ออคโทนิก",
+      "spanish": "สเปน",
+      "bebop": "บีบอป",
+      "diminished": "ลดลง",
+      "algerian": "ชาวแอลจีเรีย",
+      "chromatic": "รงค์",
+      "minor-blues": "ไมเนอร์บลูส์",
+      "major-blues": "เมเจอร์บลูส์",
+      "whole-tone": "ทั้งโทนเสียง",
+      "minor-pentatonic": "เพนทาโทนิกเล็กน้อย",
+      "major-pentatonic": "เพนทาโทนิกที่สำคัญ",
+      "chinese": "ชาวจีน",
+      "egyptian": "ชาวอียิปต์",
+      "hirajoshi": "ฮิราโจชิ",
+      "in": "ใน",
+      "minyo": "แต่งงานแล้ว",
+      "fibonacci": "ฟีโบนัชชี",
+      "custom": "กำหนดเอง"
+    }
+  },
+  "set-instrument": {
+    "label": "ตั้งค่าเครื่องดนตรี",
+    "slots": {
+      "instrument": "อุปกรณ์"
+    }
+  },
+  "vibrato": {
+    "label": "สั่น",
+    "slots": {
+      "intensity": "ความเข้ม",
+      "rate": "ประเมิน"
+    }
+  },
+  "set-volume": {
+    "slots": {
+      "volume": "ปริมาณ"
+    }
+  },
+  "set-master-volume": {
+    "label": "ตั้งระดับเสียงหลัก",
+    "slots": {
+      "volume": "ปริมาณ"
+    }
+  },
+  "swing": {
+    "slots": {
+      "value": "ค่าของโน้ต"
+    }
+  },
+  "tuplet": {
+    "label": "ทูเปรท",
+    "slots": {
+      "value": "ค่า"
+    }
+  },
+  "rhythm": {
+    "label": "จังหวะ",
+    "slots": {
+      "count": "จำนวนของโน้ต",
+      "value": "ค่าของโน้ต"
+    }
+  },
+  "backward": {
+    "label": "ถอยหลัง"
+  },
+  "neighbour": {
+    "slots": {
+      "value": "ค่าของโน้ต"
+    }
+  },
+  "staccato-factor": {
+    "label": "ปัจจัยstaccato"
+  },
+  "slur-factor": {
+    "label": "ปัจจัยslur"
+  },
+  "set-default-instrument": {
+    "label": "ตั้งค่าเครื่องมือเริ่มต้น",
+    "slots": {
+      "instrument": "อุปกรณ์"
+    }
+  },
+  "harmonic": {
+    "label": "ฮาร์มอนิก",
+    "slots": {
+      "harmonic": "ฮาร์มอนิก"
+    }
+  },
+  "tremolo": {
+    "slots": {
+      "depth": "ความลึก"
+    }
+  },
+  "chorus": {
+    "slots": {
+      "delay": "ความล่าช้า (MS)",
+      "depth": "ความลึก"
+    }
+  },
+  "phaser": {
+    "slots": {
+      "octaves": "อ็อกเทฟ",
+      "base": "ความถี่พื้นฐาน"
+    }
+  },
+  "scale-degree": {
+    "slots": {
+      "octave": "เสียงแปดคู่"
+    }
+  },
+  "nth-modal-pitch": {
+    "label": "สนามกิริยาที่ n",
+    "slots": {
+      "number": "ตัวเลข",
+      "octave": "เสียงแปดคู่"
+    }
+  },
+  "accidental": {
+    "label": "บังเอิญ",
+    "slots": {
+      "accidental": "บังเอิญ"
+    },
+    "options": {
+      "natural": "เป็นธรรมชาติ ♮",
+      "sharp": "เสียงแหลม ♯",
+      "flat": "ราบ ♭",
+      "double-sharp": "คมสองเท่า 𝄪",
+      "double-flat": "แบนคู่ 𝄫"
+    }
+  },
+  "ratio-transpose": {
+    "label": "ย้ายตามอัตราส่วน",
+    "slots": {
+      "ratio": "อัตราส่วน"
+    }
+  },
+  "set-octave": {
+    "slots": {
+      "octaves": "อ็อกเทฟ"
+    }
+  },
+  "invert": {
+    "slots": {
+      "pitch": "ระดับเสียง"
+    },
+    "options": {
+      "even": "สม่ำเสมอ",
+      "odd": "แปลก",
+      "scalar": "สเกลาร์"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "ตั้งค่าออฟเซ็ตหมายเลขสนาม",
+    "slots": {
+      "pitch": "ระดับเสียง"
+    }
+  },
+  "number-to-pitch": {
+    "label": "จำนวนจนถึงระดับเสียง",
+    "slots": {
+      "number": "ตัวเลข"
+    }
+  },
+  "number-to-octave": {
+    "label": "จำนวนจนถึงโน้ตคู่แปด",
+    "slots": {
+      "number": "ตัวเลข"
+    }
+  },
+  "y-to-pitch": {
+    "label": "y เพื่อขว้าง",
+    "slots": {
+      "y": "แกน y"
+    }
+  },
+  "pitch-to-hertz": {
+    "slots": {
+      "pitch": "ระดับเสียง"
+    }
+  },
+  "delta-pitch": {
+    "label": "เปลี่ยนระดับเสียง"
+  },
+  "consonant-step-up": {
+    "label": "สเกลาร์ก้าวขึ้น"
+  },
+  "consonant-step-down": {
+    "label": "สเกลาร์ก้าวลง"
+  },
+  "define-mode": {
+    "label": "กำหนดโหมด",
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "ratio-interval": {
+    "label": "ช่วงอัตราส่วน",
+    "slots": {
+      "ratio": "อัตราส่วน"
+    }
+  },
+  "chord": {
+    "label": "คอร์ด",
+    "slots": {
+      "chord": "คอร์ด"
+    },
+    "options": {
+      "major": "วิชาเอก",
+      "minor": "ส่วนน้อย",
+      "augmented": "เติม",
+      "diminished": "ลดลง",
+      "major-seventh": "เมเจอร์ 7",
+      "minor-seventh": "ผู้เยาว์ที่ 7",
+      "dominant-seventh": "โดดเด่นที่ 7",
+      "minor-major-seventh": "รอง-เอก 7",
+      "half-diminished-seventh": "ลดลงครึ่งหนึ่งที่ 7"
+    }
+  },
+  "arpeggio": {
+    "label": "อาร์เพจจิโอ",
+    "slots": {
+      "chord": "คอร์ด"
+    },
+    "options": {
+      "major": "วิชาเอก",
+      "minor": "ส่วนน้อย",
+      "augmented": "เติม",
+      "diminished": "ลดลง",
+      "major-seventh": "เมเจอร์ 7",
+      "minor-seventh": "ผู้เยาว์ที่ 7",
+      "dominant-seventh": "โดดเด่นที่ 7",
+      "minor-major-seventh": "รอง-เอก 7",
+      "half-diminished-seventh": "ลดลงครึ่งหนึ่งที่ 7"
+    }
+  },
+  "doubly": {
+    "label": "ทวีคูณ",
+    "slots": {
+      "interval": "ช่วงเวลา"
+    }
+  },
+  "set-temperament": {
+    "slots": {
+      "temperament": "อารมณ์"
+    },
+    "options": {
+      "just": "แค่น้ำเสียง",
+      "pythagorean": "พีทาโกรัส",
+      "custom": "กำหนดเอง"
+    }
+  },
+  "key": {
+    "label": "รหัสปัจจุบัน"
+  },
+  "current-mode": {
+    "label": "โหมดปัจจุบัน"
+  },
+  "mode-length": {
+    "label": "ความยาวโหมด"
+  },
+  "interval-number": {
+    "label": "หมายเลขช่วงเวลา"
+  },
+  "current-interval": {
+    "label": "ช่วงเวลาปัจจุบัน"
+  },
+  "temperament-length": {
+    "label": "ความยาวอารมณ์"
+  },
+  "bar-count": {
+    "label": "จำนวนการวัด"
+  },
+  "on-strong-beat": {
+    "label": "ด้วยจังหวะอันแข็งแกร่ง",
+    "slots": {
+      "beat": "ตี",
+      "action": "ทำ"
+    }
+  },
+  "on-weak-beat": {
+    "label": "เมื่อจังหวะอ่อนแอทำ",
+    "slots": {
+      "action": "การกระทำ"
+    }
+  },
+  "tempo-for": {
+    "slots": {
+      "bpm": "บีทต่อนาที",
+      "beat-value": "เอาชนะคุณค่า"
+    }
+  },
+  "tempo": {
+    "label": "จังหวะ"
+  },
+  "beat-factor": {
+    "label": "ปัจจัยให้เกิดจังหวะ"
+  },
+  "current-meter": {
+    "label": "มิเตอร์ปัจจุบัน"
+  },
+  "set-instrument-volume": {
+    "label": "ตั้งค่าระดับเสียงซินธ์",
+    "slots": {
+      "instrument": "อุปกรณ์",
+      "volume": "ปริมาณ"
+    }
+  },
+  "volume": {
+    "label": "ระดับเสียงหลัก"
+  },
+  "instrument-volume": {
+    "label": "ปริมาณการสังเคราะห์",
+    "slots": {
+      "instrument": "อุปกรณ์"
+    }
+  },
+  "semitone-neighbour": {
+    "slots": {
+      "value": "ค่า"
+    }
+  },
+  "simple-tuplet": {
+    "slots": {
+      "value": "ค่า"
+    }
+  },
+  "scalar-delta-pitch": {
+    "label": "การเปลี่ยนแปลงสเกลาร์ในระดับเสียง"
+  },
+  "interval-name": {
+    "label": "ช่วงเวลา",
+    "slots": {
+      "interval": "ช่วงเวลา"
+    },
+    "options": {
+      "whole-tone": "ทั้งโทนเสียง",
+      "diminished-octave": "อ็อกเทฟลดลง",
+      "octave": "เสียงแปดคู่"
+    }
+  }
+}
