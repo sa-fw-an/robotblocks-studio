@@ -144,6 +144,21 @@ test('A thread started by when-i-receive copies tempo, key, instrument and volum
   );
 });
 
+test('the Status tool shows each thread’s tempo, meter, key, instrument, volume, place in the music and last pitch', () => {
+  const threadFields = Object.keys(typeof memory.thread === 'object' ? memory.thread : {});
+
+  expect(memory.showInStatus).toEqual([
+    'tempo',
+    'meter',
+    'key',
+    'instrument',
+    'volume',
+    'wholeNotesPlayed',
+    'lastPitch',
+  ]);
+  expect(threadFields).toEqual(expect.arrayContaining([...(memory.showInStatus ?? [])]));
+});
+
 test('shared memory starts with no master tempo changes and full master volume, as the sound plugin does on Play', () => {
   expect(memory.shared).toEqual({ masterTempo: [], masterVolume: 100 });
 });

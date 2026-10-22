@@ -240,6 +240,8 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     'modes',
     'pitchNumberZero',
   ],
+  // Like v3's status widget: where each thread is in the music, and how it sounds (11 §6.1).
+  showInStatus: ['tempo', 'meter', 'key', 'instrument', 'volume', 'wholeNotesPlayed', 'lastPitch'],
 };
 
 export default memory;
