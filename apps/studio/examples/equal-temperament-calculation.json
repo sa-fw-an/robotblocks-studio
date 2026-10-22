@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "p_example_equal-temperament-calculation",
+  "title": "Equal temperament calculation",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "b0", "x": 675, "y": 96 }],
+  "blocks": {
+    "b8": { "name": "logic.set", "slots": { "name": "box", "value": 220 }, "next": "b6" },
+    "b25": { "name": "logic.get", "slots": { "name": "box" } },
+    "b24": { "name": "logic.print", "slots": { "value": { "block": "b25" } }, "next": "b12" },
+    "b11": { "name": "logic.get", "slots": { "name": "box" } },
+    "b17": { "name": "music.hertz", "slots": { "hz": { "block": "b11" } } },
+    "b12": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b17" },
+      "next": "b19"
+    },
+    "b21": { "name": "logic.get", "slots": { "name": "box" } },
+    "b1": { "name": "logic.power", "slots": { "left": 2, "right": 0.08333333333333333 } },
+    "b22": {
+      "name": "logic.times",
+      "slots": { "left": { "block": "b21" }, "right": { "block": "b1" } }
+    },
+    "b19": { "name": "logic.set", "slots": { "name": "box", "value": { "block": "b22" } } },
+    "b6": { "name": "logic.repeat", "slots": { "times": 13 }, "inside": { "do": "b24" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b8" } }
+  }
+}

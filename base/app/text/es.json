@@ -181,10 +181,17 @@
     "project": {
       "newProject": "Proyecto nuevo",
       "myProjects": "Mis proyectos…",
+      "examples": "Ejemplos…",
       "saveToFile": "Guardar en un archivo",
       "close": "Cerrar Mis proyectos",
       "plugins": "Complementos y perfiles…",
       "shortcuts": "Atajos de teclado"
+    },
+    "examples": {
+      "title": "Ejemplos",
+      "close": "Cerrar Ejemplos",
+      "intro": "Elige un ejemplo para abrir una copia como proyecto nuevo.",
+      "missingBlocks": "Algunos de sus bloques aún no están en la aplicación"
     },
     "openReport": {
       "label": "Lo que cambiamos al abrir",

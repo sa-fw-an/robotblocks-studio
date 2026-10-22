@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "id": "p_example_hot-cross-buns-first-form-discovery-start",
+  "title": "Hot Cross Buns First Form Discovery START",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 799, "y": 100 },
+    { "top": "b17", "x": 619, "y": 103 },
+    { "top": "b29", "x": 257, "y": 107 },
+    { "top": "b30", "x": 257, "y": 277 },
+    { "top": "b32", "x": 450, "y": 161 },
+    { "top": "b33", "x": 451, "y": 87 },
+    { "top": "b34", "x": 447, "y": 234 }
+  ],
+  "blocks": {
+    "b4": { "name": "music.pitch", "slots": { "pitch": { "name": "ti", "octave": 4 } } },
+    "b2": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b4" },
+      "next": "b7"
+    },
+    "b9": { "name": "music.pitch", "slots": { "pitch": { "name": "la", "octave": 4 } } },
+    "b7": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b9" },
+      "next": "b12"
+    },
+    "b14": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
+    "b12": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "b14" } },
+    "b0": { "name": "logic.action", "slots": { "name": "HCB" }, "inside": { "do": "b2" } },
+    "b21": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
+    "b19": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b21" } },
+    "b37": {
+      "name": "logic.repeat",
+      "slots": { "times": 4 },
+      "inside": { "do": "b19" },
+      "next": "b35"
+    },
+    "b26": { "name": "music.pitch", "slots": { "pitch": { "name": "la", "octave": 4 } } },
+    "b24": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b26" } },
+    "b35": { "name": "logic.repeat", "slots": { "times": 4 }, "inside": { "do": "b24" } },
+    "b17": { "name": "logic.action", "slots": { "name": "Penny" }, "inside": { "do": "b37" } },
+    "b29": { "name": "logic.start" },
+    "b30": { "name": "logic.repeat", "slots": { "times": 2 } },
+    "b32": { "name": "logic.do", "slots": { "name": "HCB" } },
+    "b33": { "name": "logic.do", "slots": { "name": "Penny" } },
+    "b34": { "name": "logic.do", "slots": { "name": "HCB" } }
+  }
+}

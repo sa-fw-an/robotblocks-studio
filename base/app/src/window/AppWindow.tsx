@@ -9,6 +9,7 @@ import type { ProjectStorage } from '../storage/index';
 import { listBaseSettings, readBaseSettings } from './base-settings';
 import type { BaseSettingValues } from './base-settings';
 import { useDrawingFrames } from './due-visuals';
+import type { ExampleProject } from './ExamplesList';
 import { IconButton } from './icons';
 import type { DrawingEngine } from './due-visuals';
 import { useLayoutSize } from './layout-size';
@@ -51,6 +52,8 @@ export type AppWindowProps = {
   announcer: Announcer;
   // Settings' Project section saves and opens projects here (09 §5).
   projectStorage: ProjectStorage;
+  // The example projects Settings' Project section offers; the join holds their files.
+  examples: readonly ExampleProject[];
   // The Plugins and presets screen is the join's, since it rebuilds the app (03 §11.2).
   openPlugins: () => void;
   // The save state under the title, the palette bar and the workspace come from other App parts.
@@ -112,6 +115,7 @@ function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
       storage={props.projectStorage}
       findText={props.findText}
       announcer={props.announcer}
+      examples={props.examples}
       openPlugins={props.openPlugins}
       closeSettings={props.close}
     />

@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "p_example_turtle-graphics-nested-actions",
+  "title": "Turtle Blocks: Graphics nested actions",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 320, "y": 180 },
+    { "top": "b5", "x": 940, "y": 360 },
+    { "top": "b7", "x": 940, "y": 120 }
+  ],
+  "blocks": {
+    "b15": { "name": "turtle.set-pen-size", "slots": { "size": 25 }, "next": "b21" },
+    "b21": { "name": "turtle.set-hue", "slots": { "hue": 0 }, "next": "b23" },
+    "b23": { "name": "logic.do", "slots": { "name": "spinner" }, "next": "b17" },
+    "b17": { "name": "turtle.set-pen-size", "slots": { "size": 5 }, "next": "b19" },
+    "b19": { "name": "turtle.set-hue", "slots": { "hue": 20 }, "next": "b25" },
+    "b25": { "name": "logic.do", "slots": { "name": "spinner" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b15" } },
+    "b24": { "name": "logic.do", "slots": { "name": "square" }, "next": "b13" },
+    "b13": { "name": "turtle.right", "slots": { "degrees": 72 } },
+    "b1": { "name": "logic.repeat", "slots": { "times": 5 }, "inside": { "do": "b24" } },
+    "b5": { "name": "logic.action", "slots": { "name": "spinner" }, "inside": { "do": "b1" } },
+    "b9": { "name": "turtle.forward", "slots": { "steps": 200 }, "next": "b11" },
+    "b11": { "name": "turtle.right", "slots": { "degrees": 90 } },
+    "b3": { "name": "logic.repeat", "slots": { "times": 4 }, "inside": { "do": "b9" } },
+    "b7": { "name": "logic.action", "slots": { "name": "square" }, "inside": { "do": "b3" } }
+  }
+}

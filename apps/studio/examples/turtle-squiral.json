@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "p_example_turtle-squiral",
+  "title": "Turtle Blocks: Squiral",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 255, "y": 108 },
+    { "top": "b29", "x": 587, "y": 104 }
+  ],
+  "blocks": {
+    "b1": { "name": "turtle.clear", "next": "b18" },
+    "b18": { "name": "logic.set", "slots": { "name": "my box", "value": 1 }, "next": "b3" },
+    "b3": { "name": "turtle.set-pen-size", "slots": { "size": 20 }, "next": "b5" },
+    "b31": { "name": "logic.do", "slots": { "name": "action" } },
+    "b5": { "name": "logic.repeat", "slots": { "times": 400 }, "inside": { "do": "b31" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b1" } },
+    "b20": { "name": "logic.get", "slots": { "name": "my box" } },
+    "b7": { "name": "turtle.forward", "slots": { "steps": { "block": "b20" } }, "next": "b8" },
+    "b8": { "name": "turtle.right", "slots": { "degrees": 91 }, "next": "b33" },
+    "b11": { "name": "turtle.x" },
+    "b10": { "name": "logic.divide", "slots": { "left": { "block": "b11" }, "right": 6 } },
+    "b33": { "name": "turtle.set-hue", "slots": { "hue": { "block": "b10" } }, "next": "b13" },
+    "b14": { "name": "turtle.heading" },
+    "b26": { "name": "logic.divide", "slots": { "left": { "block": "b14" }, "right": 3.6 } },
+    "b13": { "name": "turtle.set-shade", "slots": { "shade": { "block": "b26" } }, "next": "b35" },
+    "b35v": { "name": "turtle.grey" },
+    "b35p": { "name": "logic.plus", "slots": { "left": { "block": "b35v" }, "right": -0.25 } },
+    "b35": { "name": "turtle.set-grey", "slots": { "grey": { "block": "b35p" } }, "next": "b22" },
+    "b24": { "name": "logic.get", "slots": { "name": "my box" } },
+    "b15": { "name": "logic.plus", "slots": { "left": { "block": "b24" }, "right": 1 } },
+    "b22": { "name": "logic.set", "slots": { "name": "my box", "value": { "block": "b15" } } },
+    "b29": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b7" } }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "id": "p_example_swing",
+  "title": "Swing",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 269, "y": 84 },
+    { "top": "b1", "x": 771, "y": 86 }
+  ],
+  "blocks": {
+    "b99": { "name": "turtle.set-heading", "slots": { "degrees": 90 }, "next": "b41" },
+    "b39": { "name": "logic.do", "slots": { "name": "chunk" } },
+    "b41": { "name": "logic.repeat", "slots": { "times": 4 }, "inside": { "do": "b39" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b99" } },
+    "b6": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "re", "octave": 4 } },
+      "next": "b95"
+    },
+    "b95": { "name": "turtle.forward", "slots": { "steps": 50 } },
+    "b4": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b6" },
+      "next": "b9"
+    },
+    "b11": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "mi", "octave": 4 } },
+      "next": "b85"
+    },
+    "b85": { "name": "turtle.right", "slots": { "degrees": 22.5 } },
+    "b9": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b11" },
+      "next": "b14"
+    },
+    "b16": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "sol", "octave": 4 } },
+      "next": "b83"
+    },
+    "b83": { "name": "turtle.forward", "slots": { "steps": 50 } },
+    "b14": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b16" },
+      "next": "b19"
+    },
+    "b21": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "la", "octave": 4 } },
+      "next": "b89"
+    },
+    "b89": { "name": "turtle.right", "slots": { "degrees": 22.5 } },
+    "b19": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b21" },
+      "next": "b24"
+    },
+    "b26": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "ti", "octave": 4 } },
+      "next": "b93"
+    },
+    "b93": { "name": "turtle.forward", "slots": { "steps": 50 } },
+    "b24": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b26" },
+      "next": "b29"
+    },
+    "b31": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "la", "octave": 4 } },
+      "next": "b97"
+    },
+    "b97": { "name": "turtle.right", "slots": { "degrees": 22.5 } },
+    "b29": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b31" },
+      "next": "b34"
+    },
+    "b40": { "name": "logic.one-of", "slots": { "left": "re", "right": "ti" } },
+    "b36": { "name": "music.pitch", "slots": { "pitch": { "block": "b40" } }, "next": "b91" },
+    "b91": { "name": "turtle.forward", "slots": { "steps": 50 }, "next": "b87" },
+    "b87": { "name": "turtle.right", "slots": { "degrees": 22.5 } },
+    "b34": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b36" } },
+    "b71": {
+      "name": "music.swing",
+      "slots": { "amount": "1/24", "value": "1/8" },
+      "inside": { "do": "b4" }
+    },
+    "b1": { "name": "logic.action", "slots": { "name": "chunk" }, "inside": { "do": "b71" } }
+  }
+}

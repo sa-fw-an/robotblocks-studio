@@ -29,6 +29,12 @@ export async function chooseProjectAction(page: Page, name: string): Promise<voi
   await page.getByRole('dialog', { name: 'Settings' }).getByRole('button', { name }).click();
 }
 
+/** Checks Settings has closed and given focus back to its button (09 §7.1). */
+export async function expectSettingsClosed(page: Page): Promise<void> {
+  await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Settings', exact: true })).toBeFocused();
+}
+
 /** Opens a project file through My Projects, as a user picking it from their computer would. */
 export async function openFile(
   page: Page,

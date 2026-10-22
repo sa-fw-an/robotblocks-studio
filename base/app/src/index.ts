@@ -50,6 +50,7 @@ export { AnythingBox, TextBox } from './pickers/text-pickers';
 export { THEMES } from './themes/theme-list';
 export { AppWindow } from './window/AppWindow';
 export type { AppWindowProps } from './window/AppWindow';
+export type { ExampleProject } from './window/ExamplesList';
 export { readBaseSettings } from './window/base-settings';
 export { showDueVisuals } from './window/due-visuals';
 export { settingValue, storedValue } from './window/setting-value';

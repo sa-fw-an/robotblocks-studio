@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { expect, test, vi } from 'vitest';
-import { readSaveFile, writeSaveFile } from '@rbs/program';
+import { makeEmptyProject, readSaveFile, writeSaveFile } from '@rbs/program';
 import type { ChooseForSameProject } from '../src/storage/index';
 import { hashBytes } from '../src/storage/asset-blobs';
 import { makeMemoryDatabase } from './memory-database';
@@ -137,6 +137,25 @@ test('replace opens the file over the stored project with the same id', async ()
   await storage.openFromFile(saved.bytes, replace);
 
   expect((await storage.listProjects()).map((project) => project.id)).toEqual([program.read().id]);
+});
+
+test('an example opens as a copy: a new project in My Projects, with a new id and its title', async () => {
+  const { storage, program } = await startStorage();
+  await storage.openLastProject();
+  const example = makeEmptyProject({
+    id: 'p_example',
+    title: 'Swim',
+    now: '2020-01-01T00:00:00Z',
+    appVersion: '0.1.0',
+  });
+
+  await storage.openExample(JSON.stringify(example));
+
+  const titles = (await storage.listProjects()).map((project) => project.title);
+  expect(titles).toContain('Swim');
+  expect(titles).toHaveLength(2);
+  expect(program.read().id).not.toBe('p_example');
+  expect(program.read().created).not.toBe('2020-01-01T00:00:00Z');
 });
 
 test('Save → reopen from a file keeps its sounds and pictures, byte for byte', async () => {

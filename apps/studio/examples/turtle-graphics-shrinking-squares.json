@@ -1,0 +1,34 @@
+{
+  "format": 1,
+  "id": "p_example_turtle-graphics-shrinking-squares",
+  "title": "Turtle Blocks: Graphics shrinking squares",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 816, "y": 277 },
+    { "top": "b2", "x": 440, "y": 320 }
+  ],
+  "blocks": {
+    "b14": { "name": "logic.set", "slots": { "value": 220, "name": "box" }, "next": "b10" },
+    "b18": { "name": "logic.get", "slots": { "name": "box" } },
+    "b12": { "name": "turtle.set-hue", "slots": { "hue": { "block": "b18" } }, "next": "b13" },
+    "b13": { "name": "logic.do", "slots": { "name": "action" }, "next": "b15" },
+    "b15": { "name": "logic.change-by", "slots": { "name": "box", "by": -20 } },
+    "b10": { "name": "logic.repeat", "slots": { "times": 12 }, "inside": { "do": "b12" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b14" } },
+    "b17": { "name": "logic.get", "slots": { "name": "box" } },
+    "b4": { "name": "turtle.forward", "slots": { "steps": { "block": "b17" } }, "next": "b5" },
+    "b5": { "name": "turtle.right", "slots": { "degrees": 90 } },
+    "b7": { "name": "logic.repeat", "slots": { "times": 4 }, "inside": { "do": "b4" } },
+    "b2": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b7" } }
+  }
+}

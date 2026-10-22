@@ -1,0 +1,90 @@
+{
+  "format": 1,
+  "id": "p_example_fifths-and-sixths",
+  "title": "Fifths and sixths",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 145, "y": 145 },
+    { "top": "b20", "x": 436, "y": 145 },
+    { "top": "b42", "x": 1122, "y": 120 }
+  ],
+  "blocks": {
+    "b15": { "name": "logic.set", "slots": { "name": "box", "value": 0 }, "next": "b51" },
+    "b51": {
+      "name": "logic.print",
+      "slots": {
+        "value": "Alternate between fifths and sixths to break up dull sounding parallel octaves"
+      },
+      "next": "b53"
+    },
+    "b53": { "name": "logic.wait", "slots": { "seconds": 2 }, "next": "b45" },
+    "b45": {
+      "name": "music.on-every-beat",
+      "slots": { "action": "Print Interval" },
+      "next": "b36"
+    },
+    "b23": { "name": "logic.do", "slots": { "name": "5-6" }, "next": "b26" },
+    "b26": { "name": "logic.change-by", "slots": { "name": "box", "by": 1 } },
+    "b24": {
+      "name": "logic.repeat",
+      "slots": { "times": 12 },
+      "inside": { "do": "b23" },
+      "next": "b55"
+    },
+    "b55": {
+      "name": "logic.print",
+      "slots": {
+        "value": "That's it. Now try this on an instrument or with by singing together with a friend."
+      }
+    },
+    "b36": {
+      "name": "music.set-instrument",
+      "slots": { "instrument": "sound.piano" },
+      "inside": { "do": "b24" }
+    },
+    "b0": { "name": "logic.start", "inside": { "do": "b15" } },
+    "b18": { "name": "logic.get", "slots": { "name": "box" } },
+    "b34": {
+      "name": "music.nth-modal-pitch",
+      "slots": { "number": { "block": "b18" }, "octave": 4 }
+    },
+    "b28": { "name": "music.scalar-interval", "slots": { "steps": 4 }, "inside": { "do": "b34" } },
+    "b1": {
+      "name": "music.note",
+      "slots": { "value": "1/2" },
+      "inside": { "do": "b28" },
+      "next": "b7"
+    },
+    "b19": { "name": "logic.get", "slots": { "name": "box" } },
+    "b35": {
+      "name": "music.nth-modal-pitch",
+      "slots": { "number": { "block": "b19" }, "octave": 4 }
+    },
+    "b30": { "name": "music.scalar-interval", "slots": { "steps": 5 }, "inside": { "do": "b35" } },
+    "b7": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "b30" } },
+    "b20": { "name": "logic.action", "slots": { "name": "5-6" }, "inside": { "do": "b1" } },
+    "b49": { "name": "music.current-pitch" },
+    "b41": { "name": "music.current-interval" },
+    "b48": { "name": "v3.plus", "slots": { "arg1": " and ", "arg2": { "block": "b41" } } },
+    "b47": {
+      "name": "logic.plus",
+      "slots": { "left": { "block": "b49" }, "right": { "block": "b48" } }
+    },
+    "b39": { "name": "logic.print", "slots": { "value": { "block": "b47" } } },
+    "b42": {
+      "name": "logic.action",
+      "slots": { "name": "Print Interval" },
+      "inside": { "do": "b39" }
+    }
+  }
+}

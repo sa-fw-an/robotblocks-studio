@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "id": "p_example_pi",
+  "title": "Pi",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 160, "y": 160 },
+    { "top": "b4", "x": 480, "y": 160 }
+  ],
+  "blocks": {
+    "b7": { "name": "v3.emptyHeap", "next": "b20" },
+    "b21": {
+      "name": "v3.loadFile",
+      "slots": {
+        "value": ["heap.json", "[7,2,3,8,3,3,4,6,2,6,4,8,3,2,3,9,7,9,8,5,3,5,6,2,9,5,1,4,1,3]"]
+      }
+    },
+    "b20": { "name": "v3.loadHeap", "slots": { "arg1": { "block": "b21" } }, "next": "b25" },
+    "b25": { "name": "logic.set", "slots": { "name": "counter", "value": 0 }, "next": "b6" },
+    "b6": { "name": "logic.do", "slots": { "name": "action" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b7" } },
+    "b1": { "name": "v3.heapEmpty" },
+    "b3": { "name": "logic.not", "slots": { "value": { "block": "b1" } } },
+    "b30": { "name": "logic.get", "slots": { "name": "counter" } },
+    "b39": { "name": "logic.equal", "slots": { "left": { "block": "b30" }, "right": 0 } },
+    "b23": { "name": "logic.set", "slots": { "name": "box", "value": "3." } },
+    "b35": { "name": "logic.get", "slots": { "name": "box" } },
+    "b17": { "name": "v3.heapLength" },
+    "b16": { "name": "v3.indexHeap", "slots": { "arg1": { "block": "b17" } } },
+    "b34": {
+      "name": "logic.plus",
+      "slots": { "left": { "block": "b35" }, "right": { "block": "b16" } }
+    },
+    "b36": { "name": "logic.set", "slots": { "name": "box", "value": { "block": "b34" } } },
+    "b38": {
+      "name": "logic.if-else",
+      "slots": { "test": { "block": "b39" } },
+      "inside": { "then": "b23", "else": "b36" },
+      "next": "b8"
+    },
+    "b19": { "name": "v3.pop" },
+    "b13": {
+      "name": "music.scale-degree",
+      "slots": { "degree": { "block": "b19" }, "octave": 4 },
+      "next": "b18"
+    },
+    "b32": { "name": "logic.get", "slots": { "name": "box" } },
+    "b18": { "name": "logic.print", "slots": { "value": { "block": "b32" } } },
+    "b8": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b13" },
+      "next": "b28"
+    },
+    "b28": { "name": "logic.change-by", "slots": { "name": "counter", "by": 1 } },
+    "b2": {
+      "name": "logic.while",
+      "slots": { "test": { "block": "b3" } },
+      "inside": { "do": "b38" }
+    },
+    "b4": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b2" } }
+  }
+}

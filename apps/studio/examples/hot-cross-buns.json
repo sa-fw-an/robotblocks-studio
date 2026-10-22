@@ -1,0 +1,213 @@
+{
+  "format": 1,
+  "id": "p_example_hot-cross-buns",
+  "title": "Hot Cross Buns",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 118, "y": 118 },
+    { "top": "b17", "x": 160, "y": 180 },
+    { "top": "b59", "x": 589, "y": 118 },
+    { "top": "b62", "x": 824, "y": 118 },
+    { "top": "b72", "x": 158, "y": 297 },
+    { "top": "b89", "x": 118, "y": 236 },
+    { "top": "b131", "x": 340, "y": 122 }
+  ],
+  "blocks": {
+    "b4": { "name": "music.pitch", "slots": { "pitch": { "name": "ti", "octave": 4 } } },
+    "b2": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b4" },
+      "next": "b7"
+    },
+    "b9": { "name": "music.pitch", "slots": { "pitch": { "name": "la", "octave": 4 } } },
+    "b7": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b9" },
+      "next": "b12"
+    },
+    "b14": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
+    "b12": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "b14" } },
+    "b0": {
+      "name": "logic.action",
+      "slots": { "name": "bottom voice (A)" },
+      "inside": { "do": "b2" }
+    },
+    "b21": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
+    "b19": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b21" },
+      "next": "b24"
+    },
+    "b26": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
+    "b24": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b26" },
+      "next": "b29"
+    },
+    "b31": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
+    "b29": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b31" },
+      "next": "b34"
+    },
+    "b36": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
+    "b34": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b36" },
+      "next": "b39"
+    },
+    "b41": { "name": "music.pitch", "slots": { "pitch": { "name": "la", "octave": 4 } } },
+    "b39": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b41" },
+      "next": "b44"
+    },
+    "b46": { "name": "music.pitch", "slots": { "pitch": { "name": "la", "octave": 4 } } },
+    "b44": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b46" },
+      "next": "b49"
+    },
+    "b51": { "name": "music.pitch", "slots": { "pitch": { "name": "la", "octave": 4 } } },
+    "b49": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b51" },
+      "next": "b54"
+    },
+    "b56": { "name": "music.pitch", "slots": { "pitch": { "name": "la", "octave": 4 } } },
+    "b54": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b56" } },
+    "b17": {
+      "name": "logic.action",
+      "slots": { "name": "bottom voice (B)" },
+      "inside": { "do": "b19" }
+    },
+    "b137": { "name": "logic.do", "slots": { "name": "bottom voice (A)" } },
+    "b60": {
+      "name": "logic.repeat",
+      "slots": { "times": 2 },
+      "inside": { "do": "b137" },
+      "next": "b138"
+    },
+    "b138": { "name": "logic.do", "slots": { "name": "bottom voice (B)" }, "next": "b139" },
+    "b139": { "name": "logic.do", "slots": { "name": "bottom voice (A)" } },
+    "b59": { "name": "logic.start", "inside": { "do": "b60" } },
+    "b63": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "sol", "octave": 5 } },
+      "next": "b66"
+    },
+    "b66": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "fa#", "octave": 5 } },
+      "next": "b69"
+    },
+    "b69": { "name": "music.rhythm", "slots": { "value": "1/8", "count": 8 } },
+    "b62": { "name": "v3.matrix", "inside": { "mouth1": "b63" } },
+    "b76": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 5 } } },
+    "b74": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b76" },
+      "next": "b79"
+    },
+    "b81": { "name": "music.pitch", "slots": { "pitch": { "name": "fa#", "octave": 5 } } },
+    "b79": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "b81" },
+      "next": "b84"
+    },
+    "b86": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 5 } } },
+    "b84": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "b86" } },
+    "b72": {
+      "name": "logic.action",
+      "slots": { "name": "top voice (A)" },
+      "inside": { "do": "b74" }
+    },
+    "b93": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 5 } } },
+    "b91": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b93" },
+      "next": "b96"
+    },
+    "b98": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 5 } } },
+    "b96": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b98" },
+      "next": "b101"
+    },
+    "b103": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 5 } } },
+    "b101": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b103" },
+      "next": "b106"
+    },
+    "b108": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 5 } } },
+    "b106": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b108" },
+      "next": "b111"
+    },
+    "b113": { "name": "music.pitch", "slots": { "pitch": { "name": "fa#", "octave": 5 } } },
+    "b111": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b113" },
+      "next": "b116"
+    },
+    "b118": { "name": "music.pitch", "slots": { "pitch": { "name": "fa#", "octave": 5 } } },
+    "b116": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b118" },
+      "next": "b121"
+    },
+    "b123": { "name": "music.pitch", "slots": { "pitch": { "name": "fa#", "octave": 5 } } },
+    "b121": {
+      "name": "music.note",
+      "slots": { "value": "1/8" },
+      "inside": { "do": "b123" },
+      "next": "b126"
+    },
+    "b128": { "name": "music.pitch", "slots": { "pitch": { "name": "fa#", "octave": 5 } } },
+    "b126": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b128" } },
+    "b89": {
+      "name": "logic.action",
+      "slots": { "name": "top voice (B)" },
+      "inside": { "do": "b91" }
+    },
+    "b136": { "name": "logic.do", "slots": { "name": "top voice (A)" } },
+    "b132": {
+      "name": "logic.repeat",
+      "slots": { "times": 2 },
+      "inside": { "do": "b136" },
+      "next": "b134"
+    },
+    "b134": { "name": "logic.do", "slots": { "name": "top voice (B)" }, "next": "b135" },
+    "b135": { "name": "logic.do", "slots": { "name": "top voice (A)" } },
+    "b131": { "name": "logic.start", "inside": { "do": "b132" } }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "p_example_beat-factor-fun",
+  "title": "Beat factor fun",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 },
+    { "name": "drums", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "b0", "x": 320, "y": 90 }],
+  "blocks": {
+    "b3": { "name": "music.set-meter", "slots": { "beats": 4, "value": "1/4" }, "next": "b30" },
+    "b2": { "name": "music.beat-factor" },
+    "b10": { "name": "logic.equal", "slots": { "left": { "block": "b2" }, "right": 1 } },
+    "b25": { "name": "logic.one-of", "slots": { "left": "do", "right": "sol" } },
+    "b28": { "name": "music.pitch", "slots": { "pitch": { "block": "b25" } } },
+    "b19": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b28" } },
+    "b16": { "name": "drums.play-drum", "slots": { "drum": "kick" } },
+    "b11": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b16" } },
+    "b9": {
+      "name": "logic.if-else",
+      "slots": { "test": { "block": "b10" } },
+      "inside": { "then": "b19", "else": "b11" },
+      "next": "b31"
+    },
+    "b32": { "name": "music.beat-factor" },
+    "b31": { "name": "logic.print", "slots": { "value": { "block": "b32" } } },
+    "b30": { "name": "logic.forever", "inside": { "do": "b9" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b3" } }
+  }
+}

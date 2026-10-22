@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "p_example_turtle-graphics-pentagons-with-fat-lines",
+  "title": "Turtle Blocks: Graphics pentagons with fat lines",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "turtle", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "b0", "x": 840, "y": 240 },
+    { "top": "b7", "x": 300, "y": 240 }
+  ],
+  "blocks": {
+    "b13": { "name": "turtle.set-hue", "slots": { "hue": 70 }, "next": "b15" },
+    "b15": { "name": "turtle.set-pen-size", "slots": { "size": 15 }, "next": "b11" },
+    "b9": { "name": "turtle.right", "slots": { "degrees": 36 }, "next": "b17" },
+    "b17": { "name": "logic.do", "slots": { "name": "action" } },
+    "b11": { "name": "logic.repeat", "slots": { "times": 10 }, "inside": { "do": "b9" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b13" } },
+    "b1": { "name": "turtle.forward", "slots": { "steps": 100 }, "next": "b3" },
+    "b3": { "name": "turtle.right", "slots": { "degrees": 72 } },
+    "b5": { "name": "logic.repeat", "slots": { "times": 5 }, "inside": { "do": "b1" } },
+    "b7": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b5" } }
+  }
+}
