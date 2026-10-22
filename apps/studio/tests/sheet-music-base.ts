@@ -45,6 +45,8 @@ export async function exportSheetMusic(projectFile: string, exporter: string): P
       stopRun: () => {
         base.engine.stop();
       },
+      blocksPicture: () => '',
+      playerPage: () => Promise.resolve(''),
     },
     exporter,
     'Untitled',
