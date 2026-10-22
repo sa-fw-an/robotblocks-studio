@@ -2,10 +2,14 @@ import { makeFraction } from '@rbs/plugin-api';
 import type { BlockCtx, Fraction, SettingsApi } from '@rbs/plugin-api';
 import { QUARTERS_PER_WHOLE_NOTE } from './beat-time';
 import memory from './memory';
-import type { Meter, MusicThreadMemory } from './memory';
-import type { Tuning } from './pitch-hertz';
+import type { Meter, MusicThreadMemory, TemperamentChoice } from './memory';
+import { C4_SEMITONE } from './pitch-hertz';
+import type { Temperament, Tuning } from './pitch-hertz';
+import { modeOffsets, tonicStep } from './scales';
+import type { Key, Scale } from './scales';
 import {
   A4_SETTING,
+  CUSTOM_TEMPERAMENT_SETTING,
   HIGHEST_TEMPO,
   INSTRUMENT_SETTING,
   KEY_SETTING,
@@ -13,8 +17,10 @@ import {
   METER_SETTING,
   MODE_SETTING,
   MOVABLE_DO_SETTING,
+  TEMPERAMENT_SETTING,
   TEMPO_SETTING,
 } from './settings';
+import { EQUAL_TEMPERAMENT, ratiosOf } from './temperaments';
 
 /** Quarter notes per minute from beats per minute and the note value of one beat, kept to 1–1000 (07 §7). */
 export function quarterNotesPerMinute(beatsPerMinute: number, beatValue: Fraction): number {
@@ -40,21 +46,42 @@ export function meterOf(settings: SettingsApi, thread: MusicThreadMemory): Meter
   return { beatsPerBar: Number(beats), beatValue: makeFraction(1, Number(value)) };
 }
 
-/** The tuning from the settings alone, before any block changes the key or movable do. */
+// A custom list that can't be read plays in equal temperament; `set-temperament` says so with an error.
+function temperamentOf(settings: SettingsApi, choice: TemperamentChoice): Temperament {
+  const ratios = ratiosOf(choice.name, settings.read(CUSTOM_TEMPERAMENT_SETTING));
+  if (ratios === undefined) return EQUAL_TEMPERAMENT;
+  return { name: choice.name, ratios, base: choice.base };
+}
+
+function scaleOf(key: Key, modes: Record<string, number[]>): Scale {
+  return { tonic: tonicStep(key), offsets: modes[key.mode] ?? modeOffsets(key.mode) };
+}
+
+/** The tuning from the settings alone, before any block changes the key, movable do or temperament. */
 export function defaultTuning(settings: SettingsApi): Tuning {
+  const key = { tonic: settings.read(KEY_SETTING), mode: settings.read(MODE_SETTING) };
+  const temperament = { name: settings.read(TEMPERAMENT_SETTING), base: C4_SEMITONE };
   return {
-    key: { tonic: settings.read(KEY_SETTING), mode: settings.read(MODE_SETTING) },
+    key,
+    scale: scaleOf(key, {}),
     isMovableDo: settings.read(MOVABLE_DO_SETTING),
     a4: settings.read(A4_SETTING),
+    temperament: temperamentOf(settings, temperament),
   };
 }
 
 export function tuningOf(settings: SettingsApi, thread: MusicThreadMemory): Tuning {
   const tuning = defaultTuning(settings);
+  const key = thread.key ?? tuning.key;
   return {
-    key: thread.key ?? tuning.key,
+    key,
+    scale: scaleOf(key, thread.modes),
     isMovableDo: thread.movableDo ?? tuning.isMovableDo,
     a4: tuning.a4,
+    temperament:
+      thread.temperament === null
+        ? tuning.temperament
+        : temperamentOf(settings, thread.temperament),
   };
 }
 
