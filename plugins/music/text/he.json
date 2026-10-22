@@ -1,0 +1,560 @@
+{
+  "title": "מוּסִיקָה",
+  "palettes": {
+    "pitch": "מגרש מוזיקלי",
+    "intervals": "מרווחים",
+    "tone": "צְלִיל",
+    "ornament": "לְפַאֵר",
+    "volume": "עָצמָה"
+  },
+  "settings": {
+    "tempo": {
+      "label": "טֶמפּוֹ"
+    },
+    "meter": {
+      "label": "קֶצֶב"
+    },
+    "key": {
+      "label": "מַפְתֵחַ"
+    },
+    "mode": {
+      "label": "מצב מוזיקלי",
+      "major": "רַב סֶרֶן",
+      "minor": "קַטִין",
+      "dorian": "דוריאן",
+      "phrygian": "פריגית",
+      "lydian": "לידיאן",
+      "mixolydian": "מיקסולידיאן",
+      "locrian": "לוקריאן",
+      "ionian": "יונית",
+      "aeolian": "אאולית",
+      "harmonic-major": "מז'ור הרמוני",
+      "natural-minor": "קטין טבעי",
+      "harmonic-minor": "מינור הרמוני",
+      "melodic-minor": "מינור מלודי",
+      "jazz-minor": "ג'אז מינור",
+      "arabic": "עֲרָבִית",
+      "byzantine": "ביזנטי",
+      "enigmatic": "תָמוּהַ",
+      "ethiopian": "אתיופי",
+      "geez": "וואי",
+      "hindu": "הינדי",
+      "hungarian": "הוּנגָרִי",
+      "maqam": "מקאם",
+      "romanian-minor": "קטין רומני",
+      "spanish-gypsy": "צועני ספרדי",
+      "octatonic": "אוקטטוני",
+      "spanish": "סְפָרַדִית",
+      "bebop": "ביבופ",
+      "diminished": "מְמוּעָט",
+      "algerian": "אלג'יראי",
+      "chromatic": "אַכְרוֹמָטִי",
+      "minor-blues": "בלוז מינור",
+      "major-blues": "בלוז מרכזי",
+      "whole-tone": "טון שלם",
+      "minor-pentatonic": "פנטטוני מינורי",
+      "major-pentatonic": "פנטטוני גדול",
+      "chinese": "סִינִית",
+      "egyptian": "מִצרִי",
+      "hirajoshi": "hirajoshi",
+      "in": "ב",
+      "minyo": "נָשׂוּי",
+      "fibonacci": "פיבונאצ'י",
+      "custom": "מִנְהָג"
+    },
+    "instrument": {
+      "label": "מַכשִׁיר"
+    },
+    "movable-do": {
+      "label": "DO מטלטלין"
+    },
+    "temperament": {
+      "label": "הטמפרמנט",
+      "just": "רק אינטונציה",
+      "pythagorean": "פיתגורס",
+      "custom": "מִנְהָג"
+    }
+  },
+  "pitch-wheel": {
+    "label": "מגרש מוזיקלי",
+    "name": "שם",
+    "octave": "אוֹקְטָבָה"
+  },
+  "note-value-wheel": {
+    "label": "הערה ערך",
+    "note": "הערה",
+    "triplet": "שְׁלִישִׁיָה"
+  },
+  "note": {
+    "label": "הערה",
+    "slots": {
+      "value": "ערך"
+    }
+  },
+  "rest": {
+    "label": "לָנוּחַ"
+  },
+  "tie": {
+    "label": "עֲנִיבָה"
+  },
+  "note-value": {
+    "label": "ערך תו מוזיקלי"
+  },
+  "set-tempo": {
+    "slots": {
+      "bpm": "פעימות לדקה",
+      "beat-value": "לנצח את הערך"
+    }
+  },
+  "master-tempo": {
+    "slots": {
+      "bpm": "פעימות לדקה",
+      "beat-value": "לנצח את הערך"
+    }
+  },
+  "set-meter": {
+    "slots": {
+      "value": "לנצח את הערך"
+    }
+  },
+  "on-every-beat": {
+    "label": "על כל פעימה לעשות",
+    "slots": {
+      "action": "פעולה"
+    }
+  },
+  "on-every-note": {
+    "label": "על כל הערה לעשות",
+    "slots": {
+      "action": "פעולה"
+    }
+  },
+  "beat-count": {
+    "label": "ספירת פעימות"
+  },
+  "notes-played": {
+    "label": "ניגנו תווים",
+    "slots": {
+      "value": "ערך"
+    }
+  },
+  "whole-notes-played": {
+    "label": "תווים שלמים ניגנו"
+  },
+  "pitch": {
+    "label": "מגרש מוזיקלי",
+    "slots": {
+      "pitch": "מגרש מוזיקלי"
+    }
+  },
+  "pitch-number": {
+    "label": "מספר מגרש",
+    "slots": {
+      "number": "מספר"
+    }
+  },
+  "hertz": {
+    "label": "הרץ",
+    "slots": {
+      "hz": "הרץ"
+    }
+  },
+  "sharp": {
+    "label": "חַד ♯"
+  },
+  "flat": {
+    "label": "זוגי ♭"
+  },
+  "current-pitch": {
+    "label": "הגובה הנוכחי"
+  },
+  "pitch-as": {
+    "slots": {
+      "pitch": "מגרש מוזיקלי"
+    },
+    "options": {
+      "hertz": "הרץ",
+      "pitch-number": "מספר מגרש",
+      "alphabet": "אָלֶפְבֵּית",
+      "letter-class": "כיתת אותיות",
+      "pitch-class": "שיעור מגרש",
+      "scalar-class": "מחלקה סקלרית",
+      "scale-degree": "תואר בקנה מידה",
+      "nth-degree": "תואר שני",
+      "staff-y": "הצוות שם",
+      "pitch-to-color": "גובה לצבע",
+      "pitch-to-shade": "גובה לצל"
+    }
+  },
+  "set-key": {
+    "label": "הגדר מפתח",
+    "slots": {
+      "key": "מַפְתֵחַ",
+      "mode": "מצב מוזיקלי"
+    },
+    "options": {
+      "major": "רַב סֶרֶן",
+      "minor": "קַטִין",
+      "dorian": "דוריאן",
+      "phrygian": "פריגית",
+      "lydian": "לידיאן",
+      "mixolydian": "מיקסולידיאן",
+      "locrian": "לוקריאן",
+      "ionian": "יונית",
+      "aeolian": "אאולית",
+      "harmonic-major": "מז'ור הרמוני",
+      "natural-minor": "קטין טבעי",
+      "harmonic-minor": "מינור הרמוני",
+      "melodic-minor": "מינור מלודי",
+      "jazz-minor": "ג'אז מינור",
+      "arabic": "עֲרָבִית",
+      "byzantine": "ביזנטי",
+      "enigmatic": "תָמוּהַ",
+      "ethiopian": "אתיופי",
+      "geez": "וואי",
+      "hindu": "הינדי",
+      "hungarian": "הוּנגָרִי",
+      "maqam": "מקאם",
+      "romanian-minor": "קטין רומני",
+      "spanish-gypsy": "צועני ספרדי",
+      "octatonic": "אוקטטוני",
+      "spanish": "סְפָרַדִית",
+      "bebop": "ביבופ",
+      "diminished": "מְמוּעָט",
+      "algerian": "אלג'יראי",
+      "chromatic": "אַכְרוֹמָטִי",
+      "minor-blues": "בלוז מינור",
+      "major-blues": "בלוז מרכזי",
+      "whole-tone": "טון שלם",
+      "minor-pentatonic": "פנטטוני מינורי",
+      "major-pentatonic": "פנטטוני גדול",
+      "chinese": "סִינִית",
+      "egyptian": "מִצרִי",
+      "hirajoshi": "hirajoshi",
+      "in": "ב",
+      "minyo": "נָשׂוּי",
+      "fibonacci": "פיבונאצ'י",
+      "custom": "מִנְהָג"
+    }
+  },
+  "set-instrument": {
+    "label": "מכשיר להגדיר",
+    "slots": {
+      "instrument": "מַכשִׁיר"
+    }
+  },
+  "vibrato": {
+    "label": "ויברטו",
+    "slots": {
+      "intensity": "עָצמָה",
+      "rate": "קֶצֶב"
+    }
+  },
+  "set-volume": {
+    "slots": {
+      "volume": "עָצמָה"
+    }
+  },
+  "set-master-volume": {
+    "label": "הגדר את עוצמת הקול הראשית",
+    "slots": {
+      "volume": "עָצמָה"
+    }
+  },
+  "swing": {
+    "slots": {
+      "value": "ערך תו מוזיקלי"
+    }
+  },
+  "tuplet": {
+    "label": "טופלת",
+    "slots": {
+      "value": "ערך"
+    }
+  },
+  "rhythm": {
+    "label": "קֶצֶב",
+    "slots": {
+      "count": "מספר הערות",
+      "value": "ערך תו מוזיקלי"
+    }
+  },
+  "backward": {
+    "label": "לְאָחוֹר"
+  },
+  "neighbour": {
+    "slots": {
+      "value": "ערך תו מוזיקלי"
+    }
+  },
+  "staccato-factor": {
+    "label": "גורם סטקטו"
+  },
+  "slur-factor": {
+    "label": "גורם לשון הרע"
+  },
+  "set-default-instrument": {
+    "label": "הגדר מכשיר ברירת מחדל",
+    "slots": {
+      "instrument": "מַכשִׁיר"
+    }
+  },
+  "harmonic": {
+    "label": "הַרמוֹנִי",
+    "slots": {
+      "harmonic": "הַרמוֹנִי"
+    }
+  },
+  "tremolo": {
+    "slots": {
+      "depth": "עוֹמֶק"
+    }
+  },
+  "chorus": {
+    "slots": {
+      "delay": "עיכוב (MS)",
+      "depth": "עוֹמֶק"
+    }
+  },
+  "phaser": {
+    "slots": {
+      "octaves": "אוקטבות",
+      "base": "תדר בסיס"
+    }
+  },
+  "scale-degree": {
+    "slots": {
+      "octave": "אוֹקְטָבָה"
+    }
+  },
+  "nth-modal-pitch": {
+    "label": "מגרש מודאלי nth",
+    "slots": {
+      "number": "מספר",
+      "octave": "אוֹקְטָבָה"
+    }
+  },
+  "accidental": {
+    "label": "מִקרִי",
+    "slots": {
+      "accidental": "מִקרִי"
+    },
+    "options": {
+      "natural": "טִבעִי ♮",
+      "sharp": "חַד ♯",
+      "flat": "זוגי ♭",
+      "double-sharp": "חד כפול 𝄪",
+      "double-flat": "שטוח זוגי 𝄫"
+    }
+  },
+  "ratio-transpose": {
+    "label": "להמיר לפי יחס",
+    "slots": {
+      "ratio": "יַחַס"
+    }
+  },
+  "set-octave": {
+    "slots": {
+      "octaves": "אוקטבות"
+    }
+  },
+  "invert": {
+    "slots": {
+      "pitch": "מגרש מוזיקלי"
+    },
+    "options": {
+      "even": "אֲפִילוּ",
+      "odd": "מְשׁוּנֶה",
+      "scalar": "סקלרי"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "הגדר היסט מספר גובה הצליל",
+    "slots": {
+      "pitch": "מגרש מוזיקלי"
+    }
+  },
+  "number-to-pitch": {
+    "label": "מספר להציע",
+    "slots": {
+      "number": "מספר"
+    }
+  },
+  "number-to-octave": {
+    "label": "מספר לאוקטבה",
+    "slots": {
+      "number": "מספר"
+    }
+  },
+  "y-to-pitch": {
+    "label": "y להציע",
+    "slots": {
+      "y": "y"
+    }
+  },
+  "pitch-to-hertz": {
+    "slots": {
+      "pitch": "מגרש מוזיקלי"
+    }
+  },
+  "delta-pitch": {
+    "label": "שינוי בגובה הצליל"
+  },
+  "consonant-step-up": {
+    "label": "עליית מדרגה סקלרית"
+  },
+  "consonant-step-down": {
+    "label": "ירידה סקלרית"
+  },
+  "define-mode": {
+    "label": "להגדיר מצב",
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "ratio-interval": {
+    "label": "מרווח יחס",
+    "slots": {
+      "ratio": "יַחַס"
+    }
+  },
+  "chord": {
+    "label": "אַקוֹרד",
+    "slots": {
+      "chord": "אַקוֹרד"
+    },
+    "options": {
+      "major": "רַב סֶרֶן",
+      "minor": "קַטִין",
+      "augmented": "מוּגבָּר",
+      "diminished": "מְמוּעָט",
+      "major-seventh": "מג'ור 7",
+      "minor-seventh": "קטין 7",
+      "dominant-seventh": "דומיננטי 7",
+      "minor-major-seventh": "מינור-מז'ור 7",
+      "half-diminished-seventh": "חצי מופחת 7"
+    }
+  },
+  "arpeggio": {
+    "label": "ארפג'יו",
+    "slots": {
+      "chord": "אַקוֹרד"
+    },
+    "options": {
+      "major": "רַב סֶרֶן",
+      "minor": "קַטִין",
+      "augmented": "מוּגבָּר",
+      "diminished": "מְמוּעָט",
+      "major-seventh": "מג'ור 7",
+      "minor-seventh": "קטין 7",
+      "dominant-seventh": "דומיננטי 7",
+      "minor-major-seventh": "מינור-מז'ור 7",
+      "half-diminished-seventh": "חצי מופחת 7"
+    }
+  },
+  "doubly": {
+    "label": "כִּפלַיִם",
+    "slots": {
+      "interval": "הַפסָקָה"
+    }
+  },
+  "set-temperament": {
+    "slots": {
+      "temperament": "הטמפרמנט"
+    },
+    "options": {
+      "just": "רק אינטונציה",
+      "pythagorean": "פיתגורס",
+      "custom": "מִנְהָג"
+    }
+  },
+  "key": {
+    "label": "מפתח נוכחי"
+  },
+  "current-mode": {
+    "label": "מצב נוכחי"
+  },
+  "mode-length": {
+    "label": "אורך מצב"
+  },
+  "interval-number": {
+    "label": "מספר מרווח"
+  },
+  "current-interval": {
+    "label": "מרווח נוכחי"
+  },
+  "temperament-length": {
+    "label": "אורך טמפרמנט"
+  },
+  "bar-count": {
+    "label": "ספירת מידה"
+  },
+  "on-strong-beat": {
+    "label": "בקצב חזק",
+    "slots": {
+      "beat": "לְהַכּוֹת",
+      "action": "בצע"
+    }
+  },
+  "on-weak-beat": {
+    "label": "על קצב חלש לעשות",
+    "slots": {
+      "action": "פעולה"
+    }
+  },
+  "tempo-for": {
+    "slots": {
+      "bpm": "פעימות לדקה",
+      "beat-value": "לנצח את הערך"
+    }
+  },
+  "tempo": {
+    "label": "טֶמפּוֹ"
+  },
+  "beat-factor": {
+    "label": "גורם פעימה"
+  },
+  "current-meter": {
+    "label": "מד זרם"
+  },
+  "set-instrument-volume": {
+    "label": "הגדר את עוצמת הקול של סינת'",
+    "slots": {
+      "instrument": "מַכשִׁיר",
+      "volume": "עָצמָה"
+    }
+  },
+  "volume": {
+    "label": "כרך מאסטר"
+  },
+  "instrument-volume": {
+    "label": "עוצמת קול סינטיסטית",
+    "slots": {
+      "instrument": "מַכשִׁיר"
+    }
+  },
+  "semitone-neighbour": {
+    "slots": {
+      "value": "ערך"
+    }
+  },
+  "simple-tuplet": {
+    "slots": {
+      "value": "ערך"
+    }
+  },
+  "scalar-delta-pitch": {
+    "label": "שינוי סקלרי בגובה הצליל"
+  },
+  "interval-name": {
+    "label": "הַפסָקָה",
+    "slots": {
+      "interval": "הַפסָקָה"
+    },
+    "options": {
+      "whole-tone": "טון שלם",
+      "diminished-octave": "אוקטבה מצומצמת",
+      "octave": "אוֹקְטָבָה"
+    }
+  }
+}

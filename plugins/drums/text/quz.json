@@ -1,0 +1,70 @@
+{
+  "palettes": {
+    "drum": "Tankar"
+  },
+  "sounds": {
+    "kick": "Hayt’ana wankar",
+    "snare": "wankar",
+    "tom": "tum tum",
+    "floor-tom": "pampa tom",
+    "bass-drum": "tambor bajo",
+    "cup-drum": "qiru wankar",
+    "darbuka-drum": "wankar darbuka",
+    "taiko": "chakiyuq wankar",
+    "hi-hat": "hi sombrero",
+    "ride-bell": "puriq kampana/kalanka",
+    "cow-bell": "waka kampana/kalanka",
+    "triangle-bell": "kimsa k’uchu kampana/kalanka",
+    "finger-cymbals": "kastañuylas",
+    "chime": "campaneo",
+    "gong": "gong",
+    "clang": "raqhaqaqay",
+    "crash": "Takanakuy",
+    "bottle": "wutilla",
+    "clap": "T’aklla",
+    "slap": "ch’aqllay",
+    "splash": "ch’iqiy",
+    "bubbles": "phullpu",
+    "raindrop": "unu sut’u",
+    "cat": "Misi",
+    "cricket": "ch’illiku",
+    "dog": "Allqu",
+    "duck": "Waswa"
+  },
+  "play-drum": {
+    "label": "tankar",
+    "slots": {
+      "drum": "tankar"
+    }
+  },
+  "set-drum": {
+    "label": "tankar takyachiy",
+    "slots": {
+      "drum": "tankar"
+    }
+  },
+  "play-effect": {
+    "label": "t’uqyaq pantachiq",
+    "slots": {
+      "effect": "qatiynin"
+    }
+  },
+  "play-noise": {
+    "label": "rakhaqaqaq",
+    "slots": {
+      "noise": "rakhaqaqaq"
+    },
+    "options": {
+      "white-noise": "Yuraq rakhaqaqaq",
+      "pink-noise": "rosa chanraray",
+      "brown-noise": "ch’umpi chanraray"
+    }
+  },
+  "set-drum-volume": {
+    "label": "filar volumen del tambor",
+    "slots": {
+      "drum": "tankar",
+      "volume": "volumen"
+    }
+  }
+}

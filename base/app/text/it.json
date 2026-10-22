@@ -1,0 +1,63 @@
+{
+  "access": {
+    "shapes": {
+      "start": "inizio"
+    },
+    "types": {
+      "number": "numero",
+      "text": "testo"
+    }
+  },
+  "window": {
+    "spaces": {
+      "toolbar": "Barra degli strumenti",
+      "workspace": "Spazio di lavoro",
+      "status": "Stato"
+    },
+    "undo": "disfare",
+    "play": "Suona",
+    "stop": "Interrompere",
+    "pause": "Pausa",
+    "project": {
+      "newProject": "Nuovo progetto",
+      "myProjects": "I miei progetti…",
+      "shortcuts": "Scorciatoie da tastiera"
+    },
+    "shortcuts": {
+      "title": "Scorciatoie da tastiera",
+      "rows": {
+        "play": {
+          "action": "Suona"
+        },
+        "undo": {
+          "action": "disfare"
+        },
+        "chooseSpot": {
+          "keys": "Tasti freccia"
+        }
+      }
+    },
+    "languageName": "Italiano",
+    "direction": "ltr"
+  },
+  "storage": {
+    "myProjects": "I miei progetti",
+    "newProject": "Nuovo progetto",
+    "delete": "Elimina",
+    "save": "Salva",
+    "cancel": "Cancellare"
+  },
+  "editor": {
+    "file": "file",
+    "close": "Chiudi",
+    "restore": "Ripristina",
+    "zoomIn": "Zoom avanti",
+    "zoomOut": "Rimpicciolisci",
+    "help": "Aiuto",
+    "duplicate": "Duplica",
+    "copy": "Copia",
+    "delete": "Elimina",
+    "paste": "Incollare",
+    "undo": "disfare"
+  }
+}

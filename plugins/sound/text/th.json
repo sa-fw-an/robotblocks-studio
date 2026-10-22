@@ -1,0 +1,42 @@
+{
+  "picker": {
+    "label": "อุปกรณ์",
+    "instruments": "อุปกรณ์"
+  },
+  "instruments": {
+    "electronic-synth": "การสังเคราะห์ทางอิเล็กทรอนิกส์",
+    "piano": "เปียโน",
+    "harmonium": "ฮาร์โมเนียม",
+    "celeste": "เซเลสเต",
+    "violin": "ไวโอลิน",
+    "viola": "วิโอลา",
+    "cello": "เชลโล",
+    "double-bass": "ดับเบิ้ลเบส",
+    "guitar": "กีตาร์",
+    "acoustic-guitar": "กีต้าร์โปร่ง",
+    "electric-guitar": "กีตาร์ไฟฟ้า",
+    "bass": "เบส",
+    "banjo": "แบนโจ",
+    "mandolin": "แมนโดลิน",
+    "sitar": "ซีตาร์",
+    "koto": "โคโตะ",
+    "dulcimer": "ขิม",
+    "flute": "ขลุ่ย",
+    "clarinet": "คลาริเน็ต",
+    "saxophone": "แซ็กโซโฟน",
+    "oboe": "โอโบ",
+    "bassoon": "ถึงเสียงเบส",
+    "trumpet": "ทรัมเป็ต",
+    "trombone": "ทรอมโบน",
+    "tuba": "ทูบา",
+    "xylophone": "ระนาด",
+    "vibraphone": "ไวบราโฟน",
+    "sine": "ซายน์",
+    "square": "สี่เหลี่ยม",
+    "triangle": "สามเหลี่ยม",
+    "sawtooth": "ฟันเลื้อย",
+    "am": "AM ซินธ์",
+    "fm": "เอฟเอ็มซินธ์",
+    "duo": "ซินธ์ดูโอ"
+  }
+}

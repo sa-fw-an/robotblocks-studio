@@ -1,0 +1,562 @@
+{
+  "title": "இசை",
+  "palettes": {
+    "rhythm": "தாளம்",
+    "meter": "மீட்டர்",
+    "pitch": "சுருதி",
+    "intervals": "இடைவெளிகள்",
+    "tone": "தொனி",
+    "ornament": "ஆபரணம்",
+    "volume": "தொகுதி"
+  },
+  "settings": {
+    "tempo": {
+      "label": "டெம்போ"
+    },
+    "meter": {
+      "label": "மீட்டர்"
+    },
+    "key": {
+      "label": "முக்கிய"
+    },
+    "mode": {
+      "label": "முறை",
+      "major": "முக்கிய",
+      "minor": "சிறிய",
+      "dorian": "டோரியன்",
+      "phrygian": "ஃபிரிஜியன்",
+      "lydian": "லிடியன்",
+      "mixolydian": "மிக்சோலிடியன்",
+      "locrian": "லோக்ரியன்",
+      "ionian": "அயனி",
+      "aeolian": "அயோலியன்",
+      "harmonic-major": "ஹார்மோனிக் மேஜர்",
+      "natural-minor": "இயற்கை சிறிய",
+      "harmonic-minor": "ஹார்மோனிக் சிறிய",
+      "melodic-minor": "மெல்லிசை சிறிய",
+      "jazz-minor": "சிறிய ஜாஸ்",
+      "arabic": "அரபு",
+      "byzantine": "பைசண்டைன்",
+      "enigmatic": "புதிரான",
+      "ethiopian": "எத்தியோப்பியன்",
+      "geez": "கீஸ்",
+      "hindu": "இந்து",
+      "hungarian": "ஹங்கேரிய",
+      "maqam": "மகாம்",
+      "romanian-minor": "ரோமானிய மைனர்",
+      "spanish-gypsy": "ஸ்பானிஷ் ஜிப்சி",
+      "octatonic": "ஆக்டாடோனிக்",
+      "spanish": "ஸ்பானிஷ்",
+      "bebop": "பெபாப்",
+      "diminished": "குறைந்துவிட்டது",
+      "algerian": "அல்ஜீரிய",
+      "chromatic": "வண்ணமயமான",
+      "minor-blues": "சிறிய ப்ளூஸ்",
+      "major-blues": "முக்கிய ப்ளூஸ்",
+      "whole-tone": "முழு தொனி",
+      "minor-pentatonic": "சிறிய பெண்டாடோனிக்",
+      "major-pentatonic": "பெரிய பெண்டாடோனிக்",
+      "chinese": "சீன",
+      "egyptian": "எகிப்தியன்",
+      "hirajoshi": "ஹிரஜோஷி",
+      "in": "உள்ளே",
+      "minyo": "திருமணம்",
+      "fibonacci": "ஃபைபோனச்சி",
+      "custom": "வழக்கம்"
+    },
+    "instrument": {
+      "label": "கருவி"
+    },
+    "movable-do": {
+      "label": "அசையும் செய்"
+    },
+    "temperament": {
+      "label": "சுபாவம்",
+      "just": "வெறும் ஒலிப்பு",
+      "pythagorean": "பித்தகோரியன்",
+      "custom": "வழக்கம்"
+    }
+  },
+  "pitch-wheel": {
+    "label": "சுருதி",
+    "name": "பெயர்",
+    "octave": "எண்கோணம்"
+  },
+  "note-value-wheel": {
+    "label": "குறிப்பு மதிப்பு",
+    "note": "குறிப்பு",
+    "triplet": "மும்மடங்கு"
+  },
+  "note": {
+    "label": "குறிப்பு",
+    "slots": {
+      "value": "மதிப்பு"
+    }
+  },
+  "rest": {
+    "label": "ஓய்வு"
+  },
+  "tie": {
+    "label": "டை"
+  },
+  "note-value": {
+    "label": "குறிப்பு மதிப்பு"
+  },
+  "set-tempo": {
+    "slots": {
+      "bpm": "நிமிடத்திற்கு துடிக்கிறது",
+      "beat-value": "அடிக்க மதிப்பு"
+    }
+  },
+  "master-tempo": {
+    "slots": {
+      "bpm": "நிமிடத்திற்கு துடிக்கிறது",
+      "beat-value": "அடிக்க மதிப்பு"
+    }
+  },
+  "set-meter": {
+    "slots": {
+      "value": "அடிக்க மதிப்பு"
+    }
+  },
+  "on-every-beat": {
+    "label": "ஒவ்வொரு துடிப்பிலும் செய்ய",
+    "slots": {
+      "action": "செயற்படு"
+    }
+  },
+  "on-every-note": {
+    "label": "ஒவ்வொரு குறிப்பிலும் செய்ய",
+    "slots": {
+      "action": "செயற்படு"
+    }
+  },
+  "beat-count": {
+    "label": "அடி எண்ணிக்கை"
+  },
+  "notes-played": {
+    "label": "குறிப்புகள் விளையாடப்பட்டன",
+    "slots": {
+      "value": "மதிப்பு"
+    }
+  },
+  "whole-notes-played": {
+    "label": "முழு குறிப்புகளும் விளையாடப்பட்டன"
+  },
+  "pitch": {
+    "label": "சுருதி",
+    "slots": {
+      "pitch": "சுருதி"
+    }
+  },
+  "pitch-number": {
+    "label": "சுருதி எண்",
+    "slots": {
+      "number": "எண்"
+    }
+  },
+  "hertz": {
+    "label": "ஹெர்ட்ஸ்",
+    "slots": {
+      "hz": "ஹெர்ட்ஸ்"
+    }
+  },
+  "sharp": {
+    "label": "கூர்மையான ♯"
+  },
+  "flat": {
+    "label": "தட்டையானது ♭"
+  },
+  "current-pitch": {
+    "label": "தற்போதைய சுருதி"
+  },
+  "pitch-as": {
+    "slots": {
+      "pitch": "சுருதி"
+    },
+    "options": {
+      "hertz": "ஹெர்ட்ஸ்",
+      "pitch-number": "சுருதி எண்",
+      "alphabet": "எழுத்துக்கள்",
+      "letter-class": "கடித வகுப்பு",
+      "pitch-class": "சுருதி வகுப்பு",
+      "scalar-class": "அளவிடல் வகுப்பு",
+      "scale-degree": "அளவிலான பட்டம்",
+      "nth-degree": "n வது பட்டம்",
+      "staff-y": "அங்கு ஊழியர்கள்",
+      "pitch-to-color": "வண்ணத்திற்கு சுருதி",
+      "pitch-to-shade": "நிழலுக்கு சுருதி"
+    }
+  },
+  "set-key": {
+    "label": "அமை விசை",
+    "slots": {
+      "key": "முக்கிய",
+      "mode": "முறை"
+    },
+    "options": {
+      "major": "முக்கிய",
+      "minor": "சிறிய",
+      "dorian": "டோரியன்",
+      "phrygian": "ஃபிரிஜியன்",
+      "lydian": "லிடியன்",
+      "mixolydian": "மிக்சோலிடியன்",
+      "locrian": "லோக்ரியன்",
+      "ionian": "அயனி",
+      "aeolian": "அயோலியன்",
+      "harmonic-major": "ஹார்மோனிக் மேஜர்",
+      "natural-minor": "இயற்கை சிறிய",
+      "harmonic-minor": "ஹார்மோனிக் சிறிய",
+      "melodic-minor": "மெல்லிசை சிறிய",
+      "jazz-minor": "சிறிய ஜாஸ்",
+      "arabic": "அரபு",
+      "byzantine": "பைசண்டைன்",
+      "enigmatic": "புதிரான",
+      "ethiopian": "எத்தியோப்பியன்",
+      "geez": "கீஸ்",
+      "hindu": "இந்து",
+      "hungarian": "ஹங்கேரிய",
+      "maqam": "மகாம்",
+      "romanian-minor": "ரோமானிய மைனர்",
+      "spanish-gypsy": "ஸ்பானிஷ் ஜிப்சி",
+      "octatonic": "ஆக்டாடோனிக்",
+      "spanish": "ஸ்பானிஷ்",
+      "bebop": "பெபாப்",
+      "diminished": "குறைந்துவிட்டது",
+      "algerian": "அல்ஜீரிய",
+      "chromatic": "வண்ணமயமான",
+      "minor-blues": "சிறிய ப்ளூஸ்",
+      "major-blues": "முக்கிய ப்ளூஸ்",
+      "whole-tone": "முழு தொனி",
+      "minor-pentatonic": "சிறிய பெண்டாடோனிக்",
+      "major-pentatonic": "பெரிய பெண்டாடோனிக்",
+      "chinese": "சீன",
+      "egyptian": "எகிப்தியன்",
+      "hirajoshi": "ஹிரஜோஷி",
+      "in": "உள்ளே",
+      "minyo": "திருமணம்",
+      "fibonacci": "ஃபைபோனச்சி",
+      "custom": "வழக்கம்"
+    }
+  },
+  "set-instrument": {
+    "label": "அமைக்க கருவி",
+    "slots": {
+      "instrument": "கருவி"
+    }
+  },
+  "vibrato": {
+    "label": "அதிர்வு",
+    "slots": {
+      "intensity": "தீவிரம்",
+      "rate": "விகிதம்"
+    }
+  },
+  "set-volume": {
+    "slots": {
+      "volume": "தொகுதி"
+    }
+  },
+  "set-master-volume": {
+    "label": "மாஸ்டர் தொகுதியை அமைக்கவும்",
+    "slots": {
+      "volume": "தொகுதி"
+    }
+  },
+  "swing": {
+    "slots": {
+      "value": "குறிப்பு மதிப்பு"
+    }
+  },
+  "tuplet": {
+    "label": "குழாய்",
+    "slots": {
+      "value": "மதிப்பு"
+    }
+  },
+  "rhythm": {
+    "label": "தாளம்",
+    "slots": {
+      "count": "குறிப்புகளின் எண்ணிக்கை",
+      "value": "குறிப்பு மதிப்பு"
+    }
+  },
+  "backward": {
+    "label": "பின்தங்கிய"
+  },
+  "neighbour": {
+    "slots": {
+      "value": "குறிப்பு மதிப்பு"
+    }
+  },
+  "staccato-factor": {
+    "label": "staccato காரணி"
+  },
+  "slur-factor": {
+    "label": "கசடு காரணி"
+  },
+  "set-default-instrument": {
+    "label": "இயல்புநிலை கருவியை அமைக்கவும்",
+    "slots": {
+      "instrument": "கருவி"
+    }
+  },
+  "harmonic": {
+    "label": "இசைவான",
+    "slots": {
+      "harmonic": "இசைவான"
+    }
+  },
+  "tremolo": {
+    "slots": {
+      "depth": "ஆழம்"
+    }
+  },
+  "chorus": {
+    "slots": {
+      "delay": "தாமதம் (MS)",
+      "depth": "ஆழம்"
+    }
+  },
+  "phaser": {
+    "slots": {
+      "octaves": "எண்மங்கள்",
+      "base": "அடிப்படை அதிர்வெண்"
+    }
+  },
+  "scale-degree": {
+    "slots": {
+      "octave": "எண்கோணம்"
+    }
+  },
+  "nth-modal-pitch": {
+    "label": "nவது மாதிரி சுருதி",
+    "slots": {
+      "number": "எண்",
+      "octave": "எண்கோணம்"
+    }
+  },
+  "accidental": {
+    "label": "தற்செயலான",
+    "slots": {
+      "accidental": "தற்செயலான"
+    },
+    "options": {
+      "natural": "இயற்கை ♮",
+      "sharp": "கூர்மையான ♯",
+      "flat": "தட்டையானது ♭",
+      "double-sharp": "இரட்டை கூர்மையான 𝄪",
+      "double-flat": "இரட்டை பிளாட் 𝄫"
+    }
+  },
+  "ratio-transpose": {
+    "label": "விகிதத்தால் இடமாற்றம்",
+    "slots": {
+      "ratio": "விகிதம்"
+    }
+  },
+  "set-octave": {
+    "slots": {
+      "octaves": "எண்மங்கள்"
+    }
+  },
+  "invert": {
+    "slots": {
+      "pitch": "சுருதி"
+    },
+    "options": {
+      "even": "கூட",
+      "odd": "ஒற்றைப்படை",
+      "scalar": "அளவுகோல்"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "பிட்ச் எண் ஆஃப்செட் அமைக்கவும்",
+    "slots": {
+      "pitch": "சுருதி"
+    }
+  },
+  "number-to-pitch": {
+    "label": "சுருதிக்கு எண்",
+    "slots": {
+      "number": "எண்"
+    }
+  },
+  "number-to-octave": {
+    "label": "எண் எண்",
+    "slots": {
+      "number": "எண்"
+    }
+  },
+  "y-to-pitch": {
+    "label": "பிட்ச் செய்ய y",
+    "slots": {
+      "y": "y"
+    }
+  },
+  "pitch-to-hertz": {
+    "slots": {
+      "pitch": "சுருதி"
+    }
+  },
+  "delta-pitch": {
+    "label": "சுருதி மாற்றம்"
+  },
+  "consonant-step-up": {
+    "label": "ஸ்கேலர் படி மேலே"
+  },
+  "consonant-step-down": {
+    "label": "ஸ்கேலர் படி கீழே"
+  },
+  "define-mode": {
+    "label": "பயன்முறையை வரையறுக்கவும்",
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "ratio-interval": {
+    "label": "விகித இடைவெளி",
+    "slots": {
+      "ratio": "விகிதம்"
+    }
+  },
+  "chord": {
+    "label": "நாண்",
+    "slots": {
+      "chord": "நாண்"
+    },
+    "options": {
+      "major": "முக்கிய",
+      "minor": "சிறிய",
+      "augmented": "அதிகரிக்கப்பட்டது",
+      "diminished": "குறைந்துவிட்டது",
+      "major-seventh": "முக்கிய 7வது",
+      "minor-seventh": "சிறிய 7வது",
+      "dominant-seventh": "ஆதிக்கம் செலுத்தும் 7வது",
+      "minor-major-seventh": "மைனர்-மேஜர் 7வது",
+      "half-diminished-seventh": "பாதி குறைந்து 7வது"
+    }
+  },
+  "arpeggio": {
+    "label": "ஆர்பெஜியோ",
+    "slots": {
+      "chord": "நாண்"
+    },
+    "options": {
+      "major": "முக்கிய",
+      "minor": "சிறிய",
+      "augmented": "அதிகரிக்கப்பட்டது",
+      "diminished": "குறைந்துவிட்டது",
+      "major-seventh": "முக்கிய 7வது",
+      "minor-seventh": "சிறிய 7வது",
+      "dominant-seventh": "ஆதிக்கம் செலுத்தும் 7வது",
+      "minor-major-seventh": "மைனர்-மேஜர் 7வது",
+      "half-diminished-seventh": "பாதி குறைந்து 7வது"
+    }
+  },
+  "doubly": {
+    "label": "இரட்டிப்பாக",
+    "slots": {
+      "interval": "இடைவெளி"
+    }
+  },
+  "set-temperament": {
+    "slots": {
+      "temperament": "சுபாவம்"
+    },
+    "options": {
+      "just": "வெறும் ஒலிப்பு",
+      "pythagorean": "பித்தகோரியன்",
+      "custom": "வழக்கம்"
+    }
+  },
+  "key": {
+    "label": "தற்போதைய விசை"
+  },
+  "current-mode": {
+    "label": "தற்போதைய முறை"
+  },
+  "mode-length": {
+    "label": "முறை நீளம்"
+  },
+  "interval-number": {
+    "label": "இடைவெளி எண்"
+  },
+  "current-interval": {
+    "label": "தற்போதைய இடைவெளி"
+  },
+  "temperament-length": {
+    "label": "மனோபாவம் நீளம்"
+  },
+  "bar-count": {
+    "label": "அளவீட்டு எண்ணிக்கை"
+  },
+  "on-strong-beat": {
+    "label": "வலுவான துடிப்பில்",
+    "slots": {
+      "beat": "அடித்து",
+      "action": "செய்ய"
+    }
+  },
+  "on-weak-beat": {
+    "label": "பலவீனமான துடிப்பு செய்ய",
+    "slots": {
+      "action": "செயற்படு"
+    }
+  },
+  "tempo-for": {
+    "slots": {
+      "bpm": "நிமிடத்திற்கு துடிக்கிறது",
+      "beat-value": "அடிக்க மதிப்பு"
+    }
+  },
+  "tempo": {
+    "label": "டெம்போ"
+  },
+  "beat-factor": {
+    "label": "அடிக்கும் காரணி"
+  },
+  "current-meter": {
+    "label": "தற்போதைய மீட்டர்"
+  },
+  "set-instrument-volume": {
+    "label": "சின்த் தொகுதியை அமைக்கவும்",
+    "slots": {
+      "instrument": "கருவி",
+      "volume": "தொகுதி"
+    }
+  },
+  "volume": {
+    "label": "முதன்மை தொகுதி"
+  },
+  "instrument-volume": {
+    "label": "சின்த் தொகுதி",
+    "slots": {
+      "instrument": "கருவி"
+    }
+  },
+  "semitone-neighbour": {
+    "slots": {
+      "value": "மதிப்பு"
+    }
+  },
+  "simple-tuplet": {
+    "slots": {
+      "value": "மதிப்பு"
+    }
+  },
+  "scalar-delta-pitch": {
+    "label": "சுருதியில் அளவு மாற்றம்"
+  },
+  "interval-name": {
+    "label": "இடைவெளி",
+    "slots": {
+      "interval": "இடைவெளி"
+    },
+    "options": {
+      "whole-tone": "முழு தொனி",
+      "diminished-octave": "குறைக்கப்பட்ட எட்டுத்தொகை",
+      "octave": "எண்கோணம்"
+    }
+  }
+}

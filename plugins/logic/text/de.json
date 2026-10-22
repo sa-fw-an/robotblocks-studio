@@ -1,0 +1,165 @@
+{
+  "title": "Logik",
+  "palettes": {
+    "flow": "Programmfluss",
+    "action": "Aktion",
+    "boxes": "Kästen",
+    "number": "Zahl",
+    "boolean": "Logisch",
+    "extras": "Extras"
+  },
+  "forever": {
+    "label": "fortlaufend"
+  },
+  "if-else": {
+    "mouths": {
+      "then": "dann",
+      "else": "sonst"
+    }
+  },
+  "switch": {
+    "label": "schalten",
+    "slots": {
+      "value": "Wert"
+    }
+  },
+  "case": {
+    "label": "Fall",
+    "slots": {
+      "value": "Wert"
+    }
+  },
+  "default": {
+    "label": "Standard"
+  },
+  "stop": {
+    "label": "Anhalten"
+  },
+  "start": {
+    "label": "Starten",
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "action": {
+    "label": "Aktion",
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "do": {
+    "label": "Mache",
+    "slots": {
+      "name": "Name",
+      "inputs": "Eingang"
+    }
+  },
+  "calc": {
+    "label": "Berechne",
+    "slots": {
+      "name": "Name",
+      "inputs": "Eingang"
+    }
+  },
+  "input": {
+    "label": "Eingang",
+    "slots": {
+      "number": "Zahl"
+    }
+  },
+  "return": {
+    "label": "Zurück",
+    "slots": {
+      "value": "Wert"
+    }
+  },
+  "when-i-receive": {
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "broadcast": {
+    "label": "übertrage",
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "broadcast-and-wait": {
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "set": {
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "get": {
+    "label": "Box",
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "change-by": {
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "sqrt": {
+    "label": "Quadratwurzel",
+    "slots": {
+      "value": "Zahl"
+    }
+  },
+  "abs": {
+    "label": "Bauchmuskeln",
+    "slots": {
+      "value": "Zahl"
+    }
+  },
+  "negative": {
+    "slots": {
+      "value": "Zahl"
+    }
+  },
+  "round-down": {
+    "label": "aufrunden",
+    "slots": {
+      "value": "Zahl"
+    }
+  },
+  "not": {
+    "label": "nicht",
+    "slots": {
+      "value": "Wert"
+    }
+  },
+  "yes-no": {
+    "slots": {
+      "value": "Wert"
+    }
+  },
+  "print": {
+    "label": "Gib aus",
+    "slots": {
+      "value": "Wert"
+    }
+  },
+  "comment": {
+    "label": "Anmerkung",
+    "slots": {
+      "text": "Text"
+    }
+  },
+  "as-fraction": {
+    "slots": {
+      "value": "Zahl"
+    }
+  },
+  "to-letter": {
+    "label": "Zu ASCII",
+    "slots": {
+      "value": "Zahl"
+    }
+  }
+}

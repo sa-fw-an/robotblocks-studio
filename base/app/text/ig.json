@@ -1,0 +1,63 @@
+{
+  "access": {
+    "shapes": {
+      "start": "bido"
+    },
+    "types": {
+      "number": "nọmba",
+      "text": "ederede"
+    }
+  },
+  "window": {
+    "spaces": {
+      "toolbar": "Ogwe ngwaọrụ",
+      "workspace": "Oghere ọrụ",
+      "status": "Okwa"
+    },
+    "undo": "Wepu",
+    "play": "Gwuo egwu",
+    "stop": "kwụsị",
+    "pause": "Kwụsịtụ",
+    "project": {
+      "newProject": "Ọrụ ọhụrụ",
+      "myProjects": "Ọrụ m…",
+      "shortcuts": "Ụzọ mkpirisi ahụigodo"
+    },
+    "shortcuts": {
+      "title": "Ụzọ mkpirisi ahụigodo",
+      "rows": {
+        "play": {
+          "action": "Gwuo egwu"
+        },
+        "undo": {
+          "action": "Wepu"
+        },
+        "chooseSpot": {
+          "keys": "Igodo akụ"
+        }
+      }
+    },
+    "languageName": "Igbo",
+    "direction": "ltr"
+  },
+  "storage": {
+    "myProjects": "Ọrụ m",
+    "newProject": "Ọrụ ọhụrụ",
+    "delete": "hichapụ",
+    "save": "Chekwa",
+    "cancel": "Kagbuo"
+  },
+  "editor": {
+    "file": "faịlụ",
+    "close": "Mechie",
+    "restore": "Weghachite",
+    "zoomIn": "Bubata",
+    "zoomOut": "Bugharịa",
+    "help": "Help",
+    "duplicate": "Megharịa",
+    "copy": "Detuo",
+    "delete": "hichapụ",
+    "paste": "tapawa",
+    "undo": "Wepu"
+  }
+}

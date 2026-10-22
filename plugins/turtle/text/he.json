@@ -1,0 +1,122 @@
+{
+  "palettes": {
+    "graphics": "גרָפִיקָה",
+    "pen": "עט"
+  },
+  "set-xy": {
+    "label": "XY קבע ערך",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "arc": {
+    "label": "קשת",
+    "slots": {
+      "angle": "זווית",
+      "radius": "רדיוס"
+    }
+  },
+  "bezier": {
+    "label": "בזייר",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-1": {
+    "label": "נקודת בקרה 1",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-2": {
+    "label": "נקודת בקרה 2",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "clear": {
+    "label": "בָּרוּר"
+  },
+  "wrap": {
+    "label": "לַעֲטוֹף",
+    "slots": {
+      "mode": "לַעֲטוֹף"
+    },
+    "options": {
+      "off": "כבוי"
+    }
+  },
+  "x": {
+    "label": "x"
+  },
+  "y": {
+    "label": "y"
+  },
+  "heading": {
+    "label": "כיוון (אזימוט)"
+  },
+  "pen-up": {
+    "label": "הרם עט"
+  },
+  "pen-down": {
+    "label": "הורד עט"
+  },
+  "set-pen-size": {
+    "label": "קבע עובי עט",
+    "slots": {
+      "size": "גודל"
+    }
+  },
+  "set-color": {
+    "label": "קבע צבע",
+    "slots": {
+      "color": "צבע"
+    }
+  },
+  "set-shade": {
+    "label": "קבע גוון",
+    "slots": {
+      "shade": "גוון"
+    }
+  },
+  "set-grey": {
+    "label": "קבע אפור",
+    "slots": {
+      "grey": "אפור"
+    }
+  },
+  "fill": {
+    "label": "לְמַלֵא"
+  },
+  "hollow-line": {
+    "label": "קו חלול"
+  },
+  "set-font": {
+    "label": "הגדר גופן",
+    "slots": {
+      "font": "גוֹפָן"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "טקסט",
+      "size": "גודל"
+    }
+  },
+  "color": {
+    "label": "צבע"
+  },
+  "shade": {
+    "label": "גוון"
+  },
+  "grey": {
+    "label": "אפור"
+  },
+  "pen-size": {
+    "label": "עובי עט"
+  }
+}

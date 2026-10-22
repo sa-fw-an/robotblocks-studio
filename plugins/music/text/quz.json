@@ -1,0 +1,562 @@
+{
+  "title": "taki",
+  "palettes": {
+    "rhythm": "Taki muyuchik",
+    "meter": "Tupuna",
+    "pitch": "Kunka",
+    "intervals": "Intervalos nisqakuna",
+    "tone": "Tono",
+    "ornament": "Adorno",
+    "volume": "Volumen"
+  },
+  "settings": {
+    "tempo": {
+      "label": "Tempo"
+    },
+    "meter": {
+      "label": "Tupuna"
+    },
+    "key": {
+      "label": "Kichanapaq"
+    },
+    "mode": {
+      "label": "Tupasqa kunkakuna",
+      "major": "kuraq",
+      "minor": "sullk’a",
+      "dorian": "dorian",
+      "phrygian": "frigiano nisqa",
+      "lydian": "lydian sutiyuq runa",
+      "mixolydian": "mixolidian nisqa",
+      "locrian": "locrian nisqa",
+      "ionian": "ionian nisqa",
+      "aeolian": "aeoliano nisqa",
+      "harmonic-major": "kuraq muyurichiq",
+      "natural-minor": "sullk’a kikin",
+      "harmonic-minor": "Sullk’a muyurichiq",
+      "melodic-minor": "sullk’a sumaq kunka",
+      "jazz-minor": "jazz menor",
+      "arabic": "arábica",
+      "byzantine": "bizantino",
+      "enigmatic": "mana riqsichikuq",
+      "ethiopian": "etíope",
+      "geez": "geez",
+      "hindu": "hindú",
+      "hungarian": "húngaro",
+      "maqam": "maqam",
+      "romanian-minor": "sullqa romanian",
+      "spanish-gypsy": "ispaña guitarra",
+      "octatonic": "octatónico nisqa",
+      "spanish": "ispañul",
+      "bebop": "bebop nisqa",
+      "diminished": "pisiyachiy",
+      "algerian": "alhiriyan",
+      "chromatic": "llimp’I sapa",
+      "minor-blues": "Sullqa anqaskuna",
+      "major-blues": "kuraq anqas",
+      "whole-tone": "tono completo",
+      "minor-pentatonic": "pentatonic minor",
+      "major-pentatonic": "pentatonic mayor",
+      "chinese": "chino",
+      "egyptian": "egipcio",
+      "hirajoshi": "hirajoshi",
+      "in": "in",
+      "minyo": "casarasqa",
+      "fibonacci": "fibonacci nisqa",
+      "custom": "Runachasqa"
+    },
+    "instrument": {
+      "label": "Rawkana"
+    },
+    "movable-do": {
+      "label": "Movible Do"
+    },
+    "temperament": {
+      "label": "Munasqanman tikrakuq",
+      "just": "solo entonación",
+      "pythagorean": "Pitagórico nisqa",
+      "custom": "Runachasqa"
+    }
+  },
+  "pitch-wheel": {
+    "label": "Kunka",
+    "name": "Nombre",
+    "octave": "Pusaq pata"
+  },
+  "note-value-wheel": {
+    "label": "Nota valorta",
+    "note": "Kunka",
+    "triplet": "kimsayuq"
+  },
+  "note": {
+    "label": "kunka",
+    "slots": {
+      "value": "tupu"
+    }
+  },
+  "rest": {
+    "label": "samay"
+  },
+  "tie": {
+    "label": "Watay"
+  },
+  "note-value": {
+    "label": "T’uyaq yupaynin"
+  },
+  "set-tempo": {
+    "slots": {
+      "bpm": "minutupi p’ullpuqiy",
+      "beat-value": "p’ullpuqiypa kaqnin"
+    }
+  },
+  "master-tempo": {
+    "slots": {
+      "bpm": "minutupi p’ullpuqiy",
+      "beat-value": "p’ullpuqiypa kaqnin"
+    }
+  },
+  "set-meter": {
+    "slots": {
+      "value": "p’ullpuqiypa kaqnin"
+    }
+  },
+  "on-every-beat": {
+    "label": "en cada latodo hacer",
+    "slots": {
+      "action": "ruway"
+    }
+  },
+  "on-every-note": {
+    "label": "en cada nota hacer",
+    "slots": {
+      "action": "ruway"
+    }
+  },
+  "beat-count": {
+    "label": "p’ullpuqiyta yupay"
+  },
+  "notes-played": {
+    "label": "notakuna pukllasqakuna",
+    "slots": {
+      "value": "tupu"
+    }
+  },
+  "whole-notes-played": {
+    "label": "hunt’asqa nota pukllasqakuna"
+  },
+  "pitch": {
+    "label": "kunka",
+    "slots": {
+      "pitch": "kunka"
+    }
+  },
+  "pitch-number": {
+    "label": "kunkapa yupaynin",
+    "slots": {
+      "number": "yupana"
+    }
+  },
+  "hertz": {
+    "label": "hertz",
+    "slots": {
+      "hz": "hertz"
+    }
+  },
+  "sharp": {
+    "label": "allin uyarikuy ♯"
+  },
+  "flat": {
+    "label": "pampa ♭"
+  },
+  "current-pitch": {
+    "label": "kunan pacha tono"
+  },
+  "pitch-as": {
+    "slots": {
+      "pitch": "kunka"
+    },
+    "options": {
+      "hertz": "hertz",
+      "pitch-number": "kunkapa yupaynin",
+      "alphabet": "alfabeto nisqa",
+      "letter-class": "carta clase",
+      "pitch-class": "pitch clase",
+      "scalar-class": "clase escalar nisqa",
+      "scale-degree": "escala grado nisqa",
+      "nth-degree": "n kaq grado",
+      "staff-y": "chaypi llamkaqkuna",
+      "pitch-to-color": "pitch a color",
+      "pitch-to-shade": "pitch to shade"
+    }
+  },
+  "set-key": {
+    "label": "kichananta takyachiy",
+    "slots": {
+      "key": "kichanapaq",
+      "mode": "Tupasqa kunkakuna"
+    },
+    "options": {
+      "major": "kuraq",
+      "minor": "sullk’a",
+      "dorian": "dorian",
+      "phrygian": "frigiano nisqa",
+      "lydian": "lydian sutiyuq runa",
+      "mixolydian": "mixolidian nisqa",
+      "locrian": "locrian nisqa",
+      "ionian": "ionian nisqa",
+      "aeolian": "aeoliano nisqa",
+      "harmonic-major": "kuraq muyurichiq",
+      "natural-minor": "sullk’a kikin",
+      "harmonic-minor": "Sullk’a muyurichiq",
+      "melodic-minor": "sullk’a sumaq kunka",
+      "jazz-minor": "jazz menor",
+      "arabic": "arábica",
+      "byzantine": "bizantino",
+      "enigmatic": "mana riqsichikuq",
+      "ethiopian": "etíope",
+      "geez": "geez",
+      "hindu": "hindú",
+      "hungarian": "húngaro",
+      "maqam": "maqam",
+      "romanian-minor": "sullqa romanian",
+      "spanish-gypsy": "ispaña guitarra",
+      "octatonic": "octatónico nisqa",
+      "spanish": "ispañul",
+      "bebop": "bebop nisqa",
+      "diminished": "pisiyachiy",
+      "algerian": "alhiriyan",
+      "chromatic": "llimp’I sapa",
+      "minor-blues": "Sullqa anqaskuna",
+      "major-blues": "kuraq anqas",
+      "whole-tone": "tono completo",
+      "minor-pentatonic": "pentatonic minor",
+      "major-pentatonic": "pentatonic mayor",
+      "chinese": "chino",
+      "egyptian": "egipcio",
+      "hirajoshi": "hirajoshi",
+      "in": "in",
+      "minyo": "casarasqa",
+      "fibonacci": "fibonacci nisqa",
+      "custom": "Runachasqa"
+    }
+  },
+  "set-instrument": {
+    "label": "ruk’awita churana",
+    "slots": {
+      "instrument": "rawkana"
+    }
+  },
+  "vibrato": {
+    "label": "khatatay",
+    "slots": {
+      "intensity": "kallpa",
+      "rate": "utqay"
+    }
+  },
+  "set-volume": {
+    "slots": {
+      "volume": "volumen"
+    }
+  },
+  "set-master-volume": {
+    "label": "qispichiq p’ulinta takyachiy",
+    "slots": {
+      "volume": "volumen"
+    }
+  },
+  "swing": {
+    "slots": {
+      "value": "T’uyaq yupaynin"
+    }
+  },
+  "tuplet": {
+    "label": "tuplet nisqa",
+    "slots": {
+      "value": "tupu"
+    }
+  },
+  "rhythm": {
+    "label": "taki muyuchik",
+    "slots": {
+      "count": "Yupay waqaykuna",
+      "value": "T’uyaq yupaynin"
+    }
+  },
+  "backward": {
+    "label": "Qhipaman"
+  },
+  "neighbour": {
+    "slots": {
+      "value": "T’uyaq yupaynin"
+    }
+  },
+  "staccato-factor": {
+    "label": "factor de staccato"
+  },
+  "slur-factor": {
+    "label": "factor de legato"
+  },
+  "set-default-instrument": {
+    "label": "instrumentu ñawpaqmanta churasqa churay",
+    "slots": {
+      "instrument": "rawkana"
+    }
+  },
+  "harmonic": {
+    "label": "armónico",
+    "slots": {
+      "harmonic": "armónico"
+    }
+  },
+  "tremolo": {
+    "slots": {
+      "depth": "kallpa"
+    }
+  },
+  "chorus": {
+    "slots": {
+      "delay": "qhipariy",
+      "depth": "kallpa"
+    }
+  },
+  "phaser": {
+    "slots": {
+      "octaves": "pusaq patakuna",
+      "base": "tiyananpi sapakuti ruranan"
+    }
+  },
+  "scale-degree": {
+    "slots": {
+      "octave": "pusaq pata"
+    }
+  },
+  "nth-modal-pitch": {
+    "label": "nth tono modal",
+    "slots": {
+      "number": "yupana",
+      "octave": "pusaq pata"
+    }
+  },
+  "accidental": {
+    "label": "yanapaqnin",
+    "slots": {
+      "accidental": "yanapaqnin"
+    },
+    "options": {
+      "natural": "purum ♮",
+      "sharp": "allin uyarikuy ♯",
+      "flat": "pampa ♭",
+      "double-sharp": "iskay ñañu kunka 𝄪",
+      "double-flat": "iskay t’aqlla 𝄫"
+    }
+  },
+  "ratio-transpose": {
+    "label": "transponer por ratio nisqa",
+    "slots": {
+      "ratio": "rikuchiq"
+    }
+  },
+  "set-octave": {
+    "slots": {
+      "octaves": "pusaq patakuna"
+    }
+  },
+  "invert": {
+    "slots": {
+      "pitch": "kunka"
+    },
+    "options": {
+      "even": "masa",
+      "odd": "sapallan",
+      "scalar": "siqay"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "kunkapa yupayninta watapuna",
+    "slots": {
+      "pitch": "kunka"
+    }
+  },
+  "number-to-pitch": {
+    "label": "yupay kunkaman",
+    "slots": {
+      "number": "yupana"
+    }
+  },
+  "number-to-octave": {
+    "label": "yupay pusaq pataman",
+    "slots": {
+      "number": "yupana"
+    }
+  },
+  "y-to-pitch": {
+    "label": "y pitchanapaq",
+    "slots": {
+      "y": "y"
+    }
+  },
+  "pitch-to-hertz": {
+    "slots": {
+      "pitch": "kunka"
+    }
+  },
+  "delta-pitch": {
+    "label": "kunkan t’ikrasqa"
+  },
+  "consonant-step-up": {
+    "label": "wichay yapaykuy"
+  },
+  "consonant-step-down": {
+    "label": "wichay uraqay"
+  },
+  "define-mode": {
+    "label": "definir el modo",
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "ratio-interval": {
+    "label": "ratio intervalo nisqa",
+    "slots": {
+      "ratio": "rikuchiq"
+    }
+  },
+  "chord": {
+    "label": "tinkuq kunka",
+    "slots": {
+      "chord": "tinkuq kunka"
+    },
+    "options": {
+      "major": "kuraq",
+      "minor": "sullk’a",
+      "augmented": "yapaspa",
+      "diminished": "pisiyachiy",
+      "major-seventh": "mayor 7 kaq",
+      "minor-seventh": "menor 7 kaq",
+      "dominant-seventh": "dominante 7 kaq",
+      "minor-major-seventh": "menor-mayor 7 kaq",
+      "half-diminished-seventh": "kuskan pisiyachisqa 7 kaq"
+    }
+  },
+  "arpeggio": {
+    "label": "arpeggio nisqa",
+    "slots": {
+      "chord": "tinkuq kunka"
+    },
+    "options": {
+      "major": "kuraq",
+      "minor": "sullk’a",
+      "augmented": "yapaspa",
+      "diminished": "pisiyachiy",
+      "major-seventh": "mayor 7 kaq",
+      "minor-seventh": "menor 7 kaq",
+      "dominant-seventh": "dominante 7 kaq",
+      "minor-major-seventh": "menor-mayor 7 kaq",
+      "half-diminished-seventh": "kuskan pisiyachisqa 7 kaq"
+    }
+  },
+  "doubly": {
+    "label": "iskaycha",
+    "slots": {
+      "interval": "intervalo nisqa"
+    }
+  },
+  "set-temperament": {
+    "slots": {
+      "temperament": "munasqanman tikrakuq"
+    },
+    "options": {
+      "just": "solo entonación",
+      "pythagorean": "Pitagórico nisqa",
+      "custom": "Runachasqa"
+    }
+  },
+  "key": {
+    "label": "kunan kichaq"
+  },
+  "current-mode": {
+    "label": "Chaynalla kunka"
+  },
+  "mode-length": {
+    "label": "Hina kay sunin"
+  },
+  "interval-number": {
+    "label": "chawpi yupay"
+  },
+  "current-interval": {
+    "label": "kunan pacha chawpi kaq"
+  },
+  "temperament-length": {
+    "label": "temperamento nisqapa largon"
+  },
+  "bar-count": {
+    "label": "tupusqakunapa yupaynin"
+  },
+  "on-strong-beat": {
+    "label": "kallpayuq p’ullpuqiypi rurana",
+    "slots": {
+      "beat": "p’ullpuqiy",
+      "action": "Ruray"
+    }
+  },
+  "on-weak-beat": {
+    "label": "mana kallpayuq p’ullpuqiypi rurana",
+    "slots": {
+      "action": "ruway"
+    }
+  },
+  "tempo-for": {
+    "slots": {
+      "bpm": "minutupi p’ullpuqiy",
+      "beat-value": "p’ullpuqiypa kaqnin"
+    }
+  },
+  "tempo": {
+    "label": "tempo"
+  },
+  "beat-factor": {
+    "label": "p’ullpuqiy"
+  },
+  "current-meter": {
+    "label": "actualita haykuchiy"
+  },
+  "set-instrument-volume": {
+    "label": "fijar volumen del sintetizador",
+    "slots": {
+      "instrument": "rawkana",
+      "volume": "volumen"
+    }
+  },
+  "volume": {
+    "label": "t’uqya kamay"
+  },
+  "instrument-volume": {
+    "label": "volumen del sintetizador",
+    "slots": {
+      "instrument": "rawkana"
+    }
+  },
+  "semitone-neighbour": {
+    "slots": {
+      "value": "tupu"
+    }
+  },
+  "simple-tuplet": {
+    "slots": {
+      "value": "tupu"
+    }
+  },
+  "scalar-delta-pitch": {
+    "label": "cambio en tono escalar"
+  },
+  "interval-name": {
+    "label": "intervalo nisqa",
+    "slots": {
+      "interval": "intervalo nisqa"
+    },
+    "options": {
+      "whole-tone": "tono completo",
+      "diminished-octave": "Pisiyasqa octava",
+      "octave": "pusaq pata"
+    }
+  }
+}

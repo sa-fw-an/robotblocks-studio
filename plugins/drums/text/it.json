@@ -1,0 +1,68 @@
+{
+  "palettes": {
+    "drum": "Batteria"
+  },
+  "sounds": {
+    "snare": "rullante",
+    "tom": "vuoto vuoto",
+    "floor-tom": "timpano",
+    "cup-drum": "tamburo a tazza",
+    "darbuka-drum": "tamburo darbuka",
+    "taiko": "taiko",
+    "hi-hat": "ciao cappello",
+    "ride-bell": "cavalcare il campanello",
+    "cow-bell": "campanaccio di mucca",
+    "triangle-bell": "campana triangolare",
+    "finger-cymbals": "piatti da dito",
+    "chime": "carillon",
+    "gong": "gong",
+    "clang": "clangore",
+    "crash": "incidente",
+    "bottle": "bottiglia",
+    "clap": "applaudire",
+    "slap": "schiaffo",
+    "splash": "spruzzo",
+    "bubbles": "bolle",
+    "raindrop": "goccia di pioggia",
+    "cat": "gatto",
+    "cricket": "cricket",
+    "dog": "cane",
+    "duck": "anatra"
+  },
+  "play-drum": {
+    "label": "batteria",
+    "slots": {
+      "drum": "batteria"
+    }
+  },
+  "set-drum": {
+    "label": "impostare il tamburo",
+    "slots": {
+      "drum": "batteria"
+    }
+  },
+  "play-effect": {
+    "label": "effetto sonoro",
+    "slots": {
+      "effect": "effetto"
+    }
+  },
+  "play-noise": {
+    "label": "rumore",
+    "slots": {
+      "noise": "rumore"
+    },
+    "options": {
+      "white-noise": "rumore bianco",
+      "pink-noise": "rumore rosa",
+      "brown-noise": "rumore marrone"
+    }
+  },
+  "set-drum-volume": {
+    "label": "impostare il volume del tamburo",
+    "slots": {
+      "drum": "batteria",
+      "volume": "volume"
+    }
+  }
+}

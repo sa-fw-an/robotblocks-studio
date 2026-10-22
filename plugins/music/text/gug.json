@@ -1,0 +1,560 @@
+{
+  "title": "Mba'epu",
+  "palettes": {
+    "rhythm": "Rítmo",
+    "meter": "Ta’ãha",
+    "intervals": "Intervalos",
+    "ornament": "Adorno rehegua",
+    "volume": "Tuichakue"
+  },
+  "settings": {
+    "tempo": {
+      "label": "Tempo"
+    },
+    "meter": {
+      "label": "Ta’ãha"
+    },
+    "key": {
+      "label": "Clave"
+    },
+    "mode": {
+      "label": "Kokatu",
+      "major": "guasuve",
+      "minor": "michĩve",
+      "dorian": "dorio",
+      "phrygian": "frigio",
+      "lydian": "lidio",
+      "mixolydian": "mixolidio",
+      "locrian": "locrio",
+      "ionian": "jónico",
+      "aeolian": "eólico",
+      "harmonic-major": "mayor armónico rehegua",
+      "natural-minor": "menor natural rehegua",
+      "harmonic-minor": "armónico menor rehegua",
+      "melodic-minor": "menor melódico rehegua",
+      "jazz-minor": "jazz menor rehegua",
+      "arabic": "arabica",
+      "byzantine": "bizantino",
+      "enigmatic": "enigmatico",
+      "ethiopian": "etiope",
+      "geez": "geez",
+      "hindu": "hindu",
+      "hungarian": "hungaro",
+      "maqam": "maqam",
+      "romanian-minor": "menor de edad rumano rehegua",
+      "spanish-gypsy": "gitana español",
+      "octatonic": "octatónico",
+      "spanish": "españaygua",
+      "bebop": "bebop",
+      "diminished": "momichĩ",
+      "algerian": "argelino",
+      "chromatic": "cromatico",
+      "minor-blues": "blues michĩvéva",
+      "major-blues": "blues tuichavéva",
+      "whole-tone": "tono entero rehegua",
+      "minor-pentatonic": "pentatónico michĩvéva",
+      "major-pentatonic": "pentatónico tuichavéva",
+      "chinese": "chino",
+      "egyptian": "egipcio",
+      "hirajoshi": "hirajoshi",
+      "in": "pe",
+      "minyo": "omendáva",
+      "fibonacci": "fibonacci",
+      "custom": "mboavarekoha"
+    },
+    "instrument": {
+      "label": "Tembiporu"
+    },
+    "movable-do": {
+      "label": "Movible Do"
+    },
+    "temperament": {
+      "label": "Temperamento rehegua",
+      "just": "entonación añónte",
+      "pythagorean": "Pitágoras rehegua",
+      "custom": "mboavarekoha"
+    }
+  },
+  "pitch-wheel": {
+    "label": "Pu",
+    "name": "Téra",
+    "octave": "Octava"
+  },
+  "note-value-wheel": {
+    "label": "Ñañatendéke valor",
+    "note": "Ohesaho",
+    "triplet": "triplet"
+  },
+  "note": {
+    "label": "ohesaho",
+    "slots": {
+      "value": "tepy"
+    }
+  },
+  "rest": {
+    "label": "pytu’u"
+  },
+  "tie": {
+    "label": "tie"
+  },
+  "note-value": {
+    "label": "kuatia’ihai repy"
+  },
+  "set-tempo": {
+    "slots": {
+      "bpm": "mbopypyre aravo’igui",
+      "beat-value": "golpe valor rehegua"
+    }
+  },
+  "master-tempo": {
+    "slots": {
+      "bpm": "mbopypyre aravo’igui",
+      "beat-value": "golpe valor rehegua"
+    }
+  },
+  "set-meter": {
+    "slots": {
+      "value": "golpe valor rehegua"
+    }
+  },
+  "on-every-beat": {
+    "label": "opa batida rehe ojapo",
+    "slots": {
+      "action": "apopy"
+    }
+  },
+  "on-every-note": {
+    "label": "opa nota ári ojapo",
+    "slots": {
+      "action": "apopy"
+    }
+  },
+  "beat-count": {
+    "label": "conteo de batida rehegua"
+  },
+  "notes-played": {
+    "label": "notas ñembosaráipyre",
+    "slots": {
+      "value": "tepy"
+    }
+  },
+  "whole-notes-played": {
+    "label": "nota entera oñembopu"
+  },
+  "pitch": {
+    "label": "pu",
+    "slots": {
+      "pitch": "pu"
+    }
+  },
+  "pitch-number": {
+    "label": "pu papaha",
+    "slots": {
+      "number": "papaha"
+    }
+  },
+  "hertz": {
+    "label": "hertz",
+    "slots": {
+      "hz": "hertz"
+    }
+  },
+  "sharp": {
+    "label": "Agudas ♯"
+  },
+  "flat": {
+    "label": "Pe ♭"
+  },
+  "current-pitch": {
+    "label": "tono ko’áĝagua"
+  },
+  "pitch-as": {
+    "slots": {
+      "pitch": "pu"
+    },
+    "options": {
+      "hertz": "hertz",
+      "pitch-number": "pu papaha",
+      "alphabet": "alfabeto rehegua",
+      "letter-class": "letra clase rehegua",
+      "pitch-class": "clase de lanzamiento rehegua",
+      "scalar-class": "clase escalar rehegua",
+      "scale-degree": "ojupijupi",
+      "nth-degree": "nha grado rehegua",
+      "staff-y": "personal upépe",
+      "pitch-to-color": "pitch ha color",
+      "pitch-to-shade": "pitch a sombra"
+    }
+  },
+  "set-key": {
+    "label": "emoĩ clave",
+    "slots": {
+      "key": "clave",
+      "mode": "kokatu"
+    },
+    "options": {
+      "major": "guasuve",
+      "minor": "michĩve",
+      "dorian": "dorio",
+      "phrygian": "frigio",
+      "lydian": "lidio",
+      "mixolydian": "mixolidio",
+      "locrian": "locrio",
+      "ionian": "jónico",
+      "aeolian": "eólico",
+      "harmonic-major": "mayor armónico rehegua",
+      "natural-minor": "menor natural rehegua",
+      "harmonic-minor": "armónico menor rehegua",
+      "melodic-minor": "menor melódico rehegua",
+      "jazz-minor": "jazz menor rehegua",
+      "arabic": "arabica",
+      "byzantine": "bizantino",
+      "enigmatic": "enigmatico",
+      "ethiopian": "etiope",
+      "geez": "geez",
+      "hindu": "hindu",
+      "hungarian": "hungaro",
+      "maqam": "maqam",
+      "romanian-minor": "menor de edad rumano rehegua",
+      "spanish-gypsy": "gitana español",
+      "octatonic": "octatónico",
+      "spanish": "españaygua",
+      "bebop": "bebop",
+      "diminished": "momichĩ",
+      "algerian": "argelino",
+      "chromatic": "cromatico",
+      "minor-blues": "blues michĩvéva",
+      "major-blues": "blues tuichavéva",
+      "whole-tone": "tono entero rehegua",
+      "minor-pentatonic": "pentatónico michĩvéva",
+      "major-pentatonic": "pentatónico tuichavéva",
+      "chinese": "chino",
+      "egyptian": "egipcio",
+      "hirajoshi": "hirajoshi",
+      "in": "pe",
+      "minyo": "omendáva",
+      "fibonacci": "fibonacci",
+      "custom": "mboavarekoha"
+    }
+  },
+  "set-instrument": {
+    "label": "instrumento omoĩva",
+    "slots": {
+      "instrument": "tembiporu"
+    }
+  },
+  "vibrato": {
+    "label": "vibrato",
+    "slots": {
+      "intensity": "intensidad",
+      "rate": "pya’ekue"
+    }
+  },
+  "set-volume": {
+    "slots": {
+      "volume": "tuichakue"
+    }
+  },
+  "set-master-volume": {
+    "label": "emohenda volumen maestro rehegua",
+    "slots": {
+      "volume": "tuichakue"
+    }
+  },
+  "swing": {
+    "slots": {
+      "value": "kuatia’ihai repy"
+    }
+  },
+  "tuplet": {
+    "label": "tuplet",
+    "slots": {
+      "value": "tepy"
+    }
+  },
+  "rhythm": {
+    "label": "rítmo",
+    "slots": {
+      "count": "notas papaha",
+      "value": "kuatia’ihai repy"
+    }
+  },
+  "backward": {
+    "label": "tapykuéotyo"
+  },
+  "neighbour": {
+    "slots": {
+      "value": "kuatia’ihai repy"
+    }
+  },
+  "staccato-factor": {
+    "label": "staccato ypy"
+  },
+  "slur-factor": {
+    "label": "legato ypy"
+  },
+  "set-default-instrument": {
+    "label": "omohenda instrumento por defecto",
+    "slots": {
+      "instrument": "tembiporu"
+    }
+  },
+  "harmonic": {
+    "label": "armónico rehegua",
+    "slots": {
+      "harmonic": "armónico rehegua"
+    }
+  },
+  "tremolo": {
+    "slots": {
+      "depth": "hypy'ũ"
+    }
+  },
+  "chorus": {
+    "slots": {
+      "delay": "retraso (MS) rehegua .",
+      "depth": "hypy'ũ"
+    }
+  },
+  "phaser": {
+    "slots": {
+      "octaves": "octava rehegua",
+      "base": "frecuencia base rehegua"
+    }
+  },
+  "scale-degree": {
+    "slots": {
+      "octave": "Octava"
+    }
+  },
+  "nth-modal-pitch": {
+    "label": "nha tono modal rehegua",
+    "slots": {
+      "number": "papaha",
+      "octave": "Octava"
+    }
+  },
+  "accidental": {
+    "label": "accidentalmente ojejapóva",
+    "slots": {
+      "accidental": "accidentalmente ojejapóva"
+    },
+    "options": {
+      "natural": "heko ypýva ♮",
+      "sharp": "Agudas ♯",
+      "flat": "Pe ♭",
+      "double-sharp": "doble haimbe 𝄪",
+      "double-flat": "doble plano 𝄫"
+    }
+  },
+  "ratio-transpose": {
+    "label": "otranspone por relación rehegua",
+    "slots": {
+      "ratio": "tuichakue"
+    }
+  },
+  "set-octave": {
+    "slots": {
+      "octaves": "octava rehegua"
+    }
+  },
+  "invert": {
+    "slots": {
+      "pitch": "pu"
+    },
+    "options": {
+      "even": "mokõi",
+      "odd": "jojaha’ỹ",
+      "scalar": "escalar rehegua"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "Moĩ offset pu papaha",
+    "slots": {
+      "pitch": "pu"
+    }
+  },
+  "number-to-pitch": {
+    "label": "Pu papaha",
+    "slots": {
+      "number": "papaha"
+    }
+  },
+  "number-to-octave": {
+    "label": "Octava papaha",
+    "slots": {
+      "number": "papaha"
+    }
+  },
+  "y-to-pitch": {
+    "label": "y opitcha hagua",
+    "slots": {
+      "y": "y"
+    }
+  },
+  "pitch-to-hertz": {
+    "slots": {
+      "pitch": "pu"
+    }
+  },
+  "delta-pitch": {
+    "label": "ñemoambue tono rehegua"
+  },
+  "consonant-step-up": {
+    "label": "escalar paso yvate gotyo"
+  },
+  "consonant-step-down": {
+    "label": "escalar oguejy haguã"
+  },
+  "define-mode": {
+    "label": "odefini haguã modo",
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "ratio-interval": {
+    "label": "intervalo de relación rehegua",
+    "slots": {
+      "ratio": "tuichakue"
+    }
+  },
+  "chord": {
+    "label": "acorde rehegua",
+    "slots": {
+      "chord": "acorde rehegua"
+    },
+    "options": {
+      "major": "guasuve",
+      "minor": "michĩve",
+      "augmented": "mbohetapyre",
+      "diminished": "momichĩ",
+      "major-seventh": "tuichavéva 7ha",
+      "minor-seventh": "menor 7ha rehegua",
+      "dominant-seventh": "dominante 7ha",
+      "minor-major-seventh": "menor-mayor 7ha rehegua",
+      "half-diminished-seventh": "medio disminuido 7o-pe"
+    }
+  },
+  "arpeggio": {
+    "label": "arpeggio rehegua",
+    "slots": {
+      "chord": "acorde rehegua"
+    },
+    "options": {
+      "major": "guasuve",
+      "minor": "michĩve",
+      "augmented": "mbohetapyre",
+      "diminished": "momichĩ",
+      "major-seventh": "tuichavéva 7ha",
+      "minor-seventh": "menor 7ha rehegua",
+      "dominant-seventh": "dominante 7ha",
+      "minor-major-seventh": "menor-mayor 7ha rehegua",
+      "half-diminished-seventh": "medio disminuido 7o-pe"
+    }
+  },
+  "doubly": {
+    "label": "doblemente",
+    "slots": {
+      "interval": "intervalo"
+    }
+  },
+  "set-temperament": {
+    "slots": {
+      "temperament": "temperamento rehegua"
+    },
+    "options": {
+      "just": "entonación añónte",
+      "pythagorean": "Pitágoras rehegua",
+      "custom": "mboavarekoha"
+    }
+  },
+  "key": {
+    "label": "clave ko’áĝagua"
+  },
+  "current-mode": {
+    "label": "modo ko’áĝagua"
+  },
+  "mode-length": {
+    "label": "modo pukukue"
+  },
+  "interval-number": {
+    "label": "papapy intervalo rehegua"
+  },
+  "current-interval": {
+    "label": "intervalo ko’áĝagua"
+  },
+  "temperament-length": {
+    "label": "temperamento pukukue"
+  },
+  "bar-count": {
+    "label": "medida conteo rehegua"
+  },
+  "on-strong-beat": {
+    "label": "batida mbarete rehe",
+    "slots": {
+      "beat": "tytýi",
+      "action": "japo"
+    }
+  },
+  "on-weak-beat": {
+    "label": "on batida ikangyva ojapo",
+    "slots": {
+      "action": "apopy"
+    }
+  },
+  "tempo-for": {
+    "slots": {
+      "bpm": "mbopypyre aravo’igui",
+      "beat-value": "golpe valor rehegua"
+    }
+  },
+  "tempo": {
+    "label": "tempo"
+  },
+  "beat-factor": {
+    "label": "ypy de ritmo"
+  },
+  "current-meter": {
+    "label": "medidor de corriente rehegua"
+  },
+  "set-instrument-volume": {
+    "label": "omohenda volumen sintetizador rehegua",
+    "slots": {
+      "instrument": "tembiporu",
+      "volume": "tuichakue"
+    }
+  },
+  "volume": {
+    "label": "volumen maestro rehegua"
+  },
+  "instrument-volume": {
+    "label": "volumen sintetizador rehegua",
+    "slots": {
+      "instrument": "tembiporu"
+    }
+  },
+  "semitone-neighbour": {
+    "slots": {
+      "value": "tepy"
+    }
+  },
+  "simple-tuplet": {
+    "slots": {
+      "value": "tepy"
+    }
+  },
+  "scalar-delta-pitch": {
+    "label": "ñemoambue escalar tono rehegua"
+  },
+  "interval-name": {
+    "label": "intervalo",
+    "slots": {
+      "interval": "intervalo"
+    },
+    "options": {
+      "whole-tone": "tono entero rehegua",
+      "diminished-octave": "Octava oñemboguejýva",
+      "octave": "Octava"
+    }
+  }
+}

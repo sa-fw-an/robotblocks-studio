@@ -1,0 +1,544 @@
+{
+  "title": "संगीत",
+  "palettes": {
+    "rhythm": "रिद्धम",
+    "meter": "मीटर",
+    "pitch": "पिच",
+    "intervals": "अंतराल",
+    "tone": "स्वर",
+    "ornament": "आभूषण",
+    "volume": "आवृत्ति"
+  },
+  "settings": {
+    "tempo": {
+      "label": "टेम्पो"
+    },
+    "meter": {
+      "label": "मीटर"
+    },
+    "key": {
+      "label": "कुंजी"
+    },
+    "mode": {
+      "label": "मोड",
+      "major": "मेजर",
+      "minor": "माइनर",
+      "dorian": "डोरियन",
+      "phrygian": "फ्रिजियन",
+      "lydian": "लिडियन",
+      "mixolydian": "मिक्सोलिडियन",
+      "locrian": "लोक्रियन",
+      "ionian": "आयनियन",
+      "aeolian": "एोलियन",
+      "harmonic-major": "हार्मोनिक मेजर",
+      "natural-minor": "नैचुरल माइनर",
+      "harmonic-minor": "हार्मोनिक माइनर",
+      "melodic-minor": "मेलोडिक माइनर",
+      "jazz-minor": "जैज माइनर",
+      "arabic": "अरबी",
+      "byzantine": "बाइज़ंटाइन",
+      "enigmatic": "एनिगमैटिक",
+      "ethiopian": "इथियोपियन",
+      "geez": "गीज़",
+      "hindu": "हिन्दू",
+      "hungarian": "हंगेरियन",
+      "maqam": "मकाम",
+      "romanian-minor": "रोमानियन माइनर",
+      "spanish-gypsy": "स्पैनिश जिप्सी",
+      "octatonic": "ऑक्टाटॉनिक",
+      "spanish": "स्पेनिश",
+      "bebop": "बीबॉप",
+      "diminished": "कम",
+      "algerian": "अल्जीरियन",
+      "chromatic": "क्रोमैटिक",
+      "minor-blues": "माइनर ब्लूज",
+      "major-blues": "मेजर ब्लूज",
+      "whole-tone": "होल टोन",
+      "minor-pentatonic": "माइनर पेंटाटॉनिक",
+      "major-pentatonic": "मेजर पेंटाटॉनिक",
+      "chinese": "चाइनीज़",
+      "egyptian": "इज़िप्शियन",
+      "hirajoshi": "हिराजोशी",
+      "in": "में",
+      "minyo": "मिन्यो",
+      "fibonacci": "फिबोनाची",
+      "custom": "अनुकूलित"
+    },
+    "instrument": {
+      "label": "यंत्र"
+    },
+    "movable-do": {
+      "label": "मूवेबल डो"
+    },
+    "temperament": {
+      "label": "स्वभाव",
+      "just": "जस्ट इंटोनेशन",
+      "pythagorean": "पिथागोरियन",
+      "custom": "अनुकूलित"
+    }
+  },
+  "pitch-wheel": {
+    "label": "पिच",
+    "name": "नाम",
+    "octave": "ऑक्टेव"
+  },
+  "note-value-wheel": {
+    "label": "नोट मान",
+    "note": "नोट",
+    "triplet": "त्रैपलेट"
+  },
+  "note": {
+    "label": "नोट",
+    "slots": {
+      "value": "मान"
+    }
+  },
+  "rest": {
+    "label": "आराम"
+  },
+  "tie": {
+    "label": "टाई"
+  },
+  "note-value": {
+    "label": "नोट मूल्य"
+  },
+  "set-tempo": {
+    "slots": {
+      "bpm": "मिनट प्रति बीट",
+      "beat-value": "बीट मूल्य"
+    }
+  },
+  "master-tempo": {
+    "slots": {
+      "bpm": "मिनट प्रति बीट",
+      "beat-value": "बीट मूल्य"
+    }
+  },
+  "set-meter": {
+    "slots": {
+      "value": "बीट मूल्य"
+    }
+  },
+  "beat-count": {
+    "label": "बीट काउंट"
+  },
+  "notes-played": {
+    "label": "नोट्स बजे",
+    "slots": {
+      "value": "मान"
+    }
+  },
+  "whole-notes-played": {
+    "label": "पूरे नोट बजे"
+  },
+  "pitch": {
+    "label": "पिच",
+    "slots": {
+      "pitch": "पिच"
+    }
+  },
+  "pitch-number": {
+    "label": "स्वर संख्या",
+    "slots": {
+      "number": "संख्या"
+    }
+  },
+  "hertz": {
+    "label": "हर्ट्ज़",
+    "slots": {
+      "hz": "हर्ट्ज़"
+    }
+  },
+  "sharp": {
+    "label": "शार्प ♯"
+  },
+  "flat": {
+    "label": "फ्लैट ♭"
+  },
+  "current-pitch": {
+    "label": "वर्तमान स्वर"
+  },
+  "pitch-as": {
+    "slots": {
+      "pitch": "पिच"
+    },
+    "options": {
+      "hertz": "हर्ट्ज़",
+      "pitch-number": "स्वर संख्या",
+      "alphabet": "वर्णमाला",
+      "letter-class": "अक्षर वर्ग",
+      "pitch-class": "स्वर वर्ग",
+      "scalar-class": "स्केलर वर्ग",
+      "scale-degree": "स्केल डिग्री",
+      "nth-degree": "एनथ डिग्री",
+      "staff-y": "स्टाफ वाई",
+      "pitch-to-color": "स्वर को रंग में",
+      "pitch-to-shade": "स्वर को छाया में"
+    }
+  },
+  "set-key": {
+    "label": "कुंजी सेट करें",
+    "slots": {
+      "key": "कुंजी",
+      "mode": "मोड"
+    },
+    "options": {
+      "major": "मेजर",
+      "minor": "माइनर",
+      "dorian": "डोरियन",
+      "phrygian": "फ्रिजियन",
+      "lydian": "लिडियन",
+      "mixolydian": "मिक्सोलिडियन",
+      "locrian": "लोक्रियन",
+      "ionian": "आयनियन",
+      "aeolian": "एोलियन",
+      "harmonic-major": "हार्मोनिक मेजर",
+      "natural-minor": "नैचुरल माइनर",
+      "harmonic-minor": "हार्मोनिक माइनर",
+      "melodic-minor": "मेलोडिक माइनर",
+      "jazz-minor": "जैज माइनर",
+      "arabic": "अरबी",
+      "byzantine": "बाइज़ंटाइन",
+      "enigmatic": "एनिगमैटिक",
+      "ethiopian": "इथियोपियन",
+      "geez": "गीज़",
+      "hindu": "हिन्दू",
+      "hungarian": "हंगेरियन",
+      "maqam": "मकाम",
+      "romanian-minor": "रोमानियन माइनर",
+      "spanish-gypsy": "स्पैनिश जिप्सी",
+      "octatonic": "ऑक्टाटॉनिक",
+      "spanish": "स्पेनिश",
+      "bebop": "बीबॉप",
+      "diminished": "कम",
+      "algerian": "अल्जीरियन",
+      "chromatic": "क्रोमैटिक",
+      "minor-blues": "माइनर ब्लूज",
+      "major-blues": "मेजर ब्लूज",
+      "whole-tone": "होल टोन",
+      "minor-pentatonic": "माइनर पेंटाटॉनिक",
+      "major-pentatonic": "मेजर पेंटाटॉनिक",
+      "chinese": "चाइनीज़",
+      "egyptian": "इज़िप्शियन",
+      "hirajoshi": "हिराजोशी",
+      "in": "में",
+      "minyo": "मिन्यो",
+      "fibonacci": "फिबोनाची",
+      "custom": "अनुकूलित"
+    }
+  },
+  "set-instrument": {
+    "label": "इंस्ट्रुमेंट सेट करें",
+    "slots": {
+      "instrument": "यंत्र"
+    }
+  },
+  "vibrato": {
+    "label": "विब्रेटो",
+    "slots": {
+      "intensity": "तीव्रता",
+      "rate": "दर"
+    }
+  },
+  "set-volume": {
+    "slots": {
+      "volume": "आवृत्ति"
+    }
+  },
+  "set-master-volume": {
+    "label": "मास्टर वॉल्यूम सेट करें",
+    "slots": {
+      "volume": "आवृत्ति"
+    }
+  },
+  "swing": {
+    "slots": {
+      "value": "नोट मूल्य"
+    }
+  },
+  "tuplet": {
+    "label": "टुपलेट",
+    "slots": {
+      "value": "मान"
+    }
+  },
+  "rhythm": {
+    "label": "रिद्धम",
+    "slots": {
+      "count": "नोटों की संख्या",
+      "value": "नोट मूल्य"
+    }
+  },
+  "backward": {
+    "label": "विपरीतक्रम"
+  },
+  "neighbour": {
+    "slots": {
+      "value": "नोट मूल्य"
+    }
+  },
+  "staccato-factor": {
+    "label": "स्टाकेटो कारक"
+  },
+  "slur-factor": {
+    "label": "स्लर कारक"
+  },
+  "set-default-instrument": {
+    "label": "डिफ़ॉल्ट इंस्ट्रुमेंट सेट करें",
+    "slots": {
+      "instrument": "यंत्र"
+    }
+  },
+  "harmonic": {
+    "label": "हारमोनिक",
+    "slots": {
+      "harmonic": "हारमोनिक"
+    }
+  },
+  "tremolo": {
+    "slots": {
+      "depth": "गहराई"
+    }
+  },
+  "chorus": {
+    "slots": {
+      "delay": "देरी (मि।से।)",
+      "depth": "गहराई"
+    }
+  },
+  "phaser": {
+    "slots": {
+      "octaves": "ऑक्टेव्स",
+      "base": "मौलिक तड़ंत"
+    }
+  },
+  "scale-degree": {
+    "slots": {
+      "octave": "ऑक्टेव"
+    }
+  },
+  "nth-modal-pitch": {
+    "label": "एनथ मोडल पिच",
+    "slots": {
+      "number": "संख्या",
+      "octave": "ऑक्टेव"
+    }
+  },
+  "accidental": {
+    "label": "अक्सीडेंटल",
+    "slots": {
+      "accidental": "अक्सीडेंटल"
+    },
+    "options": {
+      "natural": "नैचुरल ♮",
+      "sharp": "शार्प ♯",
+      "flat": "फ्लैट ♭",
+      "double-sharp": "डबल शार्प 𝄪",
+      "double-flat": "डबल फ्लैट 𝄫"
+    }
+  },
+  "ratio-transpose": {
+    "label": "मात्रा के अनुसार समायोजित करें",
+    "slots": {
+      "ratio": "अनुपात"
+    }
+  },
+  "set-octave": {
+    "slots": {
+      "octaves": "ऑक्टेव्स"
+    }
+  },
+  "invert": {
+    "slots": {
+      "pitch": "पिच"
+    },
+    "options": {
+      "even": "सम",
+      "odd": "विषम",
+      "scalar": "स्कैलर"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "पिच नंबर ऑफसेट सेट करें",
+    "slots": {
+      "pitch": "पिच"
+    }
+  },
+  "number-to-pitch": {
+    "label": "संख्या से पिच",
+    "slots": {
+      "number": "संख्या"
+    }
+  },
+  "number-to-octave": {
+    "label": "संख्या से ऑक्टेव",
+    "slots": {
+      "number": "संख्या"
+    }
+  },
+  "y-to-pitch": {
+    "label": "वाय को पिच",
+    "slots": {
+      "y": "वाई"
+    }
+  },
+  "pitch-to-hertz": {
+    "slots": {
+      "pitch": "पिच"
+    }
+  },
+  "delta-pitch": {
+    "label": "स्वर में परिवर्तन"
+  },
+  "consonant-step-up": {
+    "label": "स्केलर स्टेप अप"
+  },
+  "consonant-step-down": {
+    "label": "स्केलर स्टेप डाउन"
+  },
+  "define-mode": {
+    "label": "मोड परिभाषित करें",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "ratio-interval": {
+    "label": "अनुपात इंटरवल",
+    "slots": {
+      "ratio": "अनुपात"
+    }
+  },
+  "chord": {
+    "label": "कॉर्ड",
+    "slots": {
+      "chord": "कॉर्ड"
+    },
+    "options": {
+      "major": "मेजर",
+      "minor": "माइनर",
+      "augmented": "बढ़ाया हुआ",
+      "diminished": "कम",
+      "major-seventh": "मेजर 7वां",
+      "minor-seventh": "माइनर 7वां",
+      "dominant-seventh": "डॉमिनेंट 7वां",
+      "minor-major-seventh": "माइनर-मेजर 7वां",
+      "half-diminished-seventh": "हाफ-डिमिनिश 7वां"
+    }
+  },
+  "arpeggio": {
+    "label": "आरपेजियो",
+    "slots": {
+      "chord": "कॉर्ड"
+    },
+    "options": {
+      "major": "मेजर",
+      "minor": "माइनर",
+      "augmented": "बढ़ाया हुआ",
+      "diminished": "कम",
+      "major-seventh": "मेजर 7वां",
+      "minor-seventh": "माइनर 7वां",
+      "dominant-seventh": "डॉमिनेंट 7वां",
+      "minor-major-seventh": "माइनर-मेजर 7वां",
+      "half-diminished-seventh": "हाफ-डिमिनिश 7वां"
+    }
+  },
+  "doubly": {
+    "label": "दोगुना",
+    "slots": {
+      "interval": "अंतराल"
+    }
+  },
+  "set-temperament": {
+    "slots": {
+      "temperament": "स्वभाव"
+    },
+    "options": {
+      "just": "जस्ट इंटोनेशन",
+      "pythagorean": "पिथागोरियन",
+      "custom": "अनुकूलित"
+    }
+  },
+  "key": {
+    "label": "वर्तमान कुंजी"
+  },
+  "current-mode": {
+    "label": "वर्तमान मोड"
+  },
+  "mode-length": {
+    "label": "मोड लंबाई"
+  },
+  "interval-number": {
+    "label": "इंटरवल संख्या"
+  },
+  "current-interval": {
+    "label": "वर्तमान अंतराल"
+  },
+  "temperament-length": {
+    "label": "स्वभाव की लंबाई"
+  },
+  "bar-count": {
+    "label": "माप की गणना"
+  },
+  "on-strong-beat": {
+    "label": "मजबूत बीट पर",
+    "slots": {
+      "beat": "बीट",
+      "action": "करें"
+    }
+  },
+  "tempo-for": {
+    "slots": {
+      "bpm": "मिनट प्रति बीट",
+      "beat-value": "बीट मूल्य"
+    }
+  },
+  "tempo": {
+    "label": "टेम्पो"
+  },
+  "beat-factor": {
+    "label": "बीट कारक"
+  },
+  "current-meter": {
+    "label": "वर्तमान मीटर"
+  },
+  "set-instrument-volume": {
+    "label": "सिंथ वॉल्यूम सेट करें",
+    "slots": {
+      "instrument": "यंत्र",
+      "volume": "आवृत्ति"
+    }
+  },
+  "volume": {
+    "label": "मास्टर वॉल्यूम"
+  },
+  "instrument-volume": {
+    "label": "सिंथ वॉल्यूम",
+    "slots": {
+      "instrument": "यंत्र"
+    }
+  },
+  "semitone-neighbour": {
+    "slots": {
+      "value": "मान"
+    }
+  },
+  "simple-tuplet": {
+    "slots": {
+      "value": "मान"
+    }
+  },
+  "scalar-delta-pitch": {
+    "label": "स्केलर स्वर में परिवर्तन"
+  },
+  "interval-name": {
+    "label": "अंतराल",
+    "slots": {
+      "interval": "अंतराल"
+    },
+    "options": {
+      "whole-tone": "होल टोन",
+      "diminished-octave": "घटित सप्तक",
+      "octave": "ऑक्टेव"
+    }
+  }
+}

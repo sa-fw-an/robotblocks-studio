@@ -10,24 +10,31 @@ function wordsOf(language: string, key: string): string {
   return makeFindText(files, ENGLISH)(key);
 }
 
-test('each base language file gives the language its own name and its direction', () => {
-  const directions = Object.entries(BASE_LANGUAGES).map(([code, files]) => [
-    code,
-    makeFindText(files, {})('window.direction'),
-  ]);
+test('each base language file gives the language its own name', () => {
+  const names = listLanguageNames(false);
 
-  expect(listLanguageNames(false)).toEqual({ en: 'English', es: 'Español', ar: 'العربية' });
-  expect(directions).toEqual([
-    ['en', 'ltr'],
-    ['es', 'ltr'],
-    ['ar', 'rtl'],
-  ]);
+  expect(names).toMatchObject({ en: 'English', es: 'Español', ar: 'العربية', ja: '日本語' });
+  expect(names).toMatchObject({ he: 'עברית', ur: 'اردو', 'zh-CN': '简体中文' });
+});
+
+test('Arabic, Hebrew and Urdu are the right-to-left languages', () => {
+  const rightToLeft = Object.entries(BASE_LANGUAGES)
+    .filter(([, files]) => makeFindText(files, {})('window.direction') === 'rtl')
+    .map(([code]) => code);
+  const withoutDirection = Object.entries(BASE_LANGUAGES)
+    .filter(([, files]) => !['ltr', 'rtl'].includes(makeFindText(files, {})('window.direction')))
+    .map(([code]) => code);
+
+  expect(rightToLeft).toEqual(['ar', 'he', 'ur']);
+  expect(withoutDirection).toEqual([]);
 });
 
 test('the test languages are offered only when asked for', () => {
   const names = listLanguageNames(true);
 
-  expect(Object.keys(names)).toEqual(['en', 'es', 'ar', 'en-x-reversed', 'en-x-rtl']);
+  expect(Object.keys(names).slice(0, 3)).toEqual(['en', 'es', 'ar']);
+  expect(Object.keys(names).slice(-2)).toEqual(['en-x-reversed', 'en-x-rtl']);
+  expect(Object.keys(listLanguageNames(false))).not.toContain('en-x-rtl');
   expect(names['en-x-rtl']).toBe('English, right to left (test)');
 });
 

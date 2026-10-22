@@ -1,0 +1,70 @@
+{
+  "palettes": {
+    "drum": "Davul"
+  },
+  "sounds": {
+    "kick": "tekme davulu",
+    "snare": "trampet",
+    "tom": "tom tom",
+    "floor-tom": "zemin tom",
+    "bass-drum": "bas davul",
+    "cup-drum": "fincan tamburu",
+    "darbuka-drum": "darbuka davulu",
+    "taiko": "taiko",
+    "hi-hat": "merhaba şapka",
+    "ride-bell": "çana binmek",
+    "cow-bell": "inek çanı",
+    "triangle-bell": "üçgen çan",
+    "finger-cymbals": "parmak zilleri",
+    "chime": "çan",
+    "gong": "gong",
+    "clang": "clang",
+    "crash": "çarpma",
+    "bottle": "şişe",
+    "clap": "alkış",
+    "slap": "tokat",
+    "splash": "sıçrama",
+    "bubbles": "baloncuklar",
+    "raindrop": "yağmur damlası",
+    "cat": "kedi",
+    "cricket": "kriket",
+    "dog": "köpek",
+    "duck": "ördek"
+  },
+  "play-drum": {
+    "label": "davul",
+    "slots": {
+      "drum": "davul"
+    }
+  },
+  "set-drum": {
+    "label": "set davulu",
+    "slots": {
+      "drum": "davul"
+    }
+  },
+  "play-effect": {
+    "label": "ses efekti",
+    "slots": {
+      "effect": "efekt"
+    }
+  },
+  "play-noise": {
+    "label": "gürültü",
+    "slots": {
+      "noise": "gürültü"
+    },
+    "options": {
+      "white-noise": "beyaz gürültü",
+      "pink-noise": "pembe gürültü",
+      "brown-noise": "kahverengi gürültü"
+    }
+  },
+  "set-drum-volume": {
+    "label": "davul sesini ayarla",
+    "slots": {
+      "drum": "davul",
+      "volume": "ses seviyesi"
+    }
+  }
+}

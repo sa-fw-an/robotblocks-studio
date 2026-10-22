@@ -1,0 +1,63 @@
+{
+  "access": {
+    "shapes": {
+      "start": "qallari"
+    },
+    "types": {
+      "number": "yupana",
+      "text": "qillqa"
+    }
+  },
+  "window": {
+    "spaces": {
+      "toolbar": "Llamkanakuna",
+      "workspace": "Llamkana pampa",
+      "status": "Kakusqan"
+    },
+    "undo": "paskay",
+    "play": "waqachiy",
+    "stop": "Sayachiy",
+    "pause": "sayay",
+    "project": {
+      "newProject": "Nuevo proyecto",
+      "myProjects": "Mis proyectos…",
+      "shortcuts": "Teclado nisqapi llallinakuykuna"
+    },
+    "shortcuts": {
+      "title": "Teclado nisqapi llallinakuykuna",
+      "rows": {
+        "play": {
+          "action": "waqachiy"
+        },
+        "undo": {
+          "action": "paskay"
+        },
+        "chooseSpot": {
+          "keys": "Flechakuna"
+        }
+      }
+    },
+    "languageName": "Runasimi",
+    "direction": "ltr"
+  },
+  "storage": {
+    "myProjects": "Mis proyectos",
+    "newProject": "Nuevo proyecto",
+    "delete": "Borrar",
+    "save": "waqaychay",
+    "cancel": "Cancelar"
+  },
+  "editor": {
+    "file": "kipu",
+    "close": "wisq’ay",
+    "restore": "Kawsarichiy",
+    "zoomIn": "Zoom In nisqa",
+    "zoomOut": "Zoom Out nisqa",
+    "help": "Yanapay",
+    "duplicate": "Iskay kuti ruway",
+    "copy": "Kikinchay",
+    "delete": "Borrar",
+    "paste": "K’askachiy",
+    "undo": "paskay"
+  }
+}

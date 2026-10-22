@@ -1,0 +1,562 @@
+{
+  "title": "Müzik",
+  "palettes": {
+    "rhythm": "Ritim",
+    "meter": "Ölçü",
+    "pitch": "Perde",
+    "intervals": "Aralıklar",
+    "tone": "Ton",
+    "ornament": "Süsleme",
+    "volume": "Ses seviyesi"
+  },
+  "settings": {
+    "tempo": {
+      "label": "Tempo"
+    },
+    "meter": {
+      "label": "Ölçü"
+    },
+    "key": {
+      "label": "Anahtar"
+    },
+    "mode": {
+      "label": "Mod",
+      "major": "majör",
+      "minor": "minör",
+      "dorian": "dorian",
+      "phrygian": "phrygian",
+      "lydian": "lydian",
+      "mixolydian": "mixolydian",
+      "locrian": "locrian",
+      "ionian": "iyonyen",
+      "aeolian": "aeolian",
+      "harmonic-major": "armonik majör",
+      "natural-minor": "doğal minör",
+      "harmonic-minor": "armonik minör",
+      "melodic-minor": "melodik minör",
+      "jazz-minor": "caz yan dalı",
+      "arabic": "arapça",
+      "byzantine": "byzantine",
+      "enigmatic": "esrarengiz",
+      "ethiopian": "etiyopyalı",
+      "geez": "geez",
+      "hindu": "hindu",
+      "hungarian": "hungarian",
+      "maqam": "makam",
+      "romanian-minor": "romanyali küçük",
+      "spanish-gypsy": "ispanyol çingene",
+      "octatonic": "oktatonik",
+      "spanish": "ispanyolca",
+      "bebop": "bebop",
+      "diminished": "eksiltilmiş",
+      "algerian": "Cezayir",
+      "chromatic": "kromatik",
+      "minor-blues": "minör blues",
+      "major-blues": "büyük blues",
+      "whole-tone": "tüm ton",
+      "minor-pentatonic": "minör pentatonik",
+      "major-pentatonic": "majör pentatonik",
+      "chinese": "çin",
+      "egyptian": "Mısır",
+      "hirajoshi": "hirajoshi",
+      "in": "in",
+      "minyo": "minyo",
+      "fibonacci": "fibonacci",
+      "custom": "özel"
+    },
+    "instrument": {
+      "label": "Enstrüman"
+    },
+    "movable-do": {
+      "label": "Hareketli do"
+    },
+    "temperament": {
+      "label": "Mizaç",
+      "just": "sadece tonlama",
+      "pythagorean": "Pisagorcu",
+      "custom": "özel"
+    }
+  },
+  "pitch-wheel": {
+    "label": "Perde",
+    "name": "Ad",
+    "octave": "Oktav"
+  },
+  "note-value-wheel": {
+    "label": "nota değeri",
+    "note": "Nota",
+    "triplet": "üçlü"
+  },
+  "note": {
+    "label": "nota",
+    "slots": {
+      "value": "değer"
+    }
+  },
+  "rest": {
+    "label": "dinlenme"
+  },
+  "tie": {
+    "label": "bağ"
+  },
+  "note-value": {
+    "label": "nota değeri"
+  },
+  "set-tempo": {
+    "slots": {
+      "bpm": "dakika başına vuruş",
+      "beat-value": "beat değeri"
+    }
+  },
+  "master-tempo": {
+    "slots": {
+      "bpm": "dakika başına vuruş",
+      "beat-value": "beat değeri"
+    }
+  },
+  "set-meter": {
+    "slots": {
+      "value": "beat değeri"
+    }
+  },
+  "on-every-beat": {
+    "label": "her vuruşta",
+    "slots": {
+      "action": "eylem"
+    }
+  },
+  "on-every-note": {
+    "label": "her notada do",
+    "slots": {
+      "action": "eylem"
+    }
+  },
+  "beat-count": {
+    "label": "vuruş sayısı"
+  },
+  "notes-played": {
+    "label": "çalınan notalar",
+    "slots": {
+      "value": "değer"
+    }
+  },
+  "whole-notes-played": {
+    "label": "çalınan tüm notalar"
+  },
+  "pitch": {
+    "label": "perde",
+    "slots": {
+      "pitch": "perde"
+    }
+  },
+  "pitch-number": {
+    "label": "perde numarası",
+    "slots": {
+      "number": "sayı"
+    }
+  },
+  "hertz": {
+    "label": "hertz",
+    "slots": {
+      "hz": "hertz"
+    }
+  },
+  "sharp": {
+    "label": "diyez ♯"
+  },
+  "flat": {
+    "label": "bemol ♭"
+  },
+  "current-pitch": {
+    "label": "mevcut perde"
+  },
+  "pitch-as": {
+    "slots": {
+      "pitch": "perde"
+    },
+    "options": {
+      "hertz": "hertz",
+      "pitch-number": "perde numarası",
+      "alphabet": "alfabe",
+      "letter-class": "harf sınıfı",
+      "pitch-class": "perde sınıfı",
+      "scalar-class": "skaler sınıf",
+      "scale-degree": "ölçek derecesi",
+      "nth-degree": "n'inci derece",
+      "staff-y": "personel y",
+      "pitch-to-color": "renk için perde",
+      "pitch-to-shade": "gölgelendirmek için zift"
+    }
+  },
+  "set-key": {
+    "label": "anahtar ayarla",
+    "slots": {
+      "key": "anahtar",
+      "mode": "mod"
+    },
+    "options": {
+      "major": "majör",
+      "minor": "minör",
+      "dorian": "dorian",
+      "phrygian": "phrygian",
+      "lydian": "lydian",
+      "mixolydian": "mixolydian",
+      "locrian": "locrian",
+      "ionian": "iyonyen",
+      "aeolian": "aeolian",
+      "harmonic-major": "armonik majör",
+      "natural-minor": "doğal minör",
+      "harmonic-minor": "armonik minör",
+      "melodic-minor": "melodik minör",
+      "jazz-minor": "caz yan dalı",
+      "arabic": "arapça",
+      "byzantine": "byzantine",
+      "enigmatic": "esrarengiz",
+      "ethiopian": "etiyopyalı",
+      "geez": "geez",
+      "hindu": "hindu",
+      "hungarian": "hungarian",
+      "maqam": "makam",
+      "romanian-minor": "romanyali küçük",
+      "spanish-gypsy": "ispanyol çingene",
+      "octatonic": "oktatonik",
+      "spanish": "ispanyolca",
+      "bebop": "bebop",
+      "diminished": "eksiltilmiş",
+      "algerian": "Cezayir",
+      "chromatic": "kromatik",
+      "minor-blues": "minör blues",
+      "major-blues": "büyük blues",
+      "whole-tone": "tüm ton",
+      "minor-pentatonic": "minör pentatonik",
+      "major-pentatonic": "majör pentatonik",
+      "chinese": "çin",
+      "egyptian": "Mısır",
+      "hirajoshi": "hirajoshi",
+      "in": "in",
+      "minyo": "minyo",
+      "fibonacci": "fibonacci",
+      "custom": "özel"
+    }
+  },
+  "set-instrument": {
+    "label": "enstrümanı ayarla",
+    "slots": {
+      "instrument": "enstrüman"
+    }
+  },
+  "vibrato": {
+    "label": "vibrato",
+    "slots": {
+      "intensity": "yoğunluk",
+      "rate": "hız"
+    }
+  },
+  "set-volume": {
+    "slots": {
+      "volume": "ses seviyesi"
+    }
+  },
+  "set-master-volume": {
+    "label": "ana ses seviyesini ayarla",
+    "slots": {
+      "volume": "ses seviyesi"
+    }
+  },
+  "swing": {
+    "slots": {
+      "value": "nota değeri"
+    }
+  },
+  "tuplet": {
+    "label": "tuplet",
+    "slots": {
+      "value": "değer"
+    }
+  },
+  "rhythm": {
+    "label": "ritim",
+    "slots": {
+      "count": "nota sayısı",
+      "value": "nota değeri"
+    }
+  },
+  "backward": {
+    "label": "geriye doğru"
+  },
+  "neighbour": {
+    "slots": {
+      "value": "nota değeri"
+    }
+  },
+  "staccato-factor": {
+    "label": "staccato faktörü"
+  },
+  "slur-factor": {
+    "label": "slur faktörü"
+  },
+  "set-default-instrument": {
+    "label": "varsayılan enstrümanı ayarla",
+    "slots": {
+      "instrument": "enstrüman"
+    }
+  },
+  "harmonic": {
+    "label": "armonik",
+    "slots": {
+      "harmonic": "armonik"
+    }
+  },
+  "tremolo": {
+    "slots": {
+      "depth": "derinlik"
+    }
+  },
+  "chorus": {
+    "slots": {
+      "delay": "gecikme (ms) (Bağlam",
+      "depth": "derinlik"
+    }
+  },
+  "phaser": {
+    "slots": {
+      "octaves": "oktav",
+      "base": "baz frekansı"
+    }
+  },
+  "scale-degree": {
+    "slots": {
+      "octave": "oktav"
+    }
+  },
+  "nth-modal-pitch": {
+    "label": "n'inci modal perde",
+    "slots": {
+      "number": "sayı",
+      "octave": "oktav"
+    }
+  },
+  "accidental": {
+    "label": "arızi",
+    "slots": {
+      "accidental": "arızi"
+    },
+    "options": {
+      "natural": "doğal ♮",
+      "sharp": "diyez ♯",
+      "flat": "bemol ♭",
+      "double-sharp": "çift keskin 𝄪",
+      "double-flat": "çİFT DAİRE 𝄫"
+    }
+  },
+  "ratio-transpose": {
+    "label": "orana göre transpoze",
+    "slots": {
+      "ratio": "oran"
+    }
+  },
+  "set-octave": {
+    "slots": {
+      "octaves": "oktav"
+    }
+  },
+  "invert": {
+    "slots": {
+      "pitch": "perde"
+    },
+    "options": {
+      "even": "çift",
+      "odd": "tek",
+      "scalar": "skaler"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "perde numarası ofsetini ayarla",
+    "slots": {
+      "pitch": "perde"
+    }
+  },
+  "number-to-pitch": {
+    "label": "atış için numara",
+    "slots": {
+      "number": "sayı"
+    }
+  },
+  "number-to-octave": {
+    "label": "sayıdan oktava",
+    "slots": {
+      "number": "sayı"
+    }
+  },
+  "y-to-pitch": {
+    "label": "y atış için",
+    "slots": {
+      "y": "y"
+    }
+  },
+  "pitch-to-hertz": {
+    "slots": {
+      "pitch": "perde"
+    }
+  },
+  "delta-pitch": {
+    "label": "perde değişikliği"
+  },
+  "consonant-step-up": {
+    "label": "skaler adım yukarı"
+  },
+  "consonant-step-down": {
+    "label": "skaler aşağı adım"
+  },
+  "define-mode": {
+    "label": "modu tanımla",
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "ratio-interval": {
+    "label": "oran aralığı",
+    "slots": {
+      "ratio": "oran"
+    }
+  },
+  "chord": {
+    "label": "akor",
+    "slots": {
+      "chord": "akor"
+    },
+    "options": {
+      "major": "majör",
+      "minor": "minör",
+      "augmented": "augmented",
+      "diminished": "eksiltilmiş",
+      "major-seventh": "majör 7'li",
+      "minor-seventh": "minör 7'li",
+      "dominant-seventh": "baskın 7'li",
+      "minor-major-seventh": "minör-majör 7.",
+      "half-diminished-seventh": "yarı azalmış 7."
+    }
+  },
+  "arpeggio": {
+    "label": "arpej",
+    "slots": {
+      "chord": "akor"
+    },
+    "options": {
+      "major": "majör",
+      "minor": "minör",
+      "augmented": "augmented",
+      "diminished": "eksiltilmiş",
+      "major-seventh": "majör 7'li",
+      "minor-seventh": "minör 7'li",
+      "dominant-seventh": "baskın 7'li",
+      "minor-major-seventh": "minör-majör 7.",
+      "half-diminished-seventh": "yarı azalmış 7."
+    }
+  },
+  "doubly": {
+    "label": "doubly",
+    "slots": {
+      "interval": "aralık"
+    }
+  },
+  "set-temperament": {
+    "slots": {
+      "temperament": "mizaç"
+    },
+    "options": {
+      "just": "sadece tonlama",
+      "pythagorean": "Pisagorcu",
+      "custom": "özel"
+    }
+  },
+  "key": {
+    "label": "geçerli anahtar"
+  },
+  "current-mode": {
+    "label": "geçerli mod"
+  },
+  "mode-length": {
+    "label": "mod uzunluğu"
+  },
+  "interval-number": {
+    "label": "aralık numarası"
+  },
+  "current-interval": {
+    "label": "geçerli aralık"
+  },
+  "temperament-length": {
+    "label": "mizaç uzunluğu"
+  },
+  "bar-count": {
+    "label": "hesaplama sayısı"
+  },
+  "on-strong-beat": {
+    "label": "güçlü vuruşta",
+    "slots": {
+      "beat": "vuruş",
+      "action": "do"
+    }
+  },
+  "on-weak-beat": {
+    "label": "zayıf vuruşta do",
+    "slots": {
+      "action": "eylem"
+    }
+  },
+  "tempo-for": {
+    "slots": {
+      "bpm": "dakika başına vuruş",
+      "beat-value": "beat değeri"
+    }
+  },
+  "tempo": {
+    "label": "tempo"
+  },
+  "beat-factor": {
+    "label": "beat faktörü"
+  },
+  "current-meter": {
+    "label": "akım ölçer"
+  },
+  "set-instrument-volume": {
+    "label": "synth ses seviyesini ayarla",
+    "slots": {
+      "instrument": "enstrüman",
+      "volume": "ses seviyesi"
+    }
+  },
+  "volume": {
+    "label": "ana birim"
+  },
+  "instrument-volume": {
+    "label": "synth hacmi",
+    "slots": {
+      "instrument": "enstrüman"
+    }
+  },
+  "semitone-neighbour": {
+    "slots": {
+      "value": "değer"
+    }
+  },
+  "simple-tuplet": {
+    "slots": {
+      "value": "değer"
+    }
+  },
+  "scalar-delta-pitch": {
+    "label": "perdede skaler değişim"
+  },
+  "interval-name": {
+    "label": "aralık",
+    "slots": {
+      "interval": "aralık"
+    },
+    "options": {
+      "whole-tone": "tüm ton",
+      "diminished-octave": "eksiltilmiş oktav",
+      "octave": "oktav"
+    }
+  }
+}

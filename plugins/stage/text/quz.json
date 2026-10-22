@@ -1,0 +1,63 @@
+{
+  "settings": {
+    "background": {
+      "white": "Yuraq",
+      "grey": "Uqi",
+      "black": "Yana",
+      "red": "Puka",
+      "orange": "Q'illmu",
+      "yellow": "Q’illu",
+      "green": "Qunir",
+      "blue": "Anqas",
+      "purple": "Kulli"
+    }
+  },
+  "picker": {
+    "label": "Llimp'i",
+    "shade": "llanthu",
+    "grey": "uqi",
+    "colors": {
+      "red": "Puka",
+      "orange": "q'illmu",
+      "yellow": "Q’illu",
+      "green": "Qunir",
+      "blue": "Anqas",
+      "purple": "Kulli"
+    }
+  },
+  "set-background": {
+    "label": "qhawanata hunt’achiy",
+    "slots": {
+      "color": "llimp'i"
+    }
+  },
+  "show-grid": {
+    "slots": {
+      "grid": "Tawa kuchusqa"
+    },
+    "options": {
+      "none": "mana mayqinpas",
+      "cartesian": "Cartesiano nisqa",
+      "polar": "polar nisqa"
+    }
+  },
+  "scroll": {
+    "label": "xy purichiy",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "left": {
+    "label": "lluq’i"
+  },
+  "right": {
+    "label": "paña"
+  },
+  "width": {
+    "label": "chutariynin"
+  },
+  "height": {
+    "label": "sayaynin"
+  }
+}

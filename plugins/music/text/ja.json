@@ -1,0 +1,582 @@
+{
+  "title": "音楽",
+  "palettes": {
+    "rhythm": "音符",
+    "meter": "拍子",
+    "pitch": "音の高さ",
+    "intervals": "音程",
+    "tone": "音色",
+    "ornament": "そうしょく",
+    "volume": "音量"
+  },
+  "settings": {
+    "tempo": {
+      "label": "メトロノーム"
+    },
+    "meter": {
+      "label": "拍子"
+    },
+    "key": {
+      "label": "調"
+    },
+    "mode": {
+      "label": "モード（音階）",
+      "major": "メジャー",
+      "minor": "マイナー（短）",
+      "dorian": "ドリアン音階",
+      "phrygian": "フリジアン音階",
+      "lydian": "リディアン音階",
+      "mixolydian": "ミクソリディアン音階",
+      "locrian": "ロクリアン音階",
+      "ionian": "アイオニアン音階",
+      "aeolian": "エオリアン音階",
+      "harmonic-major": "ハーモニック・メジャー（和声長音階）",
+      "natural-minor": "自然短音階",
+      "harmonic-minor": "和声短音階",
+      "melodic-minor": "旋律短音階",
+      "jazz-minor": "オルタード音階",
+      "arabic": "アラビア音階",
+      "byzantine": "ビザンティン",
+      "enigmatic": "ヴェルディの音階",
+      "ethiopian": "エチオピア音階",
+      "geez": "ゲエズ音階",
+      "hindu": "ヒンドゥー音階",
+      "hungarian": "ハンガリー音階",
+      "maqam": "マカーム音階",
+      "romanian-minor": "ルーマニア・マイナー音階",
+      "spanish-gypsy": "スパニッシュ・ジプシー音階",
+      "octatonic": "オクタトニック・スケール",
+      "spanish": "スペイン音階",
+      "bebop": "ビバップ音階",
+      "diminished": "ディミニッシュ（減）",
+      "algerian": "アルジェリア音階",
+      "chromatic": "クロマティック音階",
+      "minor-blues": "マイナー・ブルース音階",
+      "major-blues": "メジャー・ブルース音階",
+      "whole-tone": "ホールトーン音階",
+      "minor-pentatonic": "マイナー・ペンタトニック音階",
+      "major-pentatonic": "メジャー・ペンタトニック音階",
+      "chinese": "中国音階",
+      "egyptian": "エジプト音階",
+      "hirajoshi": "平調子",
+      "in": "陰音階",
+      "minyo": "民謡音階",
+      "fibonacci": "フィボナッチ音階",
+      "custom": "オリジナル"
+    },
+    "instrument": {
+      "label": "楽器"
+    },
+    "movable-do": {
+      "label": "移動ド"
+    },
+    "temperament": {
+      "label": "音律",
+      "just": "純正律",
+      "pythagorean": "ピタゴラス音律",
+      "custom": "オリジナル"
+    }
+  },
+  "pitch-wheel": {
+    "label": "音の高さ",
+    "name": "名前",
+    "octave": "オクターヴの高さ"
+  },
+  "note-value-wheel": {
+    "label": "ノートの値",
+    "note": "音符",
+    "triplet": "３連符"
+  },
+  "note": {
+    "label": "音符",
+    "slots": {
+      "value": "値"
+    }
+  },
+  "rest": {
+    "label": "休符"
+  },
+  "tie": {
+    "label": "タイ"
+  },
+  "note-value": {
+    "label": "音の長さ"
+  },
+  "set-tempo": {
+    "slots": {
+      "bpm": "スピードを決める",
+      "beat-value": "１拍"
+    }
+  },
+  "master-tempo": {
+    "slots": {
+      "bpm": "スピードを決める",
+      "beat-value": "１拍"
+    }
+  },
+  "set-meter": {
+    "slots": {
+      "value": "１拍"
+    }
+  },
+  "on-every-beat": {
+    "label": "全ての拍子にアクション実行",
+    "slots": {
+      "action": "アクション"
+    }
+  },
+  "on-every-note": {
+    "label": "全ての音符にアクション実行",
+    "slots": {
+      "action": "アクション"
+    }
+  },
+  "beat-count": {
+    "label": "拍の位置"
+  },
+  "notes-played": {
+    "label": "全体の拍の数",
+    "slots": {
+      "value": "値"
+    }
+  },
+  "whole-notes-played": {
+    "label": "さいせいされた全音符の数"
+  },
+  "pitch": {
+    "label": "音の高さ",
+    "slots": {
+      "pitch": "音の高さ"
+    }
+  },
+  "pitch-number": {
+    "label": "音の高さを数で表示",
+    "slots": {
+      "number": "すうち"
+    }
+  },
+  "hertz": {
+    "label": "ヘルツ",
+    "slots": {
+      "hz": "ヘルツ"
+    }
+  },
+  "step-pitch": {
+    "label": "音階内を上る／下りる",
+    "slots": {
+      "steps": "手順"
+    }
+  },
+  "sharp": {
+    "label": "シャープ ♯"
+  },
+  "flat": {
+    "label": "フラット ♭"
+  },
+  "current-pitch": {
+    "label": "現代の音の高さ"
+  },
+  "pitch-as": {
+    "slots": {
+      "pitch": "音の高さ"
+    },
+    "options": {
+      "hertz": "ヘルツ",
+      "pitch-number": "音の高さを数で表示",
+      "alphabet": "アルファベット",
+      "letter-class": "アルファベット・クラス",
+      "pitch-class": "ピッチ・クラス",
+      "scalar-class": "音階クラス",
+      "scale-degree": "音度",
+      "nth-degree": "ピッチ度",
+      "staff-y": "音部記号のｙ座標",
+      "pitch-to-color": "音の高さを色に",
+      "pitch-to-shade": "音の高さををシェードに"
+    }
+  },
+  "set-key": {
+    "label": "調をせってい",
+    "slots": {
+      "key": "調",
+      "mode": "モード（音階）"
+    },
+    "options": {
+      "major": "メジャー",
+      "minor": "マイナー（短）",
+      "dorian": "ドリアン音階",
+      "phrygian": "フリジアン音階",
+      "lydian": "リディアン音階",
+      "mixolydian": "ミクソリディアン音階",
+      "locrian": "ロクリアン音階",
+      "ionian": "アイオニアン音階",
+      "aeolian": "エオリアン音階",
+      "harmonic-major": "ハーモニック・メジャー（和声長音階）",
+      "natural-minor": "自然短音階",
+      "harmonic-minor": "和声短音階",
+      "melodic-minor": "旋律短音階",
+      "jazz-minor": "オルタード音階",
+      "arabic": "アラビア音階",
+      "byzantine": "ビザンティン",
+      "enigmatic": "ヴェルディの音階",
+      "ethiopian": "エチオピア音階",
+      "geez": "ゲエズ音階",
+      "hindu": "ヒンドゥー音階",
+      "hungarian": "ハンガリー音階",
+      "maqam": "マカーム音階",
+      "romanian-minor": "ルーマニア・マイナー音階",
+      "spanish-gypsy": "スパニッシュ・ジプシー音階",
+      "octatonic": "オクタトニック・スケール",
+      "spanish": "スペイン音階",
+      "bebop": "ビバップ音階",
+      "diminished": "ディミニッシュ（減）",
+      "algerian": "アルジェリア音階",
+      "chromatic": "クロマティック音階",
+      "minor-blues": "マイナー・ブルース音階",
+      "major-blues": "メジャー・ブルース音階",
+      "whole-tone": "ホールトーン音階",
+      "minor-pentatonic": "マイナー・ペンタトニック音階",
+      "major-pentatonic": "メジャー・ペンタトニック音階",
+      "chinese": "中国音階",
+      "egyptian": "エジプト音階",
+      "hirajoshi": "平調子",
+      "in": "陰音階",
+      "minyo": "民謡音階",
+      "fibonacci": "フィボナッチ音階",
+      "custom": "オリジナル"
+    }
+  },
+  "scalar-interval": {
+    "label": "音階の上下",
+    "slots": {
+      "steps": "手順"
+    }
+  },
+  "set-instrument": {
+    "label": "音色をせってい",
+    "slots": {
+      "instrument": "楽器"
+    }
+  },
+  "vibrato": {
+    "label": "ビブラート",
+    "slots": {
+      "intensity": "大きさ",
+      "rate": "はやさ"
+    }
+  },
+  "set-volume": {
+    "slots": {
+      "volume": "音量"
+    }
+  },
+  "set-master-volume": {
+    "label": "全体の音量をせってい",
+    "slots": {
+      "volume": "音量"
+    }
+  },
+  "swing": {
+    "slots": {
+      "value": "音の長さ"
+    }
+  },
+  "tuplet": {
+    "label": "～連符（タプル）",
+    "slots": {
+      "value": "値"
+    }
+  },
+  "rhythm": {
+    "label": "音符",
+    "slots": {
+      "count": "音符の数",
+      "value": "音の長さ"
+    }
+  },
+  "backward": {
+    "label": "ぎゃく向きに実行"
+  },
+  "neighbour": {
+    "label": "音を加える",
+    "slots": {
+      "steps": "手順",
+      "value": "音の長さ"
+    }
+  },
+  "staccato-factor": {
+    "label": "スタッカートの長さファクター"
+  },
+  "slur-factor": {
+    "label": "スラーの長さファクター"
+  },
+  "set-default-instrument": {
+    "label": "音色標準を設定",
+    "slots": {
+      "instrument": "楽器"
+    }
+  },
+  "harmonic": {
+    "label": "ハーモニックス",
+    "slots": {
+      "harmonic": "ハーモニックス"
+    }
+  },
+  "tremolo": {
+    "slots": {
+      "depth": "大きさ"
+    }
+  },
+  "chorus": {
+    "slots": {
+      "delay": "ディレイ・エフェクター（ms）",
+      "depth": "大きさ"
+    }
+  },
+  "phaser": {
+    "slots": {
+      "octaves": "オクターヴ",
+      "base": "基本周波数"
+    }
+  },
+  "scale-degree": {
+    "slots": {
+      "octave": "オクターヴの高さ"
+    }
+  },
+  "nth-modal-pitch": {
+    "label": "ピッチ度",
+    "slots": {
+      "number": "すうち",
+      "octave": "オクターヴの高さ"
+    }
+  },
+  "accidental": {
+    "label": "変化記号",
+    "slots": {
+      "accidental": "変化記号"
+    },
+    "options": {
+      "natural": "ナチュラル ♮",
+      "sharp": "シャープ ♯",
+      "flat": "フラット ♭",
+      "double-sharp": "ダブルシャープ 𝄪",
+      "double-flat": "ダブルフラット 𝄫"
+    }
+  },
+  "scalar-transpose": {
+    "label": "調を変える",
+    "slots": {
+      "steps": "手順"
+    }
+  },
+  "ratio-transpose": {
+    "label": "比で移動",
+    "slots": {
+      "ratio": "比率"
+    }
+  },
+  "set-octave": {
+    "slots": {
+      "octaves": "オクターヴ"
+    }
+  },
+  "invert": {
+    "slots": {
+      "pitch": "音の高さ"
+    },
+    "options": {
+      "even": "偶数",
+      "odd": "奇数",
+      "scalar": "音階的"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "音高の数字を初期化",
+    "slots": {
+      "pitch": "音の高さ"
+    }
+  },
+  "number-to-pitch": {
+    "label": "数字をピッチに",
+    "slots": {
+      "number": "すうち"
+    }
+  },
+  "number-to-octave": {
+    "label": "数値をオクターヴ表記へ",
+    "slots": {
+      "number": "すうち"
+    }
+  },
+  "y-to-pitch": {
+    "label": "音の高さをy座に",
+    "slots": {
+      "y": "yざひょう（たて）"
+    }
+  },
+  "pitch-to-hertz": {
+    "slots": {
+      "pitch": "音の高さ"
+    }
+  },
+  "delta-pitch": {
+    "label": "音程の違い"
+  },
+  "consonant-step-up": {
+    "label": "音階内で~度上がる:"
+  },
+  "consonant-step-down": {
+    "label": "音階内で~度下がる:"
+  },
+  "define-mode": {
+    "label": "モードを定義する",
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "ratio-interval": {
+    "label": "比で音程",
+    "slots": {
+      "ratio": "比率"
+    }
+  },
+  "chord": {
+    "label": "の和音",
+    "slots": {
+      "chord": "の和音"
+    },
+    "options": {
+      "major": "メジャー",
+      "minor": "マイナー（短）",
+      "augmented": "オーギュメント（増）",
+      "diminished": "ディミニッシュ（減）",
+      "major-seventh": "長七の和音（メイジャー・セブンス)",
+      "minor-seventh": "短七の和音（マイナー・セブンス）",
+      "dominant-seventh": "属七の和音（ドミナント・セブンス）",
+      "minor-major-seventh": "短三長七の和音（マイナー・メイジャー・セブンス）",
+      "half-diminished-seventh": "減五短七の和音（ハーフ・ディミニッシュト）"
+    }
+  },
+  "arpeggio": {
+    "label": "アルペジオ",
+    "slots": {
+      "chord": "の和音"
+    },
+    "options": {
+      "major": "メジャー",
+      "minor": "マイナー（短）",
+      "augmented": "オーギュメント（増）",
+      "diminished": "ディミニッシュ（減）",
+      "major-seventh": "長七の和音（メイジャー・セブンス)",
+      "minor-seventh": "短七の和音（マイナー・セブンス）",
+      "dominant-seventh": "属七の和音（ドミナント・セブンス）",
+      "minor-major-seventh": "短三長七の和音（マイナー・メイジャー・セブンス）",
+      "half-diminished-seventh": "減五短七の和音（ハーフ・ディミニッシュト）"
+    }
+  },
+  "doubly": {
+    "label": "重",
+    "slots": {
+      "interval": "音と音の間の間隔"
+    }
+  },
+  "set-temperament": {
+    "slots": {
+      "temperament": "音律"
+    },
+    "options": {
+      "just": "純正律",
+      "pythagorean": "ピタゴラス音律",
+      "custom": "オリジナル"
+    }
+  },
+  "key": {
+    "label": "現代の調"
+  },
+  "current-mode": {
+    "label": "現代の音階"
+  },
+  "mode-length": {
+    "label": "音階の音数"
+  },
+  "interval-number": {
+    "label": "音程を数で表示"
+  },
+  "current-interval": {
+    "label": "現在の音階"
+  },
+  "temperament-length": {
+    "label": "音律の長さ"
+  },
+  "bar-count": {
+    "label": "小節の数"
+  },
+  "on-strong-beat": {
+    "label": "強拍に",
+    "slots": {
+      "beat": "拍子",
+      "action": "アクション"
+    }
+  },
+  "on-weak-beat": {
+    "label": "弱拍に～する",
+    "slots": {
+      "action": "アクション"
+    }
+  },
+  "tempo-for": {
+    "slots": {
+      "bpm": "スピードを決める",
+      "beat-value": "１拍"
+    }
+  },
+  "tempo": {
+    "label": "メトロノーム"
+  },
+  "beat-factor": {
+    "label": "拍を～倍にするファクター"
+  },
+  "current-meter": {
+    "label": "現代の拍子"
+  },
+  "set-instrument-volume": {
+    "label": "シンセの音量をせってい",
+    "slots": {
+      "instrument": "楽器",
+      "volume": "音量"
+    }
+  },
+  "volume": {
+    "label": "マスター音量"
+  },
+  "instrument-volume": {
+    "label": "シンセの音量",
+    "slots": {
+      "instrument": "楽器"
+    }
+  },
+  "semitone-neighbour": {
+    "slots": {
+      "value": "値"
+    }
+  },
+  "simple-tuplet": {
+    "slots": {
+      "value": "値"
+    }
+  },
+  "scalar-delta-pitch": {
+    "label": "音階のよって音程の違い"
+  },
+  "interval-name": {
+    "label": "音と音の間の間隔",
+    "slots": {
+      "interval": "音と音の間の間隔"
+    },
+    "options": {
+      "whole-tone": "ホールトーン音階",
+      "diminished-octave": "減8度",
+      "octave": "オクターヴの高さ"
+    }
+  }
+}

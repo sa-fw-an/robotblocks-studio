@@ -1,0 +1,61 @@
+{
+  "access": {
+    "shapes": {
+      "start": "başlangıç"
+    },
+    "types": {
+      "number": "sayı",
+      "text": "metin"
+    }
+  },
+  "window": {
+    "spaces": {
+      "toolbar": "Araç Çubuğu",
+      "workspace": "Çalışma alanı",
+      "status": "Durum"
+    },
+    "undo": "Geri Al",
+    "play": "Play",
+    "stop": "Durdur",
+    "pause": "Duraklatma",
+    "project": {
+      "newProject": "yeni proje",
+      "myProjects": "Projelerim…",
+      "shortcuts": "klavye kısayolları"
+    },
+    "shortcuts": {
+      "title": "klavye kısayolları",
+      "rows": {
+        "play": {
+          "action": "Play"
+        },
+        "undo": {
+          "action": "Geri Al"
+        },
+        "chooseSpot": {
+          "keys": "Ok tuşları"
+        }
+      }
+    },
+    "languageName": "Türkçe",
+    "direction": "ltr"
+  },
+  "storage": {
+    "myProjects": "Projelerim",
+    "newProject": "yeni proje",
+    "delete": "Sil",
+    "save": "Kaydet",
+    "cancel": "İptal"
+  },
+  "editor": {
+    "file": "dosya",
+    "close": "Kapat",
+    "restore": "Geri Yükleme",
+    "zoomIn": "yakınlaştır",
+    "zoomOut": "uzaklaştır",
+    "help": "Yardım",
+    "delete": "Sil",
+    "paste": "Yapıştır",
+    "undo": "Geri Al"
+  }
+}

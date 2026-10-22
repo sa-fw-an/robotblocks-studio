@@ -1,0 +1,165 @@
+{
+  "title": "Mantık",
+  "palettes": {
+    "flow": "Akış",
+    "action": "Eylem",
+    "boxes": "Kutular",
+    "number": "Sayı",
+    "boolean": "Boolean",
+    "extras": "Ekstralar"
+  },
+  "forever": {
+    "label": "sonsuza kadar"
+  },
+  "if-else": {
+    "mouths": {
+      "then": "o zaman",
+      "else": "else"
+    }
+  },
+  "switch": {
+    "label": "anahtar",
+    "slots": {
+      "value": "değer"
+    }
+  },
+  "case": {
+    "label": "case",
+    "slots": {
+      "value": "değer"
+    }
+  },
+  "default": {
+    "label": "varsayılan"
+  },
+  "stop": {
+    "label": "Durdur"
+  },
+  "start": {
+    "label": "başlangıç",
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "action": {
+    "label": "eylem",
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "do": {
+    "label": "do",
+    "slots": {
+      "name": "ad",
+      "inputs": "girdi"
+    }
+  },
+  "calc": {
+    "label": "hesaplamak",
+    "slots": {
+      "name": "ad",
+      "inputs": "girdi"
+    }
+  },
+  "input": {
+    "label": "girdi",
+    "slots": {
+      "number": "sayı"
+    }
+  },
+  "return": {
+    "label": "geri dönüş",
+    "slots": {
+      "value": "değer"
+    }
+  },
+  "when-i-receive": {
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "broadcast": {
+    "label": "yayın",
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "broadcast-and-wait": {
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "set": {
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "get": {
+    "label": "kutu",
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "change-by": {
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "sqrt": {
+    "label": "sqrt",
+    "slots": {
+      "value": "sayı"
+    }
+  },
+  "abs": {
+    "label": "abs",
+    "slots": {
+      "value": "sayı"
+    }
+  },
+  "negative": {
+    "slots": {
+      "value": "sayı"
+    }
+  },
+  "round-down": {
+    "label": "int",
+    "slots": {
+      "value": "sayı"
+    }
+  },
+  "not": {
+    "label": "değil",
+    "slots": {
+      "value": "değer"
+    }
+  },
+  "yes-no": {
+    "slots": {
+      "value": "değer"
+    }
+  },
+  "print": {
+    "label": "print",
+    "slots": {
+      "value": "değer"
+    }
+  },
+  "comment": {
+    "label": "yorum",
+    "slots": {
+      "text": "metin"
+    }
+  },
+  "as-fraction": {
+    "slots": {
+      "value": "sayı"
+    }
+  },
+  "to-letter": {
+    "label": "ascii'ye",
+    "slots": {
+      "value": "sayı"
+    }
+  }
+}

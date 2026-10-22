@@ -1,0 +1,63 @@
+{
+  "settings": {
+    "background": {
+      "white": "Ọcha",
+      "grey": "Isi awọ",
+      "black": "Nwa",
+      "red": "Uhie",
+      "orange": "Oroma",
+      "yellow": "Edo edo",
+      "green": "Akwụkwọ ndụ akwụkwọ ndụ",
+      "blue": "Acha anụnụ anụnụ",
+      "purple": "Odo odo"
+    }
+  },
+  "picker": {
+    "label": "Agba",
+    "shade": "ndo",
+    "grey": "isi awọ",
+    "colors": {
+      "red": "uhie",
+      "orange": "oroma",
+      "yellow": "edo edo",
+      "green": "akwụkwọ ndụ akwụkwọ ndụ",
+      "blue": "acha anụnụ anụnụ",
+      "purple": "odo odo"
+    }
+  },
+  "set-background": {
+    "label": "ndabere",
+    "slots": {
+      "color": "agba"
+    }
+  },
+  "show-grid": {
+    "slots": {
+      "grid": "Grid"
+    },
+    "options": {
+      "none": "onweghi",
+      "cartesian": "Cartesian",
+      "polar": "pola"
+    }
+  },
+  "scroll": {
+    "label": "mpịakọta xy",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "left": {
+    "label": "ekpe"
+  },
+  "right": {
+    "label": "nri"
+  },
+  "width": {
+    "label": "obosara"
+  },
+  "height": {
+    "label": "elu"
+  }
+}

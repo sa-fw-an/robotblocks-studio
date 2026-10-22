@@ -1,0 +1,68 @@
+{
+  "palettes": {
+    "drum": "ڈھول"
+  },
+  "sounds": {
+    "kick": "کک ڈرم",
+    "snare": "پھندا ڈرم",
+    "bass-drum": "باس ڈرم",
+    "cup-drum": "کپ ڈرم",
+    "darbuka-drum": "ڈاربوکا ڈرم",
+    "taiko": "تائیکو",
+    "hi-hat": "ہائے ہیٹ",
+    "ride-bell": "سواری کی گھنٹی",
+    "cow-bell": "گائے کی گھنٹی",
+    "triangle-bell": "مثلث گھنٹی",
+    "finger-cymbals": "انگلی کی جھلیوں",
+    "chime": "چمچہ",
+    "gong": "گونگ",
+    "clang": "کلانگ",
+    "crash": "کریش",
+    "bottle": "بوتل",
+    "clap": "تالیاں",
+    "slap": "تھپڑ مارا",
+    "splash": "سپلیش",
+    "bubbles": "بلبلوں",
+    "raindrop": "رندروپ",
+    "cat": "بلی",
+    "cricket": "کرکٹ",
+    "dog": "کتا",
+    "duck": "بتھ"
+  },
+  "play-drum": {
+    "label": "ڈھول",
+    "slots": {
+      "drum": "ڈھول"
+    }
+  },
+  "set-drum": {
+    "label": "ڈھول سیٹ کریں",
+    "slots": {
+      "drum": "ڈھول"
+    }
+  },
+  "play-effect": {
+    "label": "صوتی اثر",
+    "slots": {
+      "effect": "اثر"
+    }
+  },
+  "play-noise": {
+    "label": "شور",
+    "slots": {
+      "noise": "شور"
+    },
+    "options": {
+      "white-noise": "سفید شور",
+      "pink-noise": "گلابی شور",
+      "brown-noise": "بھوری شور"
+    }
+  },
+  "set-drum-volume": {
+    "label": "ڈھول کا حجم مقرر کریں",
+    "slots": {
+      "drum": "ڈھول",
+      "volume": "حجم"
+    }
+  }
+}

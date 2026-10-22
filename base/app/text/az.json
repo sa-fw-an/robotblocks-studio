@@ -1,0 +1,63 @@
+{
+  "access": {
+    "shapes": {
+      "start": "başla"
+    },
+    "types": {
+      "number": "ədəd",
+      "text": "mətn"
+    }
+  },
+  "window": {
+    "spaces": {
+      "toolbar": "Alətlər paneli",
+      "workspace": "İş sahəsi",
+      "status": "Vəziyyət"
+    },
+    "undo": "Geri al",
+    "play": "Səsləndir",
+    "stop": "Dayandır",
+    "pause": "Fasilə ver",
+    "project": {
+      "newProject": "Yeni layihə",
+      "myProjects": "Layihələrim…",
+      "shortcuts": "Klaviatura qısayolları"
+    },
+    "shortcuts": {
+      "title": "Klaviatura qısayolları",
+      "rows": {
+        "play": {
+          "action": "Səsləndir"
+        },
+        "undo": {
+          "action": "Geri al"
+        },
+        "chooseSpot": {
+          "keys": "Ox düymələri"
+        }
+      }
+    },
+    "languageName": "Azərbaycanca",
+    "direction": "ltr"
+  },
+  "storage": {
+    "myProjects": "Layihələrim",
+    "newProject": "Yeni layihə",
+    "delete": "Sil",
+    "save": "Yadda saxla",
+    "cancel": "Ləğv et"
+  },
+  "editor": {
+    "file": "Fayl",
+    "close": "Bağla",
+    "restore": "Bərpa et",
+    "zoomIn": "Yaxınlaşdır",
+    "zoomOut": "Uzaqlaşdır",
+    "help": "Kömək",
+    "duplicate": "Nüsxəsini yarat",
+    "copy": "Kopyala",
+    "delete": "Sil",
+    "paste": "Yapışdır",
+    "undo": "Geri al"
+  }
+}

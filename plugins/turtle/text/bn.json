@@ -1,0 +1,122 @@
+{
+  "palettes": {
+    "graphics": "গ্রাফিক্স",
+    "pen": "কলম"
+  },
+  "set-xy": {
+    "label": "xy নির্ধারণ করো",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "arc": {
+    "label": "চাপ",
+    "slots": {
+      "angle": "কোণ",
+      "radius": "ব্যাসার্ধ"
+    }
+  },
+  "bezier": {
+    "label": "বেজিয়ার",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-1": {
+    "label": "নিয়ন্ত্রণ পয়েন্ট 1",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-2": {
+    "label": "নিয়ন্ত্রণ পয়েন্ট 2",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "clear": {
+    "label": "পরিষ্কার"
+  },
+  "wrap": {
+    "label": "মোড়ানো",
+    "slots": {
+      "mode": "মোড়ানো"
+    },
+    "options": {
+      "off": "বন্ধ"
+    }
+  },
+  "x": {
+    "label": "x"
+  },
+  "y": {
+    "label": "y"
+  },
+  "heading": {
+    "label": "শিরোনাম"
+  },
+  "pen-up": {
+    "label": "কলম ওঠাও"
+  },
+  "pen-down": {
+    "label": "কলম নামাও"
+  },
+  "set-pen-size": {
+    "label": "কলমের আকার নির্ধারণ করো",
+    "slots": {
+      "size": "আকার"
+    }
+  },
+  "set-color": {
+    "label": "রং নির্ধারণ করো",
+    "slots": {
+      "color": "রং"
+    }
+  },
+  "set-shade": {
+    "label": "ছায়া নির্ধারণ করো",
+    "slots": {
+      "shade": "ছায়া"
+    }
+  },
+  "set-grey": {
+    "label": "ধূসর সেট",
+    "slots": {
+      "grey": "ধূসর"
+    }
+  },
+  "fill": {
+    "label": "পূরণ"
+  },
+  "hollow-line": {
+    "label": "ফাঁপা লাইন"
+  },
+  "set-font": {
+    "label": "ফন্ট সেট করুন",
+    "slots": {
+      "font": "ফন্ট"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "টেক্সট",
+      "size": "আকার"
+    }
+  },
+  "color": {
+    "label": "রং"
+  },
+  "shade": {
+    "label": "ছায়া"
+  },
+  "grey": {
+    "label": "ধূসর"
+  },
+  "pen-size": {
+    "label": "কলমের আকার"
+  }
+}

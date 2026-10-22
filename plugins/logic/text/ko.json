@@ -1,0 +1,165 @@
+{
+  "title": "논리",
+  "palettes": {
+    "flow": "흐름",
+    "action": "행동",
+    "boxes": "상자",
+    "number": "숫자",
+    "boolean": "부울",
+    "extras": "엑스트라"
+  },
+  "forever": {
+    "label": "언제나"
+  },
+  "if-else": {
+    "mouths": {
+      "then": "이면",
+      "else": "아니면"
+    }
+  },
+  "switch": {
+    "label": "스위치",
+    "slots": {
+      "value": "값"
+    }
+  },
+  "case": {
+    "label": "사례",
+    "slots": {
+      "value": "값"
+    }
+  },
+  "default": {
+    "label": "기본"
+  },
+  "stop": {
+    "label": "단계 실행"
+  },
+  "start": {
+    "label": "시작",
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "action": {
+    "label": "행동",
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "do": {
+    "label": "하다",
+    "slots": {
+      "name": "이름",
+      "inputs": "입력"
+    }
+  },
+  "calc": {
+    "label": "계산하기.",
+    "slots": {
+      "name": "이름",
+      "inputs": "입력"
+    }
+  },
+  "input": {
+    "label": "입력",
+    "slots": {
+      "number": "숫자"
+    }
+  },
+  "return": {
+    "label": "반품",
+    "slots": {
+      "value": "값"
+    }
+  },
+  "when-i-receive": {
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "broadcast": {
+    "label": "방송",
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "broadcast-and-wait": {
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "set": {
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "get": {
+    "label": "상자",
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "change-by": {
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "sqrt": {
+    "label": "sqrt",
+    "slots": {
+      "value": "숫자"
+    }
+  },
+  "abs": {
+    "label": "복근",
+    "slots": {
+      "value": "숫자"
+    }
+  },
+  "negative": {
+    "slots": {
+      "value": "숫자"
+    }
+  },
+  "round-down": {
+    "label": "정수",
+    "slots": {
+      "value": "숫자"
+    }
+  },
+  "not": {
+    "label": "아니다",
+    "slots": {
+      "value": "값"
+    }
+  },
+  "yes-no": {
+    "slots": {
+      "value": "값"
+    }
+  },
+  "print": {
+    "label": "인쇄",
+    "slots": {
+      "value": "값"
+    }
+  },
+  "comment": {
+    "label": "논평",
+    "slots": {
+      "text": "텍스트"
+    }
+  },
+  "as-fraction": {
+    "slots": {
+      "value": "숫자"
+    }
+  },
+  "to-letter": {
+    "label": "ASCII로",
+    "slots": {
+      "value": "숫자"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "picker": {
+    "label": "آلہ",
+    "instruments": "آلہ"
+  },
+  "instruments": {
+    "electronic-synth": "الیکٹرانک سنتھ",
+    "piano": "پیانو",
+    "harmonium": "ہارمونیم",
+    "celeste": "سیلسٹ",
+    "violin": "وایلن",
+    "viola": "وایلا",
+    "cello": "سیلو",
+    "double-bass": "ڈبل باس",
+    "guitar": "گٹار",
+    "acoustic-guitar": "دونک گٹار",
+    "electric-guitar": "الیکٹرک گٹار",
+    "bass": "باس",
+    "banjo": "بینجو",
+    "mandolin": "مینڈولن",
+    "sitar": "ستار",
+    "koto": "کوٹو",
+    "dulcimer": "ڈولکیمر",
+    "flute": "بانسری",
+    "clarinet": "کلیرینیٹ",
+    "saxophone": "سیکسفون",
+    "oboe": "اوبو",
+    "bassoon": "باسون",
+    "trumpet": "ترہی",
+    "trombone": "ٹرومبون",
+    "tuba": "ٹوبا",
+    "xylophone": "زائلفون",
+    "vibraphone": "وابرا فون",
+    "sine": "سائن",
+    "square": "مربع",
+    "triangle": "مثلث",
+    "sawtooth": "چوٹوتھ",
+    "am": "AM synth",
+    "fm": "ایف ایم سنتھ",
+    "duo": "جوڑی synth"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "palettes": {
+    "graphics": "Siq’ikuna",
+    "pen": "Qillqana"
+  },
+  "set-xy": {
+    "label": "xy nisqata churay xy k’askachiy",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "arc": {
+    "label": "k’umu",
+    "slots": {
+      "angle": "k'uchu",
+      "radius": "illwa"
+    }
+  },
+  "bezier": {
+    "label": "bezier sutiyuq runa",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-1": {
+    "label": "arariwaq 1",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-2": {
+    "label": "arariwaq 2",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "clear": {
+    "label": "pichay"
+  },
+  "wrap": {
+    "label": "matiy",
+    "slots": {
+      "mode": "matiy"
+    },
+    "options": {
+      "off": "wañuchisqa"
+    }
+  },
+  "x": {
+    "label": "x"
+  },
+  "y": {
+    "label": "y"
+  },
+  "heading": {
+    "label": "mayman"
+  },
+  "pen-up": {
+    "label": "qillqanata uqariy"
+  },
+  "pen-down": {
+    "label": "qillqanata urayachiy"
+  },
+  "set-pen-size": {
+    "label": "Qillqanata tahachiy",
+    "slots": {
+      "size": "sayay"
+    }
+  },
+  "set-color": {
+    "label": "Llinpinta tahachiy",
+    "slots": {
+      "color": "llimp'i"
+    }
+  },
+  "set-shade": {
+    "label": "Llanthunta tahachiy",
+    "slots": {
+      "shade": "llanthu"
+    }
+  },
+  "set-grey": {
+    "label": "Uqinta tahachiy",
+    "slots": {
+      "grey": "uqi"
+    }
+  },
+  "fill": {
+    "label": "Hunt’achina"
+  },
+  "hollow-line": {
+    "label": "Hunt’achina siq’i"
+  },
+  "set-font": {
+    "label": "tahachiy font",
+    "slots": {
+      "font": "font"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "qillqa",
+      "size": "sayay"
+    }
+  },
+  "color": {
+    "label": "llimp'i"
+  },
+  "shade": {
+    "label": "llanthu"
+  },
+  "grey": {
+    "label": "uqi"
+  },
+  "pen-size": {
+    "label": "Qillqanq sayayanin"
+  }
+}

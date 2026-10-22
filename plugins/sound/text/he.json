@@ -1,0 +1,42 @@
+{
+  "picker": {
+    "label": "מַכשִׁיר",
+    "instruments": "מַכשִׁיר"
+  },
+  "instruments": {
+    "electronic-synth": "סינת' אלקטרוני",
+    "piano": "פְּסַנְתֵר",
+    "harmonium": "הַרמוֹנִיוּם",
+    "celeste": "סלסטה",
+    "violin": "כינור",
+    "viola": "וִיוֹלָה",
+    "cello": "צֶ'לוֹ",
+    "double-bass": "קוֹנטרַבַּס",
+    "guitar": "גִיטָרָה",
+    "acoustic-guitar": "גיטרה אקוסטית",
+    "electric-guitar": "גיטרה חשמלית",
+    "bass": "בַּס",
+    "banjo": "בַּנג'וֹ",
+    "mandolin": "מנדולינה",
+    "sitar": "סיטאר",
+    "koto": "קוטו",
+    "dulcimer": "דוּלצִימֵר",
+    "flute": "חָלִיל",
+    "clarinet": "קלָרנִית",
+    "saxophone": "סַקסוֹפוֹן",
+    "oboe": "אַבּוּב",
+    "bassoon": "לבאס",
+    "trumpet": "חֲצוֹצְרָה",
+    "trombone": "טְרוֹמבּוֹן",
+    "tuba": "טוּבָּה",
+    "xylophone": "קסִילוֹפוֹן",
+    "vibraphone": "וִיבּרָפוֹן",
+    "sine": "סינוס",
+    "square": "מְרוּבָּע",
+    "triangle": "מְשּוּלָשׁ",
+    "sawtooth": "שן מסור",
+    "am": "AM סינת'",
+    "fm": "סינת' FM",
+    "duo": "דואו סינת'"
+  }
+}

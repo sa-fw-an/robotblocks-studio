@@ -1,0 +1,562 @@
+{
+  "title": "Musique",
+  "palettes": {
+    "rhythm": "Rythme",
+    "meter": "Métrique",
+    "pitch": "Hauteur",
+    "intervals": "Intervalles",
+    "tone": "Ton",
+    "ornament": "Ornement",
+    "volume": "Volume"
+  },
+  "settings": {
+    "tempo": {
+      "label": "Tempo"
+    },
+    "meter": {
+      "label": "Métrique"
+    },
+    "key": {
+      "label": "Clé"
+    },
+    "mode": {
+      "label": "Mode",
+      "major": "majeur",
+      "minor": "mineur",
+      "dorian": "dorien",
+      "phrygian": "phrygien",
+      "lydian": "lydien",
+      "mixolydian": "mixolydien",
+      "locrian": "locrien",
+      "ionian": "ionien",
+      "aeolian": "éolien",
+      "harmonic-major": "majeur harmonique",
+      "natural-minor": "mineur naturel",
+      "harmonic-minor": "mineur harmonique",
+      "melodic-minor": "mineur mélodique",
+      "jazz-minor": "mineur jazz",
+      "arabic": "arabe",
+      "byzantine": "byzantin",
+      "enigmatic": "énigmatique",
+      "ethiopian": "éthiopien",
+      "geez": "geez",
+      "hindu": "hindou",
+      "hungarian": "hongrois",
+      "maqam": "maqam",
+      "romanian-minor": "mineur roumain",
+      "spanish-gypsy": "gitan espagnol",
+      "octatonic": "octatonique",
+      "spanish": "espagnol",
+      "bebop": "bebop",
+      "diminished": "diminué",
+      "algerian": "algérien",
+      "chromatic": "chromatique",
+      "minor-blues": "blues mineur",
+      "major-blues": "blues majeur",
+      "whole-tone": "ton entier",
+      "minor-pentatonic": "pentatonique mineur",
+      "major-pentatonic": "pentatonique majeur",
+      "chinese": "chinois",
+      "egyptian": "égyptien",
+      "hirajoshi": "hirajoshi",
+      "in": "in",
+      "minyo": "minyo",
+      "fibonacci": "fibonacci",
+      "custom": "personnalisé"
+    },
+    "instrument": {
+      "label": "Instrument"
+    },
+    "movable-do": {
+      "label": "Do mobile"
+    },
+    "temperament": {
+      "label": "Tempérament",
+      "just": "intonation juste",
+      "pythagorean": "Pythagoricien",
+      "custom": "personnalisé"
+    }
+  },
+  "pitch-wheel": {
+    "label": "Hauteur",
+    "name": "Nom",
+    "octave": "Octave"
+  },
+  "note-value-wheel": {
+    "label": "Valeur de la note",
+    "note": "Note",
+    "triplet": "triolet"
+  },
+  "note": {
+    "label": "note",
+    "slots": {
+      "value": "valor"
+    }
+  },
+  "rest": {
+    "label": "pause"
+  },
+  "tie": {
+    "label": "lier"
+  },
+  "note-value": {
+    "label": "valeur de la note"
+  },
+  "set-tempo": {
+    "slots": {
+      "bpm": "battements par minute",
+      "beat-value": "valeur de battement"
+    }
+  },
+  "master-tempo": {
+    "slots": {
+      "bpm": "battements par minute",
+      "beat-value": "valeur de battement"
+    }
+  },
+  "set-meter": {
+    "slots": {
+      "value": "valeur de battement"
+    }
+  },
+  "on-every-beat": {
+    "label": "sur chaque battement faire",
+    "slots": {
+      "action": "action"
+    }
+  },
+  "on-every-note": {
+    "label": "sur chaque note faire",
+    "slots": {
+      "action": "action"
+    }
+  },
+  "beat-count": {
+    "label": "compte des battements"
+  },
+  "notes-played": {
+    "label": "notes jouées",
+    "slots": {
+      "value": "valor"
+    }
+  },
+  "whole-notes-played": {
+    "label": "notes entières jouées"
+  },
+  "pitch": {
+    "label": "hauteur",
+    "slots": {
+      "pitch": "hauteur"
+    }
+  },
+  "pitch-number": {
+    "label": "numéro de hauteur",
+    "slots": {
+      "number": "nombre"
+    }
+  },
+  "hertz": {
+    "label": "hertz",
+    "slots": {
+      "hz": "hertz"
+    }
+  },
+  "sharp": {
+    "label": "dièse ♯"
+  },
+  "flat": {
+    "label": "bémol ♭"
+  },
+  "current-pitch": {
+    "label": "hauteur actuelle"
+  },
+  "pitch-as": {
+    "slots": {
+      "pitch": "hauteur"
+    },
+    "options": {
+      "hertz": "hertz",
+      "pitch-number": "numéro de hauteur",
+      "alphabet": "alphabet",
+      "letter-class": "classe de lettres",
+      "pitch-class": "classe de hauteur",
+      "scalar-class": "classe scalaire",
+      "scale-degree": "degré d'échelle",
+      "nth-degree": "nième degré",
+      "staff-y": "portée y",
+      "pitch-to-color": "hauteur à couleur",
+      "pitch-to-shade": "hauteur à nuance"
+    }
+  },
+  "set-key": {
+    "label": "définir la tonalité",
+    "slots": {
+      "key": "clé",
+      "mode": "mode"
+    },
+    "options": {
+      "major": "majeur",
+      "minor": "mineur",
+      "dorian": "dorien",
+      "phrygian": "phrygien",
+      "lydian": "lydien",
+      "mixolydian": "mixolydien",
+      "locrian": "locrien",
+      "ionian": "ionien",
+      "aeolian": "éolien",
+      "harmonic-major": "majeur harmonique",
+      "natural-minor": "mineur naturel",
+      "harmonic-minor": "mineur harmonique",
+      "melodic-minor": "mineur mélodique",
+      "jazz-minor": "mineur jazz",
+      "arabic": "arabe",
+      "byzantine": "byzantin",
+      "enigmatic": "énigmatique",
+      "ethiopian": "éthiopien",
+      "geez": "geez",
+      "hindu": "hindou",
+      "hungarian": "hongrois",
+      "maqam": "maqam",
+      "romanian-minor": "mineur roumain",
+      "spanish-gypsy": "gitan espagnol",
+      "octatonic": "octatonique",
+      "spanish": "espagnol",
+      "bebop": "bebop",
+      "diminished": "diminué",
+      "algerian": "algérien",
+      "chromatic": "chromatique",
+      "minor-blues": "blues mineur",
+      "major-blues": "blues majeur",
+      "whole-tone": "ton entier",
+      "minor-pentatonic": "pentatonique mineur",
+      "major-pentatonic": "pentatonique majeur",
+      "chinese": "chinois",
+      "egyptian": "égyptien",
+      "hirajoshi": "hirajoshi",
+      "in": "in",
+      "minyo": "minyo",
+      "fibonacci": "fibonacci",
+      "custom": "personnalisé"
+    }
+  },
+  "set-instrument": {
+    "label": "définir l'instrument",
+    "slots": {
+      "instrument": "instrument"
+    }
+  },
+  "vibrato": {
+    "label": "vibrato",
+    "slots": {
+      "intensity": "intensité",
+      "rate": "taux"
+    }
+  },
+  "set-volume": {
+    "slots": {
+      "volume": "volume"
+    }
+  },
+  "set-master-volume": {
+    "label": "régler le volume principal",
+    "slots": {
+      "volume": "volume"
+    }
+  },
+  "swing": {
+    "slots": {
+      "value": "valeur de la note"
+    }
+  },
+  "tuplet": {
+    "label": "tuplet",
+    "slots": {
+      "value": "valor"
+    }
+  },
+  "rhythm": {
+    "label": "rythme",
+    "slots": {
+      "count": "nombre de notes",
+      "value": "valeur de la note"
+    }
+  },
+  "backward": {
+    "label": "arrière"
+  },
+  "neighbour": {
+    "slots": {
+      "value": "valeur de la note"
+    }
+  },
+  "staccato-factor": {
+    "label": "facteur staccato"
+  },
+  "slur-factor": {
+    "label": "facteur de liaison"
+  },
+  "set-default-instrument": {
+    "label": "définir l'instrument par défaut",
+    "slots": {
+      "instrument": "instrument"
+    }
+  },
+  "harmonic": {
+    "label": "harmonique",
+    "slots": {
+      "harmonic": "harmonique"
+    }
+  },
+  "tremolo": {
+    "slots": {
+      "depth": "profondeur"
+    }
+  },
+  "chorus": {
+    "slots": {
+      "delay": "délai (MS)",
+      "depth": "profondeur"
+    }
+  },
+  "phaser": {
+    "slots": {
+      "octaves": "octaves",
+      "base": "fréquence de base"
+    }
+  },
+  "scale-degree": {
+    "slots": {
+      "octave": "octave"
+    }
+  },
+  "nth-modal-pitch": {
+    "label": "nième hauteur modale",
+    "slots": {
+      "number": "nombre",
+      "octave": "octave"
+    }
+  },
+  "accidental": {
+    "label": "altération",
+    "slots": {
+      "accidental": "altération"
+    },
+    "options": {
+      "natural": "naturel ♮",
+      "sharp": "dièse ♯",
+      "flat": "bémol ♭",
+      "double-sharp": "double dièse 𝄪",
+      "double-flat": "double bémol 𝄫"
+    }
+  },
+  "ratio-transpose": {
+    "label": "transposer par ratio",
+    "slots": {
+      "ratio": "ratio"
+    }
+  },
+  "set-octave": {
+    "slots": {
+      "octaves": "octaves"
+    }
+  },
+  "invert": {
+    "slots": {
+      "pitch": "hauteur"
+    },
+    "options": {
+      "even": "pair",
+      "odd": "impair",
+      "scalar": "scalair"
+    }
+  },
+  "set-pitch-number-offset": {
+    "label": "fixer le décalage du numéro de hauteur",
+    "slots": {
+      "pitch": "hauteur"
+    }
+  },
+  "number-to-pitch": {
+    "label": "numéro à hauteur",
+    "slots": {
+      "number": "nombre"
+    }
+  },
+  "number-to-octave": {
+    "label": "numéro à octave",
+    "slots": {
+      "number": "nombre"
+    }
+  },
+  "y-to-pitch": {
+    "label": "y à hauteur",
+    "slots": {
+      "y": "y"
+    }
+  },
+  "pitch-to-hertz": {
+    "slots": {
+      "pitch": "hauteur"
+    }
+  },
+  "delta-pitch": {
+    "label": "changement de hauteur"
+  },
+  "consonant-step-up": {
+    "label": "montée scalaire"
+  },
+  "consonant-step-down": {
+    "label": "descente scalaire"
+  },
+  "define-mode": {
+    "label": "définir un mode",
+    "slots": {
+      "name": "nom"
+    }
+  },
+  "ratio-interval": {
+    "label": "intervalle de ratio",
+    "slots": {
+      "ratio": "ratio"
+    }
+  },
+  "chord": {
+    "label": "accord",
+    "slots": {
+      "chord": "accord"
+    },
+    "options": {
+      "major": "majeur",
+      "minor": "mineur",
+      "augmented": "augmenté",
+      "diminished": "diminué",
+      "major-seventh": "septième majeure",
+      "minor-seventh": "septième mineure",
+      "dominant-seventh": "septième dominante",
+      "minor-major-seventh": "septième mineure-majeure",
+      "half-diminished-seventh": "septième demi-diminuée"
+    }
+  },
+  "arpeggio": {
+    "label": "arpège",
+    "slots": {
+      "chord": "accord"
+    },
+    "options": {
+      "major": "majeur",
+      "minor": "mineur",
+      "augmented": "augmenté",
+      "diminished": "diminué",
+      "major-seventh": "septième majeure",
+      "minor-seventh": "septième mineure",
+      "dominant-seventh": "septième dominante",
+      "minor-major-seventh": "septième mineure-majeure",
+      "half-diminished-seventh": "septième demi-diminuée"
+    }
+  },
+  "doubly": {
+    "label": "doubler",
+    "slots": {
+      "interval": "intervalle"
+    }
+  },
+  "set-temperament": {
+    "slots": {
+      "temperament": "tempérament"
+    },
+    "options": {
+      "just": "intonation juste",
+      "pythagorean": "Pythagoricien",
+      "custom": "personnalisé"
+    }
+  },
+  "key": {
+    "label": "tonalité actuelle"
+  },
+  "current-mode": {
+    "label": "mode actuel"
+  },
+  "mode-length": {
+    "label": "longueur du mode"
+  },
+  "interval-number": {
+    "label": "numéro d'intervalle"
+  },
+  "current-interval": {
+    "label": "intervalle actuel"
+  },
+  "temperament-length": {
+    "label": "longueur du tempérament"
+  },
+  "bar-count": {
+    "label": "compte des mesures"
+  },
+  "on-strong-beat": {
+    "label": "sur battement fort",
+    "slots": {
+      "beat": "battement",
+      "action": "faire"
+    }
+  },
+  "on-weak-beat": {
+    "label": "sur battement faible faire",
+    "slots": {
+      "action": "action"
+    }
+  },
+  "tempo-for": {
+    "slots": {
+      "bpm": "battements par minute",
+      "beat-value": "valeur de battement"
+    }
+  },
+  "tempo": {
+    "label": "tempo"
+  },
+  "beat-factor": {
+    "label": "facteur de battement"
+  },
+  "current-meter": {
+    "label": "métrique actuelle"
+  },
+  "set-instrument-volume": {
+    "label": "régler le volume du synthé",
+    "slots": {
+      "instrument": "instrument",
+      "volume": "volume"
+    }
+  },
+  "volume": {
+    "label": "volume principal"
+  },
+  "instrument-volume": {
+    "label": "volume du synthé",
+    "slots": {
+      "instrument": "instrument"
+    }
+  },
+  "semitone-neighbour": {
+    "slots": {
+      "value": "valor"
+    }
+  },
+  "simple-tuplet": {
+    "slots": {
+      "value": "valor"
+    }
+  },
+  "scalar-delta-pitch": {
+    "label": "changement scalaire de hauteur"
+  },
+  "interval-name": {
+    "label": "intervalle",
+    "slots": {
+      "interval": "intervalle"
+    },
+    "options": {
+      "whole-tone": "ton entier",
+      "diminished-octave": "Octave diminuée",
+      "octave": "octave"
+    }
+  }
+}

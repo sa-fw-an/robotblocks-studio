@@ -1,0 +1,122 @@
+{
+  "palettes": {
+    "graphics": "ग्राफिक्स",
+    "pen": "पेन"
+  },
+  "set-xy": {
+    "label": "संच xy",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "arc": {
+    "label": "कंस",
+    "slots": {
+      "angle": "कोन",
+      "radius": "त्रिज्या"
+    }
+  },
+  "bezier": {
+    "label": "बेझियर",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-1": {
+    "label": "कंट्रोल पॉइंट १",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "control-point-2": {
+    "label": "कंट्रोल पॉइंट २",
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "clear": {
+    "label": "साफ करा"
+  },
+  "wrap": {
+    "label": "रॅप",
+    "slots": {
+      "mode": "रॅप"
+    },
+    "options": {
+      "off": "बंद"
+    }
+  },
+  "x": {
+    "label": "x"
+  },
+  "y": {
+    "label": "y"
+  },
+  "heading": {
+    "label": "शिर्षक"
+  },
+  "pen-up": {
+    "label": "लोखणी वर करा"
+  },
+  "pen-down": {
+    "label": "लोखणी खाली ठेवा"
+  },
+  "set-pen-size": {
+    "label": "लोखणीचे आकार संच करा",
+    "slots": {
+      "size": "आकार"
+    }
+  },
+  "set-color": {
+    "label": "रंग संच करणे",
+    "slots": {
+      "color": "रंग"
+    }
+  },
+  "set-shade": {
+    "label": "रंगाचा दर्जा निश्चीत करा",
+    "slots": {
+      "shade": "सावली"
+    }
+  },
+  "set-grey": {
+    "label": "राखाडी संच करा",
+    "slots": {
+      "grey": "राखाडी"
+    }
+  },
+  "fill": {
+    "label": "कलर भरा"
+  },
+  "hollow-line": {
+    "label": "पोकळ रेषा"
+  },
+  "set-font": {
+    "label": "फॉन्ट सेट करा",
+    "slots": {
+      "font": "फॉन्ट"
+    }
+  },
+  "write": {
+    "slots": {
+      "text": "मजकूर",
+      "size": "आकार"
+    }
+  },
+  "color": {
+    "label": "रंग"
+  },
+  "shade": {
+    "label": "सावली"
+  },
+  "grey": {
+    "label": "राखाडी"
+  },
+  "pen-size": {
+    "label": "पेन आकार"
+  }
+}

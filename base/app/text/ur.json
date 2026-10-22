@@ -1,0 +1,63 @@
+{
+  "access": {
+    "shapes": {
+      "start": "شروع کریں"
+    },
+    "types": {
+      "number": "نمبر",
+      "text": "متن"
+    }
+  },
+  "window": {
+    "spaces": {
+      "toolbar": "ٹول بار",
+      "workspace": "کام کی جگہ",
+      "status": "حیثیت"
+    },
+    "undo": "کالعدم",
+    "play": "کھیلیں",
+    "stop": "رکو",
+    "pause": "توقف",
+    "project": {
+      "newProject": "نیا پروجیکٹ",
+      "myProjects": "میرے پروجیکٹس…",
+      "shortcuts": "کی بورڈ شارٹ کٹ"
+    },
+    "shortcuts": {
+      "title": "کی بورڈ شارٹ کٹ",
+      "rows": {
+        "play": {
+          "action": "کھیلیں"
+        },
+        "undo": {
+          "action": "کالعدم"
+        },
+        "chooseSpot": {
+          "keys": "تیر والی چابیاں"
+        }
+      }
+    },
+    "languageName": "اردو",
+    "direction": "rtl"
+  },
+  "storage": {
+    "myProjects": "میرے پروجیکٹس",
+    "newProject": "نیا پروجیکٹ",
+    "delete": "حذف کریں",
+    "save": "محفوظ کریں۔",
+    "cancel": "منسوخ کریں۔"
+  },
+  "editor": {
+    "file": "فائل",
+    "close": "بند کریں",
+    "restore": "بحال",
+    "zoomIn": "زوم ان",
+    "zoomOut": "زوم آؤٹ",
+    "help": "مدد کریں",
+    "duplicate": "ڈپلیکیٹ",
+    "copy": "کاپی",
+    "delete": "حذف کریں",
+    "paste": "پیسٹ",
+    "undo": "کالعدم"
+  }
+}

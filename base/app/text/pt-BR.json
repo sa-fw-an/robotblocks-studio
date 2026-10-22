@@ -1,0 +1,63 @@
+{
+  "access": {
+    "shapes": {
+      "start": "iniciar"
+    },
+    "types": {
+      "number": "número",
+      "text": "texto"
+    }
+  },
+  "window": {
+    "spaces": {
+      "toolbar": "Barra de ferramentas",
+      "workspace": "Espaço de trabalho",
+      "status": "Condição"
+    },
+    "undo": "Desfazer",
+    "play": "Executar",
+    "stop": "Parar",
+    "pause": "Pausar",
+    "project": {
+      "newProject": "Novo projeto",
+      "myProjects": "Meus projetos…",
+      "shortcuts": "Atalhos de teclado"
+    },
+    "shortcuts": {
+      "title": "Atalhos de teclado",
+      "rows": {
+        "play": {
+          "action": "Executar"
+        },
+        "undo": {
+          "action": "Desfazer"
+        },
+        "chooseSpot": {
+          "keys": "Teclas de seta"
+        }
+      }
+    },
+    "languageName": "Português (Brasil)",
+    "direction": "ltr"
+  },
+  "storage": {
+    "myProjects": "Meus projetos",
+    "newProject": "Novo projeto",
+    "delete": "Excluir",
+    "save": "Salvar",
+    "cancel": "Cancelar"
+  },
+  "editor": {
+    "file": "arquivo",
+    "close": "Fechar",
+    "restore": "Restaurar",
+    "zoomIn": "Ampliar",
+    "zoomOut": "Reduzir",
+    "help": "Ajuda",
+    "duplicate": "Duplicar",
+    "copy": "Copiar",
+    "delete": "Excluir",
+    "paste": "Colar",
+    "undo": "Desfazer"
+  }
+}

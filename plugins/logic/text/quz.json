@@ -1,0 +1,165 @@
+{
+  "title": "Lógica nisqa",
+  "palettes": {
+    "flow": "Purisqan",
+    "action": "Ruway",
+    "boxes": "Cajas nisqakunata",
+    "number": "Yupana",
+    "boolean": "Boolean nisqa",
+    "extras": "Extras nisqakuna"
+  },
+  "forever": {
+    "label": "wiñaypaq"
+  },
+  "if-else": {
+    "mouths": {
+      "then": "chaynaqa",
+      "else": "mana chayqa"
+    }
+  },
+  "switch": {
+    "label": "tinkuchiy",
+    "slots": {
+      "value": "tupu"
+    }
+  },
+  "case": {
+    "label": "caso",
+    "slots": {
+      "value": "tupu"
+    }
+  },
+  "default": {
+    "label": "Chhaynapaq rurasqa"
+  },
+  "stop": {
+    "label": "Sayachiy"
+  },
+  "start": {
+    "label": "qallari",
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "action": {
+    "label": "ruway",
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "do": {
+    "label": "Ruray",
+    "slots": {
+      "name": "nombre",
+      "inputs": "haykuna"
+    }
+  },
+  "calc": {
+    "label": "Yuyakukuy",
+    "slots": {
+      "name": "nombre",
+      "inputs": "haykuna"
+    }
+  },
+  "input": {
+    "label": "haykuna",
+    "slots": {
+      "number": "yupana"
+    }
+  },
+  "return": {
+    "label": "kuti",
+    "slots": {
+      "value": "tupu"
+    }
+  },
+  "when-i-receive": {
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "broadcast": {
+    "label": "lluqsichiy",
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "broadcast-and-wait": {
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "set": {
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "get": {
+    "label": "tawa k'uchu",
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "change-by": {
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "sqrt": {
+    "label": "saphi",
+    "slots": {
+      "value": "yupana"
+    }
+  },
+  "abs": {
+    "label": "abs",
+    "slots": {
+      "value": "yupana"
+    }
+  },
+  "negative": {
+    "slots": {
+      "value": "yupana"
+    }
+  },
+  "round-down": {
+    "label": "int",
+    "slots": {
+      "value": "yupana"
+    }
+  },
+  "not": {
+    "label": "mana",
+    "slots": {
+      "value": "tupu"
+    }
+  },
+  "yes-no": {
+    "slots": {
+      "value": "tupu"
+    }
+  },
+  "print": {
+    "label": "ñit'iy",
+    "slots": {
+      "value": "tupu"
+    }
+  },
+  "comment": {
+    "label": "rimariy",
+    "slots": {
+      "text": "qillqa"
+    }
+  },
+  "as-fraction": {
+    "slots": {
+      "value": "yupana"
+    }
+  },
+  "to-letter": {
+    "label": "ASCIIman",
+    "slots": {
+      "value": "yupana"
+    }
+  }
+}

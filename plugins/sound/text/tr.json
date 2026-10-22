@@ -1,0 +1,42 @@
+{
+  "picker": {
+    "label": "Enstrüman",
+    "instruments": "Enstrüman"
+  },
+  "instruments": {
+    "electronic-synth": "elektronik synth",
+    "piano": "piyano",
+    "harmonium": "uyum",
+    "celeste": "celeste",
+    "violin": "keman",
+    "viola": "viyola",
+    "cello": "viyolonsel",
+    "double-bass": "kontrbas",
+    "guitar": "gitar",
+    "acoustic-guitar": "akustik gitar",
+    "electric-guitar": "elektro gitar",
+    "bass": "bas",
+    "banjo": "banjo",
+    "mandolin": "mandolin",
+    "sitar": "sitar",
+    "koto": "koto",
+    "dulcimer": "santur",
+    "flute": "flüt",
+    "clarinet": "klarnet",
+    "saxophone": "saksafon",
+    "oboe": "obua",
+    "bassoon": "fagot",
+    "trumpet": "trompet",
+    "trombone": "trombon",
+    "tuba": "tuba",
+    "xylophone": "ksilofon",
+    "vibraphone": "vibrafon",
+    "sine": "sinüs",
+    "square": "kare",
+    "triangle": "üçgen",
+    "sawtooth": "testere dişi",
+    "am": "am synth",
+    "fm": "fm synth",
+    "duo": "duo synth"
+  }
+}

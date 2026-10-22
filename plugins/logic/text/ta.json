@@ -1,0 +1,165 @@
+{
+  "title": "தர்க்கம்",
+  "palettes": {
+    "flow": "ஓட்டம்",
+    "action": "செயற்படு",
+    "boxes": "பெட்டிகள்",
+    "number": "எண்",
+    "boolean": "பூலியன்",
+    "extras": "கூடுதல்"
+  },
+  "forever": {
+    "label": "எப்போதும்"
+  },
+  "if-else": {
+    "mouths": {
+      "then": "அதன்பின்",
+      "else": "வேறு"
+    }
+  },
+  "switch": {
+    "label": "மாறு",
+    "slots": {
+      "value": "மதிப்பு"
+    }
+  },
+  "case": {
+    "label": "வழக்கு",
+    "slots": {
+      "value": "மதிப்பு"
+    }
+  },
+  "default": {
+    "label": "இயல்புநிலை"
+  },
+  "stop": {
+    "label": "நிறுத்து"
+  },
+  "start": {
+    "label": "ஆரம்பி",
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "action": {
+    "label": "செயற்படு",
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "do": {
+    "label": "செய்ய",
+    "slots": {
+      "name": "பெயர்",
+      "inputs": "உள்ளீடு"
+    }
+  },
+  "calc": {
+    "label": "கணக்கிட",
+    "slots": {
+      "name": "பெயர்",
+      "inputs": "உள்ளீடு"
+    }
+  },
+  "input": {
+    "label": "உள்ளீடு",
+    "slots": {
+      "number": "எண்"
+    }
+  },
+  "return": {
+    "label": "திரும்ப",
+    "slots": {
+      "value": "மதிப்பு"
+    }
+  },
+  "when-i-receive": {
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "broadcast": {
+    "label": "ஒளிபரப்பு",
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "broadcast-and-wait": {
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "set": {
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "get": {
+    "label": "பெட்டி",
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "change-by": {
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "sqrt": {
+    "label": "சதுர",
+    "slots": {
+      "value": "எண்"
+    }
+  },
+  "abs": {
+    "label": "ஏபிஎஸ்",
+    "slots": {
+      "value": "எண்"
+    }
+  },
+  "negative": {
+    "slots": {
+      "value": "எண்"
+    }
+  },
+  "round-down": {
+    "label": "முழு எண்ணாக",
+    "slots": {
+      "value": "எண்"
+    }
+  },
+  "not": {
+    "label": "இல்லை",
+    "slots": {
+      "value": "மதிப்பு"
+    }
+  },
+  "yes-no": {
+    "slots": {
+      "value": "மதிப்பு"
+    }
+  },
+  "print": {
+    "label": "அச்சு",
+    "slots": {
+      "value": "மதிப்பு"
+    }
+  },
+  "comment": {
+    "label": "கருத்து தெறிவி",
+    "slots": {
+      "text": "உரை"
+    }
+  },
+  "as-fraction": {
+    "slots": {
+      "value": "எண்"
+    }
+  },
+  "to-letter": {
+    "label": "ASCII க்கு",
+    "slots": {
+      "value": "எண்"
+    }
+  }
+}
