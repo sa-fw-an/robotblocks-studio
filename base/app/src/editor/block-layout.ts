@@ -2,6 +2,8 @@ import type { BlockId, ProjectBlock, Stack } from '@rbs/plugin-api';
 import type { BlockLook } from '../block-looks';
 import { readBlockForm } from './block-form';
 import type { BlockForm } from './block-form';
+import { isSamePieces, moveBox } from './block-pieces';
+import type { HeldPiece, SavedPiece } from './block-pieces';
 import {
   ARM_WIDTH,
   BLOCK_FONT_SIZE,
@@ -14,14 +16,15 @@ import {
   START_CAP_HEIGHT,
   TEXT_PADDING,
 } from './geometry';
-import type { BlockBox, LayoutParts, StackLayout } from './layout-types';
+import type { BlockBox, LayoutParts, Piece, StackLayout } from './layout-types';
 import { drawOutline } from './outline';
 import { listChain } from './project-places';
 import { layoutSlots } from './slot-layout';
 import type { SlotColumn } from './slot-layout';
 
 type Size = { width: number; height: number };
-type Layout = LayoutParts & { boxes: BlockBox[] };
+// The boxes laid out so far, and the pieces of the blocks laid out directly at this level.
+type Layout = LayoutParts & { boxes: BlockBox[]; held: HeldPiece[] };
 type Place = { x: number; y: number; depth: number; isInSlot: boolean };
 type MouthColumn = {
   places: BlockBox['mouths'];
@@ -131,7 +134,7 @@ function makeBox(reading: Reading, place: Place, measured: Measured): BlockBox {
   };
 }
 
-function layoutBlock(layout: Layout, id: BlockId, place: Place): Size {
+function measureBlock(layout: Layout, id: BlockId, place: Place): Size {
   const reading = readBlock(layout, id, place.isInSlot);
   const bodyWidth = measureBody(layout, reading);
   const capHeight = reading.form.shape === 'start' ? START_CAP_HEIGHT : 0;
@@ -153,6 +156,42 @@ function layoutBlock(layout: Layout, id: BlockId, place: Place): Size {
   return size;
 }
 
+// A saved piece is reused only if its block's data and every block it holds are unchanged (08 §15).
+function isStillGood(layout: Layout, saved: SavedPiece, data: string, isInSlot: boolean): boolean {
+  return (
+    saved.data === data &&
+    saved.isInSlot === isInSlot &&
+    saved.held.every((held) => findPiece(layout, held.id, held.isInSlot) === held.piece)
+  );
+}
+
+function makePiece(layout: Layout, id: BlockId, isInSlot: boolean, data: string): SavedPiece {
+  const inner: Layout = { ...layout, boxes: [], held: [] };
+  const size = measureBlock(inner, id, { x: 0, y: 0, depth: 0, isInSlot });
+  return { data, isInSlot, held: inner.held, piece: { ...size, boxes: inner.boxes } };
+}
+
+// Each block is measured once and kept as a piece; a changed block re-measures itself and its holders (08 §15).
+function findPiece(layout: Layout, id: BlockId, isInSlot: boolean): Piece {
+  const found = layout.pieces.next.get(id);
+  if (found?.isInSlot === isInSlot) return found.piece;
+  const data = JSON.stringify(layout.project.blocks[id]);
+  const last = layout.pieces.last.get(id);
+  const saved =
+    last !== undefined && isStillGood(layout, last, data, isInSlot)
+      ? last
+      : makePiece(layout, id, isInSlot, data);
+  layout.pieces.next.set(id, saved);
+  return saved.piece;
+}
+
+function layoutBlock(layout: Layout, id: BlockId, place: Place): Size {
+  const piece = findPiece(layout, id, place.isInSlot);
+  layout.held.push({ id, isInSlot: place.isInSlot, piece });
+  for (const box of piece.boxes) layout.boxes.push(moveBox(box, place));
+  return { width: piece.width, height: piece.height };
+}
+
 function layoutChain(layout: Layout, first: BlockId | undefined, place: Place): Size {
   const size: Size = { width: 0, height: 0 };
   for (const id of listChain(layout.project.blocks, first)) {
@@ -163,11 +202,18 @@ function layoutChain(layout: Layout, first: BlockId | undefined, place: Place): 
   return size;
 }
 
-/** Lays out one stack at 100%: blocks are laid out once, and zoom is only a CSS scale (08 §7). */
-export function layoutStack(parts: LayoutParts, stack: Stack): StackLayout {
-  const layout: Layout = { ...parts, boxes: [] };
+/** Lays out one stack at 100%: blocks are laid out once, and zoom is only a CSS scale (08 §7). Gives back `last` if nothing in the stack changed. */
+export function layoutStack(
+  parts: LayoutParts,
+  stack: Stack,
+  last: StackLayout | undefined,
+): StackLayout {
+  const layout: Layout = { ...parts, boxes: [], held: [] };
   const size = layoutChain(layout, stack.top, { x: 0, y: 0, depth: 1, isInSlot: false });
+  const pieces = layout.held.map((held) => held.piece);
+  const isSamePlace = last?.x === stack.x && last.y === stack.y;
+  if (last !== undefined && isSamePlace && isSamePieces(last.pieces, pieces)) return last;
   // Outer blocks first, so the blocks inside them are drawn on top.
   const boxes = layout.boxes.toSorted((first, second) => first.depth - second.depth);
-  return { top: stack.top, x: stack.x, y: stack.y, ...size, boxes };
+  return { top: stack.top, x: stack.x, y: stack.y, ...size, boxes, pieces };
 }
