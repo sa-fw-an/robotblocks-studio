@@ -151,24 +151,24 @@ const PLANS: OutlinePlan[] = [
   {
     shape: 'command',
     bodyWidth: 100,
-    height: 31.5,
+    height: 32,
     sockets: [{ top: 0, kind: 'plain' }],
     mouths: [],
   },
   {
     shape: 'holder',
     bodyWidth: 100,
-    height: 115.5,
+    height: 149,
     sockets: [],
     mouths: [
-      { top: 31.5, bottom: 63 },
-      { top: 94.5, bottom: 126 },
+      { top: 32, bottom: 64 },
+      { top: 96, bottom: 128 },
     ],
   },
-  { shape: 'start', bodyWidth: 100, height: 80, sockets: [], mouths: [{ top: 40, bottom: 71.5 }] },
-  { shape: 'end', bodyWidth: 100, height: 37.5, sockets: [], mouths: [] },
-  { shape: 'value', bodyWidth: 80, height: 31.5, sockets: [{ top: 0, kind: 'round' }], mouths: [] },
-  { shape: 'yes-no', bodyWidth: 80, height: 31.5, sockets: [], mouths: [] },
+  { shape: 'start', bodyWidth: 100, height: 100, sockets: [], mouths: [{ top: 41, bottom: 73 }] },
+  { shape: 'end', bodyWidth: 100, height: 38, sockets: [], mouths: [] },
+  { shape: 'value', bodyWidth: 80, height: 32, sockets: [{ top: 0, kind: 'round' }], mouths: [] },
+  { shape: 'yes-no', bodyWidth: 80, height: 32, sockets: [], mouths: [] },
 ];
 
 test.each(PLANS)('the $shape outline matches its snapshot', (plan) => {

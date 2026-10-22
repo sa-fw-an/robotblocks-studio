@@ -56,7 +56,8 @@ function makeValueBox(
     parts.findText,
   );
   const textWidth = parts.measureText(shortText(fullText), BLOCK_FONT_SIZE);
-  const boxWidth = PLUG_WIDTH + Math.max(MIN_VALUE_BOX_WIDTH, textWidth + 2 * TEXT_PADDING);
+  const boxWidth =
+    PLUG_WIDTH + Math.ceil(Math.max(MIN_VALUE_BOX_WIDTH, textWidth + 2 * TEXT_PADDING));
   const shape = isRound ? 'yes-no' : 'value';
   const boxOutline = drawOutline({
     shape,
