@@ -6,6 +6,8 @@ import info from '../plugin';
 import { findStage } from '../stage-booking';
 import type { StageBlocksService } from '../stage-booking';
 
+const LIVE_RUN = { isHeadless: false };
+
 /** One `api.time.bookVisual` call: the run time and the change to show then. */
 type Booking = { at: number; show: () => void };
 
@@ -46,9 +48,9 @@ export async function startStageWorld(settings: Record<string, PlainValue> = {})
       for (const booking of bookings.splice(0)) booking.show();
     },
     playAgain: async (isHeadless = false) => {
-      await contents.run?.prepare?.(api);
+      await contents.run?.prepare?.(api, LIVE_RUN);
       contents.run?.reset?.(api, { isHeadless });
     },
-    clickStack: () => contents.run?.prepare?.(api),
+    clickStack: () => contents.run?.prepare?.(api, LIVE_RUN),
   };
 }

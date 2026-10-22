@@ -2,7 +2,7 @@ import { createEngine } from '@rbs/engine';
 import type { Engine, RunParts, WakeUpTimer } from '@rbs/engine';
 import { startPlugins } from '@rbs/kernel';
 import type { BaseParts, CatalogEntry, Kernel } from '@rbs/kernel';
-import type { Clock, PlainObject, PlainValue } from '@rbs/plugin-api';
+import type { Clock, PlainObject, PlainValue, Project } from '@rbs/plugin-api';
 import { createProgram, makeEmptyProject } from '@rbs/program';
 import type { Program, ProgramSetup } from '@rbs/program';
 import { readJoinedSetting } from './joined-settings';
@@ -44,6 +44,7 @@ export type Base = {
 type LateParts = {
   presetSettings: Readonly<Record<string, PlainObject>>;
   program?: Program;
+  programSetup?: ProgramSetup;
   engine?: Engine;
   providedClock?: Clock;
   findText?: (fullKey: string) => string;
@@ -52,6 +53,27 @@ type LateParts = {
 function joined<Part>(part: Part | undefined): Part {
   if (part === undefined) throw new Error('The base is still starting: wait until start is done');
   return part;
+}
+
+// A render gets its own copy of the project, which tells no one about its edits (06 §15).
+function makeThrowawayProgram(late: LateParts, project: Project): Program {
+  const setup = { ...joined(late.programSetup), send: () => undefined };
+  return createProgram(setup, structuredClone(project));
+}
+
+function makeForwardingEngine(late: LateParts): BaseParts['engine'] {
+  return {
+    trigger: (name, data, options) => {
+      joined(late.engine).trigger(name, data, options);
+    },
+    holdRunUntil: (ready) => joined(late.engine).holdRunUntil(ready),
+    renderHeadless: (project, options) =>
+      joined(late.engine).render(makeThrowawayProgram(late, project), options),
+    isRendering: () => late.engine?.isRendering() ?? false,
+    record: (name, runTime, data) => {
+      joined(late.engine).record({ name, runTime, data });
+    },
+  };
 }
 
 // Plugins start before the Program and Engine exist, so the Kernel gets parts that pass calls on later.
@@ -73,12 +95,7 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
       },
       findSlotValues: (slotType) => joined(late.program).findSlotValues(slotType),
     },
-    engine: {
-      trigger: (name, data, options) => {
-        joined(late.engine).trigger(name, data, options);
-      },
-      holdRunUntil: (ready) => joined(late.engine).holdRunUntil(ready),
-    },
+    engine: makeForwardingEngine(late),
     time: {
       now: () => joined(late.engine).time.now(),
       toClockTime: (runTime) => joined(late.engine).time.toClockTime(runTime),
@@ -172,6 +189,7 @@ async function rebuildLayers(layers: Layers, choice: PluginChoice): Promise<Base
   late.presetSettings = choice.presetSettings;
   const kernel = await layers.kernel.rebuild(choice.chosen);
   const programSetup = makeProgramSetup(kernel);
+  late.programSetup = programSetup;
   layers.program.changeSetup(programSetup);
   return joinEngine({ ...layers, kernel, programSetup });
 }
@@ -186,6 +204,7 @@ export async function startBase(setup: BaseSetup): Promise<Base> {
     reportError: setup.reportError,
   });
   const programSetup = makeProgramSetup(kernel);
+  late.programSetup = programSetup;
   const program = createProgram(programSetup, makeFirstProject());
   late.program = program;
   // The Engine ends threads whose block an edit step took away (06 §14). The listener stays across rebuilds.

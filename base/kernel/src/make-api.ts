@@ -1,4 +1,5 @@
 import type {
+  EngineApi,
   MessagesApi,
   PlainValue,
   PluginApi,
@@ -110,6 +111,20 @@ function makeMessages(plugin: LoadedPlugin, bus: MessageBus): MessagesApi {
   };
 }
 
+// A plugin records bookings only under its own names, like `sound.note` (07 §13.2).
+function makeEngine(plugin: LoadedPlugin, base: BaseParts): EngineApi {
+  const me = plugin.info.name;
+  return {
+    ...base.engine,
+    record(name, runTime, data) {
+      if (!isOwnedBy(name, me) || name === me) {
+        throw new Error(`${me} can't record "${name}": it isn't ${me}'s name`);
+      }
+      base.engine.record(name, runTime, data);
+    },
+  };
+}
+
 /** Makes the `api` object for one plugin. It knows who is calling, so it can check names (03 §4.3). */
 export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginApi {
   return {
@@ -119,7 +134,7 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
     // A plugin finds only its own words: the Kernel puts its name in front of the key (03 §4.3).
     text: { find: (key) => parts.base.findText(`${plugin.info.name}.${key}`) },
     program: parts.base.program,
-    engine: parts.base.engine,
+    engine: makeEngine(plugin, parts.base),
     time: parts.base.time,
     announce: (key, loudness) => {
       parts.base.announce(parts.base.findText(`${plugin.info.name}.${key}`), loudness);
