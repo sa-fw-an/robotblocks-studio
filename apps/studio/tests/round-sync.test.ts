@@ -8,6 +8,8 @@ import { makeTestPlugin, readTestFile } from './test-base';
 
 // Three voices, each singing the 14 notes of the round's first half.
 const NOTES_IN_ROUND = 3 * 14;
+// The real stage's edges, so no voice's lines fall off it (11 §5.2).
+const STAGE_EDGES = { left: -600, right: 600, top: 450, bottom: -450 };
 
 // The real turtle plugin, drawing on a fake stage that records each booking and its time (12 §7).
 async function runRound(stage: FakeStage) {
@@ -31,7 +33,7 @@ function sortedTimes(times: number[]): number[] {
 }
 
 test('golden song: a three-voice round where every voice is a turtle matches its trace', async () => {
-  const result = await runRound(makeFakeStage());
+  const result = await runRound(makeFakeStage(STAGE_EDGES));
 
   expect(result.errors).toEqual([]);
   expect(formatTrace(musicMessages(result.messages))).toBe(
@@ -40,7 +42,7 @@ test('golden song: a three-voice round where every voice is a turtle matches its
 });
 
 test('Drawing and notes line up (visual and sound bookings share the same times).', async () => {
-  const stage = makeFakeStage();
+  const stage = makeFakeStage(STAGE_EDGES);
 
   const { bookings } = await runRound(stage);
 
