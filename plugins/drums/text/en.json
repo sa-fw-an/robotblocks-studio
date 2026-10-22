@@ -1,4 +1,20 @@
 {
   "title": "Drums",
-  "description": "Drums and sound effects that play in time with the notes."
+  "description": "Drums and sound effects that play in time with the notes.",
+  "picker": {
+    "drums": "Drums",
+    "effects": "Sound effects"
+  },
+  "sounds": {
+    "kick": "kick drum",
+    "snare": "snare drum",
+    "tom": "tom tom",
+    "floor-tom": "floor tom",
+    "hi-hat": "hi hat",
+    "ride-bell": "ride bell",
+    "cow-bell": "cow bell",
+    "clang": "clang",
+    "bubbles": "bubbles",
+    "raindrop": "raindrop"
+  }
 }
