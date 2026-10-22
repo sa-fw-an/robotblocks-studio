@@ -64,15 +64,15 @@ test('beat factor is how many beats the note it is inside lasts; outside, the la
   expect(runBlock(beatFactor, makeFakeWorld())).toBe(0);
 });
 
-test('current meter is written like the meter setting', () => {
+test('current meter is written as v3 writes it: 4:4, 3:8, and beats per whole note for 3/8 beats', () => {
   const world = makeFakeWorld();
-  expect(runBlock(currentMeter, world)).toBe('4/4');
+  expect(runBlock(currentMeter, world)).toBe('4:4');
 
   runBlock(setMeter, world, { beats: 3, value: '1/8' });
-  expect(runBlock(currentMeter, world)).toBe('3/8');
+  expect(runBlock(currentMeter, world)).toBe('3:8');
 
   runBlock(setMeter, world, { beats: 2, value: '3/8' });
-  expect(runBlock(currentMeter, world)).toBe('2 × 3/8');
+  expect(runBlock(currentMeter, world)).toBe(`2:${String(8 / 3)}`);
 });
 
 test('free time runs the blocks inside as usual, each note at its exact time', () => {

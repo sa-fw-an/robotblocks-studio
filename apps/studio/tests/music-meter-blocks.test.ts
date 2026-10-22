@@ -119,7 +119,7 @@ test('golden timing: beat factor inside a 1/2 note is 2 beats, and the notes kee
   expect(printTimes(messages)).toEqual([0]);
 });
 
-test('golden timing: current meter reads 3/4 at the exact time after a note', async () => {
+test('golden timing: current meter reads 3:4 at the exact time after a note', async () => {
   const { messages } = await runStacks([
     [
       block('music.set-meter', { beats: 3, value: '1/4' }),
@@ -128,6 +128,17 @@ test('golden timing: current meter reads 3/4 at the exact time after a note', as
     ],
   ]);
 
-  expect(printedTexts(messages)).toEqual(['3/4']);
+  expect(printedTexts(messages)).toEqual(['3:4']);
   expect(printTimes(messages)).toEqual(exactStarts(['1/4', '1/4']).slice(1));
+});
+
+test('golden timing: notes played of 0 prints 0 after a note, as in v3', async () => {
+  const { messages } = await runStacks([
+    [
+      noteOf('1/4'),
+      withPlug(block('logic.print'), 'value', block('music.notes-played', { value: 0 })),
+    ],
+  ]);
+
+  expect(printedTexts(messages)).toEqual(['0']);
 });

@@ -859,7 +859,7 @@
   },
   "current-meter": {
     "label": "compás actual",
-    "help": "El compás de esta tortuga, como 4/4 o 3/4."
+    "help": "El compás de esta tortuga, escrito como lo escribe v3: 4:4 son 4 pulsos de una nota de 1/4."
   },
   "accent": {
     "label": "acento",
