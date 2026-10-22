@@ -40,6 +40,7 @@ export function StatusBar({ run, storage, pieces, parts }: StatusBarProps): Reac
   return (
     <footer
       className="rbs-status-bar"
+      data-rbs-target="status.bar"
       aria-label={findText('window.spaces.status')}
       data-space
       tabIndex={-1}

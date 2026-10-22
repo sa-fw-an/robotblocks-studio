@@ -23,6 +23,7 @@ function SidePanels({ pieces, parts, phoneStatusBar }: SidePanelsProps): ReactNo
     <aside
       id="rbs-side-panels"
       className="rbs-side-panels"
+      data-rbs-target="side.panels"
       aria-label={label}
       data-space
       tabIndex={-1}
@@ -61,6 +62,7 @@ export function WindowMiddle({
       <main
         id="rbs-workspace"
         className="rbs-workspace"
+        data-rbs-target="workspace"
         aria-label={findText('window.spaces.workspace')}
         data-space
         tabIndex={-1}
