@@ -7,6 +7,8 @@ import type { ProjectSource } from '../project-source';
 import type { AppStorage } from '../storage';
 import { listBaseSettings, readBaseSettings } from './base-settings';
 import type { BaseSettingValues } from './base-settings';
+import { useDrawingFrames } from './due-visuals';
+import type { DrawingEngine } from './due-visuals';
 import { listPieces } from './piece-order';
 import type { PieceParts } from './PieceView';
 import type { RunEngine, RunSource } from './run-source';
@@ -27,7 +29,8 @@ const PHONE_WIDTH_QUERY = '(max-width: 599px)';
 /** Everything the join hands the window: the base's parts, the words, and the editor's views. */
 export type AppWindowProps = {
   kernel: Pick<Kernel, 'registry' | 'apiFor' | 'plugins'>;
-  engine: RunEngine;
+  // The run controls drive it, and the window shows its booked drawings on every screen frame (07 §5).
+  engine: RunEngine & DrawingEngine;
   run: RunSource;
   project: ProjectSource;
   storage: AppStorage;
@@ -90,6 +93,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
   const isPhone = useMediaQuery(PHONE_WIDTH_QUERY);
   const settings = useBaseSettings(props);
   useWindowKeys(rootRef, props);
+  useDrawingFrames(props.engine);
   const parts: PieceParts = { kernel, findText };
 
   return (

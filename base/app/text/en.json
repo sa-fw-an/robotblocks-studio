@@ -181,7 +181,11 @@
       "newerPlugin": "This project uses a newer {plugin} plugin, so some blocks can't be used yet.",
       "upgradeFailed": "We couldn't update the {plugin} blocks, so they can't be used for now.",
       "missingAsset": "The file {name} is missing."
-    }
+    },
+    "stageFullScreen": "Full screen",
+    "stageLeaveFullScreen": "Leave full screen",
+    "stageHide": "Hide the stage",
+    "stageMoveHelp": "Arrow keys move the stage. Shift and arrow keys change its size."
   },
   "storage": {
     "myProjects": "My Projects",

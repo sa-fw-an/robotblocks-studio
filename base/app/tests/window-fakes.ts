@@ -2,6 +2,7 @@ import type { RunStatus } from '@rbs/engine';
 import type { PlainObject, PlainValue, Project, SentMessage } from '@rbs/plugin-api';
 import { makeEmptyProject } from '@rbs/program';
 import type { AppStorage, SaveState } from '../src/index';
+import type { DrawingEngine } from '../src/window/due-visuals';
 import type { RunEngine } from '../src/window/run-source';
 
 /** The base's messages without the Kernel: `on` to listen, `send` to deliver at once. */
@@ -19,17 +20,18 @@ export function makeFakeMessages() {
 
 type FakeMessages = ReturnType<typeof makeFakeMessages>;
 
-/** An Engine that only records calls and sends the run messages a real one would. */
+/** An Engine that only records calls, counts the times it was asked to show drawings, and sends the run messages a real one would. */
 export function makeFakeEngine(messages: FakeMessages) {
   let status: RunStatus = 'stopped';
   const calls: (string | number | undefined)[][] = [];
+  const drawings = { shown: 0 };
   function become(call: (string | number)[], next: RunStatus, message: string): Promise<void> {
     calls.push(call);
     status = next;
     messages.send(message);
     return Promise.resolve();
   }
-  const engine: RunEngine = {
+  const engine: RunEngine & DrawingEngine = {
     status: () => status,
     play: (seed) => become(['play', seed], 'running', 'run.started'),
     step: (seed) => become(['step', seed], 'paused', 'run.paused'),
@@ -46,13 +48,16 @@ export function makeFakeEngine(messages: FakeMessages) {
     setSlow: (seconds) => {
       calls.push(['setSlow', seconds]);
     },
+    showDueDrawings: () => {
+      drawings.shown += 1;
+    },
   };
   // A run that ends by itself: the Engine stops and sends `run.finished` (06 §3).
   function finish(): void {
     status = 'stopped';
     messages.send('run.finished');
   }
-  return { engine, calls, finish };
+  return { engine, calls, finish, drawings };
 }
 
 /** A project with one stack whose top block is `sea.start`, and any project settings. */

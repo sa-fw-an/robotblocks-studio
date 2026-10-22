@@ -15,8 +15,15 @@ type TabListProps = {
   label: string;
 };
 
-// Arrow keys move between tabs; Tab moves on to the shown piece (WAI-ARIA tabs pattern).
-function TabList({ pieces, chosen, choose, idStart, parts, label }: TabListProps): ReactNode {
+/** One tab per piece. Arrow keys move between tabs; Tab moves on to the shown piece (WAI-ARIA tabs pattern). */
+export function TabList({
+  pieces,
+  chosen,
+  choose,
+  idStart,
+  parts,
+  label,
+}: TabListProps): ReactNode {
   function moveWithArrows(event: KeyboardEvent): void {
     const step = ARROW_STEPS[event.key];
     if (step === undefined) return;

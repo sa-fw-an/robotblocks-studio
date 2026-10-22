@@ -108,14 +108,16 @@ export async function showWindow(options: WindowOptions = {}) {
   const program = makeProgram(kernel);
   const project = connectProgram(program, kernel.messages);
   const messages = makeFakeMessages();
-  const { engine, calls } = makeFakeEngine(messages);
+  const fakeEngine = makeFakeEngine(messages);
+  const { engine } = fakeEngine;
   const run = connectRun({
     engine,
     messages,
     readProject: () => program.read(),
     findBlock: (name) => kernel.registry.blocks.get(name),
   });
-  const { storage, written, sendSaveState } = makeFakeStorage(options.stored);
+  const fakeStorage = makeFakeStorage(options.stored);
+  const { storage } = fakeStorage;
   const userSettings = await loadUserSettings(storage);
   render(
     <AppWindow
@@ -135,5 +137,5 @@ export async function showWindow(options: WindowOptions = {}) {
       workspace={<Words text="workspace" />}
     />,
   );
-  return { kernel, program, project, calls, written, sendSaveState, userSettings };
+  return { kernel, program, project, userSettings, ...fakeEngine, ...fakeStorage };
 }
