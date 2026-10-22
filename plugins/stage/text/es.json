@@ -1,0 +1,88 @@
+{
+  "title": "Escenario",
+  "description": "El área de dibujo, su fondo, sus cuadrículas y los colores.",
+  "picture": "La imagen del escenario",
+  "palettes": {
+    "stage": "Escenario"
+  },
+  "settings": {
+    "keepDrawing": {
+      "label": "Conservar el dibujo cuando Reproducir empieza de nuevo"
+    },
+    "background": {
+      "label": "Fondo inicial",
+      "white": "Blanco",
+      "grey": "Gris",
+      "black": "Negro",
+      "red": "Rojo",
+      "orange": "Naranja",
+      "yellow": "Amarillo",
+      "green": "Verde",
+      "blue": "Azul",
+      "purple": "Morado"
+    }
+  },
+  "picker": {
+    "label": "Color",
+    "hue": "tono",
+    "shade": "claridad",
+    "grey": "gris",
+    "swatch": "El color que elegiste",
+    "colors": {
+      "red": "rojo",
+      "orange": "naranja",
+      "yellow": "amarillo",
+      "green": "verde",
+      "blue": "azul",
+      "purple": "morado"
+    }
+  },
+  "errors": {
+    "notAColor": "Eso no es un color. Usa un número para el tono, o un texto como #ff0000.",
+    "noSuchGrid": "No hay ninguna cuadrícula llamada '{grid}'."
+  },
+  "set-background": {
+    "label": "fondo",
+    "slots": { "color": "color" },
+    "help": "Llena el escenario detrás del dibujo con un color."
+  },
+  "show-grid": {
+    "label": "mostrar cuadrícula",
+    "slots": { "grid": "cuadrícula" },
+    "help": "Muestra una cuadrícula detrás del dibujo, para ayudarte a colocar las cosas. Elige ninguna para ocultarla.",
+    "options": {
+      "none": "ninguna",
+      "cartesian": "cartesiana",
+      "polar": "polar"
+    }
+  },
+  "scroll": {
+    "label": "desplazar",
+    "slots": { "x": "x", "y": "y" },
+    "help": "Mueve la vista por el escenario en x y en y, para que veas otra parte del dibujo."
+  },
+  "left": {
+    "label": "izquierda",
+    "help": "La x del borde izquierdo del escenario."
+  },
+  "right": {
+    "label": "derecha",
+    "help": "La x del borde derecho del escenario."
+  },
+  "top": {
+    "label": "arriba",
+    "help": "La y del borde de arriba del escenario."
+  },
+  "bottom": {
+    "label": "abajo",
+    "help": "La y del borde de abajo del escenario."
+  },
+  "width": {
+    "label": "ancho",
+    "help": "Qué tan ancho es el escenario, del borde izquierdo al borde derecho."
+  },
+  "height": {
+    "label": "alto",
+    "help": "Qué tan alto es el escenario, del borde de abajo al borde de arriba."
+  }
+}
