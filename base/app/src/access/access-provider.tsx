@@ -32,7 +32,12 @@ function makeState(parts: AccessParts, project: Project, moveStore: MoveStore): 
     places,
     moveStore,
     tree: { project, places, findBlock },
-    reading: { project, findText: parts.findText, lookUp: parts.lookUp },
+    reading: {
+      project,
+      findText: parts.findText,
+      lookUp: parts.lookUp,
+      findSlotType: parts.findSlotType,
+    },
   };
 }
 
