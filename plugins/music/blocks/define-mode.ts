@@ -1,6 +1,6 @@
 import { defineBlock, makeFraction } from '@rbs/plugin-api';
 import musicMemory from '../memory';
-import { startNote } from '../play-note';
+import { emptyNote } from '../play-note';
 import { withinOctave } from '../scales';
 
 // Semitones above the first pitch, in order, each once: C4, D4, E4 and C5 make 0, 2, 4.
@@ -21,7 +21,7 @@ export default defineBlock({
     const thread = ctx.memory(musicMemory);
     const outer = { building: thread.building, definingMode: thread.definingMode };
     const collected: number[] = [];
-    thread.building = startNote(thread, makeFraction(0, 1));
+    thread.building = emptyNote(makeFraction(0, 1));
     thread.definingMode = collected;
     const signal = yield* ctx.runMouth('do');
     thread.building = outer.building;
