@@ -34,6 +34,7 @@ import numberToOctaveBlock from './blocks/number-to-octave';
 import yToPitchBlock from './blocks/y-to-pitch';
 import pitchToHertzBlock from './blocks/pitch-to-hertz';
 import deltaPitchBlock from './blocks/delta-pitch';
+import scalarDeltaPitchBlock from './blocks/scalar-delta-pitch';
 import consonantStepUpBlock from './blocks/consonant-step-up';
 import consonantStepDownBlock from './blocks/consonant-step-down';
 import setKeyBlock from './blocks/set-key';
@@ -142,6 +143,7 @@ export default definePlugin({
     yToPitchBlock,
     pitchToHertzBlock,
     deltaPitchBlock,
+    scalarDeltaPitchBlock,
     consonantStepUpBlock,
     consonantStepDownBlock,
     setKeyBlock,

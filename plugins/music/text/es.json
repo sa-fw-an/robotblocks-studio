@@ -930,5 +930,9 @@
       "value": "figura"
     },
     "help": "Toca tantas notas en sol 4 en el tiempo de una figura: 3 en un 1/2 hacen tresillos."
+  },
+  "scalar-delta-pitch": {
+    "label": "cambio escalar de altura",
+    "help": "Cuántos pasos de la escala se movió la última nota desde la anterior, menos de 0 si baja."
   }
 }
