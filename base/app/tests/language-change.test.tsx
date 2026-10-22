@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
-import { act, cleanup, within } from '@testing-library/react';
+import { act, cleanup } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { deleteBlocks } from '../src/editor/block-actions';
 import { makeToyProject } from './editor-test-base';
-import { findBlock, mountEditor } from './editor-mount';
+import { descriptionOf, findBlock, mountEditor } from './editor-mount';
 
 afterEach(cleanup);
 
@@ -26,7 +26,7 @@ test('an error on a block is shown in the new language after the language change
 
   mounted.changeWords(PSEUDO_WORDS);
 
-  expect(within(findBlock('step 1')).getByRole('alert').textContent).toBe('Too far, friend.');
+  expect(descriptionOf(findBlock('step 1'))).toBe('Too far, friend.');
 });
 
 test('the trash, zoom and run feedback stay when the language changes', async () => {

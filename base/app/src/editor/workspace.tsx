@@ -5,6 +5,7 @@ import { useStore } from 'zustand';
 import { useKeyboardMove, useWorkspaceTree } from '../access/access-hooks';
 import { useScreenFrames } from '../screen-frames';
 import type { Spot } from '../spots';
+import { useAnnounceFailures } from './announce-failures';
 import { listMisplacedBlocks } from './belongs-inside';
 import type { BlockEditor } from './block-editor';
 import { makeBlockActions } from './block-press';
@@ -192,6 +193,7 @@ function World(props: { editor: BlockEditor; project: Project }) {
   const running = useRunningByStack(editor, stackOf);
   const status = useWorkspaceStatus(editor, project, drag);
   const actions = useMemo(() => makeBlockActions(editor, project), [editor, project]);
+  useAnnounceFailures(editor);
   const area = findDrawnArea(camera, size);
   const slotTarget = preview?.spot.kind === 'slot' ? preview.spot : undefined;
   const transform = `translate(${camera.x}px, ${camera.y}px) scale(${camera.zoom})`;

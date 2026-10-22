@@ -1,0 +1,28 @@
+/** One group of shortcuts: its name and its rows, as names under `window.shortcuts` in the text files. */
+export type ShortcutGroup = { name: string; rows: readonly string[] };
+
+/** The app's one list of keyboard shortcuts, for Keyboard shortcuts in the app menu (09 §7.1, 08 §13.3). */
+export const SHORTCUT_GROUPS: readonly ShortcutGroup[] = [
+  { name: 'app', rows: ['playOrStop', 'play', 'escape', 'undo', 'redo', 'spaces', 'help'] },
+  {
+    name: 'editor',
+    rows: [
+      'upDown',
+      'inside',
+      'outside',
+      'homeEnd',
+      'stacks',
+      'enter',
+      'run',
+      'delete',
+      'menu',
+      'palettes',
+      'search',
+      'pan',
+      'clipboard',
+      'zoom',
+      'fitAll',
+    ],
+  },
+  { name: 'moving', rows: ['chooseSpot', 'drop', 'cancel'] },
+];

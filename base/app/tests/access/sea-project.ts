@@ -13,6 +13,12 @@ function giveZero(): Value {
   return 0;
 }
 
+// A shell is kept as its kind, like `{ kind: 'conch' }`, and read out as "conch shell".
+function shellToText(value: PlainValue): string {
+  const kind = typeof value === 'object' && value !== null && 'kind' in value ? value.kind : '';
+  return typeof kind === 'string' ? `${kind} shell` : 'shell';
+}
+
 // One block of each kind the keyboard and screen reader treat differently.
 const SEA_BLOCKS: PluginContents = {
   blocks: [
@@ -46,7 +52,24 @@ const SEA_BLOCKS: PluginContents = {
       gives: 'number',
       run: giveZero,
     }),
+    defineBlock({
+      name: 'collect',
+      palette: 'waves',
+      shape: 'command',
+      slots: { shell: { type: 'sea.shell', default: { kind: 'conch' } } },
+    }),
+    defineBlock({
+      name: 'pearl',
+      palette: 'waves',
+      shape: 'value',
+      gives: 'sea.shell',
+      run: giveZero,
+    }),
   ],
+  slotTypes: [
+    { name: 'shell', holds: 'sea.shell', toText: shellToText, fromText: () => undefined },
+  ],
+  valueTypes: [{ name: 'shell', toText: shellToText }],
   palettes: [{ name: 'waves', color: 'waves' }],
   colors: { waves: 'blue' },
 };
@@ -62,6 +85,8 @@ const SEA_WORDS = {
     mouths: { then: 'then', else: 'else' },
   },
   depth: { label: 'depth', help: '' },
+  collect: { label: 'collect', help: '', slots: { shell: 'shell' } },
+  pearl: { label: 'pearl', help: '' },
 };
 
 /** English words: the base's own text plus the sea plugin's. */
@@ -110,5 +135,10 @@ export async function startSeaProject(
 }
 
 export function readSea(sea: Sea): Reading {
-  return { project: sea.program.read(), findText: sea.findText, lookUp: sea.lookUp };
+  return {
+    project: sea.program.read(),
+    findText: sea.findText,
+    lookUp: sea.lookUp,
+    findSlotType: (fullName) => sea.kernel.registry.slotTypes.get(fullName),
+  };
 }

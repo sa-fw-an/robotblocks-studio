@@ -87,6 +87,17 @@ test('F6 moves to the next space and Shift+F6 to the one before', async () => {
   expect(document.activeElement).toBe(screen.getByRole('region', { name: 'Palettes' }));
 });
 
+test('arriving in the workspace with F6 says how many blocks it holds', async () => {
+  const { announcer } = await showWindowWithStart();
+  screen.getByRole('region', { name: 'Palettes' }).focus();
+
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'F6' });
+  await act(() => Promise.resolve());
+
+  expect(document.activeElement).toBe(screen.getByRole('main', { name: 'Workspace' }));
+  expect(announcer.read().polite).toBe('Workspace, 1 block');
+});
+
 test('F6 goes in the order toolbar, palettes, workspace, stage, panels, status, then round again', async () => {
   await showWindowWithStart();
   const names: (string | null)[] = [];

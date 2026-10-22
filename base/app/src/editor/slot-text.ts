@@ -12,12 +12,16 @@ export function slotValueText(
   findSlotType: FindSlotType,
   findText: FindText,
 ): string {
+  if (value !== null && typeof value === 'object' && 'asset' in value) {
+    return findText('editor.file');
+  }
+  // A plugin's slot type words every value it holds, text too, like `sound.piano` as "piano" (04 §5.2).
+  const plugin = findSlotType(slotType);
+  if (plugin !== undefined) return plugin.toText(value);
   if (typeof value === 'boolean') return findText(value ? 'editor.yes' : 'editor.no');
   if (typeof value === 'string' || typeof value === 'number') return String(value);
   if (value === null) return '';
-  if ('asset' in value) return findText('editor.file');
-  const plugin = findSlotType(slotType);
-  return plugin === undefined ? JSON.stringify(value) : plugin.toText(value);
+  return JSON.stringify(value);
 }
 
 /** The words cut to fit the slot, with "…" when they are longer (08 §4.2). */

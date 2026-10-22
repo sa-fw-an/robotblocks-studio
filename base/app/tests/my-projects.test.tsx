@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, expect, test } from 'vitest';
 import type { OpenProblem } from '@rbs/program';
 import english from '../text/en.json' with { type: 'json' };
-import { makeFindText } from '../src/index';
+import { makeAnnouncer, makeFindText } from '../src/index';
 import { MyProjects } from '../src/storage/index';
 import { startStorage } from './storage-base';
 import { makeHugeLookingBackup } from './zip-sizes';
@@ -18,15 +18,17 @@ async function showMyProjects() {
   const started = await startStorage();
   await started.storage.openLastProject();
   const reports: OpenProblem[][] = [];
+  const announcer = makeAnnouncer();
   render(
     <MyProjects
       storage={started.storage}
       findText={findText}
+      announcer={announcer}
       onOpened={(problems) => reports.push(problems)}
     />,
   );
   await screen.findByText('Untitled');
-  return { ...started, reports };
+  return { ...started, reports, announcer };
 }
 
 test('My Projects lists the stored projects, with Untitled for an empty title', async () => {
@@ -102,6 +104,18 @@ test('a file that is not a project shows a plain message', async () => {
   fireEvent.change(screen.getByLabelText('Open a file…'), { target: { files: [notAProject] } });
 
   expect(await screen.findByText("This isn't a RobotBlocks project.")).toBeDefined();
+});
+
+test('a file problem is said through the one announcer, with no live region of its own', async () => {
+  const { announcer } = await showMyProjects();
+  const notAProject = new File([new Uint8Array([0xff, 0xfe])], 'photo.rbs');
+
+  fireEvent.change(screen.getByLabelText('Open a file…'), { target: { files: [notAProject] } });
+
+  await waitFor(() => {
+    expect(announcer.read().assertive).toBe("This isn't a RobotBlocks project.");
+  });
+  expect(screen.queryByRole('alert')).toBeNull();
 });
 
 test('a backup that is too big shows a plain message', async () => {

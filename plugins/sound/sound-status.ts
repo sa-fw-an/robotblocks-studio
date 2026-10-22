@@ -29,6 +29,7 @@ function hintFor(facts: StatusFacts): SoundHint {
 export function startSoundStatus(api: PluginApi, output: SoundOutput): void {
   const listeners = new Set<() => void>();
   const facts: StatusFacts = { isLoading: false, isOn: output.isUnlocked(), wasOn: false };
+  let saidHint = hintFor(facts);
   const status = {
     facts,
     hint: () => hintFor(facts),
@@ -37,6 +38,10 @@ export function startSoundStatus(api: PluginApi, output: SoundOutput): void {
       return () => listeners.delete(listener);
     },
     tell() {
+      // A new hint is said once through the app's one announcer, so the status bar needs no live region (09 §13.1).
+      const hint = hintFor(facts);
+      if (hint !== saidHint && hint !== 'none') api.announce(`hints.${hint}`);
+      saidHint = hint;
       for (const listener of listeners) listener();
     },
   };

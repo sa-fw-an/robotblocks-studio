@@ -45,6 +45,24 @@ test('an empty text slot is read as empty', async () => {
   expect(describeSlot({ ...reading, project }, 'a1', 'far')).toBe('how far: empty');
 });
 
+test('a plugin slot value is read in the words its slot type gives', async () => {
+  const { reading } = await readSeaProject();
+  const project = structuredClone(reading.project);
+  project.blocks.a1 = { name: 'sea.collect', slots: { shell: { kind: 'conch' } } };
+
+  expect(nameBlock({ ...reading, project }, 'a1')).toBe('collect conch shell');
+  expect(describeSlot({ ...reading, project }, 'a1', 'shell')).toBe('shell: conch shell');
+});
+
+test('a Value of a plugin type says the type by its short name', async () => {
+  const { reading } = await readSeaProject();
+  const project = structuredClone(reading.project);
+  project.blocks.v1 = { name: 'sea.pearl' };
+  const places = mapPlaces(project, (fullName) => reading.lookUp(fullName)?.definition);
+
+  expect(describe({ ...reading, project }, places, 'v1')).toMatch(/^pearl, value, shell,/);
+});
+
 test('a block label says its name, shape, holder and place in its row', async () => {
   const { reading, places } = await readSeaProject();
 

@@ -2,10 +2,12 @@ import type { BlockId, Project } from '@rbs/plugin-api';
 import { createStore } from 'zustand/vanilla';
 import type { StoreApi } from 'zustand/vanilla';
 import type { EditorViewStore } from '../editor-view';
+import type { FindSlotType } from '../editor/value-fit';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import type { Spot } from '../spots';
 import type { Announcer } from './announcer';
+import { mapPlaces, sortStacks } from './block-places';
 import type { BlockPlace } from './block-places';
 import type { BlockTree } from './block-tree';
 import type { LookUp, Reading } from './block-words';
@@ -17,6 +19,7 @@ export type AccessParts = {
   view: EditorViewStore;
   findText: FindText;
   lookUp: LookUp;
+  findSlotType: FindSlotType;
   rules: EditRules;
   actions: EditorActions;
   announcer: Announcer;
@@ -41,4 +44,31 @@ export type AccessState = AccessParts & {
 
 export function makeMoveStore(): MoveStore {
   return createStore<{ move: KeyboardMove | undefined }>()(() => ({ move: undefined }));
+}
+
+/** The parts with the project as it is now: its places, tree and words (see `AccessState`). */
+export function makeAccessState(
+  parts: AccessParts,
+  project: Project,
+  moveStore: MoveStore,
+): AccessState {
+  const findBlock = (fullName: string) => parts.lookUp(fullName)?.definition;
+  const places = mapPlaces(project, findBlock);
+  const stackNumbers = new Map(
+    sortStacks(project.stacks).map((stack, index) => [stack.top, index + 1]),
+  );
+  return {
+    ...parts,
+    project,
+    places,
+    stackNumbers,
+    moveStore,
+    tree: { project, places, findBlock },
+    reading: {
+      project,
+      findText: parts.findText,
+      lookUp: parts.lookUp,
+      findSlotType: parts.findSlotType,
+    },
+  };
 }

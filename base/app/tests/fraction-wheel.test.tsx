@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { FractionWheel } from '../src/pickers/fraction-wheel';
-import { renderPicker } from './picker-setup';
+import { renderPicker, shownProblem } from './picker-setup';
 
 afterEach(cleanup);
 
@@ -66,6 +66,6 @@ test('a whole fraction is committed as a number', () => {
 test('a fraction that breaks the more-than rule is refused', () => {
   const calls = renderPicker(FractionWheel, { value: '1/4', rules: { more: 0 } });
   typeAndPressOk('0/4');
-  expect(screen.getByRole('alert').textContent).toBe('Pick a number more than 0.');
+  expect(shownProblem().textContent).toBe('Pick a number more than 0.');
   expect(calls.commits).toEqual([]);
 });

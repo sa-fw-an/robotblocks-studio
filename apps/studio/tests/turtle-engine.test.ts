@@ -86,6 +86,7 @@ async function startTurtles(
     timer: clock,
     presetSettings: {},
     readUserValues: () => ({}),
+    announce: () => undefined,
     reportError: (error) => {
       throw error;
     },

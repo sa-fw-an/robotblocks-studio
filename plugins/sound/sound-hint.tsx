@@ -8,5 +8,5 @@ export function SoundHint({ api }: PieceProps): ReactNode {
   const status = findSoundStatus(api);
   const hint = useSyncExternalStore(status.subscribe, status.hint);
   if (hint === 'none') return null;
-  return <span role="status">{api.text.find(`hints.${hint}`)}</span>;
+  return <span>{api.text.find(`hints.${hint}`)}</span>;
 }

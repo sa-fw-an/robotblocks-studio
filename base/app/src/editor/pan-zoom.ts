@@ -99,13 +99,27 @@ export function turnWheel(editor: BlockEditor, event: WheelEvent): void {
   });
 }
 
-/** The zoom buttons zoom around the middle of the workspace (08 §7). */
-export function zoomStep(editor: BlockEditor, isIn: boolean): void {
+function zoomAroundMiddle(editor: BlockEditor, zoom: number): void {
   const rect = editor.elements.workspace?.getBoundingClientRect();
   const middle = { x: (rect?.width ?? 0) / 2, y: (rect?.height ?? 0) / 2 };
+  setCamera(editor, zoomAround(editor.workspace.getState().camera, middle, zoom));
+}
+
+/** The zoom buttons and keys zoom around the middle of the workspace (08 §7). */
+export function zoomStep(editor: BlockEditor, isIn: boolean): void {
   const camera = editor.workspace.getState().camera;
-  const zoom = isIn ? camera.zoom * BUTTON_ZOOM_STEP : camera.zoom / BUTTON_ZOOM_STEP;
-  setCamera(editor, zoomAround(camera, middle, zoom));
+  zoomAroundMiddle(editor, isIn ? camera.zoom * BUTTON_ZOOM_STEP : camera.zoom / BUTTON_ZOOM_STEP);
+}
+
+/** Back to 100%, around the middle. 100% is larger when the block size setting is (08 §7, §13.2). */
+export function resetZoom(editor: BlockEditor): void {
+  zoomAroundMiddle(editor, editor.workspace.getState().blockScale);
+}
+
+/** Moves the view by screen px, keeping the zoom and the keyboard focus (08 §13.3 "Alt + arrows"). */
+export function panView(editor: BlockEditor, moved: Position): void {
+  const camera = editor.workspace.getState().camera;
+  setCamera(editor, { ...camera, x: camera.x + moved.x, y: camera.y + moved.y });
 }
 
 /** Home fits all blocks on screen, never zooming out past 25%. An empty project goes back to the start at 100% (08 §7). */

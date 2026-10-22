@@ -1,0 +1,96 @@
+// @vitest-environment happy-dom
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, expect, test } from 'vitest';
+import { makeToyProject } from './editor-test-base';
+import { findBlock, mountEditor } from './editor-mount';
+import type { MountedEditor } from './editor-mount';
+
+afterEach(cleanup);
+
+// start → [a1, a2]
+const project = makeToyProject(
+  {
+    go: { name: 'toy.start', inside: { do: 'a1' } },
+    a1: { name: 'toy.step', slots: { far: 1 }, next: 'a2' },
+    a2: { name: 'toy.say', slots: { words: 'hi' } },
+  },
+  [{ top: 'go', x: 0, y: 0 }],
+);
+
+async function mountWithFocusOn(name: string): Promise<MountedEditor> {
+  const mounted = await mountEditor(project);
+  act(() => {
+    findBlock(name).focus();
+  });
+  return mounted;
+}
+
+// Announcements and pastes arrive a moment after the key.
+async function settle(): Promise<void> {
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
+}
+
+function blockNames(mounted: MountedEditor): string[] {
+  return Object.values(mounted.source.read().blocks).map((block) => block.name);
+}
+
+test('? on a focused block opens its help, which takes focus', async () => {
+  await mountWithFocusOn('say hi');
+
+  await userEvent.setup().keyboard('?');
+
+  const help = screen.getByRole('dialog', { name: 'Help' });
+  expect(help.textContent).toContain('Says words.');
+  expect(help.contains(document.activeElement)).toBe(true);
+});
+
+test('Escape closes the help, is marked as used, and focus goes back to the block', async () => {
+  await mountWithFocusOn('say hi');
+  await userEvent.setup().keyboard('?');
+
+  const wasLeftForOthers = fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+
+  expect(wasLeftForOthers).toBe(false);
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(document.activeElement).toBe(findBlock('say hi'));
+});
+
+test('Ctrl X cuts the block and the blocks below it, as one edit step, and says so', async () => {
+  const mounted = await mountWithFocusOn('step 1');
+
+  await userEvent.setup().keyboard('{Control>}x{/Control}');
+  await settle();
+
+  expect(blockNames(mounted)).toEqual(['toy.start']);
+  expect(mounted.announcer.read().polite).toBe('Cut step 1');
+  expect(document.activeElement).toBe(findBlock('start'));
+  mounted.source.undo();
+  expect(blockNames(mounted)).toHaveLength(3);
+});
+
+test('what Ctrl X cut comes back with Ctrl V', async () => {
+  const mounted = await mountWithFocusOn('step 1');
+  const user = userEvent.setup();
+
+  await user.keyboard('{Control>}x{/Control}');
+  await user.keyboard('{Control>}v{/Control}');
+  await settle();
+
+  expect(blockNames(mounted).sort()).toEqual(['toy.say', 'toy.start', 'toy.step']);
+});
+
+test('Ctrl D duplicates the block and goes straight into move mode; Enter drops the copy', async () => {
+  const mounted = await mountWithFocusOn('say hi');
+  const user = userEvent.setup();
+
+  await user.keyboard('{Control>}d{/Control}');
+  await settle();
+  expect(mounted.announcer.read().polite).toMatch(/^Moving say hi\./);
+  await user.keyboard('{Enter}');
+
+  expect(blockNames(mounted).filter((name) => name === 'toy.say')).toHaveLength(2);
+  expect(mounted.source.read().stacks).toHaveLength(1);
+});
