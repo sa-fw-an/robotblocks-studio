@@ -32,6 +32,7 @@ import crescendoBlock from './blocks/crescendo';
 import setMasterVolumeBlock from './blocks/set-master-volume';
 import colors from './colors';
 import memory from './memory';
+import { makeMusicService } from './music-service';
 import { MUSIC_SETTINGS } from './settings';
 import { noteValueSlotType } from './slots/note-value';
 import { pitchSlotType, pitchValueType } from './slots/pitch';
@@ -86,4 +87,7 @@ export default definePlugin({
   memory,
   messages: ['notePlayed', 'tempoChanged', 'meterChanged'],
   settings: MUSIC_SETTINGS,
+  start(api) {
+    api.services.provide('music', makeMusicService(api));
+  },
 });
