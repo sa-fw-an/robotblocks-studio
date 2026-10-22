@@ -1,0 +1,26 @@
+/* The play-only page keeps the browser's own colours; it needs only a calm column (05 §11.4). */
+body {
+  margin: 0;
+  font-family: sans-serif;
+}
+
+.rbs-player {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.rbs-player h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.rbs-player button {
+  align-self: flex-start;
+  min-width: 96px;
+  min-height: 44px;
+  font: inherit;
+}
