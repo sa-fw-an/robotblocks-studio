@@ -41,6 +41,7 @@ const NO_API: PluginApi = {
     bookVisual: notInThisTest,
   },
   tools: { open: notInThisTest },
+  assets: { store: notInThisTest, read: notInThisTest },
 };
 
 type GivenProps = Partial<

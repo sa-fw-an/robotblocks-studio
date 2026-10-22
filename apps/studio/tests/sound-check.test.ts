@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import type { NoteBooking } from '../../../plugins/sound/services';
 import { catalog } from '../src/catalog';
 import { beepPlugin } from '../src/sound-check/beep-plugin';
-import { startBase } from '../src/start-base';
+import { NO_ASSETS, startBase } from '../src/start-base';
 import { makeTestPlugin, openProject, readTestFile } from './test-base';
 
 // A stand-in for the sound plugin that writes down what was booked, so tests make no sound.
@@ -32,6 +32,7 @@ test('the sound check books a steady beat from two threads at exact run times', 
     clock,
     timer: clock,
     announce: () => undefined,
+    assets: NO_ASSETS,
     reportError: (error) => {
       throw error;
     },

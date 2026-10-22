@@ -1,3 +1,4 @@
+export { makeAssetStore } from './asset-store';
 export { openBrowserDatabase } from './browser-database';
 export { storageName } from './database';
 export type { Database, StoreName, Write } from './database';

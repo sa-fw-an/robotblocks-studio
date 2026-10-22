@@ -8,7 +8,7 @@ import type { HitBooking, NoteBooking, SoundService } from '../../../plugins/sou
 import { drawingsOn, makeFakeStage } from '../../../plugins/turtle/tests/fake-stage';
 import type { FakeStage } from '../../../plugins/turtle/tests/fake-stage';
 import { catalog } from '../src/catalog';
-import { startBase } from '../src/start-base';
+import { NO_ASSETS, startBase } from '../src/start-base';
 import { makeTestPlugin } from './test-base';
 
 // About 20 seconds of each example is enough to hear its notes and see it draw.
@@ -100,6 +100,7 @@ export async function runExample(fileText: string): Promise<ExampleRun> {
     presetSettings: {},
     readUserValues: () => ({}),
     announce: () => undefined,
+    assets: NO_ASSETS,
     reportError: (error) => {
       throw error;
     },

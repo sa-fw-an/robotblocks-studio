@@ -2,7 +2,7 @@ import { baseClock } from '@rbs/engine';
 import type { PlainValue } from '@rbs/plugin-api';
 import { ProjectFileError } from '@rbs/program';
 import { catalog } from '../catalog';
-import { startBase } from '../start-base';
+import { NO_ASSETS, startBase } from '../start-base';
 import type { Base } from '../start-base';
 import { addButton, addElement } from '../page-elements';
 import { makeWorkerTimer } from '../wake-up-timer';
@@ -99,6 +99,7 @@ async function startPage(): Promise<void> {
     timer: makeWorkerTimer(),
     // This test page has no live regions, so what plugins announce goes nowhere.
     announce: () => undefined,
+    assets: NO_ASSETS,
     reportError: (error) => {
       window.reportError(error);
     },

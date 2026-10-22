@@ -13,6 +13,7 @@ import {
 } from '@rbs/app';
 import type { Announcer } from '@rbs/app';
 import {
+  makeAssetStore,
   openBrowserDatabase,
   readUserSettings,
   startProjectStorage,
@@ -155,6 +156,7 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
       showHiddenTabVisuals(started.parts);
     }),
     announce: announcer.announce,
+    assets: makeAssetStore(database),
     reportError: (error) => {
       window.reportError(error);
     },

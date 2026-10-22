@@ -1,4 +1,5 @@
 export type { EngineApi, PluginApi, ProgramApi } from './api';
+export type { AddedFile, AssetsApi } from './assets';
 export { START_MOUTH, defineBlock, mouthsOf } from './blocks';
 export type {
   BlockDefinition,

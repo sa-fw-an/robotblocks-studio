@@ -2,7 +2,7 @@ import { createTestClock, runHeadless } from '@rbs/engine';
 import type { CatalogEntry } from '@rbs/kernel';
 import type { HitBooking, NoteBooking, SoundService } from '../../../plugins/sound/services';
 import { catalog } from '../src/catalog';
-import { startBase } from '../src/start-base';
+import { NO_ASSETS, startBase } from '../src/start-base';
 import { makeTestPlugin, openProject, readTestFile } from './test-base';
 
 // Ten minutes and a little more, so a 10-minute song is never cut short (06 §16).
@@ -50,6 +50,7 @@ export async function runMusicText(projectText: string, extraPlugins: CatalogEnt
     presetSettings: {},
     readUserValues: () => ({}),
     announce: () => undefined,
+    assets: NO_ASSETS,
     reportError: (error) => {
       throw error;
     },
