@@ -1,0 +1,21 @@
+import { expect, test } from 'vitest';
+import type { SlotTypeDefinition } from '@rbs/plugin-api';
+import { slotValueText } from '../src/editor/slot-text';
+
+const SHELL: SlotTypeDefinition = {
+  name: 'shell',
+  holds: 'text',
+  toText: (value) => (typeof value === 'string' ? value.replace('sea.', '') : ''),
+  fromText: (text) => text,
+};
+
+const findSlotType = (fullName: string) => (fullName === 'sea.shell' ? SHELL : undefined);
+const findText = (key: string) => key;
+
+test("a plugin slot type's text value is drawn in that slot type's words", () => {
+  expect(slotValueText('sea.conch', 'sea.shell', findSlotType, findText)).toBe('conch');
+});
+
+test('a base slot type draws text as it is', () => {
+  expect(slotValueText('sea.conch', 'text', findSlotType, findText)).toBe('sea.conch');
+});
