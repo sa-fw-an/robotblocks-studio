@@ -32,7 +32,20 @@ test('pitch names are read in any case, with sharps and flats as # b ♯ ♭', (
   expect(readPitchName('bb')).toEqual({ base: 'B', accidental: -1 });
   expect(readPitchName('G##')).toEqual({ base: 'G', accidental: 2 });
   expect(readPitchName('sol###')).toBeUndefined();
-  expect(readPitchName('pa')).toBeUndefined();
+  expect(readPitchName('xyz')).toBeUndefined();
+});
+
+test('v3 double sharps and flats are read too: x, * and 𝄪, and 𝄫', () => {
+  expect(readPitchName('Cx')).toEqual({ base: 'C', accidental: 2 });
+  expect(readPitchName('sol*')).toEqual({ base: 'sol', accidental: 2 });
+  expect(readPitchName('F𝄪')).toEqual({ base: 'F', accidental: 2 });
+  expect(readPitchName('B𝄫')).toEqual({ base: 'B', accidental: -2 });
+});
+
+test('East Indian names are read as their solfège, as v3 keeps them: pa is sol, dha♭ is la♭', () => {
+  expect(readPitchName('pa')).toEqual({ base: 'sol', accidental: 0 });
+  expect(readPitchName('dha♭')).toEqual({ base: 'la', accidental: -1 });
+  expect(readPitchText('sa 5')).toEqual({ name: 'do', octave: 5 });
 });
 
 test('a pitch is saved in one fixed form and shown with ♯ and ♭', () => {

@@ -103,9 +103,10 @@
     },
     "pitch-names": {
       "label": "Nombres de las notas",
-      "help": "Muestra las notas en solfeo (do, re, mi) o con letras (C, D, E).",
+      "help": "Muestra las alturas como solfeo (do, re, mi), letras (C, D, E) o nombres indios orientales (sa, re, ga).",
       "solfege": "Solfeo",
-      "letters": "Letras"
+      "letters": "Letras",
+      "east-indian": "indio oriental (sa, re, ga)"
     },
     "a4": {
       "label": "Afinación del La4",
