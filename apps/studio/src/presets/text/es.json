@@ -11,6 +11,10 @@
     "name": "Arte",
     "about": "Para dibujar y para matemáticas, sin sonido."
   },
+  "studio": {
+    "name": "Estudio",
+    "about": "Para quien ya tiene experiencia: todos los complementos, herramientas y exportaciones."
+  },
   "custom": {
     "about": "Abierto desde un archivo de perfil."
   }

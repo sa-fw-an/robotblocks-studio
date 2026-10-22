@@ -9,7 +9,7 @@ const presetFiles = import.meta.glob<string>('../../../../presets/*.json', {
 });
 
 // The order the preset cards show in (09 §5.1).
-const SHIPPED_ORDER = ['starter', 'music', 'art'];
+const SHIPPED_ORDER = ['starter', 'music', 'art', 'studio'];
 
 /** The preset a new user gets when the welcome is skipped (09 §11.4). */
 export const DEFAULT_PRESET_ID = 'music';
@@ -18,7 +18,7 @@ function byShippedOrder(first: Preset, second: Preset): number {
   return SHIPPED_ORDER.indexOf(first.id) - SHIPPED_ORDER.indexOf(second.id);
 }
 
-/** The presets that ship with the app: Starter, Music and Art (03 §10). */
+/** The presets that ship with the app: Starter, Music, Art and Studio (03 §10). */
 export const SHIPPED_PRESETS: readonly Preset[] = Object.values(presetFiles)
   .map((fileText) => readPresetFile(fileText))
   .toSorted(byShippedOrder);
