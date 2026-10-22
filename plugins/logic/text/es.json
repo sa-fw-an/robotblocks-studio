@@ -139,7 +139,7 @@
   "plus": {
     "label": "+",
     "slots": { "left": "izquierda", "right": "derecha" },
-    "help": "Suma dos números. Las fracciones quedan exactas."
+    "help": "Suma dos números. Las fracciones quedan exactas. Si un lado es una palabra, los une: 'nota ' + 4 es 'nota 4'."
   },
   "minus": {
     "label": "−",

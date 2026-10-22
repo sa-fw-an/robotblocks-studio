@@ -4,8 +4,6 @@ import type { ExampleRun } from './example-base';
 
 // Examples that fail a block we do have, because it acts differently from v3's (listed in the change report).
 const KNOWN_GAPS: Record<string, string> = {
-  // v3's plus joins words worked out while running; ours adds only numbers.
-  'fifths-and-sixths.json': 'logic.plus',
   // It plays the drum "box", which v3 swaps for its default drum.
   'on-beat.json': 'drums.play-drum',
   // v3's plain "do" passes on the inputs of the action call around it; ours starts with none.

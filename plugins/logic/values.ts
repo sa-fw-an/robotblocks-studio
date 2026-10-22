@@ -1,5 +1,11 @@
-import { fractionToNumber, fractionToText, isFraction } from '@rbs/plugin-api';
-import type { PlainValue, Value } from '@rbs/plugin-api';
+import {
+  fractionFromNumber,
+  fractionToNumber,
+  fractionToText,
+  isFraction,
+  readFraction,
+} from '@rbs/plugin-api';
+import type { Fraction, PlainValue, Value } from '@rbs/plugin-api';
 
 export function isValue(plain: PlainValue): plain is Value {
   return plain !== null && !Array.isArray(plain);
@@ -21,6 +27,14 @@ function valueToNumber(value: Value): number | undefined {
 }
 
 // Numbers and fractions compare by size; anything else compares as text, so 3 equals "3".
+// Text like "3" or "1/3" counts as a number too, so a typed fraction stays exact.
+export function readExactNumber(value: Value): Fraction | undefined {
+  if (typeof value === 'number') return fractionFromNumber(value);
+  if (typeof value === 'string') return readFraction(value);
+  if (isFraction(value)) return value;
+  return undefined;
+}
+
 export function isSameValue(left: Value, right: Value): boolean {
   const leftNumber = valueToNumber(left);
   const rightNumber = valueToNumber(right);
