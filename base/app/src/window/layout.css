@@ -59,9 +59,10 @@
   background: var(--ui-focus);
 }
 
-/* Folded, the palette bar is a thin strip with just its button (09 §3.3). */
+/* Folded, the palette bar is a thin strip with just its button (09 §3.3).
+   The button's edge lines up with the search box's edge below it. */
 .rbs-palette-fold {
-  margin: 0.25rem;
+  margin: 4px 8px 0;
 }
 
 .rbs-palette-bar[data-closed] {
