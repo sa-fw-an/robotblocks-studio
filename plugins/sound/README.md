@@ -15,7 +15,8 @@ Nothing.
 ## Services it gives
 
 - `sound`: add and list instruments, load them, book notes and hits, set the master volume, and silence everything. Types in `services.ts`.
-- Planned, typed in `services.ts` but not given yet: `sound.render` turns a headless render's bookings into samples, for WAV export; `sound.mic` shares the one microphone (07 §14).
+- `sound.render`: plays a headless render's `sound.*` bookings into an offline audio graph (Tone's `Offline`), through the same instruments, effects and limiter as live play, and gives back the samples, for WAV export (07 §13.2). In `sound-render.ts`. Inside it, voices are never let go early, because an offline render runs all its timers before it renders.
+- Planned, typed in `services.ts` but not given yet: `sound.mic` shares the one microphone (07 §14).
 
 ## Instruments
 
@@ -33,7 +34,7 @@ None yet.
 
 ## How it works
 
-- `start` makes the audio output, gives it to the engine as the clock (`api.time.provideClock`), adds the instruments and provides the `sound` service.
+- `start` makes the audio output, gives it to the engine as the clock (`api.time.provideClock`), adds the instruments and provides the `sound` and `sound.render` services.
 - The `prepare` hook waits for any Stop fade to end, then loads every instrument named in the project's `sound.instrument` slots.
 - A sample's files are fetched and decoded only when a project or picker first needs the instrument, and stay in memory after. The service worker keeps them for offline use.
 - An instrument the scan couldn't see loads when first played. The whole run waits for it (`api.engine.holdRunUntil`), so threads stay in sync.

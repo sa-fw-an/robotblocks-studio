@@ -89,6 +89,8 @@ function startVoice(voices: ToneVoices, request: VoiceRequest): number {
   voices.nextVoice += 1;
   const voice = startToneVoice(voices, request);
   voices.playing.set(id, voice);
+  // An offline render runs every timer before it renders, so letting go would silence the voice (07 §13.2).
+  if (getContext().isOffline) return id;
   getContext().setTimeout(
     () => {
       letGoOfVoice(voices, id);
