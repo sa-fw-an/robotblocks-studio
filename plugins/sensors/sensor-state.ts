@@ -6,7 +6,7 @@ export type Question = { id: number; text: string };
 
 /** What the sensors know from outside the program: the last key, and the questions asked. */
 export type SensorState = {
-  // A headless run gets the defaults: no key, no pointer, and an empty answer at once (07 §13.2).
+  // A headless run gets the defaults: no key, no pointer, and the answer 0 at once (07 §13.2).
   isHeadless: boolean;
   lastKey: string;
   // v3's keyboard block reads the key code once, then it goes back to 0.
@@ -69,7 +69,8 @@ export function dropQuestions(state: SensorState): void {
 function ask(state: SensorState, text: string): number {
   const id = state.nextQuestionId;
   state.nextQuestionId += 1;
-  if (state.isHeadless) state.answers.set(id, '');
+  // v3's answer before any is 0, so a headless run's sums still work.
+  if (state.isHeadless) state.answers.set(id, '0');
   else state.questions = [...state.questions, { id, text }];
   changed(state);
   return id;
