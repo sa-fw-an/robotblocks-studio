@@ -3,7 +3,7 @@ import type { Locator, Page } from '@playwright/test';
 import { chooseProjectAction, openApp, pickPreset } from './app-page';
 
 /** Turns a plugin on in the Plugins screen, saying Yes when its needs come along (03 §11.1). */
-export async function turnOnPlugin(page: Page, name: string): Promise<void> {
+async function turnOnPlugin(page: Page, name: string): Promise<void> {
   await chooseProjectAction(page, 'Plugins and presets…');
   const screen = page.getByRole('dialog', { name: 'Plugins and presets' });
   await screen.getByRole('switch', { name }).click();
