@@ -68,6 +68,23 @@ test('"Play pressed during the Stop fade waits", then gets ready', async () => {
   });
 });
 
+test('a headless run gets ready at once: no loading, no waiting for the Stop fade, no loading words', async () => {
+  const { api } = startedApi(['sound.piano']);
+  plugin.run?.stopped?.(api);
+  const loadsBefore = fake.loadedUrls.length;
+  let isReady = false;
+
+  void plugin.run?.prepare?.(api, { isHeadless: true }).then(() => {
+    isReady = true;
+  });
+
+  await vi.waitFor(() => {
+    expect(isReady).toBe(true);
+  });
+  expect(fake.loadedUrls).toHaveLength(loadsBefore);
+  fake.finishFade();
+});
+
 test('pressing Stop silences every sound', () => {
   const { api } = startedApi();
   plugin.run?.stopped?.(api);

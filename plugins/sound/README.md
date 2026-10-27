@@ -37,7 +37,7 @@ None yet.
 ## How it works
 
 - `start` makes the audio output, gives it to the engine as the clock (`api.time.provideClock`), adds the instruments and provides the `sound` and `sound.render` services.
-- The `prepare` hook waits for any Stop fade to end, then loads every instrument named in the project's `sound.instrument` slots.
+- The `prepare` hook waits for any Stop fade to end, then loads every instrument named in the project's `sound.instrument` slots. A headless run skips all of that and shows no "Loading sounds…": it only records, and `sound.render` loads what a WAV export needs into its own offline graph.
 - A sample's files are fetched and decoded only when a project or picker first needs the instrument, and stay in memory after. The service worker keeps them for offline use.
 - An instrument the scan couldn't see loads when first played. The whole run waits for it (`api.engine.holdRunUntil`), so threads stay in sync.
 - In a headless render (`api.engine.isRendering()`), notes, hits and master volume changes are recorded with `api.engine.record` as `sound.note`, `sound.hit` and `sound.masterVolume`, and nothing plays or loads. Exporters read the same bookings Play would have played (07 §13.2).
