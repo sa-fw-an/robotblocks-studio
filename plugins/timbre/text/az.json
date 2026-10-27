@@ -1,1 +1,48 @@
-{}
+{
+  "timbre": {
+    "label": "tembr",
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "oscillator": {
+    "slots": {
+      "type": "Növ",
+      "partials": "harmonik tərkib hissələri"
+    }
+  },
+  "am-synth": {
+    "label": "amplitud modulyasiyalı sintezator",
+    "slots": {
+      "harmonicity": "harmoniklik"
+    }
+  },
+  "fm-synth": {
+    "label": "tezlik modulyasiyalı sintezator",
+    "slots": {
+      "modulation": "modulyasiya indeksi"
+    }
+  },
+  "duo-synth": {
+    "label": "ikili sintezator",
+    "slots": {
+      "rate": "vibrato sürəti",
+      "intensity": "vibrato intensivliyi"
+    }
+  },
+  "envelope": {
+    "slots": {
+      "attack": "yüksəlmə",
+      "decay": "azalma",
+      "sustain": "saxlanma",
+      "release": "sönmə"
+    }
+  },
+  "filter": {
+    "slots": {
+      "type": "Növ",
+      "rolloff": "zəifləmə sürəti",
+      "frequency": "tezlik"
+    }
+  }
+}

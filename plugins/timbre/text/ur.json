@@ -1,1 +1,48 @@
-{}
+{
+  "timbre": {
+    "label": "ٹمبری",
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "oscillator": {
+    "slots": {
+      "type": "قسم",
+      "partials": "جزوی"
+    }
+  },
+  "am-synth": {
+    "label": "AM synth",
+    "slots": {
+      "harmonicity": "ہم آہنگی"
+    }
+  },
+  "fm-synth": {
+    "label": "ایف ایم سنتھ",
+    "slots": {
+      "modulation": "modulation index"
+    }
+  },
+  "duo-synth": {
+    "label": "جوڑی synth",
+    "slots": {
+      "rate": "کمپن کی شرح",
+      "intensity": "کمپن کی شدت"
+    }
+  },
+  "envelope": {
+    "slots": {
+      "attack": "حملہ",
+      "decay": "زوال",
+      "sustain": "برقرار رکھنا",
+      "release": "رہائی"
+    }
+  },
+  "filter": {
+    "slots": {
+      "type": "قسم",
+      "rolloff": "رول آف",
+      "frequency": "تعدد"
+    }
+  }
+}

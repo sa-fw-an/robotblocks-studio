@@ -1,1 +1,14 @@
-{}
+{
+  "sampler": {
+    "label": "muestreador"
+  },
+  "sample-instrument": {
+    "label": "qatina",
+    "slots": {
+      "name": "nombre",
+      "file": "kipu",
+      "pitch": "kunka",
+      "octave": "pusaq pata"
+    }
+  }
+}

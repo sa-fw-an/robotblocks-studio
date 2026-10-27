@@ -1,1 +1,48 @@
-{}
+{
+  "timbre": {
+    "label": "timbre",
+    "slots": {
+      "name": "nom"
+    }
+  },
+  "oscillator": {
+    "slots": {
+      "type": "type",
+      "partials": "partiels"
+    }
+  },
+  "am-synth": {
+    "label": "synthé AM",
+    "slots": {
+      "harmonicity": "harmonicité"
+    }
+  },
+  "fm-synth": {
+    "label": "synthé FM",
+    "slots": {
+      "modulation": "indice de modulation"
+    }
+  },
+  "duo-synth": {
+    "label": "synthé duo",
+    "slots": {
+      "rate": "taux de vibrato",
+      "intensity": "intensité du vibrato"
+    }
+  },
+  "envelope": {
+    "slots": {
+      "attack": "attaque",
+      "decay": "décroissance",
+      "sustain": "soutien",
+      "release": "relâchement"
+    }
+  },
+  "filter": {
+    "slots": {
+      "type": "type",
+      "rolloff": "décroissance",
+      "frequency": "fréquence"
+    }
+  }
+}

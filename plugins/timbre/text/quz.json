@@ -1,1 +1,48 @@
-{}
+{
+  "timbre": {
+    "label": "kunkariq",
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "oscillator": {
+    "slots": {
+      "type": "typo",
+      "partials": "chawakuna"
+    }
+  },
+  "am-synth": {
+    "label": "AM pisiyachiqnin",
+    "slots": {
+      "harmonicity": "tupasqa"
+    }
+  },
+  "fm-synth": {
+    "label": "FM pisiyachiqnin",
+    "slots": {
+      "modulation": "imanas kunka tupasqa"
+    }
+  },
+  "duo-synth": {
+    "label": "iskayman pisiyachiqnin",
+    "slots": {
+      "rate": "vibratupa usqhachiq",
+      "intensity": "vibratupa kallpachaynin"
+    }
+  },
+  "envelope": {
+    "slots": {
+      "attack": "atacar",
+      "decay": "Pisipayay",
+      "sustain": "hap’ipay",
+      "release": "waqmanta ñawinchay"
+    }
+  },
+  "filter": {
+    "slots": {
+      "type": "typo",
+      "rolloff": "rolloff nisqa",
+      "frequency": "Kutipayaq"
+    }
+  }
+}

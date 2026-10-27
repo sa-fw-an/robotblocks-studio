@@ -1,1 +1,48 @@
-{}
+{
+  "timbre": {
+    "label": "टिम्बर",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "oscillator": {
+    "slots": {
+      "type": "प्रकार",
+      "partials": "अंश"
+    }
+  },
+  "am-synth": {
+    "label": "ए।एम। सिंथ",
+    "slots": {
+      "harmonicity": "सवारी"
+    }
+  },
+  "fm-synth": {
+    "label": "एफ।एम। सिंथ",
+    "slots": {
+      "modulation": "मॉड्यूलेशन सूची"
+    }
+  },
+  "duo-synth": {
+    "label": "ड्यूओ सिंथ",
+    "slots": {
+      "rate": "विब्रेटो दर",
+      "intensity": "विब्रेटो तीव्रता"
+    }
+  },
+  "envelope": {
+    "slots": {
+      "attack": "आक्रमण",
+      "decay": "क्षय",
+      "sustain": "सस्टेन",
+      "release": "रिलीज"
+    }
+  },
+  "filter": {
+    "slots": {
+      "type": "प्रकार",
+      "rolloff": "रोलऑफ",
+      "frequency": "आवृत्ति"
+    }
+  }
+}

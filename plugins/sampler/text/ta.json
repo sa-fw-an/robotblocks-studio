@@ -1,1 +1,14 @@
-{}
+{
+  "sampler": {
+    "label": "மாதிரி"
+  },
+  "sample-instrument": {
+    "label": "மாதிரி",
+    "slots": {
+      "name": "பெயர்",
+      "file": "கோப்பு",
+      "pitch": "சுருதி",
+      "octave": "எண்கோணம்"
+    }
+  }
+}

@@ -1,1 +1,48 @@
-{}
+{
+  "timbre": {
+    "label": "tını",
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "oscillator": {
+    "slots": {
+      "type": "tip",
+      "partials": "partialler"
+    }
+  },
+  "am-synth": {
+    "label": "am synth",
+    "slots": {
+      "harmonicity": "armoniklik"
+    }
+  },
+  "fm-synth": {
+    "label": "fm synth",
+    "slots": {
+      "modulation": "modülasyon indeksi"
+    }
+  },
+  "duo-synth": {
+    "label": "duo synth",
+    "slots": {
+      "rate": "vibrato oranı",
+      "intensity": "vibrato yoğunluğu"
+    }
+  },
+  "envelope": {
+    "slots": {
+      "attack": "atak",
+      "decay": "çürüme",
+      "sustain": "sustain",
+      "release": "release"
+    }
+  },
+  "filter": {
+    "slots": {
+      "type": "tip",
+      "rolloff": "rollloff",
+      "frequency": "frekans"
+    }
+  }
+}

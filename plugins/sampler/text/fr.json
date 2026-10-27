@@ -1,1 +1,14 @@
-{}
+{
+  "sampler": {
+    "label": "échantillonneur"
+  },
+  "sample-instrument": {
+    "label": "échantillon",
+    "slots": {
+      "name": "nom",
+      "file": "fichier",
+      "pitch": "hauteur",
+      "octave": "octave"
+    }
+  }
+}

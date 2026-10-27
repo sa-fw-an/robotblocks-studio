@@ -1,1 +1,48 @@
-{}
+{
+  "timbre": {
+    "label": "టింబ్రె",
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "oscillator": {
+    "slots": {
+      "type": "రకము",
+      "partials": "పార్షల్స్"
+    }
+  },
+  "am-synth": {
+    "label": "AM సింథ్",
+    "slots": {
+      "harmonicity": "హార్మనిసిటీ"
+    }
+  },
+  "fm-synth": {
+    "label": "FM సింథ్",
+    "slots": {
+      "modulation": "మాడ్యూలేషన్ సూచి"
+    }
+  },
+  "duo-synth": {
+    "label": "డ్యూవో సింథ్",
+    "slots": {
+      "rate": "విబ్రాటో వేగం",
+      "intensity": "విబ్రాటో కఠినత"
+    }
+  },
+  "envelope": {
+    "slots": {
+      "attack": "ఆటాక్",
+      "decay": "డికే",
+      "sustain": "సస్టేన్",
+      "release": "రిలీస్"
+    }
+  },
+  "filter": {
+    "slots": {
+      "type": "రకము",
+      "rolloff": "రోలాఫ్",
+      "frequency": "సంవర్ధన"
+    }
+  }
+}
