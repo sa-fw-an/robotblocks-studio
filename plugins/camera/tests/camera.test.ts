@@ -92,3 +92,32 @@ test('a camera allowed after Stop is let go at once', async () => {
   expect(fake.events).toEqual(['asked', 'track stopped']);
   expect(runWithCamera(cameraBlock, world.camera)).toEqual({ picture: '' });
 });
+
+test('two Plays while the user is still answering open one camera, and Stop lets go of it', async () => {
+  const fake = makeFakeDevices();
+  const world = await startCamera(fake.devices, USES_CAMERA);
+  const first = world.prepare(false);
+  const second = world.prepare(false);
+
+  fake.allow();
+  await Promise.all([first, second]);
+  world.pressStop();
+
+  expect(fake.events).toEqual(['asked', 'track stopped', 'video closed']);
+});
+
+test('a camera stopped while its video is starting is let go at once', async () => {
+  let pressStop = (): void => undefined;
+  const fake = makeFakeDevices(true, () => {
+    pressStop();
+  });
+  const world = await startCamera(fake.devices, USES_CAMERA);
+  pressStop = world.pressStop;
+  const prepared = world.prepare(false);
+
+  fake.allow();
+  await prepared;
+
+  expect(fake.events).toEqual(['asked', 'track stopped', 'video closed']);
+  expect(runWithCamera(cameraBlock, world.camera)).toEqual({ picture: '' });
+});

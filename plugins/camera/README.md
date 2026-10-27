@@ -21,7 +21,7 @@ Blocks that take pictures from the camera, for the media plugin's `show` and ava
 
 - `prepare` asks for the camera only on Play of a project that uses `camera` or `video`, and never in a headless run (04 §11.6, 07 §13.2). The camera plays into a video element that is never put on the page.
 - A refused camera gives one warning (read out by the screen reader) and empty pictures, so `show` shows nothing and the run goes on.
-- Stop (`stopped`), `stop-camera` and turning the plugin off (`stop`) let go of the camera. A camera allowed after Stop is let go at once.
+- Stop (`stopped`, also while Play still waits for an answer), `stop-camera` and turning the plugin off (`stop`) let go of the camera. A camera allowed, or a video that starts, after Stop is let go at once. Two Plays while the user is still answering share one ask.
 
 ## Services it gives
 
