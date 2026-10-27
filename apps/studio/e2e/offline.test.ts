@@ -1,17 +1,7 @@
 import { readdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp, openExample, paletteBlock, workspace } from './app-page';
-
-// How many plugin files the service worker keeps for offline use.
-function cachedPluginFiles(page: Page): Promise<number> {
-  return page.evaluate(async () => {
-    const names = await caches.keys();
-    const pluginsCache = names.find((name) => name.endsWith('-plugins'));
-    if (pluginsCache === undefined) return 0;
-    return (await (await caches.open(pluginsCache)).keys()).length;
-  });
-}
+import { isEveryLoadedFileKept, openApp, openExample, paletteBlock, workspace } from './app-page';
 
 // The built piano recording's address, like assets/media/piano-1a2b3c.mp3, as the sound plugin asks for it.
 function pianoAddress(): string {
@@ -56,7 +46,7 @@ test('after one visit, the app reloads and runs its plugins while offline', asyn
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await openApp(page);
-  await expect.poll(() => cachedPluginFiles(page)).toBeGreaterThan(0);
+  await expect.poll(() => isEveryLoadedFileKept(page)).toBe(true);
 
   await context.setOffline(true);
   await page.reload();
