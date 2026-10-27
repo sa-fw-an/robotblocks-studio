@@ -46,6 +46,11 @@
       "stroke": "#CCCCCC",
       "highlight": "#CCCCCC"
     },
+    "tools.tools": {
+      "fill": "#00FF00",
+      "stroke": "#00CC00",
+      "highlight": "#00CC00"
+    },
     "drums.drum": {
       "fill": "#00FFFF",
       "stroke": "#00CCCC",
