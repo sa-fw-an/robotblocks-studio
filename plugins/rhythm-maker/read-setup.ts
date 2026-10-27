@@ -14,8 +14,11 @@ function readNoteValue(slot: ProjectSlotValue | undefined): Fraction | undefined
   return fraction !== undefined && fraction.top > 0 ? fraction : undefined;
 }
 
-function readCount(slot: ProjectSlotValue | undefined): number {
-  return typeof slot === 'number' && Number.isInteger(slot) && slot > 0 ? slot : 0;
+// A rhythm block's count of pieces, or none when its count isn't a whole number above 0.
+function pieceCount(block: ProjectBlock): number {
+  const count = block.slots?.count;
+  if (typeof count !== 'number' || !Number.isInteger(count)) return 0;
+  return Math.max(count, 0);
 }
 
 // Each rhythm block in a set-drum's mouth adds its count of pieces, as v3's rhythm ruler reads them.
@@ -25,10 +28,9 @@ function readCells(project: Project, first: BlockId | undefined): RulerCell[] {
     const block = project.blocks[id];
     if (block?.name !== 'music.rhythm') continue;
     const value = readNoteValue(block.slots?.value);
-    const count = value === undefined ? 0 : readCount(block.slots?.count);
-    for (let piece = 0; piece < count && value !== undefined; piece++) {
-      cells.push({ value, isRest: false });
-    }
+    if (value === undefined) continue;
+    const count = pieceCount(block);
+    for (let piece = 0; piece < count; piece++) cells.push({ value, isRest: false });
   }
   return cells;
 }
