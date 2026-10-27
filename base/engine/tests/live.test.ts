@@ -155,6 +155,27 @@ test('Stop while plugins are getting ready means no threads start', async () => 
   expect(messages).toEqual([]);
 });
 
+test('Stop while plugins are getting ready runs the stopped hooks, so they let go of what they opened', () => {
+  const hooks: string[] = [];
+  const parts = makeRunParts(sayWaitSay, [
+    {
+      name: 'slow',
+      contents: {
+        run: {
+          prepare: () => new Promise<void>(() => undefined),
+          stopped: () => hooks.push('stopped'),
+        },
+      },
+    },
+  ]);
+  const { engine } = makeLiveEngine(parts);
+  void engine.play(1);
+  engine.stop();
+  engine.stop();
+
+  expect(hooks).toEqual(['stopped']);
+});
+
 test('Pause runs no new blocks; Resume moves the offset by the time spent paused', async () => {
   const { engine, clock, messages } = makeLiveEngine(makeRunParts(sayWaitSay));
   await engine.play(1);

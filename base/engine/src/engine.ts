@@ -91,6 +91,7 @@ function createLiveRun(parts: EngineParts): LiveRun {
     lastSlowStep: -Infinity,
     visuals: makeVisualQueue(),
     runNumber: 0,
+    isPreparing: false,
   };
   return live;
 }
