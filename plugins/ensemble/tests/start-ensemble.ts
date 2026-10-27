@@ -1,0 +1,30 @@
+import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import type { CatalogEntry } from '@rbs/kernel';
+import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
+import contents from '../main';
+import info from '../plugin';
+
+// A plugin's tests may not import another plugin, so its need, logic, is an empty stand-in (03 §13).
+const logicStandIn: CatalogEntry = {
+  info: {
+    name: 'logic',
+    version: 1,
+    api: PLUGIN_API_VERSION,
+    title: '',
+    description: '',
+    needs: [],
+  },
+  load: () => Promise.resolve({}),
+};
+
+/** Starts ensemble with only its needs: its optional needs, turtle and data, stay off. */
+export function startEnsemble() {
+  return startPlugins({
+    catalog: [{ info, load: () => Promise.resolve(contents) }, logicStandIn],
+    chosen: [info.name],
+    base: makeBaseStandIns(),
+    reportError: (error) => {
+      throw error;
+    },
+  });
+}

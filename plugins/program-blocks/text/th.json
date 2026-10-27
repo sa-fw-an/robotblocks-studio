@@ -1,0 +1,24 @@
+{
+  "title": "โปรแกรม",
+  "palettes": {
+    "program": "โปรแกรม"
+  },
+  "make-block": {
+    "label": "ทำบล็อก",
+    "slots": {
+      "name": "ชื่อ",
+      "inputs": "ป้อนข้อมูล"
+    }
+  },
+  "connect-block": {
+    "options": {
+      "next": "ด้านล่าง"
+    }
+  },
+  "move-block": {
+    "slots": {
+      "x": "แกน x",
+      "y": "แกน y"
+    }
+  }
+}

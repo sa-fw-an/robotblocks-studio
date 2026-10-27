@@ -1,0 +1,98 @@
+{
+  "palettes": {
+    "heap": "Montón",
+    "dictionary": "Simi taqi"
+  },
+  "push": {
+    "label": "tawqay",
+    "slots": {
+      "value": "tupu"
+    }
+  },
+  "pop": {
+    "label": "hurquy"
+  },
+  "index": {
+    "label": "valor en la pila",
+    "slots": {
+      "index": "posición"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "posición",
+      "value": "tupu"
+    }
+  },
+  "length": {
+    "label": "qutuq sunin"
+  },
+  "is-empty": {
+    "label": "Llapan qutupi mana kanchu?"
+  },
+  "empty": {
+    "label": "ch’usaq qutu"
+  },
+  "reverse": {
+    "label": "Qutu tikray"
+  },
+  "heap": {
+    "label": "montón"
+  },
+  "show-heap": {
+    "label": "qutu rikuchiy"
+  },
+  "save-heap": {
+    "label": "Qutupi waqaychay",
+    "slots": {
+      "file": "kipu"
+    }
+  },
+  "set-heap": {
+    "label": "Qutu kutichiy",
+    "slots": {
+      "heap": "montón"
+    }
+  },
+  "set": {
+    "label": "chani churay",
+    "slots": {
+      "name": "nombre",
+      "key": "kichanapaq",
+      "value": "tupu"
+    }
+  },
+  "get": {
+    "label": "valorta tariy",
+    "slots": {
+      "name": "nombre",
+      "key": "kichanapaq"
+    }
+  },
+  "dictionary": {
+    "label": "simi taqi",
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "show-dictionary": {
+    "label": "diccionariota rikuchiy",
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "save-dictionary": {
+    "label": "diccionariota waqaychay",
+    "slots": {
+      "name": "nombre",
+      "file": "kipu"
+    }
+  },
+  "set-dictionary": {
+    "label": "diccionario churay",
+    "slots": {
+      "name": "nombre",
+      "dictionary": "simi taqi"
+    }
+  }
+}

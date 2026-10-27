@@ -1,0 +1,110 @@
+{
+  "title": "Timbre",
+  "description": "Diseña tu propio instrumento con un sintetizador, una envolvente y filtros, y tócalo con poner instrumento.",
+  "timbre": {
+    "label": "timbre",
+    "slots": {
+      "name": "nombre"
+    },
+    "help": "Haz clic para abrir la herramienta Timbre. Los bloques de dentro hacen un instrumento con este nombre, para poner instrumento."
+  },
+  "oscillator": {
+    "label": "oscilador",
+    "slots": {
+      "type": "tipo",
+      "partials": "parciales"
+    },
+    "help": "Dentro de un bloque timbre: el instrumento es un sintetizador simple de esta onda y sus primeros parciales.",
+    "options": {
+      "sine": "senoidal",
+      "square": "cuadrada",
+      "triangle": "triangular",
+      "sawtooth": "diente de sierra"
+    }
+  },
+  "am-synth": {
+    "label": "sintetizador AM",
+    "slots": {
+      "harmonicity": "armonicidad"
+    },
+    "help": "Dentro de un bloque timbre: el instrumento es un modulador de amplitud, una onda que cambia el volumen de otra."
+  },
+  "fm-synth": {
+    "label": "sintetizador FM",
+    "slots": {
+      "modulation": "índice de modulación"
+    },
+    "help": "Dentro de un bloque timbre: el instrumento es un modulador de frecuencia, una onda que cambia la altura de otra."
+  },
+  "duo-synth": {
+    "label": "sintetizador dúo",
+    "slots": {
+      "rate": "velocidad del vibrato",
+      "intensity": "intensidad del vibrato"
+    },
+    "help": "Dentro de un bloque timbre: el instrumento son dos voces juntas, con este vibrato."
+  },
+  "envelope": {
+    "label": "envolvente",
+    "slots": {
+      "attack": "ataque",
+      "decay": "caída",
+      "sustain": "sostenido",
+      "release": "liberación"
+    },
+    "help": "Dentro de un bloque timbre: cómo sube cada nota, baja a su nivel de sostenido y se apaga, de 0 a 100."
+  },
+  "filter": {
+    "label": "filtro",
+    "slots": {
+      "type": "tipo",
+      "rolloff": "pendiente",
+      "frequency": "frecuencia"
+    },
+    "help": "Dentro de un bloque timbre: cada nota suena a través de este filtro, que le quita parte de su sonido.",
+    "options": {
+      "highpass": "paso alto",
+      "lowpass": "paso bajo",
+      "bandpass": "paso banda",
+      "highshelf": "estante alto",
+      "lowshelf": "estante bajo",
+      "notch": "rechazo de banda",
+      "allpass": "paso todo",
+      "peaking": "pico"
+    }
+  },
+  "partial": {
+    "label": "parcial",
+    "slots": {
+      "weight": "peso"
+    },
+    "help": "Dentro de un bloque timbre: qué tan fuerte suena el siguiente armónico, de 0 a 1. El primer parcial es la nota misma."
+  },
+  "tool": {
+    "title": "Timbre",
+    "useIt": "Tócalo con poner instrumento {name}.",
+    "play": "Tocar",
+    "synth": "Sintetizador",
+    "kinds": {
+      "oscillator": "Oscilador",
+      "am": "Sintetizador AM",
+      "fm": "Sintetizador FM",
+      "duo": "Sintetizador dúo"
+    },
+    "envelope": "Envolvente",
+    "filters": "Filtros",
+    "addFilter": "Añadir un filtro",
+    "partials": "Parciales",
+    "addPartial": "Añadir un parcial",
+    "remove": "Quitar",
+    "noTimbre": "Este proyecto aún no tiene un bloque timbre.",
+    "addTimbre": "Añadir un bloque timbre"
+  },
+  "edits": {
+    "addTimbre": "Añadir un bloque timbre",
+    "change": "Cambiar el timbre",
+    "chooseSynth": "Elegir el sintetizador del timbre",
+    "add": "Añadir al timbre",
+    "remove": "Quitar del timbre"
+  }
+}

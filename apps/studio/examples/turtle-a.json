@@ -8,7 +8,8 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "stage", "version": 1 },
-    { "name": "turtle", "version": 1 }
+    { "name": "turtle", "version": 1 },
+    { "name": "ensemble", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -62,305 +63,305 @@
   ],
   "blocks": {
     "b2": { "name": "turtle.pen-up", "next": "b3" },
-    "b4": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint0" } },
-    "b6": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint0" } },
+    "b4": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint0" } },
+    "b6": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint0" } },
     "b3": {
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b4" }, "y": { "block": "b6" } },
       "next": "b8"
     },
     "b8": { "name": "turtle.pen-down", "next": "b9" },
-    "b10": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint1" } },
-    "b12": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint1" } },
+    "b10": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint1" } },
+    "b12": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint1" } },
     "b9": {
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b10" }, "y": { "block": "b12" } },
       "next": "b14"
     },
-    "b15": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint2" } },
-    "b17": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint2" } },
+    "b15": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint2" } },
+    "b17": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint2" } },
     "b14": {
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b15" }, "y": { "block": "b17" } },
       "next": "b19"
     },
-    "b20": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint3" } },
-    "b22": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint3" } },
+    "b20": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint3" } },
+    "b22": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint3" } },
     "b19": {
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b20" }, "y": { "block": "b22" } },
       "next": "b24"
     },
-    "b25": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint10" } },
-    "b27": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint10" } },
+    "b25": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint10" } },
+    "b27": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint10" } },
     "b24": {
       "name": "turtle.control-point-1",
       "slots": { "x": { "block": "b25" }, "y": { "block": "b27" } },
       "next": "b29"
     },
-    "b30": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint20" } },
-    "b32": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint20" } },
+    "b30": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint20" } },
+    "b32": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint20" } },
     "b29": {
       "name": "turtle.control-point-2",
       "slots": { "x": { "block": "b30" }, "y": { "block": "b32" } },
       "next": "b34"
     },
-    "b35": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint4" } },
-    "b37": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint4" } },
+    "b35": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint4" } },
+    "b37": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint4" } },
     "b34": {
       "name": "turtle.bezier",
       "slots": { "x": { "block": "b35" }, "y": { "block": "b37" } },
       "next": "b39"
     },
-    "b40": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint11" } },
-    "b42": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint11" } },
+    "b40": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint11" } },
+    "b42": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint11" } },
     "b39": {
       "name": "turtle.control-point-1",
       "slots": { "x": { "block": "b40" }, "y": { "block": "b42" } },
       "next": "b44"
     },
-    "b45": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint21" } },
-    "b47": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint21" } },
+    "b45": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint21" } },
+    "b47": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint21" } },
     "b44": {
       "name": "turtle.control-point-2",
       "slots": { "x": { "block": "b45" }, "y": { "block": "b47" } },
       "next": "b49"
     },
-    "b50": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint5" } },
-    "b52": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint5" } },
+    "b50": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint5" } },
+    "b52": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint5" } },
     "b49": {
       "name": "turtle.bezier",
       "slots": { "x": { "block": "b50" }, "y": { "block": "b52" } },
       "next": "b54"
     },
-    "b55": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint6" } },
-    "b57": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint6" } },
+    "b55": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint6" } },
+    "b57": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint6" } },
     "b54": {
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b55" }, "y": { "block": "b57" } },
       "next": "b59"
     },
-    "b60": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint7" } },
-    "b62": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint7" } },
+    "b60": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint7" } },
+    "b62": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint7" } },
     "b59": {
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b60" }, "y": { "block": "b62" } },
       "next": "b64"
     },
-    "b65": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint12" } },
-    "b67": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint12" } },
+    "b65": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint12" } },
+    "b67": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint12" } },
     "b64": {
       "name": "turtle.control-point-1",
       "slots": { "x": { "block": "b65" }, "y": { "block": "b67" } },
       "next": "b69"
     },
-    "b70": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint22" } },
-    "b72": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint22" } },
+    "b70": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint22" } },
+    "b72": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint22" } },
     "b69": {
       "name": "turtle.control-point-2",
       "slots": { "x": { "block": "b70" }, "y": { "block": "b72" } },
       "next": "b74"
     },
-    "b75": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint8" } },
-    "b77": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint8" } },
+    "b75": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint8" } },
+    "b77": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint8" } },
     "b74": {
       "name": "turtle.bezier",
       "slots": { "x": { "block": "b75" }, "y": { "block": "b77" } },
       "next": "b79"
     },
-    "b80": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint13" } },
-    "b82": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint13" } },
+    "b80": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint13" } },
+    "b82": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint13" } },
     "b79": {
       "name": "turtle.control-point-1",
       "slots": { "x": { "block": "b80" }, "y": { "block": "b82" } },
       "next": "b84"
     },
-    "b85": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint23" } },
-    "b87": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint23" } },
+    "b85": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint23" } },
+    "b87": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint23" } },
     "b84": {
       "name": "turtle.control-point-2",
       "slots": { "x": { "block": "b85" }, "y": { "block": "b87" } },
       "next": "b89"
     },
-    "b90": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint9" } },
-    "b92": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint9" } },
+    "b90": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint9" } },
+    "b92": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint9" } },
     "b89": {
       "name": "turtle.bezier",
       "slots": { "x": { "block": "b90" }, "y": { "block": "b92" } },
       "next": "b94"
     },
-    "b95": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint10" } },
-    "b97": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint10" } },
+    "b95": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint10" } },
+    "b97": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint10" } },
     "b94": {
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b95" }, "y": { "block": "b97" } },
       "next": "b99"
     },
-    "b100": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint14" } },
-    "b102": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint14" } },
+    "b100": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint14" } },
+    "b102": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint14" } },
     "b99": {
       "name": "turtle.control-point-1",
       "slots": { "x": { "block": "b100" }, "y": { "block": "b102" } },
       "next": "b104"
     },
-    "b105": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint24" } },
-    "b107": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint24" } },
+    "b105": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint24" } },
+    "b107": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint24" } },
     "b104": {
       "name": "turtle.control-point-2",
       "slots": { "x": { "block": "b105" }, "y": { "block": "b107" } },
       "next": "b109"
     },
-    "b110": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint11" } },
-    "b112": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint11" } },
+    "b110": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint11" } },
+    "b112": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint11" } },
     "b109": {
       "name": "turtle.bezier",
       "slots": { "x": { "block": "b110" }, "y": { "block": "b112" } },
       "next": "b114"
     },
-    "b115": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint12" } },
-    "b117": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint12" } },
+    "b115": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint12" } },
+    "b117": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint12" } },
     "b114": {
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b115" }, "y": { "block": "b117" } },
       "next": "b119"
     },
-    "b120": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint15" } },
-    "b122": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint15" } },
+    "b120": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint15" } },
+    "b122": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint15" } },
     "b119": {
       "name": "turtle.control-point-1",
       "slots": { "x": { "block": "b120" }, "y": { "block": "b122" } },
       "next": "b124"
     },
-    "b125": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint25" } },
-    "b127": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint25" } },
+    "b125": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint25" } },
+    "b127": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint25" } },
     "b124": {
       "name": "turtle.control-point-2",
       "slots": { "x": { "block": "b125" }, "y": { "block": "b127" } },
       "next": "b129"
     },
-    "b130": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint13" } },
-    "b132": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint13" } },
+    "b130": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint13" } },
+    "b132": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint13" } },
     "b129": {
       "name": "turtle.bezier",
       "slots": { "x": { "block": "b130" }, "y": { "block": "b132" } },
       "next": "b134"
     },
-    "b135": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint16" } },
-    "b137": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint16" } },
+    "b135": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint16" } },
+    "b137": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint16" } },
     "b134": {
       "name": "turtle.control-point-1",
       "slots": { "x": { "block": "b135" }, "y": { "block": "b137" } },
       "next": "b139"
     },
-    "b140": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint26" } },
-    "b142": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint26" } },
+    "b140": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint26" } },
+    "b142": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint26" } },
     "b139": {
       "name": "turtle.control-point-2",
       "slots": { "x": { "block": "b140" }, "y": { "block": "b142" } },
       "next": "b144"
     },
-    "b145": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint14" } },
-    "b147": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint14" } },
+    "b145": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint14" } },
+    "b147": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint14" } },
     "b144": {
       "name": "turtle.bezier",
       "slots": { "x": { "block": "b145" }, "y": { "block": "b147" } },
       "next": "b149"
     },
-    "b150": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint15" } },
-    "b152": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint15" } },
+    "b150": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint15" } },
+    "b152": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint15" } },
     "b149": {
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b150" }, "y": { "block": "b152" } }
     },
     "b0": { "name": "logic.action", "slots": { "name": "contour0" }, "inside": { "do": "b2" } },
     "b156": { "name": "turtle.pen-up", "next": "b157" },
-    "b158": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint16" } },
-    "b160": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint16" } },
+    "b158": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint16" } },
+    "b160": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint16" } },
     "b157": {
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b158" }, "y": { "block": "b160" } },
       "next": "b162"
     },
     "b162": { "name": "turtle.pen-down", "next": "b163" },
-    "b164": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint17" } },
-    "b166": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint17" } },
+    "b164": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint17" } },
+    "b166": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint17" } },
     "b163": {
       "name": "turtle.control-point-1",
       "slots": { "x": { "block": "b164" }, "y": { "block": "b166" } },
       "next": "b168"
     },
-    "b169": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint27" } },
-    "b171": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint27" } },
+    "b169": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint27" } },
+    "b171": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint27" } },
     "b168": {
       "name": "turtle.control-point-2",
       "slots": { "x": { "block": "b169" }, "y": { "block": "b171" } },
       "next": "b173"
     },
-    "b174": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint17" } },
-    "b176": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint17" } },
+    "b174": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint17" } },
+    "b176": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint17" } },
     "b173": {
       "name": "turtle.bezier",
       "slots": { "x": { "block": "b174" }, "y": { "block": "b176" } },
       "next": "b178"
     },
-    "b179": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint18" } },
-    "b181": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint18" } },
+    "b179": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint18" } },
+    "b181": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint18" } },
     "b178": {
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b179" }, "y": { "block": "b181" } },
       "next": "b183"
     },
-    "b184": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint18" } },
-    "b186": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint18" } },
+    "b184": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint18" } },
+    "b186": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint18" } },
     "b183": {
       "name": "turtle.control-point-1",
       "slots": { "x": { "block": "b184" }, "y": { "block": "b186" } },
       "next": "b188"
     },
-    "b189": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint28" } },
-    "b191": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint28" } },
+    "b189": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint28" } },
+    "b191": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint28" } },
     "b188": {
       "name": "turtle.control-point-2",
       "slots": { "x": { "block": "b189" }, "y": { "block": "b191" } },
       "next": "b193"
     },
-    "b194": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint19" } },
-    "b196": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint19" } },
+    "b194": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint19" } },
+    "b196": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint19" } },
     "b193": {
       "name": "turtle.bezier",
       "slots": { "x": { "block": "b194" }, "y": { "block": "b196" } },
       "next": "b198"
     },
-    "b199": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint20" } },
-    "b201": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint20" } },
+    "b199": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint20" } },
+    "b201": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint20" } },
     "b198": {
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b199" }, "y": { "block": "b201" } },
       "next": "b203"
     },
-    "b204": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint21" } },
-    "b206": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint21" } },
+    "b204": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint21" } },
+    "b206": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint21" } },
     "b203": {
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b204" }, "y": { "block": "b206" } },
       "next": "b208"
     },
-    "b209": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint19" } },
-    "b211": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint19" } },
+    "b209": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint19" } },
+    "b211": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint19" } },
     "b208": {
       "name": "turtle.control-point-1",
       "slots": { "x": { "block": "b209" }, "y": { "block": "b211" } },
       "next": "b213"
     },
-    "b214": { "name": "v3.xturtle", "slots": { "arg1": "controlpoint29" } },
-    "b216": { "name": "v3.yturtle", "slots": { "arg1": "controlpoint29" } },
+    "b214": { "name": "ensemble.thread-x", "slots": { "name": "controlpoint29" } },
+    "b216": { "name": "ensemble.thread-y", "slots": { "name": "controlpoint29" } },
     "b213": {
       "name": "turtle.control-point-2",
       "slots": { "x": { "block": "b214" }, "y": { "block": "b216" } },
       "next": "b218"
     },
-    "b219": { "name": "v3.xturtle", "slots": { "arg1": "knotpoint22" } },
-    "b221": { "name": "v3.yturtle", "slots": { "arg1": "knotpoint22" } },
+    "b219": { "name": "ensemble.thread-x", "slots": { "name": "knotpoint22" } },
+    "b221": { "name": "ensemble.thread-y", "slots": { "name": "knotpoint22" } },
     "b218": {
       "name": "turtle.bezier",
       "slots": { "x": { "block": "b219" }, "y": { "block": "b221" } }

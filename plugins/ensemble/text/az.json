@@ -1,0 +1,104 @@
+{
+  "title": "Ansambl",
+  "palettes": {
+    "ensemble": "Ansambl"
+  },
+  "name": {
+    "label": "tısbağanın adı"
+  },
+  "set-name": {
+    "label": "Ad təyin et",
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "thread-count": {
+    "label": "tısbağaların sayı"
+  },
+  "nth-thread": {
+    "label": "n-ci tısbağanın adı",
+    "slots": {
+      "number": "ədəd"
+    }
+  },
+  "thread-exists": {
+    "label": "tısbağa tapıldı?",
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "as-thread": {
+    "label": "Tısbağanı təyin et",
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "new-thread": {
+    "label": "yeni tısbağa",
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "start-thread": {
+    "label": "Tısbağanı başlat",
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "stop-thread": {
+    "label": "Tısbağanı dayandır",
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "sync": {
+    "label": "Tısbağaları sinxronlaşdır",
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "thread-x": {
+    "label": "tısbağanın x koordinatı",
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "thread-y": {
+    "label": "tısbağanın y koordinatı",
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "thread-heading": {
+    "label": "tısbağanın istiqaməti",
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "thread-color": {
+    "label": "tısbağanın rəngi",
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "Ad",
+      "x": "x koordinatı",
+      "y": "y koordinatı"
+    }
+  },
+  "set-thread-color": {
+    "label": "Tısbağanın rəngini təyin et",
+    "slots": {
+      "color": "rəng"
+    }
+  },
+  "thread-heap": {
+    "label": "Tısbağanın yığınından indekslə al",
+    "slots": {
+      "name": "Ad",
+      "index": "indeks"
+    }
+  }
+}

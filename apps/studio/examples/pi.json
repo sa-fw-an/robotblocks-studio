@@ -8,7 +8,8 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "data", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -18,7 +19,7 @@
     { "top": "b4", "x": 480, "y": 160 }
   ],
   "blocks": {
-    "b7": { "name": "v3.emptyHeap", "next": "b20" },
+    "b7": { "name": "data.empty", "next": "b20" },
     "b21": {
       "name": "v3.loadFile",
       "slots": {
@@ -29,14 +30,14 @@
     "b25": { "name": "logic.set", "slots": { "name": "counter", "value": 0 }, "next": "b6" },
     "b6": { "name": "logic.do", "slots": { "name": "action" } },
     "b0": { "name": "logic.start", "inside": { "do": "b7" } },
-    "b1": { "name": "v3.heapEmpty" },
+    "b1": { "name": "data.is-empty" },
     "b3": { "name": "logic.not", "slots": { "value": { "block": "b1" } } },
     "b30": { "name": "logic.get", "slots": { "name": "counter" } },
     "b39": { "name": "logic.equal", "slots": { "left": { "block": "b30" }, "right": 0 } },
     "b23": { "name": "logic.set", "slots": { "name": "box", "value": "3." } },
     "b35": { "name": "logic.get", "slots": { "name": "box" } },
-    "b17": { "name": "v3.heapLength" },
-    "b16": { "name": "v3.indexHeap", "slots": { "arg1": { "block": "b17" } } },
+    "b17": { "name": "data.length" },
+    "b16": { "name": "data.index", "slots": { "index": { "block": "b17" } } },
     "b34": {
       "name": "logic.plus",
       "slots": { "left": { "block": "b35" }, "right": { "block": "b16" } }
@@ -48,7 +49,7 @@
       "inside": { "then": "b23", "else": "b36" },
       "next": "b8"
     },
-    "b19": { "name": "v3.pop" },
+    "b19": { "name": "data.pop" },
     "b13": {
       "name": "music.scale-degree",
       "slots": { "degree": { "block": "b19" }, "octave": 4 },

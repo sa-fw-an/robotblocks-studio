@@ -3,6 +3,8 @@ import { expect, test } from 'vitest';
 import contents from '../main';
 import info from '../plugin';
 import { findPrintedLine } from '../printed-line';
+import type { LogicService } from '../services';
+import { makeFakeWorld } from './fake-ctx';
 
 async function startLogic() {
   const kernel = await startPlugins({
@@ -41,6 +43,15 @@ test('Play clears the printed text', async () => {
   contents.run?.reset?.(api, { isHeadless: false });
 
   expect(findPrintedLine(api).read()).toBe('');
+});
+
+test("the logic service prints for another plugin's block, in that block's thread", async () => {
+  const api = await startLogic();
+  const world = makeFakeWorld();
+
+  api.services.get<LogicService>('logic').print(world.ctx, '[1,2]');
+
+  expect(world.sent).toEqual([{ name: 'logic.printed', data: { text: '[1,2]', thread: 1 } }]);
 });
 
 test('a headless run, like an export, leaves the printed text on screen alone', async () => {

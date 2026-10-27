@@ -24,10 +24,11 @@
     "b54": { "name": "logic.set", "slots": { "name": "bpm", "value": 60 }, "next": "b24" },
     "b57": { "name": "logic.get", "slots": { "name": "bpm" } },
     "b38": { "name": "logic.change-by", "slots": { "name": "bpm", "by": 15 }, "next": "b37" },
-    "b36": { "name": "music.volume" },
+    "b37v": { "name": "music.volume" },
+    "b37p": { "name": "logic.plus", "slots": { "left": { "block": "b37v" }, "right": 5 } },
     "b37": {
-      "name": "v3.increment",
-      "slots": { "arg1": { "block": "b36" }, "arg2": 5 },
+      "name": "music.set-master-volume",
+      "slots": { "volume": { "block": "b37p" } },
       "next": "b23"
     },
     "b23": { "name": "logic.do", "slots": { "name": "5-6" }, "next": "b26" },

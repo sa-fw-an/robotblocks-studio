@@ -15,7 +15,13 @@ engine's memory, `findStacks`, `runStack` and triggers.
 | Boolean | `and`, `or`, `not`, `xor`, `equal`, `not-equal`, `less`, `more`, `at-most`, `at-least`, `yes-no` |
 | Extras | `wait`, `print`, `comment`, `breakpoint`, `as-fraction`, `to-letter` |
 
-`plus`, `minus`, `times` and `divide` keep fractions exact, so 1/3 stays 1/3.
+`plus`, `minus`, `times` and `divide` keep fractions exact, so 1/3 stays 1/3. Like v3, `plus`
+joins words when either side isn't a number: `'pitch ' + 4` is `'pitch 4'`. Text that reads as a
+number, like `"3"` or `"1/3"`, still adds.
+
+Like v3, a `do` with no inputs, inside an action, passes on that action's inputs, so `input 1`
+in the action it calls reads the caller's first input. A `do` with inputs, and every `calc`,
+gives the action only its own inputs.
 
 `switch` runs the first `case` inside it whose value matches, or else the `default` (put it last).
 `case` and `default` only work inside a `switch`.
@@ -26,7 +32,8 @@ Nothing.
 
 ## Services it gives
 
-None.
+- `logic` (`services.ts`): `print(ctx, text)` shows text as a `print` block would, for the
+  calling block's thread. The data plugin's `show` blocks use it.
 
 ## Messages it sends
 

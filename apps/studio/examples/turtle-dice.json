@@ -42,8 +42,11 @@
       "next": "b130"
     },
     "b123": { "name": "logic.get", "slots": { "name": "box" } },
-    "b8": { "name": "logic.get", "slots": { "name": { "block": "b123" } } },
-    "b130": { "name": "v3.incrementOne", "slots": { "arg1": { "block": "b8" } }, "next": "b99" },
+    "b130": {
+      "name": "logic.change-by",
+      "slots": { "name": { "block": "b123" }, "by": 1 },
+      "next": "b99"
+    },
     "b117": { "name": "logic.get", "slots": { "name": "counter" } },
     "b96": { "name": "logic.mod", "slots": { "left": { "block": "b117" }, "right": 100 } },
     "b95": { "name": "logic.equal", "slots": { "left": 0, "right": { "block": "b96" } } },

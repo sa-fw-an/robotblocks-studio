@@ -50,14 +50,18 @@ test('the plugins list names every plugin the blocks need', () => {
 test('a block we lack becomes a v3 placeholder that keeps its arguments', () => {
   const { project, unsupported } = convert([
     [0, ['start', {}], 0, 0, [null, 1, null]],
-    [1, 'push', 0, 0, [0, 2, 3]],
-    [2, ['number', { value: 7 }], 0, 0, [1]],
+    [1, 'openProject', 0, 0, [0, 2, 3]],
+    [2, ['text', { value: 'song.html' }], 0, 0, [1]],
     [3, 'forward', 0, 0, [1, 4, null]],
     [4, ['number', { value: 100 }], 0, 0, [3]],
   ]);
 
-  expect(project.blocks.b1).toEqual({ name: 'v3.push', slots: { arg1: 7 }, next: 'b3' });
-  expect(unsupported).toEqual(new Map([['push', 1]]));
+  expect(project.blocks.b1).toEqual({
+    name: 'v3.openProject',
+    slots: { arg1: 'song.html' },
+    next: 'b3',
+  });
+  expect(unsupported).toEqual(new Map([['openProject', 1]]));
 });
 
 test("a placeholder leaves out a picture's web address, so the app never reaches outside", () => {
@@ -86,6 +90,18 @@ test("v3's set name in a start stack becomes the start block's name", () => {
   });
 });
 
+test("v3's second set name becomes ensemble's set name, which renames the turtle while running", () => {
+  const { project } = convert([
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, 'setturtlename2', 0, 0, [0, 2, 3]],
+    [2, ['text', { value: 'Yertle' }], 0, 0, [1]],
+    [3, 'setturtlename2', 0, 0, [1, 4, null]],
+    [4, ['text', { value: 'Myrtle' }], 0, 0, [3]],
+  ]);
+
+  expect(project.blocks.b3).toEqual({ name: 'ensemble.set-name', slots: { name: 'Myrtle' } });
+});
+
 test("v3's on-event-do-action becomes a when-I-receive stack that does the action", () => {
   const { project } = convert([
     [0, ['start', {}], 0, 0, [null, 1, null]],
@@ -102,8 +118,8 @@ test("v3's on-event-do-action becomes a when-I-receive stack that does the actio
   expect(project.blocks.b1d).toEqual({ name: 'logic.do', slots: { name: 'dance', inputs: [] } });
 });
 
-test("v3's plus joining words becomes a placeholder, since our plus adds only numbers", () => {
-  const { unsupported } = convert([
+test("v3's plus joining words becomes our plus, which joins words too", () => {
+  const { project } = convert([
     [0, ['start', {}], 0, 0, [null, 1, null]],
     [1, 'print', 0, 0, [0, 2, null]],
     [2, 'plus', 0, 0, [1, 3, 4]],
@@ -111,7 +127,100 @@ test("v3's plus joining words becomes a placeholder, since our plus adds only nu
     [4, ['number', { value: 4 }], 0, 0, [2]],
   ]);
 
+  expect(project.blocks.b2).toEqual({ name: 'logic.plus', slots: { left: 'pitch ', right: 4 } });
+});
+
+test("v3's plus of a scale degree and an accidental stays a placeholder, since our pitch can't read it", () => {
+  const { unsupported } = convert([
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, 'print', 0, 0, [0, 2, null]],
+    [2, 'plus', 0, 0, [1, 3, 4]],
+    [3, ['number', { value: 1 }], 0, 0, [2]],
+    [4, ['accidentalname', { value: 'natural ♮' }], 0, 0, [2]],
+  ]);
+
   expect(unsupported).toEqual(new Map([['plus', 1]]));
+});
+
+test("v3's heap, dictionary and ensemble blocks become the data and ensemble plugins' blocks", () => {
+  const { project } = convert([
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, 'setturtle', 0, 0, [0, 2, 3, null]],
+    [2, ['text', { value: 'Yertle' }], 0, 0, [1]],
+    [3, 'push', 0, 0, [1, 4, 5]],
+    [4, 'xturtle', 0, 0, [3, 6]],
+    [5, 'setDict', 0, 0, [3, 7, 8, 9, null]],
+    [6, ['text', { value: 'Myrtle' }], 0, 0, [4]],
+    [7, ['text', { value: 'Notes' }], 0, 0, [5]],
+    [8, ['text', { value: 'a' }], 0, 0, [5]],
+    [9, ['number', { value: 1 }], 0, 0, [5]],
+  ]);
+
+  expect(project.blocks).toMatchObject({
+    b1: { name: 'ensemble.as-thread', slots: { name: 'Yertle' }, inside: { do: 'b3' } },
+    b3: { name: 'data.push', slots: { value: { block: 'b4' } }, next: 'b5' },
+    b4: { name: 'ensemble.thread-x', slots: { name: 'Myrtle' } },
+    b5: { name: 'data.set', slots: { name: 'Notes', key: 'a', value: 1 } },
+  });
+  expect(project.plugins.map((plugin) => plugin.name)).toEqual(['logic', 'data', 'ensemble']);
+});
+
+test("v3's make block keeps its name and inputs, and its connect blocks reads a note's docks", () => {
+  const { project } = convert([
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['storein2', { value: 'box' }], 0, 0, [0, 2, 7]],
+    [2, 'makeblock', 0, 0, [1, 3, 4, 5, 6]],
+    [3, ['text', { value: 'note' }], 0, 0, [2]],
+    [4, ['solfege', { value: 'mi' }], 0, 0, [2]],
+    [5, ['number', { value: 4 }], 0, 0, [2]],
+    [6, ['number', { value: 8 }], 0, 0, [2]],
+    [7, 'dockblock', 0, 0, [1, 8, 9, 10, null]],
+    [8, ['namedbox', { value: 'box' }], 0, 0, [7]],
+    [9, ['number', { value: 3 }], 0, 0, [7]],
+    [10, ['namedbox', { value: 'box2' }], 0, 0, [7]],
+  ]);
+
+  expect(project.blocks.b2).toEqual({
+    name: 'program-blocks.make-block',
+    slots: { inputs: ['mi', 4, 8], name: 'note' },
+  });
+  expect(project.blocks.b7).toEqual({
+    name: 'program-blocks.connect-block',
+    slots: { place: 'next', parent: { block: 'b8' }, child: { block: 'b10' } },
+  });
+});
+
+test("v3's add finds its box by a word too, and adds to the heading like v3's setter", () => {
+  const { project } = convert([
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, 'increment', 0, 0, [0, 2, 3, 4]],
+    [2, ['text', { value: 'score' }], 0, 0, [1]],
+    [3, ['number', { value: 5 }], 0, 0, [1]],
+    [4, 'increment', 0, 0, [1, 5, 6, null]],
+    [5, 'heading', 0, 0, [4]],
+    [6, ['number', { value: 90 }], 0, 0, [4]],
+  ]);
+
+  expect(project.blocks.b1).toEqual({
+    name: 'logic.change-by',
+    slots: { name: 'score', by: 5 },
+    next: 'b4',
+  });
+  expect(project.blocks.b4?.name).toBe('turtle.set-heading');
+});
+
+test("v3's hidden clamp becomes a repeat of 1 around its blocks", () => {
+  const { project } = convert([
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, 'clamp', 0, 0, [0, 2, null]],
+    [2, 'penup', 0, 0, [1, null]],
+  ]);
+
+  expect(project.blocks.b1).toEqual({
+    name: 'logic.repeat',
+    slots: { times: 1 },
+    inside: { do: 'b2' },
+  });
 });
 
 test("v3's tuplet with a worked-out count becomes a placeholder that keeps its blocks", () => {

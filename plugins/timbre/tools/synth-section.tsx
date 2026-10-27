@@ -1,0 +1,137 @@
+import type { ReactNode } from 'react';
+import type { PlainValue } from '@rbs/plugin-api';
+import { WAVES } from '../design-parts';
+import { chooseSynthStep, setSettingStep } from '../timbre-edits';
+import type { SectionProps } from './section-props';
+import { SettingChoice, SettingSlider } from './setting-slider';
+
+// Each kind of synth and the block that makes it, in the order v3's Timbre tool shows them.
+const KINDS = [
+  { kind: 'oscillator', block: 'timbre.oscillator' },
+  { kind: 'am', block: 'timbre.am-synth' },
+  { kind: 'fm', block: 'timbre.fm-synth' },
+  { kind: 'duo', block: 'timbre.duo-synth' },
+] as const;
+
+// Slider ends near v3's own pie menus; a typed slot on the block can still go further.
+const MOST_PARTIALS = 20;
+const MOST_HARMONICITY = 8;
+const MOST_MODULATION = 30;
+const MOST_VIBRATO_RATE = 30;
+const FULL = 100;
+
+function makeSetter(props: SectionProps, block: string, slot: string) {
+  return (value: PlainValue): void => {
+    props.apply((project) => setSettingStep(project, props.top, { block, slot, value }));
+  };
+}
+
+function OscillatorSettings(props: SectionProps): ReactNode {
+  const { api, design } = props;
+  if (design.synth.kind !== 'oscillator') return null;
+  const word = (key: string) => api.text.find(key);
+  const waves = WAVES.map((wave) => ({ value: wave, word: word(`oscillator.options.${wave}`) }));
+  return (
+    <>
+      <SettingChoice
+        label={word('oscillator.slots.type')}
+        value={design.synth.wave}
+        choices={waves}
+        onCommit={makeSetter(props, 'timbre.oscillator', 'type')}
+      />
+      <SettingSlider
+        label={word('oscillator.slots.partials')}
+        value={design.synth.partialCount}
+        min={0}
+        max={MOST_PARTIALS}
+        step={1}
+        onCommit={makeSetter(props, 'timbre.oscillator', 'partials')}
+      />
+    </>
+  );
+}
+
+function SynthSettings(props: SectionProps): ReactNode {
+  const { api, design } = props;
+  const synth = design.synth;
+  switch (synth.kind) {
+    case 'oscillator':
+      return <OscillatorSettings {...props} />;
+    case 'am':
+      return (
+        <SettingSlider
+          label={api.text.find('am-synth.slots.harmonicity')}
+          value={synth.harmonicity}
+          min={0}
+          max={MOST_HARMONICITY}
+          step={0.5}
+          onCommit={makeSetter(props, 'timbre.am-synth', 'harmonicity')}
+        />
+      );
+    case 'fm':
+      return (
+        <SettingSlider
+          label={api.text.find('fm-synth.slots.modulation')}
+          value={synth.modulationIndex}
+          min={0}
+          max={MOST_MODULATION}
+          step={1}
+          onCommit={makeSetter(props, 'timbre.fm-synth', 'modulation')}
+        />
+      );
+    case 'duo':
+      return <DuoSettings {...props} />;
+  }
+}
+
+function DuoSettings(props: SectionProps): ReactNode {
+  const { api, design } = props;
+  if (design.synth.kind !== 'duo') return null;
+  const { vibrato } = design.synth;
+  return (
+    <>
+      <SettingSlider
+        label={api.text.find('duo-synth.slots.rate')}
+        value={vibrato.rateHz}
+        min={0}
+        max={MOST_VIBRATO_RATE}
+        step={1}
+        onCommit={makeSetter(props, 'timbre.duo-synth', 'rate')}
+      />
+      <SettingSlider
+        label={api.text.find('duo-synth.slots.intensity')}
+        value={vibrato.depth}
+        min={0}
+        max={FULL}
+        step={1}
+        onCommit={makeSetter(props, 'timbre.duo-synth', 'intensity')}
+      />
+    </>
+  );
+}
+
+/** Which synth the timbre is, and that synth's own settings. */
+export function SynthSection(props: SectionProps): ReactNode {
+  const { api, design, top } = props;
+  return (
+    <fieldset className="timbre-section">
+      <legend>{api.text.find('tool.synth')}</legend>
+      <div className="timbre-kinds">
+        {KINDS.map(({ kind, block }) => (
+          <label key={kind} className="timbre-kind">
+            <input
+              type="radio"
+              name={`timbre-synth-${top}`}
+              checked={design.synth.kind === kind}
+              onChange={() => {
+                props.apply((project) => chooseSynthStep(project, top, block));
+              }}
+            />
+            {api.text.find(`tool.kinds.${kind}`)}
+          </label>
+        ))}
+      </div>
+      <SynthSettings {...props} />
+    </fieldset>
+  );
+}

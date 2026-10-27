@@ -1,0 +1,104 @@
+{
+  "title": "乐团",
+  "palettes": {
+    "ensemble": "乐团"
+  },
+  "name": {
+    "label": "乌龟名称"
+  },
+  "set-name": {
+    "label": "设置音乐元素或实体名称的块标签",
+    "slots": {
+      "name": "名称"
+    }
+  },
+  "thread-count": {
+    "label": "乌龟数量"
+  },
+  "nth-thread": {
+    "label": "用于识别乐队中特定乌龟的块标签",
+    "slots": {
+      "number": "數字"
+    }
+  },
+  "thread-exists": {
+    "label": "找到乌龟",
+    "slots": {
+      "name": "名称"
+    }
+  },
+  "as-thread": {
+    "label": "设置乌龟",
+    "slots": {
+      "name": "名称"
+    }
+  },
+  "new-thread": {
+    "label": "新乌龟",
+    "slots": {
+      "name": "名称"
+    }
+  },
+  "start-thread": {
+    "label": "启动乌龟",
+    "slots": {
+      "name": "名称"
+    }
+  },
+  "stop-thread": {
+    "label": "停止乌龟",
+    "slots": {
+      "name": "名称"
+    }
+  },
+  "sync": {
+    "label": "乌龟同步",
+    "slots": {
+      "name": "名称"
+    }
+  },
+  "thread-x": {
+    "label": "乌龟 X 坐标",
+    "slots": {
+      "name": "名称"
+    }
+  },
+  "thread-y": {
+    "label": "乌龟 Y 坐标",
+    "slots": {
+      "name": "名称"
+    }
+  },
+  "thread-heading": {
+    "label": "乌龟朝向",
+    "slots": {
+      "name": "名称"
+    }
+  },
+  "thread-color": {
+    "label": "乌龟颜色",
+    "slots": {
+      "name": "名称"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "名称",
+      "x": "X座標",
+      "y": "Y座標"
+    }
+  },
+  "set-thread-color": {
+    "label": "设置乌龟颜色",
+    "slots": {
+      "color": "顏色"
+    }
+  },
+  "thread-heap": {
+    "label": "乌龟索引堆",
+    "slots": {
+      "name": "名称",
+      "index": "索引"
+    }
+  }
+}

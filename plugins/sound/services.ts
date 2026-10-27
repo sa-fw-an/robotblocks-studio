@@ -16,6 +16,30 @@ export type SynthName =
   | 'pink-noise'
   | 'brown-noise';
 
+/** A designed synth's wave, as on v3's oscillator block. */
+export type Wave = 'sine' | 'square' | 'triangle' | 'sawtooth';
+
+/** A designed synth's filter kind, as on v3's filter block (Tone's own filter kinds). */
+export type FilterKind =
+  'highpass' | 'lowpass' | 'bandpass' | 'highshelf' | 'lowshelf' | 'notch' | 'allpass' | 'peaking';
+
+/** An instrument made in the Timbre tool: which synth, its harmonics, envelope and filters (11 §6.1). */
+export type SynthDesign = {
+  synth:
+    // `partialCount` is how many harmonics of the wave sound; 0 plays the whole wave.
+    | { kind: 'oscillator'; wave: Wave; partialCount: number }
+    | { kind: 'am'; harmonicity: number }
+    | { kind: 'fm'; modulationIndex: number }
+    // `depth` is 0 to 100; `rateHz` is how many wobbles a second.
+    | { kind: 'duo'; vibrato: { depth: number; rateHz: number } };
+  // How loud each harmonic is, 0 to 1, the note itself first. Empty keeps the synth's own wave.
+  partials: number[];
+  // Times in seconds, `sustain` 0 to 1. A release longer than any built-in synth's is cut to it.
+  envelope: { attack: number; decay: number; sustain: number; release: number };
+  // The note plays through each filter in turn. `rolloff` is in decibels per octave.
+  filters: { kind: FilterKind; rolloff: -12 | -24 | -48 | -96; hz: number }[];
+};
+
 /** One recorded note of an instrument: its file, and the note it was recorded at, like `C4` or `F#5`. */
 export type Recording = { url: string; note: string };
 
@@ -27,7 +51,9 @@ export type InstrumentSource =
   // A recording with no pitch of its own, like a drum. It always plays as recorded, to its end.
   | { kind: 'unpitched-sample'; url: string; defaultVolume?: number }
   // A sound Tone.js makes. A hit plays it at `hz`.
-  | { kind: 'synth'; synth: SynthName; hz: number; defaultVolume?: number };
+  | { kind: 'synth'; synth: SynthName; hz: number; defaultVolume?: number }
+  // A synth designed with the Timbre tool. A hit plays middle C.
+  | { kind: 'designed-synth'; design: SynthDesign; defaultVolume?: number };
 
 /** An effect on one note. Rates are wobbles a second; `depth`, `amount` and `delayMs` follow v3's chorus, tremolo and distortion blocks (07 §9.1). */
 export type SoundEffect =
