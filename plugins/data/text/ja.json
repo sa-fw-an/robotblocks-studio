@@ -1,0 +1,98 @@
+{
+  "palettes": {
+    "heap": "ヒープ",
+    "dictionary": "辞書"
+  },
+  "push": {
+    "label": "プッシュ",
+    "slots": {
+      "value": "値"
+    }
+  },
+  "pop": {
+    "label": "ポップ"
+  },
+  "index": {
+    "label": "ヒープに番号をふる",
+    "slots": {
+      "index": "インデックス"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "インデックス",
+      "value": "値"
+    }
+  },
+  "length": {
+    "label": "ヒープの長さ"
+  },
+  "is-empty": {
+    "label": "ヒープは空ですか？"
+  },
+  "empty": {
+    "label": "空のヒープ"
+  },
+  "reverse": {
+    "label": "ヒープを逆にする"
+  },
+  "heap": {
+    "label": "ヒープ"
+  },
+  "show-heap": {
+    "label": "ヒープを表示する"
+  },
+  "save-heap": {
+    "label": "ヒープを保存する",
+    "slots": {
+      "file": "ファイル"
+    }
+  },
+  "set-heap": {
+    "label": "ヒープを設定する",
+    "slots": {
+      "heap": "ヒープ"
+    }
+  },
+  "set": {
+    "label": "値を設定",
+    "slots": {
+      "name": "名前",
+      "key": "調",
+      "value": "値"
+    }
+  },
+  "get": {
+    "label": "数価を表す",
+    "slots": {
+      "name": "名前",
+      "key": "調"
+    }
+  },
+  "dictionary": {
+    "label": "辞書",
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "show-dictionary": {
+    "label": "辞書を表す",
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "save-dictionary": {
+    "label": "辞書を保存",
+    "slots": {
+      "name": "名前",
+      "file": "ファイル"
+    }
+  },
+  "set-dictionary": {
+    "label": "辞書を設定",
+    "slots": {
+      "name": "名前",
+      "dictionary": "辞書"
+    }
+  }
+}

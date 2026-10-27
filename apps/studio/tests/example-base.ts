@@ -13,7 +13,7 @@ import { makeTestPlugin } from './test-base';
 
 // About 20 seconds of each example is enough to hear its notes and see it draw.
 const EXAMPLE_SECONDS = 20;
-const EVERY_PLUGIN = ['logic', 'stage', 'turtle', 'sound', 'music', 'drums'];
+const EVERY_PLUGIN = catalog.map((entry) => entry.info.name);
 
 /** One converted example, as `examples/examples.json` lists it. */
 export type ListedExample = { file: string; title: string; from: string; unsupported: string[] };
@@ -112,6 +112,7 @@ export async function runExample(fileText: string): Promise<ExampleRun> {
     problems,
     failures: result.errors.map((message) => readFailure(message, blockNameOf)),
     noteCount: notes.length,
-    drawingCount: drawingsOn(stage).length,
+    // A clear only wipes the stage, so it doesn't count as drawing.
+    drawingCount: drawingsOn(stage).filter((drawing) => drawing.kind !== 'clear').length,
   };
 }

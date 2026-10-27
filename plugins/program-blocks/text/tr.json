@@ -1,0 +1,24 @@
+{
+  "title": "Program",
+  "palettes": {
+    "program": "Program"
+  },
+  "make-block": {
+    "label": "blok yapmak",
+    "slots": {
+      "name": "ad",
+      "inputs": "girdi"
+    }
+  },
+  "connect-block": {
+    "options": {
+      "next": "aşağıda"
+    }
+  },
+  "move-block": {
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  }
+}

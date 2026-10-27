@@ -1,0 +1,104 @@
+{
+  "title": "Ensemble",
+  "palettes": {
+    "ensemble": "Ensemble"
+  },
+  "name": {
+    "label": "nom de la tortue"
+  },
+  "set-name": {
+    "label": "régler le nom",
+    "slots": {
+      "name": "nom"
+    }
+  },
+  "thread-count": {
+    "label": "compte des tortues"
+  },
+  "nth-thread": {
+    "label": "nom de la n-ième tortue",
+    "slots": {
+      "number": "nombre"
+    }
+  },
+  "thread-exists": {
+    "label": "tortue trouvée",
+    "slots": {
+      "name": "nom"
+    }
+  },
+  "as-thread": {
+    "label": "régler la tortue",
+    "slots": {
+      "name": "nom"
+    }
+  },
+  "new-thread": {
+    "label": "nouvelle tortue",
+    "slots": {
+      "name": "nom"
+    }
+  },
+  "start-thread": {
+    "label": "démarrer la tortue",
+    "slots": {
+      "name": "nom"
+    }
+  },
+  "stop-thread": {
+    "label": "arrêter la tortue",
+    "slots": {
+      "name": "nom"
+    }
+  },
+  "sync": {
+    "label": "synchronisation de la tortue",
+    "slots": {
+      "name": "nom"
+    }
+  },
+  "thread-x": {
+    "label": "tortue x",
+    "slots": {
+      "name": "nom"
+    }
+  },
+  "thread-y": {
+    "label": "tortue y",
+    "slots": {
+      "name": "nom"
+    }
+  },
+  "thread-heading": {
+    "label": "direction de la tortue",
+    "slots": {
+      "name": "nom"
+    }
+  },
+  "thread-color": {
+    "label": "couleur de la tortue",
+    "slots": {
+      "name": "nom"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "nom",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "set-thread-color": {
+    "label": "régler la couleur de la tortue",
+    "slots": {
+      "color": "la couleur"
+    }
+  },
+  "thread-heap": {
+    "label": "tas d'index de la tortue",
+    "slots": {
+      "name": "nom",
+      "index": "index"
+    }
+  }
+}

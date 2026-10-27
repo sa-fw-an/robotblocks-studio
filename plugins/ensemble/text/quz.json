@@ -1,0 +1,104 @@
+{
+  "title": "Conjunto",
+  "palettes": {
+    "ensemble": "Conjunto"
+  },
+  "name": {
+    "label": "renombrar tortuga"
+  },
+  "set-name": {
+    "label": "Sutita tahachik",
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "thread-count": {
+    "label": "tortuga yupay"
+  },
+  "nth-thread": {
+    "label": "n kaq tortuga suti",
+    "slots": {
+      "number": "yupana"
+    }
+  },
+  "thread-exists": {
+    "label": "tarisqa tortuga",
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "as-thread": {
+    "label": "set tortuga",
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "new-thread": {
+    "label": "musuq tortuga",
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "start-thread": {
+    "label": "iniciar tortuga",
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "stop-thread": {
+    "label": "detener tortuga",
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "sync": {
+    "label": "tortuga sincronización",
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "thread-x": {
+    "label": "tortuga x",
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "thread-y": {
+    "label": "tortuga y",
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "thread-heading": {
+    "label": "tortuga umalliq",
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "thread-color": {
+    "label": "tortuga color",
+    "slots": {
+      "name": "nombre"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "nombre",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "set-thread-color": {
+    "label": "tortuga colorta churay",
+    "slots": {
+      "color": "llimp'i"
+    }
+  },
+  "thread-heap": {
+    "label": "tortuga indis montón",
+    "slots": {
+      "name": "nombre",
+      "index": "posición"
+    }
+  }
+}

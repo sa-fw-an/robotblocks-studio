@@ -1,0 +1,5 @@
+{
+  "title": "MIDI export",
+  "description": "Saves the notes your program plays as a MIDI file, for other music programs.",
+  "label": "MIDI file"
+}

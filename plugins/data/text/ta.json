@@ -1,0 +1,98 @@
+{
+  "palettes": {
+    "heap": "குவியல்",
+    "dictionary": "அகராதி"
+  },
+  "push": {
+    "label": "தள்ளு",
+    "slots": {
+      "value": "மதிப்பு"
+    }
+  },
+  "pop": {
+    "label": "வரல்"
+  },
+  "index": {
+    "label": "குறியீட்டு குவியல்",
+    "slots": {
+      "index": "குறியீட்டு"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "குறியீட்டு",
+      "value": "மதிப்பு"
+    }
+  },
+  "length": {
+    "label": "குவியல் நீளம்"
+  },
+  "is-empty": {
+    "label": "குவியல் காலியா?"
+  },
+  "empty": {
+    "label": "வெற்றுக்குவியல்"
+  },
+  "reverse": {
+    "label": "தலைகீழ் குவியல்"
+  },
+  "heap": {
+    "label": "குவியல்"
+  },
+  "show-heap": {
+    "label": "குவியலைக்காட்டு"
+  },
+  "save-heap": {
+    "label": "குவியலை சேமிக்க",
+    "slots": {
+      "file": "கோப்பு"
+    }
+  },
+  "set-heap": {
+    "label": "குவியல் அமைக்க",
+    "slots": {
+      "heap": "குவியல்"
+    }
+  },
+  "set": {
+    "label": "மதிப்பு அமைக்க",
+    "slots": {
+      "name": "பெயர்",
+      "key": "முக்கிய",
+      "value": "மதிப்பு"
+    }
+  },
+  "get": {
+    "label": "மதிப்பு கிடைக்கும்",
+    "slots": {
+      "name": "பெயர்",
+      "key": "முக்கிய"
+    }
+  },
+  "dictionary": {
+    "label": "அகராதி",
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "show-dictionary": {
+    "label": "அகராதியைக் காட்டு",
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "save-dictionary": {
+    "label": "அகராதியை சேமிக்கவும்",
+    "slots": {
+      "name": "பெயர்",
+      "file": "கோப்பு"
+    }
+  },
+  "set-dictionary": {
+    "label": "அகராதி அமைக்க",
+    "slots": {
+      "name": "பெயர்",
+      "dictionary": "அகராதி"
+    }
+  }
+}

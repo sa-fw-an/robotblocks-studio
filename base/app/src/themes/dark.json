@@ -46,6 +46,11 @@
       "stroke": "#212121",
       "highlight": "#212121"
     },
+    "tools.tools": {
+      "fill": "#2E7D32",
+      "stroke": "#1B5E20",
+      "highlight": "#1B5E20"
+    },
     "drums.drum": {
       "fill": "#00838F",
       "stroke": "#005662",
@@ -100,6 +105,31 @@
       "fill": "#00838F",
       "stroke": "#005662",
       "highlight": "#005662"
+    },
+    "tools.tools": {
+      "fill": "#2E7D32",
+      "stroke": "#1B5E20",
+      "highlight": "#1B5E20"
+    },
+    "data.heap": {
+      "fill": "#5D4037",
+      "stroke": "#3E2723",
+      "highlight": "#3E2723"
+    },
+    "data.dictionary": {
+      "fill": "#5D4037",
+      "stroke": "#3E2723",
+      "highlight": "#3E2723"
+    },
+    "ensemble.ensemble": {
+      "fill": "#3949AB",
+      "stroke": "#283593",
+      "highlight": "#283593"
+    },
+    "program-blocks.program": {
+      "fill": "#424242",
+      "stroke": "#212121",
+      "highlight": "#212121"
     }
   }
 }

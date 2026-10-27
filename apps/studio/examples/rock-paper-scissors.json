@@ -11,7 +11,8 @@
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 },
-    { "name": "drums", "version": 1 }
+    { "name": "drums", "version": 1 },
+    { "name": "ensemble", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -70,7 +71,7 @@
     "b302": { "name": "logic.equal", "slots": { "left": { "block": "b301" }, "right": 0 } },
     "b273": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 0 }, "next": "b297" },
     "b297": { "name": "logic.do", "slots": { "name": "click" }, "next": "b49" },
-    "b60": { "name": "v3.turtlename", "slots": { "value": "Scissor" } },
+    "b60": { "name": "ensemble.name" },
     "b66": { "name": "logic.set", "slots": { "name": "players move", "value": 0 } },
     "b50": {
       "name": "logic.case",
@@ -259,9 +260,9 @@
       "inside": { "do": "b147" }
     },
     "b249": {
-      "name": "v3.setturtle",
-      "slots": { "arg1": "result" },
-      "inside": { "mouth2": "b136" }
+      "name": "ensemble.as-thread",
+      "slots": { "name": "result" },
+      "inside": { "do": "b136" }
     },
     "b220": {
       "name": "logic.action",
@@ -298,9 +299,9 @@
     "b266": { "name": "v3.media", "slots": { "value": "" } },
     "b264": { "name": "v3.turtleshell", "slots": { "arg1": 0, "arg2": { "block": "b266" } } },
     "b262": {
-      "name": "v3.setturtle",
-      "slots": { "arg1": "result" },
-      "inside": { "mouth2": "b264" },
+      "name": "ensemble.as-thread",
+      "slots": { "name": "result" },
+      "inside": { "do": "b264" },
       "next": "b245"
     },
     "b245": {

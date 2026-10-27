@@ -1,0 +1,134 @@
+import type { Booking } from '@rbs/plugin-api';
+import type { HitBooking, NoteBooking } from '../sound/services';
+import { drumKeyOf, programOf } from './general-midi';
+import type { MidiEvent } from './midi-file';
+
+/** One sound to write: its MIDI key, its pitch bend, and its run times in seconds. */
+type MidiSound = { key: number; bend: number; at: number; length: number; volume: number };
+
+/** The sounds of one channel of the sound service: one thread playing one instrument. */
+type SoundTrack = { instrument: string; isDrum: boolean; sounds: MidiSound[] };
+
+const NOTE_OFF = 0x80;
+const NOTE_ON = 0x90;
+const PROGRAM_CHANGE = 0xc0;
+const PITCH_BEND = 0xe0;
+// MIDI counts channels from 0, so General MIDI's drum channel 10 is 9.
+const DRUM_CHANNEL = 9;
+const MIDI_CHANNELS = 16;
+const MIDDLE_A_KEY = 69;
+const MIDDLE_A_HZ = 440;
+const SEMITONES_PER_OCTAVE = 12;
+const HIGHEST_KEY = 127;
+// A bend of 8192 is none. General MIDI bends up to 2 semitones each way.
+const NO_BEND = 8192;
+const BEND_SEMITONES = 2;
+// Closer than a hundredth of a semitone sounds in tune, so it needs no bend.
+const IN_TUNE_SEMITONES = 0.01;
+const LOUDEST_VOLUME = 100;
+const HIGHEST_VELOCITY = 127;
+
+// Pitches between MIDI keys play the nearest key, bent to the pitch (07 §13.2).
+function keyAndBend(hz: number): { key: number; bend: number } {
+  const exactKey = MIDDLE_A_KEY + SEMITONES_PER_OCTAVE * Math.log2(hz / MIDDLE_A_HZ);
+  const key = Math.round(exactKey);
+  const offKey = exactKey - key;
+  if (Math.abs(offKey) < IN_TUNE_SEMITONES) return { key, bend: NO_BEND };
+  return { key, bend: Math.round(NO_BEND + (offKey / BEND_SEMITONES) * NO_BEND) };
+}
+
+function hitSound(hit: HitBooking): MidiSound {
+  const key = drumKeyOf(hit.instrument);
+  return { key, bend: NO_BEND, at: hit.at, length: hit.length, volume: hit.volume };
+}
+
+function noteSound(note: NoteBooking): MidiSound {
+  return { ...keyAndBend(note.hz), at: note.at, length: note.length, volume: note.volume };
+}
+
+type Tracks = Map<string, SoundTrack>;
+
+function addSound(
+  tracks: Tracks,
+  booked: HitBooking | NoteBooking,
+  sound: MidiSound,
+  isDrum: boolean,
+): void {
+  // A pitch MIDI has no key for can't be written.
+  if (sound.key < 0 || sound.key > HIGHEST_KEY) return;
+  const track = tracks.get(booked.channel) ?? { instrument: booked.instrument, isDrum, sounds: [] };
+  track.sounds.push(sound);
+  tracks.set(booked.channel, track);
+}
+
+// One track per channel of the sound service, in the order the channels first sound.
+function groupByChannel(bookings: readonly Booking[]): SoundTrack[] {
+  const tracks: Tracks = new Map();
+  for (const booking of bookings) {
+    // The sound plugin records exactly HitBooking and NoteBooking under these names (07 §13.2).
+    if (booking.name === 'sound.hit') {
+      const hit = booking.data as HitBooking;
+      addSound(tracks, hit, hitSound(hit), true);
+    }
+    if (booking.name === 'sound.note') {
+      const note = booking.data as NoteBooking;
+      addSound(tracks, note, noteSound(note), false);
+    }
+  }
+  return [...tracks.values()];
+}
+
+// Volume 0 to 100 becomes velocity 1 to 127; velocity 0 would mean "note off".
+function velocityOf(volume: number): number {
+  const velocity = Math.round((volume / LOUDEST_VOLUME) * HIGHEST_VELOCITY);
+  return Math.min(Math.max(velocity, 1), HIGHEST_VELOCITY);
+}
+
+function bendEvent(tick: number, channel: number, bend: number): MidiEvent {
+  return { tick, bytes: [PITCH_BEND | channel, bend & 0x7f, bend >>> 7] };
+}
+
+// At one tick, a note ends before the next one starts, so a repeated key is heard twice.
+function inPlayOrder(first: MidiEvent, second: MidiEvent): number {
+  const isOff = (event: MidiEvent): number => (((event.bytes[0] ?? 0) & 0xf0) === NOTE_OFF ? 0 : 1);
+  return first.tick - second.tick || isOff(first) - isOff(second);
+}
+
+function trackEvents(
+  track: SoundTrack,
+  channel: number,
+  tickAt: (seconds: number) => number,
+): MidiEvent[] {
+  const events: MidiEvent[] = track.isDrum
+    ? []
+    : [{ tick: 0, bytes: [PROGRAM_CHANGE | channel, programOf(track.instrument)] }];
+  let bend = NO_BEND;
+  for (const sound of track.sounds) {
+    const start = tickAt(sound.at);
+    const end = Math.max(tickAt(sound.at + sound.length), start + 1);
+    if (sound.bend !== bend) events.push(bendEvent(start, channel, sound.bend));
+    bend = sound.bend;
+    events.push({ tick: start, bytes: [NOTE_ON | channel, sound.key, velocityOf(sound.volume)] });
+    events.push({ tick: end, bytes: [NOTE_OFF | channel, sound.key, 0] });
+  }
+  return events.sort(inPlayOrder);
+}
+
+// Each tuned track gets a channel of its own, skipping the drum channel; after 15, they share.
+function tunedChannel(tunedIndex: number): number {
+  const channel = tunedIndex % (MIDI_CHANNELS - 1);
+  return channel < DRUM_CHANNEL ? channel : channel + 1;
+}
+
+/** One MIDI track for each thread and instrument, from a render's sound bookings, with drums on channel 10. */
+export function soundTracks(
+  bookings: readonly Booking[],
+  tickAt: (seconds: number) => number,
+): MidiEvent[][] {
+  let tunedCount = 0;
+  return groupByChannel(bookings).map((track) => {
+    if (track.isDrum) return trackEvents(track, DRUM_CHANNEL, tickAt);
+    tunedCount += 1;
+    return trackEvents(track, tunedChannel(tunedCount - 1), tickAt);
+  });
+}

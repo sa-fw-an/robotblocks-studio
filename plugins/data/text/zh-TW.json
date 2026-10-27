@@ -1,0 +1,98 @@
+{
+  "palettes": {
+    "heap": "堆疊",
+    "dictionary": "字典"
+  },
+  "push": {
+    "label": "存入堆疊",
+    "slots": {
+      "value": "值"
+    }
+  },
+  "pop": {
+    "label": "取出堆疊"
+  },
+  "index": {
+    "label": "索引堆",
+    "slots": {
+      "index": "指數"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "指數",
+      "value": "值"
+    }
+  },
+  "length": {
+    "label": "堆疊長度"
+  },
+  "is-empty": {
+    "label": "堆空？"
+  },
+  "empty": {
+    "label": "清除堆疊"
+  },
+  "reverse": {
+    "label": "反向堆"
+  },
+  "heap": {
+    "label": "堆疊"
+  },
+  "show-heap": {
+    "label": "顯示堆疊"
+  },
+  "save-heap": {
+    "label": "保存堆疊",
+    "slots": {
+      "file": "文件"
+    }
+  },
+  "set-heap": {
+    "label": "設定堆",
+    "slots": {
+      "heap": "堆疊"
+    }
+  },
+  "set": {
+    "label": "設定值",
+    "slots": {
+      "name": "姓名",
+      "key": "鑰匙",
+      "value": "值"
+    }
+  },
+  "get": {
+    "label": "獲得價值",
+    "slots": {
+      "name": "姓名",
+      "key": "鑰匙"
+    }
+  },
+  "dictionary": {
+    "label": "字典",
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "show-dictionary": {
+    "label": "顯示字典",
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "save-dictionary": {
+    "label": "保存字典",
+    "slots": {
+      "name": "姓名",
+      "file": "文件"
+    }
+  },
+  "set-dictionary": {
+    "label": "設定字典",
+    "slots": {
+      "name": "姓名",
+      "dictionary": "字典"
+    }
+  }
+}

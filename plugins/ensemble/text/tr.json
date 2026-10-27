@@ -1,0 +1,104 @@
+{
+  "title": "Topluluk",
+  "palettes": {
+    "ensemble": "Topluluk"
+  },
+  "name": {
+    "label": "kaplumbağa adı"
+  },
+  "set-name": {
+    "label": "set adı",
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "thread-count": {
+    "label": "kaplumbağa sayımı"
+  },
+  "nth-thread": {
+    "label": "n'inci kaplumbağa adı",
+    "slots": {
+      "number": "sayı"
+    }
+  },
+  "thread-exists": {
+    "label": "kaplumbağa bulundu",
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "as-thread": {
+    "label": "kaplumbağa ayarla",
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "new-thread": {
+    "label": "yeni kaplumbağa",
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "start-thread": {
+    "label": "kaplumbağa başlat",
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "stop-thread": {
+    "label": "kaplumbağayı durdur",
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "sync": {
+    "label": "kaplumbağa senkronizasyonu",
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "thread-x": {
+    "label": "kaplumbağa x",
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "thread-y": {
+    "label": "kaplumbağa y",
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "thread-heading": {
+    "label": "kaplumbağa yönü",
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "thread-color": {
+    "label": "kaplumbağa rengi",
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "ad",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "set-thread-color": {
+    "label": "kaplumbağa rengini ayarla",
+    "slots": {
+      "color": "renk"
+    }
+  },
+  "thread-heap": {
+    "label": "turtle dizin yığını",
+    "slots": {
+      "name": "ad",
+      "index": "dizin"
+    }
+  }
+}

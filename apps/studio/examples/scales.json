@@ -37,7 +37,7 @@
       "next": "b62"
     },
     "b78": { "name": "music.key" },
-    "b77": { "name": "v3.plus", "slots": { "arg1": "Key of ", "arg2": { "block": "b78" } } },
+    "b77": { "name": "logic.plus", "slots": { "left": "Key of ", "right": { "block": "b78" } } },
     "b62": { "name": "logic.print", "slots": { "value": { "block": "b77" } } },
     "b1": {
       "name": "music.note",

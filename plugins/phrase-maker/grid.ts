@@ -1,0 +1,111 @@
+import { addFractions, makeFraction, multiplyFractions } from '@rbs/plugin-api';
+import type { Fraction } from '@rbs/plugin-api';
+import { hertzOfSemitone, semitoneOf } from './pitches';
+import type { Pitch } from './pitches';
+
+/** One row of the grid: a pitch, a pitch in hertz, or a drum by its id, like `snare`. */
+export type GridRow =
+  | { kind: 'pitch'; pitch: Pitch }
+  | { kind: 'hertz'; hertz: number }
+  | { kind: 'drum'; drum: string };
+
+/** One column: a note value, and the rows marked in it, by row number. Several marks make a chord. */
+export type GridColumn = { value: Fraction; marked: number[] };
+
+/** The Phrase Maker's grid: pitches and drums down, notes across (11 §6.1). */
+export type Grid = { rows: GridRow[]; columns: GridColumn[] };
+
+// v3 refuses notes shorter than 1/256 ("Maximum value of 256 has been exceeded").
+const SHORTEST_NOTE_BOTTOM = 256;
+
+function replaceColumns(grid: Grid, start: number, count: number, added: GridColumn[]): Grid {
+  const columns = grid.columns.toSpliced(start, count, ...added);
+  return { ...grid, columns };
+}
+
+/** Marks the cell, or unmarks it when it is marked. */
+export function toggleCell(grid: Grid, columnIndex: number, rowIndex: number): Grid {
+  const column = grid.columns[columnIndex];
+  if (column === undefined) return grid;
+  const isMarked = column.marked.includes(rowIndex);
+  const marked = isMarked
+    ? column.marked.filter((row) => row !== rowIndex)
+    : [...column.marked, rowIndex].toSorted((first, second) => first - second);
+  return replaceColumns(grid, columnIndex, 1, [{ ...column, marked }]);
+}
+
+/** Unmarks every cell, as v3's Clear does. Rows and columns stay. */
+export function clearMarks(grid: Grid): Grid {
+  return { ...grid, columns: grid.columns.map((column) => ({ ...column, marked: [] })) };
+}
+
+/** Tells whether any cell is marked. */
+export function hasMarks(grid: Grid): boolean {
+  return grid.columns.some((column) => column.marked.length > 0);
+}
+
+/** Tells whether a column can be split into this many parts without a note shorter than 1/256. */
+export function canSplit(grid: Grid, columnIndex: number, parts: number): boolean {
+  const column = grid.columns[columnIndex];
+  if (column === undefined) return false;
+  return column.value.bottom * parts <= SHORTEST_NOTE_BOTTOM * column.value.top;
+}
+
+/** Splits a column into equal parts, each with the same marks. Three parts make a triplet (v3's tuplets). */
+export function splitColumn(grid: Grid, columnIndex: number, parts: number): Grid {
+  const column = grid.columns[columnIndex];
+  if (column === undefined || !canSplit(grid, columnIndex, parts)) return grid;
+  const value = multiplyFractions(column.value, makeFraction(1, parts));
+  const pieces = Array.from({ length: parts }, () => ({ value, marked: column.marked }));
+  return replaceColumns(grid, columnIndex, 1, pieces);
+}
+
+/** Joins a column with the next one into one longer note, with the first column's marks (v3's tie). */
+export function joinWithNext(grid: Grid, columnIndex: number): Grid {
+  const column = grid.columns[columnIndex];
+  const next = grid.columns[columnIndex + 1];
+  if (column === undefined || next === undefined) return grid;
+  const joined = { value: addFractions(column.value, next.value), marked: column.marked };
+  return replaceColumns(grid, columnIndex, 2, [joined]);
+}
+
+/** Adds an empty column of the same value after this one. */
+export function addColumnAfter(grid: Grid, columnIndex: number): Grid {
+  const column = grid.columns[columnIndex];
+  if (column === undefined) return grid;
+  return replaceColumns(grid, columnIndex + 1, 0, [{ value: column.value, marked: [] }]);
+}
+
+/** Removes a column. The last column stays, so the grid is never empty. */
+export function removeColumn(grid: Grid, columnIndex: number): Grid {
+  if (grid.columns.length <= 1) return grid;
+  return replaceColumns(grid, columnIndex, 1, []);
+}
+
+/** Removes a row and its marks. The last row stays, so the grid is never empty. */
+export function removeRow(grid: Grid, rowIndex: number): Grid {
+  if (grid.rows.length <= 1 || grid.rows[rowIndex] === undefined) return grid;
+  const rows = grid.rows.toSpliced(rowIndex, 1);
+  const columns = grid.columns.map((column) => ({
+    ...column,
+    marked: column.marked
+      .filter((row) => row !== rowIndex)
+      .map((row) => (row > rowIndex ? row - 1 : row)),
+  }));
+  return { rows, columns };
+}
+
+/** How high a row sounds, in hertz, or undefined for a drum or a name that isn't a pitch. */
+export function hertzOfRow(row: GridRow): number | undefined {
+  if (row.kind === 'hertz') return row.hertz;
+  if (row.kind === 'drum') return undefined;
+  const semitone = semitoneOf(row.pitch);
+  return semitone === undefined ? undefined : hertzOfSemitone(semitone);
+}
+
+/** The number of notes a tuplet of this value has, like 3 for 1/12, or 1 when it isn't in a tuplet. */
+export function tupletCount(value: Fraction): number {
+  let odd = value.bottom;
+  while (odd % 2 === 0) odd /= 2;
+  return odd;
+}
