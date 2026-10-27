@@ -11,6 +11,7 @@ import {
 import type { Conversion, Made, OurBlock, SpecialRule } from './conversion.ts';
 import { convertPitch, readPitchPair } from './pitch-blocks.ts';
 import type { Plain, V3Block } from './read-v3-file.ts';
+import { addEventStack, listenToTurtle, SENSORS_MEDIA_SPECIALS } from './sensors-media-blocks.ts';
 import { BLOCK_RULES } from './v3-block-table.ts';
 import { asText, isLiteral, readLiteral } from './v3-literals.ts';
 
@@ -130,6 +131,8 @@ function callWithInputs(blockName: string, hasNameDock: boolean, isValue: boolea
 
 // v3's "on event do action" becomes a "when I receive" stack that does the action (11 §7.1).
 function listen(conversion: Conversion, block: V3Block): Made {
+  const turtleEvent = listenToTurtle(conversion, block);
+  if (turtleEvent !== undefined) return turtleEvent;
   const [eventDock = null, actionDock = null, nextDock = null] = docksOf(block);
   const event = literalText(conversion, eventDock);
   const action = literalText(conversion, actionDock);
@@ -141,16 +144,12 @@ function listen(conversion: Conversion, block: V3Block): Made {
       conversion.blocks[made.inside?.do ?? '']?.slots?.name === action,
   );
   if (!hasSame) {
-    addBlock(conversion, ourId(block, 'w'), {
-      name: 'logic.when-i-receive',
-      slots: { name: event },
-      inside: { do: ourId(block, 'd') },
-    });
-    addBlock(conversion, ourId(block, 'd'), {
-      name: 'logic.do',
-      slots: { name: action, inputs: [] },
-    });
-    conversion.stacks.push({ top: ourId(block, 'w'), x: block.x, y: block.y });
+    addEventStack(
+      conversion,
+      block,
+      { name: 'logic.when-i-receive', slots: { name: event } },
+      action,
+    );
   }
   return { id: undefined, nextDock };
 }
@@ -253,4 +252,5 @@ export const SPECIAL_RULES: Readonly<Record<string, SpecialRule>> = {
   tuplet2: tuplet,
   settemperament: withPitch('music.set-temperament', 'base', false),
   setpitchnumberoffset: withPitch('music.set-pitch-number-offset', 'pitch', true),
+  ...SENSORS_MEDIA_SPECIALS,
 };
