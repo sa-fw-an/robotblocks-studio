@@ -1,1 +1,14 @@
-{}
+{
+  "sampler": {
+    "label": "نمونہ لینے والا"
+  },
+  "sample-instrument": {
+    "label": "نمونہ",
+    "slots": {
+      "name": "نام",
+      "file": "فائل",
+      "pitch": "پچ",
+      "octave": "آکٹیو"
+    }
+  }
+}

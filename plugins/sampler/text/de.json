@@ -1,1 +1,14 @@
-{}
+{
+  "sampler": {
+    "label": "Sampler"
+  },
+  "sample-instrument": {
+    "label": "Probe",
+    "slots": {
+      "name": "Name",
+      "file": "Datei",
+      "pitch": "Tonlage",
+      "octave": "Oktave"
+    }
+  }
+}

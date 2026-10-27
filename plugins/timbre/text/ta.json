@@ -1,1 +1,48 @@
-{}
+{
+  "timbre": {
+    "label": "டிம்பர்",
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "oscillator": {
+    "slots": {
+      "type": "வகை",
+      "partials": "பகுதிகள்"
+    }
+  },
+  "am-synth": {
+    "label": "AM சின்த்",
+    "slots": {
+      "harmonicity": "இணக்கம்"
+    }
+  },
+  "fm-synth": {
+    "label": "FM சின்த்",
+    "slots": {
+      "modulation": "பண்பேற்றம் குறியீடு"
+    }
+  },
+  "duo-synth": {
+    "label": "இரட்டை சின்த்",
+    "slots": {
+      "rate": "அதிர்வு விகிதம்",
+      "intensity": "அதிர்வு தீவிரம்"
+    }
+  },
+  "envelope": {
+    "slots": {
+      "attack": "தாக்குதல்",
+      "decay": "சிதைவு",
+      "sustain": "தக்கவைக்க",
+      "release": "விடுதலை"
+    }
+  },
+  "filter": {
+    "slots": {
+      "type": "வகை",
+      "rolloff": "உருட்டல்",
+      "frequency": "அதிர்வெண்"
+    }
+  }
+}

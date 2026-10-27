@@ -1,1 +1,48 @@
-{}
+{
+  "timbre": {
+    "label": "גָוֶן",
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "oscillator": {
+    "slots": {
+      "type": "סוּג",
+      "partials": "חלקים"
+    }
+  },
+  "am-synth": {
+    "label": "AM סינת'",
+    "slots": {
+      "harmonicity": "הרמוניות"
+    }
+  },
+  "fm-synth": {
+    "label": "סינת' FM",
+    "slots": {
+      "modulation": "אינדקס אפנון"
+    }
+  },
+  "duo-synth": {
+    "label": "דואו סינת'",
+    "slots": {
+      "rate": "קצב ויברטו",
+      "intensity": "עוצמת ויברטו"
+    }
+  },
+  "envelope": {
+    "slots": {
+      "attack": "הַתקָפָה",
+      "decay": "בְּלִי",
+      "sustain": "לָשֵׂאת",
+      "release": "לְשַׁחְרֵר"
+    }
+  },
+  "filter": {
+    "slots": {
+      "type": "סוּג",
+      "rolloff": "התגלגלות",
+      "frequency": "תֶדֶר"
+    }
+  }
+}

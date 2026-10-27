@@ -1,1 +1,48 @@
-{}
+{
+  "timbre": {
+    "label": "কাঠ",
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "oscillator": {
+    "slots": {
+      "type": "প্রকার",
+      "partials": "আংশিক"
+    }
+  },
+  "am-synth": {
+    "label": "এএম সিন্থ",
+    "slots": {
+      "harmonicity": "সুরেলাতা"
+    }
+  },
+  "fm-synth": {
+    "label": "এফএম সিন্থ",
+    "slots": {
+      "modulation": "মড্যুলেশন সূচক"
+    }
+  },
+  "duo-synth": {
+    "label": "duo synth",
+    "slots": {
+      "rate": "ভাইব্রেটো হার",
+      "intensity": "কম্পন তীব্রতা"
+    }
+  },
+  "envelope": {
+    "slots": {
+      "attack": "আক্রমণ",
+      "decay": "ক্ষয়",
+      "sustain": "বজায় রাখা",
+      "release": "মুক্তি"
+    }
+  },
+  "filter": {
+    "slots": {
+      "type": "প্রকার",
+      "rolloff": "রোলঅফ",
+      "frequency": "ফ্রিকোয়েন্সি"
+    }
+  }
+}

@@ -1,1 +1,14 @@
-{}
+{
+  "sampler": {
+    "label": "sampler"
+  },
+  "sample-instrument": {
+    "label": "sample",
+    "slots": {
+      "name": "aha",
+      "file": "faịlụ",
+      "pitch": "pitch",
+      "octave": "octave"
+    }
+  }
+}

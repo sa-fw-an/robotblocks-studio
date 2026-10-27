@@ -1,1 +1,48 @@
-{}
+{
+  "timbre": {
+    "label": "음색",
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "oscillator": {
+    "slots": {
+      "type": "유형",
+      "partials": "부분"
+    }
+  },
+  "am-synth": {
+    "label": "AM 신디사이저",
+    "slots": {
+      "harmonicity": "조화"
+    }
+  },
+  "fm-synth": {
+    "label": "FM 신디사이저",
+    "slots": {
+      "modulation": "변조 지수"
+    }
+  },
+  "duo-synth": {
+    "label": "듀오 신디사이저",
+    "slots": {
+      "rate": "비브라토 비율",
+      "intensity": "비브라토 강도"
+    }
+  },
+  "envelope": {
+    "slots": {
+      "attack": "공격",
+      "decay": "부식",
+      "sustain": "지속시키다",
+      "release": "풀어 주다"
+    }
+  },
+  "filter": {
+    "slots": {
+      "type": "유형",
+      "rolloff": "롤오프",
+      "frequency": "빈도"
+    }
+  }
+}

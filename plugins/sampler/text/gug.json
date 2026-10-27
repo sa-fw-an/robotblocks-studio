@@ -1,1 +1,14 @@
-{}
+{
+  "sampler": {
+    "label": "muestreador"
+  },
+  "sample-instrument": {
+    "label": "hechauka",
+    "slots": {
+      "name": "Téra",
+      "file": "tapykuererekahai",
+      "pitch": "pu",
+      "octave": "Octava"
+    }
+  }
+}
