@@ -1,0 +1,4 @@
+{
+  "title": "Lector de partituras",
+  "description": "Lee las notas que toca un proyecto como una partitura, para exportar a LilyPond, ABC y MusicXML."
+}

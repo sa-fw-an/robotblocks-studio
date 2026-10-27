@@ -49,6 +49,7 @@ export { PickerHost } from './pickers/picker-host';
 export { AnythingBox, TextBox } from './pickers/text-pickers';
 export { THEMES } from './themes/theme-list';
 export { AppWindow } from './window/AppWindow';
+export { drawEditorBlocks } from './export/blocks-picture';
 export { exportProject } from './export/export-project';
 export type { ExportParts } from './export/export-project';
 export { findToolOfStack } from './tools/tool-blocks';

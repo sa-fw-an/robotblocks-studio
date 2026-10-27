@@ -9,6 +9,7 @@ import {
   Workspace,
   changeBlockSize,
   chooseLanguageFiles,
+  drawEditorBlocks,
   findToolOfStack,
   listPalettes,
   makeBlockEditor,
@@ -38,6 +39,7 @@ import { isBlockShown } from '@rbs/kernel';
 import type { BlockId } from '@rbs/plugin-api';
 import { SHIPPED_EXAMPLES } from '../examples/shipped-examples';
 import { keepLoadedFilesOffline } from '../offline/keep-files-offline';
+import { makePlayerFile } from '../player/player-file';
 import { PRESET_WORDS } from '../presets/preset-words';
 import { snapshotKernel } from './kernel-snapshot';
 import type { KernelSnapshot } from './kernel-snapshot';
@@ -237,6 +239,8 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       workspace={<Workspace editor={editor} />}
       isDragging={props.isDragging}
       toolStore={parts.toolStore}
+      blocksPicture={() => drawEditorBlocks(editor, parts.source.read())}
+      playerPage={makePlayerFile}
       presets={presets}
     />
   );

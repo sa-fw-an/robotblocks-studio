@@ -1,0 +1,5 @@
+{
+  "title": "LilyPond export",
+  "description": "Saves the music a project plays as a LilyPond file, which LilyPond turns into printed sheet music.",
+  "label": "LilyPond sheet music"
+}

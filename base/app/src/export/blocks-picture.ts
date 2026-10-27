@@ -1,0 +1,142 @@
+import type { Project } from '@rbs/plugin-api';
+import type { BlockEditor } from '../editor/block-editor';
+import type { BlockBox, SlotBox, StackLayout } from '../editor/layout-types';
+import {
+  BLOCK_FONT_SIZE,
+  PLUG_WIDTH,
+  ROW_HEIGHT,
+  SLOT_NAME_FONT_SIZE,
+  TEXT_PADDING,
+} from '../editor/geometry';
+import { shortText } from '../editor/slot-text';
+import { BLOCK_TEXT_VARIABLE, blockColorVariables, uiColorVariable } from '../themes/theme';
+
+/** Gives the colour a theme's CSS variable holds now, like `#D98A43` for `--block-logic-flow-fill`. */
+export type FindColor = (variable: string) => string;
+
+// Room around the blocks, so outlines and plugs are not cut off at the picture's edge.
+const MARGIN = 16;
+// A value box's words start after its plug, as the editor's CSS puts them (editor.css).
+const VALUE_WORDS_START = 12;
+
+function escapeXml(text: string): string {
+  return text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+type Words = { x: number; top: number; size: number; color: string; anchor: string };
+
+// Words sit in the middle of their row, as the editor's line height puts them.
+function wordsElement(text: string, words: Words): string {
+  const y = words.top + ROW_HEIGHT / 2;
+  return `<text x="${words.x}" y="${y}" font-size="${words.size}" fill="${words.color}" text-anchor="${words.anchor}" dominant-baseline="central">${escapeXml(text)}</text>`;
+}
+
+function pathElement(at: { x: number; y: number }, outline: string, fill: string, stroke: string) {
+  return `<path transform="translate(${at.x} ${at.y})" d="${outline}" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>`;
+}
+
+// A placeholder block is grey, like in the editor (08 §4.4).
+function outlineColors(box: BlockBox, findColor: FindColor): { fill: string; stroke: string } {
+  if (box.look === undefined) {
+    return {
+      fill: findColor(uiColorVariable('border')),
+      stroke: findColor(uiColorVariable('muted')),
+    };
+  }
+  const variables = blockColorVariables(box.look.colorName);
+  return { fill: findColor(variables.fill), stroke: findColor(variables.stroke) };
+}
+
+function valueBox(slot: SlotBox, stroke: string, findColor: FindColor): string[] {
+  const middle = slot.x + VALUE_WORDS_START + (slot.boxWidth - VALUE_WORDS_START) / 2;
+  const color = findColor(uiColorVariable('text'));
+  return [
+    pathElement(slot, slot.boxOutline, findColor(uiColorVariable('panel')), stroke),
+    wordsElement(shortText(slot.fullText), {
+      x: middle,
+      top: slot.y,
+      size: BLOCK_FONT_SIZE,
+      color,
+      anchor: 'middle',
+    }),
+  ];
+}
+
+function slotElements(box: BlockBox, stroke: string, findColor: FindColor): string[] {
+  const color = findColor(BLOCK_TEXT_VARIABLE);
+  const nameEnd = box.x + box.bodyWidth - PLUG_WIDTH - TEXT_PADDING;
+  return box.slots.flatMap((slot) => {
+    const name =
+      slot.name === undefined
+        ? []
+        : [
+            wordsElement(slot.name, {
+              x: nameEnd,
+              top: slot.y,
+              size: SLOT_NAME_FONT_SIZE,
+              color,
+              anchor: 'end',
+            }),
+          ];
+    return slot.plugged === undefined ? [...name, ...valueBox(slot, stroke, findColor)] : name;
+  });
+}
+
+// The same parts the editor draws for a block: outline, label, mouth labels and slots (block-parts.tsx).
+function blockElements(box: BlockBox, findColor: FindColor): string[] {
+  const { fill, stroke } = outlineColors(box, findColor);
+  const color = findColor(BLOCK_TEXT_VARIABLE);
+  const isValue = box.shape === 'value' || box.shape === 'yes-no';
+  const labelLeft = box.x + (isValue ? PLUG_WIDTH : 0) + TEXT_PADDING;
+  const words = { size: BLOCK_FONT_SIZE, color, anchor: 'start' };
+  const mouthLabels = box.mouths.flatMap((mouth) =>
+    mouth.label === undefined
+      ? []
+      : [wordsElement(mouth.label, { ...words, x: box.x + TEXT_PADDING, top: mouth.labelY })],
+  );
+  return [
+    pathElement(box, box.outline, fill, stroke),
+    wordsElement(box.label, { ...words, x: labelLeft, top: box.labelY }),
+    ...mouthLabels,
+    ...slotElements(box, stroke, findColor),
+  ];
+}
+
+function stackElement(stack: StackLayout, findColor: FindColor): string {
+  const blocks = stack.boxes.flatMap((box) => blockElements(box, findColor));
+  return `<g transform="translate(${stack.x} ${stack.y})">\n${blocks.join('\n')}\n</g>`;
+}
+
+// The smallest box that holds every stack, plus the margin.
+function pictureBox(stacks: readonly StackLayout[]) {
+  const left = Math.min(0, ...stacks.map((stack) => stack.x)) - MARGIN;
+  const top = Math.min(0, ...stacks.map((stack) => stack.y)) - MARGIN;
+  const right = Math.max(0, ...stacks.map((stack) => stack.x + stack.width)) + MARGIN;
+  const bottom = Math.max(0, ...stacks.map((stack) => stack.y + stack.height)) + MARGIN;
+  return { left, top, width: right - left, height: bottom - top };
+}
+
+/** Draws laid-out stacks as one SVG file: the same outlines, words and colours the editor shows (11 §6.2). */
+export function drawBlocksPicture(stacks: readonly StackLayout[], findColor: FindColor): string {
+  const box = pictureBox(stacks);
+  const opening = `<svg xmlns="http://www.w3.org/2000/svg" width="${box.width}" height="${box.height}" viewBox="${box.left} ${box.top} ${box.width} ${box.height}" font-family="sans-serif">`;
+  const groups = stacks.map((stack) => stackElement(stack, findColor));
+  return `${[opening, ...groups, '</svg>'].join('\n')}\n`;
+}
+
+// The window's look puts every theme variable on the page, so the picture has the colours on screen (09 §8).
+function readPageColor(variable: string): string {
+  return getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
+}
+
+/** The project's blocks as the editor lays them out, drawn as an SVG file in the theme's colours. */
+export function drawEditorBlocks(
+  editor: Pick<BlockEditor, 'layoutsFor'>,
+  project: Project,
+): string {
+  return drawBlocksPicture(editor.layoutsFor(project), readPageColor);
+}

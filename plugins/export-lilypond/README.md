@@ -1,0 +1,25 @@
+# export-lilypond plugin
+
+Adds "LilyPond sheet music" to Settings › Project › Export…. It saves `<title>.ly`, which
+[LilyPond](https://lilypond.org) turns into printed sheet music.
+
+## What the file holds
+
+- A header with the project title, then one music block for each part of the score: clef, key,
+  time signature, then one bar per line, each ending in a `|` bar check.
+- Pitches as LilyPond names: `fis'` is F♯4, `bes,` is B♭2. Chords in `< >`, ties as `~`, rests as
+  `r`, tuplets as `\tuplet 3/2 { … }`.
+- Drum parts in `\drummode` with v3's short names, on a drum staff.
+- A `\score` block with a staff for each part, named after its thread, and `\midi`.
+
+## Needs
+
+- `music` and `score`: the score service reads one headless render.
+
+## Services it gives
+
+None.
+
+## Messages it sends
+
+None.

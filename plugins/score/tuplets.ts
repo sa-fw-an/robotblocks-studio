@@ -1,0 +1,79 @@
+import { addFractions, makeFraction, multiplyFractions } from '@rbs/plugin-api';
+import type { Fraction } from '@rbs/plugin-api';
+import { isPowerOfTwoValue, noteHeadsFor } from './note-heads';
+import type { ScoreDrum, ScorePitch, ScoreTuplet, WrittenNote } from './services';
+
+/** One note or rest of a part before it is written: what sounds, and for how long in whole notes. */
+export type ScoreEvent = { pitches: ScorePitch[]; drums: ScoreDrum[]; length: Fraction };
+
+/** The odd part of a length's bottom: 3 for 1/12, 1 for 1/8. More than 1 means the note is in a tuplet. */
+export function tupletSize(length: Fraction): number {
+  let odd = length.bottom;
+  while (odd % 2 === 0) odd /= 2;
+  return odd;
+}
+
+// 3 notes in the time of 2, 5 or 7 in the time of 4: the largest power of two below (v3 abc.js getTupletTime).
+function normalCount(actual: number): number {
+  return 2 ** Math.floor(Math.log2(actual));
+}
+
+/** True for an event with nothing to sound. */
+export function isRest(event: ScoreEvent): boolean {
+  return event.pitches.length === 0 && event.drums.length === 0;
+}
+
+/** Writes `length` of an event as note heads, tied when it needs several. Rests are never tied. */
+export function writeEvent(
+  event: ScoreEvent,
+  length: Fraction,
+  tuplet?: ScoreTuplet,
+): WrittenNote[] {
+  // In a tuplet, 3 written eighths last as long as 2 real ones.
+  const toReal =
+    tuplet === undefined ? makeFraction(1, 1) : makeFraction(tuplet.normal, tuplet.actual);
+  const heads = noteHeadsFor(multiplyFractions(length, makeFraction(toReal.bottom, toReal.top)));
+  return heads.map((head, index) => ({
+    pitches: event.pitches,
+    drums: event.drums,
+    value: head.value,
+    dots: head.dots,
+    length: multiplyFractions(head.length, toReal),
+    isTiedToNext: !isRest(event) && index < heads.length - 1,
+    ...(tuplet === undefined ? {} : { tuplet }),
+  }));
+}
+
+// v3 closes a tuplet once its notes add up to a plain value, like three 1/12 notes making 1/4 (v3 lilypond.js).
+/** How many events from `first` on make one tuplet: same tuplet size, until they add up to a plain value. */
+export function tupletGroupSize(events: readonly ScoreEvent[], first: number): number {
+  const size = tupletSize(events[first]?.length ?? makeFraction(1, 1));
+  let total = makeFraction(0, 1);
+  let count = 0;
+  for (const event of events.slice(first)) {
+    if (tupletSize(event.length) !== size) break;
+    total = addFractions(total, event.length);
+    count += 1;
+    if (isPowerOfTwoValue(total)) break;
+  }
+  return count;
+}
+
+function placeIn(index: number, count: number): ScoreTuplet['place'] {
+  if (count === 1) return 'only';
+  if (index === 0) return 'first';
+  return index === count - 1 ? 'last' : 'middle';
+}
+
+/** Writes a group of tuplet events. The first note head carries `first`, the last `last`. */
+export function writeTuplet(events: readonly ScoreEvent[]): WrittenNote[] {
+  const actual = tupletSize(events[0]?.length ?? makeFraction(1, 1));
+  const normal = normalCount(actual);
+  const notes = events.flatMap((event) =>
+    writeEvent(event, event.length, { actual, normal, place: 'middle' }),
+  );
+  return notes.map((note, index) => ({
+    ...note,
+    tuplet: { actual, normal, place: placeIn(index, notes.length) },
+  }));
+}

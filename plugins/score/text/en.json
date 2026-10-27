@@ -1,0 +1,4 @@
+{
+  "title": "Sheet music reader",
+  "description": "Reads the notes a project plays as sheet music, for the LilyPond, ABC and MusicXML exports."
+}
