@@ -118,6 +118,15 @@ test('blocks dropped on the trash are deleted, and Restore puts them back', asyn
   expect(mounted.editor.trash.getState().items).toEqual([]);
 });
 
+test('the trash says "1 block" for one deleted block, not "1 blocks"', async () => {
+  await mountEditor(makeProject());
+
+  drag(block('repeat 4'), { x: 0, y: 0 }, { x: 920, y: 920 });
+  fireEvent.click(screen.getByRole('button', { name: 'Trash' }));
+
+  expect(screen.getByText('1 block')).toBeTruthy();
+});
+
 test('undoing a delete takes it back out of the trash', async () => {
   const mounted = await mountEditor(makeProject());
   drag(block('repeat 4'), { x: 0, y: 0 }, { x: 920, y: 920 });

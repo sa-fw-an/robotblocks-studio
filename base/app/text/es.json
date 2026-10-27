@@ -445,6 +445,7 @@
     "needsPlugin": "Este bloque necesita el complemento {plugin}.",
     "belongsInside": "Esto funciona mejor dentro de un bloque {block}.",
     "warning": "Aviso",
+    "blocksInTrashOne": "1 bloque",
     "blocksInTrash": "{count} bloques",
     "steps": {
       "add": "Agregar bloque",

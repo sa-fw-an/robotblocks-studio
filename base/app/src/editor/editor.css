@@ -259,19 +259,6 @@
   color: var(--ui-text);
 }
 
-.rbs-trash-panel ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.rbs-trash-panel li {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  min-height: 44px;
-}
-
 .rbs-block:focus-visible {
   outline: 3px solid var(--ui-focus);
   outline-offset: 2px;

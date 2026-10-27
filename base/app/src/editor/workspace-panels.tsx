@@ -1,3 +1,4 @@
+import './trash.css';
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import type { BlockId } from '@rbs/plugin-api';
@@ -15,10 +16,14 @@ function TrashRow(props: { editor: BlockEditor; item: TrashItem }) {
   const { editor, item } = props;
   const label = editor.findLook(item.blockName)?.text.label ?? item.blockName;
   const { count } = item;
+  const countWords =
+    count === 1
+      ? editor.findText('editor.blocksInTrashOne')
+      : fillWords(editor.findText('editor.blocksInTrash'), { count });
   return (
     <li>
-      <span>{label}</span>
-      <span>{fillWords(editor.findText('editor.blocksInTrash'), { count })}</span>
+      <span className="rbs-trash-name">{label}</span>
+      <span className="rbs-trash-count">{countWords}</span>
       <button
         type="button"
         onClick={() => {
@@ -31,43 +36,53 @@ function TrashRow(props: { editor: BlockEditor; item: TrashItem }) {
   );
 }
 
+function EmptyTrashAsk(props: { editor: BlockEditor; done: () => void }) {
+  const { editor, done } = props;
+  return (
+    <div className="rbs-trash-ask">
+      <p>{editor.findText('editor.emptyTrashAsk')}</p>
+      <div className="rbs-trash-actions">
+        <button
+          type="button"
+          className="rbs-trash-danger"
+          onClick={() => {
+            emptyTrash(editor.trash);
+            done();
+          }}
+        >
+          {editor.findText('editor.emptyTrashYes')}
+        </button>
+        <button type="button" onClick={done}>
+          {editor.findText('editor.emptyTrashNo')}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 // Empty trash asks first (08 §9).
 function EmptyTrashButton(props: { editor: BlockEditor }) {
   const { editor } = props;
   const [isAsking, setIsAsking] = useState(false);
-  if (!isAsking) {
+  if (isAsking) {
     return (
-      <button
-        type="button"
-        onClick={() => {
-          setIsAsking(true);
+      <EmptyTrashAsk
+        editor={editor}
+        done={() => {
+          setIsAsking(false);
         }}
-      >
-        {editor.findText('editor.emptyTrash')}
-      </button>
+      />
     );
   }
   return (
-    <p>
-      {editor.findText('editor.emptyTrashAsk')}
-      <button
-        type="button"
-        onClick={() => {
-          emptyTrash(editor.trash);
-          setIsAsking(false);
-        }}
-      >
-        {editor.findText('editor.emptyTrashYes')}
-      </button>
-      <button
-        type="button"
-        onClick={() => {
-          setIsAsking(false);
-        }}
-      >
-        {editor.findText('editor.emptyTrashNo')}
-      </button>
-    </p>
+    <button
+      type="button"
+      onClick={() => {
+        setIsAsking(true);
+      }}
+    >
+      {editor.findText('editor.emptyTrash')}
+    </button>
   );
 }
 
