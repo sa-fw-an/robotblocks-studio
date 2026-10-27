@@ -32,11 +32,14 @@ Each start block is one turtle of the ensemble, named by its start block's name.
 
 ## Services it gives
 
-None.
+- `ensemble`: `memberName(stack)` gives the name a start stack's turtle goes by in the live run,
+  by the same rule as the blocks (`nameMembers` in `members.ts`), for plugins that hear about a
+  turtle outside a block, like sensors' "when turtle clicked". It follows `set-name` through its
+  message, and Play gives the start blocks' names back. Types in `services.ts`.
 
 ## Messages it sends
 
-None.
+- `ensemble.renamed` `{ stack, name }`: `set-name` gave this stack's turtle a new name.
 
 ## Memory
 

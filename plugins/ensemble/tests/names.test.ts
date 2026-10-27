@@ -27,6 +27,14 @@ test('set name renames this turtle for the rest of the run', () => {
   expect(runBlock(threadExists, world, { name: 'Yertle' })).toBe(false);
 });
 
+test('set name says so in a message, so the ensemble service names the turtle outside a block too', () => {
+  const world = makeFakeWorld(['Yertle', 'Myrtle']);
+
+  runBlock(setName, world, { name: 'Speedy' });
+
+  expect(world.sent).toEqual([{ name: 'ensemble.renamed', data: { stack: 's1', name: 'Speedy' } }]);
+});
+
 test('turtle count counts one turtle for each start block', () => {
   expect(runBlock(threadCount, makeFakeWorld(['a', 'b', 'c']))).toBe(3);
 });

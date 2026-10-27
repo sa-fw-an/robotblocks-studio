@@ -8,7 +8,10 @@ export default defineBlock({
   shape: 'command',
   slots: THREAD_NAME_SLOTS,
   // Only for this run: the start block keeps its own name, so Play gives the old name back.
+  // The message lets the ensemble service name the turtle outside a block too, for sensors.
   run(ctx, { name }) {
-    ctx.sharedMemory(memory).names[ownStack(ctx)] = name;
+    const stack = ownStack(ctx);
+    ctx.sharedMemory(memory).names[stack] = name;
+    ctx.send('ensemble.renamed', { stack, name });
   },
 });
