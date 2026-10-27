@@ -45,11 +45,11 @@ export default definePlugin({
     startedState = undefined;
   },
   run: {
-    // A headless run loads nothing and shows nothing (07 §13.2).
+    // A headless run loads the files too, so an export plays the sound files; it only shows nothing (07 §13.2).
     async prepare(api, run) {
       const state = findMediaState(api);
       state.isHeadless = run.isHeadless;
-      if (!run.isHeadless) await loadProjectFiles(api, state);
+      await loadProjectFiles(api, state);
     },
     stopped(api) {
       stopSpeaking(findMediaState(api));
