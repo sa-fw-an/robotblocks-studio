@@ -9,7 +9,7 @@ export type ExportCtx = {
   render(options?: { maxTime?: number }): Promise<HeadlessRender>;
   /** An SVG picture of the project's blocks as the editor draws them, in the theme's colours (11 §6.2). */
   blocksPicture(): string;
-  /** The app's play-only page as one standalone HTML file, with the project inside as data (05 §11.4). */
+  /** The app's play-only page as one standalone HTML file, with the project and its added files inside as data (05 §11.4). */
   playerPage(): Promise<string>;
 };
 

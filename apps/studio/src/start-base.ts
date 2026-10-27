@@ -42,6 +42,8 @@ export type Base = {
   programSetup: ProgramSetup;
   engine: Engine;
   runParts: RunParts;
+  /** The added pictures and sounds kept for this page, as plugins read them, so the HTML export can put them in (05 §11.4). */
+  assets: BaseParts['assets'];
   /** The App hands over its words for the chosen language, and again whenever the language changes (09 §9.3). */
   setWords(findText: (fullKey: string) => string): void;
   /** The App hands over how it opens tool windows, once its window exists (09 §6.2). */
@@ -189,6 +191,7 @@ function joinEngine(layers: Layers): Base {
     programSetup: layers.programSetup,
     engine,
     runParts,
+    assets: setup.assets,
     setWords: (findText) => {
       late.findText = findText;
     },

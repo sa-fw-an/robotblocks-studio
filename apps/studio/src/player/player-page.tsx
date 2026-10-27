@@ -4,10 +4,12 @@ import { connectRun } from '@rbs/app';
 import { baseClock } from '@rbs/engine';
 import { ProjectFileError } from '@rbs/program';
 import { catalog } from '../catalog';
-import { NO_ASSETS, startBase } from '../start-base';
+import { startBase } from '../start-base';
 import type { Base } from '../start-base';
+import { makeEmbeddedAssets } from './embedded-assets';
 import { makePageTimer } from './page-timer';
-import { PROJECT_ELEMENT_ID } from './player-file';
+import { PROJECT_ELEMENT_ID, readPlayerData } from './player-file';
+import type { PlayerData } from './player-file';
 import { makeEnglishFindText } from './player-words';
 import { PlayerView } from './PlayerView';
 import words from './text/en.json';
@@ -24,7 +26,7 @@ function readPluginNames(projectText: string): string[] {
   });
 }
 
-function startPlayerBase(projectText: string): Promise<Base> {
+function startPlayerBase({ projectText, assetFiles }: PlayerData): Promise<Base> {
   return startBase({
     catalog,
     chosen: readPluginNames(projectText),
@@ -34,7 +36,7 @@ function startPlayerBase(projectText: string): Promise<Base> {
     timer: makePageTimer(),
     // The page has no screen-reader announcer, so what plugins announce goes nowhere.
     announce: () => undefined,
-    assets: NO_ASSETS,
+    assets: makeEmbeddedAssets(assetFiles),
     reportError: (error) => {
       window.reportError(error);
     },
@@ -47,11 +49,11 @@ function showWords(root: HTMLElement, text: string): void {
   root.replaceChildren(paragraph);
 }
 
-async function startPlayer(root: HTMLElement, projectText: string): Promise<void> {
-  const base = await startPlayerBase(projectText);
+async function startPlayer(root: HTMLElement, data: PlayerData): Promise<void> {
+  const base = await startPlayerBase(data);
   base.setWords(makeEnglishFindText());
   try {
-    base.program.open(projectText);
+    base.program.open(data.projectText);
   } catch (error) {
     if (!(error instanceof ProjectFileError)) throw error;
     showWords(root, words.cantOpen);
@@ -74,6 +76,6 @@ async function startPlayer(root: HTMLElement, projectText: string): Promise<void
 
 const root = document.getElementById('player');
 if (root === null) throw new Error('player.html has no #player element');
-const projectText = document.getElementById(PROJECT_ELEMENT_ID)?.textContent ?? '';
-if (projectText.trim() === '') showWords(root, words.noProject);
-else void startPlayer(root, projectText);
+const elementText = document.getElementById(PROJECT_ELEMENT_ID)?.textContent ?? '';
+if (elementText.trim() === '') showWords(root, words.noProject);
+else void startPlayer(root, readPlayerData(elementText));
