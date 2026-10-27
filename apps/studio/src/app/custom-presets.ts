@@ -3,6 +3,7 @@ import type { PresetActions, UserSettings } from '@rbs/app';
 import { makeCustomPreset, readPresetFile, writePresetFile } from '@rbs/kernel';
 import type { Preset } from '@rbs/kernel';
 import type { PlainObject, SettingDefinition } from '@rbs/plugin-api';
+import { withoutShippedId } from '../presets/shipped-presets';
 import type { PluginSet } from './plugin-set';
 
 // Theme and language are each person's own, the same in every preset (11 §8), so a preset never carries them.
@@ -39,7 +40,7 @@ export function makePresetActions(pluginSet: PluginSet, userSettings: UserSettin
       return writePresetFile(withTeacherSettings(custom, pluginSet, userSettings));
     },
     open(text) {
-      const preset = readPresetFile(text);
+      const preset = withoutShippedId(readPresetFile(text));
       return {
         name: preset.name,
         switchTo: () => {
