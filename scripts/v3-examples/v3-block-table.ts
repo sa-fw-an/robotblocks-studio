@@ -1,4 +1,5 @@
 import type { Plain } from './read-v3-file.ts';
+import { SENSORS_MEDIA_RULES } from './sensors-media-rules.ts';
 import { asText, toIntervalId } from './v3-literals.ts';
 
 /** How one v3 block becomes one of ours. v3 lists a block's docks as: arguments, then clamps, then the next block. */
@@ -231,4 +232,5 @@ export const BLOCK_RULES: Readonly<Record<string, BlockRule>> = {
   ...ART_RULES,
   ...RHYTHM_AND_PITCH_RULES,
   ...SOUND_RULES,
+  ...SENSORS_MEDIA_RULES,
 };
