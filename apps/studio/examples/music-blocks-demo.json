@@ -10,7 +10,8 @@
     { "name": "stage", "version": 1 },
     { "name": "turtle", "version": 1 },
     { "name": "ensemble", "version": 1 },
-    { "name": "program-blocks", "version": 1 }
+    { "name": "program-blocks", "version": 1 },
+    { "name": "media", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -259,10 +260,10 @@
       "slots": { "value": "Click on the Play Button to replay this demo." }
     },
     "b14": { "name": "logic.action", "slots": { "name": "action2" }, "inside": { "do": "b24" } },
-    "b186": { "name": "v3.media", "slots": { "value": "" } },
+    "b186": { "name": "media.image" },
     "b184": {
-      "name": "v3.turtleshell",
-      "slots": { "arg1": 55, "arg2": { "block": "b186" } },
+      "name": "media.costume",
+      "slots": { "size": 55, "picture": { "block": "b186" } },
       "next": "b42"
     },
     "b42": { "name": "turtle.pen-up", "next": "b199" },

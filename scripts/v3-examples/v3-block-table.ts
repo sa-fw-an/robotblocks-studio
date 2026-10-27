@@ -1,4 +1,5 @@
 import type { Plain } from './read-v3-file.ts';
+import { SENSORS_MEDIA_RULES } from './sensors-media-rules.ts';
 import { EXTRA_RULES } from './v3-extra-rules.ts';
 import { asText, toIntervalId } from './v3-literals.ts';
 
@@ -235,4 +236,5 @@ export const BLOCK_RULES: Readonly<Record<string, BlockRule>> = {
   ...RHYTHM_AND_PITCH_RULES,
   ...SOUND_RULES,
   ...EXTRA_RULES,
+  ...SENSORS_MEDIA_RULES,
 };

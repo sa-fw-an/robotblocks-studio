@@ -7,8 +7,10 @@
   "app": "0.1.0",
   "plugins": [
     { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "sensors", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -20,9 +22,9 @@
   ],
   "blocks": {
     "b6": { "name": "logic.set", "slots": { "name": "box", "value": 220 }, "next": "b34" },
-    "b35": { "name": "v3.mousey", "slots": { "value": null } },
+    "b35": { "name": "sensors.mouse-y" },
     "b36": { "name": "logic.more", "slots": { "left": { "block": "b35" }, "right": 0 } },
-    "b61": { "name": "v3.mousex", "slots": { "value": null } },
+    "b61": { "name": "sensors.mouse-x" },
     "b64": { "name": "logic.abs", "slots": { "value": { "block": "b61" } } },
     "b69": { "name": "logic.plus", "slots": { "left": { "block": "b64" }, "right": 30 } },
     "b27": { "name": "logic.do", "slots": { "name": "up scale" } },
@@ -31,7 +33,7 @@
       "slots": { "bpm": { "block": "b69" } },
       "inside": { "do": "b27" }
     },
-    "b67": { "name": "v3.mousex", "slots": { "value": null } },
+    "b67": { "name": "sensors.mouse-x" },
     "b66": { "name": "logic.abs", "slots": { "value": { "block": "b67" } } },
     "b71": { "name": "logic.plus", "slots": { "left": { "block": "b66" }, "right": 30 } },
     "b31": { "name": "logic.do", "slots": { "name": "down scale" } },

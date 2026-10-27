@@ -1,0 +1,183 @@
+import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import type { CatalogEntry } from '@rbs/kernel';
+import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
+import type {
+  AnySlotValues,
+  BlockCtx,
+  BlockDefinition,
+  EditStep,
+  PlainObject,
+  PluginContents,
+  Project,
+  ProjectAsset,
+} from '@rbs/plugin-api';
+import type { HitBooking, SoundService } from '../../sound/services';
+import type { StageDrawing, StageService, StageSprite } from '../../stage/services';
+import contents from '../main';
+import memory from '../memory';
+import info from '../plugin';
+
+/** What `ctx.fail` throws in a test, so the test can check the code. */
+export class FakeFailure extends Error {
+  constructor(readonly code: string) {
+    super(`ctx.fail('${code}')`);
+  }
+}
+
+/** A picture asset the test project holds, and its bytes in this browser. */
+export const PICTURE: ProjectAsset = {
+  id: 'a1',
+  name: 'drum.png',
+  type: 'image/png',
+  size: 3,
+  hash: 'h1',
+  file: 'assets/a1.png',
+};
+export const SOUND: ProjectAsset = { ...PICTURE, id: 'a2', name: 'bell.mp3', type: 'audio/mpeg' };
+
+// A plugin's tests may not import another plugin, so each need is a stand-in (03 §13).
+function standIn(name: string, standInContents: PluginContents): CatalogEntry {
+  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
+  return { info: { ...label, needs: [] }, load: () => Promise.resolve(standInContents) };
+}
+
+/** Everything the stand-in stage and sound were asked to do, in order. */
+export type Happened = {
+  drawings: { at: number; drawing: StageDrawing }[];
+  sprites: { at: number; id: string; sprite: StageSprite | 'hidden' }[];
+  costumes: { at: number; id: string; costume: unknown }[];
+  hits: HitBooking[];
+  instruments: string[];
+  steps: EditStep[];
+  announced: string[];
+  visuals: (() => void)[];
+};
+
+function makeStandIns(happened: Happened, turtle: StageSprite | undefined): CatalogEntry[] {
+  const stage: Pick<StageService, 'draw' | 'showSprite' | 'hideSprite'> = {
+    draw: (at, drawing) => happened.drawings.push({ at, drawing }),
+    showSprite: (at, id, sprite) => happened.sprites.push({ at, id, sprite }),
+    hideSprite: (at, id) => happened.sprites.push({ at, id, sprite: 'hidden' }),
+  };
+  const sound: Pick<SoundService, 'registerInstrument' | 'load' | 'hit'> = {
+    registerInstrument: (name) => happened.instruments.push(name),
+    load: () => Promise.resolve({ failed: [] }),
+    hit: (hit) => happened.hits.push(hit),
+  };
+  return [
+    standIn('stage', {
+      start(api) {
+        api.services.provide('stage', stage);
+        api.services.provide('stage.sprites', {
+          setCostume: (at: number, id: string, costume: unknown) =>
+            happened.costumes.push({ at, id, costume }),
+          findSprite: (id: string) => (id === 'turtle.s1' ? turtle : undefined),
+        });
+      },
+    }),
+    standIn('sound', {
+      start(api) {
+        api.services.provide('sound', sound);
+      },
+    }),
+  ];
+}
+
+function projectWith(assets: ProjectAsset[]): Project {
+  const made = '2026-10-22T00:00:00Z';
+  const empty = { format: 1, id: 'p_test', title: '', created: made, modified: made, app: '' };
+  return { ...empty, plugins: [], settings: {}, pluginData: {}, assets, stacks: [], blocks: {} };
+}
+
+function makeBase(happened: Happened, project: Project, hasBytes: boolean) {
+  const base = makeBaseStandIns();
+  base.findText = (key) => key;
+  base.announce = (words) => happened.announced.push(words);
+  base.assets = {
+    read: () => Promise.resolve(hasBytes ? new Uint8Array([1, 2, 3]) : undefined),
+    store: (file) => Promise.resolve({ ...PICTURE, name: file.name }),
+  };
+  base.program = {
+    read: () => project,
+    apply: (step) => {
+      happened.steps.push(step);
+      for (const change of step.changes)
+        if (change.kind === 'addAsset') project.assets.push(change.asset);
+    },
+    findSlotValues: () => project.assets.map((asset) => ({ asset: asset.id })),
+  };
+  base.time = { ...base.time, bookVisual: (_at, show) => happened.visuals.push(show) };
+  return base;
+}
+
+function makeHappened(): Happened {
+  return {
+    drawings: [],
+    sprites: [],
+    costumes: [],
+    hits: [],
+    instruments: [],
+    steps: [],
+    announced: [],
+    visuals: [],
+  };
+}
+
+/** Starts media with stand-in stage and sound; the turtle `s1` stands where `turtle` says, if anywhere. */
+export async function startMedia(
+  options: {
+    assets?: ProjectAsset[];
+    hasBytes?: boolean;
+    turtle?: StageSprite;
+    isSoundOn?: boolean;
+  } = {},
+) {
+  const happened = makeHappened();
+  const project = projectWith(options.assets ?? []);
+  const kernel = await startPlugins({
+    catalog: [
+      { info, load: () => Promise.resolve(contents) },
+      ...makeStandIns(happened, options.turtle),
+    ],
+    chosen: options.isSoundOn === false ? [info.name] : [info.name, 'sound'],
+    base: makeBase(happened, project, options.hasBytes ?? true),
+    reportError: (error) => {
+      throw error;
+    },
+  });
+  const api = kernel.apiFor(info.name);
+  return {
+    kernel,
+    api,
+    project,
+    happened,
+    prepare: (isHeadless = false) => contents.run?.prepare?.(api, { isHeadless }),
+    pressStop: () => contents.run?.stopped?.(api),
+    ctx: makeBlockCtx(kernel.apiFor(info.name).services),
+  };
+}
+
+function makeBlockCtx(services: {
+  get: (name: string) => unknown;
+  find: (name: string) => unknown;
+}) {
+  const shared: PlainObject = structuredClone(memory.shared ?? {});
+  // Only what the media blocks use: their services, the run time, the thread and shared memory.
+  const ctx = {
+    now: () => 1.5,
+    thread: { id: 7, name: 'Stack 1', stack: 's1' },
+    service: (name: string) => services.find(name),
+    sharedMemory: () => shared,
+    fail: (code: string) => {
+      throw new FakeFailure(code);
+    },
+  } as unknown as BlockCtx;
+  return ctx;
+}
+
+/** Runs a block that never pauses and gives back what it returned. */
+export function runBlock(block: BlockDefinition, ctx: BlockCtx, slots: AnySlotValues = {}) {
+  if (block.shape === 'start' || block.run === undefined)
+    throw new Error(`${block.name} has no run`);
+  return block.run(ctx, slots);
+}

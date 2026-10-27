@@ -2,11 +2,13 @@ import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import type { PieceProps, PluginApi } from '@rbs/plugin-api';
 import { readDefaultBackground } from './settings';
+import { watchPointer } from './pointer-watch';
 import { makeImageFinder } from './sprite-images';
 import { findStage } from './stage-booking';
 import { makeStagePainter } from './stage-painter';
 import type { StagePainter } from './stage-painter';
 import { listenToPicture } from './stage-picture';
+import { findPointer } from './stage-pointer';
 import { STAGE_HEIGHT, STAGE_WIDTH } from './stage-size';
 
 const LAYER_STYLE = { position: 'absolute', inset: 0, width: '100%', height: '100%' } as const;
@@ -49,9 +51,11 @@ function startPainting(api: PluginApi, { holder, drawing, sprites }: Canvases) {
   const stopListening = listenToPicture(picture, () => {
     painter.paint();
   });
+  const stopWatching = watchPointer({ holder, drawing, picture, pointer: findPointer(api) });
   return () => {
     resizeWatch.disconnect();
     stopListening();
+    stopWatching();
   };
 }
 

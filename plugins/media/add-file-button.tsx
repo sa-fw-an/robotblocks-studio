@@ -1,0 +1,58 @@
+import { useRef } from 'react';
+import type { ReactNode } from 'react';
+import type { PieceProps, PluginApi } from '@rbs/plugin-api';
+
+// The kinds of file the asset store keeps (05 §12); the browser's picker shows only these.
+const ACCEPTED = 'image/*,audio/*';
+
+/** Keeps a picked file in this browser and adds it to the project in one edit step, so one undo takes it away (05 §4). */
+export async function addFile(api: PluginApi, file: File): Promise<void> {
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  let asset;
+  try {
+    asset = await api.assets.store({ name: file.name, type: file.type, bytes });
+  } catch {
+    // The store refuses a file that is too big or not a picture or sound; the user hears why and can pick another.
+    api.announce('add-file.refused', 'assertive');
+    return;
+  }
+  const isInProject = api.program.read().assets.some((added) => added.id === asset.id);
+  if (!isInProject) {
+    api.program.apply({
+      label: 'media.add-file.step',
+      source: 'user',
+      changes: [{ kind: 'addAsset', asset }],
+      focus: [],
+    });
+  }
+  api.announce('add-file.added');
+}
+
+/** A toolbar button that adds a picture or sound to the project, for the image and sound file blocks to choose. */
+export function AddFileButton({ api }: PieceProps): ReactNode {
+  const inputRef = useRef<HTMLInputElement>(null);
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => {
+          inputRef.current?.click();
+        }}
+      >
+        {api.text.find('add-file.label')}
+      </button>
+      <input
+        ref={inputRef}
+        type="file"
+        accept={ACCEPTED}
+        hidden
+        aria-label={api.text.find('add-file.label')}
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          event.target.value = '';
+          if (file !== undefined) void addFile(api, file);
+        }}
+      />
+    </>
+  );
+}

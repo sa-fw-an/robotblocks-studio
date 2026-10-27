@@ -48,6 +48,8 @@ export type StageBookings = {
   'stage.grid': string;
   // How far the view moved, in stage units.
   'stage.scroll': StagePoint;
+  // Null puts the sprite back in its own picture.
+  'stage.costume': { id: string; costume: StageCostume | null };
 };
 
 /** The name of one booking the stage records. */
@@ -98,6 +100,17 @@ export type StagePictureService = {
   pictureAfter(bookings: readonly Booking[]): StageEndPicture;
   /** Paints what the stage shows after a render's bookings onto a canvas, sprites included, as the stage piece does. */
   paint(bookings: readonly Booking[], canvas: StageCanvas): Promise<void>;
+};
+
+/** A picture a sprite wears instead of its own, like a turtle's avatar. `size` is its width in stage units. */
+export type StageCostume = { image: string; size: number };
+
+/** The `stage.sprites` service: what other plugins may do with sprites they didn't book, like a turtle's (11 §6.3). */
+export type StageSpritesService = {
+  /** Books dressing a sprite in another picture by its id, or back in its own picture with undefined. */
+  setCostume(at: number, id: string, costume: StageCostume | undefined): void;
+  /** Where a sprite was last booked, so a plugin can put things beside it. Undefined when it isn't on the stage. */
+  findSprite(id: string): StageSprite | undefined;
 };
 
 /** Something the pointer did on the stage. `sprite` is the id of the sprite under it, like `turtle.s1`, if any. */

@@ -1,0 +1,133 @@
+import { expect, test } from 'vitest';
+import type { StageSpritesService } from '../../stage/services';
+import answerBlock from '../blocks/answer';
+import askBlock from '../blocks/ask';
+import keyBlock from '../blocks/key';
+import keyCodeBlock from '../blocks/key-code';
+import mouseDownBlock from '../blocks/mouse-down';
+import mouseXBlock from '../blocks/mouse-x';
+import mouseYBlock from '../blocks/mouse-y';
+import pixelColorBlock from '../blocks/pixel-color';
+import timeBlock from '../blocks/time';
+import { answerQuestion, findSensorState, firstQuestion } from '../sensor-state';
+import { makeFakeCtx, runBlock } from './fake-ctx';
+import { startSensors } from './start-sensors';
+
+async function startBlocks(threadMemory = {}) {
+  const world = await startSensors();
+  await world.prepare(false);
+  const sprites = world.api.services.get<StageSpritesService>('stage.sprites');
+  const services = { sensors: world.sensors, 'stage.sprites': sprites };
+  return { ...world, ctx: makeFakeCtx(services, threadMemory) };
+}
+
+test('key gives the last key pressed, and empty text before any', async () => {
+  const world = await startBlocks();
+  expect(runBlock(keyBlock, world.ctx)).toBe('');
+
+  await world.pressKey('ArrowUp');
+
+  expect(runBlock(keyBlock, world.ctx)).toBe('ArrowUp');
+  expect(runBlock(keyBlock, world.ctx)).toBe('ArrowUp');
+});
+
+test('key code gives v3’s code once, then 0 until the next key, like v3’s keyboard block', async () => {
+  const world = await startBlocks();
+
+  await world.pressKey('ArrowLeft');
+
+  expect(runBlock(keyCodeBlock, world.ctx)).toBe(37);
+  expect(runBlock(keyCodeBlock, world.ctx)).toBe(0);
+});
+
+test('cursor x, cursor y and mouse button read the pointer on the stage', async () => {
+  const world = await startBlocks();
+  world.stage.pointer = { at: { x: 120, y: -30 }, isDown: true };
+
+  expect(runBlock(mouseXBlock, world.ctx)).toBe(120);
+  expect(runBlock(mouseYBlock, world.ctx)).toBe(-30);
+  expect(runBlock(mouseDownBlock, world.ctx)).toBe(true);
+});
+
+test('with the pointer off the stage, cursor x and y are 0 and the button is up', async () => {
+  const world = await startBlocks();
+
+  expect(runBlock(mouseXBlock, world.ctx)).toBe(0);
+  expect(runBlock(mouseYBlock, world.ctx)).toBe(0);
+  expect(runBlock(mouseDownBlock, world.ctx)).toBe(false);
+});
+
+test('time gives the thread’s run time in seconds', async () => {
+  const world = await startBlocks();
+
+  expect(runBlock(timeBlock, world.ctx)).toBe(2.5);
+});
+
+test('pixel colour gives the hue under the thread’s turtle', async () => {
+  const world = await startBlocks();
+  world.stage.color = { hue: 70, shade: 50, grey: 100 };
+
+  expect(runBlock(pixelColorBlock, world.ctx)).toBe(70);
+});
+
+test('ask waits for the answer, then answer gives it, as a number when it reads as one', async () => {
+  const memory = { answer: 0 };
+  const world = await startBlocks(memory);
+  const state = findSensorState(world.api);
+  let shownQuestion = '';
+
+  runBlock(askBlock, world.ctx, { question: 'How many?' }, () => {
+    const question = firstQuestion(state);
+    if (question === undefined) return;
+    shownQuestion = question.text;
+    answerQuestion(state, question.id, '12');
+  });
+
+  expect(shownQuestion).toBe('How many?');
+  expect(runBlock(answerBlock, world.ctx)).toBe(12);
+  expect(firstQuestion(state)).toBeUndefined();
+});
+
+test('an answer that is not a number stays text', async () => {
+  const memory = { answer: 0 };
+  const world = await startBlocks(memory);
+  const state = findSensorState(world.api);
+
+  runBlock(askBlock, world.ctx, { question: '' }, () => {
+    const question = firstQuestion(state);
+    if (question !== undefined) answerQuestion(state, question.id, 'yes');
+  });
+
+  expect(memory.answer).toBe('yes');
+});
+
+test('answer gives 0 before any question, as in v3', async () => {
+  const world = await startBlocks({ answer: 0 });
+
+  expect(runBlock(answerBlock, world.ctx)).toBe(0);
+});
+
+test('Stop takes the waiting questions away', async () => {
+  const world = await startBlocks();
+  const state = findSensorState(world.api);
+  world.sensors.ask('Name?');
+
+  world.pressStop();
+
+  expect(firstQuestion(state)).toBeUndefined();
+});
+
+test('"Headless renders: sensors give defaults": no key, no pointer, and the answer 0 at once', async () => {
+  const world = await startBlocks({ answer: 0 });
+  await world.pressKey('a');
+  world.stage.pointer = { at: { x: 5, y: 5 }, isDown: true };
+  await world.prepare(true);
+
+  runBlock(askBlock, world.ctx, { question: 'Name?' });
+
+  expect(runBlock(keyBlock, world.ctx)).toBe('');
+  expect(runBlock(keyCodeBlock, world.ctx)).toBe(0);
+  expect(runBlock(mouseXBlock, world.ctx)).toBe(0);
+  expect(runBlock(pixelColorBlock, world.ctx)).toBe(0);
+  expect(runBlock(answerBlock, world.ctx)).toBe(0);
+});

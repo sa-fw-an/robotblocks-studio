@@ -39,12 +39,20 @@ const PLUGIN_ORDER = [
   'data',
   'ensemble',
   'program-blocks',
+  'sensors',
+  'mic',
+  'media',
+  'camera',
 ];
 const PLUGIN_VERSIONS: Record<string, number> = { music: 2 };
 const PLUGIN_NEEDS: Record<string, string[]> = {
   turtle: ['stage'],
   music: ['sound'],
   drums: ['sound', 'music'],
+  sensors: ['stage'],
+  mic: ['sound'],
+  media: ['stage'],
+  camera: ['stage', 'media'],
 };
 // The file says when it was made; a fixed date keeps each run of the converter making the same files.
 const MADE_ON = '2026-10-22T00:00:00Z';

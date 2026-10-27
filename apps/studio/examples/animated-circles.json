@@ -52,7 +52,12 @@
     "b23": { "name": "turtle.set-xy", "slots": { "x": -50, "y": 0 }, "next": "b113" },
     "b113": { "name": "turtle.pen-up", "next": "b114" },
     "b114": { "name": "turtle.set-shade", "slots": { "shade": 0 }, "next": "b116" },
-    "b116": { "name": "v3.background", "next": "b22" },
+    "b116c": { "name": "turtle.color" },
+    "b116": {
+      "name": "stage.set-background",
+      "slots": { "color": { "block": "b116c" } },
+      "next": "b22"
+    },
     "b127": { "name": "logic.do", "slots": { "name": "step", "inputs": [1, 50, "do"] } },
     "b22": { "name": "logic.forever", "inside": { "do": "b127" } },
     "b19": {

@@ -10,7 +10,9 @@
     { "name": "stage", "version": 1 },
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "sensors", "version": 1 },
+    { "name": "media", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -55,8 +57,8 @@
     "b48": { "name": "turtle.set-shade", "slots": { "shade": 0 }, "next": "b40" },
     "b42": { "name": "logic.get", "slots": { "name": "box1" } },
     "b40": {
-      "name": "v3.show",
-      "slots": { "arg1": 24, "arg2": { "block": "b42" } },
+      "name": "media.show",
+      "slots": { "size": 24, "what": { "block": "b42" } },
       "next": "b50"
     },
     "b50": { "name": "turtle.set-shade", "slots": { "shade": 50 }, "next": "b9" },
@@ -69,7 +71,7 @@
       "inside": { "do": "b33" },
       "next": "b18"
     },
-    "b19": { "name": "v3.mousebutton", "slots": { "value": false } },
+    "b19": { "name": "sensors.mouse-down" },
     "b20": { "name": "logic.change-by", "slots": { "name": "box1", "by": -1 } },
     "b16": { "name": "logic.change-by", "slots": { "name": "box1", "by": 1 } },
     "b18": {

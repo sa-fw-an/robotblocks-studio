@@ -4,7 +4,13 @@ import type { RunMessage } from '@rbs/engine';
 import type { CatalogEntry } from '@rbs/kernel';
 import type { OpenProblem } from '@rbs/program';
 import { isPlainObject } from '@rbs/plugin-api';
-import type { HitBooking, NoteBooking, SoundService } from '../../../plugins/sound/services';
+import type {
+  HitBooking,
+  NoteBooking,
+  SoundMicService,
+  SoundService,
+} from '../../../plugins/sound/services';
+import type { StagePointerService, StageSpritesService } from '../../../plugins/stage/services';
 import { drawingsOn, makeFakeStage } from '../../../plugins/turtle/tests/fake-stage';
 import type { FakeStage } from '../../../plugins/turtle/tests/fake-stage';
 import { catalog } from '../src/catalog';
@@ -49,11 +55,38 @@ function makeRecordingSound(notes: (NoteBooking | HitBooking)[]): CatalogEntry {
     hitNow: () => undefined,
     silence: () => undefined,
   };
+  // A headless run never opens the microphone, so it always hears silence (07 §13.2).
+  const mic: SoundMicService = {
+    open: () => Promise.resolve(false),
+    read: () => ({ loudness: 0, hz: 0, sureness: 0 }),
+    close: () => undefined,
+  };
   return makeTestPlugin('sound', [], {
     start(api) {
       api.services.provide('sound', sound);
+      api.services.provide('sound.mic', mic);
     },
   });
+}
+
+// A headless run has no pointer on the stage, and nothing drawn under it but white.
+const OFF_STAGE_POINTER: StagePointerService = {
+  read: () => undefined,
+  listen: () => () => undefined,
+  colorAt: () => ({ hue: 0, shade: 100, grey: 0 }),
+};
+
+// Costumes need a picture, which a headless run never has; sprites are found from the fake's bookings.
+function fakeSprites(stage: FakeStage): StageSpritesService {
+  return {
+    setCostume: () => undefined,
+    findSprite: (id) => {
+      const shown = stage.bookings.flatMap((booking) =>
+        booking.kind === 'showSprite' && booking.id === id ? [booking.sprite] : [],
+      );
+      return shown.at(-1);
+    },
+  };
 }
 
 // The real stage plugin's blocks, but its service is the fake that records each drawing (12 §7).
@@ -75,6 +108,8 @@ function withFakeStage(stage: FakeStage): CatalogEntry {
           showGrid: ignore,
           scroll: ignore,
         });
+        api.services.provide('stage.sprites', fakeSprites(stage));
+        api.services.provide('stage.pointer', OFF_STAGE_POINTER);
       },
     }),
   };
