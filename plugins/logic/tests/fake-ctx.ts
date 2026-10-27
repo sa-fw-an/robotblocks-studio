@@ -179,7 +179,9 @@ function otherParts(record: FakeRecord, setup: FakeSetup) {
     thread: THREAD,
     setting: () => notInThisFake('settings'),
     service: () => notInThisFake('services'),
-    sendFrom: () => notInThisFake('sendFrom'),
+    sendFrom: (_api: unknown, name: string, data: PlainValue) => {
+      record.sent.push({ name, data });
+    },
     send: (name: string, data: PlainValue) => {
       record.sent.push({ name, data });
     },

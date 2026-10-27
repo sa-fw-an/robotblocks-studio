@@ -11,7 +11,8 @@
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 },
-    { "name": "drums", "version": 1 }
+    { "name": "drums", "version": 1 },
+    { "name": "ensemble", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -78,7 +79,7 @@
     "b39": { "name": "logic.forever", "inside": { "do": "b262" } },
     "b42": { "name": "turtle.wrap", "slots": { "mode": "off" }, "inside": { "do": "b37" } },
     "b36": { "name": "logic.start", "slots": { "name": "ball" }, "inside": { "do": "b155" } },
-    "b278": { "name": "v3.turtlename", "slots": { "value": "Snoopy 1" } },
+    "b278": { "name": "ensemble.name" },
     "b272": {
       "name": "logic.set",
       "slots": { "name": { "block": "b278" }, "value": "finger-cymbals" },
@@ -118,8 +119,8 @@
     },
     "b266": { "name": "logic.do", "slots": { "name": "play sound effect" } },
     "b82": { "name": "logic.action", "slots": { "name": "wake up" }, "inside": { "do": "b78" } },
-    "b112": { "name": "v3.xturtle", "slots": { "arg1": "paddle" } },
-    "b114": { "name": "v3.yturtle", "slots": { "arg1": "paddle" } },
+    "b112": { "name": "ensemble.thread-x", "slots": { "name": "paddle" } },
+    "b114": { "name": "ensemble.thread-y", "slots": { "name": "paddle" } },
     "b111": {
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b112" }, "y": { "block": "b114" } },
@@ -139,7 +140,7 @@
     },
     "b126": { "name": "logic.set", "slots": { "value": 0, "name": "in play" } },
     "b148": { "name": "logic.action", "slots": { "name": "hide" }, "inside": { "do": "b145" } },
-    "b274": { "name": "v3.turtlename", "slots": { "value": "Snoopy 2" } },
+    "b274": { "name": "ensemble.name" },
     "b271": {
       "name": "logic.set",
       "slots": { "name": { "block": "b274" }, "value": "cup-drum" },
@@ -159,7 +160,7 @@
     },
     "b204": { "name": "logic.do", "slots": { "name": "setup" } },
     "b167": { "name": "logic.start", "slots": { "name": "Snoopy 2" }, "inside": { "do": "b271" } },
-    "b275": { "name": "v3.turtlename", "slots": { "value": "Snoopy 3" } },
+    "b275": { "name": "ensemble.name" },
     "b273": {
       "name": "logic.set",
       "slots": { "name": { "block": "b275" }, "value": "tom" },
@@ -179,7 +180,7 @@
     },
     "b203": { "name": "logic.do", "slots": { "name": "setup" } },
     "b179": { "name": "logic.start", "slots": { "name": "Snoopy 3" }, "inside": { "do": "b273" } },
-    "b128": { "name": "v3.turtlename", "slots": { "value": "Snoopy 5" } },
+    "b128": { "name": "ensemble.name" },
     "b86": {
       "name": "v3.listen",
       "slots": { "arg1": { "block": "b128" }, "arg2": "wake up" },
@@ -219,7 +220,7 @@
       "slots": { "x": { "block": "b212p" }, "y": { "block": "b212o" } }
     },
     "b205": { "name": "logic.action", "slots": { "name": "move" }, "inside": { "do": "b209" } },
-    "b276": { "name": "v3.turtlename", "slots": { "value": "Snoopy 4" } },
+    "b276": { "name": "ensemble.name" },
     "b270": {
       "name": "logic.set",
       "slots": { "name": { "block": "b276" }, "value": "chime" },
@@ -239,7 +240,7 @@
     },
     "b241": { "name": "logic.do", "slots": { "name": "setup" } },
     "b229": { "name": "logic.start", "slots": { "name": "Snoopy 4" }, "inside": { "do": "b270" } },
-    "b277": { "name": "v3.turtlename", "slots": { "value": "Snoopy 5" } },
+    "b277": { "name": "ensemble.name" },
     "b269": {
       "name": "logic.set",
       "slots": { "name": { "block": "b277" }, "value": "ride-bell" },
@@ -330,9 +331,9 @@
       "inside": { "do": "b15" }
     },
     "b60": { "name": "logic.set", "slots": { "value": 1, "name": "box1" }, "next": "b62" },
-    "b59": { "name": "v3.turtlecount", "slots": { "value": 7 } },
+    "b59": { "name": "ensemble.thread-count" },
     "b141": { "name": "logic.get", "slots": { "name": "box1" } },
-    "b140": { "name": "v3.nthturtle", "slots": { "arg1": { "block": "b141" } } },
+    "b140": { "name": "ensemble.nth-thread", "slots": { "number": { "block": "b141" } } },
     "b123": { "name": "turtle.y" },
     "b124": { "name": "stage.top" },
     "b125": {
@@ -359,11 +360,11 @@
       "next": "b159"
     },
     "b131": { "name": "logic.get", "slots": { "name": "box1" } },
-    "b153": { "name": "v3.nthturtle", "slots": { "arg1": { "block": "b131" } } },
-    "b67": { "name": "v3.xturtle", "slots": { "arg1": { "block": "b153" } } },
+    "b153": { "name": "ensemble.nth-thread", "slots": { "number": { "block": "b131" } } },
+    "b67": { "name": "ensemble.thread-x", "slots": { "name": { "block": "b153" } } },
     "b132": { "name": "logic.get", "slots": { "name": "box1" } },
-    "b154": { "name": "v3.nthturtle", "slots": { "arg1": { "block": "b132" } } },
-    "b68": { "name": "v3.yturtle", "slots": { "arg1": { "block": "b154" } } },
+    "b154": { "name": "ensemble.nth-thread", "slots": { "number": { "block": "b132" } } },
+    "b68": { "name": "ensemble.thread-y", "slots": { "name": { "block": "b154" } } },
     "b69": { "name": "turtle.x" },
     "b70": { "name": "turtle.y" },
     "b66": {
@@ -383,7 +384,7 @@
     "b76": { "name": "logic.get", "slots": { "name": "box" } },
     "b75": { "name": "logic.less", "slots": { "left": { "block": "b76" }, "right": 50 } },
     "b130": { "name": "logic.get", "slots": { "name": "box1" } },
-    "b129": { "name": "v3.nthturtle", "slots": { "arg1": { "block": "b130" } } },
+    "b129": { "name": "ensemble.nth-thread", "slots": { "number": { "block": "b130" } } },
     "b85": { "name": "logic.broadcast", "slots": { "name": { "block": "b129" } }, "next": "b151" },
     "b151": { "name": "logic.do", "slots": { "name": "hide" } },
     "b74": {
@@ -420,7 +421,7 @@
       "slots": { "name": "check ball position" },
       "inside": { "do": "b60" }
     },
-    "b225": { "name": "v3.turtlename", "slots": { "value": "Snoopy 2" } },
+    "b225": { "name": "ensemble.name" },
     "b279": { "name": "logic.get", "slots": { "name": { "block": "b225" } } },
     "b285": { "name": "drums.play-drum", "slots": { "drum": { "block": "b279" } } },
     "b280": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b285" } },

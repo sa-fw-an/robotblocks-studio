@@ -29,7 +29,7 @@
     "b64": { "name": "logic.get", "slots": { "name": "box1" } },
     "b63": { "name": "logic.print", "slots": { "value": { "block": "b64" } }, "next": "b44" },
     "b44": { "name": "logic.do", "slots": { "name": "action" }, "next": "b51" },
-    "b51": { "name": "v3.increment", "slots": { "arg1": "box1", "arg2": 25 } },
+    "b51": { "name": "logic.change-by", "slots": { "name": "box1", "by": 25 } },
     "b55": { "name": "logic.get", "slots": { "name": "box1" } },
     "b67": { "name": "logic.equal", "slots": { "left": { "block": "b55" }, "right": -75 } },
     "b62": { "name": "logic.get", "slots": { "name": "box1" } },

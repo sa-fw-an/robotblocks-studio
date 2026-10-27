@@ -1,0 +1,104 @@
+{
+  "title": "ఎన్సంబిల్",
+  "palettes": {
+    "ensemble": "ఎన్సంబిల్"
+  },
+  "name": {
+    "label": "టర్టిల్ పేరు"
+  },
+  "set-name": {
+    "label": "పేరు సెట్ చేయి",
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "thread-count": {
+    "label": "టర్టిల్ సంఖ్య"
+  },
+  "nth-thread": {
+    "label": "ఎన్తసారి టర్టిల్ పేరు",
+    "slots": {
+      "number": "సంఖ్య"
+    }
+  },
+  "thread-exists": {
+    "label": "కనిపించిన టర్టిల్",
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "as-thread": {
+    "label": "టర్టిల్ స్థానాన్ని సెట్ చేయండి",
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "new-thread": {
+    "label": "కొత్త టర్టిల్",
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "start-thread": {
+    "label": "టర్టిల్ ప్రారంభించండి",
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "stop-thread": {
+    "label": "టర్టిల్ ఆపుకోండి",
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "sync": {
+    "label": "టర్టిల్ సింక్",
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "thread-x": {
+    "label": "టర్టిల్ X స్థానం",
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "thread-y": {
+    "label": "టర్టిల్ Y స్థానం",
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "thread-heading": {
+    "label": "టర్టిల్ హెడింగ్",
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "thread-color": {
+    "label": "టర్టిల్ రంగు",
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "పేరు",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "set-thread-color": {
+    "label": "టర్టిల్ రంగు సెట్ చేయి",
+    "slots": {
+      "color": "రంగు"
+    }
+  },
+  "thread-heap": {
+    "label": "టర్టిల్ సూచి హీప్",
+    "slots": {
+      "name": "పేరు",
+      "index": "సూచి"
+    }
+  }
+}

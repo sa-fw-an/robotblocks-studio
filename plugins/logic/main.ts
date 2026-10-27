@@ -56,6 +56,7 @@ import colors from './colors';
 import memory from './memory';
 import { findPrintedLine, startPrintedLine } from './printed-line';
 import { PrintedStatus } from './printed-status';
+import type { LogicService } from './services';
 
 export default definePlugin({
   blocks: [
@@ -136,6 +137,12 @@ export default definePlugin({
   ],
   start(api) {
     startPrintedLine(api);
+    const service: LogicService = {
+      print(ctx, text) {
+        ctx.sendFrom(api, 'logic.printed', { text, thread: ctx.thread.id });
+      },
+    };
+    api.services.provide('logic', service);
   },
   run: {
     // Each Play starts with an empty line, so old output is never mistaken for new (11 §5.1).

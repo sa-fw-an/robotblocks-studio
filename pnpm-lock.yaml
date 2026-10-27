@@ -212,6 +212,16 @@ importers:
         specifier: ^0.8.3
         version: 0.8.3
 
+  plugins/data:
+    dependencies:
+      '@rbs/plugin-api':
+        specifier: workspace:*
+        version: link:../../base/plugin-api
+    devDependencies:
+      '@rbs/kernel':
+        specifier: workspace:*
+        version: link:../../base/kernel
+
   plugins/drums:
     dependencies:
       '@rbs/plugin-api':
@@ -236,6 +246,16 @@ importers:
       happy-dom:
         specifier: ^21.0.4
         version: 21.0.4
+
+  plugins/ensemble:
+    dependencies:
+      '@rbs/plugin-api':
+        specifier: workspace:*
+        version: link:../../base/plugin-api
+    devDependencies:
+      '@rbs/kernel':
+        specifier: workspace:*
+        version: link:../../base/kernel
 
   plugins/export-midi:
     dependencies:
@@ -294,6 +314,16 @@ importers:
       happy-dom:
         specifier: ^21.0.4
         version: 21.0.4
+
+  plugins/program-blocks:
+    dependencies:
+      '@rbs/plugin-api':
+        specifier: workspace:*
+        version: link:../../base/plugin-api
+    devDependencies:
+      '@rbs/kernel':
+        specifier: workspace:*
+        version: link:../../base/kernel
 
   plugins/sampler:
     dependencies:

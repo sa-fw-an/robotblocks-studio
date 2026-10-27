@@ -70,6 +70,50 @@ test('logic: actions recurse, and each call reads its own inputs', () => {
   expect(seenInputs).toEqual([1, 2]);
 });
 
+test("a do with no inputs passes on the caller's inputs, as in v3", () => {
+  const LEAF_ACTION = { id: 'a2', slots: { name: 'leaf' } };
+  let leafInput: unknown;
+  const world = makeFakeWorld({
+    stacks: { 'logic.action': [JUMP_ACTION, LEAF_ACTION] },
+    stackRuns: {
+      a1: () => {
+        runBlock(doBlock, world, { name: 'leaf', inputs: [] });
+        return undefined;
+      },
+      a2: () => {
+        leafInput = runBlock(input, world, { number: 1 });
+        return undefined;
+      },
+    },
+  });
+
+  runBlock(doBlock, world, { name: 'jump', inputs: [5] });
+
+  expect(leafInput).toBe(5);
+});
+
+test('a do with inputs gives the action only its own inputs', () => {
+  const LEAF_ACTION = { id: 'a2', slots: { name: 'leaf' } };
+  let leafInput: unknown;
+  const world = makeFakeWorld({
+    stacks: { 'logic.action': [JUMP_ACTION, LEAF_ACTION] },
+    stackRuns: {
+      a1: () => {
+        runBlock(doBlock, world, { name: 'leaf', inputs: [9] });
+        return undefined;
+      },
+      a2: () => {
+        leafInput = runBlock(input, world, { number: 1 });
+        return undefined;
+      },
+    },
+  });
+
+  runBlock(doBlock, world, { name: 'jump', inputs: [5] });
+
+  expect(leafInput).toBe(9);
+});
+
 test('do ends the action call at stop, without stopping the stack around it', () => {
   const world = makeFakeWorld({
     stacks: { 'logic.action': [JUMP_ACTION] },
