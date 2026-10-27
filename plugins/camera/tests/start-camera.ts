@@ -6,34 +6,32 @@ import type { Camera, CameraDevices } from '../camera';
 import { makeCameraPlugin } from '../main';
 import info from '../plugin';
 
-/** A fake camera: says yes or no, sees one picture, and records what happens; `allow` answers a waiting ask. */
-export function makeFakeDevices(isAllowed = true) {
+/** A fake camera: says yes or no, sees one picture, and records what happens; `allow` answers every waiting ask. */
+export function makeFakeDevices(isAllowed = true, whileWatching: () => void = () => undefined) {
   const events: string[] = [];
   const stream = {
     getTracks: () => [{ stop: () => events.push('track stopped') }],
   } as unknown as MediaStream; // A fake stream: the camera only stops its tracks.
-  let allow: () => void = () => undefined;
+  const waitingAsks: ((stream: MediaStream) => void)[] = [];
   const devices: CameraDevices = {
     askForStream: () => {
       events.push('asked');
       if (!isAllowed) return Promise.reject(new Error('NotAllowedError'));
-      return new Promise((resolve) => {
-        allow = () => {
-          resolve(stream);
-        };
-      });
+      return new Promise((resolve) => waitingAsks.push(resolve));
     },
-    watch: () =>
-      Promise.resolve({
+    watch: () => {
+      whileWatching();
+      return Promise.resolve({
         snapshot: () => 'data:image/jpeg;base64,AAAA',
         close: () => events.push('video closed'),
-      }),
+      });
+    },
   };
   return {
     devices,
     events,
     allow: () => {
-      allow();
+      for (const resolve of waitingAsks.splice(0)) resolve(stream);
     },
   };
 }
