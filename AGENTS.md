@@ -1,6 +1,6 @@
 # RobotBlocks Studio: rules for every agent
 
-RobotBlocks Studio is a fresh rebuild of Music Blocks v3: you snap blocks together to make music and drawings, in the browser. The base is small and every feature is a plugin. Steps 0 to 4 are built: the base, the block editor, saving and offline use, the logic, sound, music, drums, stage and turtle plugins, the full music and drum blocks, screen readers, Spanish and Arabic with right to left, phones, and big projects. The plan is in `docs/`. The licence is AGPL-3.0-or-later, the same as Music Blocks v3 (`LICENSE`).
+RobotBlocks Studio is a fresh rebuild of Music Blocks v3: you snap blocks together to make music and drawings, in the browser. The base is small and every feature is a plugin. Steps 0 to 6 are built: the base, the block editor, saving and offline use, the music, drums, drawing and logic plugins, screen readers, many languages with right to left, phones and big projects, the tools and exporters, and the extras (sensors, media, data, ensemble, presets, the tour and My Blocks). The plan is in `docs/`. The licence is AGPL-3.0-or-later, the same as Music Blocks v3 (`LICENSE`).
 
 **The owner of this project is learning to code.** They read and review every change. Write code a beginner can follow from top to bottom. When in doubt, choose the plainer way.
 
