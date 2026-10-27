@@ -1,0 +1,55 @@
+import { readFileSync } from 'node:fs';
+import { makeFraction } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import type { Grid } from '../grid';
+import { makeSaveStep, placeBeside } from '../write-blocks';
+import { makeProject, makeToolProject } from './projects';
+
+// A melody, a chord with a drum, a silent column, and a note of a triplet.
+const GRID: Grid = {
+  rows: [
+    { kind: 'pitch', pitch: { name: 'sol', octave: 4 } },
+    { kind: 'pitch', pitch: { name: 'mi', octave: 4 } },
+    { kind: 'drum', drum: 'kick' },
+  ],
+  columns: [
+    { value: makeFraction(1, 4), marked: [0] },
+    { value: makeFraction(1, 4), marked: [1, 2] },
+    { value: makeFraction(1, 8), marked: [] },
+    { value: makeFraction(1, 12), marked: [0] },
+  ],
+};
+
+function readGolden(name: string): unknown {
+  return JSON.parse(readFileSync(new URL(`golden/${name}`, import.meta.url), 'utf8'));
+}
+
+test('"save as action" writes these blocks: an action of notes holding pitches, drums or a rest (golden)', () => {
+  const project = makeToolProject([]);
+  const step = makeSaveStep(project, GRID, 'action', placeBeside(project, 't1'));
+  expect(step).toEqual(readGolden('save-as-action.json'));
+});
+
+test('saving is one edit step from the tool, so one undo takes it all back', () => {
+  const step = makeSaveStep(makeProject(), GRID, 'action', { x: 0, y: 0 });
+  expect(step.source).toBe('tool');
+  expect(step.changes.filter((change) => change.kind === 'addStack')).toHaveLength(1);
+});
+
+test('a taken action name gets a number, as in v3, and taken ids are skipped', () => {
+  const project = makeProject({
+    pm1: { name: 'logic.action', slots: { name: 'Action' } },
+    pm2: { name: 'logic.action', slots: { name: 'action1' } },
+  });
+  const step = makeSaveStep(project, GRID, 'action', { x: 0, y: 0 });
+  expect(step.changes[0]).toMatchObject({
+    kind: 'addBlock',
+    id: 'pm3',
+    block: { name: 'logic.action', slots: { name: 'action2' } },
+  });
+});
+
+test('the action goes beside the tool block, or near the corner when no block opened the tool', () => {
+  expect(placeBeside(makeToolProject([]), 't1')).toEqual({ x: 460, y: 60 });
+  expect(placeBeside(makeProject(), undefined)).toEqual({ x: 40, y: 40 });
+});
