@@ -22,7 +22,7 @@ async function openTwoCounters(page: Page): Promise<void> {
 
 // Clicks a switch, answers Yes to any question it asks, and waits for the rebuild to show the switch flipped.
 async function flipSwitch(screen: Locator, name: string): Promise<void> {
-  const pluginSwitch = screen.getByRole('switch', { name });
+  const pluginSwitch = screen.getByRole('switch', { name, exact: true });
   const wasOn = await pluginSwitch.isChecked();
   await pluginSwitch.click();
   const question = screen.getByRole('alertdialog');

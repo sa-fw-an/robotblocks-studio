@@ -10,10 +10,10 @@ async function turnOnPlugins(page: Page, names: readonly string[]): Promise<void
   await chooseProjectAction(page, 'Plugins and presets…');
   const screen = page.getByRole('dialog', { name: 'Plugins and presets' });
   for (const name of names) {
-    await screen.getByRole('switch', { name }).click();
+    await screen.getByRole('switch', { name, exact: true }).click();
     const question = screen.getByRole('alertdialog');
     if ((await question.count()) > 0) await question.getByRole('button', { name: 'Yes' }).click();
-    await expect(screen.getByRole('switch', { name })).toBeChecked();
+    await expect(screen.getByRole('switch', { name, exact: true })).toBeChecked();
   }
   await screen.getByRole('button', { name: 'Close plugins and presets' }).click();
 }
