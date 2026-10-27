@@ -67,6 +67,8 @@ export async function startWav() {
         maxTimes.push(options?.maxTime);
         return Promise.resolve(render);
       },
+      blocksPicture: () => '',
+      playerPage: () => Promise.resolve(''),
     };
     return exporter.run(ANY_PROJECT, ctx);
   };
