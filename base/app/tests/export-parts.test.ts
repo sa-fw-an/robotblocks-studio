@@ -39,7 +39,7 @@ function makeParts(kernel: ExportParts['kernel'], project: Project): ExportParts
     kernel,
     readProject: () => project,
     lastSeed: () => undefined,
-    stopRun: () => undefined,
+    whileExporting: (work) => work(),
     blocksPicture: () => '<svg>blocks</svg>',
     playerPage: (pageProject) => Promise.resolve(`<html>${pageProject.title}</html>`),
   };
