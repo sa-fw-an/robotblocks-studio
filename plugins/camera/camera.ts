@@ -1,3 +1,5 @@
+import type { EngineApi } from '@rbs/plugin-api';
+
 // A JPEG at 80% keeps a snapshot small enough to pass around as a value.
 const SNAPSHOT_TYPE = 'image/jpeg';
 const SNAPSHOT_QUALITY = 0.8;
@@ -39,7 +41,7 @@ export const browserCameraDevices: CameraDevices = {
 /** The one camera: opened on Play when a project uses it, read as snapshots, let go on Stop. */
 export type Camera = {
   open(): Promise<boolean>;
-  // Empty text while closed or refused: no picture.
+  // Empty text while closed, refused or in a headless render: no picture.
   snapshot(): string;
   close(): void;
 };
@@ -96,7 +98,7 @@ async function ask(devices: CameraDevices, state: CameraState): Promise<boolean>
 }
 
 /** Makes the camera. */
-export function makeCamera(devices: CameraDevices): Camera {
+export function makeCamera(devices: CameraDevices, engine: Pick<EngineApi, 'isRendering'>): Camera {
   const state: CameraState = {
     stream: undefined,
     input: undefined,
@@ -117,5 +119,10 @@ export function makeCamera(devices: CameraDevices): Camera {
     state.stream = undefined;
     state.input = undefined;
   }
-  return { open, snapshot: () => state.input?.snapshot() ?? '', close };
+  function snapshot(): string {
+    // An export must not depend on what the camera sees now (07 §13.2).
+    if (engine.isRendering()) return '';
+    return state.input?.snapshot() ?? '';
+  }
+  return { open, snapshot, close };
 }
