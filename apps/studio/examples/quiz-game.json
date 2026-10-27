@@ -11,7 +11,9 @@
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 },
-    { "name": "data", "version": 1 }
+    { "name": "data", "version": 1 },
+    { "name": "sensors", "version": 1 },
+    { "name": "media", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -29,6 +31,7 @@
     { "top": "b226", "x": 492, "y": 76 },
     { "top": "b230", "x": 492, "y": 9 },
     { "top": "b255", "x": 491, "y": -55 },
+    { "top": "b283w", "x": 768, "y": 534 },
     { "top": "b270", "x": 754, "y": 208 },
     { "top": "b285", "x": 974, "y": 6 },
     { "top": "b290", "x": 274, "y": 7 },
@@ -286,8 +289,8 @@
     "b174": { "name": "logic.action", "slots": { "name": "setQaHeap" }, "inside": { "do": "b72" } },
     "b246": { "name": "data.empty", "next": "b209" },
     "b210": { "name": "logic.get", "slots": { "name": "currentAnswerSize" } },
-    "b211": { "name": "v3.input", "slots": { "arg1": "Enter a Letter" }, "next": "b214" },
-    "b213": { "name": "v3.inputvalue", "slots": { "value": null } },
+    "b211": { "name": "sensors.ask", "slots": { "question": "Enter a Letter" }, "next": "b214" },
+    "b213": { "name": "sensors.answer" },
     "b214": { "name": "data.push", "slots": { "value": { "block": "b213" } } },
     "b209": {
       "name": "logic.repeat",
@@ -371,20 +374,23 @@
       "inside": { "do": "b258" }
     },
     "b273": { "name": "turtle.pen-up", "next": "b274" },
-    "b276": { "name": "v3.media", "slots": { "value": "" } },
+    "b276": { "name": "media.image" },
     "b274": {
-      "name": "v3.turtleshell",
-      "slots": { "arg1": 55, "arg2": { "block": "b276" } },
+      "name": "media.costume",
+      "slots": { "size": 55, "picture": { "block": "b276" } },
       "next": "b278"
     },
     "b278": { "name": "turtle.set-xy", "slots": { "x": 55, "y": -150 }, "next": "b281" },
     "b281": {
       "name": "logic.set",
-      "slots": { "name": "currentHint", "value": "Hi Wait for  question to Load" },
-      "next": "b283"
+      "slots": { "name": "currentHint", "value": "Hi Wait for  question to Load" }
     },
-    "b284": { "name": "v3.myclick", "slots": { "value": null } },
-    "b283": { "name": "v3.listen", "slots": { "arg1": { "block": "b284" }, "arg2": "printHint" } },
+    "b283w": {
+      "name": "sensors.when-turtle-clicked",
+      "slots": { "turtle": "Hint" },
+      "inside": { "do": "b283d" }
+    },
+    "b283d": { "name": "logic.do", "slots": { "name": "printHint", "inputs": [] } },
     "b270": { "name": "logic.start", "slots": { "name": "Hint" }, "inside": { "do": "b273" } },
     "b288": { "name": "logic.get", "slots": { "name": "currentHint" } },
     "b262": { "name": "logic.print", "slots": { "value": { "block": "b288" } } },

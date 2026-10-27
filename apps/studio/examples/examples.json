@@ -21,19 +21,19 @@
     "file": "5-edo-using-ensemble-blocks.json",
     "title": "5 EDO using ensemble blocks",
     "from": "examples/5-EDO-using-ensemble-blocks.html",
-    "unsupported": ["input", "inputvalue", "listen", "media", "myclick", "turtleshell"]
+    "unsupported": []
   },
   {
     "file": "5-limit-lattice.json",
     "title": "5 Limit Lattice",
     "from": "examples/5-Limit-Lattice.html",
-    "unsupported": ["input", "inputvalue", "keyboard"]
+    "unsupported": []
   },
   {
     "file": "abacus-prototype.json",
     "title": "Abacus prototype",
     "from": "examples/abacus-prototype.html",
-    "unsupported": ["listen", "media", "myclick", "show"]
+    "unsupported": ["listen"]
   },
   {
     "file": "all-you-need-is-love-example.json",
@@ -51,7 +51,7 @@
     "file": "animated-circles.json",
     "title": "Animated circles",
     "from": "examples/animated-circles.html",
-    "unsupported": ["background"]
+    "unsupported": []
   },
   {
     "file": "arpeggios-extended-to-13th.json",
@@ -99,7 +99,7 @@
     "file": "coin-flip.json",
     "title": "Coin flip",
     "from": "examples/coin-flip.html",
-    "unsupported": ["media", "turtleshell"]
+    "unsupported": []
   },
   {
     "file": "crabcanon.json",
@@ -117,21 +117,13 @@
     "file": "crosswordpuzzle.json",
     "title": "CrosswordPuzzle",
     "from": "examples/CrosswordPuzzle.html",
-    "unsupported": ["input", "inputvalue", "listen", "media", "myclick", "turtleshell"]
+    "unsupported": []
   },
   {
     "file": "deducto.json",
     "title": "Deducto",
     "from": "examples/deducto.html",
-    "unsupported": [
-      "background",
-      "input",
-      "inputvalue",
-      "listen",
-      "media",
-      "myclick",
-      "turtleshell"
-    ]
+    "unsupported": []
   },
   {
     "file": "doraemon-theme.json",
@@ -143,7 +135,7 @@
     "file": "drum-machine.json",
     "title": "Drum machine",
     "from": "examples/drum-machine.html",
-    "unsupported": ["keyboard", "listen", "media", "myclick", "turtleshell"]
+    "unsupported": []
   },
   {
     "file": "earth-song.json",
@@ -151,12 +143,7 @@
     "from": "examples/earth-song.html",
     "unsupported": []
   },
-  {
-    "file": "el.json",
-    "title": "El",
-    "from": "examples/el.html",
-    "unsupported": ["media", "turtleshell"]
-  },
+  { "file": "el.json", "title": "El", "from": "examples/el.html", "unsupported": [] },
   {
     "file": "el-choclo.json",
     "title": "El choclo",
@@ -167,7 +154,7 @@
     "file": "elephant-ride.json",
     "title": "Elephant ride",
     "from": "examples/elephant-ride.html",
-    "unsupported": ["grid", "media", "turtleshell"]
+    "unsupported": ["grid", "print"]
   },
   {
     "file": "equal-temperament-calculation.json",
@@ -239,19 +226,19 @@
     "file": "galton-music.json",
     "title": "Galton music",
     "from": "examples/Galton-music.html",
-    "unsupported": ["media", "turtleshell"]
+    "unsupported": []
   },
   {
     "file": "harmonic-series.json",
     "title": "Harmonic series",
     "from": "examples/harmonic-series.html",
-    "unsupported": ["mousebutton", "show"]
+    "unsupported": []
   },
   {
     "file": "harmonics-single-string.json",
     "title": "Harmonics single string",
     "from": "examples/harmonics-single-string.html",
-    "unsupported": ["listen", "mycursorover"]
+    "unsupported": []
   },
   {
     "file": "harmony-in-c.json",
@@ -275,7 +262,7 @@
     "file": "hide-and-seek.json",
     "title": "Hide and seek",
     "from": "examples/hide-and-seek.html",
-    "unsupported": ["mousex", "mousey"]
+    "unsupported": []
   },
   {
     "file": "hilbert-recursive.json",
@@ -311,32 +298,32 @@
     "file": "hyperscore-tonal.json",
     "title": "HyperScore Tonal",
     "from": "examples/HyperScore-Tonal.html",
-    "unsupported": ["listen", "media", "mousebutton", "mousex", "mousey", "myclick", "turtleshell"]
+    "unsupported": []
   },
   { "file": "in-c.json", "title": "In C", "from": "examples/In-C.html", "unsupported": [] },
   {
     "file": "interactive-fj.json",
     "title": "Interactive fj",
     "from": "examples/interactive-fj.html",
-    "unsupported": ["mousex", "mousey"]
+    "unsupported": []
   },
   {
     "file": "interactive-scales.json",
     "title": "Interactive scales",
     "from": "examples/interactive-scales.html",
-    "unsupported": ["mousex", "mousey"]
+    "unsupported": []
   },
   {
     "file": "intervals-with-events.json",
     "title": "Intervals with events",
     "from": "examples/intervals-with-events.html",
-    "unsupported": ["listen", "myclick", "show"]
+    "unsupported": []
   },
   {
     "file": "jeopardy-theme.json",
     "title": "Jeopardy Theme",
     "from": "examples/Jeopardy-Theme.html",
-    "unsupported": ["media", "show"]
+    "unsupported": []
   },
   {
     "file": "la-bamba.json",
@@ -348,7 +335,7 @@
     "file": "linus-and-lucy.json",
     "title": "Linus and Lucy",
     "from": "examples/Linus-and-Lucy.html",
-    "unsupported": ["media", "turtleshell"]
+    "unsupported": []
   },
   {
     "file": "minuet-in-reverse.json",
@@ -378,16 +365,7 @@
     "file": "morse-code-rhythms.json",
     "title": "Morse code rhythms",
     "from": "examples/Morse-code-rhythms.html",
-    "unsupported": [
-      "getDict2",
-      "input",
-      "inputvalue",
-      "listen",
-      "media",
-      "myclick",
-      "setDict2",
-      "turtleshell"
-    ]
+    "unsupported": ["getDict2", "setDict2"]
   },
   {
     "file": "mouse-color-twinkle-twinkle.json",
@@ -399,33 +377,25 @@
     "file": "mouse-trap.json",
     "title": "Mouse trap",
     "from": "examples/mouse-trap.html",
-    "unsupported": ["listen", "media", "myclick", "turtleshell"]
+    "unsupported": []
   },
   {
     "file": "music-blocks-demo.json",
     "title": "Music Blocks Demo",
     "from": "examples/Music-Blocks-Demo.html",
-    "unsupported": ["media", "openpalette", "turtleshell"]
+    "unsupported": ["openpalette"]
   },
   {
     "file": "musical-dimensions.json",
     "title": "Musical dimensions",
     "from": "examples/musical-dimensions.html",
-    "unsupported": [
-      "erasemedia",
-      "listen",
-      "media",
-      "myclick",
-      "mycursorover",
-      "show",
-      "turtleshell"
-    ]
+    "unsupported": ["listen"]
   },
   {
     "file": "musical-mastermind.json",
     "title": "Musical mastermind",
     "from": "examples/musical-mastermind.html",
-    "unsupported": ["listen", "media", "myclick", "mycursorover", "random", "show", "turtleshell"]
+    "unsupported": ["random"]
   },
   {
     "file": "musical-tree.json",
@@ -443,7 +413,7 @@
     "file": "newton-color-model.json",
     "title": "Newton color model",
     "from": "examples/Newton-color-model.html",
-    "unsupported": ["background"]
+    "unsupported": []
   },
   {
     "file": "note-values.json",
@@ -455,7 +425,7 @@
     "file": "old-macdonald-had-a-farm.json",
     "title": "Old MacDonald had a farm",
     "from": "examples/Old-MacDonald-had-a-farm.html",
-    "unsupported": ["media", "turtleshell"]
+    "unsupported": []
   },
   {
     "file": "on-beat.json",
@@ -497,19 +467,19 @@
     "file": "quiz-game.json",
     "title": "Quiz game",
     "from": "examples/quiz-game.html",
-    "unsupported": ["input", "inputvalue", "listen", "media", "myclick", "turtleshell"]
+    "unsupported": []
   },
   {
     "file": "racko.json",
     "title": "Racko",
     "from": "examples/Racko.html",
-    "unsupported": ["getDict2", "listen", "media", "myclick", "pitch", "setDict2", "turtleshell"]
+    "unsupported": ["getDict2", "pitch", "setDict2"]
   },
   {
     "file": "rainbowconnection.json",
     "title": "RainbowConnection",
     "from": "examples/RainbowConnection.html",
-    "unsupported": ["media", "turtleshell"]
+    "unsupported": []
   },
   {
     "file": "random-jazz-flute.json",
@@ -521,13 +491,13 @@
     "file": "record-player.json",
     "title": "Record player",
     "from": "examples/record-player.html",
-    "unsupported": ["getcolorpixel", "grid", "mousey"]
+    "unsupported": ["grid", "print"]
   },
   {
     "file": "rhythm-circle.json",
     "title": "Rhythm circle",
     "from": "examples/rhythm-circle.html",
-    "unsupported": ["input", "inputvalue", "listen", "media", "myclick", "turtleshell"]
+    "unsupported": ["listen"]
   },
   {
     "file": "rhythm-test.json",
@@ -539,7 +509,7 @@
     "file": "rock-paper-scissors.json",
     "title": "Rock paper scissors",
     "from": "examples/rock-paper-scissors.html",
-    "unsupported": ["audiofile", "customsample", "listen", "media", "myclick", "turtleshell"]
+    "unsupported": ["audiofile", "customsample"]
   },
   {
     "file": "romanian-folk-song.json",
@@ -605,7 +575,7 @@
     "file": "silly-canons.json",
     "title": "Silly canons",
     "from": "examples/silly-canons.html",
-    "unsupported": ["listen", "media", "myclick", "show", "turtleshell"]
+    "unsupported": ["listen"]
   },
   {
     "file": "simple-crab-canon.json",
@@ -617,21 +587,13 @@
     "file": "snoopy-invaders.json",
     "title": "Snoopy invaders",
     "from": "examples/snoopy-invaders.html",
-    "unsupported": ["keyboard", "listen", "media", "turtleshell"]
+    "unsupported": ["listen"]
   },
   {
     "file": "spiralaterals.json",
     "title": "Spiralaterals",
     "from": "examples/spiralaterals.html",
-    "unsupported": [
-      "background",
-      "input",
-      "inputvalue",
-      "listen",
-      "media",
-      "myclick",
-      "turtleshell"
-    ]
+    "unsupported": []
   },
   {
     "file": "step-pitch-and-note-values.json",
@@ -657,19 +619,19 @@
     "file": "test-edo-chromatic-scales.json",
     "title": "Test EDO chromatic scales",
     "from": "examples/test-EDO-chromatic-scales.html",
-    "unsupported": ["media", "status"]
+    "unsupported": ["status"]
   },
   {
     "file": "test-suite.json",
     "title": "Test suite",
     "from": "examples/test-suite.html",
-    "unsupported": ["getred", "notecounter", "osctime"]
+    "unsupported": ["getred", "notecounter"]
   },
   {
     "file": "tonality-square.json",
     "title": "Tonality square",
     "from": "examples/tonality-square.html",
-    "unsupported": ["grid", "mousebutton", "mousex", "mousey", "show"]
+    "unsupported": []
   },
   {
     "file": "triads.json",
@@ -681,7 +643,7 @@
     "file": "turtle-a.json",
     "title": "Turtle Blocks: A",
     "from": "TurtleDocs/examples/a.tb",
-    "unsupported": ["turtleshell"]
+    "unsupported": []
   },
   {
     "file": "turtle-actions-and-args.json",
@@ -1173,7 +1135,7 @@
     "file": "turtle-dice.json",
     "title": "Turtle Blocks: Dice",
     "from": "TurtleDocs/examples/dice.tb",
-    "unsupported": ["show"]
+    "unsupported": []
   },
   {
     "file": "turtle-dragon-curve.json",
@@ -1185,7 +1147,7 @@
     "file": "turtle-expected-value.json",
     "title": "Turtle Blocks: Expected value",
     "from": "TurtleDocs/examples/expected-value.tb",
-    "unsupported": ["show"]
+    "unsupported": []
   },
   {
     "file": "turtle-factors.json",
@@ -1317,13 +1279,13 @@
     "file": "turtle-graphics-polygons.json",
     "title": "Turtle Blocks: Graphics polygons",
     "from": "TurtleDocs/examples/graphics-polygons.html",
-    "unsupported": ["beginfill", "endfill"]
+    "unsupported": []
   },
   {
     "file": "turtle-graphics-polygons-progression.json",
     "title": "Turtle Blocks: Graphics polygons progression",
     "from": "TurtleDocs/examples/graphics-polygons-progression.html",
-    "unsupported": ["beginfill", "endfill"]
+    "unsupported": []
   },
   {
     "file": "turtle-graphics-radii.json",
@@ -1347,13 +1309,13 @@
     "file": "turtle-graphics-random-fill.json",
     "title": "Turtle Blocks: Graphics random fill",
     "from": "TurtleDocs/examples/graphics-random-fill.html",
-    "unsupported": ["listen", "media", "myclick", "random", "show", "turtleshell"]
+    "unsupported": ["random"]
   },
   {
     "file": "turtle-graphics-random-squares.json",
     "title": "Turtle Blocks: Graphics random squares",
     "from": "TurtleDocs/examples/graphics-random-squares.html",
-    "unsupported": ["beginfill", "endfill"]
+    "unsupported": []
   },
   {
     "file": "turtle-graphics-repeat-4-forward-right.json",
@@ -1383,7 +1345,7 @@
     "file": "turtle-graphics-shrinking-filled-squares.json",
     "title": "Turtle Blocks: Graphics shrinking filled squares",
     "from": "TurtleDocs/examples/graphics-shrinking-filled-squares.html",
-    "unsupported": ["beginfill", "endfill"]
+    "unsupported": []
   },
   {
     "file": "turtle-graphics-shrinking-squares.json",
@@ -1437,7 +1399,7 @@
     "file": "turtle-loudness-test.json",
     "title": "Turtle Blocks: Loudness test",
     "from": "TurtleDocs/examples/loudness-test.tb",
-    "unsupported": ["loudness"]
+    "unsupported": []
   },
   {
     "file": "turtle-munsellchart.json",
@@ -1473,7 +1435,7 @@
     "file": "turtle-triangle-paint.json",
     "title": "Turtle Blocks: Triangle paint",
     "from": "TurtleDocs/examples/triangle-paint.html",
-    "unsupported": ["beginfill", "endfill", "fillscreen", "mousebutton", "mousex", "mousey"]
+    "unsupported": []
   },
   {
     "file": "turtle-triangles.json",
@@ -1497,16 +1459,7 @@
     "file": "typing-game.json",
     "title": "Typing game",
     "from": "examples/typing-game.html",
-    "unsupported": [
-      "erasemedia",
-      "input",
-      "inputvalue",
-      "listen",
-      "media",
-      "myclick",
-      "show",
-      "turtleshell"
-    ]
+    "unsupported": []
   },
   {
     "file": "ut-queant-laxis.json",
@@ -1518,7 +1471,7 @@
     "file": "virtual-whiteboard.json",
     "title": "Virtual whiteboard",
     "from": "examples/virtual-whiteboard.html",
-    "unsupported": ["grid", "mousebutton", "mousex", "mousey", "show"]
+    "unsupported": ["grid", "print"]
   },
   {
     "file": "winter-waltz.json",
@@ -1530,12 +1483,7 @@
     "file": "worm-game.json",
     "title": "Worm game",
     "from": "examples/worm-game.html",
-    "unsupported": ["getcolorpixel", "mousebutton"]
+    "unsupported": []
   },
-  {
-    "file": "zelda.json",
-    "title": "Zelda",
-    "from": "examples/zelda.html",
-    "unsupported": ["media", "turtleshell"]
-  }
+  { "file": "zelda.json", "title": "Zelda", "from": "examples/zelda.html", "unsupported": [] }
 ]
