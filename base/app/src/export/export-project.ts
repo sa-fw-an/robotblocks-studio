@@ -5,13 +5,14 @@ import { fileNameFor } from '../storage/project-files';
 // A program with `forever` is cut here unless the exporter asks for another length (07 §13.2).
 const EXPORT_SECONDS = 60;
 
-/** What an export needs from the App: the plugins, the project, the last run's seed and a way to stop the run. */
+/** What an export needs from the App: the plugins, the project, the last run's seed and a way to keep runs away. */
 export type ExportParts = {
   kernel: Pick<Kernel, 'registry' | 'apiFor'>;
   readProject: () => Project;
   // The seed of the last run, so the export matches what was heard (07 §13.2).
   lastSeed: () => number | undefined;
-  stopRun: () => void;
+  // Stops the run and starts none until `work` is done: the render uses the same plugins as live play (06 §16).
+  whileExporting: <Result>(work: () => Promise<Result>) => Promise<Result>;
   // The editor that lays out the blocks is the join's, so it draws the picture (11 §6.2).
   blocksPicture: () => string;
   // The play-only page is built by the join, so the join puts the project in it (05 §11.4).
@@ -37,8 +38,6 @@ export async function exportProject(
   if (definition === undefined) throw new Error(`There is no exporter called ${exporter}`);
   const api = parts.kernel.apiFor(exporter.split('.')[0] ?? exporter);
   const project = parts.readProject();
-  // The render uses the same plugins as live play, so a running program stops first (06 §16).
-  parts.stopRun();
   const ctx: ExportCtx = {
     api,
     render: (options) =>
@@ -49,7 +48,7 @@ export async function exportProject(
     blocksPicture: parts.blocksPicture,
     playerPage: () => parts.playerPage(project),
   };
-  const bytes = await toBytes(await definition.run(project, ctx));
+  const bytes = await parts.whileExporting(async () => toBytes(await definition.run(project, ctx)));
   const fileName = fileNameFor(project.title, untitled, definition.extension);
   return { fileName, bytes, type: definition.mimeType };
 }

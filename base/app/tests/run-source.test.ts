@@ -101,3 +101,23 @@ test('a tapped stack starts a run with a seed, and joins a running one with the 
   ]);
   expect(run.read().seed).toBe(7);
 });
+
+test('while an export works, Play, Step and a tapped stack start no run', async () => {
+  const { run, calls } = setUp();
+  let finishExport = (): void => undefined;
+  const exporting = run.whileExporting(
+    () =>
+      new Promise<void>((resolve) => {
+        finishExport = resolve;
+      }),
+  );
+
+  await run.play();
+  await run.step();
+  await run.runStack('b1');
+  finishExport();
+  await exporting;
+  await run.play();
+
+  expect(calls.map(([name]) => name)).toEqual(['stop', 'play']);
+});
