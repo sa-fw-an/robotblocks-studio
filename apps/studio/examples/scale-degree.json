@@ -99,10 +99,10 @@
       "next": "b20"
     },
     "b41": { "name": "logic.get", "slots": { "name": "denom" } },
-    "b42": { "name": "v3.plus", "slots": { "arg1": { "block": "b41" }, "arg2": " = " } },
-    "b39": { "name": "v3.plus", "slots": { "arg1": "2^", "arg2": { "block": "b42" } } },
+    "b42": { "name": "logic.plus", "slots": { "left": { "block": "b41" }, "right": " = " } },
+    "b39": { "name": "logic.plus", "slots": { "left": "2^", "right": { "block": "b42" } } },
     "b25": { "name": "logic.get", "slots": { "name": "note_val" } },
-    "b26": { "name": "v3.plus", "slots": { "arg1": { "block": "b25" }, "arg2": "th note" } },
+    "b26": { "name": "logic.plus", "slots": { "left": { "block": "b25" }, "right": "th note" } },
     "b38": {
       "name": "logic.plus",
       "slots": { "left": { "block": "b39" }, "right": { "block": "b26" } }

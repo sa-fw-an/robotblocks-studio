@@ -1,0 +1,98 @@
+{
+  "palettes": {
+    "heap": "Mucchio",
+    "dictionary": "Dizionario"
+  },
+  "push": {
+    "label": "spingire",
+    "slots": {
+      "value": "valore"
+    }
+  },
+  "pop": {
+    "label": "pop"
+  },
+  "index": {
+    "label": "mucchio di indici",
+    "slots": {
+      "index": "indice"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "indice",
+      "value": "valore"
+    }
+  },
+  "length": {
+    "label": "lunghezza dell'heap"
+  },
+  "is-empty": {
+    "label": "mucchio vuoto?"
+  },
+  "empty": {
+    "label": "vuotare pila"
+  },
+  "reverse": {
+    "label": "mucchio inverso"
+  },
+  "heap": {
+    "label": "mucchio"
+  },
+  "show-heap": {
+    "label": "mostrare pila"
+  },
+  "save-heap": {
+    "label": "Salvare pila",
+    "slots": {
+      "file": "file"
+    }
+  },
+  "set-heap": {
+    "label": "impostare l'heap",
+    "slots": {
+      "heap": "mucchio"
+    }
+  },
+  "set": {
+    "label": "impostare il valore",
+    "slots": {
+      "name": "nome",
+      "key": "chiave",
+      "value": "valore"
+    }
+  },
+  "get": {
+    "label": "ottenere valore",
+    "slots": {
+      "name": "nome",
+      "key": "chiave"
+    }
+  },
+  "dictionary": {
+    "label": "dizionario",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "show-dictionary": {
+    "label": "mostra dizionario",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "save-dictionary": {
+    "label": "salva dizionario",
+    "slots": {
+      "name": "nome",
+      "file": "file"
+    }
+  },
+  "set-dictionary": {
+    "label": "imposta dizionario",
+    "slots": {
+      "name": "nome",
+      "dictionary": "dizionario"
+    }
+  }
+}

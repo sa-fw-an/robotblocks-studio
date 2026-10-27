@@ -10,6 +10,7 @@ import {
 } from './conversion.ts';
 import type { Conversion, Made, OurBlock, SpecialRule } from './conversion.ts';
 import { convertPitch, readPitchPair } from './pitch-blocks.ts';
+import { connectBlocks, makeBlock } from './program-blocks.ts';
 import type { Plain, V3Block } from './read-v3-file.ts';
 import { addEventStack, listenToTurtle, SENSORS_MEDIA_SPECIALS } from './sensors-media-blocks.ts';
 import { BLOCK_RULES } from './v3-block-table.ts';
@@ -36,40 +37,45 @@ function convertStart(conversion: Conversion, block: V3Block): Made {
 }
 
 // v3 names a turtle with "set name". In a start stack, the first name becomes our start block's name.
+// Every other "set name" becomes the ensemble block that renames a turtle while running.
 function setTurtleName(conversion: Conversion, block: V3Block): Made {
   const [nameDock = null, nextDock = null] = docksOf(block);
   const turtleName = literalText(conversion, nameDock);
   const start = conversion.start;
   if (turtleName === undefined || start === undefined || start.slots?.name !== undefined) {
-    return placeholder(conversion, block, true);
+    return applyRule(conversion, block, { name: 'ensemble.set-name', slots: ['name'] });
   }
   start.slots = { name: turtleName };
   return { id: undefined, nextDock };
 }
 
-function boxName(conversion: Conversion, box: V3Block | undefined): string | undefined {
+// v3's add finds its box by a named box, a box block (its name may be worked out), or a word.
+function boxName(conversion: Conversion, box: V3Block | undefined): Plain | undefined {
   if (box?.name === 'namedbox') return asText(box.value);
-  if (box?.name === 'box') return literalText(conversion, box.connections[1] ?? null);
+  if (box?.name === 'box') return slotValue(conversion, box.connections[1] ?? null, '');
+  if (box?.name === 'text') return asText(box.value);
   return undefined;
 }
 
-// v3's "add" blocks can change a turtle value too; our turtle has a block that sets each one.
-const TURTLE_SETTERS: Record<string, [setter: string, slot: string]> = {
+// v3's "add" blocks can change a turtle or volume value too; we have a block that sets each one.
+const VALUE_SETTERS: Record<string, [setter: string, slot: string]> = {
   color: ['turtle.set-hue', 'hue'],
   shade: ['turtle.set-shade', 'shade'],
   grey: ['turtle.set-grey', 'grey'],
   pensize: ['turtle.set-pen-size', 'size'],
+  heading: ['turtle.set-heading', 'degrees'],
   x: ['turtle.set-xy', 'x'],
   y: ['turtle.set-xy', 'y'],
+  notevolumefactor: ['music.set-master-volume', 'volume'],
 };
 
-function addToTurtleValue(
+function addToValue(
   conversion: Conversion,
   block: V3Block,
   target: V3Block,
   by: Plain,
 ): string | undefined {
-  const setter = TURTLE_SETTERS[target.name];
+  const setter = VALUE_SETTERS[target.name];
   if (setter === undefined) return undefined;
   const id = ourId(block);
   const valueRule = BLOCK_RULES[target.name];
@@ -101,7 +107,7 @@ function changeBy(
     addBlock(conversion, ourId(block), { name: 'logic.change-by', slots: { name, by } });
     return { id: ourId(block), nextDock };
   }
-  const id = target === undefined ? undefined : addToTurtleValue(conversion, block, target, by);
+  const id = target === undefined ? undefined : addToValue(conversion, block, target, by);
   return id === undefined ? placeholder(conversion, block, true) : { id, nextDock };
 }
 
@@ -231,6 +237,16 @@ function setKey(conversion: Conversion, block: V3Block): Made {
   return applyRule(conversion, block, rule);
 }
 
+// Inside a pitch, v3's plus joins a scale degree and an accidental, like 1♮; our pitch can't read that.
+function plus(conversion: Conversion, block: V3Block): Made {
+  const docks = docksOf(block);
+  const hasAccidental = docks.some(
+    (dock) => findBlock(conversion, dock)?.name === 'accidentalname',
+  );
+  if (hasAccidental) return placeholder(conversion, block, false);
+  return applyRule(conversion, block, BLOCK_RULES[block.name] ?? { name: 'logic.plus' });
+}
+
 /** The v3 blocks that need more than a plain rule, by v3 name. */
 export const SPECIAL_RULES: Readonly<Record<string, SpecialRule>> = {
   start: convertStart,
@@ -252,5 +268,9 @@ export const SPECIAL_RULES: Readonly<Record<string, SpecialRule>> = {
   tuplet2: tuplet,
   settemperament: withPitch('music.set-temperament', 'base', false),
   setpitchnumberoffset: withPitch('music.set-pitch-number-offset', 'pitch', true),
+  makeblock: makeBlock,
+  dockblock: connectBlocks,
+  plus,
+  plus2: plus,
   ...SENSORS_MEDIA_SPECIALS,
 };

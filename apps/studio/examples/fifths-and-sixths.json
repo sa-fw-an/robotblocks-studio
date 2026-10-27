@@ -75,7 +75,7 @@
     "b20": { "name": "logic.action", "slots": { "name": "5-6" }, "inside": { "do": "b1" } },
     "b49": { "name": "music.current-pitch" },
     "b41": { "name": "music.current-interval" },
-    "b48": { "name": "v3.plus", "slots": { "arg1": " and ", "arg2": { "block": "b41" } } },
+    "b48": { "name": "logic.plus", "slots": { "left": " and ", "right": { "block": "b41" } } },
     "b47": {
       "name": "logic.plus",
       "slots": { "left": { "block": "b49" }, "right": { "block": "b48" } }

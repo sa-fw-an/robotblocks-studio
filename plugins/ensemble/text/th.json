@@ -1,0 +1,104 @@
+{
+  "title": "วงดนตรี",
+  "palettes": {
+    "ensemble": "วงดนตรี"
+  },
+  "name": {
+    "label": "ชื่อของเต่า"
+  },
+  "set-name": {
+    "label": "ตั้งชื่อ",
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "thread-count": {
+    "label": "จำนวนเต่า"
+  },
+  "nth-thread": {
+    "label": "ชื่อเต่าตัวที่ n",
+    "slots": {
+      "number": "ตัวเลข"
+    }
+  },
+  "thread-exists": {
+    "label": "พบเต่า",
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "as-thread": {
+    "label": "ตั้งเต่า",
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "new-thread": {
+    "label": "เต่าใหม่",
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "start-thread": {
+    "label": "เริ่มเต่า",
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "stop-thread": {
+    "label": "หยุดเต่า",
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "sync": {
+    "label": "เต่าซิงค์",
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "thread-x": {
+    "label": "เต่า x",
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "thread-y": {
+    "label": "เต่า y",
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "thread-heading": {
+    "label": "เต่ามุ่งหน้าไป",
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "thread-color": {
+    "label": "สีเต่า",
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "ชื่อ",
+      "x": "แกน x",
+      "y": "แกน y"
+    }
+  },
+  "set-thread-color": {
+    "label": "ตั้งค่าสีเต่า",
+    "slots": {
+      "color": "สี"
+    }
+  },
+  "thread-heap": {
+    "label": "ฮีปดัชนีเต่า",
+    "slots": {
+      "name": "ชื่อ",
+      "index": "ดัชนี"
+    }
+  }
+}
