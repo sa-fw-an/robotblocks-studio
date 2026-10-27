@@ -1,4 +1,10 @@
-import { addFractions, makeFraction, readFraction, subtractFractions } from '@rbs/plugin-api';
+import {
+  addFractions,
+  isPlainObject,
+  makeFraction,
+  readFraction,
+  subtractFractions,
+} from '@rbs/plugin-api';
 import type { Fraction, HeadlessRender, PlainObject, Project, SentMessage } from '@rbs/plugin-api';
 import { scoreDrum } from './drum-names';
 import { keyOfStack } from './key-signature';
@@ -17,17 +23,19 @@ const DEFAULT_A4 = 440;
 // v3 writes a part whose pitches sit mostly in octave 3 or lower in the bass clef (v3 lilypond.js).
 const HIGHEST_BASS_OCTAVE = 3;
 
-type MeterChanged = { thread: number; beatsPerBar: number; beatValue: string };
-type TempoChanged = { bpm: number };
-
 function musicSettings(project: Project): PlainObject {
   return project.settings.music ?? {};
 }
 
+// Messages come from the music plugin, so each field is checked before it is used.
+function bpmOf(message: SentMessage): number | undefined {
+  const bpm = isPlainObject(message.data) ? message.data.bpm : undefined;
+  return message.name === 'music.tempoChanged' && typeof bpm === 'number' ? bpm : undefined;
+}
+
 function firstTempo(project: Project, messages: readonly SentMessage[]): number {
-  const message = messages.find((sent) => sent.name === 'music.tempoChanged');
-  // The music plugin sends exactly TempoChanged's fields as `music.tempoChanged` (plugins/music/README.md).
-  if (message !== undefined) return (message.data as TempoChanged).bpm;
+  const bpm = messages.map(bpmOf).find((found) => found !== undefined);
+  if (bpm !== undefined) return bpm;
   const setting = musicSettings(project).tempo;
   return typeof setting === 'number' ? setting : DEFAULT_TEMPO;
 }
@@ -39,17 +47,20 @@ function meterOfSetting(project: Project): ScoreMeter {
   return { beatsPerBar: Number(beats), beatValue: makeFraction(1, Number(value)) };
 }
 
+// Undefined unless it is this thread's meter change with every field right.
+function meterOfMessage(message: SentMessage, thread: number): ScoreMeter | undefined {
+  const data = message.data;
+  if (message.name !== 'music.meterChanged' || !isPlainObject(data)) return undefined;
+  const { beatsPerBar, beatValue } = data;
+  if (data.thread !== thread || typeof beatsPerBar !== 'number') return undefined;
+  const beat = typeof beatValue === 'string' ? readFraction(beatValue) : undefined;
+  return beat === undefined ? undefined : { beatsPerBar, beatValue: beat };
+}
+
 function meterOfThread(project: Project, messages: readonly SentMessage[], thread: number) {
-  for (const message of messages) {
-    if (message.name !== 'music.meterChanged') continue;
-    // The music plugin sends exactly MeterChanged as `music.meterChanged` (plugins/music/README.md).
-    const changed = message.data as MeterChanged;
-    const beatValue = readFraction(changed.beatValue);
-    if (changed.thread === thread && beatValue !== undefined) {
-      return { beatsPerBar: changed.beatsPerBar, beatValue };
-    }
-  }
-  return meterOfSetting(project);
+  const meters = messages.map((message) => meterOfMessage(message, thread));
+  const meter = meters.find((found) => found !== undefined);
+  return meter ?? meterOfSetting(project);
 }
 
 // A gap before a note is a rest; notes are taken in the order they were played.
