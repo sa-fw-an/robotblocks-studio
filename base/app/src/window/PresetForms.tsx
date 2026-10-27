@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import type { ChangeEvent, ReactNode, SyntheticEvent } from 'react';
 import type { FindText } from '../find-text';
 import { QuestionBox } from '../plugins-screen/QuestionBox';
-import { downloadFile } from '../storage/download-file';
+import { downloadFile } from '@rbs/plugin-api';
 import { fileNameFor } from '../storage/project-files';
 import { fillWords } from './language-files';
 

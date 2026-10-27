@@ -11,5 +11,8 @@
   },
   "dependencies": {
     "@types/react": "^19.3.0"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4"
   }
 }
