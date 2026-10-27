@@ -1,0 +1,41 @@
+{
+  "title": "Programa",
+  "description": "Bloques que crean, conectan, ejecutan, mueven y borran otros bloques mientras el programa se ejecuta.",
+  "palettes": {
+    "program": "Programa"
+  },
+  "errors": {
+    "noBlock": "No hay ningún bloque con el id '{block}'.",
+    "unknownBlock": "Crear bloque no conoce '{name}'. Usa note, tempo, silence, start o el nombre completo de un bloque, como turtle.forward.",
+    "notLoose": "El bloque '{block}' tiene que estar arriba de su propio grupo.",
+    "insideItself": "Un grupo de bloques no se puede conectar dentro de sí mismo.",
+    "placeTaken": "El bloque '{block}' ya tiene un bloque ahí.",
+    "pluggedBlock": "El bloque '{block}' está conectado en una ranura, así que no se puede borrar solo."
+  },
+  "make-block": {
+    "label": "crear bloque",
+    "slots": { "name": "nombre", "inputs": "entrada" },
+    "help": "Crea un bloque nuevo y devuelve su id. Prueba note con una altura, una octava y una figura, como sol, 4, 4."
+  },
+  "connect-block": {
+    "label": "conectar bloques",
+    "slots": { "parent": "padre", "place": "lugar", "child": "hijo" },
+    "options": { "next": "debajo", "do": "dentro" },
+    "help": "Cuelga el grupo con el id del hijo debajo del bloque padre, o dentro de él."
+  },
+  "run-block": {
+    "label": "ejecutar bloque",
+    "slots": { "block": "bloque" },
+    "help": "Ejecuta el bloque con este id y los bloques de debajo. Un bloque de inicio inicia su propio grupo."
+  },
+  "move-block": {
+    "label": "mover bloque",
+    "slots": { "block": "bloque", "x": "x", "y": "y" },
+    "help": "Mueve el grupo con este id a x e y en el área de trabajo."
+  },
+  "delete-block": {
+    "label": "borrar bloque",
+    "slots": { "block": "bloque" },
+    "help": "Borra el bloque con este id y todos los bloques de debajo y de dentro."
+  }
+}

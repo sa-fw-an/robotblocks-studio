@@ -1,0 +1,98 @@
+{
+  "palettes": {
+    "heap": "ڈھیر",
+    "dictionary": "لغت"
+  },
+  "push": {
+    "label": "دھکا",
+    "slots": {
+      "value": "قدر"
+    }
+  },
+  "pop": {
+    "label": "پاپ"
+  },
+  "index": {
+    "label": "انڈیکس ہیپ",
+    "slots": {
+      "index": "انڈیکس"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "انڈیکس",
+      "value": "قدر"
+    }
+  },
+  "length": {
+    "label": "ڈھیر کی لمبائی"
+  },
+  "is-empty": {
+    "label": "ڈھیر خالی؟"
+  },
+  "empty": {
+    "label": "خالی ڈھیر"
+  },
+  "reverse": {
+    "label": "ریورس ہیپ"
+  },
+  "heap": {
+    "label": "ڈھیر"
+  },
+  "show-heap": {
+    "label": "ڈھیر دکھائیں"
+  },
+  "save-heap": {
+    "label": "ڈھیر محفوظ",
+    "slots": {
+      "file": "فائل"
+    }
+  },
+  "set-heap": {
+    "label": "ڈھیر طے کریں",
+    "slots": {
+      "heap": "ڈھیر"
+    }
+  },
+  "set": {
+    "label": "سیٹ ویلیو",
+    "slots": {
+      "name": "نام",
+      "key": "کلید",
+      "value": "قدر"
+    }
+  },
+  "get": {
+    "label": "قیمت حاصل کریں",
+    "slots": {
+      "name": "نام",
+      "key": "کلید"
+    }
+  },
+  "dictionary": {
+    "label": "لغت",
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "show-dictionary": {
+    "label": "لغت دکھائیں",
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "save-dictionary": {
+    "label": "لغت کو محفوظ کریں",
+    "slots": {
+      "name": "نام",
+      "file": "فائل"
+    }
+  },
+  "set-dictionary": {
+    "label": "سیٹ لغت",
+    "slots": {
+      "name": "نام",
+      "dictionary": "لغت"
+    }
+  }
+}

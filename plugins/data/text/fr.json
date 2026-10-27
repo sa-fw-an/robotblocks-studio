@@ -1,0 +1,98 @@
+{
+  "palettes": {
+    "heap": "Tas",
+    "dictionary": "Dictionnaire"
+  },
+  "push": {
+    "label": "empiler",
+    "slots": {
+      "value": "valor"
+    }
+  },
+  "pop": {
+    "label": "dépiler"
+  },
+  "index": {
+    "label": "indexer le tas",
+    "slots": {
+      "index": "index"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "index",
+      "value": "valor"
+    }
+  },
+  "length": {
+    "label": "longueur du tas"
+  },
+  "is-empty": {
+    "label": "tas vide?"
+  },
+  "empty": {
+    "label": "vider le tas"
+  },
+  "reverse": {
+    "label": "inverser le tas"
+  },
+  "heap": {
+    "label": "tas"
+  },
+  "show-heap": {
+    "label": "montrer le tas"
+  },
+  "save-heap": {
+    "label": "sauvegarder le tas",
+    "slots": {
+      "file": "fichier"
+    }
+  },
+  "set-heap": {
+    "label": "définir le tas",
+    "slots": {
+      "heap": "tas"
+    }
+  },
+  "set": {
+    "label": "définir la valeur",
+    "slots": {
+      "name": "nom",
+      "key": "clé",
+      "value": "valor"
+    }
+  },
+  "get": {
+    "label": "obtenir la valeur",
+    "slots": {
+      "name": "nom",
+      "key": "clé"
+    }
+  },
+  "dictionary": {
+    "label": "dictionnaire",
+    "slots": {
+      "name": "nom"
+    }
+  },
+  "show-dictionary": {
+    "label": "montrer le dictionnaire",
+    "slots": {
+      "name": "nom"
+    }
+  },
+  "save-dictionary": {
+    "label": "sauvegarder le dictionnaire",
+    "slots": {
+      "name": "nom",
+      "file": "fichier"
+    }
+  },
+  "set-dictionary": {
+    "label": "définir le dictionnaire",
+    "slots": {
+      "name": "nom",
+      "dictionary": "dictionnaire"
+    }
+  }
+}

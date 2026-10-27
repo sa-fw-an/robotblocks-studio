@@ -1,0 +1,104 @@
+{
+  "title": "جوڑا",
+  "palettes": {
+    "ensemble": "جوڑا"
+  },
+  "name": {
+    "label": "کچھوے کا نام"
+  },
+  "set-name": {
+    "label": "نام مقرر کریں",
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "thread-count": {
+    "label": "کچھوے کی گنتی"
+  },
+  "nth-thread": {
+    "label": "نویں کچھوے کا نام",
+    "slots": {
+      "number": "نمبر"
+    }
+  },
+  "thread-exists": {
+    "label": "کچھی ملا",
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "as-thread": {
+    "label": "کچھی سیٹ کریں",
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "new-thread": {
+    "label": "نیا کچھی",
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "start-thread": {
+    "label": "کچھی شروع کرو",
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "stop-thread": {
+    "label": "کچھی کو روکو",
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "sync": {
+    "label": "کچھی مطابقت پذیری",
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "thread-x": {
+    "label": "کچھی ایکس",
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "thread-y": {
+    "label": "کچھی y",
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "thread-heading": {
+    "label": "کچھی کی سرخی",
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "thread-color": {
+    "label": "کچھوے کا رنگ",
+    "slots": {
+      "name": "نام"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "نام",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "set-thread-color": {
+    "label": "کچھی کا رنگ مقرر کریں",
+    "slots": {
+      "color": "رنگ"
+    }
+  },
+  "thread-heap": {
+    "label": "کچھی انڈیکس کا ڈھیر",
+    "slots": {
+      "name": "نام",
+      "index": "انڈیکس"
+    }
+  }
+}

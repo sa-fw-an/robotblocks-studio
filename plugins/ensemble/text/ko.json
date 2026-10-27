@@ -1,0 +1,104 @@
+{
+  "title": "앙상블",
+  "palettes": {
+    "ensemble": "앙상블"
+  },
+  "name": {
+    "label": "거북이 이름"
+  },
+  "set-name": {
+    "label": "이름 설정",
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "thread-count": {
+    "label": "거북이 수"
+  },
+  "nth-thread": {
+    "label": "n번째 거북이 이름",
+    "slots": {
+      "number": "숫자"
+    }
+  },
+  "thread-exists": {
+    "label": "거북이 발견",
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "as-thread": {
+    "label": "거북이를 설정하다",
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "new-thread": {
+    "label": "새로운 거북이",
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "start-thread": {
+    "label": "거북이 시작",
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "stop-thread": {
+    "label": "거북이를 멈춰라",
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "sync": {
+    "label": "거북이 동기화",
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "thread-x": {
+    "label": "거북이x",
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "thread-y": {
+    "label": "거북이 y",
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "thread-heading": {
+    "label": "거북이 제목",
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "thread-color": {
+    "label": "거북이 색",
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "이름",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "set-thread-color": {
+    "label": "거북이 색상 설정",
+    "slots": {
+      "color": "색"
+    }
+  },
+  "thread-heap": {
+    "label": "거북이 인덱스 힙",
+    "slots": {
+      "name": "이름",
+      "index": "색인"
+    }
+  }
+}

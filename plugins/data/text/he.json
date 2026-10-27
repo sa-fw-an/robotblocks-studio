@@ -1,0 +1,98 @@
+{
+  "palettes": {
+    "heap": "ערימה",
+    "dictionary": "מילון"
+  },
+  "push": {
+    "label": "דחוף\\שמור ערך",
+    "slots": {
+      "value": "ערך"
+    }
+  },
+  "pop": {
+    "label": "שלוף\\טען ערך"
+  },
+  "index": {
+    "label": "ערימת אינדקס",
+    "slots": {
+      "index": "מַדָד"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "מַדָד",
+      "value": "ערך"
+    }
+  },
+  "length": {
+    "label": "אורך ערימה"
+  },
+  "is-empty": {
+    "label": "ערימה ריקה?"
+  },
+  "empty": {
+    "label": "רוקן מחסנית FILO"
+  },
+  "reverse": {
+    "label": "ערימה הפוכה"
+  },
+  "heap": {
+    "label": "ערימה"
+  },
+  "show-heap": {
+    "label": "הצג מחסנית FILO"
+  },
+  "save-heap": {
+    "label": "שמור FILO",
+    "slots": {
+      "file": "קוֹבֶץ"
+    }
+  },
+  "set-heap": {
+    "label": "להגדיר ערימה",
+    "slots": {
+      "heap": "ערימה"
+    }
+  },
+  "set": {
+    "label": "להגדיר ערך",
+    "slots": {
+      "name": "שם",
+      "key": "מַפְתֵחַ",
+      "value": "ערך"
+    }
+  },
+  "get": {
+    "label": "לקבל ערך",
+    "slots": {
+      "name": "שם",
+      "key": "מַפְתֵחַ"
+    }
+  },
+  "dictionary": {
+    "label": "מילון",
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "show-dictionary": {
+    "label": "הצג מילון",
+    "slots": {
+      "name": "שם"
+    }
+  },
+  "save-dictionary": {
+    "label": "לשמור מילון",
+    "slots": {
+      "name": "שם",
+      "file": "קוֹבֶץ"
+    }
+  },
+  "set-dictionary": {
+    "label": "הגדר מילון",
+    "slots": {
+      "name": "שם",
+      "dictionary": "מילון"
+    }
+  }
+}

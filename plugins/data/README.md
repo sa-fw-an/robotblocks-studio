@@ -1,0 +1,42 @@
+# data plugin
+
+A heap of values for each stack, and dictionaries of named values, as in v3's Heap and
+Dictionary palettes (`js/blocks/HeapBlocks.js`, `DictBlocks.js`, `turtleactions/DictActions.js`).
+
+## Blocks
+
+| Palette | Blocks |
+|---|---|
+| Heap | `push`, `pop`, `index`, `set-entry`, `length`, `is-empty`, `empty`, `reverse`, `heap`, `show-heap`, `save-heap`, `set-heap` |
+| Dictionary | `set`, `get`, `dictionary`, `show-dictionary`, `save-dictionary`, `set-dictionary` |
+
+As in v3:
+
+- `pop` on an empty heap gives 0, and `get` gives 0 for a missing dictionary or key.
+- `index` and `set-entry` count from 1; `index -1` is the last value. A place past the end
+  first fills the gap with 0. Places are kept from 1 to 1,000.
+- A heap or a dictionary goes in and out of blocks as JSON text, like `[1, "sol"]` or
+  `{"key": 0}`. `heap`, `dictionary` and the `show` blocks give that text; `set-heap` and
+  `set-dictionary` read it. A fraction is written as its text, like `"1/3"`.
+- `save-heap` and `save-dictionary` give the person a `.json` file to keep. A headless run,
+  like an export, saves nothing.
+
+## Needs
+
+- `logic`: the `show` blocks print through logic's `print` service.
+
+## Services it gives
+
+- `data` (`services.ts`): `readHeapEntry(ctx, stack, index)` reads another stack's heap (for
+  ensemble's turtle index heap); `saveFile(fileName, text)` is how data's own blocks save files.
+
+## Messages it sends
+
+None.
+
+## Memory
+
+- Shared memory: one heap per stack, by the stack's top block id, like the turtles. A
+  finished thread's heap stays readable, and an action uses its caller's heap. Dictionaries,
+  by name, shared by every thread like variables; names match whatever their case. Play makes
+  both fresh.

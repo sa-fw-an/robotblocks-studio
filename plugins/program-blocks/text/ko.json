@@ -1,0 +1,24 @@
+{
+  "title": "프로그램",
+  "palettes": {
+    "program": "프로그램"
+  },
+  "make-block": {
+    "label": "블록을 만들다",
+    "slots": {
+      "name": "이름",
+      "inputs": "입력"
+    }
+  },
+  "connect-block": {
+    "options": {
+      "next": "아래에"
+    }
+  },
+  "move-block": {
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  }
+}

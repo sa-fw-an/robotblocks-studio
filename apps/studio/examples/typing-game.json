@@ -11,7 +11,8 @@
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 },
-    { "name": "drums", "version": 1 }
+    { "name": "drums", "version": 1 },
+    { "name": "ensemble", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -94,14 +95,14 @@
     },
     "b186": { "name": "logic.get", "slots": { "name": "letter" } },
     "b169": { "name": "logic.get", "slots": { "name": "random" } },
-    "b181": { "name": "v3.plus", "slots": { "arg1": "\" is : ", "arg2": { "block": "b169" } } },
+    "b181": { "name": "logic.plus", "slots": { "left": "\" is : ", "right": { "block": "b169" } } },
     "b184": {
       "name": "logic.plus",
       "slots": { "left": { "block": "b186" }, "right": { "block": "b181" } }
     },
     "b183": {
-      "name": "v3.plus",
-      "slots": { "arg1": "The keyboard number for that letter \"", "arg2": { "block": "b184" } }
+      "name": "logic.plus",
+      "slots": { "left": "The keyboard number for that letter \"", "right": { "block": "b184" } }
     },
     "b168": { "name": "logic.print", "slots": { "value": { "block": "b183" } }, "next": "b167" },
     "b166": { "name": "logic.get", "slots": { "name": "random" } },
@@ -129,7 +130,7 @@
     "b61": { "name": "music.note", "slots": { "value": "2/4" }, "inside": { "do": "b52" } },
     "b49": { "name": "logic.action", "slots": { "name": "incorrect" }, "inside": { "do": "b61" } },
     "b34": { "name": "turtle.pen-up", "next": "b56" },
-    "b56": { "name": "v3.setturtlename2", "slots": { "arg1": "mainmouse" }, "next": "b58" },
+    "b56": { "name": "ensemble.set-name", "slots": { "name": "mainmouse" }, "next": "b58" },
     "b58": { "name": "turtle.set-xy", "slots": { "x": 0, "y": -180 }, "next": "b134" },
     "b136": { "name": "v3.media", "slots": { "value": "" } },
     "b134": {

@@ -1,0 +1,97 @@
+{
+  "title": "Conjunto",
+  "description": "Tortugas que se conocen: nombres, dónde está cada una, y ejecutar bloques como otra tortuga.",
+  "palettes": {
+    "ensemble": "Conjunto"
+  },
+  "errors": {
+    "noThread": "No hay ninguna tortuga llamada '{name}'.",
+    "noThreadNumber": "No hay ninguna tortuga número {number}.",
+    "threadRunning": "La tortuga '{name}' ya se está ejecutando.",
+    "needsTurtle": "Este bloque necesita el complemento Tortuga. Actívalo en Ajustes.",
+    "needsData": "Este bloque necesita el complemento Datos. Actívalo en Ajustes."
+  },
+  "name": {
+    "label": "nombre de la tortuga",
+    "help": "Devuelve el nombre de esta tortuga: el nombre de su bloque de inicio."
+  },
+  "set-name": {
+    "label": "poner nombre",
+    "slots": { "name": "nombre" },
+    "help": "Da a esta tortuga un nombre nuevo hasta que el programa se detenga."
+  },
+  "thread-count": {
+    "label": "cantidad de tortugas",
+    "help": "Devuelve cuántas tortugas hay: una por cada bloque de inicio."
+  },
+  "nth-thread": {
+    "label": "nombre de la tortuga n",
+    "slots": { "number": "número" },
+    "help": "Devuelve el nombre de la tortuga con este número, contando los bloques de inicio desde 1."
+  },
+  "thread-exists": {
+    "label": "tortuga encontrada",
+    "slots": { "name": "nombre" },
+    "help": "Sí si hay una tortuga con este nombre."
+  },
+  "as-thread": {
+    "label": "fijar tortuga",
+    "slots": { "name": "nombre" },
+    "help": "La tortuga con este nombre ejecuta los bloques de dentro. Después sigue esta tortuga."
+  },
+  "new-thread": {
+    "label": "nueva tortuga",
+    "slots": { "name": "nombre" },
+    "help": "Crea un bloque de inicio nuevo con este nombre y lo inicia. Si el nombre ya existe, difunde el nombre."
+  },
+  "start-thread": {
+    "label": "iniciar tortuga",
+    "slots": { "name": "nombre" },
+    "help": "Inicia el bloque de inicio de la tortuga con este nombre."
+  },
+  "stop-thread": {
+    "label": "detener tortuga",
+    "slots": { "name": "nombre" },
+    "help": "Detiene la tortuga con este nombre."
+  },
+  "sync": {
+    "label": "sincronizar tortuga",
+    "slots": { "name": "nombre" },
+    "help": "Espera hasta que esta tortuga alcance a la tortuga con este nombre, para que lleven el mismo tiempo."
+  },
+  "thread-x": {
+    "label": "x de la tortuga",
+    "slots": { "name": "nombre" },
+    "help": "Devuelve la x de la tortuga con este nombre."
+  },
+  "thread-y": {
+    "label": "y de la tortuga",
+    "slots": { "name": "nombre" },
+    "help": "Devuelve la y de la tortuga con este nombre."
+  },
+  "thread-heading": {
+    "label": "rumbo de la tortuga",
+    "slots": { "name": "nombre" },
+    "help": "Devuelve hacia dónde mira la tortuga con este nombre."
+  },
+  "thread-color": {
+    "label": "color de la tortuga",
+    "slots": { "name": "nombre" },
+    "help": "Devuelve el color del lápiz de la tortuga con este nombre."
+  },
+  "set-thread-xy": {
+    "label": "fijar xy de la tortuga",
+    "slots": { "name": "nombre", "x": "x", "y": "y" },
+    "help": "Mueve la tortuga con este nombre a x e y. Dibuja una línea si su lápiz está abajo."
+  },
+  "set-thread-color": {
+    "label": "fijar color de la tortuga",
+    "slots": { "color": "color" },
+    "help": "Cambia el color del caparazón de esta tortuga."
+  },
+  "thread-heap": {
+    "label": "índice de la pila de la tortuga",
+    "slots": { "name": "nombre", "index": "índice" },
+    "help": "Devuelve el valor en este lugar de la pila de la tortuga con este nombre, contando desde 1."
+  }
+}

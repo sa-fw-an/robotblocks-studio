@@ -1,0 +1,24 @@
+{
+  "title": "پروگرام",
+  "palettes": {
+    "program": "پروگرام"
+  },
+  "make-block": {
+    "label": "بلاک بنائیں",
+    "slots": {
+      "name": "نام",
+      "inputs": "ان پٹ"
+    }
+  },
+  "connect-block": {
+    "options": {
+      "next": "نیچے"
+    }
+  },
+  "move-block": {
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  }
+}

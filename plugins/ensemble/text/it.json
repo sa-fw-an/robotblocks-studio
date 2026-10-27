@@ -1,0 +1,104 @@
+{
+  "title": "Insieme",
+  "palettes": {
+    "ensemble": "Insieme"
+  },
+  "name": {
+    "label": "nome della tartaruga"
+  },
+  "set-name": {
+    "label": "impostare il nome",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "thread-count": {
+    "label": "conteggio delle tartarughe"
+  },
+  "nth-thread": {
+    "label": "l'ennesimo nome della tartaruga",
+    "slots": {
+      "number": "numero"
+    }
+  },
+  "thread-exists": {
+    "label": "ho trovato la tartaruga",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "as-thread": {
+    "label": "impostare la tartaruga",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "new-thread": {
+    "label": "nuova tartaruga",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "start-thread": {
+    "label": "iniziare tartaruga",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "stop-thread": {
+    "label": "fermare tartaruga",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "sync": {
+    "label": "sincronizzazione della tartaruga",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "thread-x": {
+    "label": "tartaruga x",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "thread-y": {
+    "label": "tartaruga y",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "thread-heading": {
+    "label": "direzione della tartaruga",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "thread-color": {
+    "label": "colore tartaruga",
+    "slots": {
+      "name": "nome"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "nome",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "set-thread-color": {
+    "label": "imposta il colore della tartaruga",
+    "slots": {
+      "color": "colore"
+    }
+  },
+  "thread-heap": {
+    "label": "mucchio dell'indice della tartaruga",
+    "slots": {
+      "name": "nome",
+      "index": "indice"
+    }
+  }
+}

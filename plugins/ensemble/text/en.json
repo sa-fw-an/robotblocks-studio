@@ -1,0 +1,97 @@
+{
+  "title": "Ensemble",
+  "description": "Turtles that know about each other: names, where each one is, and running blocks as another turtle.",
+  "palettes": {
+    "ensemble": "Ensemble"
+  },
+  "errors": {
+    "noThread": "There's no turtle called '{name}'.",
+    "noThreadNumber": "There's no turtle number {number}.",
+    "threadRunning": "The turtle '{name}' is already running.",
+    "needsTurtle": "This block needs the Turtle plugin. Turn it on in Settings.",
+    "needsData": "This block needs the Data plugin. Turn it on in Settings."
+  },
+  "name": {
+    "label": "turtle name",
+    "help": "Gives back the name of this turtle: the name on its start block."
+  },
+  "set-name": {
+    "label": "set name",
+    "slots": { "name": "name" },
+    "help": "Gives this turtle a new name until the program stops."
+  },
+  "thread-count": {
+    "label": "turtle count",
+    "help": "Gives back how many turtles there are: one for each start block."
+  },
+  "nth-thread": {
+    "label": "nth turtle name",
+    "slots": { "number": "number" },
+    "help": "Gives back the name of the turtle with this number, counting start blocks from 1."
+  },
+  "thread-exists": {
+    "label": "found turtle",
+    "slots": { "name": "name" },
+    "help": "Yes if there is a turtle with this name."
+  },
+  "as-thread": {
+    "label": "set turtle",
+    "slots": { "name": "name" },
+    "help": "The turtle with this name runs the blocks inside. Then this turtle carries on."
+  },
+  "new-thread": {
+    "label": "new turtle",
+    "slots": { "name": "name" },
+    "help": "Makes a new start block with this name, and starts it. If the name is taken, it broadcasts the name instead."
+  },
+  "start-thread": {
+    "label": "start turtle",
+    "slots": { "name": "name" },
+    "help": "Starts the start block of the turtle with this name."
+  },
+  "stop-thread": {
+    "label": "stop turtle",
+    "slots": { "name": "name" },
+    "help": "Stops the turtle with this name."
+  },
+  "sync": {
+    "label": "turtle sync",
+    "slots": { "name": "name" },
+    "help": "Waits until this turtle has caught up with the turtle with this name, so they keep time together."
+  },
+  "thread-x": {
+    "label": "turtle x",
+    "slots": { "name": "name" },
+    "help": "Gives back the x of the turtle with this name."
+  },
+  "thread-y": {
+    "label": "turtle y",
+    "slots": { "name": "name" },
+    "help": "Gives back the y of the turtle with this name."
+  },
+  "thread-heading": {
+    "label": "turtle heading",
+    "slots": { "name": "name" },
+    "help": "Gives back which way the turtle with this name is facing."
+  },
+  "thread-color": {
+    "label": "turtle color",
+    "slots": { "name": "name" },
+    "help": "Gives back the pen colour of the turtle with this name."
+  },
+  "set-thread-xy": {
+    "label": "set turtle xy",
+    "slots": { "name": "name", "x": "x", "y": "y" },
+    "help": "Moves the turtle with this name to x and y. It draws a line if its pen is down."
+  },
+  "set-thread-color": {
+    "label": "set turtle color",
+    "slots": { "color": "color" },
+    "help": "Changes the colour of this turtle's shell."
+  },
+  "thread-heap": {
+    "label": "turtle index heap",
+    "slots": { "name": "name", "index": "index" },
+    "help": "Gives back the value at this place in the heap of the turtle with this name, counting from 1."
+  }
+}

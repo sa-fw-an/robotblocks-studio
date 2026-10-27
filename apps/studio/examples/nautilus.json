@@ -10,7 +10,8 @@
     { "name": "stage", "version": 1 },
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "data", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -24,11 +25,11 @@
     "b65": { "name": "turtle.pen-up", "next": "b21" },
     "b21": { "name": "turtle.set-xy", "slots": { "x": 150, "y": 100 }, "next": "b66" },
     "b66": { "name": "turtle.pen-down", "next": "b75" },
-    "b75": { "name": "v3.emptyHeap", "next": "b8" },
+    "b75": { "name": "data.empty", "next": "b8" },
     "b8": { "name": "logic.set", "slots": { "name": "fib", "value": 0 }, "next": "b15" },
     "b12": { "name": "logic.get", "slots": { "name": "fib" } },
     "b26": { "name": "logic.calc", "slots": { "name": "fib", "inputs": [{ "block": "b12" }] } },
-    "b76": { "name": "v3.push", "slots": { "arg1": { "block": "b26" } }, "next": "b87" },
+    "b76": { "name": "data.push", "slots": { "value": { "block": "b26" } }, "next": "b87" },
     "b87": { "name": "logic.change-by", "slots": { "name": "fib", "by": 1 } },
     "b15": {
       "name": "logic.repeat",
@@ -38,7 +39,7 @@
     },
     "b80": { "name": "logic.set", "slots": { "name": "fib", "value": 1 }, "next": "b88" },
     "b83": { "name": "logic.get", "slots": { "name": "fib" } },
-    "b77": { "name": "v3.indexHeap", "slots": { "arg1": { "block": "b83" } } },
+    "b77": { "name": "data.index", "slots": { "index": { "block": "b83" } } },
     "b56": {
       "name": "logic.do",
       "slots": { "name": "square", "inputs": [{ "block": "b77" }] },

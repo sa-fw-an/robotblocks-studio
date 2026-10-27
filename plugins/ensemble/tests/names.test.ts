@@ -1,0 +1,61 @@
+import { expect, test } from 'vitest';
+import nameBlock from '../blocks/name';
+import nthThread from '../blocks/nth-thread';
+import setName from '../blocks/set-name';
+import threadCount from '../blocks/thread-count';
+import threadExists from '../blocks/thread-exists';
+import { FakeFailure, makeFakeWorld, runBlock } from './fake-ctx';
+
+test("turtle name gives this turtle's start block name", () => {
+  const world = makeFakeWorld(['Yertle', 'Myrtle']);
+
+  expect(runBlock(nameBlock, world)).toBe('Yertle');
+});
+
+test("a thread that isn't a start stack's, like a broadcast's, gives its own thread name", () => {
+  const world = makeFakeWorld([]);
+
+  expect(runBlock(nameBlock, world)).toBe('me');
+});
+
+test('set name renames this turtle for the rest of the run', () => {
+  const world = makeFakeWorld(['Yertle', 'Myrtle']);
+
+  runBlock(setName, world, { name: 'Speedy' });
+
+  expect(runBlock(nameBlock, world)).toBe('Speedy');
+  expect(runBlock(threadExists, world, { name: 'Yertle' })).toBe(false);
+});
+
+test('turtle count counts one turtle for each start block', () => {
+  expect(runBlock(threadCount, makeFakeWorld(['a', 'b', 'c']))).toBe(3);
+});
+
+test('nth turtle name counts start blocks from 1', () => {
+  const world = makeFakeWorld(['Yertle', 'Myrtle']);
+
+  expect(runBlock(nthThread, world, { number: 2 })).toBe('Myrtle');
+});
+
+test('nth turtle name fails kindly past the last turtle', () => {
+  const world = makeFakeWorld(['Yertle']);
+
+  expect(() => runBlock(nthThread, world, { number: 2 })).toThrow(
+    new FakeFailure('noThreadNumber'),
+  );
+});
+
+test('Two start blocks with the same name: Ensemble names get "2", "3" added', () => {
+  const world = makeFakeWorld(['Yertle', 'Yertle', 'Yertle']);
+
+  const names = [1, 2, 3].map((number) => runBlock(nthThread, world, { number }));
+
+  expect(names).toEqual(['Yertle', 'Yertle 2', 'Yertle 3']);
+});
+
+test('found turtle is yes only for a name a turtle has', () => {
+  const world = makeFakeWorld(['Yertle']);
+
+  expect(runBlock(threadExists, world, { name: 'Yertle' })).toBe(true);
+  expect(runBlock(threadExists, world, { name: 'Gamera' })).toBe(false);
+});

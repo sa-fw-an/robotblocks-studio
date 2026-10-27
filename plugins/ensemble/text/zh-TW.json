@@ -1,0 +1,104 @@
+{
+  "title": "合奏",
+  "palettes": {
+    "ensemble": "合奏"
+  },
+  "name": {
+    "label": "烏龜名字"
+  },
+  "set-name": {
+    "label": "設定名稱",
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "thread-count": {
+    "label": "海龜計數"
+  },
+  "nth-thread": {
+    "label": "第n只烏龜名字",
+    "slots": {
+      "number": "數字"
+    }
+  },
+  "thread-exists": {
+    "label": "發現海龜",
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "as-thread": {
+    "label": "設定龜",
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "new-thread": {
+    "label": "新海龜",
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "start-thread": {
+    "label": "開始烏龜",
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "stop-thread": {
+    "label": "阻止烏龜",
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "sync": {
+    "label": "海龜同步",
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "thread-x": {
+    "label": "烏龜x",
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "thread-y": {
+    "label": "烏龜y",
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "thread-heading": {
+    "label": "海龜標題",
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "thread-color": {
+    "label": "烏龜顏色",
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "姓名",
+      "x": "X座標",
+      "y": "Y座標"
+    }
+  },
+  "set-thread-color": {
+    "label": "設定海龜顏色",
+    "slots": {
+      "color": "顏色"
+    }
+  },
+  "thread-heap": {
+    "label": "海龜索引堆",
+    "slots": {
+      "name": "姓名",
+      "index": "指數"
+    }
+  }
+}

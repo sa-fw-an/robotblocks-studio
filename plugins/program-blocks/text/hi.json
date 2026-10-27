@@ -1,0 +1,24 @@
+{
+  "title": "प्रोग्राम",
+  "palettes": {
+    "program": "प्रोग्राम"
+  },
+  "make-block": {
+    "label": "नया ब्लॉक बनाएं",
+    "slots": {
+      "name": "नाम",
+      "inputs": "इनपुट"
+    }
+  },
+  "connect-block": {
+    "options": {
+      "next": "नीचे"
+    }
+  },
+  "move-block": {
+    "slots": {
+      "x": "एक्स",
+      "y": "वाई"
+    }
+  }
+}

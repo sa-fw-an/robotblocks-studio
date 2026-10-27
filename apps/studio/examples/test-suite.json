@@ -11,7 +11,8 @@
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 },
-    { "name": "drums", "version": 1 }
+    { "name": "drums", "version": 1 },
+    { "name": "data", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -41,7 +42,7 @@
       "slots": { "bpm": 160, "beat-value": "1/4" },
       "next": "b175"
     },
-    "b175": { "name": "v3.emptyHeap", "next": "b353" },
+    "b175": { "name": "data.empty", "next": "b353" },
     "b353": { "name": "music.set-meter", "slots": { "beats": 4, "value": "1/4" }, "next": "b28" },
     "b28": { "name": "logic.set", "slots": { "value": 1, "name": "box1" }, "next": "b198" },
     "b198": {
@@ -74,8 +75,8 @@
       "slots": { "name": "Graphics Palette Tests Beginner" },
       "next": "b190"
     },
-    "b190": { "name": "v3.showHeap", "next": "b191" },
-    "b191": { "name": "v3.saveHeap", "slots": { "arg1": "test-results.json" } },
+    "b190": { "name": "data.show-heap", "next": "b191" },
+    "b191": { "name": "data.save-heap", "slots": { "file": "test-results.json" } },
     "b0": { "name": "logic.start", "inside": { "do": "b677" } },
     "b12": { "name": "logic.input", "slots": { "number": 1 } },
     "b6": { "name": "turtle.x" },
@@ -113,7 +114,10 @@
     "b9": { "name": "logic.action", "slots": { "name": "test xyh" }, "inside": { "do": "b18" } },
     "b77": { "name": "drums.play-drum", "slots": { "drum": "clap" }, "next": "b24" },
     "b26": { "name": "logic.get", "slots": { "name": "box1" } },
-    "b31": { "name": "v3.plus", "slots": { "arg1": "Passed Test ", "arg2": { "block": "b26" } } },
+    "b31": {
+      "name": "logic.plus",
+      "slots": { "left": "Passed Test ", "right": { "block": "b26" } }
+    },
     "b24": { "name": "logic.print", "slots": { "value": { "block": "b31" } } },
     "b63": {
       "name": "music.note",
@@ -122,14 +126,17 @@
       "next": "b176"
     },
     "b178": { "name": "logic.get", "slots": { "name": "box1" } },
-    "b182": { "name": "v3.plus", "slots": { "arg1": { "block": "b178" }, "arg2": " passed" } },
-    "b180": { "name": "v3.plus", "slots": { "arg1": "Test ", "arg2": { "block": "b182" } } },
-    "b176": { "name": "v3.push", "slots": { "arg1": { "block": "b180" } }, "next": "b30" },
+    "b182": { "name": "logic.plus", "slots": { "left": { "block": "b178" }, "right": " passed" } },
+    "b180": { "name": "logic.plus", "slots": { "left": "Test ", "right": { "block": "b182" } } },
+    "b176": { "name": "data.push", "slots": { "value": { "block": "b180" } }, "next": "b30" },
     "b30": { "name": "logic.change-by", "slots": { "name": "box1", "by": 1 } },
     "b38": { "name": "logic.action", "slots": { "name": "passed" }, "inside": { "do": "b63" } },
     "b75": { "name": "drums.play-drum", "slots": { "drum": "gong" }, "next": "b33" },
     "b35": { "name": "logic.get", "slots": { "name": "box1" } },
-    "b36": { "name": "v3.plus", "slots": { "arg1": "Failed Test ", "arg2": { "block": "b35" } } },
+    "b36": {
+      "name": "logic.plus",
+      "slots": { "left": "Failed Test ", "right": { "block": "b35" } }
+    },
     "b33": { "name": "logic.print", "slots": { "value": { "block": "b36" } } },
     "b69": {
       "name": "music.note",
@@ -138,9 +145,9 @@
       "next": "b177"
     },
     "b179": { "name": "logic.get", "slots": { "name": "box1" } },
-    "b184": { "name": "v3.plus", "slots": { "arg1": { "block": "b179" }, "arg2": " failed" } },
-    "b183": { "name": "v3.plus", "slots": { "arg1": "Test ", "arg2": { "block": "b184" } } },
-    "b177": { "name": "v3.push", "slots": { "arg1": { "block": "b183" } }, "next": "b44" },
+    "b184": { "name": "logic.plus", "slots": { "left": { "block": "b179" }, "right": " failed" } },
+    "b183": { "name": "logic.plus", "slots": { "left": "Test ", "right": { "block": "b184" } } },
+    "b177": { "name": "data.push", "slots": { "value": { "block": "b183" } }, "next": "b44" },
     "b44": { "name": "logic.change-by", "slots": { "name": "box1", "by": 1 } },
     "b41": { "name": "logic.action", "slots": { "name": "failed" }, "inside": { "do": "b69" } },
     "b104": { "name": "logic.input", "slots": { "number": 1 } },
@@ -524,7 +531,7 @@
     "b397": { "name": "logic.get", "slots": { "name": "box2" } },
     "b398": { "name": "music.beat-count" },
     "b490": { "name": "logic.round-down", "slots": { "value": { "block": "b398" } } },
-    "b396": { "name": "v3.plus", "slots": { "arg1": "   ", "arg2": { "block": "b490" } } },
+    "b396": { "name": "logic.plus", "slots": { "left": "   ", "right": { "block": "b490" } } },
     "b395": {
       "name": "logic.plus",
       "slots": { "left": { "block": "b397" }, "right": { "block": "b396" } }

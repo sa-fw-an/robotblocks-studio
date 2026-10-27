@@ -34,12 +34,12 @@
     "b51": { "name": "music.key" },
     "b59": { "name": "music.current-mode" },
     "b58": { "name": "logic.get", "slots": { "name": "box2" } },
-    "b56": { "name": "v3.plus", "slots": { "arg1": " : ", "arg2": { "block": "b58" } } },
+    "b56": { "name": "logic.plus", "slots": { "left": " : ", "right": { "block": "b58" } } },
     "b55": {
       "name": "logic.plus",
       "slots": { "left": { "block": "b59" }, "right": { "block": "b56" } }
     },
-    "b53": { "name": "v3.plus", "slots": { "arg1": " ", "arg2": { "block": "b55" } } },
+    "b53": { "name": "logic.plus", "slots": { "left": " ", "right": { "block": "b55" } } },
     "b52": {
       "name": "logic.plus",
       "slots": { "left": { "block": "b51" }, "right": { "block": "b53" } }
