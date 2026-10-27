@@ -26,17 +26,11 @@
     "b18": { "name": "logic.change-by", "slots": { "name": "box", "by": -20 } },
     "b10": { "name": "logic.repeat", "slots": { "times": 12 }, "inside": { "do": "b12" } },
     "b0": { "name": "logic.start", "inside": { "do": "b21" } },
-    "b13": { "name": "v3.beginfill", "next": "b7" },
     "b20": { "name": "logic.get", "slots": { "name": "box" } },
     "b4": { "name": "turtle.forward", "slots": { "steps": { "block": "b20" } }, "next": "b5" },
     "b5": { "name": "turtle.right", "slots": { "degrees": 90 } },
-    "b7": {
-      "name": "logic.repeat",
-      "slots": { "times": 4 },
-      "inside": { "do": "b4" },
-      "next": "b14"
-    },
-    "b14": { "name": "v3.endfill" },
+    "b7": { "name": "logic.repeat", "slots": { "times": 4 }, "inside": { "do": "b4" } },
+    "b13": { "name": "turtle.fill", "inside": { "do": "b7" } },
     "b2": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b13" } }
   }
 }

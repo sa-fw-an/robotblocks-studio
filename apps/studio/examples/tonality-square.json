@@ -10,7 +10,9 @@
     { "name": "stage", "version": 1 },
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "sensors", "version": 1 },
+    { "name": "media", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -20,10 +22,9 @@
     { "top": "b82", "x": 946, "y": 947 }
   ],
   "blocks": {
-    "b23": { "name": "v3.grid", "slots": { "value": "Cartesian" } },
-    "b24": { "name": "logic.print", "slots": { "value": { "block": "b23" } }, "next": "b1" },
+    "b24": { "name": "stage.show-grid", "slots": { "grid": "cartesian" }, "next": "b1" },
     "b76": { "name": "turtle.set-pen-size", "slots": { "size": 50 }, "next": "b4" },
-    "b61": { "name": "v3.mousebutton", "slots": { "value": false } },
+    "b61": { "name": "sensors.mouse-down" },
     "b51": { "name": "turtle.y" },
     "b9": { "name": "stage.height" },
     "b8": { "name": "logic.divide", "slots": { "left": { "block": "b9" }, "right": 2 } },
@@ -81,8 +82,8 @@
       "slots": { "left": { "block": "b87" }, "right": { "block": "b86" } }
     },
     "b79": {
-      "name": "v3.show",
-      "slots": { "arg1": 25, "arg2": { "block": "b85" } },
+      "name": "media.show",
+      "slots": { "size": 25, "what": { "block": "b85" } },
       "next": "b92"
     },
     "b92": { "name": "turtle.set-shade", "slots": { "shade": 50 }, "next": "b17" },
@@ -94,8 +95,8 @@
     "b25": { "name": "music.hertz", "slots": { "hz": { "block": "b26" } } },
     "b12": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b72" } },
     "b48": { "name": "turtle.pen-up", "next": "b47" },
-    "b62": { "name": "v3.mousex", "slots": { "value": -393 } },
-    "b63": { "name": "v3.mousey", "slots": { "value": 320.5 } },
+    "b62": { "name": "sensors.mouse-x" },
+    "b63": { "name": "sensors.mouse-y" },
     "b47": {
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b62" }, "y": { "block": "b63" } },

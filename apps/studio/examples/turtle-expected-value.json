@@ -8,7 +8,8 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "stage", "version": 1 },
-    { "name": "turtle", "version": 1 }
+    { "name": "turtle", "version": 1 },
+    { "name": "media", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -170,8 +171,8 @@
     "b144": { "name": "turtle.set-shade", "slots": { "shade": 0 }, "next": "b148" },
     "b150": { "name": "v3.heapLength" },
     "b148": {
-      "name": "v3.show",
-      "slots": { "arg1": 12, "arg2": { "block": "b150" } },
+      "name": "media.show",
+      "slots": { "size": 12, "what": { "block": "b150" } },
       "next": "b146"
     },
     "b146": { "name": "turtle.pen-up", "next": "b117" },

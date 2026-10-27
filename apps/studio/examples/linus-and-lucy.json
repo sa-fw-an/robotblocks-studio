@@ -10,7 +10,8 @@
     { "name": "stage", "version": 1 },
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "media", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -51,10 +52,10 @@
     { "top": "b361", "x": 662, "y": 300 }
   ],
   "blocks": {
-    "b636": { "name": "v3.media", "slots": { "value": "" } },
+    "b636": { "name": "media.image" },
     "b634": {
-      "name": "v3.turtleshell",
-      "slots": { "arg1": 100, "arg2": { "block": "b636" } },
+      "name": "media.costume",
+      "slots": { "size": 100, "picture": { "block": "b636" } },
       "next": "b646"
     },
     "b646": { "name": "turtle.pen-up", "next": "b649" },
@@ -76,10 +77,10 @@
     "b23": { "name": "music.pitch", "slots": { "pitch": { "name": "la", "octave": 3 } } },
     "b21": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b23" } },
     "b30": { "name": "logic.action", "slots": { "name": "bass 1.2" }, "inside": { "do": "b146" } },
-    "b640": { "name": "v3.media", "slots": { "value": "" } },
+    "b640": { "name": "media.image" },
     "b638": {
-      "name": "v3.turtleshell",
-      "slots": { "arg1": 100, "arg2": { "block": "b640" } },
+      "name": "media.costume",
+      "slots": { "size": 100, "picture": { "block": "b640" } },
       "next": "b647"
     },
     "b647": { "name": "turtle.pen-up", "next": "b652" },
@@ -429,10 +430,10 @@
       "slots": { "name": "2lead 1-2" },
       "inside": { "do": "b265" }
     },
-    "b644": { "name": "v3.media", "slots": { "value": "" } },
+    "b644": { "name": "media.image" },
     "b642": {
-      "name": "v3.turtleshell",
-      "slots": { "arg1": 100, "arg2": { "block": "b644" } },
+      "name": "media.costume",
+      "slots": { "size": 100, "picture": { "block": "b644" } },
       "next": "b648"
     },
     "b648": { "name": "turtle.pen-up", "next": "b655" },

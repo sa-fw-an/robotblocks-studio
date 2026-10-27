@@ -7,8 +7,10 @@
   "app": "0.1.0",
   "plugins": [
     { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "sensors", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -29,7 +31,7 @@
       "next": "b73"
     },
     "b74": { "name": "logic.set", "slots": { "name": "box", "value": 0 }, "next": "b79" },
-    "b82": { "name": "v3.mousex" },
+    "b82": { "name": "sensors.mouse-x" },
     "b81": { "name": "logic.more", "slots": { "left": { "block": "b82" }, "right": 0 } },
     "b84": { "name": "logic.change-by", "slots": { "name": "box", "by": 1 } },
     "b79": {
@@ -38,7 +40,7 @@
       "inside": { "do": "b84" },
       "next": "b80"
     },
-    "b83": { "name": "v3.mousey" },
+    "b83": { "name": "sensors.mouse-y" },
     "b179": { "name": "logic.less", "slots": { "left": { "block": "b83" }, "right": 0 } },
     "b85": { "name": "logic.change-by", "slots": { "name": "box", "by": 2 } },
     "b80": {
