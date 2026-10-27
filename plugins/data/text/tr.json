@@ -1,0 +1,98 @@
+{
+  "palettes": {
+    "heap": "Yığın",
+    "dictionary": "Sözlük"
+  },
+  "push": {
+    "label": "itmek",
+    "slots": {
+      "value": "değer"
+    }
+  },
+  "pop": {
+    "label": "pop"
+  },
+  "index": {
+    "label": "dizin yığını",
+    "slots": {
+      "index": "dizin"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "dizin",
+      "value": "değer"
+    }
+  },
+  "length": {
+    "label": "yığın uzunluğu"
+  },
+  "is-empty": {
+    "label": "yığın boş?"
+  },
+  "empty": {
+    "label": "boş yığın"
+  },
+  "reverse": {
+    "label": "ters yığın"
+  },
+  "heap": {
+    "label": "yığın"
+  },
+  "show-heap": {
+    "label": "yığını göster"
+  },
+  "save-heap": {
+    "label": "yığını kaydet",
+    "slots": {
+      "file": "dosya"
+    }
+  },
+  "set-heap": {
+    "label": "yığın ayarla",
+    "slots": {
+      "heap": "yığın"
+    }
+  },
+  "set": {
+    "label": "değer ayarla",
+    "slots": {
+      "name": "ad",
+      "key": "anahtar",
+      "value": "değer"
+    }
+  },
+  "get": {
+    "label": "değer al",
+    "slots": {
+      "name": "ad",
+      "key": "anahtar"
+    }
+  },
+  "dictionary": {
+    "label": "sözlük",
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "show-dictionary": {
+    "label": "sözlük göster",
+    "slots": {
+      "name": "ad"
+    }
+  },
+  "save-dictionary": {
+    "label": "sözlüğü kaydet",
+    "slots": {
+      "name": "ad",
+      "file": "dosya"
+    }
+  },
+  "set-dictionary": {
+    "label": "sözlük ayarla",
+    "slots": {
+      "name": "ad",
+      "dictionary": "sözlük"
+    }
+  }
+}

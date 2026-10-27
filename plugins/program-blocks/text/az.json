@@ -1,0 +1,24 @@
+{
+  "title": "Proqram",
+  "palettes": {
+    "program": "Proqram"
+  },
+  "make-block": {
+    "label": "Blok yarat",
+    "slots": {
+      "name": "Ad",
+      "inputs": "Daxil et"
+    }
+  },
+  "connect-block": {
+    "options": {
+      "next": "aşağıda"
+    }
+  },
+  "move-block": {
+    "slots": {
+      "x": "x koordinatı",
+      "y": "y koordinatı"
+    }
+  }
+}

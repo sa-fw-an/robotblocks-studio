@@ -1,5 +1,6 @@
 import type { Plain } from './read-v3-file.ts';
 import { SENSORS_MEDIA_RULES } from './sensors-media-rules.ts';
+import { EXTRA_RULES } from './v3-extra-rules.ts';
 import { asText, toIntervalId } from './v3-literals.ts';
 
 /** How one v3 block becomes one of ours. v3 lists a block's docks as: arguments, then clamps, then the next block. */
@@ -58,6 +59,8 @@ const LOGIC_RULES: Record<string, BlockRule> = {
   wait: { name: 'logic.wait', slots: ['seconds'] },
   print: { name: 'logic.print', slots: ['value'] },
   comment: { name: 'logic.comment', slots: ['text'] },
+  // v3's hidden "clamp" only groups the blocks inside it, as a repeat of 1 does.
+  clamp: { name: 'logic.repeat', mouths: ['do'], fixed: { times: 1 } },
   plus: { name: 'logic.plus', slots: TWO_NUMBERS, isValue: true },
   plus2: { name: 'logic.plus', slots: TWO_NUMBERS, isValue: true },
   minus: { name: 'logic.minus', slots: TWO_NUMBERS, isValue: true },
@@ -232,5 +235,6 @@ export const BLOCK_RULES: Readonly<Record<string, BlockRule>> = {
   ...ART_RULES,
   ...RHYTHM_AND_PITCH_RULES,
   ...SOUND_RULES,
+  ...EXTRA_RULES,
   ...SENSORS_MEDIA_RULES,
 };

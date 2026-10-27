@@ -1,0 +1,104 @@
+{
+  "title": "Conjunto",
+  "palettes": {
+    "ensemble": "Conjunto"
+  },
+  "name": {
+    "label": "karumbe mbohéra"
+  },
+  "set-name": {
+    "label": "omoĩ réra",
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "thread-count": {
+    "label": "tortuga jepapa"
+  },
+  "nth-thread": {
+    "label": "nha tortuga réra",
+    "slots": {
+      "number": "papaha"
+    }
+  },
+  "thread-exists": {
+    "label": "ojuhu tortuga",
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "as-thread": {
+    "label": "omoĩ tortuga",
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "new-thread": {
+    "label": "tortuga pyahu",
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "start-thread": {
+    "label": "ñepỹru karumbe",
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "stop-thread": {
+    "label": "ejoko karumbe",
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "sync": {
+    "label": "tortuga sincronización rehegua",
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "thread-x": {
+    "label": "karumbe x",
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "thread-y": {
+    "label": "karumbe y",
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "thread-heading": {
+    "label": "tortuga iñakãrapu’ãva",
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "thread-color": {
+    "label": "tortuga color rehegua",
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "Téra",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "set-thread-color": {
+    "label": "omoĩ tortuga color",
+    "slots": {
+      "color": "sa’y"
+    }
+  },
+  "thread-heap": {
+    "label": "tortuga índice montón rehegua",
+    "slots": {
+      "name": "Téra",
+      "index": "henda aty pe"
+    }
+  }
+}

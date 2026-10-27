@@ -176,8 +176,11 @@
       "inside": { "do": "b117" }
     },
     "b106": { "name": "logic.get", "slots": { "name": "landing bin" } },
-    "b107": { "name": "logic.get", "slots": { "name": { "block": "b106" } } },
-    "b109": { "name": "v3.incrementOne", "slots": { "arg1": { "block": "b107" } }, "next": "b118" },
+    "b109": {
+      "name": "logic.change-by",
+      "slots": { "name": { "block": "b106" }, "by": 1 },
+      "next": "b118"
+    },
     "b118": {
       "name": "music.set-instrument-volume",
       "slots": { "instrument": "sound.guitar", "volume": 100 },

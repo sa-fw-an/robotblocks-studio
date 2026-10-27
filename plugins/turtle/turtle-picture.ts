@@ -28,7 +28,7 @@ const PICTURES = SHELL_COLORS.map(
   (shellColor) => `data:image/svg+xml,${encodeURIComponent(drawTurtle(shellColor))}`,
 );
 
-/** The turtle picture for this turtle number, as an image URL the stage can show. */
-export function turtlePicture(number: number): string {
-  return PICTURES[number % PICTURES.length] ?? '';
+/** The turtle picture with this shell colour, as an image URL the stage can show. */
+export function turtlePicture(shell: number): string {
+  return PICTURES[shell % PICTURES.length] ?? '';
 }

@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "id": "p_exportsong",
+  "title": "Export song",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "music", "version": 1 },
+    { "name": "drums", "version": 1 }
+  ],
+  "settings": { "music": { "tempo": 100, "meter": "3/4" } },
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "s1", "x": 20, "y": 20 },
+    { "top": "s2", "x": 320, "y": 20 }
+  ],
+  "blocks": {
+    "s1": { "name": "logic.start", "inside": { "do": "i1" } },
+    "i1": {
+      "name": "music.set-instrument",
+      "slots": { "instrument": "sound.violin" },
+      "inside": { "do": "n1" }
+    },
+    "n1": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "p1" },
+      "next": "n2"
+    },
+    "p1": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "do", "octave": 4 } },
+      "next": "p2"
+    },
+    "p2": { "name": "music.pitch", "slots": { "pitch": { "name": "mi", "octave": 4 } } },
+    "n2": {
+      "name": "music.note",
+      "slots": { "value": "1/2" },
+      "inside": { "do": "p3" },
+      "next": "m1"
+    },
+    "p3": { "name": "music.pitch", "slots": { "pitch": { "name": "re", "octave": 4 } } },
+    "m1": { "name": "music.set-meter", "slots": { "beats": 2, "value": "3/8" }, "next": "n3" },
+    "n3": {
+      "name": "music.note",
+      "slots": { "value": "3/8" },
+      "inside": { "do": "p4" }
+    },
+    "p4": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
+    "s2": { "name": "logic.start", "inside": { "do": "r1" } },
+    "r1": {
+      "name": "logic.repeat",
+      "slots": { "times": 3 },
+      "inside": { "do": "n4" }
+    },
+    "n4": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "d1" },
+      "next": "n5"
+    },
+    "d1": { "name": "drums.play-drum", "slots": { "drum": "kick" } },
+    "n5": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "d2" }
+    },
+    "d2": { "name": "drums.play-drum", "slots": { "drum": "snare" } }
+  }
+}

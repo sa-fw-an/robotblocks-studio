@@ -76,7 +76,7 @@
     "b90": { "name": "turtle.set-shade", "slots": { "shade": 0 }, "next": "b79" },
     "b87": { "name": "logic.get", "slots": { "name": "box1" } },
     "b88": { "name": "logic.get", "slots": { "name": "box2" } },
-    "b86": { "name": "v3.plus", "slots": { "arg1": " / ", "arg2": { "block": "b88" } } },
+    "b86": { "name": "logic.plus", "slots": { "left": " / ", "right": { "block": "b88" } } },
     "b85": {
       "name": "logic.plus",
       "slots": { "left": { "block": "b87" }, "right": { "block": "b86" } }

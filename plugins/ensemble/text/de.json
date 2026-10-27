@@ -1,0 +1,104 @@
+{
+  "title": "Ensemble",
+  "palettes": {
+    "ensemble": "Ensemble"
+  },
+  "name": {
+    "label": "Name der Schildkröte"
+  },
+  "set-name": {
+    "label": "Namen festlegen",
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "thread-count": {
+    "label": "Anzahl der Schildkröten"
+  },
+  "nth-thread": {
+    "label": "n-ter Schildkrötenname",
+    "slots": {
+      "number": "Zahl"
+    }
+  },
+  "thread-exists": {
+    "label": "Schildkröte gefunden",
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "as-thread": {
+    "label": "Schildkröte setzen",
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "new-thread": {
+    "label": "neue Schildkröte",
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "start-thread": {
+    "label": "Starte die Schildkröte",
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "stop-thread": {
+    "label": "Hakte die Schildkröte an",
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "sync": {
+    "label": "Schildkrötensynchronisation",
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "thread-x": {
+    "label": "Schildkröten-x",
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "thread-y": {
+    "label": "Schildkröten-y",
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "thread-heading": {
+    "label": "Schildkrötenüberschrift",
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "thread-color": {
+    "label": "Schildkrötenfarbe",
+    "slots": {
+      "name": "Name"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "Name",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "set-thread-color": {
+    "label": "Stellen Sie die Schildkrötenfarbe ein",
+    "slots": {
+      "color": "Farbe"
+    }
+  },
+  "thread-heap": {
+    "label": "Schildkröten-Index-Haufen",
+    "slots": {
+      "name": "Name",
+      "index": "Index"
+    }
+  }
+}

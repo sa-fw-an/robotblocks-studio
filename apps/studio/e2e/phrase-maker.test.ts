@@ -1,0 +1,63 @@
+import { expect, test } from '@playwright/test';
+import type { Locator } from '@playwright/test';
+import { workspaceBlocks } from './app-page';
+import { PHONES } from './phone-page';
+import { openTool } from './tool-page';
+
+// One action, seven notes, three pitches and four rests.
+const SAVED_BLOCKS = 15;
+
+async function markMelody(tool: Locator): Promise<void> {
+  for (const [row, note] of [
+    ['sol 4', 1],
+    ['mi 4', 2],
+    ['re 4', 3],
+  ] as const) {
+    await tool.getByRole('button', { name: `${row}, note ${note}` }).click();
+  }
+}
+
+test('build a melody in Phrase Maker, save it, undo it, redo it, and play it (12 §9 demo)', async ({
+  page,
+}) => {
+  const tool = await openTool(page, 'Phrase Maker');
+  const blocksBefore = await workspaceBlocks(page).count();
+
+  await markMelody(tool);
+  await tool.getByRole('button', { name: 'Save as action' }).click();
+  await expect(workspaceBlocks(page)).toHaveCount(blocksBefore + SAVED_BLOCKS);
+
+  await tool.press('Control+z');
+  await expect(workspaceBlocks(page)).toHaveCount(blocksBefore);
+  await tool.press('Control+Shift+z');
+  await expect(workspaceBlocks(page)).toHaveCount(blocksBefore + SAVED_BLOCKS);
+
+  await tool.getByRole('button', { name: 'Play' }).click();
+  await expect(tool.getByRole('button', { name: 'Stop' })).toBeVisible();
+  await expect(tool.locator('td[data-playing]').first()).toBeVisible();
+  await tool.getByRole('button', { name: 'Stop' }).click();
+  await expect(tool.getByRole('button', { name: 'Play' })).toBeVisible();
+});
+
+for (const phone of PHONES) {
+  test(`on an ${phone.name} phone the Phrase Maker is a sheet whose grid scrolls and saves`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: phone.width, height: phone.height });
+    const tool = await openTool(page, 'Phrase Maker');
+    const box = await tool.boundingBox();
+    expect(box?.width).toBe(phone.width);
+
+    await tool.getByRole('button', { name: 'ti 4, note 7' }).scrollIntoViewIfNeeded();
+    await tool.getByRole('button', { name: 'ti 4, note 7' }).click();
+    await tool.getByRole('button', { name: 'Save as action' }).click();
+
+    await expect(tool.getByRole('button', { name: 'ti 4, note 7' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(page.getByRole('status').filter({ hasText: 'Saved as an action.' })).toHaveCount(
+      1,
+    );
+  });
+}

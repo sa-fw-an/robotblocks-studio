@@ -1,0 +1,98 @@
+{
+  "palettes": {
+    "heap": "গাদা",
+    "dictionary": "অভিধান"
+  },
+  "push": {
+    "label": "প্রবেশ করাও",
+    "slots": {
+      "value": "মান"
+    }
+  },
+  "pop": {
+    "label": "বের করো"
+  },
+  "index": {
+    "label": "সূচক গাদা",
+    "slots": {
+      "index": "সূচক"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "সূচক",
+      "value": "মান"
+    }
+  },
+  "length": {
+    "label": "গাদা দৈর্ঘ্য"
+  },
+  "is-empty": {
+    "label": "গাদা খালি?"
+  },
+  "empty": {
+    "label": "খালি heap"
+  },
+  "reverse": {
+    "label": "বিপরীত গাদা"
+  },
+  "heap": {
+    "label": "গাদা"
+  },
+  "show-heap": {
+    "label": "heap দেখাও"
+  },
+  "save-heap": {
+    "label": "গাদা সংরক্ষণ করুন",
+    "slots": {
+      "file": "ফাইল"
+    }
+  },
+  "set-heap": {
+    "label": "গাদা সেট",
+    "slots": {
+      "heap": "গাদা"
+    }
+  },
+  "set": {
+    "label": "মান সেট করুন",
+    "slots": {
+      "name": "নাম",
+      "key": "চাবি",
+      "value": "মান"
+    }
+  },
+  "get": {
+    "label": "মান পেতে",
+    "slots": {
+      "name": "নাম",
+      "key": "চাবি"
+    }
+  },
+  "dictionary": {
+    "label": "অভিধান",
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "show-dictionary": {
+    "label": "অভিধান দেখান",
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "save-dictionary": {
+    "label": "অভিধান সংরক্ষণ করুন",
+    "slots": {
+      "name": "নাম",
+      "file": "ফাইল"
+    }
+  },
+  "set-dictionary": {
+    "label": "অভিধান সেট করুন",
+    "slots": {
+      "name": "নাম",
+      "dictionary": "অভিধান"
+    }
+  }
+}

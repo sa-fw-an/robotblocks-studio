@@ -1,11 +1,22 @@
 import { addFractions, defineBlock } from '@rbs/plugin-api';
-import { TWO_FRACTIONS } from '../slot-pairs';
+import { readExactNumber, valueToText } from '../values';
 
 export default defineBlock({
   name: 'plus',
   palette: 'number',
   shape: 'value',
-  gives: 'number',
-  slots: TWO_FRACTIONS,
-  run: (_ctx, { left, right }) => addFractions(left, right),
+  gives: 'anything',
+  slots: {
+    left: { type: 'anything', default: 1 },
+    right: { type: 'anything', default: 1 },
+  },
+  // Like v3, words join when either side isn't a number; numbers and fractions add exactly (11 §5.1).
+  run(_ctx, { left, right }) {
+    const leftNumber = readExactNumber(left);
+    const rightNumber = readExactNumber(right);
+    if (leftNumber === undefined || rightNumber === undefined) {
+      return valueToText(left) + valueToText(right);
+    }
+    return addFractions(leftNumber, rightNumber);
+  },
 });

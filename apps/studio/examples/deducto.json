@@ -146,10 +146,10 @@
     "b90": { "name": "logic.start", "slots": { "name": "no" }, "inside": { "do": "b115" } },
     "b276": { "name": "logic.get", "slots": { "name": "level" } },
     "b275": {
-      "name": "v3.plus",
-      "slots": { "arg1": { "block": "b276" }, "arg2": ": Does this pattern match? yes or no" }
+      "name": "logic.plus",
+      "slots": { "left": { "block": "b276" }, "right": ": Does this pattern match? yes or no" }
     },
-    "b274": { "name": "v3.plus", "slots": { "arg1": "Level ", "arg2": { "block": "b275" } } },
+    "b274": { "name": "logic.plus", "slots": { "left": "Level ", "right": { "block": "b275" } } },
     "b62": { "name": "logic.print", "slots": { "value": { "block": "b274" } }, "next": "b282" },
     "b282": { "name": "logic.do", "slots": { "name": "play level" }, "next": "b272" },
     "b272": { "name": "logic.set", "slots": { "value": 0, "name": "streak" }, "next": "b153" },
@@ -256,11 +256,11 @@
       "inside": { "do": "b56" }
     },
     "b150": { "name": "logic.get", "slots": { "name": "level" } },
-    "b148": { "name": "v3.plus", "slots": { "arg1": "yes", "arg2": { "block": "b150" } } },
+    "b148": { "name": "logic.plus", "slots": { "left": "yes", "right": { "block": "b150" } } },
     "b291": { "name": "logic.do", "slots": { "name": { "block": "b148" } } },
     "b283": { "name": "logic.action", "slots": { "name": "play yes" }, "inside": { "do": "b291" } },
     "b149": { "name": "logic.get", "slots": { "name": "level" } },
-    "b147": { "name": "v3.plus", "slots": { "arg1": "no", "arg2": { "block": "b149" } } },
+    "b147": { "name": "logic.plus", "slots": { "left": "no", "right": { "block": "b149" } } },
     "b288": { "name": "logic.do", "slots": { "name": { "block": "b147" } } },
     "b285": { "name": "logic.action", "slots": { "name": "play no" }, "inside": { "do": "b288" } }
   }

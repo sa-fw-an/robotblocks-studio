@@ -46,6 +46,11 @@
       "stroke": "#A0A0A0",
       "highlight": "#A0A0A0"
     },
+    "tools.tools": {
+      "fill": "#7CD622",
+      "stroke": "#57AD02",
+      "highlight": "#57AD02"
+    },
     "drums.drum": {
       "fill": "#3EDCDD",
       "stroke": "#1DBCBD",
@@ -100,6 +105,26 @@
       "fill": "#3EDCDD",
       "stroke": "#1DBCBD",
       "highlight": "#1DBCBD"
+    },
+    "data.heap": {
+      "fill": "#D98A43",
+      "stroke": "#B7651A",
+      "highlight": "#B7651A"
+    },
+    "data.dictionary": {
+      "fill": "#D98A43",
+      "stroke": "#B7651A",
+      "highlight": "#B7651A"
+    },
+    "ensemble.ensemble": {
+      "fill": "#92A9FF",
+      "stroke": "#5370DC",
+      "highlight": "#5370DC"
+    },
+    "program-blocks.program": {
+      "fill": "#C4C4C4",
+      "stroke": "#A0A0A0",
+      "highlight": "#A0A0A0"
     },
     "sensors.sensors": {
       "fill": "#FF6EA1",

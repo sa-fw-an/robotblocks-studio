@@ -50,7 +50,7 @@
       "next": "b93"
     },
     "b92": { "name": "logic.get", "slots": { "name": "box" } },
-    "b90": { "name": "v3.plus", "slots": { "arg1": "chunk", "arg2": { "block": "b92" } } },
+    "b90": { "name": "logic.plus", "slots": { "left": "chunk", "right": { "block": "b92" } } },
     "b93": { "name": "logic.do", "slots": { "name": { "block": "b90" } } },
     "b73": { "name": "logic.forever", "inside": { "do": "b74" } },
     "b0": { "name": "logic.start", "inside": { "do": "b180" } },

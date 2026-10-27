@@ -1,0 +1,35 @@
+{
+  "title": "Creador de ritmos",
+  "description": "Reglas de tambor que partes en ritmos y guardas como bloques de tambor y de ritmo.",
+  "rhythm-maker": {
+    "label": "creador de ritmos",
+    "help": "Haz clic para abrir el Creador de ritmos. Cada bloque de poner tambor de dentro hace una regla, tan larga como sus bloques de ritmo."
+  },
+  "tool": {
+    "rulers": "Reglas",
+    "playAll": "Tocar todo",
+    "stop": "Parar",
+    "playRuler": "Tocar {drum}",
+    "stopRuler": "Parar {drum}",
+    "saveRhythms": "Guardar ritmos",
+    "saveDrumMachine": "Guardar caja de ritmos",
+    "undo": "Deshacer",
+    "clear": "Borrar",
+    "mode": "Al hacer clic en una parte se",
+    "split": "Parte",
+    "join": "Une",
+    "rest": "Silencia",
+    "tap": "Marca",
+    "parts": "Partes",
+    "cell": "{drum}, parte {number}, {value}",
+    "restCell": "{drum}, parte {number}, {value}, silencio",
+    "tapNow": "Marca la parte ahora.",
+    "rhythmName": "ritmo",
+    "drumAction": "acción {drum}",
+    "saved": "Guardado como bloques."
+  },
+  "steps": {
+    "saveRhythms": "Guardar los ritmos",
+    "saveDrumMachine": "Guardar la caja de ritmos"
+  }
+}

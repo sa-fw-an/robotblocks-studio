@@ -5,6 +5,7 @@ import { BUILT_IN_INSTRUMENTS } from './instruments';
 import type { SoundService } from './services';
 import { SoundHint } from './sound-hint';
 import { browserMicDevices, makeMicService } from './mic';
+import { makeSoundRender } from './sound-render';
 import { LOUDEST_VOLUME, makeSoundService } from './sound-service';
 import type { FullSoundService } from './sound-service';
 import { showWhileLoading, startSoundStatus } from './sound-status';
@@ -43,6 +44,7 @@ export default definePlugin({
     const sound = makeSoundService(api.time, api.engine, output);
     addBuiltInInstruments(sound);
     api.services.provide('sound', sound);
+    api.services.provide('sound.render', makeSoundRender(sound));
     const mic = makeMicService(browserMicDevices);
     api.services.provide('sound.mic', mic);
     startSoundStatus(api, output);
