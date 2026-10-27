@@ -1,0 +1,19 @@
+{
+  "title": "Compás",
+  "description": "Elige los pulsos de un compás y cuáles son fuertes, escúchalos y guárdalos como bloques.",
+  "meter": {
+    "label": "compás",
+    "help": "Haz clic para abrir la herramienta Compás. Pon dentro un bloque poner compás para empezar desde su compás."
+  },
+  "play": "Tocar",
+  "stop": "Parar",
+  "makeBlocks": "Crear bloques",
+  "beats": "Pulsos por compás",
+  "beatNote": "Valor del pulso 1/",
+  "hint": "Pulsa un pulso para hacerlo fuerte o débil. Los pulsos fuertes suenan más agudos.",
+  "strongBeats": "Pulsos fuertes",
+  "beat": "Pulso {number}",
+  "steps": {
+    "makeMeter": "Crear bloques de compás"
+  }
+}

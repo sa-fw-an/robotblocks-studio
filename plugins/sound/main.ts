@@ -9,6 +9,7 @@ import { LOUDEST_VOLUME, makeSoundService } from './sound-service';
 import type { FullSoundService } from './sound-service';
 import { showWhileLoading, startSoundStatus } from './sound-status';
 import { makeToneOutput } from './tone-output';
+import { makeSoundScope } from './tone-scope';
 import { unlockOnTouch } from './unlock';
 
 // `stop` is handed no api, so this is its only way to reach what `start` made (03 §4.3).
@@ -44,10 +45,13 @@ export default definePlugin({
     addBuiltInInstruments(sound);
     api.services.provide('sound', sound);
     api.services.provide('sound.render', makeSoundRender(sound));
+    const scope = makeSoundScope();
+    api.services.provide('sound.scope', scope);
     startSoundStatus(api, output);
     const stopListening = unlockOnTouch(output);
     letGoOfSound = () => {
       stopListening();
+      scope.dispose();
       output.dispose();
     };
   },

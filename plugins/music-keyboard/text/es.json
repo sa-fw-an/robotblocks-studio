@@ -1,0 +1,27 @@
+{
+  "title": "Teclado musical",
+  "description": "Toca notas en teclas de piano, en las teclas del ordenador o en un teclado MIDI, y grábalas en bloques nota.",
+  "music-keyboard": {
+    "label": "teclado musical",
+    "help": "Haz clic para abrir el Teclado musical: toca notas y grábalas en bloques nota."
+  },
+  "play": "Tocar",
+  "stop": "Parar",
+  "clear": "Borrar",
+  "makeBlocks": "Crear bloques",
+  "octaveDown": "Octava abajo",
+  "octaveUp": "Octava arriba",
+  "tempo": "Tempo (pulsos por minuto)",
+  "keys": "Teclas de piano",
+  "recorded": "Notas grabadas",
+  "rest": "silencio",
+  "hint": "Toca las teclas para grabar notas. Las teclas del ordenador de la A a la Ñ y de la W a la P también suenan.",
+  "midi": {
+    "ready": "Conectar MIDI",
+    "connected": "MIDI conectado",
+    "unavailable": "No se encontró un teclado MIDI"
+  },
+  "steps": {
+    "makeNotes": "Crear bloques nota"
+  }
+}

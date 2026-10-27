@@ -143,6 +143,12 @@ export type SoundRenderService = {
   ): Promise<RenderedSound>;
 };
 
+/** The `sound.scope` service: the shape of the sound going out now, for the Oscilloscope tool (11 §6.1). */
+export type SoundScopeService = {
+  /** The latest samples of everything playing, each from -1 to 1, oldest first. All 0 while nothing plays. */
+  readWave(): Float32Array;
+};
+
 /** What the microphone hears now. All 0 while it is closed or permission was refused (07 §14). */
 export type MicReading = {
   // 0 to 100.

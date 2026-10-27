@@ -1,0 +1,20 @@
+{
+  "title": "Tempo",
+  "description": "Metrónomos para escuchar, cambiar y marcar un tempo, y guardarlo como bloques poner tempo.",
+  "tempo": {
+    "label": "tempo",
+    "help": "Haz clic para abrir la herramienta Tempo. Muestra un metrónomo por cada bloque poner tempo o tempo general que tenga dentro."
+  },
+  "play": "Tocar",
+  "stop": "Parar",
+  "makeBlocks": "Crear bloques",
+  "metronome": "Metrónomo {number}",
+  "bpm": "Pulsos por minuto",
+  "slower": "Más lento",
+  "faster": "Más rápido",
+  "tap": "Marcar",
+  "tapAgain": "Marca otra vez",
+  "steps": {
+    "makeTempo": "Crear bloques de tempo"
+  }
+}

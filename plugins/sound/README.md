@@ -15,6 +15,7 @@ Nothing.
 ## Services it gives
 
 - `sound`: add and list instruments, load them, book notes and hits, set the master volume, and silence everything. Types in `services.ts`.
+- `sound.scope`: `readWave()` gives the latest 2048 samples of the sound going to the speakers, for the Oscilloscope tool. Its analyser is made on the first read, after the master volume and limiter, and let go when the plugin is switched off (`tone-scope.ts`).
 - `sound.render`: plays a headless render's `sound.*` bookings into an offline audio graph (Tone's `Offline`), through the same instruments, effects and limiter as live play, and gives back the samples, for WAV export (07 §13.2). In `sound-render.ts`. Inside it, voices are never let go early, because an offline render runs all its timers before it renders.
 - Planned, typed in `services.ts` but not given yet: `sound.mic` shares the one microphone (07 §14).
 

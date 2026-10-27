@@ -1,0 +1,99 @@
+// @vitest-environment happy-dom
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import type { CatalogEntry } from '@rbs/kernel';
+import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
+import type { PlainValue, PluginContents, ToolWindow } from '@rbs/plugin-api';
+import { afterEach, expect, test, vi } from 'vitest';
+import contents from '../main';
+import { OscilloscopeView } from '../oscilloscope-view';
+import info from '../plugin';
+import english from '../text/en.json' with { type: 'json' };
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
+
+function standIn(name: string, start?: PluginContents['start']): CatalogEntry {
+  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
+  return { info: { ...label, needs: [] }, load: () => Promise.resolve({ start }) };
+}
+
+function findEnglish(fullKey: string): string {
+  let found: PlainValue = { oscilloscope: english };
+  for (const part of fullKey.split('.')) {
+    if (!isPlainObject(found)) return fullKey;
+    found = found[part] ?? fullKey;
+  }
+  return typeof found === 'string' ? found : fullKey;
+}
+
+const TOOL_WINDOW: ToolWindow = {
+  openedFrom: undefined,
+  mode: 'floating',
+  saved: undefined,
+  save: () => undefined,
+  setUnsavedWork: () => undefined,
+  close: () => undefined,
+};
+
+// Shows the tool with a stand-in scope that counts how often the wave is read.
+async function showOscilloscope() {
+  const reads = { count: 0 };
+  const scope = {
+    readWave: () => {
+      reads.count += 1;
+      return new Float32Array(8);
+    },
+  };
+  const base = makeBaseStandIns();
+  base.findText = findEnglish;
+  const kernel = await startPlugins({
+    catalog: [
+      { info, load: () => Promise.resolve(contents) },
+      standIn('tools'),
+      standIn('sound', (api) => {
+        api.services.provide('sound.scope', scope);
+      }),
+    ],
+    chosen: [info.name],
+    base,
+    reportError: (error) => {
+      throw error;
+    },
+  });
+  render(<OscilloscopeView api={kernel.apiFor('oscilloscope')} toolWindow={TOOL_WINDOW} />);
+  return reads;
+}
+
+function waitFrames(): void {
+  act(() => {
+    vi.advanceTimersByTime(100);
+  });
+}
+
+test('the tool reads the sound going out on every screen frame, and Pause stops reading it', async () => {
+  vi.useFakeTimers();
+  const reads = await showOscilloscope();
+  waitFrames();
+  expect(reads.count).toBeGreaterThan(0);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
+  const readsWhenPaused = reads.count;
+  waitFrames();
+
+  expect(screen.getByRole('button', { name: 'Pause' }).getAttribute('aria-pressed')).toBe('true');
+  expect(reads.count).toBe(readsWhenPaused);
+});
+
+test('Zoom out is off at the whole wave, and on again after zooming in', async () => {
+  await showOscilloscope();
+  const zoomOutButton = screen.getByRole('button', { name: 'Zoom out' });
+  for (let press = 0; press < 10; press++) fireEvent.click(zoomOutButton);
+  expect(zoomOutButton).toHaveProperty('disabled', true);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
+
+  expect(zoomOutButton).toHaveProperty('disabled', false);
+});

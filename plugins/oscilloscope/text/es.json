@@ -1,0 +1,12 @@
+{
+  "title": "Osciloscopio",
+  "description": "Mira la forma del sonido que se oye ahora, como una onda en movimiento.",
+  "oscilloscope": {
+    "label": "osciloscopio",
+    "help": "Haz clic para abrir el Osciloscopio: la forma del sonido que se oye ahora."
+  },
+  "zoomIn": "Acercar",
+  "zoomOut": "Alejar",
+  "pause": "Pausa",
+  "wave": "La onda del sonido que se oye ahora"
+}

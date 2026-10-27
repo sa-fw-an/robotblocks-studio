@@ -1,0 +1,35 @@
+{
+  "title": "Rueda de modos",
+  "description": "Una rueda con los 12 pasos de la octava: crea tu propio modo, escúchalo y guárdalo como un bloque definir modo.",
+  "mode-wheel": {
+    "label": "rueda de modos",
+    "help": "Haz clic para abrir la rueda de modos. Pon dentro un bloque poner tonalidad para empezar desde su modo."
+  },
+  "wheel": "Pasos del modo",
+  "play": "Tocar",
+  "stop": "Parar",
+  "rotateLeft": "Girar a la izquierda",
+  "rotateRight": "Girar a la derecha",
+  "invert": "Invertir",
+  "clear": "Borrar",
+  "undo": "Deshacer",
+  "name": "Nombre del modo",
+  "makeBlocks": "Crear bloques",
+  "custom": "personalizado",
+  "steps": {
+    "makeMode": "Crear un modo"
+  },
+  "modes": {
+    "major": "mayor",
+    "dorian": "dórico",
+    "phrygian": "frigio",
+    "lydian": "lidio",
+    "mixolydian": "mixolidio",
+    "natural-minor": "menor",
+    "locrian": "locrio",
+    "major-pentatonic": "pentatónica mayor",
+    "minor-pentatonic": "pentatónica menor",
+    "whole-tone": "tonos enteros",
+    "chromatic": "cromática"
+  }
+}

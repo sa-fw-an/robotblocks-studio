@@ -9,7 +9,11 @@ Nothing.
 
 ## Services it gives
 
-None.
+- `tools` (`ToolsService` in `services.ts`), for tool plugins that want it:
+  - `listSetup(project, toolBlock)`: the blocks in a tool block's mouth, top to bottom, with the
+    blocks inside them, so a tool can read its setup (04 §11.4).
+  - `addStackStep(project, blocks, label)`: one edit step that adds the blocks as one new stack,
+    right of the other stacks, with fresh ids like `tool1`. One tool action is one undo (05 §4.3).
 
 ## Messages it sends
 

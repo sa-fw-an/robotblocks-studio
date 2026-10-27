@@ -18,6 +18,11 @@ export async function openTool(page: Page, title: string): Promise<Locator> {
   await openApp(page);
   await pickPreset(page, 'Music');
   await turnOnPlugin(page, title);
+  return showTool(page, title);
+}
+
+/** Opens a tool whose plugin is already on, from Settings › Tools…. */
+export async function showTool(page: Page, title: string): Promise<Locator> {
   await chooseProjectAction(page, 'Tools…');
   await page.getByRole('dialog', { name: 'Tools' }).getByRole('button', { name: title }).click();
   const tool = page.getByRole('dialog', { name: title });

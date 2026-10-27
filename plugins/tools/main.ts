@@ -1,8 +1,16 @@
 import { definePlugin } from '@rbs/plugin-api';
 import colors from './colors';
+import { addStackStep } from './new-stack';
+import type { ToolsService } from './services';
+import { listSetup } from './setup-blocks';
 
-// Each tool plugin puts its tool block on this palette, as `tools.tools` (11 §6.1).
+const service: ToolsService = { listSetup, addStackStep };
+
+// Each tool plugin puts its tool block on this palette, as `tools.tools`, and may use the service (11 §6.1).
 export default definePlugin({
   palettes: [{ name: 'tools', color: 'tools' }],
   colors,
+  start(api) {
+    api.services.provide('tools', service);
+  },
 });
