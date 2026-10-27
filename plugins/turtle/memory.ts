@@ -7,6 +7,8 @@ export type Turtle = {
   stack: string;
   // 0 for the first turtle made since Play, then 1, 2… It picks the pen colour and the shell colour.
   number: number;
+  // Which of the shell colours its picture shows. It starts from its number; ensemble can change it.
+  shell: number;
   x: number;
   y: number;
   // Degrees, clockwise from up.

@@ -1,0 +1,104 @@
+{
+  "title": "குழுமம்",
+  "palettes": {
+    "ensemble": "குழுமம்"
+  },
+  "name": {
+    "label": "ஆமை பெயர்"
+  },
+  "set-name": {
+    "label": "அமைக்க பெயர்",
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "thread-count": {
+    "label": "ஆமை எண்ணிக்கை"
+  },
+  "nth-thread": {
+    "label": "nவது ஆமை பெயர்",
+    "slots": {
+      "number": "எண்"
+    }
+  },
+  "thread-exists": {
+    "label": "ஆமை கண்டுபிடிக்கப்பட்டது",
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "as-thread": {
+    "label": "அமை ஆமை",
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "new-thread": {
+    "label": "புதிய ஆமை",
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "start-thread": {
+    "label": "தொடக்க ஆமை",
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "stop-thread": {
+    "label": "ஆமை நிறுத்து",
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "sync": {
+    "label": "ஆமை ஒத்திசைவு",
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "thread-x": {
+    "label": "ஆமை x",
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "thread-y": {
+    "label": "ஆமை ஒய்",
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "thread-heading": {
+    "label": "ஆமை தலைப்பு",
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "thread-color": {
+    "label": "ஆமை நிறம்",
+    "slots": {
+      "name": "பெயர்"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "பெயர்",
+      "x": "எக்ஸ்",
+      "y": "y"
+    }
+  },
+  "set-thread-color": {
+    "label": "அமை ஆமை நிறம்",
+    "slots": {
+      "color": "நிறம்"
+    }
+  },
+  "thread-heap": {
+    "label": "ஆமை குறியீட்டு குவியல்",
+    "slots": {
+      "name": "பெயர்",
+      "index": "குறியீட்டு"
+    }
+  }
+}

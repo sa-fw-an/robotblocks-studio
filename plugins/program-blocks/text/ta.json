@@ -1,0 +1,24 @@
+{
+  "title": "திட்டம்",
+  "palettes": {
+    "program": "திட்டம்"
+  },
+  "make-block": {
+    "label": "தொகுதி செய்ய",
+    "slots": {
+      "name": "பெயர்",
+      "inputs": "உள்ளீடு"
+    }
+  },
+  "connect-block": {
+    "options": {
+      "next": "கீழே"
+    }
+  },
+  "move-block": {
+    "slots": {
+      "x": "எக்ஸ்",
+      "y": "y"
+    }
+  }
+}

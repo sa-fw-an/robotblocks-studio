@@ -1,6 +1,6 @@
 {
   "title": "Tools",
-  "description": "The Tools palette, where tools like the Music Keyboard keep their blocks.",
+  "description": "The Tools palette, where each tool plugin puts its tool block.",
   "palettes": {
     "tools": "Tools"
   }

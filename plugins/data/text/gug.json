@@ -1,0 +1,98 @@
+{
+  "palettes": {
+    "heap": "Chovi",
+    "dictionary": "Ñe'ẽryru"
+  },
+  "push": {
+    "label": "atyha",
+    "slots": {
+      "value": "tepy"
+    }
+  },
+  "pop": {
+    "label": "pe’a"
+  },
+  "index": {
+    "label": "tepy aty pe",
+    "slots": {
+      "index": "henda aty pe"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "henda aty pe",
+      "value": "tepy"
+    }
+  },
+  "length": {
+    "label": "aty jakatuha"
+  },
+  "is-empty": {
+    "label": "aty nandi"
+  },
+  "empty": {
+    "label": "emonandi pe chovi"
+  },
+  "reverse": {
+    "label": "montón inverso rehegua"
+  },
+  "heap": {
+    "label": "chovi"
+  },
+  "show-heap": {
+    "label": "oichuka aty"
+  },
+  "save-heap": {
+    "label": "eñongatu aty",
+    "slots": {
+      "file": "tapykuererekahai"
+    }
+  },
+  "set-heap": {
+    "label": "omoambue aty repy",
+    "slots": {
+      "heap": "chovi"
+    }
+  },
+  "set": {
+    "label": "omoĩ valor",
+    "slots": {
+      "name": "Téra",
+      "key": "clave",
+      "value": "tepy"
+    }
+  },
+  "get": {
+    "label": "ohupyty valor",
+    "slots": {
+      "name": "Téra",
+      "key": "clave"
+    }
+  },
+  "dictionary": {
+    "label": "ñe'ẽryru",
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "show-dictionary": {
+    "label": "ohechauka ñe’ẽryru",
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "save-dictionary": {
+    "label": "ñe’ẽryru ñeñongatu",
+    "slots": {
+      "name": "Téra",
+      "file": "tapykuererekahai"
+    }
+  },
+  "set-dictionary": {
+    "label": "ñe’ẽryru ñemohenda",
+    "slots": {
+      "name": "Téra",
+      "dictionary": "ñe'ẽryru"
+    }
+  }
+}

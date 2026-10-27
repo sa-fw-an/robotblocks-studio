@@ -1,0 +1,153 @@
+import type { Booking, HeadlessRender, SentMessage } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import { writeMidi } from '../write-midi';
+import type { StartTiming } from '../write-midi';
+import { readMidi } from './read-midi';
+
+// At 60 quarter notes a minute, one second is one quarter note: 480 ticks.
+const START: StartTiming = { quartersPerMinute: 60, meter: { numerator: 4, denominator: 4 } };
+const MIDDLE_C_HZ = 261.6256;
+const A4_HZ = 440;
+
+type TestNote = { thread?: number; instrument?: string; hz?: number; at?: number; length?: number };
+
+function note(made: TestNote = {}): Booking {
+  const { thread = 1, instrument = 'sound.piano', hz = A4_HZ, at = 0, length = 1 } = made;
+  const data = {
+    channel: `${String(thread)}/${instrument}`,
+    instrument,
+    hz,
+    at,
+    length,
+    volume: 50,
+  };
+  return { name: 'sound.note', runTime: at, data };
+}
+
+function hit(channel: string, instrument: string, at: number): Booking {
+  const data = { channel, instrument, at, length: 0.5, volume: 100 };
+  return { name: 'sound.hit', runTime: at, data };
+}
+
+function message(name: string, runTime: number, data: SentMessage['data']): SentMessage {
+  return { name, runTime, data };
+}
+
+function render(bookings: Booking[], messages: SentMessage[] = []): HeadlessRender {
+  return { bookings, messages, endReason: 'finished', endTime: 4 };
+}
+
+function readWritten(bookings: Booking[], messages: SentMessage[] = []) {
+  return readMidi(writeMidi(render(bookings, messages), START));
+}
+
+test('the file is format 1 with 480 ticks to a quarter note, as in v3, and starts with "MThd"', () => {
+  const bytes = writeMidi(render([note()]), START);
+  const file = readMidi(bytes);
+
+  expect(new TextDecoder().decode(bytes.slice(0, 4))).toBe('MThd');
+  expect(file.format).toBe(1);
+  expect(file.ticksPerQuarter).toBe(480);
+});
+
+test('a note becomes a note on and a note off on its exact ticks, with volume 50 as velocity 64', () => {
+  const file = readWritten([note({ hz: MIDDLE_C_HZ, at: 1, length: 0.5 })]);
+
+  expect(file.tracks[1]).toEqual([
+    { tick: 0, bytes: [0xc0, 0] },
+    { tick: 480, bytes: [0x90, 60, 64] },
+    { tick: 720, bytes: [0x80, 60, 0] },
+    { tick: 720, bytes: [0xff, 0x2f, 0] },
+  ]);
+});
+
+test('each instrument plays as its General MIDI program from v3, like violin as 40', () => {
+  const file = readWritten([note({ instrument: 'sound.violin' })]);
+
+  expect(file.tracks[1]?.[0]).toEqual({ tick: 0, bytes: [0xc0, 40] });
+});
+
+test('drums play on channel 10 with their General MIDI keys from v3, like the snare as 38', () => {
+  const file = readWritten([hit('1/drums.snare', 'drums.snare', 0)]);
+
+  expect(file.tracks[1]?.slice(0, 2)).toEqual([
+    { tick: 0, bytes: [0x99, 38, 127] },
+    { tick: 240, bytes: [0x89, 38, 0] },
+  ]);
+});
+
+test('each thread and instrument is its own track, on its own channel', () => {
+  const file = readWritten([
+    note(),
+    note({ thread: 2 }),
+    note({ thread: 2, instrument: 'sound.flute' }),
+  ]);
+
+  expect(file.tracks).toHaveLength(4);
+  expect(file.tracks.slice(1).map((track) => track[0]?.bytes)).toEqual([
+    [0xc0, 0],
+    [0xc1, 0],
+    [0xc2, 73],
+  ]);
+});
+
+test('tuned tracks skip the drum channel', () => {
+  const bookings = Array.from({ length: 10 }, (_unused, thread) => note({ thread }));
+
+  const file = readWritten(bookings);
+
+  expect(file.tracks[10]?.[0]?.bytes).toEqual([0xca, 0]);
+});
+
+test('"MIDI export opens correctly in a common music program, with tempo changes": each tempo is a tempo event on its tick', () => {
+  const file = readWritten(
+    [note(), note({ at: 1.5 })],
+    [message('music.tempoChanged', 1, { thread: 1, bpm: 120, isMaster: false })],
+  );
+
+  expect(file.tracks[0]).toEqual([
+    { tick: 0, bytes: [0xff, 0x51, 3, 0x0f, 0x42, 0x40] },
+    { tick: 0, bytes: [0xff, 0x58, 4, 4, 2, 24, 8] },
+    { tick: 480, bytes: [0xff, 0x51, 3, 0x07, 0xa1, 0x20] },
+    { tick: 480, bytes: [0xff, 0x2f, 0] },
+  ]);
+  expect(file.tracks[1]?.[3]).toEqual({ tick: 960, bytes: [0x90, 69, 64] });
+});
+
+test('a meter of 2 beats of 3/8 is written as 6/8 on its tick, and one MIDI cannot write is left out', () => {
+  const file = readWritten(
+    [note({ length: 3 })],
+    [
+      message('music.meterChanged', 1, { thread: 1, beatsPerBar: 2, beatValue: '3/8' }),
+      message('music.meterChanged', 2, { thread: 1, beatsPerBar: 3, beatValue: '1/3' }),
+    ],
+  );
+
+  expect(file.tracks[0]).toContainEqual({ tick: 480, bytes: [0xff, 0x58, 4, 6, 3, 24, 8] });
+  expect(file.tracks[0]?.filter((event) => event.bytes[1] === 0x58)).toHaveLength(2);
+});
+
+test('a pitch between two keys plays the nearest key, bent to the pitch', () => {
+  const eighthToneAboveA = A4_HZ * 2 ** (0.25 / 12);
+  const file = readWritten([note({ hz: eighthToneAboveA }), note({ at: 1 })]);
+
+  expect(file.tracks[1]).toContainEqual({ tick: 0, bytes: [0xe0, 0, 72] });
+  expect(file.tracks[1]).toContainEqual({ tick: 480, bytes: [0xe0, 0, 64] });
+});
+
+test('a note that ends as the next one on its key starts is turned off first, so both are heard', () => {
+  const file = readWritten([note(), note({ at: 1 })]);
+
+  expect(file.tracks[1]?.slice(2, 4)).toEqual([
+    { tick: 480, bytes: [0x80, 69, 0] },
+    { tick: 480, bytes: [0x90, 69, 64] },
+  ]);
+});
+
+test('other bookings, like drawings, are not written', () => {
+  const drawing: Booking = { name: 'stage.drawing', runTime: 0, data: { kind: 'clear' } };
+
+  const file = readWritten([drawing]);
+
+  expect(file.tracks).toHaveLength(1);
+});

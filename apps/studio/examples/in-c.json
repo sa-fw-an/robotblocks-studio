@@ -10,7 +10,8 @@
     { "name": "stage", "version": 1 },
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "ensemble", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -1829,21 +1830,21 @@
       "inside": { "do": "b2583" }
     },
     "b548": { "name": "logic.random", "slots": { "from": 1, "to": 53 } },
-    "b553": { "name": "v3.plus", "slots": { "arg1": "action", "arg2": { "block": "b548" } } },
+    "b553": { "name": "logic.plus", "slots": { "left": "action", "right": { "block": "b548" } } },
     "b551": { "name": "logic.do", "slots": { "name": { "block": "b553" } } },
     "b2595": { "name": "logic.action", "slots": { "name": "random" }, "inside": { "do": "b551" } },
-    "b1383": { "name": "v3.turtlename" },
+    "b1383": { "name": "ensemble.name" },
     "b1381": {
       "name": "logic.set",
       "slots": { "name": { "block": "b1383" }, "value": 1 },
       "next": "b1379"
     },
-    "b1391": { "name": "v3.turtlename" },
+    "b1391": { "name": "ensemble.name" },
     "b1390": { "name": "logic.get", "slots": { "name": { "block": "b1391" } } },
-    "b1389": { "name": "v3.plus", "slots": { "arg1": "action", "arg2": { "block": "b1390" } } },
+    "b1389": { "name": "logic.plus", "slots": { "left": "action", "right": { "block": "b1390" } } },
     "b1387": { "name": "logic.do", "slots": { "name": { "block": "b1389" } }, "next": "b1393" },
-    "b1384": { "name": "v3.turtlename" },
-    "b1397": { "name": "v3.turtlename" },
+    "b1384": { "name": "ensemble.name" },
+    "b1397": { "name": "ensemble.name" },
     "b1394": { "name": "logic.get", "slots": { "name": { "block": "b1397" } } },
     "b1395": { "name": "logic.plus", "slots": { "left": { "block": "b1394" }, "right": 1 } },
     "b1393": {

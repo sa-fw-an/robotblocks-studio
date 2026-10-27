@@ -1,17 +1,33 @@
 import { beforeEach, expect, test, vi } from 'vitest';
 import { makeToneOutput } from '../tone-output';
 
-// A stand-in for Tone's one shared audio context: it keeps its statechange listeners.
+// A stand-in for Tone's one shared audio context: it keeps its statechange listeners and its timers.
 const toneContext = vi.hoisted(() => {
   const listeners = new Set<() => void>();
   return {
     listeners,
+    timerSeconds: [] as number[],
+    isOffline: false,
     state: 'suspended',
     rawContext: { currentTime: 0 },
     on: (_event: string, listener: () => void) => listeners.add(listener),
     off: (_event: string, listener: () => void) => listeners.delete(listener),
+    setTimeout: (_callback: () => void, seconds: number) => toneContext.timerSeconds.push(seconds),
   };
 });
+
+// A synth voice that is silent at clock time 1.
+vi.mock('../tone-synths', () => ({
+  startSynthVoice: () => ({ parts: [], fader: {}, silentAt: 1 }),
+}));
+
+const SYNTH_VOICE = {
+  sound: { kind: 'synth', synth: 'sine' },
+  hz: 440,
+  at: 0,
+  length: 0.5,
+  loudness: 1,
+} as const;
 
 // How Tone's parts were wired, and which files were fetched.
 const heard = vi.hoisted(() => ({ wiring: [] as string[], fetched: [] as string[] }));
@@ -67,6 +83,8 @@ vi.mock('tone', () => {
 beforeEach(() => {
   heard.wiring.length = 0;
   heard.fetched.length = 0;
+  toneContext.timerSeconds.length = 0;
+  toneContext.isOffline = false;
 });
 
 test("letting go of the output stops listening to Tone's audio context", () => {
@@ -124,4 +142,18 @@ test('the silence at the start of a loaded recording is cut, so its notes start 
   await output.loadSample('piano.mp3');
 
   expect(heard.wiring).toContain('recording cut from 0.003 s');
+});
+
+test('a voice is let go a little after it is silent, so its parts do not pile up', () => {
+  makeToneOutput().startVoice(SYNTH_VOICE);
+
+  expect(toneContext.timerSeconds).toEqual([1.1]);
+});
+
+test('an offline render lets go of no voice, because its timers all run before it renders', () => {
+  toneContext.isOffline = true;
+
+  makeToneOutput().startVoice(SYNTH_VOICE);
+
+  expect(toneContext.timerSeconds).toEqual([]);
 });

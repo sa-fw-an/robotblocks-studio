@@ -1,13 +1,7 @@
 # tools plugin
 
-The Tools palette and its colour. Each tool plugin, like `music-keyboard`, puts its tool block in
-this palette by its full name, `tools.tools` (11 §6.1).
-
-## Palettes
-
-| Palette | Colour | Blocks |
-|---|---|---|
-| `tools` | `tools`, v3's green widgets colour | none of its own; tool plugins add theirs |
+The Tools palette and its colour. It adds no blocks of its own: each tool plugin, like `timbre`,
+puts its tool block here by the palette's full name, `tools.tools` (11 §6.1).
 
 ## Needs
 
@@ -15,7 +9,7 @@ Nothing.
 
 ## Services it gives
 
-- `tools` (`ToolsService` in `services.ts`), for every tool plugin:
+- `tools` (`ToolsService` in `services.ts`), for tool plugins that want it:
   - `listSetup(project, toolBlock)`: the blocks in a tool block's mouth, top to bottom, with the
     blocks inside them, so a tool can read its setup (04 §11.4).
   - `addStackStep(project, blocks, label)`: one edit step that adds the blocks as one new stack,

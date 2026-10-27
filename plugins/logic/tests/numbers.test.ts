@@ -24,6 +24,18 @@ test('plus adds exactly: 1/3 + 1/3 is 2/3', () => {
   );
 });
 
+test('plus reads typed text like "1/3" as a number, so it still adds exactly', () => {
+  expect(runBlock(plus, makeFakeWorld(), { left: '1/3', right: 1 })).toEqual(makeFraction(4, 3));
+});
+
+test('plus joins words when either side is text, as v3 does: "pitch " + 4 is "pitch 4"', () => {
+  expect(runBlock(plus, makeFakeWorld(), { left: 'pitch ', right: 4 })).toBe('pitch 4');
+});
+
+test('plus joins a fraction to a word as the fraction written out', () => {
+  expect(runBlock(plus, makeFakeWorld(), { left: HALF, right: ' note' })).toBe('1/2 note');
+});
+
 test('minus takes away exactly: 1/2 − 1/3 is 1/6', () => {
   expect(runBlock(minus, makeFakeWorld(), { left: HALF, right: THIRD })).toEqual(
     makeFraction(1, 6),

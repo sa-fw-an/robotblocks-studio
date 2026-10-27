@@ -16,7 +16,8 @@ Nothing.
 
 - `sound`: add and list instruments, load them, book notes and hits, set the master volume, and silence everything. Types in `services.ts`.
 - `sound.scope`: `readWave()` gives the latest 2048 samples of the sound going to the speakers, for the Oscilloscope tool. Its analyser is made on the first read, after the master volume and limiter, and let go when the plugin is switched off (`tone-scope.ts`).
-- Planned, typed in `services.ts` but not given yet: `sound.render` turns a headless render's bookings into samples, for WAV export; `sound.mic` shares the one microphone (07 §14).
+- `sound.render`: plays a headless render's `sound.*` bookings into an offline audio graph (Tone's `Offline`), through the same instruments, effects and limiter as live play, and gives back the samples, for WAV export (07 §13.2). In `sound-render.ts`. Inside it, voices are never let go early, because an offline render runs all its timers before it renders.
+- Planned, typed in `services.ts` but not given yet: `sound.mic` shares the one microphone (07 §14).
 
 ## Instruments
 
@@ -25,6 +26,7 @@ Nothing.
 - Each instrument may have a default volume, from v3: volume 50 plays at it. The viola and violin are quiet (20), the piano loud (100).
 - Where each recording came from, and its licence as v3 states it, is in `samples/CREDITS.md`. Four of them (double bass, oboe, trombone, trumpet) are from the Philharmonia Orchestra, whose terms may not allow sharing them freely. Check them before a public release.
 - Other plugins add their own, like the drums plugin's kit, with `registerInstrument`. A source is a synth, a pitched sample (recordings and their notes) or an unpitched sample, which plays as recorded to its end, like a drum.
+- A **designed synth** (`kind: 'designed-synth'`) is an instrument made in the Timbre tool: an oscillator (a wave and how many of its harmonics), an AM, FM or duo synth, partial weights, an envelope and filters (`SynthDesign` in `services.ts`). Its release is cut to 0.5 s, the longest any voice may fade. It plays live and offline through the same voice code (`tone-designed-synth.ts`).
 - Synths for noise: `white-noise`, `pink-noise` and `brown-noise`, which last the whole length of the sound.
 - An unknown instrument, or one whose file fails to load, plays a simple synth instead, and `load` reports it.
 
@@ -34,7 +36,7 @@ None yet.
 
 ## How it works
 
-- `start` makes the audio output, gives it to the engine as the clock (`api.time.provideClock`), adds the instruments and provides the `sound` service.
+- `start` makes the audio output, gives it to the engine as the clock (`api.time.provideClock`), adds the instruments and provides the `sound` and `sound.render` services.
 - The `prepare` hook waits for any Stop fade to end, then loads every instrument named in the project's `sound.instrument` slots.
 - A sample's files are fetched and decoded only when a project or picker first needs the instrument, and stay in memory after. The service worker keeps them for offline use.
 - An instrument the scan couldn't see loads when first played. The whole run waits for it (`api.engine.holdRunUntil`), so threads stay in sync.

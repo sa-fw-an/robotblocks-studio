@@ -10,7 +10,8 @@
     { "name": "stage", "version": 1 },
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "ensemble", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -56,7 +57,7 @@
     "b131": { "name": "v3.listen", "slots": { "arg1": { "block": "b133" }, "arg2": "play all" } },
     "b0": { "name": "logic.start", "inside": { "do": "b2" } },
     "b29": { "name": "music.pitch-as", "slots": { "pitch": "do", "as": "hertz" } },
-    "b41": { "name": "v3.turtlename", "slots": { "value": 5 } },
+    "b41": { "name": "ensemble.name" },
     "b40": { "name": "logic.round-down", "slots": { "value": { "block": "b41" } } },
     "b45": { "name": "logic.get", "slots": { "name": "box2" } },
     "b108": {
@@ -84,16 +85,16 @@
       "slots": { "pitch": { "block": "b123" }, "as": "alphabet" }
     },
     "b124": {
-      "name": "v3.plus",
-      "slots": { "arg1": " and its nearest pitch is ", "arg2": { "block": "b122" } }
+      "name": "logic.plus",
+      "slots": { "left": " and its nearest pitch is ", "right": { "block": "b122" } }
     },
     "b125": {
       "name": "logic.plus",
       "slots": { "left": { "block": "b126" }, "right": { "block": "b124" } }
     },
     "b115": {
-      "name": "v3.plus",
-      "slots": { "arg1": "Pitch in hertz: ", "arg2": { "block": "b125" } }
+      "name": "logic.plus",
+      "slots": { "left": "Pitch in hertz: ", "right": { "block": "b125" } }
     },
     "b111": { "name": "logic.print", "slots": { "value": { "block": "b115" } } },
     "b101": {
@@ -118,12 +119,12 @@
     "b50": { "name": "logic.wait", "slots": { "seconds": 1 }, "next": "b48" },
     "b53": { "name": "logic.get", "slots": { "name": "box2" } },
     "b54": {
-      "name": "v3.plus",
-      "slots": { "arg1": { "block": "b53" }, "arg2": " equal divisions of the octave." }
+      "name": "logic.plus",
+      "slots": { "left": { "block": "b53" }, "right": " equal divisions of the octave." }
     },
     "b52": {
-      "name": "v3.plus",
-      "slots": { "arg1": "You are in a temperament system of ", "arg2": { "block": "b54" } }
+      "name": "logic.plus",
+      "slots": { "left": "You are in a temperament system of ", "right": { "block": "b54" } }
     },
     "b48": { "name": "logic.print", "slots": { "value": { "block": "b52" } } },
     "b58": { "name": "logic.action", "slots": { "name": "prompt" }, "inside": { "do": "b56" } },
@@ -137,7 +138,7 @@
     "b20": { "name": "logic.change-by", "slots": { "name": "box1", "by": 1 } },
     "b69": { "name": "logic.action", "slots": { "name": "next" }, "inside": { "do": "b6" } },
     "b4": { "name": "logic.get", "slots": { "name": "box1" } },
-    "b1": { "name": "v3.newturtle", "slots": { "arg1": { "block": "b4" } }, "next": "b77" },
+    "b1": { "name": "ensemble.new-thread", "slots": { "name": { "block": "b4" } }, "next": "b77" },
     "b77": { "name": "logic.wait", "slots": { "seconds": 0.5 }, "next": "b18" },
     "b19": { "name": "logic.get", "slots": { "name": "box1" } },
     "b65": { "name": "logic.round-down", "slots": { "value": { "block": "b19" } } },
@@ -145,9 +146,9 @@
     "b39": { "name": "v3.myclick", "slots": { "value": "click1713414139382" } },
     "b37": { "name": "v3.listen", "slots": { "arg1": { "block": "b39" }, "arg2": "play" } },
     "b18": {
-      "name": "v3.setturtle",
-      "slots": { "arg1": { "block": "b65" } },
-      "inside": { "mouth2": "b67" },
+      "name": "ensemble.as-thread",
+      "slots": { "name": { "block": "b65" } },
+      "inside": { "do": "b67" },
       "next": "b14"
     },
     "b15": { "name": "logic.get", "slots": { "name": "box1" } },
@@ -155,12 +156,8 @@
     "b16": { "name": "turtle.x" },
     "b17": { "name": "turtle.y" },
     "b14": {
-      "name": "v3.setxyturtle",
-      "slots": {
-        "arg1": { "block": "b66" },
-        "arg2": { "block": "b16" },
-        "arg3": { "block": "b17" }
-      }
+      "name": "ensemble.set-thread-xy",
+      "slots": { "name": { "block": "b66" }, "x": { "block": "b16" }, "y": { "block": "b17" } }
     },
     "b73": { "name": "logic.action", "slots": { "name": "set" }, "inside": { "do": "b1" } },
     "b98": {

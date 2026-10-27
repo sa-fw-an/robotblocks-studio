@@ -9,7 +9,7 @@
     "file": "12-keys-circles-and-nth.json",
     "title": "12 Keys Circles and Nth",
     "from": "examples/12-Keys-Circles-and-Nth.html",
-    "unsupported": ["plus", "setkey2"]
+    "unsupported": ["setkey2"]
   },
   {
     "file": "2-spelling-systems-for-scale-degree.json",
@@ -21,53 +21,19 @@
     "file": "5-edo-using-ensemble-blocks.json",
     "title": "5 EDO using ensemble blocks",
     "from": "examples/5-EDO-using-ensemble-blocks.html",
-    "unsupported": [
-      "input",
-      "inputvalue",
-      "listen",
-      "media",
-      "myclick",
-      "newturtle",
-      "plus",
-      "setturtle",
-      "setxyturtle",
-      "turtlename",
-      "turtleshell"
-    ]
+    "unsupported": ["input", "inputvalue", "listen", "media", "myclick", "turtleshell"]
   },
   {
     "file": "5-limit-lattice.json",
     "title": "5 Limit Lattice",
     "from": "examples/5-Limit-Lattice.html",
-    "unsupported": [
-      "emptyHeap",
-      "heap",
-      "heapLength",
-      "input",
-      "inputvalue",
-      "keyboard",
-      "pop",
-      "push"
-    ]
+    "unsupported": ["input", "inputvalue", "keyboard"]
   },
   {
     "file": "abacus-prototype.json",
     "title": "Abacus prototype",
     "from": "examples/abacus-prototype.html",
-    "unsupported": [
-      "decrementOne",
-      "incrementOne",
-      "listen",
-      "media",
-      "myclick",
-      "nthturtle",
-      "plus",
-      "show",
-      "turtlecount",
-      "turtlename",
-      "xturtle",
-      "yturtle"
-    ]
+    "unsupported": ["listen", "media", "myclick", "show"]
   },
   {
     "file": "all-you-need-is-love-example.json",
@@ -115,7 +81,7 @@
     "file": "bartok-fib-color.json",
     "title": "Bartok fib color",
     "from": "examples/Bartok-fib-color.html",
-    "unsupported": ["emptyHeap", "heapLength", "indexHeap", "push", "showHeap"]
+    "unsupported": []
   },
   {
     "file": "beat-factor-fun.json",
@@ -133,7 +99,7 @@
     "file": "coin-flip.json",
     "title": "Coin flip",
     "from": "examples/coin-flip.html",
-    "unsupported": ["heap", "media", "plus", "push", "reverseHeap", "turtleshell"]
+    "unsupported": ["media", "turtleshell"]
   },
   {
     "file": "crabcanon.json",
@@ -151,18 +117,7 @@
     "file": "crosswordpuzzle.json",
     "title": "CrosswordPuzzle",
     "from": "examples/CrosswordPuzzle.html",
-    "unsupported": [
-      "emptyHeap",
-      "heap",
-      "input",
-      "inputvalue",
-      "listen",
-      "media",
-      "myclick",
-      "push",
-      "turtleheap",
-      "turtleshell"
-    ]
+    "unsupported": ["input", "inputvalue", "listen", "media", "myclick", "turtleshell"]
   },
   {
     "file": "deducto.json",
@@ -175,7 +130,6 @@
       "listen",
       "media",
       "myclick",
-      "plus",
       "turtleshell"
     ]
   },
@@ -189,7 +143,7 @@
     "file": "drum-machine.json",
     "title": "Drum machine",
     "from": "examples/drum-machine.html",
-    "unsupported": ["keyboard", "listen", "media", "myclick", "setturtlename2", "turtleshell"]
+    "unsupported": ["keyboard", "listen", "media", "myclick", "turtleshell"]
   },
   {
     "file": "earth-song.json",
@@ -225,19 +179,19 @@
     "file": "fat-backs.json",
     "title": "Fat Backs",
     "from": "examples/Fat-Backs.html",
-    "unsupported": ["plus"]
+    "unsupported": []
   },
   {
     "file": "fat-backs-2.json",
     "title": "Fat Backs 2",
     "from": "examples/Fat-Backs-2.html",
-    "unsupported": ["plus"]
+    "unsupported": []
   },
   {
     "file": "fifths-and-sixths.json",
     "title": "Fifths and sixths",
     "from": "examples/fifths-and-sixths.html",
-    "unsupported": ["plus"]
+    "unsupported": []
   },
   {
     "file": "fifths-and-sixths-with-thirds-then-4ths.json",
@@ -267,37 +221,37 @@
     "file": "frere-jacques-with-events.json",
     "title": "Frere Jacques with events",
     "from": "examples/Frere-Jacques-with-events.html",
-    "unsupported": ["turtlesync"]
+    "unsupported": []
   },
   {
     "file": "fun-with-5ths-and-6ths.json",
     "title": "Fun with 5ths and 6ths",
     "from": "examples/fun-with-5ths-and-6ths.html",
-    "unsupported": ["increment"]
+    "unsupported": []
   },
   {
     "file": "galton-box-with-retorgrade.json",
     "title": "Galton box with retorgrade",
     "from": "examples/Galton-box-with-retorgrade.html",
-    "unsupported": ["emptyHeap", "pop", "push"]
+    "unsupported": []
   },
   {
     "file": "galton-music.json",
     "title": "Galton music",
     "from": "examples/Galton-music.html",
-    "unsupported": ["incrementOne", "media", "turtleshell"]
+    "unsupported": ["media", "turtleshell"]
   },
   {
     "file": "harmonic-series.json",
     "title": "Harmonic series",
     "from": "examples/harmonic-series.html",
-    "unsupported": ["mousebutton", "plus", "show"]
+    "unsupported": ["mousebutton", "show"]
   },
   {
     "file": "harmonics-single-string.json",
     "title": "Harmonics single string",
     "from": "examples/harmonics-single-string.html",
-    "unsupported": ["listen", "mycursorover", "turtlename"]
+    "unsupported": ["listen", "mycursorover"]
   },
   {
     "file": "harmony-in-c.json",
@@ -357,43 +311,26 @@
     "file": "hyperscore-tonal.json",
     "title": "HyperScore Tonal",
     "from": "examples/HyperScore-Tonal.html",
-    "unsupported": [
-      "emptyHeap",
-      "indexHeap",
-      "listen",
-      "media",
-      "mousebutton",
-      "mousex",
-      "mousey",
-      "myclick",
-      "push",
-      "setHeapEntry",
-      "turtleshell"
-    ]
+    "unsupported": ["listen", "media", "mousebutton", "mousex", "mousey", "myclick", "turtleshell"]
   },
-  {
-    "file": "in-c.json",
-    "title": "In C",
-    "from": "examples/In-C.html",
-    "unsupported": ["plus", "turtlename"]
-  },
+  { "file": "in-c.json", "title": "In C", "from": "examples/In-C.html", "unsupported": [] },
   {
     "file": "interactive-fj.json",
     "title": "Interactive fj",
     "from": "examples/interactive-fj.html",
-    "unsupported": ["mousex", "mousey", "plus"]
+    "unsupported": ["mousex", "mousey"]
   },
   {
     "file": "interactive-scales.json",
     "title": "Interactive scales",
     "from": "examples/interactive-scales.html",
-    "unsupported": ["mousex", "mousey", "plus"]
+    "unsupported": ["mousex", "mousey"]
   },
   {
     "file": "intervals-with-events.json",
     "title": "Intervals with events",
     "from": "examples/intervals-with-events.html",
-    "unsupported": ["emptyHeap", "indexHeap", "listen", "myclick", "push", "show"]
+    "unsupported": ["listen", "myclick", "show"]
   },
   {
     "file": "jeopardy-theme.json",
@@ -442,17 +379,12 @@
     "title": "Morse code rhythms",
     "from": "examples/Morse-code-rhythms.html",
     "unsupported": [
-      "emptyHeap",
       "getDict2",
-      "heap",
-      "heapLength",
-      "indexHeap",
       "input",
       "inputvalue",
       "listen",
       "media",
       "myclick",
-      "push",
       "setDict2",
       "turtleshell"
     ]
@@ -461,7 +393,7 @@
     "file": "mouse-color-twinkle-twinkle.json",
     "title": "Mouse Color Twinkle Twinkle",
     "from": "examples/Mouse-Color-Twinkle-Twinkle.html",
-    "unsupported": ["setturtlecolor"]
+    "unsupported": []
   },
   {
     "file": "mouse-trap.json",
@@ -473,37 +405,19 @@
     "file": "music-blocks-demo.json",
     "title": "Music Blocks Demo",
     "from": "examples/Music-Blocks-Demo.html",
-    "unsupported": [
-      "deleteblock",
-      "dockblock",
-      "makeblock",
-      "media",
-      "openpalette",
-      "runblock",
-      "setxyturtle",
-      "turtleshell"
-    ]
+    "unsupported": ["media", "openpalette", "turtleshell"]
   },
   {
     "file": "musical-dimensions.json",
     "title": "Musical dimensions",
     "from": "examples/musical-dimensions.html",
     "unsupported": [
-      "emptyHeap",
       "erasemedia",
-      "getDict",
-      "increment",
-      "indexHeap",
       "listen",
       "media",
       "myclick",
       "mycursorover",
-      "plus",
-      "push",
-      "setDict",
       "show",
-      "turtleheap",
-      "turtlename",
       "turtleshell"
     ]
   },
@@ -511,19 +425,7 @@
     "file": "musical-mastermind.json",
     "title": "Musical mastermind",
     "from": "examples/musical-mastermind.html",
-    "unsupported": [
-      "emptyHeap",
-      "indexHeap",
-      "listen",
-      "media",
-      "myclick",
-      "mycursorover",
-      "push",
-      "random",
-      "show",
-      "turtlename",
-      "turtleshell"
-    ]
+    "unsupported": ["listen", "media", "myclick", "mycursorover", "random", "show", "turtleshell"]
   },
   {
     "file": "musical-tree.json",
@@ -535,7 +437,7 @@
     "file": "nautilus.json",
     "title": "Nautilus",
     "from": "examples/nautilus.html",
-    "unsupported": ["emptyHeap", "indexHeap", "push"]
+    "unsupported": []
   },
   {
     "file": "newton-color-model.json",
@@ -547,7 +449,7 @@
     "file": "note-values.json",
     "title": "Note values",
     "from": "examples/note-values.html",
-    "unsupported": ["emptyHeap", "indexHeap", "push"]
+    "unsupported": []
   },
   {
     "file": "old-macdonald-had-a-farm.json",
@@ -571,15 +473,7 @@
     "file": "pi.json",
     "title": "Pi",
     "from": "examples/pi.tb",
-    "unsupported": [
-      "emptyHeap",
-      "heapEmpty",
-      "heapLength",
-      "indexHeap",
-      "loadFile",
-      "loadHeap",
-      "pop"
-    ]
+    "unsupported": ["loadFile", "loadHeap"]
   },
   {
     "file": "polygons.json",
@@ -603,44 +497,13 @@
     "file": "quiz-game.json",
     "title": "Quiz game",
     "from": "examples/quiz-game.html",
-    "unsupported": [
-      "emptyHeap",
-      "heap",
-      "heapLength",
-      "indexHeap",
-      "input",
-      "inputvalue",
-      "listen",
-      "media",
-      "myclick",
-      "plus",
-      "push",
-      "setHeap",
-      "turtleshell"
-    ]
+    "unsupported": ["input", "inputvalue", "listen", "media", "myclick", "turtleshell"]
   },
   {
     "file": "racko.json",
     "title": "Racko",
     "from": "examples/Racko.html",
-    "unsupported": [
-      "getDict",
-      "getDict2",
-      "heapLength",
-      "listen",
-      "media",
-      "myclick",
-      "nthturtle",
-      "pitch",
-      "pop",
-      "push",
-      "setDict2",
-      "setturtlename2",
-      "turtlecount",
-      "turtlename",
-      "turtleshell",
-      "xturtle"
-    ]
+    "unsupported": ["getDict2", "listen", "media", "myclick", "pitch", "setDict2", "turtleshell"]
   },
   {
     "file": "rainbowconnection.json",
@@ -664,18 +527,7 @@
     "file": "rhythm-circle.json",
     "title": "Rhythm circle",
     "from": "examples/rhythm-circle.html",
-    "unsupported": [
-      "input",
-      "inputvalue",
-      "listen",
-      "media",
-      "myclick",
-      "plus",
-      "turtlename",
-      "turtleshell",
-      "xturtle",
-      "yturtle"
-    ]
+    "unsupported": ["input", "inputvalue", "listen", "media", "myclick", "turtleshell"]
   },
   {
     "file": "rhythm-test.json",
@@ -687,16 +539,7 @@
     "file": "rock-paper-scissors.json",
     "title": "Rock paper scissors",
     "from": "examples/rock-paper-scissors.html",
-    "unsupported": [
-      "audiofile",
-      "customsample",
-      "listen",
-      "media",
-      "myclick",
-      "setturtle",
-      "turtlename",
-      "turtleshell"
-    ]
+    "unsupported": ["audiofile", "customsample", "listen", "media", "myclick", "turtleshell"]
   },
   {
     "file": "romanian-folk-song.json",
@@ -720,7 +563,7 @@
     "file": "scale-degree.json",
     "title": "Scale degree",
     "from": "examples/scale-degree.html",
-    "unsupported": ["plus"]
+    "unsupported": []
   },
   {
     "file": "scale-degree-improv.json",
@@ -732,13 +575,13 @@
     "file": "scales.json",
     "title": "Scales",
     "from": "examples/scales.html",
-    "unsupported": ["plus", "setkey2"]
+    "unsupported": ["setkey2"]
   },
   {
     "file": "scales-with-fifths.json",
     "title": "Scales with fifths",
     "from": "examples/scales-with-fifths.html",
-    "unsupported": ["heapLength", "pop", "push", "setkey2"]
+    "unsupported": ["setkey2"]
   },
   {
     "file": "shlomit.json",
@@ -762,18 +605,7 @@
     "file": "silly-canons.json",
     "title": "Silly canons",
     "from": "examples/silly-canons.html",
-    "unsupported": [
-      "heap",
-      "heapLength",
-      "listen",
-      "media",
-      "myclick",
-      "pop",
-      "push",
-      "show",
-      "turtlename",
-      "turtleshell"
-    ]
+    "unsupported": ["listen", "media", "myclick", "show", "turtleshell"]
   },
   {
     "file": "simple-crab-canon.json",
@@ -785,17 +617,7 @@
     "file": "snoopy-invaders.json",
     "title": "Snoopy invaders",
     "from": "examples/snoopy-invaders.html",
-    "unsupported": [
-      "keyboard",
-      "listen",
-      "media",
-      "nthturtle",
-      "turtlecount",
-      "turtlename",
-      "turtleshell",
-      "xturtle",
-      "yturtle"
-    ]
+    "unsupported": ["keyboard", "listen", "media", "turtleshell"]
   },
   {
     "file": "spiralaterals.json",
@@ -808,9 +630,6 @@
       "listen",
       "media",
       "myclick",
-      "pop",
-      "push",
-      "turtlename",
       "turtleshell"
     ]
   },
@@ -818,13 +637,13 @@
     "file": "step-pitch-and-note-values.json",
     "title": "Step pitch and note values",
     "from": "examples/step-pitch-and-note-values.html",
-    "unsupported": ["plus"]
+    "unsupported": []
   },
   {
     "file": "stereo-panning-test.json",
     "title": "Stereo panning test",
     "from": "examples/stereo-panning-test.html",
-    "unsupported": ["increment"]
+    "unsupported": []
   },
   { "file": "stocks.json", "title": "Stocks", "from": "examples/stocks.html", "unsupported": [] },
   { "file": "swing.json", "title": "Swing", "from": "examples/swing.html", "unsupported": [] },
@@ -844,22 +663,13 @@
     "file": "test-suite.json",
     "title": "Test suite",
     "from": "examples/test-suite.html",
-    "unsupported": [
-      "emptyHeap",
-      "getred",
-      "notecounter",
-      "osctime",
-      "plus",
-      "push",
-      "saveHeap",
-      "showHeap"
-    ]
+    "unsupported": ["getred", "notecounter", "osctime"]
   },
   {
     "file": "tonality-square.json",
     "title": "Tonality square",
     "from": "examples/tonality-square.html",
-    "unsupported": ["grid", "mousebutton", "mousex", "mousey", "plus", "show"]
+    "unsupported": ["grid", "mousebutton", "mousex", "mousey", "show"]
   },
   {
     "file": "triads.json",
@@ -871,13 +681,13 @@
     "file": "turtle-a.json",
     "title": "Turtle Blocks: A",
     "from": "TurtleDocs/examples/a.tb",
-    "unsupported": ["turtleshell", "xturtle", "yturtle"]
+    "unsupported": ["turtleshell"]
   },
   {
     "file": "turtle-actions-and-args.json",
     "title": "Turtle Blocks: Actions and args",
     "from": "TurtleDocs/examples/actions-and-args.html",
-    "unsupported": ["emptyHeap", "indexHeap", "plus", "push"]
+    "unsupported": []
   },
   {
     "file": "turtle-bezier.json",
@@ -1363,7 +1173,7 @@
     "file": "turtle-dice.json",
     "title": "Turtle Blocks: Dice",
     "from": "TurtleDocs/examples/dice.tb",
-    "unsupported": ["incrementOne", "show"]
+    "unsupported": ["show"]
   },
   {
     "file": "turtle-dragon-curve.json",
@@ -1375,13 +1185,13 @@
     "file": "turtle-expected-value.json",
     "title": "Turtle Blocks: Expected value",
     "from": "TurtleDocs/examples/expected-value.tb",
-    "unsupported": ["emptyHeap", "heapLength", "indexHeap", "plus", "push", "show", "showHeap"]
+    "unsupported": ["show"]
   },
   {
     "file": "turtle-factors.json",
     "title": "Turtle Blocks: Factors",
     "from": "TurtleDocs/examples/factors.tb",
-    "unsupported": ["emptyHeap", "heapLength", "increment", "indexHeap", "plus", "push", "showHeap"]
+    "unsupported": []
   },
   {
     "file": "turtle-flashingspirals.json",
@@ -1537,18 +1347,7 @@
     "file": "turtle-graphics-random-fill.json",
     "title": "Turtle Blocks: Graphics random fill",
     "from": "TurtleDocs/examples/graphics-random-fill.html",
-    "unsupported": [
-      "emptyHeap",
-      "indexHeap",
-      "listen",
-      "media",
-      "myclick",
-      "push",
-      "random",
-      "show",
-      "turtlename",
-      "turtleshell"
-    ]
+    "unsupported": ["listen", "media", "myclick", "random", "show", "turtleshell"]
   },
   {
     "file": "turtle-graphics-random-squares.json",
@@ -1668,29 +1467,19 @@
     "file": "turtle-tree.json",
     "title": "Turtle Blocks: Tree",
     "from": "TurtleDocs/examples/tree.tb",
-    "unsupported": ["plus"]
+    "unsupported": []
   },
   {
     "file": "turtle-triangle-paint.json",
     "title": "Turtle Blocks: Triangle paint",
     "from": "TurtleDocs/examples/triangle-paint.html",
-    "unsupported": [
-      "beginfill",
-      "clamp",
-      "endfill",
-      "fillscreen",
-      "mousebutton",
-      "mousex",
-      "mousey",
-      "pop",
-      "push"
-    ]
+    "unsupported": ["beginfill", "endfill", "fillscreen", "mousebutton", "mousex", "mousey"]
   },
   {
     "file": "turtle-triangles.json",
     "title": "Turtle Blocks: Triangles",
     "from": "TurtleDocs/examples/triangles.tb",
-    "unsupported": ["plus"]
+    "unsupported": []
   },
   {
     "file": "twinkle-twinkle.json",
@@ -1702,7 +1491,7 @@
     "file": "twinkle-twinkle-with-pythagorean-tuning.json",
     "title": "Twinkle Twinkle with Pythagorean tuning",
     "from": "examples/Twinkle-Twinkle-with-Pythagorean-tuning.html",
-    "unsupported": ["emptyHeap", "heapEmpty", "heapLength", "indexHeap", "pop", "push"]
+    "unsupported": []
   },
   {
     "file": "typing-game.json",
@@ -1715,8 +1504,6 @@
       "listen",
       "media",
       "myclick",
-      "plus",
-      "setturtlename2",
       "show",
       "turtleshell"
     ]

@@ -46,6 +46,11 @@
       "stroke": "#CCCCCC",
       "highlight": "#CCCCCC"
     },
+    "tools.tools": {
+      "fill": "#00FF00",
+      "stroke": "#00CC00",
+      "highlight": "#00CC00"
+    },
     "drums.drum": {
       "fill": "#00FFFF",
       "stroke": "#00CCCC",
@@ -105,6 +110,26 @@
       "fill": "#00FF00",
       "stroke": "#00CC00",
       "highlight": "#00CC00"
+    },
+    "data.heap": {
+      "fill": "#FFFF00",
+      "stroke": "#CCCC00",
+      "highlight": "#CCCC00"
+    },
+    "data.dictionary": {
+      "fill": "#FFFF00",
+      "stroke": "#CCCC00",
+      "highlight": "#CCCC00"
+    },
+    "ensemble.ensemble": {
+      "fill": "#FF29FF",
+      "stroke": "#FF8CFF",
+      "highlight": "#FFB3FF"
+    },
+    "program-blocks.program": {
+      "fill": "#FFFFFF",
+      "stroke": "#CCCCCC",
+      "highlight": "#CCCCCC"
     }
   }
 }

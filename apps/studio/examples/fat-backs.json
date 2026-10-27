@@ -64,14 +64,14 @@
     "b258": { "name": "logic.forever", "inside": { "do": "b237" } },
     "b0": { "name": "logic.start", "inside": { "do": "b1" } },
     "b293": { "name": "logic.get", "slots": { "name": "group" } },
-    "b292": { "name": "v3.plus", "slots": { "arg1": "group-", "arg2": { "block": "b293" } } },
+    "b292": { "name": "logic.plus", "slots": { "left": "group-", "right": { "block": "b293" } } },
     "b290": { "name": "logic.do", "slots": { "name": { "block": "b292" } }, "next": "b14" },
     "b182": { "name": "logic.get", "slots": { "name": "box2" } },
     "b19": { "name": "drums.play-drum", "slots": { "drum": { "block": "b182" } } },
     "b14": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b19" } },
     "b22": { "name": "logic.action", "slots": { "name": "1" }, "inside": { "do": "b290" } },
     "b328": { "name": "logic.get", "slots": { "name": "group" } },
-    "b326": { "name": "v3.plus", "slots": { "arg1": "group-", "arg2": { "block": "b328" } } },
+    "b326": { "name": "logic.plus", "slots": { "left": "group-", "right": { "block": "b328" } } },
     "b325": { "name": "logic.do", "slots": { "name": { "block": "b326" } }, "next": "b28" },
     "b184": { "name": "logic.get", "slots": { "name": "box2" } },
     "b33": { "name": "drums.play-drum", "slots": { "drum": { "block": "b184" } } },
@@ -86,7 +86,7 @@
     "b35": { "name": "music.note", "slots": { "value": "3/16" }, "inside": { "do": "b40" } },
     "b25": { "name": "logic.action", "slots": { "name": "2" }, "inside": { "do": "b325" } },
     "b323": { "name": "logic.get", "slots": { "name": "group" } },
-    "b321": { "name": "v3.plus", "slots": { "arg1": "group-", "arg2": { "block": "b323" } } },
+    "b321": { "name": "logic.plus", "slots": { "left": "group-", "right": { "block": "b323" } } },
     "b320": { "name": "logic.do", "slots": { "name": { "block": "b321" } }, "next": "b45" },
     "b185": { "name": "logic.get", "slots": { "name": "box2" } },
     "b50": { "name": "drums.play-drum", "slots": { "drum": { "block": "b185" } } },
@@ -101,7 +101,7 @@
     "b52": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b57" } },
     "b42": { "name": "logic.action", "slots": { "name": "3" }, "inside": { "do": "b320" } },
     "b318": { "name": "logic.get", "slots": { "name": "group" } },
-    "b316": { "name": "v3.plus", "slots": { "arg1": "group-", "arg2": { "block": "b318" } } },
+    "b316": { "name": "logic.plus", "slots": { "left": "group-", "right": { "block": "b318" } } },
     "b315": { "name": "logic.do", "slots": { "name": { "block": "b316" } }, "next": "b62" },
     "b188": { "name": "logic.get", "slots": { "name": "box2" } },
     "b67": { "name": "drums.play-drum", "slots": { "drum": { "block": "b188" } } },
@@ -116,7 +116,7 @@
     "b69": { "name": "music.note", "slots": { "value": "3/16" }, "inside": { "do": "b74" } },
     "b59": { "name": "logic.action", "slots": { "name": "4" }, "inside": { "do": "b315" } },
     "b313": { "name": "logic.get", "slots": { "name": "group" } },
-    "b311": { "name": "v3.plus", "slots": { "arg1": "group-", "arg2": { "block": "b313" } } },
+    "b311": { "name": "logic.plus", "slots": { "left": "group-", "right": { "block": "b313" } } },
     "b310": { "name": "logic.do", "slots": { "name": { "block": "b311" } }, "next": "b79" },
     "b191": { "name": "logic.get", "slots": { "name": "box2" } },
     "b84": { "name": "drums.play-drum", "slots": { "drum": { "block": "b191" } } },
@@ -139,7 +139,7 @@
     "b93": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b98" } },
     "b76": { "name": "logic.action", "slots": { "name": "5" }, "inside": { "do": "b310" } },
     "b308": { "name": "logic.get", "slots": { "name": "group" } },
-    "b306": { "name": "v3.plus", "slots": { "arg1": "group-", "arg2": { "block": "b308" } } },
+    "b306": { "name": "logic.plus", "slots": { "left": "group-", "right": { "block": "b308" } } },
     "b305": { "name": "logic.do", "slots": { "name": { "block": "b306" } }, "next": "b103" },
     "b192": { "name": "logic.get", "slots": { "name": "box2" } },
     "b108": { "name": "drums.play-drum", "slots": { "drum": { "block": "b192" } } },
@@ -162,7 +162,7 @@
     "b117": { "name": "music.note", "slots": { "value": "1/16" }, "inside": { "do": "b122" } },
     "b100": { "name": "logic.action", "slots": { "name": "6" }, "inside": { "do": "b305" } },
     "b303": { "name": "logic.get", "slots": { "name": "group" } },
-    "b301": { "name": "v3.plus", "slots": { "arg1": "group-", "arg2": { "block": "b303" } } },
+    "b301": { "name": "logic.plus", "slots": { "left": "group-", "right": { "block": "b303" } } },
     "b300": { "name": "logic.do", "slots": { "name": { "block": "b301" } }, "next": "b127" },
     "b195": { "name": "logic.get", "slots": { "name": "box2" } },
     "b132": { "name": "drums.play-drum", "slots": { "drum": { "block": "b195" } } },
@@ -185,7 +185,7 @@
     "b141": { "name": "music.note", "slots": { "value": "1/16" }, "inside": { "do": "b146" } },
     "b124": { "name": "logic.action", "slots": { "name": "7" }, "inside": { "do": "b300" } },
     "b298": { "name": "logic.get", "slots": { "name": "group" } },
-    "b296": { "name": "v3.plus", "slots": { "arg1": "group-", "arg2": { "block": "b298" } } },
+    "b296": { "name": "logic.plus", "slots": { "left": "group-", "right": { "block": "b298" } } },
     "b295": { "name": "logic.do", "slots": { "name": { "block": "b296" } }, "next": "b150" },
     "b198": { "name": "logic.get", "slots": { "name": "box2" } },
     "b155": { "name": "drums.play-drum", "slots": { "drum": { "block": "b198" } } },
@@ -220,22 +220,22 @@
     "b358": { "name": "logic.get", "slots": { "name": "B" } },
     "b335": { "name": "logic.get", "slots": { "name": "A" } },
     "b362": { "name": "logic.get", "slots": { "name": "C" } },
-    "b363": { "name": "v3.plus", "slots": { "arg1": ", ", "arg2": { "block": "b362" } } },
+    "b363": { "name": "logic.plus", "slots": { "left": ", ", "right": { "block": "b362" } } },
     "b361": {
       "name": "logic.plus",
       "slots": { "left": { "block": "b335" }, "right": { "block": "b363" } }
     },
-    "b359": { "name": "v3.plus", "slots": { "arg1": ", ", "arg2": { "block": "b361" } } },
+    "b359": { "name": "logic.plus", "slots": { "left": ", ", "right": { "block": "b361" } } },
     "b357": {
       "name": "logic.plus",
       "slots": { "left": { "block": "b358" }, "right": { "block": "b359" } }
     },
-    "b355": { "name": "v3.plus", "slots": { "arg1": ", ", "arg2": { "block": "b357" } } },
+    "b355": { "name": "logic.plus", "slots": { "left": ", ", "right": { "block": "b357" } } },
     "b353": {
       "name": "logic.plus",
       "slots": { "left": { "block": "b354" }, "right": { "block": "b355" } }
     },
-    "b351": { "name": "v3.plus", "slots": { "arg1": ": ", "arg2": { "block": "b353" } } },
+    "b351": { "name": "logic.plus", "slots": { "left": ": ", "right": { "block": "b353" } } },
     "b349": {
       "name": "logic.plus",
       "slots": { "left": { "block": "b350" }, "right": { "block": "b351" } }
@@ -255,22 +255,22 @@
     "b334": { "name": "logic.get", "slots": { "name": "B" } },
     "b336": { "name": "logic.get", "slots": { "name": "C" } },
     "b348": { "name": "logic.get", "slots": { "name": "B" } },
-    "b346": { "name": "v3.plus", "slots": { "arg1": ", ", "arg2": { "block": "b348" } } },
+    "b346": { "name": "logic.plus", "slots": { "left": ", ", "right": { "block": "b348" } } },
     "b345": {
       "name": "logic.plus",
       "slots": { "left": { "block": "b336" }, "right": { "block": "b346" } }
     },
-    "b343": { "name": "v3.plus", "slots": { "arg1": ", ", "arg2": { "block": "b345" } } },
+    "b343": { "name": "logic.plus", "slots": { "left": ", ", "right": { "block": "b345" } } },
     "b339": {
       "name": "logic.plus",
       "slots": { "left": { "block": "b334" }, "right": { "block": "b343" } }
     },
-    "b341": { "name": "v3.plus", "slots": { "arg1": ", ", "arg2": { "block": "b339" } } },
+    "b341": { "name": "logic.plus", "slots": { "left": ", ", "right": { "block": "b339" } } },
     "b340": {
       "name": "logic.plus",
       "slots": { "left": { "block": "b333" }, "right": { "block": "b341" } }
     },
-    "b338": { "name": "v3.plus", "slots": { "arg1": ": ", "arg2": { "block": "b340" } } },
+    "b338": { "name": "logic.plus", "slots": { "left": ": ", "right": { "block": "b340" } } },
     "b337": {
       "name": "logic.plus",
       "slots": { "left": { "block": "b332" }, "right": { "block": "b338" } }
