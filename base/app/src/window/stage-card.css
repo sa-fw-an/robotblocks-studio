@@ -12,7 +12,11 @@
   background: var(--ui-panel);
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);
-  overflow: hidden;
+}
+
+/* Header tips hang toward the inside of the card, so the card's edge never cuts them off. */
+.rbs-stage-header .rbs-icon-button[data-tip]::after {
+  inset-inline-end: 0;
 }
 
 /* Dragging the header moves the card, so the browser must not scroll the page (08 §13.1). */
@@ -54,6 +58,9 @@
   position: relative;
   aspect-ratio: var(--rbs-stage-ratio);
   overflow: hidden;
+  /* The body, not the card, rounds the stage's bottom corners, so tips can reach past the card. */
+  border-end-start-radius: calc(var(--rbs-radius-panel) - 1px);
+  border-end-end-radius: calc(var(--rbs-radius-panel) - 1px);
 }
 
 .rbs-stage-body[hidden] {
