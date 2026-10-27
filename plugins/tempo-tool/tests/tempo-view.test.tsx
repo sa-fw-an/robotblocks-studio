@@ -1,0 +1,65 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { afterEach, expect, test } from 'vitest';
+import type { FoundBlock } from '../../tools/services';
+import { showTempo } from './show-tempo';
+
+afterEach(cleanup);
+
+const TWO_TEMPO_BLOCKS: FoundBlock[] = [
+  { id: 'b2', block: { name: 'music.master-tempo', slots: { bpm: 120, 'beat-value': '1/4' } } },
+  { id: 'b3', block: { name: 'music.note', slots: { value: '1/4' } } },
+  { id: 'b4', block: { name: 'music.set-tempo', slots: { bpm: 60, 'beat-value': '1/4' } } },
+];
+
+function tempoOf(metronome: string): string {
+  const row = screen.getByRole('group', { name: metronome });
+  return within(row).getByRole<HTMLInputElement>('spinbutton', { name: 'Beats per minute' }).value;
+}
+
+test('each tempo block in the tool block gives one metronome at its tempo', async () => {
+  await showTempo(TWO_TEMPO_BLOCKS);
+
+  expect(tempoOf('Metronome 1')).toBe('120');
+  expect(tempoOf('Metronome 2')).toBe('60');
+});
+
+test('with no tempo blocks there is one metronome at 90', async () => {
+  await showTempo();
+
+  expect(tempoOf('Metronome 1')).toBe('90');
+  expect(screen.queryByRole('group', { name: 'Metronome 2' })).toBeNull();
+});
+
+test('Faster speeds a metronome up by a tenth and marks unsaved work', async () => {
+  const record = await showTempo();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Faster' }));
+
+  expect(tempoOf('Metronome 1')).toBe('99');
+  expect(record.unsavedWork).toEqual([true]);
+});
+
+test('a typed tempo counts when Enter is pressed', async () => {
+  await showTempo();
+  const box = screen.getByRole('spinbutton', { name: 'Beats per minute' });
+
+  fireEvent.change(box, { target: { value: '144' } });
+  fireEvent.keyDown(box, { key: 'Enter' });
+
+  expect(tempoOf('Metronome 1')).toBe('144');
+});
+
+test('"Every tool that writes blocks undoes in one step": Make blocks writes a set-tempo per metronome in one edit step', async () => {
+  const record = await showTempo(TWO_TEMPO_BLOCKS);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  expect(record.applied).toHaveLength(1);
+  expect(record.written).toEqual([
+    [
+      { name: 'music.set-tempo', slots: { bpm: 120, 'beat-value': '1/4' } },
+      { name: 'music.set-tempo', slots: { bpm: 60, 'beat-value': '1/4' } },
+    ],
+  ]);
+});

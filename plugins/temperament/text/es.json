@@ -1,0 +1,36 @@
+{
+  "title": "Temperamento",
+  "description": "Mira y escucha cada paso de un sistema de afinación, con su razón y sus cents, y guárdalo como un bloque poner temperamento.",
+  "temperament": {
+    "label": "temperamento",
+    "help": "Haz clic para abrir la herramienta Temperamento. Pon dentro un bloque poner temperamento para empezar desde su afinación."
+  },
+  "tuning": "Temperamento",
+  "base": "Altura base",
+  "playAll": "Tocar todo",
+  "stop": "Parar",
+  "makeBlocks": "Crear bloques",
+  "circle": "Cada paso del temperamento en un círculo de semitonos iguales",
+  "playStep": "Tocar el paso {number}",
+  "table": {
+    "step": "Paso",
+    "ratio": "Razón",
+    "cents": "Cents",
+    "hertz": "Hercios",
+    "nearest": "Semitono igual más cercano, cents de diferencia"
+  },
+  "temperaments": {
+    "equal": "igual (12 pasos)",
+    "just": "entonación justa",
+    "pythagorean": "pitagórico",
+    "meantone": "mesotónico (de 1/4 de coma, 12 pasos)",
+    "equal-5": "igual (5 pasos)",
+    "equal-7": "igual (7 pasos)",
+    "equal-17": "igual (17 pasos)",
+    "equal-19": "igual (19 pasos)",
+    "equal-31": "igual (31 pasos)"
+  },
+  "steps": {
+    "makeTemperament": "Crear un bloque de temperamento"
+  }
+}

@@ -1,0 +1,10 @@
+import type { PluginInfo } from '@rbs/plugin-api';
+
+export default {
+  name: 'pitch-drum-matrix',
+  version: 1,
+  api: 1,
+  title: 'pitch-drum-matrix.title',
+  description: 'pitch-drum-matrix.description',
+  needs: ['tools', 'music', 'drums', 'sound'],
+} satisfies PluginInfo;

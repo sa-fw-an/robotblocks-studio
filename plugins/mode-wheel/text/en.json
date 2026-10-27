@@ -1,0 +1,35 @@
+{
+  "title": "Mode wheel",
+  "description": "A wheel of the 12 steps of the octave: make your own mode, hear it, and keep it as a define mode block.",
+  "mode-wheel": {
+    "label": "mode wheel",
+    "help": "Click to open the mode wheel. Put a set key block inside to start from its mode."
+  },
+  "wheel": "Steps in the mode",
+  "play": "Play",
+  "stop": "Stop",
+  "rotateLeft": "Turn left",
+  "rotateRight": "Turn right",
+  "invert": "Invert",
+  "clear": "Clear",
+  "undo": "Undo",
+  "name": "Mode name",
+  "makeBlocks": "Make blocks",
+  "custom": "custom",
+  "steps": {
+    "makeMode": "Make a mode"
+  },
+  "modes": {
+    "major": "major",
+    "dorian": "dorian",
+    "phrygian": "phrygian",
+    "lydian": "lydian",
+    "mixolydian": "mixolydian",
+    "natural-minor": "minor",
+    "locrian": "locrian",
+    "major-pentatonic": "major pentatonic",
+    "minor-pentatonic": "minor pentatonic",
+    "whole-tone": "whole tone",
+    "chromatic": "chromatic"
+  }
+}
