@@ -41,7 +41,7 @@ test('image whose bytes this browser lacks stops with "missing file"', async () 
   expect(() => pictureOf(world)).toThrow(new FakeFailure('missingFile'));
 });
 
-test('a headless run loads nothing and gives no picture', async () => {
+test('a headless run gives no picture', async () => {
   const world = await startMedia({ assets: [PICTURE], turtle: TURTLE });
   await world.prepare(true);
 
@@ -169,6 +169,16 @@ test('play sound file books the file on the sound clock at the thread’s run ti
   expect(world.happened.hits).toMatchObject([
     { instrument: 'media.file-a2', at: 1.5, channel: 'media.7' },
   ]);
+});
+
+test('an export straight after opening loads the sound file, so play sound file books it', async () => {
+  const world = await startMedia({ assets: [SOUND] });
+  await world.prepare(true);
+
+  runBlock(playSoundFileBlock, world.ctx, { file: { asset: SOUND.id } });
+
+  expect(world.happened.instruments).toEqual(['media.file-a2']);
+  expect(world.happened.hits).toMatchObject([{ instrument: 'media.file-a2' }]);
 });
 
 test('play sound file with no file plays nothing; with missing bytes it stops', async () => {

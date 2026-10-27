@@ -5,7 +5,7 @@ import type { MediaPicture } from './services';
 
 /** What the media plugin keeps between runs: a URL for each added file's bytes, by asset id. */
 export type MediaState = {
-  // A headless run loads nothing and shows nothing (07 §13.2).
+  // A headless run shows nothing and says nothing (07 §13.2).
   isHeadless: boolean;
   urls: Map<string, string>;
   // Only a run that spoke needs the browser's voice stopped.
