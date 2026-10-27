@@ -6,6 +6,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import lightTheme from '../../base/app/src/themes/light.json' with { type: 'json' };
 import { BUILD_FILE_PATTERNS, MEDIA_FILE } from './checks/build-files.ts';
 import { entryWithoutPlugins } from './checks/entry-without-plugins.ts';
+import { shipPlayerPage } from './checks/one-file-page.ts';
 
 const PLUGIN_MAIN = /\/plugins\/([^/]+)\/main\.ts$/;
 const EXAMPLE_FILE = /\/apps\/studio\/examples\/([^/]+)\.json\?raw$/;
@@ -62,7 +63,7 @@ const offline = VitePWA({
 export default defineConfig({
   // Relative paths, so the app works from any folder on any static host (10 §4).
   base: './',
-  plugins: [react(), offline, entryWithoutPlugins()],
+  plugins: [react(), offline, entryWithoutPlugins(), shipPlayerPage()],
   build: {
     // A small sound would be baked into the plugin's code; as a file it loads only when it is played.
     assetsInlineLimit: (file) => (SOUND_FILE.test(file) ? false : undefined),

@@ -5,5 +5,5 @@
     "resolveJsonModule": true,
     "types": ["vite/client", "vite-plugin-pwa/react", "node"]
   },
-  "include": ["src", "tests", "e2e", "checks", "vite.config.ts"]
+  "include": ["src", "tests", "e2e", "checks", "vite.config.ts", "vite.player.config.ts"]
 }
