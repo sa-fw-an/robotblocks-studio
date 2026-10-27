@@ -64,10 +64,15 @@ export async function startStageWorld(settings: Record<string, PlainValue> = {})
     showBooked: () => {
       for (const booking of bookings.splice(0)) booking.show();
     },
+    // In the app the only headless run is a render, which runs its blocks with the render on.
     playAgain: async (isHeadless = false) => {
-      await contents.run?.prepare?.(api, LIVE_RUN);
+      await contents.run?.prepare?.(api, { isHeadless });
+      render.isOn = isHeadless;
       contents.run?.reset?.(api, { isHeadless });
     },
-    clickStack: () => contents.run?.prepare?.(api, LIVE_RUN),
+    clickStack: async () => {
+      await contents.run?.prepare?.(api, LIVE_RUN);
+      render.isOn = false;
+    },
   };
 }

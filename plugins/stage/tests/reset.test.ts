@@ -96,3 +96,14 @@ test('scroll in a headless run moves only its own edges, not the stage on screen
   await world.clickStack();
   expect(world.service.edges().left).toBe(-600);
 });
+
+test('a live run still draws once a render made while it runs has finished', async () => {
+  const world = await startStageWorld();
+  await world.playAgain(false);
+  await world.playAgain(true);
+
+  world.render.isOn = false;
+  world.service.draw(1, LINE);
+
+  expect(world.bookings.map((booking) => booking.at)).toEqual([1]);
+});
