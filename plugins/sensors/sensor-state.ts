@@ -1,4 +1,4 @@
-import type { PluginApi } from '@rbs/plugin-api';
+import type { EngineApi, PluginApi } from '@rbs/plugin-api';
 import type { StageColor, StagePoint, StagePointerService } from '../stage/services';
 
 /** A question an `ask` block is waiting on, shown in the status bar until it is answered. */
@@ -6,8 +6,6 @@ export type Question = { id: number; text: string };
 
 /** What the sensors know from outside the program: the last key, and the questions asked. */
 export type SensorState = {
-  // A headless run gets the defaults: no key, no pointer, and the answer 0 at once (07 §13.2).
-  isHeadless: boolean;
   lastKey: string;
   // v3's keyboard block reads the key code once, then it goes back to 0.
   keyCode: number;
@@ -17,7 +15,7 @@ export type SensorState = {
   listeners: Set<() => void>;
 };
 
-/** The `sensors` service, for this plugin's own blocks: the outside world, with defaults in a headless run. */
+/** The `sensors` service, for this plugin's own blocks: the outside world, with defaults in a headless render. */
 export type SensorsService = {
   lastKey(): string;
   takeKeyCode(): number;
@@ -66,27 +64,33 @@ export function dropQuestions(state: SensorState): void {
   changed(state);
 }
 
-function ask(state: SensorState, text: string): number {
+function ask(state: SensorState, text: string, isRendering: boolean): number {
   const id = state.nextQuestionId;
   state.nextQuestionId += 1;
-  // v3's answer before any is 0, so a headless run's sums still work.
-  if (state.isHeadless) state.answers.set(id, '0');
+  // v3's answer before any is 0, so a headless render's sums still work.
+  if (isRendering) state.answers.set(id, '0');
   else state.questions = [...state.questions, { id, text }];
   changed(state);
   return id;
 }
 
-function makeService(state: SensorState, pointer: StagePointerService): SensorsService {
+// A headless render gets the defaults: no key, no pointer, and the answer 0 at once.
+// Asked at each use, so a render never changes what a live run reads (07 §13.2).
+function makeService(
+  state: SensorState,
+  pointer: StagePointerService,
+  engine: Pick<EngineApi, 'isRendering'>,
+): SensorsService {
   return {
-    lastKey: () => (state.isHeadless ? '' : state.lastKey),
+    lastKey: () => (engine.isRendering() ? '' : state.lastKey),
     takeKeyCode: () => {
-      const keyCode = state.isHeadless ? 0 : state.keyCode;
+      const keyCode = engine.isRendering() ? 0 : state.keyCode;
       state.keyCode = 0;
       return keyCode;
     },
-    pointer: () => (state.isHeadless ? undefined : pointer.read()),
-    colorAt: (at) => (state.isHeadless ? undefined : pointer.colorAt(at)),
-    ask: (text) => ask(state, text),
+    pointer: () => (engine.isRendering() ? undefined : pointer.read()),
+    colorAt: (at) => (engine.isRendering() ? undefined : pointer.colorAt(at)),
+    ask: (text) => ask(state, text, engine.isRendering()),
     answerOf: (questionId) => state.answers.get(questionId),
   };
 }
@@ -94,7 +98,6 @@ function makeService(state: SensorState, pointer: StagePointerService): SensorsS
 /** Makes the sensors' state and gives the `sensors` service. Call it once, in `start`. */
 export function startSensorState(api: PluginApi): SensorState {
   const state: SensorState = {
-    isHeadless: false,
     lastKey: '',
     keyCode: 0,
     questions: [],
@@ -104,6 +107,6 @@ export function startSensorState(api: PluginApi): SensorState {
   };
   states.set(api, state);
   const pointer = api.services.get<StagePointerService>('stage.pointer');
-  api.services.provide('sensors', makeService(state, pointer));
+  api.services.provide('sensors', makeService(state, pointer, api.engine));
   return state;
 }

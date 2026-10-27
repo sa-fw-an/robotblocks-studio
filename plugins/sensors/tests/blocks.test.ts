@@ -122,6 +122,7 @@ test('"Headless renders: sensors give defaults": no key, no pointer, and the ans
   await world.pressKey('a');
   world.stage.pointer = { at: { x: 5, y: 5 }, isDown: true };
   await world.prepare(true);
+  world.render.isOn = true;
 
   runBlock(askBlock, world.ctx, { question: 'Name?' });
 
@@ -130,4 +131,15 @@ test('"Headless renders: sensors give defaults": no key, no pointer, and the ans
   expect(runBlock(mouseXBlock, world.ctx)).toBe(0);
   expect(runBlock(pixelColorBlock, world.ctx)).toBe(0);
   expect(runBlock(answerBlock, world.ctx)).toBe(0);
+});
+
+test('a live run still reads the key and the pointer while a render gets ready', async () => {
+  const world = await startBlocks();
+  await world.pressKey('a');
+  world.stage.pointer = { at: { x: 5, y: 5 }, isDown: true };
+
+  await world.prepare(true);
+
+  expect(runBlock(keyBlock, world.ctx)).toBe('a');
+  expect(runBlock(mouseXBlock, world.ctx)).toBe(5);
 });
