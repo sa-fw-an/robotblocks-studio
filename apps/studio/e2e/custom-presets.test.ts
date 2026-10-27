@@ -26,7 +26,12 @@ const SPANISH = {
 type Words = typeof ENGLISH;
 
 async function closeDialogs(page: Page): Promise<void> {
-  while ((await page.getByRole('dialog').count()) > 0) await page.keyboard.press('Escape');
+  const dialogs = page.getByRole('dialog');
+  while ((await dialogs.count()) > 0) {
+    // Safari doesn't focus a clicked radio, so the top dialog gets focus first, for its Escape.
+    await dialogs.last().getByRole('button').first().focus();
+    await page.keyboard.press('Escape');
+  }
 }
 
 async function openSettingsSection(page: Page, words: Words, section: string): Promise<Locator> {
