@@ -55,7 +55,7 @@ export function oneFilePage(): Plugin {
   };
 }
 
-/** Ships the play-only page, built first, beside index.html, so the service worker keeps it for offline export. */
+/** Ships the play-only page, built first, in its own folder, so the service worker keeps it after its first use, not in the shell. */
 export function shipPlayerPage(): Plugin {
   let page = '';
   return {
@@ -65,7 +65,7 @@ export function shipPlayerPage(): Plugin {
       page = readFileSync(PLAYER_PAGE_FILE, 'utf8');
     },
     generateBundle() {
-      this.emitFile({ type: 'asset', fileName: 'player.html', source: page });
+      this.emitFile({ type: 'asset', fileName: 'assets/player/player.html', source: page });
     },
   };
 }
