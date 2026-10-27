@@ -23,6 +23,13 @@ const twoStacks = makeToyProject(
   ],
 );
 
+// Layouts never read user settings, so these keep nothing.
+const NO_USER_SETTINGS = {
+  read: () => ({}),
+  subscribe: () => () => undefined,
+  change: () => Promise.resolve(),
+};
+
 // An editor whose text measuring writes down every text it measures.
 async function makeCountingEditor(): Promise<{
   world: ToyWorld;
@@ -51,6 +58,7 @@ async function makeCountingEditor(): Promise<{
         storedAssetHashes: () => Promise.resolve(new Set()),
         reportProblems: () => undefined,
       }),
+      userSettings: NO_USER_SETTINGS,
     },
     makeEditorState({
       messages: world.kernel.messages,

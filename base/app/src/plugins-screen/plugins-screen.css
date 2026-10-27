@@ -142,6 +142,12 @@
   gap: var(--rbs-gap);
 }
 
+/* The question sits tight above its cards, so the banner takes little of the window. */
+.rbs-welcome > p {
+  margin: 0;
+}
+
+/* The preset cards share the row evenly and Skip stays small, so four cards keep the welcome short. */
 .rbs-welcome-choices {
   display: flex;
   flex-wrap: wrap;
@@ -154,9 +160,20 @@
   flex-direction: column;
   align-items: start;
   min-height: var(--rbs-touch);
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 0.75rem;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);
   background: var(--ui-panel);
+  text-align: start;
   cursor: pointer;
+}
+
+.rbs-welcome-choices button:has(.rbs-preset-about) {
+  flex: 1 1 10rem;
+}
+
+/* Each card's line is small, so four cards stay one short row on a laptop. */
+.rbs-welcome-choices .rbs-preset-about {
+  font-size: 0.8125rem;
+  line-height: 1.3;
 }

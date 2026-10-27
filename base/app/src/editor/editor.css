@@ -259,6 +259,37 @@
   color: var(--ui-text);
 }
 
+/* The "Save to My Blocks" form: its name box on one line, then Save and Cancel (08 §9).
+   It sits on the starting side, clear of the stage card on the other side. */
+.rbs-my-block-form {
+  inset-inline: 12px auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.rbs-my-block-form input {
+  flex: 1 1 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font: inherit;
+}
+
+.rbs-my-block-form button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font: inherit;
+}
+
 .rbs-block:focus-visible {
   outline: 3px solid var(--ui-focus);
   outline-offset: 2px;

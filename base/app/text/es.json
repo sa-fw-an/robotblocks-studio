@@ -246,7 +246,7 @@
       "saveTitle": "Guardar como perfil",
       "openTitle": "Abrir perfil",
       "close": "Cerrar",
-      "saveIntro": "Guarda los complementos activos como un archivo de perfil que puedes compartir con tu clase.",
+      "saveIntro": "Guarda los complementos activos y tus ajustes como un archivo de perfil que puedes compartir con tu clase. El tema y el idioma siguen siendo de cada persona.",
       "nameLabel": "Nombre del perfil",
       "save": "Guardar perfil",
       "untitled": "Mi perfil",
@@ -467,6 +467,14 @@
       "needsYesNo": "Esto necesita sí o no, pero recibió {value}.",
       "runningBlock": "No se puede quitar un bloque que se está ejecutando.",
       "tooManyEdits": "Este programa se cambió a sí mismo demasiadas veces."
+    },
+    "myBlocks": {
+      "title": "Mis bloques",
+      "saveTitle": "Guardar en Mis bloques",
+      "nameLabel": "Nombre",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "needs": "necesita el complemento {plugin}"
     }
   },
   "plugins": {

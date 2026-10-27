@@ -8,7 +8,7 @@ import { fillWords } from './language-files';
 
 /** What Settings › Project needs to save and open teachers' presets. The join builds it, since a preset rebuilds the app (03 §11.5). */
 export type PresetActions = {
-  /** The preset file's text for the plugins that are on now, named `name`. */
+  /** The preset file's text for the plugins that are on now and the user's settings, named `name`. */
   save(name: string): string;
   /** Reads a preset file's text: its name, and a way to switch to it. Throws if it isn't a preset file. */
   open(text: string): { name: string; switchTo: () => void };

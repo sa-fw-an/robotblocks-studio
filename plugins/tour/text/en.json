@@ -1,0 +1,17 @@
+{
+  "title": "Guided tour",
+  "description": "A short tour of the window for your first visit, and again whenever you like.",
+  "start": "Start the guided tour",
+  "stepCount": "Step {number} of {count}",
+  "back": "Back",
+  "skip": "Skip tour",
+  "next": "Next",
+  "done": "Done",
+  "steps": {
+    "palettes": "These are the palettes. Each one holds blocks: drag a block out, or press Enter on it.",
+    "workspace": "This is the workspace. Snap blocks together here to make your program.",
+    "play": "Press Play to run your program, and Stop to end it.",
+    "stage": "The stage shows what your program draws and moves.",
+    "settings": "Settings holds your projects, the look and size of the window, and the plugins. You can start this tour again from the button beside it."
+  }
+}

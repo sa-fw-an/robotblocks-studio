@@ -5,6 +5,7 @@ import { makeEditorView, makeFindText } from '../src/index';
 import { makeBlockEditor, makeEditorState } from '../src/editor/block-editor';
 import { drawBlocksPicture } from '../src/export/blocks-picture';
 import { makeFragments } from '../src/editor/fragments';
+import { makeMemorySettings } from './editor-mount';
 import { TOY_TEXT, makeToyProject, makeToyWorld } from './editor-test-base';
 
 // start { step 10, say "a < b & c" } and, beside it, if { } else { stop } with "+" in its slot.
@@ -50,6 +51,7 @@ async function layoutsOf() {
         storedAssetHashes: () => Promise.resolve(new Set()),
         reportProblems: () => undefined,
       }),
+      userSettings: makeMemorySettings(),
     },
     makeEditorState({
       messages: world.kernel.messages,

@@ -58,7 +58,7 @@ export type { ToolStore } from './tools/tool-store';
 export type { AppWindowProps } from './window/AppWindow';
 export type { PresetActions } from './window/PresetForms';
 export type { ExampleProject } from './window/ExamplesList';
-export { readBaseSettings } from './window/base-settings';
+export { listBaseSettings, readBaseSettings } from './window/base-settings';
 export { showDueVisuals } from './window/due-visuals';
 export { settingValue, storedValue } from './window/setting-value';
 export type { BaseSettingValues } from './window/base-settings';

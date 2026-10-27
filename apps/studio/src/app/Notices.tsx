@@ -17,6 +17,7 @@ import { readPresetChoice } from '../presets/preset-choice';
 import { DEFAULT_PRESET_ID } from '../presets/shipped-presets';
 import type { AppParts } from './AppRoot';
 import { listPresetCards } from './PluginsDialog';
+import { answerWelcome } from './welcome-answer';
 
 const CATALOG_INFOS = catalog.map((entry) => entry.info);
 
@@ -52,9 +53,9 @@ function WelcomeNotice({ parts, findText }: NoticeProps): ReactNode {
     <Welcome
       presets={listPresetCards(findText)}
       findText={findText}
-      choose={parts.pluginSet.choosePreset}
+      choose={(presetId) => void answerWelcome(parts.pluginSet, presetId)}
       skip={() => {
-        parts.pluginSet.choosePreset(DEFAULT_PRESET_ID);
+        void parts.pluginSet.choosePreset(DEFAULT_PRESET_ID);
       }}
     />
   );

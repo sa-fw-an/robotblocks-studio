@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import type { PaletteGroup, PaletteLook } from '../palette-list';
 import { blockColorVariables } from '../themes/theme';
 import type { BlockEditor } from './block-editor';
+import { MY_BLOCKS_KEY, myBlockKey, MyBlockRow } from './my-block-rows';
+import type { MyBlock } from './my-blocks';
 import { PaletteBlock } from './palette-blocks';
 import { pressTreeKey, useRovingRow } from './tree-keys';
 import type { ToggleRow } from './tree-keys';
@@ -23,6 +25,13 @@ export function isPaletteKey(key: string): boolean {
 
 function blockKey(palette: PaletteLook, fullName: string): string {
   return `block:${palette.fullName}/${fullName}`;
+}
+
+// My Blocks come last, under their own heading, once there is one (08 §5, §9).
+function listMyBlockKeys(myBlocks: readonly MyBlock[], openKeys: string[]): string[] {
+  if (myBlocks.length === 0) return [];
+  if (!openKeys.includes(MY_BLOCKS_KEY)) return [MY_BLOCKS_KEY];
+  return [MY_BLOCKS_KEY, ...myBlocks.map((_myBlock, index) => myBlockKey(index))];
 }
 
 // Every row the tree draws now, in reading order: rows inside a closed row are not drawn.
@@ -80,6 +89,7 @@ type PaletteTreeProps = {
   editor: BlockEditor;
   openKeys: string[];
   toggle: ToggleRow;
+  myBlocks: readonly MyBlock[];
 };
 
 type RowsParts = PaletteTreeProps & { tabKey: string | undefined };
@@ -131,10 +141,43 @@ function groupRows(parts: RowsParts, group: PaletteGroup) {
   return [row, ...group.palettes.flatMap((palette) => paletteRows(parts, palette))];
 }
 
-/** The palettes as a tree: each plugin opens to its palettes, each palette opens to its blocks (08 §5, 09 §3.3). */
+// The My Blocks heading, then the saved stacks when it is open.
+function myBlockRows(parts: RowsParts) {
+  const { editor, myBlocks, openKeys, tabKey } = parts;
+  if (myBlocks.length === 0) return [];
+  const isOpen = openKeys.includes(MY_BLOCKS_KEY);
+  const row = (
+    <OpeningRow
+      key={MY_BLOCKS_KEY}
+      rowKey={MY_BLOCKS_KEY}
+      level={1}
+      words={editor.findText('editor.myBlocks.title')}
+      isOpen={isOpen}
+      tabKey={tabKey}
+      toggle={parts.toggle}
+    />
+  );
+  if (!isOpen) return [row];
+  const blocks = myBlocks.map((myBlock, index) => (
+    <MyBlockRow
+      key={myBlockKey(index)}
+      editor={editor}
+      myBlock={myBlock}
+      index={index}
+      isTabStop={myBlockKey(index) === tabKey}
+    />
+  ));
+  return [row, ...blocks];
+}
+
+/** The palettes as a tree: each plugin opens to its palettes, each palette opens to its blocks; My Blocks last (08 §5, §9, 09 §3.3). */
 export function PaletteTree(props: PaletteTreeProps) {
-  const { editor, openKeys, toggle } = props;
-  const roving = useRovingRow(listShownKeys(editor.palettes, openKeys));
+  const { editor, openKeys, toggle, myBlocks } = props;
+  const shownKeys = [
+    ...listShownKeys(editor.palettes, openKeys),
+    ...listMyBlockKeys(myBlocks, openKeys),
+  ];
+  const roving = useRovingRow(shownKeys);
   const parts = { ...props, tabKey: roving.tabKey };
   return (
     <ul
@@ -147,6 +190,7 @@ export function PaletteTree(props: PaletteTreeProps) {
       onFocus={roving.noticeFocus}
     >
       {editor.palettes.flatMap((group) => groupRows(parts, group))}
+      {myBlockRows(parts)}
     </ul>
   );
 }

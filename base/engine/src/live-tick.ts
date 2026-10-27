@@ -1,10 +1,11 @@
 import { sendRunMessage } from './engine-state';
-import { freezeAtRunTime, horizonRunTime, LOOK_AHEAD_SECONDS } from './live-run';
+import { dueRunTime, freezeAtRunTime, horizonRunTime, LOOK_AHEAD_SECONDS } from './live-run';
 import type { LiveRun } from './live-run';
 import { runThread } from './run-thread';
 import { nextThread } from './scheduler';
 import { isListening } from './stack-lookup';
 import type { Thread } from './thread';
+import { showDueDrawings } from './visual-queue';
 
 const TICK_BUDGET_MILLISECONDS = 8; // 06 §9, not final
 
@@ -56,10 +57,14 @@ function runSlowStep(live: LiveRun, slowSeconds: number): void {
 }
 
 // Finish once nothing is left to run or listen for, and the last booked moment is heard (06 §3).
+// Heard means out of the speakers, so the last drawing is due too (07 §5).
 export function finishIfDone(live: LiveRun): void {
   const { state } = live;
   if (live.status === 'stopped' || state.threads.size > 0 || isListening(state)) return;
-  if (live.runClock.now() < state.latestTime + live.offset) return;
+  const heardAt = state.latestTime + live.offset + live.runClock.outputDelay();
+  if (live.runClock.now() < heardAt) return;
+  // Shown now, not on the next screen frame, so "finished" never comes before the picture.
+  showDueDrawings(live.visuals, dueRunTime(live));
   live.status = 'stopped';
   live.parts.timer.stop();
   sendRunMessage(state, 'run.finished', {}, { runTime: state.latestTime });
