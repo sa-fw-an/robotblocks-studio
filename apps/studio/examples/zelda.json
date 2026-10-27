@@ -10,7 +10,8 @@
     { "name": "stage", "version": 1 },
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "media", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -42,10 +43,10 @@
     { "top": "b861", "x": 1139, "y": 905 }
   ],
   "blocks": {
-    "b940": { "name": "v3.media", "slots": { "value": "" } },
+    "b940": { "name": "media.image" },
     "b938": {
-      "name": "v3.turtleshell",
-      "slots": { "arg1": 100, "arg2": { "block": "b940" } },
+      "name": "media.costume",
+      "slots": { "size": 100, "picture": { "block": "b940" } },
       "next": "b912"
     },
     "b912": { "name": "turtle.pen-up", "next": "b916" },
@@ -81,10 +82,10 @@
     "b16": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b13" } },
     "b25": { "name": "logic.repeat", "slots": { "times": 4 }, "inside": { "do": "b16" } },
     "b27": { "name": "logic.action", "slots": { "name": "left1" }, "inside": { "do": "b25" } },
-    "b936": { "name": "v3.media", "slots": { "value": "" } },
+    "b936": { "name": "media.image" },
     "b934": {
-      "name": "v3.turtleshell",
-      "slots": { "arg1": 100, "arg2": { "block": "b936" } },
+      "name": "media.costume",
+      "slots": { "size": 100, "picture": { "block": "b936" } },
       "next": "b911"
     },
     "b911": { "name": "turtle.pen-up", "next": "b913" },

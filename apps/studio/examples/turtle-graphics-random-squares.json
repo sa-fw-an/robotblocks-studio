@@ -49,16 +49,10 @@
       "slots": { "degrees": { "block": "b6" } },
       "next": "b11"
     },
-    "b11": { "name": "v3.beginfill", "next": "b9" },
     "b1": { "name": "turtle.forward", "slots": { "steps": 100 }, "next": "b3" },
     "b3": { "name": "turtle.right", "slots": { "degrees": 90 } },
-    "b9": {
-      "name": "logic.repeat",
-      "slots": { "times": 4 },
-      "inside": { "do": "b1" },
-      "next": "b12"
-    },
-    "b12": { "name": "v3.endfill" },
+    "b9": { "name": "logic.repeat", "slots": { "times": 4 }, "inside": { "do": "b1" } },
+    "b11": { "name": "turtle.fill", "inside": { "do": "b9" } },
     "b13": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b5" } }
   }
 }

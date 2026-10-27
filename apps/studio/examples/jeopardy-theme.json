@@ -10,7 +10,8 @@
     { "name": "stage", "version": 1 },
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "media", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -28,10 +29,10 @@
     { "top": "b592", "x": 383, "y": -61 }
   ],
   "blocks": {
-    "b586": { "name": "v3.media", "slots": { "value": "" } },
+    "b586": { "name": "media.image" },
     "b587": {
-      "name": "v3.show",
-      "slots": { "arg1": 679, "arg2": { "block": "b586" } },
+      "name": "media.show",
+      "slots": { "size": 679, "what": { "block": "b586" } },
       "next": "b590"
     },
     "b590": { "name": "music.on-every-beat", "slots": { "action": "click" }, "next": "b580" },

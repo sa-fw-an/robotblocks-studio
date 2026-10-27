@@ -10,7 +10,8 @@
     { "name": "stage", "version": 1 },
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "sensors", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -43,8 +44,8 @@
       "slots": { "value": "Choose Your Starting Pitch as a Letter" },
       "next": "b167"
     },
-    "b167": { "name": "v3.input", "slots": { "arg1": "Input a value" }, "next": "b1" },
-    "b169": { "name": "v3.inputvalue", "slots": { "value": "D" } },
+    "b167": { "name": "sensors.ask", "slots": { "question": "Input a value" }, "next": "b1" },
+    "b169": { "name": "sensors.answer" },
     "b138": { "name": "music.pitch-as", "slots": { "pitch": { "block": "b169" }, "as": "hertz" } },
     "b1": {
       "name": "logic.set",
@@ -183,7 +184,7 @@
     "b234": { "name": "logic.get", "slots": { "name": "box1" } },
     "b233": { "name": "v3.push", "slots": { "arg1": { "block": "b234" } } },
     "b89": { "name": "logic.action", "slots": { "name": "down" }, "inside": { "do": "b92" } },
-    "b3": { "name": "v3.keyboard", "slots": { "value": 0 } },
+    "b3": { "name": "sensors.key-code" },
     "b2": { "name": "logic.to-letter", "slots": { "value": { "block": "b3" } } },
     "b14": { "name": "logic.broadcast", "slots": { "name": "left" } },
     "b5": {
@@ -244,7 +245,7 @@
     "b114": { "name": "logic.forever", "inside": { "do": "b4" } },
     "b115": { "name": "logic.start", "slots": { "name": "Keyboard" }, "inside": { "do": "b114" } },
     "b135": { "name": "logic.get", "slots": { "name": "box1" } },
-    "b260": { "name": "v3.inputvalue", "slots": { "value": "D" } },
+    "b260": { "name": "sensors.answer" },
     "b133": { "name": "music.pitch-as", "slots": { "pitch": { "block": "b260" }, "as": "hertz" } },
     "b137": {
       "name": "logic.divide",

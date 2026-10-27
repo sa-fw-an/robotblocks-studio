@@ -10,7 +10,8 @@
     { "name": "stage", "version": 1 },
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "media", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -29,10 +30,10 @@
     },
     "b14": { "name": "turtle.clear", "next": "b7" },
     "b7": { "name": "turtle.set-pen-size", "slots": { "size": 1 }, "next": "b91" },
-    "b93": { "name": "v3.media", "slots": { "value": "" } },
+    "b93": { "name": "media.image" },
     "b91": {
-      "name": "v3.turtleshell",
-      "slots": { "arg1": 55, "arg2": { "block": "b93" } },
+      "name": "media.costume",
+      "slots": { "size": 55, "picture": { "block": "b93" } },
       "next": "b25"
     },
     "b25": { "name": "turtle.pen-up", "next": "b69" },

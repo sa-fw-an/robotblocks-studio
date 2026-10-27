@@ -3,13 +3,15 @@ import { readExampleFile, readExampleList, runExample } from './example-base';
 import type { ExampleRun } from './example-base';
 
 // Examples that fail a block we do have, because it acts differently from v3's (listed in the change report).
-const KNOWN_GAPS: Record<string, string> = {
+const KNOWN_GAPS: Record<string, string[]> = {
   // v3's plus joins words worked out while running; ours adds only numbers.
-  'fifths-and-sixths.json': 'logic.plus',
+  'fifths-and-sixths.json': ['logic.plus'],
   // It plays the drum "box", which v3 swaps for its default drum.
-  'on-beat.json': 'drums.play-drum',
+  'on-beat.json': ['drums.play-drum'],
   // v3's plain "do" passes on the inputs of the action call around it; ours starts with none.
-  'turtle-tree.json': 'logic.input',
+  'turtle-tree.json': ['logic.input'],
+  // It needs a key press and a typed answer; a headless run reads key code 0 and the answer 0, which v3 skips.
+  '5-limit-lattice.json': ['logic.to-letter', 'music.hertz'],
 };
 const PLACEHOLDER_PREFIX = 'v3.';
 // The biggest examples, like a dragon curve of thousands of lines, take a few seconds to run.
@@ -87,7 +89,8 @@ test.each(examples)('$title fails no block, apart from blocks we lack', async ({
 
   const unexpected = failures.filter(
     (failure) =>
-      !failure.blockName.startsWith(PLACEHOLDER_PREFIX) && failure.blockName !== KNOWN_GAPS[file],
+      !failure.blockName.startsWith(PLACEHOLDER_PREFIX) &&
+      !(KNOWN_GAPS[file] ?? []).includes(failure.blockName),
   );
   expect(unexpected).toEqual([]);
 });

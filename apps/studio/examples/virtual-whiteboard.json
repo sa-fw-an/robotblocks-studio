@@ -10,7 +10,9 @@
     { "name": "stage", "version": 1 },
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "sensors", "version": 1 },
+    { "name": "media", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -19,16 +21,16 @@
   "blocks": {
     "b24": { "name": "turtle.pen-up", "next": "b15" },
     "b16": { "name": "v3.grid", "slots": { "value": "grand staff" } },
-    "b15": { "name": "logic.print", "slots": { "value": { "block": "b16" } }, "next": "b27" },
+    "b15": { "name": "v3.print", "slots": { "arg1": { "block": "b16" } }, "next": "b27" },
     "b27": { "name": "turtle.set-pen-size", "slots": { "size": 25 }, "next": "b1" },
     "b33": {
       "name": "music.set-pitch-number-offset",
       "slots": { "pitch": { "name": "E", "octave": 5 } },
       "next": "b14"
     },
-    "b21": { "name": "v3.mousebutton", "slots": { "value": false } },
+    "b21": { "name": "sensors.mouse-down" },
     "b22": { "name": "turtle.pen-down", "next": "b4" },
-    "b13": { "name": "v3.mousey", "slots": { "value": 84.5 } },
+    "b13": { "name": "sensors.mouse-y" },
     "b12": { "name": "music.y-to-pitch", "slots": { "y": { "block": "b13" } } },
     "b9": { "name": "music.pitch", "slots": { "pitch": { "block": "b12" } }, "next": "b42" },
     "b42": { "name": "turtle.set-shade", "slots": { "shade": 0 }, "next": "b40" },
@@ -43,15 +45,15 @@
       "slots": { "pitch": { "block": "b32" }, "as": "letter-class" }
     },
     "b29": {
-      "name": "v3.show",
-      "slots": { "arg1": 12, "arg2": { "block": "b31" } },
+      "name": "media.show",
+      "slots": { "size": 12, "what": { "block": "b31" } },
       "next": "b36"
     },
     "b36": { "name": "turtle.set-hue", "slots": { "hue": 100 } },
     "b4": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b9" } },
     "b23": { "name": "turtle.pen-up", "next": "b17" },
-    "b19": { "name": "v3.mousex", "slots": { "value": -374 } },
-    "b18": { "name": "v3.mousey", "slots": { "value": 282.5 } },
+    "b19": { "name": "sensors.mouse-x" },
+    "b18": { "name": "sensors.mouse-y" },
     "b17": {
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b19" }, "y": { "block": "b18" } }

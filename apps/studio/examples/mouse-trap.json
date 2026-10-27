@@ -11,12 +11,15 @@
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 },
-    { "name": "drums", "version": 1 }
+    { "name": "drums", "version": 1 },
+    { "name": "sensors", "version": 1 },
+    { "name": "media", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
   "assets": [],
   "stacks": [
+    { "top": "b18w", "x": 344, "y": 1012 },
     { "top": "b0", "x": 330, "y": 844 },
     { "top": "b13", "x": 233, "y": 119 },
     { "top": "b40w", "x": 1587, "y": 367 },
@@ -25,13 +28,18 @@
     { "top": "b30", "x": 1574, "y": 544 },
     { "top": "b43", "x": 1249, "y": 118 },
     { "top": "b68", "x": 664, "y": 290 },
+    { "top": "b74w", "x": 711, "y": 677 },
     { "top": "b73", "x": 697, "y": 414 }
   ],
   "blocks": {
     "b23": { "name": "turtle.pen-up", "next": "b24" },
-    "b24": { "name": "turtle.set-xy", "slots": { "x": 0, "y": -100 }, "next": "b18" },
-    "b20": { "name": "v3.myclick", "slots": { "value": "clickMr. Mouse" } },
-    "b18": { "name": "v3.listen", "slots": { "arg1": { "block": "b20" }, "arg2": "play sol" } },
+    "b24": { "name": "turtle.set-xy", "slots": { "x": 0, "y": -100 } },
+    "b18w": {
+      "name": "sensors.when-turtle-clicked",
+      "slots": { "turtle": "Mr. Mouse" },
+      "inside": { "do": "b18d" }
+    },
+    "b18d": { "name": "logic.do", "slots": { "name": "play sol", "inputs": [] } },
     "b0": { "name": "logic.start", "slots": { "name": "Mr. Mouse" }, "inside": { "do": "b23" } },
     "b9": {
       "name": "music.pitch",
@@ -72,10 +80,10 @@
       "inside": { "do": "b37" }
     },
     "b13": { "name": "logic.action", "slots": { "name": "play sol" }, "inside": { "do": "b1" } },
-    "b101": { "name": "v3.media", "slots": { "value": "" } },
+    "b101": { "name": "media.image" },
     "b99": {
-      "name": "v3.turtleshell",
-      "slots": { "arg1": 150, "arg2": { "block": "b101" } },
+      "name": "media.costume",
+      "slots": { "size": 150, "picture": { "block": "b101" } },
       "next": "b39"
     },
     "b39": { "name": "logic.do", "slots": { "name": "sol reset" } },
@@ -139,14 +147,14 @@
     },
     "b103": { "name": "turtle.pen-up", "next": "b104" },
     "b104": { "name": "turtle.set-xy", "slots": { "x": 200, "y": 0 }, "next": "b95" },
-    "b97": { "name": "v3.media", "slots": { "value": "" } },
-    "b95": {
-      "name": "v3.turtleshell",
-      "slots": { "arg1": 55, "arg2": { "block": "b97" } },
-      "next": "b74"
+    "b97": { "name": "media.image" },
+    "b95": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b97" } } },
+    "b74w": {
+      "name": "sensors.when-turtle-clicked",
+      "slots": { "turtle": "start button" },
+      "inside": { "do": "b74d" }
     },
-    "b78": { "name": "v3.myclick", "slots": { "value": "clickstart button" } },
-    "b74": { "name": "v3.listen", "slots": { "arg1": { "block": "b78" }, "arg2": "start action" } },
+    "b74d": { "name": "logic.do", "slots": { "name": "start action", "inputs": [] } },
     "b73": {
       "name": "logic.start",
       "slots": { "name": "start button" },

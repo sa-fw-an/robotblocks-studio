@@ -11,7 +11,8 @@
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 },
-    { "name": "drums", "version": 1 }
+    { "name": "drums", "version": 1 },
+    { "name": "sensors", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -24,8 +25,8 @@
   "blocks": {
     "b101": { "name": "turtle.pen-up", "next": "b47" },
     "b47": { "name": "logic.do", "slots": { "name": "hide" }, "next": "b49" },
-    "b35": { "name": "v3.mousex", "slots": { "value": -1047 } },
-    "b36": { "name": "v3.mousey", "slots": { "value": 629.5 } },
+    "b35": { "name": "sensors.mouse-x" },
+    "b36": { "name": "sensors.mouse-y" },
     "b100": {
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b35" }, "y": { "block": "b36" } },

@@ -10,16 +10,20 @@
     { "name": "stage", "version": 1 },
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "sensors", "version": 1 },
+    { "name": "media", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
   "assets": [],
   "stacks": [
+    { "top": "b131w", "x": 209, "y": 876 },
     { "top": "b0", "x": 195, "y": 360 },
     { "top": "b34", "x": 194, "y": 555 },
     { "top": "b58", "x": 197, "y": 455 },
     { "top": "b69", "x": 380, "y": 616 },
+    { "top": "b37w", "x": 229, "y": 811 },
     { "top": "b73", "x": 201, "y": 642 },
     { "top": "b80", "x": 403, "y": 706 },
     { "top": "b134", "x": 183, "y": 710 },
@@ -46,14 +50,14 @@
     },
     "b5r": { "name": "logic.round-down", "slots": { "value": { "block": "b47" } } },
     "b62": { "name": "turtle.set-xy", "slots": { "x": -600, "y": 0 }, "next": "b127" },
-    "b129": { "name": "v3.media", "slots": { "value": "" } },
-    "b127": {
-      "name": "v3.turtleshell",
-      "slots": { "arg1": 55, "arg2": { "block": "b129" } },
-      "next": "b131"
+    "b129": { "name": "media.image" },
+    "b127": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b129" } } },
+    "b131w": {
+      "name": "sensors.when-turtle-clicked",
+      "slots": { "turtle": "" },
+      "inside": { "do": "b131d" }
     },
-    "b133": { "name": "v3.myclick", "slots": { "value": "click1713408573598" } },
-    "b131": { "name": "v3.listen", "slots": { "arg1": { "block": "b133" }, "arg2": "play all" } },
+    "b131d": { "name": "logic.do", "slots": { "name": "play all", "inputs": [] } },
     "b0": { "name": "logic.start", "inside": { "do": "b2" } },
     "b29": { "name": "music.pitch-as", "slots": { "pitch": "do", "as": "hertz" } },
     "b41": { "name": "v3.turtlename", "slots": { "value": 5 } },
@@ -108,8 +112,8 @@
       "slots": { "value": "Choose how many equal divisions of the octave you would like." },
       "next": "b42"
     },
-    "b42": { "name": "v3.input", "slots": { "arg1": "Input a value" }, "next": "b46" },
-    "b44": { "name": "v3.inputvalue", "slots": { "value": 5 } },
+    "b42": { "name": "sensors.ask", "slots": { "question": "Input a value" }, "next": "b46" },
+    "b44": { "name": "sensors.answer" },
     "b46": {
       "name": "logic.set",
       "slots": { "value": { "block": "b44" }, "name": "box2" },
@@ -141,9 +145,13 @@
     "b77": { "name": "logic.wait", "slots": { "seconds": 0.5 }, "next": "b18" },
     "b19": { "name": "logic.get", "slots": { "name": "box1" } },
     "b65": { "name": "logic.round-down", "slots": { "value": { "block": "b19" } } },
-    "b67": { "name": "turtle.pen-up", "next": "b37" },
-    "b39": { "name": "v3.myclick", "slots": { "value": "click1713414139382" } },
-    "b37": { "name": "v3.listen", "slots": { "arg1": { "block": "b39" }, "arg2": "play" } },
+    "b67": { "name": "turtle.pen-up" },
+    "b37w": {
+      "name": "sensors.when-turtle-clicked",
+      "slots": { "turtle": "" },
+      "inside": { "do": "b37d" }
+    },
+    "b37d": { "name": "logic.do", "slots": { "name": "play", "inputs": [] } },
     "b18": {
       "name": "v3.setturtle",
       "slots": { "arg1": { "block": "b65" } },

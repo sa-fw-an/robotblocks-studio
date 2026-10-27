@@ -11,7 +11,9 @@
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 },
-    { "name": "drums", "version": 1 }
+    { "name": "drums", "version": 1 },
+    { "name": "sensors", "version": 1 },
+    { "name": "media", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -19,6 +21,7 @@
   "stacks": [
     { "top": "b0", "x": 1524, "y": 202 },
     { "top": "b13", "x": 219, "y": 509 },
+    { "top": "b51w", "x": 1302, "y": 577 },
     { "top": "b23", "x": 1288, "y": 473 },
     { "top": "b30", "x": 147, "y": 662 },
     { "top": "b33", "x": 237, "y": 819 },
@@ -47,10 +50,10 @@
     "b161": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 200 }, "next": "b183" },
     "b183": { "name": "turtle.set-heading", "slots": { "degrees": 90 }, "next": "b165" },
     "b165": { "name": "turtle.pen-down", "next": "b140" },
-    "b142": { "name": "v3.media", "slots": { "value": "" } },
+    "b142": { "name": "media.image" },
     "b140": {
-      "name": "v3.turtleshell",
-      "slots": { "arg1": 110, "arg2": { "block": "b142" } },
+      "name": "media.costume",
+      "slots": { "size": 110, "picture": { "block": "b142" } },
       "next": "b41"
     },
     "b41": { "name": "logic.set", "slots": { "value": 0, "name": "box1" }, "next": "b182" },
@@ -85,14 +88,14 @@
     "b61": {
       "name": "logic.set",
       "slots": { "name": { "block": "b63" }, "value": 0 },
-      "next": "b51"
-    },
-    "b53": { "name": "v3.myclick", "slots": { "value": "click11" } },
-    "b51": {
-      "name": "v3.listen",
-      "slots": { "arg1": { "block": "b53" }, "arg2": "change" },
       "next": "b113"
     },
+    "b51w": {
+      "name": "sensors.when-turtle-clicked",
+      "slots": { "turtle": "" },
+      "inside": { "do": "b51d" }
+    },
+    "b51d": { "name": "logic.do", "slots": { "name": "change", "inputs": [] } },
     "b113": { "name": "logic.do", "slots": { "name": "change" }, "next": "b81" },
     "b81": { "name": "turtle.pen-up", "next": "b16" },
     "b19": { "name": "v3.xturtle", "slots": { "arg1": "Mr. Mouse" } },
@@ -126,10 +129,10 @@
     "b65": { "name": "v3.turtlename", "slots": { "value": 4 } },
     "b64": { "name": "logic.get", "slots": { "name": { "block": "b65" } } },
     "b66": { "name": "logic.equal", "slots": { "left": { "block": "b64" }, "right": 0 } },
-    "b59": { "name": "v3.media", "slots": { "value": "" } },
-    "b57": { "name": "v3.turtleshell", "slots": { "arg1": 55, "arg2": { "block": "b59" } } },
-    "b71": { "name": "v3.media", "slots": { "value": "" } },
-    "b69": { "name": "v3.turtleshell", "slots": { "arg1": 55, "arg2": { "block": "b71" } } },
+    "b59": { "name": "media.image" },
+    "b57": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b59" } } },
+    "b71": { "name": "media.image" },
+    "b69": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b71" } } },
     "b68": {
       "name": "logic.if-else",
       "slots": { "test": { "block": "b66" } },
@@ -201,8 +204,8 @@
       "slots": { "value": "Input a number between 1 and 12" },
       "next": "b146"
     },
-    "b146": { "name": "v3.input", "slots": { "arg1": "1 to 12" }, "next": "b149" },
-    "b148": { "name": "v3.inputvalue", "slots": { "value": 12 } },
+    "b146": { "name": "sensors.ask", "slots": { "question": "1 to 12" }, "next": "b149" },
+    "b148": { "name": "sensors.answer" },
     "b153": { "name": "logic.mod", "slots": { "left": { "block": "b148" }, "right": 12 } },
     "b149": {
       "name": "logic.set",

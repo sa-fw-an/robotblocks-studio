@@ -11,7 +11,8 @@
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 },
-    { "name": "drums", "version": 1 }
+    { "name": "drums", "version": 1 },
+    { "name": "sensors", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -55,7 +56,7 @@
     "b0": { "name": "logic.start", "inside": { "do": "b58" } },
     "b20": { "name": "turtle.pen-up", "next": "b22" },
     "b22": { "name": "turtle.forward", "slots": { "steps": 15 }, "next": "b29" },
-    "b16": { "name": "v3.getcolorpixel", "slots": { "value": 10 } },
+    "b16": { "name": "sensors.pixel-color" },
     "b29": {
       "name": "logic.set",
       "slots": { "value": { "block": "b16" }, "name": "box1" },
@@ -64,7 +65,7 @@
     "b24": { "name": "turtle.back", "slots": { "steps": 15 }, "next": "b21" },
     "b21": { "name": "turtle.pen-down" },
     "b17": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b20" } },
-    "b2": { "name": "v3.mousebutton", "slots": { "value": false } },
+    "b2": { "name": "sensors.mouse-down" },
     "b10": { "name": "turtle.left", "slots": { "degrees": 10 }, "next": "b6" },
     "b6": { "name": "turtle.forward", "slots": { "steps": 10 } },
     "b3": { "name": "turtle.right", "slots": { "degrees": 10 }, "next": "b12" },
