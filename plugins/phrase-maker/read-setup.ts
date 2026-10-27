@@ -1,0 +1,117 @@
+import {
+  addFractions,
+  divideFractions,
+  fractionFromNumber,
+  isPlainObject,
+  makeFraction,
+  multiplyFractions,
+  readFraction,
+} from '@rbs/plugin-api';
+import type { BlockId, Fraction, Project, ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
+import type { Grid, GridColumn, GridRow } from './grid';
+
+// v3's Phrase Maker block starts with ti, la, sol, mi and re 4, a snare drum, six 1/4 notes and a 1/2 note.
+const DEFAULT_PITCHES = ['ti', 'la', 'sol', 'mi', 're'];
+const DEFAULT_OCTAVE = 4;
+const DEFAULT_DRUM = 'snare';
+const DEFAULT_RHYTHMS = [
+  { count: 6, value: makeFraction(1, 4) },
+  { count: 1, value: makeFraction(1, 2) },
+];
+
+/** What the blocks in the tool block's mouth set up: the rows, and the note value of each column. */
+type Setup = { rows: GridRow[]; values: Fraction[] };
+
+// A slot holds plain data or a plugged block. Plugged blocks are skipped: working them out needs a run (04 §11.4).
+function readNoteValue(slot: ProjectSlotValue | undefined): Fraction | undefined {
+  const value = typeof slot === 'number' ? fractionFromNumber(slot) : undefined;
+  const fraction = typeof slot === 'string' ? readFraction(slot) : value;
+  return fraction !== undefined && fraction.top > 0 ? fraction : undefined;
+}
+
+function readCount(slot: ProjectSlotValue | undefined): number {
+  return typeof slot === 'number' && Number.isInteger(slot) && slot > 0 ? slot : 0;
+}
+
+// A pitch slot saves `{ name, octave }`; anything else, like a plugged block, is skipped.
+function readPitch(slot: ProjectSlotValue | undefined): GridRow | undefined {
+  if (!isPlainObject(slot) || !('name' in slot) || !('octave' in slot)) return undefined;
+  const { name, octave } = slot;
+  if (typeof name !== 'string' || typeof octave !== 'number') return undefined;
+  return { kind: 'pitch', pitch: { name, octave } };
+}
+
+function readRow(block: ProjectBlock, hasDrums: boolean): GridRow | undefined {
+  const { pitch, hz, drum } = block.slots ?? {};
+  if (block.name === 'music.pitch') return readPitch(pitch);
+  if (block.name === 'music.hertz' && typeof hz === 'number') return { kind: 'hertz', hertz: hz };
+  if (block.name === 'drums.play-drum' && hasDrums && typeof drum === 'string') {
+    return { kind: 'drum', drum };
+  }
+  return undefined;
+}
+
+function repeatValue(count: number, value: Fraction | undefined): Fraction[] {
+  return value === undefined ? [] : Array.from({ length: count }, () => value);
+}
+
+// A tuplet fits the notes inside into its own value, each keeping its share, as the music plugin plays it (07 §6.2).
+function fitIntoValue(values: Fraction[], total: Fraction | undefined): Fraction[] {
+  if (total === undefined || values.length === 0) return [];
+  const inside = values.reduce(addFractions);
+  return values.map((value) => multiplyFractions(value, divideFractions(total, inside)));
+}
+
+function readValues(project: Project, block: ProjectBlock): Fraction[] {
+  const slots = block.slots ?? {};
+  const value = readNoteValue(slots.value);
+  if (block.name === 'music.rhythm') return repeatValue(readCount(slots.count), value);
+  if (block.name === 'music.simple-tuplet') {
+    const count = readCount(slots.count);
+    return fitIntoValue(repeatValue(count, makeFraction(1, 1)), value);
+  }
+  if (block.name === 'music.tuplet') {
+    const inside = readChain(project, block.inside?.do, false);
+    return fitIntoValue(inside.values, value);
+  }
+  return [];
+}
+
+function readChain(project: Project, first: BlockId | undefined, hasDrums: boolean): Setup {
+  const setup: Setup = { rows: [], values: [] };
+  let id = first;
+  while (id !== undefined) {
+    const block = project.blocks[id];
+    if (block === undefined) break;
+    const row = readRow(block, hasDrums);
+    if (row !== undefined) setup.rows.push(row);
+    setup.values.push(...readValues(project, block));
+    id = block.next;
+  }
+  return setup;
+}
+
+function defaultRows(hasDrums: boolean): GridRow[] {
+  const rows: GridRow[] = DEFAULT_PITCHES.map((name) => ({
+    kind: 'pitch',
+    pitch: { name, octave: DEFAULT_OCTAVE },
+  }));
+  return hasDrums ? [...rows, { kind: 'drum', drum: DEFAULT_DRUM }] : rows;
+}
+
+/** Builds the empty grid from the blocks in the tool block's mouth, as v3 does; v3's defaults fill what they leave out. */
+export function readSetup(
+  project: Project,
+  toolBlock: BlockId | undefined,
+  hasDrums: boolean,
+): Grid {
+  const top = toolBlock === undefined ? undefined : project.blocks[toolBlock];
+  const setup = readChain(project, top?.inside?.do, hasDrums);
+  const rows = setup.rows.length > 0 ? setup.rows : defaultRows(hasDrums);
+  const values =
+    setup.values.length > 0
+      ? setup.values
+      : DEFAULT_RHYTHMS.flatMap((rhythm) => repeatValue(rhythm.count, rhythm.value));
+  const columns: GridColumn[] = values.map((value) => ({ value, marked: [] }));
+  return { rows, columns };
+}

@@ -1,0 +1,98 @@
+{
+  "palettes": {
+    "heap": "Obo",
+    "dictionary": "Akwụkwọ ọkọwa okwu"
+  },
+  "push": {
+    "label": "kwaa",
+    "slots": {
+      "value": "uru"
+    }
+  },
+  "pop": {
+    "label": "pop"
+  },
+  "index": {
+    "label": "ndeksi obo",
+    "slots": {
+      "index": "ndeksi"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "ndeksi",
+      "value": "uru"
+    }
+  },
+  "length": {
+    "label": "obo ogologo"
+  },
+  "is-empty": {
+    "label": "ekpokwasị efu?"
+  },
+  "empty": {
+    "label": "efu kpokọtara"
+  },
+  "reverse": {
+    "label": "tụgharịa kpokọtara"
+  },
+  "heap": {
+    "label": "obo"
+  },
+  "show-heap": {
+    "label": "show kpokọtara"
+  },
+  "save-heap": {
+    "label": "ịzọpụta kpokọtara",
+    "slots": {
+      "file": "faịlụ"
+    }
+  },
+  "set-heap": {
+    "label": "setịpụụrụ obo",
+    "slots": {
+      "heap": "obo"
+    }
+  },
+  "set": {
+    "label": "setịpụrụ uru",
+    "slots": {
+      "name": "aha",
+      "key": "ntughe",
+      "value": "uru"
+    }
+  },
+  "get": {
+    "label": "nweta uru",
+    "slots": {
+      "name": "aha",
+      "key": "ntughe"
+    }
+  },
+  "dictionary": {
+    "label": "akwụkwọ ọkọwa okwu",
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "show-dictionary": {
+    "label": "gosi akwụkwọ ọkọwa okwu",
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "save-dictionary": {
+    "label": "chekwaa ọkọwa okwu",
+    "slots": {
+      "name": "aha",
+      "file": "faịlụ"
+    }
+  },
+  "set-dictionary": {
+    "label": "tọọ ọkọwa okwu",
+    "slots": {
+      "name": "aha",
+      "dictionary": "akwụkwọ ọkọwa okwu"
+    }
+  }
+}

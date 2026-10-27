@@ -1,0 +1,35 @@
+{
+  "title": "صانع الإيقاع",
+  "description": "مساطر طبول تقسمها إلى إيقاعات، ثم تحفظها ككتل طبل وإيقاع.",
+  "rhythm-maker": {
+    "label": "صانع الإيقاع",
+    "help": "انقر لفتح صانع الإيقاع. كل كتلة ضبط طبل بداخله تصنع مسطرة بطول كتل الإيقاع التي بداخلها."
+  },
+  "tool": {
+    "rulers": "المساطر",
+    "playAll": "تشغيل الكل",
+    "stop": "إيقاف",
+    "playRuler": "تشغيل {drum}",
+    "stopRuler": "إيقاف {drum}",
+    "saveRhythms": "حفظ الإيقاعات",
+    "saveDrumMachine": "حفظ آلة الطبول",
+    "undo": "تراجع",
+    "clear": "مسح",
+    "mode": "النقر على قطعة",
+    "split": "يقسمها",
+    "join": "يدمجها",
+    "rest": "يسكتها",
+    "tap": "ينقر إيقاعًا",
+    "parts": "الأجزاء",
+    "cell": "{drum}، القطعة {number}، {value}",
+    "restCell": "{drum}، القطعة {number}، {value}، سكتة",
+    "tapNow": "انقر على القطعة الآن.",
+    "rhythmName": "إيقاع",
+    "drumAction": "إجراء {drum}",
+    "saved": "حُفظت ككتل."
+  },
+  "steps": {
+    "saveRhythms": "حفظ الإيقاعات",
+    "saveDrumMachine": "حفظ آلة الطبول"
+  }
+}

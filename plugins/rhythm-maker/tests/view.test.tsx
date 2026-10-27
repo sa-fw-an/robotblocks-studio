@@ -1,0 +1,128 @@
+// @vitest-environment happy-dom
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import type { ToolWindow } from '@rbs/plugin-api';
+import { afterEach, expect, test, vi } from 'vitest';
+import { RhythmMakerView } from '../tools/rhythm-maker-view';
+import { startRhythmMaker } from './start-rhythm-maker';
+
+// At the preview's 90 quarter notes a minute, a whole note lasts 8/3 seconds.
+const WHOLE_NOTE_MS = 8000 / 3;
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
+
+async function showRhythmMaker() {
+  const started = await startRhythmMaker();
+  const unsavedWork: boolean[] = [];
+  const toolWindow: ToolWindow = {
+    openedFrom: undefined,
+    mode: 'floating',
+    saved: undefined,
+    save: () => undefined,
+    setUnsavedWork: (hasUnsavedWork) => unsavedWork.push(hasUnsavedWork),
+    close: () => undefined,
+  };
+  render(<RhythmMakerView api={started.api} toolWindow={toolWindow} />);
+  return { ...started, unsavedWork };
+}
+
+function piece(name: string): HTMLElement {
+  return screen.getByRole('button', { name });
+}
+
+function pieceNames(): (string | null)[] {
+  return screen
+    .getAllByRole('button', { name: /^snare, piece/ })
+    .map((button) => button.getAttribute('aria-label'));
+}
+
+test('in Split mode a click cuts a piece in 2, or in as many parts as the number box says', async () => {
+  await showRhythmMaker();
+
+  fireEvent.click(piece('snare, piece 1, 1'));
+  fireEvent.change(screen.getByRole('spinbutton', { name: 'Parts' }), { target: { value: '3' } });
+  fireEvent.click(piece('snare, piece 2, 1/2'));
+
+  expect(pieceNames()).toEqual([
+    'snare, piece 1, 1/2',
+    'snare, piece 2, 1/6',
+    'snare, piece 3, 1/6',
+    'snare, piece 4, 1/6',
+  ]);
+});
+
+test('Rest silences a piece, Join ties it to the next, and Undo takes each change back', async () => {
+  await showRhythmMaker();
+  expect(screen.getByRole('button', { name: 'Undo' }).hasAttribute('disabled')).toBe(true);
+
+  fireEvent.click(piece('snare, piece 1, 1'));
+  fireEvent.click(screen.getByRole('radio', { name: 'Rest' }));
+  fireEvent.click(piece('snare, piece 2, 1/2'));
+  expect(pieceNames()).toEqual(['snare, piece 1, 1/2', 'snare, piece 2, 1/2, rest']);
+  fireEvent.click(screen.getByRole('radio', { name: 'Join' }));
+  fireEvent.click(piece('snare, piece 1, 1/2'));
+  expect(pieceNames()).toEqual(['snare, piece 1, 1']);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+  expect(pieceNames()).toEqual(['snare, piece 1, 1/2', 'snare, piece 2, 1/2, rest']);
+});
+
+test('Save drum machine applies one edit step for every ruler, then the window has no unsaved work', async () => {
+  const { asked, unsavedWork } = await showRhythmMaker();
+
+  fireEvent.click(piece('kick, piece 1, 1'));
+  fireEvent.click(screen.getByRole('button', { name: 'Save drum machine' }));
+
+  expect(asked.applied).toHaveLength(1);
+  const actions = asked.applied[0]?.changes.filter((change) => change.kind === 'addStack');
+  expect(actions).toHaveLength(2);
+  expect(unsavedWork).toEqual([true, false]);
+  expect(asked.announced).toEqual(['Saved as blocks.']);
+});
+
+test('Play all plays every ruler from the start, rests stay silent, and the button turns back into Play all', async () => {
+  const { asked } = await showRhythmMaker();
+  fireEvent.click(piece('kick, piece 1, 1'));
+  fireEvent.click(screen.getByRole('radio', { name: 'Rest' }));
+  fireEvent.click(piece('kick, piece 2, 1/2'));
+  vi.useFakeTimers();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play all' }));
+  act(() => {
+    vi.advanceTimersByTime(WHOLE_NOTE_MS * 2);
+  });
+
+  expect(asked.hits.map((hit) => hit.instrument)).toEqual(['drums.snare', 'drums.kick']);
+  expect(screen.getByRole('button', { name: 'Play all' })).toBeTruthy();
+});
+
+test('Tap counts in four hits, then splits the piece where the taps fell', async () => {
+  const { asked } = await showRhythmMaker();
+  vi.useFakeTimers();
+  const now = vi.spyOn(performance, 'now');
+  fireEvent.click(screen.getByRole('radio', { name: 'Tap' }));
+
+  fireEvent.click(piece('snare, piece 1, 1'));
+  now.mockReturnValue(0);
+  act(() => {
+    vi.advanceTimersByTime(WHOLE_NOTE_MS);
+  });
+  expect(asked.hits).toHaveLength(4);
+  expect(screen.getByRole('status').textContent).toBe('Tap the piece now.');
+  for (const quarters of [1, 2]) {
+    now.mockReturnValue((WHOLE_NOTE_MS * quarters) / 4);
+    fireEvent.click(piece('snare, piece 1, 1'));
+  }
+  act(() => {
+    vi.advanceTimersByTime(WHOLE_NOTE_MS);
+  });
+
+  expect(pieceNames()).toEqual([
+    'snare, piece 1, 1/4',
+    'snare, piece 2, 1/4',
+    'snare, piece 3, 1/2',
+  ]);
+});

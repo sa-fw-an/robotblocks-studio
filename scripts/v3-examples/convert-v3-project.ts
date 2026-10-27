@@ -29,7 +29,17 @@ export type ConvertedProject = {
 };
 
 // The plugins in the order they load, each after the plugins it needs, with today's versions.
-const PLUGIN_ORDER = ['logic', 'stage', 'turtle', 'sound', 'music', 'drums'];
+const PLUGIN_ORDER = [
+  'logic',
+  'stage',
+  'turtle',
+  'sound',
+  'music',
+  'drums',
+  'data',
+  'ensemble',
+  'program-blocks',
+];
 const PLUGIN_VERSIONS: Record<string, number> = { music: 2 };
 const PLUGIN_NEEDS: Record<string, string[]> = {
   turtle: ['stage'],

@@ -89,7 +89,7 @@
   "do": {
     "label": "hacer",
     "slots": { "name": "nombre", "inputs": "entrada" },
-    "help": "Ejecuta la acción con este nombre y le da estas entradas."
+    "help": "Ejecuta la acción con este nombre y le da estas entradas. Sin entradas, dentro de una acción, pasa las entradas de esa acción."
   },
   "calc": {
     "label": "calcular",
@@ -139,7 +139,7 @@
   "plus": {
     "label": "+",
     "slots": { "left": "izquierda", "right": "derecha" },
-    "help": "Suma dos números. Las fracciones quedan exactas."
+    "help": "Suma dos números. Las fracciones quedan exactas. Si un lado es una palabra, los une: 'nota ' + 4 es 'nota 4'."
   },
   "minus": {
     "label": "−",

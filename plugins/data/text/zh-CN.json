@@ -1,0 +1,98 @@
+{
+  "palettes": {
+    "heap": "堆积",
+    "dictionary": "字典"
+  },
+  "push": {
+    "label": "存入堆疊",
+    "slots": {
+      "value": "值"
+    }
+  },
+  "pop": {
+    "label": "取出堆疊"
+  },
+  "index": {
+    "label": "堆索引",
+    "slots": {
+      "index": "索引"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "索引",
+      "value": "值"
+    }
+  },
+  "length": {
+    "label": "堆长度"
+  },
+  "is-empty": {
+    "label": "堆是否为空？"
+  },
+  "empty": {
+    "label": "清除堆疊"
+  },
+  "reverse": {
+    "label": "反转堆"
+  },
+  "heap": {
+    "label": "堆积"
+  },
+  "show-heap": {
+    "label": "顯示堆疊"
+  },
+  "save-heap": {
+    "label": "保存堆",
+    "slots": {
+      "file": "文件"
+    }
+  },
+  "set-heap": {
+    "label": "设置堆",
+    "slots": {
+      "heap": "堆积"
+    }
+  },
+  "set": {
+    "label": "设置值",
+    "slots": {
+      "name": "名称",
+      "key": "调",
+      "value": "值"
+    }
+  },
+  "get": {
+    "label": "获取值",
+    "slots": {
+      "name": "名称",
+      "key": "调"
+    }
+  },
+  "dictionary": {
+    "label": "字典",
+    "slots": {
+      "name": "名称"
+    }
+  },
+  "show-dictionary": {
+    "label": "显示字典",
+    "slots": {
+      "name": "名称"
+    }
+  },
+  "save-dictionary": {
+    "label": "保存字典",
+    "slots": {
+      "name": "名称",
+      "file": "文件"
+    }
+  },
+  "set-dictionary": {
+    "label": "设置字典",
+    "slots": {
+      "name": "名称",
+      "dictionary": "字典"
+    }
+  }
+}

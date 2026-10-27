@@ -1,0 +1,24 @@
+{
+  "title": "প্রোগ্রাম",
+  "palettes": {
+    "program": "প্রোগ্রাম"
+  },
+  "make-block": {
+    "label": "ব্লক করা",
+    "slots": {
+      "name": "নাম",
+      "inputs": "ইনপুট"
+    }
+  },
+  "connect-block": {
+    "options": {
+      "next": "নীচে"
+    }
+  },
+  "move-block": {
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  }
+}

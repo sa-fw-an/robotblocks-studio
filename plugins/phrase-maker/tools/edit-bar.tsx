@@ -1,0 +1,97 @@
+import { fractionToText } from '@rbs/plugin-api';
+import type { ReactNode } from 'react';
+import {
+  addColumnAfter,
+  canSplit,
+  joinWithNext,
+  removeColumn,
+  removeRow,
+  splitColumn,
+} from '../grid';
+import type { Grid } from '../grid';
+import { rowLabel } from '../export-grid';
+import { fillWords } from './fill-words';
+import type { Selection } from './grid-table';
+
+type EditBarProps = {
+  grid: Grid;
+  selection: Selection;
+  words: (key: string) => string;
+  onChange: (grid: Grid, selection: Selection) => void;
+};
+
+type EditButton = { key: string; isOff: boolean; makeGrid: () => Grid };
+
+function columnButtons(grid: Grid, index: number): EditButton[] {
+  return [
+    {
+      key: 'splitTwo',
+      isOff: !canSplit(grid, index, 2),
+      makeGrid: () => splitColumn(grid, index, 2),
+    },
+    {
+      key: 'splitThree',
+      isOff: !canSplit(grid, index, 3),
+      makeGrid: () => splitColumn(grid, index, 3),
+    },
+    {
+      key: 'join',
+      isOff: index >= grid.columns.length - 1,
+      makeGrid: () => joinWithNext(grid, index),
+    },
+    { key: 'addColumn', isOff: false, makeGrid: () => addColumnAfter(grid, index) },
+    {
+      key: 'removeColumn',
+      isOff: grid.columns.length <= 1,
+      makeGrid: () => removeColumn(grid, index),
+    },
+  ];
+}
+
+function rowButtons(grid: Grid, index: number): EditButton[] {
+  return [
+    { key: 'removeRow', isOff: grid.rows.length <= 1, makeGrid: () => removeRow(grid, index) },
+  ];
+}
+
+function heading(props: EditBarProps, kind: 'row' | 'column', index: number): string {
+  const { grid, words } = props;
+  const column = grid.columns[index];
+  if (kind === 'column' && column !== undefined) {
+    return fillWords(words('columnActions'), {
+      number: index + 1,
+      value: fractionToText(column.value),
+    });
+  }
+  const row = grid.rows[index];
+  return fillWords(words('rowActions'), {
+    row: row === undefined ? '' : rowLabel(row, words('hertz')),
+  });
+}
+
+/** The actions for the picked row or column, like v3's pie menus: split, join, add and remove. */
+export function EditBar(props: EditBarProps): ReactNode {
+  const { selection } = props;
+  if (selection === undefined) return null;
+  const { kind, index } = selection;
+  const buttons =
+    kind === 'column' ? columnButtons(props.grid, index) : rowButtons(props.grid, index);
+  const title = heading(props, kind, index);
+  return (
+    <div className="phrase-maker-bar" role="group" aria-label={title}>
+      <span className="phrase-maker-bar-title">{title}</span>
+      {buttons.map((button) => (
+        <button
+          key={button.key}
+          type="button"
+          disabled={button.isOff}
+          onClick={() => {
+            props.onChange(button.makeGrid(), undefined);
+          }}
+        >
+          {props.words(button.key)}
+        </button>
+      ))}
+    </div>
+  );
+}

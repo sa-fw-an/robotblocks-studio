@@ -1,0 +1,34 @@
+{
+  "title": "Phrase Maker",
+  "description": "A grid of pitches and drums by notes. Mark cells to build a melody, then save it as blocks.",
+  "phrase-maker": {
+    "label": "phrase maker",
+    "help": "Click it to open the Phrase Maker. The pitch, drum and rhythm blocks inside set its rows and columns."
+  },
+  "tool": {
+    "grid": "Phrase grid",
+    "play": "Play",
+    "stop": "Stop",
+    "save": "Save as action",
+    "sort": "Sort",
+    "clear": "Clear",
+    "export": "Export",
+    "column": "Note {number}, {value}",
+    "cell": "{row}, note {number}",
+    "rowActions": "Row {row}",
+    "columnActions": "Note {number}, {value}",
+    "splitTwo": "Split in 2",
+    "splitThree": "Split in 3",
+    "join": "Join with next",
+    "addColumn": "Add a note",
+    "removeColumn": "Remove note",
+    "removeRow": "Remove row",
+    "saved": "Saved as an action.",
+    "hertz": "{hz} Hz",
+    "actionName": "action",
+    "fileName": "phrase"
+  },
+  "steps": {
+    "save": "Save the phrase as an action"
+  }
+}

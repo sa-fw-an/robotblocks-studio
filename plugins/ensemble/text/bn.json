@@ -1,0 +1,104 @@
+{
+  "title": "Ensemble",
+  "palettes": {
+    "ensemble": "Ensemble"
+  },
+  "name": {
+    "label": "কচ্ছপের নাম"
+  },
+  "set-name": {
+    "label": "নাম সেট করুন",
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "thread-count": {
+    "label": "কচ্ছপ গণনা"
+  },
+  "nth-thread": {
+    "label": "nম কচ্ছপের নাম",
+    "slots": {
+      "number": "সংখ্যা"
+    }
+  },
+  "thread-exists": {
+    "label": "কচ্ছপ পাওয়া গেছে",
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "as-thread": {
+    "label": "কচ্ছপ সেট",
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "new-thread": {
+    "label": "নতুন কচ্ছপ",
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "start-thread": {
+    "label": "কচ্ছপ শুরু",
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "stop-thread": {
+    "label": "কচ্ছপ থামা",
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "sync": {
+    "label": "কচ্ছপ সিঙ্ক",
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "thread-x": {
+    "label": "কচ্ছপ x",
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "thread-y": {
+    "label": "কচ্ছপ y",
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "thread-heading": {
+    "label": "কচ্ছপ শিরোনাম",
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "thread-color": {
+    "label": "কচ্ছপের রঙ",
+    "slots": {
+      "name": "নাম"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "নাম",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "set-thread-color": {
+    "label": "কচ্ছপের রঙ সেট করুন",
+    "slots": {
+      "color": "রং"
+    }
+  },
+  "thread-heap": {
+    "label": "কচ্ছপ সূচক গাদা",
+    "slots": {
+      "name": "নাম",
+      "index": "সূচক"
+    }
+  }
+}
