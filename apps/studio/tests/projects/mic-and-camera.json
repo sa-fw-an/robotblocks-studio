@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "p_mic_and_camera",
+  "title": "Mic and camera",
+  "created": "2026-10-22T00:00:00Z",
+  "modified": "2026-10-22T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "mic", "version": 1 },
+    { "name": "media", "version": 1 },
+    { "name": "camera", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "s1", "x": 20, "y": 20 }],
+  "blocks": {
+    "s1": { "name": "logic.start", "slots": { "name": "" }, "inside": { "do": "a1" } },
+    "a1": { "name": "logic.forever", "inside": { "do": "a2" } },
+    "a2": { "name": "logic.print", "slots": { "value": { "block": "v1" } }, "next": "a3" },
+    "v1": { "name": "mic.loudness" },
+    "a3": {
+      "name": "media.show",
+      "slots": { "size": 200, "what": { "block": "v2" } },
+      "next": "a4"
+    },
+    "v2": { "name": "camera.camera" },
+    "a4": { "name": "logic.wait", "slots": { "seconds": 0.5 } }
+  }
+}
