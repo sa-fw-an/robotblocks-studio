@@ -26,9 +26,11 @@ async function chooseClock(live: LiveRun): Promise<Clock> {
 // Gives false when Stop was pressed while the plugins were getting ready (06 §17).
 async function getReady(live: LiveRun): Promise<boolean> {
   const runNumber = live.runNumber;
+  live.isPreparing = true;
   await prepareRun(live.state, { isHeadless: false });
   const clock = await chooseClock(live);
   if (runNumber !== live.runNumber) return false;
+  live.isPreparing = false;
   live.runClock = clock;
   return true;
 }
@@ -44,13 +46,22 @@ function beginRun(live: LiveRun): void {
   });
 }
 
-export function stop(live: LiveRun): void {
-  live.runNumber += 1;
-  if (live.status === 'stopped') return;
-  for (const thread of [...live.state.threads.values()]) endThread(live.state, thread);
+function runStoppedHooks(live: LiveRun): void {
   for (const plugin of live.state.plugins) {
     plugin.contents.run?.stopped?.(live.state.apiFor(plugin.name));
   }
+}
+
+export function stop(live: LiveRun): void {
+  live.runNumber += 1;
+  // A camera or microphone asked for during `prepare` must be let go too (04 §11.6).
+  if (live.isPreparing) {
+    live.isPreparing = false;
+    runStoppedHooks(live);
+  }
+  if (live.status === 'stopped') return;
+  for (const thread of [...live.state.threads.values()]) endThread(live.state, thread);
+  runStoppedHooks(live);
   live.status = 'stopped';
   clearVisualQueue(live.visuals);
   live.parts.timer.stop();
