@@ -48,7 +48,7 @@ export default definePlugin({
     api.services.provide('sound.render', makeSoundRender(sound));
     const scope = makeSoundScope();
     api.services.provide('sound.scope', scope);
-    const mic = makeMicService(browserMicDevices);
+    const mic = makeMicService(browserMicDevices, api.engine);
     api.services.provide('sound.mic', mic);
     startSoundStatus(api, output);
     const stopListening = unlockOnTouch(output);

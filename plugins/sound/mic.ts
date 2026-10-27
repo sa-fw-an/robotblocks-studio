@@ -1,3 +1,4 @@
+import type { EngineApi } from '@rbs/plugin-api';
 import type { MicReading, SoundMicService } from './services';
 
 // 2048 samples is about 46 ms at 44.1 kHz: long enough for a low voice, short enough to follow it.
@@ -99,7 +100,10 @@ async function ask(devices: MicDevices, state: MicState): Promise<boolean> {
 }
 
 /** The `sound.mic` service: one microphone, opened on request and read at any moment (07 §14). */
-export function makeMicService(devices: MicDevices): SoundMicService {
+export function makeMicService(
+  devices: MicDevices,
+  engine: Pick<EngineApi, 'isRendering'>,
+): SoundMicService {
   const state: MicState = {
     stream: undefined,
     input: undefined,
@@ -116,7 +120,8 @@ export function makeMicService(devices: MicDevices): SoundMicService {
       return state.opening;
     },
     read() {
-      if (state.input === undefined) return SILENT;
+      // An export must not depend on what the room sounds like now (07 §13.2).
+      if (state.input === undefined || engine.isRendering()) return SILENT;
       return { loudness: readLoudness(state.input), ...readPitch(state.input) };
     },
     close() {
