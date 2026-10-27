@@ -22,7 +22,7 @@ Blocks that react to the world outside the program: the keyboard, the mouse on t
 
 ## Services it gives
 
-- `sensors`, for its own blocks: the last key, the key code, the pointer, the colour at a point, and the questions. In a headless run every value is the default (no key, no pointer, hue 0) and a question is answered with 0 at once (v3's answer before any) (07 §13.2).
+- `sensors`, for its own blocks: the last key, the key code, the pointer, the colour at a point, and the questions. While a headless render runs blocks (`api.engine.isRendering()`, asked at each use) every value is the default (no key, no pointer, hue 0) and a question is answered with 0 at once (v3's answer before any) (07 §13.2).
 
 ## Messages it sends
 

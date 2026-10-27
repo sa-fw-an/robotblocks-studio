@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
-import { createTestClock, runHeadless } from '@rbs/engine';
-import type { RunMessage } from '@rbs/engine';
+import { createTestClock } from '@rbs/engine';
 import type { CatalogEntry } from '@rbs/kernel';
 import type { OpenProblem } from '@rbs/program';
 import { isPlainObject } from '@rbs/plugin-api';
+import type { SentMessage } from '@rbs/plugin-api';
 import type {
   HitBooking,
   NoteBooking,
@@ -115,13 +115,13 @@ function withFakeStage(stage: FakeStage): CatalogEntry {
   };
 }
 
-function readFailure(message: RunMessage, blockNameOf: (id: string) => string) {
+function readFailure(message: SentMessage, blockNameOf: (id: string) => string) {
   const data = isPlainObject(message.data) ? message.data : {};
   const id = typeof data.block === 'string' ? data.block : '';
   return { blockName: blockNameOf(id), code: typeof data.code === 'string' ? data.code : '' };
 }
 
-/** Opens an example with every plugin, a recording sound and a fake stage, and runs it with no screen (06 §16). */
+/** Opens an example with every plugin, a recording sound and a fake stage, and renders it with no screen, as an export does (06 §16). */
 export async function runExample(fileText: string): Promise<ExampleRun> {
   const notes: (NoteBooking | HitBooking)[] = [];
   const stage = makeFakeStage();
@@ -141,11 +141,15 @@ export async function runExample(fileText: string): Promise<ExampleRun> {
     },
   });
   const problems = base.program.open(fileText);
-  const result = await runHeadless(base.runParts, { seed: 1, maxTime: EXAMPLE_SECONDS });
+  const result = await base.kernel.apiFor('logic').engine.renderHeadless(base.program.read(), {
+    seed: 1,
+    maxTime: EXAMPLE_SECONDS,
+  });
+  const errors = result.messages.filter((message) => message.name === 'run.blockFailed');
   const blockNameOf = (id: string) => base.program.read().blocks[id]?.name ?? '';
   return {
     problems,
-    failures: result.errors.map((message) => readFailure(message, blockNameOf)),
+    failures: errors.map((message) => readFailure(message, blockNameOf)),
     noteCount: notes.length,
     // A clear only wipes the stage, so it doesn't count as drawing.
     drawingCount: drawingsOn(stage).filter((drawing) => drawing.kind !== 'clear').length,

@@ -81,7 +81,13 @@ export async function startSensors(blocks: Record<string, ProjectBlock> = {}) {
   const triggered: { name: string; data: PlainValue }[] = [];
   const base = makeBaseStandIns();
   base.findText = (key) => key;
-  base.engine = { ...base.engine, trigger: (name, data) => triggered.push({ name, data }) };
+  // A headless render the test can switch on, as the engine does while one runs blocks.
+  const render = { isOn: false };
+  base.engine = {
+    ...base.engine,
+    trigger: (name, data) => triggered.push({ name, data }),
+    isRendering: () => render.isOn,
+  };
   base.program = { ...base.program, read: () => projectWith(blocks) };
   const kernel = await startPlugins({
     catalog: [{ info, load: () => Promise.resolve(contents) }, stageStandIn(fake)],
@@ -97,6 +103,7 @@ export async function startSensors(blocks: Record<string, ProjectBlock> = {}) {
     api,
     stage: fake.stage,
     triggered,
+    render,
     sensors: api.services.get<SensorsService>('sensors'),
     // Messages are delivered after the sender's step (03 §7), so this waits for that.
     pressKey: async (key: string) => {

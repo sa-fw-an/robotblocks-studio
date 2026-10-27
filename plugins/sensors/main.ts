@@ -67,10 +67,6 @@ export default definePlugin({
     stopListening = undefined;
   },
   run: {
-    prepare(api, run) {
-      findSensorState(api).isHeadless = run.isHeadless;
-      return Promise.resolve();
-    },
     stopped(api) {
       dropQuestions(findSensorState(api));
     },
