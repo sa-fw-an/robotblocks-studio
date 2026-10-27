@@ -10,7 +10,8 @@
     { "name": "stage", "version": 1 },
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "media", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -23,16 +24,16 @@
   ],
   "blocks": {
     "b319": { "name": "turtle.set-heading", "slots": { "degrees": 270 }, "next": "b315" },
-    "b317": { "name": "v3.media", "slots": { "value": "" } },
+    "b317": { "name": "media.image" },
     "b315": {
-      "name": "v3.turtleshell",
-      "slots": { "arg1": 120, "arg2": { "block": "b317" } },
+      "name": "media.costume",
+      "slots": { "size": 120, "picture": { "block": "b317" } },
       "next": "b297"
     },
     "b297": { "name": "turtle.set-pen-size", "slots": { "size": 15 }, "next": "b307" },
     "b307": { "name": "turtle.set-heading", "slots": { "degrees": 90 }, "next": "b305" },
     "b306": { "name": "v3.grid", "slots": { "value": "grand staff" } },
-    "b305": { "name": "logic.print", "slots": { "value": { "block": "b306" } }, "next": "b287" },
+    "b305": { "name": "v3.print", "slots": { "arg1": { "block": "b306" } }, "next": "b287" },
     "b287": { "name": "music.on-every-beat", "slots": { "action": "action" }, "next": "b296" },
     "b296": { "name": "turtle.pen-up", "next": "b302" },
     "b302": { "name": "turtle.set-xy", "slots": { "x": -400, "y": 0 }, "next": "b1" },

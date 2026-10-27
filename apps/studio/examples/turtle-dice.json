@@ -8,7 +8,8 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "stage", "version": 1 },
-    { "name": "turtle", "version": 1 }
+    { "name": "turtle", "version": 1 },
+    { "name": "media", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -112,8 +113,8 @@
     "b55": { "name": "turtle.back", "slots": { "steps": 25 }, "next": "b88" },
     "b126": { "name": "logic.get", "slots": { "name": "box" } },
     "b88": {
-      "name": "v3.show",
-      "slots": { "arg1": 24, "arg2": { "block": "b126" } },
+      "name": "media.show",
+      "slots": { "size": 24, "what": { "block": "b126" } },
       "next": "b57"
     },
     "b57": { "name": "turtle.forward", "slots": { "steps": 25 }, "next": "b31" },

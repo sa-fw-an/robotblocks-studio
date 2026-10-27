@@ -8,7 +8,9 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "stage", "version": 1 },
-    { "name": "turtle", "version": 1 }
+    { "name": "turtle", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "mic", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -26,7 +28,7 @@
     "b14": { "name": "logic.change-by", "slots": { "name": "length", "by": 20 } },
     "b4": { "name": "logic.repeat", "slots": { "times": 12 }, "inside": { "do": "b20" } },
     "b0": { "name": "logic.start", "inside": { "do": "b1" } },
-    "b21": { "name": "v3.loudness" },
+    "b21": { "name": "mic.loudness" },
     "b23": { "name": "logic.divide", "slots": { "left": { "block": "b21" }, "right": 100 } },
     "b22": { "name": "turtle.set-pen-size", "slots": { "size": { "block": "b23" } }, "next": "b8" },
     "b9": { "name": "logic.get", "slots": { "name": "length" } },
@@ -34,7 +36,7 @@
     "b10": { "name": "turtle.right", "slots": { "degrees": 90 } },
     "b12": { "name": "logic.repeat", "slots": { "times": 4 }, "inside": { "do": "b22" } },
     "b6": { "name": "logic.action", "slots": { "name": "square" }, "inside": { "do": "b12" } },
-    "b27": { "name": "v3.loudness" },
+    "b27": { "name": "mic.loudness" },
     "b26": { "name": "logic.print", "slots": { "value": { "block": "b27" } } }
   }
 }

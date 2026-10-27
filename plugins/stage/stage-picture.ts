@@ -1,4 +1,4 @@
-import type { StageColor, StageDrawing, StagePoint, StageSprite } from './services';
+import type { StageColor, StageCostume, StageDrawing, StagePoint, StageSprite } from './services';
 
 /** The grids the stage can show behind the drawing (11 §5.2). */
 export const GRID_KINDS = ['none', 'cartesian', 'polar'] as const;
@@ -14,6 +14,8 @@ export type StagePicture = {
   // Every line, fill and text since the last clear, oldest first.
   drawings: StageDrawing[];
   sprites: Map<string, StageSprite>;
+  // Pictures some sprites wear instead of their own, by sprite id.
+  costumes: Map<string, StageCostume>;
   // Goes up whenever the whole picture must be painted again, not just its newest drawings.
   repaintCount: number;
   listeners: Set<() => void>;
@@ -27,6 +29,7 @@ export function makePicture(): StagePicture {
     middle: { x: 0, y: 0 },
     drawings: [],
     sprites: new Map(),
+    costumes: new Map(),
     repaintCount: 0,
     listeners: new Set(),
     isChangeQueued: false,
@@ -91,9 +94,28 @@ export function removeSprite(picture: StagePicture, id: string): void {
   changed(picture);
 }
 
+export function setCostume(
+  picture: StagePicture,
+  id: string,
+  costume: StageCostume | undefined,
+): void {
+  if (costume === undefined) picture.costumes.delete(id);
+  else picture.costumes.set(id, costume);
+  changed(picture);
+}
+
+/** Every sprite as it shows, each in its costume if it wears one, in the order they are painted. */
+export function dressedSprites(picture: StagePicture): StageSprite[] {
+  return [...picture.sprites].map(([id, sprite]) => {
+    const costume = picture.costumes.get(id);
+    return costume === undefined ? sprite : { ...sprite, ...costume };
+  });
+}
+
 /** Play's fresh start: no sprites, and unless "keep drawing" is on, an empty drawing (06 §3). */
 export function resetPicture(picture: StagePicture, isKeepingDrawing: boolean): void {
   picture.sprites.clear();
+  picture.costumes.clear();
   if (!isKeepingDrawing) {
     picture.drawings = [];
     picture.background = undefined;

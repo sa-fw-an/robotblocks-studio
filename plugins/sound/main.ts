@@ -4,6 +4,7 @@ import { instrumentSlot } from './instrument-slot';
 import { BUILT_IN_INSTRUMENTS } from './instruments';
 import type { SoundService } from './services';
 import { SoundHint } from './sound-hint';
+import { browserMicDevices, makeMicService } from './mic';
 import { makeSoundRender } from './sound-render';
 import { LOUDEST_VOLUME, makeSoundService } from './sound-service';
 import type { FullSoundService } from './sound-service';
@@ -47,11 +48,14 @@ export default definePlugin({
     api.services.provide('sound.render', makeSoundRender(sound));
     const scope = makeSoundScope();
     api.services.provide('sound.scope', scope);
+    const mic = makeMicService(browserMicDevices);
+    api.services.provide('sound.mic', mic);
     startSoundStatus(api, output);
     const stopListening = unlockOnTouch(output);
     letGoOfSound = () => {
       stopListening();
       scope.dispose();
+      mic.close();
       output.dispose();
     };
   },

@@ -1,0 +1,47 @@
+{
+  "title": "Media",
+  "description": "Pictures, text and sounds: show them on the stage, dress a turtle in a picture, and speak words aloud.",
+  "palettes": {
+    "media": "Media"
+  },
+  "add-file": {
+    "label": "Add a picture or sound…",
+    "step": "Add a picture or sound",
+    "added": "Added. Choose it in an image or sound file block.",
+    "refused": "That file can't be added. Use a picture or sound of 20 MB or less."
+  },
+  "errors": {
+    "missingFile": "This browser doesn't have that file. Add it again with Add a picture or sound.",
+    "notAPicture": "That isn't a picture. Plug in an image block.",
+    "noSound": "Turn on the Sound plugin to play sound files."
+  },
+  "image": {
+    "label": "image",
+    "slots": { "file": "file" },
+    "help": "A picture added to the project, for the show and avatar blocks. With no file chosen, it is no picture."
+  },
+  "show": {
+    "label": "show",
+    "slots": { "size": "size", "what": "what" },
+    "help": "Shows a picture or text at the turtle. A picture is size steps wide; text is size steps tall."
+  },
+  "costume": {
+    "label": "avatar",
+    "slots": { "size": "size", "picture": "picture" },
+    "help": "Dresses the turtle in a picture, size steps wide. With no picture, the turtle keeps its own look."
+  },
+  "clear-media": {
+    "label": "erase media",
+    "help": "Takes away the pictures this turtle showed. Shown text stays until clear."
+  },
+  "speak": {
+    "label": "speak",
+    "slots": { "text": "text" },
+    "help": "Reads the text aloud with the browser's own voice."
+  },
+  "play-sound-file": {
+    "label": "play sound file",
+    "slots": { "file": "file" },
+    "help": "Plays a sound added to the project, in time with the music."
+  }
+}

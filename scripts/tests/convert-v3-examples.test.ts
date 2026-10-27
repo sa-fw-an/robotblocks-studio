@@ -67,7 +67,7 @@ test('a block we lack becomes a v3 placeholder that keeps its arguments', () => 
 test("a placeholder leaves out a picture's web address, so the app never reaches outside", () => {
   const { project } = convert([
     [0, ['start', {}], 0, 0, [null, 1, null]],
-    [1, 'turtleshell', 0, 0, [0, 2, 3, null]],
+    [1, 'nosuchblock', 0, 0, [0, 2, 3, null]],
     [2, ['number', { value: 20 }], 0, 0, [1]],
     [3, ['text', { value: 'http://example.org/circle.svg' }], 0, 0, [1]],
   ]);

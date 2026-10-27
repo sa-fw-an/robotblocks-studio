@@ -1,0 +1,113 @@
+import { isPlainObject } from '@rbs/plugin-api';
+import type { PlainValue, PluginApi, ProjectAsset, Value } from '@rbs/plugin-api';
+import type { SoundService } from '../sound/services';
+import type { MediaPicture } from './services';
+
+/** What the media plugin keeps between runs: a URL for each added file's bytes, by asset id. */
+export type MediaState = {
+  // A headless run loads nothing and shows nothing (07 §13.2).
+  isHeadless: boolean;
+  urls: Map<string, string>;
+  // Only a run that spoke needs the browser's voice stopped.
+  hasSpoken: boolean;
+};
+
+/** The `media` service, for this plugin's own blocks. */
+export type MediaService = {
+  // Empty text for no file chosen; undefined when this browser lacks the file's bytes.
+  pictureOf(file: Value): MediaPicture | undefined;
+  // The instrument that plays a sound file: empty text for no file chosen, undefined when this browser lacks its bytes.
+  soundOf(file: Value): string | undefined;
+  speak(at: number, text: string): void;
+};
+
+/** Reads a value as a picture; undefined when it isn't one, like a number or text. */
+export function readPicture(value: Value): MediaPicture | undefined {
+  if (!isPlainObject(value) || typeof value.picture !== 'string') return undefined;
+  return { picture: value.picture };
+}
+
+function assetIdOf(file: PlainValue): string | undefined {
+  return isPlainObject(file) && typeof file.asset === 'string' ? file.asset : undefined;
+}
+
+/** The sound plugin's instrument name for a sound file, which media registers and owns. */
+function soundInstrumentOf(assetId: string): string {
+  return `media.file-${assetId}`;
+}
+
+// Picture URLs are made from the bytes once; the stage loads a picture by its URL (05 §12).
+async function loadAsset(api: PluginApi, state: MediaState, asset: ProjectAsset): Promise<void> {
+  if (state.urls.has(asset.id)) return;
+  const bytes = await api.assets.read(asset);
+  if (bytes === undefined) return;
+  const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: asset.type }));
+  state.urls.set(asset.id, url);
+  const sound = api.services.find<SoundService>('sound');
+  if (asset.type.startsWith('audio/') && sound !== undefined) {
+    sound.registerInstrument(soundInstrumentOf(asset.id), { kind: 'unpitched-sample', url });
+  }
+}
+
+/** Loads every added file the project's file slots point to, before Play (07 §10.1). */
+export async function loadProjectFiles(api: PluginApi, state: MediaState): Promise<void> {
+  const used = new Set(api.program.findSlotValues('file').flatMap((file) => assetIdOf(file) ?? []));
+  const assets = api.program.read().assets.filter((asset) => used.has(asset.id));
+  await Promise.all(assets.map((asset) => loadAsset(api, state, asset)));
+  const sounds = assets.filter((asset) => asset.type.startsWith('audio/'));
+  await api.services
+    .find<SoundService>('sound')
+    ?.load(sounds.map((asset) => soundInstrumentOf(asset.id)));
+}
+
+/** Lets go of every URL made from file bytes. */
+export function forgetFiles(state: MediaState): void {
+  for (const url of state.urls.values()) URL.revokeObjectURL(url);
+  state.urls.clear();
+}
+
+function makeService(api: PluginApi, state: MediaState): MediaService {
+  return {
+    pictureOf: (file) => {
+      const assetId = assetIdOf(file);
+      if (assetId === undefined || state.isHeadless) return { picture: '' };
+      const url = state.urls.get(assetId);
+      return url === undefined ? undefined : { picture: url };
+    },
+    soundOf: (file) => {
+      const assetId = assetIdOf(file);
+      if (assetId === undefined) return '';
+      return state.urls.has(assetId) ? soundInstrumentOf(assetId) : undefined;
+    },
+    speak: (at, text) => {
+      if (state.isHeadless) return;
+      state.hasSpoken = true;
+      api.time.bookVisual(at, () => {
+        speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+      });
+    },
+  };
+}
+
+// The run hooks get the plugin's `api`, so they find the state by it.
+const states = new WeakMap<PluginApi, MediaState>();
+
+export function findMediaState(api: PluginApi): MediaState {
+  const state = states.get(api);
+  if (state === undefined) throw new Error('The media plugin has not started');
+  return state;
+}
+
+/** Stop: the browser's voice stops speaking. */
+export function stopSpeaking(state: MediaState): void {
+  if (state.hasSpoken) speechSynthesis.cancel();
+  state.hasSpoken = false;
+}
+
+/** Makes the media state and gives the `media` service. Call it once, in `start`. */
+export function startMedia(api: PluginApi): MediaState {
+  const state: MediaState = { isHeadless: false, urls: new Map(), hasSpoken: false };
+  states.set(api, state);
+  api.services.provide('media', makeService(api, state));
+  return state;
+}

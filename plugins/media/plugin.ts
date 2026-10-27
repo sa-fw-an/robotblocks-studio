@@ -1,0 +1,11 @@
+import type { PluginInfo } from '@rbs/plugin-api';
+
+export default {
+  name: 'media',
+  version: 1,
+  api: 1,
+  title: 'media.title',
+  description: 'media.description',
+  needs: ['stage'],
+  optionalNeeds: ['sound'],
+} satisfies PluginInfo;

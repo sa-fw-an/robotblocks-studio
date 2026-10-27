@@ -1,6 +1,12 @@
 import type { PlainValue, PluginApi } from '@rbs/plugin-api';
 import { readColor } from './color-reading';
-import type { StageBookingName, StageColor, StagePoint, StageService } from './services';
+import type {
+  StageBookingName,
+  StageColor,
+  StagePoint,
+  StageService,
+  StageSprite,
+} from './services';
 import {
   addDrawing,
   makePicture,
@@ -26,15 +32,22 @@ export type Stage = {
   picture: StagePicture;
   // Moves at once when `scroll` runs, so `edges` is right straight away; the picture follows when due.
   middle: StagePoint;
-  // Only while a headless run is going: its own middle, so it changes nothing on screen (06 §16).
-  headless: { middle: StagePoint } | null;
+  // Each sprite as it was last booked, by id, so other plugins can put things beside it.
+  sprites: Map<string, StageSprite>;
+  // Only while a headless run is going: its own middle and sprites, so it changes nothing on screen (06 §16).
+  headless: { middle: StagePoint; sprites: Map<string, StageSprite> } | null;
 };
 
-// In a headless render the booking is recorded as data instead; on screen `show` runs when due (07 §5, §13.2).
-type Book = (at: number, booking: [StageBookingName, PlainValue], show: () => void) => void;
+/** Books one picture change: recorded as data in a headless render, else `show` runs when due (07 §5, §13.2). */
+export type Book = (at: number, booking: [StageBookingName, PlainValue], show: () => void) => void;
 
 // A piece's view and the run hooks get only the plugin's `api`, so each stage is found by it (09 §3.1).
 const stages = new WeakMap<PluginApi, Stage>();
+
+/** The sprites as the running blocks last booked them: the headless run's own while one is going. */
+export function bookedSprites(stage: Stage): Map<string, StageSprite> {
+  return stage.headless?.sprites ?? stage.sprites;
+}
 
 function makeSharedPart(stage: Stage, book: Book): StageService {
   const picture = stage.picture;
@@ -45,11 +58,13 @@ function makeSharedPart(stage: Stage, book: Book): StageService {
       });
     },
     showSprite: (at, id, sprite) => {
+      bookedSprites(stage).set(id, sprite);
       book(at, ['stage.sprite', { id, sprite }], () => {
         placeSprite(picture, id, sprite);
       });
     },
     hideSprite: (at, id) => {
+      bookedSprites(stage).delete(id);
       book(at, ['stage.spriteHidden', { id }], () => {
         removeSprite(picture, id);
       });
@@ -59,12 +74,17 @@ function makeSharedPart(stage: Stage, book: Book): StageService {
   };
 }
 
-function makeService(api: PluginApi, stage: Stage): StageBlocksService {
-  // Every picture change is booked at its run time, never drawn now (07 §5).
-  const book: Book = (at, [name, data], show) => {
+// Every picture change is booked at its run time, never drawn now (07 §5).
+/** The one way the stage's services book a change. */
+export function makeBook(api: PluginApi, stage: Stage): Book {
+  return (at, [name, data], show) => {
     if (api.engine.isRendering()) api.engine.record(name, at, data);
     else if (stage.headless === null) api.time.bookVisual(at, show);
   };
+}
+
+function makeService(api: PluginApi, stage: Stage): StageBlocksService {
+  const book = makeBook(api, stage);
   const picture = stage.picture;
   return {
     ...makeSharedPart(stage, book),
@@ -97,7 +117,12 @@ function makeService(api: PluginApi, stage: Stage): StageBlocksService {
 
 /** Makes this start's stage and gives the `stage` service (03 §4.3). Call it once, in `start`. */
 export function startStage(api: PluginApi): void {
-  const stage: Stage = { picture: makePicture(), middle: { x: 0, y: 0 }, headless: null };
+  const stage: Stage = {
+    picture: makePicture(),
+    middle: { x: 0, y: 0 },
+    sprites: new Map(),
+    headless: null,
+  };
   stages.set(api, stage);
   api.services.provide('stage', makeService(api, stage));
 }
@@ -112,5 +137,6 @@ export function findStage(api: PluginApi): Stage {
 /** Play: puts the stage back, keeping the drawing if `isKeepingDrawing`. */
 export function resetStage(stage: Stage, isKeepingDrawing: boolean): void {
   if (!isKeepingDrawing) stage.middle = { x: 0, y: 0 };
+  stage.sprites.clear();
   resetPicture(stage.picture, isKeepingDrawing);
 }

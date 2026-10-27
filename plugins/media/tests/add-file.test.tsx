@@ -1,0 +1,56 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, expect, test } from 'vitest';
+import { AddFileButton, addFile } from '../add-file-button';
+import { startMedia } from './start-media';
+
+afterEach(cleanup);
+
+function pngFile(): File {
+  return new File([new Uint8Array([1, 2, 3])], 'drum.png', { type: 'image/png' });
+}
+
+test('adding a file keeps it and adds it to the project in one undoable step', async () => {
+  const world = await startMedia();
+
+  await addFile(world.api, pngFile());
+
+  expect(world.happened.steps).toMatchObject([
+    { label: 'media.add-file.step', source: 'user', changes: [{ kind: 'addAsset' }] },
+  ]);
+  expect(world.project.assets.map((asset) => asset.name)).toEqual(['drum.png']);
+  expect(world.happened.announced).toEqual(['media.add-file.added']);
+});
+
+test('adding a file the project already has makes no step', async () => {
+  const world = await startMedia();
+  await addFile(world.api, pngFile());
+
+  await addFile(world.api, pngFile());
+
+  expect(world.happened.steps).toHaveLength(1);
+});
+
+test('a file the store refuses adds nothing and says why', async () => {
+  const world = await startMedia();
+  world.api.assets.store = () => Promise.reject(new Error('too big'));
+
+  await addFile(world.api, pngFile());
+
+  expect(world.happened.steps).toEqual([]);
+  expect(world.happened.announced).toEqual(['media.add-file.refused']);
+});
+
+test('the toolbar button opens the file picker, and a picked file is added', async () => {
+  const world = await startMedia();
+  render(<AddFileButton api={world.api} />);
+  const input = screen.getByLabelText<HTMLInputElement>('media.add-file.label');
+
+  expect(screen.getByRole('button', { name: 'media.add-file.label' })).toBeDefined();
+  expect(input.accept).toBe('image/*,audio/*');
+  fireEvent.change(input, { target: { files: [pngFile()] } });
+
+  await waitFor(() => {
+    expect(world.happened.steps).toHaveLength(1);
+  });
+});

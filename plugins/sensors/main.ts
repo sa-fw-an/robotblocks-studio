@@ -1,0 +1,78 @@
+import { definePlugin } from '@rbs/plugin-api';
+import whenKeyPressedBlock from './blocks/when-key-pressed';
+import whenClickedBlock from './blocks/when-clicked';
+import whenTurtleClickedBlock from './blocks/when-turtle-clicked';
+import whenCursorOverBlock from './blocks/when-cursor-over';
+import whenCursorOutBlock from './blocks/when-cursor-out';
+import whenCursorDownBlock from './blocks/when-cursor-down';
+import whenCursorUpBlock from './blocks/when-cursor-up';
+import keyBlock from './blocks/key';
+import keyCodeBlock from './blocks/key-code';
+import mouseXBlock from './blocks/mouse-x';
+import mouseYBlock from './blocks/mouse-y';
+import mouseDownBlock from './blocks/mouse-down';
+import timeBlock from './blocks/time';
+import pixelColorBlock from './blocks/pixel-color';
+import askBlock from './blocks/ask';
+import answerBlock from './blocks/answer';
+import { AskBox } from './ask-box';
+import colors from './colors';
+import memory from './memory';
+import { listenOutside } from './outside-events';
+import { dropQuestions, findSensorState, startSensorState } from './sensor-state';
+
+// `stop` is handed no api, so this is its only way to reach what `start` made (03 §4.3).
+let stopListening: (() => void) | undefined;
+
+export default definePlugin({
+  blocks: [
+    whenKeyPressedBlock,
+    whenClickedBlock,
+    whenTurtleClickedBlock,
+    whenCursorOverBlock,
+    whenCursorOutBlock,
+    whenCursorDownBlock,
+    whenCursorUpBlock,
+    keyBlock,
+    keyCodeBlock,
+    mouseXBlock,
+    mouseYBlock,
+    mouseDownBlock,
+    timeBlock,
+    pixelColorBlock,
+    askBlock,
+    answerBlock,
+  ],
+  palettes: [{ name: 'sensors', color: 'sensors' }],
+  colors,
+  memory,
+  // Outside triggers keep a run listening until Stop (06 §6.1).
+  triggers: [
+    { name: 'keyPressed', outside: true },
+    { name: 'stageClicked', outside: true },
+    { name: 'turtleClicked', outside: true },
+    { name: 'cursorOver', outside: true },
+    { name: 'cursorOut', outside: true },
+    { name: 'cursorDown', outside: true },
+    { name: 'cursorUp', outside: true },
+  ],
+  pieces: [
+    { name: 'ask', space: 'status.bar', order: 300, label: 'sensors.ask-box.label', view: AskBox },
+  ],
+  start(api) {
+    stopListening = listenOutside(api, startSensorState(api));
+  },
+  stop() {
+    stopListening?.();
+    stopListening = undefined;
+  },
+  run: {
+    prepare(api, run) {
+      findSensorState(api).isHeadless = run.isHeadless;
+      return Promise.resolve();
+    },
+    stopped(api) {
+      dropQuestions(findSensorState(api));
+    },
+  },
+});

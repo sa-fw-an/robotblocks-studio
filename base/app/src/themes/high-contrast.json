@@ -106,11 +106,6 @@
       "stroke": "#00CCCC",
       "highlight": "#00CCCC"
     },
-    "tools.tools": {
-      "fill": "#00FF00",
-      "stroke": "#00CC00",
-      "highlight": "#00CC00"
-    },
     "data.heap": {
       "fill": "#FFFF00",
       "stroke": "#CCCC00",
@@ -130,6 +125,26 @@
       "fill": "#FFFFFF",
       "stroke": "#CCCCCC",
       "highlight": "#CCCCCC"
+    },
+    "sensors.sensors": {
+      "fill": "#FF29FF",
+      "stroke": "#FF8CFF",
+      "highlight": "#FFB3FF"
+    },
+    "mic.mic": {
+      "fill": "#FF29FF",
+      "stroke": "#FF8CFF",
+      "highlight": "#FFB3FF"
+    },
+    "media.media": {
+      "fill": "#FF29FF",
+      "stroke": "#FF8CFF",
+      "highlight": "#FFB3FF"
+    },
+    "camera.camera": {
+      "fill": "#FF29FF",
+      "stroke": "#FF8CFF",
+      "highlight": "#FFB3FF"
     }
   }
 }

@@ -7,8 +7,10 @@
   "app": "0.1.0",
   "plugins": [
     { "name": "logic", "version": 1 },
+    { "name": "stage", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "media", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -96,7 +98,7 @@
       "inside": { "do": "b39" }
     },
     "b59": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b28" } },
-    "b65": { "name": "v3.media", "slots": { "value": null } },
+    "b65": { "name": "media.image" },
     "b82": { "name": "logic.print", "slots": { "value": { "block": "b65" } } },
     "b87": { "name": "music.current-pitch" },
     "b86": {
