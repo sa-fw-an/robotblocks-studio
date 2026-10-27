@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp } from './app-page';
+import { isEveryLoadedFileKept, openApp } from './app-page';
 import {
   countDrawnPixels,
   openTestProject,
@@ -29,20 +29,6 @@ function hasPaintNear(recording: Recording, noteStart: number): boolean {
   return recording.paints.some((paint) => {
     const gap = paint - noteStart;
     return gap >= EARLIEST_PAINT_SECONDS && gap <= LATEST_PAINT_SECONDS;
-  });
-}
-
-// Whether the service worker keeps every plugin file this page loaded (10 §5.2).
-function isEveryPluginFileKept(page: Page): Promise<boolean> {
-  return page.evaluate(async () => {
-    const loaded = performance
-      .getEntriesByType('resource')
-      .map((entry) => entry.name)
-      .filter((address) => address.includes('/assets/plugins/'));
-    const kept = await Promise.all(
-      loaded.map((address) => caches.match(address, { ignoreVary: true })),
-    );
-    return loaded.length > 0 && kept.every((response) => response !== undefined);
   });
 }
 
@@ -139,7 +125,7 @@ test('offline after the first visit: reload and play the round again', async ({
 }) => {
   await recordSoundAndDrawing(page);
   await openApp(page);
-  await expect.poll(() => isEveryPluginFileKept(page)).toBe(true);
+  await expect.poll(() => isEveryLoadedFileKept(page)).toBe(true);
 
   await context.setOffline(true);
   await page.reload();

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import {
+  isEveryLoadedFileKept,
   SHIPPED_PRESETS,
   choosePalette,
   inWorkspace,
@@ -225,6 +226,7 @@ test('a language chosen on the first visit still shows after an offline reload',
   await page.evaluate(() => navigator.serviceWorker.ready);
   await chooseLanguage(page, 'de');
   await expect(page.getByRole('button', { name: 'Spielen' })).toBeVisible();
+  await expect.poll(() => isEveryLoadedFileKept(page)).toBe(true);
 
   await context.setOffline(true);
   await page.reload();
