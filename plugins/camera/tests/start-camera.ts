@@ -53,7 +53,9 @@ export async function startCamera(
   blocks: Record<string, ProjectBlock> = {},
 ) {
   const announced: string[] = [];
+  const render = { isRunning: false };
   const base = makeBaseStandIns();
+  base.engine = { ...base.engine, isRendering: () => render.isRunning };
   base.findText = (key) => key;
   base.announce = (words) => announced.push(words);
   base.program = { ...base.program, read: () => projectWith(blocks) };
@@ -70,6 +72,7 @@ export async function startCamera(
   return {
     kernel,
     announced,
+    render,
     camera: api.services.get<Camera>('camera'),
     prepare: (isHeadless: boolean) => contents.run?.prepare?.(api, { isHeadless }),
     pressStop: () => contents.run?.stopped?.(api),
