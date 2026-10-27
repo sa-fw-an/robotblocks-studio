@@ -165,7 +165,38 @@
   padding: 0 0.75rem;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
+  background-color: var(--ui-panel);
+  color: var(--ui-text);
+  line-height: 1.25;
+}
+
+/* The browser's own arrow sits cramped at the edge. The wrapper draws a thin one in the text colour, with room. */
+.rbs-select {
+  position: relative;
+  display: inline-flex;
+}
+
+.rbs-setting-row .rbs-select select {
+  padding-inline-end: 2.5rem;
+  appearance: none;
+  cursor: pointer;
+}
+
+.rbs-select::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 1rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.rbs-select:has(select:disabled)::after {
+  opacity: 0.45;
 }
 
 /* Settings' Project section: one full-width row per action (09 §5). */
