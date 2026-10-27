@@ -23,6 +23,10 @@ export default definePlugin({
   blocks: [loudnessBlock, pitchHeardBlock],
   palettes: [{ name: 'mic', color: 'mic' }],
   colors,
+  start(api) {
+    // A run that ends by itself never calls `stopped`, so the microphone is let go here too.
+    api.messages.on('run.finished', letGo);
+  },
   run: {
     // Play is the click that may ask for the microphone; a headless run never asks (04 §11.6, 07 §13.2).
     async prepare(api, run) {
