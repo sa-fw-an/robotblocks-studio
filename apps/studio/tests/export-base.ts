@@ -86,6 +86,8 @@ export function exportWith(base: TestBase, exporter: string) {
     stopRun: () => {
       base.engine.stop();
     },
+    blocksPicture: () => '',
+    playerPage: () => Promise.resolve(''),
   };
   return exportProject(parts, exporter, 'Untitled');
 }
