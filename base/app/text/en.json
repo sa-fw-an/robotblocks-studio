@@ -373,6 +373,7 @@
     "needsPlugin": "This block needs the {plugin} plugin.",
     "belongsInside": "This works best inside a {block} block.",
     "warning": "Warning",
+    "blocksInTrashOne": "1 block",
     "blocksInTrash": "{count} blocks",
     "steps": {
       "add": "Add block",

@@ -445,6 +445,7 @@
     "needsPlugin": "تحتاج هذه الكتلة إلى إضافة {plugin}.",
     "belongsInside": "تعمل هذه الكتلة أفضل داخل كتلة {block}.",
     "warning": "تنبيه",
+    "blocksInTrashOne": "عدد الكتل: 1",
     "blocksInTrash": "عدد الكتل: {count}",
     "steps": {
       "add": "إضافة كتلة",

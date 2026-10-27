@@ -1,0 +1,73 @@
+/* The trash panel: deleted stacks with Restore, and Empty trash, which asks first (08 §9). */
+
+.rbs-trash-panel {
+  min-width: 260px;
+  padding: 8px 12px 12px;
+  border-radius: var(--rbs-radius-panel);
+}
+
+.rbs-trash-panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rbs-trash-panel li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.rbs-trash-name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.rbs-trash-count {
+  color: var(--ui-muted);
+}
+
+/* Trash buttons look like the window's other quiet buttons, never the browser's grey default. */
+.rbs-trash-panel button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.rbs-trash-panel > button {
+  margin-top: 12px;
+}
+
+.rbs-trash-ask p {
+  margin: 12px 0 8px;
+}
+
+.rbs-trash-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rbs-trash-panel .rbs-trash-danger {
+  border-color: var(--ui-error);
+  color: var(--ui-error);
+}
+
+@media (hover: hover) {
+  .rbs-trash-panel button:hover {
+    background: color-mix(in srgb, var(--ui-text) 6%, var(--ui-panel));
+  }
+}
+
+@media (pointer: coarse) {
+  .rbs-trash-panel button {
+    min-height: var(--rbs-touch);
+  }
+}
