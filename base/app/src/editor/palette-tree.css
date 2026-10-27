@@ -171,3 +171,18 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* A My Block shows its name above its blocks, since two saved stacks can look alike (08 §9). */
+.rbs-my-block-name {
+  display: block;
+  margin-block-end: 2px;
+  color: var(--ui-muted);
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+}
+
+/* A My Block whose plugin is off is greyed out and can't be used (08 §9). */
+.rbs-my-block-off {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

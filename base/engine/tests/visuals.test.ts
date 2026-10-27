@@ -186,3 +186,26 @@ test('a paused run shows nothing booked after the moment it was paused', async (
 
   expect(shown).toEqual([]);
 });
+
+test('the run finishes only once its last drawing is due, and that drawing is already shown', async () => {
+  const clock = createTestClock();
+  const messages: string[] = [];
+  const shown: string[] = [];
+  const engine = createEngine({
+    ...makeRunParts(sayWaitSay),
+    sendMessage: (message) => messages.push(message.name),
+    clock: { ...clock, outputDelay: () => 0.5 },
+    timer: clock,
+  });
+  await engine.play(1);
+  clock.advance(0);
+  engine.time.bookVisual(0.2, () => shown.push('line'));
+
+  clock.advance(0.4);
+  expect(engine.status()).toBe('running');
+  clock.advance(0.5);
+
+  expect(engine.status()).toBe('stopped');
+  expect(shown).toEqual(['line']);
+  expect(messages.at(-1)).toBe('run.finished');
+});

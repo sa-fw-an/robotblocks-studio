@@ -289,7 +289,7 @@
       "saveTitle": "Save as preset",
       "openTitle": "Open preset",
       "close": "Close",
-      "saveIntro": "Saves the plugins that are on now as a preset file you can share with your class.",
+      "saveIntro": "Saves the plugins that are on now, and your settings, as a preset file you can share with your class. Theme and language stay each person's own.",
       "nameLabel": "Preset name",
       "save": "Save preset",
       "untitled": "My preset",
@@ -395,6 +395,14 @@
       "needsYesNo": "This needs yes or no, but got {value}.",
       "runningBlock": "Can't remove a block that is running.",
       "tooManyEdits": "This program made too many changes to itself."
+    },
+    "myBlocks": {
+      "title": "My Blocks",
+      "saveTitle": "Save to My Blocks",
+      "nameLabel": "Name",
+      "save": "Save",
+      "cancel": "Cancel",
+      "needs": "needs the {plugin} plugin"
     }
   },
   "plugins": {

@@ -204,3 +204,9 @@ test('Escape closes the screen', () => {
 
   expect(screen.queryByRole('dialog')).toBeNull();
 });
+
+test('the screen takes focus when it opens, so Escape reaches it', () => {
+  showScreen([]);
+
+  expect(document.activeElement).toBe(screen.getByRole('dialog', { name: 'Plugins and presets' }));
+});

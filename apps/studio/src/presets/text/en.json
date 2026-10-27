@@ -11,6 +11,10 @@
     "name": "Art",
     "about": "For drawing and maths, with no sound."
   },
+  "studio": {
+    "name": "Studio",
+    "about": "For experienced makers: every plugin, tool and export."
+  },
   "custom": {
     "about": "Opened from a preset file."
   }

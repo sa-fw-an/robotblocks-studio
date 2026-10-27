@@ -5,7 +5,10 @@ import type { PlainValue } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { catalog } from '../src/catalog';
 
-const SHIPPED_PRESETS = ['starter', 'music', 'art'];
+const SHIPPED_PRESETS = ['starter', 'music', 'art', 'studio'];
+// Studio lists plugins other lanes are still building; a plugin not in the catalog is turned off (03 §10.2).
+const PRESETS_OF_BUILT_PLUGINS = ['starter', 'music', 'art'];
+const CATALOG_NAMES = catalog.map((entry) => entry.info.name);
 
 function readShippedFile(id: string): string {
   return readFileSync(new URL(`../../../presets/${id}.json`, import.meta.url), 'utf8');
@@ -21,11 +24,21 @@ function withNeeds(chosen: readonly string[]): string[] {
   return [...set];
 }
 
-test.each(SHIPPED_PRESETS)('the shipped %s preset picks only plugins in the catalog', (id) => {
-  const preset = readPresetFile(readShippedFile(id));
-  const names = catalog.map((entry) => entry.info.name);
-  expect(preset.id).toBe(id);
-  expect(preset.plugins.filter((plugin) => !names.includes(plugin))).toEqual([]);
+test.each(SHIPPED_PRESETS)('the shipped %s preset file has its own id', (id) => {
+  expect(readPresetFile(readShippedFile(id)).id).toBe(id);
+});
+
+test.each(PRESETS_OF_BUILT_PLUGINS)(
+  'the shipped %s preset picks only plugins in the catalog',
+  (id) => {
+    const preset = readPresetFile(readShippedFile(id));
+    expect(preset.plugins.filter((plugin) => !CATALOG_NAMES.includes(plugin))).toEqual([]);
+  },
+);
+
+test('the Studio preset picks every plugin in the catalog (11 §8)', () => {
+  const studio = readPresetFile(readShippedFile('studio'));
+  expect(CATALOG_NAMES.filter((plugin) => !studio.plugins.includes(plugin))).toEqual([]);
 });
 
 test.each(SHIPPED_PRESETS)(

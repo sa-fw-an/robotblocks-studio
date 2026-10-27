@@ -53,6 +53,11 @@ function deleteJustThis({ editor, block }: MenuFor): void {
   deleteBlocks(editor, block, true);
 }
 
+// Opens the form that names the copy (08 §9).
+function askMyBlockName({ editor, block }: MenuFor): void {
+  editor.workspace.setState({ savingBlock: block });
+}
+
 // Items that don't apply are hidden, not greyed out, so the menu stays short (08 §10).
 const BLOCK_MENU: readonly MenuEntry[] = [
   { words: 'editor.help', isShown: always, act: showHelp },
@@ -60,6 +65,7 @@ const BLOCK_MENU: readonly MenuEntry[] = [
   { words: 'editor.duplicateJustThis', isShown: hasBlockBelow, act: duplicateJustThis },
   { words: 'editor.copy', isShown: isRealBlock, act: copy },
   { words: 'editor.delete', isShown: always, act: deleteJustThis },
+  { words: 'editor.myBlocks.saveTitle', isShown: isRealBlock, act: askMyBlockName },
 ];
 
 function hasClipboard({ editor }: MenuFor): boolean {

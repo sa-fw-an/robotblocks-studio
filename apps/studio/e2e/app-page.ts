@@ -8,13 +8,18 @@ export const LOGIC_PALETTES = ['Flow', 'Action', 'Boxes', 'Number', 'Boolean', '
 export type Point = { x: number; y: number };
 
 /** The presets the app ships, as their cards in the welcome name them. */
-export const SHIPPED_PRESETS = ['Starter', 'Music', 'Art', 'Skip'];
+export const SHIPPED_PRESETS = ['Starter', 'Music', 'Art', 'Studio', 'Skip'];
 
-/** Picks a preset in the welcome a fresh app shows. */
+/** Picks a preset in the welcome a fresh app shows. A picked preset starts the guided tour, so this skips it. */
 export async function pickPreset(page: Page, preset: string): Promise<void> {
   const welcome = page.getByRole('region', { name: 'Who is using RobotBlocks Studio today?' });
   await welcome.getByRole('button', { name: new RegExp(`^${preset}`) }).click();
   await expect(welcome).toHaveCount(0);
+  if (preset === 'Skip') return;
+  await page
+    .getByRole('dialog', { name: 'Guided tour' })
+    .getByRole('button', { name: 'Skip tour' })
+    .click();
 }
 
 /** Opens the real app and waits until the workspace is drawn. */

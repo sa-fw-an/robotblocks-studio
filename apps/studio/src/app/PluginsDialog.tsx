@@ -51,7 +51,7 @@ export function PluginsDialog({
       findText={findText}
       presets={listCardsWith(preset, findText)}
       chosenPreset={preset.id}
-      choosePreset={pluginSet.choosePreset}
+      choosePreset={(presetId) => void pluginSet.choosePreset(presetId)}
       turnOn={pluginSet.turnOn}
       turnOff={pluginSet.turnOff}
       resetToPreset={pluginSet.resetToPreset}
