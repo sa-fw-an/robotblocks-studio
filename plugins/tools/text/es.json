@@ -1,6 +1,6 @@
 {
   "title": "Herramientas",
-  "description": "La paleta Herramientas, donde herramientas como el Teclado musical guardan sus bloques.",
+  "description": "La paleta Herramientas, donde cada complemento de herramienta pone su bloque.",
   "palettes": {
     "tools": "Herramientas"
   }

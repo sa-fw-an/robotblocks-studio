@@ -1,0 +1,35 @@
+{
+  "title": "Rhythm Maker",
+  "description": "Drum rulers you split into rhythms, then save as drum and rhythm blocks.",
+  "rhythm-maker": {
+    "label": "rhythm maker",
+    "help": "Click it to open the Rhythm Maker. Each set drum block inside makes a ruler, as long as the rhythm blocks inside it."
+  },
+  "tool": {
+    "rulers": "Rulers",
+    "playAll": "Play all",
+    "stop": "Stop",
+    "playRuler": "Play {drum}",
+    "stopRuler": "Stop {drum}",
+    "saveRhythms": "Save rhythms",
+    "saveDrumMachine": "Save drum machine",
+    "undo": "Undo",
+    "clear": "Clear",
+    "mode": "Clicking a piece will",
+    "split": "Split",
+    "join": "Join",
+    "rest": "Rest",
+    "tap": "Tap",
+    "parts": "Parts",
+    "cell": "{drum}, piece {number}, {value}",
+    "restCell": "{drum}, piece {number}, {value}, rest",
+    "tapNow": "Tap the piece now.",
+    "rhythmName": "rhythm",
+    "drumAction": "{drum} action",
+    "saved": "Saved as blocks."
+  },
+  "steps": {
+    "saveRhythms": "Save the rhythms",
+    "saveDrumMachine": "Save the drum machine"
+  }
+}

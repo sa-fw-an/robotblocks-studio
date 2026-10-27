@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { chooseProjectAction, openApp, pickPreset, workspaceBlocks } from './app-page';
 import { PHONES, sidewaysOverflow, smallControls } from './phone-page';
+import { showTool } from './tool-page';
 
 const TOOL_PLUGINS = ['Mode wheel', 'Tempo', 'Meter', 'Music Keyboard', 'Status'];
 
@@ -16,14 +17,6 @@ async function turnOnPlugins(page: Page, names: readonly string[]): Promise<void
     await expect(screen.getByRole('switch', { name, exact: true })).toBeChecked();
   }
   await screen.getByRole('button', { name: 'Close plugins and presets' }).click();
-}
-
-async function openTool(page: Page, title: string): Promise<Locator> {
-  await chooseProjectAction(page, 'Tools…');
-  await page.getByRole('dialog', { name: 'Tools' }).getByRole('button', { name: title }).click();
-  const tool = page.getByRole('dialog', { name: title });
-  await expect(tool).toBeVisible();
-  return tool;
 }
 
 async function closeTool(tool: Locator): Promise<void> {
@@ -51,18 +44,18 @@ test.beforeEach(async ({ page }) => {
 test('"Every tool that writes blocks undoes in one step": the Mode wheel, Tempo and Music Keyboard each write blocks, undo them and close', async ({
   page,
 }) => {
-  const wheel = await openTool(page, 'Mode wheel');
+  const wheel = await showTool(page, 'Mode wheel');
   await wheel.getByRole('checkbox', { name: 'do♯' }).click();
   await makeBlocksThenUndo(page, wheel, 9);
   await closeTool(wheel);
 
-  const tempo = await openTool(page, 'Tempo');
+  const tempo = await showTool(page, 'Tempo');
   await tempo.getByRole('button', { name: 'Faster' }).click();
   await expect(tempo.getByRole('spinbutton', { name: 'Beats per minute' })).toHaveValue('99');
   await makeBlocksThenUndo(page, tempo, 1);
   await closeTool(tempo);
 
-  const keyboard = await openTool(page, 'Music Keyboard');
+  const keyboard = await showTool(page, 'Music Keyboard');
   await keyboard.getByRole('button', { name: 'mi 4' }).click();
   await expect(keyboard.getByRole('list', { name: 'Recorded notes' })).toContainText('mi 4');
   await makeBlocksThenUndo(page, keyboard, 3);
@@ -72,11 +65,11 @@ test('"Every tool that writes blocks undoes in one step": the Mode wheel, Tempo 
 test('the Status tool says nothing is running until Play, and the Meter tool plays its beats', async ({
   page,
 }) => {
-  const status = await openTool(page, 'Status');
+  const status = await showTool(page, 'Status');
   await expect(status).toContainText('Nothing is running');
   await closeTool(status);
 
-  const meter = await openTool(page, 'Meter');
+  const meter = await showTool(page, 'Meter');
   await meter.getByRole('button', { name: 'Beat 2' }).click();
   await expect(meter.getByRole('button', { name: 'Beat 2' })).toHaveAttribute(
     'aria-pressed',
@@ -93,7 +86,7 @@ for (const phone of PHONES) {
     page,
   }) => {
     await page.setViewportSize({ width: phone.width, height: phone.height });
-    const keyboard = await openTool(page, 'Music Keyboard');
+    const keyboard = await showTool(page, 'Music Keyboard');
 
     await expect(keyboard).toHaveAttribute('data-mode', 'sheet');
     expect(await sidewaysOverflow(page)).toBe(0);

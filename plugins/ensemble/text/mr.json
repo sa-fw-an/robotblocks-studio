@@ -1,0 +1,104 @@
+{
+  "title": "संगीतमंडळी",
+  "palettes": {
+    "ensemble": "संगीतमंडळी"
+  },
+  "name": {
+    "label": "कासवाचे नाव"
+  },
+  "set-name": {
+    "label": "नाव सेट करा",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "thread-count": {
+    "label": "टर्टल संख्या"
+  },
+  "nth-thread": {
+    "label": "एनथ टर्टलचे नाव",
+    "slots": {
+      "number": "संख्या"
+    }
+  },
+  "thread-exists": {
+    "label": "सापडलेला टर्टल",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "as-thread": {
+    "label": "कासव सेट करा",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "new-thread": {
+    "label": "नवीन टर्टल",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "start-thread": {
+    "label": "कासव सुरू करा",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "stop-thread": {
+    "label": "कासव थांबवा",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "sync": {
+    "label": "टर्टल सिंक",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "thread-x": {
+    "label": "कासव x",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "thread-y": {
+    "label": "कासव y",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "thread-heading": {
+    "label": "कासव हेडिंग",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "thread-color": {
+    "label": "कासवाचा रंग",
+    "slots": {
+      "name": "नाम"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "नाम",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "set-thread-color": {
+    "label": "टर्टल रंग सेट करा",
+    "slots": {
+      "color": "रंग"
+    }
+  },
+  "thread-heap": {
+    "label": "कासव इंडेक्स हीप",
+    "slots": {
+      "name": "नाम",
+      "index": "इंडेक्स"
+    }
+  }
+}

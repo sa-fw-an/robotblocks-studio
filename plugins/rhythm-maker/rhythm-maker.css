@@ -1,0 +1,191 @@
+/* The Rhythm Maker. Colours come only from the theme's CSS variables (09 §8). */
+
+.rhythm-maker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  padding: 0.75rem;
+  color: var(--ui-text);
+}
+
+.rhythm-maker-toolbar,
+.rhythm-maker-modes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Controls are a full touch target with a small radius; hovering changes only the border (09 §8.1, §8.3). */
+.rhythm-maker button,
+.rhythm-maker-parts input {
+  min-height: var(--rbs-touch);
+  padding: 0 0.875rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.rhythm-maker button:hover:not(:disabled) {
+  border-color: var(--ui-accent);
+}
+
+.rhythm-maker button:focus-visible,
+.rhythm-maker-parts input:focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+
+.rhythm-maker button:disabled {
+  color: var(--ui-muted);
+  cursor: default;
+}
+
+.rhythm-maker button.is-main {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent);
+  color: var(--ui-textOnColor);
+}
+
+/* The modes are one row of choices, joined like the window's other choice buttons, never pills. */
+.rhythm-maker-choice {
+  display: inline-flex;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  overflow: hidden;
+}
+
+.rhythm-maker-choice label {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--rbs-touch);
+  padding: 0 0.875rem;
+  background: var(--ui-panel);
+  cursor: pointer;
+}
+
+.rhythm-maker-choice label + label {
+  border-inline-start: 1px solid var(--ui-border);
+}
+
+.rhythm-maker-choice input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rhythm-maker-choice label:has(input:checked) {
+  background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-panel));
+  color: var(--ui-text);
+  font-weight: 600;
+}
+
+.rhythm-maker-choice label:has(input:focus-visible) {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: -2px;
+}
+
+.rhythm-maker-parts {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rhythm-maker-parts input {
+  width: 5rem;
+  cursor: text;
+}
+
+.rhythm-maker-tap-now {
+  margin: 0;
+  color: var(--ui-accent);
+  font-weight: 600;
+}
+
+/* The rulers scroll sideways inside the window, so long rulers fit a phone's sheet too (09 §6.1). */
+.rhythm-maker-rulers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem;
+  overflow-x: auto;
+  list-style: none;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  background: var(--ui-bg);
+}
+
+.rhythm-maker-ruler {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.rhythm-maker .rhythm-maker-play {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  flex: none;
+  min-width: 6.5rem;
+  border-color: transparent;
+  background: var(--block-drums-drum-fill, var(--ui-panel));
+  color: var(--block-text, var(--ui-text));
+  text-align: start;
+  white-space: nowrap;
+}
+
+.rhythm-maker .rhythm-maker-play[aria-pressed='true'] {
+  border-color: var(--ui-text);
+}
+
+.rhythm-maker-pieces {
+  display: flex;
+  flex: none;
+}
+
+/* Pieces sit edge to edge like a ruler's marks, in two alternating shades as in v3. */
+.rhythm-maker .rhythm-maker-piece {
+  flex: none;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0;
+  border-inline-start-width: 0;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.rhythm-maker .rhythm-maker-piece:first-child {
+  border-inline-start-width: 1px;
+  border-start-start-radius: var(--rbs-radius-control);
+  border-end-start-radius: var(--rbs-radius-control);
+}
+
+.rhythm-maker .rhythm-maker-piece:last-child {
+  border-start-end-radius: var(--rbs-radius-control);
+  border-end-end-radius: var(--rbs-radius-control);
+}
+
+.rhythm-maker .rhythm-maker-piece:nth-child(even) {
+  background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-panel));
+}
+
+.rhythm-maker .rhythm-maker-piece.is-rest {
+  background: var(--ui-bg);
+  color: var(--ui-muted);
+  border-style: dashed;
+}
+
+.rhythm-maker .rhythm-maker-piece[data-state='playing'],
+.rhythm-maker .rhythm-maker-piece[data-state='listening'] {
+  background: var(--ui-accent);
+  color: var(--ui-textOnColor);
+}
+
+.rhythm-maker .rhythm-maker-piece[data-state='counting'] {
+  border-color: var(--ui-accent);
+}

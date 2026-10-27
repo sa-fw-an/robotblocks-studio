@@ -1,0 +1,24 @@
+{
+  "title": "ప్రోగ్రామ్",
+  "palettes": {
+    "program": "ప్రోగ్రామ్"
+  },
+  "make-block": {
+    "label": "ప్రోగ్రామ్తాత కొత్త బ్లాక్ను సృష్టించండి.",
+    "slots": {
+      "name": "పేరు",
+      "inputs": "ఇన్‌పుట్"
+    }
+  },
+  "connect-block": {
+    "options": {
+      "next": "క్రింద"
+    }
+  },
+  "move-block": {
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  }
+}

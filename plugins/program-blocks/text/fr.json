@@ -1,0 +1,24 @@
+{
+  "title": "Programme",
+  "palettes": {
+    "program": "Programme"
+  },
+  "make-block": {
+    "label": "créer un bloc",
+    "slots": {
+      "name": "nom",
+      "inputs": "entrée"
+    }
+  },
+  "connect-block": {
+    "options": {
+      "next": "en dessous"
+    }
+  },
+  "move-block": {
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  }
+}

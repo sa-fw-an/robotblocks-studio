@@ -10,7 +10,8 @@
     { "name": "stage", "version": 1 },
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "data", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -32,8 +33,8 @@
       "slots": { "size": { "block": "b98" } },
       "next": "b37"
     },
-    "b37": { "name": "v3.emptyHeap", "next": "b34" },
-    "b33": { "name": "v3.push", "slots": { "arg1": 0 } },
+    "b37": { "name": "data.empty", "next": "b34" },
+    "b33": { "name": "data.push", "slots": { "value": 0 } },
     "b34": {
       "name": "logic.repeat",
       "slots": { "times": 960 },
@@ -114,7 +115,7 @@
       "next": "b83"
     },
     "b82": { "name": "logic.get", "slots": { "name": "idx" } },
-    "b81": { "name": "v3.indexHeap", "slots": { "arg1": { "block": "b82" } } },
+    "b81": { "name": "data.index", "slots": { "index": { "block": "b82" } } },
     "b84": { "name": "logic.equal", "slots": { "left": { "block": "b81" }, "right": 0 } },
     "b85": { "name": "logic.not", "slots": { "value": { "block": "b84" } } },
     "b96": { "name": "logic.get", "slots": { "name": "pitchno" } },
@@ -135,8 +136,8 @@
     "b77": { "name": "logic.get", "slots": { "name": "idx" } },
     "b71": { "name": "turtle.color" },
     "b70": {
-      "name": "v3.setHeapEntry",
-      "slots": { "arg1": { "block": "b77" }, "arg2": { "block": "b71" } }
+      "name": "data.set-entry",
+      "slots": { "index": { "block": "b77" }, "value": { "block": "b71" } }
     },
     "b7": { "name": "turtle.pen-up", "next": "b168" },
     "b187": { "name": "v3.mousex", "slots": { "value": 548 } },
@@ -203,7 +204,7 @@
       "next": "b112"
     },
     "b135": { "name": "logic.get", "slots": { "name": "idx" } },
-    "b136": { "name": "v3.indexHeap", "slots": { "arg1": { "block": "b135" } } },
+    "b136": { "name": "data.index", "slots": { "index": { "block": "b135" } } },
     "b113": { "name": "logic.case", "slots": { "value": 0 }, "next": "b186" },
     "b126": { "name": "logic.get", "slots": { "name": "row" } },
     "b205": { "name": "logic.minus", "slots": { "left": { "block": "b126" }, "right": 1 } },

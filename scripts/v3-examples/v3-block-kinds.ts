@@ -1,7 +1,5 @@
-/** v3 blocks whose arguments our block reads only as numbers. v3's plus also joins words; ours can't yet. */
+/** v3 blocks whose arguments our block reads only as numbers. Plus joins words too, as v3's does, so it isn't here. */
 export const NUMBERS_ONLY_BLOCKS: ReadonlySet<string> = new Set([
-  'plus',
-  'plus2',
   'minus',
   'minus2',
   'multiply',
@@ -65,7 +63,12 @@ export const SEE_THROUGH_BLOCKS: ReadonlySet<string> = new Set([
 ]);
 
 /** v3 value blocks that need more than a plain rule (see special-blocks.ts). */
-export const SPECIAL_VALUES: ReadonlySet<string> = new Set(['calcArg', 'namedcalcArg', 'mypitch']);
+export const SPECIAL_VALUES: ReadonlySet<string> = new Set([
+  'calcArg',
+  'namedcalcArg',
+  'mypitch',
+  'makeblock',
+]);
 
 /** v3 value blocks we don't have yet. Knowing they are values tells a placeholder which docks are slots. */
 export const UNSUPPORTED_VALUES: ReadonlySet<string> = new Set([
@@ -75,18 +78,6 @@ export const UNSUPPORTED_VALUES: ReadonlySet<string> = new Set([
   'mycursorout',
   'mycursordown',
   'mycursorup',
-  'turtlename',
-  'nthturtle',
-  'turtlecount',
-  'xturtle',
-  'yturtle',
-  'turtleheap',
-  'heap',
-  'heapLength',
-  'heapEmpty',
-  'indexHeap',
-  'pop',
-  'getDict',
   'getDict2',
   'mousex',
   'mousey',

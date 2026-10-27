@@ -1,19 +1,6 @@
-import {
-  addFractions,
-  defineBlock,
-  fractionFromNumber,
-  isFraction,
-  readFraction,
-} from '@rbs/plugin-api';
-import type { Fraction, Value } from '@rbs/plugin-api';
+import { addFractions, defineBlock } from '@rbs/plugin-api';
+import { readExactNumber } from '../values';
 import { readVariable, VARIABLE_NAME_SLOT, writeVariable } from '../variables';
-
-function readExactNumber(value: Value): Fraction | undefined {
-  if (typeof value === 'number') return fractionFromNumber(value);
-  if (typeof value === 'string') return readFraction(value);
-  if (isFraction(value)) return value;
-  return undefined;
-}
 
 export default defineBlock({
   name: 'change-by',

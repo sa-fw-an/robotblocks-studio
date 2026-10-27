@@ -1,0 +1,161 @@
+/* The Phrase Maker. Colours come only from the theme's CSS variables (09 §8). */
+
+.phrase-maker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 0.75rem;
+  color: var(--ui-text);
+}
+
+.phrase-maker-toolbar,
+.phrase-maker-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Controls are a full touch target with a small radius; hovering changes only the border (09 §8.1, §8.3). */
+.phrase-maker button {
+  min-height: var(--rbs-touch);
+  padding: 0 0.875rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.phrase-maker button:hover:not(:disabled) {
+  border-color: var(--ui-accent);
+}
+
+.phrase-maker button:focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+
+.phrase-maker button:disabled {
+  color: var(--ui-muted);
+  cursor: default;
+}
+
+.phrase-maker button.is-main {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent);
+  color: var(--ui-textOnColor);
+}
+
+/* The grid scrolls inside the window, so a long phrase fits a phone's sheet too (09 §6.1). */
+.phrase-maker-scroll {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  background: var(--ui-bg);
+}
+
+.phrase-maker-grid {
+  border-collapse: separate;
+  border-spacing: 2px;
+  padding: 0.25rem;
+}
+
+.phrase-maker-grid th,
+.phrase-maker-grid td {
+  padding: 0;
+}
+
+/* The row names and the note values stay in view while the grid scrolls past. */
+.phrase-maker-grid th,
+.phrase-maker-values td {
+  position: sticky;
+  z-index: 1;
+  background: var(--ui-bg);
+}
+
+.phrase-maker-grid th {
+  inset-inline-start: 0;
+}
+
+.phrase-maker-values td {
+  bottom: 0;
+}
+
+.phrase-maker-values td:first-child {
+  inset-inline-start: 0;
+  z-index: 2;
+}
+
+.phrase-maker .phrase-maker-row {
+  width: 100%;
+  min-width: 5rem;
+  border-color: transparent;
+  background: var(--block-music-pitch-fill, var(--ui-panel));
+  color: var(--block-text, var(--ui-text));
+  text-align: start;
+  white-space: nowrap;
+}
+
+.phrase-maker .phrase-maker-row.is-drum {
+  background: var(--block-drums-drum-fill, var(--ui-panel));
+}
+
+.phrase-maker .phrase-maker-row[aria-pressed='true'],
+.phrase-maker .phrase-maker-value[aria-pressed='true'] {
+  border-color: var(--ui-text);
+}
+
+.phrase-maker .phrase-maker-cell {
+  display: block;
+  padding: 0;
+  border-radius: var(--rbs-radius-badge);
+}
+
+.phrase-maker .phrase-maker-cell[aria-pressed='true'] {
+  border-color: var(--ui-text);
+  background: var(--ui-text);
+}
+
+/* The column that sounds now is tinted with the accent, as v3 lit up the playing column. */
+.phrase-maker-grid td[data-playing] .phrase-maker-cell {
+  border-color: var(--ui-accent);
+  background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-panel));
+}
+
+.phrase-maker-grid td[data-playing] .phrase-maker-cell[aria-pressed='true'] {
+  background: var(--ui-accent);
+}
+
+.phrase-maker .phrase-maker-value {
+  width: 100%;
+  padding: 0 0.25rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ui-muted);
+  font-size: 0.8125rem;
+}
+
+.phrase-maker-tuplet {
+  display: block;
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.phrase-maker-bar {
+  padding: 0.5rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  background: var(--ui-panel);
+}
+
+.phrase-maker-bar-title {
+  margin-inline-end: 0.25rem;
+  font-weight: 600;
+}
