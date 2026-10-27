@@ -5,6 +5,7 @@ import type { PlainValue } from '@rbs/plugin-api';
 import type { PaletteGroup } from '../palette-list';
 import type { UserSettings } from '../window/user-settings';
 import type { BlockEditor } from './block-editor';
+import { readMyBlocks } from './my-blocks';
 import { groupKey, isPaletteKey, paletteKey, PaletteTree, SearchResults } from './palette-tree';
 
 // Which rows of the palette tree are open is kept per user, not in the project (09 §12).
@@ -69,13 +70,14 @@ function useShowOpenedPalette(editor: BlockEditor) {
 function useOpenRows(editor: BlockEditor, userSettings: UserSettings) {
   const values = useSyncExternalStore(userSettings.subscribe, userSettings.read);
   const openKeys = readOpenRows(values[OPEN_ROWS_SETTING], editor.palettes);
+  const myBlocks = readMyBlocks(values);
   const showOpenedPalette = useShowOpenedPalette(editor);
   function toggle(key: string, isOpen: boolean): void {
     const others = openKeys.filter((open) => open !== key);
     void userSettings.change(OPEN_ROWS_SETTING, isOpen ? [...others, key] : others);
     if (isOpen && isPaletteKey(key)) showOpenedPalette(key);
   }
-  return { openKeys, toggle };
+  return { openKeys, toggle, myBlocks };
 }
 
 type PaletteBarProps = { editor: BlockEditor; userSettings: UserSettings };
@@ -83,7 +85,7 @@ type PaletteBarProps = { editor: BlockEditor; userSettings: UserSettings };
 /** The palette bar: search, then the palettes as a tree of plugins, palettes and blocks. Mount it in `palette.bar` (09 §3.3). */
 export function PaletteBar({ editor, userSettings }: PaletteBarProps) {
   const [query, setQuery] = useState('');
-  const { openKeys, toggle } = useOpenRows(editor, userSettings);
+  const { openKeys, toggle, myBlocks } = useOpenRows(editor, userSettings);
   const isSearching = query.trim() !== '';
   return (
     <nav
@@ -97,7 +99,7 @@ export function PaletteBar({ editor, userSettings }: PaletteBarProps) {
       {isSearching ? (
         <SearchResults editor={editor} blocks={searchBlocks(editor, query)} />
       ) : (
-        <PaletteTree editor={editor} openKeys={openKeys} toggle={toggle} />
+        <PaletteTree editor={editor} openKeys={openKeys} toggle={toggle} myBlocks={myBlocks} />
       )}
     </nav>
   );

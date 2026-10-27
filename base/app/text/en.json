@@ -394,6 +394,14 @@
       "needsYesNo": "This needs yes or no, but got {value}.",
       "runningBlock": "Can't remove a block that is running.",
       "tooManyEdits": "This program made too many changes to itself."
+    },
+    "myBlocks": {
+      "title": "My Blocks",
+      "saveTitle": "Save to My Blocks",
+      "nameLabel": "Name",
+      "save": "Save",
+      "cancel": "Cancel",
+      "needs": "needs the {plugin} plugin"
     }
   },
   "plugins": {

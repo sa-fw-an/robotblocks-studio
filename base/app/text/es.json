@@ -466,6 +466,14 @@
       "needsYesNo": "Esto necesita sí o no, pero recibió {value}.",
       "runningBlock": "No se puede quitar un bloque que se está ejecutando.",
       "tooManyEdits": "Este programa se cambió a sí mismo demasiadas veces."
+    },
+    "myBlocks": {
+      "title": "Mis bloques",
+      "saveTitle": "Guardar en Mis bloques",
+      "nameLabel": "Nombre",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "needs": "necesita el complemento {plugin}"
     }
   },
   "plugins": {

@@ -22,6 +22,7 @@ import type { BlockBox, StackLayout } from './layout-types';
 import { openWorkspaceMenu, useWorkspaceGestures } from './use-workspace-gestures';
 import { pressWorkspaceKey } from './workspace-keys';
 import { BlockBubble, TrashPanel, WorkspaceButtons, belongsInsideWords } from './workspace-panels';
+import { SaveMyBlockForm } from './my-block-form';
 import type { Camera, DragState } from './workspace-view';
 
 type Size = { width: number; height: number };
@@ -235,6 +236,21 @@ function World(props: { editor: BlockEditor; project: Project }) {
   );
 }
 
+// The buttons, panels, menus and pickers drawn over the blocks.
+function WorkspaceOverlays({ editor }: { editor: BlockEditor }) {
+  return (
+    <>
+      <WorkspaceButtons editor={editor} />
+      <TrashPanel editor={editor} />
+      <BlockBubble editor={editor} />
+      <SaveMyBlockForm editor={editor} />
+      <OpenMenu editor={editor} />
+      <DragGhost editor={editor} />
+      <SlotPicker editor={editor} />
+    </>
+  );
+}
+
 /** The workspace: every stack of the project, redrawn after every change. Mount it in the `workspace` space (08 §7, 09 §3). */
 export function Workspace(props: { editor: BlockEditor }) {
   const { editor } = props;
@@ -267,12 +283,7 @@ export function Workspace(props: { editor: BlockEditor }) {
       >
         <World editor={editor} project={project} />
       </div>
-      <WorkspaceButtons editor={editor} />
-      <TrashPanel editor={editor} />
-      <BlockBubble editor={editor} />
-      <OpenMenu editor={editor} />
-      <DragGhost editor={editor} />
-      <SlotPicker editor={editor} />
+      <WorkspaceOverlays editor={editor} />
     </div>
   );
 }
