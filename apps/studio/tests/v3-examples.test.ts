@@ -8,7 +8,16 @@ const KNOWN_GAPS: Record<string, string[]> = {
   'on-beat.json': ['drums.play-drum'],
   // It needs a key press and a typed answer; a headless run reads key code 0 and the answer 0, which v3 skips.
   '5-limit-lattice.json': ['logic.to-letter', 'music.hertz'],
+  // It reads a box whose name a click works out, and a headless run has no clicks.
+  'rhythm-circle.json': ['logic.get'],
 };
+// Examples that play only when someone clicks a turtle, presses the mouse or types an answer; a headless run never does.
+const NEEDS_SOMEONE = new Set([
+  '5-edo-using-ensemble-blocks.json',
+  'drum-machine.json',
+  'hyperscore-tonal.json',
+  'tonality-square.json',
+]);
 const PLACEHOLDER_PREFIX = 'v3.';
 // The biggest examples, like a dragon curve of thousands of lines, take a few seconds to run.
 const RUN_TIMEOUT = 30_000;
@@ -101,7 +110,10 @@ test.each(examples)('$title fails no block, apart from blocks we lack', async ({
 
 // A known gap stops a thread early, so those examples are left out here.
 const fullyConverted = examples.filter(
-  (example) => example.unsupported.length === 0 && KNOWN_GAPS[example.file] === undefined,
+  (example) =>
+    example.unsupported.length === 0 &&
+    KNOWN_GAPS[example.file] === undefined &&
+    !NEEDS_SOMEONE.has(example.file),
 );
 
 test.each(fullyConverted)('$title plays notes when Play reaches a note', async ({ file }) => {
