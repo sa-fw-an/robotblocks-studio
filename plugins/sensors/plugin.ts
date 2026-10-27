@@ -7,4 +7,6 @@ export default {
   title: 'sensors.title',
   description: 'sensors.description',
   needs: ['stage'],
+  // A clicked turtle goes by its ensemble name when ensemble is on.
+  optionalNeeds: ['ensemble'],
 } satisfies PluginInfo;

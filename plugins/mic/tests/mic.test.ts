@@ -81,3 +81,14 @@ test('"stop() lets go": turning the plugin off lets go of the microphone', async
 
   expect(events).toEqual(['open', 'close']);
 });
+
+test('a run that finishes by itself lets go of the microphone', async () => {
+  const { mic, events } = makeFakeMic(true, HEARD);
+  const world = await startMic(mic, USES_MIC);
+  await world.prepare(false);
+
+  world.kernel.messages.send('run.finished', {});
+  await Promise.resolve(); // Messages arrive after the current step (03 §7).
+
+  expect(events).toEqual(['open', 'close']);
+});

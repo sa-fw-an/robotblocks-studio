@@ -1,1 +1,14 @@
-{}
+{
+  "sampler": {
+    "label": "샘플러"
+  },
+  "sample-instrument": {
+    "label": "견본",
+    "slots": {
+      "name": "이름",
+      "file": "파일",
+      "pitch": "정점",
+      "octave": "옥타브"
+    }
+  }
+}

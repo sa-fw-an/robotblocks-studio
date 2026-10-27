@@ -1,5 +1,5 @@
 import { definePlugin } from '@rbs/plugin-api';
-import type { PluginApi } from '@rbs/plugin-api';
+import type { PluginApi, RunInfo } from '@rbs/plugin-api';
 import { instrumentSlot } from './instrument-slot';
 import { BUILT_IN_INSTRUMENTS } from './instruments';
 import type { SoundService } from './services';
@@ -26,8 +26,10 @@ function findSound(api: PluginApi): FullSoundService {
   return api.services.get<FullSoundService>('sound');
 }
 
-// Every instrument the project names loads before run time 0 (07 §10.1).
-async function loadProjectInstruments(api: PluginApi): Promise<void> {
+// Every instrument the project names loads before run time 0 (07 §10.1). A headless run only
+// records, and a WAV export loads its own instruments offline, so it loads nothing (07 §13.2).
+async function loadProjectInstruments(api: PluginApi, run: RunInfo): Promise<void> {
+  if (run.isHeadless) return;
   const sound = findSound(api);
   // Play pressed during the Stop fade waits for the fade to end (07 §12.3).
   await sound.untilQuiet();
@@ -48,7 +50,7 @@ export default definePlugin({
     api.services.provide('sound.render', makeSoundRender(sound));
     const scope = makeSoundScope();
     api.services.provide('sound.scope', scope);
-    const mic = makeMicService(browserMicDevices);
+    const mic = makeMicService(browserMicDevices, api.engine);
     api.services.provide('sound.mic', mic);
     startSoundStatus(api, output);
     const stopListening = unlockOnTouch(output);

@@ -1,1 +1,14 @@
-{}
+{
+  "sampler": {
+    "label": "ตัวอย่าง"
+  },
+  "sample-instrument": {
+    "label": "ตัวอย่าง",
+    "slots": {
+      "name": "ชื่อ",
+      "file": "ไฟล์",
+      "pitch": "ระดับเสียง",
+      "octave": "เสียงแปดคู่"
+    }
+  }
+}

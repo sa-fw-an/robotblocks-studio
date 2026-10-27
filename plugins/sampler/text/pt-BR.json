@@ -1,1 +1,14 @@
-{}
+{
+  "sampler": {
+    "label": "amostrador"
+  },
+  "sample-instrument": {
+    "label": "amostra",
+    "slots": {
+      "name": "nome",
+      "file": "arquivo",
+      "pitch": "determinar o tom",
+      "octave": "oitava"
+    }
+  }
+}

@@ -1,1 +1,48 @@
-{}
+{
+  "timbre": {
+    "label": "timbre",
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "oscillator": {
+    "slots": {
+      "type": "ụdị",
+      "partials": "akụkụ"
+    }
+  },
+  "am-synth": {
+    "label": "AM synth",
+    "slots": {
+      "harmonicity": "nkwekọ"
+    }
+  },
+  "fm-synth": {
+    "label": "FM synth",
+    "slots": {
+      "modulation": "index modulation"
+    }
+  },
+  "duo-synth": {
+    "label": "duo synth",
+    "slots": {
+      "rate": "ọnụego vibrato",
+      "intensity": "ike vibrato"
+    }
+  },
+  "envelope": {
+    "slots": {
+      "attack": "mbuso agha",
+      "decay": "ire ere",
+      "sustain": "kwadoro",
+      "release": "ntọhapụ"
+    }
+  },
+  "filter": {
+    "slots": {
+      "type": "ụdị",
+      "rolloff": "mpịakọta",
+      "frequency": "ugboro ole"
+    }
+  }
+}

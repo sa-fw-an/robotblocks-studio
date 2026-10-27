@@ -149,7 +149,7 @@ export type SoundScopeService = {
   readWave(): Float32Array;
 };
 
-/** What the microphone hears now. All 0 while it is closed or permission was refused (07 §14). */
+/** What the microphone hears now. All 0 while it is closed, refused, or in a headless render (07 §14). */
 export type MicReading = {
   // 0 to 100.
   loudness: number;

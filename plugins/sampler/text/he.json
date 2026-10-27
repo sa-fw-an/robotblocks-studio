@@ -1,1 +1,14 @@
-{}
+{
+  "sampler": {
+    "label": "דַגָם"
+  },
+  "sample-instrument": {
+    "label": "דוּגמָה",
+    "slots": {
+      "name": "שם",
+      "file": "קוֹבֶץ",
+      "pitch": "מגרש מוזיקלי",
+      "octave": "אוֹקְטָבָה"
+    }
+  }
+}

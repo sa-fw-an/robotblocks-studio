@@ -1,1 +1,48 @@
-{}
+{
+  "timbre": {
+    "label": "音色",
+    "slots": {
+      "name": "名前"
+    }
+  },
+  "oscillator": {
+    "slots": {
+      "type": "種類",
+      "partials": "倍音"
+    }
+  },
+  "am-synth": {
+    "label": "AM シンセ",
+    "slots": {
+      "harmonicity": "倍音の音色"
+    }
+  },
+  "fm-synth": {
+    "label": "FM シンセ",
+    "slots": {
+      "modulation": "モジュレーションインデックス"
+    }
+  },
+  "duo-synth": {
+    "label": "シーケンサー込みシンセ",
+    "slots": {
+      "rate": "ビブラートエフェクタのレート",
+      "intensity": "ビブラートエフェクタの強度"
+    }
+  },
+  "envelope": {
+    "slots": {
+      "attack": "アタック",
+      "decay": "ディケイ",
+      "sustain": "サステイン",
+      "release": "リリース"
+    }
+  },
+  "filter": {
+    "slots": {
+      "type": "種類",
+      "rolloff": "ロールオフ",
+      "frequency": "周波数"
+    }
+  }
+}

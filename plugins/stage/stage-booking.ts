@@ -34,9 +34,12 @@ export type Stage = {
   middle: StagePoint;
   // Each sprite as it was last booked, by id, so other plugins can put things beside it.
   sprites: Map<string, StageSprite>;
-  // Only while a headless run is going: its own middle and sprites, so it changes nothing on screen (06 §16).
-  headless: { middle: StagePoint; sprites: Map<string, StageSprite> } | null;
+  // The newest render's own middle and sprites, used only while it runs blocks, so it changes nothing on screen (06 §16).
+  rendered: RunningPart;
 };
+
+/** What running blocks move: the middle and the sprites, of the screen or of a render. */
+type RunningPart = { middle: StagePoint; sprites: Map<string, StageSprite> };
 
 /** Books one picture change: recorded as data in a headless render, else `show` runs when due (07 §5, §13.2). */
 export type Book = (at: number, booking: [StageBookingName, PlainValue], show: () => void) => void;
@@ -44,12 +47,22 @@ export type Book = (at: number, booking: [StageBookingName, PlainValue], show: (
 // A piece's view and the run hooks get only the plugin's `api`, so each stage is found by it (09 §3.1).
 const stages = new WeakMap<PluginApi, Stage>();
 
-/** The sprites as the running blocks last booked them: the headless run's own while one is going. */
-export function bookedSprites(stage: Stage): Map<string, StageSprite> {
-  return stage.headless?.sprites ?? stage.sprites;
+// Asked at each use, never kept, so a render can't change what a live run sees (07 §13.2).
+function runningPart(api: PluginApi, stage: Stage): RunningPart {
+  return api.engine.isRendering() ? stage.rendered : stage;
 }
 
-function makeSharedPart(stage: Stage, book: Book): StageService {
+/** The sprites as the running blocks last booked them: a render's own while it runs blocks. */
+export function bookedSprites(api: PluginApi, stage: Stage): Map<string, StageSprite> {
+  return runningPart(api, stage).sprites;
+}
+
+/** A render's own empty middle and sprites, made when it starts. */
+export function makeRenderedPart(): RunningPart {
+  return { middle: { x: 0, y: 0 }, sprites: new Map() };
+}
+
+function makeSharedPart(api: PluginApi, stage: Stage, book: Book): StageService {
   const picture = stage.picture;
   return {
     draw: (at, drawing) => {
@@ -58,36 +71,36 @@ function makeSharedPart(stage: Stage, book: Book): StageService {
       });
     },
     showSprite: (at, id, sprite) => {
-      bookedSprites(stage).set(id, sprite);
+      bookedSprites(api, stage).set(id, sprite);
       book(at, ['stage.sprite', { id, sprite }], () => {
         placeSprite(picture, id, sprite);
       });
     },
     hideSprite: (at, id) => {
-      bookedSprites(stage).delete(id);
+      bookedSprites(api, stage).delete(id);
       book(at, ['stage.spriteHidden', { id }], () => {
         removeSprite(picture, id);
       });
     },
-    edges: () => edgesAround(stage.headless?.middle ?? stage.middle),
+    edges: () => edgesAround(runningPart(api, stage).middle),
     readColor,
   };
 }
 
 // Every picture change is booked at its run time, never drawn now (07 §5).
 /** The one way the stage's services book a change. */
-export function makeBook(api: PluginApi, stage: Stage): Book {
+export function makeBook(api: PluginApi): Book {
   return (at, [name, data], show) => {
     if (api.engine.isRendering()) api.engine.record(name, at, data);
-    else if (stage.headless === null) api.time.bookVisual(at, show);
+    else api.time.bookVisual(at, show);
   };
 }
 
 function makeService(api: PluginApi, stage: Stage): StageBlocksService {
-  const book = makeBook(api, stage);
+  const book = makeBook(api);
   const picture = stage.picture;
   return {
-    ...makeSharedPart(stage, book),
+    ...makeSharedPart(api, stage, book),
     setBackground: (at, color) => {
       book(at, ['stage.background', color], () => {
         setBackground(picture, color);
@@ -98,19 +111,14 @@ function makeService(api: PluginApi, stage: Stage): StageBlocksService {
         setGrid(picture, grid);
       });
     },
+    // A render moves only its own middle, so the screen stays as it was (06 §16).
     scroll: (at, by) => {
-      const headless = stage.headless;
-      if (headless === null) {
-        const middle = { x: stage.middle.x + by.x, y: stage.middle.y + by.y };
-        stage.middle = middle;
-        book(at, ['stage.scroll', by], () => {
-          setMiddle(picture, middle);
-        });
-        return;
-      }
-      // A headless run moves only its own middle, so the screen stays as it was (06 §16).
-      headless.middle = { x: headless.middle.x + by.x, y: headless.middle.y + by.y };
-      if (api.engine.isRendering()) api.engine.record('stage.scroll', at, by);
+      const part = runningPart(api, stage);
+      const middle = { x: part.middle.x + by.x, y: part.middle.y + by.y };
+      part.middle = middle;
+      book(at, ['stage.scroll', by], () => {
+        setMiddle(picture, middle);
+      });
     },
   };
 }
@@ -121,7 +129,7 @@ export function startStage(api: PluginApi): void {
     picture: makePicture(),
     middle: { x: 0, y: 0 },
     sprites: new Map(),
-    headless: null,
+    rendered: makeRenderedPart(),
   };
   stages.set(api, stage);
   api.services.provide('stage', makeService(api, stage));

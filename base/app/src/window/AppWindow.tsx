@@ -137,9 +137,7 @@ function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
         kernel,
         readProject: () => props.project.read(),
         lastSeed: () => props.run.read().seed,
-        stopRun: () => {
-          props.engine.stop();
-        },
+        whileExporting: (work) => props.run.whileExporting(work),
         blocksPicture: props.blocksPicture,
         playerPage: props.playerPage,
       }}

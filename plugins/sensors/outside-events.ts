@@ -1,5 +1,6 @@
 import { isPlainObject } from '@rbs/plugin-api';
 import type { PluginApi, SentMessage } from '@rbs/plugin-api';
+import type { EnsembleService } from '../ensemble/services';
 import type { StagePointerEvent, StagePointerService } from '../stage/services';
 import { keyCodeOf } from './key-codes';
 import type { SensorState } from './sensor-state';
@@ -21,11 +22,14 @@ function readKey(message: SentMessage): string {
   return isPlainObject(data) && typeof data.key === 'string' ? data.key : '';
 }
 
-// A turtle is named by the name slot of its stack's Start block, so a Start can say which turtle it means.
+// A turtle goes by its ensemble name, like "Yertle 2", so a Start can say which turtle it means.
+// With ensemble off, it is the name slot of its stack's Start block.
 function turtleNameOf(api: PluginApi, sprite: string | undefined): string | undefined {
   if (sprite?.startsWith(TURTLE_SPRITE) !== true) return undefined;
-  const top = api.program.read().blocks[sprite.slice(TURTLE_SPRITE.length)];
-  const name = top?.slots?.name;
+  const stack = sprite.slice(TURTLE_SPRITE.length);
+  const ensemble = api.services.find<EnsembleService>('ensemble');
+  if (ensemble !== undefined) return ensemble.memberName(stack) ?? '';
+  const name = api.program.read().blocks[stack]?.slots?.name;
   return typeof name === 'string' ? name : '';
 }
 

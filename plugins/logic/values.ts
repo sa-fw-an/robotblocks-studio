@@ -26,7 +26,6 @@ function valueToNumber(value: Value): number | undefined {
   return undefined;
 }
 
-// Numbers and fractions compare by size; anything else compares as text, so 3 equals "3".
 // Text like "3" or "1/3" counts as a number too, so a typed fraction stays exact.
 export function readExactNumber(value: Value): Fraction | undefined {
   if (typeof value === 'number') return fractionFromNumber(value);
@@ -35,6 +34,7 @@ export function readExactNumber(value: Value): Fraction | undefined {
   return undefined;
 }
 
+// Numbers and fractions compare by size; anything else compares as text, so 3 equals "3".
 export function isSameValue(left: Value, right: Value): boolean {
   const leftNumber = valueToNumber(left);
   const rightNumber = valueToNumber(right);

@@ -11,23 +11,29 @@ export const THREAD_NAME_SLOTS = {
   name: { type: 'text', default: 'Yertle' },
 } satisfies SlotDefinitions;
 
-function namedStacks(ctx: BlockCtx): Member[] {
-  const renamed = ctx.sharedMemory(memory).names;
-  return ctx.findStacks('logic.start').map((found) => {
-    const slotName = typeof found.slots.name === 'string' ? found.slots.name : '';
-    return { stack: found.id, name: renamed[found.id] ?? slotName };
+/** Names each start stack, in stack order: its new name from `set-name`, else its start block's.
+ * A second stack with the same name is "name 2", a third "name 3" (11 §9). */
+export function nameMembers(
+  starts: readonly Member[],
+  newNames: Readonly<Record<string, string>>,
+): Member[] {
+  const counts = new Map<string, number>();
+  return starts.map((start) => {
+    const name = newNames[start.stack] ?? start.name;
+    const count = (counts.get(name) ?? 0) + 1;
+    counts.set(name, count);
+    if (count === 1) return { stack: start.stack, name };
+    return { stack: start.stack, name: `${name} ${String(count)}`.trim() };
   });
 }
 
-/** Every start stack, in stack order. A second stack with the same name is "name 2", a third "name 3" (11 §9). */
+/** Every start stack, in stack order, by the name its turtle goes by. */
 export function listMembers(ctx: BlockCtx): Member[] {
-  const counts = new Map<string, number>();
-  return namedStacks(ctx).map((member) => {
-    const count = (counts.get(member.name) ?? 0) + 1;
-    counts.set(member.name, count);
-    if (count === 1) return member;
-    return { ...member, name: `${member.name} ${String(count)}`.trim() };
-  });
+  const starts = ctx.findStacks('logic.start').map((found) => ({
+    stack: found.id,
+    name: typeof found.slots.name === 'string' ? found.slots.name : '',
+  }));
+  return nameMembers(starts, ctx.sharedMemory(memory).names);
 }
 
 /** The turtle with this name. Stops the thread kindly if there is none, as v3 says "Cannot find turtle". */

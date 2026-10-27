@@ -1,1 +1,14 @@
-{}
+{
+  "sampler": {
+    "label": "campionatore"
+  },
+  "sample-instrument": {
+    "label": "Campione",
+    "slots": {
+      "name": "nome",
+      "file": "file",
+      "pitch": "pece",
+      "octave": "ottava"
+    }
+  }
+}

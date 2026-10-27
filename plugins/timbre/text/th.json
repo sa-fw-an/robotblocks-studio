@@ -1,1 +1,48 @@
-{}
+{
+  "timbre": {
+    "label": "เสียงต่ำ",
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "oscillator": {
+    "slots": {
+      "type": "พิมพ์",
+      "partials": "บางส่วน"
+    }
+  },
+  "am-synth": {
+    "label": "AM ซินธ์",
+    "slots": {
+      "harmonicity": "ความสามัคคี"
+    }
+  },
+  "fm-synth": {
+    "label": "เอฟเอ็มซินธ์",
+    "slots": {
+      "modulation": "ดัชนีการมอดูเลต"
+    }
+  },
+  "duo-synth": {
+    "label": "ซินธ์ดูโอ",
+    "slots": {
+      "rate": "อัตราการสั่นสะเทือน",
+      "intensity": "ความเข้มของการสั่น"
+    }
+  },
+  "envelope": {
+    "slots": {
+      "attack": "จู่โจม",
+      "decay": "การสลายตัว",
+      "sustain": "ยั่งยืน",
+      "release": "ปล่อย"
+    }
+  },
+  "filter": {
+    "slots": {
+      "type": "พิมพ์",
+      "rolloff": "การเปิดตัว",
+      "frequency": "ความถี่"
+    }
+  }
+}

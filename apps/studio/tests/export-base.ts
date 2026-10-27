@@ -1,4 +1,5 @@
 import { exportProject } from '@rbs/app';
+import type { ExportParts } from '@rbs/app';
 import type { Booking, PlainValue } from '@rbs/plugin-api';
 import type { RenderedSound, SoundService } from '../../../plugins/sound/services';
 import { makeTestPlugin, openProject, readTestFile, startTestBase } from './test-base';
@@ -79,12 +80,13 @@ export async function startExportBase(projectFile: string): Promise<ExportBase> 
 
 /** Runs one exporter through the App's real Export… path, with the seed of a last run of 1. */
 export function exportWith(base: TestBase, exporter: string) {
-  const parts = {
+  const parts: ExportParts = {
     kernel: base.kernel,
     readProject: () => base.program.read(),
     lastSeed: () => 1,
-    stopRun: () => {
+    whileExporting: (work) => {
       base.engine.stop();
+      return work();
     },
     blocksPicture: () => '',
     playerPage: () => Promise.resolve(''),

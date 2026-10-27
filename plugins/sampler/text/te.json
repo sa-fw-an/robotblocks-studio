@@ -1,1 +1,14 @@
-{}
+{
+  "sampler": {
+    "label": "సాంప్లర్"
+  },
+  "sample-instrument": {
+    "label": "నమూనా",
+    "slots": {
+      "name": "పేరు",
+      "file": "ఫైల్",
+      "pitch": "శ్రుతి",
+      "octave": "ఆక్టేవ్"
+    }
+  }
+}

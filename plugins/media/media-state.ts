@@ -5,8 +5,6 @@ import type { MediaPicture } from './services';
 
 /** What the media plugin keeps between runs: a URL for each added file's bytes, by asset id. */
 export type MediaState = {
-  // A headless run loads nothing and shows nothing (07 §13.2).
-  isHeadless: boolean;
   urls: Map<string, string>;
   // Only a run that spoke needs the browser's voice stopped.
   hasSpoken: boolean;
@@ -66,11 +64,12 @@ export function forgetFiles(state: MediaState): void {
   state.urls.clear();
 }
 
+// A headless render shows nothing and says nothing. Asked at each use, so a render never changes a live run (07 §13.2).
 function makeService(api: PluginApi, state: MediaState): MediaService {
   return {
     pictureOf: (file) => {
       const assetId = assetIdOf(file);
-      if (assetId === undefined || state.isHeadless) return { picture: '' };
+      if (assetId === undefined || api.engine.isRendering()) return { picture: '' };
       const url = state.urls.get(assetId);
       return url === undefined ? undefined : { picture: url };
     },
@@ -80,7 +79,7 @@ function makeService(api: PluginApi, state: MediaState): MediaService {
       return state.urls.has(assetId) ? soundInstrumentOf(assetId) : undefined;
     },
     speak: (at, text) => {
-      if (state.isHeadless) return;
+      if (api.engine.isRendering()) return;
       state.hasSpoken = true;
       api.time.bookVisual(at, () => {
         speechSynthesis.speak(new SpeechSynthesisUtterance(text));
@@ -106,7 +105,7 @@ export function stopSpeaking(state: MediaState): void {
 
 /** Makes the media state and gives the `media` service. Call it once, in `start`. */
 export function startMedia(api: PluginApi): MediaState {
-  const state: MediaState = { isHeadless: false, urls: new Map(), hasSpoken: false };
+  const state: MediaState = { urls: new Map(), hasSpoken: false };
   states.set(api, state);
   api.services.provide('media', makeService(api, state));
   return state;

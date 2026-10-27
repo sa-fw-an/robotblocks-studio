@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
-import { downloadFile } from '../storage/download-file';
+import { downloadFile } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
 import { exportProject } from './export-project';
 import type { ExportParts } from './export-project';

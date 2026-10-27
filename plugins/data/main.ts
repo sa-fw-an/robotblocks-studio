@@ -1,4 +1,4 @@
-import { definePlugin } from '@rbs/plugin-api';
+import { definePlugin, downloadFile } from '@rbs/plugin-api';
 import pushBlock from './blocks/push';
 import popBlock from './blocks/pop';
 import indexBlock from './blocks/index';
@@ -20,7 +20,6 @@ import setDictionaryBlock from './blocks/set-dictionary';
 import colors from './colors';
 import { heapOfStack, readHeapEntry } from './heaps';
 import memory from './memory';
-import { downloadText } from './save-file';
 import type { DataService } from './services';
 
 export default definePlugin({
@@ -54,7 +53,7 @@ export default definePlugin({
     const service: DataService = {
       readHeapEntry: (ctx, stack, index) => readHeapEntry(heapOfStack(ctx, stack), index),
       saveFile(fileName, text) {
-        if (!api.engine.isRendering()) downloadText(fileName, text);
+        if (!api.engine.isRendering()) downloadFile(fileName, text, 'application/json');
       },
     };
     api.services.provide('data', service);

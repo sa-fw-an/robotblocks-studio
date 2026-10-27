@@ -40,6 +40,7 @@ export type FakeWorld = {
   started: string[];
   stopped: number[];
   triggered: { name: string; data: PlainValue }[];
+  sent: { name: string; data: PlainValue }[];
   waits: Pause[];
   moves: { stack: string; x: number; y: number }[];
   shellHues: number[];
@@ -119,6 +120,9 @@ function threadParts(world: FakeWorld): Partial<BlockCtx> {
       world.triggered.push({ name, data });
       return [];
     },
+    send: (name, data) => {
+      world.sent.push({ name, data });
+    },
     *waitUntil(runTime) {
       world.now = runTime;
       yield* waitFor(world, { kind: 'until', time: runTime });
@@ -171,6 +175,7 @@ export function makeFakeWorld(names: string[] = []): FakeWorld {
     started: [],
     stopped: [],
     triggered: [],
+    sent: [],
     waits: [],
     moves: [],
     shellHues: [],

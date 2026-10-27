@@ -9,6 +9,7 @@ import { startPhraseMaker } from './start-phrase-maker';
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
+  vi.restoreAllMocks();
 });
 
 function makeToolWindow(openedFrom?: string) {
@@ -116,4 +117,26 @@ test('with the drums plugin off, there is no drum row', async () => {
   await showPhraseMaker(makeProject(), false);
 
   expect(screen.queryByRole('button', { name: 'snare, note 1' })).toBeNull();
+});
+
+test('Export saves the grid as a web page, and keeps its address until the download starts', async () => {
+  await showPhraseMaker();
+  vi.useFakeTimers();
+  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:test');
+  const revoke = vi.spyOn(URL, 'revokeObjectURL').mockReturnValue(undefined);
+  const names: string[] = [];
+  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+    this: HTMLAnchorElement,
+  ) {
+    names.push(this.download);
+  });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Export' }));
+  expect(names).toHaveLength(1);
+  expect(revoke).not.toHaveBeenCalled();
+
+  act(() => {
+    vi.runAllTimers();
+  });
+  expect(revoke).toHaveBeenCalledWith('blob:test');
 });

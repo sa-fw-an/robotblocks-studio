@@ -18,8 +18,9 @@ function exportParts(base: TestBase): ExportParts {
     kernel: base.kernel,
     readProject: () => base.program.read(),
     lastSeed: () => 1,
-    stopRun: () => {
+    whileExporting: (work) => {
       base.engine.stop();
+      return work();
     },
     blocksPicture: () => '',
     playerPage: () => Promise.resolve(''),

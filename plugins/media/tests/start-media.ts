@@ -89,8 +89,14 @@ function projectWith(assets: ProjectAsset[]): Project {
   return { ...empty, plugins: [], settings: {}, pluginData: {}, assets, stacks: [], blocks: {} };
 }
 
-function makeBase(happened: Happened, project: Project, hasBytes: boolean) {
+function makeBase(
+  happened: Happened,
+  project: Project,
+  hasBytes: boolean,
+  render: { isOn: boolean },
+) {
   const base = makeBaseStandIns();
+  base.engine = { ...base.engine, isRendering: () => render.isOn };
   base.findText = (key) => key;
   base.announce = (words) => happened.announced.push(words);
   base.assets = {
@@ -134,13 +140,15 @@ export async function startMedia(
 ) {
   const happened = makeHappened();
   const project = projectWith(options.assets ?? []);
+  // A headless render the test can switch on, as the engine does while one runs blocks.
+  const render = { isOn: false };
   const kernel = await startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
       ...makeStandIns(happened, options.turtle),
     ],
     chosen: options.isSoundOn === false ? [info.name] : [info.name, 'sound'],
-    base: makeBase(happened, project, options.hasBytes ?? true),
+    base: makeBase(happened, project, options.hasBytes ?? true, render),
     reportError: (error) => {
       throw error;
     },
@@ -151,6 +159,7 @@ export async function startMedia(
     api,
     project,
     happened,
+    render,
     prepare: (isHeadless = false) => contents.run?.prepare?.(api, { isHeadless }),
     pressStop: () => contents.run?.stopped?.(api),
     ctx: makeBlockCtx(kernel.apiFor(info.name).services),

@@ -13,7 +13,7 @@ import { colorFromText, colorToText } from './color-reading';
 import colors from './colors';
 import { makePictureService } from './picture-service';
 import { backgroundSetting, keepDrawingSetting, readDefaultBackground } from './settings';
-import { findStage, resetStage, startStage } from './stage-booking';
+import { findStage, makeRenderedPart, resetStage, startStage } from './stage-booking';
 import { startPointer } from './stage-pointer';
 import { STAGE_HEIGHT, STAGE_WIDTH } from './stage-size';
 import { startSprites } from './stage-sprites';
@@ -61,15 +61,10 @@ export default definePlugin({
     startPointer(api, () => readDefaultBackground(api));
   },
   run: {
-    // Every run, a clicked stack too, gets ready first, so a finished headless run never hides the next one.
-    prepare(api) {
-      findStage(api).headless = null;
-      return Promise.resolve();
-    },
     reset(api, run) {
       const stage = findStage(api);
-      // A headless run has no screen, so the stage books nothing in it (06 §16).
-      if (run.isHeadless) stage.headless = { middle: { x: 0, y: 0 }, sprites: new Map() };
+      // A headless run has no screen, so it starts its own middle and sprites (06 §16).
+      if (run.isHeadless) stage.rendered = makeRenderedPart();
       else resetStage(stage, api.settings.read(keepDrawingSetting));
     },
   },
