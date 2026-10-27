@@ -1,5 +1,5 @@
-import { readFraction } from '@rbs/plugin-api';
-import type { Booking, Fraction, HeadlessRender, SentMessage } from '@rbs/plugin-api';
+import { isPlainObject, readFraction } from '@rbs/plugin-api';
+import type { Booking, Fraction, HeadlessRender, PlainValue, SentMessage } from '@rbs/plugin-api';
 import type { SoundBookings } from '../sound/services';
 
 /** One pitch as music named it, like `sol 4` or `B♭ 3`, with the hertz it sounded at when known. */
@@ -25,8 +25,6 @@ type NotePlayed = {
   wholeNotesPlayed: string;
   noteValue: string;
 };
-
-type ThreadStarted = { stack: string; name: string };
 
 // A note's sounds are booked at the same run time as its message's `start`, one per pitch, in order.
 function soundingKey(thread: number, at: number): string {
@@ -55,14 +53,40 @@ function readNote(played: NotePlayed, hertz: Map<string, number[]>): PlayedNote 
   };
 }
 
+// Messages come from other plugins and the engine, so each field is checked before it is used.
+function textIn(data: PlainValue, field: string): string {
+  const value = isPlainObject(data) ? data[field] : undefined;
+  return typeof value === 'string' ? value : '';
+}
+
+function textListIn(data: PlainValue, field: string): string[] {
+  const value = isPlainObject(data) ? data[field] : undefined;
+  if (!Array.isArray(value)) return [];
+  return value.filter((item) => typeof item === 'string');
+}
+
+// Undefined when a field is missing or of the wrong type, so the message is skipped.
+function readNotePlayed(data: PlainValue): NotePlayed | undefined {
+  if (!isPlainObject(data)) return undefined;
+  const { thread, start, wholeNotesPlayed, noteValue } = data;
+  if (typeof thread !== 'number' || typeof start !== 'number') return undefined;
+  if (typeof wholeNotesPlayed !== 'string' || typeof noteValue !== 'string') return undefined;
+  const pitches = textListIn(data, 'pitches');
+  return { thread, start, wholeNotesPlayed, noteValue, pitches, drums: textListIn(data, 'drums') };
+}
+
 // Thread ids count up from 1 in the order threads start, one `run.threadStarted` each (06 §5).
 function startedThreads(messages: readonly SentMessage[]): PlayedThread[] {
   return messages
     .filter((message) => message.name === 'run.threadStarted')
     .map((message, index) => {
-      // The engine sends exactly this shape as `run.threadStarted` (06 §11).
-      const started = message.data as ThreadStarted;
-      return { thread: index + 1, stack: started.stack, name: started.name, notes: [] };
+      const { data } = message;
+      return {
+        thread: index + 1,
+        stack: textIn(data, 'stack'),
+        name: textIn(data, 'name'),
+        notes: [],
+      };
     });
 }
 
@@ -71,9 +95,8 @@ export function readPlayedThreads(render: HeadlessRender): PlayedThread[] {
   const threads = startedThreads(render.messages);
   const hertz = hertzByNote(render.bookings);
   for (const message of render.messages) {
-    if (message.name !== 'music.notePlayed') continue;
-    // The music plugin sends exactly NotePlayed as `music.notePlayed` (plugins/music/README.md).
-    const played = message.data as NotePlayed;
+    const played = message.name === 'music.notePlayed' ? readNotePlayed(message.data) : undefined;
+    if (played === undefined) continue;
     threads[played.thread - 1]?.notes.push(readNote(played, hertz));
   }
   return threads.filter((thread) => thread.notes.length > 0);
