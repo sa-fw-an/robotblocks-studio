@@ -1,0 +1,24 @@
+{
+  "title": "程式",
+  "palettes": {
+    "program": "程式"
+  },
+  "make-block": {
+    "label": "製作區塊",
+    "slots": {
+      "name": "姓名",
+      "inputs": "輸入"
+    }
+  },
+  "connect-block": {
+    "options": {
+      "next": "以下"
+    }
+  },
+  "move-block": {
+    "slots": {
+      "x": "X座標",
+      "y": "Y座標"
+    }
+  }
+}

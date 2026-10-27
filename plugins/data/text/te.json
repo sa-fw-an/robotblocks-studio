@@ -1,0 +1,98 @@
+{
+  "palettes": {
+    "heap": "హీప్",
+    "dictionary": "నిఘంటువు"
+  },
+  "push": {
+    "label": "నెట్టు",
+    "slots": {
+      "value": "విలువ"
+    }
+  },
+  "pop": {
+    "label": "ఎగసి"
+  },
+  "index": {
+    "label": "ఇండెక్స్ హీప్",
+    "slots": {
+      "index": "సూచి"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "సూచి",
+      "value": "విలువ"
+    }
+  },
+  "length": {
+    "label": "హీప్ లెంత్"
+  },
+  "is-empty": {
+    "label": "హీప్ ఖాళీ?"
+  },
+  "empty": {
+    "label": "ఖాళీ హీప్"
+  },
+  "reverse": {
+    "label": "హీప్ క్రమాను ప్రతిపలకం చేస్తుంది."
+  },
+  "heap": {
+    "label": "హీప్"
+  },
+  "show-heap": {
+    "label": "హీప్ అంశాలను చూపుము"
+  },
+  "save-heap": {
+    "label": "హీప్ను సేవ్ చేయండి",
+    "slots": {
+      "file": "ఫైల్"
+    }
+  },
+  "set-heap": {
+    "label": "హీప్‌ను లోడ్ చేయండి",
+    "slots": {
+      "heap": "హీప్"
+    }
+  },
+  "set": {
+    "label": "కొరకు డిక్షనరీలో విలువను సెట్ చేయి",
+    "slots": {
+      "name": "పేరు",
+      "key": "కీ",
+      "value": "విలువ"
+    }
+  },
+  "get": {
+    "label": "కొరకు డిక్షనరీ నుండి విలువను తరిమించు",
+    "slots": {
+      "name": "పేరు",
+      "key": "కీ"
+    }
+  },
+  "dictionary": {
+    "label": "నిఘంటువు",
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "show-dictionary": {
+    "label": "డిక్షనరీని ప్రదర్శించు",
+    "slots": {
+      "name": "పేరు"
+    }
+  },
+  "save-dictionary": {
+    "label": "నిఘంటువును సేవ్ చేయండి",
+    "slots": {
+      "name": "పేరు",
+      "file": "ఫైల్"
+    }
+  },
+  "set-dictionary": {
+    "label": "సెట్ నిఘంటువు",
+    "slots": {
+      "name": "పేరు",
+      "dictionary": "నిఘంటువు"
+    }
+  }
+}

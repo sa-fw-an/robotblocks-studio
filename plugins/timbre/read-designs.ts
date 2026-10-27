@@ -1,0 +1,103 @@
+import type { Project, ProjectBlock } from '@rbs/plugin-api';
+import type { SynthDesign } from '../sound/services';
+import { FILTER_KINDS, ROLLOFFS, SYNTH_BLOCKS, WAVES } from './design-parts';
+import { findStackTops, listMouth } from './mouth-chain';
+import { TIMBRE_BLOCKS } from './timbre-blocks';
+
+/** A timbre block's instrument: its full instrument name and its design. */
+export type NamedDesign = { instrument: string; design: SynthDesign };
+
+// Envelope slots count 0 to 100, as in v3: hundredths of a second, and a sustain level in percent.
+const PERCENT = 100;
+
+// A slot holding a plugged block, or no saved value, reads as the block's default.
+function readSlot(block: ProjectBlock, slot: string): unknown {
+  const saved = block.slots?.[slot];
+  if (typeof saved === 'number' || typeof saved === 'string') return saved;
+  return TIMBRE_BLOCKS[block.name]?.slots?.[slot]?.default;
+}
+
+function readNumber(block: ProjectBlock, slot: string): number {
+  const value = readSlot(block, slot);
+  return typeof value === 'number' ? value : 0;
+}
+
+function readChoice<Choice>(
+  block: ProjectBlock,
+  slot: string,
+  choices: readonly [Choice, ...Choice[]],
+): Choice {
+  const value = readSlot(block, slot);
+  return choices.find((choice) => choice === value) ?? choices[0];
+}
+
+function readSynth(block: ProjectBlock): SynthDesign['synth'] {
+  switch (block.name) {
+    case 'timbre.am-synth':
+      return { kind: 'am', harmonicity: readNumber(block, 'harmonicity') };
+    case 'timbre.fm-synth':
+      return { kind: 'fm', modulationIndex: readNumber(block, 'modulation') };
+    case 'timbre.duo-synth': {
+      const vibrato = { depth: readNumber(block, 'intensity'), rateHz: readNumber(block, 'rate') };
+      return { kind: 'duo', vibrato };
+    }
+    default: {
+      const wave = readChoice(block, 'type', WAVES);
+      return { kind: 'oscillator', wave, partialCount: readNumber(block, 'partials') };
+    }
+  }
+}
+
+function readEnvelope(block: ProjectBlock): SynthDesign['envelope'] {
+  return {
+    attack: readNumber(block, 'attack') / PERCENT,
+    decay: readNumber(block, 'decay') / PERCENT,
+    sustain: readNumber(block, 'sustain') / PERCENT,
+    release: readNumber(block, 'release') / PERCENT,
+  };
+}
+
+/** What one filter block inside a timbre sets. */
+export function readFilter(block: ProjectBlock): SynthDesign['filters'][number] {
+  return {
+    kind: readChoice(block, 'type', FILTER_KINDS),
+    rolloff: readChoice(block, 'rolloff', ROLLOFFS),
+    hz: readNumber(block, 'frequency'),
+  };
+}
+
+/** How loud one partial block makes its harmonic, 0 to 1. */
+export function readPartial(block: ProjectBlock): number {
+  return readNumber(block, 'weight');
+}
+
+function isSynthBlock(block: ProjectBlock): boolean {
+  return SYNTH_BLOCKS.some((name) => name === block.name);
+}
+
+/** The design the blocks inside a timbre block make. Without a synth or envelope block, each block's defaults count. */
+export function readDesign(blocks: readonly ProjectBlock[]): SynthDesign {
+  const named = (name: string) => blocks.filter((block) => block.name === name);
+  return {
+    synth: readSynth(blocks.findLast(isSynthBlock) ?? { name: 'timbre.oscillator' }),
+    partials: named('timbre.partial').map(readPartial),
+    envelope: readEnvelope(named('timbre.envelope').at(-1) ?? { name: 'timbre.envelope' }),
+    filters: named('timbre.filter').map(readFilter),
+  };
+}
+
+/** The instrument a timbre block makes, named as the instrument slot reads typed text: `My Bell` gives `timbre.my-bell`. */
+export function instrumentOf(timbre: ProjectBlock): string {
+  const name = String(readSlot(timbre, 'name'));
+  return `timbre.${name.trim().toLowerCase().replaceAll(' ', '-')}`;
+}
+
+/** Every timbre block's instrument in the project, in stack order. */
+export function readDesigns(project: Project): NamedDesign[] {
+  return findStackTops(project, 'timbre.timbre').flatMap((top) => {
+    const timbre = project.blocks[top];
+    if (timbre === undefined) return [];
+    const blocks = listMouth(project, top).map((link) => link.block);
+    return [{ instrument: instrumentOf(timbre), design: readDesign(blocks) }];
+  });
+}

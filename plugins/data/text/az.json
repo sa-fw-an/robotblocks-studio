@@ -1,0 +1,98 @@
+{
+  "palettes": {
+    "heap": "Yığın",
+    "dictionary": "Lüğət"
+  },
+  "push": {
+    "label": "Yığına əlavə et",
+    "slots": {
+      "value": "dəyər"
+    }
+  },
+  "pop": {
+    "label": "Yığından çıxar"
+  },
+  "index": {
+    "label": "Yığından indekslə al",
+    "slots": {
+      "index": "indeks"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "indeks",
+      "value": "dəyər"
+    }
+  },
+  "length": {
+    "label": "yığının uzunluğu"
+  },
+  "is-empty": {
+    "label": "yığın boşdur?"
+  },
+  "empty": {
+    "label": "Yığını boşalt"
+  },
+  "reverse": {
+    "label": "Yığını tərsinə çevir"
+  },
+  "heap": {
+    "label": "yığın"
+  },
+  "show-heap": {
+    "label": "Yığını göstər"
+  },
+  "save-heap": {
+    "label": "Yığını yadda saxla",
+    "slots": {
+      "file": "Fayl"
+    }
+  },
+  "set-heap": {
+    "label": "Yığında qiymət təyin et",
+    "slots": {
+      "heap": "yığın"
+    }
+  },
+  "set": {
+    "label": "Qiyməti təyin et",
+    "slots": {
+      "name": "Ad",
+      "key": "açar",
+      "value": "dəyər"
+    }
+  },
+  "get": {
+    "label": "Qiyməti al",
+    "slots": {
+      "name": "Ad",
+      "key": "açar"
+    }
+  },
+  "dictionary": {
+    "label": "lüğət",
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "show-dictionary": {
+    "label": "Lüğəti göstər",
+    "slots": {
+      "name": "Ad"
+    }
+  },
+  "save-dictionary": {
+    "label": "Lüğəti yadda saxla",
+    "slots": {
+      "name": "Ad",
+      "file": "Fayl"
+    }
+  },
+  "set-dictionary": {
+    "label": "Lüğəti təyin et",
+    "slots": {
+      "name": "Ad",
+      "dictionary": "lüğət"
+    }
+  }
+}

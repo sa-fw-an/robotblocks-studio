@@ -1,0 +1,10 @@
+import type { PluginInfo } from '@rbs/plugin-api';
+
+export default {
+  name: 'timbre',
+  version: 1,
+  api: 1,
+  title: 'timbre.title',
+  description: 'timbre.description',
+  needs: ['tools', 'music', 'sound'],
+} satisfies PluginInfo;

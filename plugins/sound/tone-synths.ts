@@ -1,5 +1,5 @@
 import { AMSynth, DuoSynth, FMSynth, Gain, LFO, NoiseSynth, Synth } from 'tone';
-import type { InputNode } from 'tone';
+import type { InputNode, ToneAudioNode } from 'tone';
 import type { SynthName } from './services';
 import { RELEASE_SECONDS } from './sound-output';
 import type { VoiceRequest } from './sound-output';
@@ -10,7 +10,8 @@ import type { ToneVoice } from './tone-voice';
 const CENTS_AT_FULL_DEPTH = 100;
 const FULL_DEPTH = 100;
 
-type PitchedSynth = Synth | AMSynth | FMSynth | DuoSynth;
+/** A Tone synth that plays a pitch. */
+export type PitchedSynth = Synth | AMSynth | FMSynth | DuoSynth;
 
 // v3's settings for each synth (synthutils.js getDefaultParamValues). Every release is at most
 // RELEASE_SECONDS, so a voice is silent by then.
@@ -101,24 +102,34 @@ function triggerPitched(synth: PitchedSynth, request: VoiceRequest): void {
   synth.triggerAttackRelease(glide.fromHz, length, at, loudness);
   synth.frequency.exponentialRampToValueAtTime(hz, at + glide.seconds);
 }
+/** Plays a pitched synth at its clock time, through `between` (like filters), its effects and pan, then its fader, into `output`. */
+export function startPitchedVoice(
+  synth: PitchedSynth,
+  between: ToneAudioNode[],
+  request: VoiceRequest,
+  output: InputNode,
+): ToneVoice {
+  const effects = makeVoiceEffects(request);
+  const fader = new Gain(1).connect(output);
+  synth.chain(...between, ...effects, fader);
+  triggerPitched(synth, request);
+  const vibrato = addVibrato(synth, request);
+  const parts = vibrato === undefined ? [synth] : [synth, vibrato];
+  const silentAt = request.at + request.length + RELEASE_SECONDS;
+  return { parts: [...parts, ...between, ...effects, fader], fader, silentAt };
+}
+
 /** Starts one synth voice at its clock time, through its effects and pan, then its fader, into `output`. */
 export function startSynthVoice(
   name: SynthName,
   request: VoiceRequest,
   output: InputNode,
 ): ToneVoice {
+  if (!isNoise(name)) return startPitchedVoice(makePitchedSynth(name), [], request, output);
   const { at, length, loudness } = request;
   const effects = makeVoiceEffects(request);
   const fader = new Gain(1).connect(output);
-  const silentAt = at + length + RELEASE_SECONDS;
-  if (isNoise(name)) {
-    const noise = makeNoise(name).chain(...effects, fader);
-    noise.triggerAttackRelease(length, at, loudness);
-    return { parts: [noise, ...effects, fader], fader, silentAt };
-  }
-  const synth = makePitchedSynth(name).chain(...effects, fader);
-  triggerPitched(synth, request);
-  const vibrato = addVibrato(synth, request);
-  const parts = vibrato === undefined ? [synth] : [synth, vibrato];
-  return { parts: [...parts, ...effects, fader], fader, silentAt };
+  const noise = makeNoise(name).chain(...effects, fader);
+  noise.triggerAttackRelease(length, at, loudness);
+  return { parts: [noise, ...effects, fader], fader, silentAt: at + length + RELEASE_SECONDS };
 }

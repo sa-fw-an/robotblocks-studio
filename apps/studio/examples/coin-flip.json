@@ -8,7 +8,8 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "data", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -60,12 +61,12 @@
     },
     "b42": { "name": "logic.get", "slots": { "name": "box1" } },
     "b43": {
-      "name": "v3.plus",
-      "slots": { "arg1": "The result of the coinflip was ", "arg2": { "block": "b42" } }
+      "name": "logic.plus",
+      "slots": { "left": "The result of the coinflip was ", "right": { "block": "b42" } }
     },
     "b38": { "name": "logic.print", "slots": { "value": { "block": "b43" } }, "next": "b40" },
     "b41": { "name": "logic.get", "slots": { "name": "box1" } },
-    "b40": { "name": "v3.push", "slots": { "arg1": { "block": "b41" } } },
+    "b40": { "name": "data.push", "slots": { "value": { "block": "b41" } } },
     "b27": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "b38" } },
     "b8": {
       "name": "logic.repeat",
@@ -73,11 +74,11 @@
       "inside": { "do": "b35" },
       "next": "b45"
     },
-    "b45": { "name": "v3.reverseHeap", "next": "b47" },
-    "b46": { "name": "v3.heap", "slots": { "value": null } },
+    "b45": { "name": "data.reverse", "next": "b47" },
+    "b46": { "name": "data.heap" },
     "b49": {
-      "name": "v3.plus",
-      "slots": { "arg1": "The results are ", "arg2": { "block": "b46" } }
+      "name": "logic.plus",
+      "slots": { "left": "The results are ", "right": { "block": "b46" } }
     },
     "b47": { "name": "logic.print", "slots": { "value": { "block": "b49" } } },
     "b51": { "name": "music.free-time", "inside": { "do": "b8" } },

@@ -1,0 +1,104 @@
+{
+  "title": "Kpọkọta",
+  "palettes": {
+    "ensemble": "Kpọkọta"
+  },
+  "name": {
+    "label": "mbe aha"
+  },
+  "set-name": {
+    "label": "ịtọ aha",
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "thread-count": {
+    "label": "nduru ọnụ"
+  },
+  "nth-thread": {
+    "label": "aha nduru",
+    "slots": {
+      "number": "nọmba"
+    }
+  },
+  "thread-exists": {
+    "label": "hụrụ nduru",
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "as-thread": {
+    "label": "ịtọ nduru",
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "new-thread": {
+    "label": "nduru ọhụrụ",
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "start-thread": {
+    "label": "mbe bido",
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "stop-thread": {
+    "label": "kwusi mbe",
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "sync": {
+    "label": "nduru mmekọrịta",
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "thread-x": {
+    "label": "mbe x",
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "thread-y": {
+    "label": "mbe y",
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "thread-heading": {
+    "label": "nduru isi",
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "thread-color": {
+    "label": "agba agba",
+    "slots": {
+      "name": "aha"
+    }
+  },
+  "set-thread-xy": {
+    "slots": {
+      "name": "aha",
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "set-thread-color": {
+    "label": "ịtọ nduru agba",
+    "slots": {
+      "color": "agba"
+    }
+  },
+  "thread-heap": {
+    "label": "mkpokoro nduru index",
+    "slots": {
+      "name": "aha",
+      "index": "ndeksi"
+    }
+  }
+}

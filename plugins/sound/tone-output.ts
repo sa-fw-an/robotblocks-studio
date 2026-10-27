@@ -1,5 +1,6 @@
 import { Gain, getContext, Limiter, start, ToneAudioBuffer } from 'tone';
 import type { SoundOutput, VoiceRequest } from './sound-output';
+import { startDesignedVoice } from './tone-designed-synth';
 import { startSampleVoice, trimSilentStart } from './tone-samples';
 import { startSynthVoice } from './tone-synths';
 import { disposeToneVoice } from './tone-voice';
@@ -78,6 +79,9 @@ function letGoOfVoice(voices: ToneVoices, id: number): void {
 function startToneVoice(voices: ToneVoices, request: VoiceRequest): ToneVoice {
   const { sound } = request;
   if (sound.kind === 'synth') return startSynthVoice(sound.synth, request, voices.master);
+  if (sound.kind === 'designed-synth') {
+    return startDesignedVoice(sound.design, request, voices.master);
+  }
   const recording = voices.recordings.get(sound.url);
   // The sound service only books a recording once loadSample has kept it.
   if (recording === undefined) throw new Error(`${sound.url} was booked before it loaded`);
@@ -89,6 +93,8 @@ function startVoice(voices: ToneVoices, request: VoiceRequest): number {
   voices.nextVoice += 1;
   const voice = startToneVoice(voices, request);
   voices.playing.set(id, voice);
+  // An offline render runs every timer before it renders, so letting go would silence the voice (07 §13.2).
+  if (getContext().isOffline) return id;
   getContext().setTimeout(
     () => {
       letGoOfVoice(voices, id);

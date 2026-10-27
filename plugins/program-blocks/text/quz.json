@@ -1,0 +1,24 @@
+{
+  "title": "Programa",
+  "palettes": {
+    "program": "Programa"
+  },
+  "make-block": {
+    "label": "chiqasta paqarichiy",
+    "slots": {
+      "name": "nombre",
+      "inputs": "haykuna"
+    }
+  },
+  "connect-block": {
+    "options": {
+      "next": "uray"
+    }
+  },
+  "move-block": {
+    "slots": {
+      "x": "x",
+      "y": "y"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import type { CatalogEntry } from '@rbs/kernel';
+import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
+import type { EditStep, PlainValue, PluginContents, Project } from '@rbs/plugin-api';
+import type { HitBooking, NoteBooking, SoundService } from '../../sound/services';
+import contents from '../main';
+import info from '../plugin';
+import english from '../text/en.json' with { type: 'json' };
+import { makeProject } from './projects';
+
+/** Everything the plugin asked of its stand-ins, so tests can check it. */
+type Asked = {
+  applied: EditStep[];
+  notes: Omit<NoteBooking, 'at'>[];
+  hits: Omit<HitBooking, 'at'>[];
+  announced: string[];
+};
+
+// A plugin's tests may not import another plugin, so each need is a stand-in (03 §13).
+function standIn(name: string, standInContents: PluginContents): CatalogEntry {
+  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
+  return { info: { ...label, needs: [] }, load: () => Promise.resolve(standInContents) };
+}
+
+function findEnglish(fullKey: string): string {
+  let found: PlainValue = { 'phrase-maker': english };
+  for (const part of fullKey.split('.')) {
+    if (!isPlainObject(found)) return fullKey;
+    found = found[part] ?? fullKey;
+  }
+  return typeof found === 'string' ? found : fullKey;
+}
+
+function notInThisFake(): never {
+  throw new Error('The Phrase Maker should not need this');
+}
+
+function makeFakeSound(record: Asked, hasDrums: boolean): SoundService {
+  const instruments = ['sound.electronic-synth', ...(hasDrums ? ['drums.snare'] : [])];
+  return {
+    listInstruments: () => instruments,
+    playNow: (note) => record.notes.push(note),
+    hitNow: (hit) => record.hits.push(hit),
+    registerInstrument: notInThisFake,
+    listTunedInstruments: notInThisFake,
+    load: notInThisFake,
+    play: notInThisFake,
+    hit: notInThisFake,
+    setMasterVolume: notInThisFake,
+    silence: notInThisFake,
+  };
+}
+
+/** Starts the Phrase Maker with stand-ins for its needs, a project that only changes by `apply`, and a fake sound. */
+export async function startPhraseMaker(project: Project = makeProject(), hasDrums = true) {
+  const record: Asked = { applied: [], notes: [], hits: [], announced: [] };
+  const base = makeBaseStandIns();
+  base.findText = findEnglish;
+  base.announce = (words) => record.announced.push(words);
+  base.program = {
+    read: () => project,
+    apply: (step) => record.applied.push(step),
+    findSlotValues: notInThisFake,
+  };
+  const sound = makeFakeSound(record, hasDrums);
+  const kernel = await startPlugins({
+    catalog: [
+      { info, load: () => Promise.resolve(contents) },
+      standIn('tools', {
+        palettes: [{ name: 'tools', color: 'tools' }],
+        colors: { tools: 'green' },
+      }),
+      standIn('sound', {
+        start: (api) => {
+          api.services.provide('sound', sound);
+        },
+      }),
+      standIn('music', {}),
+      standIn('logic', {}),
+    ],
+    chosen: [info.name],
+    base,
+    reportError: (error) => {
+      throw error;
+    },
+  });
+  return { kernel, api: kernel.apiFor(info.name), record };
+}

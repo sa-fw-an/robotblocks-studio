@@ -22,7 +22,7 @@ export function showTurtle(ctx: BlockCtx, turtle: Turtle): void {
   const id = `turtle.${turtle.stack}`;
   shownSprites(stage).add(id);
   stage.showSprite(ctx.now(), id, {
-    image: turtlePicture(turtle.number),
+    image: turtlePicture(turtle.shell),
     at: { x: turtle.x, y: turtle.y },
     heading: turtle.heading,
     size: TURTLE_SIZE,

@@ -1,0 +1,98 @@
+{
+  "palettes": {
+    "heap": "ฮีป",
+    "dictionary": "พจนานุกรม"
+  },
+  "push": {
+    "label": "ใส่เข้าไป",
+    "slots": {
+      "value": "ค่า"
+    }
+  },
+  "pop": {
+    "label": "ป๊อบ"
+  },
+  "index": {
+    "label": "ดัชนีฮีป",
+    "slots": {
+      "index": "ดัชนี"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "ดัชนี",
+      "value": "ค่า"
+    }
+  },
+  "length": {
+    "label": "ความยาวของฮีป"
+  },
+  "is-empty": {
+    "label": "ลบฮีป?"
+  },
+  "empty": {
+    "label": "heap ว่าง"
+  },
+  "reverse": {
+    "label": "ฮีปย้อนกลับ"
+  },
+  "heap": {
+    "label": "ฮีป"
+  },
+  "show-heap": {
+    "label": "แสดง heap"
+  },
+  "save-heap": {
+    "label": "บันทึกฮีป",
+    "slots": {
+      "file": "ไฟล์"
+    }
+  },
+  "set-heap": {
+    "label": "ตั้งค่าฮีป",
+    "slots": {
+      "heap": "ฮีป"
+    }
+  },
+  "set": {
+    "label": "ตั้งค่า",
+    "slots": {
+      "name": "ชื่อ",
+      "key": "คีย์",
+      "value": "ค่า"
+    }
+  },
+  "get": {
+    "label": "ได้รับคุณค่า",
+    "slots": {
+      "name": "ชื่อ",
+      "key": "คีย์"
+    }
+  },
+  "dictionary": {
+    "label": "พจนานุกรม",
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "show-dictionary": {
+    "label": "แสดงพจนานุกรม",
+    "slots": {
+      "name": "ชื่อ"
+    }
+  },
+  "save-dictionary": {
+    "label": "บันทึกพจนานุกรม",
+    "slots": {
+      "name": "ชื่อ",
+      "file": "ไฟล์"
+    }
+  },
+  "set-dictionary": {
+    "label": "ตั้งพจนานุกรม",
+    "slots": {
+      "name": "ชื่อ",
+      "dictionary": "พจนานุกรม"
+    }
+  }
+}

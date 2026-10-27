@@ -10,7 +10,8 @@
     { "name": "stage", "version": 1 },
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "ensemble", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -209,7 +210,7 @@
     },
     "b210d": { "name": "logic.do", "slots": { "name": "soprano", "inputs": [] } },
     "b98": { "name": "logic.start", "inside": { "do": "b243" } },
-    "b227": { "name": "v3.turtlesync", "slots": { "arg1": "tenor" }, "next": "b113" },
+    "b227": { "name": "ensemble.sync", "slots": { "name": "tenor" }, "next": "b113" },
     "b100": { "name": "logic.do", "slots": { "name": "action" } },
     "b113": {
       "name": "music.transpose",
@@ -217,11 +218,11 @@
       "inside": { "do": "b100" }
     },
     "b187": { "name": "logic.action", "slots": { "name": "baritone" }, "inside": { "do": "b227" } },
-    "b223": { "name": "v3.turtlesync", "slots": { "arg1": "tenor" }, "next": "b109" },
+    "b223": { "name": "ensemble.sync", "slots": { "name": "tenor" }, "next": "b109" },
     "b99": { "name": "logic.do", "slots": { "name": "action" } },
     "b109": { "name": "music.transpose", "slots": { "semitones": -24 }, "inside": { "do": "b99" } },
     "b213": { "name": "logic.action", "slots": { "name": "bass" }, "inside": { "do": "b223" } },
-    "b225": { "name": "v3.turtlesync", "slots": { "arg1": "tenor" }, "next": "b111" },
+    "b225": { "name": "ensemble.sync", "slots": { "name": "tenor" }, "next": "b111" },
     "b97": { "name": "logic.do", "slots": { "name": "action" } },
     "b111": { "name": "music.transpose", "slots": { "semitones": 12 }, "inside": { "do": "b97" } },
     "b216": { "name": "logic.action", "slots": { "name": "soprano" }, "inside": { "do": "b225" } }

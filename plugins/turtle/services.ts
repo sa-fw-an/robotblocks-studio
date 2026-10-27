@@ -1,0 +1,26 @@
+import type { BlockCtx, BlockId } from '@rbs/plugin-api';
+
+/** Where a turtle is and how it looks, as a copy another plugin may read (11 §5.3). */
+export type TurtleFacts = {
+  x: number;
+  y: number;
+  // Degrees, clockwise from up.
+  heading: number;
+  // The pen's hue, 0 to 100, as the `color` block gives it.
+  hue: number;
+};
+
+// It draws through the calling block's ctx, so a caller of `moveTo` or `setShellHue` needs stage too.
+/** The `turtle` service: other threads' turtles, for ensemble's blocks (11 §5.3, §6.3). */
+export type TurtleService = {
+  /** The facts of this stack's turtle. A turtle that never moved is at home; a finished thread's turtle keeps its last values. */
+  read(ctx: BlockCtx, stack: BlockId): TurtleFacts;
+  /** The stack whose turtle this thread drives now. */
+  drivenStack(ctx: BlockCtx): BlockId;
+  /** From now on this thread drives the turtle of this stack. Gives back the stack it drove before, to give the turtle back. */
+  drive(ctx: BlockCtx, stack: BlockId): BlockId;
+  /** Moves this stack's turtle to x and y at this thread's run time, drawing a line if its pen is down. */
+  moveTo(ctx: BlockCtx, stack: BlockId, x: number, y: number): void;
+  /** Gives the picture of the turtle this thread drives the shell colour nearest this hue (0 to 100). */
+  setShellHue(ctx: BlockCtx, hue: number): void;
+};

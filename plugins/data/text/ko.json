@@ -1,0 +1,98 @@
+{
+  "palettes": {
+    "heap": "더미",
+    "dictionary": "사전"
+  },
+  "push": {
+    "label": "넣기",
+    "slots": {
+      "value": "값"
+    }
+  },
+  "pop": {
+    "label": "빼기"
+  },
+  "index": {
+    "label": "인덱스 힙",
+    "slots": {
+      "index": "색인"
+    }
+  },
+  "set-entry": {
+    "slots": {
+      "index": "색인",
+      "value": "값"
+    }
+  },
+  "length": {
+    "label": "힙 길이"
+  },
+  "is-empty": {
+    "label": "힙이 비어 있나요?"
+  },
+  "empty": {
+    "label": "빈 힙"
+  },
+  "reverse": {
+    "label": "역방향 힙"
+  },
+  "heap": {
+    "label": "더미"
+  },
+  "show-heap": {
+    "label": "힙 표시"
+  },
+  "save-heap": {
+    "label": "힙 저장",
+    "slots": {
+      "file": "파일"
+    }
+  },
+  "set-heap": {
+    "label": "힙 설정",
+    "slots": {
+      "heap": "더미"
+    }
+  },
+  "set": {
+    "label": "설정값",
+    "slots": {
+      "name": "이름",
+      "key": "열쇠",
+      "value": "값"
+    }
+  },
+  "get": {
+    "label": "가치를 얻다",
+    "slots": {
+      "name": "이름",
+      "key": "열쇠"
+    }
+  },
+  "dictionary": {
+    "label": "사전",
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "show-dictionary": {
+    "label": "사전을 보여주다",
+    "slots": {
+      "name": "이름"
+    }
+  },
+  "save-dictionary": {
+    "label": "사전 저장",
+    "slots": {
+      "name": "이름",
+      "file": "파일"
+    }
+  },
+  "set-dictionary": {
+    "label": "사전 설정",
+    "slots": {
+      "name": "이름",
+      "dictionary": "사전"
+    }
+  }
+}
