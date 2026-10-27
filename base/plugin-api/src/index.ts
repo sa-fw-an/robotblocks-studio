@@ -16,6 +16,7 @@ export type { BlockText } from './block-text';
 export type { ColorDefaults } from './colors';
 export type { BlockCtx, FoundStack, StartThreadOptions } from './ctx';
 export { definePlugin } from './define-plugin';
+export { downloadFile } from './download-file';
 export type { ExportCtx, ExporterDefinition } from './exporters';
 export type { PluginContents, TriggerDefinition, UpgradeStep } from './define-plugin';
 export type { Change, EditStep, LinkPlace, Position } from './edit-steps';
