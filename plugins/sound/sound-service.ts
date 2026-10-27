@@ -76,7 +76,7 @@ const NOISES: readonly SynthName[] = ['white-noise', 'pink-noise', 'brown-noise'
 // A drum or effect recording, or a noise, has no pitch of its own, so it can't play a tune.
 function isTuned(source: InstrumentSource): boolean {
   if (source.kind === 'unpitched-sample') return false;
-  return source.kind === 'sample' || !NOISES.includes(source.synth);
+  return source.kind !== 'synth' || !NOISES.includes(source.synth);
 }
 
 function filesOf(source: InstrumentSource): string[] {
@@ -86,6 +86,7 @@ function filesOf(source: InstrumentSource): string[] {
     case 'unpitched-sample':
       return [source.url];
     case 'synth':
+    case 'designed-synth':
       return [];
   }
 }
@@ -133,6 +134,8 @@ function voiceSoundFor(source: InstrumentSource, hz: number): VoiceSound {
       return { kind: 'unpitched-sample', url: source.url };
     case 'synth':
       return { kind: 'synth', synth: source.synth };
+    case 'designed-synth':
+      return { kind: 'designed-synth', design: source.design };
   }
 }
 

@@ -100,6 +100,11 @@
       "fill": "#3EDCDD",
       "stroke": "#1DBCBD",
       "highlight": "#1DBCBD"
+    },
+    "tools.tools": {
+      "fill": "#7CD622",
+      "stroke": "#57AD02",
+      "highlight": "#57AD02"
     }
   }
 }

@@ -1,0 +1,35 @@
+{
+  "title": "Muestreador",
+  "description": "Sube un sonido, indica la altura a la que se grabó y tócalo como instrumento con poner instrumento.",
+  "sampler": {
+    "label": "muestreador",
+    "slots": {},
+    "help": "Haz clic para abrir la herramienta Muestreador, que prepara el instrumento de muestra de dentro."
+  },
+  "sample-instrument": {
+    "label": "muestra",
+    "slots": {
+      "name": "nombre",
+      "file": "archivo",
+      "pitch": "altura",
+      "octave": "octava"
+    },
+    "help": "Hace un instrumento con este nombre a partir de un archivo de sonido grabado a esta altura, para poner instrumento."
+  },
+  "tool": {
+    "title": "Muestreador",
+    "useIt": "Tócalo con poner instrumento {name}.",
+    "noFile": "Aún no hay sonido.",
+    "upload": "Subir un sonido",
+    "refused": "Ese archivo no se puede usar. Elige un archivo de sonido de 20 MB o menos.",
+    "playSample": "Tocar el sonido",
+    "playPitch": "Tocar la altura",
+    "noSampler": "Este proyecto aún no tiene un bloque muestreador.",
+    "addSampler": "Añadir un bloque muestreador"
+  },
+  "edits": {
+    "addSampler": "Añadir un bloque muestreador",
+    "change": "Cambiar la muestra",
+    "chooseFile": "Elegir el sonido de la muestra"
+  }
+}

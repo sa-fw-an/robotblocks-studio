@@ -1,0 +1,90 @@
+/* The Sampler tool. Colours come only from the theme's CSS variables (09 §8). */
+
+.sampler-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  overflow: auto;
+  height: 100%;
+  box-sizing: border-box;
+  font-family: var(--rbs-font);
+}
+
+.sampler-tool p {
+  margin: 0;
+}
+
+.sampler-field {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) 2fr;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sampler-file,
+.sampler-pitch,
+.sampler-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sampler-pitch .sampler-field {
+  flex: 1;
+}
+
+.sampler-file p {
+  flex: 1;
+  color: var(--ui-muted);
+  overflow-wrap: anywhere;
+}
+
+.sampler-file [role='alert'] {
+  flex-basis: 100%;
+  color: var(--ui-error);
+}
+
+.sampler-tool button,
+.sampler-tool select,
+.sampler-tool input[type='text'],
+.sampler-upload {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font: inherit;
+}
+
+/* The file input itself is hidden; its label is the button people press. */
+.sampler-upload {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.sampler-upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.sampler-tool button:hover,
+.sampler-upload:hover {
+  border-color: var(--ui-accent);
+}
+
+.sampler-tool button:disabled {
+  color: var(--ui-muted);
+}
+
+.sampler-tool :focus-visible,
+.sampler-upload:focus-within {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 2px;
+}

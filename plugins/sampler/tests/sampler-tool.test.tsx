@@ -1,0 +1,106 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, expect, test } from 'vitest';
+import type { Project, ToolWindow } from '@rbs/plugin-api';
+import { SamplerTool } from '../tools/sampler-tool';
+import { samplerProject, startSampler, VOICE_FILE } from './start-sampler';
+
+afterEach(cleanup);
+
+const TOOL_WINDOW: ToolWindow = {
+  openedFrom: 'top',
+  mode: 'floating',
+  saved: undefined,
+  save: () => undefined,
+  setUnsavedWork: () => undefined,
+  close: () => undefined,
+};
+
+const VOICE = {
+  name: 'sampler.sample-instrument',
+  slots: { name: 'voice', file: { asset: 'a1' }, pitch: 'A', octave: 3 },
+};
+
+async function showTool(project: Project) {
+  const started = await startSampler(project);
+  render(<SamplerTool api={started.kernel.apiFor('sampler')} toolWindow={TOOL_WINDOW} />);
+  return started;
+}
+
+test('uploading a sound keeps it, then puts it in the project with one edit step', async () => {
+  const { calls } = await showTool({ ...samplerProject(), assets: [] });
+  const file = new File([new Uint8Array([1, 2, 3, 4])], 'voice.wav', { type: 'audio/wav' });
+
+  fireEvent.change(screen.getByLabelText('sampler.tool.upload'), { target: { files: [file] } });
+
+  await waitFor(() => {
+    expect(calls.steps).toHaveLength(1);
+  });
+  expect(calls.stored).toEqual([
+    { name: 'voice.wav', type: 'audio/wav', bytes: new Uint8Array([1, 2, 3, 4]) },
+  ]);
+  expect(calls.steps[0]?.changes.map((change) => change.kind)).toEqual([
+    'addAsset',
+    'addBlock',
+    'setLink',
+  ]);
+  expect(calls.steps[0]?.changes[1]).toMatchObject({
+    block: { name: 'sampler.sample-instrument', slots: { file: { asset: VOICE_FILE.id } } },
+  });
+});
+
+test('choosing the pitch it was recorded at is one edit step', async () => {
+  const { calls } = await showTool(samplerProject([VOICE]));
+
+  fireEvent.change(screen.getByLabelText('sampler.sample-instrument.slots.pitch'), {
+    target: { value: 'G' },
+  });
+
+  expect(calls.steps).toHaveLength(1);
+  expect(calls.steps[0]?.changes).toEqual([
+    { kind: 'setSlot', id: 'in1', slot: 'pitch', before: 'A', after: 'G' },
+  ]);
+});
+
+test('a new name is written once typing is done', async () => {
+  const { calls } = await showTool(samplerProject([VOICE]));
+  const name = screen.getByLabelText('sampler.sample-instrument.slots.name');
+
+  fireEvent.change(name, { target: { value: 'my voice' } });
+  fireEvent.blur(name);
+
+  expect(calls.steps).toHaveLength(1);
+  expect(calls.steps[0]?.changes[0]).toMatchObject({ slot: 'name', after: 'my voice' });
+});
+
+test('Play the sound plays the sample at the pitch it was recorded at, so it sounds as recorded', async () => {
+  const { calls } = await showTool(samplerProject([VOICE]));
+
+  fireEvent.click(screen.getByRole('button', { name: 'sampler.tool.playSample' }));
+
+  await waitFor(() => {
+    expect(calls.previews).toHaveLength(1);
+  });
+  expect(calls.previews[0]).toMatchObject({ instrument: 'sampler.voice', hz: 220 });
+  expect(calls.registered.map(([instrument]) => instrument)).toEqual(['sampler.voice']);
+});
+
+test('Play the pitch plays a plain tone at that pitch, to tune the sample against', async () => {
+  const { calls } = await showTool(samplerProject([VOICE]));
+
+  fireEvent.click(screen.getByRole('button', { name: 'sampler.tool.playPitch' }));
+
+  expect(calls.previews).toEqual([expect.objectContaining({ instrument: 'sound.sine', hz: 220 })]);
+});
+
+test('in a project with no sampler block, the tool offers to add one', async () => {
+  const { calls } = await showTool({ ...samplerProject(), stacks: [], blocks: {} });
+
+  fireEvent.click(screen.getByRole('button', { name: 'sampler.tool.addSampler' }));
+
+  expect(calls.steps[0]?.changes.map((change) => change.kind)).toEqual([
+    'addBlock',
+    'addBlock',
+    'addStack',
+  ]);
+});
