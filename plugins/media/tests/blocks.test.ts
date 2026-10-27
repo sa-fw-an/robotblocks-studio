@@ -41,11 +41,20 @@ test('image whose bytes this browser lacks stops with "missing file"', async () 
   expect(() => pictureOf(world)).toThrow(new FakeFailure('missingFile'));
 });
 
-test('a headless run gives no picture', async () => {
+test('a headless render gives no picture', async () => {
   const world = await startMedia({ assets: [PICTURE], turtle: TURTLE });
   await world.prepare(true);
+  world.render.isOn = true;
 
   expect(pictureOf(world)).toEqual({ picture: '' });
+});
+
+test('a live run still gives pictures while a render gets ready, and after it', async () => {
+  const world = await preparedMedia();
+
+  await world.prepare(true);
+
+  expect(pictureOf(world)).toEqual({ picture: expect.stringMatching(/^blob:/) as string });
 });
 
 test('avatar dresses this thread’s turtle in the picture, size steps wide', async () => {
@@ -151,9 +160,10 @@ test('speak reads the text aloud with the browser’s voice when due, and Stop s
   expect(speech.cancel).toHaveBeenCalled();
 });
 
-test('a headless run speaks nothing', async () => {
+test('a headless render speaks nothing', async () => {
   const world = await startMedia();
   await world.prepare(true);
+  world.render.isOn = true;
 
   runBlock(speakBlock, world.ctx, { text: 'hello' });
 
