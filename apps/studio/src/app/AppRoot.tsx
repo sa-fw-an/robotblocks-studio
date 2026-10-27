@@ -152,6 +152,7 @@ function useEditor(
               parts.openReport.show(problems);
             },
           }),
+          userSettings: parts.userSettings,
         },
         parts.editorState,
       ),

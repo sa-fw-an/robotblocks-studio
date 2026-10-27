@@ -466,6 +466,14 @@
       "needsYesNo": "هنا يجب أن يكون نعم أو لا، لكن جاء {value}.",
       "runningBlock": "لا يمكن إزالة كتلة قيد التشغيل.",
       "tooManyEdits": "غيّر هذا البرنامج نفسه مرات كثيرة جدًا."
+    },
+    "myBlocks": {
+      "title": "كتلي",
+      "saveTitle": "احفظ في كتلي",
+      "nameLabel": "الاسم",
+      "save": "حفظ",
+      "cancel": "إلغاء",
+      "needs": "تحتاج إلى إضافة {plugin}"
     }
   },
   "plugins": {

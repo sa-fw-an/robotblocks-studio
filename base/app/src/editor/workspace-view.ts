@@ -46,6 +46,8 @@ type WorkspaceView = {
   // A block whose "belongs inside" badge was tapped, so its message shows.
   warningBlock: BlockId | undefined;
   isTrashOpen: boolean;
+  // The block whose stack the "Save to My Blocks" form is naming (08 §9).
+  savingBlock: BlockId | undefined;
   // The last copy as fragment text, for when the browser blocks the system clipboard (08 §8).
   clipboard: string | undefined;
 };
@@ -61,6 +63,7 @@ export function makeWorkspaceView(): WorkspaceViewStore {
     helpBlock: undefined,
     warningBlock: undefined,
     isTrashOpen: false,
+    savingBlock: undefined,
     clipboard: undefined,
   }));
 }

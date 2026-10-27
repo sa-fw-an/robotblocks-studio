@@ -67,6 +67,7 @@ type ToyEditorParts = {
   state: EditorState;
   view: EditorViewStore;
   ranStacks: BlockId[];
+  userSettings: UserSettings;
 };
 
 function makeToyEditor(parts: ToyEditorParts, chosenWords: LanguageFiles): BlockEditor {
@@ -87,6 +88,7 @@ function makeToyEditor(parts: ToyEditorParts, chosenWords: LanguageFiles): Block
       storedAssetHashes: () => Promise.resolve(new Set()),
       reportProblems: () => undefined,
     }),
+    userSettings: parts.userSettings,
   };
   return makeBlockEditor(editorParts, parts.state);
 }
@@ -137,10 +139,11 @@ export async function mountEditor(
     state: makeEditorState({ messages: run, takeDueHighlights, source: world.source }),
     view: makeEditorView(),
     ranStacks: [],
+    userSettings: makeMemorySettings(),
   };
   const announcer = makeAnnouncer();
   const editor = makeToyEditor(parts, chosenWords);
-  const userSettings = makeMemorySettings();
+  const { userSettings } = parts;
   const { rerender } = render(drawEditor(editor, announcer, userSettings));
   placeElements(editor);
   const mounted: MountedEditor = {

@@ -23,9 +23,12 @@ function newBlocks(editor: BlockEditor, fullName: string): MovingBlocks | undefi
   return { kind: 'new', top: loose.top, blocks: loose.blocks };
 }
 
-// A tap adds the block as a new stack in view, as one edit step: the touch path.
-function addToView(editor: BlockEditor, fullName: string): void {
-  const moving = newBlocks(editor, fullName);
+/** Makes the new blocks a palette row adds: a block with its defaults, or a My Block's copies. Called for each use, for new ids. */
+export type MakeMoving = () => MovingBlocks | undefined;
+
+/** A tap adds the row's blocks as a new stack in view, as one edit step: the touch path. */
+export function addToView(editor: BlockEditor, makeMoving: MakeMoving): void {
+  const moving = makeMoving();
   if (moving === undefined) return;
   const at = toWorld(editor.workspace.getState().camera, { x: ADD_MARGIN, y: ADD_MARGIN });
   const spot: Spot = { kind: 'newStack', x: Math.round(at.x), y: Math.round(at.y) };
@@ -33,10 +36,10 @@ function addToView(editor: BlockEditor, fullName: string): void {
   if (step !== undefined) editor.source.apply(step);
 }
 
-// Dragging a palette block out makes a new block with its slots' defaults (08 §5, §6.1).
+// Dragging a palette row out makes its new blocks, like a block with its slots' defaults (08 §5, §6.1).
 function pressPaletteBlock(
   editor: BlockEditor,
-  fullName: string,
+  makeMoving: MakeMoving,
   event: ReactPointerEvent,
   onDragStart: () => void,
 ): void {
@@ -50,7 +53,7 @@ function pressPaletteBlock(
     onLongPress: () => undefined,
     onDragStart: (moved) => {
       onDragStart();
-      const moving = newBlocks(editor, fullName);
+      const moving = makeMoving();
       if (moving !== undefined) startDrag(editor, moving, moved, grab);
     },
     onDragMove: (moved) => {
@@ -63,6 +66,24 @@ function pressPaletteBlock(
       cancelDrag(editor);
     },
   });
+}
+
+/** The press handlers of a palette row: a tap adds its blocks in view, a drag takes them out (08 §5, §6.1). */
+export function usePaletteRowPress(editor: BlockEditor, makeMoving: MakeMoving) {
+  // A drag that ends on its own palette row also clicks it; that click must not add a second block.
+  const wasDragged = useRef(false);
+  return {
+    onPointerDown: (event: ReactPointerEvent) => {
+      wasDragged.current = false;
+      pressPaletteBlock(editor, makeMoving, event, () => {
+        wasDragged.current = true;
+      });
+    },
+    onClick: () => {
+      if (!wasDragged.current) addToView(editor, makeMoving);
+      wasDragged.current = false;
+    },
+  };
 }
 
 // Named by its label and the values it shows, like "repeat 4": the words a screen reader reads for the picture (08 §14).
@@ -79,13 +100,18 @@ function usePaletteLayout(editor: BlockEditor, fullName: string) {
   }, [editor, fullName]);
 }
 
-// Drawn at the block size setting, as the workspace draws blocks at 100% (09 §8.1).
-function PalettePicture(props: { layout: StackLayout; scale: number }) {
+/** The drawn blocks of a palette row, at the block size setting, as the workspace draws blocks at 100% (09 §8.1). */
+export function PaletteFrame({ layout, scale }: { layout: StackLayout; scale: number }) {
   return (
-    <span className="rbs-palette-picture" style={{ transform: `scale(${props.scale})` }}>
-      {props.layout.boxes.map((box) => (
-        <BlockPicture key={box.id} box={box} />
-      ))}
+    <span
+      className="rbs-palette-frame"
+      style={{ width: layout.width * scale, height: layout.height * scale }}
+    >
+      <span className="rbs-palette-picture" style={{ transform: `scale(${scale})` }}>
+        {layout.boxes.map((box) => (
+          <BlockPicture key={box.id} box={box} />
+        ))}
+      </span>
     </span>
   );
 }
@@ -112,8 +138,7 @@ type PaletteBlockProps = {
 export function PaletteBlock(props: PaletteBlockProps) {
   const { editor, fullName } = props;
   const startAdding = useStartAdding();
-  // A drag that ends on its own palette row also clicks it; that click must not add a second block.
-  const wasDragged = useRef(false);
+  const press = usePaletteRowPress(editor, () => newBlocks(editor, fullName));
   const layout = usePaletteLayout(editor, fullName);
   const scale = useStore(editor.workspace, (state) => state.blockScale);
   if (layout === undefined) return null;
@@ -124,26 +149,12 @@ export function PaletteBlock(props: PaletteBlockProps) {
       data-key={props.rowKey}
       className="rbs-palette-block"
       tabIndex={props.isTabStop ? 0 : -1}
-      onPointerDown={(event) => {
-        wasDragged.current = false;
-        pressPaletteBlock(editor, fullName, event, () => {
-          wasDragged.current = true;
-        });
-      }}
-      onClick={() => {
-        if (!wasDragged.current) addToView(editor, fullName);
-        wasDragged.current = false;
-      }}
+      {...press}
       onKeyDown={(event) => {
         if (takeEnter(event)) startAdding(fullName);
       }}
     >
-      <span
-        className="rbs-palette-frame"
-        style={{ width: layout.width * scale, height: layout.height * scale }}
-      >
-        <PalettePicture layout={layout} scale={scale} />
-      </span>
+      <PaletteFrame layout={layout} scale={scale} />
       <span className="rbs-palette-name">{paletteBlockName(layout)}</span>
     </li>
   );

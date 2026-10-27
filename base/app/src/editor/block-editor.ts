@@ -6,6 +6,7 @@ import type { EditorViewStore } from '../editor-view';
 import type { FindText } from '../find-text';
 import type { PaletteGroup } from '../palette-list';
 import type { ProjectSource } from '../project-source';
+import type { UserSettings } from '../window/user-settings';
 import { layoutStack } from './block-layout';
 import { makePieceCache, turnPieceCache } from './block-pieces';
 import type { Fragments } from './fragments';
@@ -47,6 +48,8 @@ export type BlockEditorParts = {
   /** Runs one stack, as a tap on it does (08 §6.1). */
   runStack: (top: BlockId) => void;
   fragments: Fragments;
+  // My Blocks are kept per user, with the other user settings (08 §9).
+  userSettings: UserSettings;
 };
 
 // The page elements the drag needs to hit-test. The components fill these in when they mount.
