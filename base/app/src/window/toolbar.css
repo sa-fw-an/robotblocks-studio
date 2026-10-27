@@ -40,6 +40,7 @@
 
 .rbs-undo-redo {
   display: flex;
+  gap: 0.125rem;
 }
 
 .rbs-icon {
@@ -81,7 +82,14 @@
 
 .rbs-icon-button:disabled {
   color: var(--ui-muted);
+  opacity: 0.45;
   cursor: default;
+}
+
+@media (hover: hover) {
+  .rbs-icon-button:not(:disabled):hover {
+    background: color-mix(in srgb, var(--ui-text) 7%, transparent);
+  }
 }
 
 /* An icon's words show on hover and on keyboard focus (09 §11.2). */
