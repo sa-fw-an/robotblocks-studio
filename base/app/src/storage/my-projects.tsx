@@ -3,7 +3,7 @@ import type { ChangeEvent } from 'react';
 import type { OpenProblem } from '@rbs/program';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
-import { downloadFile } from './download-file';
+import { downloadFile } from '@rbs/plugin-api';
 import type { ChooseForSameProject } from './project-files';
 import { ProjectRow } from './project-row';
 import type { ProjectStorage } from './project-storage';

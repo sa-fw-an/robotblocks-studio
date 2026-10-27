@@ -1,8 +1,14 @@
-import { expect, test, vi } from 'vitest';
+// @vitest-environment happy-dom
+import { afterEach, expect, test, vi } from 'vitest';
 import push from '../blocks/push';
 import type { DataService } from '../services';
 import { makeFakeCtx, makeFakeRun, runBlock } from './fake-ctx';
 import { startData } from './start-data';
+
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
 
 async function findDataService(isRendering = false): Promise<DataService> {
   const kernel = await startData(isRendering);
@@ -24,4 +30,18 @@ test('saving a file in a headless render, like an export, downloads nothing', as
   service.saveFile('heap.json', '[1]');
 
   expect(makeAddress).not.toHaveBeenCalled();
+});
+
+test('a saved file keeps its address a while after the click, so the download can start', async () => {
+  const service = await findDataService();
+  vi.useFakeTimers();
+  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:test');
+  const revoke = vi.spyOn(URL, 'revokeObjectURL').mockReturnValue(undefined);
+  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockReturnValue(undefined);
+
+  service.saveFile('heap.json', '[1]');
+  expect(revoke).not.toHaveBeenCalled();
+
+  vi.runAllTimers();
+  expect(revoke).toHaveBeenCalledWith('blob:test');
 });

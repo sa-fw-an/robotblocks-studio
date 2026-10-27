@@ -1,1 +1,14 @@
-{}
+{
+  "sampler": {
+    "label": "নমুনা"
+  },
+  "sample-instrument": {
+    "label": "নমুনা",
+    "slots": {
+      "name": "নাম",
+      "file": "ফাইল",
+      "pitch": "পিচ",
+      "octave": "অষ্টক"
+    }
+  }
+}

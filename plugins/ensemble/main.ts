@@ -17,6 +17,7 @@ import setThreadXyBlock from './blocks/set-thread-xy';
 import setThreadColorBlock from './blocks/set-thread-color';
 import threadHeapBlock from './blocks/thread-heap';
 import colors from './colors';
+import { forgetLiveNames, startLiveNames } from './live-names';
 import memory from './memory';
 
 export default definePlugin({
@@ -42,4 +43,11 @@ export default definePlugin({
   palettes: [{ name: 'ensemble', color: 'ensemble' }],
   colors,
   memory,
+  messages: ['renamed'],
+  start: startLiveNames,
+  run: {
+    reset(api, run) {
+      if (!run.isHeadless) forgetLiveNames(api);
+    },
+  },
 });

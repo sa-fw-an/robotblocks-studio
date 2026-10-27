@@ -1,1 +1,48 @@
-{}
+{
+  "timbre": {
+    "label": "音色",
+    "slots": {
+      "name": "姓名"
+    }
+  },
+  "oscillator": {
+    "slots": {
+      "type": "類型",
+      "partials": "部分"
+    }
+  },
+  "am-synth": {
+    "label": "AM合成器",
+    "slots": {
+      "harmonicity": "和諧性"
+    }
+  },
+  "fm-synth": {
+    "label": "調頻合成器",
+    "slots": {
+      "modulation": "調製指數"
+    }
+  },
+  "duo-synth": {
+    "label": "二重奏合成器",
+    "slots": {
+      "rate": "顫音率",
+      "intensity": "顫音強度"
+    }
+  },
+  "envelope": {
+    "slots": {
+      "attack": "攻擊",
+      "decay": "衰變",
+      "sustain": "維持",
+      "release": "發布"
+    }
+  },
+  "filter": {
+    "slots": {
+      "type": "類型",
+      "rolloff": "滾降",
+      "frequency": "頻率"
+    }
+  }
+}

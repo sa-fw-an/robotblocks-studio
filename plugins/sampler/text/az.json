@@ -1,1 +1,14 @@
-{}
+{
+  "sampler": {
+    "label": "səs nümunələyicisi"
+  },
+  "sample-instrument": {
+    "label": "səs nümunəsi",
+    "slots": {
+      "name": "Ad",
+      "file": "Fayl",
+      "pitch": "səsin yüksəkliyi",
+      "octave": "oktava"
+    }
+  }
+}

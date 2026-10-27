@@ -1,1 +1,14 @@
-{}
+{
+  "sampler": {
+    "label": "örnekleyici"
+  },
+  "sample-instrument": {
+    "label": "örnek",
+    "slots": {
+      "name": "ad",
+      "file": "dosya",
+      "pitch": "perde",
+      "octave": "oktav"
+    }
+  }
+}

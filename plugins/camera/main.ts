@@ -23,8 +23,13 @@ export function makeCameraPlugin(devices: CameraDevices) {
     palettes: [{ name: 'camera', color: 'camera' }],
     colors,
     start(api) {
-      startedCamera = makeCamera(devices);
-      api.services.provide('camera', startedCamera);
+      const camera = makeCamera(devices, api.engine);
+      startedCamera = camera;
+      api.services.provide('camera', camera);
+      // A run that ends by itself never calls `stopped`, so the camera is let go here too.
+      api.messages.on('run.finished', () => {
+        camera.close();
+      });
     },
     stop() {
       startedCamera?.close();

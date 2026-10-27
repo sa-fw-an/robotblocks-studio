@@ -15,12 +15,14 @@ type RunView = { status: RunStatus; seed?: number };
 export type RunSource = {
   read: () => RunView;
   subscribe: (listener: () => void) => () => void;
-  /** Plays with a new seed, or the project's fixed `app.seed`. Gives false, and plays nothing, if no stack starts on Play (09 §5). */
+  /** Plays with a new seed, or the project's fixed `app.seed`. Gives false, and plays nothing, if no stack starts on Play (09 §5). Does nothing while an export works. */
   play: () => Promise<boolean>;
   /** Step starts a run when stopped, so it picks a seed as Play does (06 §11). */
   step: () => Promise<void>;
   /** Runs one stack, as a tap on it does. When stopped it starts a run, so it picks a seed as Play does (06 §3). */
   runStack: (top: BlockId) => Promise<void>;
+  /** Stops the run, then keeps Play, Step and taps from starting one until `work` is done, as an export needs (07 §13.2). */
+  whileExporting: <Result>(work: () => Promise<Result>) => Promise<Result>;
 };
 
 /** What `connectRun` needs: the Engine, the base's messages, the project, and the block definitions. */
@@ -57,13 +59,46 @@ function followStatus(parts: RunParts, onChange: () => void): void {
   for (const name of RUN_MESSAGES) parts.messages.on(name, onChange);
 }
 
+// An export's render and offline sound share the plugins with live play, so no run may start meanwhile (07 §13.2).
+function guardDuringExports(engine: RunEngine) {
+  let exportsWorking = 0;
+  return {
+    isFree: () => exportsWorking === 0,
+    whileExporting: async <Result>(work: () => Promise<Result>): Promise<Result> => {
+      engine.stop();
+      exportsWorking += 1;
+      try {
+        return await work();
+      } finally {
+        exportsWorking -= 1;
+      }
+    },
+  };
+}
+
+function makeListeners() {
+  const listeners = new Set<() => void>();
+  return {
+    subscribe: (listener: () => void) => {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    tell: () => {
+      for (const listener of listeners) listener();
+    },
+  };
+}
+
 /** Joins the Engine and its run messages into the one run source the window's parts share. */
 export function connectRun(parts: RunParts): RunSource {
   let view: RunView = { status: parts.engine.status() };
-  const listeners = new Set<() => void>();
+  const listeners = makeListeners();
+  const exports = guardDuringExports(parts.engine);
   function update(next: RunView): void {
     view = next;
-    for (const listener of listeners) listener();
+    listeners.tell();
   }
   followStatus(parts, () => {
     update({ ...view, status: parts.engine.status() });
@@ -79,22 +114,19 @@ export function connectRun(parts: RunParts): RunSource {
   }
   return {
     read: () => view,
-    subscribe(listener) {
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
+    subscribe: listeners.subscribe,
     async play() {
+      if (!exports.isFree()) return true;
       if (!hasPlayStack(parts)) return false;
       await parts.engine.play(startWithSeed());
       return true;
     },
     async step() {
-      await parts.engine.step(seedForJoining());
+      if (exports.isFree()) await parts.engine.step(seedForJoining());
     },
     async runStack(top) {
-      await parts.engine.clickStack(top, seedForJoining());
+      if (exports.isFree()) await parts.engine.clickStack(top, seedForJoining());
     },
+    whileExporting: exports.whileExporting,
   };
 }

@@ -1,1 +1,14 @@
-{}
+{
+  "sampler": {
+    "label": "取樣器"
+  },
+  "sample-instrument": {
+    "label": "樣本",
+    "slots": {
+      "name": "姓名",
+      "file": "文件",
+      "pitch": "瀝青",
+      "octave": "八度"
+    }
+  }
+}

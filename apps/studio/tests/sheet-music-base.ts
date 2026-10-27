@@ -42,8 +42,9 @@ export async function exportSheetMusic(projectFile: string, exporter: string): P
       kernel: base.kernel,
       readProject: () => base.program.read(),
       lastSeed: () => 1,
-      stopRun: () => {
+      whileExporting: (work) => {
         base.engine.stop();
+        return work();
       },
       blocksPicture: () => '',
       playerPage: () => Promise.resolve(''),

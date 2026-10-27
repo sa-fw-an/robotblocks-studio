@@ -1,1 +1,48 @@
-{}
+{
+  "timbre": {
+    "label": "timbre",
+    "slots": {
+      "name": "Téra"
+    }
+  },
+  "oscillator": {
+    "slots": {
+      "type": "hesegua",
+      "partials": "parcial rehegua"
+    }
+  },
+  "am-synth": {
+    "label": "AM sintetizador rehegua",
+    "slots": {
+      "harmonicity": "armonidad rehegua"
+    }
+  },
+  "fm-synth": {
+    "label": "FM sintetizador rehegua",
+    "slots": {
+      "modulation": "índice de modulación rehegua"
+    }
+  },
+  "duo-synth": {
+    "label": "dúo sintetizador rehegua",
+    "slots": {
+      "rate": "vibrato tasa rehegua",
+      "intensity": "vibrato mbarete rehegua"
+    }
+  },
+  "envelope": {
+    "slots": {
+      "attack": "g̃uahẽmbaite",
+      "decay": "kaigue",
+      "sustain": "mbojoko",
+      "release": "mosãso"
+    }
+  },
+  "filter": {
+    "slots": {
+      "type": "hesegua",
+      "rolloff": "rolloff rehegua",
+      "frequency": "osyryha"
+    }
+  }
+}

@@ -9,17 +9,31 @@ const START: StartTiming = { quartersPerMinute: 60, meter: { numerator: 4, denom
 const MIDDLE_C_HZ = 261.6256;
 const A4_HZ = 440;
 
-type TestNote = { thread?: number; instrument?: string; hz?: number; at?: number; length?: number };
+type TestNote = {
+  thread?: number;
+  instrument?: string;
+  hz?: number;
+  at?: number;
+  length?: number;
+  volume?: number;
+};
 
 function note(made: TestNote = {}): Booking {
-  const { thread = 1, instrument = 'sound.piano', hz = A4_HZ, at = 0, length = 1 } = made;
+  const {
+    thread = 1,
+    instrument = 'sound.piano',
+    hz = A4_HZ,
+    at = 0,
+    length = 1,
+    volume = 50,
+  } = made;
   const data = {
     channel: `${String(thread)}/${instrument}`,
     instrument,
     hz,
     at,
     length,
-    volume: 50,
+    volume,
   };
   return { name: 'sound.note', runTime: at, data };
 }
@@ -142,6 +156,13 @@ test('a note that ends as the next one on its key starts is turned off first, so
     { tick: 480, bytes: [0x80, 69, 0] },
     { tick: 480, bytes: [0x90, 69, 64] },
   ]);
+});
+
+test('a silent note, at volume 0, is not written, so it is not heard at velocity 1', () => {
+  const file = readWritten([note({ hz: MIDDLE_C_HZ }), note({ at: 1, volume: 0 })]);
+
+  const noteOns = file.tracks[1]?.filter((event) => event.bytes[0] === 0x90);
+  expect(noteOns).toEqual([{ tick: 0, bytes: [0x90, 60, 64] }]);
 });
 
 test('other bookings, like drawings, are not written', () => {

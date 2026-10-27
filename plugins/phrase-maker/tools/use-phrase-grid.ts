@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { downloadFile } from '@rbs/plugin-api';
 import type { BlockId, PluginApi, ToolWindow } from '@rbs/plugin-api';
 import type { SoundService } from '../../sound/services';
 import { gridAsHtml } from '../export-grid';
@@ -7,7 +8,6 @@ import type { Grid } from '../grid';
 import { playRow, secondsOf } from '../playback';
 import { readSetup } from '../read-setup';
 import { makeSaveStep, placeBeside } from '../write-blocks';
-import { downloadPage } from './download';
 import type { Selection } from './grid-table';
 import { usePreview } from './use-preview';
 
@@ -34,7 +34,7 @@ function saveGrid(api: PluginApi, grid: Grid, openedFrom: BlockId | undefined): 
 
 function exportGrid(api: PluginApi, grid: Grid): void {
   const page = gridAsHtml(grid, api.text.find('title'), api.text.find('tool.hertz'));
-  downloadPage(`${api.text.find('tool.fileName')}.html`, page);
+  downloadFile(`${api.text.find('tool.fileName')}.html`, page, 'text/html');
 }
 
 /** The Phrase Maker's state and actions: the grid, the picked row or column, the preview, saving and export. */

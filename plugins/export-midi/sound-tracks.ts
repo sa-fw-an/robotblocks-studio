@@ -54,8 +54,8 @@ function addSound(
   sound: MidiSound,
   isDrum: boolean,
 ): void {
-  // A pitch MIDI has no key for can't be written.
-  if (sound.key < 0 || sound.key > HIGHEST_KEY) return;
+  // A pitch MIDI has no key for can't be written; a silent sound would play at velocity 1.
+  if (sound.key < 0 || sound.key > HIGHEST_KEY || sound.volume <= 0) return;
   const track = tracks.get(booked.channel) ?? { instrument: booked.instrument, isDrum, sounds: [] };
   track.sounds.push(sound);
   tracks.set(booked.channel, track);

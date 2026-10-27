@@ -1,3 +1,5 @@
+import type { EngineApi } from '@rbs/plugin-api';
+
 // A JPEG at 80% keeps a snapshot small enough to pass around as a value.
 const SNAPSHOT_TYPE = 'image/jpeg';
 const SNAPSHOT_QUALITY = 0.8;
@@ -39,7 +41,7 @@ export const browserCameraDevices: CameraDevices = {
 /** The one camera: opened on Play when a project uses it, read as snapshots, let go on Stop. */
 export type Camera = {
   open(): Promise<boolean>;
-  // Empty text while closed or refused: no picture.
+  // Empty text while closed, refused or in a headless render: no picture.
   snapshot(): string;
   close(): void;
 };
@@ -53,6 +55,7 @@ function letGo(stream: MediaStream | undefined): void {
 type CameraState = {
   stream: MediaStream | undefined;
   input: CameraInput | undefined;
+  opening: Promise<boolean> | undefined;
   isWanted: boolean;
 };
 
@@ -65,23 +68,49 @@ async function askForStream(devices: CameraDevices): Promise<MediaStream | undef
   }
 }
 
-// Stop may come while the user is still answering; then the camera is let go at once.
-function keepIfWanted(state: CameraState, stream: MediaStream): boolean {
-  if (!state.isWanted) letGo(stream);
-  else state.stream = stream;
-  return state.isWanted;
+// Stop may come while the user is still answering, or while the video starts: then let go at once.
+async function keepAndWatch(
+  devices: CameraDevices,
+  state: CameraState,
+  stream: MediaStream,
+): Promise<CameraInput | undefined> {
+  if (!state.isWanted) {
+    letGo(stream);
+    return undefined;
+  }
+  state.stream = stream;
+  const input = await devices.watch(stream);
+  // `close` let go of the stream while the video started, even if a new Play wants it again.
+  if (state.stream === stream) return input;
+  input.close();
+  return undefined;
+}
+
+// Done asking, even if the video fails to start, so the next Play may ask again.
+async function ask(devices: CameraDevices, state: CameraState): Promise<boolean> {
+  try {
+    const stream = await askForStream(devices);
+    state.input = stream === undefined ? undefined : await keepAndWatch(devices, state, stream);
+    return state.input !== undefined;
+  } finally {
+    state.opening = undefined;
+  }
 }
 
 /** Makes the camera. */
-export function makeCamera(devices: CameraDevices): Camera {
-  const state: CameraState = { stream: undefined, input: undefined, isWanted: false };
-  async function open(): Promise<boolean> {
+export function makeCamera(devices: CameraDevices, engine: Pick<EngineApi, 'isRendering'>): Camera {
+  const state: CameraState = {
+    stream: undefined,
+    input: undefined,
+    opening: undefined,
+    isWanted: false,
+  };
+  function open(): Promise<boolean> {
     state.isWanted = true;
-    if (state.input !== undefined) return true;
-    const stream = await askForStream(devices);
-    if (stream === undefined || !keepIfWanted(state, stream)) return false;
-    state.input = await devices.watch(stream);
-    return true;
+    if (state.input !== undefined) return Promise.resolve(true);
+    // A second Play while the user is still answering waits for the same answer.
+    state.opening ??= ask(devices, state);
+    return state.opening;
   }
   function close(): void {
     state.isWanted = false;
@@ -90,5 +119,10 @@ export function makeCamera(devices: CameraDevices): Camera {
     state.stream = undefined;
     state.input = undefined;
   }
-  return { open, snapshot: () => state.input?.snapshot() ?? '', close };
+  function snapshot(): string {
+    // An export must not depend on what the camera sees now (07 §13.2).
+    if (engine.isRendering()) return '';
+    return state.input?.snapshot() ?? '';
+  }
+  return { open, snapshot, close };
 }

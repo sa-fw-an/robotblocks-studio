@@ -1,4 +1,4 @@
-import { choosePlugins, readPresetFile } from '@rbs/kernel';
+import { choosePlugins, readPresetFile, writePresetFile } from '@rbs/kernel';
 import type { PresetChanges } from '@rbs/kernel';
 import type { UserSettings } from '@rbs/app';
 import type { PlainValue } from '@rbs/plugin-api';
@@ -105,4 +105,23 @@ test('opening a file that is not a preset is refused', async () => {
   const student = await startBrowser('music');
 
   expect(() => student.presets.open('{"format": 1}')).toThrow();
+});
+
+test('an opened preset with a shipped id is renamed, so the shipped preset stays the same', async () => {
+  const student = await startBrowser('starter');
+  const file = writePresetFile({ ...findPreset('art', []), name: 'Not really music', id: 'music' });
+
+  student.presets.open(file).switchTo();
+  await rebuilt(student.pluginSet);
+
+  const values = student.userSettings.read();
+  expect(readPresetChoice(values).presetId).toBe('custom-music');
+  expect(findPreset('music', readCustomPresets(values)).name).toBe(findPreset('music', []).name);
+  expect(findPreset('custom-music', readCustomPresets(values)).name).toBe('Not really music');
+});
+
+test('a shipped preset is found first, even if a stored custom preset has its id', () => {
+  const shadow = { ...findPreset('art', []), id: 'music', name: 'Shadow' };
+
+  expect(findPreset('music', [shadow]).name).toBe(findPreset('music', []).name);
 });

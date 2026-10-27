@@ -15,6 +15,6 @@ export type RunHooks = {
   reset?(api: PluginApi, run: RunInfo): void;
   /** A thread ended, for any reason. */
   threadEnded?(api: PluginApi, thread: ThreadInfo): void;
-  /** Stop was pressed: go quiet and cancel what is booked. */
+  /** Stop was pressed, even while `prepare` still waits: go quiet, cancel what is booked, let go of devices. */
   stopped?(api: PluginApi): void;
 };

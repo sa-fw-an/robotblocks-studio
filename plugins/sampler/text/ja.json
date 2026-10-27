@@ -1,1 +1,14 @@
-{}
+{
+  "sampler": {
+    "label": "サンプラー"
+  },
+  "sample-instrument": {
+    "label": "音色サンプル",
+    "slots": {
+      "name": "名前",
+      "file": "ファイル",
+      "pitch": "音の高さ",
+      "octave": "オクターヴの高さ"
+    }
+  }
+}

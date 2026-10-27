@@ -241,7 +241,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       isDragging={props.isDragging}
       toolStore={parts.toolStore}
       blocksPicture={() => drawEditorBlocks(editor, parts.source.read())}
-      playerPage={makePlayerFile}
+      playerPage={(project) => makePlayerFile(project, set.base.assets)}
       presets={presets}
     />
   );

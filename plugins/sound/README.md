@@ -17,7 +17,7 @@ Nothing.
 - `sound`: add and list instruments, load them, book notes and hits, set the master volume, and silence everything. Types in `services.ts`.
 - `sound.scope`: `readWave()` gives the latest 2048 samples of the sound going to the speakers, for the Oscilloscope tool. Its analyser is made on the first read, after the master volume and limiter, and let go when the plugin is switched off (`tone-scope.ts`).
 - `sound.render`: plays a headless render's `sound.*` bookings into an offline audio graph (Tone's `Offline`), through the same instruments, effects and limiter as live play, and gives back the samples, for WAV export (07 §13.2). In `sound-render.ts`. Inside it, voices are never let go early, because an offline render runs all its timers before it renders.
-- `sound.mic`: the one microphone, shared by the mic blocks and the tuner (07 §14). `open()` asks for it after a click like Play and gives false if the user says no; `read()` gives the loudness now (0 to 100, the wave's root mean square times 100, as in v3), the loudest frequency in Hz and how sure that pitch is; `close()` lets go. It listens through a plain Web Audio analyser in `mic.ts`, outside Tone, and reads 0 while closed or refused. Turning the plugin off lets go too.
+- `sound.mic`: the one microphone, shared by the mic blocks and the tuner (07 §14). `open()` asks for it after a click like Play and gives false if the user says no; `read()` gives the loudness now (0 to 100, the wave's root mean square times 100, as in v3), the loudest frequency in Hz and how sure that pitch is; `close()` lets go. It listens through a plain Web Audio analyser in `mic.ts`, outside Tone, and reads 0 while closed or refused, and in a headless render, so an export never reads the room. Turning the plugin off lets go too.
 
 ## Instruments
 
@@ -37,7 +37,7 @@ None yet.
 ## How it works
 
 - `start` makes the audio output, gives it to the engine as the clock (`api.time.provideClock`), adds the instruments and provides the `sound` and `sound.render` services.
-- The `prepare` hook waits for any Stop fade to end, then loads every instrument named in the project's `sound.instrument` slots.
+- The `prepare` hook waits for any Stop fade to end, then loads every instrument named in the project's `sound.instrument` slots. A headless run skips all of that and shows no "Loading sounds…": it only records, and `sound.render` loads what a WAV export needs into its own offline graph.
 - A sample's files are fetched and decoded only when a project or picker first needs the instrument, and stay in memory after. The service worker keeps them for offline use.
 - An instrument the scan couldn't see loads when first played. The whole run waits for it (`api.engine.holdRunUntil`), so threads stay in sync.
 - In a headless render (`api.engine.isRendering()`), notes, hits and master volume changes are recorded with `api.engine.record` as `sound.note`, `sound.hit` and `sound.masterVolume`, and nothing plays or loads. Exporters read the same bookings Play would have played (07 §13.2).

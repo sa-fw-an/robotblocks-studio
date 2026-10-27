@@ -1,5 +1,5 @@
 import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import type { CatalogEntry } from '@rbs/kernel';
+import type { BaseParts, CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import type { PlainValue, PluginContents, Project, ProjectBlock } from '@rbs/plugin-api';
 import type {
@@ -75,17 +75,49 @@ function stageStandIn(fake: ReturnType<typeof makeFakeStage>): CatalogEntry {
   });
 }
 
-/** Starts sensors with a stand-in stage; `blocks` is the open project's blocks, and every trigger is recorded. */
-export async function startSensors(blocks: Record<string, ProjectBlock> = {}) {
-  const fake = makeFakeStage();
-  const triggered: { name: string; data: PlainValue }[] = [];
+function makeBase(
+  blocks: Record<string, ProjectBlock>,
+  triggered: { name: string; data: PlainValue }[],
+  render: { isOn: boolean },
+): BaseParts {
   const base = makeBaseStandIns();
   base.findText = (key) => key;
-  base.engine = { ...base.engine, trigger: (name, data) => triggered.push({ name, data }) };
+  base.engine = {
+    ...base.engine,
+    trigger: (name, data) => triggered.push({ name, data }),
+    isRendering: () => render.isOn,
+  };
   base.program = { ...base.program, read: () => projectWith(blocks) };
+  return base;
+}
+
+// A stand-in ensemble that names each turtle's stack as the test says.
+function ensembleStandIn(memberNames: Record<string, string>): CatalogEntry {
+  return standIn('ensemble', {
+    start(api) {
+      api.services.provide('ensemble', { memberName: (stack: string) => memberNames[stack] });
+    },
+  });
+}
+
+/** Starts sensors with a stand-in stage, and a stand-in ensemble if `memberNames` is given.
+ * `blocks` is the open project's blocks, and every trigger is recorded. */
+export async function startSensors(
+  blocks: Record<string, ProjectBlock> = {},
+  memberNames?: Record<string, string>,
+) {
+  const fake = makeFakeStage();
+  const triggered: { name: string; data: PlainValue }[] = [];
+  // A headless render the test can switch on, as the engine does while one runs blocks.
+  const render = { isOn: false };
+  const base = makeBase(blocks, triggered, render);
   const kernel = await startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }, stageStandIn(fake)],
-    chosen: [info.name],
+    catalog: [
+      { info, load: () => Promise.resolve(contents) },
+      stageStandIn(fake),
+      ...(memberNames === undefined ? [] : [ensembleStandIn(memberNames)]),
+    ],
+    chosen: memberNames === undefined ? [info.name] : [info.name, 'ensemble'],
     base,
     reportError: (error) => {
       throw error;
@@ -97,6 +129,7 @@ export async function startSensors(blocks: Record<string, ProjectBlock> = {}) {
     api,
     stage: fake.stage,
     triggered,
+    render,
     sensors: api.services.get<SensorsService>('sensors'),
     // Messages are delivered after the sender's step (03 §7), so this waits for that.
     pressKey: async (key: string) => {

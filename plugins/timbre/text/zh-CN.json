@@ -1,1 +1,48 @@
-{}
+{
+  "timbre": {
+    "label": "音色",
+    "slots": {
+      "name": "名称"
+    }
+  },
+  "oscillator": {
+    "slots": {
+      "type": "类型",
+      "partials": "部分谐波"
+    }
+  },
+  "am-synth": {
+    "label": "AM 合成器",
+    "slots": {
+      "harmonicity": "谐波性"
+    }
+  },
+  "fm-synth": {
+    "label": "FM 合成器",
+    "slots": {
+      "modulation": "调制指数"
+    }
+  },
+  "duo-synth": {
+    "label": "duo synth",
+    "slots": {
+      "rate": "颤音速率",
+      "intensity": "颤音强度"
+    }
+  },
+  "envelope": {
+    "slots": {
+      "attack": "起音时间",
+      "decay": "衰减时间",
+      "sustain": "持续时间",
+      "release": "释放时间"
+    }
+  },
+  "filter": {
+    "slots": {
+      "type": "类型",
+      "rolloff": "衰减斜率",
+      "frequency": "频率"
+    }
+  }
+}

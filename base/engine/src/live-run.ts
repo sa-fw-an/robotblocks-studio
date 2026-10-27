@@ -32,6 +32,8 @@ export type LiveRun = {
   visuals: VisualQueue;
   // Goes up on every Stop and click, so a start still waiting for `prepare` knows it was cancelled.
   runNumber: number;
+  // True while a start waits for `prepare`, so Stop can let plugins close what they opened (06 §17).
+  isPreparing: boolean;
 };
 
 // Pause and holds both stop run time; the offset catches up once neither is left (07 §3.2, §10.2).
