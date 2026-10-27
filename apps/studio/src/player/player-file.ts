@@ -5,8 +5,8 @@ export const PROJECT_ELEMENT_ID = 'rbs-project';
 
 const EMPTY_PROJECT_ELEMENT = `<script type="application/json" id="${PROJECT_ELEMENT_ID}"></script>`;
 const PAGE_TITLE = /<title>[^<]*<\/title>/;
-// The app's build ships the page beside index.html and the service worker keeps it, so this works offline (10 §6).
-const PLAYER_PAGE_URL = './player.html';
+// The page is 2–3 MB, so the service worker keeps it on first use, not in the shell; then export works offline (10 §5.1).
+const PLAYER_PAGE_URL = './assets/player/player.html';
 
 // JSON reads `\u003c` back as "<", so no words in the project can end the script element early (05 §12).
 function projectAsData(project: Project): string {

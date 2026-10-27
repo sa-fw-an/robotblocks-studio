@@ -11,8 +11,8 @@ declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: (string | Precac
 // Cache names carry the app's folder, so two copies on one site never share caches (10 §4).
 const CACHE_PREFIX = `robotblocks:${new URL('./', self.location.href).pathname}`;
 
-// Plugin code, media, examples and words are kept the first time they are used, each kind in its own cache (10 §5.1).
-const KEPT_ON_FIRST_USE = ['plugins', 'media', 'examples', 'text'].map((kind) => ({
+// Plugin code, media, examples, words and the play-only page are kept the first time they are used, each in its own cache (10 §5.1).
+const KEPT_ON_FIRST_USE = ['plugins', 'media', 'examples', 'text', 'player'].map((kind) => ({
   folder: new URL(`./assets/${kind}/`, self.location.href).href,
   cacheName: `${CACHE_PREFIX}-${kind}`,
 }));
