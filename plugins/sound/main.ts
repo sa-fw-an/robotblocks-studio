@@ -58,6 +58,7 @@ export default definePlugin({
       stopListening();
       scope.dispose();
       mic.close();
+      void mic.stopRecording();
       output.dispose();
     };
   },

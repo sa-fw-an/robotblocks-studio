@@ -61,6 +61,8 @@ function makeRecordingSound(notes: (NoteBooking | HitBooking)[]): CatalogEntry {
     open: () => Promise.resolve(false),
     read: () => ({ loudness: 0, hz: 0, sureness: 0 }),
     close: () => undefined,
+    startRecording: () => Promise.resolve(false),
+    stopRecording: () => Promise.resolve(undefined),
   };
   return makeTestPlugin('sound', [], {
     start(api) {
