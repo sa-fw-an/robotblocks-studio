@@ -105,6 +105,7 @@ import memory from './memory';
 import { makeMusicService } from './music-service';
 import { makeTuningService } from './tuning-service';
 import { MUSIC_SETTINGS } from './settings';
+import { MUSIC_TEMPLATES } from './templates';
 import { upgrades } from './upgrades';
 import { noteValueSlotType } from './slots/note-value';
 import { pitchSlotType, pitchValueType } from './slots/pitch';
@@ -222,6 +223,7 @@ export default definePlugin({
     { name: 'ornament', color: 'ornament' },
     { name: 'volume', color: 'volume' },
   ],
+  templates: MUSIC_TEMPLATES,
   colors,
   slotTypes: [pitchSlotType, noteValueSlotType],
   valueTypes: [pitchValueType],
