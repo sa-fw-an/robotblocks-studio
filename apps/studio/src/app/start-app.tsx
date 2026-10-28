@@ -139,9 +139,11 @@ async function startParts(
 }
 
 // A plugin changes a user setting only once the app is drawn, since a user acts on it (03 §12).
-function changeUserSetting(parts: AppParts | undefined, name: string, value: PlainValue): void {
-  if (parts === undefined) throw new Error('The app is still starting');
-  void parts.userSettings.change(name, value);
+function changesUserSettings(started: { parts?: AppParts }) {
+  return (name: string, value: PlainValue): void => {
+    if (started.parts === undefined) throw new Error('The app is still starting');
+    void started.parts.userSettings.change(name, value);
+  };
 }
 
 // The Engine of the newest rebuild, since each rebuild makes a new one (03 §11.2).
@@ -167,9 +169,7 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
     chosen: choosePlugins(preset, choice.changes),
     presetSettings: preset.settings,
     readUserValues: () => started.parts?.userSettings.read() ?? firstValues,
-    changeUserSetting: (name, value) => {
-      changeUserSetting(started.parts, name, value);
-    },
+    changeUserSetting: changesUserSettings(started),
     clock: baseClock,
     timer: makeAppTimer(() => {
       showHiddenTabVisuals(started.parts);
