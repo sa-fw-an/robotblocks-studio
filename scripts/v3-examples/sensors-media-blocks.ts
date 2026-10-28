@@ -48,7 +48,8 @@ function withPicture(blockName: string, slotNames: [string, string]): SpecialRul
   };
 }
 
-function literalAt(conversion: Conversion, dock: number | null): string | undefined {
+/** The text of the v3 literal block at this dock. Undefined when it isn't a literal. */
+export function literalAt(conversion: Conversion, dock: number | null): string | undefined {
   const block = findBlock(conversion, dock);
   if (block === undefined || !isLiteral(block.name)) return undefined;
   return asText(readLiteral(block.name, block.value));

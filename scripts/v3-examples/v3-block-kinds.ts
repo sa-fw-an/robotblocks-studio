@@ -68,6 +68,7 @@ export const SPECIAL_VALUES: ReadonlySet<string> = new Set([
   'namedcalcArg',
   'mypitch',
   'makeblock',
+  'customsample',
 ]);
 
 /** v3 value blocks we don't have yet. Knowing they are values tells a placeholder which docks are slots. */
@@ -91,6 +92,5 @@ export const UNSUPPORTED_VALUES: ReadonlySet<string> = new Set([
   'audiofile',
   'grid',
   'scaledegree2',
-  'customsample',
   'time',
 ]);

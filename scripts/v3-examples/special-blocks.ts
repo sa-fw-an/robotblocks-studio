@@ -13,6 +13,7 @@ import { convertPitch, readPitchPair } from './pitch-blocks.ts';
 import { connectBlocks, makeBlock } from './program-blocks.ts';
 import type { Plain, V3Block } from './read-v3-file.ts';
 import { addEventStack, listenToTurtle, SENSORS_MEDIA_SPECIALS } from './sensors-media-blocks.ts';
+import { SOUND_FILE_SPECIALS } from './sound-file-blocks.ts';
 import { BLOCK_RULES } from './v3-block-table.ts';
 import { asText, isLiteral, readLiteral } from './v3-literals.ts';
 
@@ -273,4 +274,5 @@ export const SPECIAL_RULES: Readonly<Record<string, SpecialRule>> = {
   plus,
   plus2: plus,
   ...SENSORS_MEDIA_SPECIALS,
+  ...SOUND_FILE_SPECIALS,
 };
