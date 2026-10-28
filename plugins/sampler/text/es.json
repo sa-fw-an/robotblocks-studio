@@ -31,5 +31,14 @@
     "addSampler": "Añadir un bloque muestreador",
     "change": "Cambiar la muestra",
     "chooseFile": "Elegir el sonido de la muestra"
+  },
+  "custom-sample": {
+    "label": "muestra de archivo de sonido",
+    "slots": {
+      "file": "archivo",
+      "pitch": "altura",
+      "octave": "octava"
+    },
+    "help": "Toca un archivo de sonido como instrumento, grabado a esta altura. Conéctalo a poner instrumento."
   }
 }
