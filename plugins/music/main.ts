@@ -224,7 +224,7 @@ export default definePlugin({
   slotTypes: [pitchSlotType, noteValueSlotType],
   valueTypes: [pitchValueType],
   memory,
-  messages: ['notePlayed', 'tempoChanged', 'meterChanged'],
+  messages: ['notePlayed', 'tempoChanged', 'meterChanged', 'keyChanged'],
   settings: MUSIC_SETTINGS,
   upgrades,
   start(api) {
