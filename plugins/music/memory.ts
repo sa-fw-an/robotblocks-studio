@@ -50,6 +50,8 @@ export type PlannedNote = {
   instrument: string;
   // The volume the pitches play at; each drum plays at its own in `drumVolumes`.
   volume: number;
+  // Inside a crescendo, the volume the pitches swell to by the note's end, as in v3; null outside one.
+  endVolume: number | null;
   drumVolumes: Readonly<Record<string, number>>;
   pan: number;
   vibrato: { depth: number; rateHz: number } | null;

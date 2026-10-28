@@ -16,6 +16,7 @@ import type { Plain, V3Block } from './read-v3-file.ts';
 import { DATA_SPECIALS } from './data-blocks.ts';
 import { fixedText } from './fixed-text.ts';
 import { addEventStack, listenToTurtle, SENSORS_MEDIA_SPECIALS } from './sensors-media-blocks.ts';
+import { SOUND_FILE_SPECIALS } from './sound-file-blocks.ts';
 import { BLOCK_RULES } from './v3-block-table.ts';
 import { asText, isLiteral, readLiteral } from './v3-literals.ts';
 
@@ -285,4 +286,5 @@ export const SPECIAL_RULES: Readonly<Record<string, SpecialRule>> = {
     randomPitchName(conversion, block) ?? convertByRule(conversion, block, false),
   ...SENSORS_MEDIA_SPECIALS,
   ...DATA_SPECIALS,
+  ...SOUND_FILE_SPECIALS,
 };

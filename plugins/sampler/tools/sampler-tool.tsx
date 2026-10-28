@@ -7,6 +7,7 @@ import type { Sample } from '../read-samples';
 import { registerSamples } from '../register-samples';
 import { addSamplerStep, findSampleBlock } from '../sampler-edits';
 import { useRedrawOnChange } from '../view-redraw';
+import { RecordButtons } from './record-buttons';
 import { FileField, NameField, PitchFields } from './sample-controls';
 import type { ControlProps } from './sample-controls';
 import './sampler-tool.css';
@@ -72,7 +73,7 @@ function PreviewButtons({ api, sample }: ControlProps): ReactNode {
   );
 }
 
-/** The Sampler tool: upload a sound, set the pitch it was recorded at, and play it as an instrument (11 §6.1). */
+/** The Sampler tool: upload or record a sound, set the pitch it was recorded at, and play it as an instrument (11 §6.1). */
 export function SamplerTool({ api, toolWindow }: ToolProps): ReactNode {
   useRedrawOnChange();
   const project = api.program.read();
@@ -88,6 +89,7 @@ export function SamplerTool({ api, toolWindow }: ToolProps): ReactNode {
       <p>{api.text.find('tool.useIt').replace('{name}', props.sample.instrument)}</p>
       <NameField {...props} />
       <FileField {...props} />
+      <RecordButtons {...props} />
       <PitchFields {...props} />
       <PreviewButtons {...props} />
     </div>

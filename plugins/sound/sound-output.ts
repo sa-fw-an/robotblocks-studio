@@ -16,11 +16,15 @@ export type VoiceSound =
 
 /** One sound for the audio device to play. Times are clock times; `loudness` is 0 to 1. */
 export type VoiceRequest = {
+  // The booking's channel, so each thread's sound can be shown on its own (11 §6.1).
+  channel: string;
   sound: VoiceSound;
   hz: number;
   at: number;
   length: number;
   loudness: number;
+  // The loudness it reaches by the end of its length, inside a crescendo.
+  endLoudness?: number;
   vibrato?: { depth: number; rateHz: number };
   effects?: SoundEffect[];
   glide?: { fromHz: number; seconds: number };

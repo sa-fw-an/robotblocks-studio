@@ -1,8 +1,9 @@
-import { Gain, ToneBufferSource, Vibrato } from 'tone';
+import { ToneBufferSource, Vibrato } from 'tone';
 import type { InputNode, ToneAudioBuffer } from 'tone';
 import { silentStart } from './recordings';
 import type { VoiceRequest } from './sound-output';
 import { makeVoiceEffects } from './tone-effects';
+import { makeFader } from './tone-voice';
 import type { ToneVoice } from './tone-voice';
 
 // v3 plays recorded notes with Tone's Sampler, which fades out over 0.1 s when a note ends.
@@ -53,7 +54,7 @@ export function startSampleVoice(
     fadeOut: SAMPLE_RELEASE_SECONDS,
   });
   const effects = [...makeVibrato(request), ...makeVoiceEffects(request)];
-  const fader = new Gain(loudness).connect(output);
+  const fader = makeFader(request, loudness, output);
   source.chain(...effects, fader);
   const parts = [source, ...effects, fader];
   source.start(at);

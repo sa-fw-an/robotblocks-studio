@@ -1,4 +1,6 @@
 import type { EngineApi } from '@rbs/plugin-api';
+import { letGo, makeMicRecording, startBrowserRecorder } from './mic-recording';
+import type { ClipRecorder } from './mic-recording';
 import type { MicReading, SoundMicService } from './services';
 
 // 2048 samples is about 46 ms at 44.1 kHz: long enough for a low voice, short enough to follow it.
@@ -20,11 +22,13 @@ export type MicDevices = {
   // Rejects when the user says no, or there is no microphone.
   askForStream(): Promise<MediaStream>;
   listen(stream: MediaStream, sampleCount: number): MicInput;
+  startRecorder(stream: MediaStream): ClipRecorder;
 };
 
 /** The real browser parts: a plain Web Audio analyser, outside Tone, as it only listens (07 §14). */
 export const browserMicDevices: MicDevices = {
   askForStream: () => navigator.mediaDevices.getUserMedia({ audio: true }),
+  startRecorder: startBrowserRecorder,
   listen(stream, sampleCount) {
     const context = new AudioContext();
     const source = context.createMediaStreamSource(stream);
@@ -78,10 +82,6 @@ type MicState = {
   isWanted: boolean;
 };
 
-function letGo(stream: MediaStream | undefined): void {
-  for (const track of stream?.getTracks() ?? []) track.stop();
-}
-
 async function ask(devices: MicDevices, state: MicState): Promise<boolean> {
   let stream: MediaStream;
   try {
@@ -111,6 +111,7 @@ export function makeMicService(
     isWanted: false,
   };
   return {
+    ...makeMicRecording(devices),
     open() {
       state.isWanted = true;
       if (state.input !== undefined) return Promise.resolve(true);

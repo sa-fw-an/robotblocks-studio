@@ -117,6 +117,17 @@ test('crescendo makes each note louder than the one before, and a negative chang
   expect(softer.sound.notes.map((booking) => booking.volume)).toEqual([50, 0]);
 });
 
+test("inside a crescendo each note swells over its length to the next note's volume, as in v3", () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([pitch, { pitch: SOL_4 }], [pitch, { pitch: SOL_4 }])],
+  });
+
+  runBlock(crescendo, world, { change: 10 });
+  runBlock(pitch, world, { pitch: SOL_4 });
+
+  expect(world.sound.notes.map((booking) => booking.endVolume)).toEqual([60, 70, undefined]);
+});
+
 test('after a crescendo the volume goes back to what it was before, as in v3', () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([pitch, { pitch: SOL_4 }], [pitch, { pitch: SOL_4 }])],

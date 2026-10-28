@@ -1,4 +1,5 @@
 import { Gain, getContext, Limiter, start, ToneAudioBuffer } from 'tone';
+import type { ThreadId } from '@rbs/plugin-api';
 import type { SoundOutput, VoiceRequest } from './sound-output';
 import { startDesignedVoice } from './tone-designed-synth';
 import { startSampleVoice, trimSilentStart } from './tone-samples';
@@ -52,9 +53,11 @@ async function unlockSound(): Promise<boolean> {
 }
 
 // Every sound goes through one master volume, so Stop can fade them all at once (07 §12.3).
+// Each thread's voices meet in its own gain first, so the Oscilloscope can show each thread (11 §6.1).
 type ToneVoices = {
   master: Gain;
   limiter: Limiter;
+  threadOutputs: Map<ThreadId, Gain>;
   playing: Map<number, ToneVoice>;
   nextVoice: number;
   // Decoded recordings by address. They stay in memory once loaded (07 §10.3).
@@ -76,16 +79,31 @@ function letGoOfVoice(voices: ToneVoices, id: number): void {
   disposeToneVoice(voice);
 }
 
+// A channel like `3/sound.piano` belongs to thread 3. A preview's channel has no thread.
+function threadOf(channel: string): ThreadId | undefined {
+  const threadId = /^(\d+)\//.exec(channel)?.[1];
+  return threadId === undefined ? undefined : Number(threadId);
+}
+
+function outputFor(voices: ToneVoices, channel: string): Gain {
+  const thread = threadOf(channel);
+  if (thread === undefined) return voices.master;
+  const known = voices.threadOutputs.get(thread);
+  if (known !== undefined) return known;
+  const made = new Gain(1).connect(voices.master);
+  voices.threadOutputs.set(thread, made);
+  return made;
+}
+
 function startToneVoice(voices: ToneVoices, request: VoiceRequest): ToneVoice {
   const { sound } = request;
-  if (sound.kind === 'synth') return startSynthVoice(sound.synth, request, voices.master);
-  if (sound.kind === 'designed-synth') {
-    return startDesignedVoice(sound.design, request, voices.master);
-  }
+  const output = outputFor(voices, request.channel);
+  if (sound.kind === 'synth') return startSynthVoice(sound.synth, request, output);
+  if (sound.kind === 'designed-synth') return startDesignedVoice(sound.design, request, output);
   const recording = voices.recordings.get(sound.url);
   // The sound service only books a recording once loadSample has kept it.
   if (recording === undefined) throw new Error(`${sound.url} was booked before it loaded`);
-  return startSampleVoice(request, recording, voices.master);
+  return startSampleVoice(request, recording, output);
 }
 
 function startVoice(voices: ToneVoices, request: VoiceRequest): number {
@@ -116,24 +134,31 @@ function silenceVoices({ master, playing }: ToneVoices, fadeSeconds: number): Pr
   });
 }
 
-function disposeVoices({ master, limiter, playing }: ToneVoices): void {
+function disposeVoices({ master, limiter, threadOutputs, playing }: ToneVoices): void {
   for (const voice of playing.values()) disposeToneVoice(voice);
   playing.clear();
+  for (const threadOutput of threadOutputs.values()) threadOutput.dispose();
+  threadOutputs.clear();
   master.dispose();
   limiter.dispose();
 }
 
-export function makeToneOutput(): SoundOutput {
+/** The output on Tone, plus each thread's gain, by thread id, for the scope to listen to. */
+export type ToneOutput = SoundOutput & { threadOutputs: ReadonlyMap<ThreadId, Gain> };
+
+export function makeToneOutput(): ToneOutput {
   const limiter = new Limiter(LIMIT_DECIBELS).toDestination();
   const voices: ToneVoices = {
     master: new Gain(1).connect(limiter),
     limiter,
+    threadOutputs: new Map(),
     playing: new Map(),
     nextVoice: 0,
     recordings: new Map(),
   };
   const unlockListeners: (() => void)[] = [];
   return {
+    threadOutputs: voices.threadOutputs,
     now: rawNow,
     ready: unlockSound,
     outputDelay: readOutputDelay,

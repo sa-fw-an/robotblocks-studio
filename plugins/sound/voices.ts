@@ -7,6 +7,7 @@ export const VOICE_LIMIT = 32;
 export type Voice = {
   id: number;
   channel: string;
+  instrument: string;
   start: number;
   // When the sound's length ends and its fade-out begins.
   end: number;
@@ -24,6 +25,13 @@ function oldestFirst(voices: Voice[]): Voice[] {
 /** The voices that sound at some time from clock time `start` until `end` and its fade-out. */
 export function soundingDuring(voices: Voice[], start: number, end: number): Voice[] {
   return voices.filter((voice) => voice.start < end + RELEASE_SECONDS && fadedOutBy(voice) > start);
+}
+
+/** The voices of this instrument that sound at clock time `at`. A voice that starts later isn't one. */
+export function voicesOfAt(voices: Voice[], instrument: string, at: number): Voice[] {
+  return soundingDuring(voices, at, at).filter(
+    (voice) => voice.instrument === instrument && voice.start <= at,
+  );
 }
 
 /** Forgets voices that have faded out by clock time `now`. */

@@ -1,6 +1,7 @@
 import { definePlugin } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { SoundService } from '../sound/services';
+import customSampleBlock from './blocks/custom-sample';
 import sampleInstrumentBlock from './blocks/sample-instrument';
 import samplerBlock from './blocks/sampler';
 import { forgetAddedSamples, registerSamples } from './register-samples';
@@ -14,7 +15,7 @@ function followProject(api: PluginApi): void {
 }
 
 export default definePlugin({
-  blocks: [samplerBlock, sampleInstrumentBlock],
+  blocks: [samplerBlock, sampleInstrumentBlock, customSampleBlock],
   tools: [
     {
       name: 'sampler',

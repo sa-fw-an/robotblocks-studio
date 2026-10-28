@@ -32,6 +32,10 @@ function bookAgain(sound: SoundService, booking: Booking): void {
   // The sound plugin records exactly SoundBookings under these names (07 §13.2).
   if (booking.name === 'sound.note') sound.play(booking.data as SoundBookings['sound.note']);
   if (booking.name === 'sound.hit') sound.hit(booking.data as SoundBookings['sound.hit']);
+  if (booking.name === 'sound.stopInstrument') {
+    const { instrument } = booking.data as SoundBookings['sound.stopInstrument'];
+    sound.stopInstrument(instrument, booking.runTime);
+  }
   if (booking.name === 'sound.masterVolume') {
     const { volume } = booking.data as SoundBookings['sound.masterVolume'];
     sound.setMasterVolume(volume, booking.runTime);

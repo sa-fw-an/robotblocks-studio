@@ -499,7 +499,7 @@
     "file": "rock-paper-scissors.json",
     "title": "Rock paper scissors",
     "from": "examples/rock-paper-scissors.html",
-    "unsupported": ["audiofile", "customsample"]
+    "unsupported": []
   },
   {
     "file": "romanian-folk-song.json",

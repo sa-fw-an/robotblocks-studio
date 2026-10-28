@@ -1,4 +1,4 @@
-import type { Booking } from '@rbs/plugin-api';
+import type { Booking, ThreadId } from '@rbs/plugin-api';
 
 /** The Tone.js sounds an instrument can be made from. None of them needs an audio worklet (07 §9.3). */
 export type SynthName =
@@ -65,6 +65,7 @@ export type SoundEffect =
 /** A sound with a pitch, booked at an exact run time (07 §9.1). */
 export type NoteBooking = {
   // One thread's line into the sound system. Voice stealing looks here first (07 §12.1).
+  // It starts with the thread's id and a slash, like `3/sound.piano`, so the Oscilloscope can show each thread.
   channel: string;
   // An instrument's full name, like `sound.piano`.
   instrument: string;
@@ -74,6 +75,8 @@ export type NoteBooking = {
   length: number;
   // 0 to 100, the same numbers the volume blocks use.
   volume: number;
+  // Inside a crescendo, the note swells (or fades) from `volume` to this over its length, as in v3.
+  endVolume?: number;
   // `depth` is 0 to 100; `rateHz` is how many wobbles a second.
   vibrato?: { depth: number; rateHz: number };
   // `depth` and `amount` are 0 to 100. Effects apply in this order.
@@ -116,6 +119,8 @@ export type SoundService = {
   playNow(note: Omit<NoteBooking, 'at'>): void;
   /** Plays a preview hit right now, outside any run, for pickers. */
   hitNow(hit: Omit<HitBooking, 'at'>): void;
+  /** Fades out every voice of this instrument that sounds at run time `at`, like v3's stop play block. A voice booked to start later still plays. */
+  stopInstrument(instrument: string, at: number): void;
   /** Sets the volume of everything, 0 to 100, from this run time on (11 §5.5). */
   setMasterVolume(volume: number, at: number): void;
   /** Fades out every sound in about 30 ms and cancels everything booked (07 §12.3). */
@@ -128,6 +133,7 @@ export type SoundBookings = {
   'sound.hit': HitBooking;
   // 0 to 100, from this run time on.
   'sound.masterVolume': { volume: number };
+  'sound.stopInstrument': { instrument: string };
 };
 
 /** Sound made offline: one list of samples per channel, left then right, each from -1 to 1. */
@@ -143,10 +149,13 @@ export type SoundRenderService = {
   ): Promise<RenderedSound>;
 };
 
-/** The `sound.scope` service: the shape of the sound going out now, for the Oscilloscope tool (11 §6.1). */
+/** One thread's latest sound: samples from -1 to 1, oldest first. All 0 while it plays nothing. */
+export type ThreadWave = { thread: ThreadId; wave: Float32Array };
+
+/** The `sound.scope` service: the shape of each thread's sound now, for the Oscilloscope tool (11 §6.1). */
 export type SoundScopeService = {
-  /** The latest samples of everything playing, each from -1 to 1, oldest first. All 0 while nothing plays. */
-  readWave(): Float32Array;
+  /** One wave for each thread that has made a sound, in the order they first sounded, as v3 shows one per turtle. */
+  readWaves(): ThreadWave[];
 };
 
 /** What the microphone hears now. All 0 while it is closed, refused, or in a headless render (07 §14). */
@@ -158,7 +167,10 @@ export type MicReading = {
   sureness: number;
 };
 
-/** The `sound.mic` service: the one microphone, shared by the mic blocks and the tuner (07 §14). */
+/** A short recording from the microphone: its file's bytes and type, like `audio/webm`. */
+export type RecordedClip = { bytes: Uint8Array; type: string };
+
+/** The `sound.mic` service: the one microphone, shared by the mic blocks, the tuner and the Sampler (07 §14). */
 export type SoundMicService = {
   /** Asks for the microphone, after a click like Play. Resolves to false if the user says no or there is none (04 §11.6). */
   open(): Promise<boolean>;
@@ -166,4 +178,8 @@ export type SoundMicService = {
   read(): MicReading;
   /** Lets go of the microphone. Stop and turning the plugin off let go too (07 §14). */
   close(): void;
+  /** Starts recording a clip, after a click, as v3's sampler does. Resolves to false if the user says no or there is no microphone. */
+  startRecording(): Promise<boolean>;
+  /** Stops recording, lets go of the microphone, and gives back the clip. Undefined when nothing was recording. */
+  stopRecording(): Promise<RecordedClip | undefined>;
 };

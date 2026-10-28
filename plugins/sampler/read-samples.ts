@@ -36,26 +36,53 @@ function readAsset(project: Project, block: ProjectBlock): ProjectAsset | undefi
   return project.assets.find((asset) => asset.id === file.asset);
 }
 
-/** The instrument a sample's name makes, named as the instrument slot reads typed text: `My Voice` gives `sampler.my-voice`. */
-export function readSample(project: Project, block: ProjectBlock): Sample {
-  const savedName = readSlot(block, 'name');
-  const name = typeof savedName === 'string' ? savedName : 'sample';
+/** The instrument a custom-sample block plays: one for each sound file and pitch, like v3's `customsample_` instruments. */
+export function customSampleInstrument(file: PlainValue, pitch: string, octave: number): string {
+  const assetId = isPlainObject(file) && typeof file.asset === 'string' ? file.asset : '';
+  return `sampler.file-${assetId}-${pitch}${String(octave)}`;
+}
+
+function readPitch(block: ProjectBlock): Pick<Sample, 'pitch' | 'octave'> {
   const pitch = readSlot(block, 'pitch');
   const octave = readSlot(block, 'octave');
   return {
-    instrument: `sampler.${name.trim().toLowerCase().replaceAll(' ', '-')}`,
-    name,
-    asset: readAsset(project, block),
     pitch: NOTE_NAMES.find((each) => each === pitch) ?? 'C',
     octave: OCTAVES.find((each) => each === octave) ?? 4,
   };
 }
 
-/** Every sample-instrument block in the project, wherever it sits. */
+/** The instrument a sample's name makes, named as the instrument slot reads typed text: `My Voice` gives `sampler.my-voice`. */
+export function readSample(project: Project, block: ProjectBlock): Sample {
+  const savedName = readSlot(block, 'name');
+  const name = typeof savedName === 'string' ? savedName : 'sample';
+  return {
+    instrument: `sampler.${name.trim().toLowerCase().replaceAll(' ', '-')}`,
+    name,
+    asset: readAsset(project, block),
+    ...readPitch(block),
+  };
+}
+
+// A custom-sample block has the same file, pitch and octave slots, and no name of its own.
+function readCustomSample(project: Project, block: ProjectBlock): Sample {
+  const asset = readAsset(project, block);
+  const { pitch, octave } = readPitch(block);
+  return {
+    instrument: customSampleInstrument(readSlot(block, 'file') ?? '', pitch, octave),
+    name: asset?.name ?? '',
+    asset,
+    pitch,
+    octave,
+  };
+}
+
+/** Every sample-instrument and custom-sample block in the project, wherever it sits. */
 export function readSamples(project: Project): Sample[] {
-  return Object.values(project.blocks)
-    .filter((block) => block.name === 'sampler.sample-instrument')
-    .map((block) => readSample(project, block));
+  return Object.values(project.blocks).flatMap((block) => {
+    if (block.name === 'sampler.sample-instrument') return [readSample(project, block)];
+    if (block.name === 'sampler.custom-sample') return [readCustomSample(project, block)];
+    return [];
+  });
 }
 
 /** The blocks straight inside a sampler block, top to bottom. */

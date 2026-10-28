@@ -38,13 +38,13 @@ const TOOL_WINDOW: ToolWindow = {
   close: () => undefined,
 };
 
-// Shows the tool with a stand-in scope that counts how often the wave is read.
-async function showOscilloscope() {
+// Shows the tool with a stand-in scope that counts how often the waves are read. These threads have sounded.
+async function showOscilloscope(threads: number[] = [1]) {
   const reads = { count: 0 };
   const scope = {
-    readWave: () => {
+    readWaves: () => {
       reads.count += 1;
-      return new Float32Array(8);
+      return threads.map((thread) => ({ thread, wave: new Float32Array(8) }));
     },
   };
   const base = makeBaseStandIns();
@@ -96,4 +96,27 @@ test('Zoom out is off at the whole wave, and on again after zooming in', async (
   fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
 
   expect(zoomOutButton).toHaveProperty('disabled', false);
+});
+
+test('the tool shows one wave for each turtle that has sounded, as v3 does', async () => {
+  vi.useFakeTimers();
+  await showOscilloscope([1, 3]);
+
+  waitFrames();
+
+  const waves = screen.getAllByRole('img');
+  expect(waves.map((wave) => wave.getAttribute('aria-label'))).toEqual([
+    "The wave of turtle 1's sound now",
+    "The wave of turtle 3's sound now",
+  ]);
+});
+
+test('before any turtle sounds, the tool says how to see a wave', async () => {
+  vi.useFakeTimers();
+  await showOscilloscope([]);
+
+  waitFrames();
+
+  expect(screen.queryAllByRole('img')).toEqual([]);
+  expect(screen.getByText(/Play the project to see a wave/)).toBeTruthy();
 });

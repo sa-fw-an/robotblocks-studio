@@ -23,6 +23,8 @@ function pitchBooking(
     volume: note.volume,
   };
   if (note.pan !== 0) booking.pan = note.pan;
+  // A neighbour note's three parts don't ramp; only a plain note swells over its length.
+  if (note.endVolume !== null && note.neighbour === null) booking.endVolume = note.endVolume;
   if (note.vibrato !== null) booking.vibrato = note.vibrato;
   if (note.effects.length > 0) booking.effects = note.effects;
   if (note.glide !== null) {
