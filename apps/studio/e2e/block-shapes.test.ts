@@ -187,7 +187,9 @@ test('an empty slot is drawn as a dent in the block’s colour, not a white box'
 }) => {
   const blocks = await openGallery(page);
 
-  const emptyName = find(blocks, 's1').valueBoxes[0];
+  // A start's empty name is hidden (08 §4.2), so print's empty value is the empty slot here.
+  const emptyValue = find(blocks, 'pr3').valueBoxes[0];
   const filledName = find(blocks, 's3').valueBoxes[0];
-  expect(emptyName?.fill).not.toBe(filledName?.fill);
+  expect(emptyValue?.fill).toBeDefined();
+  expect(emptyValue?.fill).not.toBe(filledName?.fill);
 });
