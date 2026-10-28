@@ -18,7 +18,9 @@
       fill var(--rbs-motion-fast) var(--rbs-ease-out);
   }
 
-  /* Panels that open over the window rise a few px as they fade in. */
+  /* Panels that open over the window rise a few px as they fade in. A picker rises rather than grows,
+     so it opens at its true size, lined up with its slot. */
+  .rbs-picker-panel:not(.is-sheet),
   .rbs-settings,
   .rbs-dialog,
   .rbs-bubble,
@@ -28,9 +30,8 @@
     animation: rbs-rise var(--rbs-motion-normal) var(--rbs-ease-out) both;
   }
 
-  /* Small things that pop up near the pointer grow in slightly from where they open. */
-  .rbs-menu,
-  .rbs-picker-panel:not(.is-sheet) {
+  /* A menu that pops up at the pointer grows in slightly from where it opens. */
+  .rbs-menu {
     animation: rbs-appear var(--rbs-motion-normal) var(--rbs-ease-out) both;
   }
 
