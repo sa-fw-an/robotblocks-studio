@@ -41,9 +41,15 @@
   overflow-wrap: anywhere;
 }
 
-.sampler-file [role='alert'] {
+.sampler-file [role='alert'],
+.sampler-preview [role='alert'] {
   flex-basis: 100%;
   color: var(--ui-error);
+}
+
+.sampler-preview [role='status'] {
+  flex-basis: 100%;
+  color: var(--ui-muted);
 }
 
 .sampler-tool button,
