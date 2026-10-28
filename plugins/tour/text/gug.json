@@ -1,1 +1,79 @@
-{}
+{
+  "start": "Ejapo peteĩ gira",
+  "next": "Ag̃ui",
+  "slides": {
+    "play": {
+      "title": "Ñembosarái"
+    },
+    "stop": {
+      "title": "Joko"
+    },
+    "newProject": {
+      "title": "Proyecto pyahu"
+    },
+    "openFile": {
+      "title": "Ehupi jejaposéva ñongatuhape"
+    },
+    "save": {
+      "title": "Eñongatu jejaposéva"
+    },
+    "examples": {
+      "title": "Techapyrã"
+    },
+    "help": {
+      "title": " Ñepytyvõ"
+    },
+    "slow": {
+      "title": "Eñani mbeguekatu"
+    },
+    "step": {
+      "title": "Embopu guatahápe"
+    },
+    "theme": {
+      "title": "Omoambue tema"
+    },
+    "trash": {
+      "title": "Mbohekopyahu"
+    },
+    "language": {
+      "title": "Eiporavo ñe’ẽ",
+      "text": "Eiporavo ne ñe’ẽ reipotáva."
+    },
+    "blockMenu": {
+      "title": "Menú Contextual umi Bloque-pe g̃uarã",
+      "text": "Emoinge nde po akatúa peteĩ bloque-pe reike hag̃ua umi tembiapo jepiveguápe."
+    },
+    "delete": {
+      "title": "mbogue",
+      "text": "Embogue hag̃ua peteĩ bloque, eñemboguejy akatúa gotyo hese. Upéi rehecháta pe opción embogue."
+    },
+    "copy": {
+      "title": "Mbohesegua",
+      "text": "Ojekopia hag̃ua peteĩ bloque, ojepyso akatúa gotyo hese. Upéi rehecháta pe opción ojekopia hag̃ua."
+    },
+    "grid": {
+      "title": "Kora'aty"
+    },
+    "clear": {
+      "title": "Hesakã"
+    },
+    "home": {
+      "title": "Óga"
+    },
+    "select": {
+      "title": "Poravo"
+    },
+    "palettes": {
+      "title": "Yvyra pe votõkuera"
+    },
+    "done": {
+      "title": "Vy'apavê!"
+    }
+  },
+  "pictureWords": {
+    "start": "ñepyrũ",
+    "note": "ohesaho",
+    "wrap": "ape",
+    "clear": "Hesakã"
+  }
+}

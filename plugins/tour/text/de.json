@@ -1,1 +1,79 @@
-{}
+{
+  "start": "Machen Sie eine Tour",
+  "next": "Nächste",
+  "slides": {
+    "play": {
+      "title": "Spielen"
+    },
+    "stop": {
+      "title": "Anhalten"
+    },
+    "newProject": {
+      "title": "Neues Projekt"
+    },
+    "openFile": {
+      "title": "Lade ein Projekt aus Dateien"
+    },
+    "save": {
+      "title": "Projekt speichern"
+    },
+    "examples": {
+      "title": "Beispiele"
+    },
+    "help": {
+      "title": "Hilfe"
+    },
+    "slow": {
+      "title": "Laufen Sie langsam"
+    },
+    "step": {
+      "title": "Schritt für Schritt abspielen"
+    },
+    "theme": {
+      "title": "Thema ändern"
+    },
+    "trash": {
+      "title": "Wiederherstellen"
+    },
+    "language": {
+      "title": "Sprache auswählen",
+      "text": "Wählen Sie Ihre bevorzugte Sprache aus."
+    },
+    "blockMenu": {
+      "title": "Kontextmenü für Blöcke",
+      "text": "Klicken Sie mit der rechten Maustaste auf einen Block, um auf allgemeine Aktionen zuzugreifen."
+    },
+    "delete": {
+      "title": "Löschen",
+      "text": "Um einen Block zu löschen, klicken Sie mit der rechten Maustaste darauf. Dann sehen Sie die Löschoption."
+    },
+    "copy": {
+      "title": "Kopieren",
+      "text": "Um einen Block zu kopieren, klicken Sie mit der rechten Maustaste darauf. Dann sehen Sie die Kopieroption."
+    },
+    "grid": {
+      "title": "Netz"
+    },
+    "clear": {
+      "title": "Klar"
+    },
+    "home": {
+      "title": "Home"
+    },
+    "select": {
+      "title": "Wählen"
+    },
+    "palettes": {
+      "title": "Mehrere Blöcke öffnen"
+    },
+    "done": {
+      "title": "Glückwunsch!"
+    }
+  },
+  "pictureWords": {
+    "start": "Starten",
+    "note": "Note",
+    "wrap": "wickeln",
+    "clear": "Klar"
+  }
+}
