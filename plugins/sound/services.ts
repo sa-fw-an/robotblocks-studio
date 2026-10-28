@@ -118,6 +118,8 @@ export type SoundService = {
   playNow(note: Omit<NoteBooking, 'at'>): void;
   /** Plays a preview hit right now, outside any run, for pickers. */
   hitNow(hit: Omit<HitBooking, 'at'>): void;
+  /** Fades out every voice of this instrument that sounds at run time `at`, like v3's stop play block. A voice booked to start later still plays. */
+  stopInstrument(instrument: string, at: number): void;
   /** Sets the volume of everything, 0 to 100, from this run time on (11 §5.5). */
   setMasterVolume(volume: number, at: number): void;
   /** Fades out every sound in about 30 ms and cancels everything booked (07 §12.3). */
@@ -130,6 +132,7 @@ export type SoundBookings = {
   'sound.hit': HitBooking;
   // 0 to 100, from this run time on.
   'sound.masterVolume': { volume: number };
+  'sound.stopInstrument': { instrument: string };
 };
 
 /** Sound made offline: one list of samples per channel, left then right, each from -1 to 1. */
