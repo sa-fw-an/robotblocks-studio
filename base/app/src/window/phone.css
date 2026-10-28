@@ -152,14 +152,28 @@
   border: none;
   background: transparent;
   color: var(--ui-muted);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.01em;
   cursor: pointer;
 }
 
+/* The open view's icon sits on a soft accent tile; its words turn the text colour. */
 .rbs-phone-bar button[aria-selected='true'],
 .rbs-phone-bar button[aria-expanded='true'] {
+  color: var(--ui-text);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-phone-bar .rbs-icon {
+  box-sizing: content-box;
+  padding: 0.125rem 0.75rem;
+  border-radius: var(--rbs-radius-control);
+}
+
+.rbs-phone-bar button[aria-selected='true'] .rbs-icon,
+.rbs-phone-bar button[aria-expanded='true'] .rbs-icon {
+  background: var(--rbs-surface-selected);
   color: var(--ui-accent);
-  font-weight: 600;
 }
 
 /* Settings and dialogs fill the screen, with their parts one above the other. */

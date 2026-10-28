@@ -115,17 +115,26 @@
   cursor: pointer;
 }
 
+.rbs-tabs button {
+  padding: 0 0.75rem;
+  color: var(--ui-muted);
+}
+
 .rbs-tabs button[aria-selected='true'] {
-  color: var(--ui-accent);
-  font-weight: 600;
+  background: var(--rbs-surface-selected);
+  color: var(--ui-text);
+  font-weight: var(--rbs-weight-strong);
 }
 
 .rbs-status-bar {
   display: flex;
-  gap: 1rem;
-  padding: 0.25rem var(--rbs-gap);
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 1.875rem;
+  padding: 0.25rem 0.75rem;
   color: var(--ui-muted);
-  font-size: 0.8125rem;
+  font-size: var(--rbs-text-xs);
+  letter-spacing: 0.01em;
   background: var(--ui-panel);
   border-block-start: 1px solid var(--ui-border);
 }
