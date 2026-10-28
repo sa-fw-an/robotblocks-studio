@@ -47,7 +47,7 @@ test('the toolbar button opens the file picker, and a picked file is added', asy
   const input = screen.getByLabelText<HTMLInputElement>('media.add-file.label');
 
   expect(screen.getByRole('button', { name: 'media.add-file.label' })).toBeDefined();
-  expect(input.accept).toBe('image/*,audio/*');
+  expect(input.accept).toBe('image/*,audio/*,.json,.txt');
   fireEvent.change(input, { target: { files: [pngFile()] } });
 
   await waitFor(() => {

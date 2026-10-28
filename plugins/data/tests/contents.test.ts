@@ -22,6 +22,7 @@ const HEAP_BLOCKS = [
   'show-heap',
   'save-heap',
   'set-heap',
+  'load-heap',
 ];
 const DICTIONARY_BLOCKS = [
   'set',
@@ -30,6 +31,7 @@ const DICTIONARY_BLOCKS = [
   'show-dictionary',
   'save-dictionary',
   'set-dictionary',
+  'load-dictionary',
 ];
 
 function namesIn(palette: string): string[] {

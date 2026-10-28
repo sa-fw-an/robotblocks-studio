@@ -8,7 +8,8 @@
   "errors": {
     "notAHeap": "Esto no es una pila. Una pila es una lista entre corchetes, como [1, 2, 3].",
     "notADictionary": "Esto no es un diccionario. Un diccionario va entre llaves, como {\"clave\": 0}.",
-    "reservedName": "'{key}' no se puede usar como nombre aquí. Elige otro."
+    "reservedName": "'{key}' no se puede usar como nombre aquí. Elige otro.",
+    "missingFile": "Elige un archivo de datos añadido al proyecto. Si ya está elegido, este navegador no lo tiene: añádelo de nuevo."
   },
   "push": {
     "label": "empujar",
@@ -63,6 +64,11 @@
     "slots": { "heap": "pila" },
     "help": "Llena la pila con una lista entre corchetes, como [1, 2, 3]."
   },
+  "load-heap": {
+    "label": "cargar pila",
+    "slots": { "file": "archivo" },
+    "help": "Llena la pila desde un archivo de datos añadido al proyecto, con una lista como [1, 2, 3]."
+  },
   "set": {
     "label": "fijar valor",
     "slots": { "name": "nombre", "key": "clave", "value": "valor" },
@@ -92,5 +98,10 @@
     "label": "fijar diccionario",
     "slots": { "name": "nombre", "dictionary": "diccionario" },
     "help": "Llena el diccionario con texto entre llaves, como {\"clave\": 0}."
+  },
+  "load-dictionary": {
+    "label": "cargar diccionario",
+    "slots": { "name": "nombre", "file": "archivo" },
+    "help": "Llena el diccionario desde un archivo de datos añadido al proyecto, con texto como {\"clave\": 0}."
   }
 }
