@@ -24,7 +24,9 @@ import { FakeFailure, makeFakeWorld, mouthOf, runBlock } from './fake-world';
 import type { FakeWorld } from './fake-world';
 
 function playedPitches(world: FakeWorld): unknown[] {
-  return world.sent.map((message) => (message.data as { pitches: string[] }).pitches);
+  return world.sent
+    .filter((message) => message.name === 'music.notePlayed')
+    .map((message) => (message.data as { pitches: string[] }).pitches);
 }
 
 test('define-mode collects the pitches inside without playing them, and set-key can use the mode', () => {
@@ -228,4 +230,14 @@ test('measure-semitones and measure-scalar measure from one pitch up to another'
   expect(runBlock(measureSemitones, world, slots)).toBe(5);
   expect(runBlock(measureScalar, world, slots)).toBe(3);
   expect(runBlock(measureScalar, world, { from: slots.to, to: slots.from })).toBe(-3);
+});
+
+test('set key changes the key and says so, for sheet music', () => {
+  const world = makeFakeWorld();
+
+  runBlock(setKey, world, { key: 'G', mode: 'minor' });
+
+  expect(world.sent).toMatchObject([
+    { name: 'music.keyChanged', data: { key: 'G', mode: 'minor' } },
+  ]);
 });

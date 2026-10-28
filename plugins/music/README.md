@@ -68,3 +68,4 @@ A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count
 - `music.notePlayed`: thread, pitches, drums, instrument, start and length in seconds, whole notes played before it, note value.
 - `music.tempoChanged`: thread, tempo in quarter notes per minute, and whether it is the master tempo.
 - `music.meterChanged`: thread, beats per bar, beat value.
+- `music.keyChanged`: thread, key (like `G`) and mode (like `minor`), from `set-key`.

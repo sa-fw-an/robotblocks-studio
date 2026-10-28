@@ -122,8 +122,8 @@ test('every error code the blocks use has English words, and no words are left u
   expect(findErrorCodes()).toEqual(Object.keys(english.errors).sort());
 });
 
-test('music sends notePlayed, tempoChanged and meterChanged, and adds the pitch and note-value types', () => {
-  expect(main.messages).toEqual(['notePlayed', 'tempoChanged', 'meterChanged']);
+test('music sends notePlayed, tempoChanged, meterChanged and keyChanged, and adds the pitch and note-value types', () => {
+  expect(main.messages).toEqual(['notePlayed', 'tempoChanged', 'meterChanged', 'keyChanged']);
   expect(main.slotTypes?.map((slotType) => slotType.name)).toEqual(['pitch', 'note-value']);
   expect(main.valueTypes?.map((valueType) => valueType.name)).toEqual(['pitch']);
 });
