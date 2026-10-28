@@ -6,8 +6,6 @@ body {
 }
 
 .rbs-window {
-  --rbs-touch: 2.75rem; /* 44 px: the smallest touch target (09 §8.1) */
-  --rbs-gap: 0.5rem;
   display: flex;
   flex-direction: column;
   height: 100dvh;
