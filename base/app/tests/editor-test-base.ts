@@ -96,6 +96,15 @@ const TOY_BLOCKS = [
     slots: { items: { type: 'number', default: 0, many: { min: 2, max: 4, count: 2 } } },
     run: giveZero,
   }),
+  defineBlock({
+    name: 'number',
+    palette: 'sums',
+    shape: 'value',
+    gives: 'number',
+    plain: true,
+    slots: { value: NUMBER_SLOT },
+    run: giveZero,
+  }),
 ];
 
 const TOY_CONTENTS: PluginContents = {
@@ -124,6 +133,7 @@ export const TOY_TEXT = {
     word: { label: 'word', help: 'A word.' },
     both: { label: 'and', slots: { left: 'left', right: 'right' }, help: 'Both.' },
     sum: { label: 'sum', slots: { items: 'items' }, help: 'Adds them all.' },
+    number: { label: 'number', slots: { value: 'value' }, help: 'A number.' },
   },
 };
 

@@ -66,6 +66,8 @@
     "moved": "تم تحريك {block}",
     "notMoved": "بقيت {block} في مكانها",
     "moveCancelled": "أُلغي التحريك",
+    "pulledOut": "أخرجت {slot}",
+    "cantPullOut": "لا يمكن إخراج {slot}",
     "deleted": "تم حذف {block}",
     "undid": "تم التراجع: {label}",
     "redid": "تمت الإعادة: {label}",
@@ -337,6 +339,7 @@
           "keys": "Delete, Backspace",
           "action": "حذف الكتلة"
         },
+        "pullOut": { "keys": "U", "action": "أخرج قيمة الخانة ككتلة" },
         "menu": {
           "keys": "Shift F10, مفتاح القائمة",
           "action": "قائمة الكتلة"

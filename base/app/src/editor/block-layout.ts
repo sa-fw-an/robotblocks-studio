@@ -19,7 +19,7 @@ import {
 import type { BlockBox, LayoutParts, Piece, StackLayout } from './layout-types';
 import { drawOutline } from './outline';
 import { listChain } from './project-places';
-import { layoutSlots } from './slot-layout';
+import { layoutPlainSlot, layoutSlots } from './slot-layout';
 import type { SlotColumn } from './slot-layout';
 
 type Size = { width: number; height: number };
@@ -136,8 +136,20 @@ function makeBox(reading: Reading, place: Place, measured: Measured): BlockBox {
   };
 }
 
+// A plain value block is as wide as its value, and has no words of its own (04 §4.4).
+function measurePlainBlock(layout: Layout, reading: Reading, place: Place): Size {
+  const slots = layoutPlainSlot(layout, reading, { left: place.x, top: place.y });
+  const bodyWidth = slots.boxes[0]?.boxWidth ?? MIN_BODY_WIDTH;
+  const size = { width: bodyWidth, height: ROW_HEIGHT };
+  const mouths: MouthColumn = { places: [], plan: [], width: 0, bottom: place.y };
+  const measured = { bodyWidth, capHeight: 0, size, slots, mouths };
+  layout.boxes.push(makeBox({ ...reading, label: '' }, place, measured));
+  return size;
+}
+
 function measureBlock(layout: Layout, id: BlockId, place: Place): Size {
   const reading = readBlock(layout, id, place.isInSlot);
+  if (reading.form.isPlain) return measurePlainBlock(layout, reading, place);
   const bodyWidth = measureBody(layout, reading);
   const capHeight = reading.form.shape === 'start' ? START_CAP_HEIGHT : 0;
   const corner = {

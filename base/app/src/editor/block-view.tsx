@@ -25,6 +25,8 @@ export type BlockActions = {
   onPress: (box: BlockBox, event: ReactPointerEvent) => void;
   onMenu: (box: BlockBox, at: { x: number; y: number }) => void;
   onSlotTap: (box: BlockBox, slot: SlotBox) => void;
+  // A press on a typed value: a tap opens its picker, a drag pulls the value out (08 §6.1).
+  onValuePress: (box: BlockBox, slot: SlotBox, event: ReactPointerEvent) => void;
   onWarningTap: (box: BlockBox) => void;
 };
 

@@ -25,4 +25,6 @@ export type EditorActions = {
   cutBlocks(block: BlockId): void;
   /** Copies a block and the blocks below it as a new stack beside it. Gives back the copy's top block (08 §8). */
   duplicateBlocks(block: BlockId): Promise<BlockId | undefined>;
+  /** Pulls a slot's typed value out as a loose value block beside its stack, as one edit step. Gives back the new block (08 §13.3). */
+  pullOutValue(block: BlockId, slot: string): BlockId | undefined;
 };

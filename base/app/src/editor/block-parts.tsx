@@ -66,23 +66,32 @@ export function SlotSpot(props: SlotProps) {
   );
 }
 
-/** A typed value as a value box: square corners, a plug, the value in the middle. A tap opens its picker (04 §9.1, 08 §6.1). */
+function valueBoxClass(slot: SlotBox, isTarget: boolean): string {
+  const classes = ['rbs-value-box'];
+  if (slot.isWholeBlock) classes.push('is-whole-block');
+  if (isTarget) classes.push('is-target');
+  return classes.join(' ');
+}
+
+/** A typed value as a value box: square corners, a plug, the value in the middle (04 §9.1).
+ * A tap opens its picker; a drag pulls the value out as a block of its own (08 §6.1). */
 function ValueBox(props: SlotProps & { focusProps: SlotFocusProps }) {
   const { box, slot, isTarget, actions } = props;
   return (
     <button
       type="button"
-      className={isTarget ? 'rbs-value-box is-target' : 'rbs-value-box'}
+      className={valueBoxClass(slot, isTarget)}
       style={valueBoxPlace(box, slot)}
       aria-label={`${slot.name ?? slot.slot}: ${slot.fullText}`}
       {...props.focusProps}
       title={slot.fullText}
       data-slot={slot.slot}
       onPointerDown={(event) => {
-        event.stopPropagation();
+        actions.onValuePress(box, slot, event);
       }}
-      onClick={() => {
-        actions.onSlotTap(box, slot);
+      onClick={(event) => {
+        // A click with no pointer press is a key or a screen reader; a press is handled on pointer down.
+        if (event.detail === 0) actions.onSlotTap(box, slot);
       }}
     >
       <ValueBoxDrawing box={box} slot={slot} />
@@ -104,13 +113,16 @@ function valueBoxColors(box: BlockBox, slot: SlotBox): CSSProperties {
   return { fill: dent, stroke };
 }
 
+// A plain value block draws its value on its own body, so its value box has no outline (04 §4.4).
 function ValueBoxDrawing(props: { box: BlockBox; slot: SlotBox }) {
   const { box, slot } = props;
   return (
     <>
-      <svg width={slot.boxWidth} height={ROW_HEIGHT} aria-hidden="true">
-        <path d={slot.boxOutline} style={valueBoxColors(box, slot)} />
-      </svg>
+      {slot.isWholeBlock ? null : (
+        <svg width={slot.boxWidth} height={ROW_HEIGHT} aria-hidden="true">
+          <path d={slot.boxOutline} style={valueBoxColors(box, slot)} />
+        </svg>
+      )}
       <span aria-hidden="true" style={{ lineHeight: `${ROW_HEIGHT}px` }}>
         {shortText(slot.fullText)}
       </span>
@@ -135,7 +147,7 @@ export function BlockPicture(props: { box: BlockBox; isPreview?: boolean }) {
         slot.plugged === undefined ? (
           <span
             key={`${slot.slot} ${slot.index ?? ''}`}
-            className="rbs-value-box"
+            className={valueBoxClass(slot, false)}
             style={valueBoxPlace(box, slot)}
           >
             <ValueBoxDrawing box={box} slot={slot} />

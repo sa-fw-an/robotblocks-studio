@@ -4,7 +4,7 @@ import { makeAccessState } from './access-state';
 import type { AccessState, KeyboardMove } from './access-state';
 import { findNextFocus } from './block-tree';
 import type { Focus, FocusStep } from './block-tree';
-import { nameBlock } from './block-words';
+import { describeSlot, nameBlock } from './block-words';
 import { keyAsLeftToRight } from '../reading-direction';
 import { fillWords } from '../window/language-files';
 import { cancelMove, dropMove, startMove, stepMove } from './move-mode';
@@ -66,6 +66,19 @@ async function duplicateIntoMove(state: AccessState, block: BlockId): Promise<vo
   startMove(withCopy, { kind: 'blocks', top: copy });
 }
 
+// U on a slot pulls its typed value out as a block beside the stack, then picks that up in move mode (08 §13.3).
+function pullOutValue(state: AccessState, block: BlockId, slot: string): void {
+  const slotWords = describeSlot(state.reading, block, slot);
+  const pulled = state.actions.pullOutValue(block, slot);
+  if (pulled === undefined) {
+    state.announcer.announce(fillWords(state.findText('access.cantPullOut'), { slot: slotWords }));
+    return;
+  }
+  state.announcer.announce(fillWords(state.findText('access.pulledOut'), { slot: slotWords }));
+  const withPulled = makeAccessState(state, state.source.read(), state.moveStore);
+  startMove(withPulled, { kind: 'blocks', top: pulled });
+}
+
 // Enter on a slot opens its picker. A slot holding a Value has no picker: Enter goes to the Value (08 §11.3).
 function enterSlot(state: AccessState, block: string, slot: string): void {
   const inside = findNextFocus(state.tree, { block, slot }, 'inside');
@@ -79,7 +92,8 @@ function enterSlot(state: AccessState, block: string, slot: string): void {
   state.view.setState({ openPicker: { block, slot } });
 }
 
-type BlockKey = 'enter' | 'delete' | 'run' | 'menu' | 'help' | 'cut' | 'duplicate' | 'palettes';
+type BlockKey =
+  'enter' | 'delete' | 'run' | 'menu' | 'help' | 'cut' | 'duplicate' | 'pullOut' | 'palettes';
 
 // Keys pressed without Ctrl, Cmd or Alt (08 §13.3). `?` is the app's help key (09 §11.1).
 const PLAIN_KEYS: Record<string, BlockKey> = {
@@ -90,6 +104,8 @@ const PLAIN_KEYS: Record<string, BlockKey> = {
   R: 'run',
   p: 'palettes',
   P: 'palettes',
+  u: 'pullOut',
+  U: 'pullOut',
   '?': 'help',
 };
 
@@ -120,6 +136,9 @@ const BLOCK_KEY_ACTIONS: Record<
   },
   duplicate: (state, focus) => {
     if (focus.slot === undefined) void duplicateIntoMove(state, focus.block);
+  },
+  pullOut: (state, focus) => {
+    if (focus.slot !== undefined) pullOutValue(state, focus.block, focus.slot);
   },
   run: (state, focus) => {
     state.actions.runStack(state.places.get(focus.block)?.stackTop ?? focus.block);

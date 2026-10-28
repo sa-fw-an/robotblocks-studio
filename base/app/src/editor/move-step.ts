@@ -40,8 +40,9 @@ function spotKey(spot: Spot): string {
   }
 }
 
+// A value pulled out of a slot is still in that slot until it is dropped somewhere else.
 function placeOf(project: Project, moving: MovingBlocks): Spot | undefined {
-  return moving.kind === 'existing' ? findPlaces(project).get(moving.block) : undefined;
+  return moving.kind === 'existing' ? findPlaces(project).get(moving.block) : moving.from;
 }
 
 // The value that was in the slot goes to a loose stack beside the stack (08 §6.4).
