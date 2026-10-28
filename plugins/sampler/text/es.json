@@ -1,6 +1,6 @@
 {
   "title": "Muestreador",
-  "description": "Sube un sonido, indica la altura a la que se grabó y tócalo como instrumento con poner instrumento.",
+  "description": "Sube o graba un sonido, indica la altura a la que se grabó y tócalo como instrumento con poner instrumento.",
   "sampler": {
     "label": "muestreador",
     "slots": {},
@@ -25,7 +25,11 @@
     "playSample": "Tocar el sonido",
     "playPitch": "Tocar la altura",
     "noSampler": "Este proyecto aún no tiene un bloque muestreador.",
-    "addSampler": "Añadir un bloque muestreador"
+    "addSampler": "Añadir un bloque muestreador",
+    "record": "Grabar",
+    "stopRecording": "Detener",
+    "recording": "Grabando… Pulsa Detener para usarlo como muestra.",
+    "micRefused": "No se puede usar el micrófono. Permítelo en el navegador, o sube un sonido."
   },
   "edits": {
     "addSampler": "Añadir un bloque muestreador",

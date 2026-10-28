@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { openApp } from './app-page';
 import { openTestProject } from './stage-page';
+import { openTool } from './tool-page';
 
 // Chromium's fake microphone and camera, allowed without a question, so the test needs no real device.
 test.use({
@@ -65,4 +66,32 @@ test('a refused microphone and camera read as silence and the run goes on', asyn
   const statusBar = page.locator('[data-rbs-target="status.bar"]');
   await expect(statusBar.getByText('0', { exact: true })).toBeVisible();
   expect(await readTrackStates(page)).toEqual([]);
+});
+
+// Opens the Sampler on a new sampler block and presses Record.
+async function recordInSampler(page: Page, isRefused: boolean): Promise<Locator> {
+  await page.addInitScript(watchStreams, isRefused);
+  const tool = await openTool(page, 'Sampler');
+  await tool.getByRole('button', { name: 'Add a sampler block' }).click();
+  await tool.getByRole('button', { name: 'Record' }).click();
+  return tool;
+}
+
+test('the Sampler records from the microphone, keeps the clip as its sound, and lets the microphone go', async ({
+  page,
+}) => {
+  const tool = await recordInSampler(page, false);
+
+  await expect(tool.getByRole('status')).toBeVisible();
+  await expect.poll(() => readTrackStates(page)).toEqual([['live']]);
+  await tool.getByRole('button', { name: 'Stop', exact: true }).click();
+
+  await expect(tool.getByText(/^recording\.(webm|ogg|mp4)$/)).toBeVisible();
+  expect(await readTrackStates(page)).toEqual([['ended']]);
+});
+
+test('the Sampler says so when the microphone is refused', async ({ page }) => {
+  const tool = await recordInSampler(page, true);
+
+  await expect(tool.getByRole('alert')).toContainText("The microphone can't be used");
 });

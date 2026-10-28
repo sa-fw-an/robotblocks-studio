@@ -9,7 +9,13 @@ import type {
   ProjectAsset,
   ProjectBlock,
 } from '@rbs/plugin-api';
-import type { InstrumentSource, NoteBooking, SoundService } from '../../sound/services';
+import type {
+  InstrumentSource,
+  NoteBooking,
+  RecordedClip,
+  SoundMicService,
+  SoundService,
+} from '../../sound/services';
 import contents from '../main';
 import info from '../plugin';
 
@@ -23,8 +29,12 @@ export const VOICE_FILE: ProjectAsset = {
   file: 'assets/hash-voice.wav',
 };
 
-/** What the fake base and sound service were asked. */
+/** The clip the fake microphone records. */
+export const RECORDED_CLIP: RecordedClip = { bytes: new Uint8Array([5, 6, 7]), type: 'audio/webm' };
+
+/** What the fake base, sound service and microphone were asked. */
 type Calls = {
+  mic: string[];
   registered: [string, InstrumentSource][];
   loaded: string[][];
   previews: Omit<NoteBooking, 'at'>[];
@@ -48,6 +58,23 @@ function makeFakeSound(calls: Calls): SoundService {
     setMasterVolume: () => undefined,
     silence: () => undefined,
     stopInstrument: () => undefined,
+  };
+}
+
+// A microphone that says yes, or no when `isMicRefused`, and records RECORDED_CLIP.
+function makeFakeMic(calls: Calls, isMicRefused: boolean): SoundMicService {
+  return {
+    open: () => Promise.resolve(false),
+    read: () => ({ loudness: 0, hz: 0, sureness: 0 }),
+    close: () => undefined,
+    startRecording: () => {
+      calls.mic.push('start');
+      return Promise.resolve(!isMicRefused);
+    },
+    stopRecording: () => {
+      calls.mic.push('stop');
+      return Promise.resolve(isMicRefused ? undefined : RECORDED_CLIP);
+    },
   };
 }
 
@@ -83,9 +110,10 @@ function standIn(name: string, standInContents: PluginContents): CatalogEntry {
 }
 
 /** Starts sampler with only its needs, over a project the test can swap. Stored files come back as the voice file. */
-export async function startSampler(project: Project) {
-  const calls: Calls = { registered: [], loaded: [], previews: [], stored: [], steps: [] };
+export async function startSampler(project: Project, isMicRefused = false) {
+  const calls: Calls = { mic: [], registered: [], loaded: [], previews: [], stored: [], steps: [] };
   const sound = makeFakeSound(calls);
+  const mic = makeFakeMic(calls, isMicRefused);
   const shown = { project };
   const base = makeBaseStandIns();
   base.findText = (fullKey) => fullKey;
@@ -107,6 +135,7 @@ export async function startSampler(project: Project) {
       standIn('sound', {
         start(api) {
           api.services.provide('sound', sound);
+          api.services.provide('sound.mic', mic);
         },
       }),
       standIn('music', { palettes: [{ name: 'tone', color: 'tone' }] }),
