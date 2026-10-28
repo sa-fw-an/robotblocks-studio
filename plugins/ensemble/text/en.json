@@ -9,7 +9,9 @@
     "noThreadNumber": "There's no turtle number {number}.",
     "threadRunning": "The turtle '{name}' is already running.",
     "needsTurtle": "This block needs the Turtle plugin. Turn it on in Settings.",
-    "needsData": "This block needs the Data plugin. Turn it on in Settings."
+    "needsData": "This block needs the Data plugin. Turn it on in Settings.",
+    "needsMusic": "This block needs the Music plugin. Turn it on in Settings.",
+    "notRunning": "The turtle '{name}' isn't running now."
   },
   "name": {
     "label": "turtle name",
@@ -93,5 +95,20 @@
     "label": "turtle index heap",
     "slots": { "name": "name", "index": "index" },
     "help": "Gives back the value at this place in the heap of the turtle with this name, counting from 1."
+  },
+  "thread-pitch": {
+    "label": "turtle pitch number",
+    "slots": { "name": "name" },
+    "help": "Gives back the last pitch the turtle with this name played, as a pitch number."
+  },
+  "thread-notes-played": {
+    "label": "turtle notes played",
+    "slots": { "name": "name" },
+    "help": "Gives back how many whole notes the turtle with this name has played so far."
+  },
+  "thread-note-value": {
+    "label": "turtle note value",
+    "slots": { "name": "name" },
+    "help": "Gives back the value of the note the turtle with this name plays now, or of its last note."
   }
 }
