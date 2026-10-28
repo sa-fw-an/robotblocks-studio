@@ -13,6 +13,7 @@ import type {
   RunResult,
   ThreadStatus,
 } from '@rbs/plugin-api';
+import type { PlayedSoFar } from '../../music/services';
 import type { TurtleFacts } from '../../turtle/services';
 
 /** What `ctx.fail` throws in a test, so the test can check the code. */
@@ -32,9 +33,12 @@ export type FakeWorld = {
   turtles: Record<string, TurtleFacts>;
   // Which stack's turtle this thread drives, as the turtle service keeps it.
   drivenStack: string;
-  // Is the turtle (or data) plugin on?
+  // Is the turtle (or data, or music) plugin on?
   isTurtleOn: boolean;
   isDataOn: boolean;
+  isMusicOn: boolean;
+  // What each running thread has played, by thread id, as the music service reads it.
+  played: Record<number, PlayedSoFar>;
   project: Project;
   applied: EditStep[];
   started: string[];
@@ -93,9 +97,14 @@ function makeDataService() {
   return { readHeapEntry: (_ctx: BlockCtx, stack: string, index: number) => `${stack}:${index}` };
 }
 
+function makeMusicService(world: FakeWorld) {
+  return { readPlayed: (_ctx: BlockCtx, thread: number) => world.played[thread] };
+}
+
 function findService(world: FakeWorld, name: string): object | undefined {
   if (name === 'turtle') return world.isTurtleOn ? makeTurtleService(world) : undefined;
   if (name === 'data') return world.isDataOn ? makeDataService() : undefined;
+  if (name === 'music') return world.isMusicOn ? makeMusicService(world) : undefined;
   return notInThisFake(`service ${name}`);
 }
 
@@ -170,6 +179,8 @@ export function makeFakeWorld(names: string[] = []): FakeWorld {
     drivenStack: 's1',
     isTurtleOn: true,
     isDataOn: true,
+    isMusicOn: true,
+    played: {},
     project: makeProject(),
     applied: [],
     started: [],

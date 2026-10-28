@@ -16,6 +16,9 @@ import threadColorBlock from './blocks/thread-color';
 import setThreadXyBlock from './blocks/set-thread-xy';
 import setThreadColorBlock from './blocks/set-thread-color';
 import threadHeapBlock from './blocks/thread-heap';
+import threadPitchBlock from './blocks/thread-pitch';
+import threadNotesPlayedBlock from './blocks/thread-notes-played';
+import threadNoteValueBlock from './blocks/thread-note-value';
 import colors from './colors';
 import { forgetLiveNames, startLiveNames } from './live-names';
 import memory from './memory';
@@ -39,6 +42,9 @@ export default definePlugin({
     setThreadXyBlock,
     setThreadColorBlock,
     threadHeapBlock,
+    threadPitchBlock,
+    threadNotesPlayedBlock,
+    threadNoteValueBlock,
   ],
   palettes: [{ name: 'ensemble', color: 'ensemble' }],
   colors,
