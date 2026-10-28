@@ -73,6 +73,7 @@ vi.mock('tone', () => {
 // The mocked Gain, standing in for the master volume that voices play into.
 const OUTPUT = new Gain();
 const NOTE: VoiceRequest = {
+  channel: '1/sound.test',
   sound: { kind: 'synth', synth: 'sine' },
   hz: 440,
   at: 2,

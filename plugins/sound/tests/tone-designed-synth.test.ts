@@ -38,6 +38,7 @@ vi.mock('tone', () => {
 
 const OUTPUT = new Gain();
 const NOTE: VoiceRequest = {
+  channel: '1/sound.test',
   sound: { kind: 'synth', synth: 'sine' },
   hz: 392,
   at: 2,

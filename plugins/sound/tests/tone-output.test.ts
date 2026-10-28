@@ -16,12 +16,17 @@ const toneContext = vi.hoisted(() => {
   };
 });
 
-// A synth voice that is silent at clock time 1.
+// A synth voice that is silent at clock time 1. It notes the part it plays into.
+const playedInto = vi.hoisted(() => [] as unknown[]);
 vi.mock('../tone-synths', () => ({
-  startSynthVoice: () => ({ parts: [], fader: {}, silentAt: 1 }),
+  startSynthVoice: (_synth: string, _request: unknown, output: unknown) => {
+    playedInto.push(output);
+    return { parts: [], fader: {}, silentAt: 1 };
+  },
 }));
 
 const SYNTH_VOICE = {
+  channel: 'preview',
   sound: { kind: 'synth', synth: 'sine' },
   hz: 440,
   at: 0,
@@ -81,6 +86,7 @@ vi.mock('tone', () => {
 });
 
 beforeEach(() => {
+  playedInto.length = 0;
   heard.wiring.length = 0;
   heard.fetched.length = 0;
   toneContext.timerSeconds.length = 0;
@@ -156,4 +162,28 @@ test('an offline render lets go of no voice, because its timers all run before i
   makeToneOutput().startVoice(SYNTH_VOICE);
 
   expect(toneContext.timerSeconds).toEqual([]);
+});
+
+test("each thread's voices play into that thread's own gain, which leads to the master volume", () => {
+  const output = makeToneOutput();
+
+  output.startVoice({ ...SYNTH_VOICE, channel: '2/sound.sine' });
+  output.startVoice({ ...SYNTH_VOICE, channel: '2/sound.piano' });
+  output.startVoice({ ...SYNTH_VOICE, channel: '5/sound.sine' });
+
+  expect([...output.threadOutputs.keys()]).toEqual([2, 5]);
+  expect(playedInto).toEqual([
+    output.threadOutputs.get(2),
+    output.threadOutputs.get(2),
+    output.threadOutputs.get(5),
+  ]);
+  expect(heard.wiring.filter((wire) => wire === 'Gain -> Gain')).toHaveLength(2);
+});
+
+test('a preview, which belongs to no thread, plays straight into the master volume', () => {
+  const output = makeToneOutput();
+
+  output.startVoice(SYNTH_VOICE);
+
+  expect(output.threadOutputs.size).toBe(0);
 });

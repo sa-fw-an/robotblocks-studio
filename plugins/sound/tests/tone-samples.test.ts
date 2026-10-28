@@ -54,6 +54,7 @@ vi.mock('tone', () => {
 const OUTPUT = new Gain();
 const RECORDING = new ToneAudioBuffer();
 const NOTE: VoiceRequest = {
+  channel: '1/sound.test',
   sound: { kind: 'sample', url: 'flute.mp3', recordedHz: 440 },
   hz: 880,
   at: 1,
