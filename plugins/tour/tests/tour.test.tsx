@@ -92,6 +92,19 @@ test('the tour starts by itself once the user has answered the welcome', async (
   expect(screen.getByRole('dialog', { name: english.title })).toBeTruthy();
 });
 
+test('"Start the guided tour" in Settings starts the tour again', async () => {
+  addTarget('workspace', SHOWN_BOX);
+  const kernel = await showTourButton();
+  const action = kernel.registry.settingsActions.get('tour.start');
+
+  act(() => {
+    action?.act(kernel.apiFor(info.name));
+  });
+
+  expect(action?.label).toBe('tour.start');
+  expect(screen.getByRole('dialog', { name: english.title })).toBeTruthy();
+});
+
 test('the tour card takes focus, and Escape ends it with focus back on the tour button', async () => {
   addTarget('workspace', SHOWN_BOX);
   await showTourButton();

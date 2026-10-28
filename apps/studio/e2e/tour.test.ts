@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { openApp } from './app-page';
+import { chooseProjectAction, openApp } from './app-page';
 import { controlsOffScreen } from './phone-page';
 
 const STAGE_WORDS = 'The stage shows what your program draws and moves.';
@@ -54,6 +54,18 @@ test('"the tour plugin runs and skips hidden targets": a hidden stage is left ou
 
   expect(steps).toHaveLength(4);
   expect(steps.join(' ')).not.toContain(STAGE_WORDS);
+});
+
+test('"Start the guided tour" in Settings closes Settings and starts the tour', async ({
+  page,
+}) => {
+  await openApp(page);
+
+  await chooseProjectAction(page, 'Start the guided tour');
+
+  await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCount(0);
+  await expect(tourCard(page)).toBeFocused();
+  await expect(tourCard(page)).toContainText('Step 1 of 5');
 });
 
 test('Escape ends the tour without stopping anything else', async ({ page }) => {

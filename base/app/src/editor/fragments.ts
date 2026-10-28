@@ -13,8 +13,8 @@ export function makeBlockId(): BlockId {
 
 /** Copy and paste as the Program's fragment text, so ids, files and missing plugins are handled one way (05 §10). */
 export type Fragments = {
-  /** The block with everything below and inside it, as fragment text. */
-  copy(project: Project, top: BlockId): string;
+  /** Each block with everything below and inside it, as fragment text. A stack top keeps its place; any other block is at 0, 0. */
+  copy(project: Project, tops: readonly BlockId[]): string;
   /** The one edit step that adds fragment text as new stacks with new ids, the first at `at`; undefined if it isn't a fragment. */
   paste(text: string, at: Position, label: string): Promise<EditStep | undefined>;
   /** The fragment's blocks with new ids, ready to drag in like a palette's: a My Block (08 §9). Undefined if it isn't a fragment. */
@@ -47,7 +47,7 @@ export type FragmentParts = {
 /** Makes copy and paste for one workspace. The join makes it once. */
 export function makeFragments(parts: FragmentParts): Fragments {
   return {
-    copy: (project, top) => copyBlocks(project, [top], parts.setup),
+    copy: (project, tops) => copyBlocks(project, tops, parts.setup),
     async paste(text, at, label) {
       const storedAssetHashes = await parts.storedAssetHashes();
       // Read after the wait, so the step fits the project as it is now.

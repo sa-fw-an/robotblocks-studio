@@ -89,6 +89,11 @@ const CONTRIBUTIONS: ContributionCase[] = [
     },
     addedName: 'sea.salty',
   },
+  {
+    contribution: 'settingsActions',
+    contents: { settingsActions: [{ name: 'dive', label: 'sea.dive', act: () => undefined }] },
+    addedName: 'sea.dive',
+  },
   { contribution: 'memory', contents: { memory: { shared: { fish: 0 } } }, addedName: 'sea' },
   {
     contribution: 'upgrades',

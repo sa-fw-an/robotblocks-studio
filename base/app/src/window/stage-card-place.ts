@@ -18,6 +18,9 @@ const STAGE_MODES: readonly string[] = ['card', 'full', 'hidden'];
 const MIN_CARD_WIDTH = 240; // 09 §4.1
 const MAX_CARD_SHARE = 0.6; // 09 §4.1: at most 60% of the workspace
 
+/** The strip at the bottom of the workspace the card keeps clear: the trash, Home and zoom buttons, 12 px up, 44 px tall, plus a gap (09 §3.3). */
+export const WORKSPACE_BUTTONS_ROOM = 64;
+
 /** The user setting that remembers the card. One per layout size, never in the project (09 §4.1). */
 export function stageCardSetting(size: LayoutSize): string {
   return `app.stageCard.${size}`;
@@ -53,17 +56,20 @@ export function clamp(value: number, smallest: number, biggest: number): number 
   return Math.min(Math.max(value, smallest), Math.max(smallest, biggest));
 }
 
-/** The place moved and sized so the card fits: at least 240 px wide, at most 60% of the workspace, fully inside it (09 §4.1). */
-export function keepInside(
-  place: CardPlace,
-  area: AreaSize,
-  heightFor: (width: number) => number,
-): CardPlace {
-  const width = clamp(place.width, MIN_CARD_WIDTH, area.width * MAX_CARD_SHARE);
-  const height = heightFor(width);
+/** The card's height for a width: its header and borders, then the stage at its aspect ratio (09 §4.1). */
+export type CardShape = { headerHeight: number; ratio: number };
+
+/** The place moved and sized so the card fits: 240 px wide or more, at most 60% of the workspace, inside it (09 §4.1). */
+// It also stays above the workspace buttons; on a short workspace that wins over the 240 px (09 §3.3).
+export function keepInside(place: CardPlace, area: AreaSize, shape: CardShape): CardPlace {
+  const room = area.height - WORKSPACE_BUTTONS_ROOM;
+  const widestThatFits = (room - shape.headerHeight) * shape.ratio;
+  const smallest = Math.min(MIN_CARD_WIDTH, widestThatFits);
+  const width = clamp(place.width, smallest, Math.min(area.width * MAX_CARD_SHARE, widestThatFits));
+  const height = shape.headerHeight + width / shape.ratio;
   return {
     x: clamp(place.x, 0, area.width - width),
-    y: clamp(place.y, 0, area.height - height),
+    y: clamp(place.y, 0, room - height),
     width,
   };
 }

@@ -70,7 +70,14 @@
     "undid": "Deshecho: {label}",
     "redid": "Rehecho: {label}",
     "failed": "Problema en {block}: {problem}",
-    "cut": "Cortado {block}"
+    "cut": "Cortado {block}",
+    "selectedOne": "1 bloque seleccionado",
+    "selectedMany": "{count} bloques seleccionados",
+    "selectionCleared": "Selección borrada",
+    "selectionDeleted": "Se borraron los bloques seleccionados",
+    "selectionCut": "Se cortaron los bloques seleccionados",
+    "selectionCopied": "Se copiaron los bloques seleccionados",
+    "selectionDuplicated": "Se duplicaron los bloques seleccionados"
   },
   "window": {
     "languageName": "Español",
@@ -431,6 +438,7 @@
     "home": "Inicio (ver todo)",
     "zoomIn": "Acercar",
     "zoomOut": "Alejar",
+    "select": "Seleccionar bloques",
     "blockMenu": "Menú del bloque",
     "workspaceMenu": "Menú del área de trabajo",
     "help": "Ayuda",
