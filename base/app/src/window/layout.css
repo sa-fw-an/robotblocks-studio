@@ -85,11 +85,13 @@
   display: none;
 }
 
+/* A size container, so the stage card can size itself from the workspace's height (stage-card.css). */
 .rbs-workspace {
   position: relative;
   flex: 1;
   min-width: 0;
   overflow: hidden;
+  container-type: size;
 }
 
 .rbs-side-panels {

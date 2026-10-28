@@ -23,8 +23,8 @@ function measureArea(card: HTMLElement): AreaSize {
 
 // The card's height follows its width, because the stage keeps its aspect ratio (09 §4.1).
 function fitInside(card: HTMLElement, place: CardPlace, ratio: number): CardPlace {
-  const heightFor = (width: number) => card.offsetHeight + (width - card.offsetWidth) / ratio;
-  return keepInside(place, measureArea(card), heightFor);
+  const headerHeight = card.offsetHeight - card.offsetWidth / ratio;
+  return keepInside(place, measureArea(card), { headerHeight, ratio });
 }
 
 function measurePlace(card: HTMLElement): CardPlace {
