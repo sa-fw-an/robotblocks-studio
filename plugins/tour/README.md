@@ -1,7 +1,8 @@
 # tour plugin
 
 A short guided tour of the window: the palettes, the workspace, Play, the stage and Settings.
-It starts once after the welcome, and again from its toolbar button. It has no blocks.
+It starts once after the welcome, and again from its toolbar button or from Settings › Project.
+It has no blocks.
 
 The tour finds each part by its tour target name (`data-rbs-target`), never by page structure.
 A step whose part is missing, hidden, not drawn or off screen is skipped, so a phone gets a
