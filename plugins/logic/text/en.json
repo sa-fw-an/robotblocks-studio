@@ -256,6 +256,21 @@
     "slots": { "value": "value" },
     "help": "A fixed yes or no."
   },
+  "number": {
+    "label": "number",
+    "slots": { "value": "number" },
+    "help": "The number itself. Drag a number out of a slot to get one."
+  },
+  "fraction": {
+    "label": "fraction",
+    "slots": { "value": "fraction" },
+    "help": "An exact fraction, like 1/4."
+  },
+  "text": {
+    "label": "text",
+    "slots": { "value": "text" },
+    "help": "The words themselves."
+  },
   "wait": {
     "label": "wait",
     "slots": { "seconds": "seconds" },
