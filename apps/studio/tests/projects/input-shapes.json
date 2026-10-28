@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "p_inputshapes",
+  "title": "Input shapes",
+  "created": "2026-10-28T00:00:00Z",
+  "modified": "2026-10-28T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "music", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "s1", "x": 20, "y": 20 },
+    { "top": "pr", "x": 280, "y": 20 },
+    { "top": "s2", "x": 20, "y": 340 },
+    { "top": "nb", "x": 280, "y": 260 },
+    { "top": "tx", "x": 380, "y": 260 },
+    { "top": "yn", "x": 280, "y": 320 }
+  ],
+  "blocks": {
+    "s1": { "name": "logic.start", "inside": { "do": "n1" } },
+    "n1": {
+      "name": "music.note",
+      "slots": { "value": "1/4" },
+      "inside": { "do": "p1" },
+      "next": "n2"
+    },
+    "p1": { "name": "music.pitch", "slots": { "pitch": { "block": "fp" } } },
+    "fp": { "name": "music.fixed-pitch", "slots": { "value": { "name": "sol", "octave": 4 } } },
+    "n2": {
+      "name": "music.note",
+      "slots": { "value": { "block": "dv" } },
+      "inside": { "do": "p2" }
+    },
+    "dv": { "name": "logic.divide", "slots": { "left": 1, "right": 4 } },
+    "p2": { "name": "music.pitch", "slots": { "pitch": { "name": "mi", "octave": 4 } } },
+    "pr": { "name": "logic.print", "slots": { "value": { "block": "di" } } },
+    "di": {
+      "name": "logic.distance",
+      "slots": { "x1": { "block": "pl" }, "y1": 0, "x2": 3, "y2": 4 }
+    },
+    "pl": { "name": "logic.plus", "slots": { "left": 1, "right": 2 } },
+    "s2": { "name": "logic.start", "slots": { "name": "tune" } },
+    "nb": { "name": "logic.number", "slots": { "value": 100 } },
+    "tx": { "name": "logic.text", "slots": { "value": "hello" } },
+    "yn": { "name": "logic.yes-no", "slots": { "value": true } }
+  }
+}
