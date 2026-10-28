@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react';
-import type { PaletteGroup, PaletteLook } from '../palette-list';
+import type { PaletteEntry, PaletteGroup, PaletteLook } from '../palette-list';
 import { blockColorVariables } from '../themes/theme';
 import type { BlockEditor } from './block-editor';
 import { MY_BLOCKS_KEY, myBlockKey, MyBlockRow } from './my-block-rows';
 import type { MyBlock } from './my-blocks';
 import { PaletteBlock } from './palette-blocks';
+import type { PaletteRowPlace } from './palette-blocks';
+import { PaletteTemplate } from './palette-templates';
 import { pressTreeKey, useRovingRow } from './tree-keys';
 import type { ToggleRow } from './tree-keys';
 
@@ -23,8 +25,17 @@ export function isPaletteKey(key: string): boolean {
   return key.startsWith('palette:');
 }
 
-function blockKey(palette: PaletteLook, fullName: string): string {
-  return `block:${palette.fullName}/${fullName}`;
+// Like `block:rhythm/music.rest` or `template:rhythm/music.note`.
+function entryKey(palette: PaletteLook, entry: PaletteEntry): string {
+  return `${entry.kind}:${palette.fullName}/${entry.fullName}`;
+}
+
+type EntryRowProps = PaletteRowPlace & { entry: PaletteEntry };
+
+// A block row or a template row: both add with a tap, a drag or Enter (04 §11.2, 08 §5).
+function EntryRow({ entry, ...props }: EntryRowProps) {
+  if (entry.kind === 'template') return <PaletteTemplate {...props} fullName={entry.fullName} />;
+  return <PaletteBlock {...props} fullName={entry.fullName} />;
 }
 
 // My Blocks come last, under their own heading, once there is one (08 §5, §9).
@@ -40,7 +51,7 @@ function listShownKeys(groups: PaletteGroup[], openKeys: string[]): string[] {
     if (!openKeys.includes(groupKey(group))) return [groupKey(group)];
     const inside = group.palettes.flatMap((palette) => {
       if (!openKeys.includes(paletteKey(palette))) return [paletteKey(palette)];
-      return [paletteKey(palette), ...palette.blocks.map((name) => blockKey(palette, name))];
+      return [paletteKey(palette), ...palette.entries.map((entry) => entryKey(palette, entry))];
     });
     return [groupKey(group), ...inside];
   });
@@ -110,17 +121,17 @@ function paletteRows({ editor, openKeys, toggle, tabKey }: RowsParts, palette: P
     />
   );
   if (!isOpen) return [row];
-  const blocks = palette.blocks.map((fullName) => (
-    <PaletteBlock
-      key={blockKey(palette, fullName)}
+  const entries = palette.entries.map((entry) => (
+    <EntryRow
+      key={entryKey(palette, entry)}
       editor={editor}
-      fullName={fullName}
-      rowKey={blockKey(palette, fullName)}
+      entry={entry}
+      rowKey={entryKey(palette, entry)}
       level={3}
-      isTabStop={blockKey(palette, fullName) === tabKey}
+      isTabStop={entryKey(palette, entry) === tabKey}
     />
   ));
-  return [row, ...blocks];
+  return [row, ...entries];
 }
 
 // A plugin's row, then its palettes' rows when it is open.
@@ -195,11 +206,16 @@ export function PaletteTree(props: PaletteTreeProps) {
   );
 }
 
-type SearchResultsProps = { editor: BlockEditor; blocks: string[] };
+type SearchResultsProps = { editor: BlockEditor; entries: PaletteEntry[] };
 
-/** The blocks that match a search, as a flat tree with the same keys (08 §5). */
-export function SearchResults({ editor, blocks }: SearchResultsProps) {
-  const roving = useRovingRow(blocks);
+// A block keeps its full name as its key; a template's says it is one, as a block may share its name.
+function searchKey(entry: PaletteEntry): string {
+  return entry.kind === 'block' ? entry.fullName : `template:${entry.fullName}`;
+}
+
+/** The blocks and templates that match a search, as a flat tree with the same keys (08 §5). */
+export function SearchResults({ editor, entries }: SearchResultsProps) {
+  const roving = useRovingRow(entries.map(searchKey));
   return (
     <ul
       role="tree"
@@ -210,14 +226,14 @@ export function SearchResults({ editor, blocks }: SearchResultsProps) {
       }}
       onFocus={roving.noticeFocus}
     >
-      {blocks.map((fullName) => (
-        <PaletteBlock
-          key={fullName}
+      {entries.map((entry) => (
+        <EntryRow
+          key={searchKey(entry)}
           editor={editor}
-          fullName={fullName}
-          rowKey={fullName}
+          entry={entry}
+          rowKey={searchKey(entry)}
           level={1}
-          isTabStop={fullName === roving.tabKey}
+          isTabStop={searchKey(entry) === roving.tabKey}
         />
       ))}
     </ul>

@@ -172,13 +172,19 @@
   white-space: nowrap;
 }
 
-/* A My Block shows its name above its blocks, since two saved stacks can look alike (08 §9). */
-.rbs-my-block-name {
+/* A My Block or a template shows its name above its blocks, since two stacks can look alike (08 §9, 04 §11.2). */
+.rbs-my-block-name,
+.rbs-template-name {
   display: block;
   margin-block-end: 2px;
   color: var(--ui-muted);
   font-size: 0.8125rem;
   letter-spacing: 0.01em;
+}
+
+/* Right to left the palette row is mirrored (editor.css), so a template's words are flipped back to read (08 §4.3). */
+[dir='rtl'] .rbs-template-name {
+  transform: scaleX(-1);
 }
 
 /* A My Block whose plugin is off is greyed out and can't be used (08 §9). */

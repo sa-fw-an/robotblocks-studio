@@ -1,4 +1,5 @@
 import type { BlockId } from '@rbs/plugin-api';
+import { templateTextKey } from '../palette-list';
 import type { Spot } from '../spots';
 import type { AccessState, KeyboardMove } from './access-state';
 import { nameBlock } from './block-words';
@@ -8,6 +9,7 @@ import { describeSpot } from './spot-words';
 
 function nameMoving(state: AccessState, moving: Moving): string {
   if (moving.kind === 'blocks') return nameBlock(state.reading, moving.top);
+  if (moving.kind === 'template') return state.findText(templateTextKey(moving.fullName));
   return state.lookUp(moving.fullName)?.text.label ?? moving.fullName;
 }
 
