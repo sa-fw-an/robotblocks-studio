@@ -1,4 +1,4 @@
-import type { BlockCtx, MayPause } from '@rbs/plugin-api';
+import type { BlockCtx, Change, MayPause } from '@rbs/plugin-api';
 
 /** The `music` service: what other plugins' blocks ask of the note their thread is building (11 §5.5). */
 export type MusicService = {
@@ -8,4 +8,14 @@ export type MusicService = {
   setDrumForPitches(ctx: BlockCtx, drum: string | undefined): string | undefined;
   /** From now on this thread plays this drum, by instrument name, at this volume (0 to 100) instead of the note's volume (`set-drum-volume`, 11 §5.6). */
   setDrumVolume(ctx: BlockCtx, drum: string, volume: number): void;
+};
+
+/** The `music.tuning` service: what a tool reads and changes of the project's temperaments (07 §8). */
+export type MusicTuningService = {
+  /** The step ratios above the base pitch of a temperament by music's name, the custom one included. Undefined for an unknown name. */
+  ratiosOf(name: string): readonly number[] | undefined;
+  /** The custom temperament's ratios as people write them, like `1/1` or `1.0595`, one per step. */
+  customRatios(): string[];
+  /** The change that sets the custom temperament to these ratios, for the tool's own edit step. Undefined when they break its rules: 1/1 first, each bigger than the last, all below 2/1. */
+  customRatiosChange(ratios: readonly string[]): Change | undefined;
 };
