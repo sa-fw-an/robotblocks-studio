@@ -1,0 +1,48 @@
+import type { BlockId, Project } from '@rbs/plugin-api';
+import { markStack } from '@rbs/program';
+import type { EditorViewStore } from '../editor-view';
+
+// An undo can take a selected block away, so only blocks still in the project count.
+function listExisting(project: Project, selection: readonly BlockId[]): BlockId[] {
+  return selection.filter((id) => id in project.blocks);
+}
+
+/** Every block the selection covers: each selected block and everything below and inside it (08 §8). */
+export function listSelectedBlocks(project: Project, selection: readonly BlockId[]): Set<BlockId> {
+  const covered = new Set<BlockId>();
+  for (const id of listExisting(project, selection)) markStack(project, id, covered);
+  return covered;
+}
+
+/** The selected blocks that no other selected block covers. Each moves, copies and deletes with the blocks below it (08 §8). */
+export function listSelectedTops(project: Project, selection: readonly BlockId[]): BlockId[] {
+  const existing = listExisting(project, selection);
+  const coveredByOthers = new Set<BlockId>();
+  for (const id of existing) {
+    const below = new Set<BlockId>();
+    markStack(project, id, below);
+    below.delete(id);
+    for (const other of below) coveredByOthers.add(other);
+  }
+  return existing.filter((id) => !coveredByOthers.has(id));
+}
+
+/** Shift-click, or a tap in select mode: adds the block to the selection, or takes it out (08 §8). */
+export function toggleSelected(view: EditorViewStore, block: BlockId): void {
+  const { selection } = view.getState();
+  const isSelected = selection.includes(block);
+  view.setState({
+    selection: isSelected ? selection.filter((id) => id !== block) : [...selection, block],
+  });
+}
+
+/** `Ctrl/Cmd A`: selects every stack, so every block is covered (08 §8). */
+export function selectAll(view: EditorViewStore, project: Project): void {
+  view.setState({ selection: project.stacks.map((stack) => stack.top) });
+}
+
+/** Adds blocks to the selection, each once. */
+export function addToSelection(view: EditorViewStore, blocks: readonly BlockId[]): void {
+  const { selection } = view.getState();
+  view.setState({ selection: [...new Set([...selection, ...blocks])] });
+}

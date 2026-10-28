@@ -1,15 +1,34 @@
 import type { PointerEvent as ReactPointerEvent } from 'react';
-import type { Position, Project } from '@rbs/plugin-api';
+import type { BlockId, Position, Project } from '@rbs/plugin-api';
 import type { BlockEditor } from './block-editor';
 import type { BlockActions } from './block-view';
-import { cancelDrag, endDrag, findGrab, moveDrag, startDrag } from './drag-control';
+import { cancelDrag, endDrag, findGrab, moveDrag, startDrag, startGroupDrag } from './drag-control';
 import type { BlockBox, SlotBox } from './layout-types';
 import type { MovingBlocks } from './moving-blocks';
 import { followPress } from './pointer-press';
 import { findPlaces, findStackTop } from './project-places';
+import { listSelectedBlocks, listSelectedTops, toggleSelected } from './selection';
 
 function openBlockMenu(editor: BlockEditor, box: BlockBox, at: Position): void {
   editor.workspace.setState({ menu: { kind: 'block', block: box.id, at } });
+}
+
+// Shift-click, or a tap in select mode, selects; any other tap runs the stack (08 §6.1, §8).
+function tapBlock(
+  editor: BlockEditor,
+  project: Project,
+  box: BlockBox,
+  isSelecting: boolean,
+): void {
+  if (isSelecting) toggleSelected(editor.view, box.id);
+  else editor.runStack(findStackTop(findPlaces(project), box.id));
+}
+
+// Dragging a selected block moves every selected block, when there are two or more (08 §8).
+function listGroupTops(editor: BlockEditor, project: Project, block: BlockId): BlockId[] {
+  const { selection } = editor.view.getState();
+  if (!listSelectedBlocks(project, selection).has(block)) return [];
+  return listSelectedTops(project, selection);
 }
 
 // A tap on the block body runs its stack; dragging it moves the block and the blocks below (08 §6.1).
@@ -24,15 +43,18 @@ function pressBlock(
   const grab = findGrab(event, event.currentTarget, editor.workspace.getState().camera.zoom);
   // Alt/Option-drag moves only this block (08 §6.1).
   const moving: MovingBlocks = { kind: 'existing', block: box.id, justThis: event.altKey };
+  const isSelecting = event.shiftKey || editor.workspace.getState().isSelecting;
   followPress(event, {
     onTap: () => {
-      editor.runStack(findStackTop(findPlaces(project), box.id));
+      tapBlock(editor, project, box, isSelecting);
     },
     onLongPress: (at) => {
       openBlockMenu(editor, box, at);
     },
     onDragStart: (moved) => {
-      startDrag(editor, moving, moved, grab);
+      const tops = listGroupTops(editor, project, box.id);
+      if (tops.length > 1) startGroupDrag(editor, { pressed: box.id, tops }, moved, grab);
+      else startDrag(editor, moving, moved, grab);
     },
     onDragMove: (moved) => {
       moveDrag(editor, moved);

@@ -100,7 +100,7 @@ test('a paste that finds problems puts them in the open report', async () => {
     reportProblems: (problems) => reported.push(problems),
   });
 
-  await fragments.paste(fragments.copy(project, 'b1'), { x: 40, y: 40 }, 'editor.steps.paste');
+  await fragments.paste(fragments.copy(project, ['b1']), { x: 40, y: 40 }, 'editor.steps.paste');
 
   expect(reported.flat().map((problem) => problem.kind)).toEqual(['missingPlugin']);
 });

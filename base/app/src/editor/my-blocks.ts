@@ -24,7 +24,7 @@ export function readMyBlocks(values: Readonly<Record<string, PlainValue>>): MyBl
 
 /** Saves a copy of the block and everything below and inside it as a My Block. The project doesn't change (08 §9). */
 export function saveMyBlock(editor: BlockEditor, block: BlockId, name: string): void {
-  const text = editor.fragments.copy(editor.source.read(), block);
+  const text = editor.fragments.copy(editor.source.read(), [block]);
   const saved = readMyBlocks(editor.userSettings.read());
   void editor.userSettings.change(MY_BLOCKS_SETTING, [...saved, { name, text }]);
 }

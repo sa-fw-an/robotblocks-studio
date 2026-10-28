@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
+import type { PluginApi } from '@rbs/plugin-api';
 import { makeEmptyProject } from '@rbs/program';
 import type { ExampleProject } from '../src/index';
-import { showWindow } from './window-setup';
+import { SEA_WITH_PIECES, showWindow } from './window-setup';
 
 afterEach(cleanup);
 
@@ -32,6 +33,19 @@ test('there is no separate app menu: Settings opens on its Project section with 
     'Open preset…',
     'Keyboard shortcuts',
   ]);
+});
+
+test("a plugin's Settings action closes Settings, then runs with the plugin's own api", async () => {
+  const usedApis: PluginApi[] = [];
+  const action = { name: 'dive', label: 'sea.crab', act: (api: PluginApi) => usedApis.push(api) };
+  const { kernel } = await showWindow({
+    contents: { ...SEA_WITH_PIECES, settingsActions: [action] },
+  });
+
+  fireEvent.click(within(openSettings()).getByRole('button', { name: 'Crab' }));
+
+  expect(usedApis).toEqual([kernel.apiFor('sea')]);
+  expect(screen.queryByRole('dialog', { name: 'Settings' })).toBeNull();
 });
 
 test('New project in Settings opens a new, empty project and closes Settings', async () => {

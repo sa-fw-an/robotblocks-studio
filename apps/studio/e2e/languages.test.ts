@@ -175,6 +175,8 @@ test(`"${DONE_WHEN}": note values like 1/4 read left to right in Arabic`, async 
 test(`"${DONE_WHEN}": the stage card goes full screen, hides and resizes from its left corner`, async ({
   page,
 }) => {
+  // The card only grows while it still fits above the workspace buttons, so the window is tall enough to grow it.
+  await page.setViewportSize({ width: 1280, height: 900 });
   await openInLanguage(page, 'en-x-rtl');
   const card = page.locator('#rbs-stage');
   const before = await boxOf(card);

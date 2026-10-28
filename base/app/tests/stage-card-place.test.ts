@@ -4,10 +4,12 @@ import {
   readStageCardMemory,
   stageCardSetting,
   storedStageCard,
+  WORKSPACE_BUTTONS_ROOM,
 } from '../src/window/stage-card-place';
 
-const AREA = { width: 1000, height: 600 };
-const SQUARE = (width: number) => width;
+// 600 px of room above the workspace buttons.
+const AREA = { width: 1000, height: 600 + WORKSPACE_BUTTONS_ROOM };
+const SQUARE = { headerHeight: 0, ratio: 1 };
 
 test('a card is never narrower than 240 px', () => {
   expect(keepInside({ x: 0, y: 0, width: 100 }, AREA, SQUARE).width).toBe(240);
@@ -28,6 +30,20 @@ test('a card dragged past the edges stays fully inside the workspace', () => {
     y: 0,
     width: 300,
   });
+});
+
+test('a card dragged down stops above the workspace buttons', () => {
+  const shape = { headerHeight: 40, ratio: 2 };
+
+  const place = keepInside({ x: 0, y: 600, width: 300 }, AREA, shape);
+
+  expect(place.y + shape.headerHeight + place.width / shape.ratio).toBe(600);
+});
+
+test('on a short workspace the card gets narrower, so it still fits above the buttons', () => {
+  const short = { width: 1000, height: 200 + WORKSPACE_BUTTONS_ROOM };
+
+  expect(keepInside({ x: 0, y: 0, width: 300 }, short, SQUARE)).toEqual({ x: 0, y: 0, width: 200 });
 });
 
 test('the card is remembered per layout size, as a user setting', () => {

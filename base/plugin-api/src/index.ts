@@ -57,6 +57,7 @@ export type {
 export type { RunHooks, RunInfo } from './run-hooks';
 export type { ServiceName, ServicesApi } from './services';
 export type { SettingDefinition, SettingsApi } from './settings';
+export type { SettingsActionDefinition } from './settings-actions';
 export type {
   AnySlotValues,
   BaseSlotValues,

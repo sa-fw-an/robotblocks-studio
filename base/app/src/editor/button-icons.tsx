@@ -2,6 +2,8 @@
 const ICON_SIZE = 20;
 
 const ICON_PATHS = {
+  // A dashed square, like the selection box.
+  select: 'M3 3h4M9 3h2M13 3h4v4M17 9v2M17 13v4h-4M11 17H9M7 17H3v-4M3 11V9M3 7V3',
   trash: 'M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11',
   home: 'M3 10l7-6 7 6M5 9v8h10V9',
   'zoom-out': 'M4 10h12',
