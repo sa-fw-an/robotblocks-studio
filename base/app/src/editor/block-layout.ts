@@ -1,6 +1,6 @@
 import type { BlockId, ProjectBlock, Stack } from '@rbs/plugin-api';
 import type { BlockLook } from '../block-looks';
-import { readBlockForm } from './block-form';
+import { isSlotHidden, readBlockForm } from './block-form';
 import type { BlockForm } from './block-form';
 import { isSamePieces, moveBox } from './block-pieces';
 import type { HeldPiece, SavedPiece } from './block-pieces';
@@ -56,8 +56,11 @@ function readBlock(layout: Layout, id: BlockId, isInSlot: boolean): Reading {
 }
 
 // The words sit on the left and the block is as wide as they need, down to a minimum (08 §4.2).
-function measureBody(layout: Layout, { form, look, label }: Reading): number {
-  const slotNames = Object.keys(form.slots).map((slot) => look?.text.slots[slot] ?? slot);
+function measureBody(layout: Layout, { block, form, look, label }: Reading): number {
+  const shownSlots = Object.entries(form.slots).filter(
+    ([slot, definition]) => !isSlotHidden(definition, block.slots?.[slot]),
+  );
+  const slotNames = shownSlots.map(([slot]) => look?.text.slots[slot] ?? slot);
   // The slots' plugs reach a plug's width inside the body, so the words must end before them (04 §9.1).
   const plugRoom = slotNames.length > 0 ? PLUG_WIDTH : 0;
   const nameWidth =

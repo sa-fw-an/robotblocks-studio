@@ -27,7 +27,13 @@ const NUMBER_SLOT = { type: 'number', default: 0 } as const;
 
 // One block of every shape, with slots of several types and one "belongs inside" hint.
 const TOY_BLOCKS = [
-  defineBlock({ name: 'start', palette: 'moves', shape: 'start', trigger: 'play' }),
+  defineBlock({
+    name: 'start',
+    palette: 'moves',
+    shape: 'start',
+    trigger: 'play',
+    slots: { name: { type: 'text', default: '', optional: true } },
+  }),
   defineBlock({
     name: 'action',
     palette: 'moves',
@@ -121,7 +127,7 @@ export const TOY_TEXT = {
     title: 'Toys',
     palettes: { moves: 'Moves', sums: 'Sums' },
     errors: { tooFar: 'That is too far.' },
-    start: { label: 'start', help: 'Starts on Play.' },
+    start: { label: 'start', slots: { name: 'name' }, help: 'Starts on Play.' },
     step: { label: 'step', slots: { far: 'far' }, help: 'Steps forward.' },
     say: { label: 'say', slots: { words: 'words' }, help: 'Says words.' },
     repeat: { label: 'repeat', slots: { times: 'times' }, help: 'Repeats.' },

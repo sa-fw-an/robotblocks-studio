@@ -8,6 +8,7 @@ import type {
 } from '@rbs/plugin-api';
 import { isList, mouthsOf } from '@rbs/plugin-api';
 import { pluggedBlockId } from '@rbs/program';
+import { isSlotHidden } from '../editor/block-form';
 import type { FindBlock } from '../editor/block-form';
 import { listChain } from '../editor/project-places';
 
@@ -30,9 +31,12 @@ export function listMouths(block: ProjectBlock, definition: BlockDefinition | un
   return definition === undefined ? Object.keys(block.inside ?? {}) : [...mouthsOf(definition)];
 }
 
-/** A block's slots, in definition order (04 §9.1). */
+/** A block's slots, in definition order, without the optional ones that are hidden (04 §9.1, 08 §4.2). */
 export function listSlots(block: ProjectBlock, definition: BlockDefinition | undefined): string[] {
-  return Object.keys(definition?.slots ?? block.slots ?? {});
+  if (definition === undefined) return Object.keys(block.slots ?? {});
+  return Object.entries(definition.slots ?? {})
+    .filter(([slot, slotDefinition]) => !isSlotHidden(slotDefinition, block.slots?.[slot]))
+    .map(([slot]) => slot);
 }
 
 /** The Values plugged into one slot. A slot that grows can hold several (04 §5.5). */

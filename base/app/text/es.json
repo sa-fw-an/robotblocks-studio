@@ -449,6 +449,8 @@
     "duplicateJustThis": "Duplicar solo este bloque",
     "copy": "Copiar",
     "delete": "Borrar",
+    "addSlot": "Añadir {slot}",
+    "removeSlot": "Quitar {slot}",
     "paste": "Pegar",
     "tidyUp": "Ordenar",
     "undo": "Deshacer",
