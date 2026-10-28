@@ -1,9 +1,11 @@
 import { readFileSync } from 'node:fs';
-import { readPresetFile } from '@rbs/kernel';
+import { listPalettes, makeFindText } from '@rbs/app';
+import { isBlockShown, readPresetFile } from '@rbs/kernel';
 import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { catalog } from '../src/catalog';
+import { startTestBase } from './test-base';
 
 const SHIPPED_PRESETS = ['starter', 'music', 'art', 'studio'];
 const CATALOG_NAMES = catalog.map((entry) => entry.info.name);
@@ -48,6 +50,33 @@ test.each(SHIPPED_PRESETS)(
     expect(both).toEqual([]);
   },
 );
+
+test.each(SHIPPED_PRESETS)(
+  'every block the shipped %s preset names is a real block',
+  async (id) => {
+    const preset = readPresetFile(readShippedFile(id));
+    for (const [plugin, choice] of Object.entries(preset.blocks)) {
+      const contents = await catalog.find((entry) => entry.info.name === plugin)?.load();
+      const names = (contents?.blocks ?? []).map((block) => block.name);
+      const listed = 'only' in choice ? choice.only : choice.hide;
+      expect(listed.filter((name) => !names.includes(name))).toEqual([]);
+    }
+  },
+);
+
+test("Music's palettes hide the advanced music blocks, which still load (11 §8)", async () => {
+  const music = readPresetFile(readShippedFile('music'));
+  const base = await startTestBase(music.plugins);
+  const groups = listPalettes(base.kernel, makeFindText({}, {}), (name) =>
+    isBlockShown(music, name),
+  );
+  const shown = groups.flatMap((group) => group.palettes.flatMap((palette) => palette.blocks));
+
+  expect(shown).toContain('music.note');
+  expect(shown).not.toContain('music.set-temperament');
+  expect(shown).not.toContain('music.free-time');
+  expect(base.kernel.registry.blocks.has('music.free-time')).toBe(true);
+});
 
 test('Art stays sound-free (12 §7)', () => {
   const art = readPresetFile(readShippedFile('art'));

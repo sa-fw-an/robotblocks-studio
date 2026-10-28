@@ -4,6 +4,18 @@
   "id": "music",
   "name": "Music",
   "plugins": ["logic", "stage", "turtle", "sound", "music", "drums", "tour"],
-  "blocks": {},
+  "blocks": {
+    "music": {
+      "hide": [
+        "set-temperament",
+        "temperament-length",
+        "ratio-interval",
+        "ratio-transpose",
+        "free-time",
+        "set-pitch-number-offset",
+        "y-to-pitch"
+      ]
+    }
+  },
   "settings": {}
 }
