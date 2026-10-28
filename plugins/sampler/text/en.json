@@ -1,6 +1,9 @@
 {
   "title": "Sampler",
   "description": "Upload or record a sound, set the pitch it was recorded at, and play it as an instrument with set instrument.",
+  "templates": {
+    "sampler": "sampler"
+  },
   "sampler": {
     "label": "sampler",
     "slots": {},
