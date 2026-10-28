@@ -8,6 +8,7 @@ import topBlock from './blocks/top';
 import bottomBlock from './blocks/bottom';
 import widthBlock from './blocks/width';
 import heightBlock from './blocks/height';
+import fixedColorBlock from './blocks/fixed-color';
 import { ColorPicker } from './color-picker';
 import { colorFromText, colorToText } from './color-reading';
 import colors from './colors';
@@ -22,6 +23,7 @@ import { StageView } from './stage-view';
 export default definePlugin({
   blocks: [
     setBackgroundBlock,
+    fixedColorBlock,
     showGridBlock,
     scrollBlock,
     leftBlock,

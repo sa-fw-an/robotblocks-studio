@@ -23,6 +23,7 @@ test('"every first-release block in section 5 exists": the stage blocks of 11 §
   expect(blocks.map((block) => block.name).sort()).toEqual(
     [
       'set-background',
+      'fixed-color',
       'show-grid',
       'scroll',
       'left',
