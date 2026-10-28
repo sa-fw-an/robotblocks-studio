@@ -15,8 +15,11 @@
   "assets": [],
   "stacks": [{ "top": "b0", "x": 878, "y": 167 }],
   "blocks": {
-    "b10": { "name": "v3.white" },
-    "b7": { "name": "turtle.set-hue", "slots": { "hue": { "block": "b10" } }, "next": "b8" },
+    "b7": {
+      "name": "turtle.set-color",
+      "slots": { "color": { "hue": 0, "shade": 100, "grey": 0 } },
+      "next": "b8"
+    },
     "b8": { "name": "turtle.set-pen-size", "slots": { "size": 400 }, "next": "b1" },
     "b3": { "name": "turtle.forward", "slots": { "steps": 1 }, "next": "b5" },
     "b5": { "name": "turtle.back", "slots": { "steps": 1 }, "next": "b11" },

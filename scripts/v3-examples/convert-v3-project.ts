@@ -43,6 +43,9 @@ const PLUGIN_ORDER = [
   'mic',
   'media',
   'camera',
+  'tools',
+  'status',
+  'phrase-maker',
 ];
 const PLUGIN_VERSIONS: Record<string, number> = { music: 2 };
 const PLUGIN_NEEDS: Record<string, string[]> = {
@@ -53,6 +56,8 @@ const PLUGIN_NEEDS: Record<string, string[]> = {
   mic: ['sound'],
   media: ['stage'],
   camera: ['stage', 'media'],
+  status: ['tools'],
+  'phrase-maker': ['tools', 'sound', 'music', 'logic'],
 };
 // The file says when it was made; a fixed date keeps each run of the converter making the same files.
 const MADE_ON = '2026-10-22T00:00:00Z';

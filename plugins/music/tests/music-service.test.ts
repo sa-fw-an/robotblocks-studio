@@ -110,3 +110,31 @@ test('set pan pans the drums a thread plays too', () => {
 
   expect(world.sound.hits).toMatchObject([{ instrument: 'drums.kick', pan: 40 }]);
 });
+
+test('reading another thread gives its last pitch as a pitch number, its notes played and its note value', () => {
+  const LA_4 = { name: 'la', octave: 4 };
+  const player = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: LA_4 }])] });
+  runBlock(note, player, { value: '1/2' });
+  const reader = makeFakeWorld();
+  reader.ctx.memoryOf = (_thread, definition) => player.ctx.memory(definition);
+
+  expect(musicFor(reader).readPlayed(reader.ctx, 2)).toEqual({
+    pitchNumber: 9,
+    wholeNotesPlayed: { top: 1, bottom: 2 },
+    noteValue: { top: 1, bottom: 2 },
+  });
+});
+
+test('a thread that played nothing reads as sol 4 and no notes, and an ended one as undefined', () => {
+  const quiet = makeFakeWorld();
+  const reader = makeFakeWorld();
+  const music = musicFor(reader);
+
+  expect(music.readPlayed(reader.ctx, 2)).toBeUndefined();
+  reader.ctx.memoryOf = (_thread, definition) => quiet.ctx.memory(definition);
+  expect(music.readPlayed(reader.ctx, 2)).toEqual({
+    pitchNumber: 7,
+    wholeNotesPlayed: { top: 0, bottom: 1 },
+    noteValue: 0,
+  });
+});

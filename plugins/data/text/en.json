@@ -8,7 +8,8 @@
   "errors": {
     "notAHeap": "This isn't a heap. A heap is a list in brackets, like [1, 2, 3].",
     "notADictionary": "This isn't a dictionary. A dictionary is in curly brackets, like {\"key\": 0}.",
-    "reservedName": "'{key}' can't be used as a name here. Please choose another."
+    "reservedName": "'{key}' can't be used as a name here. Please choose another.",
+    "missingFile": "Choose a data file added to the project. If it is chosen, this browser doesn't have it: add it again."
   },
   "push": {
     "label": "push",
@@ -63,6 +64,11 @@
     "slots": { "heap": "heap" },
     "help": "Fills the heap from a list in brackets, like [1, 2, 3]."
   },
+  "load-heap": {
+    "label": "load heap",
+    "slots": { "file": "file" },
+    "help": "Fills the heap from a data file added to the project, holding a list like [1, 2, 3]."
+  },
   "set": {
     "label": "set value",
     "slots": { "name": "name", "key": "key", "value": "value" },
@@ -92,5 +98,10 @@
     "label": "set dictionary",
     "slots": { "name": "name", "dictionary": "dictionary" },
     "help": "Fills the dictionary from text in curly brackets, like {\"key\": 0}."
+  },
+  "load-dictionary": {
+    "label": "load dictionary",
+    "slots": { "name": "name", "file": "file" },
+    "help": "Fills the dictionary from a data file added to the project, holding text like {\"key\": 0}."
   }
 }

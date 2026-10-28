@@ -38,9 +38,13 @@
     "b71": { "name": "logic.print", "slots": { "value": { "block": "b98" } }, "next": "b54" },
     "b63": { "name": "data.pop" },
     "b54": {
-      "name": "v3.setkey2",
-      "slots": { "arg1": { "block": "b63" }, "arg2": "major" },
+      "name": "music.set-key",
+      "slots": { "key": { "block": "b54k" }, "mode": "major" },
       "next": "b27"
+    },
+    "b54k": {
+      "name": "music.pitch-as",
+      "slots": { "pitch": { "block": "b63" }, "as": "alphabet" }
     },
     "b29": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 4 } } },
     "b27": {

@@ -16,6 +16,7 @@ const NEEDS_SOMEONE = new Set([
   '5-edo-using-ensemble-blocks.json',
   'drum-machine.json',
   'hyperscore-tonal.json',
+  'musical-dimensions.json',
   'tonality-square.json',
 ]);
 const PLACEHOLDER_PREFIX = 'v3.';
@@ -57,10 +58,20 @@ function pluggedIds(block: ProjectBlock): string[] {
   });
 }
 
-// The actions a `do` may call: the one it names, or any action when its name is worked out while running.
+// Blocks that call an action by the name in this slot: `do`, and music's beat hooks.
+const ACTION_SLOTS: Record<string, string> = {
+  'logic.do': 'name',
+  'music.on-every-beat': 'action',
+  'music.on-every-note': 'action',
+  'music.on-strong-beat': 'action',
+  'music.on-weak-beat': 'action',
+};
+
+// The actions a block may call: the one it names, or any action when its name is worked out while running.
 function actionsCalledBy(block: ProjectBlock, actionTops: Map<string, string>): string[] {
-  if (block.name !== 'logic.do') return [];
-  const name = block.slots?.name;
+  const slot = ACTION_SLOTS[block.name];
+  if (slot === undefined) return [];
+  const name = block.slots?.[slot];
   if (typeof name === 'object' && name !== null) return [...actionTops.values()];
   const called = actionTops.get(String(name));
   return called === undefined ? [] : [called];

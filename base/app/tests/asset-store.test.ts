@@ -38,12 +38,23 @@ test('an asset this browser never stored reads as missing', async () => {
   expect(bytes).toBeUndefined();
 });
 
-test('a file that is not a picture or a sound is refused', async () => {
+test('a file that is not a picture, a sound or a data file is refused', async () => {
   const assets = makeAssetStore(makeMemoryDatabase());
 
   await expect(assets.store({ ...PICTURE, type: 'text/html' })).rejects.toThrow(
-    "isn't a picture or a sound",
+    "isn't a picture, a sound or a data file",
   );
+});
+
+test('a JSON or plain text file is kept, for the data blocks to load', async () => {
+  const assets = makeAssetStore(makeMemoryDatabase());
+  const bytes = new TextEncoder().encode('[1, 2, 3]');
+
+  const json = await assets.store({ name: 'heap.json', type: 'application/json', bytes });
+  const text = await assets.store({ name: 'heap.txt', type: 'text/plain', bytes });
+
+  expect(json.file).toMatch(/\.json$/);
+  expect(await assets.read(text)).toEqual(bytes);
 });
 
 test('a file over 20 MB is refused', async () => {

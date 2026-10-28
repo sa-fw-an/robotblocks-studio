@@ -1,8 +1,11 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import musicMemory from './memory';
+import { semitoneOf } from './pitch-hertz';
+import { FIRST_PITCH } from './pitch-names';
 import { addToNote } from './play-note';
 import { playerForService } from './player';
 import type { MusicService } from './services';
+import { tuningOf } from './thread-state';
 
 /** Makes the `music` service. Each call acts on the calling block's thread, through that block's ctx (06 §5.1). */
 export function makeMusicService(api: PluginApi): MusicService {
@@ -20,6 +23,16 @@ export function makeMusicService(api: PluginApi): MusicService {
     },
     setDrumVolume(ctx, drum, volume) {
       ctx.memory(musicMemory).drumVolumes[drum] = volume;
+    },
+    readPlayed(ctx, thread) {
+      const other = ctx.memoryOf(thread, musicMemory);
+      if (other === undefined) return undefined;
+      const semitone = semitoneOf(other.lastPitch ?? FIRST_PITCH, tuningOf(api.settings, other));
+      return {
+        pitchNumber: (semitone ?? 0) - ctx.memory(musicMemory).pitchNumberZero,
+        wholeNotesPlayed: other.wholeNotesPlayed,
+        noteValue: other.building?.beforeSwing ?? other.lastNoteValue ?? 0,
+      };
     },
   };
 }

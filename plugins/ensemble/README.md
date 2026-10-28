@@ -7,7 +7,7 @@ Each start block is one turtle of the ensemble, named by its start block's name.
 
 | Palette | Blocks |
 |---|---|
-| Ensemble | `name`, `set-name`, `thread-count`, `nth-thread`, `thread-exists`, `as-thread` (holder), `new-thread`, `start-thread`, `stop-thread`, `sync`, `thread-x`, `thread-y`, `thread-heading`, `thread-color`, `set-thread-xy`, `set-thread-color`, `thread-heap` |
+| Ensemble | `name`, `set-name`, `thread-count`, `nth-thread`, `thread-exists`, `as-thread` (holder), `new-thread`, `start-thread`, `stop-thread`, `sync`, `thread-x`, `thread-y`, `thread-heading`, `thread-color`, `set-thread-xy`, `set-thread-color`, `thread-heap`, `thread-pitch`, `thread-notes-played`, `thread-note-value` |
 
 - The turtles are the start stacks, in stack order. A second start block with the same name is
   called "name 2", a third "name 3"; the blocks themselves don't change.
@@ -20,6 +20,9 @@ Each start block is one turtle of the ensemble, named by its start block's name.
   never runs backwards, so a thread that is ahead carries on.
 - `set-thread-color` changes the colour of this turtle's shell, not its pen, as in v3.
 - A finished thread's turtle and heap keep their last values, so reading them still works.
+- `thread-pitch`, `thread-notes-played` and `thread-note-value` (v3's turtle pitch number, notes
+  played and note value) read a running turtle's music through the `music` service. Music
+  memory ends with its thread, so a turtle that isn't running now stops them with a kind error.
 
 ## Needs
 
@@ -27,6 +30,8 @@ Each start block is one turtle of the ensemble, named by its start block's name.
 - Optional `turtle`: the turtle blocks read and move turtles through the `turtle` service. With
   the turtle plugin off they stop with a kind error.
 - Optional `data`: `thread-heap` reads another turtle's heap through the `data` service.
+- Optional `music`: the turtle music blocks read another thread's music through the `music`
+  service (`readPlayed`). With music off they stop with a kind error.
 - Optional `stage`: the turtle service draws through the calling block's ctx, so ensemble must be
   allowed to reach the stage when it moves another turtle.
 

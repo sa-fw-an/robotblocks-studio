@@ -27,6 +27,9 @@ const ENSEMBLE_BLOCKS = [
   'set-thread-xy',
   'set-thread-color',
   'thread-heap',
+  'thread-pitch',
+  'thread-notes-played',
+  'thread-note-value',
 ];
 
 function namesIn(palette: string): string[] {

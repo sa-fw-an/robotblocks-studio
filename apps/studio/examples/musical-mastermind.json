@@ -789,7 +789,7 @@
     "b508": { "name": "logic.random", "slots": { "from": 1, "to": 8 } },
     "b511": { "name": "logic.equal", "slots": { "left": 2, "right": { "block": "b508" } } },
     "b512": { "name": "data.push", "slots": { "value": "drum" } },
-    "b392": { "name": "v3.random", "slots": { "arg1": "do", "arg2": "ti" } },
+    "b392": { "name": "music.random-solfege", "slots": { "from": "do", "to": "ti" } },
     "b307": { "name": "data.push", "slots": { "value": { "block": "b392" } } },
     "b507": {
       "name": "logic.if-else",

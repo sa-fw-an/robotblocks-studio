@@ -1,6 +1,6 @@
 import type { BlockRule } from './v3-block-table.ts';
 
-// Heap and dictionary (11 §6.3). v3's file loading and a turtle's own dictionary stay placeholders (11 §7.1).
+// Heap and dictionary (11 §6.3). Loading a heap and a turtle's own dictionary need special rules (data-blocks.ts).
 const DATA_RULES: Record<string, BlockRule> = {
   push: { name: 'data.push', slots: ['value'] },
   pop: { name: 'data.pop', isValue: true },
@@ -49,9 +49,16 @@ const PROGRAM_RULES: Record<string, BlockRule> = {
   moveblock: { name: 'program-blocks.move-block', slots: ['block', 'x', 'y'] },
 };
 
+// v3's widget blocks become the tools' Start blocks; a click opens the tool (11 §6.1).
+const TOOL_RULES: Record<string, BlockRule> = {
+  matrix: { name: 'phrase-maker.phrase-maker', mouths: ['do'] },
+  status: { name: 'status.status', mouths: ['do'] },
+};
+
 /** The Step 6 plugins' v3 blocks that become ours by a plain rule, by v3 name. */
 export const EXTRA_RULES: Readonly<Record<string, BlockRule>> = {
   ...DATA_RULES,
   ...ENSEMBLE_RULES,
   ...PROGRAM_RULES,
+  ...TOOL_RULES,
 };

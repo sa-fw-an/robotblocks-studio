@@ -7,8 +7,8 @@ Dictionary palettes (`js/blocks/HeapBlocks.js`, `DictBlocks.js`, `turtleactions/
 
 | Palette | Blocks |
 |---|---|
-| Heap | `push`, `pop`, `index`, `set-entry`, `length`, `is-empty`, `empty`, `reverse`, `heap`, `show-heap`, `save-heap`, `set-heap` |
-| Dictionary | `set`, `get`, `dictionary`, `show-dictionary`, `save-dictionary`, `set-dictionary` |
+| Heap | `push`, `pop`, `index`, `set-entry`, `length`, `is-empty`, `empty`, `reverse`, `heap`, `show-heap`, `save-heap`, `set-heap`, `load-heap` |
+| Dictionary | `set`, `get`, `dictionary`, `show-dictionary`, `save-dictionary`, `set-dictionary`, `load-dictionary` |
 
 As in v3:
 
@@ -20,6 +20,10 @@ As in v3:
   `set-dictionary` read it. A fraction is written as its text, like `"1/3"`.
 - `save-heap` and `save-dictionary` give the person a `.json` file to keep. A headless run,
   like an export, saves nothing.
+- `load-heap` and `load-dictionary` read a JSON or text file added to the project (with the
+  media plugin's "Add a picture, sound or data file…" button). Before Play, the plugin reads
+  every such file in a file slot (`api.assets.read`), so the blocks never wait. A file this
+  browser lacks stops the block with "missing file".
 
 ## Needs
 
@@ -28,7 +32,8 @@ As in v3:
 ## Services it gives
 
 - `data` (`services.ts`): `readHeapEntry(ctx, stack, index)` reads another stack's heap (for
-  ensemble's turtle index heap); `saveFile(fileName, text)` is how data's own blocks save files.
+  ensemble's turtle index heap); `saveFile(fileName, text)` and `readFile(file)` are how
+  data's own blocks save and load files.
 
 ## Messages it sends
 
