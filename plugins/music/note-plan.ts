@@ -25,6 +25,7 @@ type NoteSounds = Pick<
   | 'drums'
   | 'instrument'
   | 'volume'
+  | 'endVolume'
   | 'drumVolumes'
   | 'pan'
   | 'vibrato'
@@ -105,6 +106,7 @@ function soundsOf(player: Player, thread: MusicThreadMemory, built: NoteBeingBui
     drums: built.drums,
     instrument,
     volume: thread.instrumentVolumes[instrument] ?? volume,
+    endVolume: null,
     drumVolumes: drumVolumesOf(thread, built.drums, volume),
     pan: thread.pan,
     vibrato: vibratoOf(thread, bpm),
@@ -112,6 +114,9 @@ function soundsOf(player: Player, thread: MusicThreadMemory, built: NoteBeingBui
     glide: glideOf(thread, bpm, pitches),
   };
   stepCrescendo(thread);
+  // Like v3, a crescendo note ramps from its own volume to the next note's.
+  if (thread.crescendo !== 0)
+    sounds.endVolume = thread.instrumentVolumes[instrument] ?? thread.volume;
   return sounds;
 }
 
