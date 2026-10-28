@@ -38,6 +38,7 @@ import './settings.css';
 import './dialogs.css';
 import './phone.css';
 import './look.css';
+import './motion.css';
 
 /** Everything the join hands the window: the base's parts, the words, and the editor's views. */
 export type AppWindowProps = {

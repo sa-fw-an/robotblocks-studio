@@ -13,11 +13,18 @@ body {
   height: 100dvh;
   background: var(--ui-bg);
   color: var(--ui-text);
+  font-size: 0.9375rem;
+  line-height: 1.45;
 }
 
 .rbs-window :focus-visible {
-  outline: 3px solid var(--ui-focus);
-  outline-offset: 2px;
+  outline: var(--rbs-focus-outline);
+  outline-offset: var(--rbs-focus-offset);
+}
+
+/* Selected text takes a soft accent tint, not the browser's loud blue. */
+.rbs-window ::selection {
+  background: color-mix(in srgb, var(--ui-accent) 24%, transparent);
 }
 
 .rbs-window button,
@@ -41,9 +48,12 @@ body {
   position: absolute;
   inset-inline-start: var(--rbs-gap);
   top: -10rem;
-  padding: var(--rbs-gap);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
   color: var(--ui-text);
+  box-shadow: var(--rbs-shadow);
   z-index: 10;
 }
 
@@ -54,6 +64,8 @@ body {
 .rbs-phone-message {
   margin: 0;
   padding: var(--rbs-gap);
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
   text-align: center;
   background: var(--ui-panel);
   border-block-end: 1px solid var(--ui-border);
