@@ -13,6 +13,12 @@
   --rbs-motion-normal: 180ms;
   --rbs-ease-out: cubic-bezier(0.2, 0, 0, 1);
   --rbs-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  /* A window pops in from a little smaller, then its words rise a few px and settle; a picture follows them. */
+  --rbs-ease-settle: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --rbs-motion-pop: 180ms;
+  --rbs-motion-rise: 350ms;
+  --rbs-motion-stagger: 50ms;
+  --rbs-motion-draw: 500ms;
 }
 
 .rbs-window,

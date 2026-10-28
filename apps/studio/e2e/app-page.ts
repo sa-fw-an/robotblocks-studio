@@ -10,15 +10,15 @@ export type Point = { x: number; y: number };
 /** The presets the app ships, as their cards in the welcome name them. */
 export const SHIPPED_PRESETS = ['Starter', 'Music', 'Art', 'Studio', 'Skip'];
 
-/** Picks a preset in the welcome a fresh app shows. A picked preset starts the guided tour, so this skips it. */
+/** Picks a preset in the welcome a fresh app shows. A picked preset opens the welcome tour, so this closes it. */
 export async function pickPreset(page: Page, preset: string): Promise<void> {
   const welcome = page.getByRole('region', { name: 'Who is using RobotBlocks Studio today?' });
   await welcome.getByRole('button', { name: new RegExp(`^${preset}`) }).click();
   await expect(welcome).toHaveCount(0);
   if (preset === 'Skip') return;
   await page
-    .getByRole('dialog', { name: 'Guided tour' })
-    .getByRole('button', { name: 'Skip tour' })
+    .getByRole('dialog', { name: 'Welcome tour' })
+    .getByRole('button', { name: 'Close the tour' })
     .click();
 }
 

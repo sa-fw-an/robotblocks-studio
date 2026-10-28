@@ -1,7 +1,7 @@
 {
   "title": "Visita guiada",
-  "description": "Un recorrido corto por la ventana para tu primera visita, y otra vez cuando quieras.",
-  "start": "Empezar la visita guiada",
+  "description": "Una visita de bienvenida con diapositivas para tu primera visita, con un recorrido corto por la ventana, otra vez cuando quieras.",
+  "start": "Haz una visita",
   "stepCount": "Paso {number} de {count}",
   "back": "Atrás",
   "skip": "Saltar la visita",
@@ -12,6 +12,167 @@
     "workspace": "Este es el área de trabajo. Une bloques aquí para hacer tu programa.",
     "play": "Pulsa Reproducir para ejecutar tu programa, y Detener para terminarlo.",
     "stage": "El escenario muestra lo que tu programa dibuja y mueve.",
-    "settings": "Ajustes guarda tus proyectos, el aspecto y el tamaño de la ventana y los complementos. Puedes empezar esta visita otra vez con el botón de al lado."
+    "settings": "Ajustes guarda tus proyectos, el aspecto y el tamaño de la ventana y los complementos. Puedes hacer esta visita otra vez con el botón de al lado."
+  },
+  "slidesTitle": "Visita de bienvenida",
+  "slideCount": "{number}/{count}",
+  "slideCountSpoken": "Diapositiva {number} de {count}",
+  "previousSlide": "Diapositiva anterior",
+  "nextSlide": "Diapositiva siguiente",
+  "finish": "Terminar",
+  "close": "Cerrar la visita",
+  "showMe": "Muéstramelo",
+  "showAround": "Enséñame la ventana",
+  "dontShowAgain": "No volver a mostrar",
+  "settings": {
+    "openAtStart": {
+      "label": "Abrir la visita de bienvenida al empezar hasta terminarla"
+    }
+  },
+  "pictureWords": {
+    "start": "inicio",
+    "forward": "adelante",
+    "note": "nota",
+    "repeat": "repetir",
+    "wrap": "dar la vuelta",
+    "clear": "borrar",
+    "showGrid": "mostrar cuadrícula",
+    "keyF6": "F6",
+    "keyTab": "Tab",
+    "question": "?"
+  },
+  "slides": {
+    "welcome": {
+      "title": "Te damos la bienvenida a RobotBlocks Studio",
+      "text": "RobotBlocks Studio es un conjunto de herramientas para explorar la música y el dibujo de forma divertida. Une bloques y pulsa Reproducir."
+    },
+    "turtle": {
+      "title": "¡Conoce a la tortuga!",
+      "text": "Cada pila Inicio tiene una tortuga. Toca y dibuja mientras su pila se ejecuta. ¡Empecemos la visita!"
+    },
+    "play": {
+      "title": "Reproducir",
+      "text": "Pulsa Reproducir para ejecutar tu proyecto. La tecla Espacio también reproduce y detiene."
+    },
+    "stop": {
+      "title": "Detener",
+      "text": "Detén la música (y las tortugas). También puedes pulsar Escape para detener."
+    },
+    "fullScreen": {
+      "title": "Pantalla completa",
+      "text": "El botón Pantalla completa del escenario hace que tu dibujo llene toda la ventana."
+    },
+    "newProject": {
+      "title": "Proyecto nuevo",
+      "text": "Empieza un proyecto nuevo desde Ajustes › Proyecto. Tus proyectos se guardan solos en este navegador."
+    },
+    "openFile": {
+      "title": "Cargar un proyecto desde un archivo",
+      "text": "También puedes cargar proyectos desde tus archivos: elige Mis proyectos… en Ajustes y luego Abrir un archivo…."
+    },
+    "save": {
+      "title": "Guardar el proyecto",
+      "text": "Guardar en un archivo guarda una copia de tu proyecto. Exportar… lo guarda como HTML, MIDI, WAV, partitura (ABC, LilyPond o MusicXML) o imagen (SVG o PNG)."
+    },
+    "examples": {
+      "title": "Ejemplos",
+      "text": "Ejemplos… en Ajustes abre una lista de proyectos de ejemplo. Elige uno para abrir una copia."
+    },
+    "help": {
+      "title": "Ayuda",
+      "text": "Pulsa ? sobre un bloque, o elige Ayuda en su menú, para leer qué hace. Atajos de teclado en Ajustes muestra todas las teclas."
+    },
+    "slow": {
+      "title": "Ejecutar despacio",
+      "text": "Cambia Normal a Lento para ejecutar el proyecto despacio. Ajustes › General indica cuánto."
+    },
+    "step": {
+      "title": "Ejecutar paso a paso",
+      "text": "Pulsa Paso para ejecutar el proyecto bloque a bloque."
+    },
+    "plugins": {
+      "title": "Complementos",
+      "text": "Cada parte de RobotBlocks Studio es un complemento. Actívalos y desactívalos en Complementos y perfiles…, en Ajustes."
+    },
+    "theme": {
+      "title": "Cambiar el tema",
+      "text": "Elige Claro, Oscuro o Alto contraste en Ajustes › Aspecto y tamaño."
+    },
+    "wrap": {
+      "title": "Dar la vuelta",
+      "text": "Dentro de un bloque dar la vuelta, una tortuga que sale por un borde del escenario vuelve por el otro lado."
+    },
+    "trash": {
+      "title": "Recuperar",
+      "text": "Los bloques borrados van a la papelera. Abre la papelera para recuperarlos."
+    },
+    "presets": {
+      "title": "Perfiles",
+      "text": "Cambia entre Starter, Music, Art y Studio en Complementos y perfiles…. Cada uno muestra un conjunto de bloques distinto."
+    },
+    "language": {
+      "title": "Elegir el idioma",
+      "text": "Elige el idioma que prefieras."
+    },
+    "blockMenu": {
+      "title": "Menú de los bloques",
+      "text": "Haz clic derecho en un bloque para ver las acciones más comunes."
+    },
+    "delete": {
+      "title": "Borrar",
+      "text": "Para borrar un bloque, haz clic derecho en él. Verás la opción de borrar."
+    },
+    "copy": {
+      "title": "Copiar",
+      "text": "Para copiar un bloque, haz clic derecho en él. Verás la opción de copiar."
+    },
+    "keys": {
+      "title": "Teclado",
+      "text": "Pulsa F6 para saltar entre la barra de herramientas, las paletas, el área de trabajo y el escenario. Tab se mueve dentro de cada uno."
+    },
+    "workspaceMenu": {
+      "title": "Menú del área de trabajo",
+      "text": "Haz clic derecho en el área de trabajo para pegar bloques u ordenarlos."
+    },
+    "grid": {
+      "title": "Cuadrícula",
+      "text": "El bloque mostrar cuadrícula dibuja líneas cartesianas o polares detrás del dibujo."
+    },
+    "clear": {
+      "title": "Borrar el dibujo",
+      "text": "El bloque borrar borra el dibujo y manda la tortuga a casa."
+    },
+    "hideStage": {
+      "title": "Ocultar el escenario",
+      "text": "Oculta el escenario para dar más sitio a tus bloques. Arrástralo para moverlo y cambiar su tamaño."
+    },
+    "home": {
+      "title": "Inicio",
+      "text": "Inicio muestra todos tus bloques a la vez. Al lado puedes acercar y alejar."
+    },
+    "hidePalettes": {
+      "title": "Mostrar u ocultar las paletas",
+      "text": "Oculta las paletas para dar más sitio al área de trabajo, y muéstralas otra vez cuando necesites un bloque."
+    },
+    "blockSize": {
+      "title": "Tamaño de los bloques",
+      "text": "Haz los bloques más grandes en Ajustes › Aspecto y tamaño. Los bloques grandes son más fáciles de tocar."
+    },
+    "select": {
+      "title": "Seleccionar",
+      "text": "Arrastra con Mayús en el área de trabajo, o activa Seleccionar bloques y arrastra, para seleccionar muchos bloques a la vez."
+    },
+    "palettes": {
+      "title": "Botones de las paletas",
+      "text": "Las paletas guardan los bloques: Ritmo, Altura, Timbre, Acción y más. Arrastra un bloque de una paleta al área de trabajo para usarlo."
+    },
+    "about": {
+      "title": "Acerca de",
+      "text": "RobotBlocks Studio es una reconstrucción de Music Blocks, un conjunto de herramientas de código abierto para explorar conceptos musicales. Tiene la licencia AGPL."
+    },
+    "done": {
+      "title": "¡Enhorabuena!",
+      "text": "Has terminado la visita. ¡Disfruta de RobotBlocks Studio!"
+    }
   }
 }

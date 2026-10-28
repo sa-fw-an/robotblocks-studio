@@ -124,9 +124,12 @@ function StepWords({ api, titleId, step, number, count }: StepWordsProps): React
         {api.text.find('title')}
       </h2>
       <div aria-live="polite">
-        <p style={{ margin: '0.25rem 0', color: 'var(--ui-muted)', fontSize: '0.8125rem' }}>
-          {countWords}
-        </p>
+        {/* A slide's "Show me" points at one part only, so it needs no count. */}
+        {count > 1 && (
+          <p style={{ margin: '0.25rem 0', color: 'var(--ui-muted)', fontSize: '0.8125rem' }}>
+            {countWords}
+          </p>
+        )}
         <p style={{ margin: '0 0 1rem' }}>{api.text.find(step.text)}</p>
       </div>
     </>
@@ -140,7 +143,7 @@ function endOnEscape(event: KeyboardEvent, end: () => void): void {
   end();
 }
 
-/** The tour: a card beside each shown target in turn, with Back, Skip and Next. Not modal, so the window stays usable. */
+/** The pointer tour: a card beside each shown target in turn, with Back, Skip and Next. Not modal, so the window stays usable. */
 export function TourCard({ api, steps, end }: TourCardProps): ReactNode {
   const [index, setIndex] = useState(0);
   const cardRef = useRef<HTMLDivElement>(null);
