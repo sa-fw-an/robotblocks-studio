@@ -11,12 +11,21 @@ import type { PluginSet } from './plugin-set';
 
 const CATALOG_INFOS = catalog.map((entry) => entry.info);
 
+// The icon each shipped preset's card shows in the welcome.
+const PRESET_ICONS: Record<string, string> = {
+  starter: 'blocks',
+  music: 'quaver',
+  art: 'pen',
+  studio: 'tool',
+};
+
 /** The shipped presets as cards, with their words from the presets' text file (09 §5.1). */
 export function listPresetCards(findText: FindText): PresetCard[] {
   return SHIPPED_PRESETS.map((preset) => ({
     id: preset.id,
     title: findText(`presets.${preset.id}.name`),
     about: findText(`presets.${preset.id}.about`),
+    icon: PRESET_ICONS[preset.id],
   }));
 }
 

@@ -1,0 +1,165 @@
+/* The first-run welcome: a banner that asks who is using the app, with one card per preset (09 §11.4).
+   Colours come only from the theme's CSS variables (09 §8). */
+
+.rbs-welcome {
+  padding: 1rem 1.25rem 1.125rem;
+  background: linear-gradient(180deg, var(--rbs-surface-selected), var(--ui-panel));
+}
+
+/* The question sits tight above its cards, so the banner takes little of the window. */
+.rbs-welcome > p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: var(--rbs-weight-strong);
+  letter-spacing: -0.005em;
+}
+
+/* The preset cards share the row evenly and Skip stays small, so four cards keep the welcome short. */
+.rbs-welcome-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-block-start: 0.75rem;
+}
+
+.rbs-welcome-choices button {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: var(--rbs-touch);
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  background: var(--ui-panel);
+  text-align: start;
+  cursor: pointer;
+}
+
+.rbs-welcome-choices button:has(.rbs-preset-about) {
+  flex: 1 1 11rem;
+}
+
+.rbs-preset-words {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.rbs-welcome .rbs-preset-title {
+  font-weight: var(--rbs-weight-strong);
+}
+
+/* Each card's line is small, so four cards stay one short row on a laptop. */
+.rbs-welcome .rbs-preset-about {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  line-height: 1.35;
+}
+
+.rbs-welcome-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--rbs-radius-control);
+  background: var(--rbs-surface-selected);
+  color: var(--ui-accent);
+}
+
+/* Skip is a quiet text button beside the cards. */
+.rbs-welcome .rbs-welcome-skip {
+  align-items: center;
+  padding-inline: 1rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ui-muted);
+}
+
+@media (hover: hover) {
+  .rbs-welcome-choices button:hover {
+    border-color: var(--rbs-border-strong);
+    box-shadow: var(--rbs-shadow);
+  }
+
+  .rbs-welcome .rbs-welcome-skip:hover {
+    border-color: transparent;
+    box-shadow: none;
+    color: var(--ui-text);
+  }
+}
+
+/* The picked card turns the accent colour while the welcome eases out. */
+.rbs-welcome-choices button[data-chosen] {
+  border-color: var(--ui-accent);
+  background: var(--rbs-surface-selected);
+  box-shadow: inset 0 0 0 1px var(--ui-accent);
+}
+
+.rbs-welcome-choices button[data-chosen] .rbs-welcome-icon {
+  background: var(--ui-accent);
+  color: var(--ui-textOnColor);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The cards come up one after another, a moment apart, after the banner itself rises in. */
+  .rbs-welcome-choices button {
+    animation: rbs-reveal var(--rbs-motion-reveal) var(--rbs-ease-out) both;
+  }
+
+  .rbs-welcome-choices button:nth-child(2) {
+    animation-delay: 50ms;
+  }
+
+  .rbs-welcome-choices button:nth-child(3) {
+    animation-delay: 100ms;
+  }
+
+  .rbs-welcome-choices button:nth-child(4) {
+    animation-delay: 150ms;
+  }
+
+  .rbs-welcome-choices button:nth-child(n + 5) {
+    animation-delay: 200ms;
+  }
+
+  /* A card lifts gently under the pointer; its edge and shadow fade with it. */
+  .rbs-welcome .rbs-welcome-choices button {
+    transition:
+      border-color var(--rbs-motion-fast) var(--rbs-ease-out),
+      background-color var(--rbs-motion-fast) var(--rbs-ease-out),
+      box-shadow var(--rbs-motion-fast) var(--rbs-ease-out),
+      translate var(--rbs-motion-fast) var(--rbs-ease-out);
+  }
+
+  @media (hover: hover) {
+    .rbs-welcome .rbs-welcome-choices button:not(.rbs-welcome-skip):hover {
+      translate: 0 var(--rbs-lift-distance);
+    }
+  }
+
+  /* After a choice the whole banner fades and drifts up a little; Welcome.tsx waits as long. */
+  .rbs-welcome[data-leaving] {
+    animation: rbs-leave var(--rbs-motion-normal) var(--rbs-ease-in) both;
+  }
+}
+
+@keyframes rbs-leave {
+  to {
+    opacity: 0;
+    translate: 0 calc(var(--rbs-rise-distance) * -1);
+  }
+}
+
+/* On a phone the cards are a compact list: icon, title and line side by side, one card per row. */
+@media (max-width: 600px) {
+  .rbs-welcome-choices {
+    gap: 0.5rem;
+  }
+
+  .rbs-welcome-choices button:has(.rbs-preset-about) {
+    flex-basis: 100%;
+    padding-block: 0.625rem;
+  }
+}
