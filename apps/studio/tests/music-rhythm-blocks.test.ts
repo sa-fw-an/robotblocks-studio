@@ -5,6 +5,7 @@ import {
   expectExactNotes,
   fieldOf,
   notesPlayed,
+  printedTexts,
   runStacks,
 } from './music-rhythm-timing';
 
@@ -72,6 +73,40 @@ test('golden timing: duplicate plays each note three times in a row', async () =
   ]);
 
   expectExactNotes(messages, ['1/8', '1/8', '1/8', '1/4', '1/4', '1/4']);
+});
+
+test('duplicate runs a whole repeat again, so sol, la plays sol, la, sol, la twice, as in v3', async () => {
+  const { messages } = await runStacks([
+    [
+      block('music.duplicate', { times: 2 }, [
+        block('logic.repeat', { times: 2 }, [noteOf('1/8', 'sol'), noteOf('1/8', 'la')]),
+      ]),
+    ],
+  ]);
+
+  expect(notesPlayed(messages).map((data) => fieldOf(data, 'pitches'))).toEqual([
+    ['sol 4'],
+    ['la 4'],
+    ['sol 4'],
+    ['la 4'],
+    ['sol 4'],
+    ['la 4'],
+    ['sol 4'],
+    ['la 4'],
+  ]);
+});
+
+test('duplicate runs a print inside again, each print right after the one it copies', async () => {
+  const { messages } = await runStacks([
+    [
+      block('music.duplicate', { times: 3 }, [
+        block('logic.print', { value: 'hi' }),
+        block('logic.print', { value: 'bye' }),
+      ]),
+    ],
+  ]);
+
+  expect(printedTexts(messages)).toEqual(['hi', 'hi', 'hi', 'bye', 'bye', 'bye']);
 });
 
 test('golden timing: a note in seconds lasts its seconds, and the notes after it start a new stretch', async () => {

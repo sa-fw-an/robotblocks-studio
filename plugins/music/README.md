@@ -49,9 +49,8 @@ A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count
 ## Known limits
 
 - **Inside a `tie` or a `tuplet`, only the notes keep time.** Each has to see all its notes before it can join or fit them, so it collects its notes first and books them when its mouth ends. While the mouth runs, the thread's time stays at the start. Anything else inside, like a turtle drawing or a print, happens at the start, not beside the note it sits next to. Keep drawing blocks outside a tie or tuplet.
-- **`duplicate` copies notes, not every block.** v3 runs each block inside it again; ours plays each note inside again, so a print inside runs once.
 - **`backward` turns over only the blocks directly inside it.** A `repeat` inside runs its own blocks forwards.
-- **`note-seconds` is not changed by the rhythm Holders** (`duplicate`, `skip-notes`, `neighbour`, dots and tuplets). It always plays once, for its seconds.
+- **`note-seconds` is not changed by the rhythm Holders** (`skip-notes`, `neighbour`, dots and tuplets). It always plays once, for its seconds.
 
 ## Needs
 

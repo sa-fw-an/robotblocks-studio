@@ -135,8 +135,6 @@ export type MusicThreadMemory = {
   swing: Swing | null;
   // Of every `factor` notes inside `skip-notes`, only the first sounds; `count` counts the notes.
   skip: { factor: number; count: number } | null;
-  // How many times each note plays, from `duplicate`.
-  copies: number;
   neighbour: Neighbour | null;
   // `lastHz` is the first pitch of the last note inside the glide, which the next note slides from.
   glide: { length: Fraction; lastHz: number | null } | null;
@@ -208,7 +206,6 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     beatHooks: [],
     swing: null,
     skip: null,
-    copies: 1,
     neighbour: null,
     glide: null,
     harmonic: 0,
