@@ -1,1 +1,79 @@
-{}
+{
+  "start": "bir tur atın",
+  "next": "Sonraki",
+  "slides": {
+    "play": {
+      "title": "Play"
+    },
+    "stop": {
+      "title": "Durdur"
+    },
+    "newProject": {
+      "title": "yeni proje"
+    },
+    "openFile": {
+      "title": "projeyi dosyadan yükle"
+    },
+    "save": {
+      "title": "projeyi kaydet"
+    },
+    "examples": {
+      "title": "Örnekler"
+    },
+    "help": {
+      "title": "Yardım"
+    },
+    "slow": {
+      "title": "yavaş koş"
+    },
+    "step": {
+      "title": "adım adım koşmak"
+    },
+    "theme": {
+      "title": "temayı değiştir"
+    },
+    "trash": {
+      "title": "Geri Yükleme"
+    },
+    "language": {
+      "title": "dil seç",
+      "text": "dil tercihinizi seçin"
+    },
+    "blockMenu": {
+      "title": "bloklar için bağlamsal menü",
+      "text": "Ortak eylemlere erişmek için bir bloğa sağ tıklayın."
+    },
+    "delete": {
+      "title": "Sil",
+      "text": "Bir bloğu silmek için üzerine sağ tıklayın. Daha sonra silme seçeneğini göreceksiniz."
+    },
+    "copy": {
+      "title": "Kopya",
+      "text": "Bir bloğu kopyalamak için üzerine sağ tıklayın. Daha sonra kopyalama seçeneğini göreceksiniz."
+    },
+    "grid": {
+      "title": "Grid"
+    },
+    "clear": {
+      "title": "Temizle"
+    },
+    "home": {
+      "title": "Ana Sayfa"
+    },
+    "select": {
+      "title": "Seç"
+    },
+    "palettes": {
+      "title": "palet düğmeleri"
+    },
+    "done": {
+      "title": "Tebrikler!"
+    }
+  },
+  "pictureWords": {
+    "start": "başlangıç",
+    "note": "nota",
+    "wrap": "sarma",
+    "clear": "Temizle"
+  }
+}

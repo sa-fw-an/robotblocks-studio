@@ -1,1 +1,79 @@
-{}
+{
+  "start": "Faire une visite",
+  "next": "Suivant",
+  "slides": {
+    "play": {
+      "title": "Jouer"
+    },
+    "stop": {
+      "title": "Arrêter"
+    },
+    "newProject": {
+      "title": "Nouveau projet"
+    },
+    "openFile": {
+      "title": "Charger le projet à partir du fichier"
+    },
+    "save": {
+      "title": "Enregistrer le projet"
+    },
+    "examples": {
+      "title": "Exemples"
+    },
+    "help": {
+      "title": "Aide"
+    },
+    "slow": {
+      "title": "Exécuter lentement"
+    },
+    "step": {
+      "title": "Exécuter pas à pas"
+    },
+    "theme": {
+      "title": "Changer le theme"
+    },
+    "trash": {
+      "title": "Restaurer"
+    },
+    "language": {
+      "title": "Sélectionner la langue",
+      "text": "Sélectionnez votre préférence linguistique."
+    },
+    "blockMenu": {
+      "title": "Menu contextuel pour les blocs",
+      "text": "Faites un clic droit sur un bloc pour accéder aux actions courantes."
+    },
+    "delete": {
+      "title": "Supprimer",
+      "text": "Pour supprimer un bloc, faites un clic droit dessus. Ensuite, vous verrez l'option de suppression."
+    },
+    "copy": {
+      "title": "Copie",
+      "text": "Pour copier un bloc, faites un clic droit dessus. Ensuite, vous verrez l'option de copie."
+    },
+    "grid": {
+      "title": "Grille"
+    },
+    "clear": {
+      "title": "Effacer"
+    },
+    "home": {
+      "title": "Accueil"
+    },
+    "select": {
+      "title": "Sélectionner"
+    },
+    "palettes": {
+      "title": "Les boutons de la palette"
+    },
+    "done": {
+      "title": "Félicitations !"
+    }
+  },
+  "pictureWords": {
+    "start": "commence",
+    "note": "note",
+    "wrap": "envelopper",
+    "clear": "Effacer"
+  }
+}

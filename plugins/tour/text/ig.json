@@ -1,1 +1,79 @@
-{}
+{
+  "start": "Gaa njem nleta",
+  "next": "Osote",
+  "slides": {
+    "play": {
+      "title": "Gwuo egwu"
+    },
+    "stop": {
+      "title": "kwụsị"
+    },
+    "newProject": {
+      "title": "Ọrụ ọhụrụ"
+    },
+    "openFile": {
+      "title": "Ibu Ibu oru ngo si faịlụ"
+    },
+    "save": {
+      "title": "zoputa oru ngo"
+    },
+    "examples": {
+      "title": "Ihe atụ"
+    },
+    "help": {
+      "title": "Help"
+    },
+    "slow": {
+      "title": "Gbaa nwayọọ nwayọọ"
+    },
+    "step": {
+      "title": "Gbaa nzọụkwụ site nzọụkwụ"
+    },
+    "theme": {
+      "title": "Gbanwee isiokwu"
+    },
+    "trash": {
+      "title": "Weghachite"
+    },
+    "language": {
+      "title": "Họrọ asụsụ",
+      "text": "Họrọ mmasị asụsụ gị."
+    },
+    "blockMenu": {
+      "title": "NchNhr okirikiri nhọrọ ukwuu maka ngọngọ",
+      "text": "Pịa aka nri na ngọngọ iji nweta omume ndị a na-ahụkarị."
+    },
+    "delete": {
+      "title": "hichapụ",
+      "text": "Ka ihichapụ ngọngọ, pịa aka nri na ya. Mgbe ahụ ị ga-ahụ nhọrọ ihichapụ."
+    },
+    "copy": {
+      "title": "Detuo",
+      "text": "Ka idetuo ngọngọ, pịa aka nri na ya. Mgbe ahụ ị ga-ahụ nhọrọ nnomi."
+    },
+    "grid": {
+      "title": "Grid"
+    },
+    "clear": {
+      "title": "Kpochapụ"
+    },
+    "home": {
+      "title": "Ụlọ"
+    },
+    "select": {
+      "title": "Họrọ"
+    },
+    "palettes": {
+      "title": "palette buttons"
+    },
+    "done": {
+      "title": "Ekele!"
+    }
+  },
+  "pictureWords": {
+    "start": "bido",
+    "note": "dee",
+    "wrap": "kechie",
+    "clear": "Kpochapụ"
+  }
+}
