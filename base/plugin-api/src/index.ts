@@ -81,6 +81,7 @@ export type {
   ThreadInfo,
   ThreadStatus,
 } from './thread';
+export type { TemplateBlock, TemplateDefinition } from './templates';
 export type { TextApi } from './text';
 export type { ToolDefinition, ToolProps, ToolsApi, ToolWindow, ToolWindowMode } from './tools';
 export type { Clock, TimeApi } from './time';
