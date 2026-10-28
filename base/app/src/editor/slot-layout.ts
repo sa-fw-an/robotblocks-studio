@@ -1,6 +1,7 @@
 import { isList } from '@rbs/plugin-api';
 import type { BlockId, ProjectBlock, ProjectSlotValue, SlotDefinition } from '@rbs/plugin-api';
 import { pluggedBlockId } from '@rbs/program';
+import { isSlotHidden } from './block-form';
 import type { BlockForm } from './block-form';
 import {
   BLOCK_FONT_SIZE,
@@ -33,6 +34,7 @@ export type SlotColumn = {
 // Slots go down the right edge in definition order; a slot that grows has one row per item (04 §5.5, §9.1).
 function listSlotRows(form: BlockForm, block: ProjectBlock): SlotRow[] {
   return Object.entries(form.slots).flatMap(([slot, definition]) => {
+    if (isSlotHidden(definition, block.slots?.[slot])) return [];
     const saved = block.slots?.[slot] ?? definition.default;
     const items = slotItems(saved);
     return items.map((value, index) => ({

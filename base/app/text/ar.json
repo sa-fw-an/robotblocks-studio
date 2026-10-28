@@ -449,6 +449,8 @@
     "duplicateJustThis": "كرر هذه الكتلة وحدها",
     "copy": "نسخ",
     "delete": "حذف",
+    "addSlot": "أضف {slot}",
+    "removeSlot": "أزل {slot}",
     "paste": "لصق",
     "tidyUp": "رتّب",
     "undo": "تراجع",

@@ -6,9 +6,10 @@ import type { ScreenBox } from '../pickers/picker-place';
 import type { BlockEditor } from './block-editor';
 
 // The slot's value box as drawn now, so the picker opens next to it (08 §11.1).
+// A hidden optional slot being added has no box yet, so its picker opens next to the block.
 function findSlotBox(editor: BlockEditor, place: SlotPlace): ScreenBox | undefined {
   const block = editor.elements.workspace?.querySelector(`[data-block="${place.block}"]`);
-  const slot = block?.querySelector(`[data-slot="${place.slot}"]`);
+  const slot = block?.querySelector(`[data-slot="${place.slot}"]`) ?? block;
   if (slot === null || slot === undefined) return undefined;
   const { left, top, width, height } = slot.getBoundingClientRect();
   return { left, top, width, height };

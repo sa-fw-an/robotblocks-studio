@@ -377,6 +377,8 @@
     "duplicateJustThis": "Duplicate just this block",
     "copy": "Copy",
     "delete": "Delete",
+    "addSlot": "Add {slot}",
+    "removeSlot": "Remove {slot}",
     "paste": "Paste",
     "tidyUp": "Tidy up",
     "undo": "Undo",

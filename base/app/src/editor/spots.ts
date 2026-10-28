@@ -3,7 +3,7 @@ import type { BlockId, Position, Project, Shape, SlotDefinition } from '@rbs/plu
 import { pluggedBlockId } from '@rbs/program';
 import type { Spot } from '../spots';
 import type { BlockForm } from './block-form';
-import { readBlockForm } from './block-form';
+import { isSlotHidden, readBlockForm } from './block-form';
 import { formOf, listMovingIds, movingLast, movingTop } from './moving-blocks';
 import type { BlockRegistry, MovingBlocks } from './moving-blocks';
 import { findPlaces, listChain, slotItems } from './project-places';
@@ -74,8 +74,8 @@ function slotSpotsOf(search: SpotSearch, id: BlockId, form: BlockForm): SlotSpot
   if (form.isPlaceholder || form.isPlain) return [];
   const spots: SlotSpot[] = [];
   for (const [slot, definition] of Object.entries(form.slots)) {
-    if (!fitsSlot(search, definition)) continue;
     const saved = search.project.blocks[id]?.slots?.[slot];
+    if (!fitsSlot(search, definition) || isSlotHidden(definition, saved)) continue;
     if (!isList(saved)) spots.push({ kind: 'slot', block: id, slot });
     else saved.forEach((_item, index) => spots.push({ kind: 'slot', block: id, slot, index }));
   }

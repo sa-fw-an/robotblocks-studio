@@ -1,6 +1,8 @@
 import { mouthsOf } from '@rbs/plugin-api';
 import type {
   BlockDefinition,
+  ProjectSlotValue,
+  SlotDefinition,
   ProjectBlock,
   Shape,
   SlotDefinitions,
@@ -23,6 +25,14 @@ export type BlockForm = {
   isPlain: boolean;
   belongsInside: readonly string[];
 };
+
+/** Whether an optional slot is hidden now: it holds its default, so it isn't drawn or read out (08 §4.2). */
+export function isSlotHidden(
+  definition: SlotDefinition,
+  saved: ProjectSlotValue | undefined,
+): boolean {
+  return definition.optional === true && (saved === undefined || saved === definition.default);
+}
 
 /** Whether a block is a plain value block, drawn as its one value (04 §4.4). */
 export function isPlainBlock(definition: BlockDefinition): boolean {
