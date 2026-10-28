@@ -4,6 +4,8 @@
 export const ROW_HEIGHT = 32;
 export const CORNER_RADIUS = 6;
 export const MOUTH_CORNER_RADIUS = 8;
+// Values and value boxes round their corners a little less, so a yes/no nose still meets its corners (4 = 32/2 - 12).
+export const VALUE_CORNER_RADIUS = 4;
 export const NOTCH_X = 13;
 export const NOTCH_WIDTH = 15;
 export const NOTCH_DEPTH = 3;

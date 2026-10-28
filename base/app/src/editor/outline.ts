@@ -15,6 +15,7 @@ import {
   PLUG_WIDTH,
   ROW_HEIGHT,
   START_CAP_HEIGHT,
+  VALUE_CORNER_RADIUS,
 } from './geometry';
 
 /** A dent in the right edge where a slot's value plugs in: round for a yes/no slot (04 §9.1). */
@@ -128,9 +129,22 @@ function plug(shape: Shape): string {
   ].join(' ');
 }
 
-// Values and value boxes have square corners (04 §9.1).
+// A value's small outside corner, turning clockwise like a block's.
+function valueCorner(x: number, y: number): string {
+  return `A ${VALUE_CORNER_RADIUS} ${VALUE_CORNER_RADIUS} 0 0 1 ${x} ${y}`;
+}
+
+// Values and value boxes have softly rounded corners, smaller than a block's (04 §9.1).
 function valueOutline(plan: OutlinePlan): string {
-  return `M ${PLUG_WIDTH} 0 H ${plan.bodyWidth} ${rightEdge(plan)} V ${plan.height} H ${PLUG_WIDTH} ${plug(plan.shape)} Z`;
+  const { bodyWidth: right, height: bottom } = plan;
+  const radius = VALUE_CORNER_RADIUS;
+  const left = PLUG_WIDTH;
+  return [
+    `M ${left + radius} 0 H ${right - radius} ${valueCorner(right, radius)}`,
+    `${rightEdge(plan)} V ${bottom - radius} ${valueCorner(right - radius, bottom)}`,
+    `H ${left + radius} ${valueCorner(left, bottom - radius)}`,
+    `${plug(plan.shape)} V ${radius} ${valueCorner(left + radius, 0)} Z`,
+  ].join(' ');
 }
 
 /** Draws a block's outline as one SVG path, from its shape and sizes (08 §4.1). */
