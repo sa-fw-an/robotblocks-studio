@@ -51,6 +51,23 @@ test('Enter on a palette block picks it up in move mode, and Enter in the worksp
   expect(Object.keys(mounted.source.read().blocks)).toHaveLength(3);
 });
 
+test('Enter on a palette template picks up its whole stack, and Enter drops it as one edit step (04 §11.2)', async () => {
+  const mounted = await mountEditor(project);
+  const user = userEvent.setup();
+
+  paletteRow('repeat a step: repeat 2, step 0').focus();
+  await user.keyboard('{Enter}');
+  await settle();
+  expect(mounted.announcer.read().polite).toMatch(/^Moving repeat a step\./);
+  await user.keyboard('{Enter}');
+
+  const names = Object.values(mounted.source.read().blocks).map((block) => block.name);
+  expect(names.filter((name) => name === 'toy.repeat')).toHaveLength(1);
+  expect(names.filter((name) => name === 'toy.step')).toHaveLength(2);
+  mounted.source.undo();
+  expect(Object.keys(mounted.source.read().blocks)).toHaveLength(3);
+});
+
 test('Delete on a focused block deletes it into the trash', async () => {
   const mounted = await mountEditor(project);
   const user = userEvent.setup();

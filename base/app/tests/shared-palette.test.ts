@@ -38,7 +38,8 @@ test("a block can sit in a palette of a plugin it needs, after that palette's ow
 
   const waves = listPalettes(kernel, findText, SHOW_ALL)[0]?.palettes[0];
 
-  expect(waves?.blocks).toEqual(['sea.start', 'sea.swim', 'sea.if-wet', 'net.net-maker']);
+  const names = (waves?.entries ?? []).map((entry) => entry.fullName);
+  expect(names).toEqual(['sea.start', 'sea.swim', 'sea.if-wet', 'net.net-maker']);
 });
 
 test("a block in another plugin's palette takes that palette's colour", async () => {

@@ -7,7 +7,7 @@ import { useAccess } from './access-provider';
 import { listMouths } from './block-places';
 import type { Focus } from './block-tree';
 import { describeBlock, describeSlot } from './block-words';
-import type { Moving } from './edit-rules';
+import type { Moving, PaletteMoving } from './edit-rules';
 import { fillWords } from '../window/language-files';
 import { startMove } from './move-mode';
 import { handleWorkspaceKey } from './workspace-keys';
@@ -117,12 +117,12 @@ export function useKeyboardMove(): { moving: Moving; spot: Spot } | undefined {
   return move === undefined || spot === undefined ? undefined : { moving: move.moving, spot };
 }
 
-/** Gives a function the palette calls on Enter: it adds that block in move mode, at the focused spot (08 §13.3 "P"). */
-export function useStartAdding(): (fullName: string) => void {
+/** Gives a function the palette calls on Enter: it adds that block or template in move mode, at the focused spot (08 §13.3 "P"). */
+export function useStartAdding(): (moving: PaletteMoving) => void {
   const { state, treeElement, hasFocusInside } = useAccess();
-  return (fullName) => {
+  return (moving) => {
     hasFocusInside.current = true;
     treeElement.current?.focus();
-    startMove(state, { kind: 'new', fullName });
+    startMove(state, moving);
   };
 }

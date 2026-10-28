@@ -60,7 +60,7 @@ function Stack({ top, source }: { top: BlockId; source: ProjectSource }) {
 function Palette({ label }: { label: string }) {
   const startAdding = useStartAdding();
   function addSwim(): void {
-    startAdding('sea.swim');
+    startAdding({ kind: 'new', fullName: 'sea.swim' });
   }
   return <button type="button" aria-label={label} onClick={addSwim} />;
 }
