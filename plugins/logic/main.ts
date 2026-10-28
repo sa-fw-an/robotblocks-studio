@@ -46,6 +46,9 @@ import moreBlock from './blocks/more';
 import atMostBlock from './blocks/at-most';
 import atLeastBlock from './blocks/at-least';
 import yesNoBlock from './blocks/yes-no';
+import numberBlock from './blocks/number';
+import fractionBlock from './blocks/fraction';
+import textBlock from './blocks/text';
 import waitBlock from './blocks/wait';
 import printBlock from './blocks/print';
 import commentBlock from './blocks/comment';
@@ -107,6 +110,9 @@ export default definePlugin({
     atMostBlock,
     atLeastBlock,
     yesNoBlock,
+    numberBlock,
+    fractionBlock,
+    textBlock,
     waitBlock,
     printBlock,
     commentBlock,

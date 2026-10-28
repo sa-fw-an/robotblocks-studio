@@ -256,6 +256,21 @@
     "slots": { "value": "valor" },
     "help": "Un sí o un no fijo."
   },
+  "number": {
+    "label": "número",
+    "slots": { "value": "número" },
+    "help": "El número mismo. Arrastra un número fuera de una ranura para tener uno."
+  },
+  "fraction": {
+    "label": "fracción",
+    "slots": { "value": "fracción" },
+    "help": "Una fracción exacta, como 1/4."
+  },
+  "text": {
+    "label": "texto",
+    "slots": { "value": "texto" },
+    "help": "Las palabras mismas."
+  },
   "wait": {
     "label": "esperar",
     "slots": { "seconds": "segundos" },
