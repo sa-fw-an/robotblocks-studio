@@ -9,6 +9,7 @@ import setDrumVolumeBlock from './blocks/set-drum-volume';
 import colors from './colors';
 import { DrumWheel, readDrum } from './drum-wheel';
 import { KIT, NOISES, findKitSound, instrumentName, sampleUrl } from './kit';
+import { DRUMS_TEMPLATES } from './templates';
 
 // Noise has no pitch, so the hz a synth's hit plays at is never used.
 const NO_PITCH_HZ = 0;
@@ -49,6 +50,7 @@ async function loadNamedDrums(api: PluginApi): Promise<void> {
 export default definePlugin({
   blocks: [playDrumBlock, setDrumBlock, playEffectBlock, playNoiseBlock, setDrumVolumeBlock],
   palettes: [{ name: 'drum', color: 'drum' }],
+  templates: DRUMS_TEMPLATES,
   colors,
   slotTypes: [
     {
