@@ -42,6 +42,20 @@ describe.each(Object.entries(THEMES))(
         theme.minimumContrast,
       );
     });
+
+    test.each(Object.entries(theme.softBlocks ?? {}))(
+      'block words read well on %s in the Soft block style',
+      (_colorName, colors) => {
+        expect(contrastRatio(theme.blockText, colors.fill)).toBeGreaterThanOrEqual(
+          theme.minimumContrast,
+        );
+      },
+    );
+
+    test('the Soft block style colours every colour name the Classic one does', () => {
+      if (theme.softBlocks === undefined) return;
+      expect(Object.keys(theme.softBlocks)).toEqual(Object.keys(theme.blocks));
+    });
   },
 );
 

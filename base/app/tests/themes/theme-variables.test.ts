@@ -7,7 +7,7 @@ import { fallbackColors, themeVariables } from '../../src/themes/theme-variables
 const NO_DEFAULTS = new Map<string, string>();
 
 test('a theme writes a CSS variable for every window colour and for block words', () => {
-  const variables = themeVariables(lightTheme, NO_DEFAULTS);
+  const variables = themeVariables(lightTheme, NO_DEFAULTS, 'classic');
 
   expect(variables.get('--ui-bg')).toBe('#F3F5F2');
   expect(variables.get('--ui-shadow')).toBe('#13201A12');
@@ -16,14 +16,18 @@ test('a theme writes a CSS variable for every window colour and for block words'
 });
 
 test('a colour name the theme lists uses the theme table, not the plugin default', () => {
-  const variables = themeVariables(THEMES.dark ?? lightTheme, new Map([['logic.flow', '#D98A43']]));
+  const variables = themeVariables(
+    THEMES.dark ?? lightTheme,
+    new Map([['logic.flow', '#D98A43']]),
+    'classic',
+  );
 
   expect(variables.get('--block-logic-flow-fill')).toBe('#5D4037');
   expect(variables.get('--block-logic-flow-stroke')).toBe('#3E2723');
 });
 
 test('a colour name the theme does not list gets colours from the plugin default', () => {
-  const variables = themeVariables(lightTheme, new Map([['sea.waves', '#FFB000']]));
+  const variables = themeVariables(lightTheme, new Map([['sea.waves', '#FFB000']]), 'classic');
 
   expect(variables.get('--block-sea-waves-fill')).toBe('#FFB000');
   expect(variables.get('--block-sea-waves-stroke')).toBe(
@@ -43,5 +47,24 @@ test.each(Object.entries(THEMES))(
 );
 
 test('a plugin default that is not a colour like #D98A43 is refused', () => {
-  expect(() => themeVariables(lightTheme, new Map([['sea.waves', 'blue']]))).toThrow('blue');
+  expect(() => themeVariables(lightTheme, new Map([['sea.waves', 'blue']]), 'soft')).toThrow(
+    'blue',
+  );
+});
+
+test('the Block style setting switches block colours between Soft and Classic', () => {
+  const soft = themeVariables(lightTheme, NO_DEFAULTS, 'soft');
+  const classic = themeVariables(lightTheme, NO_DEFAULTS, 'classic');
+
+  expect(classic.get('--block-logic-flow-fill')).toBe(lightTheme.blocks['logic.flow']?.fill);
+  expect(soft.get('--block-logic-flow-fill')).toBe(lightTheme.softBlocks?.['logic.flow']?.fill);
+  expect(soft.get('--block-logic-flow-fill')).not.toBe(classic.get('--block-logic-flow-fill'));
+});
+
+test('High contrast has no Soft colours, so Soft shows its strict Classic ones', () => {
+  const highContrast = THEMES['high-contrast'] ?? lightTheme;
+
+  const soft = themeVariables(highContrast, NO_DEFAULTS, 'soft');
+
+  expect(soft.get('--block-logic-flow-fill')).toBe(highContrast.blocks['logic.flow']?.fill);
 });

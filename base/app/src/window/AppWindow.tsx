@@ -99,6 +99,7 @@ function useBaseSettings(props: AppWindowProps): BaseSettingValues {
   const settings = readBaseSettings(userValues, Object.keys(languages));
   useWindowLook({
     themeChoice: settings.theme,
+    blockStyle: settings.blockStyle,
     textSize: settings.textSize,
     colorDefaults: kernel.registry.colors,
     language: props.wordsLanguage,
