@@ -87,6 +87,7 @@
   background: none;
   color: var(--ui-text);
   font: inherit;
+  outline: 3px solid transparent;
   pointer-events: auto;
   touch-action: none;
 }
@@ -124,7 +125,18 @@
   outline: 3px solid var(--ui-focus);
 }
 
-.rbs-block.is-moving {
+/* A drop target's outline and a selection ring fade in, so you see what changed without a jump.
+   The running glow has no fade: it must line up with the sound (07 §5). */
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-block .rbs-value-box,
+  .rbs-outline {
+    transition:
+      outline-color var(--rbs-motion-normal) var(--rbs-ease-out),
+      filter var(--rbs-motion-normal) var(--rbs-ease-out);
+  }
+}
+
+.rbs-block.is-preview {
   opacity: 0.35;
 }
 
