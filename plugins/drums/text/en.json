@@ -84,5 +84,10 @@
       "volume": "volume"
     },
     "help": "From here on, this drum plays at this volume: 0 is silent, 100 is loudest. Other drums keep the note's volume."
+  },
+  "fixed-drum": {
+    "label": "drum",
+    "slots": { "value": "drum" },
+    "help": "A drum or a sound, like kick drum."
   }
 }
