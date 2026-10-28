@@ -119,11 +119,11 @@ function ValueBoxDrawing(props: { box: BlockBox; slot: SlotBox }) {
 }
 
 /** A block drawn only to be looked at, in the palette or under the pointer while dragging. It has no buttons; what holds it gives the name. */
-export function BlockPicture(props: { box: BlockBox }) {
+export function BlockPicture(props: { box: BlockBox; isPreview?: boolean }) {
   const { box } = props;
   return (
     <div
-      className="rbs-block"
+      className={props.isPreview === true ? 'rbs-block is-preview' : 'rbs-block'}
       aria-hidden="true"
       style={{ left: box.x, top: box.y, width: box.width, height: box.height }}
     >

@@ -13,6 +13,7 @@ import { makeBlockActions } from './block-press';
 import { DragGhost } from './drag-ghost';
 import { OpenMenu } from './menus';
 import { listMovingIds } from './moving-blocks';
+import { projectAfterMove } from './move-step';
 import type { MovingBlocks } from './moving-blocks';
 import { panToBlock } from './pan-zoom';
 import { failureWords } from './run-feedback';
@@ -29,14 +30,13 @@ import { useAnnounceSelection } from './announce-selection';
 import { listSelectedBlocks } from './selection';
 import { SelectionBoxView } from './selection-box';
 import { pressSelectionKey } from './selection-keys';
-import type { Camera, DragState, GroupDrag } from './workspace-view';
+import type { Camera, GroupDrag } from './workspace-view';
 
 type Size = { width: number; height: number };
 
-// Where the moving blocks would drop now, from a drag or from keyboard move mode (08 §6.3, §13.3).
+// Where keyboard move mode would drop the blocks now (08 §13.3).
 type DropPreview = { spot: Spot; point: Position; width: number };
 
-// The keyboard's preview bar has no dragged blocks to take its width from.
 const KEYBOARD_MARK_WIDTH = 120;
 // The drawn area grows out to whole steps of this many px, so a small pan or zoom redraws nothing (08 §15).
 const AREA_STEP = 256;
@@ -117,15 +117,9 @@ function useFocusInView(editor: BlockEditor): void {
   }, [editor]);
 }
 
-function useDropPreview(
-  editor: BlockEditor,
-  project: Project,
-  drag: DragState | undefined,
-): DropPreview | undefined {
+// Keyboard move mode shows a bar or an outlined slot where the blocks would drop (08 §13.3).
+function useKeyboardPreview(editor: BlockEditor, project: Project): DropPreview | undefined {
   const keyboardMove = useKeyboardMove();
-  if (drag?.target !== undefined) {
-    return { spot: drag.target.spot, point: drag.target.point, width: drag.chunk.width };
-  }
   if (keyboardMove === undefined) return undefined;
   const point = findSpotPoint(keyboardMove.spot, editor.layoutsFor(project));
   return point === undefined
@@ -133,10 +127,34 @@ function useDropPreview(
     : { spot: keyboardMove.spot, point, width: KEYBOARD_MARK_WIDTH };
 }
 
+// The parts of a drag the world draws. Each stays the same object while only the pointer moves,
+// so following the pointer redraws only the ghost (08 §15).
+function useDragParts(editor: BlockEditor) {
+  return {
+    moving: useStore(editor.workspace, (state) => state.drag?.moving),
+    group: useStore(editor.workspace, (state) => state.drag?.group),
+    lifted: useStore(editor.workspace, (state) => state.drag?.lifted),
+    target: useStore(editor.workspace, (state) => state.drag?.target),
+  };
+}
+
+type DragParts = ReturnType<typeof useDragParts>;
+
+// While dragging, the world shows the project as the drop would leave it: the blocks below a spot
+// move down to make room, and a slot grows to fit. Away from any spot, it shows the blocks lifted out (08 §6.3).
+function useShownProject(editor: BlockEditor, project: Project, drag: DragParts): Project {
+  const { moving, lifted, target } = drag;
+  return useMemo(() => {
+    if (moving === undefined || lifted === undefined) return project;
+    if (target === undefined) return lifted;
+    return projectAfterMove(project, editor.registry, moving, target.spot);
+  }, [editor, project, moving, lifted, target]);
+}
+
 function useWorkspaceStatus(
   editor: BlockEditor,
   project: Project,
-  drag: DragState | undefined,
+  drag: DragParts,
 ): WorkspaceStatus {
   const failed = useStore(editor.feedback.store, (state) => state.failures);
   const failures = useMemo(
@@ -152,8 +170,8 @@ function useWorkspaceStatus(
   const misplaced = useMemo(() => listMisplacedBlocks(project, editor.registry), [project, editor]);
   // Only what the drag lifts, never its pointer, so a pointer move redraws no stack.
   const moving = useMemo(
-    () => listDraggedIds(project, drag?.moving, drag?.group),
-    [project, drag?.moving, drag?.group],
+    () => listDraggedIds(project, drag.moving, drag.group),
+    [project, drag.moving, drag.group],
   );
   const selection = useStore(editor.view, (state) => state.selection);
   const selected = useMemo(() => listSelectedBlocks(project, selection), [project, selection]);
@@ -170,14 +188,14 @@ function useWorkspaceStatus(
   );
 }
 
-// The blocks a drag lifts, which show faded where they were (08 §6.3).
+// The blocks a drag moves, which show faded where they would drop, or where they were for several (08 §6.3, §8).
 function listDraggedIds(
   project: Project,
   moving: MovingBlocks | undefined,
   group: GroupDrag | undefined,
 ): ReadonlySet<BlockId> {
   if (group !== undefined) return listSelectedBlocks(project, group.tops);
-  if (moving?.kind !== 'existing') return new Set<BlockId>();
+  if (moving === undefined) return new Set<BlockId>();
   return listMovingIds(project, moving);
 }
 
@@ -222,10 +240,10 @@ function DropMark(props: { preview: DropPreview | undefined }) {
 function World(props: { editor: BlockEditor; project: Project }) {
   const { editor, project } = props;
   const camera = useStore(editor.workspace, (state) => state.camera);
-  const drag = useStore(editor.workspace, (state) => state.drag);
+  const drag = useDragParts(editor);
   const size = useWorkspaceSize(editor);
-  const preview = useDropPreview(editor, project, drag);
-  const layouts = editor.layoutsFor(project);
+  const preview = useKeyboardPreview(editor, project);
+  const layouts = editor.layoutsFor(useShownProject(editor, project, drag));
   const stackOf = useStackOfBlock(layouts);
   const running = useRunningByStack(editor, stackOf);
   const status = useWorkspaceStatus(editor, project, drag);

@@ -6,7 +6,15 @@ import { readBlockForm } from './block-form';
 import type { BlockForm } from './block-form';
 import { findPlaces, listChain } from './project-places';
 import type { Places } from './project-places';
-import { addBlock, addStack, getBlock, removeStack, setLink, setSlot } from './step-builder';
+import {
+  addBlock,
+  addStack,
+  getBlock,
+  removeStack,
+  setLink,
+  setSlot,
+  startStep,
+} from './step-builder';
 import type { StepBuilder } from './step-builder';
 
 /** What the editor reads from the registry to place blocks: their definitions and the slot types. */
@@ -98,4 +106,16 @@ export function liftBlocks(
   const below = moving.justThis ? getBlock(builder, moving.block).next : undefined;
   if (below !== undefined) setLink(builder, moving.block, { kind: 'next' }, undefined);
   detach(builder, registry, moving.block, below);
+}
+
+/** The project with the moving blocks lifted out, as it shows while they are dragged (08 §6.3). */
+export function projectWithoutMoving(
+  project: Project,
+  registry: BlockRegistry,
+  moving: MovingBlocks,
+): Project {
+  if (moving.kind === 'new') return project;
+  const builder = startStep(project);
+  liftBlocks(builder, registry, moving);
+  return builder.project;
 }

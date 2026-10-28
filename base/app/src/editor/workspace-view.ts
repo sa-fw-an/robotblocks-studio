@@ -1,4 +1,4 @@
-import type { BlockId, Position } from '@rbs/plugin-api';
+import type { BlockId, Position, Project } from '@rbs/plugin-api';
 import { createStore } from 'zustand/vanilla';
 import type { StoreApi } from 'zustand/vanilla';
 import type { StackLayout } from './layout-types';
@@ -20,6 +20,8 @@ export type DragState = {
   moving: MovingBlocks;
   // The moving blocks laid out on their own, at 0, 0.
   chunk: StackLayout;
+  // The project with the moving blocks lifted out, as the workspace shows it away from any spot (08 §6.3).
+  lifted: Project;
   // From the moving blocks' top-left corner to the pointer, in world px.
   grab: Position;
   // The pointer on the page, in screen px.
