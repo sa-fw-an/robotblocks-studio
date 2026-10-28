@@ -1,6 +1,9 @@
 {
   "title": "Tempo",
   "description": "Metronomes to hear, change and tap a tempo, then keep it as set tempo blocks.",
+  "templates": {
+    "tempo": "tempo"
+  },
   "tempo": {
     "label": "tempo",
     "help": "Click to open the Tempo tool. It shows a metronome for each set tempo or master tempo block inside."
