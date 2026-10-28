@@ -47,6 +47,7 @@ export type Happened = {
   sprites: { at: number; id: string; sprite: StageSprite | 'hidden' }[];
   costumes: { at: number; id: string; costume: unknown }[];
   hits: HitBooking[];
+  stops: { instrument: string; at: number }[];
   instruments: string[];
   steps: EditStep[];
   announced: string[];
@@ -59,10 +60,11 @@ function makeStandIns(happened: Happened, turtle: StageSprite | undefined): Cata
     showSprite: (at, id, sprite) => happened.sprites.push({ at, id, sprite }),
     hideSprite: (at, id) => happened.sprites.push({ at, id, sprite: 'hidden' }),
   };
-  const sound: Pick<SoundService, 'registerInstrument' | 'load' | 'hit'> = {
+  const sound: Pick<SoundService, 'registerInstrument' | 'load' | 'hit' | 'stopInstrument'> = {
     registerInstrument: (name) => happened.instruments.push(name),
     load: () => Promise.resolve({ failed: [] }),
     hit: (hit) => happened.hits.push(hit),
+    stopInstrument: (instrument, at) => happened.stops.push({ instrument, at }),
   };
   return [
     standIn('stage', {
@@ -122,6 +124,7 @@ function makeHappened(): Happened {
     sprites: [],
     costumes: [],
     hits: [],
+    stops: [],
     instruments: [],
     steps: [],
     announced: [],

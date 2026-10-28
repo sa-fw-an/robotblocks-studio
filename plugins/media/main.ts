@@ -5,6 +5,7 @@ import costumeBlock from './blocks/costume';
 import clearMediaBlock from './blocks/clear-media';
 import speakBlock from './blocks/speak';
 import playSoundFileBlock from './blocks/play-sound-file';
+import stopSoundFileBlock from './blocks/stop-sound-file';
 import { AddFileButton } from './add-file-button';
 import colors from './colors';
 import {
@@ -21,7 +22,15 @@ import memory from './memory';
 let startedState: MediaState | undefined;
 
 export default definePlugin({
-  blocks: [imageBlock, showBlock, costumeBlock, clearMediaBlock, speakBlock, playSoundFileBlock],
+  blocks: [
+    imageBlock,
+    showBlock,
+    costumeBlock,
+    clearMediaBlock,
+    speakBlock,
+    playSoundFileBlock,
+    stopSoundFileBlock,
+  ],
   palettes: [{ name: 'media', color: 'media' }],
   colors,
   memory,

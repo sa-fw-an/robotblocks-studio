@@ -5,6 +5,7 @@ import imageBlock from '../blocks/image';
 import playSoundFileBlock from '../blocks/play-sound-file';
 import showBlock from '../blocks/show';
 import speakBlock from '../blocks/speak';
+import stopSoundFileBlock from '../blocks/stop-sound-file';
 import { FakeFailure, PICTURE, SOUND, runBlock, startMedia } from './start-media';
 
 const TURTLE = { image: 'turtle.svg', at: { x: 30, y: 40 }, heading: 90, size: 40 };
@@ -208,4 +209,18 @@ test('play sound file with the Sound plugin off stops with a kind error', async 
   expect(() => runBlock(playSoundFileBlock, world.ctx, { file: { asset: SOUND.id } })).toThrow(
     new FakeFailure('noSound'),
   );
+});
+
+test('stop sound files stops every loaded sound file at the thread’s run time, as v3’s stop play', async () => {
+  const world = await preparedMedia();
+
+  runBlock(stopSoundFileBlock, world.ctx);
+
+  expect(world.happened.stops).toEqual([{ instrument: 'media.file-a2', at: 1.5 }]);
+});
+
+test('stop sound files with the Sound plugin off does nothing, as nothing can be playing', async () => {
+  const world = await preparedMedia({ isSoundOn: false });
+
+  expect(runBlock(stopSoundFileBlock, world.ctx)).toBeUndefined();
 });

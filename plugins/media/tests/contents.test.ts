@@ -22,6 +22,7 @@ test('"every block in 11 §6.3 exists": the media blocks, with v3’s show and a
     ['clear-media', 'command'],
     ['speak', 'command'],
     ['play-sound-file', 'command'],
+    ['stop-sound-file', 'command'],
   ]);
 });
 
