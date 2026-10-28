@@ -61,7 +61,7 @@ test('a drum played outside a note gets the "belongs inside a note" hint', () =>
 });
 
 test('the palette has a colour in colors.ts and an English name', () => {
-  expect(main.palettes).toEqual([{ name: 'drum', color: 'drum' }]);
+  expect(main.palettes).toEqual([{ name: 'drum', color: 'drum', icon: 'cylinder' }]);
   expect(main.colors).toBe(colors);
   expect(colors).toHaveProperty('drum');
   expect(english.palettes).toHaveProperty('drum');

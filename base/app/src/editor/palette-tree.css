@@ -3,9 +3,9 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
   min-height: 100%;
-  padding: 8px;
+  padding: 10px;
   background: var(--ui-panel);
   color: var(--ui-text);
 }
@@ -16,13 +16,25 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  box-shadow: 0 0 0 8px var(--ui-panel);
+  box-shadow: 0 0 0 10px var(--ui-panel);
   min-height: 44px;
-  padding: 0 8px;
+  margin-block-end: 6px;
+  padding: 0 12px;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-control);
-  background: var(--ui-bg);
+  background: var(--rbs-surface-sunken);
   color: var(--ui-text);
+  font-size: var(--rbs-text-md);
+}
+
+.rbs-search::placeholder {
+  color: var(--ui-muted);
+}
+
+/* Typing in the box lifts it to the panel colour with a soft accent edge. */
+.rbs-search:focus {
+  border-color: color-mix(in srgb, var(--ui-accent) 55%, var(--ui-border));
+  background: var(--ui-panel);
 }
 
 /* The palette tree: plugins open to palettes, palettes open to blocks (08 §5). */
@@ -37,7 +49,7 @@
    at once: a smooth scroll kept rows moving under the next tap, and never settled in Firefox. */
 @media (prefers-reduced-motion: no-preference) {
   .rbs-palette-tree [role='treeitem'] {
-    animation: rbs-fade-in var(--rbs-motion-fast) var(--rbs-ease-out);
+    animation: rbs-rise var(--rbs-motion-fast) var(--rbs-ease-out);
   }
 }
 
@@ -53,36 +65,47 @@
 }
 
 .rbs-palette-tree [aria-level='3'] {
-  padding-inline-start: 26px;
+  padding-inline-start: 28px;
 }
 
 .rbs-tree-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-height: 44px;
   padding-inline: 4px 8px;
   border-radius: var(--rbs-radius-control);
+  font-size: var(--rbs-text-md);
+  font-weight: 500;
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
 }
 
-.rbs-tree-row:hover {
-  background: color-mix(in srgb, var(--ui-accent) 8%, transparent);
+@media (hover: hover) {
+  .rbs-tree-row:hover {
+    background: var(--rbs-surface-hover);
+  }
 }
 
-/* A plugin's row is a light section heading over its palettes: small muted words, a hairline above. */
+/* An open palette's row stays lightly tinted, so it reads as the heading of the blocks below it. */
+.rbs-tree-row[aria-level='2'][aria-expanded='true'] {
+  background: var(--rbs-surface-selected);
+  font-weight: var(--rbs-weight-strong);
+}
+
+/* A plugin's row is a light section heading over its palettes: small muted capitals, a hairline above. */
 .rbs-tree-row[aria-level='1'] {
   min-height: 32px;
   color: var(--ui-muted);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: 11px;
+  font-weight: var(--rbs-weight-strong);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .rbs-tree-row[aria-level='1']:not(:first-child) {
-  margin-block-start: 8px;
+  margin-block-start: 10px;
   border-block-start: 1px solid var(--ui-border);
   border-start-start-radius: 0;
   border-start-end-radius: 0;
@@ -108,11 +131,12 @@
 /* A small arrow: pointing along the line when closed, down when open. */
 .rbs-tree-arrow {
   display: inline-block;
+  flex: none;
   width: 6px;
   height: 6px;
   margin-inline: 4px;
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
+  border: solid color-mix(in srgb, currentColor 70%, transparent);
+  border-width: 0 1.5px 1.5px 0;
   transform: rotate(-45deg);
 }
 
@@ -124,16 +148,28 @@
   transform: rotate(45deg);
 }
 
+/* The palette's tile: its block colour, with its icon in the colour of words on blocks, so it reads in every theme. */
 .rbs-tree-swatch {
-  width: 14px;
-  height: 14px;
-  border: 2px solid transparent;
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  border: 1px solid transparent;
   border-radius: var(--rbs-radius-badge);
+  color: var(--block-text);
+}
+
+.rbs-tree-swatch .rbs-icon {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2;
 }
 
 .rbs-tree-row:focus-visible {
-  outline: 3px solid var(--ui-focus);
-  outline-offset: -3px;
+  outline: var(--rbs-focus-outline);
+  outline-offset: -2px;
 }
 
 /* The palette list keeps normal scrolling; a block drag starts only after the pointer moves (08 §13.1). */
@@ -185,4 +221,10 @@
 .rbs-my-block-off {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.rbs-palette-block:focus-visible,
+.rbs-search:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: var(--rbs-focus-offset);
 }

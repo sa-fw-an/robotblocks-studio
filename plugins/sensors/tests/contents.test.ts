@@ -60,7 +60,7 @@ test('Spanish and Arabic have every English word', () => {
 });
 
 test('the palette has a colour in colors.ts and an English name', () => {
-  expect(main.palettes).toEqual([{ name: 'sensors', color: 'sensors' }]);
+  expect(main.palettes).toEqual([{ name: 'sensors', color: 'sensors', icon: 'cursor' }]);
   expect(colors).toHaveProperty('sensors');
   expect(english.palettes).toHaveProperty('sensors');
 });
