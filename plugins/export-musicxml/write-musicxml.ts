@@ -94,11 +94,14 @@ function partElement(part: ScorePart, index: number, tempo: number): string[] {
       return elements;
     });
     const isLast = measureIndex === part.measures.length - 1;
+    // A pickup bar is bar 0, marked implicit so it is not counted (MusicXML's anacrusis).
+    const number = part.pickup === undefined ? measureIndex + 1 : measureIndex;
+    const implicit = part.pickup !== undefined && measureIndex === 0 ? ' implicit="yes"' : '';
     const barline = isLast
       ? ['<barline location="right"><bar-style>light-heavy</bar-style></barline>']
       : [];
     return [
-      `    <measure number="${String(measureIndex + 1)}">`,
+      `    <measure number="${String(number)}"${implicit}>`,
       ...[...opening, ...notes, ...barline].map((line) => `      ${line}`),
       '    </measure>',
     ];

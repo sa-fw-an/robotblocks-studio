@@ -2,9 +2,10 @@ import { addFractions, makeFraction, subtractFractions } from '@rbs/plugin-api';
 import type { Fraction, HeadlessRender, PlainObject, Project } from '@rbs/plugin-api';
 import { scoreDrum } from './drum-names';
 import { keyOfSettings, keySignature } from './key-signature';
-import { layOutMeasures } from './measures';
+import { barLengthOf, layOutMeasures } from './measures';
 import { isLess } from './note-heads';
 import type { PlayedChange } from './played-changes';
+import { pickupOfStack } from './pickup';
 import { readPlayedThreads } from './played-notes';
 import type { PlayedNote, PlayedThread } from './played-notes';
 import type { Score, ScoreChange, ScoreKey, ScoreMeter, ScorePart, ScorePitch } from './services';
@@ -97,7 +98,19 @@ function clefOf(pitches: readonly ScorePitch[]): ScorePart['clef'] {
   return Math.round(octaves / pitches.length) <= HIGHEST_BASS_OCTAVE ? 'bass' : 'treble';
 }
 
-type PartFrame = { name: string; start: PartState; a4: number };
+// A pickup as long as a bar, or longer, is no pickup.
+function withPickup(
+  part: ScorePart,
+  events: readonly ScoreEvent[],
+  pickup: Fraction | undefined,
+): ScorePart {
+  const usable =
+    pickup !== undefined && isLess(pickup, barLengthOf(part.meter)) ? pickup : undefined;
+  const measures = layOutMeasures(events, part.meter, usable);
+  return usable === undefined ? { ...part, measures } : { ...part, measures, pickup: usable };
+}
+
+type PartFrame = { name: string; start: PartState; a4: number; pickup: Fraction | undefined };
 
 function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart | undefined {
   const { key, meter } = frame.start;
@@ -110,7 +123,7 @@ function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart | undefi
   const pitches = events.flatMap((event) => event.pitches);
   if (pitches.length === 0) return undefined;
   const clef = clefOf(pitches);
-  return { name: frame.name, clef, key, meter, measures: layOutMeasures(events, meter) };
+  return withPickup({ name: frame.name, clef, key, meter, measures: [] }, events, frame.pickup);
 }
 
 function drumPart(thread: PlayedThread, frame: PartFrame): ScorePart | undefined {
@@ -121,13 +134,8 @@ function drumPart(thread: PlayedThread, frame: PartFrame): ScorePart | undefined
     length: note.value,
   }));
   const { key, meter } = frame.start;
-  return {
-    name: frame.name,
-    clef: 'percussion',
-    key,
-    meter,
-    measures: layOutMeasures(events, meter),
-  };
+  const part: ScorePart = { name: frame.name, clef: 'percussion', key, meter, measures: [] };
+  return withPickup(part, events, frame.pickup);
 }
 
 // A part starts with what its thread set before its first note, else the project's settings.
@@ -149,7 +157,8 @@ export function readScore(project: Project, render: HeadlessRender): Score {
   const starts = threads.map((thread) => startOf(project, thread, tempoOfSetting(project)));
   const parts = threads.flatMap((thread, index) => {
     const start = starts[index] ?? startOf(project, thread, tempoOfSetting(project));
-    const frame: PartFrame = { name: thread.name, start, a4 };
+    const pickup = pickupOfStack(project, thread.stack);
+    const frame: PartFrame = { name: thread.name, start, a4, pickup };
     return [pitchedPart(thread, frame), drumPart(thread, frame)].filter(
       (part) => part !== undefined,
     );

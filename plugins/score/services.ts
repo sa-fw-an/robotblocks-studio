@@ -50,6 +50,8 @@ export type ScorePart = {
   key: ScoreKey;
   meter: ScoreMeter;
   measures: ScoreMeasure[];
+  // The length of the short bar before bar 1, in whole notes, from `music.pickup`.
+  pickup?: Fraction;
 };
 
 /** A project's music as sheet music: one part for each thread's pitches, and one for its drums. */

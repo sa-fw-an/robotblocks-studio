@@ -46,7 +46,8 @@ function addPlainEvent(bars: Bars, event: ScoreEvent): void {
   }
 }
 
-function barLengthOf(meter: ScoreMeter): Fraction {
+/** How long one bar of a meter is, in whole notes. */
+export function barLengthOf(meter: ScoreMeter): Fraction {
   return multiplyFractions(makeFraction(meter.beatsPerBar, 1), meter.beatValue);
 }
 
@@ -62,9 +63,16 @@ function totalLength(events: readonly ScoreEvent[]): Fraction {
   return events.reduce((total, event) => addFractions(total, event.length), makeFraction(0, 1));
 }
 
-/** Writes a part's events into bars of its meter, with tuplets kept whole in the bar they start in. */
-export function layOutMeasures(events: readonly ScoreEvent[], meter: ScoreMeter): ScoreMeasure[] {
-  const bars: Bars = { measures: [], position: makeFraction(0, 1), barLength: barLengthOf(meter) };
+/** Writes a part's events into bars of its meter, with tuplets kept whole in the bar they start in. A pickup is a short first bar. */
+export function layOutMeasures(
+  events: readonly ScoreEvent[],
+  meter: ScoreMeter,
+  pickup: Fraction | undefined,
+): ScoreMeasure[] {
+  const barLength = barLengthOf(meter);
+  // The pickup is the end of a bar, so the first bar starts that far before its end.
+  const position = pickup === undefined ? makeFraction(0, 1) : subtractFractions(barLength, pickup);
+  const bars: Bars = { measures: [], position, barLength };
   let index = 0;
   while (index < events.length) {
     const event = events[index];

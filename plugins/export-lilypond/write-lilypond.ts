@@ -1,3 +1,4 @@
+import type { Fraction } from '@rbs/plugin-api';
 import type {
   Score,
   ScoreChange,
@@ -107,9 +108,17 @@ function noteText(note: WrittenNote, part: ScorePart): string {
   return tuplet.place === 'last' ? `${change}${text} }` : change + text;
 }
 
+// LilyPond wants the pickup's length as a note length, times a count when it isn't one note: 3/8 is `8*3`.
+function partialText(pickup: Fraction): string {
+  const count = pickup.top === 1 ? '' : `*${String(pickup.top)}`;
+  return `\\partial ${String(pickup.bottom)}${count}`;
+}
+
 function partHead(part: ScorePart, tempo: number | undefined): string[] {
   const head = part.clef === 'percussion' ? [] : [`\\clef "${part.clef}"`, keyText(part.key)];
   head.push(meterText(part.meter));
+  // After the meter, as v3 writes it, since LilyPond prefers the meter before a partial.
+  if (part.pickup !== undefined) head.push(partialText(part.pickup));
   if (tempo !== undefined) head.push(tempoText(tempo));
   return head;
 }
