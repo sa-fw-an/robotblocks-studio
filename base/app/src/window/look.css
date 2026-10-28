@@ -1,6 +1,8 @@
 /* The window's shared shapes, shadow, type and motion. Colours stay in the theme files (09 §8). */
 
 :root {
+  --rbs-touch: 2.75rem; /* 44 px: the smallest touch target (09 §8.1) */
+  --rbs-gap: 0.5rem;
   --rbs-font: 'IBM Plex Sans', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
   /* Badges and tags are small rounded boxes, never pills; controls and panels round a little more. */
   --rbs-radius-badge: 6px;
@@ -37,12 +39,24 @@
 }
 
 .rbs-window,
+.rbs-dialog,
 .rbs-picker-panel,
 .rbs-menu {
   font-family: var(--rbs-font);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Some dialogs, like Plugins and presets, open outside the window, so they set their own words' size. */
+.rbs-dialog {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.rbs-dialog :is(button, input, select) {
+  font: inherit;
+  color: inherit;
 }
 
 .rbs-menu,
