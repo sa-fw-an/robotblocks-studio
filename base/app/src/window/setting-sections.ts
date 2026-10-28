@@ -19,7 +19,7 @@ export const PROJECT_SECTION = 'project';
 const APP_SECTIONS = [
   { name: PROJECT_SECTION, settings: [] },
   { name: 'general', settings: ['app.language', 'app.slowSpeed'] },
-  { name: 'look', settings: ['app.theme', 'app.textSize', 'app.blockSize'] },
+  { name: 'look', settings: ['app.theme', 'app.textSize', 'app.blockStyle', 'app.blockSize'] },
 ];
 
 function entriesFor(names: string[], definitions: ReadonlyMap<string, SettingDefinition>) {

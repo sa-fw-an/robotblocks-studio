@@ -1,5 +1,6 @@
 import { useLayoutEffect } from 'react';
 import { lightTheme } from '../themes/theme';
+import type { BlockStyle } from '../themes/theme';
 import { THEMES } from '../themes/theme-list';
 import { themeVariables } from '../themes/theme-variables';
 import { useMediaQuery } from './use-media-query';
@@ -15,6 +16,7 @@ const TEXT_SCALES: Record<string, string> = {
 /** What decides how the window looks: the user's choices, the colour defaults and the language. */
 export type WindowLook = {
   themeChoice: string;
+  blockStyle: BlockStyle;
   textSize: string;
   colorDefaults: ReadonlyMap<string, string>;
   language: string;
@@ -41,15 +43,15 @@ function useThemeName(themeChoice: string): string {
 /** Puts the theme's CSS variables, the text size, the language and its direction on the page. All switch live (09 §8, §13.2). */
 export function useWindowLook(look: WindowLook): void {
   const theme = THEMES[useThemeName(look.themeChoice)] ?? lightTheme;
-  const { textSize, colorDefaults, language, direction } = look;
+  const { blockStyle, textSize, colorDefaults, language, direction } = look;
   // The whole page gets them, so pickers and menus drawn outside the window get them too.
   useLayoutEffect(() => {
     const page = document.documentElement;
-    for (const [name, value] of themeVariables(theme, colorDefaults)) {
+    for (const [name, value] of themeVariables(theme, colorDefaults, blockStyle)) {
       page.style.setProperty(name, value);
     }
     page.style.fontSize = TEXT_SCALES[textSize] ?? '100%';
     page.lang = language;
     page.dir = direction;
-  }, [theme, textSize, colorDefaults, language, direction]);
+  }, [theme, blockStyle, textSize, colorDefaults, language, direction]);
 }
