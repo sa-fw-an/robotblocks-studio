@@ -93,10 +93,11 @@ function makeFakeActions(source: ProjectSource, ran: BlockId[]) {
     focusPalettes: () => {
       screen.getByRole('button', { name: 'swim' }).focus();
     },
-    // The editor's own tests check help, cut and duplicate with the real editor.
+    // The editor's own tests check help, cut, duplicate and pull out with the real editor.
     showHelp: () => undefined,
     cutBlocks: () => undefined,
     duplicateBlocks: () => Promise.resolve(undefined),
+    pullOutValue: () => undefined,
   };
 }
 

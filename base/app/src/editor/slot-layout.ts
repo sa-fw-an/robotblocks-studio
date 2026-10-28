@@ -96,10 +96,35 @@ export function layoutSlots(
       name,
       plugged,
       ...box,
+      isWholeBlock: false,
     });
     column.sockets.push({ top: y - corner.blockTop, kind: isRound ? 'round' : 'plain' });
     column.width = Math.max(column.width, size?.width ?? box.boxWidth);
     column.height += Math.max(ROW_HEIGHT, size?.height ?? 0);
   }
   return column;
+}
+
+/** Lays out a plain value block's one slot at `corner`: the block is just its value, with no socket (04 §4.4). */
+export function layoutPlainSlot(
+  parts: LayoutParts,
+  { form, block }: { form: BlockForm; block: ProjectBlock },
+  corner: { left: number; top: number },
+): SlotColumn {
+  const [row] = listSlotRows(form, block);
+  if (row === undefined) throw new Error(`The plain value block ${block.name} has no slot`);
+  const { fullText, boxWidth } = makeValueBox(parts, row, row.definition.type === 'yes-no');
+  const box: SlotBox = {
+    slot: row.slot,
+    index: row.index,
+    x: corner.left,
+    y: corner.top,
+    name: undefined,
+    plugged: undefined,
+    fullText,
+    boxOutline: '',
+    boxWidth,
+    isWholeBlock: true,
+  };
+  return { boxes: [box], sockets: [], width: 0, height: ROW_HEIGHT };
 }

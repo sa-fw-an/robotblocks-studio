@@ -59,12 +59,18 @@ export type EndBlock<Slots extends SlotDefinitions = SlotDefinitions> = BlockBas
 export type ValueBlock<Slots extends SlotDefinitions = SlotDefinitions> = BlockBasics<Slots> & {
   shape: 'value';
   gives: ValueTypeName;
+  // A plain value block: one slot, drawn as the value itself. A typed value dragged out of a slot
+  // of the same type becomes one (04 §4.4, 08 §6.1).
+  plain?: true;
   run(ctx: BlockCtx<Slots>, slots: SlotValues<Slots>): RunResult<Value>;
 };
 
 /** A Yes/No block: a Value that always gives back yes or no (04 §4.4). */
 export type YesNoBlock<Slots extends SlotDefinitions = SlotDefinitions> = BlockBasics<Slots> & {
   shape: 'yes-no';
+  // A plain value block: one slot, drawn as the value itself. A typed value dragged out of a slot
+  // of the same type becomes one (04 §4.4, 08 §6.1).
+  plain?: true;
   run(ctx: BlockCtx<Slots>, slots: SlotValues<Slots>): RunResult<boolean>;
 };
 

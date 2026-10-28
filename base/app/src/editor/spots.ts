@@ -71,7 +71,7 @@ function fitsSlot(search: SpotSearch, slot: SlotDefinition): boolean {
 }
 
 function slotSpotsOf(search: SpotSearch, id: BlockId, form: BlockForm): SlotSpot[] {
-  if (form.isPlaceholder) return [];
+  if (form.isPlaceholder || form.isPlain) return [];
   const spots: SlotSpot[] = [];
   for (const [slot, definition] of Object.entries(form.slots)) {
     if (!fitsSlot(search, definition)) continue;

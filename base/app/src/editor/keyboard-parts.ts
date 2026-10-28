@@ -8,6 +8,7 @@ import { copyToClipboard, deleteBlocks, duplicateBlocks } from './block-actions'
 import type { BlockEditor } from './block-editor';
 import { makeNewBlock } from './block-steps';
 import { makeMoveStep } from './move-step';
+import { pullOutBeside } from './pull-out';
 import type { MovingBlocks } from './moving-blocks';
 import { findSpots } from './spots';
 import { toWorld } from './workspace-view';
@@ -95,6 +96,8 @@ function makeEditorActions(editor: BlockEditor): EditorActions {
       deleteBlocks(editor, block, false);
     },
     duplicateBlocks: (block) => duplicateBlocks(editor, block, false),
+    pullOutValue: (block, slot) =>
+      pullOutBeside(editor.source, editor.registry, { kind: 'slot', block, slot }),
   };
 }
 

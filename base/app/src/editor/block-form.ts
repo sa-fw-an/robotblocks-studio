@@ -19,8 +19,17 @@ export type BlockForm = {
   gives: ValueTypeName | undefined;
   // A block whose plugin is off: it can be moved and deleted, but not edited (05 §9.1).
   isPlaceholder: boolean;
+  // A plain value block, drawn as its one value; nothing plugs into it (04 §4.4).
+  isPlain: boolean;
   belongsInside: readonly string[];
 };
+
+/** Whether a block is a plain value block, drawn as its one value (04 §4.4). */
+export function isPlainBlock(definition: BlockDefinition): boolean {
+  return (
+    (definition.shape === 'value' || definition.shape === 'yes-no') && definition.plain === true
+  );
+}
 
 function givesOf(definition: BlockDefinition): ValueTypeName | undefined {
   if (definition.shape === 'value') return definition.gives;
@@ -42,6 +51,7 @@ function guessPlaceholder(block: ProjectBlock, isInSlot: boolean): BlockForm {
     slots,
     gives: shape === 'value' ? 'anything' : undefined,
     isPlaceholder: true,
+    isPlain: false,
     belongsInside: [],
   };
 }
@@ -60,6 +70,7 @@ export function readBlockForm(
     slots: definition.slots ?? {},
     gives: givesOf(definition),
     isPlaceholder: false,
+    isPlain: isPlainBlock(definition),
     belongsInside: definition.belongsInside ?? [],
   };
 }

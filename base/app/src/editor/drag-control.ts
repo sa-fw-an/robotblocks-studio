@@ -9,6 +9,7 @@ import { makeMoveStep } from './move-step';
 import { listMovingIds, movingTop, projectWithoutMoving } from './moving-blocks';
 import type { MovingBlocks } from './moving-blocks';
 import { glideFromGhost } from './block-glide';
+import { makeResetSlotStep } from './pull-out';
 import { deleteSelection, moveSelection } from './selection-actions';
 import { listSelectedBlocks } from './selection';
 import { findTargetsNear, makeSpotGrid } from './spot-grid';
@@ -130,10 +131,13 @@ function dropSpot(editor: BlockEditor, drag: DragState, point: Position): Spot |
 }
 
 // On the trash or the palette, existing blocks are deleted; new ones are just not added (08 §6.4).
+// A value pulled out of a slot is deleted from it: the slot goes back to its default.
 function dropOnTrash(editor: BlockEditor, drag: DragState): void {
+  const { moving } = drag;
   if (drag.group !== undefined) deleteSelection(editor, drag.group.tops);
-  else if (drag.moving.kind === 'existing') {
-    deleteBlocks(editor, drag.moving.block, drag.moving.justThis);
+  else if (moving.kind === 'existing') deleteBlocks(editor, moving.block, moving.justThis);
+  else if (moving.from !== undefined) {
+    editor.source.apply(makeResetSlotStep(editor.source.read(), editor.registry, moving.from));
   }
 }
 
