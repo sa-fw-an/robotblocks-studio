@@ -2,8 +2,14 @@ import type { Kernel, Registry } from '@rbs/kernel';
 import type { PaletteDefinition } from '@rbs/plugin-api';
 import type { FindText } from './find-text';
 
-/** A palette as the palette bar shows it: its words, its colour name and its blocks' full names, in order (08 §5). */
-export type PaletteLook = { fullName: string; title: string; colorName: string; blocks: string[] };
+/** A palette as the palette bar shows it: its words, colour name, icon name and its blocks' full names, in order (08 §5). */
+export type PaletteLook = {
+  fullName: string;
+  title: string;
+  colorName: string;
+  icon: string | undefined;
+  blocks: string[];
+};
 
 /** One plugin's palettes, under the plugin's title, like Logic (08 §5). */
 export type PaletteGroup = { plugin: string; title: string; palettes: PaletteLook[] };
@@ -36,6 +42,7 @@ function lookAtPalette(
     fullName: `${plugin}.${palette.name}`,
     title: parts.findText(`${plugin}.palettes.${palette.name}`),
     colorName: `${plugin}.${palette.color}`,
+    icon: palette.icon,
     blocks: listBlocksIn(parts, `${plugin}.${palette.name}`),
   };
 }

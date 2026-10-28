@@ -48,7 +48,7 @@ async function loadNamedDrums(api: PluginApi): Promise<void> {
 
 export default definePlugin({
   blocks: [playDrumBlock, setDrumBlock, playEffectBlock, playNoiseBlock, setDrumVolumeBlock],
-  palettes: [{ name: 'drum', color: 'drum' }],
+  palettes: [{ name: 'drum', color: 'drum', icon: 'cylinder' }],
   colors,
   slotTypes: [
     {

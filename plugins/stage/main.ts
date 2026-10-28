@@ -31,7 +31,7 @@ export default definePlugin({
     widthBlock,
     heightBlock,
   ],
-  palettes: [{ name: 'stage', color: 'stage' }],
+  palettes: [{ name: 'stage', color: 'stage', icon: 'stage' }],
   colors,
   valueTypes: [{ name: 'color', toText: colorToText }],
   slotTypes: [

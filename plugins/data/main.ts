@@ -60,8 +60,8 @@ export default definePlugin({
     loadDictionaryBlock,
   ],
   palettes: [
-    { name: 'heap', color: 'heap' },
-    { name: 'dictionary', color: 'dictionary' },
+    { name: 'heap', color: 'heap', icon: 'layers' },
+    { name: 'dictionary', color: 'dictionary', icon: 'book' },
   ],
   colors,
   memory,

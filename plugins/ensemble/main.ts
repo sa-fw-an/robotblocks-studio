@@ -46,7 +46,7 @@ export default definePlugin({
     threadNotesPlayedBlock,
     threadNoteValueBlock,
   ],
-  palettes: [{ name: 'ensemble', color: 'ensemble' }],
+  palettes: [{ name: 'ensemble', color: 'ensemble', icon: 'people' }],
   colors,
   memory,
   messages: ['renamed'],
