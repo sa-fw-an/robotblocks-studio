@@ -48,7 +48,7 @@ export default definePlugin({
     addBuiltInInstruments(sound);
     api.services.provide('sound', sound);
     api.services.provide('sound.render', makeSoundRender(sound));
-    const scope = makeSoundScope();
+    const scope = makeSoundScope(output.threadOutputs);
     api.services.provide('sound.scope', scope);
     const mic = makeMicService(browserMicDevices, api.engine);
     api.services.provide('sound.mic', mic);
@@ -58,6 +58,7 @@ export default definePlugin({
       stopListening();
       scope.dispose();
       mic.close();
+      void mic.stopRecording();
       output.dispose();
     };
   },

@@ -1,12 +1,13 @@
 {
   "title": "Oscilloscope",
-  "description": "See the shape of the sound being heard now, as a moving wave.",
+  "description": "See the shape of each turtle's sound now, as moving waves.",
   "oscilloscope": {
     "label": "oscilloscope",
-    "help": "Click to open the Oscilloscope: the shape of the sound being heard now."
+    "help": "Click to open the Oscilloscope: the shape of each turtle's sound now."
   },
   "zoomIn": "Zoom in",
   "zoomOut": "Zoom out",
   "pause": "Pause",
-  "wave": "The wave of the sound being heard now"
+  "wave": "The wave of turtle {thread}'s sound now",
+  "noSound": "Play the project to see a wave for each turtle that makes a sound."
 }

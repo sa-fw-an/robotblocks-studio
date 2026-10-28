@@ -1,6 +1,6 @@
 {
   "title": "Sampler",
-  "description": "Upload a sound, set the pitch it was recorded at, and play it as an instrument with set instrument.",
+  "description": "Upload or record a sound, set the pitch it was recorded at, and play it as an instrument with set instrument.",
   "sampler": {
     "label": "sampler",
     "slots": {},
@@ -25,11 +25,24 @@
     "playSample": "Play the sound",
     "playPitch": "Play the pitch",
     "noSampler": "This project has no sampler block yet.",
-    "addSampler": "Add a sampler block"
+    "addSampler": "Add a sampler block",
+    "record": "Record",
+    "stopRecording": "Stop",
+    "recording": "Recording… Press Stop to use it as the sample.",
+    "micRefused": "The microphone can't be used. Allow it in the browser, or upload a sound instead."
   },
   "edits": {
     "addSampler": "Add a sampler block",
     "change": "Change the sample",
     "chooseFile": "Choose the sample's sound"
+  },
+  "custom-sample": {
+    "label": "sound file sample",
+    "slots": {
+      "file": "file",
+      "pitch": "pitch",
+      "octave": "octave"
+    },
+    "help": "Plays a sound file as an instrument, recorded at this pitch. Plug it into set instrument."
   }
 }

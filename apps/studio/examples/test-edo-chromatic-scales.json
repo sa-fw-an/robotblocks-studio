@@ -10,8 +10,8 @@
     { "name": "stage", "version": 1 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 },
-    { "name": "media", "version": 1 },
     { "name": "tools", "version": 1 },
+    { "name": "media", "version": 1 },
     { "name": "status", "version": 1 }
   ],
   "settings": {},

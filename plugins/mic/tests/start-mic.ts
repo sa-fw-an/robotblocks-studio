@@ -15,6 +15,8 @@ export function makeFakeMic(isAllowed: boolean, reading: MicReading) {
     },
     read: () => reading,
     close: () => events.push('close'),
+    startRecording: () => Promise.resolve(false),
+    stopRecording: () => Promise.resolve(undefined),
   };
   return { mic, events };
 }

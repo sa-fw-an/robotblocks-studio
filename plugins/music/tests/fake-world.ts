@@ -59,6 +59,7 @@ export function makeFakeSound(): FakeSound {
     hitNow: () => undefined,
     setMasterVolume: (volume, at) => masterVolumes.push({ volume, at }),
     silence: () => undefined,
+    stopInstrument: () => undefined,
   };
 }
 
