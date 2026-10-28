@@ -1,15 +1,16 @@
-import type { BlockId, Position } from '@rbs/plugin-api';
+import type { BlockId, Position, Project } from '@rbs/plugin-api';
 import { markStack } from '@rbs/program';
 import type { BlockEditor } from './block-editor';
 import { makeDeleteStep } from './block-steps';
 import { withoutBlocksBelow } from './moving-blocks';
 import { putInTrash } from './trash';
+import type { TrashItem } from './trash';
 
 // A duplicate appears a little to the right and below the block it copies (08 §8).
 const DUPLICATE_OFFSET = 20;
 
 /** Where a block sits in the world now, from the stack layouts. */
-function findBlockPosition(editor: BlockEditor, block: BlockId): Position {
+export function findBlockPosition(editor: BlockEditor, block: BlockId): Position {
   for (const stack of editor.layoutsFor(editor.source.read())) {
     const box = stack.boxes.find((candidate) => candidate.id === block);
     if (box !== undefined) return { x: stack.x + box.x, y: stack.y + box.y };
@@ -17,19 +18,32 @@ function findBlockPosition(editor: BlockEditor, block: BlockId): Position {
   throw new Error(`Block ${block} is not drawn in any stack`);
 }
 
-/** Deletes a block (and, unless `justThis`, the blocks below it) as one edit step, into the trash (08 §8, §9). */
-export function deleteBlocks(editor: BlockEditor, block: BlockId, justThis: boolean): void {
-  const project = editor.source.read();
-  const deleted = justThis ? withoutBlocksBelow(project, block) : project;
+/** Where a duplicate of blocks that sit at `from` goes (08 §8). */
+export function duplicatePlace(from: Position): Position {
+  return { x: from.x + DUPLICATE_OFFSET, y: from.y + DUPLICATE_OFFSET };
+}
+
+/** What the trash keeps of a block about to be deleted: it with everything below and inside it in `deleted` (08 §9). */
+export function makeTrashItem(editor: BlockEditor, deleted: Project, block: BlockId): TrashItem {
   const ids = new Set<BlockId>();
   markStack(deleted, block, ids);
-  const item = {
-    text: editor.fragments.copy(deleted, block),
+  return {
+    text: editor.fragments.copy(deleted, [block]),
     top: block,
-    blockName: project.blocks[block]?.name ?? '',
+    blockName: deleted.blocks[block]?.name ?? '',
     count: ids.size,
     at: findBlockPosition(editor, block),
   };
+}
+
+/** Deletes a block (and, unless `justThis`, the blocks below it) as one edit step, into the trash (08 §8, §9). */
+export function deleteBlocks(editor: BlockEditor, block: BlockId, justThis: boolean): void {
+  const project = editor.source.read();
+  const item = makeTrashItem(
+    editor,
+    justThis ? withoutBlocksBelow(project, block) : project,
+    block,
+  );
   editor.source.apply(
     makeDeleteStep(project, editor.registry, { kind: 'existing', block, justThis }),
   );
@@ -44,11 +58,9 @@ export async function duplicateBlocks(
 ): Promise<BlockId | undefined> {
   const project = editor.source.read();
   const copied = justThis ? withoutBlocksBelow(project, block) : project;
-  const from = findBlockPosition(editor, block);
-  const at = { x: from.x + DUPLICATE_OFFSET, y: from.y + DUPLICATE_OFFSET };
   const step = await editor.fragments.paste(
-    editor.fragments.copy(copied, block),
-    at,
+    editor.fragments.copy(copied, [block]),
+    duplicatePlace(findBlockPosition(editor, block)),
     'editor.steps.duplicate',
   );
   if (step === undefined) return undefined;
@@ -56,12 +68,16 @@ export async function duplicateBlocks(
   return step.focus[0];
 }
 
-/** Copies a block and the blocks below it to the system clipboard, so it pastes in other tabs too (08 §8). */
-export async function copyToClipboard(editor: BlockEditor, block: BlockId): Promise<void> {
-  const text = editor.fragments.copy(editor.source.read(), block);
+/** Keeps fragment text on the system clipboard, so it pastes in other tabs too (08 §8). */
+export async function putOnClipboard(editor: BlockEditor, text: string): Promise<void> {
   editor.workspace.setState({ clipboard: text });
   // When the browser blocks the system clipboard, the in-app copy just made is used instead (08 §8).
   await navigator.clipboard.writeText(text).catch(() => undefined);
+}
+
+/** Copies a block and the blocks below it to the clipboard. */
+export async function copyToClipboard(editor: BlockEditor, block: BlockId): Promise<void> {
+  await putOnClipboard(editor, editor.fragments.copy(editor.source.read(), [block]));
 }
 
 // The system clipboard first, so a copy from another tab pastes; the in-app copy when it is blocked or holds no blocks.

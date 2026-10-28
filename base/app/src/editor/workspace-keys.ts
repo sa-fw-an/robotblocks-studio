@@ -12,8 +12,8 @@ function viewMiddle(editor: BlockEditor): { x: number; y: number } {
   return toWorld(editor.workspace.getState().camera, middle);
 }
 
-// Escape closes the first open thing; only when nothing is open does it reach the app's Stop key (09 §7.1).
-function hasSomethingOpen(editor: BlockEditor): boolean {
+/** Whether a drag, menu, bubble or picker is open. Escape closes it first; only then does Escape reach the app's Stop key (09 §7.1). */
+export function hasSomethingOpen(editor: BlockEditor): boolean {
   const view = editor.workspace.getState();
   const isOpen = [view.drag, view.menu, view.helpBlock, view.warningBlock].some(
     (open) => open !== undefined,

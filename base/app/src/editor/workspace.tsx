@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 
 import type { BlockId, Position, Project } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import { useKeyboardMove, useWorkspaceTree } from '../access/access-hooks';
+import { useAccess } from '../access/access-provider';
 import { useScreenFrames } from '../screen-frames';
 import type { Spot } from '../spots';
 import { useAnnounceFailures } from './announce-failures';
@@ -12,6 +13,7 @@ import { makeBlockActions } from './block-press';
 import { DragGhost } from './drag-ghost';
 import { OpenMenu } from './menus';
 import { listMovingIds } from './moving-blocks';
+import type { MovingBlocks } from './moving-blocks';
 import { panToBlock } from './pan-zoom';
 import { failureWords } from './run-feedback';
 import { findSpotPoint } from './spot-targets';
@@ -23,7 +25,11 @@ import { openWorkspaceMenu, useWorkspaceGestures } from './use-workspace-gesture
 import { pressWorkspaceKey } from './workspace-keys';
 import { BlockBubble, TrashPanel, WorkspaceButtons, belongsInsideWords } from './workspace-panels';
 import { SaveMyBlockForm } from './my-block-form';
-import type { Camera, DragState } from './workspace-view';
+import { useAnnounceSelection } from './announce-selection';
+import { listSelectedBlocks } from './selection';
+import { SelectionBoxView } from './selection-box';
+import { pressSelectionKey } from './selection-keys';
+import type { Camera, DragState, GroupDrag } from './workspace-view';
 
 type Size = { width: number; height: number };
 
@@ -144,21 +150,35 @@ function useWorkspaceStatus(
     [failed, editor],
   );
   const misplaced = useMemo(() => listMisplacedBlocks(project, editor.registry), [project, editor]);
+  // Only what the drag lifts, never its pointer, so a pointer move redraws no stack.
   const moving = useMemo(
-    () =>
-      drag?.moving.kind === 'existing' ? listMovingIds(project, drag.moving) : new Set<BlockId>(),
-    [project, drag?.moving],
+    () => listDraggedIds(project, drag?.moving, drag?.group),
+    [project, drag?.moving, drag?.group],
   );
+  const selection = useStore(editor.view, (state) => state.selection);
+  const selected = useMemo(() => listSelectedBlocks(project, selection), [project, selection]);
   return useMemo(
     () => ({
       failures,
       misplaced,
       moving,
+      selected,
       warningWords: (box: BlockBox) =>
         belongsInsideWords(editor, project.blocks[box.id]?.name ?? ''),
     }),
-    [failures, misplaced, moving, editor, project],
+    [failures, misplaced, moving, selected, editor, project],
   );
+}
+
+// The blocks a drag lifts, which show faded where they were (08 §6.3).
+function listDraggedIds(
+  project: Project,
+  moving: MovingBlocks | undefined,
+  group: GroupDrag | undefined,
+): ReadonlySet<BlockId> {
+  if (group !== undefined) return listSelectedBlocks(project, group.tops);
+  if (moving?.kind !== 'existing') return new Set<BlockId>();
+  return listMovingIds(project, moving);
 }
 
 // Which stack each block is in, so a glow or a target slot redraws only its own stack (08 §12).
@@ -246,6 +266,7 @@ function WorkspaceOverlays({ editor }: { editor: BlockEditor }) {
       <SaveMyBlockForm editor={editor} />
       <OpenMenu editor={editor} />
       <DragGhost editor={editor} />
+      <SelectionBoxView editor={editor} />
       <SlotPicker editor={editor} />
     </>
   );
@@ -260,8 +281,10 @@ export function Workspace(props: { editor: BlockEditor }) {
   );
   const pressEmptySpace = useWorkspaceGestures(editor);
   const tree = useWorkspaceTree();
+  const access = useAccess().state;
   useHighlightFrames(editor);
   useFocusInView(editor);
+  useAnnounceSelection(editor);
   return (
     <div className="rbs-editor-workspace">
       <div
@@ -277,6 +300,9 @@ export function Workspace(props: { editor: BlockEditor }) {
           openWorkspaceMenu(editor, { x: event.clientX, y: event.clientY });
         }}
         onKeyDown={(event) => {
+          // A selection takes the keys first, except in keyboard move mode, which owns its keys (08 §13.3).
+          const isMoving = access.moveStore.getState().move !== undefined;
+          if (!isMoving && pressSelectionKey(editor, access.announcer, event)) return;
           tree.onKeyDown(event);
           if (!event.defaultPrevented) pressWorkspaceKey(editor, event);
         }}

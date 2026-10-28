@@ -28,7 +28,14 @@ export type DragState = {
   target: SpotTarget | undefined;
   isOverTrash: boolean;
   isTouch: boolean;
+  group: GroupDrag | undefined;
 };
+
+/** Several selected blocks moving together: their tops, and the pressed block's world position (08 §8). */
+export type GroupDrag = { tops: BlockId[]; from: Position };
+
+/** The selection box being drawn, between two points on the page (08 §8). */
+export type SelectionBox = { from: Position; to: Position };
 
 /** The open block menu, or the workspace menu, at a point on the page (08 §7, §10). */
 type MenuState =
@@ -50,6 +57,9 @@ type WorkspaceView = {
   savingBlock: BlockId | undefined;
   // The last copy as fragment text, for when the browser blocks the system clipboard (08 §8).
   clipboard: string | undefined;
+  // Select mode, from the Select button: a tap selects and a drag on empty space draws a box (08 §8).
+  isSelecting: boolean;
+  selectionBox: SelectionBox | undefined;
 };
 
 export type WorkspaceViewStore = StoreApi<WorkspaceView>;
@@ -65,6 +75,8 @@ export function makeWorkspaceView(): WorkspaceViewStore {
     isTrashOpen: false,
     savingBlock: undefined,
     clipboard: undefined,
+    isSelecting: false,
+    selectionBox: undefined,
   }));
 }
 

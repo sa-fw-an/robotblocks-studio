@@ -163,12 +163,32 @@ function TrashButton(props: { editor: BlockEditor }) {
   );
 }
 
-/** The square buttons in the workspace corner: trash, Home, zoom out and zoom in (09 §3.3). */
+// Select mode: a tap selects and a drag on empty space draws a box. It is how touch users select (08 §8).
+function SelectButton(props: { editor: BlockEditor }) {
+  const { editor } = props;
+  const isSelecting = useStore(editor.workspace, (state) => state.isSelecting);
+  return (
+    <button
+      type="button"
+      className="rbs-square-button"
+      aria-label={editor.findText('editor.select')}
+      aria-pressed={isSelecting}
+      onClick={() => {
+        editor.workspace.setState({ isSelecting: !isSelecting });
+      }}
+    >
+      <ButtonIcon name="select" />
+    </button>
+  );
+}
+
+/** The square buttons in the workspace corner: select, trash, Home, zoom out and zoom in (08 §8, 09 §3.3). */
 export function WorkspaceButtons(props: { editor: BlockEditor }) {
   const { editor } = props;
   const { findText } = editor;
   return (
     <div className="rbs-workspace-buttons">
+      <SelectButton editor={editor} />
       <TrashButton editor={editor} />
       <SquareButton
         kind="home"

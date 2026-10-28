@@ -70,7 +70,14 @@
     "undid": "تم التراجع: {label}",
     "redid": "تمت الإعادة: {label}",
     "failed": "مشكلة في {block}: {problem}",
-    "cut": "تم قص {block}"
+    "cut": "تم قص {block}",
+    "selectedOne": "تم تحديد كتلة واحدة",
+    "selectedMany": "عدد الكتل المحددة: {count}",
+    "selectionCleared": "أُلغي التحديد",
+    "selectionDeleted": "تم حذف الكتل المحددة",
+    "selectionCut": "تم قص الكتل المحددة",
+    "selectionCopied": "تم نسخ الكتل المحددة",
+    "selectionDuplicated": "تم تكرار الكتل المحددة"
   },
   "window": {
     "languageName": "العربية",
@@ -431,6 +438,7 @@
     "home": "البداية (أظهر الكل)",
     "zoomIn": "تكبير",
     "zoomOut": "تصغير",
+    "select": "تحديد الكتل",
     "blockMenu": "قائمة الكتلة",
     "workspaceMenu": "قائمة مساحة العمل",
     "help": "مساعدة",

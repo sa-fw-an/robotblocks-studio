@@ -9,12 +9,13 @@ import type { BlockBox, SlotBox } from './layout-types';
 /** A slot spot that a drop would fill now. */
 export type SlotTarget = Extract<Spot, { kind: 'slot' }>;
 
-/** What a block shows about the run and the drag, beside its own looks (08 §6.3, §12). */
+/** What a block shows about the run, the drag and the selection, beside its own looks (08 §6.3, §8, §12). */
 type BlockStatus = {
   isRunning: boolean;
   failure: string | undefined;
   isMisplaced: boolean;
   isMoving: boolean;
+  isSelected: boolean;
   // Set only on the block that holds the target slot.
   slotTarget: SlotTarget | undefined;
 };
@@ -31,6 +32,7 @@ function blockClass(status: BlockStatus): string {
   const classes = ['rbs-block'];
   if (status.failure !== undefined) classes.push('is-failed');
   if (status.isMoving) classes.push('is-moving');
+  if (status.isSelected) classes.push('is-selected');
   return classes.join(' ');
 }
 
@@ -82,6 +84,7 @@ export const BlockView = memo(function BlockView(props: BlockViewProps) {
   return (
     <div
       {...useBlockKeyboard(box.id)}
+      aria-selected={props.isSelected}
       aria-describedby={describedBy(id, props)}
       data-block={box.id}
       className={blockClass(props)}
