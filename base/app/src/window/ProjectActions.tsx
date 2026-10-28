@@ -62,6 +62,18 @@ function listPluginActions(props: ProjectActionsProps, openDialog: (dialog: Open
   return actions;
 }
 
+// A plugin's own actions, like "Start the guided tour". Settings closes first, so what the action shows is in view.
+function listSettingsActions(props: ProjectActionsProps): ProjectAction[] {
+  const { kernel } = props.exportParts;
+  return [...kernel.registry.settingsActions].map(([fullName, action]) => ({
+    words: props.findText(action.label),
+    act: () => {
+      props.closeSettings();
+      action.act(kernel.apiFor(fullName.slice(0, fullName.indexOf('.'))));
+    },
+  }));
+}
+
 function listActions(props: ProjectActionsProps, openDialog: (dialog: OpenDialog) => void) {
   const { storage, findText, closeSettings } = props;
   const opens = (dialog: OpenDialog) => () => {
@@ -92,6 +104,7 @@ function listActions(props: ProjectActionsProps, openDialog: (dialog: OpenDialog
     { words: findText('window.project.savePreset'), act: opens('savePreset') },
     { words: findText('window.project.openPreset'), act: opens('openPreset') },
     { words: findText('window.project.shortcuts'), act: opens('shortcuts') },
+    ...listSettingsActions(props),
   ];
 }
 
@@ -208,7 +221,7 @@ function ProjectDialog(props: ProjectDialogProps) {
   );
 }
 
-/** New project, My projects, Examples, Save to a file, Plugins and presets, and Keyboard shortcuts: the Project section of Settings (09 §5, §7.1, §12). */
+/** New project, My projects, Examples, Save to a file, Plugins and presets, Keyboard shortcuts and the plugins' actions: the Project section of Settings (09 §5, §7.1, §12). */
 export function ProjectActions(props: ProjectActionsProps): ReactNode {
   const [dialog, setDialog] = useState<OpenDialog>();
   return (

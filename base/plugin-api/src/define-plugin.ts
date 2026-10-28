@@ -8,6 +8,7 @@ import type { PieceDefinition } from './pieces';
 import type { Project } from './project';
 import type { RunHooks } from './run-hooks';
 import type { SettingDefinition } from './settings';
+import type { SettingsActionDefinition } from './settings-actions';
 import type { SlotTypeDefinition } from './slots';
 import type { ToolDefinition } from './tools';
 import type { ValueTypeDefinition } from './values';
@@ -40,6 +41,7 @@ export type PluginContents = {
   tools?: ToolDefinition[];
   exporters?: ExporterDefinition[];
   settings?: SettingDefinition[];
+  settingsActions?: SettingsActionDefinition[];
   run?: RunHooks;
   /** Runs once when the plugin is switched on: provide services, listen to messages (03 §4.3). */
   start?(api: PluginApi): void | Promise<void>;
