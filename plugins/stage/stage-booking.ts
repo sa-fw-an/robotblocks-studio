@@ -1,4 +1,5 @@
 import type { PlainValue, PluginApi } from '@rbs/plugin-api';
+import { colorToRgb } from './color-formula';
 import { readColor } from './color-reading';
 import type {
   StageBookingName,
@@ -84,6 +85,7 @@ function makeSharedPart(api: PluginApi, stage: Stage, book: Book): StageService 
     },
     edges: () => edgesAround(runningPart(api, stage).middle),
     readColor,
+    colorToRgb,
   };
 }
 
