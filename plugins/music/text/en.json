@@ -997,5 +997,20 @@
       "octave": "octave",
       "augmented-8": "augmented 8"
     }
+  },
+  "fixed-pitch": {
+    "label": "pitch",
+    "slots": { "value": "pitch" },
+    "help": "A pitch, like sol 4. Put it in a slot that takes a pitch."
+  },
+  "fixed-note-value": {
+    "label": "note value",
+    "slots": { "value": "note value" },
+    "help": "A note value, like 1/4 for a quarter note."
+  },
+  "fixed-instrument": {
+    "label": "instrument",
+    "slots": { "value": "instrument" },
+    "help": "An instrument, like piano."
   }
 }

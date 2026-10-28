@@ -100,6 +100,9 @@ import setInstrumentVolumeBlock from './blocks/set-instrument-volume';
 import setPanBlock from './blocks/set-pan';
 import volumeBlock from './blocks/volume';
 import instrumentVolumeBlock from './blocks/instrument-volume';
+import fixedPitchBlock from './blocks/fixed-pitch';
+import fixedNoteValueBlock from './blocks/fixed-note-value';
+import fixedInstrumentBlock from './blocks/fixed-instrument';
 import colors from './colors';
 import memory from './memory';
 import { makeMusicService } from './music-service';
@@ -112,6 +115,7 @@ import { pitchSlotType, pitchValueType } from './slots/pitch';
 export default definePlugin({
   blocks: [
     noteBlock,
+    fixedNoteValueBlock,
     restBlock,
     dotBlock,
     tieBlock,
@@ -125,6 +129,7 @@ export default definePlugin({
     notesPlayedBlock,
     wholeNotesPlayedBlock,
     pitchBlock,
+    fixedPitchBlock,
     pitchNumberBlock,
     hertzBlock,
     stepPitchBlock,
@@ -170,6 +175,7 @@ export default definePlugin({
     measureScalarBlock,
     temperamentLengthBlock,
     setInstrumentBlock,
+    fixedInstrumentBlock,
     vibratoBlock,
     staccatoBlock,
     slurBlock,
