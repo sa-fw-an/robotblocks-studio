@@ -126,6 +126,12 @@ const ART_RULES: Record<string, BlockRule> = {
   shade: { name: 'turtle.shade', isValue: true },
   grey: { name: 'turtle.grey', isValue: true },
   pensize: { name: 'turtle.pen-size', isValue: true },
+  getred: { name: 'turtle.pen-red', isValue: true },
+  getgreen: { name: 'turtle.pen-green', isValue: true },
+  getblue: { name: 'turtle.pen-blue', isValue: true },
+  // v3's white and black set the shade, as their macros do (PenBlocks.js).
+  white: { name: 'turtle.set-shade', fixed: { shade: 100 } },
+  black: { name: 'turtle.set-shade', fixed: { shade: 0 } },
   scrollxy: { name: 'stage.scroll', slots: ['x', 'y'] },
   width: { name: 'stage.width', isValue: true },
   height: { name: 'stage.height', isValue: true },
@@ -139,6 +145,14 @@ const ART_RULES: Record<string, BlockRule> = {
 const RHYTHM_AND_PITCH_RULES: Record<string, BlockRule> = {
   newnote: { name: 'music.note', slots: ['value'], mouths: ['do'] },
   rest2: { name: 'music.rest' },
+  // v3's note shortcuts are a rhythm of one note (RhythmBlockPaletteBlocks.js).
+  wholeNote: { name: 'music.rhythm', fixed: { count: 1, value: 1 } },
+  halfNote: { name: 'music.rhythm', fixed: { count: 1, value: '1/2' } },
+  quarterNote: { name: 'music.rhythm', fixed: { count: 1, value: '1/4' } },
+  eighthNote: { name: 'music.rhythm', fixed: { count: 1, value: '1/8' } },
+  sixteenthNote: { name: 'music.rhythm', fixed: { count: 1, value: '1/16' } },
+  thirtysecondNote: { name: 'music.rhythm', fixed: { count: 1, value: '1/32' } },
+  sixtyfourthNote: { name: 'music.rhythm', fixed: { count: 1, value: '1/64' } },
   rhythmicdot2: { name: 'music.dot', slots: ['dots'], mouths: ['do'] },
   rhythmicdot: { name: 'music.dot', mouths: ['do'], fixed: { dots: 1 } },
   tie: { name: 'music.tie', mouths: ['do'] },

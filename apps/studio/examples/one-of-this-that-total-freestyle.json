@@ -84,7 +84,8 @@
       "next": "b68"
     },
     "b155": { "name": "logic.one-of", "slots": { "left": 3, "right": 2 } },
-    "b73": { "name": "v3.pitch", "slots": { "arg1": "do", "arg2": { "block": "b155" } } },
+    "b79o": { "name": "logic.plus", "slots": { "left": "do", "right": { "block": "b155" } } },
+    "b73": { "name": "music.pitch", "slots": { "pitch": { "block": "b79o" } } },
     "b68": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "b73" } },
     "b47": { "name": "logic.repeat", "slots": { "times": 8 }, "inside": { "do": "b49" } },
     "b45": {

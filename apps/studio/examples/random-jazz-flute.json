@@ -74,10 +74,11 @@
     "b15": { "name": "logic.divide", "slots": { "left": 1, "right": { "block": "b21" } } },
     "b42": { "name": "logic.get", "slots": { "name": "pitch" } },
     "b23": { "name": "logic.random", "slots": { "from": 4, "to": 5 } },
-    "b18": {
-      "name": "v3.pitch",
-      "slots": { "arg1": { "block": "b42" }, "arg2": { "block": "b23" } }
+    "b42o": {
+      "name": "logic.plus",
+      "slots": { "left": { "block": "b42" }, "right": { "block": "b23" } }
     },
+    "b18": { "name": "music.pitch", "slots": { "pitch": { "block": "b42o" } } },
     "b14": {
       "name": "music.note",
       "slots": { "value": { "block": "b15" } },
