@@ -1,10 +1,15 @@
 import { addFractions, makeFraction, multiplyFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import { isPowerOfTwoValue, noteHeadsFor } from './note-heads';
-import type { ScoreDrum, ScorePitch, ScoreTuplet, WrittenNote } from './services';
+import type { ScoreChange, ScoreDrum, ScorePitch, ScoreTuplet, WrittenNote } from './services';
 
-/** One note or rest of a part before it is written: what sounds, and for how long in whole notes. */
-export type ScoreEvent = { pitches: ScorePitch[]; drums: ScoreDrum[]; length: Fraction };
+/** One note or rest of a part before it is written: what sounds, for how long in whole notes, and what changed just before it. */
+export type ScoreEvent = {
+  pitches: ScorePitch[];
+  drums: ScoreDrum[];
+  length: Fraction;
+  change?: ScoreChange;
+};
 
 /** The odd part of a length's bottom: 3 for 1/12, 1 for 1/8. More than 1 means the note is in a tuplet. */
 export function tupletSize(length: Fraction): number {
@@ -41,6 +46,7 @@ export function writeEvent(
     length: multiplyFractions(head.length, toReal),
     isTiedToNext: !isRest(event) && index < heads.length - 1,
     ...(tuplet === undefined ? {} : { tuplet }),
+    ...(index === 0 && event.change !== undefined ? { change: event.change } : {}),
   }));
 }
 

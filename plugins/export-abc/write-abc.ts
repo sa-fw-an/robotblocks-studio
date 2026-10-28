@@ -1,5 +1,6 @@
-import type { Score, ScoreKey, ScorePart } from '../score/services';
+import type { Score, ScoreChange, ScoreKey, ScoreMeter, ScorePart } from '../score/services';
 import { measureText, UNIT_BOTTOM } from './abc-notes';
+import type { PartPlace } from './abc-notes';
 
 // The modes ABC names, and the ending each takes after the tonic (v3 abc.js ABC_MODES).
 const MODE_ENDINGS: Record<string, string> = {
@@ -41,14 +42,36 @@ function abcText(text: string): string {
     .replace(/[\r\n]+/g, ' ');
 }
 
+function meterField(meter: ScoreMeter): string {
+  return `[M:${String(meter.beatsPerBar)}/${String(meter.beatValue.bottom)}]`;
+}
+
+// The clef goes with the key, since a key change alone may set the clef back to treble.
+function keyFieldWithClef(key: ScoreKey, clef: ScorePart['clef']): string {
+  return `[K:${keyField(key)} clef=${CLEFS[clef]}]`;
+}
+
+// A change in the middle of a part is written as inline fields just before its note, as v3 does.
+function changeFields(change: ScoreChange, clef: ScorePart['clef']): string {
+  const fields = [
+    change.key === undefined ? '' : keyFieldWithClef(change.key, clef),
+    change.meter === undefined ? '' : meterField(change.meter),
+    change.tempo === undefined ? '' : `[Q:1/4=${String(Math.round(change.tempo))}]`,
+  ];
+  return fields.join('');
+}
+
 function voiceLine(part: ScorePart, index: number): string {
   const name = part.name === '' ? '' : ` name="${abcText(part.name)}"`;
   return `V:${String(index + 1)} clef=${CLEFS[part.clef]}${name}`;
 }
 
 function partBody(part: ScorePart, index: number): string {
-  const meter = `[M:${String(part.meter.beatsPerBar)}/${String(part.meter.beatValue.bottom)}]`;
-  const bars = part.measures.map((measure) => measureText(measure, part.key));
+  const place: PartPlace = {
+    key: part.key,
+    changeFields: (change) => changeFields(change, part.clef),
+  };
+  const bars = part.measures.map((measure) => measureText(measure, place));
   const lines: string[] = [];
   for (let first = 0; first < bars.length; first += BARS_PER_LINE) {
     const isLastLine = first + BARS_PER_LINE >= bars.length;
@@ -56,9 +79,8 @@ function partBody(part: ScorePart, index: number): string {
       `${bars.slice(first, first + BARS_PER_LINE).join(' | ')}${isLastLine ? ' |]' : ' |'}`,
     );
   }
-  // The clef goes with the key too, since a key change alone may set the clef back to treble.
-  const key = `[K:${keyField(part.key)} clef=${CLEFS[part.clef]}]`;
-  return [`[V:${String(index + 1)}] ${meter} ${key}`, ...lines].join('\n');
+  const head = `${meterField(part.meter)} ${keyFieldWithClef(part.key, part.clef)}`;
+  return [`[V:${String(index + 1)}] ${head}`, ...lines].join('\n');
 }
 
 /** Writes a score as ABC text: one voice for each part, each bar ending in a bar line (11 §6.2). */

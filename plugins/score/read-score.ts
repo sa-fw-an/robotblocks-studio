@@ -1,18 +1,13 @@
-import {
-  addFractions,
-  isPlainObject,
-  makeFraction,
-  readFraction,
-  subtractFractions,
-} from '@rbs/plugin-api';
-import type { Fraction, HeadlessRender, PlainObject, Project, SentMessage } from '@rbs/plugin-api';
+import { addFractions, makeFraction, subtractFractions } from '@rbs/plugin-api';
+import type { Fraction, HeadlessRender, PlainObject, Project } from '@rbs/plugin-api';
 import { scoreDrum } from './drum-names';
-import { keyOfStack } from './key-signature';
+import { keyOfSettings, keySignature } from './key-signature';
 import { layOutMeasures } from './measures';
 import { isLess } from './note-heads';
+import type { PlayedChange } from './played-changes';
 import { readPlayedThreads } from './played-notes';
 import type { PlayedNote, PlayedThread } from './played-notes';
-import type { Score, ScoreKey, ScoreMeter, ScorePart, ScorePitch } from './services';
+import type { Score, ScoreChange, ScoreKey, ScoreMeter, ScorePart, ScorePitch } from './services';
 import { spellPitch } from './spell-pitch';
 import type { ScoreEvent } from './tuplets';
 
@@ -27,15 +22,7 @@ function musicSettings(project: Project): PlainObject {
   return project.settings.music ?? {};
 }
 
-// Messages come from the music plugin, so each field is checked before it is used.
-function bpmOf(message: SentMessage): number | undefined {
-  const bpm = isPlainObject(message.data) ? message.data.bpm : undefined;
-  return message.name === 'music.tempoChanged' && typeof bpm === 'number' ? bpm : undefined;
-}
-
-function firstTempo(project: Project, messages: readonly SentMessage[]): number {
-  const bpm = messages.map(bpmOf).find((found) => found !== undefined);
-  if (bpm !== undefined) return bpm;
+function tempoOfSetting(project: Project): number {
   const setting = musicSettings(project).tempo;
   return typeof setting === 'number' ? setting : DEFAULT_TEMPO;
 }
@@ -47,33 +34,61 @@ function meterOfSetting(project: Project): ScoreMeter {
   return { beatsPerBar: Number(beats), beatValue: makeFraction(1, Number(value)) };
 }
 
-// Undefined unless it is this thread's meter change with every field right.
-function meterOfMessage(message: SentMessage, thread: number): ScoreMeter | undefined {
-  const data = message.data;
-  if (message.name !== 'music.meterChanged' || !isPlainObject(data)) return undefined;
-  const { beatsPerBar, beatValue } = data;
-  if (data.thread !== thread || typeof beatsPerBar !== 'number') return undefined;
-  const beat = typeof beatValue === 'string' ? readFraction(beatValue) : undefined;
-  return beat === undefined ? undefined : { beatsPerBar, beatValue: beat };
+/** The key, meter and tempo a part has reached, so a change is written only when it changes something. */
+type PartState = { key: ScoreKey; meter: ScoreMeter; tempo: number };
+
+// Fractions are kept in lowest terms, so the same value has the same top and bottom.
+function isSameMeter(first: ScoreMeter, second: ScoreMeter): boolean {
+  const { beatValue } = first;
+  return (
+    first.beatsPerBar === second.beatsPerBar &&
+    beatValue.top === second.beatValue.top &&
+    beatValue.bottom === second.beatValue.bottom
+  );
 }
 
-function meterOfThread(project: Project, messages: readonly SentMessage[], thread: number) {
-  const meters = messages.map((message) => meterOfMessage(message, thread));
-  const meter = meters.find((found) => found !== undefined);
-  return meter ?? meterOfSetting(project);
+function isSameKey(first: ScoreKey, second: ScoreKey): boolean {
+  const { tonic } = first;
+  return (
+    first.mode === second.mode &&
+    tonic.step === second.tonic.step &&
+    tonic.alter === second.tonic.alter
+  );
+}
+
+// Moves the state on, and gives back only what really changed, or nothing.
+function writtenChange(state: PartState, played: PlayedChange): ScoreChange | undefined {
+  const key =
+    played.key === undefined ? undefined : keySignature(played.key.tonic, played.key.mode);
+  const change: ScoreChange = {};
+  if (key !== undefined && !isSameKey(key, state.key)) change.key = key;
+  if (played.meter !== undefined && !isSameMeter(played.meter, state.meter)) {
+    change.meter = played.meter;
+  }
+  if (played.tempo !== undefined && played.tempo !== state.tempo) change.tempo = played.tempo;
+  Object.assign(state, change);
+  return Object.keys(change).length === 0 ? undefined : change;
 }
 
 // A gap before a note is a rest; notes are taken in the order they were played.
-function eventsOf(notes: readonly PlayedNote[], content: (note: PlayedNote) => ScoreEvent) {
+function eventsOf(
+  notes: readonly PlayedNote[],
+  start: PartState,
+  content: (note: PlayedNote) => Omit<ScoreEvent, 'change'>,
+) {
   const events: ScoreEvent[] = [];
+  const state = { ...start };
   let position: Fraction = makeFraction(0, 1);
-  for (const note of notes) {
+  notes.forEach((note, index) => {
     if (isLess(position, note.start)) {
       events.push({ pitches: [], drums: [], length: subtractFractions(note.start, position) });
     }
-    events.push(content(note));
+    // The first note's change is the part's start, written in its head.
+    const change =
+      index === 0 || note.change === undefined ? undefined : writtenChange(state, note.change);
+    events.push(change === undefined ? content(note) : { ...content(note), change });
     position = addFractions(note.start, note.value);
-  }
+  });
   return events;
 }
 
@@ -82,46 +97,63 @@ function clefOf(pitches: readonly ScorePitch[]): ScorePart['clef'] {
   return Math.round(octaves / pitches.length) <= HIGHEST_BASS_OCTAVE ? 'bass' : 'treble';
 }
 
-type PartFrame = { name: string; key: ScoreKey; meter: ScoreMeter; a4: number };
+type PartFrame = { name: string; start: PartState; a4: number };
 
 function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart | undefined {
-  const spelling = { a4: frame.a4, isFlat: frame.key.fifths < 0 };
-  const events = eventsOf(thread.notes, (note) => ({
+  const { key, meter } = frame.start;
+  const spelling = { a4: frame.a4, isFlat: key.fifths < 0 };
+  const events = eventsOf(thread.notes, frame.start, (note) => ({
     pitches: note.pitches.flatMap((pitch) => spellPitch(pitch, spelling) ?? []),
     drums: [],
     length: note.value,
   }));
   const pitches = events.flatMap((event) => event.pitches);
   if (pitches.length === 0) return undefined;
-  const { name, key, meter } = frame;
-  return { name, clef: clefOf(pitches), key, meter, measures: layOutMeasures(events, meter) };
+  const clef = clefOf(pitches);
+  return { name: frame.name, clef, key, meter, measures: layOutMeasures(events, meter) };
 }
 
 function drumPart(thread: PlayedThread, frame: PartFrame): ScorePart | undefined {
   if (thread.notes.every((note) => note.drums.length === 0)) return undefined;
-  const events = eventsOf(thread.notes, (note) => ({
+  const events = eventsOf(thread.notes, frame.start, (note) => ({
     pitches: [],
     drums: note.drums.map(scoreDrum),
     length: note.value,
   }));
-  const { name, key, meter } = frame;
-  return { name, clef: 'percussion', key, meter, measures: layOutMeasures(events, meter) };
+  const { key, meter } = frame.start;
+  return {
+    name: frame.name,
+    clef: 'percussion',
+    key,
+    meter,
+    measures: layOutMeasures(events, meter),
+  };
+}
+
+// A part starts with what its thread set before its first note, else the project's settings.
+function startOf(project: Project, thread: PlayedThread, tempo: number): PartState {
+  const first = thread.notes[0]?.change;
+  const key = first?.key;
+  return {
+    key: key === undefined ? keyOfSettings(project) : keySignature(key.tonic, key.mode),
+    meter: first?.meter ?? meterOfSetting(project),
+    tempo: first?.tempo ?? tempo,
+  };
 }
 
 /** Reads a render as a score: a part for each thread's pitches and one for its drums, in the order threads started. */
 export function readScore(project: Project, render: HeadlessRender): Score {
   const a4Setting = musicSettings(project).a4;
   const a4 = typeof a4Setting === 'number' ? a4Setting : DEFAULT_A4;
-  const parts = readPlayedThreads(render).flatMap((thread) => {
-    const frame: PartFrame = {
-      name: thread.name,
-      key: keyOfStack(project, thread.stack),
-      meter: meterOfThread(project, render.messages, thread.thread),
-      a4,
-    };
+  const threads = readPlayedThreads(render);
+  const starts = threads.map((thread) => startOf(project, thread, tempoOfSetting(project)));
+  const parts = threads.flatMap((thread, index) => {
+    const start = starts[index] ?? startOf(project, thread, tempoOfSetting(project));
+    const frame: PartFrame = { name: thread.name, start, a4 };
     return [pitchedPart(thread, frame), drumPart(thread, frame)].filter(
       (part) => part !== undefined,
     );
   });
-  return { title: project.title, tempo: firstTempo(project, render.messages), parts };
+  // The score's tempo is the one its first part starts at, written once at the top.
+  return { title: project.title, tempo: starts[0]?.tempo ?? tempoOfSetting(project), parts };
 }

@@ -13,6 +13,9 @@ export type ScoreTuplet = {
   place: 'first' | 'middle' | 'last' | 'only';
 };
 
+/** A key, meter or tempo change, written just before the note it comes with. A meter change starts a new bar. */
+export type ScoreChange = { key?: ScoreKey; meter?: ScoreMeter; tempo?: number };
+
 /** One note head (or rest) as it is written. A played note that no single note head can show is written as several, tied. */
 export type WrittenNote = {
   // Empty in both lists: a rest.
@@ -25,6 +28,8 @@ export type WrittenNote = {
   length: Fraction;
   isTiedToNext: boolean;
   tuplet?: ScoreTuplet;
+  // Only on the first note head after a change.
+  change?: ScoreChange;
 };
 
 /** One bar of a part. */
@@ -41,6 +46,7 @@ export type ScorePart = {
   // The thread's name, from its Start block; empty when it has none.
   name: string;
   clef: 'treble' | 'bass' | 'percussion';
+  // At the start of the part; later changes are on the notes.
   key: ScoreKey;
   meter: ScoreMeter;
   measures: ScoreMeasure[];
