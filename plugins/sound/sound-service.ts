@@ -34,9 +34,10 @@ type SoundEngine = Pick<EngineApi, 'isRendering' | 'record' | 'holdRunUntil'>;
 const FALLBACK: InstrumentSource = { kind: 'synth', synth: FALLBACK_SYNTH, hz: MIDDLE_C_HZ };
 
 // One booking, with run time `at`, once its instrument is known.
-type Sound = Omit<VoiceRequest, 'loudness'> & {
+type Sound = Omit<VoiceRequest, 'loudness' | 'endLoudness'> & {
   channel: string;
   volume: number;
+  endVolume?: number;
   defaultVolume?: number;
 };
 type Untimed<Booking> = Omit<Booking, 'at'>;
@@ -167,12 +168,18 @@ function soundingSeconds(state: SoundState, sound: VoiceSound, length: number): 
 
 // `start` is a clock time.
 function bookAt(state: SoundState, sound: Untimed<Sound>, start: number): void {
-  const { channel, volume, defaultVolume, ...voice } = sound;
+  const { channel, volume, endVolume, defaultVolume, ...voice } = sound;
   const length = Math.max(voice.length, SHORTEST_SECONDS);
   const end = start + soundingSeconds(state, voice.sound, length);
   makeRoom(state, channel, start, end);
-  const loudness = toLoudness(volume, defaultVolume);
-  const id = state.output.startVoice({ ...voice, at: start, length, loudness });
+  const request: VoiceRequest = {
+    ...voice,
+    at: start,
+    length,
+    loudness: toLoudness(volume, defaultVolume),
+  };
+  if (endVolume !== undefined) request.endLoudness = toLoudness(endVolume, defaultVolume);
+  const id = state.output.startVoice(request);
   state.voices.push({ id, channel, start, end });
 }
 

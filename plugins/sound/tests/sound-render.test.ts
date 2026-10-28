@@ -92,6 +92,18 @@ test('"WAV export sounds the same as live play (same bookings)": offline, the bo
   expect(live.events.filter((event) => event.kind === 'start')).toHaveLength(3);
 });
 
+test('a crescendo note swells the same in the render as in live play', async () => {
+  const live = await makeLiveSound();
+  const swelling: NoteBooking = { ...SINE_NOTE, volume: 50, endVolume: 70 };
+  live.sound.play(swelling);
+
+  const booked: Booking[] = [{ name: 'sound.note', runTime: swelling.at, data: swelling }];
+  await makeSoundRender(live.sound).renderOffline(booked, 3, 44100);
+
+  expect(offlineOutputs.at(-1)?.events).toEqual(live.events);
+  expect(live.events[0]).toMatchObject({ endLoudness: 0.7 });
+});
+
 test('the offline render is as long and as fine as asked, in stereo, and gives back both channels', async () => {
   const live = await makeLiveSound();
 

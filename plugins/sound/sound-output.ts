@@ -21,6 +21,8 @@ export type VoiceRequest = {
   at: number;
   length: number;
   loudness: number;
+  // The loudness it reaches by the end of its length, inside a crescendo.
+  endLoudness?: number;
   vibrato?: { depth: number; rateHz: number };
   effects?: SoundEffect[];
   glide?: { fromHz: number; seconds: number };

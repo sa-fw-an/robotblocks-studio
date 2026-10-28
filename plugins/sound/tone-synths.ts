@@ -1,9 +1,10 @@
-import { AMSynth, DuoSynth, FMSynth, Gain, LFO, NoiseSynth, Synth } from 'tone';
+import { AMSynth, DuoSynth, FMSynth, LFO, NoiseSynth, Synth } from 'tone';
 import type { InputNode, ToneAudioNode } from 'tone';
 import type { SynthName } from './services';
 import { RELEASE_SECONDS } from './sound-output';
 import type { VoiceRequest } from './sound-output';
 import { makeVoiceEffects } from './tone-effects';
+import { makeFader } from './tone-voice';
 import type { ToneVoice } from './tone-voice';
 
 // Vibrato depth 100 wobbles the pitch a semitone up and down.
@@ -110,7 +111,8 @@ export function startPitchedVoice(
   output: InputNode,
 ): ToneVoice {
   const effects = makeVoiceEffects(request);
-  const fader = new Gain(1).connect(output);
+  // The loudness is the synth's velocity, so the fader starts at 1.
+  const fader = makeFader(request, 1, output);
   synth.chain(...between, ...effects, fader);
   triggerPitched(synth, request);
   const vibrato = addVibrato(synth, request);
@@ -128,7 +130,7 @@ export function startSynthVoice(
   if (!isNoise(name)) return startPitchedVoice(makePitchedSynth(name), [], request, output);
   const { at, length, loudness } = request;
   const effects = makeVoiceEffects(request);
-  const fader = new Gain(1).connect(output);
+  const fader = makeFader(request, 1, output);
   const noise = makeNoise(name).chain(...effects, fader);
   noise.triggerAttackRelease(length, at, loudness);
   return { parts: [noise, ...effects, fader], fader, silentAt: at + length + RELEASE_SECONDS };
