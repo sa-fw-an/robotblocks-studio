@@ -36,7 +36,7 @@ function typeForValue(slot: SlotDefinition, value: ProjectSlotValue): SlotTypeNa
 }
 
 /** The plain value block that holds a slot's value: one whose only slot has the same type and the same list (04 §4.4). */
-export function findPlainBlock(
+function findPlainBlock(
   registry: BlockRegistry,
   slot: SlotDefinition,
   value: ProjectSlotValue,
