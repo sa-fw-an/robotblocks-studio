@@ -4,6 +4,10 @@
   "palettes": {
     "drum": "الطبول"
   },
+  "templates": {
+    "set-drum": "اضبط الطبل",
+    "note-drum": "نوتة مع طبل"
+  },
   "errors": {
     "unknownDrum": "لا يوجد طبل أو مؤثر صوتي أو ضجيج اسمه '{name}'."
   },
