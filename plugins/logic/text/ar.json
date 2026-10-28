@@ -10,6 +10,9 @@
     "boolean": "نعم/لا",
     "extras": "إضافي"
   },
+  "templates": {
+    "switch": "بدّل"
+  },
   "errors": {
     "noVariable": "لا يوجد متغير اسمه '{name}'.",
     "variableNotNumber": "يجب أن يحمل المتغير '{name}' رقمًا حتى تغيّره.",
