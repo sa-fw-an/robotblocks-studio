@@ -208,15 +208,20 @@ export function placeholder(conversion: Conversion, block: V3Block, isInStack: b
   return { id, nextDock };
 }
 
-/** Turns a v3 block into ours, or into a placeholder. A placeholder's last dock is its next block only in a stack. */
-function convertBlock(conversion: Conversion, block: V3Block, isInStack: boolean): Made {
-  const special = conversion.specials[block.name];
-  if (special !== undefined) return special(conversion, block);
+/** Turns a v3 block into ours by its plain rule, or into a placeholder when it has none or our block can't read its words. */
+export function convertByRule(conversion: Conversion, block: V3Block, isInStack: boolean): Made {
   const rule = BLOCK_RULES[block.name];
   if (rule === undefined || hasWordArgument(conversion, block)) {
     return placeholder(conversion, block, isInStack);
   }
   return applyRule(conversion, block, rule);
+}
+
+/** Turns a v3 block into ours, or into a placeholder. A placeholder's last dock is its next block only in a stack. */
+function convertBlock(conversion: Conversion, block: V3Block, isInStack: boolean): Made {
+  const special = conversion.specials[block.name];
+  if (special !== undefined) return special(conversion, block);
+  return convertByRule(conversion, block, isInStack);
 }
 
 /** Our id for a v3 Value block sitting in a slot. */

@@ -13,6 +13,7 @@
     { "name": "music", "version": 2 },
     { "name": "drums", "version": 1 },
     { "name": "data", "version": 1 },
+    { "name": "ensemble", "version": 1 },
     { "name": "sensors", "version": 1 },
     { "name": "media", "version": 1 }
   ],
@@ -218,7 +219,12 @@
     "b237": { "name": "logic.do", "slots": { "name": ".(short dot)" }, "next": "b252" },
     "b252": { "name": "logic.do", "slots": { "name": "-(long dash)" } },
     "b76": { "name": "logic.action", "slots": { "name": "X" }, "inside": { "do": "b325" } },
-    "b220": { "name": "v3.setDict2", "slots": { "arg1": "delay", "arg2": 3 }, "next": "b217" },
+    "b220n": { "name": "ensemble.name" },
+    "b220": {
+      "name": "data.set",
+      "slots": { "name": { "block": "b220n" }, "key": "delay", "value": 3 },
+      "next": "b217"
+    },
     "b217": {
       "name": "logic.print",
       "slots": {
@@ -226,7 +232,8 @@
       },
       "next": "b216"
     },
-    "b224": { "name": "v3.getDict2", "slots": { "arg1": "delay" } },
+    "b224n": { "name": "ensemble.name" },
+    "b224": { "name": "data.get", "slots": { "name": { "block": "b224n" }, "key": "delay" } },
     "b216": { "name": "logic.wait", "slots": { "seconds": { "block": "b224" } } },
     "b85": {
       "name": "logic.action",

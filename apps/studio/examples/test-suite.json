@@ -198,7 +198,7 @@
     "b90": { "name": "turtle.set-hue", "slots": { "hue": 0 }, "next": "b94" },
     "b94": { "name": "turtle.forward", "slots": { "steps": 100 }, "next": "b96" },
     "b96": { "name": "turtle.back", "slots": { "steps": 50 }, "next": "b110" },
-    "b98": { "name": "v3.getred", "slots": { "value": 100 } },
+    "b98": { "name": "turtle.pen-red" },
     "b110": {
       "name": "logic.do",
       "slots": { "name": "compare test", "inputs": [{ "block": "b98" }, 100] },

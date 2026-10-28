@@ -10,7 +10,9 @@
     { "name": "stage", "version": 1 },
     { "name": "sound", "version": 1 },
     { "name": "music", "version": 2 },
-    { "name": "media", "version": 1 }
+    { "name": "media", "version": 1 },
+    { "name": "tools", "version": 1 },
+    { "name": "status", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -109,6 +111,6 @@
     "b90": { "name": "music.current-pitch" },
     "b89": { "name": "music.pitch-as", "slots": { "pitch": { "block": "b90" }, "as": "hertz" } },
     "b88": { "name": "logic.print", "slots": { "value": { "block": "b89" } } },
-    "b83": { "name": "v3.status", "inside": { "mouth1": "b85" } }
+    "b83": { "name": "status.status", "inside": { "do": "b85" } }
   }
 }

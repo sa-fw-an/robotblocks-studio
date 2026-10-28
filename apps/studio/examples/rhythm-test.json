@@ -10,7 +10,9 @@
     { "name": "stage", "version": 1 },
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "tools", "version": 1 },
+    { "name": "status", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -522,6 +524,6 @@
     "b614": { "name": "music.bar-count" },
     "b613": { "name": "logic.print", "slots": { "value": { "block": "b614" } }, "next": "b618" },
     "b618": { "name": "logic.print", "slots": { "value": "Music Blocks" } },
-    "b611": { "name": "v3.status", "inside": { "mouth1": "b615" } }
+    "b611": { "name": "status.status", "inside": { "do": "b615" } }
   }
 }

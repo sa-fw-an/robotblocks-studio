@@ -189,6 +189,21 @@ function noteInMilliseconds(conversion: Conversion, block: V3Block): Made {
   return { id: ourId(block), nextDock };
 }
 
+// v3's white and black in set colour make the pen white or black, as a colour our set colour reads.
+const PEN_COLORS: Record<string, Plain> = {
+  white: { hue: 0, shade: 100, grey: 0 },
+  black: { hue: 0, shade: 0, grey: 0 },
+};
+
+function setColor(conversion: Conversion, block: V3Block): Made {
+  const [colorDock = null, nextDock = null] = docksOf(block);
+  const color = PEN_COLORS[findBlock(conversion, colorDock)?.name ?? ''];
+  const hueRule = BLOCK_RULES.setcolor ?? { name: 'turtle.set-hue' };
+  if (color === undefined) return applyRule(conversion, block, hueRule);
+  addBlock(conversion, ourId(block), { name: 'turtle.set-color', slots: { color } });
+  return { id: ourId(block), nextDock };
+}
+
 /** The sensors, media, stage and pen blocks that need more than a plain rule, by v3 name. */
 export const SENSORS_MEDIA_SPECIALS: Readonly<Record<string, SpecialRule>> = {
   turtleshell: withPicture('media.costume', ['size', 'picture']),
@@ -199,4 +214,5 @@ export const SENSORS_MEDIA_SPECIALS: Readonly<Record<string, SpecialRule>> = {
   endfill: endFill,
   print,
   osctime: noteInMilliseconds,
+  setcolor: setColor,
 };

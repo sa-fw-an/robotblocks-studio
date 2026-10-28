@@ -10,7 +10,9 @@
     { "name": "stage", "version": 1 },
     { "name": "turtle", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "tools", "version": 1 },
+    { "name": "phrase-maker", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -123,7 +125,7 @@
     "b189": { "name": "music.rhythm", "slots": { "value": "1/2", "count": 1 }, "next": "b195" },
     "b195": { "name": "music.rhythm", "slots": { "value": "1/4", "count": 1 }, "next": "b192" },
     "b192": { "name": "music.rhythm", "slots": { "value": "1/2", "count": 1 } },
-    "b15": { "name": "v3.matrix", "inside": { "mouth1": "b16" } },
+    "b15": { "name": "phrase-maker.phrase-maker", "inside": { "do": "b16" } },
     "b45": { "name": "music.pitch", "slots": { "pitch": { "name": "mi", "octave": 4 } } },
     "b40": {
       "name": "music.note",

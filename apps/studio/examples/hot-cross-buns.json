@@ -8,7 +8,9 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "tools", "version": 1 },
+    { "name": "phrase-maker", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -121,7 +123,7 @@
       "next": "b69"
     },
     "b69": { "name": "music.rhythm", "slots": { "value": "1/8", "count": 8 } },
-    "b62": { "name": "v3.matrix", "inside": { "mouth1": "b63" } },
+    "b62": { "name": "phrase-maker.phrase-maker", "inside": { "do": "b63" } },
     "b76": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 5 } } },
     "b74": {
       "name": "music.note",

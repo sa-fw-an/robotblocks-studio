@@ -9,7 +9,7 @@
     "file": "12-keys-circles-and-nth.json",
     "title": "12 Keys Circles and Nth",
     "from": "examples/12-Keys-Circles-and-Nth.html",
-    "unsupported": ["setkey2"]
+    "unsupported": []
   },
   {
     "file": "2-spelling-systems-for-scale-degree.json",
@@ -274,13 +274,13 @@
     "file": "holly-jolly-christmas.json",
     "title": "Holly Jolly Christmas",
     "from": "examples/Holly-Jolly-Christmas.html",
-    "unsupported": ["matrix"]
+    "unsupported": []
   },
   {
     "file": "hot-cross-buns.json",
     "title": "Hot Cross Buns",
     "from": "examples/Hot-Cross-Buns.html",
-    "unsupported": ["matrix"]
+    "unsupported": []
   },
   {
     "file": "hot-cross-buns-first-form-discovery-start.json",
@@ -329,7 +329,7 @@
     "file": "la-bamba.json",
     "title": "La bamba",
     "from": "examples/la-bamba.html",
-    "unsupported": ["halfNote", "matrix", "pitch", "quarterNote", "savelilypond"]
+    "unsupported": ["savelilypond"]
   },
   {
     "file": "linus-and-lucy.json",
@@ -365,7 +365,7 @@
     "file": "morse-code-rhythms.json",
     "title": "Morse code rhythms",
     "from": "examples/Morse-code-rhythms.html",
-    "unsupported": ["getDict2", "setDict2"]
+    "unsupported": []
   },
   {
     "file": "mouse-color-twinkle-twinkle.json",
@@ -389,13 +389,13 @@
     "file": "musical-dimensions.json",
     "title": "Musical dimensions",
     "from": "examples/musical-dimensions.html",
-    "unsupported": ["listen"]
+    "unsupported": []
   },
   {
     "file": "musical-mastermind.json",
     "title": "Musical mastermind",
     "from": "examples/musical-mastermind.html",
-    "unsupported": ["random"]
+    "unsupported": []
   },
   {
     "file": "musical-tree.json",
@@ -437,14 +437,9 @@
     "file": "one-of-this-that-total-freestyle.json",
     "title": "One of This That Total Freestyle",
     "from": "examples/One-of-This-That-Total-Freestyle.html",
-    "unsupported": ["pitch"]
+    "unsupported": []
   },
-  {
-    "file": "pi.json",
-    "title": "Pi",
-    "from": "examples/pi.tb",
-    "unsupported": ["loadFile", "loadHeap"]
-  },
+  { "file": "pi.json", "title": "Pi", "from": "examples/pi.tb", "unsupported": [] },
   {
     "file": "polygons.json",
     "title": "Polygons",
@@ -469,12 +464,7 @@
     "from": "examples/quiz-game.html",
     "unsupported": []
   },
-  {
-    "file": "racko.json",
-    "title": "Racko",
-    "from": "examples/Racko.html",
-    "unsupported": ["getDict2", "pitch", "setDict2"]
-  },
+  { "file": "racko.json", "title": "Racko", "from": "examples/Racko.html", "unsupported": [] },
   {
     "file": "rainbowconnection.json",
     "title": "RainbowConnection",
@@ -485,7 +475,7 @@
     "file": "random-jazz-flute.json",
     "title": "Random jazz flute",
     "from": "examples/random-jazz-flute.html",
-    "unsupported": ["pitch"]
+    "unsupported": []
   },
   {
     "file": "record-player.json",
@@ -503,7 +493,7 @@
     "file": "rhythm-test.json",
     "title": "Rhythm test",
     "from": "examples/rhythm-test.html",
-    "unsupported": ["status"]
+    "unsupported": []
   },
   {
     "file": "rock-paper-scissors.json",
@@ -515,7 +505,7 @@
     "file": "romanian-folk-song.json",
     "title": "Romanian folk song",
     "from": "examples/Romanian-folk-song.html",
-    "unsupported": ["eighthNote", "sixteenthNote"]
+    "unsupported": []
   },
   {
     "file": "row-row-row-your-boat.json",
@@ -539,19 +529,14 @@
     "file": "scale-degree-improv.json",
     "title": "Scale Degree Improv",
     "from": "examples/Scale-Degree-Improv.html",
-    "unsupported": ["plus"]
+    "unsupported": []
   },
-  {
-    "file": "scales.json",
-    "title": "Scales",
-    "from": "examples/scales.html",
-    "unsupported": ["setkey2"]
-  },
+  { "file": "scales.json", "title": "Scales", "from": "examples/scales.html", "unsupported": [] },
   {
     "file": "scales-with-fifths.json",
     "title": "Scales with fifths",
     "from": "examples/scales-with-fifths.html",
-    "unsupported": ["setkey2"]
+    "unsupported": []
   },
   {
     "file": "shlomit.json",
@@ -575,7 +560,7 @@
     "file": "silly-canons.json",
     "title": "Silly canons",
     "from": "examples/silly-canons.html",
-    "unsupported": ["listen"]
+    "unsupported": []
   },
   {
     "file": "simple-crab-canon.json",
@@ -619,13 +604,13 @@
     "file": "test-edo-chromatic-scales.json",
     "title": "Test EDO chromatic scales",
     "from": "examples/test-EDO-chromatic-scales.html",
-    "unsupported": ["status"]
+    "unsupported": []
   },
   {
     "file": "test-suite.json",
     "title": "Test suite",
     "from": "examples/test-suite.html",
-    "unsupported": ["getred", "notecounter"]
+    "unsupported": ["notecounter"]
   },
   {
     "file": "tonality-square.json",
@@ -633,12 +618,7 @@
     "from": "examples/tonality-square.html",
     "unsupported": []
   },
-  {
-    "file": "triads.json",
-    "title": "Triads",
-    "from": "examples/triads.html",
-    "unsupported": ["status"]
-  },
+  { "file": "triads.json", "title": "Triads", "from": "examples/triads.html", "unsupported": [] },
   {
     "file": "turtle-a.json",
     "title": "Turtle Blocks: A",
@@ -817,7 +797,7 @@
     "file": "turtle-card-27.json",
     "title": "Turtle Blocks: Card 27",
     "from": "TurtleDocs/examples/card-27.tb",
-    "unsupported": ["white"]
+    "unsupported": []
   },
   {
     "file": "turtle-card-28.json",
@@ -1309,7 +1289,7 @@
     "file": "turtle-graphics-random-fill.json",
     "title": "Turtle Blocks: Graphics random fill",
     "from": "TurtleDocs/examples/graphics-random-fill.html",
-    "unsupported": ["random"]
+    "unsupported": []
   },
   {
     "file": "turtle-graphics-random-squares.json",
@@ -1465,7 +1445,7 @@
     "file": "ut-queant-laxis.json",
     "title": "Ut queant laxis",
     "from": "examples/ut-queant-laxis.html",
-    "unsupported": ["status"]
+    "unsupported": []
   },
   {
     "file": "virtual-whiteboard.json",

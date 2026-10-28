@@ -1,6 +1,7 @@
 import {
   addBlock,
   applyRule,
+  convertByRule,
   convertChain,
   docksOf,
   findBlock,
@@ -9,9 +10,11 @@ import {
   slotValue,
 } from './conversion.ts';
 import type { Conversion, Made, OurBlock, SpecialRule } from './conversion.ts';
-import { convertPitch, readPitchPair } from './pitch-blocks.ts';
+import { convertPitch, randomPitchName, readPitchPair } from './pitch-blocks.ts';
 import { connectBlocks, makeBlock } from './program-blocks.ts';
 import type { Plain, V3Block } from './read-v3-file.ts';
+import { DATA_SPECIALS } from './data-blocks.ts';
+import { fixedText } from './fixed-text.ts';
 import { addEventStack, listenToTurtle, SENSORS_MEDIA_SPECIALS } from './sensors-media-blocks.ts';
 import { BLOCK_RULES } from './v3-block-table.ts';
 import { asText, isLiteral, readLiteral } from './v3-literals.ts';
@@ -136,12 +139,13 @@ function callWithInputs(blockName: string, hasNameDock: boolean, isValue: boolea
 }
 
 // v3's "on event do action" becomes a "when I receive" stack that does the action (11 §7.1).
+// An event named after the turtle, like its name and "-click", is known in a start stack that names it.
 function listen(conversion: Conversion, block: V3Block): Made {
   const turtleEvent = listenToTurtle(conversion, block);
   if (turtleEvent !== undefined) return turtleEvent;
   const [eventDock = null, actionDock = null, nextDock = null] = docksOf(block);
-  const event = literalText(conversion, eventDock);
-  const action = literalText(conversion, actionDock);
+  const event = fixedText(conversion, eventDock);
+  const action = fixedText(conversion, actionDock);
   if (event === undefined || action === undefined) return placeholder(conversion, block, true);
   const hasSame = Object.values(conversion.blocks).some(
     (made) =>
@@ -228,13 +232,18 @@ function repeat(conversion: Conversion, block: V3Block): Made {
   return made;
 }
 
-// Our key slot is a list of keys, so only a key v3 names outright fits it.
+// A key worked out while running, like a number-to-pitch, is read as its pitch's letter name, like B♭.
 function setKey(conversion: Conversion, block: V3Block): Made {
-  const keyBlock = findBlock(conversion, docksOf(block)[0] ?? null);
-  const isNamed = keyBlock === undefined || isLiteral(keyBlock.name);
-  const rule = BLOCK_RULES.setkey2;
-  if (!isNamed || rule === undefined) return placeholder(conversion, block, true);
-  return applyRule(conversion, block, rule);
+  const made = applyRule(conversion, block, BLOCK_RULES.setkey2 ?? { name: 'music.set-key' });
+  const slots = conversion.blocks[ourId(block)]?.slots;
+  const key = slots?.key;
+  if (slots === undefined || typeof key !== 'object' || key === null) return made;
+  addBlock(conversion, ourId(block, 'k'), {
+    name: 'music.pitch-as',
+    slots: { pitch: key, as: 'alphabet' },
+  });
+  slots.key = { block: ourId(block, 'k') };
+  return made;
 }
 
 // Inside a pitch, v3's plus joins a scale degree and an accidental, like 1♮; our pitch can't read that.
@@ -272,5 +281,8 @@ export const SPECIAL_RULES: Readonly<Record<string, SpecialRule>> = {
   dockblock: connectBlocks,
   plus,
   plus2: plus,
+  random: (conversion, block) =>
+    randomPitchName(conversion, block) ?? convertByRule(conversion, block, false),
   ...SENSORS_MEDIA_SPECIALS,
+  ...DATA_SPECIALS,
 };

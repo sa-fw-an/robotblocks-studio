@@ -27,9 +27,13 @@
     "b41": { "name": "logic.get", "slots": { "name": "box2" } },
     "b38": { "name": "music.number-to-pitch", "slots": { "number": { "block": "b41" } } },
     "b20": {
-      "name": "v3.setkey2",
-      "slots": { "arg1": { "block": "b38" }, "arg2": "major" },
+      "name": "music.set-key",
+      "slots": { "key": { "block": "b20k" }, "mode": "major" },
       "next": "b50"
+    },
+    "b20k": {
+      "name": "music.pitch-as",
+      "slots": { "pitch": { "block": "b38" }, "as": "alphabet" }
     },
     "b51": { "name": "music.key" },
     "b59": { "name": "music.current-mode" },
