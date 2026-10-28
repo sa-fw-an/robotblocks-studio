@@ -154,3 +154,15 @@ test('tuned instruments leave out sounds with no pitch of their own: drum record
   sound.registerInstrument('other.harp', { kind: 'sample', recordings: [] });
   expect(sound.listTunedInstruments()).toEqual([TONE.instrument, 'other.harp']);
 });
+
+test('a crescendo note books the loudness it starts at and the loudness it ends at', async () => {
+  const { sound, events } = await makeTestSound();
+  sound.play({ ...TONE, volume: 50, endVolume: 60, channel: 'a', hz: 440, at: 0, length: 1 });
+  expect(events[0]).toMatchObject({ kind: 'start', loudness: 0.5, endLoudness: 0.6 });
+});
+
+test('a note outside a crescendo books no end loudness', async () => {
+  const { sound, events } = await makeTestSound();
+  sound.play({ ...TONE, channel: 'a', hz: 440, at: 0, length: 1 });
+  expect(events[0]).not.toHaveProperty('endLoudness');
+});

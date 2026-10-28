@@ -74,6 +74,8 @@ export type NoteBooking = {
   length: number;
   // 0 to 100, the same numbers the volume blocks use.
   volume: number;
+  // Inside a crescendo, the note swells (or fades) from `volume` to this over its length, as in v3.
+  endVolume?: number;
   // `depth` is 0 to 100; `rateHz` is how many wobbles a second.
   vibrato?: { depth: number; rateHz: number };
   // `depth` and `amount` are 0 to 100. Effects apply in this order.

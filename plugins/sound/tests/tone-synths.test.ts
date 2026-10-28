@@ -25,6 +25,16 @@ const heard = vi.hoisted(() => ({
   noiseOptions: [] as unknown[],
 }));
 
+// A stand-in gain knob that writes down each change asked of it.
+const logGain = vi.hoisted(() => (name: string) => ({
+  setValueAtTime: (value: number, time: number) => {
+    heard.calls.push(`${name} gain ${String(value)} at ${String(time)}`);
+  },
+  linearRampToValueAtTime: (value: number, time: number) => {
+    heard.calls.push(`${name} gain ramps to ${String(value)} by ${String(time)}`);
+  },
+}));
+
 vi.mock('tone', () => {
   function standIn(name: string) {
     return class {
@@ -33,6 +43,7 @@ vi.mock('tone', () => {
           heard.calls.push(`${name} slides to ${String(hz)} by ${String(time)}`);
         },
       };
+      gain = logGain(name);
       constructor(...args: unknown[]) {
         heard.calls.push(`new ${name} ${JSON.stringify(args)}`);
         if (name === 'NoiseSynth') heard.noiseOptions.push(args[0]);
@@ -103,6 +114,24 @@ test('a gliding note starts at the pitch it slides from, and reaches its own pit
   expect(heard.calls).toEqual(
     expect.arrayContaining(['Synth plays [392,1,2,1]', 'Synth slides to 440 by 2.25']),
   );
+});
+
+test('inside a crescendo the fader ramps over the note, so the voice ends at its end loudness', () => {
+  startSynthVoice('sine', { ...NOTE, loudness: 0.5, endLoudness: 0.75 }, OUTPUT);
+
+  expect(heard.calls).toEqual(
+    expect.arrayContaining([
+      'Synth plays [440,1,2,0.5]',
+      'Gain gain 1 at 2',
+      'Gain gain ramps to 1.5 by 3',
+    ]),
+  );
+});
+
+test('a voice outside a crescendo keeps its fader steady', () => {
+  startSynthVoice('sine', NOTE, OUTPUT);
+
+  expect(heard.calls.some((call) => call.includes('ramps'))).toBe(false);
 });
 
 test('a panned voice plays through a panner after its effects, counting -100 to 100 as -1 to 1', () => {

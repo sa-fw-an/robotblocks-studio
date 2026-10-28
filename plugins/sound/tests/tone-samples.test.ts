@@ -6,6 +6,16 @@ import { startSampleVoice } from '../tone-samples';
 // What the stand-ins for Tone's parts were asked to do, in order.
 const heard = vi.hoisted(() => ({ calls: [] as string[] }));
 
+// A stand-in gain knob that writes down each change asked of it.
+const logGain = vi.hoisted(() => (name: string) => ({
+  setValueAtTime: (value: number, time: number) => {
+    heard.calls.push(`${name} gain ${String(value)} at ${String(time)}`);
+  },
+  linearRampToValueAtTime: (value: number, time: number) => {
+    heard.calls.push(`${name} gain ramps to ${String(value)} by ${String(time)}`);
+  },
+}));
+
 vi.mock('tone', () => {
   function standIn(name: string) {
     return class {
@@ -17,6 +27,7 @@ vi.mock('tone', () => {
           heard.calls.push(`${name} rate slides to ${String(rate)} by ${String(time)}`);
         },
       };
+      gain = logGain(name);
       duration = 2;
       constructor(...args: unknown[]) {
         heard.calls.push(`new ${name} ${JSON.stringify(args)}`);
@@ -98,4 +109,12 @@ test('an unpitched recording plays as recorded, to its end, however short the no
 
   expect(heard.calls.some((call) => call.includes('rate') || call.includes('stops'))).toBe(false);
   expect(voice.silentAt).toBe(3);
+});
+
+test('inside a crescendo a recorded note swells from its loudness to its end loudness', () => {
+  startSampleVoice({ ...NOTE, endLoudness: 0.8 }, RECORDING, OUTPUT);
+
+  expect(heard.calls).toEqual(
+    expect.arrayContaining(['Gain gain 0.5 at 1', 'Gain gain ramps to 0.8 by 1.5']),
+  );
 });
