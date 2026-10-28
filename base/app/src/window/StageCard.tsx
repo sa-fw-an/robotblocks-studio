@@ -5,6 +5,7 @@ import type { PlacedPiece } from './piece-order';
 import { PieceView } from './PieceView';
 import type { PieceParts } from './PieceView';
 import { StageHeader } from './StageHeader';
+import { WORKSPACE_BUTTONS_ROOM } from './stage-card-place';
 import type { CardPlace, StageCardMemory } from './stage-card-place';
 import { useCardMoves } from './use-card-moves';
 import type { PlaceChange } from './use-card-moves';
@@ -23,26 +24,26 @@ const DEFAULT_STAGE_RATIO = 4 / 3;
 type StageCardProps = { pieces: PlacedPiece[]; parts: PieceParts; userSettings: UserSettings };
 
 // The ratio is a CSS variable, so the card and the full-screen letterbox both keep it (09 §4.1).
-type BodyStyle = CSSProperties & { '--rbs-stage-ratio': number };
+// The card's CSS keeps it above the workspace buttons too (09 §3.3).
+type CardStyle = CSSProperties & { '--rbs-stage-ratio': number; '--rbs-buttons-room': string };
 
-function placeStyle(place: CardPlace | undefined): CSSProperties | undefined {
-  if (place === undefined) return undefined;
-  return { left: place.x, top: place.y, width: place.width, insetInlineEnd: 'auto' };
+function cardStyle(ratio: number, place: CardPlace | undefined): CardStyle {
+  const shape = { '--rbs-stage-ratio': ratio, '--rbs-buttons-room': `${WORKSPACE_BUTTONS_ROOM}px` };
+  if (place === undefined) return shape;
+  return { ...shape, left: place.x, top: place.y, width: place.width, insetInlineEnd: 'auto' };
 }
 
 type StageBodyProps = {
   chosen: PlacedPiece;
   tabId: string | undefined;
-  ratio: number;
   isHidden: boolean;
   parts: PieceParts;
 };
 
 // The piece stays on the page while the card is hidden, so its drawing is kept (09 §4.1).
-function StageBody({ chosen, tabId, ratio, isHidden, parts }: StageBodyProps): ReactNode {
-  const style: BodyStyle = { '--rbs-stage-ratio': ratio };
+function StageBody({ chosen, tabId, isHidden, parts }: StageBodyProps): ReactNode {
   return (
-    <div className="rbs-stage-body" style={style} hidden={isHidden}>
+    <div className="rbs-stage-body" hidden={isHidden}>
       <div
         className="rbs-stage-frame"
         data-rbs-target={chosen.fullName}
@@ -116,14 +117,13 @@ function ShownCard(props: ShownCardProps): ReactNode {
       aria-label={parts.findText('window.spaces.stage')}
       data-space
       tabIndex={-1}
-      style={isMovable ? placeStyle(moves.shownPlace) : undefined}
+      style={cardStyle(ratio, isMovable ? moves.shownPlace : undefined)}
       onKeyDown={modes.leaveOnEscape}
     >
       <StageHeader {...props} idStart={idStart} isMovable={isMovable} moves={moves} modes={modes} />
       <StageBody
         chosen={chosen}
         tabId={pieces.length > 1 ? `${idStart}-${chosen.fullName}` : undefined}
-        ratio={ratio}
         isHidden={memory.mode === 'hidden'}
         parts={parts}
       />

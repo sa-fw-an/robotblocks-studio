@@ -102,8 +102,7 @@ test('a remembered mode comes back when the window opens', async () => {
 test('the stage keeps the aspect ratio its piece gives', async () => {
   await showWindow({ contents: { ...SEA_WITH_PIECES, pieces: [WIDE_STAGE] } });
 
-  const body = stageCard().querySelector<HTMLElement>('.rbs-stage-body');
-  expect(body?.style.getPropertyValue('--rbs-stage-ratio')).toBe('2');
+  expect(stageCard().style.getPropertyValue('--rbs-stage-ratio')).toBe('2');
 });
 
 test('arrow keys on the title move the card, and Shift with arrow keys resizes it', async () => {

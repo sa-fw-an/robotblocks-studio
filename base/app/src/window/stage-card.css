@@ -14,6 +14,17 @@
   border-radius: var(--rbs-radius-panel);
 }
 
+/* The card fits above the workspace buttons, so it never covers them: on a short workspace it gets narrower,
+   below 240 px if it must. Its height is its top gap, the header, two borders and the stage (09 §3.3, §4.1). */
+.rbs-window:not([data-phone-view]) .rbs-stage-card[data-mode='card'] {
+  --rbs-card-widest: calc(
+    (100cqh - 1rem - var(--rbs-buttons-room) - var(--rbs-touch) - 3px) * var(--rbs-stage-ratio)
+  );
+
+  max-width: var(--rbs-card-widest);
+  min-width: min(15rem, var(--rbs-card-widest));
+}
+
 /* Header tips hang toward the inside of the card, so the card's edge never cuts them off. */
 .rbs-stage-header .rbs-icon-button[data-tip]::after {
   inset-inline-end: 0;
