@@ -61,6 +61,7 @@ A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count
 ## Services it gives
 
 - `music`: lets drums add a drum to the note a thread is building, play pitches as a drum, and give a drum its own volume. Types in `services.ts`.
+- `music.tuning`: lets a tool read each temperament's ratios, and change the custom temperament (a project setting) with a `setSetting` change in its own edit step.
 
 ## Messages it sends
 

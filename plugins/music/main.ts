@@ -102,6 +102,7 @@ import instrumentVolumeBlock from './blocks/instrument-volume';
 import colors from './colors';
 import memory from './memory';
 import { makeMusicService } from './music-service';
+import { makeTuningService } from './tuning-service';
 import { MUSIC_SETTINGS } from './settings';
 import { upgrades } from './upgrades';
 import { noteValueSlotType } from './slots/note-value';
@@ -228,5 +229,6 @@ export default definePlugin({
   upgrades,
   start(api) {
     api.services.provide('music', makeMusicService(api));
+    api.services.provide('music.tuning', makeTuningService(api));
   },
 });
