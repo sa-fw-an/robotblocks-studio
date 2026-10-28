@@ -1,6 +1,9 @@
 {
   "title": "Mode wheel",
   "description": "A wheel of the 12 steps of the octave: make your own mode, hear it, and keep it as a define mode block.",
+  "templates": {
+    "mode-wheel": "mode wheel"
+  },
   "mode-wheel": {
     "label": "mode wheel",
     "help": "Click to open the mode wheel. Put a set key block inside to start from its mode."
