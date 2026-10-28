@@ -3,6 +3,7 @@ import type { Fraction, HeadlessRender, PlainObject, Project } from '@rbs/plugin
 import { scoreDrum } from './drum-names';
 import { keyOfSettings, keySignature } from './key-signature';
 import { barLengthOf, layOutMeasures } from './measures';
+import { marksOf } from './note-marks';
 import { isLess } from './note-heads';
 import type { PlayedChange } from './played-changes';
 import { pickupOfStack } from './pickup';
@@ -75,7 +76,7 @@ function writtenChange(state: PartState, played: PlayedChange): ScoreChange | un
 function eventsOf(
   notes: readonly PlayedNote[],
   start: PartState,
-  content: (note: PlayedNote) => Omit<ScoreEvent, 'change'>,
+  content: (note: PlayedNote, index: number) => Omit<ScoreEvent, 'change'>,
 ) {
   const events: ScoreEvent[] = [];
   const state = { ...start };
@@ -87,7 +88,8 @@ function eventsOf(
     // The first note's change is the part's start, written in its head.
     const change =
       index === 0 || note.change === undefined ? undefined : writtenChange(state, note.change);
-    events.push(change === undefined ? content(note) : { ...content(note), change });
+    const event = content(note, index);
+    events.push(change === undefined ? event : { ...event, change });
     position = addFractions(note.start, note.value);
   });
   return events;
@@ -115,11 +117,17 @@ type PartFrame = { name: string; start: PartState; a4: number; pickup: Fraction 
 function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart | undefined {
   const { key, meter } = frame.start;
   const spelling = { a4: frame.a4, isFlat: key.fifths < 0 };
-  const events = eventsOf(thread.notes, frame.start, (note) => ({
-    pitches: note.pitches.flatMap((pitch) => spellPitch(pitch, spelling) ?? []),
-    drums: [],
-    length: note.value,
-  }));
+  // Only the pitches carry markings; v3 writes none on its drum staff.
+  const marks = marksOf(thread.notes);
+  const events = eventsOf(thread.notes, frame.start, (note, index) => {
+    const noteMarks = marks[index];
+    return {
+      pitches: note.pitches.flatMap((pitch) => spellPitch(pitch, spelling) ?? []),
+      drums: [],
+      length: note.value,
+      ...(noteMarks === undefined ? {} : { marks: noteMarks }),
+    };
+  });
   const pitches = events.flatMap((event) => event.pitches);
   if (pitches.length === 0) return undefined;
   const clef = clefOf(pitches);

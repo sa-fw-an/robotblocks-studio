@@ -23,11 +23,20 @@ the same score. It adds no blocks and nothing on screen.
 - A pickup is the stack's first `music.pickup` block's typed length. It makes the first bar
   short: LilyPond writes `\partial`, MusicXML marks bar 0 implicit, and ABC just writes the short
   bar. A pickup as long as a bar is ignored.
+- Markings come from `music.notePlayed` and, for the volume, from the `sound.note` bookings.
+  Staccato and accent go on each note inside `staccato` and `accent`. A slur runs from the first
+  to the last note inside `slur`, a hairpin from the first to the last inside `crescendo` or
+  `decrescendo`; one note alone gets neither. A dynamic mark (`ppp` to `fff`, each an eighth of
+  the volume range, so the starting 50 is `mf`) is written where the volume moves to another
+  mark, outside hairpins and accents. v3 writes no dynamics; this scale is ours. Drum parts get
+  no markings, as in v3.
 - Drums use v3's short names (`sn`, `bd`, `hh`…) and sit on the usual drum staff lines.
 
 ## Not yet
 
-- Slurs, staccato, crescendo and other markings.
+- v3's other markings: swing, harmonics, and print blocks as text on the score.
+- Notes inside notes as separate voices: a thread plays one note after another, so its part
+  never has two notes at once.
 
 ## Needs
 

@@ -1,7 +1,14 @@
 import { addFractions, makeFraction, multiplyFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import { isPowerOfTwoValue, noteHeadsFor } from './note-heads';
-import type { ScoreChange, ScoreDrum, ScorePitch, ScoreTuplet, WrittenNote } from './services';
+import type {
+  NoteMarks,
+  ScoreChange,
+  ScoreDrum,
+  ScorePitch,
+  ScoreTuplet,
+  WrittenNote,
+} from './services';
 
 /** One note or rest of a part before it is written: what sounds, for how long in whole notes, and what changed just before it. */
 export type ScoreEvent = {
@@ -9,6 +16,7 @@ export type ScoreEvent = {
   drums: ScoreDrum[];
   length: Fraction;
   change?: ScoreChange;
+  marks?: NoteMarks;
 };
 
 /** The odd part of a length's bottom: 3 for 1/12, 1 for 1/8. More than 1 means the note is in a tuplet. */
@@ -46,8 +54,23 @@ export function writeEvent(
     length: multiplyFractions(head.length, toReal),
     isTiedToNext: !isRest(event) && index < heads.length - 1,
     ...(tuplet === undefined ? {} : { tuplet }),
-    ...(index === 0 && event.change !== undefined ? { change: event.change } : {}),
   }));
+}
+
+/** Puts an event's change and markings on the note heads written for it: all on the first head, but the end of a slur or hairpin on the last. */
+export function markHeads(heads: readonly WrittenNote[], event: ScoreEvent): void {
+  const [first, last] = [heads[0], heads.at(-1)];
+  if (first === undefined || last === undefined) return;
+  if (event.change !== undefined) first.change = event.change;
+  if (event.marks === undefined) return;
+  const { slur, hairpinEnd, ...starts } = event.marks;
+  const startMarks: NoteMarks = { ...starts, ...(slur === 'start' ? { slur } : {}) };
+  if (Object.keys(startMarks).length > 0) first.marks = startMarks;
+  const ends: NoteMarks = {
+    ...(slur === 'end' ? { slur } : {}),
+    ...(hairpinEnd === undefined ? {} : { hairpinEnd }),
+  };
+  if (Object.keys(ends).length > 0) last.marks = { ...last.marks, ...ends };
 }
 
 // v3 closes a tuplet once its notes add up to a plain value, like three 1/12 notes making 1/4 (v3 lilypond.js).
@@ -75,9 +98,11 @@ function placeIn(index: number, count: number): ScoreTuplet['place'] {
 export function writeTuplet(events: readonly ScoreEvent[]): WrittenNote[] {
   const actual = tupletSize(events[0]?.length ?? makeFraction(1, 1));
   const normal = normalCount(actual);
-  const notes = events.flatMap((event) =>
-    writeEvent(event, event.length, { actual, normal, place: 'middle' }),
-  );
+  const notes = events.flatMap((event) => {
+    const heads = writeEvent(event, event.length, { actual, normal, place: 'middle' });
+    markHeads(heads, event);
+    return heads;
+  });
   return notes.map((note, index) => ({
     ...note,
     tuplet: { actual, normal, place: placeIn(index, notes.length) },

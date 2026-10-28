@@ -1,5 +1,7 @@
 import type { Fraction } from '@rbs/plugin-api';
 import type {
+  HairpinKind,
+  NoteMarks,
   Score,
   ScoreChange,
   ScoreKey,
@@ -96,9 +98,28 @@ function changeText(change: ScoreChange | undefined, part: ScorePart): string {
     .join('');
 }
 
+const HAIRPIN_STARTS: Record<HairpinKind, string> = { crescendo: '\\<', decrescendo: '\\>' };
+
+// v3's marks: -> for an accent and \staccato after the note, then ( and \< or \> to start a slur or
+// hairpin; ) and \! end them on the last note (v3 lilypond.js).
+function marksText(marks: NoteMarks | undefined): string {
+  if (marks === undefined) return '';
+  const words = [
+    marks.isStaccato === true ? '\\staccato' : '',
+    marks.dynamic === undefined ? '' : `\\${marks.dynamic}`,
+    marks.slur === 'start' ? '(' : '',
+    marks.hairpinStart === undefined ? '' : HAIRPIN_STARTS[marks.hairpinStart],
+    marks.slur === 'end' ? ')' : '',
+    marks.hairpinEnd === undefined ? '' : '\\!',
+  ];
+  const accent = marks.isAccented === true ? '->' : '';
+  return accent + words.map((word) => (word === '' ? '' : ` ${word}`)).join('');
+}
+
 function noteText(note: WrittenNote, part: ScorePart): string {
   const duration = String(note.value.bottom) + '.'.repeat(note.dots);
-  const text = soundName(note) + duration + (note.isTiedToNext ? ' ~' : '');
+  const tie = note.isTiedToNext ? ' ~' : '';
+  const text = soundName(note) + duration + marksText(note.marks) + tie;
   const change = changeText(note.change, part);
   const tuplet = note.tuplet;
   if (tuplet === undefined) return change + text;
