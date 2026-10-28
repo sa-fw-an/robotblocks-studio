@@ -4,11 +4,11 @@
 <text x="8" y="25" font-size="15" fill="[--block-text]" text-anchor="start" dominant-baseline="central">start</text>
 <path transform="translate(12 41)" d="M 0 6 A 6 6 0 0 1 6 0 H 13 v 3 h 15 v -3 H 64 A 6 6 0 0 1 70 6 V 13 H 64 V 8 H 58 V 24 H 64 V 19 H 70 V 26 A 6 6 0 0 1 64 32 H 28 v 3 h -15 v -3 H 6 A 6 6 0 0 1 0 26 Z" fill="[--block-toy-moves-fill]" stroke="[--block-toy-moves-stroke]" stroke-width="2" stroke-linejoin="round"/>
 <text x="20" y="57" font-size="15" fill="[--block-text]" text-anchor="start" dominant-baseline="central">step</text>
-<path transform="translate(70 41)" d="M 12 0 H 44  V 32 H 12 V 19 H 6 V 24 H 0 V 8 H 6 V 13 H 12 Z" fill="[--ui-panel]" stroke="[--block-toy-moves-stroke]" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(70 41)" d="M 16 0 H 40 A 4 4 0 0 1 44 4  V 28 A 4 4 0 0 1 40 32 H 16 A 4 4 0 0 1 12 28 V 19 H 6 V 24 H 0 V 8 H 6 V 13 H 12 V 4 A 4 4 0 0 1 16 0 Z" fill="[--ui-panel]" stroke="[--block-toy-moves-stroke]" stroke-width="2" stroke-linejoin="round"/>
 <text x="98" y="57" font-size="15" fill="[--ui-text]" text-anchor="middle" dominant-baseline="central">10</text>
 <path transform="translate(12 73)" d="M 0 6 A 6 6 0 0 1 6 0 H 13 v 3 h 15 v -3 H 64 A 6 6 0 0 1 70 6 V 13 H 64 V 8 H 58 V 24 H 64 V 19 H 70 V 26 A 6 6 0 0 1 64 32 H 28 v 3 h -15 v -3 H 6 A 6 6 0 0 1 0 26 Z" fill="[--block-toy-moves-fill]" stroke="[--block-toy-moves-stroke]" stroke-width="2" stroke-linejoin="round"/>
 <text x="20" y="89" font-size="15" fill="[--block-text]" text-anchor="start" dominant-baseline="central">say</text>
-<path transform="translate(70 73)" d="M 12 0 H 100  V 32 H 12 V 19 H 6 V 24 H 0 V 8 H 6 V 13 H 12 Z" fill="[--ui-panel]" stroke="[--block-toy-moves-stroke]" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(70 73)" d="M 16 0 H 96 A 4 4 0 0 1 100 4  V 28 A 4 4 0 0 1 96 32 H 16 A 4 4 0 0 1 12 28 V 19 H 6 V 24 H 0 V 8 H 6 V 13 H 12 V 4 A 4 4 0 0 1 16 0 Z" fill="[--ui-panel]" stroke="[--block-toy-moves-stroke]" stroke-width="2" stroke-linejoin="round"/>
 <text x="126" y="89" font-size="15" fill="[--ui-text]" text-anchor="middle" dominant-baseline="central">a &lt; b &amp; c</text>
 </g>
 <g transform="translate(300 -40)">
@@ -16,19 +16,19 @@
 <text x="8" y="16" font-size="15" fill="[--block-text]" text-anchor="start" dominant-baseline="central">if</text>
 <text x="8" y="48" font-size="15" fill="[--block-text]" text-anchor="start" dominant-baseline="central">then</text>
 <text x="8" y="112" font-size="15" fill="[--block-text]" text-anchor="start" dominant-baseline="central">else</text>
-<path transform="translate(58 0)" d="M 12 0 H 44  V 32 H 12 V 28 A 12 12 0 0 1 12 4 Z" fill="[--ui-panel]" stroke="[--block-toy-moves-stroke]" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(58 0)" d="M 16 0 H 40 A 4 4 0 0 1 44 4  V 28 A 4 4 0 0 1 40 32 H 16 A 4 4 0 0 1 12 28 V 28 A 12 12 0 0 1 12 4 V 4 A 4 4 0 0 1 16 0 Z" fill="[--ui-panel]" stroke="[--block-toy-moves-stroke]" stroke-width="2" stroke-linejoin="round"/>
 <text x="86" y="16" font-size="15" fill="[--ui-text]" text-anchor="middle" dominant-baseline="central">no</text>
 <path transform="translate(12 128)" d="M 0 6 A 6 6 0 0 1 6 0 H 13 v 3 h 15 v -3 H 64 A 6 6 0 0 1 70 6  V 26 A 6 6 0 0 1 64 32 H 28 L 20.5 38 L 13 32 H 6 A 6 6 0 0 1 0 26 Z" fill="[--block-toy-moves-fill]" stroke="[--block-toy-moves-stroke]" stroke-width="2" stroke-linejoin="round"/>
 <text x="20" y="144" font-size="15" fill="[--block-text]" text-anchor="start" dominant-baseline="central">stop</text>
 </g>
 <g transform="translate(20 200)">
-<path transform="translate(0 0)" d="M 12 0 H 96 V 13 H 90 V 8 H 84 V 24 H 90 V 19 H 96 V 45 H 90 V 40 H 84 V 56 H 90 V 51 H 96 V 64 H 12 V 19 H 6 V 24 H 0 V 8 H 6 V 13 H 12 Z" fill="[--block-toy-sums-fill]" stroke="[--block-toy-sums-stroke]" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(0 0)" d="M 16 0 H 92 A 4 4 0 0 1 96 4 V 13 H 90 V 8 H 84 V 24 H 90 V 19 H 96 V 45 H 90 V 40 H 84 V 56 H 90 V 51 H 96 V 60 A 4 4 0 0 1 92 64 H 16 A 4 4 0 0 1 12 60 V 19 H 6 V 24 H 0 V 8 H 6 V 13 H 12 V 4 A 4 4 0 0 1 16 0 Z" fill="[--block-toy-sums-fill]" stroke="[--block-toy-sums-stroke]" stroke-width="2" stroke-linejoin="round"/>
 <text x="20" y="16" font-size="15" fill="[--block-text]" text-anchor="start" dominant-baseline="central">+</text>
 <text x="76" y="16" font-size="10" fill="[--block-text]" text-anchor="end" dominant-baseline="central">left</text>
-<path transform="translate(84 0)" d="M 12 0 H 42  V 32 H 12 V 19 H 6 V 24 H 0 V 8 H 6 V 13 H 12 Z" fill="[--ui-panel]" stroke="[--block-toy-sums-stroke]" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(84 0)" d="M 16 0 H 38 A 4 4 0 0 1 42 4  V 28 A 4 4 0 0 1 38 32 H 16 A 4 4 0 0 1 12 28 V 19 H 6 V 24 H 0 V 8 H 6 V 13 H 12 V 4 A 4 4 0 0 1 16 0 Z" fill="[--ui-panel]" stroke="[--block-toy-sums-stroke]" stroke-width="2" stroke-linejoin="round"/>
 <text x="111" y="16" font-size="15" fill="[--ui-text]" text-anchor="middle" dominant-baseline="central">1</text>
 <text x="76" y="48" font-size="10" fill="[--block-text]" text-anchor="end" dominant-baseline="central">right</text>
-<path transform="translate(84 32)" d="M 12 0 H 42  V 32 H 12 V 19 H 6 V 24 H 0 V 8 H 6 V 13 H 12 Z" fill="[--ui-panel]" stroke="[--block-toy-sums-stroke]" stroke-width="2" stroke-linejoin="round"/>
+<path transform="translate(84 32)" d="M 16 0 H 38 A 4 4 0 0 1 42 4  V 28 A 4 4 0 0 1 38 32 H 16 A 4 4 0 0 1 12 28 V 19 H 6 V 24 H 0 V 8 H 6 V 13 H 12 V 4 A 4 4 0 0 1 16 0 Z" fill="[--ui-panel]" stroke="[--block-toy-sums-stroke]" stroke-width="2" stroke-linejoin="round"/>
 <text x="111" y="48" font-size="15" fill="[--ui-text]" text-anchor="middle" dominant-baseline="central">2</text>
 </g>
 <g transform="translate(300 200)">

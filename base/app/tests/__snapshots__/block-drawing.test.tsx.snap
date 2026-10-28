@@ -8,6 +8,6 @@ exports[`the holder outline matches its snapshot 1`] = `"M 0 6 A 6 6 0 0 1 6 0 H
 
 exports[`the start outline matches its snapshot 1`] = `"M 0 15 A 6 6 0 0 1 6 9 H 13 L 20.5 0 L 28 9 H 94 A 6 6 0 0 1 100 15 V 35 A 6 6 0 0 1 94 41 H 40 v 3 h -15 v -3 H 20 A 8 8 0 0 0 12 49 V 65 A 8 8 0 0 0 20 73 H 25 v 3 h 15 v -3 H 46 A 6 6 0 0 1 52 79 V 88 A 6 6 0 0 1 46 94 H 28 L 20.5 100 L 13 94 H 6 A 6 6 0 0 1 0 88 Z"`;
 
-exports[`the value outline matches its snapshot 1`] = `"M 12 0 H 80 V 4 A 12 12 0 0 0 80 28 V 32 H 12 V 19 H 6 V 24 H 0 V 8 H 6 V 13 H 12 Z"`;
+exports[`the value outline matches its snapshot 1`] = `"M 16 0 H 76 A 4 4 0 0 1 80 4 V 4 A 12 12 0 0 0 80 28 V 28 A 4 4 0 0 1 76 32 H 16 A 4 4 0 0 1 12 28 V 19 H 6 V 24 H 0 V 8 H 6 V 13 H 12 V 4 A 4 4 0 0 1 16 0 Z"`;
 
-exports[`the yes-no outline matches its snapshot 1`] = `"M 12 0 H 80  V 32 H 12 V 28 A 12 12 0 0 1 12 4 Z"`;
+exports[`the yes-no outline matches its snapshot 1`] = `"M 16 0 H 76 A 4 4 0 0 1 80 4  V 28 A 4 4 0 0 1 76 32 H 16 A 4 4 0 0 1 12 28 V 28 A 12 12 0 0 1 12 4 V 4 A 4 4 0 0 1 16 0 Z"`;
