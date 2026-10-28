@@ -1,3 +1,6 @@
+import { fractionToNumber, readFraction } from '@rbs/plugin-api';
+import type { MusicTuningService } from '../music/services';
+
 /** One step of a temperament above its base pitch: its ratio, how it is written, and its size in cents. */
 export type TemperamentStep = { ratio: number; ratioText: string; cents: number };
 
@@ -35,15 +38,23 @@ export const TEMPERAMENT_NAMES = [
   'equal-17',
   'equal-19',
   'equal-31',
+  'meantone-third',
+  'meantone-quarter',
+  'custom',
 ];
+
+/** Music's name for the temperament the tool can change. */
+export const CUSTOM_TEMPERAMENT = 'custom';
 
 function centsOf(ratio: number): number {
   return CENTS_PER_OCTAVE * Math.log2(ratio);
 }
 
-function readRatio(text: string): number {
-  const [top, bottom] = text.split('/').map(Number);
-  return (top ?? 1) / (bottom ?? 1);
+// Written ratios are checked by music when they are saved, so a word that doesn't read is never shown.
+function writtenStep(text: string): TemperamentStep {
+  const fraction = readFraction(text);
+  const ratio = fraction === undefined ? 1 : fractionToNumber(fraction);
+  return { ratio, ratioText: text, cents: centsOf(ratio) };
 }
 
 function decimalStep(ratio: number): TemperamentStep {
@@ -61,19 +72,20 @@ function meantoneSteps(): TemperamentStep[] {
   return steps;
 }
 
-/** The steps of a temperament from its base pitch up to, but not including, the octave. */
-export function stepsOf(name: string): TemperamentStep[] {
-  const written = WRITTEN_RATIOS[name];
-  if (written !== undefined) {
-    return written.split(' ').map((text) => ({
-      ratio: readRatio(text),
-      ratioText: text,
-      cents: centsOf(readRatio(text)),
-    }));
-  }
-  if (name === 'meantone') return meantoneSteps();
-  const count = EQUAL_STEPS[name] ?? EQUAL_STEPS.equal ?? 12;
+function equalSteps(count: number): TemperamentStep[] {
   return Array.from({ length: count }, (_unused, step) => decimalStep(2 ** (step / count)));
+}
+
+/** The steps of a temperament from its base pitch up to, but not including, the octave. */
+export function stepsOf(name: string, tuning: MusicTuningService): TemperamentStep[] {
+  if (name === CUSTOM_TEMPERAMENT) return tuning.customRatios().map(writtenStep);
+  const written = WRITTEN_RATIOS[name];
+  if (written !== undefined) return written.split(' ').map(writtenStep);
+  if (name === 'meantone') return meantoneSteps();
+  const count = EQUAL_STEPS[name];
+  if (count !== undefined) return equalSteps(count);
+  // v3's 1/3 and 1/4 comma meantones are tables that only music keeps.
+  return (tuning.ratiosOf(name) ?? []).map(decimalStep);
 }
 
 /** How far a step is from the nearest semitone of equal temperament, in cents: below 0 is flat. */

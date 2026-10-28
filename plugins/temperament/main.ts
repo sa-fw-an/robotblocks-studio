@@ -1,5 +1,6 @@
 import { definePlugin } from '@rbs/plugin-api';
 import temperamentBlock from './blocks/temperament';
+import { countProjectChange } from './project-changes';
 import { TemperamentView } from './temperament-view';
 
 export default definePlugin({
@@ -14,4 +15,7 @@ export default definePlugin({
       minHeight: 420,
     },
   ],
+  start(api) {
+    api.messages.on('program.changed', countProjectChange);
+  },
 });

@@ -1,13 +1,17 @@
 import { useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
+import type { MusicTuningService } from '../music/services';
 import { BASE_NAMES, baseHertz } from './base-pitch';
 import { playHertz } from './play-steps';
 import { makeTemperamentBlock, readSetupTemperament } from './temperament-blocks';
 import type { TemperamentChoice } from './temperament-blocks';
+import { useProjectChanges } from './project-changes';
 import { TemperamentCircle } from './temperament-circle';
-import { TEMPERAMENT_NAMES, stepsOf } from './temperament-steps';
+import { CUSTOM_TEMPERAMENT, TEMPERAMENT_NAMES, stepsOf } from './temperament-steps';
 import { TemperamentTable } from './temperament-table';
+import { useCustomEdits } from './use-custom-edits';
+import type { CustomEdits } from './use-custom-edits';
 import { usePlayAll } from './use-play-all';
 
 const TOOL_STYLE: CSSProperties = { display: 'grid', gap: 12, padding: 12 };
@@ -85,17 +89,67 @@ function TemperamentButtons({ api, choice, player }: ButtonsProps): ReactNode {
   );
 }
 
-/** The Temperament tool: see and hear each step of a tuning, with its ratio and cents, then write it as a `set-temperament` block. */
+type CustomButtonsProps = ChoiceProps & { pickedStep: number | undefined; edit: CustomEdits };
+
+// Any temperament can be the start of a custom one, as v3's Edit starts from the one shown.
+function EditAsCustomButton({ api, choice, change, edit }: CustomButtonsProps): ReactNode {
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        if (edit.copyToCustom()) change({ ...choice, name: CUSTOM_TEMPERAMENT });
+      }}
+    >
+      {api.text.find('editAsCustom')}
+    </button>
+  );
+}
+
+function AddAndRemoveButtons({ api, pickedStep, edit }: CustomButtonsProps): ReactNode {
+  const canRemove = pickedStep !== undefined && pickedStep > 0;
+  return (
+    <>
+      <button type="button" onClick={edit.addStep}>
+        {api.text.find('addStep')}
+      </button>
+      <button
+        type="button"
+        disabled={!canRemove}
+        onClick={() => {
+          if (canRemove) edit.removeStep(pickedStep);
+        }}
+      >
+        {api.text.find('removeStep')}
+      </button>
+    </>
+  );
+}
+
+function CustomButtons(props: CustomButtonsProps): ReactNode {
+  const isCustom = props.choice.name === CUSTOM_TEMPERAMENT;
+  return (
+    <>
+      <div style={ROW_STYLE}>
+        {isCustom ? <AddAndRemoveButtons {...props} /> : <EditAsCustomButton {...props} />}
+      </div>
+      <p role="alert">{props.edit.isRefused ? props.api.text.find('refused') : ''}</p>
+    </>
+  );
+}
+
+/** The Temperament tool: see, hear and change each step of a tuning, then write it as a `set-temperament` block. */
 export function TemperamentView({ api, toolWindow }: ToolProps): ReactNode {
+  useProjectChanges();
   const [choice, setChoice] = useState(() => readSetupTemperament(api, toolWindow.openedFrom));
   const [pickedStep, setPickedStep] = useState<number | undefined>(undefined);
-  const steps = stepsOf(choice.name);
+  const steps = stepsOf(choice.name, api.services.get<MusicTuningService>('music.tuning'));
   const baseHz = baseHertz(choice.base);
   const player = usePlayAll(
     api,
     baseHz,
     steps.map((step) => step.ratio),
   );
+  const edit = useCustomEdits({ api, steps, pickedStep, pick: setPickedStep });
   const pick = (index: number) => {
     setPickedStep(index);
     playHertz(api, baseHz * (steps[index]?.ratio ?? 1));
@@ -105,18 +159,21 @@ export function TemperamentView({ api, toolWindow }: ToolProps): ReactNode {
     setPickedStep(undefined);
   };
   const shownStep = player.isPlaying ? player.soundingStep : pickedStep;
+  const choiceProps = { api, choice, change };
+  const tableEdit = choice.name === CUSTOM_TEMPERAMENT ? edit : undefined;
   const tableProps = { api, steps, base: choice.base, baseHz, pickedStep: shownStep, pick };
   return (
     <div style={TOOL_STYLE}>
-      <ChoiceBoxes api={api} choice={choice} change={change} />
+      <ChoiceBoxes {...choiceProps} />
       <TemperamentButtons api={api} choice={choice} player={player} />
+      <CustomButtons {...choiceProps} pickedStep={pickedStep} edit={edit} />
       <TemperamentCircle
         steps={steps}
         pickedStep={shownStep}
         label={api.text.find('circle')}
         pick={pick}
       />
-      <TemperamentTable {...tableProps} />
+      <TemperamentTable {...tableProps} edit={tableEdit} />
     </div>
   );
 }
