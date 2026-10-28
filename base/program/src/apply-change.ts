@@ -92,6 +92,19 @@ function setPluginData(project: Project, change: ChangeOf<'setPluginData'>): voi
   }
 }
 
+function setSetting(project: Project, change: ChangeOf<'setSetting'>): void {
+  const owned = project.settings[change.plugin] ?? {};
+  checkBefore(isSameValue(owned[change.setting], change.before), `Setting ${change.setting}`);
+  const changed =
+    change.after === undefined
+      ? withoutField(owned, change.setting)
+      : { ...owned, [change.setting]: structuredClone(change.after) };
+  project.settings =
+    Object.keys(changed).length === 0
+      ? withoutField(project.settings, change.plugin)
+      : { ...project.settings, [change.plugin]: changed };
+}
+
 function addAsset(project: Project, change: ChangeOf<'addAsset'>): void {
   if (project.assets.some((asset) => asset.id === change.asset.id)) {
     throw new Error(`Asset ${change.asset.id} already exists`);
@@ -142,6 +155,9 @@ export function applyChange(project: Project, change: Change, setup: ProgramSetu
       break;
     case 'setPluginData':
       setPluginData(project, change);
+      break;
+    case 'setSetting':
+      setSetting(project, change);
       break;
     case 'addAsset':
       addAsset(project, change);

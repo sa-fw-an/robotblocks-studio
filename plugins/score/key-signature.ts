@@ -1,4 +1,4 @@
-import type { Project, ProjectBlock } from '@rbs/plugin-api';
+import type { Project } from '@rbs/plugin-api';
 import type { ScoreKey } from './services';
 import { readPitchName } from './spell-pitch';
 
@@ -31,35 +31,10 @@ export function keySignature(tonicName: string, mode: string): ScoreKey {
   };
 }
 
-// Mouths first, then the block below, so blocks are met in the order they run.
-function blocksInRunOrder(project: Project, top: string): ProjectBlock[] {
-  const found: ProjectBlock[] = [];
-  const waiting = [top];
-  while (waiting.length > 0) {
-    const block = project.blocks[waiting.shift() ?? ''];
-    if (block === undefined) continue;
-    found.push(block);
-    waiting.unshift(
-      ...Object.values(block.inside ?? {}),
-      ...(block.next === undefined ? [] : [block.next]),
-    );
-  }
-  return found;
-}
-
-// The project's key settings, which a thread uses until a `set-key` block runs (11 §5.5).
-function settingsKey(project: Project): ScoreKey {
+/** The project's key settings, which a thread uses until a `set-key` block runs (11 §5.5). */
+export function keyOfSettings(project: Pick<Project, 'settings'>): ScoreKey {
   const settings = project.settings.music ?? {};
   const key = typeof settings.key === 'string' ? settings.key : 'C';
   const mode = typeof settings.mode === 'string' ? settings.mode : 'major';
   return keySignature(key, mode);
-}
-
-/** The key of a stack: its first `music.set-key` block with typed key and mode, else the project's key settings. */
-export function keyOfStack(project: Project, top: string): ScoreKey {
-  const setKey = blocksInRunOrder(project, top).find((block) => block.name === 'music.set-key');
-  const key = setKey?.slots?.key;
-  const mode = setKey?.slots?.mode;
-  if (typeof key === 'string' && typeof mode === 'string') return keySignature(key, mode);
-  return settingsKey(project);
 }

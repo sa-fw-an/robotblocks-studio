@@ -5,6 +5,7 @@ import type {
   BlockDefinition,
   BlockId,
   MayPause,
+  MouthOptions,
   RunResult,
   ProjectBlock,
   ProjectSlotValue,
@@ -137,7 +138,7 @@ function* enterBlock(run: StackRun, id: BlockId): MayPause<EnteredBlock> {
     { id, top: run.top, plugin },
     {
       value: (name) => workOutLazySlot(run, block, definition, name),
-      runMouth: (mouth, isReversed) => runMouth(run, id, mouth, isReversed),
+      runMouth: (mouth, options) => runMouth(run, id, mouth, options),
       runStack: (top) => runStackInThread(run, id, top),
     },
   );
@@ -170,11 +171,27 @@ function* runValue(run: StackRun, id: BlockId): MayPause<Value> {
   return value;
 }
 
+function* runOneBlockTimes(
+  run: StackRun,
+  id: BlockId,
+  times: number,
+): MayPause<Signal | undefined> {
+  for (let copy = 0; copy < times; copy++) {
+    const signal = yield* runCommand(run, id);
+    if (signal !== undefined) return signal;
+  }
+  return undefined;
+}
+
 // The project is read again after each block, so edits below a running block are used (06 §14).
-function* runBlocks(run: StackRun, first: BlockId | undefined): MayPause<Signal | undefined> {
+function* runBlocks(
+  run: StackRun,
+  first: BlockId | undefined,
+  eachTimes: number,
+): MayPause<Signal | undefined> {
   let id = first;
   while (id !== undefined) {
-    const signal = yield* runCommand(run, id);
+    const signal = yield* runOneBlockTimes(run, id, eachTimes);
     if (signal !== undefined) return signal;
     id = run.state.readProject().blocks[id]?.next;
   }
@@ -193,14 +210,15 @@ function* runMouth(
   run: StackRun,
   holder: BlockId,
   mouth: string,
-  isReversed: boolean,
+  options: MouthOptions = {},
 ): MayPause<Signal | undefined> {
   // Mouths count too, so `forever` with an empty mouth still gets the tiny wait (06 §12).
   yield* passLoopGuard(run);
   const first = run.state.readProject().blocks[holder]?.inside?.[mouth];
-  if (!isReversed) return yield* runBlocks(run, first);
+  const eachTimes = options.eachTimes ?? 1;
+  if (options.reverse !== true) return yield* runBlocks(run, first, eachTimes);
   for (const id of listChain(run, first).reverse()) {
-    const signal = yield* runCommand(run, id);
+    const signal = yield* runOneBlockTimes(run, id, eachTimes);
     if (signal !== undefined) return signal;
   }
   return undefined;
@@ -215,5 +233,5 @@ export function* runStack(
   const run = { state, thread, top };
   const topBlock = readBlock(state, top);
   const isStart = state.blocks.get(topBlock.name)?.definition.shape === 'start';
-  return yield* runBlocks(run, isStart ? topBlock.inside?.do : top);
+  return yield* runBlocks(run, isStart ? topBlock.inside?.do : top, 1);
 }

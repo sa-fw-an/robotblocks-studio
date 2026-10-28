@@ -56,8 +56,8 @@ function isInOrder(ratios: readonly number[]): boolean {
   return ratios.every((ratio, index) => index === 0 || ratio > (ratios[index - 1] ?? 0));
 }
 
-// People type the custom list, so it is checked here: 1/1 first, each ratio bigger than the last, all below 2/1 (04 §6.1).
-function readCustomRatios(text: string): number[] | undefined {
+/** Reads a custom list of ratios. People type it, so it is checked here: 1/1 first, each ratio bigger than the last, all below 2/1 (04 §6.1). */
+export function readCustomRatios(text: string): number[] | undefined {
   const words = text.trim().split(/[\s,]+/);
   const fractions = words.map((word) => readFraction(word));
   const ratios = fractions.map((fraction) =>

@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import type { FoundBlock } from '../../tools/services';
+import { countProjectChange } from '../project-changes';
 import { showTemperament } from './show-temperament';
 
 afterEach(cleanup);
@@ -58,4 +59,127 @@ test('"Every tool that writes blocks undoes in one step": Make blocks writes one
       },
     ],
   ]);
+});
+
+function choose(name: string): void {
+  fireEvent.change(screen.getByRole('combobox', { name: 'Temperament' }), {
+    target: { value: name },
+  });
+}
+
+function type(label: string, text: string): void {
+  const box = screen.getByRole('textbox', { name: label });
+  fireEvent.change(box, { target: { value: text } });
+  fireEvent.blur(box);
+}
+
+test('the 1/3 comma meantone shows the 19 steps music gives for it', async () => {
+  await showTemperament();
+
+  choose('meantone-third');
+
+  expect(screen.getAllByRole('button', { name: /^Play step/ })).toHaveLength(19);
+});
+
+test("both of v3's meantones are in the temperament list, with custom", async () => {
+  await showTemperament();
+  const names = screen.getAllByRole<HTMLOptionElement>('option').map((option) => option.value);
+
+  expect(names).toEqual(expect.arrayContaining(['meantone-third', 'meantone-quarter', 'custom']));
+});
+
+test('Edit as custom copies the shown temperament into the custom one, in one edit step', async () => {
+  const record = await showTemperament(JUST_FROM_G3);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Edit as custom' }));
+
+  expect(record.applied).toHaveLength(1);
+  expect(record.applied[0]?.label).toBe('temperament.steps.copyToCustom');
+  expect(record.custom).toEqual('1/1 16/15 9/8 6/5 5/4 4/3 45/32 3/2 8/5 5/3 9/5 15/8'.split(' '));
+  expect(screen.getByRole<HTMLSelectElement>('combobox', { name: 'Temperament' }).value).toBe(
+    'custom',
+  );
+});
+
+test('typing a ratio changes that step of the custom temperament, in one edit step', async () => {
+  const record = await showTemperament();
+  choose('custom');
+
+  type('Ratio of step 2', '6/5');
+
+  expect(record.applied).toHaveLength(1);
+  expect(record.custom).toEqual(['1/1', '9/8', '6/5']);
+  expect(screen.getByRole('textbox', { name: 'Ratio of step 2' })).toHaveProperty('value', '6/5');
+});
+
+test('typing cents changes the step to the ratio of those cents', async () => {
+  const record = await showTemperament();
+  choose('custom');
+
+  const box = screen.getByRole('spinbutton', { name: 'Cents of step 2' });
+  fireEvent.change(box, { target: { value: '700' } });
+  fireEvent.blur(box);
+
+  expect(record.custom).toEqual(['1/1', '9/8', String(Number((2 ** (7 / 12)).toFixed(6)))]);
+});
+
+test('a ratio lower than the step before is refused: no edit step, and the tool says why', async () => {
+  const record = await showTemperament();
+  choose('custom');
+
+  type('Ratio of step 2', '1/1');
+
+  expect(record.applied).toEqual([]);
+  expect(screen.getByRole('alert').textContent).toMatch(/higher than the one before/);
+  expect(screen.getByRole('textbox', { name: 'Ratio of step 2' })).toHaveProperty('value', '5/4');
+});
+
+test("the base pitch step, 1/1, can't be changed", async () => {
+  await showTemperament();
+  choose('custom');
+
+  expect(screen.getByRole('textbox', { name: 'Ratio of step 0' })).toHaveProperty('disabled', true);
+});
+
+test('Add step puts a step halfway, in cents, after the picked one, in one edit step', async () => {
+  const record = await showTemperament(undefined, ['1/1', '1.5']);
+  choose('custom');
+  fireEvent.click(screen.getByRole('button', { name: 'Play step 0' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Add step' }));
+
+  expect(record.applied).toHaveLength(1);
+  const halfway = 2 ** (Math.log2(1.5) / 2);
+  expect(record.custom).toEqual(['1/1', String(Number(halfway.toFixed(6))), '1.5']);
+});
+
+test('Remove step takes the picked step out, in one edit step', async () => {
+  const record = await showTemperament();
+  choose('custom');
+  fireEvent.click(screen.getByRole('button', { name: 'Play step 1' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Remove step' }));
+
+  expect(record.applied).toHaveLength(1);
+  expect(record.custom).toEqual(['1/1', '5/4']);
+});
+
+test('an undo in the App shows the custom temperament as it was', async () => {
+  const record = await showTemperament();
+  choose('custom');
+  type('Ratio of step 2', '6/5');
+
+  record.custom = ['1/1', '9/8', '5/4'];
+  act(countProjectChange);
+
+  expect(screen.getByRole('textbox', { name: 'Ratio of step 2' })).toHaveProperty('value', '5/4');
+});
+
+test('Make blocks keeps a custom temperament as set-temperament custom', async () => {
+  const record = await showTemperament();
+  choose('custom');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  expect(record.written[0]?.[0]?.slots).toMatchObject({ temperament: 'custom' });
 });

@@ -10,6 +10,12 @@
   "playAll": "Tocar todo",
   "stop": "Parar",
   "makeBlocks": "Crear bloques",
+  "editAsCustom": "Editar como personalizado",
+  "addStep": "Añadir paso",
+  "removeStep": "Quitar paso",
+  "ratioOf": "Razón del paso {number}",
+  "centsOf": "Cents del paso {number}",
+  "refused": "Eso no cabe: cada paso debe ser más alto que el anterior y más bajo que la octava (2/1).",
   "circle": "Cada paso del temperamento en un círculo de semitonos iguales",
   "playStep": "Tocar el paso {number}",
   "table": {
@@ -28,9 +34,16 @@
     "equal-7": "igual (7 pasos)",
     "equal-17": "igual (17 pasos)",
     "equal-19": "igual (19 pasos)",
-    "equal-31": "igual (31 pasos)"
+    "equal-31": "igual (31 pasos)",
+    "meantone-third": "mesotónico (de 1/3 de coma, 19 pasos)",
+    "meantone-quarter": "mesotónico (de 1/4 de coma, 21 pasos)",
+    "custom": "personalizado"
   },
   "steps": {
-    "makeTemperament": "Crear un bloque de temperamento"
+    "makeTemperament": "Crear un bloque de temperamento",
+    "copyToCustom": "Copiar al temperamento personalizado",
+    "changeStep": "Cambiar un paso del temperamento personalizado",
+    "addStep": "Añadir un paso al temperamento personalizado",
+    "removeStep": "Quitar un paso del temperamento personalizado"
   }
 }

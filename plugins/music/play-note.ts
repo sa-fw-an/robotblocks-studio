@@ -65,12 +65,10 @@ function rememberPitch(thread: MusicThreadMemory, built: NoteBeingBuilt): void {
 /** Books a built note at this thread's exact time, says it played, and waits until it ends (11 §5.5). */
 export function* playNote(player: Player, built: NoteBeingBuilt): MayPause<void> {
   const thread = player.ctx.memory(musicMemory);
-  for (let copy = 0; copy < thread.copies; copy++) {
-    rememberPitch(thread, built);
-    for (const chordPart of arpeggioParts(thread, built)) {
-      const heard = isSkipped(thread) ? silenced(chordPart) : chordPart;
-      yield* playPlanned(player, planNote(player, heard));
-    }
+  rememberPitch(thread, built);
+  for (const chordPart of arpeggioParts(thread, built)) {
+    const heard = isSkipped(thread) ? silenced(chordPart) : chordPart;
+    yield* playPlanned(player, planNote(player, heard));
   }
 }
 

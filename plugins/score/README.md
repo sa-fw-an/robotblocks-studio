@@ -15,15 +15,28 @@ the same score. It adds no blocks and nothing on screen.
   group until they add up to a plain value, as in v3, and stay whole in the bar they start in.
 - A note that crosses a bar line is split there and tied. A length no single note head can show,
   like 5/16, becomes tied note heads. Rests are never tied.
-- The key is the stack's first `music.set-key` block, else the project's key settings. The meter
-  is the thread's first `music.meterChanged`, else the meter setting. The tempo is the first
-  `music.tempoChanged`, else the tempo setting.
+- A part starts with the key, meter and tempo its thread set before its first note
+  (`music.keyChanged`, `music.meterChanged`, `music.tempoChanged`), else the project's settings.
+  The score's tempo is the first part's.
+- A key, meter or tempo change later on is written just before the next note, and only when it
+  changes something. A meter change starts a new bar, even when the bar before it is not full.
+- A pickup is the stack's first `music.pickup` block's typed length. It makes the first bar
+  short: LilyPond writes `\partial`, MusicXML marks bar 0 implicit, and ABC just writes the short
+  bar. A pickup as long as a bar is ignored.
+- Markings come from `music.notePlayed` and, for the volume, from the `sound.note` bookings.
+  Staccato and accent go on each note inside `staccato` and `accent`. A slur runs from the first
+  to the last note inside `slur`, a hairpin from the first to the last inside `crescendo` or
+  `decrescendo`; one note alone gets neither. A dynamic mark (`ppp` to `fff`, each an eighth of
+  the volume range, so the starting 50 is `mf`) is written where the volume moves to another
+  mark, outside hairpins and accents. v3 writes no dynamics; this scale is ours. Drum parts get
+  no markings, as in v3.
 - Drums use v3's short names (`sn`, `bd`, `hh`…) and sit on the usual drum staff lines.
 
 ## Not yet
 
-- Key, meter and tempo changes in the middle of a part, and pickups.
-- Slurs, staccato, crescendo and other markings.
+- v3's other markings: swing, harmonics, and print blocks as text on the score.
+- Notes inside notes as separate voices: a thread plays one note after another, so its part
+  never has two notes at once.
 
 ## Needs
 

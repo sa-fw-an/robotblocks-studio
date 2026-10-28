@@ -2,6 +2,7 @@ import type {
   BlockCtx,
   BlockId,
   MayPause,
+  MouthOptions,
   PlainObject,
   PlainValue,
   PluginApi,
@@ -27,7 +28,7 @@ export type BlockPlace = { id: BlockId; top: BlockId; plugin: string };
 // The block runner hands these in, so this file doesn't need to import it.
 export type BlockRunners = {
   value: (slot: string) => MayPause<Value>;
-  runMouth: (mouth: string, isReversed: boolean) => MayPause<Signal | undefined>;
+  runMouth: (mouth: string, options?: MouthOptions) => MayPause<Signal | undefined>;
   runStack: (top: BlockId) => MayPause<Signal | undefined>;
 };
 
@@ -128,7 +129,7 @@ export function makeBlockCtx(
   return {
     ...makeThreadControls(state, thread, place.plugin),
     value: runners.value,
-    runMouth: (mouth, options) => runners.runMouth(mouth, options?.reverse === true),
+    runMouth: runners.runMouth,
     wait: (seconds) => waitUntil(thread.time + seconds),
     waitUntil,
     waitUntilTrue: (check) => waitUntilTrue(thread, check),

@@ -23,6 +23,8 @@ export type Change =
   | { kind: 'removeStack'; index: number; stack: Stack }
   | { kind: 'moveStack'; top: BlockId; before: Position; after: Position }
   | { kind: 'setPluginData'; plugin: string; before?: PlainValue; after?: PlainValue }
+  // A project setting, kept under its plugin's name; undefined means the setting isn't saved (05 §3.3).
+  | { kind: 'setSetting'; plugin: string; setting: string; before?: PlainValue; after?: PlainValue }
   // The asset's bytes stay in browser storage by hash, so undo can bring the asset back (05 §3.4).
   | { kind: 'addAsset'; asset: ProjectAsset }
   | { kind: 'removeAsset'; asset: ProjectAsset };

@@ -14,7 +14,7 @@ export type {
 } from './blocks';
 export type { BlockText } from './block-text';
 export type { ColorDefaults } from './colors';
-export type { BlockCtx, FoundStack, StartThreadOptions } from './ctx';
+export type { BlockCtx, FoundStack, MouthOptions, StartThreadOptions } from './ctx';
 export { definePlugin } from './define-plugin';
 export { downloadFile } from './download-file';
 export type { ExportCtx, ExporterDefinition } from './exporters';

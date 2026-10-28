@@ -24,9 +24,9 @@ function hertzOfNote(bookings: Bookings, start: number): number[] {
 
 async function runTuningSong() {
   const result = await runMusicProject('music-tuning.json');
-  const notes = musicMessages(result.messages).map(
-    (message) => message.data as { start: number; noteValue: string; pitches: string[] },
-  );
+  const notes = musicMessages(result.messages)
+    .filter((message) => message.name === 'music.notePlayed')
+    .map((message) => message.data as { start: number; noteValue: string; pitches: string[] });
   return { ...result, notes };
 }
 

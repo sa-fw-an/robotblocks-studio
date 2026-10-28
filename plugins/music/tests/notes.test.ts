@@ -163,8 +163,9 @@ test('a number up to 12 in the pitch block is a degree of the scale, as in v3: 5
   runBlock(pitch, world, { pitch: 5 });
   runBlock(setKey, world, { key: 'G', mode: 'major' });
   runBlock(pitch, world, { pitch: 4 });
+  const notes = world.sent.filter((sent) => sent.name === 'music.notePlayed');
 
-  expect(world.sent.map((sent) => sent.data)).toMatchObject([
+  expect(notes.map((sent) => sent.data)).toMatchObject([
     { pitches: ['G 4'] },
     { pitches: ['C 4'] },
   ]);
