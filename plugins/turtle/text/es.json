@@ -151,5 +151,17 @@
   "pen-size": {
     "label": "grosor del lápiz",
     "help": "Da qué tan grueso dibuja el lápiz."
+  },
+  "pen-red": {
+    "label": "rojo",
+    "help": "Da cuánto rojo tiene el color del lápiz, de 0 a 100."
+  },
+  "pen-green": {
+    "label": "verde",
+    "help": "Da cuánto verde tiene el color del lápiz, de 0 a 100."
+  },
+  "pen-blue": {
+    "label": "azul",
+    "help": "Da cuánto azul tiene el color del lápiz, de 0 a 100."
   }
 }

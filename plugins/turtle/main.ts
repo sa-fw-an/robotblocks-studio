@@ -30,6 +30,9 @@ import colorBlock from './blocks/color';
 import shadeBlock from './blocks/shade';
 import greyBlock from './blocks/grey';
 import penSizeBlock from './blocks/pen-size';
+import penRedBlock from './blocks/pen-red';
+import penGreenBlock from './blocks/pen-green';
+import penBlueBlock from './blocks/pen-blue';
 import colors from './colors';
 import memory from './memory';
 import { hideTurtles } from './sprites';
@@ -68,6 +71,9 @@ export default definePlugin({
     shadeBlock,
     greyBlock,
     penSizeBlock,
+    penRedBlock,
+    penGreenBlock,
+    penBlueBlock,
   ],
   palettes: [
     { name: 'graphics', color: 'graphics' },

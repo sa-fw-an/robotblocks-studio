@@ -8,7 +8,8 @@ One turtle for each stack, which moves and draws with its pen as its stack runs.
   `control-point-1`, `control-point-2`, `clear`, `wrap` (holder), and the values `x`, `y`, `heading`.
 - **Pen palette:** `pen-up`, `pen-down`, `set-pen-size`, `set-color`, `set-hue`, `set-shade`, `set-grey`,
   `set-translucency`, `fill` (holder), `hollow-line` (holder), `set-font`, `write`, and the values
-  `color`, `shade`, `grey`, `pen-size`.
+  `color`, `shade`, `grey`, `pen-size`, and `pen-red`, `pen-green`, `pen-blue` (v3's red, green and
+  blue: each part of the pen colour from 0 to 100, through the stage's `colorToRgb`).
 - **Shared memory:** one turtle per stack, by the stack's top block id. Play makes it fresh, so every
   turtle starts again at home: centre, facing up, pen down, size 5, shade 50, grey 100, and a pen
   colour by turtle number (0, 10, 20…). A clicked stack keeps its turtle where it stopped.
