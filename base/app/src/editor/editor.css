@@ -18,9 +18,21 @@
   -webkit-touch-callout: none;
 }
 
+/* A faint dot grid under the blocks; workspace-grid.tsx moves and zooms it with them. */
+.rbs-workspace-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ui-text) 16%, transparent) 1px,
+    transparent 1.5px
+  );
+  pointer-events: none;
+}
+
 .rbs-surface:focus-visible {
-  outline: 3px solid var(--ui-focus);
-  outline-offset: -3px;
+  outline: var(--rbs-focus-outline);
+  outline-offset: -2px;
 }
 
 .rbs-world {
@@ -48,7 +60,8 @@
   left: 0;
   top: 0;
   overflow: visible;
-  filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--ui-text) 20%, transparent));
+  /* A soft, close shadow lifts each block a little off the workspace. */
+  filter: drop-shadow(0 1px 1.5px color-mix(in srgb, var(--ui-text) 22%, transparent));
 }
 
 /* 2 px outlines on whole-px edges cover whole pixels at 1x, 2x and 3x, so they stay crisp (04 §9.1). */
@@ -121,7 +134,7 @@
 
 .rbs-value-box:focus-visible,
 .rbs-value-box.is-target {
-  outline: 3px solid var(--ui-focus);
+  outline: var(--rbs-focus-outline);
 }
 
 .rbs-block.is-moving {
@@ -200,117 +213,8 @@
   opacity: 0.3;
 }
 
-.rbs-workspace-buttons {
-  position: absolute;
-  inset-inline-end: 12px;
-  bottom: 12px;
-  display: flex;
-  gap: 6px;
-}
-
-/* Hit targets are at least 44 × 44 px (08 §13.1). */
-.rbs-square-button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  color: var(--ui-text);
-}
-
-.rbs-square-button.is-open {
-  border-color: var(--ui-error);
-  color: var(--ui-error);
-}
-
-.rbs-square-button[aria-pressed='true'] {
-  border-color: var(--ui-focus);
-  color: var(--ui-focus);
-}
-
-.rbs-square-button:focus-visible,
-.rbs-menu button:focus-visible,
-.rbs-palette-block:focus-visible,
-.rbs-search:focus-visible {
-  outline: 3px solid var(--ui-focus);
-  outline-offset: 2px;
-}
-
-.rbs-menu {
-  position: fixed;
-  z-index: 50;
-  display: flex;
-  flex-direction: column;
-  min-width: 200px;
-  padding: 4px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-}
-
-/* Right to left, a menu hangs to the left of the point it opens at (09 §9.5). */
-[dir='rtl'] .rbs-menu {
-  transform: translateX(-100%);
-}
-
-.rbs-menu button {
-  min-height: 44px;
-  padding: 0 12px;
-  border: 0;
-  background: none;
-  color: var(--ui-text);
-  font: inherit;
-  text-align: start;
-}
-
-.rbs-trash-panel,
-.rbs-bubble {
-  position: absolute;
-  inset-inline-end: 12px;
-  bottom: 68px;
-  max-width: 320px;
-  padding: 12px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  color: var(--ui-text);
-}
-
-/* The "Save to My Blocks" form: its name box on one line, then Save and Cancel (08 §9).
-   It sits on the starting side, clear of the stage card on the other side. */
-.rbs-my-block-form {
-  inset-inline: 12px auto;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-
-.rbs-my-block-form input {
-  flex: 1 1 100%;
-  min-height: 40px;
-  padding: 0 10px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  color: var(--ui-text);
-  font: inherit;
-}
-
-.rbs-my-block-form button {
-  min-height: 40px;
-  padding: 0 14px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  color: var(--ui-text);
-  font: inherit;
-}
-
 .rbs-block:focus-visible {
-  outline: 3px solid var(--ui-focus);
+  outline: var(--rbs-focus-outline);
   outline-offset: 2px;
 }
 
@@ -323,5 +227,5 @@
 }
 
 .rbs-plugged-slot:focus-visible {
-  outline: 3px solid var(--ui-focus);
+  outline: var(--rbs-focus-outline);
 }
