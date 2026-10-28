@@ -20,11 +20,13 @@ the same score. It adds no blocks and nothing on screen.
   The score's tempo is the first part's.
 - A key, meter or tempo change later on is written just before the next note, and only when it
   changes something. A meter change starts a new bar, even when the bar before it is not full.
+- A pickup is the stack's first `music.pickup` block's typed length. It makes the first bar
+  short: LilyPond writes `\partial`, MusicXML marks bar 0 implicit, and ABC just writes the short
+  bar. A pickup as long as a bar is ignored.
 - Drums use v3's short names (`sn`, `bd`, `hh`…) and sit on the usual drum staff lines.
 
 ## Not yet
 
-- Pickups.
 - Slurs, staccato, crescendo and other markings.
 
 ## Needs

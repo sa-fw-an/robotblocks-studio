@@ -32,25 +32,25 @@ function describe(measures: ScoreMeasure[]): string[] {
 }
 
 test('a note that crosses a bar line is split there and tied across it', () => {
-  const measures = layOutMeasures([note(1, 2), note(1, 2)], THREE_FOUR);
+  const measures = layOutMeasures([note(1, 2), note(1, 2)], THREE_FOUR, undefined);
 
   expect(describe(measures)).toEqual(['c1/2 c1/4~', 'c1/4']);
 });
 
 test('a rest that crosses a bar line is split there but never tied', () => {
-  const measures = layOutMeasures([note(1, 2), rest(1, 2)], THREE_FOUR);
+  const measures = layOutMeasures([note(1, 2), rest(1, 2)], THREE_FOUR, undefined);
 
   expect(describe(measures)).toEqual(['c1/2 r1/4', 'r1/4']);
 });
 
 test('three 1/12 notes are a triplet of eighths: 3 in the time of 2', () => {
-  const measures = layOutMeasures([note(1, 12), note(1, 12), note(1, 12)], THREE_FOUR);
+  const measures = layOutMeasures([note(1, 12), note(1, 12), note(1, 12)], THREE_FOUR, undefined);
 
   expect(describe(measures)).toEqual(['c1/8 3:2 c1/8 3:2 c1/8 3:2']);
 });
 
 test('a 1/6 and a 1/12 make one triplet: a quarter and an eighth in the time of a quarter', () => {
-  const measures = layOutMeasures([note(1, 6), note(1, 12)], THREE_FOUR);
+  const measures = layOutMeasures([note(1, 6), note(1, 12)], THREE_FOUR, undefined);
 
   expect(describe(measures)).toEqual(['c1/4 3:2 c1/8 3:2']);
   expect(measures[0]?.notes.map((written) => written.tuplet?.place)).toEqual(['first', 'last']);
@@ -60,6 +60,7 @@ test('five 1/20 notes are a quintuplet of sixteenths: 5 in the time of 4', () =>
   const measures = layOutMeasures(
     Array.from({ length: 5 }, () => note(1, 20)),
     THREE_FOUR,
+    undefined,
   );
 
   expect(
@@ -67,4 +68,10 @@ test('five 1/20 notes are a quintuplet of sixteenths: 5 in the time of 4', () =>
       ?.split(' ')
       .filter((head) => head === '5:4'),
   ).toHaveLength(5);
+});
+
+test('a pickup of 1/4 is a short first bar, and bar 1 starts after it', () => {
+  const measures = layOutMeasures([note(1, 4), note(3, 4)], THREE_FOUR, makeFraction(1, 4));
+
+  expect(describe(measures)).toEqual(['c1/4', 'c1/2.']);
 });
