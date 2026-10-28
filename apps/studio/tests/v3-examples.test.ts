@@ -20,8 +20,9 @@ const NEEDS_SOMEONE = new Set([
   'tonality-square.json',
 ]);
 const PLACEHOLDER_PREFIX = 'v3.';
-// The biggest examples, like a dragon curve of thousands of lines, take a few seconds to run.
-const RUN_TIMEOUT = 30_000;
+// The biggest examples, like Animated circles, take about 11 s on a quiet computer and several times that
+// on a busy one, so the first test to run each example gets room to finish.
+const RUN_TIMEOUT = 120_000;
 const NOTE_BLOCKS = ['music.note', 'music.rhythm', 'music.simple-tuplet'];
 const DRAWING_BLOCKS = [
   'turtle.forward',
@@ -108,16 +109,20 @@ test.each(examples)(
   },
 );
 
-test.each(examples)('$title fails no block, apart from blocks we lack', async ({ file }) => {
-  const { failures } = await runOnce(file);
+test.each(examples)(
+  '$title fails no block, apart from blocks we lack',
+  { timeout: RUN_TIMEOUT },
+  async ({ file }) => {
+    const { failures } = await runOnce(file);
 
-  const unexpected = failures.filter(
-    (failure) =>
-      !failure.blockName.startsWith(PLACEHOLDER_PREFIX) &&
-      !(KNOWN_GAPS[file] ?? []).includes(failure.blockName),
-  );
-  expect(unexpected).toEqual([]);
-});
+    const unexpected = failures.filter(
+      (failure) =>
+        !failure.blockName.startsWith(PLACEHOLDER_PREFIX) &&
+        !(KNOWN_GAPS[file] ?? []).includes(failure.blockName),
+    );
+    expect(unexpected).toEqual([]);
+  },
+);
 
 // A known gap stops a thread early, so those examples are left out here.
 const fullyConverted = examples.filter(
