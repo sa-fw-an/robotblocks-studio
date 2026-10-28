@@ -47,3 +47,36 @@ test('an empty mouth runs nothing, with no error', async () => {
   expect(saidWords(result.messages)).toEqual(['done']);
   expect(result.errors).toEqual([]);
 });
+
+test('eachTimes runs each block of a mouth that many times in a row, a whole repeat included', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'a1' } },
+      a1: { name: 'test.eachTwice', inside: { do: 'a2' } },
+      a2: { name: 'test.repeat', slots: { times: 2 }, inside: { do: 'a3' }, next: 'a5' },
+      a3: { name: 'test.say', slots: { words: 'A' }, next: 'a4' },
+      a4: { name: 'test.say', slots: { words: 'B' } },
+      a5: { name: 'test.say', slots: { words: 'C' } },
+    },
+    ['s1'],
+  );
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+
+  expect(saidWords(result.messages)).toEqual(['A', 'B', 'A', 'B', 'A', 'B', 'A', 'B', 'C', 'C']);
+});
+
+test('a signal inside an eachTimes mouth stops the copies and the blocks after it', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'a1' } },
+      a1: { name: 'test.eachTwice', inside: { do: 'a2' }, next: 'a4' },
+      a2: { name: 'test.stop', next: 'a3' },
+      a3: { name: 'test.say', slots: { words: 'inside' } },
+      a4: { name: 'test.say', slots: { words: 'after' } },
+    },
+    ['s1'],
+  );
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+
+  expect(saidWords(result.messages)).toEqual([]);
+});
