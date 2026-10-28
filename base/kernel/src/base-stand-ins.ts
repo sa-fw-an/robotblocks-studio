@@ -8,6 +8,7 @@ function notJoinedYet(): never {
 export function makeBaseStandIns(): BaseParts {
   return {
     readSetting: notJoinedYet,
+    changeUserSetting: notJoinedYet,
     findText: notJoinedYet,
     announce: notJoinedYet,
     openTool: notJoinedYet,

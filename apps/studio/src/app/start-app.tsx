@@ -23,6 +23,7 @@ import {
 import type { Database } from '@rbs/app/storage';
 import { baseClock } from '@rbs/engine';
 import { choosePlugins } from '@rbs/kernel';
+import type { PlainValue } from '@rbs/plugin-api';
 import { catalog } from '../catalog';
 import { keepLoadedFilesOffline } from '../offline/keep-files-offline';
 import { readCustomPresets, readPresetChoice } from '../presets/preset-choice';
@@ -137,6 +138,12 @@ async function startParts(
   };
 }
 
+// A plugin changes a user setting only once the app is drawn, since a user acts on it (03 §12).
+function changeUserSetting(parts: AppParts | undefined, name: string, value: PlainValue): void {
+  if (parts === undefined) throw new Error('The app is still starting');
+  void parts.userSettings.change(name, value);
+}
+
 // The Engine of the newest rebuild, since each rebuild makes a new one (03 §11.2).
 function showHiddenTabVisuals(parts: AppParts | undefined): void {
   if (parts === undefined) return;
@@ -160,6 +167,9 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
     chosen: choosePlugins(preset, choice.changes),
     presetSettings: preset.settings,
     readUserValues: () => started.parts?.userSettings.read() ?? firstValues,
+    changeUserSetting: (name, value) => {
+      changeUserSetting(started.parts, name, value);
+    },
     clock: baseClock,
     timer: makeAppTimer(() => {
       showHiddenTabVisuals(started.parts);

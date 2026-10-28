@@ -22,10 +22,17 @@ export const NO_ASSETS: BaseParts['assets'] = {
   read: () => Promise.resolve(undefined),
 };
 
+/** For pages and tests that keep no user settings: nothing is stored, and a change is not kept. */
+export const NO_USER_SETTINGS: Pick<BaseSetup, 'readUserValues' | 'changeUserSetting'> = {
+  readUserValues: () => ({}),
+  changeUserSetting: () => undefined,
+};
+
 /** What the entry needs to start the base: which plugins, the user's settings, and the clock and timer for live runs. */
 type BaseSetup = PluginChoice & {
   catalog: readonly CatalogEntry[];
   readUserValues: () => Readonly<Record<string, PlainValue>>;
+  changeUserSetting: BaseParts['changeUserSetting'];
   clock: Clock;
   timer: WakeUpTimer;
   // The app's one screen-reader announcer, which plugins speak through (09 §13.1).
@@ -107,6 +114,7 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
         presetSettings: late.presetSettings,
         project: joined(late.program).read(),
       }),
+    changeUserSetting: setup.changeUserSetting,
     program: {
       read: () => joined(late.program).read(),
       apply: (step) => {

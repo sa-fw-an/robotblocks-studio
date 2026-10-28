@@ -1,5 +1,6 @@
 import { makeFraction } from '@rbs/plugin-api';
-import type { BlockCtx, Fraction, SettingsApi } from '@rbs/plugin-api';
+import type { BlockCtx, Fraction } from '@rbs/plugin-api';
+import type { SettingsReader } from './player';
 import { QUARTERS_PER_WHOLE_NOTE } from './beat-time';
 import memory from './memory';
 import type { Meter, MusicThreadMemory, TemperamentChoice } from './memory';
@@ -31,7 +32,7 @@ export function quarterNotesPerMinute(beatsPerMinute: number, beatValue: Fractio
 /** The thread's own tempo, or else the master tempo at that run time, or else the setting (07 §7). */
 export function tempoAt(
   ctx: BlockCtx,
-  settings: SettingsApi,
+  settings: SettingsReader,
   thread: MusicThreadMemory,
   runTime: number,
 ): number {
@@ -40,14 +41,14 @@ export function tempoAt(
   return changes.at(-1)?.bpm ?? settings.read(TEMPO_SETTING);
 }
 
-export function meterOf(settings: SettingsApi, thread: MusicThreadMemory): Meter {
+export function meterOf(settings: SettingsReader, thread: MusicThreadMemory): Meter {
   if (thread.meter !== null) return thread.meter;
   const [beats = '4', value = '4'] = settings.read(METER_SETTING).split('/');
   return { beatsPerBar: Number(beats), beatValue: makeFraction(1, Number(value)) };
 }
 
 // A custom list that can't be read plays in equal temperament; `set-temperament` says so with an error.
-function temperamentOf(settings: SettingsApi, choice: TemperamentChoice): Temperament {
+function temperamentOf(settings: SettingsReader, choice: TemperamentChoice): Temperament {
   const ratios = ratiosOf(choice.name, settings.read(CUSTOM_TEMPERAMENT_SETTING));
   if (ratios === undefined) return EQUAL_TEMPERAMENT;
   return { name: choice.name, ratios, base: choice.base };
@@ -58,7 +59,7 @@ function scaleOf(key: Key, modes: Record<string, number[]>): Scale {
 }
 
 /** The tuning from the settings alone, before any block changes the key, movable do or temperament. */
-export function defaultTuning(settings: SettingsApi): Tuning {
+export function defaultTuning(settings: SettingsReader): Tuning {
   const key = { tonic: settings.read(KEY_SETTING), mode: settings.read(MODE_SETTING) };
   const temperament = { name: settings.read(TEMPERAMENT_SETTING), base: EQUAL_TEMPERAMENT.base };
   return {
@@ -70,7 +71,7 @@ export function defaultTuning(settings: SettingsApi): Tuning {
   };
 }
 
-export function tuningOf(settings: SettingsApi, thread: MusicThreadMemory): Tuning {
+export function tuningOf(settings: SettingsReader, thread: MusicThreadMemory): Tuning {
   const tuning = defaultTuning(settings);
   const key = thread.key ?? tuning.key;
   return {
@@ -85,6 +86,6 @@ export function tuningOf(settings: SettingsApi, thread: MusicThreadMemory): Tuni
   };
 }
 
-export function instrumentOf(settings: SettingsApi, thread: MusicThreadMemory): string {
+export function instrumentOf(settings: SettingsReader, thread: MusicThreadMemory): string {
   return thread.instrument ?? thread.defaultInstrument ?? settings.read(INSTRUMENT_SETTING);
 }
