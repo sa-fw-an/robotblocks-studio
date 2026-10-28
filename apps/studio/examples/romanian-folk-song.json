@@ -267,16 +267,16 @@
     "b165": { "name": "music.rhythm", "slots": { "value": "1/16", "count": 2 }, "next": "b168" },
     "b168": { "name": "music.rhythm", "slots": { "value": "1/8", "count": 1 } },
     "b163": { "name": "logic.action", "slots": { "name": "16,16,8" }, "inside": { "do": "b165" } },
-    "b174": { "name": "v3.sixteenthNote", "next": "b178" },
-    "b178": { "name": "v3.sixteenthNote", "next": "b179" },
-    "b179": { "name": "v3.sixteenthNote" },
+    "b174": { "name": "music.rhythm", "slots": { "count": 1, "value": "1/16" }, "next": "b178" },
+    "b178": { "name": "music.rhythm", "slots": { "count": 1, "value": "1/16" }, "next": "b179" },
+    "b179": { "name": "music.rhythm", "slots": { "count": 1, "value": "1/16" } },
     "b171": {
       "name": "music.tuplet",
       "slots": { "value": "1/8" },
       "inside": { "do": "b174" },
       "next": "b175"
     },
-    "b175": { "name": "v3.eighthNote" },
+    "b175": { "name": "music.rhythm", "slots": { "count": 1, "value": "1/8" } },
     "b176": { "name": "logic.action", "slots": { "name": "24*3,8" }, "inside": { "do": "b171" } },
     "b184": { "name": "music.pitch", "slots": { "pitch": { "name": "mi", "octave": 5 } } },
     "b182": {

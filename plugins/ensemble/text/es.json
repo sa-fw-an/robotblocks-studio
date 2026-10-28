@@ -9,7 +9,9 @@
     "noThreadNumber": "No hay ninguna tortuga número {number}.",
     "threadRunning": "La tortuga '{name}' ya se está ejecutando.",
     "needsTurtle": "Este bloque necesita el complemento Tortuga. Actívalo en Ajustes.",
-    "needsData": "Este bloque necesita el complemento Datos. Actívalo en Ajustes."
+    "needsData": "Este bloque necesita el complemento Datos. Actívalo en Ajustes.",
+    "needsMusic": "Este bloque necesita el complemento Música. Actívalo en Ajustes.",
+    "notRunning": "La tortuga '{name}' no está funcionando ahora."
   },
   "name": {
     "label": "nombre de la tortuga",
@@ -93,5 +95,20 @@
     "label": "índice de la pila de la tortuga",
     "slots": { "name": "nombre", "index": "índice" },
     "help": "Devuelve el valor en este lugar de la pila de la tortuga con este nombre, contando desde 1."
+  },
+  "thread-pitch": {
+    "label": "número de tono de la tortuga",
+    "slots": { "name": "nombre" },
+    "help": "Devuelve el último tono que tocó la tortuga con este nombre, como número de tono."
+  },
+  "thread-notes-played": {
+    "label": "notas tocadas por la tortuga",
+    "slots": { "name": "nombre" },
+    "help": "Devuelve cuántas notas redondas ha tocado hasta ahora la tortuga con este nombre."
+  },
+  "thread-note-value": {
+    "label": "valor de nota de la tortuga",
+    "slots": { "name": "nombre" },
+    "help": "Devuelve el valor de la nota que toca ahora la tortuga con este nombre, o de su última nota."
   }
 }

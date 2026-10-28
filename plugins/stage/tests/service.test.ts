@@ -125,3 +125,13 @@ test('the service reads colours the same way the colour slot does', async () => 
   expect(world.service.readColor(20)).toEqual({ hue: 20, shade: 50, grey: 100 });
   expect(world.service.readColor('not a colour')).toBeUndefined();
 });
+
+test('the service gives the screen red, green and blue of a colour, as the stage paints it', async () => {
+  const world = await startStageWorld();
+
+  expect(world.service.colorToRgb({ hue: 0, shade: 100, grey: 0 })).toEqual({
+    red: 255,
+    green: 255,
+    blue: 255,
+  });
+});

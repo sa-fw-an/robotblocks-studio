@@ -70,6 +70,8 @@ export type StageService = {
   edges(): StageEdges;
   /** Reads a value as a colour: a number is a hue, text like `#ff0000` is read, a colour value is kept. Undefined when it isn't one (04 §6.1). */
   readColor(value: Value): StageColor | undefined;
+  /** The screen colour of a colour, each of red, green and blue 0 to 255, like v3's red, green and blue blocks read. */
+  colorToRgb(color: StageColor): { red: number; green: number; blue: number };
 };
 
 /** What the stage shows at the end of a render: the picture a picture exporter saves. */

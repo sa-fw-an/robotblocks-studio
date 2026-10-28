@@ -8,7 +8,9 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "tools", "version": 1 },
+    { "name": "status", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -65,7 +67,7 @@
     "b6": { "name": "logic.print", "slots": { "value": { "block": "b7" } }, "next": "b8" },
     "b9": { "name": "music.whole-notes-played" },
     "b8": { "name": "logic.print", "slots": { "value": { "block": "b9" } } },
-    "b2": { "name": "v3.status", "inside": { "mouth1": "b10" } },
+    "b2": { "name": "status.status", "inside": { "do": "b10" } },
     "b23": { "name": "music.interval-name", "slots": { "interval": "major-2" } },
     "b22": { "name": "music.interval-name", "slots": { "interval": "major-6" } },
     "b171": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 4 } } },

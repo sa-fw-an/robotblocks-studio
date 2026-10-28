@@ -46,6 +46,8 @@ export function makeFakeStage(edges: StageEdges = TEST_EDGES): FakeStage {
     },
     edges: () => edges,
     readColor: readFakeColor,
+    // Red is the hue, green the shade and blue the grey, so a test can see which part was read.
+    colorToRgb: ({ hue, shade, grey }) => ({ red: hue, green: shade, blue: grey }),
   };
 }
 

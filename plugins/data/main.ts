@@ -1,4 +1,5 @@
 import { definePlugin, downloadFile } from '@rbs/plugin-api';
+import type { PluginApi } from '@rbs/plugin-api';
 import pushBlock from './blocks/push';
 import popBlock from './blocks/pop';
 import indexBlock from './blocks/index';
@@ -17,10 +18,23 @@ import dictionaryBlock from './blocks/dictionary';
 import showDictionaryBlock from './blocks/show-dictionary';
 import saveDictionaryBlock from './blocks/save-dictionary';
 import setDictionaryBlock from './blocks/set-dictionary';
+import loadHeapBlock from './blocks/load-heap';
+import loadDictionaryBlock from './blocks/load-dictionary';
 import colors from './colors';
+import { loadDataFiles, readDataFile } from './data-files';
+import type { DataFiles } from './data-files';
 import { heapOfStack, readHeapEntry } from './heaps';
 import memory from './memory';
 import type { DataService } from './services';
+
+// The run hooks get the plugin's `api`, so they find the files read for it by it.
+const filesOfApi = new WeakMap<PluginApi, DataFiles>();
+
+function findDataFiles(api: PluginApi): DataFiles {
+  const files = filesOfApi.get(api);
+  if (files === undefined) throw new Error('The data plugin has not started');
+  return files;
+}
 
 export default definePlugin({
   blocks: [
@@ -36,12 +50,14 @@ export default definePlugin({
     showHeapBlock,
     saveHeapBlock,
     setHeapBlock,
+    loadHeapBlock,
     setBlock,
     getBlock,
     dictionaryBlock,
     showDictionaryBlock,
     saveDictionaryBlock,
     setDictionaryBlock,
+    loadDictionaryBlock,
   ],
   palettes: [
     { name: 'heap', color: 'heap' },
@@ -50,12 +66,21 @@ export default definePlugin({
   colors,
   memory,
   start(api) {
+    const files: DataFiles = new Map();
+    filesOfApi.set(api, files);
     const service: DataService = {
       readHeapEntry: (ctx, stack, index) => readHeapEntry(heapOfStack(ctx, stack), index),
       saveFile(fileName, text) {
         if (!api.engine.isRendering()) downloadFile(fileName, text, 'application/json');
       },
+      readFile: (file) => readDataFile(files, file),
     };
     api.services.provide('data', service);
+  },
+  run: {
+    // A headless run reads the files too, so an export loads the same heap.
+    async prepare(api) {
+      await loadDataFiles(api, findDataFiles(api));
+    },
   },
 });

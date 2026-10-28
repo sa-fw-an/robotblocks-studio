@@ -6,6 +6,7 @@ import numberToOctave from '../blocks/number-to-octave';
 import numberToPitch from '../blocks/number-to-pitch';
 import pitch from '../blocks/pitch';
 import pitchToHertz from '../blocks/pitch-to-hertz';
+import randomSolfege from '../blocks/random-solfege';
 import setPitchNumberOffset from '../blocks/set-pitch-number-offset';
 import setKey from '../blocks/set-key';
 import setTemperament from '../blocks/set-temperament';
@@ -83,4 +84,23 @@ test('consonant-step-up and -down give the semitones to the next scale notes fro
 
   runBlock(pitch, world, { pitch: 'do 5' });
   expect(runBlock(consonantStepDown, world)).toBe(-1);
+});
+
+test('random solfège picks a name from the first up to the second, both included', () => {
+  const world = makeFakeWorld();
+  const picks = [0, 0.5, 0.99].map((chance) => {
+    world.ctx.random = () => chance;
+    return runBlock(randomSolfege, world, { from: 're', to: 'sol' });
+  });
+
+  expect(picks).toEqual(['re', 'fa', 'sol']);
+});
+
+test('random solfège from sol to re goes on into the next octave, as in v3', () => {
+  const world = makeFakeWorld();
+  world.ctx.random = () => 0.99;
+
+  expect(runBlock(randomSolfege, world, { from: 'sol', to: 're' })).toBe('re');
+  world.ctx.random = () => 0.4;
+  expect(runBlock(randomSolfege, world, { from: 'sol', to: 're' })).toBe('ti');
 });

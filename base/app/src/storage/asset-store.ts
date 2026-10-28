@@ -3,7 +3,7 @@ import { hashBytes } from './asset-blobs';
 import type { Database } from './database';
 
 const MOST_ASSET_BYTES = 20 * 1024 * 1024; // 05 §12, not final
-// The common picture and sound types; anything else is refused (05 §12).
+// The common picture and sound types, and JSON or plain text for data files; anything else is refused (05 §12).
 const ASSET_TYPES = [
   'image/png',
   'image/jpeg',
@@ -16,13 +16,16 @@ const ASSET_TYPES = [
   'audio/ogg',
   'audio/webm',
   'audio/mp4',
+  'application/json',
+  'text/plain',
 ];
 // Enough of the hash to tell a project's files apart, short enough to read.
 const ID_HASH_LENGTH = 12;
 const EXTENSION = /\.([a-z0-9]{1,8})$/;
 
 function checkAddedFile(file: AddedFile): void {
-  if (!ASSET_TYPES.includes(file.type)) throw new Error(`${file.name} isn't a picture or a sound`);
+  if (!ASSET_TYPES.includes(file.type))
+    throw new Error(`${file.name} isn't a picture, a sound or a data file`);
   if (file.bytes.length > MOST_ASSET_BYTES) throw new Error(`${file.name} is over 20 MB`);
 }
 

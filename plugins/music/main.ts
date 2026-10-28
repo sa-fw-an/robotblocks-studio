@@ -20,6 +20,7 @@ import sharpBlock from './blocks/sharp';
 import flatBlock from './blocks/flat';
 import currentPitchBlock from './blocks/current-pitch';
 import pitchAsBlock from './blocks/pitch-as';
+import randomSolfegeBlock from './blocks/random-solfege';
 import scaleDegreeBlock from './blocks/scale-degree';
 import nthModalPitchBlock from './blocks/nth-modal-pitch';
 import accidentalBlock from './blocks/accidental';
@@ -130,6 +131,7 @@ export default definePlugin({
     flatBlock,
     currentPitchBlock,
     pitchAsBlock,
+    randomSolfegeBlock,
     scaleDegreeBlock,
     nthModalPitchBlock,
     accidentalBlock,

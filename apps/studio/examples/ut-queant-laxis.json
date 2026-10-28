@@ -8,7 +8,9 @@
   "plugins": [
     { "name": "logic", "version": 1 },
     { "name": "sound", "version": 1 },
-    { "name": "music", "version": 2 }
+    { "name": "music", "version": 2 },
+    { "name": "tools", "version": 1 },
+    { "name": "status", "version": 1 }
   ],
   "settings": {},
   "pluginData": {},
@@ -366,6 +368,6 @@
     "b452": { "name": "logic.print", "slots": { "value": { "block": "b453" } }, "next": "b454" },
     "b455": { "name": "music.whole-notes-played" },
     "b454": { "name": "logic.print", "slots": { "value": { "block": "b455" } } },
-    "b448": { "name": "v3.status", "inside": { "mouth1": "b456" } }
+    "b448": { "name": "status.status", "inside": { "do": "b456" } }
   }
 }

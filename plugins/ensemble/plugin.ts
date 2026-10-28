@@ -8,5 +8,5 @@ export default {
   description: 'ensemble.description',
   needs: ['logic'],
   // The turtle service draws through the calling block's ctx, so ensemble may reach the stage too.
-  optionalNeeds: ['turtle', 'data', 'stage'],
+  optionalNeeds: ['turtle', 'data', 'stage', 'music'],
 } satisfies PluginInfo;
