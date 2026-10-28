@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import type { NoteBooking } from '../../../plugins/sound/services';
 import { catalog } from '../src/catalog';
 import { beepPlugin } from '../src/sound-check/beep-plugin';
-import { NO_ASSETS, startBase } from '../src/start-base';
+import { NO_ASSETS, NO_USER_SETTINGS, startBase } from '../src/start-base';
 import { makeTestPlugin, openProject, readTestFile } from './test-base';
 
 // A stand-in for the sound plugin that writes down what was booked, so tests make no sound.
@@ -28,7 +28,7 @@ test('the sound check books a steady beat from two threads at exact run times', 
     catalog: [...logic, makeRecordingSound(bookings), beepPlugin],
     chosen: ['logic', 'beep'],
     presetSettings: {},
-    readUserValues: () => ({}),
+    ...NO_USER_SETTINGS,
     clock,
     timer: clock,
     announce: () => undefined,

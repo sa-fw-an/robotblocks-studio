@@ -15,7 +15,10 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
   const api: PluginApi = {
     services: { provide: () => undefined, get: () => sound as never, find: () => sound as never },
     messages: { send: (name) => sent.push(name), on: () => undefined },
-    settings: { read: (setting) => (setup.settings?.[setting.name] ?? setting.default) as never },
+    settings: {
+      read: (setting) => (setup.settings?.[setting.name] ?? setting.default) as never,
+      change: () => undefined,
+    },
     text: { find: (key) => key },
     announce: () => undefined,
     program: { read: () => ({}) as never, apply: () => undefined, findSlotValues: () => [] },

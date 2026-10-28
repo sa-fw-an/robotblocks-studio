@@ -4,7 +4,7 @@ import { connectRun } from '@rbs/app';
 import { baseClock } from '@rbs/engine';
 import { ProjectFileError } from '@rbs/program';
 import { catalog } from '../catalog';
-import { startBase } from '../start-base';
+import { NO_USER_SETTINGS, startBase } from '../start-base';
 import type { Base } from '../start-base';
 import { makeEmbeddedAssets } from './embedded-assets';
 import { makePageTimer } from './page-timer';
@@ -31,7 +31,7 @@ function startPlayerBase({ projectText, assetFiles }: PlayerData): Promise<Base>
     catalog,
     chosen: readPluginNames(projectText),
     presetSettings: {},
-    readUserValues: () => ({}),
+    ...NO_USER_SETTINGS,
     clock: baseClock,
     timer: makePageTimer(),
     // The page has no screen-reader announcer, so what plugins announce goes nowhere.
