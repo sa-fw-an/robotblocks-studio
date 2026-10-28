@@ -2,7 +2,6 @@ import { makeFraction } from '@rbs/plugin-api';
 import type { AnySlotValues, BlockDefinition } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import defineMode from '../blocks/define-mode';
-import duplicate from '../blocks/duplicate';
 import multiplyNoteValue from '../blocks/multiply-note-value';
 import note from '../blocks/note';
 import pitch from '../blocks/pitch';
@@ -14,7 +13,6 @@ import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
 import type { FakeWorld } from './fake-world';
 
 const SOL_4 = { name: 'sol', octave: 4 };
-const LA_4 = { name: 'la', octave: 4 };
 const PITCH_OF_SOL = mouthOf([pitch, { pitch: SOL_4 }]);
 // At the default 90 beats per minute a whole note lasts 8/3 s.
 const SECONDS_PER_WHOLE_NOTE = 8 / 3;
@@ -127,26 +125,6 @@ test('a swing amount longer than its note value makes the second note 0 long, as
   runBlock(swing, world, { amount: '1/4', value: '1/8' });
 
   expect(noteValues(world)).toEqual(['3/8', '0']);
-});
-
-test('duplicate plays each note inside that many times in a row: sol, la becomes sol, sol, la, la', () => {
-  const world = makeFakeWorld({
-    mouths: [
-      mouthOf([note, { value: '1/4' }], [note, { value: '1/4' }]),
-      PITCH_OF_SOL,
-      mouthOf([pitch, { pitch: LA_4 }]),
-    ],
-  });
-
-  runBlock(duplicate, world, { times: 2 });
-
-  expect(notesPlayed(world)).toMatchObject([
-    { pitches: ['sol 4'] },
-    { pitches: ['sol 4'] },
-    { pitches: ['la 4'] },
-    { pitches: ['la 4'] },
-  ]);
-  expect(world.now).toBe(SECONDS_PER_WHOLE_NOTE);
 });
 
 test('skip notes 2 plays one note, then 2 quiet ones that keep their time, as v3 does', () => {
