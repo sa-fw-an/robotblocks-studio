@@ -6,7 +6,7 @@ import type {
   ScorePart,
   WrittenNote,
 } from '../score/services';
-import { noteElements, xmlText } from './musicxml-notes';
+import { directionsAfter, directionsBefore, noteElements, xmlText } from './musicxml-notes';
 
 // No DOCTYPE: its address would be a link outside the app, and notation programs know the file by its root element (10 §4).
 const XML_HEAD = '<?xml version="1.0" encoding="UTF-8"?>';
@@ -78,7 +78,12 @@ function changeElements(change: ScoreChange | undefined, part: ScorePart): strin
 }
 
 function noteLines(note: WrittenNote, part: ScorePart, wasTied: boolean, divisions: number) {
-  return [...changeElements(note.change, part), ...noteElements(note, wasTied, divisions)];
+  return [
+    ...changeElements(note.change, part),
+    ...directionsBefore(note.marks),
+    ...noteElements(note, wasTied, divisions),
+    ...directionsAfter(note.marks),
+  ];
 }
 
 // The first bar carries the part's clef, key, meter and, in the first part, the tempo.

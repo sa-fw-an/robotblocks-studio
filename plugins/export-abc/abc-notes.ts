@@ -1,5 +1,7 @@
 import { makeFraction, multiplyFractions } from '@rbs/plugin-api';
 import type {
+  HairpinKind,
+  NoteMarks,
   ScoreChange,
   ScoreKey,
   ScoreMeasure,
@@ -72,9 +74,32 @@ function tupletOpening(note: WrittenNote, notes: readonly WrittenNote[], index: 
 /** Where a part has got to: the key in force, which a key change moves on, and how its changes are written. */
 export type PartPlace = { key: ScoreKey; changeFields: (change: ScoreChange) => string };
 
+const HAIRPIN_SIGNS: Record<HairpinKind, string> = { crescendo: '<', decrescendo: '>' };
+
+// Decorations go before the note: a hairpin's start, a slur's (, the dynamic, v3's !accent! and . for staccato.
+function marksBefore(marks: NoteMarks | undefined): string {
+  if (marks === undefined) return '';
+  const hairpin = marks.hairpinStart === undefined ? '' : `!${HAIRPIN_SIGNS[marks.hairpinStart]}(!`;
+  return [
+    hairpin,
+    marks.slur === 'start' ? '(' : '',
+    marks.dynamic === undefined ? '' : `!${marks.dynamic}!`,
+    marks.isAccented === true ? '!accent!' : '',
+    marks.isStaccato === true ? '.' : '',
+  ].join('');
+}
+
+// A slur's ) and a hairpin's end come straight after the note they end on.
+function marksAfter(marks: NoteMarks | undefined): string {
+  if (marks === undefined) return '';
+  const hairpin = marks.hairpinEnd === undefined ? '' : `!${HAIRPIN_SIGNS[marks.hairpinEnd]})!`;
+  return (marks.slur === 'end' ? ')' : '') + hairpin;
+}
+
 function noteText(note: WrittenNote, place: PartPlace, written: BarAccidentals): string {
   const tie = note.isTiedToNext ? '-' : '';
-  return soundText(note, place.key, written) + lengthText(note) + tie;
+  const sound = soundText(note, place.key, written) + lengthText(note) + tie;
+  return marksBefore(note.marks) + sound + marksAfter(note.marks);
 }
 
 // A key change wipes the bar's accidentals too, so the new key's signs are written where needed.

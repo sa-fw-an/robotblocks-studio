@@ -17,6 +17,11 @@ const PROJECTS = [
     shows: 'key, meter and tempo changes in the middle of a part',
   },
   { file: 'pickup.json', golden: 'pickup', shows: 'a pickup before bar 1' },
+  {
+    file: 'slurs-and-dynamics.json',
+    golden: 'slurs-and-dynamics',
+    shows: 'slurs, staccato, an accent, hairpins and dynamics',
+  },
 ];
 const EXPORTERS = [
   { exporter: 'export-lilypond.lilypond', extension: 'ly' },

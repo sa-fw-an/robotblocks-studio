@@ -2,7 +2,7 @@ import { addFractions, makeFraction, multiplyFractions, subtractFractions } from
 import type { Fraction } from '@rbs/plugin-api';
 import { isLess } from './note-heads';
 import type { ScoreMeasure, ScoreMeter, WrittenNote } from './services';
-import { isRest, tupletGroupSize, tupletSize, writeEvent, writeTuplet } from './tuplets';
+import { isRest, markHeads, tupletGroupSize, tupletSize, writeEvent, writeTuplet } from './tuplets';
 import type { ScoreEvent } from './tuplets';
 
 /** Bars being filled: the bars so far, and how far into the last one the next note starts. */
@@ -30,20 +30,21 @@ function addNotes(bars: Bars, notes: WrittenNote[], length: Fraction): void {
   moveOn(bars, length);
 }
 
-// A note that crosses a bar line is split there and tied across it. Only its first piece carries its change.
+// A note that crosses a bar line is split there and tied across it.
 function addPlainEvent(bars: Bars, event: ScoreEvent): void {
+  const heads: WrittenNote[] = [];
   let left = event.length;
-  let pieceEvent = event;
   while (left.top > 0) {
     const room = subtractFractions(bars.barLength, bars.position);
     const piece = isLess(left, room) ? left : room;
     left = subtractFractions(left, piece);
-    const notes = writeEvent(pieceEvent, piece);
-    pieceEvent = { ...event, change: undefined };
+    const notes = writeEvent(event, piece);
     const last = notes.at(-1);
     if (last !== undefined && left.top > 0) last.isTiedToNext = !isRest(event);
     addNotes(bars, notes, piece);
+    heads.push(...notes);
   }
+  markHeads(heads, event);
 }
 
 /** How long one bar of a meter is, in whole notes. */

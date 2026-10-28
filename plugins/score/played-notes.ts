@@ -1,18 +1,31 @@
 import { isPlainObject, readFraction } from '@rbs/plugin-api';
-import type { Booking, Fraction, HeadlessRender, PlainValue, SentMessage } from '@rbs/plugin-api';
+import type {
+  Booking,
+  Fraction,
+  HeadlessRender,
+  PlainObject,
+  PlainValue,
+  SentMessage,
+} from '@rbs/plugin-api';
 import type { SoundBookings } from '../sound/services';
+import type { HairpinKind } from './services';
 import { readChange } from './played-changes';
 import type { PlayedChange } from './played-changes';
 
 /** One pitch as music named it, like `sol 4` or `B♭ 3`, with the hertz it sounded at when known. */
 export type PlayedPitch = { text: string; hz: number | undefined };
 
-/** One note a thread played: where it starts and how long it is, in whole notes. */
+/** One note a thread played: where it starts and how long it is, in whole notes, and its markings. */
 export type PlayedNote = {
   pitches: PlayedPitch[];
   drums: string[];
   start: Fraction;
   value: Fraction;
+  articulation?: 'staccato' | 'slur';
+  hairpin?: HairpinKind;
+  isAccented: boolean;
+  // The volume its first pitch sounded at, 0 to 100, when known.
+  volume?: number;
   // What the thread changed since its note before: key, meter or tempo.
   change?: PlayedChange;
 };
@@ -28,32 +41,44 @@ type NotePlayed = {
   start: number;
   wholeNotesPlayed: string;
   noteValue: string;
+  articulation?: 'staccato' | 'slur';
+  hairpin?: HairpinKind;
+  isAccented: boolean;
 };
+
+/** The hertz each pitch of a note sounded at, in order, and the volume of the first. */
+type Sounded = { hz: number[]; volume?: number };
 
 // A note's sounds are booked at the same run time as its message's `start`, one per pitch, in order.
 function soundingKey(thread: number, at: number): string {
   return `${String(thread)}@${at.toFixed(9)}`;
 }
 
-function hertzByNote(bookings: readonly Booking[]): Map<string, number[]> {
-  const found = new Map<string, number[]>();
+function soundedByNote(bookings: readonly Booking[]): Map<string, Sounded> {
+  const found = new Map<string, Sounded>();
   for (const booking of bookings) {
     if (booking.name !== 'sound.note') continue;
     // The sound plugin records exactly SoundBookings['sound.note'] under this name (07 §13.2).
     const note = booking.data as SoundBookings['sound.note'];
     const key = soundingKey(Number(note.channel.split('/')[0]), note.at);
-    found.set(key, [...(found.get(key) ?? []), note.hz]);
+    const sofar = found.get(key);
+    found.set(key, { hz: [...(sofar?.hz ?? []), note.hz], volume: sofar?.volume ?? note.volume });
   }
   return found;
 }
 
-function readNote(played: NotePlayed, hertz: Map<string, number[]>): PlayedNote {
-  const sounded = hertz.get(soundingKey(played.thread, played.start)) ?? [];
+function readNote(played: NotePlayed, sounded: Map<string, Sounded>): PlayedNote {
+  const { articulation, hairpin, isAccented } = played;
+  const sounds = sounded.get(soundingKey(played.thread, played.start));
   return {
-    pitches: played.pitches.map((text, index) => ({ text, hz: sounded[index] })),
+    pitches: played.pitches.map((text, index) => ({ text, hz: sounds?.hz[index] })),
     drums: played.drums,
     start: readFraction(played.wholeNotesPlayed) ?? { top: 0, bottom: 1 },
     value: readFraction(played.noteValue) ?? { top: 0, bottom: 1 },
+    isAccented,
+    ...(articulation === undefined ? {} : { articulation }),
+    ...(hairpin === undefined ? {} : { hairpin }),
+    ...(sounds?.volume === undefined ? {} : { volume: sounds.volume }),
   };
 }
 
@@ -61,6 +86,26 @@ function readNote(played: NotePlayed, hertz: Map<string, number[]>): PlayedNote 
 function textIn(data: PlainValue, field: string): string {
   const value = isPlainObject(data) ? data[field] : undefined;
   return typeof value === 'string' ? value : '';
+}
+
+function choiceIn<Choice extends string>(
+  data: PlainObject,
+  field: string,
+  choices: readonly Choice[],
+): Choice | undefined {
+  const value = data[field];
+  return choices.find((choice) => choice === value);
+}
+
+// Only for sheet music, and only on notes that have them (plugins/music/README.md).
+function readMarkings(data: PlainObject) {
+  const articulation = choiceIn(data, 'articulation', ['staccato', 'slur'] as const);
+  const hairpin = choiceIn(data, 'hairpin', ['crescendo', 'decrescendo'] as const);
+  return {
+    isAccented: data.isAccented === true,
+    ...(articulation === undefined ? {} : { articulation }),
+    ...(hairpin === undefined ? {} : { hairpin }),
+  };
 }
 
 function textListIn(data: PlainValue, field: string): string[] {
@@ -76,7 +121,8 @@ function readNotePlayed(data: PlainValue): NotePlayed | undefined {
   if (typeof thread !== 'number' || typeof start !== 'number') return undefined;
   if (typeof wholeNotesPlayed !== 'string' || typeof noteValue !== 'string') return undefined;
   const pitches = textListIn(data, 'pitches');
-  return { thread, start, wholeNotesPlayed, noteValue, pitches, drums: textListIn(data, 'drums') };
+  const drums = textListIn(data, 'drums');
+  return { thread, start, wholeNotesPlayed, noteValue, pitches, drums, ...readMarkings(data) };
 }
 
 // Thread ids count up from 1 in the order threads start, one `run.threadStarted` each (06 §5).
@@ -97,7 +143,7 @@ function startedThreads(messages: readonly SentMessage[]): PlayedThread[] {
 /** Every thread that played at least one note, with its notes, from a headless render. */
 export function readPlayedThreads(render: HeadlessRender): PlayedThread[] {
   const threads = startedThreads(render.messages);
-  const hertz = hertzByNote(render.bookings);
+  const sounded = soundedByNote(render.bookings);
   // Each thread's changes wait for its next note, which is where sheet music writes them.
   const waiting = new Map<number, PlayedChange>();
   for (const message of render.messages) {
@@ -109,7 +155,7 @@ export function readPlayedThreads(render: HeadlessRender): PlayedThread[] {
     if (played === undefined) continue;
     const change = waiting.get(played.thread);
     waiting.delete(played.thread);
-    const note = readNote(played, hertz);
+    const note = readNote(played, sounded);
     threads[played.thread - 1]?.notes.push(change === undefined ? note : { ...note, change });
   }
   return threads.filter((thread) => thread.notes.length > 0);

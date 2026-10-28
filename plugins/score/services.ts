@@ -16,6 +16,21 @@ export type ScoreTuplet = {
 /** A key, meter or tempo change, written just before the note it comes with. A meter change starts a new bar. */
 export type ScoreChange = { key?: ScoreKey; meter?: ScoreMeter; tempo?: number };
 
+/** A crescendo hairpin opens out (louder); a decrescendo closes (softer). */
+export type HairpinKind = 'crescendo' | 'decrescendo';
+
+/** Markings on a note head, from music's staccato, slur, accent, crescendo and volume blocks. */
+export type NoteMarks = {
+  isStaccato?: boolean;
+  isAccented?: boolean;
+  // A dynamic mark, `ppp` to `fff`, where the volume changes to another mark's range.
+  dynamic?: string;
+  // A slur or hairpin starts on the first note inside its block and ends on the last.
+  slur?: 'start' | 'end';
+  hairpinStart?: HairpinKind;
+  hairpinEnd?: HairpinKind;
+};
+
 /** One note head (or rest) as it is written. A played note that no single note head can show is written as several, tied. */
 export type WrittenNote = {
   // Empty in both lists: a rest.
@@ -30,6 +45,7 @@ export type WrittenNote = {
   tuplet?: ScoreTuplet;
   // Only on the first note head after a change.
   change?: ScoreChange;
+  marks?: NoteMarks;
 };
 
 /** One bar of a part. */
