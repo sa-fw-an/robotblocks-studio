@@ -152,14 +152,55 @@
   }
 }
 
-/* On a phone the cards are a compact list: icon, title and line side by side, one card per row. */
+/* On a phone the cards are two short columns of icon and title, so the welcome stays small.
+   Each card's line stays in its name for screen readers, but is not shown. */
 @media (max-width: 600px) {
   .rbs-welcome-choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 0.5rem;
   }
 
+  .rbs-welcome-choices button {
+    align-items: center;
+    padding: 0.375rem 0.625rem;
+  }
+
+  .rbs-welcome .rbs-preset-about {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .rbs-welcome-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+/* On a short window the welcome stays small, so the workspace keeps room: tighter cards and no icons. */
+@media (max-height: 720px) {
+  .rbs-welcome {
+    padding-block: 0.625rem 0.75rem;
+  }
+
+  .rbs-welcome-choices {
+    gap: 0.5rem;
+    margin-block-start: 0.5rem;
+  }
+
+  .rbs-welcome-choices button {
+    padding: 0.5rem 0.75rem;
+  }
+
   .rbs-welcome-choices button:has(.rbs-preset-about) {
-    flex-basis: 100%;
-    padding-block: 0.625rem;
+    flex-basis: 9rem;
+  }
+
+  .rbs-welcome-icon {
+    display: none;
   }
 }
