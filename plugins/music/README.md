@@ -61,7 +61,7 @@ A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count
 
 ## Services it gives
 
-- `music`: lets drums add a drum to the note a thread is building, play pitches as a drum, and give a drum its own volume. Types in `services.ts`.
+- `music`: lets drums add a drum to the note a thread is building, play pitches as a drum, and give a drum its own volume; lets ensemble read what another running thread has played (`readPlayed`). Types in `services.ts`.
 
 ## Messages it sends
 
