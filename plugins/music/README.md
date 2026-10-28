@@ -22,6 +22,8 @@ Notes, rests, pitch, tempo, meter, key, instrument and volume. It keeps beats as
 - **Blocks (Step 4, Meter and Volume):**
   - Meter: `pickup`, `tempo-for`, `on-strong-beat`, `on-weak-beat`, `free-time`, values `bar-count`, `tempo`, `beat-factor`, `current-meter`.
   - Volume: `accent`, `set-instrument-volume`, `set-pan`, values `volume`, `instrument-volume`.
+- **Blocks (Step 6, from v3's examples):**
+  - Pitch: value `random-solfege` (v3's random between two solfège names; sol to re goes on into the next octave).
 - **Slot types:** `music.pitch` (the pitch wheel: name, sharp or flat, octave) and `music.note-value` (the note wheel: 1/1 to 1/64, plain, dotted or triplet).
 - **Value type:** `music.pitch`, saved as `{ name, octave }`, like `{ name: 'sol', octave: 4 }`.
 - **Settings:** tempo, meter, key (v3's 18), mode (v3's 43, from major to the pentatonics), instrument, pitch names (solfège, letters or East Indian), A4 tuning, movable do, temperament, custom temperament (ratios like `1/1 9/8 5/4`).

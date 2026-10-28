@@ -299,6 +299,20 @@
       "pitch-to-shade": "pitch to shade"
     }
   },
+  "random-solfege": {
+    "label": "random solfège",
+    "slots": { "from": "from", "to": "to" },
+    "help": "Gives a solfège name picked by chance, from the first name up to the second. Sol to re goes on into the next octave: sol, la, ti, do or re.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti"
+    }
+  },
   "set-key": {
     "label": "set key",
     "slots": {

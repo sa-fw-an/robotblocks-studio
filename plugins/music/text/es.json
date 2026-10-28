@@ -299,6 +299,20 @@
       "pitch-to-shade": "altura a tono"
     }
   },
+  "random-solfege": {
+    "label": "solfeo al azar",
+    "slots": { "from": "desde", "to": "hasta" },
+    "help": "Da un nombre de solfeo elegido al azar, desde el primer nombre hasta el segundo. De sol a re sigue en la octava siguiente: sol, la, ti, do o re.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti"
+    }
+  },
   "set-key": {
     "label": "poner tonalidad",
     "slots": {
