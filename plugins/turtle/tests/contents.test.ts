@@ -43,6 +43,9 @@ const PEN_BLOCKS = [
   'shade',
   'grey',
   'pen-size',
+  'pen-red',
+  'pen-green',
+  'pen-blue',
 ];
 
 function namesIn(palette: string): string[] {

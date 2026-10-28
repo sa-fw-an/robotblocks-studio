@@ -2,7 +2,10 @@ import { expect, test } from 'vitest';
 import colorValue from '../blocks/color';
 import forward from '../blocks/forward';
 import greyValue from '../blocks/grey';
+import penBlue from '../blocks/pen-blue';
 import penDown from '../blocks/pen-down';
+import penGreen from '../blocks/pen-green';
+import penRed from '../blocks/pen-red';
 import penUp from '../blocks/pen-up';
 import setColor from '../blocks/set-color';
 import setFont from '../blocks/set-font';
@@ -104,4 +107,14 @@ test("write books text at the turtle, facing its heading, in the turtle's font",
     kind: 'draw',
     drawing: { kind: 'text', at: { x: 0, y: 0 }, text: 'hi', heading: 0, font: 'serif', size: 30 },
   });
+});
+
+test('red, green and blue give each part of the pen colour from 0 to 100, as v3 does', () => {
+  const { thread } = startThread();
+  // The fake stage's screen colour is red = hue, green = shade, blue = grey, each 0 to 255.
+  runBlock(setColor, thread, { color: { hue: 51, shade: 102, grey: 255 } });
+
+  expect([penRed, penGreen, penBlue].map((block) => runBlock(block, thread))).toEqual([
+    20, 40, 100,
+  ]);
 });

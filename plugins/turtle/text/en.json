@@ -151,5 +151,17 @@
   "pen-size": {
     "label": "pen size",
     "help": "Gives how thick the pen draws."
+  },
+  "pen-red": {
+    "label": "red",
+    "help": "Gives how much red is in the pen colour, from 0 to 100."
+  },
+  "pen-green": {
+    "label": "green",
+    "help": "Gives how much green is in the pen colour, from 0 to 100."
+  },
+  "pen-blue": {
+    "label": "blue",
+    "help": "Gives how much blue is in the pen colour, from 0 to 100."
   }
 }
