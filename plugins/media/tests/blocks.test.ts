@@ -178,7 +178,7 @@ test('play sound file books the file on the sound clock at the thread’s run ti
 
   expect(world.happened.instruments).toEqual(['media.file-a2']);
   expect(world.happened.hits).toMatchObject([
-    { instrument: 'media.file-a2', at: 1.5, channel: 'media.7' },
+    { instrument: 'media.file-a2', at: 1.5, channel: '7/media.file-a2' },
   ]);
 });
 
