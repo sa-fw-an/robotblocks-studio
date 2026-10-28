@@ -1,4 +1,5 @@
 import { defineBlock } from '@rbs/plugin-api';
+import musicMemory from '../memory';
 import { runMouthKeepingVolumes } from '../run-mouth-with';
 
 const LOUDEST = 100;
@@ -22,11 +23,15 @@ export default defineBlock({
   *run(ctx, { change }) {
     const scaled = (volume: number) =>
       Math.min((volume * (WHOLE_PERCENT + change)) / WHOLE_PERCENT, LOUDEST);
-    return yield* runMouthKeepingVolumes(ctx, (thread) => {
+    const wasAccented = ctx.memory(musicMemory).isAccented;
+    const signal = yield* runMouthKeepingVolumes(ctx, (thread) => {
+      thread.isAccented = true;
       thread.volume = scaled(thread.volume);
       for (const volumes of [thread.instrumentVolumes, thread.drumVolumes]) {
         for (const name of Object.keys(volumes)) volumes[name] = scaled(volumes[name] ?? 0);
       }
     });
+    ctx.memory(musicMemory).isAccented = wasAccented;
+    return signal;
   },
 });

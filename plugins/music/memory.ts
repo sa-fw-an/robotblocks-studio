@@ -62,6 +62,14 @@ export type PlannedNote = {
   wholeNotesBefore: Fraction;
   noteValue: Fraction;
   helperStarts: HelperStart[];
+  notation: NoteNotation;
+};
+
+/** What sheet music writes on a note: a staccato or slur, a crescendo or decrescendo hairpin, and an accent. */
+export type NoteNotation = {
+  articulation: Articulation['kind'] | null;
+  hairpin: 'crescendo' | 'decrescendo' | null;
+  isAccented: boolean;
 };
 
 /** A staccato makes each note sound only `length`; a slur makes it sound `length` longer. */
@@ -104,6 +112,8 @@ export type MusicThreadMemory = {
   defaultInstrument: string | null;
   volume: number;
   crescendo: number;
+  // Inside `accent`, which sheet music marks on each note, as v3 marks its "set relative volume".
+  isAccented: boolean;
   vibrato: { intensity: number; rate: Fraction } | null;
   // From `staccato` or `slur`, whichever is innermost, as in v3, which keeps both on one list.
   articulation: Articulation | null;
@@ -189,6 +199,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     defaultInstrument: null,
     volume: DEFAULT_VOLUME,
     crescendo: 0,
+    isAccented: false,
     vibrato: null,
     articulation: null,
     lengthFactor: { top: 1, bottom: 1 },

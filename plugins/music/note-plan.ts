@@ -1,6 +1,7 @@
 import { addFractions, makeFraction, multiplyFractions, subtractFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import { findHelperStarts } from './beat-hooks';
+import { notationOf } from './note-notation';
 import { secondsAt, secondsFor, stretchAt } from './beat-time';
 import musicMemory from './memory';
 import type {
@@ -146,6 +147,7 @@ export function planNote(player: Player, built: NoteBeingBuilt): PlannedNote {
     wholeNotesBefore: before,
     noteValue: built.value,
     helperStarts: findHelperStarts(player.ctx, thread, { stretch, before, after, meter }),
+    notation: notationOf(thread),
   };
 }
 
@@ -172,6 +174,7 @@ export function planSecondsNote(player: Player, built: NoteBeingBuilt, seconds: 
       after: place,
       meter,
     }),
+    notation: notationOf(thread),
   };
   return note;
 }

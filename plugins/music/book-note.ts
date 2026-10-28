@@ -1,6 +1,7 @@
 import { fractionToText } from '@rbs/plugin-api';
 import type { HitBooking, NoteBooking } from '../sound/services';
 import type { PlannedNote } from './memory';
+import { notationFields } from './note-notation';
 import type { Player } from './player';
 
 // One channel per thread and instrument, so one thread's sound never changes another's (07 §9.1).
@@ -85,5 +86,6 @@ export function sendNotePlayed(player: Player, note: PlannedNote): void {
     length: note.end - note.start,
     wholeNotesPlayed: fractionToText(note.wholeNotesBefore),
     noteValue: fractionToText(note.noteValue),
+    ...notationFields(note.notation),
   });
 }
