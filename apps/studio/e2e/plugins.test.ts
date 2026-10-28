@@ -36,7 +36,10 @@ test('Welcome picks a preset, once per user (09 §11.4)', async ({ page }) => {
 
   await welcome.getByRole('button', { name: /Starter/ }).click();
   await expect(welcome).toHaveCount(0);
-  await page.getByRole('button', { name: 'Skip tour' }).click();
+  // Ticked, so the welcome tour does not open again after the reload.
+  const tour = page.getByRole('dialog', { name: 'Welcome tour' });
+  await tour.getByRole('checkbox', { name: "Don't show again" }).check();
+  await tour.getByRole('button', { name: 'Close the tour' }).click();
   const screen = await openPluginsScreen(page);
   await expect(screen.getByRole('radio', { name: /Starter/ })).toBeChecked();
   await page.reload();
