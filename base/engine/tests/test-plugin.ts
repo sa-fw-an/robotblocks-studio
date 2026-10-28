@@ -73,6 +73,15 @@ const blocks = [
     },
   }),
   defineBlock({
+    name: 'eachTwice',
+    palette: 'test',
+    shape: 'holder',
+    mouths: ['do'],
+    *run(ctx) {
+      return yield* ctx.runMouth('do', { eachTimes: 2 });
+    },
+  }),
+  defineBlock({
     name: 'forever',
     palette: 'test',
     shape: 'end',
