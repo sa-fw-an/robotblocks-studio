@@ -48,3 +48,79 @@ test('music messages with missing or wrong fields are skipped, and the good ones
   expect(score.parts[0]?.name).toBe('Song');
   expect(score.parts[0]?.meter.beatsPerBar).toBe(4);
 });
+
+function noteAt(wholeNotesPlayed: string, noteValue = '1/4'): SentMessage {
+  return {
+    name: 'music.notePlayed',
+    data: { ...GOOD_NOTE, start: 0, wholeNotesPlayed, noteValue },
+  };
+}
+
+const STARTED = { name: 'run.threadStarted', data: { stack: 's1', name: '' } };
+
+test("the key, meter and tempo set before the first note are the part's start, not a change", () => {
+  const score = readScore(
+    PROJECT,
+    renderOf([
+      STARTED,
+      { name: 'music.keyChanged', data: { thread: 1, key: 'Eb', mode: 'major' } },
+      { name: 'music.keyChanged', data: { thread: 1, key: 'G', mode: 'major' } },
+      { name: 'music.meterChanged', data: { thread: 1, beatsPerBar: 3, beatValue: '1/4' } },
+      noteAt('0'),
+    ]),
+  );
+  const part = score.parts[0];
+
+  expect(part?.key.fifths).toBe(1);
+  expect(part?.meter.beatsPerBar).toBe(3);
+  expect(part?.measures[0]?.notes[0]?.change).toBeUndefined();
+});
+
+test('a key, meter or tempo change between notes goes on the next note', () => {
+  const score = readScore(
+    PROJECT,
+    renderOf([
+      STARTED,
+      noteAt('0'),
+      { name: 'music.keyChanged', data: { thread: 1, key: 'D', mode: 'major' } },
+      { name: 'music.tempoChanged', data: { thread: 1, bpm: 120, isMaster: false } },
+      noteAt('1/4'),
+    ]),
+  );
+
+  expect(score.parts[0]?.measures[0]?.notes[1]?.change).toMatchObject({
+    key: { fifths: 2 },
+    tempo: 120,
+  });
+});
+
+test('a change to what the part already has is not written', () => {
+  const score = readScore(
+    PROJECT,
+    renderOf([
+      STARTED,
+      noteAt('0'),
+      { name: 'music.keyChanged', data: { thread: 1, key: 'C', mode: 'major' } },
+      { name: 'music.tempoChanged', data: { thread: 1, bpm: 90, isMaster: false } },
+      noteAt('1/4'),
+    ]),
+  );
+
+  expect(score.parts[0]?.measures[0]?.notes[1]?.change).toBeUndefined();
+});
+
+test('a meter change starts a new bar, even after a bar that is not full', () => {
+  const score = readScore(
+    PROJECT,
+    renderOf([
+      STARTED,
+      noteAt('0'),
+      { name: 'music.meterChanged', data: { thread: 1, beatsPerBar: 3, beatValue: '1/4' } },
+      noteAt('1/4', '3/4'),
+    ]),
+  );
+  const measures = score.parts[0]?.measures ?? [];
+
+  expect(measures.map((measure) => measure.notes.length)).toEqual([1, 1]);
+  expect(measures[1]?.notes[0]?.change?.meter?.beatsPerBar).toBe(3);
+});

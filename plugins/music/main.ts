@@ -103,6 +103,7 @@ import instrumentVolumeBlock from './blocks/instrument-volume';
 import colors from './colors';
 import memory from './memory';
 import { makeMusicService } from './music-service';
+import { makeTuningService } from './tuning-service';
 import { MUSIC_SETTINGS } from './settings';
 import { upgrades } from './upgrades';
 import { noteValueSlotType } from './slots/note-value';
@@ -225,10 +226,11 @@ export default definePlugin({
   slotTypes: [pitchSlotType, noteValueSlotType],
   valueTypes: [pitchValueType],
   memory,
-  messages: ['notePlayed', 'tempoChanged', 'meterChanged'],
+  messages: ['notePlayed', 'tempoChanged', 'meterChanged', 'keyChanged'],
   settings: MUSIC_SETTINGS,
   upgrades,
   start(api) {
     api.services.provide('music', makeMusicService(api));
+    api.services.provide('music.tuning', makeTuningService(api));
   },
 });

@@ -1,4 +1,4 @@
-import type { BlockCtx, Fraction, MayPause, ThreadId } from '@rbs/plugin-api';
+import type { BlockCtx, Change, Fraction, MayPause, ThreadId } from '@rbs/plugin-api';
 
 /** What a thread has played so far, as v3's turtle pitch number, turtle notes played and turtle note value read it. */
 export type PlayedSoFar = {
@@ -19,4 +19,14 @@ export type MusicService = {
   setDrumVolume(ctx: BlockCtx, drum: string, volume: number): void;
   /** What another running thread has played so far, for ensemble's blocks. Undefined once that thread has ended (11 §6.3). */
   readPlayed(ctx: BlockCtx, thread: ThreadId): PlayedSoFar | undefined;
+};
+
+/** The `music.tuning` service: what a tool reads and changes of the project's temperaments (07 §8). */
+export type MusicTuningService = {
+  /** The step ratios above the base pitch of a temperament by music's name, the custom one included. Undefined for an unknown name. */
+  ratiosOf(name: string): readonly number[] | undefined;
+  /** The custom temperament's ratios as people write them, like `1/1` or `1.0595`, one per step. */
+  customRatios(): string[];
+  /** The change that sets the custom temperament to these ratios, for the tool's own edit step. Undefined when they break its rules: 1/1 first, each bigger than the last, all below 2/1. */
+  customRatiosChange(ratios: readonly string[]): Change | undefined;
 };

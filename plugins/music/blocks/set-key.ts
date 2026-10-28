@@ -14,5 +14,6 @@ export default defineBlock({
   // The key decides scale steps, intervals and, with movable do, what `do` means (11 §5.5).
   run(ctx, { key, mode }) {
     ctx.memory(musicMemory).key = { tonic: key, mode };
+    ctx.send('music.keyChanged', { thread: ctx.thread.id, key, mode });
   },
 });

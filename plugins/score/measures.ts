@@ -2,7 +2,7 @@ import { addFractions, makeFraction, multiplyFractions, subtractFractions } from
 import type { Fraction } from '@rbs/plugin-api';
 import { isLess } from './note-heads';
 import type { ScoreMeasure, ScoreMeter, WrittenNote } from './services';
-import { isRest, tupletGroupSize, tupletSize, writeEvent, writeTuplet } from './tuplets';
+import { isRest, markHeads, tupletGroupSize, tupletSize, writeEvent, writeTuplet } from './tuplets';
 import type { ScoreEvent } from './tuplets';
 
 /** Bars being filled: the bars so far, and how far into the last one the next note starts. */
@@ -32,6 +32,7 @@ function addNotes(bars: Bars, notes: WrittenNote[], length: Fraction): void {
 
 // A note that crosses a bar line is split there and tied across it.
 function addPlainEvent(bars: Bars, event: ScoreEvent): void {
+  const heads: WrittenNote[] = [];
   let left = event.length;
   while (left.top > 0) {
     const room = subtractFractions(bars.barLength, bars.position);
@@ -41,21 +42,43 @@ function addPlainEvent(bars: Bars, event: ScoreEvent): void {
     const last = notes.at(-1);
     if (last !== undefined && left.top > 0) last.isTiedToNext = !isRest(event);
     addNotes(bars, notes, piece);
+    heads.push(...notes);
   }
+  markHeads(heads, event);
+}
+
+/** How long one bar of a meter is, in whole notes. */
+export function barLengthOf(meter: ScoreMeter): Fraction {
+  return multiplyFractions(makeFraction(meter.beatsPerBar, 1), meter.beatValue);
+}
+
+// A new meter starts a new bar, even when the bar before it is not full, so the meter is written at a bar line.
+function changeMeter(bars: Bars, meter: ScoreMeter): void {
+  bars.barLength = barLengthOf(meter);
+  if (bars.position.top === 0) return;
+  bars.measures.push({ notes: [] });
+  bars.position = makeFraction(0, 1);
 }
 
 function totalLength(events: readonly ScoreEvent[]): Fraction {
   return events.reduce((total, event) => addFractions(total, event.length), makeFraction(0, 1));
 }
 
-/** Writes a part's events into bars of its meter, with tuplets kept whole in the bar they start in. */
-export function layOutMeasures(events: readonly ScoreEvent[], meter: ScoreMeter): ScoreMeasure[] {
-  const barLength = multiplyFractions(makeFraction(meter.beatsPerBar, 1), meter.beatValue);
-  const bars: Bars = { measures: [], position: makeFraction(0, 1), barLength };
+/** Writes a part's events into bars of its meter, with tuplets kept whole in the bar they start in. A pickup is a short first bar. */
+export function layOutMeasures(
+  events: readonly ScoreEvent[],
+  meter: ScoreMeter,
+  pickup: Fraction | undefined,
+): ScoreMeasure[] {
+  const barLength = barLengthOf(meter);
+  // The pickup is the end of a bar, so the first bar starts that far before its end.
+  const position = pickup === undefined ? makeFraction(0, 1) : subtractFractions(barLength, pickup);
+  const bars: Bars = { measures: [], position, barLength };
   let index = 0;
   while (index < events.length) {
     const event = events[index];
     if (event === undefined) break;
+    if (event.change?.meter !== undefined) changeMeter(bars, event.change.meter);
     if (tupletSize(event.length) === 1) {
       addPlainEvent(bars, event);
       index += 1;

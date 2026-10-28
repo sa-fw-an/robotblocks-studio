@@ -20,12 +20,19 @@ export type StartThreadOptions = {
   at?: number;
 };
 
+/** How to run a mouth: backwards, or each block in it a number of times in a row (06 §7.3). */
+export type MouthOptions = {
+  reverse?: boolean;
+  // `eachTimes: 2` runs A, B as A, A, B, B, as v3's duplicate does.
+  eachTimes?: number;
+};
+
 /** The object a block's run gets: its only way to wait, use memory, reach services or start threads (06 §7.3). */
 export type BlockCtx<Slots extends SlotDefinitions = SlotDefinitions> = {
   /** Works out a lazy slot. It may pause inside. */
   value<Name extends keyof Slots & string>(slot: Name): MayPause<ValueOfSlot<Slots[Name]>>;
   /** Runs one of this block's mouths, and gives back a signal if one came up. */
-  runMouth(mouth: string, options?: { reverse?: boolean }): MayPause<Signal | undefined>;
+  runMouth(mouth: string, options?: MouthOptions): MayPause<Signal | undefined>;
   /** Moves this thread's time forward by this many seconds. */
   wait(seconds: number): MayPause<void>;
   /** Carries on at this exact run time, in seconds (07 §4.2). */

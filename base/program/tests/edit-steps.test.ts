@@ -97,6 +97,13 @@ const STEP_CASES: [string, Change[], (project: Project) => void][] = [
     },
   ],
   [
+    'setting a project setting',
+    [{ kind: 'setSetting', plugin: 'logic', setting: 'speed', after: 'fast' }],
+    (project) => {
+      expect(project.settings).toEqual({ logic: { speed: 'fast' } });
+    },
+  ],
+  [
     'adding an asset',
     [{ kind: 'addAsset', asset: BELL }],
     (project) => {
@@ -154,4 +161,37 @@ test('adding an asset whose id is already used is refused', () => {
   expect(() => {
     program.apply(step);
   }).toThrow('Asset a1 already exists');
+});
+
+function setSpeed(before: string | undefined, after: string): EditStep {
+  return {
+    label: 'Set',
+    source: 'tool',
+    changes: [{ kind: 'setSetting', plugin: 'logic', setting: 'speed', before, after }],
+    focus: [],
+  };
+}
+
+test("a setting change keeps the plugin's other settings, and undo puts the old value back", () => {
+  const { program } = makeSmallProgram();
+  program.apply({
+    label: 'Set',
+    source: 'tool',
+    changes: [{ kind: 'setSetting', plugin: 'logic', setting: 'mood', after: 'calm' }],
+    focus: [],
+  });
+  program.apply(setSpeed(undefined, 'slow'));
+
+  program.apply(setSpeed('slow', 'fast'));
+  program.undo();
+
+  expect(program.read().settings).toEqual({ logic: { mood: 'calm', speed: 'slow' } });
+});
+
+test("a setting change whose old value doesn't match the project is refused", () => {
+  const { program } = makeSmallProgram();
+
+  expect(() => {
+    program.apply(setSpeed('slow', 'fast'));
+  }).toThrow("Setting speed doesn't match the project");
 });

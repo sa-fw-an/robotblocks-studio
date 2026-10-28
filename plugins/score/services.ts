@@ -13,6 +13,24 @@ export type ScoreTuplet = {
   place: 'first' | 'middle' | 'last' | 'only';
 };
 
+/** A key, meter or tempo change, written just before the note it comes with. A meter change starts a new bar. */
+export type ScoreChange = { key?: ScoreKey; meter?: ScoreMeter; tempo?: number };
+
+/** A crescendo hairpin opens out (louder); a decrescendo closes (softer). */
+export type HairpinKind = 'crescendo' | 'decrescendo';
+
+/** Markings on a note head, from music's staccato, slur, accent, crescendo and volume blocks. */
+export type NoteMarks = {
+  isStaccato?: boolean;
+  isAccented?: boolean;
+  // A dynamic mark, `ppp` to `fff`, where the volume changes to another mark's range.
+  dynamic?: string;
+  // A slur or hairpin starts on the first note inside its block and ends on the last.
+  slur?: 'start' | 'end';
+  hairpinStart?: HairpinKind;
+  hairpinEnd?: HairpinKind;
+};
+
 /** One note head (or rest) as it is written. A played note that no single note head can show is written as several, tied. */
 export type WrittenNote = {
   // Empty in both lists: a rest.
@@ -25,6 +43,9 @@ export type WrittenNote = {
   length: Fraction;
   isTiedToNext: boolean;
   tuplet?: ScoreTuplet;
+  // Only on the first note head after a change.
+  change?: ScoreChange;
+  marks?: NoteMarks;
 };
 
 /** One bar of a part. */
@@ -41,9 +62,12 @@ export type ScorePart = {
   // The thread's name, from its Start block; empty when it has none.
   name: string;
   clef: 'treble' | 'bass' | 'percussion';
+  // At the start of the part; later changes are on the notes.
   key: ScoreKey;
   meter: ScoreMeter;
   measures: ScoreMeasure[];
+  // The length of the short bar before bar 1, in whole notes, from `music.pickup`.
+  pickup?: Fraction;
 };
 
 /** A project's music as sheet music: one part for each thread's pitches, and one for its drums. */

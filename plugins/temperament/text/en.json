@@ -10,6 +10,12 @@
   "playAll": "Play all",
   "stop": "Stop",
   "makeBlocks": "Make blocks",
+  "editAsCustom": "Edit as custom",
+  "addStep": "Add step",
+  "removeStep": "Remove step",
+  "ratioOf": "Ratio of step {number}",
+  "centsOf": "Cents of step {number}",
+  "refused": "That doesn’t fit: each step must be higher than the one before it and lower than the octave (2/1).",
   "circle": "Each step of the temperament on a circle of equal semitones",
   "playStep": "Play step {number}",
   "table": {
@@ -28,9 +34,16 @@
     "equal-7": "equal (7 steps)",
     "equal-17": "equal (17 steps)",
     "equal-19": "equal (19 steps)",
-    "equal-31": "equal (31 steps)"
+    "equal-31": "equal (31 steps)",
+    "meantone-third": "meantone (1/3 comma, 19 steps)",
+    "meantone-quarter": "meantone (1/4 comma, 21 steps)",
+    "custom": "custom"
   },
   "steps": {
-    "makeTemperament": "Make a temperament block"
+    "makeTemperament": "Make a temperament block",
+    "copyToCustom": "Copy to the custom temperament",
+    "changeStep": "Change a step of the custom temperament",
+    "addStep": "Add a step to the custom temperament",
+    "removeStep": "Remove a step from the custom temperament"
   }
 }

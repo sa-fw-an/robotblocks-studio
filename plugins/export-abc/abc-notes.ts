@@ -1,5 +1,13 @@
 import { makeFraction, multiplyFractions } from '@rbs/plugin-api';
-import type { ScoreKey, ScoreMeasure, ScorePitch, WrittenNote } from '../score/services';
+import type {
+  HairpinKind,
+  NoteMarks,
+  ScoreChange,
+  ScoreKey,
+  ScoreMeasure,
+  ScorePitch,
+  WrittenNote,
+} from '../score/services';
 
 // Every length is written as a multiple of this unit, the `L:` field (v3 abc.js L:1/16).
 export const UNIT_BOTTOM = 16;
@@ -63,15 +71,54 @@ function tupletOpening(note: WrittenNote, notes: readonly WrittenNote[], index: 
   return `(${String(tuplet.actual)}:${String(tuplet.normal)}:${String(lastIndex + 1)}`;
 }
 
+/** Where a part has got to: the key in force, which a key change moves on, and how its changes are written. */
+export type PartPlace = { key: ScoreKey; changeFields: (change: ScoreChange) => string };
+
+const HAIRPIN_SIGNS: Record<HairpinKind, string> = { crescendo: '<', decrescendo: '>' };
+
+// Decorations go before the note: a hairpin's start, a slur's (, the dynamic, v3's !accent! and . for staccato.
+function marksBefore(marks: NoteMarks | undefined): string {
+  if (marks === undefined) return '';
+  const hairpin = marks.hairpinStart === undefined ? '' : `!${HAIRPIN_SIGNS[marks.hairpinStart]}(!`;
+  return [
+    hairpin,
+    marks.slur === 'start' ? '(' : '',
+    marks.dynamic === undefined ? '' : `!${marks.dynamic}!`,
+    marks.isAccented === true ? '!accent!' : '',
+    marks.isStaccato === true ? '.' : '',
+  ].join('');
+}
+
+// A slur's ) and a hairpin's end come straight after the note they end on.
+function marksAfter(marks: NoteMarks | undefined): string {
+  if (marks === undefined) return '';
+  const hairpin = marks.hairpinEnd === undefined ? '' : `!${HAIRPIN_SIGNS[marks.hairpinEnd]})!`;
+  return (marks.slur === 'end' ? ')' : '') + hairpin;
+}
+
+function noteText(note: WrittenNote, place: PartPlace, written: BarAccidentals): string {
+  const tie = note.isTiedToNext ? '-' : '';
+  const sound = soundText(note, place.key, written) + lengthText(note) + tie;
+  return marksBefore(note.marks) + sound + marksAfter(note.marks);
+}
+
+// A key change wipes the bar's accidentals too, so the new key's signs are written where needed.
+function changeText(note: WrittenNote, place: PartPlace, written: BarAccidentals): string {
+  if (note.change === undefined) return '';
+  if (note.change.key !== undefined) {
+    place.key = note.change.key;
+    written.clear();
+  }
+  return place.changeFields(note.change);
+}
+
 /** Writes one bar of a part in ABC, with accidentals only where the key and the bar don't already give them. */
-export function measureText(measure: ScoreMeasure, key: ScoreKey): string {
+export function measureText(measure: ScoreMeasure, place: PartPlace): string {
   const written: BarAccidentals = new Map();
   return measure.notes
     .map((note, index, notes) => {
-      const tie = note.isTiedToNext ? '-' : '';
-      return (
-        tupletOpening(note, notes, index) + soundText(note, key, written) + lengthText(note) + tie
-      );
+      const change = changeText(note, place, written);
+      return change + tupletOpening(note, notes, index) + noteText(note, place, written);
     })
     .join(' ');
 }

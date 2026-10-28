@@ -11,6 +11,17 @@ const PROJECTS = [
     shows: 'a key with flats and two voices',
   },
   { file: 'drums-groove.json', golden: 'drums-groove', shows: 'drums beside a tune' },
+  {
+    file: 'changes-in-a-part.json',
+    golden: 'changes-in-a-part',
+    shows: 'key, meter and tempo changes in the middle of a part',
+  },
+  { file: 'pickup.json', golden: 'pickup', shows: 'a pickup before bar 1' },
+  {
+    file: 'slurs-and-dynamics.json',
+    golden: 'slurs-and-dynamics',
+    shows: 'slurs, staccato, an accent, hairpins and dynamics',
+  },
 ];
 const EXPORTERS = [
   { exporter: 'export-lilypond.lilypond', extension: 'ly' },
