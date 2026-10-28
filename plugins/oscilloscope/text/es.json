@@ -1,12 +1,13 @@
 {
   "title": "Osciloscopio",
-  "description": "Mira la forma del sonido que se oye ahora, como una onda en movimiento.",
+  "description": "Mira la forma del sonido de cada tortuga ahora, como ondas en movimiento.",
   "oscilloscope": {
     "label": "osciloscopio",
-    "help": "Haz clic para abrir el Osciloscopio: la forma del sonido que se oye ahora."
+    "help": "Haz clic para abrir el Osciloscopio: la forma del sonido de cada tortuga ahora."
   },
   "zoomIn": "Acercar",
   "zoomOut": "Alejar",
   "pause": "Pausa",
-  "wave": "La onda del sonido que se oye ahora"
+  "wave": "La onda del sonido de la tortuga {thread} ahora",
+  "noSound": "Toca el proyecto para ver una onda por cada tortuga que suene."
 }

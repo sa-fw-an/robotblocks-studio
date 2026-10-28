@@ -1,4 +1,4 @@
-import type { Booking } from '@rbs/plugin-api';
+import type { Booking, ThreadId } from '@rbs/plugin-api';
 
 /** The Tone.js sounds an instrument can be made from. None of them needs an audio worklet (07 §9.3). */
 export type SynthName =
@@ -65,6 +65,7 @@ export type SoundEffect =
 /** A sound with a pitch, booked at an exact run time (07 §9.1). */
 export type NoteBooking = {
   // One thread's line into the sound system. Voice stealing looks here first (07 §12.1).
+  // It starts with the thread's id and a slash, like `3/sound.piano`, so the Oscilloscope can show each thread.
   channel: string;
   // An instrument's full name, like `sound.piano`.
   instrument: string;
@@ -148,10 +149,13 @@ export type SoundRenderService = {
   ): Promise<RenderedSound>;
 };
 
-/** The `sound.scope` service: the shape of the sound going out now, for the Oscilloscope tool (11 §6.1). */
+/** One thread's latest sound: samples from -1 to 1, oldest first. All 0 while it plays nothing. */
+export type ThreadWave = { thread: ThreadId; wave: Float32Array };
+
+/** The `sound.scope` service: the shape of each thread's sound now, for the Oscilloscope tool (11 §6.1). */
 export type SoundScopeService = {
-  /** The latest samples of everything playing, each from -1 to 1, oldest first. All 0 while nothing plays. */
-  readWave(): Float32Array;
+  /** One wave for each thread that has made a sound, in the order they first sounded, as v3 shows one per turtle. */
+  readWaves(): ThreadWave[];
 };
 
 /** What the microphone hears now. All 0 while it is closed, refused, or in a headless render (07 §14). */

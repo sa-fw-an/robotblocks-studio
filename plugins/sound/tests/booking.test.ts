@@ -15,6 +15,7 @@ test('a note is booked at its run time turned into clock time', async () => {
     {
       kind: 'start',
       voice: 0,
+      channel: 'a',
       sound: { kind: 'synth', synth: 'sine' },
       hz: 440,
       at: 10.5,

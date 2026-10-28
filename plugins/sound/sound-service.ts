@@ -41,7 +41,6 @@ const FALLBACK: InstrumentSource = { kind: 'synth', synth: FALLBACK_SYNTH, hz: M
 
 // One booking, with run time `at`, once its instrument is known.
 type Sound = Omit<VoiceRequest, 'loudness' | 'endLoudness'> & {
-  channel: string;
   instrument: string;
   volume: number;
   endVolume?: number;
@@ -175,7 +174,8 @@ function soundingSeconds(state: SoundState, sound: VoiceSound, length: number): 
 
 // `start` is a clock time.
 function bookAt(state: SoundState, sound: Untimed<Sound>, start: number): void {
-  const { channel, instrument, volume, endVolume, defaultVolume, ...voice } = sound;
+  const { instrument, volume, endVolume, defaultVolume, ...voice } = sound;
+  const { channel } = voice;
   const length = Math.max(voice.length, SHORTEST_SECONDS);
   const end = start + soundingSeconds(state, voice.sound, length);
   makeRoom(state, channel, start, end);
