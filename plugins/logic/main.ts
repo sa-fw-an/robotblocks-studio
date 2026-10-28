@@ -57,6 +57,7 @@ import memory from './memory';
 import { findPrintedLine, startPrintedLine } from './printed-line';
 import { PrintedStatus } from './printed-status';
 import type { LogicService } from './services';
+import { LOGIC_TEMPLATES } from './templates';
 
 export default definePlugin({
   blocks: [
@@ -122,6 +123,7 @@ export default definePlugin({
     { name: 'boolean', color: 'boolean' },
     { name: 'extras', color: 'extras' },
   ],
+  templates: LOGIC_TEMPLATES,
   colors,
   memory,
   messages: ['printed'],
