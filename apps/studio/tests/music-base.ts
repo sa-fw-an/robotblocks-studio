@@ -24,6 +24,7 @@ function makeRecordingSound(bookings: Bookings): CatalogEntry {
     playNow: () => undefined,
     hitNow: () => undefined,
     silence: () => undefined,
+    stopInstrument: () => undefined,
   };
   return makeTestPlugin('sound', [], {
     start(api) {

@@ -10,7 +10,13 @@ import type {
   SynthName,
 } from './services';
 import type { SoundOutput, VoiceRequest, VoiceSound } from './sound-output';
-import { forgetFinished, pickVoiceToSteal, soundingDuring, VOICE_LIMIT } from './voices';
+import {
+  forgetFinished,
+  pickVoiceToSteal,
+  soundingDuring,
+  voicesOfAt,
+  VOICE_LIMIT,
+} from './voices';
 import type { Voice } from './voices';
 
 // The fade is short enough to be silent within about 50 ms of pressing Stop (07 §12.3).
@@ -36,6 +42,7 @@ const FALLBACK: InstrumentSource = { kind: 'synth', synth: FALLBACK_SYNTH, hz: M
 // One booking, with run time `at`, once its instrument is known.
 type Sound = Omit<VoiceRequest, 'loudness' | 'endLoudness'> & {
   channel: string;
+  instrument: string;
   volume: number;
   endVolume?: number;
   defaultVolume?: number;
@@ -168,7 +175,7 @@ function soundingSeconds(state: SoundState, sound: VoiceSound, length: number): 
 
 // `start` is a clock time.
 function bookAt(state: SoundState, sound: Untimed<Sound>, start: number): void {
-  const { channel, volume, endVolume, defaultVolume, ...voice } = sound;
+  const { channel, instrument, volume, endVolume, defaultVolume, ...voice } = sound;
   const length = Math.max(voice.length, SHORTEST_SECONDS);
   const end = start + soundingSeconds(state, voice.sound, length);
   makeRoom(state, channel, start, end);
@@ -180,7 +187,7 @@ function bookAt(state: SoundState, sound: Untimed<Sound>, start: number): void {
   };
   if (endVolume !== undefined) request.endLoudness = toLoudness(endVolume, defaultVolume);
   const id = state.output.startVoice(request);
-  state.voices.push({ id, channel, start, end });
+  state.voices.push({ id, channel, instrument, start, end });
 }
 
 function bookNow(state: SoundState, { at, ...sound }: Sound): void {
@@ -243,16 +250,40 @@ function listTuned(state: SoundState): string[] {
   return [...state.registered].filter(([, source]) => isTuned(source)).map(([name]) => name);
 }
 
-function bookNote(state: SoundState, { instrument, hz, ...note }: NoteBooking): void {
-  book(state, instrument, (source) => ({ ...note, ...asNote(source, hz) }));
+// In a headless render each booking is recorded instead, so an export hears what Play plays (07 §13.2).
+function playNote(state: SoundState, note: NoteBooking): void {
+  if (state.engine.isRendering()) state.engine.record('sound.note', note.at, note);
+  else book(state, note.instrument, (source) => ({ ...note, ...asNote(source, note.hz) }));
 }
 
-function bookHit(state: SoundState, { instrument, ...hit }: HitBooking): void {
-  book(state, instrument, (source) => ({ ...hit, ...asHit(source) }));
+function playHit(state: SoundState, hit: HitBooking): void {
+  if (state.engine.isRendering()) state.engine.record('sound.hit', hit.at, hit);
+  else book(state, hit.instrument, (source) => ({ ...hit, ...asHit(source) }));
 }
 
-function bookMasterVolume(state: SoundState, volume: number, at: number): void {
-  const { time, output } = state;
+function stopInstrument(state: SoundState, instrument: string, at: number): void {
+  const { time, engine } = state;
+  if (engine.isRendering()) {
+    engine.record('sound.stopInstrument', at, { instrument });
+    return;
+  }
+  const stopNow = (): void => {
+    const clockAt = Math.max(time.toClockTime(at), time.now());
+    const stopping = voicesOfAt(state.voices, instrument, clockAt);
+    for (const voice of stopping) state.output.stopVoice(voice.id, clockAt);
+    state.voices = state.voices.filter((voice) => !stopping.includes(voice));
+  };
+  // While something loads mid-run, bookings wait, so the stop waits behind them.
+  if (state.loadsMidRun > 0) state.waiting.push(stopNow);
+  else stopNow();
+}
+
+function setMasterVolume(state: SoundState, volume: number, at: number): void {
+  const { time, engine, output } = state;
+  if (engine.isRendering()) {
+    engine.record('sound.masterVolume', at, { volume });
+    return;
+  }
   output.setMasterVolume(toLoudness(volume), Math.max(time.toClockTime(at), time.now()));
 }
 
@@ -291,24 +322,23 @@ export function makeSoundService(
     listInstruments: () => [...state.registered.keys()],
     listTunedInstruments: () => listTuned(state),
     load: (instruments) => load(state, instruments),
-    // In a headless render each booking is recorded instead, so an export hears what Play plays (07 §13.2).
-    play(note) {
-      if (engine.isRendering()) engine.record('sound.note', note.at, note);
-      else bookNote(state, note);
+    play: (note) => {
+      playNote(state, note);
     },
-    hit(hit) {
-      if (engine.isRendering()) engine.record('sound.hit', hit.at, hit);
-      else bookHit(state, hit);
+    hit: (hit) => {
+      playHit(state, hit);
     },
-    playNow: ({ instrument, hz, ...note }) => {
-      preview(state, instrument, (source) => ({ ...note, ...asNote(source, hz) }));
+    playNow: (note) => {
+      preview(state, note.instrument, (source) => ({ ...note, ...asNote(source, note.hz) }));
     },
-    hitNow: ({ instrument, ...hit }) => {
-      preview(state, instrument, (source) => ({ ...hit, ...asHit(source) }));
+    hitNow: (hit) => {
+      preview(state, hit.instrument, (source) => ({ ...hit, ...asHit(source) }));
     },
-    setMasterVolume(volume, at) {
-      if (engine.isRendering()) engine.record('sound.masterVolume', at, { volume });
-      else bookMasterVolume(state, volume, at);
+    stopInstrument: (instrument, at) => {
+      stopInstrument(state, instrument, at);
+    },
+    setMasterVolume: (volume, at) => {
+      setMasterVolume(state, volume, at);
     },
     silence: () => {
       silence(state);
