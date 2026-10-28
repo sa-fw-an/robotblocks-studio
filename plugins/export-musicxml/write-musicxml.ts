@@ -1,4 +1,11 @@
-import type { Score, ScoreKey, ScorePart } from '../score/services';
+import type {
+  Score,
+  ScoreChange,
+  ScoreKey,
+  ScoreMeter,
+  ScorePart,
+  WrittenNote,
+} from '../score/services';
 import { noteElements, xmlText } from './musicxml-notes';
 
 // No DOCTYPE: its address would be a link outside the app, and notation programs know the file by its root element (10 §4).
@@ -47,15 +54,31 @@ function keyElement(key: ScoreKey): string {
   return `<key><fifths>${String(key.fifths)}</fifths><mode>${mode}</mode></key>`;
 }
 
+function timeElement(meter: ScoreMeter): string {
+  return `<time><beats>${String(meter.beatsPerBar)}</beats><beat-type>${String(meter.beatValue.bottom)}</beat-type></time>`;
+}
+
 function attributes(part: ScorePart, divisions: number): string {
-  const time = `<time><beats>${String(part.meter.beatsPerBar)}</beats><beat-type>${String(part.meter.beatValue.bottom)}</beat-type></time>`;
   const key = part.clef === 'percussion' ? '' : keyElement(part.key);
-  return `<attributes><divisions>${String(divisions)}</divisions>${key}${time}${CLEF_ELEMENTS[part.clef]}</attributes>`;
+  return `<attributes><divisions>${String(divisions)}</divisions>${key}${timeElement(part.meter)}${CLEF_ELEMENTS[part.clef]}</attributes>`;
 }
 
 function tempoDirection(tempo: number): string {
   const bpm = String(Math.round(tempo));
   return `<direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${bpm}</per-minute></metronome></direction-type><sound tempo="${bpm}"/></direction>`;
+}
+
+// A change in the middle of a part comes just before its note: new attributes, then the tempo.
+function changeElements(change: ScoreChange | undefined, part: ScorePart): string[] {
+  if (change === undefined) return [];
+  const key = change.key === undefined || part.clef === 'percussion' ? '' : keyElement(change.key);
+  const time = change.meter === undefined ? '' : timeElement(change.meter);
+  const elements = key + time === '' ? [] : [`<attributes>${key}${time}</attributes>`];
+  return change.tempo === undefined ? elements : [...elements, tempoDirection(change.tempo)];
+}
+
+function noteLines(note: WrittenNote, part: ScorePart, wasTied: boolean, divisions: number) {
+  return [...changeElements(note.change, part), ...noteElements(note, wasTied, divisions)];
 }
 
 // The first bar carries the part's clef, key, meter and, in the first part, the tempo.
@@ -66,7 +89,7 @@ function partElement(part: ScorePart, index: number, tempo: number): string[] {
     const opening = measureIndex === 0 ? [attributes(part, divisions)] : [];
     if (measureIndex === 0 && index === 0) opening.push(tempoDirection(tempo));
     const notes = measure.notes.flatMap((note) => {
-      const elements = noteElements(note, wasTied, divisions);
+      const elements = noteLines(note, part, wasTied, divisions);
       wasTied = note.isTiedToNext;
       return elements;
     });

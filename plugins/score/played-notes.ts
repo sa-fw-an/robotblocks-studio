@@ -1,6 +1,8 @@
 import { isPlainObject, readFraction } from '@rbs/plugin-api';
 import type { Booking, Fraction, HeadlessRender, PlainValue, SentMessage } from '@rbs/plugin-api';
 import type { SoundBookings } from '../sound/services';
+import { readChange } from './played-changes';
+import type { PlayedChange } from './played-changes';
 
 /** One pitch as music named it, like `sol 4` or `B♭ 3`, with the hertz it sounded at when known. */
 export type PlayedPitch = { text: string; hz: number | undefined };
@@ -11,6 +13,8 @@ export type PlayedNote = {
   drums: string[];
   start: Fraction;
   value: Fraction;
+  // What the thread changed since its note before: key, meter or tempo.
+  change?: PlayedChange;
 };
 
 /** Everything one thread played, in order. */
@@ -94,10 +98,19 @@ function startedThreads(messages: readonly SentMessage[]): PlayedThread[] {
 export function readPlayedThreads(render: HeadlessRender): PlayedThread[] {
   const threads = startedThreads(render.messages);
   const hertz = hertzByNote(render.bookings);
+  // Each thread's changes wait for its next note, which is where sheet music writes them.
+  const waiting = new Map<number, PlayedChange>();
   for (const message of render.messages) {
+    const changed = readChange(message);
+    if (changed !== undefined) {
+      waiting.set(changed.thread, { ...waiting.get(changed.thread), ...changed.change });
+    }
     const played = message.name === 'music.notePlayed' ? readNotePlayed(message.data) : undefined;
     if (played === undefined) continue;
-    threads[played.thread - 1]?.notes.push(readNote(played, hertz));
+    const change = waiting.get(played.thread);
+    waiting.delete(played.thread);
+    const note = readNote(played, hertz);
+    threads[played.thread - 1]?.notes.push(change === undefined ? note : { ...note, change });
   }
   return threads.filter((thread) => thread.notes.length > 0);
 }

@@ -1,0 +1,8 @@
+X:1
+T:Key, meter and tempo changes
+L:1/16
+Q:1/4=90
+V:1 clef=treble name="Changes"
+K:C
+[V:1] [M:4/4] [K:C clef=treble]
+C4 D4 E4 F4 | [K:D clef=treble][Q:1/4=120]F8 A4 [Q:1/4=60]B4 | [M:3/4]G4 F4 E4 | D12 |]
