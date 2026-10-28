@@ -1,6 +1,9 @@
 {
   "title": "Matriz altura-tambor",
   "description": "Elige el tambor que toca cada altura, escúchalo y guárdalo como bloques.",
+  "templates": {
+    "pitch-drum-matrix": "matriz altura-tambor"
+  },
   "pitch-drum-matrix": {
     "label": "matriz altura-tambor",
     "help": "Haz clic para abrir la Matriz altura-tambor. Los bloques altura de dentro son sus filas y los bloques tambor sus columnas."
