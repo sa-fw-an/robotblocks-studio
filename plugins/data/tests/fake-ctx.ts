@@ -15,26 +15,30 @@ export class FakeFailure extends Error {
   }
 }
 
-/** The run, as all threads see it: one shared memory per plugin, the printed lines and the saved files. */
+/** The run, as all threads see it: one shared memory per plugin, the printed lines, the saved files and the data files' text by asset id. */
 export type FakeRun = {
   shared: Map<PluginMemory, PlainObject>;
   printed: string[];
   saved: { fileName: string; text: string }[];
+  files: Record<string, string>;
 };
 
-export function makeFakeRun(): FakeRun {
-  return { shared: new Map(), printed: [], saved: [] };
+export function makeFakeRun(files: Record<string, string> = {}): FakeRun {
+  return { shared: new Map(), printed: [], saved: [], files };
 }
 
 function notInThisFake(what: string): never {
   throw new Error(`The fake ctx has no ${what}`);
 }
 
-// The services data's blocks ask for: logic's print, and data's own file saving.
+// The services data's blocks ask for: logic's print, and data's own file saving and loading.
 function makeServices(run: FakeRun): Record<string, object> {
   return {
     logic: { print: (_ctx: BlockCtx, text: string) => run.printed.push(text) },
-    data: { saveFile: (fileName: string, text: string) => run.saved.push({ fileName, text }) },
+    data: {
+      saveFile: (fileName: string, text: string) => run.saved.push({ fileName, text }),
+      readFile: (file: { asset: string }) => run.files[file.asset],
+    },
   };
 }
 

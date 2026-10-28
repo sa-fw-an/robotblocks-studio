@@ -5,13 +5,13 @@
     "media": "Medios"
   },
   "add-file": {
-    "label": "Añadir una imagen o un sonido…",
-    "step": "Añadir una imagen o un sonido",
-    "added": "Añadido. Elígelo en un bloque imagen o archivo de sonido.",
-    "refused": "Ese archivo no se puede añadir. Usa una imagen o un sonido de 20 MB o menos."
+    "label": "Añadir una imagen, un sonido o un archivo de datos…",
+    "step": "Añadir un archivo",
+    "added": "Añadido. Elígelo en un bloque con un hueco de archivo.",
+    "refused": "Ese archivo no se puede añadir. Usa una imagen, un sonido o un archivo JSON o de texto de 20 MB o menos."
   },
   "errors": {
-    "missingFile": "Este navegador no tiene ese archivo. Añádelo otra vez con Añadir una imagen o un sonido.",
+    "missingFile": "Este navegador no tiene ese archivo. Añádelo otra vez con Añadir una imagen, un sonido o un archivo de datos.",
     "notAPicture": "Eso no es una imagen. Conecta un bloque imagen.",
     "noSound": "Activa el complemento Sonido para reproducir archivos de sonido."
   },
