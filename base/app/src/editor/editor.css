@@ -128,6 +128,20 @@
   opacity: 0.35;
 }
 
+/* A selected block gets a 2 px ring in the focus colour that follows its shape (08 §8). */
+.rbs-block.is-selected > .rbs-outline {
+  filter: drop-shadow(2px 0 0 var(--ui-focus)) drop-shadow(-2px 0 0 var(--ui-focus))
+    drop-shadow(0 2px 0 var(--ui-focus)) drop-shadow(0 -2px 0 var(--ui-focus));
+}
+
+.rbs-selection-box {
+  position: absolute;
+  border: 2px dashed var(--ui-focus);
+  border-radius: var(--rbs-radius-badge);
+  background: color-mix(in srgb, var(--ui-focus) 12%, transparent);
+  pointer-events: none;
+}
+
 .rbs-block.is-failed .rbs-outline path {
   stroke: var(--ui-error);
   stroke-width: 3px;
@@ -209,6 +223,11 @@
 .rbs-square-button.is-open {
   border-color: var(--ui-error);
   color: var(--ui-error);
+}
+
+.rbs-square-button[aria-pressed='true'] {
+  border-color: var(--ui-focus);
+  color: var(--ui-focus);
 }
 
 .rbs-square-button:focus-visible,

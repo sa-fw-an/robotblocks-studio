@@ -5,6 +5,7 @@ import type { BlockEditor } from './block-editor';
 import { makeGesture, movePinch, panBy, screenToWorld, startPinch, turnWheel } from './pan-zoom';
 import type { Gesture } from './pan-zoom';
 import { cancelPress, followPress } from './pointer-press';
+import { makeBoxHandlers } from './selection-box';
 
 /** Opens the workspace menu at a point on the page (08 §7). */
 export function openWorkspaceMenu(editor: BlockEditor, at: Position): void {
@@ -27,14 +28,22 @@ function pressEmptySpace(editor: BlockEditor, gesture: Gesture, event: ReactPoin
     startPinch(editor, gesture);
     return;
   }
-  let last = point;
-  followPress(event, {
+  const tapAndHold = {
     onTap: () => {
       tapEmptySpace(editor);
     },
-    onLongPress: (at) => {
+    onLongPress: (at: Position) => {
       openWorkspaceMenu(editor, at);
     },
+  };
+  // Shift-drag, or a drag in select mode, draws a selection box; any other drag pans (08 §8).
+  if (event.shiftKey || editor.workspace.getState().isSelecting) {
+    followPress(event, makeBoxHandlers(editor, point, tapAndHold));
+    return;
+  }
+  let last = point;
+  followPress(event, {
+    ...tapAndHold,
     onDragStart: () => undefined,
     onDragMove: (moved) => {
       panBy(editor, gesture, { x: moved.clientX - last.x, y: moved.clientY - last.y });

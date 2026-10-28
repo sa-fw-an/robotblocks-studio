@@ -83,11 +83,10 @@ export function useStackGroup(top: BlockId) {
   return { role: 'group', 'aria-label': fillWords(state.findText('access.stack'), { number }) };
 }
 
-/** Props for one drawn block: a tree item with its label, place in the tree and roving focus (08 §14). */
+/** Props for one drawn block: a tree item with its label, place in the tree and roving focus (08 §14). The block view adds `aria-selected`. */
 export function useBlockKeyboard(id: BlockId) {
   const { state } = useAccess();
   const focusProps = useRovingFocus({ block: id });
-  const isSelected = useStore(state.view, (view) => view.selection.includes(id));
   const place = state.places.get(id);
   const block = state.project.blocks[id];
   if (place === undefined || block === undefined) throw new Error(`Block ${id} is not in a stack`);
@@ -99,7 +98,6 @@ export function useBlockKeyboard(id: BlockId) {
     'aria-level': place.level,
     'aria-posinset': place.row.indexOf(id) + 1,
     'aria-setsize': place.row.length,
-    'aria-selected': isSelected,
     'aria-expanded': hasMouths ? block.collapsed !== true : undefined,
   };
 }

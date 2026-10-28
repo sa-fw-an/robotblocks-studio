@@ -8,11 +8,12 @@ import type { BlockBox, StackLayout } from './layout-types';
 /** The part of the world that is drawn: the view with one screen of margin on every side (08 §15). */
 export type DrawnArea = { left: number; top: number; right: number; bottom: number };
 
-/** What every block in the workspace needs to know to draw its status. It changes only after an edit or a drag starts. */
+/** What every block in the workspace needs to know to draw its status. It changes only after an edit, a drag start or a new selection. */
 export type WorkspaceStatus = {
   failures: Record<BlockId, string>;
   misplaced: ReadonlySet<BlockId>;
   moving: ReadonlySet<BlockId>;
+  selected: ReadonlySet<BlockId>;
   warningWords: (box: BlockBox) => string;
 };
 
@@ -79,6 +80,7 @@ export const StackView = memo(function StackView(props: StackViewProps) {
             failure={status.failures[box.id]}
             isMisplaced={status.misplaced.has(box.id)}
             isMoving={status.moving.has(box.id)}
+            isSelected={status.selected.has(box.id)}
             slotTarget={slotTarget?.block === box.id ? slotTarget : undefined}
             actions={actions}
             warningWords={status.misplaced.has(box.id) ? status.warningWords(box) : ''}
