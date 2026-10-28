@@ -6,6 +6,18 @@ const SAMPLE_RATE = 48_000;
 const SAMPLE_COUNT = 2048;
 const QUIET_DECIBELS = -120;
 const LIVE = { isRendering: () => false };
+const CLIP = { bytes: new Uint8Array([1, 2, 3]), type: 'audio/webm' };
+
+// A fake recording that gives back CLIP when stopped.
+function makeFakeRecorder(events: string[]) {
+  events.push('recording');
+  return {
+    stop: () => {
+      events.push('recording stopped');
+      return Promise.resolve(CLIP);
+    },
+  };
+}
 
 /** A fake microphone: a steady wave level, one loud frequency bin, and a record of what was let go. */
 function makeFakeDevices(options: { isRefused?: boolean; level?: number; loudBin?: number } = {}) {
@@ -34,6 +46,7 @@ function makeFakeDevices(options: { isRefused?: boolean; level?: number; loudBin
       },
       close: () => events.push('input closed'),
     }),
+    startRecorder: () => makeFakeRecorder(events),
   };
   return {
     devices,
@@ -119,4 +132,45 @@ test('an open microphone reads silence in a headless render, and the device is n
 
   expect(mic.read()).toEqual({ loudness: 0, hz: 0, sureness: 0 });
   expect(events).toEqual(['asked']);
+});
+
+test('recording asks for the microphone, and stopping gives back the clip and lets go of it', async () => {
+  const fake = makeFakeDevices();
+  const mic = makeMicService(fake.devices, LIVE);
+  const started = mic.startRecording();
+  fake.answer();
+  expect(await started).toBe(true);
+
+  const clip = await mic.stopRecording();
+
+  expect(clip).toEqual(CLIP);
+  expect(fake.events).toEqual(['asked', 'recording', 'recording stopped', 'track stopped']);
+});
+
+test('a refused microphone records nothing, and stopping gives back no clip', async () => {
+  const mic = makeMicService(makeFakeDevices({ isRefused: true }).devices, LIVE);
+
+  expect(await mic.startRecording()).toBe(false);
+  expect(await mic.stopRecording()).toBeUndefined();
+});
+
+test('a microphone that arrives after stopping a recording is let go at once', async () => {
+  const fake = makeFakeDevices();
+  const mic = makeMicService(fake.devices, LIVE);
+  const started = mic.startRecording();
+
+  await mic.stopRecording();
+  fake.answer();
+
+  expect(await started).toBe(false);
+  expect(fake.events).toEqual(['asked', 'track stopped']);
+});
+
+test("recording leaves the mic blocks' microphone open", async () => {
+  const { mic, events } = await openedMic({ level: 0.5 });
+
+  await mic.stopRecording();
+
+  expect(events).not.toContain('input closed');
+  expect(mic.read().loudness).toBe(50);
 });

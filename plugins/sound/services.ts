@@ -167,7 +167,10 @@ export type MicReading = {
   sureness: number;
 };
 
-/** The `sound.mic` service: the one microphone, shared by the mic blocks and the tuner (07 §14). */
+/** A short recording from the microphone: its file's bytes and type, like `audio/webm`. */
+export type RecordedClip = { bytes: Uint8Array; type: string };
+
+/** The `sound.mic` service: the one microphone, shared by the mic blocks, the tuner and the Sampler (07 §14). */
 export type SoundMicService = {
   /** Asks for the microphone, after a click like Play. Resolves to false if the user says no or there is none (04 §11.6). */
   open(): Promise<boolean>;
@@ -175,4 +178,8 @@ export type SoundMicService = {
   read(): MicReading;
   /** Lets go of the microphone. Stop and turning the plugin off let go too (07 §14). */
   close(): void;
+  /** Starts recording a clip, after a click, as v3's sampler does. Resolves to false if the user says no or there is no microphone. */
+  startRecording(): Promise<boolean>;
+  /** Stops recording, lets go of the microphone, and gives back the clip. Undefined when nothing was recording. */
+  stopRecording(): Promise<RecordedClip | undefined>;
 };
