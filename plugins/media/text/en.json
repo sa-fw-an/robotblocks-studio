@@ -43,5 +43,9 @@
     "label": "play sound file",
     "slots": { "file": "file" },
     "help": "Plays a sound added to the project, in time with the music."
+  },
+  "stop-sound-file": {
+    "label": "stop sound files",
+    "help": "Stops every sound file playing now, whichever turtle started it."
   }
 }

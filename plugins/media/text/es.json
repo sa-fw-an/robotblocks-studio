@@ -43,5 +43,9 @@
     "label": "reproducir archivo de sonido",
     "slots": { "file": "archivo" },
     "help": "Reproduce un sonido añadido al proyecto, al compás de la música."
+  },
+  "stop-sound-file": {
+    "label": "detener archivos de sonido",
+    "help": "Detiene todos los archivos de sonido que suenan ahora, sin importar qué tortuga los inició."
   }
 }

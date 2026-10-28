@@ -16,6 +16,8 @@ export type MediaService = {
   pictureOf(file: Value): MediaPicture | undefined;
   // The instrument that plays a sound file: empty text for no file chosen, undefined when this browser lacks its bytes.
   soundOf(file: Value): string | undefined;
+  // The instrument of every sound file this browser has loaded.
+  listSounds(): string[];
   speak(at: number, text: string): void;
 };
 
@@ -78,6 +80,11 @@ function makeService(api: PluginApi, state: MediaState): MediaService {
       if (assetId === undefined) return '';
       return state.urls.has(assetId) ? soundInstrumentOf(assetId) : undefined;
     },
+    listSounds: () =>
+      api.program
+        .read()
+        .assets.filter((asset) => asset.type.startsWith('audio/') && state.urls.has(asset.id))
+        .map((asset) => soundInstrumentOf(asset.id)),
     speak: (at, text) => {
       if (api.engine.isRendering()) return;
       state.hasSpoken = true;
