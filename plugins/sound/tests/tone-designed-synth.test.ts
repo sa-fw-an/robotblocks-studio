@@ -68,7 +68,7 @@ test('an oscillator design is a synth of that wave and partial count, with its e
   expect(madeWith('Synth')).toEqual([
     { envelope: ENVELOPE, oscillator: { type: 'triangle', partialCount: 6 } },
   ]);
-  expect(heard.calls).toContain('Synth plays [392,1,2,0.5]');
+  expect(heard.calls).toContain('Synth plays [392,1,2]');
 });
 
 test('the AM, FM and duo designs use their own settings', () => {

@@ -21,7 +21,7 @@ Nothing.
 
 ## Instruments
 
-- v3's 26 sampled instruments, like `sound.piano` and `sound.flute`, play v3's recordings (MP3 files in `samples/`). Each note plays the nearest recording, shifted to its pitch. The mandolin has three recordings (A4, A5, A6).
+- v3's 26 sampled instruments, like `sound.piano` and `sound.flute`, play v3's recordings (MP3 files in `samples/`). Each note plays the nearest recording, shifted to its pitch. The mandolin has three recordings (A4, A5, A6). When a note ends, its recording fades out over 0.1 s on an exponential curve, as v3's sampler does.
 - The simple synths (`sound.sine`, `sound.square`, `sound.triangle`, `sound.sawtooth`, `sound.am`, `sound.fm`, `sound.duo`) and `sound.electronic-synth` stay Tone.js synths, with v3's settings: the simple synths fade in and out over 30 ms, AM and FM have v3's square modulation and 0.5 s release, and the electronic synth is Tone's AM synth as it comes, as in v3. Unlike v3, the AM synth and the duo's two voices are triangle waves, not pure sines, so their low notes are heard on small speakers. The list is in `instruments.ts`.
 - Each instrument may have a default volume, from v3: volume 50 plays at it. The viola and violin are quiet (20), the piano loud (100).
 - Where each recording came from, and its licence as v3 states it, is in `samples/CREDITS.md`. Four of them (double bass, oboe, trombone, trumpet) are from the Philharmonia Orchestra, whose terms may not allow sharing them freely. Check them before a public release.
@@ -43,6 +43,8 @@ None yet.
 - In a headless render (`api.engine.isRendering()`), notes, hits and master volume changes are recorded with `api.engine.record` as `sound.note`, `sound.hit` and `sound.masterVolume`, and nothing plays or loads. Exporters read the same bookings Play would have played (07 §13.2).
 - Bookings turn run time into clock time (`api.time.toClockTime`). A time already past plays at once. A sound shorter than 10 ms sounds for 10 ms.
 - A note may carry vibrato, effects (tremolo, chorus, phaser, distortion), a glide from another pitch and a pan (-100 left to 100 right; a hit may carry a pan too). Each voice gets its own effect nodes, so one thread's effects never change another's.
+- A note's loudness is its voice's fader level, as v3 sets each synth's volume, never the synth's velocity: on the AM and FM synths a velocity also softens the modulator and changes the sound.
+- As in v3, each synth except the electronic synth plays one voice per thread: a thread's next note on it cuts the last note's fade-out. Chord notes start together, so they all play. Recorded instruments and the electronic synth let notes ring into each other.
 - At most 32 voices sound at once. One more steals a voice that is already fading out, else the oldest in the same channel, else the oldest overall. A stolen voice fades out over 10 ms.
 - Every voice plays into one master volume, then a gentle limiter (at -3 dB) before the speakers, so many loud voices together never clip.
 - The `stopped` run hook fades every sound out in 30 ms.

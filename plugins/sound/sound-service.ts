@@ -11,7 +11,9 @@ import type {
 } from './services';
 import type { SoundOutput, VoiceRequest, VoiceSound } from './sound-output';
 import {
+  fadingOnChannel,
   forgetFinished,
+  isSingleVoice,
   pickVoiceToSteal,
   soundingDuring,
   voicesOfAt,
@@ -166,6 +168,12 @@ function makeRoom(state: SoundState, channel: string, start: number, end: number
   state.voices = state.voices.filter((voice) => voice !== stolen);
 }
 
+function cutFadeOuts(state: SoundState, channel: string, instrument: string, start: number): void {
+  const fading = fadingOnChannel(state.voices, channel, instrument, start);
+  for (const voice of fading) state.output.stopVoice(voice.id, start);
+  state.voices = state.voices.filter((voice) => !fading.includes(voice));
+}
+
 // An unpitched recording, like a gong, plays to its end however short its booking is.
 function soundingSeconds(state: SoundState, sound: VoiceSound, length: number): number {
   if (sound.kind !== 'unpitched-sample') return length;
@@ -178,6 +186,7 @@ function bookAt(state: SoundState, sound: Untimed<Sound>, start: number): void {
   const { channel } = voice;
   const length = Math.max(voice.length, SHORTEST_SECONDS);
   const end = start + soundingSeconds(state, voice.sound, length);
+  if (isSingleVoice(voice.sound)) cutFadeOuts(state, channel, instrument, start);
   makeRoom(state, channel, start, end);
   const request: VoiceRequest = {
     ...voice,

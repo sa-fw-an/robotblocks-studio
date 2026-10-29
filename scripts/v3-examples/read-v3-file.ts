@@ -28,7 +28,7 @@ function unescapeHtml(text: string): string {
 }
 
 /** The project text inside a v3 `.tb` file or a v3 example page. */
-function findProjectText(fileName: string, fileText: string): string {
+export function findProjectText(fileName: string, fileText: string): string {
   if (!fileName.endsWith('.html')) return fileText;
   const code = CODE_ELEMENT.exec(fileText)?.[1];
   if (code === undefined) throw new Error(`${fileName} has no project code`);

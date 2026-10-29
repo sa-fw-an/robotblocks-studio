@@ -113,7 +113,7 @@ test('a gliding note starts at the pitch it slides from, and reaches its own pit
   startSynthVoice('sine', { ...NOTE, glide: { fromHz: 392, seconds: 0.25 } }, OUTPUT);
 
   expect(heard.calls).toEqual(
-    expect.arrayContaining(['Synth plays [392,1,2,1]', 'Synth slides to 440 by 2.25']),
+    expect.arrayContaining(['Synth plays [392,1,2]', 'Synth slides to 440 by 2.25']),
   );
 });
 
@@ -122,10 +122,23 @@ test('inside a crescendo the fader ramps over the note, so the voice ends at its
 
   expect(heard.calls).toEqual(
     expect.arrayContaining([
-      'Synth plays [440,1,2,0.5]',
-      'Gain gain 1 at 2',
-      'Gain gain ramps to 1.5 by 3',
+      'new Gain [0.5]',
+      'Gain gain 0.5 at 2',
+      'Gain gain ramps to 0.75 by 3',
     ]),
+  );
+});
+
+test("an AM or FM synth plays its loudness through its fader, at full velocity, so its modulator keeps v3's depth", () => {
+  startSynthVoice('am', { ...NOTE, loudness: 0.5 }, OUTPUT);
+  startSynthVoice('fm', { ...NOTE, loudness: 0.5 }, OUTPUT);
+
+  expect(heard.calls.filter((call) => call.startsWith('new Gain'))).toEqual([
+    'new Gain [0.5]',
+    'new Gain [0.5]',
+  ]);
+  expect(heard.calls).toEqual(
+    expect.arrayContaining(['AMSynth plays [440,1,2]', 'FMSynth plays [440,1,2]']),
   );
 });
 
@@ -181,7 +194,9 @@ test('pink noise is a noise synth of pink noise that holds for the whole length'
     noise: { type: 'pink' },
     envelope: { sustain: 1 },
   });
-  expect(heard.calls).toContain('NoiseSynth plays [1.5,2,0.5]');
+  expect(heard.calls).toEqual(
+    expect.arrayContaining(['NoiseSynth plays [1.5,2]', 'new Gain [0.5]']),
+  );
 });
 
 test('white and brown noise each make their own kind of noise', () => {
