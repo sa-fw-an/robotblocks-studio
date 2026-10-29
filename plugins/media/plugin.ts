@@ -6,6 +6,7 @@ export default {
   api: 1,
   title: 'media.title',
   description: 'media.description',
+  icon: 'image',
   needs: ['stage'],
   optionalNeeds: ['sound'],
 } satisfies PluginInfo;

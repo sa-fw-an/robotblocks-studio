@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'temperament.title',
   description: 'temperament.description',
+  icon: 'dial',
   needs: ['tools', 'music', 'sound'],
 } satisfies PluginInfo;

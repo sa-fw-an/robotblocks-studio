@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'music-keyboard.title',
   description: 'music-keyboard.description',
+  icon: 'keys',
   needs: ['tools', 'music', 'sound'],
 } satisfies PluginInfo;

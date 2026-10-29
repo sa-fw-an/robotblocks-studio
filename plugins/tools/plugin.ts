@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'tools.title',
   description: 'tools.description',
+  icon: 'tool',
   needs: [],
 } satisfies PluginInfo;

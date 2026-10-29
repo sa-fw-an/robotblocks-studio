@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'turtle.title',
   description: 'turtle.description',
+  icon: 'pen',
   needs: ['stage'],
 } satisfies PluginInfo;

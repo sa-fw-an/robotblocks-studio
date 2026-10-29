@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'export-svg.title',
   description: 'export-svg.description',
+  icon: 'curve',
   needs: ['stage'],
 } satisfies PluginInfo;

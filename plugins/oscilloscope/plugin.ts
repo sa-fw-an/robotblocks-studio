@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'oscilloscope.title',
   description: 'oscilloscope.description',
+  icon: 'wave',
   needs: ['tools', 'sound'],
 } satisfies PluginInfo;

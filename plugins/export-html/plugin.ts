@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'export-html.title',
   description: 'export-html.description',
+  icon: 'globe',
   needs: [],
 } satisfies PluginInfo;
