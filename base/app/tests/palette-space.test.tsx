@@ -1,9 +1,21 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { showWindow } from './window-setup';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+// Pretends the window is tablet-sized: narrower than a desktop, but not a phone (09 §4).
+function fakeTabletScreen(): void {
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query === '(max-width: 1023px)',
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+  }));
+}
 
 function paletteSpace(): HTMLElement {
   return screen.getByRole('region', { name: 'Palettes' });
@@ -144,4 +156,22 @@ test('hiding the bar with the keys while focus is in it moves focus to its butto
   fireEvent.keyDown(paletteSpace(), { key: 'b', ctrlKey: true });
 
   expect(document.activeElement).toBe(button);
+});
+
+test('a tablet keeps its own palette bar width, apart from a desktop’s', async () => {
+  fakeTabletScreen();
+  const { written } = await showWindow({ stored: { 'app.paletteBarWidth': 400 } });
+  expect(paletteSpace().style.width).toBe('208px');
+
+  fireEvent.keyDown(paletteEdge(), { key: 'ArrowRight' });
+
+  expect(written.at(-1)).toEqual(['app.paletteBarTabletWidth', 224]);
+});
+
+test('on a tablet the palette bar stops at a narrower widest, to leave room for blocks', async () => {
+  fakeTabletScreen();
+  await showWindow({ stored: { 'app.paletteBarTabletWidth': 9999 } });
+
+  expect(paletteSpace().style.width).toBe('320px');
+  expect(paletteEdge().getAttribute('aria-valuemax')).toBe('320');
 });
