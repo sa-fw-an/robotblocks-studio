@@ -13,6 +13,7 @@ import {
   workspaceBlocks,
 } from './app-page';
 import { listPaletteOverflows } from './label-fit';
+import { readsLeftToRight } from './letter-order';
 
 // The test languages are offered only when the page address asks for them (12 §8).
 const WITH_TEST_LANGUAGES = '/?pseudo-languages';
@@ -40,24 +41,6 @@ async function boxOf(element: Locator): Promise<{ x: number; y: number; width: n
   const box = await element.boundingBox();
   if (box === null) throw new Error('The element is not on the page');
   return box;
-}
-
-// Each letter's left edge on the page, in the order the letters are written.
-function letterLefts(element: Locator): Promise<number[]> {
-  return element.evaluate((node) => {
-    const text = node.firstChild;
-    if (text === null) return [];
-    const range = document.createRange();
-    return Array.from({ length: text.textContent?.length ?? 0 }, (_unused, index) => {
-      range.setStart(text, index);
-      range.setEnd(text, index + 1);
-      return range.getBoundingClientRect().left;
-    });
-  });
-}
-
-function isLeftToRight(lefts: number[]): boolean {
-  return lefts.every((left, index) => index === 0 || left > (lefts[index - 1] ?? 0));
 }
 
 for (const language of LANGUAGES) {
@@ -147,7 +130,7 @@ test(`"${DONE_WHEN}": a picker opens from the slot's right edge, and numbers rea
     .and(page.getByRole('treeitem', { name: 'abs -5' }))
     .click();
   const shown = workspaceBlocks(page).first().locator('.rbs-value-box span');
-  expect(isLeftToRight(await letterLefts(shown))).toBe(true);
+  expect(await readsLeftToRight(shown)).toBe(true);
   const valueBox = workspaceBlocks(page).first().getByRole('button', { name: 'number: -5' });
   const slot = await boxOf(valueBox);
 
@@ -159,7 +142,7 @@ test(`"${DONE_WHEN}": a picker opens from the slot's right edge, and numbers rea
   await picker.getByRole('button', { name: 'OK' }).click();
 
   await expect(shown).toHaveText('-12');
-  expect(isLeftToRight(await letterLefts(shown))).toBe(true);
+  expect(await readsLeftToRight(shown)).toBe(true);
 });
 
 test(`"${DONE_WHEN}": note values like 1/4 read left to right in Arabic`, async ({ page }) => {
@@ -169,7 +152,7 @@ test(`"${DONE_WHEN}": note values like 1/4 read left to right in Arabic`, async 
   await paletteBlocks(page).first().click();
 
   const fraction = workspaceBlocks(page).locator('.rbs-value-box span').filter({ hasText: '/' });
-  expect(isLeftToRight(await letterLefts(fraction.first()))).toBe(true);
+  expect(await readsLeftToRight(fraction.first())).toBe(true);
 });
 
 test(`"${DONE_WHEN}": the stage card goes full screen, hides and resizes from its left corner`, async ({
