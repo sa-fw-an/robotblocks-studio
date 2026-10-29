@@ -13,8 +13,12 @@ import type { Selection } from './grid-table';
 import { usePreview } from './use-preview';
 
 // Drums are an optional need: the drums plugin is on when its sounds are in the sound service (11 §6.1).
-function hasDrums(sound: SoundService): boolean {
-  return sound.listInstruments().some((name) => name.startsWith('drums.'));
+function listDrums(sound: SoundService): string[] {
+  const prefix = 'drums.';
+  return sound
+    .listInstruments()
+    .filter((name) => name.startsWith(prefix))
+    .map((name) => name.slice(prefix.length));
 }
 
 type Sounds = { sound: SoundService; tempo: MusicTempoService };
@@ -45,8 +49,10 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const sound = api.services.get<SoundService>('sound');
   const tempo = api.services.get<MusicTempoService>('music.tempo');
   const { openedFrom } = toolWindow;
-  const isDrumsOn = hasDrums(sound);
-  const [grid, setGrid] = useState(() => readSetup(api.program.read(), openedFrom, isDrumsOn));
+  const drums = listDrums(sound);
+  const [grid, setGrid] = useState(() =>
+    readSetup(api.program.read(), openedFrom, drums.length > 0),
+  );
   const [selection, setSelection] = useState<Selection>(undefined);
   const preview = usePreview(sound, tempo);
 
@@ -69,5 +75,5 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const exportPage = () => {
     exportGrid(api, grid);
   };
-  return { grid, isDrumsOn, selection, setSelection, preview, change, toggle, save, exportPage };
+  return { grid, drums, selection, setSelection, preview, change, toggle, save, exportPage };
 }

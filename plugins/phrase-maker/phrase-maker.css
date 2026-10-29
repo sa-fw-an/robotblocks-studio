@@ -31,6 +31,28 @@
   cursor: pointer;
 }
 
+.phrase-maker select,
+.phrase-maker input {
+  min-height: var(--rbs-touch);
+  box-sizing: border-box;
+  padding: 0 0.5rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font: inherit;
+}
+
+.phrase-maker input[type='number'] {
+  width: 5.5rem;
+}
+
+.phrase-maker select:focus-visible,
+.phrase-maker input:focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+
 .phrase-maker button:hover:not(:disabled) {
   border-color: var(--ui-accent);
 }

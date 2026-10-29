@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import {
   addColumnAfter,
   canSplit,
+  changeRow,
   joinWithNext,
   removeColumn,
   removeRow,
@@ -12,10 +13,12 @@ import type { Grid } from '../grid';
 import { rowLabel } from '../export-grid';
 import { fillWords } from './fill-words';
 import type { Selection } from './grid-table';
+import { RowEditor } from './row-editor';
 
 type EditBarProps = {
   grid: Grid;
   selection: Selection;
+  drums: readonly string[];
   words: (key: string) => string;
   onChange: (grid: Grid, selection: Selection) => void;
 };
@@ -69,7 +72,25 @@ function heading(props: EditBarProps, kind: 'row' | 'column', index: number): st
   });
 }
 
-/** The actions for the picked row or column, like v3's pie menus: split, join, add and remove. */
+// The picked row's controls stay open while it changes, so several changes can follow each other.
+function PickedRowEditor(props: EditBarProps & { index: number }): ReactNode {
+  const { grid, index } = props;
+  const row = grid.rows[index];
+  if (row === undefined) return null;
+  return (
+    <RowEditor
+      key={index}
+      row={row}
+      drums={props.drums}
+      words={props.words}
+      onChange={(changed) => {
+        props.onChange(changeRow(grid, index, changed), props.selection);
+      }}
+    />
+  );
+}
+
+/** The actions for the picked row or column, like v3's pie menus: change a row, split, join, add and remove. */
 export function EditBar(props: EditBarProps): ReactNode {
   const { selection } = props;
   if (selection === undefined) return null;
@@ -80,6 +101,7 @@ export function EditBar(props: EditBarProps): ReactNode {
   return (
     <div className="phrase-maker-bar" role="group" aria-label={title}>
       <span className="phrase-maker-bar-title">{title}</span>
+      {kind === 'row' && <PickedRowEditor {...props} index={index} />}
       {buttons.map((button) => (
         <button
           key={button.key}

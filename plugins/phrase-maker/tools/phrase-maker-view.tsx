@@ -8,33 +8,42 @@ import { EditBar } from './edit-bar';
 import { GridTable } from './grid-table';
 import { usePhraseGrid } from './use-phrase-grid';
 
-type ToolbarProps = {
-  words: (key: string) => string;
-  isPlaying: boolean;
-  onPlay: () => void;
-  onSave: () => void;
-  onSort: () => void;
-  onClear: () => void;
-  onExport: () => void;
-};
+type Phrase = ReturnType<typeof usePhraseGrid>;
 
-function Toolbar(props: ToolbarProps): ReactNode {
-  const { words } = props;
+function Toolbar({ phrase, words }: { phrase: Phrase; words: (key: string) => string }): ReactNode {
+  const { grid, preview } = phrase;
   return (
     <div className="phrase-maker-toolbar">
-      <button type="button" aria-pressed={props.isPlaying} onClick={props.onPlay}>
-        {words(props.isPlaying ? 'stop' : 'play')}
+      <button
+        type="button"
+        aria-pressed={preview.isPlaying}
+        onClick={() => {
+          if (preview.isPlaying) preview.stop();
+          else preview.play(grid);
+        }}
+      >
+        {words(preview.isPlaying ? 'stop' : 'play')}
       </button>
-      <button type="button" className="is-main" onClick={props.onSave}>
+      <button type="button" className="is-main" onClick={phrase.save}>
         {words('save')}
       </button>
-      <button type="button" onClick={props.onSort}>
+      <button
+        type="button"
+        onClick={() => {
+          phrase.change(sortRows(grid), undefined);
+        }}
+      >
         {words('sort')}
       </button>
-      <button type="button" onClick={props.onClear}>
+      <button
+        type="button"
+        onClick={() => {
+          phrase.change(clearMarks(grid));
+        }}
+      >
         {words('clear')}
       </button>
-      <button type="button" onClick={props.onExport}>
+      <button type="button" onClick={phrase.exportPage}>
         {words('export')}
       </button>
     </div>
@@ -48,23 +57,13 @@ export function PhraseMakerView({ api, toolWindow }: ToolProps): ReactNode {
   const words = (key: string) => api.text.find(`tool.${key}`);
   return (
     <div className="phrase-maker">
-      <Toolbar
+      <Toolbar phrase={phrase} words={words} />
+      <AddRowBar
+        grid={grid}
         words={words}
-        isPlaying={preview.isPlaying}
-        onPlay={() => {
-          if (preview.isPlaying) preview.stop();
-          else preview.play(grid);
-        }}
-        onSave={phrase.save}
-        onSort={() => {
-          phrase.change(sortRows(grid), undefined);
-        }}
-        onClear={() => {
-          phrase.change(clearMarks(grid));
-        }}
-        onExport={phrase.exportPage}
+        hasDrums={phrase.drums.length > 0}
+        onChange={phrase.change}
       />
-      <AddRowBar grid={grid} words={words} hasDrums={phrase.isDrumsOn} onChange={phrase.change} />
       <GridTable
         grid={grid}
         selection={phrase.selection}
@@ -73,7 +72,13 @@ export function PhraseMakerView({ api, toolWindow }: ToolProps): ReactNode {
         onToggle={phrase.toggle}
         onSelect={phrase.setSelection}
       />
-      <EditBar grid={grid} selection={phrase.selection} words={words} onChange={phrase.change} />
+      <EditBar
+        grid={grid}
+        selection={phrase.selection}
+        drums={phrase.drums}
+        words={words}
+        onChange={phrase.change}
+      />
     </div>
   );
 }

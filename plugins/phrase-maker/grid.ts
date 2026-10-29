@@ -113,6 +113,12 @@ export function addRow(grid: Grid, row: GridRow): { grid: Grid; rowIndex: number
   return { grid: { ...grid, rows, columns }, rowIndex: place };
 }
 
+/** Puts another pitch, drum or sound in a row. Its marks stay, so the notes keep their places. */
+export function changeRow(grid: Grid, rowIndex: number, row: GridRow): Grid {
+  if (grid.rows[rowIndex] === undefined) return grid;
+  return { ...grid, rows: grid.rows.with(rowIndex, row) };
+}
+
 /** How high a row sounds, in hertz, or undefined for a drum or a name that isn't a pitch. */
 export function hertzOfRow(row: GridRow): number | undefined {
   if (row.kind === 'hertz') return row.hertz;
