@@ -83,7 +83,9 @@
 }
 
 .rbs-settings-group button {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
   width: 100%;
   min-height: var(--rbs-touch);
   padding: 0 0.75rem;
@@ -102,6 +104,18 @@
     background: var(--rbs-surface-hover);
     color: var(--ui-text);
   }
+}
+
+/* The icon stays muted; the open section's icon takes the accent. */
+.rbs-settings-group .rbs-icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--ui-muted);
+}
+
+.rbs-settings-group button[aria-current='true'] .rbs-icon {
+  color: var(--ui-accent);
 }
 
 /* The open section is a raised row in the panel colour, like a tab. */
