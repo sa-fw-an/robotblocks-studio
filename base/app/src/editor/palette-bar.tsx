@@ -119,7 +119,7 @@ export function PaletteBar({ editor, userSettings }: PaletteBarProps) {
     >
       <SearchBox words={editor.findText('editor.search')} query={query} setQuery={setQuery} />
       {isSearching ? (
-        <SearchTree key={query} editor={editor} query={query} />
+        <SearchTree editor={editor} query={query} />
       ) : (
         <>
           <TreeTools editor={editor} toggleAll={toggleAll} />
