@@ -46,6 +46,16 @@
   --rbs-motion-settle: 140ms;
 }
 
+/* Every scrolling part gets the palette bar's thin, quiet scrollbar in the theme's colours, not the browser's
+   raw one. The colour passes down to every part; the width does not, so each part is given it. */
+:root {
+  scrollbar-color: color-mix(in srgb, var(--ui-text) 22%, transparent) transparent;
+}
+
+* {
+  scrollbar-width: thin;
+}
+
 /* The editor reads the glide time; at 0 a moved block jumps straight to its place (WCAG 2.3.3). */
 @media (prefers-reduced-motion: reduce) {
   :root {
