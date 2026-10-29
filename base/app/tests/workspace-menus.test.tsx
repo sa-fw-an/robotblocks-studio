@@ -195,3 +195,12 @@ test('a press outside a menu closes it and gives focus back', async () => {
   expect(screen.queryByRole('menu')).toBeNull();
   expect(document.activeElement).toBe(sayHi);
 });
+
+test('the workspace corner buttons draw the window icons, hidden from screen readers', async () => {
+  await mountEditor(project);
+
+  for (const name of ['Select blocks', 'Trash', 'Home (fit all)', 'Zoom out', 'Zoom in']) {
+    const icon = screen.getByRole('button', { name }).querySelector('svg.rbs-icon');
+    expect(icon?.getAttribute('aria-hidden')).toBe('true');
+  }
+});

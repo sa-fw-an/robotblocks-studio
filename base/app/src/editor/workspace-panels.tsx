@@ -5,9 +5,9 @@ import type { KeyboardEvent } from 'react';
 import type { BlockId } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import type { BlockEditor } from './block-editor';
-import { ButtonIcon } from './button-icons';
-import type { IconName } from './button-icons';
 import { useCloseOnPressOutside } from '../press-outside';
+import { Icon } from '../window/icons';
+import type { IconName } from '../window/icons';
 import { fillWords } from '../window/language-files';
 import { goHome, zoomStep } from './pan-zoom';
 import { emptyTrash, restoreFromTrash } from './trash';
@@ -136,7 +136,7 @@ function SquareButton(props: { kind: IconName; words: string; onPress: () => voi
       aria-label={props.words}
       onClick={props.onPress}
     >
-      <ButtonIcon name={props.kind} />
+      <Icon name={props.kind} />
     </button>
   );
 }
@@ -159,7 +159,7 @@ function TrashButton(props: { editor: BlockEditor }) {
         editor.workspace.setState({ isTrashOpen: !isTrashOpen });
       }}
     >
-      <ButtonIcon name="trash" />
+      <Icon name="trash" />
     </button>
   );
 }
@@ -178,7 +178,7 @@ function SelectButton(props: { editor: BlockEditor }) {
         editor.workspace.setState({ isSelecting: !isSelecting });
       }}
     >
-      <ButtonIcon name="select" />
+      <Icon name="select" />
     </button>
   );
 }
@@ -199,14 +199,14 @@ export function WorkspaceButtons(props: { editor: BlockEditor }) {
         }}
       />
       <SquareButton
-        kind="zoom-out"
+        kind="minus"
         words={findText('editor.zoomOut')}
         onPress={() => {
           zoomStep(editor, false);
         }}
       />
       <SquareButton
-        kind="zoom-in"
+        kind="plus"
         words={findText('editor.zoomIn')}
         onPress={() => {
           zoomStep(editor, true);
