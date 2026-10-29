@@ -217,9 +217,9 @@ export function hiddenCountPlace(box: BlockBox): CSSProperties {
   return { left: box.hidden?.left, width: box.hidden?.width, top: box.labelY - box.y };
 }
 
-/** The badge's words, drawn as a picture: the block's own name says how many blocks are hidden (08 §14). */
+/** The badge's words, drawn as a picture like the label: the block's own name says how many blocks are hidden (08 §14). */
 export function HiddenCountWords(props: { box: BlockBox }) {
-  return <span aria-hidden="true">{props.box.hidden?.words}</span>;
+  return <span aria-hidden="true" data-words={props.box.hidden?.words} />;
 }
 
 type FailureBadgeProps = { id: string; box: BlockBox; words: string | undefined };

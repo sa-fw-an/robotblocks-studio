@@ -225,6 +225,10 @@
   pointer-events: auto;
 }
 
+.rbs-hidden-count span::before {
+  content: attr(data-words);
+}
+
 .rbs-hidden-count:focus-visible {
   outline: var(--rbs-focus-outline);
 }
