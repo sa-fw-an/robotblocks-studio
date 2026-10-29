@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { middleOf, mouseDrag, openApp, paletteTree, touchDrag } from './app-page';
+import { chooseLanguage, middleOf, mouseDrag, openApp, paletteTree, touchDrag } from './app-page';
 
 const SIZES = [
   { name: 'phone', width: 390, height: 844, hasTouch: true },
@@ -186,6 +186,22 @@ test.describe('laptop, 1280 × 800, the palette tree’s motion and headings', (
     await expect(rows.first().locator('.rbs-tree-words')).toHaveCSS('text-overflow', 'ellipsis');
   });
 
+  test('an opened palette’s blocks unfold, and its arrow turns smoothly', async ({ page }) => {
+    await openApp(page);
+    const boxes = paletteTree(page).getByRole('treeitem', { name: 'Boxes', exact: true });
+
+    await boxes.click();
+
+    const firstBlock = paletteTree(page).getByRole('treeitem', { name: /^set box/ });
+    await expect(firstBlock).toHaveCSS('animation-name', 'rbs-unfold');
+    await expect(boxes.locator('.rbs-tree-arrow')).toHaveCSS('transition-property', 'transform');
+  });
+});
+
+// Without motion, so the rows have their full height before the bar scrolls.
+test.describe('laptop, 1280 × 800, still, the palette tree’s headings', () => {
+  test.use({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+
   test('a plugin’s heading stays at the top while its palettes scroll under it', async ({
     page,
   }) => {
@@ -203,16 +219,34 @@ test.describe('laptop, 1280 × 800, the palette tree’s motion and headings', (
     expect(after).toBeLessThan(before);
     expect(after).toBeGreaterThan((searchBox?.y ?? 0) + (searchBox?.height ?? 0));
   });
+});
 
-  test('an opened palette’s blocks unfold, and its arrow turns smoothly', async ({ page }) => {
+test.describe('laptop, 1280 × 800, right to left and the tree buttons', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('right to left, the edge to drag is on the bar’s left side, next to the workspace', async ({
+    page,
+  }) => {
     await openApp(page);
-    const boxes = paletteTree(page).getByRole('treeitem', { name: 'Boxes', exact: true });
+    await chooseLanguage(page, 'ar');
+    const bar = await page.locator('#rbs-palette-bar').boundingBox();
+    const edge = await page.locator('.rbs-palette-resizer').boundingBox();
 
-    await boxes.click();
+    expect(Math.abs((edge?.x ?? 0) - (bar?.x ?? 0))).toBeLessThan(2);
+  });
 
-    const firstBlock = paletteTree(page).getByRole('treeitem', { name: /^set box/ });
-    await expect(firstBlock).toHaveCSS('animation-name', 'rbs-unfold');
-    await expect(boxes.locator('.rbs-tree-arrow')).toHaveCSS('transition-property', 'transform');
+  test('Expand all shows every palette’s blocks, and Collapse all leaves only the plugins', async ({
+    page,
+  }) => {
+    await openApp(page);
+
+    await page.getByRole('button', { name: 'Expand all' }).click();
+    await expect(
+      paletteTree(page).getByRole('treeitem', { level: 2, expanded: false }),
+    ).toHaveCount(0);
+
+    await page.getByRole('button', { name: 'Collapse all' }).click();
+    await expect(paletteTree(page).getByRole('treeitem', { level: 2 })).toHaveCount(0);
   });
 });
 
