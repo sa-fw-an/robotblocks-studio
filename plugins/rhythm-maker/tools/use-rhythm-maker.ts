@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { PluginApi, ToolWindow } from '@rbs/plugin-api';
+import type { MusicTempoService } from '../../music/services';
 import type { SoundService } from '../../sound/services';
 import { joinWithNext, splitByTaps, splitCell, toggleRest } from '../rulers';
 import type { Ruler } from '../rulers';
@@ -20,9 +21,10 @@ function changeFor(mode: Mode, parts: number, piece: number): (ruler: Ruler) => 
 /** The Rhythm Maker's state and actions: the rulers, the mode a click is in, the preview and tapping. */
 export function useRhythmMaker(api: PluginApi, toolWindow: ToolWindow) {
   const sound = api.services.get<SoundService>('sound');
+  const tempo = api.services.get<MusicTempoService>('music.tempo');
   const rulers = useRulers(api, toolWindow);
-  const preview = useRulerPreview(sound);
-  const tapping = useTapping(sound, (ruler, piece, taps) => {
+  const preview = useRulerPreview(sound, tempo);
+  const tapping = useTapping(sound, tempo, (ruler, piece, taps) => {
     rulers.editRuler(ruler, (found) => splitByTaps(found, piece, taps));
   });
   const [mode, setMode] = useState<Mode>('split');

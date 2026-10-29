@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import type { ToolWindow } from '@rbs/plugin-api';
+import type { PlainValue, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { RhythmMakerView } from '../tools/rhythm-maker-view';
 import { startRhythmMaker } from './start-rhythm-maker';
@@ -14,19 +14,20 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-async function showRhythmMaker() {
-  const started = await startRhythmMaker();
+async function showRhythmMaker(bpm?: number, saved?: PlainValue) {
+  const started = await startRhythmMaker(undefined, bpm);
   const unsavedWork: boolean[] = [];
+  const kept: PlainValue[] = [];
   const toolWindow: ToolWindow = {
     openedFrom: undefined,
     mode: 'floating',
-    saved: undefined,
-    save: () => undefined,
+    saved,
+    save: (value) => kept.push(value),
     setUnsavedWork: (hasUnsavedWork) => unsavedWork.push(hasUnsavedWork),
     close: () => undefined,
   };
   render(<RhythmMakerView api={started.api} toolWindow={toolWindow} />);
-  return { ...started, unsavedWork };
+  return { ...started, unsavedWork, kept };
 }
 
 function piece(name: string): HTMLElement {
@@ -52,6 +53,16 @@ test('in Split mode a click cuts a piece in 2, or in as many parts as the number
     'snare, piece 3, 1/6',
     'snare, piece 4, 1/6',
   ]);
+});
+
+test('the rulers are remembered: closing the window and opening it again brings them back', async () => {
+  const { kept } = await showRhythmMaker();
+  fireEvent.click(piece('snare, piece 1, 1'));
+  cleanup();
+
+  await showRhythmMaker(undefined, kept.at(-1));
+
+  expect(pieceNames()).toEqual(['snare, piece 1, 1/2', 'snare, piece 2, 1/2']);
 });
 
 test('Rest silences a piece, Join ties it to the next, and Undo takes each change back', async () => {
@@ -83,7 +94,7 @@ test('Save drum machine applies one edit step for every ruler, then the window h
   expect(asked.announced).toEqual(['Saved as blocks.']);
 });
 
-test('Play all plays every ruler from the start, rests stay silent, and the button turns back into Play all', async () => {
+test('Play all plays every ruler from the start and goes round again until Stop, rests staying silent', async () => {
   const { asked } = await showRhythmMaker();
   fireEvent.click(piece('kick, piece 1, 1'));
   fireEvent.click(screen.getByRole('radio', { name: 'Rest' }));
@@ -92,11 +103,30 @@ test('Play all plays every ruler from the start, rests stay silent, and the butt
 
   fireEvent.click(screen.getByRole('button', { name: 'Play all' }));
   act(() => {
+    vi.advanceTimersByTime(WHOLE_NOTE_MS * 1.5);
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+  act(() => {
     vi.advanceTimersByTime(WHOLE_NOTE_MS * 2);
   });
 
-  expect(asked.hits.map((hit) => hit.instrument)).toEqual(['drums.snare', 'drums.kick']);
+  const drums = asked.hits.map((hit) => hit.instrument);
+  expect(drums).toEqual(['drums.snare', 'drums.kick', 'drums.snare', 'drums.kick']);
   expect(screen.getByRole('button', { name: 'Play all' })).toBeTruthy();
+});
+
+test('the preview follows the project tempo: at 120 a whole note lasts 2 seconds', async () => {
+  const { asked } = await showRhythmMaker(120);
+  vi.useFakeTimers();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play snare' }));
+  act(() => {
+    vi.advanceTimersByTime(10);
+  });
+
+  expect(asked.hits).toEqual([
+    { channel: 'rhythm-maker', instrument: 'drums.snare', length: 2, volume: 50 },
+  ]);
 });
 
 test('Tap counts in four hits, then splits the piece where the taps fell', async () => {

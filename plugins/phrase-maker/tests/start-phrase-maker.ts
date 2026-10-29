@@ -52,8 +52,21 @@ function makeFakeSound(record: Asked, hasDrums: boolean): SoundService {
   };
 }
 
+// Music's stand-in gives only the project tempo, which the preview plays at.
+function musicAt(bpm: number): CatalogEntry {
+  return standIn('music', {
+    start: (api) => {
+      api.services.provide('music.tempo', { projectTempo: () => bpm });
+    },
+  });
+}
+
 /** Starts the Phrase Maker with stand-ins for its needs, a project that only changes by `apply`, and a fake sound. */
-export async function startPhraseMaker(project: Project = makeProject(), hasDrums = true) {
+export async function startPhraseMaker(
+  project: Project = makeProject(),
+  hasDrums = true,
+  bpm = 90,
+) {
   const record: Asked = { applied: [], notes: [], hits: [], announced: [] };
   const base = makeBaseStandIns();
   base.findText = findEnglish;
@@ -76,7 +89,7 @@ export async function startPhraseMaker(project: Project = makeProject(), hasDrum
           api.services.provide('sound', sound);
         },
       }),
-      standIn('music', {}),
+      musicAt(bpm),
       standIn('logic', {}),
     ],
     chosen: [info.name],
