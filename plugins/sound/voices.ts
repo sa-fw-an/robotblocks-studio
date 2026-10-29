@@ -1,4 +1,5 @@
 import { RELEASE_SECONDS } from './sound-output';
+import type { VoiceSound } from './sound-output';
 
 // One limit for the whole app, so many threads can't make the audio crackle (07 §12.1).
 export const VOICE_LIMIT = 32;
@@ -50,4 +51,23 @@ export function pickVoiceToSteal(
   if (oldestFading !== undefined) return oldestFading;
   const byAge = oldestFirst(sounding);
   return byAge.find((voice) => voice.channel === channel) ?? byAge[0];
+}
+
+// v3 plays each synth but the electronic one as one voice, so a thread's next note cuts the last
+// one's fade-out. Overlapping, AM, FM and duo notes were 2 dB louder than v3 (measured).
+export function isSingleVoice(sound: VoiceSound): boolean {
+  if (sound.kind === 'designed-synth') return true;
+  return sound.kind === 'synth' && sound.synth !== 'electronic';
+}
+
+/** The voices of this instrument on this channel that are fading out at clock time `at`. */
+export function fadingOnChannel(
+  voices: Voice[],
+  channel: string,
+  instrument: string,
+  at: number,
+): Voice[] {
+  return voicesOfAt(voices, instrument, at).filter(
+    (voice) => voice.channel === channel && voice.end <= at,
+  );
 }
