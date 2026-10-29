@@ -34,6 +34,17 @@ export async function chooseProjectAction(page: Page, name: string): Promise<voi
   await page.getByRole('dialog', { name: 'Settings' }).getByRole('button', { name }).click();
 }
 
+/** Chooses a language in Settings, as a user would. The new words show once their file has arrived (10 §3.2). */
+export async function chooseLanguage(page: Page, language: string): Promise<void> {
+  await page.getByRole('button', { name: 'Settings' }).click();
+  const settings = page.getByRole('dialog', { name: 'Settings' });
+  await settings.getByRole('button', { name: 'General' }).click();
+  await settings.getByRole('combobox', { name: 'Language' }).selectOption(language);
+  await expect(page.locator('html')).toHaveAttribute('lang', language);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+}
+
 /** Picks an example in Settings and waits until it is open. */
 export async function openExample(page: Page, title: string): Promise<void> {
   await chooseProjectAction(page, 'Examples…');
@@ -205,6 +216,19 @@ export async function touchDrag(touches: CDPSession, from: Point, to: Point): Pr
     await touch('touchMove', [{ x, y: from.y + ((to.y - from.y) * step) / 8 }]);
   }
   await touch('touchEnd', []);
+}
+
+/** Swipes one finger straight from one point to another in small steps, as a hand scrolling a list does. */
+export async function touchSwipe(touches: CDPSession, from: Point, to: Point): Promise<void> {
+  await touches.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] });
+  for (let step = 1; step <= 12; step++) {
+    const point = {
+      x: from.x + ((to.x - from.x) * step) / 12,
+      y: from.y + ((to.y - from.y) * step) / 12,
+    };
+    await touches.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [point] });
+  }
+  await touches.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 }
 
 /** Whether every plugin and words file the page loaded is in the service worker's caches, so it opens offline. */

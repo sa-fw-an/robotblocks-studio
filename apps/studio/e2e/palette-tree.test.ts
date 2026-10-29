@@ -1,6 +1,14 @@
 import { expect, test } from '@playwright/test';
-import type { Page } from '@playwright/test';
-import { middleOf, mouseDrag, openApp, paletteTree, touchDrag } from './app-page';
+import type { Locator, Page } from '@playwright/test';
+import {
+  chooseLanguage,
+  middleOf,
+  mouseDrag,
+  openApp,
+  paletteTree,
+  touchDrag,
+  touchSwipe,
+} from './app-page';
 
 const SIZES = [
   { name: 'phone', width: 390, height: 844, hasTouch: true },
@@ -154,6 +162,105 @@ test.describe('laptop, 1280 × 800', () => {
   });
 });
 
+test.describe('laptop, 1280 × 800, hiding the palette bar', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('hidden, the palette bar gives all its room to the workspace', async ({ page }) => {
+    await openApp(page);
+    const workspaceSpace = page.locator('#rbs-workspace');
+    const openWidth = (await workspaceSpace.boundingBox())?.width ?? 0;
+
+    await page.keyboard.press('ControlOrMeta+b');
+    await expect(paletteTree(page)).toBeHidden();
+
+    await expect.poll(async () => (await workspaceSpace.boundingBox())?.x).toBe(0);
+    expect((await workspaceSpace.boundingBox())?.width ?? 0).toBeGreaterThan(openWidth + 200);
+  });
+});
+
+test.describe('laptop, 1280 × 800, the palette tree’s motion and headings', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('in the narrowest bar every palette row keeps one line and the same height', async ({
+    page,
+  }) => {
+    await openApp(page);
+    await page.getByRole('separator', { name: 'Palette bar width' }).focus();
+    for (let press = 0; press < 6; press += 1) await page.keyboard.press('ArrowLeft');
+    const rows = paletteTree(page).getByRole('treeitem', { level: 2 });
+
+    const heights = await rows.evaluateAll((elements) => elements.map((row) => row.clientHeight));
+    expect(new Set(heights).size).toBe(1);
+    await expect(rows.first().locator('.rbs-tree-words')).toHaveCSS('text-overflow', 'ellipsis');
+  });
+
+  test('an opened palette’s blocks unfold, and its arrow turns smoothly', async ({ page }) => {
+    await openApp(page);
+    const boxes = paletteTree(page).getByRole('treeitem', { name: 'Boxes', exact: true });
+
+    await boxes.click();
+
+    const firstBlock = paletteTree(page).getByRole('treeitem', { name: /^set box/ });
+    await expect(firstBlock.locator('.rbs-palette-frame')).toHaveCSS(
+      'animation-name',
+      'rbs-unfold',
+    );
+    await expect(boxes.locator('.rbs-tree-arrow')).toHaveCSS('transition-property', 'transform');
+  });
+});
+
+// Without motion, so the rows have their full height before the bar scrolls.
+test.describe('laptop, 1280 × 800, still, the palette tree’s headings', () => {
+  test.use({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+
+  test('a plugin’s heading stays at the top while its palettes scroll under it', async ({
+    page,
+  }) => {
+    await openApp(page);
+    const bar = page.getByRole('region', { name: 'Palettes' });
+    const logic = paletteTree(page).getByRole('treeitem', { name: 'Logic', exact: true });
+    const before = (await logic.boundingBox())?.y ?? 0;
+
+    await bar.evaluate((element) => {
+      element.scrollTop = 400;
+    });
+
+    const searchBox = await bar.getByRole('searchbox').boundingBox();
+    const after = (await logic.boundingBox())?.y ?? 0;
+    expect(after).toBeLessThan(before);
+    expect(after).toBeGreaterThan((searchBox?.y ?? 0) + (searchBox?.height ?? 0));
+  });
+});
+
+test.describe('laptop, 1280 × 800, right to left and the tree buttons', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('right to left, the edge to drag is on the bar’s left side, next to the workspace', async ({
+    page,
+  }) => {
+    await openApp(page);
+    await chooseLanguage(page, 'ar');
+    const bar = await page.locator('#rbs-palette-bar').boundingBox();
+    const edge = await page.locator('.rbs-palette-resizer').boundingBox();
+
+    expect(Math.abs((edge?.x ?? 0) - (bar?.x ?? 0))).toBeLessThan(2);
+  });
+
+  test('Expand all shows every palette’s blocks, and Collapse all leaves only the plugins', async ({
+    page,
+  }) => {
+    await openApp(page);
+
+    await page.getByRole('button', { name: 'Expand all' }).click();
+    await expect(
+      paletteTree(page).getByRole('treeitem', { level: 2, expanded: false }),
+    ).toHaveCount(0);
+
+    await page.getByRole('button', { name: 'Collapse all' }).click();
+    await expect(paletteTree(page).getByRole('treeitem', { level: 2 })).toHaveCount(0);
+  });
+});
+
 test.describe('tablet with touch, 1024 × 768', () => {
   test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 
@@ -181,5 +288,49 @@ test.describe('phone, 390 × 844', () => {
     await expect(paletteTree(page)).toBeVisible();
     await button.tap();
     await expect(paletteTree(page)).toBeHidden();
+  });
+});
+
+// How far the palette drawer has scrolled, in px.
+function drawerScroll(page: Page): Promise<number> {
+  return page.getByRole('region', { name: 'Palettes' }).evaluate((element) => element.scrollTop);
+}
+
+// One finger swipes 300 px straight up from the middle of a row.
+async function swipeUpFrom(page: Page, row: Locator): Promise<void> {
+  const from = await middleOf(row);
+  await touchSwipe(await page.context().newCDPSession(page), from, { x: from.x, y: from.y - 300 });
+}
+
+// A phone's real touches: a swipe up the drawer scrolls it and never closes it (08 §13.1, §13.2).
+test.describe('phone, 390 × 844, scrolling the palette drawer', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test('a finger swiping up from a plugin heading scrolls the drawer and leaves it open', async ({
+    page,
+  }) => {
+    await openApp(page);
+    await showPalettes(page, true);
+    await page.getByRole('button', { name: 'Expand all' }).tap();
+    const heading = paletteTree(page).getByRole('treeitem', { level: 1 }).nth(1);
+    await heading.scrollIntoViewIfNeeded();
+    const scrolledBefore = await drawerScroll(page);
+
+    await swipeUpFrom(page, heading);
+
+    await expect(paletteTree(page)).toBeVisible();
+    await expect.poll(() => drawerScroll(page)).toBeGreaterThan(scrolledBefore + 100);
+  });
+
+  test('a finger swiping up over a palette block scrolls the drawer and leaves it open', async ({
+    page,
+  }) => {
+    await openApp(page);
+    await showPalettes(page, true);
+
+    await swipeUpFrom(page, paletteTree(page).getByRole('treeitem', { level: 3 }).first());
+
+    await expect(paletteTree(page)).toBeVisible();
+    await expect.poll(() => drawerScroll(page)).toBeGreaterThan(100);
   });
 });

@@ -310,6 +310,7 @@
           "keys": "F6, Mayús F6",
           "action": "Ir a la parte siguiente o anterior de la ventana"
         },
+        "paletteBar": { "keys": "Ctrl/Cmd B", "action": "Ocultar o mostrar las paletas" },
         "help": {
           "keys": "?",
           "action": "Ayuda del bloque con el foco"
@@ -434,6 +435,9 @@
     "palettes": "Paletas",
     "search": "Buscar bloques",
     "searchResults": "Resultados de la búsqueda",
+    "expandAll": "Expandir todo",
+    "collapseAll": "Contraer todo",
+    "noResults": "Ningún bloque coincide",
     "yes": "sí",
     "no": "no",
     "file": "archivo",
