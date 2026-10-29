@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openApp, pickPreset } from './app-page';
+import { chooseProjectAction, openApp, pickPreset } from './app-page';
 
 test.use({ viewport: { width: 1280, height: 800 } });
 
@@ -35,6 +35,25 @@ test('a toolbar button with words is as quiet as the icon buttons, not the brows
     });
 
   expect(await look(addFile)).toEqual(await look(settings));
+});
+
+test('a file box in a dialog has a button like the dialog’s other buttons', async ({ page }) => {
+  await openApp(page);
+  await chooseProjectAction(page, 'My projects…');
+  const myProjects = page.getByRole('dialog', { name: 'My projects' });
+  const newProject = myProjects.getByRole('button', { name: 'New project' });
+  const openFile = myProjects.getByLabel('Open a file…');
+
+  const buttonLook = await newProject.evaluate((button) => {
+    const style = getComputedStyle(button);
+    return [style.borderRadius, style.backgroundColor, style.borderTopColor];
+  });
+  const fileLook = await openFile.evaluate((input) => {
+    const style = getComputedStyle(input, '::file-selector-button');
+    return [style.borderRadius, style.backgroundColor, style.borderTopColor];
+  });
+
+  expect(fileLook).toEqual(buttonLook);
 });
 
 test('on a wide window the run tray sits in the middle of the toolbar', async ({ page }) => {
