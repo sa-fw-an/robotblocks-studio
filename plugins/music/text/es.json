@@ -1035,5 +1035,20 @@
       "octave": "octava",
       "augmented-8": "8.ª aumentada"
     }
+  },
+  "fixed-pitch": {
+    "label": "altura",
+    "slots": { "value": "altura" },
+    "help": "Una altura, como sol 4. Ponla en una ranura que acepte una altura."
+  },
+  "fixed-note-value": {
+    "label": "valor de nota",
+    "slots": { "value": "valor de nota" },
+    "help": "Un valor de nota, como 1/4 para una negra."
+  },
+  "fixed-instrument": {
+    "label": "instrumento",
+    "slots": { "value": "instrumento" },
+    "help": "Un instrumento, como el piano."
   }
 }

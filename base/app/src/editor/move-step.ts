@@ -40,8 +40,9 @@ function spotKey(spot: Spot): string {
   }
 }
 
+// A value pulled out of a slot is still in that slot until it is dropped somewhere else.
 function placeOf(project: Project, moving: MovingBlocks): Spot | undefined {
-  return moving.kind === 'existing' ? findPlaces(project).get(moving.block) : undefined;
+  return moving.kind === 'existing' ? findPlaces(project).get(moving.block) : moving.from;
 }
 
 // The value that was in the slot goes to a loose stack beside the stack (08 §6.4).
@@ -108,6 +109,25 @@ function isWholeStackMove(project: Project, moving: MovingBlocks, spot: Spot): b
   return !moving.justThis || project.blocks[moving.block]?.next === undefined;
 }
 
+// Builds the changes that move blocks to a spot, or undefined when they are already there (08 §6.4).
+function buildMove(
+  project: Project,
+  registry: BlockRegistry,
+  moving: MovingBlocks,
+  spot: Spot,
+): StepBuilder | undefined {
+  const place = placeOf(project, moving);
+  if (place !== undefined && spotKey(place) === spotKey(spot)) return undefined;
+  const builder = startStep(project);
+  if (isWholeStackMove(project, moving, spot) && spot.kind === 'newStack') {
+    moveStack(builder, movingTop(moving), { x: spot.x, y: spot.y });
+  } else {
+    liftBlocks(builder, registry, moving);
+    placeBlocks(builder, registry, moving, spot);
+  }
+  return builder;
+}
+
 /** The one edit step that moves blocks to a spot, or undefined when they are already there (08 §6.4). */
 export function makeMoveStep(
   project: Project,
@@ -115,16 +135,18 @@ export function makeMoveStep(
   moving: MovingBlocks,
   spot: Spot,
 ): EditStep | undefined {
-  const place = placeOf(project, moving);
-  if (place !== undefined && spotKey(place) === spotKey(spot)) return undefined;
-  const builder = startStep(project);
-  const top = movingTop(moving);
-  if (isWholeStackMove(project, moving, spot) && spot.kind === 'newStack') {
-    moveStack(builder, top, { x: spot.x, y: spot.y });
-  } else {
-    liftBlocks(builder, registry, moving);
-    placeBlocks(builder, registry, moving, spot);
-  }
+  const builder = buildMove(project, registry, moving, spot);
+  if (builder === undefined) return undefined;
   const label = moving.kind === 'new' ? 'editor.steps.add' : 'editor.steps.move';
-  return finishStep(builder, label, [top]);
+  return finishStep(builder, label, [movingTop(moving)]);
+}
+
+/** The project as a drop on `spot` would leave it, for the drop preview. Nothing is applied (08 §6.3). */
+export function projectAfterMove(
+  project: Project,
+  registry: BlockRegistry,
+  moving: MovingBlocks,
+  spot: Spot,
+): Project {
+  return buildMove(project, registry, moving, spot)?.project ?? project;
 }

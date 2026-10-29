@@ -7,7 +7,12 @@ import type { BlockBox, SlotBox } from './layout-types';
 import type { MovingBlocks } from './moving-blocks';
 import { followPress } from './pointer-press';
 import { findPlaces, findStackTop } from './project-places';
+import { makePulledOut } from './pull-out';
 import { listSelectedBlocks, listSelectedTops, toggleSelected } from './selection';
+
+// Whether the last press on a value box was a tap. A long press or a drag ends in a click too,
+// and that click must not open the picker.
+let wasTapped = false;
 
 function openBlockMenu(editor: BlockEditor, box: BlockBox, at: Position): void {
   editor.workspace.setState({ menu: { kind: 'block', block: box.id, at } });
@@ -31,23 +36,35 @@ function listGroupTops(editor: BlockEditor, project: Project, block: BlockId): B
   return listSelectedTops(project, selection);
 }
 
+// Where the pointer holds `drawn`: the pressed block, or the value box a value is pulled out of.
+function grabOf(editor: BlockEditor, event: ReactPointerEvent, drawn: Element): Position {
+  return findGrab(event, drawn, editor.workspace.getState().camera.zoom);
+}
+
+function followDrag(editor: BlockEditor) {
+  return {
+    onDragMove: (moved: PointerEvent) => {
+      moveDrag(editor, moved);
+    },
+    onDragEnd: (moved: PointerEvent) => {
+      endDrag(editor, moved);
+    },
+    onDragCancel: () => {
+      cancelDrag(editor);
+    },
+  };
+}
+
+type BlockPress = { box: BlockBox; event: ReactPointerEvent; grab: Position; onTap: () => void };
+
 // A tap on the block body runs its stack; dragging it moves the block and the blocks below (08 §6.1).
-function pressBlock(
-  editor: BlockEditor,
-  project: Project,
-  box: BlockBox,
-  event: ReactPointerEvent,
-): void {
-  if (event.button !== 0) return;
-  event.stopPropagation();
-  const grab = findGrab(event, event.currentTarget, editor.workspace.getState().camera.zoom);
+// A tap on a value box opens its picker from its click instead, so `onTap` says what a tap does.
+function pressBlock(editor: BlockEditor, project: Project, press: BlockPress): void {
+  const { box, event, grab } = press;
   // Alt/Option-drag moves only this block (08 §6.1).
   const moving: MovingBlocks = { kind: 'existing', block: box.id, justThis: event.altKey };
-  const isSelecting = event.shiftKey || editor.workspace.getState().isSelecting;
   followPress(event, {
-    onTap: () => {
-      tapBlock(editor, project, box, isSelecting);
-    },
+    onTap: press.onTap,
     onLongPress: (at) => {
       openBlockMenu(editor, box, at);
     },
@@ -56,15 +73,7 @@ function pressBlock(
       if (tops.length > 1) startGroupDrag(editor, { pressed: box.id, tops }, moved, grab);
       else startDrag(editor, moving, moved, grab);
     },
-    onDragMove: (moved) => {
-      moveDrag(editor, moved);
-    },
-    onDragEnd: (moved) => {
-      endDrag(editor, moved);
-    },
-    onDragCancel: () => {
-      cancelDrag(editor);
-    },
+    ...followDrag(editor),
   });
 }
 
@@ -74,17 +83,60 @@ function tapSlot(editor: BlockEditor, box: BlockBox, slot: SlotBox): void {
   editor.view.setState({ openPicker: place, focus: place });
 }
 
+// A drag on a typed value pulls it out as a plain value block, and the slot goes back to its default.
+// A plain value block, or a value no plain block holds (like a dropdown's), drags the whole block (04 §4.4, 08 §6.1).
+function pressValue(editor: BlockEditor, project: Project, box: BlockBox, slot: SlotBox) {
+  return (event: ReactPointerEvent): void => {
+    const from = { kind: 'slot' as const, block: box.id, slot: slot.slot, index: slot.index };
+    const pulledOut = slot.isWholeBlock ? undefined : makePulledOut(project, editor.registry, from);
+    // The click after a tap opens the picker. Opened sooner, a finger's click lands on the picker's backdrop and closes it.
+    wasTapped = false;
+    const onTap = () => {
+      wasTapped = true;
+    };
+    const block = event.currentTarget.closest('.rbs-block') ?? event.currentTarget;
+    if (pulledOut === undefined) {
+      pressBlock(editor, project, { box, event, grab: grabOf(editor, event, block), onTap });
+      return;
+    }
+    const grab = grabOf(editor, event, event.currentTarget);
+    followPress(event, {
+      onTap,
+      onLongPress: (at) => {
+        openBlockMenu(editor, box, at);
+      },
+      onDragStart: (moved) => {
+        startDrag(editor, pulledOut, moved, grab);
+      },
+      ...followDrag(editor),
+    });
+  };
+}
+
 /** What pressing, right-clicking and tapping do on the workspace's blocks. */
 export function makeBlockActions(editor: BlockEditor, project: Project): BlockActions {
   return {
     onPress: (box, event) => {
-      pressBlock(editor, project, box, event);
+      if (event.button !== 0) return;
+      event.stopPropagation();
+      const isSelecting = event.shiftKey || editor.workspace.getState().isSelecting;
+      const onTap = () => {
+        tapBlock(editor, project, box, isSelecting);
+      };
+      const grab = grabOf(editor, event, event.currentTarget);
+      pressBlock(editor, project, { box, event, grab, onTap });
+    },
+    onValuePress: (box, slot, event) => {
+      if (event.button !== 0) return;
+      event.stopPropagation();
+      pressValue(editor, project, box, slot)(event);
     },
     onMenu: (box, at) => {
       openBlockMenu(editor, box, at);
     },
-    onSlotTap: (box, slot) => {
-      tapSlot(editor, box, slot);
+    onSlotClick: (box, slot, isFromKey) => {
+      if (isFromKey || wasTapped) tapSlot(editor, box, slot);
+      wasTapped = false;
     },
     onWarningTap: (box) => {
       const isOpen = editor.workspace.getState().warningBlock === box.id;

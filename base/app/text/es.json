@@ -66,6 +66,8 @@
     "moved": "Se movió {block}",
     "notMoved": "{block} se quedó donde estaba",
     "moveCancelled": "Movimiento cancelado",
+    "pulledOut": "Sacaste {slot}",
+    "cantPullOut": "{slot} no se puede sacar",
     "deleted": "Se borró {block}",
     "undid": "Deshecho: {label}",
     "redid": "Rehecho: {label}",
@@ -343,6 +345,7 @@
           "keys": "Supr, Retroceso",
           "action": "Borrar el bloque"
         },
+        "pullOut": { "keys": "U", "action": "Sacar el valor de una ranura como un bloque" },
         "menu": {
           "keys": "Mayús F10, tecla Menú",
           "action": "Menú del bloque"
@@ -452,6 +455,8 @@
     "duplicateJustThis": "Duplicar solo este bloque",
     "copy": "Copiar",
     "delete": "Borrar",
+    "addSlot": "Añadir {slot}",
+    "removeSlot": "Quitar {slot}",
     "paste": "Pegar",
     "tidyUp": "Ordenar",
     "undo": "Deshacer",

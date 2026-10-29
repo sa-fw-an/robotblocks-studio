@@ -84,5 +84,10 @@
   "height": {
     "label": "height",
     "help": "How tall the stage is, from the bottom edge to the top edge."
+  },
+  "fixed-color": {
+    "label": "colour",
+    "slots": { "value": "colour" },
+    "help": "A colour. Put it in a slot that takes a colour."
   }
 }

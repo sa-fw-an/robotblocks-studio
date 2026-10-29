@@ -178,3 +178,32 @@ test('dragging a tall stack draws only the ghost blocks that can be on screen', 
   expect(pictures.length).toBeGreaterThan(0);
   expect(pictures.length).toBeLessThan(200);
 });
+
+// A primary pointer, so a press an earlier test left open is let go first.
+const MOUSE = { pointerId: 1, pointerType: 'mouse', button: 0, isPrimary: true };
+
+test('while dragging near a spot, the blocks below it move down to make room', async () => {
+  const mounted = await mountEditor(makeProject());
+  const topBefore = block('say hi').style.top;
+  const spot = pointUnder(mounted, 'a1');
+
+  fireEvent.pointerDown(block('repeat 4'), { ...MOUSE, clientX: 5, clientY: 5 });
+  fireEvent.pointerMove(window, { ...MOUSE, clientX: spot.x + 10, clientY: spot.y + 8 });
+
+  await waitFor(() => {
+    expect(block('say hi').style.top).not.toBe(topBefore);
+  });
+  expect(document.querySelector('.rbs-block.is-preview')).not.toBeNull();
+  expect(mounted.source.canUndo()).toBe(false);
+});
+
+test('a dragged block leaves its place while it is away from any spot', async () => {
+  await mountEditor(makeProject());
+
+  fireEvent.pointerDown(block('repeat 4'), { ...MOUSE, clientX: 5, clientY: 5 });
+  fireEvent.pointerMove(window, { ...MOUSE, clientX: 300, clientY: 500 });
+
+  await waitFor(() => {
+    expect(document.querySelector('[data-block="b1"]')).toBeNull();
+  });
+});

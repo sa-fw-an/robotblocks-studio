@@ -27,7 +27,13 @@ const NUMBER_SLOT = { type: 'number', default: 0 } as const;
 
 // One block of every shape, with slots of several types and one "belongs inside" hint.
 const TOY_BLOCKS = [
-  defineBlock({ name: 'start', palette: 'moves', shape: 'start', trigger: 'play' }),
+  defineBlock({
+    name: 'start',
+    palette: 'moves',
+    shape: 'start',
+    trigger: 'play',
+    slots: { name: { type: 'text', default: '', optional: true } },
+  }),
   defineBlock({
     name: 'action',
     palette: 'moves',
@@ -96,6 +102,15 @@ const TOY_BLOCKS = [
     slots: { items: { type: 'number', default: 0, many: { min: 2, max: 4, count: 2 } } },
     run: giveZero,
   }),
+  defineBlock({
+    name: 'number',
+    palette: 'sums',
+    shape: 'value',
+    gives: 'number',
+    plain: true,
+    slots: { value: NUMBER_SLOT },
+    run: giveZero,
+  }),
 ];
 
 const TOY_CONTENTS: PluginContents = {
@@ -121,7 +136,7 @@ export const TOY_TEXT = {
     palettes: { moves: 'Moves', sums: 'Sums' },
     templates: { 'repeat-step': 'repeat a step' },
     errors: { tooFar: 'That is too far.' },
-    start: { label: 'start', help: 'Starts on Play.' },
+    start: { label: 'start', slots: { name: 'name' }, help: 'Starts on Play.' },
     step: { label: 'step', slots: { far: 'far' }, help: 'Steps forward.' },
     say: { label: 'say', slots: { words: 'words' }, help: 'Says words.' },
     repeat: { label: 'repeat', slots: { times: 'times' }, help: 'Repeats.' },
@@ -133,6 +148,7 @@ export const TOY_TEXT = {
     word: { label: 'word', help: 'A word.' },
     both: { label: 'and', slots: { left: 'left', right: 'right' }, help: 'Both.' },
     sum: { label: 'sum', slots: { items: 'items' }, help: 'Adds them all.' },
+    number: { label: 'number', slots: { value: 'value' }, help: 'A number.' },
   },
 };
 

@@ -30,6 +30,8 @@ export type SlotBox = {
   fullText: string;
   boxOutline: string;
   boxWidth: number;
+  // The slot of a plain value block: the whole block is its value box (04 §4.4).
+  isWholeBlock: boolean;
 };
 
 /** One drawn block: where it sits in its stack, its outline, words and slots. */

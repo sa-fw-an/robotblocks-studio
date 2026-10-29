@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import type { BlockId } from '@rbs/plugin-api';
 import { useStackGroup } from '../access/access-hooks';
+import { BlockPicture } from './block-parts';
 import { BlockView } from './block-view';
 import type { BlockActions, SlotTarget } from './block-view';
 import type { BlockBox, StackLayout } from './layout-types';
@@ -72,20 +73,25 @@ export const StackView = memo(function StackView(props: StackViewProps) {
     >
       {layout.boxes
         .filter((box) => isDrawn(area, layout, box))
-        .map((box) => (
-          <BlockView
-            key={box.id}
-            box={box}
-            isRunning={running.has(box.id)}
-            failure={status.failures[box.id]}
-            isMisplaced={status.misplaced.has(box.id)}
-            isMoving={status.moving.has(box.id)}
-            isSelected={status.selected.has(box.id)}
-            slotTarget={slotTarget?.block === box.id ? slotTarget : undefined}
-            actions={actions}
-            warningWords={status.misplaced.has(box.id) ? status.warningWords(box) : ''}
-          />
-        ))}
+        .map((box) =>
+          // The dragged blocks show faded where they would drop, as a picture: they are not there yet (08 §6.3).
+          status.moving.has(box.id) ? (
+            <BlockPicture key={box.id} box={box} isPreview />
+          ) : (
+            <BlockView
+              key={box.id}
+              box={box}
+              stackPlace={layout}
+              isRunning={running.has(box.id)}
+              failure={status.failures[box.id]}
+              isMisplaced={status.misplaced.has(box.id)}
+              isSelected={status.selected.has(box.id)}
+              slotTarget={slotTarget?.block === box.id ? slotTarget : undefined}
+              actions={actions}
+              warningWords={status.misplaced.has(box.id) ? status.warningWords(box) : ''}
+            />
+          ),
+        )}
     </div>
   );
 }, isSameStack);
