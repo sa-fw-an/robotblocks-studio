@@ -21,7 +21,7 @@ Nothing.
 
 ## Instruments
 
-- v3's 26 sampled instruments, like `sound.piano` and `sound.flute`, play v3's recordings (MP3 files in `samples/`). Each note plays the nearest recording, shifted to its pitch. The mandolin has three recordings (A4, A5, A6).
+- v3's 26 sampled instruments, like `sound.piano` and `sound.flute`, play v3's recordings (MP3 files in `samples/`). Each note plays the nearest recording, shifted to its pitch. The mandolin has three recordings (A4, A5, A6). When a note ends, its recording fades out over 0.1 s on an exponential curve, as v3's sampler does.
 - The simple synths (`sound.sine`, `sound.square`, `sound.triangle`, `sound.sawtooth`, `sound.am`, `sound.fm`, `sound.duo`) and `sound.electronic-synth` stay Tone.js synths, with v3's settings: the simple synths fade in and out over 30 ms, AM and FM have v3's square modulation and 0.5 s release, and the electronic synth is Tone's AM synth as it comes, as in v3. Unlike v3, the AM synth and the duo's two voices are triangle waves, not pure sines, so their low notes are heard on small speakers. The list is in `instruments.ts`.
 - Each instrument may have a default volume, from v3: volume 50 plays at it. The viola and violin are quiet (20), the piano loud (100).
 - Where each recording came from, and its licence as v3 states it, is in `samples/CREDITS.md`. Four of them (double bass, oboe, trombone, trumpet) are from the Philharmonia Orchestra, whose terms may not allow sharing them freely. Check them before a public release.
