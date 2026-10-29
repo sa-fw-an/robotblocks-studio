@@ -25,5 +25,8 @@ export const NOSE_RADIUS = 12;
 export const BLOCK_FONT_SIZE = 15;
 export const SLOT_NAME_FONT_SIZE = 10;
 export const TEXT_PADDING = 8;
+// The "…3" badge on a collapsed block (08 §4.4).
+export const BADGE_FONT_SIZE = 13;
+export const BADGE_PADDING = 6;
 export const MIN_BODY_WIDTH = 70;
 export const MIN_VALUE_BOX_WIDTH = 30;

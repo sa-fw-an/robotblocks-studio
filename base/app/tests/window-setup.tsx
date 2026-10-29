@@ -209,6 +209,7 @@ function windowProps(
     openPlugins: () => noted.openedPlugins.push('plugins'),
     saveStatus: <Words text="Saved" />,
     notices: <Words text="notices" />,
+    hiddenProblem: <Words text="Problem in swim — Show me" />,
     palettes: <Words text="palettes" />,
     workspace: <Words text="workspace" />,
     isDragging: false,

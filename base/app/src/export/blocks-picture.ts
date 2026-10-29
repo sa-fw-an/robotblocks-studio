@@ -2,6 +2,8 @@ import type { Project } from '@rbs/plugin-api';
 import type { BlockEditor } from '../editor/block-editor';
 import type { BlockBox, SlotBox, StackLayout } from '../editor/layout-types';
 import {
+  BADGE_FONT_SIZE,
+  BADGE_PADDING,
   BLOCK_FONT_SIZE,
   PLUG_WIDTH,
   ROW_HEIGHT,
@@ -86,6 +88,21 @@ function slotElements(box: BlockBox, stroke: string, findColor: FindColor): stri
   });
 }
 
+// A collapsed block's "…3" badge, as words just after its label (08 §4.4).
+function hiddenCountElements(box: BlockBox, color: string): string[] {
+  if (box.hidden === undefined) return [];
+  const x = box.x + box.hidden.left + BADGE_PADDING;
+  return [
+    wordsElement(box.hidden.words, {
+      x,
+      top: box.labelY,
+      size: BADGE_FONT_SIZE,
+      color,
+      anchor: 'start',
+    }),
+  ];
+}
+
 // The same parts the editor draws for a block: outline, label, mouth labels and slots (block-parts.tsx).
 function blockElements(box: BlockBox, findColor: FindColor): string[] {
   const { fill, stroke } = outlineColors(box, findColor);
@@ -102,6 +119,7 @@ function blockElements(box: BlockBox, findColor: FindColor): string[] {
     pathElement(box, box.outline, fill, stroke),
     wordsElement(box.label, { ...words, x: labelLeft, top: box.labelY }),
     ...mouthLabels,
+    ...hiddenCountElements(box, color),
     ...slotElements(box, stroke, findColor),
   ];
 }

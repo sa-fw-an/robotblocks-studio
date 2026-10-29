@@ -15,6 +15,7 @@ export const SHORTCUT_GROUPS: readonly ShortcutGroup[] = [
       'enter',
       'run',
       'delete',
+      'collapse',
       'pullOut',
       'menu',
       'palettes',
