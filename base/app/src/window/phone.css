@@ -239,3 +239,12 @@
     font-size: var(--rbs-text-sm);
   }
 }
+
+/* A phone's browser zooms the page into a text box whose words are under 16 px, and leaves it zoomed. The Plugins
+   screen and pickers open outside the window, so the phone sizes choose this, not the window's phone view. */
+@media (max-width: 599px), (max-height: 499px) {
+  :is(.rbs-window, .rbs-dialog, .rbs-picker-panel)
+    :is(input, select, textarea):not([type='checkbox'], [type='radio']) {
+    font-size: 16px;
+  }
+}

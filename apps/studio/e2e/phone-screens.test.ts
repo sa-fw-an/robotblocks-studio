@@ -9,6 +9,7 @@ import {
   roundedBox,
   sidewaysOverflow,
   smallControls,
+  smallTextBoxes,
 } from './phone-page';
 
 const SIDEWAYS = { name: 'sideways', width: 844, height: 390 };
@@ -41,6 +42,7 @@ async function expectFits(page: Page): Promise<void> {
   expect(await sidewaysOverflow(page)).toBe(0);
   expect(await smallControls(page)).toEqual([]);
   expect(await controlsOffScreen(page)).toEqual([]);
+  expect(await smallTextBoxes(page)).toEqual([]);
 }
 
 async function expectFillsScreen(page: Page, title: string): Promise<void> {

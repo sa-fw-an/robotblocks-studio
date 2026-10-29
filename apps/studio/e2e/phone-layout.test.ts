@@ -20,6 +20,7 @@ import {
   showView,
   sidewaysOverflow,
   smallControls,
+  smallTextBoxes,
   tap,
 } from './phone-page';
 
@@ -64,6 +65,7 @@ async function editStepsInSheet(page: Page): Promise<void> {
   await tap(page, workspace(page).getByRole('button', { name: 'steps: 100' }));
   const sheet = page.getByRole('dialog');
   await expect(sheet).toHaveClass(/is-sheet/);
+  expect(await smallTextBoxes(page)).toEqual([]);
   await sheet.getByRole('textbox').fill('200');
   await sheet.getByRole('button', { name: 'OK' }).tap();
   await expect(workspace(page).getByRole('button', { name: 'steps: 200' })).toBeVisible();
@@ -102,6 +104,7 @@ async function checkEveryView(page: Page): Promise<void> {
   }
   await openPalettes(page);
   expect(await smallControls(page)).toEqual([]);
+  expect(await smallTextBoxes(page)).toEqual([]);
 }
 
 // One heading, file pickers drawn as the dialog's buttons, and a list with no bullets.
