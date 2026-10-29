@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
+import type { MusicTempoService } from '../music/services';
 import type { SoundService } from '../sound/services';
 import type { ToolMeter } from './meter-model';
 
-// Music's default tempo, in quarter notes a minute: the tool plays the beats at it.
-const QUARTER_NOTES_PER_MINUTE = 90;
+// The tool plays the beats at the project's tempo, in quarter notes a minute, as v3 plays at the master tempo.
 const MILLISECONDS_PER_MINUTE = 60_000;
 const QUARTER_NOTE = 4;
 // v3 plays a snare on strong beats and a kick on weak ones; a high and a low synth note work without drums.
@@ -15,9 +15,9 @@ const CLICK_VOLUME = 50;
 const CLICK_INSTRUMENT = 'sound.electronic-synth';
 const CLICK_CHANNEL = 'meter-tool';
 
-/** How long one beat lasts, in page milliseconds, at music's default tempo. */
-export function beatMilliseconds(beatNote: number): number {
-  return (MILLISECONDS_PER_MINUTE / QUARTER_NOTES_PER_MINUTE) * (QUARTER_NOTE / beatNote);
+/** How long one beat lasts, in page milliseconds, at this tempo. */
+export function beatMilliseconds(beatNote: number, bpm: number): number {
+  return (MILLISECONDS_PER_MINUTE / bpm) * (QUARTER_NOTE / beatNote);
 }
 
 function playBeat(api: PluginApi, isStrong: boolean): void {
@@ -42,7 +42,8 @@ export function useMeterPlayer(api: PluginApi, meter: ToolMeter, isPlaying: bool
       playBeat(api, meter.strongBeats.includes(beat));
     };
     playNextBeat();
-    const timer = setInterval(playNextBeat, beatMilliseconds(meter.beatNote));
+    const bpm = api.services.get<MusicTempoService>('music.tempo').projectTempo();
+    const timer = setInterval(playNextBeat, beatMilliseconds(meter.beatNote, bpm));
     return () => {
       clearInterval(timer);
       setPlayingBeat(undefined);
