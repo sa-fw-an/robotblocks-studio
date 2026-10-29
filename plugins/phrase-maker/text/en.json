@@ -13,6 +13,8 @@
     "sort": "Sort",
     "clear": "Clear",
     "export": "Export",
+    "lyrics": "Lyrics",
+    "lyricOf": "Lyrics, note {number}",
     "column": "Note {number}, {value}",
     "cell": "{row}, note {number}",
     "rowActions": "Row {row}",

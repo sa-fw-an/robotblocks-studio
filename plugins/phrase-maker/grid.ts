@@ -9,11 +9,11 @@ export type GridRow =
   | { kind: 'hertz'; hertz: number }
   | { kind: 'drum'; drum: string };
 
-/** One column: a note value, and the rows marked in it, by row number. Several marks make a chord. */
-export type GridColumn = { value: Fraction; marked: number[] };
+/** One column: a note value, the rows marked in it, by row number, and the words sung on it, if any. Several marks make a chord. */
+export type GridColumn = { value: Fraction; marked: number[]; lyric?: string };
 
-/** The Phrase Maker's grid: pitches and drums down, notes across (11 §6.1). */
-export type Grid = { rows: GridRow[]; columns: GridColumn[] };
+/** The Phrase Maker's grid: pitches and drums down, notes across, and a row of lyrics when `hasLyrics` (11 §6.1). */
+export type Grid = { rows: GridRow[]; columns: GridColumn[]; hasLyrics: boolean };
 
 // v3 refuses notes shorter than 1/256 ("Maximum value of 256 has been exceeded").
 const SHORTEST_NOTE_BOTTOM = 256;
@@ -34,9 +34,16 @@ export function toggleCell(grid: Grid, columnIndex: number, rowIndex: number): G
   return replaceColumns(grid, columnIndex, 1, [{ ...column, marked }]);
 }
 
-/** Unmarks every cell, as v3's Clear does. Rows and columns stay. */
+/** Unmarks every cell and empties the lyrics, as v3's Clear does. Rows and columns stay. */
 export function clearMarks(grid: Grid): Grid {
-  return { ...grid, columns: grid.columns.map((column) => ({ ...column, marked: [] })) };
+  return { ...grid, columns: grid.columns.map((column) => ({ value: column.value, marked: [] })) };
+}
+
+/** Puts these words under a column, in the lyrics row. */
+export function setLyric(grid: Grid, columnIndex: number, lyric: string): Grid {
+  const column = grid.columns[columnIndex];
+  if (column === undefined) return grid;
+  return replaceColumns(grid, columnIndex, 1, [{ ...column, lyric }]);
 }
 
 /** Tells whether any cell is marked. */
@@ -51,21 +58,21 @@ export function canSplit(grid: Grid, columnIndex: number, parts: number): boolea
   return column.value.bottom * parts <= SHORTEST_NOTE_BOTTOM * column.value.top;
 }
 
-/** Splits a column into equal parts, each with the same marks. Three parts make a triplet (v3's tuplets). */
+/** Splits a column into equal parts, each with the same marks; the first part keeps the words. Three parts make a triplet (v3's tuplets). */
 export function splitColumn(grid: Grid, columnIndex: number, parts: number): Grid {
   const column = grid.columns[columnIndex];
   if (column === undefined || !canSplit(grid, columnIndex, parts)) return grid;
   const value = multiplyFractions(column.value, makeFraction(1, parts));
-  const pieces = Array.from({ length: parts }, () => ({ value, marked: column.marked }));
-  return replaceColumns(grid, columnIndex, 1, pieces);
+  const rest = Array.from({ length: parts - 1 }, () => ({ value, marked: column.marked }));
+  return replaceColumns(grid, columnIndex, 1, [{ ...column, value }, ...rest]);
 }
 
-/** Joins a column with the next one into one longer note, with the first column's marks (v3's tie). */
+/** Joins a column with the next one into one longer note, with the first column's marks and words (v3's tie). */
 export function joinWithNext(grid: Grid, columnIndex: number): Grid {
   const column = grid.columns[columnIndex];
   const next = grid.columns[columnIndex + 1];
   if (column === undefined || next === undefined) return grid;
-  const joined = { value: addFractions(column.value, next.value), marked: column.marked };
+  const joined = { ...column, value: addFractions(column.value, next.value) };
   return replaceColumns(grid, columnIndex, 2, [joined]);
 }
 
@@ -92,7 +99,7 @@ export function removeRow(grid: Grid, rowIndex: number): Grid {
       .filter((row) => row !== rowIndex)
       .map((row) => (row > rowIndex ? row - 1 : row)),
   }));
-  return { rows, columns };
+  return { ...grid, rows, columns };
 }
 
 // v3 puts a new row under the last row of its kind, or else under the last pitch, or else at the top.

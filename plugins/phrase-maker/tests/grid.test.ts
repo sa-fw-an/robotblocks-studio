@@ -10,6 +10,7 @@ import {
   joinWithNext,
   removeColumn,
   removeRow,
+  setLyric,
   splitColumn,
   toggleCell,
   tupletCount,
@@ -30,6 +31,7 @@ function makeGrid(): Grid {
       { value: QUARTER, marked: [] },
       { value: QUARTER, marked: [] },
     ],
+    hasLyrics: false,
   };
 }
 
@@ -113,6 +115,13 @@ test('changing a row keeps its marks, so the notes stay where they were', () => 
   expect(changed.columns[1]?.marked).toEqual([0]);
 });
 
+test('splitting a column gives its words to the first part, and Clear empties the words too', () => {
+  const sung = setLyric(toggleCell(makeGrid(), 0, 1), 0, 'la');
+  const split = splitColumn(sung, 0, 2);
+  expect(split.columns.map((column) => column.lyric)).toEqual(['la', undefined, undefined]);
+  expect(clearMarks(sung).columns[0]).toEqual({ value: QUARTER, marked: [] });
+});
+
 test('sort puts the highest pitch first, drums last, and merges rows that name the same pitch', () => {
   const grid: Grid = {
     rows: [
@@ -123,6 +132,7 @@ test('sort puts the highest pitch first, drums last, and merges rows that name t
       { kind: 'pitch', pitch: { name: 'do', octave: 4 } },
     ],
     columns: [{ value: QUARTER, marked: [0, 4] }],
+    hasLyrics: false,
   };
   const sorted = sortRows(grid);
   expect(sorted.rows).toEqual([

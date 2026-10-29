@@ -78,3 +78,9 @@ test('plugged value blocks are skipped, since working them out needs a run', () 
   expect(grid.rows).toHaveLength(5);
   expect(grid.columns).toHaveLength(7);
 });
+
+test('a print block inside the tool block turns the lyrics row on, as in v3', () => {
+  const withPrint = makeToolProject([{ name: 'logic.print', slots: { value: 'hello' } }]);
+  expect(readSetup(withPrint, 't1', false).hasLyrics).toBe(true);
+  expect(readSetup(makeToolProject([]), 't1', false).hasLyrics).toBe(false);
+});

@@ -185,6 +185,22 @@ test('only one cell is a Tab stop, and the arrow keys move the focus around the 
   expect(cell('ti 4', 1).tabIndex).toBe(-1);
 });
 
+test('Lyrics shows a box under each note, and Save as action prints the words in each note', async () => {
+  const { record } = await showPhraseMaker();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Lyrics' }));
+  fireEvent.change(screen.getByRole('textbox', { name: 'Lyrics, note 1' }), {
+    target: { value: 'twin' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
+
+  const printed = record.applied[0]?.changes.flatMap((change) =>
+    change.kind === 'addBlock' && change.block.name === 'logic.print' ? [change.block.slots] : [],
+  );
+  expect(printed).toHaveLength(7);
+  expect(printed?.[0]).toEqual({ value: 'twin' });
+});
+
 test('opened from a tool block, the rows come from the blocks inside it', async () => {
   const project = makeToolProject([
     { name: 'music.pitch', slots: { pitch: { name: 'do', octave: 5 } } },

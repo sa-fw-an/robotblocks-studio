@@ -36,5 +36,5 @@ export function sortRows(grid: Grid): Grid {
     const moved = new Set(column.marked.map((row) => newIndexOf.get(row) ?? row));
     return { ...column, marked: [...moved].toSorted((first, second) => first - second) };
   });
-  return { rows, columns };
+  return { ...grid, rows, columns };
 }
