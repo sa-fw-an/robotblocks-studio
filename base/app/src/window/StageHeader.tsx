@@ -33,42 +33,47 @@ function ModeButton({ name, icon, label, onClick }: ModeButtonProps): ReactNode 
 
 type ModeButtonsProps = Pick<StageHeaderProps, 'memory' | 'modes' | 'canHide' | 'parts'>;
 
-// The App owns full screen and hide; a stage piece draws its own buttons, like grid and clear (09 §3.3).
+// The App owns full screen, hide and show; a stage piece draws its own buttons, like grid and clear (09 §3.3).
 function ModeButtons({ memory, modes, canHide, parts }: ModeButtonsProps): ReactNode {
   const { findText } = parts;
-  const { changeMode } = modes;
-  if (memory.mode === 'full') {
-    return (
-      <div className="rbs-stage-buttons">
+  const { mode } = memory;
+  function changeTo(next: StageMode): () => void {
+    return () => {
+      modes.changeMode(next);
+    };
+  }
+  return (
+    <div className="rbs-stage-buttons">
+      {mode === 'full' && (
         <ModeButton
           name="leave"
           icon="leaveFullScreen"
           label={findText('window.stageLeaveFullScreen')}
-          onClick={() => {
-            changeMode('card');
-          }}
+          onClick={changeTo('card')}
         />
-      </div>
-    );
-  }
-  return (
-    <div className="rbs-stage-buttons">
-      <ModeButton
-        name="full"
-        icon="fullScreen"
-        label={findText('window.stageFullScreen')}
-        onClick={() => {
-          changeMode('full');
-        }}
-      />
-      {canHide && (
+      )}
+      {mode === 'hidden' && (
+        <ModeButton
+          name="show"
+          icon="rollDown"
+          label={findText('window.stageShow')}
+          onClick={changeTo('card')}
+        />
+      )}
+      {mode === 'card' && (
+        <ModeButton
+          name="full"
+          icon="fullScreen"
+          label={findText('window.stageFullScreen')}
+          onClick={changeTo('full')}
+        />
+      )}
+      {mode === 'card' && canHide && (
         <ModeButton
           name="hide"
           icon="hide"
           label={findText('window.stageHide')}
-          onClick={() => {
-            changeMode('hidden');
-          }}
+          onClick={changeTo('hidden')}
         />
       )}
     </div>
@@ -90,21 +95,6 @@ type StageHeaderProps = {
   };
   modes: { changeMode: (mode: StageMode) => void };
 };
-
-// The small Stage button a hidden card folds into. Pressing it brings the card back (09 §4.1).
-function ShowButton({ label, show }: { label: string; show: () => void }): ReactNode {
-  return (
-    <button
-      type="button"
-      className="rbs-stage-show"
-      data-stage-button="show"
-      aria-expanded={false}
-      onClick={show}
-    >
-      {label}
-    </button>
-  );
-}
 
 type StageTitleProps = Pick<StageHeaderProps, 'parts' | 'idStart' | 'isMovable' | 'moves'> & {
   label: string;
@@ -136,20 +126,11 @@ const moveCard: PlaceChange = (start, moveX, moveY) => ({
   y: start.y + moveY,
 });
 
-/** The stage card's header: its name, which moves the card, the stage tabs, and the mode buttons. Hidden, just a Stage button (09 §3.3, §4.1). */
+/** The stage card's header: its name, which moves the card, the stage tabs, and the mode buttons. A hidden card
+    folds into just this bar (09 §3.3, §4.1). */
 export function StageHeader(props: StageHeaderProps): ReactNode {
-  const { pieces, chosen, parts, memory, idStart, isMovable, moves, modes } = props;
+  const { pieces, chosen, parts, memory, idStart, isMovable, moves } = props;
   const label = parts.findText('window.spaces.stage');
-  if (memory.mode === 'hidden') {
-    return (
-      <ShowButton
-        label={label}
-        show={() => {
-          modes.changeMode('card');
-        }}
-      />
-    );
-  }
 
   // A drag that starts on a button or tab is a press, not a move.
   function dragHeader(event: PointerEvent<HTMLElement>): void {
@@ -161,7 +142,7 @@ export function StageHeader(props: StageHeaderProps): ReactNode {
   return (
     <div className="rbs-stage-header" onPointerDown={dragHeader}>
       <StageTitle {...props} label={label} />
-      {pieces.length > 1 && (
+      {pieces.length > 1 && memory.mode !== 'hidden' && (
         <TabList
           pieces={pieces}
           chosen={chosen}
