@@ -47,3 +47,14 @@ test("a recorded instrument's notes ring into each other, as v3's sampler lets t
 
   expect(events.some((event) => event.kind === 'stop')).toBe(false);
 });
+
+test('a next note that rounding puts a hair before the last note ends still follows on', async () => {
+  const { sound, events } = await makeTestSound();
+  // The first note ends at 0.1 + 0.2, which is 0.30000000000000004, a hair after 0.3.
+  sound.play({ ...TONE, channel: CHANNEL, hz: 392, at: 0.1, length: 0.2 });
+  sound.play({ ...TONE, channel: CHANNEL, hz: 330, at: 0.3, length: 1 });
+
+  expect(events.filter((event) => event.kind === 'stop')).toEqual([
+    { kind: 'stop', voice: 0, at: 0.3 },
+  ]);
+});
