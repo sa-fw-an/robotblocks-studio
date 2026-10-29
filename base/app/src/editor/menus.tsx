@@ -8,6 +8,12 @@ import { copyToClipboard, deleteBlocks, duplicateBlocks, pasteClipboard } from '
 import type { BlockEditor } from './block-editor';
 import { fillWords } from '../window/language-files';
 import { isSlotHidden } from './block-form';
+import {
+  canCollapse,
+  makeCollapseAllStep,
+  makeExpandAllStep,
+  makeFoldStep,
+} from './collapse-steps';
 import { goHome, screenToWorld } from './pan-zoom';
 import { makeTidyStep } from './tidy-up';
 
@@ -55,6 +61,29 @@ function deleteJustThis({ editor, block }: MenuFor): void {
   deleteBlocks(editor, block, true);
 }
 
+function findBlockOf(editor: BlockEditor) {
+  return (name: string) => editor.findLook(name)?.definition;
+}
+
+function isCollapsedBlock({ editor, block }: MenuFor): boolean {
+  return editor.source.read().blocks[block]?.collapsed === true;
+}
+
+function canCollapseBlock({ editor, block }: MenuFor): boolean {
+  const project = editor.source.read();
+  return (
+    project.blocks[block]?.collapsed !== true && canCollapse(project, findBlockOf(editor), block)
+  );
+}
+
+function collapseBlock({ editor, block }: MenuFor): void {
+  editor.source.apply(makeFoldStep(editor.source.read(), block, true));
+}
+
+function expandBlock({ editor, block }: MenuFor): void {
+  editor.source.apply(makeFoldStep(editor.source.read(), block, false));
+}
+
 // Opens the form that names the copy (08 §9).
 function askMyBlockName({ editor, block }: MenuFor): void {
   editor.workspace.setState({ savingBlock: block });
@@ -67,6 +96,8 @@ const BLOCK_MENU: readonly MenuEntry[] = [
   { words: 'editor.duplicateJustThis', isShown: hasBlockBelow, act: duplicateJustThis },
   { words: 'editor.copy', isShown: isRealBlock, act: copy },
   { words: 'editor.delete', isShown: always, act: deleteJustThis },
+  { words: 'editor.collapse', isShown: canCollapseBlock, act: collapseBlock },
+  { words: 'editor.expand', isShown: isCollapsedBlock, act: expandBlock },
   { words: 'editor.myBlocks.saveTitle', isShown: isRealBlock, act: askMyBlockName },
 ];
 
@@ -85,6 +116,23 @@ function tidyUp({ editor }: MenuFor): void {
 
 function home({ editor }: MenuFor): void {
   goHome(editor);
+}
+
+// Hidden when there is nothing to collapse or expand, as other items that don't apply are (08 §10).
+function canCollapseAll({ editor }: MenuFor): boolean {
+  return makeCollapseAllStep(editor.source.read(), findBlockOf(editor)).changes.length > 0;
+}
+
+function collapseAll({ editor }: MenuFor): void {
+  editor.source.apply(makeCollapseAllStep(editor.source.read(), findBlockOf(editor)));
+}
+
+function canExpandAll({ editor }: MenuFor): boolean {
+  return makeExpandAllStep(editor.source.read()).changes.length > 0;
+}
+
+function expandAll({ editor }: MenuFor): void {
+  editor.source.apply(makeExpandAllStep(editor.source.read()));
 }
 
 function canUndo({ editor }: MenuFor): boolean {
@@ -107,6 +155,8 @@ const WORKSPACE_MENU: readonly MenuEntry[] = [
   { words: 'editor.paste', isShown: hasClipboard, act: paste },
   { words: 'editor.tidyUp', isShown: always, act: tidyUp },
   { words: 'editor.home', isShown: always, act: home },
+  { words: 'editor.collapseAll', isShown: canCollapseAll, act: collapseAll },
+  { words: 'editor.expandAll', isShown: canExpandAll, act: expandAll },
   { words: 'editor.undo', isShown: canUndo, act: undo },
   { words: 'editor.redo', isShown: canRedo, act: redo },
 ];

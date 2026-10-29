@@ -92,6 +92,14 @@ test('the status bar shows the save state, the run status and the seed of the la
   expect(within(statusBar).getByText(/^Seed \d+$/)).toBeTruthy();
 });
 
+test("the status bar shows the editor's problem in a hidden block", async () => {
+  await showWindow();
+
+  const statusBar = screen.getByRole('contentinfo');
+
+  expect(within(statusBar).getByText('Problem in swim — Show me')).toBeTruthy();
+});
+
 test('Undo is greyed until there is an edit step, then walks it back', async () => {
   const { project } = await showWindow();
   const undo = screen.getByRole('button', { name: 'Undo' });

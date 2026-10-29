@@ -79,6 +79,10 @@
     "selectionDuplicated": "Duplicated the selected blocks",
     "failed": "Problem in {block}: {problem}",
     "undid": "Undid: {label}",
+    "collapsed": "collapsed",
+    "collapsedNow": "Collapsed {block}",
+    "expandedNow": "Expanded {block}",
+    "cantCollapse": "{block} can't be collapsed",
     "redid": "Redid: {label}"
   },
   "window": {
@@ -244,6 +248,7 @@
         "enter": { "keys": "Enter", "action": "Open a slot's picker, or pick up a block" },
         "run": { "keys": "R", "action": "Run this stack" },
         "delete": { "keys": "Delete, Backspace", "action": "Delete the block" },
+        "collapse": { "keys": "C", "action": "Collapse or expand the block" },
         "pullOut": { "keys": "U", "action": "Pull a slot's value out as a block" },
         "menu": { "keys": "Shift F10, Menu key", "action": "Block menu" },
         "palettes": { "keys": "P", "action": "Go to the palettes" },
@@ -393,6 +398,14 @@
     "belongsInside": "This works best inside a {block} block.",
     "warning": "Warning",
     "blocksInTrashOne": "1 block",
+    "collapse": "Collapse",
+    "expand": "Expand",
+    "expandBadge": "Expand {hidden}",
+    "collapseAll": "Collapse all",
+    "expandAll": "Expand all",
+    "hiddenCount": "…{count}",
+    "hiddenProblem": "Problem in {block}",
+    "showMe": "Show me",
     "blocksInTrash": "{count} blocks",
     "steps": {
       "add": "Add block",
@@ -402,6 +415,8 @@
       "duplicate": "Duplicate blocks",
       "paste": "Paste blocks",
       "tidy": "Tidy up",
+      "collapse": "Collapse blocks",
+      "expand": "Expand blocks",
       "setSlot": "Change value"
     },
     "errors": {

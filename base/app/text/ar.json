@@ -70,6 +70,10 @@
     "cantPullOut": "لا يمكن إخراج {slot}",
     "deleted": "تم حذف {block}",
     "undid": "تم التراجع: {label}",
+    "collapsed": "مطويّة",
+    "collapsedNow": "طُويت {block}",
+    "expandedNow": "وُسّعت {block}",
+    "cantCollapse": "لا يمكن طيّ {block}",
     "redid": "تمت الإعادة: {label}",
     "failed": "مشكلة في {block}: {problem}",
     "cut": "تم قص {block}",
@@ -345,6 +349,7 @@
           "keys": "Delete, Backspace",
           "action": "حذف الكتلة"
         },
+        "collapse": { "keys": "C", "action": "اطوِ الكتلة أو وسّعها" },
         "pullOut": { "keys": "U", "action": "أخرج قيمة الخانة ككتلة" },
         "menu": {
           "keys": "Shift F10, مفتاح القائمة",
@@ -465,6 +470,14 @@
     "belongsInside": "تعمل هذه الكتلة أفضل داخل كتلة {block}.",
     "warning": "تنبيه",
     "blocksInTrashOne": "عدد الكتل: 1",
+    "collapse": "طيّ",
+    "expand": "توسيع",
+    "expandBadge": "توسيع {hidden}",
+    "collapseAll": "طيّ الكل",
+    "expandAll": "توسيع الكل",
+    "hiddenCount": "…{count}",
+    "hiddenProblem": "مشكلة في {block}",
+    "showMe": "أرني",
     "blocksInTrash": "عدد الكتل: {count}",
     "steps": {
       "add": "إضافة كتلة",
@@ -474,6 +487,8 @@
       "duplicate": "تكرار كتل",
       "paste": "لصق كتل",
       "tidy": "ترتيب",
+      "collapse": "طيّ الكتل",
+      "expand": "توسيع الكتل",
       "setSlot": "تغيير قيمة"
     },
     "errors": {

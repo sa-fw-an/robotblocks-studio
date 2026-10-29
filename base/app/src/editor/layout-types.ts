@@ -34,6 +34,9 @@ export type SlotBox = {
   isWholeBlock: boolean;
 };
 
+/** The "…3" badge on a collapsed block: its words, and where it sits from the block's left edge (08 §4.4). */
+export type HiddenBadge = { words: string; left: number; width: number };
+
 /** One drawn block: where it sits in its stack, its outline, words and slots. */
 export type BlockBox = {
   id: BlockId;
@@ -48,6 +51,8 @@ export type BlockBox = {
   label: string;
   labelY: number;
   look: BlockLook | undefined;
+  // Set only on a collapsed block.
+  hidden: HiddenBadge | undefined;
   outline: string;
   slots: SlotBox[];
   mouths: { mouth: string; x: number; y: number; label: string | undefined; labelY: number }[];

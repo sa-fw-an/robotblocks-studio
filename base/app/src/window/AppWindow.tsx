@@ -68,6 +68,8 @@ export type AppWindowProps = {
   saveStatus: ReactNode;
   // Warnings that stay while they apply, like an update or the project open in another tab (09 §10).
   notices: ReactNode;
+  // "Problem in a block — show me" in the status bar, from the editor (08 §12).
+  hiddenProblem: ReactNode;
   palettes: ReactNode;
   workspace: ReactNode;
   // True while blocks are being dragged: on a phone the palette drawer then slides away (08 §13.2).
