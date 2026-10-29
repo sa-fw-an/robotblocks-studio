@@ -44,7 +44,7 @@ None yet.
 - Bookings turn run time into clock time (`api.time.toClockTime`). A time already past plays at once. A sound shorter than 10 ms sounds for 10 ms.
 - A note may carry vibrato, effects (tremolo, chorus, phaser, distortion), a glide from another pitch and a pan (-100 left to 100 right; a hit may carry a pan too). Each voice gets its own effect nodes, so one thread's effects never change another's.
 - A note's loudness is its voice's fader level, as v3 sets each synth's volume, never the synth's velocity: on the AM and FM synths a velocity also softens the modulator and changes the sound.
-- As in v3, each synth except the electronic synth plays one voice per thread: a thread's next note on it cuts the last note's fade-out. Chord notes start together, so they all play. Recorded instruments and the electronic synth let notes ring into each other.
+- As in v3, each synth except the electronic synth plays one voice per thread: a thread's next note on it cuts the last note's fade-out, and on the AM and FM synths starts its modulation full, so it doesn't swell in again. Chord notes start together, so they all play. Recorded instruments and the electronic synth let notes ring into each other.
 - At most 32 voices sound at once. One more steals a voice that is already fading out, else the oldest in the same channel, else the oldest overall. A stolen voice fades out over 10 ms.
 - Every voice plays into one master volume, then a gentle limiter (at -3 dB) before the speakers, so many loud voices together never clip.
 - The `stopped` run hook fades every sound out in 30 ms.
