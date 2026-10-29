@@ -18,9 +18,7 @@
       fill var(--rbs-motion-fast) var(--rbs-ease-out);
   }
 
-  /* Panels that open over the window rise a few px as they fade in. A picker rises rather than grows,
-     so it opens at its true size, lined up with its slot. */
-  .rbs-picker-panel:not(.is-sheet),
+  /* Panels that open over the window rise a few px as they fade in. */
   .rbs-settings,
   .rbs-dialog,
   .rbs-bubble,
@@ -30,8 +28,10 @@
     animation: rbs-rise var(--rbs-motion-normal) var(--rbs-ease-out) both;
   }
 
-  /* A menu that pops up at the pointer grows in slightly from where it opens. */
-  .rbs-menu {
+  /* A menu or a picker grows in slightly from what opened it: the menu's point, the picker's slot.
+     Its transform-origin is set where it is placed (menus.tsx, picker-panel.tsx). */
+  .rbs-menu,
+  .rbs-picker-panel:not(.is-sheet) {
     animation: rbs-appear var(--rbs-motion-normal) var(--rbs-ease-out) both;
   }
 
@@ -39,15 +39,6 @@
   .rbs-settings-page {
     animation: rbs-reveal var(--rbs-motion-calm) var(--rbs-ease-out) both;
   }
-}
-
-/* A menu grows from the corner at the point it opens from; right to left, that is its other top corner. */
-.rbs-menu {
-  transform-origin: 0 0;
-}
-
-[dir='rtl'] .rbs-menu {
-  transform-origin: 100% 0;
 }
 
 /* `translate` and `scale`, not `transform`, so the motion adds to a transform a panel already has,
