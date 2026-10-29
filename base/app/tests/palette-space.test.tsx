@@ -28,6 +28,20 @@ test('a folded palette bar stays folded the next time the window opens', async (
   expect(paletteSpace().dataset.closed).toBe('true');
 });
 
+test('hidden, the palette bar takes no room and is no longer a space F6 goes to', async () => {
+  await showWindow({ stored: { 'app.paletteBarClosed': true } });
+
+  expect(paletteSpace().style.width).toBe('0px');
+  expect(paletteSpace().hasAttribute('data-space')).toBe(false);
+});
+
+test('while the bar slides shut, its palettes keep their width, so they slide out whole', async () => {
+  await showWindow({ stored: { 'app.paletteBarClosed': true, 'app.paletteBarWidth': 300 } });
+
+  const slide = paletteSpace().querySelector<HTMLElement>('.rbs-palette-slide');
+  expect(slide?.style.width).toBe('300px');
+});
+
 test('the palette button’s tip and icon say what a press does: hide the palettes, or show them', async () => {
   await showWindow();
   const button = within(paletteSpace()).getByRole('button', { name: 'Palettes' });
