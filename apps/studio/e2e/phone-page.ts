@@ -28,12 +28,12 @@ export async function tap(page: Page, target: Locator): Promise<void> {
   await page.touchscreen.tap(at.x, at.y);
 }
 
-/** Every button, text box and tab on screen that is smaller than 44 px either way, by its name (09 §8.1). */
+/** Every button, text box, tab and switch on screen that is smaller than 44 px either way, by its name (09 §8.1). */
 export function smallControls(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const SMALLEST_TOUCH_PX = 44;
     const controls = document.querySelectorAll<HTMLElement>(
-      'button:not(.rbs-palette-block), input:not([type="file"], [type="radio"], [type="checkbox"]), select, [role="tab"]',
+      'button:not(.rbs-palette-block), input:not([type="file"], [type="radio"], [type="checkbox"]), select, [role="tab"], [role="switch"]',
     );
     return (
       [...controls]
