@@ -145,6 +145,19 @@ test('printing v3’s grid block shows that grid; other prints stay prints', () 
   expect(project.blocks.b3).toEqual({ name: 'logic.print', slots: { value: 'hi' } });
 });
 
+test('v3’s Cartesian/Polar grid becomes both grids at once', () => {
+  const { project } = convert([
+    NAMED_START,
+    [1, 'print', 0, 0, [0, 2, null]],
+    [2, ['grid', { value: 'Cartesian/Polar' }], 0, 0, [1]],
+  ]);
+
+  expect(project.blocks.b1).toEqual({
+    name: 'stage.show-grid',
+    slots: { grid: 'cartesian-polar' },
+  });
+});
+
 test('v3’s note in milliseconds becomes a note in seconds', () => {
   const { project } = convert([
     NAMED_START,

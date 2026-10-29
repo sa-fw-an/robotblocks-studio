@@ -35,30 +35,22 @@ function giveSizes(card: HTMLElement): void {
   Object.defineProperty(card, 'offsetHeight', { value: 200 });
 }
 
-test("the stage card's title shows the stage icon before its name", async () => {
+test('the header shows the stage icon before its name, like a tool window', async () => {
   await showWindow();
 
-  const title = within(stageCard()).getByRole('heading', { name: 'Stage' });
+  const header = stageCard().querySelector('.rbs-stage-header');
 
-  expect(title.querySelector('svg.rbs-icon-stage')?.getAttribute('aria-hidden')).toBe('true');
+  expect(header?.firstElementChild?.classList.contains('rbs-icon-stage')).toBe(true);
 });
 
-test('the hidden card folds into a Stage button that keeps the stage icon', async () => {
+test('the hide button folds the card into its header bar, with focus on the show button', async () => {
   await showWindow();
 
   fireEvent.click(screen.getByRole('button', { name: 'Hide the stage' }));
 
-  const showButton = within(stageCard()).getByRole('button', { name: 'Stage' });
-  expect(showButton.querySelector('svg.rbs-icon-stage')).not.toBeNull();
-});
-
-test('the hide button folds the card into a Stage button that has focus', async () => {
-  await showWindow();
-
-  fireEvent.click(screen.getByRole('button', { name: 'Hide the stage' }));
-
-  const showButton = within(stageCard()).getByRole('button', { name: 'Stage' });
+  const showButton = within(stageCard()).getByRole('button', { name: 'Show the stage' });
   expect(document.activeElement).toBe(showButton);
+  expect(within(stageCard()).getByRole('heading', { name: 'Stage' })).toBeTruthy();
   expect(within(stageCard()).queryByRole('button', { name: 'Full screen' })).toBeNull();
 });
 
@@ -70,10 +62,10 @@ test('the piece stays on the page while the card is hidden, so its drawing is ke
   expect(stageCard().textContent).toContain('waves');
 });
 
-test('the Stage button brings the card back, with focus on the hide button', async () => {
+test('the show button brings the card back, with focus on the hide button', async () => {
   await showWindow({ stored: { 'app.stageCard.desktop': { mode: 'hidden' } } });
 
-  fireEvent.click(within(stageCard()).getByRole('button', { name: 'Stage' }));
+  fireEvent.click(within(stageCard()).getByRole('button', { name: 'Show the stage' }));
 
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Hide the stage' }));
 });

@@ -1,7 +1,7 @@
 import type { StageColor, StageCostume, StageDrawing, StagePoint, StageSprite } from './services';
 
 /** The grids the stage can show behind the drawing (11 §5.2). */
-export const GRID_KINDS = ['none', 'cartesian', 'polar'] as const;
+export const GRID_KINDS = ['none', 'cartesian', 'polar', 'cartesian-polar'] as const;
 export type GridKind = (typeof GRID_KINDS)[number];
 
 /** What is on the stage now. Only booked changes that are due, and Play's reset, change it (07 §5). */

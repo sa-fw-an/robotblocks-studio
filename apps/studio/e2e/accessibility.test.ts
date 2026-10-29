@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { chooseProjectAction, openApp, paletteBlock, workspace } from './app-page';
+import { chooseProjectAction, chooseTheme, openApp, paletteBlock, workspace } from './app-page';
 import { openTestProject } from './stage-page';
 
 const SERIOUS = ['serious', 'critical'];
@@ -20,17 +20,6 @@ async function seriousFailures(page: Page): Promise<string[]> {
 }
 
 const DONE_WHEN = 'Zero serious accessibility failures in automated checks.';
-
-async function chooseTheme(page: Page, theme: string): Promise<void> {
-  await page.getByRole('button', { name: 'Settings' }).click();
-  const settings = page.getByRole('dialog', { name: 'Settings' });
-  await settings.getByText('Look and size', { exact: true }).click();
-  // The new theme comes in with a reveal, so the choice is ticked a frame after the click.
-  const choice = settings.getByRole('radio', { name: theme, exact: true });
-  await choice.click({ force: true });
-  await expect(choice).toBeChecked();
-  await page.keyboard.press('Escape');
-}
 
 async function addRepeat(page: Page): Promise<void> {
   await paletteBlock(page, 'repeat 4').click();

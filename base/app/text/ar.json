@@ -229,6 +229,7 @@
     "stageFullScreen": "ملء الشاشة",
     "stageLeaveFullScreen": "الخروج من ملء الشاشة",
     "stageHide": "أخفِ المسرح",
+    "stageShow": "أظهِر المسرح",
     "stageMoveHelp": "أزرار الأسهم تحرك المسرح. Shift مع أزرار الأسهم يغير حجمه.",
     "tools": {
       "rollUp": "طي",
