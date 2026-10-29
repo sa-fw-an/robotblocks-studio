@@ -231,6 +231,19 @@ test('dragging a block out of the palette onto the workspace adds it there', asy
   expect(mounted.source.read().stacks).toEqual([expect.objectContaining({ x: 200, y: 150 })]);
 });
 
+test('a finger moving up over a palette block scrolls the list: no drag starts and no block is added', async () => {
+  const mounted = await mountEditor(emptyProject);
+  const pointer = { pointerId: 2, pointerType: 'touch', button: 0 };
+
+  fireEvent.pointerDown(row('step 0'), { ...pointer, clientX: 40, clientY: 300 });
+  fireEvent.pointerMove(window, { ...pointer, clientX: 42, clientY: 200 });
+  expect(mounted.editor.workspace.getState().drag).toBeUndefined();
+  fireEvent.pointerUp(window, { ...pointer, clientX: 42, clientY: 100 });
+  fireEvent.click(row('step 0'));
+
+  expect(Object.keys(mounted.source.read().blocks)).toHaveLength(0);
+});
+
 test('a drag that ends on its own palette block adds no block', async () => {
   const mounted = await mountEditor(emptyProject);
   const block = row('step 0');

@@ -37,6 +37,13 @@ export function addToView(editor: BlockEditor, makeMoving: MakeMoving): void {
   if (step !== undefined) editor.source.apply(step);
 }
 
+// A finger that moves more up or down than sideways is scrolling the palette list, not taking a
+// block out: the list keeps normal scrolling (08 §13.1), and on a phone a drag would close the drawer.
+function isScrollingList(start: ReactPointerEvent, moved: PointerEvent): boolean {
+  if (moved.pointerType === 'mouse') return false;
+  return Math.abs(moved.clientY - start.clientY) > Math.abs(moved.clientX - start.clientX);
+}
+
 // Dragging a palette row out makes its new blocks, like a block with its slots' defaults (08 §5, §6.1).
 function pressPaletteBlock(
   editor: BlockEditor,
@@ -54,6 +61,7 @@ function pressPaletteBlock(
     onLongPress: () => undefined,
     onDragStart: (moved) => {
       onDragStart();
+      if (isScrollingList(event, moved)) return;
       const moving = makeMoving();
       if (moving !== undefined) startDrag(editor, moving, moved, grab);
     },
