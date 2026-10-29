@@ -1,0 +1,13 @@
+{
+  "title": "Deslizador de tono rehegua",
+  "templates": {
+    "pitch-slider": "deslizador de tono rehegua"
+  },
+  "pitch-slider": {
+    "label": "deslizador de tono rehegua"
+  },
+  "moveUp": "Eñemongu’e yvate gotyo",
+  "moveDown": "Eñemongu’e oguejy haguã",
+  "reset": "Reset jey",
+  "actionName": "embosyrỹi"
+}

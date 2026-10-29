@@ -1,0 +1,13 @@
+{
+  "title": "音高滑桿",
+  "templates": {
+    "pitch-slider": "音高滑桿"
+  },
+  "pitch-slider": {
+    "label": "音高滑桿"
+  },
+  "moveUp": "向上移動",
+  "moveDown": "下移",
+  "reset": "重置",
+  "actionName": "滑桿"
+}

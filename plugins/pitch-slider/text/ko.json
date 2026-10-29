@@ -1,0 +1,13 @@
+{
+  "title": "피치 슬라이더",
+  "templates": {
+    "pitch-slider": "피치 슬라이더"
+  },
+  "pitch-slider": {
+    "label": "피치 슬라이더"
+  },
+  "moveUp": "위로 이동",
+  "moveDown": "아래로 이동",
+  "reset": "다시 놓기",
+  "actionName": "슬라이더"
+}

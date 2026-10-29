@@ -22,6 +22,7 @@
     "meter-tool",
     "pitch-drum-matrix",
     "pitch-staircase",
+    "pitch-slider",
     "oscilloscope",
     "sampler",
     "export-png",

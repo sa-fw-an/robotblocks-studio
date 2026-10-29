@@ -1,0 +1,13 @@
+{
+  "title": "Curseur de hauteur",
+  "templates": {
+    "pitch-slider": "curseur de hauteur"
+  },
+  "pitch-slider": {
+    "label": "curseur de hauteur"
+  },
+  "moveUp": "Déplacer vers le haut",
+  "moveDown": "Déplacer vers le bas",
+  "reset": "Réinitialiser",
+  "actionName": "curseur"
+}

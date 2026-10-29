@@ -1,0 +1,13 @@
+{
+  "title": "پچ سلائیڈر",
+  "templates": {
+    "pitch-slider": "پچ سلائیڈر"
+  },
+  "pitch-slider": {
+    "label": "پچ سلائیڈر"
+  },
+  "moveUp": "اوپر بڑھیں۔",
+  "moveDown": "نیچے کی طرف بڑھیں۔",
+  "reset": "دوبارہ ترتیب دیں",
+  "actionName": "سلائیڈر"
+}
