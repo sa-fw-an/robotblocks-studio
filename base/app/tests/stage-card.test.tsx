@@ -35,6 +35,14 @@ function giveSizes(card: HTMLElement): void {
   Object.defineProperty(card, 'offsetHeight', { value: 200 });
 }
 
+test('the header shows the stage icon before its name, like a tool window', async () => {
+  await showWindow();
+
+  const header = stageCard().querySelector('.rbs-stage-header');
+
+  expect(header?.firstElementChild?.classList.contains('rbs-icon-stage')).toBe(true);
+});
+
 test('the hide button folds the card into its header bar, with focus on the show button', async () => {
   await showWindow();
 

@@ -48,6 +48,12 @@
   cursor: grab;
 }
 
+/* The same accent icon a tool window's header shows before its name. */
+.rbs-stage-header > .rbs-icon {
+  flex: none;
+  color: var(--ui-accent);
+}
+
 .rbs-stage-title {
   margin: 0;
   padding: 0.25rem;
