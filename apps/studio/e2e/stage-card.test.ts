@@ -48,3 +48,21 @@ test('the folded card is its header bar: the name and a show button, no drawing'
   await expect(card.getByRole('button', { name: 'Show the stage' })).toBeFocused();
   await expect(stageFrame(page)).toBeHidden();
 });
+
+test('the resize grip shows diagonal lines, drawn mirrored right to left', async ({ page }) => {
+  await openApp(page);
+  const gripLook = () =>
+    page
+      .locator('.rbs-stage-resize')
+      .evaluate((grip) => [
+        getComputedStyle(grip, '::after').backgroundImage.startsWith('linear-gradient'),
+        getComputedStyle(grip, '::after').scale,
+      ]);
+  expect(await gripLook()).toEqual([true, 'none']);
+
+  await page.evaluate(() => {
+    document.documentElement.dir = 'rtl';
+  });
+
+  expect(await gripLook()).toEqual([true, '-1 1']);
+});
