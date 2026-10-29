@@ -13,6 +13,8 @@
   "octaveUp": "Octave up",
   "tempo": "Tempo (beats per minute)",
   "keys": "Piano keys",
+  "otherKeys": "Hertz and drum keys",
+  "hertzKey": "{hertz} Hz",
   "recorded": "Recorded notes",
   "rest": "rest",
   "hint": "Play the keys to record notes. The computer keys A to ; and W to P play them too.",

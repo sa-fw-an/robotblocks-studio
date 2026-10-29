@@ -1,7 +1,6 @@
 import type { CSSProperties, PointerEvent, ReactNode } from 'react';
-import { keyWords, listKeys } from './key-layout';
+import { keyWords } from './key-layout';
 import type { PianoKey } from './key-layout';
-import type { KeyHands } from './use-midi';
 
 // Even black keys are full touch targets (09 §8.1); the keys scroll sideways on a narrow screen.
 const WHITE_WIDTH = 64;
@@ -9,7 +8,13 @@ const WHITE_HEIGHT = 160;
 const BLACK_WIDTH = 44;
 const BLACK_HEIGHT = 100;
 
-type KeysProps = KeyHands & { octave: number; heldKeys: readonly number[]; label: string };
+type KeysProps = {
+  keys: readonly PianoKey[];
+  heldKeys: readonly number[];
+  label: string;
+  pressKey: (semitone: number) => void;
+  releaseKey: (semitone: number) => void;
+};
 
 // A held key takes the accent colour; white keys are the panel and black keys the text colour, so both themes work.
 function keyStyle(key: PianoKey, isHeld: boolean, left: number): CSSProperties {
@@ -32,28 +37,34 @@ function keyStyle(key: PianoKey, isHeld: boolean, left: number): CSSProperties {
   };
 }
 
-// Each black key sits over the line between the two white keys around it.
+function widthOf(key: PianoKey): number {
+  return key.isBlack ? BLACK_WIDTH : WHITE_WIDTH;
+}
+
+// Each black key sits over the line after the white key before it. A black key with no white key just before it,
+// which only a tool block's own keys make, takes a place of its own.
 function placeKeys(keys: readonly PianoKey[]): { key: PianoKey; left: number }[] {
-  let whitesBefore = 0;
-  return keys.map((key) => {
-    const left = key.isBlack
-      ? whitesBefore * WHITE_WIDTH - BLACK_WIDTH / 2
-      : whitesBefore * WHITE_WIDTH;
-    if (!key.isBlack) whitesBefore += 1;
+  let nextLeft = 0;
+  return keys.map((key, index) => {
+    const isAfterWhite = keys[index - 1]?.isBlack === false;
+    if (key.isBlack && isAfterWhite) return { key, left: nextLeft - BLACK_WIDTH / 2 };
+    const left = nextLeft;
+    nextLeft += widthOf(key);
     return { key, left };
   });
 }
 
-/** Two octaves of piano keys. Pressing plays a key and holds it until it is let go, for recording. */
-export function PianoKeys({ octave, heldKeys, label, pressKey, releaseKey }: KeysProps): ReactNode {
-  const placed = placeKeys(listKeys(octave));
-  const whiteCount = placed.filter(({ key }) => !key.isBlack).length;
+/** The piano keys shown. Pressing plays a key and holds it until it is let go, for recording. */
+export function PianoKeys({ keys, heldKeys, label, pressKey, releaseKey }: KeysProps): ReactNode {
+  if (keys.length === 0) return null;
+  const placed = placeKeys(keys);
+  const width = Math.max(...placed.map(({ key, left }) => left + widthOf(key)));
   const letGo = (semitone: number) => () => {
     releaseKey(semitone);
   };
   return (
     <div role="group" aria-label={label} style={{ overflowX: 'auto', paddingBlockEnd: 4 }}>
-      <div style={{ position: 'relative', width: whiteCount * WHITE_WIDTH, height: WHITE_HEIGHT }}>
+      <div style={{ position: 'relative', width, height: WHITE_HEIGHT }}>
         {placed.map(({ key, left }) => (
           <button
             key={key.semitone}

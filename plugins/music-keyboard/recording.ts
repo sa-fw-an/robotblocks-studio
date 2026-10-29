@@ -1,11 +1,12 @@
 import type { NewBlock } from '../tools/services';
 import { keyPitch } from './key-layout';
+import type { ToolKey } from './tool-keys';
 
-/** One key press as played: its pitch, and when it started and ended, in page milliseconds. */
-export type Press = { semitone: number; start: number; end: number };
+/** One key press as played: its key, and when it started and ended, in page milliseconds. */
+export type Press = { key: ToolKey; start: number; end: number };
 
-/** A recorded note, ready to write: its pitches (none for a rest) and its length in sixteenth notes. */
-export type RecordedNote = { semitones: number[]; sixteenths: number };
+/** A recorded note, ready to write: its keys (none for a rest) and its length in sixteenth notes. */
+export type RecordedNote = { keys: ToolKey[]; sixteenths: number };
 
 // Keys pressed within this of each other are one chord (v3 musickeyboard.js, 100 ms buckets).
 const CHORD_MILLISECONDS = 100;
@@ -38,9 +39,9 @@ export function recordNotes(presses: readonly Press[], bpm: number): RecordedNot
     const start = chord[0]?.start ?? 0;
     const end = Math.max(...chord.map((press) => press.end));
     const gap = lastEnd === undefined ? 0 : sixteenthsOf(start - lastEnd, bpm);
-    if (gap > 0) notes.push({ semitones: [], sixteenths: gap });
+    if (gap > 0) notes.push({ keys: [], sixteenths: gap });
     notes.push({
-      semitones: chord.map((press) => press.semitone),
+      keys: chord.map((press) => press.key),
       sixteenths: Math.max(1, sixteenthsOf(end - start, bpm)),
     });
     lastEnd = Math.max(end, lastEnd ?? end);
@@ -58,17 +59,19 @@ export function noteValueText(sixteenths: number): string {
   return `${String(sixteenths / divisor)}/${String(16 / divisor)}`;
 }
 
-/** The blocks for the recording: `set-tempo` at its tempo, then a `note` for each note, holding its pitches or a rest. */
+// Each key writes the kind of block it came from, as v3's keyboard does.
+function keyBlock(key: ToolKey): NewBlock {
+  if (key.kind === 'pitch')
+    return { name: 'music.pitch', slots: { pitch: keyPitch(key.semitone) } };
+  if (key.kind === 'hertz') return { name: 'music.hertz', slots: { hz: key.hertz } };
+  return { name: 'drums.play-drum', slots: { drum: key.drum } };
+}
+
+/** The blocks for the recording: `set-tempo` at its tempo, then a `note` for each note, holding its keys' blocks or a rest. */
 export function recordingBlocks(notes: readonly RecordedNote[], bpm: number): NewBlock[] {
   const tempo = { name: 'music.set-tempo', slots: { bpm, 'beat-value': '1/4' } };
   const noteBlocks = notes.map((note) => {
-    const inside =
-      note.semitones.length === 0
-        ? [{ name: 'music.rest' }]
-        : note.semitones.map((semitone) => ({
-            name: 'music.pitch',
-            slots: { pitch: keyPitch(semitone) },
-          }));
+    const inside = note.keys.length === 0 ? [{ name: 'music.rest' }] : note.keys.map(keyBlock);
     return {
       name: 'music.note',
       slots: { value: noteValueText(note.sixteenths) },

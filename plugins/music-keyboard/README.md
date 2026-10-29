@@ -11,11 +11,18 @@ and record them into note blocks. Rewritten from v3's `widgets/musickeyboard.js`
 
 ## The tool
 
-- Two octaves of piano keys from C4; **Octave down** and **Octave up** move them (octaves 1 to
-  7). The keys scroll sideways on a narrow screen. Keys are named in solfège.
-- With the tool focused, v3's computer keys play too: A S D F G H J K L ; for the white keys and
-  W E T Y U O P for the black keys between them. They go by the key's place (`event.code`), so
-  every keyboard layout plays like a piano.
+- The blocks in the tool block's mouth pick the keys, as in v3: each `music.pitch` gives a piano
+  key, each `drums.play-drum` a drum key and each `music.hertz` a key at that frequency. Piano keys
+  go low to high, then drum keys, then hertz keys low to high; each key shows once. So a mouth
+  holding do to sol 4 shows just those five keys. Only plain slot values count: a plugged block
+  gives no key (04 §11.4).
+- With an empty mouth (or opened from Settings › Tools…) it shows two octaves of piano keys from
+  C4. **Octave down** and **Octave up** move the piano keys (octaves 1 to 7), the mouth's keys too.
+  The keys scroll sideways on a narrow screen. Keys are named in solfège.
+- With the tool focused, v3's computer keys play too: A S D F G H J K L ; play the white keys
+  shown, in order, and the key above and right of each (W E R T Y U I O P) plays the black key
+  just after it. They go by the key's place (`event.code`), so every keyboard layout plays like a
+  piano.
 - **Connect MIDI** shows only where the browser has Web MIDI (not Safari or iPad), and asks for it
   only when pressed. MIDI note 60 is C4. A refusal or no device says "No MIDI keyboard found".
 - A press plays a short preview (the electronic synth, equal temperament from A4 = 440 Hz); the
@@ -25,15 +32,16 @@ and record them into note blocks. Rewritten from v3's `widgets/musickeyboard.js`
   line, like `sol 4 · 1/8`.
 - **Play** plays the recording back at the tempo. **Clear** starts again.
 - **Make blocks** writes `music.set-tempo` at the tempo, then a `music.note` for each note, with
-  its pitches (in letters) or a `music.rest`, in one edit step: one undo takes it back.
-- Not built from v3: the editable note table, adding rows from the blocks inside the tool block,
-  hertz and drum keys, and the metronome.
+  its keys' blocks (pitches in letters, `music.hertz` or `drums.play-drum`) or a `music.rest`, in
+  one edit step: one undo takes it back.
+- Not built from v3: the editable note table and the metronome.
 
 ## Needs
 
-- `tools`: the Tools palette and the `tools` service, to write blocks.
+- `tools`: the Tools palette and the `tools` service, to read the setup and write blocks.
 - `music`: the blocks it writes.
-- `sound`: plays the keys.
+- `sound`: plays the keys. Drum keys appear only when the mouth holds `drums.play-drum`, so
+  drums stay an optional need.
 
 ## Services it gives
 

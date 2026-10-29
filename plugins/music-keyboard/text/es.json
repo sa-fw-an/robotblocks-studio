@@ -13,6 +13,8 @@
   "octaveUp": "Octava arriba",
   "tempo": "Tempo (pulsos por minuto)",
   "keys": "Teclas de piano",
+  "otherKeys": "Teclas de hercios y de tambor",
+  "hertzKey": "{hertz} Hz",
   "recorded": "Notas grabadas",
   "rest": "silencio",
   "hint": "Toca las teclas para grabar notas. Las teclas del ordenador de la A a la Ñ y de la W a la P también suenan.",

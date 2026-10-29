@@ -1,0 +1,53 @@
+import { isPlainObject } from '@rbs/plugin-api';
+import type { ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
+import type { FoundBlock } from '../tools/services';
+import { semitoneOfPitchName } from './key-layout';
+import { keyId } from './tool-keys';
+import type { ToolKey } from './tool-keys';
+
+// A pitch slot saves `{ name, octave }`, like `{ name: 'sol', octave: 4 }`; a plugged block reads as no key (04 §11.4).
+function semitoneOfPitch(slot: ProjectSlotValue | undefined): number | undefined {
+  if (!isPlainObject(slot) || !('name' in slot) || !('octave' in slot)) return undefined;
+  const { name, octave } = slot;
+  if (typeof name !== 'string' || typeof octave !== 'number') return undefined;
+  return semitoneOfPitchName(name, octave);
+}
+
+function readKey(block: ProjectBlock): ToolKey | undefined {
+  const { pitch, hz, drum } = block.slots ?? {};
+  if (block.name === 'music.pitch') {
+    const semitone = semitoneOfPitch(pitch);
+    return semitone === undefined ? undefined : { kind: 'pitch', semitone };
+  }
+  if (block.name === 'music.hertz' && typeof hz === 'number' && hz > 0) {
+    return { kind: 'hertz', hertz: hz };
+  }
+  if (block.name === 'drums.play-drum' && typeof drum === 'string') return { kind: 'drum', drum };
+  return undefined;
+}
+
+// Drums keep the order of their blocks.
+function sortKey(key: ToolKey): number {
+  if (key.kind === 'pitch') return key.semitone;
+  return key.kind === 'hertz' ? key.hertz : 0;
+}
+
+function withoutRepeats(keys: readonly ToolKey[]): ToolKey[] {
+  const seen = new Set<string>();
+  return keys.filter((key) => {
+    const isNew = !seen.has(keyId(key));
+    seen.add(keyId(key));
+    return isNew;
+  });
+}
+
+/** The keys the pitch, hertz and drum blocks in the tool block's mouth ask for, as v3 lays them out: piano keys low to high, then drums, then hertz keys low to high. Each key shows once. */
+export function readKeys(setup: readonly FoundBlock[]): ToolKey[] {
+  const read = setup.map(({ block }) => readKey(block)).filter((key) => key !== undefined);
+  const keys = withoutRepeats(read);
+  const ofKind = (kind: ToolKey['kind']) =>
+    keys
+      .filter((key) => key.kind === kind)
+      .toSorted((left, right) => sortKey(left) - sortKey(right));
+  return [...ofKind('pitch'), ...ofKind('drum'), ...ofKind('hertz')];
+}

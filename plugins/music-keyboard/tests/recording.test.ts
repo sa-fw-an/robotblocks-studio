@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
-import { keyPitch, keyWords, listKeys, semitoneOfComputerKey } from '../key-layout';
+import { keyPitch, keyWords, listKeys, pianoKeyOf, semitoneOfComputerKey } from '../key-layout';
 import { noteValueText, recordNotes, recordingBlocks, sixteenthsOf } from '../recording';
+import { pitchKey } from '../tool-keys';
 
 // At 90 beats a minute a quarter note lasts 2/3 of a second.
 const QUARTER = 2000 / 3;
@@ -20,9 +21,9 @@ test('keys read in solfège and write as letters', () => {
 });
 
 test('the computer keys go by their place: A is the first key shown and W the black key after it', () => {
-  expect(semitoneOfComputerKey('KeyA', 4)).toBe(C4);
-  expect(semitoneOfComputerKey('KeyW', 4)).toBe(C4 + 1);
-  expect(semitoneOfComputerKey('Digit1', 4)).toBeUndefined();
+  expect(semitoneOfComputerKey('KeyA', listKeys(4))).toBe(C4);
+  expect(semitoneOfComputerKey('KeyW', listKeys(4))).toBe(C4 + 1);
+  expect(semitoneOfComputerKey('Digit1', listKeys(4))).toBeUndefined();
 });
 
 test('a press of a quarter note at 90 is 4 sixteenths, written as 1/4', () => {
@@ -34,36 +35,36 @@ test('a press of a quarter note at 90 is 4 sixteenths, written as 1/4', () => {
 test('keys pressed within 100 ms are one chord, as long as its longest key', () => {
   const notes = recordNotes(
     [
-      { semitone: C4, start: 0, end: QUARTER / 2 },
-      { semitone: C4 + 4, start: 50, end: QUARTER },
+      { key: pitchKey(C4), start: 0, end: QUARTER / 2 },
+      { key: pitchKey(C4 + 4), start: 50, end: QUARTER },
     ],
     90,
   );
 
-  expect(notes).toEqual([{ semitones: [C4, C4 + 4], sixteenths: 4 }]);
+  expect(notes).toEqual([{ keys: [pitchKey(C4), pitchKey(C4 + 4)], sixteenths: 4 }]);
 });
 
 test('a gap between presses becomes a rest, and a very short press still lasts a sixteenth', () => {
   const notes = recordNotes(
     [
-      { semitone: C4, start: 0, end: 10 },
-      { semitone: C4 + 2, start: 10 + QUARTER, end: 10 + 2 * QUARTER },
+      { key: pitchKey(C4), start: 0, end: 10 },
+      { key: pitchKey(C4 + 2), start: 10 + QUARTER, end: 10 + 2 * QUARTER },
     ],
     90,
   );
 
   expect(notes).toEqual([
-    { semitones: [C4], sixteenths: 1 },
-    { semitones: [], sixteenths: 4 },
-    { semitones: [C4 + 2], sixteenths: 4 },
+    { keys: [pitchKey(C4)], sixteenths: 1 },
+    { keys: [], sixteenths: 4 },
+    { keys: [pitchKey(C4 + 2)], sixteenths: 4 },
   ]);
 });
 
 test('the blocks are set-tempo at the tempo, then a note for each note, with its pitches or a rest', () => {
   const blocks = recordingBlocks(
     [
-      { semitones: [C4], sixteenths: 2 },
-      { semitones: [], sixteenths: 4 },
+      { keys: [pitchKey(C4)], sixteenths: 2 },
+      { keys: [], sixteenths: 4 },
     ],
     120,
   );
@@ -77,4 +78,32 @@ test('the blocks are set-tempo at the tempo, then a note for each note, with its
     },
     { name: 'music.note', slots: { value: '1/4' }, inside: { do: [{ name: 'music.rest' }] } },
   ]);
+});
+
+test('hertz and drum keys write hertz and drum blocks inside their note', () => {
+  const blocks = recordingBlocks(
+    [
+      {
+        keys: [
+          { kind: 'hertz', hertz: 440 },
+          { kind: 'drum', drum: 'snare' },
+        ],
+        sixteenths: 4,
+      },
+    ],
+    90,
+  );
+
+  expect(blocks[1]?.inside?.do).toEqual([
+    { name: 'music.hertz', slots: { hz: 440 } },
+    { name: 'drums.play-drum', slots: { drum: 'snare' } },
+  ]);
+});
+
+test('the computer keys follow the keys shown: A is the first white key, W the black key after it', () => {
+  const keys = [pianoKeyOf(C4 + 7), pianoKeyOf(C4 + 8), pianoKeyOf(C4 + 9)];
+
+  expect(semitoneOfComputerKey('KeyA', keys)).toBe(C4 + 7);
+  expect(semitoneOfComputerKey('KeyW', keys)).toBe(C4 + 8);
+  expect(semitoneOfComputerKey('KeyS', keys)).toBe(C4 + 9);
 });

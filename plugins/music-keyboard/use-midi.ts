@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import { pitchKey } from './tool-keys';
+import type { ToolKey } from './tool-keys';
 
 /** What a MIDI keyboard's keys do: the same as the on-screen keys. */
 export type KeyHands = {
-  pressKey: (semitone: number) => void;
-  releaseKey: (semitone: number) => void;
+  pressKey: (key: ToolKey) => void;
+  releaseKey: (key: ToolKey) => void;
 };
 
 /** Where Web MIDI is: missing (Safari, iPad), not asked yet, connected, or refused or with no device. */
@@ -20,8 +22,8 @@ function hearMessage(data: Uint8Array | null, hands: KeyHands): void {
   if (data === null) return;
   const [status = 0, note = 0, velocity = 0] = data;
   const kind = status & STATUS_KIND;
-  if (kind === NOTE_ON && velocity > 0) hands.pressKey(note - MIDI_C0);
-  else if (kind === NOTE_OFF || kind === NOTE_ON) hands.releaseKey(note - MIDI_C0);
+  if (kind === NOTE_ON && velocity > 0) hands.pressKey(pitchKey(note - MIDI_C0));
+  else if (kind === NOTE_OFF || kind === NOTE_ON) hands.releaseKey(pitchKey(note - MIDI_C0));
 }
 
 /** Web MIDI input, when the browser has it: the keyboard asks only when the user presses Connect (11 §6.1). */
