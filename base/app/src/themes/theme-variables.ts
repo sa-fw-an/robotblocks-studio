@@ -1,5 +1,10 @@
 import { contrastRatio, mixColors } from './contrast';
-import { BLOCK_TEXT_VARIABLE, blockColorVariables, uiColorVariable } from './theme';
+import {
+  BLOCK_TEXT_VARIABLE,
+  blockColorVariables,
+  STAGE_BRIGHTNESS_VARIABLE,
+  uiColorVariable,
+} from './theme';
 import type { BlockColors, BlockStyle, Theme, UiColorName } from './theme';
 
 const WHITE = '#FFFFFF';
@@ -58,8 +63,8 @@ function blockColorsFor(
   return fallbackColors(defaultColor, theme);
 }
 
-/** Every CSS variable a theme sets, by variable name, for the window and for each colour name the plugins added,
-    with block colours in the chosen block style (08 §4.1). */
+/** Every CSS variable a theme sets, by variable name, for the window, the stage's brightness and each colour name
+    the plugins added, with block colours in the chosen block style (08 §4.1). */
 export function themeVariables(
   theme: Theme,
   colorDefaults: ReadonlyMap<string, string>,
@@ -68,6 +73,7 @@ export function themeVariables(
   const variables = new Map<string, string>();
   for (const name of UI_COLOR_NAMES) variables.set(uiColorVariable(name), theme.ui[name]);
   variables.set(BLOCK_TEXT_VARIABLE, theme.blockText);
+  variables.set(STAGE_BRIGHTNESS_VARIABLE, String(theme.stageBrightness));
   const table = blockTable(theme, blockStyle);
   for (const name of new Set([...Object.keys(table), ...colorDefaults.keys()])) {
     const names = blockColorVariables(name);

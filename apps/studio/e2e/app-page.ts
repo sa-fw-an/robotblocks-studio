@@ -42,6 +42,18 @@ export async function openExample(page: Page, title: string): Promise<void> {
   await expect(page.locator('.rbs-title-name')).toHaveText(title);
 }
 
+/** Picks a theme in Settings › Look and size, like "Dark", and closes Settings. */
+export async function chooseTheme(page: Page, theme: string): Promise<void> {
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  const settings = page.getByRole('dialog', { name: 'Settings' });
+  await settings.getByText('Look and size', { exact: true }).click();
+  // The new theme comes in with a reveal, so the choice is ticked a frame after the click.
+  const choice = settings.getByRole('radio', { name: theme, exact: true });
+  await choice.click({ force: true });
+  await expect(choice).toBeChecked();
+  await page.keyboard.press('Escape');
+}
+
 /** Checks Settings has closed and given focus back to its button (09 §7.1). */
 export async function expectSettingsClosed(page: Page): Promise<void> {
   await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCount(0);

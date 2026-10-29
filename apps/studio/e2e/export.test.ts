@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { chooseProjectAction, openApp, openFile } from './app-page';
+import { chooseProjectAction, chooseTheme, openApp, openFile } from './app-page';
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47];
 
@@ -77,6 +77,21 @@ test('PNG and SVG export from the Export… dialog as pictures of the stage draw
   expect([...png.bytes.subarray(0, PNG_SIGNATURE.length)]).toEqual(PNG_SIGNATURE);
   expect(svg.name).toBe('Two squares.svg');
   expect(svg.bytes.toString('utf8')).toContain('<polyline');
+});
+
+test('the stage picture exports in the project colours, the same in Dark as in Light', async ({
+  page,
+}) => {
+  await openApp(page);
+  await turnOn(page, ['Stage', 'Turtle', 'PNG export', 'SVG export']);
+  await openFile(page, projectFile('two-squares.json'));
+  const lightPng = await exportAs(page, 'Stage picture (PNG)');
+  const lightSvg = await exportAs(page, 'Stage drawing (SVG)');
+
+  await chooseTheme(page, 'Dark');
+
+  expect((await exportAs(page, 'Stage picture (PNG)')).bytes).toEqual(lightPng.bytes);
+  expect((await exportAs(page, 'Stage drawing (SVG)')).bytes).toEqual(lightSvg.bytes);
 });
 
 test('the blocks picture exports from the Export… dialog as SVG and PNG', async ({ page }) => {

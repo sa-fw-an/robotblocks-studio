@@ -26,6 +26,9 @@ export type Theme = {
   blockText: string;
   // How much contrast words need in this theme: 4.5 in Light and Dark, 7 in High contrast (09 §8).
   minimumContrast: number;
+  // How bright the stage shows, 1 for as drawn. Dark dims it, so a white drawing doesn't glare; the drawing's own
+  // colours, and every export, stay as the project made them (09 §8).
+  stageBrightness: number;
   // By colour name, like `logic.flow`: v3's bright colours, the Classic block style. A name it doesn't list uses
   // the fallback rule (09 §8).
   blocks: Record<string, BlockColors>;
@@ -52,3 +55,6 @@ export function blockColorVariables(colorName: string): BlockColors {
 
 /** The CSS variable a theme sets for the colour of words on blocks. */
 export const BLOCK_TEXT_VARIABLE = '--block-text';
+
+/** The CSS variable a theme sets for how bright the stage shows (09 §8). */
+export const STAGE_BRIGHTNESS_VARIABLE = '--stage-brightness';

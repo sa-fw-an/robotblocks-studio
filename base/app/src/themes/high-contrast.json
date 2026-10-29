@@ -15,6 +15,7 @@
   },
   "blockText": "#000000",
   "minimumContrast": 7,
+  "stageBrightness": 1,
   "blocks": {
     "logic.flow": {
       "fill": "#FFFF00",
