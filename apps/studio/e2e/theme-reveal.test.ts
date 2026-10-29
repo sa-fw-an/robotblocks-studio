@@ -54,9 +54,8 @@ test('a second theme change mid-reveal keeps its own circle origin', async ({ pa
     };
   });
 
-  // The chosen label turns bold, so its middle can move by a fraction of a percent.
   expect(sample.isShrinking).toBe(true);
-  expect(Math.abs(parseFloat(sample.x) - parseFloat(sample.lightX))).toBeLessThan(0.5);
+  expect(Math.abs(parseFloat(sample.x) - parseFloat(sample.lightX))).toBeLessThan(0.01);
 });
 
 test('with reduced motion the theme changes at once, with no reveal', async ({ page }) => {
