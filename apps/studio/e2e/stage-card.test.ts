@@ -35,3 +35,16 @@ test('High contrast shows the stage exactly as drawn', async ({ page }) => {
   await expect(stageFrame(page)).toHaveCSS('filter', 'brightness(1)');
   expect(await cornerPixel(page)).toEqual(WHITE_PIXEL);
 });
+
+test('the folded card is its header bar: the name and a show button, no drawing', async ({
+  page,
+}) => {
+  await openApp(page);
+  const card = page.locator('#rbs-stage');
+
+  await page.getByRole('button', { name: 'Hide the stage' }).click();
+
+  await expect(card.getByRole('heading', { name: 'Stage' })).toBeVisible();
+  await expect(card.getByRole('button', { name: 'Show the stage' })).toBeFocused();
+  await expect(stageFrame(page)).toBeHidden();
+});

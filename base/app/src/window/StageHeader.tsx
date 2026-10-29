@@ -141,6 +141,7 @@ export function StageHeader(props: StageHeaderProps): ReactNode {
 
   return (
     <div className="rbs-stage-header" onPointerDown={dragHeader}>
+      <Icon name="stage" />
       <StageTitle {...props} label={label} />
       {pieces.length > 1 && memory.mode !== 'hidden' && (
         <TabList
