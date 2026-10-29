@@ -93,7 +93,9 @@ function useOpenRows(editor: BlockEditor, userSettings: UserSettings) {
   const myBlocks = readMyBlocks(values);
   const showOpenedPalette = useShowOpenedPalette(editor);
   function toggle(key: string, isOpen: boolean): void {
-    const others = openKeys.filter((open) => open !== key);
+    // Read fresh, so rows opened one after another in one key press (`*`) all stay open.
+    const stored = readOpenRows(userSettings.read()[OPEN_ROWS_SETTING], editor.palettes);
+    const others = stored.filter((open) => open !== key);
     void userSettings.change(OPEN_ROWS_SETTING, isOpen ? [...others, key] : others);
     if (isOpen && isPaletteKey(key)) showOpenedPalette(key);
   }

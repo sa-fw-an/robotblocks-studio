@@ -70,6 +70,26 @@ test('the arrow keys move, open and close rows (WAI-ARIA tree pattern)', async (
   expect(row('Sums').getAttribute('aria-expanded')).toBe('false');
 });
 
+test('* opens every palette beside the focused one, and all stay open', async () => {
+  await mountEditor(emptyProject);
+  pressRow('Moves');
+  row('Moves').focus();
+
+  fireEvent.keyDown(row('Moves'), { key: '*' });
+
+  expect(row('Sums').getAttribute('aria-expanded')).toBe('true');
+  expect(row('Moves').getAttribute('aria-expanded')).toBe('true');
+});
+
+test('a typed letter jumps to the next row starting with it, going round to the top', async () => {
+  await mountEditor(emptyProject);
+  row('Sums').focus();
+
+  fireEvent.keyDown(row('Sums'), { key: 'm' });
+
+  expect(document.activeElement).toBe(row('Moves'));
+});
+
 test('which rows are open is remembered as a user setting', async () => {
   const mounted = await mountEditor(emptyProject);
 
