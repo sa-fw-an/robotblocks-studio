@@ -45,6 +45,25 @@ describe.each(Object.entries(THEMES))(
   },
 );
 
+describe.each(Object.entries(THEMES))(
+  'the Soft block style passes contrast tests: %s',
+  (_name, theme) => {
+    test.each(Object.entries(theme.softBlocks ?? {}))(
+      'block words read well on %s',
+      (_colorName, colors) => {
+        expect(contrastRatio(theme.blockText, colors.fill)).toBeGreaterThanOrEqual(
+          theme.minimumContrast,
+        );
+      },
+    );
+
+    test('it colours every colour name the Classic style does', () => {
+      if (theme.softBlocks === undefined) return;
+      expect(Object.keys(theme.softBlocks)).toEqual(Object.keys(theme.blocks));
+    });
+  },
+);
+
 test('High contrast asks for 7:1 and the others for 4.5:1', () => {
   expect(THEMES['high-contrast']?.minimumContrast).toBe(7);
   expect(THEMES.light?.minimumContrast).toBe(4.5);

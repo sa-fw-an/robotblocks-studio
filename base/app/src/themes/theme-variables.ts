@@ -1,6 +1,6 @@
 import { contrastRatio, mixColors } from './contrast';
 import { BLOCK_TEXT_VARIABLE, blockColorVariables, uiColorVariable } from './theme';
-import type { BlockColors, Theme, UiColorName } from './theme';
+import type { BlockColors, BlockStyle, Theme, UiColorName } from './theme';
 
 const WHITE = '#FFFFFF';
 const BLACK = '#000000';
@@ -39,29 +39,39 @@ export function fallbackColors(defaultColor: string, theme: Theme): BlockColors 
   return { fill, stroke, highlight: stroke };
 }
 
+// The theme's table for a block style. A theme with no Soft table shows its Classic one.
+function blockTable(theme: Theme, blockStyle: BlockStyle): Record<string, BlockColors> {
+  if (blockStyle === 'soft') return theme.softBlocks ?? theme.blocks;
+  return theme.blocks;
+}
+
 function blockColorsFor(
   name: string,
   theme: Theme,
+  table: Record<string, BlockColors>,
   colorDefaults: ReadonlyMap<string, string>,
 ): BlockColors {
-  const listed = theme.blocks[name];
+  const listed = table[name];
   if (listed !== undefined) return listed;
   const defaultColor = colorDefaults.get(name);
   if (defaultColor === undefined) throw new Error(`The colour name ${name} has no default`);
   return fallbackColors(defaultColor, theme);
 }
 
-/** Every CSS variable a theme sets, by variable name, for the window and for each colour name the plugins added (08 §4.1). */
+/** Every CSS variable a theme sets, by variable name, for the window and for each colour name the plugins added,
+    with block colours in the chosen block style (08 §4.1). */
 export function themeVariables(
   theme: Theme,
   colorDefaults: ReadonlyMap<string, string>,
+  blockStyle: BlockStyle,
 ): Map<string, string> {
   const variables = new Map<string, string>();
   for (const name of UI_COLOR_NAMES) variables.set(uiColorVariable(name), theme.ui[name]);
   variables.set(BLOCK_TEXT_VARIABLE, theme.blockText);
-  for (const name of new Set([...Object.keys(theme.blocks), ...colorDefaults.keys()])) {
+  const table = blockTable(theme, blockStyle);
+  for (const name of new Set([...Object.keys(table), ...colorDefaults.keys()])) {
     const names = blockColorVariables(name);
-    const colors = blockColorsFor(name, theme, colorDefaults);
+    const colors = blockColorsFor(name, theme, table, colorDefaults);
     variables.set(names.fill, colors.fill);
     variables.set(names.stroke, colors.stroke);
     variables.set(names.highlight, colors.highlight);

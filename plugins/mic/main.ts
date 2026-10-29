@@ -21,7 +21,7 @@ function letGo(): void {
 
 export default definePlugin({
   blocks: [loudnessBlock, pitchHeardBlock],
-  palettes: [{ name: 'mic', color: 'mic' }],
+  palettes: [{ name: 'mic', color: 'mic', icon: 'mic' }],
   colors,
   start(api) {
     // A run that ends by itself never calls `stopped`, so the microphone is let go here too.

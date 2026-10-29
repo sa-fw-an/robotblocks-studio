@@ -31,7 +31,7 @@ export default definePlugin({
     playSoundFileBlock,
     stopSoundFileBlock,
   ],
-  palettes: [{ name: 'media', color: 'media' }],
+  palettes: [{ name: 'media', color: 'media', icon: 'image' }],
   colors,
   memory,
   valueTypes: [{ name: 'picture', toText: () => '' }],

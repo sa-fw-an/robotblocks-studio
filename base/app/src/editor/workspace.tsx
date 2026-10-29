@@ -30,6 +30,7 @@ import { listSelectedBlocks } from './selection';
 import { SelectionBoxView } from './selection-box';
 import { pressSelectionKey } from './selection-keys';
 import type { Camera, DragState, GroupDrag } from './workspace-view';
+import { WorkspaceGrid } from './workspace-grid';
 
 type Size = { width: number; height: number };
 
@@ -273,8 +274,7 @@ function WorkspaceOverlays({ editor }: { editor: BlockEditor }) {
 }
 
 /** The workspace: every stack of the project, redrawn after every change. Mount it in the `workspace` space (08 §7, 09 §3). */
-export function Workspace(props: { editor: BlockEditor }) {
-  const { editor } = props;
+export function Workspace({ editor }: { editor: BlockEditor }) {
   const project = useSyncExternalStore(
     (listener) => editor.source.subscribe(listener),
     () => editor.source.read(),
@@ -287,6 +287,7 @@ export function Workspace(props: { editor: BlockEditor }) {
   useAnnounceSelection(editor);
   return (
     <div className="rbs-editor-workspace">
+      <WorkspaceGrid editor={editor} />
       <div
         {...tree}
         ref={(element) => {

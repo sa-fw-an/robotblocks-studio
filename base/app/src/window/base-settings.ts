@@ -1,4 +1,5 @@
 import type { PlainValue, SettingDefinition } from '@rbs/plugin-api';
+import type { BlockStyle } from '../themes/theme';
 import { settingValue } from './setting-value';
 
 const THEME: SettingDefinition = {
@@ -31,6 +32,15 @@ const TEXT_SIZE: SettingDefinition = {
   choices: ['small', 'normal', 'large', 'extra-large'],
 };
 
+const BLOCK_STYLE: SettingDefinition = {
+  name: 'blockStyle',
+  label: 'window.settings.blockStyle.label',
+  scope: 'user',
+  type: 'choice',
+  default: 'soft',
+  choices: ['soft', 'classic'],
+};
+
 const BLOCK_SIZE: SettingDefinition = {
   name: 'blockSize',
   label: 'window.settings.blockSize.label',
@@ -51,7 +61,14 @@ const SLOW_SPEED: SettingDefinition = {
 
 /** The App's own settings, by full name like `app.theme`. A language is a choice when the base has its file (09 §9.1, §12). */
 export function listBaseSettings(languages: readonly string[]): Map<string, SettingDefinition> {
-  const definitions = [THEME, languageSetting(languages), TEXT_SIZE, BLOCK_SIZE, SLOW_SPEED];
+  const definitions = [
+    THEME,
+    languageSetting(languages),
+    TEXT_SIZE,
+    BLOCK_STYLE,
+    BLOCK_SIZE,
+    SLOW_SPEED,
+  ];
   return new Map(definitions.map((definition) => [`app.${definition.name}`, definition]));
 }
 
@@ -60,6 +77,7 @@ export type BaseSettingValues = {
   theme: string;
   language: string;
   textSize: string;
+  blockStyle: BlockStyle;
   blockSize: string;
   slowSpeed: number;
 };
@@ -80,6 +98,8 @@ export function readBaseSettings(
     theme: readChoice(THEME, userValues['app.theme']),
     language: readChoice(languageSetting(languages), userValues['app.language']),
     textSize: readChoice(TEXT_SIZE, userValues['app.textSize']),
+    blockStyle:
+      readChoice(BLOCK_STYLE, userValues['app.blockStyle']) === 'classic' ? 'classic' : 'soft',
     blockSize: readChoice(BLOCK_SIZE, userValues['app.blockSize']),
     slowSpeed: typeof slowSpeed === 'number' ? slowSpeed : 0,
   };

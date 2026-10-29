@@ -1,8 +1,9 @@
 import { useId } from 'react';
 import type { ReactNode } from 'react';
 
-/** One preset card: the preset's id, and its title and one line about who it is for, in the current language (09 §5.1). */
-export type PresetCard = { id: string; title: string; about: string };
+/** One preset card: the preset's id, and its title and one line about who it is for, in the current language (09 §5.1).
+    The welcome shows its icon, one of the base's icon names, when it has one. */
+export type PresetCard = { id: string; title: string; about: string; icon?: string };
 
 type PresetCardsProps = {
   legend: string;

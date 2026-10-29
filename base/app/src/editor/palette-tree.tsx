@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { PaletteEntry, PaletteGroup, PaletteLook } from '../palette-list';
 import { blockColorVariables } from '../themes/theme';
+import { Icon, isIconName } from '../window/icons';
 import type { BlockEditor } from './block-editor';
 import { MY_BLOCKS_KEY, myBlockKey, MyBlockRow } from './my-block-rows';
 import type { MyBlock } from './my-blocks';
@@ -89,11 +90,16 @@ function OpeningRow({ rowKey, level, words, isOpen, tabKey, toggle, swatch }: Ro
   );
 }
 
-// A small box in the palette's block colour, so a row is easy to find (08 §5).
+// A small tile in the palette's block colour, with the palette's icon drawn in the block words' colour,
+// so a row is easy to find (08 §5).
 function Swatch({ palette }: { palette: PaletteLook }) {
   const colors = blockColorVariables(palette.colorName);
   const style = { background: `var(${colors.fill})`, borderColor: `var(${colors.stroke})` };
-  return <span className="rbs-tree-swatch" aria-hidden="true" style={style} />;
+  return (
+    <span className="rbs-tree-swatch" aria-hidden="true" style={style}>
+      {isIconName(palette.icon) && <Icon name={palette.icon} />}
+    </span>
+  );
 }
 
 type PaletteTreeProps = {

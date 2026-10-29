@@ -1,3 +1,4 @@
+import './overlays.css';
 import './trash.css';
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';

@@ -76,8 +76,8 @@ export default definePlugin({
     penBlueBlock,
   ],
   palettes: [
-    { name: 'graphics', color: 'graphics' },
-    { name: 'pen', color: 'pen' },
+    { name: 'graphics', color: 'graphics', icon: 'curve' },
+    { name: 'pen', color: 'pen', icon: 'pen' },
   ],
   colors,
   memory,

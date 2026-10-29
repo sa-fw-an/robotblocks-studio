@@ -52,22 +52,34 @@
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  padding: 0 8px;
+  padding: 0 10px;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-control);
-  background: var(--ui-bg);
+  background: var(--rbs-surface-sunken);
   color: var(--ui-text);
   font: inherit;
+  cursor: pointer;
 }
 
+@media (hover: hover) {
+  .rbs-picker-button:hover {
+    border-color: var(--rbs-border-strong);
+    background: var(--ui-panel);
+  }
+}
+
+/* The picked choice keeps its size: an accent edge drawn inside, on a soft accent tint. */
 .rbs-picker-button.is-picked {
-  border: 2px solid var(--ui-accent);
+  border-color: var(--ui-accent);
+  background: var(--rbs-surface-selected);
+  box-shadow: inset 0 0 0 1px var(--ui-accent);
+  font-weight: var(--rbs-weight-strong);
 }
 
 .rbs-picker-button:focus-visible,
 .rbs-picker-input:focus-visible {
-  outline: 3px solid var(--ui-focus);
-  outline-offset: 2px;
+  outline: var(--rbs-focus-outline);
+  outline-offset: var(--rbs-focus-offset);
 }
 
 .rbs-picker-row {
@@ -93,7 +105,8 @@
 .rbs-picker-input {
   width: 8em;
   min-height: 44px;
-  border: 1px solid var(--ui-border);
+  padding-inline: 10px;
+  border: 1px solid var(--rbs-border-strong);
   border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
   color: var(--ui-text);
@@ -105,6 +118,12 @@
 .rbs-picker-problem {
   margin: 0;
   color: var(--ui-error);
+  font-size: var(--rbs-text-sm);
+}
+
+/* A value the picker can't take shows calmly: the box's edge turns the error colour, and the problem shows below. */
+.rbs-picker-input[aria-invalid='true'] {
+  border-color: var(--ui-error);
 }
 
 .rbs-picker-muted {
@@ -179,6 +198,14 @@
   fill: var(--ui-panel);
   stroke: var(--ui-border);
   stroke-width: 1px;
+}
+
+/* OK beside a typed value is the one filled button: it sets the value. */
+.rbs-picker-row > button[type='submit'] {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent);
+  color: var(--ui-textOnColor);
+  font-weight: var(--rbs-weight-strong);
 }
 
 .rbs-wheel-middle {

@@ -1,9 +1,12 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
 import { BASE_ENGLISH, makeFindText, Welcome } from '../src/index';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 const findText = makeFindText(BASE_ENGLISH, BASE_ENGLISH);
 const PRESETS = [
@@ -25,20 +28,46 @@ function showWelcome() {
   return { chosen, skipped: () => skipCount };
 }
 
-test('"Welcome picks a preset" (09 §17)', () => {
+function reduceMotion(): void {
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduce') }));
+}
+
+test('"Welcome picks a preset" (09 §17)', async () => {
+  const { chosen } = showWelcome();
+
+  fireEvent.click(screen.getByRole('button', { name: /Small/ }));
+
+  await waitFor(() => {
+    expect(chosen).toEqual(['small']);
+  });
+});
+
+test('the welcome can be skipped', async () => {
+  const { skipped } = showWelcome();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Skip' }));
+
+  await waitFor(() => {
+    expect(skipped()).toBe(1);
+  });
+});
+
+test('the picked card shows it is chosen while the welcome eases out', () => {
+  const { chosen } = showWelcome();
+
+  fireEvent.click(screen.getByRole('button', { name: /Small/ }));
+
+  expect(screen.getByRole('button', { name: /Small/ }).dataset.chosen).toBe('true');
+  expect(chosen).toEqual([]);
+});
+
+test('with reduced motion the choice is made at once', () => {
+  reduceMotion();
   const { chosen } = showWelcome();
 
   fireEvent.click(screen.getByRole('button', { name: /Small/ }));
 
   expect(chosen).toEqual(['small']);
-});
-
-test('the welcome can be skipped', () => {
-  const { skipped } = showWelcome();
-
-  fireEvent.click(screen.getByRole('button', { name: 'Skip' }));
-
-  expect(skipped()).toBe(1);
 });
 
 test('the welcome asks who is using the app, without taking focus (09 §10.1)', () => {
