@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
-import { keyWords } from './key-layout';
 import { noteValueText } from './recording';
 import type { RecordedNote } from './recording';
+import { keyText } from './tool-keys';
 
 const LIST_STYLE: CSSProperties = {
   display: 'flex',
@@ -34,10 +34,11 @@ export function RecordedNotes({
   return (
     <ol aria-label={api.text.find('recorded')} style={LIST_STYLE}>
       {notes.map((note, index) => {
+        const hertzWords = api.text.find('hertzKey');
         const pitches =
-          note.semitones.length === 0
+          note.keys.length === 0
             ? api.text.find('rest')
-            : note.semitones.map(keyWords).join(' + ');
+            : note.keys.map((key) => keyText(key, hertzWords)).join(' + ');
         return (
           <li key={index} style={NOTE_STYLE}>
             {`${pitches} · ${noteValueText(note.sixteenths)}`}

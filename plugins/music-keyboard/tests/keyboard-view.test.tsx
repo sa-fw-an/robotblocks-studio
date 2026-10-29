@@ -1,7 +1,19 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
+import type { FoundBlock } from '../../tools/services';
 import { showKeyboard } from './show-keyboard';
+
+// v3's music keyboard macro holds sol, fa, mi, re and do 4: the keyboard shows just those keys.
+const DO_TO_SOL: FoundBlock[] = ['sol', 'fa', 'mi', 're', 'do'].map((name, index) => ({
+  id: `p${String(index)}`,
+  block: { name: 'music.pitch', slots: { pitch: { name, octave: 4 } } },
+}));
+
+function pianoKeyNames(): (string | null)[] {
+  const group = screen.getByRole('group', { name: 'Piano keys' });
+  return [...group.querySelectorAll('button')].map((key) => key.getAttribute('aria-label'));
+}
 
 afterEach(() => {
   cleanup();
@@ -84,4 +96,41 @@ test('"Every tool that writes blocks undoes in one step": Make blocks writes the
   expect(record.applied).toHaveLength(1);
   expect(record.written[0]?.map((block) => block.name)).toEqual(['music.set-tempo', 'music.note']);
   expect(record.unsavedWork.at(-1)).toBe(false);
+});
+
+test('with an empty mouth the keyboard shows two octaves of keys from do 4', async () => {
+  await showKeyboard();
+
+  expect(pianoKeyNames()).toHaveLength(24);
+  expect(pianoKeyNames()[0]).toBe('do 4');
+});
+
+test('the pitch blocks in its mouth decide the keys: do to sol shows only those five', async () => {
+  await showKeyboard(DO_TO_SOL);
+
+  expect(pianoKeyNames()).toEqual(['do 4', 're 4', 'mi 4', 'fa 4', 'sol 4']);
+});
+
+test('Octave up moves the keys from the mouth an octave higher too', async () => {
+  await showKeyboard(DO_TO_SOL);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Octave up' }));
+
+  expect(pianoKeyNames()).toEqual(['do 5', 're 5', 'mi 5', 'fa 5', 'sol 5']);
+});
+
+test('hertz and drum blocks in its mouth add keys that play their sound', async () => {
+  const record = await showKeyboard([
+    { id: 'h1', block: { name: 'music.hertz', slots: { hz: 440 } } },
+    { id: 'd1', block: { name: 'drums.play-drum', slots: { drum: 'snare' } } },
+  ]);
+
+  const extraKeys = screen.getByRole('group', { name: 'Hertz and drum keys' });
+  fireEvent.pointerDown(screen.getByRole('button', { name: '440 Hz' }), { pointerId: 1 });
+  fireEvent.pointerDown(screen.getByRole('button', { name: 'snare' }), { pointerId: 2 });
+
+  expect(extraKeys.querySelectorAll('button')).toHaveLength(2);
+  expect(screen.queryByRole('group', { name: 'Piano keys' })).toBeNull();
+  expect(record.played[0]?.hz).toBe(440);
+  expect(record.hits[0]?.instrument).toBe('drums.snare');
 });
