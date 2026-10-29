@@ -78,7 +78,8 @@ export function PhraseMakerView({ api, toolWindow }: ToolProps): ReactNode {
       <AddRowBar
         grid={grid}
         words={words}
-        hasDrums={phrase.drums.length > 0}
+        hasDrums={phrase.optional.drums.length > 0}
+        hasTurtle={phrase.optional.hasTurtle}
         onChange={phrase.change}
       />
       <GridTable
@@ -95,7 +96,7 @@ export function PhraseMakerView({ api, toolWindow }: ToolProps): ReactNode {
       <EditBar
         grid={grid}
         selection={phrase.selection}
-        drums={phrase.drums}
+        drums={phrase.optional.drums}
         words={words}
         onChange={phrase.change}
       />

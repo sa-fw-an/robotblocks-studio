@@ -40,7 +40,8 @@ function saveGrid(api: PluginApi, grid: Grid, openedFrom: BlockId | undefined): 
 }
 
 function exportGrid(api: PluginApi, grid: Grid): void {
-  const page = gridAsHtml(grid, api.text.find('title'), api.text.find('tool.hertz'));
+  const words = (key: string) => api.text.find(`tool.${key}`);
+  const page = gridAsHtml(grid, api.text.find('title'), words);
   downloadFile(`${api.text.find('tool.fileName')}.html`, page, 'text/html');
 }
 
@@ -49,9 +50,16 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const sound = api.services.get<SoundService>('sound');
   const tempo = api.services.get<MusicTempoService>('music.tempo');
   const { openedFrom } = toolWindow;
-  const drums = listDrums(sound);
+  // The turtle is an optional need too: its drawing rows come only when its service is there.
+  const optional = {
+    drums: listDrums(sound),
+    hasTurtle: api.services.find('turtle') !== undefined,
+  };
   const [grid, setGrid] = useState(() =>
-    readSetup(api.program.read(), openedFrom, drums.length > 0),
+    readSetup(api.program.read(), openedFrom, {
+      hasDrums: optional.drums.length > 0,
+      hasTurtle: optional.hasTurtle,
+    }),
   );
   const [selection, setSelection] = useState<Selection>(undefined);
   const preview = usePreview(sound, tempo);
@@ -75,5 +83,5 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const exportPage = () => {
     exportGrid(api, grid);
   };
-  return { grid, drums, selection, setSelection, preview, change, toggle, save, exportPage };
+  return { grid, optional, selection, setSelection, preview, change, toggle, save, exportPage };
 }

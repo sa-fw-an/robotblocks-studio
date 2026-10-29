@@ -15,11 +15,12 @@ function escapeHtml(text: string): string {
     .replace(/"/g, '&quot;');
 }
 
-/** The words a row shows, like `sol 4`, `440 Hz` or `snare`. `hertzWords` holds `{hz}`, like `{hz} Hz`. */
-export function rowLabel(row: GridRow, hertzWords: string): string {
+/** The words a row shows, like `sol 4`, `440 Hz`, `snare` or `forward 100`. `words` finds the tool's words, like `hertz` for `{hz} Hz`. */
+export function rowLabel(row: GridRow, words: (key: string) => string): string {
   if (row.kind === 'pitch') return pitchLabel(row.pitch);
-  if (row.kind === 'hertz') return hertzWords.replace('{hz}', String(row.hertz));
-  return row.drum;
+  if (row.kind === 'hertz') return words('hertz').replace('{hz}', String(row.hertz));
+  if (row.kind === 'drum') return row.drum;
+  return [words(`drawings.${row.command}`), ...Object.values(row.values)].join(' ');
 }
 
 function cell(text: string): string {
@@ -27,10 +28,10 @@ function cell(text: string): string {
 }
 
 /** The grid as a small web page with one table, like v3's Phrase Maker export. */
-export function gridAsHtml(grid: Grid, title: string, hertzWords: string): string {
+export function gridAsHtml(grid: Grid, title: string, words: (key: string) => string): string {
   const rows = grid.rows.map((row, rowIndex) => {
     const marks = grid.columns.map((column) => cell(column.marked.includes(rowIndex) ? MARK : ''));
-    return `<tr>${cell(rowLabel(row, hertzWords))}${marks.join('')}</tr>`;
+    return `<tr>${cell(rowLabel(row, words))}${marks.join('')}</tr>`;
   });
   const values = grid.columns.map((column) => cell(fractionToText(column.value)));
   const table = `<table style="${TABLE_STYLE}">${rows.join('')}<tr>${cell('')}${values.join('')}</tr></table>`;

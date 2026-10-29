@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { DRAWING_COMMANDS, startingValues } from '../drawing-rows';
+import type { DrawingValues } from '../drawing-rows';
 import type { GridRow } from '../grid';
 import { SOLFEGE, splitPitchName } from '../pitches';
 import type { Pitch } from '../pitches';
@@ -82,7 +84,48 @@ function DrumPicker(props: RowEditorProps & { drum: string }): ReactNode {
   );
 }
 
-/** The controls that change the picked row: its pitch and octave, its hertz, or its drum, like v3's row wheels. */
+function readAnyNumber(typed: string): number | undefined {
+  const number = Number(typed);
+  return typed !== '' && Number.isFinite(number) ? number : undefined;
+}
+
+// A new drawing starts from its own numbers; each number box is new with it, so it shows them.
+function DrawingPicker(
+  props: RowEditorProps & { command: string; values: DrawingValues },
+): ReactNode {
+  const { command, values, words } = props;
+  const pick = (picked: string, pickedValues: DrawingValues) => {
+    props.onChange({ kind: 'drawing', command: picked, values: pickedValues });
+  };
+  return (
+    <>
+      <Choice
+        label={words('drawing')}
+        value={command}
+        options={DRAWING_COMMANDS.map((drawing) => ({
+          value: drawing.command,
+          label: words(`drawings.${drawing.command}`),
+        }))}
+        onPick={(picked) => {
+          pick(picked, startingValues(picked) ?? {});
+        }}
+      />
+      {Object.entries(values).map(([slot, value]) => (
+        <NumberBox
+          key={`${command}:${slot}`}
+          label={words(`slots.${slot}`)}
+          start={value}
+          readNumber={readAnyNumber}
+          onPick={(number) => {
+            pick(command, { ...values, [slot]: number });
+          }}
+        />
+      ))}
+    </>
+  );
+}
+
+/** The controls that change the picked row: its pitch and octave, its hertz, its drum or its drawing, like v3's row wheels. */
 export function RowEditor(props: RowEditorProps): ReactNode {
   const { row } = props;
   if (row.kind === 'pitch') return <PitchPicker {...props} pitch={row.pitch} />;
@@ -98,5 +141,6 @@ export function RowEditor(props: RowEditorProps): ReactNode {
       />
     );
   }
-  return <DrumPicker {...props} drum={row.drum} />;
+  if (row.kind === 'drum') return <DrumPicker {...props} drum={row.drum} />;
+  return <DrawingPicker {...props} command={row.command} values={row.values} />;
 }
