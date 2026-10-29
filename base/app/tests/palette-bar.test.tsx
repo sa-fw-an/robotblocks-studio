@@ -140,6 +140,17 @@ test('clearing the search brings the tree back as it was, and search stores noth
   expect(row('Moves').getAttribute('aria-expanded')).toBe('true');
 });
 
+test('typing more words keeps the found rows in place, so they do not appear again', async () => {
+  await mountEditor(emptyProject);
+  const search = screen.getByRole('searchbox', { name: 'Search blocks' });
+  fireEvent.change(search, { target: { value: 'w' } });
+  const sums = within(screen.getByRole('tree', { name: 'Search results' })).getByText('Sums');
+
+  fireEvent.change(search, { target: { value: 'wo' } });
+
+  expect(within(screen.getByRole('tree', { name: 'Search results' })).getByText('Sums')).toBe(sums);
+});
+
 test('a search that finds nothing says so', async () => {
   await mountEditor(emptyProject);
 

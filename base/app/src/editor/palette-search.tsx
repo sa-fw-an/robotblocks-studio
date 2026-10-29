@@ -36,20 +36,25 @@ function searchGroups(editor: BlockEditor, query: string): PaletteGroup[] {
     .filter((group) => group.palettes.length > 0);
 }
 
-/** The blocks and templates a search found, in their plugins and palettes, all opened (08 §5).
- * Rows closed here are forgotten with the search, so the tree comes back as it was. Give it `key={query}`. */
+// Rows closed during a search belong to that search only: new words open every row again.
+function useClosedRows(query: string) {
+  const [closed, setClosed] = useState<{ query: string; keys: string[] }>({ query, keys: [] });
+  const closedKeys = closed.query === query ? closed.keys : [];
+  function toggle(key: string, isOpen: boolean): void {
+    const others = closedKeys.filter((closedKey) => closedKey !== key);
+    setClosed({ query, keys: isOpen ? others : [...others, key] });
+  }
+  return { closedKeys, toggle };
+}
+
+/** The blocks and templates a search found, in their plugins and palettes, all opened (08 §5). The stored open rows are untouched, so the tree comes back as it was. */
 export function SearchTree({ editor, query }: { editor: BlockEditor; query: string }) {
-  const [closedKeys, setClosedKeys] = useState<string[]>([]);
+  const { closedKeys, toggle } = useClosedRows(query);
   const groups = searchGroups(editor, query);
   if (groups.length === 0) {
     return <p className="rbs-search-empty">{editor.findText('editor.noResults')}</p>;
   }
   const openKeys = everyOpeningRow(groups, []).filter((key) => !closedKeys.includes(key));
-  function toggle(key: string, isOpen: boolean): void {
-    setClosedKeys((closed) =>
-      isOpen ? closed.filter((closedKey) => closedKey !== key) : [...closed, key],
-    );
-  }
   return (
     <PaletteTree
       editor={editor}
