@@ -37,6 +37,12 @@
   background: var(--ui-panel);
 }
 
+.rbs-search-empty {
+  margin: 8px 4px;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
 /* Expand all and Collapse all are small quiet words at the tree's end edge, not loud buttons. */
 .rbs-tree-tools {
   display: flex;

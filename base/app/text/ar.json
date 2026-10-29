@@ -436,6 +436,7 @@
     "searchResults": "نتائج البحث",
     "expandAll": "توسيع الكل",
     "collapseAll": "طي الكل",
+    "noResults": "لا توجد كتل مطابقة",
     "yes": "نعم",
     "no": "لا",
     "file": "ملف",

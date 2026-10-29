@@ -111,6 +111,45 @@ test('search finds blocks by label and by full name', async () => {
   expect(shownBlocks(screen.getByRole('tree', { name: 'Search results' }))).toEqual(['and no no']);
 });
 
+test('search opens the palettes holding a match, even closed ones, and shows only the matches', async () => {
+  await mountEditor(emptyProject);
+  expect(row('Sums').getAttribute('aria-expanded')).toBe('false');
+
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Search blocks' }), {
+    target: { value: 'word' },
+  });
+
+  const results = screen.getByRole('tree', { name: 'Search results' });
+  const sums = within(results).getByRole('treeitem', { name: 'Sums' });
+  expect(sums.getAttribute('aria-expanded')).toBe('true');
+  expect(within(results).queryByRole('treeitem', { name: 'Moves' })).toBeNull();
+  expect(shownBlocks(results)).toEqual(['word']);
+});
+
+test('clearing the search brings the tree back as it was, and search stores nothing', async () => {
+  const mounted = await mountEditor(emptyProject);
+  const before = mounted.userSettings.read();
+  const search = screen.getByRole('searchbox', { name: 'Search blocks' });
+
+  fireEvent.change(search, { target: { value: 'word' } });
+  fireEvent.click(within(screen.getByRole('tree', { name: 'Search results' })).getByText('Sums'));
+  fireEvent.change(search, { target: { value: '' } });
+
+  expect(mounted.userSettings.read()).toBe(before);
+  expect(row('Sums').getAttribute('aria-expanded')).toBe('false');
+  expect(row('Moves').getAttribute('aria-expanded')).toBe('true');
+});
+
+test('a search that finds nothing says so', async () => {
+  await mountEditor(emptyProject);
+
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Search blocks' }), {
+    target: { value: 'zzz' },
+  });
+
+  expect(screen.getByText('No blocks match')).toBeTruthy();
+});
+
 test('a tap on a palette block adds it with its defaults as one edit step', async () => {
   const mounted = await mountEditor(emptyProject);
 
