@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import {
+  chooseLanguage,
   isEveryLoadedFileKept,
   SHIPPED_PRESETS,
   choosePalette,
@@ -20,17 +21,6 @@ const WITH_TEST_LANGUAGES = '/?pseudo-languages';
 // Some of v3's languages too: one with long words (German, Tamil), one CJK (Japanese) and one right to left (Hebrew).
 const LANGUAGES = ['es', 'ar', 'de', 'ta', 'ja', 'he', 'en-x-reversed', 'en-x-rtl'];
 const DONE_WHEN = 'A right-to-left pseudo-language and a right-to-left language lay out correctly';
-
-// Chosen in Settings, as a user would. The new words show once their file has arrived (10 §3.2).
-async function chooseLanguage(page: Page, language: string): Promise<void> {
-  await page.getByRole('button', { name: 'Settings' }).click();
-  const settings = page.getByRole('dialog', { name: 'Settings' });
-  await settings.getByRole('button', { name: 'General' }).click();
-  await settings.getByRole('combobox', { name: 'Language' }).selectOption(language);
-  await expect(page.locator('html')).toHaveAttribute('lang', language);
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog')).toHaveCount(0);
-}
 
 async function openInLanguage(page: Page, language: string): Promise<void> {
   await openApp(page, WITH_TEST_LANGUAGES);

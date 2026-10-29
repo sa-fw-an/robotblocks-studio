@@ -59,18 +59,49 @@
   background: var(--ui-focus);
 }
 
-/* Folded, the palette bar is a thin strip with just its button (09 §3.3).
-   The button's edge lines up with the search box's edge below it. */
+/* The fold button's edge lines up with the search box's edge below it (09 §3.3). */
 .rbs-palette-fold {
   margin: 4px 10px 0;
 }
 
+/* Hidden, the bar takes no room and the workspace fills the window (09 §3.3). Its palettes keep their
+   width while they slide out, and stay out of reach once hidden. */
 .rbs-palette-bar[data-closed] {
-  position: relative;
+  overflow: hidden;
+  border-inline-end-width: 0;
+}
+
+.rbs-palette-bar[data-closed] .rbs-palette-slide {
+  visibility: hidden;
+  translate: -100% 0;
+}
+
+[dir='rtl'] .rbs-palette-bar[data-closed] .rbs-palette-slide {
+  translate: 100% 0;
+}
+
+/* The bar is not positioned, so the button escapes its clipping and stays in the workspace's corner. */
+.rbs-palette-bar[data-closed] .rbs-palette-fold {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
   z-index: 3;
-  width: auto;
-  /* So the button's tip can show past the thin strip, over the workspace. */
-  overflow: visible;
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-border);
+}
+
+/* The bar slides calmly; while an edge drag runs it follows the pointer at once. Visibility waits
+   for the slide to end before it hides the palettes. */
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-palette-bar:not([data-resizing]) {
+    transition: width var(--rbs-motion-calm) var(--rbs-ease-out);
+  }
+
+  .rbs-palette-slide {
+    transition:
+      translate var(--rbs-motion-calm) var(--rbs-ease-out),
+      visibility var(--rbs-motion-calm);
+  }
 }
 
 /* The fold button's tip shows beside it, toward the workspace, not over the search box. */
@@ -79,10 +110,6 @@
   top: 50%;
   inset-inline-start: calc(100% + 0.25rem);
   translate: 0 -50%;
-}
-
-.rbs-palette-bar[data-closed] .rbs-palettes {
-  display: none;
 }
 
 /* A size container, so the stage card can size itself from the workspace's height (stage-card.css). */

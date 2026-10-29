@@ -39,6 +39,12 @@ function EntryRow({ entry, ...props }: EntryRowProps) {
   return <PaletteBlock {...props} fullName={entry.fullName} />;
 }
 
+/** Every row that opens: each plugin, each palette, and My Blocks once there is one. */
+export function everyOpeningRow(groups: PaletteGroup[], myBlocks: readonly MyBlock[]): string[] {
+  const rows = groups.flatMap((group) => [groupKey(group), ...group.palettes.map(paletteKey)]);
+  return myBlocks.length === 0 ? rows : [...rows, MY_BLOCKS_KEY];
+}
+
 // My Blocks come last, under their own heading, once there is one (08 §5, §9).
 function listMyBlockKeys(myBlocks: readonly MyBlock[], openKeys: string[]): string[] {
   if (myBlocks.length === 0) return [];
@@ -85,7 +91,7 @@ function OpeningRow({ rowKey, level, words, isOpen, tabKey, toggle, swatch }: Ro
     >
       <span className="rbs-tree-arrow" aria-hidden="true" />
       {swatch}
-      {words}
+      <span className="rbs-tree-words">{words}</span>
     </li>
   );
 }
@@ -104,6 +110,9 @@ function Swatch({ palette }: { palette: PaletteLook }) {
 
 type PaletteTreeProps = {
   editor: BlockEditor;
+  // All the palettes, or only those with blocks a search found.
+  groups: PaletteGroup[];
+  label: string;
   openKeys: string[];
   toggle: ToggleRow;
   myBlocks: readonly MyBlock[];
@@ -189,59 +198,22 @@ function myBlockRows(parts: RowsParts) {
 
 /** The palettes as a tree: each plugin opens to its palettes, each palette opens to its blocks; My Blocks last (08 §5, §9, 09 §3.3). */
 export function PaletteTree(props: PaletteTreeProps) {
-  const { editor, openKeys, toggle, myBlocks } = props;
-  const shownKeys = [
-    ...listShownKeys(editor.palettes, openKeys),
-    ...listMyBlockKeys(myBlocks, openKeys),
-  ];
+  const { groups, label, openKeys, toggle, myBlocks } = props;
+  const shownKeys = [...listShownKeys(groups, openKeys), ...listMyBlockKeys(myBlocks, openKeys)];
   const roving = useRovingRow(shownKeys);
   const parts = { ...props, tabKey: roving.tabKey };
   return (
     <ul
       role="tree"
-      aria-label={editor.findText('editor.palettes')}
+      aria-label={label}
       className="rbs-palette-tree"
       onKeyDown={(event) => {
         pressTreeKey(event, toggle);
       }}
       onFocus={roving.noticeFocus}
     >
-      {editor.palettes.flatMap((group) => groupRows(parts, group))}
+      {groups.flatMap((group) => groupRows(parts, group))}
       {myBlockRows(parts)}
-    </ul>
-  );
-}
-
-type SearchResultsProps = { editor: BlockEditor; entries: PaletteEntry[] };
-
-// A block keeps its full name as its key; a template's says it is one, as a block may share its name.
-function searchKey(entry: PaletteEntry): string {
-  return entry.kind === 'block' ? entry.fullName : `template:${entry.fullName}`;
-}
-
-/** The blocks and templates that match a search, as a flat tree with the same keys (08 §5). */
-export function SearchResults({ editor, entries }: SearchResultsProps) {
-  const roving = useRovingRow(entries.map(searchKey));
-  return (
-    <ul
-      role="tree"
-      aria-label={editor.findText('editor.searchResults')}
-      className="rbs-palette-tree"
-      onKeyDown={(event) => {
-        pressTreeKey(event, () => undefined);
-      }}
-      onFocus={roving.noticeFocus}
-    >
-      {entries.map((entry) => (
-        <EntryRow
-          key={searchKey(entry)}
-          editor={editor}
-          entry={entry}
-          rowKey={searchKey(entry)}
-          level={1}
-          isTabStop={searchKey(entry) === roving.tabKey}
-        />
-      ))}
     </ul>
   );
 }

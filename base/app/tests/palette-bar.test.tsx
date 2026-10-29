@@ -70,6 +70,26 @@ test('the arrow keys move, open and close rows (WAI-ARIA tree pattern)', async (
   expect(row('Sums').getAttribute('aria-expanded')).toBe('false');
 });
 
+test('* opens every palette beside the focused one, and all stay open', async () => {
+  await mountEditor(emptyProject);
+  pressRow('Moves');
+  row('Moves').focus();
+
+  fireEvent.keyDown(row('Moves'), { key: '*' });
+
+  expect(row('Sums').getAttribute('aria-expanded')).toBe('true');
+  expect(row('Moves').getAttribute('aria-expanded')).toBe('true');
+});
+
+test('a typed letter jumps to the next row starting with it, going round to the top', async () => {
+  await mountEditor(emptyProject);
+  row('Sums').focus();
+
+  fireEvent.keyDown(row('Sums'), { key: 'm' });
+
+  expect(document.activeElement).toBe(row('Moves'));
+});
+
 test('which rows are open is remembered as a user setting', async () => {
   const mounted = await mountEditor(emptyProject);
 
@@ -89,6 +109,56 @@ test('search finds blocks by label and by full name', async () => {
 
   fireEvent.change(search, { target: { value: 'toy.both' } });
   expect(shownBlocks(screen.getByRole('tree', { name: 'Search results' }))).toEqual(['and no no']);
+});
+
+test('search opens the palettes holding a match, even closed ones, and shows only the matches', async () => {
+  await mountEditor(emptyProject);
+  expect(row('Sums').getAttribute('aria-expanded')).toBe('false');
+
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Search blocks' }), {
+    target: { value: 'word' },
+  });
+
+  const results = screen.getByRole('tree', { name: 'Search results' });
+  const sums = within(results).getByRole('treeitem', { name: 'Sums' });
+  expect(sums.getAttribute('aria-expanded')).toBe('true');
+  expect(within(results).queryByRole('treeitem', { name: 'Moves' })).toBeNull();
+  expect(shownBlocks(results)).toEqual(['word']);
+});
+
+test('clearing the search brings the tree back as it was, and search stores nothing', async () => {
+  const mounted = await mountEditor(emptyProject);
+  const before = mounted.userSettings.read();
+  const search = screen.getByRole('searchbox', { name: 'Search blocks' });
+
+  fireEvent.change(search, { target: { value: 'word' } });
+  fireEvent.click(within(screen.getByRole('tree', { name: 'Search results' })).getByText('Sums'));
+  fireEvent.change(search, { target: { value: '' } });
+
+  expect(mounted.userSettings.read()).toBe(before);
+  expect(row('Sums').getAttribute('aria-expanded')).toBe('false');
+  expect(row('Moves').getAttribute('aria-expanded')).toBe('true');
+});
+
+test('typing more words keeps the found rows in place, so they do not appear again', async () => {
+  await mountEditor(emptyProject);
+  const search = screen.getByRole('searchbox', { name: 'Search blocks' });
+  fireEvent.change(search, { target: { value: 'w' } });
+  const sums = within(screen.getByRole('tree', { name: 'Search results' })).getByText('Sums');
+
+  fireEvent.change(search, { target: { value: 'wo' } });
+
+  expect(within(screen.getByRole('tree', { name: 'Search results' })).getByText('Sums')).toBe(sums);
+});
+
+test('a search that finds nothing says so', async () => {
+  await mountEditor(emptyProject);
+
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Search blocks' }), {
+    target: { value: 'zzz' },
+  });
+
+  expect(screen.getByText('No blocks match')).toBeTruthy();
 });
 
 test('a tap on a palette block adds it with its defaults as one edit step', async () => {
@@ -161,6 +231,19 @@ test('dragging a block out of the palette onto the workspace adds it there', asy
   expect(mounted.source.read().stacks).toEqual([expect.objectContaining({ x: 200, y: 150 })]);
 });
 
+test('a finger moving up over a palette block scrolls the list: no drag starts and no block is added', async () => {
+  const mounted = await mountEditor(emptyProject);
+  const pointer = { pointerId: 2, pointerType: 'touch', button: 0 };
+
+  fireEvent.pointerDown(row('step 0'), { ...pointer, clientX: 40, clientY: 300 });
+  fireEvent.pointerMove(window, { ...pointer, clientX: 42, clientY: 200 });
+  expect(mounted.editor.workspace.getState().drag).toBeUndefined();
+  fireEvent.pointerUp(window, { ...pointer, clientX: 42, clientY: 100 });
+  fireEvent.click(row('step 0'));
+
+  expect(Object.keys(mounted.source.read().blocks)).toHaveLength(0);
+});
+
 test('a drag that ends on its own palette block adds no block', async () => {
   const mounted = await mountEditor(emptyProject);
   const block = row('step 0');
@@ -187,4 +270,21 @@ test('a block dragged from its indented tree row lands where its drawing was gra
   fireEvent.pointerUp(window, { ...pointer, clientX: 200, clientY: 150 });
 
   expect(mounted.source.read().stacks).toEqual([expect.objectContaining({ x: 190, y: 140 })]);
+});
+
+test('Expand all opens every plugin and palette, and Collapse all closes them, remembered for this user', async () => {
+  const mounted = await mountEditor(emptyProject);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Expand all' }));
+  expect(row('Sums').getAttribute('aria-expanded')).toBe('true');
+  expect(shownBlocks()).toEqual(expect.arrayContaining(['repeat 4', 'word']));
+  expect(mounted.userSettings.read()['app.paletteTree']).toEqual([
+    'plugin:toy',
+    'palette:toy.moves',
+    'palette:toy.sums',
+  ]);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Collapse all' }));
+  expect(row('Toys').getAttribute('aria-expanded')).toBe('false');
+  expect(within(paletteTree()).getAllByRole('treeitem')).toHaveLength(1);
 });

@@ -37,6 +37,51 @@
   background: var(--ui-panel);
 }
 
+.rbs-search-empty {
+  margin: 8px 4px;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+/* Expand all and Collapse all are small quiet words at the tree's end edge, not loud buttons. */
+.rbs-tree-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+  margin-block: -4px 2px;
+}
+
+.rbs-tree-tools .rbs-tree-tool {
+  min-height: 28px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--rbs-radius-control);
+  background: transparent;
+  color: var(--ui-muted);
+  font: inherit;
+  font-size: var(--rbs-text-xs);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .rbs-tree-tool:hover {
+    background: var(--rbs-surface-hover);
+    color: var(--ui-text);
+  }
+}
+
+.rbs-tree-tool:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: -2px;
+}
+
+/* A finger still gets a 44 px target (08 §13.1). */
+@media (pointer: coarse) {
+  .rbs-tree-tools .rbs-tree-tool {
+    min-height: 44px;
+  }
+}
+
 /* The palette tree: plugins open to palettes, palettes open to blocks (08 §5). */
 .rbs-palette-tree,
 .rbs-palette-tree ul {
@@ -45,16 +90,29 @@
   list-style: none;
 }
 
-/* Rows show at once when a row opens, with a short fade. An opened palette jumps to the top
-   at once: a smooth scroll kept rows moving under the next tap, and never settled in Firefox. */
+/* Rows that appear unfold downwards as they fade in, with no bounce. Only what a row holds is
+   revealed: the row itself takes its full height and catches presses at once, so nothing moves or
+   slips under the next tap. An opened palette jumps to the top at once too: a smooth scroll kept
+   rows moving, and never settled in Firefox. */
 @media (prefers-reduced-motion: no-preference) {
-  .rbs-palette-tree [role='treeitem'] {
-    animation: rbs-rise var(--rbs-motion-fast) var(--rbs-ease-out);
+  .rbs-palette-tree [role='treeitem'] > * {
+    animation: rbs-unfold var(--rbs-motion-normal) var(--rbs-ease-out);
   }
 }
 
-/* A row scrolled to the top stops below the sticky search box, not under it. */
+@keyframes rbs-unfold {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+  }
+}
+
+/* A row scrolled to the top stops below the sticky search box and its plugin's sticky heading. */
 .rbs-palette-tree [role='treeitem'] {
+  scroll-margin-top: 92px;
+}
+
+.rbs-palette-tree [aria-level='1'] {
   scroll-margin-top: 60px;
 }
 
@@ -68,11 +126,29 @@
   padding-inline-start: 28px;
 }
 
+/* A quiet guide line runs down from the open palette's arrow, beside its blocks. Right to left the
+   block rows are mirrored (editor.css), so the line takes the physical left there, which the mirror
+   turns into the right. */
+.rbs-palette-tree [aria-level='3']::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 11px;
+  width: 1px;
+  background: var(--ui-border);
+}
+
+[dir='rtl'] .rbs-palette-tree [aria-level='3']::before {
+  inset-inline-start: auto;
+  inset-inline-end: 11px;
+}
+
 .rbs-tree-row {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
+  min-height: 40px;
+  min-width: 0;
   padding-inline: 4px 8px;
   border-radius: var(--rbs-radius-control);
   font-size: var(--rbs-text-md);
@@ -80,6 +156,15 @@
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
+}
+
+/* A long name ends in "…" on one line, so every row keeps the same height in a narrow bar. */
+.rbs-tree-words {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 @media (hover: hover) {
@@ -94,9 +179,14 @@
   font-weight: var(--rbs-weight-strong);
 }
 
-/* A plugin's row is a light section heading over its palettes: small muted capitals, a hairline above. */
+/* A plugin's row is a light section heading over its palettes: small muted capitals, a hairline above.
+   It stays at the top, under the search box, while its palettes scroll under it. */
 .rbs-tree-row[aria-level='1'] {
+  position: sticky;
+  top: 54px;
+  z-index: 1;
   min-height: 32px;
+  background: var(--ui-panel);
   color: var(--ui-muted);
   font-size: 11px;
   font-weight: var(--rbs-weight-strong);
@@ -112,7 +202,7 @@
 }
 
 .rbs-tree-row[aria-level='1']:hover {
-  background: transparent;
+  background: var(--ui-panel);
   color: var(--ui-text);
 }
 
@@ -123,12 +213,13 @@
 
 /* A finger still gets a 44 px row (08 §13.1). */
 @media (pointer: coarse) {
+  .rbs-tree-row,
   .rbs-tree-row[aria-level='1'] {
     min-height: 44px;
   }
 }
 
-/* A small arrow: pointing along the line when closed, down when open. */
+/* A small arrow: pointing along the line when closed, down when open. It turns smoothly. */
 .rbs-tree-arrow {
   display: inline-block;
   flex: none;
@@ -138,6 +229,12 @@
   border: solid color-mix(in srgb, currentColor 70%, transparent);
   border-width: 0 1.5px 1.5px 0;
   transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-tree-arrow {
+    transition: transform var(--rbs-motion-normal) var(--rbs-ease-out);
+  }
 }
 
 [dir='rtl'] .rbs-tree-arrow {

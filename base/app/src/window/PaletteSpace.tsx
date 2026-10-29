@@ -3,25 +3,29 @@ import type { ReactNode } from 'react';
 import type { FindText } from '../find-text';
 import { Icon } from './icons';
 import { useLayoutSize } from './layout-size';
-import { paletteWidth, WIDTH_SETTING } from './palette-width';
+import { CLOSED_SETTING, togglePaletteBar } from './palette-bar-shown';
+import { paletteWidth, WIDTH_SETTINGS } from './palette-width';
+import type { BarLayout } from './palette-width';
 import { PaletteResizer } from './PaletteResizer';
 import type { UserSettings } from './user-settings';
 
-// Whether the palette bar is folded away is kept per user, not in the project (09 §12).
-const CLOSED_SETTING = 'app.paletteBarClosed';
-
 type PaletteSpaceProps = { palettes: ReactNode; userSettings: UserSettings; findText: FindText };
 
-// The width shown: the drag's while one runs, else the stored width.
-function usePaletteWidth(userSettings: UserSettings, isTablet: boolean) {
+// The width shown: the drag's while one runs, else the width stored for this layout.
+function usePaletteWidth(userSettings: UserSettings, layout: BarLayout) {
   const values = useSyncExternalStore(userSettings.subscribe, userSettings.read);
   const [dragWidth, setDragWidth] = useState<number | undefined>(undefined);
-  const storedWidth = paletteWidth(values[WIDTH_SETTING], isTablet ? 'tablet' : 'desktop');
+  const storedWidth = paletteWidth(values[WIDTH_SETTINGS[layout]], layout);
   function store(width: number | null): void {
     setDragWidth(undefined);
-    void userSettings.change(WIDTH_SETTING, width);
+    void userSettings.change(WIDTH_SETTINGS[layout], width);
   }
-  return { width: dragWidth ?? storedWidth, setDragWidth, store };
+  return {
+    width: dragWidth ?? storedWidth,
+    isDragging: dragWidth !== undefined,
+    setDragWidth,
+    store,
+  };
 }
 
 type FoldButtonProps = { isClosed: boolean; userSettings: UserSettings; findText: FindText };
@@ -34,47 +38,74 @@ function FoldButton({ isClosed, userSettings, findText }: FoldButtonProps): Reac
       aria-label={findText('window.palettesButton')}
       aria-expanded={!isClosed}
       data-tip={findText(isClosed ? 'window.showPalettes' : 'window.hidePalettes')}
-      onClick={() => void userSettings.change(CLOSED_SETTING, !isClosed)}
+      onClick={() => {
+        togglePaletteBar(userSettings);
+      }}
     >
       <Icon name={isClosed ? 'showPalettes' : 'hidePalettes'} />
     </button>
   );
 }
 
-/** The `palette.bar` space. A button folds it to a thin strip and back, and its end edge resizes it; on a phone it is the bottom bar's drawer instead (08 §13.2). */
+type BarProps = {
+  isPhone: boolean;
+  isClosed: boolean;
+  isDragging: boolean;
+  width: number;
+  label: string;
+  children: ReactNode;
+};
+
+// The bar itself. On a phone the drawer's CSS sizes it; elsewhere it is as wide as set, or 0 when hidden.
+function Bar({ isPhone, isClosed, isDragging, width, label, children }: BarProps): ReactNode {
+  const barWidth = isClosed ? 0 : width;
+  return (
+    <section
+      id="rbs-palette-bar"
+      className="rbs-palette-bar"
+      data-rbs-target="palette.bar"
+      aria-label={label}
+      // A hidden bar is not a space F6 can go to (09 §13.1).
+      data-space={isClosed ? undefined : ''}
+      data-closed={isClosed ? 'true' : undefined}
+      data-resizing={isDragging ? 'true' : undefined}
+      style={isPhone ? undefined : { width: barWidth }}
+      tabIndex={-1}
+    >
+      {children}
+    </section>
+  );
+}
+
+/** The `palette.bar` space. A button slides it fully away and back, and its end edge resizes it; on a phone it is the bottom bar's drawer instead (08 §13.2). */
 export function PaletteSpace({ palettes, userSettings, findText }: PaletteSpaceProps): ReactNode {
   const values = useSyncExternalStore(userSettings.subscribe, userSettings.read);
   const layout = useLayoutSize();
   const isPhone = layout === 'phone';
   const isClosed = !isPhone && values[CLOSED_SETTING] === true;
-  const { width, setDragWidth, store } = usePaletteWidth(userSettings, layout === 'tablet');
-  const canResize = !isPhone && !isClosed;
+  const barLayout = layout === 'tablet' ? 'tablet' : 'desktop';
+  const sizing = usePaletteWidth(userSettings, barLayout);
+  const label = findText('window.spaces.palettes');
   return (
     <>
-      <section
-        id="rbs-palette-bar"
-        className="rbs-palette-bar"
-        data-rbs-target="palette.bar"
-        aria-label={findText('window.spaces.palettes')}
-        data-space
-        data-closed={isClosed ? 'true' : undefined}
-        style={canResize ? { width } : undefined}
-        tabIndex={-1}
-      >
+      <Bar {...sizing} isPhone={isPhone} isClosed={isClosed} label={label}>
         {!isPhone && (
           <FoldButton isClosed={isClosed} userSettings={userSettings} findText={findText} />
         )}
-        {palettes}
-      </section>
-      {canResize && (
+        <div className="rbs-palette-slide" style={isClosed ? { width: sizing.width } : undefined}>
+          {palettes}
+        </div>
+      </Bar>
+      {!isPhone && !isClosed && (
         <PaletteResizer
-          width={width}
+          width={sizing.width}
+          layout={barLayout}
           label={findText('window.paletteWidth')}
-          onResize={setDragWidth}
-          onResizeEnd={store}
+          onResize={sizing.setDragWidth}
+          onResizeEnd={sizing.store}
           // No stored width: the bar goes back to its starting width.
           onReset={() => {
-            store(null);
+            sizing.store(null);
           }}
         />
       )}

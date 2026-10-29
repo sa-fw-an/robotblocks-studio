@@ -310,6 +310,7 @@
           "keys": "F6, Shift F6",
           "action": "الانتقال إلى الجزء التالي أو السابق من النافذة"
         },
+        "paletteBar": { "keys": "Ctrl/Cmd B", "action": "إخفاء اللوحات أو إظهارها" },
         "help": {
           "keys": "?",
           "action": "مساعدة الكتلة المحددة"
@@ -434,6 +435,9 @@
     "palettes": "اللوحات",
     "search": "ابحث عن كتل",
     "searchResults": "نتائج البحث",
+    "expandAll": "توسيع الكل",
+    "collapseAll": "طي الكل",
+    "noResults": "لا توجد كتل مطابقة",
     "yes": "نعم",
     "no": "لا",
     "file": "ملف",
