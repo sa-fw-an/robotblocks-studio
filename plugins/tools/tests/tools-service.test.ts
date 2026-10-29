@@ -1,5 +1,6 @@
 import type { Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { freeActionName } from '../action-name';
 import { addStackStep } from '../new-stack';
 import { listSetup } from '../setup-blocks';
 
@@ -65,4 +66,13 @@ test('a written stack is one edit step: its blocks with fresh ids, then the stac
     ],
     focus: ['tool2'],
   });
+});
+
+test('a saved action takes the word, or the word with the first free number', () => {
+  const project = makeProject();
+  project.blocks.a1 = { name: 'logic.action', slots: { name: 'Stair' } };
+  project.blocks.a2 = { name: 'logic.action', slots: { name: 'stair1' } };
+
+  expect(freeActionName(project, 'stair')).toBe('stair2');
+  expect(freeActionName(project, 'arpeggio')).toBe('arpeggio');
 });
