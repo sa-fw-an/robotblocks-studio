@@ -188,3 +188,20 @@ test('a block dragged from its indented tree row lands where its drawing was gra
 
   expect(mounted.source.read().stacks).toEqual([expect.objectContaining({ x: 190, y: 140 })]);
 });
+
+test('Expand all opens every plugin and palette, and Collapse all closes them, remembered for this user', async () => {
+  const mounted = await mountEditor(emptyProject);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Expand all' }));
+  expect(row('Sums').getAttribute('aria-expanded')).toBe('true');
+  expect(shownBlocks()).toEqual(expect.arrayContaining(['repeat 4', 'word']));
+  expect(mounted.userSettings.read()['app.paletteTree']).toEqual([
+    'plugin:toy',
+    'palette:toy.moves',
+    'palette:toy.sums',
+  ]);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Collapse all' }));
+  expect(row('Toys').getAttribute('aria-expanded')).toBe('false');
+  expect(within(paletteTree()).getAllByRole('treeitem')).toHaveLength(1);
+});

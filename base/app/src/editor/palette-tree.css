@@ -37,6 +37,45 @@
   background: var(--ui-panel);
 }
 
+/* Expand all and Collapse all are small quiet words at the tree's end edge, not loud buttons. */
+.rbs-tree-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+  margin-block: -4px 2px;
+}
+
+.rbs-tree-tool {
+  min-height: 28px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--rbs-radius-control);
+  background: transparent;
+  color: var(--ui-muted);
+  font: inherit;
+  font-size: var(--rbs-text-xs);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .rbs-tree-tool:hover {
+    background: var(--rbs-surface-hover);
+    color: var(--ui-text);
+  }
+}
+
+.rbs-tree-tool:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: -2px;
+}
+
+/* A finger still gets a 44 px target (08 §13.1). */
+@media (pointer: coarse) {
+  .rbs-tree-tool {
+    min-height: 44px;
+  }
+}
+
 /* The palette tree: plugins open to palettes, palettes open to blocks (08 §5). */
 .rbs-palette-tree,
 .rbs-palette-tree ul {

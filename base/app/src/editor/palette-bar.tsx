@@ -6,7 +6,9 @@ import { templateTextKey } from '../palette-list';
 import type { PaletteEntry, PaletteGroup } from '../palette-list';
 import type { UserSettings } from '../window/user-settings';
 import type { BlockEditor } from './block-editor';
+import { MY_BLOCKS_KEY } from './my-block-rows';
 import { readMyBlocks } from './my-blocks';
+import type { MyBlock } from './my-blocks';
 import { groupKey, isPaletteKey, paletteKey, PaletteTree, SearchResults } from './palette-tree';
 
 // Which rows of the palette tree are open is kept per user, not in the project (09 §12).
@@ -79,6 +81,12 @@ function useShowOpenedPalette(editor: BlockEditor) {
   };
 }
 
+// Every row that opens: each plugin, each palette, and My Blocks once there is one.
+function everyOpeningRow(groups: PaletteGroup[], myBlocks: readonly MyBlock[]): string[] {
+  const rows = groups.flatMap((group) => [groupKey(group), ...group.palettes.map(paletteKey)]);
+  return myBlocks.length === 0 ? rows : [...rows, MY_BLOCKS_KEY];
+}
+
 function useOpenRows(editor: BlockEditor, userSettings: UserSettings) {
   const values = useSyncExternalStore(userSettings.subscribe, userSettings.read);
   const openKeys = readOpenRows(values[OPEN_ROWS_SETTING], editor.palettes);
@@ -89,7 +97,39 @@ function useOpenRows(editor: BlockEditor, userSettings: UserSettings) {
     void userSettings.change(OPEN_ROWS_SETTING, isOpen ? [...others, key] : others);
     if (isOpen && isPaletteKey(key)) showOpenedPalette(key);
   }
-  return { openKeys, toggle, myBlocks };
+  function toggleAll(isOpen: boolean): void {
+    const rows = isOpen ? everyOpeningRow(editor.palettes, myBlocks) : [];
+    void userSettings.change(OPEN_ROWS_SETTING, rows);
+  }
+  return { openKeys, toggle, toggleAll, myBlocks };
+}
+
+type TreeToolsProps = { editor: BlockEditor; toggleAll: (isOpen: boolean) => void };
+
+// Two quiet buttons over the tree: open every row, or close every row.
+function TreeTools({ editor, toggleAll }: TreeToolsProps) {
+  return (
+    <div className="rbs-tree-tools">
+      <button
+        type="button"
+        className="rbs-tree-tool"
+        onClick={() => {
+          toggleAll(true);
+        }}
+      >
+        {editor.findText('editor.expandAll')}
+      </button>
+      <button
+        type="button"
+        className="rbs-tree-tool"
+        onClick={() => {
+          toggleAll(false);
+        }}
+      >
+        {editor.findText('editor.collapseAll')}
+      </button>
+    </div>
+  );
 }
 
 type PaletteBarProps = { editor: BlockEditor; userSettings: UserSettings };
@@ -97,7 +137,7 @@ type PaletteBarProps = { editor: BlockEditor; userSettings: UserSettings };
 /** The palette bar: search, then the palettes as a tree of plugins, palettes and blocks. Mount it in `palette.bar` (09 §3.3). */
 export function PaletteBar({ editor, userSettings }: PaletteBarProps) {
   const [query, setQuery] = useState('');
-  const { openKeys, toggle, myBlocks } = useOpenRows(editor, userSettings);
+  const { openKeys, toggle, toggleAll, myBlocks } = useOpenRows(editor, userSettings);
   const isSearching = query.trim() !== '';
   return (
     <nav
@@ -111,7 +151,10 @@ export function PaletteBar({ editor, userSettings }: PaletteBarProps) {
       {isSearching ? (
         <SearchResults editor={editor} entries={searchEntries(editor, query)} />
       ) : (
-        <PaletteTree editor={editor} openKeys={openKeys} toggle={toggle} myBlocks={myBlocks} />
+        <>
+          <TreeTools editor={editor} toggleAll={toggleAll} />
+          <PaletteTree editor={editor} openKeys={openKeys} toggle={toggle} myBlocks={myBlocks} />
+        </>
       )}
     </nav>
   );

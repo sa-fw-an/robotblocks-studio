@@ -362,6 +362,8 @@
     "palettes": "Palettes",
     "search": "Search blocks",
     "searchResults": "Search results",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
     "yes": "yes",
     "no": "no",
     "file": "file",
