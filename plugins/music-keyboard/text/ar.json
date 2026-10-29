@@ -17,6 +17,11 @@
   "hertzKey": "{hertz} هرتز",
   "recorded": "النوتات المسجّلة",
   "rest": "سكتة",
+  "noteLength": "مدة النوتة {number}",
+  "split": "تقسيم",
+  "splitNote": "تقسيم النوتة {number} إلى نصفين",
+  "delete": "حذف",
+  "deleteNote": "حذف النوتة {number}",
   "hint": "اعزف على المفاتيح لتسجيل النوتات. مفاتيح الحاسوب من A إلى ; ومن W إلى P تعزفها أيضًا.",
   "midi": {
     "ready": "توصيل MIDI",

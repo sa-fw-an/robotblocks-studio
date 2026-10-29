@@ -31,7 +31,7 @@ export function playKey(api: PluginApi, key: ToolKey): void {
 }
 
 /** The keys held now and every finished press. A key press plays and starts timing; letting go records it. */
-export function useRecorder(api: PluginApi, hearChange: (hasPresses: boolean) => void) {
+export function useRecorder(api: PluginApi, hearRecord: () => void) {
   const [presses, setPresses] = useState<Press[]>([]);
   const [heldKeys, setHeldKeys] = useState<ToolKey[]>([]);
   // When each held key was pressed, by its id.
@@ -53,11 +53,10 @@ export function useRecorder(api: PluginApi, hearChange: (hasPresses: boolean) =>
       const press = { key, start, end: performance.now() };
       // Several keys of a chord can be let go before the next screen update, so each adds to the newest list.
       setPresses((recorded) => [...recorded, press]);
-      hearChange(true);
+      hearRecord();
     },
-    clear: () => {
+    forget: () => {
       setPresses([]);
-      hearChange(false);
     },
   };
 }
