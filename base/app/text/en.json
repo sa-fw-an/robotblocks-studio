@@ -235,6 +235,7 @@
           "keys": "F6, Shift F6",
           "action": "Go to the next or previous part of the window"
         },
+        "paletteBar": { "keys": "Ctrl/Cmd B", "action": "Hide or show the palettes" },
         "help": { "keys": "?", "action": "Help for the focused block" },
         "upDown": { "keys": "↓, ↑", "action": "Next or previous block" },
         "inside": { "keys": "→", "action": "Go inside a block" },

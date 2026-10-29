@@ -1,6 +1,13 @@
 /** What a key press asks the window to do, from the base's reserved shortcuts (09 §7.1). */
 export type WindowKeyAction =
-  'playOrStop' | 'play' | 'stop' | 'undo' | 'redo' | 'nextSpace' | 'previousSpace';
+  | 'playOrStop'
+  | 'play'
+  | 'stop'
+  | 'undo'
+  | 'redo'
+  | 'nextSpace'
+  | 'previousSpace'
+  | 'togglePalettes';
 
 /** The parts of a key press the window looks at. A browser `KeyboardEvent` has all of them. */
 export type KeyPress = Pick<
@@ -21,6 +28,7 @@ function findCommandAction(press: KeyPress): WindowKeyAction | undefined {
   if (key === 'enter') return 'play';
   if (key === 'z') return press.shiftKey ? 'redo' : 'undo';
   if (key === 'y' && press.ctrlKey) return 'redo';
+  if (key === 'b') return 'togglePalettes';
   return undefined;
 }
 

@@ -309,6 +309,7 @@
           "keys": "F6, Mayús F6",
           "action": "Ir a la parte siguiente o anterior de la ventana"
         },
+        "paletteBar": { "keys": "Ctrl/Cmd B", "action": "Ocultar o mostrar las paletas" },
         "help": {
           "keys": "?",
           "action": "Ayuda del bloque con el foco"
