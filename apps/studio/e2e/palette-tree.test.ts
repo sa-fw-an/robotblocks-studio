@@ -193,7 +193,10 @@ test.describe('laptop, 1280 × 800, the palette tree’s motion and headings', (
     await boxes.click();
 
     const firstBlock = paletteTree(page).getByRole('treeitem', { name: /^set box/ });
-    await expect(firstBlock).toHaveCSS('animation-name', 'rbs-unfold');
+    await expect(firstBlock.locator('.rbs-palette-frame')).toHaveCSS(
+      'animation-name',
+      'rbs-unfold',
+    );
     await expect(boxes.locator('.rbs-tree-arrow')).toHaveCSS('transition-property', 'transform');
   });
 });

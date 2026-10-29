@@ -90,38 +90,25 @@
   list-style: none;
 }
 
-/* Rows that appear fade in. An opened palette jumps to the top at once: a smooth scroll kept rows
-   moving under the next tap, and never settled in Firefox. */
+/* Rows that appear unfold downwards as they fade in, with no bounce. Only what a row holds is
+   revealed: the row itself takes its full height and catches presses at once, so nothing moves or
+   slips under the next tap. An opened palette jumps to the top at once too: a smooth scroll kept
+   rows moving, and never settled in Firefox. */
 @media (prefers-reduced-motion: no-preference) {
-  .rbs-palette-tree [role='treeitem'] {
-    animation: rbs-rise var(--rbs-motion-fast) var(--rbs-ease-out);
-  }
-}
-
-/* Where the browser can grow a row from no height to its own, an opened palette's blocks unfold
-   downwards instead, with no bounce. Elsewhere they keep the fade. */
-@supports (interpolate-size: allow-keywords) {
-  @media (prefers-reduced-motion: no-preference) {
-    .rbs-palette-tree [role='treeitem'] {
-      interpolate-size: allow-keywords;
-      animation: rbs-unfold var(--rbs-motion-normal) var(--rbs-ease-out);
-    }
+  .rbs-palette-tree [role='treeitem'] > * {
+    animation: rbs-unfold var(--rbs-motion-normal) var(--rbs-ease-out);
   }
 }
 
 @keyframes rbs-unfold {
   from {
-    height: 0;
-    min-height: 0;
-    padding-block: 0;
+    clip-path: inset(0 0 100% 0);
     opacity: 0;
   }
 }
 
-/* A row scrolled to the top stops below the sticky search box and its plugin's sticky heading.
-   A row clips what it holds, so rows that unfold together never draw over each other. */
+/* A row scrolled to the top stops below the sticky search box and its plugin's sticky heading. */
 .rbs-palette-tree [role='treeitem'] {
-  overflow: clip;
   scroll-margin-top: 92px;
 }
 
