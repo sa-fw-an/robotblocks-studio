@@ -13,6 +13,8 @@ A click on a piece does what the mode says:
 
 **Play all**, or a ruler's own Play button, plays at the project's tempo (from music's `music.tempo` service) and goes round again, as v3 does, until **Stop**. Each ruler loops on its own length.
 
+The tool window keeps the rulers (`app.toolSaved.rhythm-maker.ruler`), so closing it and opening it again from the same tool block brings them back, as v3 keeps them in the block. Kept rulers are used only while the block's drums are the same; **Clear** goes back to the block's setup.
+
 Undo takes back the tool's own changes. Saving writes one edit step, so one undo in the workspace takes it all back:
 
 - **Save rhythms**: one action of `music.rhythm` blocks, merged from every ruler;
