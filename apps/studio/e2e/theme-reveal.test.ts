@@ -76,3 +76,30 @@ test('with reduced motion the theme changes at once, with no reveal', async ({ p
   expect(dark.background).not.toBe(light.background);
   expect(dark.isRevealing).toBe(false);
 });
+
+test('only the circle moves, and without its animation the new theme stays hidden', async ({
+  page,
+}) => {
+  await openLookSettings(page);
+
+  const sample = await page.evaluate(async () => {
+    [...document.querySelectorAll('label')].find((label) => label.textContent === 'Dark')?.click();
+    let reveal: Animation[] = [];
+    while (reveal.length === 0) {
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      reveal = document.getAnimations().filter((animation) => {
+        const effect = animation.effect;
+        return effect instanceof KeyframeEffect && effect.pseudoElement !== null;
+      });
+    }
+    const names = reveal.map((animation) =>
+      animation instanceof CSSAnimation ? animation.animationName : 'other',
+    );
+    for (const animation of reveal) animation.cancel();
+    const newTheme = getComputedStyle(document.documentElement, '::view-transition-new(root)');
+    return { names, clip: newTheme.clipPath };
+  });
+
+  expect(sample.names).toEqual(['rbs-reveal-grow']);
+  expect(sample.clip).toMatch(/^circle\(0px at /);
+});
