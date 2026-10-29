@@ -3,7 +3,10 @@ export type ShortcutGroup = { name: string; rows: readonly string[] };
 
 /** The app's one list of keyboard shortcuts, shown by Keyboard shortcuts in Settings › Project (09 §7.1, 08 §13.3). */
 export const SHORTCUT_GROUPS: readonly ShortcutGroup[] = [
-  { name: 'app', rows: ['playOrStop', 'play', 'escape', 'undo', 'redo', 'spaces', 'help'] },
+  {
+    name: 'app',
+    rows: ['playOrStop', 'play', 'escape', 'undo', 'redo', 'spaces', 'paletteBar', 'help'],
+  },
   {
     name: 'editor',
     rows: [

@@ -3,12 +3,10 @@ import type { ReactNode } from 'react';
 import type { FindText } from '../find-text';
 import { Icon } from './icons';
 import { useLayoutSize } from './layout-size';
+import { CLOSED_SETTING, togglePaletteBar } from './palette-bar-shown';
 import { paletteWidth, WIDTH_SETTING } from './palette-width';
 import { PaletteResizer } from './PaletteResizer';
 import type { UserSettings } from './user-settings';
-
-// Whether the palette bar is folded away is kept per user, not in the project (09 §12).
-const CLOSED_SETTING = 'app.paletteBarClosed';
 
 type PaletteSpaceProps = { palettes: ReactNode; userSettings: UserSettings; findText: FindText };
 
@@ -39,7 +37,9 @@ function FoldButton({ isClosed, userSettings, findText }: FoldButtonProps): Reac
       aria-label={findText('window.palettesButton')}
       aria-expanded={!isClosed}
       data-tip={findText(isClosed ? 'window.showPalettes' : 'window.hidePalettes')}
-      onClick={() => void userSettings.change(CLOSED_SETTING, !isClosed)}
+      onClick={() => {
+        togglePaletteBar(userSettings);
+      }}
     >
       <Icon name={isClosed ? 'showPalettes' : 'hidePalettes'} />
     </button>

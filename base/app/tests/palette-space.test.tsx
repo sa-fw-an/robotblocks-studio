@@ -124,3 +124,24 @@ test('a folded palette bar has no edge to drag', async () => {
 
   expect(screen.queryByRole('separator')).toBeNull();
 });
+
+test('Ctrl/Cmd B hides the palette bar and shows it again, and it is remembered for this user', async () => {
+  const { written } = await showWindow();
+
+  fireEvent.keyDown(document.body, { key: 'b', metaKey: true });
+  expect(paletteSpace().dataset.closed).toBe('true');
+  expect(written.at(-1)).toEqual(['app.paletteBarClosed', true]);
+
+  fireEvent.keyDown(document.body, { key: 'b', ctrlKey: true });
+  expect(paletteSpace().dataset.closed).toBeUndefined();
+});
+
+test('hiding the bar with the keys while focus is in it moves focus to its button', async () => {
+  await showWindow();
+  const button = within(paletteSpace()).getByRole('button', { name: 'Palettes' });
+  paletteSpace().focus();
+
+  fireEvent.keyDown(paletteSpace(), { key: 'b', ctrlKey: true });
+
+  expect(document.activeElement).toBe(button);
+});
