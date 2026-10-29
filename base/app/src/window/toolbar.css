@@ -103,9 +103,9 @@
   }
 }
 
-/* An icon's words show on hover and on keyboard focus (09 §11.2). */
-.rbs-icon-button[data-tip]:hover::after,
-.rbs-icon-button[data-tip]:focus-visible::after {
+/* An icon's words show on hover and on keyboard focus (09 §11.2). The tip is always there but hidden,
+   so it can grow out of its button and shrink back into it (motion.css). */
+.rbs-icon-button[data-tip]::after {
   content: attr(data-tip);
   position: absolute;
   top: calc(100% + 0.375rem);
@@ -120,6 +120,15 @@
   box-shadow: var(--rbs-shadow);
   pointer-events: none;
   z-index: 5;
+  opacity: 0;
+  visibility: hidden;
+  transform-origin: 50% 0;
+}
+
+.rbs-icon-button[data-tip]:hover::after,
+.rbs-icon-button[data-tip]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* The run controls are one tray: Play, Stop, Pause, Step and the speed switch. */

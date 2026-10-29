@@ -112,6 +112,26 @@ test('with reduced motion a closing menu leaves no copy', async ({ page }) => {
   expect(await page.locator('.is-closing').count()).toBe(0);
 });
 
+test("an icon's tip grows out of its button and fades back into it", async ({ page }) => {
+  await openApp(page);
+  const settings = page.getByRole('button', { name: 'Settings', exact: true });
+  const readTip = () =>
+    settings.evaluate((button) => {
+      const tip = getComputedStyle(button, '::after');
+      return { motion: tip.transitionProperty, origin: tip.transformOrigin, shown: tip.visibility };
+    });
+
+  await settings.hover();
+  await expect.poll(async () => (await readTip()).shown).toBe('visible');
+  const shown = await readTip();
+  await page.mouse.move(0, 0);
+
+  expect(shown.motion).toBe('opacity, scale, visibility');
+  // Grows from its top middle, the side that touches the button.
+  expect(shown.origin.split(' ')[1]).toBe('0px');
+  await expect.poll(async () => (await readTip()).shown).toBe('hidden');
+});
+
 test('no style makes a control jump: no pressed-state moves and no bouncy keyframes', async ({
   page,
 }) => {
