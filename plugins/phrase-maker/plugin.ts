@@ -6,6 +6,7 @@ export default {
   api: 1,
   title: 'phrase-maker.title',
   description: 'phrase-maker.description',
+  icon: 'grid',
   needs: ['tools', 'sound', 'music', 'logic'],
   optionalNeeds: ['drums'],
 } satisfies PluginInfo;

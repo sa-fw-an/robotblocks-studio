@@ -6,6 +6,7 @@ export default {
   api: 1,
   title: 'music.title',
   description: 'music.description',
+  icon: 'quaver',
   needs: ['sound'],
   optionalNeeds: ['stage'],
 } satisfies PluginInfo;

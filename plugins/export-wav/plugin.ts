@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'export-wav.title',
   description: 'export-wav.description',
+  icon: 'wave',
   needs: ['sound'],
 } satisfies PluginInfo;

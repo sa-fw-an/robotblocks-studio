@@ -2,6 +2,7 @@ import { useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
+import { EmptyState } from './EmptyState';
 import { SettingRow } from './SettingRow';
 import { nearbyTextKey, PROJECT_SECTION } from './setting-sections';
 import type { SettingEntry, SettingSection } from './setting-sections';
@@ -97,7 +98,9 @@ export function SettingsPage(props: SettingsPageProps): ReactNode {
           </button>
         )}
       </div>
-      {entries.length === 0 && <p>{findText('window.settings.noMatches')}</p>}
+      {entries.length === 0 && (
+        <EmptyState icon="settings" words={findText('window.settings.noMatches')} />
+      )}
       <SettingRows {...props} entries={entries} resetCount={resetCount} />
     </section>
   );

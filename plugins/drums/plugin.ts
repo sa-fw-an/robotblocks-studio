@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'drums.title',
   description: 'drums.description',
+  icon: 'cylinder',
   needs: ['sound', 'music'],
 } satisfies PluginInfo;

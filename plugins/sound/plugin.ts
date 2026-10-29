@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'sound.title',
   description: 'sound.description',
+  icon: 'speaker',
   needs: [],
 } satisfies PluginInfo;

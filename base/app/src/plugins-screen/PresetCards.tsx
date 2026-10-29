@@ -1,8 +1,9 @@
 import { useId } from 'react';
 import type { ReactNode } from 'react';
+import { Icon, isIconName } from '../window/icons';
 
 /** One preset card: the preset's id, and its title and one line about who it is for, in the current language (09 §5.1).
-    The welcome shows its icon, one of the base's icon names, when it has one. */
+    Its icon is one of the base's icon names; a preset from a file has none and shows the bookmark. */
 export type PresetCard = { id: string; title: string; about: string; icon?: string };
 
 type PresetCardsProps = {
@@ -29,8 +30,13 @@ export function PresetCards({ legend, presets, chosen, choose }: PresetCardsProp
               choose(preset.id);
             }}
           />
-          <span className="rbs-preset-title">{preset.title}</span>
-          <span className="rbs-preset-about">{preset.about}</span>
+          <span className="rbs-preset-icon">
+            <Icon name={isIconName(preset.icon) ? preset.icon : 'bookmark'} />
+          </span>
+          <span className="rbs-preset-card-words">
+            <span className="rbs-preset-title">{preset.title}</span>
+            <span className="rbs-preset-about">{preset.about}</span>
+          </span>
         </label>
       ))}
     </fieldset>

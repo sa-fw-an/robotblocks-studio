@@ -143,6 +143,7 @@ function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
         blocksPicture: props.blocksPicture,
         playerPage: props.playerPage,
       }}
+      plugins={kernel.plugins.map((plugin) => plugin.info)}
       openTool={(tool) => {
         props.toolStore.open(tool);
       }}

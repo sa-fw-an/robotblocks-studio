@@ -99,6 +99,25 @@ test('a press whose pointerup was lost does not block the next press', async () 
   expect(mounted.ranStacks).toEqual(['go']);
 });
 
+test('the empty trash says so under a trash icon', async () => {
+  await mountEditor(makeProject());
+
+  fireEvent.click(screen.getByRole('button', { name: 'Trash' }));
+
+  const empty = screen.getByText('The trash is empty.');
+  expect(empty.querySelector('svg.rbs-icon-trash')?.getAttribute('aria-hidden')).toBe('true');
+});
+
+test('a deleted stack in the trash has a Restore button with the undo icon', async () => {
+  await mountEditor(makeProject());
+
+  drag(block('repeat 4'), { x: 0, y: 0 }, { x: 920, y: 920 });
+  fireEvent.click(screen.getByRole('button', { name: 'Trash' }));
+
+  const restore = screen.getByRole('button', { name: 'Restore' });
+  expect(restore.querySelector('svg.rbs-icon-undo')).not.toBeNull();
+});
+
 test('blocks dropped on the trash are deleted, and Restore puts them back', async () => {
   const mounted = await mountEditor(makeProject());
 

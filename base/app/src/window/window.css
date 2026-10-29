@@ -41,6 +41,25 @@ body {
   white-space: nowrap;
 }
 
+/* An empty list says so in one muted line, under a large quiet icon. */
+.rbs-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 1.25rem 0.5rem;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  text-align: center;
+}
+
+.rbs-empty .rbs-icon {
+  width: 2rem;
+  height: 2rem;
+  stroke-width: 1.5;
+}
+
 /* Skip links show only when focused (09 §13.1). */
 .rbs-skip-links a {
   position: absolute;

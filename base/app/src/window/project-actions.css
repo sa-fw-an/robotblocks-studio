@@ -16,6 +16,9 @@
 
 .rbs-project-actions button {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   width: 100%;
   min-height: 3rem;
   padding-inline: 1rem 2.5rem;
@@ -24,6 +27,12 @@
   font-weight: 500;
   text-align: start;
   cursor: pointer;
+}
+
+/* Each row starts with a quiet icon, so the words lead. */
+.rbs-project-actions .rbs-icon {
+  flex: none;
+  color: var(--ui-muted);
 }
 
 .rbs-project-actions button::after {

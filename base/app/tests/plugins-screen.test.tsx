@@ -21,7 +21,7 @@ function makeInfo(name: string, needs: string[] = []): PluginInfo {
 }
 
 const CATALOG = [
-  makeInfo('paint'),
+  { ...makeInfo('paint'), icon: 'pen' },
   makeInfo('poems', ['speaker']),
   makeInfo('rhymes', ['poems']),
   makeInfo('speaker'),
@@ -37,7 +37,7 @@ const english = makeLanguageFiles(BASE_ENGLISH, pluginWords);
 const findText = makeFindText(english, english);
 
 const PRESETS = [
-  { id: 'small', title: 'Small', about: 'For first steps' },
+  { id: 'small', title: 'Small', about: 'For first steps', icon: 'blocks' },
   { id: 'big', title: 'Big', about: 'For everything' },
 ];
 
@@ -168,6 +168,30 @@ test('picking a preset card chooses that preset', () => {
   expect(calls.presets).toEqual(['big']);
 });
 
+test("each plugin row starts with its plugin's icon, or the plain plugin icon", () => {
+  showScreen([]);
+
+  const rows = screen.getAllByRole('listitem');
+
+  const icons = rows.map((row) => row.querySelector('svg.rbs-icon')?.getAttribute('class'));
+  expect(icons).toEqual([
+    'rbs-icon rbs-icon-pen',
+    'rbs-icon rbs-icon-puzzle',
+    'rbs-icon rbs-icon-puzzle',
+    'rbs-icon rbs-icon-puzzle',
+  ]);
+});
+
+test('each preset card shows its icon, and a preset without one shows the bookmark', () => {
+  showScreen([]);
+
+  const small = screen.getByRole('radio', { name: /Small/ }).closest('label');
+  const big = screen.getByRole('radio', { name: /Big/ }).closest('label');
+
+  expect(small?.querySelector('svg.rbs-icon-blocks')).not.toBeNull();
+  expect(big?.querySelector('svg.rbs-icon-bookmark')).not.toBeNull();
+});
+
 test('the search box shows only the plugins whose words match', () => {
   showScreen([]);
 
@@ -177,6 +201,15 @@ test('the search box shows only the plugins whose words match', () => {
 
   expect(screen.getAllByRole('switch')).toHaveLength(1);
   expect(pluginSwitch('Rhymes')).toBeTruthy();
+});
+
+test('a search that matches no plugin says so under the plugin icon', () => {
+  showScreen([]);
+
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'zzz' } });
+
+  const empty = screen.getByText('No plugins match your search.');
+  expect(empty.querySelector('svg.rbs-icon-puzzle')).not.toBeNull();
 });
 
 test('Reset to preset asks the App to clear the changes', () => {

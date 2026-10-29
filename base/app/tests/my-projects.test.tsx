@@ -46,6 +46,16 @@ test('each action button is named with the project it acts on', async () => {
   expect(screen.getByRole('button', { name: 'Delete Untitled' })).toBeDefined();
 });
 
+test('New project and Export all show their icons beside their words', async () => {
+  await showMyProjects();
+
+  const newProject = screen.getByRole('button', { name: 'New project' });
+  const exportAll = screen.getByRole('button', { name: 'Export all' });
+
+  expect(newProject.querySelector('svg.rbs-icon-newFile')).not.toBeNull();
+  expect(exportAll.querySelector('svg.rbs-icon-download')).not.toBeNull();
+});
+
 test('New project adds a project to the list', async () => {
   await showMyProjects();
 

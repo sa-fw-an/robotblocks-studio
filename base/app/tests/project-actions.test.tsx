@@ -35,6 +35,34 @@ test('there is no separate app menu: Settings opens on its Project section with 
   ]);
 });
 
+test('every project action starts with its own icon, hidden from screen readers', async () => {
+  await showWindow();
+
+  const rows = within(openSettings()).getAllByRole('listitem');
+
+  const icons = rows.map((row) => row.querySelector('button > svg.rbs-icon'));
+  expect(icons.map((icon) => icon?.getAttribute('class'))).toEqual([
+    'rbs-icon rbs-icon-newFile',
+    'rbs-icon rbs-icon-folder',
+    'rbs-icon rbs-icon-book',
+    'rbs-icon rbs-icon-download',
+    'rbs-icon rbs-icon-puzzle',
+    'rbs-icon rbs-icon-bookmark',
+    'rbs-icon rbs-icon-upload',
+    'rbs-icon rbs-icon-keyboard',
+  ]);
+  expect(icons.every((icon) => icon?.getAttribute('aria-hidden') === 'true')).toBe(true);
+});
+
+test("a plugin's Settings action shows the icon it names", async () => {
+  const action = { name: 'dive', label: 'sea.crab', icon: 'compass', act: () => undefined };
+  await showWindow({ contents: { ...SEA_WITH_PIECES, settingsActions: [action] } });
+
+  const button = within(openSettings()).getByRole('button', { name: 'Crab' });
+
+  expect(button.querySelector('svg.rbs-icon-compass')).not.toBeNull();
+});
+
 test("a plugin's Settings action closes Settings, then runs with the plugin's own api", async () => {
   const usedApis: PluginApi[] = [];
   const action = { name: 'dive', label: 'sea.crab', act: (api: PluginApi) => usedApis.push(api) };
