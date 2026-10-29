@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { MusicTempoService } from '../../music/services';
 import type { SoundService } from '../../sound/services';
 import { hitDrum, secondsOf, wholeNotesIn } from '../playback';
 import type { Ruler } from '../rulers';
@@ -29,10 +30,11 @@ function countIn(sound: SoundService, drum: string, seconds: number, timers: Tim
   }
 }
 
-/** v3's tap mode: a count-in on the piece's drum, then each tap on the piece is kept until it ends. */
-export function useTapping(sound: SoundService, onDone: TapsDone) {
+/** v3's tap mode: a count-in on the piece's drum at the project's tempo, then each tap on the piece is kept until it ends. */
+export function useTapping(sound: SoundService, tempo: MusicTempoService, onDone: TapsDone) {
   const [tapping, setTapping] = useState<Tapping | undefined>(undefined);
   const timers = useRef<Timer[]>([]);
+  // Each tap, in seconds after the listening started.
   const taps = useRef<number[]>([]);
   const listenedFrom = useRef(0);
 
@@ -47,7 +49,8 @@ export function useTapping(sound: SoundService, onDone: TapsDone) {
     const cell = ruler.cells[piece];
     if (cell === undefined || cell.isRest) return;
     cancel();
-    const seconds = secondsOf(cell.value);
+    const bpm = tempo.projectTempo();
+    const seconds = secondsOf(cell.value, bpm);
     setTapping({ ruler: rulerIndex, piece, isListening: false });
     countIn(sound, ruler.drum, seconds, timers.current);
     later(timers.current, seconds, () => {
@@ -56,13 +59,13 @@ export function useTapping(sound: SoundService, onDone: TapsDone) {
       setTapping({ ruler: rulerIndex, piece, isListening: true });
     });
     later(timers.current, seconds * 2, () => {
-      onDone(rulerIndex, piece, taps.current);
+      const wholeNotes = taps.current.map((tapSeconds) => wholeNotesIn(tapSeconds, bpm));
+      onDone(rulerIndex, piece, wholeNotes);
       cancel();
     });
   };
   const tap = (drum: string) => {
-    const seconds = (performance.now() - listenedFrom.current) / MILLISECONDS_PER_SECOND;
-    taps.current.push(wholeNotesIn(seconds));
+    taps.current.push((performance.now() - listenedFrom.current) / MILLISECONDS_PER_SECOND);
     hitDrum(sound, drum, TAP_HIT_SECONDS);
   };
   return { tapping, start, tap };

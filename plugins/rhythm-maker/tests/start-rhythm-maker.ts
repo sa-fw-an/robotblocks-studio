@@ -46,8 +46,17 @@ function makeFakeSound(asked: Asked): SoundService {
   };
 }
 
+// Music's stand-in gives only the project tempo, which the preview plays at.
+function musicAt(bpm: number): CatalogEntry {
+  return standIn('music', {
+    start: (api) => {
+      api.services.provide('music.tempo', { projectTempo: () => bpm });
+    },
+  });
+}
+
 /** Starts the Rhythm Maker with stand-ins for its needs, a project that only changes by `apply`, and a fake sound. */
-export async function startRhythmMaker(project: Project = makeProject()) {
+export async function startRhythmMaker(project: Project = makeProject(), bpm = 90) {
   const asked: Asked = { applied: [], hits: [], announced: [] };
   const base = makeBaseStandIns();
   base.findText = findEnglish;
@@ -70,7 +79,7 @@ export async function startRhythmMaker(project: Project = makeProject()) {
           api.services.provide('sound', sound);
         },
       }),
-      standIn('music'),
+      musicAt(bpm),
       standIn('drums'),
       standIn('logic'),
     ],

@@ -14,8 +14,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-async function showRhythmMaker() {
-  const started = await startRhythmMaker();
+async function showRhythmMaker(bpm?: number) {
+  const started = await startRhythmMaker(undefined, bpm);
   const unsavedWork: boolean[] = [];
   const toolWindow: ToolWindow = {
     openedFrom: undefined,
@@ -97,6 +97,20 @@ test('Play all plays every ruler from the start, rests stay silent, and the butt
 
   expect(asked.hits.map((hit) => hit.instrument)).toEqual(['drums.snare', 'drums.kick']);
   expect(screen.getByRole('button', { name: 'Play all' })).toBeTruthy();
+});
+
+test('the preview follows the project tempo: at 120 a whole note lasts 2 seconds', async () => {
+  const { asked } = await showRhythmMaker(120);
+  vi.useFakeTimers();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play snare' }));
+  act(() => {
+    vi.advanceTimersByTime(10);
+  });
+
+  expect(asked.hits).toEqual([
+    { channel: 'rhythm-maker', instrument: 'drums.snare', length: 2, volume: 50 },
+  ]);
 });
 
 test('Tap counts in four hits, then splits the piece where the taps fell', async () => {
