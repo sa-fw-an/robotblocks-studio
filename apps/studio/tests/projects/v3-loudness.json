@@ -1,0 +1,367 @@
+{
+  "format": 1,
+  "id": "p_v3loudness",
+  "title": "v3 loudness",
+  "created": "2026-10-29T00:00:00Z",
+  "modified": "2026-10-29T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    {
+      "name": "logic",
+      "version": 1
+    },
+    {
+      "name": "music",
+      "version": 1
+    }
+  ],
+  "settings": {
+    "music": {
+      "tempo": 60
+    }
+  },
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    {
+      "top": "s1",
+      "x": 20,
+      "y": 20
+    }
+  ],
+  "blocks": {
+    "s1": {
+      "name": "logic.start",
+      "inside": {
+        "do": "i0"
+      }
+    },
+    "i0": {
+      "name": "music.set-instrument",
+      "slots": {
+        "instrument": "sound.piano"
+      },
+      "inside": {
+        "do": "n0"
+      },
+      "next": "i1"
+    },
+    "n0": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "p0"
+      },
+      "next": "r0"
+    },
+    "p0": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "sol",
+          "octave": 4
+        }
+      }
+    },
+    "r0": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/2"
+      },
+      "inside": {
+        "do": "q0"
+      }
+    },
+    "q0": {
+      "name": "music.rest"
+    },
+    "i1": {
+      "name": "music.set-instrument",
+      "slots": {
+        "instrument": "sound.violin"
+      },
+      "inside": {
+        "do": "n1"
+      },
+      "next": "i2"
+    },
+    "n1": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "p1"
+      },
+      "next": "r1"
+    },
+    "p1": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "sol",
+          "octave": 4
+        }
+      }
+    },
+    "r1": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/2"
+      },
+      "inside": {
+        "do": "q1"
+      }
+    },
+    "q1": {
+      "name": "music.rest"
+    },
+    "i2": {
+      "name": "music.set-instrument",
+      "slots": {
+        "instrument": "sound.guitar"
+      },
+      "inside": {
+        "do": "n2"
+      },
+      "next": "i3"
+    },
+    "n2": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "p2"
+      },
+      "next": "r2"
+    },
+    "p2": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "sol",
+          "octave": 4
+        }
+      }
+    },
+    "r2": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/2"
+      },
+      "inside": {
+        "do": "q2"
+      }
+    },
+    "q2": {
+      "name": "music.rest"
+    },
+    "i3": {
+      "name": "music.set-instrument",
+      "slots": {
+        "instrument": "sound.flute"
+      },
+      "inside": {
+        "do": "n3"
+      },
+      "next": "i4"
+    },
+    "n3": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "p3"
+      },
+      "next": "r3"
+    },
+    "p3": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "sol",
+          "octave": 4
+        }
+      }
+    },
+    "r3": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/2"
+      },
+      "inside": {
+        "do": "q3"
+      }
+    },
+    "q3": {
+      "name": "music.rest"
+    },
+    "i4": {
+      "name": "music.set-instrument",
+      "slots": {
+        "instrument": "sound.electronic-synth"
+      },
+      "inside": {
+        "do": "n4"
+      },
+      "next": "i5"
+    },
+    "n4": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "p4"
+      },
+      "next": "r4"
+    },
+    "p4": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "sol",
+          "octave": 4
+        }
+      }
+    },
+    "r4": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/2"
+      },
+      "inside": {
+        "do": "q4"
+      }
+    },
+    "q4": {
+      "name": "music.rest"
+    },
+    "i5": {
+      "name": "music.set-instrument",
+      "slots": {
+        "instrument": "sound.sine"
+      },
+      "inside": {
+        "do": "n5"
+      },
+      "next": "i6"
+    },
+    "n5": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "p5"
+      },
+      "next": "r5"
+    },
+    "p5": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "sol",
+          "octave": 4
+        }
+      }
+    },
+    "r5": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/2"
+      },
+      "inside": {
+        "do": "q5"
+      }
+    },
+    "q5": {
+      "name": "music.rest"
+    },
+    "i6": {
+      "name": "music.set-instrument",
+      "slots": {
+        "instrument": "sound.square"
+      },
+      "inside": {
+        "do": "n6"
+      },
+      "next": "i7"
+    },
+    "n6": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "p6"
+      },
+      "next": "r6"
+    },
+    "p6": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "sol",
+          "octave": 4
+        }
+      }
+    },
+    "r6": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/2"
+      },
+      "inside": {
+        "do": "q6"
+      }
+    },
+    "q6": {
+      "name": "music.rest"
+    },
+    "i7": {
+      "name": "music.set-instrument",
+      "slots": {
+        "instrument": "sound.fm"
+      },
+      "inside": {
+        "do": "n7"
+      }
+    },
+    "n7": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "p7"
+      },
+      "next": "r7"
+    },
+    "p7": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "sol",
+          "octave": 4
+        }
+      }
+    },
+    "r7": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/2"
+      },
+      "inside": {
+        "do": "q7"
+      }
+    },
+    "q7": {
+      "name": "music.rest"
+    }
+  }
+}
