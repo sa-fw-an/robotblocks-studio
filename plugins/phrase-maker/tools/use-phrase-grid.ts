@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { downloadFile } from '@rbs/plugin-api';
 import type { BlockId, PluginApi, ToolWindow } from '@rbs/plugin-api';
+import type { MusicTempoService } from '../../music/services';
 import type { SoundService } from '../../sound/services';
 import { gridAsHtml } from '../export-grid';
 import { toggleCell } from '../grid';
@@ -16,12 +17,14 @@ function hasDrums(sound: SoundService): boolean {
   return sound.listInstruments().some((name) => name.startsWith('drums.'));
 }
 
+type Sounds = { sound: SoundService; tempo: MusicTempoService };
+
 // Marking a cell plays its sound, as in v3.
-function playIfMarked(sound: SoundService, grid: Grid, column: number, row: number): void {
+function playIfMarked(sounds: Sounds, grid: Grid, column: number, row: number): void {
   const found = grid.rows[row];
   const marked = grid.columns[column];
   if (found === undefined || marked === undefined || !marked.marked.includes(row)) return;
-  playRow(sound, found, secondsOf(marked.value));
+  playRow(sounds.sound, found, secondsOf(marked.value, sounds.tempo.projectTempo()));
 }
 
 // One click is one edit step, so one undo takes the whole phrase back (05 §4.3).
@@ -40,12 +43,13 @@ function exportGrid(api: PluginApi, grid: Grid): void {
 /** The Phrase Maker's state and actions: the grid, the picked row or column, the preview, saving and export. */
 export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const sound = api.services.get<SoundService>('sound');
+  const tempo = api.services.get<MusicTempoService>('music.tempo');
   const { openedFrom } = toolWindow;
   const [grid, setGrid] = useState(() =>
     readSetup(api.program.read(), openedFrom, hasDrums(sound)),
   );
   const [selection, setSelection] = useState<Selection>(undefined);
-  const preview = usePreview(sound);
+  const preview = usePreview(sound, tempo);
 
   // Told from the click itself, not an effect: the App hands over a new toolWindow each time it draws.
   const change = (next: Grid, nextSelection: Selection = selection) => {
@@ -56,7 +60,7 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   };
   const toggle = (column: number, row: number) => {
     const next = toggleCell(grid, column, row);
-    playIfMarked(sound, next, column, row);
+    playIfMarked({ sound, tempo }, next, column, row);
     change(next);
   };
   const save = () => {
