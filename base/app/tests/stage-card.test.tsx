@@ -35,13 +35,14 @@ function giveSizes(card: HTMLElement): void {
   Object.defineProperty(card, 'offsetHeight', { value: 200 });
 }
 
-test('the hide button folds the card into a Stage button that has focus', async () => {
+test('the hide button folds the card into its header bar, with focus on the show button', async () => {
   await showWindow();
 
   fireEvent.click(screen.getByRole('button', { name: 'Hide the stage' }));
 
-  const showButton = within(stageCard()).getByRole('button', { name: 'Stage' });
+  const showButton = within(stageCard()).getByRole('button', { name: 'Show the stage' });
   expect(document.activeElement).toBe(showButton);
+  expect(within(stageCard()).getByRole('heading', { name: 'Stage' })).toBeTruthy();
   expect(within(stageCard()).queryByRole('button', { name: 'Full screen' })).toBeNull();
 });
 
@@ -53,10 +54,10 @@ test('the piece stays on the page while the card is hidden, so its drawing is ke
   expect(stageCard().textContent).toContain('waves');
 });
 
-test('the Stage button brings the card back, with focus on the hide button', async () => {
+test('the show button brings the card back, with focus on the hide button', async () => {
   await showWindow({ stored: { 'app.stageCard.desktop': { mode: 'hidden' } } });
 
-  fireEvent.click(within(stageCard()).getByRole('button', { name: 'Stage' }));
+  fireEvent.click(within(stageCard()).getByRole('button', { name: 'Show the stage' }));
 
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Hide the stage' }));
 });

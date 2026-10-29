@@ -154,27 +154,14 @@
   background: var(--ui-panel);
 }
 
-/* Hidden, the card folds into a small Stage button in the workspace corner (09 §4.1). */
+/* Hidden, the card folds into its header bar in the workspace corner: the name and a show button (09 §4.1). */
 .rbs-stage-card[data-mode='hidden'] {
   width: auto;
   min-width: 0;
-  border: none;
-  background: transparent;
 }
 
-.rbs-stage-show {
-  min-height: var(--rbs-touch);
-  padding: 0 1rem;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  font-weight: var(--rbs-weight-strong);
-  box-shadow: var(--rbs-shadow);
-  cursor: pointer;
-}
-
-@media (hover: hover) {
-  .rbs-stage-show:hover {
-    border-color: var(--rbs-border-strong);
-  }
+.rbs-stage-card[data-mode='hidden'] .rbs-stage-header {
+  gap: 0.75rem;
+  border-block-end: none;
+  border-radius: calc(var(--rbs-radius-panel) - 1px);
 }
