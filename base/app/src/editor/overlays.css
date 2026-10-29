@@ -72,6 +72,9 @@
 }
 
 .rbs-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   min-height: 44px;
   padding: 0 12px;
   border: 0;
@@ -88,6 +91,12 @@
   .rbs-menu button:not(:disabled):hover {
     background: var(--rbs-surface-hover);
   }
+}
+
+/* Each item's icon is quiet, so its words lead. */
+.rbs-menu .rbs-icon {
+  flex: none;
+  color: var(--ui-muted);
 }
 
 .rbs-menu button:disabled {
