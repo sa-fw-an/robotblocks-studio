@@ -17,7 +17,7 @@ export default definePlugin({
     {
       name: 'meter',
       title: 'meter-tool.title',
-      icon: 'stairs',
+      icon: 'metronome',
       view: MeterView,
       minWidth: 320,
       minHeight: 260,
