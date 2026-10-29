@@ -28,6 +28,9 @@ export type VoiceRequest = {
   vibrato?: { depth: number; rateHz: number };
   effects?: SoundEffect[];
   glide?: { fromHz: number; seconds: number };
+  // The thread's last note on this synth was still fading out, so this one carries straight on
+  // from it, as v3's one synth per thread does when it plays its next note.
+  isFollowingOn?: boolean;
   pan?: number;
 };
 

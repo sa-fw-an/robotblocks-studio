@@ -223,6 +223,29 @@ test("the FM synth uses v3's settings: harmonicity 1, modulation index 10, squar
   ]);
 });
 
+function modulationAttackOf(synth: 'AMSynth' | 'FMSynth'): unknown {
+  const made = heard.calls.find((call) => call.startsWith(`new ${synth} `)) ?? '';
+  // Written by the stand-in above: the options the synth was made with, as JSON.
+  const [options] = JSON.parse(made.slice(`new ${synth} `.length)) as [
+    { modulationEnvelope: { attack: number } },
+  ];
+  return options.modulationEnvelope.attack;
+}
+
+test('a first AM or FM note swells its modulation in over 0.5 s, as in v3', () => {
+  startSynthVoice('am', NOTE, OUTPUT);
+  startSynthVoice('fm', NOTE, OUTPUT);
+
+  expect([modulationAttackOf('AMSynth'), modulationAttackOf('FMSynth')]).toEqual([0.5, 0.5]);
+});
+
+test('an AM or FM note that follows on starts its modulation full, so it never swells in again', () => {
+  startSynthVoice('am', { ...NOTE, isFollowingOn: true }, OUTPUT);
+  startSynthVoice('fm', { ...NOTE, isFollowingOn: true }, OUTPUT);
+
+  expect([modulationAttackOf('AMSynth'), modulationAttackOf('FMSynth')]).toEqual([0.001, 0.001]);
+});
+
 test("the simple synths use v3's quick envelope: 30 ms in and 30 ms out", () => {
   startSynthVoice('square', NOTE, OUTPUT);
 
