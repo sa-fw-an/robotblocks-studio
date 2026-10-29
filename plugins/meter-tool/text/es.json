@@ -1,6 +1,9 @@
 {
   "title": "Compás",
   "description": "Elige los pulsos de un compás y cuáles son fuertes, escúchalos y guárdalos como bloques.",
+  "templates": {
+    "meter": "compás"
+  },
   "meter": {
     "label": "compás",
     "help": "Haz clic para abrir la herramienta Compás. Pon dentro un bloque poner compás para empezar desde su compás."

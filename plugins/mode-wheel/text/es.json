@@ -1,6 +1,9 @@
 {
   "title": "Rueda de modos",
   "description": "Una rueda con los 12 pasos de la octava: crea tu propio modo, escúchalo y guárdalo como un bloque definir modo.",
+  "templates": {
+    "mode-wheel": "rueda de modos"
+  },
   "mode-wheel": {
     "label": "rueda de modos",
     "help": "Haz clic para abrir la rueda de modos. Pon dentro un bloque poner tonalidad para empezar desde su modo."

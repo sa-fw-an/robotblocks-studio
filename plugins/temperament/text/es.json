@@ -1,6 +1,9 @@
 {
   "title": "Temperamento",
   "description": "Mira y escucha cada paso de un sistema de afinación, con su razón y sus cents, y guárdalo como un bloque poner temperamento.",
+  "templates": {
+    "temperament": "temperamento"
+  },
   "temperament": {
     "label": "temperamento",
     "help": "Haz clic para abrir la herramienta Temperamento. Pon dentro un bloque poner temperamento para empezar desde su afinación."

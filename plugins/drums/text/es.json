@@ -4,6 +4,10 @@
   "palettes": {
     "drum": "Tambor"
   },
+  "templates": {
+    "set-drum": "poner tambor",
+    "note-drum": "nota con tambor"
+  },
   "errors": {
     "unknownDrum": "No hay ningún tambor, efecto de sonido ni ruido llamado '{name}'."
   },

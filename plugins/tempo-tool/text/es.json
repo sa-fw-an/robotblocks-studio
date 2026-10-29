@@ -1,6 +1,9 @@
 {
   "title": "Tempo",
   "description": "Metrónomos para escuchar, cambiar y marcar un tempo, y guardarlo como bloques poner tempo.",
+  "templates": {
+    "tempo": "tempo"
+  },
   "tempo": {
     "label": "tempo",
     "help": "Haz clic para abrir la herramienta Tempo. Muestra un metrónomo por cada bloque poner tempo o tempo general que tenga dentro."

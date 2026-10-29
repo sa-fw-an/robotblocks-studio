@@ -1,6 +1,9 @@
 {
   "title": "Pitch-Drum Matrix",
   "description": "Choose the drum each pitch plays, hear it, and keep it as blocks.",
+  "templates": {
+    "pitch-drum-matrix": "pitch-drum matrix"
+  },
   "pitch-drum-matrix": {
     "label": "pitch-drum matrix",
     "help": "Click to open the Pitch-Drum Matrix. The pitch blocks inside are its rows and the drum blocks its columns."

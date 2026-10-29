@@ -84,7 +84,8 @@ test('search finds blocks by label and by full name', async () => {
 
   fireEvent.change(search, { target: { value: 'rep' } });
   const results = screen.getByRole('tree', { name: 'Search results' });
-  expect(shownBlocks(results)).toEqual(['repeat 4']);
+  // The template built on repeat matches its top block's label too (04 §11.2).
+  expect(shownBlocks(results)).toEqual(['repeat 4', 'repeat a step: repeat 2, step 0']);
 
   fireEvent.change(search, { target: { value: 'toy.both' } });
   expect(shownBlocks(screen.getByRole('tree', { name: 'Search results' }))).toEqual(['and no no']);
@@ -100,6 +101,53 @@ test('a tap on a palette block adds it with its defaults as one edit step', asyn
   expect(added).toEqual([{ name: 'toy.repeat', slots: { times: 4 } }]);
   mounted.source.undo();
   expect(Object.keys(mounted.source.read().blocks)).toHaveLength(0);
+});
+
+test('search finds a template by its own words', async () => {
+  await mountEditor(emptyProject);
+
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Search blocks' }), {
+    target: { value: 'a step' },
+  });
+
+  const results = screen.getByRole('tree', { name: 'Search results' });
+  expect(shownBlocks(results)).toEqual(['repeat a step: repeat 2, step 0']);
+});
+
+test('a template sits right after its top block and shows its words over its stack', async () => {
+  await mountEditor(emptyProject);
+
+  const names = shownBlocks();
+  expect(names.indexOf('repeat a step: repeat 2, step 0')).toBe(names.indexOf('repeat 4') + 1);
+  expect(row('repeat a step').querySelector('.rbs-template-name')?.textContent).toBe(
+    'repeat a step',
+  );
+});
+
+test('a tap on a template adds its whole stack as one edit step, and one undo takes it all back', async () => {
+  const mounted = await mountEditor(emptyProject);
+
+  fireEvent.click(row('repeat a step'));
+
+  const blocks = Object.values(mounted.source.read().blocks);
+  expect(blocks.map((block) => block.name).toSorted()).toEqual(['toy.repeat', 'toy.step']);
+  expect(mounted.source.read().stacks).toHaveLength(1);
+  mounted.source.undo();
+  expect(Object.keys(mounted.source.read().blocks)).toHaveLength(0);
+});
+
+test('dragging a template out of the palette drops its whole stack there', async () => {
+  const mounted = await mountEditor(emptyProject);
+  const pointer = { pointerId: 2, pointerType: 'touch', button: 0 };
+
+  fireEvent.pointerDown(row('repeat a step'), { ...pointer, clientX: 0, clientY: 0 });
+  fireEvent.pointerMove(window, { ...pointer, clientX: 200, clientY: 150 });
+  fireEvent.pointerUp(window, { ...pointer, clientX: 200, clientY: 150 });
+
+  const project = mounted.source.read();
+  const top = project.blocks[project.stacks[0]?.top ?? ''];
+  expect(top).toMatchObject({ name: 'toy.repeat', slots: { times: 2 } });
+  expect(project.blocks[top?.inside?.do ?? '']?.name).toBe('toy.step');
 });
 
 test('dragging a block out of the palette onto the workspace adds it there', async () => {

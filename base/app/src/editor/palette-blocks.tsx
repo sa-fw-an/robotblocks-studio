@@ -1,7 +1,8 @@
 import { useMemo, useRef } from 'react';
-import type { KeyboardEvent, PointerEvent as ReactPointerEvent } from 'react';
+import type { KeyboardEvent, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 import { useStore } from 'zustand';
 import { useStartAdding } from '../access/access-hooks';
+import type { PaletteMoving } from '../access/edit-rules';
 import type { Spot } from '../spots';
 import type { BlockEditor } from './block-editor';
 import { BlockPicture } from './block-parts';
@@ -116,32 +117,34 @@ export function PaletteFrame({ layout, scale }: { layout: StackLayout; scale: nu
   );
 }
 
-// Enter adds the block at the focused spot, in keyboard move mode (08 §13.3 "P"); the key is then used up.
+// Enter adds the row at the focused spot, in keyboard move mode (08 §13.3 "P"); the key is then used up.
 function takeEnter(event: KeyboardEvent): boolean {
   if (event.key !== 'Enter') return false;
   event.preventDefault();
   return true;
 }
 
-type PaletteBlockProps = {
+/** Where a palette row sits in the tree, as each kind of row is given it. */
+export type PaletteRowPlace = {
   editor: BlockEditor;
-  fullName: string;
   // The row's own name in the tree; a block can sit in more than one palette.
   rowKey: string;
-  // How deep the block sits in the palette tree: 3 under a plugin and a palette, 1 in search results.
+  // How deep the row sits in the palette tree: 3 under a plugin and a palette, 1 in search results.
   level: number;
   // Only one row of the tree is in the Tab order at a time (08 §13.3).
   isTabStop: boolean;
 };
 
-/** One block in the palette tree. Tap adds it, drag takes it out, Enter adds it at the focused spot (08 §5, §13.3). */
-export function PaletteBlock(props: PaletteBlockProps) {
-  const { editor, fullName } = props;
+type PaletteRowProps = PaletteRowPlace & {
+  makeMoving: MakeMoving;
+  adding: PaletteMoving;
+  children: ReactNode;
+};
+
+/** One row in the palette tree, for a block or a template. Tap adds it, drag takes it out, Enter adds it at the focused spot (08 §5, §13.3). */
+export function PaletteRow(props: PaletteRowProps) {
   const startAdding = useStartAdding();
-  const press = usePaletteRowPress(editor, () => newBlocks(editor, fullName));
-  const layout = usePaletteLayout(editor, fullName);
-  const scale = useStore(editor.workspace, (state) => state.blockScale);
-  if (layout === undefined) return null;
+  const press = usePaletteRowPress(props.editor, props.makeMoving);
   return (
     <li
       role="treeitem"
@@ -151,11 +154,28 @@ export function PaletteBlock(props: PaletteBlockProps) {
       tabIndex={props.isTabStop ? 0 : -1}
       {...press}
       onKeyDown={(event) => {
-        if (takeEnter(event)) startAdding(fullName);
+        if (takeEnter(event)) startAdding(props.adding);
       }}
+    >
+      {props.children}
+    </li>
+  );
+}
+
+/** One block in the palette tree, drawn with its slots' defaults (08 §5). */
+export function PaletteBlock(props: PaletteRowPlace & { fullName: string }) {
+  const { editor, fullName } = props;
+  const layout = usePaletteLayout(editor, fullName);
+  const scale = useStore(editor.workspace, (state) => state.blockScale);
+  if (layout === undefined) return null;
+  return (
+    <PaletteRow
+      {...props}
+      makeMoving={() => newBlocks(editor, fullName)}
+      adding={{ kind: 'new', fullName }}
     >
       <PaletteFrame layout={layout} scale={scale} />
       <span className="rbs-palette-name">{paletteBlockName(layout)}</span>
-    </li>
+    </PaletteRow>
   );
 }

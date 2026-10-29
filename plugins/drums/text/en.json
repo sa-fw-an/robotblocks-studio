@@ -4,6 +4,10 @@
   "palettes": {
     "drum": "Drum"
   },
+  "templates": {
+    "set-drum": "set drum",
+    "note-drum": "note with drum"
+  },
   "errors": {
     "unknownDrum": "There's no drum, sound effect or noise called '{name}'."
   },

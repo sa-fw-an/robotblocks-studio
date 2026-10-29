@@ -1,6 +1,9 @@
 {
   "title": "Temperament",
   "description": "See and hear each step of a tuning system, with its ratio and cents, and keep it as a set temperament block.",
+  "templates": {
+    "temperament": "temperament"
+  },
   "temperament": {
     "label": "temperament",
     "help": "Click to open the Temperament tool. Put a set temperament block inside to start from its tuning."
