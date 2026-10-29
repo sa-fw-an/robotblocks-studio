@@ -101,6 +101,7 @@ function ShowButton({ label, show }: { label: string; show: () => void }): React
       aria-expanded={false}
       onClick={show}
     >
+      <Icon name="stage" />
       {label}
     </button>
   );
@@ -112,7 +113,14 @@ type StageTitleProps = Pick<StageHeaderProps, 'parts' | 'idStart' | 'isMovable' 
 
 // The title is the card's handle: with keyboard focus on it, arrow keys move the card (09 §4.1).
 function StageTitle({ label, parts, idStart, isMovable, moves }: StageTitleProps): ReactNode {
-  if (!isMovable) return <h2 className="rbs-stage-title">{label}</h2>;
+  if (!isMovable) {
+    return (
+      <h2 className="rbs-stage-title">
+        <Icon name="stage" />
+        {label}
+      </h2>
+    );
+  }
   return (
     <>
       <h2
@@ -121,6 +129,7 @@ function StageTitle({ label, parts, idStart, isMovable, moves }: StageTitleProps
         aria-describedby={`${idStart}-help`}
         onKeyDown={moves.moveByKey}
       >
+        <Icon name="stage" />
         {label}
       </h2>
       <span id={`${idStart}-help`} className="rbs-hidden">

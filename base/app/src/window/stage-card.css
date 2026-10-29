@@ -48,6 +48,13 @@
   cursor: grab;
 }
 
+.rbs-stage-title,
+.rbs-stage-show {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .rbs-stage-title {
   margin: 0;
   padding: 0.25rem;
@@ -168,6 +175,14 @@
   font-weight: var(--rbs-weight-strong);
   box-shadow: var(--rbs-shadow);
   cursor: pointer;
+}
+
+/* The card's own icon is small and quiet beside its name. */
+.rbs-stage-title .rbs-icon,
+.rbs-stage-show .rbs-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--ui-muted);
 }
 
 @media (hover: hover) {
