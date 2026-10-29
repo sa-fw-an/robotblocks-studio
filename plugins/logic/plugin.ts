@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'logic.title',
   description: 'logic.description',
+  icon: 'loop',
   needs: [],
 } satisfies PluginInfo;

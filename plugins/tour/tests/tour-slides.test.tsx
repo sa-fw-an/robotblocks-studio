@@ -121,6 +121,12 @@ test('"Take a tour" in Settings opens the slides again', async () => {
   expect(slidesWindow().textContent).toContain(english.slides.welcome.title);
 });
 
+test('"Take a tour" in Settings shows the compass, like the toolbar button', async () => {
+  const kernel = await showTourButton();
+
+  expect(kernel.registry.settingsActions.get('tour.start')?.icon).toBe('compass');
+});
+
 test('every slide has a title and words in English', () => {
   const slideWords: Record<string, { title: string; text: string } | undefined> = english.slides;
   for (const slide of SLIDES) {

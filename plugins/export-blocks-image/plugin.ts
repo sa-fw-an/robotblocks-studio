@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'export-blocks-image.title',
   description: 'export-blocks-image.description',
+  icon: 'blocks',
   needs: [],
 } satisfies PluginInfo;

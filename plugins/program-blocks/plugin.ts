@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'program-blocks.title',
   description: 'program-blocks.description',
+  icon: 'code',
   needs: ['logic'],
 } satisfies PluginInfo;

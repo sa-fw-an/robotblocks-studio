@@ -35,6 +35,23 @@ function giveSizes(card: HTMLElement): void {
   Object.defineProperty(card, 'offsetHeight', { value: 200 });
 }
 
+test("the stage card's title shows the stage icon before its name", async () => {
+  await showWindow();
+
+  const title = within(stageCard()).getByRole('heading', { name: 'Stage' });
+
+  expect(title.querySelector('svg.rbs-icon-stage')?.getAttribute('aria-hidden')).toBe('true');
+});
+
+test('the hidden card folds into a Stage button that keeps the stage icon', async () => {
+  await showWindow();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Hide the stage' }));
+
+  const showButton = within(stageCard()).getByRole('button', { name: 'Stage' });
+  expect(showButton.querySelector('svg.rbs-icon-stage')).not.toBeNull();
+});
+
 test('the hide button folds the card into a Stage button that has focus', async () => {
   await showWindow();
 

@@ -46,6 +46,7 @@ export function startSea(
     api: PLUGIN_API_VERSION,
     title: 'sea.title',
     description: 'sea.description',
+    icon: 'wave',
     needs: [],
   };
   return startPlugins({

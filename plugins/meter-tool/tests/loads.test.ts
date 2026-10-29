@@ -35,6 +35,12 @@ test('the plugin loads and starts with only its needs', async () => {
   expect(kernel.registry.tools.has('meter-tool.meter')).toBe(true);
 });
 
+test('the meter tool shows the metronome, like the meter palette', async () => {
+  const kernel = await startWithOnlyItsNeeds();
+
+  expect(kernel.registry.tools.get('meter-tool.meter')?.icon).toBe('metronome');
+});
+
 test('stopping the plugin leaves nothing behind', async () => {
   const kernel = await startWithOnlyItsNeeds();
 

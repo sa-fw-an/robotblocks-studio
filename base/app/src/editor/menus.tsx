@@ -6,17 +6,20 @@ import { useFocusReturn } from '../focus-return';
 import { useCloseOnPressOutside } from '../press-outside';
 import { copyToClipboard, deleteBlocks, duplicateBlocks, pasteClipboard } from './block-actions';
 import type { BlockEditor } from './block-editor';
+import { Icon } from '../window/icons';
+import type { IconName } from '../window/icons';
 import { fillWords } from '../window/language-files';
 import { isSlotHidden } from './block-form';
 import { goHome, screenToWorld } from './pan-zoom';
 import { makeTidyStep } from './tidy-up';
 
-type MenuItem = { words: string; act: () => void };
+type MenuItem = { words: string; icon: IconName; act: () => void };
 
 // What a menu item may depend on: the editor, and the block or the world point the menu is for.
 type MenuFor = { editor: BlockEditor; block: BlockId; world: Position };
 type MenuEntry = {
   words: string;
+  icon: IconName;
   isShown: (menu: MenuFor) => boolean;
   act: (menu: MenuFor) => void;
 };
@@ -62,12 +65,22 @@ function askMyBlockName({ editor, block }: MenuFor): void {
 
 // Items that don't apply are hidden, not greyed out, so the menu stays short (08 §10).
 const BLOCK_MENU: readonly MenuEntry[] = [
-  { words: 'editor.help', isShown: always, act: showHelp },
-  { words: 'editor.duplicate', isShown: always, act: duplicateWithBelow },
-  { words: 'editor.duplicateJustThis', isShown: hasBlockBelow, act: duplicateJustThis },
-  { words: 'editor.copy', isShown: isRealBlock, act: copy },
-  { words: 'editor.delete', isShown: always, act: deleteJustThis },
-  { words: 'editor.myBlocks.saveTitle', isShown: isRealBlock, act: askMyBlockName },
+  { words: 'editor.help', icon: 'help', isShown: always, act: showHelp },
+  { words: 'editor.duplicate', icon: 'duplicate', isShown: always, act: duplicateWithBelow },
+  {
+    words: 'editor.duplicateJustThis',
+    icon: 'duplicate',
+    isShown: hasBlockBelow,
+    act: duplicateJustThis,
+  },
+  { words: 'editor.copy', icon: 'copy', isShown: isRealBlock, act: copy },
+  { words: 'editor.delete', icon: 'trash', isShown: always, act: deleteJustThis },
+  {
+    words: 'editor.myBlocks.saveTitle',
+    icon: 'bookmark',
+    isShown: isRealBlock,
+    act: askMyBlockName,
+  },
 ];
 
 function hasClipboard({ editor }: MenuFor): boolean {
@@ -104,11 +117,11 @@ function redo({ editor }: MenuFor): void {
 }
 
 const WORKSPACE_MENU: readonly MenuEntry[] = [
-  { words: 'editor.paste', isShown: hasClipboard, act: paste },
-  { words: 'editor.tidyUp', isShown: always, act: tidyUp },
-  { words: 'editor.home', isShown: always, act: home },
-  { words: 'editor.undo', isShown: canUndo, act: undo },
-  { words: 'editor.redo', isShown: canRedo, act: redo },
+  { words: 'editor.paste', icon: 'paste', isShown: hasClipboard, act: paste },
+  { words: 'editor.tidyUp', icon: 'tidy', isShown: always, act: tidyUp },
+  { words: 'editor.home', icon: 'home', isShown: always, act: home },
+  { words: 'editor.undo', icon: 'undo', isShown: canUndo, act: undo },
+  { words: 'editor.redo', icon: 'redo', isShown: canRedo, act: redo },
 ];
 
 function moveFocus(event: KeyboardEvent<HTMLDivElement>): void {
@@ -152,6 +165,7 @@ function Menu(props: { label: string; at: Position; items: MenuItem[]; close: ()
             item.act();
           }}
         >
+          <Icon name={item.icon} />
           {item.words}
         </button>
       ))}
@@ -192,6 +206,7 @@ function listOptionalSlotItems(editor: BlockEditor, block: BlockId): MenuItem[] 
       const act = isHidden ? addOptionalSlot : removeOptionalSlot;
       return {
         words: fillWords(words, { slot: look.text.slots[slot] ?? slot }),
+        icon: isHidden ? 'plus' : 'minus',
         act: () => {
           act(editor, block, slot);
         },
@@ -214,6 +229,7 @@ export function OpenMenu(props: { editor: BlockEditor }) {
     .filter((entry) => entry.isShown(menuFor))
     .map((entry) => ({
       words: editor.findText(entry.words),
+      icon: entry.icon,
       act: () => {
         entry.act(menuFor);
       },

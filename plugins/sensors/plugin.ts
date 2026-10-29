@@ -6,6 +6,7 @@ export default {
   api: 1,
   title: 'sensors.title',
   description: 'sensors.description',
+  icon: 'cursor',
   needs: ['stage'],
   // A clicked turtle goes by its ensemble name when ensemble is on.
   optionalNeeds: ['ensemble'],

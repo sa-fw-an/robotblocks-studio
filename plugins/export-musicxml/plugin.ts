@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'export-musicxml.title',
   description: 'export-musicxml.description',
+  icon: 'code',
   needs: ['music', 'score'],
 } satisfies PluginInfo;

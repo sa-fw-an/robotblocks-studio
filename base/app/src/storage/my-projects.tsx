@@ -4,6 +4,8 @@ import type { OpenProblem } from '@rbs/program';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import { downloadFile } from '@rbs/plugin-api';
+import { EmptyState } from '../window/EmptyState';
+import { Icon } from '../window/icons';
 import type { ChooseForSameProject } from './project-files';
 import { ProjectRow } from './project-row';
 import type { ProjectStorage } from './project-storage';
@@ -59,7 +61,8 @@ function BackupButtons(props: {
   }
   return (
     <div>
-      <button type="button" onClick={() => void exportEverything()}>
+      <button type="button" className="rbs-with-icon" onClick={() => void exportEverything()}>
+        <Icon name="download" />
         {findText('storage.exportAll')}
       </button>
       <FileButton
@@ -79,7 +82,9 @@ function ProjectList(props: {
   openAndReport: (open: () => Promise<OpenProblem[]>) => Promise<void>;
 }) {
   const { storage, attempt } = props;
-  if (props.projects.length === 0) return <p>{props.findText('storage.noProjects')}</p>;
+  if (props.projects.length === 0) {
+    return <EmptyState icon="folder" words={props.findText('storage.noProjects')} />;
+  }
   return (
     <ul>
       {props.projects.map((project) => (
@@ -120,7 +125,8 @@ export function MyProjects(props: MyProjectsProps) {
   return (
     <section aria-labelledby={headingId}>
       <h2 id={headingId}>{findText('storage.myProjects')}</h2>
-      <button type="button" onClick={() => void startNewProject()}>
+      <button type="button" className="rbs-with-icon" onClick={() => void startNewProject()}>
+        <Icon name="newFile" />
         {findText('storage.newProject')}
       </button>
       <FileButton

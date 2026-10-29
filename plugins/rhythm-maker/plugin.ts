@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'rhythm-maker.title',
   description: 'rhythm-maker.description',
+  icon: 'ruler',
   needs: ['tools', 'sound', 'music', 'drums', 'logic'],
 } satisfies PluginInfo;

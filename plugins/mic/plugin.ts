@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'mic.title',
   description: 'mic.description',
+  icon: 'mic',
   needs: ['sound'],
 } satisfies PluginInfo;

@@ -3,12 +3,15 @@ import type { ReactNode } from 'react';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import { downloadFile } from '@rbs/plugin-api';
+import type { PluginInfo } from '@rbs/plugin-api';
+import { Icon, pluginIcon } from '../window/icons';
 import { fillWords } from '../window/language-files';
 import { exportProject } from './export-project';
 import type { ExportParts } from './export-project';
 
 type ExportListProps = {
   parts: ExportParts;
+  plugins: readonly PluginInfo[];
   findText: FindText;
   announcer: Pick<Announcer, 'announce'>;
 };
@@ -37,7 +40,7 @@ function useExport({ parts, findText, announcer }: ExportListProps) {
   return { isWorking, status, exportAs };
 }
 
-/** One button per file type the plugins can export. Picking one makes the file and downloads it (09 §7). */
+/** One button per file type the plugins can export, with its plugin's icon. Picking one makes the file and downloads it (09 §7). */
 export function ExportList(props: ExportListProps): ReactNode {
   const { isWorking, status, exportAs } = useExport(props);
   return (
@@ -46,6 +49,7 @@ export function ExportList(props: ExportListProps): ReactNode {
       <ul className="rbs-export-list">
         {[...props.parts.kernel.registry.exporters].map(([exporter, definition]) => {
           const name = props.findText(definition.label);
+          const plugin = props.plugins.find((info) => exporter.startsWith(`${info.name}.`));
           return (
             <li key={exporter}>
               <button
@@ -53,6 +57,7 @@ export function ExportList(props: ExportListProps): ReactNode {
                 disabled={isWorking}
                 onClick={() => void exportAs(exporter, name)}
               >
+                <Icon name={pluginIcon(plugin?.icon)} />
                 <span>{name}</span>
                 <span className="rbs-export-extension">{`.${definition.extension}`}</span>
               </button>
