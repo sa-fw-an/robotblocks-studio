@@ -53,6 +53,9 @@ const PROGRAM_RULES: Record<string, BlockRule> = {
 const TOOL_RULES: Record<string, BlockRule> = {
   matrix: { name: 'phrase-maker.phrase-maker', mouths: ['do'] },
   status: { name: 'status.status', mouths: ['do'] },
+  pitchstaircase: { name: 'pitch-staircase.pitch-staircase', mouths: ['do'] },
+  pitchslider: { name: 'pitch-slider.pitch-slider', mouths: ['do'] },
+  arpeggiomatrix: { name: 'arpeggio.arpeggio', slots: ['columns'], mouths: ['do'] },
 };
 
 /** The Step 6 plugins' v3 blocks that become ours by a plain rule, by v3 name. */
