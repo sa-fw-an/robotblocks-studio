@@ -104,6 +104,17 @@ async function checkEveryView(page: Page): Promise<void> {
   expect(await smallControls(page)).toEqual([]);
 }
 
+// One heading, file pickers drawn as the dialog's buttons, and a list with no bullets.
+async function expectMyProjectsStyled(myProjects: Locator): Promise<void> {
+  await expect(myProjects.getByRole('heading')).toHaveCount(1);
+  for (const picker of ['Open a file…', 'Import backup…']) {
+    const button = myProjects.locator('label', { hasText: picker });
+    await expect(button).toHaveCSS('border-radius', '8px');
+    expect((await roundedBox(button)).height).toBeGreaterThanOrEqual(44);
+  }
+  await expect(myProjects.getByRole('list')).toHaveCSS('list-style-type', 'none');
+}
+
 async function openMyProjectsAndSettings(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Settings', exact: true }).tap();
   expect(await sidewaysOverflow(page)).toBe(0);
@@ -114,6 +125,7 @@ async function openMyProjectsAndSettings(page: Page): Promise<void> {
   await expect(myProjects).toBeVisible();
   // It rises into place first, so the check waits for the rise to end.
   await expect.poll(() => roundedBox(myProjects)).toEqual({ x: 0, y: 0, ...page.viewportSize() });
+  await expectMyProjectsStyled(myProjects);
   expect(await sidewaysOverflow(page)).toBe(0);
   expect(await smallControls(page)).toEqual([]);
   await myProjects.getByRole('button', { name: 'Close' }).tap();

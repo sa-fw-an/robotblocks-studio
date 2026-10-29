@@ -47,8 +47,39 @@
   color: var(--ui-muted);
 }
 
-.rbs-dialog input[type='file'] {
+/* A file picker looks like the dialog's other buttons; its hidden input shows the focus ring on the button. */
+.rbs-file-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
   min-height: var(--rbs-touch);
+  margin: 0.125rem;
+  padding: 0 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rbs-file-button .rbs-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--ui-muted);
+}
+
+.rbs-file-button:has(input:focus-visible) {
+  outline: var(--rbs-focus-outline);
+  outline-offset: var(--rbs-focus-offset);
+}
+
+@media (hover: hover) {
+  .rbs-file-button:hover {
+    border-color: var(--rbs-border-strong);
+    background: var(--rbs-surface-sunken);
+  }
 }
 
 /* The header stays at the top while a long dialog scrolls under it. */

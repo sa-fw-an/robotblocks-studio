@@ -24,6 +24,7 @@ function RenameForm(props: {
   }
   return (
     <form
+      className="rbs-project-change"
       onSubmit={(event) => {
         event.preventDefault();
         props.onDone(title);
@@ -55,7 +56,11 @@ function RenameForm(props: {
 
 function DeleteQuestion(props: { findText: FindText; onDone: (isDeleting: boolean) => void }) {
   return (
-    <div role="group" aria-label={props.findText('storage.deleteQuestion')}>
+    <div
+      className="rbs-project-change"
+      role="group"
+      aria-label={props.findText('storage.deleteQuestion')}
+    >
       <p>{props.findText('storage.deleteQuestion')}</p>
       <button
         type="button"
@@ -101,7 +106,7 @@ function RowActions(props: {
 }) {
   const { titleId, findText, onMode } = props;
   return (
-    <span>
+    <span className="rbs-project-buttons">
       <ActionButton label={findText('storage.open')} titleId={titleId} onClick={props.onOpen} />
       <ActionButton
         label={findText('storage.rename')}
@@ -127,9 +132,13 @@ export function ProjectRow({ project, findText, onOpen, onRename, onDelete }: Pr
   const titleId = useId();
   const title = project.title === '' ? findText('storage.untitled') : project.title;
   return (
-    <li>
-      <span id={titleId}>{title}</span>{' '}
-      <time dateTime={project.modified}>{new Date(project.modified).toLocaleString()}</time>
+    <li className="rbs-project-row">
+      <span className="rbs-project-words">
+        <span id={titleId} className="rbs-project-title">
+          {title}
+        </span>{' '}
+        <time dateTime={project.modified}>{new Date(project.modified).toLocaleString()}</time>
+      </span>
       {mode === 'normal' && (
         <RowActions titleId={titleId} findText={findText} onOpen={onOpen} onMode={setMode} />
       )}

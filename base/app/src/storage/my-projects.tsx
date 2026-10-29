@@ -1,10 +1,10 @@
-import { useId } from 'react';
-import type { ChangeEvent } from 'react';
+import './my-projects.css';
 import type { OpenProblem } from '@rbs/program';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import { downloadFile } from '@rbs/plugin-api';
 import { EmptyState } from '../window/EmptyState';
+import { FileButton } from '../window/FileButton';
 import { Icon } from '../window/icons';
 import type { ChooseForSameProject } from './project-files';
 import { ProjectRow } from './project-row';
@@ -21,30 +21,8 @@ export type MyProjectsProps = {
   onOpened: (problems: OpenProblem[]) => void;
 };
 
-// Reads the picked file and clears the input, so picking the same file again still counts.
-async function readPickedFile(
-  event: ChangeEvent<HTMLInputElement>,
-): Promise<Uint8Array | undefined> {
-  const file = event.target.files?.[0];
-  event.target.value = '';
-  return file === undefined ? undefined : new Uint8Array(await file.arrayBuffer());
-}
-
-function FileButton(props: {
-  label: string;
-  accept: string;
-  onBytes: (bytes: Uint8Array) => Promise<void>;
-}) {
-  async function onChange(event: ChangeEvent<HTMLInputElement>): Promise<void> {
-    const bytes = await readPickedFile(event);
-    if (bytes !== undefined) await props.onBytes(bytes);
-  }
-  return (
-    <label>
-      {props.label}
-      <input type="file" accept={props.accept} onChange={(event) => void onChange(event)} />
-    </label>
-  );
+async function readBytes(file: File): Promise<Uint8Array> {
+  return new Uint8Array(await file.arrayBuffer());
 }
 
 type Attempt = (action: () => Promise<void>) => Promise<void>;
@@ -60,15 +38,20 @@ function BackupButtons(props: {
     downloadFile(findText('storage.backupFileName'), await storage.exportAll(), 'application/zip');
   }
   return (
-    <div>
+    <div className="rbs-my-projects-actions is-backup">
       <button type="button" className="rbs-with-icon" onClick={() => void exportEverything()}>
         <Icon name="download" />
         {findText('storage.exportAll')}
       </button>
       <FileButton
         label={findText('storage.importBackup')}
+        icon="upload"
         accept=".zip"
-        onBytes={(bytes) => props.attempt(() => storage.importBackup(bytes, props.choose))}
+        onFile={(file) =>
+          void props.attempt(async () => {
+            await storage.importBackup(await readBytes(file), props.choose);
+          })
+        }
       />
     </div>
   );
@@ -86,7 +69,7 @@ function ProjectList(props: {
     return <EmptyState icon="folder" words={props.findText('storage.noProjects')} />;
   }
   return (
-    <ul>
+    <ul className="rbs-project-list">
       {props.projects.map((project) => (
         <ProjectRow
           key={project.id}
@@ -121,20 +104,24 @@ export function MyProjects(props: MyProjectsProps) {
   const { storage, findText } = props;
   const { projects, pendingChoice, problemText, choose, attempt } = useMyProjects(props);
   const { openAndReport, startNewProject } = openingActions(props, attempt);
-  const headingId = useId();
+  // The dialog around it shows the title, so the area is named but has no second heading.
   return (
-    <section aria-labelledby={headingId}>
-      <h2 id={headingId}>{findText('storage.myProjects')}</h2>
-      <button type="button" className="rbs-with-icon" onClick={() => void startNewProject()}>
-        <Icon name="newFile" />
-        {findText('storage.newProject')}
-      </button>
-      <FileButton
-        label={findText('storage.openFile')}
-        accept=".rbs,.json"
-        onBytes={(bytes) => openAndReport(() => storage.openFromFile(bytes, choose))}
-      />
-      <p>{problemText}</p>
+    <section className="rbs-my-projects" aria-label={findText('storage.myProjects')}>
+      <div className="rbs-my-projects-actions">
+        <button type="button" className="rbs-with-icon" onClick={() => void startNewProject()}>
+          <Icon name="newFile" />
+          {findText('storage.newProject')}
+        </button>
+        <FileButton
+          label={findText('storage.openFile')}
+          icon="upload"
+          accept=".rbs,.json"
+          onFile={(file) =>
+            void openAndReport(async () => storage.openFromFile(await readBytes(file), choose))
+          }
+        />
+      </div>
+      {problemText !== '' && <p className="rbs-my-projects-problem">{problemText}</p>}
       <ProjectList
         projects={projects}
         findText={findText}
