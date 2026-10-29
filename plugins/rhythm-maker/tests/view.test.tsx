@@ -83,7 +83,7 @@ test('Save drum machine applies one edit step for every ruler, then the window h
   expect(asked.announced).toEqual(['Saved as blocks.']);
 });
 
-test('Play all plays every ruler from the start, rests stay silent, and the button turns back into Play all', async () => {
+test('Play all plays every ruler from the start and goes round again until Stop, rests staying silent', async () => {
   const { asked } = await showRhythmMaker();
   fireEvent.click(piece('kick, piece 1, 1'));
   fireEvent.click(screen.getByRole('radio', { name: 'Rest' }));
@@ -92,10 +92,15 @@ test('Play all plays every ruler from the start, rests stay silent, and the butt
 
   fireEvent.click(screen.getByRole('button', { name: 'Play all' }));
   act(() => {
+    vi.advanceTimersByTime(WHOLE_NOTE_MS * 1.5);
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+  act(() => {
     vi.advanceTimersByTime(WHOLE_NOTE_MS * 2);
   });
 
-  expect(asked.hits.map((hit) => hit.instrument)).toEqual(['drums.snare', 'drums.kick']);
+  const drums = asked.hits.map((hit) => hit.instrument);
+  expect(drums).toEqual(['drums.snare', 'drums.kick', 'drums.snare', 'drums.kick']);
   expect(screen.getByRole('button', { name: 'Play all' })).toBeTruthy();
 });
 
