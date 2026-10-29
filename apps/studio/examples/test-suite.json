@@ -77,7 +77,7 @@
     },
     "b190": { "name": "data.show-heap", "next": "b191" },
     "b191": { "name": "data.save-heap", "slots": { "file": "test-results.json" } },
-    "b0": { "name": "logic.start", "inside": { "do": "b677" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b677" }, "collapsed": true },
     "b12": { "name": "logic.input", "slots": { "number": 1 } },
     "b6": { "name": "turtle.x" },
     "b23": {
@@ -111,7 +111,12 @@
       "slots": { "test": { "block": "b19" } },
       "inside": { "then": "b46", "else": "b47" }
     },
-    "b9": { "name": "logic.action", "slots": { "name": "test xyh" }, "inside": { "do": "b18" } },
+    "b9": {
+      "name": "logic.action",
+      "slots": { "name": "test xyh" },
+      "inside": { "do": "b18" },
+      "collapsed": true
+    },
     "b77": { "name": "drums.play-drum", "slots": { "drum": "clap" }, "next": "b24" },
     "b26": { "name": "logic.get", "slots": { "name": "box1" } },
     "b31": {
@@ -130,7 +135,12 @@
     "b180": { "name": "logic.plus", "slots": { "left": "Test ", "right": { "block": "b182" } } },
     "b176": { "name": "data.push", "slots": { "value": { "block": "b180" } }, "next": "b30" },
     "b30": { "name": "logic.change-by", "slots": { "name": "box1", "by": 1 } },
-    "b38": { "name": "logic.action", "slots": { "name": "passed" }, "inside": { "do": "b63" } },
+    "b38": {
+      "name": "logic.action",
+      "slots": { "name": "passed" },
+      "inside": { "do": "b63" },
+      "collapsed": true
+    },
     "b75": { "name": "drums.play-drum", "slots": { "drum": "gong" }, "next": "b33" },
     "b35": { "name": "logic.get", "slots": { "name": "box1" } },
     "b36": {
@@ -149,7 +159,12 @@
     "b183": { "name": "logic.plus", "slots": { "left": "Test ", "right": { "block": "b184" } } },
     "b177": { "name": "data.push", "slots": { "value": { "block": "b183" } }, "next": "b44" },
     "b44": { "name": "logic.change-by", "slots": { "name": "box1", "by": 1 } },
-    "b41": { "name": "logic.action", "slots": { "name": "failed" }, "inside": { "do": "b69" } },
+    "b41": {
+      "name": "logic.action",
+      "slots": { "name": "failed" },
+      "inside": { "do": "b69" },
+      "collapsed": true
+    },
     "b104": { "name": "logic.input", "slots": { "number": 1 } },
     "b106": { "name": "logic.input", "slots": { "number": 2 } },
     "b103": {
@@ -166,7 +181,8 @@
     "b99": {
       "name": "logic.action",
       "slots": { "name": "compare test" },
-      "inside": { "do": "b102" }
+      "inside": { "do": "b102" },
+      "collapsed": true
     },
     "b53": {
       "name": "logic.print",
@@ -209,7 +225,8 @@
     "b113": {
       "name": "logic.action",
       "slots": { "name": "Graphics Palette Tests Beginner" },
-      "inside": { "do": "b53" }
+      "inside": { "do": "b53" },
+      "collapsed": true
     },
     "b139": {
       "name": "logic.print",
@@ -273,7 +290,8 @@
     "b117": {
       "name": "logic.action",
       "slots": { "name": "Maths Palette Tests Beginner" },
-      "inside": { "do": "b139" }
+      "inside": { "do": "b139" },
+      "collapsed": true
     },
     "b688": {
       "name": "logic.print",
@@ -482,7 +500,8 @@
     "b194": {
       "name": "logic.action",
       "slots": { "name": "Rhythm Palette Tests Beginner" },
-      "inside": { "do": "b688" }
+      "inside": { "do": "b688" },
+      "collapsed": true
     },
     "b438": {
       "name": "logic.print",
@@ -570,7 +589,8 @@
     "b347": {
       "name": "logic.action",
       "slots": { "name": "Rhythm Palette Tests Advanced" },
-      "inside": { "do": "b438" }
+      "inside": { "do": "b438" },
+      "collapsed": true
     },
     "b428": {
       "name": "logic.print",
@@ -606,14 +626,16 @@
     "b404": {
       "name": "logic.action",
       "slots": { "name": "Pitch Palette Tests Beginner" },
-      "inside": { "do": "b428" }
+      "inside": { "do": "b428" },
+      "collapsed": true
     },
     "b443": { "name": "music.rest" },
     "b373": { "name": "music.note", "slots": { "value": 1 }, "inside": { "do": "b443" } },
     "b494": {
       "name": "logic.action",
       "slots": { "name": "whole note" },
-      "inside": { "do": "b373" }
+      "inside": { "do": "b373" },
+      "collapsed": true
     },
     "b669": {
       "name": "logic.print",
@@ -718,7 +740,8 @@
     "b575": {
       "name": "logic.action",
       "slots": { "name": "Tone Palette Tests Beginner" },
-      "inside": { "do": "b669" }
+      "inside": { "do": "b669" },
+      "collapsed": true
     }
   }
 }

@@ -8,6 +8,8 @@ import type { BlockBox, SlotBox } from './layout-types';
 import { shortText } from './slot-text';
 
 const EMPTY_SLOT_FILL_PERCENT = 60;
+// The red badge sits on the block's top right corner, half over its edge.
+const HIDDEN_FAILURE_INSET = 12;
 
 /** Colours come only from the theme's CSS variables. A placeholder is grey (08 §4.1, §4.4). */
 export function outlineStyle(look: BlockLook | undefined, isRunning: boolean): CSSProperties {
@@ -142,6 +144,11 @@ export function BlockPicture(props: { box: BlockBox; isPreview?: boolean }) {
         <path d={box.outline} style={outlineStyle(box.look, false)} />
       </svg>
       <BlockWords box={box} />
+      {box.hidden === undefined ? null : (
+        <span className="rbs-hidden-count" style={hiddenCountPlace(box)}>
+          <HiddenCountWords box={box} />
+        </span>
+      )}
       {box.slots.map((slot) =>
         slot.plugged === undefined ? (
           <span
@@ -201,6 +208,32 @@ export function WarningBadge(props: WarningBadgeProps) {
       onClick={() => {
         props.actions.onWarningTap(props.box);
       }}
+    />
+  );
+}
+
+/** Where the "…3" badge sits on a collapsed block: just after its label (08 §4.4). */
+export function hiddenCountPlace(box: BlockBox): CSSProperties {
+  return { left: box.hidden?.left, width: box.hidden?.width, top: box.labelY - box.y };
+}
+
+/** The badge's words, drawn as a picture like the label: the block's own name says how many blocks are hidden (08 §14). */
+export function HiddenCountWords(props: { box: BlockBox }) {
+  return <span aria-hidden="true" data-words={props.box.hidden?.words} />;
+}
+
+type FailureBadgeProps = { id: string; box: BlockBox; words: string | undefined };
+
+/** A small red badge on a collapsed block that hides a failed block (08 §12). The block's description reads its words. */
+export function HiddenFailureBadge(props: FailureBadgeProps) {
+  if (props.words === undefined) return null;
+  return (
+    <span
+      id={props.id}
+      className="rbs-hidden-failure"
+      style={{ left: props.box.bodyWidth - HIDDEN_FAILURE_INSET }}
+      role="img"
+      aria-label={props.words}
     />
   );
 }

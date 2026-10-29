@@ -7,6 +7,8 @@ export type V3Block = {
   name: string;
   // The block's own value, like a number block's number or a named box's name.
   value: Plain | undefined;
+  // v3 writes `["action", { "collapsed": true }]` for a stack folded to its top block.
+  isCollapsed: boolean;
   x: number;
   y: number;
   // The block above or around it first, then its docks in v3's order.
@@ -39,13 +41,17 @@ function isConnections(value: Plain | undefined): value is (number | null)[] {
   return Array.isArray(value) && value.every((item) => item === null || typeof item === 'number');
 }
 
-function readNameAndValue(entry: Plain | undefined): [string, Plain | undefined] | undefined {
-  if (typeof entry === 'string') return [entry, undefined];
+type NameAndValue = { name: string; value: Plain | undefined; isCollapsed: boolean };
+
+function readNameAndValue(entry: Plain | undefined): NameAndValue | undefined {
+  if (typeof entry === 'string') return { name: entry, value: undefined, isCollapsed: false };
   if (!Array.isArray(entry) || typeof entry[0] !== 'string') return undefined;
   // Newer files write `["number", { "value": 4 }]`; older Turtle Blocks files write `["number", 4]`.
   const extra = entry[1];
-  const isObject = typeof extra === 'object' && extra !== null && !Array.isArray(extra);
-  return [entry[0], isObject ? extra.value : extra];
+  if (typeof extra !== 'object' || extra === null || Array.isArray(extra)) {
+    return { name: entry[0], value: extra, isCollapsed: false };
+  }
+  return { name: entry[0], value: extra.value, isCollapsed: extra.collapsed === true };
 }
 
 // A v3 file is outside data, so each entry is checked. Entries that aren't blocks are left out:
@@ -57,8 +63,7 @@ function readEntry(entry: Plain): V3Block | undefined {
   if (typeof id !== 'number' || nameAndValue === undefined || !isConnections(connections)) {
     return undefined;
   }
-  const [name, value] = nameAndValue;
-  return { id, name, value, x: Number(x), y: Number(y), connections };
+  return { id, ...nameAndValue, x: Number(x), y: Number(y), connections };
 }
 
 /** Reads the blocks of a v3 project file (a `.tb` file or an example page). */

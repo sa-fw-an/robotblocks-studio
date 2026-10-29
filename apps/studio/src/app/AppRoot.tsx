@@ -4,6 +4,7 @@ import {
   AccessProvider,
   AppWindow,
   BASE_ENGLISH,
+  HiddenProblemNotice,
   LiveRegions,
   PaletteBar,
   Workspace,
@@ -236,6 +237,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       openPlugins={props.openPlugins}
       saveStatus={<SaveStatusUnderTitle parts={parts} findText={findText} />}
       notices={<Notices parts={parts} findText={findText} />}
+      hiddenProblem={<HiddenProblemNotice editor={editor} />}
       palettes={<PaletteBar editor={editor} userSettings={parts.userSettings} />}
       workspace={<Workspace editor={editor} />}
       isDragging={props.isDragging}

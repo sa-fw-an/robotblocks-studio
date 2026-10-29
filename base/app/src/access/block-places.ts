@@ -53,7 +53,9 @@ function addInside(walk: Walk, id: BlockId, place: BlockPlace): void {
   const block = walk.project.blocks[id];
   if (block === undefined) return;
   const definition = walk.findBlock(block.name);
-  for (const mouth of listMouths(block, definition)) {
+  // The blocks in a collapsed block's mouths are not drawn, so the keyboard can't stand on them (08 §4.4).
+  const mouths = block.collapsed === true ? [] : listMouths(block, definition);
+  for (const mouth of mouths) {
     const first = block.inside?.[mouth];
     if (first === undefined) continue;
     const row = listChain(walk.project.blocks, first);

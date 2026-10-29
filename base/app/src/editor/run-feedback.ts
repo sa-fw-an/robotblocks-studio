@@ -4,6 +4,7 @@ import type { Kernel } from '@rbs/kernel';
 import type { BlockId, PlainObject, SentMessage, ThreadId } from '@rbs/plugin-api';
 import { createStore } from 'zustand/vanilla';
 import type { StoreApi } from 'zustand/vanilla';
+import type { BlockLook } from '../block-looks';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import { fillWords } from '../window/language-files';
@@ -38,6 +39,17 @@ export function failureWords(findText: FindText, failure: Failure): string {
   const pluginWords = findText(pluginKey);
   const words = pluginWords === pluginKey ? findText(`editor.errors.${failure.code}`) : pluginWords;
   return fillWords(words, failure.params);
+}
+
+/** A failure said as one sentence, naming the block: "Problem in play: …" (08 §12, §14). */
+export function failureSentence(
+  findText: FindText,
+  findLook: (fullName: string) => BlockLook | undefined,
+  failure: Failure,
+): string {
+  const block = findLook(failure.blockName)?.text.label ?? failure.blockName;
+  const problem = failureWords(findText, failure);
+  return fillWords(findText('access.failed'), { block, problem });
 }
 
 // Messages carry plain data, so the failure is read field by field (06 §13).
