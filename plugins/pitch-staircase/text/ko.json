@@ -1,0 +1,15 @@
+{
+  "title": "피치 계단",
+  "templates": {
+    "pitch-staircase": "피치 계단"
+  },
+  "pitch-staircase": {
+    "label": "피치 계단"
+  },
+  "playChord": "코드 연주",
+  "ratio": "비율",
+  "undo": "끄르다",
+  "clear": "분명한",
+  "play": "놀다",
+  "actionName": "계단"
+}

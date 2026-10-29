@@ -1,0 +1,15 @@
+{
+  "title": "音高の数列を作る",
+  "templates": {
+    "pitch-staircase": "音高の数列を作る"
+  },
+  "pitch-staircase": {
+    "label": "音高の数列を作る"
+  },
+  "playChord": "和音を再生する",
+  "ratio": "比率",
+  "undo": "１つもどす",
+  "clear": "もとにもどす",
+  "play": "実行",
+  "actionName": "階段"
+}
