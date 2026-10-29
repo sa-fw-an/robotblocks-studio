@@ -35,7 +35,7 @@ const ICON_PATHS = {
   ruler: 'M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4',
   keys: 'M3 5h18v14H3zM8 5v8M13 5v8M18 5v8M8 13v6M13 13v6M18 13v6',
   wheel: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4',
-  dial: 'M4 18a8 8 0 1 1 16 0M12 18l4-6',
+  dial: 'M3 16a9 9 0 1 1 18 0M12 16l4-5',
   wave: 'M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0',
   table: 'M3 5h18v14H3zM3 10h18M3 15h18M9 5v14',
   slider: 'M4 8h16M4 16h16M9 5v6M15 13v6',
@@ -47,8 +47,8 @@ const ICON_PATHS = {
   box: 'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',
   hash: 'M5 9h15M4 15h15M10 3 8 21M16 3l-2 18',
   toggle: 'M8 6h8a6 6 0 0 1 0 12H8A6 6 0 0 1 8 6zM16 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
-  puzzle: 'M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4z',
-  quaver: 'M11 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM11 18V3c2 2 6 3 6 7',
+  puzzle: 'M5 8h3.5a2.5 2.5 0 1 1 5 0H17v3.5a2.5 2.5 0 1 1 0 5V20H5z',
+  quaver: 'M12 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM12 18V3c2 2 6 3 6 7',
   metronome: 'M9 3h6l4 18H5zM12 17l4-9M6 15h12',
   rising: 'M4 20v-4M9 20v-8M14 20V8M19 20V4',
   sparkle:
@@ -66,6 +66,32 @@ const ICON_PATHS = {
   cursor: 'M5 3l14 7-6 2-2 6z',
   image: 'M3 5h18v14H3zM8.5 10.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM21 15l-5-5-11 9',
   camera: 'M3 7h4l2-3h6l2 3h4v13H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+  // Icons beside words in lists and menus: Settings, the block menu, the trash and the dialogs.
+  folder: 'M3 5h6l2 2.5h10V19H3z',
+  file: 'M14 3H6v18h12V7zM14 3v4h4',
+  newFile: 'M14 3H6v18h12V7zM14 3v4h4M12 11v6M9 14h6',
+  textFile: 'M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6',
+  scoreFile:
+    'M14 3H6v18h12V7zM14 3v4h4M11.5 17a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zM11.5 17v-6l3 1.5',
+  download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
+  upload: 'M12 15V4M7 9l5-5 5 5M5 20h14',
+  share: 'M12 14V3M8 7l4-4 4 4M8 10H5v10h14V10h-3',
+  bookmark: 'M6 3h12v18l-6-4.5L6 21z',
+  keyboard: 'M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M8 14h8',
+  eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  compass: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z',
+  globe:
+    'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9M12 3c-2.5 2.5-3.8 5.5-3.8 9s1.3 6.5 3.8 9',
+  help: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01',
+  copy: 'M9 9h11v11H9zM15 9V4H4v11h5',
+  duplicate: 'M9 9h11v11H9zM15 9V4H4v11h5M14.5 12v5M12 14.5h5',
+  paste: 'M9 3h6v3H9zM9 4.5H6V21h12V4.5h-3',
+  trash: 'M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13M10 11v5M14 11v5',
+  plus: 'M12 5v14M5 12h14',
+  minus: 'M5 12h14',
+  tidy: 'M4 6h10M4 12h16M4 18h12',
+  home: 'M4 11l8-7 8 7M6 9.5V20h12V9.5',
+  select: 'M4 4h3M10 4h4M17 4h3v3M20 10v4M20 17v3h-3M14 20h-4M7 20H4v-3M4 14v-4M4 7V4',
 };
 
 /** Whether a name is one of the window's icons, like the icon a tool names (03 §4.1). */
