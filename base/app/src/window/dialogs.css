@@ -38,6 +38,20 @@
   min-height: var(--rbs-touch);
 }
 
+/* The browser's own button in a file box looks like the dialog's other buttons, not a raw grey one. */
+.rbs-dialog input[type='file']::file-selector-button {
+  min-height: var(--rbs-touch);
+  margin-inline-end: 0.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
 /* The header stays at the top while a long dialog scrolls under it. */
 .rbs-dialog-header {
   position: sticky;
