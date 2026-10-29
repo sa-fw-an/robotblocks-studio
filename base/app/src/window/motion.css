@@ -35,6 +35,14 @@
     animation: rbs-appear var(--rbs-motion-normal) var(--rbs-ease-out) both;
   }
 
+  /* As it closes, a menu or a picker contracts back into what opened it. What contracts is a copy that
+     takes no presses, so focus and keys move on at once (popup-motion.ts). */
+  .rbs-menu.is-closing,
+  .rbs-picker-panel.is-closing:not(.is-sheet) {
+    animation: rbs-contract var(--rbs-motion-fast) var(--rbs-ease-in) both;
+    pointer-events: none;
+  }
+
   /* A page of Settings slides up into place when it is picked. */
   .rbs-settings-page {
     animation: rbs-reveal var(--rbs-motion-calm) var(--rbs-ease-out) both;
@@ -59,6 +67,13 @@
 
 @keyframes rbs-appear {
   from {
+    opacity: 0;
+    scale: var(--rbs-appear-scale);
+  }
+}
+
+@keyframes rbs-contract {
+  to {
     opacity: 0;
     scale: var(--rbs-appear-scale);
   }

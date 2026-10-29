@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import type { Locator } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { choosePalette, openApp, paletteBlocks, pickPreset, workspaceBlocks } from './app-page';
 import type { Point } from './app-page';
 
@@ -24,6 +24,15 @@ function readGrowth(popup: Locator) {
 function expectNear(actual: Point, expected: Point): void {
   expect(Math.abs(actual.x - expected.x)).toBeLessThan(1);
   expect(Math.abs(actual.y - expected.y)).toBeLessThan(1);
+}
+
+// Opens the workspace menu in an empty spot near the bottom of the window.
+async function openWorkspaceMenu(page: Page): Promise<void> {
+  await openApp(page);
+  await pickPreset(page, 'Skip');
+  const viewport = page.viewportSize() ?? { width: 0, height: 0 };
+  await page.mouse.click(viewport.width / 2, viewport.height - 120, { button: 'right' });
+  await expect(page.getByRole('menu')).toBeVisible();
 }
 
 test('a menu grows from the point it opened at, even when it flips to stay on screen', async ({
@@ -63,6 +72,44 @@ test("a picker grows from its slot's middle, kept on the picker's edge", async (
     x: onEdge(middle.x - box.left, box.width),
     y: onEdge(middle.y - box.top, box.height),
   });
+});
+
+test('a closing menu contracts as a copy that is then removed, and focus goes back at once', async ({
+  page,
+}) => {
+  await openWorkspaceMenu(page);
+
+  // Pressed and read in one go, one frame apart, so the 150 ms contraction is surely still running.
+  const justClosed = await page.evaluate(async () => {
+    const escape = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true });
+    document.activeElement?.dispatchEvent(escape);
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    const copy = document.querySelector('.rbs-menu.is-closing');
+    return {
+      isMenuOpen: document.querySelector('[role="menu"]') !== null,
+      isCopyHidden: copy?.getAttribute('aria-hidden') === 'true',
+      contraction: copy?.getAnimations()[0]?.playState,
+      isFocusInCopy: document.activeElement?.closest('.is-closing') != null,
+    };
+  });
+
+  expect(justClosed).toEqual({
+    isMenuOpen: false,
+    isCopyHidden: true,
+    contraction: 'running',
+    isFocusInCopy: false,
+  });
+  await expect(page.locator('.is-closing')).toHaveCount(0);
+});
+
+test('with reduced motion a closing menu leaves no copy', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openWorkspaceMenu(page);
+
+  await page.keyboard.press('Escape');
+
+  await expect(page.getByRole('menu')).toHaveCount(0);
+  expect(await page.locator('.is-closing').count()).toBe(0);
 });
 
 test('no style makes a control jump: no pressed-state moves and no bouncy keyframes', async ({
