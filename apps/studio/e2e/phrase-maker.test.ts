@@ -39,6 +39,21 @@ test('build a melody in Phrase Maker, save it, undo it, redo it, and play it (12
   await expect(tool.getByRole('button', { name: 'Play' })).toBeVisible();
 });
 
+test('with only the keyboard, the arrow keys move around the grid and Space marks a note', async ({
+  page,
+}) => {
+  const tool = await openTool(page, 'Phrase Maker');
+  await tool.getByRole('button', { name: 'ti 4, note 1' }).focus();
+
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Space');
+
+  const marked = tool.getByRole('button', { name: 'la 4, note 2' });
+  await expect(marked).toBeFocused();
+  await expect(marked).toHaveAttribute('aria-pressed', 'true');
+});
+
 for (const phone of PHONES) {
   test(`on an ${phone.name} phone the Phrase Maker is a sheet whose grid scrolls and saves`, async ({
     page,
