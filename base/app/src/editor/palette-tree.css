@@ -218,7 +218,8 @@
   letter-spacing: 0.01em;
 }
 
-/* Right to left the palette row is mirrored (editor.css), so a template's words are flipped back to read (08 §4.3). */
+/* Right to left the palette row is mirrored (editor.css), so these names are flipped back to read (08 §4.3). */
+[dir='rtl'] .rbs-my-block-name,
 [dir='rtl'] .rbs-template-name {
   transform: scaleX(-1);
 }
