@@ -29,8 +29,9 @@ async function showPhraseMaker(
   project: Project = makeProject(),
   hasDrums = true,
   openedFrom?: string,
+  bpm?: number,
 ) {
-  const started = await startPhraseMaker(project, hasDrums);
+  const started = await startPhraseMaker(project, hasDrums, bpm);
   const { toolWindow, unsavedWork } = makeToolWindow(openedFrom);
   render(<PhraseMakerView api={started.api} toolWindow={toolWindow} />);
   return { ...started, unsavedWork };
@@ -88,6 +89,22 @@ test('Play plays the marked cells column by column, drums as hits, and then turn
   });
 
   expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
+});
+
+test('Play follows the project tempo: at 120 a 1/4 note lasts half a second', async () => {
+  const { record } = await showPhraseMaker(makeProject(), true, undefined, 120);
+  fireEvent.click(cell('snare', 1));
+  record.hits.length = 0;
+  vi.useFakeTimers();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  act(() => {
+    vi.advanceTimersByTime(600);
+  });
+
+  expect(record.hits).toEqual([
+    { channel: 'phrase-maker', instrument: 'drums.snare', length: 0.5, volume: 50 },
+  ]);
 });
 
 test('picking a note value and Split in 3 turns it into a triplet', async () => {

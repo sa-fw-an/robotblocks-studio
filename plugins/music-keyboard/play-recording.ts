@@ -17,7 +17,7 @@ export function playRecording(
   const timers: ReturnType<typeof setTimeout>[] = [];
   for (const note of notes) {
     const playChord = () => {
-      for (const semitone of note.semitones) playKey(api, semitone);
+      for (const key of note.keys) playKey(api, key);
     };
     timers.push(setTimeout(playChord, startsAt));
     startsAt += note.sixteenths * sixteenthMilliseconds;

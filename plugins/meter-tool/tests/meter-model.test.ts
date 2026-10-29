@@ -44,6 +44,6 @@ test('the blocks are set-meter, then an on-strong-beat for each strong beat, as 
 });
 
 test('a quarter-note beat lasts two thirds of a second at 90 quarter notes a minute', () => {
-  expect(beatMilliseconds(4)).toBeCloseTo(666.67);
-  expect(beatMilliseconds(8)).toBeCloseTo(333.33);
+  expect(beatMilliseconds(4, 90)).toBeCloseTo(666.67);
+  expect(beatMilliseconds(8, 90)).toBeCloseTo(333.33);
 });

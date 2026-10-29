@@ -3,7 +3,7 @@ import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
 import type { EditStep, PlainValue, PluginContents, Project, ToolWindow } from '@rbs/plugin-api';
-import type { NoteBooking } from '../../sound/services';
+import type { HitBooking, NoteBooking } from '../../sound/services';
 import type { FoundBlock, NewBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
 import info from '../plugin';
@@ -15,6 +15,7 @@ export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
   played: Omit<NoteBooking, 'at'>[];
+  hits: Omit<HitBooking, 'at'>[];
   unsavedWork: boolean[];
 };
 
@@ -69,7 +70,7 @@ function fakeWindow(record: ToolRecord): ToolWindow {
   };
 }
 
-function startTool(setup: FoundBlock[], record: ToolRecord) {
+function startTool(setup: FoundBlock[], record: ToolRecord, bpm: number) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.program = {
@@ -77,14 +78,19 @@ function startTool(setup: FoundBlock[], record: ToolRecord) {
     read: () => PROJECT,
     apply: (step) => record.applied.push(step),
   };
-  const sound = { playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note) };
+  const sound = {
+    playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note),
+    hitNow: (hit: Omit<HitBooking, 'at'>) => record.hits.push(hit),
+  };
   return startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
       standIn('tools', (api) => {
         api.services.provide('tools', fakeTools(setup, record));
       }),
-      standIn('music'),
+      standIn('music', (api) => {
+        api.services.provide('music.tempo', { projectTempo: () => bpm });
+      }),
       standIn('sound', (api) => {
         api.services.provide('sound', sound);
       }),
@@ -97,10 +103,10 @@ function startTool(setup: FoundBlock[], record: ToolRecord) {
   });
 }
 
-/** Shows the Music Keyboard with only its needs as stand-ins, opened from a tool block holding `setup`. */
-export async function showKeyboard(setup: FoundBlock[] = []) {
-  const record: ToolRecord = { applied: [], written: [], played: [], unsavedWork: [] };
-  const kernel = await startTool(setup, record);
+/** Shows the Music Keyboard with only its needs as stand-ins, opened from a tool block holding `setup`, in a project at `bpm`. */
+export async function showKeyboard(setup: FoundBlock[] = [], bpm = 90) {
+  const record: ToolRecord = { applied: [], written: [], played: [], hits: [], unsavedWork: [] };
+  const kernel = await startTool(setup, record, bpm);
   render(<KeyboardView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />);
   return record;
 }

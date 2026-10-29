@@ -15,8 +15,9 @@ test('split a ruler in Rhythm Maker, play it, save it as a drum machine, and und
   await tool.getByRole('button', { name: 'snare, piece 1, 1' }).click();
   await expect(tool.getByRole('button', { name: 'snare, piece 2, 1/2' })).toBeVisible();
   await tool.getByRole('button', { name: 'Play all' }).click();
-  await expect(tool.getByRole('button', { name: 'Stop', exact: true })).toBeVisible();
-  await expect(tool.getByRole('button', { name: 'Play all' })).toBeVisible({ timeout: 10_000 });
+  await expect(tool.locator('[data-state="playing"]').first()).toBeVisible();
+  await tool.getByRole('button', { name: 'Stop', exact: true }).click();
+  await expect(tool.getByRole('button', { name: 'Play all' })).toBeVisible();
 
   await tool.getByRole('button', { name: 'Save drum machine' }).click();
   await expect(workspaceBlocks(page)).toHaveCount(blocksBefore + DRUM_MACHINE_BLOCKS);

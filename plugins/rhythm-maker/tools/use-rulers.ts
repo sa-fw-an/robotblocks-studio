@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { BlockId, EditStep, PluginApi, Position, Project, ToolWindow } from '@rbs/plugin-api';
 import { readRulers } from '../read-setup';
 import type { Ruler } from '../rulers';
+import { restoreRulers, rulersToSave } from '../saved-rulers';
 import { makeDrumMachineStep, makeRhythmsStep, placeFor } from '../write-blocks';
 import type { SaveWords } from '../write-blocks';
 
@@ -38,11 +39,24 @@ function saveRulers(
   api.announce('tool.saved');
 }
 
+// The window keeps the rulers shown, so closing and opening it again brings them back.
+function useKeptRulers(toolWindow: ToolWindow, setup: Ruler[]) {
+  const { openedFrom } = toolWindow;
+  const [state, setState] = useState<RulerState>(() => ({
+    rulers: restoreRulers(toolWindow.saved, openedFrom, setup),
+    history: [],
+  }));
+  useEffect(() => {
+    toolWindow.save(rulersToSave(openedFrom, state.rulers));
+  }, [state.rulers]);
+  return { state, setState };
+}
+
 /** The Rhythm Maker's rulers: changing one piece, undoing that, clearing, and saving as blocks. */
 export function useRulers(api: PluginApi, toolWindow: ToolWindow) {
   const { openedFrom } = toolWindow;
   const [setup] = useState(() => readRulers(api.program.read(), openedFrom));
-  const [state, setState] = useState<RulerState>({ rulers: setup, history: [] });
+  const { state, setState } = useKeptRulers(toolWindow, setup);
 
   // Told from the click itself, not an effect: the App hands over a new toolWindow each time it draws.
   const markUnsaved = (hasUnsavedWork: boolean) => {

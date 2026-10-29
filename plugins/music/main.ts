@@ -106,6 +106,7 @@ import fixedInstrumentBlock from './blocks/fixed-instrument';
 import colors from './colors';
 import memory from './memory';
 import { makeMusicService } from './music-service';
+import { makeTempoService } from './tempo-service';
 import { makeTuningService } from './tuning-service';
 import { MUSIC_SETTINGS } from './settings';
 import { MUSIC_TEMPLATES } from './templates';
@@ -240,5 +241,6 @@ export default definePlugin({
   start(api) {
     api.services.provide('music', makeMusicService(api));
     api.services.provide('music.tuning', makeTuningService(api));
+    api.services.provide('music.tempo', makeTempoService(api));
   },
 });
