@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import type { ToolWindow } from '@rbs/plugin-api';
+import type { PlainValue, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { RhythmMakerView } from '../tools/rhythm-maker-view';
 import { startRhythmMaker } from './start-rhythm-maker';
@@ -14,19 +14,20 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-async function showRhythmMaker(bpm?: number) {
+async function showRhythmMaker(bpm?: number, saved?: PlainValue) {
   const started = await startRhythmMaker(undefined, bpm);
   const unsavedWork: boolean[] = [];
+  const kept: PlainValue[] = [];
   const toolWindow: ToolWindow = {
     openedFrom: undefined,
     mode: 'floating',
-    saved: undefined,
-    save: () => undefined,
+    saved,
+    save: (value) => kept.push(value),
     setUnsavedWork: (hasUnsavedWork) => unsavedWork.push(hasUnsavedWork),
     close: () => undefined,
   };
   render(<RhythmMakerView api={started.api} toolWindow={toolWindow} />);
-  return { ...started, unsavedWork };
+  return { ...started, unsavedWork, kept };
 }
 
 function piece(name: string): HTMLElement {
@@ -52,6 +53,16 @@ test('in Split mode a click cuts a piece in 2, or in as many parts as the number
     'snare, piece 3, 1/6',
     'snare, piece 4, 1/6',
   ]);
+});
+
+test('the rulers are remembered: closing the window and opening it again brings them back', async () => {
+  const { kept } = await showRhythmMaker();
+  fireEvent.click(piece('snare, piece 1, 1'));
+  cleanup();
+
+  await showRhythmMaker(undefined, kept.at(-1));
+
+  expect(pieceNames()).toEqual(['snare, piece 1, 1/2', 'snare, piece 2, 1/2']);
 });
 
 test('Rest silences a piece, Join ties it to the next, and Undo takes each change back', async () => {
