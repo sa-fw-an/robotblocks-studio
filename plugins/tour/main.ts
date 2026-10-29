@@ -22,6 +22,7 @@ export default definePlugin({
     {
       name: 'start',
       label: 'tour.start',
+      icon: 'compass',
       act: (api) => {
         findTour(api).openSlides();
       },
