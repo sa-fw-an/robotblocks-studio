@@ -59,7 +59,7 @@
       "inside": { "do": "b131d" }
     },
     "b131d": { "name": "logic.do", "slots": { "name": "play all", "inputs": [] } },
-    "b0": { "name": "logic.start", "inside": { "do": "b2" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b2" }, "collapsed": true },
     "b29": { "name": "music.pitch-as", "slots": { "pitch": "do", "as": "hertz" } },
     "b41": { "name": "ensemble.name" },
     "b40": { "name": "logic.round-down", "slots": { "value": { "block": "b41" } } },
@@ -107,7 +107,12 @@
       "inside": { "do": "b22" }
     },
     "b119": { "name": "music.free-time", "inside": { "do": "b101" } },
-    "b34": { "name": "logic.action", "slots": { "name": "play" }, "inside": { "do": "b119" } },
+    "b34": {
+      "name": "logic.action",
+      "slots": { "name": "play" },
+      "inside": { "do": "b119" },
+      "collapsed": true
+    },
     "b56": {
       "name": "logic.print",
       "slots": { "value": "Choose how many equal divisions of the octave you would like." },
@@ -131,7 +136,12 @@
       "slots": { "left": "You are in a temperament system of ", "right": { "block": "b54" } }
     },
     "b48": { "name": "logic.print", "slots": { "value": { "block": "b52" } } },
-    "b58": { "name": "logic.action", "slots": { "name": "prompt" }, "inside": { "do": "b56" } },
+    "b58": {
+      "name": "logic.action",
+      "slots": { "name": "prompt" },
+      "inside": { "do": "b56" },
+      "collapsed": true
+    },
     "b79": { "name": "logic.get", "slots": { "name": "box2" } },
     "b9": { "name": "logic.divide", "slots": { "left": 360, "right": { "block": "b79" } } },
     "b6": {
@@ -140,7 +150,12 @@
       "next": "b20"
     },
     "b20": { "name": "logic.change-by", "slots": { "name": "box1", "by": 1 } },
-    "b69": { "name": "logic.action", "slots": { "name": "next" }, "inside": { "do": "b6" } },
+    "b69": {
+      "name": "logic.action",
+      "slots": { "name": "next" },
+      "inside": { "do": "b6" },
+      "collapsed": true
+    },
     "b4": { "name": "logic.get", "slots": { "name": "box1" } },
     "b1": { "name": "ensemble.new-thread", "slots": { "name": { "block": "b4" } }, "next": "b77" },
     "b77": { "name": "logic.wait", "slots": { "seconds": 0.5 }, "next": "b18" },
@@ -167,7 +182,12 @@
       "name": "ensemble.set-thread-xy",
       "slots": { "name": { "block": "b66" }, "x": { "block": "b16" }, "y": { "block": "b17" } }
     },
-    "b73": { "name": "logic.action", "slots": { "name": "set" }, "inside": { "do": "b1" } },
+    "b73": {
+      "name": "logic.action",
+      "slots": { "name": "set" },
+      "inside": { "do": "b1" },
+      "collapsed": true
+    },
     "b98": {
       "name": "music.pitch",
       "slots": { "pitch": { "name": "do", "octave": 2 } },
@@ -192,7 +212,12 @@
       "slots": { "instrument": "sound.piano" },
       "inside": { "do": "b83" }
     },
-    "b80": { "name": "logic.action", "slots": { "name": "preview" }, "inside": { "do": "b104" } },
+    "b80": {
+      "name": "logic.action",
+      "slots": { "name": "preview" },
+      "inside": { "do": "b104" },
+      "collapsed": true
+    },
     "b137": { "name": "logic.set", "slots": { "value": 1, "name": "box1" }, "next": "b140" },
     "b141": { "name": "logic.get", "slots": { "name": "box2" } },
     "b139": { "name": "logic.do", "slots": { "name": "preview" }, "next": "b142" },
@@ -203,7 +228,12 @@
       "inside": { "do": "b139" }
     },
     "b140r": { "name": "logic.round-down", "slots": { "value": { "block": "b141" } } },
-    "b134": { "name": "logic.action", "slots": { "name": "play all" }, "inside": { "do": "b137" } },
+    "b134": {
+      "name": "logic.action",
+      "slots": { "name": "play all" },
+      "inside": { "do": "b137" },
+      "collapsed": true
+    },
     "b144": { "name": "logic.start", "slots": { "name": "1" } },
     "b147": { "name": "logic.start", "slots": { "name": "2" } },
     "b150": { "name": "logic.start", "slots": { "name": "3" } },

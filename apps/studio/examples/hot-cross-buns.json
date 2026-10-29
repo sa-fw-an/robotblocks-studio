@@ -44,7 +44,8 @@
     "b0": {
       "name": "logic.action",
       "slots": { "name": "bottom voice (A)" },
-      "inside": { "do": "b2" }
+      "inside": { "do": "b2" },
+      "collapsed": true
     },
     "b21": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
     "b19": {
@@ -100,7 +101,8 @@
     "b17": {
       "name": "logic.action",
       "slots": { "name": "bottom voice (B)" },
-      "inside": { "do": "b19" }
+      "inside": { "do": "b19" },
+      "collapsed": true
     },
     "b137": { "name": "logic.do", "slots": { "name": "bottom voice (A)" } },
     "b60": {
@@ -143,7 +145,8 @@
     "b72": {
       "name": "logic.action",
       "slots": { "name": "top voice (A)" },
-      "inside": { "do": "b74" }
+      "inside": { "do": "b74" },
+      "collapsed": true
     },
     "b93": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 5 } } },
     "b91": {
@@ -199,7 +202,8 @@
     "b89": {
       "name": "logic.action",
       "slots": { "name": "top voice (B)" },
-      "inside": { "do": "b91" }
+      "inside": { "do": "b91" },
+      "collapsed": true
     },
     "b136": { "name": "logic.do", "slots": { "name": "top voice (A)" } },
     "b132": {
