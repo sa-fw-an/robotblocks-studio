@@ -1,8 +1,9 @@
 import { expect, test } from 'vitest';
 import { createProgram, makeEmptyProject } from '../src/index';
-import { makeProject, makeSetup } from './test-setup';
+import { makeProject, makeSetup, makeSmallProgram } from './test-setup';
 
 const JSON_INDENT = 2;
+const EMPTY_DETAILS = { id: 'p_1', title: 'New', now: '2026-10-01T09:00:00Z', appVersion: '0.1.0' };
 
 function toFileText(data: object): string {
   return `${JSON.stringify(data, null, JSON_INDENT)}\n`;
@@ -137,4 +138,43 @@ test('the same project always saves as the same text, whatever order its fields 
   );
 
   expect(createProgram(setup, first).save()).toBe(createProgram(setup, second).save());
+});
+
+test('a collapsed block is saved and opens collapsed again', () => {
+  const { program } = makeSmallProgram();
+  program.apply({
+    label: 'Collapse',
+    source: 'user',
+    changes: [{ kind: 'setCollapsed', id: 'b2', before: false, after: true }],
+    focus: [],
+  });
+
+  const reopened = createProgram(makeSetup().setup, makeEmptyProject(EMPTY_DETAILS));
+  reopened.open(program.save());
+
+  expect(reopened.read().blocks.b2?.collapsed).toBe(true);
+});
+
+test('a file saved before collapsing existed opens with every block expanded', () => {
+  const { program } = makeSmallProgram();
+  const oldFile = program.save();
+
+  const reopened = createProgram(makeSetup().setup, makeEmptyProject(EMPTY_DETAILS));
+  reopened.open(oldFile);
+
+  expect(oldFile).not.toContain('collapsed');
+  expect(Object.values(reopened.read().blocks).some((block) => block.collapsed)).toBe(false);
+});
+
+test('collapsing a block tells listeners that block changed, so it is drawn again', () => {
+  const { program, sent } = makeSmallProgram();
+
+  program.apply({
+    label: 'Collapse',
+    source: 'user',
+    changes: [{ kind: 'setCollapsed', id: 'b2', before: false, after: true }],
+    focus: [],
+  });
+
+  expect(sent.at(-1)).toMatchObject({ data: { changed: ['b2'] } });
 });

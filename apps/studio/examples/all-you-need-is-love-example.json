@@ -135,7 +135,8 @@
     "b1": {
       "name": "logic.action",
       "slots": { "name": "La Marseilles1" },
-      "inside": { "do": "b3" }
+      "inside": { "do": "b3" },
+      "collapsed": true
     },
     "b78": { "name": "logic.do", "slots": { "name": "La Marseilles1" } },
     "b83": {
@@ -276,7 +277,12 @@
     },
     "b260": { "name": "music.pitch", "slots": { "pitch": { "name": "mi", "octave": 4 } } },
     "b255": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b260" } },
-    "b79": { "name": "logic.action", "slots": { "name": "Love1" }, "inside": { "do": "b265" } },
+    "b79": {
+      "name": "logic.action",
+      "slots": { "name": "Love1" },
+      "inside": { "do": "b265" },
+      "collapsed": true
+    },
     "b140": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
     "b138": {
       "name": "music.note",
@@ -491,7 +497,12 @@
     },
     "b356": { "name": "music.pitch", "slots": { "pitch": { "name": "re", "octave": 4 } } },
     "b359": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b356" } },
-    "b136": { "name": "logic.action", "slots": { "name": "Chorus1" }, "inside": { "do": "b263" } },
+    "b136": {
+      "name": "logic.action",
+      "slots": { "name": "Chorus1" },
+      "inside": { "do": "b263" },
+      "collapsed": true
+    },
     "b194": { "name": "logic.do", "slots": { "name": "Chorus1" } },
     "b195": { "name": "logic.do", "slots": { "name": "Love1" } },
     "b196": { "name": "logic.repeat", "slots": { "times": 2 } },
@@ -537,7 +548,8 @@
     "b200": {
       "name": "logic.action",
       "slots": { "name": "All you Need1" },
-      "inside": { "do": "b361" }
+      "inside": { "do": "b361" },
+      "collapsed": true
     },
     "b227": { "name": "logic.do", "slots": { "name": "All you Need1" } },
     "b228": { "name": "logic.repeat", "slots": { "times": 16 } },
@@ -803,7 +815,12 @@
     },
     "b541": { "name": "music.pitch", "slots": { "pitch": { "name": "mi", "octave": 4 } } },
     "b539": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b541" } },
-    "b365": { "name": "logic.action", "slots": { "name": "Guitar1" }, "inside": { "do": "b417" } },
+    "b365": {
+      "name": "logic.action",
+      "slots": { "name": "Guitar1" },
+      "inside": { "do": "b417" },
+      "collapsed": true
+    },
     "b559": { "name": "logic.do", "slots": { "name": "Guitar1" } }
   }
 }

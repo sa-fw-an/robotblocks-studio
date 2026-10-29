@@ -128,7 +128,8 @@
     "b82": {
       "name": "logic.action",
       "slots": { "name": "(2) diminished scale" },
-      "inside": { "do": "b180" }
+      "inside": { "do": "b180" },
+      "collapsed": true
     },
     "b86": {
       "name": "music.set-key",
@@ -190,7 +191,8 @@
     "b98": {
       "name": "logic.action",
       "slots": { "name": "(2) harmonic major" },
-      "inside": { "do": "b86" }
+      "inside": { "do": "b86" },
+      "collapsed": true
     },
     "b186": {
       "name": "music.set-key",
@@ -245,7 +247,8 @@
     "b183": {
       "name": "logic.action",
       "slots": { "name": "(2) whole tone scale" },
-      "inside": { "do": "b186" }
+      "inside": { "do": "b186" },
+      "collapsed": true
     },
     "b262": { "name": "music.set-key", "slots": { "key": "C", "mode": "major" }, "next": "b265" },
     "b270": { "name": "music.scale-degree", "slots": { "degree": 1, "octave": 4 } },
@@ -300,7 +303,12 @@
     },
     "b339": { "name": "music.scale-degree", "slots": { "degree": 1, "octave": 5 } },
     "b334": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b339" } },
-    "b259": { "name": "logic.action", "slots": { "name": "major" }, "inside": { "do": "b262" } },
+    "b259": {
+      "name": "logic.action",
+      "slots": { "name": "major" },
+      "inside": { "do": "b262" },
+      "collapsed": true
+    },
     "b347": { "name": "music.set-key", "slots": { "key": "C", "mode": "aeolian" }, "next": "b350" },
     "b355": { "name": "music.scale-degree", "slots": { "degree": 1, "octave": 4 } },
     "b350": {
@@ -357,7 +365,8 @@
     "b344": {
       "name": "logic.action",
       "slots": { "name": "(2) minor" },
-      "inside": { "do": "b347" }
+      "inside": { "do": "b347" },
+      "collapsed": true
     },
     "b431": { "name": "music.set-key", "slots": { "key": "C", "mode": "lydian" }, "next": "b434" },
     "b439": { "name": "music.scale-degree", "slots": { "degree": 1, "octave": 4 } },
@@ -415,7 +424,8 @@
     "b428": {
       "name": "logic.action",
       "slots": { "name": "(2) lydian" },
-      "inside": { "do": "b431" }
+      "inside": { "do": "b431" },
+      "collapsed": true
     },
     "b515": {
       "name": "music.set-key",
@@ -477,7 +487,8 @@
     "b512": {
       "name": "logic.action",
       "slots": { "name": "(2) mixolydian" },
-      "inside": { "do": "b515" }
+      "inside": { "do": "b515" },
+      "collapsed": true
     },
     "b599": { "name": "music.set-key", "slots": { "key": "C", "mode": "dorian" }, "next": "b602" },
     "b607": { "name": "music.scale-degree", "slots": { "degree": 1, "octave": 4 } },
@@ -535,7 +546,8 @@
     "b596": {
       "name": "logic.action",
       "slots": { "name": "(2) dorian" },
-      "inside": { "do": "b599" }
+      "inside": { "do": "b599" },
+      "collapsed": true
     },
     "b683": {
       "name": "music.set-key",
@@ -597,7 +609,8 @@
     "b680": {
       "name": "logic.action",
       "slots": { "name": "(2) phrygian" },
-      "inside": { "do": "b683" }
+      "inside": { "do": "b683" },
+      "collapsed": true
     },
     "b767": { "name": "music.set-key", "slots": { "key": "C", "mode": "locrian" }, "next": "b770" },
     "b775": { "name": "music.scale-degree", "slots": { "degree": 1, "octave": 4 } },
@@ -655,7 +668,8 @@
     "b764": {
       "name": "logic.action",
       "slots": { "name": "(2) locrian" },
-      "inside": { "do": "b767" }
+      "inside": { "do": "b767" },
+      "collapsed": true
     },
     "b857": {
       "name": "music.set-key",
@@ -727,7 +741,8 @@
     "b854": {
       "name": "logic.action",
       "slots": { "name": "(1) diminished scale" },
-      "inside": { "do": "b857" }
+      "inside": { "do": "b857" },
+      "collapsed": true
     },
     "b1814": {
       "name": "logic.comment",
@@ -812,7 +827,8 @@
     "b953": {
       "name": "logic.action",
       "slots": { "name": "(1) whole tone scale" },
-      "inside": { "do": "b956" }
+      "inside": { "do": "b956" },
+      "collapsed": true
     },
     "b1032": {
       "name": "music.set-key",
@@ -875,7 +891,8 @@
     "b1029": {
       "name": "logic.action",
       "slots": { "name": "(1) harmonic major" },
-      "inside": { "do": "b1032" }
+      "inside": { "do": "b1032" },
+      "collapsed": true
     },
     "b1117": {
       "name": "music.set-key",
@@ -942,7 +959,8 @@
     "b1114": {
       "name": "logic.action",
       "slots": { "name": "(1) locrian" },
-      "inside": { "do": "b1117" }
+      "inside": { "do": "b1117" },
+      "collapsed": true
     },
     "b1202": {
       "name": "music.set-key",
@@ -1008,7 +1026,8 @@
     "b1199": {
       "name": "logic.action",
       "slots": { "name": "(1) phrygian" },
-      "inside": { "do": "b1202" }
+      "inside": { "do": "b1202" },
+      "collapsed": true
     },
     "b1286": {
       "name": "music.set-key",
@@ -1072,7 +1091,8 @@
     "b1283": {
       "name": "logic.action",
       "slots": { "name": "(1) dorian" },
-      "inside": { "do": "b1286" }
+      "inside": { "do": "b1286" },
+      "collapsed": true
     },
     "b1372": {
       "name": "music.set-key",
@@ -1137,7 +1157,8 @@
     "b1369": {
       "name": "logic.action",
       "slots": { "name": "(1) minor" },
-      "inside": { "do": "b1372" }
+      "inside": { "do": "b1372" },
+      "collapsed": true
     },
     "b1456": {
       "name": "music.set-key",
@@ -1200,7 +1221,8 @@
     "b1453": {
       "name": "logic.action",
       "slots": { "name": "(1) mixolydian" },
-      "inside": { "do": "b1456" }
+      "inside": { "do": "b1456" },
+      "collapsed": true
     },
     "b1542": {
       "name": "music.set-key",
@@ -1263,7 +1285,8 @@
     "b1539": {
       "name": "logic.action",
       "slots": { "name": "(1) lydian" },
-      "inside": { "do": "b1542" }
+      "inside": { "do": "b1542" },
+      "collapsed": true
     },
     "b1629": {
       "name": "music.set-key",
@@ -1333,7 +1356,8 @@
     "b1626": {
       "name": "logic.action",
       "slots": { "name": "(2) octatonic" },
-      "inside": { "do": "b1629" }
+      "inside": { "do": "b1629" },
+      "collapsed": true
     },
     "b1723": {
       "name": "music.set-key",
@@ -1406,7 +1430,8 @@
     "b1720": {
       "name": "logic.action",
       "slots": { "name": "(1) octatonic" },
-      "inside": { "do": "b1723" }
+      "inside": { "do": "b1723" },
+      "collapsed": true
     }
   }
 }

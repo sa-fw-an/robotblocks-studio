@@ -1,4 +1,4 @@
-import { convertStack } from './conversion.ts';
+import { convertStack, copyCollapsed } from './conversion.ts';
 import type { Conversion, OurBlock, OurStack } from './conversion.ts';
 import type { V3Block } from './read-v3-file.ts';
 import { SPECIAL_RULES } from './special-blocks.ts';
@@ -90,6 +90,7 @@ export function convertV3Project(blocks: V3Block[], id: string, title: string): 
   for (const block of blocks) {
     if (block.connections[0] === null) convertStack(conversion, block);
   }
+  copyCollapsed(conversion);
   const project: OurProject = {
     format: 1,
     id,

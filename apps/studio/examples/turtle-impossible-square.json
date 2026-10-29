@@ -29,7 +29,7 @@
     "b51": { "name": "logic.do", "slots": { "name": "action2" }, "next": "b64" },
     "b64": { "name": "turtle.left", "slots": { "degrees": 60 }, "next": "b66" },
     "b66": { "name": "turtle.set-xy", "slots": { "x": 200, "y": 0 } },
-    "b0": { "name": "logic.start", "inside": { "do": "b39" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b39" }, "collapsed": true },
     "b14": { "name": "turtle.forward", "slots": { "steps": 60 }, "next": "b16" },
     "b16": { "name": "turtle.left", "slots": { "degrees": 45 }, "next": "b37" },
     "b18": { "name": "turtle.forward", "slots": { "steps": 200 }, "next": "b20" },
@@ -45,14 +45,24 @@
     "b26": { "name": "turtle.forward", "slots": { "steps": 140 }, "next": "b28" },
     "b28": { "name": "turtle.left", "slots": { "degrees": 90 }, "next": "b30" },
     "b30": { "name": "turtle.forward", "slots": { "steps": 100 } },
-    "b7": { "name": "logic.action", "slots": { "name": "action1" }, "inside": { "do": "b14" } },
+    "b7": {
+      "name": "logic.action",
+      "slots": { "name": "action1" },
+      "inside": { "do": "b14" },
+      "collapsed": true
+    },
     "b52": { "name": "turtle.pen-up", "next": "b54" },
     "b54": { "name": "turtle.back", "slots": { "steps": 100 }, "next": "b56" },
     "b56": { "name": "turtle.right", "slots": { "degrees": 150 }, "next": "b53" },
     "b53": { "name": "turtle.pen-down", "next": "b34" },
     "b34": { "name": "turtle.forward", "slots": { "steps": 30 }, "next": "b58" },
     "b58": { "name": "turtle.pen-up" },
-    "b32": { "name": "logic.action", "slots": { "name": "action2" }, "inside": { "do": "b52" } },
+    "b32": {
+      "name": "logic.action",
+      "slots": { "name": "action2" },
+      "inside": { "do": "b52" },
+      "collapsed": true
+    },
     "b42": { "name": "turtle.set-shade", "slots": { "shade": 0 }, "next": "b46" },
     "b46": { "name": "turtle.pen-up", "next": "b1" },
     "b1": { "name": "turtle.set-xy", "slots": { "x": -80, "y": 120 }, "next": "b47" },
@@ -62,6 +72,6 @@
     "b36": { "name": "logic.do", "slots": { "name": "action2" }, "next": "b62" },
     "b62": { "name": "turtle.right", "slots": { "degrees": 120 }, "next": "b59" },
     "b59": { "name": "turtle.set-xy", "slots": { "x": -200, "y": 0 } },
-    "b41": { "name": "logic.start", "inside": { "do": "b42" } }
+    "b41": { "name": "logic.start", "inside": { "do": "b42" }, "collapsed": true }
   }
 }

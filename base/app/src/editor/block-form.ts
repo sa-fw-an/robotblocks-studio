@@ -15,6 +15,7 @@ export type FindBlock = (fullName: string) => BlockDefinition | undefined;
 /** What the editor needs to know about one block in the project: its shape, mouths, slots and what it gives. */
 export type BlockForm = {
   shape: Shape;
+  // The mouths that show: none while the block is collapsed (08 §4.4).
   mouths: readonly string[];
   slots: SlotDefinitions;
   // What a Value gives. A Yes/No gives yes/no; other shapes give nothing.
@@ -57,7 +58,7 @@ function guessPlaceholder(block: ProjectBlock, isInSlot: boolean): BlockForm {
   }
   return {
     shape,
-    mouths,
+    mouths: block.collapsed === true ? [] : mouths,
     slots,
     gives: shape === 'value' ? 'anything' : undefined,
     isPlaceholder: true,
@@ -76,7 +77,7 @@ export function readBlockForm(
   if (definition === undefined) return guessPlaceholder(block, isInSlot);
   return {
     shape: definition.shape,
-    mouths: mouthsOf(definition),
+    mouths: block.collapsed === true ? [] : mouthsOf(definition),
     slots: definition.slots ?? {},
     gives: givesOf(definition),
     isPlaceholder: false,
