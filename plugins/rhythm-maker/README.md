@@ -11,6 +11,8 @@ A click on a piece does what the mode says:
 - **Rest**: makes it silent, or sounding again;
 - **Tap**: counts in four hits, then splits it where you tap it, rounded to 1/16 notes.
 
+**Play all**, or a ruler's own Play button, plays at the project's tempo (from music's `music.tempo` service) and goes round again, as v3 does, until **Stop**. Each ruler loops on its own length.
+
 Undo takes back the tool's own changes. Saving writes one edit step, so one undo in the workspace takes it all back:
 
 - **Save rhythms**: one action of `music.rhythm` blocks, merged from every ruler;
