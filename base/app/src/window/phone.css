@@ -10,6 +10,11 @@
   flex: 1;
 }
 
+/* The title's box may shrink, so a long title is cut with "…" instead of pushing undo and redo over the buttons. */
+.rbs-window[data-phone-view] .rbs-toolbar-start > .rbs-space-item:has(.rbs-title) {
+  min-width: 0;
+}
+
 .rbs-window[data-phone-view] .rbs-run {
   order: 1;
   flex-basis: 100%;

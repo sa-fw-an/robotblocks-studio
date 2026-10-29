@@ -73,6 +73,28 @@ export function controlsOffScreen(page: Page): Promise<string[]> {
   });
 }
 
+/** Pairs of the toolbar's parts (title, buttons, run controls) that lie over each other, by their names. */
+export function overlappingToolbarParts(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const parts = [
+      ...document.querySelectorAll<HTMLElement>('.rbs-toolbar :is(.rbs-title, button)'),
+    ];
+    const boxes = parts.map((part) => ({
+      name: part.getAttribute('aria-label') ?? part.textContent,
+      box: part.getBoundingClientRect(),
+    }));
+    const overlaps: string[] = [];
+    boxes.forEach((one, index) => {
+      for (const other of boxes.slice(index + 1)) {
+        const isApartSideways = one.box.right <= other.box.left || other.box.right <= one.box.left;
+        const isApartUpDown = one.box.bottom <= other.box.top || other.box.bottom <= one.box.top;
+        if (!isApartSideways && !isApartUpDown) overlaps.push(`${one.name} / ${other.name}`);
+      }
+    });
+    return overlaps;
+  });
+}
+
 /** Where an element is on the page, to the nearest whole px, so sub-pixel rounding never fails a check. */
 export async function roundedBox(
   target: Locator,
