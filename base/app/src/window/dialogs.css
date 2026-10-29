@@ -4,6 +4,7 @@
   inset-block: 5vh;
   inset-inline: 0;
   z-index: 20;
+  box-sizing: border-box;
   width: min(40rem, 94vw);
   margin-inline: auto;
   padding: 0 1.25rem 1.25rem;

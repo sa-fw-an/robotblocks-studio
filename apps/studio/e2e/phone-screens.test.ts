@@ -5,11 +5,21 @@ import {
   PHONES,
   controlsOffScreen,
   overlappingToolbarParts,
+  roundedBox,
   sidewaysOverflow,
   smallControls,
 } from './phone-page';
 
 const SIDEWAYS = { name: 'sideways', width: 844, height: 390 };
+// The dialogs Settings › Project opens; each fills a phone's screen (09 §4).
+const PROJECT_DIALOGS = [
+  { action: 'Examples…', title: 'Examples' },
+  { action: 'Export…', title: 'Export' },
+  { action: 'Tools…', title: 'Tools' },
+  { action: 'Save as preset…', title: 'Save as preset' },
+  { action: 'Open preset…', title: 'Open preset' },
+  { action: 'Keyboard shortcuts', title: 'Keyboard shortcuts' },
+];
 
 // The Studio preset has every plugin, so every toolbar button and Settings section shows.
 async function openStudio(page: Page): Promise<void> {
@@ -26,6 +36,13 @@ async function expectFits(page: Page): Promise<void> {
   expect(await sidewaysOverflow(page)).toBe(0);
   expect(await smallControls(page)).toEqual([]);
   expect(await controlsOffScreen(page)).toEqual([]);
+}
+
+async function expectFillsScreen(page: Page, title: string): Promise<void> {
+  const dialog = page.getByRole('dialog', { name: title, exact: true });
+  await expect(dialog).toBeVisible();
+  // It rises into place first, so the check waits for the rise to end.
+  await expect.poll(() => roundedBox(dialog)).toEqual({ x: 0, y: 0, ...page.viewportSize() });
 }
 
 for (const phone of [...PHONES, SIDEWAYS]) {
@@ -49,6 +66,27 @@ for (const phone of [...PHONES, SIDEWAYS]) {
       for (const section of await sections.all()) {
         await section.click();
         await expectFits(page);
+      }
+    });
+
+    test('The Plugins and presets screen fills the screen and fits', async ({ page }) => {
+      await openStudio(page);
+      await openSettings(page);
+      await page.getByRole('button', { name: 'Plugins and presets…' }).click();
+
+      await expectFillsScreen(page, 'Plugins and presets');
+      await expectFits(page);
+    });
+
+    test('Every dialog Settings › Project opens fills the screen', async ({ page }) => {
+      await openStudio(page);
+      await openSettings(page);
+
+      for (const { action, title } of PROJECT_DIALOGS) {
+        await page.getByRole('button', { name: action }).click();
+        await expectFillsScreen(page, title);
+        expect(await sidewaysOverflow(page)).toBe(0);
+        await page.keyboard.press('Escape');
       }
     });
   });
