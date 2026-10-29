@@ -79,6 +79,14 @@ test('a recorded note plays twice as fast to sound an octave up, and stops when 
   expect(voice.silentAt).toBeCloseTo(1.6);
 });
 
+test("a recorded note fades out over 0.1 s on an exponential curve, as v3's sampler does", () => {
+  startSampleVoice(NOTE, RECORDING, OUTPUT);
+
+  expect(heard.calls).toContainEqual(
+    expect.stringMatching(/^new ToneBufferSource .*"fadeOut":0\.1,"curve":"exponential"/),
+  );
+});
+
 test('a recorded note plays at its loudness through its own fader', () => {
   startSampleVoice(NOTE, RECORDING, OUTPUT);
 
