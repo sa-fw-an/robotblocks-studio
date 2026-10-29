@@ -62,6 +62,22 @@ function setSlot(project: Project, change: ChangeOf<'setSlot'>, setup: ProgramSe
   slots[change.slot] = structuredClone(change.after);
 }
 
+// Only a block with a mouth folds: there is nothing to hide on any other (08 §7).
+function setCollapsed(
+  project: Project,
+  change: ChangeOf<'setCollapsed'>,
+  setup: ProgramSetup,
+): void {
+  const block = getBlock(project, change.id);
+  checkBefore((block.collapsed === true) === change.before, `Block ${change.id}'s folding`);
+  const definition = findDefinition(project, block, setup);
+  if (change.after && definition !== undefined && mouthsOf(definition).length === 0) {
+    throw new Error(`Block ${change.id} has no mouth to fold`);
+  }
+  if (change.after) block.collapsed = true;
+  else delete block.collapsed;
+}
+
 function addStack(project: Project, change: ChangeOf<'addStack'>): void {
   if (change.index < 0 || change.index > project.stacks.length) {
     throw new Error(`There is no stack place ${change.index}`);
@@ -152,6 +168,9 @@ export function applyChange(project: Project, change: Change, setup: ProgramSetu
       break;
     case 'setSlot':
       setSlot(project, change, setup);
+      break;
+    case 'setCollapsed':
+      setCollapsed(project, change, setup);
       break;
     case 'setPluginData':
       setPluginData(project, change);

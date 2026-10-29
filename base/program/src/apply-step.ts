@@ -14,7 +14,9 @@ export function applyStep(project: Project, step: EditStep, setup: ProgramSetup)
 
 type BeforeAndAfterChange = Extract<
   Change,
-  { kind: 'setLink' | 'setSlot' | 'moveStack' | 'setPluginData' | 'setSetting' }
+  {
+    kind: 'setLink' | 'setSlot' | 'setCollapsed' | 'moveStack' | 'setPluginData' | 'setSetting';
+  }
 >;
 
 function swapBeforeAndAfter(change: BeforeAndAfterChange): Change {
@@ -22,6 +24,8 @@ function swapBeforeAndAfter(change: BeforeAndAfterChange): Change {
     case 'setLink':
       return { ...change, before: change.after, after: change.before };
     case 'setSlot':
+      return { ...change, before: change.after, after: change.before };
+    case 'setCollapsed':
       return { ...change, before: change.after, after: change.before };
     case 'moveStack':
       return { ...change, before: change.after, after: change.before };
@@ -60,6 +64,7 @@ function isNoChange(change: Change): boolean {
   switch (change.kind) {
     case 'setLink':
     case 'setSlot':
+    case 'setCollapsed':
     case 'moveStack':
     case 'setPluginData':
     case 'setSetting':
