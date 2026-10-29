@@ -16,6 +16,7 @@ export type OurBlock = {
   slots?: Record<string, Plain>;
   next?: string;
   inside?: Record<string, string>;
+  collapsed?: boolean;
 };
 
 /** One stack: its top block and where it sits (05 §3.2). */
@@ -259,6 +260,17 @@ function isEnd(conversion: Conversion, id: string): boolean {
 function linkNext(conversion: Conversion, above: string, below: string): void {
   const block = conversion.blocks[above];
   if (block !== undefined) block.next = below;
+}
+
+// v3 also folds a note to one line; ours would hide its pitches, so only the stack tops stay collapsed.
+/** Keeps v3's collapsed stack tops collapsed: a Start block shows only its top row (08 §4.4). */
+export function copyCollapsed(conversion: Conversion): void {
+  for (const v3Block of conversion.v3Blocks.values()) {
+    const block = conversion.blocks[ourId(v3Block)];
+    if (v3Block.isCollapsed && block !== undefined && START_BLOCKS.has(block.name)) {
+      block.collapsed = true;
+    }
+  }
 }
 
 /** Converts a v3 block with nothing above it into one of our stacks, where v3 placed it. */

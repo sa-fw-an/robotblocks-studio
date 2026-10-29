@@ -34,7 +34,12 @@
       "name": "music.pitch-as",
       "slots": { "pitch": { "block": "b63" }, "as": "alphabet" }
     },
-    "b32": { "name": "logic.action", "slots": { "name": "set key" }, "inside": { "do": "b27" } },
+    "b32": {
+      "name": "logic.action",
+      "slots": { "name": "set key" },
+      "inside": { "do": "b27" },
+      "collapsed": true
+    },
     "b3": {
       "name": "music.pitch",
       "slots": { "pitch": { "name": "do", "octave": 4 } },
@@ -88,6 +93,11 @@
       "slots": { "test": { "block": "b56" } },
       "inside": { "then": "b73", "else": "b75" }
     },
-    "b58": { "name": "logic.action", "slots": { "name": "transpose" }, "inside": { "do": "b55" } }
+    "b58": {
+      "name": "logic.action",
+      "slots": { "name": "transpose" },
+      "inside": { "do": "b55" },
+      "collapsed": true
+    }
   }
 }

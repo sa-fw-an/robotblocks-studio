@@ -55,7 +55,12 @@
       "inside": { "do": "b36d" }
     },
     "b36d": { "name": "logic.do", "slots": { "name": "onclick", "inputs": [] } },
-    "b0": { "name": "logic.start", "slots": { "name": "Paper" }, "inside": { "do": "b26" } },
+    "b0": {
+      "name": "logic.start",
+      "slots": { "name": "Paper" },
+      "inside": { "do": "b26" },
+      "collapsed": true
+    },
     "b24": { "name": "turtle.pen-up", "next": "b1" },
     "b3": { "name": "media.image" },
     "b1": {
@@ -70,7 +75,12 @@
       "inside": { "do": "b45d" }
     },
     "b45d": { "name": "logic.do", "slots": { "name": "onclick", "inputs": [] } },
-    "b15": { "name": "logic.start", "slots": { "name": "Rock" }, "inside": { "do": "b24" } },
+    "b15": {
+      "name": "logic.start",
+      "slots": { "name": "Rock" },
+      "inside": { "do": "b24" },
+      "collapsed": true
+    },
     "b25": { "name": "turtle.pen-up", "next": "b17" },
     "b19": { "name": "media.image" },
     "b17": {
@@ -85,7 +95,12 @@
       "inside": { "do": "b47d" }
     },
     "b47d": { "name": "logic.do", "slots": { "name": "onclick", "inputs": [] } },
-    "b16": { "name": "logic.start", "slots": { "name": "Scissor" }, "inside": { "do": "b25" } },
+    "b16": {
+      "name": "logic.start",
+      "slots": { "name": "Scissor" },
+      "inside": { "do": "b25" },
+      "collapsed": true
+    },
     "b301": { "name": "logic.get", "slots": { "name": "clicked" } },
     "b302": { "name": "logic.equal", "slots": { "left": { "block": "b301" }, "right": 0 } },
     "b273": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 0 }, "next": "b297" },
@@ -121,7 +136,12 @@
       "slots": { "test": { "block": "b302" } },
       "inside": { "do": "b273" }
     },
-    "b33": { "name": "logic.action", "slots": { "name": "onclick" }, "inside": { "do": "b308" } },
+    "b33": {
+      "name": "logic.action",
+      "slots": { "name": "onclick" },
+      "inside": { "do": "b308" },
+      "collapsed": true
+    },
     "b38": { "name": "logic.random", "slots": { "from": 0, "to": 2 } },
     "b39": {
       "name": "logic.set",
@@ -130,7 +150,12 @@
     },
     "b223": { "name": "logic.do", "slots": { "name": "setresult" }, "next": "b91" },
     "b91": { "name": "logic.do", "slots": { "name": "condition" } },
-    "b63": { "name": "logic.action", "slots": { "name": "res" }, "inside": { "do": "b39" } },
+    "b63": {
+      "name": "logic.action",
+      "slots": { "name": "res" },
+      "inside": { "do": "b39" },
+      "collapsed": true
+    },
     "b75": { "name": "logic.get", "slots": { "name": "players move" } },
     "b82": { "name": "logic.get", "slots": { "name": "move" } },
     "b78": {
@@ -224,7 +249,12 @@
       "slots": { "test": { "block": "b78" } },
       "inside": { "then": "b83", "else": "b76" }
     },
-    "b87": { "name": "logic.action", "slots": { "name": "condition" }, "inside": { "do": "b90" } },
+    "b87": {
+      "name": "logic.action",
+      "slots": { "name": "condition" },
+      "inside": { "do": "b90" },
+      "collapsed": true
+    },
     "b163": { "name": "turtle.pen-up", "next": "b160" },
     "b160": { "name": "turtle.set-xy", "slots": { "x": 0, "y": -100 }, "next": "b254" },
     "b256": { "name": "media.image" },
@@ -242,13 +272,23 @@
     },
     "b298": { "name": "logic.set", "slots": { "name": "clicked", "value": 0 }, "next": "b180" },
     "b180": { "name": "logic.print", "slots": { "value": "Game is on ! Choose Your Move !!" } },
-    "b159": { "name": "logic.start", "inside": { "do": "b163" } },
+    "b159": { "name": "logic.start", "inside": { "do": "b163" }, "collapsed": true },
     "b211": { "name": "drums.play-drum", "slots": { "drum": "finger-cymbals" } },
     "b206": { "name": "music.note", "slots": { "value": 1 }, "inside": { "do": "b211" } },
-    "b192": { "name": "logic.action", "slots": { "name": "win" }, "inside": { "do": "b206" } },
+    "b192": {
+      "name": "logic.action",
+      "slots": { "name": "win" },
+      "inside": { "do": "b206" },
+      "collapsed": true
+    },
     "b203": { "name": "drums.play-drum", "slots": { "drum": "crash" } },
     "b198": { "name": "music.note", "slots": { "value": 1 }, "inside": { "do": "b203" } },
-    "b195": { "name": "logic.action", "slots": { "name": "lose" }, "inside": { "do": "b198" } },
+    "b195": {
+      "name": "logic.action",
+      "slots": { "name": "lose" },
+      "inside": { "do": "b198" },
+      "collapsed": true
+    },
     "b81": { "name": "logic.get", "slots": { "name": "move" } },
     "b137": { "name": "logic.equal", "slots": { "left": { "block": "b81" }, "right": 0 } },
     "b141": { "name": "media.image" },
@@ -286,7 +326,8 @@
     "b220": {
       "name": "logic.action",
       "slots": { "name": "setresult" },
-      "inside": { "do": "b249" }
+      "inside": { "do": "b249" },
+      "collapsed": true
     },
     "b282": { "name": "logic.get", "slots": { "name": "players move" } },
     "b277": { "name": "logic.equal", "slots": { "left": { "block": "b282" }, "right": 0 } },
@@ -335,15 +376,30 @@
     },
     "b229": { "name": "logic.set", "slots": { "value": -2, "name": "move" }, "next": "b304" },
     "b304": { "name": "logic.set", "slots": { "value": 0, "name": "clicked" } },
-    "b224": { "name": "logic.action", "slots": { "name": "reset" }, "inside": { "do": "b280" } },
+    "b224": {
+      "name": "logic.action",
+      "slots": { "name": "reset" },
+      "inside": { "do": "b280" },
+      "collapsed": true
+    },
     "b241": { "name": "drums.play-drum", "slots": { "drum": "taiko" } },
     "b236": { "name": "music.note", "slots": { "value": 1 }, "inside": { "do": "b241" } },
-    "b233": { "name": "logic.action", "slots": { "name": "draw" }, "inside": { "do": "b236" } },
+    "b233": {
+      "name": "logic.action",
+      "slots": { "name": "draw" },
+      "inside": { "do": "b236" },
+      "collapsed": true
+    },
     "b44": { "name": "turtle.pen-up", "next": "b41" },
     "b41": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 100 }, "next": "b258" },
     "b260": { "name": "media.image" },
     "b258": { "name": "media.costume", "slots": { "size": 0, "picture": { "block": "b260" } } },
-    "b251": { "name": "logic.start", "slots": { "name": "result" }, "inside": { "do": "b44" } },
+    "b251": {
+      "name": "logic.start",
+      "slots": { "name": "result" },
+      "inside": { "do": "b44" },
+      "collapsed": true
+    },
     "b174": { "name": "sampler.custom-sample", "slots": { "pitch": "C", "octave": 4 } },
     "b171": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
     "b166": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b171" } },
@@ -354,6 +410,11 @@
       "next": "b306"
     },
     "b306": { "name": "logic.set", "slots": { "value": 1, "name": "clicked" } },
-    "b294": { "name": "logic.action", "slots": { "name": "click" }, "inside": { "do": "b164" } }
+    "b294": {
+      "name": "logic.action",
+      "slots": { "name": "click" },
+      "inside": { "do": "b164" },
+      "collapsed": true
+    }
   }
 }

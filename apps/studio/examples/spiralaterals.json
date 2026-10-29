@@ -73,7 +73,7 @@
       "inside": { "do": "b302d" }
     },
     "b302d": { "name": "logic.do", "slots": { "name": "spiralateral", "inputs": [] } },
-    "b0": { "name": "logic.start", "inside": { "do": "b306" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b306" }, "collapsed": true },
     "b35": { "name": "logic.set", "slots": { "name": "scale", "value": 20 }, "next": "b112" },
     "b327": { "name": "logic.set", "slots": { "value": 50, "name": "box1" }, "next": "b9" },
     "b329": { "name": "logic.get", "slots": { "name": "box1" } },
@@ -90,7 +90,8 @@
     "b31": {
       "name": "logic.action",
       "slots": { "name": "draw  shape" },
-      "inside": { "do": "b35" }
+      "inside": { "do": "b35" },
+      "collapsed": true
     },
     "b5": { "name": "data.pop" },
     "b61": {
@@ -118,7 +119,12 @@
       "slots": { "steps": { "block": "b332" } },
       "inside": { "do": "b50" }
     },
-    "b33": { "name": "logic.action", "slots": { "name": "segment" }, "inside": { "do": "b61" } },
+    "b33": {
+      "name": "logic.action",
+      "slots": { "name": "segment" },
+      "inside": { "do": "b61" },
+      "collapsed": true
+    },
     "b26": { "name": "logic.random", "slots": { "from": 0, "to": 90 } },
     "b25": {
       "name": "turtle.set-heading",
@@ -156,7 +162,8 @@
     "b37": {
       "name": "logic.action",
       "slots": { "name": "spiralateral" },
-      "inside": { "do": "b25" }
+      "inside": { "do": "b25" },
+      "collapsed": true
     },
     "b97": { "name": "turtle.pen-up", "next": "b69" },
     "b69": { "name": "turtle.set-xy", "slots": { "x": 400, "y": 200 }, "next": "b195" },
@@ -167,7 +174,12 @@
     },
     "b141d": { "name": "logic.do", "slots": { "name": "onclick", "inputs": [] } },
     "b195": { "name": "logic.do", "slots": { "name": "change appearance" } },
-    "b67": { "name": "logic.start", "slots": { "name": "value1" }, "inside": { "do": "b97" } },
+    "b67": {
+      "name": "logic.start",
+      "slots": { "name": "value1" },
+      "inside": { "do": "b97" },
+      "collapsed": true
+    },
     "b99": { "name": "turtle.pen-up", "next": "b73" },
     "b73": { "name": "turtle.set-xy", "slots": { "x": 400, "y": 100 }, "next": "b194" },
     "b143w": {
@@ -177,7 +189,12 @@
     },
     "b143d": { "name": "logic.do", "slots": { "name": "onclick", "inputs": [] } },
     "b194": { "name": "logic.do", "slots": { "name": "change appearance" } },
-    "b72": { "name": "logic.start", "slots": { "name": "value2" }, "inside": { "do": "b99" } },
+    "b72": {
+      "name": "logic.start",
+      "slots": { "name": "value2" },
+      "inside": { "do": "b99" },
+      "collapsed": true
+    },
     "b95": { "name": "turtle.pen-up", "next": "b77" },
     "b77": { "name": "turtle.set-xy", "slots": { "x": 400, "y": -200 }, "next": "b191" },
     "b130w": {
@@ -187,7 +204,12 @@
     },
     "b130d": { "name": "logic.do", "slots": { "name": "onclick", "inputs": [] } },
     "b191": { "name": "logic.do", "slots": { "name": "change appearance" } },
-    "b76": { "name": "logic.start", "slots": { "name": "value5" }, "inside": { "do": "b95" } },
+    "b76": {
+      "name": "logic.start",
+      "slots": { "name": "value5" },
+      "inside": { "do": "b95" },
+      "collapsed": true
+    },
     "b96": { "name": "turtle.pen-up", "next": "b88" },
     "b88": { "name": "turtle.set-xy", "slots": { "x": 400, "y": -100 }, "next": "b192" },
     "b145w": {
@@ -197,7 +219,12 @@
     },
     "b145d": { "name": "logic.do", "slots": { "name": "onclick", "inputs": [] } },
     "b192": { "name": "logic.do", "slots": { "name": "change appearance" } },
-    "b87": { "name": "logic.start", "slots": { "name": "value4" }, "inside": { "do": "b96" } },
+    "b87": {
+      "name": "logic.start",
+      "slots": { "name": "value4" },
+      "inside": { "do": "b96" },
+      "collapsed": true
+    },
     "b98": { "name": "turtle.pen-up", "next": "b92" },
     "b92": { "name": "turtle.set-xy", "slots": { "x": 400, "y": 0 }, "next": "b193" },
     "b147w": {
@@ -207,7 +234,12 @@
     },
     "b147d": { "name": "logic.do", "slots": { "name": "onclick", "inputs": [] } },
     "b193": { "name": "logic.do", "slots": { "name": "change appearance" } },
-    "b91": { "name": "logic.start", "slots": { "name": "value3" }, "inside": { "do": "b98" } },
+    "b91": {
+      "name": "logic.start",
+      "slots": { "name": "value3" },
+      "inside": { "do": "b98" },
+      "collapsed": true
+    },
     "b100": { "name": "logic.get", "slots": { "name": "value5" } },
     "b42": { "name": "data.push", "slots": { "value": { "block": "b100" } }, "next": "b41" },
     "b101": { "name": "logic.get", "slots": { "name": "value4" } },
@@ -222,7 +254,8 @@
     "b106": {
       "name": "logic.action",
       "slots": { "name": "push values" },
-      "inside": { "do": "b109" }
+      "inside": { "do": "b109" },
+      "collapsed": true
     },
     "b83": { "name": "sensors.ask", "slots": { "question": "value: " }, "next": "b85" },
     "b129": { "name": "ensemble.name" },
@@ -255,7 +288,12 @@
       "next": "b190"
     },
     "b190": { "name": "logic.do", "slots": { "name": "change appearance" } },
-    "b126": { "name": "logic.action", "slots": { "name": "onclick" }, "inside": { "do": "b83" } },
+    "b126": {
+      "name": "logic.action",
+      "slots": { "name": "onclick" },
+      "inside": { "do": "b83" },
+      "collapsed": true
+    },
     "b206": { "name": "turtle.set-heading", "slots": { "degrees": 0 }, "next": "b154" },
     "b166": { "name": "ensemble.name" },
     "b165": { "name": "logic.get", "slots": { "name": { "block": "b166" } } },
@@ -327,7 +365,8 @@
     "b187": {
       "name": "logic.action",
       "slots": { "name": "change appearance" },
-      "inside": { "do": "b206" }
+      "inside": { "do": "b206" },
+      "collapsed": true
     },
     "b314": { "name": "media.image" },
     "b312": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b314" } } },
@@ -340,7 +379,8 @@
     "b226": {
       "name": "logic.start",
       "slots": { "name": "new pattern" },
-      "inside": { "do": "b312" }
+      "inside": { "do": "b312" },
+      "collapsed": true
     },
     "b292": { "name": "turtle.pen-up", "next": "b296" },
     "b296": { "name": "turtle.set-xy", "slots": { "x": -200, "y": -200 }, "next": "b293" },
@@ -405,7 +445,8 @@
     "b232": {
       "name": "logic.action",
       "slots": { "name": "random pattern" },
-      "inside": { "do": "b292" }
+      "inside": { "do": "b292" },
+      "collapsed": true
     }
   }
 }
