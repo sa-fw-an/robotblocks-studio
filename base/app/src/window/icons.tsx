@@ -102,6 +102,11 @@ export function isIconName(name: string | undefined): name is IconName {
 /** The names of the window's own icons. */
 export type IconName = keyof typeof ICON_PATHS;
 
+/** A plugin's icon, or the plain plugin icon when it names none the window draws. */
+export function pluginIcon(icon: string | undefined): IconName {
+  return isIconName(icon) ? icon : 'puzzle';
+}
+
 /** One of the window's icons. It is hidden from screen readers: the button around it has the label. */
 export function Icon({ name }: { name: IconName }): ReactNode {
   return (
