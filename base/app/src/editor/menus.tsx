@@ -4,7 +4,7 @@ import type { BlockId, Position } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import { useFocusReturn } from '../focus-return';
 import { useCloseOnPressOutside } from '../press-outside';
-import { growOrigin } from '../popup-motion';
+import { growOrigin, useContractOnClose } from '../popup-motion';
 import { isRightToLeft } from '../reading-direction';
 import { copyToClipboard, deleteBlocks, duplicateBlocks, pasteClipboard } from './block-actions';
 import type { BlockEditor } from './block-editor';
@@ -121,6 +121,15 @@ function moveFocus(event: KeyboardEvent<HTMLDivElement>): void {
   items[(index + step + items.length) % items.length]?.focus();
 }
 
+// Escape closes the menu only; it must not also stop the program (09 §7.1).
+function pressMenuKey(event: KeyboardEvent<HTMLDivElement>, close: () => void): void {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    close();
+  }
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') moveFocus(event);
+}
+
 // Measured before the first paint, so the menu never shows off screen, and it grows from the point it opened at.
 function useMenuSpot(list: RefObject<HTMLDivElement | null>, at: Position): CSSProperties {
   const [spot, setSpot] = useState<CSSProperties>({ left: at.x, top: at.y });
@@ -139,6 +148,7 @@ function useMenuSpot(list: RefObject<HTMLDivElement | null>, at: Position): CSSP
 function Menu(props: { label: string; at: Position; items: MenuItem[]; close: () => void }) {
   const list = useRef<HTMLDivElement>(null);
   const spot = useMenuSpot(list, props.at);
+  useContractOnClose(list);
   useFocusReturn();
   useEffect(() => {
     list.current?.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus();
@@ -152,12 +162,7 @@ function Menu(props: { label: string; at: Position; items: MenuItem[]; close: ()
       className="rbs-menu"
       style={spot}
       onKeyDown={(event) => {
-        // Escape closes the menu only; it must not also stop the program (09 §7.1).
-        if (event.key === 'Escape') {
-          event.preventDefault();
-          props.close();
-        }
-        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') moveFocus(event);
+        pressMenuKey(event, props.close);
       }}
     >
       {props.items.map((item) => (

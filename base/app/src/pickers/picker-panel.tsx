@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { Position } from '@rbs/plugin-api';
 import { useFocusReturn } from '../focus-return';
-import { growOrigin } from '../popup-motion';
+import { growOrigin, useContractOnClose } from '../popup-motion';
 import { isRightToLeft } from '../reading-direction';
 import { useLayoutSize } from '../window/layout-size';
 import './pickers.css';
@@ -44,6 +44,7 @@ export function PickerPanel({ label, slotBox, onTapAway, onEscape, children }: P
   const { panelRef, spot } = usePanelSpot(slotBox);
   // On a phone the picker opens as a bottom sheet instead (08 §13.2).
   const isSheet = useLayoutSize() === 'phone';
+  useContractOnClose(panelRef);
   useFocusReturn();
 
   return (
