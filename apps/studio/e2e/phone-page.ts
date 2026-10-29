@@ -49,9 +49,14 @@ export function smallControls(page: Page): Promise<string[]> {
   });
 }
 
-/** Every button, text box and tab that sticks out of the screen, by its name. */
-export function controlsOffScreen(page: Page): Promise<string[]> {
-  return page.evaluate(() => {
+/** The parts of a phone's screen under its notch, rounded corners and home bar, in CSS pixels. */
+export type SafeAreaInsets = { top: number; right: number; bottom: number; left: number };
+
+const NO_INSETS: SafeAreaInsets = { top: 0, right: 0, bottom: 0, left: 0 };
+
+/** Every button, text box and tab that sticks out of the screen, or into its insets, by its name. */
+export function controlsOffScreen(page: Page, insets = NO_INSETS): Promise<string[]> {
+  return page.evaluate((edges) => {
     // A control in a list that scrolls is reached by scrolling, so only fixed controls must be on screen.
     function isInScrollingArea(control: HTMLElement): boolean {
       for (let area = control.parentElement; area !== null; area = area.parentElement) {
@@ -67,10 +72,21 @@ export function controlsOffScreen(page: Page): Promise<string[]> {
       .filter((control) => !isInScrollingArea(control))
       .filter((control) => {
         const box = control.getBoundingClientRect();
-        return box.left < 0 || box.top < 0 || box.right > innerWidth || box.bottom > innerHeight;
+        const isOutside = box.left < edges.left || box.top < edges.top;
+        return (
+          isOutside ||
+          box.right > innerWidth - edges.right ||
+          box.bottom > innerHeight - edges.bottom
+        );
       })
       .map((control) => control.getAttribute('aria-label') ?? control.textContent);
-  });
+  }, insets);
+}
+
+/** Makes the browser report a phone's safe-area insets, as an iPhone's notch and home bar would. */
+export async function setSafeAreaInsets(page: Page, insets: SafeAreaInsets): Promise<void> {
+  const browser = await page.context().newCDPSession(page);
+  await browser.send('Emulation.setSafeAreaInsetsOverride', { insets });
 }
 
 /** Pairs of the toolbar's parts (title, buttons, run controls) that lie over each other, by their names. */

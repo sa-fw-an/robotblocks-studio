@@ -38,6 +38,7 @@ import './settings.css';
 import './dialogs.css';
 import './switch.css';
 import './phone.css';
+import './safe-area.css';
 import './look.css';
 import './motion.css';
 
