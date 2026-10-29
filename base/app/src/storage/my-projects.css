@@ -1,0 +1,113 @@
+/* My Projects: the actions on top, the stored projects as one list, the backup buttons under it (05 §11.2).
+   Colours come only from the theme's CSS variables (09 §8). */
+.rbs-my-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rbs-my-projects-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.rbs-my-projects-actions.is-backup {
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--ui-border);
+}
+
+.rbs-my-projects-problem {
+  margin: 0;
+  color: var(--ui-error);
+  font-size: var(--rbs-text-md);
+}
+
+/* One bordered list, a hairline between rows, like Settings' Project list. */
+.rbs-project-list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  list-style: none;
+}
+
+.rbs-project-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.625rem 0.75rem 0.625rem 1rem;
+}
+
+.rbs-project-row + .rbs-project-row {
+  border-block-start: 1px solid var(--ui-border);
+}
+
+/* The title leads; when it was last changed sits under it, muted. */
+.rbs-project-words {
+  display: flex;
+  flex: 1 1 12rem;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rbs-project-title {
+  overflow: hidden;
+  font-weight: var(--rbs-weight-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rbs-project-words time {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+.rbs-project-buttons,
+.rbs-project-change {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+/* Renaming or the delete question takes the row's whole width under the title. */
+.rbs-project-change {
+  flex-basis: 100%;
+  align-items: flex-end;
+}
+
+.rbs-project-change p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.rbs-project-change label {
+  display: flex;
+  flex: 1 1 12rem;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+.rbs-project-change input {
+  box-sizing: border-box;
+  min-height: var(--rbs-touch);
+  padding: 0 0.75rem;
+  border: 1px solid var(--rbs-border-strong);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font-size: 1rem;
+}
+
+/* On a phone the buttons share the row's width under the title, so each is easy to hit. */
+.rbs-window[data-phone-view] .rbs-project-buttons {
+  flex-basis: 100%;
+}
+
+.rbs-window[data-phone-view] .rbs-project-buttons button {
+  flex: 1;
+}

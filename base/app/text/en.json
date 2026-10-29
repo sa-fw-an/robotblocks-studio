@@ -312,7 +312,7 @@
       "save": "Save preset",
       "untitled": "My preset",
       "saved": "{name} is saved. Share the file with your class.",
-      "fileLabel": "Preset file",
+      "fileLabel": "Choose a preset file…",
       "notPreset": "This isn't a preset file.",
       "switchQuestion": "Switch to {name}? Your project stays open.",
       "switchYes": "Switch",
