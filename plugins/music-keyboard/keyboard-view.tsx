@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
+import type { MusicTempoService } from '../music/services';
 import type { ToolsService } from '../tools/services';
 import { ExtraKeys } from './extra-keys';
 import { KeyboardButtons, MidiButton } from './keyboard-buttons';
@@ -26,8 +27,6 @@ const ROW_STYLE: CSSProperties = {
   gap: 8,
   alignItems: 'center',
 };
-// v3's keyboard starts at the project's tempo, 90 by default; recorded lengths are read at this tempo.
-const DEFAULT_TEMPO = 90;
 const LOWEST_TEMPO = 30;
 const HIGHEST_TEMPO = 1000;
 
@@ -158,7 +157,10 @@ export function KeyboardView({ api, toolWindow }: ToolProps): ReactNode {
   const setupKeys = useSetupKeys(api, toolWindow);
   const [octave, setOctave] = useState(FIRST_OCTAVE);
   const pianoKeys = showPianoKeys(setupKeys, octave);
-  const [bpm, setBpm] = useState(DEFAULT_TEMPO);
+  // v3's keyboard starts at the project's tempo; recorded lengths are read at the tempo in the box.
+  const [bpm, setBpm] = useState(() =>
+    api.services.get<MusicTempoService>('music.tempo').projectTempo(),
+  );
   const { recorder, notes, edit, clear } = useKeyboardNotes(api, toolWindow, bpm);
   const midi = useMidi(recorder);
   const playback = usePlayback(api, notes, bpm);

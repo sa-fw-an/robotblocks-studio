@@ -27,8 +27,9 @@ and record them into note blocks. Rewritten from v3's `widgets/musickeyboard.js`
   only when pressed. MIDI note 60 is C4. A refusal or no device says "No MIDI keyboard found".
 - A press plays a short preview (the electronic synth, equal temperament from A4 = 440 Hz); the
   recording times the whole press. Keys pressed within 100 ms of each other are one chord.
-- Lengths are read at the tempo in the box (90 by default) and rounded to the nearest sixteenth
-  note, at least one; a gap of a sixteenth or more becomes a rest.
+- The tempo box starts at the project's tempo (from music's `music.tempo` service). Lengths are
+  read at the tempo in the box and rounded to the nearest sixteenth note, at least one; a gap of a
+  sixteenth or more becomes a rest.
 - The recorded notes show as a table in a line, like v3's: each note's keys (or "rest"), a list
   to pick its length from 1/16 to 1/1, **Split** (two equal halves; only when each half is a whole
   number of sixteenths) and **Delete**. An edit keeps the notes as shown, so notes played after it
