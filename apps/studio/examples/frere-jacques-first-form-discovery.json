@@ -53,7 +53,12 @@
     },
     "b20": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
     "b18": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b20" } },
-    "b1": { "name": "logic.action", "slots": { "name": "FJ" }, "inside": { "do": "b3" } },
+    "b1": {
+      "name": "logic.action",
+      "slots": { "name": "FJ" },
+      "inside": { "do": "b3" },
+      "collapsed": true
+    },
     "b23": { "name": "logic.do", "slots": { "name": "FJ" } },
     "b28": { "name": "music.pitch", "slots": { "pitch": { "name": "ti", "octave": 4 } } },
     "b26": {
@@ -71,7 +76,12 @@
     },
     "b38": { "name": "music.pitch", "slots": { "pitch": { "name": "re", "octave": 5 } } },
     "b36": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "b38" } },
-    "b24": { "name": "logic.action", "slots": { "name": "DV" }, "inside": { "do": "b26" } },
+    "b24": {
+      "name": "logic.action",
+      "slots": { "name": "DV" },
+      "inside": { "do": "b26" },
+      "collapsed": true
+    },
     "b41": { "name": "logic.do", "slots": { "name": "DV" } },
     "b46": { "name": "music.pitch", "slots": { "pitch": { "name": "re", "octave": 5 } } },
     "b44": {
@@ -110,7 +120,12 @@
     },
     "b71": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
     "b69": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b71" } },
-    "b42": { "name": "logic.action", "slots": { "name": "SLM" }, "inside": { "do": "b44" } },
+    "b42": {
+      "name": "logic.action",
+      "slots": { "name": "SLM" },
+      "inside": { "do": "b44" },
+      "collapsed": true
+    },
     "b74": { "name": "logic.do", "slots": { "name": "SLM" } },
     "b79": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
     "b77": {
@@ -128,7 +143,12 @@
     },
     "b89": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
     "b87": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "b89" } },
-    "b75": { "name": "logic.action", "slots": { "name": "DDD" }, "inside": { "do": "b77" } },
+    "b75": {
+      "name": "logic.action",
+      "slots": { "name": "DDD" },
+      "inside": { "do": "b77" },
+      "collapsed": true
+    },
     "b92": { "name": "logic.do", "slots": { "name": "DDD" } },
     "b93": { "name": "logic.repeat", "slots": { "times": 2 } },
     "b95": { "name": "logic.repeat", "slots": { "times": 2 } },

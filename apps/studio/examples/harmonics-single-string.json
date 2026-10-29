@@ -95,7 +95,12 @@
       "inside": { "do": "b29d" }
     },
     "b29d": { "name": "logic.do", "slots": { "name": "action", "inputs": [] } },
-    "b24": { "name": "logic.start", "slots": { "name": "1" }, "inside": { "do": "b26" } },
+    "b24": {
+      "name": "logic.start",
+      "slots": { "name": "1" },
+      "inside": { "do": "b26" },
+      "collapsed": true
+    },
     "b47": { "name": "turtle.pen-up", "next": "b48" },
     "b51": { "name": "stage.top" },
     "b53": { "name": "ensemble.name" },
@@ -111,7 +116,12 @@
       "inside": { "do": "b56d" }
     },
     "b56d": { "name": "logic.do", "slots": { "name": "action", "inputs": [] } },
-    "b44": { "name": "logic.start", "slots": { "name": "2" }, "inside": { "do": "b47" } },
+    "b44": {
+      "name": "logic.start",
+      "slots": { "name": "2" },
+      "inside": { "do": "b47" },
+      "collapsed": true
+    },
     "b62": { "name": "turtle.pen-up", "next": "b63" },
     "b66": { "name": "stage.top" },
     "b68": { "name": "ensemble.name" },
@@ -127,7 +137,12 @@
       "inside": { "do": "b71d" }
     },
     "b71d": { "name": "logic.do", "slots": { "name": "action", "inputs": [] } },
-    "b59": { "name": "logic.start", "slots": { "name": "3" }, "inside": { "do": "b62" } },
+    "b59": {
+      "name": "logic.start",
+      "slots": { "name": "3" },
+      "inside": { "do": "b62" },
+      "collapsed": true
+    },
     "b77": { "name": "turtle.pen-up", "next": "b78" },
     "b81": { "name": "stage.top" },
     "b83": { "name": "ensemble.name" },
@@ -143,7 +158,12 @@
       "inside": { "do": "b86d" }
     },
     "b86d": { "name": "logic.do", "slots": { "name": "action", "inputs": [] } },
-    "b74": { "name": "logic.start", "slots": { "name": "4" }, "inside": { "do": "b77" } },
+    "b74": {
+      "name": "logic.start",
+      "slots": { "name": "4" },
+      "inside": { "do": "b77" },
+      "collapsed": true
+    },
     "b92": { "name": "turtle.pen-up", "next": "b93" },
     "b96": { "name": "stage.top" },
     "b98": { "name": "ensemble.name" },
@@ -159,7 +179,12 @@
       "inside": { "do": "b101d" }
     },
     "b101d": { "name": "logic.do", "slots": { "name": "action", "inputs": [] } },
-    "b89": { "name": "logic.start", "slots": { "name": "5" }, "inside": { "do": "b92" } },
+    "b89": {
+      "name": "logic.start",
+      "slots": { "name": "5" },
+      "inside": { "do": "b92" },
+      "collapsed": true
+    },
     "b107": { "name": "turtle.pen-up", "next": "b108" },
     "b111": { "name": "stage.top" },
     "b113": { "name": "ensemble.name" },
@@ -175,7 +200,12 @@
       "inside": { "do": "b116d" }
     },
     "b116d": { "name": "logic.do", "slots": { "name": "action", "inputs": [] } },
-    "b104": { "name": "logic.start", "slots": { "name": "6" }, "inside": { "do": "b107" } },
+    "b104": {
+      "name": "logic.start",
+      "slots": { "name": "6" },
+      "inside": { "do": "b107" },
+      "collapsed": true
+    },
     "b122": { "name": "turtle.pen-up", "next": "b123" },
     "b126": { "name": "stage.top" },
     "b128": { "name": "ensemble.name" },
@@ -191,7 +221,12 @@
       "inside": { "do": "b131d" }
     },
     "b131d": { "name": "logic.do", "slots": { "name": "action", "inputs": [] } },
-    "b119": { "name": "logic.start", "slots": { "name": "7" }, "inside": { "do": "b122" } },
+    "b119": {
+      "name": "logic.start",
+      "slots": { "name": "7" },
+      "inside": { "do": "b122" },
+      "collapsed": true
+    },
     "b137": { "name": "turtle.pen-up", "next": "b138" },
     "b141": { "name": "stage.top" },
     "b143": { "name": "ensemble.name" },
@@ -207,7 +242,12 @@
       "inside": { "do": "b146d" }
     },
     "b146d": { "name": "logic.do", "slots": { "name": "action", "inputs": [] } },
-    "b134": { "name": "logic.start", "slots": { "name": "8" }, "inside": { "do": "b137" } },
+    "b134": {
+      "name": "logic.start",
+      "slots": { "name": "8" },
+      "inside": { "do": "b137" },
+      "collapsed": true
+    },
     "b152": { "name": "turtle.pen-up", "next": "b153" },
     "b156": { "name": "stage.top" },
     "b158": { "name": "ensemble.name" },
@@ -223,7 +263,12 @@
       "inside": { "do": "b161d" }
     },
     "b161d": { "name": "logic.do", "slots": { "name": "action", "inputs": [] } },
-    "b149": { "name": "logic.start", "slots": { "name": "9" }, "inside": { "do": "b152" } },
+    "b149": {
+      "name": "logic.start",
+      "slots": { "name": "9" },
+      "inside": { "do": "b152" },
+      "collapsed": true
+    },
     "b167": { "name": "turtle.pen-up", "next": "b168" },
     "b171": { "name": "stage.top" },
     "b173": { "name": "ensemble.name" },
@@ -239,7 +284,12 @@
       "inside": { "do": "b176d" }
     },
     "b176d": { "name": "logic.do", "slots": { "name": "action", "inputs": [] } },
-    "b164": { "name": "logic.start", "slots": { "name": "10" }, "inside": { "do": "b167" } },
+    "b164": {
+      "name": "logic.start",
+      "slots": { "name": "10" },
+      "inside": { "do": "b167" },
+      "collapsed": true
+    },
     "b183": { "name": "turtle.pen-up", "next": "b184" },
     "b187": { "name": "stage.top" },
     "b189": { "name": "ensemble.name" },
@@ -255,7 +305,12 @@
       "inside": { "do": "b192d" }
     },
     "b192d": { "name": "logic.do", "slots": { "name": "action", "inputs": [] } },
-    "b180": { "name": "logic.start", "slots": { "name": "11" }, "inside": { "do": "b183" } },
+    "b180": {
+      "name": "logic.start",
+      "slots": { "name": "11" },
+      "inside": { "do": "b183" },
+      "collapsed": true
+    },
     "b198": { "name": "turtle.pen-up", "next": "b199" },
     "b202": { "name": "stage.top" },
     "b204": { "name": "ensemble.name" },
@@ -271,6 +326,11 @@
       "inside": { "do": "b207d" }
     },
     "b207d": { "name": "logic.do", "slots": { "name": "action", "inputs": [] } },
-    "b195": { "name": "logic.start", "slots": { "name": "12" }, "inside": { "do": "b198" } }
+    "b195": {
+      "name": "logic.start",
+      "slots": { "name": "12" },
+      "inside": { "do": "b198" },
+      "collapsed": true
+    }
   }
 }

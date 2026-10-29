@@ -32,7 +32,7 @@
     "b188": { "name": "music.set-meter", "slots": { "beats": 4, "value": "1/4" }, "next": "b321" },
     "b321": { "name": "music.pickup", "slots": { "length": "3/4" }, "next": "b207" },
     "b207": { "name": "logic.do", "slots": { "name": "high_a" } },
-    "b0": { "name": "logic.start", "inside": { "do": "b335" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b335" }, "collapsed": true },
     "b334": { "name": "turtle.pen-up", "next": "b331" },
     "b331": { "name": "turtle.set-xy", "slots": { "x": 50, "y": 0 }, "next": "b198" },
     "b198": {
@@ -43,7 +43,7 @@
     "b37": { "name": "music.set-meter", "slots": { "beats": 4, "value": "1/4" }, "next": "b326" },
     "b326": { "name": "music.pickup", "slots": { "length": "3/4" }, "next": "b208" },
     "b208": { "name": "logic.do", "slots": { "name": "low_a" } },
-    "b197": { "name": "logic.start", "inside": { "do": "b334" } },
+    "b197": { "name": "logic.start", "inside": { "do": "b334" }, "collapsed": true },
     "b6": { "name": "music.pitch", "slots": { "pitch": { "name": "A", "octave": 5 } } },
     "b1": {
       "name": "music.note",
@@ -158,7 +158,12 @@
     },
     "b181": { "name": "music.pitch", "slots": { "pitch": { "name": "A", "octave": 5 } } },
     "b176": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b181" } },
-    "b201": { "name": "logic.action", "slots": { "name": "high_a" }, "inside": { "do": "b1" } },
+    "b201": {
+      "name": "logic.action",
+      "slots": { "name": "high_a" },
+      "inside": { "do": "b1" },
+      "collapsed": true
+    },
     "b28": { "name": "music.pitch", "slots": { "pitch": { "name": "E", "octave": 4 } } },
     "b209": {
       "name": "music.note",
@@ -273,6 +278,11 @@
     },
     "b184": { "name": "music.pitch", "slots": { "pitch": { "name": "D", "octave": 4 } } },
     "b308": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b184" } },
-    "b204": { "name": "logic.action", "slots": { "name": "low_a" }, "inside": { "do": "b209" } }
+    "b204": {
+      "name": "logic.action",
+      "slots": { "name": "low_a" },
+      "inside": { "do": "b209" },
+      "collapsed": true
+    }
   }
 }

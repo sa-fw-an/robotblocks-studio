@@ -19,6 +19,8 @@ export type Change =
       before: ProjectSlotValue;
       after: ProjectSlotValue;
     }
+  // Folds a block with a mouth to its top row, or unfolds it. A saved block leaves `collapsed` out when false (05 §3.1).
+  | { kind: 'setCollapsed'; id: BlockId; before: boolean; after: boolean }
   | { kind: 'addStack'; index: number; stack: Stack }
   | { kind: 'removeStack'; index: number; stack: Stack }
   | { kind: 'moveStack'; top: BlockId; before: Position; after: Position }

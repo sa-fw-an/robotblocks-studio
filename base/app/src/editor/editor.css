@@ -134,6 +134,7 @@
 [dir='rtl'] .rbs-block .rbs-block-label,
 [dir='rtl'] .rbs-block .rbs-slot-name,
 [dir='rtl'] .rbs-block .rbs-failure,
+[dir='rtl'] .rbs-block .rbs-hidden-count span,
 [dir='rtl'] .rbs-value-box span {
   transform: scaleX(-1);
 }
@@ -206,6 +207,66 @@
 .rbs-warning-badge::after {
   content: '!';
   font-weight: bold;
+}
+
+/* The "…3" badge on a collapsed block: a soft tint of the block's own text colour, centred in its row (08 §4.4). */
+.rbs-block .rbs-hidden-count {
+  position: absolute;
+  height: 20px;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--rbs-radius-badge);
+  background: color-mix(in srgb, var(--block-text) 18%, transparent);
+  color: var(--block-text);
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.rbs-hidden-count span::before {
+  content: attr(data-words);
+}
+
+.rbs-hidden-count:focus-visible {
+  outline: var(--rbs-focus-outline);
+}
+
+/* A collapsed block that hides a failed block shows this red badge on its top corner (08 §12). */
+.rbs-hidden-failure {
+  position: absolute;
+  top: -10px;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--rbs-radius-badge);
+  background: var(--ui-error);
+  color: var(--ui-panel);
+  text-align: center;
+  line-height: 22px;
+}
+
+.rbs-hidden-failure::after {
+  content: '!';
+  font-weight: bold;
+}
+
+.rbs-hidden-problem {
+  color: var(--ui-text);
+}
+
+.rbs-hidden-problem button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.rbs-hidden-problem button:focus-visible {
+  outline: var(--rbs-focus-outline);
 }
 
 .rbs-drop-mark {

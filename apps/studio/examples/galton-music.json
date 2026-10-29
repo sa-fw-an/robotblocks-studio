@@ -222,7 +222,8 @@
     "b113": {
       "name": "logic.action",
       "slots": { "name": "goto the top" },
-      "inside": { "do": "b3" }
+      "inside": { "do": "b3" },
+      "collapsed": true
     }
   }
 }

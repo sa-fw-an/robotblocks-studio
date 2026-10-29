@@ -9,6 +9,7 @@ import { followPress } from './pointer-press';
 import { findPlaces, findStackTop } from './project-places';
 import { makePulledOut } from './pull-out';
 import { listSelectedBlocks, listSelectedTops, toggleSelected } from './selection';
+import { makeFoldStep } from './collapse-steps';
 
 // Whether the last press on a value box was a tap. A long press or a drag ends in a click too,
 // and that click must not open the picker.
@@ -141,6 +142,9 @@ export function makeBlockActions(editor: BlockEditor, project: Project): BlockAc
     onWarningTap: (box) => {
       const isOpen = editor.workspace.getState().warningBlock === box.id;
       editor.workspace.setState({ warningBlock: isOpen ? undefined : box.id });
+    },
+    onHiddenCountTap: (box) => {
+      editor.source.apply(makeFoldStep(project, box.id, false));
     },
   };
 }

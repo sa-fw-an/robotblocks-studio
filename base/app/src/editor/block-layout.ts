@@ -4,8 +4,11 @@ import { isSlotHidden, readBlockForm } from './block-form';
 import type { BlockForm } from './block-form';
 import { isSamePieces, moveBox } from './block-pieces';
 import type { HeldPiece, SavedPiece } from './block-pieces';
+import { fillWords } from '../window/language-files';
 import {
   ARM_WIDTH,
+  BADGE_FONT_SIZE,
+  BADGE_PADDING,
   BLOCK_FONT_SIZE,
   END_POINT_DEPTH,
   FOOT_HEIGHT,
@@ -16,7 +19,8 @@ import {
   START_CAP_HEIGHT,
   TEXT_PADDING,
 } from './geometry';
-import type { BlockBox, LayoutParts, Piece, StackLayout } from './layout-types';
+import { countHiddenBlocks } from './hidden-blocks';
+import type { BlockBox, HiddenBadge, LayoutParts, Piece, StackLayout } from './layout-types';
 import { drawOutline } from './outline';
 import { listChain } from './project-places';
 import { layoutPlainSlot, layoutSlots } from './slot-layout';
@@ -44,7 +48,15 @@ type Reading = {
   form: BlockForm;
   look: BlockLook | undefined;
   label: string;
+  // The "…3" badge's words on a collapsed block, saying how many blocks it hides (08 §4.4).
+  hiddenWords: string | undefined;
 };
+
+function readHiddenWords(layout: Layout, id: BlockId, block: ProjectBlock): string | undefined {
+  if (block.collapsed !== true) return undefined;
+  const count = countHiddenBlocks(layout.project, id);
+  return fillWords(layout.findText('editor.hiddenCount'), { count });
+}
 
 function readBlock(layout: Layout, id: BlockId, isInSlot: boolean): Reading {
   const block = layout.project.blocks[id];
@@ -52,11 +64,24 @@ function readBlock(layout: Layout, id: BlockId, isInSlot: boolean): Reading {
   const look = layout.findLook(block.name);
   const form = readBlockForm((name) => layout.findLook(name)?.definition, block, isInSlot);
   // A placeholder is labelled with its full name (08 §4.4).
-  return { id, block, form, look, label: look?.text.label ?? block.name };
+  const label = look?.text.label ?? block.name;
+  return { id, block, form, look, label, hiddenWords: readHiddenWords(layout, id, block) };
+}
+
+// The badge sits just after the label, a word's gap away.
+function placeHiddenBadge(
+  layout: Layout,
+  { label, hiddenWords }: Reading,
+): HiddenBadge | undefined {
+  if (hiddenWords === undefined) return undefined;
+  const left = Math.ceil(2 * TEXT_PADDING + layout.measureText(label, BLOCK_FONT_SIZE));
+  const width = Math.ceil(layout.measureText(hiddenWords, BADGE_FONT_SIZE) + 2 * BADGE_PADDING);
+  return { words: hiddenWords, left, width };
 }
 
 // The words sit on the left and the block is as wide as they need, down to a minimum (08 §4.2).
-function measureBody(layout: Layout, { block, form, look, label }: Reading): number {
+function measureBody(layout: Layout, reading: Reading): number {
+  const { block, form, look, label } = reading;
   const shownSlots = Object.entries(form.slots).filter(
     ([slot, definition]) => !isSlotHidden(definition, block.slots?.[slot]),
   );
@@ -65,8 +90,14 @@ function measureBody(layout: Layout, { block, form, look, label }: Reading): num
   const plugRoom = slotNames.length > 0 ? PLUG_WIDTH : 0;
   const nameWidth =
     slotNames.length >= 2 ? widest(layout, slotNames, SLOT_NAME_FONT_SIZE) + TEXT_PADDING : 0;
+  const badge = placeHiddenBadge(layout, reading);
+  const badgeWidth = badge === undefined ? 0 : badge.width + TEXT_PADDING;
   const labelWidth =
-    layout.measureText(label, BLOCK_FONT_SIZE) + 2 * TEXT_PADDING + nameWidth + plugRoom;
+    layout.measureText(label, BLOCK_FONT_SIZE) +
+    2 * TEXT_PADDING +
+    badgeWidth +
+    nameWidth +
+    plugRoom;
   const mouthLabels = Object.values(look?.text.mouths ?? {});
   const mouthWidth = widest(layout, mouthLabels, BLOCK_FONT_SIZE) + 2 * TEXT_PADDING;
   const plug = form.shape === 'value' || form.shape === 'yes-no' ? PLUG_WIDTH : 0;
@@ -103,6 +134,7 @@ function heightBelowMouths(form: BlockForm): number {
 
 type Measured = {
   bodyWidth: number;
+  hidden: HiddenBadge | undefined;
   capHeight: number;
   size: Size;
   slots: SlotColumn;
@@ -110,7 +142,7 @@ type Measured = {
 };
 
 function makeBox(reading: Reading, place: Place, measured: Measured): BlockBox {
-  const { bodyWidth, capHeight, size, slots, mouths } = measured;
+  const { bodyWidth, hidden, capHeight, size, slots, mouths } = measured;
   const plan = mouths.plan.map((space) => ({
     top: space.top - place.y,
     bottom: space.bottom - place.y,
@@ -127,6 +159,7 @@ function makeBox(reading: Reading, place: Place, measured: Measured): BlockBox {
     label: reading.label,
     labelY: place.y + capHeight,
     look: reading.look,
+    hidden,
     outline: drawOutline({
       shape,
       bodyWidth,
@@ -145,7 +178,7 @@ function measurePlainBlock(layout: Layout, reading: Reading, place: Place): Size
   const bodyWidth = slots.boxes[0]?.boxWidth ?? MIN_BODY_WIDTH;
   const size = { width: bodyWidth, height: ROW_HEIGHT };
   const mouths: MouthColumn = { places: [], plan: [], width: 0, bottom: place.y };
-  const measured = { bodyWidth, capHeight: 0, size, slots, mouths };
+  const measured = { bodyWidth, hidden: undefined, capHeight: 0, size, slots, mouths };
   layout.boxes.push(makeBox({ ...reading, label: '' }, place, measured));
   return size;
 }
@@ -169,7 +202,8 @@ function measureBlock(layout: Layout, id: BlockId, place: Place): Size {
     width: Math.max(bodyWidth, bodyWidth - PLUG_WIDTH + slots.width, mouths.width),
     height: mouths.bottom - place.y + heightBelowMouths(reading.form),
   };
-  layout.boxes.push(makeBox(reading, place, { bodyWidth, capHeight, size, slots, mouths }));
+  const hidden = placeHiddenBadge(layout, reading);
+  layout.boxes.push(makeBox(reading, place, { bodyWidth, hidden, capHeight, size, slots, mouths }));
   return size;
 }
 
@@ -192,7 +226,8 @@ function makePiece(layout: Layout, id: BlockId, isInSlot: boolean, data: string)
 function findPiece(layout: Layout, id: BlockId, isInSlot: boolean): Piece {
   const found = layout.pieces.next.get(id);
   if (found?.isInSlot === isInSlot) return found.piece;
-  const data = JSON.stringify(layout.project.blocks[id]);
+  // A collapsed block's badge counts the blocks it hides, so a change in there re-measures it.
+  const data = `${JSON.stringify(layout.project.blocks[id])} ${countHiddenBlocks(layout.project, id)}`;
   const last = layout.pieces.last.get(id);
   const saved =
     last !== undefined && isStillGood(layout, last, data, isInSlot)

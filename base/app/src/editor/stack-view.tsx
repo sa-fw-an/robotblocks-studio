@@ -12,10 +12,13 @@ export type DrawnArea = { left: number; top: number; right: number; bottom: numb
 /** What every block in the workspace needs to know to draw its status. It changes only after an edit, a drag start or a new selection. */
 export type WorkspaceStatus = {
   failures: Record<BlockId, string>;
+  // Each collapsed block that hides a failed block, with that failure's words (08 §12).
+  hiddenFailures: Record<BlockId, string>;
   misplaced: ReadonlySet<BlockId>;
   moving: ReadonlySet<BlockId>;
   selected: ReadonlySet<BlockId>;
   warningWords: (box: BlockBox) => string;
+  expandWords: string;
 };
 
 type StackViewProps = {
@@ -84,11 +87,13 @@ export const StackView = memo(function StackView(props: StackViewProps) {
               stackPlace={layout}
               isRunning={running.has(box.id)}
               failure={status.failures[box.id]}
+              hiddenFailure={status.hiddenFailures[box.id]}
               isMisplaced={status.misplaced.has(box.id)}
               isSelected={status.selected.has(box.id)}
               slotTarget={slotTarget?.block === box.id ? slotTarget : undefined}
               actions={actions}
               warningWords={status.misplaced.has(box.id) ? status.warningWords(box) : ''}
+              expandWords={status.expandWords}
             />
           ),
         )}

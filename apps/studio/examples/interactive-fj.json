@@ -77,7 +77,12 @@
     },
     "b17": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
     "b15": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b17" } },
-    "b1": { "name": "logic.action", "slots": { "name": "chunk0" }, "inside": { "do": "b3" } },
+    "b1": {
+      "name": "logic.action",
+      "slots": { "name": "chunk0" },
+      "inside": { "do": "b3" },
+      "collapsed": true
+    },
     "b23": { "name": "music.pitch", "slots": { "pitch": { "name": "ti", "octave": 4 } } },
     "b21": {
       "name": "music.note",
@@ -94,7 +99,12 @@
     },
     "b31": { "name": "music.pitch", "slots": { "pitch": { "name": "re", "octave": 5 } } },
     "b29": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "b31" } },
-    "b19": { "name": "logic.action", "slots": { "name": "chunk1" }, "inside": { "do": "b21" } },
+    "b19": {
+      "name": "logic.action",
+      "slots": { "name": "chunk1" },
+      "inside": { "do": "b21" },
+      "collapsed": true
+    },
     "b63": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
     "b61": {
       "name": "music.note",
@@ -111,7 +121,12 @@
     },
     "b71": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
     "b69": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "b71" } },
-    "b33": { "name": "logic.action", "slots": { "name": "chunk2" }, "inside": { "do": "b61" } },
+    "b33": {
+      "name": "logic.action",
+      "slots": { "name": "chunk2" },
+      "inside": { "do": "b61" },
+      "collapsed": true
+    },
     "b37": { "name": "music.pitch", "slots": { "pitch": { "name": "re", "octave": 5 } } },
     "b35": {
       "name": "music.note",
@@ -149,6 +164,11 @@
     },
     "b57": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
     "b55": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b57" } },
-    "b59": { "name": "logic.action", "slots": { "name": "chunk3" }, "inside": { "do": "b35" } }
+    "b59": {
+      "name": "logic.action",
+      "slots": { "name": "chunk3" },
+      "inside": { "do": "b35" },
+      "collapsed": true
+    }
   }
 }
