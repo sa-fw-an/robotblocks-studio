@@ -36,7 +36,10 @@ function notInThisFake(): never {
 }
 
 function makeFakeSound(record: Asked, hasDrums: boolean): SoundService {
-  const instruments = ['sound.electronic-synth', ...(hasDrums ? ['drums.snare'] : [])];
+  const instruments = [
+    'sound.electronic-synth',
+    ...(hasDrums ? ['drums.snare', 'drums.kick'] : []),
+  ];
   return {
     listInstruments: () => instruments,
     playNow: (note) => record.notes.push(note),

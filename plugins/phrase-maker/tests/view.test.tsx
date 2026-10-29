@@ -135,6 +135,40 @@ test('Drum is offered only when the drums plugin is on', async () => {
   expect(screen.getByRole('button', { name: 'Hertz' })).toBeTruthy();
 });
 
+test("changing a row's pitch and octave renames the row, keeps its marks and saves the new pitch", async () => {
+  const { record } = await showPhraseMaker();
+  fireEvent.click(cell('sol 4', 1));
+  fireEvent.click(screen.getByRole('button', { name: 'sol 4' }));
+
+  fireEvent.change(screen.getByRole('combobox', { name: 'Pitch name' }), {
+    target: { value: 'fa' },
+  });
+  fireEvent.change(screen.getByRole('combobox', { name: 'Sharp or flat' }), {
+    target: { value: '#' },
+  });
+  fireEvent.change(screen.getByRole('spinbutton', { name: 'Octave' }), { target: { value: '5' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
+
+  expect(cell('fa♯ 5', 1).getAttribute('aria-pressed')).toBe('true');
+  const pitches = record.applied[0]?.changes.flatMap((change) =>
+    change.kind === 'addBlock' && change.block.name === 'music.pitch' ? [change.block.slots] : [],
+  );
+  expect(pitches).toEqual([{ pitch: { name: 'fa#', octave: 5 } }]);
+});
+
+test('a drum row picks another drum, and a hertz row takes a typed number', async () => {
+  await showPhraseMaker();
+  fireEvent.click(screen.getByRole('button', { name: 'snare' }));
+  fireEvent.change(screen.getByRole('combobox', { name: 'Drum' }), {
+    target: { value: 'kick' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Hertz' }));
+  fireEvent.change(screen.getByRole('spinbutton', { name: 'Hertz' }), { target: { value: '440' } });
+
+  const rows = screen.getAllByRole('rowheader').map((header) => header.textContent);
+  expect(rows.slice(-2)).toEqual(['440 Hz', 'kick']);
+});
+
 test('opened from a tool block, the rows come from the blocks inside it', async () => {
   const project = makeToolProject([
     { name: 'music.pitch', slots: { pitch: { name: 'do', octave: 5 } } },

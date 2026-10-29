@@ -4,6 +4,7 @@ import {
   addColumnAfter,
   addRow,
   canSplit,
+  changeRow,
   clearMarks,
   hasMarks,
   joinWithNext,
@@ -104,6 +105,12 @@ test('a new drum row goes under the last drum, and with no row of its kind under
   const kick: GridRow = { kind: 'drum', drum: 'kick' };
   expect(addRow(makeGrid(), kick).rowIndex).toBe(3);
   expect(addRow(makeGrid(), { kind: 'hertz', hertz: 392 }).rowIndex).toBe(2);
+});
+
+test('changing a row keeps its marks, so the notes stay where they were', () => {
+  const changed = changeRow(toggleCell(makeGrid(), 1, 0), 0, { kind: 'hertz', hertz: 392 });
+  expect(changed.rows[0]).toEqual({ kind: 'hertz', hertz: 392 });
+  expect(changed.columns[1]?.marked).toEqual([0]);
 });
 
 test('sort puts the highest pitch first, drums last, and merges rows that name the same pitch', () => {
