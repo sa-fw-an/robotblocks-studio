@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openApp } from './app-page';
+import { openApp, pickPreset } from './app-page';
 
 test.use({ viewport: { width: 1280, height: 800 } });
 
@@ -18,4 +18,14 @@ test('Settings scrolls with the same thin, quiet scrollbar as the palette bar', 
 
   expect(settingsScrollbar).toEqual(await readScrollbar('.rbs-palette-bar'));
   expect(settingsScrollbar[1]).not.toBe('auto');
+});
+
+test('on a wide window the run tray sits in the middle of the toolbar', async ({ page }) => {
+  await openApp(page);
+  await pickPreset(page, 'Studio');
+
+  const tray = await page.locator('.rbs-run').boundingBox();
+
+  const middle = (tray?.x ?? 0) + (tray?.width ?? 0) / 2;
+  expect(Math.abs(middle - 1280 / 2)).toBeLessThan(1);
 });

@@ -19,6 +19,20 @@
   min-width: 0;
 }
 
+/* On a wide window the run tray sits in the middle: both sides share the room left over equally.
+   The end keeps room for all its buttons; a long title gives way with "…". */
+@media (min-width: 1024px) {
+  .rbs-toolbar-start,
+  .rbs-toolbar-end {
+    flex: 1 1 0;
+  }
+
+  .rbs-toolbar-end {
+    justify-content: flex-end;
+    min-width: max-content;
+  }
+}
+
 .rbs-title {
   display: flex;
   flex-direction: column;
