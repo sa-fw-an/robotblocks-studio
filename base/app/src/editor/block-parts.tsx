@@ -90,8 +90,7 @@ function ValueBox(props: SlotProps & { focusProps: SlotFocusProps }) {
         actions.onValuePress(box, slot, event);
       }}
       onClick={(event) => {
-        // A click with no pointer press is a key or a screen reader; a press is handled on pointer down.
-        if (event.detail === 0) actions.onSlotTap(box, slot);
+        actions.onSlotClick(box, slot, event.detail === 0);
       }}
     >
       <ValueBoxDrawing box={box} slot={slot} />
