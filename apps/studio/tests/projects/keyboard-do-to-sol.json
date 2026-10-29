@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "p_keyboard_do_to_sol",
+  "title": "Keyboard do to sol",
+  "created": "2026-10-30T00:00:00Z",
+  "modified": "2026-10-30T00:00:00Z",
+  "app": "0.5.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "music", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "tools", "version": 1 },
+    { "name": "music-keyboard", "version": 1 }
+  ],
+  "settings": { "music": { "tempo": 120 } },
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "k1", "x": 40, "y": 40 }],
+  "blocks": {
+    "k1": { "name": "music-keyboard.music-keyboard", "inside": { "do": "p1" } },
+    "p1": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "sol", "octave": 4 } },
+      "next": "p2"
+    },
+    "p2": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "fa", "octave": 4 } },
+      "next": "p3"
+    },
+    "p3": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "mi", "octave": 4 } },
+      "next": "p4"
+    },
+    "p4": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "re", "octave": 4 } },
+      "next": "p5"
+    },
+    "p5": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 4 } } }
+  }
+}
