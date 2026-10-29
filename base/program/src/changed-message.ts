@@ -17,6 +17,7 @@ function changedBlockId(change: Change): BlockId | undefined {
     case 'setLink':
       return change.parent;
     case 'setSlot':
+    case 'setCollapsed':
       return change.id;
     case 'addStack':
     case 'removeStack':
