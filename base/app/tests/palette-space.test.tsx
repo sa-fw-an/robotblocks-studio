@@ -113,6 +113,17 @@ test('dragging the edge resizes the bar as it moves, and stores only where the d
   expect(written).toEqual([['app.paletteBarWidth', 320]]);
 });
 
+test('while the edge is dragged the bar says so, so it follows the pointer without sliding', async () => {
+  await showWindow();
+
+  fireEvent.pointerDown(paletteEdge(), { ...MOUSE, clientX: 256 });
+  fireEvent.pointerMove(paletteEdge(), { ...MOUSE, clientX: 300 });
+  expect(paletteSpace().dataset.resizing).toBe('true');
+
+  fireEvent.pointerUp(paletteEdge(), { ...MOUSE, clientX: 300 });
+  expect(paletteSpace().dataset.resizing).toBeUndefined();
+});
+
 test('the palette bar stays between its narrowest and widest', async () => {
   await showWindow({ stored: { 'app.paletteBarWidth': 9999 } });
   expect(paletteSpace().style.width).toBe('440px');
