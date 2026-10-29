@@ -81,6 +81,16 @@ const SCREENS: Screen[] = [
     },
   },
   {
+    name: 'a collapsed block',
+    open: async (page) => {
+      await openTestProject(page, 'music-and-drawing.json');
+      await page.getByRole('button', { name: 'OK, close' }).click();
+      await workspace(page).getByRole('treeitem').first().focus();
+      await page.keyboard.press('c');
+      await expect(workspace(page).getByRole('treeitem')).toHaveCount(1);
+    },
+  },
+  {
     name: 'block help',
     open: async (page) => {
       await addRepeat(page);
