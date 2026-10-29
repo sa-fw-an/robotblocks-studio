@@ -178,6 +178,7 @@
 }
 
 .rbs-choice-buttons label {
+  position: relative;
   display: flex;
   align-items: center;
   min-height: calc(var(--rbs-touch) - 0.5rem);
@@ -195,14 +196,15 @@
   }
 }
 
-/* The radio itself is hidden and takes no presses, so a press anywhere on the words picks the choice. */
+/* The radio is a hidden dot in its label's empty corner, clear of the words, so a press on either lands where it aims. */
 .rbs-choice-buttons input {
   position: absolute;
+  top: 0;
+  inset-inline-start: 0;
   width: 1px;
   height: 1px;
   margin: 0;
   opacity: 0;
-  pointer-events: none;
 }
 
 .rbs-choice-buttons label:has(input:checked) {
