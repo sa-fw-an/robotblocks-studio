@@ -1,0 +1,27 @@
+{
+  "title": "Arpegio",
+  "description": "Marca un semitono para cada paso de una cuadrícula y escucha las notas de dentro tocadas a través de ella; luego guárdala como acción.",
+  "templates": {
+    "arpeggio": "arpegio"
+  },
+  "arpeggio": {
+    "label": "arpegio",
+    "slots": {
+      "columns": "pasos"
+    },
+    "help": "Haz clic para abrir la herramienta Arpegio, una cuadrícula con esta cantidad de pasos. Cada nota de dentro se toca una vez por paso, subida los semitonos del paso."
+  },
+  "play": "Tocar",
+  "stop": "Parar",
+  "save": "Guardar como acción",
+  "clear": "Borrar",
+  "moveUp": "Subir",
+  "moveDown": "Bajar",
+  "grid": "Pasos del arpegio",
+  "semitones": "Semitonos",
+  "cell": "Paso {step}, {semitones} semitonos arriba",
+  "actionName": "arpegio",
+  "steps": {
+    "save": "Guardar el arpegio como acción"
+  }
+}

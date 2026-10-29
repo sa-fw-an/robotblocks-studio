@@ -23,6 +23,7 @@
     "pitch-drum-matrix",
     "pitch-staircase",
     "pitch-slider",
+    "arpeggio",
     "oscilloscope",
     "sampler",
     "export-png",

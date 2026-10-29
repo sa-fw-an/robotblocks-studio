@@ -1,0 +1,10 @@
+{
+  "templates": {
+    "arpeggio": "아르페지오"
+  },
+  "play": "놀다",
+  "stop": "단계 실행",
+  "clear": "분명한",
+  "moveUp": "위로 이동",
+  "moveDown": "아래로 이동"
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Arpeggio",
+  "description": "Mark a semitone for each step of a grid and hear the notes inside played through it, then keep it as an action.",
+  "templates": {
+    "arpeggio": "arpeggio"
+  },
+  "arpeggio": {
+    "label": "arpeggio",
+    "slots": {
+      "columns": "steps"
+    },
+    "help": "Click to open the Arpeggio tool, a grid with this many steps. Each note inside is played once per step, moved up by the step's semitones."
+  },
+  "play": "Play",
+  "stop": "Stop",
+  "save": "Save as action",
+  "clear": "Clear",
+  "moveUp": "Move up",
+  "moveDown": "Move down",
+  "grid": "Arpeggio steps",
+  "semitones": "Semitones",
+  "cell": "Step {step}, {semitones} semitones up",
+  "actionName": "arpeggio",
+  "steps": {
+    "save": "Save the arpeggio as an action"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Arpeggio rehegua",
+  "templates": {
+    "arpeggio": "arpeggio rehegua"
+  },
+  "play": "Ñembosarái",
+  "stop": "Joko",
+  "clear": "Hesakã",
+  "moveUp": "Eñemongu’e yvate gotyo",
+  "moveDown": "Eñemongu’e oguejy haguã",
+  "actionName": "arpeggio rehegua"
+}

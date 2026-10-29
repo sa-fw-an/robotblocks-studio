@@ -1,0 +1,10 @@
+{
+  "templates": {
+    "arpeggio": "琶音"
+  },
+  "play": "玩",
+  "stop": "停止",
+  "clear": "清除",
+  "moveUp": "向上移動",
+  "moveDown": "下移"
+}

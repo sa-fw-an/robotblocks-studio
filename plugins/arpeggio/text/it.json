@@ -1,0 +1,12 @@
+{
+  "title": "Arpeggio",
+  "templates": {
+    "arpeggio": "arpeggio"
+  },
+  "play": "Suona",
+  "stop": "Interrompere",
+  "clear": "Chiaro",
+  "moveUp": "Vai su",
+  "moveDown": "Spostati giù",
+  "actionName": "arpeggio"
+}
