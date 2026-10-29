@@ -86,7 +86,7 @@ test('A whole program can be built, edited, run and deleted with the keyboard on
   await expect(workspace(page).getByRole('button', { name: 'steps: 200' })).toBeFocused();
 
   await page.keyboard.press('Home');
-  await expect(page.locator(':focus')).toHaveAccessibleName(/^start .*, start,/);
+  await expect(page.locator(':focus')).toHaveAccessibleName(/^start, start,/);
   await page.keyboard.press('r');
 
   await waitForRunToEnd(page, RUN_TIMEOUT_MS);

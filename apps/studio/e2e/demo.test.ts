@@ -46,7 +46,7 @@ async function buildCountingStack(page: Page, at: Point, nth: number): Promise<v
   await choosePalette(page, 'Action');
   await dragBlock(page, 'start', at);
   await choosePalette(page, 'Boxes');
-  const startCorner = await cornerOf(block(page, /^start /).nth(nth));
+  const startCorner = await cornerOf(block(page, /^start,/).nth(nth));
   await dragBlock(page, 'set box 0', {
     x: startCorner.x + START_MOUTH.x,
     y: startCorner.y + START_MOUTH.y,

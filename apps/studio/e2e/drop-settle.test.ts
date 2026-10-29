@@ -66,14 +66,19 @@ async function readFrames(page: Page): Promise<Frame[]> {
   return page.evaluate(() => (window as unknown as { watchedFrames: Frame[] }).watchedFrames);
 }
 
-// No overshoot: once the glide starts, the shift only ever shrinks toward 0 and never crosses it.
+// Where the last glide starts: the last frame whose shift grew. A drag can pass several spots,
+// so a block may glide more than once; each glide starts with a jump in its shift.
+function lastGlideStart(shifts: number[]): number {
+  let start = 0;
+  for (const [index, shift] of shifts.entries()) {
+    if (Math.abs(shift) > Math.abs(shifts[index - 1] ?? 0)) start = index;
+  }
+  return start;
+}
+
+// No overshoot: once the last glide starts, the shift only ever shrinks toward 0 and never crosses it.
 function expectSettlesWithoutOvershoot(allShifts: number[]): void {
-  const shifts = allShifts.slice(
-    Math.max(
-      0,
-      allShifts.findIndex((shift) => shift !== 0),
-    ),
-  );
+  const shifts = allShifts.slice(lastGlideStart(allShifts));
   const sign = Math.sign(shifts[0] ?? 0);
   for (const [index, shift] of shifts.entries()) {
     expect(shift * sign).toBeGreaterThanOrEqual(-TOLERANCE_PX);
