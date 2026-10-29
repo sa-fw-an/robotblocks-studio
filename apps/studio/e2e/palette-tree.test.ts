@@ -154,6 +154,22 @@ test.describe('laptop, 1280 × 800', () => {
   });
 });
 
+test.describe('laptop, 1280 × 800, hiding the palette bar', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('hidden, the palette bar gives all its room to the workspace', async ({ page }) => {
+    await openApp(page);
+    const workspaceSpace = page.locator('#rbs-workspace');
+    const openWidth = (await workspaceSpace.boundingBox())?.width ?? 0;
+
+    await page.keyboard.press('ControlOrMeta+b');
+    await expect(paletteTree(page)).toBeHidden();
+
+    await expect.poll(async () => (await workspaceSpace.boundingBox())?.x).toBe(0);
+    expect((await workspaceSpace.boundingBox())?.width ?? 0).toBeGreaterThan(openWidth + 200);
+  });
+});
+
 test.describe('laptop, 1280 × 800, the palette tree’s motion and headings', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 

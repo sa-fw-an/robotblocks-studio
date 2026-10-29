@@ -68,7 +68,7 @@
    width while they slide out, and stay out of reach once hidden. */
 .rbs-palette-bar[data-closed] {
   overflow: hidden;
-  border-inline-end-color: transparent;
+  border-inline-end-width: 0;
 }
 
 .rbs-palette-bar[data-closed] .rbs-palette-slide {
