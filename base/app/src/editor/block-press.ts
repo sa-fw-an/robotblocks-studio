@@ -10,6 +10,10 @@ import { findPlaces, findStackTop } from './project-places';
 import { makePulledOut } from './pull-out';
 import { listSelectedBlocks, listSelectedTops, toggleSelected } from './selection';
 
+// Whether the last press on a value box was a tap. A long press or a drag ends in a click too,
+// and that click must not open the picker.
+let wasTapped = false;
+
 function openBlockMenu(editor: BlockEditor, box: BlockBox, at: Position): void {
   editor.workspace.setState({ menu: { kind: 'block', block: box.id, at } });
 }
@@ -54,7 +58,7 @@ function followDrag(editor: BlockEditor) {
 type BlockPress = { box: BlockBox; event: ReactPointerEvent; grab: Position; onTap: () => void };
 
 // A tap on the block body runs its stack; dragging it moves the block and the blocks below (08 §6.1).
-// A tap on a value box opens its picker instead, so `onTap` says what a tap does.
+// A tap on a value box opens its picker from its click instead, so `onTap` says what a tap does.
 function pressBlock(editor: BlockEditor, project: Project, press: BlockPress): void {
   const { box, event, grab } = press;
   // Alt/Option-drag moves only this block (08 §6.1).
@@ -85,8 +89,10 @@ function pressValue(editor: BlockEditor, project: Project, box: BlockBox, slot: 
   return (event: ReactPointerEvent): void => {
     const from = { kind: 'slot' as const, block: box.id, slot: slot.slot, index: slot.index };
     const pulledOut = slot.isWholeBlock ? undefined : makePulledOut(project, editor.registry, from);
+    // The click after a tap opens the picker. Opened sooner, a finger's click lands on the picker's backdrop and closes it.
+    wasTapped = false;
     const onTap = () => {
-      tapSlot(editor, box, slot);
+      wasTapped = true;
     };
     const block = event.currentTarget.closest('.rbs-block') ?? event.currentTarget;
     if (pulledOut === undefined) {
@@ -128,8 +134,9 @@ export function makeBlockActions(editor: BlockEditor, project: Project): BlockAc
     onMenu: (box, at) => {
       openBlockMenu(editor, box, at);
     },
-    onSlotTap: (box, slot) => {
-      tapSlot(editor, box, slot);
+    onSlotClick: (box, slot, isFromKey) => {
+      if (isFromKey || wasTapped) tapSlot(editor, box, slot);
+      wasTapped = false;
     },
     onWarningTap: (box) => {
       const isOpen = editor.workspace.getState().warningBlock === box.id;

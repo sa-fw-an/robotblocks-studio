@@ -76,6 +76,7 @@ test('a tap on a value box still opens its picker and pulls nothing out', async 
   const mounted = await mountEditor(makeProject());
 
   press(valueBox('far: 7'), { x: 0, y: 0 }, { x: 1, y: 1 });
+  fireEvent.click(valueBox('far: 7'), { detail: 1 });
 
   expect(mounted.editor.view.getState().openPicker).toEqual({ block: 'a1', slot: 'far' });
   expect(mounted.source.canUndo()).toBe(false);
@@ -118,4 +119,20 @@ test('a pulled-out value block can be plugged into another slot', async () => {
   press(block, { x: 0, y: 0 }, slotPoint(mounted, 'b1', 'times'));
 
   expect(mounted.source.read().blocks.b1?.slots?.times).toEqual({ block: pulled });
+});
+
+// A long press is 500 ms (08 §13.1).
+const LONG_PRESS_WAIT_MS = 550;
+
+test('a long press on a value box opens the block menu, and the click after it opens no picker', async () => {
+  const mounted = await mountEditor(makeProject());
+  const touch = { ...MOUSE, pointerType: 'touch', clientX: 0, clientY: 0 };
+
+  fireEvent.pointerDown(valueBox('far: 7'), touch);
+  await new Promise((resolve) => setTimeout(resolve, LONG_PRESS_WAIT_MS));
+  fireEvent.pointerUp(window, touch);
+  fireEvent.click(valueBox('far: 7'), { detail: 1 });
+
+  expect(screen.getByRole('menu')).toBeTruthy();
+  expect(mounted.editor.view.getState().openPicker).toBeUndefined();
 });
