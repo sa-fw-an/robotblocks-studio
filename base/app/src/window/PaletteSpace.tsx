@@ -4,20 +4,21 @@ import type { FindText } from '../find-text';
 import { Icon } from './icons';
 import { useLayoutSize } from './layout-size';
 import { CLOSED_SETTING, togglePaletteBar } from './palette-bar-shown';
-import { paletteWidth, WIDTH_SETTING } from './palette-width';
+import { paletteWidth, WIDTH_SETTINGS } from './palette-width';
+import type { BarLayout } from './palette-width';
 import { PaletteResizer } from './PaletteResizer';
 import type { UserSettings } from './user-settings';
 
 type PaletteSpaceProps = { palettes: ReactNode; userSettings: UserSettings; findText: FindText };
 
-// The width shown: the drag's while one runs, else the stored width.
-function usePaletteWidth(userSettings: UserSettings, isTablet: boolean) {
+// The width shown: the drag's while one runs, else the width stored for this layout.
+function usePaletteWidth(userSettings: UserSettings, layout: BarLayout) {
   const values = useSyncExternalStore(userSettings.subscribe, userSettings.read);
   const [dragWidth, setDragWidth] = useState<number | undefined>(undefined);
-  const storedWidth = paletteWidth(values[WIDTH_SETTING], isTablet ? 'tablet' : 'desktop');
+  const storedWidth = paletteWidth(values[WIDTH_SETTINGS[layout]], layout);
   function store(width: number | null): void {
     setDragWidth(undefined);
-    void userSettings.change(WIDTH_SETTING, width);
+    void userSettings.change(WIDTH_SETTINGS[layout], width);
   }
   return {
     width: dragWidth ?? storedWidth,
@@ -82,7 +83,8 @@ export function PaletteSpace({ palettes, userSettings, findText }: PaletteSpaceP
   const layout = useLayoutSize();
   const isPhone = layout === 'phone';
   const isClosed = !isPhone && values[CLOSED_SETTING] === true;
-  const sizing = usePaletteWidth(userSettings, layout === 'tablet');
+  const barLayout = layout === 'tablet' ? 'tablet' : 'desktop';
+  const sizing = usePaletteWidth(userSettings, barLayout);
   const label = findText('window.spaces.palettes');
   return (
     <>
@@ -97,6 +99,7 @@ export function PaletteSpace({ palettes, userSettings, findText }: PaletteSpaceP
       {!isPhone && !isClosed && (
         <PaletteResizer
           width={sizing.width}
+          layout={barLayout}
           label={findText('window.paletteWidth')}
           onResize={sizing.setDragWidth}
           onResizeEnd={sizing.store}
