@@ -150,8 +150,17 @@
   background: var(--ui-text);
 }
 
-/* The lyrics boxes sit flush under their notes, as narrow as the note above. */
+/* The lyrics stay in view just above the note values, which are one touch target tall, plus the cell gap. */
+.phrase-maker-lyrics th,
+.phrase-maker-lyrics td {
+  position: sticky;
+  bottom: calc(var(--rbs-touch) + 2px);
+  z-index: 1;
+  background: var(--ui-bg);
+}
+
 .phrase-maker-lyrics th {
+  z-index: 2;
   padding-inline: 0.5rem;
   font-weight: 600;
   text-align: start;
