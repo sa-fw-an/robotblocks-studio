@@ -73,6 +73,21 @@ test('a picked drum row takes the same accent as a picked pitch row, so its name
   expect(await look('snare')).toEqual(pickedPitch);
 });
 
+test('with Lyrics on, the words stay in view under the notes while the grid scrolls', async ({
+  page,
+}) => {
+  const tool = await openTool(page, 'Phrase Maker');
+  await tool.getByRole('button', { name: 'Lyrics' }).click();
+  await tool.getByRole('button', { name: 'ti 4, note 1' }).scrollIntoViewIfNeeded();
+
+  const words = tool.getByRole('textbox', { name: 'Lyrics, note 1' });
+  const isOnTop = await words.evaluate((box) => {
+    const { left, top, width, height } = box.getBoundingClientRect();
+    return document.elementFromPoint(left + width / 2, top + height / 2) === box;
+  });
+  expect(isOnTop).toBe(true);
+});
+
 for (const phone of PHONES) {
   test(`on an ${phone.name} phone the Phrase Maker is a sheet whose grid scrolls and saves`, async ({
     page,
