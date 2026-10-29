@@ -132,6 +132,17 @@ test('the grid takes its colours from colors.ts, with the axes drawn last', () =
   expect(frame.context.strokeStyle).toBe(colorToCss(AXIS_COLOR));
 });
 
+test('Cartesian and polar draws both grids: the circles, then the square grid and its axes', () => {
+  const frame = frameOf(1200, 900);
+
+  paintBackdrop(frame, WHITE, 'cartesian-polar');
+
+  const names = callNames(frame.context);
+  expect(names.filter((name) => name === 'arc').length).toBeGreaterThan(0);
+  expect(names.filter((name) => name === 'lineTo').length).toBeGreaterThan(25 + 19 + 2);
+  expect(frame.context.strokeStyle).toBe(colorToCss(AXIS_COLOR));
+});
+
 test('the polar grid draws circles every 50 stage units out to the corners, and spokes', () => {
   const frame = frameOf(1200, 900);
 

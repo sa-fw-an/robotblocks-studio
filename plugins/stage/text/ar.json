@@ -53,7 +53,8 @@
     "options": {
       "none": "بلا",
       "cartesian": "ديكارتية",
-      "polar": "قطبية"
+      "polar": "قطبية",
+      "cartesian-polar": "ديكارتية وقطبية"
     }
   },
   "scroll": {
