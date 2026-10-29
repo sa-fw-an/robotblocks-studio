@@ -54,6 +54,20 @@ export type SafeAreaInsets = { top: number; right: number; bottom: number; left:
 
 const NO_INSETS: SafeAreaInsets = { top: 0, right: 0, bottom: 0, left: 0 };
 
+/** Every text box on screen whose words are under 16 px, which a phone's browser zooms into, by its name. */
+export function smallTextBoxes(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const SMALLEST_TEXT_PX = 16;
+    const boxes = document.querySelectorAll<HTMLElement>(
+      'input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea',
+    );
+    return [...boxes]
+      .filter((box) => box.checkVisibility({ visibilityProperty: true }))
+      .filter((box) => parseFloat(getComputedStyle(box).fontSize) < SMALLEST_TEXT_PX)
+      .map((box) => box.getAttribute('aria-label') ?? box.id);
+  });
+}
+
 /** Every button, text box and tab that sticks out of the screen, or into its insets, by its name. */
 export function controlsOffScreen(page: Page, insets = NO_INSETS): Promise<string[]> {
   return page.evaluate((edges) => {
