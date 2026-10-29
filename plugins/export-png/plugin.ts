@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'export-png.title',
   description: 'export-png.description',
+  icon: 'image',
   needs: ['stage'],
 } satisfies PluginInfo;

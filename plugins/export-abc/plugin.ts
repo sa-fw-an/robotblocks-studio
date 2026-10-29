@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'export-abc.title',
   description: 'export-abc.description',
+  icon: 'textFile',
   needs: ['music', 'score'],
 } satisfies PluginInfo;

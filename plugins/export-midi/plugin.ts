@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'export-midi.title',
   description: 'export-midi.description',
+  icon: 'keys',
   needs: ['music'],
 } satisfies PluginInfo;

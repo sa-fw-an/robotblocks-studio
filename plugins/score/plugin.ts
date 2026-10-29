@@ -6,5 +6,6 @@ export default {
   api: 1,
   title: 'score.title',
   description: 'score.description',
+  icon: 'scoreFile',
   needs: ['music'],
 } satisfies PluginInfo;
