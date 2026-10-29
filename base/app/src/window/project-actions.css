@@ -47,13 +47,7 @@
   transform: translateY(-50%) rotate(45deg);
 }
 
-[dir='rtl'] /* Each row starts with a quiet icon, so the words lead. */
-.rbs-project-actions .rbs-icon {
-  flex: none;
-  color: var(--ui-muted);
-}
-
-.rbs-project-actions button::after {
+[dir='rtl'] .rbs-project-actions button::after {
   transform: translateY(-50%) rotate(-45deg);
 }
 
