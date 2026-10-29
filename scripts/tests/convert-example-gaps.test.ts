@@ -35,6 +35,34 @@ test("v3's phrase maker and status widgets become the tools' start blocks, keepi
   ]);
 });
 
+test("v3's pitch staircase, pitch slider and arpeggio widgets become the pitch tools' start blocks", () => {
+  const { project, unsupported } = convert([
+    [0, 'pitchstaircase', 0, 0, [null, 1, null]],
+    [1, 'hertz', 0, 0, [0, 2, null]],
+    [2, ['number', { value: 392 }], 0, 0, [1]],
+    [3, 'pitchslider', 0, 0, [null, null, null]],
+    [4, 'arpeggiomatrix', 0, 0, [null, 5, null, null]],
+    [5, ['number', { value: 6 }], 0, 0, [4]],
+  ]);
+
+  expect(project.blocks.b0).toEqual({
+    name: 'pitch-staircase.pitch-staircase',
+    inside: { do: 'b1' },
+  });
+  expect(project.blocks.b3).toEqual({ name: 'pitch-slider.pitch-slider' });
+  expect(project.blocks.b4).toEqual({ name: 'arpeggio.arpeggio', slots: { columns: 6 } });
+  expect(unsupported.size).toBe(0);
+  expect(project.plugins.map((plugin) => plugin.name)).toEqual([
+    'logic',
+    'sound',
+    'music',
+    'tools',
+    'pitch-staircase',
+    'pitch-slider',
+    'arpeggio',
+  ]);
+});
+
 test("v3's key worked out while running becomes set key reading the pitch's letter name", () => {
   const { project, unsupported } = convert([
     START,
