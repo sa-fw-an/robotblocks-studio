@@ -65,10 +65,16 @@ function valueBoxes(block: Locator): Locator {
   return block.locator('button[data-slot]');
 }
 
+// A row adds the blocks it draws: one block, or a template's whole stack, like switch with a case and a default (04 §11.2).
+function countDrawnBlocks(paletteBlock: Locator): Promise<number> {
+  return paletteBlock.locator('.rbs-block').count();
+}
+
 async function addMoveEditDelete(page: Page, hand: Hand, paletteBlock: Locator): Promise<void> {
+  const drawn = await countDrawnBlocks(paletteBlock);
   await hand.drag(await middleOf(paletteBlock), await inWorkspace(page, { x: 200, y: 160 }));
-  const block = workspaceBlocks(page);
-  await expect(block).toHaveCount(1);
+  await expect(workspaceBlocks(page)).toHaveCount(drawn);
+  const block = workspaceBlocks(page).first();
 
   const before = await bodyOf(block);
   await hand.drag(before, { x: before.x + MOVE_BY.x, y: before.y + MOVE_BY.y });
@@ -131,11 +137,12 @@ async function editWithKeys(page: Page): Promise<void> {
 }
 
 // Starts with the palette block focused: Enter picks it up, Enter drops it.
-async function keyboardOnly(page: Page): Promise<void> {
+async function keyboardOnly(page: Page, paletteBlock: Locator): Promise<void> {
+  const drawn = await countDrawnBlocks(paletteBlock);
   await page.keyboard.press('Enter');
   await page.keyboard.press('Enter');
-  const block = workspaceBlocks(page);
-  await expect(block).toHaveCount(1);
+  await expect(workspaceBlocks(page)).toHaveCount(drawn);
+  const block = workspaceBlocks(page).first();
   await expect(block).toBeFocused();
 
   const before = await bodyOf(block);
@@ -169,7 +176,7 @@ test(`${DONE_WHEN} (keyboard)`, async ({ page }) => {
         await page.keyboard.press('ArrowDown');
       }
       await expect(paletteBlocks(page).nth(index)).toBeFocused();
-      await keyboardOnly(page);
+      await keyboardOnly(page, paletteBlocks(page).nth(index));
     }
   }
 });

@@ -58,11 +58,10 @@ async function addBlock(page: Page, where: Adding) {
   await dropAt(page, where.spot);
 }
 
-// start → note → pitch, then forward after the note: a program with sound and drawing.
+// start → note (v3's palette note brings its pitch, 04 §11.2), then forward after the note: sound and drawing.
 const PROGRAM: Adding[] = [
   { palette: 'Action', name: 'start', block: 'start', spot: 'new stack here' },
-  { palette: 'Rhythm', name: 'note 1/4', block: 'note', spot: 'inside start' },
-  { palette: 'Pitch', name: 'pitch sol 4', block: 'pitch', spot: 'inside note 1/4' },
+  { palette: 'Rhythm', name: 'note: note 1/4, pitch sol 4', block: 'note', spot: 'inside start' },
   {
     palette: 'Graphics',
     name: 'forward 100',

@@ -10,6 +10,8 @@ import type {
   SettingDefinition,
   SettingsActionDefinition,
   SlotTypeDefinition,
+  TemplateBlock,
+  TemplateDefinition,
   ToolDefinition,
   TriggerDefinition,
   UpgradeStep,
@@ -21,6 +23,8 @@ export type Registry = {
   blocks: Map<string, BlockDefinition>;
   // In load order, then in the order each plugin lists them (08 §5).
   palettes: Map<string, PaletteDefinition>;
+  // In load order, then in the order each plugin lists them (04 §11.2).
+  templates: Map<string, TemplateDefinition>;
   // Each colour name's default colour, from the plugin's colors.ts (04 §9).
   colors: Map<string, string>;
   slotTypes: Map<string, SlotTypeDefinition>;
@@ -43,6 +47,7 @@ export function makeEmptyRegistry(): Registry {
   return {
     blocks: new Map(),
     palettes: new Map(),
+    templates: new Map(),
     colors: new Map(),
     slotTypes: new Map(),
     valueTypes: new Map(),
@@ -89,9 +94,32 @@ export function checkBlockPalettes(info: PluginInfo, contents: PluginContents): 
   }
 }
 
+/** Every block of a template: its top block, then the blocks plugged in and inside it, and theirs. */
+export function listTemplateBlocks(block: TemplateBlock): TemplateBlock[] {
+  const plugged = Object.values(block.plugged ?? {});
+  const inside = Object.values(block.inside ?? {}).flat();
+  return [block, ...[...plugged, ...inside].flatMap(listTemplateBlocks)];
+}
+
+/** Throws if a template sits in, or uses a block of, a plugin that is neither this one nor in its needs (04 §11.2). */
+export function checkTemplates(info: PluginInfo, contents: PluginContents): void {
+  for (const template of contents.templates ?? []) {
+    const palette = template.palette.includes('.') ? template.palette : info.name;
+    const blockNames = listTemplateBlocks(template.block).map((block) => block.name);
+    for (const name of [palette, ...blockNames]) {
+      const owner = name.split('.')[0] ?? '';
+      if (owner === info.name || info.needs.includes(owner)) continue;
+      throw new Error(
+        `${info.name}.${template.name} uses ${name}, but ${owner} is not in its needs`,
+      );
+    }
+  }
+}
+
 export function register(registry: Registry, plugin: string, contents: PluginContents): void {
   addByFullName(registry.blocks, plugin, contents.blocks);
   addByFullName(registry.palettes, plugin, contents.palettes);
+  addByFullName(registry.templates, plugin, contents.templates);
   addColors(registry, plugin, contents);
   addByFullName(registry.slotTypes, plugin, contents.slotTypes);
   addByFullName(registry.valueTypes, plugin, contents.valueTypes);
@@ -119,6 +147,7 @@ function removeOwned(added: Map<string, unknown> | Set<string>, plugin: string):
 export function removePlugin(registry: Registry, plugin: string): void {
   removeOwned(registry.blocks, plugin);
   removeOwned(registry.palettes, plugin);
+  removeOwned(registry.templates, plugin);
   removeOwned(registry.colors, plugin);
   removeOwned(registry.slotTypes, plugin);
   removeOwned(registry.valueTypes, plugin);

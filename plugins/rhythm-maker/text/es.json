@@ -1,6 +1,9 @@
 {
   "title": "Creador de ritmos",
   "description": "Reglas de tambor que partes en ritmos y guardas como bloques de tambor y de ritmo.",
+  "templates": {
+    "rhythm-maker": "creador de ritmos"
+  },
   "rhythm-maker": {
     "label": "creador de ritmos",
     "help": "Haz clic para abrir el Creador de ritmos. Cada bloque de poner tambor de dentro hace una regla, tan larga como sus bloques de ritmo."

@@ -10,6 +10,7 @@ import type { RunHooks } from './run-hooks';
 import type { SettingDefinition } from './settings';
 import type { SettingsActionDefinition } from './settings-actions';
 import type { SlotTypeDefinition } from './slots';
+import type { TemplateDefinition } from './templates';
 import type { ToolDefinition } from './tools';
 import type { ValueTypeDefinition } from './values';
 
@@ -28,6 +29,8 @@ export type PluginContents = {
   blocks?: BlockDefinition[];
   // In the order the palette bar shows them (08 §5).
   palettes?: PaletteDefinition[];
+  // Each sits right after its top block on the palette, or in place of the block it is `insteadOf` (08 §5).
+  templates?: TemplateDefinition[];
   // From colors.ts. The theme decides the real colours; these are only for names it doesn't list (04 §9).
   colors?: ColorDefaults;
   slotTypes?: SlotTypeDefinition[];

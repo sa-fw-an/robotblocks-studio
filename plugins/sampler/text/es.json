@@ -1,6 +1,9 @@
 {
   "title": "Muestreador",
   "description": "Sube o graba un sonido, indica la altura a la que se grabó y tócalo como instrumento con poner instrumento.",
+  "templates": {
+    "sampler": "muestreador"
+  },
   "sampler": {
     "label": "muestreador",
     "slots": {},

@@ -21,6 +21,11 @@ const CONTRIBUTIONS: ContributionCase[] = [
     contents: { palettes: [{ name: 'waves', color: 'waves' }] },
     addedName: 'sea.waves',
   },
+  {
+    contribution: 'templates',
+    contents: { templates: [{ name: 'big-wave', palette: 'waves', block: { name: 'sea.wave' } }] },
+    addedName: 'sea.big-wave',
+  },
   { contribution: 'colors', contents: { colors: { waves: 'blue' } }, addedName: 'sea.waves' },
   {
     contribution: 'slotTypes',
@@ -159,6 +164,35 @@ test("a block may sit in a palette of a plugin it needs, like a tool block in th
 test("a block in the palette of a plugin it doesn't need is switched off with its plugin", async () => {
   const strayBlock = { name: 'net-maker', palette: 'sea.waves', shape: 'command' } as const;
   const catalog = [makePlugin('sea'), makePlugin('net', { contents: { blocks: [strayBlock] } })];
+
+  const kernel = await startTestPlugins(catalog, ['sea', 'net']);
+
+  expect(kernel.turnedOff).toMatchObject([{ plugin: 'net', reason: 'crashed' }]);
+});
+
+test('a template may use blocks of a plugin it needs, and sit in its palette (04 §11.2)', async () => {
+  const template = {
+    name: 'net-in-wave',
+    palette: 'sea.waves',
+    block: { name: 'sea.wave', inside: { do: [{ name: 'net.net' }] } },
+  };
+  const catalog = [
+    makePlugin('sea'),
+    makePlugin('net', { needs: ['sea'], contents: { templates: [template] } }),
+  ];
+
+  const kernel = await startTestPlugins(catalog, ['sea', 'net']);
+
+  expect(kernel.registry.templates.get('net.net-in-wave')).toBe(template);
+});
+
+test("a template that uses a block of a plugin it doesn't need is switched off with its plugin", async () => {
+  const template = {
+    name: 'net-in-wave',
+    palette: 'nets',
+    block: { name: 'net.net', inside: { do: [{ name: 'sea.wave' }] } },
+  };
+  const catalog = [makePlugin('sea'), makePlugin('net', { contents: { templates: [template] } })];
 
   const kernel = await startTestPlugins(catalog, ['sea', 'net']);
 

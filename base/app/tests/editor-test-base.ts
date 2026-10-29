@@ -105,12 +105,21 @@ const TOY_CONTENTS: PluginContents = {
     { name: 'sums', color: 'sums' },
   ],
   colors: { moves: 'orange', sums: 'pink' },
+  // A template right after its top block, repeat (04 §11.2).
+  templates: [
+    {
+      name: 'repeat-step',
+      palette: 'moves',
+      block: { name: 'toy.repeat', slots: { times: 2 }, inside: { do: [{ name: 'toy.step' }] } },
+    },
+  ],
 };
 
 export const TOY_TEXT = {
   toy: {
     title: 'Toys',
     palettes: { moves: 'Moves', sums: 'Sums' },
+    templates: { 'repeat-step': 'repeat a step' },
     errors: { tooFar: 'That is too far.' },
     start: { label: 'start', help: 'Starts on Play.' },
     step: { label: 'step', slots: { far: 'far' }, help: 'Steps forward.' },

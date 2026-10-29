@@ -70,7 +70,9 @@ test("Music's palettes hide the advanced music blocks, which still load (11 §8)
   const groups = listPalettes(base.kernel, makeFindText({}, {}), (name) =>
     isBlockShown(music, name),
   );
-  const shown = groups.flatMap((group) => group.palettes.flatMap((palette) => palette.blocks));
+  const shown = groups.flatMap((group) =>
+    group.palettes.flatMap((palette) => palette.entries.map((entry) => entry.fullName)),
+  );
 
   expect(shown).toContain('music.note');
   expect(shown).not.toContain('music.set-temperament');

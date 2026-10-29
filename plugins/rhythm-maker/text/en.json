@@ -1,6 +1,9 @@
 {
   "title": "Rhythm Maker",
   "description": "Drum rulers you split into rhythms, then save as drum and rhythm blocks.",
+  "templates": {
+    "rhythm-maker": "rhythm maker"
+  },
   "rhythm-maker": {
     "label": "rhythm maker",
     "help": "Click it to open the Rhythm Maker. Each set drum block inside makes a ruler, as long as the rhythm blocks inside it."

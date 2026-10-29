@@ -21,7 +21,11 @@ test('a palette shows its words, colour name and blocks in the order the plugin 
     fullName: 'sea.waves',
     title: 'Waves',
     colorName: 'sea.waves',
-    blocks: ['sea.start', 'sea.swim', 'sea.if-wet'],
+    entries: [
+      { kind: 'block', fullName: 'sea.start' },
+      { kind: 'block', fullName: 'sea.swim' },
+      { kind: 'block', fullName: 'sea.if-wet' },
+    ],
   });
 });
 
@@ -44,7 +48,8 @@ test('a block the preset hides is left off its palette (03 §10.2)', async () =>
 
   const groups = listPalettes(kernel, findText, (fullName) => fullName !== 'sea.swim');
 
-  expect(groups[0]?.palettes[0]?.blocks).toEqual(['sea.start', 'sea.if-wet']);
+  const entries = groups[0]?.palettes[0]?.entries ?? [];
+  expect(entries.map((entry) => entry.fullName)).toEqual(['sea.start', 'sea.if-wet']);
 });
 
 test("A palette whose blocks are all hidden isn't shown (03 §10.2)", async () => {

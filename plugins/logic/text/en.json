@@ -10,6 +10,9 @@
     "boolean": "Boolean",
     "extras": "Extras"
   },
+  "templates": {
+    "switch": "switch"
+  },
   "errors": {
     "noVariable": "There's no variable called '{name}'.",
     "variableNotNumber": "The variable '{name}' needs to hold a number to change it.",
