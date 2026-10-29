@@ -14,6 +14,8 @@ Nothing.
     blocks inside them, so a tool can read its setup (04 §11.4).
   - `addStackStep(project, blocks, label)`: one edit step that adds the blocks as one new stack,
     right of the other stacks, with fresh ids like `tool1`. One tool action is one undo (05 §4.3).
+  - `freeActionName(project, word)`: the name for a tool's saved `logic.action`: the word, or the
+    word with the first free number, like `stair1`, as v3 names saved actions.
 
 ## Messages it sends
 

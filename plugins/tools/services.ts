@@ -16,4 +16,6 @@ export type ToolsService = {
   listSetup(project: Project, toolBlock: BlockId | undefined): FoundBlock[];
   /** One edit step that adds these blocks as a new stack beside the others, so one undo takes it all back (05 §4.3). */
   addStackStep(project: Project, blocks: readonly NewBlock[], label: string): EditStep;
+  /** The name for a tool's saved action: the word, or the word and the first free number, like `stair1`. */
+  freeActionName(project: Project, word: string): string;
 };

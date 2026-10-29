@@ -58,6 +58,7 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
       record.written.push([...blocks]);
       return { label, source: 'tool', changes: [], focus: [] };
     },
+    freeActionName: (_project, word) => word,
   };
 }
 
