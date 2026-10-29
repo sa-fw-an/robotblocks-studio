@@ -14,7 +14,7 @@ The parts, each in its own file:
 - `grid.ts`, `sort-rows.ts`: the grid model, plain data and plain functions;
 - `read-setup.ts`: the tool block's blocks into a grid;
 - `write-blocks.ts`: the grid into one edit step, so one undo takes a save back;
-- `playback.ts`: the preview, through the `sound` service;
+- `playback.ts`: the preview, through the `sound` service, at the project's tempo (from music's `music.tempo` service);
 - `export-grid.ts`: the grid as a small web page;
 - `tools/`: the window's view.
 

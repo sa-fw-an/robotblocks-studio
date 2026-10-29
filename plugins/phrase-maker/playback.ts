@@ -4,10 +4,9 @@ import type { SoundService } from '../sound/services';
 import { hertzOfRow } from './grid';
 import type { Grid, GridColumn, GridRow } from './grid';
 
-// The preview plays at the music plugin's starting tempo, 90 quarter notes a minute, with its default instrument.
-const BEATS_PER_MINUTE = 90;
+// The preview plays at the project's tempo, in quarter notes a minute, with music's default instrument.
 const BEATS_PER_WHOLE_NOTE = 4;
-const SECONDS_PER_WHOLE_NOTE = (BEATS_PER_WHOLE_NOTE * 60) / BEATS_PER_MINUTE;
+const SECONDS_PER_MINUTE = 60;
 const INSTRUMENT = 'sound.electronic-synth';
 const VOLUME = 50;
 const CHANNEL = 'phrase-maker';
@@ -16,9 +15,9 @@ const MILLISECONDS = 1000;
 /** A preview that is playing. `stop` ends it early. */
 export type Playing = { stop(): void };
 
-/** How many seconds a note of this value lasts in the preview. */
-export function secondsOf(value: Fraction): number {
-  return fractionToNumber(value) * SECONDS_PER_WHOLE_NOTE;
+/** How many seconds a note of this value lasts in the preview at this tempo. */
+export function secondsOf(value: Fraction, bpm: number): number {
+  return (fractionToNumber(value) * BEATS_PER_WHOLE_NOTE * SECONDS_PER_MINUTE) / bpm;
 }
 
 /** Plays one row's sound now, for this long. */
@@ -38,14 +37,16 @@ export function playRow(sound: SoundService, row: GridRow, seconds: number): voi
 }
 
 /** When each column starts, in seconds from the first one, and last of all when the last one ends. */
-function columnTimes(grid: Grid): number[] {
+function columnTimes(grid: Grid, bpm: number): number[] {
   const times = [0];
-  for (const column of grid.columns) times.push((times.at(-1) ?? 0) + secondsOf(column.value));
+  for (const column of grid.columns) {
+    times.push((times.at(-1) ?? 0) + secondsOf(column.value, bpm));
+  }
   return times;
 }
 
-function playColumn(sound: SoundService, grid: Grid, column: GridColumn): void {
-  const seconds = secondsOf(column.value);
+function playColumn(sound: SoundService, grid: Grid, column: GridColumn, bpm: number): void {
+  const seconds = secondsOf(column.value, bpm);
   for (const row of column.marked) {
     const found = grid.rows[row];
     if (found !== undefined) playRow(sound, found, seconds);
@@ -53,18 +54,19 @@ function playColumn(sound: SoundService, grid: Grid, column: GridColumn): void {
 }
 
 // A page timer is fine here: it is a preview in the tool, not program timing (13 §5).
-/** Plays every column in turn, telling `showColumn` which one sounds, and undefined at the end. */
+/** Plays every column in turn at the tempo, telling `showColumn` which one sounds, and undefined at the end. */
 export function playGrid(
   grid: Grid,
   sound: SoundService,
+  bpm: number,
   showColumn: (column: number | undefined) => void,
 ): Playing {
-  const times = columnTimes(grid);
+  const times = columnTimes(grid, bpm);
   const timers = grid.columns.map((column, index) =>
     setTimeout(
       () => {
         showColumn(index);
-        playColumn(sound, grid, column);
+        playColumn(sound, grid, column, bpm);
       },
       (times[index] ?? 0) * MILLISECONDS,
     ),
