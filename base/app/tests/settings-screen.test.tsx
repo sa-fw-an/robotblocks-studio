@@ -33,7 +33,7 @@ test('each Settings section shows its icon before its name', async () => {
     'rbs-icon rbs-icon-file',
     'rbs-icon rbs-icon-slider',
     'rbs-icon rbs-icon-eye',
-    'rbs-icon rbs-icon-puzzle',
+    'rbs-icon rbs-icon-wave',
   ]);
 });
 

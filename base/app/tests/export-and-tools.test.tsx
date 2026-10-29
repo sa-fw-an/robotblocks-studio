@@ -103,6 +103,16 @@ test('"An Export… action lists the exporters and downloads the result", named 
   expect(shown.calls).toContainEqual(['stop']);
 });
 
+test("each export shows its plugin's icon before its name", async () => {
+  await showWindow({ contents: SEA_WITH_EXTRAS });
+  fireEvent.click(within(openSettings()).getByRole('button', { name: 'Export…' }));
+  const list = screen.getByRole('dialog', { name: 'Export' });
+
+  const button = within(list).getByRole('button', { name: 'Count .txt' });
+
+  expect(button.querySelector('svg.rbs-icon-wave')?.getAttribute('aria-hidden')).toBe('true');
+});
+
 test('an exporter that fails says so, and nothing downloads', async () => {
   await showWindow({ contents: SEA_WITH_EXTRAS });
   const downloads = catchDownloads();
