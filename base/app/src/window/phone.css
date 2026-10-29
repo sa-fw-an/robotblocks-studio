@@ -190,20 +190,24 @@
   border-radius: 0;
 }
 
-.rbs-window[data-phone-view] .rbs-settings-body {
-  flex-direction: column;
-  overflow: auto;
-}
+/* A phone held upright shows the sections above the page; held sideways it keeps the two columns,
+   or a picked section's page would sit below the fold. */
+@media (max-width: 599px) {
+  .rbs-window[data-phone-view] .rbs-settings-body {
+    flex-direction: column;
+    overflow: auto;
+  }
 
-.rbs-window[data-phone-view] .rbs-settings-sections {
-  width: auto;
-  overflow: visible;
-  border-inline-end: none;
-  border-block-end: 1px solid var(--ui-border);
-}
+  .rbs-window[data-phone-view] .rbs-settings-sections {
+    width: auto;
+    overflow: visible;
+    border-inline-end: none;
+    border-block-end: 1px solid var(--ui-border);
+  }
 
-.rbs-window[data-phone-view] .rbs-settings-page {
-  overflow: visible;
+  .rbs-window[data-phone-view] .rbs-settings-page {
+    overflow: visible;
+  }
 }
 
 .rbs-window[data-phone-view] .rbs-setting-row,
