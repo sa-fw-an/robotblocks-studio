@@ -73,6 +73,20 @@ export function controlsOffScreen(page: Page): Promise<string[]> {
   });
 }
 
+/** Where an element is on the page, to the nearest whole px, so sub-pixel rounding never fails a check. */
+export async function roundedBox(
+  target: Locator,
+): Promise<Record<'x' | 'y' | 'width' | 'height', number>> {
+  const box = await target.boundingBox();
+  if (box === null) throw new Error('The element is not on the page');
+  return {
+    x: Math.round(box.x),
+    y: Math.round(box.y),
+    width: Math.round(box.width),
+    height: Math.round(box.height),
+  };
+}
+
 /** How far the page scrolls sideways; 0 means nothing sticks out. */
 export function sidewaysOverflow(page: Page): Promise<number> {
   return page.evaluate(

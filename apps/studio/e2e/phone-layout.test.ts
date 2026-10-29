@@ -16,6 +16,7 @@ import {
   bottomBar,
   controlsOffScreen,
   openPalettes,
+  roundedBox,
   showView,
   sidewaysOverflow,
   smallControls,
@@ -111,6 +112,8 @@ async function openMyProjectsAndSettings(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'My projects…' }).tap();
   const myProjects = page.getByRole('dialog', { name: 'My projects' });
   await expect(myProjects).toBeVisible();
+  // It rises into place first, so the check waits for the rise to end.
+  await expect.poll(() => roundedBox(myProjects)).toEqual({ x: 0, y: 0, ...page.viewportSize() });
   expect(await sidewaysOverflow(page)).toBe(0);
   expect(await smallControls(page)).toEqual([]);
   await myProjects.getByRole('button', { name: 'Close' }).tap();

@@ -14,6 +14,13 @@
   z-index: 20;
 }
 
+/* A rise kept after it ends keeps a `translate`, and that makes the panel the box its fixed dialogs are placed in.
+   Filling only before the start lets My Projects and the other dialogs cover the window (09 §4). */
+.rbs-window .rbs-settings,
+.rbs-window .rbs-settings-page {
+  animation-fill-mode: backwards;
+}
+
 .rbs-settings-header,
 .rbs-settings-page-header {
   display: flex;
