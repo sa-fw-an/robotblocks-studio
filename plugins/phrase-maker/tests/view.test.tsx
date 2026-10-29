@@ -116,6 +116,25 @@ test('picking a note value and Split in 3 turns it into a triplet', async () => 
   expect(screen.getAllByRole('button', { name: /^Note \d, 1\/12$/ })).toHaveLength(3);
 });
 
+test('Pitch adds a sol 4 row under the last pitch and picks it, and marked cells stay marked', async () => {
+  await showPhraseMaker();
+  fireEvent.click(cell('snare', 1));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Pitch' }));
+
+  const rows = screen.getAllByRole('rowheader').map((header) => header.textContent);
+  expect(rows).toEqual(['ti 4', 'la 4', 'sol 4', 'mi 4', 're 4', 'sol 4', 'snare']);
+  expect(screen.getByRole('group', { name: 'Row sol 4' })).toBeTruthy();
+  expect(cell('snare', 1).getAttribute('aria-pressed')).toBe('true');
+});
+
+test('Drum is offered only when the drums plugin is on', async () => {
+  await showPhraseMaker(makeProject(), false);
+
+  expect(screen.queryByRole('button', { name: 'Drum' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Hertz' })).toBeTruthy();
+});
+
 test('opened from a tool block, the rows come from the blocks inside it', async () => {
   const project = makeToolProject([
     { name: 'music.pitch', slots: { pitch: { name: 'do', octave: 5 } } },

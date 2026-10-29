@@ -2,6 +2,7 @@ import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import {
   addColumnAfter,
+  addRow,
   canSplit,
   clearMarks,
   hasMarks,
@@ -12,7 +13,7 @@ import {
   toggleCell,
   tupletCount,
 } from '../grid';
-import type { Grid } from '../grid';
+import type { Grid, GridRow } from '../grid';
 import { sortRows } from '../sort-rows';
 
 const QUARTER = makeFraction(1, 4);
@@ -87,6 +88,22 @@ test('the last column and the last row stay, so the grid is never empty', () => 
 test('removing a row moves the marks below it up', () => {
   const grid = removeRow(toggleCell(toggleCell(makeGrid(), 0, 0), 0, 2), 1);
   expect(grid.columns[0]?.marked).toEqual([0, 1]);
+});
+
+test('a new pitch row goes under the last pitch, and the marks below it move down with their rows', () => {
+  const added = addRow(toggleCell(makeGrid(), 0, 2), {
+    kind: 'pitch',
+    pitch: { name: 'do', octave: 5 },
+  });
+  expect(added.rowIndex).toBe(2);
+  expect(added.grid.rows[2]).toEqual({ kind: 'pitch', pitch: { name: 'do', octave: 5 } });
+  expect(added.grid.columns[0]?.marked).toEqual([3]);
+});
+
+test('a new drum row goes under the last drum, and with no row of its kind under the last pitch', () => {
+  const kick: GridRow = { kind: 'drum', drum: 'kick' };
+  expect(addRow(makeGrid(), kick).rowIndex).toBe(3);
+  expect(addRow(makeGrid(), { kind: 'hertz', hertz: 392 }).rowIndex).toBe(2);
 });
 
 test('sort puts the highest pitch first, drums last, and merges rows that name the same pitch', () => {
