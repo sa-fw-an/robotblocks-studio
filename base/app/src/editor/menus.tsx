@@ -6,6 +6,8 @@ import { useFocusReturn } from '../focus-return';
 import { useCloseOnPressOutside } from '../press-outside';
 import { copyToClipboard, deleteBlocks, duplicateBlocks, pasteClipboard } from './block-actions';
 import type { BlockEditor } from './block-editor';
+import { fillWords } from '../window/language-files';
+import { isSlotHidden } from './block-form';
 import { goHome, screenToWorld } from './pan-zoom';
 import { makeTidyStep } from './tidy-up';
 
@@ -157,6 +159,46 @@ function Menu(props: { label: string; at: Position; items: MenuItem[]; close: ()
   );
 }
 
+// Adding an optional slot opens its picker; a picked value shows it (08 §4.2).
+function addOptionalSlot(editor: BlockEditor, block: BlockId, slot: string): void {
+  editor.view.setState({ openPicker: { block, slot }, focus: { block } });
+}
+
+// Removing it puts back its default, which hides it, as one edit step.
+function removeOptionalSlot(editor: BlockEditor, block: BlockId, slot: string): void {
+  const saved = editor.source.read().blocks[block];
+  const definition = saved === undefined ? undefined : editor.findLook(saved.name)?.definition;
+  const after = definition?.slots?.[slot]?.default;
+  const before = saved?.slots?.[slot];
+  if (after === undefined || before === undefined) return;
+  editor.source.apply({
+    label: 'editor.steps.setSlot',
+    source: 'user',
+    changes: [{ kind: 'setSlot', id: block, slot, before, after }],
+    focus: [block],
+  });
+}
+
+// Each optional slot gets "Add name" while it is hidden, or "Remove name" while it shows (08 §4.2, §10).
+function listOptionalSlotItems(editor: BlockEditor, block: BlockId): MenuItem[] {
+  const saved = editor.source.read().blocks[block];
+  const look = saved === undefined ? undefined : editor.findLook(saved.name);
+  if (saved === undefined || look === undefined) return [];
+  return Object.entries(look.definition.slots ?? {})
+    .filter(([, definition]) => definition.optional === true)
+    .map(([slot, definition]) => {
+      const isHidden = isSlotHidden(definition, saved.slots?.[slot]);
+      const words = editor.findText(isHidden ? 'editor.addSlot' : 'editor.removeSlot');
+      const act = isHidden ? addOptionalSlot : removeOptionalSlot;
+      return {
+        words: fillWords(words, { slot: look.text.slots[slot] ?? slot }),
+        act: () => {
+          act(editor, block, slot);
+        },
+      };
+    });
+}
+
 /** The block menu or the workspace menu, whichever is open (08 §7, §10). */
 export function OpenMenu(props: { editor: BlockEditor }) {
   const { editor } = props;
@@ -176,6 +218,7 @@ export function OpenMenu(props: { editor: BlockEditor }) {
         entry.act(menuFor);
       },
     }));
+  if (isBlock) items.push(...listOptionalSlotItems(editor, menu.block));
   const close = (): void => {
     editor.workspace.setState({ menu: undefined });
   };

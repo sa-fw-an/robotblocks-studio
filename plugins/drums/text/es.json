@@ -88,5 +88,10 @@
       "volume": "volumen"
     },
     "help": "Desde aquí, este tambor suena con este volumen: 0 es silencio, 100 es lo más fuerte. Los demás tambores siguen con el volumen de la nota."
+  },
+  "fixed-drum": {
+    "label": "tambor",
+    "slots": { "value": "tambor" },
+    "help": "Un tambor o un sonido, como el bombo."
   }
 }

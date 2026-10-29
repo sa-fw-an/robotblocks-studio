@@ -94,3 +94,30 @@ test('Ctrl D duplicates the block and goes straight into move mode; Enter drops 
   expect(blockNames(mounted).filter((name) => name === 'toy.say')).toHaveLength(2);
   expect(mounted.source.read().stacks).toHaveLength(1);
 });
+
+test('U on a slot pulls its value out as a value block and picks that up in move mode', async () => {
+  const mounted = await mountEditor(project);
+  act(() => {
+    screen.getByRole('button', { name: 'far: 1' }).focus();
+  });
+
+  await userEvent.setup().keyboard('u');
+  await settle();
+
+  expect(blockNames(mounted)).toContain('toy.number');
+  expect(mounted.source.read().blocks.a1?.slots?.far).toBe(0);
+  expect(mounted.announcer.read().polite).toMatch(/^Pulled out far: 1\. Moving number 1\./);
+});
+
+test('U on a slot whose value no block can hold says so and changes nothing', async () => {
+  const mounted = await mountEditor(project);
+  act(() => {
+    screen.getByRole('button', { name: 'words: hi' }).focus();
+  });
+
+  await userEvent.setup().keyboard('u');
+  await settle();
+
+  expect(mounted.source.canUndo()).toBe(false);
+  expect(mounted.announcer.read().polite).toBe("words: hi can't be pulled out");
+});

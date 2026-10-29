@@ -43,6 +43,8 @@ export type SlotDefinition = {
   options?: readonly string[] | { kind: string };
   // Settings for the slot type's picker, like `{ order: 'fifths' }`. Only that picker reads them (08 §11.1).
   pickerOptions?: PlainObject;
+  // Hidden while it holds its default, like the name on a Start; the block menu adds or removes it (08 §4.2).
+  optional?: true;
   lazy?: boolean;
   many?: SlotGrowth;
   whenBroken?: 'error' | 'fix';

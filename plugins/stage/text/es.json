@@ -84,5 +84,10 @@
   "height": {
     "label": "alto",
     "help": "Qué tan alto es el escenario, del borde de abajo al borde de arriba."
+  },
+  "fixed-color": {
+    "label": "color",
+    "slots": { "value": "color" },
+    "help": "Un color. Ponlo en una ranura que acepte un color."
   }
 }

@@ -6,8 +6,12 @@ import { deleteBlocks, findBlockPosition } from './block-actions';
 import type { BlockEditor } from './block-editor';
 import type { StackLayout } from './layout-types';
 import { makeMoveStep } from './move-step';
+import { listMovingIds, movingTop, projectWithoutMoving } from './moving-blocks';
 import type { MovingBlocks } from './moving-blocks';
+import { glideFromGhost } from './block-glide';
+import { makeResetSlotStep } from './pull-out';
 import { deleteSelection, moveSelection } from './selection-actions';
+import { listSelectedBlocks } from './selection';
 import { findTargetsNear, makeSpotGrid } from './spot-grid';
 import { findNearestTarget, placeSpots } from './spot-targets';
 import { findSpots } from './spots';
@@ -61,7 +65,7 @@ export function moveDrag(editor: BlockEditor, event: PointerEvent): void {
   editor.workspace.setState({ drag: { ...drag, pointer: point, target, isOverTrash } });
 }
 
-type DragStart = Pick<DragState, 'moving' | 'chunk' | 'grab' | 'targets' | 'group'>;
+type DragStart = Pick<DragState, 'moving' | 'chunk' | 'lifted' | 'grab' | 'targets' | 'group'>;
 
 function beginDrag(editor: BlockEditor, start: DragStart, event: PointerEvent): void {
   // A drag that starts while a picker is open closes it first (08 §16).
@@ -84,9 +88,11 @@ export function startDrag(
 ): void {
   const project = editor.source.read();
   const chunk = editor.layoutMoving(project, moving);
+  const lifted = projectWithoutMoving(project, editor.registry, moving);
   const spots = findSpots(project, editor.registry, moving, { x: 0, y: 0 });
-  const targets = makeSpotGrid(placeSpots(spots, editor.layoutsFor(project), chunk));
-  beginDrag(editor, { moving, chunk, grab, targets, group: undefined }, event);
+  // Spots are placed on the blocks as they show while dragging, so the snap matches the picture (08 §6.3).
+  const targets = makeSpotGrid(placeSpots(spots, editor.layoutsFor(lifted), chunk));
+  beginDrag(editor, { moving, chunk, lifted, grab, targets, group: undefined }, event);
 }
 
 // The ghost of several selected blocks: each one's boxes, placed around the pressed block's corner.
@@ -112,7 +118,8 @@ export function startGroupDrag(
   const moving: MovingBlocks = { kind: 'existing', block: held.pressed, justThis: false };
   const group = { tops: held.tops, from: findBlockPosition(editor, held.pressed) };
   const chunk = joinChunks(editor, group, moving);
-  beginDrag(editor, { moving, chunk, grab, targets: makeSpotGrid([]), group }, event);
+  const lifted = editor.source.read();
+  beginDrag(editor, { moving, chunk, lifted, grab, targets: makeSpotGrid([]), group }, event);
 }
 
 function dropSpot(editor: BlockEditor, drag: DragState, point: Position): Spot | undefined {
@@ -124,10 +131,13 @@ function dropSpot(editor: BlockEditor, drag: DragState, point: Position): Spot |
 }
 
 // On the trash or the palette, existing blocks are deleted; new ones are just not added (08 §6.4).
+// A value pulled out of a slot is deleted from it: the slot goes back to its default.
 function dropOnTrash(editor: BlockEditor, drag: DragState): void {
+  const { moving } = drag;
   if (drag.group !== undefined) deleteSelection(editor, drag.group.tops);
-  else if (drag.moving.kind === 'existing') {
-    deleteBlocks(editor, drag.moving.block, drag.moving.justThis);
+  else if (moving.kind === 'existing') deleteBlocks(editor, moving.block, moving.justThis);
+  else if (moving.from !== undefined) {
+    editor.source.apply(makeResetSlotStep(editor.source.read(), editor.registry, moving.from));
   }
 }
 
@@ -138,19 +148,14 @@ function dropGroup(editor: BlockEditor, drag: DragState, group: GroupDrag, point
   moveSelection(editor, group.tops, { x: corner.x - group.from.x, y: corner.y - group.from.y });
 }
 
-/** Drops the blocks: one edit step, or none when they land where they were (08 §6.4). */
-export function endDrag(editor: BlockEditor, event: PointerEvent): void {
-  moveDrag(editor, event);
-  const drag = editor.workspace.getState().drag;
-  editor.workspace.setState({ drag: undefined });
-  if (drag === undefined) return;
-  const point = clientPoint(event);
-  if (drag.isOverTrash) {
-    dropOnTrash(editor, drag);
-    return;
-  }
-  // Outside the workspace the drag is cancelled, and the blocks stay where they were (08 §6.4).
-  if (!isOver(editor.elements.workspace, point)) return;
+// The blocks a drop moves, read before the drop: after it, the blocks below a spot hang under them too.
+function listDroppedIds(editor: BlockEditor, drag: DragState): ReadonlySet<BlockId> {
+  const project = editor.source.read();
+  if (drag.group !== undefined) return listSelectedBlocks(project, drag.group.tops);
+  return listMovingIds(project, drag.moving);
+}
+
+function dropOnWorkspace(editor: BlockEditor, drag: DragState, point: Position): void {
   if (drag.group !== undefined) {
     dropGroup(editor, drag, drag.group, point);
     return;
@@ -159,6 +164,28 @@ export function endDrag(editor: BlockEditor, event: PointerEvent): void {
   if (spot === undefined) return;
   const step = makeMoveStep(editor.source.read(), editor.registry, drag.moving, spot);
   if (step !== undefined) editor.source.apply(step);
+}
+
+/** Drops the blocks: one edit step, or none when they land where they were. They glide in from the ghost (08 §6.4). */
+export function endDrag(editor: BlockEditor, event: PointerEvent): void {
+  moveDrag(editor, event);
+  const drag = editor.workspace.getState().drag;
+  if (drag === undefined) return;
+  const point = clientPoint(event);
+  if (drag.isOverTrash) {
+    editor.workspace.setState({ drag: undefined });
+    dropOnTrash(editor, drag);
+    return;
+  }
+  // Outside the workspace the drag is cancelled, and the blocks stay where they were (08 §6.4).
+  const ghost = movingCorner(editor, drag, point);
+  if (ghost !== undefined && isOver(editor.elements.workspace, point)) {
+    const dropped = listDroppedIds(editor, drag);
+    dropOnWorkspace(editor, drag, point);
+    const top = movingTop(drag.moving);
+    glideFromGhost(editor.layoutsFor(editor.source.read()), { top, ids: dropped }, ghost);
+  }
+  editor.workspace.setState({ drag: undefined });
 }
 
 export function cancelDrag(editor: BlockEditor): void {

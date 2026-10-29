@@ -169,3 +169,22 @@ test('on a tie, a slot wins over a stack spot', () => {
   expect(findNearestTarget([stackSpot, slotSpot], { x: 0, y: 0 }, 30)).toBe(slotSpot);
   expect(findNearestTarget([slotSpot, stackSpot], { x: 0, y: 0 }, 30)).toBe(slotSpot);
 });
+
+test('nothing plugs into a plain value block: it is only its value', async () => {
+  const { registry } = await startToys();
+  const withNumber = makeToyProject(
+    {
+      n1: { name: 'toy.number', slots: { value: 3 } },
+      p1: { name: 'toy.plus', slots: { left: 1, right: 2 } },
+    },
+    [
+      { top: 'n1', x: 0, y: 0 },
+      { top: 'p1', x: 300, y: 0 },
+    ],
+  );
+  const moving: MovingBlocks = { kind: 'existing', block: 'p1', justThis: false };
+
+  const spots = findSpots(withNumber, registry, moving, HERE);
+
+  expect(spots).not.toContainEqual({ kind: 'slot', block: 'n1', slot: 'value' });
+});

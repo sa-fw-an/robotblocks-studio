@@ -1,6 +1,7 @@
 import { isList } from '@rbs/plugin-api';
 import type { BlockId, ProjectBlock, ProjectSlotValue, SlotDefinition } from '@rbs/plugin-api';
 import { pluggedBlockId } from '@rbs/program';
+import { isSlotHidden } from './block-form';
 import type { BlockForm } from './block-form';
 import {
   BLOCK_FONT_SIZE,
@@ -33,6 +34,7 @@ export type SlotColumn = {
 // Slots go down the right edge in definition order; a slot that grows has one row per item (04 §5.5, §9.1).
 function listSlotRows(form: BlockForm, block: ProjectBlock): SlotRow[] {
   return Object.entries(form.slots).flatMap(([slot, definition]) => {
+    if (isSlotHidden(definition, block.slots?.[slot])) return [];
     const saved = block.slots?.[slot] ?? definition.default;
     const items = slotItems(saved);
     return items.map((value, index) => ({
@@ -96,10 +98,35 @@ export function layoutSlots(
       name,
       plugged,
       ...box,
+      isWholeBlock: false,
     });
     column.sockets.push({ top: y - corner.blockTop, kind: isRound ? 'round' : 'plain' });
     column.width = Math.max(column.width, size?.width ?? box.boxWidth);
     column.height += Math.max(ROW_HEIGHT, size?.height ?? 0);
   }
   return column;
+}
+
+/** Lays out a plain value block's one slot at `corner`: the block is just its value, with no socket (04 §4.4). */
+export function layoutPlainSlot(
+  parts: LayoutParts,
+  { form, block }: { form: BlockForm; block: ProjectBlock },
+  corner: { left: number; top: number },
+): SlotColumn {
+  const [row] = listSlotRows(form, block);
+  if (row === undefined) throw new Error(`The plain value block ${block.name} has no slot`);
+  const { fullText, boxWidth } = makeValueBox(parts, row, row.definition.type === 'yes-no');
+  const box: SlotBox = {
+    slot: row.slot,
+    index: row.index,
+    x: corner.left,
+    y: corner.top,
+    name: undefined,
+    plugged: undefined,
+    fullText,
+    boxOutline: '',
+    boxWidth,
+    isWholeBlock: true,
+  };
+  return { boxes: [box], sockets: [], width: 0, height: ROW_HEIGHT };
 }

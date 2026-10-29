@@ -100,8 +100,14 @@
   background: none;
   color: var(--ui-text);
   font: inherit;
+  outline: 3px solid transparent;
   pointer-events: auto;
   touch-action: none;
+}
+
+/* A plain value block's value sits on its own coloured body, so it takes the block's text colour (04 §4.4). */
+.rbs-block .rbs-value-box.is-whole-block {
+  color: inherit;
 }
 
 .rbs-value-box svg {
@@ -137,7 +143,18 @@
   outline: var(--rbs-focus-outline);
 }
 
-.rbs-block.is-moving {
+/* A drop target's outline and a selection ring fade in, so you see what changed without a jump.
+   The running glow has no fade: it must line up with the sound (07 §5). */
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-block .rbs-value-box,
+  .rbs-outline {
+    transition:
+      outline-color var(--rbs-motion-normal) var(--rbs-ease-out),
+      filter var(--rbs-motion-normal) var(--rbs-ease-out);
+  }
+}
+
+.rbs-block.is-preview {
   opacity: 0.35;
 }
 

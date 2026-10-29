@@ -42,6 +42,15 @@
   --rbs-motion-rise: 350ms;
   --rbs-motion-stagger: 50ms;
   --rbs-motion-draw: 500ms;
+  /* A dropped block, and the blocks that make room, glide into place: quick, easing out, never past the spot. */
+  --rbs-motion-settle: 140ms;
+}
+
+/* The editor reads the glide time; at 0 a moved block jumps straight to its place (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rbs-motion-settle: 0ms;
+  }
 }
 
 .rbs-window,

@@ -1,6 +1,7 @@
-import { Fragment, memo, useId } from 'react';
+import { Fragment, memo, useCallback, useId, useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { useBlockKeyboard } from '../access/access-hooks';
+import { useGlide } from './block-glide';
 import { BlockWords, SlotName, SlotSpot, WarningBadge, outlineStyle } from './block-parts';
 import { NOTCH_DEPTH } from './geometry';
 import type { Spot } from '../spots';
@@ -14,7 +15,6 @@ type BlockStatus = {
   isRunning: boolean;
   failure: string | undefined;
   isMisplaced: boolean;
-  isMoving: boolean;
   isSelected: boolean;
   // Set only on the block that holds the target slot.
   slotTarget: SlotTarget | undefined;
@@ -24,14 +24,16 @@ type BlockStatus = {
 export type BlockActions = {
   onPress: (box: BlockBox, event: ReactPointerEvent) => void;
   onMenu: (box: BlockBox, at: { x: number; y: number }) => void;
-  onSlotTap: (box: BlockBox, slot: SlotBox) => void;
+  // A click on a value box: from a key or a screen reader (`isFromKey`), or the click after a press.
+  onSlotClick: (box: BlockBox, slot: SlotBox, isFromKey: boolean) => void;
+  // A press on a typed value: a tap opens its picker, a drag pulls the value out (08 §6.1).
+  onValuePress: (box: BlockBox, slot: SlotBox, event: ReactPointerEvent) => void;
   onWarningTap: (box: BlockBox) => void;
 };
 
 function blockClass(status: BlockStatus): string {
   const classes = ['rbs-block'];
   if (status.failure !== undefined) classes.push('is-failed');
-  if (status.isMoving) classes.push('is-moving');
   if (status.isSelected) classes.push('is-selected');
   return classes.join(' ');
 }
@@ -72,9 +74,27 @@ function Slots(props: { box: BlockBox; target: SlotTarget | undefined; actions: 
 
 type BlockViewProps = BlockStatus & {
   box: BlockBox;
+  // Where the block's stack is in the world, so the block knows when it moved (08 §6.4).
+  stackPlace: { x: number; y: number };
   actions: BlockActions;
   warningWords: string;
 };
+
+// The block's tree-item props for the keyboard, and its element for the glide when it moves (08 §6.4, §14).
+function useBlockElement(box: BlockBox, stackPlace: { x: number; y: number }) {
+  const element = useRef<HTMLDivElement>(null);
+  const keyboard = useBlockKeyboard(box.id);
+  const keyboardRef = keyboard.ref;
+  const ref = useCallback(
+    (found: HTMLDivElement | null) => {
+      keyboardRef(found);
+      element.current = found;
+    },
+    [keyboardRef],
+  );
+  useGlide(element, box.id, { x: stackPlace.x + box.x, y: stackPlace.y + box.y });
+  return { ...keyboard, ref };
+}
 
 // Drawn again only when one of its props changes, so a glow redraws just the glowing blocks (08 §12).
 /** One block: a real page element holding its SVG outline, its words and its slots (08 §4.1). It is a tree item for the keyboard (08 §14). */
@@ -83,7 +103,7 @@ export const BlockView = memo(function BlockView(props: BlockViewProps) {
   const id = useId();
   return (
     <div
-      {...useBlockKeyboard(box.id)}
+      {...useBlockElement(box, props.stackPlace)}
       aria-selected={props.isSelected}
       aria-describedby={describedBy(id, props)}
       data-block={box.id}
