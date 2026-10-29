@@ -1,0 +1,16 @@
+{
+  "templates": {
+    "arpeggio": "アルペジオ"
+  },
+  "arpeggio": {
+    "label": "アルペジオ",
+    "slots": {
+      "columns": "手順"
+    }
+  },
+  "play": "実行",
+  "stop": "停止",
+  "clear": "もとにもどす",
+  "moveUp": "上げる",
+  "moveDown": "下げる"
+}

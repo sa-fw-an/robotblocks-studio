@@ -1,0 +1,12 @@
+{
+  "title": "Arpeggio nisqa",
+  "templates": {
+    "arpeggio": "arpeggio nisqa"
+  },
+  "play": "waqachiy",
+  "stop": "Sayachiy",
+  "clear": "pichay",
+  "moveUp": "wichay",
+  "moveDown": "uraqay",
+  "actionName": "arpeggio nisqa"
+}

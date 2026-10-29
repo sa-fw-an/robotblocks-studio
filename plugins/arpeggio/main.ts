@@ -1,0 +1,39 @@
+import { definePlugin } from '@rbs/plugin-api';
+import arpeggioBlock from './blocks/arpeggio';
+import { ArpeggioView } from './arpeggio-view';
+
+export default definePlugin({
+  blocks: [arpeggioBlock],
+  templates: [
+    // v3's arpeggio macro (WidgetBlocks.js `arpeggiomatrix`): 4 steps, a 1/16 note of do 4 inside.
+    {
+      name: 'arpeggio',
+      palette: 'tools.tools',
+      block: {
+        name: 'arpeggio.arpeggio',
+        inside: {
+          do: [
+            {
+              name: 'music.note',
+              slots: { value: '1/16' },
+              inside: {
+                do: [{ name: 'music.pitch', slots: { pitch: { name: 'do', octave: 4 } } }],
+              },
+            },
+          ],
+        },
+      },
+      insteadOf: 'arpeggio.arpeggio',
+    },
+  ],
+  tools: [
+    {
+      name: 'arpeggio',
+      title: 'arpeggio.title',
+      icon: 'grid',
+      view: ArpeggioView,
+      minWidth: 360,
+      minHeight: 420,
+    },
+  ],
+});

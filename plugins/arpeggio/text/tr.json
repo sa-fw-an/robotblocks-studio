@@ -1,0 +1,12 @@
+{
+  "title": "Arpej",
+  "templates": {
+    "arpeggio": "arpej"
+  },
+  "play": "Play",
+  "stop": "Durdur",
+  "clear": "Temizle",
+  "moveUp": "yukarı hareket et",
+  "moveDown": "aşağı hareket et",
+  "actionName": "arpej"
+}

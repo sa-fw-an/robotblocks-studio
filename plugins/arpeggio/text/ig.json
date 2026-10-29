@@ -1,0 +1,12 @@
+{
+  "title": "Apeggio",
+  "templates": {
+    "arpeggio": "apeggio"
+  },
+  "play": "Gwuo egwu",
+  "stop": "kwụsị",
+  "clear": "Kpochapụ",
+  "moveUp": "Bulie elu",
+  "moveDown": "Gaa ala",
+  "actionName": "apeggio"
+}
