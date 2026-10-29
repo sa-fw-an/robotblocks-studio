@@ -1,0 +1,15 @@
+{
+  "title": "Pitch steepụ",
+  "templates": {
+    "pitch-staircase": "pitch steepụ"
+  },
+  "pitch-staircase": {
+    "label": "pitch steepụ"
+  },
+  "playChord": "Kpọọ ụdọ",
+  "ratio": "Oke",
+  "undo": "Wepu",
+  "clear": "Kpochapụ",
+  "play": "Gwuo egwu",
+  "actionName": "steepụ"
+}

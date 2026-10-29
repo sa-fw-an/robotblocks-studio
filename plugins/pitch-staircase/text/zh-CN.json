@@ -1,0 +1,15 @@
+{
+  "title": "音高阶梯",
+  "templates": {
+    "pitch-staircase": "音高阶梯"
+  },
+  "pitch-staircase": {
+    "label": "音高阶梯"
+  },
+  "playChord": "播放和弦",
+  "ratio": "比率",
+  "undo": "撤销",
+  "clear": "清除",
+  "play": "播放",
+  "actionName": "楼梯"
+}

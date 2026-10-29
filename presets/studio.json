@@ -21,6 +21,7 @@
     "mode-wheel",
     "meter-tool",
     "pitch-drum-matrix",
+    "pitch-staircase",
     "oscilloscope",
     "sampler",
     "export-png",

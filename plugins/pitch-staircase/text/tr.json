@@ -1,0 +1,15 @@
+{
+  "title": "Zift merdiveni",
+  "templates": {
+    "pitch-staircase": "zift merdiveni"
+  },
+  "pitch-staircase": {
+    "label": "zift merdiveni"
+  },
+  "playChord": "akor çal",
+  "ratio": "Oran",
+  "undo": "Geri Al",
+  "clear": "Temizle",
+  "play": "Play",
+  "actionName": "merdiven"
+}

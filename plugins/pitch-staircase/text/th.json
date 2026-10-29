@@ -1,0 +1,15 @@
+{
+  "title": "บันไดสนาม",
+  "templates": {
+    "pitch-staircase": "บันไดสนาม"
+  },
+  "pitch-staircase": {
+    "label": "บันไดสนาม"
+  },
+  "playChord": "เล่นคอร์ด",
+  "ratio": "อัตราส่วน",
+  "undo": "ยกเลิกคำสั่งเก่า",
+  "clear": "ชัดเจน",
+  "play": "เล่น",
+  "actionName": "บันได"
+}

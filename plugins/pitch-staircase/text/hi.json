@@ -1,0 +1,15 @@
+{
+  "title": "पिच स्टेयरकेस",
+  "templates": {
+    "pitch-staircase": "पिच स्टेयरकेस"
+  },
+  "pitch-staircase": {
+    "label": "पिच स्टेयरकेस"
+  },
+  "playChord": "कॉर्ड बजाएं",
+  "ratio": "अनुपात",
+  "undo": "पूर्ववत् करें",
+  "clear": "हटाएं",
+  "play": "बजाएं",
+  "actionName": "सीढ़ी"
+}

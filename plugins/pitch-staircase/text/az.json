@@ -1,0 +1,15 @@
+{
+  "title": "Səsin yüksəkliyi pilləkəni",
+  "templates": {
+    "pitch-staircase": "səsin yüksəkliyi pilləkəni"
+  },
+  "pitch-staircase": {
+    "label": "səsin yüksəkliyi pilləkəni"
+  },
+  "playChord": "Akkordu səsləndir",
+  "ratio": "Nisbət",
+  "undo": "Geri al",
+  "clear": "Təmizlə",
+  "play": "Səsləndir",
+  "actionName": "pilləkən"
+}
