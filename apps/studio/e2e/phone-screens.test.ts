@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import {
   PHONES,
+  bottomBar,
   controlsOffScreen,
   overlappingToolbarParts,
   roundedBox,
@@ -13,6 +14,8 @@ import {
 const SIDEWAYS = { name: 'sideways', width: 844, height: 390 };
 // A picked Settings page's heading sits just under the Settings header, not below the section list.
 const PAGE_TOP_MOST_PX = 160;
+// Sideways, the bottom bar is one 44 px touch target and its top line.
+const SHORT_BAR_MOST_PX = 46;
 // The dialogs Settings › Project opens; each fills a phone's screen (09 §4).
 const PROJECT_DIALOGS = [
   { action: 'Examples…', title: 'Examples' },
@@ -109,3 +112,18 @@ for (const phone of [...PHONES, SIDEWAYS]) {
     });
   });
 }
+
+test.describe('phone held sideways, 844 × 390: room for the blocks', () => {
+  test.use({ viewport: SIDEWAYS, hasTouch: true, isMobile: true });
+
+  test('The run controls share the toolbar row, and the bottom bar is one touch target high', async ({
+    page,
+  }) => {
+    await openStudio(page);
+
+    const play = await roundedBox(page.getByRole('button', { name: 'Play', exact: true }));
+    const settings = await roundedBox(page.getByRole('button', { name: 'Settings', exact: true }));
+    expect(play.y).toBe(settings.y);
+    expect((await roundedBox(bottomBar(page))).height).toBeLessThanOrEqual(SHORT_BAR_MOST_PX);
+  });
+});

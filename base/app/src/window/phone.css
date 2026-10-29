@@ -214,3 +214,28 @@
 .rbs-window[data-phone-view] .rbs-choice-buttons {
   flex-wrap: wrap;
 }
+
+/* Held sideways a phone is wide but short: the run controls share the toolbar's one row, and the bottom bar puts
+   each icon beside its word, so the blocks keep the height (09 §4). */
+@media (min-width: 600px) {
+  .rbs-window[data-phone-view] .rbs-toolbar {
+    flex-wrap: nowrap;
+  }
+
+  .rbs-window[data-phone-view] .rbs-toolbar-end {
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  .rbs-window[data-phone-view] .rbs-run {
+    order: 0;
+    flex-basis: auto;
+  }
+
+  .rbs-phone-bar button {
+    flex-direction: row;
+    gap: 0.5rem;
+    min-height: var(--rbs-touch);
+    font-size: var(--rbs-text-sm);
+  }
+}
