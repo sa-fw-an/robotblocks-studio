@@ -32,12 +32,9 @@ function stairBlock(stair: Stair): NewBlock {
 /** Writes v3's "stair" action, holding a pitch or hertz block for each stair, highest first, in one edit step (05 §4.3). */
 export function saveStairs(api: PluginApi, stairs: readonly Stair[]): void {
   const tools = api.services.get<ToolsService>('tools');
-  const project = api.program.read();
   const word = api.text.find('actionName');
-  const action: NewBlock = {
-    name: 'logic.action',
-    slots: { name: tools.freeActionName(project, word) },
-    inside: { do: stairs.map(stairBlock) },
-  };
-  api.program.apply(tools.addStackStep(project, [action], 'pitch-staircase.steps.save'));
+  const blocks = stairs.map(stairBlock);
+  api.program.apply(
+    tools.addActionStep(api.program.read(), word, blocks, 'pitch-staircase.steps.save'),
+  );
 }
