@@ -35,6 +35,16 @@
     animation: rbs-appear var(--rbs-motion-normal) var(--rbs-ease-out) both;
   }
 
+  /* The stage grows in slightly as it goes full screen, and rises a little as it comes back or folds. */
+  .rbs-stage-card[data-mode='full'] {
+    animation: rbs-appear var(--rbs-motion-calm) var(--rbs-ease-out) both;
+  }
+
+  .rbs-stage-card[data-mode='card'],
+  .rbs-stage-card[data-mode='hidden'] {
+    animation: rbs-rise var(--rbs-motion-normal) var(--rbs-ease-out) both;
+  }
+
   /* A page of Settings slides up into place when it is picked. */
   .rbs-settings-page {
     animation: rbs-reveal var(--rbs-motion-calm) var(--rbs-ease-out) both;
