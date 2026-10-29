@@ -78,7 +78,7 @@ export type StageService = {
 export type StageEndPicture = {
   // The "default background" setting when no block set one.
   background: StageColor;
-  grid: 'none' | 'cartesian' | 'polar';
+  grid: 'none' | 'cartesian' | 'polar' | 'cartesian-polar';
   // The stage point in the middle of the view, moved by `scroll`.
   middle: StagePoint;
   // Every line, fill and text since the last clear, oldest first.
