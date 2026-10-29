@@ -18,9 +18,7 @@
       fill var(--rbs-motion-fast) var(--rbs-ease-out);
   }
 
-  /* Panels that open over the window rise a few px as they fade in. A picker rises rather than grows,
-     so it opens at its true size, lined up with its slot. */
-  .rbs-picker-panel:not(.is-sheet),
+  /* Panels that open over the window rise a few px as they fade in. */
   .rbs-settings,
   .rbs-dialog,
   .rbs-bubble,
@@ -30,8 +28,10 @@
     animation: rbs-rise var(--rbs-motion-normal) var(--rbs-ease-out) both;
   }
 
-  /* A menu that pops up at the pointer grows in slightly from where it opens. */
-  .rbs-menu {
+  /* A menu or a picker grows in slightly from what opened it: the menu's point, the picker's slot.
+     Its transform-origin is set where it is placed (menus.tsx, picker-panel.tsx). */
+  .rbs-menu,
+  .rbs-picker-panel:not(.is-sheet) {
     animation: rbs-appear var(--rbs-motion-normal) var(--rbs-ease-out) both;
   }
 
@@ -46,19 +46,32 @@
     animation: rbs-appear var(--rbs-motion-normal) var(--rbs-ease-out) both;
   }
 
+  /* As it closes, a menu or a picker contracts back into what opened it. What contracts is a copy that
+     takes no presses, so focus and keys move on at once (popup-motion.ts). */
+  .rbs-menu.is-closing,
+  .rbs-picker-panel.is-closing:not(.is-sheet) {
+    animation: rbs-contract var(--rbs-motion-fast) var(--rbs-ease-in) both;
+    pointer-events: none;
+  }
+
+  /* An icon's tip grows out of its button and shrinks back into it; each tip's origin is set beside its place. */
+  .rbs-icon-button[data-tip]::after {
+    scale: var(--rbs-appear-scale);
+    transition:
+      opacity var(--rbs-motion-fast) var(--rbs-ease-out),
+      scale var(--rbs-motion-fast) var(--rbs-ease-out),
+      visibility var(--rbs-motion-fast);
+  }
+
+  .rbs-icon-button[data-tip]:hover::after,
+  .rbs-icon-button[data-tip]:focus-visible::after {
+    scale: 1;
+  }
+
   /* A page of Settings slides up into place when it is picked. */
   .rbs-settings-page {
     animation: rbs-reveal var(--rbs-motion-calm) var(--rbs-ease-out) both;
   }
-}
-
-/* A menu grows from the corner at the point it opens from; right to left, that is its other top corner. */
-.rbs-menu {
-  transform-origin: 0 0;
-}
-
-[dir='rtl'] .rbs-menu {
-  transform-origin: 100% 0;
 }
 
 /* `translate` and `scale`, not `transform`, so the motion adds to a transform a panel already has,
@@ -79,6 +92,13 @@
 
 @keyframes rbs-appear {
   from {
+    opacity: 0;
+    scale: var(--rbs-appear-scale);
+  }
+}
+
+@keyframes rbs-contract {
+  to {
     opacity: 0;
     scale: var(--rbs-appear-scale);
   }
