@@ -37,6 +37,16 @@ test('each Settings section shows its icon before its name', async () => {
   ]);
 });
 
+test('a settings search that finds nothing says so under the settings icon', async () => {
+  await showWindow();
+  const dialog = openSettings();
+
+  fireEvent.change(within(dialog).getByRole('searchbox'), { target: { value: 'zzz' } });
+
+  const empty = within(dialog).getByText('No settings match your search.');
+  expect(empty.querySelector('svg.rbs-icon-settings')).not.toBeNull();
+});
+
 test('picking a theme changes it at once and stores it for this user', async () => {
   const { written } = await showWindow();
   const dialog = openSettings();

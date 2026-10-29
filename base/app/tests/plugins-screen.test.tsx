@@ -203,6 +203,15 @@ test('the search box shows only the plugins whose words match', () => {
   expect(pluginSwitch('Rhymes')).toBeTruthy();
 });
 
+test('a search that matches no plugin says so under the plugin icon', () => {
+  showScreen([]);
+
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'zzz' } });
+
+  const empty = screen.getByText('No plugins match your search.');
+  expect(empty.querySelector('svg.rbs-icon-puzzle')).not.toBeNull();
+});
+
 test('Reset to preset asks the App to clear the changes', () => {
   const calls = showScreen([]);
 

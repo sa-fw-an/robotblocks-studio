@@ -34,6 +34,19 @@
   }
 }
 
+/* A dialog button with an icon: the icon sits before its words, muted. */
+.rbs-dialog .rbs-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rbs-with-icon .rbs-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--ui-muted);
+}
+
 .rbs-dialog input[type='file'] {
   min-height: var(--rbs-touch);
 }
