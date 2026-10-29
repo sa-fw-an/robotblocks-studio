@@ -8,74 +8,43 @@ import type { StageCardMemory, StageMode } from './stage-card-place';
 import type { PlaceChange } from './use-card-moves';
 import type { StageButton } from './use-stage-modes';
 
-type ModeButtonProps = {
-  name: StageButton;
-  icon: IconName;
-  label: string;
-  onClick: () => void;
-};
+// One mode button: its name, icon, words, and the mode it changes to.
+type ModeButtonInfo = { name: StageButton; icon: IconName; label: string; next: StageMode };
 
-// Like the window's other icon buttons, with a name so focus can come back to it after a mode change.
-function ModeButton({ name, icon, label, onClick }: ModeButtonProps): ReactNode {
-  return (
-    <button
-      type="button"
-      className="rbs-icon-button"
-      aria-label={label}
-      data-tip={label}
-      data-stage-button={name}
-      onClick={onClick}
-    >
-      <Icon name={icon} />
-    </button>
-  );
-}
+// The buttons each mode shows. The App owns these; a stage piece draws its own, like grid and clear (09 §3.3).
+const MODE_BUTTONS: Record<StageMode, ModeButtonInfo[]> = {
+  card: [
+    { name: 'full', icon: 'fullScreen', label: 'window.stageFullScreen', next: 'full' },
+    { name: 'hide', icon: 'hide', label: 'window.stageHide', next: 'hidden' },
+  ],
+  full: [
+    { name: 'leave', icon: 'leaveFullScreen', label: 'window.stageLeaveFullScreen', next: 'card' },
+  ],
+  hidden: [{ name: 'show', icon: 'rollDown', label: 'window.stageShow', next: 'card' }],
+};
 
 type ModeButtonsProps = Pick<StageHeaderProps, 'memory' | 'modes' | 'canHide' | 'parts'>;
 
-// The App owns full screen, hide and show; a stage piece draws its own buttons, like grid and clear (09 §3.3).
+// Like the window's other icon buttons, each with a name so focus can come back to it after a mode change.
 function ModeButtons({ memory, modes, canHide, parts }: ModeButtonsProps): ReactNode {
-  const { findText } = parts;
-  const { mode } = memory;
-  function changeTo(next: StageMode): () => void {
-    return () => {
-      modes.changeMode(next);
-    };
-  }
+  const buttons = MODE_BUTTONS[memory.mode].filter((button) => canHide || button.name !== 'hide');
   return (
     <div className="rbs-stage-buttons">
-      {mode === 'full' && (
-        <ModeButton
-          name="leave"
-          icon="leaveFullScreen"
-          label={findText('window.stageLeaveFullScreen')}
-          onClick={changeTo('card')}
-        />
-      )}
-      {mode === 'hidden' && (
-        <ModeButton
-          name="show"
-          icon="rollDown"
-          label={findText('window.stageShow')}
-          onClick={changeTo('card')}
-        />
-      )}
-      {mode === 'card' && (
-        <ModeButton
-          name="full"
-          icon="fullScreen"
-          label={findText('window.stageFullScreen')}
-          onClick={changeTo('full')}
-        />
-      )}
-      {mode === 'card' && canHide && (
-        <ModeButton
-          name="hide"
-          icon="hide"
-          label={findText('window.stageHide')}
-          onClick={changeTo('hidden')}
-        />
-      )}
+      {buttons.map((button) => (
+        <button
+          key={button.name}
+          type="button"
+          className="rbs-icon-button"
+          aria-label={parts.findText(button.label)}
+          data-tip={parts.findText(button.label)}
+          data-stage-button={button.name}
+          onClick={() => {
+            modes.changeMode(button.next);
+          }}
+        >
+          <Icon name={button.icon} />
+        </button>
+      ))}
     </div>
   );
 }
