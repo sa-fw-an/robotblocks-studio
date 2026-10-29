@@ -95,12 +95,12 @@ function addVibrato(synth: PitchedSynth, request: VoiceRequest): LFO | undefined
 
 // A glide starts the note at another pitch, then slides the synth's frequency to the note's own.
 function triggerPitched(synth: PitchedSynth, request: VoiceRequest): void {
-  const { hz, at, length, loudness, glide } = request;
+  const { hz, at, length, glide } = request;
   if (glide === undefined) {
-    synth.triggerAttackRelease(hz, length, at, loudness);
+    synth.triggerAttackRelease(hz, length, at);
     return;
   }
-  synth.triggerAttackRelease(glide.fromHz, length, at, loudness);
+  synth.triggerAttackRelease(glide.fromHz, length, at);
   synth.frequency.exponentialRampToValueAtTime(hz, at + glide.seconds);
 }
 /** Plays a pitched synth at its clock time, through `between` (like filters), its effects and pan, then its fader, into `output`. */
@@ -111,8 +111,9 @@ export function startPitchedVoice(
   output: InputNode,
 ): ToneVoice {
   const effects = makeVoiceEffects(request);
-  // The loudness is the synth's velocity, so the fader starts at 1.
-  const fader = makeFader(request, 1, output);
+  // The loudness is the fader's level, as v3 sets each synth's volume. As a velocity it would
+  // also soften the AM and FM modulators and change their sound (measured against v3).
+  const fader = makeFader(request, request.loudness, output);
   synth.chain(...between, ...effects, fader);
   triggerPitched(synth, request);
   const vibrato = addVibrato(synth, request);
@@ -128,10 +129,10 @@ export function startSynthVoice(
   output: InputNode,
 ): ToneVoice {
   if (!isNoise(name)) return startPitchedVoice(makePitchedSynth(name), [], request, output);
-  const { at, length, loudness } = request;
+  const { at, length } = request;
   const effects = makeVoiceEffects(request);
-  const fader = makeFader(request, 1, output);
+  const fader = makeFader(request, request.loudness, output);
   const noise = makeNoise(name).chain(...effects, fader);
-  noise.triggerAttackRelease(length, at, loudness);
+  noise.triggerAttackRelease(length, at);
   return { parts: [noise, ...effects, fader], fader, silentAt: at + length + RELEASE_SECONDS };
 }

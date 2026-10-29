@@ -6,7 +6,8 @@ import { makeVoiceEffects } from './tone-effects';
 import { makeFader } from './tone-voice';
 import type { ToneVoice } from './tone-voice';
 
-// v3 plays recorded notes with Tone's Sampler, which fades out over 0.1 s when a note ends.
+// v3 plays recorded notes with Tone's Sampler, which fades out over 0.1 s when a note ends,
+// on an exponential curve: quick at first, then a soft tail (measured against v3).
 const SAMPLE_RELEASE_SECONDS = 0.1;
 // Improved over v3, which fades in over 0: 3 ms, so a recording that starts mid-wave doesn't click.
 const SAMPLE_ATTACK_SECONDS = 0.003;
@@ -52,6 +53,7 @@ export function startSampleVoice(
     url: buffer,
     fadeIn: SAMPLE_ATTACK_SECONDS,
     fadeOut: SAMPLE_RELEASE_SECONDS,
+    curve: 'exponential',
   });
   const effects = [...makeVibrato(request), ...makeVoiceEffects(request)];
   const fader = makeFader(request, loudness, output);
