@@ -434,6 +434,8 @@
     "palettes": "Paletas",
     "search": "Buscar bloques",
     "searchResults": "Resultados de la búsqueda",
+    "expandAll": "Expandir todo",
+    "collapseAll": "Contraer todo",
     "yes": "sí",
     "no": "no",
     "file": "archivo",

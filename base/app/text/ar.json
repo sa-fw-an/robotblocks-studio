@@ -434,6 +434,8 @@
     "palettes": "اللوحات",
     "search": "ابحث عن كتل",
     "searchResults": "نتائج البحث",
+    "expandAll": "توسيع الكل",
+    "collapseAll": "طي الكل",
     "yes": "نعم",
     "no": "لا",
     "file": "ملف",
