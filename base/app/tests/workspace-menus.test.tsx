@@ -196,6 +196,30 @@ test('a press outside a menu closes it and gives focus back', async () => {
   expect(document.activeElement).toBe(sayHi);
 });
 
+test('every block menu item shows an icon beside its words', async () => {
+  await mountEditor(project);
+
+  fireEvent.contextMenu(block('step 1'), { clientX: 20, clientY: 20 });
+
+  const items = screen.getAllByRole('menuitem');
+  expect(items.length).toBeGreaterThan(3);
+  for (const item of items) {
+    expect(item.querySelector('svg.rbs-icon')?.getAttribute('aria-hidden')).toBe('true');
+  }
+});
+
+test('the workspace menu shows Tidy up with its icon', async () => {
+  await mountEditor(project);
+
+  fireEvent.contextMenu(screen.getByRole('tree', { name: /^Blocks/ }), {
+    clientX: 300,
+    clientY: 300,
+  });
+
+  const tidyUp = screen.getByRole('menuitem', { name: 'Tidy up' });
+  expect(tidyUp.querySelector('svg.rbs-icon-tidy')).not.toBeNull();
+});
+
 test('the workspace corner buttons draw the window icons, hidden from screen readers', async () => {
   await mountEditor(project);
 
