@@ -13,6 +13,8 @@
     "sort": "ترتيب",
     "clear": "مسح",
     "export": "تصدير",
+    "lyrics": "كلمات الأغنية",
+    "lyricOf": "الكلمات، النغمة {number}",
     "column": "النوتة {number}، {value}",
     "cell": "{row}، النوتة {number}",
     "rowActions": "الصف {row}",

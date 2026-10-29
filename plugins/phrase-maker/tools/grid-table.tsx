@@ -22,6 +22,7 @@ type GridTableProps = {
   words: (key: string) => string;
   onToggle: (column: number, row: number) => void;
   onSelect: (selection: Selection) => void;
+  onLyric: (column: number, lyric: string) => void;
 };
 
 function columnWidth(column: GridColumn): number {
@@ -118,6 +119,29 @@ function GridRows(props: GridTableProps): ReactNode {
   });
 }
 
+// v3's lyrics row: a box under each note for the words sung on it.
+function LyricsRow(props: GridTableProps): ReactNode {
+  const { words } = props;
+  return (
+    <tr className="phrase-maker-lyrics">
+      <th scope="row">{words('lyrics')}</th>
+      {props.grid.columns.map((column, columnIndex) => (
+        <td key={columnIndex}>
+          <input
+            type="text"
+            style={{ width: columnWidth(column) }}
+            value={column.lyric ?? ''}
+            aria-label={fillWords(words('lyricOf'), { number: columnIndex + 1 })}
+            onChange={(event) => {
+              props.onLyric(columnIndex, event.currentTarget.value);
+            }}
+          />
+        </td>
+      ))}
+    </tr>
+  );
+}
+
 function ValueRow(props: GridTableProps): ReactNode {
   return (
     <tr className="phrase-maker-values">
@@ -146,13 +170,14 @@ function ValueRow(props: GridTableProps): ReactNode {
   );
 }
 
-/** The grid: a row for each pitch or drum, a column for each note, and the note values below (v3's matrix). */
+/** The grid: a row for each pitch or drum, a column for each note, the lyrics if they are on, and the note values below (v3's matrix). */
 export function GridTable(props: GridTableProps): ReactNode {
   return (
     <div className="phrase-maker-scroll">
       <table className="phrase-maker-grid" role="grid" aria-label={props.words('grid')}>
         <tbody>
           <GridRows {...props} />
+          {props.grid.hasLyrics && <LyricsRow {...props} />}
           <ValueRow {...props} />
         </tbody>
       </table>

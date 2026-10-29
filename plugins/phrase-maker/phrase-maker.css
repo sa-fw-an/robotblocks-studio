@@ -145,6 +145,20 @@
   background: var(--ui-text);
 }
 
+/* The lyrics boxes sit flush under their notes, as narrow as the note above. */
+.phrase-maker-lyrics th {
+  padding-inline: 0.5rem;
+  font-weight: 600;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.phrase-maker .phrase-maker-lyrics input {
+  display: block;
+  min-width: 0;
+  padding: 0 0.25rem;
+}
+
 /* The column that sounds now is tinted with the accent, as v3 lit up the playing column. */
 .phrase-maker-grid td[data-playing] .phrase-maker-cell {
   border-color: var(--ui-accent);

@@ -19,8 +19,8 @@ const DEFAULT_RHYTHMS = [
   { count: 1, value: makeFraction(1, 2) },
 ];
 
-/** What the blocks in the tool block's mouth set up: the rows, and the note value of each column. */
-type Setup = { rows: GridRow[]; values: Fraction[] };
+/** What the blocks in the tool block's mouth set up: the rows, the note value of each column, and whether there are lyrics. */
+type Setup = { rows: GridRow[]; values: Fraction[]; hasLyrics: boolean };
 
 // A slot holds plain data or a plugged block. Plugged blocks are skipped: working them out needs a run (04 §11.4).
 function readNoteValue(slot: ProjectSlotValue | undefined): Fraction | undefined {
@@ -78,7 +78,7 @@ function readValues(project: Project, block: ProjectBlock): Fraction[] {
 }
 
 function readChain(project: Project, first: BlockId | undefined, hasDrums: boolean): Setup {
-  const setup: Setup = { rows: [], values: [] };
+  const setup: Setup = { rows: [], values: [], hasLyrics: false };
   let id = first;
   while (id !== undefined) {
     const block = project.blocks[id];
@@ -86,6 +86,8 @@ function readChain(project: Project, first: BlockId | undefined, hasDrums: boole
     const row = readRow(block, hasDrums);
     if (row !== undefined) setup.rows.push(row);
     setup.values.push(...readValues(project, block));
+    // As in v3, a print block in the mouth turns the lyrics row on.
+    if (block.name === 'logic.print') setup.hasLyrics = true;
     id = block.next;
   }
   return setup;
@@ -113,5 +115,5 @@ export function readSetup(
       ? setup.values
       : DEFAULT_RHYTHMS.flatMap((rhythm) => repeatValue(rhythm.count, rhythm.value));
   const columns: GridColumn[] = values.map((value) => ({ value, marked: [] }));
-  return { rows, columns };
+  return { rows, columns, hasLyrics: setup.hasLyrics };
 }

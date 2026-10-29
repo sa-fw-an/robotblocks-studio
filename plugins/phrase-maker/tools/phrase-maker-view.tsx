@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { ToolProps } from '@rbs/plugin-api';
-import { clearMarks } from '../grid';
+import { clearMarks, setLyric } from '../grid';
 import { sortRows } from '../sort-rows';
 import '../phrase-maker.css';
 import { AddRowBar } from './add-row-bar';
@@ -10,42 +10,59 @@ import { usePhraseGrid } from './use-phrase-grid';
 
 type Phrase = ReturnType<typeof usePhraseGrid>;
 
-function Toolbar({ phrase, words }: { phrase: Phrase; words: (key: string) => string }): ReactNode {
+type ToolButton = { word: string; onClick: () => void; isPressed?: boolean; isMain?: boolean };
+
+function toolButtons(phrase: Phrase): ToolButton[] {
   const { grid, preview } = phrase;
+  const playOrStop = () => {
+    if (preview.isPlaying) preview.stop();
+    else preview.play(grid);
+  };
+  return [
+    {
+      word: preview.isPlaying ? 'stop' : 'play',
+      isPressed: preview.isPlaying,
+      onClick: playOrStop,
+    },
+    { word: 'save', isMain: true, onClick: phrase.save },
+    {
+      word: 'sort',
+      onClick: () => {
+        phrase.change(sortRows(grid), undefined);
+      },
+    },
+    {
+      word: 'clear',
+      onClick: () => {
+        phrase.change(clearMarks(grid));
+      },
+    },
+    {
+      word: 'lyrics',
+      isPressed: grid.hasLyrics,
+      onClick: () => {
+        phrase.change({ ...grid, hasLyrics: !grid.hasLyrics });
+      },
+    },
+    { word: 'export', onClick: phrase.exportPage },
+  ];
+}
+
+// The buttons keep their places, so the list position is a steady key even as Play turns into Stop.
+function Toolbar({ phrase, words }: { phrase: Phrase; words: (key: string) => string }): ReactNode {
   return (
     <div className="phrase-maker-toolbar">
-      <button
-        type="button"
-        aria-pressed={preview.isPlaying}
-        onClick={() => {
-          if (preview.isPlaying) preview.stop();
-          else preview.play(grid);
-        }}
-      >
-        {words(preview.isPlaying ? 'stop' : 'play')}
-      </button>
-      <button type="button" className="is-main" onClick={phrase.save}>
-        {words('save')}
-      </button>
-      <button
-        type="button"
-        onClick={() => {
-          phrase.change(sortRows(grid), undefined);
-        }}
-      >
-        {words('sort')}
-      </button>
-      <button
-        type="button"
-        onClick={() => {
-          phrase.change(clearMarks(grid));
-        }}
-      >
-        {words('clear')}
-      </button>
-      <button type="button" onClick={phrase.exportPage}>
-        {words('export')}
-      </button>
+      {toolButtons(phrase).map((button, index) => (
+        <button
+          key={index}
+          type="button"
+          className={button.isMain === true ? 'is-main' : undefined}
+          aria-pressed={button.isPressed}
+          onClick={button.onClick}
+        >
+          {words(button.word)}
+        </button>
+      ))}
     </div>
   );
 }
@@ -71,6 +88,9 @@ export function PhraseMakerView({ api, toolWindow }: ToolProps): ReactNode {
         words={words}
         onToggle={phrase.toggle}
         onSelect={phrase.setSelection}
+        onLyric={(column, lyric) => {
+          phrase.change(setLyric(grid, column, lyric));
+        }}
       />
       <EditBar
         grid={grid}

@@ -41,6 +41,7 @@ const MELODY: Grid = {
     { value: makeFraction(1, 4), marked: [1, 2] },
     { value: makeFraction(1, 2), marked: [0] },
   ],
+  hasLyrics: false,
 };
 
 async function startWithPhraseMaker(): Promise<TestBase> {

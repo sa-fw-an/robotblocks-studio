@@ -37,10 +37,17 @@ function rowBlock(row: GridRow): ProjectBlock {
   return { name: 'drums.play-drum', slots: { drum: row.drum } };
 }
 
-// v3 writes one note per column: its pitches and drums inside, or a rest when nothing is marked.
+// v3 prints a column without words as "...", so every note shows something.
+const NO_LYRIC = '...';
+
+// v3 writes one note per column: its pitches and drums inside, or a rest when nothing is marked,
+// then a print block with the words when there are lyrics.
 function noteBlocks(grid: Grid, column: GridColumn, nextId: () => BlockId): NewBlock[] {
   const marked = column.marked.flatMap((index) => grid.rows[index] ?? []);
   const inner = marked.length > 0 ? marked.map(rowBlock) : [{ name: 'music.rest' }];
+  if (grid.hasLyrics) {
+    inner.push({ name: 'logic.print', slots: { value: column.lyric || NO_LYRIC } });
+  }
   const noteId = nextId();
   const innerBlocks = inner.map((block) => ({ id: nextId(), block }));
   linkInOrder(innerBlocks);
