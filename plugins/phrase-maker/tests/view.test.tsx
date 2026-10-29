@@ -169,6 +169,22 @@ test('a drum row picks another drum, and a hertz row takes a typed number', asyn
   expect(rows.slice(-2)).toEqual(['440 Hz', 'kick']);
 });
 
+test('only one cell is a Tab stop, and the arrow keys move the focus around the grid', async () => {
+  await showPhraseMaker();
+  expect(cell('ti 4', 1).tabIndex).toBe(0);
+  expect(cell('la 4', 1).tabIndex).toBe(-1);
+  act(() => {
+    cell('ti 4', 1).focus();
+  });
+
+  fireEvent.keyDown(cell('ti 4', 1), { key: 'ArrowDown' });
+  fireEvent.keyDown(cell('la 4', 1), { key: 'ArrowRight' });
+
+  expect(document.activeElement).toBe(cell('la 4', 2));
+  expect(cell('la 4', 2).tabIndex).toBe(0);
+  expect(cell('ti 4', 1).tabIndex).toBe(-1);
+});
+
 test('opened from a tool block, the rows come from the blocks inside it', async () => {
   const project = makeToolProject([
     { name: 'music.pitch', slots: { pitch: { name: 'do', octave: 5 } } },

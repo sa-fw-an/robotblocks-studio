@@ -1,9 +1,12 @@
 import { fractionToNumber, fractionToText } from '@rbs/plugin-api';
-import type { ReactNode } from 'react';
+import { useState } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import { tupletCount } from '../grid';
-import type { Grid, GridColumn } from '../grid';
+import type { Grid, GridColumn, GridRow } from '../grid';
 import { rowLabel } from '../export-grid';
 import { fillWords } from './fill-words';
+import { cellAfterKey, placeInside } from './grid-keys';
+import type { CellPlace } from './grid-keys';
 
 // Like v3, a column is as wide as its note is long, so a 1/2 note looks twice as long as a 1/4 note.
 const WHOLE_NOTE_WIDTH_PX = 192;
@@ -29,8 +32,59 @@ function isPicked(selection: Selection, kind: 'row' | 'column', index: number): 
   return selection?.kind === kind && selection.index === index;
 }
 
+type CellProps = GridTableProps & {
+  row: GridRow;
+  column: GridColumn;
+  label: string;
+  place: CellPlace;
+  focused: CellPlace;
+};
+
+// The arrow keys move the focus from cell to cell, so only one cell is a Tab stop (WAI-ARIA grid).
+function moveFocus(event: KeyboardEvent<HTMLButtonElement>, props: CellProps): void {
+  const size = { rows: props.grid.rows.length, columns: props.grid.columns.length };
+  const isRightToLeft = event.currentTarget.closest('[dir]')?.getAttribute('dir') === 'rtl';
+  const next = cellAfterKey(event.key, props.place, size, isRightToLeft);
+  if (next === undefined) return;
+  event.preventDefault();
+  const table = event.currentTarget.closest('table');
+  table?.querySelector<HTMLElement>(`[data-cell="${next.row}:${next.column}"]`)?.focus();
+}
+
+function GridCell(props: CellProps & { onFocusCell: (place: CellPlace) => void }): ReactNode {
+  const { place, focused, column } = props;
+  const isFocused = focused.row === place.row && focused.column === place.column;
+  return (
+    <td data-playing={props.playingColumn === place.column || undefined}>
+      <button
+        type="button"
+        className={`phrase-maker-cell is-${props.row.kind}`}
+        style={{ width: columnWidth(column) }}
+        tabIndex={isFocused ? 0 : -1}
+        data-cell={`${place.row}:${place.column}`}
+        aria-pressed={column.marked.includes(place.row)}
+        aria-label={fillWords(props.words('cell'), { row: props.label, number: place.column + 1 })}
+        onFocus={() => {
+          props.onFocusCell(place);
+        }}
+        onKeyDown={(event) => {
+          moveFocus(event, props);
+        }}
+        onClick={() => {
+          props.onToggle(place.column, place.row);
+        }}
+      />
+    </td>
+  );
+}
+
 function GridRows(props: GridTableProps): ReactNode {
   const { grid, words } = props;
+  const [lastFocused, setLastFocused] = useState<CellPlace>({ row: 0, column: 0 });
+  const focused = placeInside(lastFocused, {
+    rows: grid.rows.length,
+    columns: grid.columns.length,
+  });
   return grid.rows.map((row, rowIndex) => {
     const label = rowLabel(row, words('hertz'));
     return (
@@ -48,18 +102,16 @@ function GridRows(props: GridTableProps): ReactNode {
           </button>
         </th>
         {grid.columns.map((column, columnIndex) => (
-          <td key={columnIndex} data-playing={props.playingColumn === columnIndex || undefined}>
-            <button
-              type="button"
-              className={`phrase-maker-cell is-${row.kind}`}
-              style={{ width: columnWidth(column) }}
-              aria-pressed={column.marked.includes(rowIndex)}
-              aria-label={fillWords(words('cell'), { row: label, number: columnIndex + 1 })}
-              onClick={() => {
-                props.onToggle(columnIndex, rowIndex);
-              }}
-            />
-          </td>
+          <GridCell
+            key={columnIndex}
+            {...props}
+            row={row}
+            column={column}
+            label={label}
+            place={{ row: rowIndex, column: columnIndex }}
+            focused={focused}
+            onFocusCell={setLastFocused}
+          />
         ))}
       </tr>
     );
@@ -98,7 +150,7 @@ function ValueRow(props: GridTableProps): ReactNode {
 export function GridTable(props: GridTableProps): ReactNode {
   return (
     <div className="phrase-maker-scroll">
-      <table className="phrase-maker-grid" aria-label={props.words('grid')}>
+      <table className="phrase-maker-grid" role="grid" aria-label={props.words('grid')}>
         <tbody>
           <GridRows {...props} />
           <ValueRow {...props} />
