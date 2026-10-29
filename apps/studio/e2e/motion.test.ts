@@ -1,7 +1,69 @@
 import { expect, test } from '@playwright/test';
-import { openApp } from './app-page';
+import type { Locator } from '@playwright/test';
+import { choosePalette, openApp, paletteBlocks, pickPreset, workspaceBlocks } from './app-page';
+import type { Point } from './app-page';
 
 const CALM_KEYFRAMES = /bounce|pop|jump|wiggle|pulse|shake|spring/i;
+
+// Where a popup grows from, in px from its own unmoved top left corner, and its unmoved box.
+function readGrowth(popup: Locator) {
+  return popup.evaluate((element: HTMLElement) => {
+    const [x = '', y = ''] = getComputedStyle(element).transformOrigin.split(' ');
+    return {
+      origin: { x: parseFloat(x), y: parseFloat(y) },
+      box: {
+        left: parseFloat(element.style.left),
+        top: parseFloat(element.style.top),
+        width: element.offsetWidth,
+        height: element.offsetHeight,
+      },
+    };
+  });
+}
+
+function expectNear(actual: Point, expected: Point): void {
+  expect(Math.abs(actual.x - expected.x)).toBeLessThan(1);
+  expect(Math.abs(actual.y - expected.y)).toBeLessThan(1);
+}
+
+test('a menu grows from the point it opened at, even when it flips to stay on screen', async ({
+  page,
+}) => {
+  await openApp(page);
+  await pickPreset(page, 'Skip');
+  const viewport = page.viewportSize() ?? { width: 0, height: 0 };
+  const at = { x: viewport.width - 40, y: viewport.height - 120 };
+
+  await page.mouse.click(at.x, at.y, { button: 'right' });
+
+  const { origin, box } = await readGrowth(page.getByRole('menu'));
+  expect(box.left + box.width).toBeLessThanOrEqual(viewport.width);
+  expect(box.top + box.height).toBeLessThanOrEqual(viewport.height);
+  expectNear(origin, { x: at.x - box.left, y: at.y - box.top });
+});
+
+test("a picker grows from its slot's middle, kept on the picker's edge", async ({ page }) => {
+  await openApp(page);
+  await choosePalette(page, 'Number');
+  await paletteBlocks(page)
+    .and(page.getByRole('treeitem', { name: 'abs -5' }))
+    .click();
+  const valueBox = workspaceBlocks(page).first().getByRole('button', { name: 'number: -5' });
+  const slot = await valueBox.boundingBox();
+
+  await valueBox.click();
+
+  const { origin, box } = await readGrowth(page.getByRole('dialog'));
+  const middle = {
+    x: (slot?.x ?? 0) + (slot?.width ?? 0) / 2,
+    y: (slot?.y ?? 0) + (slot?.height ?? 0) / 2,
+  };
+  const onEdge = (value: number, length: number) => Math.min(length, Math.max(0, value));
+  expectNear(origin, {
+    x: onEdge(middle.x - box.left, box.width),
+    y: onEdge(middle.y - box.top, box.height),
+  });
+});
 
 test('no style makes a control jump: no pressed-state moves and no bouncy keyframes', async ({
   page,

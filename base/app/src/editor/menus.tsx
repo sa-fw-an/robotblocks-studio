@@ -1,13 +1,16 @@
-import { useEffect, useRef } from 'react';
-import type { KeyboardEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { CSSProperties, KeyboardEvent, RefObject } from 'react';
 import type { BlockId, Position } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import { useFocusReturn } from '../focus-return';
 import { useCloseOnPressOutside } from '../press-outside';
+import { growOrigin } from '../popup-motion';
+import { isRightToLeft } from '../reading-direction';
 import { copyToClipboard, deleteBlocks, duplicateBlocks, pasteClipboard } from './block-actions';
 import type { BlockEditor } from './block-editor';
 import { fillWords } from '../window/language-files';
 import { isSlotHidden } from './block-form';
+import { placeMenu } from './menu-place';
 import { goHome, screenToWorld } from './pan-zoom';
 import { makeTidyStep } from './tidy-up';
 
@@ -118,9 +121,24 @@ function moveFocus(event: KeyboardEvent<HTMLDivElement>): void {
   items[(index + step + items.length) % items.length]?.focus();
 }
 
+// Measured before the first paint, so the menu never shows off screen, and it grows from the point it opened at.
+function useMenuSpot(list: RefObject<HTMLDivElement | null>, at: Position): CSSProperties {
+  const [spot, setSpot] = useState<CSSProperties>({ left: at.x, top: at.y });
+  useLayoutEffect(() => {
+    const menu = list.current;
+    if (menu === null) return;
+    const size = { width: menu.offsetWidth, height: menu.offsetHeight };
+    const windowSize = { width: window.innerWidth, height: window.innerHeight };
+    const place = placeMenu(at, size, windowSize, isRightToLeft(menu));
+    setSpot({ ...place, transformOrigin: growOrigin(at, { ...place, ...size }) });
+  }, [list, at]);
+  return spot;
+}
+
 /** A normal list with arrow-key focus at a point on the page; Escape or a press outside closes it (08 §10, 09 §7). */
 function Menu(props: { label: string; at: Position; items: MenuItem[]; close: () => void }) {
   const list = useRef<HTMLDivElement>(null);
+  const spot = useMenuSpot(list, props.at);
   useFocusReturn();
   useEffect(() => {
     list.current?.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus();
@@ -132,7 +150,7 @@ function Menu(props: { label: string; at: Position; items: MenuItem[]; close: ()
       role="menu"
       aria-label={props.label}
       className="rbs-menu"
-      style={{ left: props.at.x, top: props.at.y }}
+      style={spot}
       onKeyDown={(event) => {
         // Escape closes the menu only; it must not also stop the program (09 §7.1).
         if (event.key === 'Escape') {

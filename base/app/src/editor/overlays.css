@@ -66,11 +66,6 @@
   background: var(--ui-panel);
 }
 
-/* Right to left, a menu hangs to the left of the point it opens at (09 §9.5). */
-[dir='rtl'] .rbs-menu {
-  transform: translateX(-100%);
-}
-
 .rbs-menu button {
   min-height: 44px;
   padding: 0 12px;
