@@ -6,7 +6,7 @@ import { defineBlock, definePlugin, PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue, PluginContents, SentMessage } from '@rbs/plugin-api';
 import type { SoundService } from '../../../plugins/sound/services';
 import { catalog } from '../src/catalog';
-import { NO_ASSETS, startBase } from '../src/start-base';
+import { NO_ASSETS, NO_USER_SETTINGS, startBase } from '../src/start-base';
 import type { Base } from '../src/start-base';
 
 const TICK_SECONDS = 0.025;
@@ -79,6 +79,7 @@ export async function startTestBase(
     chosen,
     presetSettings: settings.presetSettings ?? {},
     readUserValues: () => settings.userValues ?? {},
+    changeUserSetting: NO_USER_SETTINGS.changeUserSetting,
     clock,
     timer: clock,
     announce: () => undefined,

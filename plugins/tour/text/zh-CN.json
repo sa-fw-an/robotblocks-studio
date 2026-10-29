@@ -1,1 +1,79 @@
-{}
+{
+  "start": "开始导览",
+  "next": "下一个",
+  "slides": {
+    "play": {
+      "title": "播放"
+    },
+    "stop": {
+      "title": "停止"
+    },
+    "newProject": {
+      "title": "新项目"
+    },
+    "openFile": {
+      "title": "从文件加载项目"
+    },
+    "save": {
+      "title": "保存项目"
+    },
+    "examples": {
+      "title": "示例"
+    },
+    "help": {
+      "title": "幫助"
+    },
+    "slow": {
+      "title": "慢速运行"
+    },
+    "step": {
+      "title": "逐步运行"
+    },
+    "theme": {
+      "title": "更改主题"
+    },
+    "trash": {
+      "title": "恢复"
+    },
+    "language": {
+      "title": "选择语言",
+      "text": "选择您的语言偏好"
+    },
+    "blockMenu": {
+      "title": "块的上下文菜单",
+      "text": "右键点击一个块以访问常见操作"
+    },
+    "delete": {
+      "title": "删除",
+      "text": "要删除块，请右键单击它。然后你会看到删除选项。"
+    },
+    "copy": {
+      "title": "复制",
+      "text": "要复制块，请右键单击它。然后你会看到复制选项。"
+    },
+    "grid": {
+      "title": "网格"
+    },
+    "clear": {
+      "title": "清除"
+    },
+    "home": {
+      "title": "主页"
+    },
+    "select": {
+      "title": "选择"
+    },
+    "palettes": {
+      "title": "调色板按钮"
+    },
+    "done": {
+      "title": "恭喜"
+    }
+  },
+  "pictureWords": {
+    "start": "开始",
+    "note": "音符",
+    "wrap": "环绕",
+    "clear": "清除"
+  }
+}

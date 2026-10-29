@@ -1,1 +1,79 @@
-{}
+{
+  "start": "둘러보기",
+  "next": "다음",
+  "slides": {
+    "play": {
+      "title": "놀다"
+    },
+    "stop": {
+      "title": "단계 실행"
+    },
+    "newProject": {
+      "title": "새 프로젝트"
+    },
+    "openFile": {
+      "title": "파일에서 프로젝트 로드"
+    },
+    "save": {
+      "title": "프로젝트 저장"
+    },
+    "examples": {
+      "title": "예"
+    },
+    "help": {
+      "title": "돕다"
+    },
+    "slow": {
+      "title": "천천히 달리다"
+    },
+    "step": {
+      "title": "단계별로 실행"
+    },
+    "theme": {
+      "title": "테마 변경"
+    },
+    "trash": {
+      "title": "복원하다"
+    },
+    "language": {
+      "title": "언어 선택",
+      "text": "언어 기본 설정을 선택하세요."
+    },
+    "blockMenu": {
+      "title": "블록에 대한 상황에 맞는 메뉴",
+      "text": "일반적인 작업에 액세스하려면 블록을 마우스 오른쪽 버튼으로 클릭하세요."
+    },
+    "delete": {
+      "title": "삭제",
+      "text": "블록을 삭제하려면 해당 블록을 마우스 오른쪽 버튼으로 클릭하세요. 그러면 삭제 옵션이 표시됩니다."
+    },
+    "copy": {
+      "title": "복사",
+      "text": "블록을 복사하려면 해당 블록을 마우스 오른쪽 버튼으로 클릭하세요. 그러면 복사 옵션이 표시됩니다."
+    },
+    "grid": {
+      "title": "그리드"
+    },
+    "clear": {
+      "title": "분명한"
+    },
+    "home": {
+      "title": "집"
+    },
+    "select": {
+      "title": "선택하다"
+    },
+    "palettes": {
+      "title": "팔레트 버튼"
+    },
+    "done": {
+      "title": "축하해요!"
+    }
+  },
+  "pictureWords": {
+    "start": "시작",
+    "note": "음표",
+    "wrap": "포장하다",
+    "clear": "분명한"
+  }
+}

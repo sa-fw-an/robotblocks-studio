@@ -4,41 +4,107 @@ import { chooseProjectAction, openApp } from './app-page';
 import { controlsOffScreen } from './phone-page';
 
 const STAGE_WORDS = 'The stage shows what your program draws and moves.';
+const SLIDE_COUNT = 33;
 
-function tourCard(page: Page): Locator {
+function slides(page: Page): Locator {
+  return page.getByRole('dialog', { name: 'Welcome tour' });
+}
+
+function pointerCard(page: Page): Locator {
   return page.getByRole('dialog', { name: 'Guided tour' });
 }
 
-async function startTour(page: Page): Promise<void> {
-  await page.getByRole('button', { name: 'Start the guided tour' }).click();
-  await expect(tourCard(page)).toBeFocused();
+async function pickMusic(page: Page): Promise<void> {
+  await page.getByRole('button', { name: /^Music/ }).click();
+}
+
+async function startPointerTour(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Take a tour' }).click();
+  await slides(page).getByRole('button', { name: 'Show me around' }).click();
+  await expect(pointerCard(page)).toBeFocused();
 }
 
 // Presses Next until the last step, which says Done, and gives back each step's words.
 async function readAllSteps(page: Page): Promise<string[]> {
-  const words = [await tourCard(page).innerText()];
-  const next = tourCard(page).getByRole('button', { name: 'Next' });
+  const words = [await pointerCard(page).innerText()];
+  const next = pointerCard(page).getByRole('button', { name: 'Next' });
   while ((await next.count()) > 0) {
     await next.click();
-    words.push(await tourCard(page).innerText());
+    words.push(await pointerCard(page).innerText());
   }
   return words;
 }
 
-test('picking a preset in the welcome starts the tour; Done ends it and focus goes to the tour button', async ({
+// Animations still running in the page, by name. A finished one is not counted.
+function runningAnimations(page: Page): Promise<string[]> {
+  return page.evaluate(() =>
+    document
+      .getAnimations()
+      .filter((animation) => animation.playState === 'running')
+      .map((animation) => (animation instanceof CSSAnimation ? animation.animationName : 'other')),
+  );
+}
+
+for (const size of [
+  { name: 'laptop', viewport: { width: 1280, height: 720 }, isMobile: false },
+  { name: 'phone', viewport: { width: 390, height: 844 }, isMobile: true },
+]) {
+  test.describe(`on a ${size.name}`, () => {
+    test.use({ viewport: size.viewport, hasTouch: size.isMobile, isMobile: size.isMobile });
+
+    test('the first visit: the welcome opens the slides, which come back until "Don\'t show again"', async ({
+      page,
+    }) => {
+      await openApp(page);
+      await pickMusic(page);
+      await expect(slides(page)).toBeFocused();
+      await expect(slides(page)).toContainText(`1/${SLIDE_COUNT}`);
+      await expect(slides(page)).toContainText('Welcome to RobotBlocks Studio');
+      expect(await controlsOffScreen(page)).toEqual([]);
+
+      await slides(page).getByRole('button', { name: 'Next slide' }).click();
+      await expect(slides(page)).toContainText('Meet the turtle!');
+      await page.reload();
+      await expect(slides(page)).toBeVisible();
+      await slides(page).getByRole('checkbox', { name: "Don't show again" }).check();
+      await slides(page).getByRole('button', { name: 'Close the tour' }).click();
+      await page.reload();
+
+      await expect(page.getByRole('button', { name: 'Take a tour' })).toBeVisible();
+      await expect(slides(page)).toHaveCount(0);
+    });
+  });
+}
+
+test('on a phone the slides fill the screen as a sheet', async ({ browser }) => {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  await openApp(page);
+  await page.getByRole('button', { name: 'Take a tour' }).click();
+  await expect.poll(() => runningAnimations(page)).toEqual([]);
+
+  const box = await slides(page).boundingBox();
+
+  expect(box).toEqual({ x: 0, y: 0, width: 390, height: 844 });
+  await page.close();
+});
+
+test('"Show me around" runs the five pointer steps, and Done goes back to the slides', async ({
   page,
 }) => {
   await openApp(page);
-  await page.getByRole('button', { name: /^Music/ }).click();
-  await expect(tourCard(page)).toBeFocused();
-  await expect(tourCard(page)).toContainText('Step 1 of 5');
+  await startPointerTour(page);
+  await expect(pointerCard(page)).toContainText('Step 1 of 5');
 
   const steps = await readAllSteps(page);
-  await tourCard(page).getByRole('button', { name: 'Done' }).click();
+  await pointerCard(page).getByRole('button', { name: 'Done' }).click();
 
   expect(steps).toHaveLength(5);
-  await expect(tourCard(page)).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Start the guided tour' })).toBeFocused();
+  await expect(pointerCard(page)).toHaveCount(0);
+  await expect(slides(page)).toBeFocused();
 });
 
 test('"the tour plugin runs and skips hidden targets": a hidden stage is left out', async ({
@@ -49,51 +115,61 @@ test('"the tour plugin runs and skips hidden targets": a hidden stage is left ou
     stage.setAttribute('hidden', '');
   });
 
-  await startTour(page);
+  await startPointerTour(page);
   const steps = await readAllSteps(page);
 
   expect(steps).toHaveLength(4);
   expect(steps.join(' ')).not.toContain(STAGE_WORDS);
 });
 
-test('"Start the guided tour" in Settings closes Settings and starts the tour', async ({
+test('"Take a tour" in Settings closes Settings and opens the slides', async ({ page }) => {
+  await openApp(page);
+
+  await chooseProjectAction(page, 'Take a tour');
+
+  await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCount(0);
+  await expect(slides(page)).toBeFocused();
+});
+
+test('arrow keys move between slides, and Escape closes them with focus back on the tour button', async ({
   page,
 }) => {
   await openApp(page);
+  await page.getByRole('button', { name: 'Take a tour' }).click();
 
-  await chooseProjectAction(page, 'Start the guided tour');
-
-  await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCount(0);
-  await expect(tourCard(page)).toBeFocused();
-  await expect(tourCard(page)).toContainText('Step 1 of 5');
-});
-
-test('Escape ends the tour without stopping anything else', async ({ page }) => {
-  await openApp(page);
-  await startTour(page);
-
+  await page.keyboard.press('ArrowRight');
+  await expect(slides(page).locator('[aria-live="polite"]')).toContainText(
+    `Slide 2 of ${SLIDE_COUNT}Meet the turtle!`,
+  );
   await page.keyboard.press('Escape');
 
-  await expect(tourCard(page)).toHaveCount(0);
+  await expect(slides(page)).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Take a tour' })).toBeFocused();
 });
 
-test.describe('on a phone', () => {
-  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+test('the slides settle: no animation is left running after a slide change', async ({ page }) => {
+  await openApp(page);
+  await page.getByRole('button', { name: 'Take a tour' }).click();
+  expect(await runningAnimations(page)).toContain('tour-open');
 
-  test('the tour skips the closed palette drawer and the stage tab, and stays on screen', async ({
-    page,
-  }) => {
-    await openApp(page);
-    await startTour(page);
+  await page.keyboard.press('ArrowRight');
 
-    const steps = await readAllSteps(page);
-
-    expect(steps.length).toBeLessThan(5);
-    expect(await controlsOffScreen(page)).toEqual([]);
-  });
+  await expect.poll(() => runningAnimations(page)).toEqual([]);
 });
 
-test('right to left, the tour card stays on screen beside its target', async ({ page }) => {
+test('with reduced motion the slides change with no animation at all', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openApp(page);
+  await page.getByRole('button', { name: 'Take a tour' }).click();
+
+  await page.keyboard.press('ArrowRight');
+
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+});
+
+test('right to left, the slides stay on screen and the arrow keys follow the reading direction', async ({
+  page,
+}) => {
   await openApp(page);
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   const settings = page.getByRole('dialog', { name: 'Settings' });
@@ -102,11 +178,10 @@ test('right to left, the tour card stays on screen beside its target', async ({ 
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await page.keyboard.press('Escape');
 
-  await page.getByRole('button', { name: 'ابدأ الجولة الإرشادية' }).click();
+  await page.getByRole('button', { name: 'خذ جولة' }).click();
+  await page.keyboard.press('ArrowLeft');
 
-  const card = await page.getByRole('dialog', { name: 'جولة إرشادية' }).boundingBox();
-  const viewport = page.viewportSize();
-  expect(card).not.toBeNull();
-  expect(card?.x ?? -1).toBeGreaterThanOrEqual(0);
-  expect((card?.x ?? 0) + (card?.width ?? 0)).toBeLessThanOrEqual(viewport?.width ?? 0);
+  const window = page.getByRole('dialog', { name: 'جولة الترحيب' });
+  await expect(window).toContainText('تعرّف على السلحفاة!');
+  expect(await controlsOffScreen(page)).toEqual([]);
 });

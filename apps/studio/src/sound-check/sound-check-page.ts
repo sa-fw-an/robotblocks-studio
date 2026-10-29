@@ -1,7 +1,7 @@
 import { baseClock } from '@rbs/engine';
 import { catalog } from '../catalog';
 import { addButton, addElement } from '../page-elements';
-import { NO_ASSETS, startBase } from '../start-base';
+import { NO_ASSETS, NO_USER_SETTINGS, startBase } from '../start-base';
 import type { Base } from '../start-base';
 import { makeWorkerTimer } from '../wake-up-timer';
 import { beepPlugin } from './beep-plugin';
@@ -34,7 +34,7 @@ async function startPage(): Promise<void> {
     announce: () => undefined,
     assets: NO_ASSETS,
     presetSettings: {},
-    readUserValues: () => ({}),
+    ...NO_USER_SETTINGS,
     clock: baseClock,
     timer: makeWorkerTimer(),
     reportError: (error) => {

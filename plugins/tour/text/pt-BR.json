@@ -1,1 +1,79 @@
-{}
+{
+  "start": "Faça um tour",
+  "next": "Próximo",
+  "slides": {
+    "play": {
+      "title": "Executar"
+    },
+    "stop": {
+      "title": "Parar"
+    },
+    "newProject": {
+      "title": "Novo projeto"
+    },
+    "openFile": {
+      "title": "Carregar projeto de um arquivo"
+    },
+    "save": {
+      "title": "Salvar projeto"
+    },
+    "examples": {
+      "title": "Exemplos"
+    },
+    "help": {
+      "title": "Ajuda"
+    },
+    "slow": {
+      "title": "Executar lentamente"
+    },
+    "step": {
+      "title": "Executar passo a passo"
+    },
+    "theme": {
+      "title": "Mudar tema"
+    },
+    "trash": {
+      "title": "Restaurar"
+    },
+    "language": {
+      "title": "Selecionar idioma",
+      "text": "Selecionar suas preferência de idioma."
+    },
+    "blockMenu": {
+      "title": "Menu Contextual para Blocos",
+      "text": "Clique com o botão direito em um bloco para acessar ações comuns."
+    },
+    "delete": {
+      "title": "Excluir",
+      "text": "Para excluir um bloco, clique com o botão direito sobre ele. Então você verá a opção de exclusão."
+    },
+    "copy": {
+      "title": "Copiar",
+      "text": "Para copiar um bloco, clique com o botão direito sobre ele. Então você verá a opção de cópia."
+    },
+    "grid": {
+      "title": "Grade"
+    },
+    "clear": {
+      "title": "Limpar"
+    },
+    "home": {
+      "title": "Início"
+    },
+    "select": {
+      "title": "Selecionar"
+    },
+    "palettes": {
+      "title": "Botões de paleta"
+    },
+    "done": {
+      "title": "Parabéns!"
+    }
+  },
+  "pictureWords": {
+    "start": "iniciar",
+    "note": "nota",
+    "wrap": "envoltório",
+    "clear": "Limpar"
+  }
+}

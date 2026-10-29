@@ -1,1 +1,79 @@
-{}
+{
+  "start": "Fai un giro",
+  "next": "Prossimo",
+  "slides": {
+    "play": {
+      "title": "Suona"
+    },
+    "stop": {
+      "title": "Interrompere"
+    },
+    "newProject": {
+      "title": "Nuovo progetto"
+    },
+    "openFile": {
+      "title": "Aprire progetto da file"
+    },
+    "save": {
+      "title": "Salvare il progetto"
+    },
+    "examples": {
+      "title": "Esempi"
+    },
+    "help": {
+      "title": "Aiuto"
+    },
+    "slow": {
+      "title": "Riproduzione lenta"
+    },
+    "step": {
+      "title": "Correre paso per paso"
+    },
+    "theme": {
+      "title": "Cambia tema"
+    },
+    "trash": {
+      "title": "Ripristina"
+    },
+    "language": {
+      "title": "Seleziona lingua",
+      "text": "Seleziona la lingua"
+    },
+    "blockMenu": {
+      "title": "Menu contestuale per i blocchi",
+      "text": "Fare clic con il tasto destro su un blocco per accedere alle azioni comuni."
+    },
+    "delete": {
+      "title": "Elimina",
+      "text": "Per eliminare un blocco, fai clic con il pulsante destro del mouse su di esso. Quindi vedrai l'opzione di eliminazione."
+    },
+    "copy": {
+      "title": "Copia",
+      "text": "Per copiare un blocco, fai clic con il pulsante destro del mouse su di esso. Quindi vedrai l'opzione di copia."
+    },
+    "grid": {
+      "title": "Griglia"
+    },
+    "clear": {
+      "title": "Chiaro"
+    },
+    "home": {
+      "title": "Casa"
+    },
+    "select": {
+      "title": "Selezionare"
+    },
+    "palettes": {
+      "title": "Pulsanti della tavolozza"
+    },
+    "done": {
+      "title": "Congratulazioni!"
+    }
+  },
+  "pictureWords": {
+    "start": "inizio",
+    "note": "nota",
+    "wrap": "avvolgere",
+    "clear": "Chiaro"
+  }
+}

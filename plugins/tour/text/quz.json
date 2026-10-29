@@ -1,1 +1,79 @@
-{}
+{
+  "start": "pusay",
+  "next": "Qatiq",
+  "slides": {
+    "play": {
+      "title": "waqachiy"
+    },
+    "stop": {
+      "title": "Sayachiy"
+    },
+    "newProject": {
+      "title": "Nuevo proyecto"
+    },
+    "openFile": {
+      "title": "Proyectota archivomanta cargay"
+    },
+    "save": {
+      "title": "Proyectota waqaychay"
+    },
+    "examples": {
+      "title": "ahinakuna"
+    },
+    "help": {
+      "title": "Yanapay"
+    },
+    "slow": {
+      "title": "Pisi pisimanta phaway"
+    },
+    "step": {
+      "title": "Paso a paso phaway"
+    },
+    "theme": {
+      "title": "Tema cambiay"
+    },
+    "trash": {
+      "title": "Kawsarichiy"
+    },
+    "language": {
+      "title": "Simita akllay",
+      "text": "Munasqayki simita akllay."
+    },
+    "blockMenu": {
+      "title": "Bloques nisqapaq Menú Contextual nisqa",
+      "text": "Huk bloquepi paña ñit'iy común ruwaykunaman yaykunapaq."
+    },
+    "delete": {
+      "title": "Borrar",
+      "text": "Huk bloqueta chinkachinaykipaqqa paña ladopi ñit’iy. Chaymantataq rikunki borrar nisqa akllanata."
+    },
+    "copy": {
+      "title": "Kikinchay",
+      "text": "Bloqueta copianaykipaqqa paña ladopi ñitiy. Chaymantataq rikunki copia nisqa akllanata."
+    },
+    "grid": {
+      "title": "Tawa kuchusqa"
+    },
+    "clear": {
+      "title": "pichay"
+    },
+    "home": {
+      "title": "Wasi"
+    },
+    "select": {
+      "title": "Akllay"
+    },
+    "palettes": {
+      "title": "Paleta nisqa botones"
+    },
+    "done": {
+      "title": "¡Ancha kusisqa!"
+    }
+  },
+  "pictureWords": {
+    "start": "qallari",
+    "note": "kunka",
+    "wrap": "matiy",
+    "clear": "pichay"
+  }
+}
