@@ -1,6 +1,14 @@
 import { expect, test } from '@playwright/test';
-import type { Page } from '@playwright/test';
-import { chooseLanguage, middleOf, mouseDrag, openApp, paletteTree, touchDrag } from './app-page';
+import type { Locator, Page } from '@playwright/test';
+import {
+  chooseLanguage,
+  middleOf,
+  mouseDrag,
+  openApp,
+  paletteTree,
+  touchDrag,
+  touchSwipe,
+} from './app-page';
 
 const SIZES = [
   { name: 'phone', width: 390, height: 844, hasTouch: true },
@@ -280,5 +288,49 @@ test.describe('phone, 390 × 844', () => {
     await expect(paletteTree(page)).toBeVisible();
     await button.tap();
     await expect(paletteTree(page)).toBeHidden();
+  });
+});
+
+// How far the palette drawer has scrolled, in px.
+function drawerScroll(page: Page): Promise<number> {
+  return page.getByRole('region', { name: 'Palettes' }).evaluate((element) => element.scrollTop);
+}
+
+// One finger swipes 300 px straight up from the middle of a row.
+async function swipeUpFrom(page: Page, row: Locator): Promise<void> {
+  const from = await middleOf(row);
+  await touchSwipe(await page.context().newCDPSession(page), from, { x: from.x, y: from.y - 300 });
+}
+
+// A phone's real touches: a swipe up the drawer scrolls it and never closes it (08 §13.1, §13.2).
+test.describe('phone, 390 × 844, scrolling the palette drawer', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test('a finger swiping up from a plugin heading scrolls the drawer and leaves it open', async ({
+    page,
+  }) => {
+    await openApp(page);
+    await showPalettes(page, true);
+    await page.getByRole('button', { name: 'Expand all' }).tap();
+    const heading = paletteTree(page).getByRole('treeitem', { level: 1 }).nth(1);
+    await heading.scrollIntoViewIfNeeded();
+    const scrolledBefore = await drawerScroll(page);
+
+    await swipeUpFrom(page, heading);
+
+    await expect(paletteTree(page)).toBeVisible();
+    await expect.poll(() => drawerScroll(page)).toBeGreaterThan(scrolledBefore + 100);
+  });
+
+  test('a finger swiping up over a palette block scrolls the drawer and leaves it open', async ({
+    page,
+  }) => {
+    await openApp(page);
+    await showPalettes(page, true);
+
+    await swipeUpFrom(page, paletteTree(page).getByRole('treeitem', { level: 3 }).first());
+
+    await expect(paletteTree(page)).toBeVisible();
+    await expect.poll(() => drawerScroll(page)).toBeGreaterThan(100);
   });
 });

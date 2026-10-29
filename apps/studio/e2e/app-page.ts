@@ -206,6 +206,19 @@ export async function touchDrag(touches: CDPSession, from: Point, to: Point): Pr
   await touch('touchEnd', []);
 }
 
+/** Swipes one finger straight from one point to another in small steps, as a hand scrolling a list does. */
+export async function touchSwipe(touches: CDPSession, from: Point, to: Point): Promise<void> {
+  await touches.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] });
+  for (let step = 1; step <= 12; step++) {
+    const point = {
+      x: from.x + ((to.x - from.x) * step) / 12,
+      y: from.y + ((to.y - from.y) * step) / 12,
+    };
+    await touches.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [point] });
+  }
+  await touches.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+}
+
 /** Whether every plugin and words file the page loaded is in the service worker's caches, so it opens offline. */
 export function isEveryLoadedFileKept(page: Page): Promise<boolean> {
   return page.evaluate(async () => {
