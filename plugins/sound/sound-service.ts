@@ -168,10 +168,9 @@ function makeRoom(state: SoundState, channel: string, start: number, end: number
   state.voices = state.voices.filter((voice) => voice !== stolen);
 }
 
-function cutFadeOuts(state: SoundState, channel: string, instrument: string, start: number): void {
-  const fading = fadingOnChannel(state.voices, channel, instrument, start);
-  for (const voice of fading) state.output.stopVoice(voice.id, start);
-  state.voices = state.voices.filter((voice) => !fading.includes(voice));
+function stopVoices(state: SoundState, stopping: Voice[], at: number): void {
+  for (const voice of stopping) state.output.stopVoice(voice.id, at);
+  state.voices = state.voices.filter((voice) => !stopping.includes(voice));
 }
 
 // An unpitched recording, like a gong, plays to its end however short its booking is.
@@ -186,7 +185,11 @@ function bookAt(state: SoundState, sound: Untimed<Sound>, start: number): void {
   const { channel } = voice;
   const length = Math.max(voice.length, SHORTEST_SECONDS);
   const end = start + soundingSeconds(state, voice.sound, length);
-  if (isSingleVoice(voice.sound)) cutFadeOuts(state, channel, instrument, start);
+  const fading = isSingleVoice(voice.sound)
+    ? fadingOnChannel(state.voices, channel, instrument, start)
+    : [];
+  // The new note cuts those fade-outs and carries straight on from them.
+  stopVoices(state, fading, start);
   makeRoom(state, channel, start, end);
   const request: VoiceRequest = {
     ...voice,
@@ -195,6 +198,7 @@ function bookAt(state: SoundState, sound: Untimed<Sound>, start: number): void {
     loudness: toLoudness(volume, defaultVolume),
   };
   if (endVolume !== undefined) request.endLoudness = toLoudness(endVolume, defaultVolume);
+  if (fading.length > 0) request.isFollowingOn = true;
   const id = state.output.startVoice(request);
   state.voices.push({ id, channel, instrument, start, end });
 }
@@ -278,9 +282,7 @@ function stopInstrument(state: SoundState, instrument: string, at: number): void
   }
   const stopNow = (): void => {
     const clockAt = Math.max(time.toClockTime(at), time.now());
-    const stopping = voicesOfAt(state.voices, instrument, clockAt);
-    for (const voice of stopping) state.output.stopVoice(voice.id, clockAt);
-    state.voices = state.voices.filter((voice) => !stopping.includes(voice));
+    stopVoices(state, voicesOfAt(state.voices, instrument, clockAt), clockAt);
   };
   // While something loads mid-run, bookings wait, so the stop waits behind them.
   if (state.loadsMidRun > 0) state.waiting.push(stopNow);

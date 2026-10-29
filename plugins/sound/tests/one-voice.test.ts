@@ -24,6 +24,15 @@ test("a synth's next note cuts the last note's fade-out, as v3's one-voice synth
   ]);
 });
 
+test("a synth's next note follows on from the last one; the first note doesn't", async () => {
+  const { sound, events } = await makeTestSound();
+  sound.play({ ...TONE, channel: CHANNEL, hz: 392, at: 0, length: 1 });
+  sound.play({ ...TONE, channel: CHANNEL, hz: 330, at: 1, length: 1 });
+
+  const starts = events.flatMap((event) => (event.kind === 'start' ? [event.isFollowingOn] : []));
+  expect(starts).toEqual([undefined, true]);
+});
+
 test("a synth's chord notes all play: none of them is fading out yet", async () => {
   const { sound, events } = await makeTestSound();
   sound.play({ ...TONE, channel: CHANNEL, hz: 262, at: 0, length: 1 });

@@ -20,6 +20,9 @@ const SIMPLE_ENVELOPE = { attack: 0.03, decay: 0.001, sustain: 1, release: 0.03 
 const RICH_ENVELOPE = { attack: 0.01, decay: 0.01, sustain: 1, release: 0.5 };
 const MODULATION = { type: 'square' } as const;
 const MODULATION_ENVELOPE = { attack: 0.5, decay: 0.001, sustain: 1, release: 0.5 };
+// v3 plays a thread's next note on the same synth, whose modulation is already full, so it never
+// swells in again. A new voice that follows on starts its modulation full the same way (measured).
+const FOLLOW_ON_MODULATION_ENVELOPE = { ...MODULATION_ENVELOPE, attack: 0.001 };
 const DUO_ENVELOPE = { attack: 0.01, decay: 0.001, sustain: 1, release: 0.5 };
 // Improved over v3, whose duo voices and AM carrier are pure sines: small speakers can't play a
 // low pure sine, so these are triangle waves, whose overtones they can.
@@ -51,8 +54,12 @@ function makeNoise(name: NoiseName): NoiseSynth {
   }
 }
 
-function makePitchedSynth(name: Exclude<SynthName, NoiseName>): PitchedSynth {
-  const modulated = { envelope: RICH_ENVELOPE, modulation: MODULATION };
+function makePitchedSynth(
+  name: Exclude<SynthName, NoiseName>,
+  isFollowingOn: boolean,
+): PitchedSynth {
+  const modulationEnvelope = isFollowingOn ? FOLLOW_ON_MODULATION_ENVELOPE : MODULATION_ENVELOPE;
+  const modulated = { envelope: RICH_ENVELOPE, modulation: MODULATION, modulationEnvelope };
   switch (name) {
     // v3's electronic synth is Tone's AM synth with Tone's own settings.
     case 'electronic':
@@ -62,14 +69,12 @@ function makePitchedSynth(name: Exclude<SynthName, NoiseName>): PitchedSynth {
         ...modulated,
         oscillator: OVERTONES,
         harmonicity: 1,
-        modulationEnvelope: MODULATION_ENVELOPE,
       });
     case 'fm':
       return new FMSynth({
         ...modulated,
         harmonicity: 1,
         modulationIndex: 10,
-        modulationEnvelope: MODULATION_ENVELOPE,
       });
     case 'duo':
       return new DuoSynth({
@@ -128,7 +133,10 @@ export function startSynthVoice(
   request: VoiceRequest,
   output: InputNode,
 ): ToneVoice {
-  if (!isNoise(name)) return startPitchedVoice(makePitchedSynth(name), [], request, output);
+  if (!isNoise(name)) {
+    const synth = makePitchedSynth(name, request.isFollowingOn === true);
+    return startPitchedVoice(synth, [], request, output);
+  }
   const { at, length } = request;
   const effects = makeVoiceEffects(request);
   const fader = makeFader(request, request.loudness, output);
