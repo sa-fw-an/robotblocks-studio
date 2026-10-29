@@ -73,3 +73,17 @@ test('with lyrics on, each note ends with a print block of its words, or "..." w
   ]);
   expect(added.find((change) => change.id === 'pm3')?.block.next).toBe(printed[0]?.id);
 });
+
+test('a drawing row saves as its turtle block, with its numbers in the slots', () => {
+  const grid: Grid = {
+    rows: [{ kind: 'drawing', command: 'set-xy', values: { x: 10, y: -20 } }],
+    columns: [{ value: makeFraction(1, 4), marked: [0] }],
+    hasLyrics: false,
+  };
+  const step = makeSaveStep(makeProject(), grid, 'action', { x: 0, y: 0 });
+  expect(step.changes).toContainEqual({
+    kind: 'addBlock',
+    id: 'pm3',
+    block: { name: 'turtle.set-xy', slots: { x: 10, y: -20 } },
+  });
+});

@@ -1,13 +1,15 @@
 import { addFractions, makeFraction, multiplyFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
+import type { DrawingValues } from './drawing-rows';
 import { hertzOfSemitone, semitoneOf } from './pitches';
 import type { Pitch } from './pitches';
 
-/** One row of the grid: a pitch, a pitch in hertz, or a drum by its id, like `snare`. */
+/** One row of the grid: a pitch, a pitch in hertz, a drum by its id, like `snare`, or a turtle drawing, like `forward` 100. */
 export type GridRow =
   | { kind: 'pitch'; pitch: Pitch }
   | { kind: 'hertz'; hertz: number }
-  | { kind: 'drum'; drum: string };
+  | { kind: 'drum'; drum: string }
+  | { kind: 'drawing'; command: string; values: DrawingValues };
 
 /** One column: a note value, the rows marked in it, by row number, and the words sung on it, if any. Several marks make a chord. */
 export type GridColumn = { value: Fraction; marked: number[]; lyric?: string };
@@ -126,10 +128,10 @@ export function changeRow(grid: Grid, rowIndex: number, row: GridRow): Grid {
   return { ...grid, rows: grid.rows.with(rowIndex, row) };
 }
 
-/** How high a row sounds, in hertz, or undefined for a drum or a name that isn't a pitch. */
+/** How high a row sounds, in hertz, or undefined for a drum, a drawing or a name that isn't a pitch. */
 export function hertzOfRow(row: GridRow): number | undefined {
   if (row.kind === 'hertz') return row.hertz;
-  if (row.kind === 'drum') return undefined;
+  if (row.kind !== 'pitch') return undefined;
   const semitone = semitoneOf(row.pitch);
   return semitone === undefined ? undefined : hertzOfSemitone(semitone);
 }

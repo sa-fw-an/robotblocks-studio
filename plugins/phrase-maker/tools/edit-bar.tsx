@@ -68,7 +68,7 @@ function heading(props: EditBarProps, kind: 'row' | 'column', index: number): st
   }
   const row = grid.rows[index];
   return fillWords(words('rowActions'), {
-    row: row === undefined ? '' : rowLabel(row, words('hertz')),
+    row: row === undefined ? '' : rowLabel(row, words),
   });
 }
 

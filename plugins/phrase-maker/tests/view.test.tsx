@@ -37,6 +37,12 @@ async function showPhraseMaker(
   return { ...started, unsavedWork };
 }
 
+async function showWithTurtle() {
+  const started = await startPhraseMaker(makeProject(), true, undefined, true);
+  render(<PhraseMakerView api={started.api} toolWindow={makeToolWindow().toolWindow} />);
+  return started;
+}
+
 function cell(row: string, note: number): HTMLElement {
   return screen.getByRole('button', { name: `${row}, note ${note}` });
 }
@@ -199,6 +205,31 @@ test('Lyrics shows a box under each note, and Save as action prints the words in
   );
   expect(printed).toHaveLength(7);
   expect(printed?.[0]).toEqual({ value: 'twin' });
+});
+
+test('with the turtle on, Drawing adds a forward 100 row, which can turn into an arc and save as one', async () => {
+  const { record } = await showWithTurtle();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Drawing' }));
+  expect(screen.getByRole('button', { name: 'forward 100' })).toBeTruthy();
+  fireEvent.change(screen.getByRole('combobox', { name: 'Drawing' }), {
+    target: { value: 'arc' },
+  });
+  fireEvent.change(screen.getByRole('spinbutton', { name: 'radius' }), { target: { value: '50' } });
+  fireEvent.click(cell('arc 90 50', 1));
+  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
+
+  const drawn = record.applied[0]?.changes.flatMap((change) =>
+    change.kind === 'addBlock' && change.block.name === 'turtle.arc' ? [change.block.slots] : [],
+  );
+  expect(drawn).toEqual([{ angle: 90, radius: 50 }]);
+});
+
+test('with the turtle off, there are no drawing or pen rows to add', async () => {
+  await showPhraseMaker();
+
+  expect(screen.queryByRole('button', { name: 'Drawing' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Pen' })).toBeNull();
 });
 
 test('opened from a tool block, the rows come from the blocks inside it', async () => {

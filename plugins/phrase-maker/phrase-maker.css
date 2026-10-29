@@ -129,6 +129,10 @@
   background: var(--block-drums-drum-fill, var(--ui-panel));
 }
 
+.phrase-maker .phrase-maker-row.is-drawing {
+  background: var(--block-turtle-graphics-fill, var(--ui-panel));
+}
+
 .phrase-maker .phrase-maker-row[aria-pressed='true'],
 .phrase-maker .phrase-maker-value[aria-pressed='true'] {
   border-color: var(--ui-text);

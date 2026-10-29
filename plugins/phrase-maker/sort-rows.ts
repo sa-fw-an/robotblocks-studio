@@ -7,17 +7,18 @@ type NumberedRow = { row: GridRow; index: number };
 function rowKey(row: GridRow): string {
   if (row.kind === 'pitch') return `pitch:${row.pitch.name}:${row.pitch.octave}`;
   if (row.kind === 'hertz') return `hertz:${row.hertz}`;
-  return `drum:${row.drum}`;
+  if (row.kind === 'drum') return `drum:${row.drum}`;
+  return `drawing:${row.command}:${JSON.stringify(row.values)}`;
 }
 
-// Highest first; drums keep their order at the bottom, as in v3.
+// Highest first; drums and drawings keep their order at the bottom, as in v3.
 function compareRows(first: NumberedRow, second: NumberedRow): number {
   const firstHertz = hertzOfRow(first.row) ?? -1;
   const secondHertz = hertzOfRow(second.row) ?? -1;
   return secondHertz - firstHertz;
 }
 
-/** Sorts the rows from the highest pitch down, drums last, and merges rows that name the same sound. Marks follow their rows. */
+/** Sorts the rows from the highest pitch down, drums and drawings last, and merges rows that name the same sound. Marks follow their rows. */
 export function sortRows(grid: Grid): Grid {
   const sorted = grid.rows.map((row, index) => ({ row, index })).toSorted(compareRows);
   const rows: GridRow[] = [];
