@@ -14,7 +14,7 @@ import type { StagePointerService, StageSpritesService } from '../../../plugins/
 import { drawingsOn, makeFakeStage } from '../../../plugins/turtle/tests/fake-stage';
 import type { FakeStage } from '../../../plugins/turtle/tests/fake-stage';
 import { catalog } from '../src/catalog';
-import { NO_ASSETS, startBase } from '../src/start-base';
+import { NO_ASSETS, NO_USER_SETTINGS, startBase } from '../src/start-base';
 import { makeTestPlugin } from './test-base';
 
 // About 20 seconds of each example is enough to hear its notes and see it draw.
@@ -136,7 +136,7 @@ export async function runExample(fileText: string): Promise<ExampleRun> {
     clock,
     timer: clock,
     presetSettings: {},
-    readUserValues: () => ({}),
+    ...NO_USER_SETTINGS,
     announce: () => undefined,
     assets: NO_ASSETS,
     reportError: (error) => {

@@ -1,4 +1,4 @@
-import type { SettingsApi } from '@rbs/plugin-api';
+import type { SettingsReader } from './player';
 import type { MusicThreadMemory, NoteBeingBuilt, PitchChange } from './memory';
 import { pitchFromSemitone, semitoneFromHertz, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
@@ -132,7 +132,7 @@ function addChangedPitch(
 
 /** Adds a pitch to a note, changed by the pitch blocks around it, plus a pitch for each interval around it. */
 export function addPitch(
-  settings: SettingsApi,
+  settings: SettingsReader,
   thread: MusicThreadMemory,
   note: NoteBeingBuilt,
   pitch: PitchValue,
@@ -171,7 +171,7 @@ function isSamePitch(first: PitchValue, second: PitchValue): boolean {
 // v3 turns hertz into the nearest pitch and its cents, so the pitch Holders and intervals change it like a named pitch.
 /** Adds a pitch given in hertz, as the `hertz` block does. Unchanged, it plays at exactly these hertz. */
 export function addHertz(
-  settings: SettingsApi,
+  settings: SettingsReader,
   thread: MusicThreadMemory,
   note: NoteBeingBuilt,
   hz: number,

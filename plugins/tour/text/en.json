@@ -1,7 +1,7 @@
 {
   "title": "Guided tour",
-  "description": "A short tour of the window for your first visit, and again whenever you like.",
-  "start": "Start the guided tour",
+  "description": "A welcome tour of slides for your first visit, with a short pointer tour of the window, again whenever you like.",
+  "start": "Take a tour",
   "stepCount": "Step {number} of {count}",
   "back": "Back",
   "skip": "Skip tour",
@@ -12,6 +12,167 @@
     "workspace": "This is the workspace. Snap blocks together here to make your program.",
     "play": "Press Play to run your program, and Stop to end it.",
     "stage": "The stage shows what your program draws and moves.",
-    "settings": "Settings holds your projects, the look and size of the window, and the plugins. You can start this tour again from the button beside it."
+    "settings": "Settings holds your projects, the look and size of the window, and the plugins. You can take this tour again from the button beside it."
+  },
+  "slidesTitle": "Welcome tour",
+  "slideCount": "{number}/{count}",
+  "slideCountSpoken": "Slide {number} of {count}",
+  "previousSlide": "Previous slide",
+  "nextSlide": "Next slide",
+  "finish": "Finish",
+  "close": "Close the tour",
+  "showMe": "Show me",
+  "showAround": "Show me around",
+  "dontShowAgain": "Don't show again",
+  "settings": {
+    "openAtStart": {
+      "label": "Open the welcome tour at start until it is finished"
+    }
+  },
+  "pictureWords": {
+    "start": "start",
+    "forward": "forward",
+    "note": "note",
+    "repeat": "repeat",
+    "wrap": "wrap",
+    "clear": "clear",
+    "showGrid": "show grid",
+    "keyF6": "F6",
+    "keyTab": "Tab",
+    "question": "?"
+  },
+  "slides": {
+    "welcome": {
+      "title": "Welcome to RobotBlocks Studio",
+      "text": "RobotBlocks Studio is a collection of tools for exploring music and drawing in a fun way. Snap blocks together, then press Play."
+    },
+    "turtle": {
+      "title": "Meet the turtle!",
+      "text": "Each Start stack has a turtle. It plays and draws as its stack runs. Let us start our tour!"
+    },
+    "play": {
+      "title": "Play",
+      "text": "Press Play to run your project. The Space key plays and stops too."
+    },
+    "stop": {
+      "title": "Stop",
+      "text": "Stop the music (and the turtles). You can also press Escape to stop."
+    },
+    "fullScreen": {
+      "title": "Full screen",
+      "text": "The stage's Full screen button lets your drawing fill the whole window."
+    },
+    "newProject": {
+      "title": "New project",
+      "text": "Start a new project from Settings › Project. Your projects save by themselves in this browser."
+    },
+    "openFile": {
+      "title": "Load project from file",
+      "text": "You can also load projects from the file system: pick My projects… in Settings, then Open a file…."
+    },
+    "save": {
+      "title": "Save project",
+      "text": "Save to a file keeps a copy of your project. Export… saves it as HTML, MIDI, WAV, sheet music (ABC, LilyPond or MusicXML), or a picture (SVG or PNG)."
+    },
+    "examples": {
+      "title": "Examples",
+      "text": "Examples… in Settings opens a list of example projects. Pick one to open a copy of it."
+    },
+    "help": {
+      "title": "Help",
+      "text": "Press ? on a block, or pick Help in its menu, to read what it does. Keyboard shortcuts in Settings lists every key."
+    },
+    "slow": {
+      "title": "Run slowly",
+      "text": "Switch Normal to Slow to run the project in slow mode. Settings › General sets how slow."
+    },
+    "step": {
+      "title": "Run step by step",
+      "text": "Press Step to run the project one block at a time."
+    },
+    "plugins": {
+      "title": "Plugins",
+      "text": "Every part of RobotBlocks Studio is a plugin. Turn plugins on and off in Plugins and presets…, in Settings."
+    },
+    "theme": {
+      "title": "Change theme",
+      "text": "Pick Light, Dark or High contrast in Settings › Look and size."
+    },
+    "wrap": {
+      "title": "Wrap",
+      "text": "Inside a wrap block, a turtle that goes off one edge of the stage comes back on the other side."
+    },
+    "trash": {
+      "title": "Restore",
+      "text": "Deleted blocks go to the trash. Open the trash to restore blocks from it."
+    },
+    "presets": {
+      "title": "Presets",
+      "text": "Switch between Starter, Music, Art and Studio in Plugins and presets…. Each one shows a different set of blocks."
+    },
+    "language": {
+      "title": "Select language",
+      "text": "Select your language preference."
+    },
+    "blockMenu": {
+      "title": "Contextual Menu for Blocks",
+      "text": "Right-click on a block to access common actions."
+    },
+    "delete": {
+      "title": "Delete",
+      "text": "To delete a block, right-click on it. Then you will see the delete option."
+    },
+    "copy": {
+      "title": "Copy",
+      "text": "To copy a block, right-click on it. Then you will see the copy option."
+    },
+    "keys": {
+      "title": "Keyboard",
+      "text": "Press F6 to jump between the toolbar, the palettes, the workspace and the stage. Tab moves inside each one."
+    },
+    "workspaceMenu": {
+      "title": "Workspace menu",
+      "text": "Right-click on the workspace to paste blocks or tidy them up."
+    },
+    "grid": {
+      "title": "Grid",
+      "text": "The show grid block draws Cartesian or polar grid lines behind the drawing."
+    },
+    "clear": {
+      "title": "Clear",
+      "text": "The clear block clears the drawing and sends the turtle home."
+    },
+    "hideStage": {
+      "title": "Hide the stage",
+      "text": "Hide the stage to give your blocks more room. Move it and change its size by dragging."
+    },
+    "home": {
+      "title": "Home",
+      "text": "Home shows all your blocks at once. Zoom in and out beside it."
+    },
+    "hidePalettes": {
+      "title": "Show/hide palettes",
+      "text": "Hide the palettes to give the workspace more room, and show them again when you need a block."
+    },
+    "blockSize": {
+      "title": "Block size",
+      "text": "Make the blocks bigger in Settings › Look and size. Bigger blocks are easier to tap."
+    },
+    "select": {
+      "title": "Select",
+      "text": "Shift-drag on the workspace, or turn on Select blocks and drag, to select many blocks at once."
+    },
+    "palettes": {
+      "title": "Palette buttons",
+      "text": "The palettes hold the blocks: Rhythm, Pitch, Tone, Action and more. Drag a block from a palette onto the workspace to use it."
+    },
+    "about": {
+      "title": "About",
+      "text": "RobotBlocks Studio is a fresh rebuild of Music Blocks, an open source collection of tools for exploring musical concepts. It is licensed under the AGPL."
+    },
+    "done": {
+      "title": "Congratulations!",
+      "text": "You have finished the tour. Please enjoy RobotBlocks Studio!"
+    }
   }
 }

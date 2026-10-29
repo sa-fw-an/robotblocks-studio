@@ -1,1 +1,80 @@
-{}
+{
+  "start": "Tanışlıq turuna başla",
+  "next": "Növbəti",
+  "slides": {
+    "play": {
+      "title": "Səsləndir"
+    },
+    "stop": {
+      "title": "Dayandır"
+    },
+    "newProject": {
+      "title": "Yeni layihə"
+    },
+    "openFile": {
+      "title": "Layihəni fayldan yüklə"
+    },
+    "save": {
+      "title": "Layihəni yadda saxla"
+    },
+    "examples": {
+      "title": "Nümunələr"
+    },
+    "help": {
+      "title": "Kömək"
+    },
+    "slow": {
+      "title": "Yavaş icra et"
+    },
+    "step": {
+      "title": "Addım-addım icra et"
+    },
+    "theme": {
+      "title": "Temanı dəyiş"
+    },
+    "trash": {
+      "title": "Bərpa et"
+    },
+    "language": {
+      "title": "Dil seç",
+      "text": "Üstünlük verdiyin dili seç."
+    },
+    "blockMenu": {
+      "title": "Bloklar üçün kontekst menyusu",
+      "text": "Əsas əməliyyatlara keçmək üçün blokun üzərinə sağ kliklə."
+    },
+    "delete": {
+      "title": "Sil",
+      "text": "Bloku silmək üçün üzərinə sağ kliklə. Sonra silmə seçimini görəcəksən."
+    },
+    "copy": {
+      "title": "Kopyala",
+      "text": "Bloku kopyalamaq üçün üzərinə sağ kliklə. Sonra kopyalama seçimini görəcəksən."
+    },
+    "grid": {
+      "title": "Tor"
+    },
+    "clear": {
+      "title": "Təmizlə"
+    },
+    "home": {
+      "title": "Əsas səhifə"
+    },
+    "select": {
+      "title": "Seç"
+    },
+    "palettes": {
+      "title": "Palitra düymələri"
+    },
+    "done": {
+      "title": "Təbriklər!"
+    }
+  },
+  "pictureWords": {
+    "start": "başla",
+    "forward": "irəli get",
+    "note": "nota",
+    "wrap": "ekran sərhədindən keçid",
+    "clear": "Təmizlə"
+  }
+}

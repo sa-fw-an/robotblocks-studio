@@ -1,0 +1,325 @@
+/* The welcome tour's window. Colours come only from the theme's CSS variables (09 §8). */
+
+.tour-slides {
+  position: fixed;
+  /* Above the window's dialogs and tool windows, like the pointer tour's card. */
+  z-index: 30;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  width: min(32rem, calc(100vw - 32px));
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 1rem 1.25rem 1.25rem;
+  overflow-y: auto;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  box-shadow: var(--rbs-shadow);
+  font-family: var(--rbs-font);
+}
+
+.tour-slides:focus {
+  outline: none;
+}
+
+.tour-slides-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tour-slides-header h2 {
+  margin: 0;
+  color: var(--ui-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.tour-slides button {
+  min-width: var(--rbs-touch);
+  min-height: var(--rbs-touch);
+  padding: 0 0.875rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  cursor: pointer;
+}
+
+.tour-slides button:hover:not(:disabled) {
+  border-color: var(--ui-accent);
+}
+
+.tour-slides button:disabled {
+  color: var(--ui-muted);
+  cursor: default;
+}
+
+.tour-slides button.is-main {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent);
+  color: var(--ui-textOnColor);
+}
+
+.tour-slides .tour-icon-button {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+}
+
+/* The arrows point the way the slides go, so right to left mirrors them. */
+:dir(rtl) .tour-arrow svg {
+  scale: -1 1;
+}
+
+.tour-picture {
+  display: grid;
+  place-items: center;
+  height: 11rem;
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-bg);
+}
+
+.tour-picture-art {
+  width: 100%;
+  max-width: 20rem;
+  height: 100%;
+  direction: ltr;
+  font-family: var(--rbs-font);
+}
+
+.tour-words h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+}
+
+.tour-words p {
+  margin: 0;
+  min-height: 3em;
+  line-height: 1.5;
+}
+
+.tour-only-spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tour-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tour-count {
+  min-width: 3.5rem;
+  color: var(--ui-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.tour-dots {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.tour-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ui-border);
+}
+
+/* The current dot is wider; `scale` stretches it without moving its neighbours. */
+.tour-dot.is-current {
+  background: var(--ui-accent);
+  scale: 2.2 1;
+}
+
+.tour-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tour-footer label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--rbs-touch);
+  color: var(--ui-muted);
+  cursor: pointer;
+}
+
+.tour-footer input {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--ui-accent);
+}
+
+/* The pictures' parts, in the window's colours. */
+.tour-picture-art * {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tour-line,
+.tour-icon-line {
+  fill: none;
+  stroke: var(--ui-muted);
+  stroke-width: 2;
+}
+.tour-faint {
+  opacity: 0.45;
+}
+.tour-soft {
+  fill: var(--ui-panel);
+  stroke: var(--ui-border);
+  stroke-width: 1.5;
+}
+.tour-card-shape {
+  fill: var(--ui-panel);
+  stroke: var(--ui-border);
+  stroke-width: 2;
+}
+.tour-picked {
+  fill: var(--ui-panel);
+  stroke: var(--ui-accent);
+  stroke-width: 2.5;
+}
+.tour-accent {
+  fill: none;
+  stroke: var(--ui-accent);
+  stroke-width: 3;
+}
+.tour-accent-fill,
+.tour-dark {
+  fill: var(--ui-accent);
+}
+.tour-dashed {
+  fill: none;
+  stroke-dasharray: 6 5;
+}
+.tour-knob {
+  fill: var(--ui-panel);
+}
+.tour-label {
+  fill: var(--ui-text);
+  font-size: 18px;
+  font-weight: 600;
+}
+.tour-big {
+  font-size: 28px;
+}
+/* A run button in a picture: its first shape is the button, the rest is its icon. */
+.tour-lit > :first-child {
+  fill: var(--ui-accent);
+}
+.tour-lit > :not(:first-child, .tour-icon-line) {
+  fill: var(--ui-textOnColor);
+}
+.tour-lit > .tour-icon-line {
+  stroke: var(--ui-textOnColor);
+}
+.tour-unlit > :first-child {
+  fill: var(--ui-bg);
+}
+.tour-unlit > :not(:first-child, .tour-icon-line) {
+  fill: var(--ui-muted);
+}
+
+/* On a phone the window is a full sheet (09 §4). */
+@media (max-width: 599px), (max-height: 499px) {
+  .tour-slides {
+    width: auto;
+    height: auto;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .tour-picture {
+    flex: 1;
+    min-height: 8rem;
+  }
+}
+
+/* Motion only for people who have not asked for less (WCAG 2.3.3). It shows what changed, nothing more. */
+@media (prefers-reduced-motion: no-preference) {
+  .tour-slides {
+    animation: tour-open var(--rbs-motion-pop) var(--rbs-ease-settle) backwards;
+  }
+
+  .tour-words {
+    animation: tour-rise var(--rbs-motion-rise) var(--rbs-ease-settle) backwards;
+  }
+
+  /* The picture follows the words a moment later. */
+  .tour-picture-art {
+    animation: tour-rise var(--rbs-motion-rise) var(--rbs-ease-settle) var(--rbs-motion-stagger)
+      backwards;
+  }
+
+  /* On the opening slide, the words rise once the window has popped in. */
+  .tour-words.is-opening {
+    animation-delay: var(--rbs-motion-pop);
+  }
+
+  .tour-picture.is-opening .tour-picture-art {
+    animation-delay: calc(var(--rbs-motion-pop) + var(--rbs-motion-stagger));
+  }
+
+  /* The first time a slide shows, its picture's lines draw themselves in. */
+  .tour-picture.is-new .tour-draw {
+    animation: tour-draw var(--rbs-motion-draw) var(--rbs-ease-settle) var(--rbs-motion-stagger)
+      backwards;
+  }
+
+  .tour-dot {
+    transition:
+      background-color var(--rbs-motion-normal) var(--rbs-ease-settle),
+      scale var(--rbs-motion-normal) var(--rbs-ease-settle);
+  }
+}
+
+/* `backwards` only: once a step ends, nothing stays held, so the window rests with no animation in effect. */
+@keyframes tour-open {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+
+@keyframes tour-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes tour-draw {
+  from {
+    fill-opacity: 0;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}

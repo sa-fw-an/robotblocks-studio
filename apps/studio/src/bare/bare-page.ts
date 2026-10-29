@@ -2,7 +2,7 @@ import { baseClock } from '@rbs/engine';
 import type { PlainValue } from '@rbs/plugin-api';
 import { ProjectFileError } from '@rbs/program';
 import { catalog } from '../catalog';
-import { NO_ASSETS, startBase } from '../start-base';
+import { NO_ASSETS, NO_USER_SETTINGS, startBase } from '../start-base';
 import type { Base } from '../start-base';
 import { addButton, addElement } from '../page-elements';
 import { makeWorkerTimer } from '../wake-up-timer';
@@ -94,7 +94,7 @@ async function startPage(): Promise<void> {
     catalog,
     chosen: ['logic'],
     presetSettings: {},
-    readUserValues: () => ({}),
+    ...NO_USER_SETTINGS,
     clock: baseClock,
     timer: makeWorkerTimer(),
     // This test page has no live regions, so what plugins announce goes nowhere.

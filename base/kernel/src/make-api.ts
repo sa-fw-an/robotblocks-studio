@@ -24,6 +24,8 @@ export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time' | 'assets'
   openTool(fullName: string, options?: { openedFrom?: BlockId }): void;
   /** A setting's value by full name, like `stage.keepDrawing`: the stored value if it fits the setting, else its default (03 §12). */
   readSetting(fullName: string, setting: SettingDefinition): PlainValue;
+  /** Changes a user setting by full name and stores it. A user setting is not an edit step, so undo skips it (09 §12). */
+  changeUserSetting(fullName: string, value: PlainValue): void;
   /** The words for a full text key, like `logic.title`, in the current language (09 §9). */
   findText(fullKey: string): string;
   /** Says words out loud through the app's one screen-reader announcer (09 §13.1). */
@@ -93,6 +95,12 @@ function makeSettings(plugin: LoadedPlugin, base: BaseParts): SettingsApi {
     read<Setting extends SettingDefinition>(setting: Setting): Setting['default'] {
       // The entry gives back the stored value only if it fits the setting, else its default (03 §12).
       return base.readSetting(`${plugin.info.name}.${setting.name}`, setting) as Setting['default'];
+    },
+    change(setting, value) {
+      const fullName = `${plugin.info.name}.${setting.name}`;
+      // The project changes only by edit steps, so a project setting can't change here (05 §4).
+      if (setting.scope !== 'user') throw new Error(`${fullName} is a project setting`);
+      base.changeUserSetting(fullName, value);
     },
   };
 }
