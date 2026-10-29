@@ -20,6 +20,23 @@ test('Settings scrolls with the same thin, quiet scrollbar as the palette bar', 
   expect(settingsScrollbar[1]).not.toBe('auto');
 });
 
+test('a toolbar button with words is as quiet as the icon buttons, not the browser’s raw button', async ({
+  page,
+}) => {
+  await openApp(page);
+  await pickPreset(page, 'Studio');
+  const settings = page.getByRole('button', { name: 'Settings', exact: true });
+  const addFile = page.getByRole('button', { name: 'Add a picture, sound or data file…' });
+
+  const look = (button: typeof settings) =>
+    button.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return [style.borderStyle, style.backgroundColor, style.height, style.borderRadius];
+    });
+
+  expect(await look(addFile)).toEqual(await look(settings));
+});
+
 test('on a wide window the run tray sits in the middle of the toolbar', async ({ page }) => {
   await openApp(page);
   await pickPreset(page, 'Studio');
