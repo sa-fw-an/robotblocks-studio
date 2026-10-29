@@ -37,6 +37,25 @@ test('hovering a button fades only its colours', async ({ page }) => {
   expect(moving).toBe('background-color, border-color, color, fill');
 });
 
+test('choosing a theme or a speed never shifts the choices beside it', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openApp(page);
+  const slow = page.getByRole('button', { name: 'Slow', exact: true });
+  const slowBefore = await slow.boundingBox();
+  await slow.click();
+  const slowAfter = await slow.boundingBox();
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  const settings = page.getByRole('dialog', { name: 'Settings' });
+  await settings.getByText('Look and size', { exact: true }).click();
+  const followSystem = settings.locator('label', { hasText: 'Follow system' });
+  const followBefore = await followSystem.boundingBox();
+
+  await settings.getByText('Dark', { exact: true }).click();
+
+  expect(slowAfter).toEqual(slowBefore);
+  expect(await followSystem.boundingBox()).toEqual(followBefore);
+});
+
 test('with reduced motion nothing in the window moves', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openApp(page);
