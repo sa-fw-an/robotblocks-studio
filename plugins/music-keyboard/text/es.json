@@ -17,6 +17,11 @@
   "hertzKey": "{hertz} Hz",
   "recorded": "Notas grabadas",
   "rest": "silencio",
+  "noteLength": "Duración de la nota {number}",
+  "split": "Dividir",
+  "splitNote": "Dividir la nota {number} en dos",
+  "delete": "Eliminar",
+  "deleteNote": "Eliminar la nota {number}",
   "hint": "Toca las teclas para grabar notas. Las teclas del ordenador de la A a la Ñ y de la W a la P también suenan.",
   "midi": {
     "ready": "Conectar MIDI",

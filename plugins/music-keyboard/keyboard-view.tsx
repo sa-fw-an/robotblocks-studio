@@ -10,13 +10,14 @@ import { PianoKeys } from './piano-keys';
 import { playRecording } from './play-recording';
 import { readKeys } from './read-setup';
 import { RecordedNotes } from './recorded-notes';
-import { recordNotes, recordingBlocks } from './recording';
+import { recordingBlocks } from './recording';
 import type { RecordedNote } from './recording';
 import { pitchKey } from './tool-keys';
 import type { ToolKey } from './tool-keys';
 import { useMidi } from './use-midi';
 import type { KeyHands } from './use-midi';
-import { useRecorder } from './use-recorder';
+import { useKeyboardNotes } from './use-keyboard-notes';
+import type { useRecorder } from './use-recorder';
 
 const TOOL_STYLE: CSSProperties = { display: 'grid', gap: 12, padding: 12, outline: 'none' };
 const ROW_STYLE: CSSProperties = {
@@ -158,11 +159,8 @@ export function KeyboardView({ api, toolWindow }: ToolProps): ReactNode {
   const [octave, setOctave] = useState(FIRST_OCTAVE);
   const pianoKeys = showPianoKeys(setupKeys, octave);
   const [bpm, setBpm] = useState(DEFAULT_TEMPO);
-  const recorder = useRecorder(api, (hasPresses) => {
-    toolWindow.setUnsavedWork(hasPresses);
-  });
+  const { recorder, notes, edit, clear } = useKeyboardNotes(api, toolWindow, bpm);
   const midi = useMidi(recorder);
-  const notes = recordNotes(recorder.presses, bpm);
   const playback = usePlayback(api, notes, bpm);
   return (
     <div tabIndex={0} style={TOOL_STYLE} {...computerKeyHandlers(recorder, pianoKeys)}>
@@ -173,7 +171,7 @@ export function KeyboardView({ api, toolWindow }: ToolProps): ReactNode {
         hasNotes={notes.length > 0}
         isPlaying={playback.isPlaying}
         togglePlay={playback.togglePlay}
-        clear={recorder.clear}
+        clear={clear}
         make={() => {
           makeKeyboardBlocks(api, notes, bpm);
           toolWindow.setUnsavedWork(false);
@@ -184,7 +182,7 @@ export function KeyboardView({ api, toolWindow }: ToolProps): ReactNode {
         <MidiButton api={api} state={midi.state} connect={() => void midi.connect()} />
       </div>
       <ShownKeys api={api} setupKeys={setupKeys} pianoKeys={pianoKeys} recorder={recorder} />
-      <RecordedNotes api={api} notes={notes} />
+      <RecordedNotes api={api} notes={notes} edit={edit} />
     </div>
   );
 }

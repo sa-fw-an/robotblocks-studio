@@ -28,13 +28,16 @@ and record them into note blocks. Rewritten from v3's `widgets/musickeyboard.js`
 - A press plays a short preview (the electronic synth, equal temperament from A4 = 440 Hz); the
   recording times the whole press. Keys pressed within 100 ms of each other are one chord.
 - Lengths are read at the tempo in the box (90 by default) and rounded to the nearest sixteenth
-  note, at least one; a gap of a sixteenth or more becomes a rest. The recorded notes show in a
-  line, like `sol 4 · 1/8`.
-- **Play** plays the recording back at the tempo. **Clear** starts again.
-- **Make blocks** writes `music.set-tempo` at the tempo, then a `music.note` for each note, with
-  its keys' blocks (pitches in letters, `music.hertz` or `drums.play-drum`) or a `music.rest`, in
-  one edit step: one undo takes it back.
-- Not built from v3: the editable note table and the metronome.
+  note, at least one; a gap of a sixteenth or more becomes a rest.
+- The recorded notes show as a table in a line, like v3's: each note's keys (or "rest"), a list
+  to pick its length from 1/16 to 1/1, **Split** (two equal halves; only when each half is a whole
+  number of sixteenths) and **Delete**. An edit keeps the notes as shown, so notes played after it
+  are added at the end.
+- **Play** plays the notes shown back at the tempo. **Clear** starts again.
+- **Make blocks** writes `music.set-tempo` at the tempo, then a `music.note` for each note shown,
+  with its keys' blocks (pitches in letters, `music.hertz` or `drums.play-drum`) or a
+  `music.rest`, in one edit step: one undo takes it back.
+- Not built from v3: adding notes from the table, and the metronome.
 
 ## Needs
 

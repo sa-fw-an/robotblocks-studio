@@ -10,6 +10,15 @@ const DO_TO_SOL: FoundBlock[] = ['sol', 'fa', 'mi', 're', 'do'].map((name, index
   block: { name: 'music.pitch', slots: { pitch: { name, octave: 4 } } },
 }));
 
+// Each recorded note as `words · length`, its length being the one picked in its list.
+function recordedNotes(): string[] {
+  const list = screen.getByRole('list', { name: 'Recorded notes' });
+  return [...list.querySelectorAll('li')].map((note) => {
+    const length = note.querySelector('select')?.selectedOptions[0]?.textContent;
+    return `${note.querySelector('span')?.textContent ?? ''} · ${length ?? ''}`;
+  });
+}
+
 function pianoKeyNames(): (string | null)[] {
   const group = screen.getByRole('group', { name: 'Piano keys' });
   return [...group.querySelectorAll('button')].map((key) => key.getAttribute('aria-label'));
@@ -37,7 +46,7 @@ test('pressing a key plays it, and letting go records it with its length', async
   pressAQuarterNote('do 4');
 
   expect(record.played).toHaveLength(1);
-  expect(screen.getByRole('list', { name: 'Recorded notes' }).textContent).toBe('do 4 · 1/4');
+  expect(recordedNotes()).toEqual(['do 4 · 1/4']);
   expect(record.unsavedWork).toEqual([true]);
 });
 
@@ -133,4 +142,54 @@ test('hertz and drum blocks in its mouth add keys that play their sound', async 
   expect(screen.queryByRole('group', { name: 'Piano keys' })).toBeNull();
   expect(record.played[0]?.hz).toBe(440);
   expect(record.hits[0]?.instrument).toBe('drums.snare');
+});
+
+// Plays do, re and mi 4 one after another, each a quarter note long at 90.
+async function recordThreeNotes() {
+  const record = await showKeyboard();
+  const clock = { now: 1000 };
+  vi.spyOn(performance, 'now').mockImplementation(() => clock.now);
+  for (const key of ['do 4', 're 4', 'mi 4']) {
+    const pianoKey = screen.getByRole('button', { name: key });
+    fireEvent.pointerDown(pianoKey, { pointerId: 1 });
+    clock.now += 2000 / 3;
+    fireEvent.pointerUp(pianoKey, { pointerId: 1 });
+  }
+  return record;
+}
+
+test('a recorded note can take a new length from its list', async () => {
+  await recordThreeNotes();
+
+  fireEvent.change(screen.getByRole('combobox', { name: 'Length of note 2' }), {
+    target: { value: '8' },
+  });
+
+  expect(recordedNotes()).toEqual(['do 4 · 1/4', 're 4 · 1/2', 'mi 4 · 1/4']);
+});
+
+test('Split cuts a note into two halves, and Delete takes a note out', async () => {
+  await recordThreeNotes();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Split note 1 in two' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Delete note 4' }));
+
+  expect(recordedNotes()).toEqual(['do 4 · 1/8', 'do 4 · 1/8', 're 4 · 1/4']);
+});
+
+test('Make blocks writes the table as it is shown, edits and all', async () => {
+  const record = await recordThreeNotes();
+  fireEvent.click(screen.getByRole('button', { name: 'Delete note 2' }));
+  fireEvent.change(screen.getByRole('combobox', { name: 'Length of note 1' }), {
+    target: { value: '2' },
+  });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  const notes = record.written[0]?.slice(1) ?? [];
+  expect(notes.map((block) => block.slots?.value)).toEqual(['1/8', '1/4']);
+  expect(notes.map((block) => block.inside?.do?.[0]?.slots?.pitch)).toEqual([
+    { name: 'C', octave: 4 },
+    { name: 'E', octave: 4 },
+  ]);
 });
