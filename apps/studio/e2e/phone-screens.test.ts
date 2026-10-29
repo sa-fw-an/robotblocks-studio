@@ -11,6 +11,8 @@ import {
 } from './phone-page';
 
 const SIDEWAYS = { name: 'sideways', width: 844, height: 390 };
+// A picked Settings page's heading sits just under the Settings header, not below the section list.
+const PAGE_TOP_MOST_PX = 160;
 // The dialogs Settings › Project opens; each fills a phone's screen (09 §4).
 const PROJECT_DIALOGS = [
   { action: 'Examples…', title: 'Examples' },
@@ -46,7 +48,7 @@ async function expectFillsScreen(page: Page, title: string): Promise<void> {
 }
 
 for (const phone of [...PHONES, SIDEWAYS]) {
-  test.describe(`${phone.name} phone, ${phone.width} × ${phone.height}`, () => {
+  test.describe(`${phone.name} phone, ${phone.width} × ${phone.height}: toolbar and Settings`, () => {
     test.use({ viewport: phone, hasTouch: true, isMobile: true });
 
     test('Nothing in the toolbar lies over anything else, with every plugin on', async ({
@@ -68,6 +70,22 @@ for (const phone of [...PHONES, SIDEWAYS]) {
         await expectFits(page);
       }
     });
+
+    test('Picking a Settings section shows its page at the top of the screen', async ({ page }) => {
+      await openStudio(page);
+      await openSettings(page);
+
+      await page.getByRole('button', { name: 'Look and size' }).click();
+
+      // The page slides up into place first, so the check waits for it to settle.
+      const heading = page.getByRole('heading', { name: 'Look and size' });
+      await expect.poll(async () => (await roundedBox(heading)).y).toBeLessThan(PAGE_TOP_MOST_PX);
+      expect((await roundedBox(heading)).y).toBeGreaterThanOrEqual(0);
+    });
+  });
+
+  test.describe(`${phone.name} phone, ${phone.width} × ${phone.height}: dialogs`, () => {
+    test.use({ viewport: phone, hasTouch: true, isMobile: true });
 
     test('The Plugins and presets screen fills the screen and fits', async ({ page }) => {
       await openStudio(page);
