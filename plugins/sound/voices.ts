@@ -3,6 +3,9 @@ import type { VoiceSound } from './sound-output';
 
 // One limit for the whole app, so many threads can't make the audio crackle (07 §12.1).
 export const VOICE_LIMIT = 32;
+// Run times turned into clock times are rounded, so a note booked right after another can start
+// a hair before the last one ends. Closer than this counts as the same time.
+const SAME_TIME_SECONDS = 0.001;
 
 /** One sound the output is playing or will play. Times are clock times. */
 export type Voice = {
@@ -68,6 +71,6 @@ export function fadingOnChannel(
   at: number,
 ): Voice[] {
   return voicesOfAt(voices, instrument, at).filter(
-    (voice) => voice.channel === channel && voice.end <= at,
+    (voice) => voice.channel === channel && voice.end <= at + SAME_TIME_SECONDS,
   );
 }
