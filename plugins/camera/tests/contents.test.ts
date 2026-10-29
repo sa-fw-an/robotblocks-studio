@@ -30,7 +30,7 @@ test('every block has an English label and help text', () => {
 });
 
 test('the palette has a colour in colors.ts and an English name', () => {
-  expect(main.palettes).toEqual([{ name: 'camera', color: 'camera' }]);
+  expect(main.palettes).toEqual([{ name: 'camera', color: 'camera', icon: 'camera' }]);
   expect(colors).toHaveProperty('camera');
   expect(english.palettes).toHaveProperty('camera');
 });

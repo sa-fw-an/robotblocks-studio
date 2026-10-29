@@ -175,6 +175,12 @@
         "large": "Large",
         "extra-large": "Extra large"
       },
+      "blockStyle": {
+        "label": "Block style",
+        "help": "Soft colours are calm; Classic colours are bright, as in Music Blocks.",
+        "soft": "Soft",
+        "classic": "Classic"
+      },
       "blockSize": {
         "label": "Block size",
         "help": "Bigger blocks are easier to tap.",

@@ -6,7 +6,7 @@
   z-index: 20;
   width: min(40rem, 94vw);
   margin-inline: auto;
-  padding: 0 1rem 1rem;
+  padding: 0 1.25rem 1.25rem;
   overflow-y: auto;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);
@@ -23,17 +23,41 @@
   border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
   color: var(--ui-text);
+  font-weight: 500;
   cursor: pointer;
+}
+
+@media (hover: hover) {
+  .rbs-dialog button:not(.rbs-icon-button, :disabled):hover {
+    border-color: var(--rbs-border-strong);
+    background: var(--rbs-surface-sunken);
+  }
 }
 
 .rbs-dialog input[type='file'] {
   min-height: var(--rbs-touch);
 }
 
+/* The header stays at the top while a long dialog scrolls under it. */
 .rbs-dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
+  margin-inline: -1.25rem;
+  margin-block-end: 0.75rem;
+  padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+  border-block-end: 1px solid var(--ui-border);
+  background: var(--ui-panel);
+}
+
+.rbs-dialog-header h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: var(--rbs-weight-strong);
 }
 
 .rbs-shortcuts {
@@ -50,7 +74,8 @@
 
 .rbs-shortcuts th,
 .rbs-shortcuts td {
-  padding: 0.25rem 0.5rem;
+  padding: 0.5rem;
+  font-size: var(--rbs-text-md);
   border-block-end: 1px solid var(--ui-border);
   text-align: start;
 }
@@ -58,14 +83,17 @@
 /* A warning that stays until it no longer applies, like the project being open in another tab. */
 .rbs-notice {
   margin: 0;
-  padding: 0.5rem 1rem;
+  padding: 0.625rem 1rem;
   border-block-end: 1px solid var(--ui-border);
   background: var(--ui-panel);
   color: var(--ui-text);
+  font-size: var(--rbs-text-md);
 }
 
 /* The examples, one full-width button each; an example with missing blocks says so under its title. */
 .rbs-examples {
+  display: grid;
+  gap: 0.375rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -87,9 +115,22 @@
 /* Export and Tools: one full-width button each, with the file type or the tool's icon (09 §6, §7). */
 .rbs-export-list,
 .rbs-tools-list {
+  display: grid;
+  gap: 0.375rem;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.rbs-examples button,
+.rbs-export-list button,
+.rbs-tools-list button {
+  min-height: 3rem;
+  margin: 0;
+}
+
+.rbs-tools-list .rbs-icon {
+  color: var(--ui-muted);
 }
 
 .rbs-export-list button,
@@ -120,7 +161,7 @@
   width: 100%;
   min-height: var(--rbs-touch);
   padding: 0 0.75rem;
-  border: 1px solid var(--ui-border);
+  border: 1px solid var(--rbs-border-strong);
   border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
   color: var(--ui-text);

@@ -26,9 +26,15 @@ export type Theme = {
   blockText: string;
   // How much contrast words need in this theme: 4.5 in Light and Dark, 7 in High contrast (09 §8).
   minimumContrast: number;
-  // By colour name, like `logic.flow`. A name it doesn't list uses the fallback rule (09 §8).
+  // By colour name, like `logic.flow`: v3's bright colours, the Classic block style. A name it doesn't list uses
+  // the fallback rule (09 §8).
   blocks: Record<string, BlockColors>;
+  // The Soft block style: the same hues, calmer. A theme without it, like High contrast, shows Classic for both.
+  softBlocks?: Record<string, BlockColors>;
 };
+
+/** How blocks are coloured: Soft, calm colours, or Classic, v3's bright ones (09 §8). */
+export type BlockStyle = 'soft' | 'classic';
 
 /** The default theme (09 §8). */
 export const lightTheme: Theme = light;

@@ -146,5 +146,137 @@
       "stroke": "#283593",
       "highlight": "#283593"
     }
+  },
+  "softBlocks": {
+    "logic.flow": {
+      "fill": "#55433E",
+      "stroke": "#36241E",
+      "highlight": "#36241E"
+    },
+    "logic.action": {
+      "fill": "#7D532E",
+      "stroke": "#5D3000",
+      "highlight": "#5D3000"
+    },
+    "logic.boxes": {
+      "fill": "#864C37",
+      "stroke": "#66270D",
+      "highlight": "#66270D"
+    },
+    "logic.number": {
+      "fill": "#854859",
+      "stroke": "#642239",
+      "highlight": "#642239"
+    },
+    "logic.boolean": {
+      "fill": "#674778",
+      "stroke": "#472459",
+      "highlight": "#472459"
+    },
+    "logic.extras": {
+      "fill": "#484848",
+      "stroke": "#292929",
+      "highlight": "#292929"
+    },
+    "tools.tools": {
+      "fill": "#406940",
+      "stroke": "#17491A",
+      "highlight": "#17491A"
+    },
+    "drums.drum": {
+      "fill": "#32676D",
+      "stroke": "#00474E",
+      "highlight": "#00474E"
+    },
+    "stage.stage": {
+      "fill": "#455285",
+      "stroke": "#253067",
+      "highlight": "#253067"
+    },
+    "turtle.graphics": {
+      "fill": "#455285",
+      "stroke": "#253067",
+      "highlight": "#253067"
+    },
+    "turtle.pen": {
+      "fill": "#455285",
+      "stroke": "#253067",
+      "highlight": "#253067"
+    },
+    "music.rhythm": {
+      "fill": "#874B3C",
+      "stroke": "#662615",
+      "highlight": "#662615"
+    },
+    "music.meter": {
+      "fill": "#874B3C",
+      "stroke": "#662615",
+      "highlight": "#662615"
+    },
+    "music.pitch": {
+      "fill": "#406940",
+      "stroke": "#17491A",
+      "highlight": "#17491A"
+    },
+    "music.intervals": {
+      "fill": "#406940",
+      "stroke": "#17491A",
+      "highlight": "#17491A"
+    },
+    "music.tone": {
+      "fill": "#32676D",
+      "stroke": "#00474E",
+      "highlight": "#00474E"
+    },
+    "music.ornament": {
+      "fill": "#32676D",
+      "stroke": "#00474E",
+      "highlight": "#00474E"
+    },
+    "music.volume": {
+      "fill": "#32676D",
+      "stroke": "#00474E",
+      "highlight": "#00474E"
+    },
+    "data.heap": {
+      "fill": "#55433E",
+      "stroke": "#36241E",
+      "highlight": "#36241E"
+    },
+    "data.dictionary": {
+      "fill": "#55433E",
+      "stroke": "#36241E",
+      "highlight": "#36241E"
+    },
+    "ensemble.ensemble": {
+      "fill": "#455285",
+      "stroke": "#253067",
+      "highlight": "#253067"
+    },
+    "program-blocks.program": {
+      "fill": "#484848",
+      "stroke": "#292929",
+      "highlight": "#292929"
+    },
+    "sensors.sensors": {
+      "fill": "#854859",
+      "stroke": "#642239",
+      "highlight": "#642239"
+    },
+    "mic.mic": {
+      "fill": "#854859",
+      "stroke": "#642239",
+      "highlight": "#642239"
+    },
+    "media.media": {
+      "fill": "#455285",
+      "stroke": "#253067",
+      "highlight": "#253067"
+    },
+    "camera.camera": {
+      "fill": "#455285",
+      "stroke": "#253067",
+      "highlight": "#253067"
+    }
   }
 }

@@ -41,6 +41,31 @@ const ICON_PATHS = {
   slider: 'M4 8h16M4 16h16M9 5v6M15 13v6',
   stairs: 'M4 20h4v-4h4v-4h4V8h4V4',
   mic: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
+  // A palette names one of these, or any icon above, to show beside its name (08 §5).
+  loop: 'M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4',
+  bolt: 'M13 2 4 14h7l-1 8 9-12h-7z',
+  box: 'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',
+  hash: 'M5 9h15M4 15h15M10 3 8 21M16 3l-2 18',
+  toggle: 'M8 6h8a6 6 0 0 1 0 12H8A6 6 0 0 1 8 6zM16 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+  puzzle: 'M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4z',
+  quaver: 'M11 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM11 18V3c2 2 6 3 6 7',
+  metronome: 'M9 3h6l4 18H5zM12 17l4-9M6 15h12',
+  rising: 'M4 20v-4M9 20v-8M14 20V8M19 20V4',
+  sparkle:
+    'M12 3v4M12 17v4M3 12h4M17 12h4M12 8l1.5 2.5L16 12l-2.5 1.5L12 16l-1.5-2.5L8 12l2.5-1.5z',
+  speaker: 'M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12',
+  cylinder:
+    'M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7',
+  curve: 'M4 20c0-8 6-14 14-14M14 2l4 4-4 4',
+  pen: 'M15 4l5 5L9 20H4v-5zM13 6l5 5',
+  layers: 'M12 3 3 7.5l9 4.5 9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5',
+  book: 'M4 4h5a3 3 0 0 1 3 2 3 3 0 0 1 3-2h5v15h-5a3 3 0 0 0-3 2 3 3 0 0 0-3-2H4zM12 6v15',
+  people:
+    'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 6',
+  code: 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16',
+  cursor: 'M5 3l14 7-6 2-2 6z',
+  image: 'M3 5h18v14H3zM8.5 10.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM21 15l-5-5-11 9',
+  camera: 'M3 7h4l2-3h6l2 3h4v13H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
 };
 
 /** Whether a name is one of the window's icons, like the icon a tool names (03 §4.1). */

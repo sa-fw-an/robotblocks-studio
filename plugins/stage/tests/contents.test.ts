@@ -68,7 +68,7 @@ test('every dropdown choice has an English word', () => {
 });
 
 test('every block sits in the stage palette, which has a colour and an English name', () => {
-  expect(main.palettes).toEqual([{ name: 'stage', color: 'stage' }]);
+  expect(main.palettes).toEqual([{ name: 'stage', color: 'stage', icon: 'stage' }]);
   expect(main.colors).toBe(colors);
   expect(english.palettes).toHaveProperty('stage');
   for (const block of blocks) expect(block.palette).toBe('stage');

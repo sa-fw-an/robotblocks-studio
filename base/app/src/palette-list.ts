@@ -6,11 +6,12 @@ import type { FindText } from './find-text';
 /** One row of a palette: a block, or a template that drops in a small ready-made stack (04 §11.2), by full name. */
 export type PaletteEntry = { kind: 'block' | 'template'; fullName: string };
 
-/** A palette as the palette bar shows it: its words, its colour name and its entries, in order (08 §5). */
+/** A palette as the palette bar shows it: its words, colour name, icon name and its entries, in order (08 §5). */
 export type PaletteLook = {
   fullName: string;
   title: string;
   colorName: string;
+  icon: string | undefined;
   entries: PaletteEntry[];
 };
 
@@ -94,6 +95,7 @@ function lookAtPalette(
     fullName: `${plugin}.${palette.name}`,
     title: parts.findText(`${plugin}.palettes.${palette.name}`),
     colorName: `${plugin}.${palette.color}`,
+    icon: palette.icon,
     entries: listEntriesIn(parts, `${plugin}.${palette.name}`),
   };
 }

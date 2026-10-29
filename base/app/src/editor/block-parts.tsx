@@ -66,7 +66,7 @@ export function SlotSpot(props: SlotProps) {
   );
 }
 
-/** A typed value as a value box: square corners, a plug, the value in the middle. A tap opens its picker (04 §9.1, 08 §6.1). */
+/** A typed value as a value box: softly rounded corners, a plug, the value in the middle. A tap opens its picker (04 §9.1, 08 §6.1). */
 function ValueBox(props: SlotProps & { focusProps: SlotFocusProps }) {
   const { box, slot, isTarget, actions } = props;
   return (

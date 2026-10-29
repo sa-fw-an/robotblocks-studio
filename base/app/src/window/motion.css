@@ -1,0 +1,74 @@
+/* The window's motion: a gentle rise when panels appear, a slight grow for small things like menus,
+   a longer reveal for things entering, and a soft lift on cards. It only shows what changed. */
+
+/* Every rule is for people who have not asked for less motion; for them everything is instant (WCAG 2.3.3). */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hovering fades colours and lines; controls never move. */
+  .rbs-window button,
+  .rbs-window label,
+  .rbs-window input,
+  .rbs-window select,
+  .rbs-menu button,
+  .rbs-picker-button,
+  .rbs-wheel-wedge {
+    transition:
+      background-color var(--rbs-motion-fast) var(--rbs-ease-out),
+      border-color var(--rbs-motion-fast) var(--rbs-ease-out),
+      color var(--rbs-motion-fast) var(--rbs-ease-out),
+      fill var(--rbs-motion-fast) var(--rbs-ease-out);
+  }
+
+  /* Panels that open over the window rise a few px as they fade in. A picker rises rather than grows,
+     so it opens at its true size, lined up with its slot. */
+  .rbs-picker-panel:not(.is-sheet),
+  .rbs-settings,
+  .rbs-dialog,
+  .rbs-bubble,
+  .rbs-trash-panel,
+  .rbs-notice,
+  .rbs-tool-window {
+    animation: rbs-rise var(--rbs-motion-normal) var(--rbs-ease-out) both;
+  }
+
+  /* A menu that pops up at the pointer grows in slightly from where it opens. */
+  .rbs-menu {
+    animation: rbs-appear var(--rbs-motion-normal) var(--rbs-ease-out) both;
+  }
+
+  /* A page of Settings slides up into place when it is picked. */
+  .rbs-settings-page {
+    animation: rbs-reveal var(--rbs-motion-calm) var(--rbs-ease-out) both;
+  }
+}
+
+/* A menu grows from the corner at the point it opens from; right to left, that is its other top corner. */
+.rbs-menu {
+  transform-origin: 0 0;
+}
+
+[dir='rtl'] .rbs-menu {
+  transform-origin: 100% 0;
+}
+
+/* `translate` and `scale`, not `transform`, so the motion adds to a transform a panel already has,
+   like a right-to-left menu's. */
+@keyframes rbs-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rbs-rise-distance);
+  }
+}
+
+@keyframes rbs-reveal {
+  from {
+    opacity: 0;
+    translate: 0 var(--rbs-reveal-distance);
+  }
+}
+
+@keyframes rbs-appear {
+  from {
+    opacity: 0;
+    scale: var(--rbs-appear-scale);
+  }
+}

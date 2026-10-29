@@ -173,6 +173,12 @@
         "large": "Grande",
         "extra-large": "Muy grande"
       },
+      "blockStyle": {
+        "label": "Estilo de los bloques",
+        "help": "Los colores suaves son tranquilos; los clásicos son vivos, como en Music Blocks.",
+        "soft": "Suave",
+        "classic": "Clásico"
+      },
       "blockSize": {
         "label": "Tamaño de los bloques",
         "help": "Los bloques más grandes son más fáciles de tocar.",

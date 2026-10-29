@@ -60,7 +60,13 @@ test("the App's own settings use their defaults when nothing or something broken
     theme: 'dark',
     language: 'en',
     textSize: 'normal',
+    blockStyle: 'soft',
     blockSize: 'normal',
     slowSpeed: 0.5,
   });
+});
+
+test('a stored Block style of Classic is kept; anything else is Soft', () => {
+  expect(readBaseSettings({ 'app.blockStyle': 'classic' }, ['en']).blockStyle).toBe('classic');
+  expect(readBaseSettings({ 'app.blockStyle': 'neon' }, ['en']).blockStyle).toBe('soft');
 });

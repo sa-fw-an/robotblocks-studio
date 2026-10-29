@@ -29,7 +29,7 @@ test('every block has an English label and help text', () => {
 });
 
 test('the palette has a colour in colors.ts and an English name', () => {
-  expect(main.palettes).toEqual([{ name: 'mic', color: 'mic' }]);
+  expect(main.palettes).toEqual([{ name: 'mic', color: 'mic', icon: 'mic' }]);
   expect(colors).toHaveProperty('mic');
   expect(english.palettes).toHaveProperty('mic');
 });

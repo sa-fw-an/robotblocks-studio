@@ -51,7 +51,7 @@ test('the file slots choose pictures or sounds added to the project', () => {
 });
 
 test('the palette has a colour in colors.ts and an English name, and pictures are a value type', () => {
-  expect(main.palettes).toEqual([{ name: 'media', color: 'media' }]);
+  expect(main.palettes).toEqual([{ name: 'media', color: 'media', icon: 'image' }]);
   expect(colors).toHaveProperty('media');
   expect(english.palettes).toHaveProperty('media');
   expect(main.valueTypes?.map((type) => type.name)).toEqual(['picture']);
