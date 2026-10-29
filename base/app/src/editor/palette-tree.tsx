@@ -91,7 +91,7 @@ function OpeningRow({ rowKey, level, words, isOpen, tabKey, toggle, swatch }: Ro
     >
       <span className="rbs-tree-arrow" aria-hidden="true" />
       {swatch}
-      {words}
+      <span className="rbs-tree-words">{words}</span>
     </li>
   );
 }
