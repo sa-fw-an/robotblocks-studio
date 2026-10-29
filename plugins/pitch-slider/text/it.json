@@ -1,0 +1,13 @@
+{
+  "title": "Cursore del passo",
+  "templates": {
+    "pitch-slider": "cursore del passo"
+  },
+  "pitch-slider": {
+    "label": "cursore del passo"
+  },
+  "moveUp": "Vai su",
+  "moveDown": "Spostati giù",
+  "reset": "Reset",
+  "actionName": "slider"
+}

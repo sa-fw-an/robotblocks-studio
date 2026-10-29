@@ -1,0 +1,13 @@
+{
+  "title": "Medir tom do slider",
+  "templates": {
+    "pitch-slider": "medir tom do slider"
+  },
+  "pitch-slider": {
+    "label": "medir tom do slider"
+  },
+  "moveUp": "Mover para cima",
+  "moveDown": "Mover para baixo",
+  "reset": "Reiniciar",
+  "actionName": "slider"
+}

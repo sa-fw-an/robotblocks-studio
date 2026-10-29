@@ -1,0 +1,13 @@
+{
+  "title": "Perde kaydırıcı",
+  "templates": {
+    "pitch-slider": "perde kaydırıcı"
+  },
+  "pitch-slider": {
+    "label": "perde kaydırıcı"
+  },
+  "moveUp": "yukarı hareket et",
+  "moveDown": "aşağı hareket et",
+  "reset": "Sıfırlama",
+  "actionName": "kaydırıcı"
+}
