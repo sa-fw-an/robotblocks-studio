@@ -73,6 +73,8 @@ export function paintBackdrop(frame: StageFrame, background: StageColor, grid: G
   context.fillStyle = colorToCss(background);
   context.fillRect(0, 0, frame.width, frame.height);
   setStageUnits(frame);
-  if (grid === 'cartesian') paintCartesian(context, edgesAround(frame.middle));
-  if (grid === 'polar') paintPolar(context, edgesAround(frame.middle));
+  const edges = edgesAround(frame.middle);
+  // Both together is v3's "Cartesian/Polar" (v3 js/blocks/ExtrasBlocks.js).
+  if (grid === 'polar' || grid === 'cartesian-polar') paintPolar(context, edges);
+  if (grid === 'cartesian' || grid === 'cartesian-polar') paintCartesian(context, edges);
 }

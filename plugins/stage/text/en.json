@@ -53,7 +53,8 @@
     "options": {
       "none": "none",
       "cartesian": "Cartesian",
-      "polar": "polar"
+      "polar": "polar",
+      "cartesian-polar": "Cartesian and polar"
     }
   },
   "scroll": {

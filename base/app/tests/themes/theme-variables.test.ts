@@ -15,6 +15,15 @@ test('a theme writes a CSS variable for every window colour and for block words'
   expect(variables.get('--block-text')).toBe('#282828');
 });
 
+test('Dark dims the stage a little; Light and High contrast show it as drawn', () => {
+  const brightness = (name: string) =>
+    themeVariables(THEMES[name] ?? lightTheme, NO_DEFAULTS, 'soft').get('--stage-brightness');
+
+  expect(brightness('dark')).toBe('0.88');
+  expect(brightness('light')).toBe('1');
+  expect(brightness('high-contrast')).toBe('1');
+});
+
 test('a colour name the theme lists uses the theme table, not the plugin default', () => {
   const variables = themeVariables(
     THEMES.dark ?? lightTheme,

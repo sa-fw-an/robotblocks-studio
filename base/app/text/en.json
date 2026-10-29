@@ -273,6 +273,7 @@
     "stageFullScreen": "Full screen",
     "stageLeaveFullScreen": "Leave full screen",
     "stageHide": "Hide the stage",
+    "stageShow": "Show the stage",
     "stageMoveHelp": "Arrow keys move the stage. Shift and arrow keys change its size.",
     "tools": {
       "rollUp": "Roll up",

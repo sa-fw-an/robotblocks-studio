@@ -22,7 +22,12 @@ const TURTLE_EVENT_STARTS: Record<string, string> = {
   mycursorup: 'sensors.when-cursor-up',
 };
 // v3's grids that ours has, by the name v3's grid block holds.
-const GRIDS: Record<string, string> = { Cartesian: 'cartesian', polar: 'polar', none: 'none' };
+const GRIDS: Record<string, string> = {
+  Cartesian: 'cartesian',
+  polar: 'polar',
+  'Cartesian/Polar': 'cartesian-polar',
+  none: 'none',
+};
 const MILLISECONDS = 1000;
 
 function isPicture(value: Plain | undefined): boolean {
