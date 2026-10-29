@@ -1,0 +1,54 @@
+/* Clear of a phone's notch, rounded corners and home bar. The page reaches under them (viewport-fit=cover in the
+   app's page), so each part at an edge pads itself by the browser's safe-area insets. On a desktop they are 0. */
+
+/* The window's top and sides: the notices, the welcome and the toolbar start below the notch. */
+.rbs-window {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-left: env(safe-area-inset-left);
+}
+
+/* The bar at the bottom keeps its colour down to the edge, with its words above the home bar. */
+.rbs-status-bar {
+  padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
+}
+
+/* What fills the screen sits outside the window's padding, so it pads itself. */
+.rbs-window[data-phone-view] .rbs-settings,
+.rbs-stage-card[data-mode='full'],
+.rbs-tool-window[data-mode='sheet'] {
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+/* A full-screen dialog scrolls under its header, so the header covers the notch and its words sit below it. */
+.rbs-window[data-phone-view] .rbs-dialog {
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+}
+
+.rbs-window[data-phone-view] .rbs-dialog-header {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+/* The Plugins screen opens outside the window, so the phone sizes choose it (09 §4). */
+@media (max-width: 599px), (max-height: 499px) {
+  .rbs-dialog.rbs-plugins-screen {
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+  }
+
+  .rbs-plugins-screen .rbs-dialog-header {
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+  }
+}
+
+/* A picker's bottom sheet keeps its choices clear of the rounded corners when the phone is held sideways. */
+.rbs-picker-panel.is-sheet {
+  padding-right: max(12px, env(safe-area-inset-right));
+  padding-left: max(12px, env(safe-area-inset-left));
+}
