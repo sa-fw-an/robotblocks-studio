@@ -70,7 +70,7 @@ function fakeWindow(record: ToolRecord): ToolWindow {
   };
 }
 
-function startTool(setup: FoundBlock[], record: ToolRecord) {
+function startTool(setup: FoundBlock[], record: ToolRecord, bpm: number) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.program = {
@@ -88,7 +88,9 @@ function startTool(setup: FoundBlock[], record: ToolRecord) {
       standIn('tools', (api) => {
         api.services.provide('tools', fakeTools(setup, record));
       }),
-      standIn('music'),
+      standIn('music', (api) => {
+        api.services.provide('music.tempo', { projectTempo: () => bpm });
+      }),
       standIn('sound', (api) => {
         api.services.provide('sound', sound);
       }),
@@ -101,10 +103,10 @@ function startTool(setup: FoundBlock[], record: ToolRecord) {
   });
 }
 
-/** Shows the Music Keyboard with only its needs as stand-ins, opened from a tool block holding `setup`. */
-export async function showKeyboard(setup: FoundBlock[] = []) {
+/** Shows the Music Keyboard with only its needs as stand-ins, opened from a tool block holding `setup`, in a project at `bpm`. */
+export async function showKeyboard(setup: FoundBlock[] = [], bpm = 90) {
   const record: ToolRecord = { applied: [], written: [], played: [], hits: [], unsavedWork: [] };
-  const kernel = await startTool(setup, record);
+  const kernel = await startTool(setup, record, bpm);
   render(<KeyboardView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />);
   return record;
 }

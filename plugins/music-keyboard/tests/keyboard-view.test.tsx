@@ -193,3 +193,12 @@ test('Make blocks writes the table as it is shown, edits and all', async () => {
     { name: 'E', octave: 4 },
   ]);
 });
+
+test('the tempo box starts at the project tempo', async () => {
+  await showKeyboard([], 120);
+
+  expect(screen.getByRole('spinbutton', { name: 'Tempo (beats per minute)' })).toHaveProperty(
+    'value',
+    '120',
+  );
+});
