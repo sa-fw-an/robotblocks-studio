@@ -37,6 +37,9 @@
 
 /* Trash buttons look like the window's other quiet buttons, never the browser's grey default. */
 .rbs-trash-panel button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   min-height: 36px;
   font-weight: 500;
   padding: 0 12px;
@@ -46,6 +49,13 @@
   color: var(--ui-text);
   font: inherit;
   cursor: pointer;
+}
+
+/* A button's icon is small and quiet. */
+.rbs-trash-panel button .rbs-icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--ui-muted);
 }
 
 .rbs-trash-panel > button {

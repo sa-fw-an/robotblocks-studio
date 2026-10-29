@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginInfo } from '@rbs/plugin-api';
+import { EmptyState } from '../window/EmptyState';
 import { Icon, pluginIcon } from '../window/icons';
 import { fillWords } from '../window/language-files';
 import { listTitles } from './toggle-question';
@@ -63,7 +64,9 @@ function matchesSearch(state: PluginState, info: PluginInfo, search: string): bo
 /** One row per plugin, with its name, what it adds, a tag about its needs, and an on/off switch (09 §5.1). */
 export function PluginList({ state, chosen, search, toggle }: PluginListProps): ReactNode {
   const shown = state.catalog.filter((info) => matchesSearch(state, info, search));
-  if (shown.length === 0) return <p>{state.findText('plugins.noMatches')}</p>;
+  if (shown.length === 0) {
+    return <EmptyState icon="puzzle" words={state.findText('plugins.noMatches')} />;
+  }
   return (
     <ul className="rbs-plugin-list">
       {shown.map((info) => (

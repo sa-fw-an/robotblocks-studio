@@ -6,6 +6,7 @@ import type { BlockId } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import type { BlockEditor } from './block-editor';
 import { useCloseOnPressOutside } from '../press-outside';
+import { EmptyState } from '../window/EmptyState';
 import { Icon } from '../window/icons';
 import type { IconName } from '../window/icons';
 import { fillWords } from '../window/language-files';
@@ -31,6 +32,7 @@ function TrashRow(props: { editor: BlockEditor; item: TrashItem }) {
           void restoreFromTrash(editor.trash, item, editor);
         }}
       >
+        <Icon name="undo" />
         {editor.findText('editor.restore')}
       </button>
     </li>
@@ -82,6 +84,7 @@ function EmptyTrashButton(props: { editor: BlockEditor }) {
         setIsAsking(true);
       }}
     >
+      <Icon name="trash" />
       {editor.findText('editor.emptyTrash')}
     </button>
   );
@@ -111,7 +114,9 @@ function OpenTrash(props: { editor: BlockEditor }) {
         closeOnEscape(event, close);
       }}
     >
-      {items.length === 0 ? <p>{editor.findText('editor.trashEmpty')}</p> : null}
+      {items.length === 0 ? (
+        <EmptyState icon="trash" words={editor.findText('editor.trashEmpty')} />
+      ) : null}
       <ul>
         {items.map((item) => (
           <TrashRow key={item.top} editor={editor} item={item} />
