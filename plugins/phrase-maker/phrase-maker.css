@@ -125,11 +125,12 @@
   white-space: nowrap;
 }
 
-.phrase-maker .phrase-maker-row.is-drum {
+/* A picked row keeps the tool window's accent, so its words stay readable on every fill. */
+.phrase-maker .phrase-maker-row.is-drum:not([aria-pressed='true']) {
   background: var(--block-drums-drum-fill, var(--ui-panel));
 }
 
-.phrase-maker .phrase-maker-row.is-drawing {
+.phrase-maker .phrase-maker-row.is-drawing:not([aria-pressed='true']) {
   background: var(--block-turtle-graphics-fill, var(--ui-panel));
 }
 
