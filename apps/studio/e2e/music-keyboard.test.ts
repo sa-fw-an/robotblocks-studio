@@ -1,0 +1,60 @@
+import { readFile } from 'node:fs/promises';
+import { expect, test } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
+import { openApp, openFile, pickPreset, workspace, workspaceBlocks } from './app-page';
+
+const KEYBOARD_DO_TO_SOL = new URL('../tests/projects/keyboard-do-to-sol.json', import.meta.url);
+// Longer than the 100 ms in which presses make one chord, so each key is a note of its own.
+const HOLD_MILLISECONDS = 300;
+
+// Opens a project whose Music Keyboard block holds do to sol 4, then clicks the block to open the tool.
+async function openKeyboardBlock(page: Page): Promise<Locator> {
+  await openApp(page);
+  await pickPreset(page, 'Music');
+  await openFile(page, {
+    name: 'keyboard-do-to-sol.json',
+    mimeType: 'application/json',
+    buffer: await readFile(KEYBOARD_DO_TO_SOL),
+  });
+  const offer = page.getByRole('alertdialog', { name: /Turn on now\?/ });
+  await offer.getByRole('button', { name: 'Turn on' }).click();
+  await page.getByRole('button', { name: 'OK, close' }).click();
+  const keyboardBlock = workspace(page).locator('[data-block="k1"]');
+  await expect(keyboardBlock).toHaveAttribute('aria-label', /^music keyboard/);
+  await keyboardBlock.click({ position: { x: 30, y: 12 } });
+  return page.getByRole('dialog', { name: 'Music Keyboard' });
+}
+
+async function holdKeys(page: Page, tool: Locator, names: readonly string[]): Promise<void> {
+  for (const name of names) {
+    await tool.getByRole('button', { name, exact: true }).hover();
+    await page.mouse.down();
+    await page.waitForTimeout(HOLD_MILLISECONDS);
+    await page.mouse.up();
+  }
+}
+
+test('a Music Keyboard block holding do to sol opens a keyboard of just those keys, and Make blocks writes the edited notes', async ({
+  page,
+}) => {
+  const tool = await openKeyboardBlock(page);
+  const keys = tool.getByRole('group', { name: 'Piano keys' }).getByRole('button');
+  await expect(keys).toHaveText(['do', 're', 'mi', 'fa', 'sol']);
+  await expect(tool.getByRole('spinbutton', { name: 'Tempo (beats per minute)' })).toHaveValue(
+    '120',
+  );
+
+  await holdKeys(page, tool, ['do 4', 're 4', 'mi 4']);
+  const recorded = tool.getByRole('list', { name: 'Recorded notes' });
+  await expect(recorded).toContainText('mi 4');
+  const notes = recorded.getByRole('listitem');
+  const notesBefore = await notes.count();
+  expect(notesBefore).toBeGreaterThanOrEqual(3);
+  await tool.getByRole('button', { name: 'Delete note 1' }).click();
+  await expect(notes).toHaveCount(notesBefore - 1);
+  const blocksBefore = await workspaceBlocks(page).count();
+  await tool.getByRole('button', { name: 'Make blocks' }).click();
+
+  // set-tempo, then each note shown, holding its pitch or a rest.
+  await expect(workspaceBlocks(page)).toHaveCount(blocksBefore + 1 + 2 * (notesBefore - 1));
+});
