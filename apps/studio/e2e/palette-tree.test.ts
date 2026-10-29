@@ -154,6 +154,52 @@ test.describe('laptop, 1280 × 800', () => {
   });
 });
 
+test.describe('laptop, 1280 × 800, the palette tree’s motion and headings', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test('in the narrowest bar every palette row keeps one line and the same height', async ({
+    page,
+  }) => {
+    await openApp(page);
+    await page.getByRole('separator', { name: 'Palette bar width' }).focus();
+    for (let press = 0; press < 6; press += 1) await page.keyboard.press('ArrowLeft');
+    const rows = paletteTree(page).getByRole('treeitem', { level: 2 });
+
+    const heights = await rows.evaluateAll((elements) => elements.map((row) => row.clientHeight));
+    expect(new Set(heights).size).toBe(1);
+    await expect(rows.first().locator('.rbs-tree-words')).toHaveCSS('text-overflow', 'ellipsis');
+  });
+
+  test('a plugin’s heading stays at the top while its palettes scroll under it', async ({
+    page,
+  }) => {
+    await openApp(page);
+    const bar = page.getByRole('region', { name: 'Palettes' });
+    const logic = paletteTree(page).getByRole('treeitem', { name: 'Logic', exact: true });
+    const before = (await logic.boundingBox())?.y ?? 0;
+
+    await bar.evaluate((element) => {
+      element.scrollTop = 400;
+    });
+
+    const searchBox = await bar.getByRole('searchbox').boundingBox();
+    const after = (await logic.boundingBox())?.y ?? 0;
+    expect(after).toBeLessThan(before);
+    expect(after).toBeGreaterThan((searchBox?.y ?? 0) + (searchBox?.height ?? 0));
+  });
+
+  test('an opened palette’s blocks unfold, and its arrow turns smoothly', async ({ page }) => {
+    await openApp(page);
+    const boxes = paletteTree(page).getByRole('treeitem', { name: 'Boxes', exact: true });
+
+    await boxes.click();
+
+    const firstBlock = paletteTree(page).getByRole('treeitem', { name: /^set box/ });
+    await expect(firstBlock).toHaveCSS('animation-name', 'rbs-unfold');
+    await expect(boxes.locator('.rbs-tree-arrow')).toHaveCSS('transition-property', 'transform');
+  });
+});
+
 test.describe('tablet with touch, 1024 × 768', () => {
   test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 
