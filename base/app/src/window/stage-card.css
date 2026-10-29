@@ -162,15 +162,20 @@
   flex: 1;
   align-items: center;
   justify-content: center;
+  padding: 0.75rem;
   aspect-ratio: auto;
+  background: var(--ui-bg);
   container-type: size;
 }
 
-/* Letterboxed: as big as fits, at the stage's own ratio (09 §4.1). */
+/* Letterboxed: as big as fits, at the stage's own ratio, as a sheet with rounded corners (09 §4.1). */
 .rbs-stage-card[data-mode='full'] .rbs-stage-frame {
   width: min(100cqw, 100cqh * var(--rbs-stage-ratio));
   height: auto;
   aspect-ratio: var(--rbs-stage-ratio);
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
 }
 
 .rbs-window:has(.rbs-stage-card[data-mode='full']) .rbs-run {

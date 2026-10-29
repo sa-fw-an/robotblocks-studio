@@ -36,6 +36,28 @@ test('High contrast shows the stage exactly as drawn', async ({ page }) => {
   expect(await cornerPixel(page)).toEqual(WHITE_PIXEL);
 });
 
+test('full screen grows the stage in calmly, as a sheet with rounded corners', async ({ page }) => {
+  await openApp(page);
+
+  await page.getByRole('button', { name: 'Full screen' }).click();
+
+  await expect(page.locator('#rbs-stage')).toHaveCSS('animation-name', 'rbs-appear');
+  await expect(stageFrame(page)).toHaveCSS('border-radius', '12px');
+});
+
+test('with reduced motion the stage goes full screen and folds at once', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openApp(page);
+  const card = page.locator('#rbs-stage');
+
+  await page.getByRole('button', { name: 'Full screen' }).click();
+  await expect(card).toHaveCSS('animation-name', 'none');
+  await page.getByRole('button', { name: 'Leave full screen' }).click();
+  await page.getByRole('button', { name: 'Hide the stage' }).click();
+
+  await expect(card).toHaveCSS('animation-name', 'none');
+});
+
 test('the folded card is its header bar: the name and a show button, no drawing', async ({
   page,
 }) => {
