@@ -1,5 +1,7 @@
 import type { PluginOn } from '@rbs/kernel';
 import type { SettingDefinition } from '@rbs/plugin-api';
+import { isIconName } from './icons';
+import type { IconName } from './icons';
 
 /** One setting in the settings screen, with its full name like `app.theme`. */
 export type SettingEntry = { fullName: string; definition: SettingDefinition };
@@ -9,6 +11,7 @@ export type SettingSection = {
   name: string;
   // A full text key for the section's title.
   title: string;
+  icon: IconName;
   group: 'app' | 'plugins';
   entries: SettingEntry[];
 };
@@ -16,11 +19,20 @@ export type SettingSection = {
 /** The Project section holds actions, not settings: New project, My projects and the rest (09 §5). */
 export const PROJECT_SECTION = 'project';
 
-const APP_SECTIONS = [
-  { name: PROJECT_SECTION, settings: [] },
-  { name: 'general', settings: ['app.language', 'app.slowSpeed'] },
-  { name: 'look', settings: ['app.theme', 'app.textSize', 'app.blockStyle', 'app.blockSize'] },
+const APP_SECTIONS: { name: string; icon: IconName; settings: string[] }[] = [
+  { name: PROJECT_SECTION, icon: 'file', settings: [] },
+  { name: 'general', icon: 'slider', settings: ['app.language', 'app.slowSpeed'] },
+  {
+    name: 'look',
+    icon: 'eye',
+    settings: ['app.theme', 'app.textSize', 'app.blockStyle', 'app.blockSize'],
+  },
 ];
+
+/** A plugin's icon, or the plain plugin icon when it names none the window draws. */
+export function pluginIcon(icon: string | undefined): IconName {
+  return isIconName(icon) ? icon : 'puzzle';
+}
 
 function entriesFor(names: string[], definitions: ReadonlyMap<string, SettingDefinition>) {
   return names.flatMap((fullName) => {
@@ -38,6 +50,7 @@ function pluginSection(
   return {
     name: plugin.info.name,
     title: plugin.info.title,
+    icon: pluginIcon(plugin.info.icon),
     group: 'plugins',
     entries: entriesFor(names, pluginSettings),
   };
@@ -52,6 +65,7 @@ export function listSettingSections(
   const appSections = APP_SECTIONS.map((section): SettingSection => ({
     name: section.name,
     title: `window.settings.sections.${section.name}`,
+    icon: section.icon,
     group: 'app',
     entries: entriesFor(section.settings, baseSettings),
   }));

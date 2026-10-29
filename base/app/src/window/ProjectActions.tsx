@@ -14,6 +14,9 @@ import type { ExampleProject } from './ExamplesList';
 import { ToolsList } from '../tools/ToolsList';
 import { ShortcutsDialog } from './ShortcutsDialog';
 import { WindowDialog } from './WindowDialog';
+import { Icon } from './icons';
+import type { IconName } from './icons';
+import { pluginIcon } from './setting-sections';
 
 /** What the project actions need: storage, the words, the announcer, the examples, and ways to open the Plugins screen and close Settings. */
 export type ProjectActionsProps = {
@@ -42,7 +45,7 @@ type OpenDialog =
   | 'openPreset'
   | undefined;
 
-type ProjectAction = { words: string; act: () => void };
+type ProjectAction = { words: string; icon: IconName; act: () => void };
 
 // Export… and Tools… show only when a plugin adds something to them, so every item works (09 §7).
 function listPluginActions(props: ProjectActionsProps, openDialog: (dialog: OpenDialog) => void) {
@@ -52,13 +55,13 @@ function listPluginActions(props: ProjectActionsProps, openDialog: (dialog: Open
     const act = () => {
       openDialog('export');
     };
-    actions.push({ words: props.findText('window.project.export'), act });
+    actions.push({ words: props.findText('window.project.export'), icon: 'share', act });
   }
   if (registry.tools.size > 0) {
     const act = () => {
       openDialog('tools');
     };
-    actions.push({ words: props.findText('window.project.tools'), act });
+    actions.push({ words: props.findText('window.project.tools'), icon: 'tool', act });
   }
   return actions;
 }
@@ -68,6 +71,7 @@ function listSettingsActions(props: ProjectActionsProps): ProjectAction[] {
   const { kernel } = props.exportParts;
   return [...kernel.registry.settingsActions].map(([fullName, action]) => ({
     words: props.findText(action.label),
+    icon: pluginIcon(action.icon),
     act: () => {
       props.closeSettings();
       action.act(kernel.apiFor(fullName.slice(0, fullName.indexOf('.'))));
@@ -75,7 +79,10 @@ function listSettingsActions(props: ProjectActionsProps): ProjectAction[] {
   }));
 }
 
-function listActions(props: ProjectActionsProps, openDialog: (dialog: OpenDialog) => void) {
+function listActions(
+  props: ProjectActionsProps,
+  openDialog: (dialog: OpenDialog) => void,
+): ProjectAction[] {
   const { storage, findText, closeSettings } = props;
   const opens = (dialog: OpenDialog) => () => {
     openDialog(dialog);
@@ -83,28 +90,31 @@ function listActions(props: ProjectActionsProps, openDialog: (dialog: OpenDialog
   return [
     {
       words: findText('window.project.newProject'),
+      icon: 'newFile',
       act: () => {
         void storage.newProject();
         closeSettings();
       },
     },
-    { words: findText('window.project.myProjects'), act: opens('myProjects') },
-    { words: findText('window.project.examples'), act: opens('examples') },
+    { words: findText('window.project.myProjects'), icon: 'folder', act: opens('myProjects') },
+    { words: findText('window.project.examples'), icon: 'book', act: opens('examples') },
     {
       words: findText('window.project.saveToFile'),
+      icon: 'download',
       act: () => void downloadProject(storage, findText('storage.untitled')),
     },
     ...listPluginActions(props, openDialog),
     {
       words: findText('window.project.plugins'),
+      icon: 'puzzle',
       act: () => {
         closeSettings();
         props.openPlugins();
       },
     },
-    { words: findText('window.project.savePreset'), act: opens('savePreset') },
-    { words: findText('window.project.openPreset'), act: opens('openPreset') },
-    { words: findText('window.project.shortcuts'), act: opens('shortcuts') },
+    { words: findText('window.project.savePreset'), icon: 'bookmark', act: opens('savePreset') },
+    { words: findText('window.project.openPreset'), icon: 'upload', act: opens('openPreset') },
+    { words: findText('window.project.shortcuts'), icon: 'keyboard', act: opens('shortcuts') },
     ...listSettingsActions(props),
   ];
 }
@@ -231,6 +241,7 @@ export function ProjectActions(props: ProjectActionsProps): ReactNode {
         {listActions(props, setDialog).map((action) => (
           <li key={action.words}>
             <button type="button" onClick={action.act}>
+              <Icon name={action.icon} />
               {action.words}
             </button>
           </li>

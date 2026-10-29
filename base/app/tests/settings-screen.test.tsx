@@ -21,6 +21,22 @@ test('"Settings screen shows base + plugin sections"', async () => {
   expect(within(sections).getByRole('button', { name: 'Sea' })).toBeTruthy();
 });
 
+test('each Settings section shows its icon before its name', async () => {
+  await showWindow();
+
+  const sections = within(openSettings()).getByRole('navigation');
+
+  const icons = within(sections)
+    .getAllByRole('button')
+    .map((button) => button.querySelector('svg.rbs-icon')?.getAttribute('class'));
+  expect(icons).toEqual([
+    'rbs-icon rbs-icon-file',
+    'rbs-icon rbs-icon-slider',
+    'rbs-icon rbs-icon-eye',
+    'rbs-icon rbs-icon-puzzle',
+  ]);
+});
+
 test('picking a theme changes it at once and stores it for this user', async () => {
   const { written } = await showWindow();
   const dialog = openSettings();

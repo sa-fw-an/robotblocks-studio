@@ -31,6 +31,7 @@ function SectionList({ sections, chosen, choose, findText }: SectionListProps): 
               choose(section.name);
             }}
           >
+            <Icon name={section.icon} />
             {findText(section.title)}
           </button>
         ))}
