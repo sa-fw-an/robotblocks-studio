@@ -50,6 +50,8 @@ export function useWindowLook(look: WindowLook): void {
     for (const [name, value] of themeVariables(theme, colorDefaults, blockStyle)) {
       page.style.setProperty(name, value);
     }
+    // The browser's own scrollbars and form controls follow: Light is light, Dark and High contrast are dark.
+    page.style.colorScheme = theme === lightTheme ? 'light' : 'dark';
     page.style.fontSize = TEXT_SCALES[textSize] ?? '100%';
     page.lang = language;
     page.dir = direction;

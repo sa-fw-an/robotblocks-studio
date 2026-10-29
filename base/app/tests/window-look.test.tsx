@@ -37,6 +37,22 @@ test('the chosen theme is written to the page as CSS variables, and a change sho
   expect(pageVariable('--block-text')).not.toBe('');
 });
 
+test("the browser's own scrollbars and form controls follow the theme: dark in Dark and High contrast", async () => {
+  matchOnly([]);
+  const { userSettings } = await showWindow();
+  const inLight = document.documentElement.style.colorScheme;
+
+  await act(() => userSettings.change('app.theme', 'dark'));
+  const inDark = document.documentElement.style.colorScheme;
+  await act(() => userSettings.change('app.theme', 'high-contrast'));
+
+  expect([inLight, inDark, document.documentElement.style.colorScheme]).toEqual([
+    'light',
+    'dark',
+    'dark',
+  ]);
+});
+
 test('"Follow system" picks High contrast when the device asks for more contrast', async () => {
   matchOnly(['(prefers-contrast: more)']);
   await showWindow({ stored: { 'app.theme': 'high-contrast' } });
