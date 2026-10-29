@@ -42,11 +42,9 @@ function noteBlock(hz: number): NewBlock {
 /** Writes an action holding a 1/8 note of each slider's frequency, in order, in one edit step (05 §4.3). */
 export function saveFrequencies(api: PluginApi, frequencies: readonly number[]): void {
   const tools = api.services.get<ToolsService>('tools');
-  const project = api.program.read();
-  const action: NewBlock = {
-    name: 'logic.action',
-    slots: { name: tools.freeActionName(project, api.text.find('actionName')) },
-    inside: { do: frequencies.map(noteBlock) },
-  };
-  api.program.apply(tools.addStackStep(project, [action], 'pitch-slider.steps.save'));
+  const word = api.text.find('actionName');
+  const blocks = frequencies.map(noteBlock);
+  api.program.apply(
+    tools.addActionStep(api.program.read(), word, blocks, 'pitch-slider.steps.save'),
+  );
 }

@@ -58,7 +58,12 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
       record.written.push([...blocks]);
       return { label, source: 'tool', changes: [], focus: [] };
     },
-    freeActionName: (_project, word) => word,
+    addActionStep: (_project, word, blocks, label) => {
+      record.written.push([
+        { name: 'logic.action', slots: { name: word }, inside: { do: [...blocks] } },
+      ]);
+      return { label, source: 'tool', changes: [], focus: [] };
+    },
   };
 }
 

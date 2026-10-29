@@ -1,6 +1,6 @@
-import type { Project } from '@rbs/plugin-api';
+import type { EditStep, Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import { freeActionName } from '../action-name';
+import { addActionStep } from '../action-step';
 import { addStackStep } from '../new-stack';
 import { listSetup } from '../setup-blocks';
 
@@ -68,11 +68,32 @@ test('a written stack is one edit step: its blocks with fresh ids, then the stac
   });
 });
 
+function actionName(step: EditStep): unknown {
+  const added = step.changes.find(
+    (change) => change.kind === 'addBlock' && change.block.name === 'logic.action',
+  );
+  return added?.kind === 'addBlock' ? added.block.slots?.name : undefined;
+}
+
+test('a saved action is one step: an action holding the blocks, as a new stack', () => {
+  const step = addActionStep(makeProject(), 'stair', [{ name: 'music.rest' }], 'tool.save');
+
+  expect(step.changes).toEqual([
+    { kind: 'addBlock', id: 'tool3', block: { name: 'music.rest' } },
+    {
+      kind: 'addBlock',
+      id: 'tool2',
+      block: { name: 'logic.action', slots: { name: 'stair' }, inside: { do: 'tool3' } },
+    },
+    { kind: 'addStack', index: 1, stack: { top: 'tool2', x: 420, y: 60 } },
+  ]);
+});
+
 test('a saved action takes the word, or the word with the first free number', () => {
   const project = makeProject();
   project.blocks.a1 = { name: 'logic.action', slots: { name: 'Stair' } };
   project.blocks.a2 = { name: 'logic.action', slots: { name: 'stair1' } };
 
-  expect(freeActionName(project, 'stair')).toBe('stair2');
-  expect(freeActionName(project, 'arpeggio')).toBe('arpeggio');
+  expect(actionName(addActionStep(project, 'stair', [], 'tool.save'))).toBe('stair2');
+  expect(actionName(addActionStep(project, 'arpeggio', [], 'tool.save'))).toBe('arpeggio');
 });
