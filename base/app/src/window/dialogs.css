@@ -129,6 +129,7 @@
   margin: 0;
 }
 
+.rbs-export-list .rbs-icon,
 .rbs-tools-list .rbs-icon {
   color: var(--ui-muted);
 }

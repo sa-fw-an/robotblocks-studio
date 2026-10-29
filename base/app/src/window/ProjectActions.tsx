@@ -1,6 +1,7 @@
 import './project-actions.css';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
+import type { PluginInfo } from '@rbs/plugin-api';
 import type { Announcer } from '../access/announcer';
 import { ExportList } from '../export/ExportList';
 import type { ExportParts } from '../export/export-project';
@@ -28,6 +29,8 @@ export type ProjectActionsProps = {
   closeSettings: () => void;
   // Export… lists the plugins' exporters; Tools… lists their tools (09 §6, §7).
   exportParts: ExportParts;
+  // The plugins that are on, so each export shows its plugin's icon.
+  plugins: readonly PluginInfo[];
   openTool: (tool: string) => void;
   // Teachers save the plugins that are on as a preset file, and students open it (03 §11.5).
   presets: PresetActions;
@@ -151,7 +154,12 @@ function ExportDialog(props: ProjectDialogProps) {
       closeLabel={findText('window.export.close')}
       close={props.close}
     >
-      <ExportList parts={props.exportParts} findText={findText} announcer={props.announcer} />
+      <ExportList
+        parts={props.exportParts}
+        plugins={props.plugins}
+        findText={findText}
+        announcer={props.announcer}
+      />
     </WindowDialog>
   );
 }
