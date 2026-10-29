@@ -21,7 +21,13 @@ export type MusicService = {
   readPlayed(ctx: BlockCtx, thread: ThreadId): PlayedSoFar | undefined;
 };
 
-/** The `music.tuning` service: what a tool reads and changes of the project's temperaments (07 §8). */
+/** The `music.tempo` service: the tempo a tool's preview plays at, as v3's tools play at the master tempo (07 §7). */
+export type MusicTempoService = {
+  /** The project's starting tempo, in quarter notes a minute: the tempo setting, 90 unless changed. */
+  projectTempo(): number;
+};
+
+/** The `music.tuning` service:what a tool reads and changes of the project's temperaments (07 §8). */
 export type MusicTuningService = {
   /** The step ratios above the base pitch of a temperament by music's name, the custom one included. Undefined for an unknown name. */
   ratiosOf(name: string): readonly number[] | undefined;
