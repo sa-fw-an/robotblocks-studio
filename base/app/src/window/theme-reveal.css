@@ -68,3 +68,17 @@
     clip-path: circle(0 at var(--rbs-reveal-x) var(--rbs-reveal-y));
   }
 }
+
+/* Browsers without view transitions fade every colour into the new theme instead (theme-reveal.ts). */
+@media (prefers-reduced-motion: no-preference) {
+  :root.rbs-theme-fade *,
+  :root.rbs-theme-fade *::before,
+  :root.rbs-theme-fade *::after {
+    transition:
+      background-color var(--rbs-motion-calm) var(--rbs-ease-out),
+      border-color var(--rbs-motion-calm) var(--rbs-ease-out),
+      color var(--rbs-motion-calm) var(--rbs-ease-out),
+      fill var(--rbs-motion-calm) var(--rbs-ease-out),
+      stroke var(--rbs-motion-calm) var(--rbs-ease-out) !important;
+  }
+}

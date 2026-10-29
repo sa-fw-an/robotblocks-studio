@@ -4,6 +4,9 @@ import { themeShown } from './use-window-look';
 const PERCENT = 100;
 const EXPAND_CLASS = 'rbs-theme-expand';
 const CONTRACT_CLASS = 'rbs-theme-contract';
+const FADE_CLASS = 'rbs-theme-fade';
+// The same as --rbs-motion-calm, the fade's time in theme-reveal.css.
+const FADE_MS = 350;
 const ORIGIN_VARIABLES = ['--rbs-reveal-x', '--rbs-reveal-y', '--rbs-reveal-radius'];
 
 // The newest reveal, so one that a second click cut short does not tidy away the newer one's origin.
@@ -47,16 +50,31 @@ function isLightNext(nextTheme: string): boolean {
   return themeShown(nextTheme, isDarkPreferred, isMoreContrastPreferred) === 'light';
 }
 
-/** Changes the theme with a circle that grows from `origin` (to a dark theme) or shrinks into it (to Light). */
+// Without view transitions, the colours fade into the new theme instead of a circle growing.
+function fadeTheme(swap: () => void): void {
+  const reveal = ++latestReveal;
+  const page = document.documentElement;
+  page.classList.add(FADE_CLASS);
+  swap();
+  window.setTimeout(() => {
+    if (reveal === latestReveal) page.classList.remove(FADE_CLASS);
+  }, FADE_MS);
+}
+
+/** Changes the theme with a circle that grows from `origin` (to a dark theme) or shrinks into it (to Light). Without view transitions the colours fade; with less motion asked for, the swap is instant. */
 export async function revealTheme(
   origin: HTMLElement,
   nextTheme: string,
   swap: () => void,
 ): Promise<void> {
   const isMotionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Browsers without view transitions, and people who asked for less motion, get a plain swap.
-  if (isMotionReduced || !('startViewTransition' in document)) {
+  // People who asked for less motion get a plain swap.
+  if (isMotionReduced) {
     swap();
+    return;
+  }
+  if (!('startViewTransition' in document)) {
+    fadeTheme(swap);
     return;
   }
   const reveal = ++latestReveal;
