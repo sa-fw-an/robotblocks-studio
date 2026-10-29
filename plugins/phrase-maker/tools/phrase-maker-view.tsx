@@ -3,6 +3,7 @@ import type { ToolProps } from '@rbs/plugin-api';
 import { clearMarks } from '../grid';
 import { sortRows } from '../sort-rows';
 import '../phrase-maker.css';
+import { AddRowBar } from './add-row-bar';
 import { EditBar } from './edit-bar';
 import { GridTable } from './grid-table';
 import { usePhraseGrid } from './use-phrase-grid';
@@ -63,6 +64,7 @@ export function PhraseMakerView({ api, toolWindow }: ToolProps): ReactNode {
         }}
         onExport={phrase.exportPage}
       />
+      <AddRowBar grid={grid} words={words} hasDrums={phrase.isDrumsOn} onChange={phrase.change} />
       <GridTable
         grid={grid}
         selection={phrase.selection}

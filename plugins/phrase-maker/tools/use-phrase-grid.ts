@@ -45,9 +45,8 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const sound = api.services.get<SoundService>('sound');
   const tempo = api.services.get<MusicTempoService>('music.tempo');
   const { openedFrom } = toolWindow;
-  const [grid, setGrid] = useState(() =>
-    readSetup(api.program.read(), openedFrom, hasDrums(sound)),
-  );
+  const isDrumsOn = hasDrums(sound);
+  const [grid, setGrid] = useState(() => readSetup(api.program.read(), openedFrom, isDrumsOn));
   const [selection, setSelection] = useState<Selection>(undefined);
   const preview = usePreview(sound, tempo);
 
@@ -70,5 +69,5 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const exportPage = () => {
     exportGrid(api, grid);
   };
-  return { grid, selection, setSelection, preview, change, toggle, save, exportPage };
+  return { grid, isDrumsOn, selection, setSelection, preview, change, toggle, save, exportPage };
 }

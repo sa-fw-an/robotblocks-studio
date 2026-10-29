@@ -95,6 +95,24 @@ export function removeRow(grid: Grid, rowIndex: number): Grid {
   return { rows, columns };
 }
 
+// v3 puts a new row under the last row of its kind, or else under the last pitch, or else at the top.
+function placeForNewRow(rows: GridRow[], kind: GridRow['kind']): number {
+  const lastOfKind = rows.findLastIndex((row) => row.kind === kind);
+  if (lastOfKind >= 0) return lastOfKind + 1;
+  return rows.findLastIndex((row) => row.kind === 'pitch') + 1;
+}
+
+/** Adds a row where v3 puts it, and tells where that is. The marks stay on their rows. */
+export function addRow(grid: Grid, row: GridRow): { grid: Grid; rowIndex: number } {
+  const place = placeForNewRow(grid.rows, row.kind);
+  const rows = grid.rows.toSpliced(place, 0, row);
+  const columns = grid.columns.map((column) => ({
+    ...column,
+    marked: column.marked.map((marked) => (marked >= place ? marked + 1 : marked)),
+  }));
+  return { grid: { ...grid, rows, columns }, rowIndex: place };
+}
+
 /** How high a row sounds, in hertz, or undefined for a drum or a name that isn't a pitch. */
 export function hertzOfRow(row: GridRow): number | undefined {
   if (row.kind === 'hertz') return row.hertz;
