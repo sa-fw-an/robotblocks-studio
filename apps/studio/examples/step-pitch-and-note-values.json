@@ -138,7 +138,8 @@
     "b90": {
       "name": "logic.action",
       "slots": { "name": "determine suffix" },
-      "inside": { "do": "b66" }
+      "inside": { "do": "b66" },
+      "collapsed": true
     },
     "b129": { "name": "logic.get", "slots": { "name": "degree" } },
     "b130": { "name": "logic.equal", "slots": { "left": { "block": "b129" }, "right": 1 } },
@@ -165,7 +166,8 @@
     "b124": {
       "name": "logic.action",
       "slots": { "name": "set color" },
-      "inside": { "do": "b128" }
+      "inside": { "do": "b128" },
+      "collapsed": true
     },
     "b112": { "name": "turtle.pen-up", "next": "b109" },
     "b109": { "name": "stage.scroll", "slots": { "x": 100, "y": 0 }, "next": "b113" },
@@ -176,7 +178,8 @@
     "b134": {
       "name": "logic.action",
       "slots": { "name": "scroll and set" },
-      "inside": { "do": "b112" }
+      "inside": { "do": "b112" },
+      "collapsed": true
     }
   }
 }

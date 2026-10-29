@@ -90,6 +90,13 @@ const STEP_CASES: [string, Change[], (project: Project) => void][] = [
     },
   ],
   [
+    'collapsing a block with a mouth',
+    [{ kind: 'setCollapsed', id: 'b2', before: false, after: true }],
+    (project) => {
+      expect(project.blocks.b2?.collapsed).toBe(true);
+    },
+  ],
+  [
     'setting plugin data',
     [{ kind: 'setPluginData', plugin: 'logic', after: { variables: ['count'] } }],
     (project) => {
@@ -194,4 +201,39 @@ test("a setting change whose old value doesn't match the project is refused", ()
   expect(() => {
     program.apply(setSpeed('slow', 'fast'));
   }).toThrow("Setting speed doesn't match the project");
+});
+
+function setCollapsed(id: string, before: boolean, after: boolean): EditStep {
+  return {
+    label: 'Fold',
+    source: 'user',
+    changes: [{ kind: 'setCollapsed', id, before, after }],
+    focus: [],
+  };
+}
+
+test('expanding a block leaves the collapsed field out, as a saved block does', () => {
+  const { program } = makeSmallProgram();
+  program.apply(setCollapsed('b2', false, true));
+
+  program.apply(setCollapsed('b2', true, false));
+
+  expect(program.read().blocks.b2).not.toHaveProperty('collapsed');
+});
+
+test('a block with no mouth cannot be collapsed', () => {
+  const { program } = makeSmallProgram();
+
+  expect(() => {
+    program.apply(setCollapsed('b3', false, true));
+  }).toThrow('Block b3 has no mouth to fold');
+});
+
+test('collapsing a block that is already collapsed is refused, so undo stays right', () => {
+  const { program } = makeSmallProgram();
+  program.apply(setCollapsed('b2', false, true));
+
+  expect(() => {
+    program.apply(setCollapsed('b2', false, true));
+  }).toThrow("Block b2's folding doesn't match the project");
 });

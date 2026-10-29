@@ -219,7 +219,12 @@
     },
     "b222": { "name": "music.rest" },
     "b216": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b222" } },
-    "b143": { "name": "logic.action", "slots": { "name": "c" }, "inside": { "do": "b375" } },
+    "b143": {
+      "name": "logic.action",
+      "slots": { "name": "c" },
+      "inside": { "do": "b375" },
+      "collapsed": true
+    },
     "b231": { "name": "music.pitch", "slots": { "pitch": { "name": "mi", "octave": 4 } } },
     "b226": { "name": "music.note", "slots": { "value": "1/2" }, "inside": { "do": "b231" } },
     "b363": {

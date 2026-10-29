@@ -2,7 +2,17 @@ import { Fragment, memo, useCallback, useId, useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { useBlockKeyboard } from '../access/access-hooks';
 import { useGlide } from './block-glide';
-import { BlockWords, SlotName, SlotSpot, WarningBadge, outlineStyle } from './block-parts';
+import {
+  BlockWords,
+  HiddenCountWords,
+  HiddenFailureBadge,
+  SlotName,
+  SlotSpot,
+  WarningBadge,
+  hiddenCountPlace,
+  outlineStyle,
+} from './block-parts';
+import { fillWords } from '../window/language-files';
 import { NOTCH_DEPTH } from './geometry';
 import type { Spot } from '../spots';
 import type { BlockBox, SlotBox } from './layout-types';
@@ -14,6 +24,8 @@ export type SlotTarget = Extract<Spot, { kind: 'slot' }>;
 type BlockStatus = {
   isRunning: boolean;
   failure: string | undefined;
+  // On a collapsed block: the words of a failure in a block it hides (08 §12).
+  hiddenFailure: string | undefined;
   isMisplaced: boolean;
   isSelected: boolean;
   // Set only on the block that holds the target slot.
@@ -29,6 +41,7 @@ export type BlockActions = {
   // A press on a typed value: a tap opens its picker, a drag pulls the value out (08 §6.1).
   onValuePress: (box: BlockBox, slot: SlotBox, event: ReactPointerEvent) => void;
   onWarningTap: (box: BlockBox) => void;
+  onHiddenCountTap: (box: BlockBox) => void;
 };
 
 function blockClass(status: BlockStatus): string {
@@ -53,6 +66,7 @@ function FailureBubble(props: { id: string; box: BlockBox; failure: string | und
 function describedBy(id: string, props: BlockViewProps): string | undefined {
   const ids = [];
   if (props.failure !== undefined) ids.push(`${id}-failure`);
+  if (props.hiddenFailure !== undefined) ids.push(`${id}-hidden-failure`);
   if (props.isMisplaced) ids.push(`${id}-warning`);
   return ids.length === 0 ? undefined : ids.join(' ');
 }
@@ -72,12 +86,36 @@ function Slots(props: { box: BlockBox; target: SlotTarget | undefined; actions: 
   ));
 }
 
+// A tap on the "…3" badge expands the block. Out of the Tab order: the keyboard's C key does the same (08 §13.3).
+function HiddenCount(props: { box: BlockBox; words: string; actions: BlockActions }) {
+  const { box, actions } = props;
+  if (box.hidden === undefined) return null;
+  return (
+    <button
+      type="button"
+      tabIndex={-1}
+      className="rbs-hidden-count"
+      style={hiddenCountPlace(box)}
+      aria-label={fillWords(props.words, { hidden: box.hidden.words })}
+      onPointerDown={(event) => {
+        event.stopPropagation();
+      }}
+      onClick={() => {
+        actions.onHiddenCountTap(box);
+      }}
+    >
+      <HiddenCountWords box={box} />
+    </button>
+  );
+}
+
 type BlockViewProps = BlockStatus & {
   box: BlockBox;
   // Where the block's stack is in the world, so the block knows when it moved (08 §6.4).
   stackPlace: { x: number; y: number };
   actions: BlockActions;
   warningWords: string;
+  expandWords: string;
 };
 
 // The block's tree-item props for the keyboard, and its element for the glide when it moves (08 §6.4, §14).
@@ -128,6 +166,8 @@ export const BlockView = memo(function BlockView(props: BlockViewProps) {
       </svg>
       <BlockWords box={box} />
       <Slots box={box} target={props.slotTarget} actions={actions} />
+      <HiddenCount box={box} words={props.expandWords} actions={actions} />
+      <HiddenFailureBadge id={`${id}-hidden-failure`} box={box} words={props.hiddenFailure} />
       {props.isMisplaced ? (
         <WarningBadge id={`${id}-warning`} box={box} words={props.warningWords} actions={actions} />
       ) : null}
