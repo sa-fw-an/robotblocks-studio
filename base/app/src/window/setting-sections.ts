@@ -1,6 +1,6 @@
 import type { PluginOn } from '@rbs/kernel';
 import type { SettingDefinition } from '@rbs/plugin-api';
-import { isIconName } from './icons';
+import { pluginIcon } from './icons';
 import type { IconName } from './icons';
 
 /** One setting in the settings screen, with its full name like `app.theme`. */
@@ -28,11 +28,6 @@ const APP_SECTIONS: { name: string; icon: IconName; settings: string[] }[] = [
     settings: ['app.theme', 'app.textSize', 'app.blockStyle', 'app.blockSize'],
   },
 ];
-
-/** A plugin's icon, or the plain plugin icon when it names none the window draws. */
-export function pluginIcon(icon: string | undefined): IconName {
-  return isIconName(icon) ? icon : 'puzzle';
-}
 
 function entriesFor(names: string[], definitions: ReadonlyMap<string, SettingDefinition>) {
   return names.flatMap((fullName) => {

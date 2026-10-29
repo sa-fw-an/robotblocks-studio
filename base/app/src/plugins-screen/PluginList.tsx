@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginInfo } from '@rbs/plugin-api';
+import { Icon, pluginIcon } from '../window/icons';
 import { fillWords } from '../window/language-files';
 import { listTitles } from './toggle-question';
 import type { PluginState } from './toggle-question';
@@ -34,6 +35,7 @@ function PluginRow({ state, info, tag, toggle }: PluginRowProps): ReactNode {
   const title = state.findText(info.title);
   return (
     <li className="rbs-plugin-row">
+      <Icon name={pluginIcon(info.icon)} />
       <span className="rbs-plugin-words">
         <span className="rbs-plugin-name">{title}</span>
         {tag !== '' && <span className="rbs-plugin-tag">{tag}</span>}
