@@ -364,6 +364,7 @@
     "searchResults": "Search results",
     "expandAll": "Expand all",
     "collapseAll": "Collapse all",
+    "noResults": "No blocks match",
     "yes": "yes",
     "no": "no",
     "file": "file",

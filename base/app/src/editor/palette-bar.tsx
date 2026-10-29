@@ -2,41 +2,15 @@ import './editor.css';
 import './palette-tree.css';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import type { PlainValue } from '@rbs/plugin-api';
-import { templateTextKey } from '../palette-list';
-import type { PaletteEntry, PaletteGroup } from '../palette-list';
+import type { PaletteGroup } from '../palette-list';
 import type { UserSettings } from '../window/user-settings';
 import type { BlockEditor } from './block-editor';
-import { MY_BLOCKS_KEY } from './my-block-rows';
 import { readMyBlocks } from './my-blocks';
-import type { MyBlock } from './my-blocks';
-import { groupKey, isPaletteKey, paletteKey, PaletteTree, SearchResults } from './palette-tree';
+import { SearchTree } from './palette-search';
+import { everyOpeningRow, groupKey, isPaletteKey, paletteKey, PaletteTree } from './palette-tree';
 
 // Which rows of the palette tree are open is kept per user, not in the project (09 §12).
 const OPEN_ROWS_SETTING = 'app.paletteTree';
-
-// A block by its label; a template by its own words and its top block's label (04 §11.2).
-function entryWords(editor: BlockEditor, entry: PaletteEntry): string[] {
-  if (entry.kind === 'block') return [editor.findLook(entry.fullName)?.text.label ?? ''];
-  const topBlock = editor.registry.templates.get(entry.fullName)?.block.name ?? '';
-  return [
-    editor.findText(templateTextKey(entry.fullName)),
-    editor.findLook(topBlock)?.text.label ?? '',
-  ];
-}
-
-// Search matches the words in the current language and the full name, like `logic.repeat` (08 §5).
-// Each block and template sits in one palette only, so no entry comes twice.
-function searchEntries(editor: BlockEditor, query: string): PaletteEntry[] {
-  const words = query.trim().toLowerCase();
-  const all = editor.palettes.flatMap((group) =>
-    group.palettes.flatMap((palette) => palette.entries),
-  );
-  return all.filter((entry) =>
-    [...entryWords(editor, entry), entry.fullName].some((text) =>
-      text.toLowerCase().includes(words),
-    ),
-  );
-}
 
 // The search box is a real text box, so screen readers and the keyboard reach it (08 §5).
 function SearchBox(props: { words: string; query: string; setQuery: (query: string) => void }) {
@@ -79,12 +53,6 @@ function useShowOpenedPalette(editor: BlockEditor) {
   return (key: string) => {
     setOpened({ key });
   };
-}
-
-// Every row that opens: each plugin, each palette, and My Blocks once there is one.
-function everyOpeningRow(groups: PaletteGroup[], myBlocks: readonly MyBlock[]): string[] {
-  const rows = groups.flatMap((group) => [groupKey(group), ...group.palettes.map(paletteKey)]);
-  return myBlocks.length === 0 ? rows : [...rows, MY_BLOCKS_KEY];
 }
 
 function useOpenRows(editor: BlockEditor, userSettings: UserSettings) {
@@ -151,11 +119,18 @@ export function PaletteBar({ editor, userSettings }: PaletteBarProps) {
     >
       <SearchBox words={editor.findText('editor.search')} query={query} setQuery={setQuery} />
       {isSearching ? (
-        <SearchResults editor={editor} entries={searchEntries(editor, query)} />
+        <SearchTree key={query} editor={editor} query={query} />
       ) : (
         <>
           <TreeTools editor={editor} toggleAll={toggleAll} />
-          <PaletteTree editor={editor} openKeys={openKeys} toggle={toggle} myBlocks={myBlocks} />
+          <PaletteTree
+            editor={editor}
+            groups={editor.palettes}
+            label={editor.findText('editor.palettes')}
+            openKeys={openKeys}
+            toggle={toggle}
+            myBlocks={myBlocks}
+          />
         </>
       )}
     </nav>
