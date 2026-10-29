@@ -35,6 +35,7 @@ export function AddFileButton({ api }: PieceProps): ReactNode {
     <>
       <button
         type="button"
+        className="rbs-text-button"
         onClick={() => {
           inputRef.current?.click();
         }}
