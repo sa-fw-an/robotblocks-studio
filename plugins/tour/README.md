@@ -2,13 +2,12 @@
 
 The welcome tour and the guided tour. It has no blocks.
 
-**The welcome tour** is v3's "Take a tour" window, told in our words: 33 slides, each with a
+**The welcome tour** is a "Take a tour" window: 33 slides, each with a
 picture, a title and a few words, with previous and next arrows, a count and dots. It opens once
 the welcome is answered, and again from its toolbar button or from Settings › Project. Until you
 finish it or tick "Don't show again", it opens again at the start of each visit (the
-`openAtStart` user setting). The slides come from v3's `HELPCONTENT` list (`js/turtledefs.js`),
-in v3's order; slides about parts we don't have are left out (`slides.ts`). None of the pictures
-are v3's image files: each is a small copy of the part of the window it talks about, built from the
+`openAtStart` user setting). The slides are listed in `slides.ts`. None of the pictures
+are image files: each is a small copy of the part of the window it talks about, built from the
 window's own pieces (`pictures/`). The run tray is the Plugin API's `RunButtons`, the very buttons
 the toolbar shows; icons are the Plugin API's `Icon`; blocks are drawn with the block editor's own
 `drawOutline` and the theme's block colours; the turtle is the turtle plugin's own picture. The
@@ -25,7 +24,7 @@ shorter tour. Neither window is modal: each takes focus, and Escape closes it.
 
 ## Words
 
-English, Spanish and Arabic are written for this plugin. The other languages keep only v3's
+English, Spanish and Arabic are written for this plugin. The other languages keep only
 human translations whose English is exactly the same as ours, and take the block words in the
 pictures from the other plugins' own words; everything else falls back to English.
 
