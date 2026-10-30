@@ -146,7 +146,15 @@
 }
 
 /* Buttons in a header sit at its end, so their tips hang toward the inside; a dialog's or card's edge
-   would cut a centred tip off. */
+   would cut a centred tip off. They grow from the button's end corner, which flips right to left. */
+:root {
+  --rbs-tip-end-origin: 100% 0;
+}
+
+[dir='rtl'] {
+  --rbs-tip-end-origin: 0 0;
+}
+
 :is(
     .rbs-dialog-header,
     .rbs-settings-header,
@@ -156,19 +164,7 @@
   )
   .rbs-icon-button[data-tip]::after {
   inset-inline-end: 0;
-  transform-origin: 100% 0;
-}
-
-[dir='rtl']
-  :is(
-    .rbs-dialog-header,
-    .rbs-settings-header,
-    .rbs-settings-page-header,
-    .rbs-tool-header,
-    .rbs-stage-header
-  )
-  .rbs-icon-button[data-tip]::after {
-  transform-origin: 0 0;
+  transform-origin: var(--rbs-tip-end-origin);
 }
 
 /* The run controls are one tray of square buttons: Play in the accent colour, then quiet Stop, Pause, Step and
