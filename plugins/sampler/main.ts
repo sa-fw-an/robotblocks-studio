@@ -17,7 +17,7 @@ function followProject(api: PluginApi): void {
 export default definePlugin({
   blocks: [samplerBlock, sampleInstrumentBlock, customSampleBlock],
   templates: [
-    // v3's sampler macro (WidgetBlocks.js `sampler`): a sound file sample inside, as our sample instrument.
+    // The sampler block with a sound file sample inside, as our sample instrument.
     {
       name: 'sampler',
       palette: 'tools.tools',

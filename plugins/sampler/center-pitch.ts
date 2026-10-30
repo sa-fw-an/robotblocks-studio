@@ -17,7 +17,7 @@ export const NOTE_NAMES = [
 /** The octaves a sample's pitch can be in: the sound service reads one digit. */
 export const OCTAVES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
-/** How far the cents slider tunes a sample, as v3's Sampler slider goes. */
+/** How far the cents slider tunes a sample. */
 export const LOWEST_CENTS = -50;
 export const HIGHEST_CENTS = 50;
 

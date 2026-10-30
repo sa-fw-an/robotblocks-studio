@@ -32,7 +32,7 @@ function RecordMessage({ props, state }: { props: ControlProps; state: RecordSta
   return null;
 }
 
-/** Record and Stop, like v3's sampler: Stop makes the recording the sample's sound. */
+/** Record and Stop: Stop makes the recording the sample's sound. */
 export function RecordButtons(props: ControlProps): ReactNode {
   const mic = props.api.services.get<SoundMicService>('sound.mic');
   const [state, setState] = useState<RecordState>('idle');
