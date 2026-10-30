@@ -1,6 +1,7 @@
 import type { BlockCtx, MayPause, Value } from '@rbs/plugin-api';
 import { addPitch } from './add-pitch';
 import musicMemory from './memory';
+import { modeOffsets } from './modes';
 import type { MusicThreadMemory } from './memory';
 import { pitchFromSemitone, semitoneFromHertz, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
@@ -31,15 +32,18 @@ export function solfegePitch(semitone: number, tuning: Tuning): PitchValue {
   return pitchFromSemitone(semitone, 'solfege', tuning);
 }
 
-// A key with no sharps or flats, so a pitch number is spelled the same in every key.
+// A key with no sharps or flats, and its scale, so a pitch number is spelled the same in every key.
 const NATURAL_KEY = { tonic: 'C', mode: 'major' };
+const NATURAL_SCALE = { tonic: 0, offsets: modeOffsets('major') };
 
 /** The pitch a pitch number names: semitones from C4, or from the pitch `set-pitch-number-offset` chose. Spelled with flats in every key, as v3's numberToPitch does. */
 export function pitchOfNumber(ctx: BlockCtx, pitchNumber: number): PitchValue {
   const semitone = ctx.memory(musicMemory).pitchNumberZero + pitchNumber;
   const tuning = tuningForBlock(ctx);
   // Movable do needs the real key to name the pitch, so there the key still decides.
-  const spelling = tuning.isMovableDo ? tuning : { ...tuning, key: NATURAL_KEY };
+  const spelling = tuning.isMovableDo
+    ? tuning
+    : { ...tuning, key: NATURAL_KEY, scale: NATURAL_SCALE };
   return pitchFromSemitone(semitone, 'solfege', spelling, 'flat');
 }
 
