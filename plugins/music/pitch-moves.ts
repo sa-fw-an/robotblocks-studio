@@ -13,6 +13,8 @@ import {
 import type { PitchValue } from './pitch-names';
 import { intervalInScale, scaleStepsBetween, SEMITONES_PER_OCTAVE, stepAlongScale } from './scales';
 
+const MOST_ACCIDENTALS = 2;
+
 function styleOf(pitch: PitchValue): 'solfege' | 'letters' {
   const name = readPitchName(pitch.name);
   return name !== undefined && isSolfege(name) ? 'solfege' : 'letters';
@@ -39,6 +41,16 @@ export function transposePitch(pitch: PitchValue, semitones: number, tuning: Tun
   return pitchFromSemitone(semitone + semitones, styleOf(pitch), tuning);
 }
 
+/** Raises or lowers a pitch's own letter, as a sharp or flat sign does: sharp `mi` is `mi♯`, flat `ti` is `ti♭`. */
+export function alterPitch(pitch: PitchValue, semitones: number, tuning: Tuning): PitchValue {
+  const name = readPitchName(pitch.name);
+  if (name === undefined) return pitch;
+  const accidental = name.accidental + semitones;
+  // Past a double sharp or flat there is no sign to write, so the pitch is named by the key.
+  if (Math.abs(accidental) > MOST_ACCIDENTALS) return transposePitch(pitch, semitones, tuning);
+  return { name: writePitchName({ base: name.base, accidental }), octave: pitch.octave };
+}
+
 // Even mirrors around the center; odd around the half step above it; scalar by steps of the scale (11 §5.5).
 /** Mirrors a pitch around the center pitch of an `invert`: around sol 4, la 4 becomes fa 4. */
 export function invertPitch(pitch: PitchValue, inversion: Inversion, tuning: Tuning): PitchValue {
@@ -53,8 +65,6 @@ export function invertPitch(pitch: PitchValue, inversion: Inversion, tuning: Tun
   }[style];
   return pitchFromSemitone(mirrored, styleOf(pitch), tuning);
 }
-
-const MOST_ACCIDENTALS = 2;
 
 // The letter so many letters above the pitch's, with the accidental the semitones need: B♭ and a major third make D.
 // Movable solfège, or a spelling past a double sharp or flat, is named by the key instead.

@@ -74,12 +74,12 @@ test('nth-modal-pitch counts the mode from 0 and goes on into the next and last 
   expect(playedPitches(world)).toEqual([['do 4'], ['do 5'], ['ti 3']]);
 });
 
-test('accidental moves each pitch by its semitones, as v3 does, so natural leaves fa# as it is', () => {
+test('accidental puts its sign on each pitch inside: flat ti is ti♭, and natural leaves fa# as it is', () => {
   expect(playedPitches(holderAroundPitch(accidental, { accidental: 'natural' }, 'fa# 4'))).toEqual([
     ['fa♯ 4'],
   ]);
   expect(playedPitches(holderAroundPitch(accidental, { accidental: 'flat' }, 'ti 4'))).toEqual([
-    ['la♯ 4'],
+    ['ti♭ 4'],
   ]);
 });
 
