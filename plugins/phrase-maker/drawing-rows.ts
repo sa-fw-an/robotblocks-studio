@@ -4,8 +4,8 @@ export type DrawingValues = Record<string, number>;
 /** One drawing a row can do: a turtle block, by its name without the plugin, and its slots with their starting numbers. */
 type DrawingCommand = { command: string; starts: DrawingValues };
 
-// The drawing and pen rows, as turtle blocks,
-// starting at the turtle blocks' own defaults.
+// The drawing and pen rows, as drawing blocks,
+// starting at the drawing blocks' own defaults.
 export const DRAWING_COMMANDS: readonly DrawingCommand[] = [
   { command: 'forward', starts: { steps: 100 } },
   { command: 'back', starts: { steps: 100 } },

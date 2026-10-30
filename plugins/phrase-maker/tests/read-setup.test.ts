@@ -87,7 +87,7 @@ test('a print block inside the tool block turns the lyrics row on', () => {
   expect(readSetup(makeToolProject([]), 't1', NO_DRUMS).hasLyrics).toBe(false);
 });
 
-test('turtle blocks with plain numbers make drawing rows when the turtle plugin is on', () => {
+test('drawing blocks with plain numbers make drawing rows when the turtle plugin is on', () => {
   const project = makeToolProject([
     { name: 'turtle.forward', slots: { steps: 50 } },
     { name: 'turtle.arc', slots: { angle: 90, radius: { block: 'v1' } } },

@@ -221,7 +221,7 @@ test('a plugged value outside 0 to 100 sets the shade to the nearest end', async
   expect(lastLine).toMatchObject({ drawing: { pen: { color: { shade: 100 } } } });
 });
 
-test('Turtle blocks work without Music loaded; Stage has no idea turtles exist.', async () => {
+test('Drawing blocks work without Music loaded; Stage has no idea turtles exist.', async () => {
   const run = await startTurtles([[forward(100)]]);
 
   await runLive(run);
