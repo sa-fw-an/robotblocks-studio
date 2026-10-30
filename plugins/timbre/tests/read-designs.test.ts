@@ -38,7 +38,7 @@ test('duo-synth sets the vibrato rate and intensity', () => {
   expect(design.synth).toEqual({ kind: 'duo', vibrato: { rateHz: 6, depth: 40 } });
 });
 
-test('envelope counts 0 to 100 as in v3: hundredths of a second, and a sustain level in percent', () => {
+test('envelope counts 0 to 100: hundredths of a second, and a sustain level in percent', () => {
   const slots = { attack: 10, decay: 20, sustain: 80, release: 50 };
 
   const design = readDesign([{ name: 'timbre.envelope', slots }]);
@@ -108,7 +108,7 @@ test('effect blocks inside a timbre add their effects to every note, in order', 
   ]);
 });
 
-test('a vibrato block gives the timbre a vibrato, its rate 1/16 wobbling 16 times a second as in v3', () => {
+test('a vibrato block gives the timbre a vibrato, its rate 1/16 wobbling 16 times a second', () => {
   const design = readDesign([{ name: 'music.vibrato', slots: { intensity: 10, rate: '1/16' } }]);
 
   expect(design.vibrato).toEqual({ depth: 10, rateHz: 16 });

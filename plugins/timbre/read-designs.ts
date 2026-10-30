@@ -8,9 +8,9 @@ import { TIMBRE_BLOCKS } from './timbre-blocks';
 /** A timbre block's instrument: its full instrument name and its design. */
 export type NamedDesign = { instrument: string; design: SynthDesign };
 
-// Envelope slots count 0 to 100, as in v3: hundredths of a second, and a sustain level in percent.
+// Envelope slots count 0 to 100: hundredths of a second, and a sustain level in percent.
 const PERCENT = 100;
-// A vibrato rate that isn't a usable note value wobbles as v3's starting rate of 1/16 does.
+// A vibrato rate that isn't a usable note value wobbles as the starting rate of 1/16 does.
 const VIBRATO_HZ = 16;
 
 /** One slot of a block inside a timbre. A plugged block, or no saved value, reads as the block's default. */
@@ -95,7 +95,7 @@ function readEffect(block: ProjectBlock): SoundEffect[] {
   }
 }
 
-// v3's timbre plays a vibrato rate of 1/16 as 16 wobbles a second, not in time with the tempo (timbre.js).
+// A timbre plays a vibrato rate of 1/16 as 16 wobbles a second, not in time with the tempo.
 function readVibrato(block: ProjectBlock): NonNullable<SynthDesign['vibrato']> {
   const [top = 1, bottom = 1] = String(readSlot(block, 'rate')).split('/').map(Number);
   const rateHz = bottom / top;

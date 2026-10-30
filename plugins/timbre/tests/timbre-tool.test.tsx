@@ -86,7 +86,7 @@ test('after an undo the tool shows the project as it is again', async () => {
   );
 });
 
-test("picking an effect adds its block to the timbre, with v3's starting numbers", async () => {
+test('picking an effect adds its block to the timbre, with its starting numbers', async () => {
   const { steps } = await showTool(timbreProject('bell'));
 
   fireEvent.click(screen.getByRole('radio', { name: 'timbre.tool.effectKinds.chorus' }));
