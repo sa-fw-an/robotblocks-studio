@@ -1,4 +1,4 @@
-// v3's block sizes in units, shown at 1.5 times and rounded to whole px, so edges stay crisp (04 §9.1).
+// Block sizes in units, shown at 1.5 times and rounded to whole px, so edges stay crisp (04 §9.1).
 // They live here so a plugin's picture of a block, like the tour's, is the block editor's own shape.
 
 /** The height of one row of a block, in px. */
