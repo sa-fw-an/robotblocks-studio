@@ -1,9 +1,9 @@
 import type { CSSProperties } from 'react';
+import { NOTCH_DEPTH, PLUG_WIDTH, ROW_HEIGHT, TEXT_PADDING } from '@rbs/plugin-api';
 import { useSlotKeyboard } from '../access/access-hooks';
 import type { BlockLook } from '../block-looks';
 import { blockColorVariables, uiColorVariable } from '../themes/theme';
 import type { BlockActions } from './block-view';
-import { NOTCH_DEPTH, PLUG_WIDTH, ROW_HEIGHT, TEXT_PADDING } from './geometry';
 import type { BlockBox, SlotBox } from './layout-types';
 import { shortText } from './slot-text';
 

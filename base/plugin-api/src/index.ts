@@ -12,6 +12,21 @@ export type {
   ValueBlock,
   YesNoBlock,
 } from './blocks';
+export {
+  ARM_WIDTH,
+  BLOCK_FONT_SIZE,
+  END_POINT_DEPTH,
+  FOOT_HEIGHT,
+  MIN_BODY_WIDTH,
+  MIN_VALUE_BOX_WIDTH,
+  NOTCH_DEPTH,
+  PLUG_WIDTH,
+  ROW_HEIGHT,
+  START_CAP_HEIGHT,
+  TEXT_PADDING,
+} from './block-geometry';
+export { drawOutline } from './block-outline';
+export type { OutlinePlan, SocketKind } from './block-outline';
 export type { BlockText } from './block-text';
 export type { ColorDefaults } from './colors';
 export type { BlockCtx, FoundStack, MouthOptions, StartThreadOptions } from './ctx';
