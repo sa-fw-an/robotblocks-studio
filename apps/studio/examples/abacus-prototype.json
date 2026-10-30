@@ -37,7 +37,6 @@
     { "top": "b75", "x": 480, "y": 90 },
     { "top": "b119", "x": 630, "y": 90 },
     { "top": "b191w", "x": 794, "y": 670 },
-    { "top": "b194w", "x": 794, "y": 733 },
     { "top": "b155", "x": 780, "y": 90 },
     { "top": "b199", "x": 672, "y": 132 },
     { "top": "b218", "x": 822, "y": 132 },
@@ -242,8 +241,8 @@
     "b116": { "name": "ensemble.name" },
     "b115": { "name": "logic.plus", "slots": { "left": { "block": "b116" }, "right": "_move_up" } },
     "b114": {
-      "name": "v3.listen",
-      "slots": { "arg1": { "block": "b115" }, "arg2": "move up" },
+      "name": "logic.listen",
+      "slots": { "event": { "block": "b115" }, "action": "move up" },
       "next": "b295"
     },
     "b297": { "name": "ensemble.name" },
@@ -251,7 +250,10 @@
       "name": "logic.plus",
       "slots": { "left": { "block": "b297" }, "right": "_move_down" }
     },
-    "b295": { "name": "v3.listen", "slots": { "arg1": { "block": "b296" }, "arg2": "move down" } },
+    "b295": {
+      "name": "logic.listen",
+      "slots": { "event": { "block": "b296" }, "action": "move down" }
+    },
     "b67": {
       "name": "logic.action",
       "slots": { "name": "common" },
@@ -416,7 +418,8 @@
     "b187": { "name": "logic.get", "slots": { "name": { "block": "b188" } } },
     "b182": {
       "name": "turtle.set-xy",
-      "slots": { "x": { "block": "b183" }, "y": { "block": "b187" } }
+      "slots": { "x": { "block": "b183" }, "y": { "block": "b187" } },
+      "next": "b194"
     },
     "b191w": {
       "name": "sensors.when-turtle-clicked",
@@ -424,12 +427,7 @@
       "inside": { "do": "b191d" }
     },
     "b191d": { "name": "logic.do", "slots": { "name": "move", "inputs": [] } },
-    "b194w": {
-      "name": "logic.when-i-receive",
-      "slots": { "name": "3_move" },
-      "inside": { "do": "b194d" }
-    },
-    "b194d": { "name": "logic.do", "slots": { "name": "move", "inputs": [] } },
+    "b194": { "name": "logic.listen", "slots": { "event": "3_move", "action": "move" } },
     "b155": {
       "name": "logic.start",
       "slots": { "name": "3" },

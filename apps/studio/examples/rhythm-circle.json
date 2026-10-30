@@ -276,7 +276,10 @@
     "b186": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 0 }, "next": "b135" },
     "b138": { "name": "ensemble.name" },
     "b136": { "name": "logic.plus", "slots": { "left": "event", "right": { "block": "b138" } } },
-    "b135": { "name": "v3.listen", "slots": { "arg1": { "block": "b136" }, "arg2": "action" } },
+    "b135": {
+      "name": "logic.listen",
+      "slots": { "event": { "block": "b136" }, "action": "action" }
+    },
     "b200": {
       "name": "logic.action",
       "slots": { "name": "mouse setup" },
