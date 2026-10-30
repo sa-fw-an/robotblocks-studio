@@ -88,10 +88,12 @@
   "window": {
     "languageName": "العربية",
     "direction": "rtl",
-    "palettesButton": "اللوحات",
     "paletteWidth": "عرض شريط اللوحات",
     "hidePalettes": "إخفاء اللوحات",
     "showPalettes": "إظهار اللوحات",
+    "popOutPalettes": "إخراج اللوحات",
+    "dockPalettes": "إرجاع اللوحات إلى الشريط الجانبي",
+    "paletteMoveHelp": "تحرّك مفاتيح الأسهم اللوحات. يغيّر Shift مع الأسهم حجمها.",
     "phone": {
       "bar": "طرق العرض",
       "views": "المنطقة الرئيسية",
@@ -439,6 +441,7 @@
   "editor": {
     "palettes": "اللوحات",
     "search": "ابحث عن كتل",
+    "clearSearch": "مسح البحث",
     "searchResults": "نتائج البحث",
     "expandAll": "توسيع الكل",
     "collapseAll": "طي الكل",

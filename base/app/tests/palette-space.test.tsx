@@ -21,17 +21,42 @@ function paletteSpace(): HTMLElement {
   return screen.getByRole('region', { name: 'Palettes' });
 }
 
-test('the palette button folds the palette bar away and back, and it is remembered for this user', async () => {
-  const { written } = await showWindow();
-  const button = within(paletteSpace()).getByRole('button', { name: 'Palettes' });
+function workspaceSpace(): HTMLElement {
+  return screen.getByRole('main', { name: 'Workspace' });
+}
 
-  fireEvent.click(button);
-  expect(button.getAttribute('aria-expanded')).toBe('false');
+test('the hide button folds the palette bar into a header bar in the workspace corner, remembered for this user', async () => {
+  const { written } = await showWindow();
+
+  fireEvent.click(within(paletteSpace()).getByRole('button', { name: 'Hide the palettes' }));
+
   expect(paletteSpace().dataset.closed).toBe('true');
   expect(written.at(-1)).toEqual(['app.paletteBarClosed', true]);
+  const showButton = within(workspaceSpace()).getByRole('button', { name: 'Show the palettes' });
+  expect(document.activeElement).toBe(showButton);
+});
 
-  fireEvent.click(button);
-  expect(button.getAttribute('aria-expanded')).toBe('true');
+test('the folded palette bar is the same card header bar as a folded stage', async () => {
+  await showWindow({ stored: { 'app.paletteBarClosed': true } });
+
+  const showButton = within(workspaceSpace()).getByRole('button', { name: 'Show the palettes' });
+  const folded = showButton.closest('.rbs-card');
+  expect(folded?.getAttribute('data-mode')).toBe('hidden');
+  expect(folded?.querySelector('.rbs-card-header > .rbs-icon-palettes')).not.toBeNull();
+  expect(folded?.querySelector('h2')?.textContent).toBe('Palettes');
+  expect(showButton.dataset.tip).toBe('Show the palettes');
+});
+
+test('the show button brings the palette bar back, with focus on its hide button', async () => {
+  await showWindow({ stored: { 'app.paletteBarClosed': true } });
+
+  fireEvent.click(within(workspaceSpace()).getByRole('button', { name: 'Show the palettes' }));
+
+  expect(paletteSpace().dataset.closed).toBeUndefined();
+  expect(document.activeElement).toBe(
+    within(paletteSpace()).getByRole('button', { name: 'Hide the palettes' }),
+  );
+  expect(within(workspaceSpace()).queryByRole('button', { name: 'Show the palettes' })).toBeNull();
 });
 
 test('a folded palette bar stays folded the next time the window opens', async () => {
@@ -54,15 +79,12 @@ test('while the bar slides shut, its palettes keep their width, so they slide ou
   expect(slide?.style.width).toBe('300px');
 });
 
-test('the palette button’s tip and icon say what a press does: hide the palettes, or show them', async () => {
+test('the palette bar’s header row shows the palette icon and its name', async () => {
   await showWindow();
-  const button = within(paletteSpace()).getByRole('button', { name: 'Palettes' });
-  expect(button.dataset.tip).toBe('Hide palettes');
-  expect(button.querySelector('.rbs-icon-hidePalettes')).not.toBeNull();
 
-  fireEvent.click(button);
-  expect(button.dataset.tip).toBe('Show palettes');
-  expect(button.querySelector('.rbs-icon-showPalettes')).not.toBeNull();
+  const header = paletteSpace().querySelector('.rbs-card-header');
+  expect(header?.firstElementChild?.classList.contains('rbs-icon-palettes')).toBe(true);
+  expect(within(paletteSpace()).getByRole('heading', { name: 'Palettes' })).toBeTruthy();
 });
 
 const MOUSE = { pointerId: 1, pointerType: 'mouse', button: 0 };
@@ -159,14 +181,15 @@ test('Ctrl/Cmd B hides the palette bar and shows it again, and it is remembered 
   expect(paletteSpace().dataset.closed).toBeUndefined();
 });
 
-test('hiding the bar with the keys while focus is in it moves focus to its button', async () => {
+test('hiding the bar with the keys while focus is in it moves focus to the show button', async () => {
   await showWindow();
-  const button = within(paletteSpace()).getByRole('button', { name: 'Palettes' });
   paletteSpace().focus();
 
   fireEvent.keyDown(paletteSpace(), { key: 'b', ctrlKey: true });
 
-  expect(document.activeElement).toBe(button);
+  expect(document.activeElement).toBe(
+    within(workspaceSpace()).getByRole('button', { name: 'Show the palettes' }),
+  );
 });
 
 test('a tablet keeps its own palette bar width, apart from a desktop’s', async () => {

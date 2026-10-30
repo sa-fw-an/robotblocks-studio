@@ -1,7 +1,7 @@
 import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue } from '@rbs/plugin-api';
 import type { LayoutSize } from '../window/layout-size';
-import { clamp } from '../window/stage-card-place';
+import { clamp } from '../window/card-place';
 
 /** Where a floating tool window sits, in pixels from the top and from the starting edge of the workspace, and its size. */
 export type ToolPlace = { x: number; y: number; width: number; height: number };
@@ -28,7 +28,8 @@ export function toolSavedSetting(tool: string): string {
   return `app.toolSaved.${tool}`;
 }
 
-function readPlace(value: PlainValue | undefined): ToolPlace | undefined {
+/** Reads a stored place with a width and a height; anything else gives undefined. */
+export function readPlace(value: PlainValue | undefined): ToolPlace | undefined {
   if (!isPlainObject(value)) return undefined;
   const { x, y, width, height } = value;
   if (typeof x !== 'number' || typeof y !== 'number') return undefined;

@@ -1,18 +1,14 @@
 import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue } from '@rbs/plugin-api';
+import { clamp } from './card-place';
+import type { AreaSize, CardPlace } from './card-place';
 import type { LayoutSize } from './layout-size';
 
 /** How the stage is shown: as a floating card, filling the screen, or folded into a small button (09 §4.1). */
 export type StageMode = 'card' | 'full' | 'hidden';
 
-/** Where the card sits inside the workspace, in pixels from its top-left corner, and how wide it is. */
-export type CardPlace = { x: number; y: number; width: number };
-
 /** What the window remembers about the stage card for one layout size (09 §4.1). */
 export type StageCardMemory = { mode: StageMode; place?: CardPlace };
-
-/** The size of the workspace the card must stay inside. */
-export type AreaSize = { width: number; height: number };
 
 const STAGE_MODES: readonly string[] = ['card', 'full', 'hidden'];
 const MIN_CARD_WIDTH = 240; // 09 §4.1
@@ -49,11 +45,6 @@ export function readStageCardMemory(value: PlainValue | undefined): StageCardMem
 export function storedStageCard(memory: StageCardMemory): PlainObject {
   if (memory.place === undefined) return { mode: memory.mode };
   return { mode: memory.mode, place: { ...memory.place } };
-}
-
-/** The value kept between smallest and biggest; when biggest is below smallest, smallest wins. */
-export function clamp(value: number, smallest: number, biggest: number): number {
-  return Math.min(Math.max(value, smallest), Math.max(smallest, biggest));
 }
 
 /** The card's height for a width: its header and borders, then the stage at its aspect ratio (09 §4.1). */

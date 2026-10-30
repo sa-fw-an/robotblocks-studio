@@ -84,7 +84,7 @@ function PaletteRows({ find }: { find: Find }): ReactNode {
 export function PaletteBar(props: { find: Find; isHideLit: boolean }): ReactNode {
   const { find } = props;
   const hide = (
-    <IconButton icon="hidePalettes" label={find('pictureWords.hidePalettes')} onClick={IGNORE} />
+    <IconButton icon="hide" label={find('pictureWords.hidePalettes')} onClick={IGNORE} />
   );
   return (
     <div className="tour-row">

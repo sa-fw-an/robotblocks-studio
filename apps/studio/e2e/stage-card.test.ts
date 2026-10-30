@@ -75,7 +75,7 @@ test('the resize grip shows diagonal lines, drawn mirrored right to left', async
   await openApp(page);
   const gripLook = () =>
     page
-      .locator('.rbs-stage-resize')
+      .locator('.rbs-card-resize')
       .evaluate((grip) => [
         getComputedStyle(grip, '::after').backgroundImage.startsWith('linear-gradient'),
         getComputedStyle(grip, '::after').scale,

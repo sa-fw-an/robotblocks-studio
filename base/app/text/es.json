@@ -88,10 +88,12 @@
   "window": {
     "languageName": "Español",
     "direction": "ltr",
-    "palettesButton": "Paletas",
     "paletteWidth": "Ancho de la barra de paletas",
-    "hidePalettes": "Ocultar paletas",
-    "showPalettes": "Mostrar paletas",
+    "hidePalettes": "Ocultar las paletas",
+    "showPalettes": "Mostrar las paletas",
+    "popOutPalettes": "Sacar las paletas",
+    "dockPalettes": "Acoplar las paletas en la barra lateral",
+    "paletteMoveHelp": "Las flechas mueven las paletas. Mayús y las flechas cambian su tamaño.",
     "phone": {
       "bar": "Vistas",
       "views": "Zona principal",
@@ -439,6 +441,7 @@
   "editor": {
     "palettes": "Paletas",
     "search": "Buscar bloques",
+    "clearSearch": "Borrar la búsqueda",
     "searchResults": "Resultados de la búsqueda",
     "expandAll": "Expandir todo",
     "collapseAll": "Contraer todo",

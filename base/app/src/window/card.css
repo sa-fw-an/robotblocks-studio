@@ -1,0 +1,103 @@
+/* A card over the workspace, like the stage card or the floating palette bar. Colours come only from the
+   theme's CSS variables (09 §8). */
+
+/* A panel with no shadow in a top corner of the workspace; look.css gives its edge, corners and colour (09 §3.3). */
+.rbs-card {
+  position: absolute;
+  top: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dragging the header moves the card, so the browser must not scroll the page (08 §13.1). */
+.rbs-card-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+  padding-inline: 0.75rem 0.1875rem;
+  border-block-end: 1px solid var(--ui-border);
+  border-start-start-radius: calc(var(--rbs-radius-panel) - 1px);
+  border-start-end-radius: calc(var(--rbs-radius-panel) - 1px);
+  background: var(--rbs-surface-sunken);
+  touch-action: none;
+  user-select: none;
+}
+
+.rbs-card[data-mode='card'] .rbs-card-header {
+  cursor: grab;
+}
+
+/* The same accent icon a tool window's header shows before its name. */
+.rbs-card-header > .rbs-icon {
+  flex: none;
+  color: var(--ui-accent);
+}
+
+.rbs-card-title {
+  margin: 0;
+  padding: 0.25rem;
+  border-radius: var(--rbs-radius-badge);
+  font-size: var(--rbs-text-md);
+  font-weight: var(--rbs-weight-strong);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.rbs-card-header .rbs-tabs {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.rbs-card-buttons {
+  display: flex;
+  margin-inline-start: auto;
+}
+
+/* Only a small mark of the resize corner shows (look.css draws the corner itself, 09 §8.1). */
+.rbs-card-resize::after {
+  --rbs-grip-lines: var(--ui-muted);
+
+  content: '';
+  position: absolute;
+  inset-inline-end: 1px;
+  bottom: 1px;
+  width: 1rem;
+  height: 1rem;
+  border-bottom-right-radius: calc(var(--rbs-radius-panel) - 2px);
+  /* A small corner tab in the card's colour with three lines on it, so it shows on any drawing. */
+  background-image: linear-gradient(
+    135deg,
+    transparent 0 50%,
+    var(--rbs-grip-lines) 50% 57%,
+    var(--ui-panel) 57% 68%,
+    var(--rbs-grip-lines) 68% 75%,
+    var(--ui-panel) 75% 86%,
+    var(--rbs-grip-lines) 86% 93%,
+    var(--ui-panel) 93%
+  );
+}
+
+/* Right to left the grip sits in the bottom-left corner, so it is drawn mirrored (09 §9.5). */
+[dir='rtl'] .rbs-card-resize::after {
+  scale: -1 1;
+}
+
+@media (hover: hover) {
+  .rbs-card-resize:hover::after {
+    --rbs-grip-lines: var(--ui-text);
+  }
+}
+
+/* Hidden, a card folds into its header bar in the workspace corner: its name and a show button (09 §4.1). */
+.rbs-card[data-mode='hidden'] {
+  width: auto;
+  min-width: 0;
+}
+
+.rbs-card[data-mode='hidden'] .rbs-card-header {
+  gap: 0.75rem;
+  border-block-end: none;
+  border-radius: calc(var(--rbs-radius-panel) - 1px);
+}
