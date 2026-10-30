@@ -68,7 +68,7 @@ type SoundState = {
   quiet: Promise<void>;
 };
 
-// v3's volume curve (synthutils.js setVolume): volume 50 plays at the instrument's default volume.
+// The volume curve: volume 50 plays at the instrument's default volume.
 // Volumes come from other plugins' blocks, so they are kept inside 0 to 100 here.
 function toLoudness(volume: number, defaultVolume = MIDDLE_VOLUME): number {
   const kept = Math.min(Math.max(volume, 0), LOUDEST_VOLUME);

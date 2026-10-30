@@ -5,13 +5,10 @@ import { expect, test } from 'vitest';
 import { BUILT_IN_INSTRUMENTS } from '../instruments';
 import type { Recording } from '../services';
 
-// The note each recording sounds at, measured from the file. Most match v3's SAMPLECENTERNO and
-// MULTIPITCH; the ones with a comment don't.
+// The note each recording sounds at, measured from the file.
 const BASE_NOTES: Record<string, string[]> = {
   piano: ['C4'],
-  // v3 says C4.
   harmonium: ['C3'],
-  // v3 says C3.
   celeste: ['C4'],
   violin: ['C5'],
   viola: ['D4'],
@@ -21,24 +18,19 @@ const BASE_NOTES: Record<string, string[]> = {
   'acoustic-guitar': ['C4'],
   'electric-guitar': ['C3'],
   bass: ['C3'],
-  // v3 says C6.
   banjo: ['C5'],
   mandolin: ['A4', 'A5', 'A6'],
   sitar: ['C4'],
   koto: ['C5'],
   dulcimer: ['C4'],
   flute: ['F#5'],
-  // v3 says C4.
   clarinet: ['G4'],
   saxophone: ['C5'],
   oboe: ['C4'],
   bassoon: ['D4'],
-  // v3 says C3.
   trumpet: ['C4'],
   trombone: ['C3'],
-  // v3 says C4.
   tuba: ['C3'],
-  // v3 says C4.
   xylophone: ['C5'],
   vibraphone: ['C5'],
 };
@@ -49,7 +41,7 @@ function recordingsOf(name: string): Recording[] {
   return source?.kind === 'sample' ? source.recordings : [];
 }
 
-test("all 26 of v3's sampled instruments play recordings, at the notes the recordings sound", () => {
+test('all 26 sampled instruments play recordings, at the notes the recordings sound', () => {
   for (const [name, notes] of Object.entries(BASE_NOTES)) {
     expect(recordingsOf(name).map((recording) => recording.note)).toEqual(notes);
   }

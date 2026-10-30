@@ -72,7 +72,7 @@ test('a closed microphone reads silence', () => {
   expect(mic.read()).toEqual({ loudness: 0, hz: 0, sureness: 0 });
 });
 
-test('loudness is the wave’s root mean square times 100, as in v3', async () => {
+test('loudness is the wave’s root mean square times 100', async () => {
   const { mic } = await openedMic({ level: 0.25 });
 
   expect(mic.read().loudness).toBe(25);

@@ -12,7 +12,7 @@ async function toClip(chunks: Blob[], mimeType: string): Promise<RecordedClip> {
   return { bytes, type: type === '' ? FALLBACK_TYPE : type };
 }
 
-/** Records the stream with the browser's own MediaRecorder, as v3's sampler records the microphone. */
+/** Records the stream with the browser's own MediaRecorder. */
 export function startBrowserRecorder(stream: MediaStream): ClipRecorder {
   const recorder = new MediaRecorder(stream);
   const chunks: Blob[] = [];

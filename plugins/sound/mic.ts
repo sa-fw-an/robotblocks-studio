@@ -51,7 +51,7 @@ export const browserMicDevices: MicDevices = {
   },
 };
 
-// Loudness is the wave's root mean square, times 100, as v3's loudness block worked it out.
+// Loudness is the wave's root mean square, times 100.
 function readLoudness(input: MicInput): number {
   const wave = new Float32Array(SAMPLE_COUNT);
   input.readWave(wave);
@@ -59,7 +59,7 @@ function readLoudness(input: MicInput): number {
   return Math.min(LOUDEST, Math.round(Math.sqrt(sum / SAMPLE_COUNT) * LOUDEST));
 }
 
-// The pitch is the loudest frequency, as in v3's pitch block; sureness is its share of all the sound.
+// The pitch is the loudest frequency; sureness is its share of all the sound.
 function readPitch(input: MicInput): { hz: number; sureness: number } {
   const spectrum = new Float32Array(SAMPLE_COUNT / 2);
   input.readSpectrum(spectrum);

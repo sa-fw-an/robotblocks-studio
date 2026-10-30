@@ -79,7 +79,7 @@ test('a recorded note plays twice as fast to sound an octave up, and stops when 
   expect(voice.silentAt).toBeCloseTo(1.6);
 });
 
-test("a recorded note fades out over 0.1 s on an exponential curve, as v3's sampler does", () => {
+test('a recorded note fades out over 0.1 s on an exponential curve', () => {
   startSampleVoice(NOTE, RECORDING, OUTPUT);
 
   expect(heard.calls).toContainEqual(
@@ -104,7 +104,7 @@ test('a gliding recorded note slides its speed from the pitch it starts at', () 
   );
 });
 
-test('vibrato on a recording is a vibrato effect, as in v3', () => {
+test('vibrato on a recording is a vibrato effect', () => {
   startSampleVoice({ ...NOTE, vibrato: { depth: 20, rateHz: 5 } }, RECORDING, OUTPUT);
 
   expect(heard.calls).toEqual(
