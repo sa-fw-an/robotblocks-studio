@@ -59,7 +59,7 @@ type ModePickerProps = {
   load: (mode: NamedMode) => void;
 };
 
-// v3's mode list: picking a mode sets the wheel to it, as one change Undo takes back.
+// The mode list: picking a mode sets the wheel to it, as one change Undo takes back.
 function ModePicker({ api, modes, modeName, load }: ModePickerProps): ReactNode {
   return (
     <label className="rbs-tool-row">
