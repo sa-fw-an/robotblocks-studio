@@ -5,7 +5,7 @@ import type { Stair } from './stairs';
 import { nearestPitch } from './stair-pitch';
 import { readSetupStairs } from './stairs';
 
-// v3 saves hertz with two decimals, as its stairs show them.
+// Hertz are saved with two decimals, as the stairs show them.
 const HUNDREDTHS = 100;
 const SECONDS_PER_MINUTE = 60;
 
@@ -21,7 +21,7 @@ export function beatSeconds(api: PluginApi): number {
   return SECONDS_PER_MINUTE / api.services.get<MusicTempoService>('music.tempo').projectTempo();
 }
 
-// v3 writes a pitch block when the stair is a pitch of the scale, else a hertz block (pitchstaircase.js _save).
+// A stair that is a pitch of the scale is saved as a pitch block, else as a hertz block.
 function stairBlock(stair: Stair): NewBlock {
   const pitch = nearestPitch(stair.hz);
   if (pitch.cents === 0) {
@@ -30,7 +30,7 @@ function stairBlock(stair: Stair): NewBlock {
   return { name: 'music.hertz', slots: { hz: Math.round(stair.hz * HUNDREDTHS) / HUNDREDTHS } };
 }
 
-/** Writes v3's "stair" action, holding a pitch or hertz block for each stair, highest first, in one edit step (05 §4.3). */
+/** Writes the "stair" action, holding a pitch or hertz block for each stair, highest first, in one edit step (05 §4.3). */
 export function saveStairs(api: PluginApi, stairs: readonly Stair[]): void {
   const tools = api.services.get<ToolsService>('tools');
   const word = api.text.find('actionName');

@@ -1,7 +1,7 @@
 /** A pitch as the `music.pitch` slot saves it, like `{ name: 'sol', octave: 4 }` (11 §9). */
 export type Pitch = { name: string; octave: number };
 
-// Equal temperament with A4 at 440 Hz, as music.pitches previews and v3's frequencyToPitch uses (07 §8).
+// Equal temperament with A4 at 440 Hz, as music.pitches previews (07 §8).
 const A4_HZ = 440;
 const A4_SEMITONES_ABOVE_C0 = 57;
 const SEMITONES_PER_OCTAVE = 12;

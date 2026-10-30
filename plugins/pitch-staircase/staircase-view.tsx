@@ -13,7 +13,7 @@ const LIST_STYLE: CSSProperties = {
   listStyle: 'none',
 };
 
-/** The Pitch Staircase: stairs of frequencies made by ratios, to hear and save as an action (v3 pitchstaircase.js). */
+/** The Pitch Staircase: stairs of frequencies made by ratios, to hear and save as an action. */
 export function StaircaseView(props: ToolProps): ReactNode {
   const { api, toolWindow } = props;
   const staircase = useStaircase(props);
