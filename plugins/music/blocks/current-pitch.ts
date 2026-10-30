@@ -7,5 +7,9 @@ export default defineBlock({
   palette: 'pitch',
   shape: 'value',
   gives: 'music.pitch',
-  run: (ctx) => ctx.memory(musicMemory).lastPitch ?? FIRST_PITCH,
+  // Inside a note it is that note's first pitch once one is added: v3 draws a note's drawing as the note plays.
+  run(ctx) {
+    const thread = ctx.memory(musicMemory);
+    return thread.building?.firstPitch ?? thread.lastPitch ?? FIRST_PITCH;
+  },
 });
