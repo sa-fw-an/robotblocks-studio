@@ -55,10 +55,14 @@ tool starts with. Without one it shows equal temperament from C4.
 - **Equal divisions** (custom only, v3's equal edit): from one step to another, the steps between
   are replaced by the number of divisions in equal steps of cents. The step after the last is the
   octave. From a step to itself makes a fresh equal temperament of that many steps, dividing the
-  octave the custom temperament repeats at. At most 57
-  divisions, as in v3. One edit step.
-- Not built from v3: its other edit modes (a ratio repeated, dragging on the circle, octave
-  space), `.json` files, and more than one custom temperament.
+  octave the custom temperament repeats at. At most 57 divisions, as in v3. One edit step.
+- **Octave space** (custom only, v3's octave space edit): type a new ratio for the custom
+  temperament to repeat at, like `3/1`, and press **Change octave**. Each step keeps its share of
+  the octave in cents, so a step halfway up stays halfway up. The ratio must be above 1/1. One
+  edit step sets the steps and music's `custom-octave` setting. Rewritten from v3's
+  `octaveSpaceEdit`.
+- Not built from v3: its other edit modes (a ratio repeated, dragging on the circle), `.json`
+  files, and more than one custom temperament.
 
 ## Needs
 

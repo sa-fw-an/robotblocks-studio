@@ -4,6 +4,7 @@ import type { CustomTemperament, MusicTuningService } from '../music/services';
 import {
   withCents,
   withEqualDivisions,
+  withOctave,
   withRatio,
   withStepAdded,
   withoutStep,
@@ -68,6 +69,10 @@ export function useCustomEdits({ api, steps, octave, pickedStep, pick }: EditsSe
     },
     divideEqually: (division: EqualDivision) => {
       if (save(withEqualDivisions(ratios, stepCents, division), 'divideEqually')) pick(undefined);
+    },
+    changeOctave: (changed: TemperamentStep) => {
+      const stretched = withOctave(ratios, stepCents, changed.cents);
+      saveAt(stretched, changed.ratioText, 'changeOctave');
     },
     loadScala: (loaded: CustomTemperament) => saveAt(loaded.ratios, loaded.octave, 'loadScala'),
   };

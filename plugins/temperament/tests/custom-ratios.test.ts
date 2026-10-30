@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { withEqualDivisions, withStepAdded, writeRatio } from '../custom-ratios';
+import { withEqualDivisions, withOctave, withStepAdded, writeRatio } from '../custom-ratios';
 
 const OCTAVE_CENTS = 1200;
 // A tritave, 3/1, in cents.
@@ -78,4 +78,10 @@ test('with a custom octave of 3/1, a fresh equal division divides 3/1 into equal
 
   expect(divided).toHaveLength(13);
   expect(divided[1]).toBe(writeRatio(3 ** (1 / 13)));
+});
+
+test('a new octave keeps each step at its share of the octave, as v3 octave space does', () => {
+  const stretched = withOctave(['1/1', '3/2'], inOctave([0, 1200 * Math.log2(1.5)]), TRITAVE_CENTS);
+
+  expect(stretched).toEqual(['1/1', writeRatio(3 ** Math.log2(1.5))]);
 });

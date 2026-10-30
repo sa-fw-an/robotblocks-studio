@@ -54,8 +54,8 @@ function centsOf(ratio: number): number {
   return CENTS_PER_OCTAVE * Math.log2(ratio);
 }
 
-// Written ratios are checked by music when they are saved, so a word that doesn't read is never shown.
-function writtenStep(text: string): TemperamentStep {
+/** A step from a ratio as people write it, like `3/2` or `1.5`; one that can't be read is 1/1. Music checks what is saved. */
+export function writtenStep(text: string): TemperamentStep {
   const fraction = readFraction(text);
   const ratio = fraction === undefined ? 1 : fractionToNumber(fraction);
   return { ratio, ratioText: text, cents: centsOf(ratio) };

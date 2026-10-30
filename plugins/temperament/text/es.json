@@ -49,6 +49,7 @@
     "addStep": "Añadir un paso al temperamento personalizado",
     "removeStep": "Quitar un paso del temperamento personalizado",
     "divideEqually": "Dividir el temperamento personalizado en pasos iguales",
+    "changeOctave": "Cambiar la octava del temperamento personalizado",
     "loadScala": "Cargar un archivo .scl en el temperamento personalizado"
   },
   "loadScala": "Cargar un archivo .scl",
@@ -58,6 +59,8 @@
   "toStep": "al paso",
   "divisions": "Divisiones",
   "divide": "Dividir",
+  "octaveSpace": "Espacio de octava",
+  "changeOctave": "Cambiar octava",
   "scalaProblems": {
     "empty": "Ese archivo .scl está vacío: no tiene descripción ni número de alturas.",
     "badCount": "Ese archivo .scl no tiene un número de alturas, de 1 a 500, después de su descripción.",

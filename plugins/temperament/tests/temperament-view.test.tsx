@@ -221,3 +221,33 @@ test('Edit as custom from a 2/1 temperament sets the custom octave back to 2/1',
   expect(record.octave).toBe('2/1');
   expect(record.applied).toHaveLength(1);
 });
+
+test('Octave space stretches the custom steps to a new octave, in one edit step', async () => {
+  const record = await showTemperament(undefined, ['1/1', '9/8', '5/4']);
+  choose('custom');
+
+  fireEvent.change(screen.getByRole('textbox', { name: 'Octave space' }), {
+    target: { value: '3/1' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Change octave' }));
+
+  expect(record.applied.map((step) => step.label)).toEqual(['temperament.steps.changeOctave']);
+  expect(record.octave).toBe('3/1');
+  const stretched = [9 / 8, 5 / 4].map((ratio) =>
+    String(Number((3 ** Math.log2(ratio)).toFixed(6))),
+  );
+  expect(record.custom).toEqual(['1/1', ...stretched]);
+  expect(screen.getByRole('textbox', { name: 'Octave space' })).toHaveProperty('value', '3/1');
+});
+
+test('Octave space only takes a ratio above 1/1, and only for the custom temperament', async () => {
+  await showTemperament();
+  expect(screen.queryByRole('textbox', { name: 'Octave space' })).toBeNull();
+  choose('custom');
+
+  fireEvent.change(screen.getByRole('textbox', { name: 'Octave space' }), {
+    target: { value: '1/2' },
+  });
+
+  expect(screen.getByRole('button', { name: 'Change octave' })).toHaveProperty('disabled', true);
+});

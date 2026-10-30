@@ -4,6 +4,7 @@ import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import type { MusicPitchesService, MusicTuningService } from '../music/services';
 import { BASE_NAMES, baseHertz } from './base-pitch';
 import { EqualDivisionForm } from './equal-division-form';
+import { OctaveForm } from './octave-form';
 import { playHertz } from './play-steps';
 import { makeTemperamentBlock, readSetupTemperament } from './temperament-blocks';
 import type { TemperamentChoice } from './temperament-blocks';
@@ -138,7 +139,15 @@ function CustomButtons(props: CustomButtonsProps & { shown: ShownTemperament }):
         {isCustom ? <AddAndRemoveButtons {...props} /> : <EditAsCustomButton {...props} />}
       </div>
       {isCustom && (
-        <EqualDivisionForm api={api} stepCount={shown.steps.length} divide={edit.divideEqually} />
+        <>
+          <EqualDivisionForm api={api} stepCount={shown.steps.length} divide={edit.divideEqually} />
+          <OctaveForm
+            key={shown.octave.ratioText}
+            api={api}
+            octave={shown.octave}
+            changeOctave={edit.changeOctave}
+          />
+        </>
       )}
       <p role="alert">{edit.isRefused ? api.text.find('refused') : ''}</p>
     </>
