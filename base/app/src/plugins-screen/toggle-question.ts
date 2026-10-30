@@ -59,3 +59,10 @@ export function askBeforeTurningOff(
   }
   return lines.length === 0 ? undefined : { lines, plugins, isTurningOn: false };
 }
+
+/** Asks first when turning every plugin off turns off one the open project uses, else gives undefined (03 §11.1). */
+export function askBeforeTurningAllOff(state: PluginState): ToggleQuestion | undefined {
+  const plugins = [...state.on];
+  if (!plugins.some((name) => state.usedByProject.includes(name))) return undefined;
+  return { lines: [state.findText('plugins.placeholders')], plugins, isTurningOn: false };
+}
