@@ -156,3 +156,63 @@ test('Tap counts in four hits, then splits the piece where the taps fell', async
     'snare, piece 3, 1/2',
   ]);
 });
+
+function showCircle(): void {
+  fireEvent.click(screen.getByRole('button', { name: 'Circle view' }));
+}
+
+test('Circle view shows each ruler as a ring of arcs in place of the rows, and turns back', async () => {
+  await showRhythmMaker();
+
+  showCircle();
+  expect(screen.getByRole('group', { name: /^Rulers as rings/ })).toBeTruthy();
+  expect(screen.queryByRole('list', { name: 'Rulers' })).toBeNull();
+  expect(pieceNames()).toEqual(['snare, piece 1, 1']);
+  showCircle();
+
+  expect(screen.getByRole('list', { name: 'Rulers' })).toBeTruthy();
+});
+
+test('in the circle a click on an arc splits that ruler, and Join joins it, the same as the rows', async () => {
+  await showRhythmMaker();
+  showCircle();
+
+  fireEvent.click(piece('snare, piece 1, 1'));
+  expect(pieceNames()).toEqual(['snare, piece 1, 1/2', 'snare, piece 2, 1/2']);
+  fireEvent.click(screen.getByRole('radio', { name: 'Join' }));
+  fireEvent.click(piece('snare, piece 1, 1/2'));
+  expect(pieceNames()).toEqual(['snare, piece 1, 1']);
+  fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+  showCircle();
+
+  expect(pieceNames()).toEqual(['snare, piece 1, 1/2', 'snare, piece 2, 1/2']);
+});
+
+test('in the circle every arc is a Tab stop, and Enter or Space presses it', async () => {
+  await showRhythmMaker();
+  showCircle();
+  expect(piece('snare, piece 1, 1').tabIndex).toBe(0);
+
+  fireEvent.keyDown(piece('snare, piece 1, 1'), { key: 'Enter' });
+  fireEvent.keyDown(piece('snare, piece 2, 1/2'), { key: ' ' });
+
+  expect(pieceNames()).toEqual([
+    'snare, piece 1, 1/2',
+    'snare, piece 2, 1/4',
+    'snare, piece 3, 1/4',
+  ]);
+});
+
+test('in the circle the arc that sounds is lit while Play all plays', async () => {
+  await showRhythmMaker();
+  showCircle();
+  vi.useFakeTimers();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play all' }));
+  act(() => {
+    vi.advanceTimersByTime(10);
+  });
+
+  expect(piece('snare, piece 1, 1').getAttribute('data-state')).toBe('playing');
+  expect(screen.getByRole('button', { name: 'Stop snare' })).toBeTruthy();
+});

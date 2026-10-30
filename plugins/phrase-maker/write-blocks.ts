@@ -11,7 +11,8 @@ const FIRST_PLACE = { x: 40, y: 40 };
 
 type NewBlock = { id: BlockId; block: ProjectBlock };
 
-function makeIdMaker(project: Project): () => BlockId {
+/** Gives a new block id each time it is called, one the project doesn't use yet. */
+export function makeIdMaker(project: Project): () => BlockId {
   let number = 0;
   return () => {
     number += 1;
@@ -32,7 +33,8 @@ function withMouth(block: ProjectBlock, first: NewBlock | undefined): ProjectBlo
   return first === undefined ? block : { ...block, inside: { do: first.id } };
 }
 
-function rowBlock(row: GridRow): ProjectBlock {
+/** The block that makes this row: a pitch, hertz, drum or turtle block. */
+export function rowBlock(row: GridRow): ProjectBlock {
   if (row.kind === 'pitch') return { name: 'music.pitch', slots: { pitch: row.pitch } };
   if (row.kind === 'hertz') return { name: 'music.hertz', slots: { hz: row.hertz } };
   if (row.kind === 'drum') return { name: 'drums.play-drum', slots: { drum: row.drum } };

@@ -21,12 +21,16 @@ function pieceWidth(cell: RulerCell): number {
   return Math.max(NARROWEST_PIECE_PX, fractionToNumber(cell.value) * WHOLE_NOTE_WIDTH_PX);
 }
 
-function pieceState(props: RulerRowProps, piece: number): string | undefined {
-  const { tapping } = props;
-  if (tapping?.ruler === props.index && tapping.piece === piece) {
+/** What a piece of ruler `index` shows now: playing, counting in, listening for taps, or nothing. */
+export function pieceState(
+  shown: Pick<RulerRowProps, 'index' | 'litPiece' | 'tapping'>,
+  piece: number,
+): string | undefined {
+  const { tapping } = shown;
+  if (tapping?.ruler === shown.index && tapping.piece === piece) {
     return tapping.isListening ? 'listening' : 'counting';
   }
-  return props.litPiece === piece ? 'playing' : undefined;
+  return shown.litPiece === piece ? 'playing' : undefined;
 }
 
 /** One ruler: its play button and drum, then its pieces, each a button that splits, joins, rests or taps. */

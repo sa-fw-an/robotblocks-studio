@@ -9,7 +9,10 @@ import type { Grid } from '../grid';
 import { playRow, secondsOf } from '../playback';
 import type { Voice } from '../playback';
 import { readSetup } from '../read-setup';
+import type { OptionalPlugins } from '../read-setup';
 import { makeSaveStep, placeBeside } from '../write-blocks';
+import { makeRowsStep } from '../write-rows';
+import type { RowsEdit } from '../write-rows';
 import type { Selection } from './grid-columns';
 import { usePreview } from './use-preview';
 
@@ -20,6 +23,16 @@ function listDrums(sound: SoundService): string[] {
     .listInstruments()
     .filter((name) => name.startsWith(prefix))
     .map((name) => name.slice(prefix.length));
+}
+
+// The turtle is an optional need too: its drawing rows come only when its service is there.
+function findOptional(api: PluginApi, sound: SoundService) {
+  const drums = listDrums(sound);
+  return {
+    drums,
+    hasDrums: drums.length > 0,
+    hasTurtle: api.services.find('turtle') !== undefined,
+  };
 }
 
 type Sounds = { voice: Voice; tempo: MusicTempoService };
@@ -40,10 +53,42 @@ function saveGrid(api: PluginApi, grid: Grid, openedFrom: BlockId | undefined): 
   api.announce('tool.saved');
 }
 
+// Adding, changing, removing or sorting rows also changes the tool block's mouth, as in v3.
+// The tool block may have been deleted while the window was open; then the rows stay in the tool.
+function writeRows(api: PluginApi, grid: Grid, edit: RowsEdit): void {
+  const project = api.program.read();
+  if (project.blocks[edit.toolBlock] === undefined) return;
+  const label = `phrase-maker.steps.${edit.label}`;
+  api.program.apply(makeRowsStep(project, grid.rows, { ...edit, label }));
+}
+
 function exportGrid(api: PluginApi, grid: Grid): void {
   const words = (key: string) => api.text.find(`tool.${key}`);
   const page = gridAsHtml(grid, api.text.find('title'), words);
   downloadFile(`${api.text.find('tool.fileName')}.html`, page, 'text/html');
+}
+
+type GridSetup = { api: PluginApi; toolWindow: ToolWindow; optional: OptionalPlugins };
+
+// The grid and the picked row or column. `change` changes them in the tool; `changeRows` also writes the rows.
+function useGridState({ api, toolWindow, optional }: GridSetup, stopPreview: () => void) {
+  const { openedFrom } = toolWindow;
+  const [grid, setGrid] = useState(() => readSetup(api.program.read(), openedFrom, optional));
+  const [selection, setSelection] = useState<Selection>(undefined);
+  // Told from the click itself, not an effect: the App hands over a new toolWindow each time it draws.
+  const change = (next: Grid, nextSelection: Selection = selection) => {
+    stopPreview();
+    setGrid(next);
+    setSelection(nextSelection);
+    toolWindow.setUnsavedWork(true);
+  };
+  const changeRows = (next: Grid, label: string, nextSelection: Selection = selection) => {
+    change(next, nextSelection);
+    if (openedFrom !== undefined) {
+      writeRows(api, next, { toolBlock: openedFrom, plugins: optional, label });
+    }
+  };
+  return { grid, selection, setSelection, change, changeRows };
 }
 
 /** The Phrase Maker's state and actions: the grid, the picked row or column, the preview, saving and export. */
@@ -51,39 +96,21 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const sound = api.services.get<SoundService>('sound');
   const tempo = api.services.get<MusicTempoService>('music.tempo');
   const voice = { sound, pitches: api.services.get<MusicPitchesService>('music.pitches') };
-  const { openedFrom } = toolWindow;
-  // The turtle is an optional need too: its drawing rows come only when its service is there.
-  const optional = {
-    drums: listDrums(sound),
-    hasTurtle: api.services.find('turtle') !== undefined,
-  };
-  const [grid, setGrid] = useState(() =>
-    readSetup(api.program.read(), openedFrom, {
-      hasDrums: optional.drums.length > 0,
-      hasTurtle: optional.hasTurtle,
-    }),
-  );
-  const [selection, setSelection] = useState<Selection>(undefined);
+  const optional = findOptional(api, sound);
   const preview = usePreview(voice, tempo);
-
-  // Told from the click itself, not an effect: the App hands over a new toolWindow each time it draws.
-  const change = (next: Grid, nextSelection: Selection = selection) => {
-    preview.stop();
-    setGrid(next);
-    setSelection(nextSelection);
-    toolWindow.setUnsavedWork(true);
-  };
+  const state = useGridState({ api, toolWindow, optional }, preview.stop);
+  const { grid, change } = state;
   const toggle = (column: number, row: number) => {
     const next = toggleCell(grid, column, row);
     playIfMarked({ voice, tempo }, next, column, row);
     change(next);
   };
   const save = () => {
-    saveGrid(api, grid, openedFrom);
+    saveGrid(api, grid, toolWindow.openedFrom);
     toolWindow.setUnsavedWork(false);
   };
   const exportPage = () => {
     exportGrid(api, grid);
   };
-  return { grid, optional, selection, setSelection, preview, change, toggle, save, exportPage };
+  return { ...state, optional, preview, toggle, save, exportPage };
 }
