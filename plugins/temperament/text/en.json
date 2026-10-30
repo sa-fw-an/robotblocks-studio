@@ -47,6 +47,18 @@
     "copyToCustom": "Copy to the custom temperament",
     "changeStep": "Change a step of the custom temperament",
     "addStep": "Add a step to the custom temperament",
-    "removeStep": "Remove a step from the custom temperament"
+    "removeStep": "Remove a step from the custom temperament",
+    "loadScala": "Load a .scl file into the custom temperament"
+  },
+  "loadScala": "Load a .scl file",
+  "saveScala": "Save as .scl file",
+  "scalaProblems": {
+    "empty": "That .scl file is empty: it has no description or count of pitches.",
+    "badCount": "That .scl file has no count of pitches, from 1 to 500, after its description.",
+    "wrongCount": "That .scl file says it has {expected} pitches, but it has {found}.",
+    "badPitch": "That .scl file has a line that is not a pitch: “{line}”. A pitch is cents like 701.955, or a ratio like 3/2.",
+    "notRising": "The pitches in that .scl file must each be higher than the one before.",
+    "notOctave": "That .scl file repeats at a ratio other than the octave, 2/1. Only octave scales can be loaded.",
+    "unreadable": "That file could not be read."
   }
 }

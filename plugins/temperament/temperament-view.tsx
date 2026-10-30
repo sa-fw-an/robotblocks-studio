@@ -7,8 +7,10 @@ import { playHertz } from './play-steps';
 import { makeTemperamentBlock, readSetupTemperament } from './temperament-blocks';
 import type { TemperamentChoice } from './temperament-blocks';
 import { useProjectChanges } from './project-changes';
+import { ScalaButtons } from './scala-buttons';
 import { TemperamentCircle } from './temperament-circle';
 import { CUSTOM_TEMPERAMENT, TEMPERAMENT_NAMES, stepsOf } from './temperament-steps';
+import type { TemperamentStep } from './temperament-steps';
 import { TemperamentTable } from './temperament-table';
 import { useCustomEdits } from './use-custom-edits';
 import type { CustomEdits } from './use-custom-edits';
@@ -117,14 +119,24 @@ function AddAndRemoveButtons({ api, pickedStep, edit }: CustomButtonsProps): Rea
   );
 }
 
-function CustomButtons(props: CustomButtonsProps): ReactNode {
-  const isCustom = props.choice.name === CUSTOM_TEMPERAMENT;
+function CustomButtons(props: CustomButtonsProps & { steps: TemperamentStep[] }): ReactNode {
+  const { api, choice, change, steps, edit } = props;
+  const isCustom = choice.name === CUSTOM_TEMPERAMENT;
   return (
     <>
+      <ScalaButtons
+        api={api}
+        name={choice.name}
+        steps={steps}
+        loadRatios={edit.loadRatios}
+        showCustom={() => {
+          change({ ...choice, name: CUSTOM_TEMPERAMENT });
+        }}
+      />
       <div className="rbs-tool-row">
         {isCustom ? <AddAndRemoveButtons {...props} /> : <EditAsCustomButton {...props} />}
       </div>
-      <p role="alert">{props.edit.isRefused ? props.api.text.find('refused') : ''}</p>
+      <p role="alert">{edit.isRefused ? api.text.find('refused') : ''}</p>
     </>
   );
 }
@@ -158,7 +170,7 @@ export function TemperamentView({ api, toolWindow }: ToolProps): ReactNode {
     <div className="rbs-tool-stack">
       <ChoiceBoxes {...choiceProps} />
       <TemperamentButtons api={api} choice={choice} player={player} />
-      <CustomButtons {...choiceProps} pickedStep={pickedStep} edit={edit} />
+      <CustomButtons {...choiceProps} pickedStep={pickedStep} edit={edit} steps={steps} />
       <TemperamentCircle
         steps={steps}
         pickedStep={shownStep}

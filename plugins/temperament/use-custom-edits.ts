@@ -53,6 +53,7 @@ export function useCustomEdits({ api, steps, pickedStep, pick }: EditsSetup) {
     removeStep: (step: number) => {
       if (save(withoutStep(ratios, step), 'removeStep')) pick(undefined);
     },
+    loadRatios: (loaded: readonly string[]) => save(loaded, 'loadScala'),
   };
 }
 
