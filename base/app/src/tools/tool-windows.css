@@ -119,9 +119,16 @@
   color: var(--ui-textOnColor);
 }
 
+/* A tool's main action, like Save, wears the accent colour too (09 §6.4). */
+.rbs-tool-body button.rbs-tool-main {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent);
+  color: var(--ui-textOnColor);
+}
+
 /* Only a real mouse hovers; hovering changes only the border (09 §8.3). */
 @media (hover: hover) {
-  .rbs-tool-body button:not(:disabled, [aria-pressed='true']):hover {
+  .rbs-tool-body button:not(:disabled, [aria-pressed='true'], .rbs-tool-main):hover {
     border-color: var(--rbs-border-strong);
     background: var(--rbs-surface-sunken);
   }
@@ -144,6 +151,29 @@
   padding: 0.25rem 0.5rem;
   border-block-end: 1px solid var(--ui-border);
   text-align: start;
+}
+
+/* A tool's parts in a column, a little apart (09 §6.4). */
+.rbs-tool-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  padding: 0.75rem;
+}
+
+/* A row of a tool's controls that wraps when the window is narrow (09 §6.4). */
+.rbs-tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* A framed part of a tool, like its grid or a group of settings (09 §6.4). */
+.rbs-tool-box {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
 }
 
 .rbs-tool-failed {

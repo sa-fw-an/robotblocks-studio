@@ -29,7 +29,7 @@ export function ModeBar(props: ModeBarProps): ReactNode {
   const groupName = useId();
   const partsId = useId();
   return (
-    <div className="rhythm-maker-modes">
+    <div className="rbs-tool-row">
       <div className="rhythm-maker-choice" role="radiogroup" aria-label={words('mode')}>
         {MODES.map((mode) => (
           <label key={mode}>

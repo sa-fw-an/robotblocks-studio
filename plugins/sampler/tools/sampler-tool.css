@@ -1,16 +1,5 @@
 /* The Sampler tool. Colours come only from the theme's CSS variables (09 §8). */
 
-.sampler-tool {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 0.75rem;
-  overflow: auto;
-  height: 100%;
-  box-sizing: border-box;
-  font-family: var(--rbs-font);
-}
-
 .sampler-tool p {
   margin: 0;
 }
@@ -52,24 +41,14 @@
   color: var(--ui-muted);
 }
 
-.sampler-tool button,
-.sampler-tool select,
-.sampler-tool input[type='text'],
-.sampler-upload {
-  box-sizing: border-box;
-  min-height: 40px;
-  padding-inline: 0.75rem;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  color: var(--ui-text);
-  font: inherit;
-}
-
-/* The file input itself is hidden; its label is the button people press. */
+/* The file input itself is hidden; its label is the button people press, drawn like the tool's buttons (09 §6.4). */
 .sampler-upload {
   display: inline-flex;
   align-items: center;
+  min-height: var(--rbs-touch);
+  padding: 0 0.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
   cursor: pointer;
 }
 
@@ -80,17 +59,14 @@
   opacity: 0;
 }
 
-.sampler-tool button:hover,
-.sampler-upload:hover {
-  border-color: var(--ui-accent);
+@media (hover: hover) {
+  .sampler-upload:hover {
+    border-color: var(--rbs-border-strong);
+    background: var(--rbs-surface-sunken);
+  }
 }
 
-.sampler-tool button:disabled {
-  color: var(--ui-muted);
-}
-
-.sampler-tool :focus-visible,
 .sampler-upload:focus-within {
-  outline: 2px solid var(--ui-focus);
-  outline-offset: 2px;
+  outline: var(--rbs-focus-outline);
+  outline-offset: 1px;
 }
