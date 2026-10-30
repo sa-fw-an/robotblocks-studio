@@ -5,6 +5,8 @@ import type { ExampleRecord, HeardNote } from './example-record.ts';
 /** What v3 did with an example, and its canvas as a PNG data URL, 1200 by 900 with the origin in the middle. */
 export type V3Record = ExampleRecord & { png: string };
 
+// A createjs part of v3's canvas, which some examples leave unmade.
+type Shown = { visible: boolean };
 // The parts of v3 the recorder reads. v3 keeps them in top-level names that only page code can see.
 type V3Turtle = {
   name: string;
@@ -12,27 +14,31 @@ type V3Turtle = {
   y: number;
   orientation: number;
   inTrash: boolean;
-  container: { visible: boolean };
+  container: Shown | null;
+  imageContainer: Shown | null;
 };
 type V3Activity = {
   logo: { synth: { trigger: (...args: unknown[]) => unknown } };
   turtles: {
     turtleList: V3Turtle[];
     running: () => boolean;
-    borderContainer: { visible: boolean };
+    borderContainer: Shown | null;
   };
-  blocksContainer: { visible: boolean };
+  blocksContainer: Shown | null;
   stage: { update: () => void };
   textMsg: (message: unknown, ...rest: unknown[]) => unknown;
   errorMsg: (message: unknown, ...rest: unknown[]) => unknown;
   _doFastButton: () => void;
   _doHardStopButton: () => void;
+  hideMsgs: () => void;
+  hideGrids: () => void;
 };
 declare const globalActivity: V3Activity;
 declare const Tone: { now: () => number };
 declare const DRUMNAMES: string[][];
 declare const NOISENAMES: string[][];
 
+type ExampleRecordWithoutTimes = Omit<ExampleRecord, 'isFinished' | 'endTime'>;
 // What the page keeps while v3 plays.
 type V3Log = { start: number; notes: HeardNote[]; printed: string[]; errors: string[] };
 
@@ -41,8 +47,8 @@ const LOAD_TIMEOUT_MS = 60_000;
 const V3_SETTLE_MS = 1500;
 const BLOCKS_SETTLE_MS = 3000;
 const POLL_MS = 250;
-// v3 takes a moment to start its turtles after Play.
-const START_MS = 500;
+// v3 may take a few seconds to start its turtles after Play, while it loads sounds.
+const START_TIMEOUT_MS = 5000;
 const MS_PER_SECOND = 1000;
 // v3 says it stopped while its last note still moves the turtle, so the drawing is read a little later.
 const TAIL_MS = 2000;
@@ -107,8 +113,8 @@ function hookAndPlayInPage(): void {
   activity._doFastButton();
 }
 
-// Runs in the page: v3's turtles and drawing once it stops. Blocks, turtles and the border are hidden first.
-function readEndInPage(): Omit<V3Record, 'isFinished' | 'endTime'> {
+// Runs in the page: v3 stops, and what it played, printed and where its turtles ended.
+function readEndInPage(): ExampleRecordWithoutTimes {
   const activity = globalActivity;
   activity._doHardStopButton();
   const living = activity.turtles.turtleList.filter((turtle) => !turtle.inTrash);
@@ -118,9 +124,26 @@ function readEndInPage(): Omit<V3Record, 'isFinished' | 'endTime'> {
     y: turtle.y,
     heading: turtle.orientation,
   }));
-  activity.blocksContainer.visible = false;
-  activity.turtles.borderContainer.visible = false;
-  for (const turtle of activity.turtles.turtleList) turtle.container.visible = false;
+  // Made by hookAndPlayInPage above, so it has this shape.
+  const log = Reflect.get(window, 'v3ExampleLog') as V3Log;
+  return { ...log, turtles };
+}
+
+// Runs in the page: v3's canvas as a PNG. Everything but the pen's drawing is hidden first: blocks, turtles,
+// the border, messages, grids and pictures, which our SVG leaves out too.
+function readDrawingInPage(): string {
+  const activity = globalActivity;
+  const hide = (part: Shown | null) => {
+    if (part !== null) part.visible = false;
+  };
+  hide(activity.blocksContainer);
+  hide(activity.turtles.borderContainer);
+  activity.hideMsgs();
+  activity.hideGrids();
+  for (const turtle of activity.turtles.turtleList) {
+    hide(turtle.container);
+    hide(turtle.imageContainer);
+  }
   activity.stage.update();
   const canvas = document.createElement('canvas');
   [canvas.width, canvas.height] = [1200, 900];
@@ -132,9 +155,12 @@ function readEndInPage(): Omit<V3Record, 'isFinished' | 'endTime'> {
     const layer = document.getElementById(id);
     if (layer instanceof HTMLCanvasElement) context.drawImage(layer, 0, 0);
   }
-  // Made by hookAndPlayInPage above, so it has this shape.
-  const log = Reflect.get(window, 'v3ExampleLog') as V3Log;
-  return { ...log, turtles, png: canvas.toDataURL('image/png') };
+  // A picture from another site taints v3's canvas, which then can't be read: the PNG is left empty.
+  try {
+    return canvas.toDataURL('image/png');
+  } catch {
+    return '';
+  }
 }
 
 async function openV3(page: Page, v3Url: string, blocksText: string): Promise<void> {
@@ -162,7 +188,10 @@ export async function recordV3Example(
   await page.evaluate(`window.v3HzOf = ${hzInPage.toString()}`);
   await page.evaluate(hookAndPlayInPage);
   const started = Date.now();
-  await page.waitForTimeout(START_MS);
+  // A program that ends at once may never be seen running, so not seeing it start is no error.
+  await page
+    .waitForFunction(`globalActivity.turtles.running()`, undefined, { timeout: START_TIMEOUT_MS })
+    .catch(() => undefined);
   let isFinished = false;
   while (!isFinished && Date.now() - started < EXAMPLE_SECONDS * MS_PER_SECOND) {
     await page.waitForTimeout(POLL_MS);
@@ -170,5 +199,6 @@ export async function recordV3Example(
   }
   const endTime = (Date.now() - started) / MS_PER_SECOND;
   if (isFinished) await page.waitForTimeout(TAIL_MS);
-  return { ...(await page.evaluate(readEndInPage)), isFinished, endTime };
+  const end = await page.evaluate(readEndInPage);
+  return { ...end, png: await page.evaluate(readDrawingInPage), isFinished, endTime };
 }

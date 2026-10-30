@@ -19,9 +19,10 @@ type Pictures = { v3Png: string; oursSvg: string };
 type Painted = { v3Pixels: string; ourPixels: string; sideBySide: string };
 
 // A pixel this far from white counts as drawn; two drawn pixels this far apart are different colours.
-const INK_DISTANCE = 40;
+const INK_DISTANCE = 25;
 const DIFFERENT_DISTANCE = 80;
 const WHITE = 255;
+const SMALL_WIDTH = 300;
 
 // Runs in a blank page. Shrinking to a quarter blurs away a pixel or two of offset and the different
 // ways the two apps smooth their lines.
@@ -65,19 +66,38 @@ function distance(first: Uint8Array, second: Uint8Array | undefined, at: number)
   return Math.hypot(channel(0), channel(1), channel(2));
 }
 
+// Which pixels of the shrunk picture are drawn on.
+function inkOf(pixels: Uint8Array): boolean[] {
+  const ink: boolean[] = [];
+  for (let at = 0; at < pixels.length; at += 4)
+    ink.push(distance(pixels, undefined, at) > INK_DISTANCE);
+  return ink;
+}
+
+// A drawn pixel with drawing on it or next to it in the other picture is the same shape: a thin line
+// may land one pixel over in the other app.
+function isNearInk(ink: boolean[], index: number): boolean {
+  for (const row of [-SMALL_WIDTH, 0, SMALL_WIDTH]) {
+    for (const column of [-1, 0, 1]) if (ink[index + row + column] === true) return true;
+  }
+  return false;
+}
+
 function countPixels(v3: Uint8Array, ours: Uint8Array) {
+  const [v3Ink, ourInk] = [inkOf(v3), inkOf(ours)];
   const counts = { v3Ink: 0, oursInk: 0, union: 0, oneOnly: 0, v3Only: 0, recolored: 0 };
-  for (let at = 0; at < v3.length; at += 4) {
-    const isV3Ink = distance(v3, undefined, at) > INK_DISTANCE;
-    const isOurInk = distance(ours, undefined, at) > INK_DISTANCE;
-    const isBoth = isV3Ink && isOurInk;
+  v3Ink.forEach((isV3Ink, index) => {
+    const isOurInk = ourInk[index] === true;
+    const isV3Only = isV3Ink && !isNearInk(ourInk, index);
+    const isOurOnly = isOurInk && !isNearInk(v3Ink, index);
     counts.v3Ink += Number(isV3Ink);
     counts.oursInk += Number(isOurInk);
     counts.union += Number(isV3Ink || isOurInk);
-    counts.oneOnly += Number(isV3Ink !== isOurInk);
-    counts.v3Only += Number(isV3Ink && !isOurInk);
-    counts.recolored += Number(isBoth && distance(v3, ours, at) > DIFFERENT_DISTANCE);
-  }
+    counts.oneOnly += Number(isV3Only || isOurOnly);
+    counts.v3Only += Number(isV3Only);
+    const isBoth = isV3Ink && isOurInk;
+    counts.recolored += Number(isBoth && distance(v3, ours, index * 4) > DIFFERENT_DISTANCE);
+  });
   return counts;
 }
 

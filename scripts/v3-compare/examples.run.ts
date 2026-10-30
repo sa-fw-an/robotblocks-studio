@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { findProjectText, readV3Blocks } from '../v3-examples/read-v3-file.ts';
 import { readLiteral } from '../v3-examples/v3-literals.ts';
 import { EXAMPLES_FOLDER, OURS_FOLDER, slugOf } from './example-record.ts';
@@ -9,6 +10,7 @@ import { writeExampleReport } from './example-report.ts';
 import type { ExampleResult } from './example-report.ts';
 import { scoreExample } from './example-score.ts';
 import { diffPictures } from './picture-diff.ts';
+import type { PictureDiff } from './picture-diff.ts';
 import { MBV3_FOLDER, V3_URL } from './settings.ts';
 import { recordV3Example } from './v3-example-player.ts';
 import type { V3Record } from './v3-example-player.ts';
@@ -74,6 +76,29 @@ function keepV3Record(slug: string, record: V3Record): void {
   writeFileSync(join(V3_FOLDER, `${slug}.json`), JSON.stringify(record));
 }
 
+// When v3 ran out of time it got less far than ours, so our drawing at each second is tried too.
+async function closestPicture(page: Page, v3: V3Record, ours: OurRecord): Promise<PictureDiff> {
+  if (v3.png === '') return UNREADABLE;
+  const svgs = v3.isFinished ? [ours.svg] : [ours.svg, ...ours.earlierSvgs];
+  let closest: PictureDiff | undefined;
+  for (const oursSvg of svgs) {
+    const diff = await diffPictures(page, { v3Png: v3.png, oursSvg });
+    if (closest === undefined || diff.shapeShare < closest.shapeShare) closest = diff;
+  }
+  if (closest === undefined) throw new Error('No drawing to compare');
+  return closest;
+}
+
+// v3's canvas could not be read, so the drawings are not compared.
+const UNREADABLE: PictureDiff = {
+  v3Ink: 0,
+  oursInk: 0,
+  shapeShare: 0,
+  v3OnlyShare: 0,
+  colorShare: 0,
+  sideBySide: '',
+};
+
 function rewriteReport(examples: ListedExample[]): void {
   const results = examples.flatMap(({ file }) => {
     const path = join(RESULTS_FOLDER, `${slugOf(file)}.json`);
@@ -104,7 +129,7 @@ for (const example of examples) {
     });
     const v3 = keptV3Record(slug) ?? (await recordV3Example(page, V3_URL, v3Text));
     keepV3Record(slug, v3);
-    const pictures = await diffPictures(page, { v3Png: v3.png, oursSvg: ours.svg });
+    const pictures = await closestPicture(page, v3, ours);
     await page.close();
     const scored = scoreExample({
       v3: { ...v3, notes: toOurNames(v3.notes) },

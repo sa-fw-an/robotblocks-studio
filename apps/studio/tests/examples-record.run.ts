@@ -94,7 +94,12 @@ async function recordExample(file: string): Promise<OurRecord> {
   });
   const failures = render.messages.filter((message) => message.name === 'run.blockFailed');
   const stage = base.kernel.apiFor('export-svg').services.get<StagePictureService>('stage.picture');
-  const picture = { ...stage.pictureAfter(render.bookings), background: WHITE };
+  const svgAfter = (seconds: number) => {
+    const bookings = render.bookings.filter((booking) => booking.runTime <= seconds);
+    const picture = { ...stage.pictureAfter(bookings), background: WHITE };
+    return writeSvg(picture, (color) => stage.colorToCss(color));
+  };
+  const seconds = Array.from({ length: EXAMPLE_SECONDS }, (_unused, index) => index + 1);
   return {
     notes: render.bookings.flatMap(toHeard),
     printed: render.messages
@@ -107,7 +112,8 @@ async function recordExample(file: string): Promise<OurRecord> {
     turtles: turtleEnds(render.bookings),
     isFinished: render.endReason === 'finished' || render.endReason === 'error',
     endTime: render.endTime,
-    svg: writeSvg(picture, (color) => stage.colorToCss(color)),
+    svg: svgAfter(Infinity),
+    earlierSvgs: seconds.map(svgAfter),
     placeholders: Object.values(project.blocks)
       .map((block) => block.name)
       .filter((name) => name.startsWith(PLACEHOLDER_PREFIX)),
