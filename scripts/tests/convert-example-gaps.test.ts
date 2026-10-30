@@ -176,7 +176,7 @@ test("v3's white in set colour makes the pen white, and its red block reads the 
   expect(project.blocks.b4).toEqual({ name: 'turtle.pen-red' });
 });
 
-test('an event named after the turtle, in a start stack that names it, becomes a when-I-receive of that name', () => {
+test('an event named after the turtle, in a start stack that names it, becomes a listen for that name', () => {
   const { project, unsupported } = convert([
     START,
     [1, 'setturtlename2', 0, 0, [0, 2, 3]],
@@ -188,10 +188,9 @@ test('an event named after the turtle, in a start stack that names it, becomes a
     [7, ['text', { value: 'clicked' }], 0, 0, [3]],
   ]);
 
-  expect(project.blocks.b3w).toEqual({
-    name: 'logic.when-i-receive',
-    slots: { name: 'drum-click' },
-    inside: { do: 'b3d' },
+  expect(project.blocks.b3).toEqual({
+    name: 'logic.listen',
+    slots: { event: 'drum-click', action: 'clicked' },
   });
   expect(unsupported.size).toBe(0);
 });
