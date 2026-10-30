@@ -1,0 +1,217 @@
+/* The slides' pictures: the window's own parts at their real size, shrunk a little to fit the slide.
+   Most of their look comes from the window's own class names; colours come only from theme variables (09 §8). */
+
+.tour-picture-art {
+  display: grid;
+  place-items: center;
+  zoom: 0.85;
+  font-family: var(--rbs-font);
+  font-size: var(--rbs-text-md);
+}
+
+.tour-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.tour-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  min-width: 17rem;
+}
+
+.tour-column > :last-child {
+  align-self: stretch;
+}
+
+/* The part a slide is about has the accent ring round it. */
+.tour-lit > button,
+.tour-lit-square,
+.tour-run[data-lit='play'] .rbs-play,
+.tour-run[data-lit='stop'] button:has(> .rbs-icon-stop),
+.tour-run[data-lit='step'] button:has(> .rbs-icon-step),
+.tour-run[data-lit='slow'] .rbs-speed {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+.tour-lit-row,
+.rbs-project-actions .tour-lit-row {
+  background: var(--rbs-surface-selected);
+}
+
+.tour-lit-row .rbs-icon {
+  color: var(--ui-accent);
+}
+
+/* A menu, the workspace's buttons and the list sit in the picture, not floating over the window. */
+.tour-menu,
+.tour-workspace-buttons {
+  position: static;
+}
+
+.tour-toolbar-end {
+  display: flex;
+  gap: 0.25rem;
+}
+
+/* The workspace, with its own faint dot grid. */
+.tour-workspace {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 20rem;
+  height: 11rem;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+}
+
+.tour-workspace .rbs-workspace-grid {
+  background-size: 20px 20px;
+}
+
+/* The stage card, the size of a small one, in the stage's own shape. */
+.tour-stage {
+  width: 14rem;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  background: var(--ui-panel);
+}
+
+.tour-stage-view {
+  aspect-ratio: var(--rbs-stage-ratio, 4 / 3);
+  filter: brightness(var(--stage-brightness, 1));
+}
+
+.tour-stage-view svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Lines a program drew, in stage units. */
+.tour-ink {
+  fill: none;
+  stroke: var(--ui-text);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.tour-grid {
+  fill: none;
+  stroke: var(--ui-border);
+  stroke-width: 2;
+}
+
+/* Blocks, drawn like the block editor's: a soft shadow, 2 px outlines and its own font (08 §4.1). */
+/* Words start at the block's left, as the block editor places them; right to left mirrors the whole block. */
+.tour-blocks {
+  overflow: visible;
+  direction: ltr;
+}
+
+.tour-block {
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 1.5px color-mix(in srgb, var(--ui-text) 22%, transparent));
+}
+
+.tour-block-words,
+.tour-value-words {
+  font-family: sans-serif;
+  font-size: 15px;
+  dominant-baseline: central;
+}
+
+.tour-block-words {
+  fill: var(--block-text);
+}
+
+.tour-value-box {
+  fill: var(--ui-panel);
+  stroke-width: 2px;
+}
+
+.tour-value-words {
+  fill: var(--ui-text);
+  text-anchor: middle;
+}
+
+/* Right to left the blocks are mirrored and their words flipped back, as on the workspace (08 §4.3). */
+[dir='rtl'] .tour-blocks {
+  scale: -1 1;
+}
+
+[dir='rtl'] .tour-blocks text {
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: -1 1;
+}
+
+.tour-bigger {
+  zoom: 1.5;
+}
+
+.tour-selection {
+  position: relative;
+  padding: 0.75rem;
+}
+
+.tour-selection .rbs-selection-box {
+  inset: 0;
+}
+
+/* The palette bar, with each palette's tile and name. */
+.tour-palette-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 10rem;
+  padding: 0.5rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  background: var(--ui-panel);
+}
+
+.tour-palette-bar > :first-child {
+  align-self: flex-start;
+}
+
+.tour-palette-row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.5rem;
+  padding-inline: 0.5rem;
+  font-weight: var(--rbs-weight-strong);
+}
+
+.tour-presets {
+  flex-wrap: nowrap;
+  margin: 0;
+}
+
+.tour-presets button {
+  flex-direction: column;
+  align-items: center;
+}
+
+.tour-key {
+  display: grid;
+  place-items: center;
+  min-width: 4rem;
+  height: 3.25rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--ui-border);
+  border-block-end-width: 3px;
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  font-family: var(--rbs-font);
+  font-size: 1.125rem;
+  font-weight: var(--rbs-weight-strong);
+}

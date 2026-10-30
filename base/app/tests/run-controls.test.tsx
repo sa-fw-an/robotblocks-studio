@@ -78,17 +78,34 @@ test('Play with no Start block shows a short hint instead of doing nothing', asy
   });
 });
 
-test('the Slow switch hands the Engine the slow speed, and Normal takes it away', () => {
+test('the Slow switch hands the Engine the slow speed, and pressing it again takes it away', () => {
   const { calls } = showControls();
+  const slow = screen.getByRole('button', { name: 'Slow' });
 
-  fireEvent.click(screen.getByRole('button', { name: 'Slow' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Normal' }));
+  fireEvent.click(slow);
+  fireEvent.click(slow);
 
   expect(calls).toEqual([
     ['setSlow', undefined],
     ['setSlow', 0.5],
     ['setSlow', undefined],
   ]);
+});
+
+test('the Slow switch says whether it is on, and its tip names the speed now', () => {
+  showControls();
+  const slow = screen.getByRole('button', { name: 'Slow' });
+
+  expect([slow.getAttribute('aria-pressed'), slow.dataset.tip]).toEqual(['false', 'Speed: Normal']);
+  fireEvent.click(slow);
+  expect([slow.getAttribute('aria-pressed'), slow.dataset.tip]).toEqual(['true', 'Speed: Slow']);
+});
+
+test('Play is an icon button: its name and tip are its words, which never crowd the tray', () => {
+  showControls();
+  const play = screen.getByRole('button', { name: 'Play' });
+
+  expect([play.dataset.tip, play.textContent]).toEqual(['Play', '']);
 });
 
 test('Step while stopped starts a run held before its first block', async () => {

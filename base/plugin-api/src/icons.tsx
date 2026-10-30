@@ -11,6 +11,9 @@ const ICON_PATHS = {
   settings:
     'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
   close: 'M6 6l12 12M18 6 6 18',
+  // Drawn for left to right; a view mirrors them in right to left.
+  next: 'M9 5l7 7-7 7',
+  previous: 'M15 5l-7 7 7 7',
   menu: 'M4 6h16M4 12h16M4 18h16',
   fullScreen: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
   leaveFullScreen: 'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5',
@@ -36,6 +39,8 @@ const ICON_PATHS = {
   keys: 'M3 5h18v14H3zM8 5v8M13 5v8M18 5v8M8 13v6M13 13v6M18 13v6',
   wheel: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4',
   dial: 'M3 16a9 9 0 1 1 18 0M12 16l4-5',
+  // The same gauge with its needle leaning back: the Slow speed.
+  slowDial: 'M3 16a9 9 0 1 1 18 0M12 16l-4-5',
   wave: 'M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0',
   table: 'M3 5h18v14H3zM3 10h18M3 15h18M9 5v14',
   slider: 'M4 8h16M4 16h16M9 5v6M15 13v6',
@@ -64,6 +69,8 @@ const ICON_PATHS = {
     'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 6',
   code: 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16',
   cursor: 'M5 3l14 7-6 2-2 6z',
+  addImage:
+    'M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h7M4 17l5-5 4 4 2-2 5 5M18 3v6M15 6h6',
   image: 'M3 5h18v14H3zM8.5 10.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM21 15l-5-5-11 9',
   camera: 'M3 7h4l2-3h6l2 3h4v13H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
   // Icons beside words in lists and menus: Settings, the block menu, the trash and the dialogs.

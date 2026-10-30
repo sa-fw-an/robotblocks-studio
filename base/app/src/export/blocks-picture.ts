@@ -1,15 +1,8 @@
+import { BLOCK_FONT_SIZE, PLUG_WIDTH, ROW_HEIGHT, TEXT_PADDING } from '@rbs/plugin-api';
 import type { Project } from '@rbs/plugin-api';
 import type { BlockEditor } from '../editor/block-editor';
 import type { BlockBox, SlotBox, StackLayout } from '../editor/layout-types';
-import {
-  BADGE_FONT_SIZE,
-  BADGE_PADDING,
-  BLOCK_FONT_SIZE,
-  PLUG_WIDTH,
-  ROW_HEIGHT,
-  SLOT_NAME_FONT_SIZE,
-  TEXT_PADDING,
-} from '../editor/geometry';
+import { BADGE_FONT_SIZE, BADGE_PADDING, SLOT_NAME_FONT_SIZE } from '../editor/geometry';
 import { shortText } from '../editor/slot-text';
 import { BLOCK_TEXT_VARIABLE, blockColorVariables, uiColorVariable } from '../themes/theme';
 

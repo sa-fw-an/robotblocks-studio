@@ -1,17 +1,22 @@
-import { isList } from '@rbs/plugin-api';
-import type { BlockId, ProjectBlock, ProjectSlotValue, SlotDefinition } from '@rbs/plugin-api';
-import { pluggedBlockId } from '@rbs/program';
-import { isSlotHidden } from './block-form';
-import type { BlockForm } from './block-form';
 import {
   BLOCK_FONT_SIZE,
+  drawOutline,
+  isList,
   MIN_VALUE_BOX_WIDTH,
   PLUG_WIDTH,
   ROW_HEIGHT,
   TEXT_PADDING,
-} from './geometry';
-import { drawOutline } from './outline';
-import type { SocketKind } from './outline';
+} from '@rbs/plugin-api';
+import type {
+  BlockId,
+  ProjectBlock,
+  ProjectSlotValue,
+  SlotDefinition,
+  SocketKind,
+} from '@rbs/plugin-api';
+import { pluggedBlockId } from '@rbs/program';
+import { isSlotHidden } from './block-form';
+import type { BlockForm } from './block-form';
 import { slotItems } from './project-places';
 import { shortText, slotValueText } from './slot-text';
 import type { LayoutParts, SlotBox } from './layout-types';

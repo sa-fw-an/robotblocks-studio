@@ -34,8 +34,11 @@ function MetronomeBall({
       <rect
         width={TRACK_WIDTH}
         height={TRACK_HEIGHT}
-        rx={8}
-        style={{ fill: 'var(--ui-bg)', stroke: 'var(--ui-border)' }}
+        style={{
+          fill: 'var(--ui-bg)',
+          stroke: 'var(--ui-border)',
+          rx: 'var(--rbs-radius-control)',
+        }}
       />
       <circle cx={x} cy={TRACK_HEIGHT / 2} r={BALL_RADIUS} style={{ fill: 'var(--ui-accent)' }} />
     </svg>

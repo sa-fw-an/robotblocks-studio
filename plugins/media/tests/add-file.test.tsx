@@ -66,3 +66,11 @@ test('the toolbar button is an icon with a tip, so its long words never crowd th
   expect(button.dataset.tip).toBe('media.add-file.label');
   expect(button.textContent).toBe('');
 });
+
+test("the toolbar button draws the window's own add-picture icon", async () => {
+  const world = await startMedia();
+  render(<AddFileButton api={world.api} />);
+  const button = screen.getByRole('button', { name: 'media.add-file.label' });
+
+  expect(button.querySelector('svg')?.classList.contains('rbs-icon-addImage')).toBe(true);
+});

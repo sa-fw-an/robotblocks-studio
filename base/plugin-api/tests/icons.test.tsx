@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { isIconName } from '../src/window/icons';
+import { isIconName } from '../src/icons';
 
 const LIST_ICONS = [
   'folder',

@@ -1,7 +1,7 @@
 import { useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import type { FindText } from '../find-text';
-import { Icon } from './icons';
+import { Icon } from '@rbs/plugin-api';
 import { useLayoutSize } from './layout-size';
 import { CLOSED_SETTING, togglePaletteBar } from './palette-bar-shown';
 import { paletteWidth, WIDTH_SETTINGS } from './palette-width';

@@ -24,7 +24,7 @@ const CARD_STYLE: CSSProperties = {
 };
 
 const BUTTON_STYLE: CSSProperties = {
-  minHeight: '40px',
+  minHeight: 'var(--rbs-touch)',
   padding: '0 0.875rem',
   border: '1px solid var(--ui-border)',
   borderRadius: 'var(--rbs-radius-control)',

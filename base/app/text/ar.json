@@ -122,9 +122,9 @@
     "pause": "إيقاف مؤقت",
     "resume": "متابعة",
     "step": "خطوة",
-    "speed": "السرعة",
     "normal": "عادية",
     "slow": "بطيئة",
+    "speedNow": "السرعة: {speed}",
     "noStartHint": "أضف كتلة «ابدأ»، ثم اضغط «تشغيل».",
     "runStatus": {
       "running": "يعمل",

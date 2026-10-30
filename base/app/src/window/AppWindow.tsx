@@ -11,7 +11,7 @@ import { listBaseSettings, readBaseSettings } from './base-settings';
 import type { BaseSettingValues } from './base-settings';
 import { useDrawingFrames } from './due-visuals';
 import type { ExampleProject } from './ExamplesList';
-import { IconButton } from './icons';
+import { IconButton } from '@rbs/plugin-api';
 import type { DrawingEngine } from './due-visuals';
 import { useLayoutSize } from './layout-size';
 import { PhoneBar } from './PhoneBar';

@@ -1,7 +1,7 @@
 import type { PluginOn } from '@rbs/kernel';
 import type { SettingDefinition } from '@rbs/plugin-api';
-import { pluginIcon } from './icons';
-import type { IconName } from './icons';
+import { pluginIcon } from '@rbs/plugin-api';
+import type { IconName } from '@rbs/plugin-api';
 
 /** One setting in the settings screen, with its full name like `app.theme`. */
 export type SettingEntry = { fullName: string; definition: SettingDefinition };

@@ -40,6 +40,14 @@ test('Faster speeds a metronome up by a tenth and marks unsaved work', async () 
   expect(record.unsavedWork).toEqual([true]);
 });
 
+test("the metronome's track rounds its corners like the window's controls", async () => {
+  await showTempo();
+
+  const track = screen.getByRole('group', { name: 'Metronome 1' }).querySelector('rect');
+
+  expect(track?.style.rx).toBe('var(--rbs-radius-control)');
+});
+
 test('a typed tempo counts when Enter is pressed', async () => {
   await showTempo();
   const box = screen.getByRole('spinbutton', { name: 'Beats per minute' });

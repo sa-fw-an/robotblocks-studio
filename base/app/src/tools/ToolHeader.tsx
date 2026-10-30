@@ -1,7 +1,7 @@
 import type { PointerEvent, ReactNode } from 'react';
 import type { ToolWindowMode } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
-import { Icon, IconButton, isIconName } from '../window/icons';
+import { Icon, IconButton, isIconName } from '@rbs/plugin-api';
 
 /** What the header's buttons do to their window (09 §6.2). */
 export type HeaderActions = {
