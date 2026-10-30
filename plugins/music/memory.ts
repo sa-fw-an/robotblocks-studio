@@ -139,6 +139,8 @@ export type MusicThreadMemory = {
   drumVolumes: Record<string, number>;
   // From `set-instrument-volume`: an instrument named here plays at this volume, not the note's.
   instrumentVolumes: Record<string, number>;
+  // The instruments of the `set-instrument` blocks around this point and of `set-instrument-volume`, as v3's list.
+  instrumentsInUse: string[];
   // From `set-pan`: -100 is all the way left, 0 the middle, 100 all the way right.
   pan: number;
   // Notes inside a `tie` wait here, so notes of the same pitch can join before they are booked.
@@ -215,6 +217,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     drumForPitches: null,
     drumVolumes: {},
     instrumentVolumes: {},
+    instrumentsInUse: [],
     pan: 0,
     tied: null,
     beatHooks: [],

@@ -55,13 +55,34 @@ test('set pan pans every note this thread plays from then on', () => {
 });
 
 test("set instrument volume plays that instrument at its own volume, and others at the note's", () => {
-  const world = makeFakeWorld({ mouths: [PITCH_SOL] });
-  runBlock(setInstrumentVolume, world, { instrument: 'sound.piano', volume: 90 });
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf(
+        [setInstrumentVolume, { instrument: 'sound.piano', volume: 90 }],
+        [pitch, { pitch: SOL_4 }],
+      ),
+    ],
+  });
 
   runBlock(setInstrument, world, { instrument: 'sound.piano' });
   runBlock(pitch, world, { pitch: SOL_4 });
 
   expect(world.sound.notes.map((booking) => booking.volume)).toEqual([90, 50]);
+});
+
+test('set instrument volume of an instrument not in use plays the notes after it on that one, as v3 does', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf(
+        [setInstrumentVolume, { instrument: 'sound.trumpet', volume: 50 }],
+        [pitch, { pitch: SOL_4 }],
+      ),
+    ],
+  });
+
+  runBlock(setInstrument, world, { instrument: 'sound.saxophone' });
+
+  expect(world.sound.notes.map((booking) => booking.instrument)).toEqual(['sound.trumpet']);
 });
 
 test('volume gives the master volume, as v3 master volume does: 100 until set master volume runs', () => {
