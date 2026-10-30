@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
-import type { MusicTuningService } from '../music/services';
+import type { MusicPitchesService, MusicTuningService } from '../music/services';
 import { BASE_NAMES, baseHertz } from './base-pitch';
 import { playHertz } from './play-steps';
 import { makeTemperamentBlock, readSetupTemperament } from './temperament-blocks';
@@ -135,7 +135,7 @@ export function TemperamentView({ api, toolWindow }: ToolProps): ReactNode {
   const [choice, setChoice] = useState(() => readSetupTemperament(api, toolWindow.openedFrom));
   const [pickedStep, setPickedStep] = useState<number | undefined>(undefined);
   const steps = stepsOf(choice.name, api.services.get<MusicTuningService>('music.tuning'));
-  const baseHz = baseHertz(choice.base);
+  const baseHz = baseHertz(choice.base, api.services.get<MusicPitchesService>('music.pitches'));
   const player = usePlayAll(
     api,
     baseHz,
