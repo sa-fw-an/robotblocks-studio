@@ -123,6 +123,16 @@ test('a block with no mouth has no Collapse or Expand in its menu', async () => 
   expect(items).not.toContain('Expand');
 });
 
+test('an empty block with a mouth has no Collapse, since it would hide nothing', async () => {
+  await mountEditor(
+    makeToyProject({ e1: { name: 'toy.repeat', slots: { times: 2 } } }, [
+      { top: 'e1', x: 0, y: 0 },
+    ]),
+  );
+
+  expect(menuItemNames(openBlockMenu('repeat 2'))).not.toContain('Collapse');
+});
+
 test('tapping the hidden-blocks badge expands the block', async () => {
   const mounted = await mountEditor(makeProject(['r1']));
 

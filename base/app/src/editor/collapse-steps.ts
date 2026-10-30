@@ -2,11 +2,13 @@ import { mouthsOf } from '@rbs/plugin-api';
 import type { BlockId, Change, EditStep, Project } from '@rbs/plugin-api';
 import type { FindBlock } from './block-form';
 
-/** Whether a block can be collapsed: a block with a mouth whose plugin is on (08 §7, §10). */
+/** Whether a block can be collapsed: a block with a mouth that holds blocks, whose plugin is on (08 §7, §10). */
 export function canCollapse(project: Project, findBlock: FindBlock, id: BlockId): boolean {
   const block = project.blocks[id];
   const definition = block === undefined ? undefined : findBlock(block.name);
-  return definition !== undefined && mouthsOf(definition).length > 0;
+  // An empty mouth would fold to a badge saying "…0", hiding nothing.
+  const hasBlocksInside = Object.keys(block?.inside ?? {}).length > 0;
+  return definition !== undefined && mouthsOf(definition).length > 0 && hasBlocksInside;
 }
 
 function isCollapsed(project: Project, id: BlockId): boolean {
