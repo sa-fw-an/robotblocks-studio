@@ -271,7 +271,7 @@
       "save": "Guardar perfil",
       "untitled": "Mi perfil",
       "saved": "{name} está guardado. Comparte el archivo con tu clase.",
-      "fileLabel": "Archivo de perfil",
+      "fileLabel": "Elegir un archivo de perfil…",
       "notPreset": "Este no es un archivo de perfil.",
       "switchQuestion": "¿Cambiar a {name}? Tu proyecto sigue abierto.",
       "switchYes": "Cambiar",

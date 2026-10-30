@@ -34,7 +34,8 @@ async function showMyProjects() {
 test('My Projects lists the stored projects, with Untitled for an empty title', async () => {
   await showMyProjects();
 
-  expect(screen.getByRole('heading', { name: 'My Projects' })).toBeDefined();
+  expect(screen.getByRole('region', { name: 'My Projects' })).toBeDefined();
+  expect(screen.queryByRole('heading')).toBeNull();
   expect(screen.getAllByRole('listitem')).toHaveLength(1);
 });
 

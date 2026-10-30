@@ -1,0 +1,63 @@
+/* An on/off switch, as in Settings and the Plugins screen. The browser's checkbox was 13 to 20 px, too small to tap.
+   The switch is a 44 px touch target (09 §8.1): its clear border is the extra room, and the track is drawn inside. */
+.rbs-window input[role='switch'],
+.rbs-dialog input[role='switch'] {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--rbs-touch);
+  height: var(--rbs-touch);
+  margin: 0;
+  border: solid transparent;
+  border-width: 0.6875rem 0.125rem;
+  /* The track's corners are the controls' 8 px; the border's widths are added so the inside keeps them. */
+  border-radius: calc(var(--rbs-radius-control) + 0.125rem) /
+    calc(var(--rbs-radius-control) + 0.6875rem);
+  background-color: var(--rbs-border-strong);
+  background-clip: padding-box;
+  appearance: none;
+  outline-offset: -0.5rem;
+  cursor: pointer;
+}
+
+/* The knob: a small square with soft corners, never a circle on a pill. */
+.rbs-window input[role='switch']::before,
+.rbs-dialog input[role='switch']::before {
+  content: '';
+  position: absolute;
+  top: 0.1875rem;
+  inset-inline-start: 0.1875rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: var(--rbs-radius-badge);
+  background: var(--ui-panel);
+  box-shadow: 0 1px 2px var(--ui-shadow);
+}
+
+.rbs-window input[role='switch']:checked,
+.rbs-dialog input[role='switch']:checked {
+  background-color: var(--ui-accent);
+}
+
+.rbs-window input[role='switch']:checked::before,
+.rbs-dialog input[role='switch']:checked::before {
+  translate: 1.125rem 0;
+}
+
+[dir='rtl'] input[role='switch']:checked::before {
+  translate: -1.125rem 0;
+}
+
+.rbs-window input[role='switch']:disabled,
+.rbs-dialog input[role='switch']:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* The knob slides; with "reduce motion" on it jumps (WCAG 2.3.3). */
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-window input[role='switch']::before,
+  .rbs-dialog input[role='switch']::before {
+    transition: translate var(--rbs-motion-fast) var(--rbs-ease-out);
+  }
+}

@@ -28,7 +28,7 @@ function catchDownloads(): { names: string[] } {
 }
 
 function chooseFile(dialog: HTMLElement, text: string): void {
-  const input = within(dialog).getByLabelText('Preset file');
+  const input = within(dialog).getByLabelText('Choose a preset file…');
   fireEvent.change(input, { target: { files: [new File([text], 'class.json')] } });
 }
 

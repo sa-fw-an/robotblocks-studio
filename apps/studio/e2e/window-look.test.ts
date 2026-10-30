@@ -42,14 +42,14 @@ test('a file box in a dialog has a button like the dialog’s other buttons', as
   await chooseProjectAction(page, 'My projects…');
   const myProjects = page.getByRole('dialog', { name: 'My projects' });
   const newProject = myProjects.getByRole('button', { name: 'New project' });
-  const openFile = myProjects.getByLabel('Open a file…');
+  const openFile = myProjects.locator('label', { hasText: 'Open a file…' });
 
   const buttonLook = await newProject.evaluate((button) => {
     const style = getComputedStyle(button);
     return [style.borderRadius, style.backgroundColor, style.borderTopColor];
   });
-  const fileLook = await openFile.evaluate((input) => {
-    const style = getComputedStyle(input, '::file-selector-button');
+  const fileLook = await openFile.evaluate((picker) => {
+    const style = getComputedStyle(picker);
     return [style.borderRadius, style.backgroundColor, style.borderTopColor];
   });
 

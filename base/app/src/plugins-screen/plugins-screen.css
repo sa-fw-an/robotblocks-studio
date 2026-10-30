@@ -4,6 +4,16 @@
   width: min(48rem, 94vw);
 }
 
+/* It opens outside the window, so the phone layout's rule for dialogs can't reach it; the same sizes choose it (09 §4). */
+@media (max-width: 599px), (max-height: 499px) {
+  .rbs-dialog.rbs-plugins-screen {
+    inset: 0;
+    width: auto;
+    border: none;
+    border-radius: 0;
+  }
+}
+
 .rbs-preset-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
@@ -159,12 +169,6 @@
 
 .rbs-plugin-about {
   flex-basis: 100%;
-}
-
-.rbs-plugin-row input {
-  width: var(--rbs-touch);
-  height: 1.25rem;
-  accent-color: var(--ui-accent);
 }
 
 .rbs-question {

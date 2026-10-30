@@ -117,27 +117,6 @@
   }
 }
 
-/* A toolbar button with words, like a plugin's "Add a file…", is as quiet as the icon buttons beside it. */
-.rbs-text-button {
-  min-height: var(--rbs-touch);
-  padding: 0 0.75rem;
-  border: none;
-  border-radius: var(--rbs-radius-control);
-  background: transparent;
-  color: var(--ui-muted);
-  font-size: var(--rbs-text-md);
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-@media (hover: hover) {
-  .rbs-text-button:hover {
-    background: var(--rbs-surface-hover);
-    color: var(--ui-text);
-  }
-}
-
 /* An icon's words show on hover and on keyboard focus (09 §11.2). The tip is always there but hidden,
    so it can grow out of its button and shrink back into it (motion.css). */
 .rbs-icon-button[data-tip]::after {

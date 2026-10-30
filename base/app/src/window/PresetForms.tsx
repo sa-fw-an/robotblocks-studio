@@ -1,9 +1,10 @@
 import { useId, useState } from 'react';
-import type { ChangeEvent, ReactNode, SyntheticEvent } from 'react';
+import type { ReactNode, SyntheticEvent } from 'react';
 import type { FindText } from '../find-text';
 import { QuestionBox } from '../plugins-screen/QuestionBox';
 import { downloadFile } from '@rbs/plugin-api';
 import { fileNameFor } from '../storage/project-files';
+import { FileButton } from './FileButton';
 import { fillWords } from './language-files';
 
 /** What Settings › Project needs to save and open teachers' presets. The join builds it, since a preset rebuilds the app (03 §11.5). */
@@ -51,12 +52,9 @@ type Found = { name: string; switchTo: () => void };
 
 /** Opens a preset file, then asks before switching to it; the project stays open (03 §11.5). */
 export function OpenPresetForm({ presets, findText, onSwitched }: OpenPresetFormProps): ReactNode {
-  const fileId = useId();
   const [found, setFound] = useState<Found | undefined>(undefined);
   const [problem, setProblem] = useState('');
-  async function read(event: ChangeEvent<HTMLInputElement>): Promise<void> {
-    const file = event.target.files?.[0];
-    if (file === undefined) return;
+  async function read(file: File): Promise<void> {
     setProblem('');
     try {
       setFound(presets.open(await file.text()));
@@ -66,12 +64,11 @@ export function OpenPresetForm({ presets, findText, onSwitched }: OpenPresetForm
   }
   return (
     <div className="rbs-preset-form">
-      <label htmlFor={fileId}>{findText('window.presets.fileLabel')}</label>
-      <input
-        id={fileId}
-        type="file"
+      <FileButton
+        label={findText('window.presets.fileLabel')}
+        icon="upload"
         accept=".json,application/json"
-        onChange={(event) => void read(event)}
+        onFile={(file) => void read(file)}
       />
       <p role="alert">{problem}</p>
       {found !== undefined && (

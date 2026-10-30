@@ -28,26 +28,51 @@ export async function addFile(api: PluginApi, file: File): Promise<void> {
   api.announce('add-file.added');
 }
 
+// A picture with a plus, drawn with the text colour like the toolbar's other icons.
+function AddFileIcon(): ReactNode {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none">
+      <path
+        d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h7"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+      <path
+        d="m4 17 5-5 4 4 2-2 5 5M18 3v6M15 6h6"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 /** A toolbar button that adds a picture, sound or data file to the project, for the blocks with a file slot to choose. */
 export function AddFileButton({ api }: PieceProps): ReactNode {
   const inputRef = useRef<HTMLInputElement>(null);
+  const label = api.text.find('add-file.label');
+  // An icon with a tip, like the toolbar's other buttons, so it fits beside the title on a phone (09 §3.3).
   return (
     <>
       <button
         type="button"
-        className="rbs-text-button"
+        className="rbs-icon-button"
+        aria-label={label}
+        data-tip={label}
         onClick={() => {
           inputRef.current?.click();
         }}
       >
-        {api.text.find('add-file.label')}
+        <AddFileIcon />
       </button>
       <input
         ref={inputRef}
         type="file"
         accept={ACCEPTED}
         hidden
-        aria-label={api.text.find('add-file.label')}
+        aria-label={label}
         onChange={(event) => {
           const file = event.target.files?.[0];
           event.target.value = '';
