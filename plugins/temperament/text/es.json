@@ -18,7 +18,7 @@
   "removeStep": "Quitar paso",
   "ratioOf": "Razón del paso {number}",
   "centsOf": "Cents del paso {number}",
-  "refused": "Eso no cabe: cada paso debe ser más alto que el anterior y más bajo que la octava (2/1).",
+  "refused": "Eso no cabe: cada paso debe ser más alto que el anterior y más bajo que la octava, donde se repite el temperamento.",
   "circle": "Cada paso del temperamento en un círculo de semitonos iguales",
   "playStep": "Tocar el paso {number}",
   "table": {
@@ -64,7 +64,6 @@
     "wrongCount": "Ese archivo .scl dice que tiene {expected} alturas, pero tiene {found}.",
     "badPitch": "Ese archivo .scl tiene una línea que no es una altura: «{line}». Una altura es cents como 701.955, o una razón como 3/2.",
     "notRising": "Cada altura de ese archivo .scl debe ser más aguda que la anterior.",
-    "notOctave": "Ese archivo .scl se repite en una razón distinta de la octava, 2/1. Solo se pueden cargar escalas de octava.",
     "unreadable": "No se pudo leer ese archivo."
   }
 }

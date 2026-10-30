@@ -202,3 +202,22 @@ test('equal division makes the custom temperament equal steps between two steps,
   expect(record.custom.slice(0, 2)).toEqual(['1/1', '9/8']);
   expect(record.custom[3]).toBe('3/2');
 });
+
+test('with a custom octave of 3/1, Add step after the last step goes halfway to 3/1', async () => {
+  const record = await showTemperament(undefined, ['1/1', '2/1'], '3/1');
+  choose('custom');
+  fireEvent.click(screen.getByRole('button', { name: 'Play step 1' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Add step' }));
+
+  expect(record.custom).toEqual(['1/1', '2/1', String(Number(Math.sqrt(6).toFixed(6)))]);
+});
+
+test('Edit as custom from a 2/1 temperament sets the custom octave back to 2/1', async () => {
+  const record = await showTemperament(JUST_FROM_G3, ['1/1', '5/2'], '3/1');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Edit as custom' }));
+
+  expect(record.octave).toBe('2/1');
+  expect(record.applied).toHaveLength(1);
+});
