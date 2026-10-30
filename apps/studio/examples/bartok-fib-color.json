@@ -17,9 +17,9 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b3", "x": 160, "y": 80 },
-    { "top": "b30", "x": 400, "y": 80 },
-    { "top": "b50", "x": 640, "y": 80 }
+    { "top": "b3", "x": 40, "y": 40 },
+    { "top": "b30", "x": 40, "y": 638 },
+    { "top": "b50", "x": 40, "y": 1183 }
   ],
   "blocks": {
     "b66": { "name": "logic.do", "slots": { "name": "fib", "inputs": [6] }, "next": "b4" },

@@ -13,7 +13,7 @@
   "settings": {},
   "pluginData": {},
   "assets": [],
-  "stacks": [{ "top": "b0", "x": 872, "y": 118 }],
+  "stacks": [{ "top": "b0", "x": 40, "y": 40 }],
   "blocks": {
     "b9": { "name": "logic.random", "slots": { "from": 10, "to": 100 } },
     "b8": { "name": "turtle.set-pen-size", "slots": { "size": { "block": "b9" } }, "next": "b3" },

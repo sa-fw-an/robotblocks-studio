@@ -13,7 +13,7 @@
   "settings": {},
   "pluginData": {},
   "assets": [],
-  "stacks": [{ "top": "b13", "x": 494, "y": 175 }],
+  "stacks": [{ "top": "b13", "x": 40, "y": 40 }],
   "blocks": {
     "b20": { "name": "turtle.clear", "next": "b14" },
     "b14": { "name": "logic.set", "slots": { "value": 0, "name": "box" }, "next": "b0" },

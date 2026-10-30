@@ -13,7 +13,7 @@
   "settings": {},
   "pluginData": {},
   "assets": [],
-  "stacks": [{ "top": "b0", "x": 747, "y": 175 }],
+  "stacks": [{ "top": "b0", "x": 40, "y": 40 }],
   "blocks": {
     "b1": { "name": "logic.set", "slots": { "name": "side", "value": 10 }, "next": "b10" },
     "b15": { "name": "logic.get", "slots": { "name": "side" } },

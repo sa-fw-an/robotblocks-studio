@@ -14,8 +14,8 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b0", "x": 785, "y": 86 },
-    { "top": "b1", "x": 178, "y": 77 }
+    { "top": "b0", "x": 40, "y": 40 },
+    { "top": "b1", "x": 275, "y": 40 }
   ],
   "blocks": {
     "b33": { "name": "logic.do", "slots": { "name": "chunk", "inputs": [0] }, "next": "b36" },

@@ -14,8 +14,8 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b0", "x": 171, "y": 81 },
-    { "top": "b37", "x": 693, "y": 96 }
+    { "top": "b0", "x": 40, "y": 40 },
+    { "top": "b37", "x": 323, "y": 40 }
   ],
   "blocks": {
     "b1": { "name": "logic.random", "slots": { "from": 1, "to": 6 } },

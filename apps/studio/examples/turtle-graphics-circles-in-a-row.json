@@ -14,8 +14,8 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b0", "x": 800, "y": 160 },
-    { "top": "b1", "x": 228, "y": 213 }
+    { "top": "b0", "x": 40, "y": 40 },
+    { "top": "b1", "x": 314, "y": 40 }
   ],
   "blocks": {
     "b18": { "name": "turtle.pen-up", "next": "b20" },
