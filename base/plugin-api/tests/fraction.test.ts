@@ -2,12 +2,14 @@ import { expect, test } from 'vitest';
 import {
   addFractions,
   divideFractions,
+  exactFraction,
   fractionFromNumber,
   fractionToNumber,
   fractionToText,
   isFraction,
   makeFraction,
   multiplyFractions,
+  nearestFraction,
   readFraction,
   subtractFractions,
 } from '../src/index';
@@ -87,6 +89,18 @@ test('a neat number like 0.75 becomes exactly 3/4', () => {
 
 test('pi becomes 355/113, the nearest fraction with a bottom of at most 10,000', () => {
   expect(fractionFromNumber(Math.PI)).toEqual({ top: 355, bottom: 113 });
+});
+
+test('exactFraction finds 1/3 for the number nearest a third', () => {
+  expect(exactFraction(1 / 3)).toEqual({ top: 1, bottom: 3 });
+});
+
+test('exactFraction finds no fraction for an irrational number like 2 to the power 1/12', () => {
+  expect(exactFraction(2 ** (1 / 12))).toBeUndefined();
+});
+
+test('nearestFraction turns a plain number into its nearest fraction, for timing', () => {
+  expect(nearestFraction(Math.PI)).toEqual({ top: 355, bottom: 113 });
 });
 
 test('a fraction turns into a normal number', () => {

@@ -1,5 +1,5 @@
 import {
-  fractionFromNumber,
+  exactFraction,
   fractionToNumber,
   fractionToText,
   isFraction,
@@ -17,9 +17,9 @@ function toNumber(value: Value): number {
   return fractionToNumber(read);
 }
 
-function toFraction(value: Value): Fraction {
+function toFraction(value: Value): Fraction | number {
   if (isFraction(value)) return value;
-  if (typeof value === 'number') return fractionFromNumber(value);
+  if (typeof value === 'number') return exactFraction(value) ?? value;
   const read = typeof value === 'string' ? readFraction(value) : undefined;
   if (read === undefined) throw new BlockFailure('needsNumber', { value });
   return read;
