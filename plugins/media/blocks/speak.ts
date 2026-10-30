@@ -6,7 +6,7 @@ export default defineBlock({
   palette: 'media',
   shape: 'command',
   slots: { text: { type: 'text', default: 'hello' } },
-  // The browser's own voice reads the text at the thread's run time, like v3's speak block.
+  // The browser's own voice reads the text at the thread's run time.
   run(ctx, { text }) {
     ctx.service<MediaService>('media').speak(ctx.now(), text);
   },

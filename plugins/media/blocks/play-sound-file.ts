@@ -12,7 +12,7 @@ export default defineBlock({
   palette: 'media',
   shape: 'command',
   slots: { file: { type: 'file', default: '', options: { kind: 'audio' } } },
-  // v3's play back block, booked on the sound clock like a drum, so it plays in time with the notes.
+  // Booked on the sound clock like a drum, so it plays in time with the notes.
   run(ctx, { file }) {
     const instrument = ctx.service<MediaService>('media').soundOf(file);
     if (instrument === undefined) return ctx.fail('missingFile');

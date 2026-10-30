@@ -6,7 +6,7 @@ export default defineBlock({
   name: 'stop-sound-file',
   palette: 'media',
   shape: 'command',
-  // v3's stop play block: every sound file playing now stops, whichever turtle started it.
+  // Every sound file playing now stops, whichever turtle started it.
   run(ctx) {
     const sound = ctx.service<SoundService | undefined>('sound');
     if (sound === undefined) return;
