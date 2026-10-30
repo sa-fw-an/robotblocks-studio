@@ -16,8 +16,8 @@ function sampleUrl(file: string): string {
   return new URL(`./samples/${file}.mp3`, import.meta.url).href;
 }
 
-// Each file in samples/ and the note it sounds at: v3's SAMPLECENTERNO and MULTIPITCH, except
-// where measuring the recording found v3 wrong, so a block's note sounds at the pitch it names.
+// Each file in samples/ and the note it sounds at, measured from the recording, so a block's note
+// sounds at the pitch it names.
 function recorded(notes: Record<string, string>, defaultVolume?: number): InstrumentSource {
   const recordings = Object.entries(notes).map(([file, note]) => ({ url: sampleUrl(file), note }));
   return { kind: 'sample', recordings, defaultVolume };
@@ -27,14 +27,13 @@ function synth(name: SynthName, defaultVolume?: number): InstrumentSource {
   return { kind: 'synth', synth: name, hz: MIDDLE_C_HZ, defaultVolume };
 }
 
-// v3's instruments (synthutils.js VOICENAMES), each with its recording and its default volume
-// (DEFAULTSYNTHVOLUME). Families are the picker's, finer than v3's string, wind and percussion.
+// The built-in instruments, each with its recording and its default volume. Families are the
+// picker's, finer than just string, wind and percussion.
 export const BUILT_IN_INSTRUMENTS: readonly BuiltInInstrument[] = [
   { name: 'electronic-synth', family: 'electronic', source: synth('electronic', 90) },
   { name: 'piano', family: 'keys', source: recorded({ piano: 'C4' }, 100) },
-  // v3 says C4; the recording sounds C3.
   { name: 'harmonium', family: 'keys', source: recorded({ harmonium: 'C3' }, 100) },
-  // v3 says C3, the written note; the recording sounds C4.
+  // The written note is C3; the recording sounds C4.
   { name: 'celeste', family: 'keys', source: recorded({ celeste: 'C4' }) },
   { name: 'violin', family: 'bowed', source: recorded({ violin: 'C5' }, 20) },
   { name: 'viola', family: 'bowed', source: recorded({ viola: 'D4' }, 20) },
@@ -44,7 +43,6 @@ export const BUILT_IN_INSTRUMENTS: readonly BuiltInInstrument[] = [
   { name: 'acoustic-guitar', family: 'plucked', source: recorded({ 'acoustic-guitar': 'C4' }) },
   { name: 'electric-guitar', family: 'plucked', source: recorded({ 'electric-guitar': 'C3' }) },
   { name: 'bass', family: 'plucked', source: recorded({ bass: 'C3' }) },
-  // v3 says C6; the recording sounds C5.
   { name: 'banjo', family: 'plucked', source: recorded({ banjo: 'C5' }, 90) },
   {
     name: 'mandolin',
@@ -55,17 +53,16 @@ export const BUILT_IN_INSTRUMENTS: readonly BuiltInInstrument[] = [
   { name: 'koto', family: 'plucked', source: recorded({ koto: 'C5' }, 70) },
   { name: 'dulcimer', family: 'plucked', source: recorded({ dulcimer: 'C4' }) },
   { name: 'flute', family: 'wind', source: recorded({ flute: 'F#5' }, 90) },
-  // Improved over v3, which says C4: the recording sounds G4, so v3's clarinet plays a fifth too high.
+  // The recording sounds G4; taking it as C4 would play every clarinet note a fifth too high.
   { name: 'clarinet', family: 'wind', source: recorded({ clarinet: 'G4' }) },
   { name: 'saxophone', family: 'wind', source: recorded({ saxophone: 'C5' }) },
   { name: 'oboe', family: 'wind', source: recorded({ oboe: 'C4' }) },
   { name: 'bassoon', family: 'wind', source: recorded({ bassoon: 'D4' }) },
-  // v3 says C3; the recording sounds C4.
+  // The written note is C3; the recording sounds C4.
   { name: 'trumpet', family: 'wind', source: recorded({ trumpet: 'C4' }) },
   { name: 'trombone', family: 'wind', source: recorded({ trombone: 'C3' }) },
-  // v3 says C4; the recording sounds C3.
   { name: 'tuba', family: 'wind', source: recorded({ tuba: 'C3' }) },
-  // v3 says C4, the written note; the recording sounds C5.
+  // The written note is C4; the recording sounds C5.
   { name: 'xylophone', family: 'percussion', source: recorded({ xylophone: 'C5' }, 100) },
   { name: 'vibraphone', family: 'percussion', source: recorded({ vibraphone: 'C5' }, 100) },
   { name: 'sine', family: 'electronic', source: synth('sine') },

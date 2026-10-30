@@ -14,7 +14,7 @@ async function makeSoundWithPiano() {
   return made;
 }
 
-test("a synth's next note cuts the last note's fade-out, as v3's one-voice synths do", async () => {
+test("a synth's next note cuts the last note's fade-out", async () => {
   const { sound, events } = await makeTestSound();
   sound.play({ ...TONE, channel: CHANNEL, hz: 392, at: 0, length: 1 });
   sound.play({ ...TONE, channel: CHANNEL, hz: 330, at: 1, length: 1 });
@@ -49,7 +49,7 @@ test("another thread's note on the same synth leaves this thread's fade-out alon
   expect(events.some((event) => event.kind === 'stop')).toBe(false);
 });
 
-test("a recorded instrument's notes ring into each other, as v3's sampler lets them", async () => {
+test("a recorded instrument's notes ring into each other", async () => {
   const { sound, events } = await makeSoundWithPiano();
   sound.play({ ...PIANO, channel: CHANNEL, hz: 392, at: 0, length: 1 });
   sound.play({ ...PIANO, channel: CHANNEL, hz: 330, at: 1, length: 1 });

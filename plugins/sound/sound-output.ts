@@ -2,7 +2,7 @@ import type { Clock } from '@rbs/plugin-api';
 import type { SoundEffect, SynthDesign, SynthName } from './services';
 
 // After its length, a voice fades out within this, so a note never ends with a click. It is the
-// longest fade any sound has: v3's AM, FM and duo synths fade out over 0.5 s.
+// longest fade any sound has: the AM, FM and duo synths fade out over 0.5 s.
 export const RELEASE_SECONDS = 0.5;
 
 /** What a voice plays: a synth, or a recording that is already loaded (07 §9.1). */
@@ -29,7 +29,7 @@ export type VoiceRequest = {
   effects?: SoundEffect[];
   glide?: { fromHz: number; seconds: number };
   // The thread's last note on this synth was still fading out, so this one carries straight on
-  // from it, as v3's one synth per thread does when it plays its next note.
+  // from it, as one synth per thread does when it plays its next note.
   isFollowingOn?: boolean;
   pan?: number;
 };
