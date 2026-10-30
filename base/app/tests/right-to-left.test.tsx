@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test } from 'vitest';
+import { HiddenProblemNotice } from '../src/editor/hidden-problem';
 import { makeToyProject } from './editor-test-base';
 import { findBlock, mountEditor } from './editor-mount';
 
@@ -63,4 +64,20 @@ test('right to left, dragging empty space to the right still moves the blocks to
 
   // The mirrored world runs from right to left, so the view moves back along it.
   expect(mounted.editor.workspace.getState().camera.x).toBe(-50);
+});
+
+test('right to left, a failed block behind something on the right half of the page is out of view', async () => {
+  const mounted = await mountEditor(makeProject());
+  render(<HiddenProblemNotice editor={mounted.editor} showBlocks={() => undefined} />);
+  const card = document.createElement('section');
+  card.dataset.coversBlocks = '';
+  card.getBoundingClientRect = () => DOMRect.fromRect({ x: 400, y: 0, width: 400, height: 300 });
+  document.body.append(card);
+
+  act(() => {
+    mounted.run.send('run.blockFailed', { block: 'a1', code: 'pluginBug', params: {} });
+  });
+
+  expect(screen.getByText(/Problem in step/)).toBeTruthy();
+  card.remove();
 });

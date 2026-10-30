@@ -87,6 +87,16 @@ test('on a phone the status items show in the Panels tab, not in a second bottom
   expect(within(panels).getByRole('contentinfo', { name: 'Status' })).toBeTruthy();
 });
 
+test('on a phone "Show me" in the Panels tab switches to the Blocks tab', async () => {
+  fakePhoneScreen();
+  await showWindow();
+  fireEvent.click(screen.getByRole('tab', { name: 'Panels' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Problem in swim — Show me' }));
+
+  expect(windowRoot().dataset.phoneView).toBe('blocks');
+});
+
 test('on a phone the stage fills its tab: it has no hide button and is remembered for phones', async () => {
   fakePhoneScreen();
   const shown = await showWindow();

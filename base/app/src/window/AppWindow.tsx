@@ -71,7 +71,8 @@ export type AppWindowProps = {
   // Warnings that stay while they apply, like an update or the project open in another tab (09 §10).
   notices: ReactNode;
   // "Problem in a block — show me" in the status bar, from the editor (08 §12).
-  hiddenProblem: ReactNode;
+  // It gets a way to show the Blocks tab, since on a phone the status bar sits in the Panels tab (09 §4).
+  hiddenProblem: (showBlocks: () => void) => ReactNode;
   palettes: ReactNode;
   workspace: ReactNode;
   // True while blocks are being dragged: on a phone the palette drawer then slides away (08 §13.2).
@@ -195,6 +196,24 @@ function phoneAttributes(isPhone: boolean, phone: { view: PhoneView; isPaletteOp
   };
 }
 
+// On a phone the status bar sits in the Panels tab, so its "Show me" first switches to the Blocks tab (09 §4).
+function drawStatusBar(
+  props: AppWindowProps,
+  parts: PieceParts,
+  choosePhoneView: (view: PhoneView) => void,
+): ReactNode {
+  return (
+    <StatusBar
+      {...props}
+      pieces={listPieces(props.kernel.registry, 'status.bar')}
+      parts={parts}
+      hiddenProblem={props.hiddenProblem(() => {
+        choosePhoneView('blocks');
+      })}
+    />
+  );
+}
+
 /** The whole window: its nine named spaces, filled by the base, the editor and the plugins' pieces (09 §3). */
 export function AppWindow(props: AppWindowProps): ReactNode {
   const { kernel, findText } = props;
@@ -204,9 +223,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
   const settings = useWindowSetup(rootRef, props);
   const parts: PieceParts = { kernel, findText };
   const hasStage = listPieces(kernel.registry, 'stage').length > 0;
-  const statusBar = (
-    <StatusBar {...props} pieces={listPieces(kernel.registry, 'status.bar')} parts={parts} />
-  );
+  const statusBar = drawStatusBar(props, parts, phone.choose);
   // On a phone the one bottom bar is the tab bar, so the status items move into the Panels tab (09 §4).
   const bottomBar = (
     <PhoneBar {...phone} views={phoneViews(hasStage)} chosen={phone.view} findText={findText} />

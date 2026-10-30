@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "p_far_failure_collapsed",
+  "title": "Far failure collapsed",
+  "created": "2026-10-30T00:00:00Z",
+  "modified": "2026-10-30T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [{ "name": "logic", "version": 1 }],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [{ "top": "s1", "x": 40, "y": 2400 }],
+  "blocks": {
+    "s1": {
+      "name": "logic.start",
+      "slots": { "name": "" },
+      "inside": { "do": "a1" },
+      "collapsed": true
+    },
+    "a1": { "name": "logic.case", "slots": { "value": 1 } }
+  }
+}

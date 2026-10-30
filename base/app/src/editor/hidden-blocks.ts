@@ -27,7 +27,7 @@ function listHidingBlocks(project: Project, places: Places, id: BlockId): BlockI
 }
 
 /** A failed block that collapsed blocks hide, and those blocks, outermost first (08 §12). */
-type HiddenProblem = { block: BlockId; hiding: BlockId[] };
+export type HiddenProblem = { block: BlockId; hiding: BlockId[] };
 
 /** The failed blocks that can't be seen because a collapsed block hides them, in the order they failed. */
 export function listHiddenProblems(project: Project, failed: readonly BlockId[]): HiddenProblem[] {

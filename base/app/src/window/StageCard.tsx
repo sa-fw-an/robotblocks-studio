@@ -114,6 +114,8 @@ function ShownCard(props: ShownCardProps): ReactNode {
       className="rbs-stage-card"
       data-rbs-target="stage"
       data-mode={memory.mode}
+      // A failed block behind the card counts as out of view (08 §12). Full screen and a phone's Stage tab hide all blocks.
+      data-covers-blocks={memory.mode !== 'full' && props.canHide ? '' : undefined}
       aria-label={parts.findText('window.spaces.stage')}
       data-space
       tabIndex={-1}
