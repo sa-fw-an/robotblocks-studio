@@ -1,9 +1,9 @@
 import type { SoundPitchService } from './services';
 
-// The YIN pitch finder, as v3's tuner uses it (utils/synthutils.js `startTuner`), rewritten.
-// 2048 samples is about 46 ms at 44.1 kHz, the same window v3's tuner reads.
+// The YIN pitch finder, the usual way to find the pitch of a played note.
+// 2048 samples is about 46 ms at 44.1 kHz, long enough for a few waves of a low note.
 const WINDOW = 2048;
-// The first lag whose normalised difference dips below this is the period, as in v3.
+// The first lag whose normalised difference dips below this is the period.
 const THRESHOLD = 0.1;
 // Files decode at this rate, so every sound is measured the same way.
 const DECODE_RATE = 44100;

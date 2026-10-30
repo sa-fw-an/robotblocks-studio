@@ -10,7 +10,7 @@ import { playPreview } from './play-preview';
 import type { SectionProps } from './section-props';
 import { SettingChoice, SettingSlider } from './setting-slider';
 
-// Each change plays the preview at once, as v3's Effects tab plays G4 after every slider move.
+// Each change plays the preview at once, so every slider move is heard.
 function makeSetter(props: SectionProps, effect: TimbreEffect, slot: string) {
   return (value: PlainValue): void => {
     const setting = { block: effect.block, slot, value };
@@ -50,7 +50,7 @@ function EffectSettings({ props, effect }: { props: SectionProps; effect: Timbre
   );
 }
 
-/** The effects every note of the timbre plays through, as v3's Effects tab: pick one to add it, then set it. */
+/** The effects every note of the timbre plays through: pick one to add it, then set it. */
 export function EffectsSection(props: SectionProps): ReactNode {
   const { api, links, top } = props;
   const [picked, setPicked] = useState<string | undefined>(undefined);

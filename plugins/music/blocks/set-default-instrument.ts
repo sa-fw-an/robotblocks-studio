@@ -7,7 +7,7 @@ export default defineBlock({
   palette: 'tone',
   shape: 'command',
   slots: { instrument: { type: 'sound.instrument', default: INSTRUMENT_SETTING.default } },
-  // From here on, this turtle's notes play with this instrument, except inside a `set-instrument`, as in v3.
+  // From here on, this turtle's notes play with this instrument, except inside a `set-instrument`.
   run(ctx, { instrument }) {
     if (typeof instrument !== 'string') return ctx.fail('notInstrument', { value: instrument });
     ctx.memory(musicMemory).defaultInstrument = instrument;

@@ -41,10 +41,10 @@ export function rowBlock(row: GridRow): ProjectBlock {
   return { name: drawingBlockName(row.command), slots: { ...row.values } };
 }
 
-// v3 prints a column without words as "...", so every note shows something.
+// A column without words prints as "...", so every note shows something.
 const NO_LYRIC = '...';
 
-// v3 writes one note per column: its pitches, drums and drawings inside, or a rest when nothing is marked,
+// Each column writes one note: its pitches, drums and drawings inside, or a rest when nothing is marked,
 // then a print block with the words when there are lyrics.
 function noteBlocks(grid: Grid, column: GridColumn, nextId: () => BlockId): NewBlock[] {
   const marked = column.marked.flatMap((index) => grid.rows[index] ?? []);
@@ -59,7 +59,7 @@ function noteBlocks(grid: Grid, column: GridColumn, nextId: () => BlockId): NewB
   return [{ id: noteId, block: withMouth(note, innerBlocks[0]) }, ...innerBlocks];
 }
 
-// v3 names it "action", or "action1", "action2"… when that name is taken, so each call finds one action.
+// It is named "action", or "action1", "action2"… when that name is taken, so each call finds one action.
 function freeActionName(project: Project, word: string): string {
   const taken = new Set(
     Object.values(project.blocks)
@@ -79,7 +79,7 @@ export function placeBeside(project: Project, toolBlock: BlockId | undefined): P
   return { x: stack.x + GAP_BESIDE, y: stack.y };
 }
 
-/** The one edit step "save as action" applies: an action holding one note per column (v3's save). One step, so one undo takes it back (05 §4.3). */
+/** The one edit step "save as action" applies: an action holding one note per column. One step, so one undo takes it back (05 §4.3). */
 export function makeSaveStep(
   project: Project,
   grid: Grid,

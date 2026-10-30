@@ -4,7 +4,7 @@ import { noteValueOrFail } from '../note-value';
 import { playerForBlock } from '../player';
 import { playRhythmNotes } from '../rhythm-notes';
 
-// v3 plays at most 128 notes from one rhythm block.
+// One rhythm block plays at most 128 notes.
 const MOST_NOTES = 128;
 
 export default defineBlock({
@@ -21,7 +21,7 @@ export default defineBlock({
     },
     value: noteValueSlot('1/4'),
   },
-  // As v3's rhythm: swing changes its notes, but dots and tuplets around it don't.
+  // Swing changes its notes, but dots and tuplets around it don't.
   *run(ctx, { count, value }) {
     yield* playRhythmNotes(playerForBlock(ctx), count, noteValueOrFail(ctx, value));
   },

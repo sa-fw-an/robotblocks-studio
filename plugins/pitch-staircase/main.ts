@@ -5,7 +5,7 @@ import { StaircaseView } from './staircase-view';
 export default definePlugin({
   blocks: [pitchStaircaseBlock],
   templates: [
-    // v3's pitch staircase macro (WidgetBlocks.js `pitchstaircase`): sol 3 inside.
+    // The palette's pitch staircase: sol 3 inside.
     {
       name: 'pitch-staircase',
       palette: 'tools.tools',

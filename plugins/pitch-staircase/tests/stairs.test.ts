@@ -16,7 +16,7 @@ test('each pitch or hertz block inside gives a stair, highest first', () => {
   expect(stairs.map((stair) => Math.round(stair.hz))).toEqual([440, 196]);
 });
 
-test('with nothing inside there is one stair at sol 3, as v3’s block holds', () => {
+test('with nothing inside there is one stair at sol 3', () => {
   expect(readSetupStairs([], PITCHES).map((stair) => Math.round(stair.hz))).toEqual([196]);
 });
 

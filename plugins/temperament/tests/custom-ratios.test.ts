@@ -9,7 +9,7 @@ function inOctave(steps: number[], octave = OCTAVE_CENTS) {
   return { steps, octave };
 }
 
-test('with no step picked, a new step goes halfway across the widest gap, as in v3', () => {
+test('with no step picked, a new step goes halfway across the widest gap', () => {
   const added = withStepAdded(['1/1', '9/8', '8/5'], inOctave([0, 200, 800]), undefined);
 
   expect(added.added).toBe(2);
@@ -27,7 +27,7 @@ test('a worked-out ratio is saved to 6 decimals, without zeros on the end', () =
   expect(writeRatio(2 ** (1 / 12))).toBe('1.059463');
 });
 
-test('equal division from a step to itself makes a fresh equal octave of that many steps, as in v3', () => {
+test('equal division from a step to itself makes a fresh equal octave of that many steps', () => {
   const divided = withEqualDivisions(['1/1', '9/8'], inOctave([0, 204]), {
     from: 0,
     to: 0,
@@ -80,7 +80,7 @@ test('with a custom octave of 3/1, a fresh equal division divides 3/1 into equal
   expect(divided[1]).toBe(writeRatio(3 ** (1 / 13)));
 });
 
-test('a new octave keeps each step at its share of the octave, as v3 octave space does', () => {
+test('a new octave keeps each step at its share of the octave', () => {
   const stretched = withOctave(['1/1', '3/2'], inOctave([0, 1200 * Math.log2(1.5)]), TRITAVE_CENTS);
 
   expect(stretched).toEqual(['1/1', writeRatio(3 ** Math.log2(1.5))]);

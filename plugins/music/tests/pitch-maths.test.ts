@@ -35,14 +35,14 @@ test('pitch names are read in any case, with sharps and flats as # b ♯ ♭', (
   expect(readPitchName('xyz')).toBeUndefined();
 });
 
-test('v3 double sharps and flats are read too: x, * and 𝄪, and 𝄫', () => {
+test('other double sharps and flats are read too: x, * and 𝄪, and 𝄫', () => {
   expect(readPitchName('Cx')).toEqual({ base: 'C', accidental: 2 });
   expect(readPitchName('sol*')).toEqual({ base: 'sol', accidental: 2 });
   expect(readPitchName('F𝄪')).toEqual({ base: 'F', accidental: 2 });
   expect(readPitchName('B𝄫')).toEqual({ base: 'B', accidental: -2 });
 });
 
-test('East Indian names are read as their solfège, as v3 keeps them: pa is sol, dha♭ is la♭', () => {
+test('East Indian names are read as their solfège: pa is sol, dha♭ is la♭', () => {
   expect(readPitchName('pa')).toEqual({ base: 'sol', accidental: 0 });
   expect(readPitchName('dha♭')).toEqual({ base: 'la', accidental: -1 });
   expect(readPitchText('sa 5')).toEqual({ name: 'do', octave: 5 });
@@ -85,19 +85,19 @@ test('The pitch maths passes the v4 singer tests, ported: scalar transforms in C
   expect(stepPitch({ name: 'G', octave: 4 }, 3, G_MAJOR)).toEqual({ name: 'C', octave: 5 });
 });
 
-test('a scalar step from outside the scale lands on the scale first, as v3 steps: C♯ up 2 in C major is E', () => {
+test('a scalar step from outside the scale lands on the scale first: C♯ up 2 in C major is E', () => {
   const c4 = 48;
   expect(stepAlongScale(c4 + 1, C_MAJOR.scale, 2)).toBe(c4 + 4);
   expect(stepAlongScale(c4 + 1, C_MAJOR.scale, -1)).toBe(c4);
 });
 
-test('a scalar interval from outside the scale counts from the scale note that way, as v3 does: B♭ up 1 is B', () => {
+test('a scalar interval from outside the scale counts from the scale note that way: B♭ up 1 is B', () => {
   const bFlat3 = 46;
   expect(intervalInScale(bFlat3, C_MAJOR.scale, 1)).toBe(bFlat3 + 1);
   expect(intervalInScale(bFlat3, C_MAJOR.scale, -1)).toBe(bFlat3 - 2);
 });
 
-test('scale steps between two pitches count as v3 walks up: an overshoot counts as a step', () => {
+test('scale steps between two pitches count walking up: an overshoot counts as a step', () => {
   const c4 = 48;
   expect(scaleStepsBetween(c4 + 7, c4 + 12, C_MAJOR.scale)).toBe(3);
   expect(scaleStepsBetween(c4 + 1, c4 + 4, C_MAJOR.scale)).toBe(2);
@@ -114,7 +114,7 @@ test('walking up the G major scale crosses into the next octave at C', () => {
   expect(names).toEqual(['A 4', 'B 4', 'C 5', 'D 5', 'E 5', 'F♯ 5', 'G 5']);
 });
 
-test('with movable do, do is the tonic, set an octave down from F♯ to B as v3 does; without it, do is always C', () => {
+test('with movable do, do is the tonic, set an octave down from F♯ to B; without it, do is always C', () => {
   const movable = { ...G_MAJOR, isMovableDo: true };
   const dMajor = {
     ...C_MAJOR,
@@ -128,7 +128,7 @@ test('with movable do, do is the tonic, set an octave down from F♯ to B as v3 
   expect(semitoneOf({ name: 'G', octave: 4 }, movable)).toBe(55);
 });
 
-// v3 put E phrygian's and F lydian's syllables an octave above C major's, though they share its notes.
+// E phrygian's and F lydian's syllables sit in the same octave as C major's, since they share its notes.
 test.each([
   { tonic: 'D', mode: 'dorian', name: 're', offsets: [0, 2, 3, 5, 7, 9, 10], semitone: 50 },
   { tonic: 'E', mode: 'phrygian', name: 'mi', offsets: [0, 1, 3, 5, 7, 8, 10], semitone: 52 },
@@ -146,7 +146,7 @@ test.each([
   expect(semitoneOf({ name: 'do', octave: 4 }, tuning)).toBe(48);
 });
 
-test('with movable do in A minor, la is the tonic A and do is C, as v3 makes minor la-based', () => {
+test('with movable do in A minor, la is the tonic A and do is C, as minor is la-based', () => {
   const aMinor = {
     ...C_MAJOR,
     key: { tonic: 'A', mode: 'minor' },
@@ -236,7 +236,7 @@ test('B♯ belongs to the octave below its sound, as in scientific pitch notatio
   expect(semitoneOf({ name: 'Cb', octave: 4 }, C_MAJOR)).toBe(47);
 });
 
-// v3's key lists put C locrian, F phrygian and F locrian with the sharp keys; their signatures are flats.
+// C locrian, F phrygian and F locrian have flat signatures.
 test.each([
   { tonic: 'C', mode: 'locrian' },
   { tonic: 'F', mode: 'phrygian' },
@@ -245,7 +245,7 @@ test.each([
   expect(pitchFromSemitone(49, 'letters', { ...C_MAJOR, key })).toEqual({ name: 'Db', octave: 4 });
 });
 
-test('a natural key like C major spells a pitch number with flats, as v3 does, but a sharp key with sharps', () => {
+test('a natural key like C major spells a pitch number with flats, but a sharp key with sharps', () => {
   expect(pitchFromSemitone(49, 'letters', C_MAJOR, 'flat')).toEqual({ name: 'Db', octave: 4 });
   expect(pitchFromSemitone(49, 'letters', G_MAJOR, 'flat')).toEqual({ name: 'C#', octave: 4 });
 });

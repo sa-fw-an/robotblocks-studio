@@ -9,7 +9,7 @@ import { useRulerPreview } from './use-ruler-preview';
 import { useRulers } from './use-rulers';
 import { useTapping } from './use-tapping';
 
-// v3 splits in 2 unless the number box says otherwise.
+// Split makes 2 parts unless the number box says otherwise.
 const FIRST_PARTS = 2;
 
 function changeFor(mode: Mode, parts: number, piece: number): (ruler: Ruler) => Ruler {

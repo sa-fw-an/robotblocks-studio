@@ -17,7 +17,7 @@ import type { ScoreEvent } from './tuplets';
 const DEFAULT_TEMPO = 90;
 const DEFAULT_METER: ScoreMeter = { beatsPerBar: 4, beatValue: makeFraction(1, 4) };
 const DEFAULT_A4 = 440;
-// v3 writes a part whose pitches sit mostly in octave 3 or lower in the bass clef (v3 lilypond.js).
+// A part whose pitches sit mostly in octave 3 or lower is written in the bass clef.
 const HIGHEST_BASS_OCTAVE = 3;
 
 function musicSettings(project: Project): PlainObject {
@@ -117,7 +117,7 @@ type PartFrame = { name: string; start: PartState; a4: number; pickup: Fraction 
 function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart | undefined {
   const { key, meter } = frame.start;
   const spelling = { a4: frame.a4, isFlat: key.fifths < 0 };
-  // Only the pitches carry markings; v3 writes none on its drum staff.
+  // Only the pitches carry markings; the drum staff has none.
   const marks = marksOf(thread.notes);
   const events = eventsOf(thread.notes, frame.start, (note, index) => {
     const noteMarks = marks[index];

@@ -27,7 +27,7 @@ export type Turtle = {
 // What the `fill`, `hollow-line` and `wrap` mouths switch on. It lives with the thread, so a thread
 // that is stopped halfway through a mouth never leaves its turtle stuck in that mode.
 type TurtleThreadMemory = {
-  // The stack whose turtle this thread drives: its home stack, as v3's listen runs on its turtle (06 §5.1).
+  // The stack whose turtle this thread drives: its home stack (06 §5.1).
   turtle: string;
   // The corners of the shape being filled, or null when no `fill` is running.
   fillPoints: StagePoint[] | null;

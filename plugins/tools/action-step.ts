@@ -2,7 +2,7 @@ import type { EditStep, Project } from '@rbs/plugin-api';
 import { addStackStep } from './new-stack';
 import type { NewBlock } from './services';
 
-// The word, or the word with the first free number after it, so no two actions share a name (v3's save).
+// The word, or the word with the first free number after it, so no two actions share a name.
 function freeActionName(project: Project, word: string): string {
   const taken = new Set<string>();
   for (const block of Object.values(project.blocks)) {
@@ -14,7 +14,7 @@ function freeActionName(project: Project, word: string): string {
   return name;
 }
 
-/** One edit step that adds a `logic.action` named after the word, holding the blocks, as a new stack (v3's save as action). */
+/** One edit step that adds a `logic.action` named after the word, holding the blocks, as a new stack. */
 export function addActionStep(
   project: Project,
   word: string,

@@ -3,7 +3,7 @@ import { addRow } from '../grid';
 import type { Grid, GridRow } from '../grid';
 import type { Selection } from './grid-columns';
 
-// The rows v3's "add a row" wheel adds: sol 4, 392 Hz and its default drum, the kick drum.
+// The rows the add buttons add: sol 4, 392 Hz and its default drum, the kick drum.
 const NEW_PITCH: GridRow = { kind: 'pitch', pitch: { name: 'sol', octave: 4 } };
 const NEW_HERTZ: GridRow = { kind: 'hertz', hertz: 392 };
 const NEW_DRUM: GridRow = { kind: 'drum', drum: 'kick' };
@@ -22,7 +22,7 @@ type AddRowBarProps = {
 
 type AddButton = { key: string; row: GridRow };
 
-/** The buttons that add a row from inside the tool, like v3's "add a row" wheel. The new row is picked, so it can be changed straight away. */
+/** The buttons that add a row from inside the tool. The new row is picked, so it can be changed straight away. */
 export function AddRowBar(props: AddRowBarProps): ReactNode {
   const { words } = props;
   const buttons: AddButton[] = [

@@ -185,7 +185,7 @@
       },
       "blockStyle": {
         "label": "Block style",
-        "help": "Soft colours are calm; Classic colours are bright, as in Music Blocks.",
+        "help": "Soft colours are calm; Classic colours are bright.",
         "soft": "Soft",
         "classic": "Classic"
       },

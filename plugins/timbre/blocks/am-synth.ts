@@ -1,6 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 
-// Inside a timbre block, the instrument is an AM synth with this harmonicity (v3 amsynth).
+// Inside a timbre block, the instrument is an AM synth with this harmonicity.
 export default defineBlock({
   name: 'am-synth',
   palette: 'music.tone',

@@ -1,6 +1,6 @@
 import light from './light.json' with { type: 'json' };
 
-/** One block colour name's colours in a theme, copied from v3's table for that theme (04 §9.1). */
+/** One block colour name's colours in a theme (04 §9.1). */
 export type BlockColors = { fill: string; stroke: string; highlight: string };
 
 /** The window colour names every theme sets, like `ui.bg` (09 §8). */
@@ -29,14 +29,14 @@ export type Theme = {
   // How bright the stage shows, 1 for as drawn. Dark dims it, so a white drawing doesn't glare; the drawing's own
   // colours, and every export, stay as the project made them (09 §8).
   stageBrightness: number;
-  // By colour name, like `logic.flow`: v3's bright colours, the Classic block style. A name it doesn't list uses
+  // By colour name, like `logic.flow`: bright colours, the Classic block style. A name it doesn't list uses
   // the fallback rule (09 §8).
   blocks: Record<string, BlockColors>;
   // The Soft block style: the same hues, calmer. A theme without it, like High contrast, shows Classic for both.
   softBlocks?: Record<string, BlockColors>;
 };
 
-/** How blocks are coloured: Soft, calm colours, or Classic, v3's bright ones (09 §8). */
+/** How blocks are coloured: Soft, calm colours, or Classic, bright ones (09 §8). */
 export type BlockStyle = 'soft' | 'classic';
 
 /** The default theme (09 §8). */

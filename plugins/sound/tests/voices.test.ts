@@ -7,7 +7,7 @@ const LONG_LENGTH = 5;
 const THREADS = 16;
 const CHORD = [262, 330, 392];
 const STOP_SILENT_WITHIN_SECONDS = 0.05;
-// v3's gong recording rings for about 5 s.
+// The gong recording rings for about 5 s.
 const GONG_SECONDS = 5;
 const GONG = { instrument: 'drums.gong', channel: 'drum', volume: 100 };
 

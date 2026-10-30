@@ -9,7 +9,7 @@ export function disposeToneVoice(voice: ToneVoice): void {
   for (const part of voice.parts) part.dispose();
 }
 
-/** The gain a voice ends in, starting at `startGain`. Inside a crescendo it ramps over the voice's length, so the voice reaches `endLoudness` (v3 synthutils.js rampTo). */
+/** The gain a voice ends in, starting at `startGain`. Inside a crescendo it ramps over the voice's length, so the voice reaches `endLoudness`. */
 export function makeFader(request: VoiceRequest, startGain: number, output: InputNode): Gain {
   const fader = new Gain(startGain).connect(output);
   const { at, length, loudness, endLoudness } = request;

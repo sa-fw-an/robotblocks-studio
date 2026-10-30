@@ -3,7 +3,7 @@ import { setSettingStep } from '../timbre-edits';
 import type { SectionProps } from './section-props';
 import { SettingSlider } from './setting-slider';
 
-// The envelope block's slots count 0 to 100, as in v3; the design keeps seconds and a 0 to 1 level.
+// The envelope block's slots count 0 to 100; the design keeps seconds and a 0 to 1 level.
 const PERCENT = 100;
 const PARTS = ['attack', 'decay', 'sustain', 'release'] as const;
 

@@ -2,8 +2,8 @@ import { defineBlock } from '@rbs/plugin-api';
 import { NOTE_NAMES, OCTAVES } from '../center-pitch';
 import { customSampleInstrument } from '../read-samples';
 
-// v3's customsample: plugged into set instrument, it plays this sound file as an instrument. The
-// file slot is v3's audiofile block. No file chosen plays a simple synth, so a converted example still runs.
+// Plugged into set instrument, it plays this sound file as an instrument. The file slot holds an
+// audio file block. No file chosen plays a simple synth, so a converted example still runs.
 export default defineBlock({
   name: 'custom-sample',
   palette: 'music.tone',

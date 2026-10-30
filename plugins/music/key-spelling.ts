@@ -3,7 +3,7 @@ import type { PitchName } from './pitch-names';
 import { withinOctave } from './scales';
 import type { Key, Scale } from './scales';
 
-/** How a key spells pitches: with sharps, with flats, or "natural", as v3 calls keys like C major that have neither. */
+/** How a key spells pitches: with sharps, with flats, or "natural" for keys like C major that have neither. */
 export type Spelling = 'sharp' | 'flat' | 'natural';
 
 // How many fifths above C each letter is, C D E F G A B: F is one below, B five above.
@@ -49,7 +49,7 @@ export function keyFifths(key: Key, offsets: readonly number[]): number {
   return fifthsAboveC(tonic) + (MODE_FIFTHS[key.mode] ?? otherModeFifths(offsets));
 }
 
-// v3 spelled from lists of keys, which put C locrian and F phrygian with the sharp keys; the signature is flats.
+// Spelling follows the key signature, so C locrian and F phrygian use flats.
 /** How a key spells pitches outside its scale: by the sharps or flats of its key signature. */
 export function spellingOf(key: Key, offsets: readonly number[]): Spelling {
   const fifths = keyFifths(key, offsets);

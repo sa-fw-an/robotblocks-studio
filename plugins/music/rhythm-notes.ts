@@ -6,8 +6,8 @@ import { FIRST_PITCH } from './pitch-names';
 import { emptyNote, playNote } from './play-note';
 import type { Player } from './player';
 
-// v3's rhythm blocks play without the note block, so their notes start no beat hook.
-/** Plays `count` notes of one value on sol 4, or on the drum `set-drum` picked, as v3's rhythm and simple tuplet do. */
+// Rhythm blocks play without the note block, so their notes start no beat hook.
+/** Plays `count` notes of one value on sol 4, or on the drum `set-drum` picked, for rhythm and simple tuplet. */
 export function* playRhythmNotes(player: Player, count: number, value: Fraction): MayPause<void> {
   const thread = player.ctx.memory(musicMemory);
   const hooks = thread.beatHooks;

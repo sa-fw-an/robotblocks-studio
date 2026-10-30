@@ -34,7 +34,7 @@ type SliderProps = {
   moveTo: (hz: number) => void;
 };
 
-// The arrow keys move by semitones, not by the browser's own small steps (v3 keyHandler).
+// The arrow keys move by semitones, not by the browser's own small steps.
 function FrequencySlider({ api, label, hertzText, hz, range, setHz, moveTo }: SliderProps) {
   const lastDragTone = useRef(0);
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -74,7 +74,7 @@ type ColumnProps = {
   setHz: (hz: number) => void;
 };
 
-/** One slider from an octave below its starting frequency to an octave above, with Move up, Move down and Reset (v3 MakeToolbar). */
+/** One slider from an octave below its starting frequency to an octave above, with Move up, Move down and Reset. */
 export function SliderColumn({ api, number, hz, startingHz, setHz }: ColumnProps): ReactNode {
   const range = rangeOf(startingHz);
   const moveTo = (changed: number) => {

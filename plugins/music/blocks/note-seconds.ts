@@ -13,7 +13,7 @@ export default defineBlock({
     seconds: { type: 'number', default: 0.5, rules: { more: 0 }, quickPicks: [0.25, 0.5, 1, 2] },
   },
   mouths: ['do'],
-  // Like `note`, but its length is in seconds, so the tempo doesn't change it (v3's note in milliseconds).
+  // Like `note`, but its length is in seconds, so the tempo doesn't change it.
   *run(ctx, { seconds }) {
     const built = emptyNote(NO_NOTE_VALUE);
     const signal = yield* collectNote(ctx, built);

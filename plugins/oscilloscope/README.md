@@ -1,7 +1,6 @@
 # oscilloscope plugin
 
-The Oscilloscope tool: the shape of the sound being heard now, as a moving wave. Rewritten from
-v3's `widgets/oscilloscope.js`.
+The Oscilloscope tool: the shape of the sound being heard now, as a moving wave.
 
 ## Blocks
 
@@ -13,10 +12,10 @@ v3's `widgets/oscilloscope.js`.
 
 - On every screen frame it reads the `sound.scope` service and draws the wave in the theme's
   accent colour on its background colour.
-- **Zoom in** and **Zoom out** change the zoom by a third, as in v3; it never zooms out past the
+- **Zoom in** and **Zoom out** change the zoom by a third; it never zooms out past the
   whole wave. **Pause** keeps the last wave; zoom still works while paused.
-- It shows one wave for all the sound together. v3 shows one wave per turtle; that needs the
-  sound plugin to keep each thread's sound apart.
+- It shows one wave for each turtle that has sounded, from the sound plugin's scope of each
+  thread's sound.
 
 ## Needs
 

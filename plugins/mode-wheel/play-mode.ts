@@ -3,7 +3,7 @@ import type { SoundService } from '../sound/services';
 import { STEPS_PER_OCTAVE } from './mode-pattern';
 import type { ModeSteps } from './mode-pattern';
 
-// v3 plays each note for 1/3 s, with 1/8 s between them (modewidget.js _playAll).
+// Each note plays for 1/3 s, with 1/8 s between them.
 const NOTE_SECONDS = 0.333;
 const GAP_SECONDS = 0.125;
 const MILLISECONDS_PER_SECOND = 1000;
@@ -13,7 +13,7 @@ const PREVIEW_INSTRUMENT = 'sound.electronic-synth';
 const PREVIEW_CHANNEL = 'mode-wheel';
 const PREVIEW_VOLUME = 50;
 
-/** The steps a play goes through: up the mode, the octave, then back down, as v3 does. */
+/** The steps a play goes through: up the mode, the octave, then back down. */
 export function playOrder(steps: ModeSteps): number[] {
   const up = steps.flatMap((isIn, step) => (isIn ? [step] : []));
   return [...up, STEPS_PER_OCTAVE, ...up.toReversed()];

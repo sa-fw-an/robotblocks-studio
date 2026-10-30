@@ -1,7 +1,7 @@
 # status plugin
 
 The Status tool: a live table with a row for each running turtle (thread) and a column for each
-value the blocks inside the status block pick. Rewritten from v3's `widgets/status.js`.
+value the blocks inside the status block pick.
 
 ## Blocks
 
@@ -13,7 +13,7 @@ value the blocks inside the status block pick. Rewritten from v3's `widgets/stat
 
 - It reads `api.engine.listThreads()` four times a second on a page timer. Each row shows the
   thread's name, its run time in seconds, and its fields. Stopped, it says nothing is running.
-- As in v3, the blocks inside the status block pick the columns: each `logic.print` there adds a
+- The blocks inside the status block pick the columns: each `logic.print` there adds a
   column for the value block plugged into it. A `logic.get` shows that variable; `turtle.x`,
   `turtle.y` and `turtle.heading` show where the thread's turtle is; `music.current-pitch`,
   `music.whole-notes-played`, `music.current-meter`, `music.tempo` and `music.key` show music's

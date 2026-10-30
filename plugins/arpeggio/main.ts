@@ -5,7 +5,7 @@ import { ArpeggioView } from './arpeggio-view';
 export default definePlugin({
   blocks: [arpeggioBlock],
   templates: [
-    // v3's arpeggio macro (WidgetBlocks.js `arpeggiomatrix`): 4 steps, a 1/16 note of do 4 inside.
+    // The palette's arpeggio: 4 steps, a 1/16 note of do 4 inside.
     {
       name: 'arpeggio',
       palette: 'tools.tools',

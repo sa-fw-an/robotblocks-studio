@@ -26,7 +26,7 @@ test('a ruler longer than a whole note still goes once round', () => {
   expect(pieceTurns(long)).toEqual([{ from: 0, to: 1 }]);
 });
 
-test('as in v3, the first ruler is the innermost ring, and the rings do not overlap', () => {
+test('the first ruler is the innermost ring, and the rings do not overlap', () => {
   const inner = ringOf(0, 2, 300);
   const outer = ringOf(1, 2, 300);
 

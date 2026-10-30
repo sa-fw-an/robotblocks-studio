@@ -13,7 +13,7 @@ export default defineBlock({
   shape: 'holder',
   slots: { dots: { type: 'number', default: 1, rules: { min: 0, max: 4, whole: true } } },
   mouths: ['do'],
-  // As in v3, dots inside dots add up: a dot inside a dot is two dots, 7/4 of the length, not 3/2 × 3/2.
+  // Dots inside dots add up: a dot inside a dot is two dots, 7/4 of the length, not 3/2 × 3/2.
   *run(ctx, { dots }) {
     const thread = ctx.memory(musicMemory);
     const before = { lengthFactor: thread.lengthFactor, dotCount: thread.dotCount };

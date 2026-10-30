@@ -92,7 +92,7 @@ function spelledAbove(
   return { name: writePitchName({ base: names[letter] ?? 'C', accidental }), octave };
 }
 
-/** Moves a pitch to one note of a chord built on it: scale steps first, then semitones spelled as their interval, as v3's chords do. */
+/** Moves a pitch to one note of a chord built on it: scale steps first, then semitones spelled as their interval. */
 export function chordPitch(pitch: PitchValue, chordNote: ChordNote, tuning: Tuning): PitchValue {
   const semitone = semitoneOf(pitch, tuning);
   if (semitone === undefined) return pitch;

@@ -56,7 +56,7 @@ test.each([
   expect(clefs(grid)).toEqual(expected.clefs);
 });
 
-test('guide lines reach three lines past the staff, as in v3', () => {
+test('guide lines reach three lines past the staff', () => {
   const guides = showStaffIn('treble').rows.filter((row) => row.color === STAFF_GUIDE_COLOR);
 
   expect(guides.map((row) => row.y)).toEqual([-50, -25, 0, 25, 50, 75, 100, 125, 150, 175, 200]);

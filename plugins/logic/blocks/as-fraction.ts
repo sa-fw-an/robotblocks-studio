@@ -6,6 +6,6 @@ export default defineBlock({
   shape: 'value',
   gives: 'text',
   slots: { value: { type: 'number', default: 0.5 } },
-  // Text, like v3's float to fraction, so print shows 1/2; a number slot still reads it exactly.
+  // Text, so print shows 1/2; a number slot still reads it exactly.
   run: (_ctx, { value }) => fractionToText(fractionFromNumber(value)),
 });

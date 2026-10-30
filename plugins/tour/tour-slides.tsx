@@ -204,7 +204,7 @@ function SlidesHeader(props: { api: PluginApi; titleId: string; close: () => voi
   );
 }
 
-/** The welcome tour: v3's "Take a tour" slides, one at a time, with a picture, words, arrows and a count. Not modal. */
+/** The welcome tour: the "Take a tour" slides, one at a time, with a picture, words, arrows and a count. Not modal. */
 export function TourSlides(props: SlidesProps): ReactNode {
   const { api, tour, slide, close } = props;
   const windowRef = useRef<HTMLDivElement>(null);

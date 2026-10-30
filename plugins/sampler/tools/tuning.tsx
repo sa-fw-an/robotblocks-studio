@@ -10,7 +10,7 @@ import type { ControlProps } from './sample-controls';
 const IN_TUNE_CENTS = 10;
 const CENTS_PER_OCTAVE = 1200;
 
-// A number of cents as v3 shows them: +12, 0 or -12.
+// A number of cents shown with its sign: +12, 0 or -12.
 function withSign(cents: number): string {
   return `${cents > 0 ? '+' : ''}${String(cents)}`;
 }
@@ -46,7 +46,7 @@ function useReading(api: PluginApi, asset: ProjectAsset): Reading {
 
 type TunerProps = { props: ControlProps; asset: ProjectAsset; cents: number };
 
-/** v3's tuner: the sound's pitch, after the cents slider, against the note the sample says it is. */
+/** The tuner: the sound's pitch, after the cents slider, against the note the sample says it is. */
 function Tuner({ props, asset, cents }: TunerProps): ReactNode {
   const { api, sample } = props;
   const reading = useReading(api, asset);
@@ -70,7 +70,7 @@ function Tuner({ props, asset, cents }: TunerProps): ReactNode {
   );
 }
 
-// A needle on a scale from 50 cents flat to 50 cents sharp, as v3's tuner draws one. The scale's
+// A needle on a scale from 50 cents flat to 50 cents sharp. The scale's
 // drawing units are cents, so the needle sits at its own number.
 function Needle({ api, off }: { api: PluginApi; off: number }): ReactNode {
   const shown = Math.min(Math.max(off, LOWEST_CENTS), HIGHEST_CENTS);
@@ -119,7 +119,7 @@ type CentsProps = {
   onDrag: (cents: number | undefined) => void;
 };
 
-// v3's cents slider, its number and a Reset button. A drag is saved once, when it stops.
+// The cents slider, its number and a Reset button. A drag is saved once, when it stops.
 function CentsSlider({ props, cents, onDrag }: CentsProps): ReactNode {
   const { api, sample } = props;
   const finish = (): void => {

@@ -55,7 +55,7 @@ function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
   yield* waitThroughNote(player.ctx, note);
 }
 
-// As in v3, a note with no pitch, like a rest, makes the pitch before the last one the same as the last one.
+// A note with no pitch, like a rest, makes the pitch before the last one the same as the last one.
 function rememberPitch(thread: MusicThreadMemory, built: NoteBeingBuilt): void {
   thread.pitchBeforeLast = thread.lastPitch;
   thread.lastPitch = built.firstPitch ?? thread.lastPitch;

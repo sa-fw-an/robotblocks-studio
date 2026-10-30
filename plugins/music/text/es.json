@@ -323,7 +323,7 @@
       "pitch": "altura",
       "as": "como"
     },
-    "help": "Da una altura como letra, nombre de solfeo, hercios, número de altura u otra forma que da el conversor de alturas de v3, como su grado en la escala o su altura en el pentagrama.",
+    "help": "Da una altura como letra, nombre de solfeo, hercios, número de altura u otro dato de la altura, como su grado en la escala o su altura en el pentagrama.",
     "options": {
       "letter": "letra",
       "solfege": "solfeo",
@@ -942,7 +942,7 @@
   },
   "free-time": {
     "label": "tiempo libre",
-    "help": "Existe para que los proyectos de Music Blocks se abran. Aquí las notas siempre guardan el tiempo exacto, así que los bloques de adentro suenan como siempre."
+    "help": "Aquí las notas siempre guardan el tiempo exacto, así que los bloques de adentro suenan como siempre."
   },
   "tempo": {
     "label": "tempo",
@@ -954,7 +954,7 @@
   },
   "current-meter": {
     "label": "compás actual",
-    "help": "El compás de esta tortuga, escrito como lo escribe v3: 4:4 son 4 pulsos de una nota de 1/4."
+    "help": "El compás de esta tortuga, escrito como pulsos y valor del pulso: 4:4 son 4 pulsos de una nota de 1/4."
   },
   "accent": {
     "label": "acento",

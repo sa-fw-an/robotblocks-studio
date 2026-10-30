@@ -1,6 +1,6 @@
 import type { ScoreDrum } from './services';
 
-// Each drum's short name in sheet music, as v3 writes it (v3 synthutils.js DRUMNAMES). Others are written as a hi-hat, as in v3.
+// Each drum's short name in sheet music. Others are written as a hi-hat.
 const SHORT_NAMES: Record<string, string> = {
   'drums.kick': 'bd',
   'drums.snare': 'sn',

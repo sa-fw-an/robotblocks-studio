@@ -1,6 +1,6 @@
 import type { NamedMode } from '../music/services';
 
-/** Which of the 12 semitones above the tonic are in the mode. Step 0, the tonic, is always in (v3 modewidget.js). */
+/** Which of the 12 semitones above the tonic are in the mode. Step 0, the tonic, is always in. */
 export type ModeSteps = readonly boolean[];
 
 export const STEPS_PER_OCTAVE = 12;
@@ -22,7 +22,7 @@ function turnOnce(steps: ModeSteps, by: number): boolean[] {
   );
 }
 
-/** Turns the wheel one step (1 clockwise, -1 the other way), and on until a note reaches the tonic, as v3 does. */
+/** Turns the wheel one step (1 clockwise, -1 the other way), and on until a note reaches the tonic. */
 export function rotateSteps(steps: ModeSteps, by: 1 | -1): boolean[] {
   let turned = turnOnce(steps, by);
   while (turned[0] !== true) turned = turnOnce(turned, by);

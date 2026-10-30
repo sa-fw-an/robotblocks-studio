@@ -129,7 +129,7 @@ test('inside a crescendo the fader ramps over the note, so the voice ends at its
   );
 });
 
-test("an AM or FM synth plays its loudness through its fader, at full velocity, so its modulator keeps v3's depth", () => {
+test('an AM or FM synth plays its loudness through its fader, at full velocity, so its modulator keeps its full depth', () => {
   startSynthVoice('am', { ...NOTE, loudness: 0.5 }, OUTPUT);
   startSynthVoice('fm', { ...NOTE, loudness: 0.5 }, OUTPUT);
 
@@ -209,7 +209,7 @@ test('white and brown noise each make their own kind of noise', () => {
   ]);
 });
 
-test("the FM synth uses v3's settings: harmonicity 1, modulation index 10, square modulation", () => {
+test('the FM synth uses harmonicity 1, modulation index 10, square modulation', () => {
   startSynthVoice('fm', NOTE, OUTPUT);
 
   const made = heard.calls.find((call) => call.startsWith('new FMSynth')) ?? '';
@@ -232,7 +232,7 @@ function modulationAttackOf(synth: 'AMSynth' | 'FMSynth'): unknown {
   return options.modulationEnvelope.attack;
 }
 
-test('a first AM or FM note swells its modulation in over 0.5 s, as in v3', () => {
+test('a first AM or FM note swells its modulation in over 0.5 s', () => {
   startSynthVoice('am', NOTE, OUTPUT);
   startSynthVoice('fm', NOTE, OUTPUT);
 
@@ -246,7 +246,7 @@ test('an AM or FM note that follows on starts its modulation full, so it never s
   expect([modulationAttackOf('AMSynth'), modulationAttackOf('FMSynth')]).toEqual([0.001, 0.001]);
 });
 
-test("the simple synths use v3's quick envelope: 30 ms in and 30 ms out", () => {
+test('the simple synths use a quick envelope: 30 ms in and 30 ms out', () => {
   startSynthVoice('square', NOTE, OUTPUT);
 
   expect(heard.calls).toContain(
@@ -254,7 +254,7 @@ test("the simple synths use v3's quick envelope: 30 ms in and 30 ms out", () => 
   );
 });
 
-test("the electronic synth is v3's: Tone's AM synth with Tone's own settings", () => {
+test("the electronic synth is Tone's AM synth with Tone's own settings", () => {
   startSynthVoice('electronic', NOTE, OUTPUT);
 
   expect(heard.calls).toContain('new AMSynth []');

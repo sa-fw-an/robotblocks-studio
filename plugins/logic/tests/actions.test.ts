@@ -70,7 +70,7 @@ test('logic: actions recurse, and each call reads its own inputs', () => {
   expect(seenInputs).toEqual([1, 2]);
 });
 
-test("a do with no inputs passes on the caller's inputs, as in v3", () => {
+test("a do with no inputs passes on the caller's inputs", () => {
   const LEAF_ACTION = { id: 'a2', slots: { name: 'leaf' } };
   let leafInput: unknown;
   const world = makeFakeWorld({

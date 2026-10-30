@@ -5,7 +5,7 @@ import type { TourStep } from './tour-steps';
 /** One slide of the welcome tour: its words' key under `slides.`, its picture, and the part its "Show me" points at. */
 export type Slide = { name: string; picture: PictureName; target?: string; isShowAround?: boolean };
 
-// v3's "Take a tour" slides in v3's order (js/turtledefs.js, HELPCONTENT), told in our words.
+// The "Take a tour" slides, in the order they are shown.
 // Slides about parts we don't have are left out: the guide, record, statistics, merge, JavaScript and extract.
 export const SLIDES: readonly Slide[] = [
   { name: 'welcome', picture: 'stack', isShowAround: true },

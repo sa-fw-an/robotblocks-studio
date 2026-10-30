@@ -1,9 +1,9 @@
 import type { BlockCtx, BlockId, Value } from '@rbs/plugin-api';
 import memory from './memory';
 
-// v3's heap holds at most 1,000 entries (HeapBlocks.js).
+// A heap holds at most 1,000 entries.
 const LARGEST_HEAP = 1000;
-// In v3's index heap, -1 means the last entry.
+// In index heap, -1 means the last entry.
 const LAST_ENTRY = -1;
 
 /** The heap of this stack. A stack's heap starts empty. */
@@ -26,13 +26,13 @@ export function replaceHeap(ctx: BlockCtx, entries: Value[]): void {
   ctx.sharedMemory(memory).heaps[ctx.thread.home] = entries;
 }
 
-/** A place in the heap, counting from 1, kept from 1 to 1,000 as in v3. */
+/** A place in the heap, counting from 1, kept from 1 to 1,000. */
 export function heapPlace(heap: readonly Value[], index: number): number {
   if (index === LAST_ENTRY) return Math.max(heap.length, 1);
   return Math.min(Math.max(Math.floor(index), 1), LARGEST_HEAP);
 }
 
-/** Like v3, reading or setting past the end first fills the gap with 0. */
+/** Reading or setting past the end first fills the gap with 0. */
 export function fillTo(heap: Value[], place: number): void {
   while (heap.length < place) heap.push(0);
 }

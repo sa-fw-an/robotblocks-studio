@@ -7,7 +7,7 @@ export default defineBlock({
   name: 'clear',
   palette: 'graphics',
   shape: 'command',
-  // Like v3: clears the drawing, and this turtle goes home with a fresh pen.
+  // Clears the drawing, and this turtle goes home with a fresh pen.
   run(ctx) {
     const turtle = findTurtle(ctx);
     Object.assign(turtle, makeTurtleAtHome(turtle.stack, turtle.number));

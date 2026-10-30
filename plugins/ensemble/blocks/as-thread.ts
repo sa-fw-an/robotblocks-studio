@@ -7,7 +7,7 @@ export default defineBlock({
   shape: 'holder',
   mouths: ['do'],
   slots: THREAD_NAME_SLOTS,
-  // The named turtle runs the blocks inside, then this thread drives its own turtle again (v3's set turtle).
+  // The named turtle runs the blocks inside, then this thread drives its own turtle again.
   *run(ctx, { name }) {
     const turtles = turtleServiceOf(ctx);
     const before = turtles.drive(ctx, findMember(ctx, name).stack);

@@ -3,11 +3,11 @@ import type { PluginApi } from '@rbs/plugin-api';
 import type { Matrix } from './matrix-model';
 import { playDrum, playPitch } from './matrix-sounds';
 
-// v3 gives each row a second, and plays the drum a quarter of a second after the pitch (pitchdrummatrix.js).
+// Each row gets a second, and the drum plays a quarter of a second after the pitch.
 const ROW_MILLISECONDS = 1000;
 const DRUM_AFTER_MILLISECONDS = 250;
 
-/** Plays a row's pitch, then its drum a moment later, as clicking a cell does in v3. A row with no drum stays quiet. */
+/** Plays a row's pitch, then its drum a moment later, as clicking a cell does. A row with no drum stays quiet. */
 export function playRow(api: PluginApi, matrix: Matrix, row: number): () => void {
   const pitch = matrix.pitches[row];
   const drum = matrix.drumOfRow[row];

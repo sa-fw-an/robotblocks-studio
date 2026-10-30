@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 export type Mode = 'split' | 'join' | 'rest' | 'tap';
 
 const MODES: readonly Mode[] = ['split', 'join', 'rest', 'tap'];
-// v3's number box takes 2 to 128 parts.
+// The number box takes 2 to 128 parts.
 const FEWEST_PARTS = 2;
 const MOST_PARTS = 128;
 
@@ -23,7 +23,7 @@ function readParts(text: string): number | undefined {
   return Math.min(MOST_PARTS, Math.max(FEWEST_PARTS, parts));
 }
 
-/** Picks what a click on a piece does, and how many parts Split makes (v3's buttons and number box). */
+/** Picks what a click on a piece does, and how many parts Split makes. */
 export function ModeBar(props: ModeBarProps): ReactNode {
   const { words } = props;
   const groupName = useId();

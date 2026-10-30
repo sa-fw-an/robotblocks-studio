@@ -49,7 +49,7 @@ test('scale-degree follows the key: degree 1 of G major is sol, degree 8 is sol 
   expect(playedPitches(world)).toEqual([['sol 4'], ['sol 5']]);
 });
 
-// v3 put some degrees an octave out; every degree above the tonic must climb from it.
+// Every degree above the tonic must climb from it, none an octave out.
 test.each([
   { key: 'C', names: ['do 4', 're 4', 'mi 4', 'fa 4', 'sol 4', 'la 4', 'ti 4'] },
   { key: 'A', names: ['la 4', 'ti 4', 'do♯ 5', 're 5', 'mi 5', 'fa♯ 5', 'sol♯ 5'] },
@@ -86,7 +86,7 @@ test('accidental sets the sign on each pitch inside: natural fa# is fa, sharp fa
   ]);
 });
 
-test('a transpose inside an invert is mirrored, and one outside it is not, as v3 orders them', () => {
+test('a transpose inside an invert is mirrored, and one outside it is not', () => {
   const center = { name: 'sol', octave: 4 };
   const inside = makeFakeWorld({
     mouths: [mouthOf([transpose, { semitones: 2 }]), mouthOf([pitch, { pitch: 'sol 4' }])],
@@ -127,7 +127,7 @@ test('scalar-transpose moves pitches along the scale: 1 makes sol into la, 2 mak
   ]);
 });
 
-test('ratio-transpose multiplies the hertz and names the note by its nearest pitch and cents, as v3 does', () => {
+test('ratio-transpose multiplies the hertz and names the note by its nearest pitch and cents', () => {
   const world = holderAroundPitch(ratioTranspose, { ratio: 2 }, 'A4');
   const fifth = holderAroundPitch(ratioTranspose, { ratio: 1.5 }, 'A4');
 

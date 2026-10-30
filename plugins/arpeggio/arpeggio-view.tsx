@@ -6,10 +6,10 @@ import { ArpeggioToolbar } from './arpeggio-toolbar';
 import { listSounds, shiftMarks } from './marks';
 import { useArpeggio } from './use-arpeggio';
 
-// Shift with the up or down arrow moves every mark a row, as v3's keys do.
+// Shift with the up or down arrow moves every mark a row.
 const SHIFT_KEYS: Record<string, number> = { ArrowUp: 1, ArrowDown: -1 };
 
-/** The Arpeggio tool: mark a semitone for each step, hear the notes inside played through them, save as an action (v3 arpeggio.js). */
+/** The Arpeggio tool: mark a semitone for each step, hear the notes inside played through them, save as an action. */
 export function ArpeggioView(props: ToolProps): ReactNode {
   const { api, toolWindow } = props;
   const { notes, marks, change, toggle, player } = useArpeggio(props);

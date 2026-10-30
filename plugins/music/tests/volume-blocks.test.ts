@@ -35,7 +35,7 @@ test('accent below 0 makes the notes softer, and never louder than 100', () => {
   expect(world.sound.notes.map((booking) => booking.volume)).toEqual([25, 100]);
 });
 
-test('accent also scales an instrument with its own volume, as v3 scales every instrument', () => {
+test('accent also scales an instrument with its own volume, as accent scales every instrument', () => {
   const world = makeFakeWorld({ mouths: [PITCH_SOL] });
   runBlock(setInstrumentVolume, world, { instrument: 'sound.electronic-synth', volume: 40 });
 
@@ -70,7 +70,7 @@ test("set instrument volume plays that instrument at its own volume, and others 
   expect(world.sound.notes.map((booking) => booking.volume)).toEqual([90, 50]);
 });
 
-test('set instrument volume of an instrument not in use plays the notes after it on that one, as v3 does', () => {
+test('set instrument volume of an instrument not in use plays the notes after it on that one', () => {
   const world = makeFakeWorld({
     mouths: [
       mouthOf(
@@ -85,7 +85,7 @@ test('set instrument volume of an instrument not in use plays the notes after it
   expect(world.sound.notes.map((booking) => booking.instrument)).toEqual(['sound.trumpet']);
 });
 
-test('volume gives the master volume, as v3 master volume does: 100 until set master volume runs', () => {
+test('volume gives the master volume: 100 until set master volume runs', () => {
   const world = makeFakeWorld();
   expect(runBlock(volume, world)).toBe(100);
 
@@ -114,7 +114,7 @@ test('an instrument slot holding something that is not a name stops the thread',
   expect(() => runBlock(instrumentVolume, world, { instrument: 3 })).toThrow('notInstrument');
 });
 
-test('the volume quick picks are v3 dynamics, ppp 10 to fff 100', () => {
+test('the volume quick picks are dynamics, ppp 10 to fff 100', () => {
   expect(setVolume.slots).toMatchObject({
     volume: { quickPicks: [10, 20, 30, 40, 50, 60, 80, 100] },
   });

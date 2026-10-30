@@ -6,7 +6,7 @@ export default defineBlock({
   palette: 'pitch',
   shape: 'holder',
   mouths: ['do'],
-  // Lowers each pitch's own letter a semitone: flat fa is fa♭. v3 moved it and spelled it by the key, as mi.
+  // Lowers each pitch's own letter a semitone: flat fa is fa♭, not mi.
   *run(ctx) {
     return yield* runMouthWithPitchChange(ctx, { kind: 'accidental', semitones: -1 });
   },

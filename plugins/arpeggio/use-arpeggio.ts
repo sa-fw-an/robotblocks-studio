@@ -16,7 +16,7 @@ export function useArpeggio({ api, toolWindow }: ToolProps) {
     setMarks(changed);
     toolWindow.setUnsavedWork(true);
   };
-  // A new mark plays the first note moved up to it, as v3's __playCell does.
+  // A new mark plays the first note moved up to it.
   const toggle = (step: number, semitones: number) => {
     const changed = toggleMark(marks, step, semitones);
     change(changed);

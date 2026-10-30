@@ -30,7 +30,7 @@ function hertzIn(name: string, pitchName: string, octave: number, base = C4): nu
   return tunedHertz({ name: pitchName, octave }, tuningIn(name, base));
 }
 
-test('the temperaments are the ones 07 §8 lists, with v3 two meantones: 19 and 21 steps', () => {
+test('the temperaments are the ones 07 §8 lists, with two meantones: 19 and 21 steps', () => {
   expect(TEMPERAMENT_NAMES).toEqual([
     'equal',
     'just',
@@ -57,14 +57,14 @@ test('equal temperament gives exactly the first-release hertz for every pitch', 
   }
 });
 
-test('just intonation counts from A as v3 does, so C4 is 264 Hz, with a pure fifth and third above it', () => {
+test('just intonation counts from A, so C4 is 264 Hz, with a pure fifth and third above it', () => {
   expect(hertzIn('just', 'C', 4)).toBeCloseTo(264, 9);
   expect(hertzIn('just', 'G', 4)).toBeCloseTo(396, 9);
   expect(hertzIn('just', 'E', 4)).toBeCloseTo(330, 9);
   expect(hertzIn('just', 'A', 5)).toBeCloseTo(880, 9);
 });
 
-// v3 listed B♭ as 9/5 but tuned it 16/9, a Pythagorean seventh.
+// B♭ is 16/9, a Pythagorean seventh, not 9/5.
 test('just intonation tunes by the interval above the base: B♭ is a five-limit minor seventh, 9/5', () => {
   expect(hertzIn('just', 'Bb', 4)).toBeCloseTo((264 * 9) / 5, 9);
 });
@@ -75,7 +75,7 @@ test('Pythagorean tuning counts from A, and its major third is 81/64', () => {
   expect(hertzIn('pythagorean', 'E', 4)).toBeCloseTo((c4 * 81) / 64, 9);
 });
 
-// v3's 1/3-comma table was 19 equal steps, which is close but not the tuning.
+// 1/3-comma meantone is close to 19 equal steps, but not the same tuning.
 test('1/3-comma meantone tells C♯ from D♭, and its minor third is pure, 6/5', () => {
   const fifth = 1.5 / (81 / 80) ** (1 / 3);
   const c4 = hertzIn('meantone-third', 'C', 4);
@@ -85,8 +85,8 @@ test('1/3-comma meantone tells C♯ from D♭, and its minor third is pure, 6/5'
   expect(hertzIn('meantone-third', 'Eb', 4) / c4).toBeCloseTo(6 / 5, 12);
 });
 
-// v3's quarter-comma table was pure five-limit ratios, like 9/8 and 3/2, which is just intonation, not meantone.
-test('v3 quarter-comma meantone narrows every fifth to 5^(1/4), so its major third is pure and its tone half of it', () => {
+// Quarter-comma meantone is not pure five-limit ratios like 9/8 and 3/2, which would be just intonation.
+test('quarter-comma meantone narrows every fifth to 5^(1/4), so its major third is pure and its tone half of it', () => {
   const fifth = 5 ** (1 / 4);
   const c4 = hertzIn('meantone-quarter', 'C', 4);
   expect(hertzIn('meantone-quarter', 'G', 4) / c4).toBeCloseTo(fifth, 12);
@@ -97,7 +97,7 @@ test('v3 quarter-comma meantone narrows every fifth to 5^(1/4), so its major thi
   expect(hertzIn('meantone-quarter', 'A', 4)).toBeCloseTo(440, 9);
 });
 
-// v3 tuned C♯ and D♭ alike in just and Pythagorean tuning, though each tuning tells them apart.
+// Just and Pythagorean tuning each tell C♯ and D♭ apart.
 test('just intonation and Pythagorean tuning tell a chromatic semitone from a diatonic one', () => {
   const justC4 = hertzIn('just', 'C', 4);
   expect(hertzIn('just', 'C#', 4) / justC4).toBeCloseTo(25 / 24, 12);
@@ -121,14 +121,14 @@ test('our quarter-comma meantone has a pure major third, from four fifths of 5^(
   expect(hertzIn('meantone', 'G', 4) / c4).toBeCloseTo(5 ** (1 / 4), 12);
 });
 
-test('v3 equal temperaments keep A4 at the A4 setting and step by each name: 19 steps tell C♯ from D♭', () => {
+test('equal temperaments keep A4 at the A4 setting and step by each name: 19 steps tell C♯ from D♭', () => {
   expect(hertzIn('equal-19', 'A', 4)).toBeCloseTo(440, 9);
   expect(hertzIn('equal-19', 'C#', 5) / hertzIn('equal-19', 'C', 5)).toBeCloseTo(2 ** (1 / 19), 12);
   expect(hertzIn('equal-19', 'Db', 5) / hertzIn('equal-19', 'C', 5)).toBeCloseTo(2 ** (2 / 19), 12);
   expect(hertzIn('equal-5', 'A', 4)).toBeCloseTo(440, 9);
 });
 
-// Each step count names its notes by its own fifth (7 of 12, 10 of 17, 11 of 19, 18 of 31); v3 shared steps out by hand.
+// Each step count names its notes by its own fifth (7 of 12, 10 of 17, 11 of 19, 18 of 31), not by hand.
 test.each([
   { steps: 17, name: 'C#', above: 2 },
   { steps: 17, name: 'Db', above: 1 },

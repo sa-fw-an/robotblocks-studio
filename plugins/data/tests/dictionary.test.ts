@@ -22,7 +22,7 @@ test('dictionaries are shared by name between stacks, like variables, whatever t
   expect(runBlock(get, makeFakeCtx(run, 's2'), { name: ' notes ', key: 'first' })).toBe(4);
 });
 
-test('get value gives 0 for a missing dictionary or key, as in v3', () => {
+test('get value gives 0 for a missing dictionary or key', () => {
   const ctx = makeFakeCtx(makeFakeRun());
   runBlock(set, ctx, { name: 'Notes', key: 'first', value: 4 });
 
@@ -75,7 +75,7 @@ test('set dictionary fails kindly when the text is not a dictionary', () => {
   );
 });
 
-test("a name or key JavaScript keeps for itself fails kindly, as v3's does", () => {
+test('a name or key JavaScript keeps for itself fails kindly', () => {
   const ctx = makeFakeCtx(makeFakeRun());
 
   expect(() => runBlock(set, ctx, { name: 'Notes', key: '__proto__', value: 1 })).toThrow(

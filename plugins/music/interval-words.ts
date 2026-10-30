@@ -1,6 +1,6 @@
 import { SEMITONES_PER_OCTAVE } from './scales';
 
-// Copied from v3's SEMITONETOINTERVALMAP (js/utils/musicutils-i18n.js): by semitones, then by letter steps.
+// Interval names by semitones, then by letter steps.
 // Fixed English words, the same in every language, so a program that compares them acts the same everywhere (04 §18).
 const NAMES_BY_SEMITONES: Record<number, Record<number, string>> = {
   0: { 0: 'Perfect unison', 1: 'Diminished second' },
@@ -42,7 +42,7 @@ function withCapital(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-// Whole octaves: v3 says "Perfect octave below" or "Two perfect octaves above".
+// Whole octaves say "Perfect octave below" or "Two perfect octaves above".
 function perfectOctaves(octaves: number, isBelow: boolean): string {
   const word = octaveWord(octaves);
   if (isBelow)
@@ -50,7 +50,7 @@ function perfectOctaves(octaves: number, isBelow: boolean): string {
   return withCapital(`${countWord(octaves)} perfect ${word} above`);
 }
 
-// Past a thirteenth, v3 names the interval within one octave and adds the octaves.
+// Past a thirteenth, the interval is named within one octave plus the octaves.
 function nameOfSize(size: number, letterGap: number, octaves: number): string {
   if (size <= LARGEST_NAMED)
     return NAMES_BY_SEMITONES[size]?.[letterGap] ?? `${String(size)} steps`;
@@ -60,7 +60,7 @@ function nameOfSize(size: number, letterGap: number, octaves: number): string {
   return `${name}, plus ${countWord(octaves)} ${octaveWord(octaves)}`;
 }
 
-/** Names an interval in words, as v3's current interval does, like `Perfect fifth` or `Major third below` (v3 IntervalsActions.GetCurrentInterval). */
+/** Names an interval in words, like `Perfect fifth` or `Major third below`. */
 export function intervalInWords(letterSteps: number, semitones: number): string {
   const letterGap = Math.abs(letterSteps) % NOTES_PER_OCTAVE;
   const octaves = Math.floor(Math.abs(letterSteps) / NOTES_PER_OCTAVE);

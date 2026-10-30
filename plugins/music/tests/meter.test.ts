@@ -72,7 +72,7 @@ test('beat count is the beat of the bar, from 1, counted exactly', () => {
   expect(counts).toEqual([1, 2, 3, 1].map((count) => makeFraction(count, 1)));
 });
 
-test('beat count halfway through a beat gives the part of the beat too, as v3 does: 3/2', () => {
+test('beat count halfway through a beat gives the part of the beat too: 3/2', () => {
   const world = makeFakeWorld();
 
   runBlock(note, world, { value: '1/8' });
@@ -80,7 +80,7 @@ test('beat count halfway through a beat gives the part of the beat too, as v3 do
   expect(runBlock(beatCount, world)).toEqual(makeFraction(3, 2));
 });
 
-test('notes played of a value of 0 gives 0, as in v3', () => {
+test('notes played of a value of 0 gives 0', () => {
   expect(runBlock(notesPlayed, makeFakeWorld(), { value: 0 })).toBe(0);
 });
 
@@ -109,7 +109,7 @@ test('on every beat starts the action as a helper thread at the exact time of ea
   ]);
 });
 
-test('on every note runs the action inside this thread at the start of each note, as v3 queues it', () => {
+test('on every note runs the action inside this thread at the start of each note', () => {
   const world = makeFakeWorld({ stacks: ACTIONS });
 
   runBlock(onEveryNote, world, { action: 'Clap' });

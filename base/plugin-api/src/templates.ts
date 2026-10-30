@@ -12,13 +12,13 @@ export type TemplateBlock = {
   inside?: Record<string, readonly TemplateBlock[]>;
 };
 
-/** A palette entry that drops in a small ready-made stack, like v3's macros. Plain data; its words are `<plugin>.templates.<name>` (04 §11.2). */
+/** A palette entry that drops in a small ready-made stack. Plain data; its words are `<plugin>.templates.<name>` (04 §11.2). */
 export type TemplateDefinition = {
   name: string;
   // Like a block's: this plugin's palette by short name, or a palette of a plugin it needs by full name.
   palette: string;
   // The stack's top block, with everything inside it.
   block: TemplateBlock;
-  // The full name of a block this template takes the place of on the palette, as v3 shows `note` with a pitch inside.
+  // The full name of a block this template takes the place of on the palette, like `note` shown with a pitch inside.
   insteadOf?: string;
 };

@@ -1,6 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 
-// v3's number block (NumberBlocks.js), a plain value block: it shows only its number (04 §4.4).
+// A plain value block: it shows only its number (04 §4.4).
 export default defineBlock({
   name: 'number',
   palette: 'number',

@@ -82,7 +82,7 @@ function loopRuler(
   playPass(0);
 }
 
-/** Plays these rulers together at the tempo, each going round again until stopped, as v3 loops until paused. `showPiece` tells which piece of which ruler sounds now. */
+/** Plays these rulers together at the tempo, each going round again until stopped. `showPiece` tells which piece of which ruler sounds now. */
 export function playRulers(
   sound: SoundService,
   bpm: number,

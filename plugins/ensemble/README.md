@@ -1,6 +1,6 @@
 # ensemble plugin
 
-Turtles that know about each other, as in v3's Ensemble palette (`js/blocks/EnsembleBlocks.js`).
+Turtles that know about each other.
 Each start block is one turtle of the ensemble, named by its start block's name.
 
 ## Blocks
@@ -11,17 +11,16 @@ Each start block is one turtle of the ensemble, named by its start block's name.
 
 - The turtles are the start stacks, in stack order. A second start block with the same name is
   called "name 2", a third "name 3"; the blocks themselves don't change.
-- A name no turtle has stops the thread with a kind error, where v3 says "Cannot find turtle".
-- `as-thread` (v3's set turtle): the named turtle runs the blocks inside, then this thread drives
+- A name no turtle has stops the thread with a kind error: "Cannot find turtle".
+- `as-thread`: the named turtle runs the blocks inside, then this thread drives
   its own turtle again.
 - `new-thread` adds an empty start stack with that name, with one edit step, and starts it. If
-  the name is taken, it broadcasts the name instead, as v3 does.
-- `sync` (v3's turtle sync) waits until this thread's time reaches the named turtle's. Time
+  the name is taken, it broadcasts the name instead.
+- `sync` waits until this thread's time reaches the named turtle's. Time
   never runs backwards, so a thread that is ahead carries on.
-- `set-thread-color` changes the colour of this turtle's shell, not its pen, as in v3.
+- `set-thread-color` changes the colour of this turtle's shell, not its pen.
 - A finished thread's turtle and heap keep their last values, so reading them still works.
-- `thread-pitch`, `thread-notes-played` and `thread-note-value` (v3's turtle pitch number, notes
-  played and note value) read a running turtle's music through the `music` service. Music
+- `thread-pitch`, `thread-notes-played` and `thread-note-value` read a running turtle's music through the `music` service. Music
   memory ends with its thread, so a turtle that isn't running now stops them with a kind error.
 
 ## Needs
@@ -30,7 +29,7 @@ Each start block is one turtle of the ensemble, named by its start block's name.
 - Optional `turtle`: the turtle blocks read and move turtles through the `turtle` service. With
   the turtle plugin off they stop with a kind error.
 - Optional `data`: `thread-heap` reads another turtle's heap through the `data` service.
-- Optional `music`: the turtle music blocks read another thread's music through the `music`
+- Optional `music`: the turtle blocks about music read another thread's music through the `music`
   service (`readPlayed`). With music off they stop with a kind error.
 - Optional `stage`: the turtle service draws through the calling block's ctx, so ensemble must be
   allowed to reach the stage when it moves another turtle.

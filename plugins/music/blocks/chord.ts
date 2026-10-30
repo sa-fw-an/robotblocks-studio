@@ -9,7 +9,7 @@ export default defineBlock({
   shape: 'holder',
   slots: { chord: CHORD_SLOT },
   mouths: ['do'],
-  // Each pitch inside plays as the root of this chord: do in `major` plays do, mi and sol (v3 chordinterval).
+  // Each pitch inside plays as the root of this chord: do in `major` plays do, mi and sol.
   *run(ctx, { chord }) {
     const added = chordNotes(ctx, chord).filter((note) => note.steps !== 0 || note.semitones !== 0);
     const chordIntervals = [...ctx.memory(musicMemory).chordIntervals, ...added];

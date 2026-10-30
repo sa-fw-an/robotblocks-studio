@@ -88,7 +88,7 @@ test('A note with no pitch inside: acts as a rest of that length', () => {
   expect(world.now).toBe(2 * QUARTER_SECONDS);
 });
 
-test('rest inside a note keeps it silent; outside a note it does nothing and takes no time, as in v3', () => {
+test('rest inside a note keeps it silent; outside a note it does nothing and takes no time', () => {
   const inside = makeFakeWorld({ mouths: [mouthOf([rest])] });
   runBlock(note, inside, { value: 1 });
   const outside = makeFakeWorld();
@@ -150,7 +150,7 @@ test('Very short notes (1/256 at 300 BPM): booked, and the thread time stays exa
   expect(world.now).toBe(240 / (256 * 300));
 });
 
-test('hertz inside a transpose moves too, as v3 reads hertz as its nearest pitch: 440 up 12 is 880', () => {
+test('hertz inside a transpose moves too, read as its nearest pitch: 440 up 12 is 880', () => {
   const world = makeFakeWorld({ mouths: [mouthOf([hertz, { hz: 440 }])] });
 
   runBlock(transpose, world, { semitones: 12 });
@@ -171,7 +171,7 @@ test('a number up to 12 in the pitch block is a degree of the scale above the to
   ]);
 });
 
-test('a number in the pitch block is hertz from 27.5 to 4186.01, and 392 outside that, as in v3', () => {
+test('a number in the pitch block is hertz from 27.5 to 4186.01, and 392 outside that', () => {
   const world = makeFakeWorld();
   runBlock(pitch, world, { pitch: 440 });
   runBlock(pitch, world, { pitch: 5000 });
@@ -179,7 +179,7 @@ test('a number in the pitch block is hertz from 27.5 to 4186.01, and 392 outside
   expect(world.sound.notes.map((booking) => booking.hz)).toEqual([440, 392]);
 });
 
-test('a named pitch below octave 1 plays in octave 1, as v3 keeps pitches to octaves 1 to 10', () => {
+test('a named pitch below octave 1 plays in octave 1, as pitches stay in octaves 1 to 10', () => {
   const world = makeFakeWorld();
 
   runBlock(pitch, world, { pitch: { name: 'do', octave: -2 } });
@@ -196,7 +196,7 @@ test('hertz adds a pitch given in hertz', () => {
   expect(world.sent[0]?.data).toMatchObject({ pitches: ['440 Hz'] });
 });
 
-test('pitch number 7 is G4, as in v3, and is named the same whatever the pitch-names setting', () => {
+test('pitch number 7 is G4, and is named the same whatever the pitch-names setting', () => {
   const solfege = makeFakeWorld({ mouths: [mouthOf([pitchNumber, { number: 7 }])] });
   runBlock(note, solfege, { value: '1/4' });
   const letters = makeFakeWorld({
@@ -210,7 +210,7 @@ test('pitch number 7 is G4, as in v3, and is named the same whatever the pitch-n
   expect(letters.sent[0]?.data).toMatchObject({ pitches: ['do 4'] });
 });
 
-test('pitch number 1 in C major is named re♭ 4, as v3 spells pitch numbers with flats in a natural key', () => {
+test('pitch number 1 in C major is named re♭ 4, as a natural key spells pitch numbers with flats', () => {
   const world = makeFakeWorld({ mouths: [mouthOf([pitchNumber, { number: 1 }])] });
 
   runBlock(note, world, { value: '1/4' });
@@ -218,7 +218,7 @@ test('pitch number 1 in C major is named re♭ 4, as v3 spells pitch numbers wit
   expect(world.sent[0]?.data).toMatchObject({ pitches: ['re♭ 4'] });
 });
 
-test('sharp raises the letter, so sharp mi is mi♯, where v3 respelled it as fa', () => {
+test('sharp raises the letter, so sharp mi is mi♯, not fa', () => {
   const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: { name: 'mi', octave: 4 } }])] });
 
   runBlock(sharp, world);
@@ -226,7 +226,7 @@ test('sharp raises the letter, so sharp mi is mi♯, where v3 respelled it as fa
   expect(world.sent[0]?.data).toMatchObject({ pitches: ['mi♯ 4'] });
 });
 
-test('scalar step outside a note steps from sol 4 every time, as v3 does', () => {
+test('scalar step outside a note steps from sol 4 every time', () => {
   const world = makeFakeWorld();
 
   runBlock(stepPitch, world, { steps: 1 });
@@ -238,7 +238,7 @@ test('scalar step outside a note steps from sol 4 every time, as v3 does', () =>
   ]);
 });
 
-test('the last pitch is the first pitch of the last note played, as v3 keeps it', () => {
+test('the last pitch is the first pitch of the last note played', () => {
   const world = makeFakeWorld({
     mouths: [
       mouthOf([pitch, { pitch: 'do 4' }], [pitch, { pitch: 'mi 4' }]),
@@ -270,7 +270,7 @@ test('scalar step moves along the scale from the last pitch: one step up from so
   expect(world.sound.notes[1]?.hz).toBe(440);
 });
 
-test('sharp and flat put a sharp or flat on the pitches inside: flat sol is sol♭, not v3’s fa♯', () => {
+test('sharp and flat put a sharp or flat on the pitches inside: flat sol is sol♭, not fa♯', () => {
   const world = makeFakeWorld({
     mouths: [
       mouthOf([note, { value: '1/4' }]),
@@ -298,7 +298,7 @@ test('current pitch is the last pitch played, and sol 4 before any', () => {
   expect(runBlock(currentPitch, world)).toEqual({ name: 'E', octave: 5 });
 });
 
-test('inside a note, after a pitch, current pitch is that note pitch, as v3 drawing in a note sees it', () => {
+test('inside a note, after a pitch, current pitch is that note pitch, as drawing in a note sees it', () => {
   let seen: unknown;
   const world = makeFakeWorld({
     mouths: [
@@ -326,7 +326,7 @@ test('pitch as gives a letter, a solfège name, hertz or a pitch number', () => 
   expect(runBlock(pitchAs, world, { pitch: SOL_4, as: 'pitch-number' })).toBe(7);
 });
 
-test('pitch as gives what v3 pitch converter gives: fa♯ 4 in G major is scale degree 7, pitch class 6, staff y 37.5', () => {
+test('pitch as gives pitch facts: fa♯ 4 in G major is scale degree 7, pitch class 6, staff y 37.5', () => {
   const world = makeFakeWorld();
   runBlock(setKey, world, { key: 'G', mode: 'major' });
   const as = (fact: string) => runBlock(pitchAs, world, { pitch: 'F#4', as: fact });
@@ -337,7 +337,7 @@ test('pitch as gives what v3 pitch converter gives: fa♯ 4 in G major is scale 
   expect(['pitch-class', 'staff-y', 'pitch-to-shade'].map(as)).toEqual([6, 37.5, 50]);
 });
 
-test('pitch as alphabet keeps a named pitch spelling, as v3 does: number to pitch 6 gives G♭', () => {
+test('pitch as alphabet keeps a named pitch spelling: number to pitch 6 gives G♭', () => {
   const world = makeFakeWorld();
   runBlock(setKey, world, { key: 'B', mode: 'major' });
 
@@ -347,7 +347,7 @@ test('pitch as alphabet keeps a named pitch spelling, as v3 does: number to pitc
   expect(runBlock(pitchAs, world, { pitch: 'Bb4', as: 'alphabet' })).toBe('B♭');
 });
 
-test('scalar change in pitch counts scale steps between the last two notes, as v3 does: sol to do 5 is 3', () => {
+test('scalar change in pitch counts scale steps between the last two notes: sol to do 5 is 3', () => {
   const world = makeFakeWorld({
     mouths: [
       mouthOf([pitch, { pitch: SOL_4 }]),

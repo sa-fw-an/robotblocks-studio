@@ -8,7 +8,7 @@ export type MatrixPitch = { name: string; octave: number };
 /** The matrix: a row for each pitch, a column for each drum, and the drum each row plays, by row. */
 export type Matrix = { pitches: MatrixPitch[]; drums: string[]; drumOfRow: (string | undefined)[] };
 
-// v3's matrix block starts with these inside it (WidgetBlocks.js pitchdrummatrix).
+// The palette's matrix block starts with these inside it.
 const DEFAULT_PITCHES: MatrixPitch[] = [
   { name: 'sol', octave: 4 },
   { name: 'mi', octave: 4 },

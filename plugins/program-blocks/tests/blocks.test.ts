@@ -14,7 +14,7 @@ const START_WITH_NOTE = {
   loose: { name: 'music.rest' },
 };
 
-test("make block makes v3's note, with its pitch inside, in one edit step, and gives back its id", () => {
+test('make block makes a note, with its pitch inside, in one edit step, and gives back its id', () => {
   const world = makeFakeWorld({ s1: { name: 'logic.start' } }, ['s1']);
 
   const id = runBlock(makeBlock, world, { name: 'note', inputs: ['mi', 5, 8] });
@@ -36,7 +36,7 @@ test("make block makes v3's note, with its pitch inside, in one edit step, and g
   ]);
 });
 
-test('make block fills a note from what is missing like v3: sol 4, a 1/4 note', () => {
+test('make block fills a note from what is missing: sol 4, a 1/4 note', () => {
   const world = makeFakeWorld();
 
   runBlock(makeBlock, world, { name: 'note', inputs: [] });
@@ -46,7 +46,7 @@ test('make block fills a note from what is missing like v3: sol 4, a 1/4 note', 
   });
 });
 
-test('make block makes any block by its full name, and waits a moment like v3', () => {
+test('make block makes any block by its full name, and waits a moment', () => {
   const world = makeFakeWorld();
 
   runBlock(makeBlock, world, { name: 'turtle.forward', inputs: [] });
@@ -103,7 +103,7 @@ test('run block runs any other block, with the blocks below it, inside this thre
   expect(world.stackRuns).toEqual(['loose']);
 });
 
-test('run block starts a start block as its own thread, as v3 does', () => {
+test('run block starts a start block as its own thread', () => {
   const world = makeFakeWorld(START_WITH_NOTE, ['s1', 'loose']);
 
   runBlock(runBlockBlock, world, { block: 's1' });

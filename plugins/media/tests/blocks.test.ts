@@ -30,7 +30,7 @@ test('image gives the picture of a file added to the project', async () => {
   expect(pictureOf(world)).toEqual({ picture: expect.stringMatching(/^blob:/) as string });
 });
 
-test('image with no file chosen gives no picture, like v3’s empty media block', async () => {
+test('image with no file chosen gives no picture', async () => {
   const world = await preparedMedia();
 
   expect(runBlock(imageBlock, world.ctx, { file: '' })).toEqual({ picture: '' });
@@ -73,7 +73,7 @@ test('avatar dresses this thread’s turtle in the picture, size steps wide', as
   ]);
 });
 
-test('avatar with no picture keeps the turtle’s own look, as in v3', async () => {
+test('avatar with no picture keeps the turtle’s own look', async () => {
   const world = await preparedMedia();
 
   runBlock(costumeBlock, world.ctx, { size: 55, picture: { picture: '' } });
@@ -211,7 +211,7 @@ test('play sound file with the Sound plugin off stops with a kind error', async 
   );
 });
 
-test('stop sound files stops every loaded sound file at the thread’s run time, as v3’s stop play', async () => {
+test('stop sound files stops every loaded sound file at the thread’s run time', async () => {
   const world = await preparedMedia();
 
   runBlock(stopSoundFileBlock, world.ctx);

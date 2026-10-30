@@ -9,17 +9,17 @@ export type SynthName =
   | 'am'
   | 'fm'
   | 'duo'
-  // v3's electronic synth: an AM synth with Tone's own settings.
+  // The electronic synth: an AM synth with Tone's own settings.
   | 'electronic'
   // Noise that lasts the whole length of the sound, for the `play-noise` block (11 §5.6).
   | 'white-noise'
   | 'pink-noise'
   | 'brown-noise';
 
-/** A designed synth's wave, as on v3's oscillator block. */
+/** A designed synth's wave, as on the oscillator block. */
 export type Wave = 'sine' | 'square' | 'triangle' | 'sawtooth';
 
-/** A designed synth's filter kind, as on v3's filter block (Tone's own filter kinds). */
+/** A designed synth's filter kind, as on the filter block (Tone's own filter kinds). */
 export type FilterKind =
   'highpass' | 'lowpass' | 'bandpass' | 'highshelf' | 'lowshelf' | 'notch' | 'allpass' | 'peaking';
 
@@ -38,7 +38,7 @@ export type SynthDesign = {
   envelope: { attack: number; decay: number; sustain: number; release: number };
   // The note plays through each filter in turn. `rolloff` is in decibels per octave.
   filters: { kind: FilterKind; rolloff: -12 | -24 | -48 | -96; hz: number }[];
-  // Every note of the instrument plays through these, before any effects of its own, as in v3.
+  // Every note of the instrument plays through these, before any effects of its own.
   effects: SoundEffect[];
   // Used when the note has no vibrato of its own. `depth` is 0 to 100.
   vibrato?: { depth: number; rateHz: number };
@@ -48,11 +48,11 @@ export type SynthDesign = {
 export type Recording = {
   url: string;
   note: string;
-  // Plays it this many cents higher at every pitch, as v3's Sampler cents slider tunes a sample.
+  // Plays it this many cents higher at every pitch, as the Sampler's cents slider tunes a sample.
   cents?: number;
 };
 
-// `defaultVolume` is how loud volume 50 sounds, out of 100, as in v3's DEFAULTSYNTHVOLUME. It is 50 when left out.
+// `defaultVolume` is how loud volume 50 sounds, out of 100. It is 50 when left out.
 /** Where an instrument's sound comes from (07 §9.1, §10.3). Files load only when a project uses them. */
 export type InstrumentSource =
   // Recorded notes, shifted to play any pitch. Each pitch plays the nearest recording.
@@ -64,7 +64,7 @@ export type InstrumentSource =
   // A synth designed with the Timbre tool. A hit plays middle C.
   | { kind: 'designed-synth'; design: SynthDesign; defaultVolume?: number };
 
-/** An effect on one note. Rates are wobbles a second; `depth`, `amount` and `delayMs` follow v3's chorus, tremolo and distortion blocks (07 §9.1). */
+/** An effect on one note. Rates are wobbles a second; `depth`, `amount` and `delayMs` follow the chorus, tremolo and distortion blocks (07 §9.1). */
 export type SoundEffect =
   | { kind: 'tremolo'; rateHz: number; depth: number }
   | { kind: 'chorus'; rateHz: number; delayMs: number; depth: number }
@@ -84,7 +84,7 @@ export type NoteBooking = {
   length: number;
   // 0 to 100, the same numbers the volume blocks use.
   volume: number;
-  // Inside a crescendo, the note swells (or fades) from `volume` to this over its length, as in v3.
+  // Inside a crescendo, the note swells (or fades) from `volume` to this over its length.
   endVolume?: number;
   // `depth` is 0 to 100; `rateHz` is how many wobbles a second.
   vibrato?: { depth: number; rateHz: number };
@@ -128,7 +128,7 @@ export type SoundService = {
   playNow(note: Omit<NoteBooking, 'at'>): void;
   /** Plays a preview hit right now, outside any run, for pickers. */
   hitNow(hit: Omit<HitBooking, 'at'>): void;
-  /** Fades out every voice of this instrument that sounds at run time `at`, like v3's stop play block. A voice booked to start later still plays. */
+  /** Fades out every voice of this instrument that sounds at run time `at`. A voice booked to start later still plays. */
   stopInstrument(instrument: string, at: number): void;
   /** Sets the volume of everything, 0 to 100, from this run time on (11 §5.5). */
   setMasterVolume(volume: number, at: number): void;
@@ -163,7 +163,7 @@ export type ThreadWave = { thread: ThreadId; wave: Float32Array };
 
 /** The `sound.scope` service: the shape of each thread's sound now, for the Oscilloscope tool (11 §6.1). */
 export type SoundScopeService = {
-  /** One wave for each thread that has made a sound, in the order they first sounded, as v3 shows one per turtle. */
+  /** One wave for each thread that has made a sound, in the order they first sounded: one per turtle. */
   readWaves(): ThreadWave[];
 };
 
@@ -187,7 +187,7 @@ export type SoundMicService = {
   read(): MicReading;
   /** Lets go of the microphone. Stop and turning the plugin off let go too (07 §14). */
   close(): void;
-  /** Starts recording a clip, after a click, as v3's sampler does. Resolves to false if the user says no or there is no microphone. */
+  /** Starts recording a clip, after a click. Resolves to false if the user says no or there is no microphone. */
   startRecording(): Promise<boolean>;
   /** Stops recording, lets go of the microphone, and gives back the clip. Undefined when nothing was recording. */
   stopRecording(): Promise<RecordedClip | undefined>;

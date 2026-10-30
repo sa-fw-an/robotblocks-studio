@@ -7,9 +7,9 @@ export default defineBlock({
   palette: 'meter',
   shape: 'value',
   gives: 'number',
-  // No rule against 0 here: v3 gives 0 for it.
+  // No rule against 0 here: it gives 0.
   slots: { value: { type: 'music.note-value', default: '1/4' } },
-  // How many notes of this value fit in what this thread has played so far, kept exact; 0 for a value of 0, as in v3.
+  // How many notes of this value fit in what this thread has played so far, kept exact; 0 for a value of 0.
   run(ctx, { value }) {
     const noteValue = readNoteValue(value);
     if (noteValue === undefined) return ctx.fail('notNoteValue', { value });

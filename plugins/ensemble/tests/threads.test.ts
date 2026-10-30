@@ -22,7 +22,7 @@ test('new turtle adds a start block with that name in one edit step, and starts 
   expect(world.started).toEqual(['thread1']);
 });
 
-test('new turtle with a name that is taken broadcasts the name instead, as v3 does', () => {
+test('new turtle with a name that is taken broadcasts the name instead', () => {
   const world = makeFakeWorld(['Yertle']);
 
   runBlock(newThread, world, { name: 'Yertle' });
@@ -39,7 +39,7 @@ test('start turtle starts the named turtle when it is not running', () => {
   expect(world.started).toEqual(['s2']);
 });
 
-test('start turtle fails kindly when that turtle is already running, as v3 does', () => {
+test('start turtle fails kindly when that turtle is already running', () => {
   const world = makeFakeWorld(['Yertle', 'Myrtle']);
   world.threads = [runningThread(2, 's2', 0)];
 

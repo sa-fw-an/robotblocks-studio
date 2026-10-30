@@ -183,7 +183,7 @@
       },
       "blockStyle": {
         "label": "Estilo de los bloques",
-        "help": "Los colores suaves son tranquilos; los clásicos son vivos, como en Music Blocks.",
+        "help": "Los colores suaves son tranquilos; los clásicos son vivos.",
         "soft": "Suave",
         "classic": "Clásico"
       },

@@ -15,7 +15,7 @@ export default defineBlock({
     const isAdded = !inUse.includes(instrument);
     if (isAdded) inUse.push(instrument);
     const signal = yield* runMouthWith(ctx, 'instrument', instrument);
-    // v3 takes the last instrument off its list, which may be one a set-instrument-volume added (v3 ToneActions.js).
+    // It takes the last instrument off the list, which may be one a set-instrument-volume added.
     if (isAdded) inUse.pop();
     return signal;
   },

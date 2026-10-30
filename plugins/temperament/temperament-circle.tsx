@@ -19,7 +19,7 @@ type CircleProps = {
   pick: (step: number) => void;
 };
 
-// 0 cents is at the top, as on v3's circle, and the octave goes once round clockwise (v3 ratioToWheelAngle).
+// 0 cents is at the top, and the octave goes once round clockwise.
 function pointAt(radius: number, turn: number): { x: number; y: number } {
   const radians = (turn - 1 / 4) * 2 * Math.PI;
   return { x: MIDDLE + radius * Math.cos(radians), y: MIDDLE + radius * Math.sin(radians) };
@@ -45,7 +45,7 @@ function SemitoneTicks({ octaveCents }: { octaveCents: number }): ReactNode {
   });
 }
 
-/** v3's temperament circle: a tick for each semitone of equal temperament, and a dot for each step, where its cents put it. */
+/** The temperament circle: a tick for each semitone of equal temperament, and a dot for each step, where its cents put it. */
 export function TemperamentCircle({ shown, pickedStep, label, pick }: CircleProps): ReactNode {
   const { steps, octave } = shown;
   return (

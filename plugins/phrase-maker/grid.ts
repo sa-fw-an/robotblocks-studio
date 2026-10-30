@@ -17,7 +17,7 @@ export type GridColumn = { value: Fraction; marked: number[]; lyric?: string };
 /** The Phrase Maker's grid: pitches and drums down, notes across, and a row of lyrics when `hasLyrics` (11 §6.1). */
 export type Grid = { rows: GridRow[]; columns: GridColumn[]; hasLyrics: boolean };
 
-// v3 refuses notes shorter than 1/256 ("Maximum value of 256 has been exceeded").
+// Notes shorter than 1/256 are refused.
 const SHORTEST_NOTE_BOTTOM = 256;
 
 function replaceColumns(grid: Grid, start: number, count: number, added: GridColumn[]): Grid {
@@ -36,7 +36,7 @@ export function toggleCell(grid: Grid, columnIndex: number, rowIndex: number): G
   return replaceColumns(grid, columnIndex, 1, [{ ...column, marked }]);
 }
 
-/** Unmarks every cell and empties the lyrics, as v3's Clear does. Rows and columns stay. */
+/** Unmarks every cell and empties the lyrics: the Clear button. Rows and columns stay. */
 export function clearMarks(grid: Grid): Grid {
   return { ...grid, columns: grid.columns.map((column) => ({ value: column.value, marked: [] })) };
 }
@@ -60,7 +60,7 @@ export function canSplit(grid: Grid, columnIndex: number, parts: number): boolea
   return column.value.bottom * parts <= SHORTEST_NOTE_BOTTOM * column.value.top;
 }
 
-/** Splits a column into equal parts, each with the same marks; the first part keeps the words. Three parts make a triplet (v3's tuplets). */
+/** Splits a column into equal parts, each with the same marks; the first part keeps the words. Three parts make a triplet. */
 export function splitColumn(grid: Grid, columnIndex: number, parts: number): Grid {
   const column = grid.columns[columnIndex];
   if (column === undefined || !canSplit(grid, columnIndex, parts)) return grid;
@@ -69,7 +69,7 @@ export function splitColumn(grid: Grid, columnIndex: number, parts: number): Gri
   return replaceColumns(grid, columnIndex, 1, [{ ...column, value }, ...rest]);
 }
 
-/** Joins a column with the next one into one longer note, with the first column's marks and words (v3's tie). */
+/** Joins a column with the next one into one longer note, with the first column's marks and words (a tie). */
 export function joinWithNext(grid: Grid, columnIndex: number): Grid {
   const column = grid.columns[columnIndex];
   const next = grid.columns[columnIndex + 1];
@@ -104,14 +104,14 @@ export function removeRow(grid: Grid, rowIndex: number): Grid {
   return { ...grid, rows, columns };
 }
 
-// v3 puts a new row under the last row of its kind, or else under the last pitch, or else at the top.
+// A new row goes under the last row of its kind, or else under the last pitch, or else at the top.
 function placeForNewRow(rows: GridRow[], kind: GridRow['kind']): number {
   const lastOfKind = rows.findLastIndex((row) => row.kind === kind);
   if (lastOfKind >= 0) return lastOfKind + 1;
   return rows.findLastIndex((row) => row.kind === 'pitch') + 1;
 }
 
-/** Adds a row where v3 puts it, and tells where that is. The marks stay on their rows. */
+/** Adds a row where it belongs, and tells where that is. The marks stay on their rows. */
 export function addRow(grid: Grid, row: GridRow): { grid: Grid; rowIndex: number } {
   const place = placeForNewRow(grid.rows, row.kind);
   const rows = grid.rows.toSpliced(place, 0, row);
@@ -128,7 +128,7 @@ export function changeRow(grid: Grid, rowIndex: number, row: GridRow): Grid {
   return { ...grid, rows: grid.rows.with(rowIndex, row) };
 }
 
-/** A name for the sound a row makes: two rows with the same key are the same row, so sorting merges them (v3's sort). */
+/** A name for the sound a row makes: two rows with the same key are the same row, so sorting merges them. */
 export function rowKey(row: GridRow): string {
   if (row.kind === 'pitch') return `pitch:${row.pitch.name}:${row.pitch.octave}`;
   if (row.kind === 'hertz') return `hertz:${row.hertz}`;

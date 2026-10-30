@@ -1,7 +1,6 @@
 # program-blocks plugin
 
-Blocks that build blocks while the program runs, as in v3's Program palette
-(`js/blocks/ProgramBlocks.js`). Its palette is called "Program", as in v3.
+Blocks that build blocks while the program runs. Its palette is called "Program".
 
 ## Blocks
 
@@ -9,10 +8,10 @@ Blocks that build blocks while the program runs, as in v3's Program palette
 |---|---|
 | Program | `make-block` (value), `connect-block`, `run-block`, `move-block`, `delete-block` |
 
-- `make-block` makes a new block as its own stack and gives back its id. It knows v3's names:
+- `make-block` makes a new block as its own stack and gives back its id. It knows short names:
   `note` (inputs: pitch, octave, note value, like `sol`, `4`, `4`), `tempo` (beats a minute and
   note value), `silence` and `start`. Any other block is made by its full name, like
-  `turtle.forward`. Like v3, the thread then waits 1 second.
+  `turtle.forward`. The thread then waits 1 second, so you see the block appear.
 - `connect-block` hangs a loose stack below a block, or in its `do` mouth.
 - `run-block` runs a block, with the blocks below it, inside this thread. A start block starts its
   stack as a new thread instead.

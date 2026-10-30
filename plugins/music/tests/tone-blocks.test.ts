@@ -41,7 +41,7 @@ test('set default instrument stops the thread when its value is not an instrumen
   );
 });
 
-test('set default instrument inside set instrument changes only the notes after it, as v3 changes the bottom of its list', () => {
+test('set default instrument inside set instrument changes only the notes after it, at the bottom of the list', () => {
   const world = makeFakeWorld({
     mouths: [
       mouthOf([setDefaultInstrument, { instrument: 'sound.piano' }], [note, { value: '1/4' }]),
@@ -58,7 +58,7 @@ test('set default instrument inside set instrument changes only the notes after 
   ]);
 });
 
-test('harmonic 1 swaps each pitch for its 2nd partial, as v3 harmonic does: sol 4 plays twice its hertz alone', () => {
+test('harmonic 1 swaps each pitch for its 2nd partial: sol 4 plays twice its hertz alone', () => {
   const world = makeFakeWorld({ mouths: NOTE_OF_SOL });
 
   runBlock(harmonic, world, { harmonic: 1 });
@@ -67,7 +67,7 @@ test('harmonic 1 swaps each pitch for its 2nd partial, as v3 harmonic does: sol 
   expect(world.sound.notes.map((booking) => booking.hz)).toEqual([sol * 2]);
 });
 
-test('only the innermost harmonic counts, as in v3', () => {
+test('only the innermost harmonic counts', () => {
   const world = makeFakeWorld({ mouths: [mouthOf([harmonic, { harmonic: 2 }]), ...NOTE_OF_SOL] });
 
   runBlock(harmonic, world, { harmonic: 1 });
@@ -76,7 +76,7 @@ test('only the innermost harmonic counts, as in v3', () => {
   expect(world.sound.notes.map((booking) => booking.hz)).toEqual([sol * 3]);
 });
 
-test('tremolo and distortion inside it put both effects on the note, in the v3 order: distortion first', () => {
+test('tremolo and distortion inside it put both effects on the note, in a fixed order: distortion first', () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([distortion, { amount: 40 }]), ...NOTE_OF_SOL],
   });
@@ -89,7 +89,7 @@ test('tremolo and distortion inside it put both effects on the note, in the v3 o
   ]);
 });
 
-test('a tremolo inside a tremolo replaces it, as v3 keeps only the innermost of each effect', () => {
+test('a tremolo inside a tremolo replaces it, as only the innermost of each effect counts', () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([tremolo, { rate: 4, depth: 20 }]), ...NOTE_OF_SOL],
   });

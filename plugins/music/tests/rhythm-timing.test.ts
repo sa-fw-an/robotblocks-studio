@@ -73,7 +73,7 @@ test('wait beats waits that many beats of the meter, plays nothing and tells not
   expect(world.sent).toMatchObject([{ data: { wholeNotesPlayed: '3/8' } }]);
 });
 
-test('note value outside a note gives the last note value, as v3 does, and 0 before any note', () => {
+test('note value outside a note gives the last note value, and 0 before any note', () => {
   const world = makeFakeWorld({ mouths: [PITCH_OF_SOL] });
   expect(runBlock(noteValue, world)).toBe(0);
 
@@ -82,7 +82,7 @@ test('note value outside a note gives the last note value, as v3 does, and 0 bef
   expect(runBlock(noteValue, world)).toEqual(makeFraction(1, 8));
 });
 
-test('note value inside a swung note gives its value before swing, as v3 does', () => {
+test('note value inside a swung note gives its value before swing', () => {
   const values: unknown[] = [];
   const readValue = function* (ctx: Parameters<typeof runInside>[1]) {
     values.push(yield* runInside(noteValue, ctx));
@@ -97,7 +97,7 @@ test('note value inside a swung note gives its value before swing, as v3 does', 
   expect(values).toEqual([makeFraction(1, 8), makeFraction(1, 8)]);
 });
 
-test('rhythm ignores the dots around it, as v3 rhythm does', () => {
+test('rhythm ignores the dots around it', () => {
   const world = makeFakeWorld({ mouths: [mouthOf([rhythm, { count: 2, value: '1/8' }])] });
 
   runBlock(dot, world, { dots: 1 });
@@ -108,7 +108,7 @@ test('rhythm ignores the dots around it, as v3 rhythm does', () => {
   ]);
 });
 
-test('rhythm starts no beat hooks, as v3 rhythm notes never fire them', () => {
+test('rhythm starts no beat hooks', () => {
   const world = makeFakeWorld({
     stacks: { 'logic.action': [{ id: 'clap', slots: { name: 'Clap' } }] },
   });
@@ -120,7 +120,7 @@ test('rhythm starts no beat hooks, as v3 rhythm notes never fire them', () => {
   expect(world.ran.map((ran) => ran.runTime)).toEqual([4 / 3]);
 });
 
-test('simple tuplet plays that many notes in one value, as v3 simple tuplet: 3 in a 1/2 are 1/6 each', () => {
+test('simple tuplet plays that many notes in one value: 3 in a 1/2 are 1/6 each', () => {
   const world = makeFakeWorld();
 
   runBlock(simpleTuplet, world, { count: 3, value: '1/2' });

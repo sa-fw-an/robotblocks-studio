@@ -19,7 +19,7 @@ function showPicture(ctx: BlockCtx, picture: string, size: number): void {
 }
 
 // Fixed words for yes and no, as the engine reads them into text slots (04 §18).
-// A fraction shows as a decimal, as v3 shows every number.
+// A fraction shows as a decimal, as every shown number does.
 function toShownText(value: Value): string {
   if (typeof value === 'string') return value;
   if (typeof value === 'number') return String(value);
@@ -44,7 +44,7 @@ export default defineBlock({
     size: { type: 'number', default: 24, rules: { more: 0 } },
     what: { type: 'anything', default: '' },
   },
-  // v3's show block: a picture at the turtle, `size` stage units wide, or text `size` units tall.
+  // A picture at the turtle, `size` stage units wide, or text `size` units tall.
   run(ctx, { size, what }) {
     const picture = readPicture(what);
     if (picture === undefined) showText(ctx, toShownText(what), size);

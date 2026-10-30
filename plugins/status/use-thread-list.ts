@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { PluginApi, ThreadStatus } from '@rbs/plugin-api';
 
-// v3 redraws its status table at most once a screen frame; a few times a second is plenty to read.
+// A few times a second is plenty to read; every screen frame would waste work.
 const REFRESH_MILLISECONDS = 250;
 
 /** The running threads and their status fields, read again a few times a second on a page timer (11 §6.1). */

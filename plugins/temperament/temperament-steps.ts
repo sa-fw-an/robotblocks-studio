@@ -88,7 +88,7 @@ export function stepsOf(name: string, tuning: MusicTuningService): TemperamentSt
   if (name === 'meantone') return meantoneSteps();
   const count = EQUAL_STEPS[name];
   if (count !== undefined) return equalSteps(count);
-  // v3's 1/3 and 1/4 comma meantones are tables that only music keeps.
+  // The 1/3 and 1/4 comma meantones are tables that only music keeps.
   return (tuning.ratiosOf(name) ?? []).map(decimalStep);
 }
 

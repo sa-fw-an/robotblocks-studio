@@ -6,10 +6,10 @@ import { makeVoiceEffects } from './tone-effects';
 import { makeFader } from './tone-voice';
 import type { ToneVoice } from './tone-voice';
 
-// v3 plays recorded notes with Tone's Sampler, which fades out over 0.1 s when a note ends,
-// on an exponential curve: quick at first, then a soft tail (measured against v3).
+// A recorded note fades out over 0.1 s when it ends, on an exponential curve: quick at first,
+// then a soft tail, as Tone's Sampler fades.
 const SAMPLE_RELEASE_SECONDS = 0.1;
-// Improved over v3, which fades in over 0: 3 ms, so a recording that starts mid-wave doesn't click.
+// A 3 ms fade in, so a recording that starts mid-wave doesn't click.
 const SAMPLE_ATTACK_SECONDS = 0.003;
 // Vibrato depth comes as 0 to 100; Tone's Vibrato counts from 0 to 1.
 const FULL_DEPTH = 100;
@@ -25,7 +25,7 @@ export function trimSilentStart(recording: ToneAudioBuffer): ToneAudioBuffer {
   return recording.slice(silentSamples / recording.sampleRate);
 }
 
-// A recording has no pitch knob to wobble, so vibrato is Tone's Vibrato effect, as in v3.
+// A recording has no pitch knob to wobble, so vibrato is Tone's Vibrato effect.
 function makeVibrato(request: VoiceRequest): Vibrato[] {
   if (request.vibrato === undefined) return [];
   return [new Vibrato(request.vibrato.rateHz, request.vibrato.depth / FULL_DEPTH)];
@@ -60,7 +60,7 @@ export function startSampleVoice(
   source.chain(...effects, fader);
   const parts = [source, ...effects, fader];
   source.start(at);
-  // An unpitched recording, like a drum, plays to its end however short the note is, as in v3.
+  // An unpitched recording, like a drum, plays to its end however short the note is.
   if (sound.kind !== 'sample') return { parts, fader, silentAt: at + buffer.duration };
   setPitch(source, request, sound.recordedHz);
   source.stop(at + length);

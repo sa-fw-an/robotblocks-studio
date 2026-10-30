@@ -3,7 +3,7 @@ import type { PluginApi } from '@rbs/plugin-api';
 import type { SoundService } from '../sound/services';
 import { beatsGoneBy } from './tempo-model';
 
-// v3 ticks with a short drum; a short high synth note works without the drums plugin.
+// A short high synth note ticks, so the tool works without the drums plugin.
 const CLICK_HZ = 1760;
 const CLICK_SECONDS = 0.05;
 const CLICK_VOLUME = 40;

@@ -48,7 +48,7 @@ test('an arc is booked as one line of many short steps', () => {
   expect(lines[0]?.at(-1)?.y).toBeCloseTo(0);
 });
 
-test("arc can't take more than v3's 45000 degrees, and the radius can't be below 0", () => {
+test("arc can't take more than 45000 degrees, and the radius can't be below 0", () => {
   expect(arc.slots?.angle.rules).toEqual({ min: -45000, max: 45000 });
   expect(arc.slots?.radius.rules).toEqual({ min: 0 });
 });

@@ -1,12 +1,12 @@
 import type { BlockCtx, SlotDefinitions, Value } from '@rbs/plugin-api';
 import memory from './memory';
 
-// v3's default dictionary name.
+// The dictionary name used when none is given.
 export const DICTIONARY_NAME_SLOTS = {
   name: { type: 'text', default: 'My Dictionary' },
 } satisfies SlotDefinitions;
 
-// Like v3, this name would change how every object works, so it can't be a name or a key.
+// This name would change how every object works, so it can't be a name or a key.
 const RESERVED_KEY = '__proto__';
 
 // Trim, then simple lowercase, so dictionary names match like variable names do (06 §6.2).

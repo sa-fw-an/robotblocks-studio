@@ -2,7 +2,7 @@ import type { Project } from '@rbs/plugin-api';
 import type { ScoreKey } from './services';
 import { readPitchName } from './spell-pitch';
 
-// How many fifths above C each letter is, and how far each mode's signature sits from its major (v3 abc.js TONIC_FIFTHS, ABC_MODES).
+// How many fifths above C each letter is, and how far each mode's signature sits from its major.
 const LETTER_FIFTHS: Record<string, number> = { F: -1, C: 0, G: 1, D: 2, A: 3, E: 4, B: 5 };
 const MODE_FIFTHS: Record<string, number> = {
   major: 0,

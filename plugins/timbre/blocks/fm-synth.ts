@@ -1,6 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 
-// Inside a timbre block, the instrument is an FM synth with this modulation index (v3 fmsynth).
+// Inside a timbre block, the instrument is an FM synth with this modulation index.
 export default defineBlock({
   name: 'fm-synth',
   palette: 'music.tone',
