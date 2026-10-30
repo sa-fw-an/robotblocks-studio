@@ -3,7 +3,7 @@
   "description": "Una tabla en vivo con los valores de cada tortuga, como su tempo y su última altura, mientras corre el programa.",
   "status": {
     "label": "estado",
-    "help": "Haz clic para abrir la herramienta Estado: una tabla en vivo con los valores de cada tortuga mientras corre el programa."
+    "help": "Haz clic para abrir la herramienta Estado: una tabla en vivo con los valores de cada tortuga mientras corre el programa. Pon bloques imprimir dentro, cada uno con un valor como x o una variable, para elegir las columnas."
   },
   "nothingRunning": "No hay nada en marcha. Pulsa Tocar para ver aquí los valores de cada tortuga.",
   "caption": "Los valores de cada tortuga mientras corre el programa",
@@ -20,6 +20,11 @@
       "volume": "Volumen",
       "wholeNotesPlayed": "Redondas tocadas",
       "lastPitch": "Última altura"
+    },
+    "turtle": {
+      "x": "x",
+      "y": "y",
+      "heading": "Dirección"
     }
   }
 }

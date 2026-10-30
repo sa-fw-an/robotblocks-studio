@@ -4,6 +4,7 @@ import { expect, test } from 'vitest';
 import changeBy from '../blocks/change-by';
 import get from '../blocks/get';
 import set from '../blocks/set';
+import memory from '../memory';
 import { FakeFailure, makeFakeWorld, runBlock } from './fake-ctx';
 import type { FakeWorld } from './fake-ctx';
 
@@ -112,4 +113,15 @@ test('change-by fails kindly when the variable does not hold a number', () => {
   expect(() => runBlock(changeBy, world, { name: 'pet', by: makeFraction(1, 1) })).toThrow(
     new FakeFailure('variableNotNumber', { name: 'pet' }),
   );
+});
+
+test("the Status tool sees each variable by its name key, a thread's own ones beside the global ones", () => {
+  const setup = withVariables([{ name: 'step', startingValue: 0, justForThisThread: true }]);
+  const world = makeFakeWorld(setup);
+  runBlock(set, world, { name: 'Score', value: 5 });
+  runBlock(set, world, { name: 'step', value: 3 });
+
+  const fields = memory.statusFields?.(world.ctx.memory(memory), world.ctx.sharedMemory(memory));
+
+  expect(fields).toEqual({ score: 5, step: 3 });
 });

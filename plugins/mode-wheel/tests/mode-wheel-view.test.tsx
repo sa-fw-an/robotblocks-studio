@@ -80,3 +80,19 @@ test('"Every tool that writes blocks undoes in one step": Make blocks writes one
   ]);
   expect(record.unsavedWork.at(-1)).toBe(false);
 });
+
+test('picking a named mode from v3’s list sets the wheel to it, and Undo takes it back', async () => {
+  await showModeWheel();
+
+  fireEvent.change(screen.getByRole('combobox', { name: 'Load a mode' }), {
+    target: { value: 'hirajoshi' },
+  });
+
+  expect(screen.getByRole('group', { name: 'Steps in the mode' }).textContent).toContain(
+    'hirajoshi',
+  );
+  expect(screen.getByRole('checkbox', { name: 'do♯' }).getAttribute('aria-checked')).toBe('true');
+  expect(screen.getByRole('checkbox', { name: 'mi' }).getAttribute('aria-checked')).toBe('false');
+  fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+  expect(screen.getByRole('checkbox', { name: 'mi' }).getAttribute('aria-checked')).toBe('true');
+});

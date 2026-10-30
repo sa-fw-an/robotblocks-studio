@@ -81,3 +81,12 @@ test('a thread drives the turtle of its own stack, and starts with no fill, holl
 test('shared memory starts with no turtles, so Play sends every turtle home', () => {
   expect(memory.shared).toEqual({ turtles: {} });
 });
+
+test('the Status tool sees where the turtle a thread drives is and which way it faces', () => {
+  const thread = makeFakeThread(makeFakeRun(), 's1');
+  runBlock(forward, thread, { steps: 40 });
+
+  const fields = memory.statusFields?.(thread.ctx.memory(memory), thread.ctx.sharedMemory(memory));
+
+  expect(fields).toEqual({ x: 0, y: 40, heading: 0 });
+});

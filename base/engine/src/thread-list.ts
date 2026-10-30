@@ -11,6 +11,11 @@ function listStatusFields(state: EngineState, thread: Thread): Record<string, Pl
       const value = values?.[field];
       if (value !== undefined) fields[`${plugin}.${field}`] = structuredClone(value);
     }
+    if (values === undefined || memory.statusFields === undefined) continue;
+    const worked = memory.statusFields(values, state.sharedMemory.get(plugin) ?? {});
+    for (const [field, value] of Object.entries(worked)) {
+      fields[`${plugin}.${field}`] = structuredClone(value);
+    }
   }
   return fields;
 }

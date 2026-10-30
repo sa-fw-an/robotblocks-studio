@@ -1,3 +1,5 @@
+import type { NamedMode } from './services';
+
 // The semitone steps between the notes of each mode, from its tonic (v3 musicutils-constants.js PITCH_COLLECTIONS).
 const MODE_STEPS: Record<string, readonly number[]> = {
   major: [2, 2, 1, 2, 2, 2, 1],
@@ -108,4 +110,9 @@ export function modeOffsets(mode: string): number[] {
   const offsets = [0];
   for (const step of stepsOf(mode).slice(0, -1)) offsets.push((offsets.at(-1) ?? 0) + step);
   return offsets;
+}
+
+/** Every mode a key can use, in the order of v3's mode picker, with its semitones above the tonic: the `music.modes` service. */
+export function listModes(): NamedMode[] {
+  return MODE_NAMES.map((name) => ({ name, semitones: modeOffsets(name) }));
 }
