@@ -73,6 +73,34 @@ test('avatar dresses this thread’s turtle in the picture, size steps wide', as
   ]);
 });
 
+test('avatar puts a turtle that never moved on the stage at home, wearing the picture', async () => {
+  const world = await preparedMedia({ turtle: undefined });
+  const picture = pictureOf(world);
+
+  runBlock(costumeBlock, world.ctx, { size: 300, picture: picture as never });
+
+  expect(world.happened.sprites).toEqual([
+    {
+      at: 1.5,
+      id: 'turtle.s1',
+      sprite: {
+        image: expect.stringMatching(/^blob:/) as string,
+        size: 300,
+        at: { x: 0, y: 0 },
+        heading: 0,
+      },
+    },
+  ]);
+});
+
+test('avatar leaves a turtle already on the stage where it is', async () => {
+  const world = await preparedMedia();
+
+  runBlock(costumeBlock, world.ctx, { size: 55, picture: pictureOf(world) as never });
+
+  expect(world.happened.sprites).toEqual([]);
+});
+
 test('avatar with no picture keeps the turtle’s own look', async () => {
   const world = await preparedMedia();
 
