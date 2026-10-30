@@ -11,9 +11,9 @@ import { FIRST_PITCH } from './pitch-names';
 import type { PitchValue } from './pitch-names';
 import { readPitch } from './pitch-value';
 import { addToNote } from './play-note';
+import { stepPitch } from './pitch-moves';
 import { playerForBlock, settingsOf } from './player';
 import { placeOnScale } from './scale-places';
-import { stepAlongScale } from './scales';
 import { tuningOf } from './thread-state';
 
 /** The tuning of one of music's own blocks: its thread's key and temperament, else the settings'. */
@@ -68,12 +68,6 @@ export function placeOfSlot(ctx: BlockCtx, value: Value, tuning: Tuning): number
   return placeOnScale(pitch, tuning) ?? ctx.fail('notPitch', { value });
 }
 
-// The semitone (from C0) of the last pitch this thread played, or of sol 4 before any.
-function lastSemitone(ctx: BlockCtx, tuning: Tuning): number {
-  const last = ctx.memory(musicMemory).lastPitch ?? FIRST_PITCH;
-  return semitoneOf(last, tuning) ?? 0;
-}
-
 /** The music memory whose notes this thread reads: an on-every-beat helper reads its owner's. */
 export function playedNotesMemory(ctx: BlockCtx): MusicThreadMemory {
   const owner = ctx.sharedMemory(musicMemory).beatHelperOwners[String(ctx.thread.id)];
@@ -92,9 +86,11 @@ export function lastTwoSemitones(ctx: BlockCtx): { before: number; last: number 
   };
 }
 
-/** Semitones from the last pitch to the note this many steps along the key's scale: 1 is the next note up. */
+// The note is found by `stepPitch`, so a mode made in a temperament like `equal-19` is walked in its own steps.
+/** Semitones from the last pitch (sol 4 before any) to the note this many steps along the key's scale: 1 is the next note up. */
 export function scaleStepSize(ctx: BlockCtx, steps: number): number {
   const tuning = tuningForBlock(ctx);
-  const last = lastSemitone(ctx, tuning);
-  return stepAlongScale(last, tuning.scale, steps) - last;
+  const last = ctx.memory(musicMemory).lastPitch ?? FIRST_PITCH;
+  const next = stepPitch(last, steps, tuning);
+  return (semitoneOf(next, tuning) ?? 0) - (semitoneOf(last, tuning) ?? 0);
 }

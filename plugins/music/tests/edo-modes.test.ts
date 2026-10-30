@@ -1,6 +1,8 @@
 import { expect, test } from 'vitest';
 import arpeggio from '../blocks/arpeggio';
 import chord from '../blocks/chord';
+import consonantStepDown from '../blocks/consonant-step-down';
+import consonantStepUp from '../blocks/consonant-step-up';
 import defineMode from '../blocks/define-mode';
 import invert from '../blocks/invert';
 import measureScalar from '../blocks/measure-scalar';
@@ -124,4 +126,13 @@ test('in a 7-note mode of equal-19 a scalar arpeggio walks its notes: triad-root
   runBlock(arpeggio, world, { chord: 'triad-root' });
 
   expect(playedNames(world)).toEqual(['re 4', 'fa 4', 'la 4']);
+});
+
+test('in a 7-note mode of equal-19 consonant steps give semitones to its next notes: mi 4 to fa 4 is 1', () => {
+  const world = inEqual19Mode(MAJOR_19);
+
+  runBlock(pitch, world, { pitch: 'mi 4' });
+
+  expect(runBlock(consonantStepUp, world)).toBe(1);
+  expect(runBlock(consonantStepDown, world)).toBe(-2);
 });
