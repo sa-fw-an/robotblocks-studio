@@ -22,6 +22,13 @@ test('number-to-pitch names the pitch `pitch-number` plays: 7 is sol 4', () => {
   expect(runBlock(numberToPitch, world, { number: -1 })).toEqual({ name: 'ti', octave: 3 });
 });
 
+test('number-to-pitch spells with flats in every key, as v3 numberToPitch does: 6 in B major is sol♭ 4', () => {
+  const world = makeFakeWorld();
+  runBlock(setKey, world, { key: 'B', mode: 'major' });
+
+  expect(runBlock(numberToPitch, world, { number: 6 })).toEqual({ name: 'solb', octave: 4 });
+});
+
 test('number-to-octave gives the octave of that pitch, and both follow the pitch number offset', () => {
   const world = makeFakeWorld();
   expect(runBlock(numberToOctave, world, { number: 12 })).toBe(5);
