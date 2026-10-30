@@ -15,7 +15,16 @@
   ],
   "settings": {},
   "pluginData": {},
-  "assets": [],
+  "assets": [
+    {
+      "id": "a6ef2fd4e933e",
+      "name": "picture-1.png",
+      "type": "image/png",
+      "size": 1529,
+      "hash": "6ef2fd4e933e284a30a8db08d16975bcbeef018a3710d2eaba0ffad9602f67f1",
+      "file": "assets/a6ef2fd4e933e.png"
+    }
+  ],
   "stacks": [
     { "top": "b0", "x": 625, "y": 539 },
     { "top": "b13", "x": 542, "y": 204 },
@@ -26,7 +35,7 @@
     { "top": "b62", "x": 1465, "y": 233 }
   ],
   "blocks": {
-    "b11": { "name": "media.image" },
+    "b11": { "name": "media.image", "slots": { "file": { "asset": "a6ef2fd4e933e" } } },
     "b9": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b11" } },
@@ -38,7 +47,7 @@
     "b59": { "name": "logic.do", "slots": { "name": "action" } },
     "b86": { "name": "logic.repeat", "slots": { "times": 40 }, "inside": { "do": "b59" } },
     "b0": { "name": "logic.start", "inside": { "do": "b9" } },
-    "b18": { "name": "media.image" },
+    "b18": { "name": "media.image", "slots": { "file": { "asset": "a6ef2fd4e933e" } } },
     "b16": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b18" } },
@@ -50,7 +59,7 @@
     "b58": { "name": "logic.do", "slots": { "name": "action" } },
     "b88": { "name": "logic.repeat", "slots": { "times": 40 }, "inside": { "do": "b58" } },
     "b13": { "name": "logic.start", "inside": { "do": "b16" } },
-    "b21": { "name": "media.image" },
+    "b21": { "name": "media.image", "slots": { "file": { "asset": "a6ef2fd4e933e" } } },
     "b19": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b21" } },
@@ -62,7 +71,7 @@
     "b57": { "name": "logic.do", "slots": { "name": "action" } },
     "b84": { "name": "logic.repeat", "slots": { "times": 40 }, "inside": { "do": "b57" } },
     "b14": { "name": "logic.start", "inside": { "do": "b19" } },
-    "b24": { "name": "media.image" },
+    "b24": { "name": "media.image", "slots": { "file": { "asset": "a6ef2fd4e933e" } } },
     "b22": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b24" } },

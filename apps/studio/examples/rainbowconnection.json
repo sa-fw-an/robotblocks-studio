@@ -15,7 +15,32 @@
   ],
   "settings": {},
   "pluginData": {},
-  "assets": [],
+  "assets": [
+    {
+      "id": "a7fef984be558",
+      "name": "picture-1.png",
+      "type": "image/png",
+      "size": 344342,
+      "hash": "7fef984be558bacdbd54fe85c8d17290f8f75475785451e435d49bbf830787e8",
+      "file": "assets/a7fef984be558.png"
+    },
+    {
+      "id": "afd7278a1a7d3",
+      "name": "picture-2.png",
+      "type": "image/png",
+      "size": 486950,
+      "hash": "fd7278a1a7d3d001e9dd2b4f4c7add5a13503190b12d62b6ccb2d4f9b52084a0",
+      "file": "assets/afd7278a1a7d3.png"
+    },
+    {
+      "id": "ac27ef35a682f",
+      "name": "picture-3.png",
+      "type": "image/png",
+      "size": 175233,
+      "hash": "c27ef35a682f88cdba92ea90e345d835124320af97465eca31edfbd5ebe9887e",
+      "file": "assets/ac27ef35a682f.png"
+    }
+  ],
   "stacks": [
     { "top": "b0", "x": 867, "y": 325 },
     { "top": "b34", "x": 266, "y": 321 },
@@ -87,7 +112,7 @@
     { "top": "b5635", "x": 571, "y": 2226 }
   ],
   "blocks": {
-    "b394": { "name": "media.image" },
+    "b394": { "name": "media.image", "slots": { "file": { "asset": "a7fef984be558" } } },
     "b392": {
       "name": "media.costume",
       "slots": { "size": 300, "picture": { "block": "b394" } },
@@ -131,7 +156,7 @@
       "inside": { "do": "b1025" }
     },
     "b0": { "name": "logic.start", "inside": { "do": "b392" }, "collapsed": true },
-    "b4920": { "name": "media.image" },
+    "b4920": { "name": "media.image", "slots": { "file": { "asset": "afd7278a1a7d3" } } },
     "b4918": {
       "name": "media.costume",
       "slots": { "size": 150, "picture": { "block": "b4920" } },
@@ -177,7 +202,7 @@
       "inside": { "do": "b2006" }
     },
     "b34": { "name": "logic.start", "inside": { "do": "b4918" }, "collapsed": true },
-    "b4924": { "name": "media.image" },
+    "b4924": { "name": "media.image", "slots": { "file": { "asset": "ac27ef35a682f" } } },
     "b4922": {
       "name": "media.costume",
       "slots": { "size": 150, "picture": { "block": "b4924" } },

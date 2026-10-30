@@ -18,7 +18,24 @@
   ],
   "settings": {},
   "pluginData": {},
-  "assets": [],
+  "assets": [
+    {
+      "id": "a36bd6ec7b306",
+      "name": "picture-1.png",
+      "type": "image/png",
+      "size": 16999,
+      "hash": "36bd6ec7b3068ee9f164c70986b89137b411d35e805ddec5e8715fa2ab66f719",
+      "file": "assets/a36bd6ec7b306.png"
+    },
+    {
+      "id": "ae3ade59bb710",
+      "name": "picture-2.png",
+      "type": "image/png",
+      "size": 2215,
+      "hash": "e3ade59bb710882c03d740cbf167393734fb6f3edbe567b3e90845a44859fc35",
+      "file": "assets/ae3ade59bb710.png"
+    }
+  ],
   "stacks": [
     { "top": "b25w", "x": 174, "y": 901 },
     { "top": "b0", "x": 160, "y": 670 },
@@ -92,7 +109,7 @@
       "slots": { "left": { "block": "b23" }, "right": { "block": "b24" } }
     },
     "b14": { "name": "ensemble.set-name", "slots": { "name": { "block": "b17" } }, "next": "b297" },
-    "b299": { "name": "media.image" },
+    "b299": { "name": "media.image", "slots": { "file": { "asset": "a36bd6ec7b306" } } },
     "b297": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b299" } },
@@ -474,7 +491,7 @@
     },
     "b275r": { "name": "logic.round-down", "slots": { "value": { "block": "b279" } } },
     "b208": { "name": "turtle.set-xy", "slots": { "x": -300, "y": 0 }, "next": "b187" },
-    "b189": { "name": "media.image" },
+    "b189": { "name": "media.image", "slots": { "file": { "asset": "ae3ade59bb710" } } },
     "b187": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b189" } } },
     "b193w": {
       "name": "sensors.when-turtle-clicked",
