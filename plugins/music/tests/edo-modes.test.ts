@@ -9,6 +9,7 @@ import measureScalar from '../blocks/measure-scalar';
 import modeLength from '../blocks/mode-length';
 import nthModalPitch from '../blocks/nth-modal-pitch';
 import pitch from '../blocks/pitch';
+import pitchAs from '../blocks/pitch-as';
 import pitchNumber from '../blocks/pitch-number';
 import scalarDeltaPitch from '../blocks/scalar-delta-pitch';
 import scalarTranspose from '../blocks/scalar-transpose';
@@ -135,4 +136,13 @@ test('in a 7-note mode of equal-19 consonant steps give semitones to its next no
 
   expect(runBlock(consonantStepUp, world)).toBe(1);
   expect(runBlock(consonantStepDown, world)).toBe(-2);
+});
+
+test('in a 19-note mode of equal-19 pitch-as counts scale facts in its steps: mi 4 is degree 7', () => {
+  const world = inEqual19Mode(ALL_19);
+  const factOfMi = (as: string) => runBlock(pitchAs, world, { pitch: 'mi 4', as });
+
+  expect(factOfMi('scalar-class')).toBe(7);
+  expect(factOfMi('scale-degree')).toBe('7');
+  expect(factOfMi('nth-degree')).toBe(6);
 });
