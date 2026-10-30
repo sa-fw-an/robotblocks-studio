@@ -57,7 +57,7 @@ function ScopeButtons({ api, zoom, setZoom, isPaused, setIsPaused }: ScopeButton
   );
 }
 
-// One canvas per thread, stacked like v3's, each its share of the drawing height.
+// One canvas per thread, stacked, each its share of the drawing height.
 function WaveCanvases({ api, drawing }: { api: PluginApi; drawing: WaveDrawing }) {
   const { threads, boxRef } = drawing;
   if (threads.length === 0) return <p>{api.text.find('noSound')}</p>;
@@ -77,7 +77,7 @@ function WaveCanvases({ api, drawing }: { api: PluginApi; drawing: WaveDrawing }
   );
 }
 
-/** The Oscilloscope tool: the shape of each thread's sound now, one wave per turtle, with zoom and pause, as v3's oscilloscope. */
+/** The Oscilloscope tool: the shape of each thread's sound now, one wave per turtle, with zoom and pause. */
 export function OscilloscopeView({ api }: ToolProps): ReactNode {
   const [zoom, setZoom] = useState(DEFAULT_ZOOM);
   const [isPaused, setIsPaused] = useState(false);
