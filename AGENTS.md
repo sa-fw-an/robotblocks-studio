@@ -1,6 +1,6 @@
 # RobotBlocks Studio: rules for every agent
 
-RobotBlocks Studio is a fresh rebuild of Music Blocks v3: you snap blocks together to make music and drawings, in the browser. The base is small and every feature is a plugin. Steps 0 to 6 are built: the base, the block editor, saving and offline use, the music, drums, drawing and logic plugins, screen readers, many languages with right to left, phones and big projects, the tools and exporters, and the extras (sensors, media, data, ensemble, presets, the tour and My Blocks). The plan is in `docs/`. The licence is AGPL-3.0-or-later, the same as Music Blocks v3 (`LICENSE`).
+RobotBlocks Studio is a block-based app to make music and drawings in the browser: you snap blocks together and press Play. The base is small and every feature is a plugin. Steps 0 to 6 are built: the base, the block editor, saving and offline use, the music, drums, drawing and logic plugins, screen readers, many languages with right to left, phones and big projects, the tools and exporters, and the extras (sensors, media, data, ensemble, presets, the tour and My Blocks). The plan is in `docs/`. The licence is AGPL-3.0-or-later (`LICENSE`). Where copied files come from is in `NOTICE.md`.
 
 **The owner of this project is learning to code.** They read and review every change. Write code a beginner can follow from top to bottom. When in doubt, choose the plainer way.
 
@@ -13,7 +13,6 @@ RobotBlocks Studio is a fresh rebuild of Music Blocks v3: you snap blocks togeth
 | `docs/13-code-rules.md` | These rules in full, with good and bad examples. |
 | `docs/decisions.md` | The big decisions and why we made them. |
 | `docs/pages/` | The illustrated guide for people (HTML). Not a spec. **Local files only: never publish it online.** How it's built: `docs/pages/README.md`. |
-| `Context/mbv3`, `Context/mbv4` | The old apps. Never import from them. v3 is AGPL-3.0 like us, so its samples, tables and logic may be copied: rewrite code in our style, and record where each copied file came from. |
 
 Code lives in `apps/studio`, `base/*` and `plugins/*` (see `docs/10-browser-and-offline.md` §3.1).
 
