@@ -32,8 +32,8 @@ export default definePlugin({
       title: 'arpeggio.title',
       icon: 'grid',
       view: ArpeggioView,
-      minWidth: 360,
-      minHeight: 420,
+      minWidth: 400,
+      minHeight: 560,
     },
   ],
 });
