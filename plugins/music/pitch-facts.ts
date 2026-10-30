@@ -1,7 +1,7 @@
 import { pitchFromSemitone } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
 import { LETTERS, pitchNameToText, readPitchName } from './pitch-names';
-import { withinOctave } from './scales';
+import { stepsAboveTonic, withinOctave } from './scales';
 
 // The staff: each line or space is 12.5 stage units, an octave 87.5, with C4 at 0.
 const STAFF_STEP_HEIGHT = 12.5;
@@ -31,16 +31,18 @@ function nameText(semitone: number, style: 'letters' | 'solfege', tuning: Tuning
 }
 
 // A pitch outside the scale is the degree below it, sharpened, like 4♯ in C major for F♯.
-function scaleDegree(semitone: number, tuning: Tuning): { degree: number; sharp: string } {
-  const fromTonic = withinOctave(semitone - tuning.scale.tonic);
+function scaleDegree(place: number, tuning: Tuning): { degree: number; sharp: string } {
+  const fromTonic = stepsAboveTonic(place, tuning.scale);
   const index = tuning.scale.offsets.findLastIndex((offset) => offset <= fromTonic);
   return { degree: index + 1, sharp: tuning.scale.offsets[index] === fromTonic ? '' : '♯' };
 }
 
+// The scale facts count the pitch's place on the scale, so a mode made in a temperament like `equal-19` counts its own steps.
 /** One fact about a pitch, given as a pitch converter gives it. Undefined for a name that isn't one of `PITCH_FACTS`. */
 export function pitchFact(
   fact: string,
   semitone: number,
+  place: number,
   tuning: Tuning,
 ): string | number | undefined {
   const letter = pitchFromSemitone(semitone, 'letters', tuning);
@@ -52,12 +54,12 @@ export function pitchFact(
     'solfege-class': () =>
       readPitchName(pitchFromSemitone(semitone, 'solfege', tuning).name)?.base ?? 'do',
     'pitch-class': () => withinOctave(semitone),
-    'scalar-class': () => scaleDegree(semitone, tuning).degree,
+    'scalar-class': () => scaleDegree(place, tuning).degree,
     'scale-degree': () => {
-      const { degree, sharp } = scaleDegree(semitone, tuning);
+      const { degree, sharp } = scaleDegree(place, tuning);
       return `${String(degree)}${sharp}`;
     },
-    'nth-degree': () => tuning.scale.offsets.indexOf(withinOctave(semitone - tuning.scale.tonic)),
+    'nth-degree': () => tuning.scale.offsets.indexOf(stepsAboveTonic(place, tuning.scale)),
     'staff-y': () =>
       LETTERS.indexOf(letterBase) * STAFF_STEP_HEIGHT +
       (letter.octave - STAFF_OCTAVE) * STAFF_OCTAVE_HEIGHT,
