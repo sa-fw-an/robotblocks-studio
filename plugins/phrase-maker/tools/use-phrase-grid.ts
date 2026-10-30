@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { downloadFile } from '@rbs/plugin-api';
 import type { BlockId, PluginApi, ToolWindow } from '@rbs/plugin-api';
-import type { MusicTempoService } from '../../music/services';
+import type { MusicPitchesService, MusicTempoService } from '../../music/services';
 import type { SoundService } from '../../sound/services';
 import { gridAsHtml } from '../export-grid';
 import { toggleCell } from '../grid';
 import type { Grid } from '../grid';
 import { playRow, secondsOf } from '../playback';
+import type { Voice } from '../playback';
 import { readSetup } from '../read-setup';
 import { makeSaveStep, placeBeside } from '../write-blocks';
 import type { Selection } from './grid-columns';
@@ -21,14 +22,14 @@ function listDrums(sound: SoundService): string[] {
     .map((name) => name.slice(prefix.length));
 }
 
-type Sounds = { sound: SoundService; tempo: MusicTempoService };
+type Sounds = { voice: Voice; tempo: MusicTempoService };
 
 // Marking a cell plays its sound, as in v3.
 function playIfMarked(sounds: Sounds, grid: Grid, column: number, row: number): void {
   const found = grid.rows[row];
   const marked = grid.columns[column];
   if (found === undefined || marked === undefined || !marked.marked.includes(row)) return;
-  playRow(sounds.sound, found, secondsOf(marked.value, sounds.tempo.projectTempo()));
+  playRow(sounds.voice, found, secondsOf(marked.value, sounds.tempo.projectTempo()));
 }
 
 // One click is one edit step, so one undo takes the whole phrase back (05 §4.3).
@@ -49,6 +50,7 @@ function exportGrid(api: PluginApi, grid: Grid): void {
 export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const sound = api.services.get<SoundService>('sound');
   const tempo = api.services.get<MusicTempoService>('music.tempo');
+  const voice = { sound, pitches: api.services.get<MusicPitchesService>('music.pitches') };
   const { openedFrom } = toolWindow;
   // The turtle is an optional need too: its drawing rows come only when its service is there.
   const optional = {
@@ -62,7 +64,7 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
     }),
   );
   const [selection, setSelection] = useState<Selection>(undefined);
-  const preview = usePreview(sound, tempo);
+  const preview = usePreview(voice, tempo);
 
   // Told from the click itself, not an effect: the App hands over a new toolWindow each time it draws.
   const change = (next: Grid, nextSelection: Selection = selection) => {
@@ -73,7 +75,7 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   };
   const toggle = (column: number, row: number) => {
     const next = toggleCell(grid, column, row);
-    playIfMarked({ sound, tempo }, next, column, row);
+    playIfMarked({ voice, tempo }, next, column, row);
     change(next);
   };
   const save = () => {

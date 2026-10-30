@@ -1,5 +1,6 @@
 import { fractionToNumber } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
+import type { MusicPitchesService } from '../music/services';
 import type { SoundService } from '../sound/services';
 import { hertzOfRow } from './grid';
 import type { Grid, GridColumn, GridRow } from './grid';
@@ -12,6 +13,9 @@ const VOLUME = 50;
 const CHANNEL = 'phrase-maker';
 const MILLISECONDS = 1000;
 
+/** What the preview plays with: the sound service, and music's reader for the pitch rows' names. */
+export type Voice = { sound: SoundService; pitches: MusicPitchesService };
+
 /** A preview that is playing. `stop` ends it early. */
 export type Playing = { stop(): void };
 
@@ -21,7 +25,8 @@ export function secondsOf(value: Fraction, bpm: number): number {
 }
 
 /** Plays one row's sound now, for this long. */
-export function playRow(sound: SoundService, row: GridRow, seconds: number): void {
+export function playRow(voice: Voice, row: GridRow, seconds: number): void {
+  const { sound, pitches } = voice;
   if (row.kind === 'drum') {
     sound.hitNow({
       channel: CHANNEL,
@@ -31,7 +36,7 @@ export function playRow(sound: SoundService, row: GridRow, seconds: number): voi
     });
     return;
   }
-  const hz = hertzOfRow(row);
+  const hz = hertzOfRow(row, pitches);
   if (hz === undefined) return;
   sound.playNow({ channel: CHANNEL, instrument: INSTRUMENT, hz, length: seconds, volume: VOLUME });
 }
@@ -45,11 +50,11 @@ function columnTimes(grid: Grid, bpm: number): number[] {
   return times;
 }
 
-function playColumn(sound: SoundService, grid: Grid, column: GridColumn, bpm: number): void {
+function playColumn(voice: Voice, grid: Grid, column: GridColumn, bpm: number): void {
   const seconds = secondsOf(column.value, bpm);
   for (const row of column.marked) {
     const found = grid.rows[row];
-    if (found !== undefined) playRow(sound, found, seconds);
+    if (found !== undefined) playRow(voice, found, seconds);
   }
 }
 
@@ -57,7 +62,7 @@ function playColumn(sound: SoundService, grid: Grid, column: GridColumn, bpm: nu
 /** Plays every column in turn at the tempo, telling `showColumn` which one sounds, and undefined at the end. */
 export function playGrid(
   grid: Grid,
-  sound: SoundService,
+  voice: Voice,
   bpm: number,
   showColumn: (column: number | undefined) => void,
 ): Playing {
@@ -66,7 +71,7 @@ export function playGrid(
     setTimeout(
       () => {
         showColumn(index);
-        playColumn(sound, grid, column, bpm);
+        playColumn(voice, grid, column, bpm);
       },
       (times[index] ?? 0) * MILLISECONDS,
     ),

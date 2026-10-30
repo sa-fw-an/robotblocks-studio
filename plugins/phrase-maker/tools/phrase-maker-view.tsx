@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { ToolProps } from '@rbs/plugin-api';
+import type { MusicPitchesService } from '../../music/services';
 import { clearMarks, setLyric } from '../grid';
 import { sortRows } from '../sort-rows';
 import '../phrase-maker.css';
@@ -12,7 +13,7 @@ type Phrase = ReturnType<typeof usePhraseGrid>;
 
 type ToolButton = { word: string; onClick: () => void; isPressed?: boolean; isMain?: boolean };
 
-function toolButtons(phrase: Phrase): ToolButton[] {
+function toolButtons(phrase: Phrase, pitches: MusicPitchesService): ToolButton[] {
   const { grid, preview } = phrase;
   const playOrStop = () => {
     if (preview.isPlaying) preview.stop();
@@ -28,7 +29,7 @@ function toolButtons(phrase: Phrase): ToolButton[] {
     {
       word: 'sort',
       onClick: () => {
-        phrase.change(sortRows(grid), undefined);
+        phrase.change(sortRows(grid, pitches), undefined);
       },
     },
     {
@@ -48,11 +49,17 @@ function toolButtons(phrase: Phrase): ToolButton[] {
   ];
 }
 
+type ToolbarProps = {
+  phrase: Phrase;
+  words: (key: string) => string;
+  pitches: MusicPitchesService;
+};
+
 // The buttons keep their places, so the list position is a steady key even as Play turns into Stop.
-function Toolbar({ phrase, words }: { phrase: Phrase; words: (key: string) => string }): ReactNode {
+function Toolbar({ phrase, words, pitches }: ToolbarProps): ReactNode {
   return (
     <div className="rbs-tool-row">
-      {toolButtons(phrase).map((button, index) => (
+      {toolButtons(phrase, pitches).map((button, index) => (
         <button
           key={index}
           type="button"
@@ -74,7 +81,11 @@ export function PhraseMakerView({ api, toolWindow }: ToolProps): ReactNode {
   const words = (key: string) => api.text.find(`tool.${key}`);
   return (
     <div className="phrase-maker rbs-tool-stack">
-      <Toolbar phrase={phrase} words={words} />
+      <Toolbar
+        phrase={phrase}
+        words={words}
+        pitches={api.services.get<MusicPitchesService>('music.pitches')}
+      />
       <AddRowBar
         grid={grid}
         words={words}
