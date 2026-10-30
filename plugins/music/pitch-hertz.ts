@@ -7,7 +7,7 @@ import {
   writePitchName,
 } from './pitch-names';
 import type { PitchName, PitchValue } from './pitch-names';
-import { spellingOf } from './key-spelling';
+import { spellingOf, spellScale } from './key-spelling';
 import { movableSolfege, movableSyllableSteps } from './movable-do';
 import { SEMITONES_PER_OCTAVE, withinOctave } from './scales';
 import type { Key, Scale } from './scales';
@@ -70,7 +70,20 @@ function spellsWithFlats(tuning: Tuning, naturalSpelling: 'sharp' | 'flat'): boo
   return spelling === 'flat' || (spelling === 'natural' && naturalSpelling === 'flat');
 }
 
-/** Names a semitone count as solfège or letters, spelled with sharps or flats to suit the key, as v3 does. */
+function stepOfLetter(name: PitchName): number {
+  return (NAME_STEPS[LETTERS.indexOf(name.base)] ?? 0) + name.accidental;
+}
+
+// A note of the key's seven-note scale keeps its letter there; any other is spelled with sharps or flats.
+function letterName(step: number, tuning: Tuning, isSpelledWithFlats: boolean): PitchName {
+  const scaleNames = spellScale(tuning.key, tuning.scale) ?? [];
+  const inScale = scaleNames.find((name) => withinOctave(stepOfLetter(name)) === step);
+  if (inScale !== undefined) return inScale;
+  const degree = (isSpelledWithFlats ? FLAT_DEGREES : SHARP_DEGREES)[step] ?? 0;
+  return { base: LETTERS[degree] ?? 'C', accidental: step - (NAME_STEPS[degree] ?? 0) };
+}
+
+/** Names a semitone count as solfège or letters, spelled to suit the key: E♯ in F♯ major, else sharps or flats. B♯3 is C4's semitone. */
 export function pitchFromSemitone(
   semitone: number,
   style: 'solfege' | 'letters',
@@ -85,14 +98,11 @@ export function pitchFromSemitone(
       isSpelledWithFlats,
     );
   }
-  const step = withinOctave(semitone);
-  const degrees = isSpelledWithFlats ? FLAT_DEGREES : SHARP_DEGREES;
-  const degree = degrees[step] ?? 0;
-  const names = style === 'solfege' ? SOLFEGE : LETTERS;
-  const base = names[degree] ?? '';
-  const accidental = step - (NAME_STEPS[degree] ?? 0);
+  const name = letterName(withinOctave(semitone), tuning, isSpelledWithFlats);
+  const letter = LETTERS.indexOf(name.base);
+  const base = style === 'solfege' ? (SOLFEGE[letter] ?? 'do') : name.base;
   return {
-    name: writePitchName({ base, accidental }),
-    octave: Math.floor(semitone / SEMITONES_PER_OCTAVE),
+    name: writePitchName({ base, accidental: name.accidental }),
+    octave: Math.floor((semitone - stepOfLetter(name)) / SEMITONES_PER_OCTAVE),
   };
 }
