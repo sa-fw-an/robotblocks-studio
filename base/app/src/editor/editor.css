@@ -75,6 +75,10 @@
   pointer-events: visiblePainted;
 }
 
+.rbs-value-box.is-empty path {
+  stroke-dasharray: 4 3;
+}
+
 .rbs-block-label,
 .rbs-slot-name {
   position: absolute;

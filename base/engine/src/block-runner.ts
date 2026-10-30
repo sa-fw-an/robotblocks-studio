@@ -86,6 +86,16 @@ function* workOutSlot(
   return values;
 }
 
+// A slot with no saved value yet holds its default. An empty slot is saved as null and stays empty (04 §5.1).
+function readSlot(block: ProjectBlock, name: string, slot: SlotDefinition): ProjectSlotValue {
+  const saved = block.slots?.[name];
+  return saved === undefined ? slot.default : saved;
+}
+
+function hasEmptyItem(saved: ProjectSlotValue): boolean {
+  return saved === null || (isList(saved) && saved.includes(null));
+}
+
 // Slots are worked out in definition order, not label order (04 §8.1).
 function* workOutSlots(
   run: StackRun,
@@ -94,8 +104,11 @@ function* workOutSlots(
 ): MayPause<AnySlotValues> {
   const values: AnySlotValues = {};
   for (const [name, slot] of Object.entries(definition.slots ?? {})) {
+    const saved = readSlot(block, name, slot);
+    // A block with an empty slot fails before it runs, even when its run never asks for that slot.
+    if (hasEmptyItem(saved)) throw new BlockFailure('empty');
     if (slot.lazy === true) continue;
-    values[name] = yield* workOutSlot(run, slot, block.slots?.[name] ?? slot.default);
+    values[name] = yield* workOutSlot(run, slot, saved);
   }
   return values;
 }
@@ -108,7 +121,7 @@ function workOutLazySlot(
 ): MayPause<Value> {
   const slot = definition.slots?.[name];
   if (slot === undefined) throw new Error(`${block.name} has no slot called ${name}`);
-  return workOutOneValue(run, slot, block.slots?.[name] ?? slot.default);
+  return workOutOneValue(run, slot, readSlot(block, name, slot));
 }
 
 function* runStackInThread(

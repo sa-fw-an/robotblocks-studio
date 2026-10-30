@@ -1,8 +1,14 @@
 import { useContext } from 'react';
-import type { PickerProps } from '@rbs/plugin-api';
+import type { PickerProps, PlainValue } from '@rbs/plugin-api';
 import { ChoiceList } from './choice-list';
 import type { Choice } from './choice-list';
 import { PickerWordsContext } from './picker-words';
+
+// An empty slot has nothing picked (04 §5.1).
+function pickedYesNo(value: PlainValue): string | undefined {
+  if (value === null) return undefined;
+  return value === true ? 'yes' : 'no';
+}
 
 /** The picker for a `yes-no` slot: yes or no (04 §5.2). */
 export function YesNoSwitch(props: PickerProps) {
@@ -15,7 +21,7 @@ export function YesNoSwitch(props: PickerProps) {
     <ChoiceList
       label={findText('pickers.choices')}
       choices={choices}
-      pickedKey={props.value === true ? 'yes' : 'no'}
+      pickedKey={pickedYesNo(props.value)}
       onChoose={(value) => {
         props.commit(value);
       }}

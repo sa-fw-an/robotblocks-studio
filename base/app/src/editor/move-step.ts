@@ -122,7 +122,7 @@ function buildMove(
   if (isWholeStackMove(project, moving, spot) && spot.kind === 'newStack') {
     moveStack(builder, movingTop(moving), { x: spot.x, y: spot.y });
   } else {
-    liftBlocks(builder, registry, moving);
+    liftBlocks(builder, moving);
     placeBlocks(builder, registry, moving, spot);
   }
   return builder;

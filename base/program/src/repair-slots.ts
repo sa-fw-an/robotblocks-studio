@@ -1,5 +1,6 @@
 import { isList, readFraction } from '@rbs/plugin-api';
 import type {
+  BlockDefinition,
   BlockId,
   Project,
   ProjectBlock,
@@ -34,17 +35,23 @@ const VALUE_CHECKS: Record<string, (value: ProjectSlotValue) => boolean> = {
 };
 
 // Checks only the value's type, as the open check asks; rules like `min` are checked by the editor (04 §5.3).
-function fitsOneValue(slot: SlotDefinition, value: ProjectSlotValue): boolean {
+function fitsOneValue(slot: SlotDefinition, value: ProjectSlotValue, canBeEmpty: boolean): boolean {
   if (pluggedBlockId(value) !== undefined) return true;
+  if (value === null && canBeEmpty) return true;
   if (slot.type === 'dropdown') return isAllowedOption(slot, value);
   const check = VALUE_CHECKS[slot.type];
   // `anything` takes any value, and a plugin's slot type has no value check in Plugin API v0.
   return check === undefined || check(value);
 }
 
-function fitsSlot(slot: SlotDefinition, value: ProjectSlotValue): boolean {
-  if (slot.many === undefined) return fitsOneValue(slot, value);
-  return isList(value) && value.every((item) => fitsOneValue(slot, item));
+function fitsSlot(slot: SlotDefinition, value: ProjectSlotValue, canBeEmpty: boolean): boolean {
+  if (slot.many === undefined) return fitsOneValue(slot, value, canBeEmpty);
+  return isList(value) && value.every((item) => fitsOneValue(slot, item, canBeEmpty));
+}
+
+// An empty slot, saved as null, is one a plugged block left. A plain value block's slot never takes one (04 §4.4, §5.1).
+function canSlotsBeEmpty(definition: BlockDefinition): boolean {
+  return !('plain' in definition && definition.plain === true);
 }
 
 function defaultValueOf(slot: SlotDefinition): ProjectSlotValue {
@@ -63,9 +70,10 @@ function repairBlockSlots(
   const slots = block.slots ?? {};
   block.slots = slots;
   const problems: OpenProblem[] = [];
+  const canBeEmpty = canSlotsBeEmpty(definition);
   for (const [slotName, slot] of Object.entries(definition.slots)) {
     const saved = slots[slotName];
-    if (saved !== undefined && fitsSlot(slot, saved)) continue;
+    if (saved !== undefined && fitsSlot(slot, saved, canBeEmpty)) continue;
     slots[slotName] = defaultValueOf(slot);
     if (saved !== undefined) {
       problems.push({ kind: 'badSlotValue', block: id, slot: slotName, oldValue: saved });

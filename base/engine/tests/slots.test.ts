@@ -195,3 +195,32 @@ test('a lazy slot is left out before run, and worked out each time the block ask
   expect(keys).toEqual(['first']);
   expect(firstAsk).not.toBe(secondAsk);
 });
+
+test('an empty slot fails its block with the empty code', async () => {
+  const result = await runBlock({ name: 'slots.showNumber', slots: { value: null } });
+
+  expect(shown(result)).toEqual([]);
+  expect(result.errors).toMatchObject([{ data: { block: 'b1', code: 'empty' } }]);
+});
+
+test('an empty item of a slot that grows fails its block', async () => {
+  const result = await runBlock({ name: 'slots.showList', slots: { values: [1, null] } });
+
+  expect(result.errors).toMatchObject([{ data: { block: 'b1', code: 'empty' } }]);
+});
+
+test('an empty lazy slot fails its block, even though its run has not asked for it', async () => {
+  const result = await runBlock({ name: 'slots.askTwice', slots: { first: 'now', later: null } });
+
+  expect(shown(result)).toEqual([]);
+  expect(result.errors).toMatchObject([{ data: { block: 'b1', code: 'empty' } }]);
+});
+
+test('an empty slot of a plugged block fails that plugged block', async () => {
+  const result = await runBlock(
+    { name: 'slots.showText', slots: { value: { block: 'v1' } } },
+    { v1: { name: 'test.text', slots: { value: null } } },
+  );
+
+  expect(result.errors).toMatchObject([{ data: { block: 'v1', code: 'empty' } }]);
+});

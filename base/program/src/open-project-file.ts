@@ -20,7 +20,7 @@ export function openProjectFile(
   // Slots first: resetting a bad slot can leave a plugged block loose, which the link repairs then fix.
   const slotProblems = repairSlots(project, setup);
   const linkProblems = repairLinks(project, setup);
-  const looseBlockProblems = repairLooseBlocks(project, setup);
+  const looseBlockProblems = repairLooseBlocks(project);
   checkProjectRules(project, setup);
   return {
     project,

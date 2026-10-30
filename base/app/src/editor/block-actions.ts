@@ -45,9 +45,7 @@ export function deleteBlocks(editor: BlockEditor, block: BlockId, justThis: bool
     justThis ? withoutBlocksBelow(project, block) : project,
     block,
   );
-  editor.source.apply(
-    makeDeleteStep(project, editor.registry, { kind: 'existing', block, justThis }),
-  );
+  editor.source.apply(makeDeleteStep(project, { kind: 'existing', block, justThis }));
   putInTrash(editor.trash, item);
 }
 

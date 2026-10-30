@@ -2,6 +2,7 @@ import type { Project } from '@rbs/plugin-api';
 import type { Spot } from '../src/index';
 import { expect, test } from 'vitest';
 import { listMisplacedBlocks } from '../src/editor/belongs-inside';
+import { makeDeleteStep } from '../src/editor/block-steps';
 import { makeMoveStep } from '../src/editor/move-step';
 import type { MovingBlocks } from '../src/editor/moving-blocks';
 import { findSpots } from '../src/editor/spots';
@@ -91,10 +92,19 @@ test('a value dropped on a full slot pushes the old value out to a loose stack',
   expect(project.stacks.map((stack) => stack.top)).toContain('p2');
 });
 
-test('a value pulled out of a slot puts the slot back to its default', async () => {
+test('a value pulled out of a slot leaves the slot empty', async () => {
   const { project } = await moveAndApply(existing('p2'), { kind: 'newStack', x: 0, y: 500 });
 
-  expect(project.blocks.c1?.slots?.far).toBe(0);
+  expect(project.blocks.c1?.slots?.far).toBeNull();
+});
+
+test('a value deleted from a slot leaves the slot empty, and undo puts it back', async () => {
+  const world = await makeToyWorld(makeStartProject());
+  world.program.apply(makeDeleteStep(world.program.read(), existing('p2')));
+
+  expect(world.program.read().blocks.c1?.slots?.far).toBeNull();
+  world.program.undo();
+  expect(world.program.read()).toEqual(makeStartProject());
 });
 
 test('a Start dropped above a loose stack takes that stack into its mouth', async () => {

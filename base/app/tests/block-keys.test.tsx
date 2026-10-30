@@ -105,7 +105,7 @@ test('U on a slot pulls its value out as a value block and picks that up in move
   await settle();
 
   expect(blockNames(mounted)).toContain('toy.number');
-  expect(mounted.source.read().blocks.a1?.slots?.far).toBe(0);
+  expect(mounted.source.read().blocks.a1?.slots?.far).toBeNull();
   expect(mounted.announcer.read().polite).toMatch(/^Pulled out far: 1\. Moving number 1\./);
 });
 
