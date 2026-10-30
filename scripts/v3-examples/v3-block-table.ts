@@ -166,7 +166,8 @@ const RHYTHM_AND_PITCH_RULES: Record<string, BlockRule> = {
   setbpm3: { name: 'music.set-tempo', slots: ['bpm', 'beat-value'] },
   setmasterbpm2: { name: 'music.master-tempo', slots: ['bpm', 'beat-value'] },
   setbpm: { name: 'music.tempo-for', slots: ['bpm'], mouths: ['do'] },
-  everybeatdo: { name: 'music.on-every-beat', slots: ['action'] },
+  // v3 labels everybeatdo "on every note do": its action runs at each note (v3 MeterActions.onEveryNoteDo).
+  everybeatdo: { name: 'music.on-every-note', slots: ['action'] },
   everybeatdonew: { name: 'music.on-every-beat', slots: ['action'] },
   onbeatdo: { name: 'music.on-strong-beat', slots: ['beat', 'action'] },
   offbeatdo: { name: 'music.on-weak-beat', slots: ['action'] },
@@ -174,7 +175,8 @@ const RHYTHM_AND_PITCH_RULES: Record<string, BlockRule> = {
   hertz: { name: 'music.hertz', slots: ['hz'] },
   steppitch: { name: 'music.step-pitch', slots: ['steps'] },
   pitchnumber: { name: 'music.pitch-number', slots: ['number'] },
-  scaledegree: { name: 'music.scale-degree', slots: ['degree', 'octave'] },
+  // Despite its name, v3's scaledegree is its "nth modal pitch", counted from 0 (v3 PitchBlocks.js).
+  scaledegree: { name: 'music.nth-modal-pitch', slots: ['number', 'octave'] },
   nthmodalpitch: { name: 'music.nth-modal-pitch', slots: ['number', 'octave'] },
   flat: { name: 'music.flat', mouths: ['do'] },
   sharp: { name: 'music.sharp', mouths: ['do'] },

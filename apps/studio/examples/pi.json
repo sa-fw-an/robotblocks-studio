@@ -49,8 +49,8 @@
     },
     "b19": { "name": "data.pop" },
     "b13": {
-      "name": "music.scale-degree",
-      "slots": { "degree": { "block": "b19" }, "octave": 4 },
+      "name": "music.nth-modal-pitch",
+      "slots": { "number": { "block": "b19" }, "octave": 4 },
       "next": "b18"
     },
     "b32": { "name": "logic.get", "slots": { "name": "box" } },

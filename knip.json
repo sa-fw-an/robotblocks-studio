@@ -6,6 +6,8 @@
       "entry": [
         "scripts/*.ts",
         "scripts/v3-compare/compare.run.ts",
+        "scripts/v3-compare/examples.run.ts",
+        "scripts/v3-compare/vitest.config.ts",
         "scripts/v3-compare/playwright.config.ts"
       ],
       "project": [
@@ -20,7 +22,7 @@
       "entry": ["plugin.ts", "main.ts", "services.ts"]
     },
     "apps/studio": {
-      "entry": ["sw/sw.ts"],
+      "entry": ["sw/sw.ts", "tests/examples-record.run.ts"],
       "project": [
         "src/**/*.{ts,tsx}",
         "sw/**/*.ts",

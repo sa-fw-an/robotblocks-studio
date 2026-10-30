@@ -148,8 +148,8 @@
     "b85": { "name": "logic.not", "slots": { "value": { "block": "b84" } } },
     "b96": { "name": "logic.get", "slots": { "name": "pitchno" } },
     "b192": {
-      "name": "music.scale-degree",
-      "slots": { "degree": { "block": "b96" }, "octave": 4 },
+      "name": "music.nth-modal-pitch",
+      "slots": { "number": { "block": "b96" }, "octave": 4 },
       "next": "b198"
     },
     "b199": { "name": "logic.get", "slots": { "name": "pitchno" } },

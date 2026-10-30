@@ -109,7 +109,7 @@ test('on every beat starts the action as a helper thread at the exact time of ea
   ]);
 });
 
-test('on every note starts the action as a helper thread at the start of each note', () => {
+test('on every note runs the action inside this thread at the start of each note, as v3 queues it', () => {
   const world = makeFakeWorld({ stacks: ACTIONS });
 
   runBlock(onEveryNote, world, { action: 'Clap' });
@@ -117,7 +117,8 @@ test('on every note starts the action as a helper thread at the start of each no
   runBlock(note, world, { value: '1/2' });
   runBlock(note, world, { value: '1/4' });
 
-  expect(world.started.map((started) => started.runTime)).toEqual([0, 4 / 3]);
+  expect(world.started).toEqual([]);
+  expect(world.ran.map((ran) => ran.runTime)).toEqual([0, 4 / 3]);
 });
 
 test('a beat hook naming an action that does not exist stops the thread with a kind error', () => {

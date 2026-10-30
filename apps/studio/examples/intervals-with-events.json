@@ -83,8 +83,8 @@
     "b95": { "name": "logic.do", "slots": { "name": "color" }, "next": "b10" },
     "b20": { "name": "logic.get", "slots": { "name": "box" } },
     "b21": {
-      "name": "music.scale-degree",
-      "slots": { "degree": { "block": "b20" }, "octave": 4 },
+      "name": "music.nth-modal-pitch",
+      "slots": { "number": { "block": "b20" }, "octave": 4 },
       "next": "b16"
     },
     "b23": { "name": "logic.get", "slots": { "name": "box" } },
@@ -100,7 +100,11 @@
       "collapsed": true
     },
     "b92": { "name": "turtle.pen-up", "next": "b28" },
-    "b34": { "name": "music.scale-degree", "slots": { "degree": 1, "octave": 4 }, "next": "b24" },
+    "b34": {
+      "name": "music.nth-modal-pitch",
+      "slots": { "number": 1, "octave": 4 },
+      "next": "b24"
+    },
     "b132": { "name": "logic.get", "slots": { "name": "box" } },
     "b131": { "name": "logic.times", "slots": { "left": { "block": "b132" }, "right": 2 } },
     "b130": { "name": "logic.minus", "slots": { "left": { "block": "b131" }, "right": 1 } },

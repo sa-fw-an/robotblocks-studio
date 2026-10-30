@@ -29,7 +29,7 @@
     },
     "b53": { "name": "logic.wait", "slots": { "seconds": 2 }, "next": "b45" },
     "b45": {
-      "name": "music.on-every-beat",
+      "name": "music.on-every-note",
       "slots": { "action": "Print Interval" },
       "next": "b36"
     },

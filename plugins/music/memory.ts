@@ -31,8 +31,9 @@ export type NoteBeingBuilt = {
   namedPitches: PitchValue[];
 };
 
-/** A helper thread to start at a run time while a note plays: an "on every beat" or "on every note" action (11 §5.5). */
-export type HelperStart = { time: number; stack: string };
+/** An action to start at a run time while a note plays (11 §5.5). "On every beat" starts it as a helper thread;
+ * the note, strong beat and weak beat hooks run it inside this thread, on this turtle, as v3 queues it. */
+export type HelperStart = { time: number; stack: string; isInThread: boolean };
 
 /** How a note slides into its pitch inside a `glide`: each pitch starts at `fromRatio` times its own hertz. */
 export type PlannedGlide = { fromRatio: number; seconds: number };
