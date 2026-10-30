@@ -20,7 +20,32 @@
   ],
   "settings": {},
   "pluginData": {},
-  "assets": [],
+  "assets": [
+    {
+      "id": "a0a7133913ecd",
+      "name": "picture-1.png",
+      "type": "image/png",
+      "size": 7082,
+      "hash": "0a7133913ecd9c670b178f2603c37d1e533e49e545aec8e99426185c469556e6",
+      "file": "assets/a0a7133913ecd.png"
+    },
+    {
+      "id": "a6659f60b3307",
+      "name": "picture-2.png",
+      "type": "image/png",
+      "size": 15976,
+      "hash": "6659f60b330750980ef5422145d6bc4c5b8b83f6a37a933c6e9a4736fdc59d72",
+      "file": "assets/a6659f60b3307.png"
+    },
+    {
+      "id": "a4452662c1975",
+      "name": "picture-3.png",
+      "type": "image/png",
+      "size": 28882,
+      "hash": "4452662c1975cda49c4152d18ac36ac72ed522685bec21b6ccf3393ddbb65c5c",
+      "file": "assets/a4452662c1975.png"
+    }
+  ],
   "stacks": [
     { "top": "b36w", "x": 259, "y": 211 },
     { "top": "b0", "x": 245, "y": -52 },
@@ -42,7 +67,7 @@
   ],
   "blocks": {
     "b26": { "name": "turtle.pen-up", "next": "b8" },
-    "b10": { "name": "media.image" },
+    "b10": { "name": "media.image", "slots": { "file": { "asset": "a0a7133913ecd" } } },
     "b8": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b10" } },
@@ -62,7 +87,7 @@
       "collapsed": true
     },
     "b24": { "name": "turtle.pen-up", "next": "b1" },
-    "b3": { "name": "media.image" },
+    "b3": { "name": "media.image", "slots": { "file": { "asset": "a6659f60b3307" } } },
     "b1": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b3" } },
@@ -82,7 +107,7 @@
       "collapsed": true
     },
     "b25": { "name": "turtle.pen-up", "next": "b17" },
-    "b19": { "name": "media.image" },
+    "b19": { "name": "media.image", "slots": { "file": { "asset": "a4452662c1975" } } },
     "b17": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b19" } },
@@ -257,7 +282,7 @@
     },
     "b163": { "name": "turtle.pen-up", "next": "b160" },
     "b160": { "name": "turtle.set-xy", "slots": { "x": 0, "y": -100 }, "next": "b254" },
-    "b256": { "name": "media.image" },
+    "b256": { "name": "media.image", "slots": { "file": { "asset": "a0a7133913ecd" } } },
     "b254": {
       "name": "media.costume",
       "slots": { "size": 0, "picture": { "block": "b256" } },
@@ -291,7 +316,7 @@
     },
     "b81": { "name": "logic.get", "slots": { "name": "move" } },
     "b137": { "name": "logic.equal", "slots": { "left": { "block": "b81" }, "right": 0 } },
-    "b141": { "name": "media.image" },
+    "b141": { "name": "media.image", "slots": { "file": { "asset": "a0a7133913ecd" } } },
     "b139": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b141" } } },
     "b136": {
       "name": "logic.if",
@@ -301,7 +326,7 @@
     },
     "b153": { "name": "logic.get", "slots": { "name": "move" } },
     "b152": { "name": "logic.equal", "slots": { "left": { "block": "b153" }, "right": 1 } },
-    "b157": { "name": "media.image" },
+    "b157": { "name": "media.image", "slots": { "file": { "asset": "a4452662c1975" } } },
     "b155": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b157" } } },
     "b151": {
       "name": "logic.if",
@@ -311,7 +336,7 @@
     },
     "b145": { "name": "logic.get", "slots": { "name": "move" } },
     "b144": { "name": "logic.equal", "slots": { "left": { "block": "b145" }, "right": 2 } },
-    "b149": { "name": "media.image" },
+    "b149": { "name": "media.image", "slots": { "file": { "asset": "a6659f60b3307" } } },
     "b147": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b149" } } },
     "b143": {
       "name": "logic.if",
@@ -356,7 +381,7 @@
       "inside": { "do": "b288" },
       "next": "b262"
     },
-    "b266": { "name": "media.image" },
+    "b266": { "name": "media.image", "slots": { "file": { "asset": "a0a7133913ecd" } } },
     "b264": { "name": "media.costume", "slots": { "size": 0, "picture": { "block": "b266" } } },
     "b262": {
       "name": "ensemble.as-thread",
@@ -392,7 +417,7 @@
     },
     "b44": { "name": "turtle.pen-up", "next": "b41" },
     "b41": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 100 }, "next": "b258" },
-    "b260": { "name": "media.image" },
+    "b260": { "name": "media.image", "slots": { "file": { "asset": "a6659f60b3307" } } },
     "b258": { "name": "media.costume", "slots": { "size": 0, "picture": { "block": "b260" } } },
     "b251": {
       "name": "logic.start",

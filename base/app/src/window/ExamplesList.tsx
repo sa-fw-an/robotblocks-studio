@@ -3,13 +3,14 @@ import type { ReactNode } from 'react';
 import { ProjectFileError } from '@rbs/program';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
-import type { ProjectStorage } from '../storage/index';
+import type { ProjectStorage, ReadAssetFile } from '../storage/index';
 
 /** A project the app offers as an example: its title, whether some of its blocks are missing, and its file. */
 export type ExampleProject = {
   title: string;
   hasMissingBlocks: boolean;
   read: () => Promise<string>;
+  readAssetFile: ReadAssetFile;
 };
 
 type ExamplesListProps = {
@@ -36,7 +37,7 @@ export function ExamplesList(props: ExamplesListProps): ReactNode {
     setIsOpening(true);
     setProblem('');
     try {
-      await storage.openExample(await example.read());
+      await storage.openExample(await example.read(), example.readAssetFile);
       onOpened();
     } catch (error) {
       // The problem is said once through the one announcer, not by a live region of its own (09 §13.1).

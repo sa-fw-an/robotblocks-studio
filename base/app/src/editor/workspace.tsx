@@ -20,52 +20,27 @@ import { failureWords } from './run-feedback';
 import { useHiddenFailures } from './hidden-problem';
 import { findSpotPoint } from './spot-targets';
 import { SlotPicker } from './slot-picker';
-import { StackView } from './stack-view';
-import type { DrawnArea, WorkspaceStatus } from './stack-view';
+import { ThumbnailsContext } from './thumbnails';
+import { findDrawnArea, StackView } from './stack-view';
+import type { Size, WorkspaceStatus } from './stack-view';
 import type { BlockBox, StackLayout } from './layout-types';
 import { openWorkspaceMenu, useWorkspaceGestures } from './use-workspace-gestures';
 import { pressWorkspaceKey } from './workspace-keys';
-import { BlockBubble, TrashPanel, WorkspaceButtons, belongsInsideWords } from './workspace-panels';
+import { BlockBubble, WorkspaceButtons, belongsInsideWords } from './workspace-panels';
+import { TrashPanel } from './trash-panel';
 import { SaveMyBlockForm } from './my-block-form';
 import { useAnnounceSelection } from './announce-selection';
 import { listSelectedBlocks } from './selection';
 import { SelectionBoxView } from './selection-box';
 import { pressSelectionKey } from './selection-keys';
-import type { Camera, GroupDrag } from './workspace-view';
+import type { GroupDrag } from './workspace-view';
 import { WorkspaceGrid } from './workspace-grid';
-
-type Size = { width: number; height: number };
 
 // Where keyboard move mode would drop the blocks now (08 §13.3).
 type DropPreview = { spot: Spot; point: Position; width: number };
 
 const KEYBOARD_MARK_WIDTH = 120;
-// The drawn area grows out to whole steps of this many px, so a small pan or zoom redraws nothing (08 §15).
-const AREA_STEP = 256;
 const NOTHING_RUNNING: ReadonlySet<BlockId> = new Set();
-
-function stepDown(value: number): number {
-  return Math.floor(value / AREA_STEP) * AREA_STEP;
-}
-
-function stepUp(value: number): number {
-  return Math.ceil(value / AREA_STEP) * AREA_STEP;
-}
-
-// Before the workspace is measured, everything is drawn, so nothing is ever missing.
-function findDrawnArea(camera: Camera, size: Size): DrawnArea | undefined {
-  if (size.width === 0 || size.height === 0) return undefined;
-  const width = size.width / camera.zoom;
-  const height = size.height / camera.zoom;
-  const left = -camera.x / camera.zoom;
-  const top = -camera.y / camera.zoom;
-  return {
-    left: stepDown(left - width),
-    top: stepDown(top - height),
-    right: stepUp(left + 2 * width),
-    bottom: stepUp(top + 2 * height),
-  };
-}
 
 function useWorkspaceSize(editor: BlockEditor): Size {
   const [size, setSize] = useState<Size>({ width: 0, height: 0 });
@@ -295,8 +270,7 @@ function WorkspaceOverlays({ editor }: { editor: BlockEditor }) {
   );
 }
 
-/** The workspace: every stack of the project, redrawn after every change. Mount it in the `workspace` space (08 §7, 09 §3). */
-export function Workspace({ editor }: { editor: BlockEditor }) {
+function WorkspaceArea({ editor }: { editor: BlockEditor }) {
   const project = useSyncExternalStore(
     (listener) => editor.source.subscribe(listener),
     () => editor.source.read(),
@@ -334,5 +308,14 @@ export function Workspace({ editor }: { editor: BlockEditor }) {
       </div>
       <WorkspaceOverlays editor={editor} />
     </div>
+  );
+}
+
+/** The workspace: every stack of the project, redrawn after every change. Mount it in the `workspace` space (08 §7, 09 §3). */
+export function Workspace({ editor }: { editor: BlockEditor }) {
+  return (
+    <ThumbnailsContext value={editor.thumbnails}>
+      <WorkspaceArea editor={editor} />
+    </ThumbnailsContext>
   );
 }

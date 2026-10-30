@@ -25,16 +25,6 @@
   min-width: min(15rem, var(--rbs-card-widest));
 }
 
-/* Header tips hang toward the inside of the card, so the card's edge never cuts them off. */
-.rbs-stage-header .rbs-icon-button[data-tip]::after {
-  inset-inline-end: 0;
-  transform-origin: 100% 0;
-}
-
-[dir='rtl'] .rbs-stage-header .rbs-icon-button[data-tip]::after {
-  transform-origin: 0 0;
-}
-
 /* Dragging the header moves the card, so the browser must not scroll the page (08 §13.1). */
 .rbs-stage-header {
   display: flex;

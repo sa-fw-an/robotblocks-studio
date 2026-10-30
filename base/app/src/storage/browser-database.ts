@@ -45,7 +45,9 @@ async function readAll(database: IDBDatabase, store: StoreName): Promise<[string
   return keys.map((key, index) => [String(key), values[index]]);
 }
 
+// IndexedDB refuses a transaction on no stores, so writing nothing does nothing.
 function write(database: IDBDatabase, writes: readonly Write[]): Promise<void> {
+  if (writes.length === 0) return Promise.resolve();
   const stores = [...new Set(writes.map((entry) => entry.store))];
   const transaction = database.transaction(stores, 'readwrite');
   for (const entry of writes) {

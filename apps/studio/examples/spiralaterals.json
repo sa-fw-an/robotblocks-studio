@@ -18,7 +18,64 @@
   ],
   "settings": {},
   "pluginData": {},
-  "assets": [],
+  "assets": [
+    {
+      "id": "afc16e51cce0b",
+      "name": "picture-1.png",
+      "type": "image/png",
+      "size": 1576,
+      "hash": "fc16e51cce0bf1239e3a1ec0bfcf918902efdda004b5390de229f6244fe323ea",
+      "file": "assets/afc16e51cce0b.png"
+    },
+    {
+      "id": "a17009fcbc68d",
+      "name": "picture-2.png",
+      "type": "image/png",
+      "size": 1160,
+      "hash": "17009fcbc68d031888e6852d7c776ec8127fcb49a24772243225d059c62899cf",
+      "file": "assets/a17009fcbc68d.png"
+    },
+    {
+      "id": "aae006ca0f6bb",
+      "name": "picture-3.png",
+      "type": "image/png",
+      "size": 1280,
+      "hash": "ae006ca0f6bb7be84cc4e0a8e7e40cb5149fec5ce41a06b9a928b5ea7d2a383b",
+      "file": "assets/aae006ca0f6bb.png"
+    },
+    {
+      "id": "a7bca4ae41b93",
+      "name": "picture-4.png",
+      "type": "image/png",
+      "size": 1247,
+      "hash": "7bca4ae41b9318babb765c109c2ea54d353f48f28b8107f19cdec0fc47b6a785",
+      "file": "assets/a7bca4ae41b93.png"
+    },
+    {
+      "id": "a5cd1362a0cf1",
+      "name": "picture-5.png",
+      "type": "image/png",
+      "size": 1288,
+      "hash": "5cd1362a0cf10c4cba840f460b2975e6010d7d00321655cb1b30dd99ae2cc14d",
+      "file": "assets/a5cd1362a0cf1.png"
+    },
+    {
+      "id": "aa75d1c5bc580",
+      "name": "picture-6.png",
+      "type": "image/png",
+      "size": 1344,
+      "hash": "a75d1c5bc580d738a58564f100957d021c4d595d4acaa64b59444698173ab91f",
+      "file": "assets/aa75d1c5bc580.png"
+    },
+    {
+      "id": "a5448be6bfeba",
+      "name": "picture-7.png",
+      "type": "image/png",
+      "size": 1082,
+      "hash": "5448be6bfeba50b2940d7c47248412a5d4a8d36dd0f0dc4dd0359a41c2c29660",
+      "file": "assets/a5448be6bfeba.png"
+    }
+  ],
   "stacks": [
     { "top": "b302w", "x": 334, "y": 701 },
     { "top": "b0", "x": 320, "y": 90 },
@@ -43,7 +100,7 @@
     { "top": "b232", "x": 470, "y": 174 }
   ],
   "blocks": {
-    "b308": { "name": "media.image" },
+    "b308": { "name": "media.image", "slots": { "file": { "asset": "afc16e51cce0b" } } },
     "b306": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b308" } },
@@ -297,7 +354,7 @@
     "b206": { "name": "turtle.set-heading", "slots": { "degrees": 0 }, "next": "b154" },
     "b166": { "name": "ensemble.name" },
     "b165": { "name": "logic.get", "slots": { "name": { "block": "b166" } } },
-    "b169": { "name": "media.image" },
+    "b169": { "name": "media.image", "slots": { "file": { "asset": "a17009fcbc68d" } } },
     "b167": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b169" } },
@@ -310,7 +367,7 @@
       "inside": { "do": "b167" },
       "next": "b160"
     },
-    "b173": { "name": "media.image" },
+    "b173": { "name": "media.image", "slots": { "file": { "asset": "aae006ca0f6bb" } } },
     "b171": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b173" } },
@@ -323,7 +380,7 @@
       "inside": { "do": "b171" },
       "next": "b161"
     },
-    "b185": { "name": "media.image" },
+    "b185": { "name": "media.image", "slots": { "file": { "asset": "a7bca4ae41b93" } } },
     "b183": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b185" } },
@@ -336,7 +393,7 @@
       "inside": { "do": "b183" },
       "next": "b162"
     },
-    "b177": { "name": "media.image" },
+    "b177": { "name": "media.image", "slots": { "file": { "asset": "a5cd1362a0cf1" } } },
     "b179": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b177" } },
@@ -349,7 +406,7 @@
       "inside": { "do": "b179" },
       "next": "b158"
     },
-    "b181": { "name": "media.image" },
+    "b181": { "name": "media.image", "slots": { "file": { "asset": "aa75d1c5bc580" } } },
     "b175": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b181" } },
@@ -368,7 +425,7 @@
       "inside": { "do": "b206" },
       "collapsed": true
     },
-    "b314": { "name": "media.image" },
+    "b314": { "name": "media.image", "slots": { "file": { "asset": "a5448be6bfeba" } } },
     "b312": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b314" } } },
     "b227w": {
       "name": "sensors.when-turtle-clicked",

@@ -15,7 +15,16 @@
   ],
   "settings": {},
   "pluginData": {},
-  "assets": [],
+  "assets": [
+    {
+      "id": "aa380de8ffb3c",
+      "name": "picture-1.png",
+      "type": "image/png",
+      "size": 3648,
+      "hash": "a380de8ffb3ca2885fed3cf8d04701a8f2b34128df32e713c883658b4d3d6a75",
+      "file": "assets/aa380de8ffb3c.png"
+    }
+  ],
   "stacks": [
     { "top": "b0", "x": 1252, "y": 42 },
     { "top": "b136", "x": 396, "y": 62 },
@@ -24,7 +33,7 @@
   ],
   "blocks": {
     "b319": { "name": "turtle.set-heading", "slots": { "degrees": 270 }, "next": "b315" },
-    "b317": { "name": "media.image" },
+    "b317": { "name": "media.image", "slots": { "file": { "asset": "aa380de8ffb3c" } } },
     "b315": {
       "name": "media.costume",
       "slots": { "size": 120, "picture": { "block": "b317" } },

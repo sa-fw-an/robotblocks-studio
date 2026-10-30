@@ -33,6 +33,7 @@ export function makeTrashItem(editor: BlockEditor, deleted: Project, block: Bloc
     blockName: deleted.blocks[block]?.name ?? '',
     count: ids.size,
     at: findBlockPosition(editor, block),
+    deletedAt: Date.now(),
   };
 }
 

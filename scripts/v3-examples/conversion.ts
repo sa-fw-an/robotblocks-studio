@@ -9,6 +9,7 @@ import {
 import { BLOCK_RULES } from './v3-block-table.ts';
 import type { BlockRule } from './v3-block-table.ts';
 import { asText, isLiteral, readLiteral } from './v3-literals.ts';
+import type { KeptPictures } from './v3-pictures.ts';
 
 /** One of our blocks as a project file holds it (05 §3.1). */
 export type OurBlock = {
@@ -38,6 +39,8 @@ export type Conversion = {
   specials: Readonly<Record<string, SpecialRule>>;
   // The start block being converted, so v3's "set name" in its stack can name it.
   start: OurBlock | undefined;
+  // The pictures v3's media blocks hold, kept as the project's assets.
+  pictures: KeptPictures;
 };
 
 // Our blocks that end a stack: nothing may follow them (05 §3.5).

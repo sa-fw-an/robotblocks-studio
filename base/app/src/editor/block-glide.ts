@@ -8,8 +8,8 @@ import type { StackLayout } from './layout-types';
 const lastPlaces = new Map<BlockId, Position>();
 const MILLISECONDS_PER_SECOND = 1000;
 
-// A CSS time, like `140ms`, or `.14s` once the build has shortened it.
-function readMilliseconds(style: CSSStyleDeclaration, name: string): number {
+/** A CSS time variable in milliseconds. It reads `140ms`, or `.14s` once the build has shortened it. */
+export function readMilliseconds(style: CSSStyleDeclaration, name: string): number {
   const time = style.getPropertyValue(name).trim();
   return time.endsWith('ms') ? parseFloat(time) : parseFloat(time) * MILLISECONDS_PER_SECOND;
 }

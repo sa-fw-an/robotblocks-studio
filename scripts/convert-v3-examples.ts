@@ -10,6 +10,7 @@ import { readV3Blocks } from './v3-examples/read-v3-file.ts';
 
 const EXAMPLES_FOLDER = 'apps/studio/examples';
 const LIST_FILE = 'examples.json';
+const ASSETS_FOLDER = 'assets';
 // Where v3 keeps its examples, and how our file names and titles mark the Turtle Blocks ones.
 const SOURCES = [
   { folder: 'examples', slugPrefix: '', titlePrefix: '' },
@@ -32,8 +33,11 @@ function titleFor(fileName: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+// An example's pictures sit beside it at their path in the project, like assets/a1.png; examples share equal files.
 function writeExample(slug: string, converted: ConvertedProject): void {
   writeFileSync(join(EXAMPLES_FOLDER, `${slug}.json`), `${JSON.stringify(converted.project)}\n`);
+  for (const [path, bytes] of converted.assetFiles)
+    writeFileSync(join(EXAMPLES_FOLDER, path), bytes);
 }
 
 function reportLine(from: string, converted: ConvertedProject): string {
@@ -68,9 +72,10 @@ function convertFolder(
   }
 }
 
-// The old project files go, so an example v3 no longer has goes too; CREDITS.md stays.
+// The old project files and pictures go, so an example v3 no longer has goes too; CREDITS.md stays.
 function removeOldExamples(): void {
-  mkdirSync(EXAMPLES_FOLDER, { recursive: true });
+  rmSync(join(EXAMPLES_FOLDER, ASSETS_FOLDER), { recursive: true, force: true });
+  mkdirSync(join(EXAMPLES_FOLDER, ASSETS_FOLDER), { recursive: true });
   for (const name of readdirSync(EXAMPLES_FOLDER).filter((file) => file.endsWith('.json'))) {
     rmSync(join(EXAMPLES_FOLDER, name));
   }

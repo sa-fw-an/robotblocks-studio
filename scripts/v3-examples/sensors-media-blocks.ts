@@ -12,6 +12,7 @@ import type { Conversion, Made, SpecialRule } from './conversion.ts';
 import type { Plain, V3Block } from './read-v3-file.ts';
 import { BLOCK_RULES } from './v3-block-table.ts';
 import { asText, isLiteral, readLiteral } from './v3-literals.ts';
+import { keepPicture } from './v3-pictures.ts';
 
 // v3's events on a turtle, given by these value blocks, and the sensors Start block for each.
 const TURTLE_EVENT_STARTS: Record<string, string> = {
@@ -60,6 +61,15 @@ function withPicture(blockName: string, slotNames: [string, string]): SpecialRul
     addBlock(conversion, ourId(block), { name: blockName, slots });
     return { id: ourId(block), nextDock };
   };
+}
+
+// v3's media block holds its picture as a data: text; ours points its file slot at that picture, kept as an asset.
+function mediaPicture(conversion: Conversion, block: V3Block): Made {
+  const dataText = typeof block.value === 'string' ? block.value : '';
+  const asset = keepPicture(conversion.pictures, dataText);
+  const slots: Record<string, Plain> = asset === undefined ? {} : { file: { asset } };
+  addBlock(conversion, ourId(block), { name: 'media.image', slots });
+  return { id: ourId(block), nextDock: null };
 }
 
 /** The text of the v3 literal block at this dock. Undefined when it isn't a literal. */
@@ -237,4 +247,5 @@ export const SENSORS_MEDIA_SPECIALS: Readonly<Record<string, SpecialRule>> = {
   print,
   osctime: noteInMilliseconds,
   setcolor: setColor,
+  media: mediaPicture,
 };
