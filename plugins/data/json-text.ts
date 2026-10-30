@@ -1,15 +1,15 @@
-import { fractionToText, isFraction, isPlainObject } from '@rbs/plugin-api';
+import { fractionToNumber, isFraction, isPlainObject } from '@rbs/plugin-api';
 import type { BlockCtx, PlainValue, Value } from '@rbs/plugin-api';
 
 // Like v3, a heap or dictionary goes in and out of blocks as JSON text, so print and plus can use it.
-// A fraction is written as its text, like "1/3", which plus still reads as a number.
-function withFractionsAsText(_key: string, item: PlainValue): PlainValue {
-  return isPlainObject(item) && isFraction(item) ? fractionToText(item) : item;
+// A fraction is written as a number, as v3 holds every number, so 3 shows as [3], not ["3"].
+function withFractionsAsNumbers(_key: string, item: PlainValue): PlainValue {
+  return isPlainObject(item) && isFraction(item) ? fractionToNumber(item) : item;
 }
 
 /** A heap or dictionary as JSON text, like `[1,"do",3]` or `{"key":0}`. */
 export function toJsonText(data: PlainValue): string {
-  return JSON.stringify(data, withFractionsAsText);
+  return JSON.stringify(data, withFractionsAsNumbers);
 }
 
 // A number, word or yes/no stays as it is; anything else in the JSON stays as its JSON text.

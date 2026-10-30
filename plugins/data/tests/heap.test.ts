@@ -90,11 +90,12 @@ test('reverse heap turns the heap upside down', () => {
   expect(runBlock(heap, ctx)).toBe('[3,2,1]');
 });
 
-test('the heap block writes a fraction as its text, so plus can still read it', () => {
+test('the heap block writes fractions as numbers, as v3 does: 3 and 1/2 are [3,0.5]', () => {
   const { ctx } = ctxWithHeap();
-  runBlock(push, ctx, { value: makeFraction(1, 3) });
+  runBlock(push, ctx, { value: makeFraction(3, 1) });
+  runBlock(push, ctx, { value: makeFraction(1, 2) });
 
-  expect(runBlock(heap, ctx)).toBe('["1/3"]');
+  expect(runBlock(heap, ctx)).toBe('[3,0.5]');
 });
 
 test('show heap prints the whole heap', () => {
