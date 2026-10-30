@@ -7,12 +7,12 @@ import { findDefinition } from './placeholders';
 import type { ProgramSetup } from './program-setup';
 import { findShapeProblem } from './project-rules';
 
-function removeBrokenLinks(project: Project, setup: ProgramSetup): OpenProblem[] {
+function removeBrokenLinks(project: Project): OpenProblem[] {
   const problems: OpenProblem[] = [];
   for (const [id, block] of sortedBlocks(project)) {
     for (const link of listLinks(block)) {
       if (project.blocks[link.child] !== undefined) continue;
-      cutLink(project, block, link.spot, setup);
+      cutLink(block, link.spot);
       problems.push({ kind: 'brokenLink', block: id });
     }
   }
@@ -36,7 +36,7 @@ function removeBadStacks(project: Project): OpenProblem[] {
 }
 
 // Being a stack top counts as the first parent; after that, blocks are walked in id order.
-function removeSecondParents(project: Project, setup: ProgramSetup): OpenProblem[] {
+function removeSecondParents(project: Project): OpenProblem[] {
   const problems: OpenProblem[] = [];
   const hasParent = new Set<BlockId>(project.stacks.map((stack) => stack.top));
   for (const [, block] of sortedBlocks(project)) {
@@ -45,7 +45,7 @@ function removeSecondParents(project: Project, setup: ProgramSetup): OpenProblem
         hasParent.add(link.child);
         continue;
       }
-      cutLink(project, block, link.spot, setup);
+      cutLink(block, link.spot);
       problems.push({ kind: 'twoParents', block: link.child });
     }
   }
@@ -62,7 +62,7 @@ function detachMisplacedBlocks(project: Project, setup: ProgramSetup): OpenProbl
         child === undefined ? undefined : findDefinition(project, child, setup);
       const problem = findShapeProblem(id, definition, link, childDefinition);
       if (problem === undefined) continue;
-      cutLink(project, block, link.spot, setup);
+      cutLink(block, link.spot);
       makeOwnStack(project, link.child);
       problems.push(problem);
     }
@@ -72,9 +72,9 @@ function detachMisplacedBlocks(project: Project, setup: ProgramSetup): OpenProbl
 
 // The link repairs of 05 §6, in an order where each one can trust the ones before it.
 export function repairLinks(project: Project, setup: ProgramSetup): OpenProblem[] {
-  const brokenLinks = removeBrokenLinks(project, setup);
+  const brokenLinks = removeBrokenLinks(project);
   const badStacks = removeBadStacks(project);
-  const secondParents = removeSecondParents(project, setup);
+  const secondParents = removeSecondParents(project);
   const misplacedBlocks = detachMisplacedBlocks(project, setup);
   return [...brokenLinks, ...badStacks, ...secondParents, ...misplacedBlocks];
 }

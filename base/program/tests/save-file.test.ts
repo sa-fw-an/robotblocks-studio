@@ -155,6 +155,22 @@ test('a collapsed block is saved and opens collapsed again', () => {
   expect(reopened.read().blocks.b2?.collapsed).toBe(true);
 });
 
+test('an empty slot is saved as null and opens empty again', () => {
+  const { program } = makeSmallProgram();
+  program.apply({
+    label: 'Empty the slot',
+    source: 'user',
+    changes: [{ kind: 'setSlot', id: 'b2', slot: 'times', before: 4, after: null }],
+    focus: [],
+  });
+
+  const reopened = createProgram(makeSetup().setup, makeEmptyProject(EMPTY_DETAILS));
+  const problems = reopened.open(program.save());
+
+  expect(problems).toEqual([]);
+  expect(reopened.read().blocks.b2?.slots).toEqual({ times: null });
+});
+
 test('a file saved before collapsing existed opens with every block expanded', () => {
   const { program } = makeSmallProgram();
   const oldFile = program.save();

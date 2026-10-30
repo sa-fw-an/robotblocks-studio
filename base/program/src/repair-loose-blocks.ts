@@ -4,7 +4,6 @@ import { cutLink, makeOwnStack } from './cut-link';
 import { listLinks, markStack } from './links';
 import type { LinkSpot } from './links';
 import type { OpenProblem } from './open-report';
-import type { ProgramSetup } from './program-setup';
 
 type ParentLink = { parentId: BlockId; parent: ProjectBlock; spot: LinkSpot; child: BlockId };
 
@@ -52,16 +51,15 @@ function rescueBlocksWithNoParent(
 // What is still not reached now hangs from a loop. Each loop is cut and becomes its own stack (05 §6).
 function breakLoops(
   project: Project,
-  reached: Set<BlockId>,
   parentLinks: Map<BlockId, ParentLink>,
-  setup: ProgramSetup,
+  reached: Set<BlockId>,
 ): OpenProblem[] {
   const problems: OpenProblem[] = [];
   for (const [id] of sortedBlocks(project)) {
     if (reached.has(id)) continue;
     const loopLink = findLoopLink(id, parentLinks);
     if (loopLink === undefined) continue;
-    cutLink(project, loopLink.parent, loopLink.spot, setup);
+    cutLink(loopLink.parent, loopLink.spot);
     makeOwnStack(project, loopLink.child);
     markStack(project, loopLink.child, reached);
     problems.push({ kind: 'loop', block: loopLink.child });
@@ -70,11 +68,11 @@ function breakLoops(
 }
 
 // Makes sure every block is in a stack. Call after `repairLinks`.
-export function repairLooseBlocks(project: Project, setup: ProgramSetup): OpenProblem[] {
+export function repairLooseBlocks(project: Project): OpenProblem[] {
   const reached = new Set<BlockId>();
   for (const stack of project.stacks) markStack(project, stack.top, reached);
   const parentLinks = findParentLinks(project);
   const noParent = rescueBlocksWithNoParent(project, reached, parentLinks);
-  const loops = breakLoops(project, reached, parentLinks, setup);
+  const loops = breakLoops(project, parentLinks, reached);
   return [...noParent, ...loops];
 }
