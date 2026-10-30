@@ -9,7 +9,7 @@ const SECONDS_PER_MINUTE = 60;
 // The tempo counts quarter notes a minute (07 §7).
 const BEATS_PER_WHOLE_NOTE = 4;
 
-/** The notes in the tool block's mouth and how many steps its grid has; v3's defaults when Settings › Tools… opened it. */
+/** The notes in the tool block's mouth and how many steps its grid has; the defaults when Settings › Tools… opened it. */
 export function readArpeggioSetup(api: PluginApi, toolBlock: BlockId | undefined) {
   const project = api.program.read();
   const setup = api.services.get<ToolsService>('tools').listSetup(project, toolBlock);

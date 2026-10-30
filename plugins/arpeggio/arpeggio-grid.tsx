@@ -11,12 +11,12 @@ const HEADER_STYLE: CSSProperties = {
   textAlign: 'center',
   color: 'var(--ui-muted)',
 };
-// The rows of the scale are tinted, as in v3, so a chord's notes are easy to find.
+// The rows of the scale are tinted, so a chord's notes are easy to find.
 const SCALE_CELL_STYLE: CSSProperties = {
   ...CELL_STYLE,
   background: 'var(--rbs-surface-selected)',
 };
-// Top row first: the octave (12 semitones up) down to the note itself (0), as v3 lists them.
+// Top row first: the octave (12 semitones up) down to the note itself (0).
 const ROWS = Array.from(
   { length: HIGHEST_SEMITONE + 1 },
   (_unused, place) => HIGHEST_SEMITONE - place,

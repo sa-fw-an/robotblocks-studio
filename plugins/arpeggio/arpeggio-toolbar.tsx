@@ -11,7 +11,7 @@ type ToolbarProps = {
   shift: (rows: number) => void;
 };
 
-/** Play, Clear, Move up, Move down and Save as action: v3's toolbar, with Save last, after the changes. */
+/** Play, Clear, Move up, Move down and Save as action, with Save last, after the changes. */
 export function ArpeggioToolbar({
   api,
   isPlaying,
