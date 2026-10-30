@@ -124,9 +124,9 @@
     "pause": "Pause",
     "resume": "Resume",
     "step": "Step",
-    "speed": "Speed",
     "normal": "Normal",
     "slow": "Slow",
+    "speedNow": "Speed: {speed}",
     "noStartHint": "Add a Start block, then press Play.",
     "runStatus": {
       "running": "Running",

@@ -2,7 +2,7 @@ import { useId } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginInfo } from '@rbs/plugin-api';
 import { EmptyState } from '../window/EmptyState';
-import { Icon, pluginIcon } from '../window/icons';
+import { Icon, pluginIcon } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
 import { listTitles } from './toggle-question';
 import type { PluginState } from './toggle-question';

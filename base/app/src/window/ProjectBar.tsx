@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
-import { IconButton } from './icons';
+import { IconButton } from '@rbs/plugin-api';
 import { useProject } from './use-project';
 
 type ProjectBarProps = { project: ProjectSource; findText: FindText };

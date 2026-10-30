@@ -8,8 +8,8 @@ import { growOrigin, useContractOnClose } from '../popup-motion';
 import { isRightToLeft } from '../reading-direction';
 import { copyToClipboard, deleteBlocks, duplicateBlocks, pasteClipboard } from './block-actions';
 import type { BlockEditor } from './block-editor';
-import { Icon } from '../window/icons';
-import type { IconName } from '../window/icons';
+import { Icon } from '@rbs/plugin-api';
+import type { IconName } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
 import { isSlotHidden } from './block-form';
 import {

@@ -1,4 +1,4 @@
-import { isIconName } from '@rbs/app';
+import { isIconName } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { catalog } from '../src/catalog';
 

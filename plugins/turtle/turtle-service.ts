@@ -2,6 +2,7 @@ import memory from './memory';
 import { moveTurtle } from './moving';
 import type { TurtleService } from './services';
 import { showTurtle } from './sprites';
+import { turtlePicture } from './turtle-picture';
 import { findTurtle, HUE_STEP_PER_TURTLE, PEN_COLORS, turtleOfStack } from './turtles';
 import { wrapIntoRange } from './wrap-into-range';
 
@@ -31,4 +32,5 @@ export const turtleService: TurtleService = {
     turtle.shell = step % PEN_COLORS;
     showTurtle(ctx, turtle);
   },
+  picture: turtlePicture,
 };

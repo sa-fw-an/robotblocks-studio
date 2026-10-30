@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import type { ReactNode } from 'react';
-import { Icon, isIconName } from '../window/icons';
+import { Icon, isIconName } from '@rbs/plugin-api';
 
 /** One preset card: the preset's id, and its title and one line about who it is for, in the current language (09 §5.1).
     Its icon is one of the base's icon names; a preset from a file has none and shows the bookmark. */

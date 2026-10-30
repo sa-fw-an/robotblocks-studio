@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import type { ReactNode } from 'react';
+import { IconButton } from '@rbs/plugin-api';
 import type { PieceProps, PluginApi } from '@rbs/plugin-api';
 
 // The kinds of file the asset store keeps (05 §12); the browser's picker shows only these. Data files are for data's load blocks.
@@ -28,27 +29,6 @@ export async function addFile(api: PluginApi, file: File): Promise<void> {
   api.announce('add-file.added');
 }
 
-// A picture with a plus, drawn with the text colour like the toolbar's other icons.
-function AddFileIcon(): ReactNode {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none">
-      <path
-        d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h7"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-      />
-      <path
-        d="m4 17 5-5 4 4 2-2 5 5M18 3v6M15 6h6"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 /** A toolbar button that adds a picture, sound or data file to the project, for the blocks with a file slot to choose. */
 export function AddFileButton({ api }: PieceProps): ReactNode {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -56,17 +36,13 @@ export function AddFileButton({ api }: PieceProps): ReactNode {
   // An icon with a tip, like the toolbar's other buttons, so it fits beside the title on a phone (09 §3.3).
   return (
     <>
-      <button
-        type="button"
-        className="rbs-icon-button"
-        aria-label={label}
-        data-tip={label}
+      <IconButton
+        icon="addImage"
+        label={label}
         onClick={() => {
           inputRef.current?.click();
         }}
-      >
-        <AddFileIcon />
-      </button>
+      />
       <input
         ref={inputRef}
         type="file"

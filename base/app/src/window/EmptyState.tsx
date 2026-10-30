@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { Icon } from './icons';
-import type { IconName } from './icons';
+import { Icon } from '@rbs/plugin-api';
+import type { IconName } from '@rbs/plugin-api';
 
 /** A quiet line that says a list is empty, with a large muted icon above it. */
 export function EmptyState({ icon, words }: { icon: IconName; words: string }): ReactNode {

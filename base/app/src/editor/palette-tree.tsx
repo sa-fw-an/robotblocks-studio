@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { PaletteEntry, PaletteGroup, PaletteLook } from '../palette-list';
 import { blockColorVariables } from '../themes/theme';
-import { Icon, isIconName } from '../window/icons';
+import { Icon, isIconName } from '@rbs/plugin-api';
 import type { BlockEditor } from './block-editor';
 import { MY_BLOCKS_KEY, myBlockKey, MyBlockRow } from './my-block-rows';
 import type { MyBlock } from './my-blocks';

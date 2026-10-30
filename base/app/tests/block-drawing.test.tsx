@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { cleanup, screen, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
-import { drawOutline } from '../src/editor/outline';
-import type { OutlinePlan } from '../src/editor/outline';
+import { drawOutline } from '@rbs/plugin-api';
+import type { OutlinePlan } from '@rbs/plugin-api';
 import { TOY_TEXT, makeToyProject } from './editor-test-base';
 import { blockNameOf, findBlock, mountEditor } from './editor-mount';
 

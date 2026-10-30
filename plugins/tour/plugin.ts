@@ -8,4 +8,6 @@ export default {
   description: 'tour.description',
   icon: 'compass',
   needs: [],
+  // The turtle's slide shows the turtle plugin's own picture, on the stage's own background.
+  optionalNeeds: ['turtle', 'stage'],
 } satisfies PluginInfo;

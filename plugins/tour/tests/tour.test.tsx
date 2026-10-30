@@ -51,6 +51,17 @@ test('"the tour plugin runs and skips hidden targets": missing, hidden and off-s
   ]);
 });
 
+test("the pointer card's buttons are the window's touch size", async () => {
+  addTarget('palette.bar', SHOWN_BOX);
+  await showTourButton();
+
+  startPointerTour();
+
+  expect(screen.getByRole('button', { name: english.done }).style.minHeight).toBe(
+    'var(--rbs-touch)',
+  );
+});
+
 test('the pointer card takes focus, and Escape goes back to the slide it started from', async () => {
   addTarget('workspace', SHOWN_BOX);
   await showTourButton();

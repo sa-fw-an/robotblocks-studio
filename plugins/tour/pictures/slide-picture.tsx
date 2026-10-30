@@ -1,76 +1,124 @@
 import type { ReactNode } from 'react';
+import { BlockSizes, OneBlock, SelectionBox, StartStack, forwardBlock } from './block-pictures';
 import {
-  BlockAndStage,
-  BlockMenu,
-  BlockSizes,
-  DoneStack,
-  HelpBubble,
-  PaletteBar,
-  SelectionBox,
-  StartStack,
-} from './block-pictures';
-import { Globe, ThemeCircle, Trash, Turtle } from './icon-pictures';
+  ClearAndStage,
+  GridAndStage,
+  StackAndStage,
+  StageWithTurtle,
+  WrapAndStage,
+} from './stage-pictures';
+import type { StageLook } from './stage-pictures';
+import { Menu, RunTray, WorkspaceButtons } from './window-parts';
+import type { PictureRow } from './window-parts';
 import {
-  ExampleCards,
-  HomeFrame,
   KeyCaps,
-  PluginSwitches,
+  PaletteBar,
   PresetCards,
-  ProjectFile,
-  RunBar,
-  StageCard,
-  WorkspaceMenu,
+  ProjectActions,
+  SettingsSection,
 } from './window-pictures';
+import './tour-pictures.css';
 
 type Find = (key: string) => string;
 
-// The block menu's rows, top to bottom: Help, Duplicate, Copy, Delete.
-const COPY_ROW = 2;
-const DELETE_ROW = 3;
+/** What a slide's picture is drawn from: the tour's words and what other plugins give it. */
+export type PictureParts = { find: Find; look: StageLook };
 
-// Each slide's picture by name. All are our own drawings; none come from v3's image files.
+// The block menu's rows, as the block editor lists them (08 §10).
+const BLOCK_MENU: PictureRow[] = [
+  { icon: 'help', words: 'help' },
+  { icon: 'duplicate', words: 'duplicate' },
+  { icon: 'copy', words: 'copy' },
+  { icon: 'trash', words: 'delete' },
+];
+
+const WORKSPACE_MENU: PictureRow[] = [
+  { icon: 'paste', words: 'paste' },
+  { icon: 'tidy', words: 'tidyUp' },
+  { icon: 'home', words: 'home' },
+];
+
+function BlockMenu({ find, lit }: { find: Find; lit?: string }): ReactNode {
+  return (
+    <div className="tour-row">
+      <OneBlock {...forwardBlock(find)} />
+      <Menu find={find} rows={BLOCK_MENU} lit={lit} />
+    </div>
+  );
+}
+
+function WorkspaceMenu({ find }: { find: Find }): ReactNode {
+  return (
+    <div className="tour-workspace">
+      <span className="rbs-workspace-grid" />
+      <Menu find={find} rows={WORKSPACE_MENU} />
+    </div>
+  );
+}
+
+function Corner({ find, lit }: { find: Find; lit: string }): ReactNode {
+  return (
+    <div className="tour-workspace">
+      <span className="rbs-workspace-grid" />
+      <WorkspaceButtons find={find} lit={lit} />
+    </div>
+  );
+}
+
+// Each slide's picture by name. Each is built from the window's own parts; none come from v3's image files.
 const PICTURES = {
-  stack: (find: Find) => <StartStack find={find} />,
-  turtle: () => <Turtle />,
-  play: () => <RunBar lit="play" />,
-  stop: () => <RunBar lit="stop" />,
-  step: () => <RunBar lit="step" />,
-  slow: () => <RunBar lit="slow" />,
-  stageFull: () => <StageCard mark="full" />,
-  stageHide: () => <StageCard mark="hide" />,
-  newProject: () => <ProjectFile mark="new" />,
-  openFile: () => <ProjectFile mark="open" />,
-  save: () => <ProjectFile mark="save" />,
-  examples: () => <ExampleCards />,
-  help: (find: Find) => <HelpBubble find={find} />,
-  plugins: () => <PluginSwitches />,
-  theme: () => <ThemeCircle />,
-  wrap: (find: Find) => <BlockAndStage find={find} block="wrap" />,
-  trash: () => <Trash />,
-  presets: () => <PresetCards />,
-  language: () => <Globe />,
-  blockMenu: (find: Find) => <BlockMenu find={find} lit={undefined} />,
-  delete: (find: Find) => <BlockMenu find={find} lit={DELETE_ROW} />,
-  copy: (find: Find) => <BlockMenu find={find} lit={COPY_ROW} />,
-  keys: (find: Find) => <KeyCaps find={find} />,
-  workspaceMenu: () => <WorkspaceMenu />,
-  grid: (find: Find) => <BlockAndStage find={find} block="showGrid" />,
-  clear: (find: Find) => <BlockAndStage find={find} block="clear" />,
-  home: () => <HomeFrame />,
-  blockSize: (find: Find) => <BlockSizes find={find} />,
-  select: (find: Find) => <SelectionBox find={find} />,
-  palettes: (find: Find) => <PaletteBar find={find} />,
-  done: (find: Find) => <DoneStack find={find} />,
+  stack: ({ find }: PictureParts) => <StartStack find={find} />,
+  turtle: ({ find, look }: PictureParts) => <StageWithTurtle find={find} look={look} mark="none" />,
+  play: ({ find }: PictureParts) => <RunTray find={find} lit="play" />,
+  stop: ({ find }: PictureParts) => <RunTray find={find} lit="stop" />,
+  step: ({ find }: PictureParts) => <RunTray find={find} lit="step" />,
+  slow: ({ find }: PictureParts) => <RunTray find={find} lit="slow" />,
+  stageFull: ({ find, look }: PictureParts) => (
+    <StageWithTurtle find={find} look={look} mark="none" lit="fullScreen" />
+  ),
+  stageHide: ({ find, look }: PictureParts) => (
+    <StageWithTurtle find={find} look={look} mark="none" lit="hideStage" />
+  ),
+  newProject: ({ find }: PictureParts) => <ProjectActions find={find} lit="newProject" />,
+  openFile: ({ find }: PictureParts) => <ProjectActions find={find} lit="myProjects" />,
+  save: ({ find }: PictureParts) => <ProjectActions find={find} lit="saveToFile" />,
+  examples: ({ find }: PictureParts) => <ProjectActions find={find} lit="examples" />,
+  help: ({ find }: PictureParts) => <BlockMenu find={find} lit="help" />,
+  plugins: ({ find }: PictureParts) => <ProjectActions find={find} lit="plugins" />,
+  theme: ({ find }: PictureParts) => <SettingsSection find={find} lit="look" />,
+  wrap: (parts: PictureParts) => <WrapAndStage {...parts} />,
+  trash: ({ find }: PictureParts) => <Corner find={find} lit="trash" />,
+  presets: ({ find }: PictureParts) => <PresetCards find={find} />,
+  language: ({ find }: PictureParts) => <SettingsSection find={find} lit="general" />,
+  blockMenu: ({ find }: PictureParts) => <BlockMenu find={find} />,
+  delete: ({ find }: PictureParts) => <BlockMenu find={find} lit="delete" />,
+  copy: ({ find }: PictureParts) => <BlockMenu find={find} lit="copy" />,
+  keys: ({ find }: PictureParts) => <KeyCaps find={find} />,
+  workspaceMenu: ({ find }: PictureParts) => <WorkspaceMenu find={find} />,
+  grid: (parts: PictureParts) => <GridAndStage {...parts} />,
+  clear: (parts: PictureParts) => <ClearAndStage {...parts} />,
+  home: ({ find }: PictureParts) => <Corner find={find} lit="home" />,
+  hidePalettes: ({ find }: PictureParts) => <PaletteBar find={find} isHideLit />,
+  blockSize: ({ find }: PictureParts) => <BlockSizes find={find} />,
+  select: ({ find }: PictureParts) => <SelectionBox find={find} />,
+  palettes: ({ find }: PictureParts) => <PaletteBar find={find} isHideLit={false} />,
+  done: (parts: PictureParts) => <StackAndStage {...parts} />,
 };
 
 /** The name of one of the slides' pictures. */
 export type PictureName = keyof typeof PICTURES;
 
-/** A slide's picture. It only shows what the words say, so screen readers skip it. */
-export function SlidePicture({ name, find }: { name: PictureName; find: Find }): ReactNode {
+/** A slide's picture. It only shows what the words say, so screen readers skip it and nothing in it can be pressed. */
+export function SlidePicture({
+  name,
+  parts,
+}: {
+  name: PictureName;
+  parts: PictureParts;
+}): ReactNode {
   return (
-    <svg viewBox="0 0 240 140" className="tour-picture-art" aria-hidden="true" focusable="false">
-      {PICTURES[name](find)}
-    </svg>
+    <div className="tour-picture-art" aria-hidden="true" inert>
+      {PICTURES[name](parts)}
+    </div>
   );
 }

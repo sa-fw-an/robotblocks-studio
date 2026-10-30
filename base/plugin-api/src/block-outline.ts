@@ -16,7 +16,7 @@ import {
   ROW_HEIGHT,
   START_CAP_HEIGHT,
   VALUE_CORNER_RADIUS,
-} from './geometry';
+} from './block-geometry';
 
 /** A dent in the right edge where a slot's value plugs in: round for a yes/no slot (04 §9.1). */
 export type SocketKind = 'plain' | 'round';
