@@ -102,3 +102,19 @@ test('Save → reopen gives an identical project (byte-for-byte after re-save).'
 
   expect((await saveToFile(page)).equals(saved)).toBe(true);
 });
+
+test('The trash shows a picture of each deleted stack, and Restore puts one back.', async ({
+  page,
+}) => {
+  await openApp(page);
+  await paletteBlock(page, 'repeat 4').click();
+  await workspace(page).getByRole('treeitem').focus();
+  await page.keyboard.press('Delete');
+  await page.getByRole('button', { name: 'Trash' }).click();
+
+  const item = page.getByRole('region', { name: 'Trash' }).getByRole('listitem');
+  await expect(item).toHaveAccessibleName('repeat, 1 block, deleted just now');
+  await expect(item.locator('.rbs-trash-picture .rbs-block')).toHaveCount(1);
+  await item.getByRole('button', { name: 'Restore' }).click();
+  await expect(workspaceBlocks(page)).toHaveCount(1);
+});
