@@ -155,8 +155,5 @@ test('on every note runs its action in the same thread, so it reads the note sta
     { show: [printOf('music.current-pitch')] },
   );
 
-  expect(printedTexts(messages)).toEqual([
-    JSON.stringify({ name: 'la', octave: 4 }),
-    JSON.stringify({ name: 'do', octave: 5 }),
-  ]);
+  expect(printedTexts(messages)).toEqual(['A4', 'C5']);
 });

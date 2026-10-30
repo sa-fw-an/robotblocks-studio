@@ -1,7 +1,10 @@
 import type { PluginApi } from '@rbs/plugin-api';
+import { printedPitch } from './letter-name';
 import musicMemory from './memory';
 import { semitoneOf } from './pitch-hertz';
 import { FIRST_PITCH } from './pitch-names';
+import { tuningForBlock } from './pitch-for-blocks';
+import { readPitch } from './pitch-value';
 import { addToNote } from './play-note';
 import { playerForService } from './player';
 import type { MusicService } from './services';
@@ -33,6 +36,11 @@ export function makeMusicService(api: PluginApi): MusicService {
         wholeNotesPlayed: other.wholeNotesPlayed,
         noteValue: other.building?.beforeSwing ?? other.lastNoteValue ?? 0,
       };
+    },
+    pitchText(ctx, value) {
+      const pitch = readPitch(value);
+      if (pitch === undefined || typeof pitch === 'number') return undefined;
+      return printedPitch(pitch, tuningForBlock(ctx));
     },
   };
 }
