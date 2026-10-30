@@ -10,6 +10,7 @@ import { readDefaultBackground } from './settings';
 import { loadImages } from './sprite-images';
 import {
   addDrawing,
+  dressedSprites,
   GRID_KINDS,
   makePicture,
   placeSprite,
@@ -60,7 +61,7 @@ function pictureAfter(api: PluginApi, bookings: readonly Booking[]): StageEndPic
     grid: picture.grid,
     middle: picture.middle,
     drawings: picture.drawings,
-    sprites: [...picture.sprites.values()],
+    sprites: dressedSprites(picture).map((dressed) => dressed.sprite),
   };
 }
 

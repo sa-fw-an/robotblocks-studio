@@ -1,10 +1,16 @@
 import { expect, test } from 'vitest';
 import { toStagePoint } from '../pointer-watch';
-import type { StagePointerEvent, StagePointerService } from '../services';
+import type { StagePointerEvent, StagePointerService, StageSprite } from '../services';
 import { findPointer, movePointer, pressPointer, spriteAt } from '../stage-pointer';
 import { startStageWorld } from './stage-world';
 
-const TURTLE = { image: 'turtle.svg', at: { x: 100, y: 0 }, heading: 0, size: 40 };
+const TURTLE: StageSprite = {
+  image: 'turtle.svg',
+  at: { x: 100, y: 0 },
+  heading: 0,
+  size: 40,
+  layer: 'actor',
+};
 
 async function startWithPointer() {
   const world = await startStageWorld();
@@ -34,6 +40,16 @@ test('a sprite is hit within a square as wide as its size', async () => {
 
   expect(spriteAt(world.stage.picture, { x: 119, y: 19 })).toBe('turtle.s1');
   expect(spriteAt(world.stage.picture, { x: 125, y: 0 })).toBeUndefined();
+});
+
+test('a turtle is hit before a picture shown over it later', async () => {
+  const world = await startWithPointer();
+  const picture: StageSprite = { ...TURTLE, image: 'big.png', size: 800, layer: 'scene' };
+  world.service.showSprite(0, 'media.s1.1', picture);
+  world.showBooked();
+
+  expect(spriteAt(world.stage.picture, TURTLE.at)).toBe('turtle.s1');
+  expect(spriteAt(world.stage.picture, { x: 300, y: 0 })).toBe('media.s1.1');
 });
 
 test('read gives where the pointer is and whether its button is down, or nothing off the stage', async () => {

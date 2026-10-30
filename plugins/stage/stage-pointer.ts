@@ -67,16 +67,12 @@ export function startPointer(api: PluginApi, findBackground: () => StageColor): 
 
 /** The sprite on top under a stage point, by id. Each sprite is hit within a square as wide as its size. */
 export function spriteAt(picture: StagePicture, at: StagePoint): string | undefined {
-  const ids = [...picture.sprites.keys()];
-  const sprites = dressedSprites(picture);
-  for (let index = sprites.length - 1; index >= 0; index--) {
-    const sprite = sprites[index];
-    if (sprite === undefined) continue;
+  const topFirst = dressedSprites(picture).toReversed();
+  const hit = topFirst.find(({ sprite }) => {
     const half = sprite.size / 2;
-    const isInside = Math.abs(at.x - sprite.at.x) <= half && Math.abs(at.y - sprite.at.y) <= half;
-    if (isInside) return ids[index];
-  }
-  return undefined;
+    return Math.abs(at.x - sprite.at.x) <= half && Math.abs(at.y - sprite.at.y) <= half;
+  });
+  return hit?.id;
 }
 
 function tell(pointer: StagePointer, event: StagePointerEvent): void {

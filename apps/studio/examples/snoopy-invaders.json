@@ -88,7 +88,8 @@
       "slots": { "size": 200, "picture": { "block": "b3" } },
       "next": "b14"
     },
-    "b258": { "name": "logic.do", "slots": { "name": "keyboard input" } },
+    "b258": { "name": "logic.do", "slots": { "name": "keyboard input" }, "next": "b300" },
+    "b300": { "name": "logic.wait", "slots": { "seconds": 0.02 } },
     "b14": { "name": "logic.forever", "inside": { "do": "b258" } },
     "b0": {
       "name": "logic.start",
@@ -111,7 +112,8 @@
       "next": "b42"
     },
     "b37": { "name": "turtle.set-heading", "slots": { "degrees": 0 }, "next": "b39" },
-    "b262": { "name": "logic.do", "slots": { "name": "check ball position" } },
+    "b262": { "name": "logic.do", "slots": { "name": "check ball position" }, "next": "b301" },
+    "b301": { "name": "logic.wait", "slots": { "seconds": 0.05 } },
     "b39": { "name": "logic.forever", "inside": { "do": "b262" } },
     "b42": { "name": "turtle.wrap", "slots": { "mode": "off" }, "inside": { "do": "b37" } },
     "b36": { "name": "logic.start", "slots": { "name": "ball" }, "inside": { "do": "b155" } },

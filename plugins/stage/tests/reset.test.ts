@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import type { StageSprite } from '../services';
 import { startStageWorld } from './stage-world';
 
 const LINE = {
@@ -9,7 +10,13 @@ const LINE = {
   ],
   pen: { color: { hue: 70, shade: 50, grey: 100 }, translucency: 0, size: 3 },
 } as const;
-const SPRITE = { image: 'turtle.svg', at: { x: 0, y: 0 }, heading: 90, size: 40 };
+const SPRITE: StageSprite = {
+  image: 'turtle.svg',
+  at: { x: 0, y: 0 },
+  heading: 90,
+  size: 40,
+  layer: 'actor',
+};
 
 async function startWithDrawing(settings = {}) {
   const world = await startStageWorld(settings);
