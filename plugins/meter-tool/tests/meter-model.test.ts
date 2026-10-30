@@ -3,13 +3,13 @@ import { meterBlocks } from '../meter-blocks';
 import { makeMeter, readBeatNote, readSetMeter, toggleStrongBeat } from '../meter-model';
 import { beatMilliseconds } from '../use-meter-player';
 
-test('a new meter gets v3’s strong beats: 1 and 3 in 4/4, 1 and 4 in 6/8, else 1', () => {
+test('a new meter gets strong beats 1 and 3 in 4/4, 1 and 4 in 6/8, else 1', () => {
   expect(makeMeter(4, 4).strongBeats).toEqual([1, 3]);
   expect(makeMeter(6, 8).strongBeats).toEqual([1, 4]);
   expect(makeMeter(5, 4).strongBeats).toEqual([1]);
 });
 
-test('beats stay from 1 to 16 and the beat value from 1/1 to 1/32, v3’s limits', () => {
+test('beats stay from 1 to 16 and the beat value from 1/1 to 1/32', () => {
   expect(makeMeter(40, 64)).toMatchObject({ beats: 16, beatNote: 32 });
 });
 
@@ -35,7 +35,7 @@ test('a set-meter block gives the starting meter; none gives 4/4', () => {
   expect(readSetMeter(undefined)).toEqual({ beats: 4, beatNote: 4, strongBeats: [1, 3] });
 });
 
-test('the blocks are set-meter, then an on-strong-beat for each strong beat, as v3 saves', () => {
+test('the blocks are set-meter, then an on-strong-beat for each strong beat', () => {
   expect(meterBlocks(makeMeter(6, 8))).toEqual([
     { name: 'music.set-meter', slots: { beats: 6, value: '1/8' } },
     { name: 'music.on-strong-beat', slots: { beat: 1, action: 'action' } },

@@ -10,7 +10,7 @@ export function readSetupMeter(api: PluginApi, toolBlock: BlockId | undefined): 
   return readSetMeter(setup.find((found) => found.block.name === 'music.set-meter')?.block.slots);
 }
 
-/** `set-meter`, then an `on-strong-beat` for each strong beat that runs the action called `action`, as v3 saves. */
+/** `set-meter`, then an `on-strong-beat` for each strong beat that runs the action called `action`. */
 export function meterBlocks(meter: ToolMeter): NewBlock[] {
   const setMeter = {
     name: 'music.set-meter',

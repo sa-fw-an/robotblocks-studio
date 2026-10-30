@@ -1,13 +1,13 @@
 /** A meter as the Meter tool holds it: beats in a bar, the beat value as 1 over `beatNote`, and the strong beats from 1. */
 export type ToolMeter = { beats: number; beatNote: number; strongBeats: number[] };
 
-// v3's limits on the meter tool's two boxes (meterwidget.js).
+// The limits on the meter tool's two boxes.
 export const MOST_BEATS = 16;
 export const LONGEST_BEAT_NOTE = 32;
 const DEFAULT_BEATS = 4;
 const DEFAULT_BEAT_NOTE = 4;
 
-/** v3's strong beats for a new meter: 1 and 3 in 4/4, 1 and 4 in 6/8, else only 1 (meterwidget.js). */
+/** The strong beats for a new meter: 1 and 3 in 4/4, 1 and 4 in 6/8, else only 1. */
 function defaultStrongBeats(beats: number, beatNote: number): number[] {
   if (beats === 4 && beatNote === 4) return [1, 3];
   if (beats === 6 && beatNote === 8) return [1, 4];
