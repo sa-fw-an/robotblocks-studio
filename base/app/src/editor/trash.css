@@ -1,34 +1,86 @@
-/* The trash panel: deleted stacks with Restore, and Empty trash, which asks first (08 §9). */
+/* The trash panel: a picture of each deleted stack with Restore and Delete forever, and Empty trash,
+   which asks first (08 §9). It grows to a set size, then its list scrolls. */
 
+/* It opens over the stage card, which sits above the trash button. */
 .rbs-trash-panel {
-  min-width: 260px;
-  padding: 8px 12px 12px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(360px, calc(100% - 24px));
+  max-height: min(560px, calc(100% - 88px));
+  padding: 8px;
 }
 
-.rbs-trash-panel ul {
+.rbs-trash-list {
+  flex: 1 1 auto;
+  min-height: 0;
   margin: 0;
   padding: 0;
+  overflow-y: auto;
   list-style: none;
 }
 
-.rbs-trash-panel li {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  min-height: 48px;
-  border-bottom: 1px solid var(--ui-border);
+.rbs-trash-item {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--rbs-radius-control);
 }
 
-.rbs-trash-panel li:last-child {
-  border-bottom: none;
+.rbs-trash-item + .rbs-trash-item {
+  margin-top: 4px;
+}
+
+.rbs-trash-item:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: calc(0px - var(--rbs-focus-offset));
+  border-color: var(--rbs-border-strong);
+}
+
+/* The picture sits on a sunken surface, like a little workspace. Wide blocks are cut at its edge. */
+.rbs-trash-picture {
+  position: relative;
+  padding: 8px;
+  overflow: hidden;
+  border-radius: var(--rbs-radius-control);
+  background: var(--rbs-surface-sunken);
+  pointer-events: none;
+}
+
+.rbs-trash-picture .rbs-palette-frame {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* A tall stack shows its top part, fading out, with how many blocks are not shown. */
+.rbs-trash-picture.is-cut .rbs-palette-frame {
+  mask-image: linear-gradient(to bottom, var(--ui-text) 55%, transparent);
+}
+
+.rbs-trash-more {
+  position: absolute;
+  inset-inline-end: 8px;
+  bottom: 8px;
+  padding: 0 6px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-badge);
+  background: var(--ui-panel);
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-xs);
+  font-variant-numeric: tabular-nums;
 }
 
 .rbs-trash-name {
-  flex: 1;
-  font-weight: 600;
+  margin-top: 4px;
+  font-weight: var(--rbs-weight-strong);
 }
 
-.rbs-trash-count {
+.rbs-trash-about {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
   color: var(--ui-muted);
   font-size: var(--rbs-text-sm);
   font-variant-numeric: tabular-nums;
@@ -51,18 +103,26 @@
   color: var(--ui-muted);
 }
 
-.rbs-trash-panel > button {
-  margin-top: 12px;
+/* Empty trash stays at the bottom, under the list, whatever its length. */
+.rbs-trash-empty {
+  flex: none;
+  align-self: flex-start;
+  margin: 8px 8px 4px;
+}
+
+.rbs-trash-panel > .rbs-trash-ask {
+  padding: 0 8px 4px;
 }
 
 .rbs-trash-ask p {
-  margin: 12px 0 8px;
+  margin: 8px 0;
 }
 
 .rbs-trash-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-top: 4px;
 }
 
 .rbs-trash-panel .rbs-trash-danger {
@@ -71,6 +131,11 @@
 }
 
 @media (hover: hover) {
+  .rbs-trash-item:hover {
+    border-color: var(--ui-border);
+    background: var(--rbs-surface-hover);
+  }
+
   .rbs-trash-panel button:hover {
     background: var(--rbs-surface-sunken);
   }
@@ -80,4 +145,15 @@
   .rbs-trash-panel button {
     min-height: var(--rbs-touch);
   }
+}
+
+/* On a phone the trash is a sheet across the bottom of the workspace (08 §13.2). */
+.rbs-window[data-phone-view] .rbs-trash-panel {
+  inset-inline: 0;
+  bottom: 0;
+  width: auto;
+  max-height: 80%;
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  border-width: 1px 0 0;
+  border-radius: var(--rbs-radius-panel) var(--rbs-radius-panel) 0 0;
 }

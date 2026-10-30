@@ -1,136 +1,20 @@
 import './overlays.css';
-import './trash.css';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import type { KeyboardEvent } from 'react';
 import type { BlockId } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import type { BlockEditor } from './block-editor';
 import { useCloseOnPressOutside } from '../press-outside';
-import { EmptyState } from '../window/EmptyState';
 import { Icon } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
 import { goHome, zoomStep } from './pan-zoom';
-import { emptyTrash, restoreFromTrash } from './trash';
-import type { TrashItem } from './trash';
 
-function TrashRow(props: { editor: BlockEditor; item: TrashItem }) {
-  const { editor, item } = props;
-  const label = editor.findLook(item.blockName)?.text.label ?? item.blockName;
-  const { count } = item;
-  const countWords =
-    count === 1
-      ? editor.findText('editor.blocksInTrashOne')
-      : fillWords(editor.findText('editor.blocksInTrash'), { count });
-  return (
-    <li>
-      <span className="rbs-trash-name">{label}</span>
-      <span className="rbs-trash-count">{countWords}</span>
-      <button
-        type="button"
-        onClick={() => {
-          void restoreFromTrash(editor.trash, item, editor);
-        }}
-      >
-        <Icon name="undo" />
-        {editor.findText('editor.restore')}
-      </button>
-    </li>
-  );
-}
-
-function EmptyTrashAsk(props: { editor: BlockEditor; done: () => void }) {
-  const { editor, done } = props;
-  return (
-    <div className="rbs-trash-ask">
-      <p>{editor.findText('editor.emptyTrashAsk')}</p>
-      <div className="rbs-trash-actions">
-        <button
-          type="button"
-          className="rbs-trash-danger"
-          onClick={() => {
-            emptyTrash(editor.trash);
-            done();
-          }}
-        >
-          {editor.findText('editor.emptyTrashYes')}
-        </button>
-        <button type="button" onClick={done}>
-          {editor.findText('editor.emptyTrashNo')}
-        </button>
-      </div>
-    </div>
-  );
-}
-
-// Empty trash asks first (08 §9).
-function EmptyTrashButton(props: { editor: BlockEditor }) {
-  const { editor } = props;
-  const [isAsking, setIsAsking] = useState(false);
-  if (isAsking) {
-    return (
-      <EmptyTrashAsk
-        editor={editor}
-        done={() => {
-          setIsAsking(false);
-        }}
-      />
-    );
-  }
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        setIsAsking(true);
-      }}
-    >
-      <Icon name="trash" />
-      {editor.findText('editor.emptyTrash')}
-    </button>
-  );
-}
-
-// Escape closes a panel only; it must not also stop the program (09 §7.1).
-function closeOnEscape(event: KeyboardEvent, close: () => void): void {
+/** Closes a panel on Escape. Escape closes the panel only; it must not also stop the program (09 §7.1). */
+export function closeOnEscape(event: KeyboardEvent, close: () => void): void {
   if (event.key !== 'Escape') return;
   event.preventDefault();
   close();
-}
-
-function OpenTrash(props: { editor: BlockEditor }) {
-  const { editor } = props;
-  const panel = useRef<HTMLElement>(null);
-  const items = useStore(editor.trash, (state) => state.items);
-  const close = (): void => {
-    editor.workspace.setState({ isTrashOpen: false });
-  };
-  useCloseOnPressOutside(panel, close, editor.elements.trashButton);
-  return (
-    <section
-      ref={panel}
-      className="rbs-trash-panel"
-      aria-label={editor.findText('editor.trash')}
-      onKeyDown={(event) => {
-        closeOnEscape(event, close);
-      }}
-    >
-      {items.length === 0 ? (
-        <EmptyState icon="trash" words={editor.findText('editor.trashEmpty')} />
-      ) : null}
-      <ul>
-        {items.map((item) => (
-          <TrashRow key={item.top} editor={editor} item={item} />
-        ))}
-      </ul>
-      {items.length > 0 ? <EmptyTrashButton editor={editor} /> : null}
-    </section>
-  );
-}
-
-/** The open trash: each delete with a Restore button, newest first. A press outside or Escape closes it (08 §9). */
-export function TrashPanel(props: { editor: BlockEditor }) {
-  const isOpen = useStore(props.editor.workspace, (state) => state.isTrashOpen);
-  return isOpen ? <OpenTrash editor={props.editor} /> : null;
 }
 
 function SquareButton(props: { kind: IconName; words: string; onPress: () => void }) {

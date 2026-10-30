@@ -9,13 +9,15 @@ const TRASH_LIMIT = 50;
 // A restored stack that would land exactly on another one is moved by this much, until the place is free.
 const RESTORE_NUDGE = 20;
 
-/** One delete in the trash: the deleted blocks as fragment text, their top block, and where their stack was. */
+/** One delete in the trash: the deleted blocks as fragment text, their top block, where their stack was, and when. */
 export type TrashItem = {
   text: string;
   top: BlockId;
   blockName: string;
   count: number;
   at: Position;
+  // A page time in ms (Date.now()), shown as "deleted 2 minutes ago".
+  deletedAt: number;
 };
 
 /** The trash is editor view state, like zoom and pan: memory only for now, newest first (08 §3, §9). */
@@ -57,6 +59,11 @@ export async function restoreFromTrash(
   const at = findFreePlace(parts.source.read(), item.at);
   const step = await parts.fragments.paste(item.text, at, 'editor.steps.restore');
   if (step !== undefined) parts.source.apply(step);
+  takeOutOfTrash(trash, item);
+}
+
+/** Takes one item out of the trash: after a restore, or for good with "Delete forever" (08 §9). */
+export function takeOutOfTrash(trash: Trash, item: TrashItem): void {
   trash.setState((state) => ({ items: state.items.filter((other) => other !== item) }));
 }
 
