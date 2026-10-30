@@ -47,7 +47,7 @@
   }
 
   /* As it closes, a menu or a picker contracts back into what opened it. What contracts is a copy that
-     takes no presses, so focus and keys move on at once (popup-motion.ts). */
+     takes no presses, so focus and keys move on at once (close-motion.ts). */
   .rbs-menu.is-closing,
   .rbs-picker-panel.is-closing:not(.is-sheet) {
     animation: rbs-contract var(--rbs-motion-fast) var(--rbs-ease-in) both;

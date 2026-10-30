@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { Position } from '@rbs/plugin-api';
-import { useFocusReturn } from '../focus-return';
-import { growOrigin, useContractOnClose } from '../popup-motion';
+import { useContractOnClose, useFocusReturn } from '@rbs/plugin-api';
+import { growOrigin } from '../popup-motion';
 import { isRightToLeft } from '../reading-direction';
 import { useLayoutSize } from '../window/layout-size';
 import './pickers.css';

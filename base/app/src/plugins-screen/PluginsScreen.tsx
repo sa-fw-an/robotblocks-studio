@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
-import { useFocusReturn } from '../focus-return';
+import { useFocusReturn } from '@rbs/plugin-api';
 import { IconButton } from '@rbs/plugin-api';
 import { PluginList } from './PluginList';
 import { PresetCards } from './PresetCards';

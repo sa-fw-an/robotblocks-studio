@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import type { ToolWindowMode } from '@rbs/plugin-api';
-import { useFocusReturn } from '../focus-return';
+import { useFocusReturn } from '@rbs/plugin-api';
 import type { HeaderActions } from './ToolHeader';
 import type { ToolMemory, ToolPlace } from './tool-place';
 import type { ToolStore } from './tool-store';
