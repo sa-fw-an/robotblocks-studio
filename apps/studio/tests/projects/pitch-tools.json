@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "p_pitch_tools",
+  "title": "Pitch tools",
+  "created": "2026-10-30T00:00:00Z",
+  "modified": "2026-10-30T00:00:00Z",
+  "app": "0.5.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 },
+    { "name": "tools", "version": 1 },
+    { "name": "pitch-staircase", "version": 1 },
+    { "name": "pitch-slider", "version": 1 },
+    { "name": "arpeggio", "version": 1 }
+  ],
+  "settings": { "music": { "tempo": 120 } },
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "s1", "x": 40, "y": 40 },
+    { "top": "h1", "x": 40, "y": 240 },
+    { "top": "a1", "x": 40, "y": 440 }
+  ],
+  "blocks": {
+    "s1": { "name": "pitch-staircase.pitch-staircase", "inside": { "do": "s2" } },
+    "s2": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "sol", "octave": 3 } },
+      "next": "s3"
+    },
+    "s3": { "name": "music.pitch", "slots": { "pitch": { "name": "do", "octave": 4 } } },
+    "h1": { "name": "pitch-slider.pitch-slider", "inside": { "do": "h2" } },
+    "h2": { "name": "music.hertz", "slots": { "hz": 440 }, "next": "h3" },
+    "h3": { "name": "music.hertz", "slots": { "hz": 220 } },
+    "a1": {
+      "name": "arpeggio.arpeggio",
+      "slots": { "columns": 3 },
+      "inside": { "do": "a2" }
+    },
+    "a2": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "a3" } },
+    "a3": { "name": "music.pitch", "slots": { "pitch": { "name": "la", "octave": 4 } } }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "title": "पिच स्टेअरकेस",
+  "templates": {
+    "pitch-staircase": "पिच स्टेअरकेस"
+  },
+  "pitch-staircase": {
+    "label": "पिच स्टेअरकेस"
+  },
+  "playChord": "तार वाजवा",
+  "ratio": "अनुपात",
+  "undo": "पूर्ववत",
+  "clear": "साफ करा",
+  "play": "वाजवा",
+  "actionName": "सीढ़ी"
+}

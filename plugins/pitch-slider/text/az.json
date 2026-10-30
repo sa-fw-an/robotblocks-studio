@@ -1,0 +1,13 @@
+{
+  "title": "Səsin yüksəkliyi sürgüsü",
+  "templates": {
+    "pitch-slider": "səsin yüksəkliyi sürgüsü"
+  },
+  "pitch-slider": {
+    "label": "səsin yüksəkliyi sürgüsü"
+  },
+  "moveUp": "Yuxarı apar",
+  "moveDown": "Aşağı apar",
+  "reset": "Sıfırla",
+  "actionName": "sürgü"
+}

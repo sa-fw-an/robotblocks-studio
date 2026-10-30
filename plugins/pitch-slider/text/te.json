@@ -1,0 +1,13 @@
+{
+  "title": "పిచ్ స్లైడర్",
+  "templates": {
+    "pitch-slider": "పిచ్ స్లైడర్"
+  },
+  "pitch-slider": {
+    "label": "పిచ్ స్లైడర్"
+  },
+  "moveUp": "పైకి జరుపు",
+  "moveDown": "క్రిందకు జరుపు",
+  "reset": "రీసెట్",
+  "actionName": "స్లైడర్"
+}

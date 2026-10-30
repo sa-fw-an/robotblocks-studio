@@ -56,6 +56,12 @@ function fakeTools(setup: FoundBlock[], record: ModeWheelRecord): ToolsService {
       record.written.push([...blocks]);
       return { label, source: 'tool', changes: [], focus: [] };
     },
+    addActionStep: (_project, _word, _blocks, label) => ({
+      label,
+      source: 'tool',
+      changes: [],
+      focus: [],
+    }),
   };
 }
 

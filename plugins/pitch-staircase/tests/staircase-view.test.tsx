@@ -1,0 +1,135 @@
+// @vitest-environment happy-dom
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
+import type { FoundBlock } from '../../tools/services';
+import { showStaircase, TEMPO } from './show-staircase';
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
+
+const SOL_3: FoundBlock = {
+  id: 'b1',
+  block: { name: 'music.pitch', slots: { pitch: { name: 'sol', octave: 3 } } },
+};
+const DO_4: FoundBlock = {
+  id: 'b2',
+  block: { name: 'music.pitch', slots: { pitch: { name: 'do', octave: 4 } } },
+};
+const BEAT_MILLISECONDS = 60_000 / TEMPO;
+
+function stairTexts(): string[] {
+  const list = screen.getByRole('list', { name: 'Stairs' });
+  return within(list)
+    .getAllByRole('listitem')
+    .map((item) => item.textContent);
+}
+
+function clickStair(pitch: string): void {
+  fireEvent.click(screen.getByRole('button', { name: new RegExp(`, ${pitch}, ratio`) }));
+}
+
+test('each pitch block in the tool block gives a stair, highest first', async () => {
+  await showStaircase([SOL_3, DO_4]);
+
+  expect(stairTexts()).toEqual([
+    'Play261.63 Hz, do 4, ratio 1/1',
+    'Play196.00 Hz, sol 3, ratio 1/1',
+  ]);
+});
+
+test('clicking a stair adds a stair 3/2 above, plays it for a beat, and marks unsaved work', async () => {
+  const record = await showStaircase([SOL_3]);
+
+  clickStair('sol 3');
+
+  expect(stairTexts()).toEqual([
+    'Play294.00 Hz, re 4, ratio 3/2',
+    'Play196.00 Hz, sol 3, ratio 1/1',
+  ]);
+  expect(record.played.map((note) => Math.round(note.hz))).toEqual([294]);
+  expect(record.played[0]?.length).toBe(BEAT_MILLISECONDS / 1000);
+  expect(record.unsavedWork).toEqual([true]);
+});
+
+test('typing 2 over 1 in the ratio boxes makes the next stair an octave up', async () => {
+  await showStaircase([SOL_3]);
+
+  fireEvent.change(screen.getByRole('spinbutton', { name: 'Ratio, top number' }), {
+    target: { value: '2' },
+  });
+  fireEvent.change(screen.getByRole('spinbutton', { name: 'Ratio, bottom number' }), {
+    target: { value: '1' },
+  });
+  clickStair('sol 3');
+
+  expect(stairTexts()[0]).toBe('Play392.00 Hz, sol 4, ratio 2/1');
+});
+
+test('a stair above 16744.04 Hz is refused with a message', async () => {
+  await showStaircase([{ id: 'b3', block: { name: 'music.hertz', slots: { hz: 12000 } } }]);
+
+  fireEvent.click(screen.getByRole('button', { name: /^12000\.00 Hz/ }));
+
+  expect(stairTexts()).toHaveLength(1);
+  expect(screen.getByRole('status').textContent).toMatch(/outside/);
+});
+
+test('Undo takes back the last stair added, and Clear the rest; the block’s stair stays', async () => {
+  await showStaircase([SOL_3]);
+  clickStair('sol 3');
+  clickStair('re 4');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+  expect(stairTexts()).toHaveLength(2);
+  fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+
+  expect(stairTexts()).toEqual(['Play196.00 Hz, sol 3, ratio 1/1']);
+});
+
+test('Play up and down plays each stair for a beat, lowest to highest and back', async () => {
+  vi.useFakeTimers();
+  const record = await showStaircase([SOL_3, DO_4]);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play up and down' }));
+  act(() => {
+    vi.advanceTimersByTime(3 * BEAT_MILLISECONDS);
+  });
+
+  expect(record.played.map((note) => Math.round(note.hz))).toEqual([196, 262, 196]);
+  const playScale = screen.getByRole('button', { name: 'Play up and down' });
+  expect(playScale.getAttribute('aria-pressed')).toBe('false');
+});
+
+test('Play chord plays every stair at once', async () => {
+  const record = await showStaircase([SOL_3, DO_4]);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play chord' }));
+
+  expect(record.played.map((note) => Math.round(note.hz))).toEqual([262, 196]);
+});
+
+test('"Every tool that writes blocks undoes in one step": Save as action writes a stair action of pitch and hertz blocks, highest first', async () => {
+  const record = await showStaircase([SOL_3]);
+  clickStair('sol 3');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
+
+  expect(record.applied).toHaveLength(1);
+  expect(record.written).toEqual([
+    [
+      {
+        name: 'logic.action',
+        slots: { name: 'stair' },
+        inside: {
+          do: [
+            { name: 'music.hertz', slots: { hz: 294 } },
+            { name: 'music.pitch', slots: { pitch: { name: 'sol', octave: 3 } } },
+          ],
+        },
+      },
+    ],
+  ]);
+  expect(record.unsavedWork).toEqual([true, false]);
+});

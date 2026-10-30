@@ -1,0 +1,15 @@
+{
+  "title": "پچ سیڑھی",
+  "templates": {
+    "pitch-staircase": "پچ سیڑھی"
+  },
+  "pitch-staircase": {
+    "label": "پچ سیڑھی"
+  },
+  "playChord": "راگ بجانا",
+  "ratio": "تناسب",
+  "undo": "کالعدم",
+  "clear": "صاف",
+  "play": "کھیلیں",
+  "actionName": "سیڑھی"
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Arpeggio",
+  "templates": {
+    "arpeggio": "arpeggio"
+  },
+  "play": "খেলা",
+  "stop": "থামুন",
+  "clear": "পরিষ্কার",
+  "moveUp": "উপরে সরান",
+  "moveDown": "নিচে সরান",
+  "actionName": "arpeggio"
+}

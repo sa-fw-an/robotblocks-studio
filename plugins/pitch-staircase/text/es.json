@@ -1,0 +1,30 @@
+{
+  "title": "Escalera de tonos",
+  "description": "Construye una escalera de tonos con razones de frecuencia, escúchala como escala o acorde, y guárdala como acción.",
+  "templates": {
+    "pitch-staircase": "escalera de tonos"
+  },
+  "pitch-staircase": {
+    "label": "escalera de tonos",
+    "help": "Haz clic para abrir la Escalera de tonos. Cada bloque de tono o de hercios que tenga dentro es un escalón; haz clic en un escalón para añadir otro a una razón de distancia."
+  },
+  "playChord": "Tocar acorde",
+  "playScale": "Tocar subiendo y bajando",
+  "ratio": "Razón",
+  "ratioTop": "Razón, número de arriba",
+  "ratioBottom": "Razón, número de abajo",
+  "over": "/",
+  "undo": "Deshacer",
+  "clear": "Borrar",
+  "save": "Guardar como acción",
+  "stairs": "Escalones",
+  "stair": "{hertz} Hz, {pitch}, razón {ratio}",
+  "addStair": "Añadir un escalón {ratio} veces este",
+  "play": "Tocar",
+  "playStair": "Tocar {pitch}",
+  "outOfRange": "Ese escalón queda fuera de las frecuencias posibles, de 27,5 Hz a 16744,04 Hz.",
+  "actionName": "escalón",
+  "steps": {
+    "save": "Guardar la escalera como acción"
+  }
+}

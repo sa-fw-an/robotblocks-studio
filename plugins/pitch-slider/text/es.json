@@ -1,0 +1,22 @@
+{
+  "title": "Deslizador de tono",
+  "description": "Desliza hasta cualquier frecuencia, escúchala mientras te mueves y guarda las frecuencias como notas.",
+  "templates": {
+    "pitch-slider": "deslizador de tono"
+  },
+  "pitch-slider": {
+    "label": "deslizador de tono",
+    "help": "Haz clic para abrir el Deslizador de tono. Cada bloque de hercios que tenga dentro da un deslizador desde una octava por debajo de su frecuencia hasta una octava por encima."
+  },
+  "save": "Guardar como acción",
+  "hint": "Arrastra un deslizador o usa las flechas para moverte un semitono (Mayús para una octava).",
+  "slider": "Deslizador {number}",
+  "hertz": "{hertz} Hz",
+  "moveUp": "Subir",
+  "moveDown": "Bajar",
+  "reset": "Restablecer",
+  "actionName": "deslizador",
+  "steps": {
+    "save": "Guardar los deslizadores como acción"
+  }
+}

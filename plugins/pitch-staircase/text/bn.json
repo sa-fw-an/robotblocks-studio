@@ -1,0 +1,15 @@
+{
+  "title": "পিচ সিঁড়ি",
+  "templates": {
+    "pitch-staircase": "পিচ সিঁড়ি"
+  },
+  "pitch-staircase": {
+    "label": "পিচ সিঁড়ি"
+  },
+  "playChord": "কর্ড খেলা",
+  "ratio": "অনুপাত",
+  "undo": "পূর্বাবস্থায় ফেরান",
+  "clear": "পরিষ্কার",
+  "play": "খেলা",
+  "actionName": "সিঁড়ি"
+}

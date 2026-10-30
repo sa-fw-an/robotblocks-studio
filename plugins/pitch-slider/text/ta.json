@@ -1,0 +1,13 @@
+{
+  "title": "சுருதி ஸ்லைடர்",
+  "templates": {
+    "pitch-slider": "சுருதி ஸ்லைடர்"
+  },
+  "pitch-slider": {
+    "label": "சுருதி ஸ்லைடர்"
+  },
+  "moveUp": "மேலே செல்லவும்",
+  "moveDown": "கீழே நகர்த்தவும்",
+  "reset": "மீட்டமை",
+  "actionName": "ஸ்லைடர்"
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Arpejo",
+  "templates": {
+    "arpeggio": "arpejo"
+  },
+  "play": "Executar",
+  "stop": "Parar",
+  "clear": "Limpar",
+  "moveUp": "Mover para cima",
+  "moveDown": "Mover para baixo",
+  "actionName": "arpejo"
+}

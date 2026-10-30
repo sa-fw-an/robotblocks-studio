@@ -1,0 +1,13 @@
+{
+  "title": "ヘルツスライダー",
+  "templates": {
+    "pitch-slider": "ヘルツスライダー"
+  },
+  "pitch-slider": {
+    "label": "ヘルツスライダー"
+  },
+  "moveUp": "上げる",
+  "moveDown": "下げる",
+  "reset": "リセット",
+  "actionName": "スライダー"
+}

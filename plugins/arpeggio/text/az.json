@@ -1,0 +1,18 @@
+{
+  "title": "Arpecio",
+  "templates": {
+    "arpeggio": "arpecio"
+  },
+  "arpeggio": {
+    "label": "arpecio",
+    "slots": {
+      "columns": "pillələr"
+    }
+  },
+  "play": "Səsləndir",
+  "stop": "Dayandır",
+  "clear": "Təmizlə",
+  "moveUp": "Yuxarı apar",
+  "moveDown": "Aşağı apar",
+  "actionName": "arpecio"
+}

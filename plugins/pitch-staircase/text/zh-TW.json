@@ -1,0 +1,15 @@
+{
+  "title": "傾斜樓梯",
+  "templates": {
+    "pitch-staircase": "傾斜樓梯"
+  },
+  "pitch-staircase": {
+    "label": "傾斜樓梯"
+  },
+  "playChord": "彈奏和弦",
+  "ratio": "比率",
+  "undo": "撤銷",
+  "clear": "清除",
+  "play": "玩",
+  "actionName": "樓梯"
+}

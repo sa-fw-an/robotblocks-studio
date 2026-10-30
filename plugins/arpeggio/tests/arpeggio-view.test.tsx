@@ -1,0 +1,117 @@
+// @vitest-environment happy-dom
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
+import type { FoundBlock } from '../../tools/services';
+import { showArpeggio, TEMPO } from './show-arpeggio';
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
+
+const QUARTER_OF_LA: FoundBlock[] = [
+  { id: 'n1', block: { name: 'music.note', slots: { value: '1/4' } } },
+  { id: 'p1', block: { name: 'music.pitch', slots: { pitch: { name: 'la', octave: 4 } } } },
+];
+const QUARTER_MILLISECONDS = 60_000 / TEMPO;
+
+function cell(step: number, semitones: number): HTMLElement {
+  return screen.getByRole('button', {
+    name: `Step ${String(step)}, ${String(semitones)} semitones up`,
+  });
+}
+
+function isMarked(step: number, semitones: number): boolean {
+  return cell(step, semitones).getAttribute('aria-pressed') === 'true';
+}
+
+test('the grid has 13 rows of semitones by the tool block’s steps', async () => {
+  await showArpeggio([], 6);
+
+  const grid = screen.getByRole('table', { name: 'Arpeggio steps' });
+  expect(within(grid).getAllByRole('button')).toHaveLength(13 * 6);
+});
+
+test('clicking a cell marks it, clears the rest of its step, and plays the note moved up', async () => {
+  const record = await showArpeggio(QUARTER_OF_LA);
+
+  fireEvent.click(cell(1, 3));
+  fireEvent.click(cell(1, 12));
+
+  expect(isMarked(1, 3)).toBe(false);
+  expect(isMarked(1, 12)).toBe(true);
+  expect(record.played.at(-1)?.hz).toBe(880);
+  expect(record.played.at(-1)?.length).toBe(QUARTER_MILLISECONDS / 1000);
+  expect(record.unsavedWork).toEqual([true, true]);
+});
+
+test('the arrow keys move between cells and only one cell is a Tab stop', async () => {
+  await showArpeggio();
+  const start = cell(1, 0);
+  start.focus();
+
+  fireEvent.keyDown(start, { key: 'ArrowUp' });
+  fireEvent.keyDown(cell(1, 1), { key: 'ArrowRight' });
+
+  expect(document.activeElement).toBe(cell(2, 1));
+  expect(cell(2, 1).tabIndex).toBe(0);
+  expect(cell(1, 0).tabIndex).toBe(-1);
+});
+
+test('Shift with the up arrow, like Move up, moves every mark a row, wrapping the octave to 0', async () => {
+  await showArpeggio();
+  fireEvent.click(cell(1, 12));
+  fireEvent.click(cell(2, 4));
+
+  fireEvent.keyDown(cell(2, 4), { key: 'ArrowUp', shiftKey: true });
+
+  expect(isMarked(1, 0)).toBe(true);
+  expect(isMarked(2, 5)).toBe(true);
+});
+
+test('Play plays the note once per step at its mark, resting on unmarked steps', async () => {
+  vi.useFakeTimers();
+  const record = await showArpeggio(QUARTER_OF_LA, 3);
+  fireEvent.click(cell(1, 0));
+  fireEvent.click(cell(3, 12));
+  record.played.length = 0;
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  act(() => {
+    vi.advanceTimersByTime(3 * QUARTER_MILLISECONDS);
+  });
+
+  expect(record.played.map((note) => note.hz)).toEqual([440, 880]);
+  expect(screen.getByRole('button', { name: 'Play' }).getAttribute('aria-pressed')).toBe('false');
+});
+
+test('"Every tool that writes blocks undoes in one step": Save as action writes each step as a note, a rest or a transposed note', async () => {
+  const record = await showArpeggio(QUARTER_OF_LA, 3);
+  fireEvent.click(cell(1, 0));
+  fireEvent.click(cell(3, 7));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
+
+  const la = { name: 'music.pitch', slots: { pitch: { name: 'la', octave: 4 } } };
+  const note = (inside: object) => ({
+    name: 'music.note',
+    slots: { value: '1/4' },
+    inside: { do: [inside] },
+  });
+  expect(record.applied).toHaveLength(1);
+  expect(record.written).toEqual([
+    [
+      {
+        name: 'logic.action',
+        slots: { name: 'arpeggio' },
+        inside: {
+          do: [
+            note(la),
+            note({ name: 'music.rest' }),
+            { name: 'music.transpose', slots: { semitones: 7 }, inside: { do: [note(la)] } },
+          ],
+        },
+      },
+    ],
+  ]);
+});

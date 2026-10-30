@@ -1,0 +1,15 @@
+{
+  "title": "Kunka siqachina",
+  "templates": {
+    "pitch-staircase": "Kunka siqachina"
+  },
+  "pitch-staircase": {
+    "label": "Kunka siqachina"
+  },
+  "playChord": "Tocar un acorde",
+  "ratio": "Rikuchiq",
+  "undo": "paskay",
+  "clear": "pichay",
+  "play": "waqachiy",
+  "actionName": "escalera"
+}

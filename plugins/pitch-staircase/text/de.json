@@ -1,0 +1,15 @@
+{
+  "title": "Tonleiter",
+  "templates": {
+    "pitch-staircase": "Tonleiter"
+  },
+  "pitch-staircase": {
+    "label": "Tonleiter"
+  },
+  "playChord": "Akkord spielen",
+  "ratio": "Verhältnis",
+  "undo": "Rückgängig machen",
+  "clear": "Klar",
+  "play": "Spielen",
+  "actionName": "Treppe"
+}

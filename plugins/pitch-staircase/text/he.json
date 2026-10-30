@@ -1,0 +1,15 @@
+{
+  "title": "גרם מדרגות במגרש",
+  "templates": {
+    "pitch-staircase": "גרם מדרגות במגרש"
+  },
+  "pitch-staircase": {
+    "label": "גרם מדרגות במגרש"
+  },
+  "playChord": "נגן אקורד",
+  "ratio": "יַחַס",
+  "undo": "לבטל",
+  "clear": "בָּרוּר",
+  "play": "לְשַׂחֵק",
+  "actionName": "מַדרֵגָה"
+}

@@ -1,0 +1,13 @@
+{
+  "title": "পিচ স্লাইডার",
+  "templates": {
+    "pitch-slider": "পিচ স্লাইডার"
+  },
+  "pitch-slider": {
+    "label": "পিচ স্লাইডার"
+  },
+  "moveUp": "উপরে সরান",
+  "moveDown": "নিচে সরান",
+  "reset": "রিসেট করুন",
+  "actionName": "স্লাইডার"
+}
