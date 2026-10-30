@@ -119,11 +119,11 @@ function printOf(id: string, plugged: string): FoundBlock {
 }
 
 const PICKED: Setup = {
-  inside: [printOf('p1', 'v1'), printOf('p2', 'v2'), printOf('p3', 'v3')],
+  inside: [printOf('p1', 'v1'), printOf('p2', 'v2'), printOf('p3', 'value3')],
   blocks: {
     v1: { name: 'logic.get', slots: { name: 'Score' } },
     v2: { name: 'turtle.x' },
-    v3: { name: 'music.current-pitch' },
+    value3: { name: 'music.current-pitch' },
   },
 };
 

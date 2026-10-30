@@ -23,7 +23,7 @@ function columnOf(project: Project, valueBlock: BlockId): StatusColumn | undefin
   return { field: FIELD_OF_BLOCK[block.name] ?? block.name };
 }
 
-/** The columns the blocks inside the status block pick, as in v3: each `print` there shows the value block plugged into it. */
+/** The columns the blocks inside the status block pick: each `print` there shows the value block plugged into it. */
 export function pickColumns(project: Project, setup: readonly FoundBlock[]): StatusColumn[] {
   const columns: StatusColumn[] = [];
   for (const { block } of setup) {
