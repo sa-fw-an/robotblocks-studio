@@ -107,8 +107,10 @@
   color: var(--ui-text);
 }
 
-/* The quiet button with a thin edge, in tools, Settings, the trash and the My Blocks form (09 §8.1). */
+/* The quiet control with a thin edge, in tools, Settings, the trash, the My Blocks form and the palette
+   search (09 §8.1). */
 :where(
+  .rbs-search,
   .rbs-tool-body :is(button, input, select),
   .rbs-tool-failed button,
   .rbs-settings-page-header button,
@@ -136,8 +138,8 @@
   font: inherit;
 }
 
-/* A control sunk into its panel: the palette search and the pickers' buttons. */
-:where(.rbs-search, .rbs-picker-button) {
+/* A control sunk into its panel: the pickers' buttons. */
+:where(.rbs-picker-button) {
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-control);
   background: var(--rbs-surface-sunken);

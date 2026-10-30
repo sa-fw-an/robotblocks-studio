@@ -1,5 +1,8 @@
-/* The window's palette bar space scrolls; the palettes fill it. */
+/* The palette bar's scrolling part holds the palettes. The search row's height sets where the sticky
+   plugin headings stop under it. */
 .rbs-palettes {
+  --rbs-search-height: 36px;
+
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -10,27 +13,95 @@
   color: var(--ui-text);
 }
 
-/* The search box stays at the top while the palettes scroll under it (08 §5).
+/* The search row stays at the top while the palettes scroll under it (08 §5).
    A ring of panel colour round it hides the rows passing behind its edges. */
-.rbs-search {
+.rbs-search-row {
   position: sticky;
   top: 0;
-  z-index: 1;
-  box-shadow: 0 0 0 10px var(--ui-panel);
-  min-height: 44px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 2px;
   margin-block-end: 6px;
-  padding: 0 12px;
-  font-size: var(--rbs-text-md);
+  background: var(--ui-panel);
+  box-shadow: 0 0 0 10px var(--ui-panel);
+}
+
+/* A compact field: a search icon inside its start, a clear button inside its end. */
+.rbs-search-field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+}
+
+.rbs-search-field > .rbs-icon {
+  position: absolute;
+  inset-inline-start: 10px;
+  width: 16px;
+  height: 16px;
+  color: var(--ui-muted);
+  pointer-events: none;
+}
+
+.rbs-search {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--rbs-search-height);
+  padding-inline: 32px 8px;
+  font-size: var(--rbs-text-sm);
+}
+
+/* Room for the clear button, only while it shows, so the words have all the room they can. */
+.rbs-search-field:has(.rbs-search-clear) .rbs-search {
+  padding-inline-end: 32px;
+}
+
+/* The field draws its own clear button, so the browser's is not shown too. */
+.rbs-search::-webkit-search-cancel-button {
+  appearance: none;
 }
 
 .rbs-search::placeholder {
   color: var(--ui-muted);
 }
 
-/* Typing in the box lifts it to the panel colour with a soft accent edge. */
+@media (hover: hover) {
+  .rbs-search:hover {
+    border-color: var(--rbs-border-strong);
+  }
+}
+
+/* Typing in the box gives it a soft accent edge. */
 .rbs-search:focus {
   border-color: color-mix(in srgb, var(--ui-accent) 55%, var(--ui-border));
-  background: var(--ui-panel);
+}
+
+.rbs-search-clear {
+  position: absolute;
+  inset-inline-end: 2px;
+  display: grid;
+  place-items: center;
+  width: calc(var(--rbs-search-height) - 4px);
+  height: calc(var(--rbs-search-height) - 4px);
+  border: none;
+  border-radius: var(--rbs-radius-badge);
+  background: transparent;
+  color: var(--ui-muted);
+  cursor: pointer;
+}
+
+.rbs-search-clear .rbs-icon {
+  width: 14px;
+  height: 14px;
+}
+
+@media (hover: hover) {
+  .rbs-search-clear:hover {
+    background: var(--rbs-surface-hover);
+    color: var(--ui-text);
+  }
 }
 
 .rbs-search-empty {
@@ -39,42 +110,26 @@
   font-size: var(--rbs-text-sm);
 }
 
-/* Expand all and Collapse all are small quiet words at the tree's end edge, not loud buttons. */
+/* Expand all and Collapse all: two small icon buttons beside the search box, as tall as it. */
 .rbs-tree-tools {
   display: flex;
-  justify-content: flex-end;
-  gap: 2px;
-  margin-block: -4px 2px;
+  flex: none;
 }
 
-.rbs-tree-tools .rbs-tree-tool {
-  min-height: 28px;
-  padding: 0 8px;
-  border: none;
-  border-radius: var(--rbs-radius-control);
-  background: transparent;
-  color: var(--ui-muted);
-  font: inherit;
-  font-size: var(--rbs-text-xs);
-  cursor: pointer;
+.rbs-tree-tools .rbs-icon-button {
+  min-width: var(--rbs-search-height);
+  min-height: var(--rbs-search-height);
 }
 
-@media (hover: hover) {
-  .rbs-tree-tool:hover {
-    background: var(--rbs-surface-hover);
-    color: var(--ui-text);
-  }
+.rbs-tree-tools .rbs-icon {
+  width: 18px;
+  height: 18px;
 }
 
-.rbs-tree-tool:focus-visible {
-  outline: var(--rbs-focus-outline);
-  outline-offset: -2px;
-}
-
-/* A finger still gets a 44 px target (08 §13.1). */
+/* A finger still gets 44 px targets (08 §13.1). */
 @media (pointer: coarse) {
-  .rbs-tree-tools .rbs-tree-tool {
-    min-height: 44px;
+  .rbs-palettes {
+    --rbs-search-height: 44px;
   }
 }
 
@@ -103,13 +158,13 @@
   }
 }
 
-/* A row scrolled to the top stops below the sticky search box and its plugin's sticky heading. */
+/* A row scrolled to the top stops below the sticky search row and its plugin's sticky heading. */
 .rbs-palette-tree [role='treeitem'] {
-  scroll-margin-top: 92px;
+  scroll-margin-top: calc(var(--rbs-search-height) + 48px);
 }
 
 .rbs-palette-tree [aria-level='1'] {
-  scroll-margin-top: 60px;
+  scroll-margin-top: calc(var(--rbs-search-height) + 16px);
 }
 
 /* Each row says its depth with aria-level, so the indent follows it. A palette lines up under its
@@ -175,24 +230,25 @@
   font-weight: var(--rbs-weight-strong);
 }
 
-/* A plugin's row is a light section heading over its palettes: small muted capitals, a hairline above.
-   It stays at the top, under the search box, while its palettes scroll under it. */
+/* A plugin's row is a light section heading over its palettes: small muted capitals. It stays at the
+   top, just under the search row (its height, its gap and the list's gap), while its palettes scroll. */
 .rbs-tree-row[aria-level='1'] {
   position: sticky;
-  top: 54px;
+  top: calc(var(--rbs-search-height) + 10px);
   z-index: 1;
   min-height: 32px;
   background: var(--ui-panel);
   color: var(--ui-muted);
   font-size: 11px;
   font-weight: var(--rbs-weight-strong);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
+/* Each later group starts after a little room and a faint hairline, so the tree reads as groups, not boxes. */
 .rbs-tree-row[aria-level='1']:not(:first-child) {
-  margin-block-start: 10px;
-  border-block-start: 1px solid var(--ui-border);
+  margin-block-start: 8px;
+  border-block-start: 1px solid color-mix(in srgb, var(--ui-border) 60%, transparent);
   border-start-start-radius: 0;
   border-start-end-radius: 0;
 }
@@ -202,9 +258,11 @@
   color: var(--ui-text);
 }
 
+/* A smaller arrow, centred on the same line as the palettes' arrows below it. */
 .rbs-tree-row[aria-level='1'] > .rbs-tree-arrow {
   width: 5px;
   height: 5px;
+  margin-inline: 4.5px;
 }
 
 /* A finger still gets a 44 px row (08 §13.1). */
@@ -324,7 +382,8 @@
 }
 
 .rbs-palette-block:focus-visible,
-.rbs-search:focus-visible {
+.rbs-search:focus-visible,
+.rbs-search-clear:focus-visible {
   outline: var(--rbs-focus-outline);
   outline-offset: var(--rbs-focus-offset);
 }
