@@ -23,7 +23,7 @@ export type Wave = 'sine' | 'square' | 'triangle' | 'sawtooth';
 export type FilterKind =
   'highpass' | 'lowpass' | 'bandpass' | 'highshelf' | 'lowshelf' | 'notch' | 'allpass' | 'peaking';
 
-/** An instrument made in the Timbre tool: which synth, its harmonics, envelope and filters (11 §6.1). */
+/** An instrument made in the Timbre tool: which synth, its harmonics, envelope, filters and effects (11 §6.1). */
 export type SynthDesign = {
   synth:
     // `partialCount` is how many harmonics of the wave sound; 0 plays the whole wave.
@@ -38,6 +38,10 @@ export type SynthDesign = {
   envelope: { attack: number; decay: number; sustain: number; release: number };
   // The note plays through each filter in turn. `rolloff` is in decibels per octave.
   filters: { kind: FilterKind; rolloff: -12 | -24 | -48 | -96; hz: number }[];
+  // Every note of the instrument plays through these, before any effects of its own, as in v3.
+  effects: SoundEffect[];
+  // Used when the note has no vibrato of its own. `depth` is 0 to 100.
+  vibrato?: { depth: number; rateHz: number };
 };
 
 /** One recorded note of an instrument: its file, and the note it was recorded at, like `C4` or `F#5`. */

@@ -8,6 +8,7 @@ test('a timbre with nothing inside plays like a default oscillator block and env
     partials: [],
     envelope: { attack: 0.01, decay: 0.5, sustain: 0.6, release: 0.01 },
     filters: [],
+    effects: [],
   });
 });
 

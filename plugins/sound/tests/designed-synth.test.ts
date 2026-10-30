@@ -7,6 +7,7 @@ const BELL: SynthDesign = {
   partials: [],
   envelope: { attack: 0.01, decay: 0.5, sustain: 0.6, release: 0.01 },
   filters: [],
+  effects: [],
 };
 
 test('a designed synth plays its design at the pitch it is booked at', async () => {
