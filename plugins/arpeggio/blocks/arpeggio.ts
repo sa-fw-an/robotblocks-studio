@@ -1,6 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 
-// v3's `arpeggiomatrix`: a click opens the grid, with this many steps, played on the notes inside (04 §11.4).
+// A click opens the grid, with this many steps, played on the notes inside (04 §11.4).
 export default defineBlock({
   name: 'arpeggio',
   palette: 'tools.tools',

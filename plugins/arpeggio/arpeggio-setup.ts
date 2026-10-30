@@ -9,7 +9,7 @@ type Pitch = { name: string; octave: number };
 /** A note in the tool block's mouth: its note value as the block saves it, like `1/16`, its pitch, and the pitch's hertz (undefined when its name isn't a pitch). */
 export type SetupNote = { value: string; pitch: Pitch; hz: number | undefined };
 
-// v3's arpeggio block holds a 1/16 note of do 4, and has 4 steps unless given 2 to 20 (WidgetBlocks.js).
+// The arpeggio block holds a 1/16 note of do 4, and has 4 steps unless given 2 to 20.
 const DEFAULT_VALUE = '1/16';
 const DEFAULT_PITCH: Pitch = { name: 'do', octave: 4 };
 const DEFAULT_COLUMNS = 4;
@@ -34,7 +34,7 @@ function hertzOf(pitches: MusicPitchesService, pitch: Pitch): number | undefined
   return semitones === undefined ? undefined : pitches.hertzOfSemitones(semitones);
 }
 
-/** Each note in the tool block's mouth with its first pitch, in order, as v3 collects them; do 4 at 1/16 when there are none. */
+/** Each note in the tool block's mouth with its first pitch, in order; do 4 at 1/16 when there are none. */
 export function readSetupNotes(
   setup: readonly FoundBlock[],
   pitches: MusicPitchesService,
