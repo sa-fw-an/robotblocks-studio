@@ -205,7 +205,7 @@
     },
     "about": {
       "title": "About",
-      "text": "RobotBlocks Studio is a fresh rebuild of Music Blocks, an open source collection of tools for exploring musical concepts. It is licensed under the AGPL."
+      "text": "RobotBlocks Studio is an open source collection of tools for exploring musical concepts. It is licensed under the AGPL."
     },
     "done": {
       "title": "Congratulations!",
