@@ -23,7 +23,8 @@ const MODE_STEPS: Record<string, readonly number[]> = {
   diminished: [2, 1, 2, 1, 2, 1, 2, 1],
   spanish: [1, 2, 1, 1, 1, 2, 2, 2],
   octatonic: [1, 2, 1, 2, 1, 2, 1, 2],
-  bebop: [1, 1, 1, 2, 2, 1, 2, 2],
+  // v3 has 1 1 1 2 2 1 2 2, a rotation of the dorian bebop scale; the bebop scale is the dominant one.
+  bebop: [2, 2, 1, 2, 2, 1, 1, 1],
   'minor-blues': [3, 2, 1, 1, 3, 2],
   'major-blues': [2, 1, 1, 3, 2, 3],
   'whole-tone': [2, 2, 2, 2, 2, 2],

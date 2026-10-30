@@ -158,7 +158,7 @@ test('hertz inside a transpose moves too, as v3 reads hertz as its nearest pitch
   expect(world.sound.notes).toMatchObject([{ hz: 880 }]);
 });
 
-test('a number up to 12 in the pitch block is a degree of the scale, as in v3: 5 is G4, and 4 in G major is C4', () => {
+test('a number up to 12 in the pitch block is a degree of the scale above the tonic in octave 4: 5 is G4, and 4 in G major is C5', () => {
   const world = makeFakeWorld();
   runBlock(pitch, world, { pitch: 5 });
   runBlock(setKey, world, { key: 'G', mode: 'major' });
@@ -167,7 +167,7 @@ test('a number up to 12 in the pitch block is a degree of the scale, as in v3: 5
 
   expect(notes.map((sent) => sent.data)).toMatchObject([
     { pitches: ['G 4'] },
-    { pitches: ['C 4'] },
+    { pitches: ['C 5'] },
   ]);
 });
 
@@ -218,12 +218,12 @@ test('pitch number 1 in C major is named re♭ 4, as v3 spells pitch numbers wit
   expect(world.sent[0]?.data).toMatchObject({ pitches: ['re♭ 4'] });
 });
 
-test('sharp mi is fa, as v3 respells a moved pitch', () => {
+test('sharp raises the letter, so sharp mi is mi♯, where v3 respelled it as fa', () => {
   const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: { name: 'mi', octave: 4 } }])] });
 
   runBlock(sharp, world);
 
-  expect(world.sent[0]?.data).toMatchObject({ pitches: ['fa 4'] });
+  expect(world.sent[0]?.data).toMatchObject({ pitches: ['mi♯ 4'] });
 });
 
 test('scalar step outside a note steps from sol 4 every time, as v3 does', () => {
@@ -270,7 +270,7 @@ test('scalar step moves along the scale from the last pitch: one step up from so
   expect(world.sound.notes[1]?.hz).toBe(440);
 });
 
-test('sharp and flat move the pitches inside a semitone, spelled by the key as v3 does: flat sol in C major is fa♯', () => {
+test('sharp and flat put a sharp or flat on the pitches inside: flat sol is sol♭, not v3’s fa♯', () => {
   const world = makeFakeWorld({
     mouths: [
       mouthOf([note, { value: '1/4' }]),
@@ -285,7 +285,7 @@ test('sharp and flat move the pitches inside a semitone, spelled by the key as v
 
   expect(world.sent.map((sent) => sent.data)).toMatchObject([
     { pitches: ['sol♯ 4'] },
-    { pitches: ['fa♯ 4'] },
+    { pitches: ['sol♭ 4'] },
   ]);
 });
 

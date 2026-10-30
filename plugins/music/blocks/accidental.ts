@@ -1,7 +1,7 @@
 import { defineBlock } from '@rbs/plugin-api';
 import { runMouthWithPitchChange } from '../run-mouth-with';
 
-// The semitones each choice moves every pitch inside by (v3 ACCIDENTALVALUES).
+// The sign each choice puts on a pitch's letter, in semitones (v3 ACCIDENTALVALUES).
 const ACCIDENTALS: Record<string, number> = {
   natural: 0,
   sharp: 1,
@@ -18,10 +18,10 @@ export default defineBlock({
     accidental: { type: 'dropdown', default: 'natural', options: Object.keys(ACCIDENTALS) },
   },
   mouths: ['do'],
-  // As in v3, it moves each pitch inside by its semitones, like sharp and flat, so natural leaves pitches alone.
+  // v3's accidental override: its sign replaces each pitch's own, so natural fa♯ is fa. v3 added it, leaving fa♯.
   *run(ctx, { accidental }) {
-    const semitones = ACCIDENTALS[accidental];
-    if (semitones === undefined) return ctx.fail('notChoice', { value: accidental });
-    return yield* runMouthWithPitchChange(ctx, { kind: 'semitones', semitones });
+    const sign = ACCIDENTALS[accidental];
+    if (sign === undefined) return ctx.fail('notChoice', { value: accidental });
+    return yield* runMouthWithPitchChange(ctx, { kind: 'set-accidental', accidental: sign });
   },
 });
