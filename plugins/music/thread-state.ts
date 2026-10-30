@@ -10,7 +10,6 @@ import { tonicStep } from './scales';
 import type { Key, Scale } from './scales';
 import {
   A4_SETTING,
-  CUSTOM_TEMPERAMENT_SETTING,
   HIGHEST_TEMPO,
   INSTRUMENT_SETTING,
   KEY_SETTING,
@@ -18,10 +17,11 @@ import {
   METER_SETTING,
   MODE_SETTING,
   MOVABLE_DO_SETTING,
+  readCustomTemperament,
   TEMPERAMENT_SETTING,
   TEMPO_SETTING,
 } from './settings';
-import { EQUAL_TEMPERAMENT, ratiosOf } from './temperaments';
+import { EQUAL_TEMPERAMENT, octaveRatioOf, ratiosOf } from './temperaments';
 
 /** Quarter notes per minute from beats per minute and the note value of one beat, kept to 30–1000 (07 §7). */
 export function quarterNotesPerMinute(beatsPerMinute: number, beatValue: Fraction): number {
@@ -49,9 +49,15 @@ export function meterOf(settings: SettingsReader, thread: MusicThreadMemory): Me
 
 // A custom list that can't be read plays in equal temperament; `set-temperament` says so with an error.
 function temperamentOf(settings: SettingsReader, choice: TemperamentChoice): Temperament {
-  const ratios = ratiosOf(choice.name, settings.read(CUSTOM_TEMPERAMENT_SETTING));
+  const custom = readCustomTemperament(settings);
+  const ratios = ratiosOf(choice.name, custom);
   if (ratios === undefined) return EQUAL_TEMPERAMENT;
-  return { name: choice.name, ratios, base: choice.base };
+  return {
+    name: choice.name,
+    ratios,
+    octaveRatio: octaveRatioOf(choice.name, custom),
+    base: choice.base,
+  };
 }
 
 function scaleOf(key: Key, modes: Record<string, number[]>): Scale {

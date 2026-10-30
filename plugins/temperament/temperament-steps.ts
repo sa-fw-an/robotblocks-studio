@@ -78,7 +78,7 @@ function equalSteps(count: number): TemperamentStep[] {
 
 /** The steps of a temperament from its base pitch up to, but not including, the octave. */
 export function stepsOf(name: string, tuning: MusicTuningService): TemperamentStep[] {
-  if (name === CUSTOM_TEMPERAMENT) return tuning.customRatios().map(writtenStep);
+  if (name === CUSTOM_TEMPERAMENT) return tuning.customTemperament().ratios.map(writtenStep);
   const written = WRITTEN_RATIOS[name];
   if (written !== undefined) return written.split(' ').map(writtenStep);
   if (name === 'meantone') return meantoneSteps();

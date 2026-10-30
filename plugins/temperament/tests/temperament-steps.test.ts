@@ -8,8 +8,8 @@ import { PITCHES } from './pitches-stand-in';
 // These temperaments are worked out by the tool itself, so music's service is never asked.
 const NO_TUNING: MusicTuningService = {
   ratiosOf: () => undefined,
-  customRatios: () => [],
-  customRatiosChange: () => undefined,
+  customTemperament: () => ({ ratios: [], octave: '2/1' }),
+  customTemperamentChanges: () => undefined,
 };
 
 test('equal temperament has 12 steps of exactly 100 cents', () => {
@@ -54,7 +54,10 @@ test('Play all goes up every step, plays the octave, then comes back down', () =
 });
 
 test("custom steps are music's custom ratios as written, decimals included", () => {
-  const tuning = { ...NO_TUNING, customRatios: () => ['1/1', '1.25'] };
+  const tuning = {
+    ...NO_TUNING,
+    customTemperament: () => ({ ratios: ['1/1', '1.25'], octave: '2/1' }),
+  };
 
   expect(stepsOf('custom', tuning).map((step) => step.ratio)).toEqual([1, 1.25]);
 });

@@ -21,12 +21,16 @@ type EditsSetup = {
 
 // Each action is one edit step, so one undo takes it back (05 §4.3). Music says no to a list that breaks its rules.
 function saveRatios(api: PluginApi, ratios: readonly string[], label: string): boolean {
-  const change = api.services.get<MusicTuningService>('music.tuning').customRatiosChange(ratios);
-  if (change === undefined) return false;
+  const tuning = api.services.get<MusicTuningService>('music.tuning');
+  const changes = tuning.customTemperamentChanges({
+    ratios,
+    octave: tuning.customTemperament().octave,
+  });
+  if (changes === undefined) return false;
   api.program.apply({
     label: `temperament.steps.${label}`,
     source: 'tool',
-    changes: [change],
+    changes,
     focus: [],
   });
   return true;
