@@ -106,7 +106,12 @@ test('My projects opens over Settings; Escape closes only it and gives focus bac
 
 function makeExample(title: string, hasMissingBlocks: boolean): ExampleProject {
   const project = makeEmptyProject({ id: 'p_example', title, now: '', appVersion: '0.1.0' });
-  return { title, hasMissingBlocks, read: () => Promise.resolve(JSON.stringify(project)) };
+  return {
+    title,
+    hasMissingBlocks,
+    read: () => Promise.resolve(JSON.stringify(project)),
+    readAssetFile: () => Promise.resolve(undefined),
+  };
 }
 
 test('picking an example opens a copy as a new project, and closes Examples and Settings', async () => {
@@ -143,6 +148,7 @@ test('an example that fails to open says so through the announcer, and its dialo
     title: 'Swim',
     hasMissingBlocks: false,
     read: () => Promise.reject(new Error('offline')),
+    readAssetFile: () => Promise.resolve(undefined),
   };
   const { announcer } = await showWindow({ examples: [failing] });
 

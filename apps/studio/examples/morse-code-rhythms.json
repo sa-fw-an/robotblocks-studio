@@ -19,7 +19,40 @@
   ],
   "settings": {},
   "pluginData": {},
-  "assets": [],
+  "assets": [
+    {
+      "id": "acf84e01dce70",
+      "name": "picture-1.png",
+      "type": "image/png",
+      "size": 15987,
+      "hash": "cf84e01dce700851fe6a01c4cae708d5efebe2ab2660aca58cb6188196739c51",
+      "file": "assets/acf84e01dce70.png"
+    },
+    {
+      "id": "a3fcf8fcf3cba",
+      "name": "picture-2.png",
+      "type": "image/png",
+      "size": 224502,
+      "hash": "3fcf8fcf3cbaa072941904714cb10789c334b821377f34813273ff3d4bc2a7c5",
+      "file": "assets/a3fcf8fcf3cba.png"
+    },
+    {
+      "id": "afc183cd6f297",
+      "name": "picture-3.png",
+      "type": "image/png",
+      "size": 213840,
+      "hash": "fc183cd6f297748a2a00d30c1787acbcfad420eea7afe47a86ec97420f79d6eb",
+      "file": "assets/afc183cd6f297.png"
+    },
+    {
+      "id": "ab3814e6d26ce",
+      "name": "picture-4.png",
+      "type": "image/png",
+      "size": 26354,
+      "hash": "b3814e6d26cef7bdb10d303cd91758c3a673fb98ad8528374841a4051d7133e0",
+      "file": "assets/ab3814e6d26ce.png"
+    }
+  ],
   "stacks": [
     { "top": "b154w", "x": 374, "y": 258 },
     { "top": "b137w", "x": 374, "y": 321 },
@@ -378,7 +411,7 @@
     },
     "b171": { "name": "turtle.pen-up", "next": "b172" },
     "b172": { "name": "turtle.set-xy", "slots": { "x": -230, "y": 0 }, "next": "b95" },
-    "b97": { "name": "media.image" },
+    "b97": { "name": "media.image", "slots": { "file": { "asset": "acf84e01dce70" } } },
     "b95": { "name": "media.costume", "slots": { "size": 150, "picture": { "block": "b97" } } },
     "b90w": {
       "name": "sensors.when-turtle-clicked",
@@ -423,7 +456,7 @@
     },
     "b163": { "name": "turtle.pen-up", "next": "b164" },
     "b164": { "name": "turtle.set-xy", "slots": { "x": -50, "y": 0 }, "next": "b107" },
-    "b109": { "name": "media.image" },
+    "b109": { "name": "media.image", "slots": { "file": { "asset": "a3fcf8fcf3cba" } } },
     "b107": { "name": "media.costume", "slots": { "size": 150, "picture": { "block": "b109" } } },
     "b111w": {
       "name": "sensors.when-turtle-clicked",
@@ -439,7 +472,7 @@
     },
     "b167": { "name": "turtle.pen-up", "next": "b168" },
     "b168": { "name": "turtle.set-xy", "slots": { "x": 120, "y": 0 }, "next": "b115" },
-    "b117": { "name": "media.image" },
+    "b117": { "name": "media.image", "slots": { "file": { "asset": "afc183cd6f297" } } },
     "b115": { "name": "media.costume", "slots": { "size": 150, "picture": { "block": "b117" } } },
     "b119w": {
       "name": "sensors.when-turtle-clicked",
@@ -496,7 +529,7 @@
     },
     "b197": { "name": "turtle.pen-up", "next": "b198" },
     "b198": { "name": "turtle.set-xy", "slots": { "x": 270, "y": 0 }, "next": "b201" },
-    "b203": { "name": "media.image" },
+    "b203": { "name": "media.image", "slots": { "file": { "asset": "ab3814e6d26ce" } } },
     "b201": { "name": "media.costume", "slots": { "size": 135, "picture": { "block": "b203" } } },
     "b205w": {
       "name": "sensors.when-turtle-clicked",

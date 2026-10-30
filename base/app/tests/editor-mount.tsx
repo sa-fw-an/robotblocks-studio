@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import type { Highlight } from '@rbs/engine';
-import type { BlockId, PlainValue, Project, SentMessage } from '@rbs/plugin-api';
+import type { BlockId, PlainValue, Project, ProjectAsset, SentMessage } from '@rbs/plugin-api';
 import appText from '../text/en.json' with { type: 'json' };
 import { listPalettes, makeEditorView, makeFindText } from '../src/index';
 import type { EditorViewStore, LanguageFiles } from '../src/index';
@@ -62,6 +62,11 @@ function placeElements(editor: BlockEditor): void {
   if (trashButton !== null) trashButton.getBoundingClientRect = () => DOMRect.fromRect(TRASH_RECT);
 }
 
+// Every project file reads as a few bytes, so a picture's file slot always has a thumbnail to show.
+function readToyAsset(asset: ProjectAsset): Promise<Uint8Array> {
+  return Promise.resolve(new TextEncoder().encode(asset.hash));
+}
+
 type ToyEditorParts = {
   world: ToyWorld;
   state: EditorState;
@@ -89,6 +94,7 @@ function makeToyEditor(parts: ToyEditorParts, chosenWords: LanguageFiles): Block
       reportProblems: () => undefined,
     }),
     userSettings: parts.userSettings,
+    readAsset: readToyAsset,
   };
   return makeBlockEditor(editorParts, parts.state);
 }

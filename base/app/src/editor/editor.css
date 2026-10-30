@@ -127,6 +127,32 @@
   unicode-bidi: plaintext;
 }
 
+/* A file slot shows an icon or a thumbnail beside its words. The icon is quiet, and so are the words
+   that say what an empty slot wants, so they read as a hint, not a value (08 §4.2). */
+.rbs-value-box span.rbs-file-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rbs-file-face .rbs-icon {
+  position: static;
+  flex: none;
+  width: var(--rbs-file-icon);
+  height: var(--rbs-file-icon);
+  color: var(--ui-muted);
+}
+
+.rbs-file-face.is-wanted {
+  color: var(--ui-muted);
+}
+
+.rbs-file-thumbnail {
+  flex: none;
+  border-radius: var(--rbs-radius-badge);
+  object-fit: contain;
+}
+
 /* Right to left, the workspace and the palette blocks are mirrored: shapes, places and slots (08 §4.3).
    Their words are flipped back, so they still read. The drag ghost mirrors itself in drag-ghost.tsx. */
 [dir='rtl'] .rbs-surface,
