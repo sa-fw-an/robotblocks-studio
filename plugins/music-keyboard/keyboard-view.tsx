@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
-import type { MusicTempoService } from '../music/services';
+import type { MusicPitchesService, MusicTempoService } from '../music/services';
 import type { ToolsService } from '../tools/services';
 import { ExtraKeys } from './extra-keys';
 import { KeyboardButtons, MidiButton } from './keyboard-buttons';
@@ -61,7 +61,8 @@ function computerKeyHandlers(hands: KeyHands, keys: readonly PianoKey[]) {
 function useSetupKeys(api: PluginApi, toolWindow: ToolProps['toolWindow']): ToolKey[] {
   const [setupKeys] = useState(() => {
     const tools = api.services.get<ToolsService>('tools');
-    return readKeys(tools.listSetup(api.program.read(), toolWindow.openedFrom));
+    const pitches = api.services.get<MusicPitchesService>('music.pitches');
+    return readKeys(tools.listSetup(api.program.read(), toolWindow.openedFrom), pitches);
   });
   return setupKeys;
 }
