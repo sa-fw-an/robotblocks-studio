@@ -79,7 +79,7 @@ export function paintBackdrop(frame: StageFrame, background: StageColor, grid: S
     paintRowGrid(context, edges, grid);
     return;
   }
-  // Both together is v3's "Cartesian/Polar" (v3 js/blocks/ExtrasBlocks.js).
+  // Both together is the "Cartesian/Polar" grid.
   if (grid === 'polar' || grid === 'cartesian-polar') paintPolar(context, edges);
   if (grid === 'cartesian' || grid === 'cartesian-polar') paintCartesian(context, edges);
 }

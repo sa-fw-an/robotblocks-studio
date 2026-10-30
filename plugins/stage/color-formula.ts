@@ -5,8 +5,8 @@ import type { StageColor } from './services';
 /** A screen colour with each channel a whole number from 0 to 255. */
 type RgbBytes = { red: number; green: number; blue: number };
 
-// The owner chose a formula over v3's Munsell table: hues keep v3's meaning, but every hue is bright
-// at shade 50 and equal steps look equal (OKLCH). We don't copy v3's table on purpose.
+// The owner chose a formula over a Munsell table: hues keep their usual meaning, but every hue is
+// bright at shade 50 and equal steps look equal (OKLCH).
 type HueAnchor = { hue: number; angle: number; lightness: number };
 
 // Each anchor gives an OKLCH hue angle and the lightness of the full colour at shade 50.
@@ -28,7 +28,7 @@ const HUE_ANCHORS: HueAnchor[] = [
 const COLOR_RANGE = 100;
 const FULL_COLOR_SHADE = 50;
 const FULL_TURN_DEGREES = 360;
-// Shade 50 of a grey (grey 0) is a middle grey, like v3's.
+// Shade 50 of a grey (grey 0) is a middle grey.
 const NEUTRAL_LIGHTNESS = 0.6;
 // A cap on chroma keeps the brightest hues from glaring next to the others.
 const HIGHEST_CHROMA = 0.22;
@@ -73,7 +73,7 @@ function middleLightness(hueLightness: number, grey: number): number {
   return between(NEUTRAL_LIGHTNESS, hueLightness, grey / COLOR_RANGE);
 }
 
-// Two straight pieces meeting at shade 50, so shade 50 is always the full colour, as in v3:
+// Two straight pieces meeting at shade 50, so shade 50 is always the full colour:
 // below it the colour darkens to black at 0, above it it lightens to white at 100.
 function shadeToLightness(shade: number, middle: number): number {
   if (shade <= FULL_COLOR_SHADE) return (shade / FULL_COLOR_SHADE) * middle;

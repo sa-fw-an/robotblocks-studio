@@ -4,7 +4,7 @@ import type { StageContext } from './paint-drawing';
 /** A point on the stage in stage units, not pixels: the origin is in the middle and y goes up (11 §5.2). */
 export type StagePoint = { x: number; y: number };
 
-/** A colour in v3's numbers, each 0 to 100: hue goes round the colour wheel, shade from black to white, grey from grey to full colour (11 §5.3). */
+/** A colour as three numbers, each 0 to 100: hue goes round the colour wheel, shade from black to white, grey from grey to full colour (11 §5.3). */
 export type StageColor = { hue: number; shade: number; grey: number };
 
 /** How a line is drawn. `translucency` is 0 (solid) to 100 (see-through). */
@@ -71,7 +71,7 @@ export type StageService = {
   edges(): StageEdges;
   /** Reads a value as a colour: a number is a hue, text like `#ff0000` is read, a colour value is kept. Undefined when it isn't one (04 §6.1). */
   readColor(value: Value): StageColor | undefined;
-  /** The screen colour of a colour, each of red, green and blue 0 to 255, like v3's red, green and blue blocks read. */
+  /** The screen colour of a colour, each of red, green and blue 0 to 255. */
   colorToRgb(color: StageColor): { red: number; green: number; blue: number };
 };
 
