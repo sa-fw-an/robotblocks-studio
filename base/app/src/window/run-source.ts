@@ -103,6 +103,10 @@ export function connectRun(parts: RunParts): RunSource {
   followStatus(parts, () => {
     update({ ...view, status: parts.engine.status() });
   });
+  // The old project's run must not sound or draw on the new one, so opening acts as Stop (09 §5).
+  parts.messages.on('program.opened', () => {
+    parts.engine.stop();
+  });
   function startWithSeed(): number {
     const seed = chooseSeed(parts.readProject());
     update({ ...view, seed });
