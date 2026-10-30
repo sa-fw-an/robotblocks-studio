@@ -192,3 +192,9 @@ export type SoundMicService = {
   /** Stops recording, lets go of the microphone, and gives back the clip. Undefined when nothing was recording. */
   stopRecording(): Promise<RecordedClip | undefined>;
 };
+
+/** The `sound.pitch` service: finds the pitch a sound file was recorded at, for the Sampler's tuner. */
+export type SoundPitchService = {
+  /** The file's main pitch in hertz, read from its loudest part. Undefined when it has no clear pitch; fails if it isn't a sound file. */
+  findPitch(bytes: Uint8Array): Promise<number | undefined>;
+};
