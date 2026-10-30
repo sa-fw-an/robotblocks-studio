@@ -11,7 +11,7 @@ test('each hertz block inside gives a slider, in order; other blocks give none',
   expect(frequencies).toEqual([440, 220]);
 });
 
-test('with no hertz blocks there is one slider at 392 Hz, as v3’s block holds', () => {
+test('with no hertz blocks there is one slider at 392 Hz', () => {
   expect(readSetupFrequencies([])).toEqual([392]);
 });
 

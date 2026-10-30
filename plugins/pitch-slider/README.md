@@ -1,7 +1,7 @@
 # pitch-slider plugin
 
 The Pitch Slider: sliders over a range of frequencies, heard as they move, kept as notes.
-Rewritten from v3's `widgets/pitchslider.js` and its `pitchslider` block (`blocks/WidgetBlocks.js`).
+Its block is `pitchslider`.
 
 ## Blocks
 
@@ -9,8 +9,8 @@ Rewritten from v3's `widgets/pitchslider.js` and its `pitchslider` block (`block
 |---|---|
 | Tools (`tools.tools`) | `pitch-slider` (Start, trigger `tool`): a click opens the Pitch Slider |
 
-The palette shows it holding hertz 392, as v3's does. Each `music.hertz` block inside gives one
-slider, as in v3, whose pitch slider reads only hertz blocks. Without one there is a single slider
+The palette shows it holding hertz 392. Each `music.hertz` block inside gives one
+slider; the tool reads only hertz blocks. Without one there is a single slider
 at 392 Hz.
 
 ## The tool
@@ -23,7 +23,7 @@ at 392 Hz.
   octave. **Reset** goes back to the starting frequency. Each plays one beat at the project's
   tempo (`music.tempo`), through the `sound` service.
 - **Save as action** writes an action named `slider` (`slider1`… when taken) holding a 1/8
-  `music.note` with a `music.hertz` for each slider, as v3 saves each slider, in one edit step.
+  `music.note` with a `music.hertz` for each slider, in one edit step.
 
 ## Needs
 

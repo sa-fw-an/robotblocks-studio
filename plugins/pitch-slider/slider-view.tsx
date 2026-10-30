@@ -6,7 +6,7 @@ import { readStartingFrequencies, saveFrequencies } from './slider-blocks';
 
 const ROW_STYLE: CSSProperties = { display: 'flex', flexWrap: 'wrap', gap: 16 };
 
-/** The Pitch Slider: a slider for each hertz block, to hear frequencies and save them as notes (v3 pitchslider.js). */
+/** The Pitch Slider: a slider for each hertz block, to hear frequencies and save them as notes. */
 export function SliderView({ api, toolWindow }: ToolProps): ReactNode {
   const [startingFrequencies] = useState(() => readStartingFrequencies(api, toolWindow.openedFrom));
   const [frequencies, setFrequencies] = useState(startingFrequencies);

@@ -5,7 +5,7 @@ import { SliderView } from './slider-view';
 export default definePlugin({
   blocks: [pitchSliderBlock],
   templates: [
-    // v3's pitch slider macro (WidgetBlocks.js `pitchslider`): hertz 392 inside.
+    // The palette's pitch slider: hertz 392 inside.
     {
       name: 'pitch-slider',
       palette: 'tools.tools',
