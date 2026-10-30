@@ -9,7 +9,7 @@ import { playerForBlock } from '../player';
 import { tuningForBlock } from '../pitch-for-blocks';
 import { invertPitch, stepPitch } from '../pitch-moves';
 
-// As in v3: outside a note it steps from sol 4; inside, from the last note played, mirrored back when an invert is around.
+// Outside a note it steps from sol 4; inside, from the last note played, mirrored back when an invert is around.
 function startingPitch(ctx: BlockCtx): PitchValue {
   const thread = ctx.memory(musicMemory);
   if (thread.building === null || thread.lastPitch === null) return FIRST_PITCH;

@@ -3,15 +3,15 @@ import type { Tuning } from './pitch-hertz';
 import { LETTERS, pitchNameToText, readPitchName } from './pitch-names';
 import { withinOctave } from './scales';
 
-// v3's staff: each line or space is 12.5 stage units, an octave 87.5, with C4 at 0 (v3 YSTAFFNOTEHEIGHT).
+// The staff: each line or space is 12.5 stage units, an octave 87.5, with C4 at 0.
 const STAFF_STEP_HEIGHT = 12.5;
 const STAFF_OCTAVE_HEIGHT = 87.5;
 const STAFF_OCTAVE = 4;
-// v3 spreads the 12 pitch classes over its 0–100 colours, and the octaves over its shades (v3 getPitchInfo).
+// The 12 pitch classes spread over the 0–100 colours, and the octaves over its shades.
 const COLOR_PER_SEMITONE = 8.33;
 const SHADE_PER_OCTAVE = 12.5;
 
-/** What the `pitch-as` block can give that v3's pitch converter gives too, besides the full name, hertz and pitch number. */
+/** What the `pitch-as` block can give, besides the full name, hertz and pitch number. */
 export const PITCH_FACTS = [
   'alphabet',
   'letter-class',
@@ -37,7 +37,7 @@ function scaleDegree(semitone: number, tuning: Tuning): { degree: number; sharp:
   return { degree: index + 1, sharp: tuning.scale.offsets[index] === fromTonic ? '' : '♯' };
 }
 
-/** One fact about a pitch, given as v3's pitch converter gives it. Undefined for a name that isn't one of `PITCH_FACTS`. */
+/** One fact about a pitch, given as a pitch converter gives it. Undefined for a name that isn't one of `PITCH_FACTS`. */
 export function pitchFact(
   fact: string,
   semitone: number,

@@ -7,7 +7,7 @@ export default defineBlock({
   palette: 'pitch',
   shape: 'value',
   gives: 'music.pitch',
-  // Inside a note it is that note's first pitch once one is added: v3 draws a note's drawing as the note plays.
+  // Inside a note it is that note's first pitch once one is added, since a note's drawing happens as the note plays.
   // An on-every-beat helper reads its owner's notes.
   run(ctx) {
     const thread = playedNotesMemory(ctx);

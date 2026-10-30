@@ -16,7 +16,7 @@ const ACTIONS = {
 // At 90 quarter notes a minute, one 1/4 beat lasts 2/3 of a second.
 const BEAT_SECONDS = 2 / 3;
 
-// v3 queues these actions on the note's own turtle, so they run inside the thread, not as new threads.
+// These actions run on the note's own turtle, so they run inside the thread, not as new threads.
 function startTimesOf(world: ReturnType<typeof makeFakeWorld>, top: string): number[] {
   expect(world.started).toEqual([]);
   return world.ran.filter((ran) => ran.top === top).map((ran) => ran.runTime);
@@ -26,7 +26,7 @@ function playQuarters(world: ReturnType<typeof makeFakeWorld>, count: number) {
   for (let played = 0; played < count; played++) runBlock(note, world, { value: '1/4' });
 }
 
-test('on strong beat starts the action when a note starts on that beat of the bar, as in v3', () => {
+test('on strong beat starts the action when a note starts on that beat of the bar', () => {
   const world = makeFakeWorld({ stacks: ACTIONS });
   runBlock(setMeter, world, { beats: 3, value: '1/4' });
   runBlock(onStrongBeat, world, { beat: 2, action: 'Boom' });
@@ -36,7 +36,7 @@ test('on strong beat starts the action when a note starts on that beat of the ba
   expect(startTimesOf(world, 'strong')).toEqual([BEAT_SECONDS, 4 * BEAT_SECONDS]);
 });
 
-test('a long note over a strong beat starts nothing, as v3 checks only where notes start', () => {
+test('a long note over a strong beat starts nothing, as beats are checked only where notes start', () => {
   const world = makeFakeWorld({ stacks: ACTIONS });
   runBlock(onStrongBeat, world, { beat: 2, action: 'Boom' });
 
@@ -56,7 +56,7 @@ test('on weak beat starts the action at every note start after beat 1 but not on
   expect(startTimesOf(world, 'weak')).toEqual([BEAT_SECONDS, 3 * BEAT_SECONDS]);
 });
 
-test('a note starting halfway through beat 1 is a weak beat, as v3 counts beats in fractions', () => {
+test('a note starting halfway through beat 1 is a weak beat, as beats count in fractions', () => {
   const world = makeFakeWorld({ stacks: ACTIONS });
   runBlock(onWeakBeat, world, { action: 'Tick' });
 
@@ -66,7 +66,7 @@ test('a note starting halfway through beat 1 is a weak beat, as v3 counts beats 
   expect(startTimesOf(world, 'weak')).toEqual([BEAT_SECONDS / 2]);
 });
 
-test('set meter 4/4 makes beats 1 and 3 strong until on strong beat runs, as in v3', () => {
+test('set meter 4/4 makes beats 1 and 3 strong until on strong beat runs', () => {
   const world = makeFakeWorld({ stacks: ACTIONS });
   runBlock(setMeter, world, { beats: 4, value: '1/4' });
   runBlock(onWeakBeat, world, { action: 'Tick' });
@@ -76,7 +76,7 @@ test('set meter 4/4 makes beats 1 and 3 strong until on strong beat runs, as in 
   expect(startTimesOf(world, 'weak')).toEqual([BEAT_SECONDS, 3 * BEAT_SECONDS]);
 });
 
-// v3 had no strong beats for 9/8 or 12/8, so their main beats counted as weak.
+// 9/8 and 12/8 are compound, so their main beats are strong.
 test.each([
   { beats: 6, strong: [1, 4] },
   { beats: 9, strong: [1, 4, 7] },
@@ -95,7 +95,7 @@ test.each([
   expect(startedOn).toEqual(weakBeats);
 });
 
-test('a strong beat past the end of the bar starts every so many beats, as v3 factor beats do', () => {
+test('a strong beat past the end of the bar starts every so many beats', () => {
   const world = makeFakeWorld({ stacks: ACTIONS });
   runBlock(setMeter, world, { beats: 2, value: '1/4' });
   runBlock(onStrongBeat, world, { beat: 3, action: 'Boom' });
@@ -117,7 +117,7 @@ test('strong and weak beats count after the pickup, and the pickup has neither',
   expect(startTimesOf(world, 'weak')).toEqual([2 * BEAT_SECONDS]);
 });
 
-test('a second on weak beat replaces the first, as v3 keeps one weak beat action', () => {
+test('a second on weak beat replaces the first, as there is one weak beat action', () => {
   const world = makeFakeWorld({ stacks: ACTIONS });
   runBlock(onWeakBeat, world, { action: 'Boom' });
   runBlock(onWeakBeat, world, { action: 'Tick' });

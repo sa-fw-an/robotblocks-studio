@@ -8,7 +8,7 @@ export default defineBlock({
   palette: 'meter',
   shape: 'value',
   gives: 'text',
-  // Written as v3 writes it: beats in a bar, a colon, then beats in a whole note, so 3/4 is 3:4 and 6/8 is 6:8.
+  // Written as beats in a bar, a colon, then beats in a whole note, so 3/4 is 3:4 and 6/8 is 6:8.
   run(ctx) {
     const { beatsPerBar, beatValue } = meterOf(settingsOf(ctx), ctx.memory(musicMemory));
     return `${String(beatsPerBar)}:${String(beatValue.bottom / beatValue.top)}`;

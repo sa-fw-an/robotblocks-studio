@@ -33,7 +33,7 @@ function readInside(holder: BlockDefinition, valueBlock: BlockDefinition, length
   return inside;
 }
 
-test('neighbour plays each note as one note with three parts, as v3 does: the note, a step away, the note', () => {
+test('neighbour plays each note as one note with three parts: the note, a step away, the note', () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: SOL_4 }])],
   });
@@ -51,7 +51,7 @@ test('neighbour plays each note as one note with three parts, as v3 does: the no
   expect(world.sound.notes[1]?.hz).toBeCloseTo(440);
 });
 
-test('the neighbour parts are made longer by a dot around them, as v3 scales them by the dot', () => {
+test('the neighbour parts are made longer by a dot around them', () => {
   const world = makeFakeWorld({
     mouths: [
       mouthOf([dot, { dots: 1 }]),
@@ -65,7 +65,7 @@ test('the neighbour parts are made longer by a dot around them, as v3 scales the
   expect(world.sound.notes[1]?.at).toBeCloseTo(SIXTEENTH_SECONDS * 1.5);
 });
 
-test('semitone neighbour visits the pitch a semitone away, like v3 semitone neighbor', () => {
+test('semitone neighbour visits the pitch a semitone away', () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: SOL_4 }])],
   });
@@ -112,21 +112,21 @@ test('glide slides each note in from the first pitch of the note before it', () 
   expect(second?.glide).toEqual({ fromHz: first?.hz, seconds: SIXTEENTH_SECONDS });
 });
 
-test('staccato factor gives 1 over the staccato length, as v3 does: 32 for 1/32, and 0 outside', () => {
+test('staccato factor gives 1 over the staccato length: 32 for 1/32, and 0 outside', () => {
   expect(readInside(staccato, staccatoFactor, '1/32')).toEqual(makeFraction(32, 1));
   expect(runBlock(staccatoFactor, makeFakeWorld())).toBe(0);
 });
 
-test('slur factor gives 1 over the slur length, as v3 does: 16 for 1/16, and 0 outside', () => {
+test('slur factor gives 1 over the slur length: 16 for 1/16, and 0 outside', () => {
   expect(readInside(slur, slurFactor, '1/16')).toEqual(makeFraction(16, 1));
   expect(runBlock(slurFactor, makeFakeWorld())).toBe(0);
 });
 
-test('inside a slur, staccato factor is minus the slur factor, as on the one v3 list', () => {
+test('inside a slur, staccato factor is minus the slur factor, as both share one list', () => {
   expect(readInside(slur, staccatoFactor, '1/16')).toEqual(makeFraction(-16, 1));
 });
 
-test('the innermost of staccato and slur decides, as in v3: a slur inside a staccato slurs', () => {
+test('the innermost of staccato and slur decides: a slur inside a staccato slurs', () => {
   const world = makeFakeWorld({
     mouths: [
       mouthOf([slur, { length: '1/16' }]),

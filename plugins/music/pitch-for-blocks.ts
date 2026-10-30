@@ -36,7 +36,7 @@ export function solfegePitch(semitone: number, tuning: Tuning): PitchValue {
 const NATURAL_KEY = { tonic: 'C', mode: 'major' };
 const NATURAL_SCALE = { tonic: 0, offsets: modeOffsets('major') };
 
-/** The pitch a pitch number names: semitones from C4, or from the pitch `set-pitch-number-offset` chose. Spelled with flats in every key, as v3's numberToPitch does. */
+/** The pitch a pitch number names: semitones from C4, or from the pitch `set-pitch-number-offset` chose. Spelled with flats in every key. */
 export function pitchOfNumber(ctx: BlockCtx, pitchNumber: number): PitchValue {
   const semitone = ctx.memory(musicMemory).pitchNumberZero + pitchNumber;
   const tuning = tuningForBlock(ctx);
@@ -61,7 +61,7 @@ function lastSemitone(ctx: BlockCtx, tuning: Tuning): number {
   return semitoneOf(last, tuning) ?? 0;
 }
 
-/** The music memory whose notes this thread reads: an on-every-beat helper reads its owner's, as in v3. */
+/** The music memory whose notes this thread reads: an on-every-beat helper reads its owner's. */
 export function playedNotesMemory(ctx: BlockCtx): MusicThreadMemory {
   const owner = ctx.sharedMemory(musicMemory).beatHelperOwners[String(ctx.thread.id)];
   const ownerMemory = owner === undefined ? undefined : ctx.memoryOf(owner, musicMemory);

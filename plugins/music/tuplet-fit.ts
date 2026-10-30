@@ -46,7 +46,7 @@ function fitNote(
   return fitted;
 }
 
-/** Fits the notes a `tuplet` collected into `total` whole notes from `startPlace`, each keeping its share, as v3's tuplet does. */
+/** Fits the notes a `tuplet` collected into `total` whole notes from `startPlace`, each keeping its share. */
 export function fitTuplet(
   player: Player,
   notes: readonly PlannedNote[],

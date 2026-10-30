@@ -5,7 +5,7 @@ export default defineBlock({
   palette: 'rhythm',
   shape: 'command',
   belongsInside: ['music.note'],
-  // It adds nothing, so a note with only a rest is silent for its length. As in v3, outside a note it does nothing and takes no time.
+  // It adds nothing, so a note with only a rest is silent for its length. Outside a note it does nothing and takes no time.
   run() {
     return undefined;
   },

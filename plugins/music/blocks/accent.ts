@@ -19,7 +19,7 @@ export default defineBlock({
     },
   },
   mouths: ['do'],
-  // v3's "set relative volume": the notes inside, on every instrument and drum, are `change` percent louder (softer below 0), kept to 100.
+  // The notes inside, on every instrument and drum, are `change` percent louder (softer below 0), kept to 100.
   *run(ctx, { change }) {
     const scaled = (volume: number) =>
       Math.min((volume * (WHOLE_PERCENT + change)) / WHOLE_PERCENT, LOUDEST);

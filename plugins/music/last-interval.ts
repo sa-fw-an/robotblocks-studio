@@ -17,7 +17,7 @@ function letterSteps(pitch: PitchValue, tuning: Tuning): number {
   return letterSteps(letter, tuning);
 }
 
-/** The interval v3 measures: from the first to the second pitch of the last note played, or of the note being built before any note has played. */
+/** The interval the interval blocks measure: from the first to the second pitch of the last note played, or of the note being built before any note has played. */
 export function lastInterval(ctx: BlockCtx): { letterSteps: number; semitones: number } {
   const thread = playedNotesMemory(ctx);
   const pitches =

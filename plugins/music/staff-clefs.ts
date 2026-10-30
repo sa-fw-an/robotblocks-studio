@@ -1,5 +1,5 @@
-// v3's clef shapes from its staff pictures (v3 js/artwork.js TREBLE, ALTO, BASS), AGPL like us.
-// Turned to stage units with y up and x from the left edge; C4 sits at y 0, as on v3's stage.
+// The clef shapes as outlines.
+// Turned to stage units with y up and x from the left edge; C4 sits at y 0.
 
 /** The treble clef, curling round G4. */
 export const TREBLE_CLEF = [

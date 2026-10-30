@@ -14,7 +14,7 @@ export function silenced(built: NoteBeingBuilt): NoteBeingBuilt {
   return { ...built, pitches: [], drums: [], neighbours: [], arpeggio: [] };
 }
 
-// v3 runs each block inside an arpeggio once per chord note, so a note with no pitch, like a rest, repeats too.
+// Each block inside an arpeggio runs once per chord note, so a note with no pitch, like a rest, repeats too.
 /** Inside `arpeggio`, a note plays once for each chord note, each time with that chord note's pitches. */
 export function arpeggioParts(thread: MusicThreadMemory, built: NoteBeingBuilt): NoteBeingBuilt[] {
   if (thread.arpeggio.length === 0) return [built];

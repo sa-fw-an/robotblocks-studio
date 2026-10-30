@@ -4,7 +4,7 @@ import type { PitchValue } from './pitch-names';
 import { SEMITONES_PER_OCTAVE, tonicStep, withinOctave } from './scales';
 import type { Key, Scale } from './scales';
 
-// With movable do, the tonic of each church mode takes its own syllable: la in minor, re in dorian (v3 MOVABLE_TONIC_DEGREE).
+// With movable do, the tonic of each church mode takes its own syllable: la in minor, re in dorian.
 const TONIC_SYLLABLE: Record<string, number> = {
   dorian: 1,
   phrygian: 2,
@@ -14,7 +14,7 @@ const TONIC_SYLLABLE: Record<string, number> = {
   aeolian: 5,
   locrian: 6,
 };
-// v3 sets a do from F♯ to B an octave down, "since going down is closer than going up" (v3 getNoteFromSolfege).
+// A do from F♯ to B is set an octave down, "since going down is closer than going up".
 const HIGHEST_DO_IN_OCTAVE = 5;
 const NOTES_IN_SOLFEGE = 7;
 

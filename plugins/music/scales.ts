@@ -5,7 +5,7 @@ export type Key = { tonic: string; mode: string };
 
 export const SEMITONES_PER_OCTAVE = 12;
 
-// The keys v3's key lists name, C♭ and the minor keys G♯, D♯ and A♯ too (v3 SHARPPREFERENCE, FLATPREFERENCE).
+// The keys people can pick, C♭ and the minor keys G♯, D♯ and A♯ too.
 export const KEY_NAMES = [
   'C',
   'C#',
@@ -53,14 +53,14 @@ function isInScale(semitone: number, scale: Scale): boolean {
   return scale.offsets.includes(withinOctave(semitone - scale.tonic));
 }
 
-// v3 counts a move from a pitch outside the scale to the scale note next to it as one step (v3 getStepSizeUp).
+// A move from a pitch outside the scale to the scale note next to it counts as one step.
 function nextScaleNote(semitone: number, scale: Scale, direction: number): number {
   let next = semitone + direction;
   while (!isInScale(next, scale)) next += direction;
   return next;
 }
 
-/** Moves a pitch (in semitones from C0) by steps of the scale, as v3's scalar step does: from outside the scale, the first step lands on the scale. */
+/** Moves a pitch (in semitones from C0) by steps of the scale: from outside the scale, the first step lands on the scale. */
 export function stepAlongScale(semitone: number, scale: Scale, steps: number): number {
   const direction = Math.sign(steps);
   let moved = semitone;
@@ -68,7 +68,7 @@ export function stepAlongScale(semitone: number, scale: Scale, steps: number): n
   return moved;
 }
 
-/** Moves a pitch by an interval of scale steps, as v3's scalar interval does: from outside the scale, by the steps from the scale note it reaches first going that way. */
+/** Moves a pitch by an interval of scale steps: from outside the scale, by the steps from the scale note it reaches first going that way. */
 export function intervalInScale(semitone: number, scale: Scale, steps: number): number {
   const direction = Math.sign(steps);
   let anchor = semitone;
@@ -76,10 +76,10 @@ export function intervalInScale(semitone: number, scale: Scale, steps: number): 
   return semitone + stepAlongScale(anchor, scale, steps) - anchor;
 }
 
-// v3 caps the walk at 100 steps (v3 scalarDistance).
+// The walk stops at 100 steps.
 const MOST_STEPS_COUNTED = 100;
 
-/** How many scale steps it is from one pitch up to another, less than 0 going down, as v3 counts them: walking up from the lower one, a step that passes the higher one counts. */
+/** How many scale steps it is from one pitch up to another, less than 0 going down: walking up from the lower one, a step that passes the higher one counts. */
 export function scaleStepsBetween(from: number, to: number, scale: Scale): number {
   if (from === to) return 0;
   const [lower, higher] = from < to ? [from, to] : [to, from];

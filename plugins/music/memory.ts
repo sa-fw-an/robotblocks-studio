@@ -18,21 +18,21 @@ type SoundingPitch = { hz: number; text: string };
 /** What the pitch, drum and other blocks inside a `note` add to it. `neighbours` are for `neighbour` (11 §5.5). */
 export type NoteBeingBuilt = {
   value: Fraction;
-  // The value before swing changed it, which `note-value` gives, as in v3.
+  // The value before swing changed it, which `note-value` gives.
   beforeSwing: Fraction;
   pitches: SoundingPitch[];
   drums: string[];
   neighbours: SoundingPitch[];
   // Inside `arpeggio`, the pitches for each note of the chord, played one after another.
   arpeggio: NoteBeingBuilt[];
-  // The first pitch added, which becomes the thread's last pitch when the note plays, as in v3.
+  // The first pitch added, which becomes the thread's last pitch when the note plays.
   firstPitch: PitchValue | null;
   // Every named pitch it plays, intervals too, in order, which `interval-number` and `current-interval` measure.
   namedPitches: PitchValue[];
 };
 
 /** An action to start at a run time while a note plays (11 §5.5). "On every beat" starts it as a helper thread;
- * the note, strong beat and weak beat hooks run it inside this thread, on this turtle, as v3 queues it. */
+ * the note, strong beat and weak beat hooks run it inside this thread, on this turtle. */
 export type HelperStart = { time: number; stack: string; isInThread: boolean };
 
 /** How a note slides into its pitch inside a `glide`: each pitch starts at `fromRatio` times its own hertz. */
@@ -51,7 +51,7 @@ export type PlannedNote = {
   instrument: string;
   // The volume the pitches play at; each drum plays at its own in `drumVolumes`.
   volume: number;
-  // Inside a crescendo, the volume the pitches swell to by the note's end, as in v3; null outside one.
+  // Inside a crescendo, the volume the pitches swell to by the note's end; null outside one.
   endVolume: number | null;
   drumVolumes: Readonly<Record<string, number>>;
   pan: number;
@@ -113,27 +113,27 @@ export type MusicThreadMemory = {
   key: Key | null;
   movableDo: boolean | null;
   instrument: string | null;
-  // From `set-default-instrument`: under any `set-instrument`, like the bottom of v3's instrument list.
+  // From `set-default-instrument`: under any `set-instrument`, like the bottom of the instrument list.
   defaultInstrument: string | null;
   volume: number;
   crescendo: number;
-  // Inside `accent`, which sheet music marks on each note, as v3 marks its "set relative volume".
+  // Inside `accent`, which sheet music marks on each note.
   isAccented: boolean;
   vibrato: { intensity: number; rate: Fraction } | null;
-  // From `staccato` or `slur`, whichever is innermost, as in v3, which keeps both on one list.
+  // From `staccato` or `slur`, whichever is innermost; both are kept on one list.
   articulation: Articulation | null;
   // Dots, tuplets and `multiply-note-value` multiply every note value inside them.
   lengthFactor: Fraction;
-  // The dots around this point, counted together, as v3 does.
+  // The dots around this point, counted together.
   dotCount: number;
   // Scale steps each added pitch is also played at, from `scalar-interval`.
   intervals: number[];
   building: NoteBeingBuilt | null;
-  // The first pitch of the last note played, and of the note before it (v3 lastNotePlayed, previousNotePlayed).
+  // The first pitch of the last note played, and of the note before it.
   lastPitch: PitchValue | null;
-  // The named pitches of the last note played that had any (v3 noteStatus).
+  // The named pitches of the last note played that had any.
   lastNotePitches: PitchValue[];
-  // The value of the last note this thread played, after swing and tie, which `note-value` gives outside a note, as in v3.
+  // The value of the last note this thread played, after swing and tie, which `note-value` gives outside a note.
   lastNoteValue: Fraction | null;
   // From the drums plugin's `set-drum`: every pitch plays this drum instead (11 §5.6).
   drumForPitches: string | null;
@@ -141,7 +141,7 @@ export type MusicThreadMemory = {
   drumVolumes: Record<string, number>;
   // From `set-instrument-volume`: an instrument named here plays at this volume, not the note's.
   instrumentVolumes: Record<string, number>;
-  // The instruments of the `set-instrument` blocks around this point and of `set-instrument-volume`, as v3's list.
+  // The instruments of the `set-instrument` blocks around this point and of `set-instrument-volume`, as one list.
   instrumentsInUse: string[];
   // From `set-pan`: -100 is all the way left, 0 the middle, 100 all the way right.
   pan: number;
@@ -166,9 +166,9 @@ export type MusicThreadMemory = {
   modes: Record<string, number[]>;
   // While `define-mode` runs its mouth, the pitches inside are collected here instead of played.
   definingMode: number[] | null;
-  // Octaves added to every pitch from `set-octave` on, after its other changes, like v3's register.
+  // Octaves added to every pitch from `set-octave` on, after its other changes.
   octaveShift: number;
-  // The pitch changes of the Holders around this point, outermost first. The innermost changes a pitch first, as in v3.
+  // The pitch changes of the Holders around this point, outermost first. The innermost changes a pitch first.
   pitchChanges: PitchChange[];
   // Each pitch also plays this many semitones away, from `semitone-interval`.
   semitoneIntervals: number[];
@@ -189,9 +189,9 @@ const LOUDEST_MASTER_VOLUME = 100;
 type MusicSharedMemory = {
   // A list of changes, so every thread that follows it gets a change at once (07 §7).
   masterTempo: { at: number; bpm: number }[];
-  // The last `set-master-volume`, which the `volume` block gives, as v3's master volume block does.
+  // The last `set-master-volume`, which the `volume` block gives.
   masterVolume: number;
-  // The thread each `on-every-beat` helper reads the notes of, by the helper's thread id, as v3's companion turtle.
+  // The thread each `on-every-beat` helper reads the notes of, by the helper's thread id.
   beatHelperOwners: Record<string, ThreadId>;
 };
 
@@ -258,7 +258,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     'modes',
     'pitchNumberZero',
   ],
-  // Like v3's status widget: where each thread is in the music, and how it sounds (11 §6.1).
+  // For the status tool: where each thread is in the music, and how it sounds (11 §6.1).
   showInStatus: ['tempo', 'meter', 'key', 'instrument', 'volume', 'wholeNotesPlayed', 'lastPitch'],
 };
 
