@@ -1,14 +1,15 @@
 import type { BlockCtx, SlotDefinition } from '@rbs/plugin-api';
 
-/** One note of a chord: scale steps above the root, then semitones above that, as in v3. */
-export type ChordNote = { steps: number; semitones: number };
+/** One note of a chord: scale steps above the root, then semitones above that, as in v3, and the letters those semitones span. */
+export type ChordNote = { steps: number; semitones: number; letters: number };
 
 function scalar(...steps: number[]): ChordNote[] {
-  return steps.map((step) => ({ steps: step, semitones: 0 }));
+  return steps.map((step) => ({ steps: step, semitones: 0, letters: 0 }));
 }
 
-function semitone(...semitones: number[]): ChordNote[] {
-  return semitones.map((semitones) => ({ steps: 0, semitones }));
+// Each note as letters and semitones above the root, so a minor third above C is E♭ (2 letters, 3 semitones), not D♯.
+function semitone(...notes: (readonly [number, number])[]): ChordNote[] {
+  return notes.map(([letters, semitones]) => ({ steps: 0, semitones, letters }));
 }
 
 // The notes of each chord, used by `chord` and `arpeggio` (v3 musicutils-constants.js CHORDNAMES, musicutils-modecore.js CHORDVALUES).
@@ -23,18 +24,18 @@ const CHORD_NOTES: Record<string, readonly ChordNote[]> = {
   'seventh-third-inversion': scalar(-1, 0, 2, 4),
   'ninth-root': scalar(0, 2, 4, 6, 8),
   'thirteenth-root': scalar(0, 2, 4, 6, 12),
-  major: semitone(0, 4, 7),
-  minor: semitone(0, 3, 7),
-  augmented: semitone(0, 4, 8),
-  diminished: semitone(0, 3, 6),
-  'suspended-second': semitone(0, 2, 7),
-  'suspended-fourth': semitone(0, 5, 7),
-  'major-seventh': semitone(0, 4, 7, 11),
-  'minor-seventh': semitone(0, 3, 7, 10),
-  'dominant-seventh': semitone(0, 4, 7, 10),
-  'minor-major-seventh': semitone(0, 3, 7, 11),
-  'diminished-seventh': semitone(0, 3, 6, 9),
-  'half-diminished-seventh': semitone(0, 3, 6, 10),
+  major: semitone([0, 0], [2, 4], [4, 7]),
+  minor: semitone([0, 0], [2, 3], [4, 7]),
+  augmented: semitone([0, 0], [2, 4], [4, 8]),
+  diminished: semitone([0, 0], [2, 3], [4, 6]),
+  'suspended-second': semitone([0, 0], [1, 2], [4, 7]),
+  'suspended-fourth': semitone([0, 0], [3, 5], [4, 7]),
+  'major-seventh': semitone([0, 0], [2, 4], [4, 7], [6, 11]),
+  'minor-seventh': semitone([0, 0], [2, 3], [4, 7], [6, 10]),
+  'dominant-seventh': semitone([0, 0], [2, 4], [4, 7], [6, 10]),
+  'minor-major-seventh': semitone([0, 0], [2, 3], [4, 7], [6, 11]),
+  'diminished-seventh': semitone([0, 0], [2, 3], [4, 6], [6, 9]),
+  'half-diminished-seventh': semitone([0, 0], [2, 3], [4, 6], [6, 10]),
 };
 
 export const CHORD_SLOT = {
