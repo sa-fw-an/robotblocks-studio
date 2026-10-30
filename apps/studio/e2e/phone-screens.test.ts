@@ -19,6 +19,8 @@ const PAGE_TOP_MOST_PX = 160;
 const SHORT_BAR_MOST_PX = 46;
 // The side padding of a dialog that fills a phone's screen.
 const DIALOG_GUTTER_PX = 16;
+// The toolbar's title keeps this gap from the screen's edge.
+const EDGE_GAP_PX = 8;
 // The dialogs Settings › Project opens; each fills a phone's screen (09 §4).
 const PROJECT_DIALOGS = [
   { action: 'Examples…', title: 'Examples' },
@@ -74,6 +76,7 @@ for (const phone of [...PHONES, SIDEWAYS]) {
       await openStudio(page);
 
       expect(await overlappingToolbarParts(page)).toEqual([]);
+      expect((await roundedBox(page.locator('.rbs-title'))).x).toBeGreaterThanOrEqual(EDGE_GAP_PX);
       expect(await smallControls(page)).toEqual([]);
     });
 

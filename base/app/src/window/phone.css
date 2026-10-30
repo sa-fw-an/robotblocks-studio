@@ -3,7 +3,7 @@
 /* The run controls get their own row, so they stay visible on every tab. */
 .rbs-window[data-phone-view] .rbs-toolbar {
   flex-wrap: wrap;
-  padding-inline: 0.25rem;
+  padding-inline: 0.5rem;
 }
 
 .rbs-window[data-phone-view] .rbs-toolbar-start {
