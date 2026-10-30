@@ -3,7 +3,7 @@ import { hertzOf, pitchFromSemitone, semitoneFromHertz, semitoneOf } from '../pi
 import type { Tuning } from '../pitch-hertz';
 import { pitchToText, readPitchName, readPitchText, writePitchName } from '../pitch-names';
 import { stepPitch } from '../pitch-moves';
-import { intervalInScale, scaleStepsBetween, stepAlongScale } from '../scales';
+import { intervalInScale, scaleStepsBetween, stepAlongScale, tonicStep } from '../scales';
 import { EQUAL_TEMPERAMENT } from '../temperaments';
 
 const MAJOR_SCALE = [0, 2, 4, 5, 7, 9, 11];
@@ -126,6 +126,24 @@ test('with movable do, do is the tonic, set an octave down from F♯ to B as v3 
   expect(semitoneOf({ name: 'do', octave: 4 }, dMajor)).toBe(50);
   expect(semitoneOf({ name: 'do', octave: 4 }, G_MAJOR)).toBe(48);
   expect(semitoneOf({ name: 'G', octave: 4 }, movable)).toBe(55);
+});
+
+// v3 put E phrygian's and F lydian's syllables an octave above C major's, though they share its notes.
+test.each([
+  { tonic: 'D', mode: 'dorian', name: 're', offsets: [0, 2, 3, 5, 7, 9, 10], semitone: 50 },
+  { tonic: 'E', mode: 'phrygian', name: 'mi', offsets: [0, 1, 3, 5, 7, 8, 10], semitone: 52 },
+  { tonic: 'F', mode: 'lydian', name: 'fa', offsets: [0, 2, 4, 6, 7, 9, 11], semitone: 53 },
+  { tonic: 'G', mode: 'mixolydian', name: 'sol', offsets: [0, 2, 4, 5, 7, 9, 10], semitone: 55 },
+  { tonic: 'B', mode: 'locrian', name: 'ti', offsets: [0, 1, 3, 5, 6, 8, 10], semitone: 59 },
+])('with movable do, $tonic $mode names its tonic $name 4, as C major does', (mode) => {
+  const tuning = {
+    ...C_MAJOR,
+    key: { tonic: mode.tonic, mode: mode.mode },
+    scale: { tonic: tonicStep(mode), offsets: mode.offsets },
+    isMovableDo: true,
+  };
+  expect(semitoneOf({ name: mode.name, octave: 4 }, tuning)).toBe(mode.semitone);
+  expect(semitoneOf({ name: 'do', octave: 4 }, tuning)).toBe(48);
 });
 
 test('with movable do in A minor, la is the tonic A and do is C, as v3 makes minor la-based', () => {
