@@ -369,6 +369,7 @@
   "editor": {
     "palettes": "Palettes",
     "search": "Search blocks",
+    "clearSearch": "Clear the search",
     "searchResults": "Search results",
     "expandAll": "Expand all",
     "collapseAll": "Collapse all",

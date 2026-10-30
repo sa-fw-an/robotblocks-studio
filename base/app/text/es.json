@@ -441,6 +441,7 @@
   "editor": {
     "palettes": "Paletas",
     "search": "Buscar bloques",
+    "clearSearch": "Borrar la búsqueda",
     "searchResults": "Resultados de la búsqueda",
     "expandAll": "Expandir todo",
     "collapseAll": "Contraer todo",

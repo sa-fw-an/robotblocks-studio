@@ -441,6 +441,7 @@
   "editor": {
     "palettes": "اللوحات",
     "search": "ابحث عن كتل",
+    "clearSearch": "مسح البحث",
     "searchResults": "نتائج البحث",
     "expandAll": "توسيع الكل",
     "collapseAll": "طي الكل",
