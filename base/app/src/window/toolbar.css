@@ -145,6 +145,32 @@
   visibility: visible;
 }
 
+/* Buttons in a header sit at its end, so their tips hang toward the inside; a dialog's or card's edge
+   would cut a centred tip off. */
+:is(
+    .rbs-dialog-header,
+    .rbs-settings-header,
+    .rbs-settings-page-header,
+    .rbs-tool-header,
+    .rbs-stage-header
+  )
+  .rbs-icon-button[data-tip]::after {
+  inset-inline-end: 0;
+  transform-origin: 100% 0;
+}
+
+[dir='rtl']
+  :is(
+    .rbs-dialog-header,
+    .rbs-settings-header,
+    .rbs-settings-page-header,
+    .rbs-tool-header,
+    .rbs-stage-header
+  )
+  .rbs-icon-button[data-tip]::after {
+  transform-origin: 0 0;
+}
+
 /* The run controls are one tray of square buttons: Play in the accent colour, then quiet Stop, Pause, Step and
    the speed. The welcome tour shows the very same buttons (09 §5, §11.3). */
 .rbs-run {
