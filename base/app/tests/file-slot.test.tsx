@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, screen } from '@testing-library/react';
+import { cleanup, screen, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import type { ProjectAsset, ProjectBlock } from '@rbs/plugin-api';
 import { makeToyProject } from './editor-test-base';
@@ -55,6 +55,15 @@ test('an empty file slot of any kind shows the file icon and "Choose a file"', a
 
   const slot = screen.getByRole('button', { name: 'file: Choose a file' });
   expect(iconIn(slot)).toBe('rbs-icon-file');
+});
+
+test("a picture slot shows a thumbnail of the chosen picture, and says the picture's name", async () => {
+  await mountBlock({ name: 'toy.picture', slots: { file: { asset: 'a1' } } });
+
+  const slot = screen.getByRole('button', { name: 'file: cat.png' });
+  // The thumbnail is a picture only, hidden from screen readers: the slot's name says the file.
+  const thumbnail = await within(slot).findByRole('presentation', { hidden: true });
+  expect(thumbnail.getAttribute('src')).toMatch(/^blob:/);
 });
 
 test("a sound slot shows the speaker icon and the sound's name, cut short", async () => {

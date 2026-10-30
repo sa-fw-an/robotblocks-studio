@@ -20,6 +20,7 @@ import { failureWords } from './run-feedback';
 import { useHiddenFailures } from './hidden-problem';
 import { findSpotPoint } from './spot-targets';
 import { SlotPicker } from './slot-picker';
+import { ThumbnailsContext } from './thumbnails';
 import { findDrawnArea, StackView } from './stack-view';
 import type { Size, WorkspaceStatus } from './stack-view';
 import type { BlockBox, StackLayout } from './layout-types';
@@ -268,8 +269,7 @@ function WorkspaceOverlays({ editor }: { editor: BlockEditor }) {
   );
 }
 
-/** The workspace: every stack of the project, redrawn after every change. Mount it in the `workspace` space (08 §7, 09 §3). */
-export function Workspace({ editor }: { editor: BlockEditor }) {
+function WorkspaceArea({ editor }: { editor: BlockEditor }) {
   const project = useSyncExternalStore(
     (listener) => editor.source.subscribe(listener),
     () => editor.source.read(),
@@ -307,5 +307,14 @@ export function Workspace({ editor }: { editor: BlockEditor }) {
       </div>
       <WorkspaceOverlays editor={editor} />
     </div>
+  );
+}
+
+/** The workspace: every stack of the project, redrawn after every change. Mount it in the `workspace` space (08 §7, 09 §3). */
+export function Workspace({ editor }: { editor: BlockEditor }) {
+  return (
+    <ThumbnailsContext value={editor.thumbnails}>
+      <WorkspaceArea editor={editor} />
+    </ThumbnailsContext>
   );
 }
