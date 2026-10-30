@@ -9,6 +9,7 @@ import contents from '../main';
 import info from '../plugin';
 import { StaircaseView } from '../staircase-view';
 import english from '../text/en.json' with { type: 'json' };
+import { PITCHES } from './pitches-stand-in';
 
 /** What the tool did: the steps it applied, the blocks it asked the tools service to write, and what it played. */
 export type ToolRecord = {
@@ -95,6 +96,7 @@ function startTool(setup: FoundBlock[], record: ToolRecord) {
       }),
       standIn('music', (api) => {
         api.services.provide('music.tempo', { projectTempo: () => TEMPO });
+        api.services.provide('music.pitches', PITCHES);
       }),
       standIn('sound', (api) => {
         api.services.provide('sound', sound);
