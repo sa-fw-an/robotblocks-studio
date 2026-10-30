@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { DialogBox } from '@rbs/plugin-api';
 import type { Announcer } from '../access/announcer';
 import { useAnnounceOnce } from '../access/use-announce-once';
 import type { FindText } from '../find-text';
@@ -23,22 +24,21 @@ export function UpdatePrompt(props: UpdatePromptProps) {
   const words = findText(props.isFileMissing ? 'storage.updateNeeded' : 'storage.updateReady');
   useAnnounceOnce(isShown, words, props.announcer);
   if (!isShown) return null;
+  // A missing file means this version can't go on, so then there is no Later (10 §6.3).
+  const later = {
+    words: findText('storage.later'),
+    press: () => {
+      setIsClosed(true);
+    },
+  };
   return (
-    <div>
+    <DialogBox
+      role="alertdialog"
+      title={findText('storage.updateTitle')}
+      confirm={{ words: findText('storage.reload'), press: props.onReload }}
+      cancel={props.isFileMissing ? undefined : later}
+    >
       <p>{words}</p>
-      <button type="button" onClick={props.onReload}>
-        {findText('storage.reload')}
-      </button>
-      {!props.isFileMissing && (
-        <button
-          type="button"
-          onClick={() => {
-            setIsClosed(true);
-          }}
-        >
-          {findText('storage.later')}
-        </button>
-      )}
-    </div>
+    </DialogBox>
   );
 }

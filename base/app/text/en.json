@@ -349,8 +349,9 @@
     "full": "We couldn't save. Your browser is out of space. Download your project now.",
     "download": "Download",
     "openInAnotherTab": "This project is open in another tab.",
+    "updateTitle": "Update ready",
     "updateReady": "A new version is ready. Reload when you're done?",
-    "updateNeeded": "Update ready — reload",
+    "updateNeeded": "A file this version needs is gone. Reload to get the new version.",
     "reload": "Reload",
     "later": "Later",
     "fileProblems": {
