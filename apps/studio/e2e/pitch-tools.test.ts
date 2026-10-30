@@ -1,25 +1,21 @@
-import { readFile } from 'node:fs/promises';
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { chooseTheme, openApp, openFile, pickPreset, workspace, workspaceBlocks } from './app-page';
+import { chooseTheme, openApp, pickPreset, workspace, workspaceBlocks } from './app-page';
+import { seriousFailures } from './axe-page';
 import { PHONES, sidewaysOverflow, smallControls } from './phone-page';
+import { openTestProject } from './stage-page';
 import { showTool } from './tool-page';
-
-const PITCH_TOOLS = new URL('../tests/projects/pitch-tools.json', import.meta.url);
 
 // Opens a project holding a Pitch Staircase (sol 3, do 4), a Pitch Slider (440 and 220 Hz) and a
 // three-step Arpeggio (a 1/8 note of la 4), turning their plugins on.
 async function openPitchTools(page: Page): Promise<void> {
   await openApp(page);
   await pickPreset(page, 'Music');
-  await openFile(page, {
-    name: 'pitch-tools.json',
-    mimeType: 'application/json',
-    buffer: await readFile(PITCH_TOOLS),
-  });
-  const offer = page.getByRole('alertdialog', { name: /Turn on now\?/ });
-  await offer.getByRole('button', { name: 'Turn on' }).click();
+  await openTestProject(page, 'pitch-tools.json');
+  await page
+    .getByRole('alertdialog', { name: /Turn on now\?/ })
+    .getByRole('button', { name: 'Turn on' })
+    .click();
   await page.getByRole('button', { name: 'OK, close' }).click();
 }
 
@@ -97,24 +93,12 @@ test('an Arpeggio block opens a grid of its steps; marks are made by keyboard an
   await expect(workspaceBlocks(page)).toHaveCount(blocksBefore + 1 + 3 + 2 * 2);
 });
 
-const SERIOUS = ['serious', 'critical'];
 const THEMES = ['Light', 'Dark', 'High contrast'];
 const TOOLS = [
   { block: 's1', title: 'Pitch Staircase' },
   { block: 'h1', title: 'Pitch Slider' },
   { block: 'a1', title: 'Arpeggio' },
 ];
-
-// Lists each serious failure with the elements it was found on, so a failing test says what to fix.
-async function seriousFailures(page: Page): Promise<string[]> {
-  await page.waitForFunction(() =>
-    document.getAnimations().every((animation) => animation.playState !== 'running'),
-  );
-  const results = await new AxeBuilder({ page }).analyze();
-  return results.violations
-    .filter((violation) => SERIOUS.includes(violation.impact ?? ''))
-    .map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.html).join(' | ')}`);
-}
 
 for (const theme of THEMES) {
   test(`Zero serious accessibility failures in the three pitch tools (${theme})`, async ({
