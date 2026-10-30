@@ -3,7 +3,7 @@ import type { EditStep } from './edit-steps';
 import type { HeadlessRender, RenderOptions } from './headless-render';
 import type { MessagesApi } from './messages';
 import type { PlainValue } from './plain-value';
-import type { Project } from './project';
+import type { BlockId, Project } from './project';
 import type { ServicesApi } from './services';
 import type { SettingsApi } from './settings';
 import type { SlotTypeName } from './slots';
@@ -24,8 +24,8 @@ export type ProgramApi = {
 
 /** Reaching the engine from outside a block (06 §6.1). */
 export type EngineApi = {
-  /** Starts every stack that matches this trigger, by full name, at the horizon or at the run time `at`. */
-  trigger(name: string, data: PlainValue, options?: { at?: number }): void;
+  /** Starts every stack that matches this trigger, by full name, at the horizon or at the run time `at`, as the stack `home` if given. */
+  trigger(name: string, data: PlainValue, options?: { at?: number; home?: BlockId }): void;
   /** Holds the whole run until `ready` settles, like an instrument loading mid-run, then every thread carries on in step (07 §10.2). */
   holdRunUntil(ready: Promise<unknown>): Promise<void>;
   /** Runs a project with no screen and no waiting, and gives back what it booked and sent. Its edit steps go to a throwaway copy (06 §15, §16). */

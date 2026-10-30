@@ -45,6 +45,22 @@ test('an outside trigger at an earlier time starts at the current run time', asy
   expect(messages.at(-1)?.runTime).toBeCloseTo(1 - LOOK_AHEAD_SECONDS);
 });
 
+test('an outside trigger with a home runs its stack as that home', async () => {
+  const project = makeProject(
+    {
+      k1: { name: 'test.key', inside: { do: 'k2' } },
+      k2: { name: 'test.sayHome' },
+    },
+    ['k1'],
+  );
+  const { engine, clock, messages } = makeLiveEngine(makeRunParts(project));
+  await engine.play(1);
+  engine.trigger('test.keyPressed', null, { home: 'turtle1' });
+  clock.advance(1);
+
+  expect(saidWords(messages)).toEqual(['turtle1']);
+});
+
 test('triggers do nothing before Play', () => {
   const { engine, messages } = makeLiveEngine(makeRunParts(keyProject));
   engine.trigger('test.keyPressed', null);
