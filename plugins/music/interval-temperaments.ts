@@ -1,8 +1,8 @@
 import { fifthsAboveC } from './key-spelling';
 import { readPitchName } from './pitch-names';
 
-// The tunings that are not equal, with intervals keyed in short names like P5 for v3's "perfect 5"
-// (v3 musicutils-temperament.js TEMPERAMENT). The ratios follow each tuning's definition, not v3's tables.
+// The tunings that are not equal, with intervals keyed in short names like P5 for "perfect 5".
+// The ratios follow each tuning's definition.
 
 /** A tuning that is not equal: its note names and ratios above C, and its ratio for each interval above the base pitch. */
 export type IntervalTemperament = {
@@ -111,7 +111,7 @@ const JUST_INTONATION: IntervalTemperament = {
   },
 };
 
-/** The tunings that are not equal, by our names: just intonation, Pythagorean, and v3's two meantones. */
+/** The tunings that are not equal, by our names: just intonation, Pythagorean, and two meantones. */
 export const INTERVAL_TEMPERAMENTS: Readonly<Record<string, IntervalTemperament>> = {
   just: JUST_INTONATION,
   pythagorean: temperamentFromFifth(PURE_FIFTH, TWELVE_NAMES),

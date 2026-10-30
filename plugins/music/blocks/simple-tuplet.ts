@@ -6,7 +6,7 @@ import { noteValueOrFail } from '../note-value';
 import { playerForBlock } from '../player';
 import { playRhythmNotes } from '../rhythm-notes';
 
-// v3 plays at most 128 notes from one simple tuplet.
+// One simple tuplet plays at most 128 notes.
 const MOST_NOTES = 128;
 
 export default defineBlock({
@@ -23,7 +23,7 @@ export default defineBlock({
     },
     value: noteValueSlot('1/2'),
   },
-  // v3's simple tuplet: this many notes fill one value, made longer by dots around it. v3 played a kick drum; we play sol 4.
+  // This many notes fill one value, made longer by dots around it. Each note is sol 4.
   *run(ctx, { count, value }) {
     const thread = ctx.memory(musicMemory);
     const oneNote = multiplyFractions(noteValueOrFail(ctx, value), makeFraction(1, count));

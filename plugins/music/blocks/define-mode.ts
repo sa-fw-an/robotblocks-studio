@@ -3,7 +3,7 @@ import musicMemory from '../memory';
 import { emptyNote } from '../play-note';
 import { withinOctave } from '../scales';
 
-// As v3 does, each pitch counts as its pitch number within the octave, so D4 is 2; 0 is added if missing, and each counts once.
+// Each pitch counts as its pitch number within the octave, so D4 is 2; 0 is added if missing, and each counts once.
 function offsetsFrom(semitones: readonly number[], pitchNumberZero: number): number[] {
   const offsets = new Set([
     0,

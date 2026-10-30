@@ -28,7 +28,7 @@ function meantoneRatios(): number[] {
   return ratios;
 }
 
-// The temperaments 07 §8 lists, with v3's two meantones. `equal` (12 steps) is the default.
+// The temperaments 07 §8 lists, with two meantones. `equal` (12 steps) is the default.
 const BUILT_IN_RATIOS: Record<string, readonly number[]> = {
   equal: equalRatios(SEMITONES_PER_OCTAVE),
   just: INTERVAL_TEMPERAMENTS.just?.ratios ?? [],
@@ -65,7 +65,7 @@ function readRatio(word: string): number | undefined {
   return fraction === undefined ? undefined : fractionToNumber(fraction);
 }
 
-// The ratio the custom temperament repeats at, v3's octave space: above 1/1, like `2/1` or `3/1`.
+// The ratio the custom temperament repeats at, the octave space: above 1/1, like `2/1` or `3/1`.
 function readCustomOctave(text: string): number | undefined {
   const ratio = readRatio(text);
   return ratio !== undefined && ratio > 1 ? ratio : undefined;

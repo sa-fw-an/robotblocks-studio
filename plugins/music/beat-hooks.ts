@@ -26,7 +26,7 @@ function findActionStack(ctx: BlockCtx, name: string): BlockId | undefined {
   return found?.id;
 }
 
-// v3 keeps one action per kind of hook (one per beat for strong beats); a new one replaces it. Every-beat hooks add up.
+// There is one action per kind of hook (one per beat for strong beats); a new one replaces it. Every-beat hooks add up.
 function replaces(newHook: BeatHook, oldHook: BeatHook): boolean {
   if (newHook.every !== oldHook.every) return false;
   if (newHook.every === 'beat') return newHook.action === oldHook.action;
@@ -71,8 +71,8 @@ const PULSES_PER_COMPOUND_BEAT = 3;
 const QUADRUPLE = 4;
 const QUADRUPLE_STRONG_BEATS = [1, 3];
 
-// The strong beats before any on-strong-beat runs. v3 knew only 2/4, 3/4, 4/4 and 6/8 (v3 MeterActions.js
-// setMeter); a meter of 6, 9 or 12 is compound, strong every third pulse, and 4 beats are strong on 1 and 3.
+// The strong beats before any on-strong-beat runs: a meter of 6, 9 or 12 is compound, strong every third pulse,
+// 4 beats are strong on 1 and 3, and any other meter only on 1.
 function defaultStrongBeats(beatsPerBar: number): number[] {
   if (beatsPerBar === QUADRUPLE) return QUADRUPLE_STRONG_BEATS;
   const isCompound =
@@ -94,7 +94,7 @@ function isWholeNumber(fraction: Fraction, wholeNumber: number): boolean {
   return fraction.top === wholeNumber * fraction.bottom;
 }
 
-// As in v3, strong and weak beats are checked only where a note starts, which may be part way through a beat.
+// Strong and weak beats are checked only where a note starts, which may be part way through a beat.
 function startsOnHook(hook: BeatHook, note: NoteSpan, start: NoteStart): boolean {
   if (start.beatOfBar.top === 0) return false;
   if (hook.every === 'weak-beat') {
@@ -104,7 +104,7 @@ function startsOnHook(hook: BeatHook, note: NoteSpan, start: NoteStart): boolean
     );
   }
   if (hook.every !== 'strong-beat') return false;
-  // A strong beat past the end of the bar means every so many beats, counted from the first beat (v3 factorList).
+  // A strong beat past the end of the bar means every so many beats, counted from the first beat.
   if (hook.beat > note.meter.beatsPerBar) {
     const beatNumber = addFractions(start.beatsAfterPickup, makeFraction(1, 1));
     return beatNumber.bottom === 1 && beatNumber.top % hook.beat === 0;
@@ -151,7 +151,7 @@ export function findHelperStarts(
   return starts.toSorted((first, second) => first.time - second.time);
 }
 
-// v3 gives on-every-beat a companion turtle that reads its owner's notes (v3 turtles.companionTurtle).
+// An on-every-beat helper reads its owner's notes.
 function startBeatHelper(ctx: BlockCtx, stack: BlockId): void {
   const helper = ctx.startThread(stack, { helper: true });
   ctx.sharedMemory(musicMemory).beatHelperOwners[String(helper)] = ctx.thread.id;
@@ -164,7 +164,7 @@ export function* waitThroughNote(
 ): MayPause<void> {
   for (const start of note.helperStarts) {
     yield* ctx.waitUntil(start.time);
-    // v3 queues these actions on the note's own turtle, so they read and change this thread (v3 MeterActions.js).
+    // These actions run on the note's own turtle, so they read and change this thread.
     if (start.isInThread) yield* ctx.runStack(start.stack);
     else startBeatHelper(ctx, start.stack);
   }

@@ -5,7 +5,7 @@ function isSameList<Item>(first: readonly Item[], second: readonly Item[]): bool
   return first.length === second.length && first.every((item, index) => item === second[index]);
 }
 
-// v3 ties two notes when their pitches match, whatever else differs, like volume or drums.
+// Two notes tie when their pitches match, whatever else differs, like volume or drums.
 function hasSamePitches(first: PlannedNote, second: PlannedNote): boolean {
   return (
     first.neighbour === null &&
@@ -18,7 +18,7 @@ function hasSamePitches(first: PlannedNote, second: PlannedNote): boolean {
   );
 }
 
-// v3 holds the first note back and plays the pair when the second comes, so the joined note sounds like the second, with both notes' drums.
+// The first note is held back, and the pair plays the pair when the second comes, so the joined note sounds like the second, with both notes' drums.
 function join(first: PlannedNote, second: PlannedNote): PlannedNote {
   return {
     ...second,

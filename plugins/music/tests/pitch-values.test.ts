@@ -22,7 +22,7 @@ test('number-to-pitch names the pitch `pitch-number` plays: 7 is sol 4', () => {
   expect(runBlock(numberToPitch, world, { number: -1 })).toEqual({ name: 'ti', octave: 3 });
 });
 
-test('number-to-pitch spells with flats in every key, as v3 numberToPitch does: 6 in B major is sol♭ 4', () => {
+test('number-to-pitch spells with flats in every key: 6 in B major is sol♭ 4', () => {
   const world = makeFakeWorld();
   runBlock(setKey, world, { key: 'B', mode: 'major' });
 
@@ -52,7 +52,7 @@ test('y-to-pitch gives the staff pitch at a height: C4 at 0, one letter up every
   expect(pitchAt(-12.5)).toEqual({ name: 'B', octave: 3 });
 });
 
-test('y-to-pitch spells the staff pitch as the key does, as in v3: F in G major is F♯', () => {
+test('y-to-pitch spells the staff pitch as the key does: F in G major is F♯', () => {
   const world = makeFakeWorld();
   runBlock(setKey, world, { key: 'G', mode: 'major' });
 
@@ -106,7 +106,7 @@ test('random solfège picks a name from the first up to the second, both include
   expect(picks).toEqual(['re', 'fa', 'sol']);
 });
 
-test('random solfège from sol to re goes on into the next octave, as in v3', () => {
+test('random solfège from sol to re goes on into the next octave', () => {
   const world = makeFakeWorld();
   world.ctx.random = () => 0.99;
 

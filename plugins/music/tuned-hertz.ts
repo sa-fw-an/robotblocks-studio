@@ -10,7 +10,7 @@ import { SEMITONES_PER_OCTAVE } from './scales';
 
 const OCTAVE_RATIO = 2;
 const NOTES_PER_OCTAVE = 7;
-// v3 counts from A0, four octaves below A4.
+// Counting starts from A0, four octaves below A4.
 const OCTAVES_BELOW_A4 = 4;
 const A4_OCTAVE = 4;
 const A_NAME = { base: 'A', accidental: 0 };
@@ -32,7 +32,7 @@ function letterPitch(pitch: PitchValue, tuning: Tuning): PitchValue {
   };
 }
 
-// Equal temperaments count steps from A4 by each note's own name, so A4 is always the A4 setting, as in v3.
+// Equal temperaments count steps from A4 by each note's own name, so A4 is always the A4 setting.
 function edoHertz(letter: PitchValue, stepsPerOctave: number, a4: number): number {
   const name = readPitchName(letter.name) ?? { base: 'C', accidental: 0 };
   const steps =
@@ -40,7 +40,7 @@ function edoHertz(letter: PitchValue, stepsPerOctave: number, a4: number): numbe
   return a4 * OCTAVE_RATIO ** (steps / stepsPerOctave);
 }
 
-// The base pitch's hertz comes from its ratio above C, counted from A, as v3 does: C4 is 264 in just intonation.
+// The base pitch's hertz comes from its ratio above C, counted from A: C4 is 264 in just intonation.
 function baseHertz(
   base: PitchValue,
   baseSemitone: number,
@@ -58,7 +58,7 @@ function letterSteps(pitch: PitchValue): number {
   return pitch.octave * NOTES_PER_OCTAVE + LETTERS.indexOf(readPitchName(pitch.name)?.base ?? 'C');
 }
 
-// v3 tunes each note by its interval above the base pitch, so C♯ and D♭ can differ; an interval it has no ratio for plays in equal temperament.
+// Each note is tuned by its interval above the base pitch, so C♯ and D♭ can differ; an interval with no ratio plays in equal temperament.
 function intervalHertz(
   pitch: { letter: PitchValue; semitone: number },
   tuning: Tuning,
@@ -81,7 +81,7 @@ function intervalHertz(
 }
 
 // Our own meantone and the custom list count steps from the base pitch, playing each pitch at its nearest step.
-// Each 12 semitones up is one more octave ratio, so a custom octave of 3/1 makes C5 three times C4, as in v3.
+// Each 12 semitones up is one more octave ratio, so a custom octave of 3/1 makes C5 three times C4.
 function stepHertz(semitone: number, tuning: Tuning): number {
   const { ratios, octaveRatio, base } = tuning.temperament;
   const baseSemitone = semitoneOf(base, tuning) ?? 0;
@@ -94,7 +94,7 @@ function stepHertz(semitone: number, tuning: Tuning): number {
 
 const EQUAL_PREFIX = 'equal-';
 
-/** The hertz of a pitch in the thread's temperament and A4 tuning, as v3 works it out for each kind of tuning (07 §8). */
+/** The hertz of a pitch in the thread's temperament and A4 tuning, worked out for each kind of tuning (07 §8). */
 export function tunedHertz(pitch: PitchValue, tuning: Tuning): number {
   const semitone = semitoneOf(pitch, tuning) ?? 0;
   const { name } = tuning.temperament;
@@ -114,7 +114,7 @@ function centsBetween(hz: number, other: number): number {
   return CENTS_PER_OCTAVE * Math.log2(hz / other);
 }
 
-// In a tuning with named notes, the nearest is one of its notes; otherwise the nearest of the 12 semitones (v3 frequencyToPitch).
+// In a tuning with named notes, the nearest is one of its notes; otherwise the nearest of the 12 semitones.
 /** The pitch nearest to some hertz in the thread's tuning, spelled with flats, and how many cents above it they are. */
 export function nearestPitch(hz: number, tuning: Tuning): { pitch: PitchValue; cents: number } {
   const table = INTERVAL_TEMPERAMENTS[tuning.temperament.name];

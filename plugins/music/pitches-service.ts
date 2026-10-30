@@ -3,7 +3,7 @@ import { LETTERS, NAME_STEPS, readPitchName, SOLFEGE } from './pitch-names';
 import { SEMITONES_PER_OCTAVE } from './scales';
 import type { MusicPitchesService } from './services';
 
-// Tools preview in equal temperament with A4 at 440 Hz, as v3's widgets do, whatever the project's tuning (07 §8).
+// Tools preview in equal temperament with A4 at 440 Hz, whatever the project's tuning (07 §8).
 const PREVIEW_A4_HZ = 440;
 
 // Fixed do: do is C whatever the key, so a tool hears the same pitch its block names.

@@ -1,6 +1,6 @@
 import type { NamedMode } from './services';
 
-// The semitone steps between the notes of each mode, from its tonic (v3 musicutils-constants.js PITCH_COLLECTIONS).
+// The semitone steps between the notes of each mode, from its tonic.
 const MODE_STEPS: Record<string, readonly number[]> = {
   major: [2, 2, 1, 2, 2, 2, 1],
   'harmonic-major': [2, 2, 1, 2, 1, 3, 1],
@@ -23,7 +23,7 @@ const MODE_STEPS: Record<string, readonly number[]> = {
   diminished: [2, 1, 2, 1, 2, 1, 2, 1],
   spanish: [1, 2, 1, 1, 1, 2, 2, 2],
   octatonic: [1, 2, 1, 2, 1, 2, 1, 2],
-  // v3 has 1 1 1 2 2 1 2 2, a rotation of the dorian bebop scale; the bebop scale is the dominant one.
+  // The dominant bebop scale, not the rotation 1 1 1 2 2 1 2 2 of the dorian bebop scale.
   bebop: [2, 2, 1, 2, 2, 1, 1, 1],
   'minor-blues': [3, 2, 1, 1, 3, 2],
   'major-blues': [2, 1, 1, 3, 2, 3],
@@ -37,11 +37,11 @@ const MODE_STEPS: Record<string, readonly number[]> = {
   fibonacci: [1, 1, 2, 3, 5],
   'alt-pentatonic': [2, 3, 2, 2, 3],
   chromatic: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-  // Until `define-mode` makes its own, custom is every semitone, as in v3.
+  // Until `define-mode` makes its own, custom is every semitone.
   custom: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
 };
 
-// Other names for the same modes (v3 musicutils-constants.js PITCH_COLLECTION_ALIASES).
+// Other names for the same modes.
 const MODE_ALIASES: Record<string, string> = {
   ionian: 'major',
   minor: 'natural-minor',
@@ -53,7 +53,7 @@ const MODE_ALIASES: Record<string, string> = {
   minyo: 'minor-pentatonic',
 };
 
-// In the order of v3's mode picker (MODE_PIE_MENUS): 7 notes, then 8, 12, 6 and 5, then custom.
+// In the order of the mode picker: 7 notes, then 8, 12, 6 and 5, then custom.
 /** Every mode name a key can use. */
 export const MODE_NAMES = [
   'major',
@@ -113,7 +113,7 @@ export function modeOffsets(mode: string): number[] {
   return offsets;
 }
 
-/** Every mode a key can use, in the order of v3's mode picker, with its semitones above the tonic: the `music.modes` service. */
+/** Every mode a key can use, in the order of the mode picker, with its semitones above the tonic: the `music.modes` service. */
 export function listModes(): NamedMode[] {
   return MODE_NAMES.map((name) => ({ name, semitones: modeOffsets(name) }));
 }

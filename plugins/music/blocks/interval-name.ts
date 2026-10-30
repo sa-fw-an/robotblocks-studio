@@ -1,6 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 
-// The semitones of each named interval (v3 musicutils-constants.js INTERVALVALUES).
+// The semitones of each named interval.
 const INTERVAL_SEMITONES: Record<string, number> = {
   'perfect-1': 0,
   'diminished-2': 0,
@@ -43,7 +43,7 @@ export default defineBlock({
   slots: {
     interval: { type: 'dropdown', default: 'perfect-5', options: Object.keys(INTERVAL_SEMITONES) },
   },
-  // v3's interval name: the semitones of a named interval, to plug into semitone interval or transpose.
+  // The semitones of a named interval, to plug into semitone interval or transpose.
   run(ctx, { interval }) {
     return INTERVAL_SEMITONES[interval] ?? ctx.fail('notChoice', { value: interval });
   },

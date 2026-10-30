@@ -10,7 +10,7 @@ export default defineBlock({
   shape: 'command',
   slots: { hz: { type: 'number', default: 392, rules: { more: 0 }, quickPicks: [220, 392, 440] } },
   belongsInside: ['music.note'],
-  // As in v3, the pitch Holders around it, like transpose, change it too.
+  // The pitch Holders around it, like transpose, change it too.
   *run(ctx, { hz }) {
     const player = playerForBlock(ctx);
     const thread = ctx.memory(musicMemory);

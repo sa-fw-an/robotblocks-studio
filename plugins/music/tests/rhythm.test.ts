@@ -34,7 +34,7 @@ test('a dotted 1/4 lasts 3/8, and two dots make it 7/16', () => {
   expect(twoDots.now).toBe(7 / 6);
 });
 
-test('a dot inside a dot adds up to two dots, as v3 counts dots: a 1/4 lasts 7/16, not 9/16', () => {
+test('a dot inside a dot adds up to two dots: a 1/4 lasts 7/16, not 9/16', () => {
   const world = makeFakeWorld({
     mouths: [
       mouthOf([dot, { dots: 1 }]),
@@ -79,7 +79,7 @@ test('tie keeps notes of different pitches apart, each booked and told at its ow
   expect(world.sent.map((sent) => sent.runTime)).toEqual([0, QUARTER_SECONDS]);
 });
 
-test('tie joins notes of the same pitch even when the second is louder, as v3 compares only pitches', () => {
+test('tie joins notes of the same pitch even when the second is louder, as only pitches are compared', () => {
   const world = makeFakeWorld({
     mouths: [
       mouthOf([note, { value: '1/4' }], [setVolume, { volume: 80 }]),
@@ -94,7 +94,7 @@ test('tie joins notes of the same pitch even when the second is louder, as v3 co
   expect(world.sound.notes).toMatchObject([{ at: 0, length: HALF_SECONDS, volume: 80 }]);
 });
 
-test('a tied note sounds like the second note, which v3 plays the pair with: its pan and effects', () => {
+test('a tied note sounds like the second note, which plays the pair: its pan and effects', () => {
   const world = makeFakeWorld({
     mouths: [
       function* (ctx) {

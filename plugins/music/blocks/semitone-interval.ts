@@ -15,7 +15,7 @@ export default defineBlock({
     },
   },
   mouths: ['do'],
-  // Each pitch inside also plays this many semitones away: 7 up is a fifth, whatever the key. 0 adds nothing, as in v3.
+  // Each pitch inside also plays this many semitones away: 7 up is a fifth, whatever the key. 0 adds nothing.
   *run(ctx, { semitones }) {
     if (semitones === 0) return yield* ctx.runMouth('do');
     const semitoneIntervals = [...ctx.memory(musicMemory).semitoneIntervals, semitones];

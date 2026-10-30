@@ -34,10 +34,10 @@ type NoteSounds = Pick<
   | 'glide'
 >;
 
-// The note's first part and its neighbour each last one neighbour value (v3 RhythmActions.js).
+// The note's first part and its neighbour each last one neighbour value.
 const NEIGHBOUR_PARTS = makeFraction(2, 1);
 
-// The neighbour value is made longer or shorter by the dots and tuplets around it, as in v3. A note too short for both parts plays as it is.
+// The neighbour value is made longer or shorter by the dots and tuplets around it. A note too short for both parts plays as it is.
 function neighbourOf(
   thread: MusicThreadMemory,
   built: NoteBeingBuilt,
@@ -67,7 +67,7 @@ function changedVolume(volume: number, change: number): number {
   return Math.min(Math.max(volume + change, LOWEST_VOLUME), HIGHEST_VOLUME);
 }
 
-// A crescendo makes each note louder (or softer) than the one before it, every instrument's and drum's volume too, as in v3.
+// A crescendo makes each note louder (or softer) than the one before it, every instrument's and drum's volume too.
 function stepCrescendo(thread: MusicThreadMemory): void {
   const change = thread.crescendo;
   if (change === 0) return;
@@ -78,7 +78,7 @@ function stepCrescendo(thread: MusicThreadMemory): void {
   }
 }
 
-// Inside a glide, each note slides in from the first pitch of the note before it, as in v3.
+// Inside a glide, each note slides in from the first pitch of the note before it.
 function glideOf(
   thread: MusicThreadMemory,
   bpm: number,
@@ -115,7 +115,7 @@ function soundsOf(player: Player, thread: MusicThreadMemory, built: NoteBeingBui
     glide: glideOf(thread, bpm, pitches),
   };
   stepCrescendo(thread);
-  // Like v3, a crescendo note ramps from its own volume to the next note's.
+  // A crescendo note ramps from its own volume to the next note's.
   if (thread.crescendo !== 0)
     sounds.endVolume = thread.instrumentVolumes[instrument] ?? thread.volume;
   return sounds;

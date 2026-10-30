@@ -17,11 +17,11 @@ import { HERTZ_SYMBOL } from './pitch-value';
 import { nearestPitch, tunedHertz } from './tuned-hertz';
 import { tuningOf } from './thread-state';
 
-// v3 plays every named pitch in octave 1 to 10 (v3 getNote).
+// Every named pitch plays in octave 1 to 10.
 const LOWEST_OCTAVE = 1;
 const HIGHEST_OCTAVE = 10;
 
-// v3 names a pitch moved by a ratio by its nearest pitch, spelled with flats, and its cents: E 5 +2¢ (v3 frequencyToPitch).
+// A pitch moved by a ratio is named by its nearest pitch, spelled with flats, and its cents: E 5 +2¢.
 const CENTS_SYMBOL = '¢';
 const SMALLEST_CENTS = 0.5;
 const CENTS_DECIMALS = 10;
@@ -39,7 +39,7 @@ function hertzText(hz: number): string {
 }
 
 // Inside the drums plugin's `set-drum`, every pitch plays that drum instead (11 §5.6).
-// Inside `harmonic`, the pitch plays as that harmonic instead, as v3 does, so its name becomes hertz.
+// Inside `harmonic`, the pitch plays as that harmonic instead, so its name becomes hertz.
 function addSound(thread: MusicThreadMemory, note: NoteBeingBuilt, hz: number, text: string) {
   if (thread.drumForPitches !== null) {
     note.drums.push(thread.drumForPitches);
@@ -72,7 +72,7 @@ function addNeighbour(
   });
 }
 
-// Inside `ratio-transpose` the hertz no longer match the pitch's name, so the note is named by its cents, as in v3.
+// Inside `ratio-transpose` the hertz no longer match the pitch's name, so the note is named by its cents.
 function addNamedPitch(
   thread: MusicThreadMemory,
   note: NoteBeingBuilt,
@@ -97,7 +97,7 @@ function applyChange(pitch: PitchValue, change: PitchChange, tuning: Tuning): Pi
   return invertPitch(pitch, change.inversion, tuning);
 }
 
-// v3 applies a sharp or transposition inside an invert before the invert, and one outside after it: so the innermost goes first.
+// A sharp or transposition inside an invert applies before the invert, and one outside after it: so the innermost goes first.
 function movedPitch(thread: MusicThreadMemory, pitch: PitchValue, tuning: Tuning): PitchValue {
   let changed = pitch;
   for (const change of thread.pitchChanges.toReversed()) {
@@ -178,7 +178,7 @@ function isSamePitch(first: PitchValue, second: PitchValue): boolean {
   return first.name === second.name && first.octave === second.octave;
 }
 
-// v3 turns hertz into the nearest pitch and its cents, so the pitch Holders and intervals change it like a named pitch.
+// Hertz turns into the nearest pitch and its cents, so the pitch Holders and intervals change it like a named pitch.
 /** Adds a pitch given in hertz, as the `hertz` block does. Unchanged, it plays at exactly these hertz. */
 export function addHertz(
   settings: SettingsReader,

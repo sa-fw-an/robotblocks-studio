@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { printedPitchText } from '../printed-pitch';
 import { makeFakeWorld } from './fake-world';
 
-test('a pitch prints as v3 prints it: do 4 is C4, fa♯ 4 is F♯4, sol♭ 4 is G♭4', () => {
+test('a pitch prints as letter and octave: do 4 is C4, fa♯ 4 is F♯4, sol♭ 4 is G♭4', () => {
   const world = makeFakeWorld();
 
   const texts = [

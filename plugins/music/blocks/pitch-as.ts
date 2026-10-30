@@ -31,7 +31,7 @@ export default defineBlock({
       options: ['letter', 'solfege', 'hertz', 'pitch-number', ...PITCH_FACTS],
     },
   },
-  // Gives a pitch as a letter name, a solfège name, hertz (in the temperament), a pitch number, or one of v3's pitch converter facts.
+  // Gives a pitch as a letter name, a solfège name, hertz (in the temperament), a pitch number, or another pitch fact.
   run(ctx, { pitch, as }) {
     const read = readPitch(pitch);
     if (read === undefined) return ctx.fail('notPitch', { value: pitch });
@@ -40,7 +40,7 @@ export default defineBlock({
     if (semitone === undefined) return ctx.fail('notPitch', { value: pitch });
     if (as === 'hertz') return typeof read === 'number' ? read : tunedHertz(read, tuning);
     if (as === 'pitch-number') return semitone - ctx.memory(musicMemory).pitchNumberZero;
-    // A named pitch keeps its own spelling, as v3's alphabet does, so number-to-pitch 6 stays G♭, not F♯.
+    // A named pitch keeps its own spelling, so number-to-pitch 6 stays G♭, not F♯.
     const isSpelled = as === 'alphabet' && typeof read !== 'number';
     const fact = isSpelled ? letterNameOf(read, tuning) : pitchFact(as, semitone, tuning);
     if (fact !== undefined) return fact;

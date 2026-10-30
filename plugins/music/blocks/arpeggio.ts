@@ -8,7 +8,7 @@ export default defineBlock({
   shape: 'holder',
   slots: { chord: CHORD_SLOT },
   mouths: ['do'],
-  // Each note inside plays once per chord note, in a row: do, sol in `major` plays do mi sol, sol ti re (v3).
+  // Each note inside plays once per chord note, in a row: do, sol in `major` plays do mi sol, sol ti re.
   *run(ctx, { chord }) {
     return yield* runMouthWith(ctx, 'arpeggio', [...chordNotes(ctx, chord)]);
   },

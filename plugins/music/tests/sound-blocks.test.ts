@@ -18,7 +18,7 @@ import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
 const SOL_4 = { name: 'sol', octave: 4 };
 const NOTE_OF_SOL = [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: SOL_4 }])];
 
-test('set key and movable do make do the first note of the key, G3 for do 4 in G major as in v3', () => {
+test('set key and movable do make do the first note of the key, G3 for do 4 in G major', () => {
   const world = makeFakeWorld();
   runBlock(setKey, world, { key: 'G', mode: 'major' });
   runBlock(movableDo, world, { on: true });
@@ -117,7 +117,7 @@ test('crescendo makes each note louder than the one before, and a negative chang
   expect(softer.sound.notes.map((booking) => booking.volume)).toEqual([50, 0]);
 });
 
-test("inside a crescendo each note swells over its length to the next note's volume, as in v3", () => {
+test("inside a crescendo each note swells over its length to the next note's volume", () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([pitch, { pitch: SOL_4 }], [pitch, { pitch: SOL_4 }])],
   });
@@ -128,7 +128,7 @@ test("inside a crescendo each note swells over its length to the next note's vol
   expect(world.sound.notes.map((booking) => booking.endVolume)).toEqual([60, 70, undefined]);
 });
 
-test('after a crescendo the volume goes back to what it was before, as in v3', () => {
+test('after a crescendo the volume goes back to what it was before', () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([pitch, { pitch: SOL_4 }], [pitch, { pitch: SOL_4 }])],
   });
@@ -139,7 +139,7 @@ test('after a crescendo the volume goes back to what it was before, as in v3', (
   expect(world.sound.notes.map((booking) => booking.volume)).toEqual([50, 60, 50]);
 });
 
-test('crescendo also makes an instrument with its own volume louder each note, as in v3', () => {
+test('crescendo also makes an instrument with its own volume louder each note', () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([pitch, { pitch: SOL_4 }], [pitch, { pitch: SOL_4 }])],
   });
@@ -150,7 +150,7 @@ test('crescendo also makes an instrument with its own volume louder each note, a
   expect(world.sound.notes.map((booking) => booking.volume)).toEqual([30, 40]);
 });
 
-test('decrescendo makes each note softer than the one before, like v3 decrescendo', () => {
+test('decrescendo makes each note softer than the one before', () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([pitch, { pitch: SOL_4 }], [pitch, { pitch: SOL_4 }])],
   });

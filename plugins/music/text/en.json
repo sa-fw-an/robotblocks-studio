@@ -323,7 +323,7 @@
       "pitch": "pitch",
       "as": "as"
     },
-    "help": "Gives a pitch as a letter, a solfège name, hertz, a pitch number, or another way v3’s pitch converter gives it, like its scale degree or its height on the staff.",
+    "help": "Gives a pitch as a letter, a solfège name, hertz, a pitch number, or another pitch fact, like its scale degree or its height on the staff.",
     "options": {
       "letter": "letter",
       "solfege": "solfège",
@@ -942,7 +942,7 @@
   },
   "free-time": {
     "label": "free time",
-    "help": "Kept so Music Blocks projects open. Notes always keep exact time here, so the blocks inside play as usual."
+    "help": "Notes always keep exact time here, so the blocks inside play as usual."
   },
   "tempo": {
     "label": "tempo",
@@ -954,7 +954,7 @@
   },
   "current-meter": {
     "label": "current meter",
-    "help": "This turtle's meter, written as v3 writes it: 4:4 is 4 beats of a 1/4 note."
+    "help": "This turtle's meter, written as beats and beat value: 4:4 is 4 beats of a 1/4 note."
   },
   "accent": {
     "label": "accent",

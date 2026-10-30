@@ -20,7 +20,7 @@ export default defineBlock({
     },
   },
   belongsInside: ['music.note'],
-  // 0 is C4 (until `set-pitch-number-offset`) and each step a semitone, as in v3, so 7 is G4. Named
+  // 0 is C4 (until `set-pitch-number-offset`) and each step a semitone, so 7 is G4. Named
   // in solfège, so the trace is the same for every user; the pitch-names setting only changes the view (12 §11).
   *run(ctx, { number }) {
     const player = playerForBlock(ctx);
