@@ -1,4 +1,4 @@
-import { edoStepsOf } from './edo-steps';
+import { edoStepsOf, edoStepsPerOctave } from './edo-steps';
 import { intervalName } from './interval-names';
 import { INTERVAL_TEMPERAMENTS } from './interval-temperaments';
 import type { IntervalTemperament } from './interval-temperaments';
@@ -32,12 +32,18 @@ function letterPitch(pitch: PitchValue, tuning: Tuning): PitchValue {
   };
 }
 
-// Equal temperaments count steps from A4 by each note's own name, so A4 is always the A4 setting.
-function edoHertz(letter: PitchValue, stepsPerOctave: number, a4: number): number {
+/** The steps above C0 of a pitch in an equal temperament, by its letter name: movable solfège is spelled by the key first. */
+export function edoStepsOfPitch(pitch: PitchValue, tuning: Tuning, stepsPerOctave: number): number {
+  const letter = letterPitch(pitch, tuning);
   const name = readPitchName(letter.name) ?? { base: 'C', accidental: 0 };
+  return edoStepsOf(name, letter.octave, stepsPerOctave);
+}
+
+// Equal temperaments count steps from A4 by each note's own name, so A4 is always the A4 setting.
+function edoHertz(pitch: PitchValue, tuning: Tuning, stepsPerOctave: number): number {
   const steps =
-    edoStepsOf(name, letter.octave, stepsPerOctave) - edoStepsOf(A_NAME, A4_OCTAVE, stepsPerOctave);
-  return a4 * OCTAVE_RATIO ** (steps / stepsPerOctave);
+    edoStepsOfPitch(pitch, tuning, stepsPerOctave) - edoStepsOf(A_NAME, A4_OCTAVE, stepsPerOctave);
+  return tuning.a4 * OCTAVE_RATIO ** (steps / stepsPerOctave);
 }
 
 // The base pitch's hertz comes from its ratio above C, counted from A: C4 is 264 in just intonation.
@@ -92,16 +98,13 @@ function stepHertz(semitone: number, tuning: Tuning): number {
   return hertzOf(baseSemitone, tuning.a4) * octaveRatio ** octaves * ratio;
 }
 
-const EQUAL_PREFIX = 'equal-';
-
 /** The hertz of a pitch in the thread's temperament and A4 tuning, worked out for each kind of tuning (07 §8). */
 export function tunedHertz(pitch: PitchValue, tuning: Tuning): number {
   const semitone = semitoneOf(pitch, tuning) ?? 0;
   const { name } = tuning.temperament;
   if (name === 'equal') return hertzOf(semitone, tuning.a4);
-  if (name.startsWith(EQUAL_PREFIX)) {
-    return edoHertz(letterPitch(pitch, tuning), tuning.temperament.ratios.length, tuning.a4);
-  }
+  const stepsPerOctave = edoStepsPerOctave(tuning.temperament);
+  if (stepsPerOctave !== undefined) return edoHertz(pitch, tuning, stepsPerOctave);
   const table = INTERVAL_TEMPERAMENTS[name];
   if (table !== undefined)
     return intervalHertz({ letter: letterPitch(pitch, tuning), semitone }, tuning, table);
