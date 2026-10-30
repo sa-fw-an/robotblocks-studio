@@ -224,6 +224,49 @@ test('Reset to preset asks the App to clear the changes', () => {
   expect(calls.resets).toBe(1);
 });
 
+test('Turn all on turns every plugin that is off on, in one change', () => {
+  const calls = showScreen(['paint']);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Turn all on' }));
+
+  expect(calls.turnedOn).toEqual([['poems', 'rhymes', 'speaker']]);
+  for (const name of ['Paint', 'Poems', 'Rhymes', 'Speaker']) {
+    expect(pluginSwitch(name)).toHaveProperty('checked', true);
+  }
+});
+
+test('Turn all off turns every plugin off, in one change', () => {
+  const calls = showScreen(['paint', 'rhymes']);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Turn all off' }));
+
+  expect(calls.turnedOff).toEqual([['paint', 'rhymes', 'poems', 'speaker']]);
+  for (const name of ['Paint', 'Poems', 'Rhymes', 'Speaker']) {
+    expect(pluginSwitch(name)).toHaveProperty('checked', false);
+  }
+});
+
+test('Turn all off asks first when the project uses a plugin, and Cancel keeps them on (03 §11.1)', () => {
+  const calls = showScreen(['paint'], ['paint']);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Turn all off' }));
+  const question = screen.getByRole('alertdialog');
+  expect(within(question).getByText(/grey placeholders/)).toBeTruthy();
+  fireEvent.click(within(question).getByRole('button', { name: 'Cancel' }));
+
+  expect(calls.turnedOff).toEqual([]);
+  expect(pluginSwitch('Paint')).toHaveProperty('checked', true);
+});
+
+test('Turn all on is off when every plugin is on, and Turn all off when none is', () => {
+  showScreen(['paint', 'rhymes']);
+  expect(screen.getByRole('button', { name: 'Turn all on' })).toHaveProperty('disabled', true);
+  cleanup();
+
+  showScreen([]);
+  expect(screen.getByRole('button', { name: 'Turn all off' })).toHaveProperty('disabled', true);
+});
+
 test('Escape in a prompt answers No and keeps the screen open', () => {
   const calls = showScreen([]);
   fireEvent.click(pluginSwitch('Rhymes'));

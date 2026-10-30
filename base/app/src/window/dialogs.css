@@ -213,9 +213,8 @@
   list-style: none;
 }
 
-.rbs-examples button,
-.rbs-export-list button,
-.rbs-tools-list button {
+/* Without the dialog buttons' small margin, a full-width row keeps both side gutters even. */
+.rbs-dialog :is(.rbs-examples, .rbs-export-list, .rbs-tools-list) button {
   min-height: 3rem;
   margin: 0;
 }
