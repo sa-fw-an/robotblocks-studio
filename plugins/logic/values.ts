@@ -1,5 +1,6 @@
 import { fractionFromNumber, fractionToNumber, isFraction, readFraction } from '@rbs/plugin-api';
-import type { Fraction, PlainValue, Value } from '@rbs/plugin-api';
+import type { BlockCtx, Fraction, PlainValue, Value } from '@rbs/plugin-api';
+import type { MusicService } from '../music/services';
 
 export function isValue(plain: PlainValue): plain is Value {
   return plain !== null && !Array.isArray(plain);
@@ -13,6 +14,13 @@ export function valueToText(value: Value): string {
   // Shown as a decimal, as v3 prints every number, though the maths inside stays exact.
   if (isFraction(value)) return String(fractionToNumber(value));
   return JSON.stringify(value);
+}
+
+/** A value as print and plus show it: a pitch as music writes it, like C4, as v3 prints a pitch (11 §5.1). */
+export function valueToPrintedText(ctx: BlockCtx, value: Value): string {
+  if (typeof value !== 'object' || isFraction(value)) return valueToText(value);
+  const music = ctx.service<MusicService | undefined>('music');
+  return music?.pitchText(ctx, value) ?? valueToText(value);
 }
 
 function valueToNumber(value: Value): number | undefined {
