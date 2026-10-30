@@ -75,6 +75,10 @@
     "fileName": "phrase"
   },
   "steps": {
-    "save": "Save the phrase as an action"
+    "save": "Save the phrase as an action",
+    "addRow": "Add a Phrase Maker row",
+    "changeRow": "Change a Phrase Maker row",
+    "removeRow": "Remove a Phrase Maker row",
+    "sortRows": "Sort the Phrase Maker rows"
   }
 }

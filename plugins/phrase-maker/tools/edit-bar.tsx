@@ -21,6 +21,8 @@ type EditBarProps = {
   drums: readonly string[];
   words: (key: string) => string;
   onChange: (grid: Grid, selection: Selection) => void;
+  // A row change is also written into the tool block's mouth, as an edit step with this label.
+  onChangeRows: (grid: Grid, label: string, selection: Selection) => void;
 };
 
 type EditButton = { key: string; isOff: boolean; makeGrid: () => Grid };
@@ -84,7 +86,7 @@ function PickedRowEditor(props: EditBarProps & { index: number }): ReactNode {
       drums={props.drums}
       words={props.words}
       onChange={(changed) => {
-        props.onChange(changeRow(grid, index, changed), props.selection);
+        props.onChangeRows(changeRow(grid, index, changed), 'changeRow', props.selection);
       }}
     />
   );
@@ -108,7 +110,8 @@ export function EditBar(props: EditBarProps): ReactNode {
           type="button"
           disabled={button.isOff}
           onClick={() => {
-            props.onChange(button.makeGrid(), undefined);
+            if (kind === 'row') props.onChangeRows(button.makeGrid(), button.key, undefined);
+            else props.onChange(button.makeGrid(), undefined);
           }}
         >
           {props.words(button.key)}

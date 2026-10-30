@@ -75,6 +75,10 @@
     "fileName": "frase"
   },
   "steps": {
-    "save": "Guardar la frase como acción"
+    "save": "Guardar la frase como acción",
+    "addRow": "Añadir una fila al Creador de frases",
+    "changeRow": "Cambiar una fila del Creador de frases",
+    "removeRow": "Quitar una fila del Creador de frases",
+    "sortRows": "Ordenar las filas del Creador de frases"
   }
 }

@@ -33,17 +33,23 @@ type NumberBoxProps = {
   onPick: (number: number) => void;
 };
 
-// The box keeps what is typed; only a number `readNumber` accepts reaches the row, so a half-typed one changes nothing.
+// Only a number `readNumber` accepts reaches the row, on Enter or when the focus leaves: one edit step, not one per key (05 §4.3).
 /** A box for one number of a row, like its octave or its hertz. */
 export function NumberBox(props: NumberBoxProps): ReactNode {
+  const pick = (typed: string) => {
+    const number = props.readNumber(typed);
+    if (number !== undefined && number !== props.start) props.onPick(number);
+  };
   return (
     <input
       type="number"
       defaultValue={props.start}
       aria-label={props.label}
-      onChange={(event) => {
-        const number = props.readNumber(event.currentTarget.value);
-        if (number !== undefined) props.onPick(number);
+      onBlur={(event) => {
+        pick(event.currentTarget.value);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter') pick(event.currentTarget.value);
       }}
     />
   );

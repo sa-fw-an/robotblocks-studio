@@ -11,7 +11,9 @@ The `phrase-maker` block sits in the Tools palette. Clicking it opens the grid, 
 
 Plugged value blocks are skipped. Without rows or columns, v3's defaults fill in: ti, la, sol, mi and re 4, a snare drum, six 1/4 notes and a 1/2 note.
 
-Inside the tool, rows are added (pitch, hertz, drum, drawing, pen), changed with pickers and removed; a new row goes where v3 puts it. The arrow keys move around the grid, and Space marks the focused note. The Lyrics button shows a box under each note; saving ends each note with a `logic.print` of its words. Row changes stay in the tool: they are not written back into the tool block's mouth.
+Inside the tool, rows are added (pitch, hertz, drum, drawing, pen), changed with pickers and removed; a new row goes where v3 puts it. The arrow keys move around the grid, and Space marks the focused note. The Lyrics button shows a box under each note; saving ends each note with a `logic.print` of its words.
+
+Opened from a tool block, adding, changing, removing or sorting a row also changes the blocks in that block's mouth, as v3 does: one edit step per action, so one undo takes it back, and opening the tool again shows the same rows. The rows match the row blocks in order; other blocks, like rhythms, stay where they are. A new row block goes under the last one, or at the top of the mouth. A number box counts when Enter is pressed or the focus leaves it, so typing makes one step. Opened from Settings › Tools… without a tool block, row changes stay in the tool.
 
 The parts, each in its own file:
 
@@ -19,6 +21,7 @@ The parts, each in its own file:
 - `drawing-rows.ts`: the turtle blocks a drawing row can be, with their starting numbers;
 - `read-setup.ts`: the tool block's blocks into a grid;
 - `write-blocks.ts`: the grid into one edit step, so one undo takes a save back;
+- `write-rows.ts`: the rows into the tool block's mouth, as one edit step (v3's `_blockReplace`);
 - `playback.ts`: the preview, through the `sound` service, at the project's tempo (from music's `music.tempo` service);
 - `export-grid.ts`: the grid as a small web page;
 - `tools/`: the window's view; `grid-keys.ts` is where the arrow keys move the focus.
