@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
-import { useFocusReturn } from '../focus-return';
+import { useFocusReturn } from '@rbs/plugin-api';
 
 type QuestionBoxProps = {
   lines: readonly string[];
