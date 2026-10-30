@@ -55,7 +55,7 @@ function readWritten(bookings: Booking[], messages: SentMessage[] = []) {
   return readMidi(writeMidi(render(bookings, messages), START));
 }
 
-test('the file is format 1 with 480 ticks to a quarter note, as in v3, and starts with "MThd"', () => {
+test('the file is format 1 with 480 ticks to a quarter note, and starts with "MThd"', () => {
   const bytes = writeMidi(render([note()]), START);
   const file = readMidi(bytes);
 
@@ -75,13 +75,13 @@ test('a note becomes a note on and a note off on its exact ticks, with volume 50
   ]);
 });
 
-test('each instrument plays as its General MIDI program from v3, like violin as 40', () => {
+test('each instrument plays as its General MIDI program, like violin as 40', () => {
   const file = readWritten([note({ instrument: 'sound.violin' })]);
 
   expect(file.tracks[1]?.[0]).toEqual({ tick: 0, bytes: [0xc0, 40] });
 });
 
-test('drums play on channel 10 with their General MIDI keys from v3, like the snare as 38', () => {
+test('drums play on channel 10 with their General MIDI keys, like the snare as 38', () => {
   const file = readWritten([hit('1/drums.snare', 'drums.snare', 0)]);
 
   expect(file.tracks[1]?.slice(0, 2)).toEqual([

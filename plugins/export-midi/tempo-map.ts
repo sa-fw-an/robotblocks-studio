@@ -4,7 +4,7 @@ export type TempoStep = { seconds: number; tick: number; quartersPerMinute: numb
 /** A tempo change the program made at a run time. */
 export type TempoChange = { seconds: number; quartersPerMinute: number };
 
-// v3 writes its MIDI files with 480 ticks to a quarter note.
+// MIDI files are written with 480 ticks to a quarter note, a common choice.
 export const TICKS_PER_QUARTER = 480;
 const SECONDS_PER_MINUTE = 60;
 
