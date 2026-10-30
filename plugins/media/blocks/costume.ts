@@ -1,7 +1,7 @@
 import { defineBlock } from '@rbs/plugin-api';
-import type { StageService, StageSpritesService } from '../../stage/services';
+import type { StageSpritesService } from '../../stage/services';
 import { readPicture } from '../media-state';
-import { HOME, turtleSpriteId } from '../turtle-sprite';
+import { turtleSpriteId } from '../turtle-sprite';
 
 export default defineBlock({
   name: 'costume',
@@ -18,12 +18,6 @@ export default defineBlock({
     if (read === undefined) return ctx.fail('notAPicture');
     if (read.picture === '') return;
     const sprites = ctx.service<StageSpritesService>('stage.sprites');
-    const id = turtleSpriteId(ctx);
-    const costume = { image: read.picture, size };
-    // A turtle shows only once it moves, so one that never moved is put at home to wear it.
-    if (sprites.findSprite(id) === undefined) {
-      ctx.service<StageService>('stage').showSprite(ctx.now(), id, { ...HOME, ...costume });
-    }
-    sprites.setCostume(ctx.now(), id, costume);
+    sprites.setCostume(ctx.now(), turtleSpriteId(ctx), { image: read.picture, size });
   },
 });

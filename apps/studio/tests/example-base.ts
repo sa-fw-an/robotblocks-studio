@@ -30,6 +30,8 @@ export type ExampleRun = {
   failures: { blockName: string; code: string }[];
   noteCount: number;
   drawingCount: number;
+  // The turtles shown on the stage at run time 0, each once, in the order they first showed.
+  turtlesAtStart: string[];
 };
 
 export function readExampleFile(name: string): string {
@@ -119,6 +121,15 @@ function withFakeStage(stage: FakeStage): CatalogEntry {
   };
 }
 
+function turtlesShownAtStart(stage: FakeStage): string[] {
+  const ids = stage.bookings.flatMap((booking) =>
+    booking.kind === 'showSprite' && booking.at === 0 && booking.id.startsWith('turtle.')
+      ? [booking.id]
+      : [],
+  );
+  return [...new Set(ids)];
+}
+
 function readFailure(message: SentMessage, blockNameOf: (id: string) => string) {
   const data = isPlainObject(message.data) ? message.data : {};
   const id = typeof data.block === 'string' ? data.block : '';
@@ -157,5 +168,6 @@ export async function runExample(fileText: string): Promise<ExampleRun> {
     noteCount: notes.length,
     // A clear only wipes the stage, so it doesn't count as drawing.
     drawingCount: drawingsOn(stage).filter((drawing) => drawing.kind !== 'clear').length,
+    turtlesAtStart: turtlesShownAtStart(stage),
   };
 }
