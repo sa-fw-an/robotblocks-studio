@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import type { KeyboardEvent } from 'react';
+import type { KeyboardEvent, RefObject } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
 import type { BlockEditor } from './block-editor';
@@ -122,22 +122,19 @@ function pressItemKey(event: KeyboardEvent<HTMLElement>, actions: ItemActions): 
   event.preventDefault();
 }
 
-type TrashEntryProps = { editor: BlockEditor; item: TrashItem; isTabStop: boolean };
-
-/** One delete in the open trash: a picture of its blocks, what and when, Restore and Delete forever (08 §9). */
-export function TrashEntry({ editor, item, isTabStop }: TrashEntryProps) {
+// Restore and Delete forever; as the item leaves, the focus goes to the next item, or back to the trash button.
+function useItemActions(
+  editor: BlockEditor,
+  item: TrashItem,
+  row: RefObject<HTMLLIElement | null>,
+) {
   const [isAsking, setIsAsking] = useState(false);
-  const row = useRef<HTMLLIElement>(null);
-  const picture = useTrashPicture(editor, item.text);
-  const name = editor.findLook(item.blockName)?.text.label ?? item.blockName;
-  const count = countWords(editor, item.count);
-  const deleted = deletedWords(editor, item.deletedAt);
-  // As it leaves, the focus goes to the next item, or back to the trash button.
   const leave = (): void => {
     const next = row.current?.nextElementSibling ?? row.current?.previousElementSibling;
     if (!focusItem(next)) editor.elements.trashButton?.focus();
   };
-  const actions = {
+  return {
+    isAsking,
     restore: () => {
       leave();
       void restoreFromTrash(editor.trash, item, editor);
@@ -145,11 +142,27 @@ export function TrashEntry({ editor, item, isTabStop }: TrashEntryProps) {
     ask: () => {
       setIsAsking(true);
     },
+    remove: () => {
+      leave();
+      takeOutOfTrash(editor.trash, item);
+    },
+    keep: () => {
+      setIsAsking(false);
+      row.current?.focus();
+    },
   };
-  const remove = (): void => {
-    leave();
-    takeOutOfTrash(editor.trash, item);
-  };
+}
+
+type TrashEntryProps = { editor: BlockEditor; item: TrashItem; isTabStop: boolean };
+
+/** One delete in the open trash: a picture of its blocks, what and when, Restore and Delete forever (08 §9). */
+export function TrashEntry({ editor, item, isTabStop }: TrashEntryProps) {
+  const row = useRef<HTMLLIElement>(null);
+  const actions = useItemActions(editor, item, row);
+  const picture = useTrashPicture(editor, item.text);
+  const name = editor.findLook(item.blockName)?.text.label ?? item.blockName;
+  const count = countWords(editor, item.count);
+  const deleted = deletedWords(editor, item.deletedAt);
   return (
     <li
       ref={row}
@@ -166,17 +179,10 @@ export function TrashEntry({ editor, item, isTabStop }: TrashEntryProps) {
         <span>{count}</span>
         <span>{deleted}</span>
       </span>
-      {isAsking ? (
-        <ForeverAsk
-          editor={editor}
-          remove={remove}
-          keep={() => {
-            setIsAsking(false);
-            row.current?.focus();
-          }}
-        />
+      {actions.isAsking ? (
+        <ForeverAsk editor={editor} remove={actions.remove} keep={actions.keep} />
       ) : (
-        <ItemButtons editor={editor} {...actions} />
+        <ItemButtons editor={editor} restore={actions.restore} ask={actions.ask} />
       )}
     </li>
   );
