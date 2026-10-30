@@ -158,7 +158,7 @@ test('hertz inside a transpose moves too, as v3 reads hertz as its nearest pitch
   expect(world.sound.notes).toMatchObject([{ hz: 880 }]);
 });
 
-test('a number up to 12 in the pitch block is a degree of the scale, as in v3: 5 is G4, and 4 in G major is C4', () => {
+test('a number up to 12 in the pitch block is a degree of the scale above the tonic in octave 4: 5 is G4, and 4 in G major is C5', () => {
   const world = makeFakeWorld();
   runBlock(pitch, world, { pitch: 5 });
   runBlock(setKey, world, { key: 'G', mode: 'major' });
@@ -167,7 +167,7 @@ test('a number up to 12 in the pitch block is a degree of the scale, as in v3: 5
 
   expect(notes.map((sent) => sent.data)).toMatchObject([
     { pitches: ['G 4'] },
-    { pitches: ['C 4'] },
+    { pitches: ['C 5'] },
   ]);
 });
 
