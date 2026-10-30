@@ -5,7 +5,7 @@
 2.000 thread1 music.notePlayed {"thread":1,"pitches":["re 4"],"drums":[],"instrument":"sound.electronic-synth","start":2,"length":0.22222222222222232,"wholeNotesPlayed":"3/4","noteValue":"1/12"}
 2.222 thread1 music.notePlayed {"thread":1,"pitches":["re 4"],"drums":[],"instrument":"sound.electronic-synth","start":2.2222222222222223,"length":0.22222222222222232,"wholeNotesPlayed":"5/6","noteValue":"1/12"}
 2.444 thread1 music.notePlayed {"thread":1,"pitches":["re 4"],"drums":[],"instrument":"sound.electronic-synth","start":2.4444444444444446,"length":0.22222222222222188,"wholeNotesPlayed":"11/12","noteValue":"1/12"}
-2.667 thread1 music.notePlayed {"thread":1,"pitches":["la♯ 4"],"drums":[],"instrument":"sound.electronic-synth","start":2.6666666666666665,"length":0.666666666666667,"wholeNotesPlayed":"1","noteValue":"1/4"}
+2.667 thread1 music.notePlayed {"thread":1,"pitches":["ti♭ 4"],"drums":[],"instrument":"sound.electronic-synth","start":2.6666666666666665,"length":0.666666666666667,"wholeNotesPlayed":"1","noteValue":"1/4"}
 3.333 thread1 music.notePlayed {"thread":1,"pitches":["fa 4"],"drums":[],"instrument":"sound.electronic-synth","start":3.3333333333333335,"length":0.6666666666666665,"wholeNotesPlayed":"5/4","noteValue":"1/4"}
 4.000 thread1 music.notePlayed {"thread":1,"pitches":["do 5"],"drums":[],"instrument":"sound.electronic-synth","start":4,"length":0.666666666666667,"wholeNotesPlayed":"3/2","noteValue":"1/4"}
 4.667 thread1 music.notePlayed {"thread":1,"pitches":["do 4","mi 4","sol 4"],"drums":[],"instrument":"sound.electronic-synth","start":4.666666666666667,"length":1.333333333333333,"wholeNotesPlayed":"7/4","noteValue":"1/2"}
