@@ -23,6 +23,12 @@ test('a slot with no saved value counts with its default', () => {
   expect(program.findSlotValues('text')).toEqual(['hello']);
 });
 
+test('an empty slot is left out, because it holds no value', () => {
+  const program = programWith({ b1: { name: 'logic.print', slots: { words: null } } });
+
+  expect(program.findSlotValues('text')).toEqual([]);
+});
+
 test('a plugged block is left out, because its value is only known when it runs', () => {
   const program = programWith({
     b1: { name: 'logic.repeat', slots: { times: { block: 'b2' } } },

@@ -41,7 +41,8 @@ export type SlotColumn = {
 function listSlotRows(form: BlockForm, block: ProjectBlock): SlotRow[] {
   return Object.entries(form.slots).flatMap(([slot, definition]) => {
     if (isSlotHidden(definition, block.slots?.[slot])) return [];
-    const saved = block.slots?.[slot] ?? definition.default;
+    // An empty slot is saved as null, so only a slot with no saved value shows its default (04 §5.1).
+    const saved = block.slots?.[slot] === undefined ? definition.default : block.slots[slot];
     const items = slotItems(saved);
     return items.map((value, index) => ({
       slot,
@@ -81,7 +82,7 @@ function makeValueBox(
   parts: LayoutParts,
   row: SlotRow,
   isRound: boolean,
-): Pick<SlotBox, 'fullText' | 'file' | 'boxOutline' | 'boxWidth'> {
+): Pick<SlotBox, 'fullText' | 'file' | 'boxOutline' | 'boxWidth' | 'isEmpty'> {
   const { fullText, file, width } = valueContent(parts, row);
   const boxWidth = PLUG_WIDTH + Math.ceil(Math.max(MIN_VALUE_BOX_WIDTH, width + 2 * TEXT_PADDING));
   const shape = isRound ? 'yes-no' : 'value';
@@ -92,7 +93,7 @@ function makeValueBox(
     sockets: [],
     mouths: [],
   });
-  return { fullText, file, boxOutline, boxWidth };
+  return { fullText, file, boxOutline, boxWidth, isEmpty: row.value === null };
 }
 
 /** Lays out every slot of a block, starting at `left`, `top` in its stack. Plugged blocks are laid out by `placePlugged`. */
@@ -112,7 +113,7 @@ export function layoutSlots(
     const box =
       plugged === undefined
         ? makeValueBox(parts, row, isRound)
-        : { fullText: '', file: undefined, boxOutline: '', boxWidth: 0 };
+        : { fullText: '', file: undefined, boxOutline: '', boxWidth: 0, isEmpty: false };
     const name = rows.length >= 2 ? parts.findText(`${block.name}.slots.${row.slot}`) : undefined;
     column.boxes.push({
       slot: row.slot,
@@ -139,7 +140,11 @@ export function layoutPlainSlot(
 ): SlotColumn {
   const [row] = listSlotRows(form, block);
   if (row === undefined) throw new Error(`The plain value block ${block.name} has no slot`);
-  const { fullText, file, boxWidth } = makeValueBox(parts, row, row.definition.type === 'yes-no');
+  const { fullText, file, boxWidth, isEmpty } = makeValueBox(
+    parts,
+    row,
+    row.definition.type === 'yes-no',
+  );
   const box: SlotBox = {
     slot: row.slot,
     index: row.index,
@@ -151,6 +156,7 @@ export function layoutPlainSlot(
     boxOutline: '',
     boxWidth,
     file,
+    isEmpty,
     isWholeBlock: true,
   };
   return { boxes: [box], sockets: [], width: 0, height: ROW_HEIGHT };

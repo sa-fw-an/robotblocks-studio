@@ -29,11 +29,11 @@ const LINK_CASES: RepairCase[] = [
     },
   },
   {
-    name: 'a plugged block that does not exist leaves the slot at its default',
+    name: 'a plugged block that does not exist leaves the slot empty',
     blocks: { b1: { name: 'logic.repeat', slots: { times: { block: 'b99' } } } },
     problems: [{ kind: 'brokenLink', block: 'b1' }],
     checkRepaired: (project) => {
-      expect(project.blocks.b1?.slots).toEqual({ times: 4 });
+      expect(project.blocks.b1?.slots).toEqual({ times: null });
     },
   },
   {
@@ -126,6 +126,33 @@ const BLOCK_CASES: RepairCase[] = [
     problems: [{ kind: 'badSlotValue', block: 'b1', slot: 'times', oldValue: 'lots' }],
     checkRepaired: (project) => {
       expect(project.blocks.b1?.slots).toEqual({ times: 4 });
+    },
+  },
+  {
+    name: 'an empty slot stays empty',
+    blocks: { b1: { name: 'logic.repeat', slots: { times: null } } },
+    problems: [],
+    checkRepaired: (project) => {
+      expect(project.blocks.b1?.slots).toEqual({ times: null });
+    },
+  },
+  {
+    name: 'an empty item of a slot that grows stays empty',
+    blocks: { b1: { name: 'logic.sum', slots: { items: [3, null] } } },
+    problems: [],
+    checkRepaired: (project) => {
+      expect(project.blocks.b1?.slots).toEqual({ items: [3, null] });
+    },
+  },
+  {
+    name: 'a plain value block can never be empty, so its empty slot is reset to its default',
+    blocks: {
+      b1: { name: 'logic.repeat', slots: { times: { block: 'b2' } } },
+      b2: { name: 'logic.number', slots: { value: null } },
+    },
+    problems: [{ kind: 'badSlotValue', block: 'b2', slot: 'value', oldValue: null }],
+    checkRepaired: (project) => {
+      expect(project.blocks.b2?.slots).toEqual({ value: 0 });
     },
   },
   {

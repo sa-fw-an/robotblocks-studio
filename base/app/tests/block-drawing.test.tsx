@@ -147,6 +147,19 @@ test('a long label ends one padding before the value box, so the slot never cove
   expect(parseFloat(valueBox.style.left)).toBeGreaterThanOrEqual(labelEnd + 8);
 });
 
+test('an empty slot is drawn as a hole with no value, and is read as empty', async () => {
+  const emptyRepeat = makeToyProject({ re: { name: 'toy.repeat', slots: { times: null } } }, [
+    { top: 're', x: 0, y: 0 },
+  ]);
+  await mountEditor(emptyRepeat);
+
+  const slot = within(findBlock('repeat empty')).getByRole('button', { name: 'times: empty' });
+
+  expect(slot.classList).toContain('is-empty');
+  expect(slot.textContent).toBe('');
+  expect(slot.querySelector('path')?.style.fill).toBe('var(--ui-bg)');
+});
+
 const PLANS: OutlinePlan[] = [
   {
     shape: 'command',

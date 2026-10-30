@@ -3,36 +3,23 @@ import type { BlockId, Project, ProjectBlock } from '@rbs/plugin-api';
 import { findFreeSpace } from './free-space';
 import { writeMouth } from './links';
 import type { LinkSpot } from './links';
-import { findDefinition } from './placeholders';
-import type { ProgramSetup } from './program-setup';
 
-// A slot that loses its plugged block goes back to its default, so it is never left empty (04 §5.1).
-function unplugSlot(
-  project: Project,
-  parent: ProjectBlock,
-  spot: Extract<LinkSpot, { kind: 'slot' }>,
-  setup: ProgramSetup,
-): void {
+// A slot that loses its plugged block is left empty, saved as null (04 §5.1).
+function unplugSlot(parent: ProjectBlock, spot: Extract<LinkSpot, { kind: 'slot' }>): void {
   const slots = parent.slots;
   if (slots === undefined) return;
-  const emptyValue = findDefinition(project, parent, setup)?.slots?.[spot.slot]?.default ?? null;
   const saved = slots[spot.slot];
   if (spot.index !== undefined && saved !== undefined && isList(saved)) {
-    slots[spot.slot] = saved.with(spot.index, emptyValue);
+    slots[spot.slot] = saved.with(spot.index, null);
   } else {
-    slots[spot.slot] = emptyValue;
+    slots[spot.slot] = null;
   }
 }
 
-export function cutLink(
-  project: Project,
-  parent: ProjectBlock,
-  spot: LinkSpot,
-  setup: ProgramSetup,
-): void {
+export function cutLink(parent: ProjectBlock, spot: LinkSpot): void {
   if (spot.kind === 'next') delete parent.next;
   else if (spot.kind === 'mouth') writeMouth(parent, spot.mouth, undefined);
-  else unplugSlot(project, parent, spot, setup);
+  else unplugSlot(parent, spot);
 }
 
 // A new stack goes at the end of the stack order (05 §3.2).

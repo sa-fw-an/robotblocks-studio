@@ -45,6 +45,14 @@ test('an empty text slot is read as empty', async () => {
   expect(describeSlot({ ...reading, project }, 'a1', 'far')).toBe('how far: empty');
 });
 
+test('a block with an empty slot says so in its name', async () => {
+  const { reading } = await readSeaProject();
+  const project = structuredClone(reading.project);
+  project.blocks.a1 = { name: 'sea.collect', slots: { shell: null } };
+
+  expect(nameBlock({ ...reading, project }, 'a1')).toBe('collect empty');
+});
+
 test('a plugin slot value is read in the words its slot type gives', async () => {
   const { reading } = await readSeaProject();
   const project = structuredClone(reading.project);

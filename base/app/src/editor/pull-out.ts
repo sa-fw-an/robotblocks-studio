@@ -11,7 +11,7 @@ import type { ProjectSource } from '../project-source';
 import type { Spot } from '../spots';
 import { isPlainBlock } from './block-form';
 import { makeBlockId } from './fragments';
-import { formOf, resetSlot } from './moving-blocks';
+import { emptySlot, formOf } from './moving-blocks';
 import type { BlockRegistry, MovingBlocks } from './moving-blocks';
 import { makeMoveStep } from './move-step';
 import { findPlaces, findStackTop, slotItems } from './project-places';
@@ -59,9 +59,10 @@ function readTypedValue(project: Project, registry: BlockRegistry, from: SlotSpo
   const holder = formOf(registry, project, findPlaces(project), from.block);
   const definition = holder.slots[from.slot];
   if (definition === undefined || holder.isPlain || holder.isPlaceholder) return undefined;
-  const saved = project.blocks[from.block]?.slots?.[from.slot] ?? definition.default;
-  const value = slotItems(saved)[from.index ?? 0];
-  return value === undefined ? undefined : { definition, value };
+  const saved = project.blocks[from.block]?.slots?.[from.slot];
+  const value = slotItems(saved === undefined ? definition.default : saved)[from.index ?? 0];
+  // An empty slot holds no value to pull out (04 §5.1).
+  return value === undefined || value === null ? undefined : { definition, value };
 }
 
 /** A typed value pulled out of its slot, as a new plain value block that remembers the slot. Undefined if no plain block holds it (08 §6.1). */
@@ -81,14 +82,10 @@ export function makePulledOut(
   return { kind: 'new', top: id, blocks: { [id]: block }, from };
 }
 
-/** The one edit step that puts a slot back to its default: a pulled-out value dropped on the trash (08 §6.4). */
-export function makeResetSlotStep(
-  project: Project,
-  registry: BlockRegistry,
-  place: SlotSpot,
-): EditStep {
+/** The one edit step that leaves a slot empty: a pulled-out value dropped on the trash (08 §6.4). */
+export function makeEmptySlotStep(project: Project, place: SlotSpot): EditStep {
   const builder = startStep(project);
-  resetSlot(builder, registry, place);
+  emptySlot(builder, place);
   return finishStep(builder, 'editor.steps.delete', [place.block]);
 }
 

@@ -33,6 +33,8 @@ export type SlotBox = {
   boxWidth: number;
   // Set only on a file slot: an icon, a thumbnail or a name in place of plain words (08 §4.2).
   file: FileFace | undefined;
+  // An empty slot: a plugged block left it, and it holds no value until one is picked or plugged in (04 §5.1).
+  isEmpty: boolean;
   // The slot of a plain value block: the whole block is its value box (04 §4.4).
   isWholeBlock: boolean;
 };
