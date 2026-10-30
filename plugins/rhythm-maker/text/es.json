@@ -29,7 +29,10 @@
     "tapNow": "Marca la parte ahora.",
     "rhythmName": "ritmo",
     "drumAction": "acción {drum}",
-    "saved": "Guardado como bloques."
+    "saved": "Guardado como bloques.",
+    "circleView": "Vista circular",
+    "circle": "Reglas como anillos, tocadas en el sentido del reloj desde arriba",
+    "ringOrder": "Anillos desde el centro hacia fuera:"
   },
   "steps": {
     "saveRhythms": "Guardar los ritmos",

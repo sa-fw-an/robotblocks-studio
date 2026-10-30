@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import '../rhythm-maker.css';
 import { ModeBar } from './mode-bar';
+import { RulerCircle } from './ruler-circle';
 import { RulerRow } from './ruler-row';
 import { useRhythmMaker } from './use-rhythm-maker';
 
@@ -16,9 +18,16 @@ function makeWords(api: PluginApi): Words {
     });
 }
 
-type ToolbarProps = { words: Words; maker: ReturnType<typeof useRhythmMaker> };
+type Maker = ReturnType<typeof useRhythmMaker>;
 
-function Toolbar({ words, maker }: ToolbarProps): ReactNode {
+type ToolbarProps = {
+  words: Words;
+  maker: Maker;
+  isCircle: boolean;
+  onCircle: (isCircle: boolean) => void;
+};
+
+function Toolbar({ words, maker, isCircle, onCircle }: ToolbarProps): ReactNode {
   const { rulers, preview } = maker;
   return (
     <div className="rbs-tool-row">
@@ -37,7 +46,39 @@ function Toolbar({ words, maker }: ToolbarProps): ReactNode {
       <button type="button" onClick={rulers.clear}>
         {words('clear')}
       </button>
+      <button
+        type="button"
+        aria-pressed={isCircle}
+        onClick={() => {
+          onCircle(!isCircle);
+        }}
+      >
+        {words('circleView')}
+      </button>
     </div>
+  );
+}
+
+function RulerList({ words, maker }: { words: Words; maker: Maker }): ReactNode {
+  return (
+    <ul className="rhythm-maker-rulers rbs-tool-box" aria-label={words('rulers')}>
+      {maker.rulers.rulers.map((ruler, index) => (
+        <RulerRow
+          key={index}
+          ruler={ruler}
+          index={index}
+          litPiece={maker.preview.lit.get(index)}
+          tapping={maker.tapping.tapping}
+          words={words}
+          onPlay={() => {
+            maker.playRuler(index, ruler);
+          }}
+          onPiece={(piece) => {
+            maker.pressPiece(index, ruler, piece);
+          }}
+        />
+      ))}
+    </ul>
   );
 }
 
@@ -45,10 +86,11 @@ function Toolbar({ words, maker }: ToolbarProps): ReactNode {
 export function RhythmMakerView({ api, toolWindow }: ToolProps): ReactNode {
   const words = makeWords(api);
   const maker = useRhythmMaker(api, toolWindow);
-  const { tapping, preview } = maker;
+  // v3's circular view: the same rulers as rings, pressed the same way.
+  const [isCircle, setIsCircle] = useState(false);
   return (
     <div className="rhythm-maker rbs-tool-stack">
-      <Toolbar words={words} maker={maker} />
+      <Toolbar words={words} maker={maker} isCircle={isCircle} onCircle={setIsCircle} />
       <ModeBar
         words={words}
         mode={maker.mode}
@@ -56,29 +98,23 @@ export function RhythmMakerView({ api, toolWindow }: ToolProps): ReactNode {
         onMode={maker.setMode}
         onParts={maker.setParts}
       />
-      {tapping.tapping?.isListening === true && (
+      {maker.tapping.tapping?.isListening === true && (
         <p className="rhythm-maker-tap-now" role="status">
           {words('tapNow')}
         </p>
       )}
-      <ul className="rhythm-maker-rulers rbs-tool-box" aria-label={words('rulers')}>
-        {maker.rulers.rulers.map((ruler, index) => (
-          <RulerRow
-            key={index}
-            ruler={ruler}
-            index={index}
-            litPiece={preview.lit.get(index)}
-            tapping={tapping.tapping}
-            words={words}
-            onPlay={() => {
-              maker.playRuler(index, ruler);
-            }}
-            onPiece={(piece) => {
-              maker.pressPiece(index, ruler, piece);
-            }}
-          />
-        ))}
-      </ul>
+      {isCircle ? (
+        <RulerCircle
+          rulers={maker.rulers.rulers}
+          lit={maker.preview.lit}
+          tapping={maker.tapping.tapping}
+          words={words}
+          onPlay={maker.playRuler}
+          onPiece={maker.pressPiece}
+        />
+      ) : (
+        <RulerList words={words} maker={maker} />
+      )}
     </div>
   );
 }
