@@ -39,7 +39,7 @@
     { "top": "b250", "x": 456, "y": 687 }
   ],
   "blocks": {
-    "b140": { "name": "music.on-every-beat", "slots": { "action": "action" }, "next": "b170" },
+    "b140": { "name": "music.on-every-note", "slots": { "action": "action" }, "next": "b170" },
     "b170": {
       "name": "logic.print",
       "slots": { "value": "Choose Your Starting Pitch as a Letter" },

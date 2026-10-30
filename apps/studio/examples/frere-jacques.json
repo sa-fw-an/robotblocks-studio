@@ -30,7 +30,7 @@
     { "top": "b243", "x": 1221, "y": 262 }
   ],
   "blocks": {
-    "b255": { "name": "music.on-every-beat", "slots": { "action": "graphics" }, "next": "b239" },
+    "b255": { "name": "music.on-every-note", "slots": { "action": "graphics" }, "next": "b239" },
     "b239": { "name": "turtle.pen-up", "next": "b240" },
     "b240": { "name": "turtle.set-xy", "slots": { "x": 50, "y": 50 }, "next": "b215" },
     "b101": { "name": "logic.do", "slots": { "name": "action" } },
@@ -70,7 +70,7 @@
       "inside": { "do": "b3" },
       "collapsed": true
     },
-    "b249": { "name": "music.on-every-beat", "slots": { "action": "graphics" }, "next": "b231" },
+    "b249": { "name": "music.on-every-note", "slots": { "action": "graphics" }, "next": "b231" },
     "b231": { "name": "turtle.pen-up", "next": "b232" },
     "b232": { "name": "turtle.set-xy", "slots": { "x": -50, "y": -50 }, "next": "b218" },
     "b98": { "name": "logic.do", "slots": { "name": "silence" } },
@@ -212,7 +212,7 @@
     "b93": { "name": "logic.do", "slots": { "name": "chunk3" } },
     "b113": { "name": "logic.repeat", "slots": { "times": 2 }, "inside": { "do": "b93" } },
     "b99": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b115" } },
-    "b253": { "name": "music.on-every-beat", "slots": { "action": "graphics" }, "next": "b235" },
+    "b253": { "name": "music.on-every-note", "slots": { "action": "graphics" }, "next": "b235" },
     "b235": { "name": "turtle.pen-up", "next": "b236" },
     "b236": { "name": "turtle.set-xy", "slots": { "x": 50, "y": -50 }, "next": "b221" },
     "b106": { "name": "logic.do", "slots": { "name": "silence" } },
@@ -227,7 +227,7 @@
     "b125": { "name": "music.transpose", "slots": { "semitones": 12 }, "inside": { "do": "b209" } },
     "b221": { "name": "drums.set-drum", "slots": { "drum": "snare" }, "inside": { "do": "b119" } },
     "b102": { "name": "logic.start", "inside": { "do": "b253" } },
-    "b251": { "name": "music.on-every-beat", "slots": { "action": "graphics" }, "next": "b230" },
+    "b251": { "name": "music.on-every-note", "slots": { "action": "graphics" }, "next": "b230" },
     "b230": { "name": "turtle.pen-up", "next": "b227" },
     "b227": { "name": "turtle.set-xy", "slots": { "x": -50, "y": 50 }, "next": "b224" },
     "b107": { "name": "logic.do", "slots": { "name": "silence" } },
