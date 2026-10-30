@@ -82,6 +82,15 @@ const blocks = [
     },
   }),
   defineBlock({
+    name: 'backward',
+    palette: 'test',
+    shape: 'holder',
+    mouths: ['do'],
+    *run(ctx) {
+      return yield* ctx.runMouth('do', { reverse: true });
+    },
+  }),
+  defineBlock({
     name: 'forever',
     palette: 'test',
     shape: 'end',

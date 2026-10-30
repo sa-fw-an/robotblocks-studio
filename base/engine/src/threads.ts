@@ -69,6 +69,7 @@ export function startThread(state: EngineState, start: ThreadStart): Thread {
     blocksSinceWait: start.starter?.blocksSinceWait ?? 0,
     activeBlocks: [],
     calledFrom: [],
+    backwardDepth: 0,
   };
   state.threads.set(info.id, thread);
   sendRunMessage(state, 'run.threadStarted', { stack: info.stack, name: info.name }, { thread });
