@@ -92,13 +92,20 @@ test('the Slow switch hands the Engine the slow speed, and pressing it again tak
   ]);
 });
 
-test('the Slow switch says whether it is on, and its tip names the speed now', () => {
+// The tip starts with the button's name, so someone using voice control can say what they see (WCAG 2.5.3).
+test('the Slow switch says whether it is on, and its tip starts with its name and gives the speed now', () => {
   showControls();
   const slow = screen.getByRole('button', { name: 'Slow' });
 
-  expect([slow.getAttribute('aria-pressed'), slow.dataset.tip]).toEqual(['false', 'Speed: Normal']);
+  expect([slow.getAttribute('aria-pressed'), slow.dataset.tip]).toEqual([
+    'false',
+    'Slow (now Normal)',
+  ]);
   fireEvent.click(slow);
-  expect([slow.getAttribute('aria-pressed'), slow.dataset.tip]).toEqual(['true', 'Speed: Slow']);
+  expect([slow.getAttribute('aria-pressed'), slow.dataset.tip]).toEqual([
+    'true',
+    'Slow (now Slow)',
+  ]);
 });
 
 test('Play is an icon button: its name and tip are its words, which never crowd the tray', () => {

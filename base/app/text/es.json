@@ -124,7 +124,7 @@
     "step": "Paso",
     "normal": "Normal",
     "slow": "Lento",
-    "speedNow": "Velocidad: {speed}",
+    "speedNow": "{slow} (ahora {speed})",
     "noStartHint": "Agrega un bloque de inicio y luego pulsa Reproducir.",
     "runStatus": {
       "running": "Funcionando",

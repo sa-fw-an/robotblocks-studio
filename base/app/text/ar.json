@@ -124,7 +124,7 @@
     "step": "خطوة",
     "normal": "عادية",
     "slow": "بطيئة",
-    "speedNow": "السرعة: {speed}",
+    "speedNow": "{slow} (الآن {speed})",
     "noStartHint": "أضف كتلة «ابدأ»، ثم اضغط «تشغيل».",
     "runStatus": {
       "running": "يعمل",
