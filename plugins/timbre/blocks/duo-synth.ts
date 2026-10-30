@@ -1,6 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 
-// Inside a timbre block, the instrument is a duo synth: two voices with this vibrato (v3 duosynth).
+// Inside a timbre block, the instrument is a duo synth: two voices with this vibrato.
 export default defineBlock({
   name: 'duo-synth',
   palette: 'music.tone',

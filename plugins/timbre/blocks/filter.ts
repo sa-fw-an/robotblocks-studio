@@ -1,7 +1,7 @@
 import { defineBlock } from '@rbs/plugin-api';
 import { FILTER_KINDS, ROLLOFFS } from '../design-parts';
 
-// Inside a timbre block, each note plays through this filter, after any filter above it (v3 filter).
+// Inside a timbre block, each note plays through this filter, after any filter above it.
 export default defineBlock({
   name: 'filter',
   palette: 'music.tone',

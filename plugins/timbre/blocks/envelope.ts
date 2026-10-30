@@ -2,7 +2,7 @@ import { defineBlock } from '@rbs/plugin-api';
 
 const PERCENT = { min: 0, max: 100 };
 
-// Inside a timbre block, how each note fades in and out, 0 to 100 as in v3: times in hundredths of a second.
+// Inside a timbre block, how each note fades in and out, 0 to 100: times in hundredths of a second.
 export default defineBlock({
   name: 'envelope',
   palette: 'music.tone',
