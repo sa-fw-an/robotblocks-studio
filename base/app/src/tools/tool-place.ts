@@ -28,7 +28,8 @@ export function toolSavedSetting(tool: string): string {
   return `app.toolSaved.${tool}`;
 }
 
-function readPlace(value: PlainValue | undefined): ToolPlace | undefined {
+/** Reads a stored place with a width and a height; anything else gives undefined. */
+export function readPlace(value: PlainValue | undefined): ToolPlace | undefined {
   if (!isPlainObject(value)) return undefined;
   const { x, y, width, height } = value;
   if (typeof x !== 'number' || typeof y !== 'number') return undefined;

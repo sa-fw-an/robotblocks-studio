@@ -91,6 +91,9 @@
     "paletteWidth": "Ancho de la barra de paletas",
     "hidePalettes": "Ocultar las paletas",
     "showPalettes": "Mostrar las paletas",
+    "popOutPalettes": "Sacar las paletas",
+    "dockPalettes": "Acoplar las paletas en la barra lateral",
+    "paletteMoveHelp": "Las flechas mueven las paletas. Mayús y las flechas cambian su tamaño.",
     "phone": {
       "bar": "Vistas",
       "views": "Zona principal",

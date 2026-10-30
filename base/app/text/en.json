@@ -91,6 +91,9 @@
     "paletteWidth": "Palette bar width",
     "hidePalettes": "Hide the palettes",
     "showPalettes": "Show the palettes",
+    "popOutPalettes": "Pop out the palettes",
+    "dockPalettes": "Dock the palettes in the side bar",
+    "paletteMoveHelp": "Arrow keys move the palettes. Shift and arrow keys change their size.",
     "phone": {
       "bar": "Views",
       "views": "Main area",

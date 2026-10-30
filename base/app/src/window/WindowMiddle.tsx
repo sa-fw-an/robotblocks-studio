@@ -5,6 +5,7 @@ import type { ToolParts } from '../tools/ToolWindows';
 import { listPieces } from './piece-order';
 import type { PlacedPiece } from './piece-order';
 import { paletteButtons } from './palette-buttons';
+import { PaletteCard } from './PaletteCard';
 import { PaletteFold } from './PaletteFold';
 import { PaletteSpace } from './PaletteSpace';
 import { PieceTabs } from './PieceTabs';
@@ -82,29 +83,62 @@ type WindowMiddleProps = {
   toolParts: ToolParts;
 };
 
+type PaletteModes = ReturnType<typeof usePaletteModes>;
+
+type OverWorkspaceProps = {
+  modes: PaletteModes;
+  buttons: ReturnType<typeof paletteButtons>;
+  palettes: ReactNode;
+  findText: PieceParts['findText'];
+};
+
+// Floating, the palette bar is a card over the blocks; hidden, its header bar waits in the corner (08 §5).
+function PalettesOverWorkspace({ modes, buttons, palettes, findText }: OverWorkspaceProps) {
+  const title = findText('window.spaces.palettes');
+  if (modes.look === 'hidden') return <PaletteFold title={title} showButton={buttons.show} />;
+  if (modes.look !== 'floating') return null;
+  return (
+    <PaletteCard
+      palettes={palettes}
+      title={title}
+      moveHelp={findText('window.paletteMoveHelp')}
+      place={modes.memory.place}
+      remember={(place) => {
+        modes.remember({ isFloating: true, place });
+      }}
+      buttons={[buttons.dock, buttons.hide]}
+    />
+  );
+}
+
 /** The palette bar, the workspace with the stage card over it, and the side panels (09 §3). */
 export function WindowMiddle(props: WindowMiddleProps): ReactNode {
   const { parts, palettes, userSettings } = props;
   const { findText } = parts;
-  const paletteModes = usePaletteModes(userSettings);
-  const buttons = paletteButtons(userSettings, findText);
+  const modes = usePaletteModes(userSettings);
+  const buttons = paletteButtons({ userSettings, findText, setFloating: modes.setFloating });
   return (
     <div className="rbs-middle">
-      <PaletteSpace
-        palettes={palettes}
-        userSettings={userSettings}
-        findText={findText}
-        isPhone={paletteModes.isPhone}
-        isClosed={paletteModes.look === 'hidden'}
-        barLayout={paletteModes.barLayout}
-        buttons={[buttons.hide]}
-      />
+      {modes.look !== 'floating' && (
+        <PaletteSpace
+          palettes={palettes}
+          userSettings={userSettings}
+          findText={findText}
+          isPhone={modes.isPhone}
+          isClosed={modes.look === 'hidden'}
+          barLayout={modes.barLayout}
+          buttons={[buttons.popOut, buttons.hide]}
+        />
+      )}
       <WorkspaceSpace
         {...props}
         palettes={
-          paletteModes.look === 'hidden' && (
-            <PaletteFold title={findText('window.spaces.palettes')} showButton={buttons.show} />
-          )
+          <PalettesOverWorkspace
+            modes={modes}
+            buttons={buttons}
+            palettes={palettes}
+            findText={findText}
+          />
         }
       />
       <SidePanels
