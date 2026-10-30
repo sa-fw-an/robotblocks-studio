@@ -11,6 +11,7 @@ import {
   invertPitch,
   stepPitch,
   transposePitch,
+  withAccidental,
 } from './pitch-moves';
 import { HERTZ_SYMBOL } from './pitch-value';
 import { nearestPitch, tunedHertz } from './tuned-hertz';
@@ -91,6 +92,7 @@ function addNamedPitch(
 function applyChange(pitch: PitchValue, change: PitchChange, tuning: Tuning): PitchValue {
   if (change.kind === 'semitones') return transposePitch(pitch, change.semitones, tuning);
   if (change.kind === 'accidental') return alterPitch(pitch, change.semitones, tuning);
+  if (change.kind === 'set-accidental') return withAccidental(pitch, change.accidental);
   if (change.kind === 'scale-steps') return stepPitch(pitch, change.steps, tuning);
   return invertPitch(pitch, change.inversion, tuning);
 }
