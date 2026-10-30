@@ -183,3 +183,22 @@ test('Make blocks keeps a custom temperament as set-temperament custom', async (
 
   expect(record.written[0]?.[0]?.slots).toMatchObject({ temperament: 'custom' });
 });
+
+test('equal division makes the custom temperament equal steps between two steps, in one edit step', async () => {
+  const record = await showTemperament(undefined, ['1/1', '9/8', '3/2']);
+  choose('custom');
+
+  fireEvent.change(screen.getByRole('spinbutton', { name: 'From step' }), {
+    target: { value: '1' },
+  });
+  fireEvent.change(screen.getByRole('spinbutton', { name: 'to step' }), { target: { value: '2' } });
+  fireEvent.change(screen.getByRole('spinbutton', { name: 'Divisions' }), {
+    target: { value: '2' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Divide' }));
+
+  expect(record.applied.map((step) => step.label)).toEqual(['temperament.steps.divideEqually']);
+  expect(record.custom).toHaveLength(4);
+  expect(record.custom.slice(0, 2)).toEqual(['1/1', '9/8']);
+  expect(record.custom[3]).toBe('3/2');
+});

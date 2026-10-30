@@ -51,6 +51,34 @@ export function withStepAdded(
   return { ratios: ratios.toSpliced(added, 0, ratio), added };
 }
 
+/** Which steps v3's equal-division edit divides: from one step to another (the octave is the step after the last), into this many. */
+export type EqualDivision = { from: number; to: number; divisions: number };
+
+// From a step to itself makes a fresh equal temperament of the whole octave, as in v3.
+function equalOctave(divisions: number): string[] {
+  const above = Array.from({ length: divisions - 1 }, (_unused, step) =>
+    writeRatio(ratioOfCents(((step + 1) * CENTS_PER_OCTAVE) / divisions)),
+  );
+  return ['1/1', ...above];
+}
+
+/** The list with the steps between two steps replaced by equal steps in cents, or a fresh equal octave (v3 `equalEdit`). */
+export function withEqualDivisions(
+  ratios: readonly string[],
+  cents: readonly number[],
+  { from, to, divisions }: EqualDivision,
+): string[] {
+  if (from === to) return equalOctave(divisions);
+  const low = Math.min(from, to);
+  const high = Math.max(from, to);
+  const lowCents = cents[low] ?? 0;
+  const gap = (cents[high] ?? CENTS_PER_OCTAVE) - lowCents;
+  const between = Array.from({ length: divisions - 1 }, (_unused, step) =>
+    writeRatio(ratioOfCents(lowCents + (gap * (step + 1)) / divisions)),
+  );
+  return [...ratios.slice(0, low + 1), ...between, ...ratios.slice(high)];
+}
+
 /** The list without one step. */
 export function withoutStep(ratios: readonly string[], step: number): string[] {
   return ratios.toSpliced(step, 1);

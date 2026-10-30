@@ -9,8 +9,12 @@ function numberText(number: number): string {
   return String(Math.round(number * 10 ** MOST_DECIMALS) / 10 ** MOST_DECIMALS);
 }
 
+function fractionText(top: number, bottom: number): string {
+  return bottom === 1 ? numberText(top) : `${numberText(top)}/${numberText(bottom)}`;
+}
+
 // The Status tool knows no plugin's types, so it reads plain shapes: a fraction, a pitch, or any list of values.
-/** A field's value as short text: `1/4` for a fraction, `sol 4` for a pitch, the parts joined for anything else. */
+/** A field's value as short text: `1/4` for a fraction (`4` for 4/1), `sol 4` for a pitch, the parts joined for anything else. */
 export function valueText(value: PlainValue, yesNo: { yes: string; no: string }): string {
   if (value === null) return NO_VALUE;
   if (typeof value === 'number') return numberText(value);
@@ -19,7 +23,7 @@ export function valueText(value: PlainValue, yesNo: { yes: string; no: string })
   if (isList(value)) return value.map((item) => valueText(item, yesNo)).join(', ');
   const { top, bottom } = value;
   if (typeof top === 'number' && typeof bottom === 'number') {
-    return `${numberText(top)}/${numberText(bottom)}`;
+    return fractionText(top, bottom);
   }
   const parts = Object.values(value).map((part) => valueText(part, yesNo));
   return parts.length === 0 ? NO_VALUE : parts.join(' ');

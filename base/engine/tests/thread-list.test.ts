@@ -85,3 +85,44 @@ test('changing a listed field changes nothing in the running thread', async () =
 
   expect(engine.listThreads()[0]?.fields).toEqual({ 'counter.count': 2 });
 });
+
+// `tally` counts in shared memory; each thread's status shows the shared total beside its own count.
+const tallyMemory: PluginMemory<{ mine: number }, { total: number }> = {
+  thread: { mine: 0 },
+  shared: { total: 0 },
+  statusFields: (thread, shared) => ({ mine: thread.mine, total: shared.total }),
+};
+
+const tallyPlugin = definePlugin({
+  memory: tallyMemory,
+  blocks: [
+    defineBlock({
+      name: 'tally',
+      palette: 'test',
+      shape: 'command',
+      run(ctx) {
+        ctx.memory(tallyMemory).mine += 1;
+        ctx.sharedMemory(tallyMemory).total += 1;
+      },
+    }),
+  ],
+});
+
+test('a plugin can work out status fields from thread memory and shared memory', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', slots: { name: 'one' }, inside: { do: 't1' } },
+      t1: { name: 'tally.tally', next: 't2' },
+      t2: { name: 'tally.tally', next: 'w1' },
+      w1: { name: 'test.wait', slots: { seconds: 1 } },
+    },
+    ['s1'],
+  );
+  const { engine, clock } = makeLiveEngine(
+    makeRunParts(project, [{ name: 'tally', contents: tallyPlugin }]),
+  );
+  await engine.play(1);
+  clock.advance(0.5);
+
+  expect(engine.listThreads()[0]?.fields).toEqual({ 'tally.mine': 2, 'tally.total': 2 });
+});

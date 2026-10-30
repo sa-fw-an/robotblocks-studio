@@ -48,6 +48,12 @@ const memory: PluginMemory<TurtleThreadMemory, TurtleSharedMemory> = {
     isWrapping: false,
   }),
   shared: { turtles: {} },
+  // Named after the `x`, `y` and `heading` blocks, so a Status tool holding them shows these (11 §6.1).
+  // A turtle not made yet is at home: the centre, facing up.
+  statusFields: (thread, shared) => {
+    const turtle = shared.turtles[thread.turtle];
+    return { x: turtle?.x ?? 0, y: turtle?.y ?? 0, heading: turtle?.heading ?? 0 };
+  },
 };
 
 export default memory;

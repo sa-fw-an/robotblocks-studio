@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { MODE_NAMES, modeOffsets } from '../modes';
+import { MODE_NAMES, listModes, modeOffsets } from '../modes';
 
 test('every mode of v3 is a choice, from its 7-note modes to its pentatonics and custom', () => {
   expect(MODE_NAMES).toHaveLength(43);
@@ -22,4 +22,11 @@ test('v3 mode aliases share steps: aeolian is the natural minor, jazz minor the 
 
 test('the custom mode is every semitone until define-mode makes one, as in v3', () => {
   expect(modeOffsets('custom')).toHaveLength(12);
+});
+
+test("the music.modes service lists every mode in v3's picker order, with the semitones of its notes", () => {
+  const modes = listModes();
+
+  expect(modes.map((mode) => mode.name)).toEqual(MODE_NAMES);
+  expect(modes.find((mode) => mode.name === 'hirajoshi')?.semitones).toEqual([0, 1, 5, 6, 10]);
 });

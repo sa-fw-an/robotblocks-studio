@@ -12,4 +12,7 @@ export type PluginMemory<
   copyFromStarter?: readonly string[];
   // Thread-memory fields the Status tool shows for each running thread (06 §5.1).
   showInStatus?: readonly string[];
+  // Method syntax, so a plugin's memory with its own types still fits where any memory is expected.
+  /** More fields for the Status tool, worked out from this thread's memory and the shared memory together (06 §5.1). */
+  statusFields?(thread: Thread, shared: Shared): PlainObject;
 };

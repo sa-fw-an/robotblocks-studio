@@ -21,6 +21,8 @@ type LogicSharedMemory = {
 const memory: PluginMemory<LogicThreadMemory, LogicSharedMemory> = {
   thread: { variables: {}, calls: [], switches: [] },
   shared: { variables: {} },
+  // Each variable by its name key, so a Status tool holding a `get` block shows it, as v3's status shows a box.
+  statusFields: (thread, shared) => ({ ...shared.variables, ...thread.variables }),
 };
 
 export default memory;

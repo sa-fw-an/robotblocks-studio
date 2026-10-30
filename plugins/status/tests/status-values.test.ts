@@ -31,3 +31,7 @@ test('the columns are every field any thread shows, in the order they first appe
 
   expect(listFields(threads)).toEqual(['music.tempo', 'music.key']);
 });
+
+test('a whole-number fraction, like a variable counted up by change-by, shows as the number', () => {
+  expect(valueText({ top: 4, bottom: 1 }, YES_NO)).toBe('4');
+});
