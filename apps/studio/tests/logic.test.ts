@@ -35,7 +35,7 @@ test('variables start at their starting value in every headless run', async () =
   expect([...printedLines(first.messages), ...printedLines(second.messages)]).toEqual(['1', '1']);
 });
 
-test('listen runs its action as the turtle of the stack that listened, as v3 does', async () => {
+test('listen runs its action as the turtle of the stack that listened', async () => {
   const base = await startTestBase(['logic', 'stage', 'turtle']);
   openProject(base, readTestFile('projects/listen-turtle.json'));
 
@@ -45,7 +45,7 @@ test('listen runs its action as the turtle of the stack that listened, as v3 doe
   expect(printedLines(result.messages)).toEqual(['100']);
 });
 
-test('a listen hears a broadcast sent at the same moment by a stack that ran first, as v3 does', async () => {
+test('a listen hears a broadcast sent at the same moment by a stack that ran first', async () => {
   const base = await startTestBase(['logic', 'stage', 'turtle']);
   openProject(base, readTestFile('projects/listen-same-time.json'));
 

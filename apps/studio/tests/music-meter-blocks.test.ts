@@ -132,7 +132,7 @@ test('golden timing: current meter reads 3:4 at the exact time after a note', as
   expect(printTimes(messages)).toEqual(exactStarts(['1/4', '1/4']).slice(1));
 });
 
-test('golden timing: notes played of 0 prints 0 after a note, as in v3', async () => {
+test('golden timing: notes played of 0 prints 0 after a note', async () => {
   const { messages } = await runStacks([
     [
       noteOf('1/4'),
@@ -143,7 +143,7 @@ test('golden timing: notes played of 0 prints 0 after a note, as in v3', async (
   expect(printedTexts(messages)).toEqual(['0']);
 });
 
-test('on every beat starts a helper that reads its owner notes, as v3 companion turtle does', async () => {
+test('on every beat starts a helper that reads its owner notes, like a companion turtle', async () => {
   const { messages } = await runStacks(
     [
       [
@@ -158,7 +158,7 @@ test('on every beat starts a helper that reads its owner notes, as v3 companion 
   expect(printedTexts(messages)).toEqual(['A4', 'C5']);
 });
 
-test('on every note runs its action in the same thread, so it reads the note starting, as in v3', async () => {
+test('on every note runs its action in the same thread, so it reads the note starting', async () => {
   const { messages } = await runStacks(
     [
       [

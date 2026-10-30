@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import { block, projectText, withPlug } from './music-rhythm-project';
 import { openProject, startTestBase } from './test-base';
 
-// The made block's id waits in a variable, as in v3's Music Blocks demo.
+// The made block's id waits in a variable, as in the RobotBlocks Studio Demo example.
 function withBox(made: ReturnType<typeof block>) {
   return withPlug(made, 'block', block('logic.get', { name: 'box' }));
 }

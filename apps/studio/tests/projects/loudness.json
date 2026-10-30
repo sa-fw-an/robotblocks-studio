@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "id": "p_v3loudness",
-  "title": "v3 loudness",
+  "id": "p_loudness",
+  "title": "Loudness",
   "created": "2026-10-29T00:00:00Z",
   "modified": "2026-10-29T00:00:00Z",
   "app": "0.1.0",

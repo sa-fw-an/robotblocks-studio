@@ -13,7 +13,7 @@ async function listColorNames(): Promise<string[]> {
 }
 
 test.each(Object.entries(THEMES))(
-  'the %s theme has v3 colours for every colour name in the repo',
+  'the %s theme has a colour for every colour name in the repo',
   async (_themeName, theme) => {
     const missing = (await listColorNames()).filter((name) => !(name in theme.blocks));
 
