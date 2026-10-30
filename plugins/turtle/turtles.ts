@@ -37,7 +37,7 @@ export function makeTurtleAtHome(stack: string, number: number): Turtle {
 }
 
 /** The turtle of this stack. A stack's turtle is made at home the first time it is used. */
-export function turtleOfStack(ctx: BlockCtx, stack: BlockId): Turtle {
+export function turtleOfStack(ctx: Pick<BlockCtx, 'sharedMemory'>, stack: BlockId): Turtle {
   const turtles = ctx.sharedMemory(memory).turtles;
   const found = turtles[stack];
   if (found !== undefined) return found;
