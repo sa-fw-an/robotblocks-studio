@@ -8,7 +8,7 @@ import {
   stackIndexOf,
 } from '../project-blocks';
 
-// First the block lets go of where it hangs, then it and everything below it go (v3's delete block).
+// First the block lets go of where it hangs, then it and everything below it go.
 function unhookChange(ctx: BlockCtx, project: Project, block: string): Change {
   const index = stackIndexOf(project, block);
   const stack = project.stacks[index];

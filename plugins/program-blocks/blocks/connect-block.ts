@@ -16,7 +16,7 @@ export default defineBlock({
   name: 'connect-block',
   palette: 'program',
   shape: 'command',
-  // Like v3's connect blocks: hangs a loose stack below a block, or in its `do` mouth.
+  // Hangs a loose stack below a block, or in its `do` mouth.
   slots: {
     parent: { type: 'text', default: '' },
     place: { type: 'dropdown', default: NEXT, options: [NEXT, 'do'] },
