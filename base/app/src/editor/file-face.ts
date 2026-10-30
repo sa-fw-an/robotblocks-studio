@@ -1,4 +1,4 @@
-import { isPlainObject } from '@rbs/plugin-api';
+import { isPlainObject, ROW_HEIGHT } from '@rbs/plugin-api';
 import type {
   IconName,
   Project,
@@ -9,13 +9,17 @@ import type {
 import type { FindText } from '../find-text';
 import { kindOf } from '../pickers/open-slot';
 
-/** What a file slot shows: what it wants while empty, or the chosen file's name (08 §4.2). */
+/** What a file slot shows: what it wants while empty, a picture's thumbnail, or the chosen file's name (08 §4.2). */
 export type FileFace =
-  { shows: 'wanted'; icon: IconName } | { shows: 'name'; icon: IconName | undefined };
+  | { shows: 'wanted'; icon: IconName }
+  | { shows: 'picture'; asset: ProjectAsset }
+  | { shows: 'name'; icon: IconName | undefined };
 
 /** The size of the icon a file slot shows, and the gap after it, in px. */
 export const FILE_ICON_SIZE = 16;
 export const FILE_ICON_GAP = 4;
+/** A picture's thumbnail is a square that fits the slot's row, with a little room above and below. */
+export const THUMBNAIL_SIZE = ROW_HEIGHT - 8;
 
 // A file slot's kind is the first part of a media type, like `image` for `image/png` (04 §5.2).
 const KIND_ICONS: Record<string, IconName> = { image: 'image', audio: 'speaker' };
@@ -47,10 +51,12 @@ export function findFileFace(
   const kind = kindOf(slot) ?? '';
   const asset = chosenAsset(project, value);
   if (asset === undefined) return { shows: 'wanted', icon: KIND_ICONS[kind] ?? 'file' };
+  if (kind === 'image') return { shows: 'picture', asset };
   return { shows: 'name', icon: KIND_ICONS[kind] };
 }
 
-/** How wide a file slot's icon is, with the gap before its words. */
+/** How wide a file slot's icon or thumbnail is, with the gap before its words. */
 export function fileFaceWidth(face: FileFace): number {
+  if (face.shows === 'picture') return THUMBNAIL_SIZE;
   return face.icon === undefined ? 0 : FILE_ICON_SIZE + FILE_ICON_GAP;
 }

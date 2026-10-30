@@ -156,6 +156,7 @@ function useEditor(
             },
           }),
           userSettings: parts.userSettings,
+          readAsset: (asset) => base.assets.read(asset),
         },
         parts.editorState,
       ),

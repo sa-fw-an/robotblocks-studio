@@ -59,7 +59,9 @@ function fileContent(parts: LayoutParts, row: SlotRow): BoxContent {
   const file = findFileFace(parts.project, row.definition, row.value);
   const asset = chosenAsset(parts.project, row.value);
   const fullText = asset?.name ?? wantedFileWords(row.definition, parts.findText);
-  const width = fileFaceWidth(file) + parts.measureText(shortText(fullText), BLOCK_FONT_SIZE);
+  // A thumbnail stands in for the picture's name; the name is still its tip and its spoken name.
+  const words = file.shows === 'picture' ? '' : shortText(fullText);
+  const width = fileFaceWidth(file) + parts.measureText(words, BLOCK_FONT_SIZE);
   return { fullText, file, width };
 }
 

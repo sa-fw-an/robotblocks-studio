@@ -127,7 +127,7 @@
   unicode-bidi: plaintext;
 }
 
-/* A file slot shows its kind's icon beside its words. The icon is quiet, and so are the words
+/* A file slot shows an icon or a thumbnail beside its words. The icon is quiet, and so are the words
    that say what an empty slot wants, so they read as a hint, not a value (08 §4.2). */
 .rbs-value-box span.rbs-file-face {
   display: flex;
@@ -145,6 +145,12 @@
 
 .rbs-file-face.is-wanted {
   color: var(--ui-muted);
+}
+
+.rbs-file-thumbnail {
+  flex: none;
+  border-radius: var(--rbs-radius-badge);
+  object-fit: contain;
 }
 
 /* Right to left, the workspace and the palette blocks are mirrored: shapes, places and slots (08 §4.3).

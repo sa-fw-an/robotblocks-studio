@@ -1,5 +1,5 @@
 import type { Registry } from '@rbs/kernel';
-import type { BlockId, PluginApi, Project } from '@rbs/plugin-api';
+import type { AssetsApi, BlockId, PluginApi, Project } from '@rbs/plugin-api';
 import { lookUpBlock } from '../block-looks';
 import type { BlockLook } from '../block-looks';
 import type { EditorViewStore } from '../editor-view';
@@ -13,6 +13,8 @@ import type { Fragments } from './fragments';
 import type { MeasureText, StackLayout } from './layout-types';
 import type { MovingBlocks } from './moving-blocks';
 import { makeRunFeedback } from './run-feedback';
+import { makeThumbnails } from './thumbnails';
+import type { Thumbnails } from './thumbnails';
 import type { RunFeedbackParts, RunFeedbackSource } from './run-feedback';
 import { makeTrash } from './trash';
 import type { Trash } from './trash';
@@ -50,6 +52,8 @@ export type BlockEditorParts = {
   fragments: Fragments;
   // My Blocks are kept per user, with the other user settings (08 §9).
   userSettings: UserSettings;
+  /** Reads a project file's bytes, for the thumbnail a picture's file slot shows (08 §4.2). */
+  readAsset: AssetsApi['read'];
 };
 
 // The page elements the drag needs to hit-test. The components fill these in when they mount.
@@ -65,6 +69,7 @@ export type BlockEditor = BlockEditorParts &
     findLook: (fullName: string) => BlockLook | undefined;
     layoutsFor: (project: Project) => StackLayout[];
     layoutMoving: (project: Project, moving: MovingBlocks) => StackLayout;
+    thumbnails: Thumbnails;
     elements: EditorElements;
   };
 
@@ -125,6 +130,7 @@ export function makeBlockEditor(parts: BlockEditorParts, state: EditorState): Bl
     ...state,
     findLook,
     ...makeLayouts(parts, findLook),
+    thumbnails: makeThumbnails(parts.readAsset),
     elements: { workspace: null, palette: null, trashButton: null },
   };
 }
