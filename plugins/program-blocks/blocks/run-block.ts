@@ -6,7 +6,7 @@ export default defineBlock({
   palette: 'program',
   shape: 'command',
   slots: BLOCK_SLOTS,
-  // Like v3: a start block starts its stack as a new thread; any other block runs, with the
+  // A start block starts its stack as a new thread; any other block runs, with the
   // blocks below it, inside this thread. A stop or return in there ends only that run.
   *run(ctx, { block }) {
     const found = readBlock(ctx, ctx.program.read(), block);

@@ -6,7 +6,7 @@ import type { MadeBlocks } from '../templates';
 // A made block starts a new stack to the right of the stack that made it, one row lower each time.
 const NEW_STACK_GAP = 400;
 const STACK_ROW = 60;
-// Like v3, the thread waits a moment after making a block, so you see it appear.
+// The thread waits a moment after making a block, so you see it appear.
 const WAIT_AFTER_MAKING = 1;
 const TOP_PREFIX = 'made';
 const INSIDE_PREFIX = 'madeinside';
