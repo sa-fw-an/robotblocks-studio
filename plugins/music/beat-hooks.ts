@@ -67,22 +67,27 @@ function beatTimesInside(note: NoteSpan, pickup: Fraction): number[] {
   }
 }
 
-// v3's strong beats before any on-strong-beat runs, from its set meter (v3 MeterActions.js setMeter).
-const DEFAULT_STRONG_BEATS: Record<string, number[]> = {
-  '4/4': [1, 3],
-  '2/4': [1],
-  '3/4': [1],
-  '6/8': [1, 4],
-};
+const PULSES_PER_COMPOUND_BEAT = 3;
+const QUADRUPLE = 4;
+const QUADRUPLE_STRONG_BEATS = [1, 3];
+
+// The strong beats before any on-strong-beat runs. v3 knew only 2/4, 3/4, 4/4 and 6/8 (v3 MeterActions.js
+// setMeter); a meter of 6, 9 or 12 is compound, strong every third pulse, and 4 beats are strong on 1 and 3.
+function defaultStrongBeats(beatsPerBar: number): number[] {
+  if (beatsPerBar === QUADRUPLE) return QUADRUPLE_STRONG_BEATS;
+  const isCompound =
+    beatsPerBar > PULSES_PER_COMPOUND_BEAT && beatsPerBar % PULSES_PER_COMPOUND_BEAT === 0;
+  if (!isCompound) return [1];
+  const beats = beatsPerBar / PULSES_PER_COMPOUND_BEAT;
+  return Array.from({ length: beats }, (_beat, index) => 1 + index * PULSES_PER_COMPOUND_BEAT);
+}
 
 function strongBeatsOf(thread: MusicThreadMemory): number[] {
   const hookBeats = thread.beatHooks.flatMap((hook) =>
     hook.every === 'strong-beat' ? [hook.beat] : [],
   );
   if (hookBeats.length > 0 || thread.meter === null) return hookBeats;
-  const { beatsPerBar, beatValue } = thread.meter;
-  const meter = `${String(beatsPerBar)}/${String(beatValue.bottom / beatValue.top)}`;
-  return DEFAULT_STRONG_BEATS[meter] ?? [];
+  return defaultStrongBeats(thread.meter.beatsPerBar);
 }
 
 function isWholeNumber(fraction: Fraction, wholeNumber: number): boolean {
