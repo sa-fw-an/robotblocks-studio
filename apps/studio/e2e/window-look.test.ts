@@ -67,3 +67,26 @@ test('on a wide window the run tray sits in the middle of the toolbar', async ({
   const middle = (tray?.x ?? 0) + (tray?.width ?? 0) / 2;
   expect(Math.abs(middle - 1280 / 2)).toBeLessThan(1);
 });
+
+// The tip hangs inward from the button's end, so however long its words are, the dialog's edge can't cut it off.
+test("a dialog's close button shows its whole tip inside the dialog, not cut off at its edge", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openApp(page);
+  await pickPreset(page, 'Studio');
+  await chooseProjectAction(page, 'Tools…');
+  const tools = page.getByRole('dialog', { name: 'Tools' });
+  const close = tools.getByRole('button', { name: 'Close Tools' });
+  await close.hover();
+
+  const isInside = await close.evaluate((button) => {
+    const dialog = button.closest('[role="dialog"]')?.getBoundingClientRect();
+    const own = button.getBoundingClientRect();
+    const tip = getComputedStyle(button, '::after');
+    const left = own.left + parseFloat(tip.left);
+    const right = left + parseFloat(tip.width);
+    return dialog !== undefined && left >= dialog.left && right <= own.right + 0.5;
+  });
+  expect(isInside).toBe(true);
+});
