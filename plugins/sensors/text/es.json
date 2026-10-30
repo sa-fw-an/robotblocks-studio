@@ -7,7 +7,8 @@
   "ask-box": {
     "label": "Pregunta",
     "question": "Escribe una respuesta",
-    "ok": "Aceptar"
+    "ok": "Aceptar",
+    "cancel": "Cancelar"
   },
   "when-key-pressed": {
     "label": "al pulsar una tecla",
@@ -74,7 +75,7 @@
   "ask": {
     "label": "preguntar",
     "slots": { "question": "pregunta" },
-    "help": "Muestra una pregunta en la barra de estado y espera hasta que se responde. El bloque respuesta da luego lo que se escribió."
+    "help": "Muestra una pregunta en un cuadro de diálogo y espera hasta que se responde. El bloque respuesta da luego lo que se escribió."
   },
   "answer": {
     "label": "respuesta",
