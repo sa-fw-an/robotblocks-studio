@@ -92,11 +92,47 @@ test('sprites are painted on their own canvas, on top of the drawing', () => {
     at: { x: 0, y: 0 },
     heading: 0,
     size: 40,
+    layer: 'actor',
   });
 
   painter.paint();
 
   expect(callNames(spriteContext)).toContain('drawImage');
+});
+
+test('a turtle is painted over a picture shown after it, and turtles keep their age order', () => {
+  const { picture, painter, spriteContext } = startPainter();
+  const at = { x: 0, y: 0 };
+  placeSprite(picture, 'turtle.s1', {
+    image: 'turtle.svg',
+    at,
+    heading: 0,
+    size: 40,
+    layer: 'actor',
+  });
+  placeSprite(picture, 'media.s1.1', {
+    image: 'big.png',
+    at,
+    heading: 0,
+    size: 800,
+    layer: 'scene',
+  });
+  placeSprite(picture, 'turtle.s2', {
+    image: 'turtle.svg',
+    at,
+    heading: 0,
+    size: 60,
+    layer: 'actor',
+  });
+
+  painter.paint();
+
+  const drawn = spriteContext.calls.filter((call) => call.startsWith('drawImage'));
+  expect(drawn).toEqual([
+    'drawImage(-400, -400, 800, 800)',
+    'drawImage(-20, -20, 40, 40)',
+    'drawImage(-30, -30, 60, 60)',
+  ]);
 });
 
 test('many changes in one frame tell the painter once', async () => {
@@ -123,6 +159,7 @@ test('"50 turtles drawing together stay under about 16 ms per screen frame" (pai
         at: { x: turtle, y: frame },
         heading: frame,
         size: 40,
+        layer: 'actor',
       });
     }
     painter.paint();

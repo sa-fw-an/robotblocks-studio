@@ -3,13 +3,19 @@ import type { Booking } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { NAMED_COLORS } from '../named-colors';
 import { paintEndPicture } from '../picture-service';
-import type { StageDrawing, StagePictureService } from '../services';
+import type { StageDrawing, StagePictureService, StageSprite } from '../services';
 import { callNames, makeFakeContext } from './fake-context';
 import { startStageWorld } from './stage-world';
 
 const RED = { hue: 0, shade: 50, grey: 100 };
 const PEN = { color: RED, translucency: 0, size: 4 };
-const SPRITE = { image: 'turtle.svg', at: { x: 0, y: 0 }, heading: 0, size: 40 };
+const SPRITE: StageSprite = {
+  image: 'turtle.svg',
+  at: { x: 0, y: 0 },
+  heading: 0,
+  size: 40,
+  layer: 'actor',
+};
 
 function line(x: number): StageDrawing {
   return {

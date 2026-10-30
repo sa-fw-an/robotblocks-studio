@@ -32,6 +32,8 @@ export type ExampleRun = {
   drawingCount: number;
   // The turtles shown on the stage at run time 0, each once, in the order they first showed.
   turtlesAtStart: string[];
+  // Each time a sprite was shown or moved: its id and the run time it shows at.
+  spriteShows: { id: string; at: number }[];
 };
 
 export function readExampleFile(name: string): string {
@@ -169,5 +171,8 @@ export async function runExample(fileText: string): Promise<ExampleRun> {
     // A clear only wipes the stage, so it doesn't count as drawing.
     drawingCount: drawingsOn(stage).filter((drawing) => drawing.kind !== 'clear').length,
     turtlesAtStart: turtlesShownAtStart(stage),
+    spriteShows: stage.bookings.flatMap((booking) =>
+      booking.kind === 'showSprite' ? [{ id: booking.id, at: booking.at }] : [],
+    ),
   };
 }

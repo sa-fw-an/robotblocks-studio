@@ -54,7 +54,8 @@ export function makeStagePainter(parts: PainterParts): StagePainter {
 
   function paint(): void {
     paintDrawingCanvas(parts, frameFor(parts.drawingContext), painted);
-    paintSprites(frameFor(parts.spriteContext), dressedSprites(picture), parts.findImage);
+    const sprites = dressedSprites(picture).map((dressed) => dressed.sprite);
+    paintSprites(frameFor(parts.spriteContext), sprites, parts.findImage);
   }
 
   return {
