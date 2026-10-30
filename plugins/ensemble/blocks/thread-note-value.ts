@@ -7,6 +7,6 @@ export default defineBlock({
   shape: 'value',
   gives: 'number',
   slots: THREAD_NAME_SLOTS,
-  // v3's turtle note value: the value of the note the named turtle plays now, else its last one.
+  // The value of the note the named turtle plays now, else its last one.
   run: (ctx, { name }) => playedBy(ctx, name).noteValue,
 });
