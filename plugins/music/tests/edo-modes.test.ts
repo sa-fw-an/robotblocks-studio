@@ -1,4 +1,6 @@
 import { expect, test } from 'vitest';
+import arpeggio from '../blocks/arpeggio';
+import chord from '../blocks/chord';
 import defineMode from '../blocks/define-mode';
 import invert from '../blocks/invert';
 import measureScalar from '../blocks/measure-scalar';
@@ -105,4 +107,21 @@ test('in a 19-note mode of equal-19 scalar-delta-pitch counts its steps: mi 4 do
   runBlock(pitch, world, { pitch: 'do 4' });
 
   expect(runBlock(scalarDeltaPitch, world)).toBe(-6);
+});
+
+test('in a 7-note mode of equal-19 a scalar chord builds on its notes: triad-root on do 4 is do, mi, sol', () => {
+  const world = inEqual19Mode(MAJOR_19, [mouthOf([pitch, { pitch: 'do 4' }])]);
+
+  runBlock(chord, world, { chord: 'triad-root' });
+
+  const pitches = world.sent.find((message) => message.name === 'music.notePlayed')?.data;
+  expect(pitches).toMatchObject({ pitches: ['do 4', 'mi 4', 'sol 4'] });
+});
+
+test('in a 7-note mode of equal-19 a scalar arpeggio walks its notes: triad-root on re 4 is re, fa, la', () => {
+  const world = inEqual19Mode(MAJOR_19, [mouthOf([pitch, { pitch: 're 4' }])]);
+
+  runBlock(arpeggio, world, { chord: 'triad-root' });
+
+  expect(playedNames(world)).toEqual(['re 4', 'fa 4', 'la 4']);
 });
