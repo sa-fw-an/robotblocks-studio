@@ -62,7 +62,12 @@
     },
     "b215": { "name": "logic.do", "slots": { "name": "calculate value" } },
     "b432": { "name": "music.free-time", "inside": { "do": "b434" } },
-    "b0": { "name": "logic.action", "slots": { "name": "move" }, "inside": { "do": "b3" } },
+    "b0": {
+      "name": "logic.action",
+      "slots": { "name": "move" },
+      "inside": { "do": "b3" },
+      "collapsed": true
+    },
     "b394": { "name": "ensemble.name" },
     "b392": { "name": "logic.plus", "slots": { "left": { "block": "b394" }, "right": "_index" } },
     "b390": {
@@ -136,7 +141,8 @@
     "b10": {
       "name": "logic.action",
       "slots": { "name": "look above" },
-      "inside": { "do": "b390" }
+      "inside": { "do": "b390" },
+      "collapsed": true
     },
     "b329": { "name": "ensemble.name" },
     "b328": { "name": "logic.plus", "slots": { "left": { "block": "b329" }, "right": "_index" } },
@@ -212,7 +218,8 @@
     "b13": {
       "name": "logic.action",
       "slots": { "name": "look below" },
-      "inside": { "do": "b324" }
+      "inside": { "do": "b324" },
+      "collapsed": true
     },
     "b66": { "name": "turtle.pen-up", "next": "b70" },
     "b70": { "name": "logic.set", "slots": { "value": 55, "name": "box1" }, "next": "b72" },
@@ -236,7 +243,12 @@
       "slots": { "left": { "block": "b297" }, "right": "_move_down" }
     },
     "b295": { "name": "v3.listen", "slots": { "arg1": { "block": "b296" }, "arg2": "move down" } },
-    "b67": { "name": "logic.action", "slots": { "name": "common" }, "inside": { "do": "b66" } },
+    "b67": {
+      "name": "logic.action",
+      "slots": { "name": "common" },
+      "inside": { "do": "b66" },
+      "collapsed": true
+    },
     "b76": { "name": "logic.do", "slots": { "name": "common" }, "next": "b318" },
     "b318": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 0 }, "next": "b314" },
     "b316": { "name": "media.image" },
@@ -291,7 +303,12 @@
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b103" }, "y": { "block": "b107" } }
     },
-    "b75": { "name": "logic.start", "slots": { "name": "1" }, "inside": { "do": "b76" } },
+    "b75": {
+      "name": "logic.start",
+      "slots": { "name": "1" },
+      "inside": { "do": "b76" },
+      "collapsed": true
+    },
     "b120": { "name": "logic.do", "slots": { "name": "common" }, "next": "b123" },
     "b125": { "name": "ensemble.name" },
     "b124": {
@@ -339,7 +356,12 @@
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b147" }, "y": { "block": "b151" } }
     },
-    "b119": { "name": "logic.start", "slots": { "name": "2" }, "inside": { "do": "b120" } },
+    "b119": {
+      "name": "logic.start",
+      "slots": { "name": "2" },
+      "inside": { "do": "b120" },
+      "collapsed": true
+    },
     "b156": { "name": "logic.do", "slots": { "name": "common" }, "next": "b159" },
     "b161": { "name": "ensemble.name" },
     "b160": {
@@ -399,7 +421,12 @@
       "inside": { "do": "b194d" }
     },
     "b194d": { "name": "logic.do", "slots": { "name": "move", "inputs": [] } },
-    "b155": { "name": "logic.start", "slots": { "name": "3" }, "inside": { "do": "b156" } },
+    "b155": {
+      "name": "logic.start",
+      "slots": { "name": "3" },
+      "inside": { "do": "b156" },
+      "collapsed": true
+    },
     "b203": { "name": "logic.set", "slots": { "name": "value", "value": 0 }, "next": "b301" },
     "b306": { "name": "ensemble.name" },
     "b305": { "name": "logic.plus", "slots": { "left": { "block": "b306" }, "right": "_box" } },
@@ -443,7 +470,8 @@
     "b199": {
       "name": "logic.action",
       "slots": { "name": "calculate value" },
-      "inside": { "do": "b203" }
+      "inside": { "do": "b203" },
+      "collapsed": true
     },
     "b74": { "name": "logic.get", "slots": { "name": "box2" } },
     "b16": { "name": "turtle.forward", "slots": { "steps": { "block": "b74" } }, "next": "b24" },
@@ -464,7 +492,12 @@
       "next": "b17"
     },
     "b17": { "name": "logic.do", "slots": { "name": "look above" } },
-    "b218": { "name": "logic.action", "slots": { "name": "move up" }, "inside": { "do": "b16" } },
+    "b218": {
+      "name": "logic.action",
+      "slots": { "name": "move up" },
+      "inside": { "do": "b16" },
+      "collapsed": true
+    },
     "b224": { "name": "logic.do", "slots": { "name": "common" }, "next": "b227" },
     "b229": { "name": "ensemble.name" },
     "b228": {
@@ -512,7 +545,12 @@
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b251" }, "y": { "block": "b255" } }
     },
-    "b223": { "name": "logic.start", "slots": { "name": "4" }, "inside": { "do": "b224" } },
+    "b223": {
+      "name": "logic.start",
+      "slots": { "name": "4" },
+      "inside": { "do": "b224" },
+      "collapsed": true
+    },
     "b260": { "name": "logic.do", "slots": { "name": "common" }, "next": "b263" },
     "b265": { "name": "ensemble.name" },
     "b264": {
@@ -560,7 +598,12 @@
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b287" }, "y": { "block": "b291" } }
     },
-    "b259": { "name": "logic.start", "slots": { "name": "5" }, "inside": { "do": "b260" } },
+    "b259": {
+      "name": "logic.start",
+      "slots": { "name": "5" },
+      "inside": { "do": "b260" },
+      "collapsed": true
+    },
     "b347": { "name": "logic.do", "slots": { "name": "common" }, "next": "b348" },
     "b350": { "name": "ensemble.name" },
     "b349": {
@@ -608,7 +651,12 @@
       "name": "turtle.set-xy",
       "slots": { "x": { "block": "b372" }, "y": { "block": "b376" } }
     },
-    "b344": { "name": "logic.start", "slots": { "name": "6" }, "inside": { "do": "b347" } },
+    "b344": {
+      "name": "logic.start",
+      "slots": { "name": "6" },
+      "inside": { "do": "b347" },
+      "collapsed": true
+    },
     "b387": { "name": "logic.get", "slots": { "name": "box2" } },
     "b388": { "name": "turtle.back", "slots": { "steps": { "block": "b387" } }, "next": "b383" },
     "b385": { "name": "ensemble.name" },
@@ -622,6 +670,11 @@
       "next": "b429"
     },
     "b429": { "name": "logic.do", "slots": { "name": "look below" } },
-    "b380": { "name": "logic.action", "slots": { "name": "move down" }, "inside": { "do": "b388" } }
+    "b380": {
+      "name": "logic.action",
+      "slots": { "name": "move down" },
+      "inside": { "do": "b388" },
+      "collapsed": true
+    }
   }
 }

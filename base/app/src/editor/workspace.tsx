@@ -17,6 +17,7 @@ import { projectAfterMove } from './move-step';
 import type { MovingBlocks } from './moving-blocks';
 import { panToBlock } from './pan-zoom';
 import { failureWords } from './run-feedback';
+import { useHiddenFailures } from './hidden-problem';
 import { findSpotPoint } from './spot-targets';
 import { SlotPicker } from './slot-picker';
 import { StackView } from './stack-view';
@@ -168,6 +169,7 @@ function useWorkspaceStatus(
       ),
     [failed, editor],
   );
+  const hiddenFailures = useHiddenFailures(editor, project, failed);
   const misplaced = useMemo(() => listMisplacedBlocks(project, editor.registry), [project, editor]);
   // Only what the drag lifts, never its pointer, so a pointer move redraws no stack.
   const moving = useMemo(
@@ -179,13 +181,15 @@ function useWorkspaceStatus(
   return useMemo(
     () => ({
       failures,
+      hiddenFailures,
       misplaced,
       moving,
       selected,
       warningWords: (box: BlockBox) =>
         belongsInsideWords(editor, project.blocks[box.id]?.name ?? ''),
+      expandWords: editor.findText('editor.expandBadge'),
     }),
-    [failures, misplaced, moving, selected, editor, project],
+    [failures, hiddenFailures, misplaced, moving, selected, editor, project],
   );
 }
 

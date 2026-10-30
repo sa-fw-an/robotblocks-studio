@@ -91,7 +91,12 @@
     },
     "b46": { "name": "drums.play-drum", "slots": { "drum": "cup-drum" } },
     "b44": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b46" } },
-    "b15": { "name": "logic.action", "slots": { "name": "chunk1" }, "inside": { "do": "b16" } },
+    "b15": {
+      "name": "logic.action",
+      "slots": { "name": "chunk1" },
+      "inside": { "do": "b16" },
+      "collapsed": true
+    },
     "b59": { "name": "drums.play-drum", "slots": { "drum": "ride-bell" } },
     "b57": {
       "name": "music.note",
@@ -143,7 +148,12 @@
     },
     "b84": { "name": "music.rest" },
     "b82": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b84" } },
-    "b56": { "name": "logic.action", "slots": { "name": "chunk3" }, "inside": { "do": "b57" } },
+    "b56": {
+      "name": "logic.action",
+      "slots": { "name": "chunk3" },
+      "inside": { "do": "b57" },
+      "collapsed": true
+    },
     "b96": { "name": "drums.play-drum", "slots": { "drum": "snare" } },
     "b94": {
       "name": "music.note",
@@ -167,6 +177,11 @@
     },
     "b107": { "name": "music.rest" },
     "b105": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b107" } },
-    "b93": { "name": "logic.action", "slots": { "name": "chunk2" }, "inside": { "do": "b94" } }
+    "b93": {
+      "name": "logic.action",
+      "slots": { "name": "chunk2" },
+      "inside": { "do": "b94" },
+      "collapsed": true
+    }
   }
 }

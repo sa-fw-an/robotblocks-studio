@@ -70,6 +70,10 @@
     "cantPullOut": "{slot} no se puede sacar",
     "deleted": "Se borró {block}",
     "undid": "Deshecho: {label}",
+    "collapsed": "contraído",
+    "collapsedNow": "{block} contraído",
+    "expandedNow": "{block} expandido",
+    "cantCollapse": "{block} no se puede contraer",
     "redid": "Rehecho: {label}",
     "failed": "Problema en {block}: {problem}",
     "cut": "Cortado {block}",
@@ -347,6 +351,7 @@
           "keys": "Supr, Retroceso",
           "action": "Borrar el bloque"
         },
+        "collapse": { "keys": "C", "action": "Contraer o expandir el bloque" },
         "pullOut": { "keys": "U", "action": "Sacar el valor de una ranura como un bloque" },
         "menu": {
           "keys": "Mayús F10, tecla Menú",
@@ -470,6 +475,14 @@
     "belongsInside": "Esto funciona mejor dentro de un bloque {block}.",
     "warning": "Aviso",
     "blocksInTrashOne": "1 bloque",
+    "collapse": "Contraer",
+    "expand": "Expandir",
+    "expandBadge": "Expandir {hidden}",
+    "collapseAll": "Contraer todo",
+    "expandAll": "Expandir todo",
+    "hiddenCount": "…{count}",
+    "hiddenProblem": "Problema en {block}",
+    "showMe": "Muéstramelo",
     "blocksInTrash": "{count} bloques",
     "steps": {
       "add": "Agregar bloque",
@@ -479,6 +492,8 @@
       "duplicate": "Duplicar bloques",
       "paste": "Pegar bloques",
       "tidy": "Ordenar",
+      "collapse": "Contraer bloques",
+      "expand": "Expandir bloques",
       "setSlot": "Cambiar valor"
     },
     "errors": {

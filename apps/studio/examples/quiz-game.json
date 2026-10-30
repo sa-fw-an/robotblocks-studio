@@ -69,7 +69,7 @@
     "b456": { "name": "logic.wait", "slots": { "seconds": 2 }, "next": "b458" },
     "b458": { "name": "logic.print", "slots": { "value": "Thanks for Visiting! bye :)" } },
     "b112": { "name": "music.free-time", "inside": { "do": "b177" } },
-    "b0": { "name": "logic.start", "inside": { "do": "b112" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b112" }, "collapsed": true },
     "b9": { "name": "logic.get", "slots": { "name": "qa-heap" } },
     "b5": { "name": "data.set-heap", "slots": { "heap": { "block": "b9" } }, "next": "b10" },
     "b14": { "name": "logic.get", "slots": { "name": "box" } },
@@ -117,7 +117,12 @@
     },
     "b46": { "name": "logic.plus", "slots": { "left": "Q: ", "right": { "block": "b47" } } },
     "b44": { "name": "logic.print", "slots": { "value": { "block": "b46" } } },
-    "b62": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b5" } },
+    "b62": {
+      "name": "logic.action",
+      "slots": { "name": "action" },
+      "inside": { "do": "b5" },
+      "collapsed": true
+    },
     "b269": { "name": "logic.get", "slots": { "name": "currentAnswer" } },
     "b99": { "name": "data.set-heap", "slots": { "heap": { "block": "b269" } }, "next": "b472" },
     "b472": { "name": "logic.set", "slots": { "name": "ansCounter", "value": 1 }, "next": "b100" },
@@ -138,7 +143,8 @@
     "b109": {
       "name": "logic.action",
       "slots": { "name": "play answer" },
-      "inside": { "do": "b99" }
+      "inside": { "do": "b99" },
+      "collapsed": true
     },
     "b118": { "name": "logic.get", "slots": { "name": "qa-heap" } },
     "b117": { "name": "data.set-heap", "slots": { "heap": { "block": "b118" } }, "next": "b119" },
@@ -189,7 +195,8 @@
     "b114": {
       "name": "logic.action",
       "slots": { "name": "promptAnswer" },
-      "inside": { "do": "b117" }
+      "inside": { "do": "b117" },
+      "collapsed": true
     },
     "b81": { "name": "data.empty", "next": "b73" },
     "b73": { "name": "data.push", "slots": { "value": "b" }, "next": "b79" },
@@ -199,7 +206,12 @@
     "b463": { "name": "data.push", "slots": { "value": "e" }, "next": "b83" },
     "b82": { "name": "data.heap" },
     "b83": { "name": "logic.set", "slots": { "name": "A1", "value": { "block": "b82" } } },
-    "b168": { "name": "logic.action", "slots": { "name": "answer1" }, "inside": { "do": "b81" } },
+    "b168": {
+      "name": "logic.action",
+      "slots": { "name": "answer1" },
+      "inside": { "do": "b81" },
+      "collapsed": true
+    },
     "b85": { "name": "data.empty", "next": "b86" },
     "b86": { "name": "data.push", "slots": { "value": "f" }, "next": "b88" },
     "b88": { "name": "data.push", "slots": { "value": "a" }, "next": "b90" },
@@ -207,7 +219,12 @@
     "b92": { "name": "data.push", "slots": { "value": "e" }, "next": "b94" },
     "b96": { "name": "data.heap" },
     "b94": { "name": "logic.set", "slots": { "name": "A2", "value": { "block": "b96" } } },
-    "b171": { "name": "logic.action", "slots": { "name": "answer2" }, "inside": { "do": "b85" } },
+    "b171": {
+      "name": "logic.action",
+      "slots": { "name": "answer2" },
+      "inside": { "do": "b85" },
+      "collapsed": true
+    },
     "b72": { "name": "data.empty", "next": "b6" },
     "b6": {
       "name": "data.push",
@@ -286,7 +303,12 @@
     "b350": { "name": "data.push", "slots": { "value": 4 }, "next": "b3" },
     "b1": { "name": "data.heap" },
     "b3": { "name": "logic.set", "slots": { "name": "qa-heap", "value": { "block": "b1" } } },
-    "b174": { "name": "logic.action", "slots": { "name": "setQaHeap" }, "inside": { "do": "b72" } },
+    "b174": {
+      "name": "logic.action",
+      "slots": { "name": "setQaHeap" },
+      "inside": { "do": "b72" },
+      "collapsed": true
+    },
     "b246": { "name": "data.empty", "next": "b209" },
     "b210": { "name": "logic.get", "slots": { "name": "currentAnswerSize" } },
     "b211": { "name": "sensors.ask", "slots": { "question": "Enter a Letter" }, "next": "b214" },
@@ -306,7 +328,12 @@
       "next": "b218"
     },
     "b218": { "name": "data.empty" },
-    "b182": { "name": "logic.action", "slots": { "name": "getInput" }, "inside": { "do": "b246" } },
+    "b182": {
+      "name": "logic.action",
+      "slots": { "name": "getInput" },
+      "inside": { "do": "b246" },
+      "collapsed": true
+    },
     "b239": {
       "name": "logic.print",
       "slots": { "value": "Bravo! you are Correct :)" },
@@ -318,7 +345,8 @@
     "b223": {
       "name": "logic.action",
       "slots": { "name": "correctAns" },
-      "inside": { "do": "b239" }
+      "inside": { "do": "b239" },
+      "collapsed": true
     },
     "b222": { "name": "logic.print", "slots": { "value": "Oops! Wrong Answer." }, "next": "b430" },
     "b445": {
@@ -339,7 +367,12 @@
       "next": "b244"
     },
     "b244": { "name": "logic.wait", "slots": { "seconds": 2 } },
-    "b226": { "name": "logic.action", "slots": { "name": "wrongAns" }, "inside": { "do": "b222" } },
+    "b226": {
+      "name": "logic.action",
+      "slots": { "name": "wrongAns" },
+      "inside": { "do": "b222" },
+      "collapsed": true
+    },
     "b235": { "name": "logic.get", "slots": { "name": "guess" } },
     "b236": { "name": "logic.get", "slots": { "name": "currentAnswer" } },
     "b234": {
@@ -353,7 +386,12 @@
       "slots": { "test": { "block": "b234" } },
       "inside": { "then": "b237", "else": "b238" }
     },
-    "b230": { "name": "logic.action", "slots": { "name": "checkAns" }, "inside": { "do": "b233" } },
+    "b230": {
+      "name": "logic.action",
+      "slots": { "name": "checkAns" },
+      "inside": { "do": "b233" },
+      "collapsed": true
+    },
     "b258": {
       "name": "logic.print",
       "slots": { "value": "Hi there! Lets play a fun game" },
@@ -371,7 +409,8 @@
     "b255": {
       "name": "logic.action",
       "slots": { "name": "Instruction" },
-      "inside": { "do": "b258" }
+      "inside": { "do": "b258" },
+      "collapsed": true
     },
     "b273": { "name": "turtle.pen-up", "next": "b274" },
     "b276": { "name": "media.image" },
@@ -391,13 +430,19 @@
       "inside": { "do": "b283d" }
     },
     "b283d": { "name": "logic.do", "slots": { "name": "printHint", "inputs": [] } },
-    "b270": { "name": "logic.start", "slots": { "name": "Hint" }, "inside": { "do": "b273" } },
+    "b270": {
+      "name": "logic.start",
+      "slots": { "name": "Hint" },
+      "inside": { "do": "b273" },
+      "collapsed": true
+    },
     "b288": { "name": "logic.get", "slots": { "name": "currentHint" } },
     "b262": { "name": "logic.print", "slots": { "value": { "block": "b288" } } },
     "b285": {
       "name": "logic.action",
       "slots": { "name": "printHint" },
-      "inside": { "do": "b262" }
+      "inside": { "do": "b262" },
+      "collapsed": true
     },
     "b293": { "name": "data.empty", "next": "b294" },
     "b294": { "name": "data.push", "slots": { "value": "c" }, "next": "b296" },
@@ -406,7 +451,12 @@
     "b300": { "name": "data.push", "slots": { "value": "e" }, "next": "b302" },
     "b304": { "name": "data.heap" },
     "b302": { "name": "logic.set", "slots": { "name": "A3", "value": { "block": "b304" } } },
-    "b290": { "name": "logic.action", "slots": { "name": "answer3" }, "inside": { "do": "b293" } },
+    "b290": {
+      "name": "logic.action",
+      "slots": { "name": "answer3" },
+      "inside": { "do": "b293" },
+      "collapsed": true
+    },
     "b308": { "name": "data.empty", "next": "b309" },
     "b309": { "name": "data.push", "slots": { "value": "c" }, "next": "b311" },
     "b311": { "name": "data.push", "slots": { "value": "a" }, "next": "b313" },
@@ -414,7 +464,12 @@
     "b315": { "name": "data.push", "slots": { "value": "e" }, "next": "b317" },
     "b319": { "name": "data.heap" },
     "b317": { "name": "logic.set", "slots": { "name": "A4", "value": { "block": "b319" } } },
-    "b305": { "name": "logic.action", "slots": { "name": "answer4" }, "inside": { "do": "b308" } },
+    "b305": {
+      "name": "logic.action",
+      "slots": { "name": "answer4" },
+      "inside": { "do": "b308" },
+      "collapsed": true
+    },
     "b323": { "name": "data.empty", "next": "b324" },
     "b324": { "name": "data.push", "slots": { "value": "b" }, "next": "b326" },
     "b326": { "name": "data.push", "slots": { "value": "e" }, "next": "b328" },
@@ -422,7 +477,12 @@
     "b330": { "name": "data.push", "slots": { "value": "f" }, "next": "b332" },
     "b334": { "name": "data.heap" },
     "b332": { "name": "logic.set", "slots": { "name": "A5", "value": { "block": "b334" } } },
-    "b320": { "name": "logic.action", "slots": { "name": "answer5" }, "inside": { "do": "b323" } },
+    "b320": {
+      "name": "logic.action",
+      "slots": { "name": "answer5" },
+      "inside": { "do": "b323" },
+      "collapsed": true
+    },
     "b370": {
       "name": "logic.print",
       "slots": {
@@ -519,6 +579,11 @@
       "slots": { "left": "The correct answer is:", "right": { "block": "b468" } }
     },
     "b465": { "name": "logic.print", "slots": { "value": { "block": "b467" } } },
-    "b379": { "name": "logic.action", "slots": { "name": "temp" }, "inside": { "do": "b381" } }
+    "b379": {
+      "name": "logic.action",
+      "slots": { "name": "temp" },
+      "inside": { "do": "b381" },
+      "collapsed": true
+    }
   }
 }

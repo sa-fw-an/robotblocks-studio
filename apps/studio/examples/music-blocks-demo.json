@@ -46,7 +46,7 @@
       "slots": { "value": { "block": "b50" } },
       "inside": { "do": "b5" }
     },
-    "b0": { "name": "logic.start", "inside": { "do": "b4" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b4" }, "collapsed": true },
     "b182": { "name": "v3.openpalette", "slots": { "arg1": "rhythm" }, "next": "b190" },
     "b190": { "name": "turtle.pen-up", "next": "b43" },
     "b43": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 150 }, "next": "b26" },
@@ -169,7 +169,12 @@
     },
     "b105": { "name": "logic.wait", "slots": { "seconds": 3 }, "next": "b107" },
     "b107": { "name": "logic.print", "slots": { "value": "Hit the Play Button to continue." } },
-    "b1": { "name": "logic.action", "slots": { "name": "action" }, "inside": { "do": "b182" } },
+    "b1": {
+      "name": "logic.action",
+      "slots": { "name": "action" },
+      "inside": { "do": "b182" },
+      "collapsed": true
+    },
     "b69": { "name": "logic.get", "slots": { "name": "box" } },
     "b70": {
       "name": "program-blocks.delete-block",
@@ -245,7 +250,12 @@
     },
     "b121": { "name": "logic.wait", "slots": { "seconds": 2 }, "next": "b123" },
     "b123": { "name": "logic.print", "slots": { "value": "Hit the Play Button to continue." } },
-    "b10": { "name": "logic.action", "slots": { "name": "action1" }, "inside": { "do": "b70" } },
+    "b10": {
+      "name": "logic.action",
+      "slots": { "name": "action1" },
+      "inside": { "do": "b70" },
+      "collapsed": true
+    },
     "b24": { "name": "logic.print", "slots": { "value": "Enjoy Music Blocks" }, "next": "b75" },
     "b75": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 0 }, "next": "b87" },
     "b88": { "name": "logic.get", "slots": { "name": "box2" } },
@@ -259,7 +269,12 @@
       "name": "logic.print",
       "slots": { "value": "Click on the Play Button to replay this demo." }
     },
-    "b14": { "name": "logic.action", "slots": { "name": "action2" }, "inside": { "do": "b24" } },
+    "b14": {
+      "name": "logic.action",
+      "slots": { "name": "action2" },
+      "inside": { "do": "b24" },
+      "collapsed": true
+    },
     "b186": { "name": "media.image" },
     "b184": {
       "name": "media.costume",
@@ -268,6 +283,11 @@
     },
     "b42": { "name": "turtle.pen-up", "next": "b199" },
     "b199": { "name": "turtle.set-xy", "slots": { "x": -1000, "y": -1000 } },
-    "b187": { "name": "logic.start", "slots": { "name": "Mr. Mouse" }, "inside": { "do": "b184" } }
+    "b187": {
+      "name": "logic.start",
+      "slots": { "name": "Mr. Mouse" },
+      "inside": { "do": "b184" },
+      "collapsed": true
+    }
   }
 }

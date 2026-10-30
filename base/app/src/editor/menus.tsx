@@ -1,15 +1,24 @@
-import { useEffect, useRef } from 'react';
-import type { KeyboardEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { CSSProperties, KeyboardEvent, RefObject } from 'react';
 import type { BlockId, Position } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import { useFocusReturn } from '../focus-return';
 import { useCloseOnPressOutside } from '../press-outside';
+import { growOrigin, useContractOnClose } from '../popup-motion';
+import { isRightToLeft } from '../reading-direction';
 import { copyToClipboard, deleteBlocks, duplicateBlocks, pasteClipboard } from './block-actions';
 import type { BlockEditor } from './block-editor';
 import { Icon } from '../window/icons';
 import type { IconName } from '../window/icons';
 import { fillWords } from '../window/language-files';
 import { isSlotHidden } from './block-form';
+import {
+  canCollapse,
+  makeCollapseAllStep,
+  makeExpandAllStep,
+  makeFoldStep,
+} from './collapse-steps';
+import { placeMenu } from './menu-place';
 import { goHome, screenToWorld } from './pan-zoom';
 import { makeTidyStep } from './tidy-up';
 
@@ -58,6 +67,29 @@ function deleteJustThis({ editor, block }: MenuFor): void {
   deleteBlocks(editor, block, true);
 }
 
+function findBlockOf(editor: BlockEditor) {
+  return (name: string) => editor.findLook(name)?.definition;
+}
+
+function isCollapsedBlock({ editor, block }: MenuFor): boolean {
+  return editor.source.read().blocks[block]?.collapsed === true;
+}
+
+function canCollapseBlock({ editor, block }: MenuFor): boolean {
+  const project = editor.source.read();
+  return (
+    project.blocks[block]?.collapsed !== true && canCollapse(project, findBlockOf(editor), block)
+  );
+}
+
+function collapseBlock({ editor, block }: MenuFor): void {
+  editor.source.apply(makeFoldStep(editor.source.read(), block, true));
+}
+
+function expandBlock({ editor, block }: MenuFor): void {
+  editor.source.apply(makeFoldStep(editor.source.read(), block, false));
+}
+
 // Opens the form that names the copy (08 §9).
 function askMyBlockName({ editor, block }: MenuFor): void {
   editor.workspace.setState({ savingBlock: block });
@@ -75,6 +107,8 @@ const BLOCK_MENU: readonly MenuEntry[] = [
   },
   { words: 'editor.copy', icon: 'copy', isShown: isRealBlock, act: copy },
   { words: 'editor.delete', icon: 'trash', isShown: always, act: deleteJustThis },
+  { words: 'editor.collapse', icon: 'rollUp', isShown: canCollapseBlock, act: collapseBlock },
+  { words: 'editor.expand', icon: 'rollDown', isShown: isCollapsedBlock, act: expandBlock },
   {
     words: 'editor.myBlocks.saveTitle',
     icon: 'bookmark',
@@ -100,6 +134,23 @@ function home({ editor }: MenuFor): void {
   goHome(editor);
 }
 
+// Hidden when there is nothing to collapse or expand, as other items that don't apply are (08 §10).
+function canCollapseAll({ editor }: MenuFor): boolean {
+  return makeCollapseAllStep(editor.source.read(), findBlockOf(editor)).changes.length > 0;
+}
+
+function collapseAll({ editor }: MenuFor): void {
+  editor.source.apply(makeCollapseAllStep(editor.source.read(), findBlockOf(editor)));
+}
+
+function canExpandAll({ editor }: MenuFor): boolean {
+  return makeExpandAllStep(editor.source.read()).changes.length > 0;
+}
+
+function expandAll({ editor }: MenuFor): void {
+  editor.source.apply(makeExpandAllStep(editor.source.read()));
+}
+
 function canUndo({ editor }: MenuFor): boolean {
   return editor.source.canUndo();
 }
@@ -120,6 +171,8 @@ const WORKSPACE_MENU: readonly MenuEntry[] = [
   { words: 'editor.paste', icon: 'paste', isShown: hasClipboard, act: paste },
   { words: 'editor.tidyUp', icon: 'tidy', isShown: always, act: tidyUp },
   { words: 'editor.home', icon: 'home', isShown: always, act: home },
+  { words: 'editor.collapseAll', icon: 'rollUp', isShown: canCollapseAll, act: collapseAll },
+  { words: 'editor.expandAll', icon: 'rollDown', isShown: canExpandAll, act: expandAll },
   { words: 'editor.undo', icon: 'undo', isShown: canUndo, act: undo },
   { words: 'editor.redo', icon: 'redo', isShown: canRedo, act: redo },
 ];
@@ -131,9 +184,34 @@ function moveFocus(event: KeyboardEvent<HTMLDivElement>): void {
   items[(index + step + items.length) % items.length]?.focus();
 }
 
+// Escape closes the menu only; it must not also stop the program (09 §7.1).
+function pressMenuKey(event: KeyboardEvent<HTMLDivElement>, close: () => void): void {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    close();
+  }
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') moveFocus(event);
+}
+
+// Measured before the first paint, so the menu never shows off screen, and it grows from the point it opened at.
+function useMenuSpot(list: RefObject<HTMLDivElement | null>, at: Position): CSSProperties {
+  const [spot, setSpot] = useState<CSSProperties>({ left: at.x, top: at.y });
+  useLayoutEffect(() => {
+    const menu = list.current;
+    if (menu === null) return;
+    const size = { width: menu.offsetWidth, height: menu.offsetHeight };
+    const windowSize = { width: window.innerWidth, height: window.innerHeight };
+    const place = placeMenu(at, size, windowSize, isRightToLeft(menu));
+    setSpot({ ...place, transformOrigin: growOrigin(at, { ...place, ...size }) });
+  }, [list, at]);
+  return spot;
+}
+
 /** A normal list with arrow-key focus at a point on the page; Escape or a press outside closes it (08 §10, 09 §7). */
 function Menu(props: { label: string; at: Position; items: MenuItem[]; close: () => void }) {
   const list = useRef<HTMLDivElement>(null);
+  const spot = useMenuSpot(list, props.at);
+  useContractOnClose(list);
   useFocusReturn();
   useEffect(() => {
     list.current?.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus();
@@ -145,14 +223,9 @@ function Menu(props: { label: string; at: Position; items: MenuItem[]; close: ()
       role="menu"
       aria-label={props.label}
       className="rbs-menu"
-      style={{ left: props.at.x, top: props.at.y }}
+      style={spot}
       onKeyDown={(event) => {
-        // Escape closes the menu only; it must not also stop the program (09 §7.1).
-        if (event.key === 'Escape') {
-          event.preventDefault();
-          props.close();
-        }
-        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') moveFocus(event);
+        pressMenuKey(event, props.close);
       }}
     >
       {props.items.map((item) => (

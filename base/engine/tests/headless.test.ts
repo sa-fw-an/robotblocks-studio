@@ -70,6 +70,21 @@ test('a plugged random block is worked out once per run of the block', async () 
   expect(new Set(saidWords(result.messages)).size).toBe(6);
 });
 
+test('collapsed blocks still run everything they hide', async () => {
+  const collapsed = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'r1' }, collapsed: true },
+      r1: { name: 'test.repeat', slots: { times: 3 }, inside: { do: 'r2' }, collapsed: true },
+      r2: { name: 'test.say', slots: { words: 'tick' } },
+    },
+    ['s1'],
+  );
+
+  const result = await runHeadless(makeRunParts(collapsed), { seed: 1 });
+
+  expect(saidWords(result.messages)).toEqual(['tick', 'tick', 'tick']);
+});
+
 test('a finished headless run says so', async () => {
   const result = await runHeadless(makeRunParts(twoStacks), { seed: 1 });
 

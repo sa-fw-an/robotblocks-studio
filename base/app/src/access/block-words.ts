@@ -10,11 +10,12 @@ import type {
   ProjectSlotValue,
   SlotTypeName,
 } from '@rbs/plugin-api';
-import { markStack, pluggedBlockId } from '@rbs/program';
+import { pluggedBlockId } from '@rbs/program';
 import type { BlockLook } from '../block-looks';
 import type { FindText } from '../find-text';
+import { countHiddenBlocks } from '../editor/hidden-blocks';
 import type { FindSlotType } from '../editor/value-fit';
-import { listMouths, listSlots } from './block-places';
+import { listSlots } from './block-places';
 import type { BlockPlace, Holder } from './block-places';
 import { fillWords } from '../window/language-files';
 
@@ -118,17 +119,6 @@ export function describeHolder(reading: Reading, holder: Holder): string {
   return fillWords(reading.findText('access.insideMouth'), { block, mouth });
 }
 
-function countHidden(project: Project, id: BlockId, definition: BlockDefinition | undefined) {
-  const block = project.blocks[id];
-  if (block?.collapsed !== true) return 0;
-  const hidden = new Set<BlockId>();
-  for (const mouth of listMouths(block, definition)) {
-    const first = block.inside?.[mouth];
-    if (first !== undefined) markStack(project, first, hidden);
-  }
-  return hidden.size;
-}
-
 function describePlace(reading: Reading, id: BlockId, place: BlockPlace): string[] {
   const holder = place.holder === undefined ? [] : [describeHolder(reading, place.holder)];
   if (place.holder !== undefined && 'slot' in place.holder) return holder;
@@ -139,6 +129,15 @@ function describePlace(reading: Reading, id: BlockId, place: BlockPlace): string
   return [...holder, position];
 }
 
+// A collapsed block says so, and how many blocks it hides (08 §14).
+function describeCollapsed(reading: Reading, id: BlockId): string[] {
+  if (reading.project.blocks[id]?.collapsed !== true) return [];
+  const count = countHiddenBlocks(reading.project, id);
+  const collapsed = reading.findText('access.collapsed');
+  if (count === 0) return [collapsed];
+  return [collapsed, fillWords(reading.findText('access.hiddenBlocks'), { count })];
+}
+
 /** The whole label a screen reader hears on a block: name and values, shape, place, hidden blocks (08 §14). */
 export function describeBlock(reading: Reading, id: BlockId, place: BlockPlace): string {
   const name = nameBlock(reading, id);
@@ -147,10 +146,10 @@ export function describeBlock(reading: Reading, id: BlockId, place: BlockPlace):
   if (look === undefined) {
     return [fillWords(reading.findText('access.placeholder'), { name }), ...where].join(', ');
   }
-  const hiddenCount = countHidden(reading.project, id, look.definition);
-  const hidden =
-    hiddenCount === 0
-      ? []
-      : [fillWords(reading.findText('access.hiddenBlocks'), { count: hiddenCount })];
-  return [name, describeShape(reading, look.definition), ...where, ...hidden].join(', ');
+  return [
+    name,
+    describeShape(reading, look.definition),
+    ...where,
+    ...describeCollapsed(reading, id),
+  ].join(', ');
 }

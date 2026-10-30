@@ -89,7 +89,12 @@
     "b1": { "name": "logic.action", "slots": { "name": "dcr" }, "inside": { "do": "b10" } },
     "b4": { "name": "logic.input", "slots": { "number": 1 } },
     "b8": { "name": "logic.do", "slots": { "name": "dcr", "inputs": [{ "block": "b4" }] } },
-    "b6": { "name": "logic.action", "slots": { "name": "dragon" }, "inside": { "do": "b8" } },
+    "b6": {
+      "name": "logic.action",
+      "slots": { "name": "dragon" },
+      "inside": { "do": "b8" },
+      "collapsed": true
+    },
     "b50": { "name": "logic.input", "slots": { "number": 1 } },
     "b47": { "name": "logic.minus", "slots": { "left": { "block": "b50" }, "right": 1 } },
     "b46": { "name": "logic.more", "slots": { "left": { "block": "b47" }, "right": 0 } },

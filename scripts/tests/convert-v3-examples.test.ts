@@ -256,6 +256,25 @@ test("an example page's escaped project code is read, and a recording of the tur
   const page = `<html><div class="code" id="codeBlock">${code}</div></html>`;
 
   expect(readV3Blocks('song.html', page)).toEqual([
-    { id: 0, name: 'start', value: undefined, x: 0, y: 0, connections: [null, null, null] },
+    {
+      id: 0,
+      name: 'start',
+      value: undefined,
+      isCollapsed: false,
+      x: 0,
+      y: 0,
+      connections: [null, null, null],
+    },
   ]);
+});
+
+test('a collapsed v3 start or action stays collapsed; a collapsed note is opened', () => {
+  const { project } = convert([
+    [0, ['start', { collapsed: true }], 0, 0, [null, 1, null]],
+    [1, ['newnote', { collapsed: true }], 0, 0, [0, 2, null, null]],
+    [2, ['number', { value: 1 }], 0, 0, [1]],
+  ]);
+
+  expect(project.blocks.b0?.collapsed).toBe(true);
+  expect(project.blocks.b1?.collapsed).toBeUndefined();
 });
