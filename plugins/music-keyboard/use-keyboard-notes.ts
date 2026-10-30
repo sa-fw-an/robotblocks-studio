@@ -18,7 +18,7 @@ export function useKeyboardNotes(api: PluginApi, toolWindow: ToolWindow, bpm: nu
   return {
     recorder,
     notes,
-    // An edit keeps every note as it is shown now, so later presses add after them (v3's note table).
+    // An edit keeps every note as it is shown now, so later presses add after them.
     edit: (change: NotesEdit) => {
       const edited = change(notes);
       setKept(edited);

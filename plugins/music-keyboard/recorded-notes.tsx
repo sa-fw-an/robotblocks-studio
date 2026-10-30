@@ -39,7 +39,7 @@ function noteWords(api: PluginApi, note: RecordedNote): string {
   return note.keys.map((key) => keyText(key, hertzWords)).join(' + ');
 }
 
-/** A note's length, picked from 1/16 to a whole note (v3's duration wheel). */
+/** A note's length, picked from 1/16 to a whole note. */
 function LengthPicker({ note, index, edit, label }: NoteProps & { label: string }): ReactNode {
   // A note held longer than a whole note keeps its own length on the list.
   const lengths = note.sixteenths > LONGEST_SIXTEENTHS ? [...LENGTHS, note.sixteenths] : LENGTHS;
@@ -60,7 +60,7 @@ function LengthPicker({ note, index, edit, label }: NoteProps & { label: string 
   );
 }
 
-/** One recorded note: its keys, its length to pick, and Split and Delete, as v3's note table offers. */
+/** One recorded note: its keys, its length to pick, and Split and Delete. */
 function NoteItem(props: NoteProps): ReactNode {
   const { api, note, index, edit } = props;
   const words = (key: string) => api.text.find(key).replace('{number}', String(index + 1));

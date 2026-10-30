@@ -43,7 +43,7 @@ function computerKey(event: KeyboardEvent, keys: readonly PianoKey[]): number | 
   return semitoneOfComputerKey(event.code, keys);
 }
 
-/** The tool's key handlers: v3's computer keys play and record like the on-screen keys. */
+/** The tool's key handlers: the computer keys play and record like the on-screen keys. */
 function computerKeyHandlers(hands: KeyHands, keys: readonly PianoKey[]) {
   return {
     onKeyDown: (event: KeyboardEvent) => {
@@ -57,7 +57,7 @@ function computerKeyHandlers(hands: KeyHands, keys: readonly PianoKey[]) {
   };
 }
 
-// The pitch, hertz and drum blocks in the tool block's mouth pick the keys, as in v3 (04 §11.4).
+// The pitch, hertz and drum blocks in the tool block's mouth pick the keys (04 §11.4).
 function useSetupKeys(api: PluginApi, toolWindow: ToolProps['toolWindow']): ToolKey[] {
   const [setupKeys] = useState(() => {
     const tools = api.services.get<ToolsService>('tools');
@@ -153,7 +153,7 @@ export function KeyboardView({ api, toolWindow }: ToolProps): ReactNode {
   const setupKeys = useSetupKeys(api, toolWindow);
   const [octave, setOctave] = useState(FIRST_OCTAVE);
   const pianoKeys = showPianoKeys(setupKeys, octave);
-  // v3's keyboard starts at the project's tempo; recorded lengths are read at the tempo in the box.
+  // The keyboard starts at the project's tempo; recorded lengths are read at the tempo in the box.
   const [bpm, setBpm] = useState(() =>
     api.services.get<MusicTempoService>('music.tempo').projectTempo(),
   );
