@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { addTap, ballPlace, fasterTempo, keepTempo, slowerTempo } from '../tempo-model';
 
-test('faster and slower change the tempo by a tenth, as v3’s buttons do', () => {
+test('faster and slower change the tempo by a tenth', () => {
   expect(fasterTempo(90)).toBe(99);
   expect(slowerTempo(90)).toBe(81);
 });

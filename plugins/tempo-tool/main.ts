@@ -5,7 +5,7 @@ import { TempoView } from './tempo-view';
 export default definePlugin({
   blocks: [tempoBlock],
   templates: [
-    // v3's tempo macro (WidgetBlocks.js `tempo`): master tempo 90 at 1/4 inside.
+    // The palette's tempo tool: master tempo 90 at 1/4 inside.
     {
       name: 'tempo',
       palette: 'tools.tools',
