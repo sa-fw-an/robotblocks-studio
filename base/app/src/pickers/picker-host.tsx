@@ -55,7 +55,7 @@ function isSameValue(first: PlainValue, second: PlainValue): boolean {
   return JSON.stringify(first) === JSON.stringify(second);
 }
 
-// A picker ends with a commit, a cancel, or a tap away that commits what was last picked (08 §11.1).
+// A picker ends with a commit, a cancel, or a tap away (or the sheet's close) that commits what was last picked (08 §11.1).
 function usePickerEnding({ place, openSlot, close, onCommit }: OpenPickerProps) {
   const lastPreview = useRef<{ value: PlainValue } | undefined>(undefined);
   function commit(value: PlainValue): void {
@@ -82,6 +82,7 @@ function OpenPicker(props: OpenPickerProps) {
   return (
     <PickerPanel
       label={findText(`${openSlot.blockName}.slots.${place.slot}`)}
+      closeLabel={findText('pickers.close')}
       slotBox={slotBox}
       onTapAway={tapAway}
       onEscape={close}

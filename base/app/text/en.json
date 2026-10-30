@@ -1,6 +1,7 @@
 {
   "pickers": {
     "ok": "OK",
+    "close": "Close",
     "typeValue": "Type a value",
     "quickPicks": "Quick picks",
     "choices": "Choices",

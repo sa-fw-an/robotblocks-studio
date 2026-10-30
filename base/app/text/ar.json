@@ -1,6 +1,7 @@
 {
   "pickers": {
     "ok": "حسنًا",
+    "close": "إغلاق",
     "typeValue": "اكتب قيمة",
     "quickPicks": "اختيارات سريعة",
     "choices": "خيارات",

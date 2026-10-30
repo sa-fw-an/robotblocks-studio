@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { PickerPanel } from '../src/pickers/picker-panel';
 import { fakePhoneScreen } from './window-fakes';
@@ -17,10 +17,16 @@ function matchOnly(matchingQueries: string[]): void {
   }));
 }
 
-function showPanel(): HTMLElement {
+function showPanel(onTapAway: () => void = () => {}): HTMLElement {
   const slotBox = { left: 100, top: 100, width: 40, height: 30 };
   render(
-    <PickerPanel label="how far" slotBox={slotBox} onTapAway={() => {}} onEscape={() => {}}>
+    <PickerPanel
+      label="how far"
+      closeLabel="Close"
+      slotBox={slotBox}
+      onTapAway={onTapAway}
+      onEscape={() => {}}
+    >
       <hr />
     </PickerPanel>,
   );
@@ -43,4 +49,36 @@ test('on a laptop the picker opens next to its slot', () => {
 
   expect(panel.classList.contains('is-sheet')).toBe(false);
   expect(panel.style.top).not.toBe('');
+});
+
+test('the sheet has a close button that ends the picker like a tap away', () => {
+  fakePhoneScreen();
+  const onTapAway = vi.fn();
+  showPanel(onTapAway);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+
+  expect(onTapAway).toHaveBeenCalledOnce();
+});
+
+test("pulling the sheet's handle down closes it; a small pull does not", () => {
+  fakePhoneScreen();
+  const onTapAway = vi.fn();
+  const handle = showPanel(onTapAway).querySelector('.rbs-picker-handle');
+  if (handle === null) throw new Error('The sheet has no handle');
+
+  fireEvent.pointerDown(handle, { clientY: 500, pointerId: 1 });
+  fireEvent.pointerUp(handle, { clientY: 520, pointerId: 1 });
+  expect(onTapAway).not.toHaveBeenCalled();
+  fireEvent.pointerDown(handle, { clientY: 500, pointerId: 1 });
+  fireEvent.pointerUp(handle, { clientY: 580, pointerId: 1 });
+  expect(onTapAway).toHaveBeenCalledOnce();
+});
+
+test('on a laptop the picker has no handle or close button', () => {
+  matchOnly([]);
+
+  showPanel();
+
+  expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
 });
