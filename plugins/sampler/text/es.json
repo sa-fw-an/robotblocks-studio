@@ -15,7 +15,8 @@
       "name": "nombre",
       "file": "archivo",
       "pitch": "altura",
-      "octave": "octava"
+      "octave": "octava",
+      "cents": "cents"
     },
     "help": "Hace un instrumento con este nombre a partir de un archivo de sonido grabado a esta altura, para poner instrumento."
   },
@@ -32,7 +33,16 @@
     "record": "Grabar",
     "stopRecording": "Detener",
     "recording": "Grabando… Pulsa Detener para usarlo como muestra.",
-    "micRefused": "No se puede usar el micrófono. Permítelo en el navegador, o sube un sonido."
+    "micRefused": "No se puede usar el micrófono. Permítelo en el navegador, o sube un sonido.",
+    "tuner": "Afinador",
+    "tuneWhat": "Sube o graba un sonido para afinarlo.",
+    "finding": "Buscando la altura…",
+    "noPitch": "Este sonido no tiene una altura clara.",
+    "heard": "Suena como {note} ({hz} Hz), a {cents} cents de {target}.",
+    "flat": "♭",
+    "sharp": "♯",
+    "centsShown": "{cents}¢",
+    "resetCents": "Restablecer"
   },
   "edits": {
     "addSampler": "Añadir un bloque muestreador",

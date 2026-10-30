@@ -8,7 +8,8 @@
       "name": "nome",
       "file": "arquivo",
       "pitch": "determinar o tom",
-      "octave": "oitava"
+      "octave": "oitava",
+      "cents": "cents"
     }
   }
 }

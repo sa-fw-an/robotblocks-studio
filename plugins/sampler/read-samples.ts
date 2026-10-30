@@ -8,7 +8,7 @@ import type {
   SlotDefinitions,
 } from '@rbs/plugin-api';
 import sampleInstrumentBlock from './blocks/sample-instrument';
-import { NOTE_NAMES, OCTAVES } from './center-pitch';
+import { HIGHEST_CENTS, LOWEST_CENTS, NOTE_NAMES, OCTAVES } from './center-pitch';
 
 /** What one sample-instrument block says: its instrument's name, its sound file, and the pitch it was recorded at. */
 export type Sample = {
@@ -18,6 +18,8 @@ export type Sample = {
   asset: ProjectAsset | undefined;
   pitch: (typeof NOTE_NAMES)[number];
   octave: (typeof OCTAVES)[number];
+  // How many cents higher the sample plays, -50 to 50.
+  cents: number;
 };
 
 const SLOTS: SlotDefinitions = sampleInstrumentBlock.slots ?? {};
@@ -42,12 +44,20 @@ export function customSampleInstrument(file: PlainValue, pitch: string, octave: 
   return `sampler.file-${assetId}-${pitch}${String(octave)}`;
 }
 
-function readPitch(block: ProjectBlock): Pick<Sample, 'pitch' | 'octave'> {
+// Cents outside the slider's ends are kept to them, as the slot's rules fix them.
+function readCents(block: ProjectBlock): number {
+  const cents = readSlot(block, 'cents');
+  if (typeof cents !== 'number') return 0;
+  return Math.min(Math.max(cents, LOWEST_CENTS), HIGHEST_CENTS);
+}
+
+function readPitch(block: ProjectBlock): Pick<Sample, 'pitch' | 'octave' | 'cents'> {
   const pitch = readSlot(block, 'pitch');
   const octave = readSlot(block, 'octave');
   return {
     pitch: NOTE_NAMES.find((each) => each === pitch) ?? 'C',
     octave: OCTAVES.find((each) => each === octave) ?? 4,
+    cents: readCents(block),
   };
 }
 
@@ -73,6 +83,7 @@ function readCustomSample(project: Project, block: ProjectBlock): Sample {
     asset,
     pitch,
     octave,
+    cents: 0,
   };
 }
 

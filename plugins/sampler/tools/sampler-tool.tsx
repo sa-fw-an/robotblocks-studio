@@ -10,6 +10,7 @@ import { useRedrawOnChange } from '../view-redraw';
 import { RecordButtons } from './record-buttons';
 import { FileField, NameField, PitchFields } from './sample-controls';
 import type { ControlProps } from './sample-controls';
+import { TuningSection } from './tuning';
 import './sampler-tool.css';
 
 const PREVIEW = { channel: 'preview', length: 1, volume: 80 };
@@ -92,6 +93,7 @@ export function SamplerTool({ api, toolWindow }: ToolProps): ReactNode {
       <RecordButtons {...props} />
       <PitchFields {...props} />
       <PreviewButtons {...props} />
+      <TuningSection {...props} />
     </div>
   );
 }

@@ -8,7 +8,8 @@
       "name": "姓名",
       "file": "文件",
       "pitch": "瀝青",
-      "octave": "八度"
+      "octave": "八度",
+      "cents": "音分"
     }
   }
 }

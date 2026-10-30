@@ -1,6 +1,7 @@
 import type { Project, ProjectBlock } from '@rbs/plugin-api';
-import type { SynthDesign } from '../sound/services';
+import type { SoundEffect, SynthDesign } from '../sound/services';
 import { FILTER_KINDS, ROLLOFFS, SYNTH_BLOCKS, WAVES } from './design-parts';
+import { effectStarts } from './effect-parts';
 import { findStackTops, listMouth } from './mouth-chain';
 import { TIMBRE_BLOCKS } from './timbre-blocks';
 
@@ -9,12 +10,14 @@ export type NamedDesign = { instrument: string; design: SynthDesign };
 
 // Envelope slots count 0 to 100, as in v3: hundredths of a second, and a sustain level in percent.
 const PERCENT = 100;
+// A vibrato rate that isn't a usable note value wobbles as v3's starting rate of 1/16 does.
+const VIBRATO_HZ = 16;
 
-// A slot holding a plugged block, or no saved value, reads as the block's default.
-function readSlot(block: ProjectBlock, slot: string): unknown {
+/** One slot of a block inside a timbre. A plugged block, or no saved value, reads as the block's default. */
+export function readSlot(block: ProjectBlock, slot: string): unknown {
   const saved = block.slots?.[slot];
   if (typeof saved === 'number' || typeof saved === 'string') return saved;
-  return TIMBRE_BLOCKS[block.name]?.slots?.[slot]?.default;
+  return TIMBRE_BLOCKS[block.name]?.slots?.[slot]?.default ?? effectStarts(block.name)[slot];
 }
 
 function readNumber(block: ProjectBlock, slot: string): number {
@@ -71,6 +74,35 @@ export function readPartial(block: ProjectBlock): number {
   return readNumber(block, 'weight');
 }
 
+// Each effect block inside a timbre adds its effect to every note of the instrument, in order.
+function readEffect(block: ProjectBlock): SoundEffect[] {
+  const read = (slot: string) => readNumber(block, slot);
+  switch (block.name) {
+    case 'music.tremolo':
+      return [{ kind: 'tremolo', rateHz: read('rate'), depth: read('depth') }];
+    case 'music.chorus':
+      return [
+        { kind: 'chorus', rateHz: read('rate'), delayMs: read('delay'), depth: read('depth') },
+      ];
+    case 'music.phaser':
+      return [
+        { kind: 'phaser', rateHz: read('rate'), octaves: read('octaves'), baseHz: read('base') },
+      ];
+    case 'music.distortion':
+      return [{ kind: 'distortion', amount: read('amount') }];
+    default:
+      return [];
+  }
+}
+
+// v3's timbre plays a vibrato rate of 1/16 as 16 wobbles a second, not in time with the tempo (timbre.js).
+function readVibrato(block: ProjectBlock): NonNullable<SynthDesign['vibrato']> {
+  const [top = 1, bottom = 1] = String(readSlot(block, 'rate')).split('/').map(Number);
+  const rateHz = bottom / top;
+  const isUsable = Number.isFinite(rateHz) && rateHz > 0;
+  return { depth: readNumber(block, 'intensity'), rateHz: isUsable ? rateHz : VIBRATO_HZ };
+}
+
 function isSynthBlock(block: ProjectBlock): boolean {
   return SYNTH_BLOCKS.some((name) => name === block.name);
 }
@@ -78,11 +110,14 @@ function isSynthBlock(block: ProjectBlock): boolean {
 /** The design the blocks inside a timbre block make. Without a synth or envelope block, each block's defaults count. */
 export function readDesign(blocks: readonly ProjectBlock[]): SynthDesign {
   const named = (name: string) => blocks.filter((block) => block.name === name);
+  const vibrato = named('music.vibrato').at(-1);
   return {
     synth: readSynth(blocks.findLast(isSynthBlock) ?? { name: 'timbre.oscillator' }),
     partials: named('timbre.partial').map(readPartial),
     envelope: readEnvelope(named('timbre.envelope').at(-1) ?? { name: 'timbre.envelope' }),
     filters: named('timbre.filter').map(readFilter),
+    effects: blocks.flatMap(readEffect),
+    vibrato: vibrato === undefined ? undefined : readVibrato(vibrato),
   };
 }
 

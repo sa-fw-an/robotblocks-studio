@@ -4,6 +4,7 @@ import { instrumentSlot } from './instrument-slot';
 import { BUILT_IN_INSTRUMENTS } from './instruments';
 import type { SoundService } from './services';
 import { SoundHint } from './sound-hint';
+import { soundPitchService } from './find-pitch';
 import { browserMicDevices, makeMicService } from './mic';
 import { makeSoundRender } from './sound-render';
 import { LOUDEST_VOLUME, makeSoundService } from './sound-service';
@@ -52,6 +53,7 @@ export default definePlugin({
     api.services.provide('sound.scope', scope);
     const mic = makeMicService(browserMicDevices, api.engine);
     api.services.provide('sound.mic', mic);
+    api.services.provide('sound.pitch', soundPitchService);
     startSoundStatus(api, output);
     const stopListening = unlockOnTouch(output);
     letGoOfSound = () => {

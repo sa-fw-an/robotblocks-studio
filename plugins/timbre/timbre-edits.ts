@@ -1,5 +1,6 @@
 import type { BlockId, Change, EditStep, PlainValue, Project, ProjectBlock } from '@rbs/plugin-api';
 import { SYNTH_BLOCKS } from './design-parts';
+import { effectStarts } from './effect-parts';
 import { listMouth } from './mouth-chain';
 import type { ChainLink } from './mouth-chain';
 import { TIMBRE_BLOCKS } from './timbre-blocks';
@@ -19,7 +20,10 @@ function freeId(project: Project): BlockId {
 
 /** A block of this full name with every slot at its default, so the tool can change any slot later. */
 function makeDesignBlock(name: string): ProjectBlock {
-  const slots = TIMBRE_BLOCKS[name]?.slots ?? {};
+  const definition = TIMBRE_BLOCKS[name];
+  // An effect block belongs to the music plugin, so its slots start as v3's Effects tab starts them.
+  if (definition === undefined) return { name, slots: effectStarts(name) };
+  const slots = definition.slots ?? {};
   const values = Object.entries(slots).map(([slot, definition]): [string, PlainValue] => [
     slot,
     definition.default,
