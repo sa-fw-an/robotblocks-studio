@@ -1,10 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
-import { DialogBox, IconButton, useFocusReturn } from '@rbs/plugin-api';
+import { DialogBox, Icon, IconButton, useFocusReturn } from '@rbs/plugin-api';
+import type { IconName } from '@rbs/plugin-api';
 import { PluginList } from './PluginList';
 import { PresetCards } from './PresetCards';
 import type { PresetCard } from './PresetCards';
-import { askBeforeTurningOff, askBeforeTurningOn } from './toggle-question';
+import { askBeforeTurningAllOff, askBeforeTurningOff, askBeforeTurningOn } from './toggle-question';
 import type { PluginState, ToggleQuestion } from './toggle-question';
 import './plugins-screen.css';
 
@@ -36,12 +37,24 @@ function useToggles(props: PluginsScreenProps) {
     if (asked === undefined) carryOut({ lines: [], plugins: [plugin], isTurningOn });
     else setQuestion(asked);
   }
+  // Every plugin that is off comes on in one change; their needs are among them (09 §5.1).
+  function turnAllOn(): void {
+    const off = props.catalog.map((info) => info.name).filter((name) => !props.on.includes(name));
+    carryOut({ lines: [], plugins: off, isTurningOn: true });
+  }
+  function turnAllOff(): void {
+    const asked = askBeforeTurningAllOff(props);
+    if (asked === undefined) carryOut({ lines: [], plugins: [...props.on], isTurningOn: false });
+    else setQuestion(asked);
+  }
   function answer(isYes: boolean): void {
     if (isYes && question !== undefined) carryOut(question);
     setQuestion(undefined);
   }
-  return { question, toggle, answer };
+  return { question, toggle, turnAllOn, turnAllOff, answer };
 }
+
+type Toggles = ReturnType<typeof useToggles>;
 
 function PluginsHeader({ titleId, props }: { titleId: string; props: PluginsScreenProps }) {
   return (
@@ -52,27 +65,52 @@ function PluginsHeader({ titleId, props }: { titleId: string; props: PluginsScre
   );
 }
 
+type ToolButtonProps = { icon: IconName; words: string; isDisabled?: boolean; onClick: () => void };
+
+function ToolButton({ icon, words, isDisabled = false, onClick }: ToolButtonProps): ReactNode {
+  return (
+    <button type="button" className="rbs-with-icon" disabled={isDisabled} onClick={onClick}>
+      <Icon name={icon} />
+      {words}
+    </button>
+  );
+}
+
 type PluginToolsProps = {
   props: PluginsScreenProps;
   search: string;
   setSearch: (search: string) => void;
+  toggles: Toggles;
 };
 
-function PluginTools({ props, search, setSearch }: PluginToolsProps): ReactNode {
+function PluginTools({ props, search, setSearch, toggles }: PluginToolsProps): ReactNode {
+  const { findText, catalog, on } = props;
   return (
     <div className="rbs-plugin-tools">
       <input
         type="search"
-        aria-label={props.findText('plugins.search')}
-        placeholder={props.findText('plugins.search')}
+        aria-label={findText('plugins.search')}
+        placeholder={findText('plugins.search')}
         value={search}
         onChange={(event) => {
           setSearch(event.target.value);
         }}
       />
-      <button type="button" onClick={props.resetToPreset}>
-        {props.findText('plugins.reset')}
-      </button>
+      <div className="rbs-plugin-tool-buttons">
+        <ToolButton icon="undo" words={findText('plugins.reset')} onClick={props.resetToPreset} />
+        <ToolButton
+          icon="plus"
+          words={findText('plugins.turnAllOn')}
+          isDisabled={on.length === catalog.length}
+          onClick={toggles.turnAllOn}
+        />
+        <ToolButton
+          icon="minus"
+          words={findText('plugins.turnAllOff')}
+          isDisabled={on.length === 0}
+          onClick={toggles.turnAllOff}
+        />
+      </div>
     </div>
   );
 }
@@ -131,7 +169,8 @@ export function PluginsScreen(props: PluginsScreenProps): ReactNode {
   const { findText } = props;
   const titleId = useId();
   const [search, setSearch] = useState('');
-  const { question, toggle, answer } = useToggles(props);
+  const toggles = useToggles(props);
+  const { question } = toggles;
   const screenRef = useScreenFocus();
   return (
     <div
@@ -152,11 +191,11 @@ export function PluginsScreen(props: PluginsScreenProps): ReactNode {
         choose={props.choosePreset}
       />
       <h3>{findText('plugins.pluginList')}</h3>
-      <PluginTools props={props} search={search} setSearch={setSearch} />
+      <PluginTools props={props} search={search} setSearch={setSearch} toggles={toggles} />
       {question !== undefined && (
-        <ToggleDialog question={question} findText={findText} answer={answer} />
+        <ToggleDialog question={question} findText={findText} answer={toggles.answer} />
       )}
-      <PluginList state={props} chosen={props.chosen} search={search} toggle={toggle} />
+      <PluginList state={props} chosen={props.chosen} search={search} toggle={toggles.toggle} />
     </div>
   );
 }
