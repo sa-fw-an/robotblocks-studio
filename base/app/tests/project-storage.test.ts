@@ -149,7 +149,7 @@ test('an example opens as a copy: a new project in My Projects, with a new id an
     appVersion: '0.1.0',
   });
 
-  await storage.openExample(JSON.stringify(example));
+  await storage.openExample(JSON.stringify(example), () => Promise.resolve(undefined));
 
   const titles = (await storage.listProjects()).map((project) => project.title);
   expect(titles).toContain('Swim');
@@ -178,6 +178,28 @@ test('Save → reopen from a file keeps its sounds and pictures, byte for byte',
   const saved = await storage.saveToFile('Untitled');
 
   expect(readSaveFile(saved.bytes).assetFiles.get('assets/a1.wav')).toEqual(bell);
+  expect(await storage.storedAssetHashes()).toEqual(new Set([hash]));
+});
+
+test("an example's pictures are kept in this browser with its copy", async () => {
+  const cat = new Uint8Array([5, 6, 7, 8]);
+  const { storage, program } = await startStorage();
+  await storage.openLastProject();
+  const hash = await hashBytes(cat);
+  const asset = {
+    id: 'a1',
+    name: 'cat.png',
+    type: 'image/png',
+    size: 4,
+    hash,
+    file: 'assets/a1.png',
+  };
+  const exampleText = JSON.stringify({ ...program.read(), id: 'p_cat', assets: [asset] });
+
+  await storage.openExample(exampleText, (path) =>
+    Promise.resolve(path === 'assets/a1.png' ? cat : undefined),
+  );
+
   expect(await storage.storedAssetHashes()).toEqual(new Set([hash]));
 });
 
