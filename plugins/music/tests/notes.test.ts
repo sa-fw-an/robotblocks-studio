@@ -337,6 +337,16 @@ test('pitch as gives what v3 pitch converter gives: fa♯ 4 in G major is scale 
   expect(['pitch-class', 'staff-y', 'pitch-to-shade'].map(as)).toEqual([6, 37.5, 50]);
 });
 
+test('pitch as alphabet keeps a named pitch spelling, as v3 does: number to pitch 6 gives G♭', () => {
+  const world = makeFakeWorld();
+  runBlock(setKey, world, { key: 'B', mode: 'major' });
+
+  expect(runBlock(pitchAs, world, { pitch: { name: 'sol♭', octave: 4 }, as: 'alphabet' })).toBe(
+    'G♭',
+  );
+  expect(runBlock(pitchAs, world, { pitch: 'Bb4', as: 'alphabet' })).toBe('B♭');
+});
+
 test('scalar change in pitch counts scale steps between the last two notes, as v3 does: sol to do 5 is 3', () => {
   const world = makeFakeWorld({
     mouths: [

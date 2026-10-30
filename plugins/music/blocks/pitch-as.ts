@@ -1,13 +1,38 @@
 import { defineBlock } from '@rbs/plugin-api';
+import type { Tuning } from '../pitch-hertz';
 import { PITCH_SLOT } from '../block-slots';
 import musicMemory from '../memory';
 import { pitchFromSemitone, semitoneFromHertz, semitoneOf } from '../pitch-hertz';
 import { pitchFact, PITCH_FACTS } from '../pitch-facts';
-import { pitchToText } from '../pitch-names';
+import {
+  LETTERS,
+  pitchNameToText,
+  pitchToText,
+  readPitchName,
+  SOLFEGE,
+  writePitchName,
+} from '../pitch-names';
+import type { PitchValue } from '../pitch-names';
 import { readPitch } from '../pitch-value';
 import { settingsOf } from '../player';
 import { tunedHertz } from '../tuned-hertz';
 import { tuningOf } from '../thread-state';
+
+// A named pitch keeps its own spelling, as v3's alphabet does, so number-to-pitch 6 stays G♭, not F♯.
+function spelledLetterName(pitch: PitchValue | number, tuning: Tuning): string | undefined {
+  if (typeof pitch === 'number' || tuning.isMovableDo) return undefined;
+  const name = readPitchName(pitch.name);
+  if (name === undefined) return undefined;
+  const solfegeIndex = SOLFEGE.indexOf(name.base);
+  const base = solfegeIndex === -1 ? name.base : (LETTERS[solfegeIndex] ?? name.base);
+  return pitchNameToText(writePitchName({ base, accidental: name.accidental }));
+}
+
+function semitoneOfPitch(pitch: PitchValue | number, tuning: Tuning): number | undefined {
+  return typeof pitch === 'number'
+    ? semitoneFromHertz(pitch, tuning.a4)
+    : semitoneOf(pitch, tuning);
+}
 
 export default defineBlock({
   name: 'pitch-as',
@@ -27,12 +52,12 @@ export default defineBlock({
     const read = readPitch(pitch);
     if (read === undefined) return ctx.fail('notPitch', { value: pitch });
     const tuning = tuningOf(settingsOf(ctx), ctx.memory(musicMemory));
-    const semitone =
-      typeof read === 'number' ? semitoneFromHertz(read, tuning.a4) : semitoneOf(read, tuning);
+    const semitone = semitoneOfPitch(read, tuning);
     if (semitone === undefined) return ctx.fail('notPitch', { value: pitch });
     if (as === 'hertz') return typeof read === 'number' ? read : tunedHertz(read, tuning);
     if (as === 'pitch-number') return semitone - ctx.memory(musicMemory).pitchNumberZero;
-    const fact = pitchFact(as, semitone, tuning);
+    const spelled = as === 'alphabet' ? spelledLetterName(read, tuning) : undefined;
+    const fact = spelled ?? pitchFact(as, semitone, tuning);
     if (fact !== undefined) return fact;
     const style = as === 'solfege' ? 'solfege' : 'letters';
     return pitchToText(pitchFromSemitone(semitone, style, tuning));
