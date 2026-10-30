@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { withStepAdded, writeRatio } from '../custom-ratios';
+import { withEqualDivisions, withStepAdded, writeRatio } from '../custom-ratios';
 
 test('with no step picked, a new step goes halfway across the widest gap, as in v3', () => {
   const added = withStepAdded(['1/1', '9/8', '8/5'], [0, 200, 800], undefined);
@@ -17,4 +17,28 @@ test('a step added after the last one goes halfway to the octave', () => {
 test('a worked-out ratio is saved to 6 decimals, without zeros on the end', () => {
   expect(writeRatio(1.5)).toBe('1.5');
   expect(writeRatio(2 ** (1 / 12))).toBe('1.059463');
+});
+
+test('equal division from a step to itself makes a fresh equal octave of that many steps, as in v3', () => {
+  const divided = withEqualDivisions(['1/1', '9/8'], [0, 204], { from: 0, to: 0, divisions: 5 });
+
+  expect(divided).toEqual([
+    '1/1',
+    ...[240, 480, 720, 960].map((cents) => writeRatio(2 ** (cents / 1200))),
+  ]);
+});
+
+test('equal division between two steps puts equal steps in cents between them, keeping the rest', () => {
+  const ratios = ['1/1', '9/8', '5/4', '3/2'];
+
+  const divided = withEqualDivisions(ratios, [0, 204, 386, 702], { from: 1, to: 3, divisions: 3 });
+
+  const between = [204 + 166, 204 + 332].map((cents) => writeRatio(2 ** (cents / 1200)));
+  expect(divided).toEqual(['1/1', '9/8', ...between, '3/2']);
+});
+
+test('equal division up to the octave divides the gap above the last step', () => {
+  const divided = withEqualDivisions(['1/1', '3/2'], [0, 700], { from: 1, to: 2, divisions: 2 });
+
+  expect(divided).toEqual(['1/1', '3/2', writeRatio(2 ** (950 / 1200))]);
 });

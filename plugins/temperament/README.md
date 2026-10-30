@@ -46,7 +46,11 @@ tool starts with. Without one it shows equal temperament from C4.
   above 1/1, then 2/1. A ratio written as a fraction stays one; any other is written in cents, to
   6 decimals, so loading the file gives back the same ratios. Rewritten from v3's
   `utils/tuningformats.js` (`parseSclFile`) and `_exportScl`.
-- Not built from v3: its other edit modes (equal divisions of a range, a ratio repeated, dragging on the circle, octave
+- **Equal divisions** (custom only, v3's equal edit): from one step to another, the steps between
+  are replaced by the number of divisions in equal steps of cents. The step after the last is the
+  octave. From a step to itself makes a fresh equal temperament of that many steps. At most 57
+  divisions, as in v3. One edit step.
+- Not built from v3: its other edit modes (a ratio repeated, dragging on the circle, octave
   space), `.json` files, and more than one custom temperament.
 
 ## Needs

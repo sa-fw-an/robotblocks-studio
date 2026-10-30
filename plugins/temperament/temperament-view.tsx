@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import type { MusicPitchesService, MusicTuningService } from '../music/services';
 import { BASE_NAMES, baseHertz } from './base-pitch';
+import { EqualDivisionForm } from './equal-division-form';
 import { playHertz } from './play-steps';
 import { makeTemperamentBlock, readSetupTemperament } from './temperament-blocks';
 import type { TemperamentChoice } from './temperament-blocks';
@@ -136,6 +137,9 @@ function CustomButtons(props: CustomButtonsProps & { steps: TemperamentStep[] })
       <div className="rbs-tool-row">
         {isCustom ? <AddAndRemoveButtons {...props} /> : <EditAsCustomButton {...props} />}
       </div>
+      {isCustom && (
+        <EqualDivisionForm api={api} stepCount={steps.length} divide={edit.divideEqually} />
+      )}
       <p role="alert">{edit.isRefused ? api.text.find('refused') : ''}</p>
     </>
   );
