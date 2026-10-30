@@ -138,9 +138,9 @@ export function startTriggeredStacksFromOutside(
   state: EngineState,
   name: string,
   data: PlainValue,
-  time: number,
+  start: { time: number; home?: BlockId },
 ): void {
   for (const top of findTriggeredStacks(state, name, data)) {
-    startThreadFromOutside(state, { top, time });
+    startThreadFromOutside(state, { top, ...start });
   }
 }

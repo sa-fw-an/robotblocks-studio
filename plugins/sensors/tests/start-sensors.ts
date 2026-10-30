@@ -75,16 +75,19 @@ function stageStandIn(fake: ReturnType<typeof makeFakeStage>): CatalogEntry {
   });
 }
 
+// `home` is the stack a trigger's stacks run as, if it names one.
+type Triggered = { name: string; data: PlainValue; home?: string };
+
 function makeBase(
   blocks: Record<string, ProjectBlock>,
-  triggered: { name: string; data: PlainValue }[],
+  triggered: Triggered[],
   render: { isOn: boolean },
 ): BaseParts {
   const base = makeBaseStandIns();
   base.findText = (key) => key;
   base.engine = {
     ...base.engine,
-    trigger: (name, data) => triggered.push({ name, data }),
+    trigger: (name, data, options) => triggered.push({ name, data, home: options?.home }),
     isRendering: () => render.isOn,
   };
   base.program = { ...base.program, read: () => projectWith(blocks) };
@@ -107,7 +110,7 @@ export async function startSensors(
   memberNames?: Record<string, string>,
 ) {
   const fake = makeFakeStage();
-  const triggered: { name: string; data: PlainValue }[] = [];
+  const triggered: Triggered[] = [];
   // A headless render the test can switch on, as the engine does while one runs blocks.
   const render = { isOn: false };
   const base = makeBase(blocks, triggered, render);
