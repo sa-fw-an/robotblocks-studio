@@ -14,8 +14,8 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b12", "x": 480, "y": 160 },
-    { "top": "b18", "x": 160, "y": 160 }
+    { "top": "b12", "x": 253, "y": 40 },
+    { "top": "b18", "x": 40, "y": 40 }
   ],
   "blocks": {
     "b27": { "name": "turtle.forward", "slots": { "steps": 1 }, "next": "b29" },

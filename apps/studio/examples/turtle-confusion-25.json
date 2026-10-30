@@ -14,8 +14,8 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b0", "x": 160, "y": 80 },
-    { "top": "b1", "x": 400, "y": 80 }
+    { "top": "b0", "x": 40, "y": 40 },
+    { "top": "b1", "x": 239, "y": 40 }
   ],
   "blocks": {
     "b4": { "name": "turtle.set-grey", "slots": { "grey": 0 }, "next": "b6" },

@@ -13,7 +13,7 @@
   "settings": {},
   "pluginData": {},
   "assets": [],
-  "stacks": [{ "top": "b0", "x": 480, "y": 90 }],
+  "stacks": [{ "top": "b0", "x": 40, "y": 40 }],
   "blocks": {
     "b56": {
       "name": "music.master-tempo",

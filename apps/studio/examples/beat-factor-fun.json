@@ -14,7 +14,7 @@
   "settings": {},
   "pluginData": {},
   "assets": [],
-  "stacks": [{ "top": "b0", "x": 320, "y": 90 }],
+  "stacks": [{ "top": "b0", "x": 40, "y": 40 }],
   "blocks": {
     "b3": { "name": "music.set-meter", "slots": { "beats": 4, "value": "1/4" }, "next": "b30" },
     "b2": { "name": "music.beat-factor" },

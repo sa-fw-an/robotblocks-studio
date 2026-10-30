@@ -14,9 +14,9 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b0", "x": 320, "y": 180 },
-    { "top": "b5", "x": 940, "y": 360 },
-    { "top": "b7", "x": 940, "y": 120 }
+    { "top": "b0", "x": 40, "y": 40 },
+    { "top": "b5", "x": 40, "y": 565 },
+    { "top": "b7", "x": 40, "y": 340 }
   ],
   "blocks": {
     "b15": { "name": "turtle.set-pen-size", "slots": { "size": 25 }, "next": "b21" },

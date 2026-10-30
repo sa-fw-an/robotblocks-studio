@@ -17,7 +17,7 @@
   "settings": {},
   "pluginData": {},
   "assets": [],
-  "stacks": [{ "top": "b0", "x": 280, "y": 128 }],
+  "stacks": [{ "top": "b0", "x": 40, "y": 40 }],
   "blocks": {
     "b52": { "name": "turtle.set-shade", "slots": { "shade": 50 }, "next": "b36" },
     "b36": { "name": "turtle.set-pen-size", "slots": { "size": 50 }, "next": "b13" },

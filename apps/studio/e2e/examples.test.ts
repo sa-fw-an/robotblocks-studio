@@ -79,3 +79,62 @@ test("opening an example gives a fresh stage, without the last project's staff g
 
   await expect.poll(() => countDrawnPixels(page)).toBe(0);
 });
+
+const WIDE_WINDOW = { width: 1440, height: 900 };
+// The examples whose stacks used to sit on top of each other or under the stage window.
+const CROWDED_EXAMPLES = [
+  'Twinkle twinkle',
+  'Musical dimensions',
+  'Silly canons',
+  'CrosswordPuzzle',
+];
+
+type Box = { x: number; y: number; width: number; height: number };
+
+function overlaps(first: Box, second: Box): boolean {
+  const across =
+    Math.min(first.x + first.width, second.x + second.width) - Math.max(first.x, second.x);
+  const down =
+    Math.min(first.y + first.height, second.y + second.height) - Math.max(first.y, second.y);
+  return across > 0 && down > 0;
+}
+
+// Each stack's box on the page, around the blocks drawn in it. Blocks far off screen are not drawn (08 §15).
+function readStackBoxes(page: Page): Promise<Box[]> {
+  return page.locator('.rbs-stack').evaluateAll((stacks) =>
+    stacks.flatMap((stack) => {
+      const rects = [...stack.querySelectorAll('.rbs-block')].map((block) =>
+        block.getBoundingClientRect(),
+      );
+      if (rects.length === 0) return [];
+      const left = Math.min(...rects.map((rect) => rect.left));
+      const top = Math.min(...rects.map((rect) => rect.top));
+      const right = Math.max(...rects.map((rect) => rect.right));
+      const bottom = Math.max(...rects.map((rect) => rect.bottom));
+      return [{ x: left, y: top, width: right - left, height: bottom - top }];
+    }),
+  );
+}
+
+test.describe('in a wide window', () => {
+  test.use({ viewport: WIDE_WINDOW });
+
+  for (const title of CROWDED_EXAMPLES) {
+    test(`${title} opens with its stacks apart and clear of the stage`, async ({ page }) => {
+      await openApp(page);
+      await pickPreset(page, 'Studio');
+
+      await openExample(page, title);
+
+      const stage = await page.locator('#rbs-stage').boundingBox();
+      if (stage === null) throw new Error('The stage window is not shown');
+      const boxes = await readStackBoxes(page);
+      expect(boxes.length).toBeGreaterThan(0);
+      const touching = boxes.filter((box, index) =>
+        boxes.slice(index + 1).some((other) => overlaps(box, other)),
+      );
+      expect(touching).toEqual([]);
+      expect(boxes.filter((box) => overlaps(box, stage))).toEqual([]);
+    });
+  }
+});

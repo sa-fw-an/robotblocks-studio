@@ -14,9 +14,9 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b0", "x": 460, "y": 180 },
-    { "top": "b25", "x": 740, "y": 180 },
-    { "top": "b33", "x": 180, "y": 180 }
+    { "top": "b0", "x": 40, "y": 40 },
+    { "top": "b25", "x": 286, "y": 40 },
+    { "top": "b33", "x": 40, "y": 467 }
   ],
   "blocks": {
     "b35": { "name": "logic.do", "slots": { "name": "setup" }, "next": "b37" },

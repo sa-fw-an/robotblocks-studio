@@ -15,7 +15,7 @@
   "settings": {},
   "pluginData": {},
   "assets": [],
-  "stacks": [{ "top": "b0", "x": 160, "y": 160 }],
+  "stacks": [{ "top": "b0", "x": 40, "y": 40 }],
   "blocks": {
     "b44": { "name": "turtle.pen-up", "next": "b41" },
     "b41": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 0 }, "next": "b45" },
