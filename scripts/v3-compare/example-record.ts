@@ -27,8 +27,13 @@ export type ExampleRecord = {
   endTime: number;
 };
 
-/** Our record also holds the drawing, as an SVG file, so the comparison can paint it like v3's canvas. */
-export type OurRecord = ExampleRecord & { svg: string; placeholders: string[] };
+/** Our record also holds the drawing, as an SVG file, so the comparison can paint it like v3's canvas.
+ * `earlierSvgs` holds the drawing after each whole second, for when v3 runs slower and gets less far. */
+export type OurRecord = ExampleRecord & {
+  svg: string;
+  earlierSvgs: string[];
+  placeholders: string[];
+};
 
 /** How long each example runs in each app, in seconds. */
 export const EXAMPLE_SECONDS = 20;
