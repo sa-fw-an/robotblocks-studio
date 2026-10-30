@@ -86,9 +86,11 @@ export type TemperamentChoice = { name: string; base: PitchValue };
 /** An `invert` around a pitch, in semitones from C0: even, odd (around the half step above) or by scale steps. */
 export type Inversion = { center: number; style: 'even' | 'odd' | 'scalar' };
 
-/** A change to every pitch inside a Holder: semitones (`sharp`, `flat`, `accidental`, `transpose`), scale steps (`scalar-transpose`) or an `invert`. */
+/** A change to every pitch inside a Holder: semitones (`transpose`), a sharp or flat added to its letter (`sharp`, `flat`), its letter's sign set (`accidental`), scale steps (`scalar-transpose`) or an `invert`. */
 export type PitchChange =
   | { kind: 'semitones'; semitones: number }
+  | { kind: 'accidental'; semitones: number }
+  | { kind: 'set-accidental'; accidental: number }
   | { kind: 'scale-steps'; steps: number }
   | { kind: 'invert'; inversion: Inversion };
 
