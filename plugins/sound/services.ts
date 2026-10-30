@@ -45,7 +45,12 @@ export type SynthDesign = {
 };
 
 /** One recorded note of an instrument: its file, and the note it was recorded at, like `C4` or `F#5`. */
-export type Recording = { url: string; note: string };
+export type Recording = {
+  url: string;
+  note: string;
+  // Plays it this many cents higher at every pitch, as v3's Sampler cents slider tunes a sample.
+  cents?: number;
+};
 
 // `defaultVolume` is how loud volume 50 sounds, out of 100, as in v3's DEFAULTSYNTHVOLUME. It is 50 when left out.
 /** Where an instrument's sound comes from (07 §9.1, §10.3). Files load only when a project uses them. */
