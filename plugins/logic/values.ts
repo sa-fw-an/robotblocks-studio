@@ -1,10 +1,4 @@
-import {
-  fractionFromNumber,
-  fractionToNumber,
-  fractionToText,
-  isFraction,
-  readFraction,
-} from '@rbs/plugin-api';
+import { fractionFromNumber, fractionToNumber, isFraction, readFraction } from '@rbs/plugin-api';
 import type { Fraction, PlainValue, Value } from '@rbs/plugin-api';
 
 export function isValue(plain: PlainValue): plain is Value {
@@ -16,7 +10,8 @@ export function valueToText(value: Value): string {
   if (typeof value === 'number') return String(value);
   // Fixed words, not translated, so a program acts the same in every language (04 §18).
   if (typeof value === 'boolean') return value ? 'yes' : 'no';
-  if (isFraction(value)) return fractionToText(value);
+  // Shown as a decimal, as v3 prints every number, though the maths inside stays exact.
+  if (isFraction(value)) return String(fractionToNumber(value));
   return JSON.stringify(value);
 }
 
