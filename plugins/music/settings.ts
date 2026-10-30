@@ -1,7 +1,9 @@
 import type { SettingDefinition } from '@rbs/plugin-api';
 import { MODE_NAMES } from './modes';
+import type { SettingsReader } from './player';
 import { KEY_NAMES } from './scales';
 import { TEMPERAMENT_NAMES } from './temperaments';
+import type { CustomTemperamentText } from './temperaments';
 
 // Every tempo, from a setting, a slot or a plugged block, is kept to 30–1000 quarter notes per minute, as in v3 (07 §7).
 export const LOWEST_TEMPO = 30;
@@ -99,6 +101,23 @@ export const CUSTOM_TEMPERAMENT_SETTING = {
   default: '1/1 16/15 9/8 6/5 5/4 4/3 45/32 3/2 8/5 5/3 9/5 15/8',
 } satisfies SettingDefinition;
 
+// The ratio the custom temperament repeats at, v3's octave space; every other temperament repeats at 2/1 (07 §8).
+export const CUSTOM_OCTAVE_SETTING = {
+  name: 'custom-octave',
+  label: 'music.settings.custom-octave.label',
+  scope: 'project',
+  type: 'text',
+  default: '2/1',
+} satisfies SettingDefinition;
+
+/** The custom temperament's two settings, as saved. */
+export function readCustomTemperament(settings: SettingsReader): CustomTemperamentText {
+  return {
+    ratios: settings.read(CUSTOM_TEMPERAMENT_SETTING),
+    octave: settings.read(CUSTOM_OCTAVE_SETTING),
+  };
+}
+
 export const MUSIC_SETTINGS = [
   TEMPO_SETTING,
   METER_SETTING,
@@ -110,4 +129,5 @@ export const MUSIC_SETTINGS = [
   MOVABLE_DO_SETTING,
   TEMPERAMENT_SETTING,
   CUSTOM_TEMPERAMENT_SETTING,
+  CUSTOM_OCTAVE_SETTING,
 ];

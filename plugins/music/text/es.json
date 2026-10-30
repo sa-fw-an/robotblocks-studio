@@ -178,6 +178,10 @@
     "custom-temperament": {
       "label": "Temperamento personalizado",
       "help": "La razón sobre la altura base de cada paso en una octava, empezando por 1/1, como 1/1 9/8 5/4 4/3 3/2 5/3 15/8."
+    },
+    "custom-octave": {
+      "label": "Octava personalizada",
+      "help": "La razón en la que se repite el temperamento personalizado, como 2/1 para la octava o 3/1. Los otros temperamentos se repiten en 2/1."
     }
   },
   "pitch-wheel": {

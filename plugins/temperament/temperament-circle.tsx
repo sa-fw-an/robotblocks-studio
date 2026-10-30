@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { TemperamentStep } from './temperament-steps';
+import type { ShownTemperament } from './temperament-steps';
 
 const SIZE = 280;
 const MIDDLE = SIZE / 2;
@@ -7,26 +7,31 @@ const TICK_RADIUS = 120;
 const TICK_LENGTH = 10;
 const DOT_RADIUS = 92;
 const DOT_SIZE = 8;
-const DEGREES_PER_CENT = 360 / 1200;
-const SEMITONES = 12;
+const CENTS_PER_SEMITONE = 100;
+// 2/1 can work out a hair over 1200 cents; a tick that close to the octave would sit on the 0 tick.
+const TICK_ROOM_CENTS = 0.1;
 
 type CircleProps = {
-  steps: readonly TemperamentStep[];
+  // The octave, where the temperament repeats, is once round the circle.
+  shown: ShownTemperament;
   pickedStep: number | undefined;
   label: string;
   pick: (step: number) => void;
 };
 
-// 0 cents is at the top, as on v3's circle, and the octave goes once round clockwise.
-function pointAt(radius: number, cents: number): { x: number; y: number } {
-  const radians = ((cents * DEGREES_PER_CENT - 90) * Math.PI) / 180;
+// 0 cents is at the top, as on v3's circle, and the octave goes once round clockwise (v3 ratioToWheelAngle).
+function pointAt(radius: number, turn: number): { x: number; y: number } {
+  const radians = (turn - 1 / 4) * 2 * Math.PI;
   return { x: MIDDLE + radius * Math.cos(radians), y: MIDDLE + radius * Math.sin(radians) };
 }
 
-function SemitoneTicks(): ReactNode {
-  return Array.from({ length: SEMITONES }, (_unused, semitone) => {
-    const inner = pointAt(TICK_RADIUS - TICK_LENGTH, semitone * 100);
-    const outer = pointAt(TICK_RADIUS, semitone * 100);
+// A tick for each semitone below the octave: an octave of 3/1 is 1902 cents, so it holds 20, not 12.
+function SemitoneTicks({ octaveCents }: { octaveCents: number }): ReactNode {
+  const count = Math.ceil((octaveCents - TICK_ROOM_CENTS) / CENTS_PER_SEMITONE);
+  return Array.from({ length: count }, (_unused, semitone) => {
+    const turn = (semitone * CENTS_PER_SEMITONE) / octaveCents;
+    const inner = pointAt(TICK_RADIUS - TICK_LENGTH, turn);
+    const outer = pointAt(TICK_RADIUS, turn);
     return (
       <line
         key={semitone}
@@ -41,7 +46,8 @@ function SemitoneTicks(): ReactNode {
 }
 
 /** v3's temperament circle: a tick for each semitone of equal temperament, and a dot for each step, where its cents put it. */
-export function TemperamentCircle({ steps, pickedStep, label, pick }: CircleProps): ReactNode {
+export function TemperamentCircle({ shown, pickedStep, label, pick }: CircleProps): ReactNode {
+  const { steps, octave } = shown;
   return (
     <svg
       role="img"
@@ -55,9 +61,9 @@ export function TemperamentCircle({ steps, pickedStep, label, pick }: CircleProp
         r={TICK_RADIUS}
         style={{ fill: 'none', stroke: 'var(--ui-border)', strokeWidth: 2 }}
       />
-      <SemitoneTicks />
+      <SemitoneTicks octaveCents={octave.cents} />
       {steps.map((step, index) => {
-        const place = pointAt(DOT_RADIUS, step.cents);
+        const place = pointAt(DOT_RADIUS, step.cents / octave.cents);
         const isPicked = index === pickedStep;
         return (
           <circle
