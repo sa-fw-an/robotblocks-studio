@@ -125,6 +125,7 @@ async function saveToFile(running: Running, untitled: string) {
 }
 
 // Opening a file adds it to My Projects as its own entry, with its asset files (05 §11.3).
+// The files are stored first, so the editor's thumbnails find them as soon as the project shows.
 async function openFromFile(
   running: Running,
   bytes: Uint8Array,
@@ -132,10 +133,9 @@ async function openFromFile(
 ): Promise<OpenProblem[]> {
   const contents = readSaveFile(bytes);
   const projectText = await settleSameProject(running.database, contents.projectText, choose);
+  await running.database.write(await blobWrites(store.assetsOf(projectText), contents.assetFiles));
   const problems = await openText(running, projectText);
-  const project = running.program.read();
-  const blobs = await blobWrites(project.assets, contents.assetFiles);
-  await running.database.write([...store.projectWrites(running.program.save()), ...blobs]);
+  await running.database.write(store.projectWrites(running.program.save()));
   return problems;
 }
 
@@ -152,7 +152,7 @@ async function readExampleAssets(
   return files;
 }
 
-// The copy gets a new id and today's date, so it is a project of its own.
+// The copy gets a new id and today's date, so it is a project of its own. Its files are stored first, as for a file.
 async function openExample(
   running: Running,
   projectText: string,
@@ -161,13 +161,12 @@ async function openExample(
   const now = new Date().toISOString();
   const withId = store.withField(projectText, 'id', newProjectId());
   const copyText = store.withField(store.withField(withId, 'created', now), 'modified', now);
-  const problems = await openText(running, copyText);
-  const project = running.program.read();
-  const blobs = await blobWrites(
-    project.assets,
-    await readExampleAssets(project.assets, readAssetFile),
+  const assets = store.assetsOf(copyText);
+  await running.database.write(
+    await blobWrites(assets, await readExampleAssets(assets, readAssetFile)),
   );
-  await running.database.write([...store.projectWrites(running.program.save()), ...blobs]);
+  const problems = await openText(running, copyText);
+  await running.database.write(store.projectWrites(running.program.save()));
   return problems;
 }
 

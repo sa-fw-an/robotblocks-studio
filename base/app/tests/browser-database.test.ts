@@ -3,7 +3,11 @@ import { openBrowserDatabase } from '../src/storage/index';
 
 // Just enough of IndexedDB's open request for the test to fire its events by hand.
 function stubIndexedDb() {
-  const database = { close: vi.fn(), onversionchange: null as (() => void) | null };
+  const database = {
+    close: vi.fn(),
+    transaction: vi.fn(),
+    onversionchange: null as (() => void) | null,
+  };
   const request = {
     result: database,
     error: null,
@@ -38,4 +42,14 @@ test('opening fails, instead of waiting forever, when an old tab will not let go
   request.onblocked?.();
 
   await expect(opening).rejects.toThrow('blocked');
+});
+
+test('writing nothing opens no transaction, which IndexedDB would refuse', async () => {
+  const { database, request } = stubIndexedDb();
+  const opening = openBrowserDatabase('robotblocks:/');
+  request.onsuccess?.();
+
+  await (await opening).write([]);
+
+  expect(database.transaction).not.toHaveBeenCalled();
 });
