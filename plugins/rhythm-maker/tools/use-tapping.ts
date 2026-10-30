@@ -4,7 +4,7 @@ import type { SoundService } from '../../sound/services';
 import { hitDrum, secondsOf, wholeNotesIn } from '../playback';
 import type { Ruler } from '../rulers';
 
-// v3 counts in with four hits across the piece, then listens for taps for as long as the piece lasts.
+// Tapping counts in with four hits across the piece, then listens for taps for as long as the piece lasts.
 const COUNT_IN_HITS = 4;
 const TAP_HIT_SECONDS = 0.1;
 const MILLISECONDS_PER_SECOND = 1000;
@@ -30,7 +30,7 @@ function countIn(sound: SoundService, drum: string, seconds: number, timers: Tim
   }
 }
 
-/** v3's tap mode: a count-in on the piece's drum at the project's tempo, then each tap on the piece is kept until it ends. */
+/** Tap mode: a count-in on the piece's drum at the project's tempo, then each tap on the piece is kept until it ends. */
 export function useTapping(sound: SoundService, tempo: MusicTempoService, onDone: TapsDone) {
   const [tapping, setTapping] = useState<Tapping | undefined>(undefined);
   const timers = useRef<Timer[]>([]);

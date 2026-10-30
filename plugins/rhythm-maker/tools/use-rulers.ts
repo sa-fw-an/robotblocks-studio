@@ -6,7 +6,7 @@ import { restoreRulers, rulersToSave } from '../saved-rulers';
 import { makeDrumMachineStep, makeRhythmsStep, placeFor } from '../write-blocks';
 import type { SaveWords } from '../write-blocks';
 
-/** The rulers now, and the rulers before each change, for the tool's own Undo (v3's undo). */
+/** The rulers now, and the rulers before each change, for the tool's own Undo. */
 type RulerState = { rulers: Ruler[]; history: Ruler[][] };
 
 type MakeStep = (project: Project, rulers: Ruler[], words: SaveWords, at: Position) => EditStep;

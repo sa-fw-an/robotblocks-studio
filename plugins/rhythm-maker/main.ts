@@ -10,7 +10,7 @@ const MIN_HEIGHT = 480;
 export default definePlugin({
   blocks: [rhythmMakerBlock],
   templates: [
-    // v3's rhythm maker macro (WidgetBlocks.js `rhythmruler2`): a snare drum ruler and a kick drum ruler.
+    // The palette's rhythm maker: a snare drum ruler and a kick drum ruler.
     {
       name: 'rhythm-maker',
       palette: 'tools.tools',

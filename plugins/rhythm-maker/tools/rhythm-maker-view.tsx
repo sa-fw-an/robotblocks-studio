@@ -86,7 +86,7 @@ function RulerList({ words, maker }: { words: Words; maker: Maker }): ReactNode 
 export function RhythmMakerView({ api, toolWindow }: ToolProps): ReactNode {
   const words = makeWords(api);
   const maker = useRhythmMaker(api, toolWindow);
-  // v3's circular view: the same rulers as rings, pressed the same way.
+  // The circular view: the same rulers as rings, pressed the same way.
   const [isCircle, setIsCircle] = useState(false);
   return (
     <div className="rhythm-maker rbs-tool-stack">

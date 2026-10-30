@@ -5,7 +5,7 @@ import { makeProject } from './projects';
 
 const WHOLE = { value: makeFraction(1, 1), isRest: false };
 
-test("an empty Rhythm Maker starts with v3's rulers: a snare drum and a kick drum, each a whole note", () => {
+test('an empty Rhythm Maker starts with two rulers: a snare drum and a kick drum, each a whole note', () => {
   expect(readRulers(makeProject(), undefined)).toEqual([
     { drum: 'snare', cells: [WHOLE] },
     { drum: 'kick', cells: [WHOLE] },
