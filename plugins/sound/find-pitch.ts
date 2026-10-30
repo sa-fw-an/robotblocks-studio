@@ -1,0 +1,89 @@
+import type { SoundPitchService } from './services';
+
+// The YIN pitch finder, as v3's tuner uses it (utils/synthutils.js `startTuner`), rewritten.
+// 2048 samples is about 46 ms at 44.1 kHz, the same window v3's tuner reads.
+const WINDOW = 2048;
+// The first lag whose normalised difference dips below this is the period, as in v3.
+const THRESHOLD = 0.1;
+// Files decode at this rate, so every sound is measured the same way.
+const DECODE_RATE = 44100;
+
+// The loudest stretch of the sound, where its pitch is clearest. Undefined if it is too short.
+function loudestWindow(samples: Float32Array): Float32Array | undefined {
+  let loudest: Float32Array | undefined;
+  let loudestPower = -1;
+  for (let start = 0; start + WINDOW <= samples.length; start += WINDOW) {
+    const window = samples.subarray(start, start + WINDOW);
+    const power = window.reduce((sum, sample) => sum + sample * sample, 0);
+    if (power > loudestPower) {
+      loudest = window;
+      loudestPower = power;
+    }
+  }
+  return loudest;
+}
+
+// How different the first half of the window is from itself moved on by each lag.
+function differences(window: Float32Array): Float64Array {
+  const half = window.length / 2;
+  const result = new Float64Array(half);
+  for (let lag = 1; lag < half; lag += 1) {
+    let sum = 0;
+    for (let index = 0; index < half; index += 1) {
+      const step = (window[index] ?? 0) - (window[index + lag] ?? 0);
+      sum += step * step;
+    }
+    result[lag] = sum;
+  }
+  return result;
+}
+
+// Each difference over the mean of those before it, so a dip means the wave repeats at that lag.
+function normalise(diffs: Float64Array): Float64Array {
+  const result = new Float64Array(diffs.length).fill(1);
+  let runningSum = 0;
+  for (let lag = 1; lag < diffs.length; lag += 1) {
+    const diff = diffs[lag] ?? 0;
+    runningSum += diff;
+    if (runningSum > 0) result[lag] = (diff * lag) / runningSum;
+  }
+  return result;
+}
+
+// The bottom of the parabola through the dip and its two neighbours, for a pitch between whole lags.
+function refine(values: Float64Array, lag: number): number {
+  const before = values[lag - 1] ?? 0;
+  const at = values[lag] ?? 0;
+  const after = values[lag + 1];
+  if (after === undefined) return lag;
+  const bend = before - 2 * at + after;
+  return bend === 0 ? lag : lag + (before - after) / (2 * bend);
+}
+
+function findPeriod(values: Float64Array): number | undefined {
+  for (let lag = 2; lag < values.length; lag += 1) {
+    if ((values[lag] ?? 1) >= THRESHOLD) continue;
+    let bottom = lag;
+    while ((values[bottom + 1] ?? 1) < (values[bottom] ?? 1)) bottom += 1;
+    return refine(values, bottom);
+  }
+  return undefined;
+}
+
+/** The main pitch of a sound in hertz, or undefined when it has none, like silence or noise. */
+export function findPitch(samples: Float32Array, sampleRate: number): number | undefined {
+  const window = loudestWindow(samples);
+  if (window === undefined) return undefined;
+  const period = findPeriod(normalise(differences(window)));
+  return period === undefined ? undefined : sampleRate / period;
+}
+
+/** The `sound.pitch` service: decodes a sound file in the browser and finds its pitch. */
+export const soundPitchService: SoundPitchService = {
+  async findPitch(bytes) {
+    const context = new OfflineAudioContext(1, 1, DECODE_RATE);
+    // decodeAudioData takes the buffer over, so it gets a copy.
+    const sound = await context.decodeAudioData(bytes.slice().buffer);
+    return findPitch(sound.getChannelData(0), sound.sampleRate);
+  },
+};

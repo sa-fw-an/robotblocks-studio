@@ -8,7 +8,8 @@
       "name": "이름",
       "file": "파일",
       "pitch": "정점",
-      "octave": "옥타브"
+      "octave": "옥타브",
+      "cents": "센트"
     }
   }
 }

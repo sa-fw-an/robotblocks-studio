@@ -1,19 +1,16 @@
 import type { ReactNode } from 'react';
 import type { BlockId, EditStep, PluginApi, Project, ToolProps } from '@rbs/plugin-api';
-import type { SoundService } from '../../sound/services';
 import { findStackTops, listMouth } from '../mouth-chain';
 import { useProjectRevision } from '../project-revision';
 import { instrumentOf, readDesign } from '../read-designs';
-import { registerDesigns } from '../register-designs';
 import { addTimbreStep } from '../timbre-edits';
+import { EffectsSection } from './effects-section';
 import { EnvelopeSection } from './envelope-section';
 import { FilterSection, PartialSection } from './list-sections';
+import { playPreview } from './play-preview';
 import type { SectionProps } from './section-props';
 import { SynthSection } from './synth-section';
 import './timbre-tool.css';
-
-// The preview plays sol, as v3's timbre block starts with, long enough to hear the whole envelope.
-const PREVIEW = { channel: 'preview', hz: 392, length: 1, volume: 80 };
 
 // The tool edits the timbre block that opened it; opened from the Tools list, the first one in the project.
 function pickTimbre(project: Project, openedFrom: BlockId | undefined): BlockId | undefined {
@@ -52,9 +49,7 @@ function InstrumentLine({ api, instrument }: { api: PluginApi; instrument: strin
       <button
         type="button"
         onClick={() => {
-          // After a plugin switch nothing has changed yet, so the instrument may not be added.
-          registerDesigns(api);
-          api.services.get<SoundService>('sound').playNow({ ...PREVIEW, instrument });
+          playPreview(api, instrument);
         }}
       >
         {api.text.find('tool.play')}
@@ -72,12 +67,14 @@ export function TimbreTool({ api, toolWindow }: ToolProps): ReactNode {
   const links = listMouth(project, top);
   const design = readDesign(links.map((link) => link.block));
   const timbre = project.blocks[top] ?? { name: 'timbre.timbre' };
-  const props: SectionProps = { api, top, links, design, apply: makeApply(api) };
+  const instrument = instrumentOf(timbre);
+  const props: SectionProps = { api, top, instrument, links, design, apply: makeApply(api) };
   return (
     <div className="rbs-tool-stack">
-      <InstrumentLine api={api} instrument={instrumentOf(timbre)} />
+      <InstrumentLine api={api} instrument={instrument} />
       <SynthSection {...props} />
       <EnvelopeSection {...props} />
+      <EffectsSection {...props} />
       <FilterSection {...props} />
       <PartialSection {...props} />
     </div>

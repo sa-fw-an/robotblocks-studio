@@ -12,7 +12,8 @@ plays it at any pitch.
 | Tone (`music.tone`) | `sample-instrument` |
 
 - `sample-instrument` has the slots `name` (default `sample`), `file` (a sound in the project's
-  assets), `pitch` (a note name, C to B with sharps, default C) and `octave` (0 to 9, default 4).
+  assets), `pitch` (a note name, C to B with sharps, default C), `octave` (0 to 9, default 4)
+  and `cents` (-50 to 50, default 0: plays the sample this many cents higher, as v3's cents slider).
   It does nothing when it runs: wherever it sits, it makes the instrument `sampler.<name>`, named
   as the `sound.instrument` slot reads typed text (`My Voice` gives `sampler.my-voice`).
 - `sampler` holds the `sample-instrument` block the Sampler tool edits.
@@ -21,8 +22,8 @@ plays it at any pitch.
 
 - The file's bytes come from `api.assets.read` and get a `blob:` address in the page. The plugin
   adds the instrument to the `sound` service as a pitched sample with one recording at
-  `<pitch><octave>`, like `A3`. A note plays it sped up or slowed down to its pitch, as the
-  sound service plays every recording.
+  `<pitch><octave>`, like `A3`, tuned by its `cents`. A note plays it sped up or slowed down to
+  its pitch, as the sound service plays every recording.
 - It does this on `program.opened`, on every `program.changed` (only when a sample really changed)
   and in `prepare`, which also loads the files before run time 0.
 - A sample with no file, or whose bytes this browser doesn't have, adds no instrument, so it plays
@@ -39,14 +40,22 @@ recorded) and Play the pitch (a plain sine tone at that pitch, to tune the sampl
   assets (if it isn't there yet) and points the `file` slot at it. A file the store refuses
   (over 20 MB, or not a common sound type) shows a message instead.
 - Every change is one edit step with `source: 'tool'`. The name is written when typing is done.
-- *Not built yet:* recording from the microphone. The `sound.mic` service only gives readings
-  (loudness and pitch), not recorded sound, so the tool uses the upload path (07 §14).
+- Record and Stop record from the microphone, as v3 does, with `sound.mic`. Stop keeps the clip
+  in the asset store and makes it the sample's sound in one edit step.
+- The Tuner part is v3's tuner and cents slider (`widgets/sampler.js` `toggleTuner`,
+  `applyCentAdjustment`). It finds the pitch of the sample's sound with the `sound.pitch` service
+  and shows it, after the cents, against the sample's note: a needle from 50 cents flat to 50
+  cents sharp, and words like "It sounds like A4 (440.0 Hz), +900 cents from C4". v3's tuner
+  listens to the microphone; ours reads the sound file itself, so it needs no microphone.
+- The cents slider moves the needle while it drags and saves into the `cents` slot once, when it
+  stops. Reset puts it back to 0.
 
 ## Needs
 
 - `tools`: the Tools palette for the `sampler` block.
 - `music`: the Tone palette for `sample-instrument`, and `set instrument`.
-- `sound`: plays the samples.
+- `sound`: plays the samples, records from the microphone (`sound.mic`) and finds a sound's pitch
+  (`sound.pitch`).
 
 ## Services it gives
 

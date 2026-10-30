@@ -23,7 +23,7 @@ export type Wave = 'sine' | 'square' | 'triangle' | 'sawtooth';
 export type FilterKind =
   'highpass' | 'lowpass' | 'bandpass' | 'highshelf' | 'lowshelf' | 'notch' | 'allpass' | 'peaking';
 
-/** An instrument made in the Timbre tool: which synth, its harmonics, envelope and filters (11 §6.1). */
+/** An instrument made in the Timbre tool: which synth, its harmonics, envelope, filters and effects (11 §6.1). */
 export type SynthDesign = {
   synth:
     // `partialCount` is how many harmonics of the wave sound; 0 plays the whole wave.
@@ -38,10 +38,19 @@ export type SynthDesign = {
   envelope: { attack: number; decay: number; sustain: number; release: number };
   // The note plays through each filter in turn. `rolloff` is in decibels per octave.
   filters: { kind: FilterKind; rolloff: -12 | -24 | -48 | -96; hz: number }[];
+  // Every note of the instrument plays through these, before any effects of its own, as in v3.
+  effects: SoundEffect[];
+  // Used when the note has no vibrato of its own. `depth` is 0 to 100.
+  vibrato?: { depth: number; rateHz: number };
 };
 
 /** One recorded note of an instrument: its file, and the note it was recorded at, like `C4` or `F#5`. */
-export type Recording = { url: string; note: string };
+export type Recording = {
+  url: string;
+  note: string;
+  // Plays it this many cents higher at every pitch, as v3's Sampler cents slider tunes a sample.
+  cents?: number;
+};
 
 // `defaultVolume` is how loud volume 50 sounds, out of 100, as in v3's DEFAULTSYNTHVOLUME. It is 50 when left out.
 /** Where an instrument's sound comes from (07 §9.1, §10.3). Files load only when a project uses them. */
@@ -182,4 +191,10 @@ export type SoundMicService = {
   startRecording(): Promise<boolean>;
   /** Stops recording, lets go of the microphone, and gives back the clip. Undefined when nothing was recording. */
   stopRecording(): Promise<RecordedClip | undefined>;
+};
+
+/** The `sound.pitch` service: finds the pitch a sound file was recorded at, for the Sampler's tuner. */
+export type SoundPitchService = {
+  /** The file's main pitch in hertz, read from its loudest part. Undefined when it has no clear pitch; fails if it isn't a sound file. */
+  findPitch(bytes: Uint8Array): Promise<number | undefined>;
 };

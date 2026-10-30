@@ -17,7 +17,8 @@ function makeSlotSetter(props: SectionProps, id: BlockId, slot: string) {
   };
 }
 
-function RemoveButton({ props, id }: { props: SectionProps; id: BlockId }): ReactNode {
+/** A button that takes this block out of the timbre. */
+export function RemoveButton({ props, id }: { props: SectionProps; id: BlockId }): ReactNode {
   return (
     <button
       type="button"

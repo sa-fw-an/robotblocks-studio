@@ -6,6 +6,18 @@ import { startDesignedVoice } from '../tone-designed-synth';
 
 // What the Tone stand-ins were asked to do, in order.
 const heard = vi.hoisted(() => ({ calls: [] as string[] }));
+const TONE_NAMES = vi.hoisted(() => [
+  'AMSynth',
+  'DuoSynth',
+  'FMSynth',
+  'Filter',
+  'Gain',
+  'LFO',
+  'Synth',
+  'Panner',
+  'Tremolo',
+  'Distortion',
+]);
 
 vi.mock('tone', () => {
   function standIn(name: string) {
@@ -23,6 +35,9 @@ vi.mock('tone', () => {
       connect() {
         return this;
       }
+      start() {
+        return this;
+      }
       chain(...nodes: unknown[]) {
         heard.calls.push(`${name} plays through ${String(nodes.length)} nodes`);
         return this;
@@ -32,8 +47,7 @@ vi.mock('tone', () => {
       }
     };
   }
-  const names = ['AMSynth', 'DuoSynth', 'FMSynth', 'Filter', 'Gain', 'LFO', 'Synth', 'Panner'];
-  return Object.fromEntries(names.map((name) => [name, standIn(name)]));
+  return Object.fromEntries(TONE_NAMES.map((name) => [name, standIn(name)]));
 });
 
 const OUTPUT = new Gain();
@@ -51,6 +65,7 @@ const PLAIN: SynthDesign = {
   partials: [],
   envelope: ENVELOPE,
   filters: [],
+  effects: [],
 };
 
 function madeWith(name: string): unknown {
@@ -113,4 +128,19 @@ test('the note plays through each filter in order, before its fader', () => {
       'Synth plays through 3 nodes',
     ]),
   );
+});
+
+test("the design's effects play before the note's own, and its vibrato when the note has none", () => {
+  const tremolo = { kind: 'tremolo', rateHz: 10, depth: 50 } as const;
+  const design = { ...PLAIN, effects: [tremolo], vibrato: { depth: 5, rateHz: 16 } };
+
+  startDesignedVoice(design, { ...NOTE, effects: [{ kind: 'distortion', amount: 40 }] }, OUTPUT);
+
+  expect(madeWith('Tremolo')).toEqual([10, 0.5]);
+  expect(madeWith('Distortion')).toEqual([0.4]);
+  expect(heard.calls.findIndex((call) => call.startsWith('new Tremolo'))).toBeLessThan(
+    heard.calls.findIndex((call) => call.startsWith('new Distortion')),
+  );
+  expect(madeWith('LFO')).toMatchObject([{ frequency: 16 }]);
+  expect(heard.calls).toContain('Synth plays through 3 nodes');
 });

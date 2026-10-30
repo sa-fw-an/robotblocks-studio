@@ -3,6 +3,7 @@ import type { Recording } from './services';
 const A4_HZ = 440;
 const A4_KEY = 69;
 const KEYS_PER_OCTAVE = 12;
+const CENTS_PER_OCTAVE = 1200;
 // How many keys each letter is above C.
 const KEYS_ABOVE_C: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const NOTE_NAME = /^([A-G])(#?)(\d)$/;
@@ -37,7 +38,11 @@ export function pickRecording(
   recordings: readonly Recording[],
   hz: number,
 ): { url: string; recordedHz: number } {
-  const choices = recordings.map(({ url, note }) => ({ url, recordedHz: noteToHz(note) }));
+  // A recording tuned up counts as made lower, so every note plays it faster (v3 sampler.js).
+  const choices = recordings.map(({ url, note, cents = 0 }) => ({
+    url,
+    recordedHz: noteToHz(note) / 2 ** (cents / CENTS_PER_OCTAVE),
+  }));
   const nearestFirst = choices.toSorted(
     (first, second) => octavesApart(first.recordedHz, hz) - octavesApart(second.recordedHz, hz),
   );

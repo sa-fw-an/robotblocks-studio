@@ -22,6 +22,7 @@ test('a sample-instrument block names its instrument, its file and the pitch it 
     asset: VOICE_FILE,
     pitch: 'A',
     octave: 3,
+    cents: 0,
   });
 });
 
@@ -54,6 +55,17 @@ test('opening a project adds each sample as a sampled instrument, recorded at it
   expect(source).toMatchObject({ kind: 'sample', recordings: [{ note: 'A3' }] });
   // The sound service fetches the file's bytes from an address made in this page.
   expect(source?.kind === 'sample' && source.recordings[0]?.url.startsWith('blob:')).toBe(true);
+});
+
+test("the sample's cents are saved with its recording, so every note plays it tuned", async () => {
+  const tuned = { ...VOICE, slots: { ...VOICE.slots, cents: -20 } };
+  const { kernel, calls } = await startSampler(samplerProject([tuned]));
+
+  kernel.messages.send('program.opened', {});
+  await settle();
+
+  const [, source] = calls.registered[0] ?? [];
+  expect(source).toMatchObject({ recordings: [{ note: 'A3', cents: -20 }] });
 });
 
 test('a sample with no file adds no instrument, so it plays the simple synth', async () => {
