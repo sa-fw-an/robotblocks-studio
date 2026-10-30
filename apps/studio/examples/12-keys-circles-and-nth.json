@@ -21,7 +21,7 @@
   ],
   "blocks": {
     "b28": { "name": "turtle.set-heading", "slots": { "degrees": 90 }, "next": "b23" },
-    "b23": { "name": "music.on-every-beat", "slots": { "action": "action" }, "next": "b39" },
+    "b23": { "name": "music.on-every-note", "slots": { "action": "action" }, "next": "b39" },
     "b39": { "name": "logic.set", "slots": { "value": 0, "name": "box2" }, "next": "b1" },
     "b17": { "name": "logic.set", "slots": { "value": 0, "name": "box" }, "next": "b20" },
     "b41": { "name": "logic.get", "slots": { "name": "box2" } },
@@ -52,7 +52,10 @@
     "b34": { "name": "music.mode-length" },
     "b35": { "name": "logic.plus", "slots": { "left": { "block": "b34" }, "right": 1 } },
     "b22": { "name": "logic.get", "slots": { "name": "box" } },
-    "b14": { "name": "music.scale-degree", "slots": { "degree": { "block": "b22" }, "octave": 4 } },
+    "b14": {
+      "name": "music.nth-modal-pitch",
+      "slots": { "number": { "block": "b22" }, "octave": 4 }
+    },
     "b9": {
       "name": "music.note",
       "slots": { "value": "1/16" },

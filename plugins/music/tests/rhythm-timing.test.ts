@@ -117,7 +117,7 @@ test('rhythm starts no beat hooks, as v3 rhythm notes never fire them', () => {
   runBlock(rhythm, world, { count: 2, value: '1/4' });
   runBlock(note, world, { value: '1/4' });
 
-  expect(world.started.map((started) => started.runTime)).toEqual([4 / 3]);
+  expect(world.ran.map((ran) => ran.runTime)).toEqual([4 / 3]);
 });
 
 test('simple tuplet plays that many notes in one value, as v3 simple tuplet: 3 in a 1/2 are 1/6 each', () => {

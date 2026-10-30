@@ -68,8 +68,8 @@
     "b59": { "name": "logic.input", "slots": { "number": 2 } },
     "b58": { "name": "logic.input", "slots": { "number": 3 } },
     "b45": {
-      "name": "music.scale-degree",
-      "slots": { "degree": { "block": "b59" }, "octave": { "block": "b58" } }
+      "name": "music.nth-modal-pitch",
+      "slots": { "number": { "block": "b59" }, "octave": { "block": "b58" } }
     },
     "b3": {
       "name": "music.note",
