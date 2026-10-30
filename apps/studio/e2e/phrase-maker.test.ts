@@ -105,13 +105,15 @@ test('with Lyrics on, the lyrics and note values are a band below the grid, so n
   const footer = tool
     .getByRole('textbox', { name: 'Lyrics, note 1' })
     .locator('xpath=ancestor::div[1]');
-  const gridBottom = await gridArea.evaluate((area) => area.getBoundingClientRect().bottom);
-  const band = await footer.evaluate((area) => ({
-    top: area.getBoundingClientRect().top,
-    line: getComputedStyle(area).borderTopWidth,
-  }));
-  expect(gridBottom).toBeLessThanOrEqual(band.top);
-  expect(band.line).toBe('1px');
+  // The grid trims itself to whole rows a moment after Lyrics turns on, so both edges are read again until it settles.
+  await expect
+    .poll(async () => {
+      const gridBottom = await gridArea.evaluate((area) => area.getBoundingClientRect().bottom);
+      const bandTop = await footer.evaluate((area) => area.getBoundingClientRect().top);
+      return gridBottom <= bandTop;
+    })
+    .toBe(true);
+  await expect(footer).toHaveCSS('border-top-width', '1px');
 });
 
 test('at rest the grid shows only whole rows, none cut in half at its bottom edge', async ({
