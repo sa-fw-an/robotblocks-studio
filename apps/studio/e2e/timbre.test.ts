@@ -16,8 +16,8 @@ async function turnOnTimbre(page: Page): Promise<void> {
   const timbre = screen.getByRole('switch', { name: 'Timbre' });
   if (!(await timbre.isChecked())) await timbre.click();
   // Timbre needs Tools, so the screen may ask to turn that on too.
-  const question = screen.getByRole('alertdialog');
-  if ((await question.count()) > 0) await question.getByRole('button', { name: 'Yes' }).click();
+  const question = page.getByRole('alertdialog');
+  if ((await question.count()) > 0) await question.getByRole('button', { name: 'Turn on' }).click();
   await expect(timbre).toBeChecked();
   await page.keyboard.press('Escape');
   await expect(screen).toHaveCount(0);

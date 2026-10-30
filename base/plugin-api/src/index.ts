@@ -32,6 +32,8 @@ export { useContractOnClose } from './close-motion';
 export type { ColorDefaults } from './colors';
 export type { BlockCtx, FoundStack, MouthOptions, StartThreadOptions } from './ctx';
 export { definePlugin } from './define-plugin';
+export { DialogBox } from './dialog-box';
+export type { DialogBoxProps, DialogButton } from './dialog-box';
 export { downloadFile } from './download-file';
 export { useFocusReturn } from './focus-return';
 export type { ExportCtx, ExporterDefinition } from './exporters';

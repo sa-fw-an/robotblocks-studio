@@ -18,8 +18,9 @@ async function turnOn(page: Page, titles: string[]): Promise<void> {
     const pluginSwitch = screen.getByRole('switch', { name: title, exact: true });
     if (await pluginSwitch.isChecked()) continue;
     await pluginSwitch.click();
-    const question = screen.getByRole('alertdialog');
-    if ((await question.count()) > 0) await question.getByRole('button', { name: 'Yes' }).click();
+    const question = page.getByRole('alertdialog');
+    if ((await question.count()) > 0)
+      await question.getByRole('button', { name: 'Turn on' }).click();
     await expect(pluginSwitch).toBeChecked();
   }
   await screen.getByRole('button', { name: 'Close plugins and presets' }).click();
