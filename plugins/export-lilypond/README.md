@@ -9,7 +9,7 @@ Adds "LilyPond sheet music" to Settings › Project › Export…. It saves `<ti
   time signature, then one bar per line, each ending in a `|` bar check.
 - Pitches as LilyPond names: `fis'` is F♯4, `bes,` is B♭2. Chords in `< >`, ties as `~`, rests as
   `r`, tuplets as `\tuplet 3/2 { … }`.
-- Drum parts in `\drummode` with v3's short names, on a drum staff.
+- Drum parts in `\drummode` with LilyPond's short drum names, on a drum staff.
 - A `\score` block with a staff for each part, named after its thread, and `\midi`.
 
 ## Needs
