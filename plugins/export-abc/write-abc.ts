@@ -2,7 +2,7 @@ import type { Score, ScoreChange, ScoreKey, ScoreMeter, ScorePart } from '../sco
 import { measureText, UNIT_BOTTOM } from './abc-notes';
 import type { PartPlace } from './abc-notes';
 
-// The modes ABC names, and the ending each takes after the tonic (v3 abc.js ABC_MODES).
+// The modes ABC names, and the ending each takes after the tonic.
 const MODE_ENDINGS: Record<string, string> = {
   major: '',
   ionian: '',
@@ -34,7 +34,7 @@ function keyField(key: ScoreKey): string {
   return key.tonic.step + (ACCIDENTAL_ENDINGS[key.tonic.alter] ?? '') + ending;
 }
 
-// ABC has no escape for % (it starts a comment), so it becomes the full-width ％ (v3 abc.js abcAnnotation).
+// ABC has no escape for % (it starts a comment), so it becomes the full-width ％.
 function abcText(text: string): string {
   return text
     .replace(/%/g, '％')
@@ -51,7 +51,7 @@ function keyFieldWithClef(key: ScoreKey, clef: ScorePart['clef']): string {
   return `[K:${keyField(key)} clef=${CLEFS[clef]}]`;
 }
 
-// A change in the middle of a part is written as inline fields just before its note, as v3 does.
+// A change in the middle of a part is written as inline fields just before its note.
 function changeFields(change: ScoreChange, clef: ScorePart['clef']): string {
   const fields = [
     change.key === undefined ? '' : keyFieldWithClef(change.key, clef),

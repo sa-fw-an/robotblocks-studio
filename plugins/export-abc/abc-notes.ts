@@ -9,16 +9,16 @@ import type {
   WrittenNote,
 } from '../score/services';
 
-// Every length is written as a multiple of this unit, the `L:` field (v3 abc.js L:1/16).
+// Every length is written as a multiple of this unit, the `L:` field (L:1/16).
 export const UNIT_BOTTOM = 16;
 const SHARP_ORDER = 'FCGDAEB';
 const FIFTHS_PER_LETTER = 7;
-// ABC writes octave 5 and up in small letters, octave 4 and down in capitals (v3 abc.js).
+// ABC writes octave 5 and up in small letters, octave 4 and down in capitals.
 const FIRST_SMALL_OCTAVE = 5;
 const ALTER_SIGNS: Record<number, string> = { [-2]: '__', [-1]: '_', 0: '=', 1: '^', 2: '^^' };
 const DOTTED_LENGTH = makeFraction(3, 2);
 
-// How many semitones the key signature moves each letter (v3 abc.js abcKeySignature).
+// How many semitones the key signature moves each letter.
 function keyAlter(key: ScoreKey, step: string): number {
   const index = SHARP_ORDER.indexOf(step);
   return Math.floor((key.fifths - index + FIFTHS_PER_LETTER - 1) / FIFTHS_PER_LETTER);
@@ -76,7 +76,7 @@ export type PartPlace = { key: ScoreKey; changeFields: (change: ScoreChange) => 
 
 const HAIRPIN_SIGNS: Record<HairpinKind, string> = { crescendo: '<', decrescendo: '>' };
 
-// Decorations go before the note: a hairpin's start, a slur's (, the dynamic, v3's !accent! and . for staccato.
+// Decorations go before the note: a hairpin's start, a slur's (, the dynamic, !accent! and . for staccato.
 function marksBefore(marks: NoteMarks | undefined): string {
   if (marks === undefined) return '';
   const hairpin = marks.hairpinStart === undefined ? '' : `!${HAIRPIN_SIGNS[marks.hairpinStart]}(!`;
