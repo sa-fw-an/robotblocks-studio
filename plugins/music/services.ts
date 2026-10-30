@@ -1,4 +1,4 @@
-import type { BlockCtx, Change, Fraction, MayPause, PlainObject, ThreadId } from '@rbs/plugin-api';
+import type { BlockCtx, Change, Fraction, MayPause, ThreadId } from '@rbs/plugin-api';
 
 /** What a thread has played so far, as v3's turtle pitch number, turtle notes played and turtle note value read it. */
 export type PlayedSoFar = {
@@ -19,8 +19,6 @@ export type MusicService = {
   setDrumVolume(ctx: BlockCtx, drum: string, volume: number): void;
   /** What another running thread has played so far, for ensemble's blocks. Undefined once that thread has ended (11 §6.3). */
   readPlayed(ctx: BlockCtx, thread: ThreadId): PlayedSoFar | undefined;
-  /** A pitch value as v3 prints it, like C4 or F♯4, for logic's print and plus. Undefined when the value isn't a pitch. */
-  pitchText(ctx: BlockCtx, value: PlainObject): string | undefined;
 };
 
 /** The `music.tempo` service: the tempo a tool's preview plays at, as v3's tools play at the master tempo (07 §7). */

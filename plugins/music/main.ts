@@ -1,3 +1,4 @@
+import type { LogicService } from '../logic/services';
 import { definePlugin } from '@rbs/plugin-api';
 import noteBlock from './blocks/note';
 import restBlock from './blocks/rest';
@@ -107,6 +108,7 @@ import fixedInstrumentBlock from './blocks/fixed-instrument';
 import colors from './colors';
 import memory from './memory';
 import { makeMusicService } from './music-service';
+import { printedPitchText } from './printed-pitch';
 import { makeTempoService } from './tempo-service';
 import { listModes } from './modes';
 import { makePitchesService } from './pitches-service';
@@ -248,5 +250,6 @@ export default definePlugin({
     api.services.provide('music.tempo', makeTempoService(api));
     api.services.provide('music.pitches', makePitchesService());
     api.services.provide('music.modes', { listModes });
+    api.services.find<LogicService>('logic')?.addValueText(printedPitchText);
   },
 });

@@ -39,7 +39,6 @@ function makeFakeMusic(happened: string[]): MusicService {
       happened.push(`volume of ${drum} is ${String(volume)}`);
     },
     readPlayed: () => notInThisFake(),
-    pitchText: () => notInThisFake(),
   };
 }
 
