@@ -10,6 +10,7 @@ import type { PitchValue } from '../pitch-names';
 import { pitchNumberOf } from '../pitch-numbers';
 import { readPitch } from '../pitch-value';
 import { settingsOf } from '../player';
+import { placeOnScale } from '../scale-places';
 import { tunedHertz } from '../tuned-hertz';
 import { tuningOf } from '../thread-state';
 
@@ -22,6 +23,10 @@ function semitoneOfPitch(pitch: PitchValue | number, tuning: Tuning): number | u
 // Hertz count as the pitch of their nearest semitone.
 function namedPitch(pitch: PitchValue | number, semitone: number, tuning: Tuning): PitchValue {
   return typeof pitch === 'number' ? pitchFromSemitone(semitone, 'letters', tuning) : pitch;
+}
+
+function placeOfPitch(pitch: PitchValue | number, semitone: number, tuning: Tuning): number {
+  return placeOnScale(namedPitch(pitch, semitone, tuning), tuning) ?? semitone;
 }
 
 export default defineBlock({
@@ -50,7 +55,8 @@ export default defineBlock({
     }
     // A named pitch keeps its own spelling, so number-to-pitch 6 stays G♭, not F♯.
     const isSpelled = as === 'alphabet' && typeof read !== 'number';
-    const fact = isSpelled ? letterNameOf(read, tuning) : pitchFact(as, semitone, tuning);
+    const place = placeOfPitch(read, semitone, tuning);
+    const fact = isSpelled ? letterNameOf(read, tuning) : pitchFact(as, semitone, place, tuning);
     if (fact !== undefined) return fact;
     const style = as === 'solfege' ? 'solfege' : 'letters';
     return pitchToText(pitchFromSemitone(semitone, style, tuning));

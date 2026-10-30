@@ -1,7 +1,6 @@
 import type { Fraction, PluginMemory, ThreadId } from '@rbs/plugin-api';
 import type { SoundEffect } from '../sound/services';
 import type { ChordNote } from './chords';
-import { C4_SEMITONE } from './pitch-hertz';
 import type { PitchValue } from './pitch-names';
 import type { Key } from './scales';
 import { DEFAULT_VOLUME } from './settings';
@@ -86,7 +85,8 @@ export type TemperamentChoice = { name: string; base: PitchValue };
 /** A mode made by `define-mode`: the steps above the tonic of each note, and how many steps make the octave it was made in. */
 export type DefinedMode = { offsets: number[]; stepsPerOctave: number };
 
-/** An `invert` around a pitch, in semitones from C0: even, odd (around the half step above) or by scale steps. */
+/** An `invert` around a pitch: even, odd (around the half step above) or by scale steps. */
+// Scalar's center is its place on the key's scale (scale-places.ts), the others' semitones from C0.
 export type Inversion = { center: number; style: 'even' | 'odd' | 'scalar' };
 
 /** A change to every pitch inside a Holder: semitones (`transpose`), a sharp or flat added to its letter (`sharp`, `flat`), its letter's sign set (`accidental`), scale steps (`scalar-transpose`) or an `invert`. */
@@ -163,8 +163,8 @@ export type MusicThreadMemory = {
   effects: SoundEffect[];
   // Null follows the temperament setting.
   temperament: TemperamentChoice | null;
-  // The semitone (from C0) that pitch number 0 names: C4 until `set-pitch-number-offset`.
-  pitchNumberZero: number;
+  // The pitch that pitch number 0 names, as a letter name: C4 until `set-pitch-number-offset`.
+  pitchNumberZero: PitchValue;
   // Modes made by `define-mode`, by name.
   modes: Record<string, DefinedMode>;
   // While `define-mode` runs its mouth, the pitch numbers of the pitches inside are collected here instead of played.
@@ -235,7 +235,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     harmonic: 0,
     effects: [],
     temperament: null,
-    pitchNumberZero: C4_SEMITONE,
+    pitchNumberZero: { name: 'C', octave: 4 },
     modes: {},
     definingMode: null,
     octaveShift: 0,

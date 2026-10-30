@@ -1,6 +1,6 @@
 import type { BlockCtx, SlotDefinition } from '@rbs/plugin-api';
 
-/** One note of a chord: scale steps above the root, then semitones above that, and the letters those semitones span. */
+/** One note of a chord: scale steps above the root, or else semitones above it and the letters those semitones span. */
 export type ChordNote = { steps: number; semitones: number; letters: number };
 
 function scalar(...steps: number[]): ChordNote[] {

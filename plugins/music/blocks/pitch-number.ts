@@ -1,6 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 import { addPitch } from '../add-pitch';
-import { edoPitchOfNumber } from '../pitch-numbers';
+import { edoPitchOfNumber, semitoneOfNumber } from '../pitch-numbers';
 import { edoStepsPerOctave } from '../edo-steps';
 import musicMemory from '../memory';
 import { pitchFromSemitone } from '../pitch-hertz';
@@ -31,7 +31,7 @@ export default defineBlock({
     const stepsPerOctave = edoStepsPerOctave(tuning.temperament);
     const pitch =
       stepsPerOctave === undefined
-        ? pitchFromSemitone(thread.pitchNumberZero + number, 'solfege', tuning, 'flat')
+        ? pitchFromSemitone(semitoneOfNumber(number, thread, tuning), 'solfege', tuning, 'flat')
         : edoPitchOfNumber(number, thread, tuning, stepsPerOctave);
     yield* addToNote(player, (note) => {
       addPitch(player.settings, thread, note, pitch);
