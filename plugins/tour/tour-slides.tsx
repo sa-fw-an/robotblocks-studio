@@ -6,6 +6,7 @@ import { openAtStartSetting } from './open-at-start';
 import { SlidePicture } from './pictures/slide-picture';
 import { listSlideSteps, SLIDES } from './slides';
 import type { Slide } from './slides';
+import { readStageLook } from './stage-look';
 import { listShownSteps } from './tour-steps';
 import type { TourState } from './tour-state';
 import './tour-slides.css';
@@ -27,11 +28,15 @@ function useFirstClasses(motion: MotionProps, base: string): string {
 }
 
 // Keyed by slide, so each picture mounts fresh, follows the words in and draws itself the first time.
+// With the turtle plugin off, the turtle's slide has no picture.
 function SlidePictureView(props: MotionProps & { api: PluginApi; slide: Slide }): ReactNode {
   const className = useFirstClasses(props, 'tour-picture');
+  const look = readStageLook(props.api);
+  if (props.slide.picture === 'turtle' && look.turtlePicture === undefined) return null;
+  const find = (key: string) => props.api.text.find(key);
   return (
     <div className={className}>
-      <SlidePicture name={props.slide.picture} find={(key) => props.api.text.find(key)} />
+      <SlidePicture name={props.slide.picture} parts={{ find, look }} />
     </div>
   );
 }

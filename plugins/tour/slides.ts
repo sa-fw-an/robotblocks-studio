@@ -35,7 +35,7 @@ export const SLIDES: readonly Slide[] = [
   { name: 'clear', picture: 'clear' },
   { name: 'hideStage', picture: 'stageHide', target: 'stage' },
   { name: 'home', picture: 'home', target: 'workspace' },
-  { name: 'hidePalettes', picture: 'palettes', target: 'palette.bar' },
+  { name: 'hidePalettes', picture: 'hidePalettes', target: 'palette.bar' },
   { name: 'blockSize', picture: 'blockSize', target: 'workspace' },
   { name: 'select', picture: 'select', target: 'workspace' },
   { name: 'palettes', picture: 'palettes', target: 'palette.bar' },

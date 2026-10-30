@@ -42,7 +42,8 @@
   letter-spacing: 0.02em;
 }
 
-.tour-slides button {
+/* The window's own buttons; the buttons in a picture keep the window's look. */
+.tour-slides button:not(.tour-picture-art *) {
   min-width: var(--rbs-touch);
   min-height: var(--rbs-touch);
   padding: 0 0.875rem;
@@ -53,11 +54,11 @@
   cursor: pointer;
 }
 
-.tour-slides button:hover:not(:disabled) {
+.tour-slides button:hover:not(:disabled, .tour-picture-art *) {
   border-color: var(--ui-accent);
 }
 
-.tour-slides button:disabled {
+.tour-slides button:disabled:not(.tour-picture-art *) {
   color: var(--ui-muted);
   cursor: default;
 }
@@ -82,17 +83,10 @@
 .tour-picture {
   display: grid;
   place-items: center;
-  height: 11rem;
+  height: 12.5rem;
+  overflow: hidden;
   border-radius: var(--rbs-radius-control);
   background: var(--ui-bg);
-}
-
-.tour-picture-art {
-  width: 100%;
-  max-width: 20rem;
-  height: 100%;
-  direction: ltr;
-  font-family: var(--rbs-font);
 }
 
 .tour-words h3 {
@@ -171,76 +165,6 @@
   width: 1.125rem;
   height: 1.125rem;
   accent-color: var(--ui-accent);
-}
-
-/* The pictures' parts, in the window's colours. */
-.tour-picture-art * {
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.tour-line,
-.tour-icon-line {
-  fill: none;
-  stroke: var(--ui-muted);
-  stroke-width: 2;
-}
-.tour-faint {
-  opacity: 0.45;
-}
-.tour-soft {
-  fill: var(--ui-panel);
-  stroke: var(--ui-border);
-  stroke-width: 1.5;
-}
-.tour-card-shape {
-  fill: var(--ui-panel);
-  stroke: var(--ui-border);
-  stroke-width: 2;
-}
-.tour-picked {
-  fill: var(--ui-panel);
-  stroke: var(--ui-accent);
-  stroke-width: 2.5;
-}
-.tour-accent {
-  fill: none;
-  stroke: var(--ui-accent);
-  stroke-width: 3;
-}
-.tour-accent-fill,
-.tour-dark {
-  fill: var(--ui-accent);
-}
-.tour-dashed {
-  fill: none;
-  stroke-dasharray: 6 5;
-}
-.tour-knob {
-  fill: var(--ui-panel);
-}
-.tour-label {
-  fill: var(--ui-text);
-  font-size: 18px;
-  font-weight: 600;
-}
-.tour-big {
-  font-size: 28px;
-}
-/* A run button in a picture: its first shape is the button, the rest is its icon. */
-.tour-lit > :first-child {
-  fill: var(--ui-accent);
-}
-.tour-lit > :not(:first-child, .tour-icon-line) {
-  fill: var(--ui-textOnColor);
-}
-.tour-lit > .tour-icon-line {
-  stroke: var(--ui-textOnColor);
-}
-.tour-unlit > :first-child {
-  fill: var(--ui-bg);
-}
-.tour-unlit > :not(:first-child, .tour-icon-line) {
-  fill: var(--ui-muted);
 }
 
 /* On a phone the window is a full sheet (09 §4). */

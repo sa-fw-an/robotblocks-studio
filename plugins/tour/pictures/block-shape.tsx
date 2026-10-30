@@ -1,99 +1,126 @@
 import type { ReactNode } from 'react';
+import {
+  BLOCK_FONT_SIZE,
+  drawOutline,
+  END_POINT_DEPTH,
+  FOOT_HEIGHT,
+  MIN_BODY_WIDTH,
+  MIN_VALUE_BOX_WIDTH,
+  PLUG_WIDTH,
+  ROW_HEIGHT,
+  START_CAP_HEIGHT,
+  TEXT_PADDING,
+} from '@rbs/plugin-api';
+import type { Shape } from '@rbs/plugin-api';
 
-// The block editor's sizes in px (04 §9.1), so a picture's block looks like a block on the workspace.
-const ROW_HEIGHT = 32;
-const CORNER = 6;
-const NOTCH_X = 13;
-const NOTCH_WIDTH = 15;
-const NOTCH_DEPTH = 3;
-const ARM_WIDTH = 12;
-const FOOT_WIDTH = 52;
-const FOOT_HEIGHT = 21;
-const START_CAP = 9;
-const TEXT_PADDING = 8;
-const FONT_SIZE = 15;
-// Words in the picture are guessed at this many px a letter, since nothing is measured.
-const LETTER_WIDTH = 8.5;
-const MIN_WIDTH = 70;
+// Words in a picture are guessed at this share of the font size a letter, since nothing is measured.
+const LETTER_WIDTH_SHARE = 0.55;
 
-/** A block in a picture: a Start with a cap, a plain command, or a holder whose mouth is this tall. */
+/** A block in a picture: its words, its palette's colour name like `logic.flow`, and the value in its one slot, if any. */
 export type BlockShapeProps = {
   x: number;
   y: number;
   words: string;
-  // A block colour name, like `logic.flow`: the theme sets its CSS variables (08 §4.1).
   colorName: string;
-  shape?: 'start' | 'command' | 'holder';
+  shape?: Extract<Shape, 'start' | 'command' | 'holder'>;
+  value?: string;
+  // How tall the mouth of a Start or holder is: the blocks inside it.
   mouthHeight?: number;
 };
 
-/** How wide a block with these words is drawn. */
-export function measureBlock(words: string): number {
-  return Math.max(MIN_WIDTH, Math.round(words.length * LETTER_WIDTH + 2 * TEXT_PADDING + NOTCH_X));
+function guessWidth(words: string): number {
+  return words.length * BLOCK_FONT_SIZE * LETTER_WIDTH_SHARE;
 }
 
-function corner(x: number, y: number): string {
-  return `A ${CORNER} ${CORNER} 0 0 1 ${x} ${y}`;
+/** How wide a block's body is drawn, by the block editor's rule (04 §9.1). */
+function measureBlock(words: string, value?: string): number {
+  const plugRoom = value === undefined ? 0 : PLUG_WIDTH;
+  return Math.ceil(Math.max(MIN_BODY_WIDTH, guessWidth(words) + 2 * TEXT_PADDING + plugRoom));
 }
 
-// The top edge, from the left side to the right side: a Start's pointed cap, or the notch.
-function topEdge(width: number, top: number, hasCap: boolean): string {
-  const notch = hasCap
-    ? `H ${NOTCH_X} L ${NOTCH_X + NOTCH_WIDTH / 2} 0 L ${NOTCH_X + NOTCH_WIDTH} ${top}`
-    : `H ${NOTCH_X} v ${NOTCH_DEPTH} h ${NOTCH_WIDTH} v ${-NOTCH_DEPTH}`;
-  return `M 0 ${top + CORNER} ${corner(CORNER, top)} ${notch} H ${width - CORNER} ${corner(width, top + CORNER)}`;
+function measureValueBox(value: string): number {
+  return (
+    PLUG_WIDTH + Math.ceil(Math.max(MIN_VALUE_BOX_WIDTH, guessWidth(value) + 2 * TEXT_PADDING))
+  );
 }
 
-// The mouth's arm goes in from the right side, down the inside, and out along the foot.
-function mouthEdge(width: number, mouthTop: number, mouthBottom: number): string {
-  return [
-    `V ${mouthTop - CORNER} ${corner(width - CORNER, mouthTop)}`,
-    `H ${ARM_WIDTH} V ${mouthBottom}`,
-    `H ${FOOT_WIDTH - CORNER} ${corner(FOOT_WIDTH, mouthBottom + CORNER)}`,
-  ].join(' ');
+/** How wide a block is drawn, with the value box in its slot. */
+export function blockWidth(props: Pick<BlockShapeProps, 'words' | 'value'>): number {
+  const body = measureBlock(props.words, props.value);
+  return props.value === undefined ? body : body - PLUG_WIDTH + measureValueBox(props.value);
 }
 
-function outline(width: number, props: BlockShapeProps): string {
-  const top = props.shape === 'start' ? START_CAP : 0;
-  const hasMouth = props.shape === 'start' || props.shape === 'holder';
+/** How tall a block is drawn, with its cap, mouth, foot and point. */
+export function blockHeight(props: Pick<BlockShapeProps, 'shape' | 'mouthHeight'>): number {
+  if (props.shape === 'command' || props.shape === undefined) return ROW_HEIGHT;
+  const capAndPoint = props.shape === 'start' ? START_CAP_HEIGHT + END_POINT_DEPTH : 0;
+  return capAndPoint + ROW_HEIGHT + (props.mouthHeight ?? ROW_HEIGHT) + FOOT_HEIGHT;
+}
+
+function outline(props: BlockShapeProps, bodyWidth: number): string {
+  const shape = props.shape ?? 'command';
+  const top = shape === 'start' ? START_CAP_HEIGHT : 0;
+  const hasMouth = shape !== 'command';
   const mouthTop = top + ROW_HEIGHT;
-  const mouthBottom = mouthTop + (props.mouthHeight ?? ROW_HEIGHT);
-  const bottom = hasMouth ? mouthBottom + FOOT_HEIGHT : top + ROW_HEIGHT;
-  const right = hasMouth ? FOOT_WIDTH : width;
-  const tab = `H ${NOTCH_X + NOTCH_WIDTH} v ${NOTCH_DEPTH} h ${-NOTCH_WIDTH} v ${-NOTCH_DEPTH}`;
-  return [
-    topEdge(width, top, props.shape === 'start'),
-    hasMouth ? mouthEdge(width, mouthTop, mouthBottom) : '',
-    `V ${bottom - CORNER} ${corner(right - CORNER, bottom)} ${tab}`,
-    `H ${CORNER} ${corner(0, bottom - CORNER)} Z`,
-  ].join(' ');
+  return drawOutline({
+    shape,
+    bodyWidth,
+    height: blockHeight(props),
+    sockets: props.value === undefined ? [] : [{ top, kind: 'plain' }],
+    mouths: hasMouth
+      ? [{ top: mouthTop, bottom: mouthTop + (props.mouthHeight ?? ROW_HEIGHT) }]
+      : [],
+  });
 }
 
-/** Draws one block, in its palette's colours from the theme, with its words. */
+// The value box sits in the socket, drawn in the window's panel colour like the block editor's (08 §4.1).
+function ValueBox(props: { value: string; x: number; y: number; stroke: string }): ReactNode {
+  const { value, x, y } = props;
+  const width = measureValueBox(value);
+  const path = drawOutline({
+    shape: 'value',
+    bodyWidth: width,
+    height: ROW_HEIGHT,
+    sockets: [],
+    mouths: [],
+  });
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d={path} className="tour-value-box" style={{ stroke: props.stroke }} />
+      <text
+        x={PLUG_WIDTH + (width - PLUG_WIDTH) / 2}
+        y={ROW_HEIGHT / 2}
+        className="tour-value-words"
+      >
+        {value}
+      </text>
+    </g>
+  );
+}
+
+/** Draws one block with the block editor's own outline, in its palette's colours from the theme, with its words. */
 export function BlockShape(props: BlockShapeProps): ReactNode {
-  const width = measureBlock(props.words);
+  const bodyWidth = measureBlock(props.words, props.value);
   const colors = props.colorName.replaceAll('.', '-');
-  const top = props.shape === 'start' ? START_CAP : 0;
+  const stroke = `var(--block-${colors}-stroke, var(--ui-border))`;
+  const top = props.shape === 'start' ? START_CAP_HEIGHT : 0;
   return (
     <g transform={`translate(${props.x} ${props.y})`}>
       <path
-        d={outline(width, props)}
-        className="tour-draw"
+        d={outline(props, bodyWidth)}
+        className="tour-block tour-draw"
         pathLength={1}
         style={{
           fill: `var(--block-${colors}-fill, var(--ui-panel))`,
-          stroke: `var(--block-${colors}-stroke, var(--ui-border))`,
+          stroke,
         }}
       />
-      <text
-        x={NOTCH_X}
-        y={top + ROW_HEIGHT / 2}
-        dominantBaseline="central"
-        fontSize={FONT_SIZE}
-        style={{ fill: 'var(--block-text, var(--ui-text))' }}
-      >
+      <text x={TEXT_PADDING} y={top + ROW_HEIGHT / 2} className="tour-block-words">
         {props.words}
       </text>
+      {props.value !== undefined && (
+        <ValueBox value={props.value} x={bodyWidth - PLUG_WIDTH} y={top} stroke={stroke} />
+      )}
     </g>
   );
 }
