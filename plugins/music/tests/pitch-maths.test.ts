@@ -160,16 +160,38 @@ test('a pitch is spelled by the key signature of the tonic and mode: D minor and
   expect(pitchFromSemitone(54, 'letters', fSharpMinor)).toEqual({ name: 'F#', octave: 4 });
 });
 
-test('modes with no v3 key list are natural and spell moved pitches with sharps: F major pentatonic', () => {
-  const fPentatonic = { ...C_MAJOR, key: { tonic: 'F', mode: 'major-pentatonic' } };
-  expect(pitchFromSemitone(58, 'letters', fPentatonic)).toEqual({ name: 'A#', octave: 4 });
+test('other modes spell like their tonic’s major, or minor when they have a minor third: F and C minor pentatonic', () => {
+  const fPentatonic = {
+    ...C_MAJOR,
+    key: { tonic: 'F', mode: 'major-pentatonic' },
+    scale: { tonic: 5, offsets: [0, 2, 4, 7, 9] },
+  };
+  const cMinorPentatonic = {
+    ...C_MAJOR,
+    key: { tonic: 'C', mode: 'minor-pentatonic' },
+    scale: { tonic: 0, offsets: [0, 3, 5, 7, 10] },
+  };
+  expect(pitchFromSemitone(58, 'letters', fPentatonic)).toEqual({ name: 'Bb', octave: 4 });
+  expect(pitchFromSemitone(56, 'letters', cMinorPentatonic)).toEqual({ name: 'Ab', octave: 4 });
 });
 
-test('v3 spells D harmonic minor with flats but E harmonic minor as natural, with sharps', () => {
+test('harmonic minor spells like its natural minor: D with flats, E with sharps, even for a pitch number', () => {
   const dHarmonicMinor = { ...C_MAJOR, key: { tonic: 'D', mode: 'harmonic-minor' } };
   const eHarmonicMinor = { ...C_MAJOR, key: { tonic: 'E', mode: 'harmonic-minor' } };
   expect(pitchFromSemitone(58, 'letters', dHarmonicMinor)).toEqual({ name: 'Bb', octave: 4 });
-  expect(pitchFromSemitone(51, 'letters', eHarmonicMinor)).toEqual({ name: 'D#', octave: 4 });
+  expect(pitchFromSemitone(51, 'letters', eHarmonicMinor, 'flat')).toEqual({
+    name: 'D#',
+    octave: 4,
+  });
+});
+
+// v3's key lists put C locrian, F phrygian and F locrian with the sharp keys; their signatures are flats.
+test.each([
+  { tonic: 'C', mode: 'locrian' },
+  { tonic: 'F', mode: 'phrygian' },
+  { tonic: 'F', mode: 'locrian' },
+])('$tonic $mode spells with flats, as its key signature has', (key) => {
+  expect(pitchFromSemitone(49, 'letters', { ...C_MAJOR, key })).toEqual({ name: 'Db', octave: 4 });
 });
 
 test('a natural key like C major spells a pitch number with flats, as v3 does, but a sharp key with sharps', () => {
