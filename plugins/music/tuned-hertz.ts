@@ -16,7 +16,7 @@ const A4_OCTAVE = 4;
 const A_NAME = { base: 'A', accidental: 0 };
 
 /** A pitch as a letter name with ♯ and ♭, like `E♭`: movable solfège is spelled by the key first. */
-function letterPitch(pitch: PitchValue, tuning: Tuning): PitchValue {
+export function letterPitch(pitch: PitchValue, tuning: Tuning): PitchValue {
   const name = readPitchName(pitch.name);
   if (name === undefined || !isSolfege(name))
     return { ...pitch, name: pitchNameToText(pitch.name) };

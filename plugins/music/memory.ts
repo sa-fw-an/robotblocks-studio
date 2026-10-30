@@ -1,7 +1,6 @@
 import type { Fraction, PluginMemory, ThreadId } from '@rbs/plugin-api';
 import type { SoundEffect } from '../sound/services';
 import type { ChordNote } from './chords';
-import { C4_SEMITONE } from './pitch-hertz';
 import type { PitchValue } from './pitch-names';
 import type { Key } from './scales';
 import { DEFAULT_VOLUME } from './settings';
@@ -164,8 +163,8 @@ export type MusicThreadMemory = {
   effects: SoundEffect[];
   // Null follows the temperament setting.
   temperament: TemperamentChoice | null;
-  // The semitone (from C0) that pitch number 0 names: C4 until `set-pitch-number-offset`.
-  pitchNumberZero: number;
+  // The pitch that pitch number 0 names, as a letter name: C4 until `set-pitch-number-offset`.
+  pitchNumberZero: PitchValue;
   // Modes made by `define-mode`, by name.
   modes: Record<string, DefinedMode>;
   // While `define-mode` runs its mouth, the pitch numbers of the pitches inside are collected here instead of played.
@@ -236,7 +235,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     harmonic: 0,
     effects: [],
     temperament: null,
-    pitchNumberZero: C4_SEMITONE,
+    pitchNumberZero: { name: 'C', octave: 4 },
     modes: {},
     definingMode: null,
     octaveShift: 0,

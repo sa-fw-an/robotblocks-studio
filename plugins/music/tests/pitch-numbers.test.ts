@@ -3,6 +3,7 @@ import note from '../blocks/note';
 import numberToPitch from '../blocks/number-to-pitch';
 import pitchAs from '../blocks/pitch-as';
 import pitchNumber from '../blocks/pitch-number';
+import setPitchNumberOffset from '../blocks/set-pitch-number-offset';
 import setTemperament from '../blocks/set-temperament';
 import { makeMusicService } from '../music-service';
 import { makeFakeApi } from './fake-api';
@@ -80,4 +81,16 @@ test('in equal-19 another thread reads the last pitch as the pitch number that p
   const music = makeMusicService(makeFakeApi({ sound: reader.sound }).api);
 
   expect(music.readPlayed(reader.ctx, 2)?.pitchNumber).toBe(18);
+});
+
+test('in equal-19 set-pitch-number-offset keeps its own step: after D♯4, 0 is re♯ 4, not mi♭ 4', () => {
+  const world = inTemperament('equal-19');
+
+  runBlock(setPitchNumberOffset, world, { pitch: { name: 'D#', octave: 4 } });
+  runBlock(pitchNumber, world, { number: 0 });
+
+  expect(playedNames(world)).toEqual(['re♯ 4']);
+  expect(runBlock(pitchAs, world, { pitch: { name: 'D#', octave: 4 }, as: 'pitch-number' })).toBe(
+    0,
+  );
 });
