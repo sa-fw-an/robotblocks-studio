@@ -14,7 +14,7 @@ Blocks that react to the world outside the program: the keyboard, the mouse on t
 - `key-code` is v3's `keyboard`: the old browser key code (65 for A, 37 for ←); reading it uses it up, so it is 0 until the next key. `key` is the key itself and stays.
 - `time` is the thread's run time in seconds, so a run always gives the same times.
 - `pixel-color` is the hue of the stage under this thread's turtle (at home if it hasn't moved).
-- `ask` shows its question in the status bar and waits; `answer` gives this thread's last answer, a number when it reads as one (as v3's `input` and `input value`).
+- `ask` shows its question in a dialog and waits; `answer` gives this thread's last answer, a number when it reads as one (as v3's `input` and `input value`).
 
 ## Needs
 
@@ -31,7 +31,7 @@ None.
 
 ## Pieces
 
-- `sensors.ask` in the status bar: the waiting question, a text box that takes the focus, and OK. Enter answers too. Stop takes waiting questions away.
+- `sensors.ask` in the status bar: while a question waits, it opens the window's dialog box with the question, a text box that takes the focus, OK and Cancel. Enter answers too; Cancel or Escape answers with nothing typed. Stop takes waiting questions away.
 
 ## Triggers
 

@@ -110,35 +110,39 @@ test('turning on a plugin whose needs are on turns it on at once', () => {
   expect(pluginSwitch('Paint')).toHaveProperty('checked', true);
 });
 
-test("A toggle's on prompt lists the needs that are off, and Yes turns them on (03 §11.1)", () => {
+test("A toggle's on prompt lists the needs that are off, and Turn on turns them on (03 §11.1)", () => {
   const calls = showScreen([]);
 
   fireEvent.click(pluginSwitch('Rhymes'));
   const question = screen.getByRole('alertdialog', {
-    name: 'Rhymes also needs Poems and Speaker. Turn them on too?',
+    name: 'Turn on plugins?',
+    description: 'Rhymes also needs Poems and Speaker. Turn them on too?',
   });
-  fireEvent.click(within(question).getByRole('button', { name: 'Yes' }));
+  fireEvent.click(within(question).getByRole('button', { name: 'Turn on' }));
 
   expect(calls.turnedOn).toEqual([['rhymes']]);
   expect(pluginSwitch('Speaker')).toHaveProperty('checked', true);
 });
 
-test('No to a toggle prompt changes nothing', () => {
+test('Cancel in a toggle prompt changes nothing', () => {
   const calls = showScreen([]);
 
   fireEvent.click(pluginSwitch('Rhymes'));
-  fireEvent.click(screen.getByRole('button', { name: 'No' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
 
   expect(calls.turnedOn).toEqual([]);
   expect(screen.queryByRole('alertdialog')).toBeNull();
 });
 
-test("A toggle's off prompt lists the plugins that need it, and Yes turns them all off (03 §11.1)", () => {
+test("A toggle's off prompt lists the plugins that need it, and Turn off turns them all off (03 §11.1)", () => {
   const calls = showScreen(['rhymes', 'speaker']);
 
   fireEvent.click(pluginSwitch('Speaker'));
-  screen.getByRole('alertdialog', { name: 'Poems and Rhymes need Speaker. Turn them all off?' });
-  fireEvent.click(screen.getByRole('button', { name: 'Yes' }));
+  screen.getByRole('alertdialog', {
+    name: 'Turn off plugins?',
+    description: 'Poems and Rhymes need Speaker. Turn them all off?',
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Turn off' }));
 
   expect(calls.turnedOff).toEqual([['speaker', 'poems', 'rhymes']]);
 });
@@ -242,13 +246,13 @@ test('Turn all off turns every plugin off, in one change', () => {
   }
 });
 
-test('Turn all off asks first when the project uses a plugin, and No keeps them on (03 §11.1)', () => {
+test('Turn all off asks first when the project uses a plugin, and Cancel keeps them on (03 §11.1)', () => {
   const calls = showScreen(['paint'], ['paint']);
 
   fireEvent.click(screen.getByRole('button', { name: 'Turn all off' }));
   const question = screen.getByRole('alertdialog');
   expect(within(question).getByText(/grey placeholders/)).toBeTruthy();
-  fireEvent.click(within(question).getByRole('button', { name: 'No' }));
+  fireEvent.click(within(question).getByRole('button', { name: 'Cancel' }));
 
   expect(calls.turnedOff).toEqual([]);
   expect(pluginSwitch('Paint')).toHaveProperty('checked', true);

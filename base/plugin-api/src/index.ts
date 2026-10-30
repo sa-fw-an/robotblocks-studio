@@ -28,10 +28,14 @@ export {
 export { drawOutline } from './block-outline';
 export type { OutlinePlan, SocketKind } from './block-outline';
 export type { BlockText } from './block-text';
+export { useContractOnClose } from './close-motion';
 export type { ColorDefaults } from './colors';
 export type { BlockCtx, FoundStack, MouthOptions, StartThreadOptions } from './ctx';
 export { definePlugin } from './define-plugin';
+export { DialogBox } from './dialog-box';
+export type { DialogBoxProps, DialogButton } from './dialog-box';
 export { downloadFile } from './download-file';
+export { useFocusReturn } from './focus-return';
 export type { ExportCtx, ExporterDefinition } from './exporters';
 export type { PluginContents, TriggerDefinition, UpgradeStep } from './define-plugin';
 export type { Change, EditStep, LinkPlace, Position } from './edit-steps';

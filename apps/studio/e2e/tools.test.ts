@@ -12,8 +12,9 @@ async function turnOnPlugins(page: Page, names: readonly string[]): Promise<void
   const screen = page.getByRole('dialog', { name: 'Plugins and presets' });
   for (const name of names) {
     await screen.getByRole('switch', { name, exact: true }).click();
-    const question = screen.getByRole('alertdialog');
-    if ((await question.count()) > 0) await question.getByRole('button', { name: 'Yes' }).click();
+    const question = page.getByRole('alertdialog');
+    if ((await question.count()) > 0)
+      await question.getByRole('button', { name: 'Turn on' }).click();
     await expect(screen.getByRole('switch', { name, exact: true })).toBeChecked();
   }
   await screen.getByRole('button', { name: 'Close plugins and presets' }).click();
@@ -21,7 +22,7 @@ async function turnOnPlugins(page: Page, names: readonly string[]): Promise<void
 
 async function closeTool(tool: Locator): Promise<void> {
   await tool.getByRole('button', { name: 'Close', exact: true }).click();
-  const question = tool.getByRole('alertdialog');
+  const question = tool.page().getByRole('alertdialog');
   if ((await question.count()) > 0) await question.getByRole('button', { name: 'Close' }).click();
   await expect(tool).toHaveCount(0);
 }

@@ -138,20 +138,3 @@
 .rbs-plugin-about {
   flex-basis: 100%;
 }
-
-.rbs-question {
-  margin-block: var(--rbs-gap);
-  padding: 0.75rem 1rem;
-  border: 2px solid var(--ui-accent);
-  border-radius: var(--rbs-radius-panel);
-  background: var(--ui-panel);
-}
-
-.rbs-question p {
-  margin: 0 0 var(--rbs-gap);
-}
-
-.rbs-question-buttons {
-  display: flex;
-  gap: var(--rbs-gap);
-}

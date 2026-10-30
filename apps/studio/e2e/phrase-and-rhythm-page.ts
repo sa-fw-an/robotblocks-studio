@@ -8,9 +8,8 @@ export async function openPhraseAndRhythm(page: Page): Promise<void> {
   await openApp(page);
   await pickPreset(page, 'Music');
   await openTestProject(page, 'phrase-and-rhythm.json');
-  const offer = page.getByRole('alertdialog', { name: /Turn on now\?/ });
+  const offer = page.getByRole('alertdialog', { name: 'Turn on plugins?' });
   await offer.getByRole('button', { name: 'Turn on' }).click();
-  await page.getByRole('button', { name: 'OK, close' }).click();
 }
 
 /** Clicks the block with this id near the corner where its words start, which opens its tool, and gives the tool's window. */

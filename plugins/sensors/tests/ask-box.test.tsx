@@ -17,7 +17,7 @@ async function showAskBox() {
 test('nothing shows until a block asks', async () => {
   await showAskBox();
 
-  expect(screen.queryByRole('form')).toBeNull();
+  expect(screen.queryByRole('dialog')).toBeNull();
 });
 
 test('a question shows with a labelled box that takes the focus', async () => {
@@ -29,7 +29,7 @@ test('a question shows with a labelled box that takes the focus', async () => {
 
   const box = screen.getByRole('textbox', { name: 'What is your name?' });
   expect(document.activeElement).toBe(box);
-  expect(screen.getByRole('form', { name: 'sensors.ask-box.label' })).toBeDefined();
+  expect(screen.getByRole('dialog', { name: 'sensors.ask-box.label' })).toBeDefined();
 });
 
 test('an empty question shows the plain words for typing an answer', async () => {
@@ -53,7 +53,20 @@ test('pressing OK gives the typed answer to the block and hides the box', async 
   fireEvent.click(screen.getByRole('button', { name: 'sensors.ask-box.ok' }));
 
   expect(world.sensors.answerOf(questionId)).toBe('9');
-  expect(screen.queryByRole('form')).toBeNull();
+  expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+test('Escape cancels the question with an empty answer and hides the dialog', async () => {
+  const world = await showAskBox();
+  let questionId = 0;
+  act(() => {
+    questionId = world.sensors.ask('Age?');
+  });
+
+  fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+
+  expect(world.sensors.answerOf(questionId)).toBe('');
+  expect(screen.queryByRole('dialog')).toBeNull();
 });
 
 test('the next waiting question shows with an empty box', async () => {
@@ -64,7 +77,7 @@ test('the next waiting question shows with an empty box', async () => {
   });
 
   fireEvent.change(screen.getByRole('textbox'), { target: { value: 'one' } });
-  fireEvent.submit(screen.getByRole('form'));
+  fireEvent.submit(screen.getByRole('dialog'));
 
   const box = screen.getByRole('textbox', { name: 'Second?' });
   expect(box).toHaveProperty('value', '');

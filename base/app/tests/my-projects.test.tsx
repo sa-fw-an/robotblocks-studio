@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import type { OpenProblem } from '@rbs/program';
 import english from '../text/en.json' with { type: 'json' };
@@ -92,10 +92,32 @@ test('delete asks first, and Cancel keeps the project', async () => {
   await showMyProjects();
 
   fireEvent.click(screen.getByRole('button', { name: 'Delete Untitled' }));
-  expect(screen.getByText("Delete this project? This can't be undone.")).toBeDefined();
-  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+  const question = screen.getByRole('alertdialog', {
+    name: 'Untitled',
+    description: "Delete this project? This can't be undone.",
+  });
+  fireEvent.click(within(question).getByRole('button', { name: 'Cancel' }));
 
   expect(screen.getAllByRole('listitem')).toHaveLength(1);
+});
+
+test('Escape in the delete dialog keeps the project and My Projects open', async () => {
+  await showMyProjects();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Delete Untitled' }));
+  fireEvent.keyDown(screen.getByRole('alertdialog'), { key: 'Escape' });
+
+  expect(screen.queryByRole('alertdialog')).toBeNull();
+  expect(screen.getAllByRole('listitem')).toHaveLength(1);
+});
+
+test('the delete dialog draws Delete as the destructive answer', async () => {
+  await showMyProjects();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Delete Untitled' }));
+
+  const question = screen.getByRole('alertdialog');
+  expect(within(question).getByRole('button', { name: 'Delete' }).className).toBe('is-destructive');
 });
 
 test('New project counts as opening a project, so whoever showed My Projects can close it', async () => {

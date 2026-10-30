@@ -212,7 +212,7 @@ test('Keyboard shortcuts in Settings lists the keys in groups, in a dialog that 
 
   const dialog = screen.getByRole('dialog', { name: 'Keyboard shortcuts' });
   const blocks = within(dialog).getByRole('table', { name: 'Blocks' });
-  expect(within(blocks).getByRole('row', { name: 'Alt + arrow keys Move the view' })).toBeDefined();
+  expect(within(blocks).getByRole('row', { name: 'Alt Arrow keys Move the view' })).toBeDefined();
   expect(within(dialog).getAllByRole('table')).toHaveLength(3);
   expect(document.activeElement).toBe(dialog);
 });
