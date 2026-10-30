@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import type { MusicTuningService } from '../music/services';
 import { BASE_NAMES, baseHertz } from './base-pitch';
@@ -14,14 +14,6 @@ import { useCustomEdits } from './use-custom-edits';
 import type { CustomEdits } from './use-custom-edits';
 import { usePlayAll } from './use-play-all';
 
-const TOOL_STYLE: CSSProperties = { display: 'grid', gap: 12, padding: 12 };
-const ROW_STYLE: CSSProperties = {
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: 8,
-  alignItems: 'center',
-};
-
 type ChoiceProps = {
   api: PluginApi;
   choice: TemperamentChoice;
@@ -30,8 +22,8 @@ type ChoiceProps = {
 
 function ChoiceBoxes({ api, choice, change }: ChoiceProps): ReactNode {
   return (
-    <div style={ROW_STYLE}>
-      <label style={ROW_STYLE}>
+    <div className="rbs-tool-row">
+      <label className="rbs-tool-row">
         {api.text.find('tuning')}
         <select
           value={choice.name}
@@ -46,7 +38,7 @@ function ChoiceBoxes({ api, choice, change }: ChoiceProps): ReactNode {
           ))}
         </select>
       </label>
-      <label style={ROW_STYLE}>
+      <label className="rbs-tool-row">
         {api.text.find('base')}
         <select
           value={choice.base.name}
@@ -73,7 +65,7 @@ type ButtonsProps = {
 
 function TemperamentButtons({ api, choice, player }: ButtonsProps): ReactNode {
   return (
-    <div style={ROW_STYLE}>
+    <div className="rbs-tool-row">
       <button type="button" aria-pressed={player.isPlaying} onClick={player.togglePlay}>
         {api.text.find(player.isPlaying ? 'stop' : 'playAll')}
       </button>
@@ -129,7 +121,7 @@ function CustomButtons(props: CustomButtonsProps): ReactNode {
   const isCustom = props.choice.name === CUSTOM_TEMPERAMENT;
   return (
     <>
-      <div style={ROW_STYLE}>
+      <div className="rbs-tool-row">
         {isCustom ? <AddAndRemoveButtons {...props} /> : <EditAsCustomButton {...props} />}
       </div>
       <p role="alert">{props.edit.isRefused ? props.api.text.find('refused') : ''}</p>
@@ -163,7 +155,7 @@ export function TemperamentView({ api, toolWindow }: ToolProps): ReactNode {
   const tableEdit = choice.name === CUSTOM_TEMPERAMENT ? edit : undefined;
   const tableProps = { api, steps, base: choice.base, baseHz, pickedStep: shownStep, pick };
   return (
-    <div style={TOOL_STYLE}>
+    <div className="rbs-tool-stack">
       <ChoiceBoxes {...choiceProps} />
       <TemperamentButtons api={api} choice={choice} player={player} />
       <CustomButtons {...choiceProps} pickedStep={pickedStep} edit={edit} />
