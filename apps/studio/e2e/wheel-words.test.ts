@@ -120,6 +120,8 @@ test('a press on an inner wedge, in a corner of the square around the middle, pi
 test('a wheel alone sits in a round panel that hugs it, with no empty corners', async ({
   page,
 }) => {
+  // The panel grows in as it opens; without motion both boxes are measured at their resting size.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   const wheel = await openWheel(page, /^drum: /);
   const panel = page.locator('.rbs-picker-panel');
   const wheelBox = await wheel.boundingBox();
