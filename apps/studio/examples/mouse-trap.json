@@ -39,8 +39,6 @@
     { "top": "b18w", "x": 344, "y": 1012 },
     { "top": "b0", "x": 330, "y": 844 },
     { "top": "b13", "x": 233, "y": 119 },
-    { "top": "b40w", "x": 1587, "y": 367 },
-    { "top": "b63w", "x": 1587, "y": 430 },
     { "top": "b27", "x": 1573, "y": 167 },
     { "top": "b30", "x": 1574, "y": 544 },
     { "top": "b43", "x": 1249, "y": 118 },
@@ -103,19 +101,16 @@
       "slots": { "size": 150, "picture": { "block": "b101" } },
       "next": "b39"
     },
-    "b39": { "name": "logic.do", "slots": { "name": "sol reset" } },
-    "b40w": {
-      "name": "logic.when-i-receive",
-      "slots": { "name": "drop sol trap" },
-      "inside": { "do": "b40d" }
+    "b39": { "name": "logic.do", "slots": { "name": "sol reset" }, "next": "b40" },
+    "b40": {
+      "name": "logic.listen",
+      "slots": { "event": "drop sol trap", "action": "sol drop" },
+      "next": "b63"
     },
-    "b40d": { "name": "logic.do", "slots": { "name": "sol drop", "inputs": [] } },
-    "b63w": {
-      "name": "logic.when-i-receive",
-      "slots": { "name": "reset sol trap" },
-      "inside": { "do": "b63d" }
+    "b63": {
+      "name": "logic.listen",
+      "slots": { "event": "reset sol trap", "action": "sol reset" }
     },
-    "b63d": { "name": "logic.do", "slots": { "name": "sol reset", "inputs": [] } },
     "b27": {
       "name": "logic.start",
       "slots": { "name": "sol mouse trap" },

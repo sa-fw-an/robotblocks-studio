@@ -33,7 +33,7 @@
     "file": "abacus-prototype.json",
     "title": "Abacus prototype",
     "from": "examples/abacus-prototype.html",
-    "unsupported": ["listen"]
+    "unsupported": []
   },
   {
     "file": "all-you-need-is-love-example.json",
@@ -487,7 +487,7 @@
     "file": "rhythm-circle.json",
     "title": "Rhythm circle",
     "from": "examples/rhythm-circle.html",
-    "unsupported": ["listen"]
+    "unsupported": []
   },
   {
     "file": "rhythm-test.json",
@@ -572,7 +572,7 @@
     "file": "snoopy-invaders.json",
     "title": "Snoopy invaders",
     "from": "examples/snoopy-invaders.html",
-    "unsupported": ["listen"]
+    "unsupported": []
   },
   {
     "file": "spiralaterals.json",

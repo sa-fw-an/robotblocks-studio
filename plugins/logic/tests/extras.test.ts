@@ -24,17 +24,27 @@ test('print sends logic.printed with the text and the thread', () => {
   expect(world.sent).toEqual([{ name: 'logic.printed', data: { text: 'hello', thread: 1 } }]);
 });
 
-test('print writes numbers, fractions and yes/no as text', () => {
+test('print writes numbers and yes/no as text', () => {
   const world = makeFakeWorld();
 
   runBlock(print, world, { value: 2.5 });
-  runBlock(print, world, { value: makeFraction(1, 3) });
   runBlock(print, world, { value: true });
 
   expect(world.sent.map((message) => message.data)).toEqual([
     { text: '2.5', thread: 1 },
-    { text: '1/3', thread: 1 },
     { text: 'yes', thread: 1 },
+  ]);
+});
+
+test('print writes a fraction as a decimal, as v3 does: 39243/200 is 196.215', () => {
+  const world = makeFakeWorld();
+
+  runBlock(print, world, { value: makeFraction(39243, 200) });
+  runBlock(print, world, { value: makeFraction(13081, 75) });
+
+  expect(world.sent.map((message) => message.data)).toEqual([
+    { text: '196.215', thread: 1 },
+    { text: '174.41333333333333', thread: 1 },
   ]);
 });
 
@@ -50,12 +60,12 @@ test('comment does nothing when it runs', () => {
   expect('run' in comment).toBe(false);
 });
 
-test('as-fraction turns 0.5 into the exact fraction 1/2', () => {
-  expect(runBlock(asFraction, makeFakeWorld(), { value: 0.5 })).toEqual(makeFraction(1, 2));
+test('as-fraction turns 0.5 into the fraction text 1/2', () => {
+  expect(runBlock(asFraction, makeFakeWorld(), { value: 0.5 })).toBe('1/2');
 });
 
 test('as-fraction turns 0.333333 into 1/3', () => {
-  expect(runBlock(asFraction, makeFakeWorld(), { value: 0.333333 })).toEqual(makeFraction(1, 3));
+  expect(runBlock(asFraction, makeFakeWorld(), { value: 0.333333 })).toBe('1/3');
 });
 
 test('to-letter turns 65 into A and 97 into a', () => {

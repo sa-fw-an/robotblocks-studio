@@ -54,10 +54,6 @@
     }
   ],
   "stacks": [
-    { "top": "b154w", "x": 374, "y": 258 },
-    { "top": "b137w", "x": 374, "y": 321 },
-    { "top": "b134w", "x": 374, "y": 384 },
-    { "top": "b213w", "x": 374, "y": 447 },
     { "top": "b182w", "x": 374, "y": 542 },
     { "top": "b0", "x": 360, "y": 90 },
     { "top": "b1", "x": 1110, "y": 90 },
@@ -110,31 +106,27 @@
   ],
   "blocks": {
     "b175": { "name": "turtle.pen-up", "next": "b176" },
-    "b176": { "name": "turtle.set-xy", "slots": { "x": -10, "y": -120 }, "next": "b219" },
-    "b154w": {
-      "name": "logic.when-i-receive",
-      "slots": { "name": "play" },
-      "inside": { "do": "b154d" }
+    "b176": { "name": "turtle.set-xy", "slots": { "x": -10, "y": -120 }, "next": "b154" },
+    "b154": {
+      "name": "logic.listen",
+      "slots": { "event": "play", "action": "PlayAll" },
+      "next": "b137"
     },
-    "b154d": { "name": "logic.do", "slots": { "name": "PlayAll", "inputs": [] } },
-    "b137w": {
-      "name": "logic.when-i-receive",
-      "slots": { "name": "empty" },
-      "inside": { "do": "b137d" }
+    "b137": {
+      "name": "logic.listen",
+      "slots": { "event": "empty", "action": "EmptyHeap" },
+      "next": "b134"
     },
-    "b137d": { "name": "logic.do", "slots": { "name": "EmptyHeap", "inputs": [] } },
-    "b134w": {
-      "name": "logic.when-i-receive",
-      "slots": { "name": "show" },
-      "inside": { "do": "b134d" }
+    "b134": {
+      "name": "logic.listen",
+      "slots": { "event": "show", "action": "ShowHeap" },
+      "next": "b213"
     },
-    "b134d": { "name": "logic.do", "slots": { "name": "ShowHeap", "inputs": [] } },
-    "b213w": {
-      "name": "logic.when-i-receive",
-      "slots": { "name": "info" },
-      "inside": { "do": "b213d" }
+    "b213": {
+      "name": "logic.listen",
+      "slots": { "event": "info", "action": "ShowInstructions" },
+      "next": "b219"
     },
-    "b213d": { "name": "logic.do", "slots": { "name": "ShowInstructions", "inputs": [] } },
     "b219": { "name": "logic.do", "slots": { "name": "BroadcastInfo" } },
     "b182w": {
       "name": "sensors.when-turtle-clicked",

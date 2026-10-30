@@ -49,7 +49,7 @@ function notInThisFake(what: string): never {
 
 function makeCtx(world: FakeWorld): BlockCtx {
   const parts: Partial<BlockCtx> = {
-    thread: { id: 1, name: '', stack: 's1' },
+    thread: { id: 1, name: '', stack: 's1', home: 's1' },
     now: () => world.now,
     fail: (code: string) => {
       throw new FakeFailure(code);

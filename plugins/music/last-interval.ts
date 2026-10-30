@@ -1,10 +1,9 @@
 import type { BlockCtx } from '@rbs/plugin-api';
-import musicMemory from './memory';
 import { pitchFromSemitone, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
 import { isSolfege, LETTERS, readPitchName, SOLFEGE } from './pitch-names';
 import type { PitchValue } from './pitch-names';
-import { tuningForBlock } from './pitch-for-blocks';
+import { playedNotesMemory, tuningForBlock } from './pitch-for-blocks';
 
 const NOTES_PER_OCTAVE = 7;
 
@@ -20,7 +19,7 @@ function letterSteps(pitch: PitchValue, tuning: Tuning): number {
 
 /** The interval v3 measures: from the first to the second pitch of the last note played, or of the note being built before any note has played. */
 export function lastInterval(ctx: BlockCtx): { letterSteps: number; semitones: number } {
-  const thread = ctx.memory(musicMemory);
+  const thread = playedNotesMemory(ctx);
   const pitches =
     thread.lastNotePitches.length > 0
       ? thread.lastNotePitches

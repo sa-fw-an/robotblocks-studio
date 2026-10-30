@@ -1,5 +1,5 @@
 import { addFractions, defineBlock } from '@rbs/plugin-api';
-import { readExactNumber, valueToText } from '../values';
+import { readExactNumber, valueToPrintedText } from '../values';
 
 export default defineBlock({
   name: 'plus',
@@ -11,11 +11,11 @@ export default defineBlock({
     right: { type: 'anything', default: 1 },
   },
   // Like v3, words join when either side isn't a number; numbers and fractions add exactly (11 §5.1).
-  run(_ctx, { left, right }) {
+  run(ctx, { left, right }) {
     const leftNumber = readExactNumber(left);
     const rightNumber = readExactNumber(right);
     if (leftNumber === undefined || rightNumber === undefined) {
-      return valueToText(left) + valueToText(right);
+      return valueToPrintedText(ctx, left) + valueToPrintedText(ctx, right);
     }
     return addFractions(leftNumber, rightNumber);
   },

@@ -32,8 +32,10 @@ test('golden timing: set pan keeps every note in time and pans the notes after i
 test('golden timing: set instrument volume keeps every note in time and changes only that instrument', async () => {
   const { messages, bookings } = await runStacks([
     [
-      block('music.set-instrument-volume', { instrument: 'sound.piano', volume: 80 }),
-      block('music.set-instrument', { instrument: 'sound.piano' }, [noteOf('1/4')]),
+      block('music.set-instrument', { instrument: 'sound.piano' }, [
+        block('music.set-instrument-volume', { instrument: 'sound.piano', volume: 80 }),
+        noteOf('1/4'),
+      ]),
       noteOf('1/4'),
     ],
   ]);
