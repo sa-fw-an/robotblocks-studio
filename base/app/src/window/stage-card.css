@@ -1,17 +1,10 @@
 /* The stage card. Colours come only from the theme's CSS variables (09 §8). */
 
-/* It starts in the top corner of the workspace: a panel with a thin border and no shadow (09 §3.3). */
+/* It starts in the top end corner of the workspace (card.css draws the panel, 09 §3.3). */
 .rbs-stage-card {
-  position: absolute;
-  top: 1rem;
   inset-inline-end: 1rem;
-  display: flex;
-  flex-direction: column;
   width: min(32rem, 60%);
   min-width: 15rem;
-  background: var(--ui-panel);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-panel);
 }
 
 /* The card fits above the workspace buttons, so it never covers them: on a short workspace it gets narrower,
@@ -23,51 +16,6 @@
 
   max-width: var(--rbs-card-widest);
   min-width: min(15rem, var(--rbs-card-widest));
-}
-
-/* Dragging the header moves the card, so the browser must not scroll the page (08 §13.1). */
-.rbs-stage-header {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding-inline: 0.75rem 0.1875rem;
-  border-block-end: 1px solid var(--ui-border);
-  border-start-start-radius: calc(var(--rbs-radius-panel) - 1px);
-  border-start-end-radius: calc(var(--rbs-radius-panel) - 1px);
-  background: var(--rbs-surface-sunken);
-  touch-action: none;
-  user-select: none;
-}
-
-.rbs-stage-card[data-mode='card'] .rbs-stage-header {
-  cursor: grab;
-}
-
-/* The same accent icon a tool window's header shows before its name. */
-.rbs-stage-header > .rbs-icon {
-  flex: none;
-  color: var(--ui-accent);
-}
-
-.rbs-stage-title {
-  margin: 0;
-  padding: 0.25rem;
-  border-radius: var(--rbs-radius-badge);
-  font-size: var(--rbs-text-md);
-  font-weight: var(--rbs-weight-strong);
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-}
-
-.rbs-stage-header .rbs-tabs {
-  flex: 1;
-  min-width: 0;
-  overflow-x: auto;
-}
-
-.rbs-stage-buttons {
-  display: flex;
-  margin-inline-start: auto;
 }
 
 /* The body keeps the stage's aspect ratio; the piece fills it and is never stretched (09 §4.1). */
@@ -90,41 +38,6 @@
   width: 100%;
   height: 100%;
   filter: brightness(var(--stage-brightness));
-}
-
-/* Only a small mark of the resize corner shows (look.css draws the corner itself, 09 §8.1). */
-.rbs-stage-resize::after {
-  --rbs-grip-lines: var(--ui-muted);
-
-  content: '';
-  position: absolute;
-  inset-inline-end: 1px;
-  bottom: 1px;
-  width: 1rem;
-  height: 1rem;
-  border-bottom-right-radius: calc(var(--rbs-radius-panel) - 2px);
-  /* A small corner tab in the card's colour with three lines on it, so it shows on any drawing. */
-  background-image: linear-gradient(
-    135deg,
-    transparent 0 50%,
-    var(--rbs-grip-lines) 50% 57%,
-    var(--ui-panel) 57% 68%,
-    var(--rbs-grip-lines) 68% 75%,
-    var(--ui-panel) 75% 86%,
-    var(--rbs-grip-lines) 86% 93%,
-    var(--ui-panel) 93%
-  );
-}
-
-/* Right to left the grip sits in the bottom-left corner, so it is drawn mirrored (09 §9.5). */
-[dir='rtl'] .rbs-stage-resize::after {
-  scale: -1 1;
-}
-
-@media (hover: hover) {
-  .rbs-stage-resize:hover::after {
-    --rbs-grip-lines: var(--ui-text);
-  }
 }
 
 /* Full screen fills the page with CSS, so the run controls can float on top (09 §4.1, §14). */
@@ -166,16 +79,4 @@
   z-index: 16;
   transform: translateX(-50%);
   background: var(--ui-panel);
-}
-
-/* Hidden, the card folds into its header bar in the workspace corner: the name and a show button (09 §4.1). */
-.rbs-stage-card[data-mode='hidden'] {
-  width: auto;
-  min-width: 0;
-}
-
-.rbs-stage-card[data-mode='hidden'] .rbs-stage-header {
-  gap: 0.75rem;
-  border-block-end: none;
-  border-radius: calc(var(--rbs-radius-panel) - 1px);
 }

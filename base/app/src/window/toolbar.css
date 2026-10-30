@@ -160,7 +160,7 @@
     .rbs-settings-header,
     .rbs-settings-page-header,
     .rbs-tool-header,
-    .rbs-stage-header
+    .rbs-card-header
   )
   .rbs-icon-button[data-tip]::after {
   inset-inline-end: 0;

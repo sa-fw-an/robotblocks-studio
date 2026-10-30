@@ -1,47 +1,58 @@
 import { useEffect, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { ARROW_MOVES, ARROW_STEP } from './arrow-steps';
+import type { AreaSize, CardPlace } from './card-place';
 import { followDrag } from './follow-drag';
-import { keepInside } from './stage-card-place';
-import type { AreaSize, CardPlace } from './stage-card-place';
+
+/** Moves and sizes a place so the card fits inside its workspace. Each card has its own rules. */
+export type FitCard = (card: HTMLElement, place: CardPlace) => CardPlace;
 
 type CardMoveParts = {
   card: HTMLElement | null;
   // The remembered place, or undefined while the card is in its starting corner.
   place: CardPlace | undefined;
-  ratio: number;
+  // Keep it the same function between draws (useCallback): a new one starts watching the workspace again.
+  fit: FitCard;
   remember: (place: CardPlace) => void;
 };
 
 /** How a drag changes the place it started from, given how far the pointer moved. */
 export type PlaceChange = (start: CardPlace, moveX: number, moveY: number) => CardPlace;
 
-function measureArea(card: HTMLElement): AreaSize {
+/** The size of the workspace a card sits in. */
+export function measureArea(card: HTMLElement): AreaSize {
   const area = card.parentElement;
   return { width: area?.clientWidth ?? 0, height: area?.clientHeight ?? 0 };
-}
-
-// The card's height follows its width, because the stage keeps its aspect ratio (09 §4.1).
-function fitInside(card: HTMLElement, place: CardPlace, ratio: number): CardPlace {
-  const headerHeight = card.offsetHeight - card.offsetWidth / ratio;
-  return keepInside(place, measureArea(card), { headerHeight, ratio });
 }
 
 function measurePlace(card: HTMLElement): CardPlace {
   return { x: card.offsetLeft, y: card.offsetTop, width: card.offsetWidth };
 }
 
-// Arrow keys move the card; Shift and arrow keys make it wider or narrower (09 §4.1).
+// A card with its own height grows taller with Shift and ↓. The stage's height follows its width,
+// so for it any arrow makes it wider or narrower (09 §4.1).
+function resizeByKey(start: CardPlace, move: { x: number; y: number }): CardPlace {
+  if (start.height === undefined) {
+    return { ...start, width: start.width + (move.x + move.y) * ARROW_STEP };
+  }
+  return {
+    ...start,
+    width: start.width + move.x * ARROW_STEP,
+    height: start.height + move.y * ARROW_STEP,
+  };
+}
+
+// Arrow keys move the card; Shift and arrow keys resize it (09 §4.1).
 function placeAfterKey(start: CardPlace, event: KeyboardEvent): CardPlace | undefined {
   const move = ARROW_MOVES[event.key];
   if (move === undefined) return undefined;
-  if (event.shiftKey) return { ...start, width: start.width + (move.x + move.y) * ARROW_STEP };
+  if (event.shiftKey) return resizeByKey(start, move);
   return { ...start, x: start.x + move.x * ARROW_STEP, y: start.y + move.y * ARROW_STEP };
 }
 
 // When the workspace gets smaller, the card is pushed back inside it; the remembered place stays for later (09 §4.1).
 function useKeepInside(
-  { card, place, ratio }: CardMoveParts,
+  { card, place, fit }: CardMoveParts,
   setLivePlace: (place: CardPlace | undefined) => void,
 ): void {
   useEffect(() => {
@@ -50,18 +61,18 @@ function useKeepInside(
     const observer = new ResizeObserver(() => {
       // A workspace with no size is not laid out yet, so there is nothing to fit inside.
       if (area.clientWidth === 0) return;
-      setLivePlace(fitInside(card, place, ratio));
+      setLivePlace(fit(card, place));
     });
     observer.observe(area);
     return () => {
       observer.disconnect();
     };
-  }, [card, place, ratio, setLivePlace]);
+  }, [card, place, fit, setLivePlace]);
 }
 
-/** Moves and resizes the stage card by pointer and by keys, keeping it inside the workspace (09 §4.1). */
+/** Moves and resizes a card over the workspace by pointer and by keys, keeping it inside (09 §4.1). */
 export function useCardMoves(parts: CardMoveParts) {
-  const { card, ratio, remember } = parts;
+  const { card, fit, remember } = parts;
   // Differs from the remembered place during a drag, or while the workspace is too small for it.
   const [livePlace, setLivePlace] = useState<CardPlace | undefined>(undefined);
   useKeepInside(parts, setLivePlace);
@@ -73,7 +84,7 @@ export function useCardMoves(parts: CardMoveParts) {
     if (next === undefined) return;
     event.preventDefault();
     setLivePlace(undefined);
-    remember(fitInside(card, next, ratio));
+    remember(fit(card, next));
   }
 
   function followPointer(event: PointerEvent<HTMLElement>, change: PlaceChange): void {
@@ -83,7 +94,7 @@ export function useCardMoves(parts: CardMoveParts) {
     followDrag(
       event,
       (moveX, moveY) => {
-        latest = fitInside(card, change(start, moveX, moveY), ratio);
+        latest = fit(card, change(start, moveX, moveY));
         setLivePlace(latest);
       },
       () => {
@@ -95,3 +106,6 @@ export function useCardMoves(parts: CardMoveParts) {
 
   return { shownPlace, moveByKey, followPointer };
 }
+
+/** What a card's header and resize corner need from its moves. */
+export type CardMoves = Pick<ReturnType<typeof useCardMoves>, 'moveByKey' | 'followPointer'>;
