@@ -66,7 +66,7 @@ export function semitoneFromHertz(hz: number, a4: number): number {
 
 // A natural key, like C major, spells a moved pitch with sharps, but v3 spells a pitch number with flats.
 function spellsWithFlats(tuning: Tuning, naturalSpelling: 'sharp' | 'flat'): boolean {
-  const spelling = spellingOf(tuning.key);
+  const spelling = spellingOf(tuning.key, tuning.scale.offsets);
   return spelling === 'flat' || (spelling === 'natural' && naturalSpelling === 'flat');
 }
 

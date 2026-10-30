@@ -105,6 +105,19 @@ test('D minor shows one flat, and the grand staff shows it on both staffs', () =
   expect(flats.map((flat) => flat.at.y)).toEqual([75 - 9, -100 - 9]);
 });
 
+test('harmonic minor keeps the natural minor signature: A harmonic minor has none, D one flat', () => {
+  expect(signs(showStaffIn('treble', 'A', 'harmonic-minor'))).toEqual([]);
+  const dSigns = signs(showStaffIn('treble', 'D', 'harmonic-minor'));
+
+  expect(dSigns.map((sign) => sign.text)).toEqual(['♭']);
+});
+
+test('C locrian has the five flats of D♭ major', () => {
+  const marks = signs(showStaffIn('treble', 'C', 'locrian'));
+
+  expect(marks.map((sign) => sign.text)).toEqual(['♭', '♭', '♭', '♭', '♭']);
+});
+
 test('show-staff books the grid at the thread’s time', () => {
   const { world, shown } = startWorld();
   world.now = 2;
