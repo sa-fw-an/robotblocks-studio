@@ -1,16 +1,8 @@
-import { hertzOfRow } from './grid';
+import { hertzOfRow, rowKey } from './grid';
 import type { Grid, GridRow } from './grid';
 import type { MusicPitchesService } from '../music/services';
 
 type NumberedRow = { row: GridRow; index: number };
-
-// Two rows are the same when they name the same sound, so sorting merges them (v3's sort).
-function rowKey(row: GridRow): string {
-  if (row.kind === 'pitch') return `pitch:${row.pitch.name}:${row.pitch.octave}`;
-  if (row.kind === 'hertz') return `hertz:${row.hertz}`;
-  if (row.kind === 'drum') return `drum:${row.drum}`;
-  return `drawing:${row.command}:${JSON.stringify(row.values)}`;
-}
 
 /** Sorts the rows from the highest pitch down, drums and drawings last, and merges rows that name the same sound. Marks follow their rows. */
 export function sortRows(grid: Grid, pitches: MusicPitchesService): Grid {
