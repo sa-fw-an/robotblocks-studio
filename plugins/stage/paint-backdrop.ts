@@ -3,7 +3,8 @@ import { AXIS_COLOR, GRID_LINE_COLOR } from './colors';
 import { setStageUnits } from './paint-drawing';
 import type { StageContext, StageFrame } from './paint-drawing';
 import type { StageColor, StageEdges } from './services';
-import type { GridKind } from './stage-picture';
+import { paintRowGrid } from './paint-row-grid';
+import type { StageGrid } from './stage-picture';
 import { edgesAround } from './stage-size';
 
 // Grid sizes are in stage units, so the grid scales with the drawing.
@@ -66,7 +67,7 @@ function paintPolar(context: StageContext, edges: StageEdges): void {
 }
 
 /** Paints the whole canvas in the background colour, then the grid, ready for the drawing on top. */
-export function paintBackdrop(frame: StageFrame, background: StageColor, grid: GridKind): void {
+export function paintBackdrop(frame: StageFrame, background: StageColor, grid: StageGrid): void {
   const context = frame.context;
   context.setTransform(1, 0, 0, 1, 0, 0);
   context.globalAlpha = 1;
@@ -74,6 +75,10 @@ export function paintBackdrop(frame: StageFrame, background: StageColor, grid: G
   context.fillRect(0, 0, frame.width, frame.height);
   setStageUnits(frame);
   const edges = edgesAround(frame.middle);
+  if (typeof grid === 'object') {
+    paintRowGrid(context, edges, grid);
+    return;
+  }
   // Both together is v3's "Cartesian/Polar" (v3 js/blocks/ExtrasBlocks.js).
   if (grid === 'polar' || grid === 'cartesian-polar') paintPolar(context, edges);
   if (grid === 'cartesian' || grid === 'cartesian-polar') paintCartesian(context, edges);
