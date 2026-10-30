@@ -172,6 +172,23 @@ const blocks = [
     },
   }),
   defineBlock({
+    name: 'startFor',
+    palette: 'test',
+    shape: 'command',
+    slots: { top: { type: 'text', default: '' }, home: { type: 'text', default: '' } },
+    run(ctx, { top, home }) {
+      ctx.startThread(top, { home });
+    },
+  }),
+  defineBlock({
+    name: 'sayHome',
+    palette: 'test',
+    shape: 'command',
+    run(ctx) {
+      ctx.send('test.said', ctx.thread.home);
+    },
+  }),
+  defineBlock({
     name: 'setMood',
     palette: 'test',
     shape: 'command',

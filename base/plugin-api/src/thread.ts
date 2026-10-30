@@ -10,6 +10,9 @@ export type ThreadInfo = {
   name: string;
   // The id of the top block of the stack this thread runs.
   stack: BlockId;
+  // The stack whose per-stack things in plugins' shared memory this thread uses: its own stack,
+  // unless it was started for another one, as v3's listen runs its action on the listening stack.
+  home: BlockId;
 };
 
 /** Whether a program is running now (06 §11). */

@@ -177,7 +177,7 @@ function makeBlockCtx(services: {
   // Only what the media blocks use: their services, the run time, the thread and shared memory.
   const ctx = {
     now: () => 1.5,
-    thread: { id: 7, name: 'Stack 1', stack: 's1' },
+    thread: { id: 7, name: 'Stack 1', stack: 's1', home: 's1' },
     service: (name: string) => services.find(name),
     sharedMemory: () => shared,
     fail: (code: string) => {

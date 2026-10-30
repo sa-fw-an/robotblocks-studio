@@ -58,7 +58,7 @@ export function makeFakeCtx(run: FakeRun, stack = 's1'): BlockCtx {
     fail: (code: string) => {
       throw new FakeFailure(code);
     },
-    thread: { id: 1, name: '', stack },
+    thread: { id: 1, name: '', stack, home: stack },
     memory: () => notInThisFake('thread memory'),
     memoryOf: () => notInThisFake('memoryOf'),
     listThreads: () => notInThisFake('listThreads'),

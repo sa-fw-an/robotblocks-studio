@@ -7,7 +7,7 @@ import { FakeFailure, makeFakeWorld, runBlock } from './fake-ctx';
 // Myrtle's stack s2 runs as thread 2, and has played this much so far.
 function worldWithMyrtlePlaying() {
   const world = makeFakeWorld(['Yertle', 'Myrtle']);
-  world.threads = [{ id: 2, name: 'Myrtle', stack: 's2', time: 0, fields: {} }];
+  world.threads = [{ id: 2, name: 'Myrtle', stack: 's2', home: 's2', time: 0, fields: {} }];
   world.played[2] = {
     pitchNumber: 9,
     wholeNotesPlayed: { top: 3, bottom: 2 },

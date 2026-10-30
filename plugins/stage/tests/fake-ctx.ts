@@ -25,7 +25,7 @@ export function makeFakeCtx(stage: object, now: number): BlockCtx {
     waitForThreads: notInThisFake,
     now: () => now,
     random: notInThisFake,
-    thread: { id: 1, name: 'Stack 1', stack: 'b1' },
+    thread: { id: 1, name: 'Stack 1', stack: 'b1', home: 'b1' },
     memory: notInThisFake,
     sharedMemory: notInThisFake,
     memoryOf: notInThisFake,

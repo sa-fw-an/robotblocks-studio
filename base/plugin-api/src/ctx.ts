@@ -18,6 +18,8 @@ export type StartThreadOptions = {
   // A helper thread ends when this thread ends (06 §5.2).
   helper?: boolean;
   at?: number;
+  // The new thread's home stack, when it runs for another stack (06 §4).
+  home?: BlockId;
 };
 
 /** How to run a mouth: backwards, or each block in it a number of times in a row (06 §7.3). */
