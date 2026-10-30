@@ -51,6 +51,13 @@ export function alterPitch(pitch: PitchValue, semitones: number, tuning: Tuning)
   return { name: writePitchName({ base: name.base, accidental }), octave: pitch.octave };
 }
 
+/** Sets the sign on a pitch's own letter, as an accidental in front of a note does: natural `fa♯` is `fa`. */
+export function withAccidental(pitch: PitchValue, accidental: number): PitchValue {
+  const name = readPitchName(pitch.name);
+  if (name === undefined) return pitch;
+  return { name: writePitchName({ base: name.base, accidental }), octave: pitch.octave };
+}
+
 // Even mirrors around the center; odd around the half step above it; scalar by steps of the scale (11 §5.5).
 /** Mirrors a pitch around the center pitch of an `invert`: around sol 4, la 4 becomes fa 4. */
 export function invertPitch(pitch: PitchValue, inversion: Inversion, tuning: Tuning): PitchValue {
