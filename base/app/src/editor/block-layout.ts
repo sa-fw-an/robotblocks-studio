@@ -1,3 +1,15 @@
+import {
+  ARM_WIDTH,
+  BLOCK_FONT_SIZE,
+  drawOutline,
+  END_POINT_DEPTH,
+  FOOT_HEIGHT,
+  MIN_BODY_WIDTH,
+  PLUG_WIDTH,
+  ROW_HEIGHT,
+  START_CAP_HEIGHT,
+  TEXT_PADDING,
+} from '@rbs/plugin-api';
 import type { BlockId, ProjectBlock, Stack } from '@rbs/plugin-api';
 import type { BlockLook } from '../block-looks';
 import { isSlotHidden, readBlockForm } from './block-form';
@@ -5,23 +17,9 @@ import type { BlockForm } from './block-form';
 import { isSamePieces, moveBox } from './block-pieces';
 import type { HeldPiece, SavedPiece } from './block-pieces';
 import { fillWords } from '../window/language-files';
-import {
-  ARM_WIDTH,
-  BADGE_FONT_SIZE,
-  BADGE_PADDING,
-  BLOCK_FONT_SIZE,
-  END_POINT_DEPTH,
-  FOOT_HEIGHT,
-  MIN_BODY_WIDTH,
-  PLUG_WIDTH,
-  ROW_HEIGHT,
-  SLOT_NAME_FONT_SIZE,
-  START_CAP_HEIGHT,
-  TEXT_PADDING,
-} from './geometry';
+import { BADGE_FONT_SIZE, BADGE_PADDING, SLOT_NAME_FONT_SIZE } from './geometry';
 import { countHiddenBlocks } from './hidden-blocks';
 import type { BlockBox, HiddenBadge, LayoutParts, Piece, StackLayout } from './layout-types';
-import { drawOutline } from './outline';
 import { listChain } from './project-places';
 import { layoutPlainSlot, layoutSlots } from './slot-layout';
 import type { SlotColumn } from './slot-layout';

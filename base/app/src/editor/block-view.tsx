@@ -1,5 +1,6 @@
 import { Fragment, memo, useCallback, useId, useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
+import { NOTCH_DEPTH } from '@rbs/plugin-api';
 import { useBlockKeyboard } from '../access/access-hooks';
 import { useGlide } from './block-glide';
 import {
@@ -13,7 +14,6 @@ import {
   outlineStyle,
 } from './block-parts';
 import { fillWords } from '../window/language-files';
-import { NOTCH_DEPTH } from './geometry';
 import type { Spot } from '../spots';
 import type { BlockBox, SlotBox } from './layout-types';
 
