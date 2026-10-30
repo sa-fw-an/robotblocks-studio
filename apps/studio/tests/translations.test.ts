@@ -15,7 +15,7 @@ const WORDS_FILES = import.meta.glob<PlainObject>(
 );
 
 const MARK = /\{\w+\}/g;
-// Spanish and Arabic were written for this app, so they have every key. The others come from v3 and fall back to English (09 §9.2).
+// Spanish and Arabic were written for this app, so they have every key. The others were imported and fall back to English (09 §9.2).
 const COMPLETE_LANGUAGES = ['es', 'ar'];
 
 type Translation = { path: string; words: PlainObject; english: PlainObject };

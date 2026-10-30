@@ -32,7 +32,7 @@ function hasPaintNear(recording: Recording, noteStart: number): boolean {
   });
 }
 
-// The round plays the electronic synth, v3's AM synth: each note starts two oscillators at the
+// The round plays the electronic synth, an AM synth: each note starts two oscillators at the
 // same time, its tone and the wave that shapes it. Sorted, each pair sits side by side.
 function oneStartPerNote(oscillatorStarts: number[]): number[] {
   const sorted = oscillatorStarts.toSorted((first, second) => first - second);

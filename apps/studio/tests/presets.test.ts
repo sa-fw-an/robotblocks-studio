@@ -64,7 +64,7 @@ test.each(SHIPPED_PRESETS)(
   },
 );
 
-test("Music's palettes hide the advanced music blocks, which still load (11 §8)", async () => {
+test("Music's palettes hide its advanced blocks, which still load (11 §8)", async () => {
   const music = readPresetFile(readShippedFile('music'));
   const base = await startTestBase(music.plugins);
   const groups = listPalettes(base.kernel, makeFindText({}, {}), (name) =>
