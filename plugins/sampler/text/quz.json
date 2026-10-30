@@ -8,7 +8,8 @@
       "name": "nombre",
       "file": "kipu",
       "pitch": "kunka",
-      "octave": "pusaq pata"
+      "octave": "pusaq pata",
+      "cents": "cents"
     }
   }
 }

@@ -8,7 +8,8 @@
       "name": "aha",
       "file": "faịlụ",
       "pitch": "pitch",
-      "octave": "octave"
+      "octave": "octave",
+      "cents": "cents"
     }
   }
 }

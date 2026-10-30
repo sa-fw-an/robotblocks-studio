@@ -154,3 +154,46 @@ test('closing the tool while recording lets go of the microphone', async () => {
   expect(calls.mic).toEqual(['start', 'stop']);
   expect(calls.steps).toEqual([]);
 });
+
+const A4_VOICE = {
+  name: 'sampler.sample-instrument',
+  slots: { name: 'voice', file: { asset: 'a1' }, pitch: 'A', octave: 4, cents: 0 },
+};
+
+function needle(): HTMLElement {
+  return screen.getByRole('meter', { name: 'sampler.tool.tuner' });
+}
+
+test("the tuner reads the sound's pitch and shows how far it is from the sample's note", async () => {
+  await showTool(samplerProject([A4_VOICE]));
+
+  await waitFor(() => {
+    expect(needle().getAttribute('aria-valuenow')).toBe('20');
+  });
+});
+
+test('the cents slider moves the needle as it drags, and saves into the sample block when it stops', async () => {
+  const { calls } = await showTool(samplerProject([A4_VOICE]));
+  await screen.findByRole('meter');
+  const cents = screen.getByRole('slider', { name: 'sampler.sample-instrument.slots.cents' });
+
+  fireEvent.change(cents, { target: { value: '-20' } });
+  expect(needle().getAttribute('aria-valuenow')).toBe('0');
+  fireEvent.pointerUp(cents);
+
+  expect(calls.steps).toHaveLength(1);
+  expect(calls.steps[0]?.changes).toEqual([
+    { kind: 'setSlot', id: 'in1', slot: 'cents', before: 0, after: -20 },
+  ]);
+});
+
+test('Reset puts the cents back to 0 in one edit step', async () => {
+  const tuned = { ...A4_VOICE, slots: { ...A4_VOICE.slots, cents: 15 } };
+  const { calls } = await showTool(samplerProject([tuned]));
+
+  fireEvent.click(screen.getByRole('button', { name: 'sampler.tool.resetCents' }));
+
+  expect(calls.steps[0]?.changes).toEqual([
+    { kind: 'setSlot', id: 'in1', slot: 'cents', before: 15, after: 0 },
+  ]);
+});

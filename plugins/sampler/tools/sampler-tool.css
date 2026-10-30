@@ -70,3 +70,57 @@
   outline: var(--rbs-focus-outline);
   outline-offset: 1px;
 }
+
+/* The tuner and the cents slider, framed like the Timbre tool's parts (09 §6.4). */
+.sampler-tuning {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem 0.75rem;
+}
+
+.sampler-tuning legend {
+  padding-inline: 0.25rem;
+  font-weight: 600;
+}
+
+.sampler-tuning p {
+  color: var(--ui-muted);
+}
+
+.sampler-needle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sampler-needle svg {
+  flex: 1;
+  height: 1.5rem;
+  overflow: visible;
+}
+
+/* The scale stretches to the window's width; its lines keep their own thickness. */
+.sampler-scale,
+.sampler-pointer {
+  vector-effect: non-scaling-stroke;
+}
+
+.sampler-scale {
+  stroke: var(--ui-border);
+  stroke-width: 2;
+}
+
+.sampler-in-tune {
+  fill: var(--rbs-surface-sunken);
+}
+
+.sampler-pointer {
+  stroke: var(--ui-muted);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.sampler-pointer[data-in-tune='true'] {
+  stroke: var(--ui-accent);
+}

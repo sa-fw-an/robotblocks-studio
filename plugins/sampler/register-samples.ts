@@ -30,7 +30,8 @@ async function registerOne(api: PluginApi, sample: Sample): Promise<void> {
   const url = await addressOf(api, sample.asset);
   // A file missing from this browser plays the sound service's simple synth, like any failed file.
   if (url === undefined) return;
-  const recordings = [{ url, note: `${sample.pitch}${String(sample.octave)}` }];
+  const note = `${sample.pitch}${String(sample.octave)}`;
+  const recordings = [{ url, note, cents: sample.cents }];
   const sourceText = JSON.stringify(recordings);
   if (added.get(sample.instrument) === sourceText) return;
   api.services.get<SoundService>('sound').registerInstrument(sample.instrument, {
