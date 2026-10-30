@@ -6,6 +6,7 @@ import modeLength from '../blocks/mode-length';
 import nthModalPitch from '../blocks/nth-modal-pitch';
 import pitch from '../blocks/pitch';
 import pitchNumber from '../blocks/pitch-number';
+import scalarDeltaPitch from '../blocks/scalar-delta-pitch';
 import scalarTranspose from '../blocks/scalar-transpose';
 import scaleDegree from '../blocks/scale-degree';
 import setKey from '../blocks/set-key';
@@ -95,4 +96,13 @@ test('in a 19-note mode of equal-19 measure-scalar counts its steps: do 4 to mi 
   const world = inEqual19Mode(ALL_19);
 
   expect(runBlock(measureScalar, world, { from: 'do 4', to: 'mi 4' })).toBe(6);
+});
+
+test('in a 19-note mode of equal-19 scalar-delta-pitch counts its steps: mi 4 down to do 4 is -6', () => {
+  const world = inEqual19Mode(ALL_19);
+
+  runBlock(pitch, world, { pitch: 'mi 4' });
+  runBlock(pitch, world, { pitch: 'do 4' });
+
+  expect(runBlock(scalarDeltaPitch, world)).toBe(-6);
 });
