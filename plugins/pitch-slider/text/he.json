@@ -1,0 +1,13 @@
+{
+  "title": "מחוון הגובה",
+  "templates": {
+    "pitch-slider": "מחוון הגובה"
+  },
+  "pitch-slider": {
+    "label": "מחוון הגובה"
+  },
+  "moveUp": "לזוז למעלה",
+  "moveDown": "לזוז למטה",
+  "reset": "אִתחוּל",
+  "actionName": "המחוון"
+}

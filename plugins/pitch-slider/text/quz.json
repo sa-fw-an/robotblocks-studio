@@ -1,0 +1,13 @@
+{
+  "title": "Kunka lluskhachik",
+  "templates": {
+    "pitch-slider": "Kunka lluskhachik"
+  },
+  "pitch-slider": {
+    "label": "Kunka lluskhachik"
+  },
+  "moveUp": "wichay",
+  "moveDown": "uraqay",
+  "reset": "Reset nisqa",
+  "actionName": "deslizador"
+}

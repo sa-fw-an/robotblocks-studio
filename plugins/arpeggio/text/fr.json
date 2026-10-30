@@ -1,0 +1,12 @@
+{
+  "title": "Arpège",
+  "templates": {
+    "arpeggio": "arpège"
+  },
+  "play": "Jouer",
+  "stop": "Arrêter",
+  "clear": "Effacer",
+  "moveUp": "Déplacer vers le haut",
+  "moveDown": "Déplacer vers le bas",
+  "actionName": "arpège"
+}

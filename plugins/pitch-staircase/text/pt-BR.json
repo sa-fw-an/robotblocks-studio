@@ -1,0 +1,15 @@
+{
+  "title": "Medir tom da escala",
+  "templates": {
+    "pitch-staircase": "medir tom da escala"
+  },
+  "pitch-staircase": {
+    "label": "medir tom da escala"
+  },
+  "playChord": "Tocar acorde",
+  "ratio": "Proporção",
+  "undo": "Desfazer",
+  "clear": "Limpar",
+  "play": "Executar",
+  "actionName": "escada"
+}

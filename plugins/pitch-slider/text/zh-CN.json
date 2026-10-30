@@ -1,0 +1,13 @@
+{
+  "title": "音高滑块",
+  "templates": {
+    "pitch-slider": "音高滑块"
+  },
+  "pitch-slider": {
+    "label": "音高滑块"
+  },
+  "moveUp": "向上移动",
+  "moveDown": "向下移动",
+  "reset": "重置",
+  "actionName": "滑块"
+}

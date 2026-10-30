@@ -1,0 +1,13 @@
+{
+  "title": "Pitch-Schieberegler",
+  "templates": {
+    "pitch-slider": "Pitch-Schieberegler"
+  },
+  "pitch-slider": {
+    "label": "Pitch-Schieberegler"
+  },
+  "moveUp": "Bewegen Sie sich nach oben",
+  "moveDown": "Bewegen Sie sich nach unten",
+  "reset": "Zurücksetzen",
+  "actionName": "Schieber"
+}

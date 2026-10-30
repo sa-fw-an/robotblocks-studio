@@ -1,0 +1,15 @@
+{
+  "title": "పిచ్ స్టెయర్కేస్",
+  "templates": {
+    "pitch-staircase": "పిచ్ స్టెయర్కేస్"
+  },
+  "pitch-staircase": {
+    "label": "పిచ్ స్టెయర్కేస్"
+  },
+  "playChord": "ఛార్డ్ ప్లే చేయండి",
+  "ratio": "అనుపాతం",
+  "undo": "విస్తరించు",
+  "clear": "క్లియర్",
+  "play": "ప్లే",
+  "actionName": "స్టేర్"
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Pitch slide",
+  "templates": {
+    "pitch-slider": "pitch slide"
+  },
+  "pitch-slider": {
+    "label": "pitch slide"
+  },
+  "moveUp": "Bulie elu",
+  "moveDown": "Gaa ala",
+  "reset": "Tọgharia",
+  "actionName": "ihe mmịfe"
+}

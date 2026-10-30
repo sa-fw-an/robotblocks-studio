@@ -1,0 +1,13 @@
+{
+  "title": "पिच स्लाइडर",
+  "templates": {
+    "pitch-slider": "पिच स्लाइडर"
+  },
+  "pitch-slider": {
+    "label": "पिच स्लाइडर"
+  },
+  "moveUp": "ऊपर जाएं",
+  "moveDown": "नीचे जाएं",
+  "reset": "रीसेट",
+  "actionName": "स्लाइडर"
+}

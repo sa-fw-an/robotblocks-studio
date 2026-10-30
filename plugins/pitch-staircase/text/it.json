@@ -1,0 +1,15 @@
+{
+  "title": "Scala a falde",
+  "templates": {
+    "pitch-staircase": "scala a falde"
+  },
+  "pitch-staircase": {
+    "label": "scala a falde"
+  },
+  "playChord": "Suona un accordo",
+  "ratio": "Rapporto",
+  "undo": "disfare",
+  "clear": "Chiaro",
+  "play": "Suona",
+  "actionName": "scala"
+}

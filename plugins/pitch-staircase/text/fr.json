@@ -1,0 +1,15 @@
+{
+  "title": "Escalier de hauteur",
+  "templates": {
+    "pitch-staircase": "escalier de hauteur"
+  },
+  "pitch-staircase": {
+    "label": "escalier de hauteur"
+  },
+  "playChord": "Jouer l'accord",
+  "ratio": "Ratio",
+  "undo": "Annuler",
+  "clear": "Effacer",
+  "play": "Jouer",
+  "actionName": "escalier"
+}

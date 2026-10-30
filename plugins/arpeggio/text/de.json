@@ -1,0 +1,10 @@
+{
+  "templates": {
+    "arpeggio": "Arpeggio"
+  },
+  "play": "Spielen",
+  "stop": "Anhalten",
+  "clear": "Klar",
+  "moveUp": "Bewegen Sie sich nach oben",
+  "moveDown": "Bewegen Sie sich nach unten"
+}

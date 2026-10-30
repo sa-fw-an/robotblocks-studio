@@ -1,0 +1,13 @@
+{
+  "title": "पिच स्लायडर",
+  "templates": {
+    "pitch-slider": "पिच स्लायडर"
+  },
+  "pitch-slider": {
+    "label": "पिच स्लायडर"
+  },
+  "moveUp": "वर हलवा",
+  "moveDown": "खाली हलवा",
+  "reset": "रीसेट",
+  "actionName": "स्लाइडर"
+}
