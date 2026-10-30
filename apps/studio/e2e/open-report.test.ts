@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openApp, openFile, pressUntilFocused } from './app-page';
+import { openApp, openFile } from './app-page';
 
 // One block from a plugin that isn't on, and one link to a block that isn't there.
 const PROJECT_WITH_PROBLEMS = {
@@ -20,7 +20,7 @@ const PROJECT_WITH_PROBLEMS = {
   },
 };
 
-test('a project opened with problems says so kindly, once, and can be closed by keyboard', async ({
+test('a project opened with problems says so kindly in a dialog, once, and closes by keyboard', async ({
   page,
 }) => {
   await openApp(page);
@@ -29,15 +29,13 @@ test('a project opened with problems says so kindly, once, and can be closed by 
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(PROJECT_WITH_PROBLEMS)),
   });
-  const report = page.getByRole('region', { name: 'What we changed when opening' });
+  const report = page.getByRole('alertdialog', { name: 'What we changed when opening' });
 
   await expect(report).toContainText('We fixed 1 problem in this project.');
   await expect(report).toContainText('1 block needs the paint plugin.');
   await expect(page.getByRole('status').first()).toContainText('1 block needs the paint plugin.');
-  const close = report.getByRole('button', { name: 'OK, close' });
-  // Focus is back on the Settings button; the report sits just before the toolbar.
-  await pressUntilFocused(page, 'Shift+Tab', close);
-  await expect(close).toBeFocused();
+  // The dialog takes the focus on its one button, so Enter closes it.
+  await expect(report.getByRole('button', { name: 'OK, close' })).toBeFocused();
   await page.keyboard.press('Enter');
 
   await expect(report).toHaveCount(0);

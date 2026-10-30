@@ -1,8 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
-import { fillWords, listTitles, OpenReportNotice, useAnnounceOnce, Welcome } from '@rbs/app';
-import type { FindText } from '@rbs/app';
-import { DialogBox } from '@rbs/plugin-api';
+import { listTitles, OpenReportDialog, useAnnounceOnce, Welcome } from '@rbs/app';
+import type { FindText, PluginOffer } from '@rbs/app';
 import { UpdatePrompt } from '@rbs/app/storage';
 import { findPluginsToOffer } from '@rbs/kernel';
 import { catalog } from '../catalog';
@@ -18,29 +17,35 @@ const CATALOG_INFOS = catalog.map((entry) => entry.info);
 type NoticeProps = { parts: AppParts; findText: FindText };
 
 // "This project uses Drums. Turn it on?" A plugin not in the catalog is not offered; its blocks stay placeholders (03 §11.4).
-function PluginOfferQuestion({ parts, findText }: NoticeProps): ReactNode {
+function usePluginOffer({ parts, findText }: NoticeProps): PluginOffer | undefined {
   const used = useSyncExternalStore(parts.offer.subscribe, parts.offer.read);
   const { base } = useSyncExternalStore(parts.pluginSet.subscribe, parts.pluginSet.read);
   const on = base.kernel.plugins.map(({ info }) => info.name);
   const { canTurnOn } = findPluginsToOffer(used, CATALOG_INFOS, on);
-  if (canTurnOn.length === 0) return null;
+  if (canTurnOn.length === 0) return undefined;
   const state = { catalog: CATALOG_INFOS, on, usedByProject: used, findText };
-  const names = listTitles(state, canTurnOn);
+  return {
+    names: listTitles(state, canTurnOn),
+    turnOn: () => {
+      parts.pluginSet.turnOn(canTurnOn);
+      parts.offer.dismiss();
+    },
+    dismiss: parts.offer.dismiss,
+  };
+}
+
+// The open report names plugins by their titles, like "Phrase Maker", not "phrase-maker".
+function OpenReportWithOffer({ parts, findText }: NoticeProps): ReactNode {
+  const offer = usePluginOffer({ parts, findText });
+  const state = { catalog: CATALOG_INFOS, on: [], usedByProject: [], findText };
   return (
-    <DialogBox
-      role="alertdialog"
-      title={findText('plugins.turnOnTitle')}
-      confirm={{
-        words: findText('plugins.turnOn'),
-        press: () => {
-          parts.pluginSet.turnOn(canTurnOn);
-          parts.offer.dismiss();
-        },
-      }}
-      cancel={{ words: findText('plugins.notNow'), press: parts.offer.dismiss }}
-    >
-      <p>{fillWords(findText('plugins.offer'), { names })}</p>
-    </DialogBox>
+    <OpenReportDialog
+      report={parts.openReport}
+      offer={offer}
+      findText={findText}
+      pluginTitle={(plugin) => listTitles(state, [plugin])}
+      announcer={parts.announcer}
+    />
   );
 }
 
@@ -80,8 +85,7 @@ export function Notices({ parts, findText }: NoticeProps): ReactNode {
     <>
       {isOpenElsewhere && <p className="rbs-notice">{findText('storage.openInAnotherTab')}</p>}
       <WelcomeNotice parts={parts} findText={findText} />
-      <PluginOfferQuestion parts={parts} findText={findText} />
-      <OpenReportNotice report={parts.openReport} findText={findText} announcer={parts.announcer} />
+      <OpenReportWithOffer parts={parts} findText={findText} />
       <UpdatePrompt
         isUpdateReady={update.isUpdateReady}
         isFileMissing={update.isFileMissing}

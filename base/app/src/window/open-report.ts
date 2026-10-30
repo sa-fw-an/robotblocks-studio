@@ -56,8 +56,8 @@ export function makeOpenReport(messages: Pick<Kernel['messages'], 'on'>): OpenRe
 type Line = { key: string; fillIns: Record<string, string> };
 
 // Repairs are counted together: a child needs to know the project changed, not each broken link (09 §10.2).
-function lineFor(problem: ReportedProblem): Line {
-  const plugin = problem.plugin ?? '';
+function lineFor(problem: ReportedProblem, pluginTitle: (plugin: string) => string): Line {
+  const plugin = problem.plugin === undefined ? '' : pluginTitle(problem.plugin);
   switch (problem.kind) {
     case 'missingPlugin':
       return { key: 'needsPlugin', fillIns: { plugin } };
@@ -85,14 +85,15 @@ function wordsFor(line: Line, count: number, findText: FindText): string {
   return fillWords(findText(key), { ...line.fillIns, count });
 }
 
-/** The report in plain words, one sentence per kind of problem, like "1 block needs the paint plugin." (05 §6). */
+/** The report in plain words, one sentence per kind of problem, like "1 block needs the Paint plugin." (05 §6). */
 export function describeOpenReport(
   problems: readonly ReportedProblem[],
   findText: FindText,
+  pluginTitle: (plugin: string) => string,
 ): string[] {
   const counts = new Map<string, { line: Line; count: number }>();
   for (const problem of problems) {
-    const line = lineFor(problem);
+    const line = lineFor(problem, pluginTitle);
     const id = JSON.stringify(line);
     const counted = counts.get(id) ?? { line, count: 0 };
     counts.set(id, { line, count: counted.count + 1 });
