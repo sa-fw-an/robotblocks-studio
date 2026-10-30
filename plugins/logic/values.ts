@@ -1,4 +1,4 @@
-import { fractionFromNumber, fractionToNumber, isFraction, readFraction } from '@rbs/plugin-api';
+import { exactFraction, fractionToNumber, isFraction, readFraction } from '@rbs/plugin-api';
 import type { BlockCtx, Fraction, PlainValue, Value } from '@rbs/plugin-api';
 import type { LogicService } from './services';
 
@@ -28,9 +28,10 @@ function valueToNumber(value: Value): number | undefined {
   return undefined;
 }
 
-// Text like "3" or "1/3" counts as a number too, so a typed fraction stays exact.
-export function readExactNumber(value: Value): Fraction | undefined {
-  if (typeof value === 'number') return fractionFromNumber(value);
+// Text like "3" or "1/3" counts as a number too, so a typed fraction stays exact. A number no
+// fraction equals stays a plain number (07 §6.2).
+export function readNumberValue(value: Value): Fraction | number | undefined {
+  if (typeof value === 'number') return exactFraction(value) ?? value;
   if (typeof value === 'string') return readFraction(value);
   if (isFraction(value)) return value;
   return undefined;

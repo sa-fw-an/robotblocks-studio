@@ -146,6 +146,18 @@ test('a fraction slot keeps a saved fraction exact', async () => {
   expect(shown(result)).toEqual([{ top: 1, bottom: 3 }]);
 });
 
+test('a fraction slot makes a saved number a fraction when one equals it exactly', async () => {
+  const result = await runBlock({ name: 'slots.showFraction', slots: { value: 0.75 } });
+
+  expect(shown(result)).toEqual([{ top: 3, bottom: 4 }]);
+});
+
+test('a fraction slot keeps an irrational number as a plain number, with every digit', async () => {
+  const result = await runBlock({ name: 'slots.showFraction', slots: { value: Math.SQRT2 } });
+
+  expect(shown(result)).toEqual([Math.SQRT2]);
+});
+
 test('a number slot turns a plugged fraction into a number', async () => {
   const result = await runBlock(
     { name: 'slots.showFixed', slots: { value: { block: 'v1' } } },

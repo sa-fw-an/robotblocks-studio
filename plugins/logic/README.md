@@ -15,7 +15,9 @@ engine's memory, `findStacks`, `runStack` and triggers.
 | Boolean | `and`, `or`, `not`, `xor`, `equal`, `not-equal`, `less`, `more`, `at-most`, `at-least`, `yes-no` |
 | Extras | `wait`, `print`, `comment`, `breakpoint`, `as-fraction`, `to-letter` |
 
-`plus`, `minus`, `times` and `divide` keep fractions exact, so 1/3 stays 1/3. Like v3, `plus`
+`plus`, `minus`, `times` and `divide` keep fractions exact, so 1/3 stays 1/3. An irrational
+number, like 2 to the power 1/12, stays a plain number with every digit, and maths with it is done
+in plain numbers. Like v3, `plus`
 joins words when either side isn't a number: `'pitch ' + 4` is `'pitch 4'`. Text that reads as a
 number, like `"3"` or `"1/3"`, still adds.
 
