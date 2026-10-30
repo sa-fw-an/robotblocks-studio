@@ -26,18 +26,23 @@ function isActionNamed(stack: FoundStack, name: string): boolean {
   return typeof actionName === 'string' && isSameName(actionName, name);
 }
 
+/** The action with this name. Stops the thread kindly when there is none, or two. */
+export function findAction(ctx: BlockCtx, name: string): FoundStack {
+  const [action, ...others] = ctx.findStacks('logic.action').filter((stack) => {
+    return isActionNamed(stack, name);
+  });
+  if (action === undefined) return ctx.fail('noAction', { name });
+  if (others.length > 0) return ctx.fail('twoActions', { name });
+  return action;
+}
+
 // Looked up by name at call time, so an edited action is used on its next call (06 §6.3).
 export function* runAction(
   ctx: BlockCtx,
   name: string,
   inputs: Value[],
 ): MayPause<Signal | undefined> {
-  const [action, ...others] = ctx.findStacks('logic.action').filter((stack) => {
-    return isActionNamed(stack, name);
-  });
-  if (action === undefined) return ctx.fail('noAction', { name });
-  if (others.length > 0) return ctx.fail('twoActions', { name });
-
+  const action = findAction(ctx, name);
   const calls = ctx.memory(memory).calls;
   calls.push(inputs);
   const signal = yield* ctx.runStack(action.id);

@@ -1,6 +1,12 @@
 import { runHeadless } from '@rbs/engine';
 import { expect, test } from 'vitest';
-import { printedLines, startWithProject } from './test-base';
+import {
+  openProject,
+  printedLines,
+  readTestFile,
+  startTestBase,
+  startWithProject,
+} from './test-base';
 
 async function runProjectFile(fileName: string) {
   const base = await startWithProject(fileName);
@@ -27,4 +33,14 @@ test('variables start at their starting value in every headless run', async () =
   const second = await runHeadless(base.runParts, { seed: 1 });
 
   expect([...printedLines(first.messages), ...printedLines(second.messages)]).toEqual(['1', '1']);
+});
+
+test('listen runs its action as the turtle of the stack that listened, as v3 does', async () => {
+  const base = await startTestBase(['logic', 'stage', 'turtle']);
+  openProject(base, readTestFile('projects/listen-turtle.json'));
+
+  const result = await runHeadless(base.runParts, { seed: 1 });
+
+  expect(result.errors).toEqual([]);
+  expect(printedLines(result.messages)).toEqual(['100']);
 });

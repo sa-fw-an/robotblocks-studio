@@ -92,6 +92,6 @@ test('a new thread starts with no thread variables, no action calls and no switc
   expect(memory.thread).toEqual({ variables: {}, calls: [], switches: [] });
 });
 
-test('shared memory starts with no global variables, so Play starts from the starting values', () => {
-  expect(memory.shared).toEqual({ variables: {} });
+test('shared memory starts with no global variables and no listeners, so Play starts afresh', () => {
+  expect(memory.shared).toEqual({ variables: {}, listeners: [] });
 });

@@ -1,4 +1,4 @@
-import type { PluginMemory, Value } from '@rbs/plugin-api';
+import type { BlockId, PluginMemory, Value } from '@rbs/plugin-api';
 
 type SwitchState = {
   value: Value;
@@ -14,13 +14,17 @@ type LogicThreadMemory = {
   switches: SwitchState[];
 };
 
+// From `listen`: run this action as the home stack's turtle each time this event is broadcast.
+type Listener = { event: string; action: string; home: BlockId };
+
 type LogicSharedMemory = {
   variables: Record<string, Value>;
+  listeners: Listener[];
 };
 
 const memory: PluginMemory<LogicThreadMemory, LogicSharedMemory> = {
   thread: { variables: {}, calls: [], switches: [] },
-  shared: { variables: {} },
+  shared: { variables: {}, listeners: [] },
   // Each variable by its name key, so a Status tool holding a `get` block shows it, as v3's status shows a box.
   statusFields: (thread, shared) => ({ ...shared.variables, ...thread.variables }),
 };
