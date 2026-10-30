@@ -1,5 +1,7 @@
 import { defineBlock } from '@rbs/plugin-api';
 import { addPitch } from '../add-pitch';
+import { edoPitchOfNumber } from '../pitch-numbers';
+import { edoStepsPerOctave } from '../edo-steps';
 import musicMemory from '../memory';
 import { pitchFromSemitone } from '../pitch-hertz';
 import { addToNote } from '../play-note';
@@ -20,13 +22,17 @@ export default defineBlock({
     },
   },
   belongsInside: ['music.note'],
-  // 0 is C4 (until `set-pitch-number-offset`) and each step a semitone, so 7 is G4. Named
-  // in solfège, so the trace is the same for every user; the pitch-names setting only changes the view (12 §11).
+  // 0 is C4 (until `set-pitch-number-offset`) and each step a semitone, so 7 is G4; in `equal-19` each is a 19th of an octave.
+  // Named in solfège, so the trace is the same for every user; the pitch-names setting only changes the view (12 §11).
   *run(ctx, { number }) {
     const player = playerForBlock(ctx);
     const thread = ctx.memory(musicMemory);
     const tuning = tuningOf(player.settings, thread);
-    const pitch = pitchFromSemitone(thread.pitchNumberZero + number, 'solfege', tuning, 'flat');
+    const stepsPerOctave = edoStepsPerOctave(tuning.temperament);
+    const pitch =
+      stepsPerOctave === undefined
+        ? pitchFromSemitone(thread.pitchNumberZero + number, 'solfege', tuning, 'flat')
+        : edoPitchOfNumber(number, thread, tuning, stepsPerOctave);
     yield* addToNote(player, (note) => {
       addPitch(player.settings, thread, note, pitch);
     });
