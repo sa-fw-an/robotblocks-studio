@@ -11,6 +11,7 @@
 }
 
 .phrase-maker-toolbar,
+.phrase-maker-add,
 .phrase-maker-bar {
   display: flex;
   flex-wrap: wrap;
@@ -28,6 +29,28 @@
   color: var(--ui-text);
   font: inherit;
   cursor: pointer;
+}
+
+.phrase-maker select,
+.phrase-maker input {
+  min-height: var(--rbs-touch);
+  box-sizing: border-box;
+  padding: 0 0.5rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font: inherit;
+}
+
+.phrase-maker input[type='number'] {
+  width: 5.5rem;
+}
+
+.phrase-maker select:focus-visible,
+.phrase-maker input:focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 2px;
 }
 
 .phrase-maker button:hover:not(:disabled) {
@@ -102,8 +125,13 @@
   white-space: nowrap;
 }
 
-.phrase-maker .phrase-maker-row.is-drum {
+/* A picked row keeps the tool window's accent, so its words stay readable on every fill. */
+.phrase-maker .phrase-maker-row.is-drum:not([aria-pressed='true']) {
   background: var(--block-drums-drum-fill, var(--ui-panel));
+}
+
+.phrase-maker .phrase-maker-row.is-drawing:not([aria-pressed='true']) {
+  background: var(--block-turtle-graphics-fill, var(--ui-panel));
 }
 
 .phrase-maker .phrase-maker-row[aria-pressed='true'],
@@ -120,6 +148,29 @@
 .phrase-maker .phrase-maker-cell[aria-pressed='true'] {
   border-color: var(--ui-text);
   background: var(--ui-text);
+}
+
+/* The lyrics stay in view just above the note values, which are one touch target tall, plus the cell gap. */
+.phrase-maker-lyrics th,
+.phrase-maker-lyrics td {
+  position: sticky;
+  bottom: calc(var(--rbs-touch) + 2px);
+  z-index: 1;
+  background: var(--ui-bg);
+}
+
+.phrase-maker-lyrics th {
+  z-index: 2;
+  padding-inline: 0.5rem;
+  font-weight: 600;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.phrase-maker .phrase-maker-lyrics input {
+  display: block;
+  min-width: 0;
+  padding: 0 0.25rem;
 }
 
 /* The column that sounds now is tinted with the accent, as v3 lit up the playing column. */

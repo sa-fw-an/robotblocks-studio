@@ -1,5 +1,6 @@
 import { fractionToText } from '@rbs/plugin-api';
 import type { BlockId, Change, EditStep, Position, Project, ProjectBlock } from '@rbs/plugin-api';
+import { drawingBlockName } from './drawing-rows';
 import type { Grid, GridColumn, GridRow } from './grid';
 
 // Ids only need to be new inside this project (05 §3.1). Numbered ids keep the golden file the same each time.
@@ -34,13 +35,21 @@ function withMouth(block: ProjectBlock, first: NewBlock | undefined): ProjectBlo
 function rowBlock(row: GridRow): ProjectBlock {
   if (row.kind === 'pitch') return { name: 'music.pitch', slots: { pitch: row.pitch } };
   if (row.kind === 'hertz') return { name: 'music.hertz', slots: { hz: row.hertz } };
-  return { name: 'drums.play-drum', slots: { drum: row.drum } };
+  if (row.kind === 'drum') return { name: 'drums.play-drum', slots: { drum: row.drum } };
+  return { name: drawingBlockName(row.command), slots: { ...row.values } };
 }
 
-// v3 writes one note per column: its pitches and drums inside, or a rest when nothing is marked.
+// v3 prints a column without words as "...", so every note shows something.
+const NO_LYRIC = '...';
+
+// v3 writes one note per column: its pitches, drums and drawings inside, or a rest when nothing is marked,
+// then a print block with the words when there are lyrics.
 function noteBlocks(grid: Grid, column: GridColumn, nextId: () => BlockId): NewBlock[] {
   const marked = column.marked.flatMap((index) => grid.rows[index] ?? []);
   const inner = marked.length > 0 ? marked.map(rowBlock) : [{ name: 'music.rest' }];
+  if (grid.hasLyrics) {
+    inner.push({ name: 'logic.print', slots: { value: column.lyric || NO_LYRIC } });
+  }
   const noteId = nextId();
   const innerBlocks = inner.map((block) => ({ id: nextId(), block }));
   linkInOrder(innerBlocks);

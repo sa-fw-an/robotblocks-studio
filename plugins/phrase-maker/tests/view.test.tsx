@@ -37,6 +37,12 @@ async function showPhraseMaker(
   return { ...started, unsavedWork };
 }
 
+async function showWithTurtle() {
+  const started = await startPhraseMaker(makeProject(), true, undefined, true);
+  render(<PhraseMakerView api={started.api} toolWindow={makeToolWindow().toolWindow} />);
+  return started;
+}
+
 function cell(row: string, note: number): HTMLElement {
   return screen.getByRole('button', { name: `${row}, note ${note}` });
 }
@@ -114,6 +120,116 @@ test('picking a note value and Split in 3 turns it into a triplet', async () => 
   fireEvent.click(screen.getByRole('button', { name: 'Split in 3' }));
 
   expect(screen.getAllByRole('button', { name: /^Note \d, 1\/12$/ })).toHaveLength(3);
+});
+
+test('Pitch adds a sol 4 row under the last pitch and picks it, and marked cells stay marked', async () => {
+  await showPhraseMaker();
+  fireEvent.click(cell('snare', 1));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Pitch' }));
+
+  const rows = screen.getAllByRole('rowheader').map((header) => header.textContent);
+  expect(rows).toEqual(['ti 4', 'la 4', 'sol 4', 'mi 4', 're 4', 'sol 4', 'snare']);
+  expect(screen.getByRole('group', { name: 'Row sol 4' })).toBeTruthy();
+  expect(cell('snare', 1).getAttribute('aria-pressed')).toBe('true');
+});
+
+test('Drum is offered only when the drums plugin is on', async () => {
+  await showPhraseMaker(makeProject(), false);
+
+  expect(screen.queryByRole('button', { name: 'Drum' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Hertz' })).toBeTruthy();
+});
+
+test("changing a row's pitch and octave renames the row, keeps its marks and saves the new pitch", async () => {
+  const { record } = await showPhraseMaker();
+  fireEvent.click(cell('sol 4', 1));
+  fireEvent.click(screen.getByRole('button', { name: 'sol 4' }));
+
+  fireEvent.change(screen.getByRole('combobox', { name: 'Pitch name' }), {
+    target: { value: 'fa' },
+  });
+  fireEvent.change(screen.getByRole('combobox', { name: 'Sharp or flat' }), {
+    target: { value: '#' },
+  });
+  fireEvent.change(screen.getByRole('spinbutton', { name: 'Octave' }), { target: { value: '5' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
+
+  expect(cell('fa♯ 5', 1).getAttribute('aria-pressed')).toBe('true');
+  const pitches = record.applied[0]?.changes.flatMap((change) =>
+    change.kind === 'addBlock' && change.block.name === 'music.pitch' ? [change.block.slots] : [],
+  );
+  expect(pitches).toEqual([{ pitch: { name: 'fa#', octave: 5 } }]);
+});
+
+test('a drum row picks another drum, and a hertz row takes a typed number', async () => {
+  await showPhraseMaker();
+  fireEvent.click(screen.getByRole('button', { name: 'snare' }));
+  fireEvent.change(screen.getByRole('combobox', { name: 'Drum' }), {
+    target: { value: 'kick' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Hertz' }));
+  fireEvent.change(screen.getByRole('spinbutton', { name: 'Hertz' }), { target: { value: '440' } });
+
+  const rows = screen.getAllByRole('rowheader').map((header) => header.textContent);
+  expect(rows.slice(-2)).toEqual(['440 Hz', 'kick']);
+});
+
+test('only one cell is a Tab stop, and the arrow keys move the focus around the grid', async () => {
+  await showPhraseMaker();
+  expect(cell('ti 4', 1).tabIndex).toBe(0);
+  expect(cell('la 4', 1).tabIndex).toBe(-1);
+  act(() => {
+    cell('ti 4', 1).focus();
+  });
+
+  fireEvent.keyDown(cell('ti 4', 1), { key: 'ArrowDown' });
+  fireEvent.keyDown(cell('la 4', 1), { key: 'ArrowRight' });
+
+  expect(document.activeElement).toBe(cell('la 4', 2));
+  expect(cell('la 4', 2).tabIndex).toBe(0);
+  expect(cell('ti 4', 1).tabIndex).toBe(-1);
+});
+
+test('Lyrics shows a box under each note, and Save as action prints the words in each note', async () => {
+  const { record } = await showPhraseMaker();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Lyrics' }));
+  fireEvent.change(screen.getByRole('textbox', { name: 'Lyrics, note 1' }), {
+    target: { value: 'twin' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
+
+  const printed = record.applied[0]?.changes.flatMap((change) =>
+    change.kind === 'addBlock' && change.block.name === 'logic.print' ? [change.block.slots] : [],
+  );
+  expect(printed).toHaveLength(7);
+  expect(printed?.[0]).toEqual({ value: 'twin' });
+});
+
+test('with the turtle on, Drawing adds a forward 100 row, which can turn into an arc and save as one', async () => {
+  const { record } = await showWithTurtle();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Drawing' }));
+  expect(screen.getByRole('button', { name: 'forward 100' })).toBeTruthy();
+  fireEvent.change(screen.getByRole('combobox', { name: 'Drawing' }), {
+    target: { value: 'arc' },
+  });
+  fireEvent.change(screen.getByRole('spinbutton', { name: 'radius' }), { target: { value: '50' } });
+  fireEvent.click(cell('arc 90 50', 1));
+  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
+
+  const drawn = record.applied[0]?.changes.flatMap((change) =>
+    change.kind === 'addBlock' && change.block.name === 'turtle.arc' ? [change.block.slots] : [],
+  );
+  expect(drawn).toEqual([{ angle: 90, radius: 50 }]);
+});
+
+test('with the turtle off, there are no drawing or pen rows to add', async () => {
+  await showPhraseMaker();
+
+  expect(screen.queryByRole('button', { name: 'Drawing' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Pen' })).toBeNull();
 });
 
 test('opened from a tool block, the rows come from the blocks inside it', async () => {

@@ -36,7 +36,10 @@ function notInThisFake(): never {
 }
 
 function makeFakeSound(record: Asked, hasDrums: boolean): SoundService {
-  const instruments = ['sound.electronic-synth', ...(hasDrums ? ['drums.snare'] : [])];
+  const instruments = [
+    'sound.electronic-synth',
+    ...(hasDrums ? ['drums.snare', 'drums.kick'] : []),
+  ];
   return {
     listInstruments: () => instruments,
     playNow: (note) => record.notes.push(note),
@@ -61,11 +64,19 @@ function musicAt(bpm: number): CatalogEntry {
   });
 }
 
+// The turtle's stand-in only gives its service, which tells the Phrase Maker it is on.
+const TURTLE = standIn('turtle', {
+  start: (api) => {
+    api.services.provide('turtle', {});
+  },
+});
+
 /** Starts the Phrase Maker with stand-ins for its needs, a project that only changes by `apply`, and a fake sound. */
 export async function startPhraseMaker(
   project: Project = makeProject(),
   hasDrums = true,
   bpm = 90,
+  hasTurtle = false,
 ) {
   const record: Asked = { applied: [], notes: [], hits: [], announced: [] };
   const base = makeBaseStandIns();
@@ -91,8 +102,9 @@ export async function startPhraseMaker(
       }),
       musicAt(bpm),
       standIn('logic', {}),
+      ...(hasTurtle ? [TURTLE] : []),
     ],
-    chosen: [info.name],
+    chosen: hasTurtle ? [info.name, 'turtle'] : [info.name],
     base,
     reportError: (error) => {
       throw error;

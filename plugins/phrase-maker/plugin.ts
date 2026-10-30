@@ -8,5 +8,5 @@ export default {
   description: 'phrase-maker.description',
   icon: 'grid',
   needs: ['tools', 'sound', 'music', 'logic'],
-  optionalNeeds: ['drums'],
+  optionalNeeds: ['drums', 'turtle'],
 } satisfies PluginInfo;
