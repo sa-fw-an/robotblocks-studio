@@ -81,7 +81,7 @@ test("opening an example gives a fresh stage, without the last project's staff g
 });
 
 const WIDE_WINDOW = { width: 1440, height: 900 };
-// The examples whose stacks used to sit on top of each other or under the stage window.
+// The most crowded examples, whose stacks could most easily sit on top of each other or under the stage window.
 const CROWDED_EXAMPLES = [
   'Twinkle twinkle',
   'Musical dimensions',
