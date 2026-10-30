@@ -19,6 +19,7 @@ const EVERY_PLUGIN = catalog.map((entry) => entry.info.name);
 const ONLY = (process.env.V3_COMPARE_ONLY ?? '').split(',');
 const PLACEHOLDER_PREFIX = 'v3.';
 const RUN_TIMEOUT_MS = 120_000;
+const MOST_SVG_LETTERS = 1_000_000;
 // v3's canvas has no background of its own, so both pictures are painted on white.
 const WHITE = { hue: 0, shade: 100, grey: 0 };
 
@@ -99,6 +100,7 @@ async function recordExample(file: string): Promise<OurRecord> {
     const picture = { ...stage.pictureAfter(bookings), background: WHITE };
     return writeSvg(picture, (color) => stage.colorToCss(color));
   };
+  const svg = svgAfter(Infinity);
   const seconds = Array.from({ length: EXAMPLE_SECONDS }, (_unused, index) => index + 1);
   return {
     notes: render.bookings.flatMap(toHeard),
@@ -112,8 +114,9 @@ async function recordExample(file: string): Promise<OurRecord> {
     turtles: turtleEnds(render.bookings),
     isFinished: render.endReason === 'finished' || render.endReason === 'error',
     endTime: render.endTime,
-    svg: svgAfter(Infinity),
-    earlierSvgs: seconds.map(svgAfter),
+    svg,
+    // A drawing of many thousand lines is kept once only, or the record grows past what a file can hold.
+    earlierSvgs: svg.length > MOST_SVG_LETTERS ? [] : seconds.map(svgAfter),
     placeholders: Object.values(project.blocks)
       .map((block) => block.name)
       .filter((name) => name.startsWith(PLACEHOLDER_PREFIX)),
