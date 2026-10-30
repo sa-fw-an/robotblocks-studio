@@ -142,3 +142,21 @@ test('golden timing: notes played of 0 prints 0 after a note, as in v3', async (
 
   expect(printedTexts(messages)).toEqual(['0']);
 });
+
+test('on every note runs its action in the same thread, so it reads the note starting, as in v3', async () => {
+  const { messages } = await runStacks(
+    [
+      [
+        block('music.on-every-note', { action: 'show' }),
+        noteOf('1/4', 'la'),
+        noteOf('1/4', 'do', 5),
+      ],
+    ],
+    { show: [printOf('music.current-pitch')] },
+  );
+
+  expect(printedTexts(messages)).toEqual([
+    JSON.stringify({ name: 'la', octave: 4 }),
+    JSON.stringify({ name: 'do', octave: 5 }),
+  ]);
+});

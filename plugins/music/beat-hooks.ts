@@ -126,7 +126,7 @@ function noteStartOf(thread: MusicThreadMemory, note: NoteSpan): NoteStart {
   };
 }
 
-/** The helper threads this thread's beat hooks start while a note plays, earliest first (11 §5.5). */
+/** The actions this thread's beat hooks start while a note plays, earliest first (11 §5.5). */
 export function findHelperStarts(
   ctx: BlockCtx,
   thread: MusicThreadMemory,
@@ -138,19 +138,24 @@ export function findHelperStarts(
   for (const hook of thread.beatHooks) {
     const stack = findActionStack(ctx, hook.action);
     if (stack === undefined) continue;
-    for (const time of hookTimes(hook, note, start, thread.pickup)) starts.push({ time, stack });
+    const isInThread = hook.every !== 'beat';
+    for (const time of hookTimes(hook, note, start, thread.pickup)) {
+      starts.push({ time, stack, isInThread });
+    }
   }
   return starts.toSorted((first, second) => first.time - second.time);
 }
 
-/** Waits to the end of a note, starting each helper thread at its exact time on the way (06 §5.2). */
+/** Waits to the end of a note, starting each action at its exact time on the way (06 §5.2). */
 export function* waitThroughNote(
   ctx: BlockCtx,
   note: { end: number; helperStarts: readonly HelperStart[] },
 ): MayPause<void> {
   for (const start of note.helperStarts) {
     yield* ctx.waitUntil(start.time);
-    ctx.startThread(start.stack, { helper: true });
+    // v3 queues these actions on the note's own turtle, so they read and change this thread (v3 MeterActions.js).
+    if (start.isInThread) yield* ctx.runStack(start.stack);
+    else ctx.startThread(start.stack, { helper: true });
   }
   yield* ctx.waitUntil(note.end);
 }
