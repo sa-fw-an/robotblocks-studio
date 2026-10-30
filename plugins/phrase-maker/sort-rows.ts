@@ -1,5 +1,6 @@
 import { hertzOfRow } from './grid';
 import type { Grid, GridRow } from './grid';
+import type { MusicPitchesService } from '../music/services';
 
 type NumberedRow = { row: GridRow; index: number };
 
@@ -11,15 +12,11 @@ function rowKey(row: GridRow): string {
   return `drawing:${row.command}:${JSON.stringify(row.values)}`;
 }
 
-// Highest first; drums and drawings keep their order at the bottom, as in v3.
-function compareRows(first: NumberedRow, second: NumberedRow): number {
-  const firstHertz = hertzOfRow(first.row) ?? -1;
-  const secondHertz = hertzOfRow(second.row) ?? -1;
-  return secondHertz - firstHertz;
-}
-
 /** Sorts the rows from the highest pitch down, drums and drawings last, and merges rows that name the same sound. Marks follow their rows. */
-export function sortRows(grid: Grid): Grid {
+export function sortRows(grid: Grid, pitches: MusicPitchesService): Grid {
+  // Highest first; drums and drawings keep their order at the bottom, as in v3.
+  const compareRows = (first: NumberedRow, second: NumberedRow) =>
+    (hertzOfRow(second.row, pitches) ?? -1) - (hertzOfRow(first.row, pitches) ?? -1);
   const sorted = grid.rows.map((row, index) => ({ row, index })).toSorted(compareRows);
   const rows: GridRow[] = [];
   const newIndexOf = new Map<number, number>();

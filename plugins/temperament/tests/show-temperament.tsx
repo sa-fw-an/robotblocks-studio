@@ -11,6 +11,7 @@ import info from '../plugin';
 import { countProjectChange } from '../project-changes';
 import { TemperamentView } from '../temperament-view';
 import english from '../text/en.json' with { type: 'json' };
+import { PITCHES } from './pitches-stand-in';
 
 /** What the tool did: the steps it applied, the blocks it asked the tools service to write, and what it played. `custom` is music's custom temperament. */
 export type ToolRecord = {
@@ -143,6 +144,7 @@ function startTool(setup: FoundBlock[], record: ToolRecord) {
       }),
       standIn('music', (api) => {
         api.services.provide('music.tuning', fakeTuning(record));
+        api.services.provide('music.pitches', PITCHES);
       }),
       standIn('sound', (api) => {
         api.services.provide('sound', sound);

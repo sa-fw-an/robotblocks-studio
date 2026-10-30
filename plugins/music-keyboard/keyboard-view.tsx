@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
-import type { MusicTempoService } from '../music/services';
+import type { MusicPitchesService, MusicTempoService } from '../music/services';
 import type { ToolsService } from '../tools/services';
 import { ExtraKeys } from './extra-keys';
 import { KeyboardButtons, MidiButton } from './keyboard-buttons';
@@ -20,13 +20,8 @@ import type { KeyHands } from './use-midi';
 import { useKeyboardNotes } from './use-keyboard-notes';
 import type { useRecorder } from './use-recorder';
 
-const TOOL_STYLE: CSSProperties = { display: 'grid', gap: 12, padding: 12, outline: 'none' };
-const ROW_STYLE: CSSProperties = {
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: 8,
-  alignItems: 'center',
-};
+// The whole tool takes the computer keys, so it is focusable, but only its keys show the focus.
+const NO_OUTLINE_STYLE: CSSProperties = { outline: 'none' };
 const LOWEST_TEMPO = 30;
 const HIGHEST_TEMPO = 1000;
 
@@ -66,7 +61,8 @@ function computerKeyHandlers(hands: KeyHands, keys: readonly PianoKey[]) {
 function useSetupKeys(api: PluginApi, toolWindow: ToolProps['toolWindow']): ToolKey[] {
   const [setupKeys] = useState(() => {
     const tools = api.services.get<ToolsService>('tools');
-    return readKeys(tools.listSetup(api.program.read(), toolWindow.openedFrom));
+    const pitches = api.services.get<MusicPitchesService>('music.pitches');
+    return readKeys(tools.listSetup(api.program.read(), toolWindow.openedFrom), pitches);
   });
   return setupKeys;
 }
@@ -135,7 +131,7 @@ function TempoBox({
   setBpm: (bpm: number) => void;
 }) {
   return (
-    <label style={ROW_STYLE}>
+    <label className="rbs-tool-row">
       {api.text.find('tempo')}
       <input
         type="number"
@@ -165,7 +161,12 @@ export function KeyboardView({ api, toolWindow }: ToolProps): ReactNode {
   const midi = useMidi(recorder);
   const playback = usePlayback(api, notes, bpm);
   return (
-    <div tabIndex={0} style={TOOL_STYLE} {...computerKeyHandlers(recorder, pianoKeys)}>
+    <div
+      tabIndex={0}
+      className="rbs-tool-stack"
+      style={NO_OUTLINE_STYLE}
+      {...computerKeyHandlers(recorder, pianoKeys)}
+    >
       <KeyboardButtons
         api={api}
         octave={octave}
@@ -179,7 +180,7 @@ export function KeyboardView({ api, toolWindow }: ToolProps): ReactNode {
           toolWindow.setUnsavedWork(false);
         }}
       />
-      <div style={ROW_STYLE}>
+      <div className="rbs-tool-row">
         <TempoBox api={api} bpm={bpm} setBpm={setBpm} />
         <MidiButton api={api} state={midi.state} connect={() => void midi.connect()} />
       </div>

@@ -9,16 +9,13 @@
   margin-inline: auto;
   padding: 0 1.25rem 1.25rem;
   overflow-y: auto;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-panel);
-  background: var(--ui-panel);
-  color: var(--ui-text);
 }
 
-/* Buttons in a dialog are full touch targets (09 §8.1) in the theme's colours, so their words keep contrast. */
-.rbs-dialog button:not(.rbs-icon-button) {
+/* Buttons in a dialog, and a file picker drawn as one, are full touch targets (09 §8.1)
+   in the theme's colours, so their words keep contrast. */
+.rbs-dialog button:not(.rbs-icon-button),
+.rbs-file-button {
   min-height: var(--rbs-touch);
-  margin: 0.125rem;
   padding: 0 1rem;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-control);
@@ -26,6 +23,11 @@
   color: var(--ui-text);
   font-weight: 500;
   cursor: pointer;
+}
+
+.rbs-dialog button:not(.rbs-icon-button),
+.rbs-file-button {
+  margin: 0.125rem;
 }
 
 @media (hover: hover) {
@@ -54,15 +56,6 @@
   align-items: center;
   gap: 0.5rem;
   box-sizing: border-box;
-  min-height: var(--rbs-touch);
-  margin: 0.125rem;
-  padding: 0 1rem;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  color: var(--ui-text);
-  font-weight: 500;
-  cursor: pointer;
 }
 
 .rbs-file-button .rbs-icon {
@@ -208,8 +201,4 @@
   width: 100%;
   min-height: var(--rbs-touch);
   padding: 0 0.75rem;
-  border: 1px solid var(--rbs-border-strong);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  color: var(--ui-text);
 }

@@ -6,12 +6,6 @@ import type { Staircase } from './use-staircase';
 import type { Playing } from './use-stair-player';
 import { chordSteps, scaleSteps } from './use-stair-player';
 
-const ROW_STYLE: CSSProperties = {
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: 8,
-  alignItems: 'center',
-};
 const NUMBER_STYLE: CSSProperties = { width: '4.5em' };
 
 type RatioBoxProps = {
@@ -48,7 +42,7 @@ function RatioBoxes({
   setRatio: (ratio: Ratio) => void;
 }) {
   return (
-    <span role="group" aria-label={api.text.find('ratio')} style={ROW_STYLE}>
+    <span role="group" aria-label={api.text.find('ratio')} className="rbs-tool-row">
       <span aria-hidden="true">{api.text.find('ratio')}</span>
       <RatioBox
         api={api}
@@ -108,7 +102,7 @@ function PlayButtons({ api, staircase }: Omit<ToolbarProps, 'save'>): ReactNode 
 /** Play the chord, play up and down, the ratio a click adds, Undo, Clear and Save as action, as v3's toolbar. */
 export function StaircaseToolbar({ api, staircase, save }: ToolbarProps): ReactNode {
   return (
-    <div role="toolbar" aria-label={api.text.find('title')} style={ROW_STYLE}>
+    <div role="toolbar" aria-label={api.text.find('title')} className="rbs-tool-row">
       <PlayButtons api={api} staircase={staircase} />
       <RatioBoxes api={api} ratio={staircase.ratio} setRatio={staircase.setRatio} />
       <button

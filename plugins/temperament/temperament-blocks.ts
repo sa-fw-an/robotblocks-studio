@@ -1,4 +1,5 @@
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
+import type { MusicPitchesService } from '../music/services';
 import type { ToolsService } from '../tools/services';
 import { readBasePitch } from './base-pitch';
 import type { BasePitch } from './base-pitch';
@@ -17,7 +18,8 @@ export function readSetupTemperament(
   const slots = setup.find((found) => found.block.name === 'music.set-temperament')?.block.slots;
   const name = slots?.temperament;
   const isKnown = typeof name === 'string' && TEMPERAMENT_NAMES.includes(name);
-  return { name: isKnown ? name : 'equal', base: readBasePitch(slots?.base) };
+  const pitches = api.services.get<MusicPitchesService>('music.pitches');
+  return { name: isKnown ? name : 'equal', base: readBasePitch(slots?.base, pitches) };
 }
 
 /** Writes a `set-temperament` block for the choice, in one edit step, so one undo takes it back (05 §4.3). */

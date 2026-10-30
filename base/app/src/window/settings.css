@@ -94,16 +94,7 @@
   align-items: center;
   gap: 0.625rem;
   width: 100%;
-  min-height: var(--rbs-touch);
-  padding: 0 0.75rem;
-  border: none;
-  border-radius: var(--rbs-radius-control);
-  background: transparent;
-  color: var(--ui-muted);
-  font-size: var(--rbs-text-md);
-  font-weight: 500;
   text-align: start;
-  cursor: pointer;
 }
 
 @media (hover: hover) {
@@ -142,9 +133,6 @@
 .rbs-settings-page-header button {
   min-height: var(--rbs-touch);
   padding: 0 1rem;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
   cursor: pointer;
 }
 

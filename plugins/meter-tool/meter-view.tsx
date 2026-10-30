@@ -6,13 +6,6 @@ import { LONGEST_BEAT_NOTE, MOST_BEATS, makeMeter, toggleStrongBeat } from './me
 import type { ToolMeter } from './meter-model';
 import { useMeterPlayer } from './use-meter-player';
 
-const TOOL_STYLE: CSSProperties = { display: 'grid', gap: 16, padding: 12 };
-const ROW_STYLE: CSSProperties = {
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: 8,
-  alignItems: 'center',
-};
 const NUMBER_STYLE: CSSProperties = { width: '5em' };
 // The beat sounding now gets a thick outline, so strong (filled) beats still show while playing.
 const PLAYING_STYLE: CSSProperties = { outline: '3px solid var(--ui-warning)', outlineOffset: 2 };
@@ -26,7 +19,7 @@ type NumberBoxProps = {
 
 function NumberBox({ label, value, most, change }: NumberBoxProps): ReactNode {
   return (
-    <label style={ROW_STYLE}>
+    <label className="rbs-tool-row">
       {label}
       <input
         type="number"
@@ -48,7 +41,7 @@ type MeterProps = { api: PluginApi; meter: ToolMeter; change: (meter: ToolMeter)
 // A new number of beats or beat value starts again from that meter's default strong beats.
 function MeterBoxes({ api, meter, change }: MeterProps): ReactNode {
   return (
-    <div style={ROW_STYLE}>
+    <div className="rbs-tool-row">
       <NumberBox
         label={api.text.find('beats')}
         value={meter.beats}
@@ -72,7 +65,7 @@ function MeterBoxes({ api, meter, change }: MeterProps): ReactNode {
 function BeatButtons({ api, meter, change, playingBeat }: MeterProps & { playingBeat?: number }) {
   const beats = Array.from({ length: meter.beats }, (_unused, index) => index + 1);
   return (
-    <div role="group" aria-label={api.text.find('strongBeats')} style={ROW_STYLE}>
+    <div role="group" aria-label={api.text.find('strongBeats')} className="rbs-tool-row">
       {beats.map((beat) => (
         <button
           key={beat}
@@ -105,11 +98,11 @@ export function MeterView({ api, toolWindow }: ToolProps): ReactNode {
     toolWindow.setUnsavedWork(false);
   };
   return (
-    <div style={TOOL_STYLE}>
+    <div className="rbs-tool-stack">
       <MeterBoxes api={api} meter={meter} change={change} />
       <p style={{ margin: 0, color: 'var(--ui-muted)' }}>{api.text.find('hint')}</p>
       <BeatButtons api={api} meter={meter} change={change} playingBeat={playingBeat} />
-      <div style={ROW_STYLE}>
+      <div className="rbs-tool-row">
         <button
           type="button"
           aria-pressed={isPlaying}

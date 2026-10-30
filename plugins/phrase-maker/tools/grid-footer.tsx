@@ -1,0 +1,75 @@
+import { fractionToText } from '@rbs/plugin-api';
+import type { ReactNode } from 'react';
+import { tupletCount } from '../grid';
+import { fillWords } from './fill-words';
+import { ColumnWidths, columnWidth, isPicked } from './grid-columns';
+import type { GridTableProps } from './grid-columns';
+
+// v3's lyrics row: a box under each note for the words sung on it.
+function LyricsRow(props: GridTableProps): ReactNode {
+  const { words } = props;
+  return (
+    <tr className="phrase-maker-lyrics">
+      <td>
+        <span className="phrase-maker-label">{words('lyrics')}</span>
+      </td>
+      {props.grid.columns.map((column, columnIndex) => (
+        <td key={columnIndex}>
+          <input
+            type="text"
+            style={{ width: columnWidth(column) }}
+            value={column.lyric ?? ''}
+            aria-label={fillWords(words('lyricOf'), { number: columnIndex + 1 })}
+            onChange={(event) => {
+              props.onLyric(columnIndex, event.currentTarget.value);
+            }}
+          />
+        </td>
+      ))}
+    </tr>
+  );
+}
+
+function ValueRow(props: GridTableProps): ReactNode {
+  return (
+    <tr className="phrase-maker-values">
+      <td>
+        <span className="phrase-maker-label" />
+      </td>
+      {props.grid.columns.map((column, columnIndex) => {
+        const value = fractionToText(column.value);
+        const tuplet = tupletCount(column.value);
+        return (
+          <td key={columnIndex}>
+            <button
+              type="button"
+              className="phrase-maker-value"
+              aria-pressed={isPicked(props.selection, 'column', columnIndex)}
+              aria-label={fillWords(props.words('column'), { number: columnIndex + 1, value })}
+              onClick={() => {
+                props.onSelect({ kind: 'column', index: columnIndex });
+              }}
+            >
+              {tuplet > 1 && <span className="phrase-maker-tuplet">{tuplet}</span>}
+              {value}
+            </button>
+          </td>
+        );
+      })}
+    </tr>
+  );
+}
+
+/** The grid's footer: the lyrics, if they are on, and the note values, which pick a column. */
+export function GridFooter(props: GridTableProps): ReactNode {
+  // Only a layout table: each box and button names its own note.
+  return (
+    <table className="phrase-maker-grid" role="presentation">
+      <ColumnWidths grid={props.grid} />
+      <tbody>
+        {props.grid.hasLyrics && <LyricsRow {...props} />}
+        <ValueRow {...props} />
+      </tbody>
+    </table>
+  );
+}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import { clearSteps, findModeName, invertSteps, rotateSteps, toggleStep } from './mode-pattern';
 import type { ModeSteps } from './mode-pattern';
@@ -7,13 +7,6 @@ import { playStep } from './play-mode';
 import { ModeWheelPicture } from './mode-wheel-picture';
 import { makeModeBlocks, useModeSteps, usePlayMode } from './use-mode-wheel';
 
-const TOOL_STYLE: CSSProperties = { display: 'grid', gap: 12, padding: 12 };
-const ROW_STYLE: CSSProperties = {
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: 8,
-  alignItems: 'center',
-};
 const DEFAULT_NAME = 'custom';
 
 type ModeState = ReturnType<typeof useModeSteps>;
@@ -29,7 +22,7 @@ const CHANGES: { key: string; next: (steps: ModeSteps) => boolean[] }[] = [
 
 function ModeButtons({ api, mode, player }: { api: PluginApi; mode: ModeState; player: Player }) {
   return (
-    <div role="toolbar" aria-label={api.text.find('title')} style={ROW_STYLE}>
+    <div role="toolbar" aria-label={api.text.find('title')} className="rbs-tool-row">
       <button type="button" aria-pressed={player.isPlaying} onClick={player.togglePlay}>
         {api.text.find(player.isPlaying ? 'stop' : 'play')}
       </button>
@@ -55,13 +48,13 @@ function MakeModeForm({ api, make }: { api: PluginApi; make: (name: string) => v
   const [name, setName] = useState(DEFAULT_NAME);
   return (
     <form
-      style={ROW_STYLE}
+      className="rbs-tool-row"
       onSubmit={(event) => {
         event.preventDefault();
         make(name.trim() === '' ? DEFAULT_NAME : name.trim());
       }}
     >
-      <label style={ROW_STYLE}>
+      <label className="rbs-tool-row">
         {api.text.find('name')}
         <input
           value={name}
@@ -81,7 +74,7 @@ export function ModeWheelView({ api, toolWindow }: ToolProps): ReactNode {
   const player = usePlayMode(api, mode.steps);
   const modeName = findModeName(mode.steps);
   return (
-    <div style={TOOL_STYLE}>
+    <div className="rbs-tool-stack">
       <ModeButtons api={api} mode={mode} player={player} />
       <ModeWheelPicture
         steps={mode.steps}

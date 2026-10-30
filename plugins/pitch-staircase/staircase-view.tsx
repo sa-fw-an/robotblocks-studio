@@ -5,7 +5,6 @@ import { StairRow } from './stair-row';
 import { StaircaseToolbar } from './staircase-toolbar';
 import { useStaircase } from './use-staircase';
 
-const TOOL_STYLE: CSSProperties = { display: 'grid', gap: 12, padding: 12 };
 const LIST_STYLE: CSSProperties = {
   display: 'grid',
   gap: 6,
@@ -21,7 +20,7 @@ export function StaircaseView(props: ToolProps): ReactNode {
   const { stairs, player } = staircase;
   const hertz = stairs.map((stair) => stair.hz);
   return (
-    <div style={TOOL_STYLE}>
+    <div className="rbs-tool-stack">
       <StaircaseToolbar
         api={api}
         staircase={staircase}

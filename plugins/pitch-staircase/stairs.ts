@@ -1,7 +1,7 @@
 import { isPlainObject } from '@rbs/plugin-api';
 import type { ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
+import type { MusicPitchesService } from '../music/services';
 import type { FoundBlock } from '../tools/services';
-import { hertzOfPitch } from './stair-pitch';
 
 /** One stair: its frequency, made from the frequency of a block in the setup times the ratio `top / bottom`. */
 export type Stair = { hz: number; fromHz: number; top: number; bottom: number };
@@ -15,19 +15,24 @@ const HIGHEST_HZ = 16744.04;
 // Two stairs this close are the same stair, as in v3.
 const SAME_HZ = 0.001;
 // v3's pitch staircase block holds sol 3 when nothing else is inside.
-const DEFAULT_HZ = hertzOfPitch({ name: 'sol', octave: 3 }) ?? 0;
+const DEFAULT_PITCH = { name: 'sol', octave: 3 };
+
+function hertzOf(pitch: { name: string; octave: number }, pitches: MusicPitchesService) {
+  const semitones = pitches.semitonesOf(pitch);
+  return semitones === undefined ? undefined : pitches.hertzOfSemitones(semitones);
+}
 
 // A pitch slot saves `{ name, octave }`; a plugged block reads as no stair (04 §11.4).
-function readPitchHertz(slot: ProjectSlotValue | undefined): number | undefined {
+function readPitchHertz(slot: ProjectSlotValue | undefined, pitches: MusicPitchesService) {
   if (!isPlainObject(slot) || !('name' in slot) || !('octave' in slot)) return undefined;
   const { name, octave } = slot;
   if (typeof name !== 'string' || typeof octave !== 'number') return undefined;
-  return hertzOfPitch({ name, octave });
+  return hertzOf({ name, octave }, pitches);
 }
 
-function readHertz(block: ProjectBlock): number | undefined {
+function readHertz(block: ProjectBlock, pitches: MusicPitchesService): number | undefined {
   const { pitch, hz } = block.slots ?? {};
-  if (block.name === 'music.pitch') return readPitchHertz(pitch);
+  if (block.name === 'music.pitch') return readPitchHertz(pitch, pitches);
   if (block.name === 'music.hertz' && typeof hz === 'number' && hz > 0) return hz;
   return undefined;
 }
@@ -46,13 +51,17 @@ function highestFirst(stairs: readonly Stair[]): Stair[] {
 }
 
 /** A stair for each pitch or hertz block in the tool block's mouth, highest first, as v3 builds them; sol 3 when there are none. */
-export function readSetupStairs(setup: readonly FoundBlock[]): Stair[] {
+export function readSetupStairs(
+  setup: readonly FoundBlock[],
+  pitches: MusicPitchesService,
+): Stair[] {
   const stairs: Stair[] = [];
   for (const { block } of setup) {
-    const hz = readHertz(block);
+    const hz = readHertz(block, pitches);
     if (hz !== undefined && !hasStairAt(stairs, hz)) stairs.push(startingStair(hz));
   }
-  return highestFirst(stairs.length > 0 ? stairs : [startingStair(DEFAULT_HZ)]);
+  if (stairs.length > 0) return highestFirst(stairs);
+  return [startingStair(hertzOf(DEFAULT_PITCH, pitches) ?? 0)];
 }
 
 function greatestDivisor(first: number, second: number): number {

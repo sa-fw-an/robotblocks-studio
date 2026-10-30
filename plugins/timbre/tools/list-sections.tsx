@@ -91,7 +91,7 @@ type ListSectionProps = {
 function ListSection({ props, blockName, legend, addWords, Row }: ListSectionProps): ReactNode {
   const rows = props.links.filter((link) => link.block.name === blockName);
   return (
-    <fieldset className="timbre-section">
+    <fieldset className="timbre-section rbs-tool-box">
       <legend>{props.api.text.find(legend)}</legend>
       {rows.map((link) => (
         <Row key={link.id} props={props} link={link} />

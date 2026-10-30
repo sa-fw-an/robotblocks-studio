@@ -93,6 +93,116 @@
   box-shadow: var(--rbs-shadow);
 }
 
+/* The shared looks below use :where(), which adds no weight, so a rule for one panel or control
+   always wins over them, whichever file loads first. */
+
+/* Every floating panel: a thin edge, panel corners and the panel colour (09 §8.3). */
+:where(.rbs-picker-panel, .rbs-dialog, .rbs-bubble, .rbs-trash-panel) {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+}
+
+/* The quiet button with a thin edge, in tools, Settings, the trash and the My Blocks form (09 §8.1). */
+:where(
+  .rbs-tool-body :is(button, input, select),
+  .rbs-tool-failed button,
+  .rbs-settings-page-header button,
+  .rbs-trash-panel button,
+  .rbs-my-block-form button
+) {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font: inherit;
+}
+
+/* A text box: a firmer edge than a button's, so it reads as a place to type. */
+:where(
+  .rbs-my-block-form input,
+  .rbs-picker-input,
+  .rbs-plugin-tools input,
+  .rbs-preset-form input:not([type='file'])
+) {
+  border: 1px solid var(--rbs-border-strong);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+  font: inherit;
+}
+
+/* A control sunk into its panel: the palette search and the pickers' buttons. */
+:where(.rbs-search, .rbs-picker-button) {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--rbs-surface-sunken);
+  color: var(--ui-text);
+}
+
+/* A choice card, in the welcome and in Plugins and presets: an icon tile, then its words (09 §5.1, §11.4). */
+:where(.rbs-preset-card, .rbs-welcome-choices button) {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: var(--rbs-touch);
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+}
+
+:where(.rbs-preset-icon, .rbs-welcome-icon) {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--rbs-radius-control);
+  background: var(--rbs-surface-selected);
+  color: var(--ui-accent);
+}
+
+/* The chosen card keeps its size: an accent edge drawn inside it, on a soft accent tint.
+   This one keeps its weight, so it wins over a card's hover. */
+.rbs-preset-card:has(input:checked),
+.rbs-welcome-choices button[data-chosen] {
+  border-color: var(--ui-accent);
+  background: var(--rbs-surface-selected);
+  box-shadow: inset 0 0 0 1px var(--ui-accent);
+}
+
+/* A quiet button with no edge, like the speed switch and the Settings sections (09 §8.1). */
+.rbs-settings-group button,
+.rbs-speed button {
+  min-height: var(--rbs-touch);
+  padding: 0 0.75rem;
+  border: none;
+  border-radius: var(--rbs-radius-control);
+  background: transparent;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-md);
+  /* One weight, picked or not, so choosing a speed or a section never shifts its neighbours. */
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* A resize corner is a full touch target at the inline end, so it mirrors in right to left (09 §9.5). */
+.rbs-tool-resize,
+.rbs-stage-resize {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: 0;
+  width: var(--rbs-touch);
+  height: var(--rbs-touch);
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+[dir='rtl'] :is(.rbs-tool-resize, .rbs-stage-resize) {
+  cursor: nesw-resize;
+}
+
 /* Every dropdown in Settings and in tool windows: each browser draws its own arrow at its own width, so it can
    spill onto the next button. A thin arrow drawn in the text colour, with room kept for it, looks the same everywhere. */
 :is(.rbs-tool-body, .rbs-setting-row) select {
@@ -125,4 +235,14 @@
   background-position:
     0.875rem 50%,
     1.25rem 50%;
+}
+
+/* One bordered list with no bullets: Settings' Project actions and My Projects' list. */
+:where(.rbs-project-actions, .rbs-project-list) {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  list-style: none;
 }

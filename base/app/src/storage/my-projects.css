@@ -23,15 +23,7 @@
   font-size: var(--rbs-text-md);
 }
 
-/* One bordered list, a hairline between rows, like Settings' Project list. */
-.rbs-project-list {
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-panel);
-  list-style: none;
-}
+/* One bordered list, a hairline between rows, like Settings' Project list (its look is in look.css). */
 
 .rbs-project-row {
   display: flex;

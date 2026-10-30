@@ -3,7 +3,6 @@ import { keyId, keyText } from './tool-keys';
 import type { ToolKey } from './tool-keys';
 import type { KeyHands } from './use-midi';
 
-const ROW_STYLE: CSSProperties = { display: 'flex', flexWrap: 'wrap', gap: 8 };
 // As tall as a black key, so they are easy to press too (09 §8.1).
 const KEY_HEIGHT = 100;
 const KEY_MIN_WIDTH = 64;
@@ -31,7 +30,7 @@ export function ExtraKeys(props: ExtraKeysProps): ReactNode {
   if (keys.length === 0) return null;
   const heldIds = new Set(heldKeys.map(keyId));
   return (
-    <div role="group" aria-label={props.label} style={ROW_STYLE}>
+    <div role="group" aria-label={props.label} className="rbs-tool-row">
       {keys.map((key) => (
         <button
           key={keyId(key)}
