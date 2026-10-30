@@ -7,7 +7,7 @@ export type Question = { id: number; text: string };
 /** What the sensors know from outside the program: the last key, and the questions asked. */
 export type SensorState = {
   lastKey: string;
-  // v3's keyboard block reads the key code once, then it goes back to 0.
+  // The key code block reads the key code once, then it goes back to 0.
   keyCode: number;
   questions: Question[];
   answers: Map<number, string>;
@@ -67,7 +67,7 @@ export function dropQuestions(state: SensorState): void {
 function ask(state: SensorState, text: string, isRendering: boolean): number {
   const id = state.nextQuestionId;
   state.nextQuestionId += 1;
-  // v3's answer before any is 0, so a headless render's sums still work.
+  // The answer before any is 0, so a headless render's sums still work.
   if (isRendering) state.answers.set(id, '0');
   else state.questions = [...state.questions, { id, text }];
   changed(state);

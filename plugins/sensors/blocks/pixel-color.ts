@@ -9,7 +9,7 @@ export default defineBlock({
   palette: 'sensors',
   shape: 'value',
   gives: 'number',
-  // Like v3, the colour under this thread's turtle, as a hue; a turtle not on the stage yet is at home.
+  // The colour under this thread's turtle, as a hue; a turtle not on the stage yet is at home.
   run(ctx) {
     const turtle = ctx
       .service<StageSpritesService>('stage.sprites')

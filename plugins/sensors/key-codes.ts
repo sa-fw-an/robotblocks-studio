@@ -1,4 +1,4 @@
-// v3's keyboard block gives the browser's old key codes, and v3 projects compare with them, like 37 for ←.
+// The key code block gives the browser's old key codes, and projects compare with them, like 37 for ←.
 const NAMED_KEY_CODES: Record<string, number> = {
   Backspace: 8,
   Tab: 9,
@@ -15,7 +15,7 @@ const NAMED_KEY_CODES: Record<string, number> = {
   Delete: 46,
 };
 
-/** The old key code v3 gives for a key, like 65 for `a` and 37 for `ArrowLeft`; 0 for a key it has none for. */
+/** The old key code for a key, like 65 for `a` and 37 for `ArrowLeft`; 0 for a key it has none for. */
 export function keyCodeOf(key: string): number {
   const named = NAMED_KEY_CODES[key];
   if (named !== undefined) return named;
