@@ -64,8 +64,13 @@ export function semitoneOfDegree(degree: number, scale: Scale): number {
   return scale.tonic + octave * stepsPerOctaveOf(scale) + offset;
 }
 
+/** How far above the tonic's place in its octave a place sits, in the scale's steps: in C major, G4 is 7. */
+export function stepsAboveTonic(place: number, scale: Scale): number {
+  return withinSteps(place - scale.tonic, stepsPerOctaveOf(scale));
+}
+
 function isInScale(semitone: number, scale: Scale): boolean {
-  return scale.offsets.includes(withinSteps(semitone - scale.tonic, stepsPerOctaveOf(scale)));
+  return scale.offsets.includes(stepsAboveTonic(semitone, scale));
 }
 
 // A move from a pitch outside the scale to the scale note next to it counts as one step.
