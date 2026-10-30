@@ -27,6 +27,14 @@ export type MusicTempoService = {
   projectTempo(): number;
 };
 
+/** The `music.pitches` service: how a tool reads the pitches saved in its blocks, so each tool reads them the same way (11 §9). */
+export type MusicPitchesService = {
+  /** Semitones above C0 of a pitch as a pitch slot saves it, like `{ name: 'sol', octave: 4 }`, `fa#` or `Bb`, with solfège as fixed do. Undefined when the name isn't a pitch. */
+  semitonesOf(pitch: { name: string; octave: number }): number | undefined;
+  /** How many hertz a pitch this many semitones above C0 sounds at, in equal temperament with A4 at 440 Hz, as tools preview. */
+  hertzOfSemitones(semitones: number): number;
+};
+
 /** The `music.tuning` service:what a tool reads and changes of the project's temperaments (07 §8). */
 export type MusicTuningService = {
   /** The step ratios above the base pitch of a temperament by music's name, the custom one included. Undefined for an unknown name. */

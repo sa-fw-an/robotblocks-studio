@@ -1,5 +1,5 @@
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
-import type { MusicTempoService } from '../music/services';
+import type { MusicPitchesService, MusicTempoService } from '../music/services';
 import type { NewBlock, ToolsService } from '../tools/services';
 import type { SetupNote } from './arpeggio-setup';
 import { readColumnCount, readSetupNotes } from './arpeggio-setup';
@@ -13,7 +13,11 @@ const BEATS_PER_WHOLE_NOTE = 4;
 export function readArpeggioSetup(api: PluginApi, toolBlock: BlockId | undefined) {
   const project = api.program.read();
   const setup = api.services.get<ToolsService>('tools').listSetup(project, toolBlock);
-  return { notes: readSetupNotes(setup), columnCount: readColumnCount(project, toolBlock) };
+  const pitches = api.services.get<MusicPitchesService>('music.pitches');
+  return {
+    notes: readSetupNotes(setup, pitches),
+    columnCount: readColumnCount(project, toolBlock),
+  };
 }
 
 /** How many seconds this many whole notes last at the project's tempo, for previews. */

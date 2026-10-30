@@ -1,5 +1,4 @@
 import { fractionToNumber, readFraction } from '@rbs/plugin-api';
-import { hertzAbove } from './arpeggio-pitch';
 import type { SetupNote } from './arpeggio-setup';
 
 /** Each step's mark: how many semitones above the note it plays, or undefined for a rest. One mark a step, as in v3. */
@@ -10,6 +9,7 @@ export type Sound = { hz: number | undefined; wholeNotes: number };
 
 // v3's rows are the 12 semitones of the octave and the octave itself (arpeggio.js init, equal temperament).
 export const HIGHEST_SEMITONE = 12;
+const SEMITONES_PER_OCTAVE = 12;
 const ROW_COUNT = HIGHEST_SEMITONE + 1;
 // v3 tints the rows of the key's scale; the grid can't know the key without a run, so it uses major, v3's default.
 const MAJOR_SCALE = [0, 2, 4, 5, 7, 9, 11, 12];
@@ -36,7 +36,10 @@ export function isInScale(semitones: number): boolean {
 export function soundOf(note: SetupNote, mark: number | undefined): Sound {
   const value = readFraction(note.value);
   return {
-    hz: mark === undefined ? undefined : hertzAbove(note.pitch, mark),
+    hz:
+      mark === undefined || note.hz === undefined
+        ? undefined
+        : note.hz * 2 ** (mark / SEMITONES_PER_OCTAVE),
     wholeNotes: value === undefined ? 0 : fractionToNumber(value),
   };
 }
