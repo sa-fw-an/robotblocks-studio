@@ -1,15 +1,24 @@
 import { useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import type { FindText } from '../find-text';
-import { Icon } from '@rbs/plugin-api';
-import { useLayoutSize } from './layout-size';
-import { CLOSED_SETTING, togglePaletteBar } from './palette-bar-shown';
+import { CardHeader } from './CardHeader';
+import type { CardButton } from './CardHeader';
 import { paletteWidth, WIDTH_SETTINGS } from './palette-width';
 import type { BarLayout } from './palette-width';
 import { PaletteResizer } from './PaletteResizer';
 import type { UserSettings } from './user-settings';
+import './palette-space.css';
 
-type PaletteSpaceProps = { palettes: ReactNode; userSettings: UserSettings; findText: FindText };
+type PaletteSpaceProps = {
+  palettes: ReactNode;
+  userSettings: UserSettings;
+  findText: FindText;
+  isPhone: boolean;
+  isClosed: boolean;
+  barLayout: BarLayout;
+  // The buttons at the end of the bar's header row.
+  buttons: CardButton[];
+};
 
 // The width shown: the drag's while one runs, else the width stored for this layout.
 function usePaletteWidth(userSettings: UserSettings, layout: BarLayout) {
@@ -26,25 +35,6 @@ function usePaletteWidth(userSettings: UserSettings, layout: BarLayout) {
     setDragWidth,
     store,
   };
-}
-
-type FoldButtonProps = { isClosed: boolean; userSettings: UserSettings; findText: FindText };
-
-function FoldButton({ isClosed, userSettings, findText }: FoldButtonProps): ReactNode {
-  return (
-    <button
-      type="button"
-      className="rbs-icon-button rbs-palette-fold"
-      aria-label={findText('window.palettesButton')}
-      aria-expanded={!isClosed}
-      data-tip={findText(isClosed ? 'window.showPalettes' : 'window.hidePalettes')}
-      onClick={() => {
-        togglePaletteBar(userSettings);
-      }}
-    >
-      <Icon name={isClosed ? 'showPalettes' : 'hidePalettes'} />
-    </button>
-  );
 }
 
 type BarProps = {
@@ -77,23 +67,20 @@ function Bar({ isPhone, isClosed, isDragging, width, label, children }: BarProps
   );
 }
 
-/** The `palette.bar` space. A button slides it fully away and back, and its end edge resizes it; on a phone it is the bottom bar's drawer instead (08 §13.2). */
-export function PaletteSpace({ palettes, userSettings, findText }: PaletteSpaceProps): ReactNode {
-  const values = useSyncExternalStore(userSettings.subscribe, userSettings.read);
-  const layout = useLayoutSize();
-  const isPhone = layout === 'phone';
-  const isClosed = !isPhone && values[CLOSED_SETTING] === true;
-  const barLayout = layout === 'tablet' ? 'tablet' : 'desktop';
+/** The `palette.bar` space beside the workspace: a header row, then the palettes. It slides fully away and back,
+    and its end edge resizes it; on a phone it is the bottom bar's drawer instead (08 §5, §13.2). */
+export function PaletteSpace(props: PaletteSpaceProps): ReactNode {
+  const { userSettings, findText, isPhone, isClosed, barLayout } = props;
   const sizing = usePaletteWidth(userSettings, barLayout);
   const label = findText('window.spaces.palettes');
   return (
     <>
       <Bar {...sizing} isPhone={isPhone} isClosed={isClosed} label={label}>
-        {!isPhone && (
-          <FoldButton isClosed={isClosed} userSettings={userSettings} findText={findText} />
-        )}
         <div className="rbs-palette-slide" style={isClosed ? { width: sizing.width } : undefined}>
-          {palettes}
+          {!isPhone && (
+            <CardHeader icon="palettes" title={label} handle={undefined} buttons={props.buttons} />
+          )}
+          <div className="rbs-palette-scroll">{props.palettes}</div>
         </div>
       </Bar>
       {!isPhone && !isClosed && (

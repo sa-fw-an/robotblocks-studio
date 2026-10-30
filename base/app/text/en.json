@@ -88,10 +88,9 @@
   "window": {
     "languageName": "English",
     "direction": "ltr",
-    "palettesButton": "Palettes",
     "paletteWidth": "Palette bar width",
-    "hidePalettes": "Hide palettes",
-    "showPalettes": "Show palettes",
+    "hidePalettes": "Hide the palettes",
+    "showPalettes": "Show the palettes",
     "phone": {
       "bar": "Views",
       "views": "Main area",
