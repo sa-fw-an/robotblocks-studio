@@ -74,18 +74,25 @@ function Toolbar({ phrase, words, pitches }: ToolbarProps): ReactNode {
   );
 }
 
+// Shown once the tool block is deleted: from then on, row changes stay in the tool.
+function UnlinkedNote({ words }: { words: (key: string) => string }): ReactNode {
+  return (
+    <p className="phrase-maker-unlinked" role="status">
+      {words('unlinked')}
+    </p>
+  );
+}
+
 /** The Phrase Maker: mark cells in a grid of pitches by notes, hear it, and save it as an action of notes. */
 export function PhraseMakerView({ api, toolWindow }: ToolProps): ReactNode {
   const phrase = usePhraseGrid(api, toolWindow);
   const { grid, preview } = phrase;
   const words = (key: string) => api.text.find(`tool.${key}`);
+  const pitches = api.services.get<MusicPitchesService>('music.pitches');
   return (
     <div className="phrase-maker rbs-tool-stack">
-      <Toolbar
-        phrase={phrase}
-        words={words}
-        pitches={api.services.get<MusicPitchesService>('music.pitches')}
-      />
+      <Toolbar phrase={phrase} words={words} pitches={pitches} />
+      {!phrase.isLinked && <UnlinkedNote words={words} />}
       <AddRowBar
         grid={grid}
         words={words}
