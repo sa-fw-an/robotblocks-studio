@@ -15,7 +15,7 @@ function copySelectionText(editor: BlockEditor, tops: readonly BlockId[]): strin
 export function deleteSelection(editor: BlockEditor, tops: readonly BlockId[]): void {
   const project = editor.source.read();
   const items = tops.map((top) => makeTrashItem(editor, project, top));
-  editor.source.apply(makeDeleteManyStep(project, editor.registry, tops));
+  editor.source.apply(makeDeleteManyStep(project, tops));
   for (const item of items) putInTrash(editor.trash, item);
   editor.view.setState({ selection: [] });
 }
@@ -61,5 +61,5 @@ export function moveSelection(
     const from = findBlockPosition(editor, top);
     return { top, to: { x: from.x + by.x, y: from.y + by.y } };
   });
-  editor.source.apply(makeGroupMoveStep(editor.source.read(), editor.registry, moves));
+  editor.source.apply(makeGroupMoveStep(editor.source.read(), moves));
 }
