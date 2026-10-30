@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import defineMode from '../blocks/define-mode';
+import invert from '../blocks/invert';
 import modeLength from '../blocks/mode-length';
 import nthModalPitch from '../blocks/nth-modal-pitch';
 import pitch from '../blocks/pitch';
@@ -79,4 +80,12 @@ test('in a 19-note mode of equal-19 nth-modal-pitch and scale-degree count its s
   runBlock(scaleDegree, world, { degree: 19, octave: 4 });
 
   expect(playedNames(world)).toEqual(['mi♭ 4', 'do♭ 5']);
+});
+
+test('in a 19-note mode of equal-19 scalar invert mirrors by its steps: re 4 around do 4 is ti♭ 3', () => {
+  const world = inEqual19Mode(ALL_19, [mouthOf([pitch, { pitch: 're 4' }])]);
+
+  runBlock(invert, world, { pitch: 'do 4', style: 'scalar' });
+
+  expect(playedNames(world)).toEqual(['ti♭ 3']);
 });

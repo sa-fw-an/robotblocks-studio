@@ -12,6 +12,7 @@ import type { PitchValue } from './pitch-names';
 import { readPitch } from './pitch-value';
 import { addToNote } from './play-note';
 import { playerForBlock, settingsOf } from './player';
+import { placeOnScale } from './scale-places';
 import { stepAlongScale } from './scales';
 import { tuningOf } from './thread-state';
 
@@ -54,6 +55,17 @@ export function semitoneOfSlot(ctx: BlockCtx, value: Value, tuning: Tuning): num
   if (read === undefined) return ctx.fail('notPitch', { value });
   if (typeof read === 'number') return semitoneFromHertz(read, tuning.a4);
   return semitoneOf(read, tuning) ?? ctx.fail('notPitch', { value });
+}
+
+/** A pitch slot's place for walking the key's scale, as `placeOnScale` counts it; hertz go to the nearest semitone's pitch. */
+export function placeOfSlot(ctx: BlockCtx, value: Value, tuning: Tuning): number {
+  const read = readPitch(value);
+  if (read === undefined) return ctx.fail('notPitch', { value });
+  const pitch =
+    typeof read === 'number'
+      ? pitchFromSemitone(semitoneFromHertz(read, tuning.a4), 'letters', tuning)
+      : read;
+  return placeOnScale(pitch, tuning) ?? ctx.fail('notPitch', { value });
 }
 
 // The semitone (from C0) of the last pitch this thread played, or of sol 4 before any.

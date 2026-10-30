@@ -86,7 +86,8 @@ export type TemperamentChoice = { name: string; base: PitchValue };
 /** A mode made by `define-mode`: the steps above the tonic of each note, and how many steps make the octave it was made in. */
 export type DefinedMode = { offsets: number[]; stepsPerOctave: number };
 
-/** An `invert` around a pitch, in semitones from C0: even, odd (around the half step above) or by scale steps. */
+/** An `invert` around a pitch: even, odd (around the half step above) or by scale steps. */
+// Scalar's center is its place on the key's scale (scale-places.ts), the others' semitones from C0.
 export type Inversion = { center: number; style: 'even' | 'odd' | 'scalar' };
 
 /** A change to every pitch inside a Holder: semitones (`transpose`), a sharp or flat added to its letter (`sharp`, `flat`), its letter's sign set (`accidental`), scale steps (`scalar-transpose`) or an `invert`. */
