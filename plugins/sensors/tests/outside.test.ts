@@ -89,7 +89,7 @@ test('"when turtle clicked" runs for its named turtle, or any turtle when empty'
   expect(matches(whenTurtleClickedBlock, { turtle: 'drum' }, { turtle: 'bell' })).toBe(false);
 });
 
-test('keys get v3’s old key codes', () => {
+test('keys get the browser’s old key codes', () => {
   expect([keyCodeOf('a'), keyCodeOf('Z'), keyCodeOf('7')]).toEqual([65, 90, 55]);
   expect([keyCodeOf('ArrowLeft'), keyCodeOf('Enter'), keyCodeOf('é')]).toEqual([37, 13, 0]);
 });
