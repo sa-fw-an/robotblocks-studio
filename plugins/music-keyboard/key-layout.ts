@@ -59,33 +59,6 @@ function nameOfStep(step: number, whiteNames: readonly string[], sharp: string):
   return isBlack ? `${whiteName}${sharp}` : whiteName;
 }
 
-// Semitones above do for each white key, and what each sign after a name adds.
-const WHITE_STEPS = [0, 2, 4, 5, 7, 9, 11];
-const ACCIDENTAL_STEPS: Record<string, number> = { '#': 1, '♯': 1, b: -1, '♭': -1 };
-
-// Solfège first, so `do` is do and not the letter D. Fixed do, as music names pitches (11 §5.5).
-function findWhiteName(lowerName: string): { whiteIndex: number; length: number } | undefined {
-  for (const names of [WHITE_WORDS, WHITE_LETTERS]) {
-    const whiteIndex = names.findIndex((name) => lowerName.startsWith(name.toLowerCase()));
-    if (whiteIndex !== -1) return { whiteIndex, length: names[whiteIndex]?.length ?? 0 };
-  }
-  return undefined;
-}
-
-/** Semitones above C0 for a pitch as a pitch slot saves it, like `sol` or `F#` in octave 4; undefined for a name it can't read. */
-export function semitoneOfPitchName(name: string, octave: number): number | undefined {
-  const lowerName = name.trim().toLowerCase();
-  const white = findWhiteName(lowerName);
-  if (white === undefined) return undefined;
-  let semitone = octave * SEMITONES_PER_OCTAVE + (WHITE_STEPS[white.whiteIndex] ?? 0);
-  for (const sign of lowerName.slice(white.length)) {
-    const change = ACCIDENTAL_STEPS[sign];
-    if (change === undefined) return undefined;
-    semitone += change;
-  }
-  return semitone;
-}
-
 /** The words for a key, like `sol♯ 4`. */
 export function keyWords(semitone: number): string {
   const octave = Math.floor(semitone / SEMITONES_PER_OCTAVE);

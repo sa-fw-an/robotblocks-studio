@@ -102,21 +102,7 @@
   filter: brightness(var(--stage-brightness));
 }
 
-/* The resize corner is a full touch target; only a small mark of it shows (09 §8.1). */
-.rbs-stage-resize {
-  position: absolute;
-  inset-inline-end: 0;
-  bottom: 0;
-  width: var(--rbs-touch);
-  height: var(--rbs-touch);
-  cursor: nwse-resize;
-  touch-action: none;
-}
-
-[dir='rtl'] .rbs-stage-resize {
-  cursor: nesw-resize;
-}
-
+/* Only a small mark of the resize corner shows (look.css draws the corner itself, 09 §8.1). */
 .rbs-stage-resize::after {
   --rbs-grip-lines: var(--ui-muted);
 

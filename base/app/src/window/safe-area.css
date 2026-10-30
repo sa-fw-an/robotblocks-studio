@@ -23,25 +23,17 @@
     env(safe-area-inset-left);
 }
 
-/* A full-screen dialog scrolls under its header, so the header covers the notch and its words sit below it. */
-.rbs-window[data-phone-view] .rbs-dialog {
-  padding-right: max(1.25rem, env(safe-area-inset-right));
-  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
-  padding-left: max(1.25rem, env(safe-area-inset-left));
-}
-
-.rbs-window[data-phone-view] .rbs-dialog-header {
-  padding-top: max(0.75rem, env(safe-area-inset-top));
-}
-
-/* The Plugins screen opens outside the window, so the phone sizes choose it (09 §4). */
+/* A full-screen dialog scrolls under its header, so the header covers the notch and its words sit below it.
+   The Plugins screen opens outside the window, so the phone sizes choose it too; they are the phone view's sizes (09 §4). */
 @media (max-width: 599px), (max-height: 499px) {
+  .rbs-window[data-phone-view] .rbs-dialog,
   .rbs-dialog.rbs-plugins-screen {
     padding-right: max(1.25rem, env(safe-area-inset-right));
     padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
     padding-left: max(1.25rem, env(safe-area-inset-left));
   }
 
+  .rbs-window[data-phone-view] .rbs-dialog-header,
   .rbs-plugins-screen .rbs-dialog-header {
     padding-top: max(0.75rem, env(safe-area-inset-top));
   }

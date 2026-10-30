@@ -7,8 +7,7 @@ import { clearMarks, markCell, matrixBlocks, readMatrix } from './matrix-model';
 import type { Matrix } from './matrix-model';
 import { playRow, useMatrixPlayer } from './use-matrix-player';
 
-const TOOL_STYLE: CSSProperties = { display: 'grid', gap: 12, padding: 12, overflowX: 'auto' };
-const ROW_STYLE: CSSProperties = { display: 'flex', flexWrap: 'wrap', gap: 8 };
+const SCROLL_STYLE: CSSProperties = { overflowX: 'auto' };
 
 function startMatrix(api: PluginApi, toolWindow: ToolWindow): Matrix {
   const tools = api.services.get<ToolsService>('tools');
@@ -37,7 +36,7 @@ type ButtonsProps = {
 function MatrixButtons(props: ButtonsProps): ReactNode {
   const { api, hasMarks } = props;
   return (
-    <div style={ROW_STYLE}>
+    <div className="rbs-tool-row">
       <button type="button" aria-pressed={props.isPlaying} onClick={props.togglePlay}>
         {api.text.find(props.isPlaying ? 'stop' : 'play')}
       </button>
@@ -63,7 +62,7 @@ export function MatrixView({ api, toolWindow }: ToolProps): ReactNode {
     toolWindow.setUnsavedWork(marked.drumOfRow.some((rowDrum) => rowDrum !== undefined));
   };
   return (
-    <div style={TOOL_STYLE}>
+    <div className="rbs-tool-stack" style={SCROLL_STYLE}>
       <MatrixButtons
         api={api}
         isPlaying={player.playingRow !== undefined}

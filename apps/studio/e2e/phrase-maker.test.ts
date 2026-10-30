@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Locator } from '@playwright/test';
 import { workspaceBlocks } from './app-page';
 import { PHONES } from './phone-page';
-import { openTool } from './tool-page';
+import { openTool, showsDropdownArrow } from './tool-page';
 
 // One action, seven notes, three pitches and four rests.
 const SAVED_BLOCKS = 15;
@@ -86,6 +86,86 @@ test('with Lyrics on, the words stay in view under the notes while the grid scro
     return document.elementFromPoint(left + width / 2, top + height / 2) === box;
   });
   expect(isOnTop).toBe(true);
+});
+
+test("a picked row's dropdowns show the arrow every tool window shares", async ({ page }) => {
+  const tool = await openTool(page, 'Phrase Maker');
+  await tool.getByRole('button', { name: 'sol 4', exact: true }).click();
+
+  expect(await showsDropdownArrow(tool.getByRole('combobox').first())).toBe(true);
+});
+
+test('with Lyrics on, the lyrics and note values are a band below the grid, so no row hides half under them', async ({
+  page,
+}) => {
+  const tool = await openTool(page, 'Phrase Maker');
+  await tool.getByRole('button', { name: 'Lyrics' }).click();
+
+  const gridArea = tool.getByRole('grid').locator('..');
+  const footer = tool
+    .getByRole('textbox', { name: 'Lyrics, note 1' })
+    .locator('xpath=ancestor::div[1]');
+  const gridBottom = await gridArea.evaluate((area) => area.getBoundingClientRect().bottom);
+  const band = await footer.evaluate((area) => ({
+    top: area.getBoundingClientRect().top,
+    line: getComputedStyle(area).borderTopWidth,
+  }));
+  expect(gridBottom).toBeLessThanOrEqual(band.top);
+  expect(band.line).toBe('1px');
+});
+
+test('at rest the grid shows only whole rows, none cut in half at its bottom edge', async ({
+  page,
+}) => {
+  const tool = await openTool(page, 'Phrase Maker');
+  await tool.getByRole('button', { name: 'Lyrics' }).click();
+
+  const grid = tool.getByRole('grid');
+  await expect
+    .poll(() =>
+      grid.evaluate((table) => {
+        const bottom = table.parentElement?.getBoundingClientRect().bottom ?? 0;
+        const rows = [...table.querySelectorAll('tr')].map((row) => row.getBoundingClientRect());
+        return rows.filter((row) => row.top < bottom && row.bottom > bottom).length;
+      }),
+    )
+    .toBe(0);
+});
+
+test('the word boxes line up with their notes, also when the grid scrolls sideways', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 700, height: 600 });
+  const tool = await openTool(page, 'Phrase Maker');
+  await tool.getByRole('button', { name: 'Lyrics' }).click();
+  await tool
+    .getByRole('grid')
+    .locator('..')
+    .evaluate((area) => {
+      area.scrollBy(120, 0);
+    });
+
+  const leftOf = (element: Locator) =>
+    element.evaluate((box) => Math.round(box.getBoundingClientRect().left));
+  const cell = tool.getByRole('button', { name: 'ti 4, note 5' });
+  const words = tool.getByRole('textbox', { name: 'Lyrics, note 5' });
+  await expect.poll(() => leftOf(words)).toBe(await leftOf(cell));
+});
+
+test("a long word stays inside its note's column and ends in an ellipsis", async ({ page }) => {
+  const tool = await openTool(page, 'Phrase Maker');
+  await tool.getByRole('button', { name: 'Lyrics' }).click();
+  const words = tool.getByRole('textbox', { name: 'Lyrics, note 1' });
+  await words.fill('supercalifragilistic');
+  await words.blur();
+
+  const fit = await words.evaluate((box) => {
+    const column = box.closest('td')?.getBoundingClientRect();
+    const own = box.getBoundingClientRect();
+    const isInside = column !== undefined && own.left >= column.left && own.right <= column.right;
+    return { isInside, overflow: getComputedStyle(box).textOverflow };
+  });
+  expect(fit).toEqual({ isInside: true, overflow: 'ellipsis' });
 });
 
 for (const phone of PHONES) {

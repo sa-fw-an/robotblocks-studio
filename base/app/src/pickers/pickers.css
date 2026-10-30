@@ -11,10 +11,6 @@
   position: fixed;
   z-index: 1001;
   padding: 12px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-panel);
-  background: var(--ui-panel);
-  color: var(--ui-text);
 }
 
 /* On a phone the picker is a bottom sheet across the whole width (08 §13.2). It scrolls if it is taller or wider than the screen. */
@@ -53,10 +49,6 @@
   min-width: 44px;
   min-height: 44px;
   padding: 0 10px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--rbs-surface-sunken);
-  color: var(--ui-text);
   font: inherit;
   cursor: pointer;
 }
@@ -106,11 +98,6 @@
   width: 8em;
   min-height: 44px;
   padding-inline: 10px;
-  border: 1px solid var(--rbs-border-strong);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  color: var(--ui-text);
-  font: inherit;
   /* Typed numbers read left to right in every language; words keep their own way (08 §4.3). */
   unicode-bidi: plaintext;
 }

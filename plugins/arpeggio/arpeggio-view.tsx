@@ -1,4 +1,4 @@
-import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import type { ToolProps } from '@rbs/plugin-api';
 import { saveArpeggio } from './arpeggio-blocks';
 import { ArpeggioGrid } from './arpeggio-grid';
@@ -6,7 +6,6 @@ import { ArpeggioToolbar } from './arpeggio-toolbar';
 import { listSounds, shiftMarks } from './marks';
 import { useArpeggio } from './use-arpeggio';
 
-const TOOL_STYLE: CSSProperties = { display: 'grid', gap: 12, padding: 12 };
 // Shift with the up or down arrow moves every mark a row, as v3's keys do.
 const SHIFT_KEYS: Record<string, number> = { ArrowUp: 1, ArrowDown: -1 };
 
@@ -22,7 +21,7 @@ export function ArpeggioView(props: ToolProps): ReactNode {
   };
   const sounding = player.soundingIndex;
   return (
-    <div style={TOOL_STYLE} onKeyDown={onKeyDown}>
+    <div className="rbs-tool-stack" onKeyDown={onKeyDown}>
       <ArpeggioToolbar
         api={api}
         isPlaying={player.isPlaying}

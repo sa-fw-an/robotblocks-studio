@@ -1,8 +1,9 @@
 import { expect, test } from 'vitest';
-import { baseHertz, readBasePitch, semitoneOfName } from '../base-pitch';
+import { baseHertz, readBasePitch } from '../base-pitch';
 import { playAllOrder } from '../play-steps';
 import type { MusicTuningService } from '../../music/services';
 import { centsFromEqual, stepsOf } from '../temperament-steps';
+import { PITCHES } from './pitches-stand-in';
 
 // These temperaments are worked out by the tool itself, so music's service is never asked.
 const NO_TUNING: MusicTuningService = {
@@ -36,21 +37,16 @@ test('equal-19 has 19 steps, the first one 1200/19 cents', () => {
   expect(steps[1]?.cents).toBeCloseTo(1200 / 19);
 });
 
-test('pitch names read in letters or solfège, with sharps and flats', () => {
-  expect(semitoneOfName('G#')).toBe(8);
-  expect(semitoneOfName('sol')).toBe(7);
-  expect(semitoneOfName('Bb')).toBe(10);
-  expect(semitoneOfName('nope')).toBeUndefined();
-});
-
 test('a set-temperament base pitch reads as a letter; anything else is C4', () => {
-  expect(readBasePitch({ name: 'sol', octave: 3 })).toEqual({ name: 'G', octave: 3 });
-  expect(readBasePitch('C4')).toEqual({ name: 'C', octave: 4 });
+  expect(readBasePitch({ name: 'sol', octave: 3 }, PITCHES)).toEqual({ name: 'G', octave: 3 });
+  expect(readBasePitch({ name: 'Bb', octave: 2 }, PITCHES)).toEqual({ name: 'A#', octave: 2 });
+  expect(readBasePitch({ name: 'nope', octave: 3 }, PITCHES)).toEqual({ name: 'C', octave: 4 });
+  expect(readBasePitch('C4', PITCHES)).toEqual({ name: 'C', octave: 4 });
 });
 
 test('the base pitch’s hertz is equal temperament from A4 at 440 Hz', () => {
-  expect(baseHertz({ name: 'A', octave: 4 })).toBe(440);
-  expect(baseHertz({ name: 'C', octave: 4 })).toBeCloseTo(261.63, 2);
+  expect(baseHertz({ name: 'A', octave: 4 }, PITCHES)).toBe(440);
+  expect(baseHertz({ name: 'C', octave: 4 }, PITCHES)).toBeCloseTo(261.63, 2);
 });
 
 test('Play all goes up every step, plays the octave, then comes back down', () => {

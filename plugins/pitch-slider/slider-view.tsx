@@ -4,7 +4,6 @@ import type { ToolProps } from '@rbs/plugin-api';
 import { SliderColumn } from './slider-column';
 import { readStartingFrequencies, saveFrequencies } from './slider-blocks';
 
-const TOOL_STYLE: CSSProperties = { display: 'grid', gap: 12, padding: 12 };
 const ROW_STYLE: CSSProperties = { display: 'flex', flexWrap: 'wrap', gap: 16 };
 
 /** The Pitch Slider: a slider for each hertz block, to hear frequencies and save them as notes (v3 pitchslider.js). */
@@ -16,7 +15,7 @@ export function SliderView({ api, toolWindow }: ToolProps): ReactNode {
     toolWindow.setUnsavedWork(true);
   };
   return (
-    <div style={TOOL_STYLE}>
+    <div className="rbs-tool-stack">
       <div role="toolbar" aria-label={api.text.find('title')} style={ROW_STYLE}>
         <button
           type="button"

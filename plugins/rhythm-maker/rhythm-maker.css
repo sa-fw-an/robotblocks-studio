@@ -1,56 +1,5 @@
 /* The Rhythm Maker. Colours come only from the theme's CSS variables (09 §8). */
 
-.rhythm-maker {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  box-sizing: border-box;
-  padding: 0.75rem;
-  color: var(--ui-text);
-}
-
-.rhythm-maker-toolbar,
-.rhythm-maker-modes {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-/* Controls are a full touch target with a small radius; hovering changes only the border (09 §8.1, §8.3). */
-.rhythm-maker button,
-.rhythm-maker-parts input {
-  min-height: var(--rbs-touch);
-  padding: 0 0.875rem;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  color: var(--ui-text);
-  font: inherit;
-  cursor: pointer;
-}
-
-.rhythm-maker button:hover:not(:disabled) {
-  border-color: var(--ui-accent);
-}
-
-.rhythm-maker button:focus-visible,
-.rhythm-maker-parts input:focus-visible {
-  outline: 2px solid var(--ui-focus);
-  outline-offset: 2px;
-}
-
-.rhythm-maker button:disabled {
-  color: var(--ui-muted);
-  cursor: default;
-}
-
-.rhythm-maker button.is-main {
-  border-color: var(--ui-accent);
-  background: var(--ui-accent);
-  color: var(--ui-textOnColor);
-}
-
 /* The modes are one row of choices, joined like the window's other choice buttons, never pills. */
 .rhythm-maker-choice {
   display: inline-flex;
@@ -79,7 +28,7 @@
 }
 
 .rhythm-maker-choice label:has(input:checked) {
-  background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-panel));
+  background: var(--rbs-surface-selected);
   color: var(--ui-text);
   font-weight: 600;
 }
@@ -97,7 +46,6 @@
 
 .rhythm-maker-parts input {
   width: 5rem;
-  cursor: text;
 }
 
 .rhythm-maker-tap-now {
@@ -115,8 +63,6 @@
   padding: 0.5rem;
   overflow-x: auto;
   list-style: none;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-panel);
   background: var(--ui-bg);
 }
 
@@ -171,7 +117,7 @@
 }
 
 .rhythm-maker .rhythm-maker-piece:nth-child(even) {
-  background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-panel));
+  background: var(--rbs-surface-selected);
 }
 
 .rhythm-maker .rhythm-maker-piece.is-rest {

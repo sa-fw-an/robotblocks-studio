@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
+import type { MusicPitchesService } from '../music/services';
 import type { SoundService } from '../sound/services';
 import type { Press } from './recording';
 import { keyId } from './tool-keys';
@@ -10,13 +11,6 @@ const PREVIEW_SECONDS = 0.5;
 const PREVIEW_VOLUME = 60;
 const PREVIEW_INSTRUMENT = 'sound.electronic-synth';
 const PREVIEW_CHANNEL = 'music-keyboard';
-// Equal temperament from A4 = 440 Hz, which is 57 semitones above C0.
-const HZ_OF_A4 = 440;
-const SEMITONES_FROM_C0_TO_A4 = 57;
-
-function hertzOfSemitone(semitone: number): number {
-  return HZ_OF_A4 * 2 ** ((semitone - SEMITONES_FROM_C0_TO_A4) / 12);
-}
 
 /** Plays a key at once, as a preview outside any run: a drum key hits its drum. */
 export function playKey(api: PluginApi, key: ToolKey): void {
@@ -26,7 +20,8 @@ export function playKey(api: PluginApi, key: ToolKey): void {
     sound.hitNow({ ...preview, instrument: `drums.${key.drum}` });
     return;
   }
-  const hz = key.kind === 'hertz' ? key.hertz : hertzOfSemitone(key.semitone);
+  const pitches = api.services.get<MusicPitchesService>('music.pitches');
+  const hz = key.kind === 'hertz' ? key.hertz : pitches.hertzOfSemitones(key.semitone);
   sound.playNow({ ...preview, instrument: PREVIEW_INSTRUMENT, hz });
 }
 

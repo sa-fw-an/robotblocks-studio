@@ -5,8 +5,6 @@ import { useWaveDrawing } from './use-wave-drawing';
 import type { WaveDrawing } from './use-wave-drawing';
 import { DEFAULT_ZOOM, zoomIn, zoomOut } from './wave-points';
 
-const TOOL_STYLE: CSSProperties = { display: 'grid', gap: 12, padding: 12 };
-const ROW_STYLE: CSSProperties = { display: 'flex', flexWrap: 'wrap', gap: 8 };
 const WAVES_STYLE: CSSProperties = { display: 'grid', gap: 4 };
 // The canvases share this size and the page scales them to the window's width.
 const CANVAS_WIDTH = 600;
@@ -28,7 +26,7 @@ type ScopeButtonsProps = {
 
 function ScopeButtons({ api, zoom, setZoom, isPaused, setIsPaused }: ScopeButtonsProps) {
   return (
-    <div role="toolbar" aria-label={api.text.find('title')} style={ROW_STYLE}>
+    <div role="toolbar" aria-label={api.text.find('title')} className="rbs-tool-row">
       <button
         type="button"
         onClick={() => {
@@ -85,7 +83,7 @@ export function OscilloscopeView({ api }: ToolProps): ReactNode {
   const [isPaused, setIsPaused] = useState(false);
   const drawing = useWaveDrawing(api, zoom, isPaused);
   return (
-    <div style={TOOL_STYLE}>
+    <div className="rbs-tool-stack">
       <ScopeButtons
         api={api}
         zoom={zoom}

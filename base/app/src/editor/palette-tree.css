@@ -20,10 +20,6 @@
   min-height: 44px;
   margin-block-end: 6px;
   padding: 0 12px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--rbs-surface-sunken);
-  color: var(--ui-text);
   font-size: var(--rbs-text-md);
 }
 

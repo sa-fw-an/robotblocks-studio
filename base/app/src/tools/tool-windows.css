@@ -96,11 +96,6 @@
 .rbs-tool-body :is(button, input, select) {
   min-height: var(--rbs-touch);
   padding: 0 0.75rem;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  color: var(--ui-text);
-  font: inherit;
 }
 
 .rbs-tool-body button {
@@ -119,9 +114,16 @@
   color: var(--ui-textOnColor);
 }
 
+/* A tool's main action, like Save, wears the accent colour too (09 §6.4). */
+.rbs-tool-body button.rbs-tool-main {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent);
+  color: var(--ui-textOnColor);
+}
+
 /* Only a real mouse hovers; hovering changes only the border (09 §8.3). */
 @media (hover: hover) {
-  .rbs-tool-body button:not(:disabled, [aria-pressed='true']):hover {
+  .rbs-tool-body button:not(:disabled, [aria-pressed='true'], .rbs-tool-main):hover {
     border-color: var(--rbs-border-strong);
     background: var(--rbs-surface-sunken);
   }
@@ -146,6 +148,29 @@
   text-align: start;
 }
 
+/* A tool's parts in a column, a little apart (09 §6.4). */
+.rbs-tool-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  padding: 0.75rem;
+}
+
+/* A row of a tool's controls that wraps when the window is narrow (09 §6.4). */
+.rbs-tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* A framed part of a tool, like its grid or a group of settings (09 §6.4). */
+.rbs-tool-box {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+}
+
 .rbs-tool-failed {
   padding: 1rem;
 }
@@ -154,26 +179,7 @@
   min-height: var(--rbs-touch);
   margin-inline-end: 0.5rem;
   padding: 0 1rem;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  color: var(--ui-text);
   cursor: pointer;
-}
-
-/* The resize corner is a full touch target at the inline end, so it mirrors in right to left (09 §9.5). */
-.rbs-tool-resize {
-  position: absolute;
-  inset-inline-end: 0;
-  bottom: 0;
-  width: var(--rbs-touch);
-  height: var(--rbs-touch);
-  cursor: nwse-resize;
-  touch-action: none;
-}
-
-[dir='rtl'] .rbs-tool-resize {
-  cursor: nesw-resize;
 }
 
 .rbs-tool-resize::after {

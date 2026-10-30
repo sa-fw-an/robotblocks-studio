@@ -1,15 +1,17 @@
 import { fractionToNumber, isPlainObject, readFraction } from '@rbs/plugin-api';
 import type { BlockId, Project, ProjectSlotValue } from '@rbs/plugin-api';
+import type { MusicPitchesService } from '../music/services';
 import type { FoundBlock } from '../tools/services';
 
 /** A pitch as the `music.pitch` slot saves it, like `{ name: 'do', octave: 4 }` (11 §9). */
-export type Pitch = { name: string; octave: number };
+type Pitch = { name: string; octave: number };
 
-/** A note in the tool block's mouth: its note value as the block saves it, like `1/16`, and its pitch. */
-export type SetupNote = { value: string; pitch: Pitch };
+/** A note in the tool block's mouth: its note value as the block saves it, like `1/16`, its pitch, and the pitch's hertz (undefined when its name isn't a pitch). */
+export type SetupNote = { value: string; pitch: Pitch; hz: number | undefined };
 
 // v3's arpeggio block holds a 1/16 note of do 4, and has 4 steps unless given 2 to 20 (WidgetBlocks.js).
-const DEFAULT_NOTE: SetupNote = { value: '1/16', pitch: { name: 'do', octave: 4 } };
+const DEFAULT_VALUE = '1/16';
+const DEFAULT_PITCH: Pitch = { name: 'do', octave: 4 };
 const DEFAULT_COLUMNS = 4;
 const FEWEST_COLUMNS = 2;
 const MOST_COLUMNS = 20;
@@ -27,18 +29,27 @@ function readValue(slot: ProjectSlotValue | undefined): string | undefined {
   return fraction !== undefined && fractionToNumber(fraction) > 0 ? slot : undefined;
 }
 
+function hertzOf(pitches: MusicPitchesService, pitch: Pitch): number | undefined {
+  const semitones = pitches.semitonesOf(pitch);
+  return semitones === undefined ? undefined : pitches.hertzOfSemitones(semitones);
+}
+
 /** Each note in the tool block's mouth with its first pitch, in order, as v3 collects them; do 4 at 1/16 when there are none. */
-export function readSetupNotes(setup: readonly FoundBlock[]): SetupNote[] {
+export function readSetupNotes(
+  setup: readonly FoundBlock[],
+  pitches: MusicPitchesService,
+): SetupNote[] {
   const notes: SetupNote[] = [];
   let value: string | undefined;
   for (const { block } of setup) {
     if (block.name === 'music.note') value = readValue(block.slots?.value);
     const pitch = block.name === 'music.pitch' ? readPitch(block.slots?.pitch) : undefined;
     if (value === undefined || pitch === undefined) continue;
-    notes.push({ value, pitch });
+    notes.push({ value, pitch, hz: hertzOf(pitches, pitch) });
     value = undefined;
   }
-  return notes.length > 0 ? notes : [DEFAULT_NOTE];
+  if (notes.length > 0) return notes;
+  return [{ value: DEFAULT_VALUE, pitch: DEFAULT_PITCH, hz: hertzOf(pitches, DEFAULT_PITCH) }];
 }
 
 /** How many steps the grid has: the tool block's `columns` slot, when it is a whole number from 2 to 20. */

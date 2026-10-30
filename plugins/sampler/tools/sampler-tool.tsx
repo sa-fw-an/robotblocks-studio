@@ -26,7 +26,7 @@ function pickSampler(project: Project, openedFrom: BlockId | undefined): BlockId
 
 function NoSampler({ api }: { api: PluginApi }): ReactNode {
   return (
-    <div className="sampler-tool">
+    <div className="sampler-tool rbs-tool-stack">
       <p>{api.text.find('tool.noSampler')}</p>
       <button
         type="button"
@@ -85,7 +85,7 @@ export function SamplerTool({ api, toolWindow }: ToolProps): ReactNode {
   };
   const props: ControlProps = { api, top, sample: readSample(project, block) };
   return (
-    <div className="sampler-tool">
+    <div className="sampler-tool rbs-tool-stack">
       <p>{api.text.find('tool.useIt').replace('{name}', props.sample.instrument)}</p>
       <NameField {...props} />
       <FileField {...props} />

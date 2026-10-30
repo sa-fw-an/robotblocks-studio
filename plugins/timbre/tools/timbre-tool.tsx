@@ -31,7 +31,7 @@ function makeApply(api: PluginApi) {
 
 function NoTimbre({ api }: { api: PluginApi }): ReactNode {
   return (
-    <div className="timbre-tool">
+    <div className="rbs-tool-stack">
       <p>{api.text.find('tool.noTimbre')}</p>
       <button
         type="button"
@@ -74,7 +74,7 @@ export function TimbreTool({ api, toolWindow }: ToolProps): ReactNode {
   const timbre = project.blocks[top] ?? { name: 'timbre.timbre' };
   const props: SectionProps = { api, top, links, design, apply: makeApply(api) };
   return (
-    <div className="timbre-tool">
+    <div className="rbs-tool-stack">
       <InstrumentLine api={api} instrument={instrumentOf(timbre)} />
       <SynthSection {...props} />
       <EnvelopeSection {...props} />

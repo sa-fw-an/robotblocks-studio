@@ -17,6 +17,7 @@ import {
 } from '../grid';
 import type { Grid, GridRow } from '../grid';
 import { sortRows } from '../sort-rows';
+import { PITCHES } from './pitches-stand-in';
 
 const QUARTER = makeFraction(1, 4);
 
@@ -134,7 +135,7 @@ test('sort puts the highest pitch first, drums last, and merges rows that name t
     columns: [{ value: QUARTER, marked: [0, 4] }],
     hasLyrics: false,
   };
-  const sorted = sortRows(grid);
+  const sorted = sortRows(grid, PITCHES);
   expect(sorted.rows).toEqual([
     { kind: 'hertz', hertz: 440 },
     { kind: 'pitch', pitch: { name: 'G', octave: 4 } },

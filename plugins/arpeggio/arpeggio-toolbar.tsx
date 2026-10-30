@@ -1,7 +1,5 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
-
-const ROW_STYLE: CSSProperties = { display: 'flex', flexWrap: 'wrap', gap: 8 };
 
 type ToolbarProps = {
   api: PluginApi;
@@ -25,7 +23,7 @@ export function ArpeggioToolbar({
 }: ToolbarProps): ReactNode {
   const playWords = api.text.find(isPlaying ? 'stop' : 'play');
   return (
-    <div role="toolbar" aria-label={api.text.find('title')} style={ROW_STYLE}>
+    <div role="toolbar" aria-label={api.text.find('title')} className="rbs-tool-row">
       <button type="button" aria-pressed={isPlaying} onClick={togglePlay}>
         {playWords}
       </button>

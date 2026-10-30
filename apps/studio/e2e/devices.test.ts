@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { openApp } from './app-page';
 import { openTestProject } from './stage-page';
-import { openTool } from './tool-page';
+import { openTool, showsDropdownArrow } from './tool-page';
 
 // Chromium's fake microphone and camera, allowed without a question, so the test needs no real device.
 test.use({
@@ -94,4 +94,11 @@ test('the Sampler says so when the microphone is refused', async ({ page }) => {
   const tool = await recordInSampler(page, true);
 
   await expect(tool.getByRole('alert')).toContainText("The microphone can't be used");
+});
+
+test("the Sampler's dropdowns show the arrow every tool window shares", async ({ page }) => {
+  const tool = await openTool(page, 'Sampler');
+  await tool.getByRole('button', { name: 'Add a sampler block' }).click();
+
+  expect(await showsDropdownArrow(tool.getByRole('combobox').first())).toBe(true);
 });
