@@ -36,8 +36,18 @@ tool starts with. Without one it shows equal temperament from C4.
   undo takes it back, and an undo shows in the open tool at once. Music checks each list: 1/1
   first, each ratio higher than the last, all below 2/1. A list that breaks this is not saved,
   and the tool says why.
-- Not built from v3: v3's other edit modes (equal divisions of a range, a ratio repeated, dragging
-  on the circle, octave space), `.scl` and `.json` files, and more than one custom temperament.
+- **Load a .scl file** reads a Scala file (the common file for tunings) into the custom temperament
+  and shows it, in one edit step. The file is only read as text, never run: a description line, a
+  count, then one pitch a line, as cents (`701.955`, with a dot) or a ratio (`3/2`, or `2` for
+  2/1); lines starting with `!` are comments, and words after a pitch are left out. The last pitch
+  must be 2/1, where music repeats the scale. A file that breaks these rules changes nothing, and
+  the tool says what is wrong. The description is not kept.
+- **Save as .scl file** downloads the temperament shown as `temperament-<name>.scl`: its pitches
+  above 1/1, then 2/1. A ratio written as a fraction stays one; any other is written in cents, to
+  6 decimals, so loading the file gives back the same ratios. Rewritten from v3's
+  `utils/tuningformats.js` (`parseSclFile`) and `_exportScl`.
+- Not built from v3: its other edit modes (equal divisions of a range, a ratio repeated, dragging on the circle, octave
+  space), `.json` files, and more than one custom temperament.
 
 ## Needs
 

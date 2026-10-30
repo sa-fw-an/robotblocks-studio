@@ -1,0 +1,57 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
+import { showTemperament } from './show-temperament';
+
+// The download is the browser's; the test only checks what the tool hands it.
+const downloads = vi.hoisted(() => [] as { fileName: string; contents: unknown }[]);
+vi.mock('@rbs/plugin-api', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  downloadFile: (fileName: string, contents: unknown) => downloads.push({ fileName, contents }),
+}));
+
+afterEach(() => {
+  cleanup();
+  downloads.length = 0;
+});
+
+function pickFile(text: string): void {
+  const file = new File([text], 'tuning.scl', { type: 'text/plain' });
+  fireEvent.change(screen.getByLabelText('Load a .scl file'), { target: { files: [file] } });
+}
+
+test('loading a .scl file makes it the custom temperament, in one edit step, and shows it', async () => {
+  const record = await showTemperament();
+
+  pickFile('! a comment\nThree steps\n3\n6/5\n700.0\n2/1\n');
+
+  await waitFor(() => {
+    expect(record.custom).toEqual(['1/1', '6/5', '1.498307']);
+  });
+  expect(record.applied.map((step) => step.label)).toEqual(['temperament.steps.loadScala']);
+  expect(screen.getByRole<HTMLSelectElement>('combobox', { name: 'Temperament' }).value).toBe(
+    'custom',
+  );
+});
+
+test('a bad .scl file changes nothing, and the tool says what is wrong', async () => {
+  const record = await showTemperament();
+
+  pickFile('Broken\n2\n9/8\n');
+
+  const message = await screen.findByText('That .scl file says it has 2 pitches, but it has 1.');
+  expect(message.getAttribute('role')).toBe('alert');
+  expect(record.applied).toEqual([]);
+});
+
+test('Save as .scl file downloads the temperament shown as a .scl file', async () => {
+  await showTemperament();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Save as .scl file' }));
+
+  expect(downloads).toHaveLength(1);
+  expect(downloads[0]?.fileName).toBe('temperament-equal.scl');
+  expect(String(downloads[0]?.contents)).toMatch(
+    /^! temperament-equal\.scl\n!\nequal \(12 steps\)\n12\n/,
+  );
+});
