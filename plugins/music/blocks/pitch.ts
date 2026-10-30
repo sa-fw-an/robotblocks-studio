@@ -3,12 +3,12 @@ import type { BlockCtx } from '@rbs/plugin-api';
 import { addHertz, addPitch } from '../add-pitch';
 import { PITCH_SLOT } from '../block-slots';
 import musicMemory from '../memory';
-import { C4_SEMITONE, pitchFromSemitone } from '../pitch-hertz';
 import type { PitchValue } from '../pitch-names';
 import { tuningForBlock } from '../pitch-for-blocks';
 import { readPitch } from '../pitch-value';
 import { addToNote } from '../play-note';
 import { playerForBlock } from '../player';
+import { pitchAtPlace } from '../scale-places';
 import { semitoneOfDegree } from '../scales';
 
 // A number up to 12 is a degree of the key's scale, and a number from 27.5 to 4186.01 is hertz; others play 392.
@@ -17,12 +17,14 @@ const LOWEST_HERTZ = 27.5;
 const HIGHEST_HERTZ = 4186.01;
 const HERTZ_INSTEAD = 392;
 const DEGREE_INSTEAD = 7;
+const TONIC_OCTAVE = 4;
 
 // The tonic is in octave 4 and the degrees go up from it, so degree 4 of G major is C5, not C4 below the tonic.
 function pitchOfDegree(ctx: BlockCtx, number: number): PitchValue {
   const degree = (number < 1 ? DEGREE_INSTEAD : Math.round(number)) - 1;
   const tuning = tuningForBlock(ctx);
-  return pitchFromSemitone(C4_SEMITONE + semitoneOfDegree(degree, tuning.scale), 'letters', tuning);
+  const startOfOctave = TONIC_OCTAVE * tuning.scale.offsets.length;
+  return pitchAtPlace(semitoneOfDegree(startOfOctave + degree, tuning.scale), 'letters', tuning);
 }
 
 function hertzOfNumber(number: number): number {

@@ -146,3 +146,12 @@ test('in a 19-note mode of equal-19 pitch-as counts scale facts in its steps: mi
   expect(factOfMi('scale-degree')).toBe('7');
   expect(factOfMi('nth-degree')).toBe(6);
 });
+
+test('in a 7-note mode of equal-19 the pitch block reads a number as its degree: 3 is E 4, 8 is C 5', () => {
+  const world = inEqual19Mode(MAJOR_19);
+
+  runBlock(pitch, world, { pitch: 3 });
+  runBlock(pitch, world, { pitch: 8 });
+
+  expect(playedNames(world)).toEqual(['E 4', 'C 5']);
+});
