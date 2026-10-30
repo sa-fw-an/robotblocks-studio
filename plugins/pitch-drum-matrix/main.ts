@@ -5,7 +5,7 @@ import { MatrixView } from './matrix-view';
 export default definePlugin({
   blocks: [pitchDrumMatrixBlock],
   templates: [
-    // v3's pitch-drum matrix macro (WidgetBlocks.js `pitchdrummatrix`): three pitches and three drums.
+    // The palette's pitch-drum matrix: three pitches and three drums.
     {
       name: 'pitch-drum-matrix',
       palette: 'tools.tools',

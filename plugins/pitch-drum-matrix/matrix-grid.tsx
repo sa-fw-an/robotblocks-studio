@@ -3,7 +3,7 @@ import type { PluginApi } from '@rbs/plugin-api';
 import type { Matrix } from './matrix-model';
 import { pitchWords } from './matrix-sounds';
 
-// The row playing now is tinted, like v3 lights the row's label.
+// The row playing now is tinted.
 const PLAYING_ROW: CSSProperties = {
   background: 'color-mix(in srgb, var(--ui-warning) 18%, transparent)',
 };
@@ -23,7 +23,7 @@ function drumWords(api: PluginApi, drum: string): string {
   return words.endsWith(key) ? drum : words;
 }
 
-/** v3's pitch-drum grid: a row for each pitch, a column for each drum, and a pressed cell where a pitch plays a drum. */
+/** The pitch-drum grid: a row for each pitch, a column for each drum, and a pressed cell where a pitch plays a drum. */
 export function MatrixGrid({ api, matrix, playingRow, mark }: GridProps): ReactNode {
   return (
     <table>
