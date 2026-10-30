@@ -1,7 +1,7 @@
 import { defineBlock } from '@rbs/plugin-api';
-import { C4_SEMITONE, pitchFromSemitone } from '../pitch-hertz';
 import { tuningForBlock } from '../pitch-for-blocks';
 import { LETTERS, readPitchName } from '../pitch-names';
+import { pitchAtPlace } from '../scale-places';
 import { STAFF_STEP_HEIGHT } from '../staff-grid';
 
 const OCTAVE_AT_ZERO = 4;
@@ -19,7 +19,7 @@ export default defineBlock({
     const letter = LETTERS[step - octaves * LETTERS.length] ?? 'C';
     const tuning = tuningForBlock(ctx);
     const scaleNames = tuning.scale.offsets.map((offset) => {
-      return pitchFromSemitone(C4_SEMITONE + tuning.scale.tonic + offset, 'letters', tuning).name;
+      return pitchAtPlace(tuning.scale.tonic + offset, 'letters', tuning).name;
     });
     const name =
       scaleNames.find((scaleName) => readPitchName(scaleName)?.base === letter) ?? letter;

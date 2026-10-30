@@ -17,6 +17,7 @@ import scaleDegree from '../blocks/scale-degree';
 import setKey from '../blocks/set-key';
 import setTemperament from '../blocks/set-temperament';
 import stepPitch from '../blocks/step-pitch';
+import yToPitch from '../blocks/y-to-pitch';
 import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
 import type { FakeWorld } from './fake-world';
 
@@ -154,4 +155,10 @@ test('in a 7-note mode of equal-19 the pitch block reads a number as its degree:
   runBlock(pitch, world, { pitch: 8 });
 
   expect(playedNames(world)).toEqual(['E 4', 'C 5']);
+});
+
+test('in a 7-note mode of equal-19 y-to-pitch spells the staff letter as the mode does: E at 25 is E 4', () => {
+  const world = inEqual19Mode(MAJOR_19);
+
+  expect(runBlock(yToPitch, world, { y: 25 })).toEqual({ name: 'E', octave: 4 });
 });
