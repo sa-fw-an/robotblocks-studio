@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode, RefObject } from 'react';
+import { Icon } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import { openAtStartSetting } from './open-at-start';
 import { SlidePicture } from './pictures/slide-picture';
@@ -13,26 +14,6 @@ type SlidesProps = { api: PluginApi; tour: TourState; slide: number; close: () =
 
 function fillCount(words: string, number: number): string {
   return words.replace('{number}', String(number)).replace('{count}', String(SLIDES.length));
-}
-
-// Drawn pointing right for Next and left for Previous; right to left mirrors both in the CSS.
-function ArrowIcon({ path }: { path: string }): ReactNode {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none">
-      <path d={path} stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-const NEXT_ARROW = 'M9 5l7 7-7 7';
-const PREVIOUS_ARROW = 'M15 5l-7 7 7 7';
-
-function CloseIcon(): ReactNode {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none">
-      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  );
 }
 
 type MotionProps = { isNew: boolean; isOpening: boolean };
@@ -106,7 +87,7 @@ function SlideNav({ api, slide, goTo, finish }: NavProps): ReactNode {
         disabled={slide === 0}
         onClick={goBack}
       >
-        <ArrowIcon path={PREVIOUS_ARROW} />
+        <Icon name="previous" />
       </button>
       <span className="tour-count" aria-hidden="true">
         {fillCount(api.text.find('slideCount'), slide + 1)}
@@ -125,7 +106,7 @@ function SlideNav({ api, slide, goTo, finish }: NavProps): ReactNode {
               }
         }
       >
-        {isLast ? api.text.find('finish') : <ArrowIcon path={NEXT_ARROW} />}
+        {isLast ? api.text.find('finish') : <Icon name="next" />}
       </button>
     </div>
   );
@@ -212,7 +193,7 @@ function SlidesHeader(props: { api: PluginApi; titleId: string; close: () => voi
         aria-label={props.api.text.find('close')}
         onClick={props.close}
       >
-        <CloseIcon />
+        <Icon name="close" />
       </button>
     </div>
   );
