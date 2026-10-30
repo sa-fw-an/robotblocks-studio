@@ -6,7 +6,7 @@ export default defineBlock({
   palette: 'mic',
   shape: 'value',
   gives: 'number',
-  // In Hz, rounded like v3's pitch block shows it; 0 while the microphone hears nothing.
+  // In Hz, rounded; 0 while the microphone hears nothing.
   run(ctx) {
     return Math.round(ctx.service<SoundMicService>('sound.mic').read().hz);
   },

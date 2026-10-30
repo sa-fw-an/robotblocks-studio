@@ -1,6 +1,6 @@
 # mic plugin
 
-Blocks that listen through the microphone: how loud the room is, and the pitch of a sound. Copied from v3's `loudness` and `pitch` sensor blocks (`js/blocks/SensorsBlocks.js`). A teacher can turn it off for privacy without losing the other sensors.
+Blocks that listen through the microphone: how loud the room is, and the pitch of a sound. A teacher can turn it off for privacy without losing the other sensors.
 
 ## Blocks
 
