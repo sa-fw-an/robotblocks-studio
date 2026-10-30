@@ -7,7 +7,7 @@ import memory from './memory';
 /** One turtle of the ensemble: a start stack, and its name. */
 export type Member = { stack: BlockId; name: string };
 
-// v3's default turtle name.
+// The turtle name used when none is given.
 export const THREAD_NAME_SLOTS = {
   name: { type: 'text', default: 'Yertle' },
 } satisfies SlotDefinitions;
@@ -37,7 +37,7 @@ export function listMembers(ctx: BlockCtx): Member[] {
   return nameMembers(starts, ctx.sharedMemory(memory).names);
 }
 
-/** The turtle with this name. Stops the thread kindly if there is none, as v3 says "Cannot find turtle". */
+/** The turtle with this name. Stops the thread kindly if there is none, with "Cannot find turtle". */
 export function findMember(ctx: BlockCtx, name: string): Member {
   const found = listMembers(ctx).find((member) => member.name === name);
   return found ?? ctx.fail('noThread', { name });

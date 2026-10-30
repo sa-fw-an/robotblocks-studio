@@ -12,7 +12,7 @@ function freshBlockId(project: Project): BlockId {
   return `${ID_PREFIX}${String(count)}`;
 }
 
-/** Adds an empty start stack with this name, with one edit step, and gives back its top block id (v3's new turtle). */
+/** Adds an empty start stack with this name, with one edit step, and gives back its top block id. */
 export function addStartStack(ctx: BlockCtx, name: string): BlockId {
   const project = ctx.program.read();
   const id = freshBlockId(project);

@@ -7,7 +7,7 @@ export default defineBlock({
   palette: 'ensemble',
   shape: 'command',
   slots: THREAD_NAME_SLOTS,
-  // Like v3's new turtle: a new start stack with this name starts at once. If the name is taken,
+  // A new start stack with this name starts at once. If the name is taken,
   // it broadcasts the name instead, so a "when I receive" with that name runs.
   run(ctx, { name }) {
     if (listMembers(ctx).some((member) => member.name === name)) {
