@@ -42,15 +42,15 @@ test('plus reads typed text like "1/3" as a number, so it still adds exactly', (
   expect(runBlock(plus, makeFakeWorld(), { left: '1/3', right: 1 })).toEqual(makeFraction(4, 3));
 });
 
-test('plus joins words when either side is text, as v3 does: "pitch " + 4 is "pitch 4"', () => {
+test('plus joins words when either side is text: "pitch " + 4 is "pitch 4"', () => {
   expect(runBlock(plus, makeFakeWorld(), { left: 'pitch ', right: 4 })).toBe('pitch 4');
 });
 
-test('plus joins text that looks like a decimal, as v3 does: "3.1" + 4 is "3.14"', () => {
+test('plus joins text that looks like a decimal: "3.1" + 4 is "3.14"', () => {
   expect(runBlock(plus, makeFakeWorld(), { left: '3.1', right: 4 })).toBe('3.14');
 });
 
-test('plus joins a fraction to a word as its decimal, as v3 does', () => {
+test('plus joins a fraction to a word as its decimal', () => {
   expect(runBlock(plus, makeFakeWorld(), { left: HALF, right: ' note' })).toBe('0.5 note');
 });
 

@@ -20,13 +20,13 @@ export function isBroadcastNamed(data: PlainValue, name: string): boolean {
 
 type Listener = { action: string; home: BlockId };
 
-/** Starts a listening action as a thread for its home stack, as v3's listen runs it on its turtle. */
+/** Starts a listening action as a thread for its home stack, so its blocks drive that stack's turtle. */
 export function startListener(ctx: BlockCtx, listener: Listener): ThreadId {
   const action = findAction(ctx, listener.action);
   return ctx.startThread(action.id, { home: listener.home });
 }
 
-// v3 runs every turtle's blocks in turns, so a listen near the top of a stack still hears a
+// Every turtle's blocks run in turns, so a listen near the top of a stack still hears a
 // broadcast sent at the same moment by a stack that ran first. The listen block reads these names.
 function rememberBroadcast(ctx: BlockCtx, name: string): void {
   const shared = ctx.sharedMemory(memory);

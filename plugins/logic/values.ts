@@ -11,7 +11,7 @@ export function valueToText(value: Value): string {
   if (typeof value === 'number') return String(value);
   // Fixed words, not translated, so a program acts the same in every language (04 §18).
   if (typeof value === 'boolean') return value ? 'yes' : 'no';
-  // Shown as a decimal, as v3 prints every number, though the maths inside stays exact.
+  // Shown as a decimal, as every printed number is, though the maths inside stays exact.
   if (isFraction(value)) return String(fractionToNumber(value));
   return JSON.stringify(value);
 }

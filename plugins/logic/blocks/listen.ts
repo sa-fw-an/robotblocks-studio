@@ -9,8 +9,8 @@ export default defineBlock({
   palette: 'action',
   shape: 'command',
   slots: { event: BROADCAST_NAME_SLOT, action: ACTION_NAME_SLOT },
-  // v3's "on event do action": from now on each broadcast of the event runs the action as this
-  // stack's turtle. A new listen for the same event on the same stack replaces the old one, as in v3.
+  // From now on each broadcast of the event runs the action as this
+  // stack's turtle. A new listen for the same event on the same stack replaces the old one.
   run(ctx, { event, action }) {
     findAction(ctx, action);
     const home = ctx.thread.home;
