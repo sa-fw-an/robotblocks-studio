@@ -203,3 +203,14 @@ test.each(fullyPlayable)(
     if (!hasMoves) expect(run.drawingCount).toBe(0);
   },
 );
+
+// They dress a turtle that never moves in a picture, so the turtle must be there from Play on.
+test.each([
+  ['coin-flip.json', ['turtle.b7']],
+  ['old-macdonald-had-a-farm.json', ['turtle.b0']],
+  ['zelda.json', ['turtle.b0', 'turtle.b29']],
+])("%s shows each start stack's turtle as Play starts", async (file, turtles) => {
+  const run = await runOnce(file);
+
+  expect(run.turtlesAtStart).toEqual(turtles);
+});
