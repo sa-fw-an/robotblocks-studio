@@ -44,3 +44,12 @@ test('listen runs its action as the turtle of the stack that listened, as v3 doe
   expect(result.errors).toEqual([]);
   expect(printedLines(result.messages)).toEqual(['100']);
 });
+
+test('a listen hears a broadcast sent at the same moment by a stack that ran first, as v3 does', async () => {
+  const base = await startTestBase(['logic', 'stage', 'turtle']);
+  openProject(base, readTestFile('projects/listen-same-time.json'));
+
+  const result = await runHeadless(base.runParts, { seed: 1 });
+
+  expect(printedLines(result.messages)).toEqual(['100']);
+});
