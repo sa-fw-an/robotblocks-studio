@@ -1,8 +1,7 @@
 # temperament plugin
 
 The Temperament tool: see and hear each step of a tuning system, with its ratio and cents, change
-music's custom temperament, and keep it as a `set-temperament` block. Rewritten from v3's
-`widgets/temperament.js`.
+music's custom temperament, and keep it as a `set-temperament` block.
 
 ## Blocks
 
@@ -18,9 +17,9 @@ tool starts with. Without one it shows equal temperament from C4.
 - Temperaments, by music's names: `equal`, `just`, `pythagorean`, `meantone` (quarter-comma),
   `equal-5`, `equal-7`, `equal-17`, `equal-19`, `equal-31`, `meantone-third`, `meantone-quarter`
   and `custom`. Just and Pythagorean are written as ratios; the tool works out equal and meantone
-  (2 to the power step over steps, or a chain of meantone fifths). v3's 1/3 and 1/4 comma meantones
+  (2 to the power step over steps, or a chain of meantone fifths). The 1/3 and 1/4 comma meantones
   (19 and 21 steps) and the custom ratios come from music's `music.tuning` service.
-- The circle, as v3's: the octave once round, 0 at the top. A tick for each semitone of equal
+- The circle: the octave once round, 0 at the top. A tick for each semitone of equal
   temperament below the octave, and a dot for each step at its cents. With a custom octave of 3/1
   (1902 cents) there are 20 ticks. The table gives each step's ratio, cents, hertz from the base pitch,
   and the nearest equal semitone with how many cents off it is.
@@ -32,7 +31,7 @@ tool starts with. Without one it shows equal temperament from C4.
 - **Edit as custom** copies the temperament shown into music's custom temperament and shows it.
 - For `custom`, each step's ratio (like `6/5` or `1.2`) and cents can be typed; the first step,
   1/1, stays. **Add step** puts a step halfway, in cents, after the picked step (or across the
-  widest gap when none is picked), as v3 does. **Remove step** takes the picked step out.
+  widest gap when none is picked). **Remove step** takes the picked step out.
 - Each of these is one edit step that sets music's `custom-temperament` project setting, so one
   undo takes it back, and an undo shows in the open tool at once. Music checks each list: 1/1
   first, each ratio higher than the last, all below the octave. A list that breaks this is not
@@ -50,18 +49,16 @@ tool starts with. Without one it shows equal temperament from C4.
   and the tool says what is wrong. The description is not kept.
 - **Save as .scl file** downloads the temperament shown as `temperament-<name>.scl`: its pitches
   above 1/1, then its octave (2/1, or the custom octave). A ratio written as a fraction stays one; any other is written in cents, to
-  6 decimals, so loading the file gives back the same ratios. Rewritten from v3's
-  `utils/tuningformats.js` (`parseSclFile`) and `_exportScl`.
-- **Equal divisions** (custom only, v3's equal edit): from one step to another, the steps between
+  6 decimals, so loading the file gives back the same ratios.
+- **Equal divisions** (custom only): from one step to another, the steps between
   are replaced by the number of divisions in equal steps of cents. The step after the last is the
   octave. From a step to itself makes a fresh equal temperament of that many steps, dividing the
-  octave the custom temperament repeats at. At most 57 divisions, as in v3. One edit step.
-- **Octave space** (custom only, v3's octave space edit): type a new ratio for the custom
+  octave the custom temperament repeats at. At most 57 divisions. One edit step.
+- **Octave space** (custom only): type a new ratio for the custom
   temperament to repeat at, like `3/1`, and press **Change octave**. Each step keeps its share of
   the octave in cents, so a step halfway up stays halfway up. The ratio must be above 1/1. One
-  edit step sets the steps and music's `custom-octave` setting. Rewritten from v3's
-  `octaveSpaceEdit`.
-- Not built from v3: its other edit modes (a ratio repeated, dragging on the circle), `.json`
+  edit step sets the steps and music's `custom-octave` setting.
+- Not built: other edit modes (a ratio repeated, dragging on the circle), `.json`
   files, and more than one custom temperament.
 
 ## Needs
