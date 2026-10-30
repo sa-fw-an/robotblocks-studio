@@ -9,7 +9,7 @@ import { tuningForBlock } from '../pitch-for-blocks';
 import { readPitch } from '../pitch-value';
 import { addToNote } from '../play-note';
 import { playerForBlock } from '../player';
-import { semitoneOfDegree, withinOctave } from '../scales';
+import { semitoneOfDegree } from '../scales';
 
 // v3 reads a number up to 12 as a degree of the key's scale, and a number from 27.5 to 4186.01 as hertz; others play 392 (v3 PitchBlocks.js).
 const HIGHEST_DEGREE = 12;
@@ -17,17 +17,12 @@ const LOWEST_HERTZ = 27.5;
 const HIGHEST_HERTZ = 4186.01;
 const HERTZ_INSTEAD = 392;
 const DEGREE_INSTEAD = 7;
-const DEGREE_OCTAVE = 4;
 
-// As in v3, the octave is 4 whatever the key, so degree 4 of G major is C4, below the tonic G4.
+// The tonic is in octave 4 and the degrees go up from it, so degree 4 of G major is C5; v3 gave C4, below the tonic.
 function pitchOfDegree(ctx: BlockCtx, number: number): PitchValue {
   const degree = (number < 1 ? DEGREE_INSTEAD : Math.round(number)) - 1;
   const tuning = tuningForBlock(ctx);
-  const notes = tuning.scale.offsets.length;
-  const octaves = Math.floor(degree / notes);
-  const step = withinOctave(semitoneOfDegree(degree - octaves * notes, tuning.scale));
-  const name = pitchFromSemitone(C4_SEMITONE + step, 'letters', tuning).name;
-  return { name, octave: DEGREE_OCTAVE + octaves };
+  return pitchFromSemitone(C4_SEMITONE + semitoneOfDegree(degree, tuning.scale), 'letters', tuning);
 }
 
 function hertzOfNumber(number: number): number {
