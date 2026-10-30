@@ -23,7 +23,7 @@ export default definePlugin({
       icon: 'slider',
       view: SliderView,
       minWidth: 320,
-      minHeight: 360,
+      minHeight: 540,
     },
   ],
 });
