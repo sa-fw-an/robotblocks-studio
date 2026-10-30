@@ -91,3 +91,32 @@ test('a timbre block names its instrument as the instrument slot reads typed tex
   expect(named?.instrument).toBe('timbre.my-bell');
   expect(named?.design.synth).toEqual({ kind: 'fm', modulationIndex: 5 });
 });
+
+test('effect blocks inside a timbre add their effects to every note, in order', () => {
+  const design = readDesign([
+    { name: 'music.distortion', slots: { amount: 30 } },
+    { name: 'music.tremolo', slots: { rate: 8, depth: 40 } },
+    { name: 'music.chorus', slots: { rate: 2, delay: 4, depth: 70 } },
+    { name: 'music.phaser', slots: { rate: 5, octaves: 3, base: 100 } },
+  ]);
+
+  expect(design.effects).toEqual([
+    { kind: 'distortion', amount: 30 },
+    { kind: 'tremolo', rateHz: 8, depth: 40 },
+    { kind: 'chorus', rateHz: 2, delayMs: 4, depth: 70 },
+    { kind: 'phaser', rateHz: 5, octaves: 3, baseHz: 100 },
+  ]);
+});
+
+test('a vibrato block gives the timbre a vibrato, its rate 1/16 wobbling 16 times a second as in v3', () => {
+  const design = readDesign([{ name: 'music.vibrato', slots: { intensity: 10, rate: '1/16' } }]);
+
+  expect(design.vibrato).toEqual({ depth: 10, rateHz: 16 });
+});
+
+test('an effect slot with no saved value reads as the value the Effects tab starts it at', () => {
+  const design = readDesign([{ name: 'music.chorus' }, { name: 'music.vibrato' }]);
+
+  expect(design.effects).toEqual([{ kind: 'chorus', rateHz: 2, delayMs: 4, depth: 70 }]);
+  expect(design.vibrato).toEqual({ depth: 5, rateHz: 16 });
+});

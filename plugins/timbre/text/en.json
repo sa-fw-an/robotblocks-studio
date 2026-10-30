@@ -92,6 +92,24 @@
       "duo": "Duo synth"
     },
     "envelope": "Envelope",
+    "effects": "Effects",
+    "pickEffect": "Pick an effect to add it to the timbre.",
+    "effectKinds": {
+      "tremolo": "Tremolo",
+      "vibrato": "Vibrato",
+      "chorus": "Chorus",
+      "phaser": "Phaser",
+      "distortion": "Distortion"
+    },
+    "effectSettings": {
+      "rate": "rate",
+      "depth": "depth",
+      "intensity": "intensity",
+      "delay": "delay (ms)",
+      "octaves": "octaves",
+      "base": "base frequency",
+      "amount": "distortion amount"
+    },
     "filters": "Filters",
     "addFilter": "Add a filter",
     "partials": "Partials",

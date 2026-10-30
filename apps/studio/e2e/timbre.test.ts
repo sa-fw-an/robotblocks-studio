@@ -42,6 +42,13 @@ async function openBellTimbre(page: Page): Promise<Locator> {
   return tool;
 }
 
+// Presses the tool's Play and checks the preview is clearly heard.
+async function expectPlayHeard(page: Page, tool: Locator): Promise<void> {
+  await tool.getByRole('button', { name: 'Play', exact: true }).click();
+  const loudness = await listen(page, LISTEN_MS);
+  expect(loudness.allDecibels).toBeGreaterThan(PLAYING_DECIBELS);
+}
+
 test('the Timbre tool builds a timbre, one undo takes a change back, and Play plays it', async ({
   page,
 }) => {
@@ -58,9 +65,20 @@ test('the Timbre tool builds a timbre, one undo takes a change back, and Play pl
   await expect(block(page, /^filter/)).toHaveCount(0);
   await expect(block(page, /^AM synth/)).toBeVisible();
 
-  await tool.getByRole('button', { name: 'Play', exact: true }).click();
-  const loudness = await listen(page, LISTEN_MS);
-  expect(loudness.allDecibels).toBeGreaterThan(PLAYING_DECIBELS);
+  await expectPlayHeard(page, tool);
+});
+
+test('the Effects part adds an effect block inside the timbre, and Play plays through it', async ({
+  page,
+}) => {
+  await tapSoundOutput(page);
+  const tool = await openBellTimbre(page);
+
+  await tool.getByRole('radio', { name: 'Tremolo' }).check();
+  await expect(block(page, /^tremolo/)).toBeVisible();
+  await expect(tool.getByRole('slider', { name: 'depth' })).toHaveValue('50');
+
+  await expectPlayHeard(page, tool);
 });
 
 test("the Timbre tool's dropdowns show the arrow every tool window shares", async ({ page }) => {

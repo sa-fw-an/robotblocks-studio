@@ -92,6 +92,24 @@
       "duo": "Sintetizador dúo"
     },
     "envelope": "Envolvente",
+    "effects": "Efectos",
+    "pickEffect": "Elige un efecto para añadirlo al timbre.",
+    "effectKinds": {
+      "tremolo": "Trémolo",
+      "vibrato": "Vibrato",
+      "chorus": "Coro",
+      "phaser": "Phaser",
+      "distortion": "Distorsión"
+    },
+    "effectSettings": {
+      "rate": "velocidad",
+      "depth": "profundidad",
+      "intensity": "intensidad",
+      "delay": "retardo (ms)",
+      "octaves": "octavas",
+      "base": "frecuencia base",
+      "amount": "cantidad de distorsión"
+    },
     "filters": "Filtros",
     "addFilter": "Añadir un filtro",
     "partials": "Parciales",

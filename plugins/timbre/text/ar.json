@@ -92,6 +92,24 @@
       "duo": "مُركِّب ثنائي"
     },
     "envelope": "الغلاف",
+    "effects": "المؤثرات",
+    "pickEffect": "اختر مؤثرًا لإضافته إلى الطابع الصوتي.",
+    "effectKinds": {
+      "tremolo": "ترعيد",
+      "vibrato": "اهتزاز",
+      "chorus": "جوقة",
+      "phaser": "مُطوِّر الطور",
+      "distortion": "تشويه"
+    },
+    "effectSettings": {
+      "rate": "السرعة",
+      "depth": "العمق",
+      "intensity": "الشدة",
+      "delay": "التأخير (مللي ثانية)",
+      "octaves": "الأوكتافات",
+      "base": "التردد الأساسي",
+      "amount": "مقدار التشويه"
+    },
     "filters": "الفلاتر",
     "addFilter": "أضف فلترًا",
     "partials": "التوافقيات",
