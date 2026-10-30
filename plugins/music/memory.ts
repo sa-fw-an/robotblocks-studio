@@ -83,6 +83,9 @@ export type Swing = { amount: Fraction; value: Fraction; isSecond: boolean };
 /** The temperament a thread chose with `set-temperament`, and its base pitch (07 §8). */
 export type TemperamentChoice = { name: string; base: PitchValue };
 
+/** A mode made by `define-mode`: the steps above the tonic of each note, and how many steps make the octave it was made in. */
+export type DefinedMode = { offsets: number[]; stepsPerOctave: number };
+
 /** An `invert` around a pitch, in semitones from C0: even, odd (around the half step above) or by scale steps. */
 export type Inversion = { center: number; style: 'even' | 'odd' | 'scalar' };
 
@@ -162,9 +165,9 @@ export type MusicThreadMemory = {
   temperament: TemperamentChoice | null;
   // The semitone (from C0) that pitch number 0 names: C4 until `set-pitch-number-offset`.
   pitchNumberZero: number;
-  // Modes made by `define-mode`, by name: semitones above the tonic of each note.
-  modes: Record<string, number[]>;
-  // While `define-mode` runs its mouth, the pitches inside are collected here instead of played.
+  // Modes made by `define-mode`, by name.
+  modes: Record<string, DefinedMode>;
+  // While `define-mode` runs its mouth, the pitch numbers of the pitches inside are collected here instead of played.
   definingMode: number[] | null;
   // Octaves added to every pitch from `set-octave` on, after its other changes.
   octaveShift: number;

@@ -1,5 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
-import { addPitchFromBlock, solfegePitch, tuningForBlock } from '../pitch-for-blocks';
+import { addPitchFromBlock, tuningForBlock } from '../pitch-for-blocks';
+import { pitchAtPlace } from '../scale-places';
 import { semitoneOfDegree } from '../scales';
 
 export default defineBlock({
@@ -18,10 +19,11 @@ export default defineBlock({
   },
   belongsInside: ['music.note'],
   // Degree 1 is the key's tonic in that octave, so degree 5 in C major, octave 4, is sol 4.
+  // Named in solfège, so every user's trace is the same.
   *run(ctx, { degree, octave }) {
     const tuning = tuningForBlock(ctx);
     const notesInScale = tuning.scale.offsets.length;
-    const semitone = semitoneOfDegree(octave * notesInScale + degree - 1, tuning.scale);
-    yield* addPitchFromBlock(ctx, solfegePitch(semitone, tuning));
+    const place = semitoneOfDegree(octave * notesInScale + degree - 1, tuning.scale);
+    yield* addPitchFromBlock(ctx, pitchAtPlace(place, 'solfege', tuning));
   },
 });

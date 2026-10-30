@@ -32,6 +32,11 @@ export function withinOctave(semitones: number): number {
   return ((semitones % SEMITONES_PER_OCTAVE) + SEMITONES_PER_OCTAVE) % SEMITONES_PER_OCTAVE;
 }
 
+/** Keeps a count of steps inside one octave of so many steps, 0 to one less, for negative numbers too. */
+export function withinSteps(steps: number, stepsPerOctave: number): number {
+  return ((steps % stepsPerOctave) + stepsPerOctave) % stepsPerOctave;
+}
+
 /** Semitones from C up to the key's tonic, 0 to 11. */
 export function tonicStep(key: Key): number {
   const name = readPitchName(key.tonic);
@@ -39,18 +44,28 @@ export function tonicStep(key: Key): number {
   return withinOctave((NAME_STEPS[LETTERS.indexOf(name.base)] ?? 0) + name.accidental);
 }
 
-/** A key's tonic and the semitones above it of each note of its scale. */
-export type Scale = { tonic: number; offsets: readonly number[] };
+// A mode made by `define-mode` in a temperament like `equal-19` counts its steps, and the walks here count them too.
+/** A key's tonic and the semitones above it of each note of its scale, or steps when the octave has other than 12. */
+export type Scale = { tonic: number; offsets: readonly number[]; stepsPerOctave?: number };
+
+/** The steps in the scale's octave when they are not the 12 semitones, like 19 for a mode made in `equal-19`. */
+export function edoStepsOfScale(scale: Scale): number | undefined {
+  return scale.stepsPerOctave === SEMITONES_PER_OCTAVE ? undefined : scale.stepsPerOctave;
+}
+
+function stepsPerOctaveOf(scale: Scale): number {
+  return scale.stepsPerOctave ?? SEMITONES_PER_OCTAVE;
+}
 
 /** The semitone (from C0) of a scale note, counted from the tonic in octave 0, so 0 is the tonic and 7 is it one octave up in a 7-note scale. */
 export function semitoneOfDegree(degree: number, scale: Scale): number {
   const octave = Math.floor(degree / scale.offsets.length);
   const offset = scale.offsets[degree - octave * scale.offsets.length] ?? 0;
-  return scale.tonic + octave * SEMITONES_PER_OCTAVE + offset;
+  return scale.tonic + octave * stepsPerOctaveOf(scale) + offset;
 }
 
 function isInScale(semitone: number, scale: Scale): boolean {
-  return scale.offsets.includes(withinOctave(semitone - scale.tonic));
+  return scale.offsets.includes(withinSteps(semitone - scale.tonic, stepsPerOctaveOf(scale)));
 }
 
 // A move from a pitch outside the scale to the scale note next to it counts as one step.
