@@ -204,6 +204,7 @@
 }
 
 .rbs-preset-form input:not([type='file']) {
+  box-sizing: border-box;
   width: 100%;
   min-height: var(--rbs-touch);
   padding: 0 0.75rem;

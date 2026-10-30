@@ -17,6 +17,8 @@ const SIDEWAYS = { name: 'sideways', width: 844, height: 390 };
 const PAGE_TOP_MOST_PX = 160;
 // Sideways, the bottom bar is one 44 px touch target and its top line.
 const SHORT_BAR_MOST_PX = 46;
+// The side padding of a dialog that fills a phone's screen.
+const DIALOG_GUTTER_PX = 16;
 // The dialogs Settings › Project opens; each fills a phone's screen (09 §4).
 const PROJECT_DIALOGS = [
   { action: 'Examples…', title: 'Examples' },
@@ -50,6 +52,16 @@ async function expectFillsScreen(page: Page, title: string): Promise<void> {
   await expect(dialog).toBeVisible();
   // It rises into place first, so the check waits for the rise to end.
   await expect.poll(() => roundedBox(dialog)).toEqual({ x: 0, y: 0, ...page.viewportSize() });
+}
+
+// A dialog's text boxes keep its side gutter, so none runs to the screen's edge.
+async function expectTextBoxesInsideGutter(page: Page, title: string): Promise<void> {
+  const dialog = page.getByRole('dialog', { name: title, exact: true });
+  const screenWidth = page.viewportSize()?.width ?? 0;
+  for (const textBox of await dialog.getByRole('textbox').all()) {
+    const box = await roundedBox(textBox);
+    expect(box.x + box.width).toBeLessThanOrEqual(screenWidth - DIALOG_GUTTER_PX);
+  }
 }
 
 for (const phone of [...PHONES, SIDEWAYS]) {
@@ -109,6 +121,8 @@ for (const phone of [...PHONES, SIDEWAYS]) {
         await page.getByRole('button', { name: action }).click();
         await expectFillsScreen(page, title);
         expect(await sidewaysOverflow(page)).toBe(0);
+        expect(await controlsOffScreen(page)).toEqual([]);
+        await expectTextBoxesInsideGutter(page, title);
         await page.keyboard.press('Escape');
       }
     });
