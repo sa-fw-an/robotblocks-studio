@@ -16,7 +16,8 @@ type AddRowBarProps = {
   words: (key: string) => string;
   hasDrums: boolean;
   hasTurtle: boolean;
-  onChange: (grid: Grid, selection: Selection) => void;
+  // The new row is also written into the tool block's mouth, as an edit step with this label.
+  onChange: (grid: Grid, label: string, selection: Selection) => void;
 };
 
 type AddButton = { key: string; row: GridRow };
@@ -41,7 +42,7 @@ export function AddRowBar(props: AddRowBarProps): ReactNode {
           type="button"
           onClick={() => {
             const added = addRow(props.grid, button.row);
-            props.onChange(added.grid, { kind: 'row', index: added.rowIndex });
+            props.onChange(added.grid, 'addRow', { kind: 'row', index: added.rowIndex });
           }}
         >
           {words(button.key)}

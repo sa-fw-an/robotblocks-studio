@@ -59,7 +59,8 @@ function readDrawing(block: ProjectBlock): GridRow | undefined {
   return { kind: 'drawing', command, values };
 }
 
-function readRow(block: ProjectBlock, plugins: OptionalPlugins): GridRow | undefined {
+/** The row a block in the tool block's mouth makes, or undefined when it makes none, like a rhythm or a plugged pitch. */
+export function readRow(block: ProjectBlock, plugins: OptionalPlugins): GridRow | undefined {
   const { pitch, hz, drum } = block.slots ?? {};
   if (block.name === 'music.pitch') return readPitch(pitch);
   if (block.name === 'music.hertz' && typeof hz === 'number') return { kind: 'hertz', hertz: hz };
