@@ -8,5 +8,5 @@ export default {
   description: 'music.description',
   icon: 'quaver',
   needs: ['sound'],
-  optionalNeeds: ['stage'],
+  optionalNeeds: ['stage', 'logic'],
 } satisfies PluginInfo;
