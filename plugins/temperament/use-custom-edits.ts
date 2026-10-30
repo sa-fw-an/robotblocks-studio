@@ -1,7 +1,15 @@
 import { useState } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { MusicTuningService } from '../music/services';
-import { withCents, withRatio, withStepAdded, withoutStep, writeRatio } from './custom-ratios';
+import {
+  withCents,
+  withEqualDivisions,
+  withRatio,
+  withStepAdded,
+  withoutStep,
+  writeRatio,
+} from './custom-ratios';
+import type { EqualDivision } from './custom-ratios';
 import type { TemperamentStep } from './temperament-steps';
 
 type EditsSetup = {
@@ -52,6 +60,10 @@ export function useCustomEdits({ api, steps, pickedStep, pick }: EditsSetup) {
     },
     removeStep: (step: number) => {
       if (save(withoutStep(ratios, step), 'removeStep')) pick(undefined);
+    },
+    divideEqually: (division: EqualDivision) => {
+      const cents = steps.map((step) => step.cents);
+      if (save(withEqualDivisions(ratios, cents, division), 'divideEqually')) pick(undefined);
     },
     loadRatios: (loaded: readonly string[]) => save(loaded, 'loadScala'),
   };

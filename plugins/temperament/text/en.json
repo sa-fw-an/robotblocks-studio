@@ -48,10 +48,16 @@
     "changeStep": "Change a step of the custom temperament",
     "addStep": "Add a step to the custom temperament",
     "removeStep": "Remove a step from the custom temperament",
+    "divideEqually": "Divide the custom temperament into equal steps",
     "loadScala": "Load a .scl file into the custom temperament"
   },
   "loadScala": "Load a .scl file",
   "saveScala": "Save as .scl file",
+  "equalDivision": "Equal divisions",
+  "fromStep": "From step",
+  "toStep": "to step",
+  "divisions": "Divisions",
+  "divide": "Divide",
   "scalaProblems": {
     "empty": "That .scl file is empty: it has no description or count of pitches.",
     "badCount": "That .scl file has no count of pitches, from 1 to 500, after its description.",
