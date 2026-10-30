@@ -16,6 +16,11 @@ async function openPitchTools(page: Page): Promise<void> {
     .getByRole('alertdialog', { name: 'Turn on plugins?' })
     .getByRole('button', { name: 'Turn on' })
     .click();
+  // The tools' plugins are on once their blocks are no longer placeholders.
+  await expect(workspace(page).locator('[data-block="s1"]')).toHaveAttribute(
+    'aria-label',
+    /^pitch staircase/,
+  );
 }
 
 // Clicks a tool block to open its tool.
