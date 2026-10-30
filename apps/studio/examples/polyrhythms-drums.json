@@ -23,7 +23,7 @@
     { "top": "b46", "x": 533, "y": 102 }
   ],
   "blocks": {
-    "b78": { "name": "music.on-every-beat", "slots": { "action": "l-action" }, "next": "b56" },
+    "b78": { "name": "music.on-every-note", "slots": { "action": "l-action" }, "next": "b56" },
     "b56": { "name": "turtle.pen-up", "next": "b58" },
     "b58": { "name": "turtle.set-xy", "slots": { "x": -200, "y": 0 }, "next": "b57" },
     "b57": { "name": "turtle.pen-down", "next": "b28" },
@@ -54,7 +54,7 @@
     "b72": { "name": "turtle.set-hue", "slots": { "hue": { "block": "b73" } } },
     "b6": { "name": "logic.repeat", "slots": { "times": 6 }, "inside": { "do": "b4" } },
     "b0": { "name": "logic.start", "inside": { "do": "b78" } },
-    "b80": { "name": "music.on-every-beat", "slots": { "action": "r-action" }, "next": "b61" },
+    "b80": { "name": "music.on-every-note", "slots": { "action": "r-action" }, "next": "b61" },
     "b61": { "name": "turtle.pen-up", "next": "b62" },
     "b62": { "name": "turtle.set-xy", "slots": { "x": 200, "y": 0 }, "next": "b65" },
     "b65": { "name": "turtle.pen-down", "next": "b1" },

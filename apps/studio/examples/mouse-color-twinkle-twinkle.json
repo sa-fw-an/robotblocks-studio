@@ -27,7 +27,7 @@
   ],
   "blocks": {
     "b158": { "name": "turtle.set-pen-size", "slots": { "size": 25 }, "next": "b144" },
-    "b144": { "name": "music.on-every-beat", "slots": { "action": "mousecolor" }, "next": "b141" },
+    "b144": { "name": "music.on-every-note", "slots": { "action": "mousecolor" }, "next": "b141" },
     "b135": { "name": "logic.do", "slots": { "name": "bread slice" }, "next": "b140" },
     "b140": { "name": "logic.do", "slots": { "name": "P+J" }, "next": "b136" },
     "b136": { "name": "logic.do", "slots": { "name": "bread slice" } },

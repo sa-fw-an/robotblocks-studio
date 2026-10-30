@@ -33,7 +33,7 @@
     "b297": { "name": "turtle.set-pen-size", "slots": { "size": 15 }, "next": "b307" },
     "b307": { "name": "turtle.set-heading", "slots": { "degrees": 90 }, "next": "b305" },
     "b305": { "name": "music.show-staff", "slots": { "staff": "grand" }, "next": "b287" },
-    "b287": { "name": "music.on-every-beat", "slots": { "action": "action" }, "next": "b296" },
+    "b287": { "name": "music.on-every-note", "slots": { "action": "action" }, "next": "b296" },
     "b296": { "name": "turtle.pen-up", "next": "b302" },
     "b302": { "name": "turtle.set-xy", "slots": { "x": -400, "y": 0 }, "next": "b1" },
     "b285": { "name": "logic.do", "slots": { "name": "measures 1-4" }, "next": "b286" },
