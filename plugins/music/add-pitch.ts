@@ -4,6 +4,7 @@ import { pitchFromSemitone, semitoneFromHertz, semitoneOf } from './pitch-hertz'
 import type { Tuning } from './pitch-hertz';
 import { pitchToText } from './pitch-names';
 import type { PitchValue } from './pitch-names';
+import { pitchNumberOf } from './pitch-numbers';
 import {
   alterPitch,
   chordPitch,
@@ -151,7 +152,7 @@ export function addPitch(
   const changed = changePitch(thread, pitch, tuning);
   const semitone = semitoneOf(changed, tuning);
   if (thread.definingMode !== null && semitone !== undefined) {
-    thread.definingMode.push(semitone);
+    thread.definingMode.push(pitchNumberOf(changed, thread, tuning));
     return;
   }
   note.firstPitch ??= changed;

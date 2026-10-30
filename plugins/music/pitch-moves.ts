@@ -11,6 +11,7 @@ import {
   writePitchName,
 } from './pitch-names';
 import type { PitchValue } from './pitch-names';
+import { pitchAtPlace, placeOnScale } from './scale-places';
 import { intervalInScale, scaleStepsBetween, SEMITONES_PER_OCTAVE, stepAlongScale } from './scales';
 
 const MOST_ACCIDENTALS = 2;
@@ -22,16 +23,16 @@ function styleOf(pitch: PitchValue): 'solfege' | 'letters' {
 
 /** Moves a pitch by steps of the key's scale, as `step-pitch` and `scalar-transpose` do: one step up from `sol` is `la`. */
 export function stepPitch(pitch: PitchValue, steps: number, tuning: Tuning): PitchValue {
-  const semitone = semitoneOf(pitch, tuning);
-  if (semitone === undefined) return pitch;
-  return pitchFromSemitone(stepAlongScale(semitone, tuning.scale, steps), styleOf(pitch), tuning);
+  const place = placeOnScale(pitch, tuning);
+  if (place === undefined) return pitch;
+  return pitchAtPlace(stepAlongScale(place, tuning.scale, steps), styleOf(pitch), tuning);
 }
 
 /** The pitch an interval of scale steps away, as `scalar-interval` and the scalar chords add: a fifth above `do` is `sol`. */
 export function intervalPitch(pitch: PitchValue, steps: number, tuning: Tuning): PitchValue {
-  const semitone = semitoneOf(pitch, tuning);
-  if (semitone === undefined) return pitch;
-  return pitchFromSemitone(intervalInScale(semitone, tuning.scale, steps), styleOf(pitch), tuning);
+  const place = placeOnScale(pitch, tuning);
+  if (place === undefined) return pitch;
+  return pitchAtPlace(intervalInScale(place, tuning.scale, steps), styleOf(pitch), tuning);
 }
 
 /** Moves a pitch by semitones and spells it to suit the key, as `transpose` does: 2 up from `sol` is `la`. */

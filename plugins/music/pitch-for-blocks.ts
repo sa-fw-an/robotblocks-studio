@@ -29,11 +29,6 @@ export function* addPitchFromBlock(ctx: BlockCtx, pitch: PitchValue): MayPause<v
   });
 }
 
-/** Names a semitone count in solfège, as the scale-degree blocks do, so every user's trace is the same. */
-export function solfegePitch(semitone: number, tuning: Tuning): PitchValue {
-  return pitchFromSemitone(semitone, 'solfege', tuning);
-}
-
 // A key with no sharps or flats, and its scale, so a pitch number is spelled the same in every key.
 const NATURAL_KEY = { tonic: 'C', mode: 'major' };
 const NATURAL_SCALE = { tonic: 0, offsets: modeOffsets('major') };
