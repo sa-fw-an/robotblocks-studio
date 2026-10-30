@@ -1,5 +1,7 @@
 import type { BlockCtx, MayPause, Value } from '@rbs/plugin-api';
 import { addPitch } from './add-pitch';
+import { edoPitchOfNumber } from './pitch-numbers';
+import { edoStepsPerOctave } from './edo-steps';
 import musicMemory from './memory';
 import { modeOffsets } from './modes';
 import type { MusicThreadMemory } from './memory';
@@ -38,8 +40,12 @@ const NATURAL_SCALE = { tonic: 0, offsets: modeOffsets('major') };
 
 /** The pitch a pitch number names: semitones from C4, or from the pitch `set-pitch-number-offset` chose. Spelled with flats in every key. */
 export function pitchOfNumber(ctx: BlockCtx, pitchNumber: number): PitchValue {
-  const semitone = ctx.memory(musicMemory).pitchNumberZero + pitchNumber;
+  const thread = ctx.memory(musicMemory);
+  const semitone = thread.pitchNumberZero + pitchNumber;
   const tuning = tuningForBlock(ctx);
+  const stepsPerOctave = edoStepsPerOctave(tuning.temperament);
+  if (stepsPerOctave !== undefined)
+    return edoPitchOfNumber(pitchNumber, thread, tuning, stepsPerOctave);
   // Movable do needs the real key to name the pitch, so there the key still decides.
   const spelling = tuning.isMovableDo
     ? tuning
