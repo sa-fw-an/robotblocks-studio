@@ -19,6 +19,7 @@ import returnBlock from './blocks/return';
 import whenIReceiveBlock from './blocks/when-i-receive';
 import broadcastBlock from './blocks/broadcast';
 import broadcastAndWaitBlock from './blocks/broadcast-and-wait';
+import listenBlock from './blocks/listen';
 import setBlock from './blocks/set';
 import getBlock from './blocks/get';
 import changeByBlock from './blocks/change-by';
@@ -84,6 +85,7 @@ export default definePlugin({
     whenIReceiveBlock,
     broadcastBlock,
     broadcastAndWaitBlock,
+    listenBlock,
     setBlock,
     getBlock,
     changeByBlock,

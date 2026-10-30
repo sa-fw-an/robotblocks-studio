@@ -8,4 +8,5 @@ export default {
   description: 'logic.description',
   icon: 'loop',
   needs: [],
+  optionalNeeds: ['music'],
 } satisfies PluginInfo;

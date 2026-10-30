@@ -72,6 +72,7 @@ function startHelperOrThread(
     time: Math.max(options.at ?? thread.time, thread.time),
     starter: thread,
     helperOwner: options.helper === true ? thread.info.id : undefined,
+    home: options.home,
   });
   return started.info.id;
 }

@@ -151,6 +151,12 @@ export function findHelperStarts(
   return starts.toSorted((first, second) => first.time - second.time);
 }
 
+// v3 gives on-every-beat a companion turtle that reads its owner's notes (v3 turtles.companionTurtle).
+function startBeatHelper(ctx: BlockCtx, stack: BlockId): void {
+  const helper = ctx.startThread(stack, { helper: true });
+  ctx.sharedMemory(musicMemory).beatHelperOwners[String(helper)] = ctx.thread.id;
+}
+
 /** Waits to the end of a note, starting each action at its exact time on the way (06 §5.2). */
 export function* waitThroughNote(
   ctx: BlockCtx,
@@ -160,7 +166,7 @@ export function* waitThroughNote(
     yield* ctx.waitUntil(start.time);
     // v3 queues these actions on the note's own turtle, so they read and change this thread (v3 MeterActions.js).
     if (start.isInThread) yield* ctx.runStack(start.stack);
-    else ctx.startThread(start.stack, { helper: true });
+    else startBeatHelper(ctx, start.stack);
   }
   yield* ctx.waitUntil(note.end);
 }

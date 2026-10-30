@@ -12,6 +12,7 @@ export type ThreadStart = {
   time: number;
   starter?: Thread;
   helperOwner?: ThreadId;
+  home?: BlockId;
 };
 
 function makeThreadMemory(
@@ -33,10 +34,12 @@ function makeThreadMemory(
   return memories;
 }
 
-// A stack runs as at most one thread; a helper counts per owner (06 §4.1, §5.2).
+// A stack runs as at most one thread for each home; a helper counts per owner (06 §4.1, §5.2).
 function findRunningThread(state: EngineState, start: ThreadStart): Thread | undefined {
+  const home = start.home ?? start.top;
   for (const thread of state.threads.values()) {
-    if (thread.info.stack === start.top && thread.helperOwner === start.helperOwner) return thread;
+    const isSameRun = thread.info.stack === start.top && thread.info.home === home;
+    if (isSameRun && thread.helperOwner === start.helperOwner) return thread;
   }
   return undefined;
 }
@@ -54,6 +57,7 @@ export function startThread(state: EngineState, start: ThreadStart): Thread {
     id: state.nextThreadId++,
     name: readThreadName(state, start.top),
     stack: start.top,
+    home: start.home ?? start.top,
   };
   const thread: Thread = {
     info,
@@ -69,6 +73,7 @@ export function startThread(state: EngineState, start: ThreadStart): Thread {
     blocksSinceWait: start.starter?.blocksSinceWait ?? 0,
     activeBlocks: [],
     calledFrom: [],
+    backwardDepth: 0,
   };
   state.threads.set(info.id, thread);
   sendRunMessage(state, 'run.threadStarted', { stack: info.stack, name: info.name }, { thread });

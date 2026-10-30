@@ -82,6 +82,15 @@ const blocks = [
     },
   }),
   defineBlock({
+    name: 'backward',
+    palette: 'test',
+    shape: 'holder',
+    mouths: ['do'],
+    *run(ctx) {
+      return yield* ctx.runMouth('do', { reverse: true });
+    },
+  }),
+  defineBlock({
     name: 'forever',
     palette: 'test',
     shape: 'end',
@@ -160,6 +169,23 @@ const blocks = [
     slots: { top: { type: 'text', default: '' } },
     run(ctx, { top }) {
       ctx.send('test.said', ctx.startThread(top));
+    },
+  }),
+  defineBlock({
+    name: 'startFor',
+    palette: 'test',
+    shape: 'command',
+    slots: { top: { type: 'text', default: '' }, home: { type: 'text', default: '' } },
+    run(ctx, { top, home }) {
+      ctx.startThread(top, { home });
+    },
+  }),
+  defineBlock({
+    name: 'sayHome',
+    palette: 'test',
+    shape: 'command',
+    run(ctx) {
+      ctx.send('test.said', ctx.thread.home);
     },
   }),
   defineBlock({

@@ -79,8 +79,8 @@ export function literalAt(conversion: Conversion, dock: number | null): string |
   return asText(readLiteral(block.name, block.value));
 }
 
-/** A new stack for v3's listen block: this Start block, with a `do` of the action inside, where v3 placed the listen. */
-export function addEventStack(
+// A new stack for v3's listen block: this Start block, with a `do` of the action inside, where v3 placed the listen.
+function addEventStack(
   conversion: Conversion,
   listen: V3Block,
   start: { name: string; slots: Record<string, Plain> },

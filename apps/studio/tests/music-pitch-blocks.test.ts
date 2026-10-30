@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
-import { block, withPlug } from './music-rhythm-project';
+import { block, printOf, withPlug } from './music-rhythm-project';
 import type { TestBlock } from './music-rhythm-project';
-import { notesPlayed, runStacks } from './music-rhythm-timing';
+import { notesPlayed, printedTexts, runStacks } from './music-rhythm-timing';
 
 // 33 ÷ 5 is 6.6 and 3 ÷ 2 is 1.5: plugged in, they show how v3 rounds and floors.
 function divided(top: number, bottom: number): TestBlock {
@@ -29,4 +29,21 @@ test('set octave floors a plugged fraction, as v3 register does: 1.5 is one octa
   ]);
 
   expect(notesPlayed(messages)).toMatchObject([{ pitches: ['sol 5'] }]);
+});
+
+test('print shows a pitch as v3 does, like F♯4, and plus joins it the same way', async () => {
+  const joined = withPlug(
+    block('logic.plus', { right: ' and' }),
+    'left',
+    block('music.current-pitch'),
+  );
+  const { messages } = await runStacks([
+    [
+      noteWith(block('music.pitch', { pitch: { name: 'fa#', octave: 4 } })),
+      printOf('music.current-pitch'),
+      withPlug(block('logic.print'), 'value', joined),
+    ],
+  ]);
+
+  expect(printedTexts(messages)).toEqual(['F♯4', 'F♯4 and']);
 });

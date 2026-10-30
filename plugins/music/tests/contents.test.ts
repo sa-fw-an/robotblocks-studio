@@ -159,6 +159,6 @@ test('the Status tool shows each thread’s tempo, meter, key, instrument, volum
   expect(threadFields).toEqual(expect.arrayContaining([...(memory.showInStatus ?? [])]));
 });
 
-test('shared memory starts with no master tempo changes and full master volume, as the sound plugin does on Play', () => {
-  expect(memory.shared).toEqual({ masterTempo: [], masterVolume: 100 });
+test('shared memory starts with no master tempo changes, full master volume and no beat helpers', () => {
+  expect(memory.shared).toEqual({ masterTempo: [], masterVolume: 100, beatHelperOwners: {} });
 });

@@ -13,7 +13,7 @@ import setKey from '../blocks/set-key';
 import sharp from '../blocks/sharp';
 import stepPitch from '../blocks/step-pitch';
 import transpose from '../blocks/transpose';
-import { FakeFailure, makeFakeWorld, mouthOf, runBlock } from './fake-world';
+import { FakeFailure, makeFakeWorld, mouthOf, runBlock, runInside } from './fake-world';
 
 const SOL_4 = { name: 'sol', octave: 4 };
 const QUARTER_SECONDS = 2 / 3; // a 1/4 note at the default 90 beats per minute
@@ -298,6 +298,24 @@ test('current pitch is the last pitch played, and sol 4 before any', () => {
   expect(runBlock(currentPitch, world)).toEqual({ name: 'E', octave: 5 });
 });
 
+test('inside a note, after a pitch, current pitch is that note pitch, as v3 drawing in a note sees it', () => {
+  let seen: unknown;
+  const world = makeFakeWorld({
+    mouths: [
+      function* (ctx) {
+        yield* runInside(stepPitch, ctx, { steps: 1 });
+        seen = yield* runInside(currentPitch, ctx);
+        return undefined;
+      },
+    ],
+  });
+  runBlock(pitch, world, { pitch: 'C4' });
+
+  runBlock(note, world, { value: '1/4' });
+
+  expect(seen).toEqual({ name: 'D', octave: 4 });
+});
+
 test('pitch as gives a letter, a solfège name, hertz or a pitch number', () => {
   const world = makeFakeWorld();
 
@@ -317,6 +335,16 @@ test('pitch as gives what v3 pitch converter gives: fa♯ 4 in G major is scale 
     ['alphabet', 'letter-class', 'scale-degree', 'scalar-class', 'nth-degree'].map(as),
   ).toEqual(['F♯', 'F', '7', 7, 6]);
   expect(['pitch-class', 'staff-y', 'pitch-to-shade'].map(as)).toEqual([6, 37.5, 50]);
+});
+
+test('pitch as alphabet keeps a named pitch spelling, as v3 does: number to pitch 6 gives G♭', () => {
+  const world = makeFakeWorld();
+  runBlock(setKey, world, { key: 'B', mode: 'major' });
+
+  expect(runBlock(pitchAs, world, { pitch: { name: 'sol♭', octave: 4 }, as: 'alphabet' })).toBe(
+    'G♭',
+  );
+  expect(runBlock(pitchAs, world, { pitch: 'Bb4', as: 'alphabet' })).toBe('B♭');
 });
 
 test('scalar change in pitch counts scale steps between the last two notes, as v3 does: sol to do 5 is 3', () => {

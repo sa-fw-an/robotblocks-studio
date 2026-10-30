@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "id": "p_listensametime",
+  "title": "Listen at the same moment",
+  "created": "2026-10-30T00:00:00Z",
+  "modified": "2026-10-30T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    {
+      "name": "logic",
+      "version": 1
+    },
+    {
+      "name": "stage",
+      "version": 1
+    },
+    {
+      "name": "turtle",
+      "version": 1
+    }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    {
+      "top": "s2",
+      "x": 20,
+      "y": 20
+    },
+    {
+      "top": "s1",
+      "x": 320,
+      "y": 20
+    },
+    {
+      "top": "a1",
+      "x": 620,
+      "y": 20
+    }
+  ],
+  "blocks": {
+    "s1": {
+      "name": "logic.start",
+      "slots": {
+        "name": ""
+      },
+      "inside": {
+        "do": "s1b1"
+      }
+    },
+    "s1b1": {
+      "name": "turtle.set-xy",
+      "slots": {
+        "x": 0,
+        "y": 100
+      },
+      "next": "s1b2"
+    },
+    "s1b2": {
+      "name": "logic.listen",
+      "slots": {
+        "event": "go",
+        "action": "act"
+      }
+    },
+    "s2": {
+      "name": "logic.start",
+      "slots": {
+        "name": ""
+      },
+      "inside": {
+        "do": "s2b2"
+      }
+    },
+    "s2b2": {
+      "name": "logic.broadcast",
+      "slots": {
+        "name": "go"
+      }
+    },
+    "a1": {
+      "name": "logic.action",
+      "slots": {
+        "name": "act"
+      },
+      "inside": {
+        "do": "a1b1"
+      }
+    },
+    "a1b1": {
+      "name": "logic.print",
+      "slots": {
+        "value": {
+          "block": "a1y"
+        }
+      }
+    },
+    "a1y": {
+      "name": "turtle.y"
+    }
+  }
+}

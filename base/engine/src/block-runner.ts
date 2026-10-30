@@ -118,7 +118,10 @@ function* runStackInThread(
 ): MayPause<Signal | undefined> {
   if (run.thread.calledFrom.length >= MAX_STACK_DEPTH) throw new BlockFailure('tooDeep');
   run.thread.calledFrom.push(caller);
-  const signal = yield* runStack(run.state, run.thread, top);
+  const signal =
+    run.thread.backwardDepth > 0
+      ? yield* runStackBackward(run.state, run.thread, top)
+      : yield* runStack(run.state, run.thread, top);
   run.thread.calledFrom.pop();
   return signal;
 }
@@ -217,11 +220,37 @@ function* runMouth(
   const first = run.state.readProject().blocks[holder]?.inside?.[mouth];
   const eachTimes = options.eachTimes ?? 1;
   if (options.reverse !== true) return yield* runBlocks(run, first, eachTimes);
+  run.thread.backwardDepth += 1;
+  const signal = yield* runBlocksBackward(run, first, eachTimes);
+  run.thread.backwardDepth -= 1;
+  return signal;
+}
+
+function* runBlocksBackward(
+  run: StackRun,
+  first: BlockId | undefined,
+  eachTimes: number,
+): MayPause<Signal | undefined> {
   for (const id of listChain(run, first).reverse()) {
     const signal = yield* runOneBlockTimes(run, id, eachTimes);
     if (signal !== undefined) return signal;
   }
   return undefined;
+}
+
+function firstBlockOfStack(state: EngineState, top: BlockId): BlockId | undefined {
+  const topBlock = readBlock(state, top);
+  const isStart = state.blocks.get(topBlock.name)?.definition.shape === 'start';
+  return isStart ? topBlock.inside?.do : top;
+}
+
+// Inside a backward mouth a called stack runs last block first, as v3's retrograde does (v3 ActionBlocks.js).
+function* runStackBackward(
+  state: EngineState,
+  thread: Thread,
+  top: BlockId,
+): MayPause<Signal | undefined> {
+  return yield* runBlocksBackward({ state, thread, top }, firstBlockOfStack(state, top), 1);
 }
 
 // A Start block's blocks sit in its `do` mouth; any other stack runs from its top (06 §4.1).
@@ -230,8 +259,5 @@ export function* runStack(
   thread: Thread,
   top: BlockId,
 ): MayPause<Signal | undefined> {
-  const run = { state, thread, top };
-  const topBlock = readBlock(state, top);
-  const isStart = state.blocks.get(topBlock.name)?.definition.shape === 'start';
-  return yield* runBlocks(run, isStart ? topBlock.inside?.do : top, 1);
+  return yield* runBlocks({ state, thread, top }, firstBlockOfStack(state, top), 1);
 }

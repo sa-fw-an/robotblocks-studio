@@ -21,6 +21,18 @@ function ctxWithHeap(...values: (number | string)[]) {
   return { run, ctx };
 }
 
+test('a thread started for another home stack uses that stack heap, as v3 listen uses its turtle heap', () => {
+  const run = makeFakeRun();
+  const owner = makeFakeCtx(run, 's1');
+  const listener = {
+    ...makeFakeCtx(run, 'h1'),
+    thread: { id: 2, name: '', stack: 'h1', home: 's1' },
+  };
+  runBlock(push, owner, { value: 7 });
+
+  expect(runBlock(pop, listener)).toBe(7);
+});
+
 test('push puts values on top, and pop takes the top one off first', () => {
   const { ctx } = ctxWithHeap(1, 'do');
 
@@ -90,11 +102,12 @@ test('reverse heap turns the heap upside down', () => {
   expect(runBlock(heap, ctx)).toBe('[3,2,1]');
 });
 
-test('the heap block writes a fraction as its text, so plus can still read it', () => {
+test('the heap block writes fractions as numbers, as v3 does: 3 and 1/2 are [3,0.5]', () => {
   const { ctx } = ctxWithHeap();
-  runBlock(push, ctx, { value: makeFraction(1, 3) });
+  runBlock(push, ctx, { value: makeFraction(3, 1) });
+  runBlock(push, ctx, { value: makeFraction(1, 2) });
 
-  expect(runBlock(heap, ctx)).toBe('["1/3"]');
+  expect(runBlock(heap, ctx)).toBe('[3,0.5]');
 });
 
 test('show heap prints the whole heap', () => {

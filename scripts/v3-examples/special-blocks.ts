@@ -15,7 +15,7 @@ import { connectBlocks, makeBlock } from './program-blocks.ts';
 import type { Plain, V3Block } from './read-v3-file.ts';
 import { DATA_SPECIALS } from './data-blocks.ts';
 import { fixedText } from './fixed-text.ts';
-import { addEventStack, listenToTurtle, SENSORS_MEDIA_SPECIALS } from './sensors-media-blocks.ts';
+import { listenToTurtle, SENSORS_MEDIA_SPECIALS } from './sensors-media-blocks.ts';
 import { SOUND_FILE_SPECIALS } from './sound-file-blocks.ts';
 import { BLOCK_RULES } from './v3-block-table.ts';
 import { asText, isLiteral, readLiteral } from './v3-literals.ts';
@@ -139,30 +139,17 @@ function callWithInputs(blockName: string, hasNameDock: boolean, isValue: boolea
   };
 }
 
-// v3's "on event do action" becomes a "when I receive" stack that does the action (11 §7.1).
-// An event named after the turtle, like its name and "-click", is known in a start stack that names it.
+// v3's "on event do action" belongs to the turtle whose stack runs it, so it stays in place as
+// logic's listen, which runs the action as that turtle. A turtle's click or cursor event becomes a sensors Start.
 function listen(conversion: Conversion, block: V3Block): Made {
   const turtleEvent = listenToTurtle(conversion, block);
   if (turtleEvent !== undefined) return turtleEvent;
   const [eventDock = null, actionDock = null, nextDock = null] = docksOf(block);
-  const event = fixedText(conversion, eventDock);
+  const event = fixedText(conversion, eventDock) ?? slotValue(conversion, eventDock, '');
   const action = fixedText(conversion, actionDock);
   if (event === undefined || action === undefined) return placeholder(conversion, block, true);
-  const hasSame = Object.values(conversion.blocks).some(
-    (made) =>
-      made.name === 'logic.when-i-receive' &&
-      made.slots?.name === event &&
-      conversion.blocks[made.inside?.do ?? '']?.slots?.name === action,
-  );
-  if (!hasSame) {
-    addEventStack(
-      conversion,
-      block,
-      { name: 'logic.when-i-receive', slots: { name: event } },
-      action,
-    );
-  }
-  return { id: undefined, nextDock };
+  addBlock(conversion, ourId(block), { name: 'logic.listen', slots: { event, action } });
+  return { id: ourId(block), nextDock };
 }
 
 // v3's "pitch number" value is the current pitch as a number.

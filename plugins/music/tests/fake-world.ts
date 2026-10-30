@@ -79,7 +79,7 @@ type FakeRecord = {
 /** A fake world for one thread: its `ctx`, plus a record of what the blocks did. */
 export type FakeWorld = FakeRecord & { ctx: BlockCtx };
 
-const THREAD = { id: 1, name: 'Stack 1', stack: 's1' };
+const THREAD = { id: 1, name: 'Stack 1', stack: 's1', home: 's1' };
 
 function notInThisFake(what: string): never {
   throw new Error(`The fake ctx has no ${what}`);

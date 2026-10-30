@@ -39,6 +39,7 @@ function makeFakeMusic(happened: string[]): MusicService {
       happened.push(`volume of ${drum} is ${String(volume)}`);
     },
     readPlayed: () => notInThisFake(),
+    pitchText: () => notInThisFake(),
   };
 }
 
@@ -68,7 +69,7 @@ export function makeFakeThread(mouthSignal?: Signal): FakeThread {
     waitForThreads: notInThisFake,
     now: notInThisFake,
     random: notInThisFake,
-    thread: { id: 1, name: 'Stack 1', stack: 'b1' },
+    thread: { id: 1, name: 'Stack 1', stack: 'b1', home: 'b1' },
     memory: notInThisFake,
     sharedMemory: notInThisFake,
     memoryOf: notInThisFake,

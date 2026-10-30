@@ -1,4 +1,4 @@
-import { defineBlock, fractionToText, isFraction } from '@rbs/plugin-api';
+import { defineBlock, fractionToNumber, isFraction } from '@rbs/plugin-api';
 import type { BlockCtx, Value } from '@rbs/plugin-api';
 import type { StageService } from '../../stage/services';
 import { TEXT_COLOR } from '../colors';
@@ -19,11 +19,12 @@ function showPicture(ctx: BlockCtx, picture: string, size: number): void {
 }
 
 // Fixed words for yes and no, as the engine reads them into text slots (04 §18).
+// A fraction shows as a decimal, as v3 shows every number.
 function toShownText(value: Value): string {
   if (typeof value === 'string') return value;
   if (typeof value === 'number') return String(value);
   if (typeof value === 'boolean') return value ? 'yes' : 'no';
-  return isFraction(value) ? fractionToText(value) : '';
+  return isFraction(value) ? String(fractionToNumber(value)) : '';
 }
 
 // Text is drawn into the picture at the turtle, like `write`, so `clear` takes it away.

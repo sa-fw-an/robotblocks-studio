@@ -25,8 +25,15 @@ test('yes/no values use the words given, and lists join with commas', () => {
 
 test('the columns are every field any thread shows, in the order they first appear', () => {
   const threads: ThreadStatus[] = [
-    { id: 1, name: 'a', stack: 's1', time: 0, fields: { 'music.tempo': 90 } },
-    { id: 2, name: 'b', stack: 's2', time: 0, fields: { 'music.key': 'C', 'music.tempo': 60 } },
+    { id: 1, name: 'a', stack: 's1', home: 's1', time: 0, fields: { 'music.tempo': 90 } },
+    {
+      id: 2,
+      name: 'b',
+      stack: 's2',
+      home: 's2',
+      time: 0,
+      fields: { 'music.key': 'C', 'music.tempo': 60 },
+    },
   ];
 
   expect(listFields(threads)).toEqual(['music.tempo', 'music.key']);

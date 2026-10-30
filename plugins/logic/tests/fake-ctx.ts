@@ -55,7 +55,7 @@ type FakeRecord = {
 /** A fake world for one thread: its `ctx`, plus the record of what the block asked for. */
 export type FakeWorld = FakeRecord & { ctx: BlockCtx };
 
-const THREAD = { id: 1, name: 'Stack 1', stack: 'b1' };
+const THREAD = { id: 1, name: 'Stack 1', stack: 'b1', home: 'b1' };
 
 function makeProject(pluginData: Record<string, PlainValue>): Project {
   return {

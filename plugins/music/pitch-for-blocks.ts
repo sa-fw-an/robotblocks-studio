@@ -1,6 +1,8 @@
 import type { BlockCtx, MayPause, Value } from '@rbs/plugin-api';
 import { addPitch } from './add-pitch';
 import musicMemory from './memory';
+import { modeOffsets } from './modes';
+import type { MusicThreadMemory } from './memory';
 import { pitchFromSemitone, semitoneFromHertz, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
 import { FIRST_PITCH } from './pitch-names';
@@ -30,10 +32,19 @@ export function solfegePitch(semitone: number, tuning: Tuning): PitchValue {
   return pitchFromSemitone(semitone, 'solfege', tuning);
 }
 
-/** The pitch a pitch number names: semitones from C4, or from the pitch `set-pitch-number-offset` chose. Spelled with flats in a natural key, as in v3. */
+// A key with no sharps or flats, and its scale, so a pitch number is spelled the same in every key.
+const NATURAL_KEY = { tonic: 'C', mode: 'major' };
+const NATURAL_SCALE = { tonic: 0, offsets: modeOffsets('major') };
+
+/** The pitch a pitch number names: semitones from C4, or from the pitch `set-pitch-number-offset` chose. Spelled with flats in every key, as v3's numberToPitch does. */
 export function pitchOfNumber(ctx: BlockCtx, pitchNumber: number): PitchValue {
   const semitone = ctx.memory(musicMemory).pitchNumberZero + pitchNumber;
-  return pitchFromSemitone(semitone, 'solfege', tuningForBlock(ctx), 'flat');
+  const tuning = tuningForBlock(ctx);
+  // Movable do needs the real key to name the pitch, so there the key still decides.
+  const spelling = tuning.isMovableDo
+    ? tuning
+    : { ...tuning, key: NATURAL_KEY, scale: NATURAL_SCALE };
+  return pitchFromSemitone(semitone, 'solfege', spelling, 'flat');
 }
 
 /** A pitch slot's value in semitones from C0; hertz go to the nearest semitone. Stops the thread when it isn't a pitch. */
@@ -50,9 +61,16 @@ function lastSemitone(ctx: BlockCtx, tuning: Tuning): number {
   return semitoneOf(last, tuning) ?? 0;
 }
 
+/** The music memory whose notes this thread reads: an on-every-beat helper reads its owner's, as in v3. */
+export function playedNotesMemory(ctx: BlockCtx): MusicThreadMemory {
+  const owner = ctx.sharedMemory(musicMemory).beatHelperOwners[String(ctx.thread.id)];
+  const ownerMemory = owner === undefined ? undefined : ctx.memoryOf(owner, musicMemory);
+  return ownerMemory ?? ctx.memory(musicMemory);
+}
+
 /** The semitones (from C0) of the last two notes' pitches, earlier one first, or null until two notes have played. */
 export function lastTwoSemitones(ctx: BlockCtx): { before: number; last: number } | null {
-  const { lastPitch, pitchBeforeLast } = ctx.memory(musicMemory);
+  const { lastPitch, pitchBeforeLast } = playedNotesMemory(ctx);
   if (lastPitch === null || pitchBeforeLast === null) return null;
   const tuning = tuningForBlock(ctx);
   return {

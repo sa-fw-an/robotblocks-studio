@@ -80,6 +80,7 @@ const DRUMMER: ThreadStatus = {
   id: 1,
   name: 'drummer',
   stack: 's1',
+  home: 's1',
   time: 2.25,
   fields: { 'music.tempo': null, 'music.lastPitch': { name: 'sol', octave: 4 }, 'other.speed': 3 },
 };

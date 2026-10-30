@@ -17,7 +17,7 @@ export function makeFakeCtx(services: Record<string, object>, threadMemory: Plai
     waitForThreads: notInThisFake,
     now: () => 2.5,
     random: notInThisFake,
-    thread: { id: 1, name: 'Stack 1', stack: 's1' },
+    thread: { id: 1, name: 'Stack 1', stack: 's1', home: 's1' },
     // One plugin's memory is enough for these blocks, and the test hands in its shape.
     memory: () => threadMemory as never,
     sharedMemory: notInThisFake,
