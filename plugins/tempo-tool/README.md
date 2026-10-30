@@ -1,7 +1,6 @@
 # tempo-tool plugin
 
 The Tempo tool: metronomes to hear, change and tap a tempo, then keep it as `set-tempo` blocks.
-Rewritten from v3's `widgets/tempo.js`.
 
 ## Blocks
 
@@ -14,8 +13,8 @@ tempo typed in its `bpm` slot. Without one there is a single metronome at 90.
 
 ## The tool
 
-- **Play** starts every metronome; each clicks on its beats and its ball crosses once a beat, as
-  in v3. The click is a short electronic synth note, a preview in page time.
+- **Play** starts every metronome; each clicks on its beats and its ball crosses once a
+  beat. The click is a short electronic synth note, a preview in page time.
 - **Slower** and **Faster** change a tempo by a tenth, at least 1. The box takes a typed tempo
   when it is left or Enter is pressed. Tempos stay from 30 to 1000, like music's tempo blocks.
 - **Tap**: tap twice or more; the tempo is a minute over the average gap between the last 5

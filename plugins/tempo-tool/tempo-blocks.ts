@@ -4,7 +4,7 @@ import { DEFAULT_TEMPO } from './tempo-model';
 
 const TEMPO_BLOCKS = ['music.set-tempo', 'music.master-tempo'];
 
-/** One tempo for each tempo block inside the tool block, as v3 shows one metronome for each (04 §11.4). */
+/** One tempo for each tempo block inside the tool block, each shown as a metronome (04 §11.4). */
 export function readSetupTempos(api: PluginApi, toolBlock: BlockId | undefined): number[] {
   const tools = api.services.get<ToolsService>('tools');
   const tempos = tools
