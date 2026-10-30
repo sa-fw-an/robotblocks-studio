@@ -73,6 +73,12 @@ test('to-letter turns 65 into A and 97 into a', () => {
   expect(runBlock(toLetter, makeFakeWorld(), { value: 97 })).toBe('a');
 });
 
-test('to-letter only takes whole numbers from 1', () => {
-  expect(toLetter.slots?.value.rules).toMatchObject({ min: 1, whole: true });
+test('to-letter only takes whole numbers', () => {
+  expect(toLetter.slots?.value.rules).toMatchObject({ whole: true });
+});
+
+test('to-letter gives no letter for a number below 1, like key code 0 before any key', () => {
+  expect(toLetter.slots?.value.rules).not.toHaveProperty('min');
+  expect(runBlock(toLetter, makeFakeWorld(), { value: 0 })).toBe('');
+  expect(runBlock(toLetter, makeFakeWorld(), { value: -3 })).toBe('');
 });

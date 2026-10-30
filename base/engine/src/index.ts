@@ -1,3 +1,4 @@
+export { ENGINE_FAILURE_CODES } from './block-failure';
 export { baseClock, createTestClock } from './clock';
 export type { TestClock, WakeUpTimer } from './clock';
 export { createEngine } from './engine';

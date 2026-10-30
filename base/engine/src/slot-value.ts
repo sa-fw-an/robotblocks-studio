@@ -8,6 +8,7 @@ import {
 } from '@rbs/plugin-api';
 import type { Fraction, ProjectSlotValue, SlotDefinition, SlotRules, Value } from '@rbs/plugin-api';
 import { BlockFailure } from './block-failure';
+import type { EngineFailureCode } from './block-failure';
 
 function toNumber(value: Value): number {
   if (typeof value === 'number') return value;
@@ -70,14 +71,14 @@ function numberIn(value: Value): number | undefined {
   return undefined;
 }
 
-function findBrokenRule(rules: SlotRules, value: Value): string | undefined {
+function findBrokenRule(rules: SlotRules, value: Value): EngineFailureCode | undefined {
   if (rules.allowed !== undefined && !rules.allowed.includes(value)) return 'notAllowed';
   if (rules.notEmpty === true && value === '') return 'empty';
   const number = numberIn(value);
   return number === undefined ? undefined : findBrokenNumberRule(rules, number);
 }
 
-function findBrokenNumberRule(rules: SlotRules, number: number): string | undefined {
+function findBrokenNumberRule(rules: SlotRules, number: number): EngineFailureCode | undefined {
   if (rules.min !== undefined && number < rules.min) return 'tooSmall';
   if (rules.more !== undefined && number <= rules.more) return 'tooSmall';
   if (rules.max !== undefined && number > rules.max) return 'tooBig';

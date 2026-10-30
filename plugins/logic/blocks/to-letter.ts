@@ -11,8 +11,9 @@ export default defineBlock({
     value: {
       type: 'number',
       default: 65,
-      rules: { min: 1, max: LARGEST_LETTER_NUMBER, whole: true },
+      rules: { max: LARGEST_LETTER_NUMBER, whole: true },
     },
   },
-  run: (_ctx, { value }) => String.fromCodePoint(value),
+  // Below 1 means "no letter", like key code 0 before any key is pressed (as in Music Blocks v3).
+  run: (_ctx, { value }) => (value < 1 ? '' : String.fromCodePoint(value)),
 });

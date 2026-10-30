@@ -23,6 +23,8 @@ export type RunSource = {
   runStack: (top: BlockId) => Promise<void>;
   /** Stops the run, then keeps Play, Step and taps from starting one until `work` is done, as an export needs (07 §13.2). */
   whileExporting: <Result>(work: () => Promise<Result>) => Promise<Result>;
+  /** Whether a run is going and the project holds a block that reads keys, so Space goes to the program (09 §7.1). */
+  isReadingKeys: () => boolean;
 };
 
 /** What `connectRun` needs: the Engine, the base's messages, the project, and the block definitions. */
@@ -54,9 +56,21 @@ function hasPlayStack(parts: RunParts): boolean {
   });
 }
 
+function hasKeyReadingBlock(parts: RunParts): boolean {
+  const blocks = Object.values(parts.readProject().blocks);
+  return blocks.some((block) => parts.findBlock(block.name)?.readsKeys === true);
+}
+
 // The buttons never guess: the status is read again whenever the Engine says it changed (09 §5).
 function followStatus(parts: RunParts, onChange: () => void): void {
   for (const name of RUN_MESSAGES) parts.messages.on(name, onChange);
+}
+
+// The old project's run must not sound or draw on the new one, so opening acts as Stop (09 §5).
+function stopWhenAnotherProjectOpens(parts: RunParts): void {
+  parts.messages.on('program.opened', () => {
+    parts.engine.stop();
+  });
 }
 
 // An export's render and offline sound share the plugins with live play, so no run may start meanwhile (07 §13.2).
@@ -103,6 +117,7 @@ export function connectRun(parts: RunParts): RunSource {
   followStatus(parts, () => {
     update({ ...view, status: parts.engine.status() });
   });
+  stopWhenAnotherProjectOpens(parts);
   function startWithSeed(): number {
     const seed = chooseSeed(parts.readProject());
     update({ ...view, seed });
@@ -128,5 +143,6 @@ export function connectRun(parts: RunParts): RunSource {
       if (exports.isFree()) await parts.engine.clickStack(top, seedForJoining());
     },
     whileExporting: exports.whileExporting,
+    isReadingKeys: () => view.status === 'running' && hasKeyReadingBlock(parts),
   };
 }

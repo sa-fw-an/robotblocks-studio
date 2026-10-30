@@ -15,7 +15,7 @@ function setUp(project: Project = makeStartProject()) {
     readProject: () => project,
     findBlock: (fullName) => (fullName === 'sea.start' ? START : undefined),
   });
-  return { run, engine, calls, finish };
+  return { run, engine, calls, finish, messages };
 }
 
 test('Play hands the Engine a new seed and shows it', async () => {
@@ -55,6 +55,16 @@ test('the status follows the Engine run messages', async () => {
   engine.pause();
   expect(run.read().status).toBe('paused');
   engine.stop();
+  expect(run.read().status).toBe('stopped');
+});
+
+test('opening another project stops the run, as Stop does', async () => {
+  const { run, calls, messages } = setUp();
+  await run.play();
+
+  messages.send('program.opened');
+
+  expect(calls.at(-1)).toEqual(['stop']);
   expect(run.read().status).toBe('stopped');
 });
 
