@@ -55,6 +55,21 @@ export function fractionFromNumber(value: number): Fraction {
   return makeFraction(bestTop, bestBottom);
 }
 
+/** The fraction with a bottom of at most 10,000 that equals this number exactly, if there is one (07 §6.2). */
+export function exactFraction(value: number): Fraction | undefined {
+  if (!Number.isFinite(value) || Math.abs(value) > LARGEST_PART) return undefined;
+  for (let bottom = 1; bottom <= LARGEST_BOTTOM_FROM_NUMBER; bottom++) {
+    const top = Math.round(value * bottom);
+    if (top / bottom === value) return makeFraction(top, bottom);
+  }
+  return undefined;
+}
+
+/** A fraction slot's value as a fraction: a plain number becomes its nearest fraction, for exact timing (07 §6.2). */
+export function nearestFraction(value: Fraction | number): Fraction {
+  return typeof value === 'number' ? fractionFromNumber(value) : value;
+}
+
 /** Gives the fraction as a normal number, which may round. */
 export function fractionToNumber(fraction: Fraction): number {
   return fraction.top / fraction.bottom;

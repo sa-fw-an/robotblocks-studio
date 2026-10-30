@@ -24,12 +24,30 @@ test('plus adds exactly: 1/3 + 1/3 is 2/3', () => {
   );
 });
 
+test('times keeps every digit of an irrational number: 220 × 2^(1/12)', () => {
+  const ratio = 2 ** (1 / 12);
+  expect(runBlock(times, makeFakeWorld(), { left: makeFraction(220, 1), right: ratio })).toBe(
+    233.08188075904496,
+  );
+});
+
+test('plus, minus and divide work in plain numbers when one side is irrational', () => {
+  const world = makeFakeWorld();
+  expect(runBlock(plus, world, { left: Math.SQRT2, right: HALF })).toBe(Math.SQRT2 + 0.5);
+  expect(runBlock(minus, world, { left: Math.SQRT2, right: HALF })).toBe(Math.SQRT2 - 0.5);
+  expect(runBlock(divide, world, { left: HALF, right: Math.SQRT2 })).toBe(0.5 / Math.SQRT2);
+});
+
 test('plus reads typed text like "1/3" as a number, so it still adds exactly', () => {
   expect(runBlock(plus, makeFakeWorld(), { left: '1/3', right: 1 })).toEqual(makeFraction(4, 3));
 });
 
 test('plus joins words when either side is text, as v3 does: "pitch " + 4 is "pitch 4"', () => {
   expect(runBlock(plus, makeFakeWorld(), { left: 'pitch ', right: 4 })).toBe('pitch 4');
+});
+
+test('plus joins text that looks like a decimal, as v3 does: "3.1" + 4 is "3.14"', () => {
+  expect(runBlock(plus, makeFakeWorld(), { left: '3.1', right: 4 })).toBe('3.14');
 });
 
 test('plus joins a fraction to a word as its decimal, as v3 does', () => {
