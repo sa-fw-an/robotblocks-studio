@@ -79,6 +79,37 @@ test('PNG and SVG export from the Export… dialog as pictures of the stage draw
   expect(svg.bytes.toString('utf8')).toContain('<polyline');
 });
 
+// The red channel of a few pixels of a PNG, read by the browser; the picture is one pixel per stage unit.
+async function redAt(page: Page, png: Buffer, points: [number, number][]): Promise<number[]> {
+  return page.evaluate(
+    async ({ base64, points }) => {
+      const picture = await fetch(`data:image/png;base64,${base64}`).then((reply) => reply.blob());
+      const bitmap = await createImageBitmap(picture);
+      const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+      const context = canvas.getContext('2d');
+      context?.drawImage(bitmap, 0, 0);
+      return points.map(([x, y]) => context?.getImageData(x, y, 1, 1).data[0] ?? -1);
+    },
+    { base64: png.toString('base64'), points },
+  );
+}
+
+test('the PNG export includes a staff grid, as the stage shows it', async ({ page }) => {
+  await openApp(page);
+  await turnOn(page, ['Stage', 'Sound', 'Music', 'PNG export']);
+  await openFile(page, projectFile('grand-staff.json'));
+
+  const png = await exportAs(page, 'Stage picture (PNG)');
+
+  // C4 is at the middle; the treble staff's bottom line, E4, is 25 units up, at pixel row 425.
+  const [onLine = 0, betweenLines = 0] = await redAt(page, png.bytes, [
+    [600, 425],
+    [600, 437],
+  ]);
+  expect(onLine).toBeLessThan(100);
+  expect(betweenLines).toBeGreaterThan(200);
+});
+
 test('the stage picture exports in the project colours, the same in Dark as in Light', async ({
   page,
 }) => {
