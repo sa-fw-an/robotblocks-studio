@@ -25,6 +25,8 @@ type BlockBasics<Slots extends SlotDefinitions> = {
   slots?: Slots;
   // Full names of blocks this one works best inside. A soft hint only (04 §7).
   belongsInside?: readonly string[];
+  // The block reads key presses, so while a run goes Space reaches the program, not Play or Stop (09 §7.1).
+  readsKeys?: true;
 };
 
 /** A Command block: snaps above and below other blocks. A block that does nothing has no run (04 §3). */

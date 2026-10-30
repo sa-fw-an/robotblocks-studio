@@ -1,8 +1,10 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { defineBlock } from '@rbs/plugin-api';
+import type { SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
-import { messagesDelivered } from './test-base';
-import { addStart, showWindow } from './window-setup';
+import { messagesDelivered, SEA_CONTENTS } from './test-base';
+import { addStart, SEA_WITH_PIECES, showWindow } from './window-setup';
 
 afterEach(cleanup);
 
@@ -25,6 +27,68 @@ test('"Space (when not typing)" plays, and Space again stops', async () => {
   fireEvent.keyDown(document.body, { key: ' ' });
 
   expect(calls.map((call) => call[0])).toEqual(['setSlow', 'play', 'stop']);
+});
+
+const KEY_READER = defineBlock({
+  name: 'key',
+  palette: 'waves',
+  shape: 'value',
+  gives: 'text',
+  readsKeys: true,
+  run: () => '',
+});
+
+async function showKeyGame() {
+  const shown = await showWindow({
+    contents: { ...SEA_WITH_PIECES, blocks: [...(SEA_CONTENTS.blocks ?? []), KEY_READER] },
+  });
+  const heard: SentMessage[] = [];
+  shown.kernel.messages.on('app.keyPressed', (message) => heard.push(message));
+  await act(async () => {
+    shown.project.apply(addStart('b1'));
+    shown.project.apply({
+      label: 'Add key',
+      source: 'user',
+      changes: [
+        { kind: 'addBlock', id: 'k1', block: { name: 'sea.key' } },
+        { kind: 'addStack', index: 1, stack: { top: 'k1', x: 0, y: 100 } },
+      ],
+      focus: ['k1'],
+    });
+    await messagesDelivered();
+  });
+  return { ...shown, heard };
+}
+
+test('while a program that reads keys runs, Space goes to the program and Esc still stops', async () => {
+  const { calls, heard } = await showKeyGame();
+
+  await act(async () => {
+    fireEvent.keyDown(document.body, { key: ' ', code: 'Space' });
+    await messagesDelivered();
+  });
+  fireEvent.keyDown(document.body, { key: ' ', code: 'Space' });
+  await messagesDelivered();
+  expect(calls.map((call) => call[0])).toEqual(['setSlow', 'play']);
+  expect(heard).toEqual([{ name: 'app.keyPressed', data: { key: ' ', code: 'Space' } }]);
+
+  fireEvent.keyDown(document.body, { key: 'Escape' });
+  expect(calls.map((call) => call[0])).toEqual(['setSlow', 'play', 'stop']);
+});
+
+test('while a program that reads keys runs, Space on the Play button does not play again', async () => {
+  const { calls } = await showKeyGame();
+  await act(async () => {
+    fireEvent.keyDown(document.body, { key: ' ' });
+    await messagesDelivered();
+  });
+
+  const wasNotPrevented = fireEvent.keyDown(screen.getByRole('button', { name: 'Play' }), {
+    key: ' ',
+  });
+
+  expect(wasNotPrevented).toBe(false);
+  expect(calls.map((call) => call[0])).toEqual(['setSlow', 'play']);
 });
 
 test('Space on a focused button presses that button instead of playing', async () => {
