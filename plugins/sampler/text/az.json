@@ -8,7 +8,8 @@
       "name": "Ad",
       "file": "Fayl",
       "pitch": "səsin yüksəkliyi",
-      "octave": "oktava"
+      "octave": "oktava",
+      "cents": "sent"
     }
   }
 }

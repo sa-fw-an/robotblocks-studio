@@ -15,7 +15,8 @@
       "name": "name",
       "file": "file",
       "pitch": "pitch",
-      "octave": "octave"
+      "octave": "octave",
+      "cents": "cents"
     },
     "help": "Makes an instrument with this name from a sound file recorded at this pitch, for set instrument."
   },
@@ -32,7 +33,16 @@
     "record": "Record",
     "stopRecording": "Stop",
     "recording": "Recording… Press Stop to use it as the sample.",
-    "micRefused": "The microphone can't be used. Allow it in the browser, or upload a sound instead."
+    "micRefused": "The microphone can't be used. Allow it in the browser, or upload a sound instead.",
+    "tuner": "Tuner",
+    "tuneWhat": "Upload or record a sound to tune it.",
+    "finding": "Finding the pitch…",
+    "noPitch": "This sound has no clear pitch.",
+    "heard": "It sounds like {note} ({hz} Hz), {cents} cents from {target}.",
+    "flat": "♭",
+    "sharp": "♯",
+    "centsShown": "{cents}¢",
+    "resetCents": "Reset"
   },
   "edits": {
     "addSampler": "Add a sampler block",

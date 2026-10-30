@@ -14,6 +14,7 @@ import type {
   NoteBooking,
   RecordedClip,
   SoundMicService,
+  SoundPitchService,
   SoundService,
 } from '../../sound/services';
 import contents from '../main';
@@ -31,6 +32,11 @@ export const VOICE_FILE: ProjectAsset = {
 
 /** The clip the fake microphone records. */
 export const RECORDED_CLIP: RecordedClip = { bytes: new Uint8Array([5, 6, 7]), type: 'audio/webm' };
+
+/** The pitch the fake pitch finder hears in every file: A4 sung 20 cents sharp. */
+const HEARD_HZ = 440 * 2 ** (20 / 1200);
+
+const FAKE_PITCH: SoundPitchService = { findPitch: () => Promise.resolve(HEARD_HZ) };
 
 /** What the fake base, sound service and microphone were asked. */
 type Calls = {
@@ -136,6 +142,7 @@ export async function startSampler(project: Project, isMicRefused = false) {
         start(api) {
           api.services.provide('sound', sound);
           api.services.provide('sound.mic', mic);
+          api.services.provide('sound.pitch', FAKE_PITCH);
         },
       }),
       standIn('music', { palettes: [{ name: 'tone', color: 'tone' }] }),

@@ -8,7 +8,8 @@
       "name": "nom",
       "file": "fichier",
       "pitch": "hauteur",
-      "octave": "octave"
+      "octave": "octave",
+      "cents": "cents"
     }
   }
 }
