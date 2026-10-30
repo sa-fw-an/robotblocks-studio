@@ -75,13 +75,20 @@
   line-height: 1.4;
 }
 
+/* The search box and the buttons share a row when there is room; on a phone the buttons wrap below it. */
 .rbs-plugin-tools {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--rbs-gap);
 }
 
+.rbs-plugin-tool-buttons {
+  display: flex;
+  flex-wrap: wrap;
+}
+
 .rbs-plugin-tools input {
-  flex: 1;
+  flex: 1 1 14rem;
   min-height: var(--rbs-touch);
   padding: 0 0.75rem;
 }

@@ -524,6 +524,8 @@
     "search": "Buscar un complemento",
     "noMatches": "Ningún complemento coincide con tu búsqueda.",
     "reset": "Volver al perfil",
+    "turnAllOn": "Encender todos",
+    "turnAllOff": "Apagar todos",
     "tagNeeds": "necesita {names}",
     "tagNeededBy": "lo necesita {names}",
     "askTurnOn": "{plugin} también necesita {names}. ¿Encenderlos también?",

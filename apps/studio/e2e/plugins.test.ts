@@ -140,3 +140,19 @@ test('Opening a project that uses a plugin that is off offers to turn it on (03 
   const screenAgain = await openPluginsScreen(page);
   await expect(screenAgain.getByRole('switch', { name: 'Drums' })).toBeChecked();
 });
+
+test('Turn all on and Turn all off flip every plugin, and Reset to preset brings the preset back', async ({
+  page,
+}) => {
+  await openApp(page);
+  const screen = await openPluginsScreen(page);
+
+  await screen.getByRole('button', { name: 'Turn all on' }).click();
+  await expect(screen.getByRole('switch', { checked: false })).toHaveCount(0);
+
+  await screen.getByRole('button', { name: 'Turn all off' }).click();
+  await expect(screen.getByRole('switch', { checked: true })).toHaveCount(0);
+
+  await screen.getByRole('button', { name: 'Reset to preset' }).click();
+  await expect(screen.getByRole('switch', { name: 'Logic', exact: true })).toBeChecked();
+});

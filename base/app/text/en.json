@@ -452,6 +452,8 @@
     "search": "Find a plugin",
     "noMatches": "No plugins match your search.",
     "reset": "Reset to preset",
+    "turnAllOn": "Turn all on",
+    "turnAllOff": "Turn all off",
     "tagNeeds": "needs {names}",
     "tagNeededBy": "needed by {names}",
     "askTurnOn": "{plugin} also needs {names}. Turn them on too?",
