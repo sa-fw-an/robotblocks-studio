@@ -7,6 +7,7 @@ export type TemperamentStep = { ratio: number; ratioText: string; cents: number 
 const CENTS_PER_OCTAVE = 1200;
 const CENTS_PER_SEMITONE = 100;
 const RATIO_DECIMALS = 4;
+const OCTAVE_TEXT = '2/1';
 
 // Just intonation and Pythagorean tuning, written as people type music's custom temperament (07 §8).
 const WRITTEN_RATIOS: Record<string, string> = {
@@ -26,6 +27,9 @@ const MEANTONE_FIFTH = 5 ** (1 / 4);
 // The chain of fifths runs from E♭ (3 below C) to G♯ (8 above), as music's meantone does.
 const MEANTONE_LOWEST_FIFTH = -3;
 const SEMITONES_IN_FIFTH = 7;
+
+/** The steps of the temperament shown, and the octave it repeats at, as a step above the last. */
+export type ShownTemperament = { steps: readonly TemperamentStep[]; octave: TemperamentStep };
 
 /** The temperaments the tool shows, by music's names, so `set-temperament` takes them as they are. */
 export const TEMPERAMENT_NAMES = [
@@ -86,6 +90,12 @@ export function stepsOf(name: string, tuning: MusicTuningService): TemperamentSt
   if (count !== undefined) return equalSteps(count);
   // v3's 1/3 and 1/4 comma meantones are tables that only music keeps.
   return (tuning.ratiosOf(name) ?? []).map(decimalStep);
+}
+
+/** The ratio a temperament repeats at, as a step above the last: the custom octave for the custom one, else 2/1. */
+export function octaveOf(name: string, tuning: MusicTuningService): TemperamentStep {
+  if (name === CUSTOM_TEMPERAMENT) return writtenStep(tuning.customTemperament().octave);
+  return writtenStep(OCTAVE_TEXT);
 }
 
 /** How far a step is from the nearest semitone of equal temperament, in cents: below 0 is flat. */

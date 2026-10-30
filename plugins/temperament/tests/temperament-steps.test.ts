@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { baseHertz, readBasePitch } from '../base-pitch';
 import { playAllOrder } from '../play-steps';
 import type { MusicTuningService } from '../../music/services';
-import { centsFromEqual, stepsOf } from '../temperament-steps';
+import { centsFromEqual, octaveOf, stepsOf } from '../temperament-steps';
 import { PITCHES } from './pitches-stand-in';
 
 // These temperaments are worked out by the tool itself, so music's service is never asked.
@@ -50,7 +50,7 @@ test('the base pitch’s hertz is equal temperament from A4 at 440 Hz', () => {
 });
 
 test('Play all goes up every step, plays the octave, then comes back down', () => {
-  expect(playAllOrder([1, 1.5])).toEqual([1, 1.5, 2, 1.5, 1]);
+  expect(playAllOrder([1, 1.5], 2)).toEqual([1, 1.5, 2, 1.5, 1]);
 });
 
 test("custom steps are music's custom ratios as written, decimals included", () => {
@@ -60,4 +60,18 @@ test("custom steps are music's custom ratios as written, decimals included", () 
   };
 
   expect(stepsOf('custom', tuning).map((step) => step.ratio)).toEqual([1, 1.25]);
+});
+
+test("the custom temperament repeats at music's custom octave, every other one at 2/1", () => {
+  const tuning = {
+    ...NO_TUNING,
+    customTemperament: () => ({ ratios: ['1/1', '5/2'], octave: '3/1' }),
+  };
+
+  expect(octaveOf('custom', tuning).ratio).toBe(3);
+  expect(octaveOf('just', tuning).ratioText).toBe('2/1');
+});
+
+test('Play all goes up to the octave the temperament repeats at, like 3/1', () => {
+  expect(playAllOrder([1, 2.5], 3)).toEqual([1, 2.5, 3, 2.5, 1]);
 });
