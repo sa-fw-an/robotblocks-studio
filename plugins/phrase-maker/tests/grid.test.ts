@@ -2,17 +2,20 @@ import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import {
   addColumnAfter,
+  addRow,
   canSplit,
+  changeRow,
   clearMarks,
   hasMarks,
   joinWithNext,
   removeColumn,
   removeRow,
+  setLyric,
   splitColumn,
   toggleCell,
   tupletCount,
 } from '../grid';
-import type { Grid } from '../grid';
+import type { Grid, GridRow } from '../grid';
 import { sortRows } from '../sort-rows';
 
 const QUARTER = makeFraction(1, 4);
@@ -28,6 +31,7 @@ function makeGrid(): Grid {
       { value: QUARTER, marked: [] },
       { value: QUARTER, marked: [] },
     ],
+    hasLyrics: false,
   };
 }
 
@@ -89,6 +93,35 @@ test('removing a row moves the marks below it up', () => {
   expect(grid.columns[0]?.marked).toEqual([0, 1]);
 });
 
+test('a new pitch row goes under the last pitch, and the marks below it move down with their rows', () => {
+  const added = addRow(toggleCell(makeGrid(), 0, 2), {
+    kind: 'pitch',
+    pitch: { name: 'do', octave: 5 },
+  });
+  expect(added.rowIndex).toBe(2);
+  expect(added.grid.rows[2]).toEqual({ kind: 'pitch', pitch: { name: 'do', octave: 5 } });
+  expect(added.grid.columns[0]?.marked).toEqual([3]);
+});
+
+test('a new drum row goes under the last drum, and with no row of its kind under the last pitch', () => {
+  const kick: GridRow = { kind: 'drum', drum: 'kick' };
+  expect(addRow(makeGrid(), kick).rowIndex).toBe(3);
+  expect(addRow(makeGrid(), { kind: 'hertz', hertz: 392 }).rowIndex).toBe(2);
+});
+
+test('changing a row keeps its marks, so the notes stay where they were', () => {
+  const changed = changeRow(toggleCell(makeGrid(), 1, 0), 0, { kind: 'hertz', hertz: 392 });
+  expect(changed.rows[0]).toEqual({ kind: 'hertz', hertz: 392 });
+  expect(changed.columns[1]?.marked).toEqual([0]);
+});
+
+test('splitting a column gives its words to the first part, and Clear empties the words too', () => {
+  const sung = setLyric(toggleCell(makeGrid(), 0, 1), 0, 'la');
+  const split = splitColumn(sung, 0, 2);
+  expect(split.columns.map((column) => column.lyric)).toEqual(['la', undefined, undefined]);
+  expect(clearMarks(sung).columns[0]).toEqual({ value: QUARTER, marked: [] });
+});
+
 test('sort puts the highest pitch first, drums last, and merges rows that name the same pitch', () => {
   const grid: Grid = {
     rows: [
@@ -99,6 +132,7 @@ test('sort puts the highest pitch first, drums last, and merges rows that name t
       { kind: 'pitch', pitch: { name: 'do', octave: 4 } },
     ],
     columns: [{ value: QUARTER, marked: [0, 4] }],
+    hasLyrics: false,
   };
   const sorted = sortRows(grid);
   expect(sorted.rows).toEqual([

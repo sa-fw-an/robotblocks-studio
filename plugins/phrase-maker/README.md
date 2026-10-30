@@ -1,22 +1,27 @@
 # phrase-maker plugin
 
-The Phrase Maker tool, from v3's `widgets/phrasemaker.js`. A grid of pitches and drums (rows) by notes (columns): mark cells to build a melody, hear it, and save it as an action of `music.note` blocks.
+The Phrase Maker tool, from v3's `widgets/phrasemaker.js`. A grid of pitches, drums and turtle drawings (rows) by notes (columns): mark cells to build a melody, hear it, and save it as an action of `music.note` blocks.
 
 The `phrase-maker` block sits in the Tools palette. Clicking it opens the grid, set up by the blocks in its mouth:
 
 - `music.pitch`, `music.hertz` and `drums.play-drum` each add a row;
-- `music.rhythm` adds its count of columns; `music.tuplet` and `music.simple-tuplet` add tuplet columns.
+- the turtle's `forward`, `back`, `right`, `left`, `set-heading`, `arc`, `set-xy` and pen blocks (`set-color`, `set-shade`, `set-hue`, `set-grey`, `set-translucency`, `set-pen-size`) each add a drawing row, as v3's graphics and pen rows do;
+- `music.rhythm` adds its count of columns; `music.tuplet` and `music.simple-tuplet` add tuplet columns;
+- `logic.print` turns the lyrics row on, as in v3.
 
 Plugged value blocks are skipped. Without rows or columns, v3's defaults fill in: ti, la, sol, mi and re 4, a snare drum, six 1/4 notes and a 1/2 note.
+
+Inside the tool, rows are added (pitch, hertz, drum, drawing, pen), changed with pickers and removed; a new row goes where v3 puts it. The arrow keys move around the grid, and Space marks the focused note. The Lyrics button shows a box under each note; saving ends each note with a `logic.print` of its words. Row changes stay in the tool: they are not written back into the tool block's mouth.
 
 The parts, each in its own file:
 
 - `grid.ts`, `sort-rows.ts`: the grid model, plain data and plain functions;
+- `drawing-rows.ts`: the turtle blocks a drawing row can be, with their starting numbers;
 - `read-setup.ts`: the tool block's blocks into a grid;
 - `write-blocks.ts`: the grid into one edit step, so one undo takes a save back;
 - `playback.ts`: the preview, through the `sound` service, at the project's tempo (from music's `music.tempo` service);
 - `export-grid.ts`: the grid as a small web page;
-- `tools/`: the window's view.
+- `tools/`: the window's view; `grid-keys.ts` is where the arrow keys move the focus.
 
 ## Needs
 
@@ -25,6 +30,7 @@ The parts, each in its own file:
 - `music`: the saved blocks are music blocks.
 - `logic`: the saved phrase is a `logic.action`.
 - `drums` (optional): drum rows. With drums off, drum blocks make no rows.
+- `turtle` (optional): drawing and pen rows. With the turtle off, turtle blocks make no rows.
 
 ## Services it gives
 

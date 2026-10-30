@@ -18,6 +18,7 @@ const GRID: Grid = {
     { value: makeFraction(1, 8), marked: [] },
     { value: makeFraction(1, 12), marked: [0] },
   ],
+  hasLyrics: false,
 };
 
 function readGolden(name: string): unknown {
@@ -52,4 +53,37 @@ test('a taken action name gets a number, as in v3, and taken ids are skipped', (
 test('the action goes beside the tool block, or near the corner when no block opened the tool', () => {
   expect(placeBeside(makeToolProject([]), 't1')).toEqual({ x: 460, y: 60 });
   expect(placeBeside(makeProject(), undefined)).toEqual({ x: 40, y: 40 });
+});
+
+test('with lyrics on, each note ends with a print block of its words, or "..." without any', () => {
+  const grid: Grid = {
+    rows: [{ kind: 'pitch', pitch: { name: 'sol', octave: 4 } }],
+    columns: [
+      { value: makeFraction(1, 4), marked: [0], lyric: 'twin' },
+      { value: makeFraction(1, 4), marked: [] },
+    ],
+    hasLyrics: true,
+  };
+  const step = makeSaveStep(makeProject(), grid, 'action', { x: 0, y: 0 });
+  const added = step.changes.flatMap((change) => (change.kind === 'addBlock' ? [change] : []));
+  const printed = added.filter((change) => change.block.name === 'logic.print');
+  expect(printed.map((change) => change.block.slots)).toEqual([
+    { value: 'twin' },
+    { value: '...' },
+  ]);
+  expect(added.find((change) => change.id === 'pm3')?.block.next).toBe(printed[0]?.id);
+});
+
+test('a drawing row saves as its turtle block, with its numbers in the slots', () => {
+  const grid: Grid = {
+    rows: [{ kind: 'drawing', command: 'set-xy', values: { x: 10, y: -20 } }],
+    columns: [{ value: makeFraction(1, 4), marked: [0] }],
+    hasLyrics: false,
+  };
+  const step = makeSaveStep(makeProject(), grid, 'action', { x: 0, y: 0 });
+  expect(step.changes).toContainEqual({
+    kind: 'addBlock',
+    id: 'pm3',
+    block: { name: 'turtle.set-xy', slots: { x: 10, y: -20 } },
+  });
 });

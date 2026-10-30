@@ -4,7 +4,7 @@ import type { PlainValue } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import type { Grid } from '../../../plugins/phrase-maker/grid';
 import { makeSaveStep, placeBeside } from '../../../plugins/phrase-maker/write-blocks';
-import { openProject, startTestBase } from './test-base';
+import { openProject, printedLines, startTestBase } from './test-base';
 import type { TestBase } from './test-base';
 
 // A start block that calls the action Phrase Maker saves, and a Phrase Maker block beside it.
@@ -41,6 +41,20 @@ const MELODY: Grid = {
     { value: makeFraction(1, 4), marked: [1, 2] },
     { value: makeFraction(1, 2), marked: [0] },
   ],
+  hasLyrics: false,
+};
+
+// A melody with words, and a drawing row that moves the turtle on the second note.
+const SUNG_AND_DRAWN: Grid = {
+  rows: [
+    { kind: 'pitch', pitch: { name: 'sol', octave: 4 } },
+    { kind: 'drawing', command: 'forward', values: { steps: 100 } },
+  ],
+  columns: [
+    { value: makeFraction(1, 4), marked: [0], lyric: 'twin' },
+    { value: makeFraction(1, 4), marked: [0, 1], lyric: 'kle' },
+  ],
+  hasLyrics: true,
 };
 
 async function startWithPhraseMaker(): Promise<TestBase> {
@@ -49,9 +63,9 @@ async function startWithPhraseMaker(): Promise<TestBase> {
   return base;
 }
 
-function savePhrase(base: TestBase): void {
+function savePhrase(base: TestBase, grid: Grid = MELODY): void {
   const project = base.program.read();
-  base.program.apply(makeSaveStep(project, MELODY, 'action', placeBeside(project, 't1')));
+  base.program.apply(makeSaveStep(project, grid, 'action', placeBeside(project, 't1')));
 }
 
 // Each note as [pitches, drums, note value].
@@ -74,6 +88,17 @@ test('the saved phrase plays as the grid shows: each column one note, with its p
     [['mi 4'], ['drums.kick'], '1/4'],
     [['sol 4'], [], '1/2'],
   ]);
+});
+
+test('a saved phrase with lyrics and a drawing row runs: it prints the words and draws, with no errors', async () => {
+  const base = await startTestBase(['logic', 'music', 'tools', 'phrase-maker', 'stage', 'turtle']);
+  openProject(base, JSON.stringify(PROJECT));
+
+  savePhrase(base, SUNG_AND_DRAWN);
+  const result = await runHeadless(base.runParts, { seed: 1 });
+
+  expect(result.errors).toEqual([]);
+  expect(printedLines(result.messages)).toEqual(['twin', 'kle']);
 });
 
 test('"Every tool that writes blocks undoes in one step": one undo takes the whole phrase back, one redo brings it again', async () => {

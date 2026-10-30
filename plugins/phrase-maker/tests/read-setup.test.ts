@@ -4,9 +4,11 @@ import { readSetup } from '../read-setup';
 import { makeProject, makeToolProject } from './projects';
 
 const QUARTER = makeFraction(1, 4);
+const WITH_DRUMS = { hasDrums: true, hasTurtle: false };
+const NO_DRUMS = { hasDrums: false, hasTurtle: false };
 
 test("an empty Phrase Maker starts with v3's rows: ti, la, sol, mi and re 4 and a snare drum", () => {
-  const grid = readSetup(makeToolProject([]), 't1', true);
+  const grid = readSetup(makeToolProject([]), 't1', WITH_DRUMS);
   expect(grid.rows.map((row) => (row.kind === 'pitch' ? row.pitch.name : row.kind))).toEqual([
     'ti',
     'la',
@@ -18,7 +20,7 @@ test("an empty Phrase Maker starts with v3's rows: ti, la, sol, mi and re 4 and 
 });
 
 test("an empty Phrase Maker starts with v3's columns: six 1/4 notes and a 1/2 note, none marked", () => {
-  const grid = readSetup(makeProject(), undefined, false);
+  const grid = readSetup(makeProject(), undefined, NO_DRUMS);
   expect(grid.columns.map((column) => column.value)).toEqual([
     ...Array.from({ length: 6 }, () => QUARTER),
     makeFraction(1, 2),
@@ -33,7 +35,7 @@ test('the pitch, hertz, drum and rhythm blocks inside the tool block set the row
     { name: 'drums.play-drum', slots: { drum: 'kick' } },
     { name: 'music.rhythm', slots: { count: 2, value: '1/8' } },
   ]);
-  const grid = readSetup(project, 't1', true);
+  const grid = readSetup(project, 't1', WITH_DRUMS);
   expect(grid.rows).toEqual([
     { kind: 'pitch', pitch: { name: 'sol', octave: 4 } },
     { kind: 'hertz', hertz: 392 },
@@ -51,7 +53,7 @@ test('a tuplet fits the rhythms inside it into its value, and a simple tuplet ma
     { name: 'music.simple-tuplet', slots: { count: 3, value: '1/2' } },
   ]);
   project.blocks.r1 = { name: 'music.rhythm', slots: { count: 3, value: '1/8' } };
-  const grid = readSetup(project, 't1', false);
+  const grid = readSetup(project, 't1', NO_DRUMS);
   expect(grid.columns.map((column) => column.value)).toEqual([
     ...Array.from({ length: 3 }, () => makeFraction(1, 12)),
     ...Array.from({ length: 3 }, () => makeFraction(1, 6)),
@@ -63,10 +65,10 @@ test('with the drums plugin off, drum blocks make no rows and the default has no
     { name: 'music.pitch', slots: { pitch: { name: 'do', octave: 5 } } },
     { name: 'drums.play-drum', slots: { drum: 'kick' } },
   ]);
-  expect(readSetup(project, 't1', false).rows).toEqual([
+  expect(readSetup(project, 't1', NO_DRUMS).rows).toEqual([
     { kind: 'pitch', pitch: { name: 'do', octave: 5 } },
   ]);
-  expect(readSetup(makeProject(), undefined, false).rows).toHaveLength(5);
+  expect(readSetup(makeProject(), undefined, NO_DRUMS).rows).toHaveLength(5);
 });
 
 test('plugged value blocks are skipped, since working them out needs a run', () => {
@@ -74,7 +76,26 @@ test('plugged value blocks are skipped, since working them out needs a run', () 
     { name: 'music.pitch', slots: { pitch: { block: 'v1' } } },
     { name: 'music.rhythm', slots: { count: { block: 'v2' }, value: '1/4' } },
   ]);
-  const grid = readSetup(project, 't1', false);
+  const grid = readSetup(project, 't1', NO_DRUMS);
   expect(grid.rows).toHaveLength(5);
   expect(grid.columns).toHaveLength(7);
+});
+
+test('a print block inside the tool block turns the lyrics row on, as in v3', () => {
+  const withPrint = makeToolProject([{ name: 'logic.print', slots: { value: 'hello' } }]);
+  expect(readSetup(withPrint, 't1', NO_DRUMS).hasLyrics).toBe(true);
+  expect(readSetup(makeToolProject([]), 't1', NO_DRUMS).hasLyrics).toBe(false);
+});
+
+test('turtle blocks with plain numbers make drawing rows when the turtle plugin is on', () => {
+  const project = makeToolProject([
+    { name: 'turtle.forward', slots: { steps: 50 } },
+    { name: 'turtle.arc', slots: { angle: 90, radius: { block: 'v1' } } },
+    { name: 'turtle.set-xy', slots: { x: 10, y: -20 } },
+  ]);
+  expect(readSetup(project, 't1', { hasDrums: false, hasTurtle: true }).rows).toEqual([
+    { kind: 'drawing', command: 'forward', values: { steps: 50 } },
+    { kind: 'drawing', command: 'set-xy', values: { x: 10, y: -20 } },
+  ]);
+  expect(readSetup(project, 't1', NO_DRUMS).rows).toHaveLength(5);
 });
