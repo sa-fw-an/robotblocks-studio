@@ -18,10 +18,21 @@ const MODE_FIFTHS: Record<string, number> = {
 const FIFTHS_PER_SHARP = 7;
 const MOST_SIGNS = 7;
 const MINOR_FIFTHS = -3;
+// Music's modes with a minor third but no major one, whose names don't say minor: ethiopian and geez are the
+// natural minor, minyo the minor pentatonic. They are written in their minor key, as music spells them.
+const MINOR_MODES_NAMED_OTHERWISE = [
+  'ethiopian',
+  'geez',
+  'minyo',
+  'hungarian',
+  'algerian',
+  'diminished',
+];
 
 /** The key signature of a key, like `Bb` and `major`. A mode sheet music has no name for takes the signature of its major or minor key. */
-export function keySignature(tonicName: string, mode: string): ScoreKey {
+export function keySignature(tonicName: string, modeName: string): ScoreKey {
   const tonic = readPitchName(`${tonicName} 4`) ?? { step: 'C', alter: 0, octave: 4 };
+  const mode = MINOR_MODES_NAMED_OTHERWISE.includes(modeName) ? 'minor' : modeName;
   const modeFifths = MODE_FIFTHS[mode] ?? (mode.includes('minor') ? MINOR_FIFTHS : 0);
   const fifths = (LETTER_FIFTHS[tonic.step] ?? 0) + FIFTHS_PER_SHARP * tonic.alter + modeFifths;
   return {

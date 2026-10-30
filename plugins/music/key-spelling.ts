@@ -1,47 +1,78 @@
-import { readPitchName } from './pitch-names';
-import { tonicStep, withinOctave } from './scales';
-import type { Key } from './scales';
+import { LETTERS, NAME_STEPS, readPitchName, SOLFEGE } from './pitch-names';
+import type { PitchName } from './pitch-names';
+import { withinOctave } from './scales';
+import type { Key, Scale } from './scales';
 
 /** How a key spells pitches: with sharps, with flats, or "natural", as v3 calls keys like C major that have neither. */
 export type Spelling = 'sharp' | 'flat' | 'natural';
 
-// How far each mode's tonic sits above the major key with the same notes: D dorian is C major (v3 modeMapper).
-const SEMITONES_ABOVE_RELATIVE_MAJOR: Record<string, number> = {
+// How many fifths above C each letter is, C D E F G A B: F is one below, B five above.
+const LETTER_FIFTHS = [0, 2, 4, -1, 1, 3, 5];
+const FIFTHS_PER_SHARP = 7;
+// How far each mode's key signature sits from its tonic's major, in fifths: D dorian has C major's (-2).
+// Harmonic and melodic minor keep the natural minor's signature, as sheet music writes them.
+const MODE_FIFTHS: Record<string, number> = {
   major: 0,
   ionian: 0,
-  dorian: 2,
-  phrygian: 4,
-  lydian: 5,
-  mixolydian: 7,
-  minor: 9,
-  aeolian: 9,
-  'natural-minor': 9,
-  locrian: 11,
+  'harmonic-major': 0,
+  lydian: 1,
+  mixolydian: -1,
+  dorian: -2,
+  minor: -3,
+  aeolian: -3,
+  'natural-minor': -3,
+  'harmonic-minor': -3,
+  'melodic-minor': -3,
+  'jazz-minor': -3,
+  phrygian: -4,
+  locrian: -5,
 };
-// v3 lists flat harmonic minors, D G C F B♭ E♭, but no sharp ones (v3 FLATPREFERENCE).
-const HARMONIC_MINOR = 'harmonic-minor';
-const HARMONIC_MINOR_ABOVE_RELATIVE_MAJOR = 9;
+const MINOR_THIRD = 3;
+const MAJOR_THIRD = 4;
 
-// The major keys v3 spells with sharps, G D A E B F♯ C♯, and with flats, F B♭ E♭ A♭ D♭ G♭ C♭, as semitones above C (v3 SHARPPREFERENCE, FLATPREFERENCE).
-const SHARP_MAJOR_KEYS = [7, 2, 9, 4, 11, 6, 1];
-const FLAT_MAJOR_KEYS = [5, 10, 3, 8, 1, 6, 11];
-
-function spellingOfMajor(relativeMajor: number): Spelling {
-  if (SHARP_MAJOR_KEYS.includes(relativeMajor)) return 'sharp';
-  if (FLAT_MAJOR_KEYS.includes(relativeMajor)) return 'flat';
-  return 'natural';
+// Any other mode takes the signature of its tonic's minor key if it has a minor third and no major one, else its major's.
+function otherModeFifths(offsets: readonly number[]): number {
+  const isMinor = offsets.includes(MINOR_THIRD) && !offsets.includes(MAJOR_THIRD);
+  return isMinor ? (MODE_FIFTHS.minor ?? 0) : 0;
 }
 
-// v3 compares with its lists through a table that maps each church mode to its major key; we work that major key out.
-/** How a key spells pitches, as v3's key lists say: a tonic with a sharp or flat decides, else the major key with the same notes does. Other modes are natural. */
-export function spellingOf(key: Key): Spelling {
+/** How many fifths above C a pitch name is, below 0 for fewer: G is 1, F -1, F♯ 6, B♭ -2. */
+export function fifthsAboveC(name: PitchName): number {
+  const letter = Math.max(LETTERS.indexOf(name.base), SOLFEGE.indexOf(name.base));
+  return (LETTER_FIFTHS[letter] ?? 0) + FIFTHS_PER_SHARP * name.accidental;
+}
+
+/** The key's signature in fifths: sharps above 0, flats below, like 1 for G major and -1 for D minor. */
+export function keyFifths(key: Key, offsets: readonly number[]): number {
   const tonic = readPitchName(key.tonic);
-  if (tonic !== undefined && tonic.accidental !== 0) return tonic.accidental > 0 ? 'sharp' : 'flat';
-  if (key.mode === HARMONIC_MINOR) {
-    const relativeMajor = withinOctave(tonicStep(key) - HARMONIC_MINOR_ABOVE_RELATIVE_MAJOR);
-    return spellingOfMajor(relativeMajor) === 'flat' ? 'flat' : 'natural';
-  }
-  const aboveRelativeMajor = SEMITONES_ABOVE_RELATIVE_MAJOR[key.mode];
-  if (aboveRelativeMajor === undefined) return 'natural';
-  return spellingOfMajor(withinOctave(tonicStep(key) - aboveRelativeMajor));
+  if (tonic === undefined) return 0;
+  return fifthsAboveC(tonic) + (MODE_FIFTHS[key.mode] ?? otherModeFifths(offsets));
+}
+
+// v3 spelled from lists of keys, which put C locrian and F phrygian with the sharp keys; the signature is flats.
+/** How a key spells pitches outside its scale: by the sharps or flats of its key signature. */
+export function spellingOf(key: Key, offsets: readonly number[]): Spelling {
+  const fifths = keyFifths(key, offsets);
+  if (fifths === 0) return 'natural';
+  return fifths > 0 ? 'sharp' : 'flat';
+}
+
+const NOTES_IN_LETTER_SCALE = 7;
+const HALF_OCTAVE = 6;
+const MOST_ACCIDENTALS = 2;
+
+/** The letter names of a seven-note scale, each letter once from the tonic's: F♯ major has E♯, D harmonic minor C♯. Undefined for other scales. */
+export function spellScale(key: Key, scale: Scale): PitchName[] | undefined {
+  const tonic = readPitchName(key.tonic);
+  if (tonic === undefined || scale.offsets.length !== NOTES_IN_LETTER_SCALE) return undefined;
+  const firstLetter = Math.max(LETTERS.indexOf(tonic.base), SOLFEGE.indexOf(tonic.base));
+  const names = scale.offsets.map((offset, index) => {
+    const letter = (firstLetter + index) % LETTERS.length;
+    const fromNatural = scale.tonic + offset - (NAME_STEPS[letter] ?? 0);
+    const accidental = withinOctave(fromNatural + HALF_OCTAVE) - HALF_OCTAVE;
+    return { base: LETTERS[letter] ?? 'C', accidental };
+  });
+  // A made-up mode, like seven semitones in a row, would need more than two sharps or flats.
+  const isWritable = names.every((name) => Math.abs(name.accidental) <= MOST_ACCIDENTALS);
+  return isWritable ? names : undefined;
 }

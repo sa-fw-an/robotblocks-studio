@@ -49,6 +49,21 @@ test('scale-degree follows the key: degree 1 of G major is sol, degree 8 is sol 
   expect(playedPitches(world)).toEqual([['sol 4'], ['sol 5']]);
 });
 
+// v3 put some degrees an octave out; every degree above the tonic must climb from it.
+test.each([
+  { key: 'C', names: ['do 4', 're 4', 'mi 4', 'fa 4', 'sol 4', 'la 4', 'ti 4'] },
+  { key: 'A', names: ['la 4', 'ti 4', 'do♯ 5', 're 5', 'mi 5', 'fa♯ 5', 'sol♯ 5'] },
+  { key: 'F#', names: ['fa♯ 4', 'sol♯ 4', 'la♯ 4', 'ti 4', 'do♯ 5', 're♯ 5', 'mi♯ 5'] },
+])('scale degrees 1 to 7 of $key major climb from the tonic in octave 4', ({ key, names }) => {
+  const world = makeFakeWorld();
+  runBlock(setKey, world, { key, mode: 'major' });
+
+  for (let degree = 1; degree <= 7; degree++) runBlock(scaleDegree, world, { degree, octave: 4 });
+  for (let number = 0; number < 7; number++) runBlock(nthModalPitch, world, { number, octave: 4 });
+
+  expect(playedPitches(world)).toEqual([...names, ...names].map((name) => [name]));
+});
+
 test('nth-modal-pitch counts the mode from 0 and goes on into the next and last octaves', () => {
   const world = makeFakeWorld();
 
@@ -59,12 +74,15 @@ test('nth-modal-pitch counts the mode from 0 and goes on into the next and last 
   expect(playedPitches(world)).toEqual([['do 4'], ['do 5'], ['ti 3']]);
 });
 
-test('accidental moves each pitch by its semitones, as v3 does, so natural leaves fa# as it is', () => {
+test('accidental sets the sign on each pitch inside: natural fa# is fa, sharp fa# stays fa♯, flat ti is ti♭', () => {
   expect(playedPitches(holderAroundPitch(accidental, { accidental: 'natural' }, 'fa# 4'))).toEqual([
+    ['fa 4'],
+  ]);
+  expect(playedPitches(holderAroundPitch(accidental, { accidental: 'sharp' }, 'fa# 4'))).toEqual([
     ['fa♯ 4'],
   ]);
   expect(playedPitches(holderAroundPitch(accidental, { accidental: 'flat' }, 'ti 4'))).toEqual([
-    ['la♯ 4'],
+    ['ti♭ 4'],
   ]);
 });
 
