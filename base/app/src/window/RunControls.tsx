@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import type { RunStatus } from '@rbs/engine';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
-import { Icon, IconButton } from './icons';
+import { Icon, IconButton } from '@rbs/plugin-api';
 import type { RunEngine, RunSource } from './run-source';
 
 type RunControlsProps = {

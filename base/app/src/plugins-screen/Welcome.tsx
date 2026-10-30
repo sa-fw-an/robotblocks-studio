@@ -2,7 +2,7 @@ import './welcome.css';
 import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { FindText } from '../find-text';
-import { Icon, isIconName } from '../window/icons';
+import { Icon, isIconName } from '@rbs/plugin-api';
 import type { PresetCard } from './PresetCards';
 
 // How long the welcome takes to ease out after a choice: the same time as its leave motion in welcome.css.

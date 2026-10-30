@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Kernel } from '@rbs/kernel';
 import type { FindText } from '../find-text';
-import { Icon, isIconName } from '../window/icons';
+import { Icon, isIconName } from '@rbs/plugin-api';
 
 type ToolsListProps = {
   registry: Pick<Kernel['registry'], 'tools'>;

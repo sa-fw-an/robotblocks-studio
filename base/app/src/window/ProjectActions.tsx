@@ -15,8 +15,8 @@ import type { ExampleProject } from './ExamplesList';
 import { ToolsList } from '../tools/ToolsList';
 import { ShortcutsDialog } from './ShortcutsDialog';
 import { WindowDialog } from './WindowDialog';
-import { Icon, pluginIcon } from './icons';
-import type { IconName } from './icons';
+import { Icon, pluginIcon } from '@rbs/plugin-api';
+import type { IconName } from '@rbs/plugin-api';
 
 /** What the project actions need: storage, the words, the announcer, the examples, and ways to open the Plugins screen and close Settings. */
 export type ProjectActionsProps = {

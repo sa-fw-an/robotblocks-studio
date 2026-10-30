@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { Icon } from './icons';
-import type { IconName } from './icons';
+import { Icon } from '@rbs/plugin-api';
+import type { IconName } from '@rbs/plugin-api';
 
 type FileButtonProps = {
   label: string;
