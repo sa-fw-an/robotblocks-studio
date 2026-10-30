@@ -5,21 +5,25 @@ import { C4_SEMITONE, hertzOf } from '../pitch-hertz';
 import type { Tuning } from '../pitch-hertz';
 import type { PitchValue } from '../pitch-names';
 import { scaleStepsBetween, semitoneOfDegree } from '../scales';
-import { EQUAL_TEMPERAMENT, ratiosOf, TEMPERAMENT_NAMES } from '../temperaments';
+import { EQUAL_TEMPERAMENT, octaveRatioOf, ratiosOf, TEMPERAMENT_NAMES } from '../temperaments';
 import { tunedHertz } from '../tuned-hertz';
 
 const C4: PitchValue = { name: 'C', octave: 4 };
 const C_MAJOR = { tonic: 0, offsets: [0, 2, 4, 5, 7, 9, 11] };
 
-function tuningIn(name: string, base = C4): Tuning {
-  const ratios = ratiosOf(name, '1/1 9/8 5/4');
+function custom(ratios: string, octave = '2/1') {
+  return { ratios, octave };
+}
+
+function tuningIn(name: string, base = C4, saved = custom('1/1 9/8 5/4')): Tuning {
+  const ratios = ratiosOf(name, saved);
   if (ratios === undefined) throw new Error(`${name} is not a temperament`);
   return {
     key: { tonic: 'C', mode: 'major' },
     scale: C_MAJOR,
     isMovableDo: false,
     a4: 440,
-    temperament: { name, ratios, base },
+    temperament: { name, ratios, octaveRatio: octaveRatioOf(name, saved), base },
   };
 }
 
@@ -42,7 +46,7 @@ test('the temperaments are the ones 07 §8 lists, with v3 two meantones: 19 and 
     'meantone-quarter',
     'custom',
   ]);
-  expect(TEMPERAMENT_NAMES.map((name) => ratiosOf(name, '1/1 9/8')?.length)).toEqual([
+  expect(TEMPERAMENT_NAMES.map((name) => ratiosOf(name, custom('1/1 9/8'))?.length)).toEqual([
     12, 12, 12, 12, 5, 7, 17, 19, 31, 19, 21, 2,
   ]);
 });
@@ -102,15 +106,42 @@ test('a base pitch other than C takes its hertz from A too: G4 is 396 in just in
 });
 
 test('a custom temperament reads ratios starting at 1/1, each bigger than the last, all below 2/1', () => {
-  expect(ratiosOf('custom', '1/1 9/8 5/4 3/2')).toEqual([1, 9 / 8, 5 / 4, 3 / 2]);
-  expect(ratiosOf('custom', ' 1, 1.2, 1.5 ')).toEqual([1, 1.2, 1.5]);
-  expect(ratiosOf('custom', '9/8 5/4')).toBeUndefined();
-  expect(ratiosOf('custom', '1/1 5/4 9/8')).toBeUndefined();
-  expect(ratiosOf('custom', '1/1 3/2 2/1')).toBeUndefined();
-  expect(ratiosOf('custom', '1/1 lots')).toBeUndefined();
-  expect(ratiosOf('custom', '')).toBeUndefined();
-  expect(ratiosOf('custom', '1/1 6/5')).toEqual([1, 6 / 5]);
-  expect(ratiosOf('no-such-tuning', '1/1')).toBeUndefined();
+  expect(ratiosOf('custom', custom('1/1 9/8 5/4 3/2'))).toEqual([1, 9 / 8, 5 / 4, 3 / 2]);
+  expect(ratiosOf('custom', custom(' 1, 1.2, 1.5 '))).toEqual([1, 1.2, 1.5]);
+  expect(ratiosOf('custom', custom('9/8 5/4'))).toBeUndefined();
+  expect(ratiosOf('custom', custom('1/1 5/4 9/8'))).toBeUndefined();
+  expect(ratiosOf('custom', custom('1/1 3/2 2/1'))).toBeUndefined();
+  expect(ratiosOf('custom', custom('1/1 lots'))).toBeUndefined();
+  expect(ratiosOf('custom', custom(''))).toBeUndefined();
+  expect(ratiosOf('custom', custom('1/1 6/5'))).toEqual([1, 6 / 5]);
+  expect(ratiosOf('no-such-tuning', custom('1/1'))).toBeUndefined();
+});
+
+test('a custom octave of 3/1 lets the steps go above 2/1, but not up to it, and must be above 1/1', () => {
+  expect(ratiosOf('custom', custom('1/1 3/2 5/2', '3/1'))).toEqual([1, 3 / 2, 5 / 2]);
+  expect(ratiosOf('custom', custom('1/1 3/2 3/1', '3/1'))).toBeUndefined();
+  expect(ratiosOf('custom', custom('1/1', '1/1'))).toBeUndefined();
+  expect(ratiosOf('custom', custom('1/1', 'wide'))).toBeUndefined();
+});
+
+test('a custom octave of 3/1 plays a step three times higher an octave up, and a third an octave down', () => {
+  const tritave = tuningIn('custom', C4, custom('1/1 3/2', '3/1'));
+  const c4 = tunedHertz({ name: 'C', octave: 4 }, tritave);
+
+  expect(c4).toBeCloseTo(hertzOf(C4_SEMITONE, 440), 9);
+  expect(tunedHertz({ name: 'C', octave: 5 }, tritave)).toBeCloseTo(c4 * 3, 9);
+  expect(tunedHertz({ name: 'C', octave: 3 }, tritave)).toBeCloseTo(c4 / 3, 9);
+  expect(tunedHertz({ name: 'F#', octave: 5 }, tritave)).toBeCloseTo(c4 * 3 * 1.5, 9);
+});
+
+test('every other temperament repeats at 2/1, whatever the custom octave', () => {
+  const tritave = custom('1/1 3/2', '3/1');
+
+  expect(octaveRatioOf('custom', tritave)).toBe(3);
+  expect(TEMPERAMENT_NAMES.filter((name) => octaveRatioOf(name, tritave) !== 2)).toEqual([
+    'custom',
+  ]);
+  expect(octaveRatioOf('custom', custom('1/1'))).toBe(2);
 });
 
 test('scale degrees count from the tonic in octave 0, and scale steps can be measured', () => {

@@ -20,11 +20,12 @@ tool starts with. Without one it shows equal temperament from C4.
   and `custom`. Just and Pythagorean are written as ratios; the tool works out equal and meantone
   (2 to the power step over steps, or a chain of meantone fifths). v3's 1/3 and 1/4 comma meantones
   (19 and 21 steps) and the custom ratios come from music's `music.tuning` service.
-- The circle, as v3's: a tick for each semitone of equal temperament, and a dot for each step at
-  its cents, 0 at the top. The table gives each step's ratio, cents, hertz from the base pitch,
+- The circle, as v3's: the octave once round, 0 at the top. A tick for each semitone of equal
+  temperament below the octave, and a dot for each step at its cents. With a custom octave of 3/1
+  (1902 cents) there are 20 ticks. The table gives each step's ratio, cents, hertz from the base pitch,
   and the nearest equal semitone with how many cents off it is.
-- Pressing a dot or a step's button plays it. **Play all** plays up every step, the octave, then
-  down, 0.3 s each, on the electronic synth. The base pitch's hertz is equal temperament from
+- Pressing a dot or a step's button plays it. **Play all** plays up every step, the octave (the
+  custom octave for `custom`), then down, 0.3 s each, on the electronic synth. The base pitch's hertz is equal temperament from
   A4 = 440 Hz.
 - **Make blocks** writes `music.set-temperament` with the temperament and base pitch, in one
   edit step: one undo takes it back.
@@ -34,24 +35,34 @@ tool starts with. Without one it shows equal temperament from C4.
   widest gap when none is picked), as v3 does. **Remove step** takes the picked step out.
 - Each of these is one edit step that sets music's `custom-temperament` project setting, so one
   undo takes it back, and an undo shows in the open tool at once. Music checks each list: 1/1
-  first, each ratio higher than the last, all below 2/1. A list that breaks this is not saved,
-  and the tool says why.
+  first, each ratio higher than the last, all below the octave. A list that breaks this is not
+  saved, and the tool says why.
+- The custom temperament repeats at music's `custom-octave` setting (2/1 unless changed); every
+  other temperament repeats at 2/1. Cents are always true cents (1200 to 2/1), as in `.scl`
+  files. Add step's last gap and Equal divisions run up to the custom octave. **Edit as custom**
+  from another temperament sets the custom octave back to 2/1, in the same edit step.
 - **Load a .scl file** reads a Scala file (the common file for tunings) into the custom temperament
   and shows it, in one edit step. The file is only read as text, never run: a description line, a
   count, then one pitch a line, as cents (`701.955`, with a dot) or a ratio (`3/2`, or `2` for
   2/1); lines starting with `!` are comments, and words after a pitch are left out. The last pitch
-  must be 2/1, where music repeats the scale. A file that breaks these rules changes nothing, and
-  the tool says what is wrong. The description is not kept.
+  is where the scale repeats: it becomes the custom octave, so a file ending in `3/1` loads with
+  a custom octave of 3/1, in the same edit step. A file that breaks these rules changes nothing,
+  and the tool says what is wrong. The description is not kept.
 - **Save as .scl file** downloads the temperament shown as `temperament-<name>.scl`: its pitches
-  above 1/1, then 2/1. A ratio written as a fraction stays one; any other is written in cents, to
+  above 1/1, then its octave (2/1, or the custom octave). A ratio written as a fraction stays one; any other is written in cents, to
   6 decimals, so loading the file gives back the same ratios. Rewritten from v3's
   `utils/tuningformats.js` (`parseSclFile`) and `_exportScl`.
 - **Equal divisions** (custom only, v3's equal edit): from one step to another, the steps between
   are replaced by the number of divisions in equal steps of cents. The step after the last is the
-  octave. From a step to itself makes a fresh equal temperament of that many steps. At most 57
-  divisions, as in v3. One edit step.
-- Not built from v3: its other edit modes (a ratio repeated, dragging on the circle, octave
-  space), `.json` files, and more than one custom temperament.
+  octave. From a step to itself makes a fresh equal temperament of that many steps, dividing the
+  octave the custom temperament repeats at. At most 57 divisions, as in v3. One edit step.
+- **Octave space** (custom only, v3's octave space edit): type a new ratio for the custom
+  temperament to repeat at, like `3/1`, and press **Change octave**. Each step keeps its share of
+  the octave in cents, so a step halfway up stays halfway up. The ratio must be above 1/1. One
+  edit step sets the steps and music's `custom-octave` setting. Rewritten from v3's
+  `octaveSpaceEdit`.
+- Not built from v3: its other edit modes (a ratio repeated, dragging on the circle), `.json`
+  files, and more than one custom temperament.
 
 ## Needs
 

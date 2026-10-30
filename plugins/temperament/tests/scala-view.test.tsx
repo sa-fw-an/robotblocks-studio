@@ -55,3 +55,26 @@ test('Save as .scl file downloads the temperament shown as a .scl file', async (
     /^! temperament-equal\.scl\n!\nequal \(12 steps\)\n12\n/,
   );
 });
+
+test('a .scl file that repeats at 3/1 loads, setting the custom octave in the same edit step', async () => {
+  const record = await showTemperament();
+
+  pickFile('Tritave\n2\n5/3\n3/1\n');
+
+  await waitFor(() => {
+    expect(record.octave).toBe('3/1');
+  });
+  expect(record.custom).toEqual(['1/1', '5/3']);
+  expect(record.applied).toHaveLength(1);
+});
+
+test('a custom temperament that repeats at 3/1 saves as a .scl file ending with 3/1', async () => {
+  await showTemperament(undefined, ['1/1', '5/2'], '3/1');
+  fireEvent.change(screen.getByRole('combobox', { name: 'Temperament' }), {
+    target: { value: 'custom' },
+  });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Save as .scl file' }));
+
+  expect(String(downloads[0]?.contents)).toMatch(/\n2\n!\n5\/2\n3\/1\n$/);
+});

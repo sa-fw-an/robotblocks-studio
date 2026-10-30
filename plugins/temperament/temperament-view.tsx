@@ -4,14 +4,15 @@ import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import type { MusicPitchesService, MusicTuningService } from '../music/services';
 import { BASE_NAMES, baseHertz } from './base-pitch';
 import { EqualDivisionForm } from './equal-division-form';
+import { OctaveForm } from './octave-form';
 import { playHertz } from './play-steps';
 import { makeTemperamentBlock, readSetupTemperament } from './temperament-blocks';
 import type { TemperamentChoice } from './temperament-blocks';
 import { useProjectChanges } from './project-changes';
 import { ScalaButtons } from './scala-buttons';
 import { TemperamentCircle } from './temperament-circle';
-import { CUSTOM_TEMPERAMENT, TEMPERAMENT_NAMES, stepsOf } from './temperament-steps';
-import type { TemperamentStep } from './temperament-steps';
+import { CUSTOM_TEMPERAMENT, TEMPERAMENT_NAMES, octaveOf, stepsOf } from './temperament-steps';
+import type { ShownTemperament } from './temperament-steps';
 import { TemperamentTable } from './temperament-table';
 import { useCustomEdits } from './use-custom-edits';
 import type { CustomEdits } from './use-custom-edits';
@@ -120,16 +121,16 @@ function AddAndRemoveButtons({ api, pickedStep, edit }: CustomButtonsProps): Rea
   );
 }
 
-function CustomButtons(props: CustomButtonsProps & { steps: TemperamentStep[] }): ReactNode {
-  const { api, choice, change, steps, edit } = props;
+function CustomButtons(props: CustomButtonsProps & { shown: ShownTemperament }): ReactNode {
+  const { api, choice, change, shown, edit } = props;
   const isCustom = choice.name === CUSTOM_TEMPERAMENT;
   return (
     <>
       <ScalaButtons
         api={api}
         name={choice.name}
-        steps={steps}
-        loadRatios={edit.loadRatios}
+        shown={shown}
+        loadScala={edit.loadScala}
         showCustom={() => {
           change({ ...choice, name: CUSTOM_TEMPERAMENT });
         }}
@@ -138,7 +139,15 @@ function CustomButtons(props: CustomButtonsProps & { steps: TemperamentStep[] })
         {isCustom ? <AddAndRemoveButtons {...props} /> : <EditAsCustomButton {...props} />}
       </div>
       {isCustom && (
-        <EqualDivisionForm api={api} stepCount={steps.length} divide={edit.divideEqually} />
+        <>
+          <EqualDivisionForm api={api} stepCount={shown.steps.length} divide={edit.divideEqually} />
+          <OctaveForm
+            key={shown.octave.ratioText}
+            api={api}
+            octave={shown.octave}
+            changeOctave={edit.changeOctave}
+          />
+        </>
       )}
       <p role="alert">{edit.isRefused ? api.text.find('refused') : ''}</p>
     </>
@@ -150,14 +159,13 @@ export function TemperamentView({ api, toolWindow }: ToolProps): ReactNode {
   useProjectChanges();
   const [choice, setChoice] = useState(() => readSetupTemperament(api, toolWindow.openedFrom));
   const [pickedStep, setPickedStep] = useState<number | undefined>(undefined);
-  const steps = stepsOf(choice.name, api.services.get<MusicTuningService>('music.tuning'));
+  const tuning = api.services.get<MusicTuningService>('music.tuning');
+  const steps = stepsOf(choice.name, tuning);
+  const shown = { steps, octave: octaveOf(choice.name, tuning) };
   const baseHz = baseHertz(choice.base, api.services.get<MusicPitchesService>('music.pitches'));
-  const player = usePlayAll(
-    api,
-    baseHz,
-    steps.map((step) => step.ratio),
-  );
-  const edit = useCustomEdits({ api, steps, pickedStep, pick: setPickedStep });
+  const ratios = steps.map((step) => step.ratio);
+  const player = usePlayAll(api, { baseHz, ratios, octaveRatio: shown.octave.ratio });
+  const edit = useCustomEdits({ api, ...shown, pickedStep, pick: setPickedStep });
   const pick = (index: number) => {
     setPickedStep(index);
     playHertz(api, baseHz * (steps[index]?.ratio ?? 1));
@@ -174,9 +182,9 @@ export function TemperamentView({ api, toolWindow }: ToolProps): ReactNode {
     <div className="rbs-tool-stack">
       <ChoiceBoxes {...choiceProps} />
       <TemperamentButtons api={api} choice={choice} player={player} />
-      <CustomButtons {...choiceProps} pickedStep={pickedStep} edit={edit} steps={steps} />
+      <CustomButtons {...choiceProps} pickedStep={pickedStep} edit={edit} shown={shown} />
       <TemperamentCircle
-        steps={steps}
+        shown={shown}
         pickedStep={shownStep}
         label={api.text.find('circle')}
         pick={pick}

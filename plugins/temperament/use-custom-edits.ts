@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
-import type { MusicTuningService } from '../music/services';
+import type { CustomTemperament, MusicTuningService } from '../music/services';
 import {
   withCents,
   withEqualDivisions,
+  withOctave,
   withRatio,
   withStepAdded,
   withoutStep,
@@ -15,18 +16,21 @@ import type { TemperamentStep } from './temperament-steps';
 type EditsSetup = {
   api: PluginApi;
   steps: readonly TemperamentStep[];
+  // The ratio the shown temperament repeats at, where its last step's gap ends.
+  octave: TemperamentStep;
   pickedStep: number | undefined;
   pick: (step: number | undefined) => void;
 };
 
 // Each action is one edit step, so one undo takes it back (05 §4.3). Music says no to a list that breaks its rules.
-function saveRatios(api: PluginApi, ratios: readonly string[], label: string): boolean {
-  const change = api.services.get<MusicTuningService>('music.tuning').customRatiosChange(ratios);
-  if (change === undefined) return false;
+function saveCustom(api: PluginApi, custom: CustomTemperament, label: string): boolean {
+  const tuning = api.services.get<MusicTuningService>('music.tuning');
+  const changes = tuning.customTemperamentChanges(custom);
+  if (changes === undefined) return false;
   api.program.apply({
     label: `temperament.steps.${label}`,
     source: 'tool',
-    changes: [change],
+    changes,
     focus: [],
   });
   return true;
@@ -37,14 +41,17 @@ function exactText(step: TemperamentStep): string {
 }
 
 /** The changes the tool makes to music's custom temperament, and whether the last one was refused. */
-export function useCustomEdits({ api, steps, pickedStep, pick }: EditsSetup) {
+export function useCustomEdits({ api, steps, octave, pickedStep, pick }: EditsSetup) {
   const [isRefused, setIsRefused] = useState(false);
   const ratios = steps.map((step) => step.ratioText);
-  const save = (changed: readonly string[], label: string): boolean => {
-    const isSaved = saveRatios(api, changed, label);
+  const stepCents = { steps: steps.map((step) => step.cents), octave: octave.cents };
+  const saveAt = (changed: readonly string[], octaveText: string, label: string): boolean => {
+    const isSaved = saveCustom(api, { ratios: changed, octave: octaveText }, label);
     setIsRefused(!isSaved);
     return isSaved;
   };
+  const save = (changed: readonly string[], label: string) =>
+    saveAt(changed, exactText(octave), label);
   return {
     isRefused,
     // Worked-out ratios are shown to 4 decimals, so they are saved from the exact ratio instead.
@@ -54,18 +61,20 @@ export function useCustomEdits({ api, steps, pickedStep, pick }: EditsSetup) {
     changeCents: (step: number, cents: number) =>
       save(withCents(ratios, step, cents), 'changeStep'),
     addStep: () => {
-      const cents = steps.map((step) => step.cents);
-      const { ratios: changed, added } = withStepAdded(ratios, cents, pickedStep);
+      const { ratios: changed, added } = withStepAdded(ratios, stepCents, pickedStep);
       if (save(changed, 'addStep')) pick(added);
     },
     removeStep: (step: number) => {
       if (save(withoutStep(ratios, step), 'removeStep')) pick(undefined);
     },
     divideEqually: (division: EqualDivision) => {
-      const cents = steps.map((step) => step.cents);
-      if (save(withEqualDivisions(ratios, cents, division), 'divideEqually')) pick(undefined);
+      if (save(withEqualDivisions(ratios, stepCents, division), 'divideEqually')) pick(undefined);
     },
-    loadRatios: (loaded: readonly string[]) => save(loaded, 'loadScala'),
+    changeOctave: (changed: TemperamentStep) => {
+      const stretched = withOctave(ratios, stepCents, changed.cents);
+      saveAt(stretched, changed.ratioText, 'changeOctave');
+    },
+    loadScala: (loaded: CustomTemperament) => saveAt(loaded.ratios, loaded.octave, 'loadScala'),
   };
 }
 

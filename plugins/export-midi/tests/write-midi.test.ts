@@ -149,6 +149,19 @@ test('a pitch between two keys plays the nearest key, bent to the pitch', () => 
   expect(file.tracks[1]).toContainEqual({ tick: 480, bytes: [0xe0, 0, 64] });
 });
 
+test('notes of a temperament that repeats at 3/1 play the nearest key, bent to the pitch', () => {
+  const tritaves = [MIDDLE_C_HZ * 3, MIDDLE_C_HZ * 9, MIDDLE_C_HZ / 3];
+  const file = readWritten(tritaves.map((hz, index) => note({ hz, at: index })));
+
+  // 3/1 is a fifth and an octave plus 1.955 cents: G5 bent up, D7 bent up twice as far, F2 bent down.
+  expect(file.tracks[1]).toContainEqual({ tick: 0, bytes: [0xe0, 80, 64] });
+  expect(file.tracks[1]).toContainEqual({ tick: 0, bytes: [0x90, 79, 64] });
+  expect(file.tracks[1]).toContainEqual({ tick: 480, bytes: [0xe0, 32, 65] });
+  expect(file.tracks[1]).toContainEqual({ tick: 480, bytes: [0x90, 98, 64] });
+  expect(file.tracks[1]).toContainEqual({ tick: 960, bytes: [0xe0, 48, 63] });
+  expect(file.tracks[1]).toContainEqual({ tick: 960, bytes: [0x90, 41, 64] });
+});
+
 test('a note that ends as the next one on its key starts is turned off first, so both are heard', () => {
   const file = readWritten([note(), note({ at: 1 })]);
 

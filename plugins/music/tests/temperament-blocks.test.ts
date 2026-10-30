@@ -46,6 +46,27 @@ test('a custom temperament comes from its setting and may have any number of ste
   expect(bookedHertz(world)[0]).toBeCloseTo((C4_HZ * 5) / 4, 10);
 });
 
+test('an old project with no custom octave saved repeats the custom temperament at 2/1', () => {
+  const world = makeFakeWorld({ settings: { 'custom-temperament': JUST_MAJOR_SCALE } });
+
+  runBlock(setTemperament, world, { temperament: 'custom', base: C4 });
+  runBlock(pitch, world, { pitch: 'mi 5' });
+
+  expect(bookedHertz(world)[0]).toBeCloseTo(((C4_HZ * 5) / 4) * 2, 10);
+});
+
+test('a custom octave of 3/1 plays mi 5 three times mi 4, and mi 3 a third of it', () => {
+  const settings = { 'custom-temperament': JUST_MAJOR_SCALE, 'custom-octave': '3/1' };
+  const world = makeFakeWorld({ settings });
+
+  runBlock(setTemperament, world, { temperament: 'custom', base: C4 });
+  runBlock(pitch, world, { pitch: 'mi 5' });
+  runBlock(pitch, world, { pitch: 'mi 3' });
+
+  expect(bookedHertz(world)[0]).toBeCloseTo(((C4_HZ * 5) / 4) * 3, 10);
+  expect(bookedHertz(world)[1]).toBeCloseTo((C4_HZ * 5) / 4 / 3, 10);
+});
+
 test('set-temperament stops the thread when the custom ratios cannot be read, or the name is unknown', () => {
   const unreadable = makeFakeWorld({ settings: { 'custom-temperament': '3/2 1/1' } });
   expect(() => runBlock(setTemperament, unreadable, { temperament: 'custom', base: C4 })).toThrow(

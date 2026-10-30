@@ -23,15 +23,18 @@ export function withCents(ratios: readonly string[], step: number, cents: number
   return ratios.with(step, writeRatio(ratioOfCents(cents)));
 }
 
+/** Each step's cents above the base pitch, and the octave's, where the custom temperament repeats. */
+export type StepCents = { steps: readonly number[]; octave: number };
+
 // The gap above a step, in cents, up to the next step, or to the octave after the last one.
-function gapAfter(cents: readonly number[], step: number): number {
-  return (cents[step + 1] ?? CENTS_PER_OCTAVE) - (cents[step] ?? 0);
+function gapAfter(cents: StepCents, step: number): number {
+  return (cents.steps[step + 1] ?? cents.octave) - (cents.steps[step] ?? 0);
 }
 
 // With no step picked, v3 adds one in the widest gap.
-function widestGapStep(cents: readonly number[]): number {
+function widestGapStep(cents: StepCents): number {
   let widest = 0;
-  for (let step = 1; step < cents.length; step++) {
+  for (let step = 1; step < cents.steps.length; step++) {
     if (gapAfter(cents, step) > gapAfter(cents, widest)) widest = step;
   }
   return widest;
@@ -40,13 +43,13 @@ function widestGapStep(cents: readonly number[]): number {
 /** The list with a new step after the picked one, or in the widest gap when none is picked. */
 export function withStepAdded(
   ratios: readonly string[],
-  cents: readonly number[],
+  cents: StepCents,
   picked: number | undefined,
 ): { ratios: string[]; added: number } {
   // v3 adds the step halfway, in cents, across the gap.
   const after = picked ?? widestGapStep(cents);
   const added = after + 1;
-  const halfway = (cents[after] ?? 0) + gapAfter(cents, after) / 2;
+  const halfway = (cents.steps[after] ?? 0) + gapAfter(cents, after) / 2;
   const ratio = writeRatio(ratioOfCents(halfway));
   return { ratios: ratios.toSpliced(added, 0, ratio), added };
 }
@@ -55,9 +58,9 @@ export function withStepAdded(
 export type EqualDivision = { from: number; to: number; divisions: number };
 
 // From a step to itself makes a fresh equal temperament of the whole octave, as in v3.
-function equalOctave(divisions: number): string[] {
+function equalOctave(divisions: number, octaveCents: number): string[] {
   const above = Array.from({ length: divisions - 1 }, (_unused, step) =>
-    writeRatio(ratioOfCents(((step + 1) * CENTS_PER_OCTAVE) / divisions)),
+    writeRatio(ratioOfCents(((step + 1) * octaveCents) / divisions)),
   );
   return ['1/1', ...above];
 }
@@ -65,18 +68,31 @@ function equalOctave(divisions: number): string[] {
 /** The list with the steps between two steps replaced by equal steps in cents, or a fresh equal octave (v3 `equalEdit`). */
 export function withEqualDivisions(
   ratios: readonly string[],
-  cents: readonly number[],
+  cents: StepCents,
   { from, to, divisions }: EqualDivision,
 ): string[] {
-  if (from === to) return equalOctave(divisions);
+  if (from === to) return equalOctave(divisions, cents.octave);
   const low = Math.min(from, to);
   const high = Math.max(from, to);
-  const lowCents = cents[low] ?? 0;
-  const gap = (cents[high] ?? CENTS_PER_OCTAVE) - lowCents;
+  const lowCents = cents.steps[low] ?? 0;
+  const gap = (cents.steps[high] ?? cents.octave) - lowCents;
   const between = Array.from({ length: divisions - 1 }, (_unused, step) =>
     writeRatio(ratioOfCents(lowCents + (gap * (step + 1)) / divisions)),
   );
   return [...ratios.slice(0, low + 1), ...between, ...ratios.slice(high)];
+}
+
+/** The list for a new octave, each step keeping its share of the octave in cents (v3 `octaveSpaceEdit`). */
+export function withOctave(
+  ratios: readonly string[],
+  cents: StepCents,
+  octaveCents: number,
+): string[] {
+  return ratios.map((ratio, step) => {
+    if (step === 0) return ratio;
+    const share = (cents.steps[step] ?? 0) / cents.octave;
+    return writeRatio(ratioOfCents(share * octaveCents));
+  });
 }
 
 /** The list without one step. */

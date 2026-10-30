@@ -89,14 +89,15 @@ function intervalHertz(
 }
 
 // Our own meantone and the custom list count steps from the base pitch, playing each pitch at its nearest step.
+// Each 12 semitones up is one more octave ratio, so a custom octave of 3/1 makes C5 three times C4, as in v3.
 function stepHertz(semitone: number, tuning: Tuning): number {
-  const { ratios, base } = tuning.temperament;
+  const { ratios, octaveRatio, base } = tuning.temperament;
   const baseSemitone = semitoneOf(base, tuning) ?? 0;
   const stepsPerOctave = ratios.length;
   const step = Math.round(((semitone - baseSemitone) * stepsPerOctave) / SEMITONES_PER_OCTAVE);
   const octaves = Math.floor(step / stepsPerOctave);
   const ratio = ratios[step - octaves * stepsPerOctave] ?? 1;
-  return hertzOf(baseSemitone, tuning.a4) * OCTAVE_RATIO ** octaves * ratio;
+  return hertzOf(baseSemitone, tuning.a4) * octaveRatio ** octaves * ratio;
 }
 
 const EQUAL_PREFIX = 'equal-';

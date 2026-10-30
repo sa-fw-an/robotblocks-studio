@@ -7,7 +7,6 @@ const MILLISECONDS_PER_SECOND = 1000;
 const PREVIEW_INSTRUMENT = 'sound.electronic-synth';
 const PREVIEW_CHANNEL = 'temperament';
 const PREVIEW_VOLUME = 50;
-const OCTAVE_RATIO = 2;
 
 /** Plays one hertz at once, as a preview outside any run. */
 export function playHertz(api: PluginApi, hz: number): void {
@@ -21,17 +20,17 @@ export function playHertz(api: PluginApi, hz: number): void {
 }
 
 /** The ratios Play all goes through: up every step, the octave, then back down, as v3 does. */
-export function playAllOrder(ratios: readonly number[]): number[] {
-  return [...ratios, OCTAVE_RATIO, ...ratios.toReversed()];
+export function playAllOrder(ratios: readonly number[], octaveRatio: number): number[] {
+  return [...ratios, octaveRatio, ...ratios.toReversed()];
 }
 
 /** Plays every step up and down with page timers (a preview, not program time), telling `hear` each step, then -1. Gives back a stop. */
 export function playAllSteps(
   api: PluginApi,
-  steps: { baseHz: number; ratios: readonly number[] },
+  steps: { baseHz: number; ratios: readonly number[]; octaveRatio: number },
   hear: (step: number) => void,
 ): () => void {
-  const order = playAllOrder(steps.ratios);
+  const order = playAllOrder(steps.ratios, steps.octaveRatio);
   let next = 0;
   const playNext = () => {
     const ratio = order[next];
