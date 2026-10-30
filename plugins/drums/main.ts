@@ -15,7 +15,7 @@ import { DRUMS_TEMPLATES } from './templates';
 // Noise has no pitch, so the hz a synth's hit plays at is never used.
 const NO_PITCH_HZ = 0;
 
-// Drums play as recorded, to their end, as in v3. Nothing loads until a project uses it (07 §10.3).
+// Drums play as recorded, to their end. Nothing loads until a project uses it (07 §10.3).
 function registerKit(api: PluginApi): void {
   const sound = api.services.get<SoundService>('sound');
   for (const kitSound of KIT) {

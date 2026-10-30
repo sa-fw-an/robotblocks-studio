@@ -9,7 +9,7 @@ const LIVE_RUN = { isHeadless: false };
 const drumSlotType = contents.slotTypes?.[0];
 const SAMPLES_FOLDER = new URL('../samples/', import.meta.url);
 
-test("starting adds v3's full kit, animals too, as recordings, then the noises as synths", async () => {
+test('starting adds the full kit, animals too, as recordings, then the noises as synths', async () => {
   const { record } = await startDrums();
 
   expect(record.registered.map((instrument) => instrument.name)).toEqual([
@@ -59,7 +59,7 @@ test('every kit sound plays a recording that is a file in samples/, and every fi
   expect(files.map((file) => new URL(file, SAMPLES_FOLDER).href).sort()).toEqual(urls.sort());
 });
 
-test("kit sounds keep v3's default volumes, so volume 50 plays the gong at 70", async () => {
+test('kit sounds keep their default volumes, so volume 50 plays the gong at 70', async () => {
   const { record } = await startDrums();
   const gong = record.registered.find((instrument) => instrument.name === 'drums.gong');
 

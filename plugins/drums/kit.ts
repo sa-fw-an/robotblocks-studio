@@ -7,8 +7,8 @@ export type KitSound = { id: string; defaultVolume?: number };
 /** A noise for `play-noise`: a sound the `sound` service's synths make, not a recording. */
 type Noise = KitSound & { synth: SynthName };
 
-// v3's drums and effects (synthutils.js DRUMNAMES), each played from its recording in samples/,
-// with v3's default volumes (DEFAULTSYNTHVOLUME). Without one, volume 50 plays at 50.
+// The drums and effects, each played from its recording in samples/, with its default volume.
+// Without one, volume 50 plays at 50.
 export const DRUMS: readonly KitSound[] = [
   { id: 'kick', defaultVolume: 100 },
   { id: 'snare' },
@@ -41,7 +41,7 @@ export const EFFECTS: readonly KitSound[] = [
   { id: 'raindrop' },
 ];
 
-// v3 keeps its animal sounds in a family of their own (synthutils.js DRUMNAMES, "animal").
+// The animal sounds are a family of their own.
 export const ANIMALS: readonly KitSound[] = [
   { id: 'cat' },
   { id: 'cricket' },
