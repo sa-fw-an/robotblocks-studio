@@ -28,12 +28,12 @@ export async function tap(page: Page, target: Locator): Promise<void> {
   await page.touchscreen.tap(at.x, at.y);
 }
 
-/** Every button, text box and tab on screen that is smaller than 44 px either way, by its name (09 §8.1). */
+/** Every button, text box, tab and switch on screen that is smaller than 44 px either way, by its name (09 §8.1). */
 export function smallControls(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const SMALLEST_TOUCH_PX = 44;
     const controls = document.querySelectorAll<HTMLElement>(
-      'button:not(.rbs-palette-block), input:not([type="file"], [type="radio"], [type="checkbox"]), select, [role="tab"]',
+      'button:not(.rbs-palette-block), input:not([type="file"], [type="radio"], [type="checkbox"]), select, [role="tab"], [role="switch"]',
     );
     return (
       [...controls]
@@ -49,9 +49,28 @@ export function smallControls(page: Page): Promise<string[]> {
   });
 }
 
-/** Every button, text box and tab that sticks out of the screen, by its name. */
-export function controlsOffScreen(page: Page): Promise<string[]> {
+/** The parts of a phone's screen under its notch, rounded corners and home bar, in CSS pixels. */
+export type SafeAreaInsets = { top: number; right: number; bottom: number; left: number };
+
+const NO_INSETS: SafeAreaInsets = { top: 0, right: 0, bottom: 0, left: 0 };
+
+/** Every text box on screen whose words are under 16 px, which a phone's browser zooms into, by its name. */
+export function smallTextBoxes(page: Page): Promise<string[]> {
   return page.evaluate(() => {
+    const SMALLEST_TEXT_PX = 16;
+    const boxes = document.querySelectorAll<HTMLElement>(
+      'input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea',
+    );
+    return [...boxes]
+      .filter((box) => box.checkVisibility({ visibilityProperty: true }))
+      .filter((box) => parseFloat(getComputedStyle(box).fontSize) < SMALLEST_TEXT_PX)
+      .map((box) => box.getAttribute('aria-label') ?? box.id);
+  });
+}
+
+/** Every button, text box and tab that sticks out of the screen, or into its insets, by its name. */
+export function controlsOffScreen(page: Page, insets = NO_INSETS): Promise<string[]> {
+  return page.evaluate((edges) => {
     // A control in a list that scrolls is reached by scrolling, so only fixed controls must be on screen.
     function isInScrollingArea(control: HTMLElement): boolean {
       for (let area = control.parentElement; area !== null; area = area.parentElement) {
@@ -67,10 +86,57 @@ export function controlsOffScreen(page: Page): Promise<string[]> {
       .filter((control) => !isInScrollingArea(control))
       .filter((control) => {
         const box = control.getBoundingClientRect();
-        return box.left < 0 || box.top < 0 || box.right > innerWidth || box.bottom > innerHeight;
+        const isOutside = box.left < edges.left || box.top < edges.top;
+        return (
+          isOutside ||
+          box.right > innerWidth - edges.right ||
+          box.bottom > innerHeight - edges.bottom
+        );
       })
       .map((control) => control.getAttribute('aria-label') ?? control.textContent);
+  }, insets);
+}
+
+/** Makes the browser report a phone's safe-area insets, as an iPhone's notch and home bar would. */
+export async function setSafeAreaInsets(page: Page, insets: SafeAreaInsets): Promise<void> {
+  const browser = await page.context().newCDPSession(page);
+  await browser.send('Emulation.setSafeAreaInsetsOverride', { insets });
+}
+
+/** Pairs of the toolbar's parts (title, buttons, run controls) that lie over each other, by their names. */
+export function overlappingToolbarParts(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const parts = [
+      ...document.querySelectorAll<HTMLElement>('.rbs-toolbar :is(.rbs-title, button)'),
+    ];
+    const boxes = parts.map((part) => ({
+      name: part.getAttribute('aria-label') ?? part.textContent,
+      box: part.getBoundingClientRect(),
+    }));
+    const overlaps: string[] = [];
+    boxes.forEach((one, index) => {
+      for (const other of boxes.slice(index + 1)) {
+        const isApartSideways = one.box.right <= other.box.left || other.box.right <= one.box.left;
+        const isApartUpDown = one.box.bottom <= other.box.top || other.box.bottom <= one.box.top;
+        if (!isApartSideways && !isApartUpDown) overlaps.push(`${one.name} / ${other.name}`);
+      }
+    });
+    return overlaps;
   });
+}
+
+/** Where an element is on the page, to the nearest whole px, so sub-pixel rounding never fails a check. */
+export async function roundedBox(
+  target: Locator,
+): Promise<Record<'x' | 'y' | 'width' | 'height', number>> {
+  const box = await target.boundingBox();
+  if (box === null) throw new Error('The element is not on the page');
+  return {
+    x: Math.round(box.x),
+    y: Math.round(box.y),
+    width: Math.round(box.width),
+    height: Math.round(box.height),
+  };
 }
 
 /** How far the page scrolls sideways; 0 means nothing sticks out. */

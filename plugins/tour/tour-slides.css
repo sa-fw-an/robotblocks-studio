@@ -249,6 +249,8 @@
     width: auto;
     height: auto;
     max-height: none;
+    padding: max(1rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
+      max(1.25rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
     border: 0;
     border-radius: 0;
   }

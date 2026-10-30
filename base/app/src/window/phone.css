@@ -3,11 +3,16 @@
 /* The run controls get their own row, so they stay visible on every tab. */
 .rbs-window[data-phone-view] .rbs-toolbar {
   flex-wrap: wrap;
-  padding-inline: 0.25rem;
+  padding-inline: 0.5rem;
 }
 
 .rbs-window[data-phone-view] .rbs-toolbar-start {
   flex: 1;
+}
+
+/* The title's box may shrink, so a long title is cut with "…" instead of pushing undo and redo over the buttons. */
+.rbs-window[data-phone-view] .rbs-toolbar-start > .rbs-space-item:has(.rbs-title) {
+  min-width: 0;
 }
 
 .rbs-window[data-phone-view] .rbs-run {
@@ -185,23 +190,61 @@
   border-radius: 0;
 }
 
-.rbs-window[data-phone-view] .rbs-settings-body {
-  flex-direction: column;
-  overflow: auto;
-}
+/* A phone held upright shows the sections above the page; held sideways it keeps the two columns,
+   or a picked section's page would sit below the fold. */
+@media (max-width: 599px) {
+  .rbs-window[data-phone-view] .rbs-settings-body {
+    flex-direction: column;
+    overflow: auto;
+  }
 
-.rbs-window[data-phone-view] .rbs-settings-sections {
-  width: auto;
-  overflow: visible;
-  border-inline-end: none;
-  border-block-end: 1px solid var(--ui-border);
-}
+  .rbs-window[data-phone-view] .rbs-settings-sections {
+    width: auto;
+    overflow: visible;
+    border-inline-end: none;
+    border-block-end: 1px solid var(--ui-border);
+  }
 
-.rbs-window[data-phone-view] .rbs-settings-page {
-  overflow: visible;
+  .rbs-window[data-phone-view] .rbs-settings-page {
+    overflow: visible;
+  }
 }
 
 .rbs-window[data-phone-view] .rbs-setting-row,
 .rbs-window[data-phone-view] .rbs-choice-buttons {
   flex-wrap: wrap;
+}
+
+/* Held sideways a phone is wide but short: the run controls share the toolbar's one row, and the bottom bar puts
+   each icon beside its word, so the blocks keep the height (09 §4). */
+@media (min-width: 600px) {
+  .rbs-window[data-phone-view] .rbs-toolbar {
+    flex-wrap: nowrap;
+  }
+
+  .rbs-window[data-phone-view] .rbs-toolbar-end {
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  .rbs-window[data-phone-view] .rbs-run {
+    order: 0;
+    flex-basis: auto;
+  }
+
+  .rbs-phone-bar button {
+    flex-direction: row;
+    gap: 0.5rem;
+    min-height: var(--rbs-touch);
+    font-size: var(--rbs-text-sm);
+  }
+}
+
+/* A phone's browser zooms the page into a text box whose words are under 16 px, and leaves it zoomed. The Plugins
+   screen and pickers open outside the window, so the phone sizes choose this, not the window's phone view. */
+@media (max-width: 599px), (max-height: 499px) {
+  :is(.rbs-window, .rbs-dialog, .rbs-picker-panel)
+    :is(input, select, textarea):not([type='checkbox'], [type='radio']) {
+    font-size: 16px;
+  }
 }

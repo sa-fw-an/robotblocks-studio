@@ -85,7 +85,18 @@ export function SettingsScreen(props: SettingsScreenProps): ReactNode {
   const titleId = useId();
   const [chosen, setChosen] = useState(sections[0]?.name ?? '');
   const [search, setSearch] = useState('');
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const sectionsRef = useRef<HTMLElement>(null);
   useFocusReturn();
+
+  // On a phone the sections sit above the page and scroll with it, so a picked section brings its page to the top,
+  // once the new page is drawn and can scroll that far. Elsewhere the body doesn't scroll, so this does nothing.
+  function choose(name: string): void {
+    setChosen(name);
+    requestAnimationFrame(() => {
+      bodyRef.current?.scrollTo({ top: sectionsRef.current?.offsetHeight ?? 0 });
+    });
+  }
 
   // Not modal, so the toolbar's Stop still works while it is open (09 §5).
   function closeOnEscape(event: KeyboardEvent): void {
@@ -98,10 +109,10 @@ export function SettingsScreen(props: SettingsScreenProps): ReactNode {
   return (
     <div className="rbs-settings" role="dialog" aria-labelledby={titleId} onKeyDown={closeOnEscape}>
       <SettingsHeader titleId={titleId} findText={findText} close={close} />
-      <div className="rbs-settings-body">
-        <nav className="rbs-settings-sections">
+      <div ref={bodyRef} className="rbs-settings-body">
+        <nav ref={sectionsRef} className="rbs-settings-sections">
           <SearchBox search={search} setSearch={setSearch} findText={findText} />
-          <SectionList sections={sections} chosen={chosen} choose={setChosen} findText={findText} />
+          <SectionList sections={sections} chosen={chosen} choose={choose} findText={findText} />
         </nav>
         <SettingsPage {...props} chosen={chosen} search={search} />
       </div>

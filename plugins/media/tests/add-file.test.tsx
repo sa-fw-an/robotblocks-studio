@@ -44,7 +44,9 @@ test('a file the store refuses adds nothing and says why', async () => {
 test('the toolbar button opens the file picker, and a picked file is added', async () => {
   const world = await startMedia();
   render(<AddFileButton api={world.api} />);
-  const input = screen.getByLabelText<HTMLInputElement>('media.add-file.label');
+  const input = screen.getByLabelText<HTMLInputElement>('media.add-file.label', {
+    selector: 'input',
+  });
 
   expect(screen.getByRole('button', { name: 'media.add-file.label' })).toBeDefined();
   expect(input.accept).toBe('image/*,audio/*,.json,.txt');
@@ -53,4 +55,14 @@ test('the toolbar button opens the file picker, and a picked file is added', asy
   await waitFor(() => {
     expect(world.happened.steps).toHaveLength(1);
   });
+});
+
+test('the toolbar button is an icon with a tip, so its long words never crowd the toolbar', async () => {
+  const world = await startMedia();
+  render(<AddFileButton api={world.api} />);
+  const button = screen.getByRole('button', { name: 'media.add-file.label' });
+
+  expect(button.className).toBe('rbs-icon-button');
+  expect(button.dataset.tip).toBe('media.add-file.label');
+  expect(button.textContent).toBe('');
 });

@@ -16,9 +16,11 @@ import {
   bottomBar,
   controlsOffScreen,
   openPalettes,
+  roundedBox,
   showView,
   sidewaysOverflow,
   smallControls,
+  smallTextBoxes,
   tap,
 } from './phone-page';
 
@@ -63,6 +65,7 @@ async function editStepsInSheet(page: Page): Promise<void> {
   await tap(page, workspace(page).getByRole('button', { name: 'steps: 100' }));
   const sheet = page.getByRole('dialog');
   await expect(sheet).toHaveClass(/is-sheet/);
+  expect(await smallTextBoxes(page)).toEqual([]);
   await sheet.getByRole('textbox').fill('200');
   await sheet.getByRole('button', { name: 'OK' }).tap();
   await expect(workspace(page).getByRole('button', { name: 'steps: 200' })).toBeVisible();
@@ -101,6 +104,18 @@ async function checkEveryView(page: Page): Promise<void> {
   }
   await openPalettes(page);
   expect(await smallControls(page)).toEqual([]);
+  expect(await smallTextBoxes(page)).toEqual([]);
+}
+
+// One heading, file pickers drawn as the dialog's buttons, and a list with no bullets.
+async function expectMyProjectsStyled(myProjects: Locator): Promise<void> {
+  await expect(myProjects.getByRole('heading')).toHaveCount(1);
+  for (const picker of ['Open a file…', 'Import backup…']) {
+    const button = myProjects.locator('label', { hasText: picker });
+    await expect(button).toHaveCSS('border-radius', '8px');
+    expect((await roundedBox(button)).height).toBeGreaterThanOrEqual(44);
+  }
+  await expect(myProjects.getByRole('list')).toHaveCSS('list-style-type', 'none');
 }
 
 async function openMyProjectsAndSettings(page: Page): Promise<void> {
@@ -111,6 +126,9 @@ async function openMyProjectsAndSettings(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'My projects…' }).tap();
   const myProjects = page.getByRole('dialog', { name: 'My projects' });
   await expect(myProjects).toBeVisible();
+  // It rises into place first, so the check waits for the rise to end.
+  await expect.poll(() => roundedBox(myProjects)).toEqual({ x: 0, y: 0, ...page.viewportSize() });
+  await expectMyProjectsStyled(myProjects);
   expect(await sidewaysOverflow(page)).toBe(0);
   expect(await smallControls(page)).toEqual([]);
   await myProjects.getByRole('button', { name: 'Close' }).tap();
