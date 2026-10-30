@@ -135,3 +135,92 @@
 .rhythm-maker .rhythm-maker-piece[data-state='counting'] {
   border-color: var(--ui-accent);
 }
+
+/* The circular view (v3's): one ring per ruler, its pieces as arcs, as big as the window has room for. */
+.rhythm-maker:has(.rhythm-maker-circle) {
+  height: 100%;
+}
+
+.rhythm-maker-circle {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 0;
+  padding: 0.5rem;
+  background: var(--ui-bg);
+}
+
+.rhythm-maker-circle svg {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 12rem;
+  max-height: 22rem;
+}
+
+.rhythm-maker-arc {
+  cursor: pointer;
+}
+
+/* A focused arc shows its own edge, not the window's box outline, which would cover half the circle. */
+.rhythm-maker .rhythm-maker-arc:focus-visible {
+  outline: none;
+}
+
+.rhythm-maker-arc path {
+  fill: var(--ui-panel);
+  stroke: var(--ui-border);
+  stroke-width: 1;
+}
+
+.rhythm-maker-arc.is-shaded path {
+  fill: var(--rbs-surface-selected);
+}
+
+.rhythm-maker-arc.is-rest path {
+  fill: var(--ui-bg);
+  stroke-dasharray: 4 3;
+}
+
+.rhythm-maker-arc text {
+  fill: var(--ui-text);
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.rhythm-maker-arc.is-rest text {
+  fill: var(--ui-muted);
+}
+
+.rhythm-maker-arc:is([data-state='playing'], [data-state='listening']) path {
+  fill: var(--ui-accent);
+}
+
+.rhythm-maker-arc:is([data-state='playing'], [data-state='listening']) text {
+  fill: var(--ui-textOnColor);
+}
+
+.rhythm-maker-arc[data-state='counting'] path,
+.rhythm-maker-arc:focus-visible path {
+  stroke: var(--ui-focus);
+  stroke-width: 3;
+}
+
+.rhythm-maker-start {
+  fill: var(--ui-accent);
+}
+
+/* Right to left, the rings go round the other way, as the rulers run right to left; the words stay readable. */
+[dir='rtl'] .rhythm-maker-rings {
+  transform: scaleX(-1);
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+[dir='rtl'] .rhythm-maker-rings text {
+  transform: scaleX(-1);
+  transform-box: fill-box;
+  transform-origin: center;
+}

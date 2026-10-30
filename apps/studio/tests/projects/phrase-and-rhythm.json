@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "p_phrase_and_rhythm",
+  "title": "Phrase and rhythm",
+  "created": "2026-10-30T00:00:00Z",
+  "modified": "2026-10-30T00:00:00Z",
+  "app": "0.5.0",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "music", "version": 2 },
+    { "name": "drums", "version": 1 },
+    { "name": "tools", "version": 1 },
+    { "name": "phrase-maker", "version": 1 },
+    { "name": "rhythm-maker", "version": 1 }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "p1", "x": 40, "y": 40 },
+    { "top": "r1", "x": 40, "y": 320 }
+  ],
+  "blocks": {
+    "p1": { "name": "phrase-maker.phrase-maker", "inside": { "do": "p2" } },
+    "p2": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "do", "octave": 5 } },
+      "next": "p3"
+    },
+    "p3": {
+      "name": "music.pitch",
+      "slots": { "pitch": { "name": "mi", "octave": 4 } },
+      "next": "p4"
+    },
+    "p4": { "name": "music.rhythm", "slots": { "count": 4, "value": "1/4" } },
+    "r1": { "name": "rhythm-maker.rhythm-maker", "inside": { "do": "r2" } },
+    "r2": { "name": "drums.set-drum", "slots": { "drum": "snare" }, "inside": { "do": "r3" } },
+    "r3": { "name": "music.rhythm", "slots": { "count": 1, "value": "1/1" } }
+  }
+}

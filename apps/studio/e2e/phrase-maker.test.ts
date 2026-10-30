@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Locator } from '@playwright/test';
 import { workspaceBlocks } from './app-page';
 import { PHONES } from './phone-page';
+import { openFromBlock, openPhraseAndRhythm } from './phrase-and-rhythm-page';
 import { openTool, showsDropdownArrow } from './tool-page';
 
 // One action, seven notes, three pitches and four rests.
@@ -37,6 +38,24 @@ test('build a melody in Phrase Maker, save it, undo it, redo it, and play it (12
   await expect(tool.locator('td[data-playing]').first()).toBeVisible();
   await tool.getByRole('button', { name: 'Stop' }).click();
   await expect(tool.getByRole('button', { name: 'Play' })).toBeVisible();
+});
+
+test('opened from its block, a new row is written into the block, shown again on reopening, and undone in one step', async ({
+  page,
+}) => {
+  await openPhraseAndRhythm(page);
+  let tool = await openFromBlock(page, 'p1', 'Phrase Maker');
+  const blocksBefore = await workspaceBlocks(page).count();
+
+  await tool.getByRole('button', { name: 'Pitch', exact: true }).click();
+  await expect(workspaceBlocks(page)).toHaveCount(blocksBefore + 1);
+  await tool.getByRole('button', { name: 'Close', exact: true }).click();
+  await tool.getByRole('alertdialog').getByRole('button', { name: 'Close' }).click();
+  tool = await openFromBlock(page, 'p1', 'Phrase Maker');
+  await expect(tool.getByRole('rowheader')).toHaveText(['do 5', 'mi 4', 'sol 4']);
+
+  await tool.press('Control+z');
+  await expect(workspaceBlocks(page)).toHaveCount(blocksBefore);
 });
 
 test('with only the keyboard, the arrow keys move around the grid and Space marks a note', async ({

@@ -29,7 +29,7 @@ function toolButtons(phrase: Phrase, pitches: MusicPitchesService): ToolButton[]
     {
       word: 'sort',
       onClick: () => {
-        phrase.change(sortRows(grid, pitches), undefined);
+        phrase.changeRows(sortRows(grid, pitches), 'sortRows', undefined);
       },
     },
     {
@@ -91,7 +91,7 @@ export function PhraseMakerView({ api, toolWindow }: ToolProps): ReactNode {
         words={words}
         hasDrums={phrase.optional.drums.length > 0}
         hasTurtle={phrase.optional.hasTurtle}
-        onChange={phrase.change}
+        onChange={phrase.changeRows}
       />
       <GridTable
         grid={grid}
@@ -110,6 +110,7 @@ export function PhraseMakerView({ api, toolWindow }: ToolProps): ReactNode {
         drums={phrase.optional.drums}
         words={words}
         onChange={phrase.change}
+        onChangeRows={phrase.changeRows}
       />
     </div>
   );

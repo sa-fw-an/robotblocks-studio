@@ -47,6 +47,13 @@ function cell(row: string, note: number): HTMLElement {
   return screen.getByRole('button', { name: `${row}, note ${note}` });
 }
 
+// A number box counts when the focus leaves it, as when a person types and moves on.
+function typeNumber(name: string, value: string): void {
+  const box = screen.getByRole('spinbutton', { name });
+  fireEvent.change(box, { target: { value } });
+  fireEvent.blur(box);
+}
+
 test('Save as action applies one edit step holding the whole phrase, then the window has no unsaved work', async () => {
   const { record, unsavedWork } = await showPhraseMaker();
 
@@ -152,7 +159,7 @@ test("changing a row's pitch and octave renames the row, keeps its marks and sav
   fireEvent.change(screen.getByRole('combobox', { name: 'Sharp or flat' }), {
     target: { value: '#' },
   });
-  fireEvent.change(screen.getByRole('spinbutton', { name: 'Octave' }), { target: { value: '5' } });
+  typeNumber('Octave', '5');
   fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
 
   expect(cell('fa♯ 5', 1).getAttribute('aria-pressed')).toBe('true');
@@ -169,7 +176,7 @@ test('a drum row picks another drum, and a hertz row takes a typed number', asyn
     target: { value: 'kick' },
   });
   fireEvent.click(screen.getByRole('button', { name: 'Hertz' }));
-  fireEvent.change(screen.getByRole('spinbutton', { name: 'Hertz' }), { target: { value: '440' } });
+  typeNumber('Hertz', '440');
 
   const rows = screen.getAllByRole('rowheader').map((header) => header.textContent);
   expect(rows.slice(-2)).toEqual(['440 Hz', 'kick']);
@@ -215,7 +222,7 @@ test('with the turtle on, Drawing adds a forward 100 row, which can turn into an
   fireEvent.change(screen.getByRole('combobox', { name: 'Drawing' }), {
     target: { value: 'arc' },
   });
-  fireEvent.change(screen.getByRole('spinbutton', { name: 'radius' }), { target: { value: '50' } });
+  typeNumber('radius', '50');
   fireEvent.click(cell('arc 90 50', 1));
   fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
 
@@ -244,6 +251,52 @@ test('opened from a tool block, the rows come from the blocks inside it', async 
     'do 5, note 1',
     'do 5, note 2',
   ]);
+});
+
+const DO_5_TOOL = makeToolProject([
+  { name: 'music.pitch', slots: { pitch: { name: 'do', octave: 5 } } },
+]);
+
+test('opened from a tool block, each row action writes one edit step into its mouth', async () => {
+  const { record } = await showPhraseMaker(DO_5_TOOL, true, 't1');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Hertz' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Sort' }));
+  fireEvent.click(screen.getByRole('button', { name: 'do 5' }));
+  fireEvent.change(screen.getByRole('combobox', { name: 'Pitch name' }), {
+    target: { value: 're' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Remove row' }));
+
+  expect(record.applied.map((step) => step.label)).toEqual([
+    'phrase-maker.steps.addRow',
+    'phrase-maker.steps.sortRows',
+    'phrase-maker.steps.changeRow',
+    'phrase-maker.steps.removeRow',
+  ]);
+});
+
+test('typing a number into a row makes one edit step when the box is left, not one per key', async () => {
+  const project = makeToolProject([{ name: 'music.hertz', slots: { hz: 392 } }]);
+  const { record } = await showPhraseMaker(project, true, 't1');
+  fireEvent.click(screen.getByRole('button', { name: '392 Hz' }));
+
+  const box = screen.getByRole('spinbutton', { name: 'Hertz' });
+  for (const typed of ['4', '44', '440']) fireEvent.change(box, { target: { value: typed } });
+  fireEvent.blur(box);
+
+  expect(record.applied).toHaveLength(1);
+  expect(record.applied[0]?.changes).toEqual([
+    { kind: 'setSlot', id: 'b1', slot: 'hz', before: 392, after: 440 },
+  ]);
+});
+
+test('opened from Settings without a tool block, row changes stay in the tool', async () => {
+  const { record } = await showPhraseMaker();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Pitch' }));
+
+  expect(record.applied).toEqual([]);
 });
 
 test('with the drums plugin off, there is no drum row', async () => {
