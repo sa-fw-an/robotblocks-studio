@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import type { FindText } from '../find-text';
 import { useFocusReturn } from '../focus-return';
-import { Icon } from './icons';
+import { Icon } from '@rbs/plugin-api';
 import { SettingsPage } from './SettingsPage';
 import type { SettingsScreenProps } from './SettingsPage';
 import type { SettingSection } from './setting-sections';

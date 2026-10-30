@@ -1,6 +1,6 @@
 import type { KeyboardEvent, PointerEvent, ReactNode } from 'react';
-import { Icon } from './icons';
-import type { IconName } from './icons';
+import { Icon } from '@rbs/plugin-api';
+import type { IconName } from '@rbs/plugin-api';
 import type { PlacedPiece } from './piece-order';
 import { TabList } from './PieceTabs';
 import type { PieceParts } from './PieceView';

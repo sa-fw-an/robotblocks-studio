@@ -1,6 +1,6 @@
 import type { KeyboardEvent, ReactNode } from 'react';
 import type { FindText } from '../find-text';
-import { Icon } from './icons';
+import { Icon } from '@rbs/plugin-api';
 import { tabAfterArrow } from './tab-arrows';
 
 /** The one main area a phone shows at a time (09 §4). */
