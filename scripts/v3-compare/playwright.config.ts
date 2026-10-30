@@ -4,7 +4,7 @@ import { MBV3_FOLDER, OURS_PORT, V3_PORT } from './settings.ts';
 // The v3 comparison: a manual dev tool, run on its own, never with the app's tests.
 export default defineConfig({
   testDir: '.',
-  testMatch: 'compare.run.ts',
+  testMatch: ['compare.run.ts', 'examples.run.ts'],
   workers: 1,
   retries: 1,
   reporter: 'list',
