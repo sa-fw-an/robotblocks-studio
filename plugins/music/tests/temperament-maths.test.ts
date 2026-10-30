@@ -1,5 +1,4 @@
 import { expect, test } from 'vitest';
-import { edoNoteNames } from '../edo-names';
 import { intervalName } from '../interval-names';
 import { C4_SEMITONE, hertzOf } from '../pitch-hertz';
 import type { Tuning } from '../pitch-hertz';
@@ -122,14 +121,27 @@ test('our quarter-comma meantone has a pure major third, from four fifths of 5^(
 });
 
 test('v3 equal temperaments keep A4 at the A4 setting and step by each name: 19 steps tell C♯ from D♭', () => {
-  expect(edoNoteNames(19)).toEqual([
-    ...['C', 'C♯', 'D♭', 'D', 'D♯', 'E♭', 'E', 'E♯', 'F', 'F♯'],
-    ...['G♭', 'G', 'G♯', 'A♭', 'A', 'A♯', 'B♭', 'B', 'B♯'],
-  ]);
   expect(hertzIn('equal-19', 'A', 4)).toBeCloseTo(440, 9);
   expect(hertzIn('equal-19', 'C#', 5) / hertzIn('equal-19', 'C', 5)).toBeCloseTo(2 ** (1 / 19), 12);
   expect(hertzIn('equal-19', 'Db', 5) / hertzIn('equal-19', 'C', 5)).toBeCloseTo(2 ** (2 / 19), 12);
   expect(hertzIn('equal-5', 'A', 4)).toBeCloseTo(440, 9);
+});
+
+// Each step count names its notes by its own fifth (7 of 12, 10 of 17, 11 of 19, 18 of 31); v3 shared steps out by hand.
+test.each([
+  { steps: 17, name: 'C#', above: 2 },
+  { steps: 17, name: 'Db', above: 1 },
+  { steps: 19, name: 'E#', above: 7 },
+  { steps: 19, name: 'Cb', above: -1 },
+  { steps: 31, name: 'C#', above: 2 },
+  { steps: 31, name: 'Db', above: 3 },
+  { steps: 31, name: 'E#', above: 12 },
+  { steps: 31, name: 'Fb', above: 11 },
+  { steps: 31, name: 'B#', above: 30 },
+])('in $steps equal steps, $name is $above steps above C', ({ steps, name, above }) => {
+  const c4 = hertzIn(`equal-${String(steps)}`, 'C', 4);
+  const ratio = hertzIn(`equal-${String(steps)}`, name, 4) / c4;
+  expect(Math.log2(ratio) * steps).toBeCloseTo(above, 9);
 });
 
 test('a base pitch other than C takes its hertz from A too: G4 is 396 in just intonation, and D5 a fifth above', () => {
