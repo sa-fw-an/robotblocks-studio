@@ -15,7 +15,7 @@ import type { Grid, GridColumn, GridRow } from './grid';
 /** Which of the Phrase Maker's optional needs are on: drums give drum rows, the turtle gives drawing rows. */
 export type OptionalPlugins = { hasDrums: boolean; hasTurtle: boolean };
 
-// v3's Phrase Maker block starts with ti, la, sol, mi and re 4, a snare drum, six 1/4 notes and a 1/2 note.
+// An empty Phrase Maker block starts with ti, la, sol, mi and re 4, a snare drum, six 1/4 notes and a 1/2 note.
 const DEFAULT_PITCHES = ['ti', 'la', 'sol', 'mi', 're'];
 const DEFAULT_OCTAVE = 4;
 const DEFAULT_DRUM = 'snare';
@@ -106,7 +106,7 @@ function readChain(project: Project, first: BlockId | undefined, plugins: Option
     const row = readRow(block, plugins);
     if (row !== undefined) setup.rows.push(row);
     setup.values.push(...readValues(project, block));
-    // As in v3, a print block in the mouth turns the lyrics row on.
+    // A print block in the mouth turns the lyrics row on.
     if (block.name === 'logic.print') setup.hasLyrics = true;
     id = block.next;
   }
@@ -121,7 +121,7 @@ function defaultRows(hasDrums: boolean): GridRow[] {
   return hasDrums ? [...rows, { kind: 'drum', drum: DEFAULT_DRUM }] : rows;
 }
 
-/** Builds the empty grid from the blocks in the tool block's mouth, as v3 does; v3's defaults fill what they leave out. */
+/** Builds the empty grid from the blocks in the tool block's mouth; the defaults fill what they leave out. */
 export function readSetup(
   project: Project,
   toolBlock: BlockId | undefined,

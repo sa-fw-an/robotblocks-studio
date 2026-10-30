@@ -6,7 +6,7 @@ type NumberedRow = { row: GridRow; index: number };
 
 /** Sorts the rows from the highest pitch down, drums and drawings last, and merges rows that name the same sound. Marks follow their rows. */
 export function sortRows(grid: Grid, pitches: MusicPitchesService): Grid {
-  // Highest first; drums and drawings keep their order at the bottom, as in v3.
+  // Highest first; drums and drawings keep their order at the bottom.
   const compareRows = (first: NumberedRow, second: NumberedRow) =>
     (hertzOfRow(second.row, pitches) ?? -1) - (hertzOfRow(first.row, pitches) ?? -1);
   const sorted = grid.rows.map((row, index) => ({ row, index })).toSorted(compareRows);

@@ -6,7 +6,7 @@ import { SOLFEGE, splitPitchName } from '../pitches';
 import type { Pitch } from '../pitches';
 import { Choice, NumberBox } from './row-controls';
 
-// v3's pitch wheel offers natural, sharp and flat, and octaves 1 to 8.
+// The pitch picker offers natural, sharp and flat, and octaves 1 to 8.
 const SIGNS = [
   { sign: '', key: 'natural' },
   { sign: '#', key: 'sharp' },
@@ -125,7 +125,7 @@ function DrawingPicker(
   );
 }
 
-/** The controls that change the picked row: its pitch and octave, its hertz, its drum or its drawing, like v3's row wheels. */
+/** The controls that change the picked row: its pitch and octave, its hertz, its drum or its drawing. */
 export function RowEditor(props: RowEditorProps): ReactNode {
   const { row } = props;
   if (row.kind === 'pitch') return <PitchPicker {...props} pitch={row.pitch} />;
