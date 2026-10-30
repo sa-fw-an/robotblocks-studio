@@ -36,13 +36,17 @@ function otherModeFifths(offsets: readonly number[]): number {
   return isMinor ? (MODE_FIFTHS.minor ?? 0) : 0;
 }
 
+/** How many fifths above C a pitch name is, below 0 for fewer: G is 1, F -1, F♯ 6, B♭ -2. */
+export function fifthsAboveC(name: PitchName): number {
+  const letter = Math.max(LETTERS.indexOf(name.base), SOLFEGE.indexOf(name.base));
+  return (LETTER_FIFTHS[letter] ?? 0) + FIFTHS_PER_SHARP * name.accidental;
+}
+
 /** The key's signature in fifths: sharps above 0, flats below, like 1 for G major and -1 for D minor. */
 export function keyFifths(key: Key, offsets: readonly number[]): number {
   const tonic = readPitchName(key.tonic);
   if (tonic === undefined) return 0;
-  const letter = Math.max(LETTERS.indexOf(tonic.base), SOLFEGE.indexOf(tonic.base));
-  const modeFifths = MODE_FIFTHS[key.mode] ?? otherModeFifths(offsets);
-  return (LETTER_FIFTHS[letter] ?? 0) + FIFTHS_PER_SHARP * tonic.accidental + modeFifths;
+  return fifthsAboveC(tonic) + (MODE_FIFTHS[key.mode] ?? otherModeFifths(offsets));
 }
 
 // v3 spelled from lists of keys, which put C locrian and F phrygian with the sharp keys; the signature is flats.
