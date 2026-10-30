@@ -1,7 +1,7 @@
 import type { PlayedNote } from './played-notes';
 import type { HairpinKind, NoteMarks } from './services';
 
-// Our own scale, as v3 writes no dynamics: eight marks, each for an eighth of the volume range,
+// Eight dynamics marks, each for an eighth of the volume range,
 // so music's starting volume of 50 is mf.
 const DYNAMIC_MARKS = ['ppp', 'pp', 'p', 'mp', 'mf', 'f', 'ff', 'fff'];
 const LOUDEST = 100;

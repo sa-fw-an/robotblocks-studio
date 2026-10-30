@@ -26,7 +26,7 @@ export function tupletSize(length: Fraction): number {
   return odd;
 }
 
-// 3 notes in the time of 2, 5 or 7 in the time of 4: the largest power of two below (v3 abc.js getTupletTime).
+// 3 notes in the time of 2, 5 or 7 in the time of 4: the largest power of two below.
 function normalCount(actual: number): number {
   return 2 ** Math.floor(Math.log2(actual));
 }
@@ -73,7 +73,7 @@ export function markHeads(heads: readonly WrittenNote[], event: ScoreEvent): voi
   if (Object.keys(ends).length > 0) last.marks = { ...last.marks, ...ends };
 }
 
-// v3 closes a tuplet once its notes add up to a plain value, like three 1/12 notes making 1/4 (v3 lilypond.js).
+// A tuplet closes once its notes add up to a plain value, like three 1/12 notes making 1/4.
 /** How many events from `first` on make one tuplet: same tuplet size, until they add up to a plain value. */
 export function tupletGroupSize(events: readonly ScoreEvent[], first: number): number {
   const size = tupletSize(events[first]?.length ?? makeFraction(1, 1));

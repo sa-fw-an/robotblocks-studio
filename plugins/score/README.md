@@ -12,7 +12,7 @@ the same score. It adds no blocks and nothing on screen.
 - A pitch keeps its name (`sol 4` is G4, `mi♭ 5` is E♭5) when the name matches what sounded.
   Otherwise, as with movable do or a ratio, it is named from its hertz, with flats in a flat key.
 - A note value whose bottom has an odd part is in a tuplet: 1/12 is a triplet eighth. Tuplet notes
-  group until they add up to a plain value, as in v3, and stay whole in the bar they start in.
+  group until they add up to a plain value, and stay whole in the bar they start in.
 - A note that crosses a bar line is split there and tied. A length no single note head can show,
   like 5/16, becomes tied note heads. Rests are never tied.
 - A part starts with the key, meter and tempo its thread set before its first note
@@ -28,13 +28,12 @@ the same score. It adds no blocks and nothing on screen.
   to the last note inside `slur`, a hairpin from the first to the last inside `crescendo` or
   `decrescendo`; one note alone gets neither. A dynamic mark (`ppp` to `fff`, each an eighth of
   the volume range, so the starting 50 is `mf`) is written where the volume moves to another
-  mark, outside hairpins and accents. v3 writes no dynamics; this scale is ours. Drum parts get
-  no markings, as in v3.
-- Drums use v3's short names (`sn`, `bd`, `hh`…) and sit on the usual drum staff lines.
+  mark, outside hairpins and accents. Drum parts get no markings.
+- Drums use short names (`sn`, `bd`, `hh`…) and sit on the usual drum staff lines.
 
 ## Not yet
 
-- v3's other markings: swing, harmonics, and print blocks as text on the score.
+- Other markings: swing, harmonics, and print blocks as text on the score.
 - Notes inside notes as separate voices: a thread plays one note after another, so its part
   never has two notes at once.
 
