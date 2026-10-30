@@ -38,6 +38,8 @@ test('a toolbar button with words is as quiet as the icon buttons, not the brows
 });
 
 test('a file box in a dialog has a button like the dialog’s other buttons', async ({ page }) => {
+  // Colours fade as the dialog opens; without motion both are read at their resting colour.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await openApp(page);
   await chooseProjectAction(page, 'My projects…');
   const myProjects = page.getByRole('dialog', { name: 'My projects' });
