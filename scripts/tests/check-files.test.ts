@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { findBadName, findLongReadme } from '../check-files.ts';
+import { findBadName, findLongReadme, findOldAppName } from '../check-files.ts';
 
 test('a file named after what it does is fine', () => {
   expect(findBadName('base/engine/load-order.ts')).toBeUndefined();
@@ -23,4 +23,13 @@ test('a short README is fine', () => {
 
 test('a README over 150 lines is caught', () => {
   expect(findLongReadme('line\n'.repeat(200))).toContain('200');
+});
+
+test('text that states its own rule is fine', () => {
+  expect(findOldAppName('// Dots inside dots add up.')).toBeUndefined();
+});
+
+test('text naming the old app is caught', () => {
+  expect(findOldAppName('// As in v3, dots add up.')).toContain('v3');
+  expect(findOldAppName('Made with Music Blocks')).toContain('Music Blocks');
 });

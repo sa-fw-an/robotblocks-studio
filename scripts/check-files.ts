@@ -3,6 +3,15 @@ import { readFileSync } from 'node:fs';
 
 const GRAB_BAG_NAMES = ['utils', 'util', 'helpers', 'helper', 'common', 'manager', 'misc'];
 const MAX_README_LINES = 150;
+const OLD_APP_NAME = /music ?blocks|turtle ?blocks|sugar ?labs|\bv3\b|mbv3/i;
+const CREDITS_FILE = 'NOTICE.md';
+// The credits, and this check with its test, have to spell the names out.
+const MAY_NAME_OLD_APP = [
+  CREDITS_FILE,
+  'scripts/check-files.ts',
+  'scripts/tests/check-files.test.ts',
+];
+const TEXT_FILE = /\.(ts|tsx|js|cjs|mjs|json|md|css|html|yaml|yml)$/;
 
 // No grab-bag file names (13 §3.1).
 export function findBadName(path: string): string | undefined {
@@ -18,6 +27,13 @@ export function findLongReadme(fileText: string): string | undefined {
   return `README has ${lineCount} lines; keep it under ${MAX_README_LINES}`;
 }
 
+// The app stands on its own: only NOTICE.md names the project some files came from.
+export function findOldAppName(fileText: string): string | undefined {
+  const match = OLD_APP_NAME.exec(fileText);
+  if (match === null) return undefined;
+  return `names "${match[0]}": say the rule itself; credits belong in ${CREDITS_FILE}`;
+}
+
 function listFiles(): string[] {
   const output = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], {
     encoding: 'utf8',
@@ -28,8 +44,12 @@ function listFiles(): string[] {
 function checkFile(path: string): string | undefined {
   const badName = findBadName(path);
   if (badName !== undefined) return badName;
+  if (!TEXT_FILE.test(path) || MAY_NAME_OLD_APP.includes(path)) return undefined;
+  const fileText = readFileSync(path, 'utf8');
+  const oldAppName = findOldAppName(fileText);
+  if (oldAppName !== undefined) return oldAppName;
   if (!path.endsWith('README.md')) return undefined;
-  return findLongReadme(readFileSync(path, 'utf8'));
+  return findLongReadme(fileText);
 }
 
 function checkAllFiles(): void {
