@@ -63,7 +63,7 @@ export function renderPicker(
   render(
     <PickerWordsContext.Provider value={words}>
       <Picker
-        value={given.value ?? 0}
+        value={given.value === undefined ? 0 : given.value}
         rules={given.rules ?? {}}
         quickPicks={given.quickPicks ?? []}
         options={given.options}

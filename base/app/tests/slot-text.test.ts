@@ -19,3 +19,7 @@ test("a plugin slot type's text value is drawn in that slot type's words", () =>
 test('a base slot type draws text as it is', () => {
   expect(slotValueText('sea.conch', 'text', findSlotType, findText)).toBe('sea.conch');
 });
+
+test('an empty slot has no words, even for a plugin slot type', () => {
+  expect(slotValueText(null, 'sea.shell', () => ({ ...SHELL, toText: String }), findText)).toBe('');
+});

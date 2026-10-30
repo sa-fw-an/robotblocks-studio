@@ -19,6 +19,12 @@ test('a list opens with focus on the picked choice', () => {
   expect(document.activeElement).toBe(screen.getByRole('option', { name: 'no' }));
 });
 
+test('the yes/no switch of an empty slot has nothing picked', () => {
+  renderPicker(YesNoSwitch, { value: null });
+  const picked = screen.queryAllByRole('option', { selected: true });
+  expect(picked).toEqual([]);
+});
+
 test('arrow keys move through a list and Enter chooses', () => {
   const calls = renderPicker(YesNoSwitch, { value: true });
   fireEvent.keyDown(screen.getByRole('option', { name: 'yes' }), { key: 'ArrowDown' });

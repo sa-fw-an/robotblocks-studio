@@ -72,6 +72,7 @@ export function SlotSpot(props: SlotProps) {
 function valueBoxClass(slot: SlotBox, isTarget: boolean): string {
   const classes = ['rbs-value-box'];
   if (slot.isWholeBlock) classes.push('is-whole-block');
+  if (slot.isEmpty) classes.push('is-empty');
   if (isTarget) classes.push('is-target');
   return classes.join(' ');
 }
@@ -105,10 +106,12 @@ function valueBoxPlace(box: BlockBox, slot: SlotBox): CSSProperties {
   return { left: slot.x - box.x, top: slot.y - box.y, width: slot.boxWidth, height: ROW_HEIGHT };
 }
 
-// An empty value box is drawn as a dent, a shade between the block's fill and outline, so it reads as a place to fill.
+// A value box with no words, like empty text, is drawn as a dent, a shade between the block's fill and outline.
 // An empty file slot has words, "Choose a picture", so it is drawn like a filled box with a hint in it.
 function valueBoxColors(box: BlockBox, slot: SlotBox): CSSProperties {
   const stroke = outlineStyle(box.look, false).stroke;
+  // An empty slot is a hole: the window shows through it, inside a dashed outline (04 §5.1).
+  if (slot.isEmpty) return { fill: `var(${uiColorVariable('bg')})`, stroke };
   const panel = { fill: `var(${uiColorVariable('panel')})`, stroke };
   if (slot.fullText !== '' || box.look === undefined) return panel;
   const colors = blockColorVariables(box.look.colorName);

@@ -27,9 +27,9 @@ export function AnythingBox(props: PickerProps) {
 // A plugin's slot type without a picker is edited as typed text, read its own way (08 §11.1).
 export function makeTypedTextPicker(slotType: SlotTypeDefinition): ComponentType<PickerProps> {
   return function SlotTypeText(props: PickerProps) {
-    const typed = useTypedValue(props, slotType.toText(props.value), (text) =>
-      slotType.fromText(text),
-    );
+    // An empty slot starts with an empty box, so the slot type never sees null (04 §5.1).
+    const startText = props.value === null ? '' : slotType.toText(props.value);
+    const typed = useTypedValue(props, startText, (text) => slotType.fromText(text));
     return <TypedValueBox typed={typed} />;
   };
 }
