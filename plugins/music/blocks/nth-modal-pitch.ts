@@ -1,5 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
-import { addPitchFromBlock, solfegePitch, tuningForBlock } from '../pitch-for-blocks';
+import { addPitchFromBlock, tuningForBlock } from '../pitch-for-blocks';
+import { pitchAtPlace } from '../scale-places';
 import { semitoneOfDegree } from '../scales';
 
 export default defineBlock({
@@ -18,12 +19,11 @@ export default defineBlock({
   },
   belongsInside: ['music.note'],
   // Counts notes of the mode from 0, the tonic; past the end of the mode it goes on into the next octave.
+  // Named in solfège, so every user's trace is the same.
   *run(ctx, { number, octave }) {
     const tuning = tuningForBlock(ctx);
     const startOfOctave = octave * tuning.scale.offsets.length;
-    yield* addPitchFromBlock(
-      ctx,
-      solfegePitch(semitoneOfDegree(startOfOctave + number, tuning.scale), tuning),
-    );
+    const place = semitoneOfDegree(startOfOctave + number, tuning.scale);
+    yield* addPitchFromBlock(ctx, pitchAtPlace(place, 'solfege', tuning));
   },
 });

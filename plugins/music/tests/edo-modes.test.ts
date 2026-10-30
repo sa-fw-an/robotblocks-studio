@@ -1,0 +1,82 @@
+import { expect, test } from 'vitest';
+import defineMode from '../blocks/define-mode';
+import modeLength from '../blocks/mode-length';
+import nthModalPitch from '../blocks/nth-modal-pitch';
+import pitch from '../blocks/pitch';
+import pitchNumber from '../blocks/pitch-number';
+import scalarTranspose from '../blocks/scalar-transpose';
+import scaleDegree from '../blocks/scale-degree';
+import setKey from '../blocks/set-key';
+import setTemperament from '../blocks/set-temperament';
+import stepPitch from '../blocks/step-pitch';
+import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
+import type { FakeWorld } from './fake-world';
+
+const C4 = { name: 'C', octave: 4 };
+type MouthRun = ReturnType<typeof mouthOf>;
+
+function pitchNumbers(numbers: readonly number[]): MouthRun {
+  return mouthOf(
+    ...numbers.map((number): [typeof pitchNumber, { number: number }] => [pitchNumber, { number }]),
+  );
+}
+
+// Sets equal-19, makes a mode of these pitch numbers and sets C in it; the later mouths run after.
+function inEqual19Mode(numbers: readonly number[], laterMouths: MouthRun[] = []): FakeWorld {
+  const world = makeFakeWorld({ mouths: [pitchNumbers(numbers), ...laterMouths] });
+  runBlock(setTemperament, world, { temperament: 'equal-19', base: C4 });
+  runBlock(defineMode, world, { name: 'nineteen' });
+  runBlock(setKey, world, { key: 'C', mode: 'nineteen' });
+  return world;
+}
+
+function playedNames(world: FakeWorld): unknown[] {
+  return world.sent
+    .filter((message) => message.name === 'music.notePlayed')
+    .map((message) => (message.data as { pitches: string[] }).pitches[0]);
+}
+
+const ALL_19 = Array.from({ length: 19 }, (_step, step) => step);
+// The major scale in 19 steps: whole steps of 3 and half steps of 2.
+const MAJOR_19 = [0, 3, 6, 8, 11, 14, 17];
+
+test('in equal-19 define-mode of pitch numbers 0 to 18 makes a 19-note mode', () => {
+  const world = inEqual19Mode(ALL_19);
+
+  expect(runBlock(modeLength, world)).toBe(19);
+});
+
+test('in a 19-note mode of equal-19 each step-pitch step is a 19th of an octave: 2 up from sol 4 is la♭ 4', () => {
+  const world = inEqual19Mode(ALL_19);
+
+  runBlock(stepPitch, world, { steps: 2 });
+
+  expect(playedNames(world)).toEqual(['la♭ 4']);
+});
+
+test('in a 19-note mode of equal-19 scalar-transpose 1 moves mi 4 up one step to fa♭ 4', () => {
+  const world = inEqual19Mode(ALL_19, [mouthOf([pitch, { pitch: 'mi 4' }])]);
+
+  runBlock(scalarTranspose, world, { steps: 1 });
+
+  expect(playedNames(world)).toEqual(['fa♭ 4']);
+});
+
+test('in a 7-note mode of equal-19 step-pitch walks its notes: up from sol 4 is la 4, then ti 4', () => {
+  const world = inEqual19Mode(MAJOR_19);
+
+  runBlock(stepPitch, world, { steps: 1 });
+  runBlock(stepPitch, world, { steps: 2 });
+
+  expect(runBlock(modeLength, world)).toBe(7);
+  expect(playedNames(world)).toEqual(['la 4', 'ti 4']);
+});
+
+test('in a 19-note mode of equal-19 nth-modal-pitch and scale-degree count its steps', () => {
+  const world = inEqual19Mode(ALL_19);
+
+  runBlock(nthModalPitch, world, { number: 5, octave: 4 });
+  runBlock(scaleDegree, world, { degree: 19, octave: 4 });
+
+  expect(playedNames(world)).toEqual(['mi♭ 4', 'do♭ 5']);
+});

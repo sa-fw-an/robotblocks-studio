@@ -3,10 +3,12 @@ import type { BlockCtx, Fraction } from '@rbs/plugin-api';
 import type { SettingsReader } from './player';
 import { QUARTERS_PER_WHOLE_NOTE } from './beat-time';
 import memory from './memory';
-import type { Meter, MusicThreadMemory, TemperamentChoice } from './memory';
+import type { DefinedMode, Meter, MusicThreadMemory, TemperamentChoice } from './memory';
 import type { Temperament, Tuning } from './pitch-hertz';
 import { modeOffsets } from './modes';
-import { tonicStep } from './scales';
+import { edoStepsOf } from './edo-steps';
+import { readPitchName } from './pitch-names';
+import { SEMITONES_PER_OCTAVE, tonicStep, withinSteps } from './scales';
 import type { Key, Scale } from './scales';
 import {
   A4_SETTING,
@@ -60,8 +62,17 @@ function temperamentOf(settings: SettingsReader, choice: TemperamentChoice): Tem
   };
 }
 
-function scaleOf(key: Key, modes: Record<string, number[]>): Scale {
-  return { tonic: tonicStep(key), offsets: modes[key.mode] ?? modeOffsets(key.mode) };
+// A mode made in a temperament like `equal-19` counts the tonic in that temperament's steps too.
+function scaleOf(key: Key, modes: Record<string, DefinedMode>): Scale {
+  const defined = modes[key.mode];
+  if (defined === undefined) return { tonic: tonicStep(key), offsets: modeOffsets(key.mode) };
+  const { offsets, stepsPerOctave } = defined;
+  const tonicName = readPitchName(key.tonic) ?? { base: 'C', accidental: 0 };
+  const tonic =
+    stepsPerOctave === SEMITONES_PER_OCTAVE
+      ? tonicStep(key)
+      : withinSteps(edoStepsOf(tonicName, 0, stepsPerOctave), stepsPerOctave);
+  return { tonic, offsets, stepsPerOctave };
 }
 
 /** The tuning from the settings alone, before any block changes the key, movable do or temperament. */

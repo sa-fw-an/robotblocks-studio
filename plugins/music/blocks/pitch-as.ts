@@ -7,6 +7,7 @@ import { pitchFact, PITCH_FACTS } from '../pitch-facts';
 import { letterNameOf } from '../letter-name';
 import { pitchToText } from '../pitch-names';
 import type { PitchValue } from '../pitch-names';
+import { pitchNumberOf } from '../pitch-numbers';
 import { readPitch } from '../pitch-value';
 import { settingsOf } from '../player';
 import { tunedHertz } from '../tuned-hertz';
@@ -16,6 +17,11 @@ function semitoneOfPitch(pitch: PitchValue | number, tuning: Tuning): number | u
   return typeof pitch === 'number'
     ? semitoneFromHertz(pitch, tuning.a4)
     : semitoneOf(pitch, tuning);
+}
+
+// Hertz count as the pitch of their nearest semitone.
+function namedPitch(pitch: PitchValue | number, semitone: number, tuning: Tuning): PitchValue {
+  return typeof pitch === 'number' ? pitchFromSemitone(semitone, 'letters', tuning) : pitch;
 }
 
 export default defineBlock({
@@ -39,7 +45,9 @@ export default defineBlock({
     const semitone = semitoneOfPitch(read, tuning);
     if (semitone === undefined) return ctx.fail('notPitch', { value: pitch });
     if (as === 'hertz') return typeof read === 'number' ? read : tunedHertz(read, tuning);
-    if (as === 'pitch-number') return semitone - ctx.memory(musicMemory).pitchNumberZero;
+    if (as === 'pitch-number') {
+      return pitchNumberOf(namedPitch(read, semitone, tuning), ctx.memory(musicMemory), tuning);
+    }
     // A named pitch keeps its own spelling, so number-to-pitch 6 stays G♭, not F♯.
     const isSpelled = as === 'alphabet' && typeof read !== 'number';
     const fact = isSpelled ? letterNameOf(read, tuning) : pitchFact(as, semitone, tuning);
