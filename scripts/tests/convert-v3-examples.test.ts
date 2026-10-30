@@ -102,7 +102,7 @@ test("v3's second set name becomes ensemble's set name, which renames the turtle
   expect(project.blocks.b3).toEqual({ name: 'ensemble.set-name', slots: { name: 'Myrtle' } });
 });
 
-test("v3's on-event-do-action becomes a when-I-receive stack that does the action", () => {
+test("v3's on-event-do-action stays in its stack as listen, so it runs as that stack's turtle", () => {
   const { project } = convert([
     [0, ['start', {}], 0, 0, [null, 1, null]],
     [1, 'listen', 30, 40, [0, 2, 3, null]],
@@ -110,12 +110,11 @@ test("v3's on-event-do-action becomes a when-I-receive stack that does the actio
     [3, ['text', { value: 'dance' }], 0, 0, [1]],
   ]);
 
-  expect(project.blocks.b1w).toEqual({
-    name: 'logic.when-i-receive',
-    slots: { name: 'go' },
-    inside: { do: 'b1d' },
+  expect(project.blocks.b1).toEqual({
+    name: 'logic.listen',
+    slots: { event: 'go', action: 'dance' },
   });
-  expect(project.blocks.b1d).toEqual({ name: 'logic.do', slots: { name: 'dance', inputs: [] } });
+  expect(project.blocks.b0?.inside).toEqual({ do: 'b1' });
 });
 
 test("v3's plus joining words becomes our plus, which joins words too", () => {
