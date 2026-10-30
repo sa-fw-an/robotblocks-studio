@@ -23,7 +23,7 @@ export type BlockRegistry = Pick<Registry, 'blocks' | 'slotTypes'>;
 type SlotSpot = Extract<Spot, { kind: 'slot' }>;
 
 /** Blocks being moved: a block with every block under it (or just that block), or new blocks from a palette (08 §6.1).
- * New blocks pulled out of a slot remember it in `from`: the slot goes back to its default when they are added. */
+ * New blocks pulled out of a slot remember it in `from`: the slot is left empty when they are added. */
 export type MovingBlocks =
   | { kind: 'existing'; block: BlockId; justThis: boolean }
   | { kind: 'new'; top: BlockId; blocks: Record<BlockId, ProjectBlock>; from?: SlotSpot };
@@ -69,57 +69,41 @@ export function movingLast(blocks: Record<BlockId, ProjectBlock>, moving: Moving
   return listChain(blocks, top).at(-1) ?? top;
 }
 
-/** Puts a slot back to its default value, as a change in the step (04 §5.1). */
-export function resetSlot(builder: StepBuilder, registry: BlockRegistry, place: SlotSpot): void {
-  const places = findPlaces(builder.project);
-  const holder = formOf(registry, builder.project, places, place.block);
-  // The project doesn't keep the value a slot had before, so the slot goes back to its default.
-  setSlot(builder, place, holder.slots[place.slot]?.default ?? null);
+/** Leaves a slot empty, saved as null, as a change in the step. Undo puts its value back (04 §5.1). */
+export function emptySlot(builder: StepBuilder, place: SlotSpot): void {
+  setSlot(builder, place, null);
 }
 
 // `below` is the block under a block that moves on its own: it takes that block's place (08 §6.1).
-function detach(
-  builder: StepBuilder,
-  registry: BlockRegistry,
-  id: BlockId,
-  below: BlockId | undefined,
-): void {
+function detach(builder: StepBuilder, id: BlockId, below: BlockId | undefined): void {
   const place = findPlaces(builder.project).get(id);
   if (place?.kind === 'next') setLink(builder, place.block, { kind: 'next' }, below);
   if (place?.kind === 'mouth') {
     setLink(builder, place.block, { kind: 'mouth', mouth: place.mouth }, below);
   }
-  if (place?.kind === 'slot') resetSlot(builder, registry, place);
+  if (place?.kind === 'slot') emptySlot(builder, place);
   if (place?.kind !== 'newStack') return;
   const { index, stack } = removeStack(builder, id);
   if (below !== undefined) addStack(builder, { top: below, x: stack.x, y: stack.y }, index);
 }
 
 /** Takes the moving blocks out of where they are, or adds the new ones, as changes in the step. */
-export function liftBlocks(
-  builder: StepBuilder,
-  registry: BlockRegistry,
-  moving: MovingBlocks,
-): void {
+export function liftBlocks(builder: StepBuilder, moving: MovingBlocks): void {
   if (moving.kind === 'new') {
     for (const [id, block] of Object.entries(moving.blocks)) addBlock(builder, id, block);
-    if (moving.from !== undefined) resetSlot(builder, registry, moving.from);
+    if (moving.from !== undefined) emptySlot(builder, moving.from);
     return;
   }
   const below = moving.justThis ? getBlock(builder, moving.block).next : undefined;
   if (below !== undefined) setLink(builder, moving.block, { kind: 'next' }, undefined);
-  detach(builder, registry, moving.block, below);
+  detach(builder, moving.block, below);
 }
 
 /** The project with the moving blocks lifted out, as it shows while they are dragged (08 §6.3). */
-export function projectWithoutMoving(
-  project: Project,
-  registry: BlockRegistry,
-  moving: MovingBlocks,
-): Project {
+export function projectWithoutMoving(project: Project, moving: MovingBlocks): Project {
   if (moving.kind === 'new' && moving.from === undefined) return project;
   const builder = startStep(project);
-  if (moving.kind === 'new' && moving.from !== undefined) resetSlot(builder, registry, moving.from);
-  else liftBlocks(builder, registry, moving);
+  if (moving.kind === 'new' && moving.from !== undefined) emptySlot(builder, moving.from);
+  else liftBlocks(builder, moving);
   return builder.project;
 }

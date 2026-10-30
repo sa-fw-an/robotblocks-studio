@@ -49,7 +49,7 @@ function press(element: HTMLElement, from: Point, to: Point): void {
   fireEvent.pointerUp(window, { ...MOUSE, clientX: to.x, clientY: to.y });
 }
 
-test('dragging a typed value out makes a value block holding it, and the slot goes back to its default', async () => {
+test('dragging a typed value out makes a value block holding it, and leaves the slot empty', async () => {
   const mounted = await mountEditor(makeProject());
 
   press(valueBox('far: 7'), { x: 0, y: 0 }, { x: 200, y: 300 });
@@ -58,7 +58,7 @@ test('dragging a typed value out makes a value block holding it, and the slot go
   const pulled = project.stacks.at(-1);
   expect(pulled).toMatchObject({ x: 200, y: 300 });
   expect(project.blocks[pulled?.top ?? '']).toEqual({ name: 'toy.number', slots: { value: 7 } });
-  expect(project.blocks.a1?.slots?.far).toBe(0);
+  expect(project.blocks.a1?.slots?.far).toBeNull();
 });
 
 test('pulling a value out is one undo step', async () => {
@@ -90,13 +90,13 @@ test('a value dropped back on its own slot changes nothing', async () => {
   expect(mounted.source.canUndo()).toBe(false);
 });
 
-test('a value pulled out onto the trash is deleted, and its slot goes back to its default', async () => {
+test('a value pulled out onto the trash is deleted, and its slot is left empty', async () => {
   const mounted = await mountEditor(makeProject());
 
   press(valueBox('far: 7'), { x: 0, y: 0 }, { x: 920, y: 920 });
 
   const project = mounted.source.read();
-  expect(project.blocks.a1?.slots?.far).toBe(0);
+  expect(project.blocks.a1?.slots?.far).toBeNull();
   expect(Object.keys(project.blocks)).toHaveLength(4);
 });
 
@@ -108,6 +108,18 @@ test('a value no plain block holds drags its whole block instead', async () => {
   const project = mounted.source.read();
   expect(project.stacks.at(-1)).toMatchObject({ top: 'a2' });
   expect(project.blocks.a2?.slots?.words).toBe('hi');
+});
+
+test('an empty slot has no value to pull out, so dragging it drags its whole block', async () => {
+  const project = makeProject();
+  project.blocks.a1 = { name: 'toy.step', slots: { far: null }, next: 'a2' };
+  const mounted = await mountEditor(project);
+
+  press(valueBox('far: empty'), { x: 0, y: 0 }, { x: 300, y: 400 });
+
+  const after = mounted.source.read();
+  expect(after.stacks.at(-1)).toMatchObject({ top: 'a1' });
+  expect(Object.keys(after.blocks)).toHaveLength(4);
 });
 
 test('a pulled-out value block can be plugged into another slot', async () => {
