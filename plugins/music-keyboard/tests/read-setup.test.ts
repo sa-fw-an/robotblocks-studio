@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import type { ProjectBlock } from '@rbs/plugin-api';
 import { readKeys } from '../read-setup';
+import { PITCHES } from './pitches-stand-in';
 
 const C4 = 48;
 
@@ -13,7 +14,10 @@ function pitch(name: string, octave: number): ProjectBlock {
 }
 
 test('pitch blocks give piano keys low to high, each once, in solfège or letters', () => {
-  const keys = readKeys(setupOf([pitch('sol', 4), pitch('do', 4), pitch('C', 4), pitch('F#', 4)]));
+  const keys = readKeys(
+    setupOf([pitch('sol', 4), pitch('do', 4), pitch('C', 4), pitch('F#', 4)]),
+    PITCHES,
+  );
 
   expect(keys).toEqual([
     { kind: 'pitch', semitone: C4 },
@@ -31,6 +35,7 @@ test('drum keys come after the piano keys, then hertz keys low to high', () => {
       { name: 'music.hertz', slots: { hz: 440 } },
       { name: 'drums.play-drum', slots: { drum: 'snare' } },
     ]),
+    PITCHES,
   );
 
   expect(keys).toEqual([
@@ -48,6 +53,7 @@ test('other blocks, and a pitch slot holding a plugged block, give no key', () =
       { name: 'music.set-tempo', slots: { bpm: 90 } },
       { name: 'music.pitch', slots: { pitch: { block: 'v1' } } },
     ]),
+    PITCHES,
   );
 
   expect(keys).toEqual([]);
