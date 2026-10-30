@@ -212,14 +212,15 @@
   }
 }
 
-/* The radio is a hidden dot in its label's empty corner, clear of the words, so a press on either lands where it aims. */
+/* The radio is a small hidden square in its label's empty side padding, clear of the words and of the rounded corner,
+   so a press on either lands where it aims in every browser. */
 .rbs-choice-buttons input {
   position: absolute;
-  top: 0;
-  inset-inline-start: 0;
-  width: 1px;
-  height: 1px;
-  margin: 0;
+  top: 50%;
+  inset-inline-start: 0.125rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: -0.25rem 0 0;
   opacity: 0;
 }
 
