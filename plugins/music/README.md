@@ -35,12 +35,12 @@ Notes, rests, pitch, tempo, meter, key, instrument and volume. It keeps beats as
 
 Every pitch is turned into hertz with the thread's temperament, as v3 does it:
 
-- **Equal** (12, 5, 7, 17, 19 or 31 steps) keeps A4 at the A4 setting. With other than 12 steps, each note name has its own step, so 19 steps tell C♯ from D♭.
-- **Just intonation, Pythagorean and v3's two meantones** (1/3 comma with 19 notes, 1/4 comma with 21) tune each note by its interval above the base pitch (C4 unless `set-temperament` picks another), from v3's tables. The base pitch takes its hertz from its ratio above C, counted from A, so C4 is 264 Hz in just intonation.
+- **Equal** (12, 5, 7, 17, 19 or 31 steps) keeps A4 at the A4 setting. Each note name's step is its fifths above C times the temperament's own fifth (7 of 12, 10 of 17, 11 of 19, 18 of 31), so 19 steps tell C♯ (1 step) from D♭ (2), and 31 steps put C♯ 2 steps up.
+- **Just intonation, Pythagorean and the two meantones** (1/3 comma with 19 notes, 1/4 comma with 21) tune each note by its interval above the base pitch (C4 unless `set-temperament` picks another). Pythagorean and the meantones build every interval from their own fifth (3/2, or narrowed by a third or a quarter of a syntonic comma); just intonation uses five-limit ratios, with C♯ 25/24 and D♭ 16/15. v3's tables tuned C♯ like D♭ and used 19 equal steps and pure ratios for the meantones; we follow each tuning's definition. The base pitch takes its hertz from its ratio above C, counted from A, so C4 is 264 Hz in just intonation.
 - **Our 12-step quarter-comma meantone and custom ratios** count steps from the base pitch, which keeps its equal-temperament hertz, and play each pitch at its nearest step.
 - **The custom temperament repeats at the custom octave** (v3's octave space): each octave up multiplies by it. With `3/1`, C5 is three times C4 and C3 a third of it. Its ratios must all be below it. Every other temperament repeats at 2/1. A project that never sets it keeps 2/1.
 
-Pitches are spelled by v3's key lists: sharp keys with sharps, flat keys with flats, and other keys ("natural", like C major) with sharps, except that a pitch number uses flats. With movable do, each church mode's tonic takes its own syllable, la in minor, as in v3.
+Pitches are spelled by the key. A note of a seven-note scale keeps the letter the scale gives it, so F♯ major has E♯ and D harmonic minor C♯. Any other pitch follows the key signature, counted in fifths from the tonic and mode: sharp keys use sharps, flat keys flats, and keys with neither (like C major) sharps, except that a pitch number uses flats. Harmonic and melodic minor keep the natural minor's signature; other modes take their tonic's minor signature when they have a minor third and no major one, else its major's. Chord notes are spelled by their interval above the root (C minor has E♭), and `sharp`, `flat` and `accidental` put their sign on the pitch's own letter (sharp mi is mi♯). With movable do, each church mode's tonic takes its own syllable, la in minor, as in v3, and do sits in the same octave as in the major key with the same notes.
 
 ## How time works
 
@@ -48,7 +48,7 @@ Each thread keeps its place in the music as an exact fraction of whole notes. A 
 
 Holders that change note lengths (`dot`, `multiply-note-value`) multiply one exact length factor. Dots inside dots add up, as v3 counts them. A `tuplet` collects the notes inside, like a tie, then fits them all into its one value, each keeping its share, still exact. `swing` changes each pair of notes of one value, and the pair keeps its length. A `note-seconds` lasts a number of seconds, not a note value, so it leaves the place in the music where it was, like a wait in seconds; the next note starts a new tempo stretch.
 
-A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count` and `bar-count` give 0 while it plays. As in v3, `on-strong-beat` and `on-weak-beat` are checked where a note starts, with the beat in fractions: a weak beat is any note start after beat 1 that isn't a strong beat. `on-every-beat` starts on every beat inside the notes, at exact beat times. `free-time` only runs its blocks: v3 used it to stop catching up with lost time, which we never do.
+A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count` and `bar-count` give 0 while it plays. As in v3, `on-strong-beat` and `on-weak-beat` are checked where a note starts, with the beat in fractions: a weak beat is any note start after beat 1 that isn't a strong beat. Until `on-strong-beat` names some, beat 1 is strong, and beat 3 of 4; a meter of 6, 9 or 12 is compound, strong every third pulse (v3 knew only 2/4, 3/4, 4/4 and 6/8). `on-every-beat` starts on every beat inside the notes, at exact beat times. `free-time` only runs its blocks: v3 used it to stop catching up with lost time, which we never do.
 
 ## Known limits
 
@@ -58,7 +58,7 @@ A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count
 
 ## Staff grids
 
-`show-staff` draws one of v3's staff pictures behind the drawing, rebuilt as data the stage paints (`staff-grid.ts`): light guide lines, the five staff lines (ten for the grand staff), v3's clef shapes (`staff-clefs.ts`), each line and space's letter by the left edge and its height by the right edge, then the key signature of the thread's key when the block runs. C4 is at y 0 and each line or space is 12.5 higher, as `y-to-pitch` reads it. A seven-note scale is spelled with each letter once, so F♯ major shows E♯; the signs go in v3's order and at v3's heights for each clef. The grid keeps v3's black, grey and white in every theme, since it is part of the drawing. Like the stage's own grids, it is in the PNG export and left out of the SVG export.
+`show-staff` draws one of v3's staff pictures behind the drawing, rebuilt as data the stage paints (`staff-grid.ts`): light guide lines, the five staff lines (ten for the grand staff), v3's clef shapes (`staff-clefs.ts`), each line and space's letter by the left edge and its height by the right edge, then the key signature of the thread's key when the block runs. C4 is at y 0 and each line or space is 12.5 higher, as `y-to-pitch` reads it. The key signature is the key's sharps or flats counted in fifths, so harmonic minor shows the natural minor's signature; the signs go in v3's order and at v3's heights for each clef. The grid keeps v3's black, grey and white in every theme, since it is part of the drawing. Like the stage's own grids, it is in the PNG export and left out of the SVG export.
 
 ## Needs
 
