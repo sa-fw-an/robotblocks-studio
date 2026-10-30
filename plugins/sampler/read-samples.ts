@@ -38,7 +38,7 @@ function readAsset(project: Project, block: ProjectBlock): ProjectAsset | undefi
   return project.assets.find((asset) => asset.id === file.asset);
 }
 
-/** The instrument a custom-sample block plays: one for each sound file and pitch, like v3's `customsample_` instruments. */
+/** The instrument a custom-sample block plays: one for each sound file and pitch. */
 export function customSampleInstrument(file: PlainValue, pitch: string, octave: number): string {
   const assetId = isPlainObject(file) && typeof file.asset === 'string' ? file.asset : '';
   return `sampler.file-${assetId}-${pitch}${String(octave)}`;

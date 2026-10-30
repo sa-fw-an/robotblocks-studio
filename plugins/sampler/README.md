@@ -1,7 +1,6 @@
 # sampler plugin
 
-Turn a sound file into an instrument, as with v3's Sampler widget (`widgets/sampler.js`) and its
-`customsample` block. Upload a sound, say which pitch it was recorded at, and `set instrument`
+Turn a sound file into an instrument with the Sampler tool and the `custom-sample` block. Upload a sound, say which pitch it was recorded at, and `set instrument`
 plays it at any pitch.
 
 ## Blocks
@@ -13,7 +12,7 @@ plays it at any pitch.
 
 - `sample-instrument` has the slots `name` (default `sample`), `file` (a sound in the project's
   assets), `pitch` (a note name, C to B with sharps, default C), `octave` (0 to 9, default 4)
-  and `cents` (-50 to 50, default 0: plays the sample this many cents higher, as v3's cents slider).
+  and `cents` (-50 to 50, default 0: plays the sample this many cents higher, as the cents slider sets it).
   It does nothing when it runs: wherever it sits, it makes the instrument `sampler.<name>`, named
   as the `sound.instrument` slot reads typed text (`My Voice` gives `sampler.my-voice`).
 - `sampler` holds the `sample-instrument` block the Sampler tool edits.
@@ -40,13 +39,12 @@ recorded) and Play the pitch (a plain sine tone at that pitch, to tune the sampl
   assets (if it isn't there yet) and points the `file` slot at it. A file the store refuses
   (over 20 MB, or not a common sound type) shows a message instead.
 - Every change is one edit step with `source: 'tool'`. The name is written when typing is done.
-- Record and Stop record from the microphone, as v3 does, with `sound.mic`. Stop keeps the clip
+- Record and Stop record from the microphone with `sound.mic`. Stop keeps the clip
   in the asset store and makes it the sample's sound in one edit step.
-- The Tuner part is v3's tuner and cents slider (`widgets/sampler.js` `toggleTuner`,
-  `applyCentAdjustment`). It finds the pitch of the sample's sound with the `sound.pitch` service
+- The Tuner part has a tuner and a cents slider. It finds the pitch of the sample's sound with the `sound.pitch` service
   and shows it, after the cents, against the sample's note: a needle from 50 cents flat to 50
-  cents sharp, and words like "It sounds like A4 (440.0 Hz), +900 cents from C4". v3's tuner
-  listens to the microphone; ours reads the sound file itself, so it needs no microphone.
+  cents sharp, and words like "It sounds like A4 (440.0 Hz), +900 cents from C4". The tuner
+  reads the sound file itself, so it needs no microphone.
 - The cents slider moves the needle while it drags and saves into the `cents` slot once, when it
   stops. Reset puts it back to 0.
 
