@@ -104,10 +104,13 @@
   position: absolute;
   inset-inline-end: 12px;
   bottom: 76px;
-  max-width: 320px;
   padding: 12px 14px;
   font-size: var(--rbs-text-md);
   line-height: 1.5;
+}
+
+.rbs-bubble {
+  max-width: 320px;
 }
 
 /* The "Save to My Blocks" form: its name box on one line, then Save and Cancel (08 §9).

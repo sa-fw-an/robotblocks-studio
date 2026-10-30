@@ -1,0 +1,108 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, expect, test } from 'vitest';
+import { deleteBlocks } from '../src/editor/block-actions';
+import { makeToyProject } from './editor-test-base';
+import { mountEditor } from './editor-mount';
+import type { MountedEditor } from './editor-mount';
+
+afterEach(cleanup);
+
+// start → [a1, a2]; a loose repeat b1 to the right.
+function makeProject() {
+  return makeToyProject(
+    {
+      go: { name: 'toy.start', inside: { do: 'a1' } },
+      a1: { name: 'toy.step', slots: { far: 1 }, next: 'a2' },
+      a2: { name: 'toy.say', slots: { words: 'hi' } },
+      b1: { name: 'toy.repeat', slots: { times: 4 } },
+    },
+    [
+      { top: 'go', x: 0, y: 0 },
+      { top: 'b1', x: 400, y: 0 },
+    ],
+  );
+}
+
+// Deletes both stacks, so the trash holds the repeat first (newest), then the start stack.
+async function openTrashWithTwo(): Promise<{ mounted: MountedEditor; items: HTMLElement[] }> {
+  const mounted = await mountEditor(makeProject());
+  deleteBlocks(mounted.editor, 'go', false);
+  deleteBlocks(mounted.editor, 'b1', false);
+  fireEvent.click(screen.getByRole('button', { name: 'Trash' }));
+  const panel = screen.getByRole('region', { name: 'Trash' });
+  return { mounted, items: within(panel).getAllByRole('listitem') };
+}
+
+test('each trash item shows a picture of its own blocks', async () => {
+  const { items } = await openTrashWithTwo();
+
+  const [repeat, start] = items.map((item) => item.querySelector('.rbs-trash-picture'));
+  expect(repeat?.querySelectorAll('.rbs-block')).toHaveLength(1);
+  expect(start?.querySelectorAll('.rbs-block')).toHaveLength(3);
+  expect(start?.textContent).toContain('hi');
+});
+
+test('a screen reader hears what each item is, how many blocks, and when it was deleted', async () => {
+  const { items } = await openTrashWithTwo();
+
+  expect(items[0]?.getAttribute('aria-label')).toBe('repeat, 1 block, deleted just now');
+  expect(items[1]?.getAttribute('aria-label')).toBe('start, 3 blocks, deleted just now');
+});
+
+test('Restore on one item puts back only that stack', async () => {
+  const { mounted, items } = await openTrashWithTwo();
+
+  fireEvent.click(within(items[1] ?? document.body).getByRole('button', { name: 'Restore' }));
+
+  await waitFor(() => {
+    expect(mounted.source.read().stacks).toHaveLength(1);
+  });
+  expect(mounted.editor.trash.getState().items.map((item) => item.top)).toEqual(['b1']);
+});
+
+test('Delete forever asks first, then takes the item out without touching the project', async () => {
+  const { mounted, items } = await openTrashWithTwo();
+  const repeat = within(items[0] ?? document.body);
+
+  fireEvent.click(repeat.getByRole('button', { name: 'Delete forever' }));
+  expect(mounted.editor.trash.getState().items).toHaveLength(2);
+  expect(repeat.getByText('Delete this for good?')).toBeTruthy();
+  fireEvent.click(repeat.getByRole('button', { name: 'Delete forever' }));
+
+  expect(mounted.editor.trash.getState().items.map((item) => item.top)).toEqual(['go']);
+  expect(mounted.source.read().stacks).toEqual([]);
+});
+
+test('arrow keys move between items, Delete asks first, and Enter restores', async () => {
+  const { mounted, items } = await openTrashWithTwo();
+  const [repeat, start] = items;
+  repeat?.focus();
+
+  fireEvent.keyDown(repeat ?? document.body, { key: 'ArrowDown' });
+  expect(document.activeElement).toBe(start);
+  fireEvent.keyDown(start ?? document.body, { key: 'Delete' });
+  expect(document.activeElement?.textContent).toBe('Keep it');
+  fireEvent.click(screen.getByRole('button', { name: 'Keep it' }));
+  fireEvent.keyDown(start ?? document.body, { key: 'Enter' });
+
+  await waitFor(() => {
+    expect(mounted.source.read().stacks).toHaveLength(1);
+  });
+  expect(mounted.editor.trash.getState().items.map((item) => item.top)).toEqual(['b1']);
+});
+
+test('a tall stack shows its top part and how many blocks are not shown', async () => {
+  const blocks: Record<string, { name: string; next?: string }> = {};
+  for (let index = 0; index < 8; index += 1) {
+    blocks[`s${index}`] = { name: 'toy.step', next: index < 7 ? `s${index + 1}` : undefined };
+  }
+  const mounted = await mountEditor(makeToyProject(blocks, [{ top: 's0', x: 0, y: 0 }]));
+  deleteBlocks(mounted.editor, 's0', false);
+  fireEvent.click(screen.getByRole('button', { name: 'Trash' }));
+
+  const picture = document.querySelector('.rbs-trash-picture');
+  const shown = picture?.querySelectorAll('.rbs-block').length ?? 0;
+  expect(shown).toBeLessThan(8);
+  expect(picture?.textContent).toContain(`+${8 - shown} more`);
+});

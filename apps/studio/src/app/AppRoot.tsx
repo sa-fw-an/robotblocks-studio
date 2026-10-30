@@ -156,6 +156,7 @@ function useEditor(
             },
           }),
           userSettings: parts.userSettings,
+          readAsset: (asset) => base.assets.read(asset),
         },
         parts.editorState,
       ),
@@ -237,7 +238,9 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       openPlugins={props.openPlugins}
       saveStatus={<SaveStatusUnderTitle parts={parts} findText={findText} />}
       notices={<Notices parts={parts} findText={findText} />}
-      hiddenProblem={<HiddenProblemNotice editor={editor} />}
+      hiddenProblem={(showBlocks) => (
+        <HiddenProblemNotice editor={editor} showBlocks={showBlocks} />
+      )}
       palettes={<PaletteBar editor={editor} userSettings={parts.userSettings} />}
       workspace={<Workspace editor={editor} />}
       isDragging={props.isDragging}

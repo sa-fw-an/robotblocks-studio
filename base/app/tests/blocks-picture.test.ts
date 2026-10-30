@@ -52,6 +52,7 @@ async function layoutsOf() {
         reportProblems: () => undefined,
       }),
       userSettings: makeMemorySettings(),
+      readAsset: () => Promise.resolve(undefined),
     },
     makeEditorState({
       messages: world.kernel.messages,

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Locator } from '@playwright/test';
-import { workspaceBlocks } from './app-page';
+import { workspace, workspaceBlocks } from './app-page';
 import { PHONES } from './phone-page';
 import { openFromBlock, openPhraseAndRhythm } from './phrase-and-rhythm-page';
 import { openTool, showsDropdownArrow } from './tool-page';
@@ -56,6 +56,25 @@ test('opened from its block, a new row is written into the block, shown again on
 
   await tool.press('Control+z');
   await expect(workspaceBlocks(page)).toHaveCount(blocksBefore);
+});
+
+test('an undo in the workspace takes a new row out of the open grid, and its marks stay', async ({
+  page,
+}) => {
+  await openPhraseAndRhythm(page);
+  const tool = await openFromBlock(page, 'p1', 'Phrase Maker');
+  await tool.getByRole('button', { name: 'mi 4, note 2' }).click();
+  await tool.getByRole('button', { name: 'Pitch', exact: true }).click();
+  await expect(tool.getByRole('rowheader')).toHaveText(['do 5', 'mi 4', 'sol 4']);
+
+  await workspace(page).focus();
+  await page.keyboard.press('ControlOrMeta+z');
+
+  await expect(tool.getByRole('rowheader')).toHaveText(['do 5', 'mi 4']);
+  await expect(tool.getByRole('button', { name: 'mi 4, note 2' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
 });
 
 test('with only the keyboard, the arrow keys move around the grid and Space marks a note', async ({

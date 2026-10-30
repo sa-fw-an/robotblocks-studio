@@ -1,5 +1,6 @@
 import { makeEmptyProject, readSaveFile } from '@rbs/program';
-import type { OpenProblem, Program } from '@rbs/program';
+import type { AssetFiles, OpenProblem, Program } from '@rbs/program';
+import type { ProjectAsset } from '@rbs/plugin-api';
 import type { ProjectSource } from '../project-source';
 import type { AppStorage } from '../storage';
 import { blobWrites, listBlobHashes } from './asset-blobs';
@@ -14,6 +15,9 @@ import type { ChooseForSameProject } from './project-files';
 import * as store from './project-store';
 import type { ProjectSummary } from './project-store';
 import { makeUserSettings } from './user-settings';
+
+/** Reads one of an example's asset files by its path in the project, like `assets/a1.png`. */
+export type ReadAssetFile = (path: string) => Promise<Uint8Array | undefined>;
 
 /** What the storage part works with. `channelName` is usually `storageName(location.href)`. */
 export type ProjectStorageParts = {
@@ -37,8 +41,8 @@ export type ProjectStorage = {
   deleteProject(id: string): Promise<void>;
   saveToFile(untitled: string): Promise<{ fileName: string; bytes: Uint8Array }>;
   openFromFile(bytes: Uint8Array, choose: ChooseForSameProject): Promise<OpenProblem[]>;
-  /** Opens a copy of an example as a new project in My Projects, so the example never changes. */
-  openExample(projectText: string): Promise<OpenProblem[]>;
+  /** Opens a copy of an example as a new project in My Projects, with its asset files, so the example never changes. */
+  openExample(projectText: string, readAssetFile: ReadAssetFile): Promise<OpenProblem[]>;
   exportAll(): Promise<Uint8Array>;
   importBackup(bytes: Uint8Array, choose: ChooseForSameProject): Promise<void>;
   /** Hashes of the assets stored in this browser, for `pasteFragment` (05 §10). */
@@ -121,6 +125,7 @@ async function saveToFile(running: Running, untitled: string) {
 }
 
 // Opening a file adds it to My Projects as its own entry, with its asset files (05 §11.3).
+// The files are stored first, so the editor's thumbnails find them as soon as the project shows.
 async function openFromFile(
   running: Running,
   bytes: Uint8Array,
@@ -128,18 +133,38 @@ async function openFromFile(
 ): Promise<OpenProblem[]> {
   const contents = readSaveFile(bytes);
   const projectText = await settleSameProject(running.database, contents.projectText, choose);
+  await running.database.write(await blobWrites(store.assetsOf(projectText), contents.assetFiles));
   const problems = await openText(running, projectText);
-  const project = running.program.read();
-  const blobs = await blobWrites(project.assets, contents.assetFiles);
-  await running.database.write([...store.projectWrites(running.program.save()), ...blobs]);
+  await running.database.write(store.projectWrites(running.program.save()));
   return problems;
 }
 
-// The copy gets a new id and today's date, so it is a project of its own.
-async function openExample(running: Running, projectText: string): Promise<OpenProblem[]> {
+// An example's asset files, by their path in the project, read the way a save file holds them.
+async function readExampleAssets(
+  assets: readonly ProjectAsset[],
+  readAssetFile: ReadAssetFile,
+): Promise<AssetFiles> {
+  const files = new Map<string, Uint8Array>();
+  for (const asset of assets) {
+    const bytes = await readAssetFile(asset.file);
+    if (bytes !== undefined) files.set(asset.file, bytes);
+  }
+  return files;
+}
+
+// The copy gets a new id and today's date, so it is a project of its own. Its files are stored first, as for a file.
+async function openExample(
+  running: Running,
+  projectText: string,
+  readAssetFile: ReadAssetFile,
+): Promise<OpenProblem[]> {
   const now = new Date().toISOString();
   const withId = store.withField(projectText, 'id', newProjectId());
   const copyText = store.withField(store.withField(withId, 'created', now), 'modified', now);
+  const assets = store.assetsOf(copyText);
+  await running.database.write(
+    await blobWrites(assets, await readExampleAssets(assets, readAssetFile)),
+  );
   const problems = await openText(running, copyText);
   await running.database.write(store.projectWrites(running.program.save()));
   return problems;
@@ -175,7 +200,7 @@ export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage 
     deleteProject: (id) => deleteProject(running, id),
     saveToFile: (untitled) => saveToFile(running, untitled),
     openFromFile: (bytes, choose) => openFromFile(running, bytes, choose),
-    openExample: (projectText) => openExample(running, projectText),
+    openExample: (projectText, readAssetFile) => openExample(running, projectText, readAssetFile),
     exportAll: async () => {
       await autosave.flush();
       return exportAll(parts.database);

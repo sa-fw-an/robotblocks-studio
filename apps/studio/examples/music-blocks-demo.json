@@ -15,7 +15,16 @@
   ],
   "settings": {},
   "pluginData": {},
-  "assets": [],
+  "assets": [
+    {
+      "id": "af54b4cfc7f50",
+      "name": "picture-1.png",
+      "type": "image/png",
+      "size": 407,
+      "hash": "f54b4cfc7f5072663616ee7aff58dedb17a477c3225a4a7652f1640730d9155b",
+      "file": "assets/af54b4cfc7f50.png"
+    }
+  ],
   "stacks": [
     { "top": "b0", "x": 160, "y": 270 },
     { "top": "b1", "x": 185, "y": 320 },
@@ -275,7 +284,7 @@
       "inside": { "do": "b24" },
       "collapsed": true
     },
-    "b186": { "name": "media.image" },
+    "b186": { "name": "media.image", "slots": { "file": { "asset": "af54b4cfc7f50" } } },
     "b184": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b186" } },

@@ -72,7 +72,8 @@
     "saved": "Guardada como acción.",
     "hertz": "{hz} Hz",
     "actionName": "acción",
-    "fileName": "frase"
+    "fileName": "frase",
+    "unlinked": "Se borró el bloque creador de frases, así que los cambios de filas ahora se quedan en esta ventana."
   },
   "steps": {
     "save": "Guardar la frase como acción",

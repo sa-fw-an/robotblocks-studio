@@ -5,9 +5,39 @@ import { BlockPicture } from './block-parts';
 import { BlockView } from './block-view';
 import type { BlockActions, SlotTarget } from './block-view';
 import type { BlockBox, StackLayout } from './layout-types';
+import type { Camera } from './workspace-view';
 
 /** The part of the world that is drawn: the view with one screen of margin on every side (08 §15). */
 export type DrawnArea = { left: number; top: number; right: number; bottom: number };
+
+/** The workspace's size on the page, in px. */
+export type Size = { width: number; height: number };
+
+// The drawn area grows out to whole steps of this many px, so a small pan or zoom redraws nothing (08 §15).
+const AREA_STEP = 256;
+
+function stepDown(value: number): number {
+  return Math.floor(value / AREA_STEP) * AREA_STEP;
+}
+
+function stepUp(value: number): number {
+  return Math.ceil(value / AREA_STEP) * AREA_STEP;
+}
+
+/** The drawn area for this camera and workspace size. Before the workspace is measured, everything is drawn, so nothing is ever missing. */
+export function findDrawnArea(camera: Camera, size: Size): DrawnArea | undefined {
+  if (size.width === 0 || size.height === 0) return undefined;
+  const width = size.width / camera.zoom;
+  const height = size.height / camera.zoom;
+  const left = -camera.x / camera.zoom;
+  const top = -camera.y / camera.zoom;
+  return {
+    left: stepDown(left - width),
+    top: stepDown(top - height),
+    right: stepUp(left + 2 * width),
+    bottom: stepUp(top + 2 * height),
+  };
+}
 
 /** What every block in the workspace needs to know to draw its status. It changes only after an edit, a drag start or a new selection. */
 export type WorkspaceStatus = {

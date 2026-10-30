@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { downloadFile } from '@rbs/plugin-api';
 import type { BlockId, PluginApi, ToolWindow } from '@rbs/plugin-api';
 import type { MusicPitchesService, MusicTempoService } from '../../music/services';
@@ -15,6 +15,7 @@ import { makeRowsStep } from '../write-rows';
 import type { RowsEdit } from '../write-rows';
 import type { Selection } from './grid-columns';
 import { usePreview } from './use-preview';
+import { useToolBlock } from './use-tool-block';
 
 // Drums are an optional need: the drums plugin is on when its sounds are in the sound service (11 §6.1).
 function listDrums(sound: SoundService): string[] {
@@ -75,6 +76,18 @@ function useGridState({ api, toolWindow, optional }: GridSetup, stopPreview: () 
   const { openedFrom } = toolWindow;
   const [grid, setGrid] = useState(() => readSetup(api.program.read(), openedFrom, optional));
   const [selection, setSelection] = useState<Selection>(undefined);
+  // The picked row may be gone after an undo, so nothing stays picked.
+  const takeRows = useCallback((replace: (grid: Grid) => Grid) => {
+    setGrid(replace);
+    setSelection(undefined);
+  }, []);
+  const toolBlock = useToolBlock({
+    api,
+    openedFrom,
+    plugins: optional,
+    firstRows: grid.rows,
+    takeRows,
+  });
   // Told from the click itself, not an effect: the App hands over a new toolWindow each time it draws.
   const change = (next: Grid, nextSelection: Selection = selection) => {
     stopPreview();
@@ -85,10 +98,11 @@ function useGridState({ api, toolWindow, optional }: GridSetup, stopPreview: () 
   const changeRows = (next: Grid, label: string, nextSelection: Selection = selection) => {
     change(next, nextSelection);
     if (openedFrom !== undefined) {
+      toolBlock.noteWritten(next.rows);
       writeRows(api, next, { toolBlock: openedFrom, plugins: optional, label });
     }
   };
-  return { grid, selection, setSelection, change, changeRows };
+  return { grid, selection, setSelection, change, changeRows, isLinked: toolBlock.isLinked };
 }
 
 /** The Phrase Maker's state and actions: the grid, the picked row or column, the preview, saving and export. */
