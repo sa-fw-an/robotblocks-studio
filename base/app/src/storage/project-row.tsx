@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import type { KeyboardEvent } from 'react';
+import { DialogBox } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import type { ProjectSummary } from './project-store';
 
@@ -54,32 +55,32 @@ function RenameForm(props: {
   );
 }
 
-function DeleteQuestion(props: { findText: FindText; onDone: (isDeleting: boolean) => void }) {
+// Delete can't be undone, so it is drawn in the error colour and Cancel takes the focus.
+function DeleteDialog(props: {
+  title: string;
+  findText: FindText;
+  onDone: (isDeleting: boolean) => void;
+}) {
   return (
-    <div
-      className="rbs-project-change"
-      role="group"
-      aria-label={props.findText('storage.deleteQuestion')}
+    <DialogBox
+      role="alertdialog"
+      title={props.title}
+      isDestructive
+      confirm={{
+        words: props.findText('storage.delete'),
+        press: () => {
+          props.onDone(true);
+        },
+      }}
+      cancel={{
+        words: props.findText('storage.cancel'),
+        press: () => {
+          props.onDone(false);
+        },
+      }}
     >
       <p>{props.findText('storage.deleteQuestion')}</p>
-      <button
-        type="button"
-        autoFocus
-        onClick={() => {
-          props.onDone(false);
-        }}
-      >
-        {props.findText('storage.cancel')}
-      </button>
-      <button
-        type="button"
-        onClick={() => {
-          props.onDone(true);
-        }}
-      >
-        {props.findText('storage.delete')}
-      </button>
-    </div>
+    </DialogBox>
   );
 }
 
@@ -139,7 +140,7 @@ export function ProjectRow({ project, findText, onOpen, onRename, onDelete }: Pr
         </span>{' '}
         <time dateTime={project.modified}>{new Date(project.modified).toLocaleString()}</time>
       </span>
-      {mode === 'normal' && (
+      {mode !== 'renaming' && (
         <RowActions titleId={titleId} findText={findText} onOpen={onOpen} onMode={setMode} />
       )}
       {mode === 'renaming' && (
@@ -153,7 +154,8 @@ export function ProjectRow({ project, findText, onOpen, onRename, onDelete }: Pr
         />
       )}
       {mode === 'deleting' && (
-        <DeleteQuestion
+        <DeleteDialog
+          title={title}
           findText={findText}
           onDone={(isDeleting) => {
             setMode('normal');
