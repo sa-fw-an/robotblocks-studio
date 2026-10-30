@@ -41,7 +41,7 @@ function hasSameDrums(rulers: readonly Ruler[], setup: readonly Ruler[]): boolea
   );
 }
 
-/** The kept rulers, when they came from this tool block and its drums haven't changed since; else the setup (v3 keeps them in the block). */
+/** The kept rulers, when they came from this tool block and its drums haven't changed since; else the setup. */
 export function restoreRulers(
   saved: PlainValue | undefined,
   openedFrom: BlockId | undefined,

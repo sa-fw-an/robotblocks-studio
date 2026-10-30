@@ -1,8 +1,8 @@
 # rhythm-maker plugin
 
-The Rhythm Maker tool, from v3's `widgets/rhythmruler.js`. One ruler for each drum: split its pieces, join them, make them rests or tap a rhythm into them, hear it, and save it as blocks.
+The Rhythm Maker tool. One ruler for each drum: split its pieces, join them, make them rests or tap a rhythm into them, hear it, and save it as blocks.
 
-The `rhythm-maker` block sits in the Tools palette. Clicking it opens the rulers, set up by the blocks in its mouth: each `drums.set-drum` makes a ruler, as long as the `music.rhythm` blocks inside it. Without any, v3's defaults fill in: a snare drum ruler and a kick drum ruler, each one whole note.
+The `rhythm-maker` block sits in the Tools palette. Clicking it opens the rulers, set up by the blocks in its mouth: each `drums.set-drum` makes a ruler, as long as the `music.rhythm` blocks inside it. Without any, the defaults fill in: a snare drum ruler and a kick drum ruler, each one whole note.
 
 A click on a piece does what the mode says:
 
@@ -11,11 +11,11 @@ A click on a piece does what the mode says:
 - **Rest**: makes it silent, or sounding again;
 - **Tap**: counts in four hits, then splits it where you tap it, rounded to 1/16 notes.
 
-**Circle view** shows the same rulers as v3's circular view: a ring for each ruler, the first ruler innermost, each piece an arc as long as its share of the ruler, going clockwise from a mark at the top. An arc is pressed like a piece, by a click, a tap, or Enter or Space, and does what the mode says. Each ruler's Play button sits under the circle, in ring order. The arc that sounds is lit while it plays. Right to left, the rings go round the other way, as the rulers run right to left. Pressing Circle view again shows the rows.
+**Circle view** shows the same rulers as a circle: a ring for each ruler, the first ruler innermost, each piece an arc as long as its share of the ruler, going clockwise from a mark at the top. An arc is pressed like a piece, by a click, a tap, or Enter or Space, and does what the mode says. Each ruler's Play button sits under the circle, in ring order. The arc that sounds is lit while it plays. Right to left, the rings go round the other way, as the rulers run right to left. Pressing Circle view again shows the rows.
 
-**Play all**, or a ruler's own Play button, plays at the project's tempo (from music's `music.tempo` service) and goes round again, as v3 does, until **Stop**. Each ruler loops on its own length.
+**Play all**, or a ruler's own Play button, plays at the project's tempo (from music's `music.tempo` service) and goes round again until **Stop**. Each ruler loops on its own length.
 
-The tool window keeps the rulers (`app.toolSaved.rhythm-maker.ruler`), so closing it and opening it again from the same tool block brings them back, as v3 keeps them in the block. Kept rulers are used only while the block's drums are the same; **Clear** goes back to the block's setup.
+The tool window keeps the rulers (`app.toolSaved.rhythm-maker.ruler`), so closing it and opening it again from the same tool block brings them back. Kept rulers are used only while the block's drums are the same; **Clear** goes back to the block's setup.
 
 Undo takes back the tool's own changes. Saving writes one edit step, so one undo in the workspace takes it all back:
 
@@ -25,7 +25,7 @@ Undo takes back the tool's own changes. Saving writes one edit step, so one undo
 The parts, each in its own file:
 
 - `rulers.ts`: the ruler model, plain data and plain functions;
-- `circle-geometry.ts`: where each ring and arc of the circle view goes (v3's `_getRingGeometry` and `_drawCircularView`);
+- `circle-geometry.ts`: where each ring and arc of the circle view goes;
 - `read-setup.ts`: the tool block's blocks into rulers;
 - `write-blocks.ts`: the rulers into one edit step;
 - `playback.ts`: the preview, through the `sound` service;

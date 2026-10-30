@@ -7,7 +7,7 @@ import { pieceState } from './ruler-row';
 import type { Tapping } from './use-tapping';
 
 const SIZE = 320;
-// v3 writes a piece's length on it only when there is room: more than 0.25 radians, on a ring over 20 px.
+// A piece's length is written on it only when there is room: more than 0.25 radians, on a ring over 20 px.
 const SMALLEST_LABELLED_TURN = 0.25 / (2 * Math.PI);
 const THINNEST_LABELLED_RING = 20;
 // The start mark sits just outside the outer ring, at the top, pointing the way the rulers play.
@@ -43,7 +43,7 @@ function pressOnKey(event: KeyboardEvent, press: () => void): void {
 function arcClass(ruler: Ruler, index: number, piece: number): string {
   const classes = ['rhythm-maker-arc'];
   if (ruler.cells[piece]?.isRest === true) classes.push('is-rest');
-  // As in v3, neighbouring pieces and neighbouring rings take turns between two shades.
+  // Neighbouring pieces and neighbouring rings take turns between two shades.
   if ((index + piece) % 2 === 1) classes.push('is-shaded');
   return classes.join(' ');
 }
@@ -103,7 +103,7 @@ function RulerRing(arc: Omit<ArcProps, 'ring' | 'piece' | 'turns'>): ReactNode {
   ));
 }
 
-/** v3's circular view: a ring for each ruler, its pieces as arcs that go clockwise from the top, each pressed like a piece of the ruler. */
+/** The circular view: a ring for each ruler, its pieces as arcs that go clockwise from the top, each pressed like a piece of the ruler. */
 export function RulerCircle(props: RulerCircleProps): ReactNode {
   const { rulers, words } = props;
   return (

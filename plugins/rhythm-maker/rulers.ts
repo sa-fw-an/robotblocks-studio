@@ -4,12 +4,12 @@ import type { Fraction } from '@rbs/plugin-api';
 /** One piece of a ruler: how long it lasts, and whether it is silent. */
 export type RulerCell = { value: Fraction; isRest: boolean };
 
-/** One ruler: a drum, by its id like `snare`, and the pieces it is split into (v3's rhythm ruler). */
+/** One ruler: a drum, by its id like `snare`, and the pieces it is split into. */
 export type Ruler = { drum: string; cells: RulerCell[] };
 
-// v3 refuses pieces shorter than 1/256 ("Maximum value of 256 has been exceeded").
+// Pieces shorter than 1/256 are refused.
 const SHORTEST_BOTTOM = 256;
-// v3 rounds each gap between taps to the nearest 1/16 note, and a gap that rounds to nothing to a 1/32 note.
+// Each gap between taps rounds to the nearest 1/16 note, and a gap that rounds to nothing to a 1/32 note.
 const TAP_STEPS = 16;
 const SHORTEST_TAP = makeFraction(1, 32);
 
@@ -24,7 +24,7 @@ export function canSplit(ruler: Ruler, cellIndex: number, parts: number): boolea
   return cell.value.bottom * parts <= SHORTEST_BOTTOM * cell.value.top;
 }
 
-/** Splits a piece into equal parts, as a click on v3's ruler does. Each part keeps its rest. */
+/** Splits a piece into equal parts, as a click on the ruler does. Each part keeps its rest. */
 export function splitCell(ruler: Ruler, cellIndex: number, parts: number): Ruler {
   const cell = ruler.cells[cellIndex];
   if (cell === undefined || !canSplit(ruler, cellIndex, parts)) return ruler;
@@ -33,14 +33,14 @@ export function splitCell(ruler: Ruler, cellIndex: number, parts: number): Ruler
   return replaceCells(ruler, cellIndex, 1, pieces);
 }
 
-/** Makes a piece silent, or makes it sound again (v3's long press). */
+/** Makes a piece silent, or makes it sound again. */
 export function toggleRest(ruler: Ruler, cellIndex: number): Ruler {
   const cell = ruler.cells[cellIndex];
   if (cell === undefined) return ruler;
   return replaceCells(ruler, cellIndex, 1, [{ ...cell, isRest: !cell.isRest }]);
 }
 
-/** Joins a piece with the next one, keeping the first one's rest (v3's tie). */
+/** Joins a piece with the next one, keeping the first one's rest (a tie). */
 export function joinWithNext(ruler: Ruler, cellIndex: number): Ruler {
   const cell = ruler.cells[cellIndex];
   const next = ruler.cells[cellIndex + 1];
@@ -54,7 +54,7 @@ function roundToTapStep(wholeNotes: number): Fraction {
   return steps === 0 ? SHORTEST_TAP : makeFraction(steps, TAP_STEPS);
 }
 
-/** Splits a piece where the taps fell, as v3's tap mode does. Each tap is in whole notes after the piece starts. */
+/** Splits a piece where the taps fell, in tap mode. Each tap is in whole notes after the piece starts. */
 export function splitByTaps(ruler: Ruler, cellIndex: number, taps: readonly number[]): Ruler {
   const cell = ruler.cells[cellIndex];
   if (cell === undefined) return ruler;

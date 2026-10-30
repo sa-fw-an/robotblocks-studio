@@ -2,7 +2,7 @@ import { fractionFromNumber, makeFraction, readFraction } from '@rbs/plugin-api'
 import type { BlockId, Fraction, Project, ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
 import type { Ruler, RulerCell } from './rulers';
 
-// v3's Rhythm Maker block starts with a snare drum ruler and a kick drum ruler, each one whole note long.
+// An empty Rhythm Maker block starts with a snare drum ruler and a kick drum ruler, each one whole note long.
 const DEFAULT_DRUMS = ['snare', 'kick'];
 const WHOLE_NOTE = makeFraction(1, 1);
 
@@ -21,7 +21,7 @@ function pieceCount(block: ProjectBlock): number {
   return Math.max(count, 0);
 }
 
-// Each rhythm block in a set-drum's mouth adds its count of pieces, as v3's rhythm ruler reads them.
+// Each rhythm block in a set-drum's mouth adds its count of pieces.
 function readCells(project: Project, first: BlockId | undefined): RulerCell[] {
   const cells: RulerCell[] = [];
   for (let id = first; id !== undefined; id = project.blocks[id]?.next) {

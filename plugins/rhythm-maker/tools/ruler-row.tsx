@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import type { Ruler, RulerCell } from '../rulers';
 import type { Tapping } from './use-tapping';
 
-// Like v3, a piece is as wide as it is long, so the rulers line up in time.
+// A piece is as wide as it is long, so the rulers line up in time.
 const WHOLE_NOTE_WIDTH_PX = 480;
 const NARROWEST_PIECE_PX = 28;
 

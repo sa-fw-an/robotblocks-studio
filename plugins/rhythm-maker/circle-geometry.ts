@@ -11,12 +11,12 @@ export type Ring = { inner: number; outer: number; middle: number };
 /** Where one piece sits on its ring: from and to, in turns (0 is the top, 1 is all the way round). */
 export type PieceTurns = { from: number; to: number };
 
-// v3 leaves a hole in the middle and a small gap between the rings (rhythmruler.js _getRingGeometry).
+// The circle leaves a hole in the middle and a small gap between the rings.
 const HOLE_SHARE = 0.1;
 const OUTER_SHARE = 0.47;
 const RING_GAP = 2;
 
-/** The ring of ruler number `index` out of `count`, in a picture `size` wide. As in v3, the first ruler is the innermost. */
+/** The ring of ruler number `index` out of `count`, in a picture `size` wide. The first ruler is the innermost. */
 export function ringOf(index: number, count: number, size: number): Ring {
   const hole = size * HOLE_SHARE;
   const thickness = (size * OUTER_SHARE - hole - RING_GAP * (count - 1)) / count;

@@ -73,7 +73,7 @@ test('pieces in a row with the same length and rest count as one run', () => {
   ]);
 });
 
-test('merging rulers keeps every place any ruler splits, as v3 does', () => {
+test('merging rulers keeps every place any ruler splits', () => {
   const triplet: Ruler = {
     drum: 'tom',
     cells: Array.from({ length: 3 }, () => ({ value: makeFraction(1, 3), isRest: false })),
