@@ -18,7 +18,8 @@ export type OpenSlot = {
   quickPicks: readonly PlainValue[];
 };
 
-function kindOf(slot: SlotDefinition): string | undefined {
+/** The kind a name or file slot holds, from its options (04 §5.4). */
+export function kindOf(slot: SlotDefinition): string | undefined {
   if (slot.options === undefined || !('kind' in slot.options)) return undefined;
   return slot.options.kind;
 }
