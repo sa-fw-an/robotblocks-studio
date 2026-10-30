@@ -35,7 +35,7 @@ import penGreenBlock from './blocks/pen-green';
 import penBlueBlock from './blocks/pen-blue';
 import colors from './colors';
 import memory from './memory';
-import { hideTurtles } from './sprites';
+import { hideTurtles, showStartingTurtle } from './sprites';
 import { turtleService } from './turtle-service';
 
 export default definePlugin({
@@ -89,6 +89,9 @@ export default definePlugin({
     // A headless run has no screen, so it leaves the screen's turtles alone, and an export never depends on the run before.
     reset(api, run) {
       if (!run.isHeadless) hideTurtles(api);
+    },
+    threadStarted(_api, ctx) {
+      showStartingTurtle(ctx);
     },
   },
 });

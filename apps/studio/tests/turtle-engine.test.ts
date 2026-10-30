@@ -124,11 +124,28 @@ test('Turtle drawings are booked on the clock (not drawn "now"), checked with a 
   await runLive(run);
 
   expect(bookingTimes(run.stage)).toEqual([
+    ['showSprite', 0],
     ['draw', 0],
     ['showSprite', 0],
     ['showSprite', 0.5],
     ['draw', 0.75],
     ['showSprite', 0.75],
+  ]);
+});
+
+test("Play puts every start stack's turtle at home before any of its blocks run", async () => {
+  const run = await startTurtles([[wait(1), forward(10)], [wait(1)]]);
+
+  await run.base.engine.play(1);
+
+  const places = run.stage.bookings.map((booking) =>
+    booking.kind === 'showSprite'
+      ? { id: booking.id, time: booking.at, at: booking.sprite.at, heading: booking.sprite.heading }
+      : booking.kind,
+  );
+  expect(places).toEqual([
+    { id: 'turtle.s1', time: 0, at: { x: 0, y: 0 }, heading: 0 },
+    { id: 'turtle.s2', time: 0, at: { x: 0, y: 0 }, heading: 0 },
   ]);
 });
 
@@ -160,9 +177,13 @@ test('Step mode moves every turtle one block at a time, in the fixed order.', as
     movesPerPress.push(spriteIds(stepped.stage).length - movesBefore);
   }
 
-  expect(movesPerPress.every((moves) => moves <= 1)).toBe(true);
+  // The first press starts the run, which puts both turtles at home before any block runs.
+  expect(movesPerPress[0]).toBe(2);
+  expect(movesPerPress.slice(1).every((moves) => moves <= 1)).toBe(true);
   expect(spriteIds(stepped.stage)).toEqual(spriteIds(normal.stage));
   expect(spriteIds(stepped.stage)).toEqual([
+    'turtle.s1',
+    'turtle.s2',
     'turtle.s1',
     'turtle.s2',
     'turtle.s2',

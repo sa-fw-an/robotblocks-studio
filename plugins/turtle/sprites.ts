@@ -1,7 +1,12 @@
-import type { BlockCtx, PluginApi } from '@rbs/plugin-api';
+import type { BlockCtx, PluginApi, ThreadStartCtx } from '@rbs/plugin-api';
 import type { StageService } from '../stage/services';
+import memory from './memory';
 import type { Turtle } from './memory';
 import { turtlePicture } from './turtle-picture';
+import { turtleOfStack } from './turtles';
+
+// A stack topped by this block shows its turtle from the moment it starts, as in v3.
+const TURTLE_START_BLOCK = 'logic.start';
 
 // In stage units. The picture must stay clear at 32–40 px (11 §5.3).
 const TURTLE_SIZE = 40;
@@ -17,7 +22,7 @@ function shownSprites(stage: StageService): Set<string> {
 }
 
 /** Books the turtle's picture where the turtle is now, at this thread's run time (07 §5). */
-export function showTurtle(ctx: BlockCtx, turtle: Turtle): void {
+export function showTurtle(ctx: Pick<BlockCtx, 'service' | 'now'>, turtle: Turtle): void {
   const stage = ctx.service<StageService>('stage');
   const id = `turtle.${turtle.stack}`;
   shownSprites(stage).add(id);
@@ -27,6 +32,15 @@ export function showTurtle(ctx: BlockCtx, turtle: Turtle): void {
     heading: turtle.heading,
     size: TURTLE_SIZE,
   });
+}
+
+/** Puts a start stack's turtle at home on the stage when its thread starts, unless it is already made (11 §5.3). */
+export function showStartingTurtle(ctx: ThreadStartCtx): void {
+  const top = ctx.program.read().blocks[ctx.thread.stack];
+  if (top?.name !== TURTLE_START_BLOCK) return;
+  const stack = ctx.memory(memory).turtle;
+  if (ctx.sharedMemory(memory).turtles[stack] !== undefined) return;
+  showTurtle(ctx, turtleOfStack(ctx, stack));
 }
 
 /** Takes every turtle off the stage before a Play, at run time 0. */
