@@ -48,3 +48,9 @@ export function isKeyForPlugins(press: KeyPress): boolean {
   if (press.defaultPrevented || press.ctrlKey || press.metaKey) return false;
   return !isInside(press.target, TYPING_FIELDS);
 }
+
+/** Whether Space goes to the running program instead of Play or Stop: only while a program that reads keys runs (09 §7.1). */
+export function isSpaceForProgram(press: KeyPress, isReadingKeys: () => boolean): boolean {
+  // Asked last, because it looks at every block of the project.
+  return press.key === ' ' && isKeyForPlugins(press) && isReadingKeys();
+}

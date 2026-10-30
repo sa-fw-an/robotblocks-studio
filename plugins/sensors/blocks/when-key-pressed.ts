@@ -11,6 +11,7 @@ function isKeyNamed(data: PlainValue, key: string): boolean {
 export default defineBlock({
   name: 'when-key-pressed',
   palette: 'sensors',
+  readsKeys: true,
   shape: 'start',
   slots: { key: { type: 'text', default: '' } },
   trigger: { on: 'sensors.keyPressed', matches: (slots, data) => isKeyNamed(data, slots.key) },
