@@ -1,14 +1,17 @@
 import { edoPitchAt, edoStepsPerOctave } from './edo-steps';
 import type { MusicThreadMemory } from './memory';
-import { pitchFromSemitone, semitoneOf } from './pitch-hertz';
+import { C4_SEMITONE, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
 import type { PitchValue } from './pitch-names';
 import { edoStepsOfPitch } from './tuned-hertz';
 
-// Pitch number 0 is kept in semitones, so it is named first, with flats as pitch numbers are.
-function zeroSteps(thread: MusicThreadMemory, tuning: Tuning, stepsPerOctave: number): number {
-  const zero = pitchFromSemitone(thread.pitchNumberZero, 'letters', tuning, 'flat');
-  return edoStepsOfPitch(zero, tuning, stepsPerOctave);
+/** The semitone (from C0) a pitch number names outside an equal temperament like `equal-19`: that many above pitch number 0. */
+export function semitoneOfNumber(
+  pitchNumber: number,
+  thread: MusicThreadMemory,
+  tuning: Tuning,
+): number {
+  return (semitoneOf(thread.pitchNumberZero, tuning) ?? C4_SEMITONE) + pitchNumber;
 }
 
 /** The pitch a pitch number names in an equal temperament like `equal-19`: that many of its steps above pitch number 0. */
@@ -18,7 +21,7 @@ export function edoPitchOfNumber(
   tuning: Tuning,
   stepsPerOctave: number,
 ): PitchValue {
-  const steps = zeroSteps(thread, tuning, stepsPerOctave) + pitchNumber;
+  const steps = edoStepsOfPitch(thread.pitchNumberZero, tuning, stepsPerOctave) + pitchNumber;
   return edoPitchAt(steps, 'solfege', tuning, stepsPerOctave);
 }
 
@@ -30,7 +33,8 @@ export function pitchNumberOf(
 ): number {
   const stepsPerOctave = edoStepsPerOctave(tuning.temperament);
   if (stepsPerOctave === undefined) {
-    return (semitoneOf(pitch, tuning) ?? 0) - thread.pitchNumberZero;
+    return (semitoneOf(pitch, tuning) ?? 0) - semitoneOfNumber(0, thread, tuning);
   }
-  return edoStepsOfPitch(pitch, tuning, stepsPerOctave) - zeroSteps(thread, tuning, stepsPerOctave);
+  const zeroSteps = edoStepsOfPitch(thread.pitchNumberZero, tuning, stepsPerOctave);
+  return edoStepsOfPitch(pitch, tuning, stepsPerOctave) - zeroSteps;
 }
