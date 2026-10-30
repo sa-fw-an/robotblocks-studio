@@ -28,6 +28,15 @@ const GRIDS: Record<string, string> = {
   'Cartesian/Polar': 'cartesian-polar',
   none: 'none',
 };
+// v3's staff grids, which music's show-staff draws here, by the name v3's grid block holds.
+const STAFFS: Record<string, string> = {
+  treble: 'treble',
+  'grand staff': 'grand',
+  'mezzo-soprano': 'mezzo-soprano',
+  alto: 'alto',
+  tenor: 'tenor',
+  bass: 'bass',
+};
 const MILLISECONDS = 1000;
 
 function isPicture(value: Plain | undefined): boolean {
@@ -167,9 +176,16 @@ function print(conversion: Conversion, block: V3Block): Made {
   const printRule = BLOCK_RULES.print;
   if (value?.name !== 'grid' && printRule !== undefined)
     return applyRule(conversion, block, printRule);
-  const grid = GRIDS[asText(value?.value)];
-  if (grid === undefined) return placeholder(conversion, block, true);
-  addBlock(conversion, ourId(block), { name: 'stage.show-grid', slots: { grid } });
+  const gridName = asText(value?.value);
+  const staff = STAFFS[gridName];
+  const grid = GRIDS[gridName];
+  if (staff !== undefined) {
+    addBlock(conversion, ourId(block), { name: 'music.show-staff', slots: { staff } });
+  } else if (grid !== undefined) {
+    addBlock(conversion, ourId(block), { name: 'stage.show-grid', slots: { grid } });
+  } else {
+    return placeholder(conversion, block, true);
+  }
   return { id: ourId(block), nextDock };
 }
 

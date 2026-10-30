@@ -154,7 +154,7 @@
     "file": "elephant-ride.json",
     "title": "Elephant ride",
     "from": "examples/elephant-ride.html",
-    "unsupported": ["grid", "print"]
+    "unsupported": []
   },
   {
     "file": "equal-temperament-calculation.json",
@@ -481,7 +481,7 @@
     "file": "record-player.json",
     "title": "Record player",
     "from": "examples/record-player.html",
-    "unsupported": ["grid", "print"]
+    "unsupported": []
   },
   {
     "file": "rhythm-circle.json",
@@ -1451,7 +1451,7 @@
     "file": "virtual-whiteboard.json",
     "title": "Virtual whiteboard",
     "from": "examples/virtual-whiteboard.html",
-    "unsupported": ["grid", "print"]
+    "unsupported": []
   },
   {
     "file": "winter-waltz.json",

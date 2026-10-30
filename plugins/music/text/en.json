@@ -55,7 +55,8 @@
     "notInstrument": "'{value}' isn't an instrument.",
     "noAction": "There's no action called '{name}'.",
     "notTemperament": "'{value}' isn't a temperament this block can use. A custom one needs ratios like 1/1 9/8 5/4 in the custom temperament setting.",
-    "notChoice": "'{value}' isn't one of this block's choices."
+    "notChoice": "'{value}' isn't one of this block's choices.",
+    "needsStage": "This block needs the Stage plugin. Turn it on in Settings."
   },
   "settings": {
     "tempo": {
@@ -716,6 +717,21 @@
       "y": "y"
     },
     "help": "The staff pitch at this height on the stage: C4 at 0, one note up for every 12.5."
+  },
+  "show-staff": {
+    "label": "show staff",
+    "slots": {
+      "staff": "staff"
+    },
+    "help": "Shows a music staff behind the drawing, with its clef, the key signature of the current key, and the note name and height of each line and space. C4 is at y 0, and each step up is 12.5.",
+    "options": {
+      "treble": "treble",
+      "grand": "grand staff",
+      "mezzo-soprano": "mezzo-soprano",
+      "alto": "alto",
+      "tenor": "tenor",
+      "bass": "bass"
+    }
   },
   "pitch-to-hertz": {
     "label": "pitch to hertz",

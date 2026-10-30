@@ -44,8 +44,9 @@ export type StageBookings = {
   'stage.sprite': { id: string; sprite: StageSprite };
   'stage.spriteHidden': { id: string };
   'stage.background': StageColor;
-  // `none`, `cartesian` or `polar`.
+  // `none`, `cartesian`, `polar` or `cartesian-polar`.
   'stage.grid': string;
+  'stage.rowGrid': StageRowGrid;
   // How far the view moved, in stage units.
   'stage.scroll': StagePoint;
   // Null puts the sprite back in its own picture.
@@ -78,7 +79,7 @@ export type StageService = {
 export type StageEndPicture = {
   // The "default background" setting when no block set one.
   background: StageColor;
-  grid: 'none' | 'cartesian' | 'polar' | 'cartesian-polar';
+  grid: 'none' | 'cartesian' | 'polar' | 'cartesian-polar' | StageRowGrid;
   // The stage point in the middle of the view, moved by `scroll`.
   middle: StagePoint;
   // Every line, fill and text since the last clear, oldest first.
@@ -130,4 +131,43 @@ export type StagePointerService = {
   listen(hear: (event: StagePointerEvent) => void): () => void;
   /** The colour of the picture at a point, for `pixel-color`. */
   colorAt(at: StagePoint): StageColor;
+};
+
+/** Which edge of the view a grid mark is held to. Its x is measured from that edge, so it stays in view after `scroll`. */
+export type StageEdgeSide = 'left' | 'right';
+
+/** Words, a box or a shape in a row grid, all filled in one colour. */
+export type StageGridMark =
+  // Sits on its baseline at `at`. Words by the left edge start there; words by the right edge end there.
+  | {
+      kind: 'text';
+      edge: StageEdgeSide;
+      at: StagePoint;
+      text: string;
+      size: number;
+      color: StageColor;
+    }
+  // A rectangle around `at`, behind words, so lines don't run through them.
+  | {
+      kind: 'box';
+      edge: StageEdgeSide;
+      at: StagePoint;
+      width: number;
+      height: number;
+      color: StageColor;
+    }
+  // SVG path data in stage units, y going up, like `M 0 0 L 10 0 L 10 10 Z`.
+  | { kind: 'shape'; edge: StageEdgeSide; path: string; color: StageColor };
+
+/** A grid of lines across the whole view at fixed heights, with marks held to its edges, like a staff another plugin draws. */
+export type StageRowGrid = {
+  rows: readonly { y: number; color: StageColor; width: number }[];
+  // Painted in this order, after the rows.
+  marks: readonly StageGridMark[];
+};
+
+/** The `stage.grids` service: grids other plugins make, shown in place of the stage's own grid (11 §5.2). */
+export type StageGridsService = {
+  /** Books showing a row grid at a run time. A `show-grid` block puts the stage's own grid back. */
+  showRowGrid(at: number, grid: StageRowGrid): void;
 };

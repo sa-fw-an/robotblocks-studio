@@ -1,14 +1,24 @@
-import type { StageColor, StageCostume, StageDrawing, StagePoint, StageSprite } from './services';
+import type {
+  StageColor,
+  StageCostume,
+  StageDrawing,
+  StagePoint,
+  StageRowGrid,
+  StageSprite,
+} from './services';
 
 /** The grids the stage can show behind the drawing (11 §5.2). */
 export const GRID_KINDS = ['none', 'cartesian', 'polar', 'cartesian-polar'] as const;
 export type GridKind = (typeof GRID_KINDS)[number];
 
+/** The grid the stage shows: one of its own, or a row grid another plugin gave. */
+export type StageGrid = GridKind | StageRowGrid;
+
 /** What is on the stage now. Only booked changes that are due, and Play's reset, change it (07 §5). */
 export type StagePicture = {
   // Undefined shows the "default background" setting.
   background: StageColor | undefined;
-  grid: GridKind;
+  grid: StageGrid;
   // The stage point in the middle of the view, moved by `scroll`.
   middle: StagePoint;
   // Every line, fill and text since the last clear, oldest first.
@@ -74,7 +84,7 @@ export function setBackground(picture: StagePicture, color: StageColor | undefin
   changedWhole(picture);
 }
 
-export function setGrid(picture: StagePicture, grid: GridKind): void {
+export function setGrid(picture: StagePicture, grid: StageGrid): void {
   picture.grid = grid;
   changedWhole(picture);
 }

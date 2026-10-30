@@ -15,6 +15,7 @@ import colors from './colors';
 import { makePictureService } from './picture-service';
 import { backgroundSetting, keepDrawingSetting, readDefaultBackground } from './settings';
 import { findStage, makeRenderedPart, resetStage, startStage } from './stage-booking';
+import { startGrids } from './stage-grids';
 import { startPointer } from './stage-pointer';
 import { STAGE_HEIGHT, STAGE_WIDTH } from './stage-size';
 import { startSprites } from './stage-sprites';
@@ -60,6 +61,7 @@ export default definePlugin({
     startStage(api);
     api.services.provide('stage.picture', makePictureService(api));
     startSprites(api);
+    startGrids(api);
     startPointer(api, () => readDefaultBackground(api));
   },
   run: {
