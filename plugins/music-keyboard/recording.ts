@@ -8,10 +8,10 @@ export type Press = { key: ToolKey; start: number; end: number };
 /** A recorded note, ready to write: its keys (none for a rest) and its length in sixteenth notes. */
 export type RecordedNote = { keys: ToolKey[]; sixteenths: number };
 
-// Keys pressed within this of each other are one chord (v3 musickeyboard.js, 100 ms buckets).
+// Keys pressed within this of each other are one chord.
 const CHORD_MILLISECONDS = 100;
 const MILLISECONDS_PER_MINUTE = 60_000;
-// Lengths round to the nearest sixteenth note, the shortest, as v3 does outside beginner mode.
+// Lengths round to the nearest sixteenth note, the shortest.
 const SIXTEENTHS_PER_BEAT = 4;
 
 /** How many sixteenth notes long a time is at this tempo (beats a minute, a beat being a quarter note). */
@@ -59,7 +59,7 @@ export function noteValueText(sixteenths: number): string {
   return `${String(sixteenths / divisor)}/${String(16 / divisor)}`;
 }
 
-// Each key writes the kind of block it came from, as v3's keyboard does.
+// Each key writes the kind of block it came from.
 function keyBlock(key: ToolKey): NewBlock {
   if (key.kind === 'pitch')
     return { name: 'music.pitch', slots: { pitch: keyPitch(key.semitone) } };

@@ -1,7 +1,7 @@
 # music-keyboard plugin
 
 The Music Keyboard tool: play notes on piano keys, on the computer keys or on a MIDI keyboard,
-and record them into note blocks. Rewritten from v3's `widgets/musickeyboard.js`.
+and record them into note blocks.
 
 ## Blocks
 
@@ -11,7 +11,7 @@ and record them into note blocks. Rewritten from v3's `widgets/musickeyboard.js`
 
 ## The tool
 
-- The blocks in the tool block's mouth pick the keys, as in v3: each `music.pitch` gives a piano
+- The blocks in the tool block's mouth pick the keys: each `music.pitch` gives a piano
   key, each `drums.play-drum` a drum key and each `music.hertz` a key at that frequency. Piano keys
   go low to high, then drum keys, then hertz keys low to high; each key shows once. So a mouth
   holding do to sol 4 shows just those five keys. Only plain slot values count: a plugged block
@@ -19,7 +19,7 @@ and record them into note blocks. Rewritten from v3's `widgets/musickeyboard.js`
 - With an empty mouth (or opened from Settings › Tools…) it shows two octaves of piano keys from
   C4. **Octave down** and **Octave up** move the piano keys (octaves 1 to 7), the mouth's keys too.
   The keys scroll sideways on a narrow screen. Keys are named in solfège.
-- With the tool focused, v3's computer keys play too: A S D F G H J K L ; play the white keys
+- With the tool focused, the computer keys play too: A S D F G H J K L ; play the white keys
   shown, in order, and the key above and right of each (W E R T Y U I O P) plays the black key
   just after it. They go by the key's place (`event.code`), so every keyboard layout plays like a
   piano.
@@ -30,7 +30,7 @@ and record them into note blocks. Rewritten from v3's `widgets/musickeyboard.js`
 - The tempo box starts at the project's tempo (from music's `music.tempo` service). Lengths are
   read at the tempo in the box and rounded to the nearest sixteenth note, at least one; a gap of a
   sixteenth or more becomes a rest.
-- The recorded notes show as a table in a line, like v3's: each note's keys (or "rest"), a list
+- The recorded notes show as a table in a line: each note's keys (or "rest"), a list
   to pick its length from 1/16 to 1/1, **Split** (two equal halves; only when each half is a whole
   number of sixteenths) and **Delete**. An edit keeps the notes as shown, so notes played after it
   are added at the end.
@@ -38,7 +38,7 @@ and record them into note blocks. Rewritten from v3's `widgets/musickeyboard.js`
 - **Make blocks** writes `music.set-tempo` at the tempo, then a `music.note` for each note shown,
   with its keys' blocks (pitches in letters, `music.hertz` or `drums.play-drum`) or a
   `music.rest`, in one edit step: one undo takes it back.
-- Not built from v3: adding notes from the table, and the metronome.
+- Not built: adding notes from the table, and the metronome.
 
 ## Needs
 

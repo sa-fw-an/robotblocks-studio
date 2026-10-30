@@ -14,7 +14,7 @@ export type MidiState = 'missing' | 'ready' | 'connected' | 'unavailable';
 const NOTE_ON = 0x90;
 const NOTE_OFF = 0x80;
 const STATUS_KIND = 0xf0;
-// MIDI note 12 is C0, so MIDI's middle C, 60, is C4 (v3 musickeyboard.js).
+// MIDI note 12 is C0, so MIDI's middle C, 60, is C4.
 const MIDI_C0 = 12;
 
 // Note on with no velocity is a note off, as many keyboards send it.

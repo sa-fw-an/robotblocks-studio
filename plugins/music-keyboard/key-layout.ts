@@ -5,7 +5,7 @@ export type PianoKey = { semitone: number; isBlack: boolean };
 
 const SEMITONES_PER_OCTAVE = 12;
 const BLACK_STEPS = [1, 3, 6, 8, 10];
-// The keyboard shows two octaves, like a small keyboard; the octave buttons move it (v3 shiftOctave).
+// The keyboard shows two octaves, like a small keyboard; the octave buttons move it.
 const OCTAVES_SHOWN = 2;
 export const LOWEST_OCTAVE = 1;
 export const HIGHEST_OCTAVE = 7;
@@ -13,7 +13,7 @@ export const FIRST_OCTAVE = 4;
 // The words on each white key, in solfège like the app's default pitch names; the blocks get letters.
 const WHITE_WORDS = ['do', 're', 'mi', 'fa', 'sol', 'la', 'ti'];
 const WHITE_LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
-// v3's computer keys: the middle row plays the white keys shown, in order, and the row above plays the black key
+// The computer keys: the middle row plays the white keys shown, in order, and the row above plays the black key
 // just after each white key. By the key's place, not its letter, so every keyboard layout plays like a piano.
 const WHITE_CODES = [
   'KeyA',
@@ -42,7 +42,7 @@ export function listKeys(octave: number): PianoKey[] {
   );
 }
 
-/** The piano keys to show: the tool block's own, moved by the octave buttons (v3 shiftOctave), or two octaves from C of `octave` when its mouth holds no keys. */
+/** The piano keys to show: the tool block's own, moved by the octave buttons, or two octaves from C of `octave` when its mouth holds no keys. */
 export function showPianoKeys(setupKeys: readonly ToolKey[], octave: number): PianoKey[] {
   if (setupKeys.length === 0) return listKeys(octave);
   const shift = (octave - FIRST_OCTAVE) * SEMITONES_PER_OCTAVE;

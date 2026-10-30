@@ -1,9 +1,9 @@
 import type { RecordedNote } from './recording';
 
-/** The longest length the note table offers, a whole note, in sixteenth notes (v3's table goes up to 1/1). */
+/** The longest length the note table offers, a whole note, in sixteenth notes. */
 export const LONGEST_SIXTEENTHS = 16;
 
-/** The notes with one note's length changed to this many sixteenth notes (v3's duration wheel). */
+/** The notes with one note's length changed to this many sixteenth notes. */
 export function changeLength(
   notes: readonly RecordedNote[],
   index: number,
@@ -18,7 +18,7 @@ export function canSplit(note: RecordedNote): boolean {
   return note.sixteenths % 2 === 0;
 }
 
-/** The notes with one note cut into two equal halves, each with the same keys (v3's divide in 2). */
+/** The notes with one note cut into two equal halves, each with the same keys. */
 export function splitNote(notes: readonly RecordedNote[], index: number): RecordedNote[] {
   const note = notes[index];
   if (note === undefined || !canSplit(note)) return [...notes];
@@ -26,7 +26,7 @@ export function splitNote(notes: readonly RecordedNote[], index: number): Record
   return notes.toSpliced(index, 1, half, half);
 }
 
-/** The notes without one of them (v3's delete). */
+/** The notes without one of them. */
 export function deleteNote(notes: readonly RecordedNote[], index: number): RecordedNote[] {
   return notes.toSpliced(index, 1);
 }

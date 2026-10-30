@@ -24,7 +24,7 @@ function keyStyle(isHeld: boolean): CSSProperties {
   };
 }
 
-/** The tool block's hertz and drum keys, after the piano keys, as in v3. Pressing plays one and holds it for recording. */
+/** The tool block's hertz and drum keys, after the piano keys. Pressing plays one and holds it for recording. */
 export function ExtraKeys(props: ExtraKeysProps): ReactNode {
   const { keys, heldKeys } = props;
   if (keys.length === 0) return null;

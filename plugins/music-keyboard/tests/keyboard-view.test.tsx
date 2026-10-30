@@ -4,7 +4,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import type { FoundBlock } from '../../tools/services';
 import { showKeyboard } from './show-keyboard';
 
-// v3's music keyboard macro holds sol, fa, mi, re and do 4: the keyboard shows just those keys.
+// The palette's music keyboard holds sol, fa, mi, re and do 4: the keyboard shows just those keys.
 const DO_TO_SOL: FoundBlock[] = ['sol', 'fa', 'mi', 're', 'do'].map((name, index) => ({
   id: `p${String(index)}`,
   block: { name: 'music.pitch', slots: { pitch: { name, octave: 4 } } },

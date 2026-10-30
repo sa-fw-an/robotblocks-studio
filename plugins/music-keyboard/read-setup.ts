@@ -41,7 +41,7 @@ function withoutRepeats(keys: readonly ToolKey[]): ToolKey[] {
   });
 }
 
-/** The keys the pitch, hertz and drum blocks in the tool block's mouth ask for, as v3 lays them out: piano keys low to high, then drums, then hertz keys low to high. Each key shows once. */
+/** The keys the pitch, hertz and drum blocks in the tool block's mouth ask for: piano keys low to high, then drums, then hertz keys low to high. Each key shows once. */
 export function readKeys(setup: readonly FoundBlock[], pitches: MusicPitchesService): ToolKey[] {
   const read = setup.map(({ block }) => readKey(block, pitches)).filter((key) => key !== undefined);
   const keys = withoutRepeats(read);
