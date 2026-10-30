@@ -12,9 +12,6 @@ export function slotValueText(
   findSlotType: FindSlotType,
   findText: FindText,
 ): string {
-  if (value !== null && typeof value === 'object' && 'asset' in value) {
-    return findText('editor.file');
-  }
   // A plugin's slot type words every value it holds, text too, like `sound.piano` as "piano" (04 §5.2).
   const plugin = findSlotType(slotType);
   if (plugin !== undefined) return plugin.toText(value);

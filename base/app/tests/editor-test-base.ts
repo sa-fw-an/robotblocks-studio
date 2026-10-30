@@ -103,6 +103,26 @@ const TOY_BLOCKS = [
     run: giveZero,
   }),
   defineBlock({
+    name: 'picture',
+    palette: 'sums',
+    shape: 'value',
+    gives: 'text',
+    slots: { file: { type: 'file', default: '', options: { kind: 'image' } } },
+    run: giveZero,
+  }),
+  defineBlock({
+    name: 'play-file',
+    palette: 'moves',
+    shape: 'command',
+    slots: { file: { type: 'file', default: '', options: { kind: 'audio' } } },
+  }),
+  defineBlock({
+    name: 'load',
+    palette: 'moves',
+    shape: 'command',
+    slots: { file: { type: 'file', default: { asset: '' } } },
+  }),
+  defineBlock({
     name: 'number',
     palette: 'sums',
     shape: 'value',
@@ -149,6 +169,9 @@ export const TOY_TEXT = {
     both: { label: 'and', slots: { left: 'left', right: 'right' }, help: 'Both.' },
     sum: { label: 'sum', slots: { items: 'items' }, help: 'Adds them all.' },
     number: { label: 'number', slots: { value: 'value' }, help: 'A number.' },
+    picture: { label: 'picture', slots: { file: 'file' }, help: 'A picture.' },
+    'play-file': { label: 'play', slots: { file: 'file' }, help: 'Plays a sound file.' },
+    load: { label: 'load', slots: { file: 'file' }, help: 'Loads a data file.' },
   },
 };
 

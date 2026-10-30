@@ -4,6 +4,7 @@ import { useSlotKeyboard } from '../access/access-hooks';
 import type { BlockLook } from '../block-looks';
 import { blockColorVariables, uiColorVariable } from '../themes/theme';
 import type { BlockActions } from './block-view';
+import { FileFaceView } from './file-face-view';
 import type { BlockBox, SlotBox } from './layout-types';
 import { shortText } from './slot-text';
 
@@ -105,6 +106,7 @@ function valueBoxPlace(box: BlockBox, slot: SlotBox): CSSProperties {
 }
 
 // An empty value box is drawn as a dent, a shade between the block's fill and outline, so it reads as a place to fill.
+// An empty file slot has words, "Choose a picture", so it is drawn like a filled box with a hint in it.
 function valueBoxColors(box: BlockBox, slot: SlotBox): CSSProperties {
   const stroke = outlineStyle(box.look, false).stroke;
   const panel = { fill: `var(${uiColorVariable('panel')})`, stroke };
@@ -124,9 +126,13 @@ function ValueBoxDrawing(props: { box: BlockBox; slot: SlotBox }) {
           <path d={slot.boxOutline} style={valueBoxColors(box, slot)} />
         </svg>
       )}
-      <span aria-hidden="true" style={{ lineHeight: `${ROW_HEIGHT}px` }}>
-        {shortText(slot.fullText)}
-      </span>
+      {slot.file === undefined ? (
+        <span aria-hidden="true" style={{ lineHeight: `${ROW_HEIGHT}px` }}>
+          {shortText(slot.fullText)}
+        </span>
+      ) : (
+        <FileFaceView face={slot.file} fullText={slot.fullText} />
+      )}
     </>
   );
 }

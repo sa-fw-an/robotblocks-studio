@@ -17,6 +17,7 @@ import type {
 import { pluggedBlockId } from '@rbs/program';
 import { isSlotHidden } from './block-form';
 import type { BlockForm } from './block-form';
+import { chosenAsset, fileFaceWidth, findFileFace, wantedFileWords } from './file-face';
 import { slotItems } from './project-places';
 import { shortText, slotValueText } from './slot-text';
 import type { LayoutParts, SlotBox } from './layout-types';
@@ -51,20 +52,36 @@ function listSlotRows(form: BlockForm, block: ProjectBlock): SlotRow[] {
   });
 }
 
-function makeValueBox(
-  parts: LayoutParts,
-  row: SlotRow,
-  isRound: boolean,
-): Pick<SlotBox, 'fullText' | 'boxOutline' | 'boxWidth'> {
+type BoxContent = Pick<SlotBox, 'fullText' | 'file'> & { width: number };
+
+// A file slot shows what it wants while empty, or the chosen file's thumbnail or name (08 §4.2).
+function fileContent(parts: LayoutParts, row: SlotRow): BoxContent {
+  const file = findFileFace(parts.project, row.definition, row.value);
+  const asset = chosenAsset(parts.project, row.value);
+  const fullText = asset?.name ?? wantedFileWords(row.definition, parts.findText);
+  const width = fileFaceWidth(file) + parts.measureText(shortText(fullText), BLOCK_FONT_SIZE);
+  return { fullText, file, width };
+}
+
+function valueContent(parts: LayoutParts, row: SlotRow): BoxContent {
+  if (row.definition.type === 'file') return fileContent(parts, row);
   const fullText = slotValueText(
     row.value,
     row.definition.type,
     parts.findSlotType,
     parts.findText,
   );
-  const textWidth = parts.measureText(shortText(fullText), BLOCK_FONT_SIZE);
-  const boxWidth =
-    PLUG_WIDTH + Math.ceil(Math.max(MIN_VALUE_BOX_WIDTH, textWidth + 2 * TEXT_PADDING));
+  const width = parts.measureText(shortText(fullText), BLOCK_FONT_SIZE);
+  return { fullText, file: undefined, width };
+}
+
+function makeValueBox(
+  parts: LayoutParts,
+  row: SlotRow,
+  isRound: boolean,
+): Pick<SlotBox, 'fullText' | 'file' | 'boxOutline' | 'boxWidth'> {
+  const { fullText, file, width } = valueContent(parts, row);
+  const boxWidth = PLUG_WIDTH + Math.ceil(Math.max(MIN_VALUE_BOX_WIDTH, width + 2 * TEXT_PADDING));
   const shape = isRound ? 'yes-no' : 'value';
   const boxOutline = drawOutline({
     shape,
@@ -73,7 +90,7 @@ function makeValueBox(
     sockets: [],
     mouths: [],
   });
-  return { fullText, boxOutline, boxWidth };
+  return { fullText, file, boxOutline, boxWidth };
 }
 
 /** Lays out every slot of a block, starting at `left`, `top` in its stack. Plugged blocks are laid out by `placePlugged`. */
@@ -93,7 +110,7 @@ export function layoutSlots(
     const box =
       plugged === undefined
         ? makeValueBox(parts, row, isRound)
-        : { fullText: '', boxOutline: '', boxWidth: 0 };
+        : { fullText: '', file: undefined, boxOutline: '', boxWidth: 0 };
     const name = rows.length >= 2 ? parts.findText(`${block.name}.slots.${row.slot}`) : undefined;
     column.boxes.push({
       slot: row.slot,
@@ -120,7 +137,7 @@ export function layoutPlainSlot(
 ): SlotColumn {
   const [row] = listSlotRows(form, block);
   if (row === undefined) throw new Error(`The plain value block ${block.name} has no slot`);
-  const { fullText, boxWidth } = makeValueBox(parts, row, row.definition.type === 'yes-no');
+  const { fullText, file, boxWidth } = makeValueBox(parts, row, row.definition.type === 'yes-no');
   const box: SlotBox = {
     slot: row.slot,
     index: row.index,
@@ -131,6 +148,7 @@ export function layoutPlainSlot(
     fullText,
     boxOutline: '',
     boxWidth,
+    file,
     isWholeBlock: true,
   };
   return { boxes: [box], sockets: [], width: 0, height: ROW_HEIGHT };

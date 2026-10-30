@@ -8,11 +8,13 @@ import type {
   PluggedBlock,
   Project,
   ProjectSlotValue,
+  SlotDefinition,
   SlotTypeName,
 } from '@rbs/plugin-api';
 import { pluggedBlockId } from '@rbs/program';
 import type { BlockLook } from '../block-looks';
 import type { FindText } from '../find-text';
+import { chosenAsset, wantedFileWords } from '../editor/file-face';
 import { countHiddenBlocks } from '../editor/hidden-blocks';
 import type { FindSlotType } from '../editor/value-fit';
 import { listSlots } from './block-places';
@@ -48,6 +50,16 @@ function readBaseValue(reading: Reading, value: PlainValue): string {
   return String(value);
 }
 
+// A file slot says the file's name, or what it wants while empty, like "Choose a picture" (08 §4.2).
+function readFile(
+  reading: Reading,
+  value: ProjectSlotValue | undefined,
+  slot: SlotDefinition,
+): string {
+  const asset = chosenAsset(reading.project, value);
+  return asset?.name ?? wantedFileWords(slot, reading.findText);
+}
+
 // A plugin's slot type turns its own values into words, like "sol 4" for a pitch (04 §5.2).
 function readValue(
   reading: Reading,
@@ -64,6 +76,15 @@ function readValue(
   return pluginType === undefined ? readBaseValue(reading, value) : pluginType.toText(value);
 }
 
+function readSlotValue(
+  reading: Reading,
+  value: ProjectSlotValue | undefined,
+  slot: SlotDefinition | undefined,
+): string {
+  if (slot?.type === 'file') return readFile(reading, value, slot);
+  return readValue(reading, value, slot?.type);
+}
+
 /** A block's name with its slot values, like "repeat 4": its label, then its values in slot order (08 §14). */
 export function nameBlock(reading: Reading, id: BlockId): string {
   const block = reading.project.blocks[id];
@@ -73,7 +94,7 @@ export function nameBlock(reading: Reading, id: BlockId): string {
   if (look === undefined) return block.name;
   const slots = look.definition.slots ?? {};
   const values = listSlots(block, look.definition).map((slot) =>
-    readValue(reading, block.slots?.[slot], slots[slot]?.type),
+    readSlotValue(reading, block.slots?.[slot], slots[slot]),
   );
   if (values.length === 0) return look.text.label;
   const nameWithValues = reading.findText('access.nameWithValues');
@@ -86,7 +107,7 @@ export function describeSlot(reading: Reading, id: BlockId, slot: string): strin
   const look = block === undefined ? undefined : reading.lookUp(block.name);
   return fillWords(reading.findText('access.slot'), {
     name: look?.text.slots[slot] ?? slot,
-    value: readValue(reading, block?.slots?.[slot], look?.definition.slots?.[slot]?.type),
+    value: readSlotValue(reading, block?.slots?.[slot], look?.definition.slots?.[slot]),
   });
 }
 
