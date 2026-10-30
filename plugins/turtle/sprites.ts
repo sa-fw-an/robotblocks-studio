@@ -5,7 +5,7 @@ import type { Turtle } from './memory';
 import { turtlePicture } from './turtle-picture';
 import { turtleOfStack } from './turtles';
 
-// A stack topped by this block shows its turtle from the moment it starts, as in v3.
+// A stack topped by this block shows its turtle from the moment it starts.
 const TURTLE_START_BLOCK = 'logic.start';
 
 // In stage units. The picture must stay clear at 32–40 px (11 §5.3).

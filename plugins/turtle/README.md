@@ -15,7 +15,7 @@ One turtle for each stack, which moves and draws with its pen as its stack runs.
 - **Thread memory:** which turtle the thread drives, and what the `fill`, `hollow-line` and `wrap`
   mouths have switched on.
 - **Run hooks:** `reset` takes the old turtles off the stage. `threadStarted` puts a `start` stack's
-  turtle at home on the stage as soon as its thread starts, before any block runs, as in v3. A stack
+  turtle at home on the stage as soon as its thread starts, before any block runs. A stack
   with no `start` block shows its turtle the first time the turtle moves.
 
 A turtle's memory changes at once. Only the picture is booked, at the thread's run time, through the
