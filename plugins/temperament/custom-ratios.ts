@@ -82,6 +82,19 @@ export function withEqualDivisions(
   return [...ratios.slice(0, low + 1), ...between, ...ratios.slice(high)];
 }
 
+/** The list for a new octave, each step keeping its share of the octave in cents (v3 `octaveSpaceEdit`). */
+export function withOctave(
+  ratios: readonly string[],
+  cents: StepCents,
+  octaveCents: number,
+): string[] {
+  return ratios.map((ratio, step) => {
+    if (step === 0) return ratio;
+    const share = (cents.steps[step] ?? 0) / cents.octave;
+    return writeRatio(ratioOfCents(share * octaveCents));
+  });
+}
+
 /** The list without one step. */
 export function withoutStep(ratios: readonly string[], step: number): string[] {
   return ratios.toSpliced(step, 1);
