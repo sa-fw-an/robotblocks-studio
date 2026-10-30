@@ -99,7 +99,7 @@ function PlayButtons({ api, staircase }: Omit<ToolbarProps, 'save'>): ReactNode 
   );
 }
 
-/** Play the chord, play up and down, the ratio a click adds, Undo, Clear and Save as action, as v3's toolbar. */
+/** Play the chord, play up and down, the ratio a click adds, Undo, Clear and Save as action. */
 export function StaircaseToolbar({ api, staircase, save }: ToolbarProps): ReactNode {
   return (
     <div role="toolbar" aria-label={api.text.find('title')} className="rbs-tool-row">

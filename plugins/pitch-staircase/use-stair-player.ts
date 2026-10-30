@@ -19,7 +19,7 @@ export function chordSteps(stairCount: number): Steps {
   return [Array.from({ length: stairCount }, (_unused, place) => place)];
 }
 
-/** The scale: from the lowest stair up to the highest, then back down, one stair a beat (v3 playUpAndDown). */
+/** The scale: from the lowest stair up to the highest, then back down, one stair a beat. */
 export function scaleSteps(stairCount: number): Steps {
   const lowestFirst = Array.from(
     { length: stairCount },
