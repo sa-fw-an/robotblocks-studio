@@ -8,7 +8,7 @@ const PREVIEW_INSTRUMENT = 'sound.electronic-synth';
 const PREVIEW_CHANNEL = 'pitch-slider';
 const PREVIEW_VOLUME = 50;
 const SECONDS_PER_MINUTE = 60;
-// v3 saves each slider as a 1/8 note (pitchslider.js _save); the hertz keep two decimals, as the label shows.
+// Each slider is saved as a 1/8 note; the hertz keep two decimals, as the label shows.
 const SAVED_NOTE_VALUE = '1/8';
 const HUNDREDTHS = 100;
 
