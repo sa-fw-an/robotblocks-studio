@@ -6,6 +6,8 @@ import { openApp, openFile, pickPreset, workspace, workspaceBlocks } from './app
 const KEYBOARD_DO_TO_SOL = new URL('../tests/projects/keyboard-do-to-sol.json', import.meta.url);
 // Longer than the 100 ms in which presses make one chord, so each key is a note of its own.
 const HOLD_MILLISECONDS = 300;
+// The narrowest window that still shows tool windows rather than phone sheets squeezes each note's controls.
+const NARROW_WINDOW = { width: 700, height: 800 };
 
 // Opens a project whose Music Keyboard block holds do to sol 4, then clicks the block to open the tool.
 async function openKeyboardBlock(page: Page): Promise<Locator> {
@@ -57,4 +59,18 @@ test('a Music Keyboard block holding do to sol opens a keyboard of just those ke
 
   // set-tempo, then each note shown, holding its pitch or a rest.
   await expect(workspaceBlocks(page)).toHaveCount(blocksBefore + 1 + 2 * (notesBefore - 1));
+});
+
+test("each recorded note's length picker ends before its Split button begins, even in a narrow window", async ({
+  page,
+}) => {
+  await page.setViewportSize(NARROW_WINDOW);
+  const tool = await openKeyboardBlock(page);
+  await holdKeys(page, tool, ['do 4']);
+
+  const picker = await tool.getByRole('combobox', { name: 'Length of note 1' }).boundingBox();
+  const split = await tool.getByRole('button', { name: 'Split note 1 in two' }).boundingBox();
+  expect(picker).not.toBeNull();
+  expect(split).not.toBeNull();
+  expect((picker?.x ?? 0) + (picker?.width ?? 0)).toBeLessThanOrEqual(split?.x ?? 0);
 });
