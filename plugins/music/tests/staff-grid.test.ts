@@ -129,3 +129,12 @@ test('a staff that isn’t one of the choices stops with an error', () => {
     new FakeFailure('notChoice'),
   );
 });
+
+test('label boxes reach the edges, so no bit of line shows past them', () => {
+  const boxes = showStaffIn('treble').marks.flatMap((mark) => (mark.kind === 'box' ? [mark] : []));
+
+  const outerSides = boxes.map((box) =>
+    box.edge === 'left' ? box.at.x - box.width / 2 : box.at.x + box.width / 2,
+  );
+  expect(new Set(outerSides)).toEqual(new Set([0]));
+});
