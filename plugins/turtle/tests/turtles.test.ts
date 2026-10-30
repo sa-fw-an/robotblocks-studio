@@ -28,6 +28,14 @@ test('each new turtle gets the next pen colour: 0, 10, 20…, and the eleventh s
   expect(hues).toEqual([0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 0]);
 });
 
+test('a thread started for another home stack drives that stack turtle, as v3 listen does', () => {
+  const first = memory.thread;
+  const made =
+    typeof first === 'function' ? first({ id: 2, name: '', stack: 'h1', home: 's1' }) : first;
+
+  expect(made?.turtle).toBe('s1');
+});
+
 test('one turtle per stack: two stacks move two turtles', () => {
   const run = makeFakeRun();
   const first = makeFakeThread(run, 's1');

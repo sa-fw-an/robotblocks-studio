@@ -16,14 +16,14 @@ export function heapOfStack(ctx: BlockCtx, stack: BlockId): Value[] {
   return made;
 }
 
-/** The heap of the stack this thread runs. Actions run inside the caller's thread, so they share it. */
+/** The heap of this thread's home stack. Actions run inside the caller's thread, so they share it. */
 export function heapOf(ctx: BlockCtx): Value[] {
-  return heapOfStack(ctx, ctx.thread.stack);
+  return heapOfStack(ctx, ctx.thread.home);
 }
 
 /** Puts these entries in place of this thread's heap. */
 export function replaceHeap(ctx: BlockCtx, entries: Value[]): void {
-  ctx.sharedMemory(memory).heaps[ctx.thread.stack] = entries;
+  ctx.sharedMemory(memory).heaps[ctx.thread.home] = entries;
 }
 
 /** A place in the heap, counting from 1, kept from 1 to 1,000 as in v3. */

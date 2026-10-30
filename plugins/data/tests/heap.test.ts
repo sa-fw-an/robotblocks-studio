@@ -21,6 +21,18 @@ function ctxWithHeap(...values: (number | string)[]) {
   return { run, ctx };
 }
 
+test('a thread started for another home stack uses that stack heap, as v3 listen uses its turtle heap', () => {
+  const run = makeFakeRun();
+  const owner = makeFakeCtx(run, 's1');
+  const listener = {
+    ...makeFakeCtx(run, 'h1'),
+    thread: { id: 2, name: '', stack: 'h1', home: 's1' },
+  };
+  runBlock(push, owner, { value: 7 });
+
+  expect(runBlock(pop, listener)).toBe(7);
+});
+
 test('push puts values on top, and pop takes the top one off first', () => {
   const { ctx } = ctxWithHeap(1, 'do');
 
