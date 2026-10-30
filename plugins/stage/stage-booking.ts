@@ -135,6 +135,9 @@ export function startStage(api: PluginApi): void {
   };
   stages.set(api, stage);
   api.services.provide('stage', makeService(api, stage));
+  api.messages.on('program.opened', () => {
+    clearStage(stage);
+  });
 }
 
 export function findStage(api: PluginApi): Stage {
@@ -149,4 +152,11 @@ export function resetStage(stage: Stage, isKeepingDrawing: boolean): void {
   if (!isKeepingDrawing) stage.middle = { x: 0, y: 0 };
   stage.sprites.clear();
   resetPicture(stage.picture, isKeepingDrawing);
+}
+
+// The grid and a kept drawing belong to the project that made them, so another project starts without them.
+/** Opening a project: a stage as fresh as a new project's. */
+function clearStage(stage: Stage): void {
+  resetStage(stage, false);
+  setGrid(stage.picture, 'none');
 }

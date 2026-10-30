@@ -1,7 +1,12 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { expectSettingsClosed, openApp, openExample, pickPreset } from './app-page';
-import { countDrawnPixels, readRecording, recordSoundAndDrawing } from './stage-page';
+import {
+  countDrawnPixels,
+  openTestProject,
+  readRecording,
+  recordSoundAndDrawing,
+} from './stage-page';
 
 const PHONE = { width: 390, height: 844 };
 
@@ -59,4 +64,18 @@ test("an example's pictures open with it and show as thumbnails in their file sl
   await expect(thumbnail).toBeVisible();
   const width = await thumbnail.evaluate((image: HTMLImageElement) => image.naturalWidth);
   expect(width).toBeGreaterThan(0);
+});
+
+// Grand staff only shows a staff grid, so every drawn pixel is the grid; Zelda shows no grid.
+test("opening an example gives a fresh stage, without the last project's staff grid", async ({
+  page,
+}) => {
+  await openApp(page);
+  await openTestProject(page, 'grand-staff.json');
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect.poll(() => countDrawnPixels(page)).toBeGreaterThan(0);
+
+  await openExample(page, 'Zelda');
+
+  await expect.poll(() => countDrawnPixels(page)).toBe(0);
 });

@@ -70,6 +70,11 @@ export async function startStageWorld(settings: Record<string, PlainValue> = {})
       render.isOn = isHeadless;
       contents.run?.reset?.(api, { isHeadless });
     },
+    // Messages arrive after the current step (03 §7), so this waits one step.
+    openProject: async () => {
+      kernel.messages.send('program.opened', {});
+      await Promise.resolve();
+    },
     clickStack: async () => {
       await contents.run?.prepare?.(api, LIVE_RUN);
       render.isOn = false;
