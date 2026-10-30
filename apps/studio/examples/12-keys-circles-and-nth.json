@@ -16,8 +16,8 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b0", "x": 258, "y": 55 },
-    { "top": "b25", "x": 1171, "y": 192 }
+    { "top": "b0", "x": 40, "y": 40 },
+    { "top": "b25", "x": 40, "y": 1096 }
   ],
   "blocks": {
     "b28": { "name": "turtle.set-heading", "slots": { "degrees": 90 }, "next": "b23" },

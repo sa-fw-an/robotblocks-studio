@@ -15,8 +15,8 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b0", "x": 160, "y": 160 },
-    { "top": "b4", "x": 480, "y": 160 }
+    { "top": "b0", "x": 40, "y": 40 },
+    { "top": "b4", "x": 40, "y": 308 }
   ],
   "blocks": {
     "b7": { "name": "data.empty", "next": "b20" },

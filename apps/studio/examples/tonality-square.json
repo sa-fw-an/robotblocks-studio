@@ -18,8 +18,8 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b0", "x": 777, "y": 162 },
-    { "top": "b82", "x": 946, "y": 947 }
+    { "top": "b0", "x": 40, "y": 40 },
+    { "top": "b82", "x": 40, "y": 1603 }
   ],
   "blocks": {
     "b24": { "name": "stage.show-grid", "slots": { "grid": "cartesian" }, "next": "b1" },

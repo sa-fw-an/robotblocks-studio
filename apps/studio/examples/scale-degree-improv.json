@@ -13,7 +13,7 @@
   "settings": {},
   "pluginData": {},
   "assets": [],
-  "stacks": [{ "top": "b0", "x": 616, "y": 82 }],
+  "stacks": [{ "top": "b0", "x": 40, "y": 40 }],
   "blocks": {
     "b18": { "name": "music.set-key", "slots": { "key": "C", "mode": "major" }, "next": "b16" },
     "b16": { "name": "logic.set", "slots": { "value": 1, "name": "box" }, "next": "b1" },

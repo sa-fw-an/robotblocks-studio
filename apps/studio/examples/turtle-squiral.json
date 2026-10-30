@@ -14,8 +14,8 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b0", "x": 255, "y": 108 },
-    { "top": "b29", "x": 587, "y": 104 }
+    { "top": "b0", "x": 40, "y": 40 },
+    { "top": "b29", "x": 40, "y": 361 }
   ],
   "blocks": {
     "b1": { "name": "turtle.clear", "next": "b18" },

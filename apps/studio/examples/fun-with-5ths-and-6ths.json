@@ -16,8 +16,8 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b0", "x": 124, "y": 124 },
-    { "top": "b20", "x": 751, "y": 121 }
+    { "top": "b0", "x": 40, "y": 40 },
+    { "top": "b20", "x": 40, "y": 702 }
   ],
   "blocks": {
     "b15": { "name": "logic.set", "slots": { "name": "box", "value": 0 }, "next": "b54" },

@@ -13,7 +13,7 @@
   "settings": {},
   "pluginData": {},
   "assets": [],
-  "stacks": [{ "top": "b10", "x": 760, "y": 218 }],
+  "stacks": [{ "top": "b10", "x": 40, "y": 40 }],
   "blocks": {
     "b4": { "name": "turtle.forward", "slots": { "steps": 200 }, "next": "b6" },
     "b6": { "name": "turtle.right", "slots": { "degrees": 90 } },
