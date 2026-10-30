@@ -45,7 +45,7 @@ test('an example picked from Examples plays its notes and draws on Play', async 
   await expect.poll(() => countDrawnPixels(page)).toBeGreaterThan(0);
 });
 
-// Coin flip's avatars hold v3's pictures, kept as files beside the example (05 §7.1).
+// Coin flip's avatars hold pictures, kept as files beside the example (05 §7.1).
 // Studio has media on already, so the thumbnails are drawn the moment the example shows.
 test("an example's pictures open with it and show as thumbnails in their file slots", async ({
   page,

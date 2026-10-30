@@ -1,7 +1,7 @@
 {
   "format": 1,
   "id": "p_example_turtle-munsellchart",
-  "title": "Turtle Blocks: MunsellChart",
+  "title": "Turtle MunsellChart",
   "created": "2026-10-22T00:00:00Z",
   "modified": "2026-10-22T00:00:00Z",
   "app": "0.1.0",
@@ -15,7 +15,6 @@
   "assets": [],
   "stacks": [
     { "top": "b0", "x": 825, "y": 101.4125 },
-    { "top": "b52", "x": 932.5, "y": 403.4125 },
     { "top": "b54", "x": 283, "y": 175 }
   ],
   "blocks": {
@@ -24,7 +23,6 @@
     "b22": { "name": "turtle.pen-down", "next": "b57" },
     "b57": { "name": "logic.do", "slots": { "name": "action" } },
     "b0": { "name": "logic.start", "inside": { "do": "b23" } },
-    "b52": { "name": "v3.savesvg", "slots": { "arg1": "MunsellChart.svg" } },
     "b1": { "name": "turtle.set-hue", "slots": { "hue": 0 }, "next": "b14" },
     "b5": { "name": "turtle.set-shade", "slots": { "shade": 0 }, "next": "b16" },
     "b3": { "name": "turtle.set-grey", "slots": { "grey": 0 }, "next": "b18" },
