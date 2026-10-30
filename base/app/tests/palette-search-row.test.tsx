@@ -31,17 +31,27 @@ test('the clear button empties the search, brings the tree back and keeps focus 
   expect(screen.queryByRole('button', { name: 'Clear the search' })).toBeNull();
 });
 
-test('Expand all and Collapse all are small icon buttons with tips, beside the search box', async () => {
+test('one small icon button with a tip, beside the search box, opens or closes every row', async () => {
   await mountEditor(emptyProject);
   const row = searchBox().closest('.rbs-search-row');
 
-  for (const [name, icon] of [
-    ['Expand all', 'expandAll'],
-    ['Collapse all', 'collapseAll'],
-  ]) {
-    const button = screen.getByRole('button', { name });
-    expect(button.dataset.tip).toBe(name);
-    expect(button.querySelector(`.rbs-icon-${icon}`)).not.toBeNull();
-    expect(row?.contains(button)).toBe(true);
-  }
+  const button = screen.getByRole('button', { name: 'Expand all' });
+
+  expect(button.dataset.tip).toBe('Expand all');
+  expect(button.querySelector('.rbs-icon-expandAll')).not.toBeNull();
+  expect(row?.contains(button)).toBe(true);
+  expect(screen.queryByRole('button', { name: 'Collapse all' })).toBeNull();
+});
+
+test('the tree button flips to Collapse all once every row is open, and back after closing them', async () => {
+  await mountEditor(emptyProject);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Expand all' }));
+  const button = screen.getByRole('button', { name: 'Collapse all' });
+  expect(button.dataset.tip).toBe('Collapse all');
+  expect(button.querySelector('.rbs-icon-collapseAll')).not.toBeNull();
+  expect(screen.queryByRole('button', { name: 'Expand all' })).toBeNull();
+
+  fireEvent.click(button);
+  expect(screen.getByRole('button', { name: 'Expand all' })).toBeTruthy();
 });

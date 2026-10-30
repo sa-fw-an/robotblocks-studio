@@ -98,27 +98,27 @@ function useOpenRows(editor: BlockEditor, userSettings: UserSettings) {
     const rows = isOpen ? everyOpeningRow(editor.palettes, myBlocks) : [];
     void userSettings.change(OPEN_ROWS_SETTING, rows);
   }
-  return { openKeys, toggle, toggleAll, myBlocks };
+  const isAllOpen = everyOpeningRow(editor.palettes, myBlocks).every((key) =>
+    openKeys.includes(key),
+  );
+  return { openKeys, toggle, toggleAll, isAllOpen, myBlocks };
 }
 
-type TreeToolsProps = { editor: BlockEditor; toggleAll: (isOpen: boolean) => void };
+type TreeToolsProps = {
+  editor: BlockEditor;
+  isAllOpen: boolean;
+  toggleAll: (isOpen: boolean) => void;
+};
 
-// Two small icon buttons beside the search box: open every row, or close every row.
-function TreeTools({ editor, toggleAll }: TreeToolsProps) {
+// One small icon button beside the search box: it closes every row once all are open, else opens them all.
+function TreeTools({ editor, isAllOpen, toggleAll }: TreeToolsProps) {
   return (
     <div className="rbs-tree-tools">
       <IconButton
-        icon="expandAll"
-        label={editor.findText('editor.expandAll')}
+        icon={isAllOpen ? 'collapseAll' : 'expandAll'}
+        label={editor.findText(isAllOpen ? 'editor.collapseAll' : 'editor.expandAll')}
         onClick={() => {
-          toggleAll(true);
-        }}
-      />
-      <IconButton
-        icon="collapseAll"
-        label={editor.findText('editor.collapseAll')}
-        onClick={() => {
-          toggleAll(false);
+          toggleAll(!isAllOpen);
         }}
       />
     </div>
@@ -130,7 +130,7 @@ type PaletteBarProps = { editor: BlockEditor; userSettings: UserSettings };
 /** The palette bar: search, then the palettes as a tree of plugins, palettes and blocks. Mount it in `palette.bar` (09 §3.3). */
 export function PaletteBar({ editor, userSettings }: PaletteBarProps) {
   const [query, setQuery] = useState('');
-  const { openKeys, toggle, toggleAll, myBlocks } = useOpenRows(editor, userSettings);
+  const { openKeys, toggle, toggleAll, isAllOpen, myBlocks } = useOpenRows(editor, userSettings);
   const isSearching = query.trim() !== '';
   return (
     <nav
@@ -147,7 +147,7 @@ export function PaletteBar({ editor, userSettings }: PaletteBarProps) {
           query={query}
           setQuery={setQuery}
         />
-        {!isSearching && <TreeTools editor={editor} toggleAll={toggleAll} />}
+        {!isSearching && <TreeTools editor={editor} isAllOpen={isAllOpen} toggleAll={toggleAll} />}
       </div>
       {isSearching ? (
         <SearchTree editor={editor} query={query} />
