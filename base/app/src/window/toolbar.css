@@ -145,6 +145,17 @@
   visibility: visible;
 }
 
+/* Tips in the stage card's and a dialog's header hang toward the inside: the card's edge never cuts them off,
+   and a full-screen dialog never gets a hidden tip sticking out that lets it scroll sideways (09 §4). */
+:is(.rbs-stage-header, .rbs-dialog-header) .rbs-icon-button[data-tip]::after {
+  inset-inline-end: 0;
+  transform-origin: 100% 0;
+}
+
+[dir='rtl'] :is(.rbs-stage-header, .rbs-dialog-header) .rbs-icon-button[data-tip]::after {
+  transform-origin: 0 0;
+}
+
 /* The run controls are one tray of square buttons: Play in the accent colour, then quiet Stop, Pause, Step and
    the speed. The welcome tour shows the very same buttons (09 §5, §11.3). */
 .rbs-run {
