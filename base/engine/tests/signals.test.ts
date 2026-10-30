@@ -81,7 +81,7 @@ test('a signal inside an eachTimes mouth stops the copies and the blocks after i
   expect(saidWords(result.messages)).toEqual([]);
 });
 
-test('a backward mouth also runs the stacks it calls backward, as v3 retrograde does', async () => {
+test('a backward mouth also runs the stacks it calls backward', async () => {
   const project = makeProject(
     {
       s1: { name: 'test.start', inside: { do: 'a1' } },
@@ -99,7 +99,7 @@ test('a backward mouth also runs the stacks it calls backward, as v3 retrograde 
   expect(saidWords(result.messages)).toEqual(['C', 'B', 'A']);
 });
 
-test('a mouth inside a backward mouth still runs forward, as in v3', async () => {
+test('a mouth inside a backward mouth still runs forward', async () => {
   const project = makeProject(
     {
       s1: { name: 'test.start', inside: { do: 'a1' } },
