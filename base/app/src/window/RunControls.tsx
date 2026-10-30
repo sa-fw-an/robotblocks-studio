@@ -47,13 +47,14 @@ function usePlay({ run, announcer, findText }: RunControlsProps) {
 }
 
 function runWords(findText: FindText, isSlow: boolean): RunButtonWords {
-  const speed = findText(isSlow ? 'window.slow' : 'window.normal');
+  const slow = findText('window.slow');
+  const speed = isSlow ? slow : findText('window.normal');
   return {
     play: findText('window.play'),
     stop: findText('window.stop'),
     step: findText('window.step'),
-    slow: findText('window.slow'),
-    speedTip: fillWords(findText('window.speedNow'), { speed }),
+    slow,
+    speedTip: fillWords(findText('window.speedNow'), { slow, speed }),
   };
 }
 

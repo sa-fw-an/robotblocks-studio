@@ -126,7 +126,7 @@
     "step": "Step",
     "normal": "Normal",
     "slow": "Slow",
-    "speedNow": "Speed: {speed}",
+    "speedNow": "{slow} (now {speed})",
     "noStartHint": "Add a Start block, then press Play.",
     "runStatus": {
       "running": "Running",
