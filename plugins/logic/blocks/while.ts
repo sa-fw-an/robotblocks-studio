@@ -1,4 +1,5 @@
 import { defineBlock } from '@rbs/plugin-api';
+import { runPacedPass } from '../paced-pass';
 import { BREAK } from '../signals';
 
 export default defineBlock({
@@ -9,7 +10,7 @@ export default defineBlock({
   mouths: ['do'],
   *run(ctx) {
     while (yield* ctx.value('test')) {
-      const signal = yield* ctx.runMouth('do');
+      const signal = yield* runPacedPass(ctx);
       if (signal === BREAK) return;
       if (signal !== undefined) return signal;
     }
