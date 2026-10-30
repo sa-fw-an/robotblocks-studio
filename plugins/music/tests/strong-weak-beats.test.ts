@@ -76,6 +76,25 @@ test('set meter 4/4 makes beats 1 and 3 strong until on strong beat runs, as in 
   expect(startTimesOf(world, 'weak')).toEqual([BEAT_SECONDS, 3 * BEAT_SECONDS]);
 });
 
+// v3 had no strong beats for 9/8 or 12/8, so their main beats counted as weak.
+test.each([
+  { beats: 6, strong: [1, 4] },
+  { beats: 9, strong: [1, 4, 7] },
+  { beats: 12, strong: [1, 4, 7, 10] },
+])('in $beats/8, every third eighth is strong, so it is not a weak beat', ({ beats, strong }) => {
+  const world = makeFakeWorld({ stacks: ACTIONS });
+  runBlock(setMeter, world, { beats, value: '1/8' });
+  runBlock(onWeakBeat, world, { action: 'Tick' });
+
+  for (let played = 0; played < beats; played++) runBlock(note, world, { value: '1/8' });
+
+  const eighthSeconds = BEAT_SECONDS / 2;
+  const allBeats = Array.from({ length: beats }, (_beat, index) => index + 1);
+  const weakBeats = allBeats.filter((beat) => beat > 1 && !strong.includes(beat));
+  const startedOn = startTimesOf(world, 'weak').map((time) => Math.round(time / eighthSeconds) + 1);
+  expect(startedOn).toEqual(weakBeats);
+});
+
 test('a strong beat past the end of the bar starts every so many beats, as v3 factor beats do', () => {
   const world = makeFakeWorld({ stacks: ACTIONS });
   runBlock(setMeter, world, { beats: 2, value: '1/4' });
