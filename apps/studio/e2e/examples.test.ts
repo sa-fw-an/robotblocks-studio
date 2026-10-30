@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { expectSettingsClosed, openApp, openExample } from './app-page';
+import { expectSettingsClosed, openApp, openExample, pickPreset } from './app-page';
 import { countDrawnPixels, readRecording, recordSoundAndDrawing } from './stage-page';
 
 const PHONE = { width: 390, height: 844 };
@@ -43,4 +43,20 @@ test('an example picked from Examples plays its notes and draws on Play', async 
 
   await expect.poll(async () => (await readRecording(page)).noteStarts.length).toBeGreaterThan(0);
   await expect.poll(() => countDrawnPixels(page)).toBeGreaterThan(0);
+});
+
+// Coin flip's avatars hold v3's pictures, kept as files beside the example (05 §7.1).
+// Studio has media on already, so the thumbnails are drawn the moment the example shows.
+test("an example's pictures open with it and show as thumbnails in their file slots", async ({
+  page,
+}) => {
+  await openApp(page);
+  await pickPreset(page, 'Studio');
+
+  await openExample(page, 'Coin flip');
+
+  const thumbnail = page.locator('.rbs-surface .rbs-file-thumbnail').first();
+  await expect(thumbnail).toBeVisible();
+  const width = await thumbnail.evaluate((image: HTMLImageElement) => image.naturalWidth);
+  expect(width).toBeGreaterThan(0);
 });

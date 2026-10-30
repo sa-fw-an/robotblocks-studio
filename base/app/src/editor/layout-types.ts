@@ -2,6 +2,7 @@ import type { BlockId, Project, Shape } from '@rbs/plugin-api';
 import type { BlockLook } from '../block-looks';
 import type { FindText } from '../find-text';
 import type { PieceCache } from './block-pieces';
+import type { FileFace } from './file-face';
 import type { FindSlotType } from './value-fit';
 
 /** Gives the width in px of words at a font size. Text widths are cached by the caller (08 §15). */
@@ -30,6 +31,8 @@ export type SlotBox = {
   fullText: string;
   boxOutline: string;
   boxWidth: number;
+  // Set only on a file slot: an icon, a thumbnail or a name in place of plain words (08 §4.2).
+  file: FileFace | undefined;
   // The slot of a plain value block: the whole block is its value box (04 §4.4).
   isWholeBlock: boolean;
 };

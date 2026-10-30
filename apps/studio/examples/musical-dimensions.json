@@ -19,7 +19,112 @@
   ],
   "settings": {},
   "pluginData": {},
-  "assets": [],
+  "assets": [
+    {
+      "id": "ae3ade59bb710",
+      "name": "picture-1.png",
+      "type": "image/png",
+      "size": 2215,
+      "hash": "e3ade59bb710882c03d740cbf167393734fb6f3edbe567b3e90845a44859fc35",
+      "file": "assets/ae3ade59bb710.png"
+    },
+    {
+      "id": "acecf2a58ad94",
+      "name": "picture-2.png",
+      "type": "image/png",
+      "size": 32893,
+      "hash": "cecf2a58ad9471a6884c13eb6bf4e79f9f9d997f699b8adeb91083569c3919b2",
+      "file": "assets/acecf2a58ad94.png"
+    },
+    {
+      "id": "abd5a356c946b",
+      "name": "picture-3.png",
+      "type": "image/png",
+      "size": 33186,
+      "hash": "bd5a356c946b5ff9c63ea2a329e67c7f7bcb3718cec4cda6019c5131e56de431",
+      "file": "assets/abd5a356c946b.png"
+    },
+    {
+      "id": "a412c7508ed8e",
+      "name": "picture-4.png",
+      "type": "image/png",
+      "size": 32520,
+      "hash": "412c7508ed8e01c07e7e4699e98d9662bd80abd8c196c382b49d32026385bc2b",
+      "file": "assets/a412c7508ed8e.png"
+    },
+    {
+      "id": "ab3674251231b",
+      "name": "picture-5.png",
+      "type": "image/png",
+      "size": 32469,
+      "hash": "b3674251231b42b00f6d52c2d7af3b0631534f3fe178fb1c3818da7b9addce6a",
+      "file": "assets/ab3674251231b.png"
+    },
+    {
+      "id": "ae47b5f6e4bc8",
+      "name": "picture-6.png",
+      "type": "image/png",
+      "size": 32482,
+      "hash": "e47b5f6e4bc82a92e25d60c5f6f8b2912113cd04272b347cc8ea18c29f5b4034",
+      "file": "assets/ae47b5f6e4bc8.png"
+    },
+    {
+      "id": "a58a9372157a2",
+      "name": "picture-7.png",
+      "type": "image/png",
+      "size": 32306,
+      "hash": "58a9372157a22472882a7fb78c10d21f8382aa99637240e9fe0070ae2243df3f",
+      "file": "assets/a58a9372157a2.png"
+    },
+    {
+      "id": "a0e8656def523",
+      "name": "picture-8.png",
+      "type": "image/png",
+      "size": 1555,
+      "hash": "0e8656def523ac02d22ec3ab64ecc5f4cd8be92ecb96a8a84c56a7689c52b9fe",
+      "file": "assets/a0e8656def523.png"
+    },
+    {
+      "id": "a5d08633e642f",
+      "name": "picture-9.png",
+      "type": "image/png",
+      "size": 1776,
+      "hash": "5d08633e642f033f14ca3c28d390e3aefa54c0158ea1942786b67fac0849b261",
+      "file": "assets/a5d08633e642f.png"
+    },
+    {
+      "id": "af98339fea7f3",
+      "name": "picture-10.png",
+      "type": "image/png",
+      "size": 1757,
+      "hash": "f98339fea7f32816dd4bacb1fd7a131523d0dbfaefae853e04999373df593b53",
+      "file": "assets/af98339fea7f3.png"
+    },
+    {
+      "id": "a3442c985a273",
+      "name": "picture-11.png",
+      "type": "image/png",
+      "size": 1787,
+      "hash": "3442c985a2732f102e84a41f2639048889099af80270a5991eedcec228b5cac8",
+      "file": "assets/a3442c985a273.png"
+    },
+    {
+      "id": "a444a426f9039",
+      "name": "picture-12.png",
+      "type": "image/png",
+      "size": 29704,
+      "hash": "444a426f9039066a76111983f6b197c145ab2eb00882fbad9e94b9e8c0476a38",
+      "file": "assets/a444a426f9039.png"
+    },
+    {
+      "id": "a21a0341af99e",
+      "name": "picture-13.png",
+      "type": "image/png",
+      "size": 1255,
+      "hash": "21a0341af99e4c1f10c26078cfcbe96a48b097dd65cece2d92e0503d7f7499e3",
+      "file": "assets/a21a0341af99e.png"
+    }
+  ],
   "stacks": [
     { "top": "b7", "x": 930, "y": 174 },
     { "top": "b688w", "x": 494, "y": 448 },
@@ -149,7 +254,7 @@
       "inside": { "do": "b491" },
       "collapsed": true
     },
-    "b233": { "name": "media.image" },
+    "b233": { "name": "media.image", "slots": { "file": { "asset": "ae3ade59bb710" } } },
     "b231": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b233" } },
@@ -772,7 +877,7 @@
       "name": "ensemble.thread-heap",
       "slots": { "name": "dealer", "index": { "block": "b245" } }
     },
-    "b266": { "name": "media.image" },
+    "b266": { "name": "media.image", "slots": { "file": { "asset": "acecf2a58ad94" } } },
     "b264": { "name": "media.costume", "slots": { "size": 100, "picture": { "block": "b266" } } },
     "b250": {
       "name": "logic.case",
@@ -780,7 +885,7 @@
       "inside": { "do": "b264" },
       "next": "b252"
     },
-    "b258": { "name": "media.image" },
+    "b258": { "name": "media.image", "slots": { "file": { "asset": "abd5a356c946b" } } },
     "b256": { "name": "media.costume", "slots": { "size": 100, "picture": { "block": "b258" } } },
     "b252": {
       "name": "logic.case",
@@ -788,7 +893,7 @@
       "inside": { "do": "b256" },
       "next": "b254"
     },
-    "b262": { "name": "media.image" },
+    "b262": { "name": "media.image", "slots": { "file": { "asset": "a412c7508ed8e" } } },
     "b260": { "name": "media.costume", "slots": { "size": 100, "picture": { "block": "b262" } } },
     "b254": { "name": "logic.default", "inside": { "do": "b260" } },
     "b241": {
@@ -944,7 +1049,7 @@
       "slots": { "name": "dealer", "index": { "block": "b331" } }
     },
     "b1401": { "name": "logic.equal", "slots": { "left": { "block": "b329" }, "right": 1 } },
-    "b323": { "name": "media.image" },
+    "b323": { "name": "media.image", "slots": { "file": { "asset": "ab3674251231b" } } },
     "b337": { "name": "media.costume", "slots": { "size": 100, "picture": { "block": "b323" } } },
     "b1409": { "name": "ensemble.name" },
     "b1408": { "name": "data.get", "slots": { "name": { "block": "b1409" }, "key": "card" } },
@@ -954,9 +1059,9 @@
       "slots": { "name": "dealer", "index": { "block": "b1406" } }
     },
     "b1402": { "name": "logic.equal", "slots": { "left": { "block": "b1404" }, "right": 2 } },
-    "b322": { "name": "media.image" },
+    "b322": { "name": "media.image", "slots": { "file": { "asset": "ae47b5f6e4bc8" } } },
     "b341": { "name": "media.costume", "slots": { "size": 100, "picture": { "block": "b322" } } },
-    "b324": { "name": "media.image" },
+    "b324": { "name": "media.image", "slots": { "file": { "asset": "a58a9372157a2" } } },
     "b344": { "name": "media.costume", "slots": { "size": 100, "picture": { "block": "b324" } } },
     "b1400": {
       "name": "logic.if-else",
@@ -974,7 +1079,7 @@
       "inside": { "do": "b1399" },
       "collapsed": true
     },
-    "b358": { "name": "media.image" },
+    "b358": { "name": "media.image", "slots": { "file": { "asset": "a0e8656def523" } } },
     "b356": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b358" } },
@@ -1403,7 +1508,7 @@
     },
     "b859": { "name": "turtle.pen-up", "next": "b861" },
     "b861": { "name": "turtle.set-xy", "slots": { "x": -300, "y": -100 }, "next": "b880" },
-    "b882": { "name": "media.image" },
+    "b882": { "name": "media.image", "slots": { "file": { "asset": "a5d08633e642f" } } },
     "b880": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b882" } } },
     "b851w": {
       "name": "sensors.when-cursor-over",
@@ -1425,7 +1530,7 @@
     },
     "b860": { "name": "turtle.pen-up", "next": "b864" },
     "b864": { "name": "turtle.set-xy", "slots": { "x": -300, "y": -200 }, "next": "b884" },
-    "b886": { "name": "media.image" },
+    "b886": { "name": "media.image", "slots": { "file": { "asset": "af98339fea7f3" } } },
     "b884": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b886" } } },
     "b849w": {
       "name": "sensors.when-cursor-over",
@@ -1488,7 +1593,7 @@
     },
     "b895": { "name": "turtle.pen-up", "next": "b896" },
     "b896": { "name": "turtle.set-xy", "slots": { "x": -300, "y": -300 }, "next": "b899" },
-    "b901": { "name": "media.image" },
+    "b901": { "name": "media.image", "slots": { "file": { "asset": "a3442c985a273" } } },
     "b899": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b901" } } },
     "b903w": {
       "name": "sensors.when-cursor-over",
@@ -1628,7 +1733,7 @@
       "slots": { "bpm": 60, "beat-value": "1/4" },
       "next": "b956"
     },
-    "b958": { "name": "media.image" },
+    "b958": { "name": "media.image", "slots": { "file": { "asset": "a444a426f9039" } } },
     "b956": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b958" } },
@@ -1766,7 +1871,7 @@
       "inside": { "do": "b1058" },
       "collapsed": true
     },
-    "b1105": { "name": "media.image" },
+    "b1105": { "name": "media.image", "slots": { "file": { "asset": "a21a0341af99e" } } },
     "b1103": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b1105" } },

@@ -2,6 +2,7 @@ import { convertStack, copyCollapsed } from './conversion.ts';
 import type { Conversion, OurBlock, OurStack } from './conversion.ts';
 import type { V3Block } from './read-v3-file.ts';
 import { SPECIAL_RULES } from './special-blocks.ts';
+import type { OurAsset } from './v3-pictures.ts';
 
 type OurPlugin = { name: string; version: number };
 
@@ -16,14 +17,15 @@ type OurProject = {
   plugins: OurPlugin[];
   settings: Record<string, never>;
   pluginData: Record<string, never>;
-  assets: never[];
+  assets: OurAsset[];
   stacks: OurStack[];
   blocks: Record<string, OurBlock>;
 };
 
-/** What one v3 file became: our project, and the v3 blocks that became placeholders, with counts. */
+/** What one v3 file became: our project, its asset files by path, and the v3 blocks that became placeholders, with counts. */
 export type ConvertedProject = {
   project: OurProject;
+  assetFiles: Map<string, Uint8Array>;
   blockCount: number;
   unsupported: Map<string, number>;
 };
@@ -92,6 +94,7 @@ export function convertV3Project(blocks: V3Block[], id: string, title: string): 
     unsupported: new Map(),
     specials: SPECIAL_RULES,
     start: undefined,
+    pictures: { assets: [], files: new Map() },
   };
   for (const block of blocks) {
     if (block.connections[0] === null) convertStack(conversion, block);
@@ -107,12 +110,13 @@ export function convertV3Project(blocks: V3Block[], id: string, title: string): 
     plugins: listPlugins(conversion),
     settings: {},
     pluginData: {},
-    assets: [],
+    assets: conversion.pictures.assets,
     stacks: conversion.stacks,
     blocks: conversion.blocks,
   };
   return {
     project,
+    assetFiles: conversion.pictures.files,
     blockCount: Object.keys(conversion.blocks).length,
     unsupported: conversion.unsupported,
   };

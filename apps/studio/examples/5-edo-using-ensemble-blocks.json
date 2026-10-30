@@ -17,7 +17,16 @@
   ],
   "settings": {},
   "pluginData": {},
-  "assets": [],
+  "assets": [
+    {
+      "id": "a030ee03a3904",
+      "name": "picture-1.png",
+      "type": "image/png",
+      "size": 2231,
+      "hash": "030ee03a3904b31ec7b66b423dd736781b4652bd86d34efdbaa00da874f13863",
+      "file": "assets/a030ee03a3904.png"
+    }
+  ],
   "stacks": [
     { "top": "b131w", "x": 209, "y": 876 },
     { "top": "b0", "x": 195, "y": 360 },
@@ -51,7 +60,7 @@
     },
     "b5r": { "name": "logic.round-down", "slots": { "value": { "block": "b47" } } },
     "b62": { "name": "turtle.set-xy", "slots": { "x": -600, "y": 0 }, "next": "b127" },
-    "b129": { "name": "media.image" },
+    "b129": { "name": "media.image", "slots": { "file": { "asset": "a030ee03a3904" } } },
     "b127": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b129" } } },
     "b131w": {
       "name": "sensors.when-turtle-clicked",

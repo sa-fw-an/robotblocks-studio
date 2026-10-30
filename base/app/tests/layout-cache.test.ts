@@ -59,6 +59,7 @@ async function makeCountingEditor(): Promise<{
         reportProblems: () => undefined,
       }),
       userSettings: NO_USER_SETTINGS,
+      readAsset: () => Promise.resolve(undefined),
     },
     makeEditorState({
       messages: world.kernel.messages,

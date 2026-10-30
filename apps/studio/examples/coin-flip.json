@@ -15,7 +15,64 @@
   ],
   "settings": {},
   "pluginData": {},
-  "assets": [],
+  "assets": [
+    {
+      "id": "ac990baaa952d",
+      "name": "picture-1.png",
+      "type": "image/png",
+      "size": 16610,
+      "hash": "c990baaa952d49589f4bc113d933259d742e4fbb45260b16bfa9268d716934e6",
+      "file": "assets/ac990baaa952d.png"
+    },
+    {
+      "id": "a909b8a3f53db",
+      "name": "picture-2.png",
+      "type": "image/png",
+      "size": 16693,
+      "hash": "909b8a3f53db72cf6a522e1f2d7961ac09cc1dae9525cc385c5d24179aeca8a0",
+      "file": "assets/a909b8a3f53db.png"
+    },
+    {
+      "id": "a3562a100cd0c",
+      "name": "picture-3.png",
+      "type": "image/png",
+      "size": 17039,
+      "hash": "3562a100cd0cc4e7b60a5b130c84366fd168803e568e5626696d43fbfe45dd61",
+      "file": "assets/a3562a100cd0c.png"
+    },
+    {
+      "id": "aff42515b9695",
+      "name": "picture-4.png",
+      "type": "image/png",
+      "size": 18557,
+      "hash": "ff42515b96953e3b2e0f79003c689216f22710b41863d05b7db3936c59222c25",
+      "file": "assets/aff42515b9695.png"
+    },
+    {
+      "id": "ab535c2c581f3",
+      "name": "picture-5.png",
+      "type": "image/png",
+      "size": 16695,
+      "hash": "b535c2c581f3e7c728ff68f1775749d311d15894d64d1f03c8c66c7a5121b73c",
+      "file": "assets/ab535c2c581f3.png"
+    },
+    {
+      "id": "a9badc481fff7",
+      "name": "picture-6.png",
+      "type": "image/png",
+      "size": 4630,
+      "hash": "9badc481fff70ba4b2edb3f3ff9f96829d262f1eaa0ded10eea89f418001e25e",
+      "file": "assets/a9badc481fff7.png"
+    },
+    {
+      "id": "a452ae6c396c8",
+      "name": "picture-7.png",
+      "type": "image/png",
+      "size": 12539,
+      "hash": "452ae6c396c8d05c4e715cb2e9ccdce481171ba156b4014d0cd3d424b66db78a",
+      "file": "assets/a452ae6c396c8.png"
+    }
+  ],
   "stacks": [
     { "top": "b0", "x": 790, "y": 90 },
     { "top": "b7", "x": 640, "y": 90 },
@@ -23,7 +80,7 @@
     { "top": "b138", "x": 1090, "y": 90 }
   ],
   "blocks": {
-    "b5": { "name": "media.image" },
+    "b5": { "name": "media.image", "slots": { "file": { "asset": "ac990baaa952d" } } },
     "b3": {
       "name": "media.costume",
       "slots": { "size": 300, "picture": { "block": "b5" } },
@@ -90,7 +147,7 @@
       "inside": { "do": "b131" }
     },
     "b7": { "name": "logic.start", "inside": { "do": "b135" } },
-    "b24": { "name": "media.image" },
+    "b24": { "name": "media.image", "slots": { "file": { "asset": "a909b8a3f53db" } } },
     "b22": {
       "name": "media.costume",
       "slots": { "size": 300, "picture": { "block": "b24" } },
@@ -103,7 +160,7 @@
     },
     "b84": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
     "b19": { "name": "logic.action", "slots": { "name": "tails" }, "inside": { "do": "b22" } },
-    "b61": { "name": "media.image" },
+    "b61": { "name": "media.image", "slots": { "file": { "asset": "a3562a100cd0c" } } },
     "b59": {
       "name": "media.costume",
       "slots": { "size": 300, "picture": { "block": "b61" } },
@@ -116,7 +173,7 @@
       "inside": { "do": "b59" },
       "next": "b114"
     },
-    "b77": { "name": "media.image" },
+    "b77": { "name": "media.image", "slots": { "file": { "asset": "aff42515b9695" } } },
     "b75": {
       "name": "media.costume",
       "slots": { "size": 300, "picture": { "block": "b77" } },
@@ -129,7 +186,7 @@
       "inside": { "do": "b75" },
       "next": "b106"
     },
-    "b73": { "name": "media.image" },
+    "b73": { "name": "media.image", "slots": { "file": { "asset": "ab535c2c581f3" } } },
     "b71": {
       "name": "media.costume",
       "slots": { "size": 300, "picture": { "block": "b73" } },
@@ -142,7 +199,7 @@
       "inside": { "do": "b71" },
       "next": "b98"
     },
-    "b69": { "name": "media.image" },
+    "b69": { "name": "media.image", "slots": { "file": { "asset": "a9badc481fff7" } } },
     "b67": {
       "name": "media.costume",
       "slots": { "size": 300, "picture": { "block": "b69" } },
@@ -155,7 +212,7 @@
       "inside": { "do": "b67" },
       "next": "b90"
     },
-    "b65": { "name": "media.image" },
+    "b65": { "name": "media.image", "slots": { "file": { "asset": "a452ae6c396c8" } } },
     "b63": {
       "name": "media.costume",
       "slots": { "size": 300, "picture": { "block": "b65" } },
