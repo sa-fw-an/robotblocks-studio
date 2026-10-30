@@ -244,7 +244,7 @@ function firstBlockOfStack(state: EngineState, top: BlockId): BlockId | undefine
   return isStart ? topBlock.inside?.do : top;
 }
 
-// Inside a backward mouth a called stack runs last block first, as v3's retrograde does (v3 ActionBlocks.js).
+// Inside a backward mouth a called stack runs last block first too.
 function* runStackBackward(
   state: EngineState,
   thread: Thread,
