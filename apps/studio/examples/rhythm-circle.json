@@ -18,7 +18,32 @@
   ],
   "settings": {},
   "pluginData": {},
-  "assets": [],
+  "assets": [
+    {
+      "id": "a36bd6ec7b306",
+      "name": "picture-1.png",
+      "type": "image/png",
+      "size": 16999,
+      "hash": "36bd6ec7b3068ee9f164c70986b89137b411d35e805ddec5e8715fa2ab66f719",
+      "file": "assets/a36bd6ec7b306.png"
+    },
+    {
+      "id": "aa29adb6f7fa1",
+      "name": "picture-2.png",
+      "type": "image/png",
+      "size": 310176,
+      "hash": "a29adb6f7fa1b6d1141773d33ec5e1c414631a985eac8e256d53c90896e9a195",
+      "file": "assets/aa29adb6f7fa1.png"
+    },
+    {
+      "id": "a20f5dc012f35",
+      "name": "picture-3.png",
+      "type": "image/png",
+      "size": 173805,
+      "hash": "20f5dc012f350f350f8e6bb0dccd77c93aea8f818db2b9fd5ecf5d2b0e0c29a9",
+      "file": "assets/a20f5dc012f35.png"
+    }
+  ],
   "stacks": [
     { "top": "b0", "x": 1524, "y": 202 },
     { "top": "b13", "x": 219, "y": 509 },
@@ -51,7 +76,7 @@
     "b161": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 200 }, "next": "b183" },
     "b183": { "name": "turtle.set-heading", "slots": { "degrees": 90 }, "next": "b165" },
     "b165": { "name": "turtle.pen-down", "next": "b140" },
-    "b142": { "name": "media.image" },
+    "b142": { "name": "media.image", "slots": { "file": { "asset": "a36bd6ec7b306" } } },
     "b140": {
       "name": "media.costume",
       "slots": { "size": 110, "picture": { "block": "b142" } },
@@ -145,9 +170,9 @@
     "b65": { "name": "ensemble.name" },
     "b64": { "name": "logic.get", "slots": { "name": { "block": "b65" } } },
     "b66": { "name": "logic.equal", "slots": { "left": { "block": "b64" }, "right": 0 } },
-    "b59": { "name": "media.image" },
+    "b59": { "name": "media.image", "slots": { "file": { "asset": "aa29adb6f7fa1" } } },
     "b57": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b59" } } },
-    "b71": { "name": "media.image" },
+    "b71": { "name": "media.image", "slots": { "file": { "asset": "a20f5dc012f35" } } },
     "b69": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b71" } } },
     "b68": {
       "name": "logic.if-else",

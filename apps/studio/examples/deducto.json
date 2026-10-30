@@ -16,7 +16,32 @@
   ],
   "settings": {},
   "pluginData": {},
-  "assets": [],
+  "assets": [
+    {
+      "id": "a3afae97f7aab",
+      "name": "picture-1.png",
+      "type": "image/png",
+      "size": 1034,
+      "hash": "3afae97f7aab4bc0950bfd12926747d9f59047475d65a4352ac802e5ecda577e",
+      "file": "assets/a3afae97f7aab.png"
+    },
+    {
+      "id": "a5466f3e4bfd4",
+      "name": "picture-2.png",
+      "type": "image/png",
+      "size": 1073,
+      "hash": "5466f3e4bfd4d74fe2acd6499d7d47f1f1327cbc7cb7e22ed7f9cdb71b3a577a",
+      "file": "assets/a5466f3e4bfd4.png"
+    },
+    {
+      "id": "a4d05a298fd5e",
+      "name": "picture-3.png",
+      "type": "image/png",
+      "size": 1074,
+      "hash": "4d05a298fd5edeaeefcd342e4c5432b3b3aed34fe5a29874514b03bea99f62d4",
+      "file": "assets/a4d05a298fd5e.png"
+    }
+  ],
   "stacks": [
     { "top": "b126w", "x": 253, "y": 481 },
     { "top": "b0", "x": 239, "y": -36 },
@@ -52,7 +77,7 @@
       "slots": { "color": { "block": "b109c" } },
       "next": "b122"
     },
-    "b124": { "name": "media.image" },
+    "b124": { "name": "media.image", "slots": { "file": { "asset": "a3afae97f7aab" } } },
     "b122": {
       "name": "media.costume",
       "slots": { "size": 75, "picture": { "block": "b124" } },
@@ -134,7 +159,7 @@
     "b66": { "name": "logic.action", "slots": { "name": "trial" }, "inside": { "do": "b69" } },
     "b114": { "name": "turtle.pen-up", "next": "b116" },
     "b116": { "name": "turtle.set-xy", "slots": { "x": -50, "y": 0 }, "next": "b105" },
-    "b107": { "name": "media.image" },
+    "b107": { "name": "media.image", "slots": { "file": { "asset": "a5466f3e4bfd4" } } },
     "b105": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b107" } } },
     "b91w": {
       "name": "sensors.when-turtle-clicked",
@@ -145,7 +170,7 @@
     "b89": { "name": "logic.start", "slots": { "name": "yes" }, "inside": { "do": "b114" } },
     "b115": { "name": "turtle.pen-up", "next": "b119" },
     "b119": { "name": "turtle.set-xy", "slots": { "x": 50, "y": 0 }, "next": "b101" },
-    "b103": { "name": "media.image" },
+    "b103": { "name": "media.image", "slots": { "file": { "asset": "a4d05a298fd5e" } } },
     "b101": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b103" } } },
     "b93w": {
       "name": "sensors.when-turtle-clicked",

@@ -17,7 +17,24 @@
   ],
   "settings": {},
   "pluginData": {},
-  "assets": [],
+  "assets": [
+    {
+      "id": "a509fc2efcc19",
+      "name": "picture-1.png",
+      "type": "image/png",
+      "size": 17858,
+      "hash": "509fc2efcc19c1253fb2e73f7b176c26f4d20785d7556b0acea533e990c2e063",
+      "file": "assets/a509fc2efcc19.png"
+    },
+    {
+      "id": "a49f28e460cc0",
+      "name": "picture-2.png",
+      "type": "image/png",
+      "size": 2214,
+      "hash": "49f28e460cc0a170a0423190f753a24f846728ec0b4fc9781116eb65d8de5390",
+      "file": "assets/a49f28e460cc0.png"
+    }
+  ],
   "stacks": [
     { "top": "b18w", "x": 344, "y": 1012 },
     { "top": "b0", "x": 330, "y": 844 },
@@ -80,7 +97,7 @@
       "inside": { "do": "b37" }
     },
     "b13": { "name": "logic.action", "slots": { "name": "play sol" }, "inside": { "do": "b1" } },
-    "b101": { "name": "media.image" },
+    "b101": { "name": "media.image", "slots": { "file": { "asset": "a509fc2efcc19" } } },
     "b99": {
       "name": "media.costume",
       "slots": { "size": 150, "picture": { "block": "b101" } },
@@ -147,7 +164,7 @@
     },
     "b103": { "name": "turtle.pen-up", "next": "b104" },
     "b104": { "name": "turtle.set-xy", "slots": { "x": 200, "y": 0 }, "next": "b95" },
-    "b97": { "name": "media.image" },
+    "b97": { "name": "media.image", "slots": { "file": { "asset": "a49f28e460cc0" } } },
     "b95": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b97" } } },
     "b74w": {
       "name": "sensors.when-turtle-clicked",

@@ -17,7 +17,32 @@
   ],
   "settings": {},
   "pluginData": {},
-  "assets": [],
+  "assets": [
+    {
+      "id": "a61749e41a4fc",
+      "name": "picture-1.png",
+      "type": "image/png",
+      "size": 2199,
+      "hash": "61749e41a4fc07d677067709eae19b2a06c20e985fd849fccd9db28c8b038e9e",
+      "file": "assets/a61749e41a4fc.png"
+    },
+    {
+      "id": "abfc931943533",
+      "name": "picture-2.png",
+      "type": "image/png",
+      "size": 8319,
+      "hash": "bfc93194353384c57d1a47f4246ad40b24ff8679f24e82c5d34a94c5cd6eb310",
+      "file": "assets/abfc931943533.png"
+    },
+    {
+      "id": "a7b50fe53c851",
+      "name": "picture-3.png",
+      "type": "image/png",
+      "size": 8811,
+      "hash": "7b50fe53c8516e54586e902e0ff41fd1f0f492e5bc76564b010c85a7e3256c8f",
+      "file": "assets/a7b50fe53c851.png"
+    }
+  ],
   "stacks": [
     { "top": "b0", "x": 189, "y": 116 },
     { "top": "b23w", "x": 644, "y": 322 },
@@ -61,7 +86,7 @@
       "inside": { "do": "b23d" }
     },
     "b23d": { "name": "logic.do", "slots": { "name": "play", "inputs": [] } },
-    "b28": { "name": "media.image" },
+    "b28": { "name": "media.image", "slots": { "file": { "asset": "a61749e41a4fc" } } },
     "b26": { "name": "media.costume", "slots": { "size": 55, "picture": { "block": "b28" } } },
     "b12": { "name": "logic.start", "slots": { "name": "play" }, "inside": { "do": "b13" } },
     "b41": { "name": "logic.set", "slots": { "name": "recording", "value": 0 } },
@@ -161,7 +186,7 @@
     },
     "b201": { "name": "music.free-time", "inside": { "do": "b178" } },
     "b47": { "name": "logic.action", "slots": { "name": "paint" }, "inside": { "do": "b201" } },
-    "b171": { "name": "media.image" },
+    "b171": { "name": "media.image", "slots": { "file": { "asset": "abfc931943533" } } },
     "b169": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b171" } },
@@ -255,7 +280,7 @@
       "next": "b180"
     },
     "b180": { "name": "turtle.pen-down", "next": "b8" },
-    "b10": { "name": "media.image" },
+    "b10": { "name": "media.image", "slots": { "file": { "asset": "a7b50fe53c851" } } },
     "b8": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b10" } },

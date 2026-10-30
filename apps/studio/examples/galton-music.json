@@ -15,7 +15,16 @@
   ],
   "settings": {},
   "pluginData": {},
-  "assets": [],
+  "assets": [
+    {
+      "id": "a8c665cec0173",
+      "name": "picture-1.png",
+      "type": "image/png",
+      "size": 1119,
+      "hash": "8c665cec01734faaebdf367a63133dfc2ba1d482d30e3ea19c8bad84980af33f",
+      "file": "assets/a8c665cec0173.png"
+    }
+  ],
   "stacks": [
     { "top": "b0", "x": 640, "y": 90 },
     { "top": "b26", "x": 1785, "y": 201 },
@@ -30,7 +39,7 @@
     },
     "b14": { "name": "turtle.clear", "next": "b7" },
     "b7": { "name": "turtle.set-pen-size", "slots": { "size": 1 }, "next": "b91" },
-    "b93": { "name": "media.image" },
+    "b93": { "name": "media.image", "slots": { "file": { "asset": "a8c665cec0173" } } },
     "b91": {
       "name": "media.costume",
       "slots": { "size": 55, "picture": { "block": "b93" } },
