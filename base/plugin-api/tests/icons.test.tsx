@@ -27,6 +27,12 @@ const LIST_ICONS = [
   'select',
 ];
 
+const PALETTE_BAR_ICONS = ['popOut', 'dockIn', 'expandAll', 'collapseAll', 'search'];
+
+test.each(PALETTE_BAR_ICONS)('the window has a %s icon for the palette bar', (name) => {
+  expect(isIconName(name)).toBe(true);
+});
+
 test.each(LIST_ICONS)('the window has a %s icon for lists and menus', (name) => {
   expect(isIconName(name)).toBe(true);
 });

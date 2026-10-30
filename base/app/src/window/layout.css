@@ -7,14 +7,14 @@
   min-height: 0;
 }
 
+/* The header row stays; only the palettes under it scroll (palette-space.css). */
 .rbs-palette-bar {
+  display: flex;
   flex: none;
-  overflow: auto;
+  flex-direction: column;
+  overflow: hidden;
   background: var(--ui-panel);
   border-inline-end: 1px solid var(--ui-border);
-  /* A thin, quiet scrollbar that doesn't pull the eye from the blocks. */
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--ui-text) 22%, transparent) transparent;
 }
 
 /* PaletteSpace.tsx sets the bar's width. Its end edge is a thin line to drag, wider to grab than it looks. */
@@ -59,15 +59,9 @@
   background: var(--ui-focus);
 }
 
-/* The fold button's edge lines up with the search box's edge below it (09 §3.3). */
-.rbs-palette-fold {
-  margin: 4px 10px 0;
-}
-
-/* Hidden, the bar takes no room and the workspace fills the window (09 §3.3). Its palettes keep their
-   width while they slide out, and stay out of reach once hidden. */
+/* Hidden, the bar takes no room and its header folds into the workspace corner (PaletteFold.tsx, 09 §3.3).
+   Its palettes keep their width while they slide out, and stay out of reach once hidden. */
 .rbs-palette-bar[data-closed] {
-  overflow: hidden;
   border-inline-end-width: 0;
 }
 
@@ -78,16 +72,6 @@
 
 [dir='rtl'] .rbs-palette-bar[data-closed] .rbs-palette-slide {
   translate: 100% 0;
-}
-
-/* The bar is not positioned, so the button escapes its clipping and stays in the workspace's corner. */
-.rbs-palette-bar[data-closed] .rbs-palette-fold {
-  position: absolute;
-  top: 0;
-  inset-inline-start: 0;
-  z-index: 3;
-  background: var(--ui-panel);
-  border: 1px solid var(--ui-border);
 }
 
 /* The bar slides calmly; while an edge drag runs it follows the pointer at once. Visibility waits
@@ -102,18 +86,6 @@
       translate var(--rbs-motion-calm) var(--rbs-ease-out),
       visibility var(--rbs-motion-calm);
   }
-}
-
-/* The fold button's tip shows beside it, toward the workspace, not over the search box. */
-.rbs-icon-button.rbs-palette-fold[data-tip]::after {
-  top: 50%;
-  inset-inline-start: calc(100% + 0.25rem);
-  translate: 0 -50%;
-  transform-origin: 0 50%;
-}
-
-[dir='rtl'] .rbs-icon-button.rbs-palette-fold[data-tip]::after {
-  transform-origin: 100% 50%;
 }
 
 /* A size container, so the stage card can size itself from the workspace's height (stage-card.css). */

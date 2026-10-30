@@ -58,10 +58,10 @@ export function StageCard(props: {
   const { find, lit } = props;
   return (
     <div className="tour-stage">
-      <div className="rbs-stage-header">
+      <div className="rbs-card-header">
         <Icon name="stage" />
-        <span className="rbs-stage-title">{word(find, 'stage')}</span>
-        <div className="rbs-stage-buttons">
+        <span className="rbs-card-title">{word(find, 'stage')}</span>
+        <div className="rbs-card-buttons">
           <PictureButton
             find={find}
             icon="fullScreen"

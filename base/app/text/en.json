@@ -88,10 +88,12 @@
   "window": {
     "languageName": "English",
     "direction": "ltr",
-    "palettesButton": "Palettes",
     "paletteWidth": "Palette bar width",
-    "hidePalettes": "Hide palettes",
-    "showPalettes": "Show palettes",
+    "hidePalettes": "Hide the palettes",
+    "showPalettes": "Show the palettes",
+    "popOutPalettes": "Pop out the palettes",
+    "dockPalettes": "Dock the palettes in the side bar",
+    "paletteMoveHelp": "Arrow keys move the palettes. Shift and arrow keys change their size.",
     "phone": {
       "bar": "Views",
       "views": "Main area",
@@ -367,6 +369,7 @@
   "editor": {
     "palettes": "Palettes",
     "search": "Search blocks",
+    "clearSearch": "Clear the search",
     "searchResults": "Search results",
     "expandAll": "Expand all",
     "collapseAll": "Collapse all",

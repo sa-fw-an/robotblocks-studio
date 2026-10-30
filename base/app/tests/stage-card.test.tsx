@@ -38,7 +38,7 @@ function giveSizes(card: HTMLElement): void {
 test('the header shows the stage icon before its name, like a tool window', async () => {
   await showWindow();
 
-  const header = stageCard().querySelector('.rbs-stage-header');
+  const header = stageCard().querySelector('.rbs-card-header');
 
   expect(header?.firstElementChild?.classList.contains('rbs-icon-stage')).toBe(true);
 });
@@ -171,7 +171,7 @@ test('right to left, the resize corner is on the left, so dragging it left makes
   const stored = { 'app.stageCard.desktop': { mode: 'card', place } };
   const shown = await showWindow({ stored, findText: rightToLeft });
   giveSizes(stageCard());
-  const corner = stageCard().querySelector('.rbs-stage-resize');
+  const corner = stageCard().querySelector('.rbs-card-resize');
   if (corner === null) throw new Error('The card has no resize corner');
 
   fireEvent.pointerDown(corner, { button: 0, pointerId: 1, clientX: 400, clientY: 0 });

@@ -153,7 +153,7 @@ test(`"${DONE_WHEN}": the stage card goes full screen, hides and resizes from it
   await openInLanguage(page, 'en-x-rtl');
   const card = page.locator('#rbs-stage');
   const before = await boxOf(card);
-  const corner = await boxOf(card.locator('.rbs-stage-resize'));
+  const corner = await boxOf(card.locator('.rbs-card-resize'));
 
   expect(corner.x).toBeLessThan(before.x + before.width / 2);
 

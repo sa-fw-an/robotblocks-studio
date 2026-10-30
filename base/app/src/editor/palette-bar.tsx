@@ -1,6 +1,7 @@
 import './editor.css';
 import './palette-tree.css';
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Icon, IconButton } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import type { PaletteGroup } from '../palette-list';
 import type { UserSettings } from '../window/user-settings';
@@ -12,19 +13,45 @@ import { everyOpeningRow, groupKey, isPaletteKey, paletteKey, PaletteTree } from
 // Which rows of the palette tree are open is kept per user, not in the project (09 §12).
 const OPEN_ROWS_SETTING = 'app.paletteTree';
 
+type SearchBoxProps = {
+  words: string;
+  clearWords: string;
+  query: string;
+  setQuery: (query: string) => void;
+};
+
 // The search box is a real text box, so screen readers and the keyboard reach it (08 §5).
-function SearchBox(props: { words: string; query: string; setQuery: (query: string) => void }) {
+// The clear button empties it and puts focus back in it, ready for new words.
+function SearchBox({ words, clearWords, query, setQuery }: SearchBoxProps) {
+  const input = useRef<HTMLInputElement>(null);
   return (
-    <input
-      type="search"
-      className="rbs-search"
-      aria-label={props.words}
-      placeholder={props.words}
-      value={props.query}
-      onChange={(event) => {
-        props.setQuery(event.target.value);
-      }}
-    />
+    <div className="rbs-search-field">
+      <Icon name="search" />
+      <input
+        ref={input}
+        type="search"
+        className="rbs-search"
+        aria-label={words}
+        placeholder={words}
+        value={query}
+        onChange={(event) => {
+          setQuery(event.target.value);
+        }}
+      />
+      {query !== '' && (
+        <button
+          type="button"
+          className="rbs-search-clear"
+          aria-label={clearWords}
+          onClick={() => {
+            setQuery('');
+            input.current?.focus();
+          }}
+        >
+          <Icon name="close" />
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -76,28 +103,24 @@ function useOpenRows(editor: BlockEditor, userSettings: UserSettings) {
 
 type TreeToolsProps = { editor: BlockEditor; toggleAll: (isOpen: boolean) => void };
 
-// Two quiet buttons over the tree: open every row, or close every row.
+// Two small icon buttons beside the search box: open every row, or close every row.
 function TreeTools({ editor, toggleAll }: TreeToolsProps) {
   return (
     <div className="rbs-tree-tools">
-      <button
-        type="button"
-        className="rbs-tree-tool"
+      <IconButton
+        icon="expandAll"
+        label={editor.findText('editor.expandAll')}
         onClick={() => {
           toggleAll(true);
         }}
-      >
-        {editor.findText('editor.expandAll')}
-      </button>
-      <button
-        type="button"
-        className="rbs-tree-tool"
+      />
+      <IconButton
+        icon="collapseAll"
+        label={editor.findText('editor.collapseAll')}
         onClick={() => {
           toggleAll(false);
         }}
-      >
-        {editor.findText('editor.collapseAll')}
-      </button>
+      />
     </div>
   );
 }
@@ -117,21 +140,26 @@ export function PaletteBar({ editor, userSettings }: PaletteBarProps) {
       className="rbs-palettes"
       aria-label={editor.findText('editor.palettes')}
     >
-      <SearchBox words={editor.findText('editor.search')} query={query} setQuery={setQuery} />
+      <div className="rbs-search-row">
+        <SearchBox
+          words={editor.findText('editor.search')}
+          clearWords={editor.findText('editor.clearSearch')}
+          query={query}
+          setQuery={setQuery}
+        />
+        {!isSearching && <TreeTools editor={editor} toggleAll={toggleAll} />}
+      </div>
       {isSearching ? (
         <SearchTree editor={editor} query={query} />
       ) : (
-        <>
-          <TreeTools editor={editor} toggleAll={toggleAll} />
-          <PaletteTree
-            editor={editor}
-            groups={editor.palettes}
-            label={editor.findText('editor.palettes')}
-            openKeys={openKeys}
-            toggle={toggle}
-            myBlocks={myBlocks}
-          />
-        </>
+        <PaletteTree
+          editor={editor}
+          groups={editor.palettes}
+          label={editor.findText('editor.palettes')}
+          openKeys={openKeys}
+          toggle={toggle}
+          myBlocks={myBlocks}
+        />
       )}
     </nav>
   );

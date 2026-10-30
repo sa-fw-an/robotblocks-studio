@@ -18,7 +18,7 @@ export function useStageModes(
 
   useEffect(() => {
     if (focusButton === undefined) return;
-    card?.querySelector<HTMLElement>(`[data-stage-button="${focusButton}"]`)?.focus();
+    card?.querySelector<HTMLElement>(`[data-card-button="${focusButton}"]`)?.focus();
   }, [card, memory.mode, focusButton]);
 
   function changeMode(mode: StageMode): void {

@@ -24,6 +24,11 @@ async function showPalettes(page: Page, isPhone: boolean): Promise<void> {
     .click();
 }
 
+// The palettes scroll under the bar's header row, which stays.
+function paletteScroll(page: Page): Locator {
+  return page.locator('#rbs-palette-bar .rbs-palette-scroll');
+}
+
 // Reads browser storage itself, so the test knows the setting really reached IndexedDB.
 function storedSetting(page: Page, name: string): Promise<unknown> {
   return page.evaluate(
@@ -83,24 +88,21 @@ test.describe('laptop, 1280 × 800, the palette bar’s look', () => {
   test('the palette bar scrolls with a thin, quiet scrollbar', async ({ page }) => {
     await openApp(page);
 
-    await expect(page.getByRole('region', { name: 'Palettes' })).toHaveCSS(
-      'scrollbar-width',
-      'thin',
-    );
+    await expect(paletteScroll(page)).toHaveCSS('scrollbar-width', 'thin');
   });
 
   test('the search box stays at the top while the palettes scroll under it', async ({ page }) => {
     await openApp(page);
-    const bar = page.getByRole('region', { name: 'Palettes' });
-    const barTop = (await bar.boundingBox())?.y ?? 0;
+    const scroll = paletteScroll(page);
+    const scrollTop = (await scroll.boundingBox())?.y ?? 0;
 
-    await bar.evaluate((element) => {
+    await scroll.evaluate((element) => {
       element.scrollTop = element.scrollHeight;
     });
-    const searchBox = await bar.getByRole('searchbox').boundingBox();
+    const searchBox = await scroll.getByRole('searchbox').boundingBox();
 
-    expect(searchBox?.y).toBeGreaterThanOrEqual(barTop);
-    expect(searchBox?.y).toBeLessThan(barTop + 20);
+    expect(searchBox?.y).toBeGreaterThanOrEqual(scrollTop);
+    expect(searchBox?.y).toBeLessThan(scrollTop + 20);
   });
 
   test('a plugin’s row is a light heading, shorter than its palettes’ rows', async ({ page }) => {
@@ -116,30 +118,34 @@ test.describe('laptop, 1280 × 800, the palette bar’s look', () => {
 test.describe('laptop, 1280 × 800, the palette bar’s top', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('the palette button lines up with the search box under it', async ({ page }) => {
+  test('the header’s palette icon lines up with the search box under it', async ({ page }) => {
     await openApp(page);
     const bar = page.getByRole('region', { name: 'Palettes' });
 
-    const button = await bar.getByRole('button', { name: 'Palettes' }).boundingBox();
+    const icon = await bar.locator('.rbs-card-header > .rbs-icon-palettes').boundingBox();
     const searchBox = await bar.getByRole('searchbox').boundingBox();
-    expect(button?.x).toBe(searchBox?.x);
+    expect(icon?.x).toBe(searchBox?.x);
   });
 });
 
 test.describe('laptop, 1280 × 800', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('the palette button folds the whole palette bar to a strip and back', async ({ page }) => {
+  test('the hide button folds the palette bar into a header bar in the workspace corner and back', async ({
+    page,
+  }) => {
     await openApp(page);
     const bar = page.getByRole('region', { name: 'Palettes' });
-    const fold = bar.getByRole('button', { name: 'Palettes' });
-    const openWidth = (await bar.boundingBox())?.width ?? 0;
+    const workspaceSpace = page.locator('#rbs-workspace');
 
-    await fold.click();
+    await bar.getByRole('button', { name: 'Hide the palettes' }).click();
     await expect(paletteTree(page)).toBeHidden();
-    expect((await bar.boundingBox())?.width ?? 0).toBeLessThan(openWidth / 2);
+    const folded = await workspaceSpace.locator('.rbs-palette-card').boundingBox();
+    const workspaceBox = await workspaceSpace.boundingBox();
+    expect((folded?.x ?? 0) - (workspaceBox?.x ?? 0)).toBeLessThan(24);
+    expect(folded?.height ?? 0).toBeLessThan(60);
 
-    await fold.click();
+    await workspaceSpace.getByRole('button', { name: 'Show the palettes' }).click();
     await expect(paletteTree(page)).toBeVisible();
   });
 
@@ -217,15 +223,15 @@ test.describe('laptop, 1280 × 800, still, the palette tree’s headings', () =>
     page,
   }) => {
     await openApp(page);
-    const bar = page.getByRole('region', { name: 'Palettes' });
+    const scroll = paletteScroll(page);
     const logic = paletteTree(page).getByRole('treeitem', { name: 'Logic', exact: true });
     const before = (await logic.boundingBox())?.y ?? 0;
 
-    await bar.evaluate((element) => {
+    await scroll.evaluate((element) => {
       element.scrollTop = 400;
     });
 
-    const searchBox = await bar.getByRole('searchbox').boundingBox();
+    const searchBox = await scroll.getByRole('searchbox').boundingBox();
     const after = (await logic.boundingBox())?.y ?? 0;
     expect(after).toBeLessThan(before);
     expect(after).toBeGreaterThan((searchBox?.y ?? 0) + (searchBox?.height ?? 0));
@@ -293,7 +299,7 @@ test.describe('phone, 390 × 844', () => {
 
 // How far the palette drawer has scrolled, in px.
 function drawerScroll(page: Page): Promise<number> {
-  return page.getByRole('region', { name: 'Palettes' }).evaluate((element) => element.scrollTop);
+  return paletteScroll(page).evaluate((element) => element.scrollTop);
 }
 
 // One finger swipes 300 px straight up from the middle of a row.
