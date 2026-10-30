@@ -23,3 +23,13 @@ test("v3's scaledegree block counts from 0 like its nth modal pitch, so it becom
     slots: { number: 1, octave: 4 },
   });
 });
+
+test("v3's everybeatdo is its 'on every note do', so it becomes our on-every-note", () => {
+  const project = convert([
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, 'everybeatdo', 0, 0, [0, 2, null]],
+    [2, ['text', { value: 'action' }], 0, 0, [1]],
+  ]);
+
+  expect(project.blocks.b1).toEqual({ name: 'music.on-every-note', slots: { action: 'action' } });
+});

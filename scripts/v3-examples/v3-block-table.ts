@@ -166,7 +166,8 @@ const RHYTHM_AND_PITCH_RULES: Record<string, BlockRule> = {
   setbpm3: { name: 'music.set-tempo', slots: ['bpm', 'beat-value'] },
   setmasterbpm2: { name: 'music.master-tempo', slots: ['bpm', 'beat-value'] },
   setbpm: { name: 'music.tempo-for', slots: ['bpm'], mouths: ['do'] },
-  everybeatdo: { name: 'music.on-every-beat', slots: ['action'] },
+  // v3 labels everybeatdo "on every note do": its action runs at each note (v3 MeterActions.onEveryNoteDo).
+  everybeatdo: { name: 'music.on-every-note', slots: ['action'] },
   everybeatdonew: { name: 'music.on-every-beat', slots: ['action'] },
   onbeatdo: { name: 'music.on-strong-beat', slots: ['beat', 'action'] },
   offbeatdo: { name: 'music.on-weak-beat', slots: ['action'] },
