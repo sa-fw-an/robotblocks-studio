@@ -7,7 +7,7 @@ import { wedgePath, wordPlace } from './wedge-path';
 const SIZE = 300;
 const MIDDLE = SIZE / 2;
 const STEP_RING = { inner: 82, outer: MIDDLE, center: MIDDLE };
-// v3 marks the step that is playing on a thin ring inside the steps.
+// The step that is playing is marked on a thin ring inside the steps.
 const PLAY_RING = { inner: 62, outer: 76, center: MIDDLE };
 const WORD_SIZE = 15;
 

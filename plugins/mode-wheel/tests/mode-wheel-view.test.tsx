@@ -81,7 +81,7 @@ test('"Every tool that writes blocks undoes in one step": Make blocks writes one
   expect(record.unsavedWork.at(-1)).toBe(false);
 });
 
-test('picking a named mode from v3’s list sets the wheel to it, and Undo takes it back', async () => {
+test('picking a named mode from the list sets the wheel to it, and Undo takes it back', async () => {
   await showModeWheel();
 
   fireEvent.change(screen.getByRole('combobox', { name: 'Load a mode' }), {
