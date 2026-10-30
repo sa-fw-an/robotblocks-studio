@@ -238,7 +238,7 @@ test.describe('laptop, 1280 × 800, still, the palette tree’s headings', () =>
   });
 });
 
-test.describe('laptop, 1280 × 800, right to left and the tree buttons', () => {
+test.describe('laptop, 1280 × 800, right to left and the tree button', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
   test('right to left, the edge to drag is on the bar’s left side, next to the workspace', async ({
@@ -252,7 +252,7 @@ test.describe('laptop, 1280 × 800, right to left and the tree buttons', () => {
     expect(Math.abs((edge?.x ?? 0) - (bar?.x ?? 0))).toBeLessThan(2);
   });
 
-  test('Expand all shows every palette’s blocks, and Collapse all leaves only the plugins', async ({
+  test('one tree button shows every palette’s blocks, then flips to leave only the plugins', async ({
     page,
   }) => {
     await openApp(page);
@@ -261,6 +261,7 @@ test.describe('laptop, 1280 × 800, right to left and the tree buttons', () => {
     await expect(
       paletteTree(page).getByRole('treeitem', { level: 2, expanded: false }),
     ).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Expand all' })).toHaveCount(0);
 
     await page.getByRole('button', { name: 'Collapse all' }).click();
     await expect(paletteTree(page).getByRole('treeitem', { level: 2 })).toHaveCount(0);
