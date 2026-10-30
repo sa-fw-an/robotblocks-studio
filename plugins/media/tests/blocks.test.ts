@@ -7,8 +7,15 @@ import showBlock from '../blocks/show';
 import speakBlock from '../blocks/speak';
 import stopSoundFileBlock from '../blocks/stop-sound-file';
 import { FakeFailure, PICTURE, SOUND, runBlock, startMedia } from './start-media';
+import type { StageSprite } from '../../stage/services';
 
-const TURTLE = { image: 'turtle.svg', at: { x: 30, y: 40 }, heading: 90, size: 40 };
+const TURTLE: StageSprite = {
+  image: 'turtle.svg',
+  at: { x: 30, y: 40 },
+  heading: 90,
+  size: 40,
+  layer: 'actor',
+};
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -109,7 +116,7 @@ test('avatar with something that is not a picture stops with a kind error', asyn
   );
 });
 
-test('show puts a picture at the turtle, facing its way, as its own sprite', async () => {
+test('show puts a picture at the turtle, facing its way, as its own sprite in the scene', async () => {
   const world = await preparedMedia();
 
   runBlock(showBlock, world.ctx, { size: 80, what: pictureOf(world) as never });
@@ -123,6 +130,7 @@ test('show puts a picture at the turtle, facing its way, as its own sprite', asy
         size: 80,
         at: TURTLE.at,
         heading: 90,
+        layer: 'scene',
       },
     },
   ]);

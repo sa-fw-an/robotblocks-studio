@@ -31,6 +31,7 @@ export function showTurtle(ctx: Pick<BlockCtx, 'service' | 'now'>, turtle: Turtl
     at: { x: turtle.x, y: turtle.y },
     heading: turtle.heading,
     size: TURTLE_SIZE,
+    layer: 'actor',
   });
 }
 

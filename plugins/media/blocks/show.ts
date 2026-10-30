@@ -15,7 +15,12 @@ function showPicture(ctx: BlockCtx, picture: string, size: number): void {
   const id = `media.${ctx.thread.home}.${String(shared.shownCount)}`;
   shared.shown[ctx.thread.home] = [...(shared.shown[ctx.thread.home] ?? []), id];
   const turtle = findTurtle(ctx);
-  ctx.service<StageService>('stage').showSprite(ctx.now(), id, { image: picture, size, ...turtle });
+  ctx.service<StageService>('stage').showSprite(ctx.now(), id, {
+    image: picture,
+    size,
+    layer: 'scene',
+    ...turtle,
+  });
 }
 
 // Fixed words for yes and no, as the engine reads them into text slots (04 §18).
