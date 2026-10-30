@@ -50,7 +50,7 @@ function ScalaFileInput({ label, read, refuse }: ScalaFileInputProps): ReactNode
   );
 }
 
-/** Load a .scl file into the custom temperament, or save the temperament shown as one (v3 `_importFile`, `_exportScl`). */
+/** Load a .scl file into the custom temperament, or save the temperament shown as one. */
 export function ScalaButtons({
   api,
   name,

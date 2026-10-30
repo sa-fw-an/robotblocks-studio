@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { EqualDivision } from './custom-ratios';
 
-// v3's equal edit allows at most this many divisions (temperament.js MAX_DIVISIONS).
+// The equal-division edit allows at most this many divisions.
 const MOST_DIVISIONS = 57;
 
 type NumberBoxProps = {
@@ -46,7 +46,7 @@ const BOXES = [
   { part: 'divisions', words: 'divisions', min: 1 },
 ] as const;
 
-/** v3's equal-division edit: from one step to another, or the whole octave when both are the same, in equal steps. */
+/** The equal-division edit: from one step to another, or the whole octave when both are the same, in equal steps. */
 export function EqualDivisionForm({ api, stepCount, divide }: EqualDivisionFormProps): ReactNode {
   const [division, setDivision] = useState<EqualDivision>({ from: 0, to: 0, divisions: stepCount });
   const maxOf = (part: keyof EqualDivision) => (part === 'divisions' ? MOST_DIVISIONS : stepCount);

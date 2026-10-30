@@ -1,7 +1,7 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import type { SoundService } from '../sound/services';
 
-// v3 plays each step on its electronic synth, a third of a second apart (temperament.js playAll).
+// Each step plays on the electronic synth, a third of a second apart.
 const NOTE_SECONDS = 0.3;
 const MILLISECONDS_PER_SECOND = 1000;
 const PREVIEW_INSTRUMENT = 'sound.electronic-synth';
@@ -19,7 +19,7 @@ export function playHertz(api: PluginApi, hz: number): void {
   });
 }
 
-/** The ratios Play all goes through: up every step, the octave, then back down, as v3 does. */
+/** The ratios Play all goes through: up every step, the octave, then back down. */
 export function playAllOrder(ratios: readonly number[], octaveRatio: number): number[] {
   return [...ratios, octaveRatio, ...ratios.toReversed()];
 }

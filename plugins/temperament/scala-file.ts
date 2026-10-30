@@ -1,5 +1,4 @@
-// Scala .scl files, the common file for tunings: rewritten from v3's utils/tuningformats.js parseSclFile
-// and widgets/temperament.js _exportScl. A file is only read as text; nothing in it ever runs.
+// Scala .scl files, the common file for tunings. A file is only read as text; nothing in it ever runs.
 import { writeRatio } from './custom-ratios';
 import type { ShownTemperament, TemperamentStep } from './temperament-steps';
 
@@ -10,7 +9,7 @@ export type ScalaTemperament = { description: string; ratios: string[]; octave: 
 export type ScalaProblem = { problem: string; params?: Record<string, string> };
 
 const CENTS_PER_OCTAVE = 1200;
-// v3 refuses a file with more pitches than this, so a broken file can't make a huge table.
+// A file with more pitches than this is refused, so a broken file can't make a huge table.
 const MOST_PITCHES = 500;
 const CENTS_DECIMALS = 6;
 
@@ -68,7 +67,7 @@ export function readScala(text: string): ScalaTemperament | ScalaProblem {
     .filter((line) => line.length > 0 && !isComment(line));
   const [first] = lines;
   if (first === undefined) return { problem: 'empty' };
-  // v3 reads a first line of only digits as the count, for a file with no description.
+  // A first line of only digits is the count, for a file with no description.
   const hasDescription = !/^\d+$/.test(first);
   const [countLine = '', ...pitchLines] = lines.slice(hasDescription ? 1 : 0);
   const count = Number(countLine);

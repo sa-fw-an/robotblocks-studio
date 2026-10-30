@@ -30,7 +30,7 @@ function blurOnEnter(event: KeyboardEvent<HTMLInputElement>): void {
   if (event.key === 'Enter') event.currentTarget.blur();
 }
 
-// The first step is the base pitch itself, 1/1, so it can't change (v3 locks it too).
+// The first step is the base pitch itself, 1/1, so it can't change.
 function RatioCell({ api, index, step, edit }: CellProps): ReactNode {
   return (
     <input
@@ -108,7 +108,7 @@ function StepRow(props: TableProps & { index: number; step: TemperamentStep }): 
   );
 }
 
-/** v3's temperament table: each step's ratio, cents, hertz, and how far it is from equal temperament. */
+/** The temperament table: each step's ratio, cents, hertz, and how far it is from equal temperament. */
 export function TemperamentTable(props: TableProps): ReactNode {
   const heads = ['step', 'ratio', 'cents', 'hertz', 'nearest'];
   return (

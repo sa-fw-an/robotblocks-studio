@@ -81,7 +81,7 @@ test('the 1/3 comma meantone shows the 19 steps music gives for it', async () =>
   expect(screen.getAllByRole('button', { name: /^Play step/ })).toHaveLength(19);
 });
 
-test("both of v3's meantones are in the temperament list, with custom", async () => {
+test('both the 1/3 and 1/4 comma meantones are in the temperament list, with custom', async () => {
   await showTemperament();
   const names = screen.getAllByRole<HTMLOptionElement>('option').map((option) => option.value);
 
