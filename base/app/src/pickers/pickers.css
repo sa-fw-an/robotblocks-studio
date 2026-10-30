@@ -27,6 +27,36 @@
   border-radius: var(--rbs-radius-panel) var(--rbs-radius-panel) 0 0;
 }
 
+/* The sheet's top row: the handle in the middle, the close button at the end. */
+.rbs-picker-sheet-top {
+  position: relative;
+  display: flex;
+  align-self: stretch;
+  justify-content: flex-end;
+}
+
+.rbs-picker-handle {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+}
+
+.rbs-picker-handle::after {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-start: calc(50% - 20px);
+  width: 40px;
+  height: 4px;
+  content: '';
+  background: var(--ui-border);
+  border-radius: 2px;
+}
+
+.rbs-picker-sheet-top .rbs-icon-button {
+  position: relative;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .rbs-picker-panel.is-sheet {
     transition: transform var(--rbs-motion-normal) var(--rbs-ease-out);

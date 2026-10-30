@@ -1,6 +1,7 @@
 {
   "pickers": {
     "ok": "Aceptar",
+    "close": "Cerrar",
     "typeValue": "Escribe un valor",
     "quickPicks": "Opciones rápidas",
     "choices": "Opciones",
