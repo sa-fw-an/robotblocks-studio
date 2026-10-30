@@ -33,6 +33,7 @@ import setPitchNumberOffsetBlock from './blocks/set-pitch-number-offset';
 import numberToPitchBlock from './blocks/number-to-pitch';
 import numberToOctaveBlock from './blocks/number-to-octave';
 import yToPitchBlock from './blocks/y-to-pitch';
+import showStaffBlock from './blocks/show-staff';
 import pitchToHertzBlock from './blocks/pitch-to-hertz';
 import deltaPitchBlock from './blocks/delta-pitch';
 import scalarDeltaPitchBlock from './blocks/scalar-delta-pitch';
@@ -153,6 +154,7 @@ export default definePlugin({
     numberToPitchBlock,
     numberToOctaveBlock,
     yToPitchBlock,
+    showStaffBlock,
     pitchToHertzBlock,
     deltaPitchBlock,
     scalarDeltaPitchBlock,

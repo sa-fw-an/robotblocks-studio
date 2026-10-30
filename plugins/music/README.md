@@ -24,6 +24,7 @@ Notes, rests, pitch, tempo, meter, key, instrument and volume. It keeps beats as
   - Volume: `accent`, `set-instrument-volume`, `set-pan`, values `volume`, `instrument-volume`.
 - **Blocks (Step 6, from v3's examples):**
   - Pitch: value `random-solfege` (v3's random between two solfège names; sol to re goes on into the next octave).
+  - Pitch: `show-staff` (v3's staff grids: treble, grand staff, mezzo-soprano, alto, tenor, bass).
 - **Slot types:** `music.pitch` (the pitch wheel: name, sharp or flat, octave) and `music.note-value` (the note wheel: 1/1 to 1/64, plain, dotted or triplet).
 - **Value type:** `music.pitch`, saved as `{ name, octave }`, like `{ name: 'sol', octave: 4 }`.
 - **Settings:** tempo, meter, key (v3's 18), mode (v3's 43, from major to the pentatonics), instrument, pitch names (solfège, letters or East Indian), A4 tuning, movable do, temperament, custom temperament (ratios like `1/1 9/8 5/4`).
@@ -54,10 +55,14 @@ A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count
 - **`backward` turns over only the blocks directly inside it.** A `repeat` inside runs its own blocks forwards.
 - **`note-seconds` is not changed by the rhythm Holders** (`skip-notes`, `neighbour`, dots and tuplets). It always plays once, for its seconds.
 
+## Staff grids
+
+`show-staff` draws one of v3's staff pictures behind the drawing, rebuilt as data the stage paints (`staff-grid.ts`): light guide lines, the five staff lines (ten for the grand staff), v3's clef shapes (`staff-clefs.ts`), each line and space's letter by the left edge and its height by the right edge, then the key signature of the thread's key when the block runs. C4 is at y 0 and each line or space is 12.5 higher, as `y-to-pitch` reads it. A seven-note scale is spelled with each letter once, so F♯ major shows E♯; the signs go in v3's order and at v3's heights for each clef. The grid keeps v3's black, grey and white in every theme, since it is part of the drawing. Like the stage's own grids, it is in the PNG export and left out of the SVG export.
+
 ## Needs
 
 - `sound`: plays every note at its exact time.
-- `stage` (optional): for staff grids, which come in Step 4.
+- `stage` (optional): `show-staff` shows its staff grid through the stage's `stage.grids` service. Without the stage, the block stops with an error.
 - Beat hooks start `logic.action` stacks by name, so they need the logic plugin's actions.
 
 ## Services it gives
