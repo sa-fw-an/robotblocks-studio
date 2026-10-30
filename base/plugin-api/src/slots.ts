@@ -8,7 +8,8 @@ import type { Value, ValueTypeName } from './values';
 /** What a block's run gets for each of the base's slot types (04 §5.2). */
 export type BaseSlotValues = {
   number: number;
-  fraction: Fraction;
+  // A plain number when no fraction equals it, like 2 to the power 1/12, so it keeps every digit (07 §6.2).
+  fraction: Fraction | number;
   text: string;
   'yes-no': boolean;
   dropdown: string;

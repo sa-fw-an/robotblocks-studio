@@ -1,4 +1,4 @@
-import { defineBlock, multiplyFractions } from '@rbs/plugin-api';
+import { defineBlock, multiplyFractions, nearestFraction } from '@rbs/plugin-api';
 import musicMemory from '../memory';
 import { waitNoteValue } from '../play-note';
 import { playerForBlock } from '../player';
@@ -15,6 +15,6 @@ export default defineBlock({
   *run(ctx, { beats }) {
     const player = playerForBlock(ctx);
     const { beatValue } = meterOf(player.settings, ctx.memory(musicMemory));
-    yield* waitNoteValue(player, multiplyFractions(beats, beatValue));
+    yield* waitNoteValue(player, multiplyFractions(nearestFraction(beats), beatValue));
   },
 });

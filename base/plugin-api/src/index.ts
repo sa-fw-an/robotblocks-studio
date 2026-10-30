@@ -42,12 +42,14 @@ export type { Change, EditStep, LinkPlace, Position } from './edit-steps';
 export {
   addFractions,
   divideFractions,
+  exactFraction,
   fractionFromNumber,
   fractionToNumber,
   fractionToText,
   isFraction,
   makeFraction,
   multiplyFractions,
+  nearestFraction,
   readFraction,
   subtractFractions,
 } from './fraction';
