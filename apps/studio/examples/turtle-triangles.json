@@ -14,25 +14,17 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b43w", "x": 173.5, "y": 253 },
     { "top": "b0", "x": 160, "y": 118 },
     { "top": "b14", "x": 160, "y": 404 },
-    { "top": "b48w", "x": 388.5, "y": 253 },
     { "top": "b17", "x": 375, "y": 118 },
     { "top": "b18", "x": 590, "y": 118 },
-    { "top": "b51w", "x": 818.5, "y": 253 },
     { "top": "b19", "x": 805, "y": 118 },
     { "top": "b54", "x": 480, "y": 404 }
   ],
   "blocks": {
     "b65": { "name": "turtle.pen-up", "next": "b66" },
-    "b66": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 0 } },
-    "b43w": {
-      "name": "logic.when-i-receive",
-      "slots": { "name": "event0" },
-      "inside": { "do": "b43d" }
-    },
-    "b43d": { "name": "logic.do", "slots": { "name": "action", "inputs": [] } },
+    "b66": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 0 }, "next": "b43" },
+    "b43": { "name": "logic.listen", "slots": { "event": "event0", "action": "action" } },
     "b0": { "name": "logic.start", "inside": { "do": "b65" } },
     "b69": { "name": "turtle.set-heading", "slots": { "degrees": 0 }, "next": "b33" },
     "b33": { "name": "turtle.pen-down", "next": "b41" },
@@ -49,13 +41,8 @@
     "b39": { "name": "turtle.forward", "slots": { "steps": 200 } },
     "b14": { "name": "logic.action", "slots": { "name": "Triangle" }, "inside": { "do": "b69" } },
     "b36": { "name": "turtle.pen-up", "next": "b23" },
-    "b23": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 100 } },
-    "b48w": {
-      "name": "logic.when-i-receive",
-      "slots": { "name": "event1" },
-      "inside": { "do": "b48d" }
-    },
-    "b48d": { "name": "logic.do", "slots": { "name": "action", "inputs": [] } },
+    "b23": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 100 }, "next": "b48" },
+    "b48": { "name": "logic.listen", "slots": { "event": "event1", "action": "action" } },
     "b17": { "name": "logic.start", "inside": { "do": "b36" } },
     "b57": { "name": "logic.set", "slots": { "name": "box", "value": 0 }, "next": "b35" },
     "b35": { "name": "turtle.pen-up", "next": "b20" },
@@ -63,13 +50,8 @@
     "b71": { "name": "logic.do", "slots": { "name": "action" } },
     "b18": { "name": "logic.start", "inside": { "do": "b57" } },
     "b34": { "name": "turtle.pen-up", "next": "b11" },
-    "b11": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 200 } },
-    "b51w": {
-      "name": "logic.when-i-receive",
-      "slots": { "name": "event2" },
-      "inside": { "do": "b51d" }
-    },
-    "b51d": { "name": "logic.do", "slots": { "name": "action", "inputs": [] } },
+    "b11": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 200 }, "next": "b51" },
+    "b51": { "name": "logic.listen", "slots": { "event": "event2", "action": "action" } },
     "b19": { "name": "logic.start", "inside": { "do": "b34" } },
     "b16": { "name": "logic.do", "slots": { "name": "Triangle" }, "next": "b46" },
     "b63": { "name": "logic.get", "slots": { "name": "box" } },

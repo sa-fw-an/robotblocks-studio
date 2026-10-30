@@ -54,7 +54,6 @@
   ],
   "stacks": [
     { "top": "b0", "x": 640, "y": 90 },
-    { "top": "b108w", "x": 804, "y": 258 },
     { "top": "b36", "x": 790, "y": 90 },
     { "top": "b45", "x": 940, "y": 90 },
     { "top": "b82", "x": 1690, "y": 90 },
@@ -63,8 +62,6 @@
     { "top": "b148", "x": 2140, "y": 90 },
     { "top": "b167", "x": 1090, "y": 90 },
     { "top": "b179", "x": 1240, "y": 90 },
-    { "top": "b137w", "x": 696, "y": 236 },
-    { "top": "b196w", "x": 696, "y": 299 },
     { "top": "b199", "x": 682, "y": 132 },
     { "top": "b205", "x": 832, "y": 132 },
     { "top": "b229", "x": 1390, "y": 90 },
@@ -100,13 +97,12 @@
       "collapsed": true
     },
     "b155": { "name": "turtle.pen-up", "next": "b97" },
-    "b97": { "name": "logic.set", "slots": { "name": "in play", "value": 0 }, "next": "b152" },
-    "b108w": {
-      "name": "logic.when-i-receive",
-      "slots": { "name": "launch" },
-      "inside": { "do": "b108d" }
+    "b97": { "name": "logic.set", "slots": { "name": "in play", "value": 0 }, "next": "b108" },
+    "b108": {
+      "name": "logic.listen",
+      "slots": { "event": "launch", "action": "launch" },
+      "next": "b152"
     },
-    "b108d": { "name": "logic.do", "slots": { "name": "launch", "inputs": [] } },
     "b152": { "name": "logic.do", "slots": { "name": "hide" }, "next": "b88" },
     "b90": { "name": "media.image", "slots": { "file": { "asset": "a2b59c7da233f" } } },
     "b88": {
@@ -257,22 +253,20 @@
     },
     "b128": { "name": "ensemble.name" },
     "b86": {
-      "name": "v3.listen",
-      "slots": { "arg1": { "block": "b128" }, "arg2": "wake up" },
+      "name": "logic.listen",
+      "slots": { "event": { "block": "b128" }, "action": "wake up" },
+      "next": "b137"
+    },
+    "b137": {
+      "name": "logic.listen",
+      "slots": { "event": "sleep", "action": "sleep" },
+      "next": "b196"
+    },
+    "b196": {
+      "name": "logic.listen",
+      "slots": { "event": "move", "action": "move" },
       "next": "b136"
     },
-    "b137w": {
-      "name": "logic.when-i-receive",
-      "slots": { "name": "sleep" },
-      "inside": { "do": "b137d" }
-    },
-    "b137d": { "name": "logic.do", "slots": { "name": "sleep", "inputs": [] } },
-    "b196w": {
-      "name": "logic.when-i-receive",
-      "slots": { "name": "move" },
-      "inside": { "do": "b196d" }
-    },
-    "b196d": { "name": "logic.do", "slots": { "name": "move", "inputs": [] } },
     "b136": { "name": "logic.do", "slots": { "name": "sleep" } },
     "b199": {
       "name": "logic.action",

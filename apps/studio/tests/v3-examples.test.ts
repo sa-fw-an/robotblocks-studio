@@ -14,10 +14,15 @@ const KNOWN_GAPS: Record<string, string[]> = {
 // Examples that play only when someone clicks a turtle, presses the mouse or types an answer; a headless run never does.
 const NEEDS_SOMEONE = new Set([
   '5-edo-using-ensemble-blocks.json',
+  'abacus-prototype.json',
   'drum-machine.json',
   'hyperscore-tonal.json',
+  'morse-code-rhythms.json',
+  'mouse-trap.json',
   'musical-dimensions.json',
+  'silly-canons.json',
   'tonality-square.json',
+  'typing-game.json',
   'virtual-whiteboard.json',
 ]);
 const PLACEHOLDER_PREFIX = 'v3.';
@@ -79,14 +84,58 @@ function actionsCalledBy(block: ProjectBlock, actionTops: Map<string, string>): 
   return called === undefined ? [] : [called];
 }
 
-// The blocks Play reaches: each start stack, and the actions they call.
+const BROADCASTS = ['logic.broadcast', 'logic.broadcast-and-wait'];
+
+// The 'when I receive' stacks a broadcast starts: those of its name, or all when its name is worked out while running.
+function receiversOf(block: ProjectBlock, receiverTops: Map<string, string[]>): string[] {
+  if (!BROADCASTS.includes(block.name)) return [];
+  const name = block.slots?.name;
+  if (typeof name === 'object' && name !== null) return [...receiverTops.values()].flat();
+  return receiverTops.get(String(name)) ?? [];
+}
+
+// The names the project broadcasts, with '' for a name worked out while running.
+function broadcastNames(blocks: Record<string, ProjectBlock>): Set<string> {
+  const names = Object.values(blocks)
+    .filter((block) => BROADCASTS.includes(block.name))
+    .map((block) => (typeof block.slots?.name === 'string' ? block.slots.name : ''));
+  return new Set(names);
+}
+
+// The action a listen runs, when the project broadcasts its event, or any name.
+function listenedActions(
+  block: ProjectBlock,
+  actionTops: Map<string, string>,
+  broadcasts: Set<string>,
+): string[] {
+  if (block.name !== 'logic.listen') return [];
+  const event = block.slots?.event;
+  const isHeard = broadcasts.has('') || typeof event !== 'string' || broadcasts.has(event);
+  const action = actionTops.get(String(block.slots?.action));
+  return isHeard && action !== undefined ? [action] : [];
+}
+
+function topsByName(
+  blocks: Record<string, ProjectBlock>,
+  startName: string,
+): Map<string, string[]> {
+  const tops = new Map<string, string[]>();
+  for (const [id, block] of Object.entries(blocks)) {
+    if (block.name !== startName) continue;
+    const name = String(block.slots?.name);
+    tops.set(name, [...(tops.get(name) ?? []), id]);
+  }
+  return tops;
+}
+
+// The blocks Play reaches: each start stack, the actions they call, and what their broadcasts start.
 function namesPlayReaches(fileText: string): Set<string> {
   // A checked boundary: the converter wrote this file in this shape.
   const blocks = (JSON.parse(fileText) as { blocks: Record<string, ProjectBlock> }).blocks;
   const actionTops = new Map<string, string>();
-  for (const [id, block] of Object.entries(blocks)) {
-    if (block.name === 'logic.action') actionTops.set(String(block.slots?.name), id);
-  }
+  for (const [name, ids] of topsByName(blocks, 'logic.action')) actionTops.set(name, ids[0] ?? '');
+  const receiverTops = topsByName(blocks, 'logic.when-i-receive');
+  const broadcasts = broadcastNames(blocks);
   const waiting = Object.keys(blocks).filter((id) => blocks[id]?.name === 'logic.start');
   const seen = new Set<string>();
   for (let id = waiting.pop(); id !== undefined; id = waiting.pop()) {
@@ -95,7 +144,8 @@ function namesPlayReaches(fileText: string): Set<string> {
     seen.add(id);
     const below = block.next === undefined ? [] : [block.next];
     waiting.push(...Object.values(block.inside ?? {}), ...pluggedIds(block), ...below);
-    waiting.push(...actionsCalledBy(block, actionTops));
+    waiting.push(...actionsCalledBy(block, actionTops), ...receiversOf(block, receiverTops));
+    waiting.push(...listenedActions(block, actionTops, broadcasts));
   }
   return new Set([...seen].map((id) => blocks[id]?.name ?? ''));
 }

@@ -21,7 +21,6 @@
     { "top": "b17", "x": 780, "y": 90 },
     { "top": "b22", "x": 930, "y": 90 },
     { "top": "b106", "x": 1080, "y": 90 },
-    { "top": "b152w", "x": 644, "y": 226 },
     { "top": "b144", "x": 630, "y": 90 },
     { "top": "b145", "x": 1230, "y": 90 }
   ],
@@ -160,13 +159,8 @@
       "inside": { "do": "b49" }
     },
     "b184": { "name": "turtle.pen-up", "next": "b177" },
-    "b177": { "name": "turtle.set-xy", "slots": { "x": 50, "y": 0 } },
-    "b152w": {
-      "name": "logic.when-i-receive",
-      "slots": { "name": "event" },
-      "inside": { "do": "b152d" }
-    },
-    "b152d": { "name": "logic.do", "slots": { "name": "action", "inputs": [] } },
+    "b177": { "name": "turtle.set-xy", "slots": { "x": 50, "y": 0 }, "next": "b152" },
+    "b152": { "name": "logic.listen", "slots": { "event": "event", "action": "action" } },
     "b144": { "name": "logic.start", "inside": { "do": "b184" } },
     "b162": { "name": "logic.get", "slots": { "name": "Over?" } },
     "b160": { "name": "logic.equal", "slots": { "left": { "block": "b162" }, "right": 0 } },
