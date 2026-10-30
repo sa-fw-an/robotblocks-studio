@@ -8,6 +8,16 @@ export const PHONES = [
   { name: 'Android-size', width: 360, height: 800 },
 ];
 
+/** The dialogs Settings › Project opens that fill a phone's screen (09 §4), by action and title. */
+export const PROJECT_DIALOGS = [
+  { action: 'Examples…', title: 'Examples' },
+  { action: 'Export…', title: 'Export' },
+  { action: 'Tools…', title: 'Tools' },
+  { action: 'Save as preset…', title: 'Save as preset' },
+  { action: 'Open preset…', title: 'Open preset' },
+  { action: 'Keyboard shortcuts', title: 'Keyboard shortcuts' },
+];
+
 /** The phone's one bottom bar (09 §4). */
 export function bottomBar(page: Page): Locator {
   return page.getByRole('navigation', { name: 'Views' });
@@ -137,6 +147,21 @@ export async function roundedBox(
     width: Math.round(box.width),
     height: Math.round(box.height),
   };
+}
+
+/** Every dialog on screen that scrolls sideways or sticks out of the screen, by its name. */
+export function dialogsThatDontFit(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const dialogs = document.querySelectorAll<HTMLElement>('[role="dialog"]');
+    return [...dialogs]
+      .filter((dialog) => dialog.checkVisibility({ visibilityProperty: true }))
+      .filter((dialog) => {
+        const box = dialog.getBoundingClientRect();
+        const isOutside = Math.round(box.left) < 0 || Math.round(box.right) > innerWidth;
+        return isOutside || dialog.scrollWidth > dialog.clientWidth;
+      })
+      .map((dialog) => dialog.getAttribute('aria-label') ?? dialog.className);
+  });
 }
 
 /** How far the page scrolls sideways; 0 means nothing sticks out. */

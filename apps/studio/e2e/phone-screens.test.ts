@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import {
   PHONES,
+  PROJECT_DIALOGS,
   bottomBar,
   controlsOffScreen,
   overlappingToolbarParts,
@@ -21,15 +22,6 @@ const SHORT_BAR_MOST_PX = 46;
 const DIALOG_GUTTER_PX = 16;
 // The toolbar's title keeps this gap from the screen's edge.
 const EDGE_GAP_PX = 8;
-// The dialogs Settings › Project opens; each fills a phone's screen (09 §4).
-const PROJECT_DIALOGS = [
-  { action: 'Examples…', title: 'Examples' },
-  { action: 'Export…', title: 'Export' },
-  { action: 'Tools…', title: 'Tools' },
-  { action: 'Save as preset…', title: 'Save as preset' },
-  { action: 'Open preset…', title: 'Open preset' },
-  { action: 'Keyboard shortcuts', title: 'Keyboard shortcuts' },
-];
 
 // The Studio preset has every plugin, so every toolbar button and Settings section shows.
 async function openStudio(page: Page): Promise<void> {
