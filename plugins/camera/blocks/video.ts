@@ -7,7 +7,7 @@ export default defineBlock({
   palette: 'camera',
   shape: 'value',
   gives: 'media.picture',
-  // v3's video block shows live video; ours gives a new picture each time, so `show` in a loop plays it.
+  // A new picture each time it runs, so `show` in a loop plays it.
   run(ctx): MediaPicture {
     return { picture: ctx.service<Camera>('camera').snapshot() };
   },
