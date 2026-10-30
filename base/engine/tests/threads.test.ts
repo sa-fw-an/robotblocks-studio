@@ -1,4 +1,4 @@
-import type { ProjectBlock } from '@rbs/plugin-api';
+import type { ProjectBlock, ThreadStartCtx } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { runHeadless } from '../src/index';
 import type { RunMessage } from '../src/index';
@@ -271,4 +271,28 @@ test('a stack restarting itself still gets the loop guard wait, so time moves on
   const result = await runHeadless(makeRunParts(selfStarting), { seed: 1, maxTime: 0.02 });
 
   expect(result.endReason).toBe('timeLimit');
+});
+
+test('the threadStarted hook runs once for each thread, with its info and start time', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'a1' } },
+      a1: { name: 'test.wait', slots: { seconds: 1 }, next: 'a2' },
+      a2: { name: 'test.signal', slots: { name: 'go' } },
+      r1: { name: 'test.receive', slots: { name: 'go' }, inside: { do: 'r2' } },
+      r2: { name: 'test.say', slots: { words: 'got it' } },
+    },
+    ['s1', 'r1'],
+  );
+  const started: unknown[] = [];
+  const threadStarted = (_api: unknown, ctx: ThreadStartCtx) => {
+    started.push({ ...ctx.thread, at: ctx.now() });
+  };
+  const watcher = { name: 'watcher', contents: { run: { threadStarted } } };
+  await runHeadless(makeRunParts(project, [watcher]), { seed: 1 });
+
+  expect(started).toEqual([
+    { id: 1, name: '', stack: 's1', home: 's1', at: 0 },
+    { id: 2, name: 'go', stack: 'r1', home: 'r1', at: 1 },
+  ]);
 });
