@@ -1,7 +1,7 @@
 import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type { EditStep, PlainValue, PluginContents, Project } from '@rbs/plugin-api';
+import type { EditStep, PlainValue, PluginContents, ProgramApi, Project } from '@rbs/plugin-api';
 import type { HitBooking, NoteBooking, SoundService } from '../../sound/services';
 import contents from '../main';
 import info from '../plugin';
@@ -73,7 +73,16 @@ const TURTLE = standIn('turtle', {
   },
 });
 
-/** Starts the Phrase Maker with stand-ins for its needs, a project that only changes by `apply`, and a fake sound. */
+// It shows whatever project the test put in `shown`, and only records the edit steps it is given.
+function makeFakeProgram(shown: { project: Project }, record: Asked): ProgramApi {
+  return {
+    read: () => shown.project,
+    apply: (step) => record.applied.push(step),
+    findSlotValues: notInThisFake,
+  };
+}
+
+/** Starts the Phrase Maker with stand-ins for its needs and a fake sound. A test swaps `shown.project` to act out an undo. */
 export async function startPhraseMaker(
   project: Project = makeProject(),
   hasDrums = true,
@@ -84,11 +93,8 @@ export async function startPhraseMaker(
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.announce = (words) => record.announced.push(words);
-  base.program = {
-    read: () => project,
-    apply: (step) => record.applied.push(step),
-    findSlotValues: notInThisFake,
-  };
+  const shown = { project };
+  base.program = makeFakeProgram(shown, record);
   const sound = makeFakeSound(record, hasDrums);
   const kernel = await startPlugins({
     catalog: [
@@ -112,5 +118,5 @@ export async function startPhraseMaker(
       throw error;
     },
   });
-  return { kernel, api: kernel.apiFor(info.name), record };
+  return { kernel, api: kernel.apiFor(info.name), record, shown };
 }
