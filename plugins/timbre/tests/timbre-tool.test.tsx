@@ -86,6 +86,48 @@ test('after an undo the tool shows the project as it is again', async () => {
   );
 });
 
+test("picking an effect adds its block to the timbre, with v3's starting numbers", async () => {
+  const { steps } = await showTool(timbreProject('bell'));
+
+  fireEvent.click(screen.getByRole('radio', { name: 'timbre.tool.effectKinds.chorus' }));
+
+  expect(steps).toHaveLength(1);
+  expect(steps[0]?.changes[0]).toMatchObject({
+    kind: 'addBlock',
+    block: { name: 'music.chorus', slots: { rate: 2, delay: 4, depth: 70 } },
+  });
+});
+
+test("an effect slider saves into the effect block and plays the preview with the timbre's effects", async () => {
+  const tremolo = { name: 'music.tremolo', slots: { rate: 10, depth: 50 } };
+  const { steps, calls } = await showTool(timbreProject('bell', [tremolo]));
+  const depth = screen.getByRole('slider', { name: 'timbre.tool.effectSettings.depth' });
+
+  fireEvent.change(depth, { target: { value: '80' } });
+  fireEvent.pointerUp(depth);
+
+  expect(steps[0]?.changes).toEqual([
+    { kind: 'setSlot', id: 'in1', slot: 'depth', before: 50, after: 80 },
+  ]);
+  expect(calls.previews).toEqual([expect.objectContaining({ instrument: 'timbre.bell' })]);
+  const [, source] = calls.registered.at(-1) ?? [];
+  expect(source).toMatchObject({
+    design: { effects: [{ kind: 'tremolo', rateHz: 10, depth: 50 }] },
+  });
+});
+
+test('the vibrato rate is a note value, saved as text like the vibrato block keeps it', async () => {
+  const { steps } = await showTool(timbreProject('bell', [{ name: 'music.vibrato' }]));
+
+  const rate = screen.getByRole('combobox', { name: 'timbre.tool.effectSettings.rate' });
+  fireEvent.change(rate, { target: { value: '1/8' } });
+
+  expect(steps[0]?.changes.at(-1)).toMatchObject({
+    kind: 'addBlock',
+    block: { name: 'music.vibrato', slots: { intensity: 5, rate: '1/8' } },
+  });
+});
+
 test('in a project with no timbre block, the tool offers to add one', async () => {
   const project = { ...timbreProject('bell'), stacks: [], blocks: {} };
   const { steps } = await showTool(project);

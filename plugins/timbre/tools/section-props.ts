@@ -6,6 +6,8 @@ import type { ChainLink } from '../mouth-chain';
 export type SectionProps = {
   api: PluginApi;
   top: BlockId;
+  // The instrument's full name, like `timbre.bell`, for the preview.
+  instrument: string;
   links: ChainLink[];
   design: SynthDesign;
   // Makes one edit step from the project as it is at that moment, and applies it.
