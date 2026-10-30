@@ -296,7 +296,7 @@
           "action": "تشغيل أو إيقاف"
         },
         "play": {
-          "keys": "Ctrl/Cmd Enter",
+          "keys": "Ctrl/Cmd+Enter",
           "action": "تشغيل"
         },
         "escape": {
@@ -304,18 +304,18 @@
           "action": "إغلاق المفتوح، أو الإيقاف"
         },
         "undo": {
-          "keys": "Ctrl/Cmd Z",
+          "keys": "Ctrl/Cmd+Z",
           "action": "تراجع"
         },
         "redo": {
-          "keys": "Ctrl/Cmd Shift Z, Ctrl Y",
+          "keys": "Ctrl/Cmd+Shift+Z, Ctrl+Y",
           "action": "إعادة"
         },
         "spaces": {
-          "keys": "F6, Shift F6",
+          "keys": "F6, Shift+F6",
           "action": "الانتقال إلى الجزء التالي أو السابق من النافذة"
         },
-        "paletteBar": { "keys": "Ctrl/Cmd B", "action": "إخفاء اللوحات أو إظهارها" },
+        "paletteBar": { "keys": "Ctrl/Cmd+B", "action": "إخفاء اللوحات أو إظهارها" },
         "help": {
           "keys": "?",
           "action": "مساعدة الكتلة المحددة"
@@ -337,7 +337,7 @@
           "action": "أول أو آخر كتلة في الكومة"
         },
         "stacks": {
-          "keys": "Ctrl/Cmd ↓, Ctrl/Cmd ↑",
+          "keys": "Ctrl/Cmd+↓, Ctrl/Cmd+↑",
           "action": "الكومة التالية أو السابقة"
         },
         "enter": {
@@ -355,7 +355,7 @@
         "collapse": { "keys": "C", "action": "اطوِ الكتلة أو وسّعها" },
         "pullOut": { "keys": "U", "action": "أخرج قيمة الخانة ككتلة" },
         "menu": {
-          "keys": "Shift F10, مفتاح القائمة",
+          "keys": "Shift+F10, مفتاح القائمة",
           "action": "قائمة الكتلة"
         },
         "palettes": {
@@ -367,19 +367,19 @@
           "action": "البحث في اللوحات"
         },
         "pan": {
-          "keys": "Alt + الأسهم",
+          "keys": "Alt+الأسهم",
           "action": "تحريك العرض"
         },
         "clipboard": {
-          "keys": "Ctrl/Cmd C, X, V, D",
+          "keys": "Ctrl/Cmd+C, X, V, D",
           "action": "نسخ، قص، لصق، تكرار"
         },
         "zoom": {
-          "keys": "Ctrl/Cmd Alt +, −, 0",
+          "keys": "Ctrl/Cmd+Alt++, −, 0",
           "action": "تكبير، تصغير، العودة إلى 100%"
         },
         "fitAll": {
-          "keys": "Shift 1",
+          "keys": "Shift+1",
           "action": "إظهار كل الكتل (الرئيسية)"
         },
         "chooseSpot": {
