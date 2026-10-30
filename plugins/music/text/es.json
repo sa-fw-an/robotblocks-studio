@@ -55,7 +55,8 @@
     "notInstrument": "'{value}' no es un instrumento.",
     "noAction": "No hay ninguna acción llamada '{name}'.",
     "notTemperament": "'{value}' no es un temperamento que este bloque pueda usar. Uno personalizado necesita razones como 1/1 9/8 5/4 en el ajuste de temperamento personalizado.",
-    "notChoice": "'{value}' no es una de las opciones de este bloque."
+    "notChoice": "'{value}' no es una de las opciones de este bloque.",
+    "needsStage": "Este bloque necesita el complemento Escenario. Actívalo en Ajustes."
   },
   "settings": {
     "tempo": {
@@ -716,6 +717,21 @@
       "y": "y"
     },
     "help": "La altura del pentagrama a esta altura del escenario: C4 en 0, una nota más arriba cada 12.5."
+  },
+  "show-staff": {
+    "label": "mostrar pentagrama",
+    "slots": {
+      "staff": "pentagrama"
+    },
+    "help": "Muestra un pentagrama detrás del dibujo, con su clave, la armadura de la tonalidad actual y el nombre y la altura de cada línea y espacio. C4 está en y 0, y cada paso hacia arriba suma 12.5.",
+    "options": {
+      "treble": "sol",
+      "grand": "gran pentagrama",
+      "mezzo-soprano": "mezzosoprano",
+      "alto": "contralto",
+      "tenor": "tenor",
+      "bass": "fa"
+    }
   },
   "pitch-to-hertz": {
     "label": "altura a hercios",

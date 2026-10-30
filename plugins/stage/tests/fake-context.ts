@@ -42,5 +42,7 @@ export function makeFakeContext(): FakeContext {
     lineJoin: 'miter',
     globalAlpha: 1,
     font: '',
+    textAlign: 'start',
+    direction: 'inherit',
   };
 }

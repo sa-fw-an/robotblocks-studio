@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "id": "p_grand_staff",
+  "title": "Grand staff",
+  "created": "2026-10-30T00:00:00Z",
+  "modified": "2026-10-30T00:00:00Z",
+  "app": "0.1.0",
+  "plugins": [
+    {
+      "name": "logic",
+      "version": 1
+    },
+    {
+      "name": "stage",
+      "version": 1
+    },
+    {
+      "name": "sound",
+      "version": 1
+    },
+    {
+      "name": "music",
+      "version": 2
+    }
+  ],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    {
+      "top": "s0",
+      "x": 20,
+      "y": 20
+    }
+  ],
+  "blocks": {
+    "s0": {
+      "name": "logic.start",
+      "slots": {},
+      "inside": {
+        "do": "k0"
+      }
+    },
+    "k0": {
+      "name": "music.set-key",
+      "slots": {
+        "key": "G",
+        "mode": "major"
+      },
+      "next": "g0"
+    },
+    "g0": {
+      "name": "music.show-staff",
+      "slots": {
+        "staff": "grand"
+      }
+    }
+  }
+}

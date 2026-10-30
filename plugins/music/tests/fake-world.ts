@@ -29,6 +29,8 @@ type FakeSetup = {
   mouths?: MouthRun[];
   settings?: Record<string, PlainValue>;
   stacks?: Record<string, FoundStack[]>;
+  // Services other than sound, by name, like `stage.grids`.
+  services?: Record<string, object>;
 };
 
 /** A fake sound service that writes down every booking, so tests make no sound (12 §11). */
@@ -175,8 +177,8 @@ export function makeFakeWorld(setup: FakeSetup = {}): FakeWorld {
     listThreads: () => [],
     setting: <Setting extends SettingDefinition>(setting: Setting) =>
       (setup.settings?.[setting.name] ?? setting.default) as Setting['default'],
-    // Music asks only for the sound service.
-    service: () => record.sound as never,
+    // Music asks for the sound service; a test hands in any other it needs, else it is off.
+    service: (name) => (name === 'sound' ? record.sound : setup.services?.[name]) as never,
     ...partsMusicNeverUses(),
   };
   return Object.assign(record, { ctx });

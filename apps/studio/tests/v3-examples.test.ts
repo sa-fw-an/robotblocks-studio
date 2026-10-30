@@ -18,6 +18,7 @@ const NEEDS_SOMEONE = new Set([
   'hyperscore-tonal.json',
   'musical-dimensions.json',
   'tonality-square.json',
+  'virtual-whiteboard.json',
 ]);
 const PLACEHOLDER_PREFIX = 'v3.';
 // The biggest examples, like Animated circles, take about 11 s on a quiet computer and several times that

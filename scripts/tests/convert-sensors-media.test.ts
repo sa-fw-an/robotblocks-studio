@@ -158,6 +158,24 @@ test('v3’s Cartesian/Polar grid becomes both grids at once', () => {
   });
 });
 
+test.each([
+  ['treble', 'treble'],
+  ['grand staff', 'grand'],
+  ['mezzo-soprano', 'mezzo-soprano'],
+  ['alto', 'alto'],
+  ['tenor', 'tenor'],
+  ['bass', 'bass'],
+])('printing v3’s %s grid shows music’s %s staff', (v3Name, staff) => {
+  const { project, unsupported } = convert([
+    NAMED_START,
+    [1, 'print', 0, 0, [0, 2, null]],
+    [2, ['grid', { value: v3Name }], 0, 0, [1]],
+  ]);
+
+  expect(project.blocks.b1).toEqual({ name: 'music.show-staff', slots: { staff } });
+  expect(unsupported.size).toBe(0);
+});
+
 test('v3’s note in milliseconds becomes a note in seconds', () => {
   const { project } = convert([
     NAMED_START,
