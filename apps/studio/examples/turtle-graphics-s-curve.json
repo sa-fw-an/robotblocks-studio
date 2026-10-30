@@ -13,7 +13,7 @@
   "settings": {},
   "pluginData": {},
   "assets": [],
-  "stacks": [{ "top": "b0", "x": 411, "y": 221 }],
+  "stacks": [{ "top": "b0", "x": 40, "y": 40 }],
   "blocks": {
     "b1": { "name": "turtle.arc", "slots": { "angle": 180, "radius": 100 }, "next": "b4" },
     "b4": { "name": "turtle.arc", "slots": { "angle": -180, "radius": 100 } },

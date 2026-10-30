@@ -14,9 +14,9 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b0", "x": 160, "y": 118 },
-    { "top": "b1", "x": 353, "y": 118 },
-    { "top": "b34", "x": 736, "y": 118 }
+    { "top": "b0", "x": 40, "y": 40 },
+    { "top": "b1", "x": 40, "y": 180 },
+    { "top": "b34", "x": 274, "y": 40 }
   ],
   "blocks": {
     "b221": { "name": "logic.do", "slots": { "name": "stocks" } },

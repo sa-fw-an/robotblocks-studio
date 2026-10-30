@@ -13,7 +13,7 @@
   "settings": {},
   "pluginData": {},
   "assets": [],
-  "stacks": [{ "top": "b0", "x": 377, "y": 156 }],
+  "stacks": [{ "top": "b0", "x": 40, "y": 40 }],
   "blocks": {
     "b9": { "name": "turtle.set-pen-size", "slots": { "size": 25 }, "next": "b7" },
     "b7": { "name": "turtle.set-hue", "slots": { "hue": 0 }, "next": "b1" },

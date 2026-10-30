@@ -14,8 +14,8 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b0", "x": 840, "y": 240 },
-    { "top": "b7", "x": 300, "y": 240 }
+    { "top": "b0", "x": 40, "y": 40 },
+    { "top": "b7", "x": 40, "y": 329 }
   ],
   "blocks": {
     "b13": { "name": "turtle.set-hue", "slots": { "hue": 70 }, "next": "b15" },

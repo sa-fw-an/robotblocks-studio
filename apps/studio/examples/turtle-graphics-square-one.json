@@ -14,8 +14,8 @@
   "pluginData": {},
   "assets": [],
   "stacks": [
-    { "top": "b0", "x": 920, "y": 240 },
-    { "top": "b7", "x": 400, "y": 240 }
+    { "top": "b0", "x": 40, "y": 40 },
+    { "top": "b7", "x": 40, "y": 180 }
   ],
   "blocks": {
     "b9": { "name": "logic.do", "slots": { "name": "action" } },

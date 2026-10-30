@@ -17,7 +17,7 @@
   "settings": {},
   "pluginData": {},
   "assets": [],
-  "stacks": [{ "top": "b0", "x": 257, "y": -289 }],
+  "stacks": [{ "top": "b0", "x": 40, "y": 40 }],
   "blocks": {
     "b24": { "name": "turtle.pen-up", "next": "b15" },
     "b15": { "name": "music.show-staff", "slots": { "staff": "grand" }, "next": "b27" },

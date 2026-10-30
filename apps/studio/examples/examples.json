@@ -30,11 +30,6 @@
     "unsupported": []
   },
   {
-    "file": "all-you-need-is-love-example.json",
-    "title": "All You Need is Love example",
-    "unsupported": []
-  },
-  {
     "file": "andantino-giuliani-op50-no1-scalar-interval.json",
     "title": "Andantino Giuliani Op50 No1 scalar interval",
     "unsupported": []
@@ -170,11 +165,6 @@
     "unsupported": []
   },
   {
-    "file": "frere-jacques-first-form-discovery.json",
-    "title": "Frere Jacques first form discovery",
-    "unsupported": []
-  },
-  {
     "file": "frere-jacques-with-events.json",
     "title": "Frere Jacques with events",
     "unsupported": []
@@ -237,11 +227,6 @@
   {
     "file": "hot-cross-buns.json",
     "title": "Hot Cross Buns",
-    "unsupported": []
-  },
-  {
-    "file": "hot-cross-buns-first-form-discovery-start.json",
-    "title": "Hot Cross Buns First Form Discovery START",
     "unsupported": []
   },
   {
@@ -530,11 +515,6 @@
     "unsupported": []
   },
   {
-    "file": "turtle-a.json",
-    "title": "Turtle A",
-    "unsupported": []
-  },
-  {
     "file": "turtle-actions-and-args.json",
     "title": "Turtle Actions and args",
     "unsupported": []
@@ -545,68 +525,8 @@
     "unsupported": []
   },
   {
-    "file": "turtle-card-01.json",
-    "title": "Turtle Card 01",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-02.json",
-    "title": "Turtle Card 02",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-03.json",
-    "title": "Turtle Card 03",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-04.json",
-    "title": "Turtle Card 04",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-05.json",
-    "title": "Turtle Card 05",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-06.json",
-    "title": "Turtle Card 06",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-07.json",
-    "title": "Turtle Card 07",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-08.json",
-    "title": "Turtle Card 08",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-09.json",
-    "title": "Turtle Card 09",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-10.json",
-    "title": "Turtle Card 10",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-11.json",
-    "title": "Turtle Card 11",
-    "unsupported": []
-  },
-  {
     "file": "turtle-card-12.json",
     "title": "Turtle Card 12",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-13.json",
-    "title": "Turtle Card 13",
     "unsupported": []
   },
   {
@@ -615,28 +535,8 @@
     "unsupported": []
   },
   {
-    "file": "turtle-card-15.json",
-    "title": "Turtle Card 15",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-16.json",
-    "title": "Turtle Card 16",
-    "unsupported": []
-  },
-  {
     "file": "turtle-card-17.json",
     "title": "Turtle Card 17",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-18.json",
-    "title": "Turtle Card 18",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-19.json",
-    "title": "Turtle Card 19",
     "unsupported": []
   },
   {
@@ -650,28 +550,8 @@
     "unsupported": []
   },
   {
-    "file": "turtle-card-22.json",
-    "title": "Turtle Card 22",
-    "unsupported": []
-  },
-  {
     "file": "turtle-card-23.json",
     "title": "Turtle Card 23",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-24.json",
-    "title": "Turtle Card 24",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-25.json",
-    "title": "Turtle Card 25",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-26.json",
-    "title": "Turtle Card 26",
     "unsupported": []
   },
   {
@@ -680,38 +560,8 @@
     "unsupported": []
   },
   {
-    "file": "turtle-card-28.json",
-    "title": "Turtle Card 28",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-29.json",
-    "title": "Turtle Card 29",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-30.json",
-    "title": "Turtle Card 30",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-31.json",
-    "title": "Turtle Card 31",
-    "unsupported": []
-  },
-  {
     "file": "turtle-card-32.json",
     "title": "Turtle Card 32",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-33.json",
-    "title": "Turtle Card 33",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-card-34.json",
-    "title": "Turtle Card 34",
     "unsupported": []
   },
   {
@@ -740,83 +590,8 @@
     "unsupported": []
   },
   {
-    "file": "turtle-confusion-01.json",
-    "title": "Turtle Confusion 01",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-02.json",
-    "title": "Turtle Confusion 02",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-03.json",
-    "title": "Turtle Confusion 03",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-04.json",
-    "title": "Turtle Confusion 04",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-05.json",
-    "title": "Turtle Confusion 05",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-06.json",
-    "title": "Turtle Confusion 06",
-    "unsupported": []
-  },
-  {
     "file": "turtle-confusion-07.json",
     "title": "Turtle Confusion 07",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-08.json",
-    "title": "Turtle Confusion 08",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-09.json",
-    "title": "Turtle Confusion 09",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-10.json",
-    "title": "Turtle Confusion 10",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-11.json",
-    "title": "Turtle Confusion 11",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-12.json",
-    "title": "Turtle Confusion 12",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-13.json",
-    "title": "Turtle Confusion 13",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-14.json",
-    "title": "Turtle Confusion 14",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-15.json",
-    "title": "Turtle Confusion 15",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-16.json",
-    "title": "Turtle Confusion 16",
     "unsupported": []
   },
   {
@@ -825,28 +600,8 @@
     "unsupported": []
   },
   {
-    "file": "turtle-confusion-18.json",
-    "title": "Turtle Confusion 18",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-19.json",
-    "title": "Turtle Confusion 19",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-20.json",
-    "title": "Turtle Confusion 20",
-    "unsupported": []
-  },
-  {
     "file": "turtle-confusion-21.json",
     "title": "Turtle Confusion 21",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-22.json",
-    "title": "Turtle Confusion 22",
     "unsupported": []
   },
   {
@@ -855,88 +610,8 @@
     "unsupported": []
   },
   {
-    "file": "turtle-confusion-24.json",
-    "title": "Turtle Confusion 24",
-    "unsupported": []
-  },
-  {
     "file": "turtle-confusion-25.json",
     "title": "Turtle Confusion 25",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-26.json",
-    "title": "Turtle Confusion 26",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-27.json",
-    "title": "Turtle Confusion 27",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-28.json",
-    "title": "Turtle Confusion 28",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-29.json",
-    "title": "Turtle Confusion 29",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-30.json",
-    "title": "Turtle Confusion 30",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-31.json",
-    "title": "Turtle Confusion 31",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-32.json",
-    "title": "Turtle Confusion 32",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-33.json",
-    "title": "Turtle Confusion 33",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-34.json",
-    "title": "Turtle Confusion 34",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-35.json",
-    "title": "Turtle Confusion 35",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-36.json",
-    "title": "Turtle Confusion 36",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-37.json",
-    "title": "Turtle Confusion 37",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-38.json",
-    "title": "Turtle Confusion 38",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-39.json",
-    "title": "Turtle Confusion 39",
-    "unsupported": []
-  },
-  {
-    "file": "turtle-confusion-40.json",
-    "title": "Turtle Confusion 40",
     "unsupported": []
   },
   {
