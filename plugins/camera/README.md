@@ -1,6 +1,6 @@
 # camera plugin
 
-Blocks that take pictures from the camera, for the media plugin's `show` and avatar blocks. Copied from v3's `camera`, `video` and `stop media` blocks (`js/blocks/MediaBlocks.js`). Video stays on this device: the camera's picture never leaves the page. A teacher can turn it off for privacy without losing the other media blocks.
+Blocks that take pictures from the camera, for the media plugin's `show` and avatar blocks. Video stays on this device: the camera's picture never leaves the page. A teacher can turn it off for privacy without losing the other media blocks.
 
 ## Blocks
 
@@ -9,7 +9,7 @@ Blocks that take pictures from the camera, for the media plugin's `show` and ava
 | Camera | values `camera`, `video` (each a `media.picture`); command `stop-camera` |
 
 - `camera` gives a picture of what the camera sees now, as a JPEG `data:` URL.
-- `video` gives a new picture each time it runs. v3 showed live video; ours plays when `show` runs in a loop, because the stage has no video yet (CONTRACT §9).
+- `video` gives a new picture each time it runs, so it plays when `show` runs in a loop, because the stage has no video yet (CONTRACT §9).
 - `stop-camera` lets go of the camera, so its light goes off.
 
 ## Needs

@@ -7,7 +7,7 @@ export default defineBlock({
   palette: 'camera',
   shape: 'value',
   gives: 'media.picture',
-  // v3's camera block for show: a picture of what the camera sees now.
+  // For show: a picture of what the camera sees now.
   run(ctx): MediaPicture {
     return { picture: ctx.service<Camera>('camera').snapshot() };
   },
