@@ -48,8 +48,11 @@ export type MusicModesService = {
 export type MusicTuningService = {
   /** The step ratios above the base pitch of a temperament by music's name, the custom one included. Undefined for an unknown name. */
   ratiosOf(name: string): readonly number[] | undefined;
-  /** The custom temperament's ratios as people write them, like `1/1` or `1.0595`, one per step. */
-  customRatios(): string[];
-  /** The change that sets the custom temperament to these ratios, for the tool's own edit step. Undefined when they break its rules: 1/1 first, each bigger than the last, all below 2/1. */
-  customRatiosChange(ratios: readonly string[]): Change | undefined;
+  /** The custom temperament as people write it. */
+  customTemperament(): CustomTemperament;
+  /** The changes that set the custom temperament to this, for the tool's own edit step. Undefined when it breaks the rules: 1/1 first, each ratio bigger than the last, all below the octave, which is above 1/1. */
+  customTemperamentChanges(custom: CustomTemperament): Change[] | undefined;
 };
+
+/** The custom temperament as people write it: one ratio per step, like `1/1` or `1.0595`, and the ratio it repeats at, v3's octave space, like `2/1`. */
+export type CustomTemperament = { ratios: readonly string[]; octave: string };

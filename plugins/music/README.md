@@ -27,7 +27,7 @@ Notes, rests, pitch, tempo, meter, key, instrument and volume. It keeps beats as
   - Pitch: `show-staff` (v3's staff grids: treble, grand staff, mezzo-soprano, alto, tenor, bass).
 - **Slot types:** `music.pitch` (the pitch wheel: name, sharp or flat, octave) and `music.note-value` (the note wheel: 1/1 to 1/64, plain, dotted or triplet).
 - **Value type:** `music.pitch`, saved as `{ name, octave }`, like `{ name: 'sol', octave: 4 }`.
-- **Settings:** tempo, meter, key (v3's 18), mode (v3's 43, from major to the pentatonics), instrument, pitch names (solfège, letters or East Indian), A4 tuning, movable do, temperament, custom temperament (ratios like `1/1 9/8 5/4`).
+- **Settings:** tempo, meter, key (v3's 18), mode (v3's 43, from major to the pentatonics), instrument, pitch names (solfège, letters or East Indian), A4 tuning, movable do, temperament, custom temperament (ratios like `1/1 9/8 5/4`), custom octave (the ratio the custom temperament repeats at, `2/1` unless changed).
 - **Status:** each thread's `tempo`, `meter`, `key`, `instrument`, `volume`, `wholeNotesPlayed` and `lastPitch` are listed in `showInStatus`, so the Status tool shows them (06 §5.1).
 - **Upgrades:** version 2 turns an old `tuplet` (notes in the time of) into `multiply-note-value`, which is what it did.
 
@@ -38,6 +38,7 @@ Every pitch is turned into hertz with the thread's temperament, as v3 does it:
 - **Equal** (12, 5, 7, 17, 19 or 31 steps) keeps A4 at the A4 setting. With other than 12 steps, each note name has its own step, so 19 steps tell C♯ from D♭.
 - **Just intonation, Pythagorean and v3's two meantones** (1/3 comma with 19 notes, 1/4 comma with 21) tune each note by its interval above the base pitch (C4 unless `set-temperament` picks another), from v3's tables. The base pitch takes its hertz from its ratio above C, counted from A, so C4 is 264 Hz in just intonation.
 - **Our 12-step quarter-comma meantone and custom ratios** count steps from the base pitch, which keeps its equal-temperament hertz, and play each pitch at its nearest step.
+- **The custom temperament repeats at the custom octave** (v3's octave space): each octave up multiplies by it. With `3/1`, C5 is three times C4 and C3 a third of it. Its ratios must all be below it. Every other temperament repeats at 2/1. A project that never sets it keeps 2/1.
 
 Pitches are spelled by v3's key lists: sharp keys with sharps, flat keys with flats, and other keys ("natural", like C major) with sharps, except that a pitch number uses flats. With movable do, each church mode's tonic takes its own syllable, la in minor, as in v3.
 
@@ -68,7 +69,7 @@ A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count
 ## Services it gives
 
 - `music`: lets drums add a drum to the note a thread is building, play pitches as a drum, and give a drum its own volume; lets ensemble read what another running thread has played (`readPlayed`). Types in `services.ts`.
-- `music.tuning`: lets a tool read each temperament's ratios, and change the custom temperament (a project setting) with a `setSetting` change in its own edit step.
+- `music.tuning`: lets a tool read each temperament's ratios, and change the custom temperament and its octave (two project settings) with `setSetting` changes in its own edit step. The octave's change is only made when it changes.
 - `music.pitches`: reads a pitch saved in a tool's blocks, like `sol 4`, `fa#` or `Bb`, as semitones above C0 (fixed do), and gives the hertz a tool previews it at (equal temperament, A4 at 440 Hz). Every tool reads pitch names this one way.
 - `music.modes`: lists v3's modes, by music's names, with the semitones above the tonic of each note, so the Mode wheel loads the same modes `set-key` knows.
 - `music.tempo`: tells a tool the project's starting tempo (the tempo setting), so its preview plays at the project's tempo, as v3's tools play at the master tempo.

@@ -178,6 +178,10 @@
     "custom-temperament": {
       "label": "Custom temperament",
       "help": "The ratio above the base pitch of each step in one octave, starting with 1/1, like 1/1 9/8 5/4 4/3 3/2 5/3 15/8."
+    },
+    "custom-octave": {
+      "label": "Custom octave",
+      "help": "The ratio the custom temperament repeats at, like 2/1 for the octave or 3/1. Other temperaments repeat at 2/1."
     }
   },
   "pitch-wheel": {

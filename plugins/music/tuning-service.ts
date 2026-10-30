@@ -1,36 +1,44 @@
-import type { PluginApi } from '@rbs/plugin-api';
+import type { Change, PluginApi, SettingDefinition } from '@rbs/plugin-api';
 import info from './plugin';
-import type { MusicTuningService } from './services';
-import { CUSTOM_TEMPERAMENT_SETTING } from './settings';
+import type { CustomTemperament, MusicTuningService } from './services';
+import {
+  CUSTOM_OCTAVE_SETTING,
+  CUSTOM_TEMPERAMENT_SETTING,
+  readCustomTemperament,
+} from './settings';
 import { ratiosOf, readCustomRatios } from './temperaments';
 
 function wordsOf(text: string): string[] {
   return text.trim().split(/[\s,]+/);
 }
 
+function setSetting(api: PluginApi, setting: SettingDefinition, after: string): Change {
+  const saved = api.program.read().settings[info.name]?.[setting.name];
+  return { kind: 'setSetting', plugin: info.name, setting: setting.name, before: saved, after };
+}
+
 /** Makes the `music.tuning` service, which reads and changes the project's custom temperament (07 §8). */
 export function makeTuningService(api: PluginApi): MusicTuningService {
-  const readCustomText = () => api.settings.read(CUSTOM_TEMPERAMENT_SETTING);
   return {
-    ratiosOf: (name) => ratiosOf(name, readCustomText()),
-    // A saved list that can't be read plays as equal temperament, so the tool starts again from the default.
-    customRatios: () => {
-      const text = readCustomText();
-      return wordsOf(
-        readCustomRatios(text) === undefined ? CUSTOM_TEMPERAMENT_SETTING.default : text,
-      );
+    ratiosOf: (name) => ratiosOf(name, readCustomTemperament(api.settings)),
+    // A saved temperament that can't be read plays as equal temperament, so the tool starts again from the default.
+    customTemperament: () => {
+      const saved = readCustomTemperament(api.settings);
+      const custom =
+        readCustomRatios(saved) === undefined
+          ? { ratios: CUSTOM_TEMPERAMENT_SETTING.default, octave: CUSTOM_OCTAVE_SETTING.default }
+          : saved;
+      return { ratios: wordsOf(custom.ratios), octave: custom.octave.trim() };
     },
-    customRatiosChange: (ratios) => {
-      const after = ratios.join(' ');
+    // The octave is only written when it changes, so a project that never changes it keeps 2/1 by default.
+    customTemperamentChanges: ({ ratios, octave }: CustomTemperament) => {
+      const after = { ratios: ratios.join(' '), octave };
       if (readCustomRatios(after) === undefined) return undefined;
-      const saved = api.program.read().settings[info.name]?.[CUSTOM_TEMPERAMENT_SETTING.name];
-      return {
-        kind: 'setSetting',
-        plugin: info.name,
-        setting: CUSTOM_TEMPERAMENT_SETTING.name,
-        before: saved,
-        after,
-      };
+      const changes = [setSetting(api, CUSTOM_TEMPERAMENT_SETTING, after.ratios)];
+      if (octave !== api.settings.read(CUSTOM_OCTAVE_SETTING)) {
+        changes.push(setSetting(api, CUSTOM_OCTAVE_SETTING, octave));
+      }
+      return changes;
     },
   };
 }
