@@ -1,4 +1,4 @@
-import type { Fraction, PluginMemory } from '@rbs/plugin-api';
+import type { Fraction, PluginMemory, ThreadId } from '@rbs/plugin-api';
 import type { SoundEffect } from '../sound/services';
 import type { ChordNote } from './chords';
 import { C4_SEMITONE } from './pitch-hertz';
@@ -189,6 +189,8 @@ type MusicSharedMemory = {
   masterTempo: { at: number; bpm: number }[];
   // The last `set-master-volume`, which the `volume` block gives, as v3's master volume block does.
   masterVolume: number;
+  // The thread each `on-every-beat` helper reads the notes of, by the helper's thread id, as v3's companion turtle.
+  beatHelperOwners: Record<string, ThreadId>;
 };
 
 const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
@@ -241,7 +243,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     pitchBeforeLast: null,
   },
   // Made fresh on every Play, so the master tempo goes back to the setting (06 §5.1).
-  shared: { masterTempo: [], masterVolume: LOUDEST_MASTER_VOLUME },
+  shared: { masterTempo: [], masterVolume: LOUDEST_MASTER_VOLUME, beatHelperOwners: {} },
   copyFromStarter: [
     'tempo',
     'meter',
