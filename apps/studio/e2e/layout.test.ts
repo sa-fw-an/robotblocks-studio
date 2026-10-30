@@ -66,7 +66,7 @@ test.describe('a stage card dragged down', () => {
   test('stops above the workspace buttons', async ({ page }) => {
     await openApp(page);
     await pickPreset(page, 'Skip');
-    const header = page.locator('.rbs-card-header');
+    const header = page.locator('.rbs-stage-card .rbs-card-header');
     const start = await header.boundingBox();
     if (start === null) throw new Error('The stage header is missing');
 
