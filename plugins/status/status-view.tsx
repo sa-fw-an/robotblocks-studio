@@ -1,5 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
-import type { PluginApi, ThreadStatus, ToolProps } from '@rbs/plugin-api';
+import type { PluginApi, ThreadStatus, ToolProps, ToolWindow } from '@rbs/plugin-api';
+import type { ToolsService } from '../tools/services';
+import { pickColumns } from './status-columns';
+import type { StatusColumn } from './status-columns';
 import { listFields, valueText } from './status-values';
 import { useThreadList } from './use-thread-list';
 
@@ -13,32 +16,41 @@ function fieldWord(api: PluginApi, field: string): string {
   return words.endsWith(key) ? (field.split('.').at(-1) ?? field) : words;
 }
 
+// The blocks inside the status block pick the columns, read fresh so a change shows at once; with none, every field shows.
+function listColumns(api: PluginApi, toolWindow: ToolWindow, threads: ThreadStatus[]) {
+  const project = api.program.read();
+  const setup = api.services.get<ToolsService>('tools').listSetup(project, toolWindow.openedFrom);
+  const picked = pickColumns(project, setup);
+  if (picked.length > 0) return picked;
+  return listFields(threads).map((field): StatusColumn => ({ field }));
+}
+
 function ThreadRow({
   api,
   thread,
-  fields,
+  columns,
 }: {
   api: PluginApi;
   thread: ThreadStatus;
-  fields: string[];
+  columns: StatusColumn[];
 }) {
   const yesNo = { yes: api.text.find('yes'), no: api.text.find('no') };
   return (
     <tr>
       <th scope="row">{thread.name}</th>
       <td>{thread.time.toFixed(TIME_DECIMALS)}</td>
-      {fields.map((field) => {
+      {columns.map(({ field }, index) => {
         const value = thread.fields[field];
-        return <td key={field}>{value === undefined ? '' : valueText(value, yesNo)}</td>;
+        return <td key={index}>{value === undefined ? '' : valueText(value, yesNo)}</td>;
       })}
     </tr>
   );
 }
 
-/** The Status tool: a live table with a row for each running thread and a column for each field plugins list in `showInStatus`. */
-export function StatusView({ api }: ToolProps): ReactNode {
+/** The Status tool: a live table with a row for each running thread and a column for each value picked inside its block. */
+export function StatusView({ api, toolWindow }: ToolProps): ReactNode {
   const threads = useThreadList(api);
-  const fields = listFields(threads);
+  const columns = listColumns(api, toolWindow, threads);
   if (threads.length === 0) {
     return <p style={TOOL_STYLE}>{api.text.find('nothingRunning')}</p>;
   }
@@ -50,16 +62,16 @@ export function StatusView({ api }: ToolProps): ReactNode {
           <tr>
             <th scope="col">{api.text.find('thread')}</th>
             <th scope="col">{api.text.find('time')}</th>
-            {fields.map((field) => (
-              <th key={field} scope="col">
-                {fieldWord(api, field)}
+            {columns.map(({ field, variableName }, index) => (
+              <th key={index} scope="col">
+                {variableName ?? fieldWord(api, field)}
               </th>
             ))}
           </tr>
         </thead>
         <tbody>
           {threads.map((thread) => (
-            <ThreadRow key={thread.id} api={api} thread={thread} fields={fields} />
+            <ThreadRow key={thread.id} api={api} thread={thread} columns={columns} />
           ))}
         </tbody>
       </table>
