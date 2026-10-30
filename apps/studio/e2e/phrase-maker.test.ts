@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Locator } from '@playwright/test';
 import { workspaceBlocks } from './app-page';
 import { PHONES } from './phone-page';
-import { openTool } from './tool-page';
+import { openTool, showsDropdownArrow } from './tool-page';
 
 // One action, seven notes, three pitches and four rests.
 const SAVED_BLOCKS = 15;
@@ -86,6 +86,13 @@ test('with Lyrics on, the words stay in view under the notes while the grid scro
     return document.elementFromPoint(left + width / 2, top + height / 2) === box;
   });
   expect(isOnTop).toBe(true);
+});
+
+test("a picked row's dropdowns show the arrow every tool window shares", async ({ page }) => {
+  const tool = await openTool(page, 'Phrase Maker');
+  await tool.getByRole('button', { name: 'sol 4', exact: true }).click();
+
+  expect(await showsDropdownArrow(tool.getByRole('combobox').first())).toBe(true);
 });
 
 for (const phone of PHONES) {

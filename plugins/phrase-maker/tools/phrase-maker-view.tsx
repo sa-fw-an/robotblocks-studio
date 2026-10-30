@@ -51,12 +51,12 @@ function toolButtons(phrase: Phrase): ToolButton[] {
 // The buttons keep their places, so the list position is a steady key even as Play turns into Stop.
 function Toolbar({ phrase, words }: { phrase: Phrase; words: (key: string) => string }): ReactNode {
   return (
-    <div className="phrase-maker-toolbar">
+    <div className="rbs-tool-row">
       {toolButtons(phrase).map((button, index) => (
         <button
           key={index}
           type="button"
-          className={button.isMain === true ? 'is-main' : undefined}
+          className={button.isMain === true ? 'rbs-tool-main' : undefined}
           aria-pressed={button.isPressed}
           onClick={button.onClick}
         >
@@ -73,7 +73,7 @@ export function PhraseMakerView({ api, toolWindow }: ToolProps): ReactNode {
   const { grid, preview } = phrase;
   const words = (key: string) => api.text.find(`tool.${key}`);
   return (
-    <div className="phrase-maker">
+    <div className="phrase-maker rbs-tool-stack">
       <Toolbar phrase={phrase} words={words} />
       <AddRowBar
         grid={grid}

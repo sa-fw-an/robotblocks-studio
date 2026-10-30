@@ -33,7 +33,7 @@ export function AddRowBar(props: AddRowBarProps): ReactNode {
     buttons.push({ key: 'addDrawing', row: NEW_DRAWING }, { key: 'addPen', row: NEW_PEN });
   }
   return (
-    <div className="phrase-maker-add" role="group" aria-label={words('addRow')}>
+    <div className="rbs-tool-row" role="group" aria-label={words('addRow')}>
       <span className="phrase-maker-bar-title">{words('addRow')}</span>
       {buttons.map((button) => (
         <button
