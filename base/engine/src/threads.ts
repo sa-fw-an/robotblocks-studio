@@ -4,6 +4,7 @@ import { sendRunMessage } from './engine-state';
 import type { EngineState } from './engine-state';
 import { findTriggeredStacks, readThreadName } from './stack-lookup';
 import type { Thread } from './thread';
+import { makeThreadStartCtx } from './thread-start-ctx';
 
 const MAX_THREADS = 500; // 06 §12
 
@@ -76,6 +77,10 @@ export function startThread(state: EngineState, start: ThreadStart): Thread {
     backwardDepth: 0,
   };
   state.threads.set(info.id, thread);
+  for (const plugin of state.plugins) {
+    const ctx = makeThreadStartCtx(state, thread, plugin.name);
+    plugin.contents.run?.threadStarted?.(state.apiFor(plugin.name), ctx);
+  }
   sendRunMessage(state, 'run.threadStarted', { stack: info.stack, name: info.name }, { thread });
   return thread;
 }
