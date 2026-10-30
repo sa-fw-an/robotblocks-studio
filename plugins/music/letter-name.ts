@@ -3,7 +3,7 @@ import type { Tuning } from './pitch-hertz';
 import { LETTERS, pitchNameToText, readPitchName, SOLFEGE, writePitchName } from './pitch-names';
 import type { PitchValue } from './pitch-names';
 
-/** A named pitch's letter name, keeping its own spelling as v3 does, like G♭ for sol♭. Movable solfège is spelled by the key. */
+/** A named pitch's letter name, keeping its own spelling, like G♭ for sol♭. Movable solfège is spelled by the key. */
 export function letterNameOf(pitch: PitchValue, tuning: Tuning): string {
   const name = readPitchName(pitch.name);
   if (name === undefined || tuning.isMovableDo) {
@@ -15,7 +15,7 @@ export function letterNameOf(pitch: PitchValue, tuning: Tuning): string {
   return pitchNameToText(writePitchName({ base, accidental: name.accidental }));
 }
 
-/** A named pitch as v3 prints a pitch: its letter name and octave, like C4 or F♯4. */
+/** A named pitch as print shows it: its letter name and octave, like C4 or F♯4. */
 export function printedPitch(pitch: PitchValue, tuning: Tuning): string {
   return `${letterNameOf(pitch, tuning)}${String(pitch.octave)}`;
 }

@@ -105,7 +105,7 @@ function followSideways(
   to.current.scrollLeft = from.current.scrollLeft;
 }
 
-/** The grid: a row for each pitch or drum, a column for each note (v3's matrix), with the lyrics and note values in a footer below. */
+/** The grid: a row for each pitch or drum, a column for each note, with the lyrics and note values in a footer below. */
 export function GridTable(props: GridTableProps): ReactNode {
   const gridRef = useRef<HTMLDivElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);

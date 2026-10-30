@@ -3,7 +3,7 @@ import type { StageColor } from './services';
 
 const HUE_RANGE = 100;
 
-/** The CSS colour, like `#ff0068`, for a colour in v3's hue, shade and grey numbers. */
+/** The CSS colour, like `#ff0068`, for a colour in hue, shade and grey numbers. */
 export function colorToCss(color: StageColor): string {
   const { red, green, blue } = colorToRgb(color);
   const parts = [red, green, blue].map((part) => part.toString(16).padStart(2, '0'));

@@ -1,6 +1,6 @@
 import type { BlockCtx, SlotDefinition } from '@rbs/plugin-api';
 
-/** One note of a chord: scale steps above the root, then semitones above that, as in v3, and the letters those semitones span. */
+/** One note of a chord: scale steps above the root, then semitones above that, and the letters those semitones span. */
 export type ChordNote = { steps: number; semitones: number; letters: number };
 
 function scalar(...steps: number[]): ChordNote[] {
@@ -12,7 +12,7 @@ function semitone(...notes: (readonly [number, number])[]): ChordNote[] {
   return notes.map(([letters, semitones]) => ({ steps: 0, semitones, letters }));
 }
 
-// The notes of each chord, used by `chord` and `arpeggio` (v3 musicutils-constants.js CHORDNAMES, musicutils-modecore.js CHORDVALUES).
+// The notes of each chord, used by `chord` and `arpeggio`.
 // Scalar chords follow the key's scale; the others count semitones. The suspended chords are ours.
 const CHORD_NOTES: Record<string, readonly ChordNote[]> = {
   'triad-root': scalar(0, 2, 4),

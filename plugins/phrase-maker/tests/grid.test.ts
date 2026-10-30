@@ -65,7 +65,7 @@ test('splitting a 1/4 column in 3 makes a triplet of 1/12 notes with the same ma
   expect(tupletCount(QUARTER)).toBe(1);
 });
 
-test('a column can not be split into notes shorter than 1/256, as in v3', () => {
+test('a column can not be split into notes shorter than 1/256', () => {
   const grid: Grid = { ...makeGrid(), columns: [{ value: makeFraction(1, 128), marked: [] }] };
   expect(canSplit(grid, 0, 2)).toBe(true);
   expect(canSplit(grid, 0, 3)).toBe(false);

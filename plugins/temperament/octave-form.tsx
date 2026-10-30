@@ -11,7 +11,7 @@ type OctaveFormProps = {
   changeOctave: (octave: TemperamentStep) => void;
 };
 
-/** v3's octave space edit: a new ratio for the custom temperament to repeat at, like 3/1. */
+/** The octave space edit: a new ratio for the custom temperament to repeat at, like 3/1. */
 export function OctaveForm({ api, octave, changeOctave }: OctaveFormProps): ReactNode {
   const [typed, setTyped] = useState(octave.ratioText);
   const typedOctave = writtenStep(typed.trim());

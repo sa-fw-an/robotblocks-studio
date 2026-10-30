@@ -9,7 +9,7 @@ export default defineBlock({
     harmonic: { type: 'number', default: 1, rules: { min: 0, whole: true }, quickPicks: [1, 2, 3] },
   },
   mouths: ['do'],
-  // Each pitch inside plays as its nth harmonic instead (v3 harmonic2): 1 is twice its hertz, 2 three times.
+  // Each pitch inside plays as its nth harmonic instead: 1 is twice its hertz, 2 three times.
   *run(ctx, { harmonic }) {
     return yield* runMouthWith(ctx, 'harmonic', harmonic);
   },

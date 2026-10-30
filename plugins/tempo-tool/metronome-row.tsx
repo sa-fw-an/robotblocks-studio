@@ -17,7 +17,7 @@ type RowProps = {
   setTempo: (bpm: number) => void;
 };
 
-// The ball crosses the track once a beat, like v3's metronome (tempo.js _draw).
+// The ball crosses the track once a beat, like a metronome's arm.
 function MetronomeBall({
   bpm,
   elapsed,

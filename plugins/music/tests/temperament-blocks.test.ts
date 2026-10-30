@@ -15,7 +15,7 @@ function bookedHertz(world: FakeWorld): number[] {
   return world.sound.notes.map((booking) => booking.hz);
 }
 
-test('set-temperament tunes the later pitches: in just intonation mi 4 is 5/4 above C4, which is 264 as in v3', () => {
+test('set-temperament tunes the later pitches: in just intonation mi 4 is 5/4 above C4, which is 264', () => {
   const world = makeFakeWorld();
   runBlock(pitch, world, { pitch: 'mi 4' });
 

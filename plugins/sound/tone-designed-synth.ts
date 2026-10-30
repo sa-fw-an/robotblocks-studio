@@ -15,7 +15,7 @@ function envelopeOf(design: SynthDesign): SynthDesign['envelope'] {
   return { ...design.envelope, release: Math.min(design.envelope.release, RELEASE_SECONDS) };
 }
 
-// v3's timbre makes a Tone Synth, AMSynth, FMSynth or DuoSynth (synthutils.js _createCustomSynth).
+// A timbre makes a Tone Synth, AMSynth, FMSynth or DuoSynth.
 function makeSynth(design: SynthDesign): PitchedSynth {
   const envelope = envelopeOf(design);
   const { synth } = design;
@@ -50,7 +50,7 @@ function setPartials(synth: PitchedSynth, partials: number[]): void {
   synth.oscillator.partials = partials;
 }
 
-// The timbre's own effects come first and the note's own vibrato wins, as v3's turtle-singer.js applies them.
+// The timbre's own effects come first and the note's own vibrato wins.
 function withDesignEffects(design: SynthDesign, request: VoiceRequest): VoiceRequest {
   return {
     ...request,

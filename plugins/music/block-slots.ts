@@ -31,7 +31,7 @@ export const MEASURE_SLOTS = {
   to: { type: 'music.pitch', default: { name: 'do', octave: 5 } },
 } satisfies Record<string, SlotDefinition>;
 
-// Volumes are 0 to 100; the quick picks are v3's ppp to fff, but they are just numbers (11 §5.5).
+// Volumes are 0 to 100; the quick picks are ppp to fff, but they are just numbers (11 §5.5).
 export const VOLUME_SLOT = {
   type: 'number',
   default: DEFAULT_VOLUME,

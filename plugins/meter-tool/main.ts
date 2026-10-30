@@ -5,7 +5,7 @@ import { MeterView } from './meter-view';
 export default definePlugin({
   blocks: [meterBlock],
   templates: [
-    // v3's meter macro (WidgetBlocks.js `meterwidget`): a 4/4 meter inside.
+    // The palette's meter tool: a 4/4 meter inside.
     {
       name: 'meter',
       palette: 'tools.tools',

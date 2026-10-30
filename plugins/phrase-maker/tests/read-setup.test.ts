@@ -7,7 +7,7 @@ const QUARTER = makeFraction(1, 4);
 const WITH_DRUMS = { hasDrums: true, hasTurtle: false };
 const NO_DRUMS = { hasDrums: false, hasTurtle: false };
 
-test("an empty Phrase Maker starts with v3's rows: ti, la, sol, mi and re 4 and a snare drum", () => {
+test('an empty Phrase Maker starts with five rows: ti, la, sol, mi and re 4 and a snare drum', () => {
   const grid = readSetup(makeToolProject([]), 't1', WITH_DRUMS);
   expect(grid.rows.map((row) => (row.kind === 'pitch' ? row.pitch.name : row.kind))).toEqual([
     'ti',
@@ -19,7 +19,7 @@ test("an empty Phrase Maker starts with v3's rows: ti, la, sol, mi and re 4 and 
   ]);
 });
 
-test("an empty Phrase Maker starts with v3's columns: six 1/4 notes and a 1/2 note, none marked", () => {
+test('an empty Phrase Maker starts with seven columns: six 1/4 notes and a 1/2 note, none marked', () => {
   const grid = readSetup(makeProject(), undefined, NO_DRUMS);
   expect(grid.columns.map((column) => column.value)).toEqual([
     ...Array.from({ length: 6 }, () => QUARTER),
@@ -81,7 +81,7 @@ test('plugged value blocks are skipped, since working them out needs a run', () 
   expect(grid.columns).toHaveLength(7);
 });
 
-test('a print block inside the tool block turns the lyrics row on, as in v3', () => {
+test('a print block inside the tool block turns the lyrics row on', () => {
   const withPrint = makeToolProject([{ name: 'logic.print', slots: { value: 'hello' } }]);
   expect(readSetup(withPrint, 't1', NO_DRUMS).hasLyrics).toBe(true);
   expect(readSetup(makeToolProject([]), 't1', NO_DRUMS).hasLyrics).toBe(false);

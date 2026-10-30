@@ -36,7 +36,7 @@ test('print writes numbers and yes/no as text', () => {
   ]);
 });
 
-test('print writes a fraction as a decimal, as v3 does: 39243/200 is 196.215', () => {
+test('print writes a fraction as a decimal: 39243/200 is 196.215', () => {
   const world = makeFakeWorld();
 
   runBlock(print, world, { value: makeFraction(39243, 200) });

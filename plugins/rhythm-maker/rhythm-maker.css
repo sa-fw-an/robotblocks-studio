@@ -94,7 +94,7 @@
   flex: none;
 }
 
-/* Pieces sit edge to edge like a ruler's marks, in two alternating shades as in v3. */
+/* Pieces sit edge to edge like a ruler's marks, in two alternating shades. */
 .rhythm-maker .rhythm-maker-piece {
   flex: none;
   padding: 0;
@@ -136,7 +136,7 @@
   border-color: var(--ui-accent);
 }
 
-/* The circular view (v3's): one ring per ruler, its pieces as arcs, as big as the window has room for. */
+/* The circular view: one ring per ruler, its pieces as arcs, as big as the window has room for. */
 .rhythm-maker:has(.rhythm-maker-circle) {
   height: 100%;
 }

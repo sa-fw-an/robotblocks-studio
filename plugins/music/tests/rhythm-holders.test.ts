@@ -44,7 +44,7 @@ test('multiply note value multiplies each note inside exactly: 1/2 turns a 1/4 n
   expect(world.now).toBe(SECONDS_PER_WHOLE_NOTE / 8);
 });
 
-test('a tuplet fits all the notes inside into its one value, as v3 does: three 1/8 notes in a 1/4', () => {
+test('a tuplet fits all the notes inside into its one value: three 1/8 notes in a 1/4', () => {
   const world = makeFakeWorld({ mouths: notesOfSol(3, '1/8') });
 
   runBlock(tuplet, world, { value: '1/4' });
@@ -53,7 +53,7 @@ test('a tuplet fits all the notes inside into its one value, as v3 does: three 1
   expect(world.now).toBe(SECONDS_PER_WHOLE_NOTE / 4);
 });
 
-test('each note keeps its share of a tuplet, as in v3: a 1/4 and a 1/8 in a 1/2 take 1/3 and 1/6', () => {
+test('each note keeps its share of a tuplet: a 1/4 and a 1/8 in a 1/2 take 1/3 and 1/6', () => {
   const world = makeFakeWorld({
     mouths: [
       mouthOf([note, { value: '1/4' }], [note, { value: '1/8' }]),
@@ -89,7 +89,7 @@ test('swing makes the first note of each pair longer and the second shorter, kee
   expect(world.now).toBe(SECONDS_PER_WHOLE_NOTE / 2);
 });
 
-test('swing leaves notes of other values alone, and they do not break the pair, as in v3', () => {
+test('swing leaves notes of other values alone, and they do not break the pair', () => {
   const world = makeFakeWorld({
     mouths: [
       mouthOf([note, { value: '1/8' }], [note, { value: '1/4' }], [note, { value: '1/8' }]),
@@ -119,7 +119,7 @@ test('a define-mode inside swing does not start the pairs again', () => {
   expect(noteValues(world)).toEqual(['1/6', '1/12']);
 });
 
-test('a swing amount longer than its note value makes the second note 0 long, as v3 does', () => {
+test('a swing amount longer than its note value makes the second note 0 long', () => {
   const world = makeFakeWorld({ mouths: notesOfSol(2, '1/8') });
 
   runBlock(swing, world, { amount: '1/4', value: '1/8' });
@@ -127,7 +127,7 @@ test('a swing amount longer than its note value makes the second note 0 long, as
   expect(noteValues(world)).toEqual(['3/8', '0']);
 });
 
-test('skip notes 2 plays one note, then 2 quiet ones that keep their time, as v3 does', () => {
+test('skip notes 2 plays one note, then 2 quiet ones that keep their time', () => {
   const world = makeFakeWorld({ mouths: notesOfSol(4, '1/4') });
 
   runBlock(skipNotes, world, { every: 2 });
@@ -145,7 +145,7 @@ test('skip notes 2 plays one note, then 2 quiet ones that keep their time, as v3
   expect(world.now).toBe(SECONDS_PER_WHOLE_NOTE);
 });
 
-test('skip notes inside skip notes adds up, as v3 adds its skip factors: 1 and 1 plays 1 of every 3', () => {
+test('skip notes inside skip notes adds up: 1 and 1 plays 1 of every 3', () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([skipNotes, { every: 1 }]), ...notesOfSol(3, '1/4')],
   });

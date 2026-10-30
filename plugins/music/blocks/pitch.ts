@@ -11,14 +11,14 @@ import { addToNote } from '../play-note';
 import { playerForBlock } from '../player';
 import { semitoneOfDegree } from '../scales';
 
-// v3 reads a number up to 12 as a degree of the key's scale, and a number from 27.5 to 4186.01 as hertz; others play 392 (v3 PitchBlocks.js).
+// A number up to 12 is a degree of the key's scale, and a number from 27.5 to 4186.01 is hertz; others play 392.
 const HIGHEST_DEGREE = 12;
 const LOWEST_HERTZ = 27.5;
 const HIGHEST_HERTZ = 4186.01;
 const HERTZ_INSTEAD = 392;
 const DEGREE_INSTEAD = 7;
 
-// The tonic is in octave 4 and the degrees go up from it, so degree 4 of G major is C5; v3 gave C4, below the tonic.
+// The tonic is in octave 4 and the degrees go up from it, so degree 4 of G major is C5, not C4 below the tonic.
 function pitchOfDegree(ctx: BlockCtx, number: number): PitchValue {
   const degree = (number < 1 ? DEGREE_INSTEAD : Math.round(number)) - 1;
   const tuning = tuningForBlock(ctx);

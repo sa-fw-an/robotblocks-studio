@@ -1,16 +1,15 @@
 import type { TemplateBlock, TemplateDefinition } from '@rbs/plugin-api';
 
-// Copied from v3's palette macros (`makeMacro` in mbv3/js/blocks/RhythmBlocks.js, RhythmBlockPaletteBlocks.js,
-// PitchBlocks.js and IntervalsBlocks.js). Slots left out keep the block's default, which is v3's value too.
+// Slots left out keep the block's default.
 
-// A 1/4 note holding one block, the way most of v3's note macros are built.
+// A 1/4 note holding one block, the way most note templates are built.
 function quarterNoteWith(block: TemplateBlock): TemplateBlock {
   return { name: 'music.note', inside: { do: [block] } };
 }
 
 const SOL_4_NOTE = quarterNoteWith({ name: 'music.pitch' });
 
-// v3's rhythm palette: note with sol 4, silence, and the "note value" variants.
+// The rhythm palette: note with sol 4, silence, and the "note value" variants.
 const RHYTHM: TemplateDefinition[] = [
   { name: 'note', palette: 'rhythm', block: SOL_4_NOTE, insteadOf: 'music.note' },
   {
@@ -53,7 +52,7 @@ function rhythmOf(name: string, value: string): TemplateDefinition {
   return { name, palette: 'rhythm', block: { name: 'music.rhythm', slots: { count: 1, value } } };
 }
 
-// v3's rhythm block palette (shown on its Widgets palette): one note of each length, and tuplets.
+// The rhythm block palette: one note of each length, and tuplets.
 const NOTE_LENGTHS: TemplateDefinition[] = [
   rhythmOf('whole-note', '1'),
   rhythmOf('half-note', '1/2'),
@@ -93,12 +92,12 @@ function accidentalNote(name: string, holder: TemplateBlock): TemplateDefinition
   return { name, palette: 'pitch', block, insteadOf: holder.name };
 }
 
-// v3 counts scale steps from 0, so a fifth is 4 steps up and a down third 2 steps down.
+// Scale steps count from 0, so a fifth is 4 steps up and a down third 2 steps down.
 function scalarStepsOf(name: string, steps: number): TemplateDefinition {
   return { name, palette: 'pitch', block: { name: 'music.scalar-transpose', slots: { steps } } };
 }
 
-// v3's pitch palette.
+// The pitch palette.
 const PITCH: TemplateDefinition[] = [
   {
     name: 'pitch-g4',
@@ -141,7 +140,7 @@ const PITCH: TemplateDefinition[] = [
 
 const MAJOR_SCALE_NUMBERS = [0, 2, 4, 5, 7, 9, 11];
 
-// v3's intervals palette: define mode starts with the major scale as pitch numbers.
+// The intervals palette: define mode starts with the major scale as pitch numbers.
 const INTERVALS: TemplateDefinition[] = [
   {
     name: 'define-mode',
@@ -159,7 +158,7 @@ const INTERVALS: TemplateDefinition[] = [
   },
 ];
 
-/** Music's templates: v3's palette macros that our blocks can build (04 §11.2). */
+/** Music's templates (04 §11.2). */
 export const MUSIC_TEMPLATES: TemplateDefinition[] = [
   ...RHYTHM,
   ...NOTE_LENGTHS,

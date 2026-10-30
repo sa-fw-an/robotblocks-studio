@@ -10,8 +10,8 @@ export default defineBlock({
     from: { type: 'dropdown', default: 'do', options: SOLFEGE },
     to: { type: 'dropdown', default: 'ti', options: SOLFEGE },
   },
-  // Like v3's random between two solfège names: any name from `from` up to `to`, both included,
-  // going on into the next octave when `to` comes first, so sol to re can give la (v3 doRandom).
+  // A random solfège name: any name from `from` up to `to`, both included,
+  // going on into the next octave when `to` comes first, so sol to re can give la.
   run(ctx, { from, to }) {
     const first = SOLFEGE.indexOf(from);
     const last = SOLFEGE.indexOf(to);

@@ -9,7 +9,7 @@ function isTurtleNamed(data: PlainValue, name: string): boolean {
   return isPlainObject(data) && data.turtle === name.trim();
 }
 
-/** A Start block that runs its stack when the pointer does something to a turtle, named by its stack's name (v3's click and cursor events). */
+/** A Start block that runs its stack when the pointer does something to a turtle, named by its stack's name. */
 export function makeTurtleEventBlock(name: string, trigger: string) {
   return defineBlock({
     name,

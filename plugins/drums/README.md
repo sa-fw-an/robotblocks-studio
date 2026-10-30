@@ -1,6 +1,6 @@
 # drums plugin
 
-Drums and sound effects that play in time with the notes. The kit plays v3's recordings, as MP3
+Drums and sound effects that play in time with the notes. The kit plays recordings, as MP3
 files in `samples/`.
 
 ## Blocks
@@ -26,11 +26,12 @@ Each sound is added to the `sound` service in `start`, by full name, like `drums
 - Drums: `kick`, `snare`, `tom`, `floor-tom`, `bass-drum`, `cup-drum`, `darbuka-drum`, `taiko`.
 - Bells: `hi-hat`, `ride-bell`, `cow-bell`, `triangle-bell`, `finger-cymbals`, `chime`, `gong`.
 - Sound effects: `clang`, `crash`, `bottle`, `clap`, `slap`, `splash`, `bubbles`, `raindrop`.
-- Animals, a family of their own as in v3: `cat`, `cricket`, `dog`, `duck`.
-- Each kit sound is an unpitched sample: it plays as recorded, to its end, however short the note,
-  as in v3. Its file loads only when a project or the picker first needs it.
-- Each has v3's default volume: volume 50 plays the kick at 100 and the gong at 70.
-- Where each recording came from, and its licence as v3 states it, is in `samples/CREDITS.md`.
+- Animals, a family of their own: `cat`, `cricket`, `dog`, `duck`.
+- Each kit sound is an unpitched sample: it plays as recorded, to its end, however short the note.
+  Its file loads only when a project or the picker first needs it.
+- Each has a default volume: volume 50 plays the kick at 100 and the gong at 70.
+- Where each recording came from, and its licence, is in the "Sounds" section of `NOTICE.md` at
+  the root of the repo.
   `raindrop` is under CC BY-NC 4.0 (no commercial use). Check it before a public release.
 - A recording that fails to load plays the sound plugin's simple synth instead.
 - Noises, for `play-noise`: `white-noise`, `pink-noise`, `brown-noise`. They are added as

@@ -8,7 +8,7 @@ export default defineBlock({
   slots: {
     octaves: { type: 'number', default: 0, quickPicks: [-2, -1, 0, 1, 2] },
   },
-  // v3's `register`: every pitch from here on plays this many octaves higher (lower below 0); 0 puts them back.
+  // Every pitch from here on plays this many octaves higher (lower below 0); 0 puts them back.
   run(ctx, { octaves }) {
     ctx.memory(musicMemory).octaveShift = Math.floor(octaves);
   },

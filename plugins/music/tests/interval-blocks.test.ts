@@ -52,7 +52,7 @@ test('define-mode collects the pitches inside without playing them, and set-key 
   expect(runBlock(currentMode, world)).toBe('pentatonic');
 });
 
-test('define-mode counts each pitch as its pitch number in the octave and adds 0, as v3 does', () => {
+test('define-mode counts each pitch as its pitch number in the octave and adds 0', () => {
   const world = makeFakeWorld({
     mouths: [
       mouthOf(
@@ -77,7 +77,7 @@ test('semitone-interval also plays each pitch this many semitones away: 7 above 
   expect(playedPitches(world)).toEqual([['sol 4', 're 5']]);
 });
 
-test('a semitone interval of 0 adds no pitch, as in v3', () => {
+test('a semitone interval of 0 adds no pitch', () => {
   const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: 'sol 4' }])] });
 
   runBlock(semitoneInterval, world, { semitones: 0 });
@@ -85,7 +85,7 @@ test('a semitone interval of 0 adds no pitch, as in v3', () => {
   expect(playedPitches(world)).toEqual([['sol 4']]);
 });
 
-test('scalar interval and semitone interval start at v3 defaults of 5', () => {
+test('scalar interval and semitone interval start at defaults of 5', () => {
   expect(scalarInterval.slots).toMatchObject({ steps: { default: 5 } });
   expect(semitoneInterval.slots).toMatchObject({ semitones: { default: 5 } });
 });
@@ -108,7 +108,7 @@ test('chord plays each pitch as the root of the chord, all at the same time', ()
   expect(world.sound.notes.map((booking) => booking.at)).toEqual([0, 0, 0]);
 });
 
-// v3 spelled chord notes by the key, so C minor had D♯ and B♭ major A♯.
+// Chord notes are spelled by interval, not by the key's sharps or flats.
 test.each([
   { root: 'C 4', chord: 'minor', names: ['C 4', 'E♭ 4', 'G 4'] },
   { root: 'Bb 3', chord: 'major', names: ['B♭ 3', 'D 4', 'F 4'] },
@@ -132,7 +132,7 @@ test('chord with a name it does not know stops the thread with an error', () => 
   );
 });
 
-test('arpeggio plays each note once per chord note, in a row, as v3 does: do, sol gives do mi sol, sol ti re', () => {
+test('arpeggio plays each note once per chord note, in a row: do, sol gives do mi sol, sol ti re', () => {
   const doThenSol = mouthOf([note, { value: '1/4' }], [note, { value: '1/4' }]);
   const world = makeFakeWorld({
     mouths: [doThenSol, mouthOf([pitch, { pitch: 'do 4' }]), mouthOf([pitch, { pitch: 'sol 4' }])],
@@ -158,7 +158,7 @@ test('arpeggio plays each note once per chord note, in a row, as v3 does: do, so
   ]);
 });
 
-test('a rest inside an arpeggio also repeats once per chord note, as each block does in v3', () => {
+test('a rest inside an arpeggio also repeats once per chord note, as each block does', () => {
   const world = makeFakeWorld({ mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([rest])] });
 
   runBlock(arpeggio, world, { chord: 'major' });
@@ -166,7 +166,7 @@ test('a rest inside an arpeggio also repeats once per chord note, as each block 
   expect(world.now).toBe(2);
 });
 
-test('v3 scalar chords follow the key: a triad on re in C major plays re, fa, la', () => {
+test('scalar chords follow the key: a triad on re in C major plays re, fa, la', () => {
   const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: 're 4' }])] });
 
   runBlock(chord, world, { chord: 'triad-root' });
@@ -174,7 +174,7 @@ test('v3 scalar chords follow the key: a triad on re in C major plays re, fa, la
   expect(playedPitches(world)).toEqual([['re 4', 'fa 4', 'la 4']]);
 });
 
-test('a v3 chord whose table has no root still plays the root, as v3 chord does', () => {
+test('a chord whose table has no root still plays the root', () => {
   const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: 'do 4' }])] });
 
   runBlock(chord, world, { chord: 'triad-first-inversion' });
@@ -182,7 +182,7 @@ test('a v3 chord whose table has no root still plays the root, as v3 chord does'
   expect(playedPitches(world)).toEqual([['do 4', 'mi 4', 'sol 4', 'do 5']]);
 });
 
-test('interval name gives the semitones of v3 named intervals: a perfect fifth is 7, an augmented octave 13', () => {
+test('interval name gives the semitones of named intervals: a perfect fifth is 7, an augmented octave 13', () => {
   const world = makeFakeWorld();
 
   expect(runBlock(intervalName, world, { interval: 'perfect-5' })).toBe(7);
@@ -206,13 +206,13 @@ test('key and current-mode give the thread’s key, else the settings’', () =>
   expect(runBlock(modeLength, world)).toBe(7);
 });
 
-test('set key offers the keys of v3 key lists, C♭ and G♯, D♯, A♯ too', () => {
+test('set key offers the keys of the key lists, C♭ and G♯, D♯, A♯ too', () => {
   const keys: readonly string[] = setKey.slots?.key.options ?? [];
 
   expect(['Cb', 'G#', 'D#', 'A#'].every((name) => keys.includes(name))).toBe(true);
 });
 
-test('key gives the tonic with ♯ and ♭, as v3 does: B♭', () => {
+test('key gives the tonic with ♯ and ♭: B♭', () => {
   const world = makeFakeWorld();
 
   runBlock(setKey, world, { key: 'Bb', mode: 'major' });
@@ -220,7 +220,7 @@ test('key gives the tonic with ♯ and ♭, as v3 does: B♭', () => {
   expect(runBlock(key, world)).toBe('B♭');
 });
 
-test('interval-number and current-interval measure the first two pitches of the last note, as in v3', () => {
+test('interval-number and current-interval measure the first two pitches of the last note', () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: 're 4' }])],
   });
@@ -237,7 +237,7 @@ test('interval-number and current-interval measure the first two pitches of the 
   ]);
 });
 
-test('current-interval says below when the second pitch is below the first, as v3 does', () => {
+test('current-interval says below when the second pitch is below the first', () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: 'do 4' }])],
   });

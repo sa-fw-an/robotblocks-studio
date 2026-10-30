@@ -14,7 +14,7 @@ import type { Key, Scale } from './scales';
 
 // Pitches are counted in semitones from C0, so A4 is 57 and C4 is 48.
 const A4_SEMITONE = 57;
-/** Pitch number 0 is C4, as in v3. */
+/** Pitch number 0 is C4. */
 export const C4_SEMITONE = 48;
 
 // Which of the seven names spells each of the 12 semitones, with sharps or with flats.
@@ -39,7 +39,7 @@ export type Tuning = {
   temperament: Temperament;
 };
 
-// Fixed do is always C; movable do follows the key as v3 does, so in A minor la is A and do is C (11 §9).
+// Fixed do is always C; movable do follows the key, so in A minor la is A and do is C (11 §9).
 function stepOfName(name: PitchName, tuning: Tuning): number {
   if (!isSolfege(name)) return NAME_STEPS[LETTERS.indexOf(name.base)] ?? 0;
   const syllable = SOLFEGE.indexOf(name.base);
@@ -64,7 +64,7 @@ export function semitoneFromHertz(hz: number, a4: number): number {
   return Math.round(A4_SEMITONE + SEMITONES_PER_OCTAVE * Math.log2(hz / a4));
 }
 
-// A natural key, like C major, spells a moved pitch with sharps, but v3 spells a pitch number with flats.
+// A natural key, like C major, spells a moved pitch with sharps, but a pitch number with flats.
 function spellsWithFlats(tuning: Tuning, naturalSpelling: 'sharp' | 'flat'): boolean {
   const spelling = spellingOf(tuning.key, tuning.scale.offsets);
   return spelling === 'flat' || (spelling === 'natural' && naturalSpelling === 'flat');

@@ -45,7 +45,7 @@ function isNeutral(hex: string): boolean {
   return hex.slice(1, 3) === hex.slice(3, 5) && hex.slice(3, 5) === hex.slice(5, 7);
 }
 
-test('hue 0 is red, 10 orange and 20 yellow, like v3', () => {
+test('hue 0 is red, 10 orange and 20 yellow', () => {
   expect(angleOfHue(0)).toBeGreaterThan(10);
   expect(angleOfHue(0)).toBeLessThan(40);
   expect(angleOfHue(10)).toBeGreaterThan(40);
@@ -54,7 +54,7 @@ test('hue 0 is red, 10 orange and 20 yellow, like v3', () => {
   expect(angleOfHue(20)).toBeLessThan(115);
 });
 
-test('hue 40 is green, 70 blue and 90 purple, like v3', () => {
+test('hue 40 is green, 70 blue and 90 purple', () => {
   expect(angleOfHue(40)).toBeGreaterThan(125);
   expect(angleOfHue(40)).toBeLessThan(160);
   expect(angleOfHue(70)).toBeGreaterThan(240);

@@ -57,7 +57,7 @@ function addFillCorner(fillPoints: StagePoint[], from: StagePoint, to: StagePoin
 export function moveTurtle(ctx: BlockCtx, turtle: Turtle, moves: readonly Move[]): void {
   const modes = ctx.memory(memory);
   const edges = ctx.service<StageService>('stage').edges();
-  // Like v3, nothing wraps while a fill runs: a shape cut in pieces at the edges can't be filled.
+  // Nothing wraps while a fill runs: a shape cut in pieces at the edges can't be filled.
   const isWrapping = modes.isWrapping && modes.fillPoints === null;
   const lines: StagePoint[][] = [];
   for (const { dx, dy } of moves) {

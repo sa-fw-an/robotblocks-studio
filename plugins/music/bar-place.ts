@@ -13,7 +13,7 @@ function barsBefore(beats: Fraction, meter: Meter): number {
   return Math.floor(beats.top / (beats.bottom * meter.beatsPerBar));
 }
 
-/** The beat of the bar at a place in the music, from 1, kept exact like v3's, so halfway through beat 2 is 5/2. 0 while the pickup plays. */
+/** The beat of the bar at a place in the music, from 1, kept exact, so halfway through beat 2 is 5/2. 0 while the pickup plays. */
 export function beatOfBar(place: Fraction, pickup: Fraction, meter: Meter): Fraction {
   const beats = beatsAfterPickup(place, pickup, meter);
   if (beats === null) return makeFraction(0, 1);
@@ -21,7 +21,7 @@ export function beatOfBar(place: Fraction, pickup: Fraction, meter: Meter): Frac
   return addFractions(subtractFractions(beats, beatsInEarlierBars), makeFraction(1, 1));
 }
 
-/** The bar at a place in the music, from 1, or 0 while the pickup plays, as in v3. */
+/** The bar at a place in the music, from 1, or 0 while the pickup plays. */
 export function barAt(place: Fraction, pickup: Fraction, meter: Meter): number {
   const beats = beatsAfterPickup(place, pickup, meter);
   if (beats === null) return 0;

@@ -6,7 +6,7 @@ export default defineBlock({
   palette: 'pitch',
   shape: 'holder',
   mouths: ['do'],
-  // Raises each pitch's own letter a semitone: sharp mi is mi♯. v3 moved it and spelled it by the key, as fa.
+  // Raises each pitch's own letter a semitone: sharp mi is mi♯, not fa.
   *run(ctx) {
     return yield* runMouthWithPitchChange(ctx, { kind: 'accidental', semitones: 1 });
   },

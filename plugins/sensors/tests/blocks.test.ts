@@ -31,7 +31,7 @@ test('key gives the last key pressed, and empty text before any', async () => {
   expect(runBlock(keyBlock, world.ctx)).toBe('ArrowUp');
 });
 
-test('key code gives v3’s code once, then 0 until the next key, like v3’s keyboard block', async () => {
+test('key code gives the code once, then 0 until the next key', async () => {
   const world = await startBlocks();
 
   await world.pressKey('ArrowLeft');
@@ -101,7 +101,7 @@ test('an answer that is not a number stays text', async () => {
   expect(memory.answer).toBe('yes');
 });
 
-test('answer gives 0 before any question, as in v3', async () => {
+test('answer gives 0 before any question', async () => {
   const world = await startBlocks({ answer: 0 });
 
   expect(runBlock(answerBlock, world.ctx)).toBe(0);

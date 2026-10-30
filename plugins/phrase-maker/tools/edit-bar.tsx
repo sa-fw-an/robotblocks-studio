@@ -92,7 +92,7 @@ function PickedRowEditor(props: EditBarProps & { index: number }): ReactNode {
   );
 }
 
-/** The actions for the picked row or column, like v3's pie menus: change a row, split, join, add and remove. */
+/** The actions for the picked row or column: change a row, split, join, add and remove. */
 export function EditBar(props: EditBarProps): ReactNode {
   const { selection } = props;
   if (selection === undefined) return null;

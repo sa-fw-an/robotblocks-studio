@@ -1,7 +1,7 @@
 import { defineBlock } from '@rbs/plugin-api';
 import { WAVES } from '../design-parts';
 
-// Inside a timbre block, the instrument is a synth of this wave and its first partials (v3 oscillator).
+// Inside a timbre block, the instrument is a synth of this wave and its first partials.
 export default defineBlock({
   name: 'oscillator',
   palette: 'music.tone',

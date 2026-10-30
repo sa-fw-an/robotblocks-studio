@@ -7,7 +7,7 @@ export default defineBlock({
   name: 'load-heap',
   palette: 'heap',
   shape: 'command',
-  // A JSON or text file added to the project, holding a list like [1, 2, 3] (v3's load heap).
+  // A JSON or text file added to the project, holding a list like [1, 2, 3].
   slots: { file: { type: 'file', default: { asset: '' } } },
   run(ctx, { file }) {
     const text = ctx.service<DataService>('data').readFile(file);

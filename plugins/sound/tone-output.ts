@@ -14,7 +14,7 @@ const STEAL_FADE_SECONDS = 0.01;
 // A voice is let go a little after its fade-out ends, so it is silent by then.
 const LET_GO_MARGIN_SECONDS = 0.1;
 const MILLISECONDS_PER_SECOND = 1000;
-// Improved over v3: a gentle limiter at the end, so many loud voices together never clip and crackle.
+// A gentle limiter at the end, so many loud voices together never clip and crackle.
 const LIMIT_DECIBELS = -3;
 // The limiter's compressor holds sound back by 6 ms to look ahead, in Chromium, WebKit and Firefox
 // alike (measured). outputLatency covers only the audio device, so it leaves this out (07 §3.1).

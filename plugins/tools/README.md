@@ -16,7 +16,7 @@ Nothing.
     right of the other stacks, with fresh ids like `tool1`. One tool action is one undo (05 §4.3).
   - `addActionStep(project, word, blocks, label)`: one edit step that adds a `logic.action`
     holding the blocks, as a new stack: a tool's "save as action". It is named the word, or the
-    word with the first free number, like `stair1`, as v3 names saved actions.
+    word with the first free number, like `stair1`, so no two actions share a name.
 
 ## Messages it sends
 

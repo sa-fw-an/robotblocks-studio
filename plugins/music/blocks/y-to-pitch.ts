@@ -12,7 +12,7 @@ export default defineBlock({
   shape: 'value',
   gives: 'music.pitch',
   slots: { y: { type: 'number', default: 50 } },
-  // Turns a height on the stage into the staff pitch there, spelled as the key's scale spells that letter: F in G major is F♯, as in v3.
+  // Turns a height on the stage into the staff pitch there, spelled as the key's scale spells that letter: F in G major is F♯.
   run(ctx, { y }) {
     const step = Math.floor(y / STAFF_STEP_HEIGHT + 1 / 2);
     const octaves = Math.floor(step / LETTERS.length);

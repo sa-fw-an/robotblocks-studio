@@ -1,6 +1,6 @@
 import type { SlotDefinition } from '@rbs/plugin-api';
 
-/** A slot for how strong an effect is, 0 to 100, as v3's tremolo, chorus and distortion blocks have. */
+/** A slot for how strong an effect is, 0 to 100, for tremolo, chorus and distortion. */
 export function strengthSlot(strength: number) {
   return {
     type: 'number',

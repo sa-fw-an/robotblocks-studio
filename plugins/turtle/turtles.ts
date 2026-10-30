@@ -10,7 +10,7 @@ const HOME_SHADE = 50;
 const HOME_GREY = 100;
 const HOME_PEN_SIZE = 5;
 const HOME_FONT = 'sans-serif';
-// v3's bezier control points, so its lessons draw the same curves.
+// The bezier control points a new turtle starts with, so lessons draw the same curves.
 const HOME_CONTROL_POINT_1 = { x: 100, y: 75 };
 const HOME_CONTROL_POINT_2 = { x: 100, y: 25 };
 const DEGREES_IN_A_TURN = 360;

@@ -29,7 +29,7 @@ function stairStyle(widthPercent: number, isSounding: boolean): CSSProperties {
   };
 }
 
-/** One stair: a button that plays it, and the stair itself, which adds a new stair the ratio away (v3 _dissectStair). */
+/** One stair: a button that plays it, and the stair itself, which adds a new stair the ratio away. */
 export function StairRow(props: StairRowProps): ReactNode {
   const { api, stair, ratio } = props;
   const pitch = pitchLabel(nearestPitch(stair.hz));

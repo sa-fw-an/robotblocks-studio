@@ -5,7 +5,7 @@ import { chooseSynthStep, setSettingStep } from '../timbre-edits';
 import type { SectionProps } from './section-props';
 import { SettingChoice, SettingSlider } from './setting-slider';
 
-// Each kind of synth and the block that makes it, in the order v3's Timbre tool shows them.
+// Each kind of synth and the block that makes it, in the order the tool shows them.
 const KINDS = [
   { kind: 'oscillator', block: 'timbre.oscillator' },
   { kind: 'am', block: 'timbre.am-synth' },
@@ -13,7 +13,7 @@ const KINDS = [
   { kind: 'duo', block: 'timbre.duo-synth' },
 ] as const;
 
-// Slider ends near v3's own pie menus; a typed slot on the block can still go further.
+// Slider ends cover the usual range; a typed slot on the block can still go further.
 const MOST_PARTIALS = 20;
 const MOST_HARMONICITY = 8;
 const MOST_MODULATION = 30;

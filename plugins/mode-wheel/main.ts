@@ -5,7 +5,7 @@ import { ModeWheelView } from './mode-wheel-view';
 export default definePlugin({
   blocks: [modeWheelBlock],
   templates: [
-    // v3's mode macro (WidgetBlocks.js `modewidget`): set key C major inside.
+    // The palette's mode wheel: set key C major inside.
     {
       name: 'mode-wheel',
       palette: 'tools.tools',

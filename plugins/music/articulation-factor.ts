@@ -2,7 +2,7 @@ import { defineBlock, divideFractions, makeFraction, multiplyFractions } from '@
 import type { Articulation } from './memory';
 import musicMemory from './memory';
 
-// v3 keeps a staccato as 1 over its length and a slur as minus that, on one list (v3 OrnamentBlocks.js).
+// A staccato is kept as 1 over its length and a slur as minus that, on one list.
 /** A value block giving 1 over the length of the staccato or slur around it: less than 0 inside the other kind, 0 outside both. */
 export function articulationFactorBlock(name: string, kind: Articulation['kind']) {
   return defineBlock({

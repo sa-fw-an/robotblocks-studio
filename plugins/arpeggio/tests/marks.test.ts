@@ -46,7 +46,7 @@ test('a note whose name music cannot read has no frequency, so it plays as a res
   expect(note?.hz).toBeUndefined();
 });
 
-test('the grid has the block’s 2 to 20 steps, else 4, as in v3', () => {
+test('the grid has the block’s 2 to 20 steps, else 4', () => {
   expect(readColumnCount(projectWithColumns(8), 'tool1')).toBe(8);
   expect(readColumnCount(projectWithColumns(30), 'tool1')).toBe(4);
   expect(readColumnCount(projectWithColumns(8), undefined)).toBe(4);

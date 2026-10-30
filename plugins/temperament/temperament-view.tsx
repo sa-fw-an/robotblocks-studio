@@ -87,7 +87,7 @@ function TemperamentButtons({ api, choice, player }: ButtonsProps): ReactNode {
 
 type CustomButtonsProps = ChoiceProps & { pickedStep: number | undefined; edit: CustomEdits };
 
-// Any temperament can be the start of a custom one, as v3's Edit starts from the one shown.
+// Any temperament can be the start of a custom one: Edit starts from the one shown.
 function EditAsCustomButton({ api, choice, change, edit }: CustomButtonsProps): ReactNode {
   return (
     <button

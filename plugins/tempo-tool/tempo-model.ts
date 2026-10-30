@@ -1,7 +1,7 @@
 // The same limits as music's tempo blocks (07 §7).
 const LOWEST_TEMPO = 30;
 const HIGHEST_TEMPO = 1000;
-// v3's faster and slower buttons change the tempo by a tenth (tempo.js speedUp, slowDown).
+// The faster and slower buttons change the tempo by a tenth.
 const STEP_PART = 0.1;
 // Taps further apart than this start a new count, and only the last few taps count (tempo.js tapTempo).
 const TAP_RESET_MILLISECONDS = 2000;

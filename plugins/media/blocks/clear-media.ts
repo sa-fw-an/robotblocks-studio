@@ -6,7 +6,7 @@ export default defineBlock({
   name: 'clear-media',
   palette: 'media',
   shape: 'command',
-  // v3's erase media: takes off the pictures this thread's turtle showed. Shown text is part of the drawing.
+  // Takes off the pictures this thread's turtle showed. Shown text is part of the drawing.
   run(ctx) {
     const shared = ctx.sharedMemory(memory);
     const stage = ctx.service<StageService>('stage');

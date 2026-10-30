@@ -3,7 +3,7 @@ import type { Gain } from 'tone';
 import type { ThreadId } from '@rbs/plugin-api';
 import type { SoundScopeService } from './services';
 
-// About 46 ms at 44.1 kHz: a few waves of a low note. v3 kept 8192 samples but showed only the first 1/40.
+// About 46 ms at 44.1 kHz: a few waves of a low note.
 const WAVE_SAMPLES = 2048;
 
 /** The `sound.scope` service, and a way to let go of it when the plugin is switched off. */
@@ -22,7 +22,7 @@ function readAnalyser(analyser: AnalyserNode): Float32Array {
   return wave;
 }
 
-/** Makes the scope over each thread's gain, like v3's one analyser per turtle. A thread's analyser is made the first time a tool reads it, so a run alone never makes one. */
+/** Makes the scope over each thread's gain: one analyser per turtle. A thread's analyser is made the first time a tool reads it, so a run alone never makes one. */
 export function makeSoundScope(threadOutputs: ReadonlyMap<ThreadId, Gain>): SoundScope {
   const analysers = new Map<ThreadId, AnalyserNode>();
   return {

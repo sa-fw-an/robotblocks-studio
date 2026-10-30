@@ -1,5 +1,5 @@
-// General MIDI program numbers (0 to 127) for each instrument, from v3's MIDI_INSTRUMENTS
-// (musicutils-constants.js), keyed by our full instrument names.
+// General MIDI program numbers (0 to 127) for each instrument, keyed by our full
+// instrument names.
 const PROGRAMS: Record<string, number> = {
   'sound.piano': 0,
   'sound.violin': 40,
@@ -30,7 +30,7 @@ const PROGRAMS: Record<string, number> = {
   'sound.sawtooth': 81,
   'sound.triangle': 81,
   'sound.vibraphone': 11,
-  // Not in v3's table, so each takes the nearest General MIDI sound.
+  // No exact match, so each takes the nearest General MIDI sound.
   'sound.harmonium': 20,
   'sound.mandolin': 25,
   'sound.am': 81,
@@ -38,10 +38,10 @@ const PROGRAMS: Record<string, number> = {
   'sound.duo': 81,
 };
 
-// v3 plays an instrument it has no number for as Acoustic Grand Piano.
+// An instrument with no number plays as Acoustic Grand Piano.
 const DEFAULT_PROGRAM = 0;
 
-// General MIDI drum keys for each kit sound, from v3's DRUM_MIDI_MAP, keyed by our full names.
+// General MIDI drum keys for each kit sound, keyed by our full names.
 const DRUM_KEYS: Record<string, number> = {
   'drums.snare': 38,
   'drums.kick': 36,
@@ -62,12 +62,12 @@ const DRUM_KEYS: Record<string, number> = {
   'drums.clap': 39,
   'drums.slap': 40,
   'drums.raindrop': 88,
-  // Not in v3's table, so each takes the nearest General MIDI drum.
+  // No exact match, so each takes the nearest General MIDI drum.
   'drums.bass-drum': 35,
   'drums.splash': 55,
 };
 
-// v3 plays a drum it has no key for as the bass drum.
+// A drum with no key plays as the bass drum.
 const DEFAULT_DRUM_KEY = 36;
 
 /** The General MIDI program an instrument plays as, like 40 for `sound.violin`. */

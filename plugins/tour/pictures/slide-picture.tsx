@@ -65,7 +65,7 @@ function Corner({ find, lit }: { find: Find; lit: string }): ReactNode {
   );
 }
 
-// Each slide's picture by name. Each is built from the window's own parts; none come from v3's image files.
+// Each slide's picture by name. Each is built from the window's own parts, not from image files.
 const PICTURES = {
   stack: ({ find }: PictureParts) => <StartStack find={find} />,
   turtle: ({ find, look }: PictureParts) => <StageWithTurtle find={find} look={look} mark="none" />,

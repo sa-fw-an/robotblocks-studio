@@ -11,7 +11,7 @@ function fifthSteps(stepsPerOctave: number): number {
   return Math.round(stepsPerOctave * PURE_FIFTH_IN_OCTAVES);
 }
 
-// v3 shared out each letter's steps by hand, so 31 steps had C♯ one step above C; by fifths it is two.
+// Each letter's steps come from fifths, not by hand: in 31 steps C♯ is two steps above C.
 /** The steps above C0 of a pitch in an equal temperament, counted by fifths: 19 steps has C♯ 1 and D♭ 2 above C. */
 export function edoStepsOf(name: PitchName, octave: number, stepsPerOctave: number): number {
   const fifths = fifthsAboveC(name);

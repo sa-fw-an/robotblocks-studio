@@ -1,7 +1,6 @@
 # data plugin
 
-A heap of values for each stack, and dictionaries of named values, as in v3's Heap and
-Dictionary palettes (`js/blocks/HeapBlocks.js`, `DictBlocks.js`, `turtleactions/DictActions.js`).
+A heap of values for each stack, and dictionaries of named values.
 
 ## Blocks
 
@@ -10,7 +9,7 @@ Dictionary palettes (`js/blocks/HeapBlocks.js`, `DictBlocks.js`, `turtleactions/
 | Heap | `push`, `pop`, `index`, `set-entry`, `length`, `is-empty`, `empty`, `reverse`, `heap`, `show-heap`, `save-heap`, `set-heap`, `load-heap` |
 | Dictionary | `set`, `get`, `dictionary`, `show-dictionary`, `save-dictionary`, `set-dictionary`, `load-dictionary` |
 
-As in v3:
+How they behave:
 
 - `pop` on an empty heap gives 0, and `get` gives 0 for a missing dictionary or key.
 - `index` and `set-entry` count from 1; `index -1` is the last value. A place past the end

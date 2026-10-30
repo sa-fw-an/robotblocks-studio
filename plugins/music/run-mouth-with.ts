@@ -26,7 +26,7 @@ export function* runMouthWithPitchChange(
   return yield* runMouthWith(ctx, 'pitchChanges', pitchChanges);
 }
 
-/** Runs a Holder's mouth after `change` has changed the volumes, then puts the volume, every instrument's and every drum's back, as v3 does. */
+/** Runs a Holder's mouth after `change` has changed the volumes, then puts the volume, every instrument's and every drum's back. */
 export function* runMouthKeepingVolumes(
   ctx: BlockCtx,
   change: (thread: MusicThreadMemory) => void,
@@ -45,7 +45,7 @@ export function* runMouthKeepingVolumes(
   return signal;
 }
 
-/** Runs a Holder's mouth with each note this much louder than the one before (softer below 0), then puts the volumes back, as v3's crescendo does. */
+/** Runs a Holder's mouth with each note this much louder than the one before (softer below 0), then puts the volumes back. */
 export function* runMouthWithCrescendo(
   ctx: BlockCtx,
   change: number,
@@ -59,7 +59,7 @@ export function* runMouthWithCrescendo(
   return signal;
 }
 
-// v3 chains the effects in this order, and keeps only the innermost of each kind (v3 synthutils.js).
+// The effects chain in this order, and keeps only the innermost of each kind.
 const EFFECT_ORDER: readonly SoundEffect['kind'][] = ['distortion', 'tremolo', 'phaser', 'chorus'];
 
 /** Runs a Holder's mouth with this sound effect on every note inside, in place of one of the same kind. */

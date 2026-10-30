@@ -9,12 +9,12 @@ export type Stair = { hz: number; fromHz: number; top: number; bottom: number };
 /** How a new stair is made from a clicked one: its frequency times `top / bottom`, like 3/2 for a fifth up. */
 export type Ratio = { top: number; bottom: number };
 
-// v3 keeps stairs from A0 to C10 (pitchstaircase.js MIN_FREQUENCY, MAX_FREQUENCY).
+// Stairs stay from A0 to C10.
 const LOWEST_HZ = 27.5;
 const HIGHEST_HZ = 16744.04;
-// Two stairs this close are the same stair, as in v3.
+// Two stairs this close are the same stair.
 const SAME_HZ = 0.001;
-// v3's pitch staircase block holds sol 3 when nothing else is inside.
+// The pitch staircase block holds sol 3 when nothing else is inside.
 const DEFAULT_PITCH = { name: 'sol', octave: 3 };
 
 function hertzOf(pitch: { name: string; octave: number }, pitches: MusicPitchesService) {
@@ -50,7 +50,7 @@ function highestFirst(stairs: readonly Stair[]): Stair[] {
   return stairs.toSorted((first, second) => second.hz - first.hz);
 }
 
-/** A stair for each pitch or hertz block in the tool block's mouth, highest first, as v3 builds them; sol 3 when there are none. */
+/** A stair for each pitch or hertz block in the tool block's mouth, highest first; sol 3 when there are none. */
 export function readSetupStairs(
   setup: readonly FoundBlock[],
   pitches: MusicPitchesService,
@@ -81,7 +81,7 @@ export function nextStair(from: Stair, ratio: Ratio): Stair {
   };
 }
 
-/** Whether a stair's frequency is inside v3's range, A0 to C10. */
+/** Whether a stair's frequency is inside the range, A0 to C10. */
 export function isInRange(stair: Stair): boolean {
   return stair.hz >= LOWEST_HZ && stair.hz <= HIGHEST_HZ;
 }
@@ -91,7 +91,7 @@ export function addStair(stairs: readonly Stair[], stair: Stair): Stair[] {
   return highestFirst([...stairs, stair]);
 }
 
-/** A typed ratio number: a whole number above 0, or `instead` (v3's 3 and 2) when it isn't one. */
+/** A typed ratio number: a whole number above 0, or `instead` (3 or 2) when it isn't one. */
 export function readRatioNumber(text: string, instead: number): number {
   const typed = Math.floor(Number(text));
   return Number.isFinite(typed) && typed > 0 ? typed : instead;

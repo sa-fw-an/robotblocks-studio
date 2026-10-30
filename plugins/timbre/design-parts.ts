@@ -1,9 +1,9 @@
 import type { FilterKind, Wave } from '../sound/services';
 
-/** The oscillator block's waves, as v3's OSCTYPES. */
+/** The oscillator block's waves. */
 export const WAVES = ['sine', 'square', 'triangle', 'sawtooth'] as const satisfies readonly Wave[];
 
-/** The filter block's kinds, as v3's FILTERTYPES. */
+/** The filter block's kinds. */
 export const FILTER_KINDS = [
   'highpass',
   'lowpass',

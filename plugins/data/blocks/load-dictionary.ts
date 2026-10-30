@@ -7,7 +7,7 @@ export default defineBlock({
   name: 'load-dictionary',
   palette: 'dictionary',
   shape: 'command',
-  // A JSON or text file added to the project, holding an object like {"key": 0} (v3's load dictionary).
+  // A JSON or text file added to the project, holding an object like {"key": 0}.
   slots: { ...DICTIONARY_NAME_SLOTS, file: { type: 'file', default: { asset: '' } } },
   run(ctx, { name, file }) {
     const text = ctx.service<DataService>('data').readFile(file);

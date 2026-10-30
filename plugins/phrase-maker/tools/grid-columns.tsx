@@ -2,7 +2,7 @@ import { fractionToNumber } from '@rbs/plugin-api';
 import type { ReactNode } from 'react';
 import type { Grid, GridColumn } from '../grid';
 
-// Like v3, a column is as wide as its note is long, so a 1/2 note looks twice as long as a 1/4 note.
+// A column is as wide as its note is long, so a 1/2 note looks twice as long as a 1/4 note.
 const WHOLE_NOTE_WIDTH_PX = 192;
 const NARROWEST_COLUMN_PX = 44;
 // Each cell keeps 1 px of space on both sides (phrase-maker.css).

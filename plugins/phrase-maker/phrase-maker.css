@@ -117,7 +117,7 @@
   text-overflow: ellipsis;
 }
 
-/* The column that sounds now is tinted with the accent, as v3 lit up the playing column. */
+/* The column that sounds now is tinted with the accent. */
 .phrase-maker-grid td[data-playing] .phrase-maker-cell {
   border-color: var(--ui-accent);
   background: var(--rbs-surface-selected);

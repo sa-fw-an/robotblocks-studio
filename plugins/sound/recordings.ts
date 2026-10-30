@@ -19,7 +19,7 @@ export function silentStart(channels: readonly Float32Array[]): number {
   return length;
 }
 
-/** The pitch in hertz of a note name like `C4` or `F#5`, as v3's SAMPLECENTERNO writes them, in equal temperament. */
+/** The pitch in hertz of a note name like `C4` or `F#5`, in equal temperament. */
 export function noteToHz(note: string): number {
   const [, letter = '', sharp, octave] = NOTE_NAME.exec(note) ?? [];
   const keysAboveC = KEYS_ABOVE_C[letter];
@@ -38,7 +38,7 @@ export function pickRecording(
   recordings: readonly Recording[],
   hz: number,
 ): { url: string; recordedHz: number } {
-  // A recording tuned up counts as made lower, so every note plays it faster (v3 sampler.js).
+  // A recording tuned up counts as made lower, so every note plays it faster.
   const choices = recordings.map(({ url, note, cents = 0 }) => ({
     url,
     recordedHz: noteToHz(note) / 2 ** (cents / CENTS_PER_OCTAVE),

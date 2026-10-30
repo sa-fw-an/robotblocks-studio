@@ -6,7 +6,7 @@ export default defineBlock({
   palette: 'heap',
   shape: 'value',
   gives: 'anything',
-  // -1 is the last entry, as in v3.
+  // -1 is the last entry.
   slots: { index: { type: 'number', default: 1 } },
   run: (ctx, { index }) => readHeapEntry(heapOf(ctx), index),
 });

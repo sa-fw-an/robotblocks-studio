@@ -11,7 +11,7 @@ export default defineBlock({
     size: { type: 'number', default: 55, rules: { more: 0 } },
     picture: { type: 'anything', default: '' },
   },
-  // v3's avatar block: the turtle wears the picture, `size` stage units wide. No picture keeps its own look, as in v3.
+  // The turtle wears the picture, `size` stage units wide. No picture keeps its own look.
   run(ctx, { size, picture }) {
     if (picture === '') return;
     const read = readPicture(picture);

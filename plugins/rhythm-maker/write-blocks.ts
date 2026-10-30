@@ -30,7 +30,7 @@ type Writer = {
   actions: BlockId[];
 };
 
-/** Pieces in a row with the same length and the same rest: v3 writes them as one block. */
+/** Pieces in a row with the same length and the same rest: they are written as one block. */
 type Run = { count: number; value: Fraction; isRest: boolean };
 
 function makeWriter(project: Project): Writer {
@@ -61,7 +61,7 @@ function addChain(writer: Writer, blocks: ProjectBlock[]): BlockId | undefined {
   return below;
 }
 
-// v3 adds a number to a taken name, like "rhythm1", so each call finds one action.
+// A taken name gets a number, like "rhythm1", so each call finds one action.
 function freeName(writer: Writer, wanted: string): string {
   let name = wanted;
   for (let number = 1; writer.names.has(name.toLowerCase()); number++) name = `${wanted}${number}`;
@@ -89,7 +89,7 @@ function isSameRun(run: Run, cell: RulerCell): boolean {
   );
 }
 
-/** Groups pieces in a row that have the same length and the same rest, as v3 counts them into one block. */
+/** Groups pieces in a row that have the same length and the same rest, to count them into one block. */
 export function runsOf(cells: readonly RulerCell[]): Run[] {
   const runs: Run[] = [];
   for (const cell of cells) {
@@ -100,7 +100,7 @@ export function runsOf(cells: readonly RulerCell[]): Run[] {
   return runs;
 }
 
-/** Every place any ruler splits, merged into one list of lengths (v3's merged rulers). Rests are not kept, as in v3. */
+/** Every place any ruler splits, merged into one list of lengths. Rests are not kept. */
 export function mergedValues(rulers: readonly Ruler[]): Fraction[] {
   const places = new Map<string, Fraction>();
   for (const ruler of rulers) {
@@ -119,7 +119,7 @@ export function placeFor(project: Project, toolBlock: BlockId | undefined): Posi
   return { x: toolStack.x + GAP_BESIDE_TOOL, y: toolStack.y };
 }
 
-/** The one edit step "Save rhythms" applies: an action of rhythm blocks, merged from every ruler (v3's save). */
+/** The one edit step "Save rhythms" applies: an action of rhythm blocks, merged from every ruler. */
 export function makeRhythmsStep(
   project: Project,
   rulers: readonly Ruler[],
@@ -136,7 +136,7 @@ export function makeRhythmsStep(
   return finish(writer, 'rhythm-maker.steps.saveRhythms');
 }
 
-// A note holding the drum, or a rest; several in a row go in a repeat, as v3's drum machine does.
+// A note holding the drum, or a rest; several in a row go in a repeat.
 function runBlock(writer: Writer, drum: string, run: Run): ProjectBlock {
   const sound: ProjectBlock = run.isRest
     ? { name: 'music.rest' }

@@ -43,7 +43,7 @@ function bookPitches(
   for (const hz of hzs) player.sound.play(pitchBooking(player, note, hz, part));
 }
 
-// Like v3, a neighbour note is one note that sounds as three parts; staccato and slur don't change them.
+// A neighbour note is one note that sounds as three parts; staccato and slur don't change them.
 function bookPitchParts(player: Player, note: PlannedNote): void {
   const hzs = note.pitches.map((pitch) => pitch.hz);
   const neighbour = note.neighbour;

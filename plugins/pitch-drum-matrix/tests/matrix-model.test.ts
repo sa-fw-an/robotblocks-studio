@@ -20,7 +20,7 @@ test('pitch blocks are the rows and play-drum blocks the columns, each drum once
   expect(matrix.drums).toEqual(['tom']);
 });
 
-test('with nothing inside, the matrix starts with v3’s three pitches and three drums', () => {
+test('with nothing inside, the matrix starts with three pitches and three drums', () => {
   const matrix = readMatrix([]);
 
   expect(matrix.pitches.map((pitch) => pitch.name)).toEqual(['sol', 'mi', 're']);

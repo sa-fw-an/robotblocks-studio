@@ -47,7 +47,7 @@ test("driving another stack's turtle moves that turtle, and giving it back moves
   expect(turtleService.read(thread.ctx, 's2').y).toBe(40);
 });
 
-test("moving another stack's turtle draws its line, as v3's set turtle does", () => {
+test("moving another stack's turtle draws its line", () => {
   const run = makeFakeRun();
 
   turtleService.moveTo(makeFakeThread(run, 's1').ctx, 's2', 50, 0);

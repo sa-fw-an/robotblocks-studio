@@ -19,7 +19,7 @@ test('major has the gaps 2 2 1 2 2 2 1', () => {
   expect(gapsOf(major())).toEqual([2, 2, 1, 2, 2, 2, 1]);
 });
 
-test('turning major right gives locrian, as on v3’s wheel', () => {
+test('turning major right gives locrian', () => {
   expect(findModeName(rotateSteps(major(), 1), MODES_STAND_IN)).toBe('locrian');
 });
 
@@ -51,7 +51,7 @@ test('every mode in music’s list loads, like hirajoshi, and the wheel names it
   expect(findModeName(hirajoshi, MODES_STAND_IN)).toBe('hirajoshi');
 });
 
-test('Play goes up the mode, plays the octave, then comes back down, as v3 does', () => {
+test('Play goes up the mode, plays the octave, then comes back down', () => {
   const pentatonic = stepsOfMode('major-pentatonic', MODES_STAND_IN) ?? [];
 
   expect(playOrder(pentatonic)).toEqual([0, 2, 4, 7, 9, 12, 9, 7, 4, 2, 0]);

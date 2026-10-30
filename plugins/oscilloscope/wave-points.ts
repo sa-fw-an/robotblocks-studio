@@ -1,7 +1,7 @@
 /** A point of the wave's line, in canvas pixels. */
 export type WavePoint = { x: number; y: number };
 
-// v3 zooms by a third each press, and never out past the whole wave (oscilloscope.js).
+// Each press zooms by a third, and never out past the whole wave.
 const ZOOM_STEP = 4 / 3;
 export const DEFAULT_ZOOM = 8;
 
@@ -13,7 +13,7 @@ export function zoomOut(zoom: number): number {
   return Math.max(1, zoom / ZOOM_STEP);
 }
 
-/** The line of the wave's first samples that fit: `zoom` times wider than the whole wave would be, as v3 draws it. */
+/** The line of the wave's first samples that fit: `zoom` times wider than the whole wave would be. */
 export function wavePoints(
   wave: Float32Array,
   size: { width: number; height: number },

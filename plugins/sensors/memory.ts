@@ -1,7 +1,7 @@
 import type { PluginMemory } from '@rbs/plugin-api';
 
 type SensorsThreadMemory = {
-  // The last answer an `ask` block got in this thread; 0 before any, as in v3.
+  // The last answer an `ask` block got in this thread; 0 before any.
   answer: number | string;
 };
 

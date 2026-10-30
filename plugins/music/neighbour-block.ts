@@ -4,7 +4,7 @@ import type { Neighbour } from './memory';
 import { noteValueOrFail } from './note-value';
 import { runMouthWith } from './run-mouth-with';
 
-/** A neighbour Holder: each note inside visits the pitch `steps` away and comes back, as v3's neighbor blocks do. */
+/** A neighbour Holder: each note inside visits the pitch `steps` away and comes back. */
 export function neighbourBlock(name: string, move: Neighbour['move']) {
   return defineBlock({
     name,

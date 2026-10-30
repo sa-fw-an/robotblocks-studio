@@ -32,7 +32,7 @@ function isSameThreads(first: readonly ThreadId[], second: readonly ThreadWave[]
 /** What the view draws: the threads that have sounded, and the box holding one canvas for each, in that order. */
 export type WaveDrawing = { threads: ThreadId[]; boxRef: RefObject<HTMLDivElement | null> };
 
-/** Draws each thread's sound on every screen frame, as v3 draws one wave per turtle. Paused, it keeps drawing the last waves, so zoom still works. */
+/** Draws each thread's sound on every screen frame, one wave per turtle. Paused, it keeps drawing the last waves, so zoom still works. */
 export function useWaveDrawing(api: PluginApi, zoom: number, isPaused: boolean): WaveDrawing {
   const boxRef = useRef<HTMLDivElement>(null);
   const lastWaves = useRef<ThreadWave[]>([]);

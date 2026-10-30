@@ -3,14 +3,14 @@ import type { PlainValue } from '@rbs/plugin-api';
 /** One number slot of an effect block: the value the Timbre tool starts it at, and its slider's ends. */
 type EffectSetting = { slot: string; start: number; min: number; max: number; step: number };
 
-/** An effect block from the music plugin that a timbre can hold, as v3's Effects tab adds it (timbre.js `_effects`). */
+/** An effect block from the music plugin that a timbre can hold, as the Effects part adds it. */
 export type TimbreEffect = { kind: string; block: string; settings: EffectSetting[] };
 
-// v3's Effects tab adds these blocks with these numbers; most of its sliders go from 0 to 100.
+// The Effects part adds these blocks with these numbers; most of its sliders go from 0 to 100.
 const RATE = { slot: 'rate', min: 0.5, max: 100, step: 0.5 };
 const STRENGTH = { min: 0, max: 100, step: 1 };
 
-/** The five effects, in the order v3's Effects tab lists them. */
+/** The five effects, in the order the Effects part lists them. */
 export const EFFECTS: TimbreEffect[] = [
   {
     kind: 'tremolo',
@@ -50,10 +50,10 @@ export const EFFECTS: TimbreEffect[] = [
   },
 ];
 
-/** The vibrato block's rate is a note value; v3's Effects tab starts it at 1/16. */
+/** The vibrato block's rate is a note value; the Effects part starts it at 1/16. */
 const VIBRATO_RATE_START = '1/16';
 
-/** The note values the vibrato rate list offers, as v3's rate slider steps through them. */
+/** The note values the vibrato rate list offers, as the rate slider steps through them. */
 export const VIBRATO_RATES = ['1/64', '1/48', '1/32', '1/16', '1/12', '1/8', '1/4', '1/2', '1'];
 
 /** The slots the tool gives a new effect block, and the values a missing slot reads as. */

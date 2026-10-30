@@ -72,7 +72,7 @@ test('the pitch wheel shows names as solfège or letters, as the pitch-names set
   ]);
 });
 
-test('the pitch wheel can show solfège with v3 East Indian names, keeping the solfège underneath', () => {
+test('the pitch wheel can show solfège with East Indian names, keeping the solfège underneath', () => {
   const { shown } = renderPicker(
     PitchWheel,
     { name: 'sol', octave: 4 },

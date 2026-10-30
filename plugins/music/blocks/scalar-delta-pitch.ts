@@ -7,7 +7,7 @@ export default defineBlock({
   palette: 'pitch',
   shape: 'value',
   gives: 'number',
-  // v3's "scalar change in pitch": scale steps from the pitch before the last one to the last one, less than 0 going down.
+  // Scale steps from the pitch before the last one to the last one, less than 0 going down.
   run(ctx) {
     const pitches = lastTwoSemitones(ctx);
     if (pitches === null) return 0;

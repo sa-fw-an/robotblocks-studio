@@ -26,7 +26,7 @@ test("turtle x, y, heading and colour read the named turtle's", () => {
   expect(values).toEqual([30, -40, 90, 70]);
 });
 
-test('a name no turtle has fails kindly, as v3 says "Cannot find turtle"', () => {
+test('a name no turtle has fails kindly with "Cannot find turtle"', () => {
   const world = worldWithMyrtle();
 
   expect(() => runBlock(threadX, world, { name: 'Gamera' })).toThrow(new FakeFailure('noThread'));

@@ -10,7 +10,7 @@ export default defineBlock({
   shape: 'holder',
   slots: { length: noteValueSlot('1/32') },
   mouths: ['do'],
-  // Each note inside sounds only this long, then is quiet until its time is up, as in v3.
+  // Each note inside sounds only this long, then is quiet until its time is up.
   *run(ctx, { length }) {
     const articulation: Articulation = { kind: 'staccato', length: noteValueOrFail(ctx, length) };
     return yield* runMouthWith(ctx, 'articulation', articulation);

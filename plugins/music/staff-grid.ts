@@ -9,17 +9,17 @@ import type { KeySign } from './key-signature';
 import { LETTERS } from './pitch-names';
 import { BASS_CLEF, C_CLEF, TREBLE_CLEF } from './staff-clefs';
 
-/** The staffs `show-staff` can show, as v3's grid block names them. */
+/** The staffs `show-staff` can show. */
 export const STAFF_NAMES = ['treble', 'grand', 'mezzo-soprano', 'alto', 'tenor', 'bass'] as const;
 export type StaffName = (typeof STAFF_NAMES)[number];
 
-/** On a staff, each line or space is one letter higher, 12.5 stage units apart, with C4 at y 0, as in v3. */
+/** On a staff, each line or space is one letter higher, 12.5 stage units apart, with C4 at y 0. */
 export const STAFF_STEP_HEIGHT = 12.5;
 
 /** Where a column of labels sits: by which edge, and how far in its words and boxes are. */
 type Label = { edge: StageEdgeSide; textX: number; boxX: number; boxWidth: number };
 
-// Sizes in stage units, from v3's staff pictures (v3 js/artwork.js TREBLE and GRAND_G).
+// Sizes in stage units.
 const TOP_LINE_STEPS = 8;
 const GUIDE_STEPS_BEYOND = 6;
 const LINE_WIDTH = 3;
@@ -42,7 +42,7 @@ type Staff = {
   flatSteps: readonly number[];
 };
 
-// The sign heights follow v3's, which moves its treble signs down by octaves (v3 js/activity.js).
+// The treble signs sit lower by whole octaves.
 const TREBLE: Staff = {
   bottomLine: 2,
   clef: TREBLE_CLEF,
@@ -141,7 +141,7 @@ function signMark(staff: Staff, sign: KeySign, place: number): StageGridMark {
   };
 }
 
-/** The picture of a staff grid, like v3's: guide lines, the staff lines, clefs, a name and height for each step, then the key signature. */
+/** The picture of a staff grid: guide lines, the staff lines, clefs, a name and height for each step, then the key signature. */
 export function staffGrid(name: StaffName, signs: readonly KeySign[]): StageRowGrid {
   const staffs = STAFFS[name];
   const lowest = Math.min(...staffs.map((staff) => staff.bottomLine));

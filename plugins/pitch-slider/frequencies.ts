@@ -1,12 +1,12 @@
 import type { FoundBlock } from '../tools/services';
 
-/** The frequencies one slider can reach: an octave below its starting frequency to an octave above (v3 MakeToolbar). */
+/** The frequencies one slider can reach: an octave below its starting frequency to an octave above. */
 export type SliderRange = { lowest: number; highest: number };
 
-// v3's pitch slider block holds hertz 392 when nothing else is inside.
+// The pitch slider block holds hertz 392 when nothing else is inside.
 const DEFAULT_HZ = 392;
 const OCTAVE = 2;
-// The arrow keys move by a semitone of equal temperament, 12 to the octave; Shift moves a whole octave (v3 keyHandler).
+// The arrow keys move by a semitone of equal temperament, 12 to the octave; Shift moves a whole octave.
 const STEPS_PER_OCTAVE = 12;
 const SEMITONE = OCTAVE ** (1 / STEPS_PER_OCTAVE);
 
@@ -23,7 +23,7 @@ export function rangeOf(startingHz: number): SliderRange {
   return { lowest: startingHz / OCTAVE, highest: startingHz * OCTAVE };
 }
 
-/** The frequency `steps` semitones from the nearest semitone above the range's lowest, kept inside the range (v3 _stepFrequency). */
+/** The frequency `steps` semitones from the nearest semitone above the range's lowest, kept inside the range. */
 export function stepFrequency(hz: number, steps: number, range: SliderRange): number {
   const nearestStep = Math.round(Math.log(hz / range.lowest) / Math.log(SEMITONE));
   const stepped = range.lowest * SEMITONE ** (nearestStep + steps);

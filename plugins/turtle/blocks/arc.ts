@@ -4,7 +4,7 @@ import { moveTurtle } from '../moving';
 import { angleSlot } from '../slots';
 import { findTurtle, normalHeading } from '../turtles';
 
-// v3's limit, so a huge angle can't freeze the page.
+// A limit, so a huge angle can't freeze the page.
 const MOST_ARC_DEGREES = 45000;
 
 export default defineBlock({

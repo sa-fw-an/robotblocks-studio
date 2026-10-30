@@ -21,7 +21,7 @@ function freeId(project: Project): BlockId {
 /** A block of this full name with every slot at its default, so the tool can change any slot later. */
 function makeDesignBlock(name: string): ProjectBlock {
   const definition = TIMBRE_BLOCKS[name];
-  // An effect block belongs to the music plugin, so its slots start as v3's Effects tab starts them.
+  // An effect block belongs to the music plugin, so its slots start as the Effects part starts them.
   if (definition === undefined) return { name, slots: effectStarts(name) };
   const slots = definition.slots ?? {};
   const values = Object.entries(slots).map(([slot, definition]): [string, PlainValue] => [

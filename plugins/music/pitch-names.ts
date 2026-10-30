@@ -4,22 +4,22 @@ export type PitchValue = { name: string; octave: number };
 /** A pitch name split into its plain name and its sharps (more than 0) or flats (less than 0): `sol#` is `sol` and 1. */
 export type PitchName = { base: string; accidental: number };
 
-/** The pitch to start from before any pitch has played, like v3's G4. */
+/** The pitch to start from before any pitch has played: G4. */
 export const FIRST_PITCH: PitchValue = { name: 'sol', octave: 4 };
 
 export const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 export const SOLFEGE = ['do', 're', 'mi', 'fa', 'sol', 'la', 'ti'];
-// The East Indian names of do to ti, which v3 shows for solfège; a pitch keeps its solfège name (v3 WESTERN2EISOLFEGENAMES).
+// The East Indian names of do to ti, shown for solfège; a pitch keeps its solfège name.
 export const EAST_INDIAN = ['sa', 're', 'ga', 'ma', 'pa', 'dha', 'ni'];
 // Semitones above C (or above do) for each of the seven names, in the same order.
 export const NAME_STEPS = [0, 2, 4, 5, 7, 9, 11];
 
 const MOST_ACCIDENTALS = 2;
-// A typed pitch with no octave, like `sol`, is in octave 4, as in v3.
+// A typed pitch with no octave, like `sol`, is in octave 4.
 const DEFAULT_OCTAVE = 4;
 const PITCH_WITH_OCTAVE = /^(.*?)\s*(-?\d+)$/;
 
-// v3 also reads x, * and 𝄪 as a double sharp, and 𝄫 as a double flat.
+// x, * and 𝄪 also read as a double sharp, and 𝄫 as a double flat.
 const DOUBLE_SHARPS = ['x', '*', '𝄪'];
 const DOUBLE_FLAT = '𝄫';
 

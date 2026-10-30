@@ -1,6 +1,6 @@
 import type { BlockCtx, Change, Fraction, MayPause, ThreadId } from '@rbs/plugin-api';
 
-/** What a thread has played so far, as v3's turtle pitch number, turtle notes played and turtle note value read it. */
+/** What a thread has played so far, as the turtle pitch number, turtle notes played and turtle note value blocks read it. */
 export type PlayedSoFar = {
   // The last pitch played (sol 4 before any), as a pitch number from the asking thread's offset.
   pitchNumber: number;
@@ -21,7 +21,7 @@ export type MusicService = {
   readPlayed(ctx: BlockCtx, thread: ThreadId): PlayedSoFar | undefined;
 };
 
-/** The `music.tempo` service: the tempo a tool's preview plays at, as v3's tools play at the master tempo (07 §7). */
+/** The `music.tempo` service: the tempo a tool's preview plays at, the master tempo (07 §7). */
 export type MusicTempoService = {
   /** The project's starting tempo, in quarter notes a minute: the tempo setting, 90 unless changed. */
   projectTempo(): number;
@@ -38,9 +38,9 @@ export type MusicPitchesService = {
 /** A mode by music's name, like `dorian`, and the semitones above its tonic of each of its notes. */
 export type NamedMode = { name: string; semitones: readonly number[] };
 
-/** The `music.modes` service: v3's list of modes, so a tool shows the same modes `set-key` knows (11 §5.5). */
+/** The `music.modes` service: the list of modes, so a tool shows the same modes `set-key` knows (11 §5.5). */
 export type MusicModesService = {
-  /** Every mode a key can use, in the order of v3's mode picker, other names for the same mode included. */
+  /** Every mode a key can use, in the order of the mode picker, other names for the same mode included. */
   listModes(): NamedMode[];
 };
 
@@ -54,5 +54,5 @@ export type MusicTuningService = {
   customTemperamentChanges(custom: CustomTemperament): Change[] | undefined;
 };
 
-/** The custom temperament as people write it: one ratio per step, like `1/1` or `1.0595`, and the ratio it repeats at, v3's octave space, like `2/1`. */
+/** The custom temperament as people write it: one ratio per step, like `1/1` or `1.0595`, and the ratio it repeats at, the octave space, like `2/1`. */
 export type CustomTemperament = { ratios: readonly string[]; octave: string };
