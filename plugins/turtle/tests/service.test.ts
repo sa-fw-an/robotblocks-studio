@@ -18,6 +18,11 @@ test("the turtle service reads another stack's turtle: where it is, its heading 
   expect(facts).toEqual({ x: 0, y: 30, heading: 90, hue: 0 });
 });
 
+test("the turtle service gives the very picture the stage shows for a turtle's number", () => {
+  expect(turtleService.picture(2)).toBe(turtlePicture(2));
+  expect(turtleService.picture(0)).toMatch(/^data:image\/svg\+xml,/);
+});
+
 test('a turtle that never moved reads as at home', () => {
   const run = makeFakeRun();
 
