@@ -72,7 +72,8 @@
     "saved": "Saved as an action.",
     "hertz": "{hz} Hz",
     "actionName": "action",
-    "fileName": "phrase"
+    "fileName": "phrase",
+    "unlinked": "The phrase maker block was deleted, so row changes now stay in this window."
   },
   "steps": {
     "save": "Save the phrase as an action",

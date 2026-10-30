@@ -128,6 +128,44 @@ export function changeRow(grid: Grid, rowIndex: number, row: GridRow): Grid {
   return { ...grid, rows: grid.rows.with(rowIndex, row) };
 }
 
+/** A name for the sound a row makes: two rows with the same key are the same row, so sorting merges them (v3's sort). */
+export function rowKey(row: GridRow): string {
+  if (row.kind === 'pitch') return `pitch:${row.pitch.name}:${row.pitch.octave}`;
+  if (row.kind === 'hertz') return `hertz:${row.hertz}`;
+  if (row.kind === 'drum') return `drum:${row.drum}`;
+  return `drawing:${row.command}:${JSON.stringify(row.values)}`;
+}
+
+// Each new row takes the first old row with the same key that no other new row took yet.
+function matchOldRows(
+  oldRows: readonly GridRow[],
+  newRows: readonly GridRow[],
+): Map<number, number> {
+  const unused = oldRows.map((row, index) => ({ key: rowKey(row), index }));
+  const newIndexOf = new Map<number, number>();
+  newRows.forEach((row, newIndex) => {
+    const key = rowKey(row);
+    const old = unused.find((candidate) => candidate.key === key);
+    if (old === undefined) return;
+    newIndexOf.set(old.index, newIndex);
+    unused.splice(unused.indexOf(old), 1);
+  });
+  return newIndexOf;
+}
+
+/** Puts in new rows, as after an undo: marks stay on the rows still there, a row that is gone takes its marks with it, and a new row starts empty. */
+export function replaceRows(grid: Grid, rows: GridRow[]): Grid {
+  const newIndexOf = matchOldRows(grid.rows, rows);
+  const columns = grid.columns.map((column) => {
+    const marked = column.marked.flatMap((row) => {
+      const moved = newIndexOf.get(row);
+      return moved === undefined ? [] : [moved];
+    });
+    return { ...column, marked: marked.toSorted((first, second) => first - second) };
+  });
+  return { ...grid, rows, columns };
+}
+
 /** How high a row sounds, in hertz, or undefined for a drum, a drawing or a name that isn't a pitch. */
 export function hertzOfRow(row: GridRow, pitches: MusicPitchesService): number | undefined {
   if (row.kind === 'hertz') return row.hertz;

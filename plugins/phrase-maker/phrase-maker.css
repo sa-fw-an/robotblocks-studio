@@ -8,6 +8,10 @@
   width: 5.5rem;
 }
 
+.phrase-maker-unlinked {
+  margin: 0;
+}
+
 /* The grid and its footer share one frame; only the grid scrolls up and down (09 §6.1). */
 .phrase-maker-frame {
   display: flex;

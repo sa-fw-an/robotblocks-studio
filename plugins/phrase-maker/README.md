@@ -15,6 +15,8 @@ Inside the tool, rows are added (pitch, hertz, drum, drawing, pen), changed with
 
 Opened from a tool block, adding, changing, removing or sorting a row also changes the blocks in that block's mouth, as v3 does: one edit step per action, so one undo takes it back, and opening the tool again shows the same rows. The rows match the row blocks in order; other blocks, like rhythms, stay where they are. A new row block goes under the last one, or at the top of the mouth. A number box counts when Enter is pressed or the focus leaves it, so typing makes one step. Opened from Settings › Tools… without a tool block, row changes stay in the tool.
 
+The open tool follows its tool block. When the row blocks in its mouth change for another reason, like an undo or redo in the workspace or an edit to the blocks, the grid takes the new rows: marks stay on rows still there (the same pitch, hertz, drum or drawing), a removed row's marks go, and a new row starts empty. The notes and lyrics stay, and nothing is written back. If the tool block is deleted, the tool says so and keeps its rows, as when it opens from Settings.
+
 The parts, each in its own file:
 
 - `grid.ts`, `sort-rows.ts`: the grid model, plain data and plain functions;
@@ -22,6 +24,7 @@ The parts, each in its own file:
 - `read-setup.ts`: the tool block's blocks into a grid;
 - `write-blocks.ts`: the grid into one edit step, so one undo takes a save back;
 - `write-rows.ts`: the rows into the tool block's mouth, as one edit step (v3's `_blockReplace`);
+- `project-changes.ts`: tells the open tool about each `program.changed`, so `tools/use-tool-block.ts` can follow the tool block;
 - `playback.ts`: the preview, through the `sound` service, at the project's tempo (from music's `music.tempo` service);
 - `export-grid.ts`: the grid as a small web page;
 - `tools/`: the window's view; `grid-keys.ts` is where the arrow keys move the focus.
