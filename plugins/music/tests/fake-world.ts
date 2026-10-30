@@ -70,6 +70,8 @@ type FakeRecord = {
   sound: FakeSound;
   sent: { name: string; data: PlainValue; runTime: number }[];
   started: { top: string; runTime: number; isHelper: boolean }[];
+  // Stacks run inside this thread, like an action a beat hook runs.
+  ran: { top: string; runTime: number }[];
   threadMemories: Map<PluginMemory, PlainObject>;
   sharedMemories: Map<PluginMemory, PlainObject>;
 };
@@ -120,6 +122,11 @@ function threadParts(record: FakeRecord, setup: FakeSetup) {
       record.started.push({ top, runTime: record.now, isHelper: options?.helper === true });
       return record.started.length + 1;
     },
+    *runStack(top: string) {
+      record.ran.push({ top, runTime: record.now });
+      yield* [];
+      return undefined;
+    },
     send: (name: string, data: PlainValue) => {
       record.sent.push({ name, data, runTime: record.now });
     },
@@ -140,7 +147,6 @@ function partsMusicNeverUses() {
     random: () => 0,
     thread: THREAD,
     trigger: () => notInThisFake('triggers'),
-    runStack: () => notInThisFake('runStack'),
     stopThread: () => notInThisFake('stopThread'),
     program: {
       read: () => notInThisFake('project'),
@@ -158,6 +164,7 @@ export function makeFakeWorld(setup: FakeSetup = {}): FakeWorld {
     sound: makeFakeSound(),
     sent: [],
     started: [],
+    ran: [],
     threadMemories: new Map(),
     sharedMemories: new Map(),
   };

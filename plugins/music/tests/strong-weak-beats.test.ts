@@ -16,8 +16,10 @@ const ACTIONS = {
 // At 90 quarter notes a minute, one 1/4 beat lasts 2/3 of a second.
 const BEAT_SECONDS = 2 / 3;
 
+// v3 queues these actions on the note's own turtle, so they run inside the thread, not as new threads.
 function startTimesOf(world: ReturnType<typeof makeFakeWorld>, top: string): number[] {
-  return world.started.filter((started) => started.top === top).map((started) => started.runTime);
+  expect(world.started).toEqual([]);
+  return world.ran.filter((ran) => ran.top === top).map((ran) => ran.runTime);
 }
 
 function playQuarters(world: ReturnType<typeof makeFakeWorld>, count: number) {
