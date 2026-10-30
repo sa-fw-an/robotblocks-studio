@@ -72,6 +72,7 @@ test('a custom timbre plays at the right pitch, with its synth and envelope', as
       partials: [],
       envelope: { attack: 0.05, decay: 0.2, sustain: 0.4, release: 0.3 },
       filters: [],
+      effects: [],
     },
   });
 });

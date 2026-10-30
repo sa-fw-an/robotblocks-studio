@@ -83,6 +83,7 @@ export function readDesign(blocks: readonly ProjectBlock[]): SynthDesign {
     partials: named('timbre.partial').map(readPartial),
     envelope: readEnvelope(named('timbre.envelope').at(-1) ?? { name: 'timbre.envelope' }),
     filters: named('timbre.filter').map(readFilter),
+    effects: [],
   };
 }
 

@@ -50,6 +50,15 @@ function setPartials(synth: PitchedSynth, partials: number[]): void {
   synth.oscillator.partials = partials;
 }
 
+// The timbre's own effects come first and the note's own vibrato wins, as v3's turtle-singer.js applies them.
+function withDesignEffects(design: SynthDesign, request: VoiceRequest): VoiceRequest {
+  return {
+    ...request,
+    vibrato: request.vibrato ?? design.vibrato,
+    effects: [...design.effects, ...(request.effects ?? [])],
+  };
+}
+
 /** Starts one voice of a designed synth at its clock time, through its filters, effects and pan, into `output`. */
 export function startDesignedVoice(
   design: SynthDesign,
@@ -61,5 +70,5 @@ export function startDesignedVoice(
   const filters = design.filters.map(
     (filter) => new Filter(filter.hz, filter.kind, filter.rolloff),
   );
-  return startPitchedVoice(synth, filters, request, output);
+  return startPitchedVoice(synth, filters, withDesignEffects(design, request), output);
 }
