@@ -27,3 +27,16 @@
 .rbs-palette-card {
   inset-inline-start: 1rem;
 }
+
+/* Floating, PaletteCard.tsx gives its place and size, border included; this is only its size before it has one. */
+.rbs-palette-card[data-mode='card'] {
+  box-sizing: border-box;
+  width: 16rem;
+  height: calc(100% - 2rem);
+}
+
+/* The palettes, not the card, round its bottom corners, so the header's tips can reach past the card. */
+.rbs-palette-card .rbs-palette-scroll {
+  border-end-start-radius: calc(var(--rbs-radius-panel) - 1px);
+  border-end-end-radius: calc(var(--rbs-radius-panel) - 1px);
+}
