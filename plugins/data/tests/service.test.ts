@@ -15,7 +15,7 @@ async function findDataService(isRendering = false): Promise<DataService> {
   return kernel.apiFor('data').services.get<DataService>('data');
 }
 
-test("the data service reads another stack's heap, counting from 1, as v3's turtle index heap", async () => {
+test("the data service reads another stack's heap, counting from 1", async () => {
   const service = await findDataService();
   const run = makeFakeRun();
   runBlock(push, makeFakeCtx(run, 'yertle'), { value: 'sol' });
