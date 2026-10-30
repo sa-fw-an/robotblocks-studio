@@ -6,6 +6,8 @@ const OTHER_BROWSER_TESTS = /(sound-check|every-sound|music-round|drawing|preset
 
 export default defineConfig({
   testDir: 'apps/studio/e2e',
+  // Each test opens its own page, so the tests inside one file can run side by side on separate workers too.
+  fullyParallel: true,
   use: { baseURL: `http://localhost:${PREVIEW_PORT}` },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },

@@ -14,6 +14,8 @@
     "typecheck": "tsc --noEmit && pnpm --recursive typecheck",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:changed": "vitest run --changed main",
+    "test:e2e:changed": "playwright test --only-changed=main",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "pnpm lint:code && pnpm lint:imports && pnpm lint:comments && pnpm lint:files && pnpm lint:docs && pnpm lint:copies && pnpm lint:unused",
