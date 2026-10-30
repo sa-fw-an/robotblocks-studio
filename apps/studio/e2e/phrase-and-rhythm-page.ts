@@ -13,11 +13,13 @@ export async function openPhraseAndRhythm(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'OK, close' }).click();
 }
 
-/** Clicks the block with this id near its top-left corner, which opens its tool, and gives the tool's window. */
+/** Clicks the block with this id near the corner where its words start, which opens its tool, and gives the tool's window. */
 export async function openFromBlock(page: Page, blockId: string, title: string): Promise<Locator> {
-  await workspace(page)
-    .locator(`[data-block="${blockId}"]`)
-    .click({ position: { x: 30, y: 12 } });
+  const block = workspace(page).locator(`[data-block="${blockId}"]`);
+  const box = await block.boundingBox();
+  const isRightToLeft = (await page.locator('html').getAttribute('dir')) === 'rtl';
+  const x = isRightToLeft && box !== null ? box.width - 30 : 30;
+  await block.click({ position: { x, y: 12 } });
   const tool = page.getByRole('dialog', { name: title });
   await expect(tool).toBeVisible();
   return tool;

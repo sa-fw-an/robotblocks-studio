@@ -29,7 +29,10 @@
     "tapNow": "Tap the piece now.",
     "rhythmName": "rhythm",
     "drumAction": "{drum} action",
-    "saved": "Saved as blocks."
+    "saved": "Saved as blocks.",
+    "circleView": "Circle view",
+    "circle": "Rulers as rings, played clockwise from the top",
+    "ringOrder": "Rings from the middle out:"
   },
   "steps": {
     "saveRhythms": "Save the rhythms",

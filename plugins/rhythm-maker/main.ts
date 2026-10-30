@@ -3,8 +3,9 @@ import rhythmMakerBlock from './blocks/rhythm-maker';
 import { RhythmMakerView } from './tools/rhythm-maker-view';
 
 // Wide enough for a whole-note ruler beside its drum's name; longer rulers scroll (09 §6.2).
+// Tall enough for the circle view's rings under the buttons.
 const MIN_WIDTH = 680;
-const MIN_HEIGHT = 360;
+const MIN_HEIGHT = 480;
 
 export default definePlugin({
   blocks: [rhythmMakerBlock],
