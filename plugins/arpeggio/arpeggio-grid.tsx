@@ -14,7 +14,7 @@ const HEADER_STYLE: CSSProperties = {
 // The rows of the scale are tinted, as in v3, so a chord's notes are easy to find.
 const SCALE_CELL_STYLE: CSSProperties = {
   ...CELL_STYLE,
-  background: 'color-mix(in srgb, var(--ui-accent) 12%, var(--ui-panel))',
+  background: 'var(--rbs-surface-selected)',
 };
 // Top row first: the octave (12 semitones up) down to the note itself (0), as v3 lists them.
 const ROWS = Array.from(

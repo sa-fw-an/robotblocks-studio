@@ -3,12 +3,6 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import { addTap, ballPlace, beatsGoneBy, fasterTempo, keepTempo, slowerTempo } from './tempo-model';
 
-const ROW_STYLE: CSSProperties = {
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: 8,
-  alignItems: 'center',
-};
 const INPUT_STYLE: CSSProperties = { width: '6em' };
 const TRACK_WIDTH = 300;
 const TRACK_HEIGHT = 40;
@@ -93,7 +87,7 @@ export function MetronomeRow(props: RowProps): ReactNode {
   const label = api.text.find('metronome').replace('{number}', String(props.number));
   return (
     <div role="group" aria-label={label} style={{ display: 'grid', gap: 8 }}>
-      <div style={ROW_STYLE}>
+      <div className="rbs-tool-row">
         <button
           type="button"
           onClick={() => {

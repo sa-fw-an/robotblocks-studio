@@ -1,14 +1,7 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import { HIGHEST_OCTAVE, LOWEST_OCTAVE } from './key-layout';
 import type { MidiState } from './use-midi';
-
-const ROW_STYLE: CSSProperties = {
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: 8,
-  alignItems: 'center',
-};
 
 type ButtonsProps = {
   api: PluginApi;
@@ -25,7 +18,7 @@ type ButtonsProps = {
 export function KeyboardButtons(props: ButtonsProps): ReactNode {
   const { api, octave, hasNotes } = props;
   return (
-    <div role="toolbar" aria-label={api.text.find('title')} style={ROW_STYLE}>
+    <div role="toolbar" aria-label={api.text.find('title')} className="rbs-tool-row">
       <button
         type="button"
         disabled={!hasNotes}

@@ -1,12 +1,9 @@
 import { useState } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import { MetronomeRow } from './metronome-row';
 import { makeTempoBlocks, readSetupTempos } from './tempo-blocks';
 import { useMetronomes } from './use-metronomes';
-
-const TOOL_STYLE: CSSProperties = { display: 'grid', gap: 16, padding: 12 };
-const ROW_STYLE: CSSProperties = { display: 'flex', flexWrap: 'wrap', gap: 8 };
 
 type ToolbarProps = {
   api: PluginApi;
@@ -17,7 +14,7 @@ type ToolbarProps = {
 
 function TempoToolbar({ api, isPlaying, togglePlay, make }: ToolbarProps): ReactNode {
   return (
-    <div role="toolbar" aria-label={api.text.find('title')} style={ROW_STYLE}>
+    <div role="toolbar" aria-label={api.text.find('title')} className="rbs-tool-row">
       <button type="button" aria-pressed={isPlaying} onClick={togglePlay}>
         {api.text.find(isPlaying ? 'stop' : 'play')}
       </button>
@@ -39,7 +36,7 @@ export function TempoView({ api, toolWindow }: ToolProps): ReactNode {
     toolWindow.setUnsavedWork(true);
   };
   return (
-    <div style={TOOL_STYLE}>
+    <div className="rbs-tool-stack">
       <TempoToolbar
         api={api}
         isPlaying={isPlaying}
