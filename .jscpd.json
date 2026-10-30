@@ -2,7 +2,7 @@
   "minTokens": 50,
   "minLines": 5,
   "threshold": 0,
-  "format": ["typescript", "tsx", "javascript"],
+  "format": ["typescript", "tsx", "javascript", "css"],
   "ignore": [
     "**/node_modules/**",
     "**/dist/**",
