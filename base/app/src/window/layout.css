@@ -105,11 +105,15 @@
 }
 
 /* The fold button's tip shows beside it, toward the workspace, not over the search box. */
-.rbs-icon-button.rbs-palette-fold[data-tip]:hover::after,
-.rbs-icon-button.rbs-palette-fold[data-tip]:focus-visible::after {
+.rbs-icon-button.rbs-palette-fold[data-tip]::after {
   top: 50%;
   inset-inline-start: calc(100% + 0.25rem);
   translate: 0 -50%;
+  transform-origin: 0 50%;
+}
+
+[dir='rtl'] .rbs-icon-button.rbs-palette-fold[data-tip]::after {
+  transform-origin: 100% 50%;
 }
 
 /* A size container, so the stage card can size itself from the workspace's height (stage-card.css). */

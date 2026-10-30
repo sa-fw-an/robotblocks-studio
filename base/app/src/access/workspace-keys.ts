@@ -5,6 +5,7 @@ import type { AccessState, KeyboardMove } from './access-state';
 import { findNextFocus } from './block-tree';
 import type { Focus, FocusStep } from './block-tree';
 import { describeSlot, nameBlock } from './block-words';
+import { canCollapse, makeFoldStep } from '../editor/collapse-steps';
 import { keyAsLeftToRight } from '../reading-direction';
 import { fillWords } from '../window/language-files';
 import { cancelMove, dropMove, startMove, stepMove } from './move-mode';
@@ -79,6 +80,21 @@ function pullOutValue(state: AccessState, block: BlockId, slot: string): void {
   startMove(withPulled, { kind: 'blocks', top: pulled });
 }
 
+// C collapses or expands the focused block, and says which, as the menu's Collapse / Expand do (08 §10, §13.3).
+function toggleCollapsed(state: AccessState, block: BlockId): void {
+  const project = state.source.read();
+  const name = nameBlock(state.reading, block);
+  const findBlock = (fullName: string) => state.lookUp(fullName)?.definition;
+  if (!canCollapse(project, findBlock, block)) {
+    state.announcer.announce(fillWords(state.findText('access.cantCollapse'), { block: name }));
+    return;
+  }
+  const isCollapsing = project.blocks[block]?.collapsed !== true;
+  state.source.apply(makeFoldStep(project, block, isCollapsing));
+  const words = state.findText(isCollapsing ? 'access.collapsedNow' : 'access.expandedNow');
+  state.announcer.announce(fillWords(words, { block: name }));
+}
+
 // Enter on a slot opens its picker. A slot holding a Value has no picker: Enter goes to the Value (08 §11.3).
 function enterSlot(state: AccessState, block: string, slot: string): void {
   const inside = findNextFocus(state.tree, { block, slot }, 'inside');
@@ -93,7 +109,16 @@ function enterSlot(state: AccessState, block: string, slot: string): void {
 }
 
 type BlockKey =
-  'enter' | 'delete' | 'run' | 'menu' | 'help' | 'cut' | 'duplicate' | 'pullOut' | 'palettes';
+  | 'enter'
+  | 'delete'
+  | 'run'
+  | 'menu'
+  | 'help'
+  | 'cut'
+  | 'duplicate'
+  | 'pullOut'
+  | 'collapse'
+  | 'palettes';
 
 // Keys pressed without Ctrl, Cmd or Alt (08 §13.3). `?` is the app's help key (09 §11.1).
 const PLAIN_KEYS: Record<string, BlockKey> = {
@@ -106,6 +131,8 @@ const PLAIN_KEYS: Record<string, BlockKey> = {
   P: 'palettes',
   u: 'pullOut',
   U: 'pullOut',
+  c: 'collapse',
+  C: 'collapse',
   '?': 'help',
 };
 
@@ -139,6 +166,9 @@ const BLOCK_KEY_ACTIONS: Record<
   },
   pullOut: (state, focus) => {
     if (focus.slot !== undefined) pullOutValue(state, focus.block, focus.slot);
+  },
+  collapse: (state, focus) => {
+    toggleCollapsed(state, focus.block);
   },
   run: (state, focus) => {
     state.actions.runStack(state.places.get(focus.block)?.stackTop ?? focus.block);

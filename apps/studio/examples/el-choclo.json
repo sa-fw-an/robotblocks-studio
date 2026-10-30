@@ -57,7 +57,7 @@
       "slots": { "instrument": "sound.acoustic-guitar" },
       "inside": { "do": "b211" }
     },
-    "b0": { "name": "logic.start", "inside": { "do": "b824" } },
+    "b0": { "name": "logic.start", "inside": { "do": "b824" }, "collapsed": true },
     "b21": { "name": "music.pitch", "slots": { "pitch": { "name": "Bb", "octave": 5 } } },
     "b16": {
       "name": "music.note",
@@ -138,7 +138,12 @@
     },
     "b386": { "name": "music.pitch", "slots": { "pitch": { "name": "A", "octave": 5 } } },
     "b381": { "name": "music.note", "slots": { "value": "1/16" }, "inside": { "do": "b386" } },
-    "b4": { "name": "logic.action", "slots": { "name": "measure 2" }, "inside": { "do": "b16" } },
+    "b4": {
+      "name": "logic.action",
+      "slots": { "name": "measure 2" },
+      "inside": { "do": "b16" },
+      "collapsed": true
+    },
     "b199": { "name": "music.rest" },
     "b194": {
       "name": "music.note",
@@ -184,7 +189,12 @@
     },
     "b183": { "name": "music.pitch", "slots": { "pitch": { "name": "Bb", "octave": 4 } } },
     "b178": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b183" } },
-    "b208": { "name": "logic.action", "slots": { "name": "pickup" }, "inside": { "do": "b194" } },
+    "b208": {
+      "name": "logic.action",
+      "slots": { "name": "pickup" },
+      "inside": { "do": "b194" },
+      "collapsed": true
+    },
     "b147": { "name": "music.pitch", "slots": { "pitch": { "name": "C", "octave": 5 } } },
     "b142": {
       "name": "music.note",
@@ -330,7 +340,8 @@
     "b212": {
       "name": "logic.action",
       "slots": { "name": "measure 1" },
-      "inside": { "do": "b142" }
+      "inside": { "do": "b142" },
+      "collapsed": true
     },
     "b545": { "name": "music.pitch", "slots": { "pitch": { "name": "F", "octave": 5 } } },
     "b540": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b545" } },
@@ -405,7 +416,8 @@
     "b532": {
       "name": "logic.action",
       "slots": { "name": "measure 4" },
-      "inside": { "do": "b549" }
+      "inside": { "do": "b549" },
+      "collapsed": true
     },
     "b359": { "name": "music.pitch", "slots": { "pitch": { "name": "D", "octave": 6 } } },
     "b354": {
@@ -534,7 +546,8 @@
     "b535": {
       "name": "logic.action",
       "slots": { "name": "measure 3" },
-      "inside": { "do": "b354" }
+      "inside": { "do": "b354" },
+      "collapsed": true
     },
     "b648": { "name": "music.pitch", "slots": { "pitch": { "name": "Bb", "octave": 4 } } },
     "b643": {
@@ -667,7 +680,8 @@
     "b640": {
       "name": "logic.action",
       "slots": { "name": "measure 5" },
-      "inside": { "do": "b643" }
+      "inside": { "do": "b643" },
+      "collapsed": true
     },
     "b837": { "name": "music.pitch", "slots": { "pitch": { "name": "Bb", "octave": 5 } } },
     "b832": {
@@ -793,7 +807,8 @@
     "b829": {
       "name": "logic.action",
       "slots": { "name": "measure 6" },
-      "inside": { "do": "b832" }
+      "inside": { "do": "b832" },
+      "collapsed": true
     },
     "b994": { "name": "music.pitch", "slots": { "pitch": { "name": "C", "octave": 6 } } },
     "b989": {
@@ -898,7 +913,8 @@
     "b986": {
       "name": "logic.action",
       "slots": { "name": "measure 7" },
-      "inside": { "do": "b989" }
+      "inside": { "do": "b989" },
+      "collapsed": true
     },
     "b1140": { "name": "music.pitch", "slots": { "pitch": { "name": "G", "octave": 4 } } },
     "b1135": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b1140" } },
@@ -972,7 +988,8 @@
     "b1125": {
       "name": "logic.action",
       "slots": { "name": "measure 8" },
-      "inside": { "do": "b1162" }
+      "inside": { "do": "b1162" },
+      "collapsed": true
     },
     "b1238": { "name": "music.pitch", "slots": { "pitch": { "name": "Bb", "octave": 4 } } },
     "b1233": {
@@ -1126,7 +1143,8 @@
     "b1229": {
       "name": "logic.action",
       "slots": { "name": "measure 9" },
-      "inside": { "do": "b1233" }
+      "inside": { "do": "b1233" },
+      "collapsed": true
     },
     "b1439": { "name": "music.pitch", "slots": { "pitch": { "name": "Bb", "octave": 5 } } },
     "b1434": {
@@ -1245,7 +1263,8 @@
     "b1431": {
       "name": "logic.action",
       "slots": { "name": "measure 10" },
-      "inside": { "do": "b1434" }
+      "inside": { "do": "b1434" },
+      "collapsed": true
     },
     "b1593": { "name": "music.pitch", "slots": { "pitch": { "name": "D", "octave": 6 } } },
     "b1588": {
@@ -1413,7 +1432,8 @@
     "b1624": {
       "name": "logic.action",
       "slots": { "name": "measure 11" },
-      "inside": { "do": "b1588" }
+      "inside": { "do": "b1588" },
+      "collapsed": true
     },
     "b1817": { "name": "music.pitch", "slots": { "pitch": { "name": "C", "octave": 4 } } },
     "b1812": { "name": "music.note", "slots": { "value": "1/8" }, "inside": { "do": "b1817" } },
@@ -1478,7 +1498,8 @@
     "b1808": {
       "name": "logic.action",
       "slots": { "name": "measure 12" },
-      "inside": { "do": "b1821" }
+      "inside": { "do": "b1821" },
+      "collapsed": true
     },
     "b1904": { "name": "music.pitch", "slots": { "pitch": { "name": "Bb", "octave": 4 } } },
     "b1899": {
@@ -1598,7 +1619,8 @@
     "b2034": {
       "name": "logic.action",
       "slots": { "name": "measure 13" },
-      "inside": { "do": "b1899" }
+      "inside": { "do": "b1899" },
+      "collapsed": true
     },
     "b2047": { "name": "music.pitch", "slots": { "pitch": { "name": "E", "octave": 5 } } },
     "b2042": {
@@ -1724,7 +1746,8 @@
     "b2038": {
       "name": "logic.action",
       "slots": { "name": "measure 14" },
-      "inside": { "do": "b2042" }
+      "inside": { "do": "b2042" },
+      "collapsed": true
     },
     "b2213": { "name": "music.pitch", "slots": { "pitch": { "name": "D", "octave": 5 } } },
     "b2208": {
@@ -1857,7 +1880,8 @@
     "b2204": {
       "name": "logic.action",
       "slots": { "name": "measure 15" },
-      "inside": { "do": "b2208" }
+      "inside": { "do": "b2208" },
+      "collapsed": true
     },
     "b2388": { "name": "music.pitch", "slots": { "pitch": { "name": "D", "octave": 6 } } },
     "b2383": {
@@ -1871,7 +1895,8 @@
     "b2379": {
       "name": "logic.action",
       "slots": { "name": "measure 16" },
-      "inside": { "do": "b2383" }
+      "inside": { "do": "b2383" },
+      "collapsed": true
     }
   }
 }

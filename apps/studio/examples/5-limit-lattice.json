@@ -278,7 +278,8 @@
     "b161": {
       "name": "logic.action",
       "slots": { "name": "octave-up" },
-      "inside": { "do": "b204" }
+      "inside": { "do": "b204" },
+      "collapsed": true
     },
     "b206": { "name": "turtle.left", "slots": { "degrees": 360 }, "next": "b188" },
     "b190": { "name": "logic.get", "slots": { "name": "box1" } },
@@ -294,7 +295,8 @@
     "b164": {
       "name": "logic.action",
       "slots": { "name": "octave-down" },
-      "inside": { "do": "b206" }
+      "inside": { "do": "b206" },
+      "collapsed": true
     },
     "b222": { "name": "data.length" },
     "b223": { "name": "data.pop" },
