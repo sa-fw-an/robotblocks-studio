@@ -7,7 +7,8 @@
   "ask-box": {
     "label": "Question",
     "question": "Type an answer",
-    "ok": "OK"
+    "ok": "OK",
+    "cancel": "Cancel"
   },
   "when-key-pressed": {
     "label": "when key pressed",
@@ -74,7 +75,7 @@
   "ask": {
     "label": "ask",
     "slots": { "question": "question" },
-    "help": "Shows a question in the status bar and waits until it is answered. The answer block then gives what was typed."
+    "help": "Shows a question in a dialog and waits until it is answered. The answer block then gives what was typed."
   },
   "answer": {
     "label": "answer",
