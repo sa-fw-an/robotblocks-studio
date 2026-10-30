@@ -75,10 +75,43 @@ test('Pythagorean tuning counts from A, and its major third is 81/64', () => {
   expect(hertzIn('pythagorean', 'E', 4)).toBeCloseTo((c4 * 81) / 64, 9);
 });
 
-test('v3 1/3-comma meantone tells C♯ from D♭', () => {
+// v3's 1/3-comma table was 19 equal steps, which is close but not the tuning.
+test('1/3-comma meantone tells C♯ from D♭, and its minor third is pure, 6/5', () => {
+  const fifth = 1.5 / (81 / 80) ** (1 / 3);
   const c4 = hertzIn('meantone-third', 'C', 4);
-  expect(hertzIn('meantone-third', 'C#', 4) / c4).toBeCloseTo(1.037156, 9);
-  expect(hertzIn('meantone-third', 'Db', 4) / c4).toBeCloseTo(1.075693, 9);
+  expect(hertzIn('meantone-third', 'G', 4) / c4).toBeCloseTo(fifth, 12);
+  expect(hertzIn('meantone-third', 'C#', 4) / c4).toBeCloseTo(fifth ** 7 / 16, 12);
+  expect(hertzIn('meantone-third', 'Db', 4) / c4).toBeCloseTo(8 / fifth ** 5, 12);
+  expect(hertzIn('meantone-third', 'Eb', 4) / c4).toBeCloseTo(6 / 5, 12);
+});
+
+// v3's quarter-comma table was pure five-limit ratios, like 9/8 and 3/2, which is just intonation, not meantone.
+test('v3 quarter-comma meantone narrows every fifth to 5^(1/4), so its major third is pure and its tone half of it', () => {
+  const fifth = 5 ** (1 / 4);
+  const c4 = hertzIn('meantone-quarter', 'C', 4);
+  expect(hertzIn('meantone-quarter', 'G', 4) / c4).toBeCloseTo(fifth, 12);
+  expect(hertzIn('meantone-quarter', 'E', 4) / c4).toBeCloseTo(5 / 4, 12);
+  expect(hertzIn('meantone-quarter', 'D', 4) / c4).toBeCloseTo(Math.sqrt(5) / 2, 12);
+  expect(hertzIn('meantone-quarter', 'C#', 4) / c4).toBeCloseTo(fifth ** 7 / 16, 12);
+  expect(hertzIn('meantone-quarter', 'Fb', 4) / c4).toBeCloseTo(32 / 25, 12);
+  expect(hertzIn('meantone-quarter', 'A', 4)).toBeCloseTo(440, 9);
+});
+
+// v3 tuned C♯ and D♭ alike in just and Pythagorean tuning, though each tuning tells them apart.
+test('just intonation and Pythagorean tuning tell a chromatic semitone from a diatonic one', () => {
+  const justC4 = hertzIn('just', 'C', 4);
+  expect(hertzIn('just', 'C#', 4) / justC4).toBeCloseTo(25 / 24, 12);
+  expect(hertzIn('just', 'Db', 4) / justC4).toBeCloseTo(16 / 15, 12);
+  expect(hertzIn('just', 'Gb', 4) / justC4).toBeCloseTo(64 / 45, 12);
+  expect(hertzIn('just', 'G#', 4) / justC4).toBeCloseTo(25 / 16, 12);
+  const pythagoreanC4 = hertzIn('pythagorean', 'C', 4);
+  expect(hertzIn('pythagorean', 'C#', 4) / pythagoreanC4).toBeCloseTo(2187 / 2048, 12);
+  expect(hertzIn('pythagorean', 'Db', 4) / pythagoreanC4).toBeCloseTo(256 / 243, 12);
+  expect(hertzIn('pythagorean', 'Bbb', 4) / pythagoreanC4).toBeCloseTo(2 ** 15 / 3 ** 9, 12);
+});
+
+test('B♯3 is a little below C4 in just intonation, by a diesis, 128/125', () => {
+  expect(hertzIn('just', 'C', 4) / hertzIn('just', 'B#', 3)).toBeCloseTo(128 / 125, 12);
 });
 
 test('our quarter-comma meantone has a pure major third, from four fifths of 5^(1/4)', () => {
