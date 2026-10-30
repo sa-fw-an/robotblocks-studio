@@ -1,7 +1,15 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
-import { clearSteps, findModeName, invertSteps, rotateSteps, toggleStep } from './mode-pattern';
+import type { MusicModesService, NamedMode } from '../music/services';
+import {
+  clearSteps,
+  findModeName,
+  invertSteps,
+  rotateSteps,
+  stepsOfSemitones,
+  toggleStep,
+} from './mode-pattern';
 import type { ModeSteps } from './mode-pattern';
 import { playStep } from './play-mode';
 import { ModeWheelPicture } from './mode-wheel-picture';
@@ -44,6 +52,38 @@ function ModeButtons({ api, mode, player }: { api: PluginApi; mode: ModeState; p
   );
 }
 
+type ModePickerProps = {
+  api: PluginApi;
+  modes: readonly NamedMode[];
+  modeName: string | undefined;
+  load: (mode: NamedMode) => void;
+};
+
+// v3's mode list: picking a mode sets the wheel to it, as one change Undo takes back.
+function ModePicker({ api, modes, modeName, load }: ModePickerProps): ReactNode {
+  return (
+    <label className="rbs-tool-row">
+      {api.text.find('loadMode')}
+      <select
+        value={modeName ?? ''}
+        onChange={(event) => {
+          const picked = modes.find((mode) => mode.name === event.target.value);
+          if (picked !== undefined) load(picked);
+        }}
+      >
+        <option value="" disabled>
+          {api.text.find('custom')}
+        </option>
+        {modes.map(({ name }) => (
+          <option key={name} value={name}>
+            {api.text.find(`modes.${name}`)}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
 function MakeModeForm({ api, make }: { api: PluginApi; make: (name: string) => void }): ReactNode {
   const [name, setName] = useState(DEFAULT_NAME);
   return (
@@ -72,10 +112,19 @@ function MakeModeForm({ api, make }: { api: PluginApi; make: (name: string) => v
 export function ModeWheelView({ api, toolWindow }: ToolProps): ReactNode {
   const mode = useModeSteps(api, toolWindow);
   const player = usePlayMode(api, mode.steps);
-  const modeName = findModeName(mode.steps);
+  const modes = api.services.get<MusicModesService>('music.modes').listModes();
+  const modeName = findModeName(mode.steps, modes);
   return (
     <div className="rbs-tool-stack">
       <ModeButtons api={api} mode={mode} player={player} />
+      <ModePicker
+        api={api}
+        modes={modes}
+        modeName={modeName}
+        load={(picked) => {
+          mode.change(stepsOfSemitones(picked.semitones));
+        }}
+      />
       <ModeWheelPicture
         steps={mode.steps}
         playingStep={player.playingStep}

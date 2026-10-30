@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PlainValue, PluginApi, ToolWindow } from '@rbs/plugin-api';
+import type { MusicModesService } from '../music/services';
 import type { ToolsService } from '../tools/services';
 import { defineModeBlock } from './mode-blocks';
 import { STEPS_PER_OCTAVE, clearSteps, stepsOfMode } from './mode-pattern';
@@ -20,10 +21,11 @@ function startSteps(api: PluginApi, toolWindow: ToolWindow): ModeSteps {
   const tools = api.services.get<ToolsService>('tools');
   const setup = tools.listSetup(api.program.read(), toolWindow.openedFrom);
   const mode = setup.find((found) => found.block.name === 'music.set-key')?.block.slots?.mode;
-  const fromSetup = typeof mode === 'string' ? stepsOfMode(mode) : undefined;
+  const modes = api.services.get<MusicModesService>('music.modes').listModes();
+  const fromSetup = typeof mode === 'string' ? stepsOfMode(mode, modes) : undefined;
   if (fromSetup !== undefined) return fromSetup;
   if (isSavedSteps(toolWindow.saved)) return toolWindow.saved;
-  return stepsOfMode('major') ?? clearSteps();
+  return stepsOfMode('major', modes) ?? clearSteps();
 }
 
 /** Writes the mode as a `define-mode` block, in one edit step, so one undo takes it back (05 §4.3). */

@@ -9,9 +9,10 @@ import {
 } from '../mode-pattern';
 import type { ModeSteps } from '../mode-pattern';
 import { playOrder } from '../play-mode';
+import { MODES_STAND_IN } from './modes-stand-in';
 
 function major(): ModeSteps {
-  return stepsOfMode('major') ?? [];
+  return stepsOfMode('major', MODES_STAND_IN) ?? [];
 }
 
 test('major has the gaps 2 2 1 2 2 2 1', () => {
@@ -19,15 +20,15 @@ test('major has the gaps 2 2 1 2 2 2 1', () => {
 });
 
 test('turning major right gives locrian, as on v3’s wheel', () => {
-  expect(findModeName(rotateSteps(major(), 1))).toBe('locrian');
+  expect(findModeName(rotateSteps(major(), 1), MODES_STAND_IN)).toBe('locrian');
 });
 
 test('turning left goes on until a note reaches the tonic: major gives dorian', () => {
-  expect(findModeName(rotateSteps(major(), -1))).toBe('dorian');
+  expect(findModeName(rotateSteps(major(), -1), MODES_STAND_IN)).toBe('dorian');
 });
 
 test('inverting major mirrors it around the tonic, which gives phrygian', () => {
-  expect(findModeName(invertSteps(major()))).toBe('phrygian');
+  expect(findModeName(invertSteps(major()), MODES_STAND_IN)).toBe('phrygian');
 });
 
 test('the tonic stays in the mode when it is toggled', () => {
@@ -35,16 +36,23 @@ test('the tonic stays in the mode when it is toggled', () => {
 });
 
 test('toggling a step out of major leaves a mode with no name', () => {
-  expect(findModeName(toggleStep(major(), 4))).toBeUndefined();
+  expect(findModeName(toggleStep(major(), 4), MODES_STAND_IN)).toBeUndefined();
 });
 
 test('music’s other names for a mode work, like minor for natural minor', () => {
-  expect(gapsOf(stepsOfMode('minor') ?? [])).toEqual([2, 1, 2, 2, 1, 2, 2]);
-  expect(stepsOfMode('hirajoshi')).toBeUndefined();
+  expect(gapsOf(stepsOfMode('minor', MODES_STAND_IN) ?? [])).toEqual([2, 1, 2, 2, 1, 2, 2]);
+  expect(stepsOfMode('no-such-mode', MODES_STAND_IN)).toBeUndefined();
+});
+
+test('every mode in music’s list loads, like hirajoshi, and the wheel names it', () => {
+  const hirajoshi = stepsOfMode('hirajoshi', MODES_STAND_IN) ?? [];
+
+  expect(gapsOf(hirajoshi)).toEqual([1, 4, 1, 4, 2]);
+  expect(findModeName(hirajoshi, MODES_STAND_IN)).toBe('hirajoshi');
 });
 
 test('Play goes up the mode, plays the octave, then comes back down, as v3 does', () => {
-  const pentatonic = stepsOfMode('major-pentatonic') ?? [];
+  const pentatonic = stepsOfMode('major-pentatonic', MODES_STAND_IN) ?? [];
 
   expect(playOrder(pentatonic)).toEqual([0, 2, 4, 7, 9, 12, 9, 7, 4, 2, 0]);
 });
