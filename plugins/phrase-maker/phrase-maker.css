@@ -8,54 +8,75 @@
   width: 5.5rem;
 }
 
-/* The grid scrolls inside the window, so a long phrase fits a phone's sheet too (09 §6.1). */
+/* The grid and its footer share one frame; only the grid scrolls up and down (09 §6.1). */
+.phrase-maker-frame {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--ui-bg);
+}
+
 .phrase-maker-scroll {
   flex: 0 1 auto;
   min-height: 0;
   overflow: auto;
-  background: var(--ui-bg);
+}
+
+/* The footer is a band of its own below the grid; it scrolls sideways with the grid (grid-table.tsx). */
+.phrase-maker-footer {
+  flex: none;
+  overflow: hidden;
+  border-block-start: 1px solid var(--ui-border);
+  background: var(--ui-panel);
 }
 
 .phrase-maker-grid {
   border-collapse: separate;
-  border-spacing: 2px;
+  border-spacing: 0;
   padding: 0.25rem;
 }
 
-.phrase-maker-grid th,
-.phrase-maker-grid td {
-  padding: 0;
+/* A 1 px space round each cell, not a border spacing, so a sticky cell's background fills the gaps too. */
+.phrase-maker .phrase-maker-grid :is(th, td) {
+  padding: 1px;
+  border: 0;
 }
 
-/* The row names and the note values stay in view while the grid scrolls past. */
-.phrase-maker-grid th,
-.phrase-maker-values td {
+/* The row names stay in view while the grid and its footer scroll sideways. */
+.phrase-maker-grid tr > :first-child {
   position: sticky;
+  inset-inline-start: 0;
   z-index: 1;
   background: var(--ui-bg);
 }
 
-.phrase-maker-grid th {
-  inset-inline-start: 0;
+.phrase-maker-footer tr > :first-child {
+  background: var(--ui-panel);
 }
 
-.phrase-maker-values td {
-  bottom: 0;
+/* The row names and the footer's names are one width, so the grid's columns line up with the footer's. */
+.phrase-maker .phrase-maker-row,
+.phrase-maker-label {
+  display: block;
+  box-sizing: border-box;
+  width: 6rem;
+  overflow: hidden;
+  text-align: start;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
-.phrase-maker-values td:first-child {
-  inset-inline-start: 0;
-  z-index: 2;
+.phrase-maker-label {
+  padding-inline: 0.5rem;
+  font-weight: 600;
 }
 
 .phrase-maker .phrase-maker-row {
-  width: 100%;
-  min-width: 5rem;
   border-color: transparent;
   background: var(--block-music-pitch-fill, var(--ui-panel));
   color: var(--block-text, var(--ui-text));
-  text-align: start;
-  white-space: nowrap;
 }
 
 /* A picked row keeps the tool window's accent, so its words stay readable on every fill. */
@@ -83,27 +104,13 @@
   background: var(--ui-text);
 }
 
-/* The lyrics stay in view just above the note values, which are one touch target tall, plus the cell gap. */
-.phrase-maker-lyrics th,
-.phrase-maker-lyrics td {
-  position: sticky;
-  bottom: calc(var(--rbs-touch) + 2px);
-  z-index: 1;
-  background: var(--ui-bg);
-}
-
-.phrase-maker-lyrics th {
-  z-index: 2;
-  padding-inline: 0.5rem;
-  font-weight: 600;
-  text-align: start;
-  white-space: nowrap;
-}
-
+/* A word box keeps the tool's text box look and stays in its note's column; a long word ends in an ellipsis. */
 .phrase-maker .phrase-maker-lyrics input {
   display: block;
+  box-sizing: border-box;
   min-width: 0;
-  padding: 0 0.25rem;
+  padding: 0 0.375rem;
+  text-overflow: ellipsis;
 }
 
 /* The column that sounds now is tinted with the accent, as v3 lit up the playing column. */

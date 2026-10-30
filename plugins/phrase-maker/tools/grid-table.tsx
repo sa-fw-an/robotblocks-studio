@@ -1,37 +1,14 @@
-import { fractionToNumber, fractionToText } from '@rbs/plugin-api';
-import { useState } from 'react';
-import type { KeyboardEvent, ReactNode } from 'react';
-import { tupletCount } from '../grid';
-import type { Grid, GridColumn, GridRow } from '../grid';
+import { useRef, useState } from 'react';
+import type { KeyboardEvent, ReactNode, RefObject } from 'react';
+import type { GridColumn, GridRow } from '../grid';
 import { rowLabel } from '../export-grid';
 import { fillWords } from './fill-words';
+import { ColumnWidths, columnWidth, isPicked } from './grid-columns';
+import type { GridTableProps } from './grid-columns';
+import { GridFooter } from './grid-footer';
 import { cellAfterKey, placeInside } from './grid-keys';
 import type { CellPlace } from './grid-keys';
-
-// Like v3, a column is as wide as its note is long, so a 1/2 note looks twice as long as a 1/4 note.
-const WHOLE_NOTE_WIDTH_PX = 192;
-const NARROWEST_COLUMN_PX = 44;
-
-/** The row or column picked for the edit bar, if any. */
-export type Selection = { kind: 'row' | 'column'; index: number } | undefined;
-
-type GridTableProps = {
-  grid: Grid;
-  selection: Selection;
-  playingColumn: number | undefined;
-  words: (key: string) => string;
-  onToggle: (column: number, row: number) => void;
-  onSelect: (selection: Selection) => void;
-  onLyric: (column: number, lyric: string) => void;
-};
-
-function columnWidth(column: GridColumn): number {
-  return Math.max(NARROWEST_COLUMN_PX, fractionToNumber(column.value) * WHOLE_NOTE_WIDTH_PX);
-}
-
-function isPicked(selection: Selection, kind: 'row' | 'column', index: number): boolean {
-  return selection?.kind === kind && selection.index === index;
-}
+import { useWholeRows } from './use-whole-rows';
 
 type CellProps = GridTableProps & {
   row: GridRow;
@@ -119,68 +96,45 @@ function GridRows(props: GridTableProps): ReactNode {
   });
 }
 
-// v3's lyrics row: a box under each note for the words sung on it.
-function LyricsRow(props: GridTableProps): ReactNode {
-  const { words } = props;
-  return (
-    <tr className="phrase-maker-lyrics">
-      <th scope="row">{words('lyrics')}</th>
-      {props.grid.columns.map((column, columnIndex) => (
-        <td key={columnIndex}>
-          <input
-            type="text"
-            style={{ width: columnWidth(column) }}
-            value={column.lyric ?? ''}
-            aria-label={fillWords(words('lyricOf'), { number: columnIndex + 1 })}
-            onChange={(event) => {
-              props.onLyric(columnIndex, event.currentTarget.value);
-            }}
-          />
-        </td>
-      ))}
-    </tr>
-  );
+// The footer sits outside the grid's scroll area, so whichever one scrolls sideways, the other follows.
+function followSideways(
+  from: RefObject<HTMLDivElement | null>,
+  to: RefObject<HTMLDivElement | null>,
+) {
+  if (from.current === null || to.current === null) return;
+  to.current.scrollLeft = from.current.scrollLeft;
 }
 
-function ValueRow(props: GridTableProps): ReactNode {
-  return (
-    <tr className="phrase-maker-values">
-      <td />
-      {props.grid.columns.map((column, columnIndex) => {
-        const value = fractionToText(column.value);
-        const tuplet = tupletCount(column.value);
-        return (
-          <td key={columnIndex}>
-            <button
-              type="button"
-              className="phrase-maker-value"
-              aria-pressed={isPicked(props.selection, 'column', columnIndex)}
-              aria-label={fillWords(props.words('column'), { number: columnIndex + 1, value })}
-              onClick={() => {
-                props.onSelect({ kind: 'column', index: columnIndex });
-              }}
-            >
-              {tuplet > 1 && <span className="phrase-maker-tuplet">{tuplet}</span>}
-              {value}
-            </button>
-          </td>
-        );
-      })}
-    </tr>
-  );
-}
-
-/** The grid: a row for each pitch or drum, a column for each note, the lyrics if they are on, and the note values below (v3's matrix). */
+/** The grid: a row for each pitch or drum, a column for each note (v3's matrix), with the lyrics and note values in a footer below. */
 export function GridTable(props: GridTableProps): ReactNode {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const footerRef = useRef<HTMLDivElement>(null);
+  useWholeRows(gridRef);
   return (
-    <div className="phrase-maker-scroll rbs-tool-box">
-      <table className="phrase-maker-grid" role="grid" aria-label={props.words('grid')}>
-        <tbody>
-          <GridRows {...props} />
-          {props.grid.hasLyrics && <LyricsRow {...props} />}
-          <ValueRow {...props} />
-        </tbody>
-      </table>
+    <div className="phrase-maker-frame rbs-tool-box">
+      <div
+        ref={gridRef}
+        className="phrase-maker-scroll"
+        onScroll={() => {
+          followSideways(gridRef, footerRef);
+        }}
+      >
+        <table className="phrase-maker-grid" role="grid" aria-label={props.words('grid')}>
+          <ColumnWidths grid={props.grid} />
+          <tbody>
+            <GridRows {...props} />
+          </tbody>
+        </table>
+      </div>
+      <div
+        ref={footerRef}
+        className="phrase-maker-footer"
+        onScroll={() => {
+          followSideways(footerRef, gridRef);
+        }}
+      >
+        <GridFooter {...props} />
+      </div>
     </div>
   );
 }

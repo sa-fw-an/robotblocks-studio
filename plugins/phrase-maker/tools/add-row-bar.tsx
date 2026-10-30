@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { addRow } from '../grid';
 import type { Grid, GridRow } from '../grid';
-import type { Selection } from './grid-table';
+import type { Selection } from './grid-columns';
 
 // The rows v3's "add a row" wheel adds: sol 4, 392 Hz and its default drum, the kick drum.
 const NEW_PITCH: GridRow = { kind: 'pitch', pitch: { name: 'sol', octave: 4 } };
