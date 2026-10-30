@@ -193,7 +193,7 @@ export function WorkspaceButtons(props: { editor: BlockEditor }) {
   const { editor } = props;
   const { findText } = editor;
   return (
-    <div className="rbs-workspace-buttons">
+    <div className="rbs-workspace-buttons" data-covers-blocks>
       <SelectButton editor={editor} />
       <TrashButton editor={editor} />
       <SquareButton
