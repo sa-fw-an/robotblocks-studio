@@ -35,6 +35,15 @@ export type MusicPitchesService = {
   hertzOfSemitones(semitones: number): number;
 };
 
+/** A mode by music's name, like `dorian`, and the semitones above its tonic of each of its notes. */
+export type NamedMode = { name: string; semitones: readonly number[] };
+
+/** The `music.modes` service: v3's list of modes, so a tool shows the same modes `set-key` knows (11 §5.5). */
+export type MusicModesService = {
+  /** Every mode a key can use, in the order of v3's mode picker, other names for the same mode included. */
+  listModes(): NamedMode[];
+};
+
 /** The `music.tuning` service:what a tool reads and changes of the project's temperaments (07 §8). */
 export type MusicTuningService = {
   /** The step ratios above the base pitch of a temperament by music's name, the custom one included. Undefined for an unknown name. */
