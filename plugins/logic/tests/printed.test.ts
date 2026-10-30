@@ -63,3 +63,14 @@ test('a headless run, like an export, leaves the printed text on screen alone', 
 
   expect(findPrintedLine(api).read()).toBe('hello');
 });
+
+test('another plugin can say how its values print, and anything else prints as its JSON', async () => {
+  const api = await startLogic();
+  const logic = api.services.get<LogicService>('logic');
+  const world = makeFakeWorld();
+
+  logic.addValueText((_ctx, value) => (value.name === 'do' ? 'C4' : undefined));
+
+  expect(logic.printedText(world.ctx, { name: 'do', octave: 4 })).toBe('C4');
+  expect(logic.printedText(world.ctx, { hue: 10 })).toBe('{"hue":10}');
+});

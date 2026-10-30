@@ -60,7 +60,8 @@ import colors from './colors';
 import memory from './memory';
 import { findPrintedLine, startPrintedLine } from './printed-line';
 import { PrintedStatus } from './printed-status';
-import type { LogicService } from './services';
+import type { LogicService, ValueText } from './services';
+import { valueToText } from './values';
 import { LOGIC_TEMPLATES } from './templates';
 
 export default definePlugin({
@@ -147,9 +148,20 @@ export default definePlugin({
   ],
   start(api) {
     startPrintedLine(api);
+    const valueTexts: ValueText[] = [];
     const service: LogicService = {
       print(ctx, text) {
         ctx.sendFrom(api, 'logic.printed', { text, thread: ctx.thread.id });
+      },
+      addValueText(toText) {
+        valueTexts.push(toText);
+      },
+      printedText(ctx, value) {
+        for (const toText of valueTexts) {
+          const text = toText(ctx, value);
+          if (text !== undefined) return text;
+        }
+        return valueToText(value);
       },
     };
     api.services.provide('logic', service);
