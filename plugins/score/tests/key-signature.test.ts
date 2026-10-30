@@ -13,6 +13,16 @@ test('a mode sheet music has no name for takes the signature of its minor or maj
   expect(keySignature('C', 'chromatic').fifths).toBe(0);
 });
 
+test('a minor mode whose name does not say minor is written in its minor key: A ethiopian is A minor', () => {
+  expect(keySignature('A', 'ethiopian')).toEqual({
+    tonic: { step: 'A', alter: 0 },
+    mode: 'minor',
+    fifths: 0,
+  });
+  expect(keySignature('E', 'minyo').fifths).toBe(1);
+  expect(keySignature('C', 'hungarian').fifths).toBe(-3);
+});
+
 test('the project key settings give the key a part starts in, C major without them', () => {
   const project = { settings: { music: { key: 'E', mode: 'minor' } } };
 
