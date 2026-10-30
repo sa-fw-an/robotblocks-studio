@@ -6,7 +6,7 @@ export function isValue(plain: PlainValue): plain is Value {
   return plain !== null && !Array.isArray(plain);
 }
 
-export function valueToText(value: Value): string {
+function valueToText(value: Value): string {
   if (typeof value === 'string') return value;
   if (typeof value === 'number') return String(value);
   // Fixed words, not translated, so a program acts the same in every language (04 §18).
