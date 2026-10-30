@@ -9,7 +9,7 @@ import type { RunEngine, RunSource } from './run-source';
 import { togglePaletteBar } from './palette-bar-shown';
 import { focusNextSpace } from './space-focus';
 import type { UserSettings } from './user-settings';
-import { findWindowKeyAction, isKeyForPlugins } from './window-keys';
+import { findWindowKeyAction, isKeyForPlugins, isSpaceForProgram } from './window-keys';
 import type { WindowKeyAction } from './window-keys';
 
 /** What the window's shortcuts act on. */
@@ -76,9 +76,15 @@ export function useWindowKeys(rootRef: RefObject<HTMLElement | null>, parts: Win
   useEffect(() => {
     const keyParts = { run, engine, project, announcer, findText, messages, userSettings };
     function hearKey(event: KeyboardEvent): void {
-      const action = findWindowKeyAction(event);
       const root = rootRef.current;
       if (root === null) return;
+      if (isSpaceForProgram(event, run.isReadingKeys)) {
+        tellPlugins(event, keyParts, 'app.keyPressed');
+        // Also keeps a focused Play button from pressing, which would start the run again.
+        event.preventDefault();
+        return;
+      }
+      const action = findWindowKeyAction(event);
       if (action === undefined) {
         tellPlugins(event, keyParts, 'app.keyPressed');
         return;

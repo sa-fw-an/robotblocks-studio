@@ -44,6 +44,12 @@ test('"every block in 11 §6.3 exists": the sensors blocks, with ask and answer 
   ]);
 });
 
+test('the key blocks say they read keys, so Space reaches the program while it runs', () => {
+  const keyReaders = blocks.filter((block) => block.readsKeys === true);
+
+  expect(keyReaders.map((block) => block.name)).toEqual(['when-key-pressed', 'key', 'key-code']);
+});
+
 test('every block has an English label, help text and slot names', () => {
   for (const block of blocks) {
     expect(english).toHaveProperty([block.name, 'label']);

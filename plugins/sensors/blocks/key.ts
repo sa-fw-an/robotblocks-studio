@@ -4,6 +4,7 @@ import type { SensorsService } from '../sensor-state';
 export default defineBlock({
   name: 'key',
   palette: 'sensors',
+  readsKeys: true,
   shape: 'value',
   gives: 'text',
   run(ctx) {

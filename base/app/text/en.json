@@ -232,7 +232,10 @@
         "moving": "Moving a block"
       },
       "rows": {
-        "playOrStop": { "keys": "Space", "action": "Play or stop" },
+        "playOrStop": {
+          "keys": "Space",
+          "action": "Play or stop. While a program that reads keys runs, Space goes to the program: stop with Escape"
+        },
         "play": { "keys": "Ctrl/Cmd+Enter", "action": "Play" },
         "escape": { "keys": "Escape", "action": "Close what is open, or stop" },
         "undo": { "keys": "Ctrl/Cmd+Z", "action": "Undo" },
