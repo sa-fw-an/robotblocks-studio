@@ -27,6 +27,9 @@ test('number-to-pitch spells with flats in every key, as v3 numberToPitch does: 
   runBlock(setKey, world, { key: 'B', mode: 'major' });
 
   expect(runBlock(numberToPitch, world, { number: 6 })).toEqual({ name: 'solb', octave: 4 });
+  runBlock(setKey, world, { key: 'D', mode: 'major' });
+  expect(runBlock(numberToPitch, world, { number: 9 })).toEqual({ name: 'la', octave: 4 });
+  expect(runBlock(numberToPitch, world, { number: 1 })).toEqual({ name: 'reb', octave: 4 });
 });
 
 test('number-to-octave gives the octave of that pitch, and both follow the pitch number offset', () => {
