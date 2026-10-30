@@ -230,7 +230,7 @@ test('a failure inside a collapsed block shows a red badge on it, which a screen
 
 test('"Show me" expands every block hiding the failure, as one edit step, and focuses it', async () => {
   const mounted = await mountEditor(makeProject(['go', 'r1']));
-  render(<HiddenProblemNotice editor={mounted.editor} />);
+  render(<HiddenProblemNotice editor={mounted.editor} showBlocks={() => undefined} />);
   act(() => {
     mounted.run.send('run.blockFailed', { block: 'a2', code: 'pluginBug', params: {} });
   });
