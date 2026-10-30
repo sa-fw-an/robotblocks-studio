@@ -1,16 +1,18 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import type { PlainValue, SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import english from '../text/en.json' with { type: 'json' };
-import { makeFindText, makeOpenReport, OpenReportNotice } from '../src/index';
-import type { Loudness } from '../src/index';
+import { makeFindText, makeOpenReport, OpenReportDialog } from '../src/index';
+import type { Loudness, PluginOffer } from '../src/index';
 import { makeFragments } from '../src/editor/fragments';
 import { describeOpenReport } from '../src/window/open-report';
 import type { ReportedProblem } from '../src/window/open-report';
 import { makeToyProject, makeToyWorld } from './editor-test-base';
 
 const findText = makeFindText({}, english);
+const PLUGIN_TITLES: Record<string, string> = { paint: 'Paint' };
+const pluginTitle = (plugin: string) => PLUGIN_TITLES[plugin] ?? plugin;
 
 afterEach(cleanup);
 
@@ -28,23 +30,30 @@ function makeFakeMessages() {
   };
 }
 
-function showNotice() {
+function showNotice(offer?: PluginOffer) {
   const messages = makeFakeMessages();
   const report = makeOpenReport(messages);
   const heard: { words: string; loudness: Loudness | undefined }[] = [];
   const announcer = {
     announce: (words: string, loudness?: Loudness) => heard.push({ words, loudness }),
   };
-  const { rerender } = render(
-    <OpenReportNotice report={report} findText={findText} announcer={announcer} />,
+  const showWith = (words: typeof findText) => (
+    <OpenReportDialog
+      report={report}
+      offer={offer}
+      findText={words}
+      pluginTitle={pluginTitle}
+      announcer={announcer}
+    />
   );
+  const { rerender } = render(showWith(findText));
   const changeWords = (newFindText: typeof findText) => {
-    rerender(<OpenReportNotice report={report} findText={newFindText} announcer={announcer} />);
+    rerender(showWith(newFindText));
   };
   return { messages, heard, changeWords };
 }
 
-test('the open report counts repairs together and names the plugins and files that are missing', () => {
+test('the open report counts repairs together and names the missing plugins by title, and files', () => {
   const problems: ReportedProblem[] = [
     { kind: 'brokenLink' },
     { kind: 'loop' },
@@ -52,9 +61,9 @@ test('the open report counts repairs together and names the plugins and files th
     { kind: 'missingAsset', name: 'meow.wav' },
   ];
 
-  expect(describeOpenReport(problems, findText)).toEqual([
+  expect(describeOpenReport(problems, findText, pluginTitle)).toEqual([
     'We fixed 2 problems in this project.',
-    '1 block needs the paint plugin.',
+    '1 block needs the Paint plugin.',
     'The file meow.wav is missing.',
   ]);
 });
@@ -64,10 +73,31 @@ test('a project opened with problems shows the report once, politely, until it i
 
   messages.sendOpened([{ kind: 'missingPlugin', block: 'b1', plugin: 'paint' }]);
 
-  expect(screen.getByText('1 block needs the paint plugin.')).toBeDefined();
-  expect(heard).toEqual([{ words: '1 block needs the paint plugin.', loudness: undefined }]);
+  const report = screen.getByRole('alertdialog', { name: 'What we changed when opening' });
+  expect(within(report).getByText('1 block needs the Paint plugin.')).toBeDefined();
+  expect(heard).toEqual([{ words: '1 block needs the Paint plugin.', loudness: undefined }]);
   fireEvent.click(screen.getByRole('button', { name: 'OK, close' }));
-  expect(screen.queryByText('1 block needs the paint plugin.')).toBeNull();
+  expect(screen.queryByRole('alertdialog')).toBeNull();
+});
+
+test('a plugin offer and the open report show as one dialog, and Turn on answers both', () => {
+  const answers: string[] = [];
+  const offer = {
+    names: 'Paint',
+    turnOn: () => answers.push('turnOn'),
+    dismiss: () => answers.push('dismiss'),
+  };
+  const { messages } = showNotice(offer);
+
+  messages.sendOpened([{ kind: 'missingPlugin', block: 'b1', plugin: 'paint' }]);
+
+  const dialog = screen.getByRole('alertdialog', {
+    name: 'Turn on plugins?',
+    description: 'This project uses Paint. Turn on now? 1 block needs the Paint plugin.',
+  });
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Turn on' }));
+  expect(answers).toEqual(['turnOn']);
+  expect(screen.queryByText('1 block needs the Paint plugin.')).toBeNull();
 });
 
 test('a clean project hides the last report', () => {
@@ -76,7 +106,7 @@ test('a clean project hides the last report', () => {
 
   messages.sendOpened([]);
 
-  expect(screen.queryByRole('region')).toBeNull();
+  expect(screen.queryByRole('alertdialog')).toBeNull();
 });
 
 test('new words for the report are shown but not said again', () => {

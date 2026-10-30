@@ -16,7 +16,6 @@ async function openPitchTools(page: Page): Promise<void> {
     .getByRole('alertdialog', { name: 'Turn on plugins?' })
     .getByRole('button', { name: 'Turn on' })
     .click();
-  await page.getByRole('button', { name: 'OK, close' }).click();
 }
 
 // Clicks a tool block to open its tool.
