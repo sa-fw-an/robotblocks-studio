@@ -52,6 +52,15 @@ export const TEST_BLOCKS: Record<string, BlockDefinition> = {
     slots: { items: { type: 'number', default: 0, many: { min: 2, max: 16, count: 2 } } },
     run: giveZero,
   }),
+  'logic.number': defineBlock({
+    name: 'number',
+    palette: 'logic',
+    shape: 'value',
+    gives: 'number',
+    plain: true,
+    slots: { value: { type: 'number', default: 0 } },
+    run: giveZero,
+  }),
   'logic.stop': defineBlock({ name: 'stop', palette: 'logic', shape: 'end', run: doNothing }),
 };
 
