@@ -81,10 +81,10 @@ function temperamentFromFifth(fifth: number, noteNames: readonly string[]): Inte
 // The 12 notes from D♭ to F♯ in fifths, as just intonation and Pythagorean tuning are usually laid out.
 const TWELVE_NAMES = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 
-// Five-limit just intonation. A chromatic semitone (25/24) apart from its letter, C♯ is lower than D♭ (16/15).
+// Five-limit just intonation. C♯ (25/24) is lower than D♭ (16/15); B♭ is 9/5, a pure minor third above G.
 const JUST_INTONATION: IntervalTemperament = {
   noteNames: TWELVE_NAMES,
-  ratios: [1, 16 / 15, 9 / 8, 6 / 5, 5 / 4, 4 / 3, 45 / 32, 3 / 2, 8 / 5, 5 / 3, 16 / 9, 15 / 8],
+  ratios: [1, 16 / 15, 9 / 8, 6 / 5, 5 / 4, 4 / 3, 45 / 32, 3 / 2, 8 / 5, 5 / 3, 9 / 5, 15 / 8],
   intervals: {
     P1: 1,
     A1: 25 / 24,
@@ -103,7 +103,7 @@ const JUST_INTONATION: IntervalTemperament = {
     m6: 8 / 5,
     M6: 5 / 3,
     A6: 125 / 72,
-    m7: 16 / 9,
+    m7: 9 / 5,
     M7: 15 / 8,
     A7: 125 / 64,
     d8: 48 / 25,

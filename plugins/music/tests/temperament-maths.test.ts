@@ -64,8 +64,9 @@ test('just intonation counts from A as v3 does, so C4 is 264 Hz, with a pure fif
   expect(hertzIn('just', 'A', 5)).toBeCloseTo(880, 9);
 });
 
-test('v3 tunes by the interval above the base: in just intonation B♭ is a minor seventh, 16/9', () => {
-  expect(hertzIn('just', 'Bb', 4)).toBeCloseTo((264 * 16) / 9, 9);
+// v3 listed B♭ as 9/5 but tuned it 16/9, a Pythagorean seventh.
+test('just intonation tunes by the interval above the base: B♭ is a five-limit minor seventh, 9/5', () => {
+  expect(hertzIn('just', 'Bb', 4)).toBeCloseTo((264 * 9) / 5, 9);
 });
 
 test('Pythagorean tuning counts from A, and its major third is 81/64', () => {
