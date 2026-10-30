@@ -59,18 +59,23 @@ export function withAccidental(pitch: PitchValue, accidental: number): PitchValu
   return { name: writePitchName({ base: name.base, accidental }), octave: pitch.octave };
 }
 
+// Counted in places, so a mode made in a temperament like `equal-19` mirrors by its own steps.
+function scalarInvertPitch(pitch: PitchValue, center: number, tuning: Tuning): PitchValue {
+  const place = placeOnScale(pitch, tuning);
+  if (place === undefined) return pitch;
+  const scaleSteps = scaleStepsBetween(center, place, tuning.scale);
+  const mirrored = stepAlongScale(center, tuning.scale, -scaleSteps);
+  return pitchAtPlace(mirrored, styleOf(pitch), tuning);
+}
+
 // Even mirrors around the center; odd around the half step above it; scalar by steps of the scale (11 §5.5).
 /** Mirrors a pitch around the center pitch of an `invert`: around sol 4, la 4 becomes fa 4. */
 export function invertPitch(pitch: PitchValue, inversion: Inversion, tuning: Tuning): PitchValue {
+  const { center, style } = inversion;
+  if (style === 'scalar') return scalarInvertPitch(pitch, center, tuning);
   const semitone = semitoneOf(pitch, tuning);
   if (semitone === undefined) return pitch;
-  const { center, style } = inversion;
-  const scaleSteps = scaleStepsBetween(center, semitone, tuning.scale);
-  const mirrored = {
-    even: 2 * center - semitone,
-    odd: 2 * center + 1 - semitone,
-    scalar: stepAlongScale(center, tuning.scale, -scaleSteps),
-  }[style];
+  const mirrored = style === 'even' ? 2 * center - semitone : 2 * center + 1 - semitone;
   return pitchFromSemitone(mirrored, styleOf(pitch), tuning);
 }
 
