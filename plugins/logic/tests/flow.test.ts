@@ -52,6 +52,41 @@ test('forever runs its mouth until stop is used inside', () => {
   expect(signal).toBeUndefined();
 });
 
+test('forever waits one frame after each pass that took no run time', () => {
+  const world = makeFakeWorld({ mouthSignals: [undefined, undefined, 'break'] });
+
+  runBlock(forever, world);
+
+  expect(world.waits).toEqual([
+    { kind: 'until', time: 1 / 60 },
+    { kind: 'until', time: 2 / 60 },
+  ]);
+});
+
+test('while waits one frame after each pass that took no run time', () => {
+  const world = makeFakeWorld({ lazyValues: { test: [true, true, false] } });
+
+  runBlock(whileBlock, world);
+
+  expect(world.now).toBe(2 / 60);
+});
+
+test('until waits one frame after each pass that took no run time', () => {
+  const world = makeFakeWorld({ lazyValues: { test: [false, false, true] } });
+
+  runBlock(until, world);
+
+  expect(world.now).toBe(2 / 60);
+});
+
+test('repeat takes no run time when its mouth takes none', () => {
+  const world = makeFakeWorld();
+
+  runBlock(repeat, world, { times: 4 });
+
+  expect(world.waits).toEqual([]);
+});
+
 test('forever passes a return signal up', () => {
   const world = makeFakeWorld({ mouthSignals: [{ return: 'done' }] });
 
