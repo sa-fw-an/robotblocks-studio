@@ -41,8 +41,8 @@
     animation: rbs-appear var(--rbs-motion-calm) var(--rbs-ease-out) both;
   }
 
-  .rbs-stage-card[data-mode='card'],
-  .rbs-stage-card[data-mode='hidden'] {
+  .rbs-card[data-mode='card'],
+  .rbs-card[data-mode='hidden'] {
     animation: rbs-appear var(--rbs-motion-normal) var(--rbs-ease-out) both;
   }
 

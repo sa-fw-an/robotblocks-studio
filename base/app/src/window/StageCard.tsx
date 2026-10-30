@@ -1,14 +1,14 @@
-import { useId, useState } from 'react';
-import type { CSSProperties, PointerEvent, ReactNode } from 'react';
-import { isRightToLeft } from '../reading-direction';
+import { useCallback, useId, useState } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import { CardCorner } from './CardCorner';
+import type { CardPlace } from './card-place';
 import type { PlacedPiece } from './piece-order';
 import { PieceView } from './PieceView';
 import type { PieceParts } from './PieceView';
 import { StageHeader } from './StageHeader';
-import { WORKSPACE_BUTTONS_ROOM } from './stage-card-place';
-import type { CardPlace, StageCardMemory } from './stage-card-place';
-import { useCardMoves } from './use-card-moves';
-import type { PlaceChange } from './use-card-moves';
+import { keepInside, WORKSPACE_BUTTONS_ROOM } from './stage-card-place';
+import type { StageCardMemory } from './stage-card-place';
+import { measureArea, useCardMoves } from './use-card-moves';
 import { useLayoutSize } from './layout-size';
 import { useMediaQuery } from './use-media-query';
 import { useStageModes } from './use-stage-modes';
@@ -56,28 +56,14 @@ function StageBody({ chosen, tabId, isHidden, parts }: StageBodyProps): ReactNod
   );
 }
 
-const widenCard: PlaceChange = (start, moveX) => ({ ...start, width: start.width + moveX });
-// Right to left, the handle sits in the bottom-left corner, so the card grows to the left (09 §9.5).
-const widenCardLeftwards: PlaceChange = (start, moveX) => ({
-  ...start,
-  x: start.x + moveX,
-  width: start.width - moveX,
-});
-
-type ResizeHandleProps = {
-  followPointer: (event: PointerEvent<HTMLElement>, change: PlaceChange) => void;
-};
-
-// Pointer only: with the keyboard, Shift and arrow keys on the title resize the card (09 §4.1).
-function ResizeHandle({ followPointer }: ResizeHandleProps): ReactNode {
-  return (
-    <div
-      className="rbs-stage-resize"
-      aria-hidden="true"
-      onPointerDown={(event) => {
-        followPointer(event, isRightToLeft(event.currentTarget) ? widenCardLeftwards : widenCard);
-      }}
-    />
+// The card's height follows its width, because the stage keeps its aspect ratio (09 §4.1).
+function useStageFit(ratio: number) {
+  return useCallback(
+    (card: HTMLElement, place: CardPlace) => {
+      const headerHeight = card.offsetHeight - card.offsetWidth / ratio;
+      return keepInside(place, measureArea(card), { headerHeight, ratio });
+    },
+    [ratio],
   );
 }
 
@@ -100,7 +86,7 @@ function ShownCard(props: ShownCardProps): ReactNode {
   const moves = useCardMoves({
     card,
     place: memory.place,
-    ratio,
+    fit: useStageFit(ratio),
     remember: (place) => {
       remember({ ...memory, place });
     },
@@ -111,7 +97,7 @@ function ShownCard(props: ShownCardProps): ReactNode {
     <section
       ref={setCard}
       id="rbs-stage"
-      className="rbs-stage-card"
+      className="rbs-card rbs-stage-card"
       data-rbs-target="stage"
       data-mode={memory.mode}
       // A failed block behind the card counts as out of view (08 §12). Full screen and a phone's Stage tab hide all blocks.
@@ -129,7 +115,7 @@ function ShownCard(props: ShownCardProps): ReactNode {
         isHidden={memory.mode === 'hidden'}
         parts={parts}
       />
-      {isMovable && <ResizeHandle followPointer={moves.followPointer} />}
+      {isMovable && <CardCorner moves={moves} />}
     </section>
   );
 }

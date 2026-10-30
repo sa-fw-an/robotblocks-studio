@@ -99,8 +99,8 @@
 /* The shared looks below use :where(), which adds no weight, so a rule for one panel or control
    always wins over them, whichever file loads first. */
 
-/* Every floating panel: a thin edge, panel corners and the panel colour (09 §8.3). */
-:where(.rbs-picker-panel, .rbs-dialog, .rbs-bubble, .rbs-trash-panel) {
+/* Every floating panel and card: a thin edge, panel corners and the panel colour (09 §8.3). */
+:where(.rbs-picker-panel, .rbs-dialog, .rbs-bubble, .rbs-trash-panel, .rbs-card) {
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);
   background: var(--ui-panel);
@@ -191,7 +191,7 @@
 
 /* A resize corner is a full touch target at the inline end, so it mirrors in right to left (09 §9.5). */
 .rbs-tool-resize,
-.rbs-stage-resize {
+.rbs-card-resize {
   position: absolute;
   inset-inline-end: 0;
   bottom: 0;
@@ -201,7 +201,7 @@
   touch-action: none;
 }
 
-[dir='rtl'] :is(.rbs-tool-resize, .rbs-stage-resize) {
+[dir='rtl'] :is(.rbs-tool-resize, .rbs-card-resize) {
   cursor: nesw-resize;
 }
 
