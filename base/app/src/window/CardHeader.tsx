@@ -5,6 +5,9 @@ import type { IconName } from '@rbs/plugin-api';
 import type { CardMoves, PlaceChange } from './use-card-moves';
 import './card.css';
 
+/** How the title moves the card, and the words that tell a screen reader how. */
+type CardHandle = { moves: CardMoves; help: string };
+
 /** One icon button at the end of a card's header. Its name lets focus come back to it after a change. */
 export type CardButton = { name: string; icon: IconName; label: string; press: () => void };
 
@@ -12,19 +15,18 @@ type CardHeaderProps = {
   icon: IconName;
   title: string;
   // Undefined when the card can't move: docked, full screen, folded, or on a phone.
-  moves: CardMoves | undefined;
-  moveHelp: string;
+  handle: CardHandle | undefined;
   buttons: CardButton[];
   // Shown between the title and the buttons, like the stage's tabs.
   children?: ReactNode;
 };
 
-type CardTitleProps = Pick<CardHeaderProps, 'title' | 'moves' | 'moveHelp'>;
+type CardTitleProps = Pick<CardHeaderProps, 'title' | 'handle'>;
 
 // The title is the card's handle: with keyboard focus on it, arrow keys move the card (09 §4.1).
-function CardTitle({ title, moves, moveHelp }: CardTitleProps): ReactNode {
+function CardTitle({ title, handle }: CardTitleProps): ReactNode {
   const helpId = useId();
-  if (moves === undefined) {
+  if (handle === undefined) {
     return <h2 className="rbs-card-title">{title}</h2>;
   }
   return (
@@ -33,12 +35,12 @@ function CardTitle({ title, moves, moveHelp }: CardTitleProps): ReactNode {
         className="rbs-card-title"
         tabIndex={0}
         aria-describedby={helpId}
-        onKeyDown={moves.moveByKey}
+        onKeyDown={handle.moves.moveByKey}
       >
         {title}
       </h2>
       <span id={helpId} className="rbs-hidden">
-        {moveHelp}
+        {handle.help}
       </span>
     </>
   );
@@ -74,13 +76,13 @@ const moveCard: PlaceChange = (start, moveX, moveY) => ({
 /** A card's header: its icon and name, which move the card, and its buttons. A hidden card folds into just this
     bar (09 §4.1). The stage card and the floating palette bar share it. */
 export function CardHeader(props: CardHeaderProps): ReactNode {
-  const { moves } = props;
+  const { handle } = props;
 
   // A drag that starts on a button or tab is a press, not a move.
   function dragHeader(event: PointerEvent<HTMLElement>): void {
-    if (moves === undefined || !(event.target instanceof Element)) return;
+    if (handle === undefined || !(event.target instanceof Element)) return;
     if (event.target.closest('button') !== null) return;
-    moves.followPointer(event, moveCard);
+    handle.moves.followPointer(event, moveCard);
   }
 
   return (

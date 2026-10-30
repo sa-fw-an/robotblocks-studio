@@ -54,7 +54,7 @@
 
 /* It fades in; it closes at once, so a drag that closes it can drop where it was (08 §13.2). */
 .rbs-window[data-palettes='open'] .rbs-palette-bar {
-  display: block;
+  display: flex;
 }
 
 @media (prefers-reduced-motion: no-preference) {

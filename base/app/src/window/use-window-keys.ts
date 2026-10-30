@@ -34,15 +34,6 @@ function announceSpace(workspace: HTMLElement | undefined, parts: WindowKeyParts
   parts.announcer.announce(fillWords(words, { space, count }));
 }
 
-// Focus in the bar would be lost as it hides, so it goes to the bar's button, which stays.
-function hideOrShowPalettes(parts: WindowKeyParts, root: HTMLElement): void {
-  const bar = root.querySelector('#rbs-palette-bar');
-  if (bar?.contains(document.activeElement)) {
-    bar.querySelector<HTMLElement>('.rbs-palette-fold')?.focus();
-  }
-  togglePaletteBar(parts.userSettings);
-}
-
 function doAction(action: WindowKeyAction, parts: WindowKeyParts, root: HTMLElement): void {
   switch (action) {
     case 'playOrStop':
@@ -68,7 +59,8 @@ function doAction(action: WindowKeyAction, parts: WindowKeyParts, root: HTMLElem
       announceSpace(focusNextSpace(root, -1), parts);
       return;
     case 'togglePalettes':
-      hideOrShowPalettes(parts, root);
+      // Focus in the bar moves to the button that shows it again (use-palette-modes.ts).
+      togglePaletteBar(parts.userSettings);
   }
 }
 

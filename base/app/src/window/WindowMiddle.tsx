@@ -4,10 +4,13 @@ import { DockedTools, FloatingTools } from '../tools/ToolWindows';
 import type { ToolParts } from '../tools/ToolWindows';
 import { listPieces } from './piece-order';
 import type { PlacedPiece } from './piece-order';
+import { paletteButtons } from './palette-buttons';
+import { PaletteFold } from './PaletteFold';
 import { PaletteSpace } from './PaletteSpace';
 import { PieceTabs } from './PieceTabs';
 import type { PieceParts } from './PieceView';
 import { StageCard } from './StageCard';
+import { usePaletteModes } from './use-palette-modes';
 import type { UserSettings } from './user-settings';
 
 type SidePanelsProps = {
@@ -34,6 +37,40 @@ function SidePanels({ pieces, parts, phoneStatusBar }: SidePanelsProps): ReactNo
   );
 }
 
+type WorkspaceSpaceProps = {
+  registry: Pick<Registry, 'pieces'>;
+  parts: PieceParts;
+  workspace: ReactNode;
+  userSettings: UserSettings;
+  toolParts: ToolParts;
+  // The palette bar when it floats over the blocks, or its folded header bar.
+  palettes: ReactNode;
+};
+
+// The palettes come before the stage card, so F6 goes workspace, palettes, stage (09 §13.1).
+function WorkspaceSpace(props: WorkspaceSpaceProps): ReactNode {
+  const { parts } = props;
+  return (
+    <main
+      id="rbs-workspace"
+      className="rbs-workspace"
+      data-rbs-target="workspace"
+      aria-label={parts.findText('window.spaces.workspace')}
+      data-space
+      tabIndex={-1}
+    >
+      {props.workspace}
+      {props.palettes}
+      <StageCard
+        pieces={listPieces(props.registry, 'stage')}
+        parts={parts}
+        userSettings={props.userSettings}
+      />
+      <FloatingTools parts={props.toolParts} />
+    </main>
+  );
+}
+
 type WindowMiddleProps = {
   registry: Pick<Registry, 'pieces'>;
   parts: PieceParts;
@@ -46,41 +83,36 @@ type WindowMiddleProps = {
 };
 
 /** The palette bar, the workspace with the stage card over it, and the side panels (09 §3). */
-export function WindowMiddle({
-  registry,
-  parts,
-  palettes,
-  workspace,
-  userSettings,
-  phoneStatusBar,
-  toolParts,
-}: WindowMiddleProps): ReactNode {
+export function WindowMiddle(props: WindowMiddleProps): ReactNode {
+  const { parts, palettes, userSettings } = props;
   const { findText } = parts;
+  const paletteModes = usePaletteModes(userSettings);
+  const buttons = paletteButtons(userSettings, findText);
   return (
     <div className="rbs-middle">
-      <PaletteSpace palettes={palettes} userSettings={userSettings} findText={findText} />
-      <main
-        id="rbs-workspace"
-        className="rbs-workspace"
-        data-rbs-target="workspace"
-        aria-label={findText('window.spaces.workspace')}
-        data-space
-        tabIndex={-1}
-      >
-        {workspace}
-        <StageCard
-          pieces={listPieces(registry, 'stage')}
-          parts={parts}
-          userSettings={userSettings}
-        />
-        <FloatingTools parts={toolParts} />
-      </main>
-      <SidePanels
-        pieces={listPieces(registry, 'side.panels')}
-        parts={parts}
-        phoneStatusBar={phoneStatusBar}
+      <PaletteSpace
+        palettes={palettes}
+        userSettings={userSettings}
+        findText={findText}
+        isPhone={paletteModes.isPhone}
+        isClosed={paletteModes.look === 'hidden'}
+        barLayout={paletteModes.barLayout}
+        buttons={[buttons.hide]}
       />
-      <DockedTools parts={toolParts} />
+      <WorkspaceSpace
+        {...props}
+        palettes={
+          paletteModes.look === 'hidden' && (
+            <PaletteFold title={findText('window.spaces.palettes')} showButton={buttons.show} />
+          )
+        }
+      />
+      <SidePanels
+        pieces={listPieces(props.registry, 'side.panels')}
+        parts={parts}
+        phoneStatusBar={props.phoneStatusBar}
+      />
+      <DockedTools parts={props.toolParts} />
     </div>
   );
 }

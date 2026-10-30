@@ -58,8 +58,11 @@ export function StageHeader(props: StageHeaderProps): ReactNode {
     <CardHeader
       icon="stage"
       title={label}
-      moves={props.isMovable ? props.moves : undefined}
-      moveHelp={parts.findText('window.stageMoveHelp')}
+      handle={
+        props.isMovable
+          ? { moves: props.moves, help: parts.findText('window.stageMoveHelp') }
+          : undefined
+      }
       buttons={modeButtons(props)}
     >
       {pieces.length > 1 && memory.mode !== 'hidden' && (
