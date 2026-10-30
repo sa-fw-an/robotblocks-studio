@@ -98,7 +98,7 @@ test('Zoom out is off at the whole wave, and on again after zooming in', async (
   expect(zoomOutButton).toHaveProperty('disabled', false);
 });
 
-test('the tool shows one wave for each turtle that has sounded, as v3 does', async () => {
+test('the tool shows one wave for each turtle that has sounded', async () => {
   vi.useFakeTimers();
   await showOscilloscope([1, 3]);
 
