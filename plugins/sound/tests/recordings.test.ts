@@ -30,6 +30,12 @@ test('the picked recording carries the pitch it was made at', () => {
   expect(pickRecording(MANDOLIN, 1000)).toEqual({ url: 'a5.mp3', recordedHz: 880 });
 });
 
+test('a recording tuned up by 1200 cents counts as made an octave lower, so it plays an octave higher', () => {
+  const tuned = [{ url: 'voice.webm', note: 'A4', cents: 1200 }];
+
+  expect(pickRecording(tuned, 440).recordedHz).toBe(220);
+});
+
 test('the silent start of a recording ends where any channel first makes a sound', () => {
   const left = Float32Array.from([0, 0, 0, 0.3]);
   const right = Float32Array.from([0, 0.0005, 0.2, 0]);
