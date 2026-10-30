@@ -96,9 +96,9 @@ test('Export… makes a WAV file with an exact header and length, sounding where
   }
 });
 
-// v3 loudness plays sol 4 for 1 s on each instrument at volume 50, every 3 s. Each note's level
-// over its first 250 ms, in dB, as measured from v3 itself with scripts/v3-compare.
-const V3_NOTE_DECIBELS = [
+// The loudness project plays sol 4 for 1 s on each instrument at volume 50, every 3 s. Each note's
+// level over its first 250 ms, in dB: the level that keeps the instruments balanced with each other.
+const NOTE_DECIBELS = [
   ['sound.piano', -17.5],
   ['sound.violin', -23.8],
   ['sound.guitar', -22.0],
@@ -108,26 +108,26 @@ const V3_NOTE_DECIBELS = [
   ['sound.square', -7.7],
   ['sound.fm', -18.0],
 ] as const;
-const V3_NOTE_GAP_SECONDS = 3;
-const V3_LOUDNESS_SPAN_SECONDS = 0.25;
-// How far from v3 a note may be; the measuring itself varies by about half of this.
-const V3_TOLERANCE_DECIBELS = 1.5;
+const NOTE_GAP_SECONDS = 3;
+const LOUDNESS_SPAN_SECONDS = 0.25;
+// How far from its level a note may be; the measuring itself varies by about half of this.
+const TOLERANCE_DECIBELS = 1.5;
 
-test('a WAV export plays each instrument as loud as v3 does, within 1.5 dB', async ({ page }) => {
+test('a WAV export plays each instrument at its set loudness, within 1.5 dB', async ({ page }) => {
   await openFile(page, {
-    name: 'v3-loudness.json',
+    name: 'loudness.json',
     mimeType: 'application/json',
-    buffer: readFileSync(new URL('../tests/projects/v3-loudness.json', import.meta.url)),
+    buffer: readFileSync(new URL('../tests/projects/loudness.json', import.meta.url)),
   });
-  await expect(page.locator('.rbs-title-name')).toHaveText('v3 loudness');
+  await expect(page.locator('.rbs-title-name')).toHaveText('Loudness');
 
   const wav = await exportFile(page, /^WAV sound file/);
 
-  for (const [index, [instrument, v3Decibels]] of V3_NOTE_DECIBELS.entries()) {
-    const start = index * V3_NOTE_GAP_SECONDS;
-    const decibels = 20 * Math.log10(loudnessBetween(wav, start, start + V3_LOUDNESS_SPAN_SECONDS));
+  for (const [index, [instrument, expectedDecibels]] of NOTE_DECIBELS.entries()) {
+    const start = index * NOTE_GAP_SECONDS;
+    const decibels = 20 * Math.log10(loudnessBetween(wav, start, start + LOUDNESS_SPAN_SECONDS));
     expect
-      .soft(Math.abs(decibels - v3Decibels), `${instrument} at ${decibels.toFixed(1)} dB`)
-      .toBeLessThan(V3_TOLERANCE_DECIBELS);
+      .soft(Math.abs(decibels - expectedDecibels), `${instrument} at ${decibels.toFixed(1)} dB`)
+      .toBeLessThan(TOLERANCE_DECIBELS);
   }
 });

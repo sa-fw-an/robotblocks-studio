@@ -21,8 +21,8 @@ import { makeTestPlugin } from './test-base';
 const EXAMPLE_SECONDS = 20;
 const EVERY_PLUGIN = catalog.map((entry) => entry.info.name);
 
-/** One converted example, as `examples/examples.json` lists it. */
-export type ListedExample = { file: string; title: string; from: string; unsupported: string[] };
+/** One example, as `examples/examples.json` lists it. */
+export type ListedExample = { file: string; title: string; unsupported: string[] };
 
 /** What a headless run of an example did: what opening found, its failures, its notes and its drawings. */
 export type ExampleRun = {
@@ -36,9 +36,9 @@ export function readExampleFile(name: string): string {
   return readFileSync(new URL(`../examples/${name}`, import.meta.url), 'utf8');
 }
 
-/** The list of converted examples. */
+/** The list of shipped examples. */
 export function readExampleList(): ListedExample[] {
-  // A checked boundary: the converter wrote this file in this shape.
+  // A checked boundary: examples.json is a file we write in this shape.
   return JSON.parse(readExampleFile('examples.json')) as ListedExample[];
 }
 

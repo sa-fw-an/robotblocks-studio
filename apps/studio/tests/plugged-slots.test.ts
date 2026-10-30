@@ -33,7 +33,7 @@ async function snapsInto(holder: string, slot: string, value: string): Promise<b
   return spots.some((spot) => spot.kind === 'slot' && spot.block === 'h' && spot.slot === slot);
 }
 
-// Each slot type, with the blocks v3 lets you plug into it (04 §6.1).
+// Each slot type, with the blocks you may plug into it (04 §6.1).
 const FITS: { slotType: string; holder: string; slot: string; values: string[] }[] = [
   {
     slotType: 'number',

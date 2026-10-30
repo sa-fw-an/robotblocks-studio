@@ -59,12 +59,12 @@ test('Every music block in 11 has a golden timing test: each note of the tuning 
   );
 });
 
-test('the tuning song plays just, custom, meantone and Pythagorean thirds at their own ratios; just and Pythagorean count from A, as v3 does', async () => {
+test('the tuning song plays just, custom, meantone and Pythagorean thirds at their own ratios; just and Pythagorean count from A', async () => {
   const { bookings, notes } = await runTuningSong();
   const startOf = (pitches: string[], fromEnd: number) =>
     notes.filter((note) => note.pitches.join() === pitches.join()).at(-fromEnd)?.start ?? -1;
 
-  // In v3's just intonation and Pythagorean tuning, both counted from A4 = 440, E4 is 330 Hz.
+  // In just intonation and Pythagorean tuning, both counted from A4 = 440, E4 is 330 Hz.
   expect(hertzOfNote(bookings, notes[1]?.start ?? -1)).toEqual([expect.closeTo(330, 9)]);
   expect(hertzOfNote(bookings, startOf(['mi 4'], 3))).toEqual([expect.closeTo((C4_HZ * 5) / 4, 9)]);
   expect(hertzOfNote(bookings, startOf(['mi 4'], 2))).toEqual([expect.closeTo((C4_HZ * 5) / 4, 9)]);

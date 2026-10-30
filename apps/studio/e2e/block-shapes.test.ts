@@ -5,7 +5,7 @@ import { openApp, openFile } from './app-page';
 
 const SHAPE_GALLERY = new URL('../tests/projects/shape-gallery.json', import.meta.url);
 
-// v3's sizes in whole px (04 §9.1).
+// Block sizes in whole px (04 §9.1).
 const ARM_WIDTH = 12;
 const PLUG_WIDTH = 12;
 const ROW_HEIGHT = 32;

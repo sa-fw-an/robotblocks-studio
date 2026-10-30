@@ -1,28 +1,15 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreBinaries": ["ffmpeg"],
   "workspaces": {
     ".": {
-      "entry": [
-        "scripts/*.ts",
-        "scripts/v3-compare/compare.run.ts",
-        "scripts/v3-compare/examples.run.ts",
-        "scripts/v3-compare/vitest.config.ts",
-        "scripts/v3-compare/playwright.config.ts"
-      ],
-      "project": [
-        "scripts/*.ts",
-        "scripts/v3-examples/*.ts",
-        "scripts/v3-compare/*.ts",
-        "scripts/tests/*.ts",
-        "*.{js,ts}"
-      ]
+      "entry": ["scripts/*.ts"],
+      "project": ["scripts/*.ts", "scripts/tests/*.ts", "*.{js,ts}"]
     },
     "plugins/*": {
       "entry": ["plugin.ts", "main.ts", "services.ts"]
     },
     "apps/studio": {
-      "entry": ["sw/sw.ts", "tests/examples-record.run.ts"],
+      "entry": ["sw/sw.ts"],
       "project": [
         "src/**/*.{ts,tsx}",
         "sw/**/*.ts",

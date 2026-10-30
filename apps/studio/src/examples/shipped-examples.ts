@@ -6,7 +6,7 @@ const exampleFiles = import.meta.glob<string>(
   ['../../examples/*.json', '!../../examples/examples.json'],
   { query: '?raw', import: 'default' },
 );
-// The pictures v3's examples hold are files the build puts in its media folder, fetched only when their example opens.
+// The pictures some examples hold are files the build puts in its media folder, fetched only when their example opens.
 const exampleAssetFiles = import.meta.glob<string>('../../examples/assets/*', {
   query: '?url',
   import: 'default',
@@ -26,7 +26,7 @@ async function readAssetFile(path: string): Promise<Uint8Array | undefined> {
   return new Uint8Array(await response.arrayBuffer());
 }
 
-/** The example projects that ship with the app: v3's examples, converted (see examples/CREDITS.md). */
+/** The example projects that ship with the app (where they come from: NOTICE.md). */
 export const SHIPPED_EXAMPLES: readonly ExampleProject[] = exampleList.map((example) => ({
   title: example.title,
   hasMissingBlocks: example.unsupported.length > 0,

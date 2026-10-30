@@ -1,8 +1,8 @@
 # RobotBlocks Studio
 
-A fresh rebuild of [Music Blocks](https://github.com/sugarlabs/musicblocks): snap blocks together to make music and drawings, in the browser. The base is small and every feature is a plugin.
+A block-based app to make music and drawings in the browser: snap blocks together and press Play. The base is small and every feature is a plugin.
 
-Step 0 (the setup) is done. The app itself isn't built yet.
+The licence is AGPL-3.0-or-later (`LICENSE`). Where some example projects, translations and sounds come from is in `NOTICE.md`.
 
 ## Start
 
