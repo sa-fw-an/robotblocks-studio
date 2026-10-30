@@ -524,6 +524,8 @@
     "search": "ابحث عن إضافة",
     "noMatches": "لا توجد إضافات تطابق بحثك.",
     "reset": "أعد إلى الإعداد الجاهز",
+    "turnAllOn": "شغّل الكل",
+    "turnAllOff": "أطفئ الكل",
     "tagNeeds": "تحتاج إلى {names}",
     "tagNeededBy": "تحتاجها {names}",
     "askTurnOn": "{plugin} تحتاج أيضًا إلى {names}. هل تشغّلها أيضًا؟",
