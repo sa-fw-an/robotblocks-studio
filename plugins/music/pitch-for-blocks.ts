@@ -1,6 +1,7 @@
 import type { BlockCtx, MayPause, Value } from '@rbs/plugin-api';
 import { addPitch } from './add-pitch';
 import musicMemory from './memory';
+import type { MusicThreadMemory } from './memory';
 import { pitchFromSemitone, semitoneFromHertz, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
 import { FIRST_PITCH } from './pitch-names';
@@ -50,9 +51,16 @@ function lastSemitone(ctx: BlockCtx, tuning: Tuning): number {
   return semitoneOf(last, tuning) ?? 0;
 }
 
+/** The music memory whose notes this thread reads: an on-every-beat helper reads its owner's, as in v3. */
+export function playedNotesMemory(ctx: BlockCtx): MusicThreadMemory {
+  const owner = ctx.sharedMemory(musicMemory).beatHelperOwners[String(ctx.thread.id)];
+  const ownerMemory = owner === undefined ? undefined : ctx.memoryOf(owner, musicMemory);
+  return ownerMemory ?? ctx.memory(musicMemory);
+}
+
 /** The semitones (from C0) of the last two notes' pitches, earlier one first, or null until two notes have played. */
 export function lastTwoSemitones(ctx: BlockCtx): { before: number; last: number } | null {
-  const { lastPitch, pitchBeforeLast } = ctx.memory(musicMemory);
+  const { lastPitch, pitchBeforeLast } = playedNotesMemory(ctx);
   if (lastPitch === null || pitchBeforeLast === null) return null;
   const tuning = tuningForBlock(ctx);
   return {
