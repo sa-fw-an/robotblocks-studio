@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { expect, test } from 'vitest';
 import { convertV3Project } from '../v3-examples/convert-v3-project.ts';
 import { readV3Blocks } from '../v3-examples/read-v3-file.ts';
@@ -7,6 +8,12 @@ function convert(entries: unknown[]) {
   const blocks = readV3Blocks('test.tb', JSON.stringify(entries));
   return convertV3Project(blocks, 'p_test', 'Test');
 }
+
+// Four bytes standing in for a PNG picture, written as v3 writes it, and the asset id our store gives them.
+const PICTURE_BYTES = new Uint8Array([137, 80, 78, 71]);
+const PICTURE_BASE64 = Buffer.from(PICTURE_BYTES).toString('base64');
+const PICTURE_HASH = createHash('sha256').update(PICTURE_BYTES).digest('hex');
+const PICTURE_ID = `a${PICTURE_HASH.slice(0, 12)}`;
 
 const NAMED_START = [0, ['start', {}], 0, 0, [null, 1, null]];
 const SET_NAME = [1, 'setturtlename2', 0, 0, [0, 2, 3]];
@@ -45,20 +52,61 @@ test('v3’s cursor over event becomes "when cursor over turtle"', () => {
   });
 });
 
-test('v3’s avatar becomes our avatar, and its picture block an image with no file', () => {
+test('v3’s avatar becomes our avatar, and its picture block an image of that picture', () => {
   const { project } = convert([
     NAMED_START,
     [1, 'turtleshell', 0, 0, [0, 2, 3, null]],
     [2, ['number', { value: 55 }], 0, 0, [1]],
-    [3, ['media', { value: 'data:image/png;base64,AAAA' }], 0, 0, [1]],
+    [3, ['media', { value: `data:image/png;base64,${PICTURE_BASE64}` }], 0, 0, [1]],
   ]);
 
   expect(project.blocks.b1).toEqual({
     name: 'media.costume',
     slots: { size: 55, picture: { block: 'b3' } },
   });
-  expect(project.blocks.b3).toEqual({ name: 'media.image' });
+  expect(project.blocks.b3).toEqual({
+    name: 'media.image',
+    slots: { file: { asset: PICTURE_ID } },
+  });
   expect(project.plugins.map((plugin) => plugin.name)).toEqual(['logic', 'stage', 'media']);
+});
+
+test('v3’s picture inside a media block is kept as a project asset, with its bytes', () => {
+  const { project, assetFiles } = convert([
+    [0, ['media', { value: `data:image/png;base64,${PICTURE_BASE64}` }], 0, 0, [null]],
+  ]);
+
+  expect(project.assets).toEqual([
+    {
+      id: PICTURE_ID,
+      name: 'picture-1.png',
+      type: 'image/png',
+      size: 4,
+      hash: PICTURE_HASH,
+      file: `assets/${PICTURE_ID}.png`,
+    },
+  ]);
+  expect(assetFiles.get(`assets/${PICTURE_ID}.png`)).toEqual(PICTURE_BYTES);
+});
+
+test('the same picture in two media blocks is kept once', () => {
+  const picture = `data:image/png;base64,${PICTURE_BASE64}`;
+  const { project } = convert([
+    [0, ['media', { value: picture }], 0, 0, [null]],
+    [1, ['media', { value: picture }], 0, 0, [null]],
+  ]);
+
+  expect(project.assets).toHaveLength(1);
+  expect(project.blocks.b1).toEqual(project.blocks.b0);
+});
+
+test('a media block holding something other than a picture becomes an image with no file', () => {
+  const { project } = convert([
+    [0, ['media', { value: 'data:text/html;base64,PHA+' }], 0, 0, [null]],
+  ]);
+
+  expect(project.blocks.b0).toEqual({ name: 'media.image' });
+  expect(project.assets).toEqual([]);
 });
 
 test('a picture written straight into show is left out, so the app never reaches outside', () => {
