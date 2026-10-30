@@ -16,6 +16,56 @@ The example projects in `apps/studio/examples/` come from **Music Blocks** and i
   inside the projects are kept as files in `apps/studio/examples/assets/`. Projects that only checked how the
   old app behaved were left out.
 
+## Code, tables and pictures
+
+Many plugins rewrite a part of Music Blocks in this app's own code, and some copy its tables and pictures.
+Music Blocks is © Sugar Labs and contributors (<https://github.com/sugarlabs/musicblocks>), used under
+AGPL-3.0-or-later. The paths on the right are files in that project. **Changes:** the code was rewritten in
+TypeScript in this app's style; tables keep their values unless the file says why it differs.
+
+| Our files | Rewritten or copied from |
+| --- | --- |
+| `base/app/src/themes/` (block colours) | the block colour tables of each theme |
+| `base/engine/src/block-runner.ts` (backward mouths) | `js/blocks/ActionBlocks.js` |
+| `plugins/*/colors.ts` (palette colours) | the light theme's palette colours |
+| `plugins/*/templates.ts` and the tool templates in `plugins/*/main.ts` | the palette macros (`makeMacro`) in `js/blocks/*.js` |
+| `plugins/arpeggio/` | `js/widgets/arpeggio.js`, `arpeggiomatrix` in `js/blocks/WidgetBlocks.js` |
+| `plugins/camera/` | `camera`, `video` and `stop media` in `js/blocks/MediaBlocks.js` |
+| `plugins/data/` | `js/blocks/HeapBlocks.js`, `js/blocks/DictBlocks.js`, `js/turtleactions/DictActions.js` |
+| `plugins/drums/kit.ts` | `DRUMNAMES` in `js/utils/synthutils.js` |
+| `plugins/ensemble/` | `js/blocks/EnsembleBlocks.js` |
+| `plugins/export-abc/` | `js/abc.js` |
+| `plugins/export-lilypond/` | `js/lilypond.js` |
+| `plugins/export-midi/general-midi.ts` | `MIDI_INSTRUMENTS` and `DRUM_MIDI_MAP` in `js/utils/musicutils-constants.js` |
+| `plugins/logic/blocks/number.ts`, `text.ts` | `js/blocks/NumberBlocks.js`, `js/blocks/MediaBlocks.js` |
+| `plugins/media/` | `js/blocks/MediaBlocks.js` |
+| `plugins/meter-tool/` | `js/widgets/meterwidget.js` |
+| `plugins/mic/` | `loudness` and `pitch` in `js/blocks/SensorsBlocks.js` |
+| `plugins/mode-wheel/` | `js/widgets/modewidget.js` |
+| `plugins/music-keyboard/` | `js/widgets/musickeyboard.js` |
+| `plugins/music/` | `js/blocks/PitchBlocks.js`, `RhythmBlocks.js`, `OrnamentBlocks.js`, `ToneBlocks.js`, `IntervalsBlocks.js`, `js/turtleactions/MeterActions.js`, `RhythmActions.js`, `ToneActions.js` |
+| `plugins/music/modes.ts`, `chords.ts`, `blocks/interval-name.ts` | `PITCH_COLLECTIONS`, `PITCH_COLLECTION_ALIASES`, `CHORDNAMES`, `INTERVALVALUES` in `js/utils/musicutils-constants.js`, `CHORDVALUES` in `js/utils/musicutils-modecore.js` |
+| `plugins/music/interval-words.ts` | `SEMITONETOINTERVALMAP` in `js/utils/musicutils-i18n.js` |
+| `plugins/music/interval-temperaments.ts` | `TEMPERAMENT` in `js/utils/musicutils-temperament.js` (the ratios follow each tuning's definition) |
+| `plugins/music/staff-clefs.ts`, `staff-grid.ts`, staff colours in `colors.ts` | `TREBLE`, `ALTO`, `BASS`, `GRAND_G` in `js/artwork.js` |
+| `plugins/oscilloscope/` | `js/widgets/oscilloscope.js` |
+| `plugins/phrase-maker/` | `js/widgets/phrasemaker.js` |
+| `plugins/pitch-drum-matrix/` | `js/widgets/pitchdrummatrix.js` |
+| `plugins/pitch-slider/` | `js/widgets/pitchslider.js` |
+| `plugins/pitch-staircase/` | `js/widgets/pitchstaircase.js` |
+| `plugins/program-blocks/` | `js/blocks/ProgramBlocks.js` |
+| `plugins/rhythm-maker/` | `js/widgets/rhythmruler.js` |
+| `plugins/sampler/` | `js/widgets/sampler.js` |
+| `plugins/score/` | `js/abc.js`, `js/lilypond.js`, `DRUMNAMES` in `js/utils/synthutils.js` |
+| `plugins/sensors/` | `js/blocks/SensorsBlocks.js` |
+| `plugins/sound/` | `js/utils/synthutils.js` (instruments, volume curve, synths, the YIN pitch finder), `js/turtle-singer.js` |
+| `plugins/status/` | `js/widgets/status.js` |
+| `plugins/temperament/` | `js/widgets/temperament.js`, `parseSclFile` in `js/utils/tuningformats.js` |
+| `plugins/tempo-tool/` | `js/widgets/tempo.js` |
+| `plugins/timbre/` | `js/widgets/timbre.js` |
+| `plugins/tour/slides.ts` | `HELPCONTENT` in `js/turtledefs.js` (told in our words) |
+| `plugins/turtle/pen-color-part.ts` | `GetColorComponentBlock` in `js/blocks/SensorsBlocks.js` |
+
 ## Translations
 
 The words in each `text/<language>.json` file other than English, Spanish and Arabic come from the human
