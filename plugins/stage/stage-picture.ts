@@ -5,6 +5,7 @@ import type {
   StagePoint,
   StageRowGrid,
   StageSprite,
+  StageSpriteLayer,
 } from './services';
 
 /** The grids the stage can show behind the drawing (11 §5.2). */
@@ -114,12 +115,22 @@ export function setCostume(
   changed(picture);
 }
 
-/** Every sprite as it shows, each in its costume if it wears one, in the order they are painted. */
-export function dressedSprites(picture: StagePicture): StageSprite[] {
-  return [...picture.sprites].map(([id, sprite]) => {
+/** A sprite by its id, in its costume if it wears one. */
+export type DressedSprite = { id: string; sprite: StageSprite };
+
+// A shown picture is part of the scene and a turtle is the actor, so the turtle stays on top and is hit first.
+const LAYER_ORDER: readonly StageSpriteLayer[] = ['scene', 'actor'];
+
+/** Every sprite as it shows, in the order they are painted: scene, then actors, each oldest first. */
+export function dressedSprites(picture: StagePicture): DressedSprite[] {
+  const dressed = [...picture.sprites].map(([id, sprite]) => {
     const costume = picture.costumes.get(id);
-    return costume === undefined ? sprite : { ...sprite, ...costume };
+    return { id, sprite: costume === undefined ? sprite : { ...sprite, ...costume } };
   });
+  return dressed.toSorted(
+    (first, second) =>
+      LAYER_ORDER.indexOf(first.sprite.layer) - LAYER_ORDER.indexOf(second.sprite.layer),
+  );
 }
 
 /** Play's fresh start: no sprites, and unless "keep drawing" is on, an empty drawing (06 §3). */

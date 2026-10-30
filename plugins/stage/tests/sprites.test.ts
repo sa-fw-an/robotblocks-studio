@@ -1,9 +1,15 @@
 import { expect, test } from 'vitest';
-import type { StageSpritesService } from '../services';
+import type { StageSprite, StageSpritesService } from '../services';
 import { dressedSprites } from '../stage-picture';
 import { startStageWorld } from './stage-world';
 
-const SPRITE = { image: 'turtle.svg', at: { x: 10, y: 20 }, heading: 90, size: 40 };
+const SPRITE: StageSprite = {
+  image: 'turtle.svg',
+  at: { x: 10, y: 20 },
+  heading: 90,
+  size: 40,
+  layer: 'actor',
+};
 const AVATAR = { image: 'drum.png', size: 55 };
 
 async function startWithSprites() {
@@ -19,7 +25,9 @@ test('a costume is booked at its run time and the sprite wears it once due', asy
 
   expect(world.bookings.map((booking) => booking.at)).toEqual([0, 1.5]);
   world.showBooked();
-  expect(dressedSprites(world.stage.picture)).toEqual([{ ...SPRITE, ...AVATAR }]);
+  expect(dressedSprites(world.stage.picture)).toEqual([
+    { id: 'turtle.s1', sprite: { ...SPRITE, ...AVATAR } },
+  ]);
 });
 
 test('setting no costume puts the sprite back in its own picture', async () => {
@@ -30,7 +38,7 @@ test('setting no costume puts the sprite back in its own picture', async () => {
   world.sprites.setCostume(1, 'turtle.s1', undefined);
   world.showBooked();
 
-  expect(dressedSprites(world.stage.picture)).toEqual([SPRITE]);
+  expect(dressedSprites(world.stage.picture)).toEqual([{ id: 'turtle.s1', sprite: SPRITE }]);
 });
 
 test('Play takes every costume off', async () => {

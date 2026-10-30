@@ -5,7 +5,7 @@ import { AXIS_COLOR } from '../colors';
 import { paintBackdrop } from '../paint-backdrop';
 import { paintDrawing, setStageUnits } from '../paint-drawing';
 import { paintSprites } from '../paint-sprites';
-import type { StageDrawing } from '../services';
+import type { StageDrawing, StageSprite } from '../services';
 import { callNames, makeFakeContext } from './fake-context';
 
 const MIDDLE = { x: 0, y: 0 };
@@ -155,7 +155,13 @@ test('the polar grid draws circles every 50 stage units out to the corners, and 
 
 test('a sprite is drawn at its point, turned to its heading, keeping its picture’s shape', () => {
   const frame = frameOf(1200, 900);
-  const sprite = { image: 'turtle.svg', at: { x: 20, y: 30 }, heading: 180, size: 40 };
+  const sprite: StageSprite = {
+    image: 'turtle.svg',
+    at: { x: 20, y: 30 },
+    heading: 180,
+    size: 40,
+    layer: 'actor',
+  };
   const image = new Image();
 
   paintSprites(frame, [sprite], () => ({ image, width: 100, height: 50 }));
@@ -166,7 +172,13 @@ test('a sprite is drawn at its point, turned to its heading, keeping its picture
 
 test('a sprite whose picture has not loaded yet is skipped', () => {
   const frame = frameOf(1200, 900);
-  const sprite = { image: 'turtle.svg', at: MIDDLE, heading: 0, size: 40 };
+  const sprite: StageSprite = {
+    image: 'turtle.svg',
+    at: MIDDLE,
+    heading: 0,
+    size: 40,
+    layer: 'actor',
+  };
 
   paintSprites(frame, [sprite], () => undefined);
 

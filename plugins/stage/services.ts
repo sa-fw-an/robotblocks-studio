@@ -29,6 +29,9 @@ export type StageDrawing =
   // Clears the drawing, but not the background.
   | { kind: 'clear' };
 
+/** Where a sprite sits: `scene` sprites, like shown pictures, are painted under `actor` sprites, like turtles. */
+export type StageSpriteLayer = 'scene' | 'actor';
+
 /** A picture that moves over the drawing, like a turtle. The stage only draws it: it has no idea what it is. */
 export type StageSprite = {
   // A picture the plugin ships, imported in its main.ts so it has a hashed URL (10 §3.2).
@@ -36,6 +39,7 @@ export type StageSprite = {
   at: StagePoint;
   heading: number;
   size: number;
+  layer: StageSpriteLayer;
 };
 
 /** What the stage records in a headless render instead of drawing, by booking name, so exporters see the same picture as live play (07 §13.2). */

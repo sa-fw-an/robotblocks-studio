@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import type { StagePen } from '../services';
+import type { StagePen, StageSprite } from '../services';
 import { startStageWorld } from './stage-world';
 
 const PEN: StagePen = { color: { hue: 0, shade: 50, grey: 100 }, translucency: 0, size: 5 };
@@ -11,7 +11,13 @@ const LINE = {
   ],
   pen: PEN,
 } as const;
-const SPRITE = { image: 'turtle.svg', at: { x: 0, y: 0 }, heading: 0, size: 40 };
+const SPRITE: StageSprite = {
+  image: 'turtle.svg',
+  at: { x: 0, y: 0 },
+  heading: 0,
+  size: 40,
+  layer: 'actor',
+};
 
 test('"Turtle drawings are booked on the clock (not drawn now)": a line is booked at its run time', async () => {
   const world = await startStageWorld();
