@@ -44,7 +44,7 @@ test('golden timing: rhythm plays 4 notes of 1/8 one after another', async () =>
   expectExactNotes(messages, ['1/8', '1/8', '1/8', '1/8']);
 });
 
-test('golden timing: skip notes 2 keeps every note in time, and sounds one note, then skips 2, as v3', async () => {
+test('golden timing: skip notes 2 keeps every note in time, and sounds one note, then skips 2', async () => {
   const { messages, bookings } = await runStacks([
     [block('music.skip-notes', { every: 2 }, times(4, noteOf('1/4')))],
   ]);
@@ -75,7 +75,7 @@ test('golden timing: duplicate plays each note three times in a row', async () =
   expectExactNotes(messages, ['1/8', '1/8', '1/8', '1/4', '1/4', '1/4']);
 });
 
-test('duplicate runs a whole repeat again, so sol, la plays sol, la, sol, la twice, as in v3', async () => {
+test('duplicate runs a whole repeat again, so sol, la plays sol, la, sol, la twice', async () => {
   const { messages } = await runStacks([
     [
       block('music.duplicate', { times: 2 }, [

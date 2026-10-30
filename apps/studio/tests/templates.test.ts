@@ -49,7 +49,7 @@ test.each(templates)('$fullName has English words', ({ fullName }) => {
   expect(findText(`${plugin}.templates.${name}`)).not.toBe(`${plugin}.templates.${name}`);
 });
 
-test('the Starter preset shows note as v3 does: a 1/4 note with sol 4 inside, not a bare note', () => {
+test('the Starter preset shows note as a 1/4 note with sol 4 inside, not a bare note', () => {
   const starterText = readFileSync(
     new URL('../../../presets/starter.json', import.meta.url),
     'utf8',

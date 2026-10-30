@@ -67,7 +67,7 @@ test('golden timing: slur sounds each note 1/16 longer and keeps the note starts
   expect(bookings.notes[0]?.length).toBe(QUARTER_SECONDS + SIXTEENTH_SECONDS);
 });
 
-// v3 gives a factor as 1 over the length, so 1 ÷ factor is the length again.
+// A factor is 1 over the length, so 1 ÷ factor is the length again.
 function oneOver(valueBlock: string) {
   return withPlug(block('logic.divide', { left: 1 }), 'right', block(valueBlock));
 }

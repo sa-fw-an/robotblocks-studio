@@ -5,7 +5,7 @@ import { openApp, openFile } from './app-page';
 
 const INPUT_SHAPES = new URL('../tests/projects/input-shapes.json', import.meta.url);
 
-// v3's sizes in whole px (04 §9.1).
+// Block sizes in whole px (04 §9.1).
 const PLUG_WIDTH = 12;
 const ROW_HEIGHT = 32;
 const TOLERANCE_PX = 0.5;
