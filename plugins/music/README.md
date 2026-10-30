@@ -65,6 +65,7 @@ A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count
 - `music`: lets drums add a drum to the note a thread is building, play pitches as a drum, and give a drum its own volume; lets ensemble read what another running thread has played (`readPlayed`). Types in `services.ts`.
 - `music.tuning`: lets a tool read each temperament's ratios, and change the custom temperament (a project setting) with a `setSetting` change in its own edit step.
 - `music.pitches`: reads a pitch saved in a tool's blocks, like `sol 4`, `fa#` or `Bb`, as semitones above C0 (fixed do), and gives the hertz a tool previews it at (equal temperament, A4 at 440 Hz). Every tool reads pitch names this one way.
+- `music.modes`: lists v3's modes, by music's names, with the semitones above the tonic of each note, so the Mode wheel loads the same modes `set-key` knows.
 - `music.tempo`: tells a tool the project's starting tempo (the tempo setting), so its preview plays at the project's tempo, as v3's tools play at the master tempo.
 
 ## Messages it sends
