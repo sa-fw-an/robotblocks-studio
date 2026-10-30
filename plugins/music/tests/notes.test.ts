@@ -13,7 +13,7 @@ import setKey from '../blocks/set-key';
 import sharp from '../blocks/sharp';
 import stepPitch from '../blocks/step-pitch';
 import transpose from '../blocks/transpose';
-import { FakeFailure, makeFakeWorld, mouthOf, runBlock } from './fake-world';
+import { FakeFailure, makeFakeWorld, mouthOf, runBlock, runInside } from './fake-world';
 
 const SOL_4 = { name: 'sol', octave: 4 };
 const QUARTER_SECONDS = 2 / 3; // a 1/4 note at the default 90 beats per minute
@@ -296,6 +296,24 @@ test('current pitch is the last pitch played, and sol 4 before any', () => {
   runBlock(pitch, world, { pitch: 'E5' });
 
   expect(runBlock(currentPitch, world)).toEqual({ name: 'E', octave: 5 });
+});
+
+test('inside a note, after a pitch, current pitch is that note pitch, as v3 drawing in a note sees it', () => {
+  let seen: unknown;
+  const world = makeFakeWorld({
+    mouths: [
+      function* (ctx) {
+        yield* runInside(stepPitch, ctx, { steps: 1 });
+        seen = yield* runInside(currentPitch, ctx);
+        return undefined;
+      },
+    ],
+  });
+  runBlock(pitch, world, { pitch: 'C4' });
+
+  runBlock(note, world, { value: '1/4' });
+
+  expect(seen).toEqual({ name: 'D', octave: 4 });
 });
 
 test('pitch as gives a letter, a solfège name, hertz or a pitch number', () => {
