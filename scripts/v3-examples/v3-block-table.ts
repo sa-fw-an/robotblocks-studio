@@ -174,7 +174,8 @@ const RHYTHM_AND_PITCH_RULES: Record<string, BlockRule> = {
   hertz: { name: 'music.hertz', slots: ['hz'] },
   steppitch: { name: 'music.step-pitch', slots: ['steps'] },
   pitchnumber: { name: 'music.pitch-number', slots: ['number'] },
-  scaledegree: { name: 'music.scale-degree', slots: ['degree', 'octave'] },
+  // Despite its name, v3's scaledegree is its "nth modal pitch", counted from 0 (v3 PitchBlocks.js).
+  scaledegree: { name: 'music.nth-modal-pitch', slots: ['number', 'octave'] },
   nthmodalpitch: { name: 'music.nth-modal-pitch', slots: ['number', 'octave'] },
   flat: { name: 'music.flat', mouths: ['do'] },
   sharp: { name: 'music.sharp', mouths: ['do'] },
