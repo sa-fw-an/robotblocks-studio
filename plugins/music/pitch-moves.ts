@@ -2,9 +2,16 @@ import type { ChordNote } from './chords';
 import type { Inversion } from './memory';
 import { pitchFromSemitone, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
-import { isSolfege, readPitchName } from './pitch-names';
+import {
+  isSolfege,
+  LETTERS,
+  NAME_STEPS,
+  readPitchName,
+  SOLFEGE,
+  writePitchName,
+} from './pitch-names';
 import type { PitchValue } from './pitch-names';
-import { intervalInScale, scaleStepsBetween, stepAlongScale } from './scales';
+import { intervalInScale, scaleStepsBetween, SEMITONES_PER_OCTAVE, stepAlongScale } from './scales';
 
 function styleOf(pitch: PitchValue): 'solfege' | 'letters' {
   const name = readPitchName(pitch.name);
@@ -47,10 +54,33 @@ export function invertPitch(pitch: PitchValue, inversion: Inversion, tuning: Tun
   return pitchFromSemitone(mirrored, styleOf(pitch), tuning);
 }
 
-/** Moves a pitch to one note of a chord built on it: scale steps first, then semitones, as v3's chords do. */
+const MOST_ACCIDENTALS = 2;
+
+// The letter so many letters above the pitch's, with the accidental the semitones need: B♭ and a major third make D.
+// Movable solfège, or a spelling past a double sharp or flat, is named by the key instead.
+function spelledAbove(
+  pitch: PitchValue,
+  letters: number,
+  semitone: number,
+  tuning: Tuning,
+): PitchValue | undefined {
+  const name = readPitchName(pitch.name);
+  if (name === undefined || (isSolfege(name) && tuning.isMovableDo)) return undefined;
+  const names = isSolfege(name) ? SOLFEGE : LETTERS;
+  const letterSteps = names.indexOf(name.base) + letters;
+  const letter = ((letterSteps % LETTERS.length) + LETTERS.length) % LETTERS.length;
+  const octave = pitch.octave + Math.floor(letterSteps / LETTERS.length);
+  const accidental = semitone - octave * SEMITONES_PER_OCTAVE - (NAME_STEPS[letter] ?? 0);
+  if (Math.abs(accidental) > MOST_ACCIDENTALS) return undefined;
+  return { name: writePitchName({ base: names[letter] ?? 'C', accidental }), octave };
+}
+
+/** Moves a pitch to one note of a chord built on it: scale steps first, then semitones spelled as their interval, as v3's chords do. */
 export function chordPitch(pitch: PitchValue, chordNote: ChordNote, tuning: Tuning): PitchValue {
   const semitone = semitoneOf(pitch, tuning);
   if (semitone === undefined) return pitch;
-  const stepped = intervalInScale(semitone, tuning.scale, chordNote.steps);
-  return pitchFromSemitone(stepped + chordNote.semitones, styleOf(pitch), tuning);
+  const stepped = intervalInScale(semitone, tuning.scale, chordNote.steps) + chordNote.semitones;
+  const spelled =
+    chordNote.steps === 0 ? spelledAbove(pitch, chordNote.letters, stepped, tuning) : undefined;
+  return spelled ?? pitchFromSemitone(stepped, styleOf(pitch), tuning);
 }

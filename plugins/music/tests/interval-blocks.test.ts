@@ -104,8 +104,26 @@ test('chord plays each pitch as the root of the chord, all at the same time', ()
 
   runBlock(chord, world, { chord: 'minor' });
 
-  expect(playedPitches(world)).toEqual([['do 4', 're♯ 4', 'sol 4']]);
+  expect(playedPitches(world)).toEqual([['do 4', 'mi♭ 4', 'sol 4']]);
   expect(world.sound.notes.map((booking) => booking.at)).toEqual([0, 0, 0]);
+});
+
+// v3 spelled chord notes by the key, so C minor had D♯ and B♭ major A♯.
+test.each([
+  { root: 'C 4', chord: 'minor', names: ['C 4', 'E♭ 4', 'G 4'] },
+  { root: 'Bb 3', chord: 'major', names: ['B♭ 3', 'D 4', 'F 4'] },
+  { root: 'F# 4', chord: 'major', names: ['F♯ 4', 'A♯ 4', 'C♯ 5'] },
+  { root: 'B 3', chord: 'diminished-seventh', names: ['B 3', 'D 4', 'F 4', 'A♭ 4'] },
+  { root: 'G 4', chord: 'dominant-seventh', names: ['G 4', 'B 4', 'D 5', 'F 5'] },
+  { root: 'C 4', chord: 'augmented', names: ['C 4', 'E 4', 'G♯ 4'] },
+  { root: 'D 4', chord: 'suspended-fourth', names: ['D 4', 'G 4', 'A 4'] },
+  { root: 're 4', chord: 'major', names: ['re 4', 'fa♯ 4', 'la 4'] },
+])('a $chord chord on $root is spelled by its intervals', ({ root, chord: chordName, names }) => {
+  const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: root }])] });
+
+  runBlock(chord, world, { chord: chordName });
+
+  expect(playedPitches(world)).toEqual([names]);
 });
 
 test('chord with a name it does not know stops the thread with an error', () => {
