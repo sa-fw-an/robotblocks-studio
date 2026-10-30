@@ -185,6 +185,39 @@ test('harmonic minor spells like its natural minor: D with flats, E with sharps,
   });
 });
 
+test('a note of the scale keeps its own letter: E♯ in F♯ major, C♭ in G♭ major, C♯ in D harmonic minor', () => {
+  const fSharpMajor = {
+    ...C_MAJOR,
+    key: { tonic: 'F#', mode: 'major' },
+    scale: { tonic: 6, offsets: MAJOR_SCALE },
+  };
+  const gFlatMajor = {
+    ...C_MAJOR,
+    key: { tonic: 'Gb', mode: 'major' },
+    scale: { tonic: 6, offsets: MAJOR_SCALE },
+  };
+  const dHarmonicMinor = {
+    ...C_MAJOR,
+    key: { tonic: 'D', mode: 'harmonic-minor' },
+    scale: { tonic: 2, offsets: [0, 2, 3, 5, 7, 8, 11] },
+  };
+  expect(pitchFromSemitone(53, 'letters', fSharpMajor)).toEqual({ name: 'E#', octave: 4 });
+  expect(pitchFromSemitone(59, 'letters', gFlatMajor)).toEqual({ name: 'Cb', octave: 5 });
+  expect(pitchFromSemitone(49, 'letters', dHarmonicMinor)).toEqual({ name: 'C#', octave: 4 });
+  expect(pitchFromSemitone(53, 'solfege', fSharpMajor)).toEqual({ name: 'mi#', octave: 4 });
+});
+
+test('B♯ belongs to the octave below its sound, as in scientific pitch notation: C♯ major names C4 B♯3', () => {
+  const cSharpMajor = {
+    ...C_MAJOR,
+    key: { tonic: 'C#', mode: 'major' },
+    scale: { tonic: 1, offsets: MAJOR_SCALE },
+  };
+  expect(pitchFromSemitone(48, 'letters', cSharpMajor)).toEqual({ name: 'B#', octave: 3 });
+  expect(semitoneOf({ name: 'B#', octave: 3 }, cSharpMajor)).toBe(48);
+  expect(semitoneOf({ name: 'Cb', octave: 4 }, C_MAJOR)).toBe(47);
+});
+
 // v3's key lists put C locrian, F phrygian and F locrian with the sharp keys; their signatures are flats.
 test.each([
   { tonic: 'C', mode: 'locrian' },

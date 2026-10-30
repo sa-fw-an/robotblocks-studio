@@ -1,5 +1,7 @@
-import { LETTERS, readPitchName, SOLFEGE } from './pitch-names';
-import type { Key } from './scales';
+import { LETTERS, NAME_STEPS, readPitchName, SOLFEGE } from './pitch-names';
+import type { PitchName } from './pitch-names';
+import { withinOctave } from './scales';
+import type { Key, Scale } from './scales';
 
 /** How a key spells pitches: with sharps, with flats, or "natural", as v3 calls keys like C major that have neither. */
 export type Spelling = 'sharp' | 'flat' | 'natural';
@@ -49,4 +51,24 @@ export function spellingOf(key: Key, offsets: readonly number[]): Spelling {
   const fifths = keyFifths(key, offsets);
   if (fifths === 0) return 'natural';
   return fifths > 0 ? 'sharp' : 'flat';
+}
+
+const NOTES_IN_LETTER_SCALE = 7;
+const HALF_OCTAVE = 6;
+const MOST_ACCIDENTALS = 2;
+
+/** The letter names of a seven-note scale, each letter once from the tonic's: F♯ major has E♯, D harmonic minor C♯. Undefined for other scales. */
+export function spellScale(key: Key, scale: Scale): PitchName[] | undefined {
+  const tonic = readPitchName(key.tonic);
+  if (tonic === undefined || scale.offsets.length !== NOTES_IN_LETTER_SCALE) return undefined;
+  const firstLetter = Math.max(LETTERS.indexOf(tonic.base), SOLFEGE.indexOf(tonic.base));
+  const names = scale.offsets.map((offset, index) => {
+    const letter = (firstLetter + index) % LETTERS.length;
+    const fromNatural = scale.tonic + offset - (NAME_STEPS[letter] ?? 0);
+    const accidental = withinOctave(fromNatural + HALF_OCTAVE) - HALF_OCTAVE;
+    return { base: LETTERS[letter] ?? 'C', accidental };
+  });
+  // A made-up mode, like seven semitones in a row, would need more than two sharps or flats.
+  const isWritable = names.every((name) => Math.abs(name.accidental) <= MOST_ACCIDENTALS);
+  return isWritable ? names : undefined;
 }
