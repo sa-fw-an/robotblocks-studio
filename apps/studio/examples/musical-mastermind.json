@@ -21,12 +21,12 @@
   "pluginData": {},
   "assets": [
     {
-      "id": "a1962f0653c7d",
+      "id": "a71ff9931f07b",
       "name": "picture-1.png",
       "type": "image/png",
-      "size": 35025,
-      "hash": "1962f0653c7d9118db9c12754224557ccb5b4dcd879ab1d468e959dfc090bdbf",
-      "file": "assets/a1962f0653c7d.png"
+      "size": 16924,
+      "hash": "71ff9931f07b009ab0bdc1c03927eb80b461f4a84a8cf746d8c3480969a68b60",
+      "file": "assets/a71ff9931f07b.png"
     },
     {
       "id": "ace9497d6185a",
@@ -119,7 +119,7 @@
     "b38": { "name": "turtle.pen-up", "next": "b490" },
     "b490": { "name": "turtle.set-xy", "slots": { "x": 0, "y": 0 }, "next": "b488" },
     "b493": { "name": "stage.height" },
-    "b487": { "name": "media.image", "slots": { "file": { "asset": "a1962f0653c7d" } } },
+    "b487": { "name": "media.image", "slots": { "file": { "asset": "a71ff9931f07b" } } },
     "b488": {
       "name": "media.show",
       "slots": { "size": { "block": "b493" }, "what": { "block": "b487" } },
