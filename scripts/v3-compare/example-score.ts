@@ -39,7 +39,9 @@ function scoreDrawing(pictures: PictureShares, isV3Cut: boolean): Score {
   return shapeShare < SAME_DRAWING_SHARE && colorShare < SAME_DRAWING_SHARE ? 'same' : 'small';
 }
 
-function scorePrinted(v3: string[], ours: string[]): Score {
+// When v3 ran out of time, ours may have printed further, as v3 runs slower than it should.
+function scorePrinted(v3: string[], allOurs: string[], isV3Cut: boolean): Score {
+  const ours = isV3Cut ? allOurs.slice(0, v3.length) : allOurs;
   if (v3.join('\n') === ours.join('\n')) return 'same';
   const alike = v3.filter((line, index) => line === ours[index]).length;
   return v3.length === ours.length && alike >= v3.length * SMALL_SHARE ? 'small' : 'different';
@@ -98,7 +100,7 @@ export function scoreExample(runs: Runs): ExampleScore {
   const parts = {
     notes: scoreNotes(match),
     drawing: scoreDrawing(runs.pictures, !v3.isFinished),
-    printed: scorePrinted(v3.printed, ours.printed),
+    printed: scorePrinted(v3.printed, ours.printed, !v3.isFinished),
     turtles: scoreTurtles(v3, ours),
   };
   const reasons: string[] = [];
