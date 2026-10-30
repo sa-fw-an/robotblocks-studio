@@ -9,7 +9,7 @@ function rightSide(before: StagePoint, after: StagePoint): StagePoint {
   return { x: dy / length, y: -dx / length };
 }
 
-/** The outline of a line this wide: down one side, back up the other, and closed (v3's hollow line). */
+/** The outline of a line this wide: down one side, back up the other, and closed. */
 export function outlineOf(points: readonly StagePoint[], width: number): StagePoint[] {
   const half = width / 2;
   const rightEdge: StagePoint[] = [];
