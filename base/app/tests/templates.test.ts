@@ -58,7 +58,7 @@ test('a template sits on its palette right after its top block (04 §11.2)', asy
   ]);
 });
 
-test('a template shown instead of a block takes that block’s place, as v3 shows its macros', async () => {
+test('a template shown instead of a block takes that block’s place', async () => {
   expect(await wavesEntries(withTemplates(WET_SWIM))).toEqual([
     'block sea.start',
     'block sea.swim',
