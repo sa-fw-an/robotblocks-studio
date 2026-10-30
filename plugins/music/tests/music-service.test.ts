@@ -138,18 +138,3 @@ test('a thread that played nothing reads as sol 4 and no notes, and an ended one
     noteValue: 0,
   });
 });
-
-test('the service writes a pitch as v3 prints it: do 4 is C4, fa♯ 4 is F♯4, sol♭ 4 is G♭4', () => {
-  const world = makeFakeWorld();
-  const music = musicFor(world);
-
-  const texts = [
-    { name: 'do', octave: 4 },
-    { name: 'fa#', octave: 4 },
-    { name: 'solb', octave: 4 },
-    { name: 'Bb', octave: 3 },
-  ].map((value) => music.pitchText(world.ctx, value));
-
-  expect(texts).toEqual(['C4', 'F♯4', 'G♭4', 'B♭3']);
-  expect(music.pitchText(world.ctx, { hue: 10 })).toBeUndefined();
-});

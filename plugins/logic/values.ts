@@ -1,12 +1,12 @@
 import { fractionFromNumber, fractionToNumber, isFraction, readFraction } from '@rbs/plugin-api';
 import type { BlockCtx, Fraction, PlainValue, Value } from '@rbs/plugin-api';
-import type { MusicService } from '../music/services';
+import type { LogicService } from './services';
 
 export function isValue(plain: PlainValue): plain is Value {
   return plain !== null && !Array.isArray(plain);
 }
 
-function valueToText(value: Value): string {
+export function valueToText(value: Value): string {
   if (typeof value === 'string') return value;
   if (typeof value === 'number') return String(value);
   // Fixed words, not translated, so a program acts the same in every language (04 §18).
@@ -16,11 +16,10 @@ function valueToText(value: Value): string {
   return JSON.stringify(value);
 }
 
-/** A value as print and plus show it: a pitch as music writes it, like C4, as v3 prints a pitch (11 §5.1). */
+/** A value as print and plus show it: another plugin's value as that plugin writes it, like a pitch as C4 (11 §5.1). */
 export function valueToPrintedText(ctx: BlockCtx, value: Value): string {
   if (typeof value !== 'object' || isFraction(value)) return valueToText(value);
-  const music = ctx.service<MusicService | undefined>('music');
-  return music?.pitchText(ctx, value) ?? valueToText(value);
+  return ctx.service<LogicService>('logic').printedText(ctx, value);
 }
 
 function valueToNumber(value: Value): number | undefined {
