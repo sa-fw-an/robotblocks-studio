@@ -6,6 +6,8 @@ export function useFocusReturn(): void {
   const [opener] = useState(() => document.activeElement);
   useEffect(
     () => () => {
+      // A dialog box that opened meanwhile, like the open report as My Projects closes, keeps the focus.
+      if (document.activeElement?.closest('.rbs-dialog-layer')) return;
       if (opener instanceof HTMLElement) opener.focus();
     },
     [opener],

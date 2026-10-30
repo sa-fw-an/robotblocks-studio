@@ -1,8 +1,7 @@
 import { useId, useState } from 'react';
 import type { ReactNode, SyntheticEvent } from 'react';
 import type { FindText } from '../find-text';
-import { QuestionBox } from '../plugins-screen/QuestionBox';
-import { downloadFile } from '@rbs/plugin-api';
+import { DialogBox, downloadFile } from '@rbs/plugin-api';
 import { fileNameFor } from '../storage/project-files';
 import { FileButton } from './FileButton';
 import { fillWords } from './language-files';
@@ -50,6 +49,31 @@ type OpenPresetFormProps = PresetFormProps & { onSwitched: () => void };
 
 type Found = { name: string; switchTo: () => void };
 
+type SwitchDialogProps = { found: Found; findText: FindText; answer: (isYes: boolean) => void };
+
+function SwitchDialog({ found, findText, answer }: SwitchDialogProps): ReactNode {
+  return (
+    <DialogBox
+      role="alertdialog"
+      title={findText('window.presets.switchTitle')}
+      confirm={{
+        words: findText('window.presets.switchYes'),
+        press: () => {
+          answer(true);
+        },
+      }}
+      cancel={{
+        words: findText('window.presets.switchNo'),
+        press: () => {
+          answer(false);
+        },
+      }}
+    >
+      <p>{fillWords(findText('window.presets.switchQuestion'), { name: found.name })}</p>
+    </DialogBox>
+  );
+}
+
 /** Opens a preset file, then asks before switching to it; the project stays open (03 §11.5). */
 export function OpenPresetForm({ presets, findText, onSwitched }: OpenPresetFormProps): ReactNode {
   const [found, setFound] = useState<Found | undefined>(undefined);
@@ -72,10 +96,9 @@ export function OpenPresetForm({ presets, findText, onSwitched }: OpenPresetForm
       />
       <p role="alert">{problem}</p>
       {found !== undefined && (
-        <QuestionBox
-          lines={[fillWords(findText('window.presets.switchQuestion'), { name: found.name })]}
-          yesWords={findText('window.presets.switchYes')}
-          noWords={findText('window.presets.switchNo')}
+        <SwitchDialog
+          found={found}
+          findText={findText}
           answer={(isYes) => {
             setFound(undefined);
             if (!isYes) return;

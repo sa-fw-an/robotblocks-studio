@@ -110,24 +110,11 @@
   margin: 8px 8px 4px;
 }
 
-.rbs-trash-panel > .rbs-trash-ask {
-  padding: 0 8px 4px;
-}
-
-.rbs-trash-ask p {
-  margin: 8px 0;
-}
-
 .rbs-trash-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 4px;
-}
-
-.rbs-trash-panel .rbs-trash-danger {
-  border-color: var(--ui-error);
-  color: var(--ui-error);
 }
 
 @media (hover: hover) {

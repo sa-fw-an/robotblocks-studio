@@ -31,3 +31,12 @@ export const SHORTCUT_GROUPS: readonly ShortcutGroup[] = [
   },
   { name: 'moving', rows: ['chooseSpot', 'drop', 'cancel'] },
 ];
+
+/** A row's keys as key chips: "Ctrl/Cmd+Shift+Z, Ctrl+Y" gives [["Ctrl/Cmd", "Shift", "Z"], ["Ctrl", "Y"]]. */
+export function splitKeys(keys: string): string[][] {
+  return keys.split(', ').map((combo) => {
+    // "Ctrl/Cmd+Alt++" ends with the plus key itself.
+    if (!combo.endsWith('++')) return combo.split('+');
+    return [...combo.slice(0, -2).split('+'), '+'];
+  });
+}

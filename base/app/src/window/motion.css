@@ -46,8 +46,25 @@
     animation: rbs-appear var(--rbs-motion-normal) var(--rbs-ease-out) both;
   }
 
+  /* A dialog box grows in from a little smaller as the dim fades in, and contracts as it closes (close-motion.ts). */
+  .rbs-dialog-layer {
+    animation: rbs-fade var(--rbs-motion-normal) var(--rbs-ease-out) both;
+  }
+
+  .rbs-dialog.rbs-dialog-box {
+    animation: rbs-appear var(--rbs-motion-normal) var(--rbs-ease-out) both;
+  }
+
+  .rbs-dialog-layer.is-closing {
+    animation: rbs-fade var(--rbs-motion-fast) var(--rbs-ease-in) reverse both;
+  }
+
+  .rbs-dialog-layer.is-closing > .rbs-dialog-box {
+    animation: rbs-contract var(--rbs-motion-fast) var(--rbs-ease-in) both;
+  }
+
   /* As it closes, a menu or a picker contracts back into what opened it. What contracts is a copy that
-     takes no presses, so focus and keys move on at once (popup-motion.ts). */
+     takes no presses, so focus and keys move on at once (close-motion.ts). */
   .rbs-menu.is-closing,
   .rbs-picker-panel.is-closing:not(.is-sheet) {
     animation: rbs-contract var(--rbs-motion-fast) var(--rbs-ease-in) both;
@@ -87,6 +104,12 @@
   from {
     opacity: 0;
     translate: 0 var(--rbs-reveal-distance);
+  }
+}
+
+@keyframes rbs-fade {
+  from {
+    opacity: 0;
   }
 }
 

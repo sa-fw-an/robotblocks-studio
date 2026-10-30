@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, RefObject } from 'react';
-import { Icon } from '@rbs/plugin-api';
+import { DialogBox, Icon } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
 import type { BlockEditor } from './block-editor';
 import type { StackLayout } from './layout-types';
@@ -68,21 +68,20 @@ function countWords(editor: BlockEditor, count: number): string {
   return fillWords(editor.findText('editor.blocksInTrash'), { count });
 }
 
-// Delete forever asks first, inside the item; Keep takes the focus, so Enter can't delete by accident.
-function ForeverAsk(props: { editor: BlockEditor; remove: () => void; keep: () => void }) {
-  const { editor } = props;
+type ForeverAskProps = { editor: BlockEditor; about: string; remove: () => void; keep: () => void };
+
+// Delete forever asks first; Keep takes the focus, so Enter can't delete by accident.
+function ForeverAsk({ editor, about, remove, keep }: ForeverAskProps) {
   return (
-    <div className="rbs-trash-ask">
-      <p>{editor.findText('editor.deleteForeverAsk')}</p>
-      <div className="rbs-trash-actions">
-        <button type="button" className="rbs-trash-danger" onClick={props.remove}>
-          {editor.findText('editor.deleteForever')}
-        </button>
-        <button type="button" autoFocus onClick={props.keep}>
-          {editor.findText('editor.deleteForeverNo')}
-        </button>
-      </div>
-    </div>
+    <DialogBox
+      role="alertdialog"
+      title={editor.findText('editor.deleteForeverAsk')}
+      isDestructive
+      confirm={{ words: editor.findText('editor.deleteForever'), press: remove }}
+      cancel={{ words: editor.findText('editor.deleteForeverNo'), press: keep }}
+    >
+      <p>{about}</p>
+    </DialogBox>
   );
 }
 
@@ -148,7 +147,6 @@ function useItemActions(
     },
     keep: () => {
       setIsAsking(false);
-      row.current?.focus();
     },
   };
 }
@@ -179,10 +177,14 @@ export function TrashEntry({ editor, item, isTabStop }: TrashEntryProps) {
         <span>{count}</span>
         <span>{deleted}</span>
       </span>
-      {actions.isAsking ? (
-        <ForeverAsk editor={editor} remove={actions.remove} keep={actions.keep} />
-      ) : (
-        <ItemButtons editor={editor} restore={actions.restore} ask={actions.ask} />
+      <ItemButtons editor={editor} restore={actions.restore} ask={actions.ask} />
+      {actions.isAsking && (
+        <ForeverAsk
+          editor={editor}
+          about={`${name}, ${count}`}
+          remove={actions.remove}
+          keep={actions.keep}
+        />
       )}
     </li>
   );

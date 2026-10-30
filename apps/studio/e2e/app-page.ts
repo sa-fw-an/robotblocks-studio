@@ -123,7 +123,7 @@ function isFocused(element: Locator): Promise<boolean> {
 }
 
 /** Presses a key until the element has focus, as a keyboard user would. */
-export async function pressUntilFocused(page: Page, key: string, element: Locator): Promise<void> {
+async function pressUntilFocused(page: Page, key: string, element: Locator): Promise<void> {
   for (let presses = 0; presses < MAX_KEY_PRESSES; presses++) {
     if (await isFocused(element)) return;
     await page.keyboard.press(key);

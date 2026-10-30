@@ -275,6 +275,7 @@
       "saved": "{name} está guardado. Comparte el archivo con tu clase.",
       "fileLabel": "Elegir un archivo de perfil…",
       "notPreset": "Este no es un archivo de perfil.",
+      "switchTitle": "¿Cambiar de perfil?",
       "switchQuestion": "¿Cambiar a {name}? Tu proyecto sigue abierto.",
       "switchYes": "Cambiar",
       "switchNo": "Cancelar"
@@ -297,7 +298,7 @@
           "action": "Reproducir o parar"
         },
         "play": {
-          "keys": "Ctrl/Cmd Intro",
+          "keys": "Ctrl/Cmd+Intro",
           "action": "Reproducir"
         },
         "escape": {
@@ -305,18 +306,18 @@
           "action": "Cerrar lo que está abierto, o parar"
         },
         "undo": {
-          "keys": "Ctrl/Cmd Z",
+          "keys": "Ctrl/Cmd+Z",
           "action": "Deshacer"
         },
         "redo": {
-          "keys": "Ctrl/Cmd Mayús Z, Ctrl Y",
+          "keys": "Ctrl/Cmd+Mayús+Z, Ctrl+Y",
           "action": "Rehacer"
         },
         "spaces": {
-          "keys": "F6, Mayús F6",
+          "keys": "F6, Mayús+F6",
           "action": "Ir a la parte siguiente o anterior de la ventana"
         },
-        "paletteBar": { "keys": "Ctrl/Cmd B", "action": "Ocultar o mostrar las paletas" },
+        "paletteBar": { "keys": "Ctrl/Cmd+B", "action": "Ocultar o mostrar las paletas" },
         "help": {
           "keys": "?",
           "action": "Ayuda del bloque con el foco"
@@ -338,7 +339,7 @@
           "action": "Primer o último bloque de la pila"
         },
         "stacks": {
-          "keys": "Ctrl/Cmd ↓, Ctrl/Cmd ↑",
+          "keys": "Ctrl/Cmd+↓, Ctrl/Cmd+↑",
           "action": "Pila siguiente o anterior"
         },
         "enter": {
@@ -356,7 +357,7 @@
         "collapse": { "keys": "C", "action": "Contraer o expandir el bloque" },
         "pullOut": { "keys": "U", "action": "Sacar el valor de una ranura como un bloque" },
         "menu": {
-          "keys": "Mayús F10, tecla Menú",
+          "keys": "Mayús+F10, tecla Menú",
           "action": "Menú del bloque"
         },
         "palettes": {
@@ -368,19 +369,19 @@
           "action": "Buscar en las paletas"
         },
         "pan": {
-          "keys": "Alt + flechas",
+          "keys": "Alt+flechas",
           "action": "Mover la vista"
         },
         "clipboard": {
-          "keys": "Ctrl/Cmd C, X, V, D",
+          "keys": "Ctrl/Cmd+C, X, V, D",
           "action": "Copiar, cortar, pegar, duplicar"
         },
         "zoom": {
-          "keys": "Ctrl/Cmd Alt +, −, 0",
+          "keys": "Ctrl/Cmd+Alt++, −, 0",
           "action": "Acercar, alejar, volver al 100%"
         },
         "fitAll": {
-          "keys": "Mayús 1",
+          "keys": "Mayús+1",
           "action": "Mostrar todos los bloques (Inicio)"
         },
         "chooseSpot": {
@@ -422,8 +423,9 @@
     "full": "No pudimos guardar. Tu navegador no tiene más espacio. Descarga tu proyecto ahora.",
     "download": "Descargar",
     "openInAnotherTab": "Este proyecto está abierto en otra pestaña.",
+    "updateTitle": "Actualización lista",
     "updateReady": "Hay una versión nueva lista. ¿Recargar cuando termines?",
-    "updateNeeded": "Actualización lista: recarga",
+    "updateNeeded": "Falta un archivo que esta versión necesita. Recarga para tener la versión nueva.",
     "reload": "Recargar",
     "later": "Más tarde",
     "fileProblems": {
@@ -542,8 +544,10 @@
     "askTurnOn": "{plugin} también necesita {names}. ¿Encenderlos también?",
     "askTurnOff": "{names} necesitan {plugin}. ¿Apagarlos todos?",
     "placeholders": "Los bloques de estos complementos se verán grises hasta que los vuelvas a encender.",
-    "yes": "Sí",
-    "no": "No",
+    "turnOnTitle": "¿Encender complementos?",
+    "turnOffTitle": "¿Apagar complementos?",
+    "turnOff": "Apagar",
+    "cancel": "Cancelar",
     "offer": "Este proyecto usa {names}. ¿Encender ahora?",
     "turnOn": "Encender",
     "notNow": "Ahora no",

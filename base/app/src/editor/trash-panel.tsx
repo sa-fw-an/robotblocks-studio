@@ -1,7 +1,7 @@
 import './trash.css';
 import { useRef, useState } from 'react';
 import { useStore } from 'zustand';
-import { Icon } from '@rbs/plugin-api';
+import { DialogBox, Icon } from '@rbs/plugin-api';
 import type { BlockEditor } from './block-editor';
 import { useCloseOnPressOutside } from '../press-outside';
 import { EmptyState } from '../window/EmptyState';
@@ -12,24 +12,21 @@ import { closeOnEscape } from './workspace-panels';
 function EmptyTrashAsk(props: { editor: BlockEditor; done: () => void }) {
   const { editor, done } = props;
   return (
-    <div className="rbs-trash-ask">
+    <DialogBox
+      role="alertdialog"
+      title={editor.findText('editor.emptyTrash')}
+      isDestructive
+      confirm={{
+        words: editor.findText('editor.emptyTrashYes'),
+        press: () => {
+          emptyTrash(editor.trash);
+          done();
+        },
+      }}
+      cancel={{ words: editor.findText('editor.emptyTrashNo'), press: done }}
+    >
       <p>{editor.findText('editor.emptyTrashAsk')}</p>
-      <div className="rbs-trash-actions">
-        <button
-          type="button"
-          className="rbs-trash-danger"
-          onClick={() => {
-            emptyTrash(editor.trash);
-            done();
-          }}
-        >
-          {editor.findText('editor.emptyTrashYes')}
-        </button>
-        <button type="button" onClick={done}>
-          {editor.findText('editor.emptyTrashNo')}
-        </button>
-      </div>
-    </div>
+    </DialogBox>
   );
 }
 
@@ -37,27 +34,27 @@ function EmptyTrashAsk(props: { editor: BlockEditor; done: () => void }) {
 function EmptyTrashButton(props: { editor: BlockEditor }) {
   const { editor } = props;
   const [isAsking, setIsAsking] = useState(false);
-  if (isAsking) {
-    return (
-      <EmptyTrashAsk
-        editor={editor}
-        done={() => {
-          setIsAsking(false);
-        }}
-      />
-    );
-  }
   return (
-    <button
-      type="button"
-      className="rbs-trash-empty"
-      onClick={() => {
-        setIsAsking(true);
-      }}
-    >
-      <Icon name="trash" />
-      {editor.findText('editor.emptyTrash')}
-    </button>
+    <>
+      <button
+        type="button"
+        className="rbs-trash-empty"
+        onClick={() => {
+          setIsAsking(true);
+        }}
+      >
+        <Icon name="trash" />
+        {editor.findText('editor.emptyTrash')}
+      </button>
+      {isAsking && (
+        <EmptyTrashAsk
+          editor={editor}
+          done={() => {
+            setIsAsking(false);
+          }}
+        />
+      )}
+    </>
   );
 }
 

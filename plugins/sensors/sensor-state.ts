@@ -1,7 +1,7 @@
 import type { EngineApi, PluginApi } from '@rbs/plugin-api';
 import type { StageColor, StagePoint, StagePointerService } from '../stage/services';
 
-/** A question an `ask` block is waiting on, shown in the status bar until it is answered. */
+/** A question an `ask` block is waiting on, shown in a dialog until it is answered. */
 export type Question = { id: number; text: string };
 
 /** What the sensors know from outside the program: the last key, and the questions asked. */

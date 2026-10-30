@@ -275,6 +275,7 @@
       "saved": "تم حفظ {name}. شارك الملف مع صفك.",
       "fileLabel": "اختر ملف الإعداد الجاهز…",
       "notPreset": "هذا ليس ملف إعداد جاهز.",
+      "switchTitle": "هل تبدّل الإعداد الجاهز؟",
       "switchQuestion": "التبديل إلى {name}؟ يبقى مشروعك مفتوحًا.",
       "switchYes": "تبديل",
       "switchNo": "إلغاء"
@@ -297,7 +298,7 @@
           "action": "تشغيل أو إيقاف"
         },
         "play": {
-          "keys": "Ctrl/Cmd Enter",
+          "keys": "Ctrl/Cmd+Enter",
           "action": "تشغيل"
         },
         "escape": {
@@ -305,18 +306,18 @@
           "action": "إغلاق المفتوح، أو الإيقاف"
         },
         "undo": {
-          "keys": "Ctrl/Cmd Z",
+          "keys": "Ctrl/Cmd+Z",
           "action": "تراجع"
         },
         "redo": {
-          "keys": "Ctrl/Cmd Shift Z, Ctrl Y",
+          "keys": "Ctrl/Cmd+Shift+Z, Ctrl+Y",
           "action": "إعادة"
         },
         "spaces": {
-          "keys": "F6, Shift F6",
+          "keys": "F6, Shift+F6",
           "action": "الانتقال إلى الجزء التالي أو السابق من النافذة"
         },
-        "paletteBar": { "keys": "Ctrl/Cmd B", "action": "إخفاء اللوحات أو إظهارها" },
+        "paletteBar": { "keys": "Ctrl/Cmd+B", "action": "إخفاء اللوحات أو إظهارها" },
         "help": {
           "keys": "?",
           "action": "مساعدة الكتلة المحددة"
@@ -338,7 +339,7 @@
           "action": "أول أو آخر كتلة في الكومة"
         },
         "stacks": {
-          "keys": "Ctrl/Cmd ↓, Ctrl/Cmd ↑",
+          "keys": "Ctrl/Cmd+↓, Ctrl/Cmd+↑",
           "action": "الكومة التالية أو السابقة"
         },
         "enter": {
@@ -356,7 +357,7 @@
         "collapse": { "keys": "C", "action": "اطوِ الكتلة أو وسّعها" },
         "pullOut": { "keys": "U", "action": "أخرج قيمة الخانة ككتلة" },
         "menu": {
-          "keys": "Shift F10, مفتاح القائمة",
+          "keys": "Shift+F10, مفتاح القائمة",
           "action": "قائمة الكتلة"
         },
         "palettes": {
@@ -368,19 +369,19 @@
           "action": "البحث في اللوحات"
         },
         "pan": {
-          "keys": "Alt + الأسهم",
+          "keys": "Alt+الأسهم",
           "action": "تحريك العرض"
         },
         "clipboard": {
-          "keys": "Ctrl/Cmd C, X, V, D",
+          "keys": "Ctrl/Cmd+C, X, V, D",
           "action": "نسخ، قص، لصق، تكرار"
         },
         "zoom": {
-          "keys": "Ctrl/Cmd Alt +, −, 0",
+          "keys": "Ctrl/Cmd+Alt++, −, 0",
           "action": "تكبير، تصغير، العودة إلى 100%"
         },
         "fitAll": {
-          "keys": "Shift 1",
+          "keys": "Shift+1",
           "action": "إظهار كل الكتل (الرئيسية)"
         },
         "chooseSpot": {
@@ -422,8 +423,9 @@
     "full": "لم نستطع الحفظ. لا توجد مساحة كافية في متصفحك. نزّل مشروعك الآن.",
     "download": "نزّل",
     "openInAnotherTab": "هذا المشروع مفتوح في علامة تبويب أخرى.",
+    "updateTitle": "التحديث جاهز",
     "updateReady": "إصدار جديد جاهز. هل تعيد التحميل عندما تنتهي؟",
-    "updateNeeded": "التحديث جاهز — أعد التحميل",
+    "updateNeeded": "ملف يحتاجه هذا الإصدار لم يعد موجودًا. أعد التحميل لتحصل على الإصدار الجديد.",
     "reload": "أعد التحميل",
     "later": "لاحقًا",
     "fileProblems": {
@@ -542,8 +544,10 @@
     "askTurnOn": "{plugin} تحتاج أيضًا إلى {names}. هل تشغّلها أيضًا؟",
     "askTurnOff": "{names} تحتاج إلى {plugin}. هل تطفئها كلها؟",
     "placeholders": "ستظهر كتل هذه الإضافات كأشكال رمادية حتى تشغّلها من جديد.",
-    "yes": "نعم",
-    "no": "لا",
+    "turnOnTitle": "هل تشغّل الإضافات؟",
+    "turnOffTitle": "هل تطفئ الإضافات؟",
+    "turnOff": "أطفئ",
+    "cancel": "إلغاء",
     "offer": "يستخدم هذا المشروع {names}. هل تشغّلها الآن؟",
     "turnOn": "شغّل",
     "notNow": "ليس الآن",

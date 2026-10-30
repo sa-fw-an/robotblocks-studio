@@ -25,8 +25,10 @@ async function flipSwitch(screen: Locator, name: string): Promise<void> {
   const pluginSwitch = screen.getByRole('switch', { name, exact: true });
   const wasOn = await pluginSwitch.isChecked();
   await pluginSwitch.click();
-  const question = screen.getByRole('alertdialog');
-  if ((await question.count()) > 0) await question.getByRole('button', { name: 'Yes' }).click();
+  const question = screen.page().getByRole('alertdialog');
+  if ((await question.count()) > 0) {
+    await question.getByRole('button', { name: /^Turn (on|off)$/ }).click();
+  }
   await expect(pluginSwitch).toBeChecked({ checked: !wasOn });
 }
 
@@ -133,7 +135,10 @@ test('Opening a project that uses a plugin that is off offers to turn it on (03 
     mimeType: 'application/json',
     buffer: Buffer.from(projectText),
   });
-  const offer = page.getByRole('alertdialog', { name: 'This project uses Drums. Turn on now?' });
+  const offer = page.getByRole('alertdialog', {
+    name: 'Turn on plugins?',
+    description: 'This project uses Drums. Turn on now?',
+  });
   await offer.getByRole('button', { name: 'Turn on' }).click();
 
   await expect(offer).toHaveCount(0);
