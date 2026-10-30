@@ -100,22 +100,75 @@
 
 .rbs-shortcuts {
   width: 100%;
-  margin-block-end: 1rem;
+  margin-block-end: 1.25rem;
   border-collapse: collapse;
 }
 
 .rbs-shortcuts caption {
-  padding-block: 0.5rem;
-  font-weight: bold;
+  padding-block: 0.25rem 0.5rem;
+  font-weight: var(--rbs-weight-strong);
   text-align: start;
 }
 
 .rbs-shortcuts th,
 .rbs-shortcuts td {
   padding: 0.5rem;
+  border-block-end: 1px solid color-mix(in srgb, var(--ui-border) 60%, transparent);
   font-size: var(--rbs-text-md);
-  border-block-end: 1px solid var(--ui-border);
   text-align: start;
+  vertical-align: middle;
+}
+
+.rbs-shortcuts th {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-xs);
+  font-weight: 500;
+}
+
+.rbs-shortcuts tr:last-child td {
+  border-block-end: none;
+}
+
+/* Keys are small chips, a "+" between keys pressed together and a comma between choices. */
+.rbs-key-combos {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.625rem;
+}
+
+.rbs-key-combo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.rbs-key-combo:not(:last-child)::after {
+  content: ',';
+  color: var(--ui-muted);
+}
+
+.rbs-key-plus::before {
+  content: '+';
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-xs);
+}
+
+.rbs-key-combo kbd {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 1.625rem;
+  height: 1.625rem;
+  padding: 0 0.4375rem;
+  border: 1px solid var(--ui-border);
+  border-block-end-width: 2px;
+  border-radius: var(--rbs-radius-badge);
+  background: var(--rbs-surface-sunken);
+  color: var(--ui-text);
+  font-family: var(--rbs-font);
+  font-size: var(--rbs-text-xs);
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 /* A warning that stays until it no longer applies, like the project being open in another tab. */
