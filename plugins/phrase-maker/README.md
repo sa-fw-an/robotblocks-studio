@@ -20,7 +20,7 @@ The open tool follows its tool block. When the row blocks in its mouth change fo
 The parts, each in its own file:
 
 - `grid.ts`, `sort-rows.ts`: the grid model, plain data and plain functions;
-- `drawing-rows.ts`: the turtle blocks a drawing row can be, with their starting numbers;
+- `drawing-rows.ts`: the drawing blocks a drawing row can be, with their starting numbers;
 - `read-setup.ts`: the tool block's blocks into a grid;
 - `write-blocks.ts`: the grid into one edit step, so one undo takes a save back;
 - `write-rows.ts`: the rows into the tool block's mouth, as one edit step;
@@ -36,7 +36,7 @@ The parts, each in its own file:
 - `music`: the saved blocks are its note, pitch and rest blocks.
 - `logic`: the saved phrase is a `logic.action`.
 - `drums` (optional): drum rows. With drums off, drum blocks make no rows.
-- `turtle` (optional): drawing and pen rows. With the turtle off, turtle blocks make no rows.
+- `turtle` (optional): drawing and pen rows. With the turtle off, drawing blocks make no rows.
 
 ## Services it gives
 

@@ -26,10 +26,10 @@ Each start block is one turtle of the ensemble, named by its start block's name.
 ## Needs
 
 - `logic`: the turtles are `logic.start` stacks, and `new-thread` broadcasts with logic's trigger.
-- Optional `turtle`: the turtle blocks read and move turtles through the `turtle` service. With
+- Optional `turtle`: the blocks that read and move turtles do so through the `turtle` service. With
   the turtle plugin off they stop with a kind error.
 - Optional `data`: `thread-heap` reads another turtle's heap through the `data` service.
-- Optional `music`: the turtle blocks about music read another thread's music through the `music`
+- Optional `music`: the blocks about music read another thread's music through the `music`
   service (`readPlayed`). With music off they stop with a kind error.
 - Optional `stage`: the turtle service draws through the calling block's ctx, so ensemble must be
   allowed to reach the stage when it moves another turtle.
