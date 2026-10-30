@@ -107,3 +107,34 @@ test('a live run still draws once a render made while it runs has finished', asy
 
   expect(world.bookings.map((booking) => booking.at)).toEqual([1]);
 });
+
+test('opening another project takes the grid away', async () => {
+  const world = await startWithDrawing();
+  world.service.showGrid(0, 'cartesian');
+  world.showBooked();
+
+  await world.openProject();
+
+  expect(world.stage.picture.grid).toBe('none');
+});
+
+test('opening another project clears the drawing even with "keep drawing" on', async () => {
+  const world = await startWithDrawing({ 'stage.keepDrawing': true });
+
+  await world.openProject();
+
+  expect(world.stage.picture.drawings).toEqual([]);
+  expect(world.stage.picture.background).toBeUndefined();
+  expect(world.stage.picture.sprites.size).toBe(0);
+  expect(world.service.edges().left).toBe(-600);
+});
+
+test('Play keeps the grid a block showed in the last run of the same project', async () => {
+  const world = await startWithDrawing();
+  world.service.showGrid(0, 'polar');
+  world.showBooked();
+
+  await world.playAgain();
+
+  expect(world.stage.picture.grid).toBe('polar');
+});

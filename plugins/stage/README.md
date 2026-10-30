@@ -56,3 +56,7 @@ None.
 ## Run hooks
 
 - `reset`: takes every sprite off the stage. Unless "keep drawing" is on, it also clears the drawing, puts back the default background and moves the view home.
+
+## Messages it listens to
+
+- `program.opened`: another project opened, so the stage starts fresh, as Play does with "keep drawing" off, and the grid goes back to none. Play keeps the grid; the grid belongs to the project that showed it.
