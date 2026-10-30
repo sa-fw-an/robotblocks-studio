@@ -37,7 +37,7 @@ test('saving is one edit step from the tool, so one undo takes it all back', () 
   expect(step.changes.filter((change) => change.kind === 'addStack')).toHaveLength(1);
 });
 
-test('a taken action name gets a number, as in v3, and taken ids are skipped', () => {
+test('a taken action name gets a number, and taken ids are skipped', () => {
   const project = makeProject({
     pm1: { name: 'logic.action', slots: { name: 'Action' } },
     pm2: { name: 'logic.action', slots: { name: 'action1' } },

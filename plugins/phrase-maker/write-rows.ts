@@ -24,7 +24,7 @@ function listMouthIds(project: Project, toolBlock: BlockId): BlockId[] {
 }
 
 // The rows are matched to the row blocks in order; extra blocks go, and extra rows come in under the
-// last row block, or at the top of the mouth when it has none, as v3 adds them.
+// last row block, or at the top of the mouth when it has none.
 function planMouth(
   project: Project,
   toolBlock: BlockId,
@@ -53,7 +53,7 @@ function isSameSlotValue(first: unknown, second: unknown): boolean {
 }
 
 // A block of the same name keeps its id and only its slots change; another kind of row is a new block
-// with the old id, so every link to it stays (v3's _blockReplace).
+// with the old id, so every link to it stays.
 function rewriteChanges(id: BlockId, old: ProjectBlock, row: GridRow): Change[] {
   const wanted = rowBlock(row);
   if (wanted.name !== old.name) {

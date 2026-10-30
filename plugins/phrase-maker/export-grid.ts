@@ -27,7 +27,7 @@ function cell(text: string): string {
   return `<td style="${CELL_STYLE}">${escapeHtml(text)}</td>`;
 }
 
-/** The grid as a small web page with one table, like v3's Phrase Maker export. */
+/** The grid as a small web page with one table. */
 export function gridAsHtml(grid: Grid, title: string, words: (key: string) => string): string {
   const rows = grid.rows.map((row, rowIndex) => {
     const marks = grid.columns.map((column) => cell(column.marked.includes(rowIndex) ? MARK : ''));

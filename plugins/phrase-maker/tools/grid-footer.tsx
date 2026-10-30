@@ -5,7 +5,7 @@ import { fillWords } from './fill-words';
 import { ColumnWidths, columnWidth, isPicked } from './grid-columns';
 import type { GridTableProps } from './grid-columns';
 
-// v3's lyrics row: a box under each note for the words sung on it.
+// The lyrics row: a box under each note for the words sung on it.
 function LyricsRow(props: GridTableProps): ReactNode {
   const { words } = props;
   return (

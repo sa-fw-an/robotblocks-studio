@@ -38,7 +38,7 @@ function findOptional(api: PluginApi, sound: SoundService) {
 
 type Sounds = { voice: Voice; tempo: MusicTempoService };
 
-// Marking a cell plays its sound, as in v3.
+// Marking a cell plays its sound.
 function playIfMarked(sounds: Sounds, grid: Grid, column: number, row: number): void {
   const found = grid.rows[row];
   const marked = grid.columns[column];
@@ -54,7 +54,7 @@ function saveGrid(api: PluginApi, grid: Grid, openedFrom: BlockId | undefined): 
   api.announce('tool.saved');
 }
 
-// Adding, changing, removing or sorting rows also changes the tool block's mouth, as in v3.
+// Adding, changing, removing or sorting rows also changes the tool block's mouth.
 // The tool block may have been deleted while the window was open; then the rows stay in the tool.
 function writeRows(api: PluginApi, grid: Grid, edit: RowsEdit): void {
   const project = api.program.read();

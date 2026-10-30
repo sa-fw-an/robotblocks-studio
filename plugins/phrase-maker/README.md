@@ -1,19 +1,19 @@
 # phrase-maker plugin
 
-The Phrase Maker tool, from v3's `widgets/phrasemaker.js`. A grid of pitches, drums and turtle drawings (rows) by notes (columns): mark cells to build a melody, hear it, and save it as an action of `music.note` blocks.
+The Phrase Maker tool. A grid of pitches, drums and turtle drawings (rows) by notes (columns): mark cells to build a melody, hear it, and save it as an action of `music.note` blocks.
 
 The `phrase-maker` block sits in the Tools palette. Clicking it opens the grid, set up by the blocks in its mouth:
 
 - `music.pitch`, `music.hertz` and `drums.play-drum` each add a row;
-- the turtle's `forward`, `back`, `right`, `left`, `set-heading`, `arc`, `set-xy` and pen blocks (`set-color`, `set-shade`, `set-hue`, `set-grey`, `set-translucency`, `set-pen-size`) each add a drawing row, as v3's graphics and pen rows do;
+- the turtle's `forward`, `back`, `right`, `left`, `set-heading`, `arc`, `set-xy` and pen blocks (`set-color`, `set-shade`, `set-hue`, `set-grey`, `set-translucency`, `set-pen-size`) each add a drawing row;
 - `music.rhythm` adds its count of columns; `music.tuplet` and `music.simple-tuplet` add tuplet columns;
-- `logic.print` turns the lyrics row on, as in v3.
+- `logic.print` turns the lyrics row on.
 
-Plugged value blocks are skipped. Without rows or columns, v3's defaults fill in: ti, la, sol, mi and re 4, a snare drum, six 1/4 notes and a 1/2 note.
+Plugged value blocks are skipped. Without rows or columns, the defaults fill in: ti, la, sol, mi and re 4, a snare drum, six 1/4 notes and a 1/2 note.
 
-Inside the tool, rows are added (pitch, hertz, drum, drawing, pen), changed with pickers and removed; a new row goes where v3 puts it. The arrow keys move around the grid, and Space marks the focused note. The Lyrics button shows a box under each note; saving ends each note with a `logic.print` of its words.
+Inside the tool, rows are added (pitch, hertz, drum, drawing, pen), changed with pickers and removed; a new row goes under the last row of its kind, or else under the last pitch, or else at the top. The arrow keys move around the grid, and Space marks the focused note. The Lyrics button shows a box under each note; saving ends each note with a `logic.print` of its words.
 
-Opened from a tool block, adding, changing, removing or sorting a row also changes the blocks in that block's mouth, as v3 does: one edit step per action, so one undo takes it back, and opening the tool again shows the same rows. The rows match the row blocks in order; other blocks, like rhythms, stay where they are. A new row block goes under the last one, or at the top of the mouth. A number box counts when Enter is pressed or the focus leaves it, so typing makes one step. Opened from Settings › Tools… without a tool block, row changes stay in the tool.
+Opened from a tool block, adding, changing, removing or sorting a row also changes the blocks in that block's mouth: one edit step per action, so one undo takes it back, and opening the tool again shows the same rows. The rows match the row blocks in order; other blocks, like rhythms, stay where they are. A new row block goes under the last one, or at the top of the mouth. A number box counts when Enter is pressed or the focus leaves it, so typing makes one step. Opened from Settings › Tools… without a tool block, row changes stay in the tool.
 
 The open tool follows its tool block. When the row blocks in its mouth change for another reason, like an undo or redo in the workspace or an edit to the blocks, the grid takes the new rows: marks stay on rows still there (the same pitch, hertz, drum or drawing), a removed row's marks go, and a new row starts empty. The notes and lyrics stay, and nothing is written back. If the tool block is deleted, the tool says so and keeps its rows, as when it opens from Settings.
 
@@ -23,7 +23,7 @@ The parts, each in its own file:
 - `drawing-rows.ts`: the turtle blocks a drawing row can be, with their starting numbers;
 - `read-setup.ts`: the tool block's blocks into a grid;
 - `write-blocks.ts`: the grid into one edit step, so one undo takes a save back;
-- `write-rows.ts`: the rows into the tool block's mouth, as one edit step (v3's `_blockReplace`);
+- `write-rows.ts`: the rows into the tool block's mouth, as one edit step;
 - `project-changes.ts`: tells the open tool about each `program.changed`, so `tools/use-tool-block.ts` can follow the tool block;
 - `playback.ts`: the preview, through the `sound` service, at the project's tempo (from music's `music.tempo` service);
 - `export-grid.ts`: the grid as a small web page;
@@ -33,7 +33,7 @@ The parts, each in its own file:
 
 - `tools`: its block sits in the Tools palette.
 - `sound`: the preview plays through `playNow` and `hitNow`.
-- `music`: the saved blocks are music blocks.
+- `music`: the saved blocks are its note, pitch and rest blocks.
 - `logic`: the saved phrase is a `logic.action`.
 - `drums` (optional): drum rows. With drums off, drum blocks make no rows.
 - `turtle` (optional): drawing and pen rows. With the turtle off, turtle blocks make no rows.
