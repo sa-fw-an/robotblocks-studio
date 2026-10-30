@@ -22,6 +22,7 @@ export type StartThreadOptions = {
 
 /** How to run a mouth: backwards, or each block in it a number of times in a row (06 §7.3). */
 export type MouthOptions = {
+  // Backwards, last block first; a stack run inside it with `runStack` runs backwards too.
   reverse?: boolean;
   // `eachTimes: 2` runs A, B as A, A, B, B, as v3's duplicate does.
   eachTimes?: number;

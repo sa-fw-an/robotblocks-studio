@@ -80,3 +80,41 @@ test('a signal inside an eachTimes mouth stops the copies and the blocks after i
 
   expect(saidWords(result.messages)).toEqual([]);
 });
+
+test('a backward mouth also runs the stacks it calls backward, as v3 retrograde does', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'a1' } },
+      a1: { name: 'test.backward', inside: { do: 'a2' } },
+      a2: { name: 'test.call', slots: { name: 'part' }, next: 'a3' },
+      a3: { name: 'test.say', slots: { words: 'C' } },
+      p1: { name: 'test.action', slots: { name: 'part' }, inside: { do: 'p2' } },
+      p2: { name: 'test.say', slots: { words: 'A' }, next: 'p3' },
+      p3: { name: 'test.say', slots: { words: 'B' } },
+    },
+    ['s1', 'p1'],
+  );
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+
+  expect(saidWords(result.messages)).toEqual(['C', 'B', 'A']);
+});
+
+test('a mouth inside a backward mouth still runs forward, as in v3', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'a1' } },
+      a1: { name: 'test.backward', inside: { do: 'a2' }, next: 'a5' },
+      a2: { name: 'test.repeat', slots: { times: 1 }, inside: { do: 'a3' } },
+      a3: { name: 'test.say', slots: { words: 'A' }, next: 'a4' },
+      a4: { name: 'test.say', slots: { words: 'B' } },
+      a5: { name: 'test.call', slots: { name: 'part' } },
+      p1: { name: 'test.action', slots: { name: 'part' }, inside: { do: 'p2' } },
+      p2: { name: 'test.say', slots: { words: 'C' }, next: 'p3' },
+      p3: { name: 'test.say', slots: { words: 'D' } },
+    },
+    ['s1', 'p1'],
+  );
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+
+  expect(saidWords(result.messages)).toEqual(['A', 'B', 'C', 'D']);
+});

@@ -20,4 +20,6 @@ export type Thread = {
   activeBlocks: ActiveBlock[];
   // The blocks that ran a stack inside this thread, outermost first (06 §13).
   calledFrom: BlockId[];
+  // How many backward mouths this thread is inside. Stacks run inside one run backward too (06 §7.3).
+  backwardDepth: number;
 };
