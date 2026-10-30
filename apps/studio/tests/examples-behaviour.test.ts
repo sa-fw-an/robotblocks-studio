@@ -4,8 +4,8 @@ import type { ExampleRun } from './example-base';
 
 // Examples with a block that fails in a headless run, and why.
 const KNOWN_GAPS: Record<string, string[]> = {
-  // It needs a key press and a typed answer; a headless run reads key code 0 and the answer 0.
-  '5-limit-lattice.json': ['logic.to-letter', 'music.hertz'],
+  // It needs a typed answer; a headless run reads the answer 0, which is too small for hertz.
+  '5-limit-lattice.json': ['music.hertz'],
   // It reads a box whose name a click works out, and a headless run has no clicks.
   'rhythm-circle.json': ['logic.get'],
 };
