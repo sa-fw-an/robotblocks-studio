@@ -1,7 +1,7 @@
 import { colorFromHue } from './color-reading';
 import type { StageColor } from './services';
 
-// v3's colour blocks: six hues, and black and white as shade 0 and 100 (11 §7.1).
+// The colour blocks: six hues, and black and white as shade 0 and 100 (11 §7.1).
 const NAMED_HUES = {
   red: 0,
   orange: 10,
