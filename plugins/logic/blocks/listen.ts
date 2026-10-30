@@ -1,6 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 import { ACTION_NAME_SLOT, findAction } from '../actions';
-import { BROADCAST_NAME_SLOT } from '../broadcasts';
+import { BROADCAST_NAME_SLOT, startListener } from '../broadcasts';
 import memory from '../memory';
 import { isSameName } from '../names';
 
@@ -19,5 +19,8 @@ export default defineBlock({
       (listener) => listener.home !== home || !isSameName(listener.event, event),
     );
     shared.listeners = [...others, { event, action, home }];
+    const { time, names } = shared.latestBroadcasts;
+    const isHeardNow = time === ctx.now() && names.some((name) => isSameName(name, event));
+    if (isHeardNow) startListener(ctx, { action, home });
   },
 });
