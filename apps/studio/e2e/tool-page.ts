@@ -29,3 +29,10 @@ export async function showTool(page: Page, title: string): Promise<Locator> {
   await expect(tool).toBeVisible();
   return tool;
 }
+
+/** Whether a tool's dropdown shows the arrow every tool window shares (look.css), not a plain box. */
+export function showsDropdownArrow(dropdown: Locator): Promise<boolean> {
+  return dropdown.evaluate((select) =>
+    getComputedStyle(select).backgroundImage.includes('gradient'),
+  );
+}

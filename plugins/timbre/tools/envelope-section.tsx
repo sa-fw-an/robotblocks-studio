@@ -11,7 +11,7 @@ const PARTS = ['attack', 'decay', 'sustain', 'release'] as const;
 export function EnvelopeSection(props: SectionProps): ReactNode {
   const { api, design, top } = props;
   return (
-    <fieldset className="timbre-section">
+    <fieldset className="timbre-section rbs-tool-box">
       <legend>{api.text.find('tool.envelope')}</legend>
       {PARTS.map((part) => (
         <SettingSlider

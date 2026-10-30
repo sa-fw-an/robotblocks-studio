@@ -114,7 +114,7 @@ function DuoSettings(props: SectionProps): ReactNode {
 export function SynthSection(props: SectionProps): ReactNode {
   const { api, design, top } = props;
   return (
-    <fieldset className="timbre-section">
+    <fieldset className="timbre-section rbs-tool-box">
       <legend>{api.text.find('tool.synth')}</legend>
       <div className="timbre-kinds">
         {KINDS.map(({ kind, block }) => (

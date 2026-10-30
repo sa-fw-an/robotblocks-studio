@@ -21,11 +21,11 @@ type ToolbarProps = { words: Words; maker: ReturnType<typeof useRhythmMaker> };
 function Toolbar({ words, maker }: ToolbarProps): ReactNode {
   const { rulers, preview } = maker;
   return (
-    <div className="rhythm-maker-toolbar">
+    <div className="rbs-tool-row">
       <button type="button" aria-pressed={preview.isPlaying} onClick={maker.playAll}>
         {words(preview.isPlaying ? 'stop' : 'playAll')}
       </button>
-      <button type="button" className="is-main" onClick={rulers.saveRhythms}>
+      <button type="button" className="rbs-tool-main" onClick={rulers.saveRhythms}>
         {words('saveRhythms')}
       </button>
       <button type="button" onClick={rulers.saveDrumMachine}>
@@ -47,7 +47,7 @@ export function RhythmMakerView({ api, toolWindow }: ToolProps): ReactNode {
   const maker = useRhythmMaker(api, toolWindow);
   const { tapping, preview } = maker;
   return (
-    <div className="rhythm-maker">
+    <div className="rhythm-maker rbs-tool-stack">
       <Toolbar words={words} maker={maker} />
       <ModeBar
         words={words}
@@ -61,7 +61,7 @@ export function RhythmMakerView({ api, toolWindow }: ToolProps): ReactNode {
           {words('tapNow')}
         </p>
       )}
-      <ul className="rhythm-maker-rulers" aria-label={words('rulers')}>
+      <ul className="rhythm-maker-rulers rbs-tool-box" aria-label={words('rulers')}>
         {maker.rulers.rulers.map((ruler, index) => (
           <RulerRow
             key={index}
