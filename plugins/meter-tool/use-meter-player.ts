@@ -4,10 +4,10 @@ import type { MusicTempoService } from '../music/services';
 import type { SoundService } from '../sound/services';
 import type { ToolMeter } from './meter-model';
 
-// The tool plays the beats at the project's tempo, in quarter notes a minute, as v3 plays at the master tempo.
+// The tool plays the beats at the project's tempo, in quarter notes a minute.
 const MILLISECONDS_PER_MINUTE = 60_000;
 const QUARTER_NOTE = 4;
-// v3 plays a snare on strong beats and a kick on weak ones; a high and a low synth note work without drums.
+// A high synth note on strong beats and a low one on weak ones work without the drums plugin.
 const STRONG_HZ = 880;
 const WEAK_HZ = 440;
 const CLICK_SECONDS = 0.08;
