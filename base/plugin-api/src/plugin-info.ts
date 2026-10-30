@@ -8,7 +8,7 @@ export type PluginInfo = {
   api: number;
   title: string;
   description: string;
-  // The name of one of the base's icons, shown beside the plugin's name. An unknown name shows none.
+  // The name of one of the base's icons, shown beside the plugin's name. An unknown name shows the plain plugin icon (puzzle).
   icon?: string;
   needs: string[];
   optionalNeeds?: string[];
