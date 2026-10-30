@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import english from '../text/en.json' with { type: 'json' };
 import { makeFindText } from '../src/index';
@@ -8,6 +8,7 @@ import type { UpdatePromptProps } from '../src/storage/index';
 
 const findText = makeFindText({}, english);
 const READY = "A new version is ready. Reload when you're done?";
+const NEEDED = 'A file this version needs is gone. Reload to get the new version.';
 
 afterEach(() => {
   cleanup();
@@ -63,10 +64,22 @@ test('Later closes the prompt and nothing changes', () => {
   expect(reloads).toEqual([]);
 });
 
-test('An old tab that needs a deleted plugin file shows "Update ready — reload" instead of crashing', () => {
+test('An old tab that needs a deleted plugin file asks to reload instead of crashing', () => {
   showPrompt({ isFileMissing: true });
 
-  expect(screen.getByText('Update ready — reload')).toBeDefined();
+  expect(screen.getByText(NEEDED)).toBeDefined();
+  expect(screen.queryByRole('button', { name: 'Later' })).toBeNull();
+});
+
+test('the update prompt is a dialog with a title, Reload and Later, and Escape means Later', () => {
+  const { reloads } = showPrompt({ isUpdateReady: true });
+
+  const dialog = screen.getByRole('alertdialog', { name: 'Update ready', description: READY });
+  expect(within(dialog).getByRole('button', { name: 'Reload' })).toBeDefined();
+  fireEvent.keyDown(dialog, { key: 'Escape' });
+
+  expect(screen.queryByRole('alertdialog')).toBeNull();
+  expect(reloads).toEqual([]);
 });
 
 test('the prompt is heard once through the one announcer, with no live region of its own', () => {

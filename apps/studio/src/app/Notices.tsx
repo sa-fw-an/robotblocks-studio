@@ -65,7 +65,7 @@ function WelcomeNotice({ parts, findText }: NoticeProps): ReactNode {
   );
 }
 
-// The other-tab warning and the update prompt stay at the top of the window while they apply (09 §10).
+// The other-tab warning stays at the top of the window while it applies; the rest are dialogs (09 §10).
 export function Notices({ parts, findText }: NoticeProps): ReactNode {
   const isOpenElsewhere = useSyncExternalStore(parts.otherTab.subscribe, parts.otherTab.read);
   const { status } = useSyncExternalStore(parts.run.subscribe, parts.run.read);

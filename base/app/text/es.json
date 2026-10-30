@@ -421,8 +421,9 @@
     "full": "No pudimos guardar. Tu navegador no tiene más espacio. Descarga tu proyecto ahora.",
     "download": "Descargar",
     "openInAnotherTab": "Este proyecto está abierto en otra pestaña.",
+    "updateTitle": "Actualización lista",
     "updateReady": "Hay una versión nueva lista. ¿Recargar cuando termines?",
-    "updateNeeded": "Actualización lista: recarga",
+    "updateNeeded": "Falta un archivo que esta versión necesita. Recarga para tener la versión nueva.",
     "reload": "Recargar",
     "later": "Más tarde",
     "fileProblems": {
