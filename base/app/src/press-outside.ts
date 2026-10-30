@@ -16,6 +16,9 @@ export function useCloseOnPressOutside(
     function closeIfOutside(event: PointerEvent): void {
       if (!(event.target instanceof Node)) return;
       if (inside.current?.contains(event.target) === true) return;
+      // A dialog box a panel opened is drawn on the page, outside the panel, but still belongs to it.
+      if (event.target instanceof Element && event.target.closest('.rbs-dialog-layer') !== null)
+        return;
       // The opener toggles the panel itself, so a press on it must not close and reopen it.
       if (opener?.contains(event.target) === true) return;
       latestClose.current();
