@@ -14,6 +14,6 @@ export default defineBlock({
       rules: { max: LARGEST_LETTER_NUMBER, whole: true },
     },
   },
-  // Below 1 means "no letter", like key code 0 before any key is pressed (as in Music Blocks v3).
+  // Below 1 means "no letter", like key code 0 before any key is pressed.
   run: (_ctx, { value }) => (value < 1 ? '' : String.fromCodePoint(value)),
 });
