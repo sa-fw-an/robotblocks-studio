@@ -64,7 +64,7 @@ test('load heap with no file to read stops with "missing file"', () => {
   );
 });
 
-test('load heap from a file that holds no list stops kindly, as in v3', () => {
+test('load heap from a file that holds no list stops kindly', () => {
   const ctx = makeFakeCtx(makeFakeRun({ a1: '{"a": 1}' }));
 
   expect(() => runBlock(loadHeap, ctx, { file: { asset: 'a1' } })).toThrow(

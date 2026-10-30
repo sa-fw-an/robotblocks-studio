@@ -1,8 +1,8 @@
 import { fractionToNumber, isFraction, isPlainObject } from '@rbs/plugin-api';
 import type { BlockCtx, PlainValue, Value } from '@rbs/plugin-api';
 
-// Like v3, a heap or dictionary goes in and out of blocks as JSON text, so print and plus can use it.
-// A fraction is written as a number, as v3 holds every number, so 3 shows as [3], not ["3"].
+// A heap or dictionary goes in and out of blocks as JSON text, so print and plus can use it.
+// A fraction is written as a number, so 3 shows as [3], not ["3"].
 function withFractionsAsNumbers(_key: string, item: PlainValue): PlainValue {
   return isPlainObject(item) && isFraction(item) ? fractionToNumber(item) : item;
 }

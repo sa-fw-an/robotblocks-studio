@@ -21,7 +21,7 @@ function ctxWithHeap(...values: (number | string)[]) {
   return { run, ctx };
 }
 
-test('a thread started for another home stack uses that stack heap, as v3 listen uses its turtle heap', () => {
+test('a thread started for another home stack uses that stack heap', () => {
   const run = makeFakeRun();
   const owner = makeFakeCtx(run, 's1');
   const listener = {
@@ -40,7 +40,7 @@ test('push puts values on top, and pop takes the top one off first', () => {
   expect(runBlock(pop, ctx)).toBe(1);
 });
 
-test('pop on an empty heap gives 0, as in v3', () => {
+test('pop on an empty heap gives 0', () => {
   const { ctx } = ctxWithHeap();
 
   expect(runBlock(pop, ctx)).toBe(0);
@@ -60,7 +60,7 @@ test('index heap counts from 1, and -1 is the last value', () => {
   expect(runBlock(index, ctx, { index: -1 })).toBe(30);
 });
 
-test('index heap past the end fills the gap with 0, as in v3', () => {
+test('index heap past the end fills the gap with 0', () => {
   const { ctx } = ctxWithHeap(10);
 
   expect(runBlock(index, ctx, { index: 3 })).toBe(0);
@@ -75,7 +75,7 @@ test('set heap entry puts a value at a place, filling any gap with 0', () => {
   expect(runBlock(heap, ctx)).toBe('[10,0,"mi"]');
 });
 
-test('set heap entry keeps the place from 1 to 1,000, as in v3', () => {
+test('set heap entry keeps the place from 1 to 1,000', () => {
   const { ctx } = ctxWithHeap();
 
   runBlock(setEntry, ctx, { index: 0, value: 7 });
@@ -102,7 +102,7 @@ test('reverse heap turns the heap upside down', () => {
   expect(runBlock(heap, ctx)).toBe('[3,2,1]');
 });
 
-test('the heap block writes fractions as numbers, as v3 does: 3 and 1/2 are [3,0.5]', () => {
+test('the heap block writes fractions as numbers: 3 and 1/2 are [3,0.5]', () => {
   const { ctx } = ctxWithHeap();
   runBlock(push, ctx, { value: makeFraction(3, 1) });
   runBlock(push, ctx, { value: makeFraction(1, 2) });
