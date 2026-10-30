@@ -39,6 +39,8 @@ const ICON_PATHS = {
   keys: 'M3 5h18v14H3zM8 5v8M13 5v8M18 5v8M8 13v6M13 13v6M18 13v6',
   wheel: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4',
   dial: 'M3 16a9 9 0 1 1 18 0M12 16l4-5',
+  // The same gauge with its needle leaning back: the Slow speed.
+  slowDial: 'M3 16a9 9 0 1 1 18 0M12 16l-4-5',
   wave: 'M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0',
   table: 'M3 5h18v14H3zM3 10h18M3 15h18M9 5v14',
   slider: 'M4 8h16M4 16h16M9 5v6M15 13v6',

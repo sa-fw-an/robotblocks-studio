@@ -113,7 +113,7 @@ test('the Art preset runs slow, then normal', async ({ page }) => {
   await page.getByRole('button', { name: 'Play' }).click();
   await waitForRunToEnd(page, SLOW_RUN_TIMEOUT_MS);
   const slowPixels = await countDrawnPixels(page);
-  await page.getByRole('button', { name: 'Normal' }).click();
+  await page.getByRole('button', { name: 'Slow' }).click();
   await page.getByRole('button', { name: 'Play' }).click();
   await waitForRunToEnd(page, RUN_TIMEOUT_MS);
 

@@ -1,9 +1,11 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import type { RunStatus } from '@rbs/engine';
+import { IconButton, RunButtons } from '@rbs/plugin-api';
+import type { RunButtonWords } from '@rbs/plugin-api';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
-import { Icon, IconButton } from '@rbs/plugin-api';
+import { fillWords } from './language-files';
 import type { RunEngine, RunSource } from './run-source';
 
 type RunControlsProps = {
@@ -14,38 +16,6 @@ type RunControlsProps = {
   announcer: Announcer;
   findText: FindText;
 };
-
-type SpeedSwitchProps = {
-  isSlow: boolean;
-  setIsSlow: (isSlow: boolean) => void;
-  findText: FindText;
-};
-
-// The switch only turns Slow on and off; how slow is a setting (06 §11).
-function SpeedSwitch({ isSlow, setIsSlow, findText }: SpeedSwitchProps): ReactNode {
-  return (
-    <div className="rbs-speed" role="group" aria-label={findText('window.speed')}>
-      <button
-        type="button"
-        aria-pressed={!isSlow}
-        onClick={() => {
-          setIsSlow(false);
-        }}
-      >
-        {findText('window.normal')}
-      </button>
-      <button
-        type="button"
-        aria-pressed={isSlow}
-        onClick={() => {
-          setIsSlow(true);
-        }}
-      >
-        {findText('window.slow')}
-      </button>
-    </div>
-  );
-}
 
 type PauseButtonProps = { status: RunStatus; engine: RunEngine; findText: FindText };
 
@@ -76,7 +46,18 @@ function usePlay({ run, announcer, findText }: RunControlsProps) {
   return { needsStartHint, pressPlay };
 }
 
-/** Play, Stop, Pause or Resume, Step and the Normal/Slow switch: the `toolbar.run` space (09 §3, §5). */
+function runWords(findText: FindText, isSlow: boolean): RunButtonWords {
+  const speed = findText(isSlow ? 'window.slow' : 'window.normal');
+  return {
+    play: findText('window.play'),
+    stop: findText('window.stop'),
+    step: findText('window.step'),
+    slow: findText('window.slow'),
+    speedTip: fillWords(findText('window.speedNow'), { speed }),
+  };
+}
+
+/** Play, Stop, Pause or Resume, Step and the Slow switch: the `toolbar.run` space (09 §3, §5). */
 export function RunControls(props: RunControlsProps): ReactNode {
   const { run, engine, slowSeconds, findText } = props;
   const { status } = useSyncExternalStore(run.subscribe, run.read);
@@ -95,20 +76,17 @@ export function RunControls(props: RunControlsProps): ReactNode {
       aria-label={findText('window.runControls')}
       tabIndex={-1}
     >
-      <button type="button" className="rbs-play" onClick={() => void pressPlay()}>
-        <Icon name="play" />
-        {findText('window.play')}
-      </button>
-      <IconButton
-        icon="stop"
-        label={findText('window.stop')}
-        onClick={() => {
+      <RunButtons
+        words={runWords(findText, isSlow)}
+        isSlow={isSlow}
+        onPlay={() => void pressPlay()}
+        onStop={() => {
           engine.stop();
         }}
+        onStep={() => void run.step()}
+        onSlowChange={setIsSlow}
+        pauseButton={<PauseButton status={status} engine={engine} findText={findText} />}
       />
-      <PauseButton status={status} engine={engine} findText={findText} />
-      <IconButton icon="step" label={findText('window.step')} onClick={() => void run.step()} />
-      <SpeedSwitch isSlow={isSlow} setIsSlow={setIsSlow} findText={findText} />
       <span className="rbs-run-hint">
         {needsStartHint && status === 'stopped' ? findText('window.noStartHint') : ''}
       </span>

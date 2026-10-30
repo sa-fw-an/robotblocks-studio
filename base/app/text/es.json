@@ -122,9 +122,9 @@
     "pause": "Pausa",
     "resume": "Seguir",
     "step": "Paso",
-    "speed": "Velocidad",
     "normal": "Normal",
     "slow": "Lento",
+    "speedNow": "Velocidad: {speed}",
     "noStartHint": "Agrega un bloque de inicio y luego pulsa Reproducir.",
     "runStatus": {
       "running": "Funcionando",
