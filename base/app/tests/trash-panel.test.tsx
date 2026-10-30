@@ -67,8 +67,11 @@ test('Delete forever asks first, then takes the item out without touching the pr
 
   fireEvent.click(repeat.getByRole('button', { name: 'Delete forever' }));
   expect(mounted.editor.trash.getState().items).toHaveLength(2);
-  expect(repeat.getByText('Delete this for good?')).toBeTruthy();
-  fireEvent.click(repeat.getByRole('button', { name: 'Delete forever' }));
+  const question = within(
+    screen.getByRole('alertdialog', { name: 'Delete this for good?', description: /^repeat, / }),
+  );
+  expect(document.activeElement?.textContent).toBe('Keep it');
+  fireEvent.click(question.getByRole('button', { name: 'Delete forever' }));
 
   expect(mounted.editor.trash.getState().items.map((item) => item.top)).toEqual(['go']);
   expect(mounted.source.read().stacks).toEqual([]);
@@ -105,4 +108,16 @@ test('a tall stack shows its top part and how many blocks are not shown', async 
   const shown = picture?.querySelectorAll('.rbs-block').length ?? 0;
   expect(shown).toBeLessThan(8);
   expect(picture?.textContent).toContain(`+${8 - shown} more`);
+});
+
+test('Empty trash asks in a dialog, and pressing inside it keeps the trash open', async () => {
+  const { mounted } = await openTrashWithTwo();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Empty trash' }));
+  const question = screen.getByRole('alertdialog', { name: 'Empty trash' });
+  fireEvent.pointerDown(question);
+  fireEvent.click(within(question).getByRole('button', { name: 'No, keep them' }));
+
+  expect(screen.getByRole('region', { name: 'Trash' })).toBeTruthy();
+  expect(mounted.editor.trash.getState().items).toHaveLength(2);
 });
