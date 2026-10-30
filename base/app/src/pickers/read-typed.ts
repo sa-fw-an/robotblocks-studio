@@ -21,8 +21,9 @@ export function readAnything(text: string): PlainValue {
   return readNumber(text) ?? text;
 }
 
-/** Shows a slot value as text to start a text box with. */
+/** Shows a slot value as text to start a text box with. An empty slot starts with an empty box. */
 export function valueToText(value: PlainValue): string {
+  if (value === null) return '';
   if (typeof value === 'string') return value;
   return JSON.stringify(value);
 }

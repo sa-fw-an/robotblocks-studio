@@ -12,12 +12,13 @@ export function slotValueText(
   findSlotType: FindSlotType,
   findText: FindText,
 ): string {
+  // An empty slot has no words, so a plugin's slot type never sees null (04 §5.1).
+  if (value === null) return '';
   // A plugin's slot type words every value it holds, text too, like `sound.piano` as "piano" (04 §5.2).
   const plugin = findSlotType(slotType);
   if (plugin !== undefined) return plugin.toText(value);
   if (typeof value === 'boolean') return findText(value ? 'editor.yes' : 'editor.no');
   if (typeof value === 'string' || typeof value === 'number') return String(value);
-  if (value === null) return '';
   return JSON.stringify(value);
 }
 

@@ -23,6 +23,11 @@ test('the number pad starts with the slot value in its box', () => {
   expect(screen.getByRole('textbox', { name: 'Type a value' })).toHaveProperty('value', '4');
 });
 
+test('the number pad of an empty slot starts with an empty box', () => {
+  renderPicker(NumberPad, { value: null });
+  expect(screen.getByRole('textbox', { name: 'Type a value' })).toHaveProperty('value', '');
+});
+
 test('tapping 8 then 5 on the number pad gives 85, not the old value with 85 after it', () => {
   const calls = renderPicker(NumberPad, { value: 4 });
   fireEvent.click(screen.getByRole('button', { name: '8' }));

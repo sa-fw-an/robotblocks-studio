@@ -188,3 +188,22 @@ test('nothing plugs into a plain value block: it is only its value', async () =>
 
   expect(spots).not.toContainEqual({ kind: 'slot', block: 'n1', slot: 'value' });
 });
+
+test('an empty slot still takes a value block', async () => {
+  const { registry } = await startToys();
+  const withEmptySlot = makeToyProject(
+    {
+      r1: { name: 'toy.repeat', slots: { times: null } },
+      p1: { name: 'toy.plus', slots: { left: 1, right: 2 } },
+    },
+    [
+      { top: 'r1', x: 0, y: 0 },
+      { top: 'p1', x: 300, y: 0 },
+    ],
+  );
+  const moving: MovingBlocks = { kind: 'existing', block: 'p1', justThis: false };
+
+  const spots = findSpots(withEmptySlot, registry, moving, HERE);
+
+  expect(spots).toContainEqual({ kind: 'slot', block: 'r1', slot: 'times' });
+});

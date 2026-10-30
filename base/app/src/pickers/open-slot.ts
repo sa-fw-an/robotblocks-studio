@@ -74,7 +74,9 @@ export function findOpenSlot(
   if (block === undefined) return undefined;
   const definition = registry.blocks.get(block.name)?.slots?.[place.slot];
   if (definition === undefined) return undefined;
-  const value = block.slots?.[place.slot] ?? definition.default;
+  // An empty slot is saved as null and opens its picker with nothing picked (04 §5.1).
+  const saved = block.slots?.[place.slot];
+  const value = saved === undefined ? definition.default : saved;
   if (!isPickable(value)) return undefined;
   const quickPicks = quickPicksFor(project, registry, definition);
   return { blockName: block.name, definition, value, quickPicks };

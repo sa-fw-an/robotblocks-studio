@@ -124,6 +124,27 @@ test('committing the value the slot already has makes no edit step', async () =>
   expect(source.read().blocks.b1).toBeUndefined();
 });
 
+const EMPTY_SWIM = { b1: { name: 'sea.swim', slots: { far: null } } };
+
+test('the picker of an empty slot opens with an empty box', async () => {
+  await openPickerOn(SWIM_FAR, EMPTY_SWIM);
+  expect(screen.getByRole('textbox', { name: 'Type a value' })).toHaveProperty('value', '');
+});
+
+test('a value picked for an empty slot fills it as one edit step', async () => {
+  const { source } = await openPickerOn(SWIM_FAR, EMPTY_SWIM);
+  typeAndPressEnter('7');
+  expect(farValue(source)).toBe(7);
+  source.undo();
+  expect(farValue(source)).toBeNull();
+});
+
+test('tapping away from an empty slot with nothing picked leaves it empty', async () => {
+  const { source } = await openPickerOn(SWIM_FAR, EMPTY_SWIM);
+  fireEvent.click(screen.getByRole('dialog').previousElementSibling ?? document.body);
+  expect(farValue(source)).toBeNull();
+});
+
 test('the picker closes without saving when its block is deleted', async () => {
   const { source, view } = await openPickerOn(SWIM_FAR, ONE_SWIM);
   await act(async () => {

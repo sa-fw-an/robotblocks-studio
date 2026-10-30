@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
-import { AnythingBox, TextBox } from '../src/pickers/text-pickers';
+import { AnythingBox, TextBox, makeTypedTextPicker } from '../src/pickers/text-pickers';
 import { renderPicker } from './picker-setup';
 
 afterEach(cleanup);
@@ -48,4 +48,15 @@ test('the anything box takes other typing as text', () => {
   const calls = renderPicker(AnythingBox, { value: 0 });
   typeAndPressEnter('hello');
   expect(calls.commits).toEqual(['hello']);
+});
+
+test("a plugin slot type's text box starts empty for an empty slot", () => {
+  const ShellText = makeTypedTextPicker({
+    name: 'shell',
+    holds: 'text',
+    toText: (value) => JSON.stringify(value),
+    fromText: (text) => text,
+  });
+  renderPicker(ShellText, { value: null });
+  expect(screen.getByRole('textbox', { name: 'Type a value' })).toHaveProperty('value', '');
 });
