@@ -22,8 +22,8 @@ export default definePlugin({
       title: 'pitch-staircase.title',
       icon: 'stairs',
       view: StaircaseView,
-      minWidth: 360,
-      minHeight: 320,
+      minWidth: 480,
+      minHeight: 440,
     },
   ],
 });
