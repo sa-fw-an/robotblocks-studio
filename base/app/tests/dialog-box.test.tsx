@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { DialogBox } from '@rbs/plugin-api';
+import { DialogBox, useFocusReturn } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 
 afterEach(cleanup);
@@ -79,4 +79,36 @@ test('Escape in a dialog box with one button presses it', () => {
   fireEvent.keyDown(screen.getByRole('alertdialog'), { key: 'Escape' });
 
   expect(pressed).toEqual(['confirm']);
+});
+
+function Panel(): null {
+  useFocusReturn();
+  return null;
+}
+
+test('a panel closing behind an open dialog box leaves the focus in the dialog', () => {
+  const opener = document.body.appendChild(document.createElement('button'));
+  opener.focus();
+  const pressed: string[] = [];
+  const dialog = (
+    <DialogBox
+      role="alertdialog"
+      title={TITLE}
+      confirm={{ words: 'OK', press: () => pressed.push('ok') }}
+    >
+      <p>{WORDS}</p>
+    </DialogBox>
+  );
+  const show = (isPanelShown: boolean) => (
+    <>
+      {isPanelShown && <Panel />}
+      {dialog}
+    </>
+  );
+  const { rerender } = render(show(true));
+
+  rerender(show(false));
+
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'OK' }));
+  opener.remove();
 });

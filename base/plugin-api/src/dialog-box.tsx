@@ -1,4 +1,4 @@
-import { useId, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useContractOnClose } from './close-motion';
@@ -23,19 +23,25 @@ function DialogButtons({ confirm, cancel, isDestructive = false }: DialogBoxProp
   return (
     <div className="rbs-dialog-box-buttons">
       {cancel !== undefined && (
-        <button type="button" autoFocus={isDestructive} onClick={cancel.press}>
+        <button type="button" onClick={cancel.press}>
           {cancel.words}
         </button>
       )}
-      <button
-        type="submit"
-        className={isDestructive ? 'is-destructive' : 'is-primary'}
-        autoFocus={!isDestructive}
-      >
+      <button type="submit" className={isDestructive ? 'is-destructive' : 'is-primary'}>
         {confirm.words}
       </button>
     </div>
   );
+}
+
+// It takes the focus as it opens: a text box first, else the main answer, else Cancel, which comes first
+// when the answer can't be undone.
+function focusFirstAnswer(layer: HTMLElement): void {
+  const answer =
+    layer.querySelector('input') ??
+    layer.querySelector('.is-primary') ??
+    layer.querySelector('button');
+  answer?.focus();
 }
 
 /** A small dialog in the middle of the window, over a soft dim; a sheet on a phone. Escape cancels (09 §10.1). */
@@ -44,6 +50,9 @@ export function DialogBox(props: DialogBoxProps): ReactNode {
   const bodyId = useId();
   const layer = useRef<HTMLDivElement>(null);
   useFocusReturn();
+  useEffect(() => {
+    if (layer.current !== null) focusFirstAnswer(layer.current);
+  }, []);
   useContractOnClose(layer);
   function cancelOnEscape(event: KeyboardEvent): void {
     if (event.key !== 'Escape') return;
