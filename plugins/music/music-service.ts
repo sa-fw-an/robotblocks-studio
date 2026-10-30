@@ -1,7 +1,7 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import musicMemory from './memory';
-import { semitoneOf } from './pitch-hertz';
 import { FIRST_PITCH } from './pitch-names';
+import { pitchNumberOf } from './pitch-numbers';
 import { addToNote } from './play-note';
 import { playerForService } from './player';
 import type { MusicService } from './services';
@@ -27,9 +27,9 @@ export function makeMusicService(api: PluginApi): MusicService {
     readPlayed(ctx, thread) {
       const other = ctx.memoryOf(thread, musicMemory);
       if (other === undefined) return undefined;
-      const semitone = semitoneOf(other.lastPitch ?? FIRST_PITCH, tuningOf(api.settings, other));
+      const tuning = tuningOf(api.settings, other);
       return {
-        pitchNumber: (semitone ?? 0) - ctx.memory(musicMemory).pitchNumberZero,
+        pitchNumber: pitchNumberOf(other.lastPitch ?? FIRST_PITCH, ctx.memory(musicMemory), tuning),
         wholeNotesPlayed: other.wholeNotesPlayed,
         noteValue: other.building?.beforeSwing ?? other.lastNoteValue ?? 0,
       };

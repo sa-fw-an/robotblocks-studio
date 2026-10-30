@@ -1,8 +1,12 @@
 import { expect, test } from 'vitest';
+import note from '../blocks/note';
 import numberToPitch from '../blocks/number-to-pitch';
+import pitchAs from '../blocks/pitch-as';
 import pitchNumber from '../blocks/pitch-number';
 import setTemperament from '../blocks/set-temperament';
-import { makeFakeWorld, runBlock } from './fake-world';
+import { makeMusicService } from '../music-service';
+import { makeFakeApi } from './fake-api';
+import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
 import type { FakeWorld } from './fake-world';
 
 const C4 = { name: 'C', octave: 4 };
@@ -53,4 +57,27 @@ test('number-to-pitch names the same pitch pitch-number plays in equal-19', () =
   const world = inTemperament('equal-19');
 
   expect(runBlock(numberToPitch, world, { number: 2 })).toEqual({ name: 'reb', octave: 4 });
+});
+
+test('in equal-19 pitch-as reads a pitch back as the pitch number that plays it', () => {
+  const world = inTemperament('equal-19');
+
+  expect(runBlock(pitchAs, world, { pitch: { name: 'reb', octave: 4 }, as: 'pitch-number' })).toBe(
+    2,
+  );
+  expect(runBlock(pitchAs, world, { pitch: { name: 'C', octave: 5 }, as: 'pitch-number' })).toBe(
+    19,
+  );
+});
+
+test('in equal-19 another thread reads the last pitch as the pitch number that played it', () => {
+  const player = makeFakeWorld({ mouths: [mouthOf([pitchNumber, { number: 18 }])] });
+  runBlock(setTemperament, player, { temperament: 'equal-19', base: C4 });
+  runBlock(note, player, { value: '1/4' });
+  const reader = makeFakeWorld();
+  reader.ctx.memoryOf = (_thread, definition) => player.ctx.memory(definition);
+
+  const music = makeMusicService(makeFakeApi({ sound: reader.sound }).api);
+
+  expect(music.readPlayed(reader.ctx, 2)?.pitchNumber).toBe(18);
 });
