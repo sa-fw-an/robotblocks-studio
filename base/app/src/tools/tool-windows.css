@@ -96,11 +96,6 @@
 .rbs-tool-body :is(button, input, select) {
   min-height: var(--rbs-touch);
   padding: 0 0.75rem;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  color: var(--ui-text);
-  font: inherit;
 }
 
 .rbs-tool-body button {
@@ -184,26 +179,7 @@
   min-height: var(--rbs-touch);
   margin-inline-end: 0.5rem;
   padding: 0 1rem;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  color: var(--ui-text);
   cursor: pointer;
-}
-
-/* The resize corner is a full touch target at the inline end, so it mirrors in right to left (09 §9.5). */
-.rbs-tool-resize {
-  position: absolute;
-  inset-inline-end: 0;
-  bottom: 0;
-  width: var(--rbs-touch);
-  height: var(--rbs-touch);
-  cursor: nwse-resize;
-  touch-action: none;
-}
-
-[dir='rtl'] .rbs-tool-resize {
-  cursor: nesw-resize;
 }
 
 .rbs-tool-resize::after {

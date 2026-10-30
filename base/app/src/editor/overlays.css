@@ -106,10 +106,6 @@
   bottom: 76px;
   max-width: 320px;
   padding: 12px 14px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-panel);
-  background: var(--ui-panel);
-  color: var(--ui-text);
   font-size: var(--rbs-text-md);
   line-height: 1.5;
 }
@@ -128,21 +124,11 @@
   flex: 1 1 100%;
   min-height: 44px;
   padding: 0 12px;
-  border: 1px solid var(--rbs-border-strong);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  color: var(--ui-text);
-  font: inherit;
 }
 
 .rbs-my-block-form button {
   min-height: 44px;
   padding: 0 14px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  color: var(--ui-text);
-  font: inherit;
   font-weight: var(--rbs-weight-strong);
   cursor: pointer;
 }

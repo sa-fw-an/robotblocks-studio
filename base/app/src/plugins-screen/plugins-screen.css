@@ -18,28 +18,9 @@
   font-weight: var(--rbs-weight-strong);
 }
 
-/* The chosen card has a blue edge and a tick (09 §5.1). */
+/* A preset card has the welcome's card look and icon tile (look.css); the chosen one also gets a tick (09 §5.1). */
 .rbs-preset-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  min-height: var(--rbs-touch);
-  padding: 0.75rem 0.875rem;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-panel);
   cursor: pointer;
-}
-
-/* The same icon tile as the welcome's cards (09 §11.4). */
-.rbs-preset-icon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: var(--rbs-radius-control);
-  background: var(--rbs-surface-selected);
-  color: var(--ui-accent);
 }
 
 .rbs-preset-card-words {
@@ -58,13 +39,6 @@
 .rbs-preset-card input {
   position: absolute;
   opacity: 0;
-}
-
-/* The chosen card keeps its size: an accent edge drawn inside it, on a soft accent tint. */
-.rbs-preset-card:has(input:checked) {
-  border-color: var(--ui-accent);
-  background: var(--rbs-surface-selected);
-  box-shadow: inset 0 0 0 1px var(--ui-accent);
 }
 
 .rbs-preset-card:has(input:checked) .rbs-preset-icon {
@@ -100,19 +74,6 @@
   flex: 1;
   min-height: var(--rbs-touch);
   padding: 0 0.75rem;
-  border: 1px solid var(--rbs-border-strong);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-}
-
-.rbs-plugin-tools button,
-.rbs-question-buttons button {
-  min-height: var(--rbs-touch);
-  padding: 0 1rem;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
-  cursor: pointer;
 }
 
 .rbs-plugin-list {
