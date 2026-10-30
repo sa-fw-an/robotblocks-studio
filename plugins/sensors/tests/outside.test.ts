@@ -36,7 +36,7 @@ test('a click on a turtle starts the click trigger with its start block’s name
 
   expect(world.triggered).toEqual([
     { name: 'sensors.stageClicked', data: {} },
-    { name: 'sensors.turtleClicked', data: { turtle: 'drum' } },
+    { name: 'sensors.turtleClicked', data: { turtle: 'drum' }, home: 's1' },
   ]);
 });
 
@@ -58,6 +58,15 @@ test('with ensemble on, a clicked turtle goes by its ensemble name, like "Yertle
   expect(matches(whenTurtleClickedBlock, { turtle: 'Yertle 2' }, { turtle: 'Yertle 2' })).toBe(
     true,
   );
+});
+
+test('a turtle event runs its stack as the turtle under the pointer', async () => {
+  const world = await startSensors(NAMED_START);
+
+  world.stage.fire({ kind: 'click', at: AT, sprite: 'turtle.s1' });
+
+  const clicked = world.triggered.find((trigger) => trigger.name === 'sensors.turtleClicked');
+  expect(clicked?.home).toBe('s1');
 });
 
 test('the pointer entering, leaving, pressing and letting go of a turtle start their triggers', async () => {

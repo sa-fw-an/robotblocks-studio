@@ -40,7 +40,7 @@ function runToEnd(state: EngineState, options: HeadlessOptions): EndReason {
     if (input !== undefined && (thread === undefined || input.at <= thread.time)) {
       inputs.shift();
       state.currentTime = input.at;
-      startTriggeredStacksFromOutside(state, input.trigger, input.data, input.at);
+      startTriggeredStacksFromOutside(state, input.trigger, input.data, { time: input.at });
       continue;
     }
     if (thread === undefined) return 'finished';

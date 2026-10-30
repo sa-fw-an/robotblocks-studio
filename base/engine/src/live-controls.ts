@@ -136,10 +136,10 @@ export function triggerFromOutside(
   live: LiveRun,
   name: string,
   data: PlainValue,
-  options: { at?: number } = {},
+  options: { at?: number; home?: BlockId } = {},
 ): void {
   if (live.status === 'stopped') return;
   const time =
     options.at === undefined ? horizonRunTime(live) : Math.max(options.at, runTimeNow(live));
-  startTriggeredStacksFromOutside(live.state, name, data, time);
+  startTriggeredStacksFromOutside(live.state, name, data, { time, home: options.home });
 }

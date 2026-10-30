@@ -73,6 +73,16 @@ test('avatar dresses this thread’s turtle in the picture, size steps wide', as
   ]);
 });
 
+test('avatar dresses the home stack’s turtle when the thread runs another stack, like a click’s', async () => {
+  const world = await preparedMedia();
+  const picture = pictureOf(world);
+  const ctx = { ...world.ctx, thread: { ...world.ctx.thread, stack: 'e1', home: 's1' } };
+
+  runBlock(costumeBlock, ctx, { size: 55, picture: picture as never });
+
+  expect(world.happened.costumes.map((costume) => costume.id)).toEqual(['turtle.s1']);
+});
+
 test('avatar only dresses the turtle: the turtle plugin puts it on the stage, not avatar', async () => {
   const world = await preparedMedia({ turtle: undefined });
 
@@ -148,6 +158,17 @@ test('erase media takes away the pictures this turtle showed', async () => {
 
   const hidden = world.happened.sprites.filter((shown) => shown.sprite === 'hidden');
   expect(hidden.map((shown) => shown.id)).toEqual(['media.s1.1', 'media.s1.2']);
+});
+
+test('erase media in its main stack takes away pictures its turtle showed from a click’s stack', async () => {
+  const world = await preparedMedia();
+  const clickCtx = { ...world.ctx, thread: { ...world.ctx.thread, stack: 'e1', home: 's1' } };
+  runBlock(showBlock, clickCtx, { size: 80, what: pictureOf(world) as never });
+
+  runBlock(clearMediaBlock, world.ctx);
+
+  const hidden = world.happened.sprites.filter((shown) => shown.sprite === 'hidden');
+  expect(hidden.map((shown) => shown.id)).toEqual(['media.s1.1']);
 });
 
 test('speak reads the text aloud with the browser’s voice when due, and Stop silences it', async () => {
