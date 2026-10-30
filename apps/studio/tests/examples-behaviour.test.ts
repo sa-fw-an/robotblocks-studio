@@ -2,11 +2,9 @@ import { expect, test } from 'vitest';
 import { readExampleFile, readExampleList, runExample } from './example-base';
 import type { ExampleRun } from './example-base';
 
-// Examples that fail a block we do have, because it acts differently from v3's (listed in the change report).
+// Examples with a block that fails in a headless run, and why.
 const KNOWN_GAPS: Record<string, string[]> = {
-  // It plays the drum "box", which v3 swaps for its default drum.
-  'on-beat.json': ['drums.play-drum'],
-  // It needs a key press and a typed answer; a headless run reads key code 0 and the answer 0, which v3 skips.
+  // It needs a key press and a typed answer; a headless run reads key code 0 and the answer 0.
   '5-limit-lattice.json': ['logic.to-letter', 'music.hertz'],
   // It reads a box whose name a click works out, and a headless run has no clicks.
   'rhythm-circle.json': ['logic.get'],
@@ -25,11 +23,16 @@ const NEEDS_SOMEONE = new Set([
   'typing-game.json',
   'virtual-whiteboard.json',
 ]);
-const PLACEHOLDER_PREFIX = 'v3.';
 // The biggest examples, like Animated circles, take about 11 s on a quiet computer and several times that
 // on a busy one, so the first test to run each example gets room to finish.
 const RUN_TIMEOUT = 120_000;
-const NOTE_BLOCKS = ['music.note', 'music.rhythm', 'music.simple-tuplet'];
+// Make block counts too: the demo makes its notes while it runs.
+const NOTE_BLOCKS = [
+  'music.note',
+  'music.rhythm',
+  'music.simple-tuplet',
+  'program-blocks.make-block',
+];
 const DRAWING_BLOCKS = [
   'turtle.forward',
   'turtle.back',
@@ -130,7 +133,7 @@ function topsByName(
 
 // The blocks Play reaches: each start stack, the actions they call, and what their broadcasts start.
 function namesPlayReaches(fileText: string): Set<string> {
-  // A checked boundary: the converter wrote this file in this shape.
+  // A checked boundary: example files are files we write in this shape.
   const blocks = (JSON.parse(fileText) as { blocks: Record<string, ProjectBlock> }).blocks;
   const actionTops = new Map<string, string>();
   for (const [name, ids] of topsByName(blocks, 'logic.action')) actionTops.set(name, ids[0] ?? '');
@@ -151,39 +154,37 @@ function namesPlayReaches(fileText: string): Set<string> {
 }
 
 test.each(examples)(
-  '$title opens with nothing to repair, apart from blocks we lack',
+  '$title opens with nothing to repair',
   { timeout: RUN_TIMEOUT },
   async ({ file }) => {
     const { problems } = await runOnce(file);
 
-    expect(problems.filter((problem) => problem.kind !== 'missingPlugin')).toEqual([]);
+    expect(problems).toEqual([]);
   },
 );
 
 test.each(examples)(
-  '$title fails no block, apart from blocks we lack',
+  '$title fails no block, apart from its known gaps',
   { timeout: RUN_TIMEOUT },
   async ({ file }) => {
     const { failures } = await runOnce(file);
 
     const unexpected = failures.filter(
-      (failure) =>
-        !failure.blockName.startsWith(PLACEHOLDER_PREFIX) &&
-        !(KNOWN_GAPS[file] ?? []).includes(failure.blockName),
+      (failure) => !(KNOWN_GAPS[file] ?? []).includes(failure.blockName),
     );
     expect(unexpected).toEqual([]);
   },
 );
 
 // A known gap stops a thread early, so those examples are left out here.
-const fullyConverted = examples.filter(
+const fullyPlayable = examples.filter(
   (example) =>
     example.unsupported.length === 0 &&
     KNOWN_GAPS[example.file] === undefined &&
     !NEEDS_SOMEONE.has(example.file),
 );
 
-test.each(fullyConverted)('$title plays notes when Play reaches a note', async ({ file }) => {
+test.each(fullyPlayable)('$title plays notes when Play reaches a note', async ({ file }) => {
   const reached = namesPlayReaches(readExampleFile(file));
   const run = await runOnce(file);
 
@@ -191,7 +192,7 @@ test.each(fullyConverted)('$title plays notes when Play reaches a note', async (
 });
 
 // A turtle that lifts its pen may move without drawing, so only a pen that stays down must draw.
-test.each(fullyConverted)(
+test.each(fullyPlayable)(
   '$title draws when Play reaches a move with the pen down',
   async ({ file }) => {
     const reached = namesPlayReaches(readExampleFile(file));

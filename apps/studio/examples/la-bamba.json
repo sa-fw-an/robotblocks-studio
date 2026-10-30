@@ -64,10 +64,8 @@
     "b214": {
       "name": "music.note",
       "slots": { "value": "1/8" },
-      "inside": { "do": "b216" },
-      "next": "b244"
+      "inside": { "do": "b216" }
     },
-    "b244": { "name": "v3.savelilypond", "slots": { "arg1": "La Bamba.ly" } },
     "b334": { "name": "music.tempo-for", "slots": { "bpm": 120 }, "inside": { "do": "b115" } },
     "b0": { "name": "logic.start", "inside": { "do": "b334" }, "collapsed": true },
     "b5": { "name": "music.rhythm", "slots": { "value": "1/4", "count": 1 }, "next": "b8" },
