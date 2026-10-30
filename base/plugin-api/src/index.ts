@@ -56,6 +56,8 @@ export type {
   ProjectSlotValue,
   Stack,
 } from './project';
+export { RunButtons } from './run-buttons';
+export type { RunButtonsProps, RunButtonWords } from './run-buttons';
 export type { RunHooks, RunInfo } from './run-hooks';
 export type { ServiceName, ServicesApi } from './services';
 export type { SettingDefinition, SettingsApi } from './settings';
