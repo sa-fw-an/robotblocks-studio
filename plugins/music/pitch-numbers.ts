@@ -1,6 +1,6 @@
-import { edoPitchAt } from './edo-steps';
+import { edoPitchAt, edoStepsPerOctave } from './edo-steps';
 import type { MusicThreadMemory } from './memory';
-import { pitchFromSemitone } from './pitch-hertz';
+import { pitchFromSemitone, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
 import type { PitchValue } from './pitch-names';
 import { edoStepsOfPitch } from './tuned-hertz';
@@ -20,4 +20,17 @@ export function edoPitchOfNumber(
 ): PitchValue {
   const steps = zeroSteps(thread, tuning, stepsPerOctave) + pitchNumber;
   return edoPitchAt(steps, 'solfege', tuning, stepsPerOctave);
+}
+
+/** A pitch as a pitch number of this thread: semitones above its pitch number 0, or steps in an equal temperament like `equal-19`. */
+export function pitchNumberOf(
+  pitch: PitchValue,
+  thread: MusicThreadMemory,
+  tuning: Tuning,
+): number {
+  const stepsPerOctave = edoStepsPerOctave(tuning.temperament);
+  if (stepsPerOctave === undefined) {
+    return (semitoneOf(pitch, tuning) ?? 0) - thread.pitchNumberZero;
+  }
+  return edoStepsOfPitch(pitch, tuning, stepsPerOctave) - zeroSteps(thread, tuning, stepsPerOctave);
 }
