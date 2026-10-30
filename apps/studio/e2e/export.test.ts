@@ -103,9 +103,10 @@ test('the PNG export includes a staff grid, as the stage shows it', async ({ pag
   const png = await exportAs(page, 'Stage picture (PNG)');
 
   // C4 is at the middle; the treble staff's bottom line, E4, is 25 units up, at pixel row 425.
+  // Sample left of centre: the turtle stands at home, in the middle, from the start.
   const [onLine = 0, betweenLines = 0] = await redAt(page, png.bytes, [
-    [600, 425],
-    [600, 437],
+    [300, 425],
+    [300, 437],
   ]);
   expect(onLine).toBeLessThan(100);
   expect(betweenLines).toBeGreaterThan(200);
