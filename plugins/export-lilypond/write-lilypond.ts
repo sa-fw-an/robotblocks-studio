@@ -16,7 +16,7 @@ const LILYPOND_VERSION = '2.24.0';
 const PLAIN_OCTAVE = 3;
 const SHARPS = ['', 'is', 'isis'];
 const FLATS = ['', 'es', 'eses'];
-// The modes LilyPond knows by name (v3 lilypond.js). Others are written as major or minor.
+// The modes LilyPond knows by name . Others are written as major or minor.
 const LILYPOND_MODES = [
   'major',
   'minor',
@@ -41,7 +41,7 @@ const DIGIT_WORDS = [
   'Nine',
 ];
 
-// Inside a LilyPond string only \ and " are special (v3 lilypond.js escapeLilypondString).
+// Inside a LilyPond string only \ and " are special.
 function lilypondString(text: string): string {
   return `"${text.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
 }
@@ -79,12 +79,12 @@ function meterText(meter: ScoreMeter): string {
   return `\\time ${String(meter.beatsPerBar)}/${String(meter.beatValue.bottom)}`;
 }
 
-// LilyPond only takes a whole number of beats per minute (v3 lilypond.js).
+// LilyPond only takes a whole number of beats per minute.
 function tempoText(tempo: number): string {
   return `\\tempo 4 = ${String(Math.round(tempo))}`;
 }
 
-// A change in the middle of a part is written just before its note, as v3 does; a drum staff has no key.
+// A change in the middle of a part is written just before its note; a drum staff has no key.
 function changeText(change: ScoreChange | undefined, part: ScorePart): string {
   if (change === undefined) return '';
   const words = [
@@ -100,8 +100,8 @@ function changeText(change: ScoreChange | undefined, part: ScorePart): string {
 
 const HAIRPIN_STARTS: Record<HairpinKind, string> = { crescendo: '\\<', decrescendo: '\\>' };
 
-// v3's marks: -> for an accent and \staccato after the note, then ( and \< or \> to start a slur or
-// hairpin; ) and \! end them on the last note (v3 lilypond.js).
+// Marks: -> for an accent and \staccato after the note, then ( and \< or \> to start a slur or
+// hairpin; ) and \! end them on the last note.
 function marksText(marks: NoteMarks | undefined): string {
   if (marks === undefined) return '';
   const words = [
@@ -138,7 +138,7 @@ function partialText(pickup: Fraction): string {
 function partHead(part: ScorePart, tempo: number | undefined): string[] {
   const head = part.clef === 'percussion' ? [] : [`\\clef "${part.clef}"`, keyText(part.key)];
   head.push(meterText(part.meter));
-  // After the meter, as v3 writes it, since LilyPond prefers the meter before a partial.
+  // After the meter, since LilyPond prefers the meter before a partial.
   if (part.pickup !== undefined) head.push(partialText(part.pickup));
   if (tempo !== undefined) head.push(tempoText(tempo));
   return head;
