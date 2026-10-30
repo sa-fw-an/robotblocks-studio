@@ -124,6 +124,11 @@
     "slots": { "name": "name" },
     "help": "Starts every 'when I receive' stack with this name, and waits until they have all finished."
   },
+  "listen": {
+    "label": "on",
+    "slots": { "event": "event", "action": "do" },
+    "help": "From now on, each time this name is broadcast, runs the action as this stack's turtle."
+  },
   "set": {
     "label": "set",
     "slots": { "name": "name", "value": "to" },

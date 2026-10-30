@@ -124,6 +124,11 @@
     "slots": { "name": "nombre" },
     "help": "Inicia cada pila 'al recibir' con este nombre, y espera hasta que todas terminen."
   },
+  "listen": {
+    "label": "cuando",
+    "slots": { "event": "señal", "action": "hacer" },
+    "help": "Desde ahora, cada vez que se anuncia este nombre, ejecuta la acción como la tortuga de esta pila."
+  },
   "set": {
     "label": "poner",
     "slots": { "name": "nombre", "value": "en" },

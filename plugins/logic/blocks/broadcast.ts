@@ -1,5 +1,5 @@
 import { defineBlock } from '@rbs/plugin-api';
-import { BROADCAST_NAME_SLOT, BROADCAST_TRIGGER } from '../broadcasts';
+import { broadcast, BROADCAST_NAME_SLOT } from '../broadcasts';
 
 export default defineBlock({
   name: 'broadcast',
@@ -7,6 +7,6 @@ export default defineBlock({
   shape: 'command',
   slots: { name: BROADCAST_NAME_SLOT },
   run(ctx, { name }) {
-    ctx.trigger(BROADCAST_TRIGGER, { name });
+    broadcast(ctx, name);
   },
 });
