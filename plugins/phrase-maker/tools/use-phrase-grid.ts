@@ -9,7 +9,7 @@ import type { Grid } from '../grid';
 import { playRow, secondsOf } from '../playback';
 import { readSetup } from '../read-setup';
 import { makeSaveStep, placeBeside } from '../write-blocks';
-import type { Selection } from './grid-table';
+import type { Selection } from './grid-columns';
 import { usePreview } from './use-preview';
 
 // Drums are an optional need: the drums plugin is on when its sounds are in the sound service (11 §6.1).

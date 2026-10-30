@@ -12,7 +12,7 @@ import {
 import type { Grid } from '../grid';
 import { rowLabel } from '../export-grid';
 import { fillWords } from './fill-words';
-import type { Selection } from './grid-table';
+import type { Selection } from './grid-columns';
 import { RowEditor } from './row-editor';
 
 type EditBarProps = {
