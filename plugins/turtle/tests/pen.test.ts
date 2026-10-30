@@ -109,7 +109,7 @@ test("write books text at the turtle, facing its heading, in the turtle's font",
   });
 });
 
-test('red, green and blue give each part of the pen colour from 0 to 100, as v3 does', () => {
+test('red, green and blue give each part of the pen colour from 0 to 100', () => {
   const { thread } = startThread();
   // The fake stage's screen colour is red = hue, green = shade, blue = grey, each 0 to 255.
   runBlock(setColor, thread, { color: { hue: 51, shade: 102, grey: 255 } });

@@ -1,12 +1,12 @@
 import type { ColorDefaults } from '@rbs/plugin-api';
 
-// The default colour for each palette, from v3's light theme. Each theme has its own table (04 §9).
+// The default colour for each palette, from the light theme. Each theme has its own table (04 §9).
 export default {
   graphics: '#92A9FF',
   pen: '#92A9FF',
 } satisfies ColorDefaults;
 
-// The turtle picture. The shell takes the colour of its turtle number, like v3; skin stays the same (11 §5.3).
+// The turtle picture. The shell takes the colour of its turtle number; skin stays the same (11 §5.3).
 export const SHELL_COLORS = [
   '#ed001d',
   '#a34600',

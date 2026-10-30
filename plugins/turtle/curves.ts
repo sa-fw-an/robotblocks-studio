@@ -64,7 +64,7 @@ export function bezierMoves(curve: Bezier): Move[] {
   return movesThrough(points, curve.start);
 }
 
-/** The way a bezier curve faces where it ends: from the second control point towards the end, as in v3. */
+/** The way a bezier curve faces where it ends: from the second control point towards the end. */
 export function bezierEndHeading(curve: Bezier): number {
   return toDegrees(Math.atan2(curve.end.x - curve.control2.x, curve.end.y - curve.control2.y));
 }
