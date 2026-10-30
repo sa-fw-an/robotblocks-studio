@@ -58,7 +58,7 @@ test('the live run lists its threads with only the fields plugins show in status
   clock.advance(0.5);
 
   expect(engine.listThreads()).toEqual([
-    { id: 1, name: 'one', stack: 's1', time: 1, fields: { 'counter.count': 2 } },
+    { id: 1, name: 'one', stack: 's1', home: 's1', time: 1, fields: { 'counter.count': 2 } },
   ]);
 });
 

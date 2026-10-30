@@ -6,7 +6,7 @@ import sync from '../blocks/sync';
 import { FakeFailure, makeFakeWorld, runBlock } from './fake-ctx';
 
 function runningThread(id: number, stack: string, time: number) {
-  return { id, name: '', stack, time, fields: {} };
+  return { id, name: '', stack, home: stack, time, fields: {} };
 }
 
 test('new turtle adds a start block with that name in one edit step, and starts it', () => {

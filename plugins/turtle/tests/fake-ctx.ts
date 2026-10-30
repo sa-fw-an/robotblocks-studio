@@ -41,7 +41,7 @@ function notInThisFake(what: string): never {
 
 function firstMemory(definition: PluginMemory, part: 'thread' | 'shared', stack: string) {
   const first = part === 'thread' ? definition.thread : definition.shared;
-  if (typeof first === 'function') return first({ id: 1, name: '', stack });
+  if (typeof first === 'function') return first({ id: 1, name: '', stack, home: stack });
   return structuredClone(first ?? {});
 }
 
@@ -91,7 +91,7 @@ export function makeFakeThread(run: FakeRun, stack = 's1'): FakeThread {
     fail: (code: string) => {
       throw new FakeFailure(code);
     },
-    thread: { id: 1, name: '', stack },
+    thread: { id: 1, name: '', stack, home: stack },
     value: () => notInThisFake('lazy slots'),
     wait: () => notInThisFake('wait'),
     waitUntil: () => notInThisFake('waitUntil'),

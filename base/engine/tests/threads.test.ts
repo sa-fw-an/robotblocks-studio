@@ -68,6 +68,22 @@ test('starting a stack that is running restarts it with a new id', async () => {
   ]);
 });
 
+test('a stack started for another home runs with that home, once for each home', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'a1' } },
+      a1: { name: 'test.startFor', slots: { top: 'h1', home: 'x' }, next: 'a2' },
+      a2: { name: 'test.startFor', slots: { top: 'h1', home: 'y' } },
+      h1: { name: 'test.wait', slots: { seconds: 1 }, next: 'h2' },
+      h2: { name: 'test.sayHome' },
+    },
+    ['s1', 'h1'],
+  );
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+
+  expect(saidWords(result.messages)).toEqual(['x', 'y']);
+});
+
 test("a thread started by a block starts at that block's time and follows the restart rule", async () => {
   const project = makeProject(
     {
