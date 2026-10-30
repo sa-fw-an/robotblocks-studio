@@ -31,10 +31,16 @@ export function solfegePitch(semitone: number, tuning: Tuning): PitchValue {
   return pitchFromSemitone(semitone, 'solfege', tuning);
 }
 
-/** The pitch a pitch number names: semitones from C4, or from the pitch `set-pitch-number-offset` chose. Spelled with flats in a natural key, as in v3. */
+// A key with no sharps or flats, so a pitch number is spelled the same in every key.
+const NATURAL_KEY = { tonic: 'C', mode: 'major' };
+
+/** The pitch a pitch number names: semitones from C4, or from the pitch `set-pitch-number-offset` chose. Spelled with flats in every key, as v3's numberToPitch does. */
 export function pitchOfNumber(ctx: BlockCtx, pitchNumber: number): PitchValue {
   const semitone = ctx.memory(musicMemory).pitchNumberZero + pitchNumber;
-  return pitchFromSemitone(semitone, 'solfege', tuningForBlock(ctx), 'flat');
+  const tuning = tuningForBlock(ctx);
+  // Movable do needs the real key to name the pitch, so there the key still decides.
+  const spelling = tuning.isMovableDo ? tuning : { ...tuning, key: NATURAL_KEY };
+  return pitchFromSemitone(semitone, 'solfege', spelling, 'flat');
 }
 
 /** A pitch slot's value in semitones from C0; hertz go to the nearest semitone. Stops the thread when it isn't a pitch. */
