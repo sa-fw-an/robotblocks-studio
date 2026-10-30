@@ -40,6 +40,9 @@ function replay(picture: StagePicture, booking: Booking): void {
     case 'stage.grid':
       setGrid(picture, GRID_KINDS.find((kind) => kind === booking.data) ?? 'none');
       return;
+    case 'stage.rowGrid':
+      setGrid(picture, booking.data as StageBookings['stage.rowGrid']);
+      return;
     case 'stage.scroll': {
       const by = booking.data as StageBookings['stage.scroll'];
       setMiddle(picture, { x: picture.middle.x + by.x, y: picture.middle.y + by.y });

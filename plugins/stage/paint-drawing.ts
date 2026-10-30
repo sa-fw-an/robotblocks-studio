@@ -32,6 +32,8 @@ export type StageContext = Pick<
   | 'lineJoin'
   | 'globalAlpha'
   | 'font'
+  | 'textAlign'
+  | 'direction'
 >;
 
 /** One canvas to paint on: its context, its size in device pixels, and the stage point in its middle. */
