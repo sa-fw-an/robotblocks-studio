@@ -336,16 +336,14 @@
   }
 }
 
-/* A text box in a dialog box, like the answer to an ask block, is full width. */
+/* A text box in a dialog box, like the answer to an ask block, is full width; its words keep the text colour,
+   not the muted colour of the words around it. The edge comes from look.css. */
 .rbs-dialog-box-body input {
   box-sizing: border-box;
   width: 100%;
   min-height: var(--rbs-touch);
   margin-block-start: 0.5rem;
   padding: 0 0.75rem;
-  border: 1px solid var(--rbs-border-strong);
-  border-radius: var(--rbs-radius-control);
-  background: var(--ui-panel);
   color: var(--ui-text);
 }
 
