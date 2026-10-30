@@ -32,8 +32,8 @@ test('plus joins words when either side is text, as v3 does: "pitch " + 4 is "pi
   expect(runBlock(plus, makeFakeWorld(), { left: 'pitch ', right: 4 })).toBe('pitch 4');
 });
 
-test('plus joins a fraction to a word as the fraction written out', () => {
-  expect(runBlock(plus, makeFakeWorld(), { left: HALF, right: ' note' })).toBe('1/2 note');
+test('plus joins a fraction to a word as its decimal, as v3 does', () => {
+  expect(runBlock(plus, makeFakeWorld(), { left: HALF, right: ' note' })).toBe('0.5 note');
 });
 
 test('minus takes away exactly: 1/2 − 1/3 is 1/6', () => {
