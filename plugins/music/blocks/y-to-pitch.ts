@@ -2,9 +2,8 @@ import { defineBlock } from '@rbs/plugin-api';
 import { C4_SEMITONE, pitchFromSemitone } from '../pitch-hertz';
 import { tuningForBlock } from '../pitch-for-blocks';
 import { LETTERS, readPitchName } from '../pitch-names';
+import { STAFF_STEP_HEIGHT } from '../staff-grid';
 
-// On a staff, each line or space is one letter higher, 12.5 stage units apart, with C4 at y 0, as in v3.
-const STAFF_STEP_HEIGHT = 12.5;
 const OCTAVE_AT_ZERO = 4;
 
 export default defineBlock({

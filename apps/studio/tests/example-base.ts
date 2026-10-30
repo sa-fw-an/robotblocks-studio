@@ -103,7 +103,7 @@ function withFakeStage(stage: FakeStage): CatalogEntry {
       ...(await realStage.load()),
       run: {},
       start(api) {
-        // The stage's own blocks also change the background, the grid and the view; the fake ignores those.
+        // The stage's blocks and music's staffs also change the background, grid and view; the fake ignores those.
         const ignore = () => undefined;
         api.services.provide('stage', {
           ...stage,
@@ -112,6 +112,7 @@ function withFakeStage(stage: FakeStage): CatalogEntry {
           scroll: ignore,
         });
         api.services.provide('stage.sprites', fakeSprites(stage));
+        api.services.provide('stage.grids', { showRowGrid: ignore });
         api.services.provide('stage.pointer', OFF_STAGE_POINTER);
       },
     }),
