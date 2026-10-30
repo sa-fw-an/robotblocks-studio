@@ -99,7 +99,7 @@ export function EditBar(props: EditBarProps): ReactNode {
     kind === 'column' ? columnButtons(props.grid, index) : rowButtons(props.grid, index);
   const title = heading(props, kind, index);
   return (
-    <div className="phrase-maker-bar" role="group" aria-label={title}>
+    <div className="phrase-maker-bar rbs-tool-row rbs-tool-box" role="group" aria-label={title}>
       <span className="phrase-maker-bar-title">{title}</span>
       {kind === 'row' && <PickedRowEditor {...props} index={index} />}
       {buttons.map((button) => (

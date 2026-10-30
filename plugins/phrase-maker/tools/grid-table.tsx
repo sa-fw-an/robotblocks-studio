@@ -173,7 +173,7 @@ function ValueRow(props: GridTableProps): ReactNode {
 /** The grid: a row for each pitch or drum, a column for each note, the lyrics if they are on, and the note values below (v3's matrix). */
 export function GridTable(props: GridTableProps): ReactNode {
   return (
-    <div className="phrase-maker-scroll">
+    <div className="phrase-maker-scroll rbs-tool-box">
       <table className="phrase-maker-grid" role="grid" aria-label={props.words('grid')}>
         <tbody>
           <GridRows {...props} />
