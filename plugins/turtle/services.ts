@@ -11,7 +11,7 @@ export type TurtleFacts = {
 };
 
 // It draws through the calling block's ctx, so a caller of `moveTo` or `setShellHue` needs stage too.
-/** The `turtle` service: other threads' turtles, for ensemble's blocks (11 §5.3, §6.3). */
+/** The `turtle` service: other threads' turtles, for ensemble's blocks, and the turtle's picture (11 §5.3, §6.3). */
 export type TurtleService = {
   /** The facts of this stack's turtle. A turtle that never moved is at home; a finished thread's turtle keeps its last values. */
   read(ctx: BlockCtx, stack: BlockId): TurtleFacts;
@@ -23,4 +23,6 @@ export type TurtleService = {
   moveTo(ctx: BlockCtx, stack: BlockId, x: number, y: number): void;
   /** Gives the picture of the turtle this thread drives the shell colour nearest this hue (0 to 100). */
   setShellHue(ctx: BlockCtx, hue: number): void;
+  /** The picture the stage shows for the turtle with this number, as an image URL, like the tour's turtle slide. */
+  picture(turtleNumber: number): string;
 };
