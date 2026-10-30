@@ -206,21 +206,30 @@ test('interval-number and current-interval measure the first two pitches of the 
   const world = makeFakeWorld({
     mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: 're 4' }])],
   });
-  expect([runBlock(intervalNumber, world), runBlock(currentInterval, world)]).toEqual([0, 'P1']);
+  expect([runBlock(intervalNumber, world), runBlock(currentInterval, world)]).toEqual([
+    0,
+    'Perfect unison',
+  ]);
 
   runBlock(scalarInterval, world, { steps: 2 });
 
-  expect([runBlock(intervalNumber, world), runBlock(currentInterval, world)]).toEqual([3, 'm3']);
+  expect([runBlock(intervalNumber, world), runBlock(currentInterval, world)]).toEqual([
+    3,
+    'Minor third',
+  ]);
 });
 
-test('current-interval says when the second pitch is below the first, as v3 says below', () => {
+test('current-interval says below when the second pitch is below the first, as v3 does', () => {
   const world = makeFakeWorld({
     mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: 'do 4' }])],
   });
 
   runBlock(scalarInterval, world, { steps: -4 });
 
-  expect([runBlock(intervalNumber, world), runBlock(currentInterval, world)]).toEqual([7, 'P5↓']);
+  expect([runBlock(intervalNumber, world), runBlock(currentInterval, world)]).toEqual([
+    7,
+    'Perfect fifth below',
+  ]);
 });
 
 test('measure-semitones and measure-scalar measure from one pitch up to another', () => {
