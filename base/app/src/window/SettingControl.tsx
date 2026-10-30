@@ -64,25 +64,22 @@ function ChoiceButtons({
   );
 }
 
-// The wrapper draws the arrow, since a select can't hold one of its own (settings.css).
 function ChoiceList({ choices, value, label, choiceWords, isDisabled, change }: ChoiceProps) {
   return (
-    <span className="rbs-select">
-      <select
-        aria-label={label}
-        value={typeof value === 'string' ? value : ''}
-        disabled={isDisabled}
-        onChange={(event) => {
-          change(event.target.value);
-        }}
-      >
-        {choices.map((choice) => (
-          <option key={choice} value={choice}>
-            {choiceWords(choice)}
-          </option>
-        ))}
-      </select>
-    </span>
+    <select
+      aria-label={label}
+      value={typeof value === 'string' ? value : ''}
+      disabled={isDisabled}
+      onChange={(event) => {
+        change(event.target.value);
+      }}
+    >
+      {choices.map((choice) => (
+        <option key={choice} value={choice}>
+          {choiceWords(choice)}
+        </option>
+      ))}
+    </select>
   );
 }
 
