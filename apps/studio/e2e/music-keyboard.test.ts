@@ -18,7 +18,7 @@ async function openKeyboardBlock(page: Page): Promise<Locator> {
     mimeType: 'application/json',
     buffer: await readFile(KEYBOARD_DO_TO_SOL),
   });
-  const offer = page.getByRole('alertdialog', { name: /Turn on now\?/ });
+  const offer = page.getByRole('alertdialog', { name: 'Turn on plugins?' });
   await offer.getByRole('button', { name: 'Turn on' }).click();
   await page.getByRole('button', { name: 'OK, close' }).click();
   const keyboardBlock = workspace(page).locator('[data-block="k1"]');

@@ -1,8 +1,8 @@
 import { useId } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
+import { DialogBox } from '@rbs/plugin-api';
 import type { PluginApi, ToolDefinition, ToolWindow, ToolWindowMode } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
-import { QuestionBox } from '../plugins-screen/QuestionBox';
 import { fillWords } from '../window/language-files';
 import type { UserSettings } from '../window/user-settings';
 import { ToolBoundary } from './ToolBoundary';
@@ -62,14 +62,24 @@ function frameStyle(props: ToolFrameProps, frame: Frame): CSSProperties {
 function CloseQuestion({ store, findText, shown }: ToolFrameProps): ReactNode {
   const title = findText(shown.definition.title);
   return (
-    <QuestionBox
-      lines={[fillWords(findText('window.tools.closeQuestion'), { tool: title })]}
-      yesWords={findText('window.tools.closeYes')}
-      noWords={findText('window.tools.closeNo')}
-      answer={(isYes) => {
-        store.answerClose(shown.open.tool, isYes);
+    <DialogBox
+      role="alertdialog"
+      title={title}
+      confirm={{
+        words: findText('window.tools.closeYes'),
+        press: () => {
+          store.answerClose(shown.open.tool, true);
+        },
       }}
-    />
+      cancel={{
+        words: findText('window.tools.closeNo'),
+        press: () => {
+          store.answerClose(shown.open.tool, false);
+        },
+      }}
+    >
+      <p>{fillWords(findText('window.tools.closeQuestion'), { tool: title })}</p>
+    </DialogBox>
   );
 }
 

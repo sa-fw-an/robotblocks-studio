@@ -1,14 +1,8 @@
 import { useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
-import {
-  fillWords,
-  listTitles,
-  OpenReportNotice,
-  QuestionBox,
-  useAnnounceOnce,
-  Welcome,
-} from '@rbs/app';
+import { fillWords, listTitles, OpenReportNotice, useAnnounceOnce, Welcome } from '@rbs/app';
 import type { FindText } from '@rbs/app';
+import { DialogBox } from '@rbs/plugin-api';
 import { UpdatePrompt } from '@rbs/app/storage';
 import { findPluginsToOffer } from '@rbs/kernel';
 import { catalog } from '../catalog';
@@ -33,15 +27,20 @@ function PluginOfferQuestion({ parts, findText }: NoticeProps): ReactNode {
   const state = { catalog: CATALOG_INFOS, on, usedByProject: used, findText };
   const names = listTitles(state, canTurnOn);
   return (
-    <QuestionBox
-      lines={[fillWords(findText('plugins.offer'), { names })]}
-      yesWords={findText('plugins.turnOn')}
-      noWords={findText('plugins.notNow')}
-      answer={(isYes) => {
-        if (isYes) parts.pluginSet.turnOn(canTurnOn);
-        parts.offer.dismiss();
+    <DialogBox
+      role="alertdialog"
+      title={findText('plugins.turnOnTitle')}
+      confirm={{
+        words: findText('plugins.turnOn'),
+        press: () => {
+          parts.pluginSet.turnOn(canTurnOn);
+          parts.offer.dismiss();
+        },
       }}
-    />
+      cancel={{ words: findText('plugins.notNow'), press: parts.offer.dismiss }}
+    >
+      <p>{fillWords(findText('plugins.offer'), { names })}</p>
+    </DialogBox>
   );
 }
 

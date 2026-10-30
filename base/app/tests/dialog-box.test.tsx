@@ -1,0 +1,82 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { DialogBox } from '@rbs/plugin-api';
+import { afterEach, expect, test } from 'vitest';
+
+afterEach(cleanup);
+
+const TITLE = 'Delete project?';
+const WORDS = "This can't be undone.";
+const REPORT_WORDS = 'We fixed 1 problem.';
+
+function showDialog(isDestructive = false) {
+  const pressed: string[] = [];
+  render(
+    <DialogBox
+      role="alertdialog"
+      title={TITLE}
+      confirm={{ words: 'Delete', press: () => pressed.push('confirm') }}
+      cancel={{ words: 'Cancel', press: () => pressed.push('cancel') }}
+      isDestructive={isDestructive}
+    >
+      <p>{WORDS}</p>
+    </DialogBox>,
+  );
+  return pressed;
+}
+
+test('a dialog box is named by its title and described by its words', () => {
+  showDialog();
+
+  expect(
+    screen.getByRole('alertdialog', {
+      name: 'Delete project?',
+      description: "This can't be undone.",
+    }),
+  ).toBeTruthy();
+});
+
+test('a dialog box gives focus to its confirm button', () => {
+  showDialog();
+
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Delete' }));
+});
+
+test('a destructive dialog box gives focus to Cancel', () => {
+  showDialog(true);
+
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Cancel' }));
+});
+
+test('Escape in a dialog box presses Cancel', () => {
+  const pressed = showDialog();
+
+  fireEvent.keyDown(screen.getByRole('alertdialog'), { key: 'Escape' });
+
+  expect(pressed).toEqual(['cancel']);
+});
+
+test('the confirm button presses confirm', () => {
+  const pressed = showDialog();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+
+  expect(pressed).toEqual(['confirm']);
+});
+
+test('Escape in a dialog box with one button presses it', () => {
+  const pressed: string[] = [];
+  render(
+    <DialogBox
+      role="alertdialog"
+      title={TITLE}
+      confirm={{ words: 'OK, close', press: () => pressed.push('confirm') }}
+    >
+      <p>{REPORT_WORDS}</p>
+    </DialogBox>,
+  );
+
+  fireEvent.keyDown(screen.getByRole('alertdialog'), { key: 'Escape' });
+
+  expect(pressed).toEqual(['confirm']);
+});

@@ -202,3 +202,112 @@
   min-height: var(--rbs-touch);
   padding: 0 0.75rem;
 }
+
+/* A dialog box (DialogBox in the Plugin API): a small card in the middle, over a soft dim (09 §10.1).
+   The dim takes no presses, so Stop still works while a question waits (09 §5). */
+.rbs-dialog-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: color-mix(in srgb, var(--ui-text) 18%, transparent);
+  pointer-events: none;
+}
+
+.rbs-dialog.rbs-dialog-box {
+  position: static;
+  width: min(26rem, 100%);
+  max-height: 90dvh;
+  margin: 0;
+  padding: 1.25rem 1.25rem 1rem;
+  pointer-events: auto;
+}
+
+.rbs-dialog-box h2 {
+  margin: 0 0 0.5rem;
+  font-size: var(--rbs-text-lg);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-dialog-box-body {
+  color: var(--ui-muted);
+}
+
+.rbs-dialog-box-body :is(p, ul) {
+  margin: 0 0 0.5rem;
+}
+
+.rbs-dialog-box-body ul {
+  padding-inline-start: 1.25rem;
+}
+
+.rbs-dialog-box-body li + li {
+  margin-block-start: 0.25rem;
+}
+
+.rbs-dialog-box-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--rbs-gap);
+  margin-block-start: 1rem;
+}
+
+.rbs-dialog .rbs-dialog-box-buttons button {
+  margin: 0;
+}
+
+/* The answer the dialog is for stands out in the accent colour; one that can't be undone, in the error colour. */
+.rbs-dialog .rbs-dialog-box-buttons :is(.is-primary, .is-destructive) {
+  border-color: transparent;
+  color: var(--ui-textOnColor);
+}
+
+.rbs-dialog .rbs-dialog-box-buttons .is-primary {
+  background: var(--ui-accent);
+}
+
+.rbs-dialog .rbs-dialog-box-buttons .is-destructive {
+  background: var(--ui-error);
+}
+
+@media (hover: hover) {
+  .rbs-dialog .rbs-dialog-box-buttons :is(.is-primary, .is-destructive):hover {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--ui-text) 12%, var(--ui-accent));
+  }
+
+  .rbs-dialog .rbs-dialog-box-buttons .is-destructive:hover {
+    background: color-mix(in srgb, var(--ui-text) 12%, var(--ui-error));
+  }
+}
+
+/* A text box in a dialog box, like the answer to an ask block, is full width. */
+.rbs-dialog-box-body input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--rbs-touch);
+  margin-block-start: 0.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--rbs-border-strong);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+}
+
+/* On a phone the dialog box is a sheet across the bottom, like the pickers (09 §4). */
+@media (max-width: 599px), (max-height: 499px) {
+  .rbs-dialog-layer {
+    place-items: end stretch;
+    padding: 0;
+  }
+
+  .rbs-dialog.rbs-dialog-box {
+    width: auto;
+    padding-block-end: max(1rem, env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: var(--rbs-radius-panel) var(--rbs-radius-panel) 0 0;
+  }
+}

@@ -38,7 +38,7 @@ function readTrackStates(page: Page): Promise<string[][]> {
 async function openMicAndCamera(page: Page): Promise<void> {
   await openApp(page);
   await openTestProject(page, 'mic-and-camera.json');
-  const offer = page.getByRole('alertdialog', { name: /Turn on now\?/ });
+  const offer = page.getByRole('alertdialog', { name: 'Turn on plugins?' });
   await offer.getByRole('button', { name: 'Turn on' }).click();
   await expect(offer).toHaveCount(0);
 }

@@ -1,11 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
-import { useFocusReturn } from '@rbs/plugin-api';
-import { IconButton } from '@rbs/plugin-api';
+import { DialogBox, IconButton, useFocusReturn } from '@rbs/plugin-api';
 import { PluginList } from './PluginList';
 import { PresetCards } from './PresetCards';
 import type { PresetCard } from './PresetCards';
-import { QuestionBox } from './QuestionBox';
 import { askBeforeTurningOff, askBeforeTurningOn } from './toggle-question';
 import type { PluginState, ToggleQuestion } from './toggle-question';
 import './plugins-screen.css';
@@ -96,6 +94,38 @@ function closeOnEscape(event: KeyboardEvent, close: () => void): void {
   close();
 }
 
+type ToggleDialogProps = {
+  question: ToggleQuestion;
+  findText: PluginsScreenProps['findText'];
+  answer: (isYes: boolean) => void;
+};
+
+function ToggleDialog({ question, findText, answer }: ToggleDialogProps): ReactNode {
+  const turn = question.isTurningOn ? 'turnOn' : 'turnOff';
+  return (
+    <DialogBox
+      role="alertdialog"
+      title={findText(`plugins.${turn}Title`)}
+      confirm={{
+        words: findText(`plugins.${turn}`),
+        press: () => {
+          answer(true);
+        },
+      }}
+      cancel={{
+        words: findText('plugins.cancel'),
+        press: () => {
+          answer(false);
+        },
+      }}
+    >
+      {question.lines.map((line) => (
+        <p key={line}>{line}</p>
+      ))}
+    </DialogBox>
+  );
+}
+
 /** The Plugins and presets screen: preset cards on top, then every plugin with an on/off switch (09 §5.1). */
 export function PluginsScreen(props: PluginsScreenProps): ReactNode {
   const { findText } = props;
@@ -124,12 +154,7 @@ export function PluginsScreen(props: PluginsScreenProps): ReactNode {
       <h3>{findText('plugins.pluginList')}</h3>
       <PluginTools props={props} search={search} setSearch={setSearch} />
       {question !== undefined && (
-        <QuestionBox
-          lines={question.lines}
-          yesWords={findText('plugins.yes')}
-          noWords={findText('plugins.no')}
-          answer={answer}
-        />
+        <ToggleDialog question={question} findText={findText} answer={answer} />
       )}
       <PluginList state={props} chosen={props.chosen} search={search} toggle={toggle} />
     </div>

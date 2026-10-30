@@ -13,7 +13,7 @@ async function openPitchTools(page: Page): Promise<void> {
   await pickPreset(page, 'Music');
   await openTestProject(page, 'pitch-tools.json');
   await page
-    .getByRole('alertdialog', { name: /Turn on now\?/ })
+    .getByRole('alertdialog', { name: 'Turn on plugins?' })
     .getByRole('button', { name: 'Turn on' })
     .click();
   await page.getByRole('button', { name: 'OK, close' }).click();

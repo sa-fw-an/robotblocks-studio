@@ -7,8 +7,8 @@ async function turnOnPlugin(page: Page, name: string): Promise<void> {
   await chooseProjectAction(page, 'Plugins and presets…');
   const screen = page.getByRole('dialog', { name: 'Plugins and presets' });
   await screen.getByRole('switch', { name }).click();
-  const question = screen.getByRole('alertdialog');
-  if ((await question.count()) > 0) await question.getByRole('button', { name: 'Yes' }).click();
+  const question = page.getByRole('alertdialog');
+  if ((await question.count()) > 0) await question.getByRole('button', { name: 'Turn on' }).click();
   await expect(screen.getByRole('switch', { name })).toBeChecked();
   await page.keyboard.press('Escape');
 }

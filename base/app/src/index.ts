@@ -36,7 +36,6 @@ export type { BlockColors, Theme, UiColorName } from './themes/theme';
 export { PluginsScreen } from './plugins-screen/PluginsScreen';
 export type { PluginsScreenProps } from './plugins-screen/PluginsScreen';
 export type { PresetCard } from './plugins-screen/PresetCards';
-export { QuestionBox } from './plugins-screen/QuestionBox';
 export { listTitles } from './plugins-screen/toggle-question';
 export { Welcome } from './plugins-screen/Welcome';
 export { FileChooser } from './pickers/file-chooser';
