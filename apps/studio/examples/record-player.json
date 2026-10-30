@@ -28,8 +28,7 @@
       "slots": { "value": "While recording, move the mouse up or down on the staff." },
       "next": "b122"
     },
-    "b123": { "name": "v3.grid", "slots": { "value": "grand staff" } },
-    "b122": { "name": "v3.print", "slots": { "arg1": { "block": "b123" } }, "next": "b59" },
+    "b122": { "name": "music.show-staff", "slots": { "staff": "grand" }, "next": "b59" },
     "b59": { "name": "logic.do", "slots": { "name": "position needle" }, "next": "b49" },
     "b51": { "name": "logic.get", "slots": { "name": "box1" } },
     "b52": { "name": "turtle.pen-size" },

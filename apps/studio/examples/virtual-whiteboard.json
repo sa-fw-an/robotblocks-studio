@@ -20,8 +20,7 @@
   "stacks": [{ "top": "b0", "x": 257, "y": -289 }],
   "blocks": {
     "b24": { "name": "turtle.pen-up", "next": "b15" },
-    "b16": { "name": "v3.grid", "slots": { "value": "grand staff" } },
-    "b15": { "name": "v3.print", "slots": { "arg1": { "block": "b16" } }, "next": "b27" },
+    "b15": { "name": "music.show-staff", "slots": { "staff": "grand" }, "next": "b27" },
     "b27": { "name": "turtle.set-pen-size", "slots": { "size": 25 }, "next": "b1" },
     "b33": {
       "name": "music.set-pitch-number-offset",
