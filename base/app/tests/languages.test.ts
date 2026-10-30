@@ -1,3 +1,4 @@
+import { ENGINE_FAILURE_CODES } from '@rbs/engine';
 import { expect, test } from 'vitest';
 import { makeFindText } from '../src/index';
 import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
@@ -71,4 +72,15 @@ test('the reversed test language turns round the word order of every file', asyn
 test('the right-to-left test language keeps the English words and lays them out right to left', async () => {
   expect(await wordsOf('en-x-rtl', 'sea.swim.label')).toBe('swim far');
   expect(await wordsOf('en-x-rtl', 'window.direction')).toBe('rtl');
+});
+
+test('every error code the engine can raise has words in English, Spanish and Arabic', async () => {
+  for (const language of ['en', 'es', 'ar']) {
+    const findText = makeFindText(await loadBaseWords(language), {});
+    const missing = ENGINE_FAILURE_CODES.filter(
+      (code) => findText(`editor.errors.${code}`) === `editor.errors.${code}`,
+    );
+
+    expect(missing, language).toEqual([]);
+  }
 });

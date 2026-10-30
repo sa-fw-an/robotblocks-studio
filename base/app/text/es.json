@@ -518,7 +518,12 @@
       "needsText": "Esto necesita texto, pero recibió {value}.",
       "needsYesNo": "Esto necesita sí o no, pero recibió {value}.",
       "runningBlock": "No se puede quitar un bloque que se está ejecutando.",
-      "tooManyEdits": "Este programa se cambió a sí mismo demasiadas veces."
+      "tooManyEdits": "Este programa se cambió a sí mismo demasiadas veces.",
+      "tooSmall": "{value} es demasiado pequeño aquí.",
+      "tooBig": "{value} es demasiado grande aquí.",
+      "needsWhole": "Esto necesita un número entero, pero recibió {value}.",
+      "notAllowed": "{value} no es una de las opciones aquí.",
+      "empty": "Esto no puede quedar vacío."
     },
     "myBlocks": {
       "title": "Mis bloques",

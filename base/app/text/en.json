@@ -446,7 +446,12 @@
       "needsText": "This needs text, but got {value}.",
       "needsYesNo": "This needs yes or no, but got {value}.",
       "runningBlock": "Can't remove a block that is running.",
-      "tooManyEdits": "This program made too many changes to itself."
+      "tooManyEdits": "This program made too many changes to itself.",
+      "tooSmall": "{value} is too small here.",
+      "tooBig": "{value} is too big here.",
+      "needsWhole": "This needs a whole number, but got {value}.",
+      "notAllowed": "{value} is not one of the choices here.",
+      "empty": "This can't be empty."
     },
     "myBlocks": {
       "title": "My Blocks",
