@@ -22,13 +22,12 @@ find the loop block round a note.
 - The window draws again at most once a screen frame, and only after a change.
 - Everything sits at the run time it happened: x is seconds × 100 pixels, so the rows line up
   by themselves. Time flows left to right in every language, as sheet music is written.
-- **Pitch and drum staves** are written by the `score` service's `writeHeard` (the exporters'
-  rules, so both agree): key and time signatures after the clef, tempo marks above the top staff,
-  changes where they happen, rests by value (a whole-bar rest for an empty bar), ties, tuplets.
-  Accidentals count by the bar against the key; eighths and shorter beam by the beat (threes in
-  6/8); stems turn by the note farthest from the middle line, one per chord and beamed group,
-  drum stems up. Heads keep their run time and blocks, so only the spacing is by time, and each
-  is a button carrying its block's id (`data-block`); a faint line shows how long it sounds.
+- **Pitch and drum staves** follow the `score` service's `writeHeard` (the exporters' rules):
+  key, time signature and tempo at the start and where they change, rests (whole-bar ones too),
+  ties, tuplets; accidentals by the bar, beams by the beat, stems by the note farthest from the
+  middle line (drum stems up). Heads keep their run time and block (`data-block`, a button), so
+  only spacing is by time; a faint line shows how long each sounds. The pitch staff is named by
+  its first instrument (`sound.names`), and later ones are written above it ("to Flute").
 - **Piano roll:** one switch turns every pitch staff into a piano roll: one row per key, a
   keyboard on the left with each row named (`C4`, `C♯4`…), each note a bar as long as its sound.
   Each bar sits at the height it really sounds, from the `hz` music sends with each pitch, so a
@@ -112,7 +111,7 @@ The parts, each in its own file:
 - `live-score.ts`: the score model, plain data and plain functions, tested without React;
 - `bars.ts`: which bar each note starts in, from music's meter, and where bar lines go;
 - `heard-notes.ts`, `written-*.ts`, `accidentals.ts`, `beams.ts`, `stem-lines.ts`,
-  `key-signature-signs.ts`: the written notes, and the notation rules the staves draw by;
+  `key-signature-signs.ts`, `instrument-names.ts`: the written notes and notation rules;
 - `score-keeper.ts`: listens to the messages and keeps the score for the window;
 - `read-pitch.ts`, `staff-layout.ts`, `note-heads.ts`, `drum-staff-plan.ts`: pitch names, the
   staves' lines and steps, a note value's head, a drum's step;
@@ -139,7 +138,7 @@ The parts, each in its own file:
 - `score`: the drum places on the drum staff, the same table the sheet music exporters use.
 - `drums` (optional): drums only play with it on.
 - `turtle` (optional): the moves come from `turtle.moved`.
-- `sound` (optional): the score plays back through it; without it, nothing plays.
+- `sound` (optional): playback, and instrument names; without it, nothing plays.
 
 ## Services it gives
 

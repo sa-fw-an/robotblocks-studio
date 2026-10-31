@@ -1,6 +1,7 @@
 import type { BarLine } from '../bars';
 import type { Labels } from '../note-labels';
-import { staffHeight } from '../staff-layout';
+import { staffHeight, staffLines, stepY } from '../staff-layout';
+import { timeX } from '../timeline';
 import type { WrittenStaffPlan } from '../written-staff-plan';
 import { StaffSignatures } from './staff-signatures';
 import { StaffFrame } from './staff-frame';
@@ -14,15 +15,38 @@ type WrittenStaffProps = {
   width: number;
   labels: Labels;
   // Only the thread's top staff shows the tempo.
-  showsTempo: boolean;
+  hasTempo: boolean;
+  // Words above the staff where the instrument changes, like "to Flute".
+  instrumentMarks?: InstrumentMark[];
 };
 
+/** Words above a staff at a run time, like "to Flute". */
+export type InstrumentMark = { at: number; words: string };
+
+// Instrument changes sit above the tempo marks, as scores write them over the staff.
+const INSTRUMENT_ABOVE = 28;
+
+function InstrumentMarks({ marks, plan }: { marks: InstrumentMark[]; plan: WrittenStaffPlan }) {
+  const top = stepY(plan.range, Math.max(...staffLines(plan.clef)));
+  return marks.map((mark) => (
+    <text
+      key={mark.at}
+      className="live-score-instrument"
+      x={timeX(mark.at)}
+      y={top - INSTRUMENT_ABOVE}
+    >
+      {mark.words}
+    </text>
+  ));
+}
+
 /** A thread's pitches or drums as sheet music, spaced by run time: lines and bar lines, signatures, rests, stems and beams, ties, tuplets, and the notes. */
-export function WrittenStaff({ plan, barLines, width, labels, showsTempo }: WrittenStaffProps) {
+export function WrittenStaff(props: WrittenStaffProps) {
+  const { plan, barLines, width, labels, hasTempo, instrumentMarks = [] } = props;
   const { clef, range } = plan;
   const tempoWords = (tempo: number) =>
     labels.words('tempoMark').replace('{bpm}', String(Math.round(tempo)));
-  const signatures = showsTempo ? { clef, range, tempoWords } : { clef, range };
+  const signatures = hasTempo ? { clef, range, tempoWords } : { clef, range };
   return (
     <svg className="live-score-staff" width={width} height={staffHeight(range)}>
       <StaffFrame clef={clef} range={range} barLines={barLines} width={width} />
@@ -30,6 +54,7 @@ export function WrittenStaff({ plan, barLines, width, labels, showsTempo }: Writ
       <WrittenMarks plan={plan} />
       <WrittenStems plan={plan} />
       <WrittenHeads plan={plan} labels={labels} />
+      <InstrumentMarks marks={instrumentMarks} plan={plan} />
     </svg>
   );
 }

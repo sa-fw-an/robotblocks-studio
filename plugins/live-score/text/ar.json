@@ -10,6 +10,7 @@
   "follow": "متابعة",
   "pianoRoll": "لفافة البيانو",
   "tempoMark": "♩ = {bpm}",
+  "instrumentChange": "إلى {instrument}",
   "centsFromKey": "{cents} سنت عن {key}",
   "clefLines": {
     "forward": "للأمام",

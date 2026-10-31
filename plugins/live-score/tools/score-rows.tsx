@@ -5,6 +5,7 @@ import type { HeardScore, ScoreService } from '../../score/services';
 import { barLines } from '../bars';
 import type { BarLine } from '../bars';
 import { heardNotes } from '../heard-notes';
+import { instrumentChanges, instrumentName } from '../instrument-names';
 import type { LiveScore, LiveThread } from '../live-score';
 import { findLoopBrackets } from '../loop-brackets';
 import type { Labels } from '../note-labels';
@@ -21,6 +22,7 @@ import { PianoRoll } from './piano-roll';
 import { TurtleClef, TurtleClefSign } from './turtle-clef';
 import { ClefSign, PercussionSign, StaffRow } from './staff-name';
 import { WrittenStaff } from './written-staff';
+import type { InstrumentMark } from './written-staff';
 
 /** One staff of a thread: its kind, the sign in its name cell, and its drawing along the timeline. */
 type Staff = { kind: string; sign: ReactNode; drawing: ReactNode };
@@ -40,7 +42,12 @@ function threadName(api: PluginApi, thread: LiveThread): string {
   return api.text.find('turtleNumber').replace('{number}', String(thread.id));
 }
 
-function writtenDrawing(parts: StaffParts, plan: WrittenStaffPlan, showsTempo: boolean) {
+function writtenDrawing(
+  parts: StaffParts,
+  plan: WrittenStaffPlan,
+  hasTempo: boolean,
+  instrumentMarks: InstrumentMark[] = [],
+) {
   const { bars, width, labels } = parts;
   return (
     <WrittenStaff
@@ -48,9 +55,21 @@ function writtenDrawing(parts: StaffParts, plan: WrittenStaffPlan, showsTempo: b
       barLines={bars}
       width={width}
       labels={labels}
-      showsTempo={showsTempo}
+      hasTempo={hasTempo}
+      instrumentMarks={instrumentMarks}
     />
   );
+}
+
+// The first instrument names the staff; each later one is written above it, like "to Flute" (11 §6.4).
+function instrumentWords(parts: StaffParts): { first?: string; marks: InstrumentMark[] } {
+  const { api, labels } = parts;
+  const [first, ...later] = instrumentChanges(parts.thread.notes);
+  const marks = later.map(({ at, instrument }) => {
+    const name = instrumentName(api, instrument);
+    return { at, words: labels.words('instrumentChange').replace('{instrument}', name) };
+  });
+  return first === undefined ? { marks } : { first: instrumentName(api, first.instrument), marks };
 }
 
 // One switch turns every pitch staff into a piano roll (11 §6.4).
@@ -59,10 +78,11 @@ function pitchStaff(parts: StaffParts, isPianoRoll: boolean): Staff | undefined 
   if (written.pitch === undefined) return undefined;
   if (!isPianoRoll) {
     const plan = planWrittenStaff(written.pitch, 'pitch', written.tempo);
+    const { first, marks } = instrumentWords(parts);
     return {
       kind: 'pitch',
-      sign: <ClefSign clef={plan.clef} range={plan.range} />,
-      drawing: writtenDrawing(parts, plan, true),
+      sign: <ClefSign clef={plan.clef} range={plan.range} instrument={first} />,
+      drawing: writtenDrawing(parts, plan, true, marks),
     };
   }
   const roll = planPianoRoll(thread.notes);
