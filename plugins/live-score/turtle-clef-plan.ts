@@ -7,8 +7,10 @@ export const CLEF_LINES = ['forward', 'back', 'left', 'right', 'set'] as const;
 /** One move on the turtle clef: its line (0 is the top line), where it is drawn, and whether it is a small grace move. */
 export type PlannedMove = { move: TurtleMoved; line: number; x: number; isGrace: boolean };
 
-// Grace moves sit this far apart, all just before their moment.
-const GRACE_GAP = 12;
+// Each grace move takes this much room either side, all just before their moment. A set move's
+// big head (radius 10, drawn at 0.6) needs more, so two never touch.
+const GRACE_HALF_ROOM = 6;
+const SET_GRACE_HALF_ROOM = 8;
 // A small lead-in after the clef: grace moves at the very start begin here, never under the
 // name column (11 §6.4).
 const LEAD_IN = 12;
@@ -31,21 +33,35 @@ function groupByMoment(moves: readonly TurtleMoved[]): TurtleMoved[][] {
   return groups;
 }
 
-// Where a moment's first grace move goes: far enough before it for the whole group, but never
-// before the lead-in.
-function firstGraceX(group: readonly TurtleMoved[]): number {
-  const at = group[0]?.at ?? 0;
-  return Math.max(timeX(at) - group.length * GRACE_GAP, LEAD_IN);
+function halfRoom(move: TurtleMoved): number {
+  return lineOf(move) === CLEF_LINES.indexOf('set') ? SET_GRACE_HALF_ROOM : GRACE_HALF_ROOM;
+}
+
+// Each grace move sits one half room after the one before ends; the group ends a half room
+// before its moment, but never starts before the lead-in.
+function graceXs(group: readonly TurtleMoved[]): number[] {
+  const offsets: number[] = [];
+  let offset = 0;
+  group.forEach((move, index) => {
+    const before = group[index - 1];
+    if (before !== undefined) offset += halfRoom(before) + halfRoom(move);
+    offsets.push(offset);
+  });
+  const last = group.at(-1);
+  const end = offset + (last === undefined ? 0 : 2 * halfRoom(last));
+  const first = Math.max(timeX(group[0]?.at ?? 0) - end, LEAD_IN);
+  return offsets.map((place) => first + place);
 }
 
 /** Lays out a thread's moves on the turtle clef. A move alone at its moment sits at that moment; several at one moment are grace moves bunched just before it, in the order they ran. */
 export function planTurtleClef(moves: readonly TurtleMoved[]): PlannedMove[] {
   return groupByMoment(moves).flatMap((group) => {
     const isGrace = group.length > 1;
+    const xs = graceXs(group);
     return group.map((move, index) => ({
       move,
       line: lineOf(move),
-      x: isGrace ? firstGraceX(group) + index * GRACE_GAP : timeX(move.at),
+      x: isGrace ? (xs[index] ?? 0) : timeX(move.at),
       isGrace,
     }));
   });
