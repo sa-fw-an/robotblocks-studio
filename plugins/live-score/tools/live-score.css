@@ -118,6 +118,45 @@
   stroke: var(--ui-accent);
 }
 
+/* The turtle clef: stems with arrows, numbers above, and big heads for the set line. */
+.live-score-move-stem,
+.live-score-arrow {
+  fill: none;
+  stroke: var(--ui-text);
+  stroke-width: 1.25;
+}
+
+.live-score-big-head {
+  fill: var(--ui-bg);
+  stroke: var(--ui-text);
+  stroke-width: 1.25;
+}
+
+.live-score-number {
+  font-size: 0.5625rem;
+  fill: var(--ui-text);
+  text-anchor: middle;
+}
+
+.live-score-number.is-inside {
+  font-size: 0.5rem;
+}
+
+.live-score-clef-sign {
+  fill: var(--ui-text);
+  text-anchor: middle;
+}
+
+.live-score-line-name {
+  font-size: 0.5625rem;
+  fill: var(--ui-muted);
+  text-anchor: end;
+}
+
+.live-score-note:focus-visible :is(.live-score-move-stem, .live-score-arrow, .live-score-big-head) {
+  stroke: var(--ui-accent);
+}
+
 /* The piano roll: a soft band behind each black key's row, and muted bars. */
 .live-score-roll-black {
   fill: var(--ui-panel);

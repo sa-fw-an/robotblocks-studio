@@ -9,5 +9,21 @@
   "turtleNumber": "turtle {number}",
   "follow": "Follow",
   "pianoRoll": "Piano roll",
-  "centsFromKey": "{cents} cents from {key}"
+  "centsFromKey": "{cents} cents from {key}",
+  "clefLines": {
+    "forward": "forward",
+    "back": "back",
+    "left": "left",
+    "right": "right",
+    "set": "set"
+  },
+  "moves": {
+    "forward": "forward {amount}",
+    "back": "back {amount}",
+    "left": "left {amount}",
+    "right": "right {amount}",
+    "arc": "arc {angle}, radius {radius}",
+    "setHeading": "set heading {heading}",
+    "setXY": "set x {x}, y {y}"
+  }
 }
