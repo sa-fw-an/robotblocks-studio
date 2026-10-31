@@ -19,7 +19,8 @@ const HEAD_RADIUS = 4;
 const BIG_HEAD_RADIUS = 10;
 const STEM_LENGTH = 14;
 const ARROW_SIZE = 3;
-const ARC_BEND = 8;
+// A turn's stem bends at its top into a short sideways arm, like ↱ for right and ↰ for left.
+const TURN_ARM = 7;
 const NUMBER_GAP = 3;
 // A grace move is drawn smaller, as music draws grace notes.
 const GRACE_SCALE = 0.6;
@@ -53,9 +54,8 @@ const POSE_BELOW_MARGIN = 6;
 const LAST_LINE_Y = CLEF_MARGIN + (CLEF_LINES.length - 1) * CLEF_LINE_GAP;
 const POSE_Y = LAST_LINE_Y + CLEF_MARGIN + POSE_BELOW_MARGIN;
 const CLEF_HEIGHT = LAST_LINE_Y + CLEF_MARGIN + POSE_BAND;
-// Each line's name sits just above it, at the right of the name column.
+// Each line's name sits level with its line, at the right of the name column, just before the staff.
 const NAME_RIGHT_GAP = 6;
-const NAME_ABOVE_LINE = 3;
 // The floor plan sits at the left of the name cell, centred on the middle line. The lines carry
 // into the name cell only after it, so it never covers a line or a line's name (11 §6.4).
 const FLOOR_PLAN_SIZE = 44;
@@ -82,7 +82,8 @@ function ClefLineNames({ words }: { words: (key: string) => string }) {
           <text
             className="live-score-line-name"
             x={NAME_WIDTH - NAME_RIGHT_GAP}
-            y={clefLineY(line) - NAME_ABOVE_LINE}
+            y={clefLineY(line)}
+            dominantBaseline="central"
           >
             {words(`clefLines.${name}`)}
           </text>
@@ -122,18 +123,24 @@ function Arrow({ x, y, line }: { x: number; y: number; line: number }) {
   return <polyline className="live-score-arrow" points={points.join(' ')} />;
 }
 
-// A move's stem with its arrow, and its number above. An arc's stem curves the way it turns.
+// Forward and back go straight up; a turn bends sideways at the top, an arc curves there. The
+// arrows show the turtle's own left and right, so they never mirror in right to left (11 §6.4).
+function stemPath(move: TurtleMoved, armX: number): string {
+  const tipY = String(-STEM_LENGTH);
+  if (move.kind === 'arc') return `M 0 0 Q 0 ${tipY} ${String(armX)} ${tipY}`;
+  return `M 0 0 V ${tipY} H ${String(armX)}`;
+}
+
+// A move's stem with its arrow, and its number above, in the same place for every kind of move.
 function StemMove({ move, line }: { move: TurtleMoved; line: number }) {
   const tipY = -STEM_LENGTH;
-  const bend = move.kind === 'arc' ? (CLEF_LINES[line] === 'left' ? -ARC_BEND : ARC_BEND) : 0;
+  const side = CLEF_LINES[line];
+  const armX = side === 'left' ? -TURN_ARM : side === 'right' ? TURN_ARM : 0;
   const amount = move.kind === 'arc' ? move.angle : move.amount;
   return (
     <>
-      <path
-        className="live-score-move-stem"
-        d={`M 0 0 Q ${String(bend)} ${String(tipY / 2)} 0 ${String(tipY)}`}
-      />
-      <Arrow x={0} y={tipY} line={line} />
+      <path className="live-score-move-stem" d={stemPath(move, armX)} />
+      <Arrow x={armX} y={tipY} line={line} />
       <circle className="live-score-head" r={HEAD_RADIUS} />
       <text className="live-score-number" y={tipY - NUMBER_GAP - ARROW_SIZE}>
         {numberText(amount)}
