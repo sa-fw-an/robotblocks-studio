@@ -92,6 +92,7 @@ export function makeFakeThread(run: FakeRun, stack = 's1'): FakeThread {
       throw new FakeFailure(code);
     },
     thread: { id: 1, name: '', stack, home: stack },
+    block: 'block1',
     value: () => notInThisFake('lazy slots'),
     wait: () => notInThisFake('wait'),
     waitUntil: () => notInThisFake('waitUntil'),

@@ -158,6 +158,7 @@ function makeCtx(world: FakeWorld, shared: Map<PluginMemory, PlainObject>): Bloc
       throw new FakeFailure(code);
     },
     thread: { id: 1, name: 'me', stack: 's1', home: 's1' },
+    block: 'block1',
     program: {
       read: () => world.project,
       apply: (step) => {

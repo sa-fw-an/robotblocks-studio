@@ -50,6 +50,8 @@ export type BlockCtx<Slots extends SlotDefinitions = SlotDefinitions> = {
   random(): number;
   /** This thread's id, name and stack. */
   readonly thread: ThreadInfo;
+  /** The id of the block this run belongs to, so a message can say which block sent it (06 §7.3). */
+  readonly block: BlockId;
   /** A plugin's thread memory for this thread. Pass that plugin's memory.ts: only its own code holds it. */
   memory<Thread extends PlainObject>(definition: PluginMemory<Thread>): Thread;
   /** Another running thread's memory of a plugin, or undefined once that thread has ended. For services that report on other threads, like ensemble's (11 §6.3). */

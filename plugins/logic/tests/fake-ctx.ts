@@ -177,6 +177,7 @@ function otherParts(record: FakeRecord, setup: FakeSetup) {
     now: () => record.now,
     random: () => randomNumbers.shift() ?? 0,
     thread: THREAD,
+    block: 'block1',
     setting: () => notInThisFake('settings'),
     service: () => notInThisFake('services'),
     sendFrom: (_api: unknown, name: string, data: PlainValue) => {
