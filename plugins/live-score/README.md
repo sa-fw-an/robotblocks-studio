@@ -76,6 +76,12 @@ project.
     (`steps` for forward and back, `degrees` for left, right and set heading, `angle` and
     `radius` for an arc, `x` and `y` for set x/y). Enter writes the changed numbers, Escape or
     clicking away closes it, and focus goes back to the move. Only numbers typed in can change.
+  - Click an empty spot in a thread's piano roll (or Insert on a picked roll bar, for just after
+    it): a new `music.note` with a 1/4 value holding a `music.pitch` of that row (a letter, with
+    a sharp for a black key), linked as the `next` of the note block that played just before
+    that spot, or at the end of the thread's stack (from `run.threadStarted`'s `stack`) when
+    none did. Only when that note block played exactly once; otherwise the score says why. The
+    new note shows at the next Play.
 - **Bar lines** come from music's meter: one goes before each note that starts a new bar, with
   the bar's number. A new meter starts a new bar at the thread's next note. A pickup is not
   counted.
@@ -101,6 +107,7 @@ The parts, each in its own file:
 - `note-value-snap.ts`, `edit-length.ts`: changing a note's value;
 - `edit-drum.ts`: moving a drum to another drum's line;
 - `edit-move.ts`: writing a turtle move's numbers;
+- `add-note.ts`: adding a note from the piano roll;
 - `tools/`: the window's view; `tools/note-edits.ts` turns a drag or a key into an edit.
 
 ## Needs

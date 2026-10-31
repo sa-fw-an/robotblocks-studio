@@ -60,6 +60,7 @@ function RollBarShape({
       data-block={bar.block}
       data-note={bar.note.block}
       data-edit="roll-pitch"
+      data-key={bar.nearestKey}
       data-x={timeX(start)}
       aria-label={pitchLabel(labels, bar.text, bar.note)}
     >
@@ -70,17 +71,24 @@ function RollBarShape({
 }
 
 type PianoRollProps = {
+  thread: number;
   roll: PianoRollPlan;
   barLines: BarLine[];
   width: number;
   labels: Labels;
 };
 
-/** A thread's pitches as a piano roll: one row per key, each note a bar as long as its sound. */
-export function PianoRoll({ roll, barLines, width, labels }: PianoRollProps) {
+/** A thread's pitches as a piano roll: one row per key, each note a bar as long as its sound. It carries its thread and top key, so a click on an empty spot can add a note there (11 §6.4). */
+export function PianoRoll({ thread, roll, barLines, width, labels }: PianoRollProps) {
   const height = rollHeight(roll);
   return (
-    <svg className="live-score-staff" width={width} height={height}>
+    <svg
+      className="live-score-staff live-score-roll"
+      width={width}
+      height={height}
+      data-roll-thread={thread}
+      data-roll-top={roll.top}
+    >
       {rollKeys(roll)
         .filter(isBlackKey)
         .map((key) => (

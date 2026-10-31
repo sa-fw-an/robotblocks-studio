@@ -37,7 +37,7 @@ function threadName(api: PluginApi, thread: LiveThread): string {
 
 // One switch turns every pitch staff into a piano roll (11 §6.4).
 function pitchStaff(parts: StaffParts, plan: PitchStaffPlan, isPianoRoll: boolean): Staff {
-  const { api, bars, width, labels } = parts;
+  const { api, thread, bars, width, labels } = parts;
   if (!isPianoRoll) {
     return {
       kind: 'pitch',
@@ -49,7 +49,9 @@ function pitchStaff(parts: StaffParts, plan: PitchStaffPlan, isPianoRoll: boolea
   return {
     kind: 'roll',
     sign: <PianoKeys api={api} roll={roll} />,
-    drawing: <PianoRoll roll={roll} barLines={bars} width={width} labels={labels} />,
+    drawing: (
+      <PianoRoll thread={thread.id} roll={roll} barLines={bars} width={width} labels={labels} />
+    ),
   };
 }
 

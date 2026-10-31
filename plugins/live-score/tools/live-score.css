@@ -171,6 +171,11 @@
   stroke: var(--ui-accent);
 }
 
+/* A click on an empty spot of the piano roll adds a note there. */
+.live-score-roll {
+  cursor: cell;
+}
+
 /* The piano roll: a soft band behind each black key's row, and muted bars. */
 .live-score-roll-black {
   fill: var(--ui-panel);

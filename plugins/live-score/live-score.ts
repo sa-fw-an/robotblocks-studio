@@ -1,7 +1,13 @@
 import type { BlockId, Fraction, SentMessage } from '@rbs/plugin-api';
 import { barAt, changeMeter, FIRST_BAR_COUNT } from './bars';
 import type { BarCount } from './bars';
-import { readMeterChanged, readNotePlayed, readThreadName, readTurtleMoved } from './read-messages';
+import {
+  readMeterChanged,
+  readNotePlayed,
+  readThreadName,
+  readThreadStack,
+  readTurtleMoved,
+} from './read-messages';
 import type { NotePlayed, TurtleMoved } from './read-messages';
 
 /** One note a thread played, with the bar it starts in, counted from 1. */
@@ -13,6 +19,8 @@ export type LiveThread = {
   id: number;
   // The name of its Start block; empty when it has none.
   name: string;
+  // The top block of its stack, where a note added after no other note goes; empty when not known.
+  stack: string;
   notes: LiveNote[];
   moves: TurtleMoved[];
   bars: BarCount;
@@ -45,7 +53,7 @@ function startRunIfOver(score: LiveScore): void {
 }
 
 function makeThread(id: number, name: string): LiveThread {
-  return { id, name, notes: [], moves: [], bars: FIRST_BAR_COUNT };
+  return { id, name, stack: '', notes: [], moves: [], bars: FIRST_BAR_COUNT };
 }
 
 // A message about a thread not heard starting yet still shows, under no name.
@@ -83,7 +91,9 @@ function hearMove(score: LiveScore, message: SentMessage): void {
 function hearThreadStart(score: LiveScore, message: SentMessage): void {
   startRunIfOver(score);
   score.startedCount += 1;
-  threadOf(score, score.startedCount).name = readThreadName(message.data);
+  const thread = threadOf(score, score.startedCount);
+  thread.name = readThreadName(message.data);
+  thread.stack = readThreadStack(message.data);
 }
 
 // Stop leaves the score on screen until the next Play (11 §6.4).

@@ -13,6 +13,11 @@ export function timeX(seconds: number): number {
   return START_PIXELS + seconds * PIXELS_PER_SECOND;
 }
 
+/** The run time drawn at this many pixels from the timeline's start: the other way round from `timeX`. */
+export function timeAt(x: number): number {
+  return (x - START_PIXELS) / PIXELS_PER_SECOND;
+}
+
 // The run time the last note ends or the last move happens, in seconds.
 function lastTime(score: LiveScore): number {
   let last = 0;
