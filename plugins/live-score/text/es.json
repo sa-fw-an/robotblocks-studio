@@ -48,6 +48,7 @@
     "onlyInBlocks": "Esto solo se puede cambiar en los bloques."
   },
   "steps": {
-    "pitch": "Cambiar una altura en la Partitura en vivo"
+    "pitch": "Cambiar una altura en la Partitura en vivo",
+    "length": "Cambiar la duración de una nota en la Partitura en vivo"
   }
 }

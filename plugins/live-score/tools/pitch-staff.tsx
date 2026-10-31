@@ -31,6 +31,7 @@ function PitchHead({ chord, range, clef, labels, pitch }: ChordProps & { pitch: 
       role="button"
       className="live-score-note"
       data-block={pitch.block}
+      data-note={chord.note.block}
       data-edit="pitch"
       data-x={x}
       aria-label={pitchLabel(labels, pitch.text, chord.note)}
