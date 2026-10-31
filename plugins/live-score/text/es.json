@@ -8,6 +8,7 @@
   "empty": "Pulsa Reproducir para ver la partitura aquí.",
   "turtleNumber": "tortuga {number}",
   "follow": "Seguir",
+  "playBar": "Reproducir compás {bar}",
   "view": "Vista",
   "staff": "Pentagrama",
   "pianoRoll": "Rollo de piano",

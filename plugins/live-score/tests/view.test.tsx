@@ -66,12 +66,13 @@ test('notes from below and above middle C share a grand staff with both clefs', 
   expect(document.querySelector('.live-score-clef')?.textContent).toBe('𝄞𝄢');
 });
 
-test('a bar line with its number goes before the note that starts bar 2', async () => {
+test('a bar line with its number goes before the note that starts bar 2; bar 1 has only its number', async () => {
   const liveScore = await showLiveScore();
 
   await liveScore.send(notePlayed(), notePlayed({ start: 2, wholeNotesPlayed: '1' }));
 
-  expect(document.querySelector('.live-score-bar')?.textContent).toBe('2');
+  expect(document.querySelector('[data-bar="2"] text')?.textContent).toBe('2');
+  expect(document.querySelectorAll('.live-score-bar line')).toHaveLength(1);
 });
 
 test('drums get their own staff under the pitch staff, each drum a button carrying its block', async () => {
@@ -112,7 +113,9 @@ test('the score is one Tab stop, and each note reads out what it is and where', 
 
   const stops = document.querySelectorAll('.live-score-note[tabindex="0"]');
   expect(stops).toHaveLength(1);
-  expect(stops[0]?.getAttribute('aria-label')).toBe('C 4, quarter note, bar 1, turtle 1');
+  expect(stops[0]?.getAttribute('aria-label')).toBe('Play bar 1');
+  const note = document.querySelector('[data-block="p1"]');
+  expect(note?.getAttribute('aria-label')).toBe('C 4, quarter note, bar 1, turtle 1');
 });
 
 test('Right moves to the next note in time, and Down to the staff below', async () => {

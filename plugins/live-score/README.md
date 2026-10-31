@@ -91,17 +91,17 @@ find the loop block round a note.
     new note shows at the next Play.
 - **Playback,** only while stopped, quietly, through `sound`: resting the pointer 250 ms on a
   note, or P on it, plays it once (at most 0.4 s): its pitches at music's `hz` on its own
-  instrument, or on the drum staff its drums. Clicking a bar's number replays that bar of that
-  thread at its own timing, booked on the sound clock (the first bar has no number).
+  instrument, or on the drum staff its drums. A bar's number (Enter, Space or a click) replays
+  that bar of that thread at its own timing, booked on the sound clock.
 - **Loop brackets:** logic's loops send `logic.passStarted` as each pass begins. Each run of a
   loop (its passes from 1 on) gets a thin bracket above the thread's staves, marked "×4", with a
   light divider where each later pass starts. It spans the notes and moves after the run's first
   pass, until that loop's next run, whose block sits in the loop's mouth (walking up the project's
   links). Nested loops stack, the outer one higher. A bracket is a button in the keyboard order:
   a click or Enter shows its loop block.
-- **Bar lines** come from music's meter: one goes before each note that starts a new bar, with
-  the bar's number. A new meter starts a new bar at the thread's next note. A pickup is not
-  counted.
+- **Bar lines** come from music's meter: one goes before each note that starts a new bar. Every
+  bar, the first too, has its number: a button in the keyboard order, its tooltip "Play bar 3".
+  A new meter starts a new bar at the thread's next note. A pickup is not counted.
 - **Playhead:** a thin line at the run time sounding now, from the audio clock, moved on every
   screen frame while the program runs. The view follows it until you scroll sideways; **Follow**
   brings it back.

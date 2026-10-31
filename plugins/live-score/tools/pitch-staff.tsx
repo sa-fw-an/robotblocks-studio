@@ -102,7 +102,7 @@ export function PitchStaff(props: {
   const { range, clef } = plan;
   return (
     <svg className="live-score-staff" width={width} height={staffHeight(range)}>
-      <StaffFrame clef={clef} range={range} barLines={barLines} width={width} />
+      <StaffFrame clef={clef} range={range} barLines={barLines} width={width} labels={labels} />
       {plan.chords.map((chord, index): ReactNode => (
         <g key={index}>
           {chord.pitches.map(({ step }) => (

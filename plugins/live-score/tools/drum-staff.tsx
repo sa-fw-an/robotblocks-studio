@@ -68,7 +68,13 @@ export function DrumStaff(props: {
   const { plan, barLines, width, labels } = props;
   return (
     <svg className="live-score-staff" width={width} height={staffHeight(plan.range)}>
-      <StaffFrame clef="treble" range={plan.range} barLines={barLines} width={width} />
+      <StaffFrame
+        clef="treble"
+        range={plan.range}
+        barLines={barLines}
+        width={width}
+        labels={labels}
+      />
       {plan.drums.map((drum, index) => (
         <DrumNote key={index} drum={drum} range={plan.range} labels={labels} />
       ))}
