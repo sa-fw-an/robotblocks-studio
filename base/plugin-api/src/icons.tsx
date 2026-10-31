@@ -21,7 +21,7 @@ const ICON_PATHS = {
   palettes: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   // The palette bar's own buttons: float it as a card, put it back in its side bar, open or close every row.
   popOut: 'M14 4h6v6M20 4l-8 8M18 14v6H4V6h6',
-  dockIn: 'M4 5h16v14H4zM9 5v14M16 9.5 13.5 12l2.5 2.5',
+  dockIn: 'M4 4v16M20 12H9M13 8l-4 4 4 4',
   expandAll: 'M7 9l5-5 5 5M7 15l5 5 5-5',
   collapseAll: 'M7 4l5 5 5-5M7 20l5-5 5 5',
   search: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20 20',
