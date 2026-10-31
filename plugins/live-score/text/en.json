@@ -51,6 +51,15 @@
   "steps": {
     "pitch": "Change a pitch on the Live score",
     "length": "Change a note's length on the Live score",
-    "drum": "Change a drum on the Live score"
+    "drum": "Change a drum on the Live score",
+    "move": "Change a turtle move on the Live score"
+  },
+  "slots": {
+    "steps": "steps",
+    "degrees": "degrees",
+    "angle": "angle",
+    "radius": "radius",
+    "x": "x",
+    "y": "y"
   }
 }
