@@ -2,7 +2,8 @@ import { useLayoutEffect, useRef } from 'react';
 import type { FocusEvent, KeyboardEvent, RefObject } from 'react';
 import { noteAfterKey } from '../note-keys';
 
-const NOTE = '.live-score-note';
+/** Every note, drum and move of the score: a button carrying its block's id in `data-block`. */
+export const NOTE = '.live-score-note';
 const STAFF = '[data-staff]';
 
 // Where a note is drawn along the timeline, which each note carries in `data-x`.

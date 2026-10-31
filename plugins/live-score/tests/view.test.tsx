@@ -184,3 +184,16 @@ test('scrolling away stops following the playhead, and Follow brings it back', a
   fireEvent.click(follow);
   expect(follow.getAttribute('aria-pressed')).toBe('true');
 });
+
+test('clicking a note, or Enter on it, shows the block that played it', async () => {
+  const shown: string[] = [];
+  const liveScore = await showLiveScore((base) => {
+    base.showBlock = (id) => shown.push(id);
+  });
+  await liveScore.send(notePlayed({ drums: ['drums.snare'], drumBlocks: ['d1'] }));
+
+  fireEvent.click(document.querySelector('[data-block="p1"]') ?? document.body);
+  fireEvent.keyDown(document.querySelector('[data-block="d1"]') ?? document.body, { key: 'Enter' });
+
+  expect(shown).toEqual(['p1', 'd1']);
+});
