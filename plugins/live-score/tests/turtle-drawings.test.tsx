@@ -67,6 +67,20 @@ test('the floor plan in the name cell shows the whole path, pen-up moves dotted'
   expect(lines[1]?.getAttribute('class')).toContain('is-pen-up');
 });
 
+test("the floor plan sits left of the turtle clef's lines in the name cell, never over them", async () => {
+  const liveScore = await showLiveScore();
+
+  await liveScore.send(moved(0, {}));
+
+  const plan = document.querySelector<HTMLElement>('.live-score-floor-plan');
+  const planRight =
+    parseFloat(plan?.style.left ?? '') +
+    Number(plan?.querySelector('svg')?.getAttribute('width') ?? NaN);
+  const nameLines = [...document.querySelectorAll('[data-staff="turtle"] .live-score-clef line')];
+  expect(nameLines).toHaveLength(5);
+  expect(nameLines.every((line) => Number(line.getAttribute('x1')) > planRight)).toBe(true);
+});
+
 test("the path strip sits above the turtle clef, one square per bar, its bar's lines in the accent", async () => {
   const liveScore = await showLiveScore();
   const notePlayed = (start: number, wholeNotesPlayed: string): SentMessage => ({
