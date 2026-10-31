@@ -81,9 +81,14 @@ export function trueSemitones(pitch: StaffPitch): number {
   return keySemitones + pitch.cents / CENTS_PER_SEMITONE;
 }
 
+/** How high a pitch of this many hertz sounds, in semitones above C0, against A4 at 440 Hz. */
+export function hertzToSemitones(hertz: number): number {
+  return A4_SEMITONES_ABOVE_C0 + SEMITONES_PER_OCTAVE * Math.log2(hertz / A4_HERTZ);
+}
+
 // A pitch in hertz is written as the nearest equal-tempered key, spelled with sharps.
 function readHertz(hertz: number): StaffPitch {
-  const semitones = A4_SEMITONES_ABOVE_C0 + SEMITONES_PER_OCTAVE * Math.log2(hertz / A4_HERTZ);
+  const semitones = hertzToSemitones(hertz);
   const nearest = Math.round(semitones);
   const cents = Math.round((semitones - nearest) * CENTS_PER_SEMITONE);
   return { ...spellKey(nearest), cents };

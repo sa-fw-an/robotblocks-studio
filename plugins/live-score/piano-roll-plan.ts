@@ -1,6 +1,6 @@
 import type { LiveNote } from './live-score';
 import type { PitchStaffPlan } from './pitch-staff-plan';
-import { spellKey, trueSemitones } from './read-pitch';
+import { hertzToSemitones, spellKey, trueSemitones } from './read-pitch';
 
 /** One pitch as a piano-roll bar: how high it really sounds in semitones above C0, and how many cents it is from the nearest key. */
 export type RollBar = {
@@ -23,11 +23,11 @@ const CENTS_PER_SEMITONE = 100;
 // A key above and below the highest and lowest pitch, so no bar sits on the edge.
 const MARGIN_KEYS = 1;
 
-/** Lays out the pitches of a thread's pitch staff as piano-roll bars, each at its true height. */
+/** Lays out the pitches of a thread's pitch staff as piano-roll bars, each at its true height: from the hertz it sounds at, or else from its name. */
 export function planPianoRoll(staff: PitchStaffPlan): PianoRollPlan {
   const bars = staff.chords.flatMap(({ note, pitches }) =>
-    pitches.map(({ text, block, pitch }): RollBar => {
-      const semitones = trueSemitones(pitch);
+    pitches.map(({ text, block, hz, pitch }): RollBar => {
+      const semitones = hz === undefined ? trueSemitones(pitch) : hertzToSemitones(hz);
       const nearestKey = Math.round(semitones);
       const centsFromKey = Math.round((semitones - nearestKey) * CENTS_PER_SEMITONE);
       return { note, text, block, semitones, nearestKey, centsFromKey };

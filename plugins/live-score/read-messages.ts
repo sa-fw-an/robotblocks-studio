@@ -1,8 +1,8 @@
 import { isPlainObject, multiplyFractions, makeFraction, readFraction } from '@rbs/plugin-api';
 import type { Fraction, PlainObject, PlainValue, SentMessage } from '@rbs/plugin-api';
 
-/** One pitch of a played note, as music named it, like `fa♯ 4`, and the block that gave it. */
-type LivePitch = { text: string; block: string };
+/** One pitch of a played note, as music named it, like `fa♯ 4`, the block that gave it, and how high it really sounds in hertz, when music said. */
+type LivePitch = { text: string; block: string; hz?: number };
 
 /** One drum of a played note, by its instrument's full name, like `drums.snare`, and the block that gave it. */
 type LiveDrum = { instrument: string; block: string };
@@ -63,17 +63,25 @@ function textListIn(data: PlainObject, field: string): string[] {
   return value.filter((item) => typeof item === 'string');
 }
 
+function numberListIn(data: PlainObject, field: string): number[] {
+  const value = data[field];
+  if (!Array.isArray(value)) return [];
+  return value.filter((item) => typeof item === 'number');
+}
+
 function fractionIn(data: PlainObject, field: string): Fraction | undefined {
   const text = data[field];
   return typeof text === 'string' ? readFraction(text) : undefined;
 }
 
-// Each pitch pairs with the block at its place in `pitchBlocks`, and each drum in `drumBlocks` (11 §6.4).
+// Each pitch pairs with the block and hertz at its place in `pitchBlocks` and `hz`, and each drum in `drumBlocks` (11 §6.4).
 function readPitches(data: PlainObject, noteBlock: string): LivePitch[] {
   const blocks = textListIn(data, 'pitchBlocks');
+  const hertz = numberListIn(data, 'hz');
   return textListIn(data, 'pitches').map((text, index) => ({
     text,
     block: blocks[index] ?? noteBlock,
+    hz: hertz[index],
   }));
 }
 

@@ -29,10 +29,11 @@ project.
   it sounds. Each pitch is a button carrying its pitch block's id (`data-block`).
 - **Piano roll:** one switch turns every pitch staff into a piano roll: one row per key, a
   keyboard on the left with each row named (`C4`, `C♯4`…), each note a bar as long as its sound.
-  A pitch with cents sits at its true height between two rows, and its tooltip says how many
-  cents it is from the nearest key. The keys sounding now show in the theme's accent, never
-  black. A pitch named in another temperament without cents sits on its name's equal-tempered
-  row, since `music.notePlayed` carries names, not hertz.
+  Each bar sits at the height it really sounds, from the `hz` music sends with each pitch, so a
+  pitch between two keys (another temperament, or cents) sits between their rows, and its
+  tooltip says how many cents it is from the nearest key. A pitch with no hertz, like one just
+  changed on the score, sits by its name. The keys sounding now show in the theme's accent,
+  never black.
 - **Drum staff:** a percussion staff under the pitch staff, each drum on the line or space the
   `score` service's `placeDrum` gives, the same table the sheet music exporters use. Cymbals
   and hi-hats have an × head, the splash a diamond, the rest a round head. Each drum is a button
