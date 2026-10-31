@@ -9,5 +9,21 @@
   "turtleNumber": "tortuga {number}",
   "follow": "Seguir",
   "pianoRoll": "Rollo de piano",
-  "centsFromKey": "{cents} cents de {key}"
+  "centsFromKey": "{cents} cents de {key}",
+  "clefLines": {
+    "forward": "adelante",
+    "back": "atrás",
+    "left": "izquierda",
+    "right": "derecha",
+    "set": "fijar"
+  },
+  "moves": {
+    "forward": "adelante {amount}",
+    "back": "atrás {amount}",
+    "left": "izquierda {amount}",
+    "right": "derecha {amount}",
+    "arc": "arco {angle}, radio {radius}",
+    "setHeading": "fijar rumbo {heading}",
+    "setXY": "fijar x {x}, y {y}"
+  }
 }

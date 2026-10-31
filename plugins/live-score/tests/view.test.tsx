@@ -84,6 +84,27 @@ test('drums get their own staff under the pitch staff, each drum a button carryi
   expect(document.querySelector('[data-block="d1"]')?.getAttribute('role')).toBe('button');
 });
 
+test('turtle moves show on a turtle clef, each a button carrying its block, saying what it did', async () => {
+  const liveScore = await showLiveScore();
+
+  await liveScore.send(
+    {
+      name: 'turtle.moved',
+      data: { thread: 1, block: 't1', kind: 'forward', amount: 100 },
+      runTime: 0,
+    },
+    {
+      name: 'turtle.moved',
+      data: { thread: 1, block: 't2', kind: 'setHeading', heading: 90 },
+      runTime: 1,
+    },
+  );
+
+  expect(document.querySelector('[data-staff="turtle"]')).not.toBeNull();
+  expect(document.querySelector('[data-block="t1"] title')?.textContent).toBe('forward 100');
+  expect(document.querySelector('[data-block="t2"]')?.textContent).toContain('90');
+});
+
 test('the playhead shows the run time sounding now, from the audio clock', async () => {
   const liveScore = await showLiveScore((base) => {
     base.engine = { ...base.engine, status: () => 'running' };

@@ -34,6 +34,13 @@ project.
   `score` service's `placeDrum` gives, the same table the sheet music exporters use. Cymbals
   and hi-hats have an × head, the splash a diamond, the rest a round head. Each drum is a button
   carrying its drum block's id.
+- **Turtle clef:** five lines, one kind of move per line, top to bottom: forward, back, left,
+  right and set (set heading and set x/y), each named in the name column. A move's stem carries
+  an arrow and its number sits above it. An arc goes on the right line for a positive angle and
+  the left line for a negative one, with a curved stem and its angle above. Set heading is a big
+  head with its `heading` inside; set x/y is two stacked heads, x over y. Several moves at one
+  moment are small grace moves, bunched just before it in the order they ran. Each move is a
+  button carrying its turtle block's id, and its tooltip says what it did.
 - **Bar lines** come from music's meter: one goes before each note that starts a new bar, with
   the bar's number. A new meter starts a new bar at the thread's next note. A pickup is not
   counted.
@@ -51,6 +58,7 @@ The parts, each in its own file:
   goes on a staff and how its head looks;
 - `piano-roll-plan.ts`: where each pitch goes in the piano roll;
 - `drum-staff-plan.ts`: where each drum goes on the drum staff, and its head;
+- `turtle-clef-plan.ts`, `move-words.ts`: where each move goes on the turtle clef, and its words;
 - `timeline.ts`: where a run time goes along the timeline;
 - `tools/`: the window's view.
 

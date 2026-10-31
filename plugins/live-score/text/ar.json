@@ -9,5 +9,21 @@
   "turtleNumber": "السلحفاة {number}",
   "follow": "متابعة",
   "pianoRoll": "لفافة البيانو",
-  "centsFromKey": "{cents} سنت عن {key}"
+  "centsFromKey": "{cents} سنت عن {key}",
+  "clefLines": {
+    "forward": "للأمام",
+    "back": "للخلف",
+    "left": "يسار",
+    "right": "يمين",
+    "set": "تعيين"
+  },
+  "moves": {
+    "forward": "للأمام {amount}",
+    "back": "للخلف {amount}",
+    "left": "يسار {amount}",
+    "right": "يمين {amount}",
+    "arc": "قوس {angle}، نصف القطر {radius}",
+    "setHeading": "تعيين الاتجاه {heading}",
+    "setXY": "تعيين س {x}، ص {y}"
+  }
 }

@@ -1,0 +1,164 @@
+import type { ReactNode } from 'react';
+import type { TurtleMoved } from '../read-messages';
+import { CLEF_LINES } from '../turtle-clef-plan';
+import type { PlannedMove } from '../turtle-clef-plan';
+import { moveWords, numberText } from '../move-words';
+import { NAME_WIDTH } from './staff-name';
+
+// How far apart the turtle clef's lines are, in pixels, with room for a number above each stem.
+const CLEF_LINE_GAP = 28;
+// Room above the top line and below the bottom line, in pixels.
+const CLEF_MARGIN = 24;
+
+const HEAD_RADIUS = 4;
+const BIG_HEAD_RADIUS = 10;
+const STEM_LENGTH = 14;
+const ARROW_SIZE = 3;
+const ARC_BEND = 8;
+const NUMBER_GAP = 3;
+// A grace move is drawn smaller, as music draws grace notes.
+const GRACE_SCALE = 0.6;
+// The way each line's stem arrow points: up for forward, down for back, left and right for turns.
+const ARROW_POINTS: Record<string, [number, number][]> = {
+  forward: [
+    [-1, 1],
+    [0, 0],
+    [1, 1],
+  ],
+  back: [
+    [-1, -1],
+    [0, 0],
+    [1, -1],
+  ],
+  left: [
+    [1, -1],
+    [0, 0],
+    [1, 1],
+  ],
+  right: [
+    [-1, -1],
+    [0, 0],
+    [-1, 1],
+  ],
+};
+
+const CLEF_HEIGHT = 2 * CLEF_MARGIN + (CLEF_LINES.length - 1) * CLEF_LINE_GAP;
+// Each line's name sits just above it, at the right of the name column.
+const NAME_RIGHT_GAP = 6;
+const NAME_ABOVE_LINE = 3;
+
+function clefLineY(line: number): number {
+  return CLEF_MARGIN + line * CLEF_LINE_GAP;
+}
+
+/** The turtle clef's sign: its lines carried into the name column, each named by its kind of move. */
+export function TurtleClefSign({ words }: { words: (key: string) => string }) {
+  return (
+    <svg className="live-score-clef" width={NAME_WIDTH} height={CLEF_HEIGHT} aria-hidden>
+      {CLEF_LINES.map((name, line) => (
+        <g key={name}>
+          <line
+            className="live-score-line"
+            x1={0}
+            x2={NAME_WIDTH}
+            y1={clefLineY(line)}
+            y2={clefLineY(line)}
+          />
+          <text
+            className="live-score-line-name"
+            x={NAME_WIDTH - NAME_RIGHT_GAP}
+            y={clefLineY(line) - NAME_ABOVE_LINE}
+          >
+            {words(`clefLines.${name}`)}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function Arrow({ x, y, line }: { x: number; y: number; line: number }) {
+  const shape = ARROW_POINTS[CLEF_LINES[line] ?? ''] ?? [];
+  const points = shape.map(([dx, dy]) => `${x + dx * ARROW_SIZE},${y + dy * ARROW_SIZE}`);
+  return <polyline className="live-score-arrow" points={points.join(' ')} />;
+}
+
+// A move's stem with its arrow, and its number above. An arc's stem curves the way it turns.
+function StemMove({ move, line }: { move: TurtleMoved; line: number }) {
+  const tipY = -STEM_LENGTH;
+  const bend = move.kind === 'arc' ? (CLEF_LINES[line] === 'left' ? -ARC_BEND : ARC_BEND) : 0;
+  const amount = move.kind === 'arc' ? move.angle : move.amount;
+  return (
+    <>
+      <path
+        className="live-score-move-stem"
+        d={`M 0 0 Q ${String(bend)} ${String(tipY / 2)} 0 ${String(tipY)}`}
+      />
+      <Arrow x={0} y={tipY} line={line} />
+      <circle className="live-score-head" r={HEAD_RADIUS} />
+      <text className="live-score-number" y={tipY - NUMBER_GAP - ARROW_SIZE}>
+        {numberText(amount)}
+      </text>
+    </>
+  );
+}
+
+// Set heading is a large head with the degrees inside; set x/y is two stacked heads, x over y.
+function SetMove({ move }: { move: TurtleMoved }) {
+  const heads = move.kind === 'setXY' ? [move.x, move.y] : [move.heading];
+  const firstY = move.kind === 'setXY' ? -BIG_HEAD_RADIUS : 0;
+  return heads.map((value, index) => {
+    const y = firstY + index * 2 * BIG_HEAD_RADIUS;
+    return (
+      <g key={index}>
+        <circle className="live-score-big-head" cy={y} r={BIG_HEAD_RADIUS} />
+        <text className="live-score-number is-inside" y={y} dominantBaseline="central">
+          {numberText(value)}
+        </text>
+      </g>
+    );
+  });
+}
+
+function MoveNote({ planned, words }: { planned: PlannedMove; words: (key: string) => string }) {
+  const { move, line, x, isGrace } = planned;
+  const isSet = CLEF_LINES[line] === 'set';
+  const scale = isGrace ? ` scale(${String(GRACE_SCALE)})` : '';
+  return (
+    <g
+      role="button"
+      className="live-score-note"
+      data-block={move.block}
+      transform={`translate(${String(x)} ${String(clefLineY(line))})${scale}`}
+    >
+      <title>{moveWords(move, words)}</title>
+      {isSet ? <SetMove move={move} /> : <StemMove move={move} line={line} />}
+    </g>
+  );
+}
+
+/** A thread's turtle clef, drawn by run time: five lines, one kind of move per line. */
+export function TurtleClef(props: {
+  moves: PlannedMove[];
+  width: number;
+  words: (key: string) => string;
+}) {
+  const { moves, width, words } = props;
+  return (
+    <svg className="live-score-staff" width={width} height={CLEF_HEIGHT}>
+      {CLEF_LINES.map((name, line) => (
+        <line
+          key={name}
+          className="live-score-line"
+          x1={0}
+          x2={width}
+          y1={clefLineY(line)}
+          y2={clefLineY(line)}
+        />
+      ))}
+      {moves.map((planned, index): ReactNode => (
+        <MoveNote key={index} planned={planned} words={words} />
+      ))}
+    </svg>
+  );
+}

@@ -66,7 +66,7 @@ export function ClefSign({ clef, range }: { clef: Clef; range: StaffRange }) {
       {shownSigns(clef).map(({ sign, line }) => (
         <text
           key={line}
-          className="live-score-sign"
+          className="live-score-clef-sign"
           x={CLEF_X}
           y={stepY(range, line)}
           fontSize={CLEF_FONT_SIZE}
