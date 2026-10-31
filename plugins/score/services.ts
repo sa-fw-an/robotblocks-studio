@@ -53,6 +53,8 @@ export type WrittenNote = {
   // How long it really lasts, in whole notes, after dots and tuplets.
   length: Fraction;
   isTiedToNext: boolean;
+  // A rest filling a whole bar, written as a whole rest in any meter; its `length` is the bar's.
+  isWholeBarRest?: boolean;
   tuplet?: ScoreTuplet;
   // Only on the first note head after a change.
   change?: ScoreChange;

@@ -1,4 +1,4 @@
-import { makeFraction, multiplyFractions, subtractFractions } from '@rbs/plugin-api';
+import { addFractions, makeFraction, multiplyFractions, subtractFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 
 /** One note head's value and dots, and how long it lasts written that way. */
@@ -21,6 +21,26 @@ function longestValueIn(length: Fraction): Fraction {
   let bottom = 1;
   while (isLess(length, makeFraction(1, bottom))) bottom *= 2;
   return makeFraction(1, bottom);
+}
+
+function isMultipleOf(place: Fraction, value: Fraction): boolean {
+  return (place.top * value.bottom) % (place.bottom * value.top) === 0;
+}
+
+// A rest never hides a beat (Gould, "Behind Bars"): 4/4 beats 2 to 4 are a quarter and a half rest.
+/** Splits a rest that starts `start` into its bar into plain rests, each starting on a multiple of its own value, with no dots. */
+export function restHeadsFor(start: Fraction, length: Fraction): NoteHead[] {
+  const heads: NoteHead[] = [];
+  let place = start;
+  let left = length;
+  while (left.top > 0) {
+    let value = longestValueIn(left);
+    while (!isMultipleOf(place, value)) value = makeFraction(1, value.bottom * 2);
+    heads.push({ value, dots: 0, length: value });
+    place = addFractions(place, value);
+    left = subtractFractions(left, value);
+  }
+  return heads;
 }
 
 /** Splits a length whose bottom is a power of two into note heads to be tied, longest first, each with at most one dot. */

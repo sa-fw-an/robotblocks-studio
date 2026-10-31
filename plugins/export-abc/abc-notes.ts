@@ -119,6 +119,8 @@ function marksAfter(marks: NoteMarks | undefined): string {
 }
 
 function noteText(note: WrittenNote, place: PartPlace, written: BarAccidentals): string {
+  // ABC's Z is a rest of one whole bar, in any meter.
+  if (note.isWholeBarRest === true) return 'Z';
   const tie = note.isTiedToNext ? '-' : '';
   const sound = soundText(note, place.key, written) + lengthText(note) + tie;
   return lineName(note, place) + marksBefore(note.marks) + sound + marksAfter(note.marks);

@@ -73,6 +73,14 @@ const GONG: ScoreDrum = {
   staff: 'line',
 };
 
+test("a whole-bar rest is ABC's Z, one bar long in any meter", () => {
+  const barRest = eighth([], { value: makeFraction(1, 1), length: makeFraction(1, 1) });
+
+  const text = writeAbc(scoreOf({ measures: [{ notes: [{ ...barRest, isWholeBarRest: true }] }] }));
+
+  expect(text).toContain('Z |]');
+});
+
 test('a percussion line has one staff line and names its sound above the note where it changes', () => {
   const notes = [eighth([], { drums: [GONG] }), eighth([], { drums: [GONG] })];
 

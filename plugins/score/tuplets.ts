@@ -1,6 +1,6 @@
 import { addFractions, makeFraction, multiplyFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
-import { isPowerOfTwoValue, noteHeadsFor } from './note-heads';
+import { isPowerOfTwoValue, noteHeadsFor, restHeadsFor } from './note-heads';
 import type {
   NoteMarks,
   ScoreChange,
@@ -54,6 +54,19 @@ export function writeEvent(
     length: multiplyFractions(head.length, toReal),
     isTiedToNext: !isRest(event) && index < heads.length - 1,
     ...(tuplet === undefined ? {} : { tuplet }),
+  }));
+}
+
+/** Writes `length` of a rest that starts `start` into a bar of `barLength`: a whole bar is one whole-bar rest, any other rest shows the beats. */
+export function writeRest(length: Fraction, start: Fraction, barLength: Fraction): WrittenNote[] {
+  const rest = { pitches: [], drums: [], dots: 0, isTiedToNext: false };
+  if (start.top === 0 && length.top === barLength.top && length.bottom === barLength.bottom) {
+    return [{ ...rest, value: makeFraction(1, 1), length, isWholeBarRest: true }];
+  }
+  return restHeadsFor(start, length).map((head) => ({
+    ...rest,
+    value: head.value,
+    length: head.length,
   }));
 }
 

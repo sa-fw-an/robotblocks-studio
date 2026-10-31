@@ -104,6 +104,14 @@ test('a percussion line has one staff line and names its sound where the sound c
   expect(text).toContain('<words font-size="small">dog</words>');
 });
 
+test('a whole-bar rest is a measure rest as long as the bar', () => {
+  const barRest = head(1, 1, { pitches: [], length: makeFraction(1, 2), isWholeBarRest: true });
+
+  const text = writeMusicXml(scoreOf({ measures: [{ notes: [barRest] }] }));
+
+  expect(text).toContain('<note><rest measure="yes"/><duration>2</duration>');
+});
+
 test('the title and part names are escaped as XML', () => {
   const text = writeMusicXml(scoreOf({ measures: [{ notes: [head(1, 4)] }] }));
 
