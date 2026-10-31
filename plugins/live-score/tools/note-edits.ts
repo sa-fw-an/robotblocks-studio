@@ -1,4 +1,6 @@
 import type { PluginApi } from '@rbs/plugin-api';
+import { addNote } from '../add-note';
+import type { RollSpot } from '../add-note';
 import { editDrum } from '../edit-drum';
 import { stepNoteLength, stretchNoteLength } from '../edit-length';
 import { editPitch } from '../edit-pitch';
@@ -6,8 +8,9 @@ import { countPlays } from '../live-score';
 import { ROW_PIXELS } from '../piano-roll-plan';
 import type { ScoreKeeper } from '../score-keeper';
 import { STEP_PIXELS } from '../staff-layout';
-import { PIXELS_PER_SECOND } from '../timeline';
+import { PIXELS_PER_SECOND, timeAt } from '../timeline';
 import type { NoteDrop } from './use-note-drag';
+import { NOTE } from './use-note-keys';
 
 // How far a head moves for one step: a step of the staff, or a row of the piano roll.
 const PIXELS_PER_STEP: Record<string, number> = {
@@ -43,6 +46,15 @@ export function dropEdit(api: PluginApi, keeper: ScoreKeeper, drop: NoteDrop): s
   return steps === 0 ? undefined : moveUpOrDown(api, keeper, drop.note, steps);
 }
 
+// Insert on a piano-roll bar adds a note of its row just after it, as a click just after it does.
+function rollSpotOfNote(note: Element): RollSpot | undefined {
+  const roll = note.closest('[data-roll-thread]');
+  const key = note.getAttribute('data-key');
+  if (roll === null || key === null) return undefined;
+  const time = timeAt(Number(note.getAttribute('data-x')));
+  return { thread: Number(roll.getAttribute('data-roll-thread')), key: Number(key), time };
+}
+
 /** What a key, like `ArrowUp` or `Shift+ArrowLeft`, changes on a picked note, as the words to show; undefined when it changes nothing there. */
 export function keyEdit(
   api: PluginApi,
@@ -50,6 +62,8 @@ export function keyEdit(
   note: Element,
   key: string,
 ): string | undefined {
+  const spot = key === 'Insert' ? rollSpotOfNote(note) : undefined;
+  if (spot !== undefined) return addNote(api, keeper, spot);
   const noteBlock = note.getAttribute('data-note');
   const direction = LENGTH_KEYS[key];
   if (direction !== undefined && noteBlock !== null) {
@@ -70,4 +84,22 @@ export function repeatWords(
   const count = countPlays(keeper.score, note.getAttribute('data-block') ?? '');
   if (count <= 1) return undefined;
   return api.text.find('edit.changesAll').replace('{count}', String(count));
+}
+
+/** The empty spot of a piano roll under the pointer: its thread, the key of its row and its run time; undefined off a roll or on a note. */
+export function rollSpotAt(
+  target: EventTarget,
+  clientX: number,
+  clientY: number,
+): RollSpot | undefined {
+  if (!(target instanceof Element) || target.closest(NOTE) !== null) return undefined;
+  const roll = target.closest('[data-roll-thread]');
+  if (roll === null) return undefined;
+  const box = roll.getBoundingClientRect();
+  const row = Math.floor((clientY - box.top) / ROW_PIXELS);
+  return {
+    thread: Number(roll.getAttribute('data-roll-thread')),
+    key: Number(roll.getAttribute('data-roll-top')) - row,
+    time: timeAt(clientX - box.left),
+  };
 }

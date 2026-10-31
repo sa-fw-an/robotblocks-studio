@@ -140,3 +140,8 @@ export function readMeterChanged(
 export function readThreadName(data: PlainValue): string {
   return isPlainObject(data) ? textIn(data, 'name') : '';
 }
+
+/** The top block of the stack a `run.threadStarted` message's thread runs; empty when it doesn't say. */
+export function readThreadStack(data: PlainValue): string {
+  return isPlainObject(data) ? textIn(data, 'stack') : '';
+}

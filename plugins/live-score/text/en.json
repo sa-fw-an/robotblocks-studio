@@ -47,13 +47,16 @@
     "fromBlocks": "This comes from other blocks. Change it in the blocks.",
     "onlyInBlocks": "This can only be changed in the blocks.",
     "setDrum": "This drum comes from a set drum block. Change it in the blocks.",
-    "changesAll": "Changes all {count} places this block plays."
+    "changesAll": "Changes all {count} places this block plays.",
+    "added": "Added {value}. Press Play to hear it.",
+    "notOnce": "The note before this spot plays more than once. Add the note in the blocks."
   },
   "steps": {
     "pitch": "Change a pitch on the Live score",
     "length": "Change a note's length on the Live score",
     "drum": "Change a drum on the Live score",
-    "move": "Change a turtle move on the Live score"
+    "move": "Change a turtle move on the Live score",
+    "add": "Add a note from the Live score"
   },
   "slots": {
     "steps": "steps",

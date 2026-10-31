@@ -1,7 +1,8 @@
 import type { FocusEvent, KeyboardEvent, MouseEvent, RefObject } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import { findScoreKeeper } from '../score-keeper';
-import { dropEdit, keyEdit, repeatWords } from './note-edits';
+import { addNote } from '../add-note';
+import { dropEdit, keyEdit, repeatWords, rollSpotAt } from './note-edits';
 import { useEditKeys } from './use-edit-keys';
 import { useNoteDrag } from './use-note-drag';
 import { NOTE, useNoteKeys } from './use-note-keys';
@@ -45,7 +46,10 @@ export function useScoreInput(
       editKeys.onFocus(event);
     },
     onClick(event: MouseEvent) {
-      if (!drag.isClickAfterDrag()) showNoteBlock(api, event.target);
+      if (drag.isClickAfterDrag()) return;
+      const spot = rollSpotAt(event.target, event.clientX, event.clientY);
+      if (spot === undefined) showNoteBlock(api, event.target);
+      else say(addNote(api, keeper, spot));
     },
     onDoubleClick(event: MouseEvent) {
       openNumbers(noteOf(event.target));
