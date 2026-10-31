@@ -56,7 +56,14 @@ test('a dotted value says so, and a value no head shows reads as its fraction', 
 });
 
 test('a move reads out what it did and when', () => {
-  const move = { thread: 1, at: 1.5, block: 't1', kind: 'forward' as const, amount: 100 };
+  const move = {
+    thread: 1,
+    at: 1.5,
+    block: 't1',
+    kind: 'forward' as const,
+    amount: 100,
+    isPenDown: true,
+  };
 
   expect(moveLabel(LABELS, move)).toBe('forward 100, 1.5 seconds, turtle 1');
 });

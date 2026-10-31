@@ -48,6 +48,10 @@ project.
 - **Turtle poses:** under each move sits a tiny turtle, seen from above, facing the heading the
   move left it with (`to.heading` of `turtle.moved`: 0 is up, turning clockwise, as on the
   stage), like the figures of a dance score. A grace move's pose is small too.
+- **Floor plan:** in the name cell of each turtle clef, a small box shows the turtle's whole
+  path so far, fitted to the box, from the `from` and `to` of each `turtle.moved` (an arc is
+  drawn round its circle). Pen-down lines are solid; pen-up moves are faint and dotted. It grows
+  as the run goes on.
 - **Keyboard and screen readers:** the score is one Tab stop (one note at a time is in the Tab
   order). Left and Right move from note to note in time; Up and Down move to the nearest note on
   the staff above or below. Each note reads out what it is and where, like "C 4, quarter note,
@@ -104,6 +108,7 @@ The parts, each in its own file:
 - `piano-roll-plan.ts`: where each pitch goes in the piano roll;
 - `drum-staff-plan.ts`: where each drum goes on the drum staff, and its head;
 - `turtle-clef-plan.ts`, `move-words.ts`: where each move goes on the turtle clef, and its words;
+- `turtle-path.ts`: the lines a turtle's moves drew, and the square that fits them;
 - `note-labels.ts`, `note-keys.ts`: what each note reads out, and where the arrow keys go;
 - `timeline.ts`: where a run time goes along the timeline;
 - `slot-edits.ts`: reads a slot before an edit and builds the edit step that sets it;

@@ -49,3 +49,20 @@ test('grace moves get small poses', async () => {
 
   expect(poseTransforms().every((transform) => transform?.includes('scale(0.6)'))).toBe(true);
 });
+
+test('the floor plan in the name cell shows the whole path, pen-up moves dotted', async () => {
+  const liveScore = await showLiveScore();
+
+  await liveScore.send(
+    moved(0, {}),
+    moved(1, {
+      isPenDown: false,
+      from: { x: 0, y: 100, heading: 0 },
+      to: { x: 50, y: 100, heading: 0 },
+    }),
+  );
+
+  const lines = document.querySelectorAll('.live-score-floor-plan .live-score-path-line');
+  expect(lines).toHaveLength(2);
+  expect(lines[1]?.getAttribute('class')).toContain('is-pen-up');
+});

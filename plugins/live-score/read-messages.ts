@@ -35,7 +35,7 @@ const MOVE_KINDS: readonly MoveKind[] = [
 /** Where a turtle stands, in stage units, and the way it faces, in degrees clockwise from up. */
 export type Pose = { x: number; y: number; heading: number };
 
-/** A `turtle.moved` message: the move, its block, the run time it happened at, the numbers the block used, and the pose it left the turtle in. */
+/** A `turtle.moved` message: the move, its block, the run time it happened at, the numbers the block used, the poses before and after it, and whether its pen drew. */
 export type TurtleMoved = {
   thread: number;
   at: number;
@@ -47,7 +47,9 @@ export type TurtleMoved = {
   heading?: number;
   x?: number;
   y?: number;
+  from?: Pose;
   to?: Pose;
+  isPenDown: boolean;
 };
 
 // Messages come from other plugins and the engine, so each field is checked before it is used.
@@ -141,7 +143,9 @@ export function readTurtleMoved(message: SentMessage): TurtleMoved | undefined {
     heading: numberIn(data, 'heading'),
     x: numberIn(data, 'x'),
     y: numberIn(data, 'y'),
+    from: poseIn(data, 'from'),
     to: poseIn(data, 'to'),
+    isPenDown: data.isPenDown !== false,
   };
 }
 
