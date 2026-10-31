@@ -1,7 +1,7 @@
 import type { FocusEvent, KeyboardEvent, MouseEvent, RefObject } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import { findScoreKeeper } from '../score-keeper';
-import { dropEdit, keyEdit } from './note-edits';
+import { dropEdit, keyEdit, repeatWords } from './note-edits';
 import { useEditKeys } from './use-edit-keys';
 import { useNoteDrag } from './use-note-drag';
 import { NOTE, useNoteKeys } from './use-note-keys';
@@ -17,20 +17,28 @@ function showNoteBlock(api: PluginApi, target: EventTarget): void {
   if (block !== null) api.tools.showBlock(block);
 }
 
+// Says the words an edit gave, if it gave some; gives whether it did.
+function sayAny(say: (words: string) => void, words: string | undefined): boolean {
+  if (words !== undefined) say(words);
+  return words !== undefined;
+}
+
 /** Everything the mouse and the keys do on the score, as the score's event handlers (11 §6.4). A double-click or F2 opens a move's numbers. */
 export function useScoreInput(
   api: PluginApi,
   scrollRef: RefObject<HTMLDivElement | null>,
   say: (words: string) => void,
-  openNumbers: (note: Element) => void,
+  openNumbers: (note: Element | null) => void,
 ) {
   const keeper = findScoreKeeper(api);
   const noteKeys = useNoteKeys(scrollRef);
-  const editKeys = useEditKeys((note, key) => keyEdit(api, keeper, note, key), say);
-  const drag = useNoteDrag((drop) => {
-    const words = dropEdit(api, keeper, drop);
-    if (words !== undefined) say(words);
-  });
+  // Starting to change a note whose block played more than once says so (11 §6.4).
+  const sayIfRepeated = (note: Element) => sayAny(say, repeatWords(api, keeper, note));
+  const editKeys = useEditKeys(
+    (note, key) => sayAny(say, keyEdit(api, keeper, note, key)),
+    sayIfRepeated,
+  );
+  const drag = useNoteDrag((drop) => sayAny(say, dropEdit(api, keeper, drop)), sayIfRepeated);
   return {
     onFocus(event: FocusEvent) {
       noteKeys.onFocus(event);
@@ -40,12 +48,10 @@ export function useScoreInput(
       if (!drag.isClickAfterDrag()) showNoteBlock(api, event.target);
     },
     onDoubleClick(event: MouseEvent) {
-      const note = noteOf(event.target);
-      if (note !== null) openNumbers(note);
+      openNumbers(noteOf(event.target));
     },
     onKeyDown(event: KeyboardEvent) {
-      const note = noteOf(event.target);
-      if (event.key === 'F2' && note !== null) openNumbers(note);
+      if (event.key === 'F2') openNumbers(noteOf(event.target));
       if (event.key === 'Enter') showNoteBlock(api, event.target);
       editKeys.onKeyDown(event);
       // Shift with an arrow changes a picked note's length; it never moves to another note.

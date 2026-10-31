@@ -1,4 +1,4 @@
-import type { PluginApi } from '@rbs/plugin-api';
+import type { BlockId, PluginApi } from '@rbs/plugin-api';
 import { HEARD_MESSAGES, hearMessage, makeScore } from './live-score';
 import type { LiveScore } from './live-score';
 
@@ -24,4 +24,10 @@ export function findScoreKeeper(api: PluginApi): ScoreKeeper {
   const keeper = keepers.get(api);
   if (keeper === undefined) throw new Error('The live-score plugin has not started');
   return keeper;
+}
+
+/** Notes that the score changed this block, so its notes draw again, dashed, until the next Play. */
+export function markChanged(keeper: ScoreKeeper, block: BlockId): void {
+  keeper.score.changedBlocks.add(block);
+  keeper.changes += 1;
 }

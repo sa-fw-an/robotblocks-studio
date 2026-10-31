@@ -1,6 +1,7 @@
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
 import { moveWords } from './move-words';
 import type { TurtleMoved } from './read-messages';
+import { markChanged } from './score-keeper';
 import type { ScoreKeeper } from './score-keeper';
 import { cantEditWords, changedWords, readSlot, slotsStep } from './slot-edits';
 
@@ -61,7 +62,7 @@ function changeMoves(keeper: ScoreKeeper, block: BlockId, typed: Record<string, 
   for (const move of changed) {
     for (const { slot, field } of MOVE_BLOCKS[move.kind].numbers) move[field] = typed[slot];
   }
-  keeper.changes += 1;
+  markChanged(keeper, block);
   return changed[0];
 }
 

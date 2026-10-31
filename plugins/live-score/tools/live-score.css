@@ -180,6 +180,18 @@
   fill: var(--ui-muted);
 }
 
+/* A note changed from the score shows dashed until the next Play plays it for real (11 §6.4). */
+.live-score-note.is-changed :is(.live-score-head, .live-score-roll-bar, .live-score-big-head) {
+  fill: var(--ui-bg);
+  stroke: var(--ui-text);
+  stroke-width: 1.25;
+  stroke-dasharray: 2 1.5;
+}
+
+.live-score-note.is-changed :is(.live-score-move-stem, .live-score-tail, .live-score-cross line) {
+  stroke-dasharray: 2 1.5;
+}
+
 /* The grip at the end of a bar is unseen; the pointer shows it can stretch the note. */
 .live-score-roll-end {
   fill: transparent;

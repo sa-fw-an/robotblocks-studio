@@ -1,6 +1,6 @@
 import type { PlainObject, SentMessage } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import { hearMessage, makeScore } from '../live-score';
+import { countPlays, hearMessage, makeScore } from '../live-score';
 import type { LiveScore } from '../live-score';
 
 // A quarter note of sol 4 at 0 s on thread 1, as music sends it; a test changes only what it needs.
@@ -76,6 +76,22 @@ test('a new run empties the score, and keeps the names of threads that start jus
   ]);
 
   expect(score.threads).toMatchObject([{ id: 1, name: 'again', notes: [] }]);
+});
+
+test('the next run forgets the blocks changed from the score', () => {
+  const score = hearAll([RUN_STARTED, notePlayed(), RUN_STOPPED]);
+  score.changedBlocks.add('p1');
+
+  hearMessage(score, RUN_STARTED);
+
+  expect(score.changedBlocks.size).toBe(0);
+});
+
+test('a block is counted once for each note or move it played in the run', () => {
+  const score = hearAll([notePlayed(), notePlayed({ start: 0.5 }), notePlayed({ block: 'n2' })]);
+
+  expect(countPlays(score, 'n1')).toBe(2);
+  expect(countPlays(score, 'p1')).toBe(3);
 });
 
 test('a turtle move lands on its thread at the run time it happened', () => {

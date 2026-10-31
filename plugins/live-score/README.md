@@ -55,7 +55,10 @@ project.
   `tool`), so Undo works. A status line under the score says what changed, or why it couldn't;
   screen readers say it politely. Only a value typed into the slot can change; a value from a
   plugged block says "This comes from other blocks. Change it in the blocks." Space picks a note
-  for the keys below, and Escape drops the pick.
+  for the keys below, and Escape drops the pick. A changed note moves at once and shows dashed
+  until the next Play, which plays it for real. Starting to change a note whose block played more
+  than once in this run (inside `repeat 4`, say) says "Changes all 4 places this block plays",
+  counted by block id in the score.
   - Drag a pitch head up or down (or Up and Down on a picked pitch): the `music.pitch` block's
     pitch moves one written step at a time, in the kind of names it already uses (`sol` to `la`,
     `G` to `A`), keeping its accidental; past `ti` it goes to `do` an octave up. In the piano

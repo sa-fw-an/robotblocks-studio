@@ -1,4 +1,4 @@
-import type { Fraction, SentMessage } from '@rbs/plugin-api';
+import type { BlockId, Fraction, SentMessage } from '@rbs/plugin-api';
 import { barAt, changeMeter, FIRST_BAR_COUNT } from './bars';
 import type { BarCount } from './bars';
 import { readMeterChanged, readNotePlayed, readThreadName, readTurtleMoved } from './read-messages';
@@ -20,12 +20,18 @@ export type LiveThread = {
   nextBarLength?: Fraction;
 };
 
-/** What the Live score draws: each thread since the last Play, in the order they started, how many have started, and whether that run is over. */
-export type LiveScore = { threads: LiveThread[]; startedCount: number; isRunOver: boolean };
+/** What the Live score draws: each thread since the last Play, in the order they started, how many have started, whether that run is over, and the blocks changed from the score since. */
+export type LiveScore = {
+  threads: LiveThread[];
+  startedCount: number;
+  isRunOver: boolean;
+  // Their notes show dashed until the next Play plays them for real (11 §6.4).
+  changedBlocks: Set<BlockId>;
+};
 
 /** A new, empty score. */
 export function makeScore(): LiveScore {
-  return { threads: [], startedCount: 0, isRunOver: true };
+  return { threads: [], startedCount: 0, isRunOver: true, changedBlocks: new Set() };
 }
 
 // The engine starts a run's first threads just before it sends `run.started` (06 §3), so the
@@ -35,6 +41,7 @@ function startRunIfOver(score: LiveScore): void {
   score.threads = [];
   score.startedCount = 0;
   score.isRunOver = false;
+  score.changedBlocks = new Set();
 }
 
 function makeThread(id: number, name: string): LiveThread {
@@ -100,4 +107,17 @@ export const HEARD_MESSAGES = Object.keys(HEARERS);
 /** Adds what one message says to the score. A new run empties it. */
 export function hearMessage(score: LiveScore, message: SentMessage): void {
   HEARERS[message.name]?.(score, message);
+}
+
+/** How many times a block played or moved in this run: as a note, a pitch, a drum or a move. */
+export function countPlays(score: LiveScore, block: BlockId): number {
+  let count = 0;
+  for (const thread of score.threads) {
+    for (const note of thread.notes) {
+      const blocks = [note.block, ...note.pitches.map((pitch) => pitch.block)];
+      if ([...blocks, ...note.drums.map((drum) => drum.block)].includes(block)) count += 1;
+    }
+    count += thread.moves.filter((move) => move.block === block).length;
+  }
+  return count;
 }
