@@ -1,6 +1,6 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import type { Score, ScorePart, WrittenNote } from '../../score/services';
+import type { Score, ScoreDrum, ScorePart, WrittenNote } from '../../score/services';
 import { writeMusicXml } from '../write-musicxml';
 
 const C_MAJOR = { tonic: { step: 'C', alter: 0 }, mode: 'major', fifths: 0 };
@@ -52,16 +52,56 @@ test('a tie across a bar line starts on one note and stops on the next', () => {
   expect(text).toContain('<measure number="2">');
 });
 
-test('a drum is an unpitched note on its staff line, in a part with a percussion clef and no key', () => {
-  const drum = { ...head(1, 4), pitches: [], drums: [{ shortName: 'sn', step: 'C', octave: 5 }] };
+const SNARE: ScoreDrum = {
+  instrument: 'drums.snare',
+  name: 'snare drum',
+  lilypondName: 'snare',
+  step: 'C',
+  octave: 5,
+  head: 'normal',
+  staff: 'kit',
+};
+const HI_HAT: ScoreDrum = { ...SNARE, instrument: 'drums.hi-hat', name: 'hi hat', head: 'x' };
+const GONG: ScoreDrum = { ...SNARE, instrument: 'drums.gong', name: 'gong', staff: 'line' };
+const DOG: ScoreDrum = { ...GONG, instrument: 'drums.dog', name: 'dog' };
 
-  const text = writeMusicXml(scoreOf({ clef: 'percussion', measures: [{ notes: [drum] }] }));
+function hit(drums: ScoreDrum[]): WrittenNote {
+  return { ...head(1, 4), pitches: [], drums };
+}
+
+test('a drum is an unpitched note on its staff line, in a part with a percussion clef and no key', () => {
+  const text = writeMusicXml(
+    scoreOf({ clef: 'percussion', measures: [{ notes: [hit([SNARE])] }] }),
+  );
 
   expect(text).toContain(
     '<unpitched><display-step>C</display-step><display-octave>5</display-octave></unpitched>',
   );
   expect(text).toContain('<clef><sign>percussion</sign></clef>');
   expect(text).not.toContain('<key>');
+});
+
+test('each drum is a named instrument of its part, and a hi-hat has an x note head', () => {
+  const measures = [{ notes: [hit([SNARE, HI_HAT])] }];
+
+  const text = writeMusicXml(scoreOf({ clef: 'percussion', measures }));
+
+  expect(text).toContain(
+    '<score-instrument id="P1-I1"><instrument-name>snare drum</instrument-name></score-instrument><score-instrument id="P1-I2"><instrument-name>hi hat</instrument-name></score-instrument>',
+  );
+  expect(text).toContain(
+    '<instrument id="P1-I2"/><voice>1</voice><type>quarter</type><notehead>x</notehead>',
+  );
+});
+
+test('a percussion line has one staff line and names its sound where the sound changes', () => {
+  const measures = [{ notes: [hit([GONG]), hit([GONG]), hit([DOG])] }];
+
+  const text = writeMusicXml(scoreOf({ clef: 'percussion-line', measures }));
+
+  expect(text).toContain('<staff-details><staff-lines>1</staff-lines></staff-details>');
+  expect(text.match(/<words font-size="small">gong<\/words>/g)).toHaveLength(1);
+  expect(text).toContain('<words font-size="small">dog</words>');
 });
 
 test('the title and part names are escaped as XML', () => {

@@ -8,13 +8,21 @@
 partOne = \drummode {
   \time 4/4
   \tempo 4 = 90
-  <bd hh>4 hh8 hh8 hc4 sn4 |
-  <bd hh>4 hh8 hh8 hc4 sn4 |
-  tomfl4 |
+  <bassdrum hihat>4 hihat8 r8 handclap4 snare4 |
+  <bassdrum hihat>4 hihat8 r8 handclap4 snare4 |
+  lowfloortom4 |
   \bar "|."
 }
 
-partTwo = {
+partTwo = \drummode {
+  \time 4/4
+  r4. hiwoodblock8^\markup \small "pink noise" r2 |
+  r4. hiwoodblock8 r2 |
+  r4 |
+  \bar "|."
+}
+
+partThree = {
   \clef "treble"
   \key c \major
   \time 4/4
@@ -26,8 +34,9 @@ partTwo = {
 
 \score {
   <<
-    \new DrumStaff \partOne
-    \new Staff \partTwo
+    \new DrumStaff \with { drumStyleTable = #(alist->hash-table '((bassdrum default #f -3) (hihat cross #f 5) (handclap cross #f 1) (snare default #f 1) (lowfloortom default #f -1))) } \partOne
+    \new DrumStaff \with { drumStyleTable = #(alist->hash-table '((hiwoodblock default #f 0))) \override StaffSymbol.line-count = #1 } \partTwo
+    \new Staff \partThree
   >>
   \layout { }
   \midi { }

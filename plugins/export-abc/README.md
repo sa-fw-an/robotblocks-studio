@@ -11,7 +11,9 @@ of sheet music that many websites and programs show and play.
 - Accidentals only where the key and the bar don't already give them, as ABC carries them to the
   bar line.
 - Chords in `[ ]`, ties as `-`, rests as `z`, tuplets as `(3:2:3`.
-- Drum parts on a percussion clef, each drum on its staff line.
+- Drum parts on a percussion clef, each drum on its staff line. The percussion line is a voice
+  with one staff line (`clef=perc stafflines=1`), its sound named above the note (`"^gong"`)
+  where the sound changes.
 
 ## Needs
 

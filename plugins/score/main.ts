@@ -1,12 +1,22 @@
 import { definePlugin } from '@rbs/plugin-api';
+import type { PluginApi } from '@rbs/plugin-api';
+import type { DrumsNamesService } from '../drums/services';
 import { scoreDrum } from './drum-names';
 import { readScore } from './read-score';
 import type { ScoreService } from './services';
 
-const scoreService: ScoreService = { read: readScore, placeDrum: scoreDrum };
+function makeScoreService(api: PluginApi): ScoreService {
+  // Without the drums plugin no drum plays, so this full name is never shown.
+  const nameOf = (instrument: string) =>
+    api.services.find<DrumsNamesService>('drums.names')?.nameOf(instrument) ?? instrument;
+  return {
+    read: (project, render) => readScore(project, render, nameOf),
+    placeDrum: (instrument) => scoreDrum(instrument, nameOf),
+  };
+}
 
 export default definePlugin({
   start(api) {
-    api.services.provide('score', scoreService);
+    api.services.provide('score', makeScoreService(api));
   },
 });

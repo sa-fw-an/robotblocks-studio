@@ -1,6 +1,6 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import type { Score, ScoreKey, ScorePart, WrittenNote } from '../../score/services';
+import type { Score, ScoreDrum, ScoreKey, ScorePart, WrittenNote } from '../../score/services';
 import { writeAbc } from '../write-abc';
 
 const F_MAJOR: ScoreKey = { tonic: { step: 'F', alter: 0 }, mode: 'major', fifths: -1 };
@@ -61,4 +61,23 @@ test('the header names the voice, its clef and the key, and % in a title cannot 
     'V:1 clef=treble name="Fox"',
     'K:F',
   ]);
+});
+
+const GONG: ScoreDrum = {
+  instrument: 'drums.gong',
+  name: 'gong',
+  lilypondName: 'hiwoodblock',
+  step: 'B',
+  octave: 4,
+  head: 'normal',
+  staff: 'line',
+};
+
+test('a percussion line has one staff line and names its sound above the note where it changes', () => {
+  const notes = [eighth([], { drums: [GONG] }), eighth([], { drums: [GONG] })];
+
+  const text = writeAbc(scoreOf({ clef: 'percussion-line', measures: [{ notes }] }));
+
+  expect(text).toContain('V:1 clef=perc stafflines=1 name="Fox"');
+  expect(text).toContain('"^gong"B2 B2');
 });

@@ -1,5 +1,5 @@
 import type { Score, ScoreChange, ScoreKey, ScoreMeter, ScorePart } from '../score/services';
-import { measureText, UNIT_BOTTOM } from './abc-notes';
+import { abcText, measureText, UNIT_BOTTOM } from './abc-notes';
 import type { PartPlace } from './abc-notes';
 
 // The modes ABC names, and the ending each takes after the tonic.
@@ -25,6 +25,7 @@ const CLEFS: Record<ScorePart['clef'], string> = {
   treble: 'treble',
   bass: 'bass',
   percussion: 'perc',
+  'percussion-line': 'perc stafflines=1',
 };
 const BARS_PER_LINE = 4;
 
@@ -32,14 +33,6 @@ const BARS_PER_LINE = 4;
 function keyField(key: ScoreKey): string {
   const ending = MODE_ENDINGS[key.mode] ?? (key.mode.includes('minor') ? 'm' : '');
   return key.tonic.step + (ACCIDENTAL_ENDINGS[key.tonic.alter] ?? '') + ending;
-}
-
-// ABC has no escape for % (it starts a comment), so it becomes the full-width ％.
-function abcText(text: string): string {
-  return text
-    .replace(/%/g, '％')
-    .replace(/"/g, "'")
-    .replace(/[\r\n]+/g, ' ');
 }
 
 function meterField(meter: ScoreMeter): string {
@@ -70,6 +63,8 @@ function partBody(part: ScorePart, index: number): string {
   const place: PartPlace = {
     key: part.key,
     changeFields: (change) => changeFields(change, part.clef),
+    isPercussionLine: part.clef === 'percussion-line',
+    shownName: '',
   };
   const bars = part.measures.map((measure) => measureText(measure, place));
   const lines: string[] = [];

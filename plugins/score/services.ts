@@ -3,8 +3,19 @@ import type { Fraction, HeadlessRender, Project } from '@rbs/plugin-api';
 /** A written pitch: a letter `C` to `B`, how many semitones it is raised (1) or lowered (-1), and its octave, where C4 is middle C. */
 export type ScorePitch = { step: string; alter: number; octave: number };
 
-/** A drum as sheet music writes it: its standard short name, like `sn` for a snare drum, and its line on a drum staff. */
-export type ScoreDrum = { shortName: string; step: string; octave: number };
+/** A drum's note head shape, by MusicXML's names: `normal` is round, `x` a cross. */
+export type DrumHead = 'normal' | 'x' | 'diamond' | 'triangle';
+
+/** A drum as sheet music writes it, by the standard drum key: its sound and name in the language shown, its LilyPond drum name, its line or space, its head, and its staff. A sound outside the drum kit goes on the one-line percussion staff (the percussion line). */
+export type ScoreDrum = {
+  instrument: string;
+  name: string;
+  lilypondName: string;
+  step: string;
+  octave: number;
+  head: DrumHead;
+  staff: 'kit' | 'line';
+};
 
 /** Notes played in the time of fewer, like 3 in the time of 2. `place` says where in the group this note is. */
 export type ScoreTuplet = {
@@ -61,7 +72,8 @@ export type ScoreMeter = { beatsPerBar: number; beatValue: Fraction };
 export type ScorePart = {
   // The thread's name, from its Start block; empty when it has none.
   name: string;
-  clef: 'treble' | 'bass' | 'percussion';
+  // A drum kit has a five-line percussion staff; its percussion line has one line.
+  clef: 'treble' | 'bass' | 'percussion' | 'percussion-line';
   // At the start of the part; later changes are on the notes.
   key: ScoreKey;
   meter: ScoreMeter;
@@ -70,7 +82,7 @@ export type ScorePart = {
   pickup?: Fraction;
 };
 
-/** A project's music as sheet music: one part for each thread's pitches, and one for its drums. */
+/** A project's music as sheet music: one part for each thread's pitches, one for its drum kit, and one for its other sounds (the percussion line). */
 export type Score = {
   title: string;
   // Quarter notes per minute at the start.
@@ -82,6 +94,6 @@ export type Score = {
 export type ScoreService = {
   /** Turns the `music.notePlayed` messages of a render of this project into a score. */
   read(project: Project, render: HeadlessRender): Score;
-  /** Where a drum sits on a drum staff, by its instrument's full name, like `drums.snare`: the same place the exporters use. */
+  /** How a drum is written, by its instrument's full name, like `drums.snare`: the same place, head and staff the exporters use. */
   placeDrum(instrument: string): ScoreDrum;
 };

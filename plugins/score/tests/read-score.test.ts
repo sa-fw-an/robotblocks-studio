@@ -26,6 +26,11 @@ const GOOD_NOTE = {
   noteValue: '1/4',
 };
 
+// Each drum's words, as the drums plugin would give them in English.
+function nameOf(instrument: string): string {
+  return instrument.replace('drums.', '');
+}
+
 function renderOf(messages: SentMessage[]): HeadlessRender {
   return { bookings: [], messages, endReason: 'finished', endTime: 1 };
 }
@@ -41,7 +46,7 @@ test('music messages with missing or wrong fields are skipped, and the good ones
     { name: 'music.notePlayed', data: { ...GOOD_NOTE, thread: 2 } },
   ]);
 
-  const score = readScore(PROJECT, render);
+  const score = readScore(PROJECT, render, nameOf);
 
   expect(score.tempo).toBe(90);
   expect(score.parts).toHaveLength(1);
@@ -68,6 +73,7 @@ test("the key, meter and tempo set before the first note are the part's start, n
       { name: 'music.meterChanged', data: { thread: 1, beatsPerBar: 3, beatValue: '1/4' } },
       noteAt('0'),
     ]),
+    nameOf,
   );
   const part = score.parts[0];
 
@@ -86,6 +92,7 @@ test('a key, meter or tempo change between notes goes on the next note', () => {
       { name: 'music.tempoChanged', data: { thread: 1, bpm: 120, isMaster: false } },
       noteAt('1/4'),
     ]),
+    nameOf,
   );
 
   expect(score.parts[0]?.measures[0]?.notes[1]?.change).toMatchObject({
@@ -104,6 +111,7 @@ test('a change to what the part already has is not written', () => {
       { name: 'music.tempoChanged', data: { thread: 1, bpm: 90, isMaster: false } },
       noteAt('1/4'),
     ]),
+    nameOf,
   );
 
   expect(score.parts[0]?.measures[0]?.notes[1]?.change).toBeUndefined();
@@ -118,9 +126,38 @@ test('a meter change starts a new bar, even after a bar that is not full', () =>
       { name: 'music.meterChanged', data: { thread: 1, beatsPerBar: 3, beatValue: '1/4' } },
       noteAt('1/4', '3/4'),
     ]),
+    nameOf,
   );
   const measures = score.parts[0]?.measures ?? [];
 
   expect(measures.map((measure) => measure.notes.length)).toEqual([1, 1]);
   expect(measures[1]?.notes[0]?.change?.meter?.beatsPerBar).toBe(3);
+});
+
+function drumsAt(wholeNotesPlayed: string, drums: string[]): SentMessage {
+  return { name: 'music.notePlayed', data: { ...GOOD_NOTE, pitches: [], drums, wholeNotesPlayed } };
+}
+
+test('kit sounds go on the drum kit staff and every other sound on the percussion line', () => {
+  const score = readScore(
+    PROJECT,
+    renderOf([
+      STARTED,
+      drumsAt('0', ['drums.snare', 'drums.triangle-bell']),
+      drumsAt('1/4', ['drums.dog']),
+    ]),
+    nameOf,
+  );
+  const instruments = (index: number) =>
+    score.parts[index]?.measures[0]?.notes.map((note) => note.drums.map((drum) => drum.instrument));
+
+  expect(score.parts.map((part) => part.clef)).toEqual(['percussion', 'percussion-line']);
+  expect(instruments(0)).toEqual([['drums.snare'], []]);
+  expect(instruments(1)).toEqual([['drums.triangle-bell'], ['drums.dog']]);
+});
+
+test('a drum carries its name from the drums plugin, for the exporters and the Live score', () => {
+  const score = readScore(PROJECT, renderOf([STARTED, drumsAt('0', ['drums.gong'])]), nameOf);
+
+  expect(score.parts[0]?.measures[0]?.notes[0]?.drums[0]?.name).toBe('gong');
 });

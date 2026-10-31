@@ -7,6 +7,8 @@ import type {
   ScoreTuplet,
   WrittenNote,
 } from '../score/services';
+import { noteheadElement, unpitchedElement } from './musicxml-drums';
+import type { DrumIds } from './musicxml-drums';
 
 // MusicXML's name for each note head value, by the value's bottom: 4 is a quarter note.
 const TYPE_NAMES: Record<number, string> = {
@@ -22,15 +24,6 @@ const TYPE_NAMES: Record<number, string> = {
 };
 const QUARTERS_PER_WHOLE = 4;
 
-/** Escapes text for an XML element or attribute. */
-export function xmlText(text: string): string {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
 /** A note's length in divisions, MusicXML's unit: `divisions` of them make a quarter note. */
 function durationIn(length: Fraction, divisions: number): number {
   return (length.top * QUARTERS_PER_WHOLE * divisions) / length.bottom;
@@ -39,10 +32,6 @@ function durationIn(length: Fraction, divisions: number): number {
 function pitchElement(pitch: ScorePitch): string {
   const alter = pitch.alter === 0 ? '' : `<alter>${String(pitch.alter)}</alter>`;
   return `<pitch><step>${pitch.step}</step>${alter}<octave>${String(pitch.octave)}</octave></pitch>`;
-}
-
-function drumElement(drum: ScoreDrum): string {
-  return `<unpitched><display-step>${drum.step}</display-step><display-octave>${String(drum.octave)}</display-octave></unpitched>`;
 }
 
 function timeModification(tuplet: ScoreTuplet | undefined): string {
@@ -71,32 +60,43 @@ function notationsElement(note: WrittenNote, ties: readonly string[], isFirstSou
   return notations.length === 0 ? '' : `<notations>${notations.join('')}</notations>`;
 }
 
-// The order MusicXML asks for: duration, tie, voice, type, dots, time-modification, then notations.
-function afterSound(
-  note: WrittenNote,
-  wasTied: boolean,
-  divisions: number,
-  isFirstSound: boolean,
-): string {
-  const ties = (wasTied ? ['stop'] : []).concat(note.isTiedToNext ? ['start'] : []);
+/** How one `<note>` element of a note head is written: the note head, whether a tie ends on it, the part's divisions and drum ids, and the drum it sounds, if any. */
+type NoteWriting = {
+  note: WrittenNote;
+  wasTied: boolean;
+  divisions: number;
+  drumIds: DrumIds;
+  drum?: ScoreDrum;
+};
+
+// The order MusicXML asks for: duration, tie, instrument, voice, type, dots, time-modification,
+// notehead, then notations.
+function afterSound(writing: NoteWriting, isFirstSound: boolean): string {
+  const { note, drum } = writing;
+  const ties = (writing.wasTied ? ['stop'] : []).concat(note.isTiedToNext ? ['start'] : []);
+  const instrumentId = drum === undefined ? undefined : writing.drumIds.get(drum.instrument);
   return [
-    `<duration>${String(durationIn(note.length, divisions))}</duration>`,
+    `<duration>${String(durationIn(note.length, writing.divisions))}</duration>`,
     ...ties.map((type) => `<tie type="${type}"/>`),
+    instrumentId === undefined ? '' : `<instrument id="${instrumentId}"/>`,
     '<voice>1</voice>',
     `<type>${TYPE_NAMES[note.value.bottom] ?? 'quarter'}</type>`,
     '<dot/>'.repeat(note.dots),
     timeModification(note.tuplet),
+    drum === undefined ? '' : noteheadElement(drum),
     notationsElement(note, ties, isFirstSound),
   ].join('');
 }
 
 /** The `<note>` elements of one note head: one for each pitch or drum, the later ones marked as a chord. */
-export function noteElements(note: WrittenNote, wasTied: boolean, divisions: number): string[] {
-  const sounds = [...note.pitches.map(pitchElement), ...note.drums.map(drumElement)];
-  if (sounds.length === 0)
-    return [`<note><rest/>${afterSound(note, wasTied, divisions, true)}</note>`];
-  return sounds.map((sound, index) => {
-    const details = afterSound(note, wasTied, divisions, index === 0);
+export function noteElements(writing: Omit<NoteWriting, 'drum'>): string[] {
+  const { note } = writing;
+  const pitches = note.pitches.map((pitch) => ({ sound: pitchElement(pitch), drum: undefined }));
+  const drums = note.drums.map((drum) => ({ sound: unpitchedElement(drum), drum }));
+  const sounds = [...pitches, ...drums];
+  if (sounds.length === 0) return [`<note><rest/>${afterSound(writing, true)}</note>`];
+  return sounds.map(({ sound, drum }, index) => {
+    const details = afterSound(drum === undefined ? writing : { ...writing, drum }, index === 0);
     return `<note>${index === 0 ? '' : '<chord/>'}${sound}${details}</note>`;
   });
 }

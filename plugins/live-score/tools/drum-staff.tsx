@@ -1,4 +1,5 @@
 import type { BarLine } from '../bars';
+import type { DrumHead as DrumHeadShape } from '../../score/services';
 import type { DrumStaffPlan, PlannedDrum } from '../drum-staff-plan';
 import { drumLabel, drumName } from '../note-labels';
 import type { Labels } from '../note-labels';
@@ -9,8 +10,24 @@ import { LedgerLines, NoteTail, StaffFrame } from './staff-frame';
 
 const HEAD_SIZE = 4;
 
-function DrumHead({ drum, x, y }: { drum: PlannedDrum; x: number; y: number }) {
-  if (drum.shape === 'cross') {
+// The corners of a diamond head and of a triangle head, pointing up, around (0, 0).
+const HEAD_CORNERS: Partial<Record<DrumHeadShape, number[][]>> = {
+  diamond: [
+    [0, -HEAD_SIZE],
+    [HEAD_SIZE, 0],
+    [0, HEAD_SIZE],
+    [-HEAD_SIZE, 0],
+  ],
+  triangle: [
+    [0, -HEAD_SIZE],
+    [HEAD_SIZE, HEAD_SIZE],
+    [-HEAD_SIZE, HEAD_SIZE],
+  ],
+};
+
+/** A drum's head by the standard drum key: × for cymbals and hi-hat, a diamond, a triangle, or round. */
+function DrumHead({ head, x, y }: { head: DrumHeadShape; x: number; y: number }) {
+  if (head === 'x') {
     return (
       <g className="live-score-cross">
         <line x1={x - HEAD_SIZE} y1={y - HEAD_SIZE} x2={x + HEAD_SIZE} y2={y + HEAD_SIZE} />
@@ -18,21 +35,12 @@ function DrumHead({ drum, x, y }: { drum: PlannedDrum; x: number; y: number }) {
       </g>
     );
   }
-  if (drum.shape === 'diamond') {
-    const corners = [
-      [x, y - HEAD_SIZE],
-      [x + HEAD_SIZE, y],
-      [x, y + HEAD_SIZE],
-      [x - HEAD_SIZE, y],
-    ];
-    return (
-      <polygon
-        className="live-score-head"
-        points={corners.map((corner) => corner.join(',')).join(' ')}
-      />
-    );
+  const corners = HEAD_CORNERS[head];
+  if (corners === undefined) {
+    return <circle className="live-score-head" cx={x} cy={y} r={HEAD_SIZE} />;
   }
-  return <circle className="live-score-head" cx={x} cy={y} r={HEAD_SIZE} />;
+  const points = corners.map(([dx = 0, dy = 0]) => `${String(x + dx)},${String(y + dy)}`);
+  return <polygon className="live-score-head" points={points.join(' ')} />;
 }
 
 function DrumNote(props: { drum: PlannedDrum; range: StaffRange; labels: Labels }) {
@@ -53,7 +61,7 @@ function DrumNote(props: { drum: PlannedDrum; range: StaffRange; labels: Labels 
       <title>{drumName(drum.instrument)}</title>
       <NoteTail start={drum.note.start} length={drum.note.length} y={y} />
       <LedgerLines x={x} step={drum.step} clef="treble" range={range} />
-      <DrumHead drum={drum} x={x} y={y} />
+      <DrumHead head={drum.head} x={x} y={y} />
     </g>
   );
 }

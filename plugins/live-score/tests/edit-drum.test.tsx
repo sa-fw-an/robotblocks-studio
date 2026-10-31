@@ -4,6 +4,7 @@ import type { ProjectBlock, SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { chooseDrum } from '../edit-drum';
 import { fakeProgram } from './fake-program';
+import { scoreDrumAt } from './score-drums';
 import { showLiveScore } from './show-live-score';
 
 afterEach(() => {
@@ -42,11 +43,7 @@ const SNARE: ProjectBlock = { name: 'drums.play-drum', slots: { drum: 'snare' } 
 
 test('a drum lands on the nearest line with a drum on the side it moved to', () => {
   const placeDrum = (instrument: string) =>
-    ({ 'drums.kick': { shortName: 'bd', step: 'F', octave: 4 } })[instrument] ?? {
-      shortName: 'sn',
-      step: 'C',
-      octave: 5,
-    };
+    scoreDrumAt(instrument, instrument === 'drums.kick' ? 'F4' : 'C5');
 
   expect(chooseDrum(['drums.kick', 'drums.snare'], placeDrum, 35, -1)).toBe('drums.kick');
   expect(chooseDrum(['drums.kick', 'drums.snare'], placeDrum, 35, 1)).toBeUndefined();

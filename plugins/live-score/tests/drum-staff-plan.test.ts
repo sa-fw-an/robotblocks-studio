@@ -2,6 +2,7 @@ import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { planDrumStaff } from '../drum-staff-plan';
 import type { LiveNote } from '../live-score';
+import { scoreDrumAt } from './score-drums';
 
 function noteOf(drums: string[]): LiveNote {
   return {
@@ -18,15 +19,15 @@ function noteOf(drums: string[]): LiveNote {
   };
 }
 
-const PLACES: Record<string, { shortName: string; step: string; octave: number }> = {
-  'drums.snare': { shortName: 'sn', step: 'C', octave: 5 },
-  'drums.hi-hat': { shortName: 'hh', step: 'G', octave: 5 },
-  'drums.crash': { shortName: 'cymca', step: 'A', octave: 5 },
-  'drums.splash': { shortName: 'hh', step: 'G', octave: 5 },
-};
+const PLACES = [
+  scoreDrumAt('drums.snare', 'C5'),
+  scoreDrumAt('drums.hi-hat', 'G5', 'x'),
+  scoreDrumAt('drums.cow-bell', 'E5', 'triangle'),
+  scoreDrumAt('drums.splash', 'B5', 'diamond'),
+];
 
 function placeDrum(instrument: string) {
-  return PLACES[instrument] ?? { shortName: 'bd', step: 'F', octave: 4 };
+  return PLACES.find((place) => place.instrument === instrument) ?? scoreDrumAt(instrument, 'F4');
 }
 
 test('each drum sits on the line or space the score service places it on', () => {
@@ -38,11 +39,11 @@ test('each drum sits on the line or space the score service places it on', () =>
   ]);
 });
 
-test('cymbals and hi-hats have a cross head, the splash a diamond, and the rest a round head', () => {
-  const drums = ['drums.hi-hat', 'drums.crash', 'drums.splash', 'drums.snare'];
+test('each drum has the head the score service gives it: ×, triangle, diamond or round', () => {
+  const drums = ['drums.hi-hat', 'drums.cow-bell', 'drums.splash', 'drums.snare'];
   const plan = planDrumStaff([noteOf(drums)], placeDrum);
 
-  expect(plan?.drums.map(({ shape }) => shape)).toEqual(['cross', 'cross', 'diamond', 'round']);
+  expect(plan?.drums.map(({ head }) => head)).toEqual(['x', 'triangle', 'diamond', 'normal']);
 });
 
 test('a thread that played no drum has no drum staff', () => {

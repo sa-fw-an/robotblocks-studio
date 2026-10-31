@@ -71,8 +71,30 @@ function tupletOpening(note: WrittenNote, notes: readonly WrittenNote[], index: 
   return `(${String(tuplet.actual)}:${String(tuplet.normal)}:${String(lastIndex + 1)}`;
 }
 
-/** Where a part has got to: the key in force, which a key change moves on, and how its changes are written. */
-export type PartPlace = { key: ScoreKey; changeFields: (change: ScoreChange) => string };
+/** Where a part has got to: the key in force, which a key change moves on, how its changes are written, and on a percussion line the sound last named. */
+export type PartPlace = {
+  key: ScoreKey;
+  changeFields: (change: ScoreChange) => string;
+  isPercussionLine: boolean;
+  shownName: string;
+};
+
+// ABC has no escape for % (it starts a comment), so it becomes the full-width ％.
+/** Text made safe for an ABC field or annotation. */
+export function abcText(text: string): string {
+  return text
+    .replace(/%/g, '％')
+    .replace(/"/g, "'")
+    .replace(/[\r\n]+/g, ' ');
+}
+
+// A percussion line names its sound above the note where the sound changes (11 §6.4).
+function lineName(note: WrittenNote, place: PartPlace): string {
+  const names = note.drums.map((drum) => drum.name).join(' + ');
+  if (!place.isPercussionLine || names === '' || names === place.shownName) return '';
+  place.shownName = names;
+  return `"^${abcText(names)}"`;
+}
 
 const HAIRPIN_SIGNS: Record<HairpinKind, string> = { crescendo: '<', decrescendo: '>' };
 
@@ -99,7 +121,7 @@ function marksAfter(marks: NoteMarks | undefined): string {
 function noteText(note: WrittenNote, place: PartPlace, written: BarAccidentals): string {
   const tie = note.isTiedToNext ? '-' : '';
   const sound = soundText(note, place.key, written) + lengthText(note) + tie;
-  return marksBefore(note.marks) + sound + marksAfter(note.marks);
+  return lineName(note, place) + marksBefore(note.marks) + sound + marksAfter(note.marks);
 }
 
 // A key change wipes the bar's accidentals too, so the new key's signs are written where needed.
