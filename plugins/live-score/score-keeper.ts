@@ -1,0 +1,27 @@
+import type { PluginApi } from '@rbs/plugin-api';
+import { HEARD_MESSAGES, hearMessage, makeScore } from './live-score';
+import type { LiveScore } from './live-score';
+
+/** The score since the last Play, and a count that goes up with each change, so the window knows when to draw again. */
+export type ScoreKeeper = { score: LiveScore; changes: number };
+
+const keepers = new WeakMap<PluginApi, ScoreKeeper>();
+
+// The score is kept from the plugin's start, so a window opened mid-run still shows the run from its first note.
+/** Starts keeping the score for this start of the plugin. Call it once, in `start`. */
+export function startScoreKeeper(api: PluginApi): void {
+  const keeper: ScoreKeeper = { score: makeScore(), changes: 0 };
+  keepers.set(api, keeper);
+  for (const name of HEARD_MESSAGES) {
+    api.messages.on(name, (message) => {
+      hearMessage(keeper.score, message);
+      keeper.changes += 1;
+    });
+  }
+}
+
+export function findScoreKeeper(api: PluginApi): ScoreKeeper {
+  const keeper = keepers.get(api);
+  if (keeper === undefined) throw new Error('The live-score plugin has not started');
+  return keeper;
+}

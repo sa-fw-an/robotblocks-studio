@@ -1,0 +1,45 @@
+{
+  "title": "Live score",
+  "description": "See the program as sheet music while it plays: its notes, drums and turtle moves on one timeline.",
+  "live-score": {
+    "label": "live score",
+    "help": "Click to open the Live score: the program's notes, drums and turtle moves drawn as sheet music while it plays."
+  },
+  "empty": "Press Play to see the score here.",
+  "turtleNumber": "turtle {number}",
+  "follow": "Follow",
+  "pianoRoll": "Piano roll",
+  "centsFromKey": "{cents} cents from {key}",
+  "clefLines": {
+    "forward": "forward",
+    "back": "back",
+    "left": "left",
+    "right": "right",
+    "set": "set"
+  },
+  "moves": {
+    "forward": "forward {amount}",
+    "back": "back {amount}",
+    "left": "left {amount}",
+    "right": "right {amount}",
+    "arc": "arc {angle}, radius {radius}",
+    "setHeading": "set heading {heading}",
+    "setXY": "set x {x}, y {y}"
+  },
+  "labels": {
+    "note": "{sound}, {value}, bar {bar}, {thread}",
+    "move": "{move}, {seconds} seconds, {thread}"
+  },
+  "values": {
+    "whole": "whole note",
+    "half": "half note",
+    "quarter": "quarter note",
+    "eighth": "eighth note",
+    "sixteenth": "sixteenth note",
+    "thirtySecond": "thirty-second note",
+    "sixtyFourth": "sixty-fourth note",
+    "dotted": "dotted {value}",
+    "doubleDotted": "double-dotted {value}",
+    "other": "{value} note"
+  }
+}

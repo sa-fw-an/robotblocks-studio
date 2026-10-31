@@ -1,0 +1,70 @@
+import { fractionToText } from '@rbs/plugin-api';
+import type { LiveNote } from './live-score';
+import { moveWords, numberText } from './move-words';
+import { noteHead } from './note-heads';
+import type { TurtleMoved } from './read-messages';
+
+/** What every note's spoken name needs: the plugin's words, and the name of the thread it belongs to. */
+export type Labels = { words: (key: string) => string; threadName: string };
+
+// The word for each plain note value, by its bottom: 4 is a quarter note.
+const VALUE_WORDS: Record<number, string> = {
+  1: 'whole',
+  2: 'half',
+  4: 'quarter',
+  8: 'eighth',
+  16: 'sixteenth',
+  32: 'thirtySecond',
+  64: 'sixtyFourth',
+};
+const DOT_WORDS = ['', 'dotted', 'doubleDotted'];
+// A drum's short name, like `snare` for `drums.snare`.
+const INSTRUMENT_PREFIX = /^[^.]+\./;
+
+function fill(words: string, marks: Record<string, string>): string {
+  return Object.entries(marks).reduce(
+    (text, [mark, value]) => text.replace(`{${mark}}`, value),
+    words,
+  );
+}
+
+/** A note value in words, like "quarter note" or "dotted half note"; a value no head shows reads as its fraction. */
+export function valueWords(note: LiveNote, words: (key: string) => string): string {
+  const head = noteHead(note.noteValue);
+  const valueWord = VALUE_WORDS[head.valueBottom];
+  if (valueWord === undefined) {
+    return fill(words('values.other'), { value: fractionToText(note.noteValue) });
+  }
+  const plain = words(`values.${valueWord}`);
+  const dots = DOT_WORDS[head.dots] ?? '';
+  return dots === '' ? plain : fill(words(`values.${dots}`), { value: plain });
+}
+
+/** A pitch's spoken name, like "C 4, quarter note, bar 2, turtle 1". */
+export function pitchLabel(labels: Labels, pitch: string, note: LiveNote): string {
+  return fill(labels.words('labels.note'), {
+    sound: pitch,
+    value: valueWords(note, labels.words),
+    bar: String(note.bar),
+    thread: labels.threadName,
+  });
+}
+
+/** A drum's spoken name, like "snare, quarter note, bar 2, turtle 1". */
+export function drumLabel(labels: Labels, instrument: string, note: LiveNote): string {
+  return pitchLabel(labels, drumName(instrument), note);
+}
+
+/** A drum's short name for its tooltip, like `snare` for `drums.snare`. */
+export function drumName(instrument: string): string {
+  return instrument.replace(INSTRUMENT_PREFIX, '');
+}
+
+/** A move's spoken name, like "forward 100, 1.5 seconds, turtle 1". */
+export function moveLabel(labels: Labels, move: TurtleMoved): string {
+  return fill(labels.words('labels.move'), {
+    move: moveWords(move, labels.words),
+    seconds: numberText(move.at),
+    thread: labels.threadName,
+  });
+}
