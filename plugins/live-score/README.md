@@ -35,8 +35,9 @@ find the loop block round a note.
   changed on the score, sits by its name. The keys sounding now show in the theme's accent,
   never black.
 - **Drum staff:** a percussion staff under the pitch staff, each drum on the line or space the
-  `score` service's `placeDrum` gives, the same table the sheet music exporters use. Cymbals
-  and hi-hats have an × head, the splash a diamond, the rest a round head. Each drum is a button
+  `score` service's `placeDrum` gives, the same table the sheet music exporters use, with the head it
+  gives: × for the hi-hat, crash and clap, a diamond for the ride bell and splash, a triangle for
+  the cowbell, round for the rest. Each drum is a button
   carrying its drum block's id.
 - **Turtle clef:** five lines, one kind of move per line, top to bottom: forward, back, left,
   right and set (set heading and set x/y), each named in the name column. A move's stem carries

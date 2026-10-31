@@ -1,6 +1,6 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import type { Score, ScorePart, WrittenNote } from '../../score/services';
+import type { Score, ScoreDrum, ScorePart, WrittenNote } from '../../score/services';
 import { writeLilypond } from '../write-lilypond';
 
 const C_MAJOR = { tonic: { step: 'C', alter: 0 }, mode: 'major', fifths: 0 };
@@ -57,4 +57,43 @@ test('a part with no name gets no instrument name, and the title is quoted safel
 
   expect(text).toContain('  title = "My \\"best\\" \\\\ song"');
   expect(text).toContain('    \\new Staff \\partOne');
+});
+
+const SNARE: ScoreDrum = {
+  instrument: 'drums.snare',
+  name: 'snare drum',
+  lilypondName: 'snare',
+  step: 'C',
+  octave: 5,
+  head: 'normal',
+  staff: 'kit',
+};
+const HI_HAT: ScoreDrum = { ...SNARE, lilypondName: 'hihat', step: 'G', head: 'x' };
+const GONG: ScoreDrum = {
+  ...SNARE,
+  name: 'gong',
+  lilypondName: 'hiwoodblock',
+  step: 'B',
+  octave: 4,
+  staff: 'line',
+};
+
+test('a drum part brings its own drum key: each drum with its head and place from the middle line', () => {
+  const notes = [quarter([], { drums: [SNARE, HI_HAT] })];
+
+  const text = writeLilypond(scoreOf({ clef: 'percussion', measures: [{ notes }] }));
+
+  expect(text).toContain('  <snare hihat>4 |');
+  expect(text).toContain(
+    "    \\new DrumStaff \\with { drumStyleTable = #(alist->hash-table '((snare default #f 1) (hihat cross #f 5))) } \\partOne",
+  );
+});
+
+test('a percussion line has one staff line and names its sound above the note where it changes', () => {
+  const notes = [quarter([], { drums: [GONG] }), quarter([], { drums: [GONG] })];
+
+  const text = writeLilypond(scoreOf({ clef: 'percussion-line', measures: [{ notes }] }));
+
+  expect(text).toContain('  hiwoodblock4^\\markup \\small "gong" hiwoodblock4 |');
+  expect(text).toContain('\\override StaffSymbol.line-count = #1');
 });

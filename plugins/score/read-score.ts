@@ -9,8 +9,17 @@ import type { PlayedChange } from './played-changes';
 import { pickupOfStack } from './pickup';
 import { readPlayedThreads } from './played-notes';
 import type { PlayedNote, PlayedThread } from './played-notes';
-import type { Score, ScoreChange, ScoreKey, ScoreMeter, ScorePart, ScorePitch } from './services';
+import type {
+  Score,
+  ScoreChange,
+  ScoreDrum,
+  ScoreKey,
+  ScoreMeter,
+  ScorePart,
+  ScorePitch,
+} from './services';
 import { spellPitch } from './spell-pitch';
+import { isRest, tupletSize } from './tuplets';
 import type { ScoreEvent } from './tuplets';
 
 // The music plugin's own defaults, used when a project has no music settings (11 §5.5).
@@ -72,6 +81,22 @@ function writtenChange(state: PartState, played: PlayedChange): ScoreChange | un
   return Object.keys(change).length === 0 ? undefined : change;
 }
 
+// Rests side by side are one silence, so a drum part writes a half rest, not two quarter rests.
+// Only plain lengths join, so a tuplet's rest stays in its tuplet.
+function addEvent(events: ScoreEvent[], event: ScoreEvent): void {
+  const last = events.at(-1);
+  const canJoin =
+    last !== undefined &&
+    isRest(last) &&
+    isRest(event) &&
+    event.change === undefined &&
+    event.marks === undefined &&
+    tupletSize(last.length) === 1 &&
+    tupletSize(event.length) === 1;
+  if (canJoin) last.length = addFractions(last.length, event.length);
+  else events.push(event);
+}
+
 // A gap before a note is a rest; notes are taken in the order they were played.
 function eventsOf(
   notes: readonly PlayedNote[],
@@ -83,13 +108,13 @@ function eventsOf(
   let position: Fraction = makeFraction(0, 1);
   notes.forEach((note, index) => {
     if (isLess(position, note.start)) {
-      events.push({ pitches: [], drums: [], length: subtractFractions(note.start, position) });
+      addEvent(events, { pitches: [], drums: [], length: subtractFractions(note.start, position) });
     }
     // The first note's change is the part's start, written in its head.
     const change =
       index === 0 || note.change === undefined ? undefined : writtenChange(state, note.change);
     const event = content(note, index);
-    events.push(change === undefined ? event : { ...event, change });
+    addEvent(events, change === undefined ? event : { ...event, change });
     position = addFractions(note.start, note.value);
   });
   return events;
@@ -112,7 +137,16 @@ function withPickup(
   return usable === undefined ? { ...part, measures } : { ...part, measures, pickup: usable };
 }
 
-type PartFrame = { name: string; start: PartState; a4: number; pickup: Fraction | undefined };
+/** Gives a drum's words in the language shown, by its full instrument name. */
+export type NameOf = (instrument: string) => string;
+
+type PartFrame = {
+  name: string;
+  start: PartState;
+  a4: number;
+  pickup: Fraction | undefined;
+  nameOf: NameOf;
+};
 
 function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart | undefined {
   const { key, meter } = frame.start;
@@ -134,15 +168,23 @@ function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart | undefi
   return withPickup({ name: frame.name, clef, key, meter, measures: [] }, events, frame.pickup);
 }
 
-function drumPart(thread: PlayedThread, frame: PartFrame): ScorePart | undefined {
-  if (thread.notes.every((note) => note.drums.length === 0)) return undefined;
+// The drum kit staff holds the kit's sounds; the percussion line every other sound (11 §6.4).
+function drumPart(
+  thread: PlayedThread,
+  frame: PartFrame,
+  staff: ScoreDrum['staff'],
+): ScorePart | undefined {
+  const drumsOf = (note: PlayedNote) =>
+    note.drums.map((drum) => scoreDrum(drum, frame.nameOf)).filter((drum) => drum.staff === staff);
+  if (thread.notes.every((note) => drumsOf(note).length === 0)) return undefined;
   const events = eventsOf(thread.notes, frame.start, (note) => ({
     pitches: [],
-    drums: note.drums.map(scoreDrum),
+    drums: drumsOf(note),
     length: note.value,
   }));
   const { key, meter } = frame.start;
-  const part: ScorePart = { name: frame.name, clef: 'percussion', key, meter, measures: [] };
+  const clef = staff === 'kit' ? 'percussion' : 'percussion-line';
+  const part: ScorePart = { name: frame.name, clef, key, meter, measures: [] };
   return withPickup(part, events, frame.pickup);
 }
 
@@ -157,8 +199,8 @@ function startOf(project: Project, thread: PlayedThread, tempo: number): PartSta
   };
 }
 
-/** Reads a render as a score: a part for each thread's pitches and one for its drums, in the order threads started. */
-export function readScore(project: Project, render: HeadlessRender): Score {
+/** Reads a render as a score: a part for each thread's pitches, its drum kit and its percussion line, in the order threads started. `nameOf` names the drums. */
+export function readScore(project: Project, render: HeadlessRender, nameOf: NameOf): Score {
   const a4Setting = musicSettings(project).a4;
   const a4 = typeof a4Setting === 'number' ? a4Setting : DEFAULT_A4;
   const threads = readPlayedThreads(render);
@@ -166,10 +208,9 @@ export function readScore(project: Project, render: HeadlessRender): Score {
   const parts = threads.flatMap((thread, index) => {
     const start = starts[index] ?? startOf(project, thread, tempoOfSetting(project));
     const pickup = pickupOfStack(project, thread.stack);
-    const frame: PartFrame = { name: thread.name, start, a4, pickup };
-    return [pitchedPart(thread, frame), drumPart(thread, frame)].filter(
-      (part) => part !== undefined,
-    );
+    const frame: PartFrame = { name: thread.name, start, a4, pickup, nameOf };
+    const parts = [pitchedPart(thread, frame), drumPart(thread, frame, 'kit')];
+    return [...parts, drumPart(thread, frame, 'line')].filter((part) => part !== undefined);
   });
   // The score's tempo is the one its first part starts at, written once at the top.
   return { title: project.title, tempo: starts[0]?.tempo ?? tempoOfSetting(project), parts };

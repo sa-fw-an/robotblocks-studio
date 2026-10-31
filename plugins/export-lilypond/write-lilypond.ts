@@ -10,6 +10,7 @@ import type {
   ScorePitch,
   WrittenNote,
 } from '../score/services';
+import { drumStaffSettings, isDrumPart, lineNames } from './lilypond-drums';
 
 const LILYPOND_VERSION = '2.24.0';
 // LilyPond's plain `c` is C3; each ' goes an octave up and each , an octave down.
@@ -61,7 +62,7 @@ function pitchName(pitch: ScorePitch): string {
 }
 
 function soundName(note: WrittenNote): string {
-  const names = [...note.pitches.map(pitchName), ...note.drums.map((drum) => drum.shortName)];
+  const names = [...note.pitches.map(pitchName), ...note.drums.map((drum) => drum.lilypondName)];
   if (names.length === 0) return 'r';
   return names.length === 1 ? (names[0] ?? 'r') : `<${names.join(' ')}>`;
 }
@@ -88,7 +89,7 @@ function tempoText(tempo: number): string {
 function changeText(change: ScoreChange | undefined, part: ScorePart): string {
   if (change === undefined) return '';
   const words = [
-    change.key === undefined || part.clef === 'percussion' ? '' : keyText(change.key),
+    change.key === undefined || isDrumPart(part) ? '' : keyText(change.key),
     change.meter === undefined ? '' : meterText(change.meter),
     change.tempo === undefined ? '' : tempoText(change.tempo),
   ];
@@ -116,10 +117,15 @@ function marksText(marks: NoteMarks | undefined): string {
   return accent + words.map((word) => (word === '' ? '' : ` ${word}`)).join('');
 }
 
-function noteText(note: WrittenNote, part: ScorePart): string {
+// A percussion line names its sound above the note, small, where the sound changes (11 §6.4).
+function nameMarkup(name: string | undefined): string {
+  return name === undefined ? '' : `^\\markup \\small ${lilypondString(name)}`;
+}
+
+function noteText(note: WrittenNote, part: ScorePart, name: string | undefined): string {
   const duration = String(note.value.bottom) + '.'.repeat(note.dots);
   const tie = note.isTiedToNext ? ' ~' : '';
-  const text = soundName(note) + duration + marksText(note.marks) + tie;
+  const text = soundName(note) + duration + marksText(note.marks) + nameMarkup(name) + tie;
   const change = changeText(note.change, part);
   const tuplet = note.tuplet;
   if (tuplet === undefined) return change + text;
@@ -136,7 +142,7 @@ function partialText(pickup: Fraction): string {
 }
 
 function partHead(part: ScorePart, tempo: number | undefined): string[] {
-  const head = part.clef === 'percussion' ? [] : [`\\clef "${part.clef}"`, keyText(part.key)];
+  const head = isDrumPart(part) ? [] : [`\\clef "${part.clef}"`, keyText(part.key)];
   head.push(meterText(part.meter));
   // After the meter, since LilyPond prefers the meter before a partial.
   if (part.pickup !== undefined) head.push(partialText(part.pickup));
@@ -149,20 +155,37 @@ function partIdentifier(index: number): string {
   return `part${String(index + 1).replace(/\d/g, (digit) => DIGIT_WORDS[Number(digit)] ?? '')}`;
 }
 
-function partMusic(part: ScorePart, index: number, tempo: number | undefined): string {
-  const opening = part.clef === 'percussion' ? '\\drummode {' : '{';
-  const bars = part.measures.map(
-    (measure) => `  ${measure.notes.map((note) => noteText(note, part)).join(' ')} |`,
+// Only on a percussion line, and only where the sound changes: the first sound, then each new one.
+function namesToShow(part: ScorePart): (string | undefined)[][] {
+  let shown = '';
+  return part.measures.map((measure) =>
+    measure.notes.map((note) => {
+      const names = lineNames(note);
+      if (part.clef !== 'percussion-line' || names === '' || names === shown) return undefined;
+      shown = names;
+      return names;
+    }),
   );
+}
+
+function partMusic(part: ScorePart, index: number, tempo: number | undefined): string {
+  const opening = isDrumPart(part) ? '\\drummode {' : '{';
+  const names = namesToShow(part);
+  const bars = part.measures.map((measure, bar) => {
+    const notes = measure.notes.map((note, place) => noteText(note, part, names[bar]?.[place]));
+    return `  ${notes.join(' ')} |`;
+  });
   const head = partHead(part, tempo).map((line) => `  ${line}`);
   const lines = [`${partIdentifier(index)} = ${opening}`, ...head, ...bars, '  \\bar "|."', '}'];
   return lines.join('\n');
 }
 
 function staffLine(part: ScorePart, index: number): string {
-  const staff = part.clef === 'percussion' ? 'DrumStaff' : 'Staff';
-  const name = part.name === '' ? '' : `\\with { instrumentName = ${lilypondString(part.name)} } `;
-  return `    \\new ${staff} ${name}\\${partIdentifier(index)}`;
+  const staff = isDrumPart(part) ? 'DrumStaff' : 'Staff';
+  const name = part.name === '' ? [] : [`instrumentName = ${lilypondString(part.name)}`];
+  const settings = [...name, ...(isDrumPart(part) ? drumStaffSettings(part) : [])];
+  const withBlock = settings.length === 0 ? '' : `\\with { ${settings.join(' ')} } `;
+  return `    \\new ${staff} ${withBlock}\\${partIdentifier(index)}`;
 }
 
 /** Writes a score as a LilyPond file: one staff for each part, ready for LilyPond to engrave (11 §6.2). */

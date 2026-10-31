@@ -72,6 +72,13 @@ test('the score service places a drum on the drum staff, as the exporters write 
   const kernel = await startWithOnlyItsNeeds();
   const score = kernel.apiFor(info.name).services.get<ScoreService>('score');
 
-  expect(score.placeDrum('drums.snare')).toEqual({ shortName: 'sn', step: 'C', octave: 5 });
-  expect(score.placeDrum('drums.kick')).toEqual({ shortName: 'bd', step: 'F', octave: 4 });
+  expect(score.placeDrum('drums.snare')).toMatchObject({ step: 'C', octave: 5, staff: 'kit' });
+  expect(score.placeDrum('drums.gong')).toMatchObject({ step: 'B', octave: 4, staff: 'line' });
+});
+
+test('without the drums plugin, a drum is named by its full instrument name', async () => {
+  const kernel = await startWithOnlyItsNeeds();
+  const score = kernel.apiFor(info.name).services.get<ScoreService>('score');
+
+  expect(score.placeDrum('drums.snare').name).toBe('drums.snare');
 });

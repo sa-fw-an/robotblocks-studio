@@ -11,7 +11,11 @@ notation programs like MuseScore open as sheet music.
 - Divisions are the fewest that give every note a whole number of them, so tuplets are exact.
 - Ties as `<tie>` and `<tied>`, tuplets as `<time-modification>` and `<tuplet>`, chords with
   `<chord/>`.
-- Drums as `<unpitched>` notes on their staff lines, in a part with a percussion clef.
+- Drums as `<unpitched>` notes on their staff lines, in a part with a percussion clef. Each sound
+  is a `<score-instrument>` of its part, named in words, and each note points to it with
+  `<instrument>`; heads that aren't round have a `<notehead>` (`x`, `diamond`, `triangle`). The
+  percussion line is a part with one staff line (`<staff-lines>1</staff-lines>`), its sound named
+  above the note in small words where the sound changes.
 
 ## Needs
 

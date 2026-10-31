@@ -6,7 +6,10 @@ import type {
   ScorePart,
   WrittenNote,
 } from '../score/services';
-import { directionsAfter, directionsBefore, noteElements, xmlText } from './musicxml-notes';
+import { drumIdsOf, isDrumPart, lineNameDirections, scoreInstruments } from './musicxml-drums';
+import type { DrumIds } from './musicxml-drums';
+import { directionsAfter, directionsBefore, noteElements } from './musicxml-notes';
+import { xmlText } from './xml-text';
 
 // No DOCTYPE: its address would be a link outside the app, and notation programs know the file by its root element (10 §4).
 const XML_HEAD = '<?xml version="1.0" encoding="UTF-8"?>';
@@ -26,8 +29,14 @@ const CLEF_ELEMENTS: Record<ScorePart['clef'], string> = {
   treble: '<clef><sign>G</sign><line>2</line></clef>',
   bass: '<clef><sign>F</sign><line>4</line></clef>',
   percussion: '<clef><sign>percussion</sign></clef>',
+  'percussion-line':
+    '<clef><sign>percussion</sign></clef><staff-details><staff-lines>1</staff-lines></staff-details>',
 };
 const QUARTERS_PER_WHOLE = 4;
+
+function partId(index: number): string {
+  return `P${String(index + 1)}`;
+}
 
 function greatestCommonDivisor(first: number, second: number): number {
   return second === 0 ? first : greatestCommonDivisor(second, first % second);
@@ -59,7 +68,7 @@ function timeElement(meter: ScoreMeter): string {
 }
 
 function attributes(part: ScorePart, divisions: number): string {
-  const key = part.clef === 'percussion' ? '' : keyElement(part.key);
+  const key = isDrumPart(part) ? '' : keyElement(part.key);
   return `<attributes><divisions>${String(divisions)}</divisions>${key}${timeElement(part.meter)}${CLEF_ELEMENTS[part.clef]}</attributes>`;
 }
 
@@ -71,17 +80,21 @@ function tempoDirection(tempo: number): string {
 // A change in the middle of a part comes just before its note: new attributes, then the tempo.
 function changeElements(change: ScoreChange | undefined, part: ScorePart): string[] {
   if (change === undefined) return [];
-  const key = change.key === undefined || part.clef === 'percussion' ? '' : keyElement(change.key);
+  const key = change.key === undefined || isDrumPart(part) ? '' : keyElement(change.key);
   const time = change.meter === undefined ? '' : timeElement(change.meter);
   const elements = key + time === '' ? [] : [`<attributes>${key}${time}</attributes>`];
   return change.tempo === undefined ? elements : [...elements, tempoDirection(change.tempo)];
 }
 
-function noteLines(note: WrittenNote, part: ScorePart, wasTied: boolean, divisions: number) {
+/** What every note of a part is written with: its divisions, drum ids and percussion-line names. */
+type PartWriting = { divisions: number; drumIds: DrumIds; names: string[][] };
+
+function noteLines(note: WrittenNote, part: ScorePart, wasTied: boolean, writing: PartWriting) {
+  const { divisions, drumIds } = writing;
   return [
     ...changeElements(note.change, part),
     ...directionsBefore(note.marks),
-    ...noteElements(note, wasTied, divisions),
+    ...noteElements({ note, wasTied, divisions, drumIds }),
     ...directionsAfter(note.marks),
   ];
 }
@@ -89,14 +102,17 @@ function noteLines(note: WrittenNote, part: ScorePart, wasTied: boolean, divisio
 // The first bar carries the part's clef, key, meter and, in the first part, the tempo.
 function partElement(part: ScorePart, index: number, tempo: number): string[] {
   const divisions = divisionsOf(part);
+  const drumIds = drumIdsOf(part, partId(index));
+  const writing: PartWriting = { divisions, drumIds, names: lineNameDirections(part) };
   let wasTied = false;
   const measures = part.measures.map((measure, measureIndex) => {
     const opening = measureIndex === 0 ? [attributes(part, divisions)] : [];
     if (measureIndex === 0 && index === 0) opening.push(tempoDirection(tempo));
-    const notes = measure.notes.flatMap((note) => {
-      const elements = noteLines(note, part, wasTied, divisions);
+    const notes = measure.notes.flatMap((note, place) => {
+      const name = writing.names[measureIndex]?.[place] ?? '';
+      const elements = noteLines(note, part, wasTied, writing);
       wasTied = note.isTiedToNext;
-      return elements;
+      return name === '' ? elements : [name, ...elements];
     });
     const isLast = measureIndex === part.measures.length - 1;
     // A pickup bar is bar 0, marked implicit so it is not counted (MusicXML's anacrusis).
@@ -111,11 +127,13 @@ function partElement(part: ScorePart, index: number, tempo: number): string[] {
       '    </measure>',
     ];
   });
-  return [`  <part id="P${String(index + 1)}">`, ...measures.flat(), '  </part>'];
+  return [`  <part id="${partId(index)}">`, ...measures.flat(), '  </part>'];
 }
 
 function partListEntry(part: ScorePart, index: number): string {
-  return `    <score-part id="P${String(index + 1)}"><part-name>${xmlText(part.name)}</part-name></score-part>`;
+  const id = partId(index);
+  const instruments = scoreInstruments(part, drumIdsOf(part, id));
+  return `    <score-part id="${id}"><part-name>${xmlText(part.name)}</part-name>${instruments}</score-part>`;
 }
 
 /** Writes a score as a MusicXML 4.0 file, which notation programs like MuseScore open (11 §6.2). */

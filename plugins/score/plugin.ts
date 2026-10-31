@@ -8,4 +8,5 @@ export default {
   description: 'score.description',
   icon: 'scoreFile',
   needs: ['music'],
+  optionalNeeds: ['drums'],
 } satisfies PluginInfo;

@@ -7,8 +7,8 @@ the same score. It adds no blocks and nothing on screen.
 
 - It takes one headless render: the `music.notePlayed` messages for what played, the `sound.note`
   bookings for the hertz each pitch sounded at, and `run.threadStarted` for each thread's name.
-- Each thread gives up to two parts: one for its pitches, one for its drums. A thread that played
-  no notes gives none.
+- Each thread gives up to three parts: one for its pitches, one for its drum kit, and one for its
+  other sounds (the percussion line). A thread that played no notes gives none.
 - A pitch keeps its name (`sol 4` is G4, `mi♭ 5` is E♭5) when the name matches what sounded.
   Otherwise, as with movable do or a ratio, it is named from its hertz, with flats in a flat key.
 - A note value whose bottom has an odd part is in a tuplet: 1/12 is a triplet eighth. Tuplet notes
@@ -29,7 +29,15 @@ the same score. It adds no blocks and nothing on screen.
   `decrescendo`; one note alone gets neither. A dynamic mark (`ppp` to `fff`, each an eighth of
   the volume range, so the starting 50 is `mf`) is written where the volume moves to another
   mark, outside hairpins and accents. Drum parts get no markings.
-- Drums use short names (`sn`, `bd`, `hh`…) and sit on the usual drum staff lines.
+- Rests side by side join into one silence, so a drum part writes a half rest, not two quarter
+  rests. Tuplet rests stay in their tuplet.
+- Drums follow the standard drum key (the Percussive Arts Society's, as Gould's "Behind Bars"
+  gives it), in `drum-names.ts`. On the five-line drum kit staff: kick and bass drum F4 (bottom
+  space), floor tom A4, snare C5, clap × on C5, tom D5, cowbell a triangle on E5, ride bell a
+  diamond on F5, hi-hat × on G5, crash × on A5, splash a diamond on B5. Every other sound (cup
+  drum, darbuka, taiko, the bells, the effects, the animals and the noises) goes on a one-line
+  staff, the percussion line, named in words where the sound changes. Each drum carries its name
+  in the language shown, from the `drums.names` service, and its LilyPond drum name.
 
 ## Not yet
 
@@ -40,11 +48,12 @@ the same score. It adds no blocks and nothing on screen.
 ## Needs
 
 - `music`: the score is made from music's messages.
+- `drums` (optional): the names of the drums, through `drums.names`. Without it, no drum plays.
 
 ## Services it gives
 
-- `score`: `read(project, render)` gives the score, and `placeDrum(instrument)` gives a drum's short
-  name and place on a drum staff, for the Live score. Types in `services.ts`.
+- `score`: `read(project, render)` gives the score, and `placeDrum(instrument)` gives how a drum is
+  written (its name, place, head and staff), for the Live score. Types in `services.ts`.
 
 ## Messages it sends
 

@@ -15,6 +15,7 @@ import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
 import { LiveScoreView } from '../tools/live-score-view';
 import { fakeProgram } from './fake-program';
+import { scoreDrumAt } from './score-drums';
 
 function findEnglish(fullKey: string): string {
   let found: PlainValue = { 'live-score': english };
@@ -39,10 +40,10 @@ const TOOL_WINDOW: ToolWindow = {
   close: () => undefined,
 };
 
-// The score service's drum table, for a snare, a hi-hat and the splash; other drums sit on the hi-hat's line.
+// The score service's drum table, for a snare; other drums sit on the hi-hat's line.
 function placeDrum(instrument: string) {
-  if (instrument === 'drums.snare') return { shortName: 'sn', step: 'C', octave: 5 };
-  return { shortName: 'hh', step: 'G', octave: 5 };
+  if (instrument === 'drums.snare') return scoreDrumAt(instrument, 'C5');
+  return scoreDrumAt(instrument, 'G5', 'x');
 }
 
 /** What the sound stand-in was asked to play, by its function's name. */
