@@ -92,5 +92,7 @@ export function sendNotePlayed(player: Player, note: PlannedNote): void {
     block: note.block,
     pitchBlocks: note.pitches.map((pitch) => pitch.block),
     drumBlocks: note.drums.map(({ block }) => block),
+    // How high each pitch really sounds, in the order of `pitches`, for the Live score's piano roll (11 §6.4).
+    hz: note.pitches.map((pitch) => pitch.hz),
   });
 }

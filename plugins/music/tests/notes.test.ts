@@ -57,6 +57,7 @@ test('a note sends music.notePlayed with its pitches, times and place in the mus
         block: 'block1',
         pitchBlocks: ['block1'],
         drumBlocks: [],
+        hz: [expect.closeTo(391.995, 3)],
       },
     },
   ]);
