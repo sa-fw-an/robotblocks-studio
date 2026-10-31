@@ -105,6 +105,33 @@ test('turtle moves show on a turtle clef, each a button carrying its block, sayi
   expect(document.querySelector('[data-block="t2"]')?.textContent).toContain('90');
 });
 
+test('the score is one Tab stop, and each note reads out what it is and where', async () => {
+  const liveScore = await showLiveScore();
+
+  await liveScore.send(notePlayed({ pitches: ['C 4'] }), notePlayed({ start: 0.5, block: 'n2' }));
+
+  const stops = document.querySelectorAll('.live-score-note[tabindex="0"]');
+  expect(stops).toHaveLength(1);
+  expect(stops[0]?.getAttribute('aria-label')).toBe('C 4, quarter note, bar 1, turtle 1');
+});
+
+test('Right moves to the next note in time, and Down to the staff below', async () => {
+  const liveScore = await showLiveScore();
+  await liveScore.send(
+    notePlayed({ pitchBlocks: ['p1'] }),
+    notePlayed({ start: 0.5, pitchBlocks: ['p2'], drums: ['drums.snare'], drumBlocks: ['d2'] }),
+  );
+  const first = document.querySelector<SVGElement>('[data-block="p1"]');
+  first?.focus();
+
+  fireEvent.keyDown(first ?? document.body, { key: 'ArrowRight' });
+  expect(document.activeElement?.getAttribute('data-block')).toBe('p2');
+
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'ArrowDown' });
+  expect(document.activeElement?.getAttribute('data-block')).toBe('d2');
+  expect(document.activeElement?.getAttribute('tabindex')).toBe('0');
+});
+
 test('the playhead shows the run time sounding now, from the audio clock', async () => {
   const liveScore = await showLiveScore((base) => {
     base.engine = { ...base.engine, status: () => 'running' };

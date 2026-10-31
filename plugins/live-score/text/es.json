@@ -25,5 +25,21 @@
     "arc": "arco {angle}, radio {radius}",
     "setHeading": "fijar rumbo {heading}",
     "setXY": "fijar x {x}, y {y}"
+  },
+  "labels": {
+    "note": "{sound}, {value}, compás {bar}, {thread}",
+    "move": "{move}, {seconds} segundos, {thread}"
+  },
+  "values": {
+    "whole": "redonda",
+    "half": "blanca",
+    "quarter": "negra",
+    "eighth": "corchea",
+    "sixteenth": "semicorchea",
+    "thirtySecond": "fusa",
+    "sixtyFourth": "semifusa",
+    "dotted": "{value} con puntillo",
+    "doubleDotted": "{value} con doble puntillo",
+    "other": "nota de {value}"
   }
 }

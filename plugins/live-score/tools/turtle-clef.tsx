@@ -3,6 +3,8 @@ import type { TurtleMoved } from '../read-messages';
 import { CLEF_LINES } from '../turtle-clef-plan';
 import type { PlannedMove } from '../turtle-clef-plan';
 import { moveWords, numberText } from '../move-words';
+import { moveLabel } from '../note-labels';
+import type { Labels } from '../note-labels';
 import { NAME_WIDTH } from './staff-name';
 
 // How far apart the turtle clef's lines are, in pixels, with room for a number above each stem.
@@ -120,7 +122,7 @@ function SetMove({ move }: { move: TurtleMoved }) {
   });
 }
 
-function MoveNote({ planned, words }: { planned: PlannedMove; words: (key: string) => string }) {
+function MoveNote({ planned, labels }: { planned: PlannedMove; labels: Labels }) {
   const { move, line, x, isGrace } = planned;
   const isSet = CLEF_LINES[line] === 'set';
   const scale = isGrace ? ` scale(${String(GRACE_SCALE)})` : '';
@@ -129,21 +131,19 @@ function MoveNote({ planned, words }: { planned: PlannedMove; words: (key: strin
       role="button"
       className="live-score-note"
       data-block={move.block}
+      data-x={x}
+      aria-label={moveLabel(labels, move)}
       transform={`translate(${String(x)} ${String(clefLineY(line))})${scale}`}
     >
-      <title>{moveWords(move, words)}</title>
+      <title>{moveWords(move, labels.words)}</title>
       {isSet ? <SetMove move={move} /> : <StemMove move={move} line={line} />}
     </g>
   );
 }
 
 /** A thread's turtle clef, drawn by run time: five lines, one kind of move per line. */
-export function TurtleClef(props: {
-  moves: PlannedMove[];
-  width: number;
-  words: (key: string) => string;
-}) {
-  const { moves, width, words } = props;
+export function TurtleClef(props: { moves: PlannedMove[]; width: number; labels: Labels }) {
+  const { moves, width, labels } = props;
   return (
     <svg className="live-score-staff" width={width} height={CLEF_HEIGHT}>
       {CLEF_LINES.map((name, line) => (
@@ -157,7 +157,7 @@ export function TurtleClef(props: {
         />
       ))}
       {moves.map((planned, index): ReactNode => (
-        <MoveNote key={index} planned={planned} words={words} />
+        <MoveNote key={index} planned={planned} labels={labels} />
       ))}
     </svg>
   );

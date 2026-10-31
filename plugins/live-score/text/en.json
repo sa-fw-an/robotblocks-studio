@@ -25,5 +25,21 @@
     "arc": "arc {angle}, radius {radius}",
     "setHeading": "set heading {heading}",
     "setXY": "set x {x}, y {y}"
+  },
+  "labels": {
+    "note": "{sound}, {value}, bar {bar}, {thread}",
+    "move": "{move}, {seconds} seconds, {thread}"
+  },
+  "values": {
+    "whole": "whole note",
+    "half": "half note",
+    "quarter": "quarter note",
+    "eighth": "eighth note",
+    "sixteenth": "sixteenth note",
+    "thirtySecond": "thirty-second note",
+    "sixtyFourth": "sixty-fourth note",
+    "dotted": "dotted {value}",
+    "doubleDotted": "double-dotted {value}",
+    "other": "{value} note"
   }
 }
