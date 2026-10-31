@@ -32,6 +32,12 @@ const TOOL_WINDOW: ToolWindow = {
   close: () => undefined,
 };
 
+// The score service's drum table, for a snare, a hi-hat and the splash; other drums sit on the hi-hat's line.
+function placeDrum(instrument: string) {
+  if (instrument === 'drums.snare') return { shortName: 'sn', step: 'C', octave: 5 };
+  return { shortName: 'hh', step: 'G', octave: 5 };
+}
+
 /** Starts the plugin with stand-ins for its needs, shows its window, and gives a way to send it messages. */
 export async function showLiveScore(changeBase: (base: BaseParts) => void = () => undefined) {
   vi.useFakeTimers();
@@ -44,7 +50,9 @@ export async function showLiveScore(changeBase: (base: BaseParts) => void = () =
       { info, load: () => Promise.resolve(contents) },
       standIn('tools'),
       standIn('music'),
-      standIn('score'),
+      standIn('score', (api) => {
+        api.services.provide('score', { placeDrum });
+      }),
     ],
     chosen: [info.name],
     base,

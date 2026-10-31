@@ -74,6 +74,16 @@ test('a bar line with its number goes before the note that starts bar 2', async 
   expect(document.querySelector('.live-score-bar')?.textContent).toBe('2');
 });
 
+test('drums get their own staff under the pitch staff, each drum a button carrying its block', async () => {
+  const liveScore = await showLiveScore();
+
+  await liveScore.send(notePlayed({ drums: ['drums.snare'], drumBlocks: ['d1'] }));
+
+  const staves = [...document.querySelectorAll('[data-staff]')];
+  expect(staves.map((staff) => staff.getAttribute('data-staff'))).toEqual(['pitch', 'drum']);
+  expect(document.querySelector('[data-block="d1"]')?.getAttribute('role')).toBe('button');
+});
+
 test('the playhead shows the run time sounding now, from the audio clock', async () => {
   const liveScore = await showLiveScore((base) => {
     base.engine = { ...base.engine, status: () => 'running' };

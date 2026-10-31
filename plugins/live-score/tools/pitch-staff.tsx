@@ -2,15 +2,14 @@ import type { ReactNode } from 'react';
 import type { BarLine } from '../bars';
 import { flagCount, hasStem, isHollow } from '../note-heads';
 import type { PitchStaffPlan, PlannedChord, PlannedPitch } from '../pitch-staff-plan';
-import { ledgerSteps, staffHeight, staffLines, stepY } from '../staff-layout';
+import { staffHeight, stepY } from '../staff-layout';
 import type { Clef, StaffRange } from '../staff-layout';
 import { timeX } from '../timeline';
-import { StaffBars } from './staff-bars';
+import { LedgerLines, NoteTail, StaffFrame } from './staff-frame';
 
 const HEAD_RADIUS_X = 4.5;
 const HEAD_RADIUS_Y = 3.5;
 const STEM_STEPS = 7;
-const LEDGER_HALF_WIDTH = 7;
 const ACCIDENTAL_GAP = 11;
 const DOT_GAP = 4;
 const DOT_RADIUS = 1.2;
@@ -28,16 +27,7 @@ function PitchHead({ chord, range, clef, pitch }: ChordProps & { pitch: PlannedP
   return (
     <g role="button" className="live-score-note" data-block={pitch.block}>
       <title>{pitch.text}</title>
-      {ledgerSteps(pitch.step, clef).map((ledger) => (
-        <line
-          key={ledger}
-          className="live-score-line"
-          x1={x - LEDGER_HALF_WIDTH}
-          x2={x + LEDGER_HALF_WIDTH}
-          y1={stepY(range, ledger)}
-          y2={stepY(range, ledger)}
-        />
-      ))}
+      <LedgerLines x={x} step={pitch.step} clef={clef} range={range} />
       <text className="live-score-sign" x={x - ACCIDENTAL_GAP} y={y} dominantBaseline="central">
         {ACCIDENTAL_SIGNS[pitch.pitch.alter] ?? ''}
       </text>
@@ -90,36 +80,23 @@ function Stem({ chord, range }: { chord: PlannedChord; range: StaffRange }) {
   );
 }
 
-// A faint line after each head shows how long the note sounds.
-function Tails({ chord, range }: { chord: PlannedChord; range: StaffRange }) {
-  const { start, length } = chord.note;
-  return chord.pitches.map(({ step }, index) => (
-    <line
-      key={index}
-      className="live-score-tail"
-      x1={timeX(start) + HEAD_RADIUS_X}
-      x2={timeX(start + length)}
-      y1={stepY(range, step)}
-      y2={stepY(range, step)}
-    />
-  ));
-}
-
 /** A thread's pitch staff, drawn by run time: its lines, bar lines and notes. */
 export function PitchStaff(props: { plan: PitchStaffPlan; barLines: BarLine[]; width: number }) {
   const { plan, barLines, width } = props;
   const { range, clef } = plan;
-  const lines = staffLines(clef);
-  const lineYs = lines.map((line) => stepY(range, line));
   return (
     <svg className="live-score-staff" width={width} height={staffHeight(range)}>
-      {lineYs.map((y) => (
-        <line key={y} className="live-score-line" x1={0} x2={width} y1={y} y2={y} />
-      ))}
-      <StaffBars barLines={barLines} top={Math.min(...lineYs)} bottom={Math.max(...lineYs)} />
+      <StaffFrame clef={clef} range={range} barLines={barLines} width={width} />
       {plan.chords.map((chord, index): ReactNode => (
         <g key={index}>
-          <Tails chord={chord} range={range} />
+          {chord.pitches.map(({ step }) => (
+            <NoteTail
+              key={step}
+              start={chord.note.start}
+              length={chord.note.length}
+              y={stepY(range, step)}
+            />
+          ))}
           <Stem chord={chord} range={range} />
           {chord.pitches.map((pitch, place) => (
             <PitchHead key={place} chord={chord} range={range} clef={clef} pitch={pitch} />
