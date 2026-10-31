@@ -63,7 +63,10 @@ test('notes from below and above middle C share a grand staff with both clefs', 
   await liveScore.send(notePlayed({ pitches: ['C 3'] }), notePlayed({ pitches: ['C 5'] }));
 
   expect(document.querySelectorAll('[data-staff="pitch"]')).toHaveLength(1);
-  expect(document.querySelector('.live-score-clef')?.textContent).toBe('𝄞𝄢');
+  const signs = [...document.querySelectorAll('.live-score-clef-sign')].map(
+    (sign) => sign.textContent,
+  );
+  expect(signs.join('')).toBe('𝄞𝄢');
 });
 
 test('a bar line with its number goes before the note that starts bar 2', async () => {
@@ -102,6 +105,20 @@ test('the pitch staff starts with its time signature and a tempo mark above it',
     [...(staff?.querySelectorAll('.live-score-time') ?? [])].map((number) => number.textContent),
   ).toEqual(['4', '4']);
   expect(staff?.querySelector('.live-score-tempo')?.textContent).toBe('♩ = 90');
+});
+
+test('the pitch staff is named by its instrument, and a change is written above it where it happens', async () => {
+  const liveScore = await showLiveScore();
+
+  await liveScore.send(
+    notePlayed(),
+    notePlayed({ instrument: 'flute', start: 0.5, wholeNotesPlayed: '1/4', pitchBlocks: ['p2'] }),
+  );
+
+  const words = [...document.querySelectorAll('.live-score-instrument')].map(
+    (word) => word.textContent,
+  );
+  expect(words).toEqual(['Electronic synth', 'to Flute']);
 });
 
 test('two eighth notes in one beat share a beam instead of flags', async () => {

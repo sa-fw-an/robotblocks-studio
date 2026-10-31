@@ -10,6 +10,7 @@
   "follow": "Seguir",
   "pianoRoll": "Rollo de piano",
   "tempoMark": "♩ = {bpm}",
+  "instrumentChange": "cambia a {instrument}",
   "centsFromKey": "{cents} cents de {key}",
   "clefLines": {
     "forward": "adelante",

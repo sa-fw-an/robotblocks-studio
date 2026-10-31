@@ -13,6 +13,9 @@ const CLEF_SIGNS = [
 // The clef sits at the right of the name column, where the staff begins.
 const CLEF_X = NAME_WIDTH - 18;
 const CLEF_FONT_SIZE = 30;
+// The pitch staff's instrument name sits under its lines, at the start of the name cell.
+const INSTRUMENT_X = 6;
+const INSTRUMENT_BELOW = 13;
 // A percussion clef is two thick bars across the middle three lines, B4 two steps either side.
 const PERCUSSION_TOP = 36;
 const PERCUSSION_BOTTOM = 32;
@@ -59,10 +62,21 @@ export function PercussionSign({ range }: { range: StaffRange }) {
 }
 
 /** The pitch staff's clef. */
-export function ClefSign({ clef, range }: { clef: Clef; range: StaffRange }) {
+export function ClefSign(props: { clef: Clef; range: StaffRange; instrument?: string }) {
+  const { clef, range, instrument } = props;
+  const lowestLine = Math.min(...staffLines(clef));
   return (
     <svg className="live-score-clef" width={NAME_WIDTH} height={staffHeight(range)} aria-hidden>
       <NameLines clef={clef} range={range} />
+      {instrument !== undefined && (
+        <text
+          className="live-score-instrument"
+          x={INSTRUMENT_X}
+          y={stepY(range, lowestLine) + INSTRUMENT_BELOW}
+        >
+          {instrument}
+        </text>
+      )}
       {shownSigns(clef).map(({ sign, line }) => (
         <text
           key={line}
