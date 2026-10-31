@@ -12,7 +12,7 @@ export function makeMusicService(api: PluginApi): MusicService {
   return {
     *playDrum(ctx, drum) {
       yield* addToNote(playerForService(api, ctx), (note) => {
-        note.drums.push(drum);
+        note.drums.push({ drum, block: ctx.block });
       });
     },
     setDrumForPitches(ctx, drum) {

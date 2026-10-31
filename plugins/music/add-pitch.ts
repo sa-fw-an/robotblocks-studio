@@ -1,4 +1,5 @@
-import type { SettingsReader } from './player';
+import type { BlockId } from '@rbs/plugin-api';
+import musicMemory from './memory';
 import type { MusicThreadMemory, NoteBeingBuilt, PitchChange } from './memory';
 import { pitchFromSemitone, semitoneFromHertz, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
@@ -16,6 +17,7 @@ import {
 } from './pitch-moves';
 import { HERTZ_SYMBOL } from './pitch-value';
 import { nearestPitch, tunedHertz } from './tuned-hertz';
+import type { Player } from './player';
 import { tuningOf } from './thread-state';
 
 // Every named pitch plays in octave 1 to 10.
@@ -39,54 +41,56 @@ function hertzText(hz: number): string {
   return `${String(hz)} ${HERTZ_SYMBOL}`;
 }
 
+// Where a pitch goes: the note being built, with its thread's memory and tuning, and the block that adds it.
+type PitchTarget = {
+  thread: MusicThreadMemory;
+  note: NoteBeingBuilt;
+  tuning: Tuning;
+  block: BlockId;
+};
+
 // Inside the drums plugin's `set-drum`, every pitch plays that drum instead (11 §5.6).
 // Inside `harmonic`, the pitch plays as that harmonic instead, so its name becomes hertz.
-function addSound(thread: MusicThreadMemory, note: NoteBeingBuilt, hz: number, text: string) {
+function addSound(target: PitchTarget, hz: number, text: string) {
+  const { thread, note, block } = target;
   if (thread.drumForPitches !== null) {
-    note.drums.push(thread.drumForPitches);
+    note.drums.push({ drum: thread.drumForPitches, block });
     return;
   }
   if (thread.harmonic === 0) {
-    note.pitches.push({ hz, text });
+    note.pitches.push({ hz, text, block });
     return;
   }
   const harmonicHz = hz * (thread.harmonic + 1);
-  note.pitches.push({ hz: harmonicHz, text: hertzText(harmonicHz) });
+  note.pitches.push({ hz: harmonicHz, text: hertzText(harmonicHz), block });
 }
 
 // Inside `neighbour`, each pitch also has the pitch a few scale steps (or semitones) away, for the note's middle part.
-function addNeighbour(
-  thread: MusicThreadMemory,
-  note: NoteBeingBuilt,
-  pitch: PitchValue,
-  tuning: Tuning,
-) {
+function addNeighbour(target: PitchTarget, pitch: PitchValue) {
+  const { thread, tuning } = target;
   if (thread.neighbour === null || thread.drumForPitches !== null) return;
   const { move, steps } = thread.neighbour;
   const neighbour =
     move === 'scalar' ? stepPitch(pitch, steps, tuning) : transposePitch(pitch, steps, tuning);
   if (semitoneOf(neighbour, tuning) === undefined) return;
   const hz = tunedHertz(neighbour, tuning) * thread.ratio;
-  note.neighbours.push({
+  target.note.neighbours.push({
     hz,
     text: thread.ratio === 1 ? pitchToText(neighbour) : centsText(hz, tuning),
+    block: target.block,
   });
 }
 
 // Inside `ratio-transpose` the hertz no longer match the pitch's name, so the note is named by its cents.
-function addNamedPitch(
-  thread: MusicThreadMemory,
-  note: NoteBeingBuilt,
-  pitch: PitchValue,
-  tuning: Tuning,
-) {
+function addNamedPitch(target: PitchTarget, pitch: PitchValue) {
+  const { thread, tuning } = target;
   if (semitoneOf(pitch, tuning) === undefined) return;
   const hz = tunedHertz(pitch, tuning) * thread.ratio;
-  note.namedPitches.push(pitch);
-  addSound(thread, note, hz, thread.ratio === 1 ? pitchToText(pitch) : centsText(hz, tuning));
-  addNeighbour(thread, note, pitch, tuning);
+  target.note.namedPitches.push(pitch);
+  addSound(target, hz, thread.ratio === 1 ? pitchToText(pitch) : centsText(hz, tuning));
+  addNeighbour(target, pitch);
   for (const ratio of thread.ratioIntervals) {
-    addSound(thread, note, hz * ratio, centsText(hz * ratio, tuning));
+    addSound(target, hz * ratio, centsText(hz * ratio, tuning));
   }
 }
 
@@ -114,41 +118,34 @@ function changePitch(thread: MusicThreadMemory, pitch: PitchValue, tuning: Tunin
   return { name: moved.name, octave };
 }
 
-function addIntervals(
-  thread: MusicThreadMemory,
-  note: NoteBeingBuilt,
-  pitch: PitchValue,
-  tuning: Tuning,
-) {
+function addIntervals(target: PitchTarget, pitch: PitchValue) {
+  const { thread, tuning } = target;
   for (const steps of thread.intervals) {
-    addNamedPitch(thread, note, intervalPitch(pitch, steps, tuning), tuning);
+    addNamedPitch(target, intervalPitch(pitch, steps, tuning));
   }
   for (const semitones of thread.semitoneIntervals) {
-    addNamedPitch(thread, note, transposePitch(pitch, semitones, tuning), tuning);
+    addNamedPitch(target, transposePitch(pitch, semitones, tuning));
   }
   for (const chordNote of thread.chordIntervals) {
-    addNamedPitch(thread, note, chordPitch(pitch, chordNote, tuning), tuning);
+    addNamedPitch(target, chordPitch(pitch, chordNote, tuning));
   }
 }
 
-function addChangedPitch(
-  thread: MusicThreadMemory,
-  note: NoteBeingBuilt,
-  pitch: PitchValue,
-  tuning: Tuning,
-) {
-  addNamedPitch(thread, note, pitch, tuning);
-  addIntervals(thread, note, pitch, tuning);
+function addChangedPitch(target: PitchTarget, pitch: PitchValue) {
+  addNamedPitch(target, pitch);
+  addIntervals(target, pitch);
+}
+
+// A block adds through its own player, so each sound knows the block that gave it.
+function targetOf(player: Player, note: NoteBeingBuilt): PitchTarget {
+  const thread = player.ctx.memory(musicMemory);
+  return { thread, note, tuning: tuningOf(player.settings, thread), block: player.ctx.block };
 }
 
 /** Adds a pitch to a note, changed by the pitch blocks around it, plus a pitch for each interval around it. */
-export function addPitch(
-  settings: SettingsReader,
-  thread: MusicThreadMemory,
-  note: NoteBeingBuilt,
-  pitch: PitchValue,
-): void {
-  const tuning = tuningOf(settings, thread);
+export function addPitch(player: Player, note: NoteBeingBuilt, pitch: PitchValue): void {
+  const target = targetOf(player, note);
+  const { thread, tuning } = target;
   const changed = changePitch(thread, pitch, tuning);
   const semitone = semitoneOf(changed, tuning);
   if (thread.definingMode !== null && semitone !== undefined) {
@@ -157,7 +154,7 @@ export function addPitch(
   }
   note.firstPitch ??= changed;
   if (thread.arpeggio.length === 0) {
-    addChangedPitch(thread, note, changed, tuning);
+    addChangedPitch(target, changed);
     return;
   }
   thread.arpeggio.forEach((chordNote, index) => {
@@ -171,7 +168,7 @@ export function addPitch(
       namedPitches: [],
     };
     note.arpeggio[index] = part;
-    addChangedPitch(thread, part, chordPitch(changed, chordNote, tuning), tuning);
+    addChangedPitch({ ...target, note: part }, chordPitch(changed, chordNote, tuning));
   });
 }
 
@@ -181,13 +178,9 @@ function isSamePitch(first: PitchValue, second: PitchValue): boolean {
 
 // Hertz turns into the nearest pitch and its cents, so the pitch Holders and intervals change it like a named pitch.
 /** Adds a pitch given in hertz, as the `hertz` block does. Unchanged, it plays at exactly these hertz. */
-export function addHertz(
-  settings: SettingsReader,
-  thread: MusicThreadMemory,
-  note: NoteBeingBuilt,
-  hz: number,
-): void {
-  const tuning = tuningOf(settings, thread);
+export function addHertz(player: Player, note: NoteBeingBuilt, hz: number): void {
+  const target = targetOf(player, note);
+  const { thread, tuning } = target;
   const nearestSemitone = semitoneFromHertz(hz, tuning.a4);
   const nearest = pitchFromSemitone(nearestSemitone, 'letters', tuning, 'flat');
   // Hertz keep their own octave, so a pitch people can't hear stays unheard (07 §8).
@@ -197,6 +190,6 @@ export function addHertz(
     ? 1
     : tunedHertz(changed, tuning) / tunedHertz(nearest, tuning);
   const changedHz = hz * shift * thread.ratio;
-  addSound(thread, note, changedHz, hertzText(changedHz));
-  addIntervals(thread, note, changed, tuning);
+  addSound(target, changedHz, hertzText(changedHz));
+  addIntervals(target, changed);
 }

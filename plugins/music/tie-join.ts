@@ -18,11 +18,17 @@ function hasSamePitches(first: PlannedNote, second: PlannedNote): boolean {
   );
 }
 
+// A drum both notes play is played once, from the first note.
+function joinDrums(first: PlannedNote, second: PlannedNote): PlannedNote['drums'] {
+  const isNew = (drum: string) => !first.drums.some((kept) => kept.drum === drum);
+  return [...first.drums, ...second.drums.filter(({ drum }) => isNew(drum))];
+}
+
 // The first note is held back, and the pair plays the pair when the second comes, so the joined note sounds like the second, with both notes' drums.
 function join(first: PlannedNote, second: PlannedNote): PlannedNote {
   return {
     ...second,
-    drums: [...new Set([...first.drums, ...second.drums])],
+    drums: joinDrums(first, second),
     start: first.start,
     soundLength: second.start - first.start + second.soundLength,
     wholeNotesBefore: first.wholeNotesBefore,

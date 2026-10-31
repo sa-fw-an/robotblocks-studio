@@ -1,4 +1,4 @@
-import type { Fraction, PluginMemory, ThreadId } from '@rbs/plugin-api';
+import type { BlockId, Fraction, PluginMemory, ThreadId } from '@rbs/plugin-api';
 import type { SoundEffect } from '../sound/services';
 import type { ChordNote } from './chords';
 import type { PitchValue } from './pitch-names';
@@ -11,16 +11,21 @@ export type TempoStretch = { seconds: number; wholeNotes: Fraction; bpm: number 
 /** How many beats make a bar, and the note value of one beat, like 4 and 1/4 for 4/4. */
 export type Meter = { beatsPerBar: number; beatValue: Fraction };
 
-/** One pitch ready to play: its hertz, and the words the `music.notePlayed` message uses for it. */
-type SoundingPitch = { hz: number; text: string };
+/** One pitch ready to play: its hertz, the words the `music.notePlayed` message uses for it, and the block that gave it. */
+type SoundingPitch = { hz: number; text: string; block: BlockId };
+
+/** One drum ready to play, by instrument name, and the block that gave it. */
+type SoundingDrum = { drum: string; block: BlockId };
 
 /** What the pitch, drum and other blocks inside a `note` add to it. `neighbours` are for `neighbour` (11 §5.5). */
 export type NoteBeingBuilt = {
+  // The block that plays the note: a note block, or a pitch or drum played on its own.
+  block: BlockId;
   value: Fraction;
   // The value before swing changed it, which `note-value` gives.
   beforeSwing: Fraction;
   pitches: SoundingPitch[];
-  drums: string[];
+  drums: SoundingDrum[];
   neighbours: SoundingPitch[];
   // Inside `arpeggio`, the pitches for each note of the chord, played one after another.
   arpeggio: NoteBeingBuilt[];
@@ -45,8 +50,9 @@ export type PlannedNeighbour = { pitches: SoundingPitch[]; seconds: number };
 
 /** A note worked out to seconds, ready to book. `soundLength` differs from `end - start` for staccato and slur. */
 export type PlannedNote = {
+  block: BlockId;
   pitches: SoundingPitch[];
-  drums: string[];
+  drums: SoundingDrum[];
   instrument: string;
   // The volume the pitches play at; each drum plays at its own in `drumVolumes`.
   volume: number;

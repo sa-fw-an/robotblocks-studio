@@ -1,5 +1,5 @@
 import { makeFraction } from '@rbs/plugin-api';
-import type { BlockCtx, Fraction, MayPause, Signal } from '@rbs/plugin-api';
+import type { BlockCtx, BlockId, Fraction, MayPause, Signal } from '@rbs/plugin-api';
 import { waitThroughNote } from './beat-hooks';
 import { bookSounds, sendNotePlayed } from './book-note';
 import musicMemory from './memory';
@@ -12,9 +12,10 @@ import type { Player } from './player';
 // A pitch or drum outside a note plays as a 1/4 note (11 §9).
 const LONE_NOTE_VALUE = makeFraction(1, 4);
 
-/** A note of this value with nothing in it yet. */
-export function emptyNote(value: Fraction): NoteBeingBuilt {
+/** A note of this value, played by this block, with nothing in it yet. */
+export function emptyNote(value: Fraction, block: BlockId): NoteBeingBuilt {
   return {
+    block,
     value,
     beforeSwing: value,
     pitches: [],
@@ -27,9 +28,13 @@ export function emptyNote(value: Fraction): NoteBeingBuilt {
 }
 
 /** An empty note of this value, made longer or shorter by the dots, tuplets and swing around it. */
-export function startNote(thread: MusicThreadMemory, noteValue: Fraction): NoteBeingBuilt {
+export function startNote(
+  thread: MusicThreadMemory,
+  noteValue: Fraction,
+  block: BlockId,
+): NoteBeingBuilt {
   const beforeSwing = lengthBeforeSwing(thread, noteValue);
-  return { ...emptyNote(noteLength(thread, beforeSwing)), beforeSwing };
+  return { ...emptyNote(noteLength(thread, beforeSwing), block), beforeSwing };
 }
 
 /** Runs a note Holder's mouth with `built` as the note being built, so the blocks inside add to it (11 §5.5). */
@@ -85,7 +90,7 @@ export function* playSecondsNote(
 /** Waits for a note value as a rest does, but says nothing played. Inside a tie, it is a rest. */
 export function* waitNoteValue(player: Player, value: Fraction): MayPause<void> {
   const thread = player.ctx.memory(musicMemory);
-  const note = planNote(player, emptyNote(value));
+  const note = planNote(player, emptyNote(value, player.ctx.block));
   if (thread.tied !== null) {
     thread.tied.push(note);
     return;
@@ -100,7 +105,7 @@ export function* addToNote(player: Player, add: (note: NoteBeingBuilt) => void):
     add(thread.building);
     return;
   }
-  const lone = startNote(thread, LONE_NOTE_VALUE);
+  const lone = startNote(thread, LONE_NOTE_VALUE, player.ctx.block);
   add(lone);
   yield* playNote(player, lone);
 }

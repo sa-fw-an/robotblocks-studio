@@ -15,7 +15,7 @@ export default defineBlock({
   mouths: ['do'],
   // Like `note`, but its length is in seconds, so the tempo doesn't change it.
   *run(ctx, { seconds }) {
-    const built = emptyNote(NO_NOTE_VALUE);
+    const built = emptyNote(NO_NOTE_VALUE, ctx.block);
     const signal = yield* collectNote(ctx, built);
     yield* playSecondsNote(playerForBlock(ctx), built, seconds);
     return signal;

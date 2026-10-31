@@ -13,8 +13,8 @@ export function* playRhythmNotes(player: Player, count: number, value: Fraction)
   const hooks = thread.beatHooks;
   thread.beatHooks = [];
   for (let played = 0; played < count; played++) {
-    const built = { ...emptyNote(noteLength(thread, value)), beforeSwing: value };
-    addPitch(player.settings, thread, built, FIRST_PITCH);
+    const built = { ...emptyNote(noteLength(thread, value), player.ctx.block), beforeSwing: value };
+    addPitch(player, built, FIRST_PITCH);
     yield* playNote(player, built);
   }
   thread.beatHooks = hooks;

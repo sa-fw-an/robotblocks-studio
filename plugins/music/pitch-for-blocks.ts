@@ -24,9 +24,8 @@ export function tuningForBlock(ctx: BlockCtx): Tuning {
 /** Adds a pitch to the note the block's thread is building, or plays it as a 1/4 note on its own. */
 export function* addPitchFromBlock(ctx: BlockCtx, pitch: PitchValue): MayPause<void> {
   const player = playerForBlock(ctx);
-  const thread = ctx.memory(musicMemory);
   yield* addToNote(player, (note) => {
-    addPitch(player.settings, thread, note, pitch);
+    addPitch(player, note, pitch);
   });
 }
 

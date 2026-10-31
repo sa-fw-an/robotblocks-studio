@@ -2,7 +2,6 @@ import { defineBlock } from '@rbs/plugin-api';
 import type { BlockCtx } from '@rbs/plugin-api';
 import { addHertz, addPitch } from '../add-pitch';
 import { PITCH_SLOT } from '../block-slots';
-import musicMemory from '../memory';
 import type { PitchValue } from '../pitch-names';
 import { tuningForBlock } from '../pitch-for-blocks';
 import { readPitch } from '../pitch-value';
@@ -41,12 +40,11 @@ export default defineBlock({
     const read = readPitch(pitch);
     if (read === undefined) return ctx.fail('notPitch', { value: pitch });
     const player = playerForBlock(ctx);
-    const thread = ctx.memory(musicMemory);
     const named =
       typeof read === 'number' && read <= HIGHEST_DEGREE ? pitchOfDegree(ctx, read) : read;
     yield* addToNote(player, (note) => {
-      if (typeof named === 'number') addHertz(player.settings, thread, note, hertzOfNumber(named));
-      else addPitch(player.settings, thread, note, named);
+      if (typeof named === 'number') addHertz(player, note, hertzOfNumber(named));
+      else addPitch(player, note, named);
     });
   },
 });

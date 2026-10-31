@@ -76,7 +76,7 @@ A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count
 
 ## Messages it sends
 
-- `music.notePlayed`: thread, pitches, drums, instrument, start and length in seconds, whole notes played before it, note value. Only for sheet music, and only when the note has them: `articulation` (`staccato` or `slur`), `hairpin` (`crescendo` or `decrescendo`) and `isAccented`.
+- `music.notePlayed`: thread, pitches, drums, instrument, start and length in seconds, whole notes played before it, note value, `block` (the note block), `pitchBlocks` and `drumBlocks` (the block that gave each pitch and drum, in the same order). Only for sheet music, and only when the note has them: `articulation` (`staccato` or `slur`), `hairpin` (`crescendo` or `decrescendo`) and `isAccented`.
 - `music.tempoChanged`: thread, tempo in quarter notes per minute, and whether it is the master tempo.
 - `music.meterChanged`: thread, beats per bar, beat value.
 - `music.keyChanged`: thread, key (like `G`) and mode (like `minor`), from `set-key`.

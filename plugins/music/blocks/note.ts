@@ -13,7 +13,7 @@ export default defineBlock({
   mouths: ['do'],
   // The mouth really runs, so repeat, actions and variables work inside a note (11 §5.5).
   *run(ctx, { value }) {
-    const built = startNote(ctx.memory(musicMemory), noteValueOrFail(ctx, value));
+    const built = startNote(ctx.memory(musicMemory), noteValueOrFail(ctx, value), ctx.block);
     const signal = yield* collectNote(ctx, built);
     yield* playNote(playerForBlock(ctx), built);
     return signal;

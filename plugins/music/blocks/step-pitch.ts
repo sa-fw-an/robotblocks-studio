@@ -32,10 +32,9 @@ export default defineBlock({
   // Steps along the key's scale from the last note's pitch: one step up from sol is la.
   *run(ctx, { steps }) {
     const player = playerForBlock(ctx);
-    const thread = ctx.memory(musicMemory);
     const pitch = stepPitch(startingPitch(ctx), steps, tuningForBlock(ctx));
     yield* addToNote(player, (note) => {
-      addPitch(player.settings, thread, note, pitch);
+      addPitch(player, note, pitch);
     });
   },
 });
