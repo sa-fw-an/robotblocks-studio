@@ -55,6 +55,8 @@ export type Base = {
   setWords(findText: (fullKey: string) => string): void;
   /** The App hands over how it opens tool windows, once its window exists (09 §6.2). */
   setToolOpener(openTool: BaseParts['openTool']): void;
+  /** The App hands over how it shows a block in the editor, once its window exists (09 §6.2). */
+  setBlockShower(showBlock: BaseParts['showBlock']): void;
   /** Stops the run and every plugin, then loads a new set. The project and undo history stay (03 §11.2). Use the new base from then on. */
   rebuild(choice: PluginChoice): Promise<Base>;
 };
@@ -68,6 +70,7 @@ type LateParts = {
   providedClock?: Clock;
   findText?: (fullKey: string) => string;
   openTool?: BaseParts['openTool'];
+  showBlock?: BaseParts['showBlock'];
 };
 
 function joined<Part>(part: Part | undefined): Part {
@@ -107,6 +110,9 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
     assets: setup.assets,
     openTool: (fullName, options) => {
       joined(late.openTool)(fullName, options);
+    },
+    showBlock: (id) => {
+      joined(late.showBlock)(id);
     },
     readSetting: (fullName, setting) =>
       readJoinedSetting(fullName, setting, {
@@ -205,6 +211,9 @@ function joinEngine(layers: Layers): Base {
     },
     setToolOpener: (openTool) => {
       late.openTool = openTool;
+    },
+    setBlockShower: (showBlock) => {
+      late.showBlock = showBlock;
     },
     rebuild: (choice) => rebuildLayers(layers, choice),
   };

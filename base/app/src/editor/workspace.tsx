@@ -197,15 +197,19 @@ function useRunningByStack(
   stackOf: ReadonlyMap<BlockId, BlockId>,
 ): ReadonlyMap<BlockId, ReadonlySet<BlockId>> {
   const running = useStore(editor.feedback.store, (state) => state.running);
+  // A block a tool asked to show glows the same way (09 §6.2).
+  const flashing = useStore(editor.view, (state) => state.flashing);
   return useMemo(() => {
     const byStack = new Map<BlockId, Set<BlockId>>();
-    for (const block of running.values()) {
+    const glowing =
+      flashing === undefined ? [...running.values()] : [...running.values(), flashing];
+    for (const block of glowing) {
       const top = stackOf.get(block);
       if (top === undefined) continue;
       byStack.set(top, (byStack.get(top) ?? new Set()).add(block));
     }
     return byStack;
-  }, [running, stackOf]);
+  }, [running, flashing, stackOf]);
 }
 
 // Stack spots show a bar where the blocks will go; slot spots get a thick outline instead (08 §6.3).

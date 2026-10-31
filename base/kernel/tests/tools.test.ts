@@ -24,3 +24,20 @@ test('a plugin opens its own tool by short name, and the base gets the full name
 
   expect(opened).toEqual(['sea.net from nowhere', 'sea.net from b1']);
 });
+
+test('a plugin shows a block through the base, by its id', async () => {
+  const shown: string[] = [];
+  const base = { ...makeBaseStandIns(), showBlock: (id: string) => shown.push(id) };
+  const kernel = await startPlugins({
+    catalog: [makePlugin('sea')],
+    chosen: ['sea'],
+    base,
+    reportError: (error) => {
+      throw error;
+    },
+  });
+
+  kernel.apiFor('sea').tools.showBlock('b1');
+
+  expect(shown).toEqual(['b1']);
+});

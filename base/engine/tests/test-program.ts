@@ -54,7 +54,7 @@ export function makeApi(project: () => Project, services: Record<string, object>
       provideClock: () => undefined,
       bookVisual: () => undefined,
     },
-    tools: { open: () => undefined },
+    tools: { open: () => undefined, showBlock: () => undefined },
     assets: {
       store: () => Promise.reject(new Error('No assets here')),
       read: () => Promise.resolve(undefined),

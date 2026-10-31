@@ -9,7 +9,7 @@ import type {
   PluginContents,
 } from '@rbs/plugin-api';
 import { connectProgram, makeFindText, makeToolStore } from '../src/index';
-import type { ExampleProject, FindText, PresetActions } from '../src/index';
+import type { ExampleProject, FindText, PresetActions, ToolStore } from '../src/index';
 import { makeAnnouncer } from '../src/access/announcer';
 import { AppWindow } from '../src/window/AppWindow';
 import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
@@ -130,10 +130,20 @@ function joinedProgram(late: { program?: Program }): BaseParts['program'] {
   };
 }
 
+// The base parts the sea plugin gets: the Program once it is made, and the window's tool store.
+function makeWindowBase(late: { program?: Program }, toolStore: ToolStore): BaseParts {
+  return {
+    ...makeBaseStandIns(),
+    program: joinedProgram(late),
+    openTool: toolStore.open,
+    showBlock: toolStore.showBlock,
+  };
+}
+
 async function startWindowParts(options: WindowOptions) {
   const late: { program?: Program } = {};
   const toolStore = makeToolStore();
-  const base = { ...makeBaseStandIns(), program: joinedProgram(late), openTool: toolStore.open };
+  const base = makeWindowBase(late, toolStore);
   const kernel = await startSea(options.contents ?? SEA_WITH_PIECES, base);
   const program = makeProgram(kernel);
   late.program = program;
@@ -189,7 +199,7 @@ function makeFakePresets(switched: string[]): PresetActions {
 function windowProps(
   parts: WindowParts,
   options: WindowOptions,
-  noted: { openedPlugins: string[]; switchedPresets: string[] },
+  noted: { openedPlugins: string[]; switchedPresets: string[]; shownBlocks: string[] },
 ) {
   const { kernel, fakeEngine, fakeStorage } = parts;
   return {
@@ -214,6 +224,7 @@ function windowProps(
         <Words text="Problem in swim — Show me" />
       </button>
     ),
+    showBlock: (block: string) => noted.shownBlocks.push(block),
     palettes: <Words text="palettes" />,
     workspace: <Words text="workspace" />,
     isDragging: false,
@@ -229,7 +240,8 @@ export async function showWindow(options: WindowOptions = {}) {
   const parts = await startWindowParts(options);
   const openedPlugins: string[] = [];
   const switchedPresets: string[] = [];
-  const props = windowProps(parts, options, { openedPlugins, switchedPresets });
+  const shownBlocks: string[] = [];
+  const props = windowProps(parts, options, { openedPlugins, switchedPresets, shownBlocks });
   render(<AppWindow {...props} />);
   return {
     kernel: parts.kernel,
@@ -239,6 +251,7 @@ export async function showWindow(options: WindowOptions = {}) {
     projectStorage: parts.projectStorage,
     openedPlugins,
     switchedPresets,
+    shownBlocks,
     announcer: props.announcer,
     toolStore: props.toolStore,
     ...parts.fakeEngine,

@@ -17,3 +17,18 @@ test("a plugin's api.tools.open reaches the App's tool windows, and keeps reachi
     ['sea.chart', undefined],
   ]);
 });
+
+test("a plugin's api.tools.showBlock reaches the App, and keeps reaching it after a rebuild", async () => {
+  const sea = makeTestPlugin('sea', [], {});
+  const base = await startTestBase(['logic', 'sea'], [sea]);
+  const store = makeToolStore();
+  const shown: string[] = [];
+  store.listenForShownBlocks((block) => shown.push(block));
+  base.setBlockShower(store.showBlock);
+
+  base.kernel.apiFor('sea').tools.showBlock('b1');
+  const rebuilt = await base.rebuild({ chosen: ['logic', 'sea'], presetSettings: {} });
+  rebuilt.kernel.apiFor('sea').tools.showBlock('b2');
+
+  expect(shown).toEqual(['b1', 'b2']);
+});
