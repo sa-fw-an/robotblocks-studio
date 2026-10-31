@@ -51,6 +51,16 @@ project.
   run time in seconds. A picked note shows in the theme's accent.
 - **Click to find:** clicking a note, drum or move (or Enter on it) shows the block that played
   it in the editor, through `api.tools.showBlock`.
+- **Editing:** the score changes the blocks, never a copy, one edit step per change (source
+  `tool`), so Undo works. A status line under the score says what changed, or why it couldn't;
+  screen readers say it politely. Only a value typed into the slot can change; a value from a
+  plugged block says "This comes from other blocks. Change it in the blocks." Space picks a note
+  for the keys below, and Escape drops the pick.
+  - Drag a pitch head up or down (or Up and Down on a picked pitch): the `music.pitch` block's
+    pitch moves one written step at a time, in the kind of names it already uses (`sol` to `la`,
+    `G` to `A`), keeping its accidental; past `ti` it goes to `do` an octave up. In the piano
+    roll a row is one step. Every head of that block moves at once. A pitch typed in hertz or as
+    a scale degree can only be changed in the blocks.
 - **Bar lines** come from music's meter: one goes before each note that starts a new bar, with
   the bar's number. A new meter starts a new bar at the thread's next note. A pickup is not
   counted.
@@ -71,7 +81,9 @@ The parts, each in its own file:
 - `turtle-clef-plan.ts`, `move-words.ts`: where each move goes on the turtle clef, and its words;
 - `note-labels.ts`, `note-keys.ts`: what each note reads out, and where the arrow keys go;
 - `timeline.ts`: where a run time goes along the timeline;
-- `tools/`: the window's view.
+- `slot-edits.ts`: reads a slot before an edit and builds the edit step that sets it;
+- `pitch-step.ts`, `edit-pitch.ts`: moving a pitch by written steps;
+- `tools/`: the window's view; `tools/note-edits.ts` turns a drag or a key into an edit.
 
 ## Needs
 

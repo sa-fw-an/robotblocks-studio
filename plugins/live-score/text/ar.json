@@ -41,5 +41,13 @@
     "dotted": "{value} منقوطة",
     "doubleDotted": "{value} بنقطتين",
     "other": "نغمة {value}"
+  },
+  "edit": {
+    "changed": "تغيّر إلى {value}.",
+    "fromBlocks": "هذا يأتي من كتل أخرى. غيّره في الكتل.",
+    "onlyInBlocks": "لا يمكن تغيير هذا إلا في الكتل."
+  },
+  "steps": {
+    "pitch": "تغيير طبقة في النوتة الحية"
   }
 }

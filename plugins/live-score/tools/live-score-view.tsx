@@ -6,9 +6,9 @@ import './live-score.css';
 import { ScoreRows } from './score-rows';
 import { NAME_WIDTH } from './staff-name';
 import { useLiveScore } from './use-live-score';
-import { NOTE, useNoteKeys } from './use-note-keys';
 import { usePlayhead } from './use-playhead';
 import type { Playhead } from './use-playhead';
+import { useScoreInput } from './use-score-input';
 
 type ToolbarProps = {
   api: PluginApi;
@@ -41,19 +41,13 @@ type ScoreAreaProps = {
   playhead: Playhead;
   isPianoRoll: boolean;
   liveScore: ReturnType<typeof useLiveScore>;
+  say: (words: string) => void;
 };
 
-// Clicking a note, or Enter on it, shows the block that played it in the editor (11 §6.4).
-function showNoteBlock(api: PluginApi, target: EventTarget): void {
-  const note = target instanceof Element ? target.closest(NOTE) : null;
-  const block = note?.getAttribute('data-block') ?? null;
-  if (block !== null) api.tools.showBlock(block);
-}
-
 // The score scrolls both ways; time flows left to right in every language, as sheet music is written.
-function ScoreArea({ api, playhead, isPianoRoll, liveScore }: ScoreAreaProps) {
+function ScoreArea({ api, playhead, isPianoRoll, liveScore, say }: ScoreAreaProps) {
   const { score, changes } = liveScore;
-  const noteKeys = useNoteKeys(playhead.scrollRef);
+  const input = useScoreInput(api, playhead.scrollRef, say);
   const width = timelineWidth(score);
   return (
     <div
@@ -63,14 +57,7 @@ function ScoreArea({ api, playhead, isPianoRoll, liveScore }: ScoreAreaProps) {
       aria-label={api.text.find('title')}
       role="group"
       onScroll={playhead.onScroll}
-      onFocus={noteKeys.onFocus}
-      onClick={(event) => {
-        showNoteBlock(api, event.target);
-      }}
-      onKeyDown={(event) => {
-        if (event.key === 'Enter') showNoteBlock(api, event.target);
-        else noteKeys.onKeyDown(event);
-      }}
+      {...input}
     >
       <div className="live-score-content" style={{ width: NAME_WIDTH + width }}>
         <ScoreRows
@@ -95,6 +82,8 @@ export function LiveScoreView({ api }: ToolProps): ReactNode {
   const liveScore = useLiveScore(api);
   const playhead = usePlayhead(api);
   const [isPianoRoll, setIsPianoRoll] = useState(false);
+  // What the last edit did, or why it couldn't; a status line, so screen readers say it politely.
+  const [status, setStatus] = useState('');
   const isEmpty = liveScore.score.threads.every(
     (thread) => thread.notes.length + thread.moves.length === 0,
   );
@@ -107,7 +96,16 @@ export function LiveScoreView({ api }: ToolProps): ReactNode {
         setIsPianoRoll={setIsPianoRoll}
       />
       {isEmpty && <p className="live-score-empty">{api.text.find('empty')}</p>}
-      <ScoreArea api={api} playhead={playhead} isPianoRoll={isPianoRoll} liveScore={liveScore} />
+      <ScoreArea
+        api={api}
+        playhead={playhead}
+        isPianoRoll={isPianoRoll}
+        liveScore={liveScore}
+        say={setStatus}
+      />
+      <p role="status" className="live-score-status">
+        {status}
+      </p>
     </div>
   );
 }

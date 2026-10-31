@@ -2,8 +2,8 @@
 export type StaffPitch = { letter: number; alter: number; octave: number; cents: number };
 
 const LETTERS = ['c', 'd', 'e', 'f', 'g', 'a', 'b'];
-const SOLFEGE = ['do', 're', 'mi', 'fa', 'sol', 'la', 'ti'];
-const EAST_INDIAN = ['sa', 're', 'ga', 'ma', 'pa', 'dha', 'ni'];
+export const SOLFEGE = ['do', 're', 'mi', 'fa', 'sol', 'la', 'ti'];
+export const EAST_INDIAN = ['sa', 're', 'ga', 'ma', 'pa', 'dha', 'ni'];
 const ALTER_OF_SIGN: Record<string, number> = {
   '♯': 1,
   '#': 1,

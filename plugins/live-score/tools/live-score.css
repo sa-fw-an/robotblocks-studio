@@ -4,8 +4,16 @@
   height: 100%;
 }
 
-.live-score-empty {
+.live-score-empty,
+.live-score-status {
   margin: 0;
+}
+
+/* The status line keeps its height when empty, so the score doesn't jump when it speaks. */
+.live-score-status {
+  min-height: 1.25em;
+  font-size: 0.75rem;
+  color: var(--ui-muted);
 }
 
 /* The score scrolls both ways inside a frame; the staff names stay in view on the left. */
@@ -112,8 +120,14 @@
   outline: none;
 }
 
+/* A note that can be dragged keeps the page from scrolling under a finger. */
+.live-score-note[data-edit] {
+  cursor: grab;
+  touch-action: none;
+}
+
 /* A picked note shows in the theme's accent, never black, so it never looks like a black key (11 §6.4). */
-.live-score-note:focus-visible :is(.live-score-head, .live-score-sign) {
+.live-score-note:is(:focus-visible, [aria-pressed='true']) :is(.live-score-head, .live-score-sign) {
   fill: var(--ui-accent);
   stroke: var(--ui-accent);
 }

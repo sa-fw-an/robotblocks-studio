@@ -41,5 +41,13 @@
     "dotted": "{value} con puntillo",
     "doubleDotted": "{value} con doble puntillo",
     "other": "nota de {value}"
+  },
+  "edit": {
+    "changed": "Cambiado a {value}.",
+    "fromBlocks": "Esto viene de otros bloques. Cámbialo en los bloques.",
+    "onlyInBlocks": "Esto solo se puede cambiar en los bloques."
+  },
+  "steps": {
+    "pitch": "Cambiar una altura en la Partitura en vivo"
   }
 }

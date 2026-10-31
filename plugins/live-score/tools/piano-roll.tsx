@@ -36,6 +36,7 @@ function RollBarShape({
       role="button"
       className="live-score-note"
       data-block={bar.block}
+      data-edit="roll-pitch"
       data-x={timeX(start)}
       aria-label={pitchLabel(labels, bar.text, bar.note)}
     >

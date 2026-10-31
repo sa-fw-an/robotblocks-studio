@@ -1,0 +1,48 @@
+import { isPlainObject } from '@rbs/plugin-api';
+import type { BlockId, PluginApi, PlainValue } from '@rbs/plugin-api';
+import { stepPitchName, stepPitchText } from './pitch-step';
+import type { ScoreKeeper } from './score-keeper';
+import { cantEditWords, changedWords, readSlot, slotsStep } from './slot-edits';
+
+/** A pitch as music's `music.pitch` slot saves it, like `{ name: 'sol', octave: 4 }`. */
+type SavedPitch = { name: string; octave: number };
+
+// A pitch typed in hertz or as a scale degree is a number: it has no name to step.
+function readSavedPitch(value: PlainValue): SavedPitch | undefined {
+  if (!isPlainObject(value)) return undefined;
+  const { name, octave } = value;
+  if (typeof name !== 'string' || typeof octave !== 'number') return undefined;
+  return { name, octave };
+}
+
+// Every head this block gave moves at once; the score draws what played, so it steps what played (11 §6.4).
+function moveHeads(keeper: ScoreKeeper, pitchBlock: BlockId, steps: number): string {
+  let movedText = '';
+  for (const thread of keeper.score.threads) {
+    for (const pitch of thread.notes.flatMap((note) => note.pitches)) {
+      if (pitch.block !== pitchBlock) continue;
+      pitch.text = stepPitchText(pitch.text, steps);
+      movedText = pitch.text;
+    }
+  }
+  keeper.changes += 1;
+  return movedText;
+}
+
+/** Moves a pitch block's pitch up (more than 0) or down by written steps in one edit step, and its heads on the score. Gives the words to show. */
+export function editPitch(
+  api: PluginApi,
+  keeper: ScoreKeeper,
+  pitchBlock: BlockId,
+  steps: number,
+): string {
+  const reading = readSlot(api.program.read(), pitchBlock, 'music.pitch', 'pitch');
+  if (reading.kind !== 'plain') return cantEditWords(api, reading);
+  const pitch = readSavedPitch(reading.value);
+  const stepped = pitch === undefined ? undefined : stepPitchName(pitch.name, steps);
+  if (pitch === undefined || stepped === undefined) return cantEditWords(api, { kind: 'other' });
+  const after = { name: stepped.name, octave: pitch.octave + stepped.octaves };
+  const label = 'live-score.steps.pitch';
+  api.program.apply(slotsStep(pitchBlock, { pitch: reading.value }, { pitch: after }, label));
+  return changedWords(api, moveHeads(keeper, pitchBlock, steps));
+}

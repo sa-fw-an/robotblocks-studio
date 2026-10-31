@@ -41,5 +41,13 @@
     "dotted": "dotted {value}",
     "doubleDotted": "double-dotted {value}",
     "other": "{value} note"
+  },
+  "edit": {
+    "changed": "Changed to {value}.",
+    "fromBlocks": "This comes from other blocks. Change it in the blocks.",
+    "onlyInBlocks": "This can only be changed in the blocks."
+  },
+  "steps": {
+    "pitch": "Change a pitch on the Live score"
   }
 }

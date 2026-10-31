@@ -6,8 +6,8 @@ export type Clef = 'treble' | 'bass' | 'grand';
 /** The steps a staff shows, top and bottom. A step is a line or a space: C4 is step 28, D4 is 29. */
 export type StaffRange = { top: number; bottom: number };
 
-// Pixels from one step to the next: half the gap between two staff lines.
-const STEP_PIXELS = 4;
+/** Pixels from one step to the next: half the gap between two staff lines. */
+export const STEP_PIXELS = 4;
 
 const LETTERS_PER_OCTAVE = 7;
 const MIDDLE_C = 28;
