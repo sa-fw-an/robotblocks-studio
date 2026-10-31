@@ -93,6 +93,15 @@
   stroke-width: 1.5;
 }
 
+.live-score-cross line {
+  stroke: var(--ui-text);
+  stroke-width: 1.5;
+}
+
+.live-score-note:focus-visible .live-score-cross line {
+  stroke: var(--ui-accent);
+}
+
 .live-score-tail {
   stroke: var(--ui-border);
   stroke-width: 3;

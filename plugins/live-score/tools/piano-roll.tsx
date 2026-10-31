@@ -2,7 +2,7 @@ import type { BarLine } from '../bars';
 import { isBlackKey, keyName, keyY, rollHeight, rollKeys, ROW_PIXELS } from '../piano-roll-plan';
 import type { PianoRollPlan, RollBar } from '../piano-roll-plan';
 import { timeX } from '../timeline';
-import { StaffBars } from './staff-bars';
+import { StaffBars } from './staff-frame';
 
 // A bar is a little shorter than its row, so two keys' bars never touch.
 const BAR_GAP = 2;
