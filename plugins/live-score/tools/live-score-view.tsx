@@ -6,7 +6,7 @@ import './live-score.css';
 import { ScoreRows } from './score-rows';
 import { NAME_WIDTH } from './staff-name';
 import { useLiveScore } from './use-live-score';
-import { useNoteKeys } from './use-note-keys';
+import { NOTE, useNoteKeys } from './use-note-keys';
 import { usePlayhead } from './use-playhead';
 import type { Playhead } from './use-playhead';
 
@@ -43,6 +43,13 @@ type ScoreAreaProps = {
   liveScore: ReturnType<typeof useLiveScore>;
 };
 
+// Clicking a note, or Enter on it, shows the block that played it in the editor (11 §6.4).
+function showNoteBlock(api: PluginApi, target: EventTarget): void {
+  const note = target instanceof Element ? target.closest(NOTE) : null;
+  const block = note?.getAttribute('data-block') ?? null;
+  if (block !== null) api.tools.showBlock(block);
+}
+
 // The score scrolls both ways; time flows left to right in every language, as sheet music is written.
 function ScoreArea({ api, playhead, isPianoRoll, liveScore }: ScoreAreaProps) {
   const { score, changes } = liveScore;
@@ -57,7 +64,13 @@ function ScoreArea({ api, playhead, isPianoRoll, liveScore }: ScoreAreaProps) {
       role="group"
       onScroll={playhead.onScroll}
       onFocus={noteKeys.onFocus}
-      onKeyDown={noteKeys.onKeyDown}
+      onClick={(event) => {
+        showNoteBlock(api, event.target);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter') showNoteBlock(api, event.target);
+        else noteKeys.onKeyDown(event);
+      }}
     >
       <div className="live-score-content" style={{ width: NAME_WIDTH + width }}>
         <ScoreRows

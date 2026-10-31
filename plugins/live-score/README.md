@@ -48,8 +48,9 @@ project.
   order). Left and Right move from note to note in time; Up and Down move to the nearest note on
   the staff above or below. Each note reads out what it is and where, like "C 4, quarter note,
   bar 2, turtle 1"; a drum says its instrument's short name; a move says what it did and its
-  run time in seconds. A picked note shows in the theme's accent. Clicking a note does nothing
-  yet.
+  run time in seconds. A picked note shows in the theme's accent.
+- **Click to find:** clicking a note, drum or move (or Enter on it) shows the block that played
+  it in the editor, through `api.tools.showBlock`.
 - **Bar lines** come from music's meter: one goes before each note that starts a new bar, with
   the bar's number. A new meter starts a new bar at the thread's next note. A pickup is not
   counted.
