@@ -34,7 +34,7 @@ export default defineBlock({
         ? pitchFromSemitone(semitoneOfNumber(number, thread, tuning), 'solfege', tuning, 'flat')
         : edoPitchOfNumber(number, thread, tuning, stepsPerOctave);
     yield* addToNote(player, (note) => {
-      addPitch(player.settings, thread, note, pitch);
+      addPitch(player, note, pitch);
     });
   },
 });

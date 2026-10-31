@@ -54,6 +54,9 @@ test('a note sends music.notePlayed with its pitches, times and place in the mus
         length: 2 * QUARTER_SECONDS,
         wholeNotesPlayed: '0',
         noteValue: '1/2',
+        block: 'block1',
+        pitchBlocks: ['block1'],
+        drumBlocks: [],
       },
     },
   ]);

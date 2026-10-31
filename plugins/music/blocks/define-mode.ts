@@ -26,7 +26,7 @@ export default defineBlock({
     const thread = ctx.memory(musicMemory);
     const outer = { building: thread.building, definingMode: thread.definingMode };
     const collected: number[] = [];
-    thread.building = emptyNote(makeFraction(0, 1));
+    thread.building = emptyNote(makeFraction(0, 1), ctx.block);
     thread.definingMode = collected;
     const signal = yield* ctx.runMouth('do');
     thread.building = outer.building;

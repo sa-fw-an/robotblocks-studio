@@ -64,7 +64,7 @@ function bookPitchParts(player: Player, note: PlannedNote): void {
 /** Books every pitch and drum of a planned note with the sound service, at the note's exact start (07 §4). */
 export function bookSounds(player: Player, note: PlannedNote): void {
   bookPitchParts(player, note);
-  for (const drum of note.drums) {
+  for (const { drum } of note.drums) {
     const hit: HitBooking = {
       channel: channelOf(player, drum),
       instrument: drum,
@@ -82,12 +82,15 @@ export function sendNotePlayed(player: Player, note: PlannedNote): void {
   player.send('music.notePlayed', {
     thread: player.ctx.thread.id,
     pitches: note.pitches.map((pitch) => pitch.text),
-    drums: note.drums,
+    drums: note.drums.map(({ drum }) => drum),
     instrument: note.instrument,
     start: note.start,
     length: note.end - note.start,
     wholeNotesPlayed: fractionToText(note.wholeNotesBefore),
     noteValue: fractionToText(note.noteValue),
     ...notationFields(note.notation),
+    block: note.block,
+    pitchBlocks: note.pitches.map((pitch) => pitch.block),
+    drumBlocks: note.drums.map(({ block }) => block),
   });
 }

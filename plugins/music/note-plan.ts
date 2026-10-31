@@ -22,6 +22,7 @@ const HIGHEST_VOLUME = 100;
 
 type NoteSounds = Pick<
   PlannedNote,
+  | 'block'
   | 'pitches'
   | 'drums'
   | 'instrument'
@@ -94,8 +95,8 @@ function glideOf(
 }
 
 // Each drum plays at its own volume from `set-drum-volume`, else at the thread's volume (11 §5.6).
-function drumVolumesOf(thread: MusicThreadMemory, drums: readonly string[], volume: number) {
-  return Object.fromEntries(drums.map((drum) => [drum, thread.drumVolumes[drum] ?? volume]));
+function drumVolumesOf(thread: MusicThreadMemory, drums: PlannedNote['drums'], volume: number) {
+  return Object.fromEntries(drums.map(({ drum }) => [drum, thread.drumVolumes[drum] ?? volume]));
 }
 
 function soundsOf(player: Player, thread: MusicThreadMemory, built: NoteBeingBuilt, bpm: number) {
@@ -103,6 +104,7 @@ function soundsOf(player: Player, thread: MusicThreadMemory, built: NoteBeingBui
   const instrument = instrumentOf(player.settings, thread);
   const volume = thread.volume;
   const sounds: NoteSounds = {
+    block: built.block,
     pitches,
     drums: built.drums,
     instrument,
