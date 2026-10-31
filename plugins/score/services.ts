@@ -78,8 +78,10 @@ export type Score = {
   parts: ScorePart[];
 };
 
-/** The `score` service: reads what a headless render played as sheet music, for the sheet music exporters (11 §6.2). */
+/** The `score` service: reads what a headless render played as sheet music, for the sheet music exporters and the Live score (11 §6.2, §6.4). */
 export type ScoreService = {
   /** Turns the `music.notePlayed` messages of a render of this project into a score. */
   read(project: Project, render: HeadlessRender): Score;
+  /** Where a drum sits on a drum staff, by its instrument's full name, like `drums.snare`: the same place the exporters use. */
+  placeDrum(instrument: string): ScoreDrum;
 };
