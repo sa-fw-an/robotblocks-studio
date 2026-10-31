@@ -171,6 +171,17 @@
   stroke: var(--ui-accent);
 }
 
+/* A turtle pose under each move: calm, in the text colour, never louder than the notes. */
+.live-score-pose-skin {
+  fill: var(--ui-muted);
+}
+
+.live-score-pose-shell {
+  fill: var(--ui-panel);
+  stroke: var(--ui-text);
+  stroke-width: 0.9;
+}
+
 /* A click on an empty spot of the piano roll adds a note there. */
 .live-score-roll {
   cursor: cell;

@@ -32,7 +32,10 @@ const MOVE_KINDS: readonly MoveKind[] = [
   'setXY',
 ];
 
-/** A `turtle.moved` message: the move, its block, the run time it happened at, and the numbers the block used. */
+/** Where a turtle stands, in stage units, and the way it faces, in degrees clockwise from up. */
+export type Pose = { x: number; y: number; heading: number };
+
+/** A `turtle.moved` message: the move, its block, the run time it happened at, the numbers the block used, and the pose it left the turtle in. */
 export type TurtleMoved = {
   thread: number;
   at: number;
@@ -44,6 +47,7 @@ export type TurtleMoved = {
   heading?: number;
   x?: number;
   y?: number;
+  to?: Pose;
 };
 
 // Messages come from other plugins and the engine, so each field is checked before it is used.
@@ -67,6 +71,16 @@ function numberListIn(data: PlainObject, field: string): number[] {
   const value = data[field];
   if (!Array.isArray(value)) return [];
   return value.filter((item) => typeof item === 'number');
+}
+
+function poseIn(data: PlainObject, field: string): Pose | undefined {
+  const value = data[field];
+  if (!isPlainObject(value)) return undefined;
+  const { x, y, heading } = value;
+  if (typeof x !== 'number' || typeof y !== 'number' || typeof heading !== 'number') {
+    return undefined;
+  }
+  return { x, y, heading };
 }
 
 function fractionIn(data: PlainObject, field: string): Fraction | undefined {
@@ -127,6 +141,7 @@ export function readTurtleMoved(message: SentMessage): TurtleMoved | undefined {
     heading: numberIn(data, 'heading'),
     x: numberIn(data, 'x'),
     y: numberIn(data, 'y'),
+    to: poseIn(data, 'to'),
   };
 }
 

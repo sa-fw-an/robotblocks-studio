@@ -6,6 +6,7 @@ import { moveWords, numberText } from '../move-words';
 import { moveLabel } from '../note-labels';
 import type { Labels } from '../note-labels';
 import { NAME_WIDTH } from './staff-name';
+import { TurtlePoses } from './turtle-pose';
 
 // How far apart the turtle clef's lines are, in pixels, with room for a number above each stem.
 const CLEF_LINE_GAP = 28;
@@ -44,7 +45,12 @@ const ARROW_POINTS: Record<string, [number, number][]> = {
   ],
 };
 
-const CLEF_HEIGHT = 2 * CLEF_MARGIN + (CLEF_LINES.length - 1) * CLEF_LINE_GAP;
+// Under the bottom line's margin, a band for the turtle poses.
+const POSE_BAND = 20;
+const POSE_BELOW_MARGIN = 6;
+const LAST_LINE_Y = CLEF_MARGIN + (CLEF_LINES.length - 1) * CLEF_LINE_GAP;
+const POSE_Y = LAST_LINE_Y + CLEF_MARGIN + POSE_BELOW_MARGIN;
+const CLEF_HEIGHT = LAST_LINE_Y + CLEF_MARGIN + POSE_BAND;
 // Each line's name sits just above it, at the right of the name column.
 const NAME_RIGHT_GAP = 6;
 const NAME_ABOVE_LINE = 3;
@@ -160,6 +166,7 @@ export function TurtleClef(props: { moves: PlannedMove[]; width: number; labels:
       {moves.map((planned, index): ReactNode => (
         <MoveNote key={index} planned={planned} labels={labels} />
       ))}
+      <TurtlePoses moves={moves} y={POSE_Y} />
     </svg>
   );
 }
