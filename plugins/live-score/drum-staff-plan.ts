@@ -34,11 +34,15 @@ function headShape(instrument: string, place: ScoreDrum): DrumHeadShape {
   return 'round';
 }
 
+/** The step a drum sits on, counted in letters from C0, as a pitch staff counts them. */
+export function drumStep(place: ScoreDrum): number {
+  return place.octave * LETTERS_PER_OCTAVE + LETTERS.indexOf(place.step);
+}
+
 function plannedDrums(note: LiveNote, placeDrum: PlaceDrum): PlannedDrum[] {
   return note.drums.map(({ instrument, block }) => {
     const place = placeDrum(instrument);
-    const step = place.octave * LETTERS_PER_OCTAVE + LETTERS.indexOf(place.step);
-    return { note, instrument, block, step, shape: headShape(instrument, place) };
+    return { note, instrument, block, step: drumStep(place), shape: headShape(instrument, place) };
   });
 }
 

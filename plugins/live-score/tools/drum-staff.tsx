@@ -45,6 +45,7 @@ function DrumNote(props: { drum: PlannedDrum; range: StaffRange; labels: Labels 
       className="live-score-note"
       data-block={drum.block}
       data-note={drum.note.block}
+      data-edit="drum"
       data-x={x}
       aria-label={drumLabel(labels, drum.instrument, drum.note)}
     >

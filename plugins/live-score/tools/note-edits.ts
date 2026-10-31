@@ -1,4 +1,5 @@
 import type { PluginApi } from '@rbs/plugin-api';
+import { editDrum } from '../edit-drum';
 import { stepNoteLength, stretchNoteLength } from '../edit-length';
 import { editPitch } from '../edit-pitch';
 import { ROW_PIXELS } from '../piano-roll-plan';
@@ -7,13 +8,25 @@ import { STEP_PIXELS } from '../staff-layout';
 import { PIXELS_PER_SECOND } from '../timeline';
 import type { NoteDrop } from './use-note-drag';
 
-// How far a pitch moves for one written step: a step of the staff, or a row of the piano roll.
-const PIXELS_PER_STEP: Record<string, number> = { pitch: STEP_PIXELS, 'roll-pitch': ROW_PIXELS };
-const PITCH_KEYS: Record<string, number> = { ArrowUp: 1, ArrowDown: -1 };
+// How far a head moves for one step: a step of the staff, or a row of the piano roll.
+const PIXELS_PER_STEP: Record<string, number> = {
+  pitch: STEP_PIXELS,
+  'roll-pitch': ROW_PIXELS,
+  drum: STEP_PIXELS,
+};
+const UP_DOWN_KEYS: Record<string, number> = { ArrowUp: 1, ArrowDown: -1 };
 const LENGTH_KEYS: Record<string, 1 | -1> = { 'Shift+ArrowRight': 1, 'Shift+ArrowLeft': -1 };
 
-function blockOf(note: Element): string {
-  return note.getAttribute('data-block') ?? '';
+// A pitch moves by written steps; a drum moves to another drum's line.
+function moveUpOrDown(
+  api: PluginApi,
+  keeper: ScoreKeeper,
+  note: Element,
+  steps: number,
+): string | undefined {
+  const block = note.getAttribute('data-block') ?? '';
+  if (note.getAttribute('data-edit') === 'drum') return editDrum(api, keeper, block, steps);
+  return editPitch(api, keeper, block, steps);
 }
 
 /** What letting go of a dragged note changes, as the words to show; undefined when it changes nothing. */
@@ -24,9 +37,9 @@ export function dropEdit(api: PluginApi, keeper: ScoreKeeper, drop: NoteDrop): s
   }
   const pixels = PIXELS_PER_STEP[drop.edit];
   if (pixels === undefined) return undefined;
-  // Up the screen is up in pitch.
+  // Up the screen is up.
   const steps = Math.round(-drop.dy / pixels);
-  return steps === 0 ? undefined : editPitch(api, keeper, blockOf(drop.note), steps);
+  return steps === 0 ? undefined : moveUpOrDown(api, keeper, drop.note, steps);
 }
 
 /** What a key, like `ArrowUp` or `Shift+ArrowLeft`, changes on a picked note, as the words to show; undefined when it changes nothing there. */
@@ -42,7 +55,7 @@ export function keyEdit(
     return stepNoteLength(api, keeper, noteBlock, direction);
   }
   const edit = note.getAttribute('data-edit');
-  const steps = PITCH_KEYS[key];
+  const steps = UP_DOWN_KEYS[key];
   if (steps === undefined || edit === null || PIXELS_PER_STEP[edit] === undefined) return undefined;
-  return editPitch(api, keeper, blockOf(note), steps);
+  return moveUpOrDown(api, keeper, note, steps);
 }
