@@ -42,6 +42,15 @@ export type NoteMarks = {
   hairpinEnd?: HairpinKind;
 };
 
+/** Where a written note came from, for the Live score: when it sounds, in seconds of run time, for how long, and the blocks that played it, in the order of its pitches and drums. A rest has no blocks. */
+export type NoteSource = {
+  at: number;
+  seconds: number;
+  block: string;
+  pitchBlocks: string[];
+  drumBlocks: string[];
+};
+
 /** One note head (or rest) as it is written. A played note that no single note head can show is written as several, tied. */
 export type WrittenNote = {
   // Empty in both lists: a rest.
@@ -59,6 +68,8 @@ export type WrittenNote = {
   // Only on the first note head after a change.
   change?: ScoreChange;
   marks?: NoteMarks;
+  // Only in the Live score's parts; a note split into tied heads gives each head its share of the time.
+  source?: NoteSource;
 };
 
 /** One bar of a part. */
@@ -92,10 +103,34 @@ export type Score = {
   parts: ScorePart[];
 };
 
+/** A key, meter or tempo a thread set before a note, as music's messages said it: the key's tonic and mode by music's names, like `Bb` and `major`. */
+export type HeardChange = {
+  key?: { tonic: string; mode: string };
+  meter?: ScoreMeter;
+  tempo?: number;
+};
+
+/** One note the Live score heard, in the order its thread played: its pitches and drums with the blocks that gave them, where it starts and how long it is in whole notes and in seconds of run time, and what its thread changed since its note before. */
+export type HeardNote = {
+  pitches: { text: string; hz?: number; block: string }[];
+  drums: { instrument: string; block: string }[];
+  block: string;
+  start: Fraction;
+  value: Fraction;
+  at: number;
+  seconds: number;
+  change?: HeardChange;
+};
+
+/** One thread's music as the Live score writes it: its pitches, its drum kit and its percussion line, each a part when it played any, and the tempo it starts at. */
+export type HeardScore = { pitch?: ScorePart; kit?: ScorePart; line?: ScorePart; tempo: number };
+
 /** The `score` service: reads what a headless render played as sheet music, for the sheet music exporters and the Live score (11 §6.2, §6.4). */
 export type ScoreService = {
   /** Turns the `music.notePlayed` messages of a render of this project into a score. */
   read(project: Project, render: HeadlessRender): Score;
+  /** Writes the notes one thread played so far as sheet music, by the same rules as `read`, each written note keeping its time and blocks, for the Live score. */
+  writeHeard(project: Project, notes: readonly HeardNote[]): HeardScore;
   /** How a drum is written, by its instrument's full name, like `drums.snare`: the same place, head and staff the exporters use. */
   placeDrum(instrument: string): ScoreDrum;
 };

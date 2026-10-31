@@ -8,7 +8,7 @@ import type {
   SentMessage,
 } from '@rbs/plugin-api';
 import type { SoundBookings } from '../sound/services';
-import type { HairpinKind } from './services';
+import type { HairpinKind, NoteSource } from './services';
 import { readChange } from './played-changes';
 import type { PlayedChange } from './played-changes';
 
@@ -28,6 +28,8 @@ export type PlayedNote = {
   volume?: number;
   // What the thread changed since its note before: key, meter or tempo.
   change?: PlayedChange;
+  // Only for the Live score: the time and blocks of what it heard.
+  source?: NoteSource;
 };
 
 /** Everything one thread played, in order. */

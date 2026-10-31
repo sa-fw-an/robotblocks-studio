@@ -1,8 +1,9 @@
-import { addFractions, makeFraction, multiplyFractions } from '@rbs/plugin-api';
+import { addFractions, fractionToNumber, makeFraction, multiplyFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import { isPowerOfTwoValue, noteHeadsFor, restHeadsFor } from './note-heads';
 import type {
   NoteMarks,
+  NoteSource,
   ScoreChange,
   ScoreDrum,
   ScorePitch,
@@ -17,6 +18,7 @@ export type ScoreEvent = {
   length: Fraction;
   change?: ScoreChange;
   marks?: NoteMarks;
+  source?: NoteSource;
 };
 
 /** The odd part of a length's bottom: 3 for 1/12, 1 for 1/8. More than 1 means the note is in a tuplet. */
@@ -86,6 +88,23 @@ export function markHeads(heads: readonly WrittenNote[], event: ScoreEvent): voi
   if (Object.keys(ends).length > 0) last.marks = { ...last.marks, ...ends };
 }
 
+/** Gives each note head written for an event its share of the event's time, for the Live score: heads in order, from the event's start. */
+export function timeHeads(heads: readonly WrittenNote[], event: ScoreEvent): void {
+  const source = event.source;
+  if (source === undefined) return;
+  const eventLength = fractionToNumber(event.length);
+  let done = 0;
+  for (const head of heads) {
+    const share = fractionToNumber(head.length) / eventLength;
+    head.source = {
+      ...source,
+      at: source.at + (done / eventLength) * source.seconds,
+      seconds: share * source.seconds,
+    };
+    done += fractionToNumber(head.length);
+  }
+}
+
 // A tuplet closes once its notes add up to a plain value, like three 1/12 notes making 1/4.
 /** How many events from `first` on make one tuplet: same tuplet size, until they add up to a plain value. */
 export function tupletGroupSize(events: readonly ScoreEvent[], first: number): number {
@@ -114,6 +133,7 @@ export function writeTuplet(events: readonly ScoreEvent[]): WrittenNote[] {
   const notes = events.flatMap((event) => {
     const heads = writeEvent(event, event.length, { actual, normal, place: 'middle' });
     markHeads(heads, event);
+    timeHeads(heads, event);
     return heads;
   });
   return notes.map((note, index) => ({

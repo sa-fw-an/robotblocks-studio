@@ -6,6 +6,7 @@ import {
   isRest,
   markHeads,
   tupletGroupSize,
+  timeHeads,
   tupletSize,
   writeEvent,
   writeRest,
@@ -55,6 +56,7 @@ function addPlainEvent(bars: Bars, event: ScoreEvent): void {
     heads.push(...notes);
   }
   markHeads(heads, event);
+  timeHeads(heads, event);
 }
 
 /** How long one bar of a meter is, in whole notes. */

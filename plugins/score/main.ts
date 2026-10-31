@@ -3,6 +3,7 @@ import type { PluginApi } from '@rbs/plugin-api';
 import type { DrumsNamesService } from '../drums/services';
 import { scoreDrum } from './drum-names';
 import { readScore } from './read-score';
+import { writeHeard } from './write-heard';
 import type { ScoreService } from './services';
 
 function makeScoreService(api: PluginApi): ScoreService {
@@ -11,6 +12,7 @@ function makeScoreService(api: PluginApi): ScoreService {
     api.services.find<DrumsNamesService>('drums.names')?.nameOf(instrument) ?? instrument;
   return {
     read: (project, render) => readScore(project, render, nameOf),
+    writeHeard: (project, notes) => writeHeard(project, notes, nameOf),
     placeDrum: (instrument) => scoreDrum(instrument, nameOf),
   };
 }
