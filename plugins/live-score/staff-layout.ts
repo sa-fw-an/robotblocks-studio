@@ -1,5 +1,5 @@
-/** A pitch staff's clef: treble, bass, or both joined as a grand staff. */
-export type Clef = 'treble' | 'bass' | 'grand';
+/** A staff's clef: treble, bass, both joined as a grand staff, or the one line of a percussion line. */
+export type Clef = 'treble' | 'bass' | 'grand' | 'line';
 
 /** The steps a staff shows, top and bottom. A step is a line or a space: C4 is step 28, D4 is 29. */
 export type StaffRange = { top: number; bottom: number };
@@ -11,6 +11,8 @@ const MIDDLE_C = 28;
 // The steps of each clef's five lines, bottom to top: E4 to F5, and G2 to A3.
 const TREBLE_LINES = [30, 32, 34, 36, 38];
 const BASS_LINES = [18, 20, 22, 24, 26];
+// A percussion line's one line is where a five-line staff's middle line is.
+const ONE_LINE = [34];
 // Each staff's middle line: B4 and D3.
 const TREBLE_MIDDLE = 34;
 const BASS_MIDDLE = 22;
@@ -28,6 +30,7 @@ export function chooseClef(steps: readonly number[]): Clef {
 /** The steps of a clef's lines. */
 export function staffLines(clef: Clef): number[] {
   if (clef === 'treble') return TREBLE_LINES;
+  if (clef === 'line') return ONE_LINE;
   if (clef === 'bass') return BASS_LINES;
   return [...BASS_LINES, ...TREBLE_LINES];
 }
@@ -62,7 +65,7 @@ export function staffHeight(range: StaffRange): number {
 
 /** The step a stem turns at: notes below it point their stems up. */
 export function middleStep(clef: Clef): number {
-  if (clef === 'treble') return TREBLE_MIDDLE;
+  if (clef === 'treble' || clef === 'line') return TREBLE_MIDDLE;
   if (clef === 'bass') return BASS_MIDDLE;
   return MIDDLE_C;
 }

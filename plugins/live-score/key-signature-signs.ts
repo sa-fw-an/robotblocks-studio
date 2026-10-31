@@ -13,6 +13,7 @@ const BASS_OFFSET = -14;
 function clefOffsets(clef: Clef): number[] {
   if (clef === 'treble') return [0];
   if (clef === 'bass') return [BASS_OFFSET];
+  if (clef === 'line') return [];
   return [0, BASS_OFFSET];
 }
 

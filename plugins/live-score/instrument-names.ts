@@ -16,10 +16,14 @@ export function instrumentChanges(notes: readonly LiveNote[]): InstrumentChange[
   return changes;
 }
 
-// Scores name an instrument with a capital, like "Flute"; a word with no capitals stays as it is.
+// Scores name an instrument with a capital, like "Flute"; a script with no capitals stays as it is.
+/** A name as a score writes it, with a capital first letter. */
+export function capitalized(name: string): string {
+  return name.charAt(0).toLocaleUpperCase() + name.slice(1);
+}
+
 /** An instrument's name as a score writes it, in the language shown, from the sound plugin; without it, its full name. */
 export function instrumentName(api: PluginApi, instrument: string): string {
   const words = api.services.find<SoundNamesService>('sound.names')?.nameOf(instrument);
-  const name = words ?? instrument;
-  return name.charAt(0).toLocaleUpperCase() + name.slice(1);
+  return capitalized(words ?? instrument);
 }

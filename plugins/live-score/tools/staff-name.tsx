@@ -42,11 +42,11 @@ function NameLines({ clef, range }: { clef: Clef; range: StaffRange }) {
 }
 
 /** The drum staff's percussion clef. */
-export function PercussionSign({ range }: { range: StaffRange }) {
+export function PercussionSign({ clef, range }: { clef: 'treble' | 'line'; range: StaffRange }) {
   const top = stepY(range, PERCUSSION_TOP);
   return (
     <svg className="live-score-clef" width={NAME_WIDTH} height={staffHeight(range)} aria-hidden>
-      <NameLines clef="treble" range={range} />
+      <NameLines clef={clef} range={range} />
       {PERCUSSION_BARS_X.map((x) => (
         <rect
           key={x}

@@ -28,7 +28,7 @@ function findSound(api: PluginApi): SoundService | undefined {
   return api.services.find<SoundService>('sound');
 }
 
-// A note on the drum staff plays its drums; on the pitch staff or piano roll, its pitches.
+// A note on a drum staff or the percussion line plays its drums; on the pitch staff or piano roll, its pitches.
 function playNote(api: PluginApi, score: LiveScore, element: Element): void {
   const sound = findSound(api);
   const start = Number(element.getAttribute('data-start'));
@@ -37,7 +37,8 @@ function playNote(api: PluginApi, score: LiveScore, element: Element): void {
     (found) => found.start <= start && start < found.start + found.length,
   );
   if (sound === undefined || note === undefined) return;
-  const isDrum = element.closest('[data-staff]')?.getAttribute('data-staff') === 'drum';
+  const staff = element.closest('[data-staff]')?.getAttribute('data-staff');
+  const isDrum = staff === 'drum' || staff === 'line';
   playNoteNow(sound, note, isDrum ? 'drums' : 'pitches');
 }
 

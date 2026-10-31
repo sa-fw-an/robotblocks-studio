@@ -76,6 +76,12 @@ function OvalHead({ note, x, y }: { note: PlannedNote; x: number; y: number }) {
   );
 }
 
+// A percussion line has one line, so its sounds can't be dragged to another drum.
+function editOf(sound: PlannedSound): string | undefined {
+  if (sound.pitch !== undefined) return 'pitch';
+  return sound.drum?.staff === 'kit' ? 'drum' : undefined;
+}
+
 type SoundProps = {
   note: PlannedNote;
   sound: PlannedSound;
@@ -95,7 +101,7 @@ function SoundHead({ note, sound, range, clef, labels }: SoundProps) {
       className="live-score-note"
       data-block={sound.block}
       data-note={note.written.source?.block}
-      data-edit={sound.pitch === undefined ? 'drum' : 'pitch'}
+      data-edit={editOf(sound)}
       data-x={x}
       data-start={note.at}
       aria-label={writtenLabel(labels, name, note)}
