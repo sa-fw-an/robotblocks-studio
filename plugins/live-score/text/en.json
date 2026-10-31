@@ -7,5 +7,7 @@
   },
   "empty": "Press Play to see the score here.",
   "turtleNumber": "turtle {number}",
-  "follow": "Follow"
+  "follow": "Follow",
+  "pianoRoll": "Piano roll",
+  "centsFromKey": "{cents} cents from {key}"
 }

@@ -18,8 +18,8 @@ export type Playhead = {
   onScroll: () => void;
 };
 
-// Notes are booked a little ahead of their sound, so the playhead reads the audio clock, not the newest note (07 §4).
-function runTimeNow(api: PluginApi): number {
+/** The run time sounding now, from the audio clock: notes are booked a little ahead of their sound (07 §4). */
+export function runTimeNow(api: PluginApi): number {
   return api.time.now() - api.time.toClockTime(0);
 }
 

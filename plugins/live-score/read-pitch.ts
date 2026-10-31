@@ -28,6 +28,8 @@ const SHARP_SPELLING = [
   [5, 1],
   [6, 0],
 ];
+// Semitones above C for each letter, C to B.
+const LETTER_SEMITONES = [0, 2, 4, 5, 7, 9, 11];
 const SEMITONES_PER_OCTAVE = 12;
 const CENTS_PER_SEMITONE = 100;
 const A4_HERTZ = 440;
@@ -64,14 +66,27 @@ function readNamedPitch(match: RegExpExecArray): StaffPitch | undefined {
   return { letter: found.letter, alter, octave: Number(match[2]), cents: Number(match[3] ?? 0) };
 }
 
+/** The key this many semitones above C0, spelled with a sharp when it is a black key, with no cents. */
+export function spellKey(semitones: number): StaffPitch {
+  const inOctave =
+    ((semitones % SEMITONES_PER_OCTAVE) + SEMITONES_PER_OCTAVE) % SEMITONES_PER_OCTAVE;
+  const [letter = 0, alter = 0] = SHARP_SPELLING[inOctave] ?? [];
+  return { letter, alter, octave: Math.floor(semitones / SEMITONES_PER_OCTAVE), cents: 0 };
+}
+
+/** How high a pitch really sounds, in semitones above C0 in equal temperament, cents included. */
+export function trueSemitones(pitch: StaffPitch): number {
+  const letterSemitones = LETTER_SEMITONES[pitch.letter] ?? 0;
+  const keySemitones = pitch.octave * SEMITONES_PER_OCTAVE + letterSemitones + pitch.alter;
+  return keySemitones + pitch.cents / CENTS_PER_SEMITONE;
+}
+
 // A pitch in hertz is written as the nearest equal-tempered key, spelled with sharps.
 function readHertz(hertz: number): StaffPitch {
   const semitones = A4_SEMITONES_ABOVE_C0 + SEMITONES_PER_OCTAVE * Math.log2(hertz / A4_HERTZ);
   const nearest = Math.round(semitones);
-  const inOctave = ((nearest % SEMITONES_PER_OCTAVE) + SEMITONES_PER_OCTAVE) % SEMITONES_PER_OCTAVE;
-  const [letter = 0, alter = 0] = SHARP_SPELLING[inOctave] ?? [];
-  const octave = Math.floor(nearest / SEMITONES_PER_OCTAVE);
-  return { letter, alter, octave, cents: Math.round((semitones - nearest) * CENTS_PER_SEMITONE) };
+  const cents = Math.round((semitones - nearest) * CENTS_PER_SEMITONE);
+  return { ...spellKey(nearest), cents };
 }
 
 /** Reads a pitch as music names it in `music.notePlayed`; undefined for text that is no pitch. */

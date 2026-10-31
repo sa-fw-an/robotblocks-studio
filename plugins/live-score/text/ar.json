@@ -7,5 +7,7 @@
   },
   "empty": "اضغط تشغيل لترى النوتة هنا.",
   "turtleNumber": "السلحفاة {number}",
-  "follow": "متابعة"
+  "follow": "متابعة",
+  "pianoRoll": "لفافة البيانو",
+  "centsFromKey": "{cents} سنت عن {key}"
 }

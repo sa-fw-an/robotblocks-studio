@@ -1,8 +1,13 @@
 import { memo } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import { barLines } from '../bars';
+import type { BarLine } from '../bars';
 import type { LiveScore, LiveThread } from '../live-score';
+import { planPianoRoll } from '../piano-roll-plan';
 import { planPitchStaff } from '../pitch-staff-plan';
+import type { PitchStaffPlan } from '../pitch-staff-plan';
+import { PianoKeys } from './piano-keys';
+import { PianoRoll } from './piano-roll';
 import { PitchStaff } from './pitch-staff';
 import { ClefSign, StaffRow } from './staff-name';
 
@@ -12,29 +17,63 @@ function threadName(api: PluginApi, thread: LiveThread): string {
   return api.text.find('turtleNumber').replace('{number}', String(thread.id));
 }
 
-type ThreadRowsProps = { api: PluginApi; thread: LiveThread; width: number };
+type PitchRowProps = {
+  api: PluginApi;
+  name: string;
+  plan: PitchStaffPlan;
+  bars: BarLine[];
+  width: number;
+  isPianoRoll: boolean;
+};
 
-// A thread's staves, top to bottom; a staff shows only once something lands on it (11 §6.4).
-function ThreadRows({ api, thread, width }: ThreadRowsProps) {
-  const plan = planPitchStaff(thread.notes);
-  if (plan === undefined) return null;
+// One switch turns every pitch staff into a piano roll (11 §6.4).
+function PitchRow({ api, name, plan, bars, width, isPianoRoll }: PitchRowProps) {
+  if (!isPianoRoll) {
+    return (
+      <StaffRow name={name} kind="pitch" sign={<ClefSign clef={plan.clef} range={plan.range} />}>
+        <PitchStaff plan={plan} barLines={bars} width={width} />
+      </StaffRow>
+    );
+  }
+  const roll = planPianoRoll(plan);
+  const words = (key: string) => api.text.find(key);
   return (
-    <StaffRow
-      name={threadName(api, thread)}
-      kind="pitch"
-      sign={<ClefSign clef={plan.clef} range={plan.range} />}
-    >
-      <PitchStaff plan={plan} barLines={barLines(thread.notes)} width={width} />
+    <StaffRow name={name} kind="roll" sign={<PianoKeys api={api} roll={roll} />}>
+      <PianoRoll roll={roll} barLines={bars} width={width} words={words} />
     </StaffRow>
   );
 }
 
-type ScoreRowsProps = { api: PluginApi; score: LiveScore; changes: number; width: number };
+type ThreadRowsProps = { api: PluginApi; thread: LiveThread; width: number; isPianoRoll: boolean };
+
+// A thread's staves, top to bottom; a staff shows only once something lands on it (11 §6.4).
+function ThreadRows({ api, thread, width, isPianoRoll }: ThreadRowsProps) {
+  const plan = planPitchStaff(thread.notes);
+  if (plan === undefined) return null;
+  return (
+    <PitchRow
+      api={api}
+      name={threadName(api, thread)}
+      plan={plan}
+      bars={barLines(thread.notes)}
+      width={width}
+      isPianoRoll={isPianoRoll}
+    />
+  );
+}
+
+type ScoreRowsProps = {
+  api: PluginApi;
+  score: LiveScore;
+  changes: number;
+  width: number;
+  isPianoRoll: boolean;
+};
 
 // The score changes in place, so its count of changes tells memo when to draw it again.
-function ScoreRowsDrawing({ api, score, width }: ScoreRowsProps) {
+function ScoreRowsDrawing({ api, score, width, isPianoRoll }: ScoreRowsProps) {
   return score.threads.map((thread) => (
-    <ThreadRows key={thread.id} api={api} thread={thread} width={width} />
+    <ThreadRows key={thread.id} api={api} thread={thread} width={width} isPianoRoll={isPianoRoll} />
   ));
 }
 
