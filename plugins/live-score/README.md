@@ -47,10 +47,10 @@ find the loop block round a note.
   just after the clef). Each move is a button with its block's id; its tooltip says what it did.
 - **Turtle poses:** a tiny turtle under each move faces `to.heading` (0 up, clockwise, as on
   the stage), like a dance score's figures; a grace move's is small.
-- **Floor plan and path strip:** the turtle clef's name cell shows the whole path so far, and a
-  row above the clef has one square per bar showing the drawing up to that bar's end, its own
-  lines in the accent (a move at a bar's first moment is in that bar). Each fits its drawing,
-  from each move's `from` and `to`; pen-up moves are faint and dotted.
+- **Floor plan and path strip:** the turtle clef's name cell shows the whole path so far, left of
+  the line names (their lines start after it). A row above the clef has one square per bar: the
+  drawing up to that bar's end, its own lines in the accent (a move at a bar's first moment is in
+  that bar). Each fits its drawing, from `from` and `to`; pen-up moves are faint and dotted.
 - **Keyboard and screen readers:** the score is one Tab stop (one note at a time is in the Tab
   order). Left and Right move from note to note in time; Up and Down move to the nearest note on
   the staff above or below. Each note reads out what it is and where, like "C 4, quarter note,

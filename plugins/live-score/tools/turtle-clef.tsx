@@ -56,6 +56,12 @@ const CLEF_HEIGHT = LAST_LINE_Y + CLEF_MARGIN + POSE_BAND;
 // Each line's name sits just above it, at the right of the name column.
 const NAME_RIGHT_GAP = 6;
 const NAME_ABOVE_LINE = 3;
+// The floor plan sits at the left of the name cell, centred on the middle line. The lines carry
+// into the name cell only after it, so it never covers a line or a line's name (11 §6.4).
+const FLOOR_PLAN_SIZE = 44;
+const FLOOR_PLAN_LEFT = 6;
+const FLOOR_PLAN_GAP = 8;
+const NAME_LINES_LEFT = FLOOR_PLAN_LEFT + FLOOR_PLAN_SIZE + FLOOR_PLAN_GAP;
 
 function clefLineY(line: number): number {
   return CLEF_MARGIN + line * CLEF_LINE_GAP;
@@ -68,7 +74,7 @@ function ClefLineNames({ words }: { words: (key: string) => string }) {
         <g key={name}>
           <line
             className="live-score-line"
-            x1={0}
+            x1={NAME_LINES_LEFT}
             x2={NAME_WIDTH}
             y1={clefLineY(line)}
             y2={clefLineY(line)}
@@ -85,10 +91,6 @@ function ClefLineNames({ words }: { words: (key: string) => string }) {
     </svg>
   );
 }
-
-// The floor plan sits at the left of the name cell, centred on the middle line.
-const FLOOR_PLAN_SIZE = 44;
-const FLOOR_PLAN_LEFT = 6;
 
 /** The floor plan: the turtle's whole path so far in a small box, as a dance score shows each dancer's (11 §6.4). */
 function FloorPlan({ moves }: { moves: readonly TurtleMoved[] }) {
