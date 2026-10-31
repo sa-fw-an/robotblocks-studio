@@ -1,5 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 import { arcMoves } from '../curves';
+import { sendMoved } from '../moved-message';
 import { moveTurtle } from '../moving';
 import { angleSlot } from '../slots';
 import { findTurtle, normalHeading } from '../turtles';
@@ -20,5 +21,6 @@ export default defineBlock({
     const moves = arcMoves(turtle.heading, angle, radius);
     turtle.heading = normalHeading(turtle.heading + angle);
     moveTurtle(ctx, turtle, moves);
+    sendMoved(ctx, { kind: 'arc', angle, radius });
   },
 });

@@ -4,6 +4,7 @@ import type {
   BlockDefinition,
   MayPause,
   PlainObject,
+  PlainValue,
   PluginMemory,
   RunResult,
   Signal,
@@ -29,6 +30,7 @@ export type FakeThread = {
   insideMouth: () => void;
   // The signal the blocks inside give back, like 'break' from a stop block.
   mouthSignal: Signal | undefined;
+  sent: { name: string; data: PlainValue }[];
 };
 
 export function makeFakeRun(stage: FakeStage = makeFakeStage()): FakeRun {
@@ -82,6 +84,7 @@ export function makeFakeThread(run: FakeRun, stack = 's1'): FakeThread {
     now: 0,
     insideMouth: () => undefined,
     mouthSignal: undefined,
+    sent: [],
   };
   const ctx: BlockCtx = {
     ...memoryParts(run, stack),
@@ -100,7 +103,7 @@ export function makeFakeThread(run: FakeRun, stack = 's1'): FakeThread {
     waitForThreads: () => notInThisFake('waitForThreads'),
     random: () => notInThisFake('random'),
     setting: () => notInThisFake('settings'),
-    send: () => notInThisFake('messages'),
+    send: (name, data) => thread.sent.push({ name, data }),
     sendFrom: () => notInThisFake('messages'),
     trigger: () => notInThisFake('triggers'),
     findStacks: () => notInThisFake('findStacks'),

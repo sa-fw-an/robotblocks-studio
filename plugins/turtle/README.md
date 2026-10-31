@@ -36,4 +36,7 @@ stage service, so drawing lines up with the sound.
 
 ## Messages it sends
 
-None yet.
+- `turtle.moved`: each `forward`, `back`, `left`, `right`, `arc`, `set-heading` and `set-xy`
+  says what it did: `thread`, `block`, `kind` (`forward`, `back`, `left`, `right`, `arc`,
+  `setHeading` or `setXY`) and the numbers it used: `amount` (steps or degrees), `angle` and
+  `radius` for `arc`, `heading`, or `x` and `y`. A move through the `turtle` service sends none.

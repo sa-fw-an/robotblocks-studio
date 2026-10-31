@@ -50,3 +50,15 @@ test('Drawing and notes line up (visual and sound bookings share the same times)
   expect(noteTimes).toHaveLength(NOTES_IN_ROUND);
   expect(sortedTimes(lineTimes(stage))).toEqual(sortedTimes(noteTimes));
 });
+
+test('a headless render sends turtle.moved for each move, with its block and numbers', async () => {
+  const result = await runRound(makeFakeStage(STAGE_EDGES));
+
+  const moved = result.messages.filter((message) => message.name === 'turtle.moved');
+  expect(moved.map((message) => message.data)).toEqual(
+    expect.arrayContaining([
+      { thread: 1, block: 'forward1', kind: 'forward', amount: 50 },
+      { thread: 1, block: 'right1', kind: 'right', amount: 25 },
+    ]),
+  );
+});

@@ -75,6 +75,7 @@ export default definePlugin({
     penGreenBlock,
     penBlueBlock,
   ],
+  messages: ['moved'],
   palettes: [
     { name: 'graphics', color: 'graphics', icon: 'curve' },
     { name: 'pen', color: 'pen', icon: 'pen' },
