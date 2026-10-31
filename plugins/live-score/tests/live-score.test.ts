@@ -43,6 +43,14 @@ test('a played note lands on its thread with its pitches and the blocks that gav
   });
 });
 
+test('each pitch keeps the hertz music sent for it, in the same order', () => {
+  const score = hearAll([
+    notePlayed({ pitches: ['C 4', 'E 4'], pitchBlocks: ['p1', 'p2'], hz: [261.63, 329.63] }),
+  ]);
+
+  expect(score.threads[0]?.notes[0]?.pitches.map((pitch) => pitch.hz)).toEqual([261.63, 329.63]);
+});
+
 test('threads are named by the run.threadStarted messages, in the order they start', () => {
   const score = hearAll([
     { name: 'run.threadStarted', data: { stack: 's1', name: 'melody' } },

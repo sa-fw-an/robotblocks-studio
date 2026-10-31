@@ -23,6 +23,8 @@ function moveHeads(keeper: ScoreKeeper, pitchBlock: BlockId, steps: number): str
     for (const pitch of thread.notes.flatMap((note) => note.pitches)) {
       if (pitch.block !== pitchBlock) continue;
       pitch.text = stepPitchText(pitch.text, steps);
+      // Its old hertz no longer holds, so the piano roll places it by its new name.
+      pitch.hz = undefined;
       movedText = pitch.text;
     }
   }

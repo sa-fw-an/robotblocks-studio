@@ -41,6 +41,17 @@ test('a pitch with cents sits at its true height between two rows, and says how 
   expect(bar?.centsFromKey).toBe(-50);
 });
 
+test('a pitch that says its hertz sits at the height it really sounds, not at its name', () => {
+  const note = noteOf(['E♯ 4']);
+  // A 19-step E♯ 4 sounds 6/19 of an octave above C 4, between E and F.
+  const hz = 261.6255653 * 2 ** (6 / 19);
+  note.pitches = [{ text: 'E♯ 4', block: 'p1', hz }];
+  const staff = planPitchStaff([note]);
+  if (staff === undefined) throw new Error('no staff');
+
+  expect(planPianoRoll(staff).bars[0]?.semitones).toBeCloseTo(C4 + (6 * 12) / 19);
+});
+
 test('rows are named by key, with sharps for the black keys', () => {
   expect(keyName(C4)).toBe('C4');
   expect(keyName(C4 + 6)).toBe('F♯4');

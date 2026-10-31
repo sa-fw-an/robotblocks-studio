@@ -6,8 +6,14 @@ import type { StaffPitch } from './read-pitch';
 import { chooseClef, middleStep, staffRange, staffStep } from './staff-layout';
 import type { Clef, StaffRange } from './staff-layout';
 
-/** One pitch of a note on the staff: its text and block from the message, how it is written, and its step. */
-export type PlannedPitch = { text: string; block: string; pitch: StaffPitch; step: number };
+/** One pitch of a note on the staff: its text, block and hertz from the message, how it is written, and its step. */
+export type PlannedPitch = {
+  text: string;
+  block: string;
+  hz?: number;
+  pitch: StaffPitch;
+  step: number;
+};
 
 /** One note on the staff: its pitches, its head, and which way its stem points. */
 export type PlannedChord = {
@@ -22,9 +28,9 @@ export type PitchStaffPlan = { clef: Clef; range: StaffRange; chords: PlannedCho
 
 // A pitch that is no name or hertz, which music never sends, is left off.
 function plannedPitches(note: LiveNote): PlannedPitch[] {
-  return note.pitches.flatMap(({ text, block }) => {
+  return note.pitches.flatMap(({ text, block, hz }) => {
     const pitch = readPitch(text);
-    return pitch === undefined ? [] : [{ text, block, pitch, step: staffStep(pitch) }];
+    return pitch === undefined ? [] : [{ text, block, hz, pitch, step: staffStep(pitch) }];
   });
 }
 
