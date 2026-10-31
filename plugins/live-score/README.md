@@ -43,8 +43,8 @@ find the loop block round a note.
   an arrow and its number sits above it. An arc goes on the right line for a positive angle and
   the left line for a negative one, with a curved stem and its angle above. Set heading is a big
   head with its `heading` inside; set x/y is two stacked heads, x over y. Several moves at one
-  moment are small grace moves, bunched just before it in the order they ran. Each move is a
-  button carrying its turtle block's id, and its tooltip says what it did.
+  moment are small grace moves, bunched just before it in the order they ran (at the very start,
+  just after the clef). Each move is a button with its block's id; its tooltip says what it did.
 - **Turtle poses:** a tiny turtle under each move faces `to.heading` (0 up, clockwise, as on
   the stage), like a dance score's figures; a grace move's is small.
 - **Floor plan and path strip:** the turtle clef's name cell shows the whole path so far, and a

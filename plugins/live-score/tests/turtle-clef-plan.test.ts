@@ -39,6 +39,15 @@ test('moves that share one moment are grace moves bunched just before it, in the
   expect(Math.max(...places)).toBeLessThan(timeX(1));
 });
 
+test('grace moves at the very start sit after the clef, in the order they ran, never before it', () => {
+  const plan = planTurtleClef([move('forward', 0), move('right', 0), move('forward', 0)]);
+
+  const places = plan.map(({ x }) => x);
+  expect(Math.min(...places)).toBeGreaterThan(0);
+  expect(places).toEqual(places.toSorted((first, second) => first - second));
+  expect(new Set(places).size).toBe(3);
+});
+
 test('a move says what it did in words, with its numbers', () => {
   const words = (key: string) => (key === 'moves.arc' ? 'arc {angle}, radius {radius}' : key);
 
