@@ -39,9 +39,9 @@ find the loop block round a note.
   and hi-hats have an × head, the splash a diamond, the rest a round head. Each drum is a button
   carrying its drum block's id.
 - **Turtle clef:** five lines, one kind of move per line, top to bottom: forward, back, left,
-  right and set (set heading and set x/y), each named in the name column. A move's stem carries
-  an arrow and its number sits above it. An arc goes on the right line for a positive angle and
-  the left line for a negative one, with a curved stem and its angle above. Set heading is a big
+  right and set, each named level with its line. A stem's arrow is ↑ or ↓, a turn's ↱ or ↰ (the
+  turtle's own right and left, never mirrored), its number above. An arc goes on the right line
+  for a positive angle, left for a negative, its stem curving into the arrow. Set heading is a big
   head with its `heading` inside; set x/y is two stacked heads, x over y. Several moves at one
   moment are small grace moves, bunched just before it in the order they ran (at the very start,
   just after the clef). Each move is a button with its block's id; its tooltip says what it did.

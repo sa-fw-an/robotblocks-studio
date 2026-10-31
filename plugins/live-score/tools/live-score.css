@@ -167,10 +167,15 @@
   text-anchor: middle;
 }
 
+/* A line's name sits on its line; a halo in the name cell's colour parts the line round it. */
 .live-score-line-name {
   font-size: 0.5625rem;
   fill: var(--ui-muted);
   text-anchor: end;
+  paint-order: stroke;
+  stroke: var(--ui-panel);
+  stroke-width: 4px;
+  stroke-linejoin: round;
 }
 
 .live-score-note:focus-visible :is(.live-score-move-stem, .live-score-arrow, .live-score-big-head) {

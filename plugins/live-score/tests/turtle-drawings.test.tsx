@@ -81,6 +81,38 @@ test("the floor plan sits left of the turtle clef's lines in the name cell, neve
   expect(nameLines.every((line) => Number(line.getAttribute('x1')) > planRight)).toBe(true);
 });
 
+test("each turtle clef line's name sits level with its own line", async () => {
+  const liveScore = await showLiveScore();
+
+  await liveScore.send(moved(0, {}));
+
+  const clef = '[data-staff="turtle"] .live-score-clef';
+  const lineYs = [...document.querySelectorAll(`${clef} line`)].map((line) =>
+    line.getAttribute('y1'),
+  );
+  const names = [...document.querySelectorAll(`${clef} .live-score-line-name`)];
+  expect(names.map((name) => name.getAttribute('y'))).toEqual(lineYs);
+  expect(names.every((name) => name.getAttribute('dominant-baseline') === 'central')).toBe(true);
+});
+
+function arrowXs(move: string): number[] {
+  const points = document.querySelector(`[data-move="${move}"] .live-score-arrow`);
+  const pairs = (points?.getAttribute('points') ?? '').split(' ');
+  return pairs.map((pair) => Number(pair.split(',')[0]));
+}
+
+test("a right turn's arrow points right of its stem and a left turn's left, not mirrored", async () => {
+  const liveScore = await showLiveScore();
+
+  await liveScore.send(
+    moved(0, { kind: 'right', amount: 90 }),
+    moved(1, { kind: 'left', amount: 90 }),
+  );
+
+  expect(Math.min(...arrowXs('right'))).toBeGreaterThan(0);
+  expect(Math.max(...arrowXs('left'))).toBeLessThan(0);
+});
+
 test("the path strip sits above the turtle clef, one square per bar, its bar's lines in the accent", async () => {
   const liveScore = await showLiveScore();
   const notePlayed = (start: number, wholeNotesPlayed: string): SentMessage => ({
