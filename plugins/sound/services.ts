@@ -136,6 +136,12 @@ export type SoundService = {
   silence(): void;
 };
 
+/** The `sound.names` service: the words for each instrument, for the Live score's instrument names (11 §6.4). */
+export type SoundNamesService = {
+  /** An instrument's name in the language shown, by its full name: `sound.flute` gives "flute". Another plugin's instrument comes back by its full name. */
+  nameOf(instrument: string): string;
+};
+
 /** What the sound plugin records in a headless render instead of playing, by booking name (07 §13.2). */
 export type SoundBookings = {
   'sound.note': NoteBooking;

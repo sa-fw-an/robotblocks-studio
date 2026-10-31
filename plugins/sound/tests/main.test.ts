@@ -2,7 +2,7 @@ import type { PlainValue } from '@rbs/plugin-api';
 import { beforeEach, expect, test, vi } from 'vitest';
 import plugin from '../main';
 import { BUILT_IN_INSTRUMENTS } from '../instruments';
-import type { SoundMicService } from '../services';
+import type { SoundMicService, SoundNamesService } from '../services';
 import { findSoundStatus, showWhileLoading } from '../sound-status';
 import { makeFakeApi, makeFakeOutput } from './fakes';
 
@@ -197,4 +197,12 @@ test('"stop() lets go": turning the sound plugin off lets go of the microphone',
   plugin.stop?.();
 
   expect(events).toEqual(['context closed', 'track stopped']);
+});
+
+test('sound.names gives an own instrument its picker words, and another plugin its full name', () => {
+  const { api } = startedApi();
+  const names = api.services.get<SoundNamesService>('sound.names');
+
+  expect(names.nameOf('sound.flute')).toBe('instruments.flute');
+  expect(names.nameOf('timbre.bright')).toBe('timbre.bright');
 });

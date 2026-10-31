@@ -1,5 +1,6 @@
 import { definePlugin } from '@rbs/plugin-api';
 import type { PluginApi, RunInfo } from '@rbs/plugin-api';
+import { makeNamesService } from './instrument-names';
 import { instrumentSlot } from './instrument-slot';
 import { BUILT_IN_INSTRUMENTS } from './instruments';
 import type { SoundService } from './services';
@@ -54,6 +55,7 @@ export default definePlugin({
     const mic = makeMicService(browserMicDevices, api.engine);
     api.services.provide('sound.mic', mic);
     api.services.provide('sound.pitch', soundPitchService);
+    api.services.provide('sound.names', makeNamesService(api));
     startSoundStatus(api, output);
     const stopListening = unlockOnTouch(output);
     letGoOfSound = () => {

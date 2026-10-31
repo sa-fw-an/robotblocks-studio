@@ -1,4 +1,5 @@
-import type { PlainValue } from '@rbs/plugin-api';
+import type { PlainValue, PluginApi } from '@rbs/plugin-api';
+import type { SoundNamesService } from './services';
 
 const OWN_PREFIX = 'sound.';
 
@@ -13,4 +14,16 @@ export function instrumentFromText(text: string): string | undefined {
   const name = text.trim().toLowerCase().replaceAll(' ', '-');
   if (name === '') return undefined;
   return name.includes('.') ? name : `${OWN_PREFIX}${name}`;
+}
+
+// Other plugins' words can't be looked up, so their instruments show by full name (09 §9).
+/** An instrument's words in the language shown, as the instrument picker shows them. */
+export function instrumentWord(api: PluginApi, instrument: string): string {
+  const text = instrumentToText(instrument);
+  return text === instrument ? instrument : api.text.find(`instruments.${text}`);
+}
+
+/** The `sound.names` service, which finds its words in the language shown each time it is asked. */
+export function makeNamesService(api: PluginApi): SoundNamesService {
+  return { nameOf: (instrument) => instrumentWord(api, instrument) };
 }

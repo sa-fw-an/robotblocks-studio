@@ -19,6 +19,7 @@ Nothing.
 - `sound.render`: plays a headless render's `sound.*` bookings into an offline audio graph (Tone's `Offline`), through the same instruments, effects and limiter as live play, and gives back the samples, for WAV export (07 §13.2). In `sound-render.ts`. Inside it, voices are never let go early, because an offline render runs all its timers before it renders.
 - `sound.mic`: the one microphone, shared by the mic blocks and the tuner (07 §14). `open()` asks for it after a click like Play and gives false if the user says no; `read()` gives the loudness now (0 to 100, the wave's root mean square times 100), the loudest frequency in Hz and how sure that pitch is; `close()` lets go. It listens through a plain Web Audio analyser in `mic.ts`, outside Tone, and reads 0 while closed or refused, and in a headless render, so an export never reads the room. Turning the plugin off lets go too.
 - `sound.pitch`: `findPitch(bytes)` decodes a sound file in the browser and finds its main pitch in Hz, from its loudest 2048 samples, with the YIN method (`find-pitch.ts`). It gives undefined for silence or noise. The Sampler's tuner uses it.
+- `sound.names`: `nameOf(instrument)` gives an instrument's words in the language shown, the same the instrument picker shows (`sound.flute` is "flute"); another plugin's instrument comes back by its full name. The Live score names its pitch staves with it.
 
 ## Instruments
 
