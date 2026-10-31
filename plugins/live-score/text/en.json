@@ -45,10 +45,12 @@
   "edit": {
     "changed": "Changed to {value}.",
     "fromBlocks": "This comes from other blocks. Change it in the blocks.",
-    "onlyInBlocks": "This can only be changed in the blocks."
+    "onlyInBlocks": "This can only be changed in the blocks.",
+    "setDrum": "This drum comes from a set drum block. Change it in the blocks."
   },
   "steps": {
     "pitch": "Change a pitch on the Live score",
-    "length": "Change a note's length on the Live score"
+    "length": "Change a note's length on the Live score",
+    "drum": "Change a drum on the Live score"
   }
 }

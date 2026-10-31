@@ -64,6 +64,11 @@ project.
   - Drag the end of a piano-roll bar (or Shift+Left and Shift+Right on a picked note or drum):
     the `music.note` block's value, snapped to 1, 1/2, 1/4, 1/8, 1/16 or 1/32, saved as the
     note value slot saves it (`1`, `1/2`…). Every note of that block grows or shrinks at once.
+  - Drag a drum head up or down (or Up and Down on a picked drum): the `drums.play-drum`
+    block's drum becomes the drum on the line it lands on. Only lines where a drum of this run
+    sits have a drum, through `placeDrum`; the head goes to the nearest of them on the side it
+    moved to. A drum made by `set-drum` names a pitch block, so it can be found but not moved,
+    and the score says so.
 - **Bar lines** come from music's meter: one goes before each note that starts a new bar, with
   the bar's number. A new meter starts a new bar at the thread's next note. A pickup is not
   counted.
@@ -87,6 +92,7 @@ The parts, each in its own file:
 - `slot-edits.ts`: reads a slot before an edit and builds the edit step that sets it;
 - `pitch-step.ts`, `edit-pitch.ts`: moving a pitch by written steps;
 - `note-value-snap.ts`, `edit-length.ts`: changing a note's value;
+- `edit-drum.ts`: moving a drum to another drum's line;
 - `tools/`: the window's view; `tools/note-edits.ts` turns a drag or a key into an edit.
 
 ## Needs
