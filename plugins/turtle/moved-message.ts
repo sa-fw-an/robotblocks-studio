@@ -1,4 +1,6 @@
 import type { BlockCtx } from '@rbs/plugin-api';
+import type { Turtle } from './memory';
+import { findTurtle } from './turtles';
 
 /** What one move block did, with the numbers it used, for the `turtle.moved` message (11 §5.3). */
 type Moved =
@@ -7,7 +9,23 @@ type Moved =
   | { kind: 'setHeading'; heading: number }
   | { kind: 'setXY'; x: number; y: number };
 
-/** Says what a move block did, with its thread and block, so the Live score can draw it (11 §6.4). */
-export function sendMoved(ctx: BlockCtx, moved: Moved): void {
-  ctx.send('turtle.moved', { thread: ctx.thread.id, block: ctx.block, ...moved });
+/** Where a turtle stands and which way it faces, for the `from` and `to` of `turtle.moved`. */
+type Pose = { x: number; y: number; heading: number };
+
+/** The turtle's pose right now. A move block reads it before it moves, as its `from`. */
+export function poseOf(turtle: Turtle): Pose {
+  return { x: turtle.x, y: turtle.y, heading: turtle.heading };
+}
+
+/** Says what a move block did, where the turtle went and whether its pen drew, for the Live score (11 §6.4). */
+export function sendMoved(ctx: BlockCtx, from: Pose, moved: Moved): void {
+  const turtle = findTurtle(ctx);
+  ctx.send('turtle.moved', {
+    thread: ctx.thread.id,
+    block: ctx.block,
+    ...moved,
+    from,
+    to: poseOf(turtle),
+    isPenDown: turtle.isPenDown,
+  });
 }

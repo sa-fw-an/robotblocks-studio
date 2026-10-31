@@ -39,4 +39,6 @@ stage service, so drawing lines up with the sound.
 - `turtle.moved`: each `forward`, `back`, `left`, `right`, `arc`, `set-heading` and `set-xy`
   says what it did: `thread`, `block`, `kind` (`forward`, `back`, `left`, `right`, `arc`,
   `setHeading` or `setXY`) and the numbers it used: `amount` (steps or degrees), `angle` and
-  `radius` for `arc`, `heading`, or `x` and `y`. A move through the `turtle` service sends none.
+  `radius` for `arc`, `heading`, or `x` and `y`. It also says where the turtle was and where it
+  went, `from` and `to` (each `{ x, y, heading }`, after any wrap), and `isPenDown`, for the Live
+  score's path strip. A move through the `turtle` service sends none.

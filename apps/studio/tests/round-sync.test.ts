@@ -57,8 +57,8 @@ test('a headless render sends turtle.moved for each move, with its block and num
   const moved = result.messages.filter((message) => message.name === 'turtle.moved');
   expect(moved.map((message) => message.data)).toEqual(
     expect.arrayContaining([
-      { thread: 1, block: 'forward1', kind: 'forward', amount: 50 },
-      { thread: 1, block: 'right1', kind: 'right', amount: 25 },
+      expect.objectContaining({ thread: 1, block: 'forward1', kind: 'forward', amount: 50 }),
+      expect.objectContaining({ thread: 1, block: 'right1', kind: 'right', amount: 25 }),
     ]),
   );
 });
