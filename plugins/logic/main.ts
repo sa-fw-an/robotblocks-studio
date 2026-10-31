@@ -135,7 +135,7 @@ export default definePlugin({
   templates: LOGIC_TEMPLATES,
   colors,
   memory,
-  messages: ['printed'],
+  messages: ['printed', 'passStarted'],
   triggers: [{ name: 'broadcast' }],
   pieces: [
     {

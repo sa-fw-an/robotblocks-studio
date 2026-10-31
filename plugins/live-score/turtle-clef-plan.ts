@@ -9,6 +9,9 @@ export type PlannedMove = { move: TurtleMoved; line: number; x: number; isGrace:
 
 // Grace moves sit this far apart, all just before their moment.
 const GRACE_GAP = 12;
+// A small lead-in after the clef: grace moves at the very start begin here, never under the
+// name column (11 §6.4).
+const LEAD_IN = 12;
 
 // An arc goes on the line of the way it turns: a positive angle turns right, as `right` does.
 function lineOf(move: TurtleMoved): number {
@@ -28,6 +31,13 @@ function groupByMoment(moves: readonly TurtleMoved[]): TurtleMoved[][] {
   return groups;
 }
 
+// Where a moment's first grace move goes: far enough before it for the whole group, but never
+// before the lead-in.
+function firstGraceX(group: readonly TurtleMoved[]): number {
+  const at = group[0]?.at ?? 0;
+  return Math.max(timeX(at) - group.length * GRACE_GAP, LEAD_IN);
+}
+
 /** Lays out a thread's moves on the turtle clef. A move alone at its moment sits at that moment; several at one moment are grace moves bunched just before it, in the order they ran. */
 export function planTurtleClef(moves: readonly TurtleMoved[]): PlannedMove[] {
   return groupByMoment(moves).flatMap((group) => {
@@ -35,7 +45,7 @@ export function planTurtleClef(moves: readonly TurtleMoved[]): PlannedMove[] {
     return group.map((move, index) => ({
       move,
       line: lineOf(move),
-      x: timeX(move.at) - (isGrace ? (group.length - index) * GRACE_GAP : 0),
+      x: isGrace ? firstGraceX(group) + index * GRACE_GAP : timeX(move.at),
       isGrace,
     }));
   });

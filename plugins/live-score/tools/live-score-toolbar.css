@@ -1,0 +1,45 @@
+/* The Live score's toolbar: quiet buttons that show when they are on with a soft tint, not a
+   solid fill, so the score stays the loudest thing in the window (11 §6.4). */
+
+.live-score .live-score-switch button,
+.live-score button.live-score-toggle {
+  color: var(--ui-muted);
+  font-weight: 500;
+  transition:
+    background-color var(--rbs-motion-fast) var(--rbs-ease-out),
+    color var(--rbs-motion-fast) var(--rbs-ease-out);
+}
+
+/* Staff and Piano roll: two halves of one framed switch. */
+.live-score .live-score-switch {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+}
+
+.live-score .live-score-switch button {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.live-score .live-score-switch button + button {
+  border-inline-start: 1px solid var(--ui-border);
+}
+
+.live-score .live-score-switch button[aria-pressed='true'],
+.live-score button.live-score-toggle[aria-pressed='true'] {
+  border-color: var(--ui-border);
+  background: var(--rbs-surface-selected);
+  color: var(--ui-text);
+}
+
+@media (hover: hover) {
+  .live-score .live-score-switch button:not([aria-pressed='true']):hover,
+  .live-score button.live-score-toggle:not([aria-pressed='true']):hover {
+    background: var(--rbs-surface-hover);
+    color: var(--ui-text);
+  }
+}

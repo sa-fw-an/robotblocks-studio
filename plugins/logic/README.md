@@ -45,6 +45,9 @@ Nothing.
 ## Messages it sends
 
 - `logic.printed` (`{ text, thread }`): the `print` block ran. `thread` is the thread's id.
+- `logic.passStarted` (`{ thread, block, pass }`): a pass of a `repeat`, `forever`, `while` or
+  `until` block begins. `block` is the loop block, `pass` counts from 1. The Live score draws
+  its loop brackets from these.
 
 ## Triggers it reports
 

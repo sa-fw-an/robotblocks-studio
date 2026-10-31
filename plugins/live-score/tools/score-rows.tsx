@@ -2,7 +2,7 @@ import { memo } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { HeardScore, ScoreService } from '../../score/services';
-import { barLines } from '../bars';
+import { barStarts } from '../bars';
 import type { BarLine } from '../bars';
 import { heardNotes } from '../heard-notes';
 import { instrumentChanges, instrumentName } from '../instrument-names';
@@ -12,7 +12,7 @@ import type { Labels } from '../note-labels';
 import { planPathStrip } from '../path-strip-plan';
 import { planPianoRoll } from '../piano-roll-plan';
 import { planTurtleClef } from '../turtle-clef-plan';
-import { barStarts, planWrittenNotes } from '../written-notes';
+import { planWrittenNotes } from '../written-notes';
 import { planWrittenStaff } from '../written-staff-plan';
 import type { WrittenStaffPlan } from '../written-staff-plan';
 import { LoopBrackets } from './loop-brackets';
@@ -133,7 +133,8 @@ function threadStaves(parts: StaffParts, isPianoRoll: boolean): Staff[] {
   if (line !== undefined) staves.push(line);
   const moves = planTurtleClef(thread.moves);
   if (moves.length > 0) {
-    const squares = planPathStrip(thread.moves, thread.notes[0]?.bar ?? 1, bars);
+    // The path strip takes only the bars after the first, each of which has a line.
+    const squares = planPathStrip(thread.moves, thread.notes[0]?.bar ?? 1, bars.slice(1));
     staves.push({
       kind: 'path',
       sign: null,
@@ -158,8 +159,8 @@ function writeThread(api: PluginApi, thread: LiveThread): { written: HeardScore;
   const score = api.services.get<ScoreService>('score');
   const written = score.writeHeard(api.program.read(), heardNotes(thread.notes));
   const part = written.pitch ?? written.kit ?? written.line;
-  const starts = part === undefined ? [] : barStarts(planWrittenNotes(part));
-  return { written, bars: barLines(starts) };
+  const notes = part === undefined ? [] : planWrittenNotes(part);
+  return { written, bars: barStarts(notes.map(({ at, bar }) => ({ start: at, bar }))) };
 }
 
 // The thread's name shows once, on its top staff.

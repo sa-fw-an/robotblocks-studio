@@ -28,8 +28,8 @@ find the loop block round a note.
   middle line (drum stems up). Heads keep their run time and block (`data-block`, a button), so
   only spacing is by time; a faint line shows how long each sounds. The pitch staff is named by
   its first instrument (`sound.names`), and later ones are written above it ("to Flute").
-- **Piano roll:** one switch turns every pitch staff into a piano roll: one row per key, a
-  keyboard on the left with each row named (`C4`, `C♯4`…), each note a bar as long as its sound.
+- **Piano roll:** the Staff/Piano roll switch turns each pitch staff into a piano roll: a row per
+  key, keys on the left with each row named (`C4`, `C♯4`…), each note a bar as long as its sound.
   Each bar sits at the height it really sounds, from the `hz` music sends with each pitch, so a
   pitch between two keys (another temperament, or cents) sits between their rows, and its
   tooltip says how many cents it is from the nearest key. A pitch with no hertz, like one just
@@ -40,18 +40,18 @@ find the loop block round a note.
   on the one-line **percussion line** under it, named above where the sound changes; its heads
   can be found and played but not dragged, since the line has no other place.
 - **Turtle clef:** five lines, one kind of move per line, top to bottom: forward, back, left,
-  right and set (set heading and set x/y), each named in the name column. A move's stem carries
-  an arrow and its number sits above it. An arc goes on the right line for a positive angle and
-  the left line for a negative one, with a curved stem and its angle above. Set heading is a big
+  right and set, each named level with its line. A stem's arrow is ↑ or ↓, a turn's ↱ or ↰ (the
+  turtle's own right and left, never mirrored), its number above. An arc goes on the right line
+  for a positive angle, left for a negative, its stem curving into the arrow. Set heading is a big
   head with its `heading` inside; set x/y is two stacked heads, x over y. Several moves at one
-  moment are small grace moves, bunched just before it in the order they ran. Each move is a
-  button carrying its turtle block's id, and its tooltip says what it did.
+  moment are small grace moves, bunched just before it in the order they ran (at the very start,
+  just after the clef). Each move is a button with its block's id; its tooltip says what it did.
 - **Turtle poses:** a tiny turtle under each move faces `to.heading` (0 up, clockwise, as on
   the stage), like a dance score's figures; a grace move's is small.
-- **Floor plan and path strip:** the turtle clef's name cell shows the whole path so far, and a
-  row above the clef has one square per bar showing the drawing up to that bar's end, its own
-  lines in the accent (a move at a bar's first moment is in that bar). Each fits its drawing,
-  from each move's `from` and `to`; pen-up moves are faint and dotted.
+- **Floor plan and path strip:** the turtle clef's name cell shows the whole path so far, left of
+  the line names (their lines start after it). A row above the clef has one square per bar: the
+  drawing up to that bar's end, its own lines in the accent (a move at a bar's first moment is in
+  that bar). Each fits its drawing, from `from` and `to`; pen-up moves are faint and dotted.
 - **Keyboard and screen readers:** the score is one Tab stop (one note at a time is in the Tab
   order). Left and Right move from note to note in time; Up and Down move to the nearest note on
   the staff above or below. Each note reads out what it is and where, like "C 4, quarter note,
@@ -91,17 +91,17 @@ find the loop block round a note.
     new note shows at the next Play.
 - **Playback,** only while stopped, quietly, through `sound`: resting the pointer 250 ms on a
   note, or P on it, plays it once (at most 0.4 s): its pitches at music's `hz` on its own
-  instrument, or on the drum staff its drums. Clicking a bar's number replays that bar of that
-  thread at its own timing, booked on the sound clock (the first bar has no number).
-- **Loop brackets:** walking up from each note's and move's block through the project's links,
-  any block with a mouth (except the thread's own Start block) whose notes played more than once
-  in a row gets a thin bracket above the thread's staves, marked "×4": the passes are how often
-  the run's first block played in it, with a light divider where each later pass starts. Nested
-  loops stack, the outer one higher. A bracket is a button in the keyboard order: a click or
-  Enter shows its loop block.
-- **Bar lines** come from the written bars: one goes before the first note or rest of each bar,
-  with the bar's number. A new meter starts a new bar at the thread's next note. A pickup is not
-  counted.
+  instrument, or on the drum staff its drums. A bar's number (Enter, Space or a click) replays
+  that bar of that thread at its own timing, booked on the sound clock.
+- **Loop brackets:** logic's loops send `logic.passStarted` as each pass begins. Each run of a
+  loop (its passes from 1 on) gets a thin bracket above the thread's staves, marked "×4", with a
+  light divider where each later pass starts. It spans the notes and moves after the run's first
+  pass, until that loop's next run, whose block sits in the loop's mouth (walking up the project's
+  links). Nested loops stack, the outer one higher. A bracket is a button in the keyboard order:
+  a click or Enter shows its loop block.
+- **Bar lines** come from the written bars: one before the first note or rest of each bar. Every
+  bar, the first too, has its number: a button in the keyboard order, its tooltip "Play bar 3".
+  A new meter starts a new bar at the thread's next note. A pickup is not counted.
 - **Playhead:** a thin line at the run time sounding now, from the audio clock, moved on every
   screen frame while the program runs. The view follows it until you scroll sideways; **Follow**
   brings it back.
@@ -120,7 +120,7 @@ The parts, each in its own file:
 - `turtle-clef-plan.ts`, `move-words.ts`: where each move goes on the turtle clef, and its words;
 - `turtle-path.ts`: the lines a turtle's moves drew, and the square that fits them;
 - `path-strip-plan.ts`: which lines each square of the path strip draws;
-- `loop-brackets.ts`: which notes came from one loop block, and its passes;
+- `loop-brackets.ts`: which notes and moves came from one run of a loop, and its passes;
 - `note-labels.ts`, `note-keys.ts`: what each note reads out, and where the arrow keys go;
 - `timeline.ts`: where a run time goes along the timeline;
 - `score-playback.ts`: playing a note now, or a bar at its own timing;
@@ -136,9 +136,9 @@ The parts, each in its own file:
 
 - `tools`: its block sits in the Tools palette.
 - `music`: the notes it draws come from `music.notePlayed`, the bars from `music.meterChanged`.
-- `score`: the drum places on the drum staff, the same table the sheet music exporters use.
-- `drums` (optional): drums only play with it on.
-- `turtle` (optional): the moves come from `turtle.moved`.
+- `score`: writes the notes and places the drums, by the sheet music exporters' rules.
+- `drums`, `turtle` (optional): drums only play with drums on; moves come from `turtle.moved`.
+- `logic` (optional): the loop brackets come from `logic.passStarted`.
 - `sound` (optional): playback, and instrument names; without it, nothing plays.
 
 ## Services it gives
