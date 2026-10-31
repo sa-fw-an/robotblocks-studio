@@ -34,6 +34,7 @@ function PitchHead({ chord, range, clef, labels, pitch }: ChordProps & { pitch: 
       data-note={chord.note.block}
       data-edit="pitch"
       data-x={x}
+      data-start={chord.note.start}
       aria-label={pitchLabel(labels, pitch.text, chord.note)}
     >
       <title>{pitch.text}</title>

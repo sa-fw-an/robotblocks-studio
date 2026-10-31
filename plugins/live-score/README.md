@@ -45,17 +45,12 @@ project.
   head with its `heading` inside; set x/y is two stacked heads, x over y. Several moves at one
   moment are small grace moves, bunched just before it in the order they ran. Each move is a
   button carrying its turtle block's id, and its tooltip says what it did.
-- **Turtle poses:** under each move sits a tiny turtle, seen from above, facing the heading the
-  move left it with (`to.heading` of `turtle.moved`: 0 is up, turning clockwise, as on the
-  stage), like the figures of a dance score. A grace move's pose is small too.
-- **Floor plan:** in the name cell of each turtle clef, a small box shows the turtle's whole
-  path so far, fitted to the box, from the `from` and `to` of each `turtle.moved` (an arc is
-  drawn round its circle). Pen-down lines are solid; pen-up moves are faint and dotted. It grows
-  as the run goes on.
-- **Path strip:** a row above each turtle clef, one small square per bar, just after its bar
-  line. Each square shows the drawing up to the end of its bar, fitted to that drawing, with that
-  bar's own lines in the theme's accent. A move at the moment a bar starts belongs to that bar,
-  as the turtle clef draws it after the bar line. A square shrinks to fit a short bar.
+- **Turtle poses:** a tiny turtle under each move faces `to.heading` (0 up, clockwise, as on
+  the stage), like a dance score's figures; a grace move's is small.
+- **Floor plan and path strip:** the turtle clef's name cell shows the whole path so far, and a
+  row above the clef has one square per bar showing the drawing up to that bar's end, its own
+  lines in the accent (a move at a bar's first moment is in that bar). Each fits its drawing,
+  from each move's `from` and `to`; pen-up moves are faint and dotted.
 - **Keyboard and screen readers:** the score is one Tab stop (one note at a time is in the Tab
   order). Left and Right move from note to note in time; Up and Down move to the nearest note on
   the staff above or below. Each note reads out what it is and where, like "C 4, quarter note,
@@ -94,6 +89,10 @@ project.
     that spot, or at the end of the thread's stack (from `run.threadStarted`'s `stack`) when
     none did. Only when that note block played exactly once; otherwise the score says why. The
     new note shows at the next Play.
+- **Playback,** only while stopped, quietly, through `sound`: resting the pointer 250 ms on a
+  note, or P on it, plays it once (at most 0.4 s): its pitches at music's `hz` on its own
+  instrument, or on the drum staff its drums. Clicking a bar's number replays that bar of that
+  thread at its own timing, booked on the sound clock (the first bar has no number).
 - **Bar lines** come from music's meter: one goes before each note that starts a new bar, with
   the bar's number. A new meter starts a new bar at the thread's next note. A pickup is not
   counted.
@@ -116,6 +115,7 @@ The parts, each in its own file:
 - `path-strip-plan.ts`: which lines each square of the path strip draws;
 - `note-labels.ts`, `note-keys.ts`: what each note reads out, and where the arrow keys go;
 - `timeline.ts`: where a run time goes along the timeline;
+- `score-playback.ts`: playing a note now, or a bar at its own timing;
 - `slot-edits.ts`: reads a slot before an edit and builds the edit step that sets it;
 - `pitch-step.ts`, `edit-pitch.ts`: moving a pitch by written steps;
 - `note-value-snap.ts`, `edit-length.ts`: changing a note's value;
@@ -131,6 +131,7 @@ The parts, each in its own file:
 - `score`: the drum places on the drum staff, the same table the sheet music exporters use.
 - `drums` (optional): drums only play with it on.
 - `turtle` (optional): the moves come from `turtle.moved`.
+- `sound` (optional): the score plays back through it; without it, nothing plays.
 
 ## Services it gives
 

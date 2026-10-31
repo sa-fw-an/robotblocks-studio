@@ -24,7 +24,7 @@ export function StaffBars({ barLines, top, bottom }: StaffBarsProps) {
     return (
       <g key={bar} className="live-score-bar">
         <line x1={x} x2={x} y1={top} y2={bottom} />
-        <text x={x} y={top - NUMBER_ABOVE} textAnchor="middle">
+        <text x={x} y={top - NUMBER_ABOVE} textAnchor="middle" data-bar={bar}>
           {bar}
         </text>
       </g>

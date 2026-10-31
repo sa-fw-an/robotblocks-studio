@@ -6,6 +6,7 @@ import type { LiveNote } from '../live-score';
 function noteOf(drums: string[]): LiveNote {
   return {
     thread: 1,
+    instrument: '',
     start: 0,
     length: 0.5,
     wholeNotesPlayed: makeFraction(0, 1),

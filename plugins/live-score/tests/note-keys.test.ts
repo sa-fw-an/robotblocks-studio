@@ -33,6 +33,7 @@ function noteOf(value: string, bar: number): LiveNote {
   const [top = 1, bottom = 1] = value.split('/').map(Number);
   return {
     thread: 1,
+    instrument: '',
     start: 0,
     length: 0.5,
     wholeNotesPlayed: makeFraction(0, 1),

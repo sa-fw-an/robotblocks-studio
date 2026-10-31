@@ -2,7 +2,13 @@ import { act, render } from '@testing-library/react';
 import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { BaseParts, CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type { PlainValue, PluginContents, SentMessage, ToolWindow } from '@rbs/plugin-api';
+import type {
+  PlainObject,
+  PlainValue,
+  PluginContents,
+  SentMessage,
+  ToolWindow,
+} from '@rbs/plugin-api';
 import { vi } from 'vitest';
 import contents from '../main';
 import info from '../plugin';
@@ -38,13 +44,33 @@ function placeDrum(instrument: string) {
   return { shortName: 'hh', step: 'G', octave: 5 };
 }
 
-/** Starts the plugin with stand-ins for its needs, shows its window, and gives a way to send it messages. */
+/** What the sound stand-in was asked to play, by its function's name. */
+type PlayedSound = { called: string; booking: PlainObject };
+
+// The sound service, with only the parts the score plays back with; it records what it is asked.
+function makeSoundStandIn(played: PlayedSound[]) {
+  const record = (called: string) => (booking: PlainObject) => {
+    played.push({ called, booking });
+  };
+  return {
+    playNow: record('playNow'),
+    hitNow: record('hitNow'),
+    play: record('play'),
+    hit: record('hit'),
+    load: () => Promise.resolve({ failed: [] }),
+  };
+}
+
+/** Starts the plugin with stand-ins for its needs, shows its window, and gives a way to send it messages and see what it played. */
 export async function showLiveScore(changeBase: (base: BaseParts) => void = () => undefined) {
   vi.useFakeTimers();
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.engine = { ...base.engine, status: () => 'stopped' };
+  // The sound clock is 4 seconds ahead of run time, and at 10 seconds now.
+  base.time = { ...base.time, now: () => 10, toClockTime: (runTime) => runTime + 4 };
   changeBase(base);
+  const played: PlayedSound[] = [];
   const kernel = await startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
@@ -53,8 +79,11 @@ export async function showLiveScore(changeBase: (base: BaseParts) => void = () =
       standIn('score', (api) => {
         api.services.provide('score', { placeDrum });
       }),
+      standIn('sound', (api) => {
+        api.services.provide('sound', makeSoundStandIn(played));
+      }),
     ],
-    chosen: [info.name],
+    chosen: [info.name, 'sound'],
     base,
     reportError: (error) => {
       throw error;
@@ -62,6 +91,7 @@ export async function showLiveScore(changeBase: (base: BaseParts) => void = () =
   });
   render(<LiveScoreView api={kernel.apiFor('live-score')} toolWindow={TOOL_WINDOW} />);
   return {
+    played,
     // Messages arrive after the sender's step, and the window draws on the next screen frame.
     async send(...messages: SentMessage[]) {
       for (const message of messages) kernel.messages.sendFromRun(message);

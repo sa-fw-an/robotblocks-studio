@@ -1,0 +1,108 @@
+// @vitest-environment happy-dom
+import { act, cleanup, fireEvent } from '@testing-library/react';
+import type { PlainObject, SentMessage } from '@rbs/plugin-api';
+import { afterEach, expect, test, vi } from 'vitest';
+import { showLiveScore } from './show-live-score';
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
+
+function notePlayed(changes: PlainObject = {}): SentMessage {
+  const data = {
+    thread: 1,
+    pitches: ['sol 4'],
+    drums: [],
+    instrument: 'sound.piano',
+    start: 0,
+    length: 0.5,
+    wholeNotesPlayed: '0',
+    noteValue: '1/4',
+    block: 'n1',
+    pitchBlocks: ['p1'],
+    drumBlocks: [],
+    hz: [392],
+  };
+  return { name: 'music.notePlayed', data: { ...data, ...changes }, runTime: 0 };
+}
+
+function find(selector: string): Element {
+  const found = document.querySelector(selector);
+  if (found === null) throw new Error(`Nothing matches ${selector}`);
+  return found;
+}
+
+test('pointing at a note for a moment plays its pitches once, short and quiet', async () => {
+  const liveScore = await showLiveScore();
+  await liveScore.send(notePlayed());
+
+  fireEvent.pointerOver(find('[data-block="p1"]'));
+  vi.advanceTimersByTime(250);
+
+  expect(liveScore.played).toEqual([
+    {
+      called: 'playNow',
+      booking: {
+        channel: 'live-score',
+        instrument: 'sound.piano',
+        hz: 392,
+        length: 0.4,
+        volume: 30,
+      },
+    },
+  ]);
+});
+
+test('sweeping the pointer across a note plays nothing', async () => {
+  const liveScore = await showLiveScore();
+  await liveScore.send(notePlayed());
+
+  fireEvent.pointerOver(find('[data-block="p1"]'));
+  vi.advanceTimersByTime(100);
+  fireEvent.pointerOut(find('[data-block="p1"]'));
+  vi.advanceTimersByTime(250);
+
+  expect(liveScore.played).toEqual([]);
+});
+
+test('P on a focused drum plays its drum', async () => {
+  const liveScore = await showLiveScore();
+  await liveScore.send(notePlayed({ pitches: [], drums: ['drums.snare'], drumBlocks: ['d1'] }));
+
+  fireEvent.keyDown(find('[data-block="d1"]'), { key: 'p' });
+
+  expect(liveScore.played).toMatchObject([
+    { called: 'hitNow', booking: { instrument: 'drums.snare' } },
+  ]);
+});
+
+test('while the program runs, pointing at a note plays nothing', async () => {
+  const liveScore = await showLiveScore((base) => {
+    base.engine = { ...base.engine, status: () => 'running' };
+  });
+  await liveScore.send(notePlayed());
+
+  fireEvent.keyDown(find('[data-block="p1"]'), { key: 'p' });
+
+  expect(liveScore.played).toEqual([]);
+});
+
+test('clicking a bar number replays that bar at its own timing, on the sound clock', async () => {
+  const liveScore = await showLiveScore();
+  await liveScore.send(
+    notePlayed(),
+    notePlayed({ start: 2, wholeNotesPlayed: '1', hz: [440] }),
+    notePlayed({ start: 2.5, wholeNotesPlayed: '5/4', drums: ['drums.snare'], hz: [494] }),
+  );
+
+  fireEvent.click(find('[data-bar="2"]'));
+  await act(() => Promise.resolve());
+
+  // The sound clock is at run time 6 now; the bar starts 0.1 seconds later.
+  expect(liveScore.played.map(({ called, booking }) => [called, booking.at])).toEqual([
+    ['play', 6.1],
+    ['play', 6.6],
+    ['hit', 6.6],
+  ]);
+});

@@ -8,5 +8,5 @@ export default {
   description: 'live-score.description',
   icon: 'scoreFile',
   needs: ['tools', 'music', 'score'],
-  optionalNeeds: ['drums', 'turtle'],
+  optionalNeeds: ['drums', 'turtle', 'sound'],
 } satisfies PluginInfo;
