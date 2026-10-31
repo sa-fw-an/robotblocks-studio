@@ -57,7 +57,12 @@ the same score. It adds no blocks and nothing on screen.
 ## Services it gives
 
 - `score`: `read(project, render)` gives the score, and `placeDrum(instrument)` gives how a drum is
-  written (its name, place, head and staff), for the Live score. Types in `services.ts`.
+  written (its name, place, head and staff), for the Live score. `writeHeard(project, notes)` writes
+  the notes one thread played so far, as the Live score heard them, by the same rules as `read`:
+  its pitches, drum kit and percussion line as parts, each written note keeping its run time in
+  seconds and the blocks that played it (`source`), so a note split into tied heads gives each
+  head its share. It has no pickup, since the Live score counts bars from the first note. Types
+  in `services.ts`.
 
 ## Messages it sends
 
