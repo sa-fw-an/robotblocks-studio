@@ -156,6 +156,23 @@ test('the piano roll switch turns the staff into a roll, and an off-key pitch sa
   );
 });
 
+test('the Staff and Piano roll switch shows which view is on, and Staff brings the staff back', async () => {
+  const liveScore = await showLiveScore();
+  await liveScore.send(notePlayed());
+  const staff = screen.getByRole('button', { name: 'Staff' });
+  const roll = screen.getByRole('button', { name: 'Piano roll' });
+  expect([staff, roll].map((button) => button.getAttribute('aria-pressed'))).toEqual([
+    'true',
+    'false',
+  ]);
+
+  fireEvent.click(roll);
+  fireEvent.click(staff);
+
+  expect(staff.getAttribute('aria-pressed')).toBe('true');
+  expect(document.querySelector('[data-staff="pitch"]')).not.toBeNull();
+});
+
 test('in the piano roll, the key sounding now is highlighted', async () => {
   const liveScore = await showLiveScore((base) => {
     base.engine = { ...base.engine, status: () => 'running' };
