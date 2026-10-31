@@ -45,6 +45,9 @@ project.
   head with its `heading` inside; set x/y is two stacked heads, x over y. Several moves at one
   moment are small grace moves, bunched just before it in the order they ran. Each move is a
   button carrying its turtle block's id, and its tooltip says what it did.
+- **Turtle poses:** under each move sits a tiny turtle, seen from above, facing the heading the
+  move left it with (`to.heading` of `turtle.moved`: 0 is up, turning clockwise, as on the
+  stage), like the figures of a dance score. A grace move's pose is small too.
 - **Keyboard and screen readers:** the score is one Tab stop (one note at a time is in the Tab
   order). Left and Right move from note to note in time; Up and Down move to the nearest note on
   the staff above or below. Each note reads out what it is and where, like "C 4, quarter note,
