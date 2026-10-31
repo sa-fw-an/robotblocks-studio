@@ -1,0 +1,142 @@
+import { isPlainObject, multiplyFractions, makeFraction, readFraction } from '@rbs/plugin-api';
+import type { Fraction, PlainObject, PlainValue, SentMessage } from '@rbs/plugin-api';
+
+/** One pitch of a played note, as music named it, like `fa♯ 4`, and the block that gave it. */
+type LivePitch = { text: string; block: string };
+
+/** One drum of a played note, by its instrument's full name, like `drums.snare`, and the block that gave it. */
+type LiveDrum = { instrument: string; block: string };
+
+/** A `music.notePlayed` message: when it sounds in seconds of run time, and where it sits in the music in whole notes. */
+export type NotePlayed = {
+  thread: number;
+  start: number;
+  length: number;
+  wholeNotesPlayed: Fraction;
+  noteValue: Fraction;
+  block: string;
+  pitches: LivePitch[];
+  drums: LiveDrum[];
+};
+
+/** The turtle moves the turtle clef draws, as `turtle.moved` names them. */
+type MoveKind = 'forward' | 'back' | 'left' | 'right' | 'arc' | 'setHeading' | 'setXY';
+
+const MOVE_KINDS: readonly MoveKind[] = [
+  'forward',
+  'back',
+  'left',
+  'right',
+  'arc',
+  'setHeading',
+  'setXY',
+];
+
+/** A `turtle.moved` message: the move, its block, the run time it happened at, and the numbers the block used. */
+export type TurtleMoved = {
+  thread: number;
+  at: number;
+  block: string;
+  kind: MoveKind;
+  amount?: number;
+  angle?: number;
+  radius?: number;
+  heading?: number;
+  x?: number;
+  y?: number;
+};
+
+// Messages come from other plugins and the engine, so each field is checked before it is used.
+function textIn(data: PlainObject, field: string): string {
+  const value = data[field];
+  return typeof value === 'string' ? value : '';
+}
+
+function numberIn(data: PlainObject, field: string): number | undefined {
+  const value = data[field];
+  return typeof value === 'number' ? value : undefined;
+}
+
+function textListIn(data: PlainObject, field: string): string[] {
+  const value = data[field];
+  if (!Array.isArray(value)) return [];
+  return value.filter((item) => typeof item === 'string');
+}
+
+function fractionIn(data: PlainObject, field: string): Fraction | undefined {
+  const text = data[field];
+  return typeof text === 'string' ? readFraction(text) : undefined;
+}
+
+// Each pitch pairs with the block at its place in `pitchBlocks`, and each drum in `drumBlocks` (11 §6.4).
+function readPitches(data: PlainObject, noteBlock: string): LivePitch[] {
+  const blocks = textListIn(data, 'pitchBlocks');
+  return textListIn(data, 'pitches').map((text, index) => ({
+    text,
+    block: blocks[index] ?? noteBlock,
+  }));
+}
+
+function readDrums(data: PlainObject, noteBlock: string): LiveDrum[] {
+  const blocks = textListIn(data, 'drumBlocks');
+  return textListIn(data, 'drums').map((instrument, index) => ({
+    instrument,
+    block: blocks[index] ?? noteBlock,
+  }));
+}
+
+/** Reads a `music.notePlayed` message's data; undefined when a field it needs is missing. */
+export function readNotePlayed(data: PlainValue): NotePlayed | undefined {
+  if (!isPlainObject(data)) return undefined;
+  const thread = numberIn(data, 'thread');
+  const start = numberIn(data, 'start');
+  const length = numberIn(data, 'length');
+  const wholeNotesPlayed = fractionIn(data, 'wholeNotesPlayed');
+  const noteValue = fractionIn(data, 'noteValue');
+  if (thread === undefined || start === undefined || length === undefined) return undefined;
+  if (wholeNotesPlayed === undefined || noteValue === undefined) return undefined;
+  const block = textIn(data, 'block');
+  const pitches = readPitches(data, block);
+  const drums = readDrums(data, block);
+  return { thread, start, length, wholeNotesPlayed, noteValue, block, pitches, drums };
+}
+
+/** Reads a `turtle.moved` message, placed at its run time; undefined when a field it needs is missing. */
+export function readTurtleMoved(message: SentMessage): TurtleMoved | undefined {
+  const { data, runTime } = message;
+  if (!isPlainObject(data) || runTime === undefined) return undefined;
+  const thread = numberIn(data, 'thread');
+  const kind = MOVE_KINDS.find((moveKind) => moveKind === data.kind);
+  if (thread === undefined || kind === undefined) return undefined;
+  return {
+    thread,
+    at: runTime,
+    block: textIn(data, 'block'),
+    kind,
+    amount: numberIn(data, 'amount'),
+    angle: numberIn(data, 'angle'),
+    radius: numberIn(data, 'radius'),
+    heading: numberIn(data, 'heading'),
+    x: numberIn(data, 'x'),
+    y: numberIn(data, 'y'),
+  };
+}
+
+/** Reads a `music.meterChanged` message as its thread and how long one bar now is, in whole notes. */
+export function readMeterChanged(
+  data: PlainValue,
+): { thread: number; barLength: Fraction } | undefined {
+  if (!isPlainObject(data)) return undefined;
+  const thread = numberIn(data, 'thread');
+  const beatsPerBar = numberIn(data, 'beatsPerBar');
+  const beatValue = fractionIn(data, 'beatValue');
+  if (thread === undefined || beatsPerBar === undefined || beatValue === undefined) {
+    return undefined;
+  }
+  return { thread, barLength: multiplyFractions(makeFraction(beatsPerBar, 1), beatValue) };
+}
+
+/** The name of the Start block a `run.threadStarted` message's thread runs; empty when it has none. */
+export function readThreadName(data: PlainValue): string {
+  return isPlainObject(data) ? textIn(data, 'name') : '';
+}

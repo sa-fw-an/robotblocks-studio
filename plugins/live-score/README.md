@@ -1,0 +1,89 @@
+# live-score plugin
+
+The Live score tool: the program drawn as sheet music while it plays, one timeline for every
+turtle (thread). It draws only what really played, from messages; nothing is read from the
+project.
+
+## Blocks
+
+| Palette | Blocks |
+|---|---|
+| Tools (`tools.tools`) | `live-score` (Start, trigger `tool`): a click opens the Live score |
+
+## The tool
+
+- The plugin keeps the score from its start, so a window opened mid-run shows the run from its
+  first note. A new run empties it: the engine starts a run's first threads just before it
+  sends `run.started`, so the score empties at whichever comes first after `run.finished` or
+  `run.stopped`. Stop leaves it on screen until the next Play. A headless render, like an
+  export, never reaches the score.
+- Each thread is named by its Start block, or "turtle 2" when that has no name. Thread ids count
+  from 1 in the order of the `run.threadStarted` messages.
+- The window draws again at most once a screen frame, and only after a change.
+- Everything sits at the run time it happened: x is seconds × 100 pixels, so the rows line up
+  by themselves. Time flows left to right in every language, as sheet music is written.
+- **Pitch staff:** treble, bass, or a grand staff when a thread's notes go below and above middle
+  C. The head comes from the note value (a tuplet's value is drawn as the plain value below it),
+  the accidental from the pitch's own name (a 19-step E♯ is written E♯). A pitch in hertz is
+  written as the nearest key, spelled with sharps. A faint line after each head shows how long
+  it sounds. Each pitch is a button carrying its pitch block's id (`data-block`).
+- **Piano roll:** one switch turns every pitch staff into a piano roll: one row per key, a
+  keyboard on the left with each row named (`C4`, `C♯4`…), each note a bar as long as its sound.
+  A pitch with cents sits at its true height between two rows, and its tooltip says how many
+  cents it is from the nearest key. The keys sounding now show in the theme's accent, never
+  black. A pitch named in another temperament without cents sits on its name's equal-tempered
+  row, since `music.notePlayed` carries names, not hertz.
+- **Drum staff:** a percussion staff under the pitch staff, each drum on the line or space the
+  `score` service's `placeDrum` gives, the same table the sheet music exporters use. Cymbals
+  and hi-hats have an × head, the splash a diamond, the rest a round head. Each drum is a button
+  carrying its drum block's id.
+- **Turtle clef:** five lines, one kind of move per line, top to bottom: forward, back, left,
+  right and set (set heading and set x/y), each named in the name column. A move's stem carries
+  an arrow and its number sits above it. An arc goes on the right line for a positive angle and
+  the left line for a negative one, with a curved stem and its angle above. Set heading is a big
+  head with its `heading` inside; set x/y is two stacked heads, x over y. Several moves at one
+  moment are small grace moves, bunched just before it in the order they ran. Each move is a
+  button carrying its turtle block's id, and its tooltip says what it did.
+- **Keyboard and screen readers:** the score is one Tab stop (one note at a time is in the Tab
+  order). Left and Right move from note to note in time; Up and Down move to the nearest note on
+  the staff above or below. Each note reads out what it is and where, like "C 4, quarter note,
+  bar 2, turtle 1"; a drum says its instrument's short name; a move says what it did and its
+  run time in seconds. A picked note shows in the theme's accent. Clicking a note does nothing
+  yet.
+- **Bar lines** come from music's meter: one goes before each note that starts a new bar, with
+  the bar's number. A new meter starts a new bar at the thread's next note. A pickup is not
+  counted.
+- **Playhead:** a thin line at the run time sounding now, from the audio clock, moved on every
+  screen frame while the program runs. The view follows it until you scroll sideways; **Follow**
+  brings it back.
+
+The parts, each in its own file:
+
+- `read-messages.ts`: checks each message's fields, since they come from other plugins;
+- `live-score.ts`: the score model, plain data and plain functions, tested without React;
+- `bars.ts`: which bar each note starts in, from music's meter;
+- `score-keeper.ts`: listens to the messages and keeps the score for the window;
+- `read-pitch.ts`, `staff-layout.ts`, `note-heads.ts`, `pitch-staff-plan.ts`: where each pitch
+  goes on a staff and how its head looks;
+- `piano-roll-plan.ts`: where each pitch goes in the piano roll;
+- `drum-staff-plan.ts`: where each drum goes on the drum staff, and its head;
+- `turtle-clef-plan.ts`, `move-words.ts`: where each move goes on the turtle clef, and its words;
+- `note-labels.ts`, `note-keys.ts`: what each note reads out, and where the arrow keys go;
+- `timeline.ts`: where a run time goes along the timeline;
+- `tools/`: the window's view.
+
+## Needs
+
+- `tools`: its block sits in the Tools palette.
+- `music`: the notes it draws come from `music.notePlayed`, the bars from `music.meterChanged`.
+- `score`: the drum places on the drum staff, the same table the sheet music exporters use.
+- `drums` (optional): drums only play with it on.
+- `turtle` (optional): the moves come from `turtle.moved`.
+
+## Services it gives
+
+None.
+
+## Messages it sends
+
+None.

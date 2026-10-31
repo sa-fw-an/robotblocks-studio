@@ -1,0 +1,45 @@
+{
+  "title": "النوتة الحية",
+  "description": "شاهد البرنامج كنوتة موسيقية أثناء عزفه: نغماته وطبوله وحركات السلحفاة على خط زمني واحد.",
+  "live-score": {
+    "label": "النوتة الحية",
+    "help": "انقر لفتح النوتة الحية: نغمات البرنامج وطبوله وحركات السلحفاة مرسومة كنوتة موسيقية أثناء عزفه."
+  },
+  "empty": "اضغط تشغيل لترى النوتة هنا.",
+  "turtleNumber": "السلحفاة {number}",
+  "follow": "متابعة",
+  "pianoRoll": "لفافة البيانو",
+  "centsFromKey": "{cents} سنت عن {key}",
+  "clefLines": {
+    "forward": "للأمام",
+    "back": "للخلف",
+    "left": "يسار",
+    "right": "يمين",
+    "set": "تعيين"
+  },
+  "moves": {
+    "forward": "للأمام {amount}",
+    "back": "للخلف {amount}",
+    "left": "يسار {amount}",
+    "right": "يمين {amount}",
+    "arc": "قوس {angle}، نصف القطر {radius}",
+    "setHeading": "تعيين الاتجاه {heading}",
+    "setXY": "تعيين س {x}، ص {y}"
+  },
+  "labels": {
+    "note": "{sound}، {value}، المازورة {bar}، {thread}",
+    "move": "{move}، {seconds} ثانية، {thread}"
+  },
+  "values": {
+    "whole": "نغمة كاملة",
+    "half": "نصف نغمة",
+    "quarter": "ربع نغمة",
+    "eighth": "ثُمن نغمة",
+    "sixteenth": "جزء من ستة عشر",
+    "thirtySecond": "جزء من اثنين وثلاثين",
+    "sixtyFourth": "جزء من أربعة وستين",
+    "dotted": "{value} منقوطة",
+    "doubleDotted": "{value} بنقطتين",
+    "other": "نغمة {value}"
+  }
+}

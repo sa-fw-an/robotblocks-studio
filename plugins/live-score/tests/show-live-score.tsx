@@ -1,0 +1,74 @@
+import { act, render } from '@testing-library/react';
+import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import type { BaseParts, CatalogEntry } from '@rbs/kernel';
+import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
+import type { PlainValue, PluginContents, SentMessage, ToolWindow } from '@rbs/plugin-api';
+import { vi } from 'vitest';
+import contents from '../main';
+import info from '../plugin';
+import english from '../text/en.json' with { type: 'json' };
+import { LiveScoreView } from '../tools/live-score-view';
+
+function findEnglish(fullKey: string): string {
+  let found: PlainValue = { 'live-score': english };
+  for (const part of fullKey.split('.')) {
+    if (!isPlainObject(found)) return fullKey;
+    found = found[part] ?? fullKey;
+  }
+  return typeof found === 'string' ? found : fullKey;
+}
+
+function standIn(name: string, start?: PluginContents['start']): CatalogEntry {
+  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
+  return { info: { ...label, needs: [] }, load: () => Promise.resolve({ start }) };
+}
+
+const TOOL_WINDOW: ToolWindow = {
+  openedFrom: undefined,
+  mode: 'floating',
+  saved: undefined,
+  save: () => undefined,
+  setUnsavedWork: () => undefined,
+  close: () => undefined,
+};
+
+// The score service's drum table, for a snare, a hi-hat and the splash; other drums sit on the hi-hat's line.
+function placeDrum(instrument: string) {
+  if (instrument === 'drums.snare') return { shortName: 'sn', step: 'C', octave: 5 };
+  return { shortName: 'hh', step: 'G', octave: 5 };
+}
+
+/** Starts the plugin with stand-ins for its needs, shows its window, and gives a way to send it messages. */
+export async function showLiveScore(changeBase: (base: BaseParts) => void = () => undefined) {
+  vi.useFakeTimers();
+  const base = makeBaseStandIns();
+  base.findText = findEnglish;
+  base.engine = { ...base.engine, status: () => 'stopped' };
+  changeBase(base);
+  const kernel = await startPlugins({
+    catalog: [
+      { info, load: () => Promise.resolve(contents) },
+      standIn('tools'),
+      standIn('music'),
+      standIn('score', (api) => {
+        api.services.provide('score', { placeDrum });
+      }),
+    ],
+    chosen: [info.name],
+    base,
+    reportError: (error) => {
+      throw error;
+    },
+  });
+  render(<LiveScoreView api={kernel.apiFor('live-score')} toolWindow={TOOL_WINDOW} />);
+  return {
+    // Messages arrive after the sender's step, and the window draws on the next screen frame.
+    async send(...messages: SentMessage[]) {
+      for (const message of messages) kernel.messages.sendFromRun(message);
+      await act(async () => {
+        await Promise.resolve();
+        vi.advanceTimersByTime(100);
+      });
+    },
+  };
+}

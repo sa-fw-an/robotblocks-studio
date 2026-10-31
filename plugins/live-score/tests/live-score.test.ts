@@ -1,0 +1,123 @@
+import type { PlainObject, SentMessage } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import { hearMessage, makeScore } from '../live-score';
+import type { LiveScore } from '../live-score';
+
+// A quarter note of sol 4 at 0 s on thread 1, as music sends it; a test changes only what it needs.
+function notePlayed(changes: PlainObject = {}): SentMessage {
+  const data = {
+    thread: 1,
+    pitches: ['sol 4'],
+    drums: [],
+    instrument: 'electronic synth',
+    start: 0,
+    length: 0.5,
+    wholeNotesPlayed: '0',
+    noteValue: '1/4',
+    block: 'n1',
+    pitchBlocks: ['p1'],
+    drumBlocks: [],
+  };
+  return { name: 'music.notePlayed', data: { ...data, ...changes } };
+}
+
+function hearAll(messages: SentMessage[]): LiveScore {
+  const score = makeScore();
+  for (const message of messages) hearMessage(score, message);
+  return score;
+}
+
+const RUN_STARTED: SentMessage = { name: 'run.started', data: {}, runTime: 0 };
+
+test('a played note lands on its thread with its pitches and the blocks that gave them', () => {
+  const score = hearAll([notePlayed({ pitches: ['C♯ 4', 'E 4'], pitchBlocks: ['p1', 'p2'] })]);
+
+  expect(score.threads[0]?.notes[0]).toMatchObject({
+    start: 0,
+    length: 0.5,
+    block: 'n1',
+    pitches: [
+      { text: 'C♯ 4', block: 'p1' },
+      { text: 'E 4', block: 'p2' },
+    ],
+  });
+});
+
+test('threads are named by the run.threadStarted messages, in the order they start', () => {
+  const score = hearAll([
+    { name: 'run.threadStarted', data: { stack: 's1', name: 'melody' } },
+    { name: 'run.threadStarted', data: { stack: 's2', name: '' } },
+    notePlayed({ thread: 2 }),
+  ]);
+
+  expect(score.threads.map((thread) => [thread.id, thread.name])).toEqual([
+    [1, 'melody'],
+    [2, ''],
+  ]);
+  expect(score.threads[1]?.notes).toHaveLength(1);
+});
+
+const RUN_STOPPED: SentMessage = { name: 'run.stopped', data: {} };
+
+test('Stop leaves the score as it is', () => {
+  const score = hearAll([RUN_STARTED, notePlayed(), RUN_STOPPED]);
+
+  expect(score.threads[0]?.notes).toHaveLength(1);
+});
+
+test('a new run empties the score, and keeps the names of threads that start just before run.started', () => {
+  const score = hearAll([
+    { name: 'run.threadStarted', data: { stack: 's1', name: 'melody' } },
+    RUN_STARTED,
+    notePlayed(),
+    RUN_STOPPED,
+    { name: 'run.threadStarted', data: { stack: 's1', name: 'again' } },
+    RUN_STARTED,
+  ]);
+
+  expect(score.threads).toMatchObject([{ id: 1, name: 'again', notes: [] }]);
+});
+
+test('a turtle move lands on its thread at the run time it happened', () => {
+  const score = hearAll([
+    {
+      name: 'turtle.moved',
+      data: { thread: 1, block: 't1', kind: 'forward', amount: 100 },
+      runTime: 1.5,
+    },
+  ]);
+
+  expect(score.threads[0]?.moves).toMatchObject([
+    { at: 1.5, block: 't1', kind: 'forward', amount: 100 },
+  ]);
+});
+
+test('a message with a missing field is skipped', () => {
+  const score = hearAll([
+    notePlayed({ start: 'soon' }),
+    { name: 'turtle.moved', data: { thread: 1, block: 't1', kind: 'jump' }, runTime: 0 },
+  ]);
+
+  expect(score.threads).toEqual([]);
+});
+
+test('notes count bars of 4/4 from their whole notes played', () => {
+  const score = hearAll([
+    notePlayed({ wholeNotesPlayed: '3/4' }),
+    notePlayed({ wholeNotesPlayed: '1' }),
+    notePlayed({ wholeNotesPlayed: '9/4' }),
+  ]);
+
+  expect(score.threads[0]?.notes.map((note) => note.bar)).toEqual([1, 2, 3]);
+});
+
+test('a new meter starts a new bar at the next note and counts bars of its length', () => {
+  const score = hearAll([
+    notePlayed({ wholeNotesPlayed: '1/4' }),
+    { name: 'music.meterChanged', data: { thread: 1, beatsPerBar: 3, beatValue: '1/4' } },
+    notePlayed({ wholeNotesPlayed: '1/2' }),
+    notePlayed({ wholeNotesPlayed: '5/4' }),
+  ]);
+
+  expect(score.threads[0]?.notes.map((note) => note.bar)).toEqual([1, 2, 3]);
+});
