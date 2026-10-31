@@ -6,5 +6,6 @@
     "help": "Click to open the Live score: the program's notes, drums and turtle moves drawn as sheet music while it plays."
   },
   "empty": "Press Play to see the score here.",
-  "turtleNumber": "turtle {number}"
+  "turtleNumber": "turtle {number}",
+  "follow": "Follow"
 }

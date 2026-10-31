@@ -1,0 +1,120 @@
+/* The Live score. Colours come only from the theme's CSS variables (09 §8). */
+
+.live-score {
+  height: 100%;
+}
+
+.live-score-empty {
+  margin: 0;
+}
+
+/* The score scrolls both ways inside a frame; the staff names stay in view on the left. */
+.live-score-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  background: var(--ui-bg);
+}
+
+.live-score-content {
+  position: relative;
+  min-height: 100%;
+}
+
+.live-score-row {
+  display: flex;
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.live-score-name {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  flex: none;
+  overflow: hidden;
+  background: var(--ui-panel);
+  border-inline-end: 1px solid var(--ui-border);
+}
+
+.live-score-name > svg {
+  position: absolute;
+  inset: 0;
+}
+
+/* The thread's name sits over the clef, at the top of its first staff. */
+.live-score-thread {
+  position: relative;
+  display: block;
+  padding: 0.125rem 0.375rem;
+  overflow: hidden;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: end;
+}
+
+.live-score svg {
+  display: block;
+  overflow: visible;
+}
+
+.live-score-line,
+.live-score-bar line,
+.live-score-stem line {
+  stroke: var(--ui-muted);
+  stroke-width: 1;
+}
+
+.live-score-stem line {
+  stroke: var(--ui-text);
+}
+
+.live-score-bar text {
+  font-size: 0.625rem;
+  fill: var(--ui-muted);
+}
+
+.live-score-sign {
+  font-size: 0.875rem;
+  fill: var(--ui-text);
+  text-anchor: middle;
+}
+
+.live-score-head {
+  fill: var(--ui-text);
+}
+
+.live-score-head.is-hollow {
+  fill: var(--ui-bg);
+  stroke: var(--ui-text);
+  stroke-width: 1.5;
+}
+
+.live-score-tail {
+  stroke: var(--ui-border);
+  stroke-width: 3;
+}
+
+.live-score-note {
+  cursor: default;
+  outline: none;
+}
+
+/* A picked note shows in the theme's accent, never black, so it never looks like a black key (11 §6.4). */
+.live-score-note:focus-visible :is(.live-score-head, .live-score-sign) {
+  fill: var(--ui-accent);
+  stroke: var(--ui-accent);
+}
+
+.live-score-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-inline-start: -1px;
+  background: var(--ui-accent);
+  pointer-events: none;
+}

@@ -32,3 +32,17 @@ export function changeMeter(
   const firstBar = barsSince(count, wholeNotesPlayed).bottom === 1 ? bar : bar + 1;
   return { from: wholeNotesPlayed, firstBar, barLength };
 }
+
+/** A bar line: the run time of the note that starts the bar, and the bar's number. */
+export type BarLine = { at: number; bar: number };
+
+/** Where a thread's bar lines go: before each note that starts a new bar. */
+export function barLines(notes: readonly { start: number; bar: number }[]): BarLine[] {
+  const lines: BarLine[] = [];
+  notes.forEach((note, index) => {
+    const before = notes[index - 1];
+    if (before !== undefined && note.bar > before.bar)
+      lines.push({ at: note.start, bar: note.bar });
+  });
+  return lines;
+}

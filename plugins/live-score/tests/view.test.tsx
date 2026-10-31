@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
-import { cleanup, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
+import type { PlainObject, SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { showLiveScore } from './show-live-score';
 
@@ -8,19 +9,24 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-const NOTE = {
-  thread: 1,
-  pitches: ['sol 4'],
-  drums: [],
-  instrument: 'electronic synth',
-  start: 0,
-  length: 0.5,
-  wholeNotesPlayed: '0',
-  noteValue: '1/4',
-  block: 'n1',
-  pitchBlocks: ['p1'],
-  drumBlocks: [],
-};
+function notePlayed(changes: PlainObject = {}): SentMessage {
+  const data = {
+    thread: 1,
+    pitches: ['sol 4'],
+    drums: [],
+    instrument: 'electronic synth',
+    start: 0,
+    length: 0.5,
+    wholeNotesPlayed: '0',
+    noteValue: '1/4',
+    block: 'n1',
+    pitchBlocks: ['p1'],
+    drumBlocks: [],
+  };
+  return { name: 'music.notePlayed', data: { ...data, ...changes }, runTime: 0 };
+}
+
+const RUN_STARTED: SentMessage = { name: 'run.started', data: {}, runTime: 0 };
 
 test('before Play, the window says how to see the score', async () => {
   await showLiveScore();
@@ -32,10 +38,65 @@ test('a thread shows under its Start block name once it plays a note', async () 
   const liveScore = await showLiveScore();
 
   await liveScore.send(
-    { name: 'run.started', data: {}, runTime: 0 },
+    RUN_STARTED,
     { name: 'run.threadStarted', data: { stack: 's1', name: 'melody' }, runTime: 0 },
-    { name: 'music.notePlayed', data: NOTE, runTime: 0 },
+    notePlayed(),
   );
 
   expect(screen.getByText('melody')).toBeTruthy();
+});
+
+test('each pitch is a button carrying the block that gave it, with its accidental drawn', async () => {
+  const liveScore = await showLiveScore();
+
+  await liveScore.send(notePlayed({ pitches: ['C♯ 4', 'E 4'], pitchBlocks: ['p1', 'p2'] }));
+
+  const sharp = document.querySelector('[data-block="p1"]');
+  expect(sharp?.getAttribute('role')).toBe('button');
+  expect(sharp?.textContent).toContain('♯');
+  expect(document.querySelector('[data-block="p2"]')).not.toBeNull();
+});
+
+test('notes from below and above middle C share a grand staff with both clefs', async () => {
+  const liveScore = await showLiveScore();
+
+  await liveScore.send(notePlayed({ pitches: ['C 3'] }), notePlayed({ pitches: ['C 5'] }));
+
+  expect(document.querySelectorAll('[data-staff="pitch"]')).toHaveLength(1);
+  expect(document.querySelector('.live-score-clef')?.textContent).toBe('𝄞𝄢');
+});
+
+test('a bar line with its number goes before the note that starts bar 2', async () => {
+  const liveScore = await showLiveScore();
+
+  await liveScore.send(notePlayed(), notePlayed({ start: 2, wholeNotesPlayed: '1' }));
+
+  expect(document.querySelector('.live-score-bar')?.textContent).toBe('2');
+});
+
+test('the playhead shows the run time sounding now, from the audio clock', async () => {
+  const liveScore = await showLiveScore((base) => {
+    base.engine = { ...base.engine, status: () => 'running' };
+    base.time = { ...base.time, now: () => 3, toClockTime: (runTime) => runTime + 1.5 };
+  });
+
+  await liveScore.send(notePlayed());
+
+  const playhead = document.querySelector<HTMLElement>('.live-score-playhead');
+  expect(playhead?.style.transform).toBe('translateX(174px)');
+});
+
+test('scrolling away stops following the playhead, and Follow brings it back', async () => {
+  const liveScore = await showLiveScore();
+  await liveScore.send(notePlayed());
+  const follow = screen.getByRole('button', { name: 'Follow' });
+  const scroller = document.querySelector('.live-score-scroll');
+  if (scroller === null) throw new Error('no score to scroll');
+
+  scroller.scrollLeft = 300;
+  fireEvent.scroll(scroller);
+  expect(follow.getAttribute('aria-pressed')).toBe('false');
+
+  fireEvent.click(follow);
+  expect(follow.getAttribute('aria-pressed')).toBe('true');
 });
