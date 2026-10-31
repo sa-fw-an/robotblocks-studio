@@ -14,6 +14,7 @@ import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
 import { LiveScoreView } from '../tools/live-score-view';
+import { fakeProgram } from './fake-program';
 
 function findEnglish(fullKey: string): string {
   let found: PlainValue = { 'live-score': english };
@@ -67,6 +68,7 @@ export async function showLiveScore(changeBase: (base: BaseParts) => void = () =
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.engine = { ...base.engine, status: () => 'stopped' };
+  base.program = fakeProgram({}).program;
   // The sound clock is 4 seconds ahead of run time, and at 10 seconds now.
   base.time = { ...base.time, now: () => 10, toClockTime: (runTime) => runTime + 4 };
   changeBase(base);

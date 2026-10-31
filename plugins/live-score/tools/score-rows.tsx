@@ -6,6 +6,7 @@ import { barLines } from '../bars';
 import type { BarLine } from '../bars';
 import { planDrumStaff } from '../drum-staff-plan';
 import type { LiveScore, LiveThread } from '../live-score';
+import { findLoopBrackets } from '../loop-brackets';
 import type { Labels } from '../note-labels';
 import { planPathStrip } from '../path-strip-plan';
 import { planPianoRoll } from '../piano-roll-plan';
@@ -13,6 +14,7 @@ import { planPitchStaff } from '../pitch-staff-plan';
 import type { PitchStaffPlan } from '../pitch-staff-plan';
 import { planTurtleClef } from '../turtle-clef-plan';
 import { DrumStaff } from './drum-staff';
+import { LoopBrackets } from './loop-brackets';
 import { PathStrip } from './path-strip';
 import { PianoKeys } from './piano-keys';
 import { PianoRoll } from './piano-roll';
@@ -61,6 +63,14 @@ function pitchStaff(parts: StaffParts, plan: PitchStaffPlan, isPianoRoll: boolea
 function threadStaves(parts: StaffParts, isPianoRoll: boolean): Staff[] {
   const { api, thread, bars, width, labels } = parts;
   const staves: Staff[] = [];
+  const brackets = findLoopBrackets(api.program.read(), thread);
+  if (brackets.length > 0) {
+    staves.push({
+      kind: 'loops',
+      sign: null,
+      drawing: <LoopBrackets brackets={brackets} width={width} labels={labels} />,
+    });
+  }
   const pitchPlan = planPitchStaff(thread.notes);
   if (pitchPlan !== undefined) staves.push(pitchStaff(parts, pitchPlan, isPianoRoll));
   const score = api.services.get<ScoreService>('score');

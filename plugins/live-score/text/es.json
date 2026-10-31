@@ -65,5 +65,9 @@
     "radius": "radio",
     "x": "x",
     "y": "y"
+  },
+  "loops": {
+    "passes": "×{passes}",
+    "label": "Bucle, {passes} pasadas, {thread}"
   }
 }

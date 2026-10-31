@@ -229,6 +229,35 @@
   opacity: 0.7;
 }
 
+/* Loop brackets: thin and muted above the staves, the accent when pointed at or focused. */
+.live-score-loop {
+  cursor: pointer;
+}
+
+.live-score-loop-line {
+  fill: none;
+  stroke: var(--ui-muted);
+  stroke-width: 1;
+}
+
+.live-score-loop-divider {
+  stroke: var(--ui-border);
+  stroke-width: 1;
+}
+
+.live-score-loop-passes {
+  font-size: 0.5625rem;
+  fill: var(--ui-muted);
+}
+
+.live-score-loop:is(:hover, :focus-visible) .live-score-loop-line {
+  stroke: var(--ui-accent);
+}
+
+.live-score-loop:is(:hover, :focus-visible) .live-score-loop-passes {
+  fill: var(--ui-accent);
+}
+
 /* A click on an empty spot of the piano roll adds a note there. */
 .live-score-roll {
   cursor: cell;
