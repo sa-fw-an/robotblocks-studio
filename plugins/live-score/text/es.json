@@ -8,6 +8,8 @@
   "empty": "Pulsa Reproducir para ver la partitura aquí.",
   "turtleNumber": "tortuga {number}",
   "follow": "Seguir",
+  "view": "Vista",
+  "staff": "Pentagrama",
   "pianoRoll": "Rollo de piano",
   "centsFromKey": "{cents} cents de {key}",
   "clefLines": {

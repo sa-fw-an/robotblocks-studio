@@ -27,8 +27,8 @@ find the loop block round a note.
   the accidental from the pitch's own name (a 19-step E♯ is written E♯). A pitch in hertz is
   written as the nearest key, spelled with sharps. A faint line after each head shows how long
   it sounds. Each pitch is a button carrying its pitch block's id (`data-block`).
-- **Piano roll:** one switch turns every pitch staff into a piano roll: one row per key, a
-  keyboard on the left with each row named (`C4`, `C♯4`…), each note a bar as long as its sound.
+- **Piano roll:** the Staff/Piano roll switch turns each pitch staff into a piano roll: a row per
+  key, keys on the left with each row named (`C4`, `C♯4`…), each note a bar as long as its sound.
   Each bar sits at the height it really sounds, from the `hz` music sends with each pitch, so a
   pitch between two keys (another temperament, or cents) sits between their rows, and its
   tooltip says how many cents it is from the nearest key. A pitch with no hertz, like one just
