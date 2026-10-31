@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import type { PickerProps, PluginApi, WheelRing } from '@rbs/plugin-api';
 import { familyOf, MIDDLE_C_HZ } from './instruments';
 import type { Family } from './instruments';
-import { instrumentFromText, instrumentToText } from './instrument-names';
+import { instrumentFromText, instrumentToText, instrumentWord } from './instrument-names';
 import type { SoundService } from './services';
 
 const FAMILIES: readonly Family[] = [
@@ -19,12 +19,6 @@ const PREVIEW = { channel: 'preview', hz: MIDDLE_C_HZ, length: 0.5, volume: 80 }
 
 function findSound(api: PluginApi): SoundService {
   return api.services.get<SoundService>('sound');
-}
-
-// Other plugins' words can't be looked up, so their instruments show by full name (09 §9).
-function instrumentWord(api: PluginApi, instrument: string): string {
-  const text = instrumentToText(instrument);
-  return text === instrument ? instrument : api.text.find(`instruments.${text}`);
 }
 
 function previewInstrument(api: PluginApi, instrument: string): void {

@@ -10,6 +10,7 @@ import fixedDrumBlock from './blocks/fixed-drum';
 import colors from './colors';
 import { DrumWheel, readDrum } from './drum-wheel';
 import { KIT, NOISES, findKitSound, instrumentName, sampleUrl } from './kit';
+import { makeNamesService } from './sound-names';
 import { DRUMS_TEMPLATES } from './templates';
 
 // Noise has no pitch, so the hz a synth's hit plays at is never used.
@@ -69,6 +70,9 @@ export default definePlugin({
       picker: DrumWheel,
     },
   ],
-  start: registerKit,
+  start(api) {
+    registerKit(api);
+    api.services.provide('drums.names', makeNamesService(api));
+  },
   run: { prepare: loadNamedDrums },
 });

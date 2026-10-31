@@ -56,7 +56,7 @@ Each sound is added to the `sound` service in `start`, by full name, like `drums
 
 ## Services it gives
 
-None yet.
+- `drums.names`: `nameOf(instrument)` gives a kit sound's or noise's words in the language shown, the same the drum wheel and the noise dropdown show (`drums.snare` is "snare drum"). Any other name comes back as it is. The score plugin uses it to name drums for the Live score and the sheet music exporters. Types in `services.ts`.
 
 ## Messages it sends
 
