@@ -1,11 +1,12 @@
 import { expect, test } from 'vitest';
 import { makeEditorView } from '../src/index';
 
-test('a new editor view has nothing focused, selected or open', () => {
+test('a new editor view has nothing focused, selected, open or flashing', () => {
   expect(makeEditorView().getState()).toEqual({
     focus: undefined,
     selection: [],
     openPicker: undefined,
+    flashing: undefined,
   });
 });
 

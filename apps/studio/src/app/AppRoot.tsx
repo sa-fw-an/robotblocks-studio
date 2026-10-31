@@ -20,6 +20,7 @@ import {
   makeLanguageFiles,
   makePageTextMeasurer,
   readBaseSettings,
+  showBlock,
 } from '@rbs/app';
 import type {
   Announcer,
@@ -241,6 +242,9 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       hiddenProblem={(showBlocks) => (
         <HiddenProblemNotice editor={editor} showBlocks={showBlocks} />
       )}
+      showBlock={(block) => {
+        showBlock(editor, block);
+      }}
       palettes={<PaletteBar editor={editor} userSettings={parts.userSettings} />}
       workspace={<Workspace editor={editor} />}
       isDragging={props.isDragging}

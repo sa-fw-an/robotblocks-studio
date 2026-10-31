@@ -89,10 +89,11 @@ function startPluginSet(
   });
 }
 
-// The opener stays with the base across rebuilds, so plugins' api.tools.open always reaches it.
+// The opener and the shower stay with the base across rebuilds, so plugins' api.tools always reaches them.
 function startToolStore(base: Base): ToolStore {
   const toolStore = makeToolStore();
   base.setToolOpener(toolStore.open);
+  base.setBlockShower(toolStore.showBlock);
   return toolStore;
 }
 

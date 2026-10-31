@@ -11,6 +11,8 @@ export type EditorView = {
   focus: { block: BlockId; slot?: string } | undefined;
   selection: BlockId[];
   openPicker: SlotPlace | undefined;
+  // A block a tool asked to show glows for a moment, like a running block (09 §6.2).
+  flashing: BlockId | undefined;
 };
 
 /** Where the editor view lives. Read and change it with `getState`, `setState` and `useStore`. */
@@ -22,5 +24,6 @@ export function makeEditorView(): EditorViewStore {
     focus: undefined,
     selection: [],
     openPicker: undefined,
+    flashing: undefined,
   }));
 }

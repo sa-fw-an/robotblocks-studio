@@ -9,7 +9,7 @@ export type OpenTool = {
   isAskingToClose: boolean;
 };
 
-/** The open tool windows, the last one on top, and the ways to change them. */
+/** The open tool windows, the last one on top, and the ways to change them. Tools also ask it to show a block. */
 export type ToolStore = {
   read: () => readonly OpenTool[];
   /** Calls `listener` after every change. Gives back a function that stops listening. */
@@ -24,6 +24,10 @@ export type ToolStore = {
   answerClose: (tool: string, isYes: boolean) => void;
   /** Closes every window whose tool is no longer on, as after a plugin is turned off (09 §14). */
   closeAllBut: (tools: ReadonlySet<string>) => void;
+  /** Asks the window to show a block in the editor, for a plugin's `api.tools.showBlock` (09 §6.2). */
+  showBlock: (block: BlockId) => void;
+  /** Calls `listener` with each block a tool asks to show. Gives back a function that stops listening. */
+  listenForShownBlocks: (listener: (block: BlockId) => void) => () => void;
 };
 
 type Change = (open: readonly OpenTool[]) => readonly OpenTool[];
@@ -53,6 +57,23 @@ function askToClose(open: readonly OpenTool[], tool: string): readonly OpenTool[
   const shown = open.find((candidate) => candidate.tool === tool);
   if (shown?.hasUnsavedWork === true) return update(open, tool, { isAskingToClose: true });
   return without(open, tool);
+}
+
+// Tools ask to show a block; the window listens and shows it (09 §6.2).
+function makeBlockShowing(): Pick<ToolStore, 'showBlock' | 'listenForShownBlocks'> {
+  const listeners = new Set<(block: BlockId) => void>();
+  return {
+    showBlock: (block) => {
+      // A copy, since showing a block redraws the window, which listens again.
+      for (const listener of [...listeners]) listener(block);
+    },
+    listenForShownBlocks(listener) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+  };
 }
 
 /** Makes the store of open tool windows. The App keeps one for the whole visit, across rebuilds. */
@@ -89,5 +110,6 @@ export function makeToolStore(): ToolStore {
     closeAllBut: (tools) => {
       change((now) => now.filter((shown) => tools.has(shown.tool)));
     },
+    ...makeBlockShowing(),
   };
 }

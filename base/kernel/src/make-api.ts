@@ -22,6 +22,8 @@ const BASE_TOPICS = ['run', 'time', 'program', 'app', 'settings', 'plugins', 'ne
 export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time' | 'assets'> & {
   /** Opens a tool window by the tool's full name, like `phrase-maker.grid` (09 §6.2). */
   openTool(fullName: string, options?: { openedFrom?: BlockId }): void;
+  /** Scrolls the editor to a block and flashes it, for `api.tools.showBlock` (09 §6.2). */
+  showBlock(id: BlockId): void;
   /** A setting's value by full name, like `stage.keepDrawing`: the stored value if it fits the setting, else its default (03 §12). */
   readSetting(fullName: string, setting: SettingDefinition): PlainValue;
   /** Changes a user setting by full name and stores it. A user setting is not an edit step, so undo skips it (09 §12). */
@@ -152,6 +154,9 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
     tools: {
       open: (name, options) => {
         parts.base.openTool(`${plugin.info.name}.${name}`, options);
+      },
+      showBlock: (id) => {
+        parts.base.showBlock(id);
       },
     },
     announce: (key, loudness) => {

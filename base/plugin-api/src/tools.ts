@@ -37,8 +37,10 @@ export type ToolDefinition = {
   minHeight: number;
 };
 
-/** Opening tool windows (09 §6.2). */
+/** Opening tool windows, and showing a block in the editor (09 §6.2). */
 export type ToolsApi = {
   /** Opens one of this plugin's tools by short name, or brings its window to the front if it is open. */
   open(name: string, options?: { openedFrom?: BlockId }): void;
+  /** Scrolls the editor to a block and flashes it, without selecting or changing anything. */
+  showBlock(id: BlockId): void;
 };

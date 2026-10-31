@@ -1,5 +1,5 @@
 import type { Kernel } from '@rbs/kernel';
-import type { Project } from '@rbs/plugin-api';
+import type { BlockId, Project } from '@rbs/plugin-api';
 import { useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import type { Announcer } from '../access/announcer';
@@ -25,6 +25,7 @@ import { SettingsScreen } from './SettingsScreen';
 import { StatusBar } from './StatusBar';
 import { Toolbar } from './Toolbar';
 import { usePhoneView } from './use-phone-view';
+import { useShownBlocks } from './use-shown-blocks';
 import type { UserSettings } from './user-settings';
 import type { ToolStore } from '../tools/tool-store';
 import type { PresetActions } from './PresetForms';
@@ -73,6 +74,8 @@ export type AppWindowProps = {
   // "Problem in a block — show me" in the status bar, from the editor (08 §12).
   // It gets a way to show the Blocks tab, since on a phone the status bar sits in the Panels tab (09 §4).
   hiddenProblem: (showBlocks: () => void) => ReactNode;
+  // The editor glides to a block and makes it glow, for a plugin's `api.tools.showBlock` (09 §6.2).
+  showBlock: (block: BlockId) => void;
   palettes: ReactNode;
   workspace: ReactNode;
   // True while blocks are being dragged: on a phone the palette drawer then slides away (08 §13.2).
@@ -224,6 +227,12 @@ export function AppWindow(props: AppWindowProps): ReactNode {
   const parts: PieceParts = { kernel, findText };
   const hasStage = listPieces(kernel.registry, 'stage').length > 0;
   const statusBar = drawStatusBar(props, parts, phone.choose);
+  useShownBlocks({
+    ...props,
+    showBlocks: () => {
+      phone.choose('blocks');
+    },
+  });
   // On a phone the one bottom bar is the tab bar, so the status items move into the Panels tab (09 §4).
   const bottomBar = (
     <PhoneBar {...phone} views={phoneViews(hasStage)} chosen={phone.view} findText={findText} />
