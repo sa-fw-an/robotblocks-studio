@@ -93,12 +93,12 @@ find the loop block round a note.
   note, or P on it, plays it once (at most 0.4 s): its pitches at music's `hz` on its own
   instrument, or on the drum staff its drums. Clicking a bar's number replays that bar of that
   thread at its own timing, booked on the sound clock (the first bar has no number).
-- **Loop brackets:** walking up from each note's and move's block through the project's links,
-  any block with a mouth (except the thread's own Start block) whose notes played more than once
-  in a row gets a thin bracket above the thread's staves, marked "×4": the passes are how often
-  the run's first block played in it, with a light divider where each later pass starts. Nested
-  loops stack, the outer one higher. A bracket is a button in the keyboard order: a click or
-  Enter shows its loop block.
+- **Loop brackets:** logic's loops send `logic.passStarted` as each pass begins. Each run of a
+  loop (its passes from 1 on) gets a thin bracket above the thread's staves, marked "×4", with a
+  light divider where each later pass starts. It spans the notes and moves after the run's first
+  pass, until that loop's next run, whose block sits in the loop's mouth (walking up the project's
+  links). Nested loops stack, the outer one higher. A bracket is a button in the keyboard order:
+  a click or Enter shows its loop block.
 - **Bar lines** come from music's meter: one goes before each note that starts a new bar, with
   the bar's number. A new meter starts a new bar at the thread's next note. A pickup is not
   counted.
@@ -119,7 +119,7 @@ The parts, each in its own file:
 - `turtle-clef-plan.ts`, `move-words.ts`: where each move goes on the turtle clef, and its words;
 - `turtle-path.ts`: the lines a turtle's moves drew, and the square that fits them;
 - `path-strip-plan.ts`: which lines each square of the path strip draws;
-- `loop-brackets.ts`: which notes came from one loop block, and its passes;
+- `loop-brackets.ts`: which notes and moves came from one run of a loop, and its passes;
 - `note-labels.ts`, `note-keys.ts`: what each note reads out, and where the arrow keys go;
 - `timeline.ts`: where a run time goes along the timeline;
 - `score-playback.ts`: playing a note now, or a bar at its own timing;
@@ -138,6 +138,7 @@ The parts, each in its own file:
 - `score`: the drum places on the drum staff, the same table the sheet music exporters use.
 - `drums` (optional): drums only play with it on.
 - `turtle` (optional): the moves come from `turtle.moved`.
+- `logic` (optional): the loop brackets come from `logic.passStarted`.
 - `sound` (optional): the score plays back through it; without it, nothing plays.
 
 ## Services it gives

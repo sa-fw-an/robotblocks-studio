@@ -4,6 +4,7 @@ import type { BarCount } from './bars';
 import {
   readMeterChanged,
   readNotePlayed,
+  readPassStarted,
   readThreadName,
   readThreadStack,
   readTurtleMoved,
@@ -12,6 +13,9 @@ import type { NotePlayed, TurtleMoved } from './read-messages';
 
 /** One note a thread played, with the bar it starts in, counted from 1. */
 export type LiveNote = NotePlayed & { bar: number };
+
+/** A pass of a loop block that began: the loop, which pass it is (from 1), and how many notes and moves the thread had played before it, so the notes after it are known. */
+export type LivePass = { loop: BlockId; pass: number; notesBefore: number; movesBefore: number };
 
 /** Everything one thread (one turtle) played and moved since Play, in the order it happened. */
 export type LiveThread = {
@@ -23,6 +27,7 @@ export type LiveThread = {
   stack: string;
   notes: LiveNote[];
   moves: TurtleMoved[];
+  passes: LivePass[];
   bars: BarCount;
   // A meter set since the last note: it starts counting at the next note.
   nextBarLength?: Fraction;
@@ -53,7 +58,7 @@ function startRunIfOver(score: LiveScore): void {
 }
 
 function makeThread(id: number, name: string): LiveThread {
-  return { id, name, stack: '', notes: [], moves: [], bars: FIRST_BAR_COUNT };
+  return { id, name, stack: '', notes: [], moves: [], passes: [], bars: FIRST_BAR_COUNT };
 }
 
 // A message about a thread not heard starting yet still shows, under no name.
@@ -87,6 +92,19 @@ function hearMove(score: LiveScore, message: SentMessage): void {
   if (moved !== undefined) threadOf(score, moved.thread).moves.push(moved);
 }
 
+function hearPass(score: LiveScore, message: SentMessage): void {
+  const started = readPassStarted(message.data);
+  if (started === undefined) return;
+  const thread = threadOf(score, started.thread);
+  const { loop, pass } = started;
+  thread.passes.push({
+    loop,
+    pass,
+    notesBefore: thread.notes.length,
+    movesBefore: thread.moves.length,
+  });
+}
+
 // Thread ids count up from 1 in the order threads start, one `run.threadStarted` each (06 §5).
 function hearThreadStart(score: LiveScore, message: SentMessage): void {
   startRunIfOver(score);
@@ -109,6 +127,7 @@ const HEARERS: Record<string, (score: LiveScore, message: SentMessage) => void> 
   'music.notePlayed': hearNote,
   'music.meterChanged': hearMeter,
   'turtle.moved': hearMove,
+  'logic.passStarted': hearPass,
 };
 
 /** The messages the Live score listens to (11 §6.4). */
