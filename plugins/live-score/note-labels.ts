@@ -1,8 +1,13 @@
 import { fractionToText } from '@rbs/plugin-api';
+import type { Fraction } from '@rbs/plugin-api';
+import type { ScorePitch } from '../score/services';
+import { ACCIDENTAL_SIGNS } from './accidentals';
 import type { LiveNote } from './live-score';
 import { moveWords, numberText } from './move-words';
 import { noteHead } from './note-heads';
+import type { NoteHead } from './note-heads';
 import type { TurtleMoved } from './read-messages';
+import type { PlannedNote } from './written-notes';
 
 /** What every note's spoken name needs: the plugin's words, and the name of the thread it belongs to. */
 export type Labels = { words: (key: string) => string; threadName: string };
@@ -28,16 +33,34 @@ function fill(words: string, marks: Record<string, string>): string {
   );
 }
 
-/** A note value in words, like "quarter note" or "dotted half note"; a value no head shows reads as its fraction. */
-export function valueWords(note: LiveNote, words: (key: string) => string): string {
-  const head = noteHead(note.noteValue);
+function headWords(head: NoteHead, value: Fraction, words: (key: string) => string): string {
   const valueWord = VALUE_WORDS[head.valueBottom];
-  if (valueWord === undefined) {
-    return fill(words('values.other'), { value: fractionToText(note.noteValue) });
-  }
+  if (valueWord === undefined) return fill(words('values.other'), { value: fractionToText(value) });
   const plain = words(`values.${valueWord}`);
   const dots = DOT_WORDS[head.dots] ?? '';
   return dots === '' ? plain : fill(words(`values.${dots}`), { value: plain });
+}
+
+/** A note value in words, like "quarter note" or "dotted half note"; a value no head shows reads as its fraction. */
+export function valueWords(note: LiveNote, words: (key: string) => string): string {
+  return headWords(noteHead(note.noteValue), note.noteValue, words);
+}
+
+/** A written pitch's name, like "C♯ 4". */
+export function writtenPitchName(pitch: ScorePitch): string {
+  const sign = pitch.alter === 0 ? '' : (ACCIDENTAL_SIGNS[pitch.alter] ?? '');
+  return `${pitch.step}${sign} ${String(pitch.octave)}`;
+}
+
+/** A written note head's spoken name, like "C♯ 4, quarter note, bar 2, turtle 1": what it sounds, its written value and its bar. */
+export function writtenLabel(labels: Labels, sound: string, note: PlannedNote): string {
+  const { value, dots } = note.written;
+  return fill(labels.words('labels.note'), {
+    sound,
+    value: headWords({ valueBottom: value.bottom, dots }, value, labels.words),
+    bar: String(note.bar),
+    thread: labels.threadName,
+  });
 }
 
 /** A pitch's spoken name, like "C 4, quarter note, bar 2, turtle 1". */
@@ -48,11 +71,6 @@ export function pitchLabel(labels: Labels, pitch: string, note: LiveNote): strin
     bar: String(note.bar),
     thread: labels.threadName,
   });
-}
-
-/** A drum's spoken name, like "snare, quarter note, bar 2, turtle 1". */
-export function drumLabel(labels: Labels, instrument: string, note: LiveNote): string {
-  return pitchLabel(labels, drumName(instrument), note);
 }
 
 /** A drum's short name for its tooltip, like `snare` for `drums.snare`. */

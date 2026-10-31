@@ -52,7 +52,7 @@ async function showRoll(...messages: SentMessage[]) {
 test('clicking an empty spot adds a quarter note of that row after the note just before it', async () => {
   const { applied, roll } = await showRoll(notePlayed());
 
-  fireEvent.click(roll, { clientX: 99, clientY: 15 });
+  fireEvent.click(roll, { clientX: 175, clientY: 15 });
 
   expect(applied).toEqual([
     {
@@ -85,7 +85,7 @@ test('clicking an empty spot adds a quarter note of that row after the note just
 test('a spot before every note adds the note at the end of the stack', async () => {
   const { applied, roll } = await showRoll(notePlayed({ start: 1 }));
 
-  fireEvent.click(roll, { clientX: 30, clientY: 5 });
+  fireEvent.click(roll, { clientX: 106, clientY: 5 });
 
   expect(applied[0]?.changes.at(-1)).toEqual({
     kind: 'setLink',
@@ -100,7 +100,7 @@ test('a spot before every note adds the note at the end of the stack', async () 
 test('a spot after a note that played more than once adds nothing, and says why', async () => {
   const { applied, roll } = await showRoll(notePlayed(), notePlayed({ start: 0.5 }));
 
-  fireEvent.click(roll, { clientX: 140, clientY: 15 });
+  fireEvent.click(roll, { clientX: 216, clientY: 15 });
 
   expect(applied).toEqual([]);
   expect(screen.getByRole('status').textContent).toBe(

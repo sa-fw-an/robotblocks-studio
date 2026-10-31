@@ -84,6 +84,38 @@ test('drums get their own staff under the pitch staff, each drum a button carryi
   expect(document.querySelector('[data-block="d1"]')?.getAttribute('role')).toBe('button');
 });
 
+test('a thread that played no drum has no drum staff', async () => {
+  const liveScore = await showLiveScore();
+
+  await liveScore.send(notePlayed());
+
+  expect(document.querySelector('[data-staff="drum"]')).toBeNull();
+});
+
+test('the pitch staff starts with its time signature and a tempo mark above it', async () => {
+  const liveScore = await showLiveScore();
+
+  await liveScore.send(notePlayed());
+
+  const staff = document.querySelector('[data-staff="pitch"]');
+  expect(
+    [...(staff?.querySelectorAll('.live-score-time') ?? [])].map((number) => number.textContent),
+  ).toEqual(['4', '4']);
+  expect(staff?.querySelector('.live-score-tempo')?.textContent).toBe('♩ = 90');
+});
+
+test('two eighth notes in one beat share a beam instead of flags', async () => {
+  const liveScore = await showLiveScore();
+  const eighth = { noteValue: '1/8', length: 0.25 };
+
+  await liveScore.send(
+    notePlayed(eighth),
+    notePlayed({ ...eighth, start: 0.25, wholeNotesPlayed: '1/8', pitchBlocks: ['p2'] }),
+  );
+
+  expect(document.querySelectorAll('.live-score-beam')).toHaveLength(1);
+});
+
 test('turtle moves show on a turtle clef, each a button carrying its block, saying what it did', async () => {
   const liveScore = await showLiveScore();
 
@@ -141,7 +173,7 @@ test('the playhead shows the run time sounding now, from the audio clock', async
   await liveScore.send(notePlayed());
 
   const playhead = document.querySelector<HTMLElement>('.live-score-playhead');
-  expect(playhead?.style.transform).toBe('translateX(174px)');
+  expect(playhead?.style.transform).toBe('translateX(250px)');
 });
 
 test('the piano roll switch turns the staff into a roll, and an off-key pitch says its cents', async () => {

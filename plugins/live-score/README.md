@@ -22,11 +22,13 @@ find the loop block round a note.
 - The window draws again at most once a screen frame, and only after a change.
 - Everything sits at the run time it happened: x is seconds × 100 pixels, so the rows line up
   by themselves. Time flows left to right in every language, as sheet music is written.
-- **Pitch staff:** treble, bass, or a grand staff when a thread's notes go below and above middle
-  C. The head comes from the note value (a tuplet's value is drawn as the plain value below it),
-  the accidental from the pitch's own name (a 19-step E♯ is written E♯). A pitch in hertz is
-  written as the nearest key, spelled with sharps. A faint line after each head shows how long
-  it sounds. Each pitch is a button carrying its pitch block's id (`data-block`).
+- **Pitch and drum staves** are written by the `score` service's `writeHeard` (the exporters'
+  rules, so both agree): key and time signatures after the clef, tempo marks above the top staff,
+  changes where they happen, rests by value (a whole-bar rest for an empty bar), ties, tuplets.
+  Accidentals count by the bar against the key; eighths and shorter beam by the beat (threes in
+  6/8); stems turn by the note farthest from the middle line, one per chord and beamed group,
+  drum stems up. Heads keep their run time and blocks, so only the spacing is by time, and each
+  is a button carrying its block's id (`data-block`); a faint line shows how long it sounds.
 - **Piano roll:** one switch turns every pitch staff into a piano roll: one row per key, a
   keyboard on the left with each row named (`C4`, `C♯4`…), each note a bar as long as its sound.
   Each bar sits at the height it really sounds, from the `hz` music sends with each pitch, so a
@@ -34,11 +36,9 @@ find the loop block round a note.
   tooltip says how many cents it is from the nearest key. A pitch with no hertz, like one just
   changed on the score, sits by its name. The keys sounding now show in the theme's accent,
   never black.
-- **Drum staff:** a percussion staff under the pitch staff, each drum on the line or space the
-  `score` service's `placeDrum` gives, the same table the sheet music exporters use, with the head it
-  gives: × for the hi-hat, crash and clap, a diamond for the ride bell and splash, a triangle for
-  the cowbell, round for the rest. Each drum is a button
-  carrying its drum block's id.
+- **Drum staff:** under the pitch staff, each drum on the line or space the score's drum key
+  gives, with its head: × for hi-hat, crash and clap, a diamond for ride bell and splash, a
+  triangle for the cowbell, round for the rest.
 - **Turtle clef:** five lines, one kind of move per line, top to bottom: forward, back, left,
   right and set (set heading and set x/y), each named in the name column. A move's stem carries
   an arrow and its number sits above it. An arc goes on the right line for a positive angle and
@@ -55,8 +55,7 @@ find the loop block round a note.
 - **Keyboard and screen readers:** the score is one Tab stop (one note at a time is in the Tab
   order). Left and Right move from note to note in time; Up and Down move to the nearest note on
   the staff above or below. Each note reads out what it is and where, like "C 4, quarter note,
-  bar 2, turtle 1"; a drum says its instrument's short name; a move says what it did and its
-  run time in seconds. A picked note shows in the theme's accent.
+  bar 2, turtle 1"; a drum says its name, a move what it did and when. Picked shows in accent.
 - **Click to find:** clicking a note, drum or move (or Enter on it) shows the block that played
   it in the editor, through `api.tools.showBlock`.
 - **Editing:** the score changes the blocks, never a copy, one edit step per change (source
@@ -100,8 +99,8 @@ find the loop block round a note.
   the run's first block played in it, with a light divider where each later pass starts. Nested
   loops stack, the outer one higher. A bracket is a button in the keyboard order: a click or
   Enter shows its loop block.
-- **Bar lines** come from music's meter: one goes before each note that starts a new bar, with
-  the bar's number. A new meter starts a new bar at the thread's next note. A pickup is not
+- **Bar lines** come from the written bars: one goes before the first note or rest of each bar,
+  with the bar's number. A new meter starts a new bar at the thread's next note. A pickup is not
   counted.
 - **Playhead:** a thin line at the run time sounding now, from the audio clock, moved on every
   screen frame while the program runs. The view follows it until you scroll sideways; **Follow**
@@ -111,12 +110,13 @@ The parts, each in its own file:
 
 - `read-messages.ts`: checks each message's fields, since they come from other plugins;
 - `live-score.ts`: the score model, plain data and plain functions, tested without React;
-- `bars.ts`: which bar each note starts in, from music's meter;
+- `bars.ts`: which bar each note starts in, from music's meter, and where bar lines go;
+- `heard-notes.ts`, `written-*.ts`, `accidentals.ts`, `beams.ts`, `stem-lines.ts`,
+  `key-signature-signs.ts`: the written notes, and the notation rules the staves draw by;
 - `score-keeper.ts`: listens to the messages and keeps the score for the window;
-- `read-pitch.ts`, `staff-layout.ts`, `note-heads.ts`, `pitch-staff-plan.ts`: where each pitch
-  goes on a staff and how its head looks;
+- `read-pitch.ts`, `staff-layout.ts`, `note-heads.ts`, `drum-staff-plan.ts`: pitch names, the
+  staves' lines and steps, a note value's head, a drum's step;
 - `piano-roll-plan.ts`: where each pitch goes in the piano roll;
-- `drum-staff-plan.ts`: where each drum goes on the drum staff, and its head;
 - `turtle-clef-plan.ts`, `move-words.ts`: where each move goes on the turtle clef, and its words;
 - `turtle-path.ts`: the lines a turtle's moves drew, and the square that fits them;
 - `path-strip-plan.ts`: which lines each square of the path strip draws;

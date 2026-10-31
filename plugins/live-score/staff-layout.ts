@@ -1,5 +1,3 @@
-import type { StaffPitch } from './read-pitch';
-
 /** A pitch staff's clef: treble, bass, or both joined as a grand staff. */
 export type Clef = 'treble' | 'bass' | 'grand';
 
@@ -9,7 +7,6 @@ export type StaffRange = { top: number; bottom: number };
 /** Pixels from one step to the next: half the gap between two staff lines. */
 export const STEP_PIXELS = 4;
 
-const LETTERS_PER_OCTAVE = 7;
 const MIDDLE_C = 28;
 // The steps of each clef's five lines, bottom to top: E4 to F5, and G2 to A3.
 const TREBLE_LINES = [30, 32, 34, 36, 38];
@@ -19,11 +16,6 @@ const TREBLE_MIDDLE = 34;
 const BASS_MIDDLE = 22;
 // Room above and below the outermost line or note, for stems and accidentals.
 const MARGIN_STEPS = 4;
-
-/** Where a pitch sits on a staff: its step, counted in letters from C0. */
-export function staffStep(pitch: StaffPitch): number {
-  return pitch.octave * LETTERS_PER_OCTAVE + pitch.letter;
-}
 
 /** Treble for notes from middle C up, bass for notes up to middle C, and a grand staff when they go below and above it. */
 export function chooseClef(steps: readonly number[]): Clef {

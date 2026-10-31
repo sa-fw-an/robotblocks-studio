@@ -1,6 +1,5 @@
 import type { LiveNote } from './live-score';
-import type { PitchStaffPlan } from './pitch-staff-plan';
-import { hertzToSemitones, spellKey, trueSemitones } from './read-pitch';
+import { hertzToSemitones, readPitch, spellKey, trueSemitones } from './read-pitch';
 
 /** One pitch as a piano-roll bar: how high it really sounds in semitones above C0, and how many cents it is from the nearest key. */
 export type RollBar = {
@@ -23,16 +22,22 @@ const CENTS_PER_SEMITONE = 100;
 // A key above and below the highest and lowest pitch, so no bar sits on the edge.
 const MARGIN_KEYS = 1;
 
-/** Lays out the pitches of a thread's pitch staff as piano-roll bars, each at its true height: from the hertz it sounds at, or else from its name. */
-export function planPianoRoll(staff: PitchStaffPlan): PianoRollPlan {
-  const bars = staff.chords.flatMap(({ note, pitches }) =>
-    pitches.map(({ text, block, hz, pitch }): RollBar => {
-      const semitones = hz === undefined ? trueSemitones(pitch) : hertzToSemitones(hz);
-      const nearestKey = Math.round(semitones);
-      const centsFromKey = Math.round((semitones - nearestKey) * CENTS_PER_SEMITONE);
-      return { note, text, block, semitones, nearestKey, centsFromKey };
-    }),
-  );
+// A pitch that is no name or hertz, which music never sends, is left off.
+function rollBars(note: LiveNote): RollBar[] {
+  return note.pitches.flatMap(({ text, block, hz }): RollBar[] => {
+    const pitch = readPitch(text);
+    if (pitch === undefined) return [];
+    const semitones = hz === undefined ? trueSemitones(pitch) : hertzToSemitones(hz);
+    const nearestKey = Math.round(semitones);
+    const centsFromKey = Math.round((semitones - nearestKey) * CENTS_PER_SEMITONE);
+    return [{ note, text, block, semitones, nearestKey, centsFromKey }];
+  });
+}
+
+/** Lays out the pitches of a thread's notes as piano-roll bars, each at its true height: from the hertz it sounds at, or else from its name. Undefined when no note has a pitch. */
+export function planPianoRoll(notes: readonly LiveNote[]): PianoRollPlan | undefined {
+  const bars = notes.flatMap(rollBars);
+  if (bars.length === 0) return undefined;
   const heights = bars.map(({ semitones }) => semitones);
   return {
     top: Math.ceil(Math.max(...heights)) + MARGIN_KEYS,

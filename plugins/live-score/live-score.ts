@@ -1,17 +1,20 @@
 import type { BlockId, Fraction, SentMessage } from '@rbs/plugin-api';
+import type { HeardChange } from '../score/services';
 import { barAt, changeMeter, FIRST_BAR_COUNT } from './bars';
 import type { BarCount } from './bars';
 import {
+  readKeyChanged,
   readMeterChanged,
   readNotePlayed,
+  readTempoChanged,
   readThreadName,
   readThreadStack,
   readTurtleMoved,
 } from './read-messages';
 import type { NotePlayed, TurtleMoved } from './read-messages';
 
-/** One note a thread played, with the bar it starts in, counted from 1. */
-export type LiveNote = NotePlayed & { bar: number };
+/** One note a thread played, with the bar it starts in, counted from 1, and the key, meter or tempo its thread set since its note before. */
+export type LiveNote = NotePlayed & { bar: number; change?: HeardChange };
 
 /** Everything one thread (one turtle) played and moved since Play, in the order it happened. */
 export type LiveThread = {
@@ -26,6 +29,8 @@ export type LiveThread = {
   bars: BarCount;
   // A meter set since the last note: it starts counting at the next note.
   nextBarLength?: Fraction;
+  // A key, meter or tempo set since the last note: sheet music writes it at the next note.
+  nextChange?: HeardChange;
 };
 
 /** What the Live score draws: each thread since the last Play, in the order they started, how many have started, whether that run is over, and the blocks changed from the score since. */
@@ -74,12 +79,33 @@ function hearNote(score: LiveScore, message: SentMessage): void {
     thread.bars = changeMeter(thread.bars, played.wholeNotesPlayed, thread.nextBarLength);
     thread.nextBarLength = undefined;
   }
-  thread.notes.push({ ...played, bar: barAt(thread.bars, played.wholeNotesPlayed) });
+  const bar = barAt(thread.bars, played.wholeNotesPlayed);
+  const change = thread.nextChange;
+  thread.nextChange = undefined;
+  thread.notes.push(change === undefined ? { ...played, bar } : { ...played, bar, change });
+}
+
+// A later change of the same kind before the next note wins.
+function addChange(score: LiveScore, thread: number, change: HeardChange): void {
+  const found = threadOf(score, thread);
+  found.nextChange = { ...found.nextChange, ...change };
 }
 
 function hearMeter(score: LiveScore, message: SentMessage): void {
-  const meter = readMeterChanged(message.data);
-  if (meter !== undefined) threadOf(score, meter.thread).nextBarLength = meter.barLength;
+  const changed = readMeterChanged(message.data);
+  if (changed === undefined) return;
+  threadOf(score, changed.thread).nextBarLength = changed.barLength;
+  addChange(score, changed.thread, { meter: changed.meter });
+}
+
+function hearKey(score: LiveScore, message: SentMessage): void {
+  const changed = readKeyChanged(message.data);
+  if (changed !== undefined) addChange(score, changed.thread, { key: changed.key });
+}
+
+function hearTempo(score: LiveScore, message: SentMessage): void {
+  const changed = readTempoChanged(message.data);
+  if (changed !== undefined) addChange(score, changed.thread, { tempo: changed.tempo });
 }
 
 function hearMove(score: LiveScore, message: SentMessage): void {
@@ -108,6 +134,8 @@ const HEARERS: Record<string, (score: LiveScore, message: SentMessage) => void> 
   'run.stopped': hearRunEnd,
   'music.notePlayed': hearNote,
   'music.meterChanged': hearMeter,
+  'music.keyChanged': hearKey,
+  'music.tempoChanged': hearTempo,
   'turtle.moved': hearMove,
 };
 

@@ -1,0 +1,132 @@
+import { makeFraction } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import type { ScoreKey, ScorePart, ScorePitch, WrittenNote } from '../../score/services';
+import { planWrittenStaff } from '../written-staff-plan';
+import type { WrittenStaffPlan } from '../written-staff-plan';
+import { scoreDrumAt } from './score-drums';
+
+const C_MAJOR: ScoreKey = { tonic: { step: 'C', alter: 0 }, mode: 'major', fifths: 0 };
+const G_MAJOR: ScoreKey = { tonic: { step: 'G', alter: 0 }, mode: 'major', fifths: 1 };
+const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4) };
+const SIX_EIGHT = { beatsPerBar: 6, beatValue: makeFraction(1, 8) };
+
+// A pitch like `F#4`, `Bb3` or `C5`.
+function pitch(name: string): ScorePitch {
+  const alter = name.includes('#') ? 1 : name.includes('b') ? -1 : 0;
+  return { step: name.charAt(0), alter, octave: Number(name.at(-1)) };
+}
+
+function note(bottom: number, names: string[], extra: Partial<WrittenNote> = {}): WrittenNote {
+  const value = makeFraction(1, bottom);
+  const pitches = names.map(pitch);
+  return { pitches, drums: [], value, dots: 0, length: value, isTiedToNext: false, ...extra };
+}
+
+function partOf(bars: WrittenNote[][], extra: Partial<ScorePart> = {}): ScorePart {
+  const measures = bars.map((notes) => ({ notes }));
+  return { name: '', clef: 'treble', key: C_MAJOR, meter: FOUR_FOUR, measures, ...extra };
+}
+
+function isFirstStemUp(plan: WrittenStaffPlan): boolean | undefined {
+  const first = plan.notes[0];
+  return first === undefined ? undefined : plan.stemUp.get(first);
+}
+
+function signsOf(part: ScorePart): (number | undefined)[] {
+  const plan = planWrittenStaff(part, 'pitch', 90);
+  return plan.notes.flatMap((planned) => planned.sounds.map((sound) => sound.sign));
+}
+
+test('an accidental lasts to the end of its bar, and a natural cancels it', () => {
+  const bar = [note(4, ['F#4']), note(4, ['F#4']), note(4, ['F4']), note(4, ['F4'])];
+
+  expect(signsOf(partOf([bar, [note(4, ['F4'])]]))).toEqual([
+    1,
+    undefined,
+    0,
+    undefined,
+    undefined,
+  ]);
+});
+
+test('the key signature counts: in G major an F sharp needs no sign and an F natural does', () => {
+  const bar = [note(2, ['F#4']), note(2, ['F4'])];
+
+  expect(signsOf(partOf([bar], { key: G_MAJOR }))).toEqual([undefined, 0]);
+});
+
+test('a note tied over a bar line needs no accidental, and the next one in that bar follows the key', () => {
+  const bars = [[note(1, ['C#5'], { isTiedToNext: true })], [note(2, ['C#5']), note(2, ['C#5'])]];
+
+  expect(signsOf(partOf(bars))).toEqual([1, undefined, 1]);
+});
+
+test('eighth notes are beamed by the beat: two groups of two in a bar of quarter-note beats', () => {
+  const bar = [note(8, ['C5']), note(8, ['D5']), note(8, ['E5']), note(8, ['F5']), note(2, ['G4'])];
+
+  const plan = planWrittenStaff(partOf([bar]), 'pitch', 90);
+
+  expect(plan.beams.map((group) => group.length)).toEqual([2, 2]);
+});
+
+test('in 6/8 eighth notes are beamed in threes, the dotted-quarter beat', () => {
+  const bar = Array.from({ length: 6 }, () => note(8, ['A4']));
+
+  const plan = planWrittenStaff(partOf([bar], { meter: SIX_EIGHT }), 'pitch', 90);
+
+  expect(plan.beams.map((group) => group.length)).toEqual([3, 3]);
+});
+
+test('a rest breaks a beam', () => {
+  const bar = [note(8, ['C5']), note(8, []), note(8, ['C5']), note(8, ['C5']), note(2, ['C5'])];
+
+  const plan = planWrittenStaff(partOf([bar]), 'pitch', 90);
+
+  expect(plan.beams.map((group) => group.length)).toEqual([2]);
+});
+
+test('stems go up below the middle line and down on or above it; a beamed group shares one', () => {
+  const bar = [note(4, ['G4']), note(4, ['B4']), note(8, ['E4']), note(8, ['A5']), note(4, ['D5'])];
+
+  const plan = planWrittenStaff(partOf([bar]), 'pitch', 90);
+
+  expect(plan.notes.map((planned) => plan.stemUp.get(planned))).toEqual([
+    true,
+    false,
+    false,
+    false,
+    false,
+  ]);
+});
+
+test('a chord has one stem, turned by the note farthest from the middle line', () => {
+  const plan = planWrittenStaff(partOf([[note(1, ['E4', 'C5'])]]), 'pitch', 90);
+
+  expect(isFirstStemUp(plan)).toBe(true);
+});
+
+test('each drum sits on the line or space the score gives it, with its head and block', () => {
+  const snare = scoreDrumAt('drums.snare', 'C5');
+  const hiHat = scoreDrumAt('drums.hi-hat', 'G5', 'x');
+  const source = { at: 0, seconds: 0.5, block: 'n1', pitchBlocks: [], drumBlocks: ['d1', 'd2'] };
+  const hit = { ...note(4, []), drums: [snare, hiHat], source };
+
+  const plan = planWrittenStaff(partOf([[hit]], { clef: 'percussion' }), 'drum', 90);
+
+  expect(plan.notes[0]?.sounds.map(({ step, block, drum }) => [step, block, drum?.head])).toEqual([
+    [35, 'd1', 'normal'],
+    [39, 'd2', 'x'],
+  ]);
+  expect(isFirstStemUp(plan)).toBe(true);
+});
+
+test('the notes of a tuplet group from its first to its last', () => {
+  const triplet = (place: 'first' | 'middle' | 'last') =>
+    note(8, ['C5'], { length: makeFraction(1, 12), tuplet: { actual: 3, normal: 2, place } });
+  const bar = [triplet('first'), triplet('middle'), triplet('last'), note(4, ['C5'])];
+
+  const plan = planWrittenStaff(partOf([bar]), 'pitch', 90);
+
+  expect(plan.tuplets.map((group) => group.length)).toEqual([3]);
+  expect(plan.beams.map((group) => group.length)).toEqual([3]);
+});

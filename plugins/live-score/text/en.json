@@ -9,6 +9,7 @@
   "turtleNumber": "turtle {number}",
   "follow": "Follow",
   "pianoRoll": "Piano roll",
+  "tempoMark": "♩ = {bpm}",
   "centsFromKey": "{cents} cents from {key}",
   "clefLines": {
     "forward": "forward",

@@ -1,0 +1,41 @@
+import type { ScoreKey } from '../score/services';
+import { findTies } from './written-notes';
+import type { PlannedNote } from './written-notes';
+
+/** The sign written for each count of sharps (more than 0) or flats; 0 is a natural. */
+export const ACCIDENTAL_SIGNS: Record<number, string> = {
+  [-2]: '𝄫',
+  [-1]: '♭',
+  0: '♮',
+  1: '♯',
+  2: '𝄪',
+};
+
+// The order sharps are added to a key signature; flats come in the other order.
+const SHARP_ORDER = 'FCGDAEB';
+const LETTERS_PER_FIFTH_CYCLE = 7;
+
+/** How many semitones a key signature raises (1) or lowers (-1) a letter, like 1 for F in G major. */
+function keyAlter(key: ScoreKey, letter: string): number {
+  const index = SHARP_ORDER.indexOf(letter);
+  return Math.floor((key.fifths - index + LETTERS_PER_FIFTH_CYCLE - 1) / LETTERS_PER_FIFTH_CYCLE);
+}
+
+// A note tied over a bar line needs none, and its sign doesn't carry on (Gould, "Behind Bars").
+/** Sets the accidental each pitch is drawn with: only where the key signature and the bar so far don't already give it, with a natural to cancel. */
+export function markAccidentals(notes: readonly PlannedNote[]): void {
+  const tieEnds = new Set(findTies(notes).map(([, end]) => end));
+  let inForce = new Map<number, number>();
+  notes.forEach((note, index) => {
+    const before = notes[index - 1];
+    if (note.bar !== before?.bar || note.written.change?.key !== undefined) inForce = new Map();
+    if (tieEnds.has(note)) return;
+    for (const sound of note.sounds) {
+      const pitch = sound.pitch;
+      if (pitch === undefined) continue;
+      const alter = inForce.get(sound.step) ?? keyAlter(note.key, pitch.step);
+      if (pitch.alter !== alter) sound.sign = pitch.alter;
+      inForce.set(sound.step, pitch.alter);
+    }
+  });
+}

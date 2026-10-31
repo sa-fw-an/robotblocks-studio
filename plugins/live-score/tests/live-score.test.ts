@@ -135,6 +135,23 @@ test('notes count bars of 4/4 from their whole notes played', () => {
   expect(score.threads[0]?.notes.map((note) => note.bar)).toEqual([1, 2, 3]);
 });
 
+test('a key, meter or tempo set between notes goes on the next note, the later one of a kind winning', () => {
+  const score = hearAll([
+    notePlayed(),
+    { name: 'music.keyChanged', data: { thread: 1, key: 'Eb', mode: 'major' } },
+    { name: 'music.tempoChanged', data: { thread: 1, bpm: 100 } },
+    { name: 'music.tempoChanged', data: { thread: 1, bpm: 120 } },
+    notePlayed({ wholeNotesPlayed: '1/4' }),
+    notePlayed({ wholeNotesPlayed: '1/2' }),
+  ]);
+
+  expect(score.threads[0]?.notes.map((note) => note.change)).toEqual([
+    undefined,
+    { key: { tonic: 'Eb', mode: 'major' }, tempo: 120 },
+    undefined,
+  ]);
+});
+
 test('a new meter starts a new bar at the next note and counts bars of its length', () => {
   const score = hearAll([
     notePlayed({ wholeNotesPlayed: '1/4' }),
