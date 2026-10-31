@@ -65,5 +65,9 @@
     "radius": "نصف القطر",
     "x": "x",
     "y": "y"
+  },
+  "loops": {
+    "passes": "×{passes}",
+    "label": "حلقة، {passes} مرات، {thread}"
   }
 }

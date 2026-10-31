@@ -65,5 +65,9 @@
     "radius": "radius",
     "x": "x",
     "y": "y"
+  },
+  "loops": {
+    "passes": "×{passes}",
+    "label": "Loop, {passes} passes, {thread}"
   }
 }

@@ -1,8 +1,8 @@
 # live-score plugin
 
 The Live score tool: the program drawn as sheet music while it plays, one timeline for every
-turtle (thread). It draws only what really played, from messages; nothing is read from the
-project.
+turtle (thread). It draws only what really played, from messages; the project is read only to
+find the loop block round a note.
 
 ## Blocks
 
@@ -93,6 +93,12 @@ project.
   note, or P on it, plays it once (at most 0.4 s): its pitches at music's `hz` on its own
   instrument, or on the drum staff its drums. Clicking a bar's number replays that bar of that
   thread at its own timing, booked on the sound clock (the first bar has no number).
+- **Loop brackets:** walking up from each note's and move's block through the project's links,
+  any block with a mouth (except the thread's own Start block) whose notes played more than once
+  in a row gets a thin bracket above the thread's staves, marked "×4": the passes are how often
+  the run's first block played in it, with a light divider where each later pass starts. Nested
+  loops stack, the outer one higher. A bracket is a button in the keyboard order: a click or
+  Enter shows its loop block.
 - **Bar lines** come from music's meter: one goes before each note that starts a new bar, with
   the bar's number. A new meter starts a new bar at the thread's next note. A pickup is not
   counted.
@@ -113,6 +119,7 @@ The parts, each in its own file:
 - `turtle-clef-plan.ts`, `move-words.ts`: where each move goes on the turtle clef, and its words;
 - `turtle-path.ts`: the lines a turtle's moves drew, and the square that fits them;
 - `path-strip-plan.ts`: which lines each square of the path strip draws;
+- `loop-brackets.ts`: which notes came from one loop block, and its passes;
 - `note-labels.ts`, `note-keys.ts`: what each note reads out, and where the arrow keys go;
 - `timeline.ts`: where a run time goes along the timeline;
 - `score-playback.ts`: playing a note now, or a bar at its own timing;
