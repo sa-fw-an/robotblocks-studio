@@ -87,7 +87,7 @@
 }
 
 /* A bar's number replays that bar while the program is stopped (11 §6.4). */
-.live-score-bar text:hover {
+.live-score-bar-number:is(:hover, :focus-visible) text {
   fill: var(--ui-accent);
 }
 

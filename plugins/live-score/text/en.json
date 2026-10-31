@@ -8,6 +8,7 @@
   "empty": "Press Play to see the score here.",
   "turtleNumber": "turtle {number}",
   "follow": "Follow",
+  "playBar": "Play bar {bar}",
   "view": "View",
   "staff": "Staff",
   "pianoRoll": "Piano roll",

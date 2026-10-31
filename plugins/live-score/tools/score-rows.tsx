@@ -2,7 +2,7 @@ import { memo } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { ScoreService } from '../../score/services';
-import { barLines } from '../bars';
+import { barLines, barStarts } from '../bars';
 import type { BarLine } from '../bars';
 import { planDrumStaff } from '../drum-staff-plan';
 import type { LiveScore, LiveThread } from '../live-score';
@@ -84,7 +84,7 @@ function threadStaves(parts: StaffParts, isPianoRoll: boolean): Staff[] {
   }
   const moves = planTurtleClef(thread.moves);
   if (moves.length > 0) {
-    const squares = planPathStrip(thread.moves, thread.notes[0]?.bar ?? 1, bars);
+    const squares = planPathStrip(thread.moves, thread.notes[0]?.bar ?? 1, barLines(thread.notes));
     staves.push({
       kind: 'path',
       sign: null,
@@ -105,7 +105,7 @@ type ThreadRowsProps = { api: PluginApi; thread: LiveThread; width: number; isPi
 function ThreadRows({ api, thread, width, isPianoRoll }: ThreadRowsProps) {
   const name = threadName(api, thread);
   const labels = { words: (key: string) => api.text.find(key), threadName: name };
-  const parts = { api, thread, bars: barLines(thread.notes), width, labels };
+  const parts = { api, thread, bars: barStarts(thread.notes), width, labels };
   return threadStaves(parts, isPianoRoll).map((staff, index) => (
     <StaffRow
       key={staff.kind}
