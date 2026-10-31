@@ -66,6 +66,12 @@ export function useScoreInput(
       openNumbers(noteOf(event.target));
     },
     onKeyDown(event: KeyboardEvent) {
+      // A bar number is a button: Enter or Space replays its bar.
+      const isPress = event.key === 'Enter' || event.key === ' ';
+      if (isPress && playback.playBarAt(event.target)) {
+        event.preventDefault();
+        return;
+      }
       if (event.key === 'F2') openNumbers(noteOf(event.target));
       if (event.key === 'Enter') showNoteBlock(api, event.target);
       if (playback.playKey(event)) return;

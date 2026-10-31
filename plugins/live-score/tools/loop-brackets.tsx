@@ -1,6 +1,5 @@
 import type { LoopBracket } from '../loop-brackets';
 import type { Labels } from '../note-labels';
-import { timeX } from '../timeline';
 
 // Each level of nesting is one band, the outer loop in the band above.
 const LEVEL_HEIGHT = 16;
@@ -13,6 +12,8 @@ const PASSES_GAP = 3;
 // A bracket starts just before its first note's accidental and ends a little after its last note.
 const BEFORE_FIRST = 12;
 const AFTER_LAST = 4;
+// A divider sits halfway back to the move before, as grace moves are 12 pixels apart.
+const BEFORE_PASS = 6;
 
 // How tall the band of brackets is: one band per level of nesting.
 function bracketsHeight(brackets: readonly LoopBracket[]): number {
@@ -23,8 +24,8 @@ function bracketsHeight(brackets: readonly LoopBracket[]): number {
 type BracketProps = { bracket: LoopBracket; height: number; labels: Labels };
 
 function Bracket({ bracket, height, labels }: BracketProps) {
-  const left = timeX(bracket.start) - BEFORE_FIRST;
-  const right = timeX(bracket.end) + AFTER_LAST;
+  const left = bracket.left - BEFORE_FIRST;
+  const right = bracket.right + AFTER_LAST;
   const y = height - BOTTOM_GAP - (bracket.level + 1) * LEVEL_HEIGHT + LINE_BELOW_TOP;
   const passes = String(bracket.passes);
   return (
@@ -42,11 +43,11 @@ function Bracket({ bracket, height, labels }: BracketProps) {
         className="live-score-loop-line"
         d={`M ${String(left)} ${String(y + END_TICK)} V ${String(y)} H ${String(right)} V ${String(y + END_TICK)}`}
       />
-      {bracket.passStarts.map((start) => {
-        const x = timeX(start) - BEFORE_FIRST;
+      {bracket.dividers.map((divider) => {
+        const x = divider - BEFORE_PASS;
         return (
           <line
-            key={start}
+            key={divider}
             className="live-score-loop-divider"
             x1={x}
             x2={x}

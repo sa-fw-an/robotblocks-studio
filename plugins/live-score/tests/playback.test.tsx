@@ -106,3 +106,27 @@ test('clicking a bar number replays that bar at its own timing, on the sound clo
     ['hit', 6.6],
   ]);
 });
+
+test('bar 1 has a number too: a button whose tooltip says "Play bar 1"', async () => {
+  const liveScore = await showLiveScore();
+  await liveScore.send(notePlayed());
+
+  const number = find('[data-bar="1"]');
+
+  expect(number.getAttribute('role')).toBe('button');
+  expect(number.querySelector('title')?.textContent).toBe('Play bar 1');
+});
+
+test('Right from a note reaches the next bar number, and Enter on it replays that bar', async () => {
+  const liveScore = await showLiveScore();
+  await liveScore.send(notePlayed(), notePlayed({ start: 2, wholeNotesPlayed: '1', hz: [440] }));
+  const note = document.querySelector<SVGElement>('[data-block="p1"]');
+  note?.focus();
+
+  fireEvent.keyDown(note ?? document.body, { key: 'ArrowRight' });
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Enter' });
+  await act(() => Promise.resolve());
+
+  expect(document.activeElement?.getAttribute('data-bar')).toBe('2');
+  expect(liveScore.played.map(({ booking }) => booking.at)).toEqual([6.1]);
+});

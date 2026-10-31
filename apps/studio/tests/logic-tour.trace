@@ -1,6 +1,10 @@
 0.000 thread1 run.threadStarted {"stack":"s1","name":""}
 0.000 run.started {}
+0.000 thread1 logic.passStarted {"thread":1,"block":"t1","pass":1}
+0.000 thread1 logic.passStarted {"thread":1,"block":"t1","pass":2}
+0.000 thread1 logic.passStarted {"thread":1,"block":"t1","pass":3}
 0.000 thread1 logic.printed {"text":"3","thread":1}
+0.000 thread1 logic.passStarted {"thread":1,"block":"t1","pass":4}
 0.000 thread1 logic.printed {"text":"4","thread":1}
 0.000 thread1 logic.printed {"text":"8","thread":1}
 0.000 thread2 run.threadStarted {"stack":"s3","name":"done"}

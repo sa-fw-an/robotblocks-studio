@@ -8,8 +8,8 @@ export default defineBlock({
   shape: 'end',
   mouths: ['do'],
   *run(ctx) {
-    for (;;) {
-      const signal = yield* runPacedPass(ctx);
+    for (let pass = 1; ; pass++) {
+      const signal = yield* runPacedPass(ctx, pass);
       if (signal === BREAK) return;
       if (signal !== undefined) return signal;
     }

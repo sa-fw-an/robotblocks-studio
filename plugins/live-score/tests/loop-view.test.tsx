@@ -26,6 +26,10 @@ function notePlayed(start: number): SentMessage {
   return { name: 'music.notePlayed', data, runTime: start };
 }
 
+function passStarted(pass: number, runTime: number): SentMessage {
+  return { name: 'logic.passStarted', data: { thread: 1, block: 'r1', pass }, runTime };
+}
+
 // A repeat round one note, which played it three times.
 async function showRepeat() {
   const shown: string[] = [];
@@ -38,7 +42,9 @@ async function showRepeat() {
     base.program = program;
     base.showBlock = (id) => shown.push(id);
   });
-  await liveScore.send(notePlayed(0), notePlayed(0.5), notePlayed(1));
+  await liveScore.send(
+    ...[0, 0.5, 1].flatMap((start, index) => [passStarted(index + 1, start), notePlayed(start)]),
+  );
   const bracket = document.querySelector('.live-score-loop');
   if (bracket === null) throw new Error('No loop bracket');
   return { shown, bracket };

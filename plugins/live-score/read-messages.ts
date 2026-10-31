@@ -190,6 +190,18 @@ export function readTempoChanged(data: PlainValue): { thread: number; tempo: num
   return thread === undefined || tempo === undefined ? undefined : { thread, tempo };
 }
 
+/** Reads a `logic.passStarted` message: the thread, the loop block, and which pass begins, counting from 1. */
+export function readPassStarted(
+  data: PlainValue,
+): { thread: number; loop: string; pass: number } | undefined {
+  if (!isPlainObject(data)) return undefined;
+  const thread = numberIn(data, 'thread');
+  const pass = numberIn(data, 'pass');
+  const loop = textIn(data, 'block');
+  if (thread === undefined || pass === undefined || loop === '') return undefined;
+  return { thread, loop, pass };
+}
+
 /** The name of the Start block a `run.threadStarted` message's thread runs; empty when it has none. */
 export function readThreadName(data: PlainValue): string {
   return isPlainObject(data) ? textIn(data, 'name') : '';

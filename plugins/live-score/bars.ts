@@ -36,6 +36,13 @@ export function changeMeter(
 /** A bar line: the run time of the note that starts the bar, and the bar's number. */
 export type BarLine = { at: number; bar: number };
 
+/** Where each bar starts, the first bar too: at the note that starts it. Only bars after the first get a line. */
+export function barStarts(notes: readonly { start: number; bar: number }[]): BarLine[] {
+  const [first] = notes;
+  if (first === undefined) return [];
+  return [{ at: first.start, bar: first.bar }, ...barLines(notes)];
+}
+
 /** Where a thread's bar lines go: before each note that starts a new bar. */
 export function barLines(notes: readonly { start: number; bar: number }[]): BarLine[] {
   const lines: BarLine[] = [];

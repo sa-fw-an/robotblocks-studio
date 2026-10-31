@@ -102,7 +102,7 @@ export function PianoRoll({ thread, roll, barLines, width, labels }: PianoRollPr
             height={ROW_PIXELS}
           />
         ))}
-      <StaffBars barLines={barLines} top={0} bottom={height} />
+      <StaffBars barLines={barLines} top={0} bottom={height} labels={labels} />
       {roll.bars.map((bar, index) => (
         <RollBarShape key={index} roll={roll} bar={bar} labels={labels} />
       ))}

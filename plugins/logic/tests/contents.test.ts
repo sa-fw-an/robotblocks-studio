@@ -83,8 +83,8 @@ test('every error code the blocks use has English words, and no words are left u
   expect(findErrorCodes()).toEqual(Object.keys(english.errors).sort());
 });
 
-test('logic sends logic.printed and reports the broadcast trigger', () => {
-  expect(main.messages).toEqual(['printed']);
+test('logic sends logic.printed and logic.passStarted and reports the broadcast trigger', () => {
+  expect(main.messages).toEqual(['printed', 'passStarted']);
   expect(main.triggers).toEqual([{ name: 'broadcast' }]);
 });
 

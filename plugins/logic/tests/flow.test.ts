@@ -175,3 +175,39 @@ test('wait-until checks again every 1/60 s until the test is yes', () => {
 test('stop gives the break signal', () => {
   expect(runBlock(stop, makeFakeWorld())).toBe('break');
 });
+
+function passStarted(pass: number) {
+  return { name: 'logic.passStarted', data: { thread: 1, block: 'block1', pass } };
+}
+
+test('repeat says when each of its passes begins, counting from 1', () => {
+  const world = makeFakeWorld();
+
+  runBlock(repeat, world, { times: 3 });
+
+  expect(world.sent).toEqual([passStarted(1), passStarted(2), passStarted(3)]);
+});
+
+test('forever says when each of its passes begins', () => {
+  const world = makeFakeWorld({ mouthSignals: [undefined, 'break'] });
+
+  runBlock(forever, world);
+
+  expect(world.sent).toEqual([passStarted(1), passStarted(2)]);
+});
+
+test('while says when each pass begins, and not once its test is no', () => {
+  const world = makeFakeWorld({ lazyValues: { test: [true, true, false] } });
+
+  runBlock(whileBlock, world);
+
+  expect(world.sent).toEqual([passStarted(1), passStarted(2)]);
+});
+
+test('until says when each pass begins, and not once its test is yes', () => {
+  const world = makeFakeWorld({ lazyValues: { test: [false, true] } });
+
+  runBlock(until, world);
+
+  expect(world.sent).toEqual([passStarted(1)]);
+});

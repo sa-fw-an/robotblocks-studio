@@ -92,10 +92,3 @@ export function findTuplets(notes: readonly PlannedNote[]): PlannedNote[][] {
   }
   return groups;
 }
-
-/** The start of each bar: its first note's run time and the bar's number. */
-export function barStarts(notes: readonly PlannedNote[]): { start: number; bar: number }[] {
-  return notes
-    .filter((note, index) => note.bar !== notes[index - 1]?.bar)
-    .map((note) => ({ start: note.at, bar: note.bar }));
-}

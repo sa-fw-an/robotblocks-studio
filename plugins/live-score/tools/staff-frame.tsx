@@ -1,4 +1,5 @@
 import type { BarLine } from '../bars';
+import type { Labels } from '../note-labels';
 import { ledgerSteps, staffLines, stepY } from '../staff-layout';
 import type { Clef, StaffRange } from '../staff-layout';
 import { timeX } from '../timeline';
@@ -15,34 +16,55 @@ export function barLineX(at: number): number {
   return timeX(at) - BEFORE_NOTE;
 }
 
-type StaffBarsProps = { barLines: BarLine[]; top: number; bottom: number };
+type StaffBarsProps = { barLines: BarLine[]; top: number; bottom: number; labels: Labels };
 
-/** A staff's bar lines, from its top line to its bottom line, each with its bar's number. */
-export function StaffBars({ barLines, top, bottom }: StaffBarsProps) {
-  return barLines.map(({ at, bar }) => {
+/** A staff's bars, each with its number, and a line from its top line to its bottom line before every bar but the first. A number is a button in the keyboard order that replays its bar (11 §6.4). */
+export function StaffBars({ barLines, top, bottom, labels }: StaffBarsProps) {
+  return barLines.map(({ at, bar }, index) => {
     const x = barLineX(at);
+    const title = labels.words('playBar').replace('{bar}', String(bar));
     return (
       <g key={bar} className="live-score-bar">
-        <line x1={x} x2={x} y1={top} y2={bottom} />
-        <text x={x} y={top - NUMBER_ABOVE} textAnchor="middle" data-bar={bar}>
-          {bar}
-        </text>
+        {index > 0 && <line x1={x} x2={x} y1={top} y2={bottom} />}
+        <g
+          role="button"
+          className="live-score-note live-score-bar-number"
+          data-bar={bar}
+          data-x={x}
+          aria-label={title}
+        >
+          <title>{title}</title>
+          <text x={x} y={top - NUMBER_ABOVE} textAnchor="middle">
+            {bar}
+          </text>
+        </g>
       </g>
     );
   });
 }
 
-type StaffFrameProps = { clef: Clef; range: StaffRange; barLines: BarLine[]; width: number };
+type StaffFrameProps = {
+  clef: Clef;
+  range: StaffRange;
+  barLines: BarLine[];
+  width: number;
+  labels: Labels;
+};
 
-/** A staff's lines across the whole timeline, and its bar lines. */
-export function StaffFrame({ clef, range, barLines, width }: StaffFrameProps) {
+/** A staff's lines across the whole timeline, and its bars. */
+export function StaffFrame({ clef, range, barLines, width, labels }: StaffFrameProps) {
   const lineYs = staffLines(clef).map((line) => stepY(range, line));
   return (
     <>
       {lineYs.map((y) => (
         <line key={y} className="live-score-line" x1={0} x2={width} y1={y} y2={y} />
       ))}
-      <StaffBars barLines={barLines} top={Math.min(...lineYs)} bottom={Math.max(...lineYs)} />
+      <StaffBars
+        barLines={barLines}
+        top={Math.min(...lineYs)}
+        bottom={Math.max(...lineYs)}
+        labels={labels}
+      />
     </>
   );
 }
