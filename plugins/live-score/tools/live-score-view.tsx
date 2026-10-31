@@ -1,14 +1,11 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
-import { timelineWidth, timeX } from '../timeline';
 import './live-score.css';
-import { ScoreRows } from './score-rows';
-import { NAME_WIDTH } from './staff-name';
+import { ScoreArea } from './score-area';
 import { useLiveScore } from './use-live-score';
 import { usePlayhead } from './use-playhead';
 import type { Playhead } from './use-playhead';
-import { useScoreInput } from './use-score-input';
 
 type ToolbarProps = {
   api: PluginApi;
@@ -32,47 +29,6 @@ function Toolbar({ api, playhead, isPianoRoll, setIsPianoRoll }: ToolbarProps) {
       <button type="button" aria-pressed={playhead.isFollowing} onClick={playhead.follow}>
         {api.text.find('follow')}
       </button>
-    </div>
-  );
-}
-
-type ScoreAreaProps = {
-  api: PluginApi;
-  playhead: Playhead;
-  isPianoRoll: boolean;
-  liveScore: ReturnType<typeof useLiveScore>;
-  say: (words: string) => void;
-};
-
-// The score scrolls both ways; time flows left to right in every language, as sheet music is written.
-function ScoreArea({ api, playhead, isPianoRoll, liveScore, say }: ScoreAreaProps) {
-  const { score, changes } = liveScore;
-  const input = useScoreInput(api, playhead.scrollRef, say);
-  const width = timelineWidth(score);
-  return (
-    <div
-      ref={playhead.scrollRef}
-      className="live-score-scroll"
-      dir="ltr"
-      aria-label={api.text.find('title')}
-      role="group"
-      onScroll={playhead.onScroll}
-      {...input}
-    >
-      <div className="live-score-content" style={{ width: NAME_WIDTH + width }}>
-        <ScoreRows
-          api={api}
-          score={score}
-          changes={changes}
-          width={width}
-          isPianoRoll={isPianoRoll}
-        />
-        <div
-          ref={playhead.playheadRef}
-          className="live-score-playhead"
-          style={{ left: NAME_WIDTH, transform: `translateX(${timeX(0)}px)` }}
-        />
-      </div>
     </div>
   );
 }

@@ -131,6 +131,7 @@ function MoveNote({ planned, labels }: { planned: PlannedMove; labels: Labels })
       role="button"
       className="live-score-note"
       data-block={move.block}
+      data-move={move.kind}
       data-x={x}
       aria-label={moveLabel(labels, move)}
       transform={`translate(${String(x)} ${String(clefLineY(line))})${scale}`}

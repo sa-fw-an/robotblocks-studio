@@ -210,6 +210,22 @@
   text-anchor: end;
 }
 
+/* The number box opens over the turtle move it changes. */
+.live-score-number-box {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+}
+
+.live-score-number-box input {
+  width: 4.5rem;
+}
+
 .live-score-playhead {
   position: absolute;
   top: 0;

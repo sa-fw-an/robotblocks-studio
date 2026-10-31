@@ -51,6 +51,15 @@
   "steps": {
     "pitch": "Cambiar una altura en la Partitura en vivo",
     "length": "Cambiar la duración de una nota en la Partitura en vivo",
-    "drum": "Cambiar un tambor en la Partitura en vivo"
+    "drum": "Cambiar un tambor en la Partitura en vivo",
+    "move": "Cambiar un movimiento de la tortuga en la Partitura en vivo"
+  },
+  "slots": {
+    "steps": "pasos",
+    "degrees": "grados",
+    "angle": "ángulo",
+    "radius": "radio",
+    "x": "x",
+    "y": "y"
   }
 }
