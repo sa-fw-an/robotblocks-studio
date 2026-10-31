@@ -122,10 +122,18 @@ function nameMarkup(name: string | undefined): string {
   return name === undefined ? '' : `^\\markup \\small ${lilypondString(name)}`;
 }
 
+// A whole-bar rest is LilyPond's R, as long as the bar: R1 in 4/4, R1*3/4 in 3/4.
+function soundAndDuration(note: WrittenNote): string {
+  if (note.isWholeBarRest !== true) {
+    return soundName(note) + String(note.value.bottom) + '.'.repeat(note.dots);
+  }
+  const { top, bottom } = note.length;
+  return top === bottom ? 'R1' : `R1*${String(top)}/${String(bottom)}`;
+}
+
 function noteText(note: WrittenNote, part: ScorePart, name: string | undefined): string {
-  const duration = String(note.value.bottom) + '.'.repeat(note.dots);
   const tie = note.isTiedToNext ? ' ~' : '';
-  const text = soundName(note) + duration + marksText(note.marks) + nameMarkup(name) + tie;
+  const text = soundAndDuration(note) + marksText(note.marks) + nameMarkup(name) + tie;
   const change = changeText(note.change, part);
   const tuplet = note.tuplet;
   if (tuplet === undefined) return change + text;

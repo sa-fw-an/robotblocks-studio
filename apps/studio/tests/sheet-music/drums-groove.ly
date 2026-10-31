@@ -16,8 +16,8 @@ partOne = \drummode {
 
 partTwo = \drummode {
   \time 4/4
-  r4. hiwoodblock8^\markup \small "pink noise" r2 |
-  r4. hiwoodblock8 r2 |
+  r4 r8 hiwoodblock8^\markup \small "pink noise" r2 |
+  r4 r8 hiwoodblock8 r2 |
   r4 |
   \bar "|."
 }

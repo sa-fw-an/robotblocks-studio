@@ -2,7 +2,15 @@ import { addFractions, makeFraction, multiplyFractions, subtractFractions } from
 import type { Fraction } from '@rbs/plugin-api';
 import { isLess } from './note-heads';
 import type { ScoreMeasure, ScoreMeter, WrittenNote } from './services';
-import { isRest, markHeads, tupletGroupSize, tupletSize, writeEvent, writeTuplet } from './tuplets';
+import {
+  isRest,
+  markHeads,
+  tupletGroupSize,
+  tupletSize,
+  writeEvent,
+  writeRest,
+  writeTuplet,
+} from './tuplets';
 import type { ScoreEvent } from './tuplets';
 
 /** Bars being filled: the bars so far, and how far into the last one the next note starts. */
@@ -38,7 +46,9 @@ function addPlainEvent(bars: Bars, event: ScoreEvent): void {
     const room = subtractFractions(bars.barLength, bars.position);
     const piece = isLess(left, room) ? left : room;
     left = subtractFractions(left, piece);
-    const notes = writeEvent(event, piece);
+    const notes = isRest(event)
+      ? writeRest(piece, bars.position, bars.barLength)
+      : writeEvent(event, piece);
     const last = notes.at(-1);
     if (last !== undefined && left.top > 0) last.isTiedToNext = !isRest(event);
     addNotes(bars, notes, piece);

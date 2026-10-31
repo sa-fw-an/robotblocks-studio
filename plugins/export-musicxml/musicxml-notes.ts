@@ -94,7 +94,10 @@ export function noteElements(writing: Omit<NoteWriting, 'drum'>): string[] {
   const pitches = note.pitches.map((pitch) => ({ sound: pitchElement(pitch), drum: undefined }));
   const drums = note.drums.map((drum) => ({ sound: unpitchedElement(drum), drum }));
   const sounds = [...pitches, ...drums];
-  if (sounds.length === 0) return [`<note><rest/>${afterSound(writing, true)}</note>`];
+  if (sounds.length === 0) {
+    const rest = note.isWholeBarRest === true ? '<rest measure="yes"/>' : '<rest/>';
+    return [`<note>${rest}${afterSound(writing, true)}</note>`];
+  }
   return sounds.map(({ sound, drum }, index) => {
     const details = afterSound(drum === undefined ? writing : { ...writing, drum }, index === 0);
     return `<note>${index === 0 ? '' : '<chord/>'}${sound}${details}</note>`;

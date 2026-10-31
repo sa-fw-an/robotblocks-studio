@@ -75,3 +75,19 @@ test('a pickup of 1/4 is a short first bar, and bar 1 starts after it', () => {
 
   expect(describe(measures)).toEqual(['c1/4', 'c1/2.']);
 });
+
+const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4) };
+
+test('a rest from beat 2 to the end of a 4/4 bar is a quarter rest and a half rest, so the beats show', () => {
+  const measures = layOutMeasures([note(1, 4), rest(3, 4)], FOUR_FOUR, undefined);
+
+  expect(describe(measures)).toEqual(['c1/4 r1/4 r1/2']);
+});
+
+test('a rest filling a whole bar of 3/4 is one whole-bar rest', () => {
+  const measures = layOutMeasures([rest(3, 4), note(3, 4)], THREE_FOUR, undefined);
+  const barRest = measures[0]?.notes[0];
+
+  expect(barRest?.isWholeBarRest).toBe(true);
+  expect(barRest?.length).toEqual(makeFraction(3, 4));
+});

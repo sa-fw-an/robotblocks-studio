@@ -59,6 +59,16 @@ test('a part with no name gets no instrument name, and the title is quoted safel
   expect(text).toContain('    \\new Staff \\partOne');
 });
 
+test("a whole-bar rest is LilyPond's R, as long as the bar", () => {
+  const barRest = quarter([], { value: makeFraction(1, 1), length: makeFraction(3, 4) });
+
+  const text = writeLilypond(
+    scoreOf({ measures: [{ notes: [{ ...barRest, isWholeBarRest: true }] }] }),
+  );
+
+  expect(text).toContain('  R1*3/4 |');
+});
+
 const SNARE: ScoreDrum = {
   instrument: 'drums.snare',
   name: 'snare drum',
