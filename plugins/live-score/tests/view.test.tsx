@@ -86,6 +86,32 @@ test('the playhead shows the run time sounding now, from the audio clock', async
   expect(playhead?.style.transform).toBe('translateX(174px)');
 });
 
+test('the piano roll switch turns the staff into a roll, and an off-key pitch says its cents', async () => {
+  const liveScore = await showLiveScore();
+  await liveScore.send(notePlayed({ pitches: ['A 4 +20¢'] }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Piano roll' }));
+
+  expect(document.querySelector('[data-staff="roll"]')).not.toBeNull();
+  expect(document.querySelector('[data-block="p1"] title')?.textContent).toBe(
+    'A 4 +20¢, +20 cents from A4',
+  );
+});
+
+test('in the piano roll, the key sounding now is highlighted', async () => {
+  const liveScore = await showLiveScore((base) => {
+    base.engine = { ...base.engine, status: () => 'running' };
+    base.time = { ...base.time, now: () => 0.25, toClockTime: (runTime) => runTime };
+  });
+  await liveScore.send(notePlayed({ pitches: ['C 4'] }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Piano roll' }));
+  await liveScore.send();
+
+  const sounding = document.querySelectorAll('.live-score-key.is-sounding');
+  expect(sounding).toHaveLength(1);
+});
+
 test('scrolling away stops following the playhead, and Follow brings it back', async () => {
   const liveScore = await showLiveScore();
   await liveScore.send(notePlayed());

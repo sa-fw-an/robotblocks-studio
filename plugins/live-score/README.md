@@ -24,6 +24,12 @@ project.
   the accidental from the pitch's own name (a 19-step E♯ is written E♯). A pitch in hertz is
   written as the nearest key, spelled with sharps. A faint line after each head shows how long
   it sounds. Each pitch is a button carrying its pitch block's id (`data-block`).
+- **Piano roll:** one switch turns every pitch staff into a piano roll: one row per key, a
+  keyboard on the left with each row named (`C4`, `C♯4`…), each note a bar as long as its sound.
+  A pitch with cents sits at its true height between two rows, and its tooltip says how many
+  cents it is from the nearest key. The keys sounding now show in the theme's accent, never
+  black. A pitch named in another temperament without cents sits on its name's equal-tempered
+  row, since `music.notePlayed` carries names, not hertz.
 - **Bar lines** come from music's meter: one goes before each note that starts a new bar, with
   the bar's number. A new meter starts a new bar at the thread's next note. A pickup is not
   counted.
@@ -39,6 +45,7 @@ The parts, each in its own file:
 - `score-keeper.ts`: listens to the messages and keeps the score for the window;
 - `read-pitch.ts`, `staff-layout.ts`, `note-heads.ts`, `pitch-staff-plan.ts`: where each pitch
   goes on a staff and how its head looks;
+- `piano-roll-plan.ts`: where each pitch goes in the piano roll;
 - `timeline.ts`: where a run time goes along the timeline;
 - `tools/`: the window's view.
 

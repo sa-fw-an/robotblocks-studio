@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import { timelineWidth, timeX } from '../timeline';
@@ -8,9 +9,25 @@ import { useLiveScore } from './use-live-score';
 import { usePlayhead } from './use-playhead';
 import type { Playhead } from './use-playhead';
 
-function Toolbar({ api, playhead }: { api: PluginApi; playhead: Playhead }) {
+type ToolbarProps = {
+  api: PluginApi;
+  playhead: Playhead;
+  isPianoRoll: boolean;
+  setIsPianoRoll: (isPianoRoll: boolean) => void;
+};
+
+function Toolbar({ api, playhead, isPianoRoll, setIsPianoRoll }: ToolbarProps) {
   return (
     <div role="toolbar" aria-label={api.text.find('title')} className="rbs-tool-row">
+      <button
+        type="button"
+        aria-pressed={isPianoRoll}
+        onClick={() => {
+          setIsPianoRoll(!isPianoRoll);
+        }}
+      >
+        {api.text.find('pianoRoll')}
+      </button>
       <button type="button" aria-pressed={playhead.isFollowing} onClick={playhead.follow}>
         {api.text.find('follow')}
       </button>
@@ -22,11 +39,17 @@ function Toolbar({ api, playhead }: { api: PluginApi; playhead: Playhead }) {
 export function LiveScoreView({ api }: ToolProps): ReactNode {
   const { score, changes } = useLiveScore(api);
   const playhead = usePlayhead(api);
+  const [isPianoRoll, setIsPianoRoll] = useState(false);
   const width = timelineWidth(score);
   const isEmpty = score.threads.every((thread) => thread.notes.length + thread.moves.length === 0);
   return (
     <div className="live-score rbs-tool-stack">
-      <Toolbar api={api} playhead={playhead} />
+      <Toolbar
+        api={api}
+        playhead={playhead}
+        isPianoRoll={isPianoRoll}
+        setIsPianoRoll={setIsPianoRoll}
+      />
       {isEmpty && <p className="live-score-empty">{api.text.find('empty')}</p>}
       {/* Time flows left to right in every language, as sheet music is written. */}
       <div
@@ -36,7 +59,13 @@ export function LiveScoreView({ api }: ToolProps): ReactNode {
         onScroll={playhead.onScroll}
       >
         <div className="live-score-content" style={{ width: NAME_WIDTH + width }}>
-          <ScoreRows api={api} score={score} changes={changes} width={width} />
+          <ScoreRows
+            api={api}
+            score={score}
+            changes={changes}
+            width={width}
+            isPianoRoll={isPianoRoll}
+          />
           <div
             ref={playhead.playheadRef}
             className="live-score-playhead"

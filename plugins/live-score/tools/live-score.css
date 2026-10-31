@@ -53,7 +53,7 @@
   font-weight: 600;
   white-space: nowrap;
   text-overflow: ellipsis;
-  text-align: end;
+  text-align: start;
 }
 
 .live-score svg {
@@ -107,6 +107,39 @@
 .live-score-note:focus-visible :is(.live-score-head, .live-score-sign) {
   fill: var(--ui-accent);
   stroke: var(--ui-accent);
+}
+
+/* The piano roll: a soft band behind each black key's row, and muted bars. */
+.live-score-roll-black {
+  fill: var(--ui-panel);
+}
+
+.live-score-roll-bar {
+  fill: var(--ui-muted);
+}
+
+.live-score-note:focus-visible .live-score-roll-bar {
+  fill: var(--ui-accent);
+}
+
+.live-score-key {
+  fill: var(--ui-bg);
+  stroke: var(--ui-border);
+}
+
+.live-score-key.is-black {
+  fill: var(--ui-text);
+}
+
+/* A sounding key shows in the accent, never black, so it never looks like a black key (11 §6.4). */
+.live-score-key.is-sounding {
+  fill: var(--ui-accent);
+}
+
+.live-score-key-name {
+  font-size: 0.5rem;
+  fill: var(--ui-muted);
+  text-anchor: end;
 }
 
 .live-score-playhead {

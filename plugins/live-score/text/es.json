@@ -7,5 +7,7 @@
   },
   "empty": "Pulsa Reproducir para ver la partitura aquí.",
   "turtleNumber": "tortuga {number}",
-  "follow": "Seguir"
+  "follow": "Seguir",
+  "pianoRoll": "Rollo de piano",
+  "centsFromKey": "{cents} cents de {key}"
 }
