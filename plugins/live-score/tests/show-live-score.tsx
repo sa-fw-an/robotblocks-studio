@@ -37,6 +37,7 @@ export async function showLiveScore(changeBase: (base: BaseParts) => void = () =
   vi.useFakeTimers();
   const base = makeBaseStandIns();
   base.findText = findEnglish;
+  base.engine = { ...base.engine, status: () => 'stopped' };
   changeBase(base);
   const kernel = await startPlugins({
     catalog: [

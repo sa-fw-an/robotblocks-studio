@@ -17,6 +17,19 @@ project.
 - Each thread is named by its Start block, or "turtle 2" when that has no name. Thread ids count
   from 1 in the order of the `run.threadStarted` messages.
 - The window draws again at most once a screen frame, and only after a change.
+- Everything sits at the run time it happened: x is seconds × 100 pixels, so the rows line up
+  by themselves. Time flows left to right in every language, as sheet music is written.
+- **Pitch staff:** treble, bass, or a grand staff when a thread's notes go below and above middle
+  C. The head comes from the note value (a tuplet's value is drawn as the plain value below it),
+  the accidental from the pitch's own name (a 19-step E♯ is written E♯). A pitch in hertz is
+  written as the nearest key, spelled with sharps. A faint line after each head shows how long
+  it sounds. Each pitch is a button carrying its pitch block's id (`data-block`).
+- **Bar lines** come from music's meter: one goes before each note that starts a new bar, with
+  the bar's number. A new meter starts a new bar at the thread's next note. A pickup is not
+  counted.
+- **Playhead:** a thin line at the run time sounding now, from the audio clock, moved on every
+  screen frame while the program runs. The view follows it until you scroll sideways; **Follow**
+  brings it back.
 
 The parts, each in its own file:
 
@@ -24,6 +37,9 @@ The parts, each in its own file:
 - `live-score.ts`: the score model, plain data and plain functions, tested without React;
 - `bars.ts`: which bar each note starts in, from music's meter;
 - `score-keeper.ts`: listens to the messages and keeps the score for the window;
+- `read-pitch.ts`, `staff-layout.ts`, `note-heads.ts`, `pitch-staff-plan.ts`: where each pitch
+  goes on a staff and how its head looks;
+- `timeline.ts`: where a run time goes along the timeline;
 - `tools/`: the window's view.
 
 ## Needs

@@ -6,5 +6,6 @@
     "help": "Haz clic para abrir la Partitura en vivo: las notas, los tambores y los movimientos de la tortuga del programa, dibujados como partitura mientras suena."
   },
   "empty": "Pulsa Reproducir para ver la partitura aquí.",
-  "turtleNumber": "tortuga {number}"
+  "turtleNumber": "tortuga {number}",
+  "follow": "Seguir"
 }

@@ -5,7 +5,7 @@ import { readMeterChanged, readNotePlayed, readThreadName, readTurtleMoved } fro
 import type { NotePlayed, TurtleMoved } from './read-messages';
 
 /** One note a thread played, with the bar it starts in, counted from 1. */
-type LiveNote = NotePlayed & { bar: number };
+export type LiveNote = NotePlayed & { bar: number };
 
 /** Everything one thread (one turtle) played and moved since Play, in the order it happened. */
 export type LiveThread = {

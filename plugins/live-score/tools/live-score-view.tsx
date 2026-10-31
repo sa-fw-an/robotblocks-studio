@@ -1,26 +1,49 @@
 import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
-import type { LiveThread } from '../live-score';
+import { timelineWidth, timeX } from '../timeline';
+import './live-score.css';
+import { ScoreRows } from './score-rows';
+import { NAME_WIDTH } from './staff-name';
 import { useLiveScore } from './use-live-score';
+import { usePlayhead } from './use-playhead';
+import type { Playhead } from './use-playhead';
 
-// A thread is named by its Start block, or "turtle 2" when that has no name.
-function threadName(api: PluginApi, thread: LiveThread): string {
-  if (thread.name !== '') return thread.name;
-  return api.text.find('turtleNumber').replace('{number}', String(thread.id));
+function Toolbar({ api, playhead }: { api: PluginApi; playhead: Playhead }) {
+  return (
+    <div role="toolbar" aria-label={api.text.find('title')} className="rbs-tool-row">
+      <button type="button" aria-pressed={playhead.isFollowing} onClick={playhead.follow}>
+        {api.text.find('follow')}
+      </button>
+    </div>
+  );
 }
 
 /** The Live score: what the program plays and draws, as sheet music, while it runs (11 §6.4). */
 export function LiveScoreView({ api }: ToolProps): ReactNode {
-  const { score } = useLiveScore(api);
-  const threads = score.threads.filter(
-    (thread) => thread.notes.length > 0 || thread.moves.length > 0,
-  );
-  if (threads.length === 0) return <p className="rbs-tool-stack">{api.text.find('empty')}</p>;
+  const { score, changes } = useLiveScore(api);
+  const playhead = usePlayhead(api);
+  const width = timelineWidth(score);
+  const isEmpty = score.threads.every((thread) => thread.notes.length + thread.moves.length === 0);
   return (
-    <ul className="rbs-tool-stack">
-      {threads.map((thread) => (
-        <li key={thread.id}>{threadName(api, thread)}</li>
-      ))}
-    </ul>
+    <div className="live-score rbs-tool-stack">
+      <Toolbar api={api} playhead={playhead} />
+      {isEmpty && <p className="live-score-empty">{api.text.find('empty')}</p>}
+      {/* Time flows left to right in every language, as sheet music is written. */}
+      <div
+        ref={playhead.scrollRef}
+        className="live-score-scroll"
+        dir="ltr"
+        onScroll={playhead.onScroll}
+      >
+        <div className="live-score-content" style={{ width: NAME_WIDTH + width }}>
+          <ScoreRows api={api} score={score} changes={changes} width={width} />
+          <div
+            ref={playhead.playheadRef}
+            className="live-score-playhead"
+            style={{ left: NAME_WIDTH, transform: `translateX(${timeX(0)}px)` }}
+          />
+        </div>
+      </div>
+    </div>
   );
 }
