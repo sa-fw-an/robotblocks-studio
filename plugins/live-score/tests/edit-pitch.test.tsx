@@ -1,0 +1,91 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, screen } from '@testing-library/react';
+import type { PlainObject, ProjectBlock, SentMessage } from '@rbs/plugin-api';
+import { afterEach, expect, test, vi } from 'vitest';
+import { fakeProgram } from './fake-program';
+import { showLiveScore } from './show-live-score';
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
+
+function notePlayed(changes: PlainObject = {}): SentMessage {
+  const data = {
+    thread: 1,
+    pitches: ['sol 4'],
+    drums: [],
+    start: 0,
+    length: 0.5,
+    wholeNotesPlayed: '0',
+    noteValue: '1/4',
+    block: 'n1',
+    pitchBlocks: ['p1'],
+    drumBlocks: [],
+  };
+  return { name: 'music.notePlayed', data: { ...data, ...changes }, runTime: 0 };
+}
+
+const SOL_4: ProjectBlock = { name: 'music.pitch', slots: { pitch: { name: 'sol', octave: 4 } } };
+
+async function showPitch(pitchBlock: ProjectBlock) {
+  const { program, applied } = fakeProgram({ p1: pitchBlock });
+  const liveScore = await showLiveScore((base) => {
+    base.program = program;
+  });
+  await liveScore.send(notePlayed());
+  const head = document.querySelector('[data-block="p1"]') ?? document.body;
+  return { liveScore, applied, head };
+}
+
+test('dragging a pitch head up two steps changes its pitch block in one edit step', async () => {
+  const { liveScore, applied, head } = await showPitch(SOL_4);
+
+  fireEvent.pointerDown(head, { clientX: 10, clientY: 100 });
+  fireEvent.pointerMove(head, { clientX: 10, clientY: 92 });
+  fireEvent.pointerUp(head);
+  await liveScore.send();
+
+  expect(applied).toEqual([
+    {
+      label: 'live-score.steps.pitch',
+      source: 'tool',
+      changes: [
+        {
+          kind: 'setSlot',
+          id: 'p1',
+          slot: 'pitch',
+          before: { name: 'sol', octave: 4 },
+          after: { name: 'ti', octave: 4 },
+        },
+      ],
+      focus: ['p1'],
+    },
+  ]);
+  expect(document.querySelector('[data-block="p1"] title')?.textContent).toBe('ti 4');
+});
+
+test('Space picks a pitch, and Down then moves it one step down', async () => {
+  const { applied, head } = await showPitch(SOL_4);
+
+  fireEvent.keyDown(head, { key: ' ' });
+  fireEvent.keyDown(head, { key: 'ArrowDown' });
+
+  expect(applied[0]?.changes[0]).toMatchObject({ after: { name: 'fa', octave: 4 } });
+  expect(screen.getByRole('status').textContent).toBe('Changed to fa 4.');
+});
+
+test('a pitch from a plugged block is not changed, and the score says why', async () => {
+  const { applied, head } = await showPitch({
+    name: 'music.pitch',
+    slots: { pitch: { block: 'b9' } },
+  });
+
+  fireEvent.keyDown(head, { key: ' ' });
+  fireEvent.keyDown(head, { key: 'ArrowUp' });
+
+  expect(applied).toEqual([]);
+  expect(screen.getByRole('status').textContent).toBe(
+    'This comes from other blocks. Change it in the blocks.',
+  );
+});
