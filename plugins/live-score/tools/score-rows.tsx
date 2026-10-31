@@ -1,10 +1,10 @@
 import { memo } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
+import type { ScoreService } from '../../score/services';
 import { barLines } from '../bars';
 import type { BarLine } from '../bars';
 import { planDrumStaff } from '../drum-staff-plan';
-import type { PlaceDrum } from '../drum-staff-plan';
 import type { LiveScore, LiveThread } from '../live-score';
 import type { Labels } from '../note-labels';
 import { planPianoRoll } from '../piano-roll-plan';
@@ -17,9 +17,6 @@ import { PianoRoll } from './piano-roll';
 import { PitchStaff } from './pitch-staff';
 import { TurtleClef, TurtleClefSign } from './turtle-clef';
 import { ClefSign, PercussionSign, StaffRow } from './staff-name';
-
-// The part of the `score` service the drum staff uses (11 §6.4).
-type DrumPlaces = { placeDrum: PlaceDrum };
 
 /** One staff of a thread: its kind, the sign in its name cell, and its drawing along the timeline. */
 type Staff = { kind: string; sign: ReactNode; drawing: ReactNode };
@@ -62,7 +59,8 @@ function threadStaves(parts: StaffParts, isPianoRoll: boolean): Staff[] {
   const staves: Staff[] = [];
   const pitchPlan = planPitchStaff(thread.notes);
   if (pitchPlan !== undefined) staves.push(pitchStaff(parts, pitchPlan, isPianoRoll));
-  const drumPlan = planDrumStaff(thread.notes, api.services.get<DrumPlaces>('score').placeDrum);
+  const score = api.services.get<ScoreService>('score');
+  const drumPlan = planDrumStaff(thread.notes, (drum) => score.placeDrum(drum));
   if (drumPlan !== undefined) {
     staves.push({
       kind: 'drum',
