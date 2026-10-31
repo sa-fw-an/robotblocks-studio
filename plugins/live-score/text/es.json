@@ -9,6 +9,7 @@
   "turtleNumber": "tortuga {number}",
   "follow": "Seguir",
   "pianoRoll": "Rollo de piano",
+  "tempoMark": "♩ = {bpm}",
   "centsFromKey": "{cents} cents de {key}",
   "clefLines": {
     "forward": "adelante",

@@ -151,10 +151,15 @@ export function readTurtleMoved(message: SentMessage): TurtleMoved | undefined {
   };
 }
 
-/** Reads a `music.meterChanged` message as its thread and how long one bar now is, in whole notes. */
-export function readMeterChanged(
-  data: PlainValue,
-): { thread: number; barLength: Fraction } | undefined {
+/** A `music.meterChanged` message: its thread, the meter, and how long one bar now is, in whole notes. */
+type MeterChanged = {
+  thread: number;
+  meter: { beatsPerBar: number; beatValue: Fraction };
+  barLength: Fraction;
+};
+
+/** Reads a `music.meterChanged` message; undefined when a field it needs is missing. */
+export function readMeterChanged(data: PlainValue): MeterChanged | undefined {
   if (!isPlainObject(data)) return undefined;
   const thread = numberIn(data, 'thread');
   const beatsPerBar = numberIn(data, 'beatsPerBar');
@@ -162,7 +167,27 @@ export function readMeterChanged(
   if (thread === undefined || beatsPerBar === undefined || beatValue === undefined) {
     return undefined;
   }
-  return { thread, barLength: multiplyFractions(makeFraction(beatsPerBar, 1), beatValue) };
+  const barLength = multiplyFractions(makeFraction(beatsPerBar, 1), beatValue);
+  return { thread, meter: { beatsPerBar, beatValue }, barLength };
+}
+
+/** Reads a `music.keyChanged` message as its thread and key, by music's names, like `Bb` and `major`. */
+export function readKeyChanged(
+  data: PlainValue,
+): { thread: number; key: { tonic: string; mode: string } } | undefined {
+  if (!isPlainObject(data)) return undefined;
+  const thread = numberIn(data, 'thread');
+  const { key, mode } = data;
+  if (thread === undefined || typeof key !== 'string' || typeof mode !== 'string') return undefined;
+  return { thread, key: { tonic: key, mode } };
+}
+
+/** Reads a `music.tempoChanged` message as its thread and tempo, in quarter notes a minute. */
+export function readTempoChanged(data: PlainValue): { thread: number; tempo: number } | undefined {
+  if (!isPlainObject(data)) return undefined;
+  const thread = numberIn(data, 'thread');
+  const tempo = numberIn(data, 'bpm');
+  return thread === undefined || tempo === undefined ? undefined : { thread, tempo };
 }
 
 /** The name of the Start block a `run.threadStarted` message's thread runs; empty when it has none. */

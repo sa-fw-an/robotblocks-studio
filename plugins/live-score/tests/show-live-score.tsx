@@ -15,7 +15,7 @@ import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
 import { LiveScoreView } from '../tools/live-score-view';
 import { fakeProgram } from './fake-program';
-import { scoreDrumAt } from './score-drums';
+import { placeDrum, writeHeard } from './fake-score';
 
 function findEnglish(fullKey: string): string {
   let found: PlainValue = { 'live-score': english };
@@ -39,12 +39,6 @@ const TOOL_WINDOW: ToolWindow = {
   setUnsavedWork: () => undefined,
   close: () => undefined,
 };
-
-// The score service's drum table, for a snare; other drums sit on the hi-hat's line.
-function placeDrum(instrument: string) {
-  if (instrument === 'drums.snare') return scoreDrumAt(instrument, 'C5');
-  return scoreDrumAt(instrument, 'G5', 'x');
-}
 
 /** What the sound stand-in was asked to play, by its function's name. */
 type PlayedSound = { called: string; booking: PlainObject };
@@ -80,7 +74,7 @@ export async function showLiveScore(changeBase: (base: BaseParts) => void = () =
       standIn('tools'),
       standIn('music'),
       standIn('score', (api) => {
-        api.services.provide('score', { placeDrum });
+        api.services.provide('score', { placeDrum, writeHeard });
       }),
       standIn('sound', (api) => {
         api.services.provide('sound', makeSoundStandIn(played));

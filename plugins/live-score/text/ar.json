@@ -9,6 +9,7 @@
   "turtleNumber": "السلحفاة {number}",
   "follow": "متابعة",
   "pianoRoll": "لفافة البيانو",
+  "tempoMark": "♩ = {bpm}",
   "centsFromKey": "{cents} سنت عن {key}",
   "clefLines": {
     "forward": "للأمام",

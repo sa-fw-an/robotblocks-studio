@@ -3,8 +3,11 @@ import type { LiveScore } from './live-score';
 /** How wide one second of run time is drawn, in pixels. */
 export const PIXELS_PER_SECOND = 100;
 
-// Room before the first note for its accidental.
-const START_PIXELS = 24;
+// Room before the first note for the key and time signatures, then its accidental (11 §6.4).
+const START_PIXELS = 100;
+
+/** Where a staff's key and time signatures start, in pixels from the timeline's start. */
+export const SIGNATURES_X = 8;
 // Room after the last note, so the playhead has somewhere to go.
 const END_PIXELS = 160;
 

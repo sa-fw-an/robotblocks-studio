@@ -62,7 +62,7 @@ test('dragging a pitch head up two steps changes its pitch block in one edit ste
       focus: ['p1'],
     },
   ]);
-  expect(document.querySelector('[data-block="p1"] title')?.textContent).toBe('ti 4');
+  expect(document.querySelector('[data-block="p1"] title')?.textContent).toBe('B 4');
 });
 
 test('Space picks a pitch, and Down then moves it one step down', async () => {

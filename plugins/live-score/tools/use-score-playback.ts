@@ -32,7 +32,10 @@ function findSound(api: PluginApi): SoundService | undefined {
 function playNote(api: PluginApi, score: LiveScore, element: Element): void {
   const sound = findSound(api);
   const start = Number(element.getAttribute('data-start'));
-  const note = threadNotes(score, element).find((found) => found.start === start);
+  // A tied head starts inside its note, so the note is the one sounding at its start.
+  const note = threadNotes(score, element).find(
+    (found) => found.start <= start && start < found.start + found.length,
+  );
   if (sound === undefined || note === undefined) return;
   const isDrum = element.closest('[data-staff]')?.getAttribute('data-staff') === 'drum';
   playNoteNow(sound, note, isDrum ? 'drums' : 'pitches');

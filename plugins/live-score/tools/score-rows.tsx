@@ -1,26 +1,26 @@
 import { memo } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
-import type { ScoreService } from '../../score/services';
+import type { HeardScore, ScoreService } from '../../score/services';
 import { barLines } from '../bars';
 import type { BarLine } from '../bars';
-import { planDrumStaff } from '../drum-staff-plan';
+import { heardNotes } from '../heard-notes';
 import type { LiveScore, LiveThread } from '../live-score';
 import { findLoopBrackets } from '../loop-brackets';
 import type { Labels } from '../note-labels';
 import { planPathStrip } from '../path-strip-plan';
 import { planPianoRoll } from '../piano-roll-plan';
-import { planPitchStaff } from '../pitch-staff-plan';
-import type { PitchStaffPlan } from '../pitch-staff-plan';
 import { planTurtleClef } from '../turtle-clef-plan';
-import { DrumStaff } from './drum-staff';
+import { barStarts, planWrittenNotes } from '../written-notes';
+import { planWrittenStaff } from '../written-staff-plan';
+import type { WrittenStaffPlan } from '../written-staff-plan';
 import { LoopBrackets } from './loop-brackets';
 import { PathStrip } from './path-strip';
 import { PianoKeys } from './piano-keys';
 import { PianoRoll } from './piano-roll';
-import { PitchStaff } from './pitch-staff';
 import { TurtleClef, TurtleClefSign } from './turtle-clef';
 import { ClefSign, PercussionSign, StaffRow } from './staff-name';
+import { WrittenStaff } from './written-staff';
 
 /** One staff of a thread: its kind, the sign in its name cell, and its drawing along the timeline. */
 type Staff = { kind: string; sign: ReactNode; drawing: ReactNode };
@@ -28,6 +28,7 @@ type Staff = { kind: string; sign: ReactNode; drawing: ReactNode };
 type StaffParts = {
   api: PluginApi;
   thread: LiveThread;
+  written: HeardScore;
   bars: BarLine[];
   width: number;
   labels: Labels;
@@ -39,17 +40,33 @@ function threadName(api: PluginApi, thread: LiveThread): string {
   return api.text.find('turtleNumber').replace('{number}', String(thread.id));
 }
 
+function writtenDrawing(parts: StaffParts, plan: WrittenStaffPlan, showsTempo: boolean) {
+  const { bars, width, labels } = parts;
+  return (
+    <WrittenStaff
+      plan={plan}
+      barLines={bars}
+      width={width}
+      labels={labels}
+      showsTempo={showsTempo}
+    />
+  );
+}
+
 // One switch turns every pitch staff into a piano roll (11 §6.4).
-function pitchStaff(parts: StaffParts, plan: PitchStaffPlan, isPianoRoll: boolean): Staff {
-  const { api, thread, bars, width, labels } = parts;
+function pitchStaff(parts: StaffParts, isPianoRoll: boolean): Staff | undefined {
+  const { api, thread, written, bars, width, labels } = parts;
+  if (written.pitch === undefined) return undefined;
   if (!isPianoRoll) {
+    const plan = planWrittenStaff(written.pitch, 'pitch', written.tempo);
     return {
       kind: 'pitch',
       sign: <ClefSign clef={plan.clef} range={plan.range} />,
-      drawing: <PitchStaff plan={plan} barLines={bars} width={width} labels={labels} />,
+      drawing: writtenDrawing(parts, plan, true),
     };
   }
-  const roll = planPianoRoll(plan);
+  const roll = planPianoRoll(thread.notes);
+  if (roll === undefined) return undefined;
   return {
     kind: 'roll',
     sign: <PianoKeys api={api} roll={roll} />,
@@ -71,15 +88,14 @@ function threadStaves(parts: StaffParts, isPianoRoll: boolean): Staff[] {
       drawing: <LoopBrackets brackets={brackets} width={width} labels={labels} />,
     });
   }
-  const pitchPlan = planPitchStaff(thread.notes);
-  if (pitchPlan !== undefined) staves.push(pitchStaff(parts, pitchPlan, isPianoRoll));
-  const score = api.services.get<ScoreService>('score');
-  const drumPlan = planDrumStaff(thread.notes, (drum) => score.placeDrum(drum));
-  if (drumPlan !== undefined) {
+  const pitch = pitchStaff(parts, isPianoRoll);
+  if (pitch !== undefined) staves.push(pitch);
+  if (parts.written.kit !== undefined) {
+    const plan = planWrittenStaff(parts.written.kit, 'drum', parts.written.tempo);
     staves.push({
       kind: 'drum',
-      sign: <PercussionSign range={drumPlan.range} />,
-      drawing: <DrumStaff plan={drumPlan} barLines={bars} width={width} labels={labels} />,
+      sign: <PercussionSign range={plan.range} />,
+      drawing: writtenDrawing(parts, plan, pitch === undefined),
     });
   }
   const moves = planTurtleClef(thread.moves);
@@ -101,11 +117,23 @@ function threadStaves(parts: StaffParts, isPianoRoll: boolean): Staff[] {
 
 type ThreadRowsProps = { api: PluginApi; thread: LiveThread; width: number; isPianoRoll: boolean };
 
+const NOTHING_WRITTEN: HeardScore = { tempo: 0 };
+
+// The score plugin writes the notes by the exporters' rules; its bars are the bar lines (11 §6.4).
+function writeThread(api: PluginApi, thread: LiveThread): { written: HeardScore; bars: BarLine[] } {
+  if (thread.notes.length === 0) return { written: NOTHING_WRITTEN, bars: [] };
+  const score = api.services.get<ScoreService>('score');
+  const written = score.writeHeard(api.program.read(), heardNotes(thread.notes));
+  const part = written.pitch ?? written.kit ?? written.line;
+  const starts = part === undefined ? [] : barStarts(planWrittenNotes(part));
+  return { written, bars: barLines(starts) };
+}
+
 // The thread's name shows once, on its top staff.
 function ThreadRows({ api, thread, width, isPianoRoll }: ThreadRowsProps) {
   const name = threadName(api, thread);
   const labels = { words: (key: string) => api.text.find(key), threadName: name };
-  const parts = { api, thread, bars: barLines(thread.notes), width, labels };
+  const parts = { api, thread, ...writeThread(api, thread), width, labels };
   return threadStaves(parts, isPianoRoll).map((staff, index) => (
     <StaffRow
       key={staff.kind}

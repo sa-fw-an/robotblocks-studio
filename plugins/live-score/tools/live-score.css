@@ -101,6 +101,48 @@
   fill: var(--ui-text);
 }
 
+/* Sheet music marks: beams, rests, ties, tuplets and the signatures (11 §6.4). */
+.live-score-beam,
+.live-score-rest {
+  fill: var(--ui-text);
+  text-anchor: middle;
+}
+
+.live-score-rest-figure path {
+  fill: none;
+  stroke: var(--ui-text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.live-score-tie,
+.live-score-tuplet path {
+  fill: none;
+  stroke: var(--ui-text);
+  stroke-width: 1;
+}
+
+.live-score-tuplet text {
+  font-size: 0.5625rem;
+  font-style: italic;
+  fill: var(--ui-text);
+  text-anchor: middle;
+}
+
+.live-score-time {
+  font-size: 1rem;
+  font-weight: 700;
+  fill: var(--ui-text);
+  text-anchor: middle;
+}
+
+.live-score-tempo {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  fill: var(--ui-text);
+}
+
 .live-score-head.is-hollow {
   fill: var(--ui-bg);
   stroke: var(--ui-text);
