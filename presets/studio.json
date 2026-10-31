@@ -25,6 +25,7 @@
     "pitch-slider",
     "arpeggio",
     "oscilloscope",
+    "live-score",
     "sampler",
     "export-png",
     "export-svg",
