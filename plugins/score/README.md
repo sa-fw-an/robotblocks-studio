@@ -43,7 +43,8 @@ the same score. It adds no blocks and nothing on screen.
 
 ## Services it gives
 
-- `score`: `read(project, render)` gives the score. Types in `services.ts`.
+- `score`: `read(project, render)` gives the score, and `placeDrum(instrument)` gives a drum's short
+  name and place on a drum staff, for the Live score. Types in `services.ts`.
 
 ## Messages it sends
 
