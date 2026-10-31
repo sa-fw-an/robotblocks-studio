@@ -74,7 +74,7 @@ function threadStaves(parts: StaffParts, isPianoRoll: boolean): Staff[] {
   if (moves.length > 0) {
     staves.push({
       kind: 'turtle',
-      sign: <TurtleClefSign words={labels.words} />,
+      sign: <TurtleClefSign words={labels.words} moves={thread.moves} />,
       drawing: <TurtleClef moves={moves} width={width} labels={labels} />,
     });
   }

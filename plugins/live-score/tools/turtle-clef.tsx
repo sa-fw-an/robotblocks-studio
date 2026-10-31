@@ -5,6 +5,8 @@ import type { PlannedMove } from '../turtle-clef-plan';
 import { moveWords, numberText } from '../move-words';
 import { moveLabel } from '../note-labels';
 import type { Labels } from '../note-labels';
+import { pathLinesOf } from '../turtle-path';
+import { PathDrawing } from './path-drawing';
 import { NAME_WIDTH } from './staff-name';
 import { TurtlePoses } from './turtle-pose';
 
@@ -59,8 +61,7 @@ function clefLineY(line: number): number {
   return CLEF_MARGIN + line * CLEF_LINE_GAP;
 }
 
-/** The turtle clef's sign: its lines carried into the name column, each named by its kind of move. */
-export function TurtleClefSign({ words }: { words: (key: string) => string }) {
+function ClefLineNames({ words }: { words: (key: string) => string }) {
   return (
     <svg className="live-score-clef" width={NAME_WIDTH} height={CLEF_HEIGHT} aria-hidden>
       {CLEF_LINES.map((name, line) => (
@@ -82,6 +83,34 @@ export function TurtleClefSign({ words }: { words: (key: string) => string }) {
         </g>
       ))}
     </svg>
+  );
+}
+
+// The floor plan sits at the left of the name cell, centred on the middle line.
+const FLOOR_PLAN_SIZE = 44;
+const FLOOR_PLAN_LEFT = 6;
+
+/** The floor plan: the turtle's whole path so far in a small box, as a dance score shows each dancer's (11 §6.4). */
+function FloorPlan({ moves }: { moves: readonly TurtleMoved[] }) {
+  return (
+    <div
+      className="live-score-floor-plan"
+      style={{ left: FLOOR_PLAN_LEFT, top: clefLineY(2) - FLOOR_PLAN_SIZE / 2 }}
+    >
+      <PathDrawing lines={pathLinesOf(moves)} size={FLOOR_PLAN_SIZE} />
+    </div>
+  );
+}
+
+type TurtleClefSignProps = { words: (key: string) => string; moves: readonly TurtleMoved[] };
+
+/** The turtle clef's sign: its lines carried into the name column, each named by its kind of move, and the floor plan. */
+export function TurtleClefSign({ words, moves }: TurtleClefSignProps) {
+  return (
+    <>
+      <ClefLineNames words={words} />
+      <FloorPlan moves={moves} />
+    </>
   );
 }
 

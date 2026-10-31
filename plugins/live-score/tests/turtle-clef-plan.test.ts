@@ -5,7 +5,7 @@ import { timeX } from '../timeline';
 import { planTurtleClef } from '../turtle-clef-plan';
 
 function move(kind: TurtleMoved['kind'], at: number, numbers: Partial<TurtleMoved> = {}) {
-  return { thread: 1, at, block: `${kind}@${String(at)}`, kind, ...numbers };
+  return { thread: 1, at, block: `${kind}@${String(at)}`, kind, isPenDown: true, ...numbers };
 }
 
 test('each kind of move has its own line: forward, back, left, right, then set', () => {
