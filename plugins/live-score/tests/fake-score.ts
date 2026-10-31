@@ -31,15 +31,29 @@ function writtenPitch(text: string): ScorePitch {
   return { step: SOLFEGE[name] ?? name, alter, octave: Number(octave) };
 }
 
-/** The stand-in's drum table: a snare on C5, every other drum on the hi-hat's G5 with an × head. */
+// Sounds outside the stand-in's drum kit, which go on the percussion line.
+const LINE_SOUNDS = ['drums.gong', 'drums.dog'];
+
+/** The stand-in's drum table: a snare on C5, the gong and the dog on the percussion line, every other drum on the hi-hat's G5 with an × head. */
 export function placeDrum(instrument: string): ScoreDrum {
   if (instrument === 'drums.snare') return scoreDrumAt(instrument, 'C5');
+  if (LINE_SOUNDS.includes(instrument)) return scoreDrumAt(instrument, 'B4');
   return scoreDrumAt(instrument, 'G5', 'x');
 }
 
-function writtenNote(heard: HeardNote, kind: 'pitch' | 'kit'): WrittenNote {
+type PartKind = 'pitch' | 'kit' | 'line';
+
+function soundsOf(heard: HeardNote, kind: PartKind) {
   const pitches = kind === 'pitch' ? heard.pitches : [];
-  const drums = kind === 'kit' ? heard.drums : [];
+  const isOnLine = (instrument: string) => LINE_SOUNDS.includes(instrument);
+  const drums = heard.drums.filter(({ instrument }) =>
+    kind === 'pitch' ? false : isOnLine(instrument) === (kind === 'line'),
+  );
+  return { pitches, drums };
+}
+
+function writtenNote(heard: HeardNote, kind: PartKind): WrittenNote {
+  const { pitches, drums } = soundsOf(heard, kind);
   return {
     pitches: pitches.map(({ text }) => writtenPitch(text)),
     drums: drums.map(({ instrument }) => placeDrum(instrument)),
@@ -57,8 +71,11 @@ function writtenNote(heard: HeardNote, kind: 'pitch' | 'kit'): WrittenNote {
   };
 }
 
-function partOf(notes: readonly HeardNote[], kind: 'pitch' | 'kit'): ScorePart | undefined {
-  const sounding = notes.filter((note) => (kind === 'pitch' ? note.pitches : note.drums).length);
+function partOf(notes: readonly HeardNote[], kind: PartKind): ScorePart | undefined {
+  const sounding = notes.filter((note) => {
+    const { pitches, drums } = soundsOf(note, kind);
+    return pitches.length + drums.length > 0;
+  });
   if (sounding.length === 0) return undefined;
   const measures: ScoreMeasure[] = [];
   for (const note of sounding) {
@@ -66,7 +83,12 @@ function partOf(notes: readonly HeardNote[], kind: 'pitch' | 'kit'): ScorePart |
     while (measures.length <= bar) measures.push({ notes: [] });
     measures[bar]?.notes.push(writtenNote(note, kind));
   }
-  const clef = kind === 'pitch' ? 'treble' : 'percussion';
+  const clefs: Record<PartKind, ScorePart['clef']> = {
+    pitch: 'treble',
+    kit: 'percussion',
+    line: 'percussion-line',
+  };
+  const clef = clefs[kind];
   return { name: '', clef, key: C_MAJOR, meter: FOUR_FOUR, measures };
 }
 
@@ -74,9 +96,11 @@ function partOf(notes: readonly HeardNote[], kind: 'pitch' | 'kit'): ScorePart |
 export function writeHeard(_project: unknown, notes: readonly HeardNote[]): HeardScore {
   const pitch = partOf(notes, 'pitch');
   const kit = partOf(notes, 'kit');
+  const line = partOf(notes, 'line');
   return {
     ...(pitch === undefined ? {} : { pitch }),
     ...(kit === undefined ? {} : { kit }),
+    ...(line === undefined ? {} : { line }),
     tempo: 90,
   };
 }

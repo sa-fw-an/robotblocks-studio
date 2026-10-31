@@ -87,6 +87,25 @@ test('drums get their own staff under the pitch staff, each drum a button carryi
   expect(document.querySelector('[data-block="d1"]')?.getAttribute('role')).toBe('button');
 });
 
+test('sounds outside the drum kit go on a percussion line under it, named where the sound changes', async () => {
+  const liveScore = await showLiveScore();
+  const later = (start: number, drums: string[]) =>
+    notePlayed({ pitches: [], drums, drumBlocks: drums.map(() => `d${String(start)}`), start });
+
+  await liveScore.send(
+    later(0, ['drums.snare', 'drums.gong']),
+    later(0.5, ['drums.gong']),
+    later(1, ['drums.dog']),
+  );
+
+  const staves = [...document.querySelectorAll('[data-staff]')];
+  expect(staves.map((staff) => staff.getAttribute('data-staff'))).toEqual(['drum', 'line']);
+  const line = document.querySelector('[data-staff="line"]');
+  const names = [...(line?.querySelectorAll('.live-score-instrument') ?? [])];
+  expect(names.map((name) => name.textContent)).toEqual(['Gong', 'Dog']);
+  expect(line?.querySelector('.live-score-note')?.hasAttribute('data-edit')).toBe(false);
+});
+
 test('a thread that played no drum has no drum staff', async () => {
   const liveScore = await showLiveScore();
 

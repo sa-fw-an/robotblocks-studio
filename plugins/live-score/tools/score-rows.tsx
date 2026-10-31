@@ -96,6 +96,17 @@ function pitchStaff(parts: StaffParts, isPianoRoll: boolean): Staff | undefined 
   };
 }
 
+// Sounds outside the drum kit go on a one-line staff under it, each named (11 §6.4).
+function percussionLine(parts: StaffParts, hasTempo: boolean): Staff | undefined {
+  if (parts.written.line === undefined) return undefined;
+  const plan = planWrittenStaff(parts.written.line, 'line', parts.written.tempo);
+  return {
+    kind: 'line',
+    sign: <PercussionSign clef="line" range={plan.range} />,
+    drawing: writtenDrawing(parts, plan, hasTempo),
+  };
+}
+
 // A thread's staves, top to bottom; a staff shows only once something lands on it (11 §6.4).
 function threadStaves(parts: StaffParts, isPianoRoll: boolean): Staff[] {
   const { api, thread, bars, width, labels } = parts;
@@ -114,10 +125,12 @@ function threadStaves(parts: StaffParts, isPianoRoll: boolean): Staff[] {
     const plan = planWrittenStaff(parts.written.kit, 'drum', parts.written.tempo);
     staves.push({
       kind: 'drum',
-      sign: <PercussionSign range={plan.range} />,
+      sign: <PercussionSign clef="treble" range={plan.range} />,
       drawing: writtenDrawing(parts, plan, pitch === undefined),
     });
   }
+  const line = percussionLine(parts, pitch === undefined && parts.written.kit === undefined);
+  if (line !== undefined) staves.push(line);
   const moves = planTurtleClef(thread.moves);
   if (moves.length > 0) {
     const squares = planPathStrip(thread.moves, thread.notes[0]?.bar ?? 1, bars);

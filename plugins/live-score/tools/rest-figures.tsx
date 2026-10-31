@@ -68,7 +68,9 @@ export function Rest({ note, plan }: { note: PlannedNote; plan: WrittenStaffPlan
   const isWholeBar = written.isWholeBarRest === true;
   const x = isWholeBar ? timeX(note.at + note.seconds / 2) : timeX(note.at);
   const bottom = written.value.bottom;
-  if (isWholeBar || bottom === 1) return <BlockRest x={x} y={stepY(plan.range, middle + 2)} />;
+  // On a one-line staff the whole rest hangs from its only line.
+  const hangsFrom = plan.clef === 'line' ? middle : middle + 2;
+  if (isWholeBar || bottom === 1) return <BlockRest x={x} y={stepY(plan.range, hangsFrom)} />;
   const y = stepY(plan.range, middle);
   if (bottom === 2) return <BlockRest x={x} y={y - BLOCK_REST_HEIGHT} />;
   const flags = Math.round(Math.log2(bottom / 4));

@@ -35,9 +35,10 @@ find the loop block round a note.
   tooltip says how many cents it is from the nearest key. A pitch with no hertz, like one just
   changed on the score, sits by its name. The keys sounding now show in the theme's accent,
   never black.
-- **Drum staff:** under the pitch staff, each drum on the line or space the score's drum key
-  gives, with its head: × for hi-hat, crash and clap, a diamond for ride bell and splash, a
-  triangle for the cowbell, round for the rest.
+- **Drum staff:** the kit, under the pitch staff, by the score's drum key, with its heads (× for
+  hi-hat, crash, clap; diamond for ride bell, splash; triangle for cowbell). Every other sound is
+  on the one-line **percussion line** under it, named above where the sound changes; its heads
+  can be found and played but not dragged, since the line has no other place.
 - **Turtle clef:** five lines, one kind of move per line, top to bottom: forward, back, left,
   right and set (set heading and set x/y), each named in the name column. A move's stem carries
   an arrow and its number sits above it. An arc goes on the right line for a positive angle and
