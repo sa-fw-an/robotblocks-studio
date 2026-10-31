@@ -4,7 +4,7 @@ import note from '../blocks/note';
 import pitch from '../blocks/pitch';
 import { makeMusicService } from '../music-service';
 import { makeFakeApi } from './fake-api';
-import { makeFakeWorld, runBlock, runInside } from './fake-world';
+import { makeFakeWorld, mouthOf, runBlock, runInside } from './fake-world';
 import type { FakeWorld } from './fake-world';
 
 // The fake gives every block one ctx; a real block's ctx carries its own id.
@@ -41,6 +41,16 @@ test('music.notePlayed names the note block and the block of each pitch, in pitc
     pitchBlocks: ['p1', 'p2'],
     drumBlocks: [],
   });
+});
+
+test('music.notePlayed gives the hertz each pitch sounds at, in pitch order', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([pitch, { pitch: 'A4' }], [pitch, { pitch: 'A5' }])],
+  });
+
+  runBlock(note, world, { value: '1/4' });
+
+  expect(world.sent[0]?.data).toMatchObject({ hz: [440, 880] });
 });
 
 test('music.notePlayed names the block of each drum, in drum order', () => {
