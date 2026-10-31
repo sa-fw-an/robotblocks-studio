@@ -61,6 +61,9 @@ project.
     `G` to `A`), keeping its accidental; past `ti` it goes to `do` an octave up. In the piano
     roll a row is one step. Every head of that block moves at once. A pitch typed in hertz or as
     a scale degree can only be changed in the blocks.
+  - Drag the end of a piano-roll bar (or Shift+Left and Shift+Right on a picked note or drum):
+    the `music.note` block's value, snapped to 1, 1/2, 1/4, 1/8, 1/16 or 1/32, saved as the
+    note value slot saves it (`1`, `1/2`…). Every note of that block grows or shrinks at once.
 - **Bar lines** come from music's meter: one goes before each note that starts a new bar, with
   the bar's number. A new meter starts a new bar at the thread's next note. A pickup is not
   counted.
@@ -83,6 +86,7 @@ The parts, each in its own file:
 - `timeline.ts`: where a run time goes along the timeline;
 - `slot-edits.ts`: reads a slot before an edit and builds the edit step that sets it;
 - `pitch-step.ts`, `edit-pitch.ts`: moving a pitch by written steps;
+- `note-value-snap.ts`, `edit-length.ts`: changing a note's value;
 - `tools/`: the window's view; `tools/note-edits.ts` turns a drag or a key into an edit.
 
 ## Needs

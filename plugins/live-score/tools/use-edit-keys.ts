@@ -38,7 +38,7 @@ export function useEditKeys(edit: KeyEdit, say: (words: string) => void) {
       dropPick();
       return;
     }
-    const words = edit(note, event.key);
+    const words = edit(note, event.shiftKey ? `Shift+${event.key}` : event.key);
     if (words === undefined) return;
     event.preventDefault();
     say(words);

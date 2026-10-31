@@ -1,7 +1,7 @@
 import type { LiveScore } from './live-score';
 
-// How wide one second of run time is drawn, in pixels.
-const PIXELS_PER_SECOND = 100;
+/** How wide one second of run time is drawn, in pixels. */
+export const PIXELS_PER_SECOND = 100;
 
 // Room before the first note for its accidental.
 const START_PIXELS = 24;

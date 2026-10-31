@@ -180,7 +180,13 @@
   fill: var(--ui-muted);
 }
 
-.live-score-note:focus-visible .live-score-roll-bar {
+/* The grip at the end of a bar is unseen; the pointer shows it can stretch the note. */
+.live-score-roll-end {
+  fill: transparent;
+  cursor: ew-resize;
+}
+
+.live-score-note:is(:focus-visible, [aria-pressed='true']) .live-score-roll-bar {
   fill: var(--ui-accent);
 }
 

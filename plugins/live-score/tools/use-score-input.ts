@@ -37,7 +37,8 @@ export function useScoreInput(
     onKeyDown(event: KeyboardEvent) {
       if (event.key === 'Enter') showNoteBlock(api, event.target);
       editKeys.onKeyDown(event);
-      if (!event.defaultPrevented) noteKeys.onKeyDown(event);
+      // Shift with an arrow changes a picked note's length; it never moves to another note.
+      if (!event.defaultPrevented && !event.shiftKey) noteKeys.onKeyDown(event);
     },
     onPointerDown: drag.onPointerDown,
     onPointerMove: drag.onPointerMove,

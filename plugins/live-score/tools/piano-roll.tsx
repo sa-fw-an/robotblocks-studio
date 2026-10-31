@@ -9,6 +9,8 @@ import { StaffBars } from './staff-frame';
 // A bar is a little shorter than its row, so two keys' bars never touch.
 const BAR_GAP = 2;
 const SHORTEST_BAR = 2;
+// The end of a bar can be dragged to change the note's length; this is how wide a grip it gives.
+const END_HANDLE_WIDTH = 6;
 
 // A pitch between two keys says in its tooltip how far it is from the nearest one (11 §6.4).
 function barTitle(bar: RollBar, words: (key: string) => string): string {
@@ -18,6 +20,24 @@ function barTitle(bar: RollBar, words: (key: string) => string): string {
     .replace('{cents}', cents)
     .replace('{key}', keyName(bar.nearestKey));
   return `${bar.text}, ${offKey}`;
+}
+
+type Box = { x: number; y: number; width: number; height: number };
+
+function BarShapes({ box }: { box: Box }) {
+  return (
+    <>
+      <rect className="live-score-roll-bar" {...box} rx={BAR_GAP} />
+      <rect
+        className="live-score-roll-end"
+        data-edit="length"
+        x={box.x + box.width - END_HANDLE_WIDTH / 2}
+        y={box.y}
+        width={END_HANDLE_WIDTH}
+        height={box.height}
+      />
+    </>
+  );
 }
 
 function RollBarShape({
@@ -31,24 +51,20 @@ function RollBarShape({
 }) {
   const { start, length } = bar.note;
   const height = ROW_PIXELS - BAR_GAP;
+  const width = Math.max(SHORTEST_BAR, timeX(start + length) - timeX(start));
+  const box = { x: timeX(start), y: keyY(roll, bar.semitones) - height / 2, width, height };
   return (
     <g
       role="button"
       className="live-score-note"
       data-block={bar.block}
+      data-note={bar.note.block}
       data-edit="roll-pitch"
       data-x={timeX(start)}
       aria-label={pitchLabel(labels, bar.text, bar.note)}
     >
       <title>{barTitle(bar, labels.words)}</title>
-      <rect
-        className="live-score-roll-bar"
-        x={timeX(start)}
-        y={keyY(roll, bar.semitones) - height / 2}
-        width={Math.max(SHORTEST_BAR, timeX(start + length) - timeX(start))}
-        height={height}
-        rx={BAR_GAP}
-      />
+      <BarShapes box={box} />
     </g>
   );
 }

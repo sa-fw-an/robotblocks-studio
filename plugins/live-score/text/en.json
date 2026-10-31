@@ -48,6 +48,7 @@
     "onlyInBlocks": "This can only be changed in the blocks."
   },
   "steps": {
-    "pitch": "Change a pitch on the Live score"
+    "pitch": "Change a pitch on the Live score",
+    "length": "Change a note's length on the Live score"
   }
 }
