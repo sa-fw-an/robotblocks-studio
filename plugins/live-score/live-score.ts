@@ -20,12 +20,21 @@ export type LiveThread = {
   nextBarLength?: Fraction;
 };
 
-/** What the Live score draws: each thread since the last Play, in the order they started, and how many have started. */
-export type LiveScore = { threads: LiveThread[]; startedCount: number };
+/** What the Live score draws: each thread since the last Play, in the order they started, how many have started, and whether that run is over. */
+export type LiveScore = { threads: LiveThread[]; startedCount: number; isRunOver: boolean };
 
 /** A new, empty score. */
 export function makeScore(): LiveScore {
-  return { threads: [], startedCount: 0 };
+  return { threads: [], startedCount: 0, isRunOver: true };
+}
+
+// The engine starts a run's first threads just before it sends `run.started` (06 §3), so the
+// score empties at whichever comes first after the last run ended.
+function startRunIfOver(score: LiveScore): void {
+  if (!score.isRunOver) return;
+  score.threads = [];
+  score.startedCount = 0;
+  score.isRunOver = false;
 }
 
 function makeThread(id: number, name: string): LiveThread {
@@ -65,18 +74,21 @@ function hearMove(score: LiveScore, message: SentMessage): void {
 
 // Thread ids count up from 1 in the order threads start, one `run.threadStarted` each (06 §5).
 function hearThreadStart(score: LiveScore, message: SentMessage): void {
+  startRunIfOver(score);
   score.startedCount += 1;
   threadOf(score, score.startedCount).name = readThreadName(message.data);
 }
 
-function hearRunStart(score: LiveScore): void {
-  score.threads = [];
-  score.startedCount = 0;
+// Stop leaves the score on screen until the next Play (11 §6.4).
+function hearRunEnd(score: LiveScore): void {
+  score.isRunOver = true;
 }
 
 const HEARERS: Record<string, (score: LiveScore, message: SentMessage) => void> = {
-  'run.started': hearRunStart,
+  'run.started': startRunIfOver,
   'run.threadStarted': hearThreadStart,
+  'run.finished': hearRunEnd,
+  'run.stopped': hearRunEnd,
   'music.notePlayed': hearNote,
   'music.meterChanged': hearMeter,
   'turtle.moved': hearMove,
@@ -85,7 +97,7 @@ const HEARERS: Record<string, (score: LiveScore, message: SentMessage) => void> 
 /** The messages the Live score listens to (11 §6.4). */
 export const HEARD_MESSAGES = Object.keys(HEARERS);
 
-/** Adds what one message says to the score. `run.started` empties it for the new run. */
+/** Adds what one message says to the score. A new run empties it. */
 export function hearMessage(score: LiveScore, message: SentMessage): void {
   HEARERS[message.name]?.(score, message);
 }
