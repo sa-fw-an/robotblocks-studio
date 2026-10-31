@@ -28,8 +28,8 @@ function endDrag(drag: Drag): void {
   if (drag.note instanceof SVGElement) drag.note.style.transform = '';
 }
 
-/** Lets the pointer drag a note that can change; `onDrop` gets it when it is let go after a real move. */
-export function useNoteDrag(onDrop: (drop: NoteDrop) => void) {
+/** Lets the pointer drag a note that can change: `onStart` hears when a real move starts, and `onDrop` gets it when it is let go. */
+export function useNoteDrag(onDrop: (drop: NoteDrop) => void, onStart: (note: Element) => void) {
   const drag = useRef<Drag | null>(null);
   const wasDragged = useRef(false);
   const onPointerDown = (event: PointerEvent) => {
@@ -46,7 +46,10 @@ export function useNoteDrag(onDrop: (drop: NoteDrop) => void) {
     if (current === null) return;
     current.dx = event.clientX - current.startX;
     current.dy = event.clientY - current.startY;
-    if (Math.hypot(current.dx, current.dy) >= DRAG_START_PIXELS) current.hasMoved = true;
+    if (!current.hasMoved && Math.hypot(current.dx, current.dy) >= DRAG_START_PIXELS) {
+      current.hasMoved = true;
+      onStart(current.note);
+    }
     if (current.hasMoved) showDrag(current);
   };
   const onPointerUp = () => {

@@ -1,6 +1,7 @@
 import { isPlainObject } from '@rbs/plugin-api';
 import type { BlockId, PluginApi, PlainValue } from '@rbs/plugin-api';
 import { stepPitchName, stepPitchText } from './pitch-step';
+import { markChanged } from './score-keeper';
 import type { ScoreKeeper } from './score-keeper';
 import { cantEditWords, changedWords, readSlot, slotsStep } from './slot-edits';
 
@@ -25,7 +26,7 @@ function moveHeads(keeper: ScoreKeeper, pitchBlock: BlockId, steps: number): str
       movedText = pitch.text;
     }
   }
-  keeper.changes += 1;
+  markChanged(keeper, pitchBlock);
   return movedText;
 }
 

@@ -3,6 +3,7 @@ import type { PluginApi } from '@rbs/plugin-api';
 import { timelineWidth, timeX } from '../timeline';
 import { NumberBox } from './number-box';
 import { ScoreRows } from './score-rows';
+import { useChangedMarks } from './use-changed-marks';
 import { NAME_WIDTH } from './staff-name';
 import type { useLiveScore } from './use-live-score';
 import { useNumberBox } from './use-number-box';
@@ -34,6 +35,7 @@ export function ScoreArea({ api, playhead, isPianoRoll, liveScore, say }: ScoreA
   const contentRef = useRef<HTMLDivElement>(null);
   const numberBox = useNumberBox(api, contentRef, say);
   const input = useScoreInput(api, playhead.scrollRef, say, numberBox.open);
+  useChangedMarks(playhead.scrollRef, score.changedBlocks);
   const width = timelineWidth(score);
   return (
     <div

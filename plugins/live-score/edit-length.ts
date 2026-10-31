@@ -10,6 +10,7 @@ import type { BlockId, Fraction, PlainValue, PluginApi } from '@rbs/plugin-api';
 import type { LiveNote } from './live-score';
 import { valueWords } from './note-labels';
 import { nextNoteValue, snapNoteValue } from './note-value-snap';
+import { markChanged } from './score-keeper';
 import type { ScoreKeeper } from './score-keeper';
 import { cantEditWords, changedWords, readSlot, slotsStep } from './slot-edits';
 
@@ -58,7 +59,7 @@ function editNoteValue(
   );
   const notes = notesOf(keeper, noteBlock);
   stretchNotes(notes, divideFractions(next, current));
-  keeper.changes += 1;
+  markChanged(keeper, noteBlock);
   const shown = notes[0];
   return changedWords(
     api,

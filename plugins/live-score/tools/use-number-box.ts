@@ -4,6 +4,7 @@ import type { PluginApi } from '@rbs/plugin-api';
 import { editMove, findMoveKind, readMoveNumbers } from '../edit-move';
 import type { MoveTarget } from '../edit-move';
 import { findScoreKeeper } from '../score-keeper';
+import { repeatWords } from './note-edits';
 
 /** An open number box: the move it changes, that block's numbers now, and where its note sits in the score. */
 export type MoveBox = MoveTarget & {
@@ -20,10 +21,10 @@ export function useNumberBox(
   say: (words: string) => void,
 ) {
   const [box, setBox] = useState<MoveBox | null>(null);
-  const open = (note: Element) => {
-    const kind = findMoveKind(note.getAttribute('data-move'));
+  const open = (note: Element | null) => {
+    const kind = findMoveKind(note?.getAttribute('data-move') ?? null);
     const content = contentRef.current;
-    if (kind === undefined || content === null) return;
+    if (note === null || kind === undefined || content === null) return;
     const target = { block: note.getAttribute('data-block') ?? '', kind };
     const read = readMoveNumbers(api, target);
     if ('cantEdit' in read) {
@@ -34,6 +35,8 @@ export function useNumberBox(
     const contentBox = content.getBoundingClientRect();
     const place = { left: noteBox.left - contentBox.left, top: noteBox.top - contentBox.top };
     setBox({ ...target, numbers: read.numbers, note, ...place });
+    const words = repeatWords(api, findScoreKeeper(api), note);
+    if (words !== undefined) say(words);
   };
   // Focus goes back to the move, so the keys carry on from where they were.
   const close = () => {

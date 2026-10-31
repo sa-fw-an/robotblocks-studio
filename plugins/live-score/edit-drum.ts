@@ -3,6 +3,7 @@ import type { ScoreService } from '../score/services';
 import { drumStep } from './drum-staff-plan';
 import type { PlaceDrum } from './drum-staff-plan';
 import { drumName } from './note-labels';
+import { markChanged } from './score-keeper';
 import type { ScoreKeeper } from './score-keeper';
 import { cantEditWords, changedWords, readSlot, slotsStep } from './slot-edits';
 
@@ -56,6 +57,6 @@ export function editDrum(
   const after = { drum: next.slice(DRUM_PREFIX.length) };
   api.program.apply(slotsStep(drumBlock, { drum: reading.value }, after, 'live-score.steps.drum'));
   for (const drum of drums) if (drum.block === drumBlock) drum.instrument = next;
-  keeper.changes += 1;
+  markChanged(keeper, drumBlock);
   return changedWords(api, drumName(next));
 }

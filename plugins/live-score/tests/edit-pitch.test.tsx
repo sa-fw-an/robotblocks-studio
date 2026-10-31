@@ -75,6 +75,27 @@ test('Space picks a pitch, and Down then moves it one step down', async () => {
   expect(screen.getByRole('status').textContent).toBe('Changed to fa 4.');
 });
 
+test('a changed pitch shows dashed until the next Play', async () => {
+  const { liveScore, head } = await showPitch(SOL_4);
+
+  fireEvent.keyDown(head, { key: ' ' });
+  fireEvent.keyDown(head, { key: 'ArrowUp' });
+  await liveScore.send();
+  expect(document.querySelector('[data-block="p1"]')?.classList.contains('is-changed')).toBe(true);
+
+  await liveScore.send({ name: 'run.started', data: {}, runTime: 0 }, notePlayed());
+  expect(document.querySelector('[data-block="p1"]')?.classList.contains('is-changed')).toBe(false);
+});
+
+test('picking a pitch whose block played more than once says it changes every place', async () => {
+  const { liveScore, head } = await showPitch(SOL_4);
+  await liveScore.send(notePlayed({ start: 0.5 }), notePlayed({ start: 1 }));
+
+  fireEvent.keyDown(head, { key: ' ' });
+
+  expect(screen.getByRole('status').textContent).toBe('Changes all 3 places this block plays.');
+});
+
 test('a pitch from a plugged block is not changed, and the score says why', async () => {
   const { applied, head } = await showPitch({
     name: 'music.pitch',

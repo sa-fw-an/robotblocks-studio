@@ -2,6 +2,7 @@ import type { PluginApi } from '@rbs/plugin-api';
 import { editDrum } from '../edit-drum';
 import { stepNoteLength, stretchNoteLength } from '../edit-length';
 import { editPitch } from '../edit-pitch';
+import { countPlays } from '../live-score';
 import { ROW_PIXELS } from '../piano-roll-plan';
 import type { ScoreKeeper } from '../score-keeper';
 import { STEP_PIXELS } from '../staff-layout';
@@ -58,4 +59,15 @@ export function keyEdit(
   const steps = UP_DOWN_KEYS[key];
   if (steps === undefined || edit === null || PIXELS_PER_STEP[edit] === undefined) return undefined;
   return moveUpOrDown(api, keeper, note, steps);
+}
+
+/** "Changes all 4 places this block plays" when a note's block played more than once in this run; undefined when it played once. */
+export function repeatWords(
+  api: PluginApi,
+  keeper: ScoreKeeper,
+  note: Element,
+): string | undefined {
+  const count = countPlays(keeper.score, note.getAttribute('data-block') ?? '');
+  if (count <= 1) return undefined;
+  return api.text.find('edit.changesAll').replace('{count}', String(count));
 }

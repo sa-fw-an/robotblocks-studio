@@ -46,7 +46,8 @@
     "changed": "Changed to {value}.",
     "fromBlocks": "This comes from other blocks. Change it in the blocks.",
     "onlyInBlocks": "This can only be changed in the blocks.",
-    "setDrum": "This drum comes from a set drum block. Change it in the blocks."
+    "setDrum": "This drum comes from a set drum block. Change it in the blocks.",
+    "changesAll": "Changes all {count} places this block plays."
   },
   "steps": {
     "pitch": "Change a pitch on the Live score",

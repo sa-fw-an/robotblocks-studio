@@ -46,7 +46,8 @@
     "changed": "Cambiado a {value}.",
     "fromBlocks": "Esto viene de otros bloques. Cámbialo en los bloques.",
     "onlyInBlocks": "Esto solo se puede cambiar en los bloques.",
-    "setDrum": "Este tambor viene de un bloque poner tambor. Cámbialo en los bloques."
+    "setDrum": "Este tambor viene de un bloque poner tambor. Cámbialo en los bloques.",
+    "changesAll": "Cambia los {count} lugares donde suena este bloque."
   },
   "steps": {
     "pitch": "Cambiar una altura en la Partitura en vivo",
