@@ -48,6 +48,14 @@ test('grace moves at the very start sit after the clef, in the order they ran, n
   expect(new Set(places).size).toBe(3);
 });
 
+// A set move's big head is 10 pixels in radius, drawn at 0.6 as a grace move: 12 pixels across.
+test('set x/y and set heading grace moves at the start sit far enough apart that their big heads never touch', () => {
+  const plan = planTurtleClef([move('setXY', 0), move('setHeading', 0)]);
+
+  const [first, second] = plan.map(({ x }) => x);
+  expect((second ?? 0) - (first ?? 0)).toBeGreaterThan(12);
+});
+
 test('a move says what it did in words, with its numbers', () => {
   const words = (key: string) => (key === 'moves.arc' ? 'arc {angle}, radius {radius}' : key);
 
