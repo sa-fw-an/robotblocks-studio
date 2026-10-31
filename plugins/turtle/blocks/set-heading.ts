@@ -1,7 +1,8 @@
 import { defineBlock } from '@rbs/plugin-api';
-import { sendMoved } from '../moved-message';
+import { poseOf, sendMoved } from '../moved-message';
 import { angleSlot } from '../slots';
 import { turnTo } from '../moving';
+import { findTurtle } from '../turtles';
 
 export default defineBlock({
   name: 'set-heading',
@@ -9,7 +10,8 @@ export default defineBlock({
   shape: 'command',
   slots: { degrees: angleSlot(0) },
   run(ctx, { degrees }) {
+    const from = poseOf(findTurtle(ctx));
     turnTo(ctx, degrees);
-    sendMoved(ctx, { kind: 'setHeading', heading: degrees });
+    sendMoved(ctx, from, { kind: 'setHeading', heading: degrees });
   },
 });
