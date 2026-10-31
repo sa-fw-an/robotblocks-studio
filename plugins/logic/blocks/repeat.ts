@@ -1,4 +1,5 @@
 import { defineBlock } from '@rbs/plugin-api';
+import { sendPassStarted } from '../pass-started';
 import { BREAK } from '../signals';
 
 export default defineBlock({
@@ -15,7 +16,8 @@ export default defineBlock({
   },
   mouths: ['do'],
   *run(ctx, { times }) {
-    for (let i = 0; i < times; i++) {
+    for (let pass = 1; pass <= times; pass++) {
+      sendPassStarted(ctx, pass);
       const signal = yield* ctx.runMouth('do');
       if (signal === BREAK) return;
       if (signal !== undefined) return signal;
