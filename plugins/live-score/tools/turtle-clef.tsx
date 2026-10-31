@@ -97,7 +97,7 @@ function FloorPlan({ moves }: { moves: readonly TurtleMoved[] }) {
       className="live-score-floor-plan"
       style={{ left: FLOOR_PLAN_LEFT, top: clefLineY(2) - FLOOR_PLAN_SIZE / 2 }}
     >
-      <PathDrawing lines={pathLinesOf(moves)} size={FLOOR_PLAN_SIZE} />
+      <PathDrawing lines={pathLinesOf(moves)} newLines={[]} size={FLOOR_PLAN_SIZE} />
     </div>
   );
 }

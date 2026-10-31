@@ -66,3 +66,32 @@ test('the floor plan in the name cell shows the whole path, pen-up moves dotted'
   expect(lines).toHaveLength(2);
   expect(lines[1]?.getAttribute('class')).toContain('is-pen-up');
 });
+
+test("the path strip sits above the turtle clef, one square per bar, its bar's lines in the accent", async () => {
+  const liveScore = await showLiveScore();
+  const notePlayed = (start: number, wholeNotesPlayed: string): SentMessage => ({
+    name: 'music.notePlayed',
+    data: {
+      thread: 1,
+      pitches: [],
+      drums: ['drums.snare'],
+      start,
+      length: 2,
+      wholeNotesPlayed,
+      noteValue: '1',
+      block: 'n1',
+    },
+    runTime: start,
+  });
+
+  await liveScore.send(notePlayed(0, '0'), moved(0, {}), notePlayed(2, '1'));
+
+  const staves = [...document.querySelectorAll('[data-staff]')].map((staff) =>
+    staff.getAttribute('data-staff'),
+  );
+  expect(staves.slice(-2)).toEqual(['path', 'turtle']);
+  const squares = document.querySelectorAll('[data-path-bar]');
+  expect(squares).toHaveLength(2);
+  expect(squares[0]?.querySelectorAll('.live-score-path-line.is-new')).toHaveLength(1);
+  expect(squares[1]?.querySelectorAll('.live-score-path-line.is-new')).toHaveLength(0);
+});

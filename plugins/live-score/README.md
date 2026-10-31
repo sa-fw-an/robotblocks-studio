@@ -52,6 +52,10 @@ project.
   path so far, fitted to the box, from the `from` and `to` of each `turtle.moved` (an arc is
   drawn round its circle). Pen-down lines are solid; pen-up moves are faint and dotted. It grows
   as the run goes on.
+- **Path strip:** a row above each turtle clef, one small square per bar, just after its bar
+  line. Each square shows the drawing up to the end of its bar, fitted to that drawing, with that
+  bar's own lines in the theme's accent. A move at the moment a bar starts belongs to that bar,
+  as the turtle clef draws it after the bar line. A square shrinks to fit a short bar.
 - **Keyboard and screen readers:** the score is one Tab stop (one note at a time is in the Tab
   order). Left and Right move from note to note in time; Up and Down move to the nearest note on
   the staff above or below. Each note reads out what it is and where, like "C 4, quarter note,
@@ -109,6 +113,7 @@ The parts, each in its own file:
 - `drum-staff-plan.ts`: where each drum goes on the drum staff, and its head;
 - `turtle-clef-plan.ts`, `move-words.ts`: where each move goes on the turtle clef, and its words;
 - `turtle-path.ts`: the lines a turtle's moves drew, and the square that fits them;
+- `path-strip-plan.ts`: which lines each square of the path strip draws;
 - `note-labels.ts`, `note-keys.ts`: what each note reads out, and where the arrow keys go;
 - `timeline.ts`: where a run time goes along the timeline;
 - `slot-edits.ts`: reads a slot before an edit and builds the edit step that sets it;

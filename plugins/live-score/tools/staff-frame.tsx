@@ -10,12 +10,17 @@ const LEDGER_HALF_WIDTH = 7;
 // A note's faint tail starts just after its head.
 const HEAD_HALF_WIDTH = 4.5;
 
+/** Where a bar line is drawn for a bar starting at this run time: just before its note's accidental. */
+export function barLineX(at: number): number {
+  return timeX(at) - BEFORE_NOTE;
+}
+
 type StaffBarsProps = { barLines: BarLine[]; top: number; bottom: number };
 
 /** A staff's bar lines, from its top line to its bottom line, each with its bar's number. */
 export function StaffBars({ barLines, top, bottom }: StaffBarsProps) {
   return barLines.map(({ at, bar }) => {
-    const x = timeX(at) - BEFORE_NOTE;
+    const x = barLineX(at);
     return (
       <g key={bar} className="live-score-bar">
         <line x1={x} x2={x} y1={top} y2={bottom} />

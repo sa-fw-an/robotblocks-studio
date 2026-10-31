@@ -7,11 +7,13 @@ import type { BarLine } from '../bars';
 import { planDrumStaff } from '../drum-staff-plan';
 import type { LiveScore, LiveThread } from '../live-score';
 import type { Labels } from '../note-labels';
+import { planPathStrip } from '../path-strip-plan';
 import { planPianoRoll } from '../piano-roll-plan';
 import { planPitchStaff } from '../pitch-staff-plan';
 import type { PitchStaffPlan } from '../pitch-staff-plan';
 import { planTurtleClef } from '../turtle-clef-plan';
 import { DrumStaff } from './drum-staff';
+import { PathStrip } from './path-strip';
 import { PianoKeys } from './piano-keys';
 import { PianoRoll } from './piano-roll';
 import { PitchStaff } from './pitch-staff';
@@ -72,6 +74,12 @@ function threadStaves(parts: StaffParts, isPianoRoll: boolean): Staff[] {
   }
   const moves = planTurtleClef(thread.moves);
   if (moves.length > 0) {
+    const squares = planPathStrip(thread.moves, thread.notes[0]?.bar ?? 1, bars);
+    staves.push({
+      kind: 'path',
+      sign: null,
+      drawing: <PathStrip squares={squares} width={width} />,
+    });
     staves.push({
       kind: 'turtle',
       sign: <TurtleClefSign words={labels.words} moves={thread.moves} />,

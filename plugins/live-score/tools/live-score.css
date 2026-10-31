@@ -201,6 +201,20 @@
   stroke-linejoin: round;
 }
 
+/* The newest lines: what this bar of the path strip drew. */
+.live-score-path-line.is-new {
+  stroke: var(--ui-accent);
+  stroke-width: 1.5;
+}
+
+.live-score-path-strip {
+  position: relative;
+}
+
+.live-score-path-square {
+  position: absolute;
+}
+
 /* Pen-up moves show where the turtle went without drawing: faint and dotted. */
 .live-score-path-line.is-pen-up {
   stroke: var(--ui-muted);
