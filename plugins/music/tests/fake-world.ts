@@ -146,6 +146,7 @@ function partsMusicNeverUses() {
     waitForThreads: () => notInThisFake('waitForThreads'),
     random: () => 0,
     thread: THREAD,
+    block: 'block1',
     trigger: () => notInThisFake('triggers'),
     stopThread: () => notInThisFake('stopThread'),
     program: {

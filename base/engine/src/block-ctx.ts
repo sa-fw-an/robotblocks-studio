@@ -110,6 +110,7 @@ export function makeBlockCtx(
     now: () => thread.time,
     random: () => state.random(),
     thread: thread.info,
+    block: place.id,
     // Both memories were made from this same memory.ts, which is what gives them their types.
     memory: <Memory extends PlainObject>(definition: PluginMemory<Memory>) =>
       readMemoryOf(state, thread.memory, definition) as Memory,
