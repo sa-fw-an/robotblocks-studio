@@ -13,7 +13,10 @@ project.
 ## The tool
 
 - The plugin keeps the score from its start, so a window opened mid-run shows the run from its
-  first note. `run.started` empties it; Stop leaves it on screen until the next Play.
+  first note. A new run empties it: the engine starts a run's first threads just before it
+  sends `run.started`, so the score empties at whichever comes first after `run.finished` or
+  `run.stopped`. Stop leaves it on screen until the next Play. A headless render, like an
+  export, never reaches the score.
 - Each thread is named by its Start block, or "turtle 2" when that has no name. Thread ids count
   from 1 in the order of the `run.threadStarted` messages.
 - The window draws again at most once a screen frame, and only after a change.

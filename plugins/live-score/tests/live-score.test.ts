@@ -57,12 +57,22 @@ test('threads are named by the run.threadStarted messages, in the order they sta
   expect(score.threads[1]?.notes).toHaveLength(1);
 });
 
-test('run.started empties the score for the new run', () => {
+const RUN_STOPPED: SentMessage = { name: 'run.stopped', data: {} };
+
+test('Stop leaves the score as it is', () => {
+  const score = hearAll([RUN_STARTED, notePlayed(), RUN_STOPPED]);
+
+  expect(score.threads[0]?.notes).toHaveLength(1);
+});
+
+test('a new run empties the score, and keeps the names of threads that start just before run.started', () => {
   const score = hearAll([
     { name: 'run.threadStarted', data: { stack: 's1', name: 'melody' } },
-    notePlayed(),
     RUN_STARTED,
+    notePlayed(),
+    RUN_STOPPED,
     { name: 'run.threadStarted', data: { stack: 's1', name: 'again' } },
+    RUN_STARTED,
   ]);
 
   expect(score.threads).toMatchObject([{ id: 1, name: 'again', notes: [] }]);
