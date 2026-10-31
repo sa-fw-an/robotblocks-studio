@@ -63,7 +63,7 @@ export function ToolHeader(props: ToolHeaderProps): ReactNode {
         <FloatingButtons {...props} />
         {mode !== 'sheet' && (
           <IconButton
-            icon={mode === 'docked' ? 'undock' : 'dock'}
+            icon={mode === 'docked' ? 'popOut' : 'dockIn'}
             label={findText(mode === 'docked' ? 'window.tools.undock' : 'window.tools.dock')}
             onClick={actions.toggleDocked}
           />

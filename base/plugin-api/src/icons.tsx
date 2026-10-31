@@ -19,9 +19,9 @@ const ICON_PATHS = {
   leaveFullScreen: 'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5',
   hide: 'M5 12h14',
   palettes: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
-  // The palette bar's own buttons: float it as a card, put it back in its side bar, open or close every row.
+  // Float the palette bar or a tool window, dock it back beside the side panels, open or close every row.
   popOut: 'M14 4h6v6M20 4l-8 8M18 14v6H4V6h6',
-  dockIn: 'M4 4v16M20 12H9M13 8l-4 4 4 4',
+  dockIn: 'M18 14v6H4V6h6M20 4l-8 8M12 7v5h5',
   expandAll: 'M7 9l5-5 5 5M7 15l5 5 5-5',
   collapseAll: 'M7 4l5 5 5-5M7 20l5-5 5 5',
   search: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20 20',
@@ -33,8 +33,6 @@ const ICON_PATHS = {
   rollDown: 'M6 9l6 6 6-6',
   maximize: 'M5 5h14v14H5z',
   restore: 'M8 8h11v11H8zM5 16V5h11',
-  dock: 'M3 4h18v16H3zM15 4v16M7 12h5M10 9l3 3-3 3',
-  undock: 'M3 4h18v16H3zM15 4v16M12 12H7M9 9l-3 3 3 3',
   // A tool names one of these as its icon; a name not here shows the plain tool icon (03 §4.1).
   tool: 'M14 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z',
   grid: 'M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16',
