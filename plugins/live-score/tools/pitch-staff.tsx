@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import type { BarLine } from '../bars';
+import { pitchLabel } from '../note-labels';
+import type { Labels } from '../note-labels';
 import { flagCount, hasStem, isHollow } from '../note-heads';
 import type { PitchStaffPlan, PlannedChord, PlannedPitch } from '../pitch-staff-plan';
 import { staffHeight, stepY } from '../staff-layout';
@@ -18,14 +20,20 @@ const FLAG_LENGTH = 7;
 // The accidental each count of sharps or flats is written with.
 const ACCIDENTAL_SIGNS: Record<number, string> = { [-2]: '𝄫', [-1]: '♭', 1: '♯', 2: '𝄪' };
 
-type ChordProps = { chord: PlannedChord; range: StaffRange; clef: Clef };
+type ChordProps = { chord: PlannedChord; range: StaffRange; clef: Clef; labels: Labels };
 
-function PitchHead({ chord, range, clef, pitch }: ChordProps & { pitch: PlannedPitch }) {
+function PitchHead({ chord, range, clef, labels, pitch }: ChordProps & { pitch: PlannedPitch }) {
   const x = timeX(chord.note.start);
   const y = stepY(range, pitch.step);
   const dots = [...Array(chord.head.dots).keys()].map((index) => index + 1);
   return (
-    <g role="button" className="live-score-note" data-block={pitch.block}>
+    <g
+      role="button"
+      className="live-score-note"
+      data-block={pitch.block}
+      data-x={x}
+      aria-label={pitchLabel(labels, pitch.text, chord.note)}
+    >
       <title>{pitch.text}</title>
       <LedgerLines x={x} step={pitch.step} clef={clef} range={range} />
       <text className="live-score-sign" x={x - ACCIDENTAL_GAP} y={y} dominantBaseline="central">
@@ -81,8 +89,13 @@ function Stem({ chord, range }: { chord: PlannedChord; range: StaffRange }) {
 }
 
 /** A thread's pitch staff, drawn by run time: its lines, bar lines and notes. */
-export function PitchStaff(props: { plan: PitchStaffPlan; barLines: BarLine[]; width: number }) {
-  const { plan, barLines, width } = props;
+export function PitchStaff(props: {
+  plan: PitchStaffPlan;
+  barLines: BarLine[];
+  width: number;
+  labels: Labels;
+}) {
+  const { plan, barLines, width, labels } = props;
   const { range, clef } = plan;
   return (
     <svg className="live-score-staff" width={width} height={staffHeight(range)}>
@@ -99,7 +112,14 @@ export function PitchStaff(props: { plan: PitchStaffPlan; barLines: BarLine[]; w
           ))}
           <Stem chord={chord} range={range} />
           {chord.pitches.map((pitch, place) => (
-            <PitchHead key={place} chord={chord} range={range} clef={clef} pitch={pitch} />
+            <PitchHead
+              key={place}
+              chord={chord}
+              range={range}
+              clef={clef}
+              labels={labels}
+              pitch={pitch}
+            />
           ))}
         </g>
       ))}

@@ -44,6 +44,12 @@ project.
   head with its `heading` inside; set x/y is two stacked heads, x over y. Several moves at one
   moment are small grace moves, bunched just before it in the order they ran. Each move is a
   button carrying its turtle block's id, and its tooltip says what it did.
+- **Keyboard and screen readers:** the score is one Tab stop (one note at a time is in the Tab
+  order). Left and Right move from note to note in time; Up and Down move to the nearest note on
+  the staff above or below. Each note reads out what it is and where, like "C 4, quarter note,
+  bar 2, turtle 1"; a drum says its instrument's short name; a move says what it did and its
+  run time in seconds. A picked note shows in the theme's accent. Clicking a note does nothing
+  yet.
 - **Bar lines** come from music's meter: one goes before each note that starts a new bar, with
   the bar's number. A new meter starts a new bar at the thread's next note. A pickup is not
   counted.
@@ -62,6 +68,7 @@ The parts, each in its own file:
 - `piano-roll-plan.ts`: where each pitch goes in the piano roll;
 - `drum-staff-plan.ts`: where each drum goes on the drum staff, and its head;
 - `turtle-clef-plan.ts`, `move-words.ts`: where each move goes on the turtle clef, and its words;
+- `note-labels.ts`, `note-keys.ts`: what each note reads out, and where the arrow keys go;
 - `timeline.ts`: where a run time goes along the timeline;
 - `tools/`: the window's view.
 

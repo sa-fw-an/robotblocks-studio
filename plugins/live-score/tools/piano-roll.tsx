@@ -1,4 +1,6 @@
 import type { BarLine } from '../bars';
+import { pitchLabel } from '../note-labels';
+import type { Labels } from '../note-labels';
 import { isBlackKey, keyName, keyY, rollHeight, rollKeys, ROW_PIXELS } from '../piano-roll-plan';
 import type { PianoRollPlan, RollBar } from '../piano-roll-plan';
 import { timeX } from '../timeline';
@@ -21,17 +23,23 @@ function barTitle(bar: RollBar, words: (key: string) => string): string {
 function RollBarShape({
   roll,
   bar,
-  words,
+  labels,
 }: {
   roll: PianoRollPlan;
   bar: RollBar;
-  words: (key: string) => string;
+  labels: Labels;
 }) {
   const { start, length } = bar.note;
   const height = ROW_PIXELS - BAR_GAP;
   return (
-    <g role="button" className="live-score-note" data-block={bar.block}>
-      <title>{barTitle(bar, words)}</title>
+    <g
+      role="button"
+      className="live-score-note"
+      data-block={bar.block}
+      data-x={timeX(start)}
+      aria-label={pitchLabel(labels, bar.text, bar.note)}
+    >
+      <title>{barTitle(bar, labels.words)}</title>
       <rect
         className="live-score-roll-bar"
         x={timeX(start)}
@@ -48,11 +56,11 @@ type PianoRollProps = {
   roll: PianoRollPlan;
   barLines: BarLine[];
   width: number;
-  words: (key: string) => string;
+  labels: Labels;
 };
 
 /** A thread's pitches as a piano roll: one row per key, each note a bar as long as its sound. */
-export function PianoRoll({ roll, barLines, width, words }: PianoRollProps) {
+export function PianoRoll({ roll, barLines, width, labels }: PianoRollProps) {
   const height = rollHeight(roll);
   return (
     <svg className="live-score-staff" width={width} height={height}>
@@ -70,7 +78,7 @@ export function PianoRoll({ roll, barLines, width, words }: PianoRollProps) {
         ))}
       <StaffBars barLines={barLines} top={0} bottom={height} />
       {roll.bars.map((bar, index) => (
-        <RollBarShape key={index} roll={roll} bar={bar} words={words} />
+        <RollBarShape key={index} roll={roll} bar={bar} labels={labels} />
       ))}
     </svg>
   );
