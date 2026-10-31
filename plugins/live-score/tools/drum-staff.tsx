@@ -47,6 +47,7 @@ function DrumNote(props: { drum: PlannedDrum; range: StaffRange; labels: Labels 
       data-note={drum.note.block}
       data-edit="drum"
       data-x={x}
+      data-start={drum.note.start}
       aria-label={drumLabel(labels, drum.instrument, drum.note)}
     >
       <title>{drumName(drum.instrument)}</title>

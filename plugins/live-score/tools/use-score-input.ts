@@ -1,11 +1,13 @@
 import type { FocusEvent, KeyboardEvent, MouseEvent, RefObject } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import { findScoreKeeper } from '../score-keeper';
+import type { ScoreKeeper } from '../score-keeper';
 import { addNote } from '../add-note';
 import { dropEdit, keyEdit, repeatWords, rollSpotAt } from './note-edits';
 import { useEditKeys } from './use-edit-keys';
 import { useNoteDrag } from './use-note-drag';
 import { NOTE, useNoteKeys } from './use-note-keys';
+import { useScorePlayback } from './use-score-playback';
 
 function noteOf(target: EventTarget): Element | null {
   return target instanceof Element ? target.closest(NOTE) : null;
@@ -24,6 +26,20 @@ function sayAny(say: (words: string) => void, words: string | undefined): boolea
   return words !== undefined;
 }
 
+// Changing notes by keys or by dragging; starting to change a note whose block played more than once says so (11 §6.4).
+function useNoteChanges(api: PluginApi, keeper: ScoreKeeper, say: (words: string) => void) {
+  const sayIfRepeated = (note: Element) => sayAny(say, repeatWords(api, keeper, note));
+  const editKeys = useEditKeys(
+    (note, key) => sayAny(say, keyEdit(api, keeper, note, key)),
+    sayIfRepeated,
+  );
+  const { isClickAfterDrag, ...dragPointer } = useNoteDrag(
+    (drop) => sayAny(say, dropEdit(api, keeper, drop)),
+    sayIfRepeated,
+  );
+  return { editKeys, isClickAfterDrag, dragPointer };
+}
+
 /** Everything the mouse and the keys do on the score, as the score's event handlers (11 §6.4). A double-click or F2 opens a move's numbers. */
 export function useScoreInput(
   api: PluginApi,
@@ -33,20 +49,15 @@ export function useScoreInput(
 ) {
   const keeper = findScoreKeeper(api);
   const noteKeys = useNoteKeys(scrollRef);
-  // Starting to change a note whose block played more than once says so (11 §6.4).
-  const sayIfRepeated = (note: Element) => sayAny(say, repeatWords(api, keeper, note));
-  const editKeys = useEditKeys(
-    (note, key) => sayAny(say, keyEdit(api, keeper, note, key)),
-    sayIfRepeated,
-  );
-  const drag = useNoteDrag((drop) => sayAny(say, dropEdit(api, keeper, drop)), sayIfRepeated);
+  const { editKeys, isClickAfterDrag, dragPointer } = useNoteChanges(api, keeper, say);
+  const playback = useScorePlayback(api);
   return {
     onFocus(event: FocusEvent) {
       noteKeys.onFocus(event);
       editKeys.onFocus(event);
     },
     onClick(event: MouseEvent) {
-      if (drag.isClickAfterDrag()) return;
+      if (isClickAfterDrag() || playback.playBarAt(event.target)) return;
       const spot = rollSpotAt(event.target, event.clientX, event.clientY);
       if (spot === undefined) showNoteBlock(api, event.target);
       else say(addNote(api, keeper, spot));
@@ -57,13 +68,12 @@ export function useScoreInput(
     onKeyDown(event: KeyboardEvent) {
       if (event.key === 'F2') openNumbers(noteOf(event.target));
       if (event.key === 'Enter') showNoteBlock(api, event.target);
+      if (playback.playKey(event)) return;
       editKeys.onKeyDown(event);
       // Shift with an arrow changes a picked note's length; it never moves to another note.
       if (!event.defaultPrevented && !event.shiftKey) noteKeys.onKeyDown(event);
     },
-    onPointerDown: drag.onPointerDown,
-    onPointerMove: drag.onPointerMove,
-    onPointerUp: drag.onPointerUp,
-    onPointerCancel: drag.onPointerCancel,
+    ...dragPointer,
+    ...playback.pointer,
   };
 }

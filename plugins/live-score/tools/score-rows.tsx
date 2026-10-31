@@ -97,7 +97,13 @@ function ThreadRows({ api, thread, width, isPianoRoll }: ThreadRowsProps) {
   const labels = { words: (key: string) => api.text.find(key), threadName: name };
   const parts = { api, thread, bars: barLines(thread.notes), width, labels };
   return threadStaves(parts, isPianoRoll).map((staff, index) => (
-    <StaffRow key={staff.kind} name={index === 0 ? name : ''} kind={staff.kind} sign={staff.sign}>
+    <StaffRow
+      key={staff.kind}
+      thread={thread.id}
+      name={index === 0 ? name : ''}
+      kind={staff.kind}
+      sign={staff.sign}
+    >
       {staff.drawing}
     </StaffRow>
   ));

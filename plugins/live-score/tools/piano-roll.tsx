@@ -62,6 +62,7 @@ function RollBarShape({
       data-edit="roll-pitch"
       data-key={bar.nearestKey}
       data-x={timeX(start)}
+      data-start={start}
       aria-label={pitchLabel(labels, bar.text, bar.note)}
     >
       <title>{barTitle(bar, labels.words)}</title>

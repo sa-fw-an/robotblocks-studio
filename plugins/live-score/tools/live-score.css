@@ -83,6 +83,12 @@
 .live-score-bar text {
   font-size: 0.625rem;
   fill: var(--ui-muted);
+  cursor: pointer;
+}
+
+/* A bar's number replays that bar while the program is stopped (11 §6.4). */
+.live-score-bar text:hover {
+  fill: var(--ui-accent);
 }
 
 .live-score-sign {

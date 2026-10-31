@@ -81,13 +81,14 @@ export function ClefSign({ clef, range }: { clef: Clef; range: StaffRange }) {
 
 /** One staff: its name cell, which stays in view, and its drawing along the timeline. */
 export function StaffRow(props: {
+  thread: number;
   name: string;
   sign: ReactNode;
   kind: string;
   children: ReactNode;
 }) {
   return (
-    <div className="live-score-row" data-staff={props.kind}>
+    <div className="live-score-row" data-staff={props.kind} data-thread={props.thread}>
       <div className="live-score-name" style={{ width: NAME_WIDTH }}>
         {props.sign}
         <span className="live-score-thread">{props.name}</span>

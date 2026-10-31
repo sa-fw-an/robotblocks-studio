@@ -7,9 +7,10 @@ type LivePitch = { text: string; block: string; hz?: number };
 /** One drum of a played note, by its instrument's full name, like `drums.snare`, and the block that gave it. */
 type LiveDrum = { instrument: string; block: string };
 
-/** A `music.notePlayed` message: when it sounds in seconds of run time, and where it sits in the music in whole notes. */
+/** A `music.notePlayed` message: when it sounds in seconds of run time, where it sits in the music in whole notes, and the instrument its pitches play on (empty when it doesn't say). */
 export type NotePlayed = {
   thread: number;
+  instrument: string;
   start: number;
   length: number;
   wholeNotesPlayed: Fraction;
@@ -122,7 +123,8 @@ export function readNotePlayed(data: PlainValue): NotePlayed | undefined {
   const block = textIn(data, 'block');
   const pitches = readPitches(data, block);
   const drums = readDrums(data, block);
-  return { thread, start, length, wholeNotesPlayed, noteValue, block, pitches, drums };
+  const instrument = textIn(data, 'instrument');
+  return { thread, instrument, start, length, wholeNotesPlayed, noteValue, block, pitches, drums };
 }
 
 /** Reads a `turtle.moved` message, placed at its run time; undefined when a field it needs is missing. */

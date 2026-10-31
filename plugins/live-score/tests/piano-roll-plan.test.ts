@@ -7,6 +7,7 @@ import { planPitchStaff } from '../pitch-staff-plan';
 function noteOf(pitches: string[]): LiveNote {
   return {
     thread: 1,
+    instrument: '',
     start: 0,
     length: 0.5,
     wholeNotesPlayed: makeFraction(0, 1),
