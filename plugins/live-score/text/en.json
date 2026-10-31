@@ -1,0 +1,10 @@
+{
+  "title": "Live score",
+  "description": "See the program as sheet music while it plays: its notes, drums and turtle moves on one timeline.",
+  "live-score": {
+    "label": "live score",
+    "help": "Click to open the Live score: the program's notes, drums and turtle moves drawn as sheet music while it plays."
+  },
+  "empty": "Press Play to see the score here.",
+  "turtleNumber": "turtle {number}"
+}

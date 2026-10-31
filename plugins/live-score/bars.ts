@@ -1,0 +1,34 @@
+import { divideFractions, makeFraction, subtractFractions } from '@rbs/plugin-api';
+import type { Fraction } from '@rbs/plugin-api';
+
+/** How a thread counts bars: the whole notes played where its meter began, that bar's number, and how long a bar is. */
+export type BarCount = { from: Fraction; firstBar: number; barLength: Fraction };
+
+// A thread starts in 4/4, so one bar is one whole note.
+export const FIRST_BAR_COUNT: BarCount = {
+  from: makeFraction(0, 1),
+  firstBar: 1,
+  barLength: makeFraction(1, 1),
+};
+
+function barsSince(count: BarCount, wholeNotesPlayed: Fraction): Fraction {
+  return divideFractions(subtractFractions(wholeNotesPlayed, count.from), count.barLength);
+}
+
+/** The bar, counted from 1, that a note starting after this many whole notes falls in. */
+export function barAt(count: BarCount, wholeNotesPlayed: Fraction): number {
+  const bars = barsSince(count, wholeNotesPlayed);
+  return count.firstBar + Math.floor(bars.top / bars.bottom);
+}
+
+/** Counts bars of a new length from a note on: a new meter starts a new bar, as sheet music writes it. */
+export function changeMeter(
+  count: BarCount,
+  wholeNotesPlayed: Fraction,
+  barLength: Fraction,
+): BarCount {
+  const bar = barAt(count, wholeNotesPlayed);
+  // A fraction is always reduced, so a whole number of bars has a bottom of 1.
+  const firstBar = barsSince(count, wholeNotesPlayed).bottom === 1 ? bar : bar + 1;
+  return { from: wholeNotesPlayed, firstBar, barLength };
+}
