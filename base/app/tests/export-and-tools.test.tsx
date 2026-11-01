@@ -35,7 +35,10 @@ const RENDERED: ExporterDefinition = {
 const SEA_WITH_EXTRAS: PluginContents = {
   ...SEA_WITH_PIECES,
   exporters: [COUNT, RENDERED],
-  tools: [{ name: 'net', title: 'sea.net', view: () => null, minWidth: 200, minHeight: 100 }],
+  tools: [
+    { name: 'net', title: 'sea.net', view: () => null, minWidth: 200, minHeight: 100 },
+    { name: 'crab', title: 'sea.crab', view: () => null, minWidth: 200, minHeight: 100 },
+  ],
 };
 
 function openSettings(): HTMLElement {
@@ -85,6 +88,49 @@ test('Tools… lists the tools; picking one opens its window and closes Settings
 
   expect(screen.queryByRole('dialog', { name: 'Settings' })).toBeNull();
   expect(shown.toolStore.read().map((open) => open.tool)).toEqual(['sea.net']);
+});
+
+function openList(action: string, title: string): HTMLElement {
+  fireEvent.click(within(openSettings()).getByRole('button', { name: action }));
+  return screen.getByRole('dialog', { name: title });
+}
+
+function buttonNames(list: HTMLElement): string[] {
+  return within(list)
+    .getAllByRole('button')
+    .map((button) => button.textContent)
+    .filter((name) => name !== '');
+}
+
+test('Tools… lists the tools A to Z, whatever order the plugins add them in', async () => {
+  await showWindow({ contents: SEA_WITH_EXTRAS });
+
+  const list = openList('Tools…', 'Tools');
+
+  expect(buttonNames(list)).toEqual(['Crab', 'Net']);
+});
+
+test('the Tools search box keeps only the matching tools, and says so when none match', async () => {
+  await showWindow({ contents: SEA_WITH_EXTRAS });
+  const list = openList('Tools…', 'Tools');
+  const search = within(list).getByRole('searchbox', { name: 'Find a tool' });
+
+  fireEvent.change(search, { target: { value: 'ne' } });
+  expect(buttonNames(list)).toEqual(['Net']);
+
+  fireEvent.change(search, { target: { value: 'zzz' } });
+  expect(within(list).getByText('No tools match your search.')).toBeTruthy();
+});
+
+test('Export… lists the file types A to Z, and its search box keeps only the matching ones', async () => {
+  await showWindow({ contents: { ...SEA_WITH_EXTRAS, exporters: [RENDERED, COUNT] } });
+  const list = openList('Export…', 'Export');
+
+  expect(buttonNames(list)).toEqual(['Count.txt', 'Rendered.mid']);
+  fireEvent.change(within(list).getByRole('searchbox', { name: 'Find a file type' }), {
+    target: { value: 'rend' },
+  });
+  expect(buttonNames(list)).toEqual(['Rendered.mid']);
 });
 
 test('"An Export… action lists the exporters and downloads the result", named after the project', async () => {

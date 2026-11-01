@@ -218,7 +218,9 @@
       "close": "Cerrar Ejemplos",
       "intro": "Elige un ejemplo para abrir una copia como proyecto nuevo.",
       "missingBlocks": "Algunos de sus bloques aún no están en la aplicación",
-      "openFailed": "No se pudo abrir este ejemplo. Comprueba que tienes conexión e inténtalo de nuevo."
+      "openFailed": "No se pudo abrir este ejemplo. Comprueba que tienes conexión e inténtalo de nuevo.",
+      "search": "Buscar un ejemplo",
+      "noMatches": "Ningún ejemplo coincide con tu búsqueda."
     },
     "openReport": {
       "label": "Lo que cambiamos al abrir",
@@ -259,11 +261,15 @@
       "close": "Cerrar Exportar",
       "working": "Creando {name}…",
       "done": "{name} está listo.",
-      "failed": "No se pudo crear {name}."
+      "failed": "No se pudo crear {name}.",
+      "search": "Buscar un tipo de archivo",
+      "noMatches": "Ningún tipo de archivo coincide con tu búsqueda."
     },
     "toolsList": {
       "title": "Herramientas",
-      "close": "Cerrar Herramientas"
+      "close": "Cerrar Herramientas",
+      "search": "Buscar una herramienta",
+      "noMatches": "Ninguna herramienta coincide con tu búsqueda."
     },
     "presets": {
       "saveTitle": "Guardar como perfil",

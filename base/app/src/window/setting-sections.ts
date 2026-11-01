@@ -2,6 +2,8 @@ import type { PluginOn } from '@rbs/kernel';
 import type { SettingDefinition } from '@rbs/plugin-api';
 import { pluginIcon } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
+import type { FindText } from '../find-text';
+import { inWordOrder } from './word-order';
 
 /** One setting in the settings screen, with its full name like `app.theme`. */
 export type SettingEntry = { fullName: string; definition: SettingDefinition };
@@ -51,11 +53,12 @@ function pluginSection(
   };
 }
 
-/** The settings screen's sections: the App's own first, then one for each plugin that has settings, in load order. */
+/** The settings screen's sections: the App's own first, then one for each plugin that has settings, A to Z by title. */
 export function listSettingSections(
   baseSettings: ReadonlyMap<string, SettingDefinition>,
   pluginSettings: ReadonlyMap<string, SettingDefinition>,
   plugins: readonly PluginOn[],
+  findText: FindText,
 ): SettingSection[] {
   const appSections = APP_SECTIONS.map((section): SettingSection => ({
     name: section.name,
@@ -67,7 +70,7 @@ export function listSettingSections(
   const pluginSections = plugins
     .map((plugin) => pluginSection(plugin, pluginSettings))
     .filter((section) => section.entries.length > 0);
-  return [...appSections, ...pluginSections];
+  return [...appSections, ...inWordOrder(pluginSections, (section) => findText(section.title))];
 }
 
 /** Where a setting's other words are: beside its label, like a block's `label` and `help` (04 §10). */

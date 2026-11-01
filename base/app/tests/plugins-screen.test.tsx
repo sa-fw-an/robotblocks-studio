@@ -20,11 +20,12 @@ function makeInfo(name: string, needs: string[] = []): PluginInfo {
   };
 }
 
+// Not in A to Z order, so the list's own order shows.
 const CATALOG = [
+  makeInfo('speaker'),
+  makeInfo('rhymes', ['poems']),
   { ...makeInfo('paint'), icon: 'pen' },
   makeInfo('poems', ['speaker']),
-  makeInfo('rhymes', ['poems']),
-  makeInfo('speaker'),
 ];
 
 const pluginWords = {
@@ -196,6 +197,14 @@ test('each preset card shows its icon, and a preset without one shows the bookma
   expect(big?.querySelector('svg.rbs-icon-bookmark')).not.toBeNull();
 });
 
+test('the plugin list goes A to Z by title, whatever order the catalog has', () => {
+  showScreen([]);
+
+  const names = screen.getAllByRole('switch').map((toggle) => toggle.getAttribute('aria-label'));
+
+  expect(names).toEqual(['Paint', 'Poems', 'Rhymes', 'Speaker']);
+});
+
 test('the search box shows only the plugins whose words match', () => {
   showScreen([]);
 
@@ -229,7 +238,7 @@ test('Turn all on turns every plugin that is off on, in one change', () => {
 
   fireEvent.click(screen.getByRole('button', { name: 'Turn all on' }));
 
-  expect(calls.turnedOn).toEqual([['poems', 'rhymes', 'speaker']]);
+  expect(calls.turnedOn).toEqual([['speaker', 'rhymes', 'poems']]);
   for (const name of ['Paint', 'Poems', 'Rhymes', 'Speaker']) {
     expect(pluginSwitch(name)).toHaveProperty('checked', true);
   }

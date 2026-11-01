@@ -220,7 +220,9 @@
       "close": "Close Examples",
       "intro": "Pick an example to open a copy of it as a new project.",
       "missingBlocks": "Some of its blocks aren't in the app yet",
-      "openFailed": "This example couldn't be opened. Check you're online, then try again."
+      "openFailed": "This example couldn't be opened. Check you're online, then try again.",
+      "search": "Find an example",
+      "noMatches": "No examples match your search."
     },
     "shortcuts": {
       "title": "Keyboard shortcuts",
@@ -308,11 +310,15 @@
       "close": "Close Export",
       "working": "Making {name}…",
       "done": "{name} is ready.",
-      "failed": "{name} couldn't be made."
+      "failed": "{name} couldn't be made.",
+      "search": "Find a file type",
+      "noMatches": "No file types match your search."
     },
     "toolsList": {
       "title": "Tools",
-      "close": "Close Tools"
+      "close": "Close Tools",
+      "search": "Find a tool",
+      "noMatches": "No tools match your search."
     },
     "presets": {
       "saveTitle": "Save as preset",
