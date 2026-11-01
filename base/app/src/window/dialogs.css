@@ -181,6 +181,19 @@
   font-size: var(--rbs-text-md);
 }
 
+/* The search box above the Tools, Export and Examples lists. */
+.rbs-list-search {
+  width: 100%;
+  min-height: var(--rbs-touch);
+  box-sizing: border-box;
+  margin-block-end: 0.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  font-size: var(--rbs-text-md);
+}
+
 /* The examples, one full-width button each; an example with missing blocks says so under its title. */
 .rbs-examples {
   display: grid;

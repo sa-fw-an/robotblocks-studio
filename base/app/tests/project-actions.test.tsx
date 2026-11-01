@@ -216,3 +216,19 @@ test('Keyboard shortcuts in Settings lists the keys in groups, in a dialog that 
   expect(within(dialog).getAllByRole('table')).toHaveLength(3);
   expect(document.activeElement).toBe(dialog);
 });
+
+test('Examples lists the examples A to Z, and its search box keeps only the matching ones', async () => {
+  await showWindow({ examples: [makeExample('Swim', false), makeExample('Clap', false)] });
+  fireEvent.click(within(openSettings()).getByRole('button', { name: 'Examples…' }));
+  const dialog = screen.getByRole('dialog', { name: 'Examples' });
+  const titles = () =>
+    within(dialog)
+      .getAllByRole('listitem')
+      .map((item) => item.textContent);
+
+  expect(titles()).toEqual(['Clap', 'Swim']);
+  fireEvent.change(within(dialog).getByRole('searchbox', { name: 'Find an example' }), {
+    target: { value: 'sw' },
+  });
+  expect(titles()).toEqual(['Swim']);
+});

@@ -134,6 +134,7 @@ function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
     listBaseSettings(Object.keys(props.languages)),
     kernel.registry.settings,
     kernel.plugins,
+    props.findText,
   );
   const projectActions = (
     <ProjectActions

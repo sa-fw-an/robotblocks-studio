@@ -4,6 +4,9 @@ import { ProjectFileError } from '@rbs/program';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import type { ProjectStorage, ReadAssetFile } from '../storage/index';
+import { EmptyState } from './EmptyState';
+import { ListSearch } from './ListSearch';
+import { hasSearch, inWordOrder } from './word-order';
 
 /** A project the app offers as an example: its title, whether some of its blocks are missing, and its file. */
 export type ExampleProject = {
@@ -27,9 +30,8 @@ function problemText(error: unknown, findText: FindText): string {
   return findText('window.examples.openFailed');
 }
 
-/** The examples, as buttons. Picking one opens a copy of it as a new project. */
-export function ExamplesList(props: ExamplesListProps): ReactNode {
-  const { examples, storage, findText, announcer, onOpened } = props;
+// Opens one example at a time, and keeps the words of the last problem.
+function useExampleOpen({ storage, findText, announcer, onOpened }: ExamplesListProps) {
   const [isOpening, setIsOpening] = useState(false);
   const [problem, setProblem] = useState('');
 
@@ -47,12 +49,31 @@ export function ExamplesList(props: ExamplesListProps): ReactNode {
       setIsOpening(false);
     }
   }
+  return { isOpening, problem, open };
+}
+
+/** The examples, as buttons, A to Z, under a search box. Picking one opens a copy of it as a new project. */
+export function ExamplesList(props: ExamplesListProps): ReactNode {
+  const { examples, findText } = props;
+  const { isOpening, problem, open } = useExampleOpen(props);
+  const [search, setSearch] = useState('');
+  const shown = inWordOrder(examples, (example) => example.title).filter((example) =>
+    hasSearch(example.title, search),
+  );
   return (
     <>
       <p>{findText('window.examples.intro')}</p>
       <p>{problem}</p>
+      <ListSearch
+        label={findText('window.examples.search')}
+        search={search}
+        setSearch={setSearch}
+      />
+      {shown.length === 0 && (
+        <EmptyState icon="book" words={findText('window.examples.noMatches')} />
+      )}
       <ul className="rbs-examples">
-        {examples.map((example) => (
+        {shown.map((example) => (
           <li key={example.title}>
             <button type="button" disabled={isOpening} onClick={() => void open(example)}>
               <span>{example.title}</span>
