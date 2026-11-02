@@ -1,0 +1,62 @@
+import type { Booking, PluginApi } from '@rbs/plugin-api';
+import type { StageContext } from './paint-drawing';
+import { replayBooking } from './replay-booking';
+import type { StageBookings, StageCanvas, StageFilm } from './services';
+import { readDefaultBackground } from './settings';
+import { loadImages } from './sprite-images';
+import { makeStagePainter } from './stage-painter';
+import { makePicture } from './stage-picture';
+
+/** A hidden canvas the film paints one layer on, like the stage piece's drawing or sprite canvas. */
+type Layer = { canvas: OffscreenCanvas; context: StageContext };
+
+function makeLayer(width: number, height: number): Layer {
+  const canvas = new OffscreenCanvas(width, height);
+  const context = canvas.getContext('2d');
+  if (context === null) throw new Error('This browser cannot draw on a canvas');
+  return { canvas, context };
+}
+
+// The stage records exactly StageBookings under these names (stage-booking.ts).
+function spriteImagesIn(bookings: readonly Booking[]): string[] {
+  return bookings
+    .filter((booking) => booking.name === 'stage.sprite')
+    .map((booking) => (booking.data as StageBookings['stage.sprite']).sprite.image);
+}
+
+// Live play paints each booking when it falls due, on two canvases: the drawing, then sprites on top (07 §5).
+/** Starts a film of a render's bookings on a canvas: the stage piece's own painter, fed the bookings in run time order. */
+export async function startFilm(
+  api: PluginApi,
+  bookings: readonly Booking[],
+  { context, width, height }: StageCanvas,
+): Promise<StageFilm> {
+  // Stable, so bookings at the same run time keep the order they were made in.
+  const inTimeOrder = bookings.toSorted((first, second) => first.runTime - second.runTime);
+  const picture = makePicture();
+  const drawing = makeLayer(width, height);
+  const sprites = makeLayer(width, height);
+  const painter = makeStagePainter({
+    picture,
+    drawingContext: drawing.context,
+    spriteContext: sprites.context,
+    findDefaultBackground: () => readDefaultBackground(api),
+    findImage: await loadImages(spriteImagesIn(bookings)),
+  });
+  painter.resize(width, height);
+  let nextIndex = 0;
+  return {
+    paintAt(runTime) {
+      let booking = inTimeOrder[nextIndex];
+      while (booking !== undefined && booking.runTime <= runTime) {
+        replayBooking(picture, booking);
+        nextIndex += 1;
+        booking = inTimeOrder[nextIndex];
+      }
+      painter.paint();
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.drawImage(drawing.canvas, 0, 0);
+      context.drawImage(sprites.canvas, 0, 0);
+    },
+  };
+}

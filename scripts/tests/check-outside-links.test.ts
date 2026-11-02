@@ -14,3 +14,9 @@ test('a link to another site is caught', () => {
 test('an SVG namespace name is allowed', () => {
   expect(findOutsideLinks('<svg xmlns="http://www.w3.org/2000/svg"></svg>')).toEqual([]);
 });
+
+test("a codec rule quoted in the video library's error messages is allowed", () => {
+  const message = 'adhere to https://www.w3.org/TR/webcodecs-aac-codec-registration/.';
+
+  expect(findOutsideLinks(message)).toEqual([]);
+});

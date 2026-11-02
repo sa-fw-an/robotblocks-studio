@@ -40,7 +40,7 @@ Code lives in `apps/studio`, `base/*` and `plugins/*` (see `docs/10-browser-and-
 - Don't catch an error you can't handle. No empty `catch`. No `catch` that only logs and carries on. Let the error reach the part that owns it (for example, the engine turns a block's error into a red block).
 - No `console.log` left behind. Real warnings go through the base's dev-only logger.
 - No wrapper that only calls another function. No grab-bag files called `utils`, `helpers` or `manager`. Name a file after what it does.
-- No new library without a written reason and the owner's OK. Allowed today: React, Tone.js (only inside the `sound` plugin), zustand (only for editor view state), fflate (zip files), vite-plugin-pwa and its Workbox parts (only in `apps/studio`).
+- No new library without a written reason and the owner's OK. Allowed today: React, Tone.js (only inside the `sound` plugin), zustand (only for editor view state), fflate (zip files), vite-plugin-pwa and its Workbox parts (only in `apps/studio`), mediabunny (only inside the `export-video` plugin).
 - Dev tools (only on our computers and in CI): Vite with @vitejs/plugin-react, Vitest, Playwright, ESLint with typescript-eslint, Prettier, commitlint, lefthook, dependency-cruiser, jscpd, knip, markdownlint-cli2. Also allowed, added when a step needs them: React Testing Library with happy-dom (editor tests, Step 2), @axe-core/playwright (accessibility checks), rollup-plugin-visualizer (bundle size check).
 - Don't reformat, rename or "tidy" code outside your task.
 - No compatibility shims for versions that don't exist yet.

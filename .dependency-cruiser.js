@@ -68,13 +68,18 @@ const LIBRARY_RULES = [
     from: { path: '^plugins/', pathNot: '^plugins/[^/]+/tests/' },
     to: {
       dependencyTypes: [...NPM_TYPES, 'core'],
-      pathNot: 'node_modules/(react|react-dom|@types/react|tone|fflate)/',
+      pathNot: 'node_modules/(react|react-dom|@types/react|tone|fflate|mediabunny)/',
     },
   },
   {
     name: 'tone-only-in-sound',
     from: { pathNot: '^plugins/sound/' },
     to: { path: 'node_modules/tone/' },
+  },
+  {
+    name: 'mediabunny-only-in-export-video',
+    from: { pathNot: '^plugins/export-video/' },
+    to: { path: 'node_modules/mediabunny/' },
   },
   {
     name: 'zustand-only-in-app',

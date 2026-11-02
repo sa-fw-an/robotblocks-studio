@@ -10,6 +10,9 @@ const ALLOWED_STARTS = [
   'https://react.dev/errors/', // React's error messages
   'https://github.com/Tonejs/Tone.js/wiki/', // a Tone.js warning message
   'https://bit.ly/wb-precache', // a Workbox error message
+  'https://www.webmproject.org/vp9/mp4/', // a mediabunny error message
+  'https://aomediacodec.github.io/av1-isobmff/', // a mediabunny error message
+  'https://www.w3.org/TR/webcodecs-', // mediabunny's error messages about codec names
 ];
 
 /** Every outside address in a built file that is not on the allow list. */

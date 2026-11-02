@@ -28,6 +28,7 @@
     "live-score",
     "sampler",
     "export-png",
+    "export-video",
     "export-svg",
     "export-midi",
     "export-wav",
