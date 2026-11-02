@@ -1,0 +1,6 @@
+{
+  "title": "Video export",
+  "description": "Saves a video of the stage as an MP4 file, with the sound, just as Play shows it, made faster than it plays.",
+  "label": "Stage video (MP4)",
+  "cannotEncode": "This browser can't make videos."
+}
