@@ -1,0 +1,168 @@
+// @vitest-environment happy-dom
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
+import { showScanner } from './show-scanner';
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
+
+// At 120 quarter notes a minute, one column (a 1/8 note) lasts 250 ms.
+const COLUMN_MILLISECONDS = 250;
+
+function cell(name: string): HTMLElement {
+  return screen.getByRole('button', { name: new RegExp(`^${name}, `) });
+}
+
+function cellNames(): string[] {
+  const grid = screen.getByRole('group', { name: 'Notes' });
+  return [...grid.querySelectorAll('[aria-label]')].map(
+    (each) => each.getAttribute('aria-label') ?? '',
+  );
+}
+
+test("the rows are the key's eight notes, highest at the top, with 16 columns to start", async () => {
+  await showScanner();
+
+  const names = cellNames();
+  expect(names).toHaveLength(8 * 16);
+  expect(names[0]).toBe('do 5, column 1, off');
+  expect(names[16]).toBe('ti 4, column 1, off');
+  expect(names.at(-1)).toBe('do 4, column 16, off');
+});
+
+test('clicking a cell switches it on, says so, and marks unsaved work; clicking again switches it off', async () => {
+  const record = await showScanner();
+
+  fireEvent.click(cell('sol 4, column 3'));
+  expect(cell('sol 4, column 3').getAttribute('aria-pressed')).toBe('true');
+  expect(cell('sol 4, column 3').getAttribute('aria-label')).toBe('sol 4, column 3, on');
+  fireEvent.click(cell('sol 4, column 3'));
+
+  expect(cell('sol 4, column 3').getAttribute('aria-pressed')).toBe('false');
+  expect(record.announced).toEqual(['Note on', 'Note off']);
+  expect(record.unsavedWork).toEqual([true, true]);
+});
+
+test('arrow keys move the focus from cell to cell, and Space switches the focused cell', async () => {
+  await showScanner();
+
+  cell('do 5, column 1').focus();
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'ArrowRight' });
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'ArrowDown' });
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: ' ' });
+
+  expect(document.activeElement).toBe(cell('ti 4, column 2'));
+  expect(cell('ti 4, column 2').getAttribute('aria-pressed')).toBe('true');
+});
+
+test('arrow keys stop at the edge of the grid', async () => {
+  await showScanner();
+
+  cell('do 5, column 1').focus();
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'ArrowUp' });
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'ArrowLeft' });
+
+  expect(document.activeElement).toBe(cell('do 5, column 1'));
+});
+
+test('Save as action writes the notes as one edit step: a bricks action of note blocks', async () => {
+  const record = await showScanner();
+  fireEvent.click(cell('mi 4, column 1'));
+  fireEvent.click(cell('mi 4, column 2'));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
+
+  expect(record.applied).toHaveLength(1);
+  expect(record.applied[0]?.label).toBe('lego-scanner.steps.save');
+  expect(record.written[0]?.word).toBe('bricks');
+  expect(record.written[0]?.blocks).toEqual([
+    {
+      name: 'music.note',
+      slots: { value: '1/4' },
+      inside: { do: [{ name: 'music.pitch', slots: { pitch: { name: 'mi', octave: 4 } } }] },
+    },
+    { name: 'music.note', slots: { value: '7/4' }, inside: { do: [{ name: 'music.rest' }] } },
+  ]);
+  expect(record.unsavedWork.at(-1)).toBe(false);
+});
+
+test('Play and Save as action wait until the grid has a note', async () => {
+  await showScanner();
+
+  expect(screen.getByRole('button', { name: 'Play' })).toHaveProperty('disabled', true);
+  expect(screen.getByRole('button', { name: 'Save as action' })).toHaveProperty('disabled', true);
+});
+
+test('fewer columns keep the cells that still fit', async () => {
+  await showScanner();
+  fireEvent.click(cell('re 4, column 2'));
+  fireEvent.click(cell('re 4, column 12'));
+
+  fireEvent.change(screen.getByRole('combobox', { name: 'Columns' }), { target: { value: '8' } });
+
+  expect(cellNames()).toHaveLength(8 * 8);
+  expect(cell('re 4, column 2').getAttribute('aria-pressed')).toBe('true');
+});
+
+test('Play sounds each note when the sweep reaches it, for all its columns, then stops by itself', async () => {
+  vi.useFakeTimers();
+  const record = await showScanner();
+  fireEvent.click(cell('do 4, column 1'));
+  fireEvent.click(cell('do 4, column 2'));
+  fireEvent.click(cell('sol 4, column 4'));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  expect(record.played.map((note) => [note.hz, note.length])).toEqual([[48, 0.5]]);
+  act(() => {
+    vi.advanceTimersByTime(3 * COLUMN_MILLISECONDS);
+  });
+  expect(record.played.map((note) => [note.hz, note.length])).toEqual([
+    [48, 0.5],
+    [52, 0.25],
+  ]);
+  act(() => {
+    vi.advanceTimersByTime(16 * COLUMN_MILLISECONDS);
+  });
+
+  expect(screen.getByRole('button', { name: 'Play' })).toBeDefined();
+});
+
+test('Stop stops the sweep, so no more notes sound', async () => {
+  vi.useFakeTimers();
+  const record = await showScanner();
+  fireEvent.click(cell('do 4, column 1'));
+  fireEvent.click(cell('do 4, column 5'));
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+  act(() => {
+    vi.advanceTimersByTime(16 * COLUMN_MILLISECONDS);
+  });
+
+  expect(record.played).toHaveLength(1);
+});
+
+test('without the camera plugin only Choose a picture shows', async () => {
+  await showScanner();
+
+  expect(screen.getByRole('button', { name: 'Choose a picture' })).toBeDefined();
+  expect(screen.queryByRole('button', { name: 'Take a photo' })).toBeNull();
+});
+
+test('with the camera plugin Take a photo shows, and a refused camera says so', async () => {
+  const record = await showScanner({ takePhoto: () => Promise.resolve(undefined) });
+
+  await act(async () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Take a photo' }));
+    await Promise.resolve();
+  });
+
+  expect(screen.getByRole('status').textContent).toBe(
+    'No photo: the camera was not allowed, or there is no camera.',
+  );
+  expect(record.announced).toEqual([
+    'No photo: the camera was not allowed, or there is no camera.',
+  ]);
+});

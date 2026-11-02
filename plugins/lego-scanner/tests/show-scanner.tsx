@@ -1,0 +1,150 @@
+import { render } from '@testing-library/react';
+import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import type { CatalogEntry } from '@rbs/kernel';
+import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
+import type { EditStep, PlainValue, PluginContents, Project, ToolWindow } from '@rbs/plugin-api';
+import type { CameraPhotoService } from '../../camera/services';
+import type { MusicKeyService, MusicPitchesService } from '../../music/services';
+import type { NoteBooking } from '../../sound/services';
+import type { NewBlock, ToolsService } from '../../tools/services';
+import contents from '../main';
+import info from '../plugin';
+import english from '../text/en.json' with { type: 'json' };
+import { ScannerView } from '../tools/scanner-view';
+
+/** What the tool did: the steps it applied, the blocks it asked the tools service to write, what it played and said. */
+export type ToolRecord = {
+  applied: EditStep[];
+  written: { word: string; blocks: NewBlock[] }[];
+  played: Omit<NoteBooking, 'at'>[];
+  announced: string[];
+  unsavedWork: boolean[];
+};
+
+// The project's tempo in the stand-in: 120 quarter notes a minute, so a column (a 1/8 note) is a quarter of a second.
+const TEMPO = 120;
+
+// The key's notes in the stand-in: C major from do 4 to do 5.
+const C_MAJOR = ['do', 're', 'mi', 'fa', 'sol', 'la', 'ti'];
+const KEY: MusicKeyService = {
+  scaleNotes: (count) =>
+    Array.from({ length: count }, (_unused, degree) => ({
+      name: C_MAJOR[degree % 7] ?? 'do',
+      octave: 4 + Math.floor(degree / 7),
+    })),
+};
+// Semitones are counted only for the names the tests use; hertz are the semitones, to keep checks short.
+const PITCHES: MusicPitchesService = {
+  semitonesOf: ({ name, octave }) => octave * 12 + C_MAJOR.indexOf(name),
+  hertzOfSemitones: (semitones) => semitones,
+};
+
+// A plugin's tests may not import another plugin, so each need is a stand-in (03 §13).
+function standIn(name: string, start?: PluginContents['start']): CatalogEntry {
+  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
+  return { info: { ...label, needs: [] }, load: () => Promise.resolve({ start }) };
+}
+
+function findEnglish(fullKey: string): string {
+  let found: PlainValue = { [info.name]: english };
+  for (const part of fullKey.split('.')) {
+    if (!isPlainObject(found)) return fullKey;
+    found = found[part] ?? fullKey;
+  }
+  return typeof found === 'string' ? found : fullKey;
+}
+
+const PROJECT: Project = {
+  format: 1,
+  id: 'p1',
+  title: 'Song',
+  created: '',
+  modified: '',
+  app: '',
+  plugins: [],
+  settings: {},
+  pluginData: {},
+  assets: [],
+  stacks: [],
+  blocks: {},
+};
+
+function fakeTools(record: ToolRecord): ToolsService {
+  return {
+    listSetup: () => [],
+    addStackStep: (_project, _blocks, label) => ({ label, source: 'tool', changes: [], focus: [] }),
+    addActionStep: (_project, word, blocks, label) => {
+      record.written.push({ word, blocks: [...blocks] });
+      return { label, source: 'tool', changes: [], focus: [] };
+    },
+  };
+}
+
+function fakeWindow(record: ToolRecord): ToolWindow {
+  return {
+    openedFrom: undefined,
+    mode: 'floating',
+    saved: undefined,
+    save: () => undefined,
+    setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
+    close: () => undefined,
+  };
+}
+
+function musicStandIns(record: ToolRecord): CatalogEntry[] {
+  const sound = { playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note) };
+  return [
+    standIn('tools', (api) => {
+      api.services.provide('tools', fakeTools(record));
+    }),
+    standIn('music', (api) => {
+      api.services.provide('music.tempo', { projectTempo: () => TEMPO });
+      api.services.provide('music.pitches', PITCHES);
+      api.services.provide('music.key', KEY);
+    }),
+    standIn('sound', (api) => {
+      api.services.provide('sound', sound);
+    }),
+    standIn('logic'),
+  ];
+}
+
+function startTool(record: ToolRecord, camera: CameraPhotoService | undefined) {
+  const base = makeBaseStandIns();
+  base.findText = findEnglish;
+  base.announce = (key) => record.announced.push(key);
+  base.program = {
+    ...base.program,
+    read: () => PROJECT,
+    apply: (step) => record.applied.push(step),
+  };
+  const cameraStandIn = standIn('camera', (api) => {
+    if (camera !== undefined) api.services.provide('camera.photo', camera);
+  });
+  return startPlugins({
+    catalog: [
+      { info, load: () => Promise.resolve(contents) },
+      ...musicStandIns(record),
+      cameraStandIn,
+    ],
+    chosen: camera === undefined ? [info.name] : [info.name, 'camera'],
+    base,
+    reportError: (error) => {
+      throw error;
+    },
+  });
+}
+
+/** Shows the Lego Scanner with its needs as stand-ins, and the camera only when one is handed in. */
+export async function showScanner(camera?: CameraPhotoService) {
+  const record: ToolRecord = {
+    applied: [],
+    written: [],
+    played: [],
+    announced: [],
+    unsavedWork: [],
+  };
+  const kernel = await startTool(record, camera);
+  render(<ScannerView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />);
+  return record;
+}
