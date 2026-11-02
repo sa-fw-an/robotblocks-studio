@@ -2,6 +2,10 @@ import { definePlugin } from '@rbs/plugin-api';
 import legoScannerBlock from './blocks/lego-scanner';
 import { ScannerView } from './tools/scanner-view';
 
+// A window opens at its smallest size, so this fits the buttons and all eight rows of the grid.
+const MIN_WIDTH = 560;
+const MIN_HEIGHT = 540;
+
 export default definePlugin({
   blocks: [legoScannerBlock],
   tools: [
@@ -10,8 +14,8 @@ export default definePlugin({
       title: 'lego-scanner.title',
       icon: 'camera',
       view: ScannerView,
-      minWidth: 520,
-      minHeight: 420,
+      minWidth: MIN_WIDTH,
+      minHeight: MIN_HEIGHT,
     },
   ],
 });
