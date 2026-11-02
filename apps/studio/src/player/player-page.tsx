@@ -3,10 +3,10 @@ import { createRoot } from 'react-dom/client';
 import { connectRun } from '@rbs/app';
 import { baseClock } from '@rbs/engine';
 import { ProjectFileError } from '@rbs/program';
-import { catalog } from '../catalog';
 import { NO_USER_SETTINGS, startBase } from '../start-base';
 import type { Base } from '../start-base';
 import { makeEmbeddedAssets } from './embedded-assets';
+import { playerCatalog } from './player-catalog';
 import { makePageTimer } from './page-timer';
 import { PROJECT_ELEMENT_ID, readPlayerData } from './player-file';
 import type { PlayerData } from './player-file';
@@ -28,7 +28,7 @@ function readPluginNames(projectText: string): string[] {
 
 function startPlayerBase({ projectText, assetFiles }: PlayerData): Promise<Base> {
   return startBase({
-    catalog,
+    catalog: playerCatalog,
     chosen: readPluginNames(projectText),
     presetSettings: {},
     ...NO_USER_SETTINGS,
