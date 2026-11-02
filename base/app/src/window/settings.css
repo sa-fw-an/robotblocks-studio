@@ -68,7 +68,8 @@
   background: var(--rbs-surface-sunken);
 }
 
-.rbs-settings-sections input {
+.rbs-settings-sections input,
+.rbs-list-search {
   width: 100%;
   min-height: var(--rbs-touch);
   box-sizing: border-box;
