@@ -1,0 +1,30 @@
+{
+  "title": "Escáner de Lego",
+  "description": "Convierte una foto de piezas de colores en notas, escúchalas y guárdalas como acción.",
+  "lego-scanner": {
+    "label": "escáner de lego",
+    "help": "Haz clic para abrir el Escáner de Lego. Haz o elige una foto de piezas de colores sobre un fondo liso: cada pieza se convierte en una nota."
+  },
+  "choosePicture": "Elegir una imagen",
+  "takePhoto": "Hacer una foto",
+  "columns": "Columnas",
+  "play": "Tocar",
+  "stop": "Parar",
+  "save": "Guardar como acción",
+  "picture": "La imagen escaneada",
+  "grid": "Notas",
+  "cell": "{pitch}, columna {column}, {state}",
+  "on": "encendida",
+  "off": "apagada",
+  "noteOn": "Nota encendida",
+  "noteOff": "Nota apagada",
+  "noPicture": "Elige una imagen o haz una foto de piezas sobre un fondo liso. También puedes hacer clic en la cuadrícula para añadir notas a mano.",
+  "scanned": "La imagen está escaneada: cada pieza es una nota. Haz clic en una casilla para corregirla.",
+  "notAPicture": "Ese archivo no es una imagen que este navegador pueda leer.",
+  "cameraRefused": "No hay foto: no se permitió la cámara, o no hay cámara.",
+  "saved": "Las notas están guardadas como acción.",
+  "actionName": "piezas",
+  "steps": {
+    "save": "Guardar las notas escaneadas como acción"
+  }
+}

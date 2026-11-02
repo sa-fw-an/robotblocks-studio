@@ -72,6 +72,7 @@ A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count
 - `music.tuning`: lets a tool read each temperament's ratios, and change the custom temperament and its octave (two project settings) with `setSetting` changes in its own edit step. The octave's change is only made when it changes.
 - `music.pitches`: reads a pitch saved in a tool's blocks, like `sol 4`, `fa#` or `Bb`, as semitones above C0 (fixed do), and gives the hertz a tool previews it at (equal temperament, A4 at 440 Hz). Every tool reads pitch names this one way.
 - `music.modes`: lists the modes, by music's names, with the semitones above the tonic of each note, so the Mode wheel loads the same modes `set-key` knows.
+- `music.key`: names the first notes of the project's key and mode (the key and mode settings), going up from the tonic in octave 4, in solfège as a pitch slot saves them, so the Lego Scanner's rows follow the key.
 - `music.tempo`: tells a tool the project's starting tempo (the tempo setting), so its preview plays at the project's tempo.
 
 ## Messages it sends

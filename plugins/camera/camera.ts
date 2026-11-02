@@ -97,6 +97,20 @@ async function ask(devices: CameraDevices, state: CameraState): Promise<boolean>
   }
 }
 
+/** Asks for the camera, takes one still photo and lets the camera go at once. Undefined when refused. */
+export async function takePhoto(devices: CameraDevices): Promise<string | undefined> {
+  const stream = await askForStream(devices);
+  if (stream === undefined) return undefined;
+  try {
+    const input = await devices.watch(stream);
+    const photo = input.snapshot();
+    input.close();
+    return photo;
+  } finally {
+    letGo(stream);
+  }
+}
+
 /** Makes the camera. */
 export function makeCamera(devices: CameraDevices, engine: Pick<EngineApi, 'isRendering'>): Camera {
   const state: CameraState = {

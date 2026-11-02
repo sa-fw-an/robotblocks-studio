@@ -37,6 +37,7 @@ TypeScript in this app's style; tables keep their values unless the file says wh
 | `plugins/export-abc/` | `js/abc.js` |
 | `plugins/export-lilypond/` | `js/lilypond.js` |
 | `plugins/export-midi/general-midi.ts` | `MIDI_INSTRUMENTS` and `DRUM_MIDI_MAP` in `js/utils/musicutils-constants.js` |
+| `plugins/lego-scanner/brick-colors.ts`, `scan-picture.ts` | `_getColorFamily` and `_rgbToHsl` in `js/widgets/legobricks.js` (the colour families by hue, saturation and lightness, and a cell that is not the background colour plays) |
 | `plugins/logic/blocks/number.ts`, `text.ts` | `js/blocks/NumberBlocks.js`, `js/blocks/MediaBlocks.js` |
 | `plugins/media/` | `js/blocks/MediaBlocks.js` |
 | `plugins/meter-tool/` | `js/widgets/meterwidget.js` |

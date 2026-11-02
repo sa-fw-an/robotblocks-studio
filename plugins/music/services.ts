@@ -35,6 +35,12 @@ export type MusicPitchesService = {
   hertzOfSemitones(semitones: number): number;
 };
 
+/** The `music.key` service: the notes of the project's key and mode, so a tool's rows follow the key settings (11 §9). */
+export type MusicKeyService = {
+  /** The first `count` notes of the project's key and mode, going up from its tonic in octave 4, named as a pitch slot saves them, like `{ name: 'fa#', octave: 4 }`. */
+  scaleNotes(count: number): { name: string; octave: number }[];
+};
+
 /** A mode by music's name, like `dorian`, and the semitones above its tonic of each of its notes. */
 export type NamedMode = { name: string; semitones: readonly number[] };
 
