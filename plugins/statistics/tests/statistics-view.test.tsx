@@ -1,0 +1,174 @@
+// @vitest-environment happy-dom
+import { act, cleanup, render, screen, within } from '@testing-library/react';
+import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
+import type {
+  HeadlessRender,
+  PlainValue,
+  Project,
+  ProjectBlock,
+  SentMessage,
+  ToolWindow,
+} from '@rbs/plugin-api';
+import { afterEach, expect, test } from 'vitest';
+import contents from '../main';
+import info from '../plugin';
+import english from '../text/en.json' with { type: 'json' };
+import { StatisticsView } from '../tools/statistics-view';
+
+afterEach(cleanup);
+
+function findEnglish(fullKey: string): string {
+  let found: PlainValue = { statistics: english };
+  for (const part of fullKey.split('.')) {
+    if (!isPlainObject(found)) return fullKey;
+    found = found[part] ?? fullKey;
+  }
+  return typeof found === 'string' ? found : fullKey;
+}
+
+const TOOL_WINDOW: ToolWindow = {
+  openedFrom: undefined,
+  mode: 'floating',
+  saved: undefined,
+  save: () => undefined,
+  setUnsavedWork: () => undefined,
+  close: () => undefined,
+};
+
+function projectOf(blocks: Record<string, ProjectBlock>): Project {
+  const project = { format: 1, id: 'p1', title: '', created: '', modified: '', app: '' };
+  return { ...project, plugins: [], settings: {}, pluginData: {}, assets: [], stacks: [], blocks };
+}
+
+function renderOf(messages: SentMessage[], ending: Partial<HeadlessRender> = {}): HeadlessRender {
+  return { bookings: [], messages, endReason: 'finished', endTime: 2, ...ending };
+}
+
+/** What the fake base holds: the project the tool reads, the render it gets, and what it announced. */
+type FakeBase = { project: Project; render: HeadlessRender; announced: string[] };
+
+async function showStatistics(fake: FakeBase) {
+  const base = makeBaseStandIns();
+  base.findText = findEnglish;
+  base.announce = (words) => {
+    fake.announced.push(words);
+  };
+  base.program = { ...base.program, read: () => fake.project };
+  base.engine = { ...base.engine, renderHeadless: () => Promise.resolve(fake.render) };
+  const tools = { name: 'tools', version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
+  const kernel = await startPlugins({
+    catalog: [
+      { info, load: () => Promise.resolve(contents) },
+      {
+        info: { ...tools, needs: [] },
+        load: () => Promise.resolve({ palettes: [{ name: 'tools', color: 'tools' }] }),
+      },
+    ],
+    chosen: [info.name],
+    base,
+    reportError: (error) => {
+      throw error;
+    },
+  });
+  await act(async () => {
+    render(<StatisticsView api={kernel.apiFor('statistics')} toolWindow={TOOL_WINDOW} />);
+    await Promise.resolve();
+  });
+}
+
+const MELODY = projectOf({
+  s1: { name: 'logic.start' },
+  n1: { name: 'music.note' },
+  p1: { name: 'music.pitch' },
+  x1: { name: 'other.thing' },
+});
+
+const PLAYED: SentMessage[] = [
+  { name: 'music.notePlayed', data: { pitches: ['sol 4'], hz: [392], drums: ['snare drum'] } },
+  { name: 'music.notePlayed', data: { pitches: ['do 5'], hz: [523.25], drums: [] } },
+  {
+    name: 'turtle.moved',
+    data: { kind: 'forward', from: { x: 0, y: 0 }, to: { x: 0, y: 100 }, isPenDown: true },
+  },
+];
+
+function fakeOf(project: Project, render: HeadlessRender): FakeBase {
+  return { project, render, announced: [] };
+}
+
+test('the chart has a bar for each plugin, labelled by its title, most blocks first', async () => {
+  await showStatistics(fakeOf(MELODY, renderOf([])));
+
+  const labels = [...document.querySelectorAll('svg text')].map((text) => text.textContent);
+  expect(labels).toEqual(['Music', '2', 'Logic', '1', 'other', '1']);
+  expect(document.querySelectorAll('svg rect')).toHaveLength(3);
+});
+
+test('screen readers get the same numbers as a table', async () => {
+  await showStatistics(fakeOf(MELODY, renderOf([])));
+
+  const table = screen.getByRole('table', { name: 'Blocks from each plugin' });
+  const rows = within(table)
+    .getAllByRole('row')
+    .map((row) => row.textContent);
+  expect(rows).toEqual(['PluginBlocks', 'Music2', 'Logic1', 'other1']);
+});
+
+test('the numbers say what the run played and drew', async () => {
+  await showStatistics(fakeOf(MELODY, renderOf(PLAYED)));
+
+  const lines = screen.getAllByRole('listitem').map((line) => line.textContent);
+  expect(lines).toEqual([
+    'Notes played: 2',
+    'Lowest note: sol 4',
+    'Highest note: do 5',
+    'Note names used: sol, do',
+    'Drum hits: 1',
+    'Turtles moved: 100 steps',
+    'Turtles drew: 100 steps',
+    'Run length: 2.0 seconds',
+  ]);
+});
+
+test('an empty project and a silent run say there is nothing to count', async () => {
+  await showStatistics(fakeOf(projectOf({}), renderOf([], { endTime: 0 })));
+
+  expect(screen.getByText(/No blocks yet/)).not.toBeNull();
+  expect(document.querySelector('svg')).toBeNull();
+  const lines = screen.getAllByRole('listitem').map((line) => line.textContent);
+  expect(lines).toEqual([
+    'No notes played',
+    'No drum hits',
+    'No turtle moves',
+    'Run length: 0.0 seconds',
+  ]);
+});
+
+test('a run cut at the time limit says only the start is counted', async () => {
+  await showStatistics(fakeOf(MELODY, renderOf(PLAYED, { endReason: 'timeLimit' })));
+
+  expect(screen.getByText(/more than 600 seconds/)).not.toBeNull();
+});
+
+test('a run with an error says some of it may be missing', async () => {
+  await showStatistics(fakeOf(MELODY, renderOf(PLAYED, { endReason: 'error' })));
+
+  expect(screen.getByText(/A block had an error/)).not.toBeNull();
+});
+
+test('Refresh counts the changed project again and says when it is done', async () => {
+  const fake = fakeOf(MELODY, renderOf([]));
+  await showStatistics(fake);
+
+  fake.project = projectOf({ t1: { name: 'turtle.forward' } });
+  fake.render = renderOf(PLAYED);
+  act(() => {
+    screen.getByRole('button', { name: 'Refresh' }).click();
+  });
+  await screen.findByText('Notes played:', { exact: false });
+
+  const labels = [...document.querySelectorAll('svg text')].map((text) => text.textContent);
+  expect(labels).toEqual(['Turtle', '1']);
+  expect(fake.announced).toEqual(['Statistics updated.', 'Statistics updated.']);
+});

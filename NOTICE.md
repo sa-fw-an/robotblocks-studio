@@ -59,6 +59,7 @@ TypeScript in this app's style; tables keep their values unless the file says wh
 | `plugins/score/` | `js/abc.js`, `js/lilypond.js`, `DRUMNAMES` in `js/utils/synthutils.js` |
 | `plugins/sensors/` | `js/blocks/SensorsBlocks.js` |
 | `plugins/sound/` | `js/utils/synthutils.js` (instruments, volume curve, synths, the YIN pitch finder), `js/turtle-singer.js` |
+| `plugins/statistics/` | `js/widgets/statistics.js`, `js/rubrics.js` |
 | `plugins/status/` | `js/widgets/status.js` |
 | `plugins/temperament/` | `js/widgets/temperament.js`, `parseSclFile` in `js/utils/tuningformats.js` |
 | `plugins/tempo-tool/` | `js/widgets/tempo.js` |
