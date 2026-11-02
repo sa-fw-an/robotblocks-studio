@@ -1,0 +1,78 @@
+import type { PlainObject, SentMessage } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import { readNoteStats } from '../note-stats';
+
+// Only the fields of `music.notePlayed` the statistics read.
+function notePlayed(fields: PlainObject): SentMessage {
+  return {
+    name: 'music.notePlayed',
+    data: { pitches: [], drums: [], hz: [], noteValue: '1/4', ...fields },
+  };
+}
+
+const SOL_4 = notePlayed({ pitches: ['sol 4'], hz: [392] });
+const DO_4 = notePlayed({ pitches: ['do 4'], hz: [261.63] });
+const SOL_5_AND_SI_FLAT_4 = notePlayed({ pitches: ['sol 5', 'si♭ 4'], hz: [783.99, 466.16] });
+
+test('the lowest and highest notes are found by how high they sounded, and keep their names', () => {
+  const stats = readNoteStats([SOL_4, DO_4, SOL_5_AND_SI_FLAT_4]);
+
+  expect(stats.lowest).toEqual({ text: 'do 4', hz: 261.63 });
+  expect(stats.highest).toEqual({ text: 'sol 5', hz: 783.99 });
+});
+
+test('a chord counts as one note, and each name shows once, in the order first played', () => {
+  const stats = readNoteStats([SOL_4, DO_4, SOL_5_AND_SI_FLAT_4]);
+
+  expect(stats.noteCount).toBe(3);
+  expect(stats.noteNames).toEqual(['sol', 'do', 'si♭']);
+});
+
+test('a pitch given in hertz counts as a note but has no name', () => {
+  const stats = readNoteStats([notePlayed({ pitches: ['440 Hz'], hz: [440] })]);
+
+  expect(stats.noteCount).toBe(1);
+  expect(stats.noteNames).toEqual([]);
+});
+
+test('each drum in a note is one drum hit, and a drum alone is not a pitched note', () => {
+  const stats = readNoteStats([
+    notePlayed({ drums: ['kick drum', 'hi-hat'] }),
+    notePlayed({ drums: ['snare drum'] }),
+  ]);
+
+  expect(stats.drumHits).toBe(3);
+  expect(stats.noteCount).toBe(0);
+});
+
+test('notes of 1/12 are in triplets and notes of 1/20 in quintuplets', () => {
+  const stats = readNoteStats([
+    notePlayed({ pitches: ['do 4'], hz: [261.63], noteValue: '1/12' }),
+    notePlayed({ drums: ['snare drum'], noteValue: '1/12' }),
+    notePlayed({ pitches: ['re 4'], hz: [293.66], noteValue: '1/20' }),
+    notePlayed({ pitches: ['mi 4'], hz: [329.63], noteValue: '3/8' }),
+  ]);
+
+  expect(stats.tripletCount).toBe(2);
+  expect(stats.quintupletCount).toBe(1);
+});
+
+test('a run with no notes has nothing to show', () => {
+  const stats = readNoteStats([{ name: 'run.started', data: {} }]);
+
+  expect(stats).toEqual({
+    noteCount: 0,
+    lowest: undefined,
+    highest: undefined,
+    noteNames: [],
+    tripletCount: 0,
+    quintupletCount: 0,
+    drumHits: 0,
+  });
+});
+
+test('a silent note inside a tuplet, with no pitch and no drum, is not counted', () => {
+  const stats = readNoteStats([notePlayed({ noteValue: '1/12' })]);
+
+  expect(stats.tripletCount).toBe(0);
+});
