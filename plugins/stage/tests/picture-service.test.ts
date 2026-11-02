@@ -77,6 +77,24 @@ test('background, grid, scroll and sprites end as the last bookings left them', 
   expect(picture.sprites).toEqual([SPRITE]);
 });
 
+test('a sprite wears its costume in the picture after a render, and takes it off again', async () => {
+  const service = await pictureService();
+  const costume = { image: 'blob:cat', size: 60 };
+
+  const dressed = service.pictureAfter([
+    booked('stage.sprite', { id: 'a', sprite: SPRITE }),
+    booked('stage.costume', { id: 'a', costume }),
+  ]);
+  const undressed = service.pictureAfter([
+    booked('stage.sprite', { id: 'a', sprite: SPRITE }),
+    booked('stage.costume', { id: 'a', costume }),
+    booked('stage.costume', { id: 'a', costume: null }),
+  ]);
+
+  expect(dressed.sprites).toEqual([{ ...SPRITE, ...costume }]);
+  expect(undressed.sprites).toEqual([SPRITE]);
+});
+
 test('painting a whole picture paints the backdrop, each drawing, then the sprites on top', () => {
   const context = makeFakeContext();
   const picture = {

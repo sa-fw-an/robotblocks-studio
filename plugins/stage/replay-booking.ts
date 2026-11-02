@@ -6,6 +6,7 @@ import {
   placeSprite,
   removeSprite,
   setBackground,
+  setCostume,
   setGrid,
   setMiddle,
 } from './stage-picture';
@@ -17,14 +18,6 @@ export function replayBooking(picture: StagePicture, booking: Booking): void {
   switch (booking.name) {
     case 'stage.drawing':
       addDrawing(picture, booking.data as StageBookings['stage.drawing']);
-      return;
-    case 'stage.sprite': {
-      const { id, sprite } = booking.data as StageBookings['stage.sprite'];
-      placeSprite(picture, id, sprite);
-      return;
-    }
-    case 'stage.spriteHidden':
-      removeSprite(picture, (booking.data as StageBookings['stage.spriteHidden']).id);
       return;
     case 'stage.background':
       setBackground(picture, booking.data as StageBookings['stage.background']);
@@ -40,5 +33,25 @@ export function replayBooking(picture: StagePicture, booking: Booking): void {
       setMiddle(picture, { x: picture.middle.x + by.x, y: picture.middle.y + by.y });
       return;
     }
+    default:
+      replaySpriteBooking(picture, booking);
+  }
+}
+
+function replaySpriteBooking(picture: StagePicture, booking: Booking): void {
+  switch (booking.name) {
+    case 'stage.sprite': {
+      const { id, sprite } = booking.data as StageBookings['stage.sprite'];
+      placeSprite(picture, id, sprite);
+      return;
+    }
+    case 'stage.costume': {
+      const { id, costume } = booking.data as StageBookings['stage.costume'];
+      setCostume(picture, id, costume ?? undefined);
+      return;
+    }
+    case 'stage.spriteHidden':
+      removeSprite(picture, (booking.data as StageBookings['stage.spriteHidden']).id);
+      return;
   }
 }
