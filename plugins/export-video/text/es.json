@@ -1,0 +1,6 @@
+{
+  "title": "Exportar vídeo",
+  "description": "Guarda un vídeo del escenario como un archivo MP4, con el sonido, tal como lo muestra Reproducir, hecho más rápido de lo que dura.",
+  "label": "Vídeo del escenario (MP4)",
+  "cannotEncode": "Este navegador no puede hacer vídeos."
+}
