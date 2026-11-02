@@ -1,0 +1,60 @@
+/* The Statistics tool. Colours come only from the theme's CSS variables (09 §8). */
+
+.statistics h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.statistics p {
+  margin: 0;
+}
+
+.statistics-chart {
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+  font-size: 12px;
+  fill: var(--ui-text);
+}
+
+.statistics-bar {
+  fill: var(--ui-accent);
+}
+
+/* Right to left, the bars grow from the right: the chart is mirrored, then each text is turned back to read. */
+[dir='rtl'] .statistics-chart {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .statistics-chart text {
+  transform: scaleX(-1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.statistics-numbers {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.statistics-numbers strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.statistics-warning {
+  color: var(--ui-warning);
+}
+
+/* Read by screen readers, but not shown: the chart already shows these numbers. */
+.statistics-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
