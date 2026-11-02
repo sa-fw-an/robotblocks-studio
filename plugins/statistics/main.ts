@@ -2,6 +2,10 @@ import { definePlugin } from '@rbs/plugin-api';
 import statisticsBlock from './blocks/statistics';
 import { StatisticsView } from './tools/statistics-view';
 
+// A window opens at its smallest size, so this fits both parts for a small project without scrolling.
+const MIN_WIDTH = 360;
+const MIN_HEIGHT = 380;
+
 export default definePlugin({
   blocks: [statisticsBlock],
   tools: [
@@ -10,8 +14,8 @@ export default definePlugin({
       title: 'statistics.title',
       icon: 'rising',
       view: StatisticsView,
-      minWidth: 320,
-      minHeight: 240,
+      minWidth: MIN_WIDTH,
+      minHeight: MIN_HEIGHT,
     },
   ],
 });
