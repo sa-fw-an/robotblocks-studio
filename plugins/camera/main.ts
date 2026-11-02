@@ -3,9 +3,10 @@ import type { PluginApi } from '@rbs/plugin-api';
 import cameraBlock from './blocks/camera';
 import videoBlock from './blocks/video';
 import stopCameraBlock from './blocks/stop-camera';
-import { browserCameraDevices, makeCamera } from './camera';
+import { browserCameraDevices, makeCamera, takePhoto } from './camera';
 import type { Camera, CameraDevices } from './camera';
 import colors from './colors';
+import type { CameraPhotoService } from './services';
 
 const CAMERA_BLOCKS = new Set(['camera.camera', 'camera.video']);
 
@@ -26,6 +27,9 @@ export function makeCameraPlugin(devices: CameraDevices) {
       const camera = makeCamera(devices, api.engine);
       startedCamera = camera;
       api.services.provide('camera', camera);
+      // A tool's photo is its own short stream, so it never opens or closes the one Play uses.
+      const photo: CameraPhotoService = { takePhoto: () => takePhoto(devices) };
+      api.services.provide('camera.photo', photo);
       // A run that ends by itself never calls `stopped`, so the camera is let go here too.
       api.messages.on('run.finished', () => {
         camera.close();

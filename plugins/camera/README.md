@@ -26,6 +26,7 @@ Blocks that take pictures from the camera, for the media plugin's `show` and ava
 ## Services it gives
 
 - `camera`, for its own blocks: open, snapshot and close.
+- `camera.photo`, for tools like the Lego Scanner: `takePhoto` asks for the camera on the tool's click, takes one still photo and lets the camera go at once. It uses its own short stream, so it never opens or closes the camera Play uses. Turning the camera plugin off removes it, so a tool shows no camera button. Type in `services.ts`.
 
 ## Messages it sends
 
