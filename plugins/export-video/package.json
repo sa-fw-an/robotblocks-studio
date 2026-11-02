@@ -1,0 +1,16 @@
+{
+  "name": "@rbs/plugin-export-video",
+  "license": "AGPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rbs/plugin-api": "workspace:*",
+    "mediabunny": "1.61.6"
+  },
+  "devDependencies": {
+    "@rbs/kernel": "workspace:*"
+  }
+}
