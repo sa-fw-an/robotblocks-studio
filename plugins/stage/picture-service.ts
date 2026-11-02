@@ -5,57 +5,17 @@ import { paintDrawing } from './paint-drawing';
 import type { StageFrame } from './paint-drawing';
 import { paintSpritesOnTop } from './paint-sprites';
 import type { FindImage } from './paint-sprites';
-import type { StageBookings, StageEndPicture, StagePictureService } from './services';
+import type { StageEndPicture, StagePictureService } from './services';
+import { replayBooking } from './replay-booking';
 import { readDefaultBackground } from './settings';
 import { loadImages } from './sprite-images';
-import {
-  addDrawing,
-  dressedSprites,
-  GRID_KINDS,
-  makePicture,
-  placeSprite,
-  removeSprite,
-  setBackground,
-  setGrid,
-  setMiddle,
-} from './stage-picture';
-import type { StagePicture } from './stage-picture';
-
-// Each booking's data is exactly what the stage recorded under its name (stage-booking.ts), so it is read back as that type.
-function replay(picture: StagePicture, booking: Booking): void {
-  switch (booking.name) {
-    case 'stage.drawing':
-      addDrawing(picture, booking.data as StageBookings['stage.drawing']);
-      return;
-    case 'stage.sprite': {
-      const { id, sprite } = booking.data as StageBookings['stage.sprite'];
-      placeSprite(picture, id, sprite);
-      return;
-    }
-    case 'stage.spriteHidden':
-      removeSprite(picture, (booking.data as StageBookings['stage.spriteHidden']).id);
-      return;
-    case 'stage.background':
-      setBackground(picture, booking.data as StageBookings['stage.background']);
-      return;
-    case 'stage.grid':
-      setGrid(picture, GRID_KINDS.find((kind) => kind === booking.data) ?? 'none');
-      return;
-    case 'stage.rowGrid':
-      setGrid(picture, booking.data as StageBookings['stage.rowGrid']);
-      return;
-    case 'stage.scroll': {
-      const by = booking.data as StageBookings['stage.scroll'];
-      setMiddle(picture, { x: picture.middle.x + by.x, y: picture.middle.y + by.y });
-      return;
-    }
-  }
-}
+import { startFilm } from './stage-film';
+import { dressedSprites, makePicture } from './stage-picture';
 
 /** What the stage shows after these bookings, starting from a fresh, empty stage. */
 function pictureAfter(api: PluginApi, bookings: readonly Booking[]): StageEndPicture {
   const picture = makePicture();
-  for (const booking of bookings) replay(picture, booking);
+  for (const booking of bookings) replayBooking(picture, booking);
   return {
     background: picture.background ?? readDefaultBackground(api),
     grid: picture.grid,
@@ -86,5 +46,6 @@ export function makePictureService(api: PluginApi): StagePictureService {
       const findImage = await loadImages(picture.sprites.map((sprite) => sprite.image));
       paintEndPicture({ context, width, height, middle: picture.middle }, picture, findImage);
     },
+    startFilm: (bookings, canvas) => startFilm(api, bookings, canvas),
   };
 }

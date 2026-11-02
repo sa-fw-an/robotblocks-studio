@@ -39,6 +39,9 @@ test('the PNG is the stage painted by the stage service, 1200 by 900 pixels', as
       painted.push({ bookings, canvas });
       return Promise.resolve();
     },
+    startFilm: () => {
+      throw new Error('not used');
+    },
   };
 
   const file = await paintPng(stage, BOOKINGS);
