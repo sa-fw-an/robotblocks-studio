@@ -1,5 +1,5 @@
-import type { BlockId, Project } from '@rbs/plugin-api';
-import type { LivePass, LiveThread } from './live-score';
+import type { BlockId } from '@rbs/plugin-api';
+import type { LiveLoopEnd, LivePass, LiveThread } from './live-score';
 import { timeX } from './timeline';
 import { planTurtleClef } from './turtle-clef-plan';
 
@@ -13,90 +13,71 @@ export type LoopBracket = {
   level: number;
 };
 
-/** A note or a move that played: its place in the thread's notes or moves, where it is drawn, and the blocks whose mouth its block is in. */
-type Played = {
-  kind: 'note' | 'move';
-  index: number;
-  left: number;
-  right: number;
-  mouths: BlockId[];
-};
+/** A note or a move that played: its place in the thread's notes or moves, and where it is drawn. */
+type Played = { kind: 'note' | 'move'; index: number; left: number; right: number };
 
-/** One run of a loop block: its passes in a row, from pass 1. */
-type LoopRun = { loop: BlockId; passes: LivePass[] };
+/** One run of a loop block: its passes in a row, from pass 1, and its end once the loop finished. */
+type LoopRun = { loop: BlockId; passes: LivePass[]; end?: LiveLoopEnd };
 
-/** A loop run that played notes or moves inside its loop, with those notes and moves. */
+/** A loop run that played notes or moves, with those notes and moves. */
 type FoundRun = { run: LoopRun; inRun: Played[] };
 
-type Parents = Map<BlockId, { parent: BlockId; isInMouth: boolean }>;
-
-// The project keeps only downward links (05 §3.1), so each block's parent is found from them.
-function findParents(project: Project): Parents {
-  const parents: Parents = new Map();
-  for (const [id, block] of Object.entries(project.blocks)) {
-    if (block.next !== undefined) parents.set(block.next, { parent: id, isInMouth: false });
-    for (const child of Object.values(block.inside ?? {})) {
-      parents.set(child, { parent: id, isInMouth: true });
-    }
-  }
-  return parents;
-}
-
-// Walking up from a block through the project: the blocks whose mouth it is in, innermost first.
-function mouthsAround(parents: Parents, block: BlockId): BlockId[] {
-  const mouths: BlockId[] = [];
-  for (let found = parents.get(block); found !== undefined; found = parents.get(found.parent)) {
-    if (found.isInMouth) mouths.push(found.parent);
-  }
-  return mouths;
-}
+/** Where the thread was when a pass began or a loop ended: how many notes and moves it had played. */
+type Mark = { notesBefore: number; movesBefore: number };
 
 // Notes sit at their run time; moves where the turtle clef draws them, grace moves apart.
-function playedIn(thread: LiveThread, parents: Parents): Played[] {
+function playedIn(thread: LiveThread): Played[] {
   const notes = thread.notes.map((note, index) => ({
     kind: 'note' as const,
     index,
     left: timeX(note.start),
     right: timeX(note.start + note.length),
-    mouths: mouthsAround(parents, note.block),
   }));
-  const moves = planTurtleClef(thread.moves).map(({ move, x }, index) => ({
+  const moves = planTurtleClef(thread.moves).map(({ x }, index) => ({
     kind: 'move' as const,
     index,
     left: x,
     right: x,
-    mouths: mouthsAround(parents, move.block),
   }));
   return [...notes, ...moves];
 }
 
-// A pass counting on from the last one of a run of its loop carries that run on; pass 1 starts a new run.
-function findRuns(passes: readonly LivePass[]): LoopRun[] {
+// An end closes the newest open run of its loop, since an action calling itself nests runs.
+function closeRuns(runs: readonly LoopRun[], ends: readonly LiveLoopEnd[], passesBefore: number) {
+  for (const end of ends.filter((each) => each.passesBefore === passesBefore)) {
+    const run = runs.findLast((each) => each.loop === end.loop && each.end === undefined);
+    if (run !== undefined) run.end = end;
+  }
+}
+
+// A pass counting on from the last one of an open run of its loop carries that run on; pass 1 starts a new run.
+function findRuns(thread: LiveThread): LoopRun[] {
   const runs: LoopRun[] = [];
-  for (const pass of passes) {
+  thread.passes.forEach((pass, index) => {
+    closeRuns(runs, thread.loopEnds, index);
     const run = runs.findLast(
-      (each) => each.loop === pass.loop && each.passes.length === pass.pass - 1,
+      (each) =>
+        each.loop === pass.loop && each.end === undefined && each.passes.length === pass.pass - 1,
     );
     if (run === undefined) runs.push({ loop: pass.loop, passes: [pass] });
     else run.passes.push(pass);
-  }
+  });
+  closeRuns(runs, thread.loopEnds, thread.passes.length);
   return runs;
 }
 
-function isAfter(played: Played, pass: LivePass): boolean {
-  return played.index >= (played.kind === 'note' ? pass.notesBefore : pass.movesBefore);
+function isAfter(played: Played, mark: Mark): boolean {
+  return played.index >= (played.kind === 'note' ? mark.notesBefore : mark.movesBefore);
 }
 
-// The notes and moves inside a run: after its first pass, before the loop's next run, and inside the loop in the project.
-function findInRun(played: readonly Played[], run: LoopRun, next: LoopRun | undefined): Played[] {
+// A thread plays one thing after another, so everything from a run's first pass to its end played
+// inside the loop, notes from an action called there too. A run not ended yet is still playing.
+function findInRun(played: readonly Played[], run: LoopRun): Played[] {
   const [first] = run.passes;
-  const nextFirst = next?.passes[0];
+  const { end } = run;
+  if (first === undefined) return [];
   return played.filter(
-    (item) =>
-      first !== undefined &&
-      isAfter(item, first) &&
-      (nextFirst === undefined || !isAfter(item, nextFirst)) &&
-      item.mouths.includes(run.loop),
+    (item) => isAfter(item, first) && (end === undefined || !isAfter(item, end)),
   );
 }
 
@@ -125,13 +106,11 @@ function levelsOf(found: readonly FoundRun[]): number[] {
   return levels;
 }
 
-/** The loop brackets of one thread: one per run of a loop block that sent passes, over the notes and moves inside that loop, nested loops stacked (11 §6.4). */
-export function findLoopBrackets(project: Project, thread: LiveThread): LoopBracket[] {
-  const played = playedIn(thread, findParents(project));
-  const runs = findRuns(thread.passes);
-  const found = runs.flatMap((run, index) => {
-    const next = runs.slice(index + 1).find((later) => later.loop === run.loop);
-    const inRun = findInRun(played, run, next);
+/** The loop brackets of one thread: one per run of a loop block that sent passes, over the notes and moves played from its first pass to its end, nested loops stacked (11 §6.4). */
+export function findLoopBrackets(thread: LiveThread): LoopBracket[] {
+  const played = playedIn(thread);
+  const found = findRuns(thread).flatMap((run) => {
+    const inRun = findInRun(played, run);
     return inRun.length === 0 ? [] : [{ run, inRun }];
   });
   const levels = levelsOf(found);

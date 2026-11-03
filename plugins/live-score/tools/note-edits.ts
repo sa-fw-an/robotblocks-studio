@@ -4,6 +4,8 @@ import type { RollSpot } from '../add-note';
 import { editDrum } from '../edit-drum';
 import { stepNoteLength, stretchNoteLength } from '../edit-length';
 import { editPitch } from '../edit-pitch';
+import { toggleTie } from '../edit-tie';
+import { toggleTuplet } from '../edit-tuplet';
 import { countPlays } from '../live-score';
 import { ROW_PIXELS } from '../piano-roll-plan';
 import type { ScoreKeeper } from '../score-keeper';
@@ -55,6 +57,24 @@ function rollSpotOfNote(note: Element): RollSpot | undefined {
   return { thread: Number(roll.getAttribute('data-roll-thread')), key: Number(key), time };
 }
 
+// A digit key makes a tuplet of that many notes, from 2 to 9.
+const TUPLET_COUNTS: Record<string, number> = { 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9 };
+
+// T ties a picked note to the next one, or unties it; a digit makes a tuplet from it, or unmakes it.
+function holderEdit(
+  api: PluginApi,
+  keeper: ScoreKeeper,
+  note: Element,
+  key: string,
+): string | undefined {
+  const noteBlock = note.getAttribute('data-note');
+  if (noteBlock === null) return undefined;
+  const at = Number(note.getAttribute('data-start'));
+  if (key === 't') return toggleTie(api, keeper, noteBlock, at);
+  const count = TUPLET_COUNTS[key];
+  return count === undefined ? undefined : toggleTuplet(api, keeper, { noteBlock, at }, count);
+}
+
 /** What a key, like `ArrowUp` or `Shift+ArrowLeft`, changes on a picked note, as the words to show; undefined when it changes nothing there. */
 export function keyEdit(
   api: PluginApi,
@@ -64,6 +84,8 @@ export function keyEdit(
 ): string | undefined {
   const spot = key === 'Insert' ? rollSpotOfNote(note) : undefined;
   if (spot !== undefined) return addNote(api, keeper, spot);
+  const held = holderEdit(api, keeper, note, key);
+  if (held !== undefined) return held;
   const noteBlock = note.getAttribute('data-note');
   const direction = LENGTH_KEYS[key];
   if (direction !== undefined && noteBlock !== null) {

@@ -1,6 +1,16 @@
 import { defineBlock } from '@rbs/plugin-api';
-import { sendPassStarted } from '../pass-started';
+import type { BlockCtx, MayPause, Signal } from '@rbs/plugin-api';
+import { runLoop, sendPassStarted } from '../pass-started';
 import { BREAK } from '../signals';
+
+function* runPasses(ctx: BlockCtx, times: number): MayPause<Signal | undefined> {
+  for (let pass = 1; pass <= times; pass++) {
+    sendPassStarted(ctx, pass);
+    const signal = yield* ctx.runMouth('do');
+    if (signal === BREAK) return;
+    if (signal !== undefined) return signal;
+  }
+}
 
 export default defineBlock({
   name: 'repeat',
@@ -22,11 +32,6 @@ export default defineBlock({
   },
   mouths: ['do'],
   *run(ctx, { times }) {
-    for (let pass = 1; pass <= times; pass++) {
-      sendPassStarted(ctx, pass);
-      const signal = yield* ctx.runMouth('do');
-      if (signal === BREAK) return;
-      if (signal !== undefined) return signal;
-    }
+    return yield* runLoop(ctx, runPasses(ctx, times));
   },
 });

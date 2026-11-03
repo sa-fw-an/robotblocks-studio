@@ -1,0 +1,77 @@
+// @vitest-environment happy-dom
+import { cleanup, render } from '@testing-library/react';
+import { makeFraction } from '@rbs/plugin-api';
+import { afterEach, expect, test } from 'vitest';
+import type { ScoreChange, ScoreKey, ScorePart, WrittenNote } from '../../score/services';
+import { barStarts } from '../bars';
+import { changeRoom } from '../change-room';
+import { timeX } from '../timeline';
+import { WrittenStaff } from '../tools/written-staff';
+import { planWrittenStaff } from '../written-staff-plan';
+
+afterEach(cleanup);
+
+const C_MAJOR: ScoreKey = { tonic: { step: 'C', alter: 0 }, mode: 'major', fifths: 0 };
+const D_MAJOR: ScoreKey = { tonic: { step: 'D', alter: 0 }, mode: 'major', fifths: 2 };
+const FOUR_FOUR = { beatsPerBar: 4, beatValue: makeFraction(1, 4) };
+const THREE_FOUR = { beatsPerBar: 3, beatValue: makeFraction(1, 4) };
+const LABELS = { words: (key: string) => key, threadName: '' };
+// The gap an accidental leaves before its head, as the heads draw it.
+const ACCIDENTAL_GAP = 11;
+
+// A whole note of G4 sounding from `at` for 2 seconds.
+function wholeNote(at: number, change?: ScoreChange): WrittenNote {
+  const value = makeFraction(1, 1);
+  const pitches = [{ step: 'G', alter: 0, octave: 4 }];
+  const source = { at, seconds: 2, block: 'n1', pitchBlocks: ['p1'], drumBlocks: [] };
+  const note = { pitches, drums: [], value, dots: 0, length: value, isTiedToNext: false, source };
+  return change === undefined ? note : { ...note, change };
+}
+
+// Draws a staff the way a thread draws it: its bar lines leave the room each change takes.
+function drawStaff(part: ScorePart) {
+  const plan = planWrittenStaff(part, 'pitch', 90);
+  const barNotes = plan.notes.map((note, index) => {
+    return { start: note.at, bar: note.bar, room: changeRoom(plan.notes, index, true) };
+  });
+  const barLines = barStarts(barNotes);
+  render(
+    <WrittenStaff plan={plan} barLines={barLines} width={600} labels={LABELS} hasTempo={false} />,
+  );
+}
+
+function rightmost(selector: string): number {
+  const xs = [...document.querySelectorAll(selector)].map((found) =>
+    Number(found.getAttribute('x')),
+  );
+  return Math.max(...xs);
+}
+
+test("a key and meter change at a bar line sit after the line and end before the bar's first note", () => {
+  const change = { key: D_MAJOR, meter: THREE_FOUR };
+  const measures = [{ notes: [wholeNote(0)] }, { notes: [wholeNote(2, change)] }];
+
+  drawStaff({ name: '', clef: 'treble', key: C_MAJOR, meter: FOUR_FOUR, measures });
+
+  const barLine = Number(document.querySelector('.live-score-bar line')?.getAttribute('x1'));
+  const firstSign = Math.min(
+    ...[...document.querySelectorAll('.live-score-sign')]
+      .filter((sign) => sign.textContent !== '')
+      .map((sign) => Number(sign.getAttribute('x'))),
+  );
+  expect(firstSign).toBeGreaterThan(barLine);
+  expect(rightmost('.live-score-time')).toBeLessThan(timeX(2) - ACCIDENTAL_GAP);
+});
+
+test('on a grand staff the key signs of both staves line up, one above the other', () => {
+  const low = { ...wholeNote(2), pitches: [{ step: 'C', alter: 0, octave: 3 }] };
+  const measures = [{ notes: [wholeNote(0)] }, { notes: [low] }];
+
+  drawStaff({ name: '', clef: 'treble', key: D_MAJOR, meter: FOUR_FOUR, measures });
+
+  const xs = [...document.querySelectorAll('.live-score-sign')]
+    .filter((sign) => sign.textContent === '♯')
+    .map((sign) => sign.getAttribute('x'));
+  expect(xs).toHaveLength(4);
+  expect(new Set(xs).size).toBe(2);
+});

@@ -18,12 +18,12 @@ import { cantEditWords, changedWords, readSlot, slotsStep } from './slot-edits';
 type ChooseValue = (current: Fraction) => Fraction | undefined;
 
 // A note value slot is a fraction slot: a whole value is saved as a number, any other as text like `1/4` (05 §3.1).
-function readSavedValue(value: PlainValue): Fraction | undefined {
+export function readSavedValue(value: PlainValue): Fraction | undefined {
   if (typeof value === 'number' && Number.isFinite(value)) return fractionFromNumber(value);
   return typeof value === 'string' ? readFraction(value) : undefined;
 }
 
-function savedValue(value: Fraction): PlainValue {
+export function savedValue(value: Fraction): PlainValue {
   return value.bottom === 1 ? value.top : fractionToText(value);
 }
 

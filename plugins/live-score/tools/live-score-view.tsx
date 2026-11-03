@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import './live-score.css';
 import './live-score-toolbar.css';
+import { NoteActions } from './note-actions';
+import type { PickedNote } from './note-actions';
 import { ScoreArea } from './score-area';
 import { useLiveScore } from './use-live-score';
 import { usePlayhead } from './use-playhead';
@@ -13,10 +15,12 @@ type ToolbarProps = {
   playhead: Playhead;
   isPianoRoll: boolean;
   setIsPianoRoll: (isPianoRoll: boolean) => void;
+  // The picked note's buttons, which show only while a note is picked.
+  noteActions: ReactNode;
 };
 
 // Staff and Piano roll are two halves of one switch; the pressed half is the view shown.
-function Toolbar({ api, playhead, isPianoRoll, setIsPianoRoll }: ToolbarProps) {
+function Toolbar({ api, playhead, isPianoRoll, setIsPianoRoll, noteActions }: ToolbarProps) {
   return (
     <div role="toolbar" aria-label={api.text.find('title')} className="rbs-tool-row">
       <div role="group" aria-label={api.text.find('view')} className="live-score-switch">
@@ -47,6 +51,7 @@ function Toolbar({ api, playhead, isPianoRoll, setIsPianoRoll }: ToolbarProps) {
       >
         {api.text.find('follow')}
       </button>
+      {noteActions}
     </div>
   );
 }
@@ -58,6 +63,7 @@ export function LiveScoreView({ api }: ToolProps): ReactNode {
   const [isPianoRoll, setIsPianoRoll] = useState(false);
   // What the last edit did, or why it couldn't; a status line, so screen readers say it politely.
   const [status, setStatus] = useState('');
+  const [picked, setPicked] = useState<PickedNote | null>(null);
   const isEmpty = liveScore.score.threads.every(
     (thread) => thread.notes.length + thread.moves.length === 0,
   );
@@ -68,6 +74,7 @@ export function LiveScoreView({ api }: ToolProps): ReactNode {
         playhead={playhead}
         isPianoRoll={isPianoRoll}
         setIsPianoRoll={setIsPianoRoll}
+        noteActions={picked && <NoteActions api={api} picked={picked} say={setStatus} />}
       />
       {isEmpty && <p className="live-score-empty">{api.text.find('empty')}</p>}
       <ScoreArea
@@ -76,6 +83,7 @@ export function LiveScoreView({ api }: ToolProps): ReactNode {
         isPianoRoll={isPianoRoll}
         liveScore={liveScore}
         say={setStatus}
+        onPick={setPicked}
       />
       <p role="status" className="live-score-status">
         {status}

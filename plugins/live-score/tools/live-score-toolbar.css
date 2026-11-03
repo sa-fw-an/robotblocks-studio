@@ -43,3 +43,14 @@
     color: var(--ui-text);
   }
 }
+
+/* The picked note's buttons sit at the end of the toolbar; each count is a square touch target. */
+.live-score .live-score-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.live-score button.live-score-count {
+  min-width: var(--rbs-touch);
+}
