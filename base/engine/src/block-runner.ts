@@ -1,4 +1,4 @@
-import { isList } from '@rbs/plugin-api';
+import { isList, START_MOUTH } from '@rbs/plugin-api';
 import type {
   AnySlotValues,
   BlockCtx,
@@ -254,7 +254,7 @@ function* runBlocksBackward(
 function firstBlockOfStack(state: EngineState, top: BlockId): BlockId | undefined {
   const topBlock = readBlock(state, top);
   const isStart = state.blocks.get(topBlock.name)?.definition.shape === 'start';
-  return isStart ? topBlock.inside?.do : top;
+  return isStart ? topBlock.inside?.[START_MOUTH] : top;
 }
 
 // Inside a backward mouth a called stack runs last block first too.
