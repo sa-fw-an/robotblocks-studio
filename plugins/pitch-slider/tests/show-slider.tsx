@@ -58,6 +58,12 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
       record.written.push([...blocks]);
       return { label, source: 'tool', changes: [], focus: [] };
     },
+    addStacksStep: (_project, _stacks, label) => ({
+      label,
+      source: 'tool',
+      changes: [],
+      focus: [],
+    }),
     addActionStep: (_project, word, blocks, label) => {
       record.written.push([
         { name: 'logic.action', slots: { name: word }, inside: { do: [...blocks] } },
