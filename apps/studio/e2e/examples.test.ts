@@ -45,12 +45,14 @@ test.describe('on a phone', () => {
 });
 
 // Merging Frere Jacques into itself makes every action name clash, so the merged actions are renamed.
+// The merge adds the same blocks again, collapsed ones too, so the workspace shows exactly twice as many.
 test('Merge adds an example whose action names clash; Play runs with no error, and one Undo takes it back', async ({
   page,
 }) => {
   await recordSoundAndDrawing(page);
   await openApp(page);
   await openExample(page, 'Frere Jacques');
+  await expect(workspaceBlocks(page)).not.toHaveCount(0);
   const blocksBefore = await workspaceBlocks(page).count();
 
   await chooseProjectAction(page, 'Examples…');
@@ -63,7 +65,7 @@ test('Merge adds an example whose action names clash; Play runs with no error, a
 
   await expectDialogsClosed(page);
   await expect(page.locator('.rbs-title-name')).toHaveText('Frere Jacques');
-  await expect.poll(() => workspaceBlocks(page).count()).toBeGreaterThan(blocksBefore);
+  await expect(workspaceBlocks(page)).toHaveCount(blocksBefore * 2);
   await page.getByRole('button', { name: 'Play', exact: true }).click();
   await expect.poll(async () => (await readRecording(page)).noteStarts.length).toBeGreaterThan(0);
   await expect(page.locator('#rbs-workspace .is-failed')).toHaveCount(0);
