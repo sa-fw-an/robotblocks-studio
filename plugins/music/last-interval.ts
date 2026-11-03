@@ -1,11 +1,9 @@
 import type { BlockCtx } from '@rbs/plugin-api';
 import { pitchFromSemitone, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
-import { isSolfege, LETTERS, readPitchName, SOLFEGE } from './pitch-names';
+import { isSolfege, LETTERS, NOTES_PER_OCTAVE, readPitchName, SOLFEGE } from './pitch-names';
 import type { PitchValue } from './pitch-names';
 import { playedNotesMemory, tuningForBlock } from './pitch-for-blocks';
-
-const NOTES_PER_OCTAVE = 7;
 
 // A letter, or fixed solfège, names its own step; movable solfège is spelled as a letter by the key first.
 function letterSteps(pitch: PitchValue, tuning: Tuning): number {

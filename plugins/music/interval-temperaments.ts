@@ -1,5 +1,6 @@
 import { fifthsAboveC } from './key-spelling';
 import { readPitchName } from './pitch-names';
+import { FIFTH_SEMITONES, OCTAVE_RATIO, SEMITONES_PER_OCTAVE } from './scales';
 
 // The tunings that are not equal, with intervals keyed in short names like P5 for "perfect 5".
 // The ratios follow each tuning's definition.
@@ -11,9 +12,6 @@ export type IntervalTemperament = {
   intervals: Readonly<Record<string, number>>;
 };
 
-const SEMITONES_PER_OCTAVE = 12;
-const FIFTH_SEMITONES = 7;
-const OCTAVE_RATIO = 2;
 const PURE_FIFTH = 3 / 2;
 // Four pure fifths overshoot a pure major third (5/4, two octaves down) by this much.
 const SYNTONIC_COMMA = 81 / 80;
