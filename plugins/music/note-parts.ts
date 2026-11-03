@@ -23,6 +23,8 @@ export function arpeggioParts(thread: MusicThreadMemory, built: NoteBeingBuilt):
     return {
       ...built,
       pitches: [...built.pitches, ...(part?.pitches ?? [])],
+      // Inside `set-drum` a part's pitches play as drums, so its drums come along too.
+      drums: [...built.drums, ...(part?.drums ?? [])],
       neighbours: [...built.neighbours, ...(part?.neighbours ?? [])],
       arpeggio: [],
     };
