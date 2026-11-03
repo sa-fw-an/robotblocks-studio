@@ -11,12 +11,9 @@ import {
   workspaceBlocks,
   chooseProjectAction,
   paletteBlock,
+  politeWords,
   withoutFilePickers,
 } from './app-page';
-
-function politeWords(page: Page): Promise<string> {
-  return page.getByRole('status').first().innerText();
-}
 
 // Goes to a palette's first block with the keyboard, picks it up with Enter and drops it on the first spot offered.
 async function addFirstBlockWithKeyboard(page: Page, palette: string): Promise<void> {

@@ -34,6 +34,28 @@ export async function chooseProjectAction(page: Page, name: string): Promise<voi
   await page.getByRole('dialog', { name: 'Settings' }).getByRole('button', { name }).click();
 }
 
+/** Turns plugins on in Plugins and presets, saying Yes when one needs another (03 §11.1). One already on stays on. */
+export async function turnOnPlugins(page: Page, titles: readonly string[]): Promise<void> {
+  await chooseProjectAction(page, 'Plugins and presets…');
+  const screen = page.getByRole('dialog', { name: 'Plugins and presets' });
+  for (const title of titles) {
+    const pluginSwitch = screen.getByRole('switch', { name: title, exact: true });
+    if (await pluginSwitch.isChecked()) continue;
+    await pluginSwitch.click();
+    const question = page.getByRole('alertdialog');
+    if ((await question.count()) > 0)
+      await question.getByRole('button', { name: 'Turn on' }).click();
+    await expect(pluginSwitch).toBeChecked();
+  }
+  await screen.getByRole('button', { name: 'Close plugins and presets' }).click();
+  await expect(screen).toHaveCount(0);
+}
+
+/** What the polite live region says now, as a screen reader would read it. */
+export function politeWords(page: Page): Promise<string> {
+  return page.getByRole('status').first().innerText();
+}
+
 /** Chooses a language in Settings, as a user would. The new words show once their file has arrived (10 §3.2). */
 export async function chooseLanguage(page: Page, language: string): Promise<void> {
   await page.getByRole('button', { name: 'Settings' }).click();
