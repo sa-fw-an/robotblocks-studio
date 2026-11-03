@@ -17,9 +17,8 @@ find the loop block round a note.
   sends `run.started`, so the score empties at whichever comes first after `run.finished` or
   `run.stopped`. Stop leaves it on screen until the next Play. A headless render, like an
   export, never reaches the score.
-- Each thread is named by its Start block, or "turtle 2" when that has no name. Thread ids count
-  from 1 in the order of the `run.threadStarted` messages.
-- The window draws again at most once a screen frame, and only after a change.
+- Each thread is named by its Start block, or "turtle 2" without one; ids count from 1 in the
+  order of `run.threadStarted`. The window draws at most once a screen frame, after a change.
 - Everything sits at the run time it happened: x is seconds × 100 pixels, so the rows line up
   by themselves. Time flows left to right in every language, as sheet music is written.
 - **Pitch and drum staves** follow the `score` service's `writeHeard` (the exporters' rules):
@@ -100,11 +99,12 @@ find the loop block round a note.
   links). Nested loops stack, the outer one higher. A bracket is a button in the keyboard order:
   a click or Enter shows its loop block.
 - **Bar lines** come from the written bars: one before the first note or rest of each bar. Every
-  bar, the first too, has its number: a button in the keyboard order, its tooltip "Play bar 3".
-  A new meter starts a new bar at the thread's next note. A **pickup** (the stack's first
-  `music.pickup`, read from the project through the score's `pickupOf` as the thread starts) is a
-  short first bar, bar 0, with no number, as sheet music writes it; bar 1 starts at its end, as
-  music counts it. A pickup as long as a bar is no pickup.
+  bar has its number: a button in the keyboard order, its tooltip "Play bar 3". A new meter
+  starts a new bar at the thread's next note. A key or meter change at a bar line sits just after
+  it, and the line moves left to make room, so the change never touches the bar's first note
+  (every staff of a thread leaves the pitch staff's room). A grand staff writes its key on both
+  staves, one above the other. A **pickup** (the stack's `music.pickup`, read through the score's
+  `pickupOf` as the thread starts) is a short bar 0 with no number, as sheet music writes it.
 - **Playhead:** a thin line at the run time sounding now, from the audio clock, moved on every
   screen frame while the program runs. The view follows it until you scroll sideways; **Follow**
   brings it back.

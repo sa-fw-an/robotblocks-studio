@@ -11,9 +11,9 @@ const LEDGER_HALF_WIDTH = 7;
 // A note's faint tail starts just after its head.
 const HEAD_HALF_WIDTH = 4.5;
 
-/** Where a bar line is drawn for a bar starting at this run time: just before its note's accidental. */
-export function barLineX(at: number): number {
-  return timeX(at) - BEFORE_NOTE;
+/** Where a bar line is drawn for a bar starting at this run time: just before its note's accidental, and before the room a key or meter change there takes. */
+export function barLineX(at: number, room: number): number {
+  return timeX(at) - BEFORE_NOTE - room;
 }
 
 // A bar's number is a button in the keyboard order that replays its bar (11 §6.4).
@@ -38,8 +38,8 @@ type StaffBarsProps = { barLines: BarLine[]; top: number; bottom: number; labels
 
 /** A staff's bars, each with its number, and a line from its top line to its bottom line before every bar but the first. A pickup, bar 0, has no number, as sheet music writes it. */
 export function StaffBars({ barLines, top, bottom, labels }: StaffBarsProps) {
-  return barLines.map(({ at, bar }, index) => {
-    const x = barLineX(at);
+  return barLines.map(({ at, bar, room }, index) => {
+    const x = barLineX(at, room);
     const title = labels.words('playBar').replace('{bar}', String(bar));
     return (
       <g key={bar} className="live-score-bar">
