@@ -11,6 +11,7 @@ import type {
   PlannedNeighbour,
   PlannedNote,
 } from './memory';
+import { pitchShiftOf } from './pitch-shift';
 import type { Player } from './player';
 import { instrumentOf, meterOf, tempoAt } from './thread-state';
 
@@ -149,6 +150,7 @@ export function planNote(player: Player, built: NoteBeingBuilt): PlannedNote {
     ...soundsOf(player, thread, built, bpm),
     neighbour: neighbourOf(thread, built, bpm),
     heldPitches: [],
+    shift: pitchShiftOf(thread),
     start,
     end,
     soundLength: soundLength(thread, bpm, end - start),
@@ -175,6 +177,7 @@ export function planSecondsNote(
     ...soundsOf(player, thread, built, bpm),
     neighbour: null,
     heldPitches: [],
+    shift: pitchShiftOf(thread),
     start,
     end: start + seconds,
     soundLength: soundLength(thread, bpm, seconds),

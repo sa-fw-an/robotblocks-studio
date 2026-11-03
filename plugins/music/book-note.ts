@@ -99,6 +99,16 @@ export function bookSounds(
   }
 }
 
+// Only inside a transpose, set-octave or the like: the semitones a pitch written at the note block sounds above
+// how it is written, and the same for each pitch's own block, so the Live score can write a pitch that sounds as chosen.
+function shiftFields(note: PlannedNote) {
+  const pitchShifts = note.pitches.map((pitch) => pitch.shift);
+  return {
+    ...(note.shift === 0 ? {} : { noteShift: note.shift }),
+    ...(pitchShifts.every((shift) => shift === 0) ? {} : { pitchShifts }),
+  };
+}
+
 /** Tells everyone what played: the one record that tests and exporters read (07 §9.2). */
 export function sendNotePlayed(player: Player, note: PlannedNote): void {
   player.send('music.notePlayed', {
@@ -118,5 +128,6 @@ export function sendNotePlayed(player: Player, note: PlannedNote): void {
     hz: note.pitches.map((pitch) => pitch.hz),
     // Only inside a tie: the hertz of the pitches held on from the note before, so sheet music ties them.
     ...(note.heldPitches.length === 0 ? {} : { heldHz: note.heldPitches }),
+    ...shiftFields(note),
   });
 }
