@@ -59,7 +59,13 @@
     "untied": "Tie taken away. Press Play to hear it.",
     "noNextNote": "There is no note after this one to tie to.",
     "tieNotNext": "The next note is not the block right after this one. Tie them in the blocks.",
-    "tieSamePitch": "A tie joins the same pitch, and these notes share none."
+    "tieSamePitch": "A tie joins the same pitch, and these notes share none.",
+    "tupletMade": "Made a tuplet of {count} notes. Press Play to hear it.",
+    "tupletRemoved": "Tuplet taken away. Press Play to hear it.",
+    "tupletTooFew": "There are not {count} notes from this one.",
+    "tupletNotInRow": "These {count} notes are not note blocks in a row. Make the tuplet in the blocks.",
+    "notTuplet": "These {count} notes add up to a plain note value, so they make no tuplet.",
+    "inTuplet": "This note is already in a tuplet. Change it in the blocks."
   },
   "steps": {
     "pitch": "Change a pitch on the Live score",
@@ -68,7 +74,9 @@
     "move": "Change a turtle move on the Live score",
     "add": "Add a note from the Live score",
     "tie": "Tie notes on the Live score",
-    "untie": "Untie notes on the Live score"
+    "untie": "Untie notes on the Live score",
+    "tuplet": "Make a tuplet on the Live score",
+    "untuplet": "Take a tuplet away on the Live score"
   },
   "slots": {
     "steps": "steps",

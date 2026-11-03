@@ -1,5 +1,7 @@
+import { fractionToText } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { toggleTie } from '../../../plugins/live-score/edit-tie';
+import { toggleTuplet } from '../../../plugins/live-score/edit-tuplet';
 import { findScoreKeeper } from '../../../plugins/live-score/score-keeper';
 import { openProject, runLive, startTestBase } from './test-base';
 
@@ -65,4 +67,30 @@ test('T again takes the tie block away, and Undo brings it back', async () => {
   expect(api.program.read().blocks).toEqual(untied);
   base.program.undo();
   expect(api.program.read().blocks).toEqual(tied);
+});
+
+test('3 on the first of three quarter notes makes them a triplet: each plays a third of a half note', async () => {
+  const quarters = {
+    ...CHORDS,
+    blocks: {
+      s1: { name: 'logic.start', inside: { do: 'n1' } },
+      n1: { name: 'music.note', slots: { value: '1/4' }, inside: { do: 'p1' }, next: 'n2' },
+      n2: { name: 'music.note', slots: { value: '1/4' }, inside: { do: 'p2' }, next: 'n3' },
+      n3: { name: 'music.note', slots: { value: '1/4' }, inside: { do: 'p3' } },
+      p1: { name: 'music.pitch', slots: { pitch: { name: 'C', octave: 4 } } },
+      p2: { name: 'music.pitch', slots: { pitch: { name: 'D', octave: 4 } } },
+      p3: { name: 'music.pitch', slots: { pitch: { name: 'E', octave: 4 } } },
+    },
+  };
+  const base = await startTestBase(['logic', 'music', 'tools', 'score', 'live-score']);
+  openProject(base, JSON.stringify(quarters));
+  const api = base.kernel.apiFor('live-score');
+  const keeper = findScoreKeeper(api);
+  await runLive(base);
+
+  toggleTuplet(api, keeper, { noteBlock: 'n1', at: 0 }, 3);
+  await runLive(base);
+
+  const notes = keeper.score.threads[0]?.notes ?? [];
+  expect(notes.map(({ noteValue }) => fractionToText(noteValue))).toEqual(['1/6', '1/6', '1/6']);
 });
