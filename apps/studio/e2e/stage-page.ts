@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { openFile } from './app-page';
+import { openApp, openFile, workspace } from './app-page';
 
 /** What the page heard: each oscillator start's audio time, and the audio time of each line painted. */
 export type Recording = { noteStarts: number[]; paints: number[] };
@@ -13,6 +13,21 @@ export async function openTestProject(page: Page, fileName: string): Promise<voi
     mimeType: 'application/json',
     buffer: readFileSync(new URL(`../tests/projects/${fileName}`, import.meta.url)),
   });
+}
+
+/** Opens the test project with every picker, then the wheel picker of one of its slots. */
+export async function openWheel(page: Page, slot: RegExp): Promise<Locator> {
+  await openApp(page);
+  await openTestProject(page, 'every-picker.json');
+  // Settings closes with My Projects and hands focus back to its button, so wait for that first.
+  await expect(page.getByRole('dialog', { name: 'My Projects' })).toBeHidden();
+  // By keyboard, so no banner or card over the slot can take the press.
+  await workspace(page).getByRole('button', { name: slot }).focus();
+  await page.keyboard.press('Enter');
+  // Found by its class, as on a phone the Settings dialog can still be open behind it.
+  const wheel = page.locator('.rbs-picker-panel .rbs-wheel');
+  await expect(wheel).toBeVisible();
+  return wheel;
 }
 
 // Runs in the page before the app: notes are read where they reach the speakers, lines where they reach the canvas.
