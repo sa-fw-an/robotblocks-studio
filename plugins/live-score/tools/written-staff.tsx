@@ -75,7 +75,7 @@ export function WrittenStaff(props: WrittenStaffProps) {
   return (
     <svg className="live-score-staff" width={width} height={staffHeight(range)}>
       <StaffFrame clef={clef} range={range} barLines={barLines} width={width} labels={labels} />
-      <StaffSignatures plan={plan} props={signatures} />
+      <StaffSignatures plan={plan} barLines={barLines} props={signatures} />
       <WrittenMarks plan={plan} />
       <WrittenStems plan={plan} />
       <WrittenHeads plan={plan} labels={labels} />

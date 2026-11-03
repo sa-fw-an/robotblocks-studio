@@ -1,4 +1,9 @@
-import { divideFractions, makeFraction, subtractFractions } from '@rbs/plugin-api';
+import {
+  divideFractions,
+  fractionToNumber,
+  makeFraction,
+  subtractFractions,
+} from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 
 /** How a thread counts bars: the whole notes played where its meter began, that bar's number, and how long a bar is. */
@@ -15,7 +20,13 @@ function barsSince(count: BarCount, wholeNotesPlayed: Fraction): Fraction {
   return divideFractions(subtractFractions(wholeNotesPlayed, count.from), count.barLength);
 }
 
-/** The bar, counted from 1, that a note starting after this many whole notes falls in. */
+/** How a thread counts bars from its first note, in its first meter: a pickup shorter than a bar comes before bar 1, as bar 0 (07 §7). */
+export function startBars(pickup: Fraction | undefined, barLength: Fraction): BarCount {
+  const isUsable = pickup !== undefined && fractionToNumber(pickup) < fractionToNumber(barLength);
+  return { from: isUsable ? pickup : makeFraction(0, 1), firstBar: 1, barLength };
+}
+
+/** The bar, counted from 1, that a note starting after this many whole notes falls in; 0 in a pickup. */
 export function barAt(count: BarCount, wholeNotesPlayed: Fraction): number {
   const bars = barsSince(count, wholeNotesPlayed);
   return count.firstBar + Math.floor(bars.top / bars.bottom);
@@ -33,23 +44,27 @@ export function changeMeter(
   return { from: wholeNotesPlayed, firstBar, barLength };
 }
 
-/** A bar line: the run time of the note that starts the bar, and the bar's number. */
-export type BarLine = { at: number; bar: number };
+/** A bar line: the run time of the note that starts the bar, the bar's number, and the room in pixels a key or meter change there takes after the line. */
+export type BarLine = { at: number; bar: number; room: number };
+
+/** A note as bar lines need it: its run time, its bar, and the room a change before it takes. */
+type BarNote = { start: number; bar: number; room: number };
 
 /** Where each bar starts, the first bar too: at the note that starts it. Only bars after the first get a line. */
-export function barStarts(notes: readonly { start: number; bar: number }[]): BarLine[] {
+export function barStarts(notes: readonly BarNote[]): BarLine[] {
   const [first] = notes;
   if (first === undefined) return [];
-  return [{ at: first.start, bar: first.bar }, ...barLines(notes)];
+  return [{ at: first.start, bar: first.bar, room: first.room }, ...barLines(notes)];
 }
 
 /** Where a thread's bar lines go: before each note that starts a new bar. */
-export function barLines(notes: readonly { start: number; bar: number }[]): BarLine[] {
+export function barLines(notes: readonly BarNote[]): BarLine[] {
   const lines: BarLine[] = [];
   notes.forEach((note, index) => {
     const before = notes[index - 1];
-    if (before !== undefined && note.bar > before.bar)
-      lines.push({ at: note.start, bar: note.bar });
+    if (before !== undefined && note.bar > before.bar) {
+      lines.push({ at: note.start, bar: note.bar, room: note.room });
+    }
   });
   return lines;
 }

@@ -46,6 +46,11 @@ export function valueWords(note: LiveNote, words: (key: string) => string): stri
   return headWords(noteHead(note.noteValue), note.noteValue, words);
 }
 
+// A pickup is bar 0, which a reader says as "pickup", not as a bar number.
+function noteTemplate(bar: number, words: (key: string) => string): string {
+  return words(bar === 0 ? 'labels.pickupNote' : 'labels.note');
+}
+
 /** A written pitch's name, like "C♯ 4". */
 export function writtenPitchName(pitch: ScorePitch): string {
   const sign = pitch.alter === 0 ? '' : (ACCIDENTAL_SIGNS[pitch.alter] ?? '');
@@ -55,7 +60,7 @@ export function writtenPitchName(pitch: ScorePitch): string {
 /** A written note head's spoken name, like "C♯ 4, quarter note, bar 2, turtle 1": what it sounds, its written value and its bar. */
 export function writtenLabel(labels: Labels, sound: string, note: PlannedNote): string {
   const { value, dots } = note.written;
-  return fill(labels.words('labels.note'), {
+  return fill(noteTemplate(note.bar, labels.words), {
     sound,
     value: headWords({ valueBottom: value.bottom, dots }, value, labels.words),
     bar: String(note.bar),
@@ -65,7 +70,7 @@ export function writtenLabel(labels: Labels, sound: string, note: PlannedNote): 
 
 /** A pitch's spoken name, like "C 4, quarter note, bar 2, turtle 1". */
 export function pitchLabel(labels: Labels, pitch: string, note: LiveNote): string {
-  return fill(labels.words('labels.note'), {
+  return fill(noteTemplate(note.bar, labels.words), {
     sound: pitch,
     value: valueWords(note, labels.words),
     bar: String(note.bar),

@@ -1,4 +1,5 @@
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
+import type { ScoreService } from '../score/services';
 import { HEARD_MESSAGES, hearMessage, makeScore } from './live-score';
 import type { LiveScore } from './live-score';
 
@@ -6,6 +7,15 @@ import type { LiveScore } from './live-score';
 export type ScoreKeeper = { score: LiveScore; changes: number };
 
 const keepers = new WeakMap<PluginApi, ScoreKeeper>();
+
+// No message says a stack's pickup, so it is read from the project as its thread starts.
+function readPickup(api: PluginApi, score: LiveScore): void {
+  const thread = score.threads.find((each) => each.id === score.startedCount);
+  if (thread === undefined || thread.stack === '') return;
+  const scoreService = api.services.get<ScoreService>('score');
+  const pickup = scoreService.pickupOf(api.program.read(), thread.stack);
+  if (pickup !== undefined) thread.pickup = pickup;
+}
 
 // The score is kept from the plugin's start, so a window opened mid-run still shows the run from its first note.
 /** Starts keeping the score for this start of the plugin. Call it once, in `start`. */
@@ -15,6 +25,7 @@ export function startScoreKeeper(api: PluginApi): void {
   for (const name of HEARD_MESSAGES) {
     api.messages.on(name, (message) => {
       hearMessage(keeper.score, message);
+      if (name === 'run.threadStarted') readPickup(api, keeper.score);
       keeper.changes += 1;
     });
   }

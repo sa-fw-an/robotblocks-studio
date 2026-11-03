@@ -132,8 +132,14 @@ export type HeardScore = { pitch?: ScorePart; kit?: ScorePart; line?: ScorePart;
 export type ScoreService = {
   /** Turns the `music.notePlayed` messages of a render of this project into a score. */
   read(project: Project, render: HeadlessRender): Score;
-  /** Writes the notes one thread played so far as sheet music, by the same rules as `read`, each written note keeping its time and blocks, for the Live score. */
-  writeHeard(project: Project, notes: readonly HeardNote[]): HeardScore;
+  /** Writes the notes one thread played so far as sheet music, by the same rules as `read`, each written note keeping its time and blocks, for the Live score. `pickup` is its stack's, from `pickupOf`. */
+  writeHeard(
+    project: Project,
+    notes: readonly HeardNote[],
+    pickup: Fraction | undefined,
+  ): HeardScore;
+  /** The pickup of the stack with this top block: its first `music.pickup` block's typed length, in whole notes; undefined without one. */
+  pickupOf(project: Project, stack: string): Fraction | undefined;
   /** How a drum is written, by its instrument's full name, like `drums.snare`: the same place, head and staff the exporters use. */
   placeDrum(instrument: string): ScoreDrum;
 };

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { HeardScore, ScoreService } from '../../score/services';
 import { barStarts } from '../bars';
+import { changeRoom } from '../change-room';
 import type { BarLine } from '../bars';
 import { heardNotes } from '../heard-notes';
 import { instrumentChanges, instrumentName } from '../instrument-names';
@@ -109,9 +110,9 @@ function percussionLine(parts: StaffParts, hasTempo: boolean): Staff | undefined
 
 // A thread's staves, top to bottom; a staff shows only once something lands on it (11 §6.4).
 function threadStaves(parts: StaffParts, isPianoRoll: boolean): Staff[] {
-  const { api, thread, bars, width, labels } = parts;
+  const { thread, bars, width, labels } = parts;
   const staves: Staff[] = [];
-  const brackets = findLoopBrackets(api.program.read(), thread);
+  const brackets = findLoopBrackets(thread);
   if (brackets.length > 0) {
     staves.push({
       kind: 'loops',
@@ -157,10 +158,15 @@ const NOTHING_WRITTEN: HeardScore = { tempo: 0 };
 function writeThread(api: PluginApi, thread: LiveThread): { written: HeardScore; bars: BarLine[] } {
   if (thread.notes.length === 0) return { written: NOTHING_WRITTEN, bars: [] };
   const score = api.services.get<ScoreService>('score');
-  const written = score.writeHeard(api.program.read(), heardNotes(thread.notes));
+  const written = score.writeHeard(api.program.read(), heardNotes(thread.notes), thread.pickup);
   const part = written.pitch ?? written.kit ?? written.line;
   const notes = part === undefined ? [] : planWrittenNotes(part);
-  return { written, bars: barStarts(notes.map(({ at, bar }) => ({ start: at, bar }))) };
+  // Every staff of a thread shares its bar lines, so each leaves the room the pitch staff's key needs.
+  const hasKey = part === written.pitch;
+  const barNotes = notes.map((note, index) => {
+    return { start: note.at, bar: note.bar, room: changeRoom(notes, index, hasKey) };
+  });
+  return { written, bars: barStarts(barNotes) };
 }
 
 // The thread's name shows once, on its top staff.

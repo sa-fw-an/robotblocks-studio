@@ -45,14 +45,14 @@ test('a whole note has no stem, and a sixteenth has two flags', () => {
 
 test('a bar line goes before each note that starts a new bar', () => {
   const notes = [
-    { start: 0, bar: 1 },
-    { start: 1, bar: 1 },
-    { start: 2, bar: 2 },
-    { start: 3, bar: 4 },
+    { start: 0, bar: 1, room: 0 },
+    { start: 1, bar: 1, room: 0 },
+    { start: 2, bar: 2, room: 0 },
+    { start: 3, bar: 4, room: 20 },
   ];
 
   expect(barLines(notes)).toEqual([
-    { at: 2, bar: 2 },
-    { at: 3, bar: 4 },
+    { at: 2, bar: 2, room: 0 },
+    { at: 3, bar: 4, room: 20 },
   ]);
 });

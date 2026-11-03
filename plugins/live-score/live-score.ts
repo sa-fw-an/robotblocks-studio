@@ -1,9 +1,10 @@
 import type { BlockId, Fraction, SentMessage } from '@rbs/plugin-api';
 import type { HeardChange } from '../score/services';
-import { barAt, changeMeter, FIRST_BAR_COUNT } from './bars';
+import { barAt, changeMeter, FIRST_BAR_COUNT, startBars } from './bars';
 import type { BarCount } from './bars';
 import {
   readKeyChanged,
+  readLoopEnded,
   readMeterChanged,
   readNotePlayed,
   readPassStarted,
@@ -20,6 +21,14 @@ export type LiveNote = NotePlayed & { bar: number; change?: HeardChange };
 /** A pass of a loop block that began: the loop, which pass it is (from 1), and how many notes and moves the thread had played before it, so the notes after it are known. */
 export type LivePass = { loop: BlockId; pass: number; notesBefore: number; movesBefore: number };
 
+/** A loop block that finished, and how many passes, notes and moves the thread had heard by then, so its last pass's notes are known. */
+export type LiveLoopEnd = {
+  loop: BlockId;
+  passesBefore: number;
+  notesBefore: number;
+  movesBefore: number;
+};
+
 /** Everything one thread (one turtle) played and moved since Play, in the order it happened. */
 export type LiveThread = {
   // Counted from 1, in the order the threads started (06 §5).
@@ -31,6 +40,9 @@ export type LiveThread = {
   notes: LiveNote[];
   moves: TurtleMoved[];
   passes: LivePass[];
+  loopEnds: LiveLoopEnd[];
+  // The length of the short bar before bar 1, in whole notes, from its stack's `music.pickup`.
+  pickup?: Fraction;
   bars: BarCount;
   // A meter set since the last note: it starts counting at the next note.
   nextBarLength?: Fraction;
@@ -63,7 +75,16 @@ function startRunIfOver(score: LiveScore): void {
 }
 
 function makeThread(id: number, name: string): LiveThread {
-  return { id, name, stack: '', notes: [], moves: [], passes: [], bars: FIRST_BAR_COUNT };
+  return {
+    id,
+    name,
+    stack: '',
+    notes: [],
+    moves: [],
+    passes: [],
+    loopEnds: [],
+    bars: FIRST_BAR_COUNT,
+  };
 }
 
 // A message about a thread not heard starting yet still shows, under no name.
@@ -80,10 +101,13 @@ function hearNote(score: LiveScore, message: SentMessage): void {
   const played = readNotePlayed(message.data);
   if (played === undefined) return;
   const thread = threadOf(score, played.thread);
-  if (thread.nextBarLength !== undefined) {
+  // A meter set before the first note is the one the thread starts in, not a change.
+  if (thread.notes.length === 0) {
+    thread.bars = startBars(thread.pickup, thread.nextBarLength ?? thread.bars.barLength);
+  } else if (thread.nextBarLength !== undefined) {
     thread.bars = changeMeter(thread.bars, played.wholeNotesPlayed, thread.nextBarLength);
-    thread.nextBarLength = undefined;
   }
+  thread.nextBarLength = undefined;
   const bar = barAt(thread.bars, played.wholeNotesPlayed);
   const change = thread.nextChange;
   thread.nextChange = undefined;
@@ -131,6 +155,18 @@ function hearPass(score: LiveScore, message: SentMessage): void {
   });
 }
 
+function hearLoopEnd(score: LiveScore, message: SentMessage): void {
+  const ended = readLoopEnded(message.data);
+  if (ended === undefined) return;
+  const thread = threadOf(score, ended.thread);
+  thread.loopEnds.push({
+    loop: ended.loop,
+    passesBefore: thread.passes.length,
+    notesBefore: thread.notes.length,
+    movesBefore: thread.moves.length,
+  });
+}
+
 // Thread ids count up from 1 in the order threads start, one `run.threadStarted` each (06 §5).
 function hearThreadStart(score: LiveScore, message: SentMessage): void {
   startRunIfOver(score);
@@ -156,6 +192,7 @@ const HEARERS: Record<string, (score: LiveScore, message: SentMessage) => void> 
   'music.tempoChanged': hearTempo,
   'turtle.moved': hearMove,
   'logic.passStarted': hearPass,
+  'logic.loopEnded': hearLoopEnd,
 };
 
 /** The messages the Live score listens to (11 §6.4). */

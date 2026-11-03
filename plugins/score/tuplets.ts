@@ -1,11 +1,13 @@
 import { addFractions, fractionToNumber, makeFraction, multiplyFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
-import { isPowerOfTwoValue, noteHeadsFor, restHeadsFor } from './note-heads';
+import { isPowerOfTwoValue, noteHeadsFor } from './note-heads';
+import { restHeadsIn } from './rest-heads';
 import type {
   NoteMarks,
   NoteSource,
   ScoreChange,
   ScoreDrum,
+  ScoreMeter,
   ScorePitch,
   ScoreTuplet,
   WrittenNote,
@@ -61,15 +63,21 @@ export function writeEvent(
   }));
 }
 
-/** Writes `length` of a rest that starts `start` into a bar of `barLength`: a whole bar is one whole-bar rest, any other rest shows the beats. */
-export function writeRest(length: Fraction, start: Fraction, barLength: Fraction): WrittenNote[] {
-  const rest = { pitches: [], drums: [], dots: 0, isTiedToNext: false };
+/** Writes `length` of a rest that starts `start` into a bar of `barLength` in `meter`: a whole bar is one whole-bar rest, any other rest shows the beats. */
+export function writeRest(
+  length: Fraction,
+  start: Fraction,
+  barLength: Fraction,
+  meter: ScoreMeter,
+): WrittenNote[] {
+  const rest = { pitches: [], drums: [], isTiedToNext: false };
   if (start.top === 0 && length.top === barLength.top && length.bottom === barLength.bottom) {
-    return [{ ...rest, value: makeFraction(1, 1), length, isWholeBarRest: true }];
+    return [{ ...rest, value: makeFraction(1, 1), dots: 0, length, isWholeBarRest: true }];
   }
-  return restHeadsFor(start, length).map((head) => ({
+  return restHeadsIn(start, length, meter).map((head) => ({
     ...rest,
     value: head.value,
+    dots: head.dots,
     length: head.length,
   }));
 }
