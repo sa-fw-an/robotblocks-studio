@@ -7,7 +7,7 @@ import type { Spot } from '../spots';
 import type { BlockEditor } from './block-editor';
 import { BlockPicture } from './block-parts';
 import { makeNewBlock } from './block-steps';
-import { cancelDrag, endDrag, findGrab, moveDrag, startDrag } from './drag-control';
+import { cancelDrag, clientPoint, endDrag, findGrab, moveDrag, startDrag } from './drag-control';
 import { makeMoveStep } from './move-step';
 import type { StackLayout } from './layout-types';
 import type { MovingBlocks } from './moving-blocks';
@@ -72,7 +72,7 @@ function pressPaletteBlock(
       if (moving !== undefined) startDrag(editor, moving, moved, grab);
     },
     onDragMove: (moved) => {
-      moveDrag(editor, moved);
+      moveDrag(editor, clientPoint(moved));
     },
     onDragEnd: (moved) => {
       endDrag(editor, moved);

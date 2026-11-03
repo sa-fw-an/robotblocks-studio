@@ -7,6 +7,7 @@ import { useAccess } from '../access/access-provider';
 import { useScreenFrames } from '../screen-frames';
 import type { Spot } from '../spots';
 import { useAnnounceFailures } from './announce-failures';
+import { useAutoScroll } from './auto-scroll';
 import { listMisplacedBlocks } from './belongs-inside';
 import type { BlockEditor } from './block-editor';
 import { makeBlockActions } from './block-press';
@@ -283,6 +284,7 @@ function WorkspaceArea({ editor }: { editor: BlockEditor }) {
   const tree = useWorkspaceTree();
   const access = useAccess().state;
   useHighlightFrames(editor);
+  useAutoScroll(editor);
   useFocusInView(editor);
   useAnnounceSelection(editor);
   return (

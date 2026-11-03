@@ -17,6 +17,10 @@ import { TABLET, fingerDrag, fingerTap, openAppByTouch } from './touch-page';
 const INTO_MOUTH = { x: 24, y: 44 };
 // Longer than a long press, which is 500 ms (08 §13.1).
 const HOLD_MS = 700;
+// Long enough near an edge for the view to pan for many screen frames.
+const AT_EDGE_MS = 500;
+// How far from the workspace's right edge the finger stops, inside its 40 px auto-scroll band (08 §6.5).
+const NEAR_EDGE = 10;
 
 // A start block, dragged sideways out of the drawer, which slides away (08 §13.2).
 async function dragOutStart(page: Page): Promise<void> {
@@ -47,7 +51,12 @@ test.describe('on a phone, a block from the palette', () => {
     await choosePalette(page, 'Action');
     const from = await middleOf(paletteBlock(page, 'start'));
 
-    await fingerDrag(page, from, { x: from.x + 20, y: from.y + 200 }, HOLD_MS);
+    await fingerDrag(
+      page,
+      from,
+      { x: from.x + 20, y: from.y + 200 },
+      { atStart: HOLD_MS, atEnd: 0 },
+    );
 
     await expect(workspaceBlocks(page)).toHaveCount(1);
   });
@@ -96,7 +105,7 @@ test.describe('on a phone, a block in the workspace', () => {
     await dragOutStart(page);
     const body = await bodyOf(startBlock(page));
 
-    await fingerDrag(page, body, body, HOLD_MS);
+    await fingerDrag(page, body, body, { atStart: HOLD_MS, atEnd: 0 });
 
     await expect(page.getByRole('menu')).toBeVisible();
     await fingerTap(page, page.getByRole('menuitem', { name: 'Delete' }));
@@ -133,5 +142,20 @@ test.describe('on a tablet, where the palette stays open', () => {
     await fingerDrag(page, await bodyOf(startBlock(page)), await middleOf(paletteTree(page)));
 
     await expect(workspaceBlocks(page)).toHaveCount(0);
+  });
+});
+
+test.describe('on a phone, a block dragged near an edge', () => {
+  test('held near the right edge, it pans the view that way', async ({ page }) => {
+    await dragOutStart(page);
+    const world = page.locator('.rbs-world');
+    const before = await world.getAttribute('style');
+    const area = await workspace(page).boundingBox();
+    if (area === null) throw new Error('The workspace is not on the page');
+    const edge = { x: area.x + area.width - NEAR_EDGE, y: area.y + area.height / 2 };
+
+    await fingerDrag(page, await bodyOf(startBlock(page)), edge, { atStart: 0, atEnd: AT_EDGE_MS });
+
+    expect(await world.getAttribute('style')).not.toBe(before);
   });
 });

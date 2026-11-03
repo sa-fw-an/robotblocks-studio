@@ -68,26 +68,27 @@ function pointsAlong(from: Point, to: Point): Point[] {
 
 // Real touches through the DevTools protocol: the browser itself turns them into pointer events,
 // scrolls, and checks touch-action, as on an Android phone.
-async function chromiumDrag(page: Page, path: Point[], holdMs: number): Promise<void> {
+async function chromiumDrag(page: Page, path: Point[], rests: Rests): Promise<void> {
   const touches = await page.context().newCDPSession(page);
   const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', points: Point[]) =>
     touches.send('Input.dispatchTouchEvent', { type, touchPoints: points });
   const [from, ...moves] = path;
   if (from === undefined) return;
   await send('touchStart', [from]);
-  await page.waitForTimeout(holdMs);
+  await page.waitForTimeout(rests.atStart);
   for (const point of moves) {
     await send('touchMove', [point]);
     await page.waitForTimeout(FRAME_MS);
   }
+  await page.waitForTimeout(rests.atEnd);
   await send('touchEnd', []);
 }
 
 // WebKit has no way to send real touches, so the page gets pointer events of type "touch".
 // As in iPhone Safari, every event of the touch goes to the element first touched, even once it has left the page.
-async function webkitDrag(page: Page, path: Point[], holdMs: number): Promise<void> {
+async function webkitDrag(page: Page, path: Point[], rests: Rests): Promise<void> {
   await page.evaluate(
-    async ({ points, hold, frame }) => {
+    async ({ points, rested, frame }) => {
       const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
       const [from, ...moves] = points;
       const touched = from === undefined ? null : document.elementFromPoint(from.x, from.y);
@@ -98,22 +99,33 @@ async function webkitDrag(page: Page, path: Point[], holdMs: number): Promise<vo
         touched.dispatchEvent(new PointerEvent(type, { ...shape, ...place }));
       };
       send('pointerdown', from, 1);
-      await wait(hold);
+      await wait(rested.atStart);
       for (const point of moves) {
         send('pointermove', point, 1);
         await wait(frame);
       }
+      await wait(rested.atEnd);
       send('pointerup', moves.at(-1) ?? from, 0);
     },
-    { points: path, hold: holdMs, frame: FRAME_MS },
+    { points: path, rested: rests, frame: FRAME_MS },
   );
 }
 
-/** Drags one finger from one point to another, after resting it `holdMs` first. Real touches in Chromium; in WebKit, see `webkitDrag`. */
-export async function fingerDrag(page: Page, from: Point, to: Point, holdMs = 0): Promise<void> {
+/** How long a finger rests, in ms, before it starts moving and after it stops. */
+type Rests = { atStart: number; atEnd: number };
+
+const NO_RESTS: Rests = { atStart: 0, atEnd: 0 };
+
+/** Drags one finger from one point to another. Real touches in Chromium; in WebKit, see `webkitDrag`. */
+export async function fingerDrag(
+  page: Page,
+  from: Point,
+  to: Point,
+  rests = NO_RESTS,
+): Promise<void> {
   const path = [from, ...pointsAlong(from, to)];
-  if (isChromium(page)) await chromiumDrag(page, path, holdMs);
-  else await webkitDrag(page, path, holdMs);
+  if (isChromium(page)) await chromiumDrag(page, path, rests);
+  else await webkitDrag(page, path, rests);
 }
 
 /** Taps the middle of an element like a real finger. */
