@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { openApp } from './app-page';
+import { openApp, workspace } from './app-page';
 import { openTestProject } from './stage-page';
 import { openTool, showsDropdownArrow } from './tool-page';
 
@@ -41,6 +41,12 @@ async function openMicAndCamera(page: Page): Promise<void> {
   const offer = page.getByRole('alertdialog', { name: 'Turn on plugins?' });
   await offer.getByRole('button', { name: 'Turn on' }).click();
   await expect(offer).toHaveCount(0);
+  // Turning plugins on rebuilds the app, and a rebuild stops any run (03 §11.2),
+  // so Play must wait until the blocks are no longer placeholders.
+  await expect(workspace(page).locator('[data-block="v2"]')).toHaveAttribute(
+    'aria-label',
+    /^camera, value/,
+  );
 }
 
 test('Play asks for the microphone and camera the project uses; Stop lets both go', async ({
@@ -82,7 +88,8 @@ test('the Sampler records from the microphone, keeps the clip as its sound, and 
 }) => {
   const tool = await recordInSampler(page, false);
 
-  await expect(tool.getByRole('status')).toBeVisible();
+  // The cents number is a status too, so look for the recording one by its words.
+  await expect(tool.getByRole('status').filter({ hasText: 'Recording' })).toBeVisible();
   await expect.poll(() => readTrackStates(page)).toEqual([['live']]);
   await tool.getByRole('button', { name: 'Stop', exact: true }).click();
 
