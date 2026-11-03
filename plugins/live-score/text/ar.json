@@ -33,7 +33,8 @@
   },
   "labels": {
     "note": "{sound}، {value}، المازورة {bar}، {thread}",
-    "move": "{move}، {seconds} ثانية، {thread}"
+    "move": "{move}، {seconds} ثانية، {thread}",
+    "pickupNote": "{sound}، {value}، المازورة التمهيدية، {thread}"
   },
   "values": {
     "whole": "نغمة كاملة",

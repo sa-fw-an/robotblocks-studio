@@ -33,7 +33,8 @@
   },
   "labels": {
     "note": "{sound}, {value}, bar {bar}, {thread}",
-    "move": "{move}, {seconds} seconds, {thread}"
+    "move": "{move}, {seconds} seconds, {thread}",
+    "pickupNote": "{sound}, {value}, pickup, {thread}"
   },
   "values": {
     "whole": "whole note",

@@ -100,6 +100,26 @@ test('a pickup is a short first bar with no number, and bar 1 starts after it', 
   expect(document.querySelectorAll('.live-score-bar line')).toHaveLength(1);
 });
 
+test('a note in a pickup reads out as in the pickup, not as bar 0', async () => {
+  const liveScore = await showLiveScore((base) => {
+    base.program = fakeProgram({
+      s1: { name: 'music.pickup', slots: { length: '1/4' } },
+    }).program;
+  });
+
+  await liveScore.send(
+    RUN_STARTED,
+    { name: 'run.threadStarted', data: { stack: 's1', name: '' }, runTime: 0 },
+    notePlayed(),
+    notePlayed({ start: 0.5, wholeNotesPlayed: '1/4', pitchBlocks: ['p2'] }),
+  );
+
+  const labelOf = (block: string) =>
+    document.querySelector(`[data-block="${block}"]`)?.getAttribute('aria-label');
+  expect(labelOf('p1')).toBe('G 4, quarter note, pickup, turtle 1');
+  expect(labelOf('p2')).toBe('G 4, quarter note, bar 1, turtle 1');
+});
+
 test('drums get their own staff under the pitch staff, each drum a button carrying its block', async () => {
   const liveScore = await showLiveScore();
 

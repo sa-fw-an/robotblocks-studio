@@ -33,7 +33,8 @@
   },
   "labels": {
     "note": "{sound}, {value}, compás {bar}, {thread}",
-    "move": "{move}, {seconds} segundos, {thread}"
+    "move": "{move}, {seconds} segundos, {thread}",
+    "pickupNote": "{sound}, {value}, anacrusa, {thread}"
   },
   "values": {
     "whole": "redonda",
