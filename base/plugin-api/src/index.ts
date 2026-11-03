@@ -56,6 +56,8 @@ export {
 export type { Fraction } from './fraction';
 export type { Booking, EndReason, HeadlessRender, RenderOptions } from './headless-render';
 export { Icon, IconButton, isIconName, pluginIcon } from './icons';
+export { firstFreeName } from './incoming';
+export type { Incoming, IncomingChanges, IncomingSlot, IncomingWay } from './incoming';
 export type { IconName } from './icons';
 export type { PluginMemory } from './memory';
 export type { MessagesApi, SentMessage } from './messages';
