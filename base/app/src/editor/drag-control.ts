@@ -22,7 +22,8 @@ import type { DragState, GroupDrag } from './workspace-view';
 const MOUSE_SNAP_DISTANCE = 30;
 const TOUCH_SNAP_DISTANCE = 40;
 
-function clientPoint(event: PointerEvent): Position {
+/** Where a pointer event happened on the page. */
+export function clientPoint(event: PointerEvent): Position {
   return { x: event.clientX, y: event.clientY };
 }
 
@@ -48,11 +49,10 @@ export function findGrab(event: ReactPointerEvent, drawn: Element, scale: number
   return { x: across / scale, y: (event.clientY - rect.top) / scale };
 }
 
-/** Follows the pointer: finds the closest valid spot, or notices the trash or palette under it (08 §6.2, §6.3). */
-export function moveDrag(editor: BlockEditor, event: PointerEvent): void {
+/** Follows the pointer at a point on the page: finds the closest valid spot, or notices the trash or palette under it (08 §6.2, §6.3). */
+export function moveDrag(editor: BlockEditor, point: Position): void {
   const drag = editor.workspace.getState().drag;
   if (drag === undefined) return;
-  const point = clientPoint(event);
   const isOverTrash =
     isOver(editor.elements.trashButton, point) || isOver(editor.elements.palette, point);
   const corner = movingCorner(editor, drag, point);
@@ -76,7 +76,7 @@ function beginDrag(editor: BlockEditor, start: DragStart, event: PointerEvent): 
     drag: { ...start, pointer, target: undefined, isOverTrash: false, isTouch },
     menu: undefined,
   });
-  moveDrag(editor, event);
+  moveDrag(editor, pointer);
 }
 
 /** Starts dragging blocks. Nothing in the project changes until the drop (08 §3). */
@@ -168,10 +168,10 @@ function dropOnWorkspace(editor: BlockEditor, drag: DragState, point: Position):
 
 /** Drops the blocks: one edit step, or none when they land where they were. They glide in from the ghost (08 §6.4). */
 export function endDrag(editor: BlockEditor, event: PointerEvent): void {
-  moveDrag(editor, event);
+  const point = clientPoint(event);
+  moveDrag(editor, point);
   const drag = editor.workspace.getState().drag;
   if (drag === undefined) return;
-  const point = clientPoint(event);
   if (drag.isOverTrash) {
     editor.workspace.setState({ drag: undefined });
     dropOnTrash(editor, drag);

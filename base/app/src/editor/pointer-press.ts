@@ -15,6 +15,8 @@ export type PressHandlers = {
   onDragMove: (event: PointerEvent) => void;
   onDragEnd: (event: PointerEvent) => void;
   onDragCancel: () => void;
+  // True where a long press picks the press up instead of ending it: the next move drags in any direction (08 §13.1).
+  doesHoldPickUp?: boolean;
 };
 
 /** The pointer that started a press: where it went down and what kind it is. */
@@ -25,15 +27,26 @@ export type PressStart = {
   pointerType: string;
   // True for the mouse, and for a finger when no other finger is down.
   isPrimary: boolean;
+  target: EventTarget;
 };
 
 type Press = {
   start: PressStart;
   handlers: PressHandlers;
-  stage: 'pressing' | 'dragging' | 'done';
+  stage: 'pressing' | 'held' | 'dragging' | 'done';
   longPressTimer: number;
-  listen: (event: PointerEvent) => void;
+  listen: (event: Event) => void;
+  // Each event is heard twice while the pressed element is on the page: there and on the window.
+  lastHeard: Event | undefined;
 };
+
+const FOLLOWED_EVENTS = ['pointermove', 'pointerup', 'pointercancel'] as const;
+
+// iPhone Safari sends every event of a touch to the element first touched, even once it has left the page,
+// and then the window never hears them. A dragged block leaves the page, so its press listens there too.
+function listenPlaces(press: Press): EventTarget[] {
+  return [window, press.start.target];
+}
 
 // Only one press at a time: a second finger never moves the first block (08 §13.1, §16).
 let current: Press | undefined;
@@ -42,14 +55,15 @@ function finish(press: Press): void {
   press.stage = 'done';
   if (current === press) current = undefined;
   window.clearTimeout(press.longPressTimer);
-  window.removeEventListener('pointermove', press.listen);
-  window.removeEventListener('pointerup', press.listen);
-  window.removeEventListener('pointercancel', press.listen);
+  for (const place of listenPlaces(press)) {
+    for (const type of FOLLOWED_EVENTS) place.removeEventListener(type, press.listen);
+  }
 }
 
 function longPress(press: Press): void {
   if (press.stage !== 'pressing') return;
-  finish(press);
+  if (press.handlers.doesHoldPickUp === true) press.stage = 'held';
+  else finish(press);
   // A short buzz where the device has one; Safari has no vibrate (08 §13.1).
   if ('vibrate' in navigator) navigator.vibrate(LONG_PRESS_BUZZ_MILLISECONDS);
   press.handlers.onLongPress({ x: press.start.clientX, y: press.start.clientY });
@@ -59,7 +73,8 @@ function move(press: Press, event: PointerEvent): void {
   const { start } = press;
   const reach = start.pointerType === 'mouse' ? MOUSE_DRAG_DISTANCE : TOUCH_DRAG_DISTANCE;
   const distance = Math.hypot(event.clientX - start.clientX, event.clientY - start.clientY);
-  if (press.stage === 'pressing' && distance >= reach) {
+  const canStartDrag = press.stage === 'pressing' || press.stage === 'held';
+  if (canStartDrag && distance >= reach) {
     press.stage = 'dragging';
     window.clearTimeout(press.longPressTimer);
     press.handlers.onDragStart(event);
@@ -70,13 +85,15 @@ function move(press: Press, event: PointerEvent): void {
 // A cancel comes when the browser takes the pointer away, like a lost tab focus (08 §16).
 function end(press: Press, event: PointerEvent): void {
   const wasDragging = press.stage === 'dragging';
+  // A press held and let go without moving is neither a tap nor a drag.
+  const wasHeld = press.stage === 'held';
   finish(press);
   if (event.type === 'pointercancel') {
     if (wasDragging) press.handlers.onDragCancel();
     return;
   }
   if (wasDragging) press.handlers.onDragEnd(event);
-  else press.handlers.onTap();
+  else if (!wasHeld) press.handlers.onTap();
 }
 
 /** Ends the press now, as if the browser took the pointer away: a pinch starting takes over from it (08 §13.1). */
@@ -99,17 +116,20 @@ export function followPress(start: PressStart, handlers: PressHandlers): void {
     stage: 'pressing',
     longPressTimer: 0,
     listen: () => undefined,
+    lastHeard: undefined,
   };
   current = press;
   press.listen = (event) => {
-    if (event.pointerId !== start.pointerId) return;
+    if (!(event instanceof PointerEvent) || event.pointerId !== start.pointerId) return;
+    if (event === press.lastHeard) return;
+    press.lastHeard = event;
     if (event.type === 'pointermove') move(press, event);
     else end(press, event);
   };
   press.longPressTimer = window.setTimeout(() => {
     longPress(press);
   }, LONG_PRESS_MILLISECONDS);
-  window.addEventListener('pointermove', press.listen);
-  window.addEventListener('pointerup', press.listen);
-  window.addEventListener('pointercancel', press.listen);
+  for (const place of listenPlaces(press)) {
+    for (const type of FOLLOWED_EVENTS) place.addEventListener(type, press.listen);
+  }
 }

@@ -2,7 +2,15 @@ import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { BlockId, Position, Project } from '@rbs/plugin-api';
 import type { BlockEditor } from './block-editor';
 import type { BlockActions } from './block-view';
-import { cancelDrag, endDrag, findGrab, moveDrag, startDrag, startGroupDrag } from './drag-control';
+import {
+  cancelDrag,
+  clientPoint,
+  endDrag,
+  findGrab,
+  moveDrag,
+  startDrag,
+  startGroupDrag,
+} from './drag-control';
 import type { BlockBox, SlotBox } from './layout-types';
 import type { MovingBlocks } from './moving-blocks';
 import { followPress } from './pointer-press';
@@ -45,7 +53,7 @@ function grabOf(editor: BlockEditor, event: ReactPointerEvent, drawn: Element): 
 function followDrag(editor: BlockEditor) {
   return {
     onDragMove: (moved: PointerEvent) => {
-      moveDrag(editor, moved);
+      moveDrag(editor, clientPoint(moved));
     },
     onDragEnd: (moved: PointerEvent) => {
       endDrag(editor, moved);

@@ -139,10 +139,17 @@
   transform-origin: 50% 0;
 }
 
-.rbs-icon-button[data-tip]:hover::after,
 .rbs-icon-button[data-tip]:focus-visible::after {
   opacity: 1;
   visibility: visible;
+}
+
+/* Only a real mouse hovers: a touch screen keeps a tapped button "hovered", so its tip would stay. */
+@media (hover: hover) {
+  .rbs-icon-button[data-tip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+  }
 }
 
 /* Buttons in a header sit at its end, so their tips hang toward the inside; a dialog's or card's edge

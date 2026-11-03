@@ -1,10 +1,12 @@
 import { useContext, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import type { WheelProps, WheelWedge } from '@rbs/plugin-api';
+import { useLayoutSize } from '../window/layout-size';
 import { PickerWordsContext } from './picker-words';
 import { useRovingFocus } from './roving-focus';
 import { useTypedValue } from './typed-value';
 import { TypedValueBox } from './typed-value-box';
+import { WheelList } from './wheel-list';
 import { MIDDLE_RADIUS_PX, layOutWheel } from './wheel-layout';
 import type { RingLayout } from './wheel-layout';
 import { wedgeMiddle, wedgePath } from './wedge-shape';
@@ -135,10 +137,16 @@ function RingView({ layout, isAlternate, onPick }: RingViewProps) {
   );
 }
 
-/** Rings of wedges around a typed-value box with OK. A wedge previews; OK or Enter in the box commits (08 §11.2). */
+/** Rings of wedges around a typed-value box with OK. A wedge previews; OK or Enter in the box commits (08 §11.2).
+    On a phone the same rings show as lists, which a finger hits more easily than small wedges. */
 export function Wheel({ picker, label, rings, startText, onPick, read }: WheelProps) {
   const typed = useTypedValue(picker, startText, read);
   const { measureText } = useContext(PickerWordsContext);
+  const isList = useLayoutSize() === 'phone';
+  const pick = (ring: number, key: string): void => {
+    typed.change(onPick(ring, key));
+  };
+  if (isList) return <WheelList label={label} rings={rings} typed={typed} onPick={pick} />;
   const layout = layOutWheel(rings, measureText);
   const outerRadius = layout.radius;
   const size = outerRadius * 2;
@@ -154,7 +162,7 @@ export function Wheel({ picker, label, rings, startText, onPick, read }: WheelPr
             layout={ringLayout}
             isAlternate={index % 2 === 1}
             onPick={(key) => {
-              typed.change(onPick(index, key));
+              pick(index, key);
             }}
           />
         ))}

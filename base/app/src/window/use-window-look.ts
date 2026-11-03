@@ -51,7 +51,8 @@ export function useWindowLook(look: WindowLook): void {
       page.style.setProperty(name, value);
     }
     // The browser's own scrollbars and form controls follow: Light is light, Dark and High contrast are dark.
-    page.style.colorScheme = theme === lightTheme ? 'light' : 'dark';
+    // "only" stops a browser's own dark mode, like Chrome's or Samsung Internet's, from recolouring Light.
+    page.style.colorScheme = theme === lightTheme ? 'light only' : 'dark';
     page.style.fontSize = TEXT_SCALES[textSize] ?? '100%';
     page.lang = language;
     page.dir = direction;

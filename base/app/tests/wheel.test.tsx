@@ -2,10 +2,14 @@
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { useState } from 'react';
 import type { PickerProps } from '@rbs/plugin-api';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { renderPicker } from './picker-setup';
+import { fakePhoneScreen } from './window-fakes';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 const NAMES = ['do', 're', 'mi'];
 const OCTAVES = ['3', '4', '5'];
@@ -78,4 +82,33 @@ test('the picked wedge and its word take the picked look from the theme', () => 
   expect(picked.getAttribute('class')).toBe('rbs-wheel-wedge');
   expect(picked.getAttribute('fill')).toBeNull();
   expect(picked.nextElementSibling?.getAttribute('class')).toBe('rbs-wheel-word is-picked');
+});
+
+test('on a phone the wheel shows its rings as lists of buttons, with no drawn wheel', () => {
+  fakePhoneScreen();
+  renderPicker(NameAndOctave);
+  const wheel = screen.getByRole('group', { name: 'name and octave' });
+  const rings = screen.getAllByRole('radiogroup');
+  expect(wheel.querySelector('svg')).toBeNull();
+  expect(rings.map((ring) => ring.textContent)).toEqual(['namedoremi', 'octave345']);
+  expect(screen.getByRole('radio', { name: 'do' }).tagName).toBe('BUTTON');
+});
+
+test('on a phone picking from the lists previews the same text, and OK commits it', () => {
+  fakePhoneScreen();
+  const calls = renderPicker(NameAndOctave);
+  fireEvent.click(screen.getByRole('radio', { name: 'mi' }));
+  fireEvent.click(screen.getByRole('radio', { name: '5' }));
+  fireEvent.click(screen.getByRole('button', { name: 'OK' }));
+  expect(calls.previews).toEqual(['mi 4', 'mi 5']);
+  expect(calls.commits).toEqual(['mi 5']);
+});
+
+test('on a phone each list is one Tab stop, on its picked choice, and arrows move along it', () => {
+  fakePhoneScreen();
+  renderPicker(NameAndOctave);
+  const tabStops = screen.getAllByRole('radio').filter((choice) => choice.tabIndex === 0);
+  expect(tabStops.map((choice) => choice.textContent)).toEqual(['do', '4']);
+  fireEvent.keyDown(screen.getByRole('radio', { name: 'do' }), { key: 'ArrowRight' });
+  expect(document.activeElement).toBe(screen.getByRole('radio', { name: 're' }));
 });
