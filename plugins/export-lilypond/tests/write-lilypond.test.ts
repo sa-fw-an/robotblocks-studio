@@ -50,6 +50,28 @@ test('a chord is written in angle brackets, a tie as ~ and a rest as r', () => {
   expect(text).toContain("  <c' e'>4 ~ r4 |");
 });
 
+test('a pitch two chords share is tied in the LilyPond file and the others are not', () => {
+  const [C4, E4, G4] = [
+    { step: 'C', alter: 0, octave: 4 },
+    { step: 'E', alter: 0, octave: 4 },
+    { step: 'G', alter: 0, octave: 4 },
+  ];
+  const notes = [quarter([C4, E4, G4], { tiedPitches: [0] }), quarter([C4, E4])];
+
+  const text = writeLilypond(scoreOf({ measures: [{ notes }] }));
+
+  expect(text).toContain("  <c'~ e' g'>4 <c' e'>4 |");
+});
+
+test('a single pitch tied on its own to a chord is tied after its length', () => {
+  const C4 = { step: 'C', alter: 0, octave: 4 };
+  const notes = [quarter([C4], { tiedPitches: [0] }), quarter([C4])];
+
+  const text = writeLilypond(scoreOf({ measures: [{ notes }] }));
+
+  expect(text).toContain("  c'4 ~ c'4 |");
+});
+
 test('a part with no name gets no instrument name, and the title is quoted safely', () => {
   const text = writeLilypond(
     scoreOf({ measures: [{ notes: [quarter([])] }] }, 'My "best" \\ song'),
