@@ -32,6 +32,7 @@ const KEY: MusicKeyService = {
       name: C_MAJOR[degree % 7] ?? 'do',
       octave: 4 + Math.floor(degree / 7),
     })),
+  spellPitch: () => ({ name: 'do', octave: 4 }),
 };
 // Semitones are counted only for the names the tests use; hertz are the semitones, to keep checks short.
 const PITCHES: MusicPitchesService = {
@@ -73,6 +74,12 @@ function fakeTools(record: ToolRecord): ToolsService {
   return {
     listSetup: () => [],
     addStackStep: (_project, _blocks, label) => ({ label, source: 'tool', changes: [], focus: [] }),
+    addStacksStep: (_project, _stacks, label) => ({
+      label,
+      source: 'tool',
+      changes: [],
+      focus: [],
+    }),
     addActionStep: (_project, word, blocks, label) => {
       record.written.push({ word, blocks: [...blocks] });
       return { label, source: 'tool', changes: [], focus: [] };
