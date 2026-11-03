@@ -10,7 +10,8 @@ import { makeToyProject } from './editor-test-base';
 
 afterEach(cleanup);
 
-const EXAMPLE_NAME = 'Add the example for repeat';
+// The name holds the words the example shows too, so it starts like this and goes on with them.
+const EXAMPLE_NAME = /^Add the example for repeat: repeat/;
 
 async function showBlockHelp(isShown: (fullName: string) => boolean = () => true) {
   const mounted = await mountEditor(makeToyProject({}, []));

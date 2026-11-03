@@ -538,7 +538,7 @@
     "help": "Ayuda",
     "example": {
       "title": "Ejemplo: arrástralo afuera, o tócalo para añadirlo",
-      "add": "Añadir el ejemplo de {block}"
+      "add": "Añadir el ejemplo de {block}: {words}"
     },
     "duplicate": "Duplicar",
     "duplicateJustThis": "Duplicar solo este bloque",
