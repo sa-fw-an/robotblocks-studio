@@ -43,6 +43,18 @@ test.describe('on a tablet, where tool windows float', () => {
     await expect(status).toBeVisible();
   });
 
+  // A touch screen keeps a tapped button "hovered" until the next tap, so a tip shown on hover would stay.
+  test('a tapped icon button leaves no tip showing', async ({ page }) => {
+    const tempo = await openToolByTouch(page, 'Tempo');
+    const rollUp = tempo.getByRole('button', { name: 'Roll up' });
+
+    await fingerTap(page, rollUp);
+
+    const rollDown = tempo.getByRole('button', { name: 'Roll down' });
+    const tip = await rollDown.evaluate((button) => getComputedStyle(button, '::after').visibility);
+    expect(tip).toBe('hidden');
+  });
+
   test('maximize, restore, dock and float answer a tap', async ({ page }) => {
     const tempo = await openToolByTouch(page, 'Tempo');
 
