@@ -7,8 +7,8 @@ import { saveNotes } from '../../../plugins/lego-scanner/write-blocks';
 import { openProject, startTestBase } from './test-base';
 import type { TestBase } from './test-base';
 
-// A Start block that calls the action the Lego Scanner saves, in G major. The test base loads no
-// words, so the action is named by its text key instead of "bricks".
+// A Start block that calls the action the Lego Scanner saves; the key, G major, is set as it opens.
+// The test base loads no words, so the action is named by its text key instead of "bricks".
 const PROJECT = {
   format: 1,
   id: 'p_lego',
@@ -17,7 +17,7 @@ const PROJECT = {
   modified: '2026-11-02T00:00:00Z',
   app: '0.6.0',
   plugins: [],
-  settings: { music: { key: 'G', mode: 'major' } },
+  settings: {},
   pluginData: {},
   assets: [],
   stacks: [{ top: 's1', x: 20, y: 20 }],
@@ -33,9 +33,10 @@ const NOTES = [
   { row: 0, start: 2, length: 1 },
 ];
 
-async function startWithScanner(): Promise<TestBase> {
+async function startWithScanner(isMovableDo = false): Promise<TestBase> {
   const base = await startTestBase(['logic', 'music', 'sound', 'tools', 'lego-scanner']);
-  openProject(base, JSON.stringify(PROJECT));
+  const settings = { music: { key: 'G', mode: 'major', 'movable-do': isMovableDo } };
+  openProject(base, JSON.stringify({ ...PROJECT, settings }));
   return base;
 }
 
@@ -52,17 +53,31 @@ function playedNotes(data: PlainValue[]): PlainValue[] {
   );
 }
 
-test("the saved bricks play in the project's key: the rows run from sol 4 up to sol 5", async () => {
-  const base = await startWithScanner();
-
+// The bricks the scanner saved, played: each note as [pitches, note value].
+async function playBricks(base: TestBase): Promise<PlainValue[]> {
   saveBricks(base);
   const result = await runHeadless(base.runParts, { seed: 1 });
-
-  const notes = result.messages.filter((message) => message.name === 'music.notePlayed');
   expect(result.errors).toEqual([]);
-  expect(playedNotes(notes.map((message) => message.data))).toEqual([
-    [['sol 4'], '1/4'],
-    [['sol 5'], '1/8'],
+  const notes = result.messages.filter((message) => message.name === 'music.notePlayed');
+  return playedNotes(notes.map((message) => message.data));
+}
+
+test("the saved bricks play in the project's key, in letters: the rows run from G4 up to G5", async () => {
+  const base = await startWithScanner();
+
+  expect(await playBricks(base)).toEqual([
+    [['G 4'], '1/4'],
+    [['G 5'], '1/8'],
+    [[], '1/8'],
+  ]);
+});
+
+test('with movable do on, the saved bricks still play the rows the scanner previewed', async () => {
+  const base = await startWithScanner(true);
+
+  expect(await playBricks(base)).toEqual([
+    [['G 4'], '1/4'],
+    [['G 5'], '1/8'],
     [[], '1/8'],
   ]);
 });

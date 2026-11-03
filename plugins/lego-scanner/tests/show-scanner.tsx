@@ -26,6 +26,9 @@ const TEMPO = 120;
 
 // The key's notes in the stand-in: C major from do 4 to do 5.
 const C_MAJOR = ['do', 're', 'mi', 'fa', 'sol', 'la', 'ti'];
+const NAME_STEPS = [0, 2, 4, 5, 7, 9, 11];
+// Music's key speller for C major, the stand-in's key: letters, black keys as sharps.
+const C_MAJOR_LETTERS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 const KEY: MusicKeyService = {
   scaleNotes: (count) =>
     Array.from({ length: count }, (_unused, degree) => ({
@@ -33,11 +36,14 @@ const KEY: MusicKeyService = {
       octave: 4 + Math.floor(degree / 7),
     })),
   spellPitch: () => ({ name: 'do', octave: 4 }),
-  spellInProjectKey: () => ({ name: 'C', octave: 4 }),
+  spellInProjectKey: (semitones) => ({
+    name: C_MAJOR_LETTERS[semitones % 12] ?? 'C',
+    octave: Math.floor(semitones / 12),
+  }),
 };
-// Semitones are counted only for the names the tests use; hertz are the semitones, to keep checks short.
+// Semitones above C0 of each name, read as fixed do; hertz are the semitones, to keep checks short.
 const PITCHES: MusicPitchesService = {
-  semitonesOf: ({ name, octave }) => octave * 12 + C_MAJOR.indexOf(name),
+  semitonesOf: ({ name, octave }) => octave * 12 + (NAME_STEPS[C_MAJOR.indexOf(name)] ?? 0),
   hertzOfSemitones: (semitones) => semitones,
 };
 
