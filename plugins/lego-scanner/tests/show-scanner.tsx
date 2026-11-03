@@ -32,6 +32,7 @@ const KEY: MusicKeyService = {
       name: C_MAJOR[degree % 7] ?? 'do',
       octave: 4 + Math.floor(degree / 7),
     })),
+  spellPitch: () => ({ name: 'do', octave: 4 }),
 };
 // Semitones are counted only for the names the tests use; hertz are the semitones, to keep checks short.
 const PITCHES: MusicPitchesService = {
