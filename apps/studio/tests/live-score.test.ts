@@ -1,6 +1,8 @@
 import { runHeadless } from '@rbs/engine';
 import { expect, test } from 'vitest';
+import { findLoopBrackets } from '../../../plugins/live-score/loop-brackets';
 import { findScoreKeeper } from '../../../plugins/live-score/score-keeper';
+import { timeX } from '../../../plugins/live-score/timeline';
 import { openProject, runLive, startTestBase } from './test-base';
 
 // One Start block named "melody" that plays sol 4 as a quarter note.
@@ -45,4 +47,38 @@ test('a headless render, like an export, draws nothing on the live score', async
   await runHeadless(base.runParts, { seed: 1 });
 
   expect(keeper.score.threads).toEqual([]);
+});
+
+// repeat 2 { do chorus }, then do chorus once more; the chorus action plays one quarter note.
+const CHORUS_PROJECT = {
+  ...PROJECT,
+  stacks: [
+    { top: 's1', x: 20, y: 20 },
+    { top: 'a1', x: 20, y: 300 },
+  ],
+  blocks: {
+    s1: { name: 'logic.start', inside: { do: 'r1' } },
+    r1: { name: 'logic.repeat', slots: { times: 2 }, inside: { do: 'c1' }, next: 'c2' },
+    c1: { name: 'logic.do', slots: { name: 'chorus', inputs: [] } },
+    c2: { name: 'logic.do', slots: { name: 'chorus', inputs: [] } },
+    a1: { name: 'logic.action', slots: { name: 'chorus' }, inside: { do: 'n1' } },
+    n1: { name: 'music.note', slots: { value: '1/4' }, inside: { do: 'p1' } },
+    p1: { name: 'music.pitch', slots: { pitch: { name: 'sol', octave: 4 } } },
+  },
+};
+
+test('notes an action plays when called inside a loop count in its bracket, and a call after it does not', async () => {
+  const base = await startTestBase(['logic', 'music', 'tools', 'score', 'live-score']);
+  openProject(base, JSON.stringify(CHORUS_PROJECT));
+  const keeper = findScoreKeeper(base.kernel.apiFor('live-score'));
+
+  await runLive(base);
+
+  const thread = keeper.score.threads[0];
+  const second = thread?.notes[1];
+  if (thread === undefined || second === undefined) throw new Error('The chorus did not play');
+  expect(thread.notes).toHaveLength(3);
+  expect(findLoopBrackets(thread).map(({ loop, passes, right }) => [loop, passes, right])).toEqual([
+    ['r1', 2, timeX(second.start + second.length)],
+  ]);
 });

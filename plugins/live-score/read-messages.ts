@@ -205,6 +205,14 @@ export function readPassStarted(
   return { thread, loop, pass };
 }
 
+/** Reads a `logic.loopEnded` message: the thread and the loop block that finished. */
+export function readLoopEnded(data: PlainValue): { thread: number; loop: string } | undefined {
+  if (!isPlainObject(data)) return undefined;
+  const thread = numberIn(data, 'thread');
+  const loop = textIn(data, 'block');
+  return thread === undefined || loop === '' ? undefined : { thread, loop };
+}
+
 /** The name of the Start block a `run.threadStarted` message's thread runs; empty when it has none. */
 export function readThreadName(data: PlainValue): string {
   return isPlainObject(data) ? textIn(data, 'name') : '';

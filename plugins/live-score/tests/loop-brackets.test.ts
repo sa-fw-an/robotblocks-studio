@@ -1,15 +1,13 @@
 import { makeFraction } from '@rbs/plugin-api';
-import type { ProjectBlock } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import type { LiveThread } from '../live-score';
 import { FIRST_BAR_COUNT } from '../bars';
 import { findLoopBrackets } from '../loop-brackets';
 import { timeX } from '../timeline';
 import { planTurtleClef } from '../turtle-clef-plan';
-import { fakeProgram } from './fake-program';
 
-/** One thing the thread heard, in order: a note of this block (half a second long), or a pass of a loop. */
-type Heard = string | { loop: string; pass: number };
+/** One thing the thread heard, in order: a note of this block (half a second long), a pass of a loop, or a loop's end. */
+type Heard = string | { loop: string; pass: number } | { ended: string };
 
 function noteOf(block: string, index: number) {
   return {
@@ -26,37 +24,40 @@ function noteOf(block: string, index: number) {
   };
 }
 
-function threadHearing(heard: Heard[]): LiveThread {
-  const thread: LiveThread = {
-    id: 1,
-    name: '',
-    stack: 's1',
-    notes: [],
-    moves: [],
-    passes: [],
-    bars: FIRST_BAR_COUNT,
-  };
-  for (const each of heard) {
-    if (typeof each === 'string') thread.notes.push(noteOf(each, thread.notes.length));
-    else thread.passes.push({ ...each, notesBefore: thread.notes.length, movesBefore: 0 });
+function emptyThread(): LiveThread {
+  const thread = { id: 1, name: '', stack: 's1', notes: [], moves: [], passes: [], loopEnds: [] };
+  return { ...thread, bars: FIRST_BAR_COUNT };
+}
+
+function hear(thread: LiveThread, heard: Heard): void {
+  const counts = { notesBefore: thread.notes.length, movesBefore: thread.moves.length };
+  if (typeof heard === 'string') {
+    thread.notes.push(noteOf(heard, thread.notes.length));
+    return;
   }
-  return thread;
+  if ('ended' in heard) {
+    thread.loopEnds.push({ loop: heard.ended, passesBefore: thread.passes.length, ...counts });
+    return;
+  }
+  thread.passes.push({ ...heard, ...counts });
 }
 
-function bracketsFor(blocks: Record<string, ProjectBlock>, heard: Heard[]) {
-  return findLoopBrackets(fakeProgram(blocks).project, threadHearing(heard));
+function bracketsFor(heard: Heard[]) {
+  const thread = emptyThread();
+  for (const each of heard) hear(thread, each);
+  return findLoopBrackets(thread);
 }
 
-const REPEAT_AB = {
-  r1: { name: 'logic.repeat', inside: { do: 'a' } },
-  a: { name: 'music.note', next: 'b' },
-  b: { name: 'music.note' },
-};
+function passesOf(loop: string, count: number, played: Heard[]): Heard[] {
+  const passes = [...Array(count).keys()].flatMap((index) => [
+    { loop, pass: index + 1 },
+    ...played,
+  ]);
+  return [...passes, { ended: loop }];
+}
 
 test('a loop that sent 4 passes gets one bracket of 4 passes, with a divider at each later pass', () => {
-  const passes = [1, 2, 3, 4].flatMap((pass) => [{ loop: 'r1', pass }, 'a', 'b']);
-
-  expect(bracketsFor(REPEAT_AB, passes)).toEqual([
+  expect(bracketsFor(passesOf('r1', 4, ['a', 'b']))).toEqual([
     {
       loop: 'r1',
       left: timeX(0),
@@ -69,44 +70,48 @@ test('a loop that sent 4 passes gets one bracket of 4 passes, with a divider at 
 });
 
 test('a loop that ran its mouth once still gets a bracket, of one pass', () => {
-  const brackets = bracketsFor(REPEAT_AB, [{ loop: 'r1', pass: 1 }, 'a', 'b']);
+  const brackets = bracketsFor(passesOf('r1', 1, ['a', 'b']));
 
   expect(brackets.map(({ passes, dividers }) => [passes, dividers])).toEqual([[1, []]]);
 });
 
-test('notes in the mouth of a block that sent no passes get no bracket', () => {
-  const blocks = { if1: { name: 'logic.if', inside: { do: 'a' } }, a: { name: 'music.note' } };
-
-  expect(bracketsFor(blocks, ['a', 'a'])).toEqual([]);
+test('notes played with no loop passes around them get no bracket', () => {
+  expect(bracketsFor(['a', 'a'])).toEqual([]);
 });
 
 test('a loop that played no notes or moves gets no bracket', () => {
-  expect(
-    bracketsFor(REPEAT_AB, [
-      { loop: 'r1', pass: 1 },
-      { loop: 'r1', pass: 2 },
-    ]),
-  ).toEqual([]);
+  expect(bracketsFor(passesOf('r1', 2, []))).toEqual([]);
 });
 
-test('a note after the loop, outside it, is left out of its bracket', () => {
-  const blocks = { ...REPEAT_AB, after: { name: 'music.note' } };
-  const heard = [{ loop: 'r1', pass: 1 }, 'a', 'b', { loop: 'r1', pass: 2 }, 'a', 'b', 'after'];
+test('a note after the loop ended is left out of its bracket', () => {
+  const brackets = bracketsFor([...passesOf('r1', 2, ['a', 'b']), 'after']);
 
-  expect(bracketsFor(blocks, heard).map(({ right }) => right)).toEqual([timeX(2)]);
+  expect(brackets.map(({ right }) => right)).toEqual([timeX(2)]);
+});
+
+test('notes an action played, called inside a loop, are in its bracket, and a later call after the loop is not', () => {
+  // repeat 2 { do chorus }, then do chorus again: the chorus notes are a and b.
+  const brackets = bracketsFor([...passesOf('r1', 2, ['a', 'b']), 'a', 'b']);
+
+  expect(brackets.map(({ left, right, passes }) => [left, right, passes])).toEqual([
+    [timeX(0), timeX(2), 2],
+  ]);
+});
+
+test('a loop still playing spans everything since its first pass', () => {
+  const brackets = bracketsFor([{ loop: 'r1', pass: 1 }, 'a', { loop: 'r1', pass: 2 }, 'a']);
+
+  expect(brackets.map(({ right, passes }) => [right, passes])).toEqual([[timeX(1), 2]]);
 });
 
 test('repeat 2 round repeat 3 shows ×2 one level above two brackets of ×3', () => {
-  const blocks = {
-    outer: { name: 'logic.repeat', inside: { do: 'a' } },
-    a: { name: 'music.note', next: 'inner' },
-    inner: { name: 'logic.repeat', inside: { do: 'b' } },
-    b: { name: 'music.note' },
-  };
-  const innerRun = [1, 2, 3].flatMap((pass) => [{ loop: 'inner', pass }, 'b']);
-  const outerPass = (pass: number) => [{ loop: 'outer', pass }, 'a', ...innerRun];
+  const outerPass = (pass: number): Heard[] => [
+    { loop: 'outer', pass },
+    'a',
+    ...passesOf('inner', 3, ['b']),
+  ];
 
-  const brackets = bracketsFor(blocks, [...outerPass(1), ...outerPass(2)]);
+  const brackets = bracketsFor([...outerPass(1), ...outerPass(2), { ended: 'outer' }]);
 
   expect(brackets.map(({ loop, passes, level }) => [loop, passes, level])).toEqual([
     ['outer', 2, 1],
@@ -116,12 +121,7 @@ test('repeat 2 round repeat 3 shows ×2 one level above two brackets of ×3', ()
 });
 
 test('a loop of turtle moves at one moment spans the grace moves where the turtle clef draws them', () => {
-  const blocks = {
-    r1: { name: 'logic.repeat', inside: { do: 'f' } },
-    f: { name: 'turtle.forward', next: 'r' },
-    r: { name: 'turtle.right' },
-  };
-  const thread = threadHearing([]);
+  const thread = emptyThread();
   const move = (block: string) => ({ thread: 1, at: 1, block, kind: 'forward' as const });
   for (const pass of [1, 2]) {
     thread.passes.push({ loop: 'r1', pass, notesBefore: 0, movesBefore: thread.moves.length });
@@ -129,7 +129,7 @@ test('a loop of turtle moves at one moment spans the grace moves where the turtl
   }
   const places = planTurtleClef(thread.moves).map(({ x }) => x);
 
-  const [bracket] = findLoopBrackets(fakeProgram(blocks).project, thread);
+  const [bracket] = findLoopBrackets(thread);
 
   expect([bracket?.left, bracket?.right, bracket?.dividers]).toEqual([
     places[0],
