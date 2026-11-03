@@ -18,6 +18,14 @@ test("a thread that isn't a start stack's, like a broadcast's, gives its own thr
   expect(runBlock(nameBlock, world)).toBe('me');
 });
 
+test('with the turtle plugin off, turtle name in an action listen runs gives the listening turtle', () => {
+  const world = makeFakeWorld(['Yertle', 'Myrtle']);
+  world.isTurtleOn = false;
+  world.ctx = { ...world.ctx, thread: { id: 2, name: 'action', stack: 'a1', home: 's2' } };
+
+  expect(runBlock(nameBlock, world)).toBe('Myrtle');
+});
+
 test('set name renames this turtle for the rest of the run', () => {
   const world = makeFakeWorld(['Yertle', 'Myrtle']);
 

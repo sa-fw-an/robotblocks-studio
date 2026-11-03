@@ -62,7 +62,7 @@ export function playedBy(ctx: BlockCtx, name: string): PlayedSoFar {
   return played ?? ctx.fail('notRunning', { name });
 }
 
-/** The stack whose turtle this thread drives: its own, unless `as-thread` lent it another. */
+/** The stack whose turtle this thread drives: its home stack, unless `as-thread` lent it another. */
 export function ownStack(ctx: BlockCtx): BlockId {
-  return ctx.service<TurtleService | undefined>('turtle')?.drivenStack(ctx) ?? ctx.thread.stack;
+  return ctx.service<TurtleService | undefined>('turtle')?.drivenStack(ctx) ?? ctx.thread.home;
 }
