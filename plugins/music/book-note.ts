@@ -116,5 +116,7 @@ export function sendNotePlayed(player: Player, note: PlannedNote): void {
     drumBlocks: note.drums.map(({ block }) => block),
     // How high each pitch really sounds, in the order of `pitches`, for the Live score's piano roll (11 §6.4).
     hz: note.pitches.map((pitch) => pitch.hz),
+    // Only inside a tie: the hertz of the pitches held on from the note before, so sheet music ties them.
+    ...(note.heldPitches.length === 0 ? {} : { heldHz: note.heldPitches }),
   });
 }
