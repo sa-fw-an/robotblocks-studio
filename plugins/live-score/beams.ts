@@ -5,17 +5,14 @@ import type { PlannedNote } from './written-notes';
 
 // Eighth notes and shorter are beamed; longer notes have no flag to join.
 const SHORTEST_UNBEAMED_BOTTOM = 4;
-// A compound meter, like 6/8 or 12/8, beats in groups of three of its beat value.
+// A compound meter, like 6/8, 12/8 or 6/4, beats in groups of three of its beat value, as the
+// score's rests count it (Gould, "Behind Bars").
 const COMPOUND_GROUP = 3;
-const SMALLEST_COMPOUND_BOTTOM = 8;
 
-/** How long one beat of a meter is, in whole notes: its beat value, or three of them in a compound meter like 6/8, whose beat is a dotted quarter. */
+/** How long one beat of a meter is, in whole notes: its beat value, or three of them in a compound meter, whose beat is dotted: a dotted quarter in 6/8, a dotted half in 6/4. */
 function beatLength(meter: ScoreMeter): Fraction {
   const { beatsPerBar, beatValue } = meter;
-  const isCompound =
-    beatsPerBar > COMPOUND_GROUP &&
-    beatsPerBar % COMPOUND_GROUP === 0 &&
-    beatValue.bottom >= SMALLEST_COMPOUND_BOTTOM;
+  const isCompound = beatsPerBar > COMPOUND_GROUP && beatsPerBar % COMPOUND_GROUP === 0;
   return isCompound ? multiplyFractions(beatValue, makeFraction(COMPOUND_GROUP, 1)) : beatValue;
 }
 
