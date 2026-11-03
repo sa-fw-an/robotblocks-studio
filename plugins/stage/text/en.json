@@ -28,6 +28,7 @@
     "shade": "shade",
     "grey": "grey",
     "swatch": "The colour you picked",
+    "namedColors": "Named colours",
     "colors": {
       "red": "red",
       "orange": "orange",

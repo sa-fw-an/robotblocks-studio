@@ -28,6 +28,7 @@
     "shade": "claridad",
     "grey": "gris",
     "swatch": "El color que elegiste",
+    "namedColors": "Colores con nombre",
     "colors": {
       "red": "rojo",
       "orange": "naranja",
