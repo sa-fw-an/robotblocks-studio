@@ -74,6 +74,18 @@ function followPointers(editor: BlockEditor, gesture: Gesture): () => void {
   };
 }
 
+// A block picked up in the palette list may be dragged up or down, which the list would take as a scroll.
+// Only a touchmove listener that is not passive can stop that; React's own touch listeners are passive.
+function keepStillWhileDragging(editor: BlockEditor): () => void {
+  const stopScroll = (event: TouchEvent): void => {
+    if (editor.workspace.getState().drag !== undefined) event.preventDefault();
+  };
+  window.addEventListener('touchmove', stopScroll, { passive: false });
+  return () => {
+    window.removeEventListener('touchmove', stopScroll);
+  };
+}
+
 /** Pan, pinch zoom, wheel zoom and the workspace menu on empty space. Gives the handler for a press there. */
 export function useWorkspaceGestures(editor: BlockEditor): (event: ReactPointerEvent) => void {
   const gesture = useRef(makeGesture());
@@ -90,6 +102,7 @@ export function useWorkspaceGestures(editor: BlockEditor): (event: ReactPointerE
       element.removeEventListener('wheel', wheel);
     };
   }, [editor]);
+  useEffect(() => keepStillWhileDragging(editor), [editor]);
   return (event) => {
     if (event.button !== 0) return;
     pressEmptySpace(editor, gesture.current, event);

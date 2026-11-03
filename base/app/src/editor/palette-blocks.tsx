@@ -45,23 +45,29 @@ function isScrollingList(start: ReactPointerEvent, moved: PointerEvent): boolean
 }
 
 // Dragging a palette row out makes its new blocks, like a block with its slots' defaults (08 §5, §6.1).
+// A finger held still first picks the block up, so it then drags out in any direction, even up or down.
 function pressPaletteBlock(
   editor: BlockEditor,
   makeMoving: MakeMoving,
   event: ReactPointerEvent,
-  onDragStart: () => void,
+  onPickUp: () => void,
 ): void {
   if (event.button !== 0) return;
   // The grab is in world px, and the palette draws blocks at the block size (09 §8.1).
   // Measured from the drawn block, not from its row, which is indented in the tree.
   const drawn = event.currentTarget.querySelector('.rbs-palette-frame') ?? event.currentTarget;
   const grab = findGrab(event, drawn, editor.workspace.getState().blockScale);
+  let isHeld = false;
   followPress(event, {
+    doesHoldPickUp: true,
     onTap: () => undefined,
-    onLongPress: () => undefined,
+    onLongPress: () => {
+      isHeld = true;
+      onPickUp();
+    },
     onDragStart: (moved) => {
-      onDragStart();
-      if (isScrollingList(event, moved)) return;
+      onPickUp();
+      if (!isHeld && isScrollingList(event, moved)) return;
       const moving = makeMoving();
       if (moving !== undefined) startDrag(editor, moving, moved, grab);
     },
@@ -79,7 +85,7 @@ function pressPaletteBlock(
 
 /** The press handlers of a palette row: a tap adds its blocks in view, a drag takes them out (08 §5, §6.1). */
 export function usePaletteRowPress(editor: BlockEditor, makeMoving: MakeMoving) {
-  // A drag that ends on its own palette row also clicks it; that click must not add a second block.
+  // A drag or a long press that ends on its own palette row also clicks it; that click must not add a block.
   const wasDragged = useRef(false);
   return {
     onPointerDown: (event: ReactPointerEvent) => {
