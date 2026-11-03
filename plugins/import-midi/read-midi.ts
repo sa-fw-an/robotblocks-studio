@@ -37,6 +37,8 @@ const SMPTE_TIME = 0x8000;
 const HEADER_LENGTH = 6;
 const CHUNK_NAME_LENGTH = 4;
 const CHUNK_LENGTH_BYTES = 4;
+// The header's format, track count and time division are 2 bytes each.
+const HEADER_FIELD_BYTES = 2;
 
 // A tempo is 3 bytes: microseconds a quarter note.
 function tempoEvent(data: Uint8Array, tick: number): MidiEvent | undefined {
@@ -142,9 +144,9 @@ function readFile(bytes: Uint8Array): MidiReadResult {
   const headerBytes = reader.take(reader.number(CHUNK_LENGTH_BYTES));
   if (headerBytes.length < HEADER_LENGTH) return { problem: 'broken' };
   const header = makeByteReader(headerBytes, 0, headerBytes.length);
-  const format = header.number(2);
-  const trackCount = header.number(2);
-  const division = header.number(2);
+  const format = header.number(HEADER_FIELD_BYTES);
+  const trackCount = header.number(HEADER_FIELD_BYTES);
+  const division = header.number(HEADER_FIELD_BYTES);
   if (format === FORMAT_SEVERAL_SONGS) return { problem: 'severalSongs' };
   if ((division & SMPTE_TIME) !== 0) return { problem: 'smpteTime' };
   if (division === 0 || format > FORMAT_SEVERAL_SONGS) return { problem: 'broken' };
