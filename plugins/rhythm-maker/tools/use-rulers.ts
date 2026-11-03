@@ -58,27 +58,24 @@ export function useRulers(api: PluginApi, toolWindow: ToolWindow) {
   const [setup] = useState(() => readRulers(api.program.read(), openedFrom));
   const { state, setState } = useKeptRulers(toolWindow, setup);
 
-  // Told from the click itself, not an effect: the App hands over a new toolWindow each time it draws.
-  const markUnsaved = (hasUnsavedWork: boolean) => {
-    toolWindow.setUnsavedWork(hasUnsavedWork);
-  };
+  // Unsaved work is told from the click itself, not an effect: the App hands over a new toolWindow each time it draws.
   const save = (makeStep: MakeStep) => {
     saveRulers(api, state.rulers, openedFrom, makeStep);
-    markUnsaved(false);
+    toolWindow.setUnsavedWork(false);
   };
   return {
     rulers: state.rulers,
     canUndo: state.history.length > 0,
     editRuler: (index: number, change: (ruler: Ruler) => Ruler) => {
       setState((old) => changeRuler(old, index, change));
-      markUnsaved(true);
+      toolWindow.setUnsavedWork(true);
     },
     undo: () => {
       setState(undoChange);
     },
     clear: () => {
       setState((old) => ({ rulers: setup, history: [...old.history, old.rulers] }));
-      markUnsaved(true);
+      toolWindow.setUnsavedWork(true);
     },
     saveRhythms: () => {
       save(makeRhythmsStep);
