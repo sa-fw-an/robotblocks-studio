@@ -80,9 +80,14 @@
       visibility var(--rbs-motion-fast);
   }
 
-  .rbs-icon-button[data-tip]:hover::after,
   .rbs-icon-button[data-tip]:focus-visible::after {
     scale: 1;
+  }
+
+  @media (hover: hover) {
+    .rbs-icon-button[data-tip]:hover::after {
+      scale: 1;
+    }
   }
 
   /* A page of Settings slides up into place when it is picked. */
