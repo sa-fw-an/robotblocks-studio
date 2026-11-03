@@ -150,8 +150,10 @@ function makeCtx(world: FakeWorld, shared: Map<PluginMemory, PlainObject>): Bloc
     shared.set(definition, made);
     return made;
   };
+  // The fake fills only the parts ensemble's blocks use, so it is cast to a whole BlockCtx.
   return {
     ...threadParts(world),
+    // Each block names the memory and service types it wants; the fake hands out plain objects.
     sharedMemory: (definition) => sharedMemoryIn(definition) as never,
     service: (name) => findService(world, name) as never,
     fail: (code: string) => {
@@ -172,6 +174,7 @@ function makeCtx(world: FakeWorld, shared: Map<PluginMemory, PlainObject>): Bloc
 /** A fake world for the thread of stack `s1`, with these start stacks by name. */
 export function makeFakeWorld(names: string[] = []): FakeWorld {
   const world: FakeWorld = {
+    // Filled in just below, once the world exists for the ctx to read.
     ctx: undefined as never,
     now: 0,
     startStacks: names.map((name, index) => ({ id: `s${String(index + 1)}`, slots: { name } })),
