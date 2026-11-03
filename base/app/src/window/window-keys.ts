@@ -5,6 +5,8 @@ export type WindowKeyAction =
   | 'stop'
   | 'undo'
   | 'redo'
+  | 'save'
+  | 'open'
   | 'nextSpace'
   | 'previousSpace'
   | 'togglePalettes';
@@ -29,6 +31,9 @@ function findCommandAction(press: KeyPress): WindowKeyAction | undefined {
   if (key === 'z') return press.shiftKey ? 'redo' : 'undo';
   if (key === 'y' && press.ctrlKey) return 'redo';
   if (key === 'b') return 'togglePalettes';
+  // Ctrl/Cmd+S and Ctrl/Cmd+O save and open project files, not the page itself.
+  if (key === 's') return 'save';
+  if (key === 'o') return 'open';
   return undefined;
 }
 

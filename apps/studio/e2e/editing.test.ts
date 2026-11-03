@@ -11,6 +11,7 @@ import {
   workspaceBlocks,
   chooseProjectAction,
   paletteBlock,
+  withoutFilePickers,
 } from './app-page';
 
 function politeWords(page: Page): Promise<string> {
@@ -75,6 +76,7 @@ test('One drag = one undo step. Picker edits are one step each.', async ({ page 
 });
 
 async function saveToFile(page: Page): Promise<Buffer> {
+  await withoutFilePickers(page);
   const download = page.waitForEvent('download');
   await chooseProjectAction(page, 'Save to a file');
   const path = await (await download).path();

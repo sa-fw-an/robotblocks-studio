@@ -45,6 +45,9 @@ export type ProjectStorage = {
   deleteProject(id: string): Promise<void>;
   saveToFile(untitled: string): Promise<{ fileName: string; bytes: Uint8Array }>;
   openFromFile(bytes: Uint8Array, choose: ChooseForSameProject): Promise<OpenProblem[]>;
+  /** The device file a project was opened from or saved to, so Save can write back to it (10 §7.1, §8). */
+  fileHandleOf(id: string): Promise<FileSystemFileHandle | undefined>;
+  keepFileHandle(id: string, handle: FileSystemFileHandle): Promise<void>;
   /** Opens a copy of an example as a new project in My Projects, with its asset files, so the example never changes. */
   openExample(projectText: string, readAssetFile: ReadAssetFile): Promise<OpenProblem[]>;
   /** The project open now, so opening another asks "Replace or merge?" only when it has blocks. */
@@ -140,6 +143,16 @@ async function deleteProject(running: Running, id: string): Promise<void> {
   await store.deleteProject(running.database, id);
 }
 
+// Read back from browser storage, so it is checked before use.
+async function fileHandleOf(database: Database, id: string) {
+  const handle = await database.read('fileHandles', id);
+  return handle instanceof FileSystemFileHandle ? handle : undefined;
+}
+
+function keepFileHandle(database: Database, id: string, handle: FileSystemFileHandle) {
+  return database.write([{ store: 'fileHandles', key: id, value: handle }]);
+}
+
 async function saveToFile(running: Running, untitled: string) {
   const project = running.program.read();
   const bytes = await makeSaveFile(running.database, running.program.save(), project.assets);
@@ -232,6 +245,8 @@ export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage 
     deleteProject: (id) => deleteProject(running, id),
     saveToFile: (untitled) => saveToFile(running, untitled),
     openFromFile: (bytes, choose) => openFromFile(running, bytes, choose),
+    fileHandleOf: (id) => fileHandleOf(parts.database, id),
+    keepFileHandle: (id, handle) => keepFileHandle(parts.database, id, handle),
     openExample: (projectText, readAssetFile) => openExample(running, projectText, readAssetFile),
     currentProject: () => parts.program.read(),
     mergeProject: (id, at) => mergeProject(parts, id, at),

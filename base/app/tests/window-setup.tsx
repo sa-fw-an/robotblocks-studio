@@ -8,7 +8,7 @@ import type {
   PlainValue,
   PluginContents,
 } from '@rbs/plugin-api';
-import { connectProgram, makeFindText, makeToolStore } from '../src/index';
+import { connectProgram, makeFindText, makeToolStore, watchInstallOffer } from '../src/index';
 import type { ExampleProject, FindText, PresetActions, ToolStore } from '../src/index';
 import { makeAnnouncer } from '../src/access/announcer';
 import { makeNotificationStore } from '../src/notifications/notification-store';
@@ -249,6 +249,7 @@ function windowProps(
     playerPage: () => Promise.resolve('<html>player</html>'),
     presets: makeFakePresets(noted.switchedPresets),
     mergeSpot: () => ({ x: 900, y: 40 }),
+    installOffer: watchInstallOffer(window),
   };
 }
 

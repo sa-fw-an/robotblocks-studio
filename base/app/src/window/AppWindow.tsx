@@ -8,9 +8,11 @@ import { Notifications } from '../notifications/Notifications';
 import type { NotificationStore } from '../notifications/notification-store';
 import type { ProjectSource } from '../project-source';
 import type { AppStorage } from '../storage';
+import { useFileActions } from '../storage/index';
 import type { ProjectStorage } from '../storage/index';
 import { listBaseSettings, readBaseSettings } from './base-settings';
 import { HelpButton } from './HelpButton';
+import type { InstallOffer } from './install-offer';
 import type { BaseSettingValues } from './base-settings';
 import { useDrawingFrames } from './due-visuals';
 import type { ExampleProject } from './ExamplesList';
@@ -100,6 +102,8 @@ export type AppWindowProps = {
   presets: PresetActions;
   // Where a merged project's blocks go: right of the blocks now, from the editor's layout (05 §11).
   mergeSpot: () => Position;
+  // The browser's offer to install the app, which Settings › Project shows (10 §9).
+  installOffer: InstallOffer;
 };
 
 function SkipLinks({ findText, hasStage }: { findText: FindText; hasStage: boolean }): ReactNode {
@@ -129,14 +133,13 @@ function useBaseSettings(props: AppWindowProps): BaseSettingValues {
 }
 
 // The window's settings, page-wide keys and drawing frames, which every layout has.
-function useWindowSetup(
-  rootRef: RefObject<HTMLDivElement | null>,
-  props: AppWindowProps,
-): BaseSettingValues {
+// The keys save and open files, so the questions that opening asks are drawn here too.
+function useWindowSetup(rootRef: RefObject<HTMLDivElement | null>, props: AppWindowProps) {
   const settings = useBaseSettings(props);
-  useWindowKeys(rootRef, props);
+  const files = useFileActions({ ...props, storage: props.projectStorage });
+  useWindowKeys(rootRef, { ...props, files });
   useDrawingFrames(props.engine);
-  return settings;
+  return { settings, fileDialogs: files.dialogs };
 }
 
 // The settings screen lists the App's own sections, then one per plugin (09 §12).
@@ -170,6 +173,7 @@ function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
       }}
       presets={props.presets}
       mergeSpot={props.mergeSpot}
+      installOffer={props.installOffer}
     />
   );
   return <SettingsScreen {...props} sections={sections} projectActions={projectActions} />;
@@ -263,7 +267,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
   const rootRef = useRef<HTMLDivElement>(null);
   const isPhone = useLayoutSize() === 'phone';
   const phone = usePhoneView(props.isDragging);
-  const settings = useWindowSetup(rootRef, props);
+  const { settings, fileDialogs } = useWindowSetup(rootRef, props);
   const parts: PieceParts = { kernel, findText };
   const hasStage = listPieces(kernel.registry, 'stage').length > 0;
   const statusBar = drawStatusBar(props, parts, phone.choose);
@@ -295,6 +299,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
         phoneStatusBar={isPhone ? statusBar : undefined}
       />
       {isPhone ? bottomBar : statusBar}
+      {fileDialogs}
     </div>
   );
 }

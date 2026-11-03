@@ -5,6 +5,8 @@ import type { Position } from '@rbs/plugin-api';
 import type { OpenProblem } from '@rbs/program';
 import type { FindText } from '../find-text';
 import { fillWords } from '../window/language-files';
+import type { PickedFile } from './pick-file';
+import type { ChooseForSameProject } from './project-files';
 import type { ProjectStorage } from './project-storage';
 
 /** How to open a project while another one with blocks is open: in its place, or merged into it (05 §11). */
@@ -46,6 +48,41 @@ export async function openAsChosen(
 ): Promise<OpenProblem[] | undefined> {
   if (choice === undefined) return undefined;
   return choice === 'merge' ? ways.merge(mergeSpot()) : ways.replace();
+}
+
+/** What opening a project file needs: storage, the "Replace or merge?" question, and where merged blocks go. */
+export type FileOpening = {
+  storage: ProjectStorage;
+  askHowToOpen: (title: string) => Promise<OpenChoice | undefined>;
+  mergeSpot: () => Position;
+};
+
+// The project opened from a file keeps the file, so Save writes back to it (10 §8). A merged file stays apart.
+async function openInPlace(
+  storage: ProjectStorage,
+  bytes: Uint8Array,
+  picked: PickedFile,
+  choose: ChooseForSameProject,
+): Promise<OpenProblem[]> {
+  const problems = await storage.openFromFile(bytes, choose);
+  const { handle } = picked;
+  if (handle !== undefined) await storage.keepFileHandle(storage.currentProject().id, handle);
+  return problems;
+}
+
+/** Opens a project file the way the user chooses. My Projects and Ctrl/Cmd+O both open files this way. */
+export async function openProjectFile(
+  { storage, askHowToOpen, mergeSpot }: FileOpening,
+  picked: PickedFile,
+  choose: ChooseForSameProject,
+): Promise<OpenProblem[] | undefined> {
+  const choice = await askHowToOpen(picked.file.name);
+  const bytes = new Uint8Array(await picked.file.arrayBuffer());
+  const ways = {
+    replace: () => openInPlace(storage, bytes, picked, choose),
+    merge: (at: Position) => storage.mergeFromFile(bytes, at),
+  };
+  return openAsChosen(choice, ways, mergeSpot);
 }
 
 type OpenChoiceQuestionProps = { question: OpenQuestion; findText: FindText };

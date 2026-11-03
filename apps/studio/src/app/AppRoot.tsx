@@ -38,6 +38,7 @@ import type {
   EditorState,
   EditorViewStore,
   FindText,
+  InstallOffer,
   NotificationStore,
   OpenReport,
   ProjectSource,
@@ -84,6 +85,8 @@ export type AppParts = {
   editorState: EditorState;
   // The open tool windows. Made once, so they stay open across rebuilds (09 §14).
   toolStore: ToolStore;
+  // The browser's offer to install the app, heard from the very start (10 §9).
+  installOffer: InstallOffer;
 };
 
 // Reads the App's own settings, and draws blocks at the block size setting, live (09 §8.1).
@@ -271,6 +274,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       playerPage={(project) => makePlayerFile(project, set.base.assets)}
       presets={presets}
       mergeSpot={() => findMergeSpot(editor.layoutsFor(parts.source.read()))}
+      installOffer={parts.installOffer}
     />
   );
 }

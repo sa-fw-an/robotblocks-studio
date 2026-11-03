@@ -130,7 +130,8 @@
   .rbs-picker-input,
   .rbs-plugin-tools input,
   .rbs-preset-form input:not([type='file']),
-  .rbs-dialog-box-body input
+  .rbs-dialog-box-body input,
+  .rbs-title-field
 ) {
   border: 1px solid var(--rbs-border-strong);
   border-radius: var(--rbs-radius-control);
