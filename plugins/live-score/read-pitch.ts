@@ -1,8 +1,7 @@
 /** A pitch as a staff writes it: its letter as a step above C (C is 0, B is 6), its sharps (more than 0) or flats (less than 0), its octave, and how many cents it is off that name. */
 export type StaffPitch = { letter: number; alter: number; octave: number; cents: number };
 
-/** The letter names, C to B: a pitch's letter is its place in this list. */
-export const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+const LETTERS = ['c', 'd', 'e', 'f', 'g', 'a', 'b'];
 export const SOLFEGE = ['do', 're', 'mi', 'fa', 'sol', 'la', 'ti'];
 export const EAST_INDIAN = ['sa', 're', 'ga', 'ma', 'pa', 'dha', 'ni'];
 const ALTER_OF_SIGN: Record<string, number> = {
@@ -43,7 +42,7 @@ const HERTZ_PITCH = /^(\d+(?:\.\d+)?)\s*Hz$/;
 // Solfège first, so `sol` isn't read as `sa`, then East Indian names, then letters.
 function readLetter(name: string): { letter: number; signs: string } | undefined {
   for (const names of [SOLFEGE, EAST_INDIAN, LETTERS]) {
-    const letter = names.findIndex((start) => name.startsWith(start.toLowerCase()));
+    const letter = names.findIndex((start) => name.startsWith(start));
     const found = names[letter];
     if (found !== undefined) return { letter, signs: name.slice(found.length) };
   }
