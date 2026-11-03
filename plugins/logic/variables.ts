@@ -4,7 +4,7 @@ import memory from './memory';
 import { isSameName, nameKey } from './names';
 import { isValue } from './values';
 
-type VariableInfo = { name: string; startingValue: Value; isJustForThisThread: boolean };
+export type VariableInfo = { name: string; startingValue: Value; isJustForThisThread: boolean };
 
 export const VARIABLE_NAME_SLOT = {
   type: 'name',
@@ -16,7 +16,7 @@ function isPlainList(plain: PlainValue | undefined): plain is readonly PlainValu
   return Array.isArray(plain);
 }
 
-function readVariableInfo(entry: PlainValue): VariableInfo | undefined {
+export function readVariableInfo(entry: PlainValue): VariableInfo | undefined {
   if (!isPlainObject(entry)) return undefined;
   const { name, startingValue = 0, justForThisThread = false } = entry;
   if (typeof name !== 'string' || typeof justForThisThread !== 'boolean') return undefined;
