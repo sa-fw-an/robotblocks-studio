@@ -144,6 +144,7 @@
     "seed": "Seed {seed}",
     "pieceFailed": "This part stopped working",
     "openSettings": "Settings",
+    "help": { "open": "Help", "shortcuts": "Keyboard shortcuts" },
     "settings": {
       "title": "Settings",
       "close": "Close settings",

@@ -142,6 +142,7 @@
     "seed": "Semilla {seed}",
     "pieceFailed": "Esta parte dejó de funcionar",
     "openSettings": "Ajustes",
+    "help": { "open": "Ayuda", "shortcuts": "Atajos de teclado" },
     "settings": {
       "title": "Ajustes",
       "close": "Cerrar ajustes",

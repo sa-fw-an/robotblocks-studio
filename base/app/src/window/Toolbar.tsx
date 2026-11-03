@@ -12,9 +12,10 @@ import type { RunEngine, RunSource } from './run-source';
 // The base's round order numbers, so plugins can fit pieces between them (09 §3.2).
 const TITLE_ORDER = 200;
 const UNDO_REDO_ORDER = 300;
+const HELP_ORDER = 850;
 const SETTINGS_ORDER = 900;
 
-/** What the toolbar needs: the run, the project, plugin pieces, the save state and the settings button. */
+/** What the toolbar needs: the run, the project, plugin pieces, the save state, and the help and settings buttons. */
 export type ToolbarProps = {
   run: RunSource;
   engine: RunEngine;
@@ -24,6 +25,8 @@ export type ToolbarProps = {
   registry: Pick<Registry, 'pieces'>;
   parts: PieceParts;
   saveStatus: ReactNode;
+  // The Help button, with the Help menu it opens (09 §11).
+  helpButton: ReactNode;
   // The gear button, which opens the settings screen (09 §12).
   settingsButton: ReactNode;
 };
@@ -44,8 +47,11 @@ function startItems({ project, saveStatus, parts }: ToolbarProps): BuiltInItem[]
   ];
 }
 
-function endItems({ settingsButton }: ToolbarProps): BuiltInItem[] {
-  return [{ order: SETTINGS_ORDER, name: 'settings', view: settingsButton }];
+function endItems({ helpButton, settingsButton }: ToolbarProps): BuiltInItem[] {
+  return [
+    { order: HELP_ORDER, name: 'help', view: helpButton },
+    { order: SETTINGS_ORDER, name: 'settings', view: settingsButton },
+  ];
 }
 
 /** The toolbar: `toolbar.start`, the base's `toolbar.run`, then `toolbar.end` (09 §3). */
