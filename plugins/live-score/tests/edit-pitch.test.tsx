@@ -28,12 +28,12 @@ function notePlayed(changes: PlainObject = {}): SentMessage {
 
 const SOL_4: ProjectBlock = { name: 'music.pitch', slots: { pitch: { name: 'sol', octave: 4 } } };
 
-async function showPitch(pitchBlock: ProjectBlock) {
+async function showPitch(pitchBlock: ProjectBlock, played = notePlayed()) {
   const { program, applied } = fakeProgram({ p1: pitchBlock });
   const liveScore = await showLiveScore((base) => {
     base.program = program;
   });
-  await liveScore.send(notePlayed());
+  await liveScore.send(played);
   const head = document.querySelector('[data-block="p1"]') ?? document.body;
   return { liveScore, applied, head };
 }
@@ -108,5 +108,42 @@ test('a pitch from a plugged block is not changed, and the score says why', asyn
   expect(applied).toEqual([]);
   expect(screen.getByRole('status').textContent).toBe(
     'This comes from other blocks. Change it in the blocks.',
+  );
+});
+
+const MI_4: ProjectBlock = { name: 'music.pitch', slots: { pitch: { name: 'mi', octave: 4 } } };
+
+test('inside a transpose up 2, mi up one step is written fa and shows sol 4, without the old sharp', async () => {
+  const played = notePlayed({ pitches: ['fa♯ 4'], noteShift: 2, pitchShifts: [2] });
+  const { applied, head } = await showPitch(MI_4, played);
+
+  fireEvent.keyDown(head, { key: ' ' });
+  fireEvent.keyDown(head, { key: 'ArrowUp' });
+
+  expect(applied[0]?.changes[0]).toMatchObject({ after: { name: 'fa', octave: 4 } });
+  expect(screen.getByRole('status').textContent).toBe('Changed to sol 4.');
+});
+
+test('outside a transpose a pitch keeps its sharp as it steps: fa♯ up one is sol♯', async () => {
+  const sharp: ProjectBlock = { name: 'music.pitch', slots: { pitch: { name: 'fa#', octave: 4 } } };
+  const { applied, head } = await showPitch(sharp, notePlayed({ pitches: ['fa♯ 4'] }));
+
+  fireEvent.keyDown(head, { key: ' ' });
+  fireEvent.keyDown(head, { key: 'ArrowUp' });
+
+  expect(applied[0]?.changes[0]).toMatchObject({ after: { name: 'sol#', octave: 4 } });
+  expect(screen.getByRole('status').textContent).toBe('Changed to sol♯ 4.');
+});
+
+test('a pitch inside an invert is not changed, and the score says why', async () => {
+  const played = notePlayed({ pitches: ['do 4'], noteShift: null, pitchShifts: [null] });
+  const { applied, head } = await showPitch(MI_4, played);
+
+  fireEvent.keyDown(head, { key: ' ' });
+  fireEvent.keyDown(head, { key: 'ArrowUp' });
+
+  expect(applied).toEqual([]);
+  expect(screen.getByRole('status').textContent).toBe(
+    'Blocks like invert around this note move each pitch differently. Change it in the blocks.',
   );
 });

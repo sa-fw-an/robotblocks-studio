@@ -53,7 +53,7 @@ function addChanges(project: Project, parent: BlockId, key: number) {
   return { noteId, changes };
 }
 
-/** Adds a quarter note of the row's pitch after the note block that played just before the spot, in one edit step. Gives the words to show. */
+/** Adds a quarter note that sounds at the row's pitch after the note block that played just before the spot, in one edit step. Gives the words to show. */
 export function addNote(api: PluginApi, keeper: ScoreKeeper, spot: RollSpot): string {
   const project = api.program.read();
   const thread = keeper.score.threads.find((candidate) => candidate.id === spot.thread);
@@ -63,7 +63,10 @@ export function addNote(api: PluginApi, keeper: ScoreKeeper, spot: RollSpot): st
   if (found.before !== undefined && countPlays(keeper.score, found.before.block) !== 1) {
     return api.text.find('edit.notOnce');
   }
-  const { noteId, changes } = addChanges(project, found.parent, spot.key);
+  // The new note sits where the note before it does, so the same transpose moves it: write it that much lower.
+  const shift = found.before === undefined ? 0 : found.before.shift;
+  if (shift === null) return api.text.find('edit.unevenShift');
+  const { noteId, changes } = addChanges(project, found.parent, spot.key - shift);
   api.program.apply({ label: 'live-score.steps.add', source: 'tool', changes, focus: [noteId] });
   return api.text.find('edit.added').replace('{value}', keyName(spot.key));
 }

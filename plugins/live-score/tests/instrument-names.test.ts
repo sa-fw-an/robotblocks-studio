@@ -12,8 +12,9 @@ function noteOn(instrument: string, start: number, pitches = ['C 4']): LiveNote 
     wholeNotesPlayed: makeFraction(0, 1),
     noteValue: makeFraction(1, 4),
     block: 'n1',
-    pitches: pitches.map((text) => ({ text, block: 'p1', isHeld: false })),
+    pitches: pitches.map((text) => ({ text, block: 'p1', isHeld: false, shift: 0 })),
     drums: [],
+    shift: 0,
     bar: 1,
   };
 }

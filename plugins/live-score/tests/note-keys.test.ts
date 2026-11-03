@@ -41,6 +41,7 @@ function noteOf(value: string, bar: number): LiveNote {
     block: 'n1',
     pitches: [],
     drums: [],
+    shift: 0,
     bar,
   };
 }

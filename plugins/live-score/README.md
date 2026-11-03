@@ -56,8 +56,8 @@ a stack's pickup and for edits.
   - Drag a pitch head up or down (or Up and Down on a picked pitch): the `music.pitch` block's
     pitch moves one written step at a time, in the kind of names it already uses (`sol` to `la`,
     `G` to `A`), keeping its accidental; past `ti` it goes to `do` an octave up. In the piano
-    roll a row is one step. Every head of that block moves at once. A pitch typed in hertz or as
-    a scale degree can only be changed in the blocks.
+    roll a row is one step. Heads rise as many semitones as the block (`mi` to `fa` in `transpose
+    2` shows `sol 4`); hertz, a scale degree or a null `pitchShifts` (`invert`) change only in blocks.
   - Drag the end of a piano-roll bar (or Shift+Left and Shift+Right on a picked note or drum):
     the `music.note` block's value, snapped to 1, 1/2, 1/4, 1/8, 1/16 or 1/32, saved as the
     note value slot saves it (`1`, `1/2`…). Every note of that block grows or shrinks at once.
@@ -71,11 +71,11 @@ a stack's pickup and for edits.
     `radius` for an arc, `x` and `y` for set x/y). Enter writes the changed numbers, Escape or
     clicking away closes it, and focus goes back to the move. Only numbers typed in can change.
   - Click an empty spot in a thread's piano roll (or Insert on a picked roll bar, for just after
-    it): a new `music.note` with a 1/4 value holding a `music.pitch` of that row (a letter, with
-    a sharp for a black key), linked as the `next` of the note block that played just before
-    that spot, or at the end of the thread's stack (from `run.threadStarted`'s `stack`) when
-    none did. Only when that note block played exactly once; otherwise the score says why. The
-    new note shows at the next Play.
+    it): a new `music.note` with a 1/4 value holding a `music.pitch` of that row less the
+    `noteShift` there (a letter, sharp for a black key: C5 in `transpose 2` writes A♯4), linked
+    as the `next` of the note block that played just before that spot, or at the end of the
+    thread's stack (`run.threadStarted`'s `stack`) when none did. Only when that note block
+    played exactly once, with a shift not null; otherwise the score says why.
   - T, or Tie in the toolbar (shown while a note is picked, for touch): puts its `music.note`
     and the next one (the block right after it) in a new `music.tie`, or takes the `tie` it is in
     away. A tie joins only a pitch both notes play, so a chord ties just the pitches it shares
