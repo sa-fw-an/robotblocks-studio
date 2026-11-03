@@ -59,6 +59,20 @@ test('One drag = one undo step.', async () => {
   expect(mounted.source.canUndo()).toBe(false);
 });
 
+// iPhone Safari sends every event of a touch to the element first touched, even once a drag has taken it off the page.
+test('a finger drag still drops the block when its moves go only to the block it pressed', async () => {
+  const mounted = await mountEditor(makeProject());
+  const pressed = block('repeat 4');
+  const finger = { pointerId: 3, pointerType: 'touch', button: 0, isPrimary: true };
+
+  fireEvent.pointerDown(pressed, { ...finger, clientX: 10, clientY: 10 });
+  fireEvent.pointerMove(pressed, { ...finger, clientX: 110, clientY: 210 });
+  expect(pressed.isConnected).toBe(false);
+  fireEvent.pointerUp(pressed, { ...finger, clientX: 110, clientY: 210 });
+
+  expect(mounted.source.read().stacks[1]).toEqual({ top: 'b1', x: 100, y: 200 });
+});
+
 test('a block dropped near a spot snaps there', async () => {
   const mounted = await mountEditor(makeProject());
   const spot = pointUnder(mounted, 'a2');
