@@ -238,6 +238,28 @@
   text-align: start;
 }
 
+/* About: the app's name stands out, its version is quiet, then short sections of plain words (09 §11). */
+.rbs-about p {
+  margin: 0 0 0.5rem;
+}
+
+.rbs-about .rbs-about-name {
+  margin: 0;
+  font-size: var(--rbs-text-lg);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-about .rbs-about-version {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+.rbs-about h3 {
+  margin: 1.25rem 0 0.375rem;
+  font-size: var(--rbs-text-md);
+  font-weight: var(--rbs-weight-strong);
+}
+
 .rbs-export-extension {
   margin-inline-start: auto;
   color: var(--ui-muted);

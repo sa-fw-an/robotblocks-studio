@@ -7,6 +7,8 @@ export default defineBlock({
   name: 'hertz',
   palette: 'pitch',
   shape: 'command',
+  // Plays the pitch at 440 hertz, the A that orchestras tune to.
+  example: { name: 'music.note', inside: { do: [{ name: 'music.hertz', slots: { hz: 440 } }] } },
   slots: { hz: { type: 'number', default: 392, rules: { more: 0 }, quickPicks: [220, 392, 440] } },
   belongsInside: ['music.note'],
   // The pitch Holders around it, like transpose, change it too.

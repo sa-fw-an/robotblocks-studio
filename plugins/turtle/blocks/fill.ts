@@ -9,6 +9,13 @@ export default defineBlock({
   name: 'fill',
   palette: 'pen',
   shape: 'holder',
+  // Draws two sides of a square; fill closes the shape and fills it, so a triangle shows.
+  example: {
+    name: 'turtle.fill',
+    inside: {
+      do: [{ name: 'turtle.forward' }, { name: 'turtle.right' }, { name: 'turtle.forward' }],
+    },
+  },
   mouths: ['do'],
   *run(ctx) {
     const modes = ctx.memory(memory);

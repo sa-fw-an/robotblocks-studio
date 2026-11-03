@@ -1,14 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { CSSProperties, KeyboardEvent, RefObject } from 'react';
 import type { BlockId, Position } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
-import { useContractOnClose, useFocusReturn } from '@rbs/plugin-api';
-import { useCloseOnPressOutside } from '../press-outside';
-import { growOrigin } from '../popup-motion';
-import { isRightToLeft } from '../reading-direction';
+import { Menu } from '../menu';
+import type { MenuItem } from '../menu';
 import { copyToClipboard, deleteBlocks, duplicateBlocks, pasteClipboard } from './block-actions';
 import type { BlockEditor } from './block-editor';
-import { Icon } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
 import { isSlotHidden } from './block-form';
@@ -18,11 +13,8 @@ import {
   makeExpandAllStep,
   makeFoldStep,
 } from './collapse-steps';
-import { placeMenu } from './menu-place';
 import { goHome, screenToWorld } from './pan-zoom';
 import { makeTidyStep } from './tidy-up';
-
-type MenuItem = { words: string; icon: IconName; act: () => void };
 
 // What a menu item may depend on: the editor, and the block or the world point the menu is for.
 type MenuFor = { editor: BlockEditor; block: BlockId; world: Position };
@@ -176,75 +168,6 @@ const WORKSPACE_MENU: readonly MenuEntry[] = [
   { words: 'editor.undo', icon: 'undo', isShown: canUndo, act: undo },
   { words: 'editor.redo', icon: 'redo', isShown: canRedo, act: redo },
 ];
-
-function moveFocus(event: KeyboardEvent<HTMLDivElement>): void {
-  const items = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')];
-  const index = items.findIndex((item) => item === document.activeElement);
-  const step = event.key === 'ArrowDown' ? 1 : -1;
-  items[(index + step + items.length) % items.length]?.focus();
-}
-
-// Escape closes the menu only; it must not also stop the program (09 §7.1).
-function pressMenuKey(event: KeyboardEvent<HTMLDivElement>, close: () => void): void {
-  if (event.key === 'Escape') {
-    event.preventDefault();
-    close();
-  }
-  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') moveFocus(event);
-}
-
-// Measured before the first paint, so the menu never shows off screen, and it grows from the point it opened at.
-function useMenuSpot(list: RefObject<HTMLDivElement | null>, at: Position): CSSProperties {
-  const [spot, setSpot] = useState<CSSProperties>({ left: at.x, top: at.y });
-  useLayoutEffect(() => {
-    const menu = list.current;
-    if (menu === null) return;
-    const size = { width: menu.offsetWidth, height: menu.offsetHeight };
-    const windowSize = { width: window.innerWidth, height: window.innerHeight };
-    const place = placeMenu(at, size, windowSize, isRightToLeft(menu));
-    setSpot({ ...place, transformOrigin: growOrigin(at, { ...place, ...size }) });
-  }, [list, at]);
-  return spot;
-}
-
-/** A normal list with arrow-key focus at a point on the page; Escape or a press outside closes it (08 §10, 09 §7). */
-function Menu(props: { label: string; at: Position; items: MenuItem[]; close: () => void }) {
-  const list = useRef<HTMLDivElement>(null);
-  const spot = useMenuSpot(list, props.at);
-  useContractOnClose(list);
-  useFocusReturn();
-  useEffect(() => {
-    list.current?.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus();
-  }, []);
-  useCloseOnPressOutside(list, props.close);
-  return (
-    <div
-      ref={list}
-      role="menu"
-      aria-label={props.label}
-      className="rbs-menu"
-      style={spot}
-      onKeyDown={(event) => {
-        pressMenuKey(event, props.close);
-      }}
-    >
-      {props.items.map((item) => (
-        <button
-          key={item.words}
-          type="button"
-          role="menuitem"
-          onClick={() => {
-            props.close();
-            item.act();
-          }}
-        >
-          <Icon name={item.icon} />
-          {item.words}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 // Adding an optional slot opens its picker; a picked value shows it (08 §4.2).
 function addOptionalSlot(editor: BlockEditor, block: BlockId, slot: string): void {

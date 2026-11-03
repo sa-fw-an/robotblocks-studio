@@ -78,6 +78,7 @@ export type { BlockEditor, BlockEditorParts, EditorState } from './editor/block-
 export type { MeasureText } from './editor/layout-types';
 export { makeMoveStep } from './editor/move-step';
 export type { BlockRegistry, MovingBlocks } from './editor/moving-blocks';
+export { BlockHelpList } from './editor/block-help-list';
 export { HiddenProblemNotice } from './editor/hidden-problem';
 export { showBlock } from './editor/show-block';
 export { PaletteBar } from './editor/palette-bar';

@@ -8,6 +8,7 @@ import type { ProjectSource } from '../project-source';
 import type { AppStorage } from '../storage';
 import type { ProjectStorage } from '../storage/index';
 import { listBaseSettings, readBaseSettings } from './base-settings';
+import { HelpButton } from './HelpButton';
 import type { BaseSettingValues } from './base-settings';
 import { useDrawingFrames } from './due-visuals';
 import type { ExampleProject } from './ExamplesList';
@@ -55,6 +56,8 @@ export type AppWindowProps = {
   storage: AppStorage;
   userSettings: UserSettings;
   findText: FindText;
+  // The app's release version, which Help ▸ About shows; the join knows it from its build (09 §11).
+  appVersion: string;
   // The language findText speaks: the setting's, once its words have arrived (10 §3.2).
   wordsLanguage: string;
   // Each language the base has words for, by code, with its name in that language (09 §9.1).
@@ -78,6 +81,9 @@ export type AppWindowProps = {
   showBlock: (block: BlockId) => void;
   palettes: ReactNode;
   workspace: ReactNode;
+  // Every block the palettes show, with its help, for Help ▸ Block help (09 §11.1).
+  // It gets a way to close Block help and show the Blocks tab, for an example dragged out of it.
+  blockHelp: (showBlocks: () => void) => ReactNode;
   // True while blocks are being dragged: on a phone the palette drawer then slides away (08 §13.2).
   isDragging: boolean;
   // The open tool windows, kept by the App across rebuilds (09 §6).
@@ -218,6 +224,32 @@ function drawStatusBar(
   );
 }
 
+function drawToolbar(
+  props: AppWindowProps,
+  parts: PieceParts,
+  settings: { slowSeconds: number; choosePhoneView: (view: PhoneView) => void },
+): ReactNode {
+  return (
+    <Toolbar
+      {...props}
+      slowSeconds={settings.slowSeconds}
+      registry={props.kernel.registry}
+      parts={parts}
+      helpButton={
+        <HelpButton
+          findText={props.findText}
+          blockHelp={props.blockHelp}
+          showBlocks={() => {
+            settings.choosePhoneView('blocks');
+          }}
+          appVersion={props.appVersion}
+        />
+      }
+      settingsButton={<SettingsButton {...props} />}
+    />
+  );
+}
+
 /** The whole window: its nine named spaces, filled by the base, the editor and the plugins' pieces (09 §3). */
 export function AppWindow(props: AppWindowProps): ReactNode {
   const { kernel, findText } = props;
@@ -243,13 +275,10 @@ export function AppWindow(props: AppWindowProps): ReactNode {
     <div ref={rootRef} className="rbs-window" {...phoneAttributes(isPhone, phone)}>
       <SkipLinks findText={findText} hasStage={hasStage} />
       {props.notices}
-      <Toolbar
-        {...props}
-        slowSeconds={settings.slowSpeed}
-        registry={kernel.registry}
-        parts={parts}
-        settingsButton={<SettingsButton {...props} />}
-      />
+      {drawToolbar(props, parts, {
+        slowSeconds: settings.slowSpeed,
+        choosePhoneView: phone.choose,
+      })}
       <WindowMiddle
         {...props}
         registry={kernel.registry}

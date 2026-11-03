@@ -4,6 +4,7 @@ import {
   AccessProvider,
   AppWindow,
   BASE_ENGLISH,
+  BlockHelpList,
   HiddenProblemNotice,
   LiveRegions,
   PaletteBar,
@@ -39,6 +40,7 @@ import { downloadProject, SaveStatus } from '@rbs/app/storage';
 import type { ProjectStorage } from '@rbs/app/storage';
 import { isBlockShown } from '@rbs/kernel';
 import type { BlockId } from '@rbs/plugin-api';
+import studioPackage from '../../package.json' with { type: 'json' };
 import { SHIPPED_EXAMPLES } from '../examples/shipped-examples';
 import { keepLoadedFilesOffline } from '../offline/keep-files-offline';
 import { makePlayerFile } from '../player/player-file';
@@ -231,6 +233,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       storage={storage.appStorage}
       userSettings={parts.userSettings}
       findText={findText}
+      appVersion={studioPackage.version}
       wordsLanguage={props.shownLanguage}
       languages={OFFERED_LANGUAGES}
       announcer={parts.announcer}
@@ -247,6 +250,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       }}
       palettes={<PaletteBar editor={editor} userSettings={parts.userSettings} />}
       workspace={<Workspace editor={editor} />}
+      blockHelp={(showBlocks) => <BlockHelpList editor={editor} showBlocks={showBlocks} />}
       isDragging={props.isDragging}
       toolStore={parts.toolStore}
       blocksPicture={() => drawEditorBlocks(editor, parts.source.read())}

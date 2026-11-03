@@ -55,6 +55,11 @@ const TOY_BLOCKS = [
     mouths: ['do'],
     slots: { times: { type: 'number', default: 4 } },
     run: () => undefined,
+    example: {
+      name: 'toy.repeat',
+      slots: { times: 3 },
+      inside: { do: [{ name: 'toy.step', slots: { far: 5 } }, { name: 'toy.say' }] },
+    },
   }),
   defineBlock({
     name: 'if-else',

@@ -4,6 +4,8 @@ export default defineBlock({
   name: 'random',
   palette: 'number',
   shape: 'value',
+  // Prints a dice throw, from 1 to 6.
+  example: { name: 'logic.print', plugged: { value: { name: 'logic.random', slots: { to: 6 } } } },
   gives: 'number',
   slots: {
     from: { type: 'number', default: 1, rules: { whole: true } },
