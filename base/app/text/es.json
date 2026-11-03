@@ -142,6 +142,7 @@
     "seed": "Semilla {seed}",
     "pieceFailed": "Esta parte dejó de funcionar",
     "openSettings": "Ajustes",
+    "more": "Más",
     "help": {
       "open": "Ayuda",
       "blockHelp": "Ayuda de bloques",

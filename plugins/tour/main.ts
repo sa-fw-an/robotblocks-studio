@@ -13,6 +13,7 @@ export default definePlugin({
       space: 'toolbar.end',
       order: TOUR_BUTTON_ORDER,
       label: 'tour.start',
+      icon: 'compass',
       view: TourButton,
     },
   ],

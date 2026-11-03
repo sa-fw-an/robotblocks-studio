@@ -144,6 +144,7 @@
     "seed": "Seed {seed}",
     "pieceFailed": "This part stopped working",
     "openSettings": "Settings",
+    "more": "More",
     "help": {
       "open": "Help",
       "blockHelp": "Block help",

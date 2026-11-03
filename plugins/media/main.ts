@@ -41,6 +41,7 @@ export default definePlugin({
       space: 'toolbar.end',
       order: 200,
       label: 'media.add-file.label',
+      icon: 'addImage',
       view: AddFileButton,
     },
   ],
