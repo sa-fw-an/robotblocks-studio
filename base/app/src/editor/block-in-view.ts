@@ -1,12 +1,11 @@
 import type { BlockId } from '@rbs/plugin-api';
 import { distanceFromStart, isRightToLeft } from '../reading-direction';
 import type { BlockEditor } from './block-editor';
+import { overlaps, worldArea } from './area';
+import type { Area } from './area';
 import type { StackLayout } from './layout-types';
 import { limitZoom } from './workspace-view';
 import type { Camera } from './workspace-view';
-
-// A box in workspace px, measured from the workspace's starting edge and its top (08 §4.3).
-type Area = { left: number; top: number; right: number; bottom: number };
 
 // How far a shown block stays from the edges of the clear part of the workspace, in screen px.
 const SHOW_MARGIN = 40;
@@ -15,21 +14,16 @@ function hasRoom(area: Area): boolean {
   return area.right > area.left && area.bottom > area.top;
 }
 
-function overlaps(first: Area, second: Area): boolean {
-  return (
-    first.left < second.right &&
-    second.left < first.right &&
-    first.top < second.bottom &&
-    second.top < first.bottom
-  );
-}
-
 function widthOf(area: Area): number {
   return area.right - area.left;
 }
 
 function heightOf(area: Area): number {
   return area.bottom - area.top;
+}
+
+function sizeOf(area: Area): number {
+  return widthOf(area) * heightOf(area);
 }
 
 // The page elements drawn over the blocks, like the stage card and the corner buttons, that show now (08 §12).
@@ -67,26 +61,18 @@ function findClearArea(whole: Area, covers: readonly Area[]): Area {
   for (const cover of covers) {
     areas = areas.flatMap((area) => (overlaps(area, cover) ? stripsAround(area, cover) : [area]));
   }
-  let biggest: Area | undefined;
+  let biggest = areas[0] ?? whole;
   for (const area of areas) {
-    if (
-      biggest === undefined ||
-      widthOf(area) * heightOf(area) > widthOf(biggest) * heightOf(biggest)
-    ) {
-      biggest = area;
-    }
+    if (sizeOf(area) > sizeOf(biggest)) biggest = area;
   }
-  return biggest ?? whole;
+  return biggest;
 }
 
 // The block's box in the world, or undefined when it is not laid out (it was deleted, or a collapsed block hides it).
 function findWorldBox(layouts: readonly StackLayout[], block: BlockId): Area | undefined {
   for (const stack of layouts) {
     const box = stack.boxes.find((candidate) => candidate.id === block);
-    if (box === undefined) continue;
-    const left = stack.x + box.x;
-    const top = stack.y + box.y;
-    return { left, top, right: left + box.width, bottom: top + box.height };
+    if (box !== undefined) return worldArea(stack, box);
   }
   return undefined;
 }

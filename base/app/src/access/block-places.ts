@@ -4,7 +4,6 @@ import type {
   Project,
   ProjectBlock,
   ProjectSlotValue,
-  Stack,
 } from '@rbs/plugin-api';
 import { isList, mouthsOf } from '@rbs/plugin-api';
 import { pluggedBlockId } from '@rbs/program';
@@ -87,9 +86,4 @@ export function mapPlaces(project: Project, findBlock: FindBlock): Map<BlockId, 
     addRow(walk, row, { stackTop: stack.top, holder: undefined, row, level: 1 });
   }
   return walk.places;
-}
-
-/** Stacks top to bottom, then left to right: the order Ctrl ↓ walks (08 §13.3). */
-export function sortStacks(stacks: readonly Stack[]): Stack[] {
-  return stacks.toSorted((first, second) => first.y - second.y || first.x - second.x);
 }

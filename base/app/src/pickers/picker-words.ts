@@ -23,8 +23,3 @@ export const PickerWordsContext = createContext<PickerWords>({
   announcer: { announce: () => undefined },
   measureText: (text, fontSize) => text.length * fontSize * GUESSED_LETTER_WIDTH,
 });
-
-/** Puts values into a text's `{name}` gaps, like `Pick {min} or more.` */
-export function fillIn(text: string, values: Record<string, string>): string {
-  return text.replace(/\{(\w+)\}/g, (gap, name: string) => values[name] ?? gap);
-}

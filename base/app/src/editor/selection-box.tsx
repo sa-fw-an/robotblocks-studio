@@ -1,13 +1,12 @@
 import { useStore } from 'zustand';
 import type { BlockId, Position } from '@rbs/plugin-api';
+import { overlaps, worldArea } from './area';
+import type { Area } from './area';
 import type { BlockEditor } from './block-editor';
-import type { BlockBox, StackLayout } from './layout-types';
 import type { PressHandlers } from './pointer-press';
 import { screenToWorld } from './pan-zoom';
 import { addToSelection } from './selection';
 import type { SelectionBox } from './workspace-view';
-
-type Area = { left: number; top: number; right: number; bottom: number };
 
 function areaBetween(first: Position, second: Position): Area {
   return {
@@ -18,17 +17,6 @@ function areaBetween(first: Position, second: Position): Area {
   };
 }
 
-function isTouching(stack: StackLayout, block: BlockBox, area: Area): boolean {
-  const left = stack.x + block.x;
-  const top = stack.y + block.y;
-  return (
-    left < area.right &&
-    left + block.width > area.left &&
-    top < area.bottom &&
-    top + block.height > area.top
-  );
-}
-
 // The stacks' own blocks that the box touches; what is inside them comes with them (08 §8).
 function listBlocksInBox(editor: BlockEditor, box: SelectionBox): BlockId[] {
   const area = areaBetween(screenToWorld(editor, box.from), screenToWorld(editor, box.to));
@@ -36,7 +24,7 @@ function listBlocksInBox(editor: BlockEditor, box: SelectionBox): BlockId[] {
     .layoutsFor(editor.source.read())
     .flatMap((stack) =>
       stack.boxes
-        .filter((block) => block.depth === 1 && isTouching(stack, block, area))
+        .filter((block) => block.depth === 1 && overlaps(worldArea(stack, block), area))
         .map((block) => block.id),
     );
 }
