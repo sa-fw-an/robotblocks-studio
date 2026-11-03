@@ -117,3 +117,25 @@ test('Insert on a picked piano-roll note adds a note of its row just after it', 
 
   expect(applied[0]?.changes.at(-1)).toMatchObject({ parent: 'n1', after: 'score2' });
 });
+
+test('a note added after a note inside a transpose up 2 is written 2 lower, so it sounds as its row', async () => {
+  const { applied, roll } = await showRoll(notePlayed({ noteShift: 2, pitchShifts: [2] }));
+
+  fireEvent.click(roll, { clientX: 175, clientY: 15 });
+
+  expect(applied[0]?.changes[0]).toMatchObject({
+    block: { slots: { pitch: { name: 'F', octave: 4 } } },
+  });
+  expect(screen.getByRole('status').textContent).toBe('Added G4. Press Play to hear it.');
+});
+
+test('a note added after a note inside an invert adds nothing, and says why', async () => {
+  const { applied, roll } = await showRoll(notePlayed({ noteShift: null, pitchShifts: [null] }));
+
+  fireEvent.click(roll, { clientX: 175, clientY: 15 });
+
+  expect(applied).toEqual([]);
+  expect(screen.getByRole('status').textContent).toBe(
+    'Blocks like invert around this note move each pitch differently. Change it in the blocks.',
+  );
+});

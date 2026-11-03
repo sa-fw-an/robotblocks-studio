@@ -66,7 +66,8 @@
     "tupletTooFew": "No hay {count} notas desde esta.",
     "tupletNotInRow": "Estas {count} notas no son bloques de nota seguidos. Haz el grupo irregular en los bloques.",
     "notTuplet": "Estas {count} notas suman una figura normal, así que no forman un grupo irregular.",
-    "inTuplet": "Esta nota ya está en un grupo irregular. Cámbiala en los bloques."
+    "inTuplet": "Esta nota ya está en un grupo irregular. Cámbiala en los bloques.",
+    "unevenShift": "Bloques como invertir alrededor de esta nota mueven cada altura de otra manera. Cámbialo en los bloques."
   },
   "steps": {
     "pitch": "Cambiar una altura en la Partitura en vivo",
