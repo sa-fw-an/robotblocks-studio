@@ -14,13 +14,10 @@ export function usePreview(voice: Voice, tempo: MusicTempoService) {
     playing.current = undefined;
   }, []);
 
-  const play = useCallback(
-    (grid: Grid) => {
-      stop();
-      playing.current = playGrid(grid, voice, tempo.projectTempo(), setPlayingColumn);
-    },
-    [voice, tempo, stop],
-  );
+  const play = (grid: Grid) => {
+    stop();
+    playing.current = playGrid(grid, voice, tempo.projectTempo(), setPlayingColumn);
+  };
 
   useEffect(() => stop, [stop]);
 
