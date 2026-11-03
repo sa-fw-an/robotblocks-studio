@@ -1,8 +1,8 @@
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
-import type { MusicPitchesService } from '../music/services';
+import type { MusicKeyService, MusicPitchesService } from '../music/services';
 import type { NewBlock, ToolsService } from '../tools/services';
 import type { Stair } from './stairs';
-import { nearestPitch } from './stair-pitch';
+import { nearestSemitones } from './stair-pitch';
 import { readSetupStairs } from './stairs';
 
 // Hertz are saved with two decimals, as the stairs show them.
@@ -15,11 +15,12 @@ export function readStartingStairs(api: PluginApi, toolBlock: BlockId | undefine
   return readSetupStairs(tools.listSetup(api.program.read(), toolBlock), pitches);
 }
 
-// A stair that is a pitch of the scale is saved as a pitch block, else as a hertz block.
-function stairBlock(stair: Stair): NewBlock {
-  const pitch = nearestPitch(stair.hz);
-  if (pitch.cents === 0) {
-    return { name: 'music.pitch', slots: { pitch: { name: pitch.name, octave: pitch.octave } } };
+// A stair that is a pitch of the scale is saved as a pitch block, else as a hertz block. The action can
+// play anywhere, so its pitches are spelled for the project's key setting.
+function stairBlock(stair: Stair, key: MusicKeyService): NewBlock {
+  const { semitones, cents } = nearestSemitones(stair.hz);
+  if (cents === 0) {
+    return { name: 'music.pitch', slots: { pitch: key.spellInProjectKey(semitones) } };
   }
   return { name: 'music.hertz', slots: { hz: Math.round(stair.hz * HUNDREDTHS) / HUNDREDTHS } };
 }
@@ -27,8 +28,9 @@ function stairBlock(stair: Stair): NewBlock {
 /** Writes the "stair" action, holding a pitch or hertz block for each stair, highest first, in one edit step (05 §4.3). */
 export function saveStairs(api: PluginApi, stairs: readonly Stair[]): void {
   const tools = api.services.get<ToolsService>('tools');
+  const key = api.services.get<MusicKeyService>('music.key');
   const word = api.text.find('actionName');
-  const blocks = stairs.map(stairBlock);
+  const blocks = stairs.map((stair) => stairBlock(stair, key));
   api.program.apply(
     tools.addActionStep(api.program.read(), word, blocks, 'pitch-staircase.steps.save'),
   );

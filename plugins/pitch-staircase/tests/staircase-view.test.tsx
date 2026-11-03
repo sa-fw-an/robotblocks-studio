@@ -1,7 +1,9 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import type { FoundBlock } from '../../tools/services';
+import type { ProjectSlotValue } from '@rbs/plugin-api';
+import type { FoundBlock, NewBlock } from '../../tools/services';
+import { movableDoSemitones, PITCHES } from './pitches-stand-in';
 import { showStaircase, TEMPO } from './show-staircase';
 
 afterEach(() => {
@@ -125,11 +127,35 @@ test('"Every tool that writes blocks undoes in one step": Save as action writes 
         inside: {
           do: [
             { name: 'music.hertz', slots: { hz: 294 } },
-            { name: 'music.pitch', slots: { pitch: { name: 'sol', octave: 3 } } },
+            { name: 'music.pitch', slots: { pitch: { name: 'G', octave: 3 } } },
           ],
         },
       },
     ],
   ]);
   expect(record.unsavedWork).toEqual([true, false]);
+});
+
+// The pitch of the first block in the saved action.
+function firstSavedPitch(written: NewBlock[][]): ProjectSlotValue | undefined {
+  return written[0]?.[0]?.inside?.do?.[0]?.slots?.pitch;
+}
+
+test('in F major a stair on a black key is saved as B flat, not A sharp', async () => {
+  const record = await showStaircase([
+    { id: 'b4', block: { name: 'music.hertz', slots: { hz: 466.1638 } } },
+  ]);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
+
+  expect(firstSavedPitch(record.written)).toEqual({ name: 'Bb', octave: 4 });
+});
+
+test('with movable do on, a saved stair plays the hertz the stair played', async () => {
+  const record = await showStaircase([SOL_3]);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
+
+  const semitones = movableDoSemitones(firstSavedPitch(record.written)) ?? 0;
+  expect(PITCHES.hertzOfSemitones(semitones)).toBeCloseTo(196, 1);
 });
