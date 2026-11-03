@@ -16,6 +16,7 @@ const PLUGINS = [
   'import-song',
   'import-midi',
   'import-abc',
+  'import-musicxml',
 ];
 
 const EMPTY_PROJECT = {
@@ -108,17 +109,26 @@ function hearNote(heard: Heard[], data: PlainValue): void {
   }
 }
 
-/** Each sound as the listener hears it, a tie's notes as one, "start length hertz" in seconds, in time order. */
+// A drum hit as "start drum", in seconds.
+function drumHits(data: PlainValue): string[] {
+  if (!isPlainObject(data) || typeof data.start !== 'number') return [];
+  const start = data.start.toFixed(3);
+  return listIn(data, 'drums').flatMap((drum) =>
+    typeof drum === 'string' ? [`${start} ${drum}`] : [],
+  );
+}
+
+/** Each sound as the listener hears it, a tie's notes as one: "start length hertz" for a pitch and
+ * "start drum" for a drum, in seconds, in time order. */
 export async function heardNotes(base: TestBase): Promise<string[]> {
   const result = await runHeadless(base.runParts, { seed: 1 });
   expect(result.errors).toEqual([]);
   const heard: Heard[] = [];
   const played = result.messages.filter((message) => message.name === 'music.notePlayed');
   for (const message of played) hearNote(heard, message.data);
-  return heard
-    .map(
-      (sound) =>
-        `${sound.start.toFixed(3)} ${(sound.end - sound.start).toFixed(3)} ${sound.hz.toFixed(1)}`,
-    )
-    .toSorted();
+  const pitches = heard.map(
+    (sound) =>
+      `${sound.start.toFixed(3)} ${(sound.end - sound.start).toFixed(3)} ${sound.hz.toFixed(1)}`,
+  );
+  return [...pitches, ...played.flatMap((message) => drumHits(message.data))].toSorted();
 }
