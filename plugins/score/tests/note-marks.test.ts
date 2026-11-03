@@ -46,3 +46,24 @@ test('notes in a crescendo get a hairpin, not a dynamic for each louder note', (
 
   expect(marks).toEqual([{ hairpinStart: 'crescendo' }, { hairpinEnd: 'crescendo' }]);
 });
+
+test('a note with only drums is a rest on the pitch staff, so it gets no marks', () => {
+  const drumOnly = played({ pitches: [], drums: ['drums.snare'], isAccented: true });
+
+  expect(marksOf([played(), { ...drumOnly, articulation: 'staccato' }])).toEqual([
+    undefined,
+    undefined,
+  ]);
+});
+
+test('a slur runs over a note with only drums, from pitch to pitch', () => {
+  const slurred = played({ articulation: 'slur' });
+  const drumOnly = { ...slurred, pitches: [], drums: ['drums.snare'] };
+
+  expect(marksOf([slurred, drumOnly])).toEqual([undefined, undefined]);
+  expect(marksOf([slurred, drumOnly, slurred])).toEqual([
+    { slur: 'start' },
+    undefined,
+    { slur: 'end' },
+  ]);
+});

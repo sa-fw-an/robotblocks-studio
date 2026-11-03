@@ -41,16 +41,10 @@ function hairpinMarks(
 
 // Inside a hairpin or an accent, the volume changes are the mark, so no dynamic is written for them.
 function isMarkedByVolume(note: PlayedNote): boolean {
-  return (
-    note.volume !== undefined &&
-    note.pitches.length > 0 &&
-    !note.isAccented &&
-    note.hairpin === undefined
-  );
+  return note.volume !== undefined && !note.isAccented && note.hairpin === undefined;
 }
 
-/** The markings of each note of a part, in order: staccato and accent as played, slurs and hairpins from first to last note, and a dynamic where the volume moves to another mark. */
-export function marksOf(notes: readonly PlayedNote[]): (NoteMarks | undefined)[] {
+function marksOfPitched(notes: readonly PlayedNote[]): (NoteMarks | undefined)[] {
   let shownDynamic = dynamicOf(STARTING_VOLUME);
   return notes.map((note, index) => {
     const [before, after] = [notes[index - 1], notes[index + 1]];
@@ -66,5 +60,17 @@ export function marksOf(notes: readonly PlayedNote[]): (NoteMarks | undefined)[]
     if (dynamic !== shownDynamic) marks.dynamic = dynamic;
     shownDynamic = dynamic;
     return Object.keys(marks).length === 0 ? undefined : marks;
+  });
+}
+
+/** The markings of each note of a part, in order: staccato and accent as played, slurs and hairpins from first to last note, and a dynamic where the volume moves to another mark.
+ * A note with no pitch is a rest on the pitch staff: it gets none, and a slur or hairpin runs over it. */
+export function marksOf(notes: readonly PlayedNote[]): (NoteMarks | undefined)[] {
+  const pitchedMarks = marksOfPitched(notes.filter((note) => note.pitches.length > 0));
+  let pitchedCount = 0;
+  return notes.map((note) => {
+    if (note.pitches.length === 0) return undefined;
+    pitchedCount += 1;
+    return pitchedMarks[pitchedCount - 1];
   });
 }
