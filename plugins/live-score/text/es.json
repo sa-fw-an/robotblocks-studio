@@ -54,14 +54,21 @@
     "setDrum": "Este tambor viene de un bloque poner tambor. Cámbialo en los bloques.",
     "changesAll": "Cambia los {count} lugares donde suena este bloque.",
     "added": "Añadido {value}. Pulsa Reproducir para oírlo.",
-    "notOnce": "La nota antes de este lugar suena más de una vez. Añade la nota en los bloques."
+    "notOnce": "La nota antes de este lugar suena más de una vez. Añade la nota en los bloques.",
+    "tied": "Ligada a la nota siguiente. Pulsa Reproducir para oírla.",
+    "untied": "Ligadura quitada. Pulsa Reproducir para oírlo.",
+    "noNextNote": "No hay ninguna nota después de esta para ligarla.",
+    "tieNotNext": "La nota siguiente no es el bloque justo después de este. Lígalas en los bloques.",
+    "tieSamePitch": "Una ligadura une la misma altura, y estas notas no comparten ninguna."
   },
   "steps": {
     "pitch": "Cambiar una altura en la Partitura en vivo",
     "length": "Cambiar la duración de una nota en la Partitura en vivo",
     "drum": "Cambiar un tambor en la Partitura en vivo",
     "move": "Cambiar un movimiento de la tortuga en la Partitura en vivo",
-    "add": "Añadir una nota desde la Partitura en vivo"
+    "add": "Añadir una nota desde la Partitura en vivo",
+    "tie": "Ligar notas en la Partitura en vivo",
+    "untie": "Quitar una ligadura en la Partitura en vivo"
   },
   "slots": {
     "steps": "pasos",

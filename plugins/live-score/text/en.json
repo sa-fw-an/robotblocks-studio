@@ -54,14 +54,21 @@
     "setDrum": "This drum comes from a set drum block. Change it in the blocks.",
     "changesAll": "Changes all {count} places this block plays.",
     "added": "Added {value}. Press Play to hear it.",
-    "notOnce": "The note before this spot plays more than once. Add the note in the blocks."
+    "notOnce": "The note before this spot plays more than once. Add the note in the blocks.",
+    "tied": "Tied to the next note. Press Play to hear it.",
+    "untied": "Tie taken away. Press Play to hear it.",
+    "noNextNote": "There is no note after this one to tie to.",
+    "tieNotNext": "The next note is not the block right after this one. Tie them in the blocks.",
+    "tieSamePitch": "A tie joins the same pitch, and these notes share none."
   },
   "steps": {
     "pitch": "Change a pitch on the Live score",
     "length": "Change a note's length on the Live score",
     "drum": "Change a drum on the Live score",
     "move": "Change a turtle move on the Live score",
-    "add": "Add a note from the Live score"
+    "add": "Add a note from the Live score",
+    "tie": "Tie notes on the Live score",
+    "untie": "Untie notes on the Live score"
   },
   "slots": {
     "steps": "steps",

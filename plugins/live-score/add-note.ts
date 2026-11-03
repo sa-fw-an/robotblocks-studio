@@ -1,6 +1,7 @@
 import type { BlockId, Change, PluginApi, Project } from '@rbs/plugin-api';
 import { countPlays } from './live-score';
 import type { LiveThread } from './live-score';
+import { newBlockId } from './new-block-id';
 import { keyName } from './piano-roll-plan';
 import { spellKey } from './read-pitch';
 import type { ScoreKeeper } from './score-keeper';
@@ -9,21 +10,8 @@ import type { ScoreKeeper } from './score-keeper';
 export type RollSpot = { thread: number; key: number; time: number };
 
 const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
-// A new block's id only needs to be new in this project (05 §3.1).
-const ID_START = 'score';
 // A new note is a quarter note, saved as a note value slot saves it (11 §6.4).
 const NEW_NOTE_VALUE = '1/4';
-
-function makeId(project: Project, taken: readonly BlockId[]): BlockId {
-  let number = 1;
-  while (
-    project.blocks[`${ID_START}${number}`] !== undefined ||
-    taken.includes(`${ID_START}${number}`)
-  ) {
-    number += 1;
-  }
-  return `${ID_START}${number}`;
-}
 
 // The key is written as music saves a pitch: a letter, a sharp for a black key, and its octave.
 function savedPitch(key: number) {
@@ -47,8 +35,8 @@ function findParent(project: Project, thread: LiveThread, time: number) {
 }
 
 function addChanges(project: Project, parent: BlockId, key: number) {
-  const pitchId = makeId(project, []);
-  const noteId = makeId(project, [pitchId]);
+  const pitchId = newBlockId(project, []);
+  const noteId = newBlockId(project, [pitchId]);
   const oldNext = project.blocks[parent]?.next;
   const note = {
     name: 'music.note',

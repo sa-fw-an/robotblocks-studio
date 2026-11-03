@@ -4,6 +4,7 @@ import type { RollSpot } from '../add-note';
 import { editDrum } from '../edit-drum';
 import { stepNoteLength, stretchNoteLength } from '../edit-length';
 import { editPitch } from '../edit-pitch';
+import { toggleTie } from '../edit-tie';
 import { countPlays } from '../live-score';
 import { ROW_PIXELS } from '../piano-roll-plan';
 import type { ScoreKeeper } from '../score-keeper';
@@ -55,6 +56,18 @@ function rollSpotOfNote(note: Element): RollSpot | undefined {
   return { thread: Number(roll.getAttribute('data-roll-thread')), key: Number(key), time };
 }
 
+// T ties a picked note to the next one, or unties it.
+function holderEdit(
+  api: PluginApi,
+  keeper: ScoreKeeper,
+  note: Element,
+  key: string,
+): string | undefined {
+  const noteBlock = note.getAttribute('data-note');
+  if (noteBlock === null || key !== 't') return undefined;
+  return toggleTie(api, keeper, noteBlock, Number(note.getAttribute('data-start')));
+}
+
 /** What a key, like `ArrowUp` or `Shift+ArrowLeft`, changes on a picked note, as the words to show; undefined when it changes nothing there. */
 export function keyEdit(
   api: PluginApi,
@@ -64,6 +77,8 @@ export function keyEdit(
 ): string | undefined {
   const spot = key === 'Insert' ? rollSpotOfNote(note) : undefined;
   if (spot !== undefined) return addNote(api, keeper, spot);
+  const held = holderEdit(api, keeper, note, key);
+  if (held !== undefined) return held;
   const noteBlock = note.getAttribute('data-note');
   const direction = LENGTH_KEYS[key];
   if (direction !== undefined && noteBlock !== null) {
