@@ -40,6 +40,15 @@ test('Enter saves the new name, trimmed, in the project and in My Projects', asy
   expect(await storedTitle(shown)).toBe('Rain song');
 });
 
+test('Enter is used up by the name box, so it does not press the title again and reopen the box', async () => {
+  const shown = await startRenaming();
+
+  fireEvent.change(shown.field, { target: { value: 'Rain song' } });
+  const isNotUsedUp = fireEvent.keyDown(shown.field, { key: 'Enter' });
+
+  expect(isNotUsedUp).toBe(false);
+});
+
 test('leaving the name box saves the name too', async () => {
   const shown = await startRenaming();
 

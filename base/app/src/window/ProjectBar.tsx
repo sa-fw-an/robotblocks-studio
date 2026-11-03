@@ -36,7 +36,11 @@ function TitleField({ title, label, onDone }: TitleFieldProps): ReactNode {
     onDone(typed, isByKey);
   }
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>): void {
-    if (event.key === 'Enter') finish(event.currentTarget.value, true);
+    if (event.key === 'Enter') {
+      // Focus goes back to the title button, which this same Enter would press again, reopening the box.
+      event.preventDefault();
+      finish(event.currentTarget.value, true);
+    }
     if (event.key !== 'Escape') return;
     // Escape only cancels the rename; it must not also stop the program.
     event.preventDefault();
