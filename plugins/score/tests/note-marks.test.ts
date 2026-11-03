@@ -5,7 +5,7 @@ import type { PlayedNote } from '../played-notes';
 
 function played(extra: Partial<PlayedNote> = {}): PlayedNote {
   return {
-    pitches: [{ text: 'sol 4', hz: 392 }],
+    pitches: [{ text: 'sol 4', hz: 392, isHeld: false }],
     drums: [],
     start: makeFraction(0, 1),
     value: makeFraction(1, 4),

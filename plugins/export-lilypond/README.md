@@ -8,7 +8,8 @@ Adds "LilyPond sheet music" to Settings › Project › Export…. It saves `<ti
 - A header with the project title, then one music block for each part of the score: clef, key,
   time signature, then one bar per line, each ending in a `|` bar check.
 - Pitches as LilyPond names: `fis'` is F♯4, `bes,` is B♭2. Chords in `< >`, ties as `~`, rests as
-  `r`, tuplets as `\tuplet 3/2 { … }`.
+  `r`, tuplets as `\tuplet 3/2 { … }`. A pitch of a chord tied on its own has its `~` inside the
+  brackets, right after it: `<c'~ e'>4`.
 - Drum parts in `\drummode` with LilyPond's drum names, on a drum staff. Each drum staff brings its
   own `drumStyleTable`, so each drum has the head and place of the score's drum key. The percussion
   line is a one-line drum staff whose sounds are named above the notes (`^\markup \small "gong"`)

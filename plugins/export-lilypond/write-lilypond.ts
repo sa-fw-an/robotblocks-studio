@@ -61,10 +61,23 @@ function pitchName(pitch: ScorePitch): string {
   return alterName(pitch.step, pitch.alter) + octaveMarks(pitch.octave);
 }
 
+function isTiedPitch(note: WrittenNote, place: number): boolean {
+  return note.tiedPitches?.includes(place) === true;
+}
+
+// A pitch of a chord tied on its own carries its tie inside the brackets: <c'~ e'>4.
 function soundName(note: WrittenNote): string {
   const names = [...note.pitches.map(pitchName), ...note.drums.map((drum) => drum.lilypondName)];
   if (names.length === 0) return 'r';
-  return names.length === 1 ? (names[0] ?? 'r') : `<${names.join(' ')}>`;
+  if (names.length === 1) return names[0] ?? 'r';
+  const marked = names.map((name, place) => (isTiedPitch(note, place) ? `${name}~` : name));
+  return `<${marked.join(' ')}>`;
+}
+
+// A single note's tie goes after it, as a whole chord's does: c'4 ~.
+function isTiedAfter(note: WrittenNote): boolean {
+  const isSingle = note.pitches.length + note.drums.length === 1;
+  return note.isTiedToNext || (isSingle && isTiedPitch(note, 0));
 }
 
 function keyText(key: ScoreKey): string {
@@ -132,7 +145,7 @@ function soundAndDuration(note: WrittenNote): string {
 }
 
 function noteText(note: WrittenNote, part: ScorePart, name: string | undefined): string {
-  const tie = note.isTiedToNext ? ' ~' : '';
+  const tie = isTiedAfter(note) ? ' ~' : '';
   const text = soundAndDuration(note) + marksText(note.marks) + nameMarkup(name) + tie;
   const change = changeText(note.change, part);
   const tuplet = note.tuplet;

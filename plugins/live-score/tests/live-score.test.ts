@@ -51,6 +51,26 @@ test('each pitch keeps the hertz music sent for it, in the same order', () => {
   expect(score.threads[0]?.notes[0]?.pitches.map((pitch) => pitch.hz)).toEqual([261.63, 329.63]);
 });
 
+test('a pitch whose hertz music says a tie held on is heard as held, and the others as struck', () => {
+  const score = hearAll([
+    notePlayed({ pitches: ['C 4', 'E 4'], pitchBlocks: ['p1', 'p2'], hz: [261.63, 329.63] }),
+    notePlayed({
+      pitches: ['C 4', 'G 4'],
+      pitchBlocks: ['p3', 'p4'],
+      hz: [261.63, 392],
+      heldHz: [261.63],
+      start: 0.5,
+      wholeNotesPlayed: '1/4',
+    }),
+  ]);
+
+  const heard = score.threads[0]?.notes.map((note) => note.pitches.map((pitch) => pitch.isHeld));
+  expect(heard).toEqual([
+    [false, false],
+    [true, false],
+  ]);
+});
+
 test('threads are named by the run.threadStarted messages, in the order they start', () => {
   const score = hearAll([
     { name: 'run.threadStarted', data: { stack: 's1', name: 'melody' } },

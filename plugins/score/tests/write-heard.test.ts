@@ -84,3 +84,15 @@ test('the key, meter and tempo set before the first heard note are where the par
   expect(written.pitch?.meter.beatsPerBar).toBe(3);
   expect(written.tempo).toBe(120);
 });
+
+test('a heard pitch held on from the note before is tied from that note, not written as a new strike', () => {
+  const sol = { text: 'sol 4', hz: 392, block: 'p1' };
+  const notes = [
+    heard([0, 1], [1, 4], { pitches: [sol, { text: 'mi 4', hz: 329.63, block: 'p2' }] }),
+    heard([1, 4], [1, 4], { pitches: [{ ...sol, isHeld: true }] }),
+  ];
+
+  const written = writeHeard(PROJECT, notes, nameOf).pitch?.measures[0]?.notes;
+
+  expect(written?.[0]?.tiedPitches).toEqual([0]);
+});

@@ -12,10 +12,12 @@ import type {
 const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 const LETTERS_PER_OCTAVE = 7;
 
-/** One sound of a written note on its staff: its step (C4 is 28), the block that gave it, its pitch or drum, and the accidental drawn before it, if any. */
+/** One sound of a written note on its staff: its step (C4 is 28), the block that gave it, whether it is tied to the next note,
+ * its pitch or drum, and the accidental drawn before it, if any. */
 export type PlannedSound = {
   step: number;
   block: string;
+  isTiedOn: boolean;
   pitch?: ScorePitch;
   drum?: ScoreDrum;
   sign?: number;
@@ -38,16 +40,19 @@ export function letterStep(letter: string, octave: number): number {
   return octave * LETTERS_PER_OCTAVE + LETTERS.indexOf(letter);
 }
 
+// A whole note tied on ties every sound; a chord's pitch tied on its own ties only that pitch.
 function soundsOf(written: WrittenNote): PlannedSound[] {
   const blocks = written.source;
   const pitches = written.pitches.map((pitch, index) => ({
     step: letterStep(pitch.step, pitch.octave),
     block: blocks?.pitchBlocks[index] ?? '',
+    isTiedOn: written.isTiedToNext || written.tiedPitches?.includes(index) === true,
     pitch,
   }));
   const drums = written.drums.map((drum, index) => ({
     step: letterStep(drum.step, drum.octave),
     block: blocks?.drumBlocks[index] ?? '',
+    isTiedOn: written.isTiedToNext,
     drum,
   }));
   return [...pitches, ...drums];
@@ -71,11 +76,11 @@ export function planWrittenNotes(part: ScorePart): PlannedNote[] {
   });
 }
 
-/** Each tie as the notes it joins: from a note tied to the next, to the next note with sounds. */
+/** Each tie as the notes it joins: from a note with a sound tied to the next, to the next note with sounds. */
 export function findTies(notes: readonly PlannedNote[]): [PlannedNote, PlannedNote][] {
   const ties: [PlannedNote, PlannedNote][] = [];
   notes.forEach((note, index) => {
-    if (!note.written.isTiedToNext) return;
+    if (!note.sounds.some((sound) => sound.isTiedOn)) return;
     const next = notes.slice(index + 1).find((later) => later.sounds.length > 0);
     if (next !== undefined) ties.push([note, next]);
   });

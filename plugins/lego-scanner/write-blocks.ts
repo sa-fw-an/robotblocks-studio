@@ -40,14 +40,18 @@ function noteBetween(
   return { name: 'music.note', slots: { value: noteValue(to - from) }, inside: { do: inside } };
 }
 
-/** The note blocks that play the grid: a new `music.note` wherever any grid note starts or ends, so notes that overlap play together. */
-export function noteBlocks(
+/** The blocks that play the grid: a `music.note` wherever any grid note starts or ends, so notes that
+ * overlap play together, inside a `music.tie`, so a long note cut by shorter ones is held, not struck again. */
+export function tiedNoteBlocks(
   notes: readonly GridNote[],
   pitches: readonly Pitch[],
   columnCount: number,
-): NewBlock[] {
+): NewBlock {
   const edges = findEdges(notes, columnCount);
-  return edges.slice(1).map((to, index) => noteBetween(notes, pitches, edges[index] ?? 0, to));
+  const noteParts = edges
+    .slice(1)
+    .map((to, index) => noteBetween(notes, pitches, edges[index] ?? 0, to));
+  return { name: 'music.tie', inside: { do: noteParts } };
 }
 
 /** Writes a "bricks" action holding the grid's note blocks, in one edit step, so one undo takes it back (05 §4.3). */
@@ -58,7 +62,7 @@ export function saveNotes(
   columnCount: number,
 ): void {
   const tools = api.services.get<ToolsService>('tools');
-  const blocks = noteBlocks(notes, pitches, columnCount);
+  const blocks = [tiedNoteBlocks(notes, pitches, columnCount)];
   const word = api.text.find('actionName');
   api.program.apply(
     tools.addActionStep(api.program.read(), word, blocks, 'lego-scanner.steps.save'),

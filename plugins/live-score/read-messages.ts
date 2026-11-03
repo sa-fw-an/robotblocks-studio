@@ -1,8 +1,9 @@
 import { isPlainObject, multiplyFractions, makeFraction, readFraction } from '@rbs/plugin-api';
 import type { Fraction, PlainObject, PlainValue, SentMessage } from '@rbs/plugin-api';
 
-/** One pitch of a played note, as music named it, like `fa♯ 4`, the block that gave it, and how high it really sounds in hertz, when music said. */
-type LivePitch = { text: string; block: string; hz?: number };
+/** One pitch of a played note, as music named it, like `fa♯ 4`, the block that gave it, how high it really sounds in hertz,
+ * when music said, and whether a tie held it on from the note before instead of striking it again. */
+type LivePitch = { text: string; block: string; hz?: number; isHeld: boolean };
 
 /** One drum of a played note, by its instrument's full name, like `drums.snare`, and the block that gave it. */
 type LiveDrum = { instrument: string; block: string };
@@ -92,14 +93,16 @@ function fractionIn(data: PlainObject, field: string): Fraction | undefined {
 }
 
 // Each pitch pairs with the block and hertz at its place in `pitchBlocks` and `hz`, and each drum in `drumBlocks` (11 §6.4).
+// A pitch is held when its hertz is in `heldHz`.
 function readPitches(data: PlainObject, noteBlock: string): LivePitch[] {
   const blocks = textListIn(data, 'pitchBlocks');
   const hertz = numberListIn(data, 'hz');
-  return textListIn(data, 'pitches').map((text, index) => ({
-    text,
-    block: blocks[index] ?? noteBlock,
-    hz: hertz[index],
-  }));
+  const heldHertz = numberListIn(data, 'heldHz');
+  return textListIn(data, 'pitches').map((text, index) => {
+    const hz = hertz[index];
+    const isHeld = hz !== undefined && heldHertz.includes(hz);
+    return { text, block: blocks[index] ?? noteBlock, hz, isHeld };
+  });
 }
 
 function readDrums(data: PlainObject, noteBlock: string): LiveDrum[] {

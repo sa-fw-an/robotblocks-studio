@@ -1,4 +1,4 @@
-import type { HeadlessRender, Project, SentMessage } from '@rbs/plugin-api';
+import type { Booking, HeadlessRender, Project, SentMessage } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { readScore } from '../read-score';
 
@@ -160,4 +160,45 @@ test('a drum carries its name from the drums plugin, for the exporters and the L
   const score = readScore(PROJECT, renderOf([STARTED, drumsAt('0', ['drums.gong'])]), nameOf);
 
   expect(score.parts[0]?.measures[0]?.notes[0]?.drums[0]?.name).toBe('gong');
+});
+
+test("each pitch is spelled from the message's hertz, even when a tie held it and booked no sound", () => {
+  const chord: SentMessage = {
+    name: 'music.notePlayed',
+    data: { ...GOOD_NOTE, pitches: ['sol 4', 'do 5'], hz: [392, 523.25] },
+  };
+  const doOnly: Booking = {
+    name: 'sound.note',
+    runTime: 0,
+    data: { channel: '1/piano', instrument: 'piano', hz: 523.25, at: 0, length: 1, volume: 50 },
+  };
+  const render = { ...renderOf([STARTED, chord]), bookings: [doOnly] };
+
+  const score = readScore(PROJECT, render, nameOf);
+
+  expect(score.parts[0]?.measures[0]?.notes[0]?.pitches).toEqual([
+    { step: 'G', alter: 0, octave: 4 },
+    { step: 'C', alter: 0, octave: 5 },
+  ]);
+});
+
+// A 1/4 chord at this place in whole notes, with the hertz a tie held on from the chord before.
+function chordAt(wholeNotesPlayed: string, pitches: string[], hz: number[], heldHz: number[]) {
+  return {
+    name: 'music.notePlayed',
+    data: { ...GOOD_NOTE, wholeNotesPlayed, pitches, hz, heldHz },
+  };
+}
+
+test('a pitch two chords share is tied on its own, and the other pitches are not', () => {
+  const render = renderOf([
+    STARTED,
+    chordAt('0', ['sol 4', 'mi 4'], [392, 329.63], []),
+    chordAt('1/4', ['sol 4', 'do 4'], [392, 261.63], [392]),
+  ]);
+
+  const notes = readScore(PROJECT, render, nameOf).parts[0]?.measures[0]?.notes;
+
+  expect(notes?.[0]).toMatchObject({ isTiedToNext: false, tiedPitches: [0] });
+  expect(notes?.[1]?.tiedPitches).toBeUndefined();
 });
