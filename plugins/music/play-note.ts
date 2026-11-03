@@ -54,7 +54,7 @@ function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
     thread.tied.push(note);
     return;
   }
-  bookSounds(player, note);
+  bookSounds(player, note, []);
   sendNotePlayed(player, note);
   thread.lastNoteValue = note.noteValue;
   yield* waitThroughNote(player.ctx, note);
@@ -112,7 +112,7 @@ export function* addToNote(player: Player, add: (note: NoteBeingBuilt) => void):
 
 /** Plays the notes a `tie` or `tuplet` collected: books them all, then says each played at its time. */
 export function* playCollectedNotes(player: Player, notes: readonly PlannedNote[]): MayPause<void> {
-  for (const note of notes) bookSounds(player, note);
+  for (const [index, note] of notes.entries()) bookSounds(player, note, notes.slice(index + 1));
   for (const note of notes) {
     yield* player.ctx.waitUntil(note.start);
     sendNotePlayed(player, note);

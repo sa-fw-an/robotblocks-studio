@@ -67,7 +67,7 @@ test('arrow keys stop at the edge of the grid', async () => {
   expect(document.activeElement).toBe(cell('do 5, column 1'));
 });
 
-test('Save as action writes the notes as one edit step: a bricks action of note blocks', async () => {
+test('Save as action writes the notes as one edit step: a bricks action of note blocks in a tie', async () => {
   const record = await showScanner();
   fireEvent.click(cell('mi 4, column 1'));
   fireEvent.click(cell('mi 4, column 2'));
@@ -79,11 +79,18 @@ test('Save as action writes the notes as one edit step: a bricks action of note 
   expect(record.written[0]?.word).toBe('bricks');
   expect(record.written[0]?.blocks).toEqual([
     {
-      name: 'music.note',
-      slots: { value: '1/4' },
-      inside: { do: [{ name: 'music.pitch', slots: { pitch: { name: 'mi', octave: 4 } } }] },
+      name: 'music.tie',
+      inside: {
+        do: [
+          {
+            name: 'music.note',
+            slots: { value: '1/4' },
+            inside: { do: [{ name: 'music.pitch', slots: { pitch: { name: 'mi', octave: 4 } } }] },
+          },
+          { name: 'music.note', slots: { value: '7/4' }, inside: { do: [{ name: 'music.rest' }] } },
+        ],
+      },
     },
-    { name: 'music.note', slots: { value: '7/4' }, inside: { do: [{ name: 'music.rest' }] } },
   ]);
   expect(record.unsavedWork.at(-1)).toBe(false);
 });

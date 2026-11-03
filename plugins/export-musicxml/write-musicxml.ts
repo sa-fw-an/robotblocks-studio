@@ -8,7 +8,7 @@ import type {
 } from '../score/services';
 import { drumIdsOf, isDrumPart, lineNameDirections, scoreInstruments } from './musicxml-drums';
 import type { DrumIds } from './musicxml-drums';
-import { directionsAfter, directionsBefore, noteElements } from './musicxml-notes';
+import { directionsAfter, directionsBefore, noteElements, tiedSounds } from './musicxml-notes';
 import { xmlText } from './xml-text';
 
 // No DOCTYPE: its address would be a link outside the app, and notation programs know the file by its root element (10 §4).
@@ -89,12 +89,17 @@ function changeElements(change: ScoreChange | undefined, part: ScorePart): strin
 /** What every note of a part is written with: its divisions, drum ids and percussion-line names. */
 type PartWriting = { divisions: number; drumIds: DrumIds; names: string[][] };
 
-function noteLines(note: WrittenNote, part: ScorePart, wasTied: boolean, writing: PartWriting) {
+function noteLines(
+  note: WrittenNote,
+  part: ScorePart,
+  tiedBefore: readonly string[],
+  writing: PartWriting,
+) {
   const { divisions, drumIds } = writing;
   return [
     ...changeElements(note.change, part),
     ...directionsBefore(note.marks),
-    ...noteElements({ note, wasTied, divisions, drumIds }),
+    ...noteElements({ note, tiedBefore, divisions, drumIds }),
     ...directionsAfter(note.marks),
   ];
 }
@@ -104,14 +109,14 @@ function partElement(part: ScorePart, index: number, tempo: number): string[] {
   const divisions = divisionsOf(part);
   const drumIds = drumIdsOf(part, partId(index));
   const writing: PartWriting = { divisions, drumIds, names: lineNameDirections(part) };
-  let wasTied = false;
+  let tiedBefore: string[] = [];
   const measures = part.measures.map((measure, measureIndex) => {
     const opening = measureIndex === 0 ? [attributes(part, divisions)] : [];
     if (measureIndex === 0 && index === 0) opening.push(tempoDirection(tempo));
     const notes = measure.notes.flatMap((note, place) => {
       const name = writing.names[measureIndex]?.[place] ?? '';
-      const elements = noteLines(note, part, wasTied, writing);
-      wasTied = note.isTiedToNext;
+      const elements = noteLines(note, part, tiedBefore, writing);
+      tiedBefore = tiedSounds(note);
       return name === '' ? elements : [name, ...elements];
     });
     const isLast = measureIndex === part.measures.length - 1;

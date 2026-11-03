@@ -38,7 +38,9 @@ The tool reads nothing from the block's mouth. Settings › Tools… opens it to
   undo takes it back. It holds a `music.note` wherever any note starts or ends, with a
   `music.pitch` inside for each note that sounds all through it, or a `music.rest` when none
   does. So notes that start together play together, and a long note under a shorter one is cut
-  where the shorter one ends.
+  where the shorter one ends. The note blocks sit inside a `music.tie`, so the long note is held
+  across the cut, not struck again. Two notes of one row never touch (touching cells join), so the
+  tie never joins two separate bricks.
 
 ## Needs
 

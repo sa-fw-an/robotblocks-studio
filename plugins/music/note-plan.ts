@@ -148,6 +148,7 @@ export function planNote(player: Player, built: NoteBeingBuilt): PlannedNote {
   return {
     ...soundsOf(player, thread, built, bpm),
     neighbour: neighbourOf(thread, built, bpm),
+    heldPitches: [],
     start,
     end,
     soundLength: soundLength(thread, bpm, end - start),
@@ -169,6 +170,7 @@ export function planSecondsNote(player: Player, built: NoteBeingBuilt, seconds: 
   const note: PlannedNote = {
     ...soundsOf(player, thread, built, bpm),
     neighbour: null,
+    heldPitches: [],
     start,
     end: start + seconds,
     soundLength: soundLength(thread, bpm, seconds),

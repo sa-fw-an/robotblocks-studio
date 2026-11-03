@@ -22,17 +22,19 @@ function Tie({ from, to, plan }: { from: PlannedNote; to: PlannedNote; plan: Wri
   const away = (plan.stemUp.get(from) ?? true) ? 1 : -1;
   const x1 = timeX(from.at) + TIE_GAP;
   const x2 = timeX(to.at) - TIE_GAP;
-  return from.sounds.map((sound) => {
-    const y = stepY(plan.range, sound.step) + away * TIE_FROM_HEAD;
-    const middleX = (x1 + x2) / 2;
-    return (
-      <path
-        key={sound.step}
-        className="live-score-tie"
-        d={`M ${String(x1)} ${String(y)} Q ${String(middleX)} ${String(y + away * TIE_CURVE)} ${String(x2)} ${String(y)}`}
-      />
-    );
-  });
+  return from.sounds
+    .filter((sound) => sound.isTiedOn)
+    .map((sound) => {
+      const y = stepY(plan.range, sound.step) + away * TIE_FROM_HEAD;
+      const middleX = (x1 + x2) / 2;
+      return (
+        <path
+          key={sound.step}
+          className="live-score-tie"
+          d={`M ${String(x1)} ${String(y)} Q ${String(middleX)} ${String(y + away * TIE_CURVE)} ${String(x2)} ${String(y)}`}
+        />
+      );
+    });
 }
 
 function TupletBracket({ group, plan }: { group: PlannedNote[]; plan: WrittenStaffPlan }) {

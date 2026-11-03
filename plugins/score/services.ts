@@ -62,6 +62,8 @@ export type WrittenNote = {
   // How long it really lasts, in whole notes, after dots and tuplets.
   length: Fraction;
   isTiedToNext: boolean;
+  // Only when some pitches of a chord are tied on their own: their places in `pitches`.
+  tiedPitches?: number[];
   // A rest filling a whole bar, written as a whole rest in any meter; its `length` is the bar's.
   isWholeBarRest?: boolean;
   tuplet?: ScoreTuplet;
@@ -112,7 +114,8 @@ export type HeardChange = {
 
 /** One note the Live score heard, in the order its thread played: its pitches and drums with the blocks that gave them, where it starts and how long it is in whole notes and in seconds of run time, and what its thread changed since its note before. */
 export type HeardNote = {
-  pitches: { text: string; hz?: number; block: string }[];
+  // `isHeld`: a tie held the pitch on from the note before, so it is tied, not struck again.
+  pitches: { text: string; hz?: number; isHeld?: boolean; block: string }[];
   drums: { instrument: string; block: string }[];
   block: string;
   start: Fraction;

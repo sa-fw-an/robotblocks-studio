@@ -17,7 +17,7 @@ test('a name with cents keeps its name; hertz alone has no name', () => {
 });
 
 test('a name that matches the hertz it sounded at keeps its spelling', () => {
-  expect(spellPitch({ text: 'la♯ 4', hz: 466.16 }, FLATS)).toEqual({
+  expect(spellPitch({ text: 'la♯ 4', hz: 466.16, isHeld: false }, FLATS)).toEqual({
     step: 'A',
     alter: 1,
     octave: 4,
@@ -25,13 +25,17 @@ test('a name that matches the hertz it sounded at keeps its spelling', () => {
 });
 
 test('a pitch whose name does not match its hertz, like movable do, is named from its hertz in the key', () => {
-  expect(spellPitch({ text: 'do 4', hz: 392 }, SHARPS)).toEqual({ step: 'G', alter: 0, octave: 4 });
-  expect(spellPitch({ text: '466.16 Hz', hz: 466.16 }, FLATS)).toEqual({
+  expect(spellPitch({ text: 'do 4', hz: 392, isHeld: false }, SHARPS)).toEqual({
+    step: 'G',
+    alter: 0,
+    octave: 4,
+  });
+  expect(spellPitch({ text: '466.16 Hz', hz: 466.16, isHeld: false }, FLATS)).toEqual({
     step: 'B',
     alter: -1,
     octave: 4,
   });
-  expect(spellPitch({ text: '466.16 Hz', hz: 466.16 }, SHARPS)).toEqual({
+  expect(spellPitch({ text: '466.16 Hz', hz: 466.16, isHeld: false }, SHARPS)).toEqual({
     step: 'A',
     alter: 1,
     octave: 4,

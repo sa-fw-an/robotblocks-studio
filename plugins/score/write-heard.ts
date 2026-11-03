@@ -9,7 +9,7 @@ import type { HeardNote, HeardScore } from './services';
 function playedNoteOf(heard: HeardNote): PlayedNote {
   const { pitches, drums, change } = heard;
   return {
-    pitches: pitches.map(({ text, hz }) => ({ text, hz })),
+    pitches: pitches.map(({ text, hz, isHeld }) => ({ text, hz, isHeld: isHeld === true })),
     drums: drums.map(({ instrument }) => instrument),
     start: heard.start,
     value: heard.value,

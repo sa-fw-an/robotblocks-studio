@@ -141,3 +141,13 @@ test('the notes of a tuplet group from its first to its last', () => {
   expect(plan.tuplets.map((group) => group.length)).toEqual([3]);
   expect(plan.beams.map((group) => group.length)).toEqual([3]);
 });
+
+test('a tie on one pitch of a chord joins only that pitch, and the fresh pitch after it keeps its sign', () => {
+  const bars = [[note(1, ['C#5', 'E5'], { tiedPitches: [0] })], [note(1, ['C#5', 'G#4'])]];
+
+  const plan = planWrittenStaff(partOf(bars), 'pitch', 90);
+
+  const tiedSounds = plan.ties.map(([from]) => from.sounds.filter((sound) => sound.isTiedOn));
+  expect(tiedSounds.map((sounds) => sounds.map((sound) => sound.pitch))).toEqual([[pitch('C#5')]]);
+  expect(signsOf(partOf(bars))).toEqual([1, undefined, undefined, 1]);
+});

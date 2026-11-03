@@ -52,7 +52,10 @@ function RollBarShape({
   const { start, length } = bar.note;
   const height = ROW_PIXELS - BAR_GAP;
   const width = Math.max(SHORTEST_BAR, timeX(start + length) - timeX(start));
-  const box = { x: timeX(start), y: keyY(roll, bar.semitones) - height / 2, width, height };
+  // A held bar reaches back over the rounded end of the bar before, so the two read as one sound.
+  const reach = bar.isHeld ? BAR_GAP : 0;
+  const y = keyY(roll, bar.semitones) - height / 2;
+  const box = { x: timeX(start) - reach, y, width: width + reach, height };
   return (
     <g
       role="button"

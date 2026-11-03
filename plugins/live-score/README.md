@@ -29,12 +29,12 @@ find the loop block round a note.
   only spacing is by time; a faint line shows how long each sounds. The pitch staff is named by
   its first instrument (`sound.names`), and later ones are written above it ("to Flute").
 - **Piano roll:** the Staff/Piano roll switch turns each pitch staff into a piano roll: a row per
-  key, keys on the left with each row named (`C4`, `C♯4`…), each note a bar as long as its sound.
-  Each bar sits at the height it really sounds, from the `hz` music sends with each pitch, so a
-  pitch between two keys (another temperament, or cents) sits between their rows, and its
-  tooltip says how many cents it is from the nearest key. A pitch with no hertz, like one just
-  changed on the score, sits by its name. The keys sounding now show in the theme's accent,
-  never black.
+  key, keys on the left with each row named (`C4`, `C♯4`…), each note a bar as long as its sound,
+  joined to the bar before when a tie held it on (`heldHz`). Each bar sits at the height it really
+  sounds, from the `hz` music sends with each pitch, so a pitch between two keys (another
+  temperament, or cents) sits between their rows, and its tooltip says how many cents it is from
+  the nearest key. A pitch with no hertz, like one just changed on the score, sits by its name.
+  The keys sounding now show in the theme's accent, never black.
 - **Drum staff:** the kit, under the pitch staff, by the score's drum key, with its heads (× for
   hi-hat, crash, clap; diamond for ride bell, splash; triangle for cowbell). Every other sound is
   on the one-line **percussion line** under it, named above where the sound changes; its heads
