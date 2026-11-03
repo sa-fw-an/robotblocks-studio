@@ -2,7 +2,7 @@ import { ToneBufferSource, Vibrato } from 'tone';
 import type { InputNode, ToneAudioBuffer } from 'tone';
 import { silentStart } from './recordings';
 import type { VoiceRequest } from './sound-output';
-import { makeVoiceEffects } from './tone-effects';
+import { FULL_AMOUNT, makeVoiceEffects } from './tone-effects';
 import { makeFader } from './tone-voice';
 import type { ToneVoice } from './tone-voice';
 
@@ -11,8 +11,6 @@ import type { ToneVoice } from './tone-voice';
 const SAMPLE_RELEASE_SECONDS = 0.1;
 // A 3 ms fade in, so a recording that starts mid-wave doesn't click.
 const SAMPLE_ATTACK_SECONDS = 0.003;
-// Vibrato depth comes as 0 to 100; Tone's Vibrato counts from 0 to 1.
-const FULL_DEPTH = 100;
 
 /** The recording without the silence at its start, so a note sounds exactly when it is booked. */
 export function trimSilentStart(recording: ToneAudioBuffer): ToneAudioBuffer {
@@ -28,7 +26,7 @@ export function trimSilentStart(recording: ToneAudioBuffer): ToneAudioBuffer {
 // A recording has no pitch knob to wobble, so vibrato is Tone's Vibrato effect.
 function makeVibrato(request: VoiceRequest): Vibrato[] {
   if (request.vibrato === undefined) return [];
-  return [new Vibrato(request.vibrato.rateHz, request.vibrato.depth / FULL_DEPTH)];
+  return [new Vibrato(request.vibrato.rateHz, request.vibrato.depth / FULL_AMOUNT)];
 }
 
 // Playing a recording faster raises its pitch: twice as fast is one octave up.

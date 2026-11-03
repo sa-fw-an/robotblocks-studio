@@ -2,8 +2,8 @@ import { Chorus, Distortion, Panner, Phaser, Tremolo } from 'tone';
 import type { SoundEffect } from './services';
 import type { VoiceRequest } from './sound-output';
 
-// Effect blocks count depth and amount from 0 to 100; Tone.js counts from 0 to 1.
-const FULL_AMOUNT = 100;
+// Blocks count depth and amount from 0 to 100; Tone.js counts from 0 to 1.
+export const FULL_AMOUNT = 100;
 
 type ToneEffect = Tremolo | Chorus | Phaser | Distortion | Panner;
 
