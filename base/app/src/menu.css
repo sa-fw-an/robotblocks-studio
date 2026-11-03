@@ -46,8 +46,3 @@
   flex: none;
   color: var(--ui-muted);
 }
-
-.rbs-menu button:disabled {
-  color: var(--ui-muted);
-  cursor: default;
-}
