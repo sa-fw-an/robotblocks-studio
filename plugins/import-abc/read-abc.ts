@@ -1,0 +1,64 @@
+import { addFractions, makeFraction } from '@rbs/plugin-api';
+import type {
+  ImportedNote,
+  ImportedPart,
+  NamedSong,
+  SongChange,
+  SongsRead,
+} from '../import-song/services';
+import { readBody } from './abc-body';
+import { readHeader } from './abc-header';
+import { splitTunes } from './abc-text';
+import type { AbcTune } from './abc-text';
+import type { AbcVoice, ReaderTools } from './abc-voice';
+
+// ABC names no instrument, so every pitched part plays the piano.
+const DEFAULT_INSTRUMENT = 'sound.piano';
+
+/** A voice's notes and changes, in played order, timed from the start of the tune. */
+type TimedVoice = { voice: AbcVoice; notes: ImportedNote[]; changes: SongChange[] };
+
+// Each bar is placed after the bars played before it, so a repeat plays its bars again.
+function timeVoice(voice: AbcVoice, tools: ReaderTools): TimedVoice {
+  const order = tools.playOrder(voice.bars.map((bar) => bar.repeat));
+  const timed: TimedVoice = { voice, notes: [], changes: [] };
+  let barStart = makeFraction(0, 1);
+  for (const index of order) {
+    const bar = voice.bars[index];
+    if (bar === undefined) continue;
+    for (const note of bar.notes) {
+      timed.notes.push({ ...note, start: addFractions(barStart, note.start) });
+    }
+    for (const change of bar.changes) {
+      timed.changes.push({ ...change, at: addFractions(barStart, change.at) });
+    }
+    barStart = addFractions(barStart, bar.length);
+  }
+  return timed;
+}
+
+function voicePart({ voice, notes }: TimedVoice): ImportedPart {
+  const instrument = voice.isDrums ? '' : DEFAULT_INSTRUMENT;
+  return { name: voice.name, instrument, isDrums: voice.isDrums, notes };
+}
+
+/** One ABC tune as a song: a part for each voice that plays notes, with the header's tempo, meter
+ * and key, then every voice's changes, at their times. */
+function readTune(tune: AbcTune, tools: ReaderTools): NamedSong {
+  const header = readHeader(tune.headerLines);
+  const timed = readBody(header, tune.bodyLines, tools).map((voice) => timeVoice(voice, tools));
+  return {
+    title: header.title,
+    song: {
+      changes: [...header.changes, ...timed.flatMap((voice) => voice.changes)],
+      parts: timed.filter((voice) => voice.notes.length > 0).map(voicePart),
+    },
+  };
+}
+
+/** Reads an ABC file's bytes (UTF-8) as its tunes, or says it holds none. */
+export function readAbcSongs(bytes: Uint8Array, tools: ReaderTools): SongsRead {
+  const tunes = splitTunes(new TextDecoder().decode(bytes));
+  if (tunes.length === 0) return { problem: 'noTune' };
+  return { songs: tunes.map((tune) => readTune(tune, tools)) };
+}

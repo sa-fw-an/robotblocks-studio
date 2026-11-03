@@ -60,8 +60,11 @@ function makeBookingSound(liveBookings: Booking[], offlineRenders: OfflineRender
   });
 }
 
-/** The real logic, music, drums and exporter plugins, with a sound plugin that keeps its bookings, and a project from `projects/` open. */
-export async function startExportBase(projectFile: string): Promise<ExportBase> {
+/** The real logic, music, drums and exporter plugins, and any more named, with a sound plugin that keeps its bookings, and a project from `projects/` open. */
+export async function startExportBase(
+  projectFile: string,
+  morePlugins: string[] = [],
+): Promise<ExportBase> {
   const liveBookings: Booking[] = [];
   const offlineRenders: OfflineRender[] = [];
   const chosen = [
@@ -73,6 +76,7 @@ export async function startExportBase(projectFile: string): Promise<ExportBase> 
     'drums',
     'export-midi',
     'export-wav',
+    ...morePlugins,
   ];
   const base = await startTestBase(chosen, [makeBookingSound(liveBookings, offlineRenders)]);
   openProject(base, readTestFile(`projects/${projectFile}`));
