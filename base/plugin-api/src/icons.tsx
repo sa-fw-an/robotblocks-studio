@@ -15,6 +15,8 @@ const ICON_PATHS = {
   next: 'M9 5l7 7-7 7',
   previous: 'M15 5l-7 7 7 7',
   menu: 'M4 6h16M4 12h16M4 18h16',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
+  alert: 'M12 3 2 20h20zM12 10v4M12 17h.01',
   fullScreen: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
   leaveFullScreen: 'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5',
   hide: 'M5 12h14',

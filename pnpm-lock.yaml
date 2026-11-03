@@ -99,6 +99,9 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^6.1.2
         version: 6.1.2(vite@8.3.4(@types/node@26.6.5)(jiti@2.7.0)(terser@5.51.2)(yaml@2.9.1))
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -411,7 +414,43 @@ importers:
         specifier: workspace:*
         version: link:../../base/kernel
 
+  plugins/import-abc:
+    dependencies:
+      '@rbs/plugin-api':
+        specifier: workspace:*
+        version: link:../../base/plugin-api
+    devDependencies:
+      '@rbs/kernel':
+        specifier: workspace:*
+        version: link:../../base/kernel
+
   plugins/import-midi:
+    dependencies:
+      '@rbs/plugin-api':
+        specifier: workspace:*
+        version: link:../../base/plugin-api
+    devDependencies:
+      '@rbs/kernel':
+        specifier: workspace:*
+        version: link:../../base/kernel
+
+  plugins/import-musicxml:
+    dependencies:
+      '@rbs/plugin-api':
+        specifier: workspace:*
+        version: link:../../base/plugin-api
+      fflate:
+        specifier: ^0.8.3
+        version: 0.8.3
+    devDependencies:
+      '@rbs/kernel':
+        specifier: workspace:*
+        version: link:../../base/kernel
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+
+  plugins/import-song:
     dependencies:
       '@rbs/plugin-api':
         specifier: workspace:*
@@ -432,16 +471,6 @@ importers:
       happy-dom:
         specifier: ^21.0.4
         version: 21.0.4
-
-  plugins/import-song:
-    dependencies:
-      '@rbs/plugin-api':
-        specifier: workspace:*
-        version: link:../../base/plugin-api
-    devDependencies:
-      '@rbs/kernel':
-        specifier: workspace:*
-        version: link:../../base/kernel
 
   plugins/lego-scanner:
     dependencies:

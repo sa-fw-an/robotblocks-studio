@@ -1,23 +1,30 @@
 import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
-import type { PluginContents } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import type { ImportSongService, SongReader } from '../../import-song/services';
 import contents from '../main';
 import info from '../plugin';
 
-// A plugin's tests may not import another plugin, so each need is a stand-in (03 §13).
-function standIn(name: string, standInContents: PluginContents = {}): CatalogEntry {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve(standInContents) };
-}
-
-function startWithOnlyItsNeeds() {
+// A plugin's tests may not import another plugin, so its need is a stand-in that keeps the readers (03 §13).
+function startWithOnlyItsNeeds(readers: SongReader[]) {
+  const service: Pick<ImportSongService, 'addReader' | 'instrumentOf' | 'drumOf'> = {
+    addReader: (reader) => readers.push(reader),
+    instrumentOf: () => 'sound.piano',
+    drumOf: () => 'kick',
+  };
+  const label = { name: 'import-song', version: 1, api: PLUGIN_API_VERSION, title: '' };
   return startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
-      standIn('tools', { palettes: [{ name: 'tools', color: 'tools' }] }),
-      ...['import-song', 'music', 'drums', 'sound', 'logic'].map((name) => standIn(name)),
+      {
+        info: { ...label, description: '', needs: [] },
+        load: () =>
+          Promise.resolve({
+            start: (api) => {
+              api.services.provide('import-song', service);
+            },
+          }),
+      },
     ],
     chosen: [info.name],
     base: makeBaseStandIns(),
@@ -27,16 +34,25 @@ function startWithOnlyItsNeeds() {
   });
 }
 
-test('the plugin loads and starts with only its needs, with its tool and tool block', async () => {
-  const kernel = await startWithOnlyItsNeeds();
+test('the plugin loads with only its needs and adds a reader of .mid and .midi files', async () => {
+  const readers: SongReader[] = [];
+  const kernel = await startWithOnlyItsNeeds(readers);
 
   expect(kernel.turnedOff).toEqual([]);
-  expect(kernel.registry.tools.has('import-midi.import')).toBe(true);
-  expect(kernel.registry.blocks.has('import-midi.import-midi')).toBe(true);
+  expect(readers.map((reader) => reader.extensions)).toEqual([['.mid', '.midi']]);
+});
+
+test('its reader says a file that is not MIDI is not MIDI', async () => {
+  const readers: SongReader[] = [];
+  await startWithOnlyItsNeeds(readers);
+
+  const read = readers[0]?.read(new TextEncoder().encode('not music'));
+
+  expect(read).toEqual({ problem: 'notMidi' });
 });
 
 test('stopping the plugin leaves nothing behind', async () => {
-  const kernel = await startWithOnlyItsNeeds();
+  const kernel = await startWithOnlyItsNeeds([]);
 
   kernel.stopPlugins();
 

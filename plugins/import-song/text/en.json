@@ -1,4 +1,31 @@
 {
-  "title": "Song Import",
-  "description": "Turns a song read from a music file into Start stacks of blocks, for the import tools."
+  "title": "Import Music",
+  "description": "Turn a music file, like a MIDI, ABC or MusicXML file, into blocks that play the same music.",
+  "import-music": {
+    "label": "import music",
+    "help": "Click to open Import Music. Choose a music file: each of its parts becomes a Start stack, and all of them play together."
+  },
+  "chooseFile": "Choose a music file",
+  "addParts": "Add to project",
+  "noFile": "Choose a music file ({types}). Each part of the song becomes its own Start stack, and all of them play together.",
+  "fileRead": "The file is read. Choose the parts to add.",
+  "added": "The parts are added as Start stacks. One undo takes them all back.",
+  "unknownType": "Import Music can't read that kind of file.",
+  "notReadable": "That file could not be read.",
+  "noNotes": "That song has no notes.",
+  "manyBlocks": "The chosen parts make {count} blocks, more than {limit}. A project this big can be slow, so you may want to add fewer parts.",
+  "howItReads": "MIDI notes move to the nearest 1/16 note, or triplet. How loud each note is, grace notes and other ornaments are left out.",
+  "tune": "Tune",
+  "tuneNumber": "Tune {number}",
+  "parts": "Parts",
+  "add": "Add",
+  "part": "Part",
+  "instrument": "Instrument",
+  "notes": "Notes",
+  "blocks": "Blocks",
+  "drums": "Drums",
+  "partNumber": "Part {number}",
+  "steps": {
+    "import": "Import a music file"
+  }
 }

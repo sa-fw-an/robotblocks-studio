@@ -1,0 +1,47 @@
+import { fractionToText } from '@rbs/plugin-api';
+import type { BarRepeat, ImportedNote, NamedSong, SongsRead } from '../../import-song/services';
+import type { ReaderTools } from '../abc-voice';
+import { readAbcSongs } from '../read-abc';
+
+const LETTER_STEPS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+/** The bars each voice's repeats were handed over as, for the tests of repeat signs. */
+export const handedBars: BarRepeat[][] = [];
+
+// A plugin's tests may not use another plugin's code, so these stand in for import-song's (03 §13):
+// a pitch is named by its letter, signs and octave, a drum by its staff place, and bars play once each.
+const TOOLS: ReaderTools = {
+  writtenPitch: (letter, alter, octave) => {
+    const signs = alter > 0 ? '#'.repeat(alter) : 'b'.repeat(-alter);
+    const key = 12 + octave * 12 + (LETTER_STEPS[letter] ?? 0) + alter;
+    return { key, pitch: { name: letter + signs, octave } };
+  },
+  drumOnStaff: (step, octave) => `drum on ${step}${String(octave)}`,
+  playOrder: (bars) => {
+    handedBars.push([...bars]);
+    return bars.map((_bar, index) => index);
+  },
+};
+
+/** What the reader makes of an ABC file's text. */
+export function readText(text: string): SongsRead {
+  return readAbcSongs(new TextEncoder().encode(text), TOOLS);
+}
+
+/** The songs of an ABC file's text. */
+export function readSongs(text: string): NamedSong[] {
+  const read = readText(text);
+  if ('problem' in read) throw new Error(`The file was not read: ${read.problem}`);
+  return read.songs;
+}
+
+function describe(note: ImportedNote): string {
+  const sound = note.drum ?? `${note.pitch?.name ?? ''}${String(note.pitch?.octave ?? '')}`;
+  const tie = note.isTiedToNext === true ? ' tied' : '';
+  return `${sound} ${fractionToText(note.start)} ${fractionToText(note.length)}${tie}`;
+}
+
+/** Each note of a part of the first tune of an ABC file's text, as "pitch start length", in whole notes. */
+export function notesOf(text: string, part = 0): string[] {
+  return (readSongs(text)[0]?.song.parts[part]?.notes ?? []).map(describe);
+}

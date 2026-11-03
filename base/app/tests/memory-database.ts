@@ -20,6 +20,7 @@ export function makeMemoryDatabase(): MemoryDatabase {
       return Promise.resolve(store === 'fileHandles' ? value : structuredClone(value));
     },
     readAll: (store) => Promise.resolve(structuredClone([...storeOf(store).entries()])),
+    readKeys: (store) => Promise.resolve([...storeOf(store).keys()]),
     write: (writes) => {
       if (database.failWith !== undefined) return Promise.reject(database.failWith);
       for (const entry of writes) {

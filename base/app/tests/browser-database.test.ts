@@ -1,11 +1,16 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { openBrowserDatabase } from '../src/storage/index';
 
+// The stores a version 2 database already has.
+const VERSION_2_STORES = ['projectList', 'projects', 'blobs', 'settings', 'viewState', 'appState'];
+
 // Just enough of IndexedDB's open request for the test to fire its events by hand.
-function stubIndexedDb() {
+function stubIndexedDb(storedStores: string[] = []) {
   const database = {
     close: vi.fn(),
     transaction: vi.fn(),
+    createObjectStore: vi.fn(),
+    objectStoreNames: { contains: (store: string) => storedStores.includes(store) },
     onversionchange: null as (() => void) | null,
   };
   const request = {
@@ -16,9 +21,46 @@ function stubIndexedDb() {
     onblocked: null as (() => void) | null,
     onupgradeneeded: null as (() => void) | null,
   };
-  vi.stubGlobal('indexedDB', { open: () => request });
-  return { database, request };
+  const open = vi.fn(() => request);
+  vi.stubGlobal('indexedDB', { open });
+  return { database, request, open };
 }
+
+test('a version 2 database upgrades to 4 by adding only the backups and fileHandles stores', async () => {
+  const { database, request, open } = stubIndexedDb(VERSION_2_STORES);
+  const opening = openBrowserDatabase('robotblocks:/');
+
+  request.onupgradeneeded?.();
+  request.onsuccess?.();
+  await opening;
+
+  expect(open).toHaveBeenCalledWith('robotblocks:/', 4);
+  expect(database.createObjectStore.mock.calls).toEqual([['backups'], ['fileHandles']]);
+});
+
+test('a version 3 database upgrades to 4 by adding only the fileHandles store', async () => {
+  const { database, request } = stubIndexedDb([...VERSION_2_STORES, 'backups']);
+  const opening = openBrowserDatabase('robotblocks:/');
+
+  request.onupgradeneeded?.();
+  request.onsuccess?.();
+  await opening;
+
+  expect(database.createObjectStore.mock.calls).toEqual([['fileHandles']]);
+});
+
+test('a new database gets every store', async () => {
+  const { database, request } = stubIndexedDb();
+  const opening = openBrowserDatabase('robotblocks:/');
+
+  request.onupgradeneeded?.();
+  request.onsuccess?.();
+  await opening;
+
+  expect(database.createObjectStore.mock.calls).toEqual(
+    [...VERSION_2_STORES, 'backups', 'fileHandles'].map((store) => [store]),
+  );
+});
 
 afterEach(() => {
   vi.unstubAllGlobals();

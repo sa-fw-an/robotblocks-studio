@@ -17,6 +17,10 @@ import { openProjectFile } from './open-project-file';
 import type { OpenProblem } from './open-report';
 import type { ProgramSetup } from './program-setup';
 import { isFields } from './project-shape';
+import { ProjectFileError } from './read-project-file';
+
+// The most blocks a project may hold (05 §12, not final). The editor's 1,000 and 5,000 are speed goals, not limits.
+const MAX_PROJECT_BLOCKS = 50_000;
 
 /** What a paste needs from the App: where it goes, new ids, and which asset bytes this browser has (05 §10). */
 export type PasteSetup = {
@@ -121,13 +125,20 @@ function pasteStacks(added: Project, target: Project, shift: Position, ids: IdMa
 /** How the incoming blocks join: the point `from` lands at `at`, and the plugins hear which way they come (05 §10). */
 export type Join = { from: Position; way: IncomingWay; setup: ProgramSetup };
 
-/** One edit step adding an opened project's files, blocks and stacks with new ids, after the plugins adjust them. Paste and merge share it. */
+// Refused as a whole, so nothing changes (05 §13).
+function checkBlockLimit(incoming: Project, target: Project): void {
+  const total = Object.keys(target.blocks).length + Object.keys(incoming.blocks).length;
+  if (total > MAX_PROJECT_BLOCKS) throw new ProjectFileError('tooManyBlocks');
+}
+
+/** One edit step adding an opened project's files, blocks and stacks with new ids, after the plugins adjust them. Paste and merge share it. Throws `tooManyBlocks` if the project would go over its block limit. */
 export function addProjectStep(
   opened: { project: Project; problems: OpenProblem[] },
   target: Project,
   paste: PasteSetup,
   join: Join,
 ): Paste {
+  checkBlockLimit(opened.project, target);
   const ids: IdMaps = { blocks: new Map(), assets: new Map() };
   // File ids come first, so plugins can follow them in what they keep about a file.
   const assets = pasteAssets(opened.project, target, paste, ids);

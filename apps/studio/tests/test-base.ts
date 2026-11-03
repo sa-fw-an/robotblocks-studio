@@ -85,6 +85,7 @@ export async function startTestBase(
     clock,
     timer: clock,
     announce: () => undefined,
+    notify: () => undefined,
     assets: settings.assets ?? NO_ASSETS,
     reportError: (error) => errors.push(error),
   });

@@ -1,0 +1,79 @@
+# import-abc plugin
+
+Lets Import Music (the `import-song` plugin's tool) read ABC files, `.abc`: sheet music written as
+plain text, by the ABC 2.1 standard. In its `start` it adds a reader with the `import-song`
+service's `addReader`. The window and the writing of blocks are `import-song`'s.
+
+## Blocks
+
+None. Import Music's tool block is `import-song`'s.
+
+## How the file is read
+
+The file is read as UTF-8 text, without any library.
+
+- **Tunes** (`abc-text.ts`): each tune starts at an `X:` line and ends at an empty line. Lines
+  before the first tune are the file's header, which every tune shares. A file of several tunes,
+  a tune book, shows a Tune dropdown, each tune named by its first `T:` title. `%` starts a
+  comment, and `%%` lines (directives for other programs) are left out.
+- **Header** (`abc-header.ts`): `T:` title, `M:` meter (`C` is 4/4, `C|` 2/2, `2+3/8` adds its
+  beats, `none` is free time), `L:` unit note length (without it, 1/16 for a meter under 3/4,
+  else 1/8), `Q:` tempo (`1/4=120`, `3/8=40`, `"Allegro" 1/4=120`, or the old `120`, which counts
+  unit notes), `V:` voices, and `K:` key, which ends the header.
+- **Keys** (`abc-key.ts`): a tonic, its `#` or `b`, and a mode by its first three letters, any
+  case (`m` alone is minor): major, minor, ionian, dorian, phrygian, lydian, mixolydian, aeolian
+  and locrian, each with its own signature (D dorian has no sharps). `none` and `HP` have no
+  signature; `Hp`, the bagpipes', has F♯ and C♯. Accidentals after the key, like `K:D =c`, change
+  those letters; with `exp` they are the whole signature.
+- **Notes** (`abc-scan.ts`, `abc-voice.ts`): `^` sharp, `_` flat, `=` natural, `^^` and `__`
+  double; capitals are octave 4 (C is middle C), small letters octave 5, and each `'` goes up an
+  octave and each `,` down. Lengths multiply the unit: `2`, `/2`, `3/2`, `/` (a half) and `//` (a
+  quarter). Rests `z` and `x`; `Z4` and `X4` rest for 4 whole bars.
+- **Accidentals** hold to the bar line for their letter and octave only, as notation does; a
+  natural cancels the signature until the bar line. A tie carries its pitch across the bar line to
+  the tied note, but not to later notes. Every pitch keeps the file's spelling (B♭ stays ti♭).
+- **Broken rhythm:** `A>B` plays A 3/2 long and B 1/2; `>>` 7/4 and 1/4; `>>>` 15/8 and 1/8; `<`
+  the other way round.
+- **Chords** `[CEG]2` last as long as their first note, times the length after `]`.
+- **Ties:** `-` after a note or chord ties it to the next note of its pitch. Inside a chord,
+  `[C-E]` ties only C. Import Music joins each tie into one held note.
+- **Tuplets:** `(3abc` plays three in the time of two. `(p:q:r` plays the next r notes p in the
+  time of q. With q left out: 2 in 3, 3 in 2, 4 in 3, 6 in 2, 8 in 3, and 5, 7 or 9 in 3 in a
+  compound meter (6/8, 9/8, 12/8), else in 2.
+- **Bar lines and repeats:** `|`, `||`, `|]`, `[|`, `|:`, `:|`, `::` (end and start), `::|` (play
+  three times), and endings `[1`, `|2`, `:|2`, `[1,3` and `[1-3`. An ending lasts until a repeat
+  sign or a double bar line. The `import-song` service's `playOrder` plays the bars in order.
+- **Voices** (`abc-body.ts`): each `V:` voice is a part, named by its `name=` or `nm=`, switched to
+  by a `V:` line or an inline `[V:1]`. Music before any `V:` is the header's first voice. `&`
+  starts more music from the start of the bar, in the same part; Import Music gives it a voice of
+  its own.
+- **Fields in the music**, on their own line or inline like `[K:D]`, `[M:3/4]`, `[L:1/16]` and
+  `[Q:1/4=60]`, change the key, meter, unit and tempo from their place on. Tempo, meter and key
+  changes from every voice hold for the whole song.
+- **Drums:** a voice or key with `clef=perc` (or `perc`) is a drum part. Each note is a kit sound
+  by its place on the staff, by the standard drum key the sheet music exporters write (F4 kick,
+  C5 snare, G5 hi-hat …). ABC has no cross heads, so C5 is the snare, not the clap.
+
+## Left out
+
+Grace notes `{…}` (they take no time in the written rhythm), decorations `!…!`, `+…+`, `.`, `~`
+and the letters H to W, annotations and chord names `"…"`, slurs, lyrics `w:` and `W:`, other
+fields, `P:` parts played in an order (the music plays as written), the multi-bar overlay `(&…&)`,
+`transpose=` and `octave=`, and instruments: every pitched part plays the piano.
+
+## Problems it says
+
+A file with no `X:` line holds no tune. Anything else it can't read, it reads past.
+
+## Needs
+
+- `import-song`: the reader is added to its window; and its `playOrder`, `writtenPitch` and
+  `drumOnStaff`.
+
+## Services it gives
+
+None.
+
+## Messages it sends
+
+None.

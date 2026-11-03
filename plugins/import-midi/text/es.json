@@ -1,32 +1,8 @@
 {
-  "title": "Importar MIDI",
-  "description": "Convierte un archivo MIDI en bloques que tocan la misma música.",
-  "import-midi": {
-    "label": "importar midi",
-    "help": "Haz clic para abrir Importar MIDI. Elige un archivo MIDI: cada una de sus partes se convierte en una pila de Empezar, y todas suenan a la vez."
-  },
-  "chooseFile": "Elegir un archivo MIDI",
-  "addParts": "Añadir al proyecto",
-  "noFile": "Elige un archivo MIDI (.mid o .midi). Cada parte de la canción se convierte en su propia pila de Empezar, y todas suenan a la vez.",
-  "fileRead": "El archivo está leído. Elige las partes que quieres añadir.",
-  "added": "Las partes se añadieron como pilas de Empezar. Un solo deshacer las quita todas.",
+  "title": "Archivos MIDI",
+  "description": "Permite que Importar música lea archivos MIDI (.mid y .midi).",
   "notMidi": "Ese archivo no es un archivo MIDI.",
   "broken": "Ese archivo MIDI está dañado o cortado, así que no se puede leer.",
   "smpteTime": "Ese archivo MIDI cuenta el tiempo en fotogramas de película, no en pulsos, así que no se puede leer como música.",
-  "severalSongs": "Ese archivo MIDI tiene varias canciones, una tras otra, y no se puede importar.",
-  "noNotes": "Ese archivo MIDI no tiene notas.",
-  "notReadable": "No se pudo leer ese archivo.",
-  "manyBlocks": "Las partes elegidas suman {count} bloques, más de {limit}. Un proyecto tan grande puede ir lento, así que quizá quieras añadir menos partes.",
-  "howItReads": "Las notas se mueven a la semicorchea (1/16) o al tresillo más cercano. Se dejan fuera la fuerza de cada nota, las curvas de tono y otros controles.",
-  "parts": "Partes",
-  "add": "Añadir",
-  "part": "Parte",
-  "instrument": "Instrumento",
-  "notes": "Notas",
-  "blocks": "Bloques",
-  "drums": "Batería",
-  "partNumber": "Parte {number}",
-  "steps": {
-    "import": "Importar un archivo MIDI"
-  }
+  "severalSongs": "Ese archivo MIDI tiene varias canciones, una tras otra, y no se puede importar."
 }

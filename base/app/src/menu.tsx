@@ -47,7 +47,8 @@ type MenuProps = {
   at: Position;
   items: MenuItem[];
   close: () => void;
-  // The button that opened the menu toggles it, so a press on it is not a press outside.
+  // The button that opened the menu toggles it, so a press on it is not a press outside. A chosen item
+  // gives it the focus back before acting, so what the item opens returns the focus there (WAI-ARIA menu button).
   opener?: HTMLElement | null;
 };
 
@@ -78,6 +79,7 @@ export function Menu(props: MenuProps) {
           type="button"
           role="menuitem"
           onClick={() => {
+            props.opener?.focus();
             props.close();
             item.act();
           }}

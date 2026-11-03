@@ -1,4 +1,11 @@
-import { useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import type { ReactNode } from 'react';
 import {
   AccessProvider,
@@ -32,6 +39,7 @@ import type {
   EditorViewStore,
   FindText,
   InstallOffer,
+  NotificationStore,
   OpenReport,
   ProjectSource,
   RunSource,
@@ -68,6 +76,8 @@ export type AppParts = {
   run: RunSource;
   view: EditorViewStore;
   announcer: Announcer;
+  // The window's notifications, which plugins send with `api.notify` (09 §10).
+  notifications: NotificationStore;
   otherTab: OtherTabWarning;
   openReport: OpenReport;
   offer: PluginOffer;
@@ -192,15 +202,18 @@ function usePluginsDialog(parts: AppParts, findText: FindText) {
   };
 }
 
-// The save state under the project title; while storage is full it offers a download (10 §7.4).
+// The save state under the project title; while storage is full a notification offers a download (10 §7.4).
 function SaveStatusUnderTitle({ parts, findText }: { parts: AppParts; findText: FindText }) {
   const { storage } = parts;
+  const download = useCallback(() => {
+    void downloadProject(storage, findText('storage.untitled'));
+  }, [storage, findText]);
   return (
     <SaveStatus
       appStorage={storage.appStorage}
       findText={findText}
-      announcer={parts.announcer}
-      onDownload={() => void downloadProject(storage, findText('storage.untitled'))}
+      notifications={parts.notifications}
+      onDownload={download}
     />
   );
 }
@@ -225,7 +238,6 @@ type JoinedWindowProps = {
 // The window, with the editor, saving and the notices joined in.
 function JoinedWindow(props: JoinedWindowProps): ReactNode {
   const { parts, set, findText, editor } = props;
-  const { storage } = parts;
   const presets = useMemo(() => makePresetActions(parts.pluginSet, parts.userSettings), [parts]);
   return (
     <AppWindow
@@ -234,14 +246,15 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       engine={set.base.engine}
       run={parts.run}
       project={parts.source}
-      storage={storage.appStorage}
+      storage={parts.storage.appStorage}
       userSettings={parts.userSettings}
       findText={findText}
       appVersion={studioPackage.version}
       wordsLanguage={props.shownLanguage}
       languages={OFFERED_LANGUAGES}
       announcer={parts.announcer}
-      projectStorage={storage}
+      notifications={parts.notifications}
+      projectStorage={parts.storage}
       examples={SHIPPED_EXAMPLES}
       openPlugins={props.openPlugins}
       saveStatus={<SaveStatusUnderTitle parts={parts} findText={findText} />}

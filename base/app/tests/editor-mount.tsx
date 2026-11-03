@@ -14,9 +14,11 @@ import { makeFragments } from '../src/editor/fragments';
 import { makeKeyboardParts } from '../src/editor/keyboard-parts';
 import { PaletteBar } from '../src/editor/palette-bar';
 import { Workspace } from '../src/editor/workspace';
+import { makeUserSettings } from '../src/storage/user-settings';
 import type { UserSettings } from '../src/window/user-settings';
 import { TOY_TEXT, makeToyWorld } from './editor-test-base';
 import type { ToyWorld } from './editor-test-base';
+import { makeMemoryDatabase } from './memory-database';
 
 // Text is as wide as 8 px per letter, so sizes are easy to reason about.
 const LETTER_WIDTH = 8;
@@ -142,7 +144,12 @@ export async function mountEditor(
   const takeDueHighlights = () => run.highlights.splice(0);
   const parts: ToyEditorParts = {
     world,
-    state: makeEditorState({ messages: run, takeDueHighlights, source: world.source }),
+    state: makeEditorState({
+      messages: run,
+      takeDueHighlights,
+      source: world.source,
+      viewStates: makeUserSettings(makeMemoryDatabase()),
+    }),
     view: makeEditorView(),
     ranStacks: [],
     userSettings: makeMemorySettings(),
