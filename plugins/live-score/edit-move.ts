@@ -48,8 +48,9 @@ export function readMoveNumbers(api: PluginApi, { block, kind }: MoveTarget): Mo
   const numbers: Record<string, number> = {};
   for (const { slot } of MOVE_BLOCKS[kind].numbers) {
     const reading = readSlot(project, block, MOVE_BLOCKS[kind].block, slot);
-    if (reading.kind !== 'plain') return { cantEdit: cantEditWords(api, reading) };
-    if (typeof reading.value !== 'number') return { cantEdit: cantEditWords(api, reading) };
+    if (reading.kind !== 'plain' || typeof reading.value !== 'number') {
+      return { cantEdit: cantEditWords(api, reading) };
+    }
     numbers[slot] = reading.value;
   }
   return { numbers };
