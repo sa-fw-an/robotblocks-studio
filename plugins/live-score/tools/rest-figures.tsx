@@ -1,11 +1,8 @@
-import { stepY } from '../staff-layout';
+import { BASS_MIDDLE, stepY, TREBLE_MIDDLE } from '../staff-layout';
 import { timeX } from '../timeline';
 import type { WrittenStaffPlan } from '../written-staff-plan';
 import type { PlannedNote } from '../written-notes';
 
-// The middle line of each staff, where rests are centred: B4 on a treble or drum staff, D3 on a bass staff.
-const TREBLE_MIDDLE = 34;
-const BASS_MIDDLE = 22;
 const BLOCK_REST_HALF_WIDTH = 5;
 const BLOCK_REST_HEIGHT = 4;
 const DOT_RADIUS = 1.2;
@@ -19,6 +16,7 @@ const STEM_TOP = -5;
 const STEM_LENGTH = 13;
 const STEM_SLANT = 4;
 
+// Rests are centred on the middle line: B4 on a treble or drum staff, D3 on a bass staff.
 function middleOf(plan: WrittenStaffPlan): number {
   return plan.clef === 'bass' ? BASS_MIDDLE : TREBLE_MIDDLE;
 }

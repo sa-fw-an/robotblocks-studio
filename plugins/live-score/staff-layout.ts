@@ -7,15 +7,17 @@ export type StaffRange = { top: number; bottom: number };
 /** Pixels from one step to the next: half the gap between two staff lines. */
 export const STEP_PIXELS = 4;
 
-const MIDDLE_C = 28;
+/** Middle C's step. */
+export const MIDDLE_C = 28;
 // The steps of each clef's five lines, bottom to top: E4 to F5, and G2 to A3.
 const TREBLE_LINES = [30, 32, 34, 36, 38];
 const BASS_LINES = [18, 20, 22, 24, 26];
 // A percussion line's one line is where a five-line staff's middle line is.
 const ONE_LINE = [34];
-// Each staff's middle line: B4 and D3.
-const TREBLE_MIDDLE = 34;
-const BASS_MIDDLE = 22;
+/** The step of a treble staff's middle line, B4. */
+export const TREBLE_MIDDLE = 34;
+/** The step of a bass staff's middle line, D3. */
+export const BASS_MIDDLE = 22;
 // Room above and below the outermost line or note, for stems and accidentals.
 const MARGIN_STEPS = 4;
 
