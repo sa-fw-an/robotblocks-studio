@@ -135,6 +135,7 @@ async function startParts(
       source,
       messages: base.kernel.messages,
       takeDueHighlights: () => pluginSet.read().base.engine.takeDueHighlights(),
+      viewStates: storage.appStorage,
     }),
   };
 }
