@@ -11,6 +11,7 @@ import {
   changeBlockSize,
   chooseLanguageFiles,
   drawEditorBlocks,
+  findMergeSpot,
   findToolOfStack,
   listPalettes,
   makeBlockEditor,
@@ -252,6 +253,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       blocksPicture={() => drawEditorBlocks(editor, parts.source.read())}
       playerPage={(project) => makePlayerFile(project, set.base.assets)}
       presets={presets}
+      mergeSpot={() => findMergeSpot(editor.layoutsFor(parts.source.read()))}
     />
   );
 }

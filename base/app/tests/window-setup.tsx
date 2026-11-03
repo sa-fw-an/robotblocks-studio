@@ -232,6 +232,7 @@ function windowProps(
     blocksPicture: () => '<svg>blocks</svg>',
     playerPage: () => Promise.resolve('<html>player</html>'),
     presets: makeFakePresets(noted.switchedPresets),
+    mergeSpot: () => ({ x: 900, y: 40 }),
   };
 }
 
