@@ -58,3 +58,19 @@ test('an incoming sample with a free name keeps it, and so do its players', () =
 
   expect(changes.slots).toEqual([]);
 });
+
+test("a custom sample's instrument picked in a slot follows its file to the file's id in the project", () => {
+  const changes = adjustIncoming({
+    way: 'paste',
+    project: voiceProject('Drum', 'piano'),
+    incoming: voiceProject('Drum', 'sampler.file-a1-A3'),
+    assetIds: new Map([['a1', 'k7']]),
+    findBlock,
+  });
+
+  expect(changes.slots).toContainEqual({
+    block: 'p1',
+    slot: 'instrument',
+    value: 'sampler.file-k7-A3',
+  });
+});

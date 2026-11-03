@@ -1,6 +1,7 @@
 import { firstFreeName, followRenames } from '@rbs/plugin-api';
 import type { Incoming, IncomingChanges, IncomingSlot, Project } from '@rbs/plugin-api';
-import { readSample } from './read-samples';
+import { NOTE_NAMES, OCTAVES } from './center-pitch';
+import { customSampleInstrument, readSample } from './read-samples';
 
 // The sound plugin's slot type for picking an instrument by its full name.
 const INSTRUMENT_SLOT_TYPE = 'sound.instrument';
@@ -15,6 +16,20 @@ function sampleInstruments(project: Project): string[] {
   return Object.values(project.blocks)
     .filter((block) => block.name === SAMPLE_BLOCK)
     .map((block) => readSample(project, block).instrument);
+}
+
+// A custom sample's instrument names its file's id, like `sampler.file-a1-C4`, so it follows the file's id in the project.
+function fileInstrumentRenames(assetIds: Incoming['assetIds']): Map<string, string> {
+  const renames = new Map<string, string>();
+  for (const [oldId, newId] of assetIds) {
+    for (const pitch of NOTE_NAMES) {
+      for (const octave of OCTAVES) {
+        const oldInstrument = customSampleInstrument({ asset: oldId }, pitch, octave);
+        renames.set(oldInstrument, customSampleInstrument({ asset: newId }, pitch, octave));
+      }
+    }
+  }
+  return renames;
 }
 
 /** An incoming sample whose instrument the project already has gets the first free name, and the
@@ -35,8 +50,8 @@ export function adjustIncoming(incoming: Incoming): IncomingChanges {
     newNames.set(sample.instrument, newName);
     nameSlots.push({ block: id, slot: 'name', value: newName });
   }
-  const renames = new Map(
-    [...newNames].map(([instrument, name]) => [instrument, instrumentNamed(project, name)]),
-  );
+  const renames = fileInstrumentRenames(incoming.assetIds);
+  for (const [instrument, name] of newNames)
+    renames.set(instrument, instrumentNamed(project, name));
   return { slots: [...nameSlots, ...followRenames(incoming, INSTRUMENT_SLOT_TYPE, renames)] };
 }
