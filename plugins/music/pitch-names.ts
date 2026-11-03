@@ -84,6 +84,11 @@ export function readPitchText(text: string): PitchValue | undefined {
   return name === undefined ? undefined : { name: writePitchName(name), octave };
 }
 
+/** Which of the seven names a plain name is, from 0, for a letter or a syllable alike: `G` and `sol` are 4. -1 for neither. */
+export function letterIndexOf(base: string): number {
+  return Math.max(LETTERS.indexOf(base), SOLFEGE.indexOf(base));
+}
+
 export function isSolfege(name: PitchName): boolean {
   return SOLFEGE.includes(name.base);
 }
