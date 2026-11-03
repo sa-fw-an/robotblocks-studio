@@ -1,5 +1,5 @@
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
-import type { MusicPitchesService } from '../music/services';
+import type { MusicKeyService, MusicPitchesService } from '../music/services';
 import type { NewBlock, ToolsService } from '../tools/services';
 import type { SetupNote } from './arpeggio-setup';
 import { readColumnCount, readSetupNotes } from './arpeggio-setup';
@@ -14,6 +14,15 @@ export function readArpeggioSetup(api: PluginApi, toolBlock: BlockId | undefined
     notes: readSetupNotes(setup, pitches),
     columnCount: readColumnCount(project, toolBlock),
   };
+}
+
+// The action can play anywhere, so the note's pitch is written in letters for the project's key setting:
+// movable do never moves a letter, so it plays as the tool previewed it.
+function spellNote(note: SetupNote, api: PluginApi): SetupNote {
+  const semitones = api.services.get<MusicPitchesService>('music.pitches').semitonesOf(note.pitch);
+  if (semitones === undefined) return note;
+  const key = api.services.get<MusicKeyService>('music.key');
+  return { ...note, pitch: key.spellInProjectKey(semitones) };
 }
 
 // A marked step is the note moved up by the music plugin's own `transpose`, which spells it to suit the key.
@@ -35,6 +44,8 @@ function stepBlock(note: SetupNote, mark: number | undefined): NewBlock {
 export function saveArpeggio(api: PluginApi, notes: readonly SetupNote[], marks: Marks): void {
   const tools = api.services.get<ToolsService>('tools');
   const word = api.text.find('actionName');
-  const blocks = notes.flatMap((note) => marks.map((mark) => stepBlock(note, mark)));
+  const blocks = notes
+    .map((note) => spellNote(note, api))
+    .flatMap((note) => marks.map((mark) => stepBlock(note, mark)));
   api.program.apply(tools.addActionStep(api.program.read(), word, blocks, 'arpeggio.steps.save'));
 }

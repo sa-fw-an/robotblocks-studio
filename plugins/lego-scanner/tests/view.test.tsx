@@ -85,7 +85,7 @@ test('Save as action writes the notes as one edit step: a bricks action of note 
           {
             name: 'music.note',
             slots: { value: '1/4' },
-            inside: { do: [{ name: 'music.pitch', slots: { pitch: { name: 'mi', octave: 4 } } }] },
+            inside: { do: [{ name: 'music.pitch', slots: { pitch: { name: 'E', octave: 4 } } }] },
           },
           { name: 'music.note', slots: { value: '7/4' }, inside: { do: [{ name: 'music.rest' }] } },
         ],
@@ -127,7 +127,7 @@ test('Play sounds each note when the sweep reaches it, for all its columns, then
   });
   expect(record.played.map((note) => [note.hz, note.length])).toEqual([
     [48, 0.5],
-    [52, 0.25],
+    [55, 0.25],
   ]);
   act(() => {
     vi.advanceTimersByTime(16 * COLUMN_MILLISECONDS);

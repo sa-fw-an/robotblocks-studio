@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import { makeMeterBlocks, readSetupMeter } from './meter-blocks';
-import { LONGEST_BEAT_NOTE, MOST_BEATS, makeMeter, toggleStrongBeat } from './meter-model';
+import { MOST_BEATS, makeMeter, toggleStrongBeat } from './meter-model';
 import type { ToolMeter } from './meter-model';
 import { useMeterPlayer } from './use-meter-player';
 
@@ -36,7 +36,51 @@ function NumberBox({ label, value, most, change }: NumberBoxProps): ReactNode {
   );
 }
 
+type PartBoxProps = { label: string; value: number; change: (value: number) => void };
+
+// One part of the beat value, its top or bottom number: any whole number from 1, as `set-meter` allows.
+function PartBox({ label, value, change }: PartBoxProps): ReactNode {
+  return (
+    <input
+      type="number"
+      min={1}
+      aria-label={label}
+      value={value}
+      style={NUMBER_STYLE}
+      onChange={(event) => {
+        const typed = Number(event.target.value);
+        if (Number.isInteger(typed) && typed >= 1) change(typed);
+      }}
+    />
+  );
+}
+
 type MeterProps = { api: PluginApi; meter: ToolMeter; change: (meter: ToolMeter) => void };
+
+// The beat value as a fraction, like 3/8 for a dotted quarter-note beat.
+function BeatValueBoxes({ api, meter, change }: MeterProps): ReactNode {
+  const { beatValue } = meter;
+  return (
+    <div role="group" aria-label={api.text.find('beatValue')} className="rbs-tool-row">
+      <span>{api.text.find('beatValue')}</span>
+      <PartBox
+        label={api.text.find('beatValueTop')}
+        value={beatValue.top}
+        change={(top) => {
+          change(makeMeter(meter.beats, { ...beatValue, top }));
+        }}
+      />
+      <span aria-hidden="true">{api.text.find('over')}</span>
+      <PartBox
+        label={api.text.find('beatValueBottom')}
+        value={beatValue.bottom}
+        change={(bottom) => {
+          change(makeMeter(meter.beats, { ...beatValue, bottom }));
+        }}
+      />
+    </div>
+  );
+}
 
 // A new number of beats or beat value starts again from that meter's default strong beats.
 function MeterBoxes({ api, meter, change }: MeterProps): ReactNode {
@@ -47,17 +91,10 @@ function MeterBoxes({ api, meter, change }: MeterProps): ReactNode {
         value={meter.beats}
         most={MOST_BEATS}
         change={(beats) => {
-          change(makeMeter(beats, meter.beatNote));
+          change(makeMeter(beats, meter.beatValue));
         }}
       />
-      <NumberBox
-        label={api.text.find('beatNote')}
-        value={meter.beatNote}
-        most={LONGEST_BEAT_NOTE}
-        change={(beatNote) => {
-          change(makeMeter(meter.beats, beatNote));
-        }}
-      />
+      <BeatValueBoxes api={api} meter={meter} change={change} />
     </div>
   );
 }

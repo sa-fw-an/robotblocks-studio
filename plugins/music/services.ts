@@ -37,13 +37,15 @@ export type MusicPitchesService = {
 
 /** The `music.key` service: the notes of the project's key and mode, so a tool's rows follow the key settings (11 §9). */
 export type MusicKeyService = {
-  /** The first `count` notes of the project's key and mode, going up from its tonic in octave 4, named as a pitch slot saves them, like `{ name: 'fa#', octave: 4 }`. */
+  /** The first `count` notes of the project's key and mode, going up from its tonic in octave 4, named in fixed-do solfège as a pitch slot saves them, like `{ name: 'fa#', octave: 4 }`. */
   scaleNotes(count: number): { name: string; octave: number }[];
   /** A pitch this many semitones above C0 in solfège as a pitch slot saves it, spelled for a key like `{ tonic: 'D', mode: 'minor' }`: F♯ major has mi♯, D minor do♯. */
   spellPitch(
     semitones: number,
     key: { tonic: string; mode: string },
   ): { name: string; octave: number };
+  /** A pitch this many semitones above C0 in letters, spelled for the project's key and mode, like `{ name: 'Bb', octave: 4 }` in F major. Letters sound the same with movable do on or off, so a tool's blocks play what it previewed. */
+  spellInProjectKey(semitones: number): { name: string; octave: number };
 };
 
 /** A mode by music's name, like `dorian`, and the semitones above its tonic of each of its notes. */

@@ -1,31 +1,40 @@
-/** A meter as the Meter tool holds it: beats in a bar, the beat value as 1 over `beatNote`, and the strong beats from 1. */
-export type ToolMeter = { beats: number; beatNote: number; strongBeats: number[] };
+import { fractionFromNumber, fractionToText, makeFraction, readFraction } from '@rbs/plugin-api';
+import type { Fraction, ProjectSlotValue } from '@rbs/plugin-api';
 
-// The limits on the meter tool's two boxes.
+/** A meter as the Meter tool holds it: beats in a bar, the note value of one beat, like 3/8, and the strong beats from 1. */
+export type ToolMeter = { beats: number; beatValue: Fraction; strongBeats: number[] };
+
+// The limit on the beats box; the beat value can be any note value, as `set-meter` allows.
 export const MOST_BEATS = 16;
-export const LONGEST_BEAT_NOTE = 32;
 const DEFAULT_BEATS = 4;
-const DEFAULT_BEAT_NOTE = 4;
+const QUARTER_NOTE: Fraction = { top: 1, bottom: 4 };
 
-/** The strong beats for a new meter: 1 and 3 in 4/4, 1 and 4 in 6/8, else only 1. */
-function defaultStrongBeats(beats: number, beatNote: number): number[] {
-  if (beats === 4 && beatNote === 4) return [1, 3];
-  if (beats === 6 && beatNote === 8) return [1, 4];
+function isBeatValue(beatValue: Fraction, top: number, bottom: number): boolean {
+  return beatValue.top * bottom === top * beatValue.bottom;
+}
+
+/** The strong beats for a new meter: 1 and 3 in 4/4, 1 and 4 in 6/8 (six 1/8 beats), else only 1. */
+function defaultStrongBeats(beats: number, beatValue: Fraction): number[] {
+  if (beats === 4 && isBeatValue(beatValue, 1, 4)) return [1, 3];
+  if (beats === 6 && isBeatValue(beatValue, 1, 8)) return [1, 4];
   return [1];
 }
 
-function keepWhole(number: number, most: number): number {
-  return Math.min(most, Math.max(1, Math.round(number)));
+function wholeAtLeastOne(number: number): number {
+  return Math.max(1, Math.round(number));
 }
 
-/** A new meter, kept to the limits, with its default strong beats. */
-export function makeMeter(beats: number, beatNote: number): ToolMeter {
-  const keptBeats = keepWhole(beats, MOST_BEATS);
-  const keptNote = keepWhole(beatNote, LONGEST_BEAT_NOTE);
+/** A new meter, with beats kept from 1 to 16 and each part of the beat value a whole number of at least 1, and its default strong beats. */
+export function makeMeter(beats: number, beatValue: Fraction): ToolMeter {
+  const keptBeats = Math.min(MOST_BEATS, wholeAtLeastOne(beats));
+  const keptValue = {
+    top: wholeAtLeastOne(beatValue.top),
+    bottom: wholeAtLeastOne(beatValue.bottom),
+  };
   return {
     beats: keptBeats,
-    beatNote: keptNote,
-    strongBeats: defaultStrongBeats(keptBeats, keptNote),
+    beatValue: keptValue,
+    strongBeats: defaultStrongBeats(keptBeats, keptValue),
   };
 }
 
@@ -38,17 +47,27 @@ export function toggleStrongBeat(meter: ToolMeter, beat: number): ToolMeter {
   return { ...meter, strongBeats };
 }
 
-/** Reads a note value slot, like `'1/8'` or `0.125`, as the bottom number of the meter: 8. */
-export function readBeatNote(value: unknown): number {
-  if (typeof value === 'number' && value > 0) return keepWhole(1 / value, LONGEST_BEAT_NOTE);
-  if (typeof value !== 'string') return DEFAULT_BEAT_NOTE;
-  const [top, bottom] = value.split('/').map(Number);
-  const isFraction = top !== undefined && bottom !== undefined && top > 0 && bottom > 0;
-  return isFraction ? keepWhole(bottom / top, LONGEST_BEAT_NOTE) : DEFAULT_BEAT_NOTE;
+function readNoteValue(value: ProjectSlotValue | undefined): Fraction | undefined {
+  if (typeof value === 'number' && Number.isFinite(value)) return fractionFromNumber(value);
+  if (typeof value === 'string') return readFraction(value);
+  return undefined;
+}
+
+// A slot comes from a project file, so it is checked here: anything but a note value above 0 reads as 1/4.
+/** Reads a note value slot, like `'3/8'` or `0.5`, as the beat value, exactly. */
+export function readBeatValue(value: ProjectSlotValue | undefined): Fraction {
+  const beatValue = readNoteValue(value);
+  return beatValue !== undefined && beatValue.top > 0 ? beatValue : QUARTER_NOTE;
 }
 
 /** The meter a `set-meter` block holds, or 4/4 when there is none. */
-export function readSetMeter(slots: Record<string, unknown> | undefined): ToolMeter {
+export function readSetMeter(slots: Record<string, ProjectSlotValue> | undefined): ToolMeter {
   const beats = typeof slots?.beats === 'number' ? slots.beats : DEFAULT_BEATS;
-  return makeMeter(beats, readBeatNote(slots?.value));
+  return makeMeter(beats, readBeatValue(slots?.value));
+}
+
+/** The beat value as a note value slot saves it: a whole value as a number, any other as text like `3/8`. */
+export function beatValueSlot(beatValue: Fraction): ProjectSlotValue {
+  const reduced = makeFraction(beatValue.top, beatValue.bottom);
+  return reduced.bottom === 1 ? reduced.top : fractionToText(reduced);
 }

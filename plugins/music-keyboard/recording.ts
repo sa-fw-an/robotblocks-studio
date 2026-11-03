@@ -1,5 +1,4 @@
 import type { NewBlock } from '../tools/services';
-import { keyPitch } from './key-layout';
 import type { ToolKey } from './tool-keys';
 
 /** One key press as played: its key, and when it started and ended, in page milliseconds. */
@@ -7,6 +6,9 @@ export type Press = { key: ToolKey; start: number; end: number };
 
 /** A recorded note, ready to write: its keys (none for a rest) and its length in sixteenth notes. */
 export type RecordedNote = { keys: ToolKey[]; sixteenths: number };
+
+/** Names a piano key, by semitones above C0, as a pitch slot saves it, like music's `spellInProjectKey`. */
+export type SpellPitch = (semitones: number) => { name: string; octave: number };
 
 // Keys pressed within this of each other are one chord.
 const CHORD_MILLISECONDS = 100;
@@ -64,18 +66,22 @@ export function noteValueText(sixteenths: number): string {
 }
 
 // Each key writes the kind of block it came from.
-function keyBlock(key: ToolKey): NewBlock {
-  if (key.kind === 'pitch')
-    return { name: 'music.pitch', slots: { pitch: keyPitch(key.semitone) } };
+function keyBlock(key: ToolKey, spell: SpellPitch): NewBlock {
+  if (key.kind === 'pitch') return { name: 'music.pitch', slots: { pitch: spell(key.semitone) } };
   if (key.kind === 'hertz') return { name: 'music.hertz', slots: { hz: key.hertz } };
   return { name: 'drums.play-drum', slots: { drum: key.drum } };
 }
 
 /** The blocks for the recording: `set-tempo` at its tempo, then a `note` for each note, holding its keys' blocks or a rest. */
-export function recordingBlocks(notes: readonly RecordedNote[], bpm: number): NewBlock[] {
+export function recordingBlocks(
+  notes: readonly RecordedNote[],
+  bpm: number,
+  spell: SpellPitch,
+): NewBlock[] {
   const tempo = { name: 'music.set-tempo', slots: { bpm, 'beat-value': '1/4' } };
   const noteBlocks = notes.map((note) => {
-    const inside = note.keys.length === 0 ? [{ name: 'music.rest' }] : note.keys.map(keyBlock);
+    const keyBlocks = note.keys.map((key) => keyBlock(key, spell));
+    const inside = note.keys.length === 0 ? [{ name: 'music.rest' }] : keyBlocks;
     return {
       name: 'music.note',
       slots: { value: noteValueText(note.sixteenths) },
