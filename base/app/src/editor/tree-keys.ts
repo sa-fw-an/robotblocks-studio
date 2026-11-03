@@ -70,8 +70,8 @@ function openOrClose(key: string, { row, rows, index }: TreePlace, toggle: Toggl
 // `*` opens every closed row beside this one: the rows at its level, up to the next row above that level.
 function openSiblings({ row, rows, index }: TreePlace, toggle: ToggleRow): void {
   const level = levelOf(row);
-  const start = rows.findLastIndex((row, at) => at < index && levelOf(row) < level) + 1;
-  const after = rows.findIndex((row, at) => at > index && levelOf(row) < level);
+  const start = rows.findLastIndex((other, at) => at < index && levelOf(other) < level) + 1;
+  const after = rows.findIndex((other, at) => at > index && levelOf(other) < level);
   const family = rows.slice(start, after === -1 ? rows.length : after);
   for (const sibling of family) {
     if (levelOf(sibling) === level && isClosed(sibling)) toggle(sibling.dataset.key ?? '', true);
