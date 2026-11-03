@@ -3,6 +3,7 @@ import type { Fraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import type { ImportedSong } from '../../import-song/services';
 import { midiSong } from '../midi-song';
+import type { GeneralMidi } from '../midi-song';
 import { readMidi } from '../read-midi';
 import {
   keySignature,
@@ -15,10 +16,16 @@ import {
   trackName,
 } from './make-midi';
 
+// The General MIDI tables are import-song's; this stand-in names what it is asked for.
+const GENERAL_MIDI: GeneralMidi = {
+  instrumentOf: (program) => `program ${String(program)}`,
+  drumOf: (key) => `drum key ${String(key)}`,
+};
+
 function songOf(bytes: Uint8Array): ImportedSong {
   const read = readMidi(bytes);
   if ('problem' in read) throw new Error(`The file was not read: ${read.problem}`);
-  return midiSong(read.file);
+  return midiSong(read.file, GENERAL_MIDI);
 }
 
 // Each note of the first part as "key start length", times in whole notes.
@@ -77,7 +84,7 @@ test('a very short note lasts at least a 1/16 note', () => {
   ]);
 });
 
-test('a format 0 file is split into a part for each channel, with its program as our instrument', () => {
+test('a format 0 file is split into a part for each channel, each played by its program', () => {
   const events = [
     ...program(0, 40),
     ...program(1, 73),
@@ -89,10 +96,10 @@ test('a format 0 file is split into a part for each channel, with its program as
 
   const song = songOf(midiFile(0, [events]));
 
-  expect(song.parts.map((part) => part.instrument)).toEqual(['sound.violin', 'sound.flute']);
+  expect(song.parts.map((part) => part.instrument)).toEqual(['program 40', 'program 73']);
 });
 
-test('channel 10 is the drum part: each key is a kit sound', () => {
+test('channel 10 is the drum part: each key is played as a drum key', () => {
   const events = [
     ...noteOn(0, 36, 9),
     ...noteOff(60, 36, 9),
@@ -103,7 +110,7 @@ test('channel 10 is the drum part: each key is a kit sound', () => {
   const [drums] = songOf(midiFile(0, [events])).parts;
 
   expect(drums?.isDrums).toBe(true);
-  expect(drums?.notes.map((note) => note.drum)).toEqual(['kick', 'snare']);
+  expect(drums?.notes.map((note) => note.drum)).toEqual(['drum key 36', 'drum key 38']);
 });
 
 test('a part takes its track name, and a track with no notes makes no part', () => {

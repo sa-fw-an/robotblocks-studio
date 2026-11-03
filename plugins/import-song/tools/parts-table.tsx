@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { SoundNamesService } from '../../sound/services';
-import type { SongPart } from '../import-parts';
+import type { SongPart } from '../song-parts';
 import type { Importer } from './use-import';
 
 type PartsProps = { api: PluginApi; importer: Importer };

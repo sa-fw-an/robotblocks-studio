@@ -1,12 +1,12 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
+import { makeFraction, PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
 import type { EditStep, PlainValue, PluginContents, Project, ToolWindow } from '@rbs/plugin-api';
-import type { ImportSongService } from '../../import-song/services';
 import type { NewBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
 import info from '../plugin';
+import type { ImportedPart, ImportSongService, SongsRead } from '../services';
 import english from '../text/en.json' with { type: 'json' };
 import { ImportView } from '../tools/import-view';
 
@@ -19,9 +19,13 @@ export type ToolRecord = {
 };
 
 // A plugin's tests may not import another plugin, so each need is a stand-in (03 §13).
-function standIn(name: string, start?: PluginContents['start']): CatalogEntry {
+function standIn(
+  name: string,
+  start?: PluginContents['start'],
+  needs: string[] = [],
+): CatalogEntry {
   const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve({ start }) };
+  return { info: { ...label, needs }, load: () => Promise.resolve({ start }) };
 }
 
 function findEnglish(fullKey: string): string {
@@ -61,17 +65,6 @@ function fakeTools(record: ToolRecord): ToolsService {
   };
 }
 
-// Each part's stack is a Start block named after its instrument, and is this many blocks.
-function fakeSongWriter(blocksEachPart: number): ImportSongService {
-  return {
-    partStacks: (song) =>
-      song.parts.map((part) => ({
-        stacks: [{ name: 'logic.start', slots: { name: part.instrument } }],
-        blockCount: blocksEachPart,
-      })),
-  };
-}
-
 function fakeWindow(record: ToolRecord): ToolWindow {
   return {
     openedFrom: undefined,
@@ -83,7 +76,30 @@ function fakeWindow(record: ToolRecord): ToolWindow {
   };
 }
 
-function startTool(record: ToolRecord, blocksEachPart: number) {
+/** A part of this many quarter notes of middle C, one after another. */
+export function quarterNotes(name: string, count: number, isDrums = false): ImportedPart {
+  const notes = Array.from({ length: count }, (_unused, index) => ({
+    start: makeFraction(index, 4),
+    length: makeFraction(1, 4),
+    key: 60,
+    ...(isDrums ? { drum: 'snare' } : {}),
+  }));
+  return { name, instrument: isDrums ? '' : 'sound.violin', isDrums, notes };
+}
+
+// A stand-in reader of `.fake` files: the file's text is a key of the `songs` it is handed, else a problem.
+function fakeReader(record: ToolRecord, songs: Record<string, SongsRead>): PluginContents['start'] {
+  return (api) => {
+    api.services.get<ImportSongService>('import-song').addReader({
+      extensions: ['.fake'],
+      read: (bytes) => songs[new TextDecoder().decode(bytes)] ?? { problem: 'broken' },
+      findText: (key) => `The fake reader says ${key}.`,
+      announce: (key) => record.announced.push(`fake ${key}`),
+    });
+  };
+}
+
+function startTool(record: ToolRecord, songs: Record<string, SongsRead>) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.announce = (key) => record.announced.push(key);
@@ -92,23 +108,24 @@ function startTool(record: ToolRecord, blocksEachPart: number) {
     read: () => PROJECT,
     apply: (step) => record.applied.push(step),
   };
+  const spellPitch = (semitones: number) => ({ name: 'do', octave: Math.floor(semitones / 12) });
   return startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
       standIn('tools', (api) => {
         api.services.provide('tools', fakeTools(record));
       }),
-      standIn('import-song', (api) => {
-        api.services.provide('import-song', fakeSongWriter(blocksEachPart));
+      standIn('music', (api) => {
+        api.services.provide('music.key', { scaleNotes: () => [], spellPitch });
       }),
       standIn('sound', (api) => {
         api.services.provide('sound.names', { nameOf: (instrument: string) => instrument });
       }),
-      standIn('music'),
       standIn('drums'),
       standIn('logic'),
+      standIn('fake-reader', fakeReader(record, songs), [info.name]),
     ],
-    chosen: [info.name],
+    chosen: [info.name, 'fake-reader'],
     base,
     reportError: (error) => {
       throw error;
@@ -116,18 +133,18 @@ function startTool(record: ToolRecord, blocksEachPart: number) {
   });
 }
 
-/** Shows MIDI Import with its needs as stand-ins; each part's stack counts as this many blocks. */
-export async function showImport(blocksEachPart = 10) {
+/** Shows Import Music with its needs as stand-ins, and a reader of `.fake` files that gives these songs by the file's text. */
+export async function showImport(songs: Record<string, SongsRead>) {
   const record: ToolRecord = { applied: [], added: [], announced: [], unsavedWork: [] };
-  const kernel = await startTool(record, blocksEachPart);
+  const kernel = await startTool(record, songs);
   render(<ImportView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />);
   return record;
 }
 
-/** Picks a file with these bytes in the window's file picker, and waits for it to be read. */
-export async function chooseFile(bytes: Uint8Array): Promise<void> {
+/** Picks a file of this name and text in the window's file picker, and waits for it to be read. */
+export async function chooseFile(name: string, text: string): Promise<void> {
   const picker = screen.getByLabelText<HTMLInputElement>(english.chooseFile, { selector: 'input' });
-  const file = new File([Uint8Array.from(bytes)], 'song.mid', { type: 'audio/midi' });
+  const file = new File([text], name);
   Object.defineProperty(picker, 'files', { value: [file], configurable: true });
   await act(async () => {
     fireEvent.change(picker);

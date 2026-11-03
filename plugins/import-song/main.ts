@@ -1,16 +1,35 @@
 import { definePlugin } from '@rbs/plugin-api';
-import type { MusicKeyService } from '../music/services';
-import type { ImportSongService } from './services';
-import { songStacks } from './song-stacks';
+import importMusicBlock from './blocks/import-music';
+import { drumOf, instrumentOf } from './general-midi';
+import type { ImportSongService, SongReader } from './services';
+import { ImportView } from './tools/import-view';
 
-// Each importer, like MIDI Import, reads its own file type and hands the song here, so all write blocks one way.
+// A window opens at its smallest size, so this fits the buttons and a table of a few parts.
+const MIN_WIDTH = 480;
+const MIN_HEIGHT = 360;
+
+// Each file type comes from its own plugin, like MIDI from import-midi, so all share one window and write blocks one way.
 export default definePlugin({
+  blocks: [importMusicBlock],
+  tools: [
+    {
+      name: 'import',
+      title: 'import-song.title',
+      icon: 'upload',
+      view: ImportView,
+      minWidth: MIN_WIDTH,
+      minHeight: MIN_HEIGHT,
+    },
+  ],
   start(api) {
+    const readers: SongReader[] = [];
     const service: ImportSongService = {
-      partStacks: (song) =>
-        songStacks(song, (semitones, key) =>
-          api.services.get<MusicKeyService>('music.key').spellPitch(semitones, key),
-        ),
+      addReader: (reader) => {
+        readers.push(reader);
+      },
+      listReaders: () => [...readers],
+      instrumentOf,
+      drumOf,
     };
     api.services.provide('import-song', service);
   },
