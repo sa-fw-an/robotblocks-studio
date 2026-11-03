@@ -21,5 +21,6 @@ export function mergeProjectFile(
   merge: PasteSetup,
 ): Paste {
   const opened = openProjectFile(text, setup);
-  return addProjectStep(opened, target, merge, topLeftOf(opened.project.stacks));
+  const from = topLeftOf(opened.project.stacks);
+  return addProjectStep(opened, target, merge, { from, way: 'merge', setup });
 }

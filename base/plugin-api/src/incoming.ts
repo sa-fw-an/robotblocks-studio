@@ -1,0 +1,33 @@
+import type { BlockDefinition } from './blocks';
+import type { PlainValue } from './plain-value';
+import type { BlockId, Project, ProjectSlotValue } from './project';
+
+/** A paste adds blocks inside this project, like paste, duplicate or restore; a merge joins another whole project (05 §10, §11). */
+export type IncomingWay = 'paste' | 'merge';
+
+/** Blocks about to come into the project, for a plugin's `adjustIncoming`. Read both projects; change nothing in them. */
+export type Incoming = {
+  way: IncomingWay;
+  // The project now.
+  project: Project;
+  // The pasted fragment or the merged project, after the open check, with its own ids.
+  incoming: Project;
+  findBlock: (fullName: string) => BlockDefinition | undefined;
+};
+
+/** One new slot value for an incoming block, by its id in `incoming`. */
+export type IncomingSlot = { block: BlockId; slot: string; value: ProjectSlotValue };
+
+/** What a plugin changes before the blocks come in: incoming slot values, and its own plugin data for the project. */
+export type IncomingChanges = {
+  slots?: readonly IncomingSlot[];
+  // Left out, the plugin's data stays as it is.
+  pluginData?: PlainValue;
+};
+
+/** The word if it is free, else the word with the first free number after it, like `go1`, `go2`. */
+export function firstFreeName(word: string, isTaken: (name: string) => boolean): string {
+  let name = word;
+  for (let number = 1; isTaken(name); number++) name = `${word}${String(number)}`;
+  return name;
+}
