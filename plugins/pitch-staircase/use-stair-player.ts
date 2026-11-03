@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
+import type { MusicTempoService } from '../music/services';
 import type { SoundService } from '../sound/services';
-import { beatSeconds } from './stair-blocks';
 
 const PREVIEW_INSTRUMENT = 'sound.electronic-synth';
 const PREVIEW_CHANNEL = 'pitch-staircase';
 const PREVIEW_VOLUME = 50;
 const MILLISECONDS_PER_SECOND = 1000;
+const SECONDS_PER_MINUTE = 60;
 
 /** What is playing now: nothing, one stair, the chord of all stairs, or the scale up and down. */
 export type Playing = 'stair' | 'chord' | 'scale' | undefined;
@@ -26,6 +27,11 @@ export function scaleSteps(stairCount: number): Steps {
     (_unused, place) => stairCount - 1 - place,
   );
   return [...lowestFirst, ...lowestFirst.toReversed().slice(1)].map((place) => [place]);
+}
+
+// Each stair sounds for one beat at the project's tempo (07 §7).
+function beatSeconds(api: PluginApi): number {
+  return SECONDS_PER_MINUTE / api.services.get<MusicTempoService>('music.tempo').projectTempo();
 }
 
 function playHertz(api: PluginApi, hz: number): void {
