@@ -10,10 +10,7 @@ export default defineBlock({
   example: {
     name: 'logic.start',
     inside: {
-      do: [
-        { name: 'turtle.set-color', slots: { color: 70 } },
-        { name: 'turtle.forward', slots: { steps: 100 } },
-      ],
+      do: [{ name: 'turtle.set-color', slots: { color: 70 } }, { name: 'turtle.forward' }],
     },
   },
   // A number is read as a hue, so 0 is red (04 §6.1).

@@ -13,10 +13,7 @@ export default defineBlock({
     name: 'logic.repeat',
     slots: { times: 3 },
     inside: {
-      do: [
-        { name: 'turtle.forward', slots: { steps: 100 } },
-        { name: 'turtle.right', slots: { degrees: 120 } },
-      ],
+      do: [{ name: 'turtle.forward' }, { name: 'turtle.right', slots: { degrees: 120 } }],
     },
   },
   slots: { degrees: angleSlot(90) },
