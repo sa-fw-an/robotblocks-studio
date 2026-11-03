@@ -142,3 +142,29 @@ test('a pitch moved up a step inside a transpose shows and then plays the same p
   expect(shown).toEqual(['G 4']);
   expect(heardPitches(keeper)).toEqual(['G 4']);
 });
+
+test('a tied note moved up a step stays one tied note at the next Play', async () => {
+  const tied = {
+    ...CHORDS,
+    blocks: {
+      s1: { name: 'logic.start', inside: { do: 'tie' } },
+      tie: { name: 'music.tie', inside: { do: 'n1' } },
+      n1: { name: 'music.note', slots: { value: '1/4' }, inside: { do: 'p1' }, next: 'n2' },
+      p1: { name: 'music.pitch', slots: { pitch: { name: 'C', octave: 4 } } },
+      n2: { name: 'music.note', slots: { value: '1/4' }, inside: { do: 'p2' } },
+      p2: { name: 'music.pitch', slots: { pitch: { name: 'C', octave: 4 } } },
+    },
+  };
+  const base = await startTestBase(['logic', 'music', 'tools', 'score', 'live-score']);
+  openProject(base, JSON.stringify(tied));
+  const api = base.kernel.apiFor('live-score');
+  const keeper = findScoreKeeper(api);
+  await runLive(base);
+
+  editPitch(api, keeper, 'p2', 1);
+  await runLive(base);
+
+  const notes = keeper.score.threads[0]?.notes ?? [];
+  expect(notes.map(({ noteValue }) => fractionToText(noteValue))).toEqual(['1/2']);
+  expect(heardPitches(keeper)).toEqual(['D 4']);
+});
