@@ -1,5 +1,7 @@
 import { expect, test } from 'vitest';
 import { makeKeyService } from '../key-service';
+import { semitoneOf } from '../pitch-hertz';
+import { defaultTuning } from '../thread-state';
 import { makeFakeApi } from './fake-api';
 
 function namesOf(pitches: { name: string; octave: number }[]): string[] {
@@ -105,4 +107,25 @@ test('C major spells a pitch outside its scale with a sharp', () => {
     name: 'do#',
     octave: 4,
   });
+});
+
+test('a pitch for a tool in F major is spelled in letters with a flat: B flat, not A sharp', () => {
+  const { api } = makeFakeApi({ settings: { key: 'F', mode: 'major' } });
+
+  expect(makeKeyService(api).spellInProjectKey(B4 - 1)).toEqual({ name: 'Bb', octave: 4 });
+});
+
+test('a pitch for a tool plays the same semitone with movable do on', () => {
+  const settings = { key: 'F', mode: 'major', 'movable-do': true };
+  const { api } = makeFakeApi({ settings });
+
+  const pitch = makeKeyService(api).spellInProjectKey(B4 - 1);
+
+  expect(semitoneOf(pitch, defaultTuning(api.settings))).toBe(B4 - 1);
+});
+
+test('a pitch for a tool in D minor spells the leading note C sharp', () => {
+  const { api } = makeFakeApi({ settings: { key: 'D', mode: 'minor', 'movable-do': true } });
+
+  expect(makeKeyService(api).spellInProjectKey(C_SHARP_5)).toEqual({ name: 'C#', octave: 5 });
 });
