@@ -8,12 +8,12 @@ export default defineBlock({
   palette: 'pitch',
   shape: 'value',
   gives: 'number',
-  // Scale steps from the pitch before the last one to the last one, less than 0 going down.
+  // Scale steps from the pitch before the last one to the last one, as written, less than 0 going down.
   run(ctx) {
-    const { lastPitch, pitchBeforeLast } = playedNotesMemory(ctx);
-    if (lastPitch === null || pitchBeforeLast === null) return 0;
+    const { lastWrittenPitch, writtenBeforeLast } = playedNotesMemory(ctx);
+    if (lastWrittenPitch === null || writtenBeforeLast === null) return 0;
     const tuning = tuningForBlock(ctx);
-    const before = placeOnScale(pitchBeforeLast, tuning) ?? 0;
-    return scaleStepsBetween(before, placeOnScale(lastPitch, tuning) ?? 0, tuning.scale);
+    const before = placeOnScale(writtenBeforeLast, tuning) ?? 0;
+    return scaleStepsBetween(before, placeOnScale(lastWrittenPitch, tuning) ?? 0, tuning.scale);
   },
 });

@@ -95,10 +95,10 @@ export function lastTwoSemitones(ctx: BlockCtx): { before: number; last: number 
 }
 
 // The note is found by `stepPitch`, so a mode made in a temperament like `equal-19` is walked in its own steps.
-/** Semitones from the last pitch (sol 4 before any) to the note this many steps along the key's scale: 1 is the next note up. */
+/** Semitones from the last written pitch (sol 4 before any) to the note this many steps along the key's scale: 1 is the next note up. */
 export function scaleStepSize(ctx: BlockCtx, steps: number): number {
   const tuning = tuningForBlock(ctx);
-  const last = ctx.memory(musicMemory).lastPitch ?? FIRST_PITCH;
+  const last = ctx.memory(musicMemory).lastWrittenPitch ?? FIRST_PITCH;
   const next = stepPitch(last, steps, tuning);
   return (semitoneOf(next, tuning) ?? 0) - (semitoneOf(last, tuning) ?? 0);
 }
