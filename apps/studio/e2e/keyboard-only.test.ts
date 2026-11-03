@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { choosePaletteWithKeys, openApp, paletteBlock, workspace } from './app-page';
+import { choosePaletteWithKeys, openApp, paletteBlock, politeWords, workspace } from './app-page';
 import {
   countDrawnPixels,
   readRecording,
@@ -11,10 +11,6 @@ import {
 // More presses than a palette has blocks or a project has drop spots.
 const MAX_PRESSES = 40;
 const RUN_TIMEOUT_MS = 10_000;
-
-function politeWords(page: Page): Promise<string> {
-  return page.getByRole('status').first().innerText();
-}
 
 // F6 and Tab to the palette tree, then the arrow keys to the block, as a keyboard user would.
 // A palette block is named by its label and values, like "note 1/4", so "note value" is not taken for it.

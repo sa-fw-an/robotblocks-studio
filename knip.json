@@ -9,7 +9,6 @@
       "entry": ["plugin.ts", "main.ts", "services.ts"]
     },
     "apps/studio": {
-      "entry": ["sw/sw.ts"],
       "project": [
         "src/**/*.{ts,tsx}",
         "sw/**/*.ts",

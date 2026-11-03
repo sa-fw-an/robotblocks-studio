@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { bodyOf, chooseProjectAction, openApp, openFile, workspace } from './app-page';
+import { bodyOf, openApp, openFile, turnOnPlugins, workspace } from './app-page';
 import { listen, tapSoundOutput } from './sound-tap';
 import { showsDropdownArrow } from './tool-page';
 
@@ -10,19 +10,6 @@ const TIMBRE_BELL = readFileSync(new URL('../tests/projects/timbre-bell.json', i
 const PLAYING_DECIBELS = -50;
 const LISTEN_MS = 1500;
 
-async function turnOnTimbre(page: Page): Promise<void> {
-  await chooseProjectAction(page, 'Plugins and presets…');
-  const screen = page.getByRole('dialog', { name: 'Plugins and presets' });
-  const timbre = screen.getByRole('switch', { name: 'Timbre' });
-  if (!(await timbre.isChecked())) await timbre.click();
-  // Timbre needs Tools, so the screen may ask to turn that on too.
-  const question = page.getByRole('alertdialog');
-  if ((await question.count()) > 0) await question.getByRole('button', { name: 'Turn on' }).click();
-  await expect(timbre).toBeChecked();
-  await page.keyboard.press('Escape');
-  await expect(screen).toHaveCount(0);
-}
-
 function block(page: Page, words: RegExp) {
   return workspace(page).getByRole('treeitem', { name: words });
 }
@@ -30,7 +17,7 @@ function block(page: Page, words: RegExp) {
 // Opens the bell project and its Timbre tool, from a click on the timbre block.
 async function openBellTimbre(page: Page): Promise<Locator> {
   await openApp(page);
-  await turnOnTimbre(page);
+  await turnOnPlugins(page, ['Timbre']);
   const file = { name: 'timbre-bell.json', mimeType: 'application/json', buffer: TIMBRE_BELL };
   await openFile(page, file);
   await expect(block(page, /^FM synth/)).toBeVisible();

@@ -1,29 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { chooseProjectAction, chooseTheme, openApp, openFile } from './app-page';
+import { chooseProjectAction, chooseTheme, openApp, openFile, turnOnPlugins } from './app-page';
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47];
 
 function projectFile(name: string) {
   const buffer = readFileSync(new URL(`../tests/projects/${name}`, import.meta.url));
   return { name, mimeType: 'application/json', buffer };
-}
-
-// Turns plugins on in the Plugins screen, answering Yes when one needs another turned on too.
-async function turnOn(page: Page, titles: string[]): Promise<void> {
-  await chooseProjectAction(page, 'Plugins and presets…');
-  const screen = page.getByRole('dialog', { name: 'Plugins and presets' });
-  for (const title of titles) {
-    const pluginSwitch = screen.getByRole('switch', { name: title, exact: true });
-    if (await pluginSwitch.isChecked()) continue;
-    await pluginSwitch.click();
-    const question = page.getByRole('alertdialog');
-    if ((await question.count()) > 0)
-      await question.getByRole('button', { name: 'Turn on' }).click();
-    await expect(pluginSwitch).toBeChecked();
-  }
-  await screen.getByRole('button', { name: 'Close plugins and presets' }).click();
 }
 
 // Picks one file type in Settings › Project › Export… and gives back the downloaded file.
@@ -42,7 +26,7 @@ test('LilyPond, ABC and MusicXML export from the Export… dialog as sheet music
   page,
 }) => {
   await openApp(page);
-  await turnOn(page, [
+  await turnOnPlugins(page, [
     'Sound',
     'Music',
     'Drums',
@@ -68,7 +52,7 @@ test('PNG and SVG export from the Export… dialog as pictures of the stage draw
   page,
 }) => {
   await openApp(page);
-  await turnOn(page, ['Stage', 'Turtle', 'PNG export', 'SVG export']);
+  await turnOnPlugins(page, ['Stage', 'Turtle', 'PNG export', 'SVG export']);
   await openFile(page, projectFile('two-squares.json'));
 
   const png = await exportAs(page, 'Stage picture (PNG)');
@@ -97,7 +81,7 @@ async function redAt(page: Page, png: Buffer, points: [number, number][]): Promi
 
 test('the PNG export includes a staff grid, as the stage shows it', async ({ page }) => {
   await openApp(page);
-  await turnOn(page, ['Stage', 'Sound', 'Music', 'PNG export']);
+  await turnOnPlugins(page, ['Stage', 'Sound', 'Music', 'PNG export']);
   await openFile(page, projectFile('grand-staff.json'));
 
   const png = await exportAs(page, 'Stage picture (PNG)');
@@ -116,7 +100,7 @@ test('the stage picture exports in the project colours, the same in Dark as in L
   page,
 }) => {
   await openApp(page);
-  await turnOn(page, ['Stage', 'Turtle', 'PNG export', 'SVG export']);
+  await turnOnPlugins(page, ['Stage', 'Turtle', 'PNG export', 'SVG export']);
   await openFile(page, projectFile('two-squares.json'));
   const lightPng = await exportAs(page, 'Stage picture (PNG)');
   const lightSvg = await exportAs(page, 'Stage drawing (SVG)');
@@ -129,7 +113,7 @@ test('the stage picture exports in the project colours, the same in Dark as in L
 
 test('the blocks picture exports from the Export… dialog as SVG and PNG', async ({ page }) => {
   await openApp(page);
-  await turnOn(page, ['Stage', 'Turtle', 'Blocks picture']);
+  await turnOnPlugins(page, ['Stage', 'Turtle', 'Blocks picture']);
   await openFile(page, projectFile('two-squares.json'));
 
   const svg = await exportAs(page, 'Picture of the blocks (SVG)');
@@ -146,7 +130,7 @@ test('the web page exports from the Export… dialog and opens on its own with a
   context,
 }) => {
   await openApp(page);
-  await turnOn(page, ['Stage', 'Turtle', 'Web page']);
+  await turnOnPlugins(page, ['Stage', 'Turtle', 'Web page']);
   await openFile(page, projectFile('two-squares.json'));
 
   const html = await exportAs(page, 'Web page that plays it (HTML)');
