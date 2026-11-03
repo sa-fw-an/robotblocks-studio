@@ -149,6 +149,10 @@ async function fileHandleOf(database: Database, id: string) {
   return handle instanceof FileSystemFileHandle ? handle : undefined;
 }
 
+function keepFileHandle(database: Database, id: string, handle: FileSystemFileHandle) {
+  return database.write([{ store: 'fileHandles', key: id, value: handle }]);
+}
+
 async function saveToFile(running: Running, untitled: string) {
   const project = running.program.read();
   const bytes = await makeSaveFile(running.database, running.program.save(), project.assets);
@@ -242,8 +246,7 @@ export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage 
     saveToFile: (untitled) => saveToFile(running, untitled),
     openFromFile: (bytes, choose) => openFromFile(running, bytes, choose),
     fileHandleOf: (id) => fileHandleOf(parts.database, id),
-    keepFileHandle: (id, handle) =>
-      parts.database.write([{ store: 'fileHandles', key: id, value: handle }]),
+    keepFileHandle: (id, handle) => keepFileHandle(parts.database, id, handle),
     openExample: (projectText, readAssetFile) => openExample(running, projectText, readAssetFile),
     currentProject: () => parts.program.read(),
     mergeProject: (id, at) => mergeProject(parts, id, at),
