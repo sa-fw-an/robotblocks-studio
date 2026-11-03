@@ -101,8 +101,8 @@ function paletteBlockName(layout: StackLayout): string {
   return [top?.label ?? '', ...(top?.slots.map((slot) => slot.fullText) ?? [])].join(' ').trim();
 }
 
-// A palette block is drawn like the new block it adds, laid out once.
-function usePaletteLayout(editor: BlockEditor, fullName: string) {
+/** A palette block, drawn like the new block it adds, laid out once. Undefined for a block no plugin that is on adds. */
+export function usePaletteLayout(editor: BlockEditor, fullName: string) {
   return useMemo(() => {
     const moving = newBlocks(editor, fullName);
     return moving === undefined ? undefined : editor.layoutMoving(editor.source.read(), moving);

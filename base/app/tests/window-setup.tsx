@@ -228,6 +228,7 @@ function windowProps(
     showBlock: (block: string) => noted.shownBlocks.push(block),
     palettes: <Words text="palettes" />,
     workspace: <Words text="workspace" />,
+    blockHelp: <Words text="every block's help" />,
     isDragging: false,
     toolStore: parts.toolStore,
     blocksPicture: () => '<svg>blocks</svg>',

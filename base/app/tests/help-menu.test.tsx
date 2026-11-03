@@ -46,6 +46,20 @@ test('Help ▸ Keyboard shortcuts opens the list of keys, and closing it gives f
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Help' }));
 });
 
+test('Help ▸ Block help shows the editor’s list of blocks in a dialog', async () => {
+  await showWindow();
+
+  const menu = openHelpMenu();
+  const items = within(menu)
+    .getAllByRole('menuitem')
+    .map((item) => item.textContent);
+  expect(items).toEqual(['Block help', 'Keyboard shortcuts', 'About']);
+
+  fireEvent.click(within(menu).getByRole('menuitem', { name: 'Block help' }));
+  const dialog = screen.getByRole('dialog', { name: 'Block help' });
+  expect(within(dialog).getByText("every block's help")).toBeTruthy();
+});
+
 test('Help ▸ About shows the app version the join hands over, and the licence in plain words', async () => {
   await showWindow();
 

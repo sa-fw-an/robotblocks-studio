@@ -81,6 +81,8 @@ export type AppWindowProps = {
   showBlock: (block: BlockId) => void;
   palettes: ReactNode;
   workspace: ReactNode;
+  // Every block the palettes show, with its help, for Help ▸ Block help (09 §11.1).
+  blockHelp: ReactNode;
   // True while blocks are being dragged: on a phone the palette drawer then slides away (08 §13.2).
   isDragging: boolean;
   // The open tool windows, kept by the App across rebuilds (09 §6).
@@ -228,7 +230,13 @@ function drawToolbar(props: AppWindowProps, parts: PieceParts, slowSeconds: numb
       slowSeconds={slowSeconds}
       registry={props.kernel.registry}
       parts={parts}
-      helpButton={<HelpButton findText={props.findText} appVersion={props.appVersion} />}
+      helpButton={
+        <HelpButton
+          findText={props.findText}
+          blockHelp={props.blockHelp}
+          appVersion={props.appVersion}
+        />
+      }
       settingsButton={<SettingsButton {...props} />}
     />
   );

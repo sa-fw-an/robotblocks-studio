@@ -8,9 +8,10 @@ import type { MenuItem } from '../menu';
 import { isRightToLeft } from '../reading-direction';
 import { AboutDialog } from './AboutDialog';
 import { ShortcutsDialog } from './ShortcutsDialog';
+import { WindowDialog } from './WindowDialog';
 
 // The dialogs the Help menu opens (09 §11).
-type HelpDialog = 'shortcuts' | 'about' | undefined;
+type HelpDialog = 'blockHelp' | 'shortcuts' | 'about' | undefined;
 
 // The menu hangs from the button's bottom corner on the ending side, so it stays on screen at the toolbar's end.
 function menuPoint(button: HTMLElement): Position {
@@ -20,6 +21,13 @@ function menuPoint(button: HTMLElement): Position {
 
 function listItems(findText: FindText, open: (dialog: HelpDialog) => void): MenuItem[] {
   return [
+    {
+      words: findText('window.help.blockHelp'),
+      icon: 'blocks',
+      act: () => {
+        open('blockHelp');
+      },
+    },
     {
       words: findText('window.help.shortcuts'),
       icon: 'keyboard',
@@ -39,12 +47,25 @@ function listItems(findText: FindText, open: (dialog: HelpDialog) => void): Menu
 
 type HelpButtonProps = {
   findText: FindText;
+  // The editor's list of every block with its help, which Block help shows.
+  blockHelp: ReactNode;
   // Shown in About.
   appVersion: string;
 };
 
 function OpenDialog(props: HelpButtonProps & { dialog: HelpDialog; close: () => void }) {
   const { findText, close } = props;
+  if (props.dialog === 'blockHelp') {
+    return (
+      <WindowDialog
+        title={findText('window.blockHelp.title')}
+        closeLabel={findText('window.blockHelp.close')}
+        close={close}
+      >
+        {props.blockHelp}
+      </WindowDialog>
+    );
+  }
   if (props.dialog === 'shortcuts') return <ShortcutsDialog findText={findText} close={close} />;
   if (props.dialog === 'about') {
     return <AboutDialog findText={findText} appVersion={props.appVersion} close={close} />;
@@ -79,7 +100,7 @@ function MenuButton({ label, isOpen, setButton, toggle }: MenuButtonProps) {
   );
 }
 
-/** The toolbar's Help button and the Help menu it opens: Keyboard shortcuts and About (09 §3.2, §7, §11). */
+/** The toolbar's Help button and the Help menu it opens: Block help, Keyboard shortcuts and About (09 §3.2, §7, §11). */
 export function HelpButton(props: HelpButtonProps): ReactNode {
   const { findText } = props;
   const [button, setButton] = useState<HTMLButtonElement | null>(null);
