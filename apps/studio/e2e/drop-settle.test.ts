@@ -37,21 +37,32 @@ async function dragNewRepeatTo(page: Page, corner: Point): Promise<string> {
   return (await blockIds(page)).find((id) => !before.includes(id)) ?? '';
 }
 
+type Frame = { top: number; left: number; shiftX: number; shiftY: number };
+
+/** What watchFrames keeps on the page's window: each frame seen, and whether the watch is over. */
+type WatchedWindow = { frameWatch: { frames: Frame[]; isDone: boolean } };
+
 // Every frame for a while, the block's place on the page and the move its glide adds to it.
 function watchFrames(page: Page, id: string): Promise<void> {
   return page.evaluate(
     ({ id, milliseconds }) => {
-      const frames: { top: number; left: number; shiftX: number; shiftY: number }[] = [];
-      Object.assign(window, { watchedFrames: frames });
+      const watch: WatchedWindow['frameWatch'] = { frames: [], isDone: false };
+      Object.assign(window, { frameWatch: watch });
       const start = performance.now();
       const look = () => {
         const element = document.querySelector<HTMLElement>(`[data-block="${id}"]`);
         if (element !== null) {
           const rect = element.getBoundingClientRect();
           const shift = new DOMMatrixReadOnly(getComputedStyle(element).transform);
-          frames.push({ top: rect.top, left: rect.left, shiftX: shift.m41, shiftY: shift.m42 });
+          watch.frames.push({
+            top: rect.top,
+            left: rect.left,
+            shiftX: shift.m41,
+            shiftY: shift.m42,
+          });
         }
         if (performance.now() - start < milliseconds) requestAnimationFrame(look);
+        else watch.isDone = true;
       };
       requestAnimationFrame(look);
     },
@@ -59,11 +70,10 @@ function watchFrames(page: Page, id: string): Promise<void> {
   );
 }
 
-type Frame = { top: number; left: number; shiftX: number; shiftY: number };
-
+// The window is the page's own, so it is read as what watchFrames put there.
 async function readFrames(page: Page): Promise<Frame[]> {
-  await page.waitForTimeout(WATCH_MILLISECONDS + 100);
-  return page.evaluate(() => (window as unknown as { watchedFrames: Frame[] }).watchedFrames);
+  await page.waitForFunction(() => (window as unknown as WatchedWindow).frameWatch.isDone);
+  return page.evaluate(() => (window as unknown as WatchedWindow).frameWatch.frames);
 }
 
 // Where the last glide starts: the last frame whose shift grew. A drag can pass several spots,

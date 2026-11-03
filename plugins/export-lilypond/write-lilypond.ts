@@ -17,7 +17,7 @@ const LILYPOND_VERSION = '2.24.0';
 const PLAIN_OCTAVE = 3;
 const SHARPS = ['', 'is', 'isis'];
 const FLATS = ['', 'es', 'eses'];
-// The modes LilyPond knows by name . Others are written as major or minor.
+// The modes LilyPond knows by name. Others are written as major or minor.
 const LILYPOND_MODES = [
   'major',
   'minor',
@@ -80,13 +80,13 @@ function isTiedAfter(note: WrittenNote): boolean {
   return note.isTiedToNext || (isSingle && isTiedPitch(note, 0));
 }
 
+function lilypondMode(mode: string): string {
+  if (LILYPOND_MODES.includes(mode)) return mode;
+  return mode.includes('minor') ? 'minor' : 'major';
+}
+
 function keyText(key: ScoreKey): string {
-  const mode = LILYPOND_MODES.includes(key.mode)
-    ? key.mode
-    : key.mode.includes('minor')
-      ? 'minor'
-      : 'major';
-  return `\\key ${alterName(key.tonic.step, key.tonic.alter)} \\${mode}`;
+  return `\\key ${alterName(key.tonic.step, key.tonic.alter)} \\${lilypondMode(key.mode)}`;
 }
 
 function meterText(meter: ScoreMeter): string {

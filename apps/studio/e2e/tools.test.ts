@@ -1,24 +1,10 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { chooseProjectAction, openApp, pickPreset, workspaceBlocks } from './app-page';
+import { openApp, pickPreset, turnOnPlugins, workspaceBlocks } from './app-page';
 import { PHONES, sidewaysOverflow, smallControls } from './phone-page';
 import { showTool } from './tool-page';
 
 const TOOL_PLUGINS = ['Mode wheel', 'Tempo', 'Meter', 'Music Keyboard', 'Status'];
-
-// Turns each plugin on, saying Yes when the screen offers to turn on what it needs (03 §11).
-async function turnOnPlugins(page: Page, names: readonly string[]): Promise<void> {
-  await chooseProjectAction(page, 'Plugins and presets…');
-  const screen = page.getByRole('dialog', { name: 'Plugins and presets' });
-  for (const name of names) {
-    await screen.getByRole('switch', { name, exact: true }).click();
-    const question = page.getByRole('alertdialog');
-    if ((await question.count()) > 0)
-      await question.getByRole('button', { name: 'Turn on' }).click();
-    await expect(screen.getByRole('switch', { name, exact: true })).toBeChecked();
-  }
-  await screen.getByRole('button', { name: 'Close plugins and presets' }).click();
-}
 
 async function closeTool(tool: Locator): Promise<void> {
   await tool.getByRole('button', { name: 'Close', exact: true }).click();

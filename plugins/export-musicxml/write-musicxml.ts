@@ -54,13 +54,13 @@ function divisionsOf(part: ScorePart): number {
   return wholeBottom / greatestCommonDivisor(wholeBottom, QUARTERS_PER_WHOLE);
 }
 
+function musicXmlMode(mode: string): string {
+  if (MUSICXML_MODES.includes(mode)) return mode;
+  return mode.includes('minor') ? 'minor' : 'major';
+}
+
 function keyElement(key: ScoreKey): string {
-  const mode = MUSICXML_MODES.includes(key.mode)
-    ? key.mode
-    : key.mode.includes('minor')
-      ? 'minor'
-      : 'major';
-  return `<key><fifths>${String(key.fifths)}</fifths><mode>${mode}</mode></key>`;
+  return `<key><fifths>${String(key.fifths)}</fifths><mode>${musicXmlMode(key.mode)}</mode></key>`;
 }
 
 function timeElement(meter: ScoreMeter): string {
