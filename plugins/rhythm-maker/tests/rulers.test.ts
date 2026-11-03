@@ -44,7 +44,16 @@ test('tapping splits a piece where the taps fell, rounded to 1/16 notes, and the
 
 test('a tap right at the start makes a 1/32 piece, and taps past the end are dropped', () => {
   const tapped = splitByTaps(WHOLE, 0, [0.001, 0.75, 1.2]);
-  expect(values(tapped)).toEqual([makeFraction(1, 32), makeFraction(3, 4), makeFraction(7, 32)]);
+  expect(values(tapped)).toEqual([makeFraction(1, 32), makeFraction(23, 32), makeFraction(1, 4)]);
+});
+
+test('each tap lands on the 1/16 note nearest to it, so steady taps a little off the beat do not drift', () => {
+  const tapped = splitByTaps(WHOLE, 0, [0.3, 0.6, 0.9]);
+  expect(cellStarts(tapped).slice(1, 4)).toEqual([
+    makeFraction(5, 16),
+    makeFraction(5, 8),
+    makeFraction(7, 8),
+  ]);
 });
 
 test('each piece starts where the one before ends', () => {
