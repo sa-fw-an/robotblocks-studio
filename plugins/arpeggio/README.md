@@ -30,11 +30,15 @@ the first `music.pitch` in it, is a note the grid plays. Without one it plays do
   Play plays, in one edit step: for each note and step, the note (its value and pitch), a rest
   of its value, or the note inside a `music.transpose` by the step's semitones. It writes notes,
   not a `music.arpeggio`, because `music.arpeggio` has no custom chord.
+  The note's pitch is written in letters spelled for the project's key setting, through music's
+  `music.key` service: B♭ in F major, not la♯. A letter sounds the same with movable do on or
+  off, so the action plays the pitches Play played. The action can play anywhere, so the key
+  setting is the only key the tool can know.
 
 ## Needs
 
 - `tools`: the Tools palette and the `tools` service, to read the setup and write blocks.
-- `music`: the blocks it reads and writes, and the project's tempo.
+- `music`: the blocks it reads and writes, the project's tempo, and `music.key` to spell pitches.
 - `sound`: plays the notes.
 - `logic`: the action it writes.
 
