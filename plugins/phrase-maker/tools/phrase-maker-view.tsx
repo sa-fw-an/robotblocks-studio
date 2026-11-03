@@ -96,7 +96,7 @@ export function PhraseMakerView({ api, toolWindow }: ToolProps): ReactNode {
       <AddRowBar
         grid={grid}
         words={words}
-        hasDrums={phrase.optional.drums.length > 0}
+        hasDrums={phrase.optional.hasDrums}
         hasTurtle={phrase.optional.hasTurtle}
         onChange={phrase.changeRows}
       />
