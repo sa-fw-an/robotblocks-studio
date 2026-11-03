@@ -55,3 +55,54 @@ test('a five-note mode goes on past its octave to give as many notes as asked', 
     're 5',
   ]);
 });
+
+// Semitones above C0 of some pitches, so the tests read like music: C4 is 48.
+const C4 = 48;
+const F4 = 53;
+const B4 = 59;
+const C_SHARP_5 = 61;
+
+test('a pitch in a flat key is spelled with a flat: B♭ in F major is ti flat', () => {
+  const { api } = makeFakeApi();
+
+  expect(makeKeyService(api).spellPitch(B4 - 1, { tonic: 'F', mode: 'major' })).toEqual({
+    name: 'tib',
+    octave: 4,
+  });
+});
+
+test('F sharp major spells F as mi sharp, in the octave of its letter', () => {
+  const { api } = makeFakeApi();
+
+  expect(makeKeyService(api).spellPitch(F4, { tonic: 'F#', mode: 'major' })).toEqual({
+    name: 'mi#',
+    octave: 4,
+  });
+});
+
+test('G flat major spells B as do flat, so its octave is one above B', () => {
+  const { api } = makeFakeApi();
+
+  expect(makeKeyService(api).spellPitch(B4, { tonic: 'Gb', mode: 'major' })).toEqual({
+    name: 'dob',
+    octave: 5,
+  });
+});
+
+test('D minor spells its leading note as do sharp, the raised seventh, not re flat', () => {
+  const { api } = makeFakeApi();
+
+  expect(makeKeyService(api).spellPitch(C_SHARP_5, { tonic: 'D', mode: 'minor' })).toEqual({
+    name: 'do#',
+    octave: 5,
+  });
+});
+
+test('C major spells a pitch outside its scale with a sharp', () => {
+  const { api } = makeFakeApi();
+
+  expect(makeKeyService(api).spellPitch(C4 + 1, { tonic: 'C', mode: 'major' })).toEqual({
+    name: 'do#',
+    octave: 4,
+  });
+});

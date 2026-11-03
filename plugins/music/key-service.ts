@@ -1,8 +1,19 @@
 import type { PluginApi } from '@rbs/plugin-api';
+import { modeOffsets } from './modes';
 import { C4_SEMITONE, pitchFromSemitone } from './pitch-hertz';
-import { semitoneOfDegree } from './scales';
+import type { Tuning } from './pitch-hertz';
+import { semitoneOfDegree, tonicStep } from './scales';
+import type { Key } from './scales';
 import type { MusicKeyService } from './services';
 import { defaultTuning } from './thread-state';
+
+// The project's tuning, but in this key. With fixed do, a minor key spells its raised seventh,
+// the leading note, by the seventh's letter, as harmonic minor does: C♯ in D minor, not D♭.
+function tuningInKey(projectTuning: Tuning, key: Key): Tuning {
+  const isLeadingNoteSpelled = key.mode === 'minor' && !projectTuning.isMovableDo;
+  const offsets = modeOffsets(isLeadingNoteSpelled ? 'harmonic-minor' : key.mode);
+  return { ...projectTuning, key, scale: { tonic: tonicStep(key), offsets } };
+}
 
 /** Makes the `music.key` service, which names the notes of the project's key for a tool's rows. */
 export function makeKeyService(api: PluginApi): MusicKeyService {
@@ -12,6 +23,9 @@ export function makeKeyService(api: PluginApi): MusicKeyService {
       return Array.from({ length: count }, (_unused, degree) =>
         pitchFromSemitone(C4_SEMITONE + semitoneOfDegree(degree, tuning.scale), 'solfege', tuning),
       );
+    },
+    spellPitch(semitones, key) {
+      return pitchFromSemitone(semitones, 'solfege', tuningInKey(defaultTuning(api.settings), key));
     },
   };
 }
