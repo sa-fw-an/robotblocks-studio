@@ -14,6 +14,7 @@ import type { ProjectStorage } from './project-storage';
 import type { ProjectSummary } from './project-store';
 import { SameProjectQuestion } from './same-project-question';
 import { useMyProjects } from './use-my-projects';
+import type { ListedProjects } from './use-my-projects';
 
 export type MyProjectsProps = {
   storage: ProjectStorage;
@@ -61,27 +62,39 @@ function BackupButtons(props: {
   );
 }
 
+// The project as it was before an upgrade, as a save file, so it can still open in an older app (05 §8.1).
+async function downloadOldVersion(storage: ProjectStorage, findText: FindText, id: string) {
+  const file = await storage.upgradeBackupFile(id, findText('storage.untitled'));
+  downloadFile(file.fileName, file.bytes, 'application/zip');
+}
+
 function ProjectList(props: {
-  projects: ProjectSummary[];
+  listed: ListedProjects;
   findText: FindText;
   storage: ProjectStorage;
   attempt: Attempt;
   openRow: (project: ProjectSummary) => Promise<void>;
 }) {
-  const { storage, attempt } = props;
-  if (props.projects.length === 0) {
-    return <EmptyState icon="folder" words={props.findText('storage.noProjects')} />;
+  const { storage, attempt, findText } = props;
+  const { projects, backupIds } = props.listed;
+  if (projects.length === 0) {
+    return <EmptyState icon="folder" words={findText('storage.noProjects')} />;
   }
   return (
     <ul className="rbs-project-list">
-      {props.projects.map((project) => (
+      {projects.map((project) => (
         <ProjectRow
           key={project.id}
           project={project}
-          findText={props.findText}
+          findText={findText}
           onOpen={() => void props.openRow(project)}
           onRename={(title) => void attempt(() => storage.renameProject(project.id, title))}
           onDelete={() => void attempt(() => storage.deleteProject(project.id))}
+          onDownloadOldVersion={
+            backupIds.has(project.id)
+              ? () => void attempt(() => downloadOldVersion(storage, findText, project.id))
+              : undefined
+          }
         />
       ))}
     </ul>
@@ -139,7 +152,7 @@ function openingActions(asking: Asking, attempt: Attempt) {
 /** The My Projects screen: projects stored in this browser, with new, open, rename, delete and backups (09 §5, 05 §11.2). */
 export function MyProjects(props: MyProjectsProps) {
   const { storage, findText } = props;
-  const { projects, pendingChoice, problemText, choose, attempt } = useMyProjects(props);
+  const { listed, pendingChoice, problemText, choose, attempt } = useMyProjects(props);
   const { question, askHowToOpen } = useOpenChoice(storage);
   const { openRow, openFile, startNewProject } = openingActions({ props, askHowToOpen }, attempt);
   // The dialog around it shows the title, so the area is named but has no second heading.
@@ -159,7 +172,7 @@ export function MyProjects(props: MyProjectsProps) {
       </div>
       {problemText !== '' && <p className="rbs-my-projects-problem">{problemText}</p>}
       <ProjectList
-        projects={projects}
+        listed={listed}
         findText={findText}
         storage={storage}
         attempt={attempt}

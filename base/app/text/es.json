@@ -446,6 +446,7 @@
     "exportAll": "Exportar todo",
     "importBackup": "Importar copia de seguridad…",
     "backupFileName": "robotblocks-copia.zip",
+    "downloadOldVersion": "Descargar versión anterior",
     "sameProject": "Este proyecto ya está en Mis proyectos:",
     "replace": "Reemplazarlo",
     "keepBoth": "Guardar los dos",

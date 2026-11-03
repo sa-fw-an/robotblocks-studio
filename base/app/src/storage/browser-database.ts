@@ -1,7 +1,8 @@
 import { STORE_NAMES } from './database';
 import type { Database, StoreName, Write } from './database';
 
-const DATABASE_VERSION = 2; // 2 added the appState store
+// 2 added the appState store; 3 added the backups store. Old stores are kept as they are.
+const DATABASE_VERSION = 3;
 
 function finished(request: IDBRequest): Promise<unknown> {
   return new Promise((resolve, reject) => {
