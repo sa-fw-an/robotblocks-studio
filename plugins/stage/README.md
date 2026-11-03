@@ -28,6 +28,26 @@ is bright at shade 50, and grey 100 is the most colour the screen can show. A co
 
 The colour picker has rings for hue, shade and grey, a box for any colour, and a swatch.
 
+## Animated GIFs
+
+A canvas shows only the first frame of a GIF, so the stage decodes animated GIFs itself
+(`gif-read.ts`, `gif-lzw.ts`, `gif-frames.ts`, from the GIF89a spec): every frame, its delay,
+transparency, what each frame leaves behind (disposal) and the loop count. Each sprite remembers the
+run time its picture first showed; moving it keeps that time, and a new picture or costume starts
+again. The frame painted is the one due that long after (`sprite-frames.ts`):
+
+- Run time, not page time, picks the frame, so Pause and Step hold it, and an export shows the same
+  frame at the same run time every time. After the program ends the clock runs on, so a GIF keeps
+  playing on screen.
+- A delay of 0 or 1 hundredths shows for 10, as in browsers.
+- No loop count plays once, a loop count of 0 plays forever, and a count of N plays N + 1 times, as
+  in browsers. A GIF that has finished keeps its last frame.
+- The PNG export shows the frame at the render's end time; a video shows the frame due at each of
+  its frames.
+
+The stage piece decodes each GIF once and keeps the frames until another project opens. A still
+GIF, any other picture, or a GIF the stage can't read is loaded by the browser as before.
+
 ## Needs
 
 Nothing.
@@ -35,7 +55,7 @@ Nothing.
 ## Services it gives
 
 - `stage`: books drawings and sprites at run times, gives the stage edges, reads values as colours, and gives a colour's screen red, green and blue (`colorToRgb`). Types in `services.ts`. Every change is booked with `api.time.bookVisual`, never drawn at once. While a headless render runs blocks (`api.engine.isRendering()`, asked at each use, so a render never changes what a live run sees), every change is recorded instead, as the bookings listed in `StageBookings`, so picture exporters see what Play would have drawn. The render moves its own middle and sprites, so nothing changes on screen, even with `scroll`. Each sprite has a `layer`: `scene` sprites, like a shown picture, are painted under `actor` sprites, like turtles, each oldest first, and the pointer hits actors first.
-- `stage.picture`: the stage's own picture rules, for picture exporters. It gives the CSS colour of a stage colour, the picture a render's bookings end with (from a fresh stage, with the default background when no block set one), and paints that picture onto a canvas exactly as the stage piece does, sprites included. For a video, `startFilm` paints the stage frame by frame as live play shows it at each run time: each booking shows whole at its run time, as on screen. It keeps the stage piece's two layers, the drawing and the sprites on top, so each frame paints only the new drawings, then copies both layers onto the video's canvas.
+- `stage.picture`: the stage's own picture rules, for picture exporters. It gives the CSS colour of a stage colour, the picture a render's bookings end with (from a fresh stage, with the default background when no block set one), and paints that picture onto a canvas exactly as the stage piece does, sprites included, as they show at the render's end time. For a video, `startFilm` paints the stage frame by frame as live play shows it at each run time: each booking shows whole at its run time, as on screen. It keeps the stage piece's two layers, the drawing and the sprites on top, so each frame paints only the new drawings, then copies both layers onto the video's canvas.
 - `stage.sprites`: dresses a sprite in another picture by its id (a costume, like a turtle's avatar, booked as `stage.costume`), and says where a sprite was last booked, so another plugin can put things beside it. Play takes every costume off.
 - `stage.grids`: shows a grid another plugin makes in place of the stage's own, like music's staffs. A row grid is plain data: lines across the whole view at fixed heights, then words, boxes and shapes (SVG path data) held to the left or right edge of the view, so after `scroll` the lines still reach across and the marks stay in view. Grid words are always written left to right, so `-12.5` reads the same on a right-to-left page. It is booked like any change (`stage.rowGrid` in a render), painted in the PNG export like the stage's own grids, and left out of the SVG export like them. A `show-grid` block puts a stage grid back.
 - `stage.pointer`: the pointer over the stage view, for the sensors plugin (11 §6.3). `read()` gives where it is in stage units and whether a button is down; `listen()` hears down, up, click, and entering or leaving a sprite (a sprite is hit within a square as wide as its size); `colorAt()` reads the painted picture, or the background where nothing is drawn. Only the stage view on screen moves it, so a headless run never sees it.

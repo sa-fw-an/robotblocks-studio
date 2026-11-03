@@ -10,7 +10,7 @@ export function startSprites(api: PluginApi): void {
   const service: StageSpritesService = {
     setCostume: (at, id, costume) => {
       book(at, ['stage.costume', { id, costume: costume ?? null }], () => {
-        setCostume(stage.picture, id, costume);
+        setCostume(stage.picture, id, costume, at);
       });
     },
     findSprite: (id) => bookedSprites(api, stage).get(id),

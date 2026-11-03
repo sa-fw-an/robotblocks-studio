@@ -27,6 +27,8 @@ export type StagePicture = {
   sprites: Map<string, StageSprite>;
   // Pictures some sprites wear instead of their own, by sprite id.
   costumes: Map<string, StageCostume>;
+  // The picture each sprite shows and the run time it first showed, by sprite id, so an animated GIF starts at its first frame.
+  pictureStarts: Map<string, { image: string; shownAt: number }>;
   // Goes up whenever the whole picture must be painted again, not just its newest drawings.
   repaintCount: number;
   listeners: Set<() => void>;
@@ -41,6 +43,7 @@ export function makePicture(): StagePicture {
     drawings: [],
     sprites: new Map(),
     costumes: new Map(),
+    pictureStarts: new Map(),
     repaintCount: 0,
     listeners: new Set(),
     isChangeQueued: false,
@@ -95,28 +98,46 @@ export function setMiddle(picture: StagePicture, middle: StagePoint): void {
   changedWhole(picture);
 }
 
-export function placeSprite(picture: StagePicture, id: string, sprite: StageSprite): void {
+// A sprite that moves keeps its start; a new picture, its own or a costume, starts again.
+function notePictureStart(picture: StagePicture, id: string, runTime: number): void {
+  const image = picture.costumes.get(id)?.image ?? picture.sprites.get(id)?.image;
+  if (image === undefined || picture.pictureStarts.get(id)?.image === image) return;
+  picture.pictureStarts.set(id, { image, shownAt: runTime });
+}
+
+/** Puts a sprite where it was booked at this run time. */
+export function placeSprite(
+  picture: StagePicture,
+  id: string,
+  sprite: StageSprite,
+  runTime: number,
+): void {
   picture.sprites.set(id, sprite);
+  notePictureStart(picture, id, runTime);
   changed(picture);
 }
 
 export function removeSprite(picture: StagePicture, id: string): void {
   picture.sprites.delete(id);
+  picture.pictureStarts.delete(id);
   changed(picture);
 }
 
+/** Dresses a sprite in a costume, or back in its own picture, at this run time. */
 export function setCostume(
   picture: StagePicture,
   id: string,
   costume: StageCostume | undefined,
+  runTime: number,
 ): void {
   if (costume === undefined) picture.costumes.delete(id);
   else picture.costumes.set(id, costume);
+  notePictureStart(picture, id, runTime);
   changed(picture);
 }
 
-/** A sprite by its id, in its costume if it wears one. */
-export type DressedSprite = { id: string; sprite: StageSprite };
+/** A sprite by its id, in its costume if it wears one, with the run time its picture first showed. */
+export type DressedSprite = { id: string; sprite: StageSprite; shownAt: number };
 
 // A shown picture is part of the scene and a turtle is the actor, so the turtle stays on top and is hit first.
 const LAYER_ORDER: readonly StageSpriteLayer[] = ['scene', 'actor'];
@@ -125,7 +146,8 @@ const LAYER_ORDER: readonly StageSpriteLayer[] = ['scene', 'actor'];
 export function dressedSprites(picture: StagePicture): DressedSprite[] {
   const dressed = [...picture.sprites].map(([id, sprite]) => {
     const costume = picture.costumes.get(id);
-    return { id, sprite: costume === undefined ? sprite : { ...sprite, ...costume } };
+    const shownAt = picture.pictureStarts.get(id)?.shownAt ?? 0;
+    return { id, sprite: costume === undefined ? sprite : { ...sprite, ...costume }, shownAt };
   });
   return dressed.toSorted(
     (first, second) =>
@@ -137,6 +159,7 @@ export function dressedSprites(picture: StagePicture): DressedSprite[] {
 export function resetPicture(picture: StagePicture, isKeepingDrawing: boolean): void {
   picture.sprites.clear();
   picture.costumes.clear();
+  picture.pictureStarts.clear();
   if (!isKeepingDrawing) {
     picture.drawings = [];
     picture.background = undefined;

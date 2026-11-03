@@ -42,6 +42,9 @@ export type StageSprite = {
   layer: StageSpriteLayer;
 };
 
+/** A sprite as the stage shows it, with the run time its picture first showed, so an animated GIF plays from its first frame then. */
+export type StageShownSprite = { sprite: StageSprite; shownAt: number };
+
 /** What the stage records in a headless render instead of drawing, by booking name, so exporters see the same picture as live play (07 §13.2). */
 export type StageBookings = {
   'stage.drawing': StageDrawing;
@@ -88,7 +91,7 @@ export type StageEndPicture = {
   middle: StagePoint;
   // Every line, fill and text since the last clear, oldest first.
   drawings: StageDrawing[];
-  sprites: StageSprite[];
+  sprites: StageShownSprite[];
 };
 
 /** A canvas to paint the stage on, with its size in pixels. */
@@ -105,8 +108,8 @@ export type StagePictureService = {
   colorToCss(color: StageColor): string;
   /** What the stage shows after a render's bookings, from a fresh start. Other plugins' bookings are skipped. */
   pictureAfter(bookings: readonly Booking[]): StageEndPicture;
-  /** Paints what the stage shows after a render's bookings onto a canvas, sprites included, as the stage piece does. */
-  paint(bookings: readonly Booking[], canvas: StageCanvas): Promise<void>;
+  /** Paints what the stage shows after a render's bookings onto a canvas, sprites included, as the stage piece does at run time `endTime`. */
+  paint(bookings: readonly Booking[], canvas: StageCanvas, endTime: number): Promise<void>;
   /** Starts a film of a render's bookings on a canvas, for a video. Sprite pictures load first. */
   startFilm(bookings: readonly Booking[], canvas: StageCanvas): Promise<StageFilm>;
 };

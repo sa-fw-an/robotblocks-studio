@@ -19,6 +19,8 @@ import {
   setMiddle,
 } from './stage-picture';
 import type { GridKind, StagePicture } from './stage-picture';
+import { forgetPictures } from './sprite-images';
+import type { PictureCache } from './sprite-images';
 import { edgesAround } from './stage-size';
 
 /** The `stage` service as the stage's own blocks see it: the shared part, plus what only they use. */
@@ -37,6 +39,8 @@ export type Stage = {
   sprites: Map<string, StageSprite>;
   // The newest render's own middle and sprites, used only while it runs blocks, so it changes nothing on screen (06 §16).
   rendered: RunningPart;
+  // The sprite pictures the stage piece has loaded, kept until another project opens.
+  pictures: PictureCache;
 };
 
 /** What running blocks move: the middle and the sprites, of the screen or of a render. */
@@ -74,7 +78,7 @@ function makeSharedPart(api: PluginApi, stage: Stage, book: Book): StageService 
     showSprite: (at, id, sprite) => {
       bookedSprites(api, stage).set(id, sprite);
       book(at, ['stage.sprite', { id, sprite }], () => {
-        placeSprite(picture, id, sprite);
+        placeSprite(picture, id, sprite, at);
       });
     },
     hideSprite: (at, id) => {
@@ -132,6 +136,7 @@ export function startStage(api: PluginApi): void {
     middle: { x: 0, y: 0 },
     sprites: new Map(),
     rendered: makeRenderedPart(),
+    pictures: new Map(),
   };
   stages.set(api, stage);
   api.services.provide('stage', makeService(api, stage));
@@ -154,9 +159,10 @@ export function resetStage(stage: Stage, isKeepingDrawing: boolean): void {
   resetPicture(stage.picture, isKeepingDrawing);
 }
 
-// The grid and a kept drawing belong to the project that made them, so another project starts without them.
+// The grid, a kept drawing and the loaded pictures belong to the project that made them, so another project starts without them.
 /** Opening a project: a stage as fresh as a new project's. */
 function clearStage(stage: Stage): void {
   resetStage(stage, false);
   setGrid(stage.picture, 'none');
+  forgetPictures(stage.pictures);
 }
