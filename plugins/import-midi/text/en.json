@@ -1,32 +1,8 @@
 {
-  "title": "MIDI Import",
-  "description": "Turn a MIDI file into blocks that play the same music.",
-  "import-midi": {
-    "label": "midi import",
-    "help": "Click to open MIDI Import. Choose a MIDI file: each of its parts becomes a Start stack, and all of them play together."
-  },
-  "chooseFile": "Choose a MIDI file",
-  "addParts": "Add to project",
-  "noFile": "Choose a MIDI file (.mid or .midi). Each part of the song becomes its own Start stack, and all of them play together.",
-  "fileRead": "The file is read. Choose the parts to add.",
-  "added": "The parts are added as Start stacks. One undo takes them all back.",
+  "title": "MIDI Files",
+  "description": "Lets Import Music read MIDI files (.mid and .midi).",
   "notMidi": "That file is not a MIDI file.",
   "broken": "That MIDI file is broken or cut short, so it can't be read.",
   "smpteTime": "That MIDI file counts time in film frames, not in beats, so it can't be read as music.",
-  "severalSongs": "That MIDI file holds several songs, one after another, which can't be imported.",
-  "noNotes": "That MIDI file has no notes.",
-  "notReadable": "That file could not be read.",
-  "manyBlocks": "The chosen parts make {count} blocks, more than {limit}. A project this big can be slow, so you may want to add fewer parts.",
-  "howItReads": "Notes move to the nearest 1/16 note, or triplet. How loud each note is, pitch bends and other controls are left out.",
-  "parts": "Parts",
-  "add": "Add",
-  "part": "Part",
-  "instrument": "Instrument",
-  "notes": "Notes",
-  "blocks": "Blocks",
-  "drums": "Drums",
-  "partNumber": "Part {number}",
-  "steps": {
-    "import": "Import a MIDI file"
-  }
+  "severalSongs": "That MIDI file holds several songs, one after another, which can't be imported."
 }

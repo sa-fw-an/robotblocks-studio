@@ -1,8 +1,40 @@
 # import-song plugin
 
-The one writer every importer shares. An importer, like MIDI Import, reads its own file type into
-one plain shape, an imported song, and this plugin turns that song into blocks. So a MIDI file
-and, later, an ABC or MusicXML file all become blocks the same way.
+Import Music: a music file becomes blocks that play the same music, one Start stack for each
+part, added in one edit step, so one undo takes them all back. This plugin owns the one window
+and the one writer. Each file type is read by its own plugin (a **reader**): `import-midi` reads
+MIDI files. A reader turns its file into one plain shape, an imported song, so every file type
+becomes blocks the same way.
+
+## Blocks
+
+| Palette | Blocks |
+|---|---|
+| Tools (`tools.tools`) | `import-music` (Start, trigger `tool`): a click opens Import Music |
+
+The tool reads nothing from the block's mouth. Settings › Tools… opens it too.
+
+## The tool
+
+- **Choose a music file** opens the browser's file picker, which offers every file ending a reader
+  reads. The ending chooses the reader, so `song.MID` is read as MIDI. The file is read at once,
+  and its parts are listed in a table: a box to choose each, its name (or "Part 2"), its instrument
+  (or Drums), and how many notes and blocks it makes. Every part starts chosen.
+- **A file of several tunes**, like an ABC tune book, shows a Tune dropdown, named by each tune's
+  title (or "Tune 2"). The table lists the chosen tune's parts.
+- **Add to project** adds the chosen parts as Start stacks, side by side, in one edit step.
+- **Big files:** when the chosen parts make more than 3000 blocks, a warning gives the count, so
+  you can choose fewer parts first. Adding is still allowed.
+- **A file that can't be read** is said kindly: an ending no reader reads, a file the browser
+  can't read, a song with no notes, or the reader's own problem, in the reader's own words.
+  Nothing is added.
+
+## Readers
+
+A reader plugin needs `import-song` and, in its `start`, calls `addReader` with the file endings
+it reads, its `read(bytes)`, and its own `findText` and `announce`, so its problems are said in
+its own words. `read` gives the file's songs, each with a title, or the text key of a problem. It
+must never throw: the file is the user's own, so anything in it may be wrong.
 
 ## The imported song
 
@@ -49,13 +81,19 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 
 ## Needs
 
-- `music`: `music.key`'s `spellPitch`, to name pitches the file doesn't spell.
+- `tools`: the Tools palette, and `addStacksStep` to add every part in one edit step.
+- `music`: `music.key`'s `spellPitch`, to name pitches the file doesn't spell; and its blocks.
+- `drums`, `logic`: the blocks the stacks are made of.
+- `sound`: the instrument names shown in the table (`sound.names`).
 
 ## Services it gives
 
-- `import-song` (`ImportSongService` in `services.ts`): `partStacks(song)` gives each part's
-  Start stacks, one for each voice, in the parts' order, with how many blocks they are, so a tool
-  can warn before a big import. The tool adds them with the `tools` service's `addStacksStep`, as one undo.
+- `import-song` (`ImportSongService` in `services.ts`), for readers: `addReader` and
+  `listReaders`; `instrumentOf(program)`, our nearest instrument for each General MIDI program
+  (0 to 127), like the harmonium for an organ and the koto for a harp, so every program the MIDI
+  exporter writes comes back as the instrument it came from; and `drumOf(key)`, the nearest kit
+  sound for each General MIDI drum key, like `snare` for 38 and 40 (a key with no kit sound plays
+  the kick). Both tables are in `general-midi.ts`.
 
 ## Messages it sends
 

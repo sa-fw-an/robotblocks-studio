@@ -6,6 +6,6 @@ export default {
   api: 1,
   title: 'import-song.title',
   description: 'import-song.description',
-  icon: 'blocks',
-  needs: ['music'],
+  icon: 'upload',
+  needs: ['tools', 'music', 'drums', 'sound', 'logic'],
 } satisfies PluginInfo;
