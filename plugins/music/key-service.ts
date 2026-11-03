@@ -27,5 +27,10 @@ export function makeKeyService(api: PluginApi): MusicKeyService {
     spellPitch(semitones, key) {
       return pitchFromSemitone(semitones, 'solfege', tuningInKey(defaultTuning(api.settings), key));
     },
+    spellInProjectKey(semitones) {
+      // Movable do never moves a letter, so letters are spelled as fixed do spells them.
+      const tuning = { ...defaultTuning(api.settings), isMovableDo: false };
+      return pitchFromSemitone(semitones, 'letters', tuningInKey(tuning, tuning.key));
+    },
   };
 }
