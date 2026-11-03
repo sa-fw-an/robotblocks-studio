@@ -1,7 +1,10 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import type { FoundBlock } from '../../tools/services';
+import { isPlainObject } from '@rbs/plugin-api';
+import type { ProjectSlotValue } from '@rbs/plugin-api';
+import type { FoundBlock, NewBlock } from '../../tools/services';
+import { movableDoSemitones, PITCHES } from './pitches-stand-in';
 import { showKeyboard } from './show-keyboard';
 
 // The palette's music keyboard holds sol, fa, mi, re and do 4: the keyboard shows just those keys.
@@ -120,6 +123,37 @@ test('"Every tool that writes blocks undoes in one step": Make blocks writes the
   expect(record.applied).toHaveLength(1);
   expect(record.written[0]?.map((block) => block.name)).toEqual(['music.set-tempo', 'music.note']);
   expect(record.unsavedWork.at(-1)).toBe(false);
+});
+
+// The pitch slot inside the first recorded note that Make blocks wrote.
+function firstWrittenSlot(written: NewBlock[][]): ProjectSlotValue | undefined {
+  return written[0]?.[1]?.inside?.do?.[0]?.slots?.pitch;
+}
+
+function asPitch(slot: ProjectSlotValue | undefined) {
+  if (!isPlainObject(slot) || !('name' in slot) || !('octave' in slot)) return undefined;
+  const { name, octave } = slot;
+  return typeof name === 'string' && typeof octave === 'number' ? { name, octave } : undefined;
+}
+
+test('in F major a black key is written as B flat, not A sharp', async () => {
+  const record = await showKeyboard();
+  pressAQuarterNote('la♯ 4');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  expect(firstWrittenSlot(record.written)).toEqual({ name: 'Bb', octave: 4 });
+});
+
+test('with movable do on, the written pitch plays the hertz the key played', async () => {
+  const record = await showKeyboard();
+  pressAQuarterNote('la♯ 4');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  const pitch = asPitch(firstWrittenSlot(record.written)) ?? { name: '', octave: 0 };
+  const semitones = movableDoSemitones(pitch) ?? 0;
+  expect(PITCHES.hertzOfSemitones(semitones)).toBe(record.played[0]?.hz);
 });
 
 test('with an empty mouth the keyboard shows two octaves of keys from do 4', async () => {

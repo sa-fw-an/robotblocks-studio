@@ -36,14 +36,17 @@ and record them into note blocks.
   are added at the end.
 - **Play** plays the notes shown back at the tempo. **Clear** starts again.
 - **Make blocks** writes `music.set-tempo` at the tempo, then a `music.note` for each note shown,
-  with its keys' blocks (pitches in letters, `music.hertz` or `drums.play-drum`) or a
-  `music.rest`, in one edit step: one undo takes it back.
+  with its keys' blocks (pitches, `music.hertz` or `drums.play-drum`) or a `music.rest`, in
+  one edit step: one undo takes it back. Pitches are written in letters spelled for the project's
+  key setting, through music's `music.key` service: B♭ in F major, not A♯. A letter sounds the
+  same with movable do on or off, so the blocks play the keys as pressed. The new stack can go
+  anywhere, so the key setting is the only key the tool can know.
 - Not built: adding notes from the table, and the metronome.
 
 ## Needs
 
 - `tools`: the Tools palette and the `tools` service, to read the setup and write blocks.
-- `music`: the blocks it writes.
+- `music`: the blocks it writes, `music.pitches` to read the setup, and `music.key` to spell pitches.
 - `sound`: plays the keys. Drum keys appear only when the mouth holds `drums.play-drum`, so
   drums stay an optional need.
 
