@@ -6,6 +6,7 @@ import type { Tuning } from './pitch-hertz';
 import { pitchToText } from './pitch-names';
 import type { PitchValue } from './pitch-names';
 import { pitchNumberOf } from './pitch-numbers';
+import { pitchShiftOf } from './pitch-shift';
 import {
   alterPitch,
   chordPitch,
@@ -53,16 +54,17 @@ type PitchTarget = {
 // Inside `harmonic`, the pitch plays as that harmonic instead, so its name becomes hertz.
 function addSound(target: PitchTarget, hz: number, text: string) {
   const { thread, note, block } = target;
+  const shift = pitchShiftOf(thread);
   if (thread.drumForPitches !== null) {
     note.drums.push({ drum: thread.drumForPitches, block });
     return;
   }
   if (thread.harmonic === 0) {
-    note.pitches.push({ hz, text, block });
+    note.pitches.push({ hz, text, block, shift });
     return;
   }
   const harmonicHz = hz * (thread.harmonic + 1);
-  note.pitches.push({ hz: harmonicHz, text: hertzText(harmonicHz), block });
+  note.pitches.push({ hz: harmonicHz, text: hertzText(harmonicHz), block, shift });
 }
 
 // Inside `neighbour`, each pitch also has the pitch a few scale steps (or semitones) away, for the note's middle part.
@@ -78,6 +80,7 @@ function addNeighbour(target: PitchTarget, pitch: PitchValue) {
     hz,
     text: thread.ratio === 1 ? pitchToText(neighbour) : centsText(hz, tuning),
     block: target.block,
+    shift: pitchShiftOf(thread),
   });
 }
 

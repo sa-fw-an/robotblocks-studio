@@ -116,3 +116,51 @@ test('delta pitch after a hertz note inside a transpose measures the heard pitch
 
   expect(heard.printed).toEqual(['2']);
 });
+
+type Shifts = { noteShift?: number | null; pitchShifts?: (number | null)[] };
+
+async function playShifts(blocks: Record<string, unknown>): Promise<Shifts[]> {
+  const run = await runMusicText(projectText(blocks));
+  return run.messages
+    .filter((message) => message.name === 'music.notePlayed')
+    .map((message) => message.data as Shifts)
+    .map(({ noteShift, pitchShifts }) => ({ noteShift, pitchShifts }));
+}
+
+test('a note says the shift at its block and at each pitch block: a sharp inside adds 1', async () => {
+  const shifts = await playShifts(
+    inTranspose(2, {
+      n1: note('sharp', 'n2'),
+      sharp: { name: 'music.sharp', inside: { do: 'p1' } },
+      p1: named('mi'),
+      n2: note('p2'),
+      p2: named('mi'),
+    }),
+  );
+
+  expect(shifts).toEqual([
+    { noteShift: 2, pitchShifts: [3] },
+    { noteShift: 2, pitchShifts: [2] },
+  ]);
+});
+
+test('a note inside an invert has no even shift, and a note with nothing around it sends none', async () => {
+  const shifts = await playShifts({
+    start: { name: 'logic.start', inside: { do: 'invert' } },
+    invert: {
+      name: 'music.invert',
+      slots: { pitch: { name: 'sol', octave: 4 }, style: 'even' },
+      inside: { do: 'n1' },
+      next: 'n2',
+    },
+    n1: note('p1'),
+    p1: named('mi'),
+    n2: note('p2'),
+    p2: named('mi'),
+  });
+
+  expect(shifts).toEqual([
+    { noteShift: null, pitchShifts: [null] },
+    { noteShift: undefined, pitchShifts: undefined },
+  ]);
+});
