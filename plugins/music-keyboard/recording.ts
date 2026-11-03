@@ -35,18 +35,21 @@ function groupChords(presses: readonly Press[]): Press[][] {
 /** The notes the presses make: chords of keys pressed together, and rests for the gaps between, each at least a sixteenth. */
 export function recordNotes(presses: readonly Press[], bpm: number): RecordedNote[] {
   const notes: RecordedNote[] = [];
+  const chords = groupChords(presses);
   let lastEnd: number | undefined;
-  for (const chord of groupChords(presses)) {
+  chords.forEach((chord, index) => {
     const start = chord[0]?.start ?? 0;
-    const end = Math.max(...chord.map((press) => press.end));
+    // The blocks play one note after another, so a key held on ends where the next chord starts.
+    const nextStart = chords[index + 1]?.[0]?.start ?? Infinity;
+    const end = Math.min(nextStart, Math.max(...chord.map((press) => press.end)));
     const gap = lastEnd === undefined ? 0 : sixteenthsOf(start - lastEnd, bpm);
     if (gap > 0) notes.push({ keys: [], sixteenths: gap });
     notes.push({
       keys: chord.map((press) => press.key),
       sixteenths: Math.max(1, sixteenthsOf(end - start, bpm)),
     });
-    lastEnd = Math.max(end, lastEnd ?? end);
-  }
+    lastEnd = end;
+  });
   return notes;
 }
 

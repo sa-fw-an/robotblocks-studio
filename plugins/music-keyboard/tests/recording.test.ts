@@ -60,6 +60,21 @@ test('a gap between presses becomes a rest, and a very short press still lasts a
   ]);
 });
 
+test('a key held on after the next key starts ends where the next key starts, so the next note is not late', () => {
+  const notes = recordNotes(
+    [
+      { key: pitchKey(C4), start: 0, end: QUARTER * 1.5 },
+      { key: pitchKey(C4 + 2), start: QUARTER, end: QUARTER * 2 },
+    ],
+    90,
+  );
+
+  expect(notes).toEqual([
+    { keys: [pitchKey(C4)], sixteenths: 4 },
+    { keys: [pitchKey(C4 + 2)], sixteenths: 4 },
+  ]);
+});
+
 test('the blocks are set-tempo at the tempo, then a note for each note, with its pitches or a rest', () => {
   const blocks = recordingBlocks(
     [
