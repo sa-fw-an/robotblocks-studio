@@ -257,7 +257,8 @@
       "unknownMany": "{count} bloques son nuevos para esta versión de RobotBlocks Studio, así que no se pueden usar.",
       "newerPlugin": "Este proyecto usa un complemento {plugin} más nuevo, así que algunos bloques todavía no se pueden usar.",
       "upgradeFailed": "No pudimos actualizar los bloques de {plugin}, así que por ahora no se pueden usar.",
-      "missingAsset": "Falta el archivo {name}."
+      "missingAsset": "Falta el archivo {name}.",
+      "tooManyBlocks": "No se añadió nada: un proyecto puede tener como máximo 50.000 bloques."
     },
     "stageFullScreen": "Pantalla completa",
     "stageLeaveFullScreen": "Salir de pantalla completa",
@@ -446,6 +447,7 @@
     "exportAll": "Exportar todo",
     "importBackup": "Importar copia de seguridad…",
     "backupFileName": "robotblocks-copia.zip",
+    "downloadOldVersion": "Descargar versión anterior",
     "sameProject": "Este proyecto ya está en Mis proyectos:",
     "replace": "Reemplazarlo",
     "keepBoth": "Guardar los dos",
@@ -475,7 +477,8 @@
       "projectTooBig": "Este proyecto es demasiado grande para abrirlo (más de 20 MB).",
       "assetTooBig": "Un sonido o una imagen de este archivo es demasiado grande (más de 20 MB).",
       "assetsTooBig": "Los sonidos y las imágenes de este archivo son demasiado grandes juntos (más de 100 MB).",
-      "backupTooBig": "Esta copia de seguridad es demasiado grande para abrirla (más de 500 MB, o un proyecto de más de 120 MB)."
+      "backupTooBig": "Esta copia de seguridad es demasiado grande para abrirla (más de 500 MB, o un proyecto de más de 120 MB).",
+      "tooManyBlocks": "No se añadió nada: un proyecto puede tener como máximo 50.000 bloques."
     }
   },
   "editor": {

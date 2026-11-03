@@ -69,6 +69,8 @@ function lineFor(problem: ReportedProblem, pluginTitle: (plugin: string) => stri
     case 'newerPlugin':
     case 'upgradeFailed':
       return { key: problem.kind, fillIns: { plugin } };
+    case 'tooManyBlocks':
+      return { key: 'tooManyBlocks', fillIns: {} };
     case 'missingAsset':
       return { key: 'missingAsset', fillIns: { name: problem.name ?? '' } };
     default:

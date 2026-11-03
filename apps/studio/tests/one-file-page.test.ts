@@ -1,8 +1,10 @@
 import { expect, test } from 'vitest';
 import { oneFilePage } from '../checks/one-file-page';
+import { withPlayerPolicy } from '../checks/page-security';
 
 const PAGE =
-  '<head><script type="module" crossorigin src="./assets/player-a1.js"></script>' +
+  '<head><meta charset="UTF-8" />' +
+  '<script type="module" crossorigin src="./assets/player-a1.js"></script>' +
   '<link rel="stylesheet" crossorigin href="./assets/player-a1.css"></head><body></body>';
 
 // A built bundle with only the parts the plugin reads: the page, its code and its styles.
@@ -37,7 +39,9 @@ test('the build gives one HTML file with its code and styles inside', () => {
 
   expect(Object.keys(bundle)).toEqual(['player.html']);
   expect(bundle['player.html']?.source).toBe(
-    '<head><script type="module">go()</script><style>p{}</style></head><body></body>',
+    withPlayerPolicy(
+      '<head><meta charset="UTF-8" /><script type="module">go()</script><style>p{}</style></head><body></body>',
+    ),
   );
 });
 
