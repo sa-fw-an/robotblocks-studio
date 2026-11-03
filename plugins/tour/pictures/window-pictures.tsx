@@ -3,11 +3,9 @@ import { Icon, IconButton } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import { OneBlock, forwardBlock } from './block-pictures';
 import { ActionList, SectionList, SettingsButtons } from './window-parts';
-import type { PictureRow } from './window-parts';
+import type { Find, PictureRow } from './window-parts';
 
 // Pictures of the Settings screen, the palettes, the welcome's presets and the keyboard.
-
-type Find = (key: string) => string;
 
 const IGNORE = (): void => undefined;
 

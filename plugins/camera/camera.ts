@@ -111,7 +111,6 @@ export async function takePhoto(devices: CameraDevices): Promise<string | undefi
   }
 }
 
-/** Makes the camera. */
 export function makeCamera(devices: CameraDevices, engine: Pick<EngineApi, 'isRendering'>): Camera {
   const state: CameraState = {
     stream: undefined,

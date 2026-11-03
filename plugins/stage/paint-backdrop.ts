@@ -1,6 +1,6 @@
 import { colorToCss } from './color-model';
 import { AXIS_COLOR, GRID_LINE_COLOR } from './colors';
-import { setStageUnits } from './paint-drawing';
+import { DEGREES_TO_RADIANS, setStageUnits } from './paint-drawing';
 import type { StageContext, StageFrame } from './paint-drawing';
 import type { StageColor, StageEdges } from './services';
 import { paintRowGrid } from './paint-row-grid';
@@ -10,6 +10,7 @@ import { edgesAround } from './stage-size';
 // Grid sizes are in stage units, so the grid scales with the drawing.
 const GRID_STEP = 50;
 const SPOKE_DEGREES = 30;
+const FULL_TURN_DEGREES = 360;
 const GRID_LINE_WIDTH = 2;
 const AXIS_LINE_WIDTH = 4;
 
@@ -59,8 +60,8 @@ function paintPolar(context: StageContext, edges: StageEdges): void {
   }
   strokeLines(context, GRID_LINE_COLOR, GRID_LINE_WIDTH);
   context.beginPath();
-  for (let degrees = 0; degrees < 360; degrees += SPOKE_DEGREES) {
-    const radians = (degrees * Math.PI) / 180;
+  for (let degrees = 0; degrees < FULL_TURN_DEGREES; degrees += SPOKE_DEGREES) {
+    const radians = degrees * DEGREES_TO_RADIANS;
     line(context, [0, 0], [reach * Math.sin(radians), reach * Math.cos(radians)]);
   }
   strokeLines(context, AXIS_COLOR, GRID_LINE_WIDTH);

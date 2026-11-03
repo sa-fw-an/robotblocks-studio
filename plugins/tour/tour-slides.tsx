@@ -7,7 +7,7 @@ import { SlidePicture } from './pictures/slide-picture';
 import { listSlideSteps, SLIDES } from './slides';
 import type { Slide } from './slides';
 import { readStageLook } from './stage-look';
-import { listShownSteps } from './tour-steps';
+import { listShownSteps, readViewport } from './tour-steps';
 import type { TourState } from './tour-state';
 import './tour-slides.css';
 
@@ -128,8 +128,7 @@ function ShowMeButton({
   slide: Slide;
 }): ReactNode {
   const steps = listSlideSteps(slide);
-  const viewport = { width: window.innerWidth, height: window.innerHeight };
-  if (listShownSteps(steps, viewport).length === 0) return null;
+  if (listShownSteps(steps, readViewport()).length === 0) return null;
   return (
     <button
       type="button"

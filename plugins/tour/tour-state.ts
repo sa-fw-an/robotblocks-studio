@@ -1,5 +1,5 @@
 import type { PluginApi } from '@rbs/plugin-api';
-import { listShownSteps } from './tour-steps';
+import { listShownSteps, readViewport } from './tour-steps';
 import type { TourStep } from './tour-steps';
 
 /** What the tour shows now: nothing, the slides at one slide, or pointer steps that go back to that slide. */
@@ -52,8 +52,7 @@ function makeTourState(): TourState {
     // Worked out once, as the steps start, so the step count stays the same all the way through.
     pointAt: (steps) => {
       if (view.kind !== 'slides') return;
-      const viewport = { width: window.innerWidth, height: window.innerHeight };
-      const shown = listShownSteps(steps, viewport);
+      const shown = listShownSteps(steps, readViewport());
       if (shown.length > 0) change({ kind: 'pointer', steps: shown, backToSlide: view.slide });
     },
     backToSlides: () => {

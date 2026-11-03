@@ -1,8 +1,8 @@
-import { isList, isPlainObject } from '@rbs/plugin-api';
+import { isPlainObject } from '@rbs/plugin-api';
 import type { Incoming, IncomingSlot, PlainObject, PlainValue } from '@rbs/plugin-api';
 import { findNameSlots, namesOf, renamedSlots, renameKeys } from './name-slots';
 import { nameKey } from './names';
-import { readVariableInfo, VARIABLE_NAME_SLOT } from './variables';
+import { readVariableInfo, savedVariableList, VARIABLE_NAME_SLOT } from './variables';
 import type { VariableInfo } from './variables';
 
 /** The incoming slots that follow a renamed variable, and the combined plugin data when the list grew. */
@@ -10,15 +10,8 @@ type CombinedVariables = { slots: IncomingSlot[]; pluginData?: PlainValue };
 
 type Entry = { info: VariableInfo; saved: PlainObject };
 
-// The variable list comes from a project file, so each entry is checked before use (05 §3.3).
-function savedList(logicData: PlainValue | undefined): readonly PlainValue[] {
-  if (!isPlainObject(logicData)) return [];
-  const variables = logicData.variables;
-  return isList(variables) ? variables : [];
-}
-
 function readEntries(logicData: PlainValue | undefined): Entry[] {
-  return savedList(logicData).flatMap((saved) => {
+  return savedVariableList(logicData).flatMap((saved) => {
     const info = readVariableInfo(saved);
     return info === undefined || !isPlainObject(saved) ? [] : [{ info, saved }];
   });
@@ -47,7 +40,7 @@ function sortEntries(incoming: Incoming, projectUsed: ReadonlySet<string>) {
 function combinedData(project: Incoming['project'], added: readonly PlainObject[]): PlainValue {
   const logicData = project.pluginData.logic;
   const kept = isPlainObject(logicData) ? logicData : {};
-  return { ...kept, variables: [...savedList(logicData), ...added] };
+  return { ...kept, variables: [...savedVariableList(logicData), ...added] };
 }
 
 /** Adds the merged project's variable settings to this project's list, renaming the ones that clash. */

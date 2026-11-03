@@ -11,12 +11,17 @@ export function colorToCss(color: StageColor): string {
 }
 
 // Whole numbers, so the slot shows `2, 50, 100` rather than long decimals; 99.7 wraps round to 0.
+/** The colour nearest to a screen colour with each channel 0 to 255, as hue, shade and grey numbers. */
+export function colorFromRgb(red: number, green: number, blue: number): StageColor {
+  const { hue, shade, grey } = rgbToColor(red, green, blue);
+  return { hue: Math.round(hue) % HUE_RANGE, shade: Math.round(shade), grey: Math.round(grey) };
+}
+
 /** The colour nearest to a CSS colour like `#ff0000`, as hue, shade and grey numbers. */
 export function colorFromHex(hex: string): StageColor {
-  const { hue, shade, grey } = rgbToColor(
+  return colorFromRgb(
     parseInt(hex.slice(1, 3), 16),
     parseInt(hex.slice(3, 5), 16),
     parseInt(hex.slice(5, 7), 16),
   );
-  return { hue: Math.round(hue) % HUE_RANGE, shade: Math.round(shade), grey: Math.round(grey) };
 }

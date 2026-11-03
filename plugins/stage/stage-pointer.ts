@@ -1,5 +1,5 @@
 import type { PluginApi } from '@rbs/plugin-api';
-import { colorFromHex } from './color-model';
+import { colorFromRgb } from './color-model';
 import type { StageColor, StagePoint, StagePointerEvent, StagePointerService } from './services';
 import { findStage } from './stage-booking';
 import { dressedSprites } from './stage-picture';
@@ -29,16 +29,11 @@ export function findPointer(api: PluginApi): StagePointer {
   return pointer;
 }
 
-function toHex(pixel: Pixel): string {
-  const parts = [pixel.red, pixel.green, pixel.blue];
-  return `#${parts.map((part) => part.toString(16).padStart(2, '0')).join('')}`;
-}
-
 // A clear pixel shows the background behind the drawing, so that is its colour.
 function colorAt(pointer: StagePointer, at: StagePoint, background: () => StageColor) {
   const pixel = pointer.readPixel?.(at);
   if (pixel === undefined || pixel.alpha === 0) return background();
-  return colorFromHex(toHex(pixel));
+  return colorFromRgb(pixel.red, pixel.green, pixel.blue);
 }
 
 /** Gives the `stage.pointer` service (11 §6.3). Call it in `start`, after `startStage`. */

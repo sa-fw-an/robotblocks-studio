@@ -1,10 +1,8 @@
-import { setStageUnits } from './paint-drawing';
+import { DEGREES_TO_RADIANS, setStageUnits } from './paint-drawing';
 import type { StageFrame } from './paint-drawing';
 import type { StageShownSprite } from './services';
 import { frameAt } from './sprite-frames';
 import type { SpriteImage } from './sprite-frames';
-
-const DEGREES_TO_RADIANS = Math.PI / 180;
 
 /** Gives a sprite's loaded picture by its URL, or undefined while it is still loading. */
 export type FindImage = (url: string) => SpriteImage | undefined;
