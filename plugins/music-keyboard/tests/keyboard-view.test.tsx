@@ -28,6 +28,7 @@ afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 // A press that lasts 2/3 of a second: a quarter note at 90 beats a minute.
@@ -48,6 +49,20 @@ test('pressing a key plays it, and letting go records it with its length', async
   expect(record.played).toHaveLength(1);
   expect(recordedNotes()).toEqual(['do 4 · 1/4']);
   expect(record.unsavedWork).toEqual([true]);
+});
+
+test('Play plays each recorded note for its length, as the written blocks will', async () => {
+  const record = await showKeyboard();
+  pressAQuarterNote('do 4');
+  record.played.length = 0;
+  vi.useFakeTimers();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  act(() => {
+    vi.advanceTimersByTime(0);
+  });
+
+  expect(record.played.map((note) => note.length)).toEqual([2 / 3]);
 });
 
 test('the computer keys play too, by their place on the keyboard', async () => {
