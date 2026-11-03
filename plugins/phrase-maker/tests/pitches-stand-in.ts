@@ -1,4 +1,4 @@
-import type { MusicPitchesService } from '../../music/services';
+import type { MusicKeyService, MusicPitchesService } from '../../music/services';
 
 // A plugin's tests may not import another plugin (03 §13), so this stands in for music's pitch reader:
 // solfège or a letter, then any sharps (#) or flats (b), in equal temperament with A4 (semitone 57) at 440 Hz.
@@ -31,3 +31,25 @@ export const PITCHES: MusicPitchesService = {
   },
   hertzOfSemitones: (semitones) => 440 * 2 ** ((semitones - 57) / 12),
 };
+
+// Music's key speller, with the project in F major: its own flat, B♭, and flats for the other black keys.
+const F_MAJOR_NAMES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+// With movable do on in F major, do is F: a syllable sounds 5 semitones above its fixed-do pitch.
+const MOVABLE_DO_SHIFT = 5;
+
+/** The `music.key` stand-in the tests use: the project's key setting is F major. */
+export const F_MAJOR_KEY: MusicKeyService = {
+  scaleNotes: () => [],
+  spellPitch: () => ({ name: 'do', octave: 4 }),
+  spellInProjectKey: (semitones) => ({
+    name: F_MAJOR_NAMES[semitones % 12] ?? 'C',
+    octave: Math.floor(semitones / 12),
+  }),
+};
+
+/** How many semitones above C0 a saved pitch plays with movable do on in F major: letters stay, solfège moves. */
+export function movableDoSemitones(pitch: { name: string; octave: number }): number | undefined {
+  const fixedDo = PITCHES.semitonesOf(pitch);
+  if (fixedDo === undefined) return undefined;
+  return /^[A-G]/.test(pitch.name) ? fixedDo : fixedDo + MOVABLE_DO_SHIFT;
+}

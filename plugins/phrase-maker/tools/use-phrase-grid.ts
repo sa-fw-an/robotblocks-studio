@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { downloadFile } from '@rbs/plugin-api';
 import type { BlockId, PluginApi, ToolWindow } from '@rbs/plugin-api';
-import type { MusicPitchesService, MusicTempoService } from '../../music/services';
+import type { MusicKeyService, MusicPitchesService, MusicTempoService } from '../../music/services';
 import type { SoundService } from '../../sound/services';
 import { gridAsHtml } from '../export-grid';
 import { toggleCell } from '../grid';
@@ -10,7 +10,7 @@ import { playRow, secondsOf } from '../playback';
 import type { Voice } from '../playback';
 import { readSetup } from '../read-setup';
 import type { OptionalPlugins } from '../read-setup';
-import { makeSaveStep, placeBeside } from '../write-blocks';
+import { makeSaveStep, placeBeside, spellPitchRows } from '../write-blocks';
 import { makeRowsStep } from '../write-rows';
 import type { RowsEdit } from '../write-rows';
 import type { Selection } from './grid-columns';
@@ -46,11 +46,14 @@ function playIfMarked(sounds: Sounds, grid: Grid, column: number, row: number): 
   playRow(sounds.voice, found, secondsOf(marked.value, sounds.tempo.projectTempo()));
 }
 
-// One click is one edit step, so one undo takes the whole phrase back (05 §4.3).
+// One click is one edit step, so one undo takes the whole phrase back (05 §4.3). The action can
+// play anywhere, so its pitches are spelled for the project's key setting.
 function saveGrid(api: PluginApi, grid: Grid, openedFrom: BlockId | undefined): void {
   const project = api.program.read();
+  const pitches = api.services.get<MusicPitchesService>('music.pitches');
+  const spelled = spellPitchRows(grid, pitches, api.services.get<MusicKeyService>('music.key'));
   const actionWord = api.text.find('tool.actionName');
-  api.program.apply(makeSaveStep(project, grid, actionWord, placeBeside(project, openedFrom)));
+  api.program.apply(makeSaveStep(project, spelled, actionWord, placeBeside(project, openedFrom)));
   api.announce('tool.saved');
 }
 

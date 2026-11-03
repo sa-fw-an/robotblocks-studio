@@ -1,6 +1,7 @@
 import { fractionToText } from '@rbs/plugin-api';
 import type { BlockId, Change, EditStep, Position, Project, ProjectBlock } from '@rbs/plugin-api';
 import { drawingBlockName } from './drawing-rows';
+import type { MusicKeyService, MusicPitchesService } from '../music/services';
 import type { Grid, GridColumn, GridRow } from './grid';
 
 // Ids only need to be new inside this project (05 §3.1). Numbered ids keep the golden file the same each time.
@@ -57,6 +58,20 @@ function noteBlocks(grid: Grid, column: GridColumn, nextId: () => BlockId): NewB
   linkInOrder(innerBlocks);
   const note = { name: 'music.note', slots: { value: fractionToText(column.value) } };
   return [{ id: noteId, block: withMouth(note, innerBlocks[0]) }, ...innerBlocks];
+}
+
+/** The grid with each pitch row in letters spelled for the project's key, at the pitch the tool previews, so the saved blocks play as heard with movable do on or off. */
+export function spellPitchRows(
+  grid: Grid,
+  pitches: MusicPitchesService,
+  key: MusicKeyService,
+): Grid {
+  const rows = grid.rows.map((row): GridRow => {
+    if (row.kind !== 'pitch') return row;
+    const semitones = pitches.semitonesOf(row.pitch);
+    return semitones === undefined ? row : { ...row, pitch: key.spellInProjectKey(semitones) };
+  });
+  return { ...grid, rows };
 }
 
 // It is named "action", or "action1", "action2"… when that name is taken, so each call finds one action.
