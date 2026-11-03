@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
 import type { Position } from '@rbs/plugin-api';
 import { useScreenFrames } from '../screen-frames';
 import type { BlockEditor } from './block-editor';
@@ -19,28 +19,42 @@ function stepAlong(fromStart: number, fromEnd: number): number {
   return 0;
 }
 
-/** How far the view pans in one frame, in screen px, for a drag with the pointer at `point`. None outside the workspace. */
-export function autoScrollStep(workspace: Edges, point: Position): Position {
-  const isInside =
+function isInside(workspace: Edges, point: Position): boolean {
+  return (
     point.x >= workspace.left &&
     point.x <= workspace.right &&
     point.y >= workspace.top &&
-    point.y <= workspace.bottom;
-  if (!isInside) return { x: 0, y: 0 };
+    point.y <= workspace.bottom
+  );
+}
+
+/** How far the view pans in one frame, in screen px, for a drag with the pointer at `point`. None outside the workspace. */
+export function autoScrollStep(workspace: Edges, point: Position): Position {
+  if (!isInside(workspace, point)) return { x: 0, y: 0 };
   return {
     x: stepAlong(point.x - workspace.left, workspace.right - point.x),
     y: stepAlong(point.y - workspace.top, workspace.bottom - point.y),
   };
 }
 
+// A drag from the palette comes in across an edge, so it pans only once its pointer has been away from
+// every edge. Each move makes a new drag state, but one drag keeps its `moving` blocks.
+type AutoScroll = { moving: object | undefined; isArmed: boolean };
+
 /** Called each screen frame: while blocks are dragged near a workspace edge, the view pans that way (08 §6.5). */
-export function scrollWhileDragging(editor: BlockEditor): void {
+export function scrollWhileDragging(editor: BlockEditor, state: AutoScroll): void {
   const drag = editor.workspace.getState().drag;
   const workspace = editor.elements.workspace;
+  if (drag?.moving !== state.moving) Object.assign(state, { moving: drag?.moving, isArmed: false });
   // Over the trash button, in the workspace's corner, the blocks are about to be deleted, not moved.
   if (drag === undefined || drag.isOverTrash || workspace === null) return;
-  const step = autoScrollStep(workspace.getBoundingClientRect(), drag.pointer);
-  if (step.x === 0 && step.y === 0) return;
+  const edges = workspace.getBoundingClientRect();
+  const step = autoScrollStep(edges, drag.pointer);
+  if (step.x === 0 && step.y === 0) {
+    state.isArmed = isInside(edges, drag.pointer);
+    return;
+  }
+  if (!state.isArmed) return;
   panView(editor, step);
   // The pointer stays still while the blocks under it move, so the closest spot is found again.
   moveDrag(editor, drag.pointer);
@@ -48,8 +62,9 @@ export function scrollWhileDragging(editor: BlockEditor): void {
 
 /** Pans the view a little each screen frame while blocks are dragged near a workspace edge. */
 export function useAutoScroll(editor: BlockEditor): void {
+  const state = useRef<AutoScroll>({ moving: undefined, isArmed: false });
   const scroll = useCallback(() => {
-    scrollWhileDragging(editor);
+    scrollWhileDragging(editor, state.current);
   }, [editor]);
   useScreenFrames(scroll);
 }
