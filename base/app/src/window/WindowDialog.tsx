@@ -7,11 +7,14 @@ type WindowDialogProps = {
   title: string;
   closeLabel: string;
   close: () => void;
+  // Added after `rbs-dialog`, for a dialog with a look of its own, like the Plugins screen.
+  className?: string;
   children: ReactNode;
 };
 
 /** A dialog over the window, like My Projects. It takes focus when it opens; Escape or Close shuts it and gives focus back (09 §5, §13.1). */
-export function WindowDialog({ title, closeLabel, close, children }: WindowDialogProps): ReactNode {
+export function WindowDialog(props: WindowDialogProps): ReactNode {
+  const { title, closeLabel, close, className } = props;
   const titleId = useId();
   const dialog = useRef<HTMLDivElement>(null);
   useFocusReturn();
@@ -28,7 +31,7 @@ export function WindowDialog({ title, closeLabel, close, children }: WindowDialo
     <div
       ref={dialog}
       tabIndex={-1}
-      className="rbs-dialog"
+      className={className === undefined ? 'rbs-dialog' : `rbs-dialog ${className}`}
       role="dialog"
       aria-labelledby={titleId}
       onKeyDown={closeOnEscape}
@@ -37,7 +40,7 @@ export function WindowDialog({ title, closeLabel, close, children }: WindowDialo
         <h2 id={titleId}>{title}</h2>
         <IconButton icon="close" label={closeLabel} onClick={close} />
       </div>
-      {children}
+      {props.children}
     </div>
   );
 }

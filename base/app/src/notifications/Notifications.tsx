@@ -4,6 +4,7 @@ import type { FocusEvent, ReactNode } from 'react';
 import { Icon, IconButton } from '@rbs/plugin-api';
 import type { NotificationKind } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
+import { fillWords } from '../window/language-files';
 import { isToast } from './notification-store';
 import type { NotificationStore, ShownNotification } from './notification-store';
 
@@ -52,7 +53,7 @@ function useToastTimer({ notification, dismiss }: CardProps) {
 // "×3" when the same notification came three times while it showed (09 §10.1).
 function Count({ count, findText }: { count: number; findText: FindText }): ReactNode {
   if (count === 1) return null;
-  const words = findText('window.notifications.count').replace('{count}', String(count));
+  const words = fillWords(findText('window.notifications.count'), { count });
   return <span className="rbs-notification-count">{words}</span>;
 }
 

@@ -1,5 +1,6 @@
 import type { Kernel } from '@rbs/kernel';
 import type { ExportCtx, Project } from '@rbs/plugin-api';
+import { pluginOfName } from '../full-name';
 import { fileNameFor } from '../storage/project-files';
 
 // A program with `forever` is cut here unless the exporter asks for another length (07 §13.2).
@@ -36,7 +37,7 @@ export async function exportProject(
 ): Promise<ExportedFile> {
   const definition = parts.kernel.registry.exporters.get(exporter);
   if (definition === undefined) throw new Error(`There is no exporter called ${exporter}`);
-  const api = parts.kernel.apiFor(exporter.split('.')[0] ?? exporter);
+  const api = parts.kernel.apiFor(pluginOfName(exporter));
   const project = parts.readProject();
   const ctx: ExportCtx = {
     api,
