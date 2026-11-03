@@ -8,6 +8,8 @@ import type { MountedEditor } from './editor-mount';
 
 afterEach(cleanup);
 
+const MINUTE_MS = 60_000;
+
 // start → [a1, a2]; a loose repeat b1 to the right.
 function makeProject() {
   return makeToyProject(
@@ -48,6 +50,27 @@ test('a screen reader hears what each item is, how many blocks, and when it was 
 
   expect(items[0]?.getAttribute('aria-label')).toBe('repeat, 1 block, deleted just now');
   expect(items[1]?.getAttribute('aria-label')).toBe('start, 3 blocks, deleted just now');
+});
+
+test('an older delete says how long ago, in minutes, hours or days', async () => {
+  const mounted = await mountEditor(makeProject());
+  deleteBlocks(mounted.editor, 'b1', false);
+  const [deleted] = mounted.editor.trash.getState().items;
+  if (deleted === undefined) throw new Error('The delete is not in the trash');
+  const minutesAgo = (minutes: number) => ({
+    ...deleted,
+    top: `b${minutes}`,
+    deletedAt: Date.now() - minutes * MINUTE_MS,
+  });
+  mounted.editor.trash.setState({ items: [minutesAgo(5), minutesAgo(180), minutesAgo(2880)] });
+  fireEvent.click(screen.getByRole('button', { name: 'Trash' }));
+
+  const labels = screen.getAllByRole('listitem').map((item) => item.getAttribute('aria-label'));
+  expect(labels).toEqual([
+    'repeat, 1 block, deleted 5 minutes ago',
+    'repeat, 1 block, deleted 3 hours ago',
+    'repeat, 1 block, deleted 2 days ago',
+  ]);
 });
 
 test('Restore on one item puts back only that stack', async () => {
