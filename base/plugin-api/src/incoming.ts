@@ -31,3 +31,20 @@ export function firstFreeName(word: string, isTaken: (name: string) => boolean):
   for (let number = 1; isTaken(name); number++) name = `${word}${String(number)}`;
   return name;
 }
+
+/** Every incoming slot of this slot type whose text has a new one in `renames`, set to the new text. */
+export function followRenames(
+  incoming: Incoming,
+  slotType: string,
+  renames: ReadonlyMap<string, string>,
+): IncomingSlot[] {
+  return Object.entries(incoming.incoming.blocks).flatMap(([id, block]) => {
+    const slots = Object.entries(incoming.findBlock(block.name)?.slots ?? {});
+    return slots.flatMap(([slotName, slot]) => {
+      const value = block.slots?.[slotName] ?? slot.default;
+      const newValue = typeof value === 'string' ? renames.get(value) : undefined;
+      if (slot.type !== slotType || newValue === undefined) return [];
+      return [{ block: id, slot: slotName, value: newValue }];
+    });
+  });
+}
