@@ -2,25 +2,35 @@ import type { BlockId, PluginApi } from '@rbs/plugin-api';
 import type { ToolsService } from '../tools/services';
 import { DEFAULT_TEMPO } from './tempo-model';
 
-const TEMPO_BLOCKS = ['music.set-tempo', 'music.master-tempo'];
+/** One metronome: its beats a minute, and the note value of a beat as its tempo block saves it, like `1/4`. */
+export type Metronome = { bpm: number; beatValue: string | number };
 
-/** One tempo for each tempo block inside the tool block, each shown as a metronome (04 §11.4). */
-export function readSetupTempos(api: PluginApi, toolBlock: BlockId | undefined): number[] {
+const TEMPO_BLOCKS = ['music.set-tempo', 'music.master-tempo'];
+const DEFAULT_BEAT_VALUE = '1/4';
+
+/** One metronome for each tempo block inside the tool block, at its tempo and beat value (04 §11.4). */
+export function readSetupMetronomes(api: PluginApi, toolBlock: BlockId | undefined): Metronome[] {
   const tools = api.services.get<ToolsService>('tools');
-  const tempos = tools
+  const metronomes = tools
     .listSetup(api.program.read(), toolBlock)
     .filter((found) => TEMPO_BLOCKS.includes(found.block.name))
-    .map((found) => found.block.slots?.bpm)
-    .filter((bpm) => typeof bpm === 'number');
-  return tempos.length > 0 ? tempos : [DEFAULT_TEMPO];
+    .map((found) => found.block.slots ?? {})
+    .flatMap(({ bpm, 'beat-value': beatValue }) => {
+      if (typeof bpm !== 'number') return [];
+      const isPlain = typeof beatValue === 'string' || typeof beatValue === 'number';
+      return [{ bpm, beatValue: isPlain ? beatValue : DEFAULT_BEAT_VALUE }];
+    });
+  return metronomes.length > 0
+    ? metronomes
+    : [{ bpm: DEFAULT_TEMPO, beatValue: DEFAULT_BEAT_VALUE }];
 }
 
-/** Writes a `set-tempo` block for each metronome, beat value 1/4, in one edit step, so one undo takes it back (05 §4.3). */
-export function makeTempoBlocks(api: PluginApi, tempos: readonly number[]): void {
+/** Writes a `set-tempo` block for each metronome, in one edit step, so one undo takes it back (05 §4.3). */
+export function makeTempoBlocks(api: PluginApi, metronomes: readonly Metronome[]): void {
   const tools = api.services.get<ToolsService>('tools');
-  const blocks = tempos.map((bpm) => ({
+  const blocks = metronomes.map(({ bpm, beatValue }) => ({
     name: 'music.set-tempo',
-    slots: { bpm, 'beat-value': '1/4' },
+    slots: { bpm, 'beat-value': beatValue },
   }));
   api.program.apply(tools.addStackStep(api.program.read(), blocks, 'tempo-tool.steps.makeTempo'));
 }
