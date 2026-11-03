@@ -77,6 +77,15 @@ test('in 6/8 eighth notes are beamed in threes, the dotted-quarter beat', () => 
   expect(plan.beams.map((group) => group.length)).toEqual([3, 3]);
 });
 
+test('in 6/4 eighth notes are beamed in sixes, the dotted-half beat, as its rests count it', () => {
+  const sixFour = { beatsPerBar: 6, beatValue: makeFraction(1, 4) };
+  const bar = Array.from({ length: 12 }, () => note(8, ['C5']));
+
+  const plan = planWrittenStaff(partOf([bar], { meter: sixFour }), 'pitch', 90);
+
+  expect(plan.beams.map((group) => group.length)).toEqual([6, 6]);
+});
+
 test('a rest breaks a beam', () => {
   const bar = [note(8, ['C5']), note(8, []), note(8, ['C5']), note(8, ['C5']), note(2, ['C5'])];
 
