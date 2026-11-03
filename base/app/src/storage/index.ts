@@ -3,6 +3,8 @@ export { openBrowserDatabase } from './browser-database';
 export { storageName } from './database';
 export type { Database, StoreName, Write } from './database';
 export { downloadProject } from './download-file';
+export { useFileActions } from './file-actions';
+export type { FileActions } from './file-actions';
 export { MyProjects } from './my-projects';
 export type { MyProjectsProps } from './my-projects';
 export type { ChooseForSameProject, SameProjectChoice } from './project-files';

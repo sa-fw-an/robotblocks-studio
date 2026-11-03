@@ -5,6 +5,7 @@ import type { Position } from '@rbs/plugin-api';
 import type { OpenProblem } from '@rbs/program';
 import type { FindText } from '../find-text';
 import { fillWords } from '../window/language-files';
+import type { ChooseForSameProject } from './project-files';
 import type { ProjectStorage } from './project-storage';
 
 /** How to open a project while another one with blocks is open: in its place, or merged into it (05 §11). */
@@ -46,6 +47,28 @@ export async function openAsChosen(
 ): Promise<OpenProblem[] | undefined> {
   if (choice === undefined) return undefined;
   return choice === 'merge' ? ways.merge(mergeSpot()) : ways.replace();
+}
+
+/** What opening a project file needs: storage, the "Replace or merge?" question, and where merged blocks go. */
+export type FileOpening = {
+  storage: ProjectStorage;
+  askHowToOpen: (title: string) => Promise<OpenChoice | undefined>;
+  mergeSpot: () => Position;
+};
+
+/** Opens a project file the way the user chooses. My Projects and Ctrl/Cmd+O both open files this way. */
+export async function openProjectFile(
+  { storage, askHowToOpen, mergeSpot }: FileOpening,
+  file: File,
+  choose: ChooseForSameProject,
+): Promise<OpenProblem[] | undefined> {
+  const choice = await askHowToOpen(file.name);
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const ways = {
+    replace: () => storage.openFromFile(bytes, choose),
+    merge: (at: Position) => storage.mergeFromFile(bytes, at),
+  };
+  return openAsChosen(choice, ways, mergeSpot);
 }
 
 type OpenChoiceQuestionProps = { question: OpenQuestion; findText: FindText };

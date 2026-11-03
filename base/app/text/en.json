@@ -268,6 +268,8 @@
         "escape": { "keys": "Escape", "action": "Close what is open, or stop" },
         "undo": { "keys": "Ctrl/Cmd+Z", "action": "Undo" },
         "redo": { "keys": "Ctrl/Cmd+Shift+Z, Ctrl+Y", "action": "Redo" },
+        "save": { "keys": "Ctrl/Cmd+S", "action": "Save to a file" },
+        "open": { "keys": "Ctrl/Cmd+O", "action": "Open a file" },
         "spaces": {
           "keys": "F6, Shift+F6",
           "action": "Go to the next or previous part of the window"
@@ -381,6 +383,10 @@
     "sameProject": "This project is already in My Projects:",
     "replace": "Replace it",
     "keepBoth": "Keep both",
+    "ok": "OK",
+    "openFailed": "Couldn't open the file",
+    "saveFailed": "Couldn't save the file",
+    "saveFailedWords": "Your project is still here. Try again, or save it somewhere else.",
     "openChoice": {
       "title": "Replace or merge?",
       "words": "Replace opens {title} in place of this project. Merge adds its blocks to this project; this project's settings stay.",
