@@ -2,6 +2,7 @@ import type { PluginApi } from './api';
 import type { BlockDefinition } from './blocks';
 import type { ColorDefaults } from './colors';
 import type { ExporterDefinition } from './exporters';
+import type { Incoming, IncomingChanges } from './incoming';
 import type { PluginMemory } from './memory';
 import type { PaletteDefinition } from './palettes';
 import type { PieceDefinition } from './pieces';
@@ -46,6 +47,8 @@ export type PluginContents = {
   settings?: SettingDefinition[];
   settingsActions?: SettingsActionDefinition[];
   run?: RunHooks;
+  /** Runs before a paste or a merge adds blocks: renames clashing names, combines plugin data (05 §10). */
+  adjustIncoming?: (incoming: Incoming) => IncomingChanges;
   /** Runs once when the plugin is switched on: provide services, listen to messages (03 §4.3). */
   start?(api: PluginApi): void | Promise<void>;
   /** Runs once when the plugin is switched off: let go of devices. The Kernel removes the rest. */

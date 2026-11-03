@@ -2,12 +2,14 @@ import { isList } from '@rbs/plugin-api';
 import type {
   Change,
   EditStep,
+  IncomingWay,
   Position,
   Project,
   ProjectAsset,
   ProjectBlock,
   ProjectSlotValue,
 } from '@rbs/plugin-api';
+import { adjustIncoming } from './adjust-incoming';
 import { sortedBlocks } from './block-order';
 import { assetIdOf, FRAGMENT_MARKER } from './copy-blocks';
 import { pluggedBlockId } from './links';
@@ -103,19 +105,43 @@ function pasteBlocks(fragment: Project, target: Project, setup: PasteSetup, ids:
   }));
 }
 
-// The first stack lands at `at`; the others keep their places around it.
-function pasteStacks(fragment: Project, target: Project, setup: PasteSetup, ids: IdMaps): Change[] {
-  const first = fragment.stacks[0];
-  if (first === undefined) return [];
-  return fragment.stacks.map((stack, index) => ({
+// Every stack moves by `shift`, so the stacks keep their places around each other.
+function pasteStacks(added: Project, target: Project, shift: Position, ids: IdMaps): Change[] {
+  return added.stacks.map((stack, index) => ({
     kind: 'addStack',
     index: target.stacks.length + index,
     stack: {
       top: ids.blocks.get(stack.top) ?? stack.top,
-      x: setup.at.x + stack.x - first.x,
-      y: setup.at.y + stack.y - first.y,
+      x: stack.x + shift.x,
+      y: stack.y + shift.y,
     },
   }));
+}
+
+/** How the incoming blocks join: the point `from` lands at `at`, and the plugins hear which way they come (05 §10). */
+export type Join = { from: Position; way: IncomingWay; setup: ProgramSetup };
+
+/** One edit step adding an opened project's files, blocks and stacks with new ids, after the plugins adjust them. Paste and merge share it. */
+export function addProjectStep(
+  opened: { project: Project; problems: OpenProblem[] },
+  target: Project,
+  paste: PasteSetup,
+  join: Join,
+): Paste {
+  const ids: IdMaps = { blocks: new Map(), assets: new Map() };
+  // File ids come first, so plugins can follow them in what they keep about a file.
+  const assets = pasteAssets(opened.project, target, paste, ids);
+  const adjusted = adjustIncoming(opened.project, target, { ...join, assetIds: ids.assets });
+  const blockChanges = pasteBlocks(adjusted.incoming, target, paste, ids);
+  const shift = { x: paste.at.x - join.from.x, y: paste.at.y - join.from.y };
+  const stackChanges = pasteStacks(adjusted.incoming, target, shift, ids);
+  const step: EditStep = {
+    label: paste.label,
+    source: 'user',
+    changes: [...adjusted.changes, ...assets.changes, ...blockChanges, ...stackChanges],
+    focus: adjusted.incoming.stacks.map((stack) => ids.blocks.get(stack.top) ?? stack.top),
+  };
+  return { step, problems: [...opened.problems, ...assets.problems] };
 }
 
 /** Turns fragment text into one edit step adding its blocks as new stacks, after the same open check as a file (05 §10). Undefined if it isn't a fragment. */
@@ -127,15 +153,11 @@ export function pasteFragment(
 ): Paste | undefined {
   if (!isFragment(text)) return undefined;
   const opened = openProjectFile(text, setup);
-  const ids: IdMaps = { blocks: new Map(), assets: new Map() };
-  const assets = pasteAssets(opened.project, target, paste, ids);
-  const blockChanges = pasteBlocks(opened.project, target, paste, ids);
-  const stackChanges = pasteStacks(opened.project, target, paste, ids);
-  const step: EditStep = {
-    label: paste.label,
-    source: 'user',
-    changes: [...assets.changes, ...blockChanges, ...stackChanges],
-    focus: opened.project.stacks.map((stack) => ids.blocks.get(stack.top) ?? stack.top),
-  };
-  return { step, problems: [...opened.problems, ...assets.problems] };
+  // The first stack lands where the user pasted.
+  const first = opened.project.stacks[0] ?? { x: 0, y: 0 };
+  return addProjectStep(opened, target, paste, {
+    from: { x: first.x, y: first.y },
+    way: 'paste',
+    setup,
+  });
 }

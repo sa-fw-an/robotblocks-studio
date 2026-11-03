@@ -1,9 +1,10 @@
-import type { BlockDefinition, PlainValue, UpgradeStep } from '@rbs/plugin-api';
+import type { BlockDefinition, PluginContents, PlainValue, UpgradeStep } from '@rbs/plugin-api';
 
 export type InstalledPlugin = {
   name: string;
   version: number;
   upgrades: readonly UpgradeStep[];
+  adjustIncoming?: PluginContents['adjustIncoming'];
 };
 
 // The Program takes what it needs from the Kernel as plain inputs, so tests need no Kernel (05 §14).

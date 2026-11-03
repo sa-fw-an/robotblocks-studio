@@ -16,7 +16,7 @@ import { ToolsList } from '../tools/ToolsList';
 import { ShortcutsDialog } from './ShortcutsDialog';
 import { WindowDialog } from './WindowDialog';
 import { Icon, pluginIcon } from '@rbs/plugin-api';
-import type { IconName } from '@rbs/plugin-api';
+import type { IconName, Position } from '@rbs/plugin-api';
 
 /** What the project actions need: storage, the words, the announcer, the examples, and ways to open the Plugins screen and close Settings. */
 export type ProjectActionsProps = {
@@ -34,6 +34,8 @@ export type ProjectActionsProps = {
   openTool: (tool: string) => void;
   // Teachers save the plugins that are on as a preset file, and students open it (03 §11.5).
   presets: PresetActions;
+  // A merged project's blocks go beside the open project's; the editor knows how big those are.
+  mergeSpot: () => Position;
 };
 
 // The dialogs the project actions open over Settings.
@@ -141,6 +143,7 @@ function ExamplesDialog(props: ProjectDialogProps) {
           close();
           props.closeSettings();
         }}
+        mergeSpot={props.mergeSpot}
       />
     </WindowDialog>
   );
@@ -234,6 +237,7 @@ function ProjectDialog(props: ProjectDialogProps) {
         findText={findText}
         announcer={props.announcer}
         onOpened={props.closeSettings}
+        mergeSpot={props.mergeSpot}
       />
     </WindowDialog>
   );

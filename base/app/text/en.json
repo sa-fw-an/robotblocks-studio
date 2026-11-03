@@ -380,6 +380,13 @@
     "sameProject": "This project is already in My Projects:",
     "replace": "Replace it",
     "keepBoth": "Keep both",
+    "openChoice": {
+      "title": "Replace or merge?",
+      "words": "Replace opens {title} in place of this project. Merge adds its blocks to this project; this project's settings stay.",
+      "replace": "Replace",
+      "merge": "Merge",
+      "mergeStep": "Merge a project"
+    },
     "saved": "Saved",
     "saving": "Saving…",
     "full": "We couldn't save. Your browser is out of space. Download your project now.",

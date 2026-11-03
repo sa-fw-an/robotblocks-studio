@@ -1,6 +1,6 @@
 import { makeEmptyProject, readSaveFile } from '@rbs/program';
 import type { AssetFiles, OpenProblem, Program } from '@rbs/program';
-import type { ProjectAsset } from '@rbs/plugin-api';
+import type { Position, Project, ProjectAsset } from '@rbs/plugin-api';
 import type { ProjectSource } from '../project-source';
 import type { AppStorage } from '../storage';
 import { blobWrites, listBlobHashes } from './asset-blobs';
@@ -10,6 +10,8 @@ import { exportAll, importBackup } from './backup';
 import type { Database } from './database';
 import { watchOtherTabs } from './other-tabs';
 import type { OtherTabs } from './other-tabs';
+import { mergeFromFile, mergeProject, mergeWithFiles } from './project-merge';
+import type { MergeParts } from './project-merge';
 import { fileNameFor, makeSaveFile, newProjectId, settleSameProject } from './project-files';
 import type { ChooseForSameProject } from './project-files';
 import * as store from './project-store';
@@ -43,6 +45,16 @@ export type ProjectStorage = {
   openFromFile(bytes: Uint8Array, choose: ChooseForSameProject): Promise<OpenProblem[]>;
   /** Opens a copy of an example as a new project in My Projects, with its asset files, so the example never changes. */
   openExample(projectText: string, readAssetFile: ReadAssetFile): Promise<OpenProblem[]>;
+  /** The project open now, so opening another asks "Replace or merge?" only when it has blocks. */
+  currentProject(): Project;
+  /** These add another project's blocks and files to the open one at `at`, as one edit step (05 §11). */
+  mergeProject(id: string, at: Position): Promise<OpenProblem[]>;
+  mergeFromFile(bytes: Uint8Array, at: Position): Promise<OpenProblem[]>;
+  mergeExample(
+    projectText: string,
+    readAssetFile: ReadAssetFile,
+    at: Position,
+  ): Promise<OpenProblem[]>;
   exportAll(): Promise<Uint8Array>;
   importBackup(bytes: Uint8Array, choose: ChooseForSameProject): Promise<void>;
   /** Hashes of the assets stored in this browser, for `pasteFragment` (05 §10). */
@@ -170,6 +182,16 @@ async function openExample(
   return problems;
 }
 
+async function mergeExample(
+  parts: MergeParts,
+  projectText: string,
+  readAssetFile: ReadAssetFile,
+  at: Position,
+): Promise<OpenProblem[]> {
+  const files = await readExampleAssets(store.assetsOf(projectText), readAssetFile);
+  return mergeWithFiles(parts, projectText, files, at);
+}
+
 // The open project is saved first, and opened again if the backup replaced it, so autosave can't write the old copy back.
 async function importBackupOver(
   running: Running,
@@ -201,6 +223,11 @@ export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage 
     saveToFile: (untitled) => saveToFile(running, untitled),
     openFromFile: (bytes, choose) => openFromFile(running, bytes, choose),
     openExample: (projectText, readAssetFile) => openExample(running, projectText, readAssetFile),
+    currentProject: () => parts.program.read(),
+    mergeProject: (id, at) => mergeProject(parts, id, at),
+    mergeFromFile: (bytes, at) => mergeFromFile(parts, bytes, at),
+    mergeExample: (projectText, readAssetFile, at) =>
+      mergeExample(parts, projectText, readAssetFile, at),
     exportAll: async () => {
       await autosave.flush();
       return exportAll(parts.database);

@@ -150,6 +150,7 @@ function makeProgramSetup(kernel: Kernel): ProgramSetup {
       name: info.name,
       version: info.version,
       upgrades: contents.upgrades ?? [],
+      adjustIncoming: contents.adjustIncoming,
     })),
     findBlock: (fullName) => kernel.registry.blocks.get(fullName),
     send: (name, data) => {

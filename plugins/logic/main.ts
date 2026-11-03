@@ -57,6 +57,7 @@ import breakpointBlock from './blocks/breakpoint';
 import asFractionBlock from './blocks/as-fraction';
 import toLetterBlock from './blocks/to-letter';
 import colors from './colors';
+import { adjustIncoming } from './incoming';
 import memory from './memory';
 import { findPrintedLine, startPrintedLine } from './printed-line';
 import { PrintedStatus } from './printed-status';
@@ -137,6 +138,7 @@ export default definePlugin({
   memory,
   messages: ['printed', 'passStarted'],
   triggers: [{ name: 'broadcast' }],
+  adjustIncoming,
   pieces: [
     {
       name: 'printed',

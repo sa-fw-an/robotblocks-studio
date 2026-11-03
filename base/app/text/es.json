@@ -449,6 +449,13 @@
     "sameProject": "Este proyecto ya está en Mis proyectos:",
     "replace": "Reemplazarlo",
     "keepBoth": "Guardar los dos",
+    "openChoice": {
+      "title": "¿Reemplazar o combinar?",
+      "words": "Reemplazar abre {title} en lugar de este proyecto. Combinar añade sus bloques a este proyecto; los ajustes de este proyecto se quedan.",
+      "replace": "Reemplazar",
+      "merge": "Combinar",
+      "mergeStep": "Combinar un proyecto"
+    },
     "saved": "Guardado",
     "saving": "Guardando…",
     "full": "No pudimos guardar. Tu navegador no tiene más espacio. Descarga tu proyecto ahora.",
