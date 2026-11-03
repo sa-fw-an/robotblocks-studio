@@ -16,7 +16,7 @@ export default defineBlock({
         { name: 'music.set-tempo', slots: { bpm: 60 } },
         {
           name: 'music.note',
-          inside: { do: [{ name: 'music.pitch', slots: { pitch: { name: 'sol', octave: 4 } } }] },
+          inside: { do: [{ name: 'music.pitch' }] },
         },
       ],
     },
