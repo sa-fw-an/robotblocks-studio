@@ -1,12 +1,8 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import type { RefObject } from 'react';
 import { placeCard } from './card-place';
-import { findTarget } from './tour-steps';
+import { findTarget, readViewport } from './tour-steps';
 import type { Box } from './tour-steps';
-
-function readViewport() {
-  return { width: window.innerWidth, height: window.innerHeight };
-}
 
 function measureTarget(name: string): Box | undefined {
   const box = findTarget(name)?.getBoundingClientRect();
