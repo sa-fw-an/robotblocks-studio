@@ -20,7 +20,7 @@ function pickedAsset(value: PlainValue): string | undefined {
   return typeof value.asset === 'string' ? value.asset : undefined;
 }
 
-// Step 2 only chooses files already in the project: no edit step adds assets yet (05 §5).
+/** The picker for a `file` slot: it chooses a file already in the project. A plugin adds new files (04 §5.2). */
 export function FileChooser(props: PickerProps) {
   const { findText } = useContext(PickerWordsContext);
   const choices = props.quickPicks.flatMap((pick) => readFileChoice(pick) ?? []);
