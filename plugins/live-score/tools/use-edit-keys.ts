@@ -8,12 +8,21 @@ type KeyEdit = (note: Element, key: string) => boolean;
 // While a note is picked, Up and Down change it and never move to another staff (11 §6.4).
 const PICKED_KEYS = ['ArrowUp', 'ArrowDown'];
 
-/** Lets the keyboard change a note: Space picks it (and `onPick` hears it), then its keys change it; Escape or leaving it drops the pick. */
-export function useEditKeys(edit: KeyEdit, onPick: (note: Element) => void) {
+/** Lets a note be picked, by Space or by `pick` (a click or a tap), so its keys and the toolbar's buttons change it. `onPick` hears each pick, and null when Escape or leaving the note drops it. */
+export function useEditKeys(edit: KeyEdit, onPick: (note: Element | null) => void) {
   const picked = useRef<Element | null>(null);
   const dropPick = () => {
-    picked.current?.removeAttribute('aria-pressed');
+    if (picked.current === null) return;
+    picked.current.removeAttribute('aria-pressed');
     picked.current = null;
+    onPick(null);
+  };
+  const pick = (note: Element) => {
+    if (picked.current === note) return;
+    dropPick();
+    picked.current = note;
+    note.setAttribute('aria-pressed', 'true');
+    onPick(note);
   };
   const onFocus = (event: FocusEvent) => {
     if (event.target.closest(NOTE) !== picked.current) dropPick();
@@ -22,12 +31,8 @@ export function useEditKeys(edit: KeyEdit, onPick: (note: Element) => void) {
   const pickKey = (note: Element, key: string): boolean => {
     const wasPicked = picked.current === note;
     if (key !== ' ' && !(key === 'Escape' && wasPicked)) return false;
-    dropPick();
-    if (key === ' ' && !wasPicked) {
-      picked.current = note;
-      note.setAttribute('aria-pressed', 'true');
-      onPick(note);
-    }
+    if (key === ' ' && !wasPicked) pick(note);
+    else dropPick();
     return true;
   };
   // A key it uses is kept from the arrow keys that move between notes, and from the window.
@@ -43,5 +48,5 @@ export function useEditKeys(edit: KeyEdit, onPick: (note: Element) => void) {
     const isUsed = edit(note, event.shiftKey ? `Shift+${event.key}` : event.key);
     if (isUsed || PICKED_KEYS.includes(event.key)) event.preventDefault();
   };
-  return { onFocus, onKeyDown };
+  return { onFocus, onKeyDown, pick };
 }

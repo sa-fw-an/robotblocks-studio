@@ -90,5 +90,12 @@
   "loops": {
     "passes": "×{passes}",
     "label": "حلقة، {passes} مرات، {thread}"
+  },
+  "actions": {
+    "label": "النغمة المختارة",
+    "tie": "ربط",
+    "tuplet": "مجموعة إيقاعية…",
+    "tupletCounts": "مجموعة إيقاعية من كم نغمة",
+    "tupletOf": "مجموعة إيقاعية من {count} نغمات"
   }
 }
