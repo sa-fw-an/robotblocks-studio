@@ -29,6 +29,7 @@
     "live-score",
     "lego-scanner",
     "import-song",
+    "import-midi",
     "sampler",
     "export-png",
     "export-video",
