@@ -96,3 +96,23 @@ test('scalar delta pitch inside a transpose counts written scale steps: mi to so
 
   expect(heard.printed).toEqual(['2']);
 });
+
+test('delta pitch after a hertz note inside a transpose measures the heard pitch: 2', async () => {
+  const heard = await play({
+    start: { name: 'logic.start', inside: { do: 'n1' } },
+    n1: note('p1', 'transpose'),
+    p1: named('la'),
+    transpose: {
+      name: 'music.transpose',
+      slots: { semitones: 2 },
+      inside: { do: 'n2' },
+      next: 'print',
+    },
+    n2: note('hz'),
+    hz: { name: 'music.hertz', slots: { hz: 440 } },
+    print: { name: 'logic.print', slots: { value: { block: 'delta' } } },
+    delta: { name: 'music.delta-pitch' },
+  });
+
+  expect(heard.printed).toEqual(['2']);
+});
