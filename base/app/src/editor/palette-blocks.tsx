@@ -49,7 +49,7 @@ function pressPaletteBlock(
   editor: BlockEditor,
   makeMoving: MakeMoving,
   event: ReactPointerEvent,
-  onDragStart: () => void,
+  onDragStart: (isTakingOut: boolean) => void,
 ): void {
   if (event.button !== 0) return;
   // The grab is in world px, and the palette draws blocks at the block size (09 §8.1).
@@ -60,8 +60,9 @@ function pressPaletteBlock(
     onTap: () => undefined,
     onLongPress: () => undefined,
     onDragStart: (moved) => {
-      onDragStart();
-      if (isScrollingList(event, moved)) return;
+      const isScrolling = isScrollingList(event, moved);
+      onDragStart(!isScrolling);
+      if (isScrolling) return;
       const moving = makeMoving();
       if (moving !== undefined) startDrag(editor, moving, moved, grab);
     },
@@ -77,19 +78,28 @@ function pressPaletteBlock(
   });
 }
 
-/** The press handlers of a palette row: a tap adds its blocks in view, a drag takes them out (08 §5, §6.1). */
-export function usePaletteRowPress(editor: BlockEditor, makeMoving: MakeMoving) {
+/** The press handlers of a palette row: a tap adds its blocks in view, a drag takes them out (08 §5, §6.1).
+ * `onTakenOut` runs as a drag starts or a tap adds, so a help panel over the blocks can make way. */
+export function usePaletteRowPress(
+  editor: BlockEditor,
+  makeMoving: MakeMoving,
+  onTakenOut?: () => void,
+) {
   // A drag that ends on its own palette row also clicks it; that click must not add a second block.
   const wasDragged = useRef(false);
   return {
     onPointerDown: (event: ReactPointerEvent) => {
       wasDragged.current = false;
-      pressPaletteBlock(editor, makeMoving, event, () => {
+      pressPaletteBlock(editor, makeMoving, event, (isTakingOut) => {
         wasDragged.current = true;
+        if (isTakingOut) onTakenOut?.();
       });
     },
     onClick: () => {
-      if (!wasDragged.current) addToView(editor, makeMoving);
+      if (!wasDragged.current) {
+        addToView(editor, makeMoving);
+        onTakenOut?.();
+      }
       wasDragged.current = false;
     },
   };

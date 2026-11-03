@@ -1,0 +1,55 @@
+/* A block's example in its help: a quiet line, then the small stack to drag out or tap (04 §3, 09 §11.1).
+   Colours come only from the theme's CSS variables (09 §8). */
+.rbs-block-example {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  margin-block: 0.5rem;
+}
+
+.rbs-block-example-title {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-xs);
+}
+
+/* The stack is the button, in a quiet dashed frame. A drag starts only after the pointer moves, so the list keeps
+   normal scrolling (08 §13.1). Named this strongly so the dialog's own button look (dialogs.css) does not win. */
+.rbs-dialog .rbs-block-example > button.rbs-block-example-stack,
+.rbs-block-example > button.rbs-block-example-stack {
+  max-width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0.25rem;
+  overflow: hidden;
+  border: 1px dashed var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (hover: hover) {
+  .rbs-dialog .rbs-block-example > button.rbs-block-example-stack:hover,
+  .rbs-block-example > button.rbs-block-example-stack:hover {
+    border-color: var(--rbs-border-strong);
+    background: var(--rbs-surface-sunken);
+  }
+}
+
+.rbs-block-example-stack:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: var(--rbs-focus-offset);
+}
+
+.rbs-block-example-stack .rbs-outline path {
+  pointer-events: none;
+}
+
+/* Right to left the stack is mirrored, as the palette row is; the words on the blocks are flipped back (editor.css). */
+[dir='rtl'] .rbs-block-example-stack .rbs-palette-frame {
+  transform: scaleX(-1);
+}

@@ -7,6 +7,7 @@ import { EmptyState } from '../window/EmptyState';
 import { ListSearch } from '../window/ListSearch';
 import { hasSearch, inWordOrder } from '../window/word-order';
 import type { BlockEditor } from './block-editor';
+import { BlockExample } from './block-example';
 import { PaletteFrame, usePaletteLayout } from './palette-blocks';
 
 /** One block in Block help: its full name and its words. */
@@ -52,8 +53,14 @@ function listMatches(sections: HelpSection[], search: string): HelpEntry[] {
   return inWordOrder(matches, (entry) => entry.label);
 }
 
+type HelpParts = {
+  editor: BlockEditor;
+  // Block help closes, and a phone shows its blocks, once an example is taken out (09 §4).
+  showBlocks: () => void;
+};
+
 // The block is drawn as the palette draws it, with its slots' defaults; its words say the same, so readers skip it.
-function HelpRow({ editor, entry }: { editor: BlockEditor; entry: HelpEntry }) {
+function HelpRow({ editor, showBlocks, entry }: HelpParts & { entry: HelpEntry }) {
   const layout = usePaletteLayout(editor, entry.fullName);
   const scale = useStore(editor.workspace, (state) => state.blockScale);
   return (
@@ -66,30 +73,32 @@ function HelpRow({ editor, entry }: { editor: BlockEditor; entry: HelpEntry }) {
       <span className="rbs-block-help-words">
         <strong>{entry.label}</strong>
         <span>{entry.help}</span>
+        <BlockExample editor={editor} fullName={entry.fullName} onTakenOut={showBlocks} />
       </span>
     </li>
   );
 }
 
-function HelpRows({ editor, entries }: { editor: BlockEditor; entries: HelpEntry[] }) {
+function HelpRows(props: HelpParts & { entries: HelpEntry[] }) {
   return (
     <ul className="rbs-block-help-list">
-      {entries.map((entry) => (
-        <HelpRow key={entry.fullName} editor={editor} entry={entry} />
+      {props.entries.map((entry) => (
+        <HelpRow key={entry.fullName} {...props} entry={entry} />
       ))}
     </ul>
   );
 }
 
-function SearchResults({ editor, matches }: { editor: BlockEditor; matches: HelpEntry[] }) {
-  if (matches.length === 0) {
-    return <EmptyState icon="blocks" words={editor.findText('window.blockHelp.noMatches')} />;
+function SearchResults(props: HelpParts & { matches: HelpEntry[] }) {
+  if (props.matches.length === 0) {
+    return <EmptyState icon="blocks" words={props.editor.findText('window.blockHelp.noMatches')} />;
   }
-  return <HelpRows editor={editor} entries={matches} />;
+  return <HelpRows {...props} entries={props.matches} />;
 }
 
 /** Block help: every block the palettes show, with its picture and help words, by palette or A to Z while searching (09 §11.1). */
-export function BlockHelpList({ editor }: { editor: BlockEditor }): ReactNode {
+export function BlockHelpList(props: HelpParts): ReactNode {
+  const { editor } = props;
   const [search, setSearch] = useState('');
   const sections = listSections(editor);
   const isSearching = search.trim() !== '';
@@ -101,12 +110,12 @@ export function BlockHelpList({ editor }: { editor: BlockEditor }): ReactNode {
         setSearch={setSearch}
       />
       {isSearching ? (
-        <SearchResults editor={editor} matches={listMatches(sections, search)} />
+        <SearchResults {...props} matches={listMatches(sections, search)} />
       ) : (
         sections.map((section) => (
           <section key={section.palette} className="rbs-block-help-section">
             <h3>{section.title}</h3>
-            <HelpRows editor={editor} entries={section.entries} />
+            <HelpRows {...props} entries={section.entries} />
           </section>
         ))
       )}
