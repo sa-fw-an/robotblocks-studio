@@ -59,7 +59,13 @@
     "untied": "Ligadura quitada. Pulsa Reproducir para oírlo.",
     "noNextNote": "No hay ninguna nota después de esta para ligarla.",
     "tieNotNext": "La nota siguiente no es el bloque justo después de este. Lígalas en los bloques.",
-    "tieSamePitch": "Una ligadura une la misma altura, y estas notas no comparten ninguna."
+    "tieSamePitch": "Una ligadura une la misma altura, y estas notas no comparten ninguna.",
+    "tupletMade": "Hecho un grupo irregular de {count} notas. Pulsa Reproducir para oírlo.",
+    "tupletRemoved": "Grupo irregular quitado. Pulsa Reproducir para oírlo.",
+    "tupletTooFew": "No hay {count} notas desde esta.",
+    "tupletNotInRow": "Estas {count} notas no son bloques de nota seguidos. Haz el grupo irregular en los bloques.",
+    "notTuplet": "Estas {count} notas suman una figura normal, así que no forman un grupo irregular.",
+    "inTuplet": "Esta nota ya está en un grupo irregular. Cámbiala en los bloques."
   },
   "steps": {
     "pitch": "Cambiar una altura en la Partitura en vivo",
@@ -68,7 +74,9 @@
     "move": "Cambiar un movimiento de la tortuga en la Partitura en vivo",
     "add": "Añadir una nota desde la Partitura en vivo",
     "tie": "Ligar notas en la Partitura en vivo",
-    "untie": "Quitar una ligadura en la Partitura en vivo"
+    "untie": "Quitar una ligadura en la Partitura en vivo",
+    "tuplet": "Hacer un grupo irregular en la Partitura en vivo",
+    "untuplet": "Quitar un grupo irregular en la Partitura en vivo"
   },
   "slots": {
     "steps": "pasos",

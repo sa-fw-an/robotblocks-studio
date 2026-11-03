@@ -12,11 +12,10 @@ a stack's pickup and for edits.
 
 ## The tool
 
-- The plugin keeps the score from its start, so a window opened mid-run shows the run from its
-  first note. A new run empties it: the engine starts a run's first threads just before it
-  sends `run.started`, so the score empties at whichever comes first after `run.finished` or
-  `run.stopped`. Stop leaves it on screen until the next Play. A headless render, like an
-  export, never reaches the score.
+- The plugin keeps the score from its start, so a window opened mid-run shows the whole run. A
+  new run empties it at `run.started` or its first `run.threadStarted`, whichever comes first
+  after `run.finished` or `run.stopped`; Stop leaves it on screen. A headless render never
+  reaches it.
 - Each thread is named by its Start block, or "turtle 2" without one; ids count from 1 in the
   order of `run.threadStarted`. The window draws at most once a screen frame, after a change.
 - Everything sits at the run time it happened: x is seconds × 100 pixels, so the rows line up
@@ -32,10 +31,9 @@ a stack's pickup and for edits.
   when a tie held it on (`heldHz`). A bar sits at the height it sounds (music's `hz`), so a pitch
   between two keys sits between their rows, its tooltip giving the cents; a pitch with no hertz
   sits by its name. The keys sounding now show in the theme's accent, never black.
-- **Drum staff:** the kit, under the pitch staff, by the score's drum key, with its heads (× for
-  hi-hat, crash, clap; diamond for ride bell, splash; triangle for cowbell). Every other sound is
-  on the one-line **percussion line** under it, named above where the sound changes; its heads
-  can be found and played but not dragged, since the line has no other place.
+- **Drum staff:** the kit by the score's drum key and heads (× hi-hat, crash, clap; diamond ride
+  bell, splash; triangle cowbell). Every other sound is on the one-line **percussion line** under
+  it, named where the sound changes; its heads can't be dragged, as the line has one place.
 - **Turtle clef:** one kind of move per line, top to bottom: forward, back, left, right, set. A
   stem's arrow is ↑ or ↓, a turn's ↱ or ↰ (the turtle's own sides), its number above; an arc
   curves on the right line (positive angle) or left. Set heading is a big head with `heading`
@@ -46,10 +44,9 @@ a stack's pickup and for edits.
 - **Floor plan and path strip:** the turtle clef's name cell shows the whole path so far. A row
   above the clef has one square per bar: the drawing up to that bar's end, its own lines in the
   accent, each fitting its drawing (`from`, `to`); pen-up moves are faint and dotted.
-- **Keyboard and screen readers:** the score is one Tab stop (one note at a time is in the Tab
-  order). Left and Right move from note to note in time; Up and Down move to the nearest note on
-  the staff above or below. Each note reads out what it is and where, like "C 4, quarter note,
-  bar 2, turtle 1"; a drum says its name, a move what it did and when. Picked shows in accent.
+- **Keyboard and screen readers:** the score is one Tab stop. Left and Right go note to note in
+  time, Up and Down to the nearest note on the staff above or below. Each note reads out what and
+  where it is, like "C 4, quarter note, bar 2, turtle 1". Picked shows in accent.
 - **Click to find:** a click on a note, drum or move (or Enter) shows its block (`showBlock`).
 - **Editing:** the score changes the blocks, never a copy, one edit step per change (source
   `tool`), so Undo works. A polite status line under it says what changed, or why it couldn't.
@@ -84,10 +81,14 @@ a stack's pickup and for edits.
     it) in a new `music.tie`, or, on a note in a `tie`, takes that `tie` away. A tie joins only a
     pitch both notes play, so a chord ties just the pitches it shares (music's `heldHz`); notes
     with no pitch in common are not tied, and the score says why.
-- **Playback,** only while stopped, quietly, through `sound`: resting the pointer 250 ms on a
-  note, or P on it, plays it once (at most 0.4 s): its pitches at music's `hz` on its own
-  instrument, or on the drum staff its drums. A bar's number (Enter, Space or a click) replays
-  that bar of that thread at its own timing, booked on the sound clock.
+  - A digit, 2 to 9, on a picked note: puts it and the next notes, that many in all (note
+    blocks in a row with typed values), in a new `music.tuplet`, or, on a note in a `tuplet`,
+    takes it away. The notes count in their shortest common value and fit the time of the largest
+    power of two below that count: three quarters get `1/2`, a quarter and an eighth `1/4`, five
+    sixteenths `1/4`. A count that is a power of two needs no tuplet, and the score says so.
+- **Playback,** only while stopped, quietly, through `sound`: pointing 250 ms at a note, or P on
+  it, plays it once (at most 0.4 s), its pitches at music's `hz` on its own instrument, or its
+  drums. A bar's number (Enter, Space or a click) replays that bar at its own timing.
 - **Loop brackets:** logic's loops send `logic.passStarted` as each pass begins and
   `logic.loopEnded` when they finish. Each run of a loop (its passes from 1 on) gets a thin
   bracket above the thread's staves, marked "×4", with a light divider where each later pass
@@ -126,9 +127,9 @@ The parts, each in its own file:
 - `slot-edits.ts`: reads a slot before an edit and builds the edit step that sets it;
 - one edit each: `pitch-step.ts` and `edit-pitch.ts` (a pitch by written steps),
   `note-value-snap.ts` and `edit-length.ts` (a note's value), `edit-drum.ts` (a drum's line),
-  `edit-move.ts` (a move's numbers), `add-note.ts` (a note from the piano roll), `edit-tie.ts`;
-- `block-links.ts`, `new-block-id.ts`, `played-note.ts`: wrapping blocks in a holder or taking
-  it away as one edit step, a new block's id, and the note a head belongs to;
+  `edit-move.ts` (a move's numbers), `add-note.ts` (a note from the piano roll), `edit-tie.ts`,
+  `edit-tuplet.ts` and `tuplet-value.ts` (ties and tuplets), through `holder-edits.ts` and
+  `block-links.ts` (a holder block put round notes or taken away), `new-block-id.ts`, `played-note.ts`;
 - `tools/`: the window's view; `tools/note-edits.ts` turns a drag or a key into an edit.
 
 ## Needs

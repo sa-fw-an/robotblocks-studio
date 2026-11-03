@@ -1,9 +1,8 @@
 import type { BlockId, PluginApi, Project } from '@rbs/plugin-api';
-import { holderOf, rowOf, startLinkStep, unwrapHolder, wrapRow } from './block-links';
+import { holderOf } from './block-links';
+import { addHolder, takeHolderAway } from './holder-edits';
 import type { LiveNote } from './live-score';
-import { newBlockId } from './new-block-id';
 import { findPlayedNote } from './played-note';
-import { markChanged } from './score-keeper';
 import type { ScoreKeeper } from './score-keeper';
 
 const TIE_BLOCK = 'music.tie';
@@ -19,17 +18,6 @@ function sharesPitch(first: LiveNote, second: LiveNote): boolean {
   return first.pitches.some((pitch) => second.pitches.some((other) => isSamePitch(pitch, other)));
 }
 
-// The notes inside show dashed until the next Play, like any note the score changed.
-function untie(api: PluginApi, keeper: ScoreKeeper, project: Project, tie: BlockId): string {
-  const inside = rowOf(project, project.blocks[tie]?.inside?.do);
-  const step = startLinkStep(project);
-  unwrapHolder(step, tie);
-  const label = 'live-score.steps.untie';
-  api.program.apply({ label, source: 'tool', changes: step.changes, focus: inside.slice(0, 1) });
-  for (const block of inside) markChanged(keeper, block);
-  return api.text.find('edit.untied');
-}
-
 // Why two notes can't be tied from the score, as the words to show; undefined when they can.
 function whyNotTie(project: Project, note: LiveNote, next: LiveNote | undefined) {
   if (next === undefined) return 'edit.noNextNote';
@@ -42,19 +30,15 @@ export function toggleTie(api: PluginApi, keeper: ScoreKeeper, noteBlock: BlockI
   const project = api.program.read();
   const holder = holderOf(project, noteBlock);
   if (holder !== undefined && project.blocks[holder]?.name === TIE_BLOCK) {
-    return untie(api, keeper, project, holder);
+    takeHolderAway(api, keeper, project, { id: holder, label: 'live-score.steps.untie' });
+    return api.text.find('edit.untied');
   }
   const played = findPlayedNote(keeper.score, noteBlock, at);
   if (played === undefined) return api.text.find('edit.onlyInBlocks');
   const [next] = played.after;
   const why = whyNotTie(project, played.note, next);
   if (why !== undefined || next === undefined) return api.text.find(why ?? 'edit.noNextNote');
-  const step = startLinkStep(project);
-  const tie = { id: newBlockId(project, []), block: { name: TIE_BLOCK } };
-  wrapRow(step, { first: noteBlock, last: next.block }, tie);
-  const label = 'live-score.steps.tie';
-  api.program.apply({ label, source: 'tool', changes: step.changes, focus: [tie.id] });
-  markChanged(keeper, noteBlock);
-  markChanged(keeper, next.block);
+  const tie = { block: { name: TIE_BLOCK }, label: 'live-score.steps.tie' };
+  addHolder(api, keeper, { first: noteBlock, last: next.block }, tie);
   return api.text.find('edit.tied');
 }
