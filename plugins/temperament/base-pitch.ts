@@ -1,6 +1,7 @@
 import { isPlainObject } from '@rbs/plugin-api';
 import type { ProjectSlotValue } from '@rbs/plugin-api';
 import type { MusicPitchesService } from '../music/services';
+import { wrapSemitone } from './temperament-steps';
 
 /** A temperament's base pitch, in the form music saves a pitch, like `{ name: 'C', octave: 4 }`. */
 export type BasePitch = { name: string; octave: number };
@@ -17,11 +18,12 @@ export function readBasePitch(
 ): BasePitch {
   const pitch: Record<string, unknown> = isPlainObject(value) ? value : {};
   if (typeof pitch.name !== 'string' || typeof pitch.octave !== 'number') return DEFAULT_BASE;
-  const semitones = pitches.semitonesOf({ name: pitch.name, octave: 0 });
+  // Counted from C0, so a name past the octave line, like Cb 4 (B 3), moves to the octave it sounds in.
+  const semitones = pitches.semitonesOf({ name: pitch.name, octave: pitch.octave });
   if (semitones === undefined) return DEFAULT_BASE;
   return {
-    name: BASE_NAMES[(semitones + SEMITONES_PER_OCTAVE) % SEMITONES_PER_OCTAVE] ?? 'C',
-    octave: pitch.octave,
+    name: BASE_NAMES[wrapSemitone(semitones)] ?? 'C',
+    octave: Math.floor(semitones / SEMITONES_PER_OCTAVE),
   };
 }
 
