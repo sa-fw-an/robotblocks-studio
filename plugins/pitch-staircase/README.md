@@ -27,12 +27,16 @@ gives one stair. Without one there is a single stair at sol 3.
   from blocks stay.
 - **Save as action** writes a `stair` action (`stair1`, `stair2`… when taken) holding a block
   per stair, highest first, in one edit step: a `music.pitch` when the stair is a pitch of the
-  scale, else a `music.hertz` with two decimals. Inside an action these play as 1/4 notes.
+  scale, else a `music.hertz` with two decimals. Inside an action these play as 1/4 notes. A pitch
+  is written in letters spelled for the project's key setting, through music's `music.key`
+  service: B♭ in F major, not A♯. A letter sounds the same with movable do on or off, so the
+  action plays the stairs as heard. The action can play anywhere, so the key setting is the only
+  key the tool can know.
 
 ## Needs
 
 - `tools`: the Tools palette and the `tools` service, to read the setup and write blocks.
-- `music`: the blocks it reads and writes, and the project's tempo.
+- `music`: the blocks it reads and writes, the project's tempo, and `music.key` to spell pitches.
 - `sound`: plays the stairs.
 - `logic`: the action it writes.
 
