@@ -70,6 +70,19 @@ test.describe('on a phone, a block from the palette', () => {
 });
 
 test.describe('on a phone, a block in the workspace', () => {
+  test('moves where the finger takes it', async ({ page }) => {
+    await dragOutStart(page);
+    const from = await bodyOf(startBlock(page));
+
+    await fingerDrag(page, from, { x: from.x - 100, y: from.y + 200 });
+
+    const moved = await bodyOf(startBlock(page));
+    expect({ x: Math.round(moved.x - from.x), y: Math.round(moved.y - from.y) }).toEqual({
+      x: -100,
+      y: 200,
+    });
+  });
+
   test('a block dragged onto the trash button is deleted', async ({ page }) => {
     await dragOutStart(page);
     const trash = await middleOf(page.getByRole('button', { name: 'Trash' }));
