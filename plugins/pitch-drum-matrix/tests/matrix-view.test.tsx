@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
+import { PITCHES } from './pitches-stand-in';
 import { showMatrix } from './show-matrix';
 
 afterEach(() => {
@@ -32,7 +33,7 @@ test('pressing a cell marks it, plays the pitch, then the drum, and marks unsave
   expect(
     screen.getByRole('button', { name: 'mi 4, snare drum' }).getAttribute('aria-pressed'),
   ).toBe('true');
-  expect(record.played).toHaveLength(1);
+  expect(record.played.map((note) => note.hz)).toEqual([PITCHES.hertzOfSemitones(52)]);
   expect(record.hits.map((hit) => hit.instrument)).toEqual(['drums.snare']);
   expect(record.unsavedWork).toEqual([true]);
 });
