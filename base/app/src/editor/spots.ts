@@ -6,7 +6,7 @@ import type { BlockForm } from './block-form';
 import { isSlotHidden, readBlockForm } from './block-form';
 import { formOf, listMovingIds, movingLast, movingTop } from './moving-blocks';
 import type { BlockRegistry, MovingBlocks } from './moving-blocks';
-import { findPlaces, listChain, slotItems } from './project-places';
+import { findPlaces, listChain, slotItems, sortStacks } from './project-places';
 import type { Places } from './project-places';
 import { slotWants, valueFits } from './value-fit';
 
@@ -140,12 +140,6 @@ function readMovingForm(
   };
 }
 
-function inReadingOrder(project: Project): BlockId[] {
-  return project.stacks
-    .toSorted((first, second) => first.y - second.y || first.x - second.x)
-    .map((stack) => stack.top);
-}
-
 /** Every valid spot for the moving blocks, in reading order, ending with a new stack at `newStackAt` (08 §6.2, §13.3). */
 export function findSpots(
   project: Project,
@@ -161,6 +155,7 @@ export function findSpots(
     moving: listMovingIds(project, moving),
     ...readMovingForm(project, registry, places, moving),
   };
-  const spots = inReadingOrder(project).flatMap((top) => spotsInStack(search, top));
+  const tops = sortStacks(project.stacks).map((stack) => stack.top);
+  const spots = tops.flatMap((top) => spotsInStack(search, top));
   return [...spots, { kind: 'newStack', x: newStackAt.x, y: newStackAt.y }];
 }

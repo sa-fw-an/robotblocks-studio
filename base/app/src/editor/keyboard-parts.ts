@@ -75,9 +75,7 @@ function openBlockMenu(editor: BlockEditor, block: BlockId): void {
 
 function makeEditorActions(editor: BlockEditor): EditorActions {
   return {
-    runStack: (top) => {
-      editor.runStack(top);
-    },
+    runStack: editor.runStack,
     // The same delete as the block menu's: just this block, into the trash (08 §8, §9).
     deleteBlock: (block) => {
       deleteBlocks(editor, block, true);

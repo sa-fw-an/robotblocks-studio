@@ -50,17 +50,20 @@ function PictureOfBlocks(props: { editor: BlockEditor; picture: TrashPicture }) 
   );
 }
 
+// "2 minutes ago", "3 hours ago" or "2 days ago", in the window's language.
+function sayMinutesAgo(minutes: number): string {
+  const format = new Intl.RelativeTimeFormat(document.documentElement.lang || undefined);
+  if (minutes < MINUTES_PER_HOUR) return format.format(-minutes, 'minute');
+  const hours = Math.floor(minutes / MINUTES_PER_HOUR);
+  if (minutes < MINUTES_PER_DAY) return format.format(-hours, 'hour');
+  return format.format(-Math.floor(minutes / MINUTES_PER_DAY), 'day');
+}
+
 // "deleted 2 minutes ago", in the window's language.
 function deletedWords(editor: BlockEditor, deletedAt: number): string {
   const minutes = Math.floor((Date.now() - deletedAt) / MINUTE_MS);
   if (minutes < 1) return editor.findText('editor.deletedJustNow');
-  const format = new Intl.RelativeTimeFormat(document.documentElement.lang || undefined);
-  let when = format.format(-Math.floor(minutes / MINUTES_PER_DAY), 'day');
-  if (minutes < MINUTES_PER_HOUR) when = format.format(-minutes, 'minute');
-  else if (minutes < MINUTES_PER_DAY) {
-    when = format.format(-Math.floor(minutes / MINUTES_PER_HOUR), 'hour');
-  }
-  return fillWords(editor.findText('editor.deletedWhen'), { when });
+  return fillWords(editor.findText('editor.deletedWhen'), { when: sayMinutesAgo(minutes) });
 }
 
 function countWords(editor: BlockEditor, count: number): string {

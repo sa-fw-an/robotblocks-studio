@@ -1,5 +1,5 @@
 import { isList } from '@rbs/plugin-api';
-import type { BlockId, Project, ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
+import type { BlockId, Project, ProjectBlock, ProjectSlotValue, Stack } from '@rbs/plugin-api';
 import { pluggedBlockId } from '@rbs/program';
 import type { Spot } from '../spots';
 
@@ -48,6 +48,11 @@ export function listChain(
   const chain: BlockId[] = [];
   for (let id = first; id !== undefined; id = blocks[id]?.next) chain.push(id);
   return chain;
+}
+
+/** Stacks top to bottom, then left to right: reading order, which Ctrl ↓ and tidy up follow (08 §7, §13.3). */
+export function sortStacks<Placed extends Stack>(stacks: readonly Placed[]): Placed[] {
+  return stacks.toSorted((first, second) => first.y - second.y || first.x - second.x);
 }
 
 /** The blocks that hold this one, nearest first: the block above it, or around it, up to the stack top. */

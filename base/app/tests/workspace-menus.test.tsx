@@ -23,14 +23,10 @@ const project = makeToyProject(
   ],
 );
 
-function block(name: string): HTMLElement {
-  return findBlock(name);
-}
-
 test('right-clicking a block opens its menu; Delete removes just that block', async () => {
   const mounted = await mountEditor(project);
 
-  fireEvent.contextMenu(block('step 1'), { clientX: 20, clientY: 20 });
+  fireEvent.contextMenu(findBlock('step 1'), { clientX: 20, clientY: 20 });
   fireEvent.click(
     within(screen.getByRole('menu', { name: 'Block menu' })).getByRole('menuitem', {
       name: 'Delete',
@@ -44,7 +40,7 @@ test('right-clicking a block opens its menu; Delete removes just that block', as
 test('Duplicate copies the block and the blocks below it as one new stack', async () => {
   const mounted = await mountEditor(project);
 
-  fireEvent.contextMenu(block('step 1'), { clientX: 20, clientY: 20 });
+  fireEvent.contextMenu(findBlock('step 1'), { clientX: 20, clientY: 20 });
   fireEvent.click(screen.getByRole('menuitem', { name: 'Duplicate' }));
 
   await waitFor(() => {
@@ -57,7 +53,7 @@ test('a long press opens the block menu, for touch', async () => {
   vi.useFakeTimers();
   await mountEditor(project);
 
-  fireEvent.pointerDown(block('say hi'), {
+  fireEvent.pointerDown(findBlock('say hi'), {
     pointerId: 3,
     pointerType: 'touch',
     button: 0,
@@ -95,7 +91,7 @@ test('a pinch on empty space never opens the workspace menu, however long it las
 
 test('copy and paste in the workspace add a copy with new ids as one edit step', async () => {
   const mounted = await mountEditor(project);
-  fireEvent.contextMenu(block('say hi'), { clientX: 20, clientY: 20 });
+  fireEvent.contextMenu(findBlock('say hi'), { clientX: 20, clientY: 20 });
   fireEvent.click(screen.getByRole('menuitem', { name: 'Copy' }));
   await waitFor(() => {
     expect(mounted.editor.workspace.getState().clipboard).toBeDefined();
@@ -134,7 +130,9 @@ test('a "belongs inside" block shows a warning badge with its message', async ()
   await mountEditor(project);
 
   fireEvent.click(
-    within(block('tag')).getByRole('button', { name: 'This works best inside a repeat block.' }),
+    within(findBlock('tag')).getByRole('button', {
+      name: 'This works best inside a repeat block.',
+    }),
   );
 
   expect(screen.getByRole('dialog', { name: 'Warning' }).textContent).toContain(
@@ -144,7 +142,7 @@ test('a "belongs inside" block shows a warning badge with its message', async ()
 
 test('tapping the warning badge again closes its message', async () => {
   await mountEditor(project);
-  const badge = within(block('tag')).getByRole('button');
+  const badge = within(findBlock('tag')).getByRole('button');
   fireEvent.click(badge);
 
   fireEvent.pointerDown(badge);
@@ -156,16 +154,16 @@ test('tapping the warning badge again closes its message', async () => {
 test('a "belongs inside" warning is read after the block name, and its badge is no extra Tab stop', async () => {
   await mountEditor(project);
 
-  const badge = within(block('tag')).getByRole('button');
+  const badge = within(findBlock('tag')).getByRole('button');
 
-  expect(descriptionOf(block('tag'))).toBe('This works best inside a repeat block.');
+  expect(descriptionOf(findBlock('tag'))).toBe('This works best inside a repeat block.');
   expect(badge.tabIndex).toBe(-1);
 });
 
 test('Help shows the block help from its plugin text', async () => {
   await mountEditor(project);
 
-  fireEvent.contextMenu(block('say hi'), { clientX: 20, clientY: 20 });
+  fireEvent.contextMenu(findBlock('say hi'), { clientX: 20, clientY: 20 });
   fireEvent.click(screen.getByRole('menuitem', { name: 'Help' }));
 
   expect(screen.getByRole('dialog', { name: 'Help' }).textContent).toContain('Says words.');
@@ -173,7 +171,7 @@ test('Help shows the block help from its plugin text', async () => {
 
 test('a press outside the help bubble and the open trash closes them', async () => {
   await mountEditor(project);
-  fireEvent.contextMenu(block('say hi'), { clientX: 20, clientY: 20 });
+  fireEvent.contextMenu(findBlock('say hi'), { clientX: 20, clientY: 20 });
   fireEvent.click(screen.getByRole('menuitem', { name: 'Help' }));
   fireEvent.click(screen.getByRole('button', { name: 'Trash' }));
   expect(screen.getByRole('region', { name: 'Trash' })).toBeTruthy();
@@ -185,7 +183,7 @@ test('a press outside the help bubble and the open trash closes them', async () 
 
 test('a press outside a menu closes it and gives focus back', async () => {
   await mountEditor(project);
-  const sayHi = block('say hi');
+  const sayHi = findBlock('say hi');
   sayHi.focus();
   fireEvent.contextMenu(sayHi, { clientX: 20, clientY: 20 });
   expect(screen.getByRole('menu', { name: 'Block menu' })).toBeTruthy();
@@ -199,7 +197,7 @@ test('a press outside a menu closes it and gives focus back', async () => {
 test('every block menu item shows an icon beside its words', async () => {
   await mountEditor(project);
 
-  fireEvent.contextMenu(block('step 1'), { clientX: 20, clientY: 20 });
+  fireEvent.contextMenu(findBlock('step 1'), { clientX: 20, clientY: 20 });
 
   const items = screen.getAllByRole('menuitem');
   expect(items.length).toBeGreaterThan(3);
