@@ -3,6 +3,7 @@ import type { MusicKeyService } from '../music/services';
 import type { NewBlock, ToolsService } from '../tools/services';
 import type { ImportedPart, ImportedSong } from './services';
 import { songStacks } from './song-stacks';
+import { joinTies } from './tied-notes';
 
 /** One part of the chosen song: what it is, its Start stacks (one for each voice), how many blocks they are, and whether to add it. */
 export type SongPart = {
@@ -12,11 +13,12 @@ export type SongPart = {
   isChosen: boolean;
 };
 
-/** The parts of a song, every one chosen, each with the Start stacks written for it. */
+/** The parts of a song, every one chosen, each with its ties joined and the Start stacks written for it. */
 export function songParts(api: PluginApi, song: ImportedSong): SongPart[] {
   const key = api.services.get<MusicKeyService>('music.key');
-  const stacks = songStacks(song, (semitones, songKey) => key.spellPitch(semitones, songKey));
-  return song.parts.flatMap((part, index) => {
+  const joined = joinTies(song);
+  const stacks = songStacks(joined, (semitones, songKey) => key.spellPitch(semitones, songKey));
+  return joined.parts.flatMap((part, index) => {
     const written = stacks[index];
     return written === undefined ? [] : [{ part, ...written, isChosen: true }];
   });

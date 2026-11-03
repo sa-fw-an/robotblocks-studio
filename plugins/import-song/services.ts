@@ -13,6 +13,8 @@ export type ImportedNote = {
   pitch?: SongPitch;
   // In a drum part: the kit sound, as a drum slot saves it, like `snare`.
   drum?: string;
+  // The file ties it into the next note of its key, which starts as it ends. Import Music joins the two.
+  isTiedToNext?: boolean;
 };
 
 /** One part of an imported song: it becomes one Start stack. */
@@ -53,6 +55,19 @@ export type SongReader = {
   announce(key: string): void;
 };
 
+/** Where a bar (a measure) sits in a file's repeats, so a reader can play its bars in order. */
+export type BarRepeat = {
+  // A forward repeat sign at the bar's start.
+  startsRepeat: boolean;
+  // How many times in all the repeat that ends at the bar's end plays, like 2, or 0 when none ends there.
+  endsRepeat: number;
+  // The numbers of the ending (volta) the bar is in, like [1] or [1, 2]; empty for a bar in no ending.
+  endings: number[];
+};
+
+/** A written pitch's MIDI key and, when a pitch slot can spell it, its spelling. */
+export type WrittenPitch = { key: number; pitch?: SongPitch };
+
 /** The `import-song` service: the one Import Music window and the one way to write blocks, for every file type. */
 export type ImportSongService = {
   /** Adds a file type to Import Music. Called in the reader plugin's `start`. */
@@ -63,4 +78,10 @@ export type ImportSongService = {
   instrumentOf(program: number): string;
   /** The nearest kit sound for a General MIDI drum key, like `snare` for 38. */
   drumOf(key: number): string;
+  /** The kit sound at a place on a drum staff with a head (`normal`, `x`, `diamond`, `triangle`), by the standard drum key. */
+  drumOnStaff(step: string, octave: number, head: string): string;
+  /** The bars' indexes in played order: each repeat played again, each ending only on its own pass. */
+  playOrder(bars: readonly BarRepeat[]): number[];
+  /** A pitch written as a letter, sharps (above 0) or flats (below 0) and octave, like F♯4, as a key and spelling. */
+  writtenPitch(letter: string, alter: number, octave: number): WrittenPitch | undefined;
 };
