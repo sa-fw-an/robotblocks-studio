@@ -4,6 +4,8 @@ import { afterEach, expect, test } from 'vitest';
 import english from '../text/en.json' with { type: 'json' };
 import { makeFindText } from '../src/index';
 import type { Loudness, SaveState } from '../src/index';
+import { makeNotificationStore } from '../src/notifications/notification-store';
+import { Notifications } from '../src/notifications/Notifications';
 import { SaveStatus } from '../src/storage/index';
 
 const findText = makeFindText({}, english);
@@ -26,13 +28,18 @@ function showSaveStatus() {
   const announcer = {
     announce: (words: string, loudness?: Loudness) => heard.push({ words, loudness }),
   };
+  const notifications = makeNotificationStore(announcer);
+  const download = () => downloads.push('project');
   render(
-    <SaveStatus
-      appStorage={appStorage}
-      findText={findText}
-      announcer={announcer}
-      onDownload={() => downloads.push('project')}
-    />,
+    <>
+      <SaveStatus
+        appStorage={appStorage}
+        findText={findText}
+        notifications={notifications}
+        onDownload={download}
+      />
+      <Notifications store={notifications} findText={findText} />
+    </>,
   );
   function tellState(state: SaveState): void {
     act(() => {
@@ -62,14 +69,26 @@ test('saving and saved are shown, not announced, and add no live region', () => 
   expect(screen.queryByRole('status')).toBeNull();
 });
 
-test('when the browser is out of space a banner offers a download', () => {
+test('when the browser is out of space an error notification offers a download', () => {
   const { tell, downloads } = showSaveStatus();
 
   tell('failed');
   fireEvent.click(screen.getByRole('button', { name: 'Download' }));
 
-  expect(screen.getByText(FULL)).toBeDefined();
+  const notification = screen.getByText(FULL).closest('.rbs-notification');
+  expect(notification?.getAttribute('data-kind')).toBe('error');
+  expect(screen.getByText('Not saved')).toBeDefined();
   expect(downloads).toEqual(['project']);
+});
+
+test('a save that works again takes the out-of-space notification away', () => {
+  const { tell } = showSaveStatus();
+
+  tell('failed');
+  tell('saved');
+
+  expect(screen.queryByText(FULL)).toBeNull();
+  expect(screen.getByText('Saved')).toBeDefined();
 });
 
 test('a failed save is announced out loud once, until a save works again', () => {

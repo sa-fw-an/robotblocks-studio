@@ -61,6 +61,7 @@ export type { Incoming, IncomingChanges, IncomingSlot, IncomingWay } from './inc
 export type { IconName } from './icons';
 export type { PluginMemory } from './memory';
 export type { MessagesApi, SentMessage } from './messages';
+export type { NotificationKind, NotifyOptions } from './notifications';
 export type { PaletteDefinition } from './palettes';
 export type { PickerParts, PickerProps, WheelProps, WheelRing, WheelWedge } from './pickers';
 export type { PieceDefinition, PieceProps, PieceSpace } from './pieces';

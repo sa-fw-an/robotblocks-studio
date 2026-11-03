@@ -1,8 +1,12 @@
 import type { MusicKeyService } from '../music/services';
+import type { NewBlock } from '../tools/services';
 import { changeBlocks, keySteps } from './change-blocks';
 import { countBlocks, partStacks } from './part-blocks';
-import type { ImportedSong, PartStacks } from './services';
+import type { ImportedSong } from './services';
 import { stepsPerWholeNote } from './song-steps';
+
+/** A part's Start stacks, one for each voice, and how many blocks they are, to warn before a big import. */
+export type PartStacks = { stacks: NewBlock[]; blockCount: number };
 
 /** The Start stacks of each part of the song, one for each voice, with their block count, spelling pitches with `spellPitch`. */
 export function songStacks(

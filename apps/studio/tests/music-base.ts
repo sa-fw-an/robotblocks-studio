@@ -51,6 +51,7 @@ export async function runMusicText(projectText: string, extraPlugins: CatalogEnt
     presetSettings: {},
     ...NO_USER_SETTINGS,
     announce: () => undefined,
+    notify: () => undefined,
     assets: NO_ASSETS,
     reportError: (error) => {
       throw error;

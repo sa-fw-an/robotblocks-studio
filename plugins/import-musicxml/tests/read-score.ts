@@ -1,0 +1,78 @@
+import { fractionToText } from '@rbs/plugin-api';
+import type { BarRepeat, ImportedNote, NamedSong, SongsRead } from '../../import-song/services';
+import type { ReaderTools } from '../part-reading';
+import { readMusicXmlSongs } from '../read-musicxml';
+
+const LETTER_STEPS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+/** The bars each file's repeats were handed over as, for the tests of repeat signs. */
+export const handedBars: BarRepeat[][] = [];
+
+// A plugin's tests may not use another plugin's code, so these stand in for import-song's (03 §13):
+// a pitch is named by its letter, signs and octave; drums and programs by their numbers; bars play once each.
+const TOOLS: ReaderTools = {
+  writtenPitch: (letter, alter, octave) => {
+    const signs = alter > 0 ? '#'.repeat(alter) : 'b'.repeat(-alter);
+    const key = 12 + octave * 12 + (LETTER_STEPS[letter] ?? 0) + alter;
+    return { key, pitch: { name: letter + signs, octave } };
+  },
+  drumOnStaff: (step, octave, head) => `${head} head on ${step}${String(octave)}`,
+  drumOf: (key) => `drum key ${String(key)}`,
+  instrumentOf: (program) => `program ${String(program)}`,
+  playOrder: (bars) => {
+    handedBars.push([...bars]);
+    return bars.map((_bar, index) => index);
+  },
+};
+
+/** What the reader makes of a file's bytes. */
+export function readBytes(bytes: Uint8Array): SongsRead {
+  return readMusicXmlSongs(bytes, TOOLS);
+}
+
+/** The one song of a MusicXML file's text. */
+export function readSong(text: string): NamedSong {
+  const read = readBytes(new TextEncoder().encode(text));
+  if ('problem' in read) throw new Error(`The file was not read: ${read.problem}`);
+  const [song] = read.songs;
+  if (song === undefined) throw new Error('The file has no song');
+  return song;
+}
+
+function describe(note: ImportedNote): string {
+  const sound = note.drum ?? `${note.pitch?.name ?? ''}${String(note.pitch?.octave ?? '')}`;
+  const tie = note.isTiedToNext === true ? ' tied' : '';
+  return `${sound} ${fractionToText(note.start)} ${fractionToText(note.length)}${tie}`;
+}
+
+/** Each note of a part, as "pitch start length", in whole notes. */
+export function notesOf(text: string, part = 0): string[] {
+  return (readSong(text).song.parts[part]?.notes ?? []).map(describe);
+}
+
+/** A partwise score with one part, named Piano, of these measures' music. */
+export function onePart(measures: string[], partList = ''): string {
+  const bars = measures.map(
+    (music, index) => `<measure number="${String(index + 1)}">${music}</measure>`,
+  );
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise version="4.0">
+  <part-list><score-part id="P1"><part-name>Piano</part-name>${partList}</score-part></part-list>
+  <part id="P1">${bars.join('')}</part>
+</score-partwise>`;
+}
+
+/** A `<note>` of a pitch like `F#4` (or `R` for a rest), lasting this many divisions, with more elements after. */
+export function note(pitch: string, duration: number, more = ''): string {
+  const sound =
+    pitch === 'R'
+      ? '<rest/>'
+      : `<pitch><step>${pitch[0] ?? 'C'}</step>${alterOf(pitch)}<octave>${pitch.at(-1) ?? '4'}</octave></pitch>`;
+  return `<note>${sound}<duration>${String(duration)}</duration>${more}</note>`;
+}
+
+function alterOf(pitch: string): string {
+  if (pitch.includes('#')) return '<alter>1</alter>';
+  if (pitch.includes('b')) return '<alter>-1</alter>';
+  return '';
+}

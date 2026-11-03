@@ -11,6 +11,8 @@ import type {
 import { connectProgram, makeFindText, makeToolStore, watchInstallOffer } from '../src/index';
 import type { ExampleProject, FindText, PresetActions, ToolStore } from '../src/index';
 import { makeAnnouncer } from '../src/access/announcer';
+import { makeNotificationStore } from '../src/notifications/notification-store';
+import type { NotificationStore } from '../src/notifications/notification-store';
 import { AppWindow } from '../src/window/AppWindow';
 import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
 import { connectRun } from '../src/window/run-source';
@@ -130,36 +132,47 @@ function joinedProgram(late: { program?: Program }): BaseParts['program'] {
   };
 }
 
-// The base parts the sea plugin gets: the Program once it is made, and the window's tool store.
-function makeWindowBase(late: { program?: Program }, toolStore: ToolStore): BaseParts {
+// The base parts the sea plugin gets: the Program once it is made, the window's tool store and its notifications.
+function makeWindowBase(
+  late: { program?: Program },
+  toolStore: ToolStore,
+  notifications: NotificationStore,
+): BaseParts {
   return {
     ...makeBaseStandIns(),
+    findText: makeFindText(ENGLISH, ENGLISH),
     program: joinedProgram(late),
     openTool: toolStore.open,
     showBlock: toolStore.showBlock,
+    notify: notifications.notify,
   };
+}
+
+// The window's one announcer, and the notifications that speak through it.
+function makeVoices() {
+  const announcer = makeAnnouncer();
+  return { announcer, notifications: makeNotificationStore(announcer) };
 }
 
 async function startWindowParts(options: WindowOptions) {
   const late: { program?: Program } = {};
   const toolStore = makeToolStore();
-  const base = makeWindowBase(late, toolStore);
+  const voices = makeVoices();
+  const base = makeWindowBase(late, toolStore, voices.notifications);
   const kernel = await startSea(options.contents ?? SEA_WITH_PIECES, base);
   const program = makeProgram(kernel);
   late.program = program;
   const project = connectProgram(program, kernel.messages);
   const messages = makeFakeMessages();
   const fakeEngine = makeFakeEngine(messages);
-  const { engine } = fakeEngine;
   const run = connectRun({
-    engine,
+    engine: fakeEngine.engine,
     messages,
     readProject: () => program.read(),
     findBlock: (name) => kernel.registry.blocks.get(name),
   });
   const fakeStorage = makeFakeStorage(options.stored);
-  const { storage } = fakeStorage;
-  const userSettings = await loadUserSettings(storage);
+  const userSettings = await loadUserSettings(fakeStorage.storage);
   const projectStorage = startProjectStorage({
     database: makeMemoryDatabase(),
     program,
@@ -178,6 +191,7 @@ async function startWindowParts(options: WindowOptions) {
     fakeEngine,
     fakeStorage,
     toolStore,
+    voices,
   };
 }
 
@@ -214,7 +228,7 @@ function windowProps(
     appVersion: '4.5.6',
     wordsLanguage: options.wordsLanguage ?? 'en',
     languages: { en: 'English' },
-    announcer: makeAnnouncer(),
+    ...parts.voices,
     projectStorage: parts.projectStorage,
     examples: options.examples ?? [],
     openPlugins: () => noted.openedPlugins.push('plugins'),
@@ -257,6 +271,7 @@ export async function showWindow(options: WindowOptions = {}) {
     switchedPresets,
     shownBlocks,
     announcer: props.announcer,
+    notifications: props.notifications,
     toolStore: props.toolStore,
     ...parts.fakeEngine,
     ...parts.fakeStorage,

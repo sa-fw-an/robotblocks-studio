@@ -30,8 +30,9 @@ async function startPage(): Promise<void> {
   const base = await startBase({
     catalog: [...catalog, beepPlugin],
     chosen: ['logic', 'sound', 'music', 'drums', 'beep'],
-    // This test page has no live regions, so what plugins announce goes nowhere.
+    // This test page has no live regions and no notifications, so what plugins say goes nowhere.
     announce: () => undefined,
+    notify: () => undefined,
     assets: NO_ASSETS,
     presetSettings: {},
     ...NO_USER_SETTINGS,

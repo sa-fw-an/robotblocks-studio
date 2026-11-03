@@ -1,0 +1,75 @@
+# import-musicxml plugin
+
+Lets Import Music (the `import-song` plugin's tool) read MusicXML files, the sheet music files
+notation programs like MuseScore write: `.musicxml`, `.xml`, and compressed `.mxl`. In its
+`start` it adds a reader with the `import-song` service's `addReader`. The window and the writing
+of blocks are `import-song`'s.
+
+## Blocks
+
+None. Import Music's tool block is `import-song`'s.
+
+## How the file is read
+
+- **The file** (`score-file.ts`): a `.mxl` file is a zip, opened with fflate; its
+  `META-INF/container.xml` names the score inside (its first rootfile). The text is UTF-8, or
+  UTF-16 when it starts with a byte order mark. The browser's `DOMParser` reads the XML; no file
+  is fetched, so a DOCTYPE's address is never followed.
+- **The score** (`score-parts.ts`): `score-partwise`, and `score-timewise`, whose measures hold a
+  piece of each part, are read the same way. Each `score-part` of the part list is a part, named
+  by its `part-name`. The title is the work title, else the movement title.
+- **Instruments:** a part's first `midi-instrument` gives its General MIDI program (counted from 1
+  in MusicXML), played as our nearest instrument by the `import-song` service's `instrumentOf`.
+  A part with none plays the piano.
+- **Notes** (`note-reading.ts`): each note lasts its `duration` in divisions (`divisions` a quarter
+  note), so tuplets (`time-modification`) are exact. A `<chord/>` note starts with the note before
+  it. `<backup>` goes back and `<forward>` goes on, so several voices of a part, or the two staves
+  of a piano, are read into one part; Import Music gives each voice its own stack where needed.
+  Rests take time; a cue note takes time but plays nothing.
+- **Pitches** keep their spelling, from `step`, `alter` and `octave`. A quarter-tone `alter` plays
+  the nearest key, spelled by the key.
+- **Ties:** `<tie type="start"/>` on a note ties it to the next note of its pitch, so one pitch of
+  a chord can be tied alone. A file that writes only `<tied>` is read the same way.
+- **Transposing instruments:** a `<transpose>` (`diatonic` letters and `chromatic` semitones, and
+  `octave-change`) turns each written pitch into the pitch it sounds, spelled by the interval: a
+  B♭ clarinet's written D4 sounds C4, its F♯4 E4. Its key is read as it sounds too. Without
+  `diatonic`, the letters are the nearest to the semitones.
+- **Tempo, meter and key** (`part-reading.ts`): `<sound tempo>` gives the tempo; a metronome mark
+  (`beat-unit`, its dots, `per-minute`) gives it when there is no `<sound>`. A score with no tempo
+  plays at 120 quarter notes a minute. `<time>` gives the meter (`3+2` beats add up; `senza-misura`
+  is left out). `<key>` gives the key by its `fifths` and `mode` (major, minor, ionian, dorian,
+  phrygian, lydian, mixolydian, aeolian, locrian; any other is major). Every part's changes hold
+  for the whole song; a drum part has no key.
+- **Measures:** in each measure, every part lasts as long as its longest part, so a part with an
+  empty measure keeps in time with the others.
+- **Repeats** (`bar-repeats.ts`): forward and backward `<repeat>` bar lines (with `times`), and
+  endings (`<ending number="1, 2">`, from start to stop or discontinue), from the first part. The
+  `import-song` service's `playOrder` plays the measures in order.
+- **Drums:** a part on MIDI channel 10, with a percussion clef, or with `<unpitched>` notes is a
+  drum part. A note's `<instrument>`, or the part's one instrument, names its General MIDI drum key
+  (`midi-unpitched`), played as our nearest kit sound by `drumOf`. Without one, the drum is read
+  from its place on the staff and its `notehead`, by the standard drum key the sheet music
+  exporters write (`drumOnStaff`): F4 kick, C5 snare, C5 with a cross the clap, G5 with a cross
+  the hi-hat. A place the key doesn't use plays the kick.
+
+## Left out
+
+Grace notes (they take no time in the written rhythm), dynamics, articulations and other marks,
+lyrics, da capo, dal segno, coda and fine jumps, and later program changes.
+
+## Problems it says
+
+Not XML (or broken XML), XML that is not MusicXML, and a broken `.mxl` or one that holds no score.
+
+## Needs
+
+- `import-song`: the reader is added to its window; and its `playOrder`, `writtenPitch`,
+  `instrumentOf`, `drumOf` and `drumOnStaff`.
+
+## Services it gives
+
+None.
+
+## Messages it sends
+
+None.

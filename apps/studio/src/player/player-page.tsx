@@ -34,8 +34,9 @@ function startPlayerBase({ projectText, assetFiles }: PlayerData): Promise<Base>
     ...NO_USER_SETTINGS,
     clock: baseClock,
     timer: makePageTimer(),
-    // The page has no screen-reader announcer, so what plugins announce goes nowhere.
+    // The page has no announcer and no notifications, so what plugins say goes nowhere.
     announce: () => undefined,
+    notify: () => undefined,
     assets: makeEmbeddedAssets(assetFiles),
     reportError: (error) => {
       window.reportError(error);

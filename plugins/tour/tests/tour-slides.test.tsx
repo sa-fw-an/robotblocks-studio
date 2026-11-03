@@ -72,6 +72,8 @@ test('right to left, the left arrow key goes forward', async () => {
 
 test('Escape closes the slides and gives focus back to the tour button', async () => {
   await showTourButton();
+  // A browser focuses a button as it is pressed; happy-dom doesn't, so the test does.
+  startButton().focus();
   fireEvent.click(startButton());
 
   press('Escape');

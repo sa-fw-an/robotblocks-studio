@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import type { Plugin, Rolldown } from 'vite';
+import { withPlayerPolicy } from './page-security.ts';
 
 // Where the play-only page's build puts its one file, for the app's own build to ship (05 §11.4).
 const PLAYER_PAGE_FILE = 'dist/player/player.html';
@@ -50,7 +51,7 @@ export function oneFilePage(): Plugin {
         html = inlineFile(html, fileName, file);
         Reflect.deleteProperty(bundle, fileName);
       }
-      page.source = html;
+      page.source = withPlayerPolicy(html);
     },
   };
 }

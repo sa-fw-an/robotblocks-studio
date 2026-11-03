@@ -6,6 +6,7 @@ import {
   loadUserSettings,
   makeAnnouncer,
   makeEditorState,
+  makeNotificationStore,
   makeEditorView,
   makeOpenReport,
   makeToolStore,
@@ -73,6 +74,8 @@ async function startStorage(
   });
   await storage.openLastProject();
   void keepLoadedFilesOffline();
+  // At start, before any edit, no undo step can still need a file the projects no longer use.
+  void storage.cleanUpUnusedFiles();
   return storage;
 }
 
@@ -102,7 +105,7 @@ function startToolStore(base: Base): ToolStore {
 async function startParts(
   first: PluginSetView,
   opened: Opened,
-  early: Pick<AppParts, 'announcer' | 'installOffer'>,
+  early: Pick<AppParts, 'announcer' | 'notifications' | 'installOffer'>,
 ): Promise<AppParts> {
   const base = first.base;
   const source = connectProgram(base.program, base.kernel.messages);
@@ -136,6 +139,7 @@ async function startParts(
       source,
       messages: base.kernel.messages,
       takeDueHighlights: () => pluginSet.read().base.engine.takeDueHighlights(),
+      viewStates: storage.appStorage,
     }),
   };
 }
@@ -166,8 +170,9 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   const preset = findPreset(choice.presetId ?? DEFAULT_PRESET_ID, readCustomPresets(firstValues));
   // The timer is made before the base and the editor state after it, so a tick finds the state here.
   const started: { parts?: AppParts } = {};
-  // Made before the base, so plugins can speak from their start (09 §13.1).
+  // Made before the base, so plugins can speak and notify from their start (09 §10, §13.1).
   const announcer = makeAnnouncer();
+  const notifications = makeNotificationStore(announcer);
   const base = await startBase({
     catalog,
     chosen: choosePlugins(preset, choice.changes),
@@ -179,6 +184,7 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
       showHiddenTabVisuals(started.parts);
     }),
     announce: announcer.announce,
+    notify: notifications.notify,
     assets: makeAssetStore(database),
     reportError: (error) => {
       window.reportError(error);
@@ -187,7 +193,7 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   const parts = await startParts(
     { base, preset, changes: choice.changes },
     { database, channelName },
-    { announcer, installOffer },
+    { announcer, notifications, installOffer },
   );
   started.parts = parts;
   createRoot(rootElement).render(
