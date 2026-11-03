@@ -1,4 +1,31 @@
 {
-  "title": "Importar canciones",
-  "description": "Convierte una canción leída de un archivo de música en pilas de Empezar con bloques, para las herramientas de importar."
+  "title": "Importar música",
+  "description": "Convierte un archivo de música, como un archivo MIDI, ABC o MusicXML, en bloques que tocan la misma música.",
+  "import-music": {
+    "label": "importar música",
+    "help": "Haz clic para abrir Importar música. Elige un archivo de música: cada una de sus partes se convierte en una pila de Empezar, y todas suenan a la vez."
+  },
+  "chooseFile": "Elegir un archivo de música",
+  "addParts": "Añadir al proyecto",
+  "noFile": "Elige un archivo de música ({types}). Cada parte de la canción se convierte en su propia pila de Empezar, y todas suenan a la vez.",
+  "fileRead": "El archivo está leído. Elige las partes que quieres añadir.",
+  "added": "Las partes se añadieron como pilas de Empezar. Un solo deshacer las quita todas.",
+  "unknownType": "Importar música no puede leer ese tipo de archivo.",
+  "notReadable": "No se pudo leer ese archivo.",
+  "noNotes": "Esa canción no tiene notas.",
+  "manyBlocks": "Las partes elegidas suman {count} bloques, más de {limit}. Un proyecto tan grande puede ir lento, así que quizá quieras añadir menos partes.",
+  "howItReads": "Las notas MIDI se mueven a la semicorchea (1/16) o al tresillo más cercano. Se dejan fuera la fuerza de cada nota, las notas de adorno y otros ornamentos.",
+  "tune": "Melodía",
+  "tuneNumber": "Melodía {number}",
+  "parts": "Partes",
+  "add": "Añadir",
+  "part": "Parte",
+  "instrument": "Instrumento",
+  "notes": "Notas",
+  "blocks": "Bloques",
+  "drums": "Batería",
+  "partNumber": "Parte {number}",
+  "steps": {
+    "import": "Importar un archivo de música"
+  }
 }

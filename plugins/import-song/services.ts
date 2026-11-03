@@ -1,5 +1,4 @@
 import type { Fraction } from '@rbs/plugin-api';
-import type { NewBlock } from '../tools/services';
 
 /** A pitch as the `music.pitch` slot saves it, like `{ name: 'fa#', octave: 4 }`. */
 export type SongPitch = { name: string; octave: number };
@@ -14,6 +13,8 @@ export type ImportedNote = {
   pitch?: SongPitch;
   // In a drum part: the kit sound, as a drum slot saves it, like `snare`.
   drum?: string;
+  // The file ties it into the next note of its key, which starts as it ends. Import Music joins the two.
+  isTiedToNext?: boolean;
 };
 
 /** One part of an imported song: it becomes one Start stack. */
@@ -36,11 +37,51 @@ export type SongChange = { at: Fraction } & (
 /** A song read from any music file, in one shape the same for every file type. */
 export type ImportedSong = { changes: SongChange[]; parts: ImportedPart[] };
 
-/** A part's Start stacks, one for each voice, and how many blocks they are, to warn before a big import. */
-export type PartStacks = { stacks: NewBlock[]; blockCount: number };
+/** One song of a file, with its title ('' when the file gives none). Most files hold one song. */
+export type NamedSong = { title: string; song: ImportedSong };
 
-/** The `import-song` service: turns a song read from a music file into blocks, the same way for every file type. */
+/** The songs of a file, or a text key of the reader's plugin that says what is wrong with the file. */
+export type SongsRead = { songs: NamedSong[] } | { problem: string };
+
+/** A file type Import Music can read, added by the plugin that reads it, like MIDI files by `import-midi`. */
+export type SongReader = {
+  // The file name endings it reads, small letters with the dot, like `.mid`.
+  extensions: string[];
+  /** Reads a file's bytes. The file is the user's own, so a broken file gives a problem, never an error. */
+  read(bytes: Uint8Array): SongsRead;
+  /** The words of one of the reader plugin's text keys, for its problems. */
+  findText(key: string): string;
+  /** Says one of the reader plugin's text keys out loud, for its problems. */
+  announce(key: string): void;
+};
+
+/** Where a bar (a measure) sits in a file's repeats, so a reader can play its bars in order. */
+export type BarRepeat = {
+  // A forward repeat sign at the bar's start.
+  startsRepeat: boolean;
+  // How many times in all the repeat that ends at the bar's end plays, like 2, or 0 when none ends there.
+  endsRepeat: number;
+  // The numbers of the ending (volta) the bar is in, like [1] or [1, 2]; empty for a bar in no ending.
+  endings: number[];
+};
+
+/** A written pitch's MIDI key and, when a pitch slot can spell it, its spelling. */
+export type WrittenPitch = { key: number; pitch?: SongPitch };
+
+/** The `import-song` service: the one Import Music window and the one way to write blocks, for every file type. */
 export type ImportSongService = {
-  /** The Start stacks of each part, in the parts' order: one for each voice of the part, so all play together at Play. */
-  partStacks(song: ImportedSong): PartStacks[];
+  /** Adds a file type to Import Music. Called in the reader plugin's `start`. */
+  addReader(reader: SongReader): void;
+  /** Every file type added so far, for the window. */
+  listReaders(): SongReader[];
+  /** Our nearest instrument for a General MIDI program (0 to 127), like `sound.violin` for 40. */
+  instrumentOf(program: number): string;
+  /** The nearest kit sound for a General MIDI drum key, like `snare` for 38. */
+  drumOf(key: number): string;
+  /** The kit sound at a place on a drum staff with a head (`normal`, `x`, `diamond`, `triangle`), by the standard drum key. */
+  drumOnStaff(step: string, octave: number, head: string): string;
+  /** The bars' indexes in played order: each repeat played again, each ending only on its own pass. */
+  playOrder(bars: readonly BarRepeat[]): number[];
+  /** A pitch written as a letter, sharps (above 0) or flats (below 0) and octave, like F♯4, as a key and spelling. */
+  writtenPitch(letter: string, alter: number, octave: number): WrittenPitch | undefined;
 };

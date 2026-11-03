@@ -1,0 +1,50 @@
+import { makeFraction } from '@rbs/plugin-api';
+import { readNote } from './note-reading';
+import { readMeasureMark } from './part-reading';
+import type { MeasureMusic, PartReading, ReaderTools } from './part-reading';
+import type { ScorePart } from './score-parts';
+import { childText, holds } from './xml-elements';
+
+/** A part's measures as music, in the file's order, and whether it is a drum part. */
+export type PartMusic = { part: ScorePart; isDrums: boolean; measures: MeasureMusic[] };
+
+// MusicXML counts every duration in divisions; a file that never says how many is read as 1 a quarter note.
+const DEFAULT_DIVISIONS = 1;
+const NO_TIME = makeFraction(0, 1);
+
+// A part is drums when it plays on MIDI's drum channel, has a percussion clef, or has unpitched notes.
+function isDrumPart(part: ScorePart): boolean {
+  if (part.info.isDrumChannel) return true;
+  return part.measures.some((measure) => {
+    if (measure === undefined) return false;
+    const signs = [...measure.getElementsByTagName('clef')].map((clef) => childText(clef, 'sign'));
+    return signs.includes('percussion') || holds(measure, 'unpitched');
+  });
+}
+
+function readMeasure(reading: PartReading, measure: Element | undefined): MeasureMusic {
+  reading.music = { notes: [], changes: [], length: NO_TIME };
+  reading.at = NO_TIME;
+  reading.lastStart = NO_TIME;
+  for (const child of measure?.children ?? []) {
+    if (child.tagName === 'note') readNote(reading, child);
+    else readMeasureMark(reading, child);
+  }
+  return reading.music;
+}
+
+/** Reads every measure of a part, carrying its divisions, transposition and key on from measure to measure. */
+export function readPartMusic(part: ScorePart, tools: ReaderTools): PartMusic {
+  const isDrums = isDrumPart(part);
+  const reading: PartReading = {
+    info: part.info,
+    isDrums,
+    tools,
+    divisions: DEFAULT_DIVISIONS,
+    transpose: undefined,
+    at: NO_TIME,
+    lastStart: NO_TIME,
+    music: { notes: [], changes: [], length: NO_TIME },
+  };
+  return { part, isDrums, measures: part.measures.map((measure) => readMeasure(reading, measure)) };
+}
