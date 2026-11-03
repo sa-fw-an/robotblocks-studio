@@ -10,7 +10,7 @@ const STRIP_HEIGHT = SQUARE_SIZE + 2 * SQUARE_GAP;
 
 // The first bar has no bar line: its square starts at the timeline's start.
 function squareLeft(square: StripSquare, index: number): number {
-  return index === 0 ? SQUARE_GAP : barLineX(square.start) + SQUARE_GAP;
+  return index === 0 ? SQUARE_GAP : barLineX(square.start, square.room) + SQUARE_GAP;
 }
 
 function squareSize(left: number, nextLeft: number | undefined): number {

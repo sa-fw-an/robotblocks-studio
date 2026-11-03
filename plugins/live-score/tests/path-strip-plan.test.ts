@@ -18,7 +18,7 @@ function forward(at: number, fromY: number): TurtleMoved {
 test('each bar has a square with the lines drawn before it and its own lines apart', () => {
   const moves = [forward(0.5, 0), forward(2.5, 10), forward(3, 20)];
 
-  const squares = planPathStrip(moves, 1, [{ at: 2, bar: 2 }]);
+  const squares = planPathStrip(moves, 1, [{ at: 2, bar: 2, room: 0 }]);
 
   expect(squares.map(({ bar, lines, newLines }) => [bar, lines.length, newLines.length])).toEqual([
     [1, 0, 1],
@@ -27,7 +27,7 @@ test('each bar has a square with the lines drawn before it and its own lines apa
 });
 
 test('a move at the moment a bar starts belongs to that bar', () => {
-  const squares = planPathStrip([forward(2, 0)], 1, [{ at: 2, bar: 2 }]);
+  const squares = planPathStrip([forward(2, 0)], 1, [{ at: 2, bar: 2, room: 0 }]);
 
   expect(squares[1]?.newLines).toHaveLength(1);
 });

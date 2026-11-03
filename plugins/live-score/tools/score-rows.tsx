@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { HeardScore, ScoreService } from '../../score/services';
 import { barStarts } from '../bars';
+import { changeRoom } from '../change-room';
 import type { BarLine } from '../bars';
 import { heardNotes } from '../heard-notes';
 import { instrumentChanges, instrumentName } from '../instrument-names';
@@ -160,7 +161,12 @@ function writeThread(api: PluginApi, thread: LiveThread): { written: HeardScore;
   const written = score.writeHeard(api.program.read(), heardNotes(thread.notes), thread.pickup);
   const part = written.pitch ?? written.kit ?? written.line;
   const notes = part === undefined ? [] : planWrittenNotes(part);
-  return { written, bars: barStarts(notes.map(({ at, bar }) => ({ start: at, bar }))) };
+  // Every staff of a thread shares its bar lines, so each leaves the room the pitch staff's key needs.
+  const hasKey = part === written.pitch;
+  const barNotes = notes.map((note, index) => {
+    return { start: note.at, bar: note.bar, room: changeRoom(notes, index, hasKey) };
+  });
+  return { written, bars: barStarts(barNotes) };
 }
 
 // The thread's name shows once, on its top staff.
