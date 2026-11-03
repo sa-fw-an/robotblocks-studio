@@ -1,23 +1,13 @@
 import { expect, test } from 'vitest';
 import { LOOK_AHEAD_SECONDS } from '../src/index';
-import type { RunMessage } from '../src/index';
-import { makeLiveEngine, makeProject, makeRunParts, saidWords } from './test-program';
-
-function saidWithTimes(messages: readonly RunMessage[]): [unknown, number | undefined][] {
-  return messages
-    .filter((message) => message.name === 'test.said')
-    .map((message) => [message.data, message.runTime]);
-}
-
-const sayWaitSay = makeProject(
-  {
-    s1: { name: 'test.start', inside: { do: 'a1' } },
-    a1: { name: 'test.say', slots: { words: 'a' }, next: 'a2' },
-    a2: { name: 'test.wait', slots: { seconds: 0.2 }, next: 'a3' },
-    a3: { name: 'test.say', slots: { words: 'b' } },
-  },
-  ['s1'],
-);
+import {
+  makeLiveEngine,
+  makeProject,
+  makeRunParts,
+  saidWithTimes,
+  saidWords,
+  sayWaitSay,
+} from './test-program';
 
 const keyProject = makeProject(
   {
