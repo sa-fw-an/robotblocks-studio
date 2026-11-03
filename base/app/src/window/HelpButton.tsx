@@ -6,10 +6,11 @@ import type { FindText } from '../find-text';
 import { Menu } from '../menu';
 import type { MenuItem } from '../menu';
 import { isRightToLeft } from '../reading-direction';
+import { AboutDialog } from './AboutDialog';
 import { ShortcutsDialog } from './ShortcutsDialog';
 
 // The dialogs the Help menu opens (09 §11).
-type HelpDialog = 'shortcuts' | undefined;
+type HelpDialog = 'shortcuts' | 'about' | undefined;
 
 // The menu hangs from the button's bottom corner on the ending side, so it stays on screen at the toolbar's end.
 function menuPoint(button: HTMLElement): Position {
@@ -26,11 +27,61 @@ function listItems(findText: FindText, open: (dialog: HelpDialog) => void): Menu
         open('shortcuts');
       },
     },
+    {
+      words: findText('window.help.about'),
+      icon: 'book',
+      act: () => {
+        open('about');
+      },
+    },
   ];
 }
 
-/** The toolbar's Help button and the Help menu it opens: Keyboard shortcuts (09 §3.2, §7, §11). */
-export function HelpButton({ findText }: { findText: FindText }): ReactNode {
+type HelpButtonProps = {
+  findText: FindText;
+  // Shown in About.
+  appVersion: string;
+};
+
+function OpenDialog(props: HelpButtonProps & { dialog: HelpDialog; close: () => void }) {
+  const { findText, close } = props;
+  if (props.dialog === 'shortcuts') return <ShortcutsDialog findText={findText} close={close} />;
+  if (props.dialog === 'about') {
+    return <AboutDialog findText={findText} appVersion={props.appVersion} close={close} />;
+  }
+  return null;
+}
+
+type MenuButtonProps = {
+  label: string;
+  isOpen: boolean;
+  setButton: (button: HTMLButtonElement | null) => void;
+  toggle: (button: HTMLButtonElement) => void;
+};
+
+// An icon button, like Settings, that says it opens a menu and whether the menu is open.
+function MenuButton({ label, isOpen, setButton, toggle }: MenuButtonProps) {
+  return (
+    <button
+      ref={setButton}
+      type="button"
+      className="rbs-icon-button"
+      aria-label={label}
+      data-tip={label}
+      aria-haspopup="menu"
+      aria-expanded={isOpen}
+      onClick={(event) => {
+        toggle(event.currentTarget);
+      }}
+    >
+      <Icon name="help" />
+    </button>
+  );
+}
+
+/** The toolbar's Help button and the Help menu it opens: Keyboard shortcuts and About (09 §3.2, §7, §11). */
+export function HelpButton(props: HelpButtonProps): ReactNode {
+  const { findText } = props;
   const [button, setButton] = useState<HTMLButtonElement | null>(null);
   const [menuAt, setMenuAt] = useState<Position>();
   const [dialog, setDialog] = useState<HelpDialog>();
@@ -42,20 +93,14 @@ export function HelpButton({ findText }: { findText: FindText }): ReactNode {
   }
   return (
     <>
-      <button
-        ref={setButton}
-        type="button"
-        className="rbs-icon-button"
-        aria-label={label}
-        data-tip={label}
-        aria-haspopup="menu"
-        aria-expanded={menuAt !== undefined}
-        onClick={(event) => {
-          setMenuAt(menuAt === undefined ? menuPoint(event.currentTarget) : undefined);
+      <MenuButton
+        label={label}
+        isOpen={menuAt !== undefined}
+        setButton={setButton}
+        toggle={(pressed) => {
+          setMenuAt(menuAt === undefined ? menuPoint(pressed) : undefined);
         }}
-      >
-        <Icon name="help" />
-      </button>
+      />
       {menuAt !== undefined && (
         <Menu
           label={label}
@@ -67,7 +112,7 @@ export function HelpButton({ findText }: { findText: FindText }): ReactNode {
           }}
         />
       )}
-      {dialog === 'shortcuts' && <ShortcutsDialog findText={findText} close={closeDialog} />}
+      <OpenDialog {...props} dialog={dialog} close={closeDialog} />
     </>
   );
 }
