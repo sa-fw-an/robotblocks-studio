@@ -23,12 +23,13 @@ re 4, and the kick drum, snare drum and ride bell.
 - **Make blocks** writes, for each marked row, `drums.set-drum` with its drum, holding a 1/4
   `music.note` of its pitch, so the pitch plays as its drum. One edit step: one undo takes it back.
 - Drum names come from this plugin's words (copied from the drums plugin's); pitch names are shown
-  as saved, like `sol 4`. Pitch previews are equal temperament from A4 = 440 Hz.
+  as saved, like `sol 4`. Pitch previews read each name with `music.pitches`, in equal
+  temperament from A4 = 440 Hz, as every tool previews.
 
 ## Needs
 
 - `tools`: the Tools palette and the `tools` service, to read the setup and write blocks.
-- `music`: the pitch and note blocks.
+- `music`: the pitch and note blocks, and `music.pitches` to read pitch names.
 - `drums`: the drum blocks, and the kit sounds as `drums.<id>` instruments.
 - `sound`: plays the previews.
 
