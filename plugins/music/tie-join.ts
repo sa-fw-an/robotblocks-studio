@@ -24,7 +24,7 @@ function joinDrums(first: PlannedNote, second: PlannedNote): PlannedNote['drums'
   return [...first.drums, ...second.drums.filter(({ drum }) => isNew(drum))];
 }
 
-// The first note is held back, and the pair plays the pair when the second comes, so the joined note sounds like the second, with both notes' drums.
+// The joined note starts with the first note but sounds like the second, with both notes' drums.
 function join(first: PlannedNote, second: PlannedNote): PlannedNote {
   return {
     ...second,
