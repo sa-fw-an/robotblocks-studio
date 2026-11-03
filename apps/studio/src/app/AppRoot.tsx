@@ -4,6 +4,7 @@ import {
   AccessProvider,
   AppWindow,
   BASE_ENGLISH,
+  BlockHelpList,
   HiddenProblemNotice,
   LiveRegions,
   PaletteBar,
@@ -249,6 +250,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       }}
       palettes={<PaletteBar editor={editor} userSettings={parts.userSettings} />}
       workspace={<Workspace editor={editor} />}
+      blockHelp={<BlockHelpList editor={editor} />}
       isDragging={props.isDragging}
       toolStore={parts.toolStore}
       blocksPicture={() => drawEditorBlocks(editor, parts.source.read())}

@@ -142,7 +142,18 @@
     "seed": "البذرة {seed}",
     "pieceFailed": "توقف هذا الجزء عن العمل",
     "openSettings": "الإعدادات",
-    "help": { "open": "مساعدة", "shortcuts": "اختصارات لوحة المفاتيح", "about": "حول" },
+    "help": {
+      "open": "مساعدة",
+      "blockHelp": "مساعدة الكتل",
+      "shortcuts": "اختصارات لوحة المفاتيح",
+      "about": "حول"
+    },
+    "blockHelp": {
+      "title": "مساعدة الكتل",
+      "close": "إغلاق مساعدة الكتل",
+      "search": "ابحث عن كتلة",
+      "noMatches": "لا توجد كتل تطابق بحثك."
+    },
     "about": {
       "title": "حول RobotBlocks Studio",
       "close": "إغلاق حول",

@@ -142,7 +142,18 @@
     "seed": "Semilla {seed}",
     "pieceFailed": "Esta parte dejó de funcionar",
     "openSettings": "Ajustes",
-    "help": { "open": "Ayuda", "shortcuts": "Atajos de teclado", "about": "Acerca de" },
+    "help": {
+      "open": "Ayuda",
+      "blockHelp": "Ayuda de bloques",
+      "shortcuts": "Atajos de teclado",
+      "about": "Acerca de"
+    },
+    "blockHelp": {
+      "title": "Ayuda de bloques",
+      "close": "Cerrar Ayuda de bloques",
+      "search": "Buscar un bloque",
+      "noMatches": "Ningún bloque coincide con tu búsqueda."
+    },
     "about": {
       "title": "Acerca de RobotBlocks Studio",
       "close": "Cerrar Acerca de",

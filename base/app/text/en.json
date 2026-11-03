@@ -144,7 +144,18 @@
     "seed": "Seed {seed}",
     "pieceFailed": "This part stopped working",
     "openSettings": "Settings",
-    "help": { "open": "Help", "shortcuts": "Keyboard shortcuts", "about": "About" },
+    "help": {
+      "open": "Help",
+      "blockHelp": "Block help",
+      "shortcuts": "Keyboard shortcuts",
+      "about": "About"
+    },
+    "blockHelp": {
+      "title": "Block help",
+      "close": "Close Block help",
+      "search": "Find a block",
+      "noMatches": "No blocks match your search."
+    },
     "about": {
       "title": "About RobotBlocks Studio",
       "close": "Close About",

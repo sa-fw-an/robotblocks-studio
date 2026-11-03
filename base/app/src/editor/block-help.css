@@ -1,0 +1,49 @@
+/* Block help: each block's picture beside its name and help words, one row per block (09 §11.1).
+   Colours come only from the theme's CSS variables (09 §8). */
+.rbs-block-help-section h3 {
+  margin: 1rem 0 0.25rem;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-block-help-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rbs-block-help-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+  padding-block: 0.75rem;
+  border-block-end: 1px solid color-mix(in srgb, var(--ui-border) 60%, transparent);
+}
+
+.rbs-block-help-entry:last-child {
+  border-block-end: none;
+}
+
+.rbs-block-help-picture {
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Right to left the picture is mirrored, as the palette row is; the words on the blocks are flipped back (editor.css). */
+[dir='rtl'] .rbs-block-help-picture {
+  transform: scaleX(-1);
+}
+
+.rbs-block-help-words {
+  display: flex;
+  flex: 1 1 14rem;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.rbs-block-help-words span {
+  color: var(--ui-muted);
+}
