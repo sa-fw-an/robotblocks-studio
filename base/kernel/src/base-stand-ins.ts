@@ -11,6 +11,7 @@ export function makeBaseStandIns(): BaseParts {
     changeUserSetting: notJoinedYet,
     findText: notJoinedYet,
     announce: notJoinedYet,
+    notify: notJoinedYet,
     openTool: notJoinedYet,
     showBlock: notJoinedYet,
     assets: { store: notJoinedYet, read: notJoinedYet },

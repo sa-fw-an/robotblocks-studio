@@ -143,6 +143,10 @@
     "pieceFailed": "Esta parte dejó de funcionar",
     "openSettings": "Ajustes",
     "more": "Más",
+    "notifications": {
+      "close": "Cerrar",
+      "count": "×{count}"
+    },
     "help": {
       "open": "Ayuda",
       "blockHelp": "Ayuda de bloques",

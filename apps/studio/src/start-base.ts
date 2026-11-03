@@ -37,6 +37,8 @@ type BaseSetup = PluginChoice & {
   timer: WakeUpTimer;
   // The app's one screen-reader announcer, which plugins speak through (09 §13.1).
   announce: BaseParts['announce'];
+  // The window's notifications, which plugins send with `api.notify` (09 §10).
+  notify: BaseParts['notify'];
   // Where the pictures and sounds users add are kept (05 §3.4).
   assets: BaseParts['assets'];
   reportError: (error: Error) => void;
@@ -107,6 +109,7 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
     // Until the App hands over its words, a key stands in for its words, as when a word is missing (09 §9.2).
     findText: (fullKey) => late.findText?.(fullKey) ?? fullKey,
     announce: setup.announce,
+    notify: setup.notify,
     assets: setup.assets,
     openTool: (fullName, options) => {
       joined(late.openTool)(fullName, options);

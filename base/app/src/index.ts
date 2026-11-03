@@ -10,6 +10,8 @@ export { AccessProvider } from './access/access-provider';
 export type { AccessParts } from './access/access-state';
 export { makeAnnouncer } from './access/announcer';
 export type { Announcer, Loudness } from './access/announcer';
+export { makeNotificationStore } from './notifications/notification-store';
+export type { NotificationStore } from './notifications/notification-store';
 export type { LookUp } from './access/block-words';
 export type { EditorActions, EditRules, Moving } from './access/edit-rules';
 export { LiveRegions } from './access/live-regions';
