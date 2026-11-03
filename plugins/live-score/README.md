@@ -39,21 +39,20 @@ a stack's pickup and for edits.
   curves on the right line (positive angle) or left. Set heading is a big head with `heading`
   inside, set x/y two stacked heads. Moves at one moment are grace moves just before it, in the
   order they ran. Each move is a button with its block's id; its tooltip says what it did.
-- **Turtle poses:** a tiny turtle under each move faces `to.heading` (0 up, clockwise, as on
-  the stage), like a dance score's figures; a grace move's is small.
+- **Turtle poses:** a tiny turtle under each move faces `to.heading`, like a dance score's figures.
 - **Floor plan and path strip:** the turtle clef's name cell shows the whole path so far. A row
   above the clef has one square per bar: the drawing up to that bar's end, its own lines in the
   accent, each fitting its drawing (`from`, `to`); pen-up moves are faint and dotted.
 - **Keyboard and screen readers:** the score is one Tab stop. Left and Right go note to note in
   time, Up and Down to the nearest note on the staff above or below. Each note reads out what and
   where it is, like "C 4, quarter note, bar 2, turtle 1". Picked shows in accent.
-- **Click to find:** a click on a note, drum or move (or Enter) shows its block (`showBlock`).
+- **Click to find:** a click or tap on a note, drum or move (or Enter) shows its block.
 - **Editing:** the score changes the blocks, never a copy, one edit step per change (source
   `tool`), so Undo works. A polite status line under it says what changed, or why it couldn't.
   Only a value typed into a slot changes; a plugged one says "This comes from other blocks.
-  Change it in the blocks." Space picks a note for the keys below, Escape drops it. A changed
-  note shows dashed until the next Play. Starting to change a note whose block played more than
-  once (inside `repeat 4`, say) says "Changes all 4 places this block plays".
+  Change it in the blocks." Space or a tap picks a note for the keys and buttons below; Escape
+  drops it. A changed note shows dashed until the next Play. Changing a note whose block played
+  more than once (inside `repeat 4`, say) says "Changes all 4 places this block plays".
   - Drag a pitch head up or down (or Up and Down on a picked pitch): the `music.pitch` block's
     pitch moves one written step at a time, in the kind of names it already uses (`sol` to `la`,
     `G` to `A`), keeping its accidental; past `ti` it goes to `do` an octave up. In the piano
@@ -77,15 +76,15 @@ a stack's pickup and for edits.
     that spot, or at the end of the thread's stack (from `run.threadStarted`'s `stack`) when
     none did. Only when that note block played exactly once; otherwise the score says why. The
     new note shows at the next Play.
-  - T on a picked note: puts its `music.note` block and the next note's (the block right after
-    it) in a new `music.tie`, or, on a note in a `tie`, takes that `tie` away. A tie joins only a
-    pitch both notes play, so a chord ties just the pitches it shares (music's `heldHz`); notes
-    with no pitch in common are not tied, and the score says why.
-  - A digit, 2 to 9, on a picked note: puts it and the next notes, that many in all (note
-    blocks in a row with typed values), in a new `music.tuplet`, or, on a note in a `tuplet`,
-    takes it away. The notes count in their shortest common value and fit the time of the largest
-    power of two below that count: three quarters get `1/2`, a quarter and an eighth `1/4`, five
-    sixteenths `1/4`. A count that is a power of two needs no tuplet, and the score says so.
+  - T, or Tie in the toolbar (shown while a note is picked, for touch): puts its `music.note`
+    and the next one (the block right after it) in a new `music.tie`, or takes the `tie` it is in
+    away. A tie joins only a pitch both notes play, so a chord ties just the pitches it shares
+    (music's `heldHz`); notes with no pitch in common are not tied, and the score says why.
+  - A digit, 2 to 9, or Tuplet… and a count in the toolbar: puts the note and the next ones,
+    that many in all (note blocks in a row, values typed), in a new `music.tuplet`, or takes the
+    `tuplet` it is in away. The notes count in their shortest common value and fit the time of
+    the largest power of two below that count: three quarters get `1/2`, a quarter and an eighth
+    `1/4`, five sixteenths `1/4`. A power-of-two count needs no tuplet, and the score says so.
 - **Playback,** only while stopped, quietly, through `sound`: pointing 250 ms at a note, or P on
   it, plays it once (at most 0.4 s), its pitches at music's `hz` on its own instrument, or its
   drums. A bar's number (Enter, Space or a click) replays that bar at its own timing.
@@ -129,8 +128,9 @@ The parts, each in its own file:
   `note-value-snap.ts` and `edit-length.ts` (a note's value), `edit-drum.ts` (a drum's line),
   `edit-move.ts` (a move's numbers), `add-note.ts` (a note from the piano roll), `edit-tie.ts`,
   `edit-tuplet.ts` and `tuplet-value.ts` (ties and tuplets), through `holder-edits.ts` and
-  `block-links.ts` (a holder block put round notes or taken away), `new-block-id.ts`, `played-note.ts`;
-- `tools/`: the window's view; `tools/note-edits.ts` turns a drag or a key into an edit.
+  `block-links.ts` (a holder put round notes or taken away), `new-block-id.ts`, `played-note.ts`;
+- `tools/`: the view; `note-edits.ts` turns a drag or key into an edit, `note-actions.tsx`
+  gives the picked note's buttons.
 
 ## Needs
 

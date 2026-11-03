@@ -90,5 +90,12 @@
   "loops": {
     "passes": "×{passes}",
     "label": "Bucle, {passes} pasadas, {thread}"
+  },
+  "actions": {
+    "label": "Nota elegida",
+    "tie": "Ligadura",
+    "tuplet": "Grupo irregular…",
+    "tupletCounts": "Grupo irregular de cuántas notas",
+    "tupletOf": "Grupo irregular de {count} notas"
   }
 }

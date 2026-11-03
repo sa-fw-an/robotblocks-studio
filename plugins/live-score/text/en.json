@@ -90,5 +90,12 @@
   "loops": {
     "passes": "×{passes}",
     "label": "Loop, {passes} passes, {thread}"
+  },
+  "actions": {
+    "label": "Picked note",
+    "tie": "Tie",
+    "tuplet": "Tuplet…",
+    "tupletCounts": "Tuplet of how many notes",
+    "tupletOf": "Tuplet of {count} notes"
   }
 }

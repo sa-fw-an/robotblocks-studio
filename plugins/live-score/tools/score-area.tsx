@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import { timelineWidth, timeX } from '../timeline';
+import type { PickedNote } from './note-actions';
 import { NumberBox } from './number-box';
 import { ScoreRows } from './score-rows';
 import { useChangedMarks } from './use-changed-marks';
@@ -16,6 +17,7 @@ type ScoreAreaProps = {
   isPianoRoll: boolean;
   liveScore: ReturnType<typeof useLiveScore>;
   say: (words: string) => void;
+  onPick: (picked: PickedNote | null) => void;
 };
 
 // The playhead moves on every screen frame without React, through its ref.
@@ -30,11 +32,13 @@ function PlayheadLine({ playhead }: { playhead: Playhead }) {
 }
 
 /** The score itself: every thread's staves and the playhead. It scrolls both ways; time flows left to right in every language, as sheet music is written. */
-export function ScoreArea({ api, playhead, isPianoRoll, liveScore, say }: ScoreAreaProps) {
+export function ScoreArea(props: ScoreAreaProps) {
+  const { api, playhead, isPianoRoll, liveScore, say, onPick } = props;
   const { score, changes } = liveScore;
   const contentRef = useRef<HTMLDivElement>(null);
   const numberBox = useNumberBox(api, contentRef, say);
-  const input = useScoreInput(api, playhead.scrollRef, say, numberBox.open);
+  const parts = { scrollRef: playhead.scrollRef, say, openNumbers: numberBox.open, onPick };
+  const input = useScoreInput(api, parts);
   useChangedMarks(playhead.scrollRef, score.changedBlocks);
   const width = timelineWidth(score);
   return (
