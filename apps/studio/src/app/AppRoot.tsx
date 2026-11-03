@@ -33,6 +33,7 @@ import {
 } from '@rbs/app';
 import type {
   Announcer,
+  AppWindowProps,
   BaseSettingValues,
   BlockEditor,
   EditorState,
@@ -148,7 +149,7 @@ function useEditor(
   kernel: KernelSnapshot,
   findText: FindText,
 ): BlockEditor {
-  const { source, storage, run } = parts;
+  const { source, storage } = parts;
   const { base, preset } = set;
   return useMemo(
     () =>
@@ -177,7 +178,7 @@ function useEditor(
         },
         parts.editorState,
       ),
-    [parts, base, kernel, preset, source, storage, run, findText],
+    [parts, base, kernel, preset, source, storage, findText],
   );
 }
 
@@ -235,9 +236,35 @@ type JoinedWindowProps = {
   isDragging: boolean;
 };
 
+type EditorViews = Pick<
+  AppWindowProps,
+  | 'hiddenProblem'
+  | 'showBlock'
+  | 'palettes'
+  | 'workspace'
+  | 'blockHelp'
+  | 'blocksPicture'
+  | 'mergeSpot'
+>;
+
+// The parts of the window that the block editor draws.
+function editorViews(parts: AppParts, editor: BlockEditor): EditorViews {
+  return {
+    hiddenProblem: (showBlocks) => <HiddenProblemNotice editor={editor} showBlocks={showBlocks} />,
+    showBlock: (block) => {
+      showBlock(editor, block);
+    },
+    palettes: <PaletteBar editor={editor} userSettings={parts.userSettings} />,
+    workspace: <Workspace editor={editor} />,
+    blockHelp: (showBlocks) => <BlockHelpList editor={editor} showBlocks={showBlocks} />,
+    blocksPicture: () => drawEditorBlocks(editor, parts.source.read()),
+    mergeSpot: () => findMergeSpot(editor.layoutsFor(parts.source.read())),
+  };
+}
+
 // The window, with the editor, saving and the notices joined in.
 function JoinedWindow(props: JoinedWindowProps): ReactNode {
-  const { parts, set, findText, editor } = props;
+  const { parts, set, findText } = props;
   const presets = useMemo(() => makePresetActions(parts.pluginSet, parts.userSettings), [parts]);
   return (
     <AppWindow
@@ -259,21 +286,11 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       openPlugins={props.openPlugins}
       saveStatus={<SaveStatusUnderTitle parts={parts} findText={findText} />}
       notices={<Notices parts={parts} findText={findText} />}
-      hiddenProblem={(showBlocks) => (
-        <HiddenProblemNotice editor={editor} showBlocks={showBlocks} />
-      )}
-      showBlock={(block) => {
-        showBlock(editor, block);
-      }}
-      palettes={<PaletteBar editor={editor} userSettings={parts.userSettings} />}
-      workspace={<Workspace editor={editor} />}
-      blockHelp={(showBlocks) => <BlockHelpList editor={editor} showBlocks={showBlocks} />}
+      {...editorViews(parts, props.editor)}
       isDragging={props.isDragging}
       toolStore={parts.toolStore}
-      blocksPicture={() => drawEditorBlocks(editor, parts.source.read())}
       playerPage={(project) => makePlayerFile(project, set.base.assets)}
       presets={presets}
-      mergeSpot={() => findMergeSpot(editor.layoutsFor(parts.source.read()))}
       installOffer={parts.installOffer}
     />
   );
