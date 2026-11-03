@@ -135,8 +135,9 @@ async function render(
 }
 
 function record(renders: Renders, booking: Booking): void {
-  if (renders.running === undefined)
+  if (renders.running === undefined) {
     throw new Error(`${booking.name} was recorded outside a render`);
+  }
   renders.running.bookings.push(booking);
 }
 
