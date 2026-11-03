@@ -8,7 +8,7 @@ export const written = {
   log: [] as string[],
   frameLengths: [] as number[],
   tracks: [] as string[],
-  sounds: [] as unknown[],
+  sounds: [] as { timestamp: number }[],
 };
 
 /** The bytes of every finished file. */
