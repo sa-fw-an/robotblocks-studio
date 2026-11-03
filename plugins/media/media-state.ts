@@ -66,12 +66,13 @@ export function forgetFiles(state: MediaState): void {
   state.urls.clear();
 }
 
-// A headless render shows nothing and says nothing. Asked at each use, so a render never changes a live run (07 §13.2).
+// A headless render says nothing, asked at each use so a render never silences a live run (07 §13.2).
+// It still gives pictures: the stage records them, so a picture export shows what Play shows.
 function makeService(api: PluginApi, state: MediaState): MediaService {
   return {
     pictureOf: (file) => {
       const assetId = assetIdOf(file);
-      if (assetId === undefined || api.engine.isRendering()) return { picture: '' };
+      if (assetId === undefined) return { picture: '' };
       const url = state.urls.get(assetId);
       return url === undefined ? undefined : { picture: url };
     },
