@@ -112,14 +112,40 @@ test('the sound plugin plays the render offline, and its sound becomes the AAC t
 
   expect(offlineRenders).toEqual([{ bookings: [LINE, NOTE], seconds: 2.5, sampleRate: 44100 }]);
   expect(written.tracks).toEqual(['video', 'sound']);
-  expect(written.sounds).toEqual([
-    {
-      data: new Float32Array([0.1, 0.2, 0.3, 0.4]),
-      format: 'f32-planar',
-      numberOfChannels: 2,
-      sampleRate: 44100,
-      timestamp: 0,
-    },
+  expect(written.sounds[0]).toMatchObject({
+    format: 'f32-planar',
+    numberOfChannels: 2,
+    sampleRate: 4,
+  });
+});
+
+test('the sound goes in as one-second pieces, left then right, that together hold the whole sound', async () => {
+  const { exportRender } = await startVideo(true);
+
+  await exportRender(renderOf([NOTE], 1));
+
+  expect(written.sounds).toMatchObject([
+    { timestamp: 0, data: new Float32Array([1, 2, 3, 4, 11, 12, 13, 14]) },
+    { timestamp: 1, data: new Float32Array([5, 6, 7, 8, 15, 16, 17, 18]) },
+    { timestamp: 2, data: new Float32Array([9, 10, 19, 20]) },
+  ]);
+});
+
+test('each second of sound goes in just before the frames of that second', async () => {
+  const { exportRender } = await startVideo(true, written.log);
+
+  await exportRender(renderOf([NOTE], 1));
+
+  const soundAndFirstFrames = written.log.filter(
+    (entry) => entry.startsWith('sound') || ['frame 0', 'frame 1', 'frame 2'].includes(entry),
+  );
+  expect(soundAndFirstFrames).toEqual([
+    'sound 0',
+    'frame 0',
+    'sound 1',
+    'frame 1',
+    'sound 2',
+    'frame 2',
   ]);
 });
 
