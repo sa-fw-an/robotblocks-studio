@@ -1,6 +1,7 @@
 import type { BlockCtx } from './ctx';
 import type { PlainValue } from './plain-value';
 import type { SlotDefinitions, SlotValues } from './slots';
+import type { TemplateBlock } from './templates';
 import type { RunResult, SignalRun } from './thread';
 import type { Value, ValueTypeName } from './values';
 
@@ -27,6 +28,9 @@ type BlockBasics<Slots extends SlotDefinitions> = {
   belongsInside?: readonly string[];
   // The block reads key presses, so while a run goes Space reaches the program, not Play or Stop (09 §7.1).
   readsKeys?: true;
+  // A small stack that shows the block in use, in its help, to drag out. Plain data, like a template (04 §3, §11.2).
+  // It may use any plugin's blocks, like `logic.repeat`; it shows only while every block it uses is on and shown.
+  example?: TemplateBlock;
 };
 
 /** A Command block: snaps above and below other blocks. A block that does nothing has no run (04 §3). */
