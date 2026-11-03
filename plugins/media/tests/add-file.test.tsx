@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
-import { AddFileButton, addFile } from '../add-file-button';
+import { AddFileInput, addFile } from '../add-file';
 import contents from '../main';
 import { startMedia } from './start-media';
 
@@ -42,14 +42,19 @@ test('a file the store refuses adds nothing and says why', async () => {
   expect(world.happened.announced).toEqual(['media.add-file.refused']);
 });
 
-test('the toolbar button opens the file picker, and a picked file is added', async () => {
+function addFilePiece() {
+  const piece = contents.pieces?.find((placed) => placed.name === 'add-file');
+  if (piece === undefined) throw new Error('The media plugin has no add-file piece');
+  return piece;
+}
+
+test('a file picked in the view’s input is added to the project', async () => {
   const world = await startMedia();
-  render(<AddFileButton api={world.api} />);
+  render(<AddFileInput api={world.api} />);
   const input = screen.getByLabelText<HTMLInputElement>('media.add-file.label', {
     selector: 'input',
   });
 
-  expect(screen.getByRole('button', { name: 'media.add-file.label' })).toBeDefined();
   expect(input.accept).toBe('image/*,audio/*,.json,.txt');
   fireEvent.change(input, { target: { files: [pngFile()] } });
 
@@ -58,36 +63,31 @@ test('the toolbar button opens the file picker, and a picked file is added', asy
   });
 });
 
-test('the toolbar button is an icon with a tip, so its long words never crowd the toolbar', async () => {
-  const world = await startMedia();
-  render(<AddFileButton api={world.api} />);
-  const button = screen.getByRole('button', { name: 'media.add-file.label' });
+test('the piece gives its label, the add-picture icon and an act, so the base draws its toolbar button', () => {
+  const piece = addFilePiece();
 
-  expect(button.className).toBe('rbs-icon-button');
-  expect(button.dataset.tip).toBe('media.add-file.label');
-  expect(button.textContent).toBe('');
+  expect(piece.label).toBe('media.add-file.label');
+  expect(piece.icon).toBe('addImage');
+  expect(piece.act).toBeDefined();
 });
 
-test("the toolbar button draws the window's own add-picture icon", async () => {
+test('the view draws no toolbar button of its own', async () => {
   const world = await startMedia();
-  render(<AddFileButton api={world.api} />);
-  const button = screen.getByRole('button', { name: 'media.add-file.label' });
+  render(<AddFileInput api={world.api} />);
 
-  expect(button.querySelector('svg')?.classList.contains('rbs-icon-addImage')).toBe(true);
+  expect(screen.queryByRole('button')).toBeNull();
 });
 
-test('the piece’s act opens the same file picker as its button, so it works from More', async () => {
+test('the piece’s act opens the view’s file picker, from the toolbar button or from More', async () => {
   const world = await startMedia();
-  render(<AddFileButton api={world.api} />);
+  render(<AddFileInput api={world.api} />);
   const input = screen.getByLabelText<HTMLInputElement>('media.add-file.label', {
     selector: 'input',
   });
   const opened: string[] = [];
   input.addEventListener('click', () => opened.push('picker'));
-  const piece = contents.pieces?.find((placed) => placed.name === 'add-file');
 
-  piece?.act?.(world.api);
-  fireEvent.click(screen.getByRole('button', { name: 'media.add-file.label' }));
+  addFilePiece().act?.(world.api);
 
-  expect(opened).toEqual(['picker', 'picker']);
+  expect(opened).toEqual(['picker']);
 });

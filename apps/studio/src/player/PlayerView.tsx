@@ -24,6 +24,7 @@ function StagePieces({ base }: { base: Base }): ReactNode {
   const pieces = [...base.kernel.registry.pieces].filter(([, piece]) => piece.space === 'stage');
   return pieces.map(([fullName, piece]) => {
     const View = piece.view;
+    if (View === undefined) return null;
     const plugin = fullName.slice(0, fullName.indexOf('.'));
     return <View key={fullName} api={base.kernel.apiFor(plugin)} />;
   });

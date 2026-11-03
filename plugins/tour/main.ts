@@ -1,6 +1,6 @@
 import { definePlugin } from '@rbs/plugin-api';
 import { openAfterWelcome, openAtStartSetting } from './open-at-start';
-import { TourButton } from './tour-button';
+import { TourView } from './tour-view';
 import { openTour, startTourState } from './tour-state';
 
 // Just before the base's Settings button (900), so the two sit together at the end of the toolbar (09 §3.2).
@@ -14,7 +14,7 @@ export default definePlugin({
       order: TOUR_BUTTON_ORDER,
       label: 'tour.start',
       icon: 'compass',
-      view: TourButton,
+      view: TourView,
       act: openTour,
     },
   ],
