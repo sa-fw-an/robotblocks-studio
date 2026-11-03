@@ -4,7 +4,8 @@ import type { BlockId, Project, ProjectSlotValue, Stack, UpgradeStep } from '@rb
 const OLD_TUPLET_NOTES = 3;
 const OLD_TUPLET_IN_TIME_OF = 2;
 const OLD_SLOTS = ['notes', 'in-time-of'];
-// not final: how far right of its old stack a moved-out block lands, and the room between two of them
+// How far right of its old stack a moved-out block lands, and the room between two of them.
+// It is released, so it stays 300: an upgrade step must turn an old file the same way every time.
 const MOVED_BLOCK_GAP = 300;
 
 function numberOr(value: ProjectSlotValue | undefined, fallback: number): number {
