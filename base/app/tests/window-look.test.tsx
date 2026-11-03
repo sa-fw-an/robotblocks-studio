@@ -37,7 +37,7 @@ test('the chosen theme is written to the page as CSS variables, and a change sho
   expect(pageVariable('--block-text')).not.toBe('');
 });
 
-test("the browser's own scrollbars and form controls follow the theme: dark in Dark and High contrast", async () => {
+test("the browser's own scrollbars and form controls follow the theme, and its own dark mode never recolours Light", async () => {
   matchOnly([]);
   const { userSettings } = await showWindow();
   const inLight = document.documentElement.style.colorScheme;
@@ -47,7 +47,7 @@ test("the browser's own scrollbars and form controls follow the theme: dark in D
   await act(() => userSettings.change('app.theme', 'high-contrast'));
 
   expect([inLight, inDark, document.documentElement.style.colorScheme]).toEqual([
-    'light',
+    'light only',
     'dark',
     'dark',
   ]);
