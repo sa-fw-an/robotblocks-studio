@@ -1,5 +1,6 @@
 import type { Kernel } from '@rbs/kernel';
 import type { ReactNode } from 'react';
+import { IconButton, pluginIcon } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import { PieceBoundary } from './PieceBoundary';
 import type { PlacedPiece } from './piece-order';
@@ -7,18 +8,25 @@ import type { PlacedPiece } from './piece-order';
 /** What every window part that shows plugin pieces needs. */
 export type PieceParts = { kernel: Pick<Kernel, 'apiFor'>; findText: FindText };
 
-/** One plugin piece. Its view gets its own plugin's `api` and nothing else (09 §3.1). */
-export function PieceView({
-  placed,
-  parts,
-}: {
-  placed: PlacedPiece;
-  parts: PieceParts;
-}): ReactNode {
-  const View = placed.piece.view;
+type PieceViewProps = { placed: PlacedPiece; parts: PieceParts; isMoved?: boolean };
+
+/** One plugin piece. Its view gets its own plugin's `api` and nothing else (09 §3.1). A piece with `act` gets
+    its toolbar button from the base, unless the button moved into More; its view stays either way. */
+export function PieceView({ placed, parts, isMoved = false }: PieceViewProps): ReactNode {
+  const { act, icon, label, view: View } = placed.piece;
+  const api = parts.kernel.apiFor(placed.plugin);
   return (
     <PieceBoundary failedLabel={parts.findText('window.pieceFailed')}>
-      <View api={parts.kernel.apiFor(placed.plugin)} />
+      {act !== undefined && !isMoved && (
+        <IconButton
+          icon={pluginIcon(icon)}
+          label={parts.findText(label)}
+          onClick={() => {
+            act(api);
+          }}
+        />
+      )}
+      {View !== undefined && <View api={api} />}
     </PieceBoundary>
   );
 }
@@ -46,7 +54,7 @@ export function SharedSpaceItems({
     ...pieces.map((placed) => ({
       order: placed.piece.order,
       key: placed.fullName,
-      view: <PieceView placed={placed} parts={parts} />,
+      view: <PieceView placed={placed} parts={parts} isMoved={moved.includes(placed.fullName)} />,
     })),
   ];
   // Sorting keeps the order of equal items, so the base's items stay ahead of a piece with their number.

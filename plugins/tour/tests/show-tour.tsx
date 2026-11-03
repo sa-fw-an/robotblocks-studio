@@ -1,11 +1,12 @@
 import { act, render, screen } from '@testing-library/react';
 import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import { isPlainObject } from '@rbs/plugin-api';
-import type { PlainValue } from '@rbs/plugin-api';
+import { IconButton, isPlainObject } from '@rbs/plugin-api';
+import type { PieceProps, PlainValue } from '@rbs/plugin-api';
 import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
-import { TourButton } from '../tour-button';
+import { openTour } from '../tour-state';
+import { TourView } from '../tour-view';
 
 /** A box on the page that happy-dom says a target has, since it draws nothing. */
 export type TestBox = { x: number; y: number; width: number; height: number };
@@ -30,6 +31,22 @@ export function addTarget(name: string, box: TestBox, isHidden = false): void {
   document.body.append(element);
 }
 
+/** The tour piece as the window draws it: the base's button from the piece's label and icon, calling its act, then its view. */
+export function TourPiece({ api }: PieceProps) {
+  return (
+    <>
+      <IconButton
+        icon="compass"
+        label={api.text.find('start')}
+        onClick={() => {
+          openTour(api);
+        }}
+      />
+      <TourView api={api} />
+    </>
+  );
+}
+
 /** Starts the tour plugin with user settings kept in `userValues`, and shows its toolbar button. */
 export async function showTourButton(userValues: Record<string, PlainValue> = {}) {
   const kernel = await startPlugins({
@@ -47,7 +64,7 @@ export async function showTourButton(userValues: Record<string, PlainValue> = {}
       throw error;
     },
   });
-  render(<TourButton api={kernel.apiFor(info.name)} />);
+  render(<TourPiece api={kernel.apiFor(info.name)} />);
   return kernel;
 }
 

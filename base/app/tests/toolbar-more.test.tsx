@@ -47,42 +47,39 @@ afterEach(() => {
   pressed.length = 0;
 });
 
-function buttonPiece(
-  name: string,
-  space: PieceSpace,
-  order: number,
-  icon?: string,
-): PieceDefinition {
-  // The button and the More item both call `act`; it notes the words its own plugin's api finds.
-  const press = (api: PluginApi) => pressed.push(`${name}: ${api.text.find(name)}`);
+// A piece with `act`: the base draws its button; its view draws only a mark, to show the view stays on the page.
+function actPiece(name: string, space: PieceSpace, order: number, icon?: string): PieceDefinition {
   return {
     name,
     space,
     order,
     label: `sea.${name}`,
     icon,
-    act: press,
-    view: ({ api }) => (
-      <button type="button" onClick={() => press(api)}>
-        {name}
-      </button>
-    ),
+    // The button and the More item both call `act`; it notes the words its own plugin's api finds.
+    act: (api: PluginApi) => pressed.push(`${name}: ${api.text.find(name)}`),
+    view: () => <span data-view={name} />,
   };
 }
 
-// A piece with no `act` has no way to be pressed from More, so it never moves.
+// A piece with no `act` draws its own button, and has no way to be pressed from More, so it never moves.
 function pieceWithoutAct(name: string, order: number): PieceDefinition {
-  return { ...buttonPiece(name, 'toolbar.end', order), act: undefined };
+  return {
+    name,
+    space: 'toolbar.end',
+    order,
+    label: `sea.${name}`,
+    view: () => <button type="button">{name}</button>,
+  };
 }
 
 // The base's title, undo and redo, Help and Settings take 200 px; with the tray and crab, 350 px never move.
 const contents = {
   ...SEA_WITH_PIECES,
   pieces: [
-    buttonPiece('boat', 'toolbar.start', 400, 'compass'),
-    buttonPiece('net', 'toolbar.end', 500),
+    actPiece('boat', 'toolbar.start', 400, 'compass'),
+    actPiece('net', 'toolbar.end', 500),
     pieceWithoutAct('crab', 600),
-    buttonPiece('harbour', 'toolbar.end', 700, 'book'),
+    actPiece('harbour', 'toolbar.end', 700, 'book'),
   ],
 };
 
@@ -91,9 +88,10 @@ async function showToolbar(room: number): Promise<void> {
   await showWindow({ contents });
 }
 
-// A moved piece's button stays on the page, hidden by the toolbar CSS, which happy-dom doesn't load.
+// A moved piece has no toolbar button, so its item is marked moved and holds only its view.
 function isMoved(name: string): boolean {
-  return screen.getByRole('button', { name }).closest('[data-moved]') !== null;
+  const item = document.querySelector(`[data-rbs-target="sea.${name}"]`);
+  return item?.hasAttribute('data-moved') ?? false;
 }
 
 function openMore(): HTMLElement {
@@ -108,6 +106,17 @@ test('when every piece fits there is no More button', async () => {
   expect(isMoved('harbour')).toBe(false);
 });
 
+test('the base draws a piece’s toolbar button from its label and icon, and the button calls its act', async () => {
+  await showToolbar(500);
+  const boat = screen.getByRole('button', { name: 'Boat' });
+
+  fireEvent.click(boat);
+
+  expect(boat.className).toBe('rbs-icon-button');
+  expect(boat.querySelector('.rbs-icon-compass')).not.toBeNull();
+  expect(pressed).toEqual(['boat: Boat']);
+});
+
 test('pieces that don’t fit move into More, the highest order first', async () => {
   // All shown takes 500 px; without harbour and with More, 494 px.
   await showToolbar(499);
@@ -116,6 +125,13 @@ test('pieces that don’t fit move into More, the highest order first', async ()
   expect(items.map((item) => item.textContent)).toEqual(['Harbour']);
   expect(isMoved('harbour')).toBe(true);
   expect(isMoved('net')).toBe(false);
+});
+
+test('a moved piece’s button is not drawn, but its view stays on the page', async () => {
+  await showToolbar(499);
+
+  expect(screen.queryByRole('button', { name: 'Harbour' })).toBeNull();
+  expect(document.querySelector('[data-view="harbour"]')).not.toBeNull();
 });
 
 test('a moved piece shows its label and icon in More, or the plugin icon when it names none', async () => {
@@ -142,6 +158,7 @@ test('a piece with no act stays in the toolbar even when it doesn’t fit', asyn
   const items = within(openMore()).getAllByRole('menuitem');
   expect(items.map((item) => item.textContent)).not.toContain('Crab');
   expect(isMoved('crab')).toBe(false);
+  expect(screen.getByRole('button', { name: 'crab' })).toBeDefined();
 });
 
 test('the base’s own buttons never move into More', async () => {

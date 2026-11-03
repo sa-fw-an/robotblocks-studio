@@ -33,14 +33,9 @@
   }
 }
 
-/* A piece moved into More stays on the page, so a tour or a file picker it opened stays open; only its own
-   top-level buttons are hidden. More calls the piece's `act` instead (09 §3.2). */
+/* A piece moved into More has no button here, only what its view opens, so it takes no room in the row (09 §3.2). */
 .rbs-space-item[data-moved] {
   display: contents;
-}
-
-.rbs-space-item[data-moved] > button {
-  display: none;
 }
 
 .rbs-title {

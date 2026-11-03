@@ -69,6 +69,8 @@ test('Take a tour in the More menu opens the tour, as its own button does', asyn
   await page.setViewportSize(NARROW);
   await openApp(page);
   await pickPreset(page, 'Studio');
+  // A moved piece's button is not drawn at all; its More item calls the same act.
+  await expect(toolbar(page).getByRole('button', { name: 'Take a tour' })).toHaveCount(0);
 
   await toolbar(page).getByRole('button', { name: 'More' }).click();
   await page
