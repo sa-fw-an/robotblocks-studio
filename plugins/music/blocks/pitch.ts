@@ -42,7 +42,7 @@ export default defineBlock({
       do: [
         { name: 'music.pitch', slots: { pitch: { name: 'do', octave: 4 } } },
         { name: 'music.pitch', slots: { pitch: { name: 'mi', octave: 4 } } },
-        { name: 'music.pitch', slots: { pitch: { name: 'sol', octave: 4 } } },
+        { name: 'music.pitch' },
       ],
     },
   },
