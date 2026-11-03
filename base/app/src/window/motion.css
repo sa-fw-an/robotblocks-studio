@@ -29,7 +29,7 @@
   }
 
   /* A menu or a picker grows in slightly from what opened it: the menu's point, the picker's slot.
-     Its transform-origin is set where it is placed (menus.tsx, picker-panel.tsx). */
+     Its transform-origin is set where it is placed (menu.tsx, picker-panel.tsx). */
   .rbs-menu,
   .rbs-picker-panel:not(.is-sheet) {
     animation: rbs-appear var(--rbs-motion-normal) var(--rbs-ease-out) both;
