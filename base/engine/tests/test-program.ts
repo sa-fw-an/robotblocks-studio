@@ -87,6 +87,24 @@ export function makeLiveEngine(parts: RunParts): LiveTest {
   return { engine, clock, messages };
 }
 
+// What each test.said message said, with the run time it was said at.
+export function saidWithTimes(messages: readonly RunMessage[]): [unknown, number | undefined][] {
+  return messages
+    .filter((message) => message.name === 'test.said')
+    .map((message) => [message.data, message.runTime]);
+}
+
 export function saidWords(messages: readonly RunMessage[]): unknown[] {
   return messages.filter((message) => message.name === 'test.said').map((message) => message.data);
 }
+
+// One thread: say "a", wait 0.2 s, say "b".
+export const sayWaitSay = makeProject(
+  {
+    s1: { name: 'test.start', inside: { do: 'a1' } },
+    a1: { name: 'test.say', slots: { words: 'a' }, next: 'a2' },
+    a2: { name: 'test.wait', slots: { seconds: 0.2 }, next: 'a3' },
+    a3: { name: 'test.say', slots: { words: 'b' } },
+  },
+  ['s1'],
+);

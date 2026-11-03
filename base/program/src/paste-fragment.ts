@@ -65,12 +65,12 @@ function remapValue(value: ProjectSlotValue, ids: IdMaps): ProjectSlotValue {
 function remapBlock(block: ProjectBlock, ids: IdMaps): ProjectBlock {
   const copy = structuredClone(block);
   if (copy.next !== undefined) copy.next = ids.blocks.get(copy.next) ?? copy.next;
-  for (const [mouth, child] of Object.entries(copy.inside ?? {})) {
-    if (copy.inside !== undefined) copy.inside[mouth] = ids.blocks.get(child) ?? child;
+  const inside = copy.inside ?? {};
+  for (const [mouth, child] of Object.entries(inside)) {
+    inside[mouth] = ids.blocks.get(child) ?? child;
   }
-  for (const [slot, value] of Object.entries(copy.slots ?? {})) {
-    if (copy.slots !== undefined) copy.slots[slot] = remapValue(value, ids);
-  }
+  const slots = copy.slots ?? {};
+  for (const [slot, value] of Object.entries(slots)) slots[slot] = remapValue(value, ids);
   return copy;
 }
 

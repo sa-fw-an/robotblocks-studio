@@ -87,12 +87,7 @@ test('opening a project sends program.opened with the open report and clears und
 
 test('a project can be built, changed, saved and reopened with no browser window', () => {
   const { setup } = makeSetup();
-  const empty = makeEmptyProject({
-    id: 'p_1',
-    title: 'New',
-    now: '2026-10-01T09:00:00Z',
-    appVersion: '0.1.0',
-  });
+  const empty = makeEmptyProject(EMPTY_DETAILS);
   const program = createProgram(setup, empty);
   program.apply({
     label: 'Add block',

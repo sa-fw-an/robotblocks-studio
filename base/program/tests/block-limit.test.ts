@@ -1,21 +1,7 @@
 import { expect, test } from 'vitest';
 import type { Project, ProjectBlock, Stack } from '@rbs/plugin-api';
 import { copyBlocks, createProgram, pasteFragment, ProjectFileError } from '../src/index';
-import type { PasteSetup } from '../src/index';
-import { makeProject, makeSetup, makeSmallProgram } from './test-setup';
-
-function pasteSetup(): PasteSetup {
-  let count = 0;
-  return {
-    label: 'Paste',
-    at: { x: 0, y: 0 },
-    makeId: () => {
-      count += 1;
-      return `n${String(count)}`;
-    },
-    storedAssetHashes: new Set(),
-  };
-}
+import { makePasteSetup, makeProject, makeSetup, makeSmallProgram } from './test-setup';
 
 // A project of `count` loose print blocks, each a stack of its own.
 function projectWithBlocks(count: number): Project {
@@ -48,7 +34,9 @@ test('a paste that would take the project over 50,000 blocks is refused', () => 
   const { setup } = makeSetup();
   const target = projectWithBlocks(49_998);
 
-  const problem = problemOf(() => pasteFragment(threeBlockFragment(), target, setup, pasteSetup()));
+  const problem = problemOf(() =>
+    pasteFragment(threeBlockFragment(), target, setup, makePasteSetup()),
+  );
 
   expect(problem).toBe('tooManyBlocks');
 });
@@ -57,7 +45,7 @@ test('a paste that brings the project to exactly 50,000 blocks is allowed', () =
   const { setup } = makeSetup();
   const target = projectWithBlocks(49_997);
 
-  const paste = pasteFragment(threeBlockFragment(), target, setup, pasteSetup());
+  const paste = pasteFragment(threeBlockFragment(), target, setup, makePasteSetup());
 
   expect(paste?.step.changes.filter((change) => change.kind === 'addBlock')).toHaveLength(3);
 });
@@ -68,7 +56,7 @@ test('a merge over the block limit is refused and changes nothing', () => {
   const before = program.read();
   const other = JSON.stringify(makeSmallProgram().program.read());
 
-  const problem = problemOf(() => program.merge(other, pasteSetup()));
+  const problem = problemOf(() => program.merge(other, makePasteSetup()));
 
   expect(problem).toBe('tooManyBlocks');
   expect(program.read()).toBe(before);
