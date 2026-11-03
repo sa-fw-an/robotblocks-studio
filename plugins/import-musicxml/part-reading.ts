@@ -1,0 +1,126 @@
+import { addFractions, fractionFromNumber, makeFraction, subtractFractions } from '@rbs/plugin-api';
+import type { Fraction } from '@rbs/plugin-api';
+import type { ImportedNote, ImportSongService, SongChange } from '../import-song/services';
+import { readKey, readTranspose } from './concert-pitch';
+import type { Transpose } from './concert-pitch';
+import type { PartInfo } from './score-parts';
+import { childNamed, childNumber, childrenNamed, childText } from './xml-elements';
+
+/** What the MusicXML reader uses of the `import-song` service. */
+export type ReaderTools = Pick<
+  ImportSongService,
+  'writtenPitch' | 'drumOnStaff' | 'drumOf' | 'instrumentOf' | 'playOrder'
+>;
+
+/** One measure of a part: its notes and changes, timed from the measure's start, and how far its music reaches. */
+export type MeasureMusic = { notes: ImportedNote[]; changes: SongChange[]; length: Fraction };
+
+/** A part while its measures are read: what holds now, and where the measure being read has got to. */
+export type PartReading = {
+  info: PartInfo;
+  isDrums: boolean;
+  tools: ReaderTools;
+  // How many divisions make a quarter note; every duration is counted in them.
+  divisions: number;
+  transpose: Transpose | undefined;
+  at: Fraction;
+  // Where the last note started, so a `<chord/>` note starts with it.
+  lastStart: Fraction;
+  music: MeasureMusic;
+};
+
+const QUARTERS_PER_WHOLE = 4;
+const NO_TIME = makeFraction(0, 1);
+// A meter's numbers past 64 are a broken file, not music.
+const LARGEST_METER_NUMBER = 64;
+// How many quarter notes each `<beat-unit>` of a metronome mark is.
+const BEAT_UNIT_QUARTERS: Record<string, number> = {
+  breve: 8,
+  whole: 4,
+  half: 2,
+  quarter: 1,
+  eighth: 1 / 2,
+  '16th': 1 / 4,
+  '32nd': 1 / 8,
+};
+
+function isLater(first: Fraction, second: Fraction): boolean {
+  return first.top * second.bottom > second.top * first.bottom;
+}
+
+/** A duration counted in divisions, as whole notes. A duration that isn't a whole number of divisions
+ * is the nearest fraction. */
+export function wholeNotes(reading: PartReading, duration: number | undefined): Fraction {
+  if (duration === undefined || duration <= 0) return NO_TIME;
+  const perWhole = QUARTERS_PER_WHOLE * reading.divisions;
+  if (Number.isInteger(duration) && Number.isInteger(perWhole)) {
+    return makeFraction(duration, perWhole);
+  }
+  return fractionFromNumber(duration / perWhole);
+}
+
+/** Moves to a place in the measure, which reaches at least that far. */
+export function moveTo(reading: PartReading, at: Fraction): void {
+  reading.at = at;
+  if (isLater(at, reading.music.length)) reading.music.length = at;
+}
+
+function readMeter(time: Element): { beats: number; beatValue: Fraction } | undefined {
+  if (childNamed(time, 'senza-misura') !== undefined) return undefined;
+  const beats = childText(time, 'beats')
+    .split('+')
+    .reduce((sum, part) => sum + Number(part), 0);
+  const beatType = childNumber(time, 'beat-type') ?? 0;
+  const isMeter = [beats, beatType].every(
+    (value) => Number.isInteger(value) && value >= 1 && value <= LARGEST_METER_NUMBER,
+  );
+  return isMeter ? { beats, beatValue: makeFraction(1, beatType) } : undefined;
+}
+
+// The transposition comes first, so a transposing part's key is read as it sounds. A drum part has no key.
+function readAttributes(reading: PartReading, attributes: Element): void {
+  const divisions = childNumber(attributes, 'divisions');
+  if (divisions !== undefined && divisions > 0) reading.divisions = divisions;
+  const transpose = childNamed(attributes, 'transpose');
+  if (transpose !== undefined) reading.transpose = readTranspose(transpose);
+  const keyElement = childNamed(attributes, 'key');
+  const key = keyElement === undefined ? undefined : readKey(keyElement, reading.transpose);
+  const { changes } = reading.music;
+  if (key !== undefined && !reading.isDrums) changes.push({ at: reading.at, kind: 'key', key });
+  const time = childNamed(attributes, 'time');
+  const meter = time === undefined ? undefined : readMeter(time);
+  if (meter !== undefined) changes.push({ at: reading.at, kind: 'meter', ...meter });
+}
+
+function metronomeTempo(direction: Element): number | undefined {
+  const metronome = direction.getElementsByTagName('metronome')[0];
+  if (metronome === undefined) return undefined;
+  const units = childrenNamed(metronome, 'beat-unit');
+  const quarters = BEAT_UNIT_QUARTERS[units[0]?.textContent.trim() ?? ''];
+  const perMinute = childNumber(metronome, 'per-minute');
+  if (units.length !== 1 || quarters === undefined || perMinute === undefined) return undefined;
+  const dots = childrenNamed(metronome, 'beat-unit-dot').length;
+  return perMinute * quarters * (2 - 1 / 2 ** dots);
+}
+
+// A `<sound tempo>` says the tempo to play; a metronome mark alone is read when there is none.
+function readTempo(reading: PartReading, element: Element): void {
+  const sound = element.tagName === 'sound' ? element : childNamed(element, 'sound');
+  const soundTempo = Number(sound?.getAttribute('tempo') ?? '');
+  const tempo =
+    soundTempo > 0 ? soundTempo : element.tagName === 'direction' ? metronomeTempo(element) : 0;
+  if (tempo === undefined || !(tempo > 0)) return;
+  reading.music.changes.push({ at: reading.at, kind: 'tempo', quartersPerMinute: tempo });
+}
+
+/** Reads what a measure's attributes, directions, backups and forwards say: all but its notes. */
+export function readMeasureMark(reading: PartReading, child: Element): void {
+  const duration = wholeNotes(reading, childNumber(child, 'duration'));
+  if (child.tagName === 'backup') {
+    const back = subtractFractions(reading.at, duration);
+    moveTo(reading, back.top < 0 ? NO_TIME : back);
+  }
+  if (child.tagName === 'forward') moveTo(reading, addFractions(reading.at, duration));
+  if (child.tagName === 'attributes') readAttributes(reading, child);
+  if (child.tagName === 'direction' || child.tagName === 'sound') readTempo(reading, child);
+}

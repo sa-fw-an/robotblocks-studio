@@ -30,6 +30,8 @@
     "lego-scanner",
     "import-song",
     "import-midi",
+    "import-abc",
+    "import-musicxml",
     "sampler",
     "export-png",
     "export-video",

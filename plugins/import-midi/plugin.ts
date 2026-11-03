@@ -7,5 +7,5 @@ export default {
   title: 'import-midi.title',
   description: 'import-midi.description',
   icon: 'upload',
-  needs: ['tools', 'import-song', 'music', 'drums', 'sound', 'logic'],
+  needs: ['import-song'],
 } satisfies PluginInfo;

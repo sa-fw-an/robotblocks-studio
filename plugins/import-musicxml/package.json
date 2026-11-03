@@ -1,0 +1,17 @@
+{
+  "name": "@rbs/plugin-import-musicxml",
+  "license": "AGPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rbs/plugin-api": "workspace:*",
+    "fflate": "^0.8.3"
+  },
+  "devDependencies": {
+    "@rbs/kernel": "workspace:*",
+    "happy-dom": "^21.0.4"
+  }
+}
