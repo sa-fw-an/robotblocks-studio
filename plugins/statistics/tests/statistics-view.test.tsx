@@ -18,8 +18,15 @@ import { StatisticsView } from '../tools/statistics-view';
 
 afterEach(cleanup);
 
+// The other plugins' words, as their own text files give them: only the titles these tests show.
+const OTHER_PLUGINS = {
+  music: { title: 'Music' },
+  logic: { title: 'Logic' },
+  turtle: { title: 'Turtle' },
+};
+
 function findEnglish(fullKey: string): string {
-  let found: PlainValue = { statistics: english };
+  let found: PlainValue = { statistics: english, ...OTHER_PLUGINS };
   for (const part of fullKey.split('.')) {
     if (!isPlainObject(found)) return fullKey;
     found = found[part] ?? fullKey;
