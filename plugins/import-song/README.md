@@ -17,16 +17,25 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 
 ## How a song becomes blocks
 
-- **One Start stack for each part**, so all parts play together at Play. The stack is named after
-  the part when it has a name.
+- **One Start stack for each voice of each part**, so all play together at Play. Most parts have
+  one voice. The first voice's stack is named after the part, the next ones "Piano 2", "Piano 3".
+  Every voice starts at the start of the song, with every tempo, meter and key change at its time,
+  so the voices stay together.
 - **The start:** the changes at time 0 come first (`set-tempo`, `set-meter`, `set-key`), then
   `set-instrument` holding the notes. A drum part has no instrument and no key.
 - **Notes:** the part is cut wherever any note starts or ends. Each piece is one `music.note` with a
   `music.pitch` for each note sounding all through it, low to high, or a `music.rest` when none
   does. So notes that start together become a chord, and gaps become rests.
 - **Held notes:** when a long note goes on across a cut, the pieces it goes across sit in one
-  `music.tie`, so it is held, not struck again. A tie holds every pitch two pieces share, so when a
-  key is struck again at the cut, the pieces are not tied, and the long note is struck again too.
+  `music.tie`, so it is held, not struck again.
+- **Voices:** a tie holds every pitch two pieces share, so it can't hold a long note across a cut
+  where another key is struck again, like a bass note held under repeated chords. Sheet music
+  writes such a note in a voice of its own, and so does the writer: the first voice keeps every note
+  it can write with chords, rests and ties. Each note held across a step where a key is struck
+  again, and each note that starts while an earlier note of its key still sounds, moves to the next
+  voice, which is sorted the same way, and so on until no note is left. Taking notes out of a voice
+  never makes a new problem in it, so each voice is right in one pass. A drum part is never split,
+  since a drum is never held.
 - **Note values** are exact: the song's times are counted in the fewest steps that fit them all,
   like 48 steps a whole note when there are 1/16 notes and eighth-note triplets (1/12).
 - **Pitch names:** a pitch the file spells keeps its spelling. Any other is spelled for the key at
@@ -44,9 +53,9 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 
 ## Services it gives
 
-- `import-song` (`ImportSongService` in `services.ts`): `partStacks(song)` gives one Start stack
-  for each part, in the parts' order, with how many blocks each is, so a tool can warn before a
-  big import. The tool adds them with the `tools` service's `addStacksStep`, as one undo.
+- `import-song` (`ImportSongService` in `services.ts`): `partStacks(song)` gives each part's
+  Start stacks, one for each voice, in the parts' order, with how many blocks they are, so a tool
+  can warn before a big import. The tool adds them with the `tools` service's `addStacksStep`, as one undo.
 
 ## Messages it sends
 

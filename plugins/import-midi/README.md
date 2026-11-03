@@ -16,7 +16,9 @@ The tool reads nothing from the block's mouth. Settings › Tools… opens it to
 - **Choose a MIDI file** opens the browser's file picker. The file is read at once, and its parts
   are listed in a table: a box to choose each, its name (the track's name, or "Part 2"), its
   instrument (or Drums), and how many notes and blocks it makes. Every part starts chosen.
-- **Add to project** adds the chosen parts as Start stacks, side by side, in one edit step.
+- **Add to project** adds the chosen parts as Start stacks, side by side, in one edit step. A
+  part with a note held while other keys are struck again gets a stack for each voice, like
+  "Piano" and "Piano 2" (see the `import-song` plugin).
 - **Big files:** when the chosen parts make more than 3000 blocks, a warning gives the count, so
   you can choose fewer parts first. Adding is still allowed.
 - **A file that can't be read** is said kindly in the window: not a MIDI file, broken or cut short,

@@ -36,11 +36,11 @@ export type SongChange = { at: Fraction } & (
 /** A song read from any music file, in one shape the same for every file type. */
 export type ImportedSong = { changes: SongChange[]; parts: ImportedPart[] };
 
-/** A part's Start stack, and how many blocks it is, to warn before a big import. */
-export type PartStack = { stack: NewBlock; blockCount: number };
+/** A part's Start stacks, one for each voice, and how many blocks they are, to warn before a big import. */
+export type PartStacks = { stacks: NewBlock[]; blockCount: number };
 
 /** The `import-song` service: turns a song read from a music file into blocks, the same way for every file type. */
 export type ImportSongService = {
-  /** One Start stack for each part, in the parts' order, so all parts play together at Play. */
-  partStacks(song: ImportedSong): PartStack[];
+  /** The Start stacks of each part, in the parts' order: one for each voice of the part, so all play together at Play. */
+  partStacks(song: ImportedSong): PartStacks[];
 };
