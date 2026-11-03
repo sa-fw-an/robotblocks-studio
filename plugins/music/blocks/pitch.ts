@@ -34,6 +34,18 @@ export default defineBlock({
   name: 'pitch',
   palette: 'pitch',
   shape: 'command',
+  // Three pitches in one note play together, as a chord.
+  example: {
+    name: 'music.note',
+    slots: { value: '1/2' },
+    inside: {
+      do: [
+        { name: 'music.pitch', slots: { pitch: { name: 'do', octave: 4 } } },
+        { name: 'music.pitch', slots: { pitch: { name: 'mi', octave: 4 } } },
+        { name: 'music.pitch', slots: { pitch: { name: 'sol', octave: 4 } } },
+      ],
+    },
+  },
   slots: { pitch: PITCH_SLOT },
   belongsInside: ['music.note'],
   *run(ctx, { pitch }) {
