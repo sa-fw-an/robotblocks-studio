@@ -1,18 +1,19 @@
 import './project-actions.css';
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginInfo } from '@rbs/plugin-api';
 import type { Announcer } from '../access/announcer';
 import { ExportList } from '../export/ExportList';
 import type { ExportParts } from '../export/export-project';
 import type { FindText } from '../find-text';
-import { downloadProject, MyProjects } from '../storage/index';
-import type { ProjectStorage } from '../storage/index';
+import { findFilePickers, MyProjects, useFileActions } from '../storage/index';
+import type { FileActions, ProjectStorage } from '../storage/index';
 import { ExamplesList } from './ExamplesList';
 import { OpenPresetForm, SavePresetForm } from './PresetForms';
 import type { PresetActions } from './PresetForms';
 import type { ExampleProject } from './ExamplesList';
 import { ToolsList } from '../tools/ToolsList';
+import type { InstallOffer } from './install-offer';
 import { ShortcutsDialog } from './ShortcutsDialog';
 import { WindowDialog } from './WindowDialog';
 import { Icon, pluginIcon } from '@rbs/plugin-api';
@@ -36,6 +37,8 @@ export type ProjectActionsProps = {
   presets: PresetActions;
   // A merged project's blocks go beside the open project's; the editor knows how big those are.
   mergeSpot: () => Position;
+  // Install app shows only while the browser offers it (10 §9).
+  installOffer: InstallOffer;
 };
 
 // The dialogs the project actions open over Settings.
@@ -83,9 +86,40 @@ function listSettingsActions(props: ProjectActionsProps): ProjectAction[] {
   }));
 }
 
+// Save as… shows only where the browser has file pickers; elsewhere every save is a new download (10 §8).
+function listSaveActions(findText: FindText, save: FileActions['save']): ProjectAction[] {
+  const saveToFile: ProjectAction = {
+    words: findText('window.project.saveToFile'),
+    icon: 'download',
+    act: () => {
+      save('save');
+    },
+  };
+  if (findFilePickers() === undefined) return [saveToFile];
+  const saveAs: ProjectAction = {
+    words: findText('window.project.saveAs'),
+    icon: 'file',
+    act: () => {
+      save('saveAs');
+    },
+  };
+  return [saveToFile, saveAs];
+}
+
+// Shown only while the browser offers to install, so it never shows in Safari or Firefox, or once installed (10 §9).
+function listInstallActions(props: ProjectActionsProps, isOffered: boolean): ProjectAction[] {
+  if (!isOffered) return [];
+  const act = () => void props.installOffer.install();
+  return [{ words: props.findText('window.project.install'), icon: 'home', act }];
+}
+
+// What the list shows now: the save action, and whether the browser offers to install.
+type ListState = { save: FileActions['save']; isInstallOffered: boolean };
+
 function listActions(
   props: ProjectActionsProps,
   openDialog: (dialog: OpenDialog) => void,
+  { save, isInstallOffered }: ListState,
 ): ProjectAction[] {
   const { storage, findText, closeSettings } = props;
   const opens = (dialog: OpenDialog) => () => {
@@ -102,11 +136,7 @@ function listActions(
     },
     { words: findText('window.project.myProjects'), icon: 'folder', act: opens('myProjects') },
     { words: findText('window.project.examples'), icon: 'book', act: opens('examples') },
-    {
-      words: findText('window.project.saveToFile'),
-      icon: 'download',
-      act: () => void downloadProject(storage, findText('storage.untitled')),
-    },
+    ...listSaveActions(findText, save),
     ...listPluginActions(props, openDialog),
     {
       words: findText('window.project.plugins'),
@@ -119,6 +149,7 @@ function listActions(
     { words: findText('window.project.savePreset'), icon: 'bookmark', act: opens('savePreset') },
     { words: findText('window.project.openPreset'), icon: 'upload', act: opens('openPreset') },
     { words: findText('window.project.shortcuts'), icon: 'keyboard', act: opens('shortcuts') },
+    ...listInstallActions(props, isInstallOffered),
     ...listSettingsActions(props),
   ];
 }
@@ -246,10 +277,13 @@ function ProjectDialog(props: ProjectDialogProps) {
 /** New project, My projects, Examples, Save to a file, Plugins and presets, Keyboard shortcuts and the plugins' actions: the Project section of Settings (09 §5, §7.1, §12). */
 export function ProjectActions(props: ProjectActionsProps): ReactNode {
   const [dialog, setDialog] = useState<OpenDialog>();
+  const files = useFileActions(props);
+  const { installOffer } = props;
+  const isInstallOffered = useSyncExternalStore(installOffer.subscribe, installOffer.isOffered);
   return (
     <>
       <ul className="rbs-project-actions">
-        {listActions(props, setDialog).map((action) => (
+        {listActions(props, setDialog, { save: files.save, isInstallOffered }).map((action) => (
           <li key={action.words}>
             <button type="button" onClick={action.act}>
               <Icon name={action.icon} />
@@ -265,6 +299,7 @@ export function ProjectActions(props: ProjectActionsProps): ReactNode {
           setDialog(undefined);
         }}
       />
+      {files.dialogs}
     </>
   );
 }

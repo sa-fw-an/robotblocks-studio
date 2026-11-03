@@ -12,6 +12,7 @@ import {
   makeToolStore,
   readBaseSettings,
   showDueVisuals,
+  watchInstallOffer,
 } from '@rbs/app';
 import type { ToolStore } from '@rbs/app';
 import {
@@ -104,7 +105,7 @@ function startToolStore(base: Base): ToolStore {
 async function startParts(
   first: PluginSetView,
   opened: Opened,
-  voices: Pick<AppParts, 'announcer' | 'notifications'>,
+  early: Pick<AppParts, 'announcer' | 'notifications' | 'installOffer'>,
 ): Promise<AppParts> {
   const base = first.base;
   const source = connectProgram(base.program, base.kernel.messages);
@@ -125,7 +126,7 @@ async function startParts(
     userSettings,
     run: connectRunSource(base, pluginSet),
     view: makeEditorView(),
-    ...voices,
+    ...early,
     otherTab,
     openReport,
     offer,
@@ -159,6 +160,8 @@ function showHiddenTabVisuals(parts: AppParts | undefined): void {
 
 /** Reads the chosen preset, starts the base with its plugins, opens storage and the last project, then draws the app. */
 export async function startApp(rootElement: HTMLElement): Promise<void> {
+  // The browser may offer to install before anything else is ready, so the app listens first (10 §9).
+  const installOffer = watchInstallOffer(window);
   const channelName = storageName(location.href);
   const database = await openBrowserDatabase(channelName);
   // The preset choice is stored with the user's settings, and picks the plugins to start (03 §11.3).
@@ -190,7 +193,7 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   const parts = await startParts(
     { base, preset, changes: choice.changes },
     { database, channelName },
-    { announcer, notifications },
+    { announcer, notifications, installOffer },
   );
   started.parts = parts;
   createRoot(rootElement).render(

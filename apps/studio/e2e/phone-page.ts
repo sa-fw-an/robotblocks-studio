@@ -117,7 +117,9 @@ export async function setSafeAreaInsets(page: Page, insets: SafeAreaInsets): Pro
 export function overlappingToolbarParts(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const parts = [
-      ...document.querySelectorAll<HTMLElement>('.rbs-toolbar :is(.rbs-title, button)'),
+      ...document.querySelectorAll<HTMLElement>(
+        '.rbs-toolbar :is(.rbs-title, button:not(.rbs-title-name))',
+      ),
     ];
     const boxes = parts.map((part) => ({
       name: part.getAttribute('aria-label') ?? part.textContent,

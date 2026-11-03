@@ -97,6 +97,7 @@ export function deleteProject(database: Database, id: string): Promise<void> {
     { store: 'projectList', key: id, remove: true },
     { store: 'viewState', key: id, remove: true },
     { store: 'backups', key: id, remove: true },
+    { store: 'fileHandles', key: id, remove: true },
   ]);
 }
 

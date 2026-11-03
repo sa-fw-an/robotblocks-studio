@@ -26,3 +26,18 @@ test('Keyboard shortcuts shows each key as its own chip', () => {
   const chips = [...redoRow.querySelectorAll('kbd')].map((chip) => chip.textContent);
   expect(chips).toEqual(['Ctrl/Cmd', 'Shift', 'Z', 'Ctrl', 'Y']);
 });
+
+test('Keyboard shortcuts lists Ctrl/Cmd+S to save to a file and Ctrl/Cmd+O to open one', () => {
+  render(<ShortcutsDialog findText={makeFindText({}, english)} close={() => undefined} />);
+
+  const save = screen.getByRole('row', { name: /Save to a file/ });
+  const open = screen.getByRole('row', { name: /Open a file/ });
+  expect([...save.querySelectorAll('kbd')].map((chip) => chip.textContent)).toEqual([
+    'Ctrl/Cmd',
+    'S',
+  ]);
+  expect([...open.querySelectorAll('kbd')].map((chip) => chip.textContent)).toEqual([
+    'Ctrl/Cmd',
+    'O',
+  ]);
+});

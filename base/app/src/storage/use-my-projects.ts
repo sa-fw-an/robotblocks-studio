@@ -9,14 +9,14 @@ import type { ProjectSummary } from './project-store';
 /** A "Replace it or keep both?" question waiting for the user. */
 type PendingChoice = { title: string; answer: (choice: SameProjectChoice) => void };
 
-// A file that can't be opened shows plain words; any other error goes on to the part that reports it.
-function fileProblemText(error: unknown, findText: FindText): string {
+/** The plain words for a file that can't be opened. Any other error goes on to the part that reports it. */
+export function fileProblemText(error: unknown, findText: FindText): string {
   if (error instanceof ProjectFileError) return findText(`storage.fileProblems.${error.problem}`);
   throw error;
 }
 
-// Opening a file that is already stored asks "Replace it or keep both?" and waits for the answer.
-function useSameProjectChoice() {
+/** Opening a file that is already stored asks "Replace it or keep both?" and waits for the answer. */
+export function useSameProjectChoice() {
   const [pendingChoice, setPendingChoice] = useState<PendingChoice>();
   const choose: ChooseForSameProject = (title) =>
     new Promise((resolve) => {

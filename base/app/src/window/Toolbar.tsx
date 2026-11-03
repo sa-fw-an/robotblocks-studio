@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Announcer } from '../access/announcer';
 import type { ProjectSource } from '../project-source';
+import type { ProjectStorage } from '../storage/index';
 import { MoreButton } from './MoreButton';
 import { listPieces } from './piece-order';
 import type { PlacedPiece } from './piece-order';
@@ -27,6 +28,8 @@ export type ToolbarProps = {
   engine: RunEngine;
   slowSeconds: number;
   project: ProjectSource;
+  // The title renames the project through storage, like My Projects (05 §11.2).
+  projectStorage: Pick<ProjectStorage, 'renameProject'>;
   announcer: Announcer;
   registry: Pick<Registry, 'pieces'>;
   parts: PieceParts;
@@ -37,13 +40,21 @@ export type ToolbarProps = {
   settingsButton: ReactNode;
 };
 
-function startItems({ project, saveStatus, parts }: ToolbarProps): BuiltInItem[] {
+function startItems({ project, projectStorage, saveStatus, parts }: ToolbarProps): BuiltInItem[] {
   const { findText } = parts;
+  const title = (
+    <ProjectTitle
+      project={project}
+      storage={projectStorage}
+      saveStatus={saveStatus}
+      findText={findText}
+    />
+  );
   return [
     {
       order: TITLE_ORDER,
       name: 'title',
-      view: <ProjectTitle project={project} saveStatus={saveStatus} findText={findText} />,
+      view: title,
     },
     {
       order: UNDO_REDO_ORDER,

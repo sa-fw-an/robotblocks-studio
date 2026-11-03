@@ -5,7 +5,18 @@ export type ShortcutGroup = { name: string; rows: readonly string[] };
 export const SHORTCUT_GROUPS: readonly ShortcutGroup[] = [
   {
     name: 'app',
-    rows: ['playOrStop', 'play', 'escape', 'undo', 'redo', 'spaces', 'paletteBar', 'help'],
+    rows: [
+      'playOrStop',
+      'play',
+      'escape',
+      'undo',
+      'redo',
+      'save',
+      'open',
+      'spaces',
+      'paletteBar',
+      'help',
+    ],
   },
   {
     name: 'editor',

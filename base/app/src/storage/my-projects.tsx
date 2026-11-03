@@ -7,8 +7,11 @@ import { downloadFile, Icon } from '@rbs/plugin-api';
 import { EmptyState } from '../window/EmptyState';
 import { FileButton } from '../window/FileButton';
 import type { ChooseForSameProject } from './project-files';
-import { OpenChoiceQuestion, openAsChosen, useOpenChoice } from './open-choice';
+import { OpenChoiceQuestion, openAsChosen, openProjectFile, useOpenChoice } from './open-choice';
 import type { OpenChoice } from './open-choice';
+import { findFilePickers } from './file-pickers';
+import { PROJECT_FILE_TYPES, pickProjectFile } from './pick-file';
+import type { PickedFile } from './pick-file';
 import { ProjectRow } from './project-row';
 import type { ProjectStorage } from './project-storage';
 import type { ProjectSummary } from './project-store';
@@ -118,15 +121,32 @@ async function openStored({ props, askHowToOpen }: Asking, project: ProjectSumma
   return openAsChosen(choice, ways, props.mergeSpot);
 }
 
-async function openFile({ props, askHowToOpen }: Asking, file: File, choose: ChooseForSameProject) {
-  const { storage } = props;
-  const choice = await askHowToOpen(file.name);
-  const bytes = await readBytes(file);
-  const ways = {
-    replace: () => storage.openFromFile(bytes, choose),
-    merge: (at: Position) => storage.mergeFromFile(bytes, at),
-  };
-  return openAsChosen(choice, ways, props.mergeSpot);
+// Where the browser has file pickers, the picker keeps the file, so Save can write back to it (10 §8).
+function OpenFileButton(props: { findText: FindText; open: (picked: PickedFile) => void }) {
+  const { findText, open } = props;
+  const label = findText('storage.openFile');
+  async function pick(): Promise<void> {
+    const picked = await pickProjectFile(findText('storage.fileType'));
+    if (picked !== undefined) open(picked);
+  }
+  if (findFilePickers() !== undefined) {
+    return (
+      <button type="button" className="rbs-with-icon" onClick={() => void pick()}>
+        <Icon name="upload" />
+        {label}
+      </button>
+    );
+  }
+  return (
+    <FileButton
+      label={label}
+      icon="upload"
+      accept={PROJECT_FILE_TYPES}
+      onFile={(file) => {
+        open({ file, handle: undefined });
+      }}
+    />
+  );
 }
 
 // A new project counts as opened too, so whoever showed My Projects can close it. Cancel opens nothing.
@@ -139,8 +159,14 @@ function openingActions(asking: Asking, attempt: Attempt) {
     });
   return {
     openRow: (project: ProjectSummary) => openAndReport(() => openStored(asking, project)),
-    openFile: (file: File, choose: ChooseForSameProject) =>
-      openAndReport(() => openFile(asking, file, choose)),
+    openFile: (picked: PickedFile, choose: ChooseForSameProject) =>
+      openAndReport(() =>
+        openProjectFile(
+          { storage, askHowToOpen: asking.askHowToOpen, mergeSpot: asking.props.mergeSpot },
+          picked,
+          choose,
+        ),
+      ),
     startNewProject: () =>
       attempt(async () => {
         await storage.newProject();
@@ -163,12 +189,7 @@ export function MyProjects(props: MyProjectsProps) {
           <Icon name="newFile" />
           {findText('storage.newProject')}
         </button>
-        <FileButton
-          label={findText('storage.openFile')}
-          icon="upload"
-          accept=".rbs,.json"
-          onFile={(file) => void openFile(file, choose)}
-        />
+        <OpenFileButton findText={findText} open={(picked) => void openFile(picked, choose)} />
       </div>
       {problemText !== '' && <p className="rbs-my-projects-problem">{problemText}</p>}
       <ProjectList

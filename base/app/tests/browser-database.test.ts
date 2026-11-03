@@ -26,7 +26,7 @@ function stubIndexedDb(storedStores: string[] = []) {
   return { database, request, open };
 }
 
-test('a version 2 database upgrades to 3 by adding only the backups store', async () => {
+test('a version 2 database upgrades to 4 by adding only the backups and fileHandles stores', async () => {
   const { database, request, open } = stubIndexedDb(VERSION_2_STORES);
   const opening = openBrowserDatabase('robotblocks:/');
 
@@ -34,8 +34,19 @@ test('a version 2 database upgrades to 3 by adding only the backups store', asyn
   request.onsuccess?.();
   await opening;
 
-  expect(open).toHaveBeenCalledWith('robotblocks:/', 3);
-  expect(database.createObjectStore.mock.calls).toEqual([['backups']]);
+  expect(open).toHaveBeenCalledWith('robotblocks:/', 4);
+  expect(database.createObjectStore.mock.calls).toEqual([['backups'], ['fileHandles']]);
+});
+
+test('a version 3 database upgrades to 4 by adding only the fileHandles store', async () => {
+  const { database, request } = stubIndexedDb([...VERSION_2_STORES, 'backups']);
+  const opening = openBrowserDatabase('robotblocks:/');
+
+  request.onupgradeneeded?.();
+  request.onsuccess?.();
+  await opening;
+
+  expect(database.createObjectStore.mock.calls).toEqual([['fileHandles']]);
 });
 
 test('a new database gets every store', async () => {
@@ -47,7 +58,7 @@ test('a new database gets every store', async () => {
   await opening;
 
   expect(database.createObjectStore.mock.calls).toEqual(
-    [...VERSION_2_STORES, 'backups'].map((store) => [store]),
+    [...VERSION_2_STORES, 'backups', 'fileHandles'].map((store) => [store]),
   );
 });
 
