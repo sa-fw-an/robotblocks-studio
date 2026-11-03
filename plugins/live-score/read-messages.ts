@@ -9,7 +9,15 @@ import type { Fraction, PlainObject, PlainValue, SentMessage } from '@rbs/plugin
 
 /** One pitch of a played note, as music named it, like `fa♯ 4`, the block that gave it, how high it really sounds in hertz,
  * when music said, whether a tie held it on from the note before instead of striking it again, and its block's shift. */
-type LivePitch = { text: string; block: string; hz?: number; isHeld: boolean; shift: Shift };
+type LivePitch = {
+  text: string;
+  block: string;
+  hz?: number;
+  isHeld: boolean;
+  shift: Shift;
+  // In a note a tie joined from several, its block in every note joined; else empty.
+  tiedBlocks: string[];
+};
 
 /** The semitones the blocks around a block, like transpose, raise the pitch it writes; null when not one even shift, like invert. */
 type Shift = number | null;
@@ -94,6 +102,12 @@ function shiftIn(value: PlainValue | undefined): Shift {
   return 0;
 }
 
+function tiedBlocksIn(data: PlainObject, index: number): string[] {
+  const lists = isList(data.tiedPitchBlocks) ? data.tiedPitchBlocks : [];
+  const blocks = lists[index];
+  return isList(blocks) ? blocks.filter((block) => typeof block === 'string') : [];
+}
+
 function poseIn(data: PlainObject, field: string): Pose | undefined {
   const value = data[field];
   if (!isPlainObject(value)) return undefined;
@@ -110,7 +124,7 @@ function fractionIn(data: PlainObject, field: string): Fraction | undefined {
 }
 
 // Each pitch pairs with the block and hertz at its place in `pitchBlocks` and `hz`, and each drum in `drumBlocks` (11 §6.4).
-// A pitch is held when its hertz is in `heldHz`, and its shift is at its place in `pitchShifts`.
+// A pitch is held when its hertz is in `heldHz`; its shift and tied blocks are at its place in `pitchShifts` and `tiedPitchBlocks`.
 function readPitches(data: PlainObject, noteBlock: string): LivePitch[] {
   const blocks = textListIn(data, 'pitchBlocks');
   const hertz = numberListIn(data, 'hz');
@@ -119,7 +133,9 @@ function readPitches(data: PlainObject, noteBlock: string): LivePitch[] {
   return textListIn(data, 'pitches').map((text, index) => {
     const hz = hertz[index];
     const isHeld = hz !== undefined && heldHertz.includes(hz);
-    return { text, block: blocks[index] ?? noteBlock, hz, isHeld, shift: shiftIn(shifts[index]) };
+    const block = blocks[index] ?? noteBlock;
+    const tiedBlocks = tiedBlocksIn(data, index);
+    return { text, block, hz, isHeld, shift: shiftIn(shifts[index]), tiedBlocks };
   });
 }
 

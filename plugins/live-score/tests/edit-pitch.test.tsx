@@ -111,6 +111,7 @@ test('a pitch from a plugged block is not changed, and the score says why', asyn
   );
 });
 
+const LA_4 = { name: 'la', octave: 4 };
 const MI_4: ProjectBlock = { name: 'music.pitch', slots: { pitch: { name: 'mi', octave: 4 } } };
 
 test('inside a transpose up 2, mi up one step is written fa and shows sol 4, without the old sharp', async () => {
@@ -146,4 +147,36 @@ test('a pitch inside an invert is not changed, and the score says why', async ()
   expect(screen.getByRole('status').textContent).toBe(
     'Blocks like invert around this note move each pitch differently. Change it in the blocks.',
   );
+});
+
+async function showTiedPitch(first: ProjectBlock) {
+  const { program, applied } = fakeProgram({ p1: first, p2: SOL_4 });
+  const liveScore = await showLiveScore((base) => {
+    base.program = program;
+  });
+  await liveScore.send(notePlayed({ pitchBlocks: ['p2'], tiedPitchBlocks: [['p1', 'p2']] }));
+  const head = document.querySelector('[data-block="p2"]') ?? document.body;
+  fireEvent.keyDown(head, { key: ' ' });
+  fireEvent.keyDown(head, { key: 'ArrowUp' });
+  return applied;
+}
+
+test('a tied note changes the pitch block of every note the tie joined, in one edit step', async () => {
+  const applied = await showTiedPitch(SOL_4);
+
+  expect(applied).toHaveLength(1);
+  expect(applied[0]?.changes).toEqual([
+    { kind: 'setSlot', id: 'p2', slot: 'pitch', before: SOL_4.slots?.pitch, after: LA_4 },
+    { kind: 'setSlot', id: 'p1', slot: 'pitch', before: SOL_4.slots?.pitch, after: LA_4 },
+  ]);
+});
+
+test('a tied note whose blocks write its pitch differently is not changed', async () => {
+  const applied = await showTiedPitch({
+    name: 'music.pitch',
+    slots: { pitch: { name: 'G', octave: 4 } },
+  });
+
+  expect(applied).toEqual([]);
+  expect(screen.getByRole('status').textContent).toBe('This can only be changed in the blocks.');
 });
