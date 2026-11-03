@@ -25,10 +25,6 @@ function makeProject() {
 
 type Point = { x: number; y: number };
 
-function block(name: string): HTMLElement {
-  return findBlock(name);
-}
-
 // happy-dom has no layout, so the pressed block's box starts at 0, 0 and the grab point is the press point.
 function drag(element: HTMLElement, from: Point, to: Point): void {
   const pointer = { pointerId: 1, pointerType: 'mouse', button: 0 };
@@ -51,7 +47,7 @@ test('One drag = one undo step.', async () => {
   const mounted = await mountEditor(makeProject());
   const before = mounted.source.read();
 
-  drag(block('repeat 4'), { x: 10, y: 10 }, { x: 110, y: 210 });
+  drag(findBlock('repeat 4'), { x: 10, y: 10 }, { x: 110, y: 210 });
 
   expect(mounted.source.read().stacks[1]).toEqual({ top: 'b1', x: 100, y: 200 });
   mounted.source.undo();
@@ -62,7 +58,7 @@ test('One drag = one undo step.', async () => {
 // iPhone Safari sends every event of a touch to the element first touched, even once a drag has taken it off the page.
 test('a finger drag still drops the block when its moves go only to the block it pressed', async () => {
   const mounted = await mountEditor(makeProject());
-  const pressed = block('repeat 4');
+  const pressed = findBlock('repeat 4');
   const finger = { pointerId: 3, pointerType: 'touch', button: 0, isPrimary: true };
 
   fireEvent.pointerDown(pressed, { ...finger, clientX: 10, clientY: 10 });
@@ -77,7 +73,7 @@ test('a block dropped near a spot snaps there', async () => {
   const mounted = await mountEditor(makeProject());
   const spot = pointUnder(mounted, 'a2');
 
-  drag(block('repeat 4'), { x: 5, y: 5 }, { x: spot.x + 10, y: spot.y + 8 });
+  drag(findBlock('repeat 4'), { x: 5, y: 5 }, { x: spot.x + 10, y: spot.y + 8 });
 
   expect(mounted.source.read().blocks.a2?.next).toBe('b1');
 });
@@ -85,7 +81,7 @@ test('a block dropped near a spot snaps there', async () => {
 test('dragging a block from the middle of a stack takes the blocks below it', async () => {
   const mounted = await mountEditor(makeProject());
 
-  drag(block('step 1'), { x: 0, y: 0 }, { x: 300, y: 400 });
+  drag(findBlock('step 1'), { x: 0, y: 0 }, { x: 300, y: 400 });
 
   const project = mounted.source.read();
   expect(project.blocks.go?.inside).toBeUndefined();
@@ -96,7 +92,7 @@ test('dragging a block from the middle of a stack takes the blocks below it', as
 test('a short press is a tap: it runs the stack and moves nothing', async () => {
   const mounted = await mountEditor(makeProject());
 
-  drag(block('say hi'), { x: 0, y: 0 }, { x: 2, y: 1 });
+  drag(findBlock('say hi'), { x: 0, y: 0 }, { x: 2, y: 1 });
 
   expect(mounted.ranStacks).toEqual(['go']);
   expect(mounted.source.canUndo()).toBe(false);
@@ -106,8 +102,8 @@ test('a press whose pointerup was lost does not block the next press', async () 
   const mounted = await mountEditor(makeProject());
   const mouse = { pointerId: 1, pointerType: 'mouse', button: 0, isPrimary: true };
 
-  fireEvent.pointerDown(block('say hi'), { ...mouse, clientX: 0, clientY: 0 });
-  fireEvent.pointerDown(block('say hi'), { ...mouse, clientX: 0, clientY: 0 });
+  fireEvent.pointerDown(findBlock('say hi'), { ...mouse, clientX: 0, clientY: 0 });
+  fireEvent.pointerDown(findBlock('say hi'), { ...mouse, clientX: 0, clientY: 0 });
   fireEvent.pointerUp(window, { ...mouse, clientX: 0, clientY: 0 });
 
   expect(mounted.ranStacks).toEqual(['go']);
@@ -125,7 +121,7 @@ test('the empty trash says so under a trash icon', async () => {
 test('a deleted stack in the trash has a Restore button with the undo icon', async () => {
   await mountEditor(makeProject());
 
-  drag(block('repeat 4'), { x: 0, y: 0 }, { x: 920, y: 920 });
+  drag(findBlock('repeat 4'), { x: 0, y: 0 }, { x: 920, y: 920 });
   fireEvent.click(screen.getByRole('button', { name: 'Trash' }));
 
   const restore = screen.getByRole('button', { name: 'Restore' });
@@ -135,7 +131,7 @@ test('a deleted stack in the trash has a Restore button with the undo icon', asy
 test('blocks dropped on the trash are deleted, and Restore puts them back', async () => {
   const mounted = await mountEditor(makeProject());
 
-  drag(block('repeat 4'), { x: 0, y: 0 }, { x: 920, y: 920 });
+  drag(findBlock('repeat 4'), { x: 0, y: 0 }, { x: 920, y: 920 });
   expect(mounted.source.read().blocks.b1).toBeUndefined();
 
   fireEvent.click(screen.getByRole('button', { name: 'Trash' }));
@@ -154,7 +150,7 @@ test('blocks dropped on the trash are deleted, and Restore puts them back', asyn
 test('the trash says "1 block" for one deleted block, not "1 blocks"', async () => {
   await mountEditor(makeProject());
 
-  drag(block('repeat 4'), { x: 0, y: 0 }, { x: 920, y: 920 });
+  drag(findBlock('repeat 4'), { x: 0, y: 0 }, { x: 920, y: 920 });
   fireEvent.click(screen.getByRole('button', { name: 'Trash' }));
 
   expect(screen.getByText('1 block')).toBeTruthy();
@@ -162,7 +158,7 @@ test('the trash says "1 block" for one deleted block, not "1 blocks"', async () 
 
 test('undoing a delete takes it back out of the trash', async () => {
   const mounted = await mountEditor(makeProject());
-  drag(block('repeat 4'), { x: 0, y: 0 }, { x: 920, y: 920 });
+  drag(findBlock('repeat 4'), { x: 0, y: 0 }, { x: 920, y: 920 });
 
   mounted.source.undo();
   await Promise.resolve();
@@ -173,7 +169,7 @@ test('undoing a delete takes it back out of the trash', async () => {
 test('opening another project empties the trash, which belongs to one project', async () => {
   const mounted = await mountEditor(makeProject());
   const otherProject = mounted.program.save();
-  drag(block('repeat 4'), { x: 0, y: 0 }, { x: 920, y: 920 });
+  drag(findBlock('repeat 4'), { x: 0, y: 0 }, { x: 920, y: 920 });
 
   mounted.program.open(otherProject);
   await Promise.resolve();
@@ -184,7 +180,7 @@ test('opening another project empties the trash, which belongs to one project', 
 test('a drag that leaves the workspace is cancelled and makes no edit step', async () => {
   const mounted = await mountEditor(makeProject());
 
-  drag(block('repeat 4'), { x: 0, y: 0 }, { x: 700, y: 2000 });
+  drag(findBlock('repeat 4'), { x: 0, y: 0 }, { x: 700, y: 2000 });
 
   expect(mounted.source.canUndo()).toBe(false);
 });
@@ -204,7 +200,7 @@ test('dragging a tall stack draws only the ghost blocks that can be on screen', 
   await mountEditor(makeTallStack());
   const pointer = { pointerId: 1, pointerType: 'mouse', button: 0, clientX: 0, clientY: 0 };
 
-  fireEvent.pointerDown(block('step 0'), pointer);
+  fireEvent.pointerDown(findBlock('step 0'), pointer);
   fireEvent.pointerMove(window, { ...pointer, clientX: 50, clientY: 50 });
 
   const pictures = screen.getByTestId('drag-ghost').querySelectorAll('.rbs-block');
@@ -217,14 +213,14 @@ const MOUSE = { pointerId: 1, pointerType: 'mouse', button: 0, isPrimary: true }
 
 test('while dragging near a spot, the blocks below it move down to make room', async () => {
   const mounted = await mountEditor(makeProject());
-  const topBefore = block('say hi').style.top;
+  const topBefore = findBlock('say hi').style.top;
   const spot = pointUnder(mounted, 'a1');
 
-  fireEvent.pointerDown(block('repeat 4'), { ...MOUSE, clientX: 5, clientY: 5 });
+  fireEvent.pointerDown(findBlock('repeat 4'), { ...MOUSE, clientX: 5, clientY: 5 });
   fireEvent.pointerMove(window, { ...MOUSE, clientX: spot.x + 10, clientY: spot.y + 8 });
 
   await waitFor(() => {
-    expect(block('say hi').style.top).not.toBe(topBefore);
+    expect(findBlock('say hi').style.top).not.toBe(topBefore);
   });
   expect(document.querySelector('.rbs-block.is-preview')).not.toBeNull();
   expect(mounted.source.canUndo()).toBe(false);
@@ -233,7 +229,7 @@ test('while dragging near a spot, the blocks below it move down to make room', a
 test('a dragged block leaves its place while it is away from any spot', async () => {
   await mountEditor(makeProject());
 
-  fireEvent.pointerDown(block('repeat 4'), { ...MOUSE, clientX: 5, clientY: 5 });
+  fireEvent.pointerDown(findBlock('repeat 4'), { ...MOUSE, clientX: 5, clientY: 5 });
   fireEvent.pointerMove(window, { ...MOUSE, clientX: 300, clientY: 500 });
 
   await waitFor(() => {
