@@ -1,7 +1,7 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { barLines } from '../bars';
-import { flagCount, hasStem, isHollow, noteHead } from '../note-heads';
+import { noteHead } from '../note-heads';
 import { chooseClef, ledgerSteps, staffRange, stepY } from '../staff-layout';
 
 const C4 = 28;
@@ -28,19 +28,11 @@ test('a staff is drawn top down, with room above its top line', () => {
   expect(stepY(range, 30)).toBe(48);
 });
 
-test('a note value gives its head: hollow for a half, a flag for an eighth, a dot for 3/8', () => {
-  const half = noteHead(makeFraction(1, 2));
-  const eighth = noteHead(makeFraction(1, 8));
-  const dottedQuarter = noteHead(makeFraction(3, 8));
-
-  expect([isHollow(half), hasStem(half), flagCount(half)]).toEqual([true, true, 0]);
-  expect([isHollow(eighth), flagCount(eighth)]).toEqual([false, 1]);
-  expect(dottedQuarter).toEqual({ valueBottom: 4, dots: 1 });
-});
-
-test('a whole note has no stem, and a sixteenth has two flags', () => {
-  expect(hasStem(noteHead(makeFraction(1, 1)))).toBe(false);
-  expect(flagCount(noteHead(makeFraction(1, 16)))).toBe(2);
+test('a note value gives its head: the plain value that fits, and its dots', () => {
+  expect(noteHead(makeFraction(1, 1))).toEqual({ valueBottom: 1, dots: 0 });
+  expect(noteHead(makeFraction(1, 2))).toEqual({ valueBottom: 2, dots: 0 });
+  expect(noteHead(makeFraction(1, 16))).toEqual({ valueBottom: 16, dots: 0 });
+  expect(noteHead(makeFraction(3, 8))).toEqual({ valueBottom: 4, dots: 1 });
 });
 
 test('a bar line goes before each note that starts a new bar', () => {
