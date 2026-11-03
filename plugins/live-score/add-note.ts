@@ -3,13 +3,12 @@ import { countPlays } from './live-score';
 import type { LiveThread } from './live-score';
 import { newBlockId } from './new-block-id';
 import { keyName } from './piano-roll-plan';
-import { spellKey } from './read-pitch';
+import { LETTERS, spellKey } from './read-pitch';
 import type { ScoreKeeper } from './score-keeper';
 
 /** Where a click in a thread's piano roll adds a note: the key of its row, as semitones above C0, and its run time in seconds. */
 export type RollSpot = { thread: number; key: number; time: number };
 
-const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 // A new note is a quarter note, saved as a note value slot saves it (11 §6.4).
 const NEW_NOTE_VALUE = '1/4';
 
