@@ -306,7 +306,8 @@
       "unknownMany": "{count} blocks are new to this version of RobotBlocks Studio, so they can't be used.",
       "newerPlugin": "This project uses a newer {plugin} plugin, so some blocks can't be used yet.",
       "upgradeFailed": "We couldn't update the {plugin} blocks, so they can't be used for now.",
-      "missingAsset": "The file {name} is missing."
+      "missingAsset": "The file {name} is missing.",
+      "tooManyBlocks": "Nothing was added: a project can hold at most 50,000 blocks."
     },
     "stageFullScreen": "Full screen",
     "stageLeaveFullScreen": "Leave full screen",
@@ -407,7 +408,8 @@
       "projectTooBig": "This project is too big to open (over 20 MB).",
       "assetTooBig": "A sound or picture in this file is too big (over 20 MB).",
       "assetsTooBig": "The sounds and pictures in this file are too big together (over 100 MB).",
-      "backupTooBig": "This backup is too big to open (over 500 MB, or one project over 120 MB)."
+      "backupTooBig": "This backup is too big to open (over 500 MB, or one project over 120 MB).",
+      "tooManyBlocks": "Nothing was added: a project can hold at most 50,000 blocks."
     }
   },
   "editor": {

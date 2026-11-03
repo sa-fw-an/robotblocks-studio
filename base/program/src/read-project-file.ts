@@ -14,7 +14,8 @@ export type ProjectFileProblem =
   | 'projectTooBig'
   | 'assetTooBig'
   | 'assetsTooBig'
-  | 'backupTooBig';
+  | 'backupTooBig'
+  | 'tooManyBlocks';
 
 // A file we can't open at all. The App shows words for `problem` from its text files (05 §12).
 export class ProjectFileError extends Error {

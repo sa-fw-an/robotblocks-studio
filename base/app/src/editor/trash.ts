@@ -95,7 +95,9 @@ export async function restoreFromTrash(
 ): Promise<void> {
   const at = findFreePlace(parts.source.read(), item.at);
   const step = await parts.fragments.paste(item.text, at, 'editor.steps.restore');
-  if (step !== undefined) parts.source.apply(step);
+  // A refused restore, like one over the block limit, leaves the item in the trash.
+  if (step === undefined) return;
+  parts.source.apply(step);
   takeOutOfTrash(trash, item);
 }
 
