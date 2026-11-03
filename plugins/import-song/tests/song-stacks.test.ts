@@ -1,0 +1,211 @@
+import { readFraction } from '@rbs/plugin-api';
+import type { Fraction, ProjectSlotValue } from '@rbs/plugin-api';
+import { expect, test } from 'vitest';
+import type { NewBlock } from '../../tools/services';
+import type { ImportedNote, ImportedPart, ImportedSong, SongChange } from '../services';
+import { songStacks } from '../song-stacks';
+
+const SHARP_NAMES = ['do', 'do#', 're', 're#', 'mi', 'fa', 'fa#', 'sol', 'sol#', 'la', 'la#', 'ti'];
+const C4 = 60;
+const E4 = 64;
+const G4 = 67;
+
+// A stand-in for music's spelling: sharps, and the key's tonic after the name, so a test sees which key spelled it.
+function spellPitch(semitones: number, key: { tonic: string }) {
+  const name = `${SHARP_NAMES[semitones % 12] ?? ''}${key.tonic === 'C' ? '' : ` in ${key.tonic}`}`;
+  return { name, octave: Math.floor(semitones / 12) };
+}
+
+function time(text: string): Fraction {
+  const fraction = readFraction(text);
+  if (fraction === undefined) throw new Error(`${text} is not a fraction`);
+  return fraction;
+}
+
+function note(key: number, start: string, length: string): ImportedNote {
+  return { key, start: time(start), length: time(length) };
+}
+
+function part(notes: ImportedNote[], more: Partial<ImportedPart> = {}): ImportedPart {
+  return { name: '', instrument: 'sound.piano', isDrums: false, notes, ...more };
+}
+
+// A pitch `{ name: 'do', octave: 4 }` reads as `do 4`.
+function slotText(value: ProjectSlotValue): string {
+  if (typeof value === 'string' || typeof value === 'number') return String(value);
+  if (typeof value !== 'object' || value === null) return '';
+  return Object.values(value)
+    .map((part) => JSON.stringify(part).replaceAll('"', ''))
+    .join(' ');
+}
+
+// Each block as a line, its slot values after its name, the blocks in its mouths indented below it.
+function outline(block: NewBlock, indent = ''): string[] {
+  const slots = Object.values(block.slots ?? {}).map(slotText);
+  const line = `${indent}${[block.name, ...slots].join(' ')}`;
+  const inside = Object.values(block.inside ?? {}).flat();
+  return [line, ...inside.flatMap((child) => outline(child, `${indent}  `))];
+}
+
+// The blocks inside the instrument of the first part's stack.
+function playedBlocks(song: ImportedSong): string[] {
+  const stack = songStacks(song, spellPitch)[0]?.stack;
+  if (stack === undefined) return [];
+  const instrument = stack.inside?.do?.find((block) => block.name === 'music.set-instrument');
+  return (instrument?.inside?.do ?? []).flatMap((block) => outline(block));
+}
+
+test('notes one after another each become a note holding its pitch', () => {
+  const song = { changes: [], parts: [part([note(C4, '0', '1/4'), note(E4, '1/4', '1/2')])] };
+
+  expect(playedBlocks(song)).toEqual([
+    'music.note 1/4',
+    '  music.pitch do 4',
+    'music.note 1/2',
+    '  music.pitch mi 4',
+  ]);
+});
+
+test('notes that start and end together become one note with several pitches, low to high', () => {
+  const song = { changes: [], parts: [part([note(G4, '0', '1'), note(C4, '0', '1')])] };
+
+  expect(playedBlocks(song)).toEqual(['music.note 1', '  music.pitch do 4', '  music.pitch sol 4']);
+});
+
+test('a long note under two short ones is cut where they change, in a tie that holds it', () => {
+  const long = note(C4, '0', '1/2');
+  const song = { changes: [], parts: [part([long, note(E4, '0', '1/4'), note(G4, '1/4', '1/4')])] };
+
+  expect(playedBlocks(song)).toEqual([
+    'music.tie',
+    '  music.note 1/4',
+    '    music.pitch do 4',
+    '    music.pitch mi 4',
+    '  music.note 1/4',
+    '    music.pitch do 4',
+    '    music.pitch sol 4',
+  ]);
+});
+
+test('a key struck again over a long note is not tied, so it is heard twice', () => {
+  const long = note(C4, '0', '1/2');
+  const song = { changes: [], parts: [part([long, note(E4, '0', '1/4'), note(E4, '1/4', '1/4')])] };
+
+  expect(playedBlocks(song).filter((line) => !line.startsWith(' '))).toEqual([
+    'music.note 1/4',
+    'music.note 1/4',
+  ]);
+});
+
+test('a gap between notes, and before the first, becomes a rest', () => {
+  const song = { changes: [], parts: [part([note(C4, '1/4', '1/4'), note(E4, '3/4', '1/4')])] };
+
+  expect(playedBlocks(song)).toEqual([
+    'music.note 1/4',
+    '  music.rest',
+    'music.note 1/4',
+    '  music.pitch do 4',
+    'music.note 1/4',
+    '  music.rest',
+    'music.note 1/4',
+    '  music.pitch mi 4',
+  ]);
+});
+
+test('eighth-note triplets keep their exact value, 1/12', () => {
+  const triplets = ['0', '1/12', '1/6'].map((start) => note(C4, start, '1/12'));
+  const song = { changes: [], parts: [part(triplets)] };
+
+  expect(playedBlocks(song).filter((line) => !line.startsWith(' '))).toEqual([
+    'music.note 1/12',
+    'music.note 1/12',
+    'music.note 1/12',
+  ]);
+});
+
+test("a pitch the file spells keeps its spelling; any other is spelled in the song's key", () => {
+  const spelled = { ...note(C4 + 3, '0', '1/4'), pitch: { name: 'mib', octave: 4 } };
+  const changes: SongChange[] = [
+    { at: time('0'), kind: 'key', key: { tonic: 'F', mode: 'major' } },
+  ];
+  const song = { changes, parts: [part([spelled, note(C4 + 10, '1/4', '1/4')])] };
+
+  expect(playedBlocks(song)).toContain('  music.pitch mib 4');
+  expect(playedBlocks(song)).toContain('  music.pitch la# in F 4');
+});
+
+test('a part starts with the tempo, meter and key, then its instrument, and takes its name', () => {
+  const changes: SongChange[] = [
+    { at: time('0'), kind: 'tempo', quartersPerMinute: 89.99996 },
+    { at: time('0'), kind: 'meter', beats: 6, beatValue: time('1/8') },
+    { at: time('0'), kind: 'key', key: { tonic: 'D', mode: 'minor' } },
+  ];
+  const song = {
+    changes,
+    parts: [part([note(C4, '0', '1')], { name: 'Violin', instrument: 'sound.violin' })],
+  };
+
+  const stack = songStacks(song, spellPitch)[0]?.stack;
+
+  expect(stack === undefined ? [] : outline(stack).slice(0, 5)).toEqual([
+    'logic.start Violin',
+    '  music.set-tempo 90 1/4',
+    '  music.set-meter 6 1/8',
+    '  music.set-key D minor',
+    '  music.set-instrument sound.violin',
+  ]);
+});
+
+test('a tempo change while a note is held goes inside its tie, between the notes', () => {
+  const changes: SongChange[] = [{ at: time('1/4'), kind: 'tempo', quartersPerMinute: 60 }];
+  const song = { changes, parts: [part([note(C4, '0', '1/2')])] };
+
+  expect(playedBlocks(song)).toEqual([
+    'music.tie',
+    '  music.note 1/4',
+    '    music.pitch do 4',
+    '  music.set-tempo 60 1/4',
+    '  music.note 1/4',
+    '    music.pitch do 4',
+  ]);
+});
+
+test('a change between two notes goes before the second', () => {
+  const changes: SongChange[] = [{ at: time('1/4'), kind: 'tempo', quartersPerMinute: 60 }];
+  const song = { changes, parts: [part([note(C4, '0', '1/4'), note(E4, '1/4', '1/4')])] };
+
+  expect(playedBlocks(song)).toEqual([
+    'music.note 1/4',
+    '  music.pitch do 4',
+    'music.set-tempo 60 1/4',
+    'music.note 1/4',
+    '  music.pitch mi 4',
+  ]);
+});
+
+test('a drum part plays its kit sounds for their lengths, with no instrument or key', () => {
+  const kick = { ...note(36, '0', '1/16'), drum: 'kick' };
+  const snare = { ...note(38, '1/4', '1/16'), drum: 'snare' };
+  const changes: SongChange[] = [
+    { at: time('0'), kind: 'key', key: { tonic: 'G', mode: 'major' } },
+  ];
+  const drums = part([kick, snare], { isDrums: true, instrument: '' });
+
+  const stack = songStacks({ changes, parts: [drums] }, spellPitch)[0]?.stack;
+
+  expect(stack === undefined ? [] : outline(stack)).toEqual([
+    'logic.start',
+    '  music.note 1/16',
+    '    drums.play-drum kick',
+    '  music.note 3/16',
+    '    music.rest',
+    '  music.note 1/16',
+    '    drums.play-drum snare',
+  ]);
+});
+
+test('each stack comes with how many blocks it is', () => {
+  const song = { changes: [], parts: [part([note(C4, '0', '1/4')])] };
+
+  expect(songStacks(song, spellPitch)[0]?.blockCount).toBe(4);
+});
