@@ -1,21 +1,7 @@
 import { expect, test } from 'vitest';
 import type { Incoming, IncomingChanges } from '@rbs/plugin-api';
 import { copyBlocks, createProgram, pasteFragment } from '../src/index';
-import type { PasteSetup } from '../src/index';
-import { makeProject, makeSetup, makeSmallProgram } from './test-setup';
-
-function pasteSetup(): PasteSetup {
-  let count = 0;
-  return {
-    label: 'Paste',
-    at: { x: 0, y: 0 },
-    makeId: () => {
-      count += 1;
-      return `n${count}`;
-    },
-    storedAssetHashes: new Set(),
-  };
-}
+import { makePasteSetup, makeProject, makeSetup, makeSmallProgram } from './test-setup';
 
 // A logic plugin whose hook writes down what it heard and gives back the changes it is handed.
 function setupWithHook(changes: IncomingChanges) {
@@ -37,7 +23,7 @@ test("a plugin's new slot values reach the pasted blocks before they come in", (
     copyBlocks(source, ['b3'], setup),
     target.read(),
     setup,
-    pasteSetup(),
+    makePasteSetup(),
   );
   if (paste === undefined) throw new Error('Expected a fragment');
   target.apply(paste.step);
@@ -52,7 +38,7 @@ test("a merge hands the plugin the other project, and its plugin data joins the 
   const before = program.read();
   const other = { ...makeProject({}, []), pluginData: { logic: { theirs: 1 } } };
 
-  program.merge(JSON.stringify(other), pasteSetup());
+  program.merge(JSON.stringify(other), makePasteSetup());
   const merged = program.read().pluginData;
   program.undo();
 
@@ -67,7 +53,7 @@ test('a plugin can only change blocks that are coming in', () => {
   const source = makeSmallProgram().program.read();
 
   expect(() =>
-    pasteFragment(copyBlocks(source, ['b3'], setup), source, setup, pasteSetup()),
+    pasteFragment(copyBlocks(source, ['b3'], setup), source, setup, makePasteSetup()),
   ).toThrow('Block mine is not coming in');
 });
 
@@ -90,7 +76,7 @@ test("the plugin hears each incoming file's id in the project: a new one, or the
     ...makeProject({ p1: picture }, [{ top: 'p1', x: 0, y: 0 }]),
     assets: [BELL, horn],
   };
-  const merge = { ...pasteSetup(), storedAssetHashes: new Set(['bell', 'horn']) };
+  const merge = makePasteSetup(['bell', 'horn']);
 
   program.merge(JSON.stringify(other), merge);
 
