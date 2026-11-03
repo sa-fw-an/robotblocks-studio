@@ -1,5 +1,5 @@
 import type { LiveNote } from './live-score';
-import { hertzToSemitones, LETTERS, readPitch, spellKey, trueSemitones } from './read-pitch';
+import { hertzToSemitones, readPitch, spellKey, trueSemitones } from './read-pitch';
 
 /** One pitch as a piano-roll bar: how high it really sounds in semitones above C0, how many cents it is from the nearest key,
  * and whether a tie held it on from the bar before, so it is drawn joined to that bar. */
@@ -19,6 +19,7 @@ export type PianoRollPlan = { top: number; bottom: number; bars: RollBar[] };
 /** How tall one key's row is, in pixels. */
 export const ROW_PIXELS = 10;
 
+const LETTER_NAMES = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 const CENTS_PER_SEMITONE = 100;
 // A key above and below the highest and lowest pitch, so no bar sits on the edge.
 const MARGIN_KEYS = 1;
@@ -72,5 +73,5 @@ export function isBlackKey(key: number): boolean {
 /** A key's name as a row shows it, like `C4` or `F♯4`. */
 export function keyName(key: number): string {
   const { letter, alter, octave } = spellKey(key);
-  return `${LETTERS[letter] ?? ''}${alter > 0 ? '♯' : ''}${String(octave)}`;
+  return `${LETTER_NAMES[letter] ?? ''}${alter > 0 ? '♯' : ''}${String(octave)}`;
 }

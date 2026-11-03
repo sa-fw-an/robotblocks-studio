@@ -1,8 +1,9 @@
-import { EAST_INDIAN, LETTERS, SOLFEGE } from './read-pitch';
+import { EAST_INDIAN, SOLFEGE } from './read-pitch';
 
 /** A pitch name moved by written steps, and how many octaves up (more than 0) or down it crossed. */
 type SteppedName = { name: string; octaves: number };
 
+const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 const STEPS_PER_OCTAVE = 7;
 // Solfège first, so `sol` isn't read as `sa`, then East Indian names, then letters, as music reads names.
 const NAME_KINDS = [SOLFEGE, EAST_INDIAN, LETTERS];
