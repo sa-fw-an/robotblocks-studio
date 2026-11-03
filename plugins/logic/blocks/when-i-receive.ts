@@ -5,6 +5,11 @@ export default defineBlock({
   name: 'when-i-receive',
   palette: 'action',
   shape: 'start',
+  // Runs when a broadcast go block sends go.
+  example: {
+    name: 'logic.when-i-receive',
+    inside: { do: [{ name: 'logic.print', slots: { value: 'got it' } }] },
+  },
   slots: { name: BROADCAST_NAME_SLOT },
   trigger: {
     on: BROADCAST_TRIGGER,

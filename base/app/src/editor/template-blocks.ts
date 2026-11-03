@@ -45,6 +45,19 @@ function buildBlock(building: Building, template: TemplateBlock, next?: BlockId)
   return id;
 }
 
+/** A stack of template blocks, like a block's example, as new blocks with new ids. Undefined while a block it uses is off (04 §3). */
+export function stackToMoving(
+  registry: Pick<Registry, 'blocks'>,
+  project: Project,
+  top: TemplateBlock,
+): MovingBlocks | undefined {
+  const names = listTemplateBlocks(top).map((block) => block.name);
+  if (!names.every((name) => registry.blocks.has(name))) return undefined;
+  const building = { registry, project, made: {} };
+  const topId = buildBlock(building, top);
+  return { kind: 'new', top: topId, blocks: building.made };
+}
+
 /** A template as new blocks with new ids, to drag or add like a palette block. Undefined while a block it uses is off (04 §11.2). */
 export function templateToMoving(
   registry: Pick<Registry, 'blocks' | 'templates'>,
@@ -53,9 +66,5 @@ export function templateToMoving(
 ): MovingBlocks | undefined {
   const template = registry.templates.get(templateFullName);
   if (template === undefined) return undefined;
-  const names = listTemplateBlocks(template.block).map((block) => block.name);
-  if (!names.every((name) => registry.blocks.has(name))) return undefined;
-  const building = { registry, project, made: {} };
-  const top = buildBlock(building, template.block);
-  return { kind: 'new', top, blocks: building.made };
+  return stackToMoving(registry, project, template.block);
 }

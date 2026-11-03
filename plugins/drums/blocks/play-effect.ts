@@ -6,6 +6,11 @@ export default defineBlock({
   name: 'play-effect',
   palette: 'drum',
   shape: 'command',
+  // Plays a clap for a 1/4 note.
+  example: {
+    name: 'music.note',
+    inside: { do: [{ name: 'drums.play-effect', slots: { effect: 'clap' } }] },
+  },
   slots: { effect: { type: 'drums.drum', default: 'clang', pickerOptions: { list: 'effects' } } },
   belongsInside: ['music.note'],
   *run(ctx, { effect }) {

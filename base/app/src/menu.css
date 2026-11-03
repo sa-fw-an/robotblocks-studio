@@ -1,0 +1,53 @@
+/* A menu: the block menu, the workspace menu and the Help menu (08 §10, 09 §7).
+   Colours come only from the theme's CSS variables (09 §8). */
+
+.rbs-menu button:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: var(--rbs-focus-offset);
+}
+
+.rbs-menu {
+  position: fixed;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 200px;
+  padding: 4px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-panel);
+  background: var(--ui-panel);
+}
+
+.rbs-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--rbs-radius-control);
+  background: none;
+  color: var(--ui-text);
+  font: inherit;
+  font-size: var(--rbs-text-md);
+  text-align: start;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .rbs-menu button:not(:disabled):hover {
+    background: var(--rbs-surface-hover);
+  }
+}
+
+/* Each item's icon is quiet, so its words lead. */
+.rbs-menu .rbs-icon {
+  flex: none;
+  color: var(--ui-muted);
+}
+
+.rbs-menu button:disabled {
+  color: var(--ui-muted);
+  cursor: default;
+}

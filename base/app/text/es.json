@@ -142,6 +142,30 @@
     "seed": "Semilla {seed}",
     "pieceFailed": "Esta parte dejó de funcionar",
     "openSettings": "Ajustes",
+    "help": {
+      "open": "Ayuda",
+      "blockHelp": "Ayuda de bloques",
+      "shortcuts": "Atajos de teclado",
+      "about": "Acerca de"
+    },
+    "blockHelp": {
+      "title": "Ayuda de bloques",
+      "close": "Cerrar Ayuda de bloques",
+      "search": "Buscar un bloque",
+      "noMatches": "Ningún bloque coincide con tu búsqueda."
+    },
+    "about": {
+      "title": "Acerca de RobotBlocks Studio",
+      "close": "Cerrar Acerca de",
+      "name": "RobotBlocks Studio",
+      "version": "Versión {version}",
+      "licenceTitle": "Licencia",
+      "licence": "RobotBlocks Studio es software libre bajo la Licencia Pública General Affero de GNU, versión 3 o posterior (AGPL-3.0-or-later).",
+      "licenceMeaning": "En palabras sencillas: cualquiera puede usarlo, estudiarlo, compartirlo y cambiarlo. Quien comparta una copia cambiada, o la ponga en línea para que otros la usen, debe compartir su código con la misma licencia.",
+      "thanksTitle": "Agradecimientos",
+      "builtOn": "Hecho sobre trabajo de código abierto anterior: algunos proyectos de ejemplo, sonidos, tablas y código vienen de otros proyectos libres. El archivo NOTICE.md, que viene con el código, dice quién los hizo.",
+      "translators": "Gracias a todas las personas que tradujeron las palabras a otros idiomas."
+    },
     "settings": {
       "title": "Ajustes",
       "close": "Cerrar ajustes",
@@ -481,6 +505,10 @@
     "blockMenu": "Menú del bloque",
     "workspaceMenu": "Menú del área de trabajo",
     "help": "Ayuda",
+    "example": {
+      "title": "Ejemplo: arrástralo afuera, o tócalo para añadirlo",
+      "add": "Añadir el ejemplo de {block}"
+    },
     "duplicate": "Duplicar",
     "duplicateJustThis": "Duplicar solo este bloque",
     "copy": "Copiar",

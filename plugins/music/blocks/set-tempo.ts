@@ -8,6 +8,19 @@ export default defineBlock({
   name: 'set-tempo',
   palette: 'meter',
   shape: 'command',
+  // Slows the beat to 60 a minute, then plays a note.
+  example: {
+    name: 'logic.start',
+    inside: {
+      do: [
+        { name: 'music.set-tempo', slots: { bpm: 60 } },
+        {
+          name: 'music.note',
+          inside: { do: [{ name: 'music.pitch' }] },
+        },
+      ],
+    },
+  },
   slots: TEMPO_SLOTS,
   // Only this thread, from its next note on (11 §9).
   run(ctx, { bpm, 'beat-value': beatValue }) {

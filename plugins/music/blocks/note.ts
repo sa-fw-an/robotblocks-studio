@@ -9,6 +9,20 @@ export default defineBlock({
   name: 'note',
   palette: 'rhythm',
   shape: 'holder',
+  // Four short notes, one after another.
+  example: {
+    name: 'logic.repeat',
+    slots: { times: 4 },
+    inside: {
+      do: [
+        {
+          name: 'music.note',
+          slots: { value: '1/8' },
+          inside: { do: [{ name: 'music.pitch', slots: { pitch: { name: 'do', octave: 4 } } }] },
+        },
+      ],
+    },
+  },
   slots: { value: noteValueSlot('1/4') },
   mouths: ['do'],
   // The mouth really runs, so repeat, actions and variables work inside a note (11 §5.5).

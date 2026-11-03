@@ -6,6 +6,12 @@ export default defineBlock({
   name: 'repeat',
   palette: 'flow',
   shape: 'holder',
+  // Prints hello three times.
+  example: {
+    name: 'logic.repeat',
+    slots: { times: 3 },
+    inside: { do: [{ name: 'logic.print', slots: { value: 'hello' } }] },
+  },
   slots: {
     times: {
       type: 'number',

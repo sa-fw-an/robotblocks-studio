@@ -8,6 +8,14 @@ export default defineBlock({
   name: 'forward',
   palette: 'graphics',
   shape: 'command',
+  // Draws a square.
+  example: {
+    name: 'logic.repeat',
+    slots: { times: 4 },
+    inside: {
+      do: [{ name: 'turtle.forward' }, { name: 'turtle.right' }],
+    },
+  },
   slots: { steps: STEPS_SLOT },
   run(ctx, { steps }) {
     const from = poseOf(findTurtle(ctx));
