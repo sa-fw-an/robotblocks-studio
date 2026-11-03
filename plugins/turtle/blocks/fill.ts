@@ -9,22 +9,11 @@ export default defineBlock({
   name: 'fill',
   palette: 'pen',
   shape: 'holder',
-  // Draws a filled triangle.
+  // Draws two sides of a square; fill closes the shape and fills it, so a triangle shows.
   example: {
     name: 'turtle.fill',
     inside: {
-      do: [
-        {
-          name: 'logic.repeat',
-          slots: { times: 3 },
-          inside: {
-            do: [
-              { name: 'turtle.forward', slots: { steps: 100 } },
-              { name: 'turtle.right', slots: { degrees: 120 } },
-            ],
-          },
-        },
-      ],
+      do: [{ name: 'turtle.forward' }, { name: 'turtle.right' }, { name: 'turtle.forward' }],
     },
   },
   mouths: ['do'],

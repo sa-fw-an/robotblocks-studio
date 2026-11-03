@@ -5,15 +5,16 @@ export default defineBlock({
   name: 'pen-down',
   palette: 'pen',
   shape: 'command',
-  // Moves without drawing, then draws again.
+  // Draws a dashed line: the pen goes down to draw a dash, then up to leave a gap.
   example: {
-    name: 'logic.start',
+    name: 'logic.repeat',
+    slots: { times: 5 },
     inside: {
       do: [
-        { name: 'turtle.pen-up' },
-        { name: 'turtle.forward', slots: { steps: 50 } },
         { name: 'turtle.pen-down' },
-        { name: 'turtle.forward', slots: { steps: 50 } },
+        { name: 'turtle.forward', slots: { steps: 20 } },
+        { name: 'turtle.pen-up' },
+        { name: 'turtle.forward', slots: { steps: 20 } },
       ],
     },
   },
