@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
-import { makeBaseStandIns, startPlugins } from '../src/index';
+import { makeBaseStandIns } from '../src/index';
 import type { WindowNotification } from '../src/index';
-import { makePlugin } from './test-plugins';
+import { makePlugin, startWithBase } from './test-plugins';
 
 async function startBell(shown: WindowNotification[]) {
   const base = {
@@ -9,14 +9,7 @@ async function startBell(shown: WindowNotification[]) {
     findText: (fullKey: string) => `words for ${fullKey}`,
     notify: (notification: WindowNotification) => shown.push(notification),
   };
-  return startPlugins({
-    catalog: [makePlugin('bell')],
-    chosen: ['bell'],
-    base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  return startWithBase([makePlugin('bell')], ['bell'], base);
 }
 
 test("notify shows the words for the plugin's own text key, as info when no kind is given", async () => {
