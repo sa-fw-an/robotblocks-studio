@@ -70,6 +70,22 @@ test('pixel colour gives the hue under the thread’s turtle', async () => {
   expect(runBlock(pixelColorBlock, world.ctx)).toBe(70);
 });
 
+test('pixel colour in an action run for a stack reads under that stack’s turtle', async () => {
+  const world = await startBlocks();
+  world.stage.sprites.set('turtle.s1', {
+    image: 'turtle.svg',
+    at: { x: 100, y: 50 },
+    heading: 0,
+    size: 40,
+    layer: 'actor',
+  });
+  const actionCtx = { ...world.ctx, thread: { ...world.ctx.thread, stack: 'e1', home: 's1' } };
+
+  runBlock(pixelColorBlock, actionCtx);
+
+  expect(world.stage.readAt).toEqual([{ x: 100, y: 50 }]);
+});
+
 test('ask waits for the answer, then answer gives it, as a number when it reads as one', async () => {
   const memory = { answer: 0 };
   const world = await startBlocks(memory);

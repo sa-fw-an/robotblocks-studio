@@ -23,6 +23,8 @@ function standIn(name: string, standInContents: PluginContents): CatalogEntry {
 export type FakeStage = {
   pointer: { at: { x: number; y: number }; isDown: boolean } | undefined;
   color: StageColor;
+  // Each place a colour was read at, oldest first.
+  readAt: { x: number; y: number }[];
   sprites: Map<string, StageSprite>;
   fire(event: StagePointerEvent): void;
   listenerCount(): number;
@@ -37,6 +39,7 @@ function makeFakeStage(): {
   const stage: FakeStage = {
     pointer: undefined,
     color: { hue: 40, shade: 50, grey: 100 },
+    readAt: [],
     sprites: new Map(),
     fire: (event) => {
       for (const hear of listeners) hear(event);
@@ -51,7 +54,10 @@ function makeFakeStage(): {
         listeners.delete(hear);
       };
     },
-    colorAt: () => stage.color,
+    colorAt: (at) => {
+      stage.readAt.push(at);
+      return stage.color;
+    },
   };
   const sprites: StageSpritesService = {
     setCostume: () => undefined,
