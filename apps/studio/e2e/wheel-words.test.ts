@@ -1,13 +1,15 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { openApp, workspace } from './app-page';
+import { smallControls } from './phone-page';
 import { openTestProject } from './stage-page';
 
-// A laptop and a phone.
+// A laptop, and the narrowest window that still draws wheels; a phone shows lists instead (08 §11.2).
 const VIEWPORTS = [
   { width: 1280, height: 800 },
-  { width: 390, height: 844 },
+  { width: 600, height: 900 },
 ];
+const PHONE = { width: 390, height: 844 };
 
 // Every wheel picker, by the slot each one opens from in the test project.
 const WHEEL_SLOTS = [
@@ -64,8 +66,8 @@ function findWordsUnderMiddle(): string[] {
     .map((word) => word.textContent);
 }
 
-// Opens the test project, then the wheel picker of one of its slots.
-async function openWheel(page: Page, slot: RegExp): Promise<Locator> {
+// Opens the test project, then the picker of one of its slots.
+async function openPicker(page: Page, slot: RegExp): Promise<void> {
   await openApp(page);
   await openTestProject(page, 'every-picker.json');
   // Settings closes with My Projects and hands focus back to its button, so wait for that first.
@@ -73,6 +75,11 @@ async function openWheel(page: Page, slot: RegExp): Promise<Locator> {
   // By keyboard, so no banner or card over the slot can take the press.
   await workspace(page).getByRole('button', { name: slot }).focus();
   await page.keyboard.press('Enter');
+}
+
+// Opens the wheel picker of one of the test project's slots.
+async function openWheel(page: Page, slot: RegExp): Promise<Locator> {
+  await openPicker(page, slot);
   // Found by its class, as on a phone the Settings dialog can still be open behind it.
   const wheel = page.locator('.rbs-picker-panel .rbs-wheel');
   await expect(wheel).toBeVisible();
@@ -130,4 +137,24 @@ test('a wheel alone sits in a round panel that hugs it, with no empty corners', 
   await expect(panel).toHaveCSS('border-radius', '50%');
   // Only a thin rim of panel shows round the wheel.
   expect((panelBox?.width ?? 0) - (wheelBox?.width ?? 0)).toBeLessThan(20);
+});
+
+test.describe('on a phone', () => {
+  test.use({ viewport: PHONE });
+
+  for (const slot of WHEEL_SLOTS) {
+    test(`the picker for ${slot.source} shows its choices as lists of full touch targets`, async ({
+      page,
+    }) => {
+      await openPicker(page, slot);
+      const lists = page.locator('.rbs-picker-panel .rbs-wheel-list');
+      await expect(lists).toBeVisible();
+      await expect(page.locator('.rbs-picker-panel .rbs-wheel')).toHaveCount(0);
+      expect(await smallControls(page)).toEqual([]);
+
+      const second = lists.getByRole('radiogroup').first().getByRole('radio').nth(1);
+      await second.click();
+      await expect(second).toHaveAttribute('aria-checked', 'true');
+    });
+  }
 });
