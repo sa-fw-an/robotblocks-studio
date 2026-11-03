@@ -12,8 +12,9 @@ import type { HairpinKind, NoteSource } from './services';
 import { readChange } from './played-changes';
 import type { PlayedChange } from './played-changes';
 
-/** One pitch as music named it, like `sol 4` or `B♭ 3`, with the hertz it sounded at when known. */
-export type PlayedPitch = { text: string; hz: number | undefined };
+/** One pitch as music named it, like `sol 4` or `B♭ 3`, with the hertz it sounded at when known,
+ * and whether a tie held it on from the note before instead of striking it again. */
+export type PlayedPitch = { text: string; hz: number | undefined; isHeld: boolean };
 
 /** One note a thread played: where it starts and how long it is, in whole notes, and its markings. */
 export type PlayedNote = {
@@ -48,6 +49,8 @@ type NotePlayed = {
   isAccented: boolean;
   // How high each pitch really sounds, in the order of `pitches`.
   hz: number[];
+  // The hertz of the pitches a tie held on from the note before.
+  heldHz: number[];
 };
 
 // A note's sounds are booked at the same run time as its message's `start`.
@@ -72,7 +75,10 @@ function readNote(played: NotePlayed, volumes: Map<string, number>): PlayedNote 
   const { articulation, hairpin, isAccented } = played;
   const volume = volumes.get(soundingKey(played.thread, played.start));
   return {
-    pitches: played.pitches.map((text, index) => ({ text, hz: played.hz[index] })),
+    pitches: played.pitches.map((text, index) => {
+      const hz = played.hz[index];
+      return { text, hz, isHeld: hz !== undefined && played.heldHz.includes(hz) };
+    }),
     drums: played.drums,
     start: readFraction(played.wholeNotesPlayed) ?? { top: 0, bottom: 1 },
     value: readFraction(played.noteValue) ?? { top: 0, bottom: 1 },
@@ -115,6 +121,10 @@ function textListIn(data: PlainValue, field: string): string[] {
   return value.filter((item) => typeof item === 'string');
 }
 
+function numbersIn(value: PlainValue | undefined): number[] {
+  return Array.isArray(value) ? value.filter((item) => typeof item === 'number') : [];
+}
+
 // Undefined when a field is missing or of the wrong type, so the message is skipped.
 function readNotePlayed(data: PlainValue): NotePlayed | undefined {
   if (!isPlainObject(data)) return undefined;
@@ -123,8 +133,10 @@ function readNotePlayed(data: PlainValue): NotePlayed | undefined {
   if (typeof wholeNotesPlayed !== 'string' || typeof noteValue !== 'string') return undefined;
   const pitches = textListIn(data, 'pitches');
   const drums = textListIn(data, 'drums');
-  const hz = Array.isArray(data.hz) ? data.hz.filter((item) => typeof item === 'number') : [];
-  return { thread, start, wholeNotesPlayed, noteValue, pitches, drums, hz, ...readMarkings(data) };
+  const hz = numbersIn(data.hz);
+  const heldHz = numbersIn(data.heldHz);
+  const fields = { thread, start, wholeNotesPlayed, noteValue, pitches, drums, hz, heldHz };
+  return { ...fields, ...readMarkings(data) };
 }
 
 // Thread ids count up from 1 in the order threads start, one `run.threadStarted` each (06 §5).

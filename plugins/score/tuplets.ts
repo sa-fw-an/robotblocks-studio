@@ -19,6 +19,8 @@ export type ScoreEvent = {
   change?: ScoreChange;
   marks?: NoteMarks;
   source?: NoteSource;
+  // The places in `pitches` of those tied to the next event on their own.
+  tiedPitches?: number[];
 };
 
 /** The odd part of a length's bottom: 3 for 1/12, 1 for 1/8. More than 1 means the note is in a tuplet. */
@@ -72,11 +74,17 @@ export function writeRest(length: Fraction, start: Fraction, barLength: Fraction
   }));
 }
 
-/** Puts an event's change and markings on the note heads written for it: all on the first head, but the end of a slur or hairpin on the last. */
+// Pitches tied on their own reach into the next event, so they go on the event's last head.
+function tieSinglePitches(last: WrittenNote, event: ScoreEvent): void {
+  if (event.tiedPitches !== undefined) last.tiedPitches = event.tiedPitches;
+}
+
+/** Puts an event's change and markings on the note heads written for it: all on the first head, but the end of a slur or hairpin, and the ties of single pitches, on the last. */
 export function markHeads(heads: readonly WrittenNote[], event: ScoreEvent): void {
   const [first, last] = [heads[0], heads.at(-1)];
   if (first === undefined || last === undefined) return;
   if (event.change !== undefined) first.change = event.change;
+  tieSinglePitches(last, event);
   if (event.marks === undefined) return;
   const { slur, hairpinEnd, ...starts } = event.marks;
   const startMarks: NoteMarks = { ...starts, ...(slur === 'start' ? { slur } : {}) };
