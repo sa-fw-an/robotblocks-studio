@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef, useState } from 'react';
-import type { KeyboardEvent, ReactNode } from 'react';
-import { DialogBox, Icon, IconButton, useFocusReturn } from '@rbs/plugin-api';
+import { useState } from 'react';
+import type { ReactNode } from 'react';
+import { DialogBox, Icon } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
+import { WindowDialog } from '../window/WindowDialog';
 import { PluginList } from './PluginList';
 import { PresetCards } from './PresetCards';
 import type { PresetCard } from './PresetCards';
@@ -56,15 +57,6 @@ function useToggles(props: PluginsScreenProps) {
 
 type Toggles = ReturnType<typeof useToggles>;
 
-function PluginsHeader({ titleId, props }: { titleId: string; props: PluginsScreenProps }) {
-  return (
-    <div className="rbs-dialog-header">
-      <h2 id={titleId}>{props.findText('plugins.title')}</h2>
-      <IconButton icon="close" label={props.findText('plugins.close')} onClick={props.close} />
-    </div>
-  );
-}
-
 type ToolButtonProps = { icon: IconName; words: string; isDisabled?: boolean; onClick: () => void };
 
 function ToolButton({ icon, words, isDisabled = false, onClick }: ToolButtonProps): ReactNode {
@@ -115,23 +107,6 @@ function PluginTools({ props, search, setSearch, toggles }: PluginToolsProps): R
   );
 }
 
-// It takes focus when it opens, like every dialog, so Escape reaches it, and gives it back on close (09 §13.1).
-function useScreenFocus() {
-  const screenRef = useRef<HTMLDivElement>(null);
-  useFocusReturn();
-  useEffect(() => {
-    screenRef.current?.focus();
-  }, []);
-  return screenRef;
-}
-
-// Not modal, so the toolbar's Stop still works while it is open (09 §5).
-function closeOnEscape(event: KeyboardEvent, close: () => void): void {
-  if (event.key !== 'Escape') return;
-  event.preventDefault();
-  close();
-}
-
 type ToggleDialogProps = {
   question: ToggleQuestion;
   findText: PluginsScreenProps['findText'];
@@ -167,23 +142,17 @@ function ToggleDialog({ question, findText, answer }: ToggleDialogProps): ReactN
 /** The Plugins and presets screen: preset cards on top, then every plugin with an on/off switch (09 §5.1). */
 export function PluginsScreen(props: PluginsScreenProps): ReactNode {
   const { findText } = props;
-  const titleId = useId();
   const [search, setSearch] = useState('');
   const toggles = useToggles(props);
   const { question } = toggles;
-  const screenRef = useScreenFocus();
+  // Not modal, so the toolbar's Stop still works while it is open (09 §5).
   return (
-    <div
-      ref={screenRef}
-      tabIndex={-1}
-      className="rbs-dialog rbs-plugins-screen"
-      role="dialog"
-      aria-labelledby={titleId}
-      onKeyDown={(event) => {
-        closeOnEscape(event, props.close);
-      }}
+    <WindowDialog
+      title={findText('plugins.title')}
+      closeLabel={findText('plugins.close')}
+      close={props.close}
+      className="rbs-plugins-screen"
     >
-      <PluginsHeader titleId={titleId} props={props} />
       <PresetCards
         legend={findText('plugins.presets')}
         presets={props.presets}
@@ -196,6 +165,6 @@ export function PluginsScreen(props: PluginsScreenProps): ReactNode {
         <ToggleDialog question={question} findText={findText} answer={toggles.answer} />
       )}
       <PluginList state={props} chosen={props.chosen} search={search} toggle={toggles.toggle} />
-    </div>
+    </WindowDialog>
   );
 }
