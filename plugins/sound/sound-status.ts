@@ -7,16 +7,18 @@ type SoundHint = 'none' | 'loading' | 'tapToTurnOn' | 'pausedByDevice';
 // "Loading sounds…" shows only when loading takes longer than this (07 §10.1).
 const LOADING_HINT_DELAY_MILLISECONDS = 300;
 
-/** The sound hint now, and a way to hear when it changes, for the status bar piece. */
-export type SoundStatus = {
-  hint: () => SoundHint;
-  subscribe: (listener: () => void) => () => void;
-};
-
 type StatusFacts = { isLoading: boolean; isOn: boolean; wasOn: boolean };
 
+/** The sound hint now, a way to hear when it changes, and the facts it is worked out from. */
+type SoundStatus = {
+  hint: () => SoundHint;
+  subscribe: (listener: () => void) => () => void;
+  facts: StatusFacts;
+  tell(): void;
+};
+
 // A piece's view gets only its plugin's `api`, so each started plugin's status is found by its `api` (09 §3.1).
-const statuses = new WeakMap<PluginApi, SoundStatus & { facts: StatusFacts; tell(): void }>();
+const statuses = new WeakMap<PluginApi, SoundStatus>();
 
 function hintFor(facts: StatusFacts): SoundHint {
   if (facts.isLoading) return 'loading';
@@ -30,7 +32,7 @@ export function startSoundStatus(api: PluginApi, output: SoundOutput): void {
   const listeners = new Set<() => void>();
   const facts: StatusFacts = { isLoading: false, isOn: output.isUnlocked(), wasOn: false };
   let saidHint = hintFor(facts);
-  const status = {
+  const status: SoundStatus = {
     facts,
     hint: () => hintFor(facts),
     subscribe(listener: () => void) {
@@ -53,19 +55,15 @@ export function startSoundStatus(api: PluginApi, output: SoundOutput): void {
   });
 }
 
-function findStatus(api: PluginApi) {
+export function findSoundStatus(api: PluginApi): SoundStatus {
   const status = statuses.get(api);
   if (status === undefined) throw new Error('The sound plugin has not started');
   return status;
 }
 
-export function findSoundStatus(api: PluginApi): SoundStatus {
-  return findStatus(api);
-}
-
 /** Waits for `loading`, saying "Loading sounds…" if it takes a while (07 §10.1). */
 export async function showWhileLoading(api: PluginApi, loading: Promise<unknown>): Promise<void> {
-  const status = findStatus(api);
+  const status = findSoundStatus(api);
   const timer = setTimeout(() => {
     status.facts.isLoading = true;
     status.tell();
