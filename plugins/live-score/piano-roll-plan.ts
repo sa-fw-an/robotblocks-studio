@@ -1,11 +1,13 @@
 import type { LiveNote } from './live-score';
 import { hertzToSemitones, readPitch, spellKey, trueSemitones } from './read-pitch';
 
-/** One pitch as a piano-roll bar: how high it really sounds in semitones above C0, and how many cents it is from the nearest key. */
+/** One pitch as a piano-roll bar: how high it really sounds in semitones above C0, how many cents it is from the nearest key,
+ * and whether a tie held it on from the bar before, so it is drawn joined to that bar. */
 export type RollBar = {
   note: LiveNote;
   text: string;
   block: string;
+  isHeld: boolean;
   semitones: number;
   nearestKey: number;
   centsFromKey: number;
@@ -24,13 +26,13 @@ const MARGIN_KEYS = 1;
 
 // A pitch that is no name or hertz, which music never sends, is left off.
 function rollBars(note: LiveNote): RollBar[] {
-  return note.pitches.flatMap(({ text, block, hz }): RollBar[] => {
+  return note.pitches.flatMap(({ text, block, hz, isHeld }): RollBar[] => {
     const pitch = readPitch(text);
     if (pitch === undefined) return [];
     const semitones = hz === undefined ? trueSemitones(pitch) : hertzToSemitones(hz);
     const nearestKey = Math.round(semitones);
     const centsFromKey = Math.round((semitones - nearestKey) * CENTS_PER_SEMITONE);
-    return [{ note, text, block, semitones, nearestKey, centsFromKey }];
+    return [{ note, text, block, isHeld, semitones, nearestKey, centsFromKey }];
   });
 }
 

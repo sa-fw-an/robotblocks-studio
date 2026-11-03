@@ -12,7 +12,7 @@ function noteOf(pitches: string[]): LiveNote {
     wholeNotesPlayed: makeFraction(0, 1),
     noteValue: makeFraction(1, 4),
     block: 'n1',
-    pitches: pitches.map((text) => ({ text, block: 'p1' })),
+    pitches: pitches.map((text) => ({ text, block: 'p1', isHeld: false })),
     drums: [],
     bar: 1,
   };
@@ -45,7 +45,7 @@ test('a pitch that says its hertz sits at the height it really sounds, not at it
   const note = noteOf(['E♯ 4']);
   // A 19-step E♯ 4 sounds 6/19 of an octave above C 4, between E and F.
   const hz = 261.6255653 * 2 ** (6 / 19);
-  note.pitches = [{ text: 'E♯ 4', block: 'p1', hz }];
+  note.pitches = [{ text: 'E♯ 4', block: 'p1', hz, isHeld: false }];
   expect(rollOf([note]).bars[0]?.semitones).toBeCloseTo(C4 + (6 * 12) / 19);
 });
 
@@ -54,4 +54,13 @@ test('rows are named by key, with sharps for the black keys', () => {
   expect(keyName(C4 + 6)).toBe('F♯4');
   expect(isBlackKey(C4 + 1)).toBe(true);
   expect(isBlackKey(C4 + 4)).toBe(false);
+});
+
+test('a pitch a tie held on is a bar marked held, so it is drawn joined to the bar before', () => {
+  const held = noteOf(['C 4']);
+  held.pitches = [{ text: 'C 4', block: 'p2', isHeld: true }];
+
+  const roll = rollOf([noteOf(['C 4']), held]);
+
+  expect(roll.bars.map((bar) => bar.isHeld)).toEqual([false, true]);
 });
