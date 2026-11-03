@@ -1,6 +1,13 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { expectSettingsClosed, openApp, openExample, pickPreset } from './app-page';
+import {
+  chooseProjectAction,
+  expectSettingsClosed,
+  openApp,
+  openExample,
+  pickPreset,
+  workspaceBlocks,
+} from './app-page';
 import {
   countDrawnPixels,
   openTestProject,
@@ -35,6 +42,28 @@ test.describe('on a phone', () => {
 
     await expectDialogsClosed(page);
   });
+});
+
+test('Merge adds an example to a project with blocks, which keeps its title; one Undo takes it back', async ({
+  page,
+}) => {
+  await openApp(page);
+  await openExample(page, 'Frere Jacques');
+  const blocksBefore = await workspaceBlocks(page).count();
+
+  await chooseProjectAction(page, 'Examples…');
+  const examples = page.getByRole('dialog', { name: 'Examples' });
+  await examples.getByRole('button', { name: 'Musical tree', exact: true }).click();
+  await page
+    .getByRole('alertdialog', { name: 'Replace or merge?' })
+    .getByRole('button', { name: 'Merge', exact: true })
+    .click();
+
+  await expectDialogsClosed(page);
+  await expect(page.locator('.rbs-title-name')).toHaveText('Frere Jacques');
+  await expect.poll(() => workspaceBlocks(page).count()).toBeGreaterThan(blocksBefore);
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(workspaceBlocks(page)).toHaveCount(blocksBefore);
 });
 
 // Musical tree plays the default synth, whose notes start oscillators the page can count.
