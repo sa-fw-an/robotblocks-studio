@@ -1,6 +1,6 @@
 import type { Kernel } from '@rbs/kernel';
 import type { BlockId, Position, Project } from '@rbs/plugin-api';
-import { useRef, useState, useSyncExternalStore } from 'react';
+import { useRef, useSyncExternalStore } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
@@ -10,23 +10,20 @@ import type { ProjectSource } from '../project-source';
 import type { AppStorage } from '../storage';
 import { useFileActions } from '../storage/index';
 import type { ProjectStorage } from '../storage/index';
-import { listBaseSettings, readBaseSettings } from './base-settings';
+import { readBaseSettings } from './base-settings';
 import { HelpButton } from './HelpButton';
 import type { InstallOffer } from './install-offer';
 import type { BaseSettingValues } from './base-settings';
 import { useDrawingFrames } from './due-visuals';
 import type { ExampleProject } from './ExamplesList';
-import { IconButton } from '@rbs/plugin-api';
 import type { DrawingEngine } from './due-visuals';
 import { useLayoutSize } from './layout-size';
 import { PhoneBar } from './PhoneBar';
-import { ProjectActions } from './ProjectActions';
 import type { PhoneView } from './PhoneBar';
 import { listPieces } from './piece-order';
 import type { PieceParts } from './PieceView';
 import type { RunEngine, RunSource } from './run-source';
-import { listSettingSections } from './setting-sections';
-import { SettingsScreen } from './SettingsScreen';
+import { SettingsButton } from './SettingsButton';
 import { StatusBar } from './StatusBar';
 import { Toolbar } from './Toolbar';
 import { usePhoneView } from './use-phone-view';
@@ -140,67 +137,6 @@ function useWindowSetup(rootRef: RefObject<HTMLDivElement | null>, props: AppWin
   useWindowKeys(rootRef, { ...props, files });
   useDrawingFrames(props.engine);
   return { settings, fileDialogs: files.dialogs };
-}
-
-// The settings screen lists the App's own sections, then one per plugin (09 §12).
-function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
-  const { kernel } = props;
-  const sections = listSettingSections(
-    listBaseSettings(Object.keys(props.languages)),
-    kernel.registry.settings,
-    kernel.plugins,
-    props.findText,
-  );
-  const projectActions = (
-    <ProjectActions
-      storage={props.projectStorage}
-      findText={props.findText}
-      announcer={props.announcer}
-      examples={props.examples}
-      openPlugins={props.openPlugins}
-      closeSettings={props.close}
-      exportParts={{
-        kernel,
-        readProject: () => props.project.read(),
-        lastSeed: () => props.run.read().seed,
-        whileExporting: (work) => props.run.whileExporting(work),
-        blocksPicture: props.blocksPicture,
-        playerPage: props.playerPage,
-      }}
-      plugins={kernel.plugins.map((plugin) => plugin.info)}
-      openTool={(tool) => {
-        props.toolStore.open(tool);
-      }}
-      presets={props.presets}
-      mergeSpot={props.mergeSpot}
-      installOffer={props.installOffer}
-    />
-  );
-  return <SettingsScreen {...props} sections={sections} projectActions={projectActions} />;
-}
-
-// The gear button and the screen it opens, with the project actions as its first section (09 §5, §12).
-function SettingsButton(props: AppWindowProps): ReactNode {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <>
-      <IconButton
-        icon="settings"
-        label={props.findText('window.openSettings')}
-        onClick={() => {
-          setIsOpen(true);
-        }}
-      />
-      {isOpen && (
-        <Settings
-          {...props}
-          close={() => {
-            setIsOpen(false);
-          }}
-        />
-      )}
-    </>
-  );
 }
 
 // The Stage tab shows only when a plugin fills the stage space (09 §3.2).
