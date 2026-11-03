@@ -119,6 +119,7 @@
       "status": "Status"
     },
     "untitled": "Untitled project",
+    "renameProject": "Rename {title}",
     "undo": "Undo",
     "redo": "Redo",
     "runControls": "Run controls",

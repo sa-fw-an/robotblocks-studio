@@ -117,6 +117,7 @@
       "status": "Estado"
     },
     "untitled": "Proyecto sin nombre",
+    "renameProject": "Cambiar el nombre de {title}",
     "undo": "Deshacer",
     "redo": "Rehacer",
     "runControls": "Controles",

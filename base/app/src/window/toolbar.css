@@ -42,20 +42,76 @@
   padding-inline-end: 0.5rem;
 }
 
-/* A long title is cut with "…"; the whole title is in its tip (09 §14). */
+/* The title is a quiet button that renames the project. It is a 44 px touch target that takes only one line
+   of room: the extra hangs above and under the words (09 §8.1). */
 .rbs-title-name {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: var(--rbs-touch);
+  min-height: var(--rbs-touch);
+  margin-block: calc((1.25em - var(--rbs-touch)) / 2);
+  margin-inline-start: -0.25rem;
+  padding: 0;
+  font: inherit;
   font-size: 0.9375rem;
   font-weight: var(--rbs-weight-strong);
   line-height: 1.25;
+  color: inherit;
+  background: transparent;
+  border: none;
+  text-align: start;
+  cursor: text;
+}
+
+/* A long title is cut with "…"; the whole title is in its tip (09 §14). */
+.rbs-title-words {
+  min-width: 0;
+  padding-inline: 0.25rem;
+  border-radius: var(--rbs-radius-control);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition: background-color var(--rbs-motion-fast) var(--rbs-ease-out);
 }
 
+.rbs-title-name:hover .rbs-title-words {
+  background: var(--rbs-surface-hover);
+}
+
+/* The focus ring goes round the words, not round the tall touch target. */
+.rbs-window .rbs-title-name:focus-visible {
+  outline: none;
+}
+
+.rbs-title-name:focus-visible .rbs-title-words {
+  outline: var(--rbs-focus-outline);
+  outline-offset: var(--rbs-focus-offset);
+}
+
+/* Drawn after the title's touch target, so a Download button in the save state still gets its presses. */
 .rbs-title-save {
+  position: relative;
   color: var(--ui-muted);
   font-size: var(--rbs-text-xs);
   line-height: 1.3;
+}
+
+/* The rename box, drawn like every text box (look.css). Text of 16 px or more keeps a phone from zooming in when its keyboard opens. */
+.rbs-title-field {
+  box-sizing: border-box;
+  width: 14rem;
+  max-width: 100%;
+  min-height: var(--rbs-touch);
+  padding: 0 0.5rem;
+  font-size: max(1rem, 16px);
+  font-weight: var(--rbs-weight-strong);
+}
+
+/* While renaming, the save state steps aside, so the box fits and the toolbar keeps its height. */
+.rbs-title:has(.rbs-title-field) .rbs-title-save {
+  display: none;
 }
 
 /* Undo and redo are one small group, set apart from the title by a hairline. */
