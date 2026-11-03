@@ -2,8 +2,7 @@ import type { ReactNode } from 'react';
 import { ARM_WIDTH, NOTCH_DEPTH, ROW_HEIGHT, START_CAP_HEIGHT } from '@rbs/plugin-api';
 import { BlockShape, blockHeight, blockWidth } from './block-shape';
 import type { BlockShapeProps } from './block-shape';
-
-type Find = (key: string) => string;
+import type { Find } from './window-parts';
 
 // Room round the blocks, so their outlines and the tab under the last one aren't cut off.
 const EDGE = 2;
