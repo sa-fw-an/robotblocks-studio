@@ -3,16 +3,17 @@ import type { ReactNode } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
 import type { Position } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
-import { downloadProject } from './download-file';
 import { OpenChoiceQuestion, openProjectFile, useOpenChoice } from './open-choice';
 import { pickProjectFile } from './pick-file';
+import { saveProjectFile } from './save-file';
+import type { SaveWay } from './save-file';
 import type { ProjectStorage } from './project-storage';
 import { SameProjectDialog } from './same-project-question';
 import { fileProblemText, useSameProjectChoice } from './use-my-projects';
 
 /** Saving and opening project files from anywhere in the window, like Ctrl/Cmd+S and Ctrl/Cmd+O (09 §7.1). */
 export type FileActions = {
-  save: () => void;
+  save: (way: SaveWay) => void;
   open: () => void;
   /** The questions and problems these actions show. Draw it somewhere in the window. */
   dialogs: ReactNode;
@@ -26,26 +27,25 @@ type FileActionsParts = {
 
 type FileProblem = { title: string; words: string };
 
-function FileProblemDialog(props: { problem: FileProblem; findText: FindText; close: () => void }) {
-  return (
-    <DialogBox
-      role="alertdialog"
-      title={props.problem.title}
-      confirm={{ words: props.findText('storage.ok'), press: props.close }}
-    >
-      <p>{props.problem.words}</p>
-    </DialogBox>
-  );
-}
-
 // A file that can't be opened says why; a save that fails says so. Other open errors go on to the app.
 function useFileProblem(findText: FindText) {
   const [problem, setProblem] = useState<FileProblem>();
+  const dialog = problem !== undefined && (
+    <DialogBox
+      role="alertdialog"
+      title={problem.title}
+      confirm={{
+        words: findText('storage.ok'),
+        press: () => {
+          setProblem(undefined);
+        },
+      }}
+    >
+      <p>{problem.words}</p>
+    </DialogBox>
+  );
   return {
-    problem,
-    close: () => {
-      setProblem(undefined);
-    },
+    dialog,
     showOpenProblem: (error: unknown) => {
       const words = fileProblemText(error, findText);
       setProblem({ title: findText('storage.openFailed'), words });
@@ -65,9 +65,9 @@ export function useFileActions({ storage, findText, mergeSpot }: FileActionsPart
   const { pendingChoice, choose } = useSameProjectChoice();
   const fileProblem = useFileProblem(findText);
   async function open(): Promise<void> {
-    const file = await pickProjectFile();
-    if (file === undefined) return;
-    await openProjectFile({ storage, askHowToOpen, mergeSpot }, file, choose).catch(
+    const picked = await pickProjectFile(findText('storage.fileType'));
+    if (picked === undefined) return;
+    await openProjectFile({ storage, askHowToOpen, mergeSpot }, picked, choose).catch(
       fileProblem.showOpenProblem,
     );
   }
@@ -81,20 +81,17 @@ export function useFileActions({ storage, findText, mergeSpot }: FileActionsPart
           onAnswer={pendingChoice.answer}
         />
       )}
-      {fileProblem.problem !== undefined && (
-        <FileProblemDialog
-          problem={fileProblem.problem}
-          findText={findText}
-          close={fileProblem.close}
-        />
-      )}
+      {fileProblem.dialog}
     </>
   );
   return {
-    save: () =>
-      void downloadProject(storage, findText('storage.untitled')).catch(
-        fileProblem.showSaveProblem,
-      ),
+    save: (way) => {
+      const words = {
+        untitled: findText('storage.untitled'),
+        fileType: findText('storage.fileType'),
+      };
+      saveProjectFile(storage, words, way).catch(fileProblem.showSaveProblem);
+    },
     open: () => void open(),
     dialogs,
   };

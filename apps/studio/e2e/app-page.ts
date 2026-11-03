@@ -84,11 +84,19 @@ export async function expectSettingsClosed(page: Page): Promise<void> {
   await expect(page.getByRole('button', { name: 'Settings', exact: true })).toBeFocused();
 }
 
+/** Takes Chrome's file pickers away, which Playwright can't answer, so files go up and down as in Safari and Firefox (10 §8). */
+export async function withoutFilePickers(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    Object.assign(window, { showOpenFilePicker: undefined, showSaveFilePicker: undefined });
+  });
+}
+
 /** Opens a project file through My Projects, as a user picking it from their computer would. */
 export async function openFile(
   page: Page,
   file: { name: string; mimeType: string; buffer: Buffer },
 ): Promise<void> {
+  await withoutFilePickers(page);
   await chooseProjectAction(page, 'My projects…');
   await page.getByLabel('Open a file…').setInputFiles(file);
   await replaceIfAsked(page, page.getByRole('dialog', { name: 'My Projects' }));

@@ -6,8 +6,8 @@ import type { Announcer } from '../access/announcer';
 import { ExportList } from '../export/ExportList';
 import type { ExportParts } from '../export/export-project';
 import type { FindText } from '../find-text';
-import { downloadProject, MyProjects } from '../storage/index';
-import type { ProjectStorage } from '../storage/index';
+import { findFilePickers, MyProjects, useFileActions } from '../storage/index';
+import type { FileActions, ProjectStorage } from '../storage/index';
 import { ExamplesList } from './ExamplesList';
 import { OpenPresetForm, SavePresetForm } from './PresetForms';
 import type { PresetActions } from './PresetForms';
@@ -83,9 +83,30 @@ function listSettingsActions(props: ProjectActionsProps): ProjectAction[] {
   }));
 }
 
+// Save as… shows only where the browser has file pickers; elsewhere every save is a new download (10 §8).
+function listSaveActions(findText: FindText, save: FileActions['save']): ProjectAction[] {
+  const saveToFile: ProjectAction = {
+    words: findText('window.project.saveToFile'),
+    icon: 'download',
+    act: () => {
+      save('save');
+    },
+  };
+  if (findFilePickers() === undefined) return [saveToFile];
+  const saveAs: ProjectAction = {
+    words: findText('window.project.saveAs'),
+    icon: 'file',
+    act: () => {
+      save('saveAs');
+    },
+  };
+  return [saveToFile, saveAs];
+}
+
 function listActions(
   props: ProjectActionsProps,
   openDialog: (dialog: OpenDialog) => void,
+  save: FileActions['save'],
 ): ProjectAction[] {
   const { storage, findText, closeSettings } = props;
   const opens = (dialog: OpenDialog) => () => {
@@ -102,11 +123,7 @@ function listActions(
     },
     { words: findText('window.project.myProjects'), icon: 'folder', act: opens('myProjects') },
     { words: findText('window.project.examples'), icon: 'book', act: opens('examples') },
-    {
-      words: findText('window.project.saveToFile'),
-      icon: 'download',
-      act: () => void downloadProject(storage, findText('storage.untitled')),
-    },
+    ...listSaveActions(findText, save),
     ...listPluginActions(props, openDialog),
     {
       words: findText('window.project.plugins'),
@@ -246,10 +263,11 @@ function ProjectDialog(props: ProjectDialogProps) {
 /** New project, My projects, Examples, Save to a file, Plugins and presets, Keyboard shortcuts and the plugins' actions: the Project section of Settings (09 §5, §7.1, §12). */
 export function ProjectActions(props: ProjectActionsProps): ReactNode {
   const [dialog, setDialog] = useState<OpenDialog>();
+  const files = useFileActions(props);
   return (
     <>
       <ul className="rbs-project-actions">
-        {listActions(props, setDialog).map((action) => (
+        {listActions(props, setDialog, files.save).map((action) => (
           <li key={action.words}>
             <button type="button" onClick={action.act}>
               <Icon name={action.icon} />
@@ -265,6 +283,7 @@ export function ProjectActions(props: ProjectActionsProps): ReactNode {
           setDialog(undefined);
         }}
       />
+      {files.dialogs}
     </>
   );
 }

@@ -1,7 +1,7 @@
 import { STORE_NAMES } from './database';
 import type { Database, StoreName, Write } from './database';
 
-const DATABASE_VERSION = 2; // 2 added the appState store
+const DATABASE_VERSION = 3; // 2 added the appState store, 3 the fileHandles store
 
 function finished(request: IDBRequest): Promise<unknown> {
   return new Promise((resolve, reject) => {

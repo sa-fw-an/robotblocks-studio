@@ -15,12 +15,17 @@ export function makeMemoryDatabase(): MemoryDatabase {
   }
   const database: MemoryDatabase = {
     stores,
-    read: (store, key) => Promise.resolve(structuredClone(storeOf(store).get(key))),
+    read: (store, key) => {
+      const value = storeOf(store).get(key);
+      return Promise.resolve(store === 'fileHandles' ? value : structuredClone(value));
+    },
     readAll: (store) => Promise.resolve(structuredClone([...storeOf(store).entries()])),
     write: (writes) => {
       if (database.failWith !== undefined) return Promise.reject(database.failWith);
       for (const entry of writes) {
         if ('remove' in entry) storeOf(entry.store).delete(entry.key);
+        // A browser keeps a real file handle; the tests' fake handles have functions, which can't be cloned.
+        else if (entry.store === 'fileHandles') storeOf(entry.store).set(entry.key, entry.value);
         else storeOf(entry.store).set(entry.key, structuredClone(entry.value));
       }
       return Promise.resolve();

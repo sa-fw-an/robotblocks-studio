@@ -5,6 +5,7 @@ import type { Position } from '@rbs/plugin-api';
 import type { OpenProblem } from '@rbs/program';
 import type { FindText } from '../find-text';
 import { fillWords } from '../window/language-files';
+import type { PickedFile } from './pick-file';
 import type { ChooseForSameProject } from './project-files';
 import type { ProjectStorage } from './project-storage';
 
@@ -56,16 +57,29 @@ export type FileOpening = {
   mergeSpot: () => Position;
 };
 
+// The project opened from a file keeps the file, so Save writes back to it (10 §8). A merged file stays apart.
+async function openInPlace(
+  storage: ProjectStorage,
+  bytes: Uint8Array,
+  picked: PickedFile,
+  choose: ChooseForSameProject,
+): Promise<OpenProblem[]> {
+  const problems = await storage.openFromFile(bytes, choose);
+  const { handle } = picked;
+  if (handle !== undefined) await storage.keepFileHandle(storage.currentProject().id, handle);
+  return problems;
+}
+
 /** Opens a project file the way the user chooses. My Projects and Ctrl/Cmd+O both open files this way. */
 export async function openProjectFile(
   { storage, askHowToOpen, mergeSpot }: FileOpening,
-  file: File,
+  picked: PickedFile,
   choose: ChooseForSameProject,
 ): Promise<OpenProblem[] | undefined> {
-  const choice = await askHowToOpen(file.name);
-  const bytes = new Uint8Array(await file.arrayBuffer());
+  const choice = await askHowToOpen(picked.file.name);
+  const bytes = new Uint8Array(await picked.file.arrayBuffer());
   const ways = {
-    replace: () => storage.openFromFile(bytes, choose),
+    replace: () => openInPlace(storage, bytes, picked, choose),
     merge: (at: Position) => storage.mergeFromFile(bytes, at),
   };
   return openAsChosen(choice, ways, mergeSpot);
