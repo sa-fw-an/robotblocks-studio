@@ -356,6 +356,9 @@
     "sameProject": "This project is already in My Projects:",
     "replace": "Replace it",
     "keepBoth": "Keep both",
+    "openChoice": {
+      "mergeStep": "Merge a project"
+    },
     "saved": "Saved",
     "saving": "Saving…",
     "full": "We couldn't save. Your browser is out of space. Download your project now.",

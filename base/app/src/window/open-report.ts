@@ -29,7 +29,7 @@ function readProblems(data: PlainValue): ReportedProblem[] {
   });
 }
 
-/** Makes the open report. Every opened project replaces it, so a clean project hides an old report. */
+/** Makes the open report. Every opened or merged project replaces it, so a clean project hides an old report. */
 export function makeOpenReport(messages: Pick<Kernel['messages'], 'on'>): OpenReport {
   let problems: readonly ReportedProblem[] = [];
   const listeners = new Set<() => void>();
@@ -37,9 +37,11 @@ export function makeOpenReport(messages: Pick<Kernel['messages'], 'on'>): OpenRe
     problems = newProblems;
     for (const listener of listeners) listener();
   }
-  messages.on('program.opened', (message) => {
-    show(readProblems(message.data));
-  });
+  for (const name of ['program.opened', 'program.merged']) {
+    messages.on(name, (message) => {
+      show(readProblems(message.data));
+    });
+  }
   return {
     read: () => problems,
     subscribe(listener) {

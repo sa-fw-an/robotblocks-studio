@@ -425,6 +425,9 @@
     "sameProject": "Este proyecto ya está en Mis proyectos:",
     "replace": "Reemplazarlo",
     "keepBoth": "Guardar los dos",
+    "openChoice": {
+      "mergeStep": "Combinar un proyecto"
+    },
     "saved": "Guardado",
     "saving": "Guardando…",
     "full": "No pudimos guardar. Tu navegador no tiene más espacio. Descarga tu proyecto ahora.",
