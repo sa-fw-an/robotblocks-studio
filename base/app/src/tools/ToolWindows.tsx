@@ -2,6 +2,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import type { Kernel } from '@rbs/kernel';
 import type { ToolWindowMode } from '@rbs/plugin-api';
+import { pluginOfName } from '../full-name';
 import { useLayoutSize } from '../window/layout-size';
 import { ToolFrame } from './ToolFrame';
 import type { ShownTool, ToolFrameParts } from './ToolFrame';
@@ -11,10 +12,6 @@ import './tool-windows.css';
 
 /** What the tool windows need from the App: the store, the words, the user's settings and the plugins' tools. */
 export type ToolParts = ToolFrameParts & { kernel: Pick<Kernel, 'registry' | 'apiFor'> };
-
-function pluginOf(tool: string): string {
-  return tool.split('.')[0] ?? tool;
-}
 
 // Only tools of plugins that are on show; a window whose plugin was turned off closes (09 §14).
 function useShownTools({ store, kernel }: ToolParts): ShownTool[] {
@@ -27,7 +24,7 @@ function useShownTools({ store, kernel }: ToolParts): ShownTool[] {
   return open.flatMap((opened) => {
     const definition = tools.get(opened.tool);
     if (definition === undefined) return [];
-    return [{ open: opened, definition, api: kernel.apiFor(pluginOf(opened.tool)) }];
+    return [{ open: opened, definition, api: kernel.apiFor(pluginOfName(opened.tool)) }];
   });
 }
 

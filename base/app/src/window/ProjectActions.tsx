@@ -5,6 +5,7 @@ import type { PluginInfo } from '@rbs/plugin-api';
 import type { Announcer } from '../access/announcer';
 import type { ExportParts } from '../export/export-project';
 import type { FindText } from '../find-text';
+import { pluginOfName } from '../full-name';
 import { findFilePickers, useFileActions } from '../storage/index';
 import type { FileActions, ProjectStorage } from '../storage/index';
 import type { PresetActions } from './PresetForms';
@@ -66,7 +67,7 @@ function listSettingsActions(props: ProjectActionsProps): ProjectAction[] {
     icon: pluginIcon(action.icon),
     act: () => {
       props.closeSettings();
-      action.act(kernel.apiFor(fullName.slice(0, fullName.indexOf('.'))));
+      action.act(kernel.apiFor(pluginOfName(fullName)));
     },
   }));
 }
