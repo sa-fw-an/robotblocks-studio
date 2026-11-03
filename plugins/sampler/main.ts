@@ -4,6 +4,7 @@ import type { SoundService } from '../sound/services';
 import customSampleBlock from './blocks/custom-sample';
 import sampleInstrumentBlock from './blocks/sample-instrument';
 import samplerBlock from './blocks/sampler';
+import { adjustIncoming } from './incoming';
 import { forgetAddedSamples, registerSamples } from './register-samples';
 import { SamplerTool } from './tools/sampler-tool';
 import { redrawViews } from './view-redraw';
@@ -16,6 +17,7 @@ function followProject(api: PluginApi): void {
 
 export default definePlugin({
   blocks: [samplerBlock, sampleInstrumentBlock, customSampleBlock],
+  adjustIncoming,
   templates: [
     // The sampler block with a sound file sample inside, as our sample instrument.
     {
