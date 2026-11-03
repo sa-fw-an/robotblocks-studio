@@ -49,12 +49,12 @@ test('image whose bytes this browser lacks stops with "missing file"', async () 
   expect(() => pictureOf(world)).toThrow(new FakeFailure('missingFile'));
 });
 
-test('a headless render gives no picture', async () => {
+test('a headless render gives the picture too, so exports show it', async () => {
   const world = await startMedia({ assets: [PICTURE], turtle: TURTLE });
   await world.prepare(true);
   world.render.isOn = true;
 
-  expect(pictureOf(world)).toEqual({ picture: '' });
+  expect(pictureOf(world)).toEqual({ picture: expect.stringMatching(/^blob:/) as string });
 });
 
 test('a live run still gives pictures while a render gets ready, and after it', async () => {

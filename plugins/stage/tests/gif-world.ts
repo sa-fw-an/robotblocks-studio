@@ -20,18 +20,28 @@ export const RED_THEN_BLUE = writeGif({
 /** How many times the browser was asked to fetch a picture's bytes. */
 export const fetched = { count: 0 };
 
+// A plain ImageData, so tests outside a browser-like page can decode GIFs too.
+class FakeImageData {
+  constructor(
+    readonly data: Uint8ClampedArray,
+    readonly width: number,
+    readonly height: number,
+  ) {}
+}
+
 /** Stands in for the browser: `fetch` gives these bytes, and each decoded frame stays the ImageData it was made from. */
 export function stubBrowserGif(bytes: Uint8Array): void {
   fetched.count = 0;
+  vi.stubGlobal('ImageData', FakeImageData);
   vi.stubGlobal('fetch', () => {
     fetched.count += 1;
     return Promise.resolve(new Response(new Uint8Array(bytes)));
   });
-  vi.stubGlobal('createImageBitmap', (data: ImageData) => Promise.resolve(data));
+  vi.stubGlobal('createImageBitmap', (data: FakeImageData) => Promise.resolve(data));
 }
 
 /** The color a drawn frame shows, by name, from its one pixel. */
 export function colorOf(drawn: unknown): string {
-  if (!(drawn instanceof ImageData)) return 'not a frame';
+  if (!(drawn instanceof FakeImageData)) return 'not a frame';
   return drawn.data[0] === 255 ? 'red' : 'blue';
 }
