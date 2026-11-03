@@ -44,6 +44,12 @@ test('D minor names its sixth note ti flat', () => {
   expect(namesOf(makeKeyService(api).scaleNotes(8))[5]).toBe('tib 4');
 });
 
+test('with movable do on, F major still names its notes in fixed do, as tools hear them', () => {
+  const { api } = makeFakeApi({ settings: { key: 'F', mode: 'major', 'movable-do': true } });
+
+  expect(namesOf(makeKeyService(api).scaleNotes(4))).toEqual(['fa 4', 'sol 4', 'la 4', 'tib 4']);
+});
+
 test('a five-note mode goes on past its octave to give as many notes as asked', () => {
   const { api } = makeFakeApi({ settings: { key: 'C', mode: 'major-pentatonic' } });
 
