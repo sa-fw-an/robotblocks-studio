@@ -211,6 +211,7 @@ function windowProps(
     storage: fakeStorage.storage,
     userSettings: parts.userSettings,
     findText: options.findText ?? makeFindText(ENGLISH, ENGLISH),
+    appVersion: '4.5.6',
     wordsLanguage: options.wordsLanguage ?? 'en',
     languages: { en: 'English' },
     announcer: makeAnnouncer(),

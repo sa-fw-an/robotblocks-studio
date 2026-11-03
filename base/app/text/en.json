@@ -144,7 +144,19 @@
     "seed": "Seed {seed}",
     "pieceFailed": "This part stopped working",
     "openSettings": "Settings",
-    "help": { "open": "Help", "shortcuts": "Keyboard shortcuts" },
+    "help": { "open": "Help", "shortcuts": "Keyboard shortcuts", "about": "About" },
+    "about": {
+      "title": "About RobotBlocks Studio",
+      "close": "Close About",
+      "name": "RobotBlocks Studio",
+      "version": "Version {version}",
+      "licenceTitle": "Licence",
+      "licence": "RobotBlocks Studio is free software under the GNU Affero General Public License, version 3 or later (AGPL-3.0-or-later).",
+      "licenceMeaning": "In plain words: anyone may use it, study it, share it and change it. Whoever shares a changed copy, or runs one online for others to use, must share its code under the same licence.",
+      "thanksTitle": "Thanks",
+      "builtOn": "Built on earlier open-source work: some example projects, sounds, tables and code come from other free projects. The NOTICE.md file that comes with the code says who made them.",
+      "translators": "Thank you to everyone who translated the words into other languages."
+    },
     "settings": {
       "title": "Settings",
       "close": "Close settings",

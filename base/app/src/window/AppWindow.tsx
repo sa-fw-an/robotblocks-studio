@@ -56,6 +56,8 @@ export type AppWindowProps = {
   storage: AppStorage;
   userSettings: UserSettings;
   findText: FindText;
+  // The app's release version, which Help ▸ About shows; the join knows it from its build (09 §11).
+  appVersion: string;
   // The language findText speaks: the setting's, once its words have arrived (10 §3.2).
   wordsLanguage: string;
   // Each language the base has words for, by code, with its name in that language (09 §9.1).
@@ -226,7 +228,7 @@ function drawToolbar(props: AppWindowProps, parts: PieceParts, slowSeconds: numb
       slowSeconds={slowSeconds}
       registry={props.kernel.registry}
       parts={parts}
-      helpButton={<HelpButton findText={props.findText} />}
+      helpButton={<HelpButton findText={props.findText} appVersion={props.appVersion} />}
       settingsButton={<SettingsButton {...props} />}
     />
   );

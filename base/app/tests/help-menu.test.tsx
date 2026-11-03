@@ -45,3 +45,14 @@ test('Help ▸ Keyboard shortcuts opens the list of keys, and closing it gives f
   expect(screen.queryByRole('dialog', { name: 'Keyboard shortcuts' })).toBeNull();
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Help' }));
 });
+
+test('Help ▸ About shows the app version the join hands over, and the licence in plain words', async () => {
+  await showWindow();
+
+  fireEvent.click(within(openHelpMenu()).getByRole('menuitem', { name: 'About' }));
+  const dialog = screen.getByRole('dialog', { name: 'About RobotBlocks Studio' });
+  expect(within(dialog).getByText('Version 4.5.6')).toBeTruthy();
+  expect(within(dialog).getByText(/AGPL-3\.0-or-later/)).toBeTruthy();
+  expect(within(dialog).getByText(/In plain words/)).toBeTruthy();
+  expect(within(dialog).getByText(/NOTICE\.md/)).toBeTruthy();
+});
