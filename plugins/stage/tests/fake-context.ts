@@ -1,15 +1,24 @@
 import type { StageContext } from '../paint-drawing';
 
-/** A 2D context that paints nothing: it records each call by name, with its numbers and text. */
-export type FakeContext = StageContext & { calls: string[] };
+/** A 2D context that paints nothing: it records each call by name, with its numbers and text, and each picture drawn. */
+export type FakeContext = StageContext & { calls: string[]; drawnImages: unknown[] };
 
 /** The names of the recorded calls, in order, like `['beginPath', 'moveTo', 'stroke']`. */
 export function callNames(context: FakeContext): string[] {
   return context.calls.map((call) => call.slice(0, call.indexOf('(')));
 }
 
+// A call's text leaves out objects, so each picture drawn is kept as well.
+function recordImages(drawnImages: unknown[], recordCall: (...args: unknown[]) => void) {
+  return (...args: unknown[]) => {
+    drawnImages.push(args[0]);
+    recordCall(...args);
+  };
+}
+
 export function makeFakeContext(): FakeContext {
   const calls: string[] = [];
+  const drawnImages: unknown[] = [];
   const record = (name: string) => {
     return (...args: unknown[]) => {
       const shown = args.filter((arg) => typeof arg !== 'object').map((arg) => String(arg));
@@ -18,6 +27,7 @@ export function makeFakeContext(): FakeContext {
   };
   return {
     calls,
+    drawnImages,
     setTransform: record('setTransform'),
     clearRect: record('clearRect'),
     fillRect: record('fillRect'),
@@ -34,7 +44,7 @@ export function makeFakeContext(): FakeContext {
     scale: record('scale'),
     rotate: record('rotate'),
     fillText: record('fillText'),
-    drawImage: record('drawImage'),
+    drawImage: recordImages(drawnImages, record('drawImage')),
     fillStyle: '',
     strokeStyle: '',
     lineWidth: 1,

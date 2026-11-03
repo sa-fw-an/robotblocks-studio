@@ -21,19 +21,20 @@ function pictureAfter(api: PluginApi, bookings: readonly Booking[]): StageEndPic
     grid: picture.grid,
     middle: picture.middle,
     drawings: picture.drawings,
-    sprites: dressedSprites(picture).map((dressed) => dressed.sprite),
+    sprites: dressedSprites(picture).map(({ sprite, shownAt }) => ({ sprite, shownAt })),
   };
 }
 
-/** Paints a whole picture at once, with the stage piece's rules: backdrop and grid, drawings, then sprites on top. */
+/** Paints a whole picture at once, with the stage piece's rules: backdrop and grid, drawings, then sprites on top as they show at `runTime`. */
 export function paintEndPicture(
   frame: StageFrame,
   picture: StageEndPicture,
   findImage: FindImage,
+  runTime: number,
 ): void {
   paintBackdrop(frame, picture.background, picture.grid);
   for (const drawing of picture.drawings) paintDrawing(frame.context, drawing);
-  paintSpritesOnTop(frame, picture.sprites, findImage);
+  paintSpritesOnTop(frame, picture.sprites, findImage, runTime);
 }
 
 /** The `stage.picture` service, for picture exporters (11 §6.2). */
@@ -41,10 +42,12 @@ export function makePictureService(api: PluginApi): StagePictureService {
   return {
     colorToCss,
     pictureAfter: (bookings) => pictureAfter(api, bookings),
-    async paint(bookings, { context, width, height }) {
+    // A still picture shows an animated GIF's frame at the end of the run, as Play leaves it then.
+    async paint(bookings, { context, width, height }, endTime) {
       const picture = pictureAfter(api, bookings);
-      const findImage = await loadImages(picture.sprites.map((sprite) => sprite.image));
-      paintEndPicture({ context, width, height, middle: picture.middle }, picture, findImage);
+      const findImage = await loadImages(picture.sprites.map(({ sprite }) => sprite.image));
+      const frame = { context, width, height, middle: picture.middle };
+      paintEndPicture(frame, picture, findImage, endTime);
     },
     startFilm: (bookings, canvas) => startFilm(api, bookings, canvas),
   };

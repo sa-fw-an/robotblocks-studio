@@ -34,7 +34,7 @@ A toolbar button, "Add a picture, sound or data file…", picks a file, keeps it
 
 ## Run hooks
 
-- `prepare`: on every run, live or headless, turns each added file the project uses into a URL and registers each sound as an instrument (`media.file-<asset id>`), so an export plays the sound files without an earlier Play. While a headless render runs blocks (`api.engine.isRendering()`, asked at each use) it shows no pictures and speaks nothing (07 §13.2).
+- `prepare`: on every run, live or headless, turns each added file the project uses into a URL and registers each sound as an instrument (`media.file-<asset id>`), so an export plays the sound files without an earlier Play. While a headless render runs blocks (`api.engine.isRendering()`, asked at each use) it speaks nothing (07 §13.2), but `show` and `costume` still give their pictures: the stage records them, so the PNG and video exports show them, animated GIFs included.
 - `stopped`: stops speaking. Turning the plugin off also lets go of the file URLs.
 
 ## Converted examples

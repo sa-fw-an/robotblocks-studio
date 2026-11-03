@@ -53,7 +53,7 @@ export async function startFilm(
         nextIndex += 1;
         booking = inTimeOrder[nextIndex];
       }
-      painter.paint();
+      painter.paint(runTime);
       context.setTransform(1, 0, 0, 1, 0, 0);
       context.drawImage(drawing.canvas, 0, 0);
       context.drawImage(sprites.canvas, 0, 0);

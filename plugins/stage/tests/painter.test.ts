@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { expect, test } from 'vitest';
-import type { StageDrawing } from '../services';
+import type { StageDrawing, StageSprite, StageSpriteLayer } from '../services';
 import { makeStagePainter } from '../stage-painter';
 import { addDrawing, listenToPicture, makePicture, placeSprite, setGrid } from '../stage-picture';
 import { callNames, makeFakeContext } from './fake-context';
@@ -20,6 +20,10 @@ function lineFrom(x: number): StageDrawing {
     ],
     pen: PEN,
   };
+}
+
+function spriteOf(image: string, size: number, layer: StageSpriteLayer): StageSprite {
+  return { image, at: { x: 0, y: 0 }, heading: 0, size, layer };
 }
 
 function startPainter() {
@@ -46,11 +50,11 @@ function countOf(names: string[], wanted: string): number {
 test('a usual frame paints only the drawings that are new since the last frame', () => {
   const { picture, painter, drawingContext } = startPainter();
   addDrawing(picture, lineFrom(0));
-  painter.paint();
+  painter.paint(0);
   drawingContext.calls.length = 0;
 
   addDrawing(picture, lineFrom(10));
-  painter.paint();
+  painter.paint(0);
 
   const names = callNames(drawingContext);
   expect(countOf(names, 'stroke')).toBe(1);
@@ -61,11 +65,11 @@ test('a new grid paints the whole picture again: backdrop, then every drawing', 
   const { picture, painter, drawingContext } = startPainter();
   addDrawing(picture, lineFrom(0));
   addDrawing(picture, lineFrom(10));
-  painter.paint();
+  painter.paint(0);
   drawingContext.calls.length = 0;
 
   setGrid(picture, 'cartesian');
-  painter.paint();
+  painter.paint(0);
 
   const names = callNames(drawingContext);
   expect(names[1]).toBe('fillRect');
@@ -75,7 +79,7 @@ test('a new grid paints the whole picture again: backdrop, then every drawing', 
 test('"The stage window is resized mid-run": the drawing is painted again at the new size', () => {
   const { picture, painter, drawingContext } = startPainter();
   addDrawing(picture, lineFrom(0));
-  painter.paint();
+  painter.paint(0);
   drawingContext.calls.length = 0;
 
   painter.resize(600, 450);
@@ -87,45 +91,20 @@ test('"The stage window is resized mid-run": the drawing is painted again at the
 
 test('sprites are painted on their own canvas, on top of the drawing', () => {
   const { picture, painter, spriteContext } = startPainter();
-  placeSprite(picture, 'stack-1', {
-    image: 'turtle.svg',
-    at: { x: 0, y: 0 },
-    heading: 0,
-    size: 40,
-    layer: 'actor',
-  });
+  placeSprite(picture, 'stack-1', spriteOf('turtle.svg', 40, 'actor'), 0);
 
-  painter.paint();
+  painter.paint(0);
 
   expect(callNames(spriteContext)).toContain('drawImage');
 });
 
 test('a turtle is painted over a picture shown after it, and turtles keep their age order', () => {
   const { picture, painter, spriteContext } = startPainter();
-  const at = { x: 0, y: 0 };
-  placeSprite(picture, 'turtle.s1', {
-    image: 'turtle.svg',
-    at,
-    heading: 0,
-    size: 40,
-    layer: 'actor',
-  });
-  placeSprite(picture, 'media.s1.1', {
-    image: 'big.png',
-    at,
-    heading: 0,
-    size: 800,
-    layer: 'scene',
-  });
-  placeSprite(picture, 'turtle.s2', {
-    image: 'turtle.svg',
-    at,
-    heading: 0,
-    size: 60,
-    layer: 'actor',
-  });
+  placeSprite(picture, 'turtle.s1', spriteOf('turtle.svg', 40, 'actor'), 0);
+  placeSprite(picture, 'media.s1.1', spriteOf('big.png', 800, 'scene'), 0);
+  placeSprite(picture, 'turtle.s2', spriteOf('turtle.svg', 60, 'actor'), 0);
 
-  painter.paint();
+  painter.paint(0);
 
   const drawn = spriteContext.calls.filter((call) => call.startsWith('drawImage'));
   expect(drawn).toEqual([
@@ -154,15 +133,10 @@ test('"50 turtles drawing together stay under about 16 ms per screen frame" (pai
   for (let frame = 0; frame < FRAME_COUNT; frame++) {
     for (let turtle = 0; turtle < TURTLE_COUNT; turtle++) {
       addDrawing(picture, lineFrom(turtle));
-      placeSprite(picture, `stack-${turtle}`, {
-        image: 'turtle.svg',
-        at: { x: turtle, y: frame },
-        heading: frame,
-        size: 40,
-        layer: 'actor',
-      });
+      const sprite = { ...spriteOf('turtle.svg', 40, 'actor'), at: { x: turtle, y: frame } };
+      placeSprite(picture, `stack-${turtle}`, { ...sprite, heading: frame }, 0);
     }
-    painter.paint();
+    painter.paint(0);
   }
   const msPerFrame = (performance.now() - started) / FRAME_COUNT;
 

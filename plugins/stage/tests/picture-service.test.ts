@@ -74,7 +74,7 @@ test('background, grid, scroll and sprites end as the last bookings left them', 
   expect(picture.background).toEqual(RED);
   expect(picture.grid).toBe('polar');
   expect(picture.middle).toEqual({ x: 120, y: -50 });
-  expect(picture.sprites).toEqual([SPRITE]);
+  expect(picture.sprites).toEqual([{ sprite: SPRITE, shownAt: 0 }]);
 });
 
 test('a sprite wears its costume in the picture after a render, and takes it off again', async () => {
@@ -91,8 +91,8 @@ test('a sprite wears its costume in the picture after a render, and takes it off
     booked('stage.costume', { id: 'a', costume: null }),
   ]);
 
-  expect(dressed.sprites).toEqual([{ ...SPRITE, ...costume }]);
-  expect(undressed.sprites).toEqual([SPRITE]);
+  expect(dressed.sprites).toEqual([{ sprite: { ...SPRITE, ...costume }, shownAt: 0 }]);
+  expect(undressed.sprites).toEqual([{ sprite: SPRITE, shownAt: 0 }]);
 });
 
 test('painting a whole picture paints the backdrop, each drawing, then the sprites on top', () => {
@@ -102,14 +102,16 @@ test('painting a whole picture paints the backdrop, each drawing, then the sprit
     grid: 'none' as const,
     middle: { x: 0, y: 0 },
     drawings: [line(0), line(10)],
-    sprites: [SPRITE],
+    sprites: [{ sprite: SPRITE, shownAt: 0 }],
   };
 
-  paintEndPicture({ context, width: 1200, height: 900, middle: picture.middle }, picture, () => ({
-    image: new Image(),
-    width: 40,
-    height: 40,
-  }));
+  const findImage = () => ({ image: new Image(), width: 40, height: 40 });
+  paintEndPicture(
+    { context, width: 1200, height: 900, middle: picture.middle },
+    picture,
+    findImage,
+    0,
+  );
 
   const names = callNames(context);
   expect(names[1]).toBe('fillRect');
@@ -122,11 +124,7 @@ test('the service paints a render with no sprites onto a canvas', async () => {
   const service = await pictureService();
   const context = makeFakeContext();
 
-  await service.paint([booked('stage.drawing', line(0))], {
-    context,
-    width: 1200,
-    height: 900,
-  });
+  await service.paint([booked('stage.drawing', line(0))], { context, width: 1200, height: 900 }, 0);
 
   expect(callNames(context)).toContain('stroke');
 });
