@@ -16,9 +16,27 @@ export function barLineX(at: number): number {
   return timeX(at) - BEFORE_NOTE;
 }
 
+// A bar's number is a button in the keyboard order that replays its bar (11 §6.4).
+function BarNumber({ x, top, bar, title }: { x: number; top: number; bar: number; title: string }) {
+  return (
+    <g
+      role="button"
+      className="live-score-note live-score-bar-number"
+      data-bar={bar}
+      data-x={x}
+      aria-label={title}
+    >
+      <title>{title}</title>
+      <text x={x} y={top - NUMBER_ABOVE} textAnchor="middle">
+        {bar}
+      </text>
+    </g>
+  );
+}
+
 type StaffBarsProps = { barLines: BarLine[]; top: number; bottom: number; labels: Labels };
 
-/** A staff's bars, each with its number, and a line from its top line to its bottom line before every bar but the first. A number is a button in the keyboard order that replays its bar (11 §6.4). */
+/** A staff's bars, each with its number, and a line from its top line to its bottom line before every bar but the first. A pickup, bar 0, has no number, as sheet music writes it. */
 export function StaffBars({ barLines, top, bottom, labels }: StaffBarsProps) {
   return barLines.map(({ at, bar }, index) => {
     const x = barLineX(at);
@@ -26,18 +44,7 @@ export function StaffBars({ barLines, top, bottom, labels }: StaffBarsProps) {
     return (
       <g key={bar} className="live-score-bar">
         {index > 0 && <line x1={x} x2={x} y1={top} y2={bottom} />}
-        <g
-          role="button"
-          className="live-score-note live-score-bar-number"
-          data-bar={bar}
-          data-x={x}
-          aria-label={title}
-        >
-          <title>{title}</title>
-          <text x={x} y={top - NUMBER_ABOVE} textAnchor="middle">
-            {bar}
-          </text>
-        </g>
+        {bar > 0 && <BarNumber x={x} top={top} bar={bar} title={title} />}
       </g>
     );
   });

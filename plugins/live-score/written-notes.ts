@@ -1,4 +1,4 @@
-import { addFractions, makeFraction } from '@rbs/plugin-api';
+import { addFractions, makeFraction, multiplyFractions, subtractFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import type {
   ScoreDrum,
@@ -58,18 +58,27 @@ function soundsOf(written: WrittenNote): PlannedSound[] {
   return [...pitches, ...drums];
 }
 
-/** A part's written notes and rests in order, each placed in its bar, with the key and meter in force. */
+// A pickup is the end of a bar, so its first note starts that far before the bar's end.
+function firstPlace(part: ScorePart): Fraction {
+  const { pickup, meter } = part;
+  if (pickup === undefined) return makeFraction(0, 1);
+  const barLength = multiplyFractions(makeFraction(meter.beatsPerBar, 1), meter.beatValue);
+  return subtractFractions(barLength, pickup);
+}
+
+/** A part's written notes and rests in order, each placed in its bar, with the key and meter in force. A pickup is bar 0, so bar 1 is the first full bar. */
 export function planWrittenNotes(part: ScorePart): PlannedNote[] {
   let key = part.key;
   let meter = part.meter;
+  const firstBar = part.pickup === undefined ? 1 : 0;
   return part.measures.flatMap((measure, index) => {
-    let place = makeFraction(0, 1);
+    let place = index === 0 ? firstPlace(part) : makeFraction(0, 1);
     return measure.notes.map((written) => {
       key = written.change?.key ?? key;
       meter = written.change?.meter ?? meter;
       const at = written.source?.at ?? 0;
       const seconds = written.source?.seconds ?? 0;
-      const note = { written, at, seconds, bar: index + 1, place, key, meter };
+      const note = { written, at, seconds, bar: firstBar + index, place, key, meter };
       place = addFractions(place, written.length);
       return { ...note, sounds: soundsOf(written) };
     });

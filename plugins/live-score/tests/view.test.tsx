@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import type { PlainObject, SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
+import { fakeProgram } from './fake-program';
 import { showLiveScore } from './show-live-score';
 
 afterEach(() => {
@@ -75,6 +76,27 @@ test('a bar line with its number goes before the note that starts bar 2; bar 1 h
   await liveScore.send(notePlayed(), notePlayed({ start: 2, wholeNotesPlayed: '1' }));
 
   expect(document.querySelector('[data-bar="2"] text')?.textContent).toBe('2');
+  expect(document.querySelectorAll('.live-score-bar line')).toHaveLength(1);
+});
+
+test('a pickup is a short first bar with no number, and bar 1 starts after it', async () => {
+  const liveScore = await showLiveScore((base) => {
+    base.program = fakeProgram({
+      s1: { name: 'music.pickup', slots: { length: '1/4' } },
+    }).program;
+  });
+
+  await liveScore.send(
+    RUN_STARTED,
+    { name: 'run.threadStarted', data: { stack: 's1', name: '' }, runTime: 0 },
+    notePlayed(),
+    notePlayed({ start: 0.5, wholeNotesPlayed: '1/4' }),
+  );
+
+  const numbers = [...document.querySelectorAll('[data-bar]')].map((bar) =>
+    bar.getAttribute('data-bar'),
+  );
+  expect(numbers).toEqual(['1']);
   expect(document.querySelectorAll('.live-score-bar line')).toHaveLength(1);
 });
 

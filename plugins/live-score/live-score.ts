@@ -1,6 +1,6 @@
 import type { BlockId, Fraction, SentMessage } from '@rbs/plugin-api';
 import type { HeardChange } from '../score/services';
-import { barAt, changeMeter, FIRST_BAR_COUNT } from './bars';
+import { barAt, changeMeter, FIRST_BAR_COUNT, startBars } from './bars';
 import type { BarCount } from './bars';
 import {
   readKeyChanged,
@@ -31,6 +31,8 @@ export type LiveThread = {
   notes: LiveNote[];
   moves: TurtleMoved[];
   passes: LivePass[];
+  // The length of the short bar before bar 1, in whole notes, from its stack's `music.pickup`.
+  pickup?: Fraction;
   bars: BarCount;
   // A meter set since the last note: it starts counting at the next note.
   nextBarLength?: Fraction;
@@ -80,10 +82,13 @@ function hearNote(score: LiveScore, message: SentMessage): void {
   const played = readNotePlayed(message.data);
   if (played === undefined) return;
   const thread = threadOf(score, played.thread);
-  if (thread.nextBarLength !== undefined) {
+  // A meter set before the first note is the one the thread starts in, not a change.
+  if (thread.notes.length === 0) {
+    thread.bars = startBars(thread.pickup, thread.nextBarLength ?? thread.bars.barLength);
+  } else if (thread.nextBarLength !== undefined) {
     thread.bars = changeMeter(thread.bars, played.wholeNotesPlayed, thread.nextBarLength);
-    thread.nextBarLength = undefined;
   }
+  thread.nextBarLength = undefined;
   const bar = barAt(thread.bars, played.wholeNotesPlayed);
   const change = thread.nextChange;
   thread.nextChange = undefined;

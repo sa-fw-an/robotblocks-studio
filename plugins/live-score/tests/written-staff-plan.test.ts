@@ -151,3 +151,14 @@ test('a tie on one pitch of a chord joins only that pitch, and the fresh pitch a
   expect(tiedSounds.map((sounds) => sounds.map((sound) => sound.pitch))).toEqual([[pitch('C#5')]]);
   expect(signsOf(partOf(bars))).toEqual([1, undefined, undefined, 1]);
 });
+
+test('a pickup is bar 0 and starts that far before the end of its bar', () => {
+  const part = partOf([[note(4, ['C5'])], [note(1, ['D5'])]], { pickup: makeFraction(1, 4) });
+
+  const plan = planWrittenStaff(part, 'pitch', 90);
+
+  expect(plan.notes.map(({ bar, place }) => [bar, place])).toEqual([
+    [0, makeFraction(3, 4)],
+    [1, makeFraction(0, 1)],
+  ]);
+});
