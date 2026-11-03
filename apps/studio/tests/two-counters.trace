@@ -9,10 +9,12 @@
 0.000 thread2 logic.printed {"text":"20","thread":2}
 0.000 thread2 logic.passStarted {"thread":2,"block":"b1","pass":3}
 0.000 thread2 logic.printed {"text":"30","thread":2}
+0.000 thread2 logic.loopEnded {"thread":2,"block":"b1"}
 0.000 thread2 run.threadEnded {"stack":"s2"}
 0.500 thread1 logic.passStarted {"thread":1,"block":"a1","pass":2}
 0.500 thread1 logic.printed {"text":"2","thread":1}
 1.000 thread1 logic.passStarted {"thread":1,"block":"a1","pass":3}
 1.000 thread1 logic.printed {"text":"3","thread":1}
+1.500 thread1 logic.loopEnded {"thread":1,"block":"a1"}
 1.500 thread1 run.threadEnded {"stack":"s1"}
 1.500 run.finished {}
