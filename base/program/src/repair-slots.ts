@@ -8,15 +8,11 @@ import type {
   SlotDefinition,
 } from '@rbs/plugin-api';
 import { sortedBlocks } from './block-order';
+import { assetIdOf } from './copy-blocks';
 import { pluggedBlockId } from './links';
 import type { OpenProblem } from './open-report';
 import { findDefinition } from './placeholders';
 import type { ProgramSetup } from './program-setup';
-
-function isAssetRef(value: ProjectSlotValue): boolean {
-  if (typeof value !== 'object' || value === null || isList(value)) return false;
-  return 'asset' in value && typeof value.asset === 'string';
-}
 
 function isAllowedOption(slot: SlotDefinition, value: ProjectSlotValue): boolean {
   if (typeof value !== 'string') return false;
@@ -31,7 +27,7 @@ const VALUE_CHECKS: Record<string, (value: ProjectSlotValue) => boolean> = {
   text: (value) => typeof value === 'string',
   name: (value) => typeof value === 'string',
   'yes-no': (value) => typeof value === 'boolean',
-  file: isAssetRef,
+  file: (value) => assetIdOf(value) !== undefined,
 };
 
 // Checks only the value's type, as the open check asks; rules like `min` are checked by the editor (04 §5.3).
