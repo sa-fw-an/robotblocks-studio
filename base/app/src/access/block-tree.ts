@@ -1,6 +1,7 @@
 import type { BlockId, Project } from '@rbs/plugin-api';
 import type { EditorView } from '../editor-view';
-import { listMouths, listPlugged, listSlots, sortStacks } from './block-places';
+import { listMouths, listPlugged, listSlots } from './block-places';
+import { sortStacks } from '../editor/project-places';
 import type { FindBlock } from '../editor/block-form';
 import type { BlockPlace } from './block-places';
 
