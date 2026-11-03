@@ -66,7 +66,7 @@ function fakeSongWriter(blocksEachPart: number): ImportSongService {
   return {
     partStacks: (song) =>
       song.parts.map((part) => ({
-        stack: { name: 'logic.start', slots: { name: part.instrument } },
+        stacks: [{ name: 'logic.start', slots: { name: part.instrument } }],
         blockCount: blocksEachPart,
       })),
   };

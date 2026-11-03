@@ -132,6 +132,78 @@ test('a long note under two short ones is held across them by a tie, not struck 
   expect(held).toEqual([[], [expect.closeTo(261.63, 1)]]);
 });
 
+// A piano track: C3 held for a whole note under E4 and G4 struck four times, a quarter note each.
+// After two quarter notes the tempo drops from 120 (the MIDI start) to 60, 1 000 000 microseconds.
+const HELD_BASS = oneTrackFile([
+  ...[0, 0xff, 0x03, 5, ...new TextEncoder().encode('Piano')],
+  ...[0, 0x90, 48, 100, 0, 0x90, 64, 100, 0, 0x90, 67, 100],
+  ...[0x83, 0x60, 0x80, 64, 0, 0, 0x80, 67, 0, 0, 0x90, 64, 100, 0, 0x90, 67, 100],
+  ...[0x83, 0x60, 0xff, 0x51, 3, 0x0f, 0x42, 0x40],
+  ...[0, 0x80, 64, 0, 0, 0x80, 67, 0, 0, 0x90, 64, 100, 0, 0x90, 67, 100],
+  ...[0x83, 0x60, 0x80, 64, 0, 0, 0x80, 67, 0, 0, 0x90, 64, 100, 0, 0x90, 67, 100],
+  ...[0x83, 0x60, 0x80, 64, 0, 0, 0x80, 67, 0, 0, 0x80, 48, 0],
+]);
+
+type Heard = { start: number; end: number; hz: number };
+
+// Times this close are one time; seconds add up with tiny rounding errors.
+const SAME_SECONDS = 1e-9;
+
+function numbersIn(data: PlainValue, field: string): number[] {
+  return listIn(data, field).filter((each) => typeof each === 'number');
+}
+
+// A pitch held on from the note before (a tie) lengthens the sound already heard, not a new one.
+function hearNote(heard: Heard[], data: PlainValue): void {
+  if (!isPlainObject(data) || typeof data.start !== 'number' || typeof data.length !== 'number') {
+    return;
+  }
+  const { start, length } = data;
+  const held = numbersIn(data, 'heldHz');
+  for (const hz of numbersIn(data, 'hz')) {
+    const before = heard.find(
+      (sound) => sound.hz === hz && Math.abs(sound.end - start) < SAME_SECONDS,
+    );
+    if (before !== undefined && held.includes(hz)) before.end = start + length;
+    else heard.push({ start, end: start + length, hz });
+  }
+}
+
+// Each sound as the listener hears it, "start length hertz" in seconds, in time order.
+async function heardNotes(base: TestBase): Promise<string[]> {
+  const result = await runHeadless(base.runParts, { seed: 1 });
+  expect(result.errors).toEqual([]);
+  const heard: Heard[] = [];
+  const played = result.messages.filter((message) => message.name === 'music.notePlayed');
+  for (const message of played) hearNote(heard, message.data);
+  return heard
+    .map(
+      (sound) =>
+        `${sound.start.toFixed(3)} ${(sound.end - sound.start).toFixed(3)} ${sound.hz.toFixed(1)}`,
+    )
+    .toSorted();
+}
+
+test('a held bass note under repeated chords is held once, in its own voice, in time through a tempo change', async () => {
+  const base = await startEmpty();
+
+  importInto(base, HELD_BASS);
+
+  const starts = base.program.read().stacks.map((stack) => base.program.read().blocks[stack.top]);
+  expect(starts.map((block) => block?.slots?.name)).toEqual(['Piano', 'Piano 2']);
+  expect(await heardNotes(base)).toEqual([
+    '0.000 0.500 329.6',
+    '0.000 0.500 392.0',
+    '0.000 3.000 130.8',
+    '0.500 0.500 329.6',
+    '0.500 0.500 392.0',
+    '1.000 1.000 329.6',
+    '1.000 1.000 392.0',
+    '2.000 1.000 329.6',
+    '2.000 1.000 392.0',
+  ]);
+});
+
 // Projects the MIDI exporter writes, then MIDI Import reads back: the same notes must sound at the same times.
 const ROUND_TRIPS = ['export-song.json', 'music-tempo-changes.json', 'frere-jacques-round.json'];
 

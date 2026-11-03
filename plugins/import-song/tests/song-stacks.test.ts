@@ -49,7 +49,7 @@ function outline(block: NewBlock, indent = ''): string[] {
 
 // The blocks inside the instrument of the first part's stack.
 function playedBlocks(song: ImportedSong): string[] {
-  const stack = songStacks(song, spellPitch)[0]?.stack;
+  const stack = songStacks(song, spellPitch)[0]?.stacks[0];
   if (stack === undefined) return [];
   const instrument = stack.inside?.do?.find((block) => block.name === 'music.set-instrument');
   return (instrument?.inside?.do ?? []).flatMap((block) => outline(block));
@@ -87,14 +87,80 @@ test('a long note under two short ones is cut where they change, in a tie that h
   ]);
 });
 
-test('a key struck again over a long note is not tied, so it is heard twice', () => {
-  const long = note(C4, '0', '1/2');
-  const song = { changes: [], parts: [part([long, note(E4, '0', '1/4'), note(E4, '1/4', '1/4')])] };
+// Every voice stack of the first part, each as its outline.
+function voiceOutlines(song: ImportedSong): string[][] {
+  return (songStacks(song, spellPitch)[0]?.stacks ?? []).map((stack) => outline(stack));
+}
 
-  expect(playedBlocks(song).filter((line) => !line.startsWith(' '))).toEqual([
-    'music.note 1/4',
-    'music.note 1/4',
+// C3 held for a half note under E4 and G4 struck twice, a quarter note each.
+function heldBassUnderChords(): ImportedNote[] {
+  const chords = ['0', '1/4'].flatMap((start) => [note(E4, start, '1/4'), note(G4, start, '1/4')]);
+  return [note(48, '0', '1/2'), ...chords];
+}
+
+test('a held bass note under repeated chords is held once, in its own voice', () => {
+  const song = { changes: [], parts: [part(heldBassUnderChords(), { name: 'Piano' })] };
+
+  const [chords, bass] = voiceOutlines(song);
+
+  expect(chords?.filter((line) => line.includes('music.note'))).toEqual([
+    '    music.note 1/4',
+    '    music.note 1/4',
   ]);
+  expect(bass).toEqual([
+    'logic.start Piano 2',
+    '  music.set-instrument sound.piano',
+    '    music.note 1/2',
+    '      music.pitch do 3',
+  ]);
+});
+
+test('every voice starts at the song start and has the tempo change at its time, so voices stay together', () => {
+  const changes: SongChange[] = [
+    { at: time('0'), kind: 'tempo', quartersPerMinute: 120 },
+    { at: time('1/4'), kind: 'tempo', quartersPerMinute: 60 },
+  ];
+  const song = { changes, parts: [part(heldBassUnderChords())] };
+
+  const voices = voiceOutlines(song);
+
+  expect(voices.map((voice) => voice.filter((line) => line.includes('set-tempo')))).toEqual([
+    ['  music.set-tempo 120 1/4', '    music.set-tempo 60 1/4'],
+    ['  music.set-tempo 120 1/4', '      music.set-tempo 60 1/4'],
+  ]);
+  expect(voices[1]?.slice(3)).toEqual([
+    '    music.tie',
+    '      music.note 1/4',
+    '        music.pitch do 3',
+    '      music.set-tempo 60 1/4',
+    '      music.note 1/4',
+    '        music.pitch do 3',
+  ]);
+});
+
+test('a part that needs no extra voice still gives one stack', () => {
+  const long = note(C4, '0', '1/2');
+  const song = { changes: [], parts: [part([long, note(E4, '0', '1/4'), note(G4, '1/4', '1/4')])] };
+
+  expect(voiceOutlines(song)).toHaveLength(1);
+});
+
+test('a note of a key that is still sounding goes in its own voice', () => {
+  const song = { changes: [], parts: [part([note(C4, '0', '1/2'), note(C4, '1/4', '1/2')])] };
+
+  expect(
+    voiceOutlines(song).map((voice) => voice.filter((line) => line.includes('music.note'))),
+  ).toEqual([['    music.note 1/2'], ['    music.note 1/4', '    music.note 1/2']]);
+});
+
+test('a drum part is never split into voices, even when its hits overlap', () => {
+  const hits = [
+    { ...note(36, '0', '1/2'), drum: 'kick' },
+    { ...note(36, '1/4', '1/2'), drum: 'kick' },
+  ];
+  const drums = part(hits, { isDrums: true, instrument: '' });
+
+  expect(songStacks({ changes: [], parts: [drums] }, spellPitch)[0]?.stacks).toHaveLength(1);
 });
 
 test('a gap between notes, and before the first, becomes a rest', () => {
@@ -145,7 +211,7 @@ test('a part starts with the tempo, meter and key, then its instrument, and take
     parts: [part([note(C4, '0', '1')], { name: 'Violin', instrument: 'sound.violin' })],
   };
 
-  const stack = songStacks(song, spellPitch)[0]?.stack;
+  const stack = songStacks(song, spellPitch)[0]?.stacks[0];
 
   expect(stack === undefined ? [] : outline(stack).slice(0, 5)).toEqual([
     'logic.start Violin',
@@ -191,7 +257,7 @@ test('a drum part plays its kit sounds for their lengths, with no instrument or 
   ];
   const drums = part([kick, snare], { isDrums: true, instrument: '' });
 
-  const stack = songStacks({ changes, parts: [drums] }, spellPitch)[0]?.stack;
+  const stack = songStacks({ changes, parts: [drums] }, spellPitch)[0]?.stacks[0];
 
   expect(stack === undefined ? [] : outline(stack)).toEqual([
     'logic.start',

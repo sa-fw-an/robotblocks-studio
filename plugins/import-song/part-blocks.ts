@@ -2,9 +2,10 @@ import type { MusicKeyService } from '../music/services';
 import type { NewBlock } from '../tools/services';
 import type { Key, TimedChange } from './change-blocks';
 import { findSegments, isHeldAcross, stepNotes } from './part-segments';
-import type { Segment } from './part-segments';
+import type { Segment, StepNote } from './part-segments';
 import type { ImportedPart, SongPitch } from './services';
 import { noteValueOf } from './song-steps';
+import { splitVoices } from './voices';
 
 /** What every part of one song shares: its steps, its changes, and how to spell its pitches. */
 export type SongGrid = {
@@ -99,11 +100,10 @@ function bodyBlocks(grid: SongGrid, segments: readonly Segment[], isDrums: boole
   return [...blocks, ...runBlocks(run)];
 }
 
-/** The Start stack that plays one part, named after it: the song's starting tempo, meter and key,
- * then the part's instrument holding its notes. A drum part needs no instrument. */
-export function partStack(grid: SongGrid, part: ImportedPart): NewBlock {
+// One voice's Start stack: the song's starting tempo, meter and key, then the part's instrument
+// holding the voice's notes. A drum part needs no instrument.
+function voiceStack(grid: SongGrid, part: ImportedPart, notes: StepNote[], name: string): NewBlock {
   const changeSteps = grid.changes.map((change) => change.step);
-  const notes = stepNotes(part.notes, grid.perWholeNote);
   const body = bodyBlocks(grid, findSegments(notes, changeSteps, part.isDrums), part.isDrums);
   const instrument: NewBlock = {
     name: 'music.set-instrument',
@@ -113,8 +113,25 @@ export function partStack(grid: SongGrid, part: ImportedPart): NewBlock {
   const inside = {
     do: [...changesAt(grid, 0, part.isDrums), ...(part.isDrums ? body : [instrument])],
   };
-  if (part.name === '') return { name: 'logic.start', inside };
-  return { name: 'logic.start', slots: { name: part.name }, inside };
+  if (name === '') return { name: 'logic.start', inside };
+  return { name: 'logic.start', slots: { name }, inside };
+}
+
+// The first voice takes the part's name; the next ones add their number, like "Piano 2".
+function voiceName(part: ImportedPart, index: number): string {
+  if (index === 0 || part.name === '') return part.name;
+  return `${part.name} ${String(index + 1)}`;
+}
+
+/** One Start stack for each voice of a part, so a note held while another key is struck again is
+ * held, not struck again. Each voice has every change at its time, so the voices keep together. */
+export function partStacks(grid: SongGrid, part: ImportedPart): NewBlock[] {
+  const notes = stepNotes(part.notes, grid.perWholeNote);
+  // A drum is never held, so a drum part needs no more voices.
+  const voices = part.isDrums ? [notes] : splitVoices(notes);
+  return voices.map((voiceNotes, index) =>
+    voiceStack(grid, part, voiceNotes, voiceName(part, index)),
+  );
 }
 
 /** How many blocks a block is, with every block inside it. */
