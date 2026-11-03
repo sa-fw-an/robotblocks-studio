@@ -9,7 +9,7 @@ export type Ruler = { drum: string; cells: RulerCell[] };
 
 // Pieces shorter than 1/256 are refused.
 const SHORTEST_BOTTOM = 256;
-// Each gap between taps rounds to the nearest 1/16 note, and a gap that rounds to nothing to a 1/32 note.
+// Each tap rounds to the nearest 1/16 note, and a piece that rounds to nothing becomes a 1/32 note.
 const TAP_STEPS = 16;
 const SHORTEST_TAP = makeFraction(1, 32);
 
@@ -49,9 +49,10 @@ export function joinWithNext(ruler: Ruler, cellIndex: number): Ruler {
   return replaceCells(ruler, cellIndex, 2, [joined]);
 }
 
-function roundToTapStep(wholeNotes: number): Fraction {
-  const steps = Math.round(wholeNotes * TAP_STEPS);
-  return steps === 0 ? SHORTEST_TAP : makeFraction(steps, TAP_STEPS);
+// Rounding each tap, not each gap, keeps small misses from adding up as the taps go on.
+function pieceUpToTap(used: Fraction, tap: number): Fraction {
+  const gap = subtractFractions(makeFraction(Math.round(tap * TAP_STEPS), TAP_STEPS), used);
+  return gap.top > 0 ? gap : SHORTEST_TAP;
 }
 
 /** Splits a piece where the taps fell, in tap mode. Each tap is in whole notes after the piece starts. */
@@ -60,10 +61,8 @@ export function splitByTaps(ruler: Ruler, cellIndex: number, taps: readonly numb
   if (cell === undefined) return ruler;
   const values: Fraction[] = [];
   let used = makeFraction(0, 1);
-  let last = 0;
   for (const tap of taps) {
-    const gap = roundToTapStep(tap - last);
-    last = tap;
+    const gap = pieceUpToTap(used, tap);
     const after = addFractions(used, gap);
     if (after.top * cell.value.bottom >= cell.value.top * after.bottom) break;
     values.push(gap);

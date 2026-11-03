@@ -47,6 +47,15 @@ test('turning a step on plays it, marks unsaved work and keeps the steps in this
   ]);
 });
 
+test('pressing the tonic, which always stays in, changes nothing: no Undo and no unsaved work', async () => {
+  const record = await showModeWheel();
+
+  fireEvent.click(screen.getByRole('checkbox', { name: 'do' }));
+
+  expect(screen.getByRole('button', { name: 'Undo' })).toHaveProperty('disabled', true);
+  expect(record.unsavedWork).toEqual([]);
+});
+
 test('Undo takes back the last change on the wheel', async () => {
   await showModeWheel();
   fireEvent.click(screen.getByRole('button', { name: 'Invert' }));

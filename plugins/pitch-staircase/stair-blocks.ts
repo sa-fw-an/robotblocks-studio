@@ -1,5 +1,5 @@
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
-import type { MusicPitchesService, MusicTempoService } from '../music/services';
+import type { MusicPitchesService } from '../music/services';
 import type { NewBlock, ToolsService } from '../tools/services';
 import type { Stair } from './stairs';
 import { nearestPitch } from './stair-pitch';
@@ -7,18 +7,12 @@ import { readSetupStairs } from './stairs';
 
 // Hertz are saved with two decimals, as the stairs show them.
 const HUNDREDTHS = 100;
-const SECONDS_PER_MINUTE = 60;
 
 /** The stairs the tool starts with, from the tool block that opened it; none opened it from Settings › Tools…. */
 export function readStartingStairs(api: PluginApi, toolBlock: BlockId | undefined): Stair[] {
   const tools = api.services.get<ToolsService>('tools');
   const pitches = api.services.get<MusicPitchesService>('music.pitches');
   return readSetupStairs(tools.listSetup(api.program.read(), toolBlock), pitches);
-}
-
-/** How long each stair sounds in a preview: one beat at the project's tempo (07 §7). */
-export function beatSeconds(api: PluginApi): number {
-  return SECONDS_PER_MINUTE / api.services.get<MusicTempoService>('music.tempo').projectTempo();
 }
 
 // A stair that is a pitch of the scale is saved as a pitch block, else as a hertz block.

@@ -9,6 +9,7 @@ import contents from '../main';
 import info from '../plugin';
 import { MatrixView } from '../matrix-view';
 import english from '../text/en.json' with { type: 'json' };
+import { PITCHES } from './pitches-stand-in';
 
 /** What the tool did: the steps it applied, the blocks it asked the tools service to write, and what it played. */
 export type ToolRecord = {
@@ -100,7 +101,9 @@ function startTool(setup: FoundBlock[], record: ToolRecord) {
       standIn('tools', (api) => {
         api.services.provide('tools', fakeTools(setup, record));
       }),
-      standIn('music'),
+      standIn('music', (api) => {
+        api.services.provide('music.pitches', PITCHES);
+      }),
       standIn('drums'),
       standIn('sound', (api) => {
         api.services.provide('sound', sound);

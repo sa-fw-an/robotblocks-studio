@@ -131,6 +131,8 @@ export function ModeWheelView({ api, toolWindow }: ToolProps): ReactNode {
         label={api.text.find('wheel')}
         modeName={api.text.find(modeName === undefined ? 'custom' : `modes.${modeName}`)}
         toggle={(step) => {
+          // The tonic always stays in the mode, so pressing it is no change to undo.
+          if (step === 0) return;
           if (mode.steps[step] !== true) playStep(api, step);
           mode.change(toggleStep(mode.steps, step));
         }}
