@@ -10,7 +10,8 @@ notation programs like MuseScore open as sheet music.
   sets the tempo. The last bar ends with a final bar line.
 - Divisions are the fewest that give every note a whole number of them, so tuplets are exact.
 - Ties as `<tie>` and `<tied>`, tuplets as `<time-modification>` and `<tuplet>`, chords with
-  `<chord/>`.
+  `<chord/>`. Each `<note>` of a chord carries its own tie, so a pitch of a chord tied on its own
+  starts its tie on that note only, and the tie stops on the same pitch in the next chord.
 - Drums as `<unpitched>` notes on their staff lines, in a part with a percussion clef. Each sound
   is a `<score-instrument>` of its part, named in words, and each note points to it with
   `<instrument>`; heads that aren't round have a `<notehead>` (`x`, `diamond`, `triangle`). The
