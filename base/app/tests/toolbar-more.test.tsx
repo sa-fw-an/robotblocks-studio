@@ -1,6 +1,9 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { useFocusReturn } from '@rbs/plugin-api';
 import type { PieceDefinition, PieceSpace, PluginApi } from '@rbs/plugin-api';
 import { SEA_WITH_PIECES, showWindow } from './window-setup';
 
@@ -181,4 +184,76 @@ test('a wider toolbar brings the moved pieces back and More goes away', async ()
 
   expect(screen.queryByRole('button', { name: 'More' })).toBeNull();
   expect(isMoved('boat')).toBe(false);
+});
+
+// A plugin's own "is its dialog open" state, like the tour's: `act` opens it and the view draws the dialog.
+function makeDialogState() {
+  let isOpen = false;
+  const listeners = new Set<() => void>();
+  function change(next: boolean): void {
+    isOpen = next;
+    for (const listener of listeners) listener();
+  }
+  return {
+    read: () => isOpen,
+    open: () => {
+      change(true);
+    },
+    close: () => {
+      change(false);
+    },
+    subscribe: (listener: () => void) => {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+  };
+}
+
+const DIALOG_NAME = 'Tide dialog';
+const tideDialog = makeDialogState();
+
+// Like the tour: it takes the focus, Escape closes it, and it gives the focus back to what had it as it opened.
+function TideDialog(): ReactNode {
+  useFocusReturn();
+  const dialog = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    dialog.current?.focus();
+  }, []);
+  return (
+    <div
+      role="dialog"
+      aria-label={DIALOG_NAME}
+      tabIndex={-1}
+      ref={dialog}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') tideDialog.close();
+      }}
+    />
+  );
+}
+
+function TideView(): ReactNode {
+  const isOpen = useSyncExternalStore(tideDialog.subscribe, tideDialog.read);
+  return isOpen ? <TideDialog /> : null;
+}
+
+test('a dialog opened from More gives the focus back to More when Escape closes it', async () => {
+  sizes.room = 100;
+  const tide: PieceDefinition = {
+    name: 'tide',
+    space: 'toolbar.end',
+    order: 500,
+    label: 'sea.tide',
+    act: tideDialog.open,
+    view: TideView,
+  };
+  await showWindow({ contents: { ...SEA_WITH_PIECES, pieces: [tide] } });
+
+  fireEvent.click(within(openMore()).getByRole('menuitem', { name: 'Tide' }));
+  expect(document.activeElement).toBe(screen.getByRole('dialog', { name: DIALOG_NAME }));
+  fireEvent.keyDown(screen.getByRole('dialog', { name: DIALOG_NAME }), { key: 'Escape' });
+
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'More' }));
 });

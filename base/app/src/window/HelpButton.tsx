@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { FindText } from '../find-text';
 import type { MenuItem } from '../menu';
@@ -72,22 +72,22 @@ function OpenDialog(props: HelpButtonProps & { dialog: HelpDialog; close: () => 
 /** The toolbar's Help button and the Help menu it opens: Block help, Keyboard shortcuts and About (09 §3.2, §7, §11). */
 export function HelpButton(props: HelpButtonProps): ReactNode {
   const { findText } = props;
-  const buttonRef = useRef<HTMLButtonElement>(null);
   const [dialog, setDialog] = useState<HelpDialog>();
-  // The menu closes as its item opens a dialog, so focus comes back to the button by hand when the dialog closes.
-  function closeDialog(): void {
-    setDialog(undefined);
-    buttonRef.current?.focus();
-  }
+  // The menu gives Help the focus before an item opens its dialog, so the dialog gives it back to Help as it closes.
   return (
     <>
       <MenuButton
         icon="help"
         label={findText('window.help.open')}
         items={listItems(findText, setDialog)}
-        buttonRef={buttonRef}
       />
-      <OpenDialog {...props} dialog={dialog} close={closeDialog} />
+      <OpenDialog
+        {...props}
+        dialog={dialog}
+        close={() => {
+          setDialog(undefined);
+        }}
+      />
     </>
   );
 }
