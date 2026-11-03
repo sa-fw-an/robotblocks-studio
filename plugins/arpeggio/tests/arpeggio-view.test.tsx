@@ -1,7 +1,9 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import type { FoundBlock } from '../../tools/services';
+import type { ProjectSlotValue } from '@rbs/plugin-api';
+import type { FoundBlock, NewBlock } from '../../tools/services';
+import { movableDoSemitones, PITCHES } from './pitches-stand-in';
 import { showArpeggio, TEMPO } from './show-arpeggio';
 
 afterEach(() => {
@@ -92,7 +94,8 @@ test('"Every tool that writes blocks undoes in one step": Save as action writes 
 
   fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
 
-  const la = { name: 'music.pitch', slots: { pitch: { name: 'la', octave: 4 } } };
+  // In letters spelled for the stand-in's key, F major.
+  const la = { name: 'music.pitch', slots: { pitch: { name: 'A', octave: 4 } } };
   const note = (inside: object) => ({
     name: 'music.note',
     slots: { value: '1/4' },
@@ -114,4 +117,34 @@ test('"Every tool that writes blocks undoes in one step": Save as action writes 
       },
     ],
   ]);
+});
+
+// The pitch of the first note in the saved action.
+function firstSavedPitch(written: NewBlock[][]): ProjectSlotValue | undefined {
+  return written[0]?.[0]?.inside?.do?.[0]?.inside?.do?.[0]?.slots?.pitch;
+}
+
+test('in F major a black-key note is saved as B flat, not la sharp', async () => {
+  const record = await showArpeggio(
+    [
+      { id: 'n1', block: { name: 'music.note', slots: { value: '1/4' } } },
+      { id: 'p1', block: { name: 'music.pitch', slots: { pitch: { name: 'la#', octave: 4 } } } },
+    ],
+    2,
+  );
+  fireEvent.click(cell(1, 0));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
+
+  expect(firstSavedPitch(record.written)).toEqual({ name: 'Bb', octave: 4 });
+});
+
+test('with movable do on, the saved note plays the pitch the tool played', async () => {
+  const record = await showArpeggio(QUARTER_OF_LA, 2);
+  fireEvent.click(cell(1, 0));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
+
+  const semitones = movableDoSemitones(firstSavedPitch(record.written)) ?? 0;
+  expect(PITCHES.hertzOfSemitones(semitones)).toBe(record.played[0]?.hz);
 });
