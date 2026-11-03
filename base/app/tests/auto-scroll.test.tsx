@@ -39,15 +39,35 @@ test('a block dragged near the right edge pans the view each frame, and stops wh
     ]),
   );
   const camera = () => mounted.editor.workspace.getState().camera;
+  const state = { moving: undefined, isArmed: false };
+  fireEvent.pointerDown(findBlock('repeat 4'), { ...FINGER, clientX: 100, clientY: 100 });
+  fireEvent.pointerMove(window, { ...FINGER, clientX: 300, clientY: 300 });
+  scrollWhileDragging(mounted.editor, state);
+  fireEvent.pointerMove(window, { ...FINGER, clientX: 795, clientY: 300 });
+  const before = camera().x;
+
+  scrollWhileDragging(mounted.editor, state);
+  const panned = camera().x;
+  fireEvent.pointerUp(window, { ...FINGER, clientX: 795, clientY: 300 });
+  scrollWhileDragging(mounted.editor, state);
+
+  expect(panned).toBeLessThan(before);
+  expect(camera().x).toBe(panned);
+});
+
+test('a drag that comes in across an edge, as from the palette, does not pan until it has been inside', async () => {
+  const mounted = await mountEditor(
+    makeToyProject({ b1: { name: 'toy.repeat', slots: { times: 4 } } }, [
+      { top: 'b1', x: 100, y: 100 },
+    ]),
+  );
+  const camera = () => mounted.editor.workspace.getState().camera;
+  const state = { moving: undefined, isArmed: false };
   fireEvent.pointerDown(findBlock('repeat 4'), { ...FINGER, clientX: 100, clientY: 100 });
   fireEvent.pointerMove(window, { ...FINGER, clientX: 795, clientY: 300 });
   const before = camera().x;
 
-  scrollWhileDragging(mounted.editor);
-  const panned = camera().x;
-  fireEvent.pointerUp(window, { ...FINGER, clientX: 795, clientY: 300 });
-  scrollWhileDragging(mounted.editor);
+  scrollWhileDragging(mounted.editor, state);
 
-  expect(panned).toBeLessThan(before);
-  expect(camera().x).toBe(panned);
+  expect(camera().x).toBe(before);
 });
