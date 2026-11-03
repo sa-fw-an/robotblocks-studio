@@ -10,6 +10,8 @@ import type { StagePainter } from './stage-painter';
 import { listenToPicture } from './stage-picture';
 import { findPointer } from './stage-pointer';
 import { STAGE_HEIGHT, STAGE_WIDTH } from './stage-size';
+import { startTimedPainting } from './timed-painting';
+import type { RunClock } from './timed-painting';
 
 const LAYER_STYLE = { position: 'absolute', inset: 0, width: '100%', height: '100%' } as const;
 
@@ -32,30 +34,45 @@ function fitCanvases(holder: HTMLElement, canvases: HTMLCanvasElement[], painter
 
 type Canvases = { holder: HTMLElement; drawing: HTMLCanvasElement; sprites: HTMLCanvasElement };
 
-// Paints the picture after each batch of changes and whenever the card changes size. Gives back a stop.
+// The run time now, from the run's clock: blocks book a little ahead of it (07 §4).
+function makeRunClock(api: PluginApi): RunClock {
+  return {
+    isPaused: () => api.engine.status() === 'paused',
+    runTimeNow: () => api.time.now() - api.time.toClockTime(0),
+  };
+}
+
+// Paints the picture after each batch of changes, whenever the card changes size, and on every screen frame while a GIF moves. Gives back a stop.
 function startPainting(api: PluginApi, { holder, drawing, sprites }: Canvases) {
-  const picture = findStage(api).picture;
+  const stage = findStage(api);
   const painter = makeStagePainter({
-    picture,
+    picture: stage.picture,
     drawingContext: findContext(drawing),
     spriteContext: findContext(sprites),
     findDefaultBackground: () => readDefaultBackground(api),
-    findImage: makeImageFinder(() => {
-      painter.paint();
+    findImage: makeImageFinder(stage.pictures, () => {
+      painting.paintNow();
     }),
   });
+  const painting = startTimedPainting(makeRunClock(api), painter);
   const resizeWatch = new ResizeObserver(() => {
     fitCanvases(holder, [drawing, sprites], painter);
+    // A GIF already on the stage, as when the card moves, starts moving again from the run time now.
+    painting.paintNow();
   });
   resizeWatch.observe(holder);
-  const stopListening = listenToPicture(picture, () => {
-    painter.paint();
+  const stopListening = listenToPicture(stage.picture, painting.paintNow);
+  const stopWatching = watchPointer({
+    holder,
+    drawing,
+    picture: stage.picture,
+    pointer: findPointer(api),
   });
-  const stopWatching = watchPointer({ holder, drawing, picture, pointer: findPointer(api) });
   return () => {
     resizeWatch.disconnect();
     stopListening();
     stopWatching();
+    painting.stop();
   };
 }
 

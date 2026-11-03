@@ -11,10 +11,7 @@ export default definePlugin({
       mimeType: 'image/png',
       async run(_project, ctx) {
         const render = await ctx.render();
-        return paintPng(
-          ctx.api.services.get<StagePictureService>('stage.picture'),
-          render.bookings,
-        );
+        return paintPng(ctx.api.services.get<StagePictureService>('stage.picture'), render);
       },
     },
   ],
