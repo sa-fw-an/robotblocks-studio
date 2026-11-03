@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
-import type { MusicPitchesService, MusicTempoService } from '../music/services';
+import type { MusicKeyService, MusicPitchesService, MusicTempoService } from '../music/services';
 import type { ToolsService } from '../tools/services';
 import { ExtraKeys } from './extra-keys';
 import { KeyboardButtons, MidiButton } from './keyboard-buttons';
@@ -28,9 +28,11 @@ const HIGHEST_TEMPO = 1000;
 /** Writes the recording as blocks in one edit step, so one undo takes it back (05 §4.3). */
 function makeKeyboardBlocks(api: PluginApi, notes: readonly RecordedNote[], bpm: number): void {
   const tools = api.services.get<ToolsService>('tools');
+  // The new stack can go anywhere, so its pitches are spelled for the project's key setting.
+  const key = api.services.get<MusicKeyService>('music.key');
   const step = tools.addStackStep(
     api.program.read(),
-    recordingBlocks(notes, bpm),
+    recordingBlocks(notes, bpm, (semitones) => key.spellInProjectKey(semitones)),
     'music-keyboard.steps.makeNotes',
   );
   api.program.apply(step);

@@ -12,7 +12,6 @@ export const HIGHEST_OCTAVE = 7;
 export const FIRST_OCTAVE = 4;
 // The words on each white key, in solfège like the app's default pitch names; the blocks get letters.
 const WHITE_WORDS = ['do', 're', 'mi', 'fa', 'sol', 'la', 'ti'];
-const WHITE_LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 // The computer keys: the middle row plays the white keys shown, in order, and the row above plays the black key
 // just after each white key. By the key's place, not its letter, so every keyboard layout plays like a piano.
 const WHITE_CODES = [
@@ -63,12 +62,6 @@ function nameOfStep(step: number, whiteNames: readonly string[], sharp: string):
 export function keyWords(semitone: number): string {
   const octave = Math.floor(semitone / SEMITONES_PER_OCTAVE);
   return `${nameOfStep(semitone % SEMITONES_PER_OCTAVE, WHITE_WORDS, '♯')} ${String(octave)}`;
-}
-
-/** The pitch a block saves for a key, in letters: with movable do on, solfège would follow the key (07 §8). */
-export function keyPitch(semitone: number): { name: string; octave: number } {
-  const name = nameOfStep(semitone % SEMITONES_PER_OCTAVE, WHITE_LETTERS, '#');
-  return { name, octave: Math.floor(semitone / SEMITONES_PER_OCTAVE) };
 }
 
 /** The key a computer key plays among the keys shown, by its `KeyboardEvent.code`; undefined for other keys. */
