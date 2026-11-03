@@ -14,7 +14,16 @@ test('a step keeps the accidental, and stepping past ti or below do crosses an o
 });
 
 test('a drawn pitch steps with its octave and cents, and a pitch in hertz stays', () => {
-  expect(stepPitchText('ti 4', 1)).toBe('do 5');
-  expect(stepPitchText('E♭ 5 +2¢', -2)).toBe('C♭ 5 +2¢');
-  expect(stepPitchText('440 Hz', 1)).toBe('440 Hz');
+  expect(stepPitchText('ti 4', 1, 1)).toBe('do 5');
+  expect(stepPitchText('E♭ 5 +2¢', -2, -4)).toBe('C♭ 5 +2¢');
+  expect(stepPitchText('440 Hz', 1, 2)).toBe('440 Hz');
+});
+
+test('a drawn pitch takes the sign its semitones need: F 4 up a step and a semitone is G♭ 4', () => {
+  expect(stepPitchText('F 4', 1, 1)).toBe('G♭ 4');
+  expect(stepPitchText('mi 4', 1, 2)).toBe('fa♯ 4');
+});
+
+test('a sign past a double sharp names the pitch by the next letter instead', () => {
+  expect(stepPitchText('C♯♯ 4', 1, 3)).toBe('E♯ 4');
 });

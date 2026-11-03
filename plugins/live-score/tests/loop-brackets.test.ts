@@ -20,6 +20,7 @@ function noteOf(block: string, index: number) {
     block,
     pitches: [],
     drums: [],
+    shift: 0,
     bar: 1,
   };
 }

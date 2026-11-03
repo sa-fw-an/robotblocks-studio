@@ -1,5 +1,7 @@
 import { fractionToText } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { addNote } from '../../../plugins/live-score/add-note';
+import { editPitch } from '../../../plugins/live-score/edit-pitch';
 import { toggleTie } from '../../../plugins/live-score/edit-tie';
 import { toggleTuplet } from '../../../plugins/live-score/edit-tuplet';
 import { findScoreKeeper } from '../../../plugins/live-score/score-keeper';
@@ -93,4 +95,76 @@ test('3 on the first of three quarter notes makes them a triplet: each plays a t
 
   const notes = keeper.score.threads[0]?.notes ?? [];
   expect(notes.map(({ noteValue }) => fractionToText(noteValue))).toEqual(['1/6', '1/6', '1/6']);
+});
+
+// One quarter note of E4 inside a transpose up 2, so it sounds F♯4.
+const TRANSPOSED = {
+  ...CHORDS,
+  blocks: {
+    s1: { name: 'logic.start', inside: { do: 't1' } },
+    t1: { name: 'music.transpose', slots: { semitones: 2 }, inside: { do: 'n1' } },
+    n1: { name: 'music.note', slots: { value: '1/4' }, inside: { do: 'p1' } },
+    p1: { name: 'music.pitch', slots: { pitch: { name: 'E', octave: 4 } } },
+  },
+};
+const C5_KEY = 60;
+
+async function playTransposed() {
+  const base = await startTestBase(['logic', 'music', 'tools', 'score', 'live-score']);
+  openProject(base, JSON.stringify(TRANSPOSED));
+  const api = base.kernel.apiFor('live-score');
+  const keeper = findScoreKeeper(api);
+  await runLive(base);
+  return { base, api, keeper };
+}
+
+function heardPitches(keeper: ReturnType<typeof findScoreKeeper>): string[] {
+  const notes = keeper.score.threads[0]?.notes ?? [];
+  return notes.flatMap((note) => note.pitches.map((pitch) => pitch.text));
+}
+
+test('a note added on the C5 row inside a transpose plays C5 at the next Play', async () => {
+  const { base, api, keeper } = await playTransposed();
+
+  addNote(api, keeper, { thread: 1, key: C5_KEY, time: 0.1 });
+  await runLive(base);
+
+  expect(heardPitches(keeper)).toEqual(['F♯ 4', 'C 5']);
+});
+
+test('a pitch moved up a step inside a transpose shows and then plays the same pitch', async () => {
+  const { base, api, keeper } = await playTransposed();
+
+  editPitch(api, keeper, 'p1', 1);
+  const shown = heardPitches(keeper);
+  await runLive(base);
+
+  expect(shown).toEqual(['G 4']);
+  expect(heardPitches(keeper)).toEqual(['G 4']);
+});
+
+test('a tied note moved up a step stays one tied note at the next Play', async () => {
+  const tied = {
+    ...CHORDS,
+    blocks: {
+      s1: { name: 'logic.start', inside: { do: 'tie' } },
+      tie: { name: 'music.tie', inside: { do: 'n1' } },
+      n1: { name: 'music.note', slots: { value: '1/4' }, inside: { do: 'p1' }, next: 'n2' },
+      p1: { name: 'music.pitch', slots: { pitch: { name: 'C', octave: 4 } } },
+      n2: { name: 'music.note', slots: { value: '1/4' }, inside: { do: 'p2' } },
+      p2: { name: 'music.pitch', slots: { pitch: { name: 'C', octave: 4 } } },
+    },
+  };
+  const base = await startTestBase(['logic', 'music', 'tools', 'score', 'live-score']);
+  openProject(base, JSON.stringify(tied));
+  const api = base.kernel.apiFor('live-score');
+  const keeper = findScoreKeeper(api);
+  await runLive(base);
+
+  editPitch(api, keeper, 'p2', 1);
+  await runLive(base);
+
+  const notes = keeper.score.threads[0]?.notes ?? [];
+  expect(notes.map(({ noteValue }) => fractionToText(noteValue))).toEqual(['1/2']);
+  expect(heardPitches(keeper)).toEqual(['D 4']);
 });

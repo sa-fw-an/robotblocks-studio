@@ -1,9 +1,26 @@
-import { isPlainObject, multiplyFractions, makeFraction, readFraction } from '@rbs/plugin-api';
+import {
+  isList,
+  isPlainObject,
+  multiplyFractions,
+  makeFraction,
+  readFraction,
+} from '@rbs/plugin-api';
 import type { Fraction, PlainObject, PlainValue, SentMessage } from '@rbs/plugin-api';
 
 /** One pitch of a played note, as music named it, like `fa♯ 4`, the block that gave it, how high it really sounds in hertz,
- * when music said, and whether a tie held it on from the note before instead of striking it again. */
-type LivePitch = { text: string; block: string; hz?: number; isHeld: boolean };
+ * when music said, whether a tie held it on from the note before instead of striking it again, and its block's shift. */
+type LivePitch = {
+  text: string;
+  block: string;
+  hz?: number;
+  isHeld: boolean;
+  shift: Shift;
+  // In a note a tie joined from several, its block in every note joined; else empty.
+  tiedBlocks: string[];
+};
+
+/** The semitones the blocks around a block, like transpose, raise the pitch it writes; null when not one even shift, like invert. */
+type Shift = number | null;
 
 /** One drum of a played note, by its instrument's full name, like `drums.snare`, and the block that gave it. */
 type LiveDrum = { instrument: string; block: string };
@@ -19,6 +36,8 @@ export type NotePlayed = {
   block: string;
   pitches: LivePitch[];
   drums: LiveDrum[];
+  // The shift at the note block, which a note added just after it gets too.
+  shift: Shift;
 };
 
 /** The turtle moves the turtle clef draws, as `turtle.moved` names them. */
@@ -77,6 +96,18 @@ function numberListIn(data: PlainObject, field: string): number[] {
   return value.filter((item) => typeof item === 'number');
 }
 
+// Music sends a shift only when it is not 0 (plugins/music/README.md), so a missing one is 0.
+function shiftIn(value: PlainValue | undefined): Shift {
+  if (value === null || typeof value === 'number') return value;
+  return 0;
+}
+
+function tiedBlocksIn(data: PlainObject, index: number): string[] {
+  const lists = isList(data.tiedPitchBlocks) ? data.tiedPitchBlocks : [];
+  const blocks = lists[index];
+  return isList(blocks) ? blocks.filter((block) => typeof block === 'string') : [];
+}
+
 function poseIn(data: PlainObject, field: string): Pose | undefined {
   const value = data[field];
   if (!isPlainObject(value)) return undefined;
@@ -93,15 +124,18 @@ function fractionIn(data: PlainObject, field: string): Fraction | undefined {
 }
 
 // Each pitch pairs with the block and hertz at its place in `pitchBlocks` and `hz`, and each drum in `drumBlocks` (11 §6.4).
-// A pitch is held when its hertz is in `heldHz`.
+// A pitch is held when its hertz is in `heldHz`; its shift and tied blocks are at its place in `pitchShifts` and `tiedPitchBlocks`.
 function readPitches(data: PlainObject, noteBlock: string): LivePitch[] {
   const blocks = textListIn(data, 'pitchBlocks');
   const hertz = numberListIn(data, 'hz');
   const heldHertz = numberListIn(data, 'heldHz');
+  const shifts = isList(data.pitchShifts) ? data.pitchShifts : [];
   return textListIn(data, 'pitches').map((text, index) => {
     const hz = hertz[index];
     const isHeld = hz !== undefined && heldHertz.includes(hz);
-    return { text, block: blocks[index] ?? noteBlock, hz, isHeld };
+    const block = blocks[index] ?? noteBlock;
+    const tiedBlocks = tiedBlocksIn(data, index);
+    return { text, block, hz, isHeld, shift: shiftIn(shifts[index]), tiedBlocks };
   });
 }
 
@@ -127,7 +161,19 @@ export function readNotePlayed(data: PlainValue): NotePlayed | undefined {
   const pitches = readPitches(data, block);
   const drums = readDrums(data, block);
   const instrument = textIn(data, 'instrument');
-  return { thread, instrument, start, length, wholeNotesPlayed, noteValue, block, pitches, drums };
+  const shift = shiftIn(data.noteShift);
+  return {
+    thread,
+    instrument,
+    start,
+    length,
+    wholeNotesPlayed,
+    noteValue,
+    block,
+    pitches,
+    drums,
+    shift,
+  };
 }
 
 /** Reads a `turtle.moved` message, placed at its run time; undefined when a field it needs is missing. */

@@ -66,7 +66,8 @@
     "tupletTooFew": "There are not {count} notes from this one.",
     "tupletNotInRow": "These {count} notes are not note blocks in a row. Make the tuplet in the blocks.",
     "notTuplet": "These {count} notes add up to a plain note value, so they make no tuplet.",
-    "inTuplet": "This note is already in a tuplet. Change it in the blocks."
+    "inTuplet": "This note is already in a tuplet. Change it in the blocks.",
+    "unevenShift": "Blocks like invert around this note move each pitch differently. Change it in the blocks."
   },
   "steps": {
     "pitch": "Change a pitch on the Live score",
