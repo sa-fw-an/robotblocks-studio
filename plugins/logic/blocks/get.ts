@@ -5,13 +5,22 @@ export default defineBlock({
   name: 'get',
   palette: 'boxes',
   shape: 'value',
-  // Prints what is in the box.
+  // The box holds 5, so 5 + 1 prints 6.
   example: {
     name: 'logic.start',
     inside: {
       do: [
         { name: 'logic.set', slots: { value: 5 } },
-        { name: 'logic.print', plugged: { value: { name: 'logic.get' } } },
+        {
+          name: 'logic.print',
+          plugged: {
+            value: {
+              name: 'logic.plus',
+              slots: { right: 1 },
+              plugged: { left: { name: 'logic.get' } },
+            },
+          },
+        },
       ],
     },
   },
