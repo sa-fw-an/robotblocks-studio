@@ -17,6 +17,7 @@ export function makeMemoryDatabase(): MemoryDatabase {
     stores,
     read: (store, key) => Promise.resolve(structuredClone(storeOf(store).get(key))),
     readAll: (store) => Promise.resolve(structuredClone([...storeOf(store).entries()])),
+    readKeys: (store) => Promise.resolve([...storeOf(store).keys()]),
     write: (writes) => {
       if (database.failWith !== undefined) return Promise.reject(database.failWith);
       for (const entry of writes) {
