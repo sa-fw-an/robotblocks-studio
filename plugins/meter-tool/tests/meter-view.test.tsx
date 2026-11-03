@@ -75,3 +75,28 @@ test('"Every tool that writes blocks undoes in one step": Make blocks writes the
     { beat: 3, action: 'action' },
   ]);
 });
+
+function beatValueBox(part: 'top' | 'bottom'): HTMLElement {
+  return screen.getByRole('spinbutton', { name: `Beat value, ${part} number` });
+}
+
+test('a set-meter of 2 beats of 3/8 shows 3 over 8, and Make blocks writes it back unchanged', async () => {
+  const record = await showMeter([
+    { id: 'b3', block: { name: 'music.set-meter', slots: { beats: 2, value: '3/8' } } },
+  ]);
+
+  expect(beatValueBox('top')).toHaveProperty('value', '3');
+  expect(beatValueBox('bottom')).toHaveProperty('value', '8');
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+  expect(record.written[0]?.[0]?.slots).toEqual({ beats: 2, value: '3/8' });
+});
+
+test('typing 3 over 8 as the beat value writes a 3/8 beat', async () => {
+  const record = await showMeter(THREE_FOUR);
+  fireEvent.change(beatValueBox('top'), { target: { value: '3' } });
+  fireEvent.change(beatValueBox('bottom'), { target: { value: '8' } });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  expect(record.written[0]?.[0]?.slots).toEqual({ beats: 3, value: '3/8' });
+});

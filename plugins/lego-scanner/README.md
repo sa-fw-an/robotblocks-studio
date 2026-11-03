@@ -41,11 +41,14 @@ The tool reads nothing from the block's mouth. Settings › Tools… opens it to
   where the shorter one ends. The note blocks sit inside a `music.tie`, so the long note is held
   across the cut, not struck again. Two notes of one row never touch (touching cells join), so the
   tie never joins two separate bricks.
+  Each pitch is written in letters spelled for the project's key setting, through `music.key`:
+  B♭ in F major. The rows are named in fixed-do solfège, as the preview hears them, and a letter
+  sounds the same with movable do on or off, so the action plays what Play played.
 
 ## Needs
 
 - `tools`: the Tools palette and the `tools` service, to write blocks.
-- `music`: the key's notes (`music.key`), the tempo (`music.tempo`), the hertz of each pitch
+- `music`: the key's notes and their spelling (`music.key`), the tempo (`music.tempo`), the hertz of each pitch
   (`music.pitches`), and the blocks it writes.
 - `sound`: plays the notes.
 - `logic`: the action it writes.

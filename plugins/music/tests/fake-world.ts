@@ -178,14 +178,16 @@ export function makeFakeWorld(setup: FakeSetup = {}): FakeWorld {
       const mouth = mouths.shift();
       return mouth === undefined ? undefined : yield* mouth(ctx);
     },
-    // The fake keeps one memory per memory.ts, made from that same file, so the type matches.
+    // Cast: each memory is made from the very memory.ts definition the block asks with, so its type matches.
     memory: (definition) => memoryIn(record.threadMemories, definition, 'thread') as never,
+    // Cast: as for `memory`, the shared memory is made from the definition the block asks with.
     sharedMemory: (definition) => memoryIn(record.sharedMemories, definition, 'shared') as never,
     memoryOf: () => undefined,
     listThreads: () => [],
+    // Cast: a test sets each setting to a value of the type that setting holds.
     setting: <Setting extends SettingDefinition>(setting: Setting) =>
       (setup.settings?.[setting.name] ?? setting.default) as Setting['default'],
-    // Music asks for the sound service; a test hands in any other it needs, else it is off.
+    // Cast: music asks for the sound service by its type; a test hands in any other it needs, else it is off.
     service: (name) => (name === 'sound' ? record.sound : setup.services?.[name]) as never,
     ...partsMusicNeverUses(),
   };

@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
-import { tiedNoteBlocks } from '../write-blocks';
+import { spellPitches, tiedNoteBlocks } from '../write-blocks';
+import type { MusicKeyService, MusicPitchesService } from '../../music/services';
 import type { GridNote } from '../grid-notes';
 import type { Pitch } from '../write-blocks';
 
@@ -73,4 +74,50 @@ test('a note as long as eight columns is a whole note, saved as the number 1', (
   const blocks = noteBlocksOf([{ row: 0, start: 0, length: 8 }], [SOL_4], 8);
 
   expect(blocks[0]?.slots?.value).toBe(1);
+});
+
+// Stand-ins for music's pitch reader (fixed do) and its key speller, with the project in F major.
+const STEPS: Record<string, number> = {
+  do: 0,
+  re: 2,
+  mi: 4,
+  fa: 5,
+  sol: 7,
+  la: 9,
+  tib: 10,
+  ti: 11,
+};
+const READER: MusicPitchesService = {
+  semitonesOf: ({ name, octave }) => octave * 12 + (STEPS[name] ?? 0),
+  hertzOfSemitones: (semitones) => semitones,
+};
+const F_MAJOR_LETTERS = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+const F_MAJOR_KEY: MusicKeyService = {
+  scaleNotes: () => [],
+  spellPitch: () => ({ name: 'do', octave: 4 }),
+  spellInProjectKey: (semitones) => ({
+    name: F_MAJOR_LETTERS[semitones % 12] ?? 'C',
+    octave: Math.floor(semitones / 12),
+  }),
+};
+
+test('in F major the row of ti flat is saved as B flat, in letters', () => {
+  expect(spellPitches([{ name: 'tib', octave: 4 }], READER, F_MAJOR_KEY)).toEqual([
+    { name: 'Bb', octave: 4 },
+  ]);
+});
+
+// With movable do on in F major, a letter stays put and a syllable moves up 5 semitones, do being F.
+function movableDoSemitones(pitch: Pitch): number {
+  const letter = F_MAJOR_LETTERS.indexOf(pitch.name);
+  if (letter !== -1) return pitch.octave * 12 + letter;
+  return (READER.semitonesOf(pitch) ?? 0) + 5;
+}
+
+test('with movable do on, each saved pitch plays the pitch the scanner previewed', () => {
+  const rows = [SOL_4, { name: 'fa', octave: 4 }];
+
+  const saved = spellPitches(rows, READER, F_MAJOR_KEY);
+
+  expect(saved.map(movableDoSemitones)).toEqual(rows.map((row) => READER.semitonesOf(row)));
 });

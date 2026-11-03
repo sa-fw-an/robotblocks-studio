@@ -1,5 +1,6 @@
 import { fractionToText, makeFraction } from '@rbs/plugin-api';
 import type { PluginApi, ProjectSlotValue } from '@rbs/plugin-api';
+import type { MusicKeyService, MusicPitchesService } from '../music/services';
 import type { NewBlock, ToolsService } from '../tools/services';
 import type { GridNote } from './grid-notes';
 
@@ -54,6 +55,19 @@ export function tiedNoteBlocks(
   return { name: 'music.tie', inside: { do: noteParts } };
 }
 
+/** Each pitch in letters spelled for the project's key setting, at the pitch the scanner previews it at. The action
+ * can play anywhere, and movable do never moves a letter, so it plays as the scanner previewed it. */
+export function spellPitches(
+  pitches: readonly Pitch[],
+  reader: MusicPitchesService,
+  key: MusicKeyService,
+): Pitch[] {
+  return pitches.map((pitch) => {
+    const semitones = reader.semitonesOf(pitch);
+    return semitones === undefined ? pitch : key.spellInProjectKey(semitones);
+  });
+}
+
 /** Writes a "bricks" action holding the grid's note blocks, in one edit step, so one undo takes it back (05 §4.3). */
 export function saveNotes(
   api: PluginApi,
@@ -62,7 +76,9 @@ export function saveNotes(
   columnCount: number,
 ): void {
   const tools = api.services.get<ToolsService>('tools');
-  const blocks = [tiedNoteBlocks(notes, pitches, columnCount)];
+  const reader = api.services.get<MusicPitchesService>('music.pitches');
+  const spelled = spellPitches(pitches, reader, api.services.get<MusicKeyService>('music.key'));
+  const blocks = [tiedNoteBlocks(notes, spelled, columnCount)];
   const word = api.text.find('actionName');
   api.program.apply(
     tools.addActionStep(api.program.read(), word, blocks, 'lego-scanner.steps.save'),

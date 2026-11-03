@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { PluginApi, ToolProps, ToolWindow } from '@rbs/plugin-api';
+import type { MusicKeyService, MusicPitchesService } from '../music/services';
 import type { ToolsService } from '../tools/services';
 import { MatrixGrid } from './matrix-grid';
 import { clearMarks, markCell, matrixBlocks, readMatrix } from './matrix-model';
@@ -16,7 +17,10 @@ function startMatrix(api: PluginApi, toolWindow: ToolWindow): Matrix {
 
 // One edit step for every row's blocks, so one undo takes them all back (05 §4.3).
 function makeMatrixBlocks(api: PluginApi, matrix: Matrix): void {
-  const blocks = matrixBlocks(matrix);
+  const blocks = matrixBlocks(matrix, {
+    pitches: api.services.get<MusicPitchesService>('music.pitches'),
+    key: api.services.get<MusicKeyService>('music.key'),
+  });
   if (blocks.length === 0) return;
   const tools = api.services.get<ToolsService>('tools');
   api.program.apply(

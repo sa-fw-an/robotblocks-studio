@@ -1,11 +1,16 @@
 import { expect, test } from 'vitest';
-import { keyPitch, keyWords, listKeys, pianoKeyOf, semitoneOfComputerKey } from '../key-layout';
+import { keyWords, listKeys, pianoKeyOf, semitoneOfComputerKey } from '../key-layout';
 import { noteValueText, recordNotes, recordingBlocks, sixteenthsOf } from '../recording';
 import { pitchKey } from '../tool-keys';
+import { F_MAJOR_KEY } from './pitches-stand-in';
 
 // At 90 beats a minute a quarter note lasts 2/3 of a second.
 const QUARTER = 2000 / 3;
 const C4 = 48;
+
+function spell(semitones: number) {
+  return F_MAJOR_KEY.spellInProjectKey(semitones);
+}
 
 test('two octaves of keys from C, with the black keys where a piano has them', () => {
   const keys = listKeys(4);
@@ -15,9 +20,8 @@ test('two octaves of keys from C, with the black keys where a piano has them', (
   expect(keys[0]?.semitone).toBe(C4);
 });
 
-test('keys read in solfège and write as letters', () => {
+test('keys read in solfège', () => {
   expect(keyWords(C4 + 8)).toBe('sol♯ 4');
-  expect(keyPitch(C4 + 8)).toEqual({ name: 'G#', octave: 4 });
 });
 
 test('a press of a quarter note at 90 is 4 sixteenths, written as 1/4', () => {
@@ -76,6 +80,7 @@ test('the blocks are set-tempo at the tempo, then a note for each note, with its
       { keys: [], sixteenths: 4 },
     ],
     120,
+    spell,
   );
 
   expect(blocks).toEqual([
@@ -101,6 +106,7 @@ test('hertz and drum keys write hertz and drum blocks inside their note', () => 
       },
     ],
     90,
+    spell,
   );
 
   expect(blocks[1]?.inside?.do).toEqual([

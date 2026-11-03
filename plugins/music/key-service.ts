@@ -19,13 +19,19 @@ function tuningInKey(projectTuning: Tuning, key: Key): Tuning {
 export function makeKeyService(api: PluginApi): MusicKeyService {
   return {
     scaleNotes(count) {
-      const tuning = defaultTuning(api.settings);
+      // A tool hears solfège as fixed do (`music.pitches`), so the notes are named in fixed do to sound in the key.
+      const tuning = { ...defaultTuning(api.settings), isMovableDo: false };
       return Array.from({ length: count }, (_unused, degree) =>
         pitchFromSemitone(C4_SEMITONE + semitoneOfDegree(degree, tuning.scale), 'solfege', tuning),
       );
     },
     spellPitch(semitones, key) {
       return pitchFromSemitone(semitones, 'solfege', tuningInKey(defaultTuning(api.settings), key));
+    },
+    spellInProjectKey(semitones) {
+      // Movable do never moves a letter, so letters are spelled as fixed do spells them.
+      const tuning = { ...defaultTuning(api.settings), isMovableDo: false };
+      return pitchFromSemitone(semitones, 'letters', tuningInKey(tuning, tuning.key));
     },
   };
 }

@@ -22,6 +22,10 @@ re 4, and the kick drum, snare drum and ride bell.
 - **Clear** clears every mark.
 - **Make blocks** writes, for each marked row, `drums.set-drum` with its drum, holding a 1/4
   `music.note` of its pitch, so the pitch plays as its drum. One edit step: one undo takes it back.
+  Each pitch is written in letters spelled for the project's key setting, through music's
+  `music.key` service: B♭ in F major, not la♯. A letter sounds the same with movable do on or
+  off, so the blocks play the pitch the matrix previewed. The blocks can go anywhere, so the key
+  setting is the only key the tool can know.
 - Drum names come from this plugin's words (copied from the drums plugin's); pitch names are shown
   as saved, like `sol 4`. Pitch previews read each name with `music.pitches`, in equal
   temperament from A4 = 440 Hz, as every tool previews.
@@ -29,7 +33,8 @@ re 4, and the kick drum, snare drum and ride bell.
 ## Needs
 
 - `tools`: the Tools palette and the `tools` service, to read the setup and write blocks.
-- `music`: the pitch and note blocks, and `music.pitches` to read pitch names.
+- `music`: the pitch and note blocks, `music.pitches` to read pitch names, and `music.key` to
+  spell the pitches it writes.
 - `drums`: the drum blocks, and the kit sounds as `drums.<id>` instruments.
 - `sound`: plays the previews.
 

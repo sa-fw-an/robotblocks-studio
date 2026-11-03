@@ -1,5 +1,6 @@
 import { isPlainObject } from '@rbs/plugin-api';
 import type { ProjectSlotValue } from '@rbs/plugin-api';
+import type { MusicKeyService, MusicPitchesService } from '../music/services';
 import type { FoundBlock, NewBlock } from '../tools/services';
 
 /** A pitch as music saves it, like `{ name: 'sol', octave: 4 }`. */
@@ -53,15 +54,25 @@ export function clearMarks(matrix: Matrix): Matrix {
   return { ...matrix, drumOfRow: matrix.pitches.map(() => undefined) };
 }
 
+/** What writing the blocks needs from music: the pitch each row previews, and its spelling for the project's key. */
+export type PitchSpeller = { pitches: MusicPitchesService; key: MusicKeyService };
+
+// The blocks can go anywhere, so a pitch is written in letters for the project's key setting:
+// movable do never moves a letter, so it plays as the matrix previewed it.
+function spellPitch(pitch: MatrixPitch, speller: PitchSpeller): MatrixPitch {
+  const semitones = speller.pitches.semitonesOf(pitch);
+  return semitones === undefined ? { ...pitch } : speller.key.spellInProjectKey(semitones);
+}
+
 /** For each row with a drum: `set-drum` holding a 1/4 note of the row's pitch, so the pitch plays as its drum. */
-export function matrixBlocks(matrix: Matrix): NewBlock[] {
+export function matrixBlocks(matrix: Matrix, speller: PitchSpeller): NewBlock[] {
   return matrix.pitches.flatMap((pitch, row) => {
     const drum = matrix.drumOfRow[row];
     if (drum === undefined) return [];
     const note = {
       name: 'music.note',
       slots: { value: '1/4' },
-      inside: { do: [{ name: 'music.pitch', slots: { pitch: { ...pitch } } }] },
+      inside: { do: [{ name: 'music.pitch', slots: { pitch: spellPitch(pitch, speller) } }] },
     };
     return [{ name: 'drums.set-drum', slots: { drum }, inside: { do: [note] } }];
   });
