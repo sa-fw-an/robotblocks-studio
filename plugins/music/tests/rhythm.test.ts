@@ -161,6 +161,22 @@ test('a tie holds the pitch two chords share and strikes the others', () => {
   ]);
 });
 
+test('the note after a held pitch says which hertz it holds on, so sheet music can tie it', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([note, { value: '1/4' }], [note, { value: '1/4' }]),
+      mouthOf([pitch, { pitch: SOL_4 }], [pitch, { pitch: MI_4 }]),
+      mouthOf([pitch, { pitch: SOL_4 }], [pitch, { pitch: DO_4 }]),
+    ],
+  });
+
+  runBlock(tie, world);
+
+  const [first, second] = notesPlayed(world);
+  expect(first).not.toHaveProperty('heldHz');
+  expect(second).toMatchObject({ heldHz: [world.sound.notes[0]?.hz] });
+});
+
 test('a pitch three chords share in a tie is struck once and sounds until the last chord ends', () => {
   const world = makeFakeWorld({
     mouths: [
