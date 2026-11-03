@@ -27,43 +27,36 @@ a stack's pickup and for edits.
   middle line (drum stems up). Heads keep their run time and block (`data-block`, a button), so
   only spacing is by time; a faint line shows how long each sounds. The pitch staff is named by
   its first instrument (`sound.names`), and later ones are written above it ("to Flute").
-- **Piano roll:** the Staff/Piano roll switch turns each pitch staff into a piano roll: a row per
-  key, keys on the left with each row named (`C4`, `C♯4`…), each note a bar as long as its sound,
-  joined to the bar before when a tie held it on (`heldHz`). Each bar sits at the height it really
-  sounds, from the `hz` music sends with each pitch, so a pitch between two keys (another
-  temperament, or cents) sits between their rows, and its tooltip says how many cents it is from
-  the nearest key. A pitch with no hertz, like one just changed on the score, sits by its name.
-  The keys sounding now show in the theme's accent, never black.
+- **Piano roll:** the Staff/Piano roll switch turns each pitch staff into a row per key, keys
+  named on the left (`C4`, `C♯4`…), each note a bar as long as its sound, joined to the bar before
+  when a tie held it on (`heldHz`). A bar sits at the height it sounds (music's `hz`), so a pitch
+  between two keys sits between their rows, its tooltip giving the cents; a pitch with no hertz
+  sits by its name. The keys sounding now show in the theme's accent, never black.
 - **Drum staff:** the kit, under the pitch staff, by the score's drum key, with its heads (× for
   hi-hat, crash, clap; diamond for ride bell, splash; triangle for cowbell). Every other sound is
   on the one-line **percussion line** under it, named above where the sound changes; its heads
   can be found and played but not dragged, since the line has no other place.
-- **Turtle clef:** five lines, one kind of move per line, top to bottom: forward, back, left,
-  right and set, each named level with its line. A stem's arrow is ↑ or ↓, a turn's ↱ or ↰ (the
-  turtle's own right and left, never mirrored), its number above. An arc goes on the right line
-  for a positive angle, left for a negative, its stem curving into the arrow. Set heading is a big
-  head with its `heading` inside; set x/y is two stacked heads, x over y. Several moves at one
-  moment are small grace moves, bunched just before it in the order they ran (at the very start,
-  just after the clef). Each move is a button with its block's id; its tooltip says what it did.
+- **Turtle clef:** one kind of move per line, top to bottom: forward, back, left, right, set. A
+  stem's arrow is ↑ or ↓, a turn's ↱ or ↰ (the turtle's own sides), its number above; an arc
+  curves on the right line (positive angle) or left. Set heading is a big head with `heading`
+  inside, set x/y two stacked heads. Moves at one moment are grace moves just before it, in the
+  order they ran. Each move is a button with its block's id; its tooltip says what it did.
 - **Turtle poses:** a tiny turtle under each move faces `to.heading` (0 up, clockwise, as on
   the stage), like a dance score's figures; a grace move's is small.
-- **Floor plan and path strip:** the turtle clef's name cell shows the whole path so far, left of
-  the line names (their lines start after it). A row above the clef has one square per bar: the
-  drawing up to that bar's end, its own lines in the accent (a move at a bar's first moment is in
-  that bar). Each fits its drawing, from `from` and `to`; pen-up moves are faint and dotted.
+- **Floor plan and path strip:** the turtle clef's name cell shows the whole path so far. A row
+  above the clef has one square per bar: the drawing up to that bar's end, its own lines in the
+  accent, each fitting its drawing (`from`, `to`); pen-up moves are faint and dotted.
 - **Keyboard and screen readers:** the score is one Tab stop (one note at a time is in the Tab
   order). Left and Right move from note to note in time; Up and Down move to the nearest note on
   the staff above or below. Each note reads out what it is and where, like "C 4, quarter note,
   bar 2, turtle 1"; a drum says its name, a move what it did and when. Picked shows in accent.
 - **Click to find:** a click on a note, drum or move (or Enter) shows its block (`showBlock`).
 - **Editing:** the score changes the blocks, never a copy, one edit step per change (source
-  `tool`), so Undo works. A status line under the score says what changed, or why it couldn't;
-  screen readers say it politely. Only a value typed into the slot can change; a value from a
-  plugged block says "This comes from other blocks. Change it in the blocks." Space picks a note
-  for the keys below, and Escape drops the pick. A changed note moves at once and shows dashed
-  until the next Play, which plays it for real. Starting to change a note whose block played more
-  than once in this run (inside `repeat 4`, say) says "Changes all 4 places this block plays",
-  counted by block id in the score.
+  `tool`), so Undo works. A polite status line under it says what changed, or why it couldn't.
+  Only a value typed into a slot changes; a plugged one says "This comes from other blocks.
+  Change it in the blocks." Space picks a note for the keys below, Escape drops it. A changed
+  note shows dashed until the next Play. Starting to change a note whose block played more than
+  once (inside `repeat 4`, say) says "Changes all 4 places this block plays".
   - Drag a pitch head up or down (or Up and Down on a picked pitch): the `music.pitch` block's
     pitch moves one written step at a time, in the kind of names it already uses (`sol` to `la`,
     `G` to `A`), keeping its accidental; past `ti` it goes to `do` an octave up. In the piano
@@ -87,6 +80,10 @@ a stack's pickup and for edits.
     that spot, or at the end of the thread's stack (from `run.threadStarted`'s `stack`) when
     none did. Only when that note block played exactly once; otherwise the score says why. The
     new note shows at the next Play.
+  - T on a picked note: puts its `music.note` block and the next note's (the block right after
+    it) in a new `music.tie`, or, on a note in a `tie`, takes that `tie` away. A tie joins only a
+    pitch both notes play, so a chord ties just the pitches it shares (music's `heldHz`); notes
+    with no pitch in common are not tied, and the score says why.
 - **Playback,** only while stopped, quietly, through `sound`: resting the pointer 250 ms on a
   note, or P on it, plays it once (at most 0.4 s): its pitches at music's `hz` on its own
   instrument, or on the drum staff its drums. A bar's number (Enter, Space or a click) replays
@@ -129,7 +126,9 @@ The parts, each in its own file:
 - `slot-edits.ts`: reads a slot before an edit and builds the edit step that sets it;
 - one edit each: `pitch-step.ts` and `edit-pitch.ts` (a pitch by written steps),
   `note-value-snap.ts` and `edit-length.ts` (a note's value), `edit-drum.ts` (a drum's line),
-  `edit-move.ts` (a move's numbers), `add-note.ts` (a note from the piano roll);
+  `edit-move.ts` (a move's numbers), `add-note.ts` (a note from the piano roll), `edit-tie.ts`;
+- `block-links.ts`, `new-block-id.ts`, `played-note.ts`: wrapping blocks in a holder or taking
+  it away as one edit step, a new block's id, and the note a head belongs to;
 - `tools/`: the window's view; `tools/note-edits.ts` turns a drag or a key into an edit.
 
 ## Needs
