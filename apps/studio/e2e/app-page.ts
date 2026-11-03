@@ -45,11 +45,24 @@ export async function chooseLanguage(page: Page, language: string): Promise<void
   await expect(page.getByRole('dialog')).toHaveCount(0);
 }
 
-/** Picks an example in Settings and waits until it is open. */
+// Opening over a project with blocks asks "Replace or merge?" (05 §11); the helpers below replace, as opening did before.
+// The question shows at once, or the dialog it was opened from closes, or another question shows.
+async function replaceIfAsked(page: Page, openedFrom: Locator): Promise<void> {
+  const question = page.getByRole('alertdialog', { name: 'Replace or merge?' });
+  const anyQuestion = page.getByRole('alertdialog');
+  await expect
+    .poll(async () => (await anyQuestion.count()) > 0 || !(await openedFrom.isVisible()))
+    .toBe(true);
+  if ((await question.count()) === 0) return;
+  await question.getByRole('button', { name: 'Replace', exact: true }).click();
+}
+
+/** Picks an example in Settings and waits until it is open in place of the project. */
 export async function openExample(page: Page, title: string): Promise<void> {
   await chooseProjectAction(page, 'Examples…');
   const examples = page.getByRole('dialog', { name: 'Examples' });
   await examples.getByRole('button', { name: title, exact: true }).click();
+  await replaceIfAsked(page, examples);
   await expect(page.locator('.rbs-title-name')).toHaveText(title);
 }
 
@@ -78,6 +91,7 @@ export async function openFile(
 ): Promise<void> {
   await chooseProjectAction(page, 'My projects…');
   await page.getByLabel('Open a file…').setInputFiles(file);
+  await replaceIfAsked(page, page.getByRole('dialog', { name: 'My Projects' }));
 }
 
 /** The workspace's tree of blocks, in any language. */

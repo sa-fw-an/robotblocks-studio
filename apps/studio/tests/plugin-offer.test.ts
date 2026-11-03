@@ -61,3 +61,19 @@ test('Not now closes the offer', async () => {
 
   expect(offer.read()).toEqual([]);
 });
+
+test('merging a project that uses a plugin that is off offers to turn it on, as opening it does', async () => {
+  const base = await startTestBase(['logic'], [snail]);
+  const offer = makePluginOffer(base.kernel.messages, () => base.program.read());
+  let idCount = 0;
+  const makeId = () => {
+    idCount += 1;
+    return `m${idCount}`;
+  };
+  const merge = { label: '', at: { x: 0, y: 0 }, makeId, storedAssetHashes: new Set<string>() };
+
+  base.program.merge(projectUsingSnailAndRobot(), merge);
+  await messagesDelivered();
+
+  expect(offer.read()).toContain('snail');
+});

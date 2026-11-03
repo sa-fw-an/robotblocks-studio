@@ -16,6 +16,7 @@ import {
   stopSpeaking,
 } from './media-state';
 import type { MediaState } from './media-state';
+import { adjustIncoming } from './incoming';
 import memory from './memory';
 
 // `stop` is handed no api, so this is its only way to reach what `start` made (03 §4.3).
@@ -32,6 +33,7 @@ export default definePlugin({
     stopSoundFileBlock,
   ],
   palettes: [{ name: 'media', color: 'media', icon: 'image' }],
+  adjustIncoming,
   colors,
   memory,
   valueTypes: [{ name: 'picture', toText: () => '' }],

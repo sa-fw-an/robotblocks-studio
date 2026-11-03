@@ -7,7 +7,7 @@ import { useFocusReturn } from './focus-return';
 /** One of a dialog box's buttons: its words, and what pressing it does. */
 export type DialogButton = { words: string; press: () => void };
 
-/** What a dialog box shows: a title, its words or a text box, and one or two buttons. */
+/** What a dialog box shows: a title, its words or a text box, and one to three buttons. */
 export type DialogBoxProps = {
   role: 'dialog' | 'alertdialog';
   title: string;
@@ -15,16 +15,28 @@ export type DialogBoxProps = {
   confirm: DialogButton;
   // With no cancel, Escape presses confirm, like "OK, close".
   cancel?: DialogButton;
+  // A second answer beside confirm, like Merge beside Replace.
+  other?: DialogButton;
   // A confirm that can't be undone, like Delete, is drawn in the error colour, and Cancel takes the focus.
   isDestructive?: boolean;
 };
 
-function DialogButtons({ confirm, cancel, isDestructive = false }: DialogBoxProps): ReactNode {
+function DialogButtons({
+  confirm,
+  cancel,
+  other,
+  isDestructive = false,
+}: DialogBoxProps): ReactNode {
   return (
     <div className="rbs-dialog-box-buttons">
       {cancel !== undefined && (
         <button type="button" onClick={cancel.press}>
           {cancel.words}
+        </button>
+      )}
+      {other !== undefined && (
+        <button type="button" onClick={other.press}>
+          {other.words}
         </button>
       )}
       <button type="submit" className={isDestructive ? 'is-destructive' : 'is-primary'}>

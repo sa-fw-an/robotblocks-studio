@@ -32,7 +32,7 @@ function assetIdOf(file: PlainValue): string | undefined {
 }
 
 /** The sound plugin's instrument name for a sound file, which media registers and owns. */
-function soundInstrumentOf(assetId: string): string {
+export function soundInstrumentOf(assetId: string): string {
   return `media.file-${assetId}`;
 }
 

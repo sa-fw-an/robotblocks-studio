@@ -1,0 +1,47 @@
+import { firstFreeName, followRenames } from '@rbs/plugin-api';
+import type { Incoming, IncomingChanges, IncomingSlot, ProjectBlock } from '@rbs/plugin-api';
+import { instrumentOf, readDesigns, readSlot } from './read-designs';
+
+// The sound plugin's slot type for picking an instrument by its full name.
+const INSTRUMENT_SLOT_TYPE = 'sound.instrument';
+
+function withName(timbre: ProjectBlock, name: string): ProjectBlock {
+  return { ...timbre, slots: { ...timbre.slots, name } };
+}
+
+// The first free name for a timbre, checked by the instrument it would make.
+function freeName(timbre: ProjectBlock, taken: Set<string>): string {
+  const word = String(readSlot(timbre, 'name')).trim();
+  const name = firstFreeName(word, (each) => taken.has(instrumentOf(withName(timbre, each))));
+  taken.add(instrumentOf(withName(timbre, name)));
+  return name;
+}
+
+/** An incoming timbre whose instrument the project already makes gets the first free name, and the
+ *  incoming blocks that play it follow, so each keeps its own sound (05 §10). */
+export function adjustIncoming(incoming: Incoming): IncomingChanges {
+  const projectInstruments = new Set(readDesigns(incoming.project).map((each) => each.instrument));
+  const incomingTimbres = Object.entries(incoming.incoming.blocks).filter(
+    ([, block]) => block.name === 'timbre.timbre',
+  );
+  const taken = new Set([
+    ...projectInstruments,
+    ...incomingTimbres.map(([, block]) => instrumentOf(block)),
+  ]);
+  const newNames = new Map<string, string>();
+  const nameSlots: IncomingSlot[] = [];
+  for (const [id, timbre] of incomingTimbres) {
+    const instrument = instrumentOf(timbre);
+    if (!projectInstruments.has(instrument)) continue;
+    const name = newNames.get(instrument) ?? freeName(timbre, taken);
+    newNames.set(instrument, name);
+    nameSlots.push({ block: id, slot: 'name', value: name });
+  }
+  const renames = new Map(
+    [...newNames].map(([instrument, name]) => [
+      instrument,
+      instrumentOf({ name: 'timbre.timbre', slots: { name } }),
+    ]),
+  );
+  return { slots: [...nameSlots, ...followRenames(incoming, INSTRUMENT_SLOT_TYPE, renames)] };
+}

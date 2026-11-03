@@ -5,6 +5,7 @@ import { noteProjectChanged } from './project-revision';
 import { forgetAddedDesigns, registerDesigns } from './register-designs';
 import { TIMBRE_BLOCKS } from './timbre-blocks';
 import { TimbreTool } from './tools/timbre-tool';
+import { adjustIncoming } from './incoming';
 
 // Every change can rename or redesign a timbre, so `set instrument` always finds what the blocks say.
 function followProject(api: PluginApi): void {
@@ -14,6 +15,7 @@ function followProject(api: PluginApi): void {
 
 export default definePlugin({
   blocks: Object.values(TIMBRE_BLOCKS),
+  adjustIncoming,
   tools: [
     {
       name: 'timbre',

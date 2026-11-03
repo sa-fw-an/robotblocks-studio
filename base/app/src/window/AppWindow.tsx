@@ -1,5 +1,5 @@
 import type { Kernel } from '@rbs/kernel';
-import type { BlockId, Project } from '@rbs/plugin-api';
+import type { BlockId, Position, Project } from '@rbs/plugin-api';
 import { useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import type { Announcer } from '../access/announcer';
@@ -94,6 +94,8 @@ export type AppWindowProps = {
   playerPage: (project: Project) => Promise<string>;
   // Teachers' presets are the join's, since switching preset rebuilds the app (03 §11.5).
   presets: PresetActions;
+  // Where a merged project's blocks go: right of the blocks now, from the editor's layout (05 §11).
+  mergeSpot: () => Position;
 };
 
 function SkipLinks({ findText, hasStage }: { findText: FindText; hasStage: boolean }): ReactNode {
@@ -163,6 +165,7 @@ function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
         props.toolStore.open(tool);
       }}
       presets={props.presets}
+      mergeSpot={props.mergeSpot}
     />
   );
   return <SettingsScreen {...props} sections={sections} projectActions={projectActions} />;

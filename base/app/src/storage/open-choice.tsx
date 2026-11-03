@@ -1,0 +1,82 @@
+import { useState } from 'react';
+import type { ReactNode } from 'react';
+import { DialogBox } from '@rbs/plugin-api';
+import type { Position } from '@rbs/plugin-api';
+import type { OpenProblem } from '@rbs/program';
+import type { FindText } from '../find-text';
+import { fillWords } from '../window/language-files';
+import type { ProjectStorage } from './project-storage';
+
+/** How to open a project while another one with blocks is open: in its place, or merged into it (05 §11). */
+export type OpenChoice = 'replace' | 'merge';
+
+/** A "Replace or merge?" question waiting for the user. Undefined is Cancel. */
+export type OpenQuestion = { title: string; answer: (choice: OpenChoice | undefined) => void };
+
+/** Asks "Replace or merge?" and waits. An open project without blocks has nothing to keep, so it is replaced at once. */
+export function useOpenChoice(storage: ProjectStorage) {
+  const [question, setQuestion] = useState<OpenQuestion>();
+  function askHowToOpen(title: string): Promise<OpenChoice | undefined> {
+    if (Object.keys(storage.currentProject().blocks).length === 0)
+      return Promise.resolve('replace');
+    return new Promise((resolve) => {
+      setQuestion({
+        title,
+        answer: (choice) => {
+          setQuestion(undefined);
+          resolve(choice);
+        },
+      });
+    });
+  }
+  return { question, askHowToOpen };
+}
+
+/** The two ways one project can open: in place of the open one, or merged into it at a spot. */
+export type OpenWays = {
+  replace: () => Promise<OpenProblem[]>;
+  merge: (at: Position) => Promise<OpenProblem[]>;
+};
+
+/** Opens the way the user chose, with what the open check found. Cancel opens nothing and gives undefined. */
+export async function openAsChosen(
+  choice: OpenChoice | undefined,
+  ways: OpenWays,
+  mergeSpot: () => Position,
+): Promise<OpenProblem[] | undefined> {
+  if (choice === undefined) return undefined;
+  return choice === 'merge' ? ways.merge(mergeSpot()) : ways.replace();
+}
+
+type OpenChoiceQuestionProps = { question: OpenQuestion; findText: FindText };
+
+/** Replace, Merge or Cancel, for the project about to open. Replace is the main answer, as opening was before. */
+export function OpenChoiceQuestion({ question, findText }: OpenChoiceQuestionProps): ReactNode {
+  const title = question.title === '' ? findText('storage.untitled') : question.title;
+  return (
+    <DialogBox
+      role="alertdialog"
+      title={findText('storage.openChoice.title')}
+      confirm={{
+        words: findText('storage.openChoice.replace'),
+        press: () => {
+          question.answer('replace');
+        },
+      }}
+      other={{
+        words: findText('storage.openChoice.merge'),
+        press: () => {
+          question.answer('merge');
+        },
+      }}
+      cancel={{
+        words: findText('storage.cancel'),
+        press: () => {
+          question.answer(undefined);
+        },
+      }}
+    >
+      <p>{fillWords(findText('storage.openChoice.words'), { title })}</p>
+    </DialogBox>
+  );
+}

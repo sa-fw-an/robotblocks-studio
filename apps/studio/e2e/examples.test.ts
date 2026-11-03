@@ -1,6 +1,13 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { expectSettingsClosed, openApp, openExample, pickPreset } from './app-page';
+import {
+  chooseProjectAction,
+  expectSettingsClosed,
+  openApp,
+  openExample,
+  pickPreset,
+  workspaceBlocks,
+} from './app-page';
 import {
   countDrawnPixels,
   openTestProject,
@@ -35,6 +42,36 @@ test.describe('on a phone', () => {
 
     await expectDialogsClosed(page);
   });
+});
+
+// Merging Frere Jacques into itself makes every action name clash, so the merged actions are renamed.
+// The merge adds the same blocks again, collapsed ones too, so the workspace shows exactly twice as many.
+test('Merge adds an example whose action names clash; Play runs with no error, and one Undo takes it back', async ({
+  page,
+}) => {
+  await recordSoundAndDrawing(page);
+  await openApp(page);
+  await openExample(page, 'Frere Jacques');
+  await expect(workspaceBlocks(page)).not.toHaveCount(0);
+  const blocksBefore = await workspaceBlocks(page).count();
+
+  await chooseProjectAction(page, 'Examples…');
+  const examples = page.getByRole('dialog', { name: 'Examples' });
+  await examples.getByRole('button', { name: 'Frere Jacques', exact: true }).click();
+  await page
+    .getByRole('alertdialog', { name: 'Replace or merge?' })
+    .getByRole('button', { name: 'Merge', exact: true })
+    .click();
+
+  await expectDialogsClosed(page);
+  await expect(page.locator('.rbs-title-name')).toHaveText('Frere Jacques');
+  await expect(workspaceBlocks(page)).toHaveCount(blocksBefore * 2);
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect.poll(async () => (await readRecording(page)).noteStarts.length).toBeGreaterThan(0);
+  await expect(page.locator('#rbs-workspace .is-failed')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Stop', exact: true }).click();
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(workspaceBlocks(page)).toHaveCount(blocksBefore);
 });
 
 // Musical tree plays the default synth, whose notes start oscillators the page can count.
