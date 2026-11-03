@@ -5,6 +5,13 @@ body {
   margin: 0;
 }
 
+/* A finger pulling down at the top of a list must not reload the page, as Chrome and Samsung Internet on
+   Android do, and a sideways swipe at the end of one must not go back a page. */
+html,
+body {
+  overscroll-behavior: none;
+}
+
 .rbs-window {
   display: flex;
   flex-direction: column;
