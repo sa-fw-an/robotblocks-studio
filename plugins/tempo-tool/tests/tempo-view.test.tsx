@@ -71,3 +71,16 @@ test('"Every tool that writes blocks undoes in one step": Make blocks writes a s
     ],
   ]);
 });
+
+test('Make blocks keeps each tempo block’s beat value, so 120 eighth notes a minute stays as fast', async () => {
+  const eighths: FoundBlock[] = [
+    { id: 'b1', block: { name: 'music.set-tempo', slots: { bpm: 120, 'beat-value': '1/8' } } },
+  ];
+  const record = await showTempo(eighths);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  expect(record.written).toEqual([
+    [{ name: 'music.set-tempo', slots: { bpm: 120, 'beat-value': '1/8' } }],
+  ]);
+});

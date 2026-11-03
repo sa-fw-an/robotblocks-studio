@@ -12,10 +12,10 @@ const PREVIEW_VOLUME = 60;
 const PREVIEW_INSTRUMENT = 'sound.electronic-synth';
 const PREVIEW_CHANNEL = 'music-keyboard';
 
-/** Plays a key at once, as a preview outside any run: a drum key hits its drum. */
-export function playKey(api: PluginApi, key: ToolKey): void {
+/** Plays a key at once for this many seconds, as a preview outside any run: a drum key hits its drum. */
+export function playKey(api: PluginApi, key: ToolKey, seconds: number): void {
   const sound = api.services.get<SoundService>('sound');
-  const preview = { channel: PREVIEW_CHANNEL, length: PREVIEW_SECONDS, volume: PREVIEW_VOLUME };
+  const preview = { channel: PREVIEW_CHANNEL, length: seconds, volume: PREVIEW_VOLUME };
   if (key.kind === 'drum') {
     sound.hitNow({ ...preview, instrument: `drums.${key.drum}` });
     return;
@@ -38,7 +38,7 @@ export function useRecorder(api: PluginApi, hearRecord: () => void) {
       if (startTimes.current.has(keyId(key))) return;
       startTimes.current.set(keyId(key), performance.now());
       setHeldKeys((held) => [...held, key]);
-      playKey(api, key);
+      playKey(api, key, PREVIEW_SECONDS);
     },
     releaseKey: (key: ToolKey) => {
       const start = startTimes.current.get(keyId(key));

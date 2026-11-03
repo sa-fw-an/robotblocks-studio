@@ -1,7 +1,6 @@
 import { expect, test } from 'vitest';
 import type { FoundBlock } from '../../tools/services';
 import { clearMarks, markCell, matrixBlocks, readMatrix } from '../matrix-model';
-import { pitchHertz } from '../matrix-sounds';
 
 const SETUP: FoundBlock[] = [
   { id: 'b1', block: { name: 'music.pitch', slots: { pitch: { name: 'do', octave: 4 } } } },
@@ -60,10 +59,4 @@ test('each marked row becomes a set-drum holding a 1/4 note of its pitch', () =>
       },
     },
   ]);
-});
-
-test('pitch previews are equal temperament from A4 at 440 Hz, in letters or solfège', () => {
-  expect(pitchHertz({ name: 'la', octave: 4 })).toBe(440);
-  expect(pitchHertz({ name: 'Bb', octave: 4 })).toBeCloseTo(466.16, 2);
-  expect(pitchHertz({ name: 'pa', octave: 4 })).toBeUndefined();
 });

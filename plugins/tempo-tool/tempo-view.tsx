@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import { MetronomeRow } from './metronome-row';
-import { makeTempoBlocks, readSetupTempos } from './tempo-blocks';
+import { makeTempoBlocks, readSetupMetronomes } from './tempo-blocks';
 import { useMetronomes } from './use-metronomes';
 
 type ToolbarProps = {
@@ -27,12 +27,14 @@ function TempoToolbar({ api, isPlaying, togglePlay, make }: ToolbarProps): React
 
 /** The Tempo tool: a metronome for each tempo block in the tool block, to hear, change and tap, then write as blocks. */
 export function TempoView({ api, toolWindow }: ToolProps): ReactNode {
-  const [tempos, setTempos] = useState(() => readSetupTempos(api, toolWindow.openedFrom));
+  const [metronomes, setMetronomes] = useState(() =>
+    readSetupMetronomes(api, toolWindow.openedFrom),
+  );
   const [isPlaying, setIsPlaying] = useState(false);
-  const elapsed = useMetronomes(api, tempos, isPlaying);
+  const elapsed = useMetronomes(api, metronomes, isPlaying);
   const setTempo = (index: number, bpm: number) => {
-    if (tempos[index] === bpm) return;
-    setTempos(tempos.map((old, place) => (place === index ? bpm : old)));
+    if (metronomes[index]?.bpm === bpm) return;
+    setMetronomes(metronomes.map((old, place) => (place === index ? { ...old, bpm } : old)));
     toolWindow.setUnsavedWork(true);
   };
   return (
@@ -44,11 +46,11 @@ export function TempoView({ api, toolWindow }: ToolProps): ReactNode {
           setIsPlaying(!isPlaying);
         }}
         make={() => {
-          makeTempoBlocks(api, tempos);
+          makeTempoBlocks(api, metronomes);
           toolWindow.setUnsavedWork(false);
         }}
       />
-      {tempos.map((bpm, index) => (
+      {metronomes.map(({ bpm }, index) => (
         <MetronomeRow
           key={index}
           api={api}
