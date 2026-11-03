@@ -117,6 +117,7 @@
       "status": "الحالة"
     },
     "untitled": "مشروع بلا اسم",
+    "renameProject": "إعادة تسمية {title}",
     "undo": "تراجع",
     "redo": "إعادة",
     "runControls": "أزرار التشغيل",
