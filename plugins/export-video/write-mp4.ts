@@ -44,7 +44,9 @@ function soundPiece(sound: RenderedSound, startSeconds: number): AudioSampleInit
 export async function writeMp4({ canvas, film, seconds, sound }: VideoParts): Promise<Uint8Array> {
   const mediabunny = await import('mediabunny');
   const output = new mediabunny.Output({
-    format: new mediabunny.Mp4OutputFormat(),
+    // The index goes at the end, so the encoded video isn't held twice while the file is finished.
+    // That is fine for a downloaded file.
+    format: new mediabunny.Mp4OutputFormat({ fastStart: false }),
     target: new mediabunny.BufferTarget(),
   });
   const quality = new mediabunny.Quality('high');
