@@ -44,16 +44,18 @@ test.describe('on a phone', () => {
   });
 });
 
-test('Merge adds an example to a project with blocks, which keeps its title; one Undo takes it back', async ({
+// Merging Frere Jacques into itself makes every action name clash, so the merged actions are renamed.
+test('Merge adds an example whose action names clash; Play runs with no error, and one Undo takes it back', async ({
   page,
 }) => {
+  await recordSoundAndDrawing(page);
   await openApp(page);
   await openExample(page, 'Frere Jacques');
   const blocksBefore = await workspaceBlocks(page).count();
 
   await chooseProjectAction(page, 'Examples…');
   const examples = page.getByRole('dialog', { name: 'Examples' });
-  await examples.getByRole('button', { name: 'Musical tree', exact: true }).click();
+  await examples.getByRole('button', { name: 'Frere Jacques', exact: true }).click();
   await page
     .getByRole('alertdialog', { name: 'Replace or merge?' })
     .getByRole('button', { name: 'Merge', exact: true })
@@ -62,6 +64,10 @@ test('Merge adds an example to a project with blocks, which keeps its title; one
   await expectDialogsClosed(page);
   await expect(page.locator('.rbs-title-name')).toHaveText('Frere Jacques');
   await expect.poll(() => workspaceBlocks(page).count()).toBeGreaterThan(blocksBefore);
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect.poll(async () => (await readRecording(page)).noteStarts.length).toBeGreaterThan(0);
+  await expect(page.locator('#rbs-workspace .is-failed')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Stop', exact: true }).click();
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect(workspaceBlocks(page)).toHaveCount(blocksBefore);
 });
