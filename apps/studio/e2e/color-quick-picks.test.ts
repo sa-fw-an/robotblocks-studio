@@ -1,14 +1,14 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { workspace } from './app-page';
-import { openWheel } from './stage-page';
+import { openPicker } from './stage-page';
 
 const PHONE = { width: 390, height: 844 };
 const TOUCH_TARGET_PX = 44;
 
-// The test project's `set color` block starts at hue 0.
+// The test project's `set color` block starts at hue 0. A phone shows lists, not a wheel, so only the picker is awaited.
 async function openNamedColors(page: Page): Promise<Locator> {
-  await openWheel(page, /^colour: 0$/);
+  await openPicker(page, /^colour: 0$/);
   return page.getByRole('group', { name: 'Named colours' });
 }
 

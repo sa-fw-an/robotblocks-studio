@@ -67,7 +67,8 @@ test('Merge adds an example whose action names clash; Play runs with no error, a
   await expect(page.locator('.rbs-title-name')).toHaveText('Frere Jacques');
   await expect(workspaceBlocks(page)).toHaveCount(blocksBefore * 2);
   await page.getByRole('button', { name: 'Play', exact: true }).click();
-  await expect.poll(async () => (await readRecording(page)).noteStarts.length).toBeGreaterThan(0);
+  // Its instruments are samples, which start no oscillator, so the run is seen by its turtles drawing.
+  await expect.poll(() => countDrawnPixels(page)).toBeGreaterThan(0);
   await expect(page.locator('#rbs-workspace .is-failed')).toHaveCount(0);
   await page.getByRole('button', { name: 'Stop', exact: true }).click();
   await page.getByRole('button', { name: 'Undo' }).click();
