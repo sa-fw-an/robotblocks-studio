@@ -48,15 +48,15 @@
 }
 
 /* The title is a quiet button that renames the project. It is a 44 px touch target that takes only one line
-   of room: the extra hangs above and under the words (09 §8.1). */
+   of room: the extra hangs under the words, over the save state, never above the toolbar's top edge (09 §8.1). */
 .rbs-title-name {
   display: flex;
-  align-items: center;
   box-sizing: border-box;
   max-width: 100%;
   min-width: var(--rbs-touch);
   min-height: var(--rbs-touch);
-  margin-block: calc((1.25em - var(--rbs-touch)) / 2);
+  align-items: flex-start;
+  margin-block-end: calc(1.25em - var(--rbs-touch));
   margin-inline-start: -0.25rem;
   padding: 0;
   font: inherit;
@@ -78,7 +78,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  transition: background-color var(--rbs-motion-fast) var(--rbs-ease-out);
 }
 
 .rbs-title-name:hover .rbs-title-words {
@@ -95,12 +94,18 @@
   outline-offset: var(--rbs-focus-offset);
 }
 
-/* Drawn after the title's touch target, so a Download button in the save state still gets its presses. */
+/* Drawn on top of the title's touch target, which hangs over it: its words let presses through to rename,
+   while a Download button in the save state still gets its own presses. */
 .rbs-title-save {
   position: relative;
   color: var(--ui-muted);
   font-size: var(--rbs-text-xs);
   line-height: 1.3;
+  pointer-events: none;
+}
+
+.rbs-title-save button {
+  pointer-events: auto;
 }
 
 /* The rename box, drawn like every text box (look.css). Text of 16 px or more keeps a phone from zooming in when its keyboard opens. */

@@ -10,6 +10,7 @@
   .rbs-window select,
   .rbs-menu button,
   .rbs-picker-button,
+  .rbs-title-words,
   .rbs-wheel-wedge {
     transition:
       background-color var(--rbs-motion-fast) var(--rbs-ease-out),
