@@ -15,6 +15,8 @@ export type PieceDefinition = {
   // A full text key, like `logic.title`.
   label: string;
   view: ComponentType<PieceProps>;
+  // A toolbar piece's icon, one of the base's icon names, shown when the piece moves into More. An unknown name shows the plain plugin icon (09 §3.2).
+  icon?: string;
   // Only for the stage space: width ÷ height. The stage card keeps it and never stretches the view (09 §4.1).
   aspectRatio?: number;
 };
