@@ -26,12 +26,13 @@ export function findDictionary(ctx: BlockCtx, name: string): Record<string, Valu
 
 /** The dictionary with this name, made empty the first time. */
 export function dictionaryFor(ctx: BlockCtx, name: string): Record<string, Value> {
-  checkKey(ctx, nameKey(name));
+  const key = nameKey(name);
+  checkKey(ctx, key);
   const dictionaries = ctx.sharedMemory(memory).dictionaries;
-  const found = dictionaries[nameKey(name)];
+  const found = dictionaries[key];
   if (found !== undefined) return found;
   const made: Record<string, Value> = {};
-  dictionaries[nameKey(name)] = made;
+  dictionaries[key] = made;
   return made;
 }
 
@@ -41,6 +42,7 @@ export function replaceDictionary(
   name: string,
   dictionary: Record<string, Value>,
 ): void {
-  checkKey(ctx, nameKey(name));
-  ctx.sharedMemory(memory).dictionaries[nameKey(name)] = dictionary;
+  const key = nameKey(name);
+  checkKey(ctx, key);
+  ctx.sharedMemory(memory).dictionaries[key] = dictionary;
 }

@@ -1,10 +1,9 @@
 import type { ReactNode } from 'react';
 import { HolderStack, OneBlock, StartStack } from './block-pictures';
 import { StageCard } from './window-parts';
+import type { Find } from './window-parts';
 
 // Pictures of the stage. They show the middle of the stage, in stage units, with y going up (11 §5.3).
-
-type Find = (key: string) => string;
 
 /** What other plugins give the pictures: the turtle's own picture and the stage's background colour. */
 export type StageLook = { turtlePicture: string | undefined; background: string | undefined };

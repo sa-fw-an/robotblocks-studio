@@ -3,7 +3,8 @@ import type { StageDrawing, StagePen, StagePoint } from './services';
 import { STAGE_HEIGHT, STAGE_WIDTH } from './stage-size';
 
 const FULL_TRANSLUCENCY = 100;
-const DEGREES_TO_RADIANS = Math.PI / 180;
+/** Multiplies degrees, like a heading, into the radians a canvas turns by. */
+export const DEGREES_TO_RADIANS = Math.PI / 180;
 
 /** The parts of a canvas's 2D context the stage uses, so a test can hand in a fake. */
 export type StageContext = Pick<

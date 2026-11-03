@@ -1,7 +1,7 @@
 import { defineBlock } from '@rbs/plugin-api';
 import type { StageService } from '../../stage/services';
 import memory from '../memory';
-import { findTurtle } from '../turtles';
+import { findTurtle, penOf } from '../turtles';
 
 const FEWEST_CORNERS = 3;
 
@@ -27,12 +27,12 @@ export default defineBlock({
     modes.fillPoints = null;
     // With the pen up nothing was drawn, so there is nothing to fill (11 §9).
     if (corners.length < FEWEST_CORNERS) return signal;
-    const turtle = findTurtle(ctx);
+    const { color, translucency } = penOf(findTurtle(ctx));
     ctx.service<StageService>('stage').draw(ctx.now(), {
       kind: 'fill',
       points: corners,
-      color: { hue: turtle.hue, shade: turtle.shade, grey: turtle.grey },
-      translucency: turtle.translucency,
+      color,
+      translucency,
     });
     return signal;
   },

@@ -5,7 +5,8 @@ import type { IconName } from '@rbs/plugin-api';
 // Small copies of the window's parts, built from the window's own pieces and class names, so a picture changes
 // whenever the window does. They sit in an inert, hidden part of the page: nothing in them can be pressed.
 
-type Find = (key: string) => string;
+/** Finds the tour's words by their key. */
+export type Find = (key: string) => string;
 
 /** A row of a list or menu in a picture: its icon, and the key of its words under `pictureWords.`. */
 export type PictureRow = { icon: IconName; words: string };

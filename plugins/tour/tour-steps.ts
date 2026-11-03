@@ -16,6 +16,11 @@ export type Box = { left: number; top: number; right: number; bottom: number };
 /** The size of the visible page in CSS pixels. */
 export type Viewport = { width: number; height: number };
 
+/** The size of the visible page now. */
+export function readViewport(): Viewport {
+  return { width: window.innerWidth, height: window.innerHeight };
+}
+
 /** The window part a tour target name points at, if it is on the page. Names, never page structure (09 §11.3). */
 export function findTarget(name: string): HTMLElement | null {
   return document.querySelector<HTMLElement>(`[data-rbs-target="${name}"]`);

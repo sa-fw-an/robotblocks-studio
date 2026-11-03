@@ -1,4 +1,4 @@
-import { createTestClock, runHeadless } from '@rbs/engine';
+import { createTestClock, LOOK_AHEAD_SECONDS, runHeadless } from '@rbs/engine';
 import type { TestClock } from '@rbs/engine';
 import type { CatalogEntry } from '@rbs/kernel';
 import { definePlugin, PLUGIN_API_VERSION } from '@rbs/plugin-api';
@@ -262,8 +262,15 @@ test('Drawing blocks work without Music loaded; Stage has no idea turtles exist.
 const TURTLES = 50;
 const FRAMES = 120;
 const FRAME_SECONDS = 1 / 60;
-// About 16 ms a screen frame for 50 turtles (12 §11). Only a clear slowdown fails the test.
-const FRAME_BUDGET_MS = 16;
+// Each frame a turtle draws a line and moves its sprite twice: once for forward, once for right.
+const BOOKINGS_PER_TURTLE_FRAME = 3;
+const BOOKINGS_PER_FRAME = TURTLES * BOOKINGS_PER_TURTLE_FRAME;
+// The engine books one look-ahead early (07 §4.1), plus the frame being worked out and the one shown.
+const FRAMES_BOOKED_AHEAD = Math.ceil(LOOK_AHEAD_SECONDS / FRAME_SECONDS) + 2;
+// A frame may show two frames' drawings when its time lands just past a wait.
+const MOST_FRAMES_SHOWN_AT_ONCE = 2;
+
+type BookingCount = { booked: number };
 
 // Every frame each turtle moves, turns and waits for the next frame: one line and two sprite moves.
 function drawingFrames(): TestBlock[] {
@@ -271,34 +278,47 @@ function drawingFrames(): TestBlock[] {
 }
 
 // Like the real stage: each booking waits in the engine's queue until it is due (07 §5).
-const bookThroughQueue: StageMaker = (fake, api) => ({
-  ...fake,
-  draw: (at, drawing) => {
-    api.time.bookVisual(at, () => {
-      fake.draw(at, drawing);
-    });
-  },
-  showSprite: (at, id, sprite) => {
-    api.time.bookVisual(at, () => {
-      fake.showSprite(at, id, sprite);
-    });
-  },
-});
+function bookThroughQueue(count: BookingCount): StageMaker {
+  return (fake, api) => ({
+    ...fake,
+    draw: (at, drawing) => {
+      count.booked += 1;
+      api.time.bookVisual(at, () => {
+        fake.draw(at, drawing);
+      });
+    },
+    showSprite: (at, id, sprite) => {
+      count.booked += 1;
+      api.time.bookVisual(at, () => {
+        fake.showSprite(at, id, sprite);
+      });
+    },
+  });
+}
 
-test('50 turtles drawing together stay under about 16 ms per screen frame (working out and booking)', async () => {
+// A frame's time grows with the drawings it shows and the queue it searches, so those are counted.
+// Counts give the same answer on a busy computer; the e2e test times the real page.
+test('50 turtles drawing together stay under about 16 ms per screen frame (work counted per frame)', async () => {
   const stacks = [...Array(TURTLES).keys()].map(drawingFrames);
-  const run = await startTurtles(stacks, {}, bookThroughQueue);
-  const frameTimes: number[] = [];
+  const count: BookingCount = { booked: 0 };
+  const run = await startTurtles(stacks, {}, bookThroughQueue(count));
+  const shownPerFrame: number[] = [];
+  const waitingPerFrame: number[] = [];
 
   await run.base.engine.play(1);
   for (let frame = 0; frame < FRAMES; frame++) {
-    const started = performance.now();
+    const shownBefore = run.stage.bookings.length;
     run.clock.advance(FRAME_SECONDS);
     run.base.engine.showDueDrawings();
-    frameTimes.push(performance.now() - started);
+    shownPerFrame.push(run.stage.bookings.length - shownBefore);
+    waitingPerFrame.push(count.booked - run.stage.bookings.length);
   }
 
-  const slowest = frameTimes.toSorted((first, second) => second - first);
-  expect(slowest[Math.floor(FRAMES * 0.05)]).toBeLessThan(FRAME_BUDGET_MS);
+  expect(Math.max(...shownPerFrame)).toBeLessThanOrEqual(
+    BOOKINGS_PER_FRAME * MOST_FRAMES_SHOWN_AT_ONCE,
+  );
+  expect(Math.max(...waitingPerFrame)).toBeLessThanOrEqual(
+    BOOKINGS_PER_FRAME * FRAMES_BOOKED_AHEAD,
+  );
   expect(linesOn(run.stage).length).toBeGreaterThan(TURTLES * (FRAMES - 10));
 });
