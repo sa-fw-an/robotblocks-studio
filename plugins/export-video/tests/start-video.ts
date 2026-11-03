@@ -29,10 +29,13 @@ const ANY_PROJECT: Project = {
   blocks: {},
 };
 
-/** Two tiny channels, left then right, so the sound track is easy to check. */
+/** 2.5 s of sound at 4 samples a second, so its pieces are easy to check. The left channel counts 1 to 10, the right 11 to 20. */
 const TEST_SOUND: RenderedSound = {
-  sampleRate: 44100,
-  channels: [new Float32Array([0.1, 0.2]), new Float32Array([0.3, 0.4])],
+  sampleRate: 4,
+  channels: [
+    new Float32Array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]),
+    new Float32Array([11, 12, 13, 14, 15, 16, 17, 18, 19, 20]),
+  ],
 };
 
 // A plugin's tests may not import another plugin, so each need is a stand-in that keeps what it is asked (03 §13).

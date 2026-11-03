@@ -13,8 +13,10 @@ recorded from the screen.
   service paints each frame with `startFilm`: every booking due by then shows, whole, as live
   play shows it when it falls due. Only the drawings new since the frame before are painted.
 - **Sound:** when the sound plugin is on, its `sound.render` service plays the sound bookings
-  offline, as the WAV export does, and the sound becomes the video's AAC track. Without the sound
-  plugin, the video is silent.
+  offline, as the WAV export does, and the sound becomes the video's AAC track. It goes into the
+  file one second at a time, just before that second's frames, so the sound is never copied whole
+  a second time and neither track waits long in memory for the other. Without the sound plugin,
+  the video is silent.
 - A 1.5 s tail keeps the last picture on screen while the last notes fade out.
 - A video is cut at 10 minutes on computers and 3 minutes on phones and tablets (a finger as the
   main pointer), because the whole video is held in memory. A `forever` program is cut there too.

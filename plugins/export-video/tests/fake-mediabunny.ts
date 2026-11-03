@@ -3,7 +3,7 @@
 /** What this browser can encode, set by each test. */
 export const encoders = { canEncodeVideo: true, canEncodeSound: true };
 
-/** What was put in the file: each frame as `frame <run time>` in `log`, the tracks, and the sound. */
+/** What was put in the file: each frame as `frame <run time>` and each sound piece as `sound <time>` in `log`, the tracks, and the sound pieces. */
 export const written = {
   log: [] as string[],
   frameLengths: [] as number[],
@@ -72,11 +72,12 @@ export class CanvasSource {
 }
 
 export class AudioSample {
-  constructor(readonly init: unknown) {}
+  constructor(readonly init: { timestamp: number }) {}
 }
 
 export class AudioSampleSource {
   add(sample: AudioSample) {
+    written.log.push(`sound ${sample.init.timestamp}`);
     written.sounds.push(sample.init);
     return Promise.resolve();
   }

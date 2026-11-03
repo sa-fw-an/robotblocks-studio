@@ -11,19 +11,32 @@ export type VideoParts = {
   sound: RenderedSound | undefined;
 };
 
+// A second of stereo sound is about 350 KB, so only that much is copied at a time, never the whole sound.
+const SOUND_PIECE_SECONDS = 1;
+
+function soundLength(sound: RenderedSound): number {
+  return sound.channels[0]?.length ?? 0;
+}
+
 // "Planar" sound is all of the left channel, then all of the right, in one list.
-function soundSample(sound: RenderedSound): AudioSampleInit {
-  const length = sound.channels[0]?.length ?? 0;
-  const data = new Float32Array(length * sound.channels.length);
+// Each piece gets a new list of its own, because mediabunny reads a piece's list from its very start.
+function soundPiece(sound: RenderedSound, startSeconds: number): AudioSampleInit {
+  const first = Math.round(startSeconds * sound.sampleRate);
+  const end = Math.min(
+    first + Math.round(SOUND_PIECE_SECONDS * sound.sampleRate),
+    soundLength(sound),
+  );
+  const pieceLength = end - first;
+  const data = new Float32Array(pieceLength * sound.channels.length);
   sound.channels.forEach((channel, index) => {
-    data.set(channel, index * length);
+    data.set(channel.subarray(first, end), index * pieceLength);
   });
   return {
     data,
     format: 'f32-planar',
     numberOfChannels: sound.channels.length,
     sampleRate: sound.sampleRate,
-    timestamp: 0,
+    timestamp: first / sound.sampleRate,
   };
 }
 
@@ -40,9 +53,15 @@ export async function writeMp4({ canvas, film, seconds, sound }: VideoParts): Pr
   const audio = new mediabunny.AudioSampleSource({ codec: 'aac', quality });
   if (sound !== undefined) output.addAudioTrack(audio);
   await output.start();
-  // The sound goes in first: it is the smaller part, so less waits in memory for the other track.
-  if (sound !== undefined) await audio.add(new mediabunny.AudioSample(soundSample(sound)));
+  const soundSeconds = sound === undefined ? 0 : soundLength(sound) / sound.sampleRate;
+  let soundAddedUntil = 0;
   for (const time of frameTimes(seconds)) {
+    // The file is written in time order, so each second of sound goes in just before its pictures:
+    // then neither track waits long in memory for the other.
+    if (sound !== undefined && soundAddedUntil < soundSeconds && soundAddedUntil <= time) {
+      await audio.add(new mediabunny.AudioSample(soundPiece(sound, soundAddedUntil)));
+      soundAddedUntil += SOUND_PIECE_SECONDS;
+    }
     film.paintAt(time);
     await video.add(time, 1 / FRAMES_PER_SECOND);
   }
