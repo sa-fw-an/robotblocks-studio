@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
@@ -15,7 +16,10 @@ const PROJECTS = [
   'pickup.json',
   'tie-one-pitch.json',
 ];
-const FORMATS = [{ name: 'ABC', plugin: 'export-abc', exporter: 'abc', fileName: 'song.abc' }];
+const FORMATS = [
+  { name: 'ABC', plugin: 'export-abc', exporter: 'abc', fileName: 'song.abc' },
+  { name: 'MusicXML', plugin: 'export-musicxml', exporter: 'musicxml', fileName: 'song.musicxml' },
+];
 
 for (const { name, plugin, exporter, fileName } of FORMATS) {
   test.each(PROJECTS)(
@@ -43,19 +47,19 @@ function pitchNames(base: TestBase): string[] {
   return names;
 }
 
-test('pitches keep the spelling the ABC file gives them: B flat stays ti flat', async () => {
-  const { base: original } = await startExportBase('two-voices-in-b-flat.json', [
-    'score',
-    'export-abc',
-  ]);
-  const file = await exportWith(original, 'export-abc.abc');
-  const imported = await startEmpty();
+for (const { name, plugin, exporter, fileName } of FORMATS) {
+  test(`pitches keep the spelling the ${name} file gives them: B flat stays ti flat`, async () => {
+    const project = 'two-voices-in-b-flat.json';
+    const { base: original } = await startExportBase(project, ['score', plugin]);
+    const file = await exportWith(original, `${plugin}.${exporter}`);
+    const imported = await startEmpty();
 
-  importInto(imported, 'song.abc', file.bytes);
+    importInto(imported, fileName, file.bytes);
 
-  expect(pitchNames(imported)).toContain('tib');
-  expect(pitchNames(imported)).not.toContain('la#');
-});
+    expect(pitchNames(imported)).toContain('tib');
+    expect(pitchNames(imported)).not.toContain('la#');
+  });
+}
 
 // At 120 quarter notes a minute a quarter note lasts half a second: bars of C, then D, E (first
 // ending), C and D again, then F (second ending), then G.
