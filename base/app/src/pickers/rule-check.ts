@@ -1,7 +1,7 @@
 import { fractionToNumber, readFraction } from '@rbs/plugin-api';
 import type { PlainValue, SlotRules } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
-import { fillIn } from './picker-words';
+import { fillWords } from '../window/language-files';
 
 // A fraction slot keeps text like `1/3`, so it is read as a number to check the limits.
 function numberIn(value: PlainValue): number | undefined {
@@ -13,13 +13,13 @@ function numberIn(value: PlainValue): number | undefined {
 
 function numberProblem(rules: SlotRules, number: number, findText: FindText): string | undefined {
   if (rules.min !== undefined && number < rules.min) {
-    return fillIn(findText('pickers.problems.tooSmall'), { min: String(rules.min) });
+    return fillWords(findText('pickers.problems.tooSmall'), { min: rules.min });
   }
   if (rules.more !== undefined && number <= rules.more) {
-    return fillIn(findText('pickers.problems.notMoreThan'), { more: String(rules.more) });
+    return fillWords(findText('pickers.problems.notMoreThan'), { more: rules.more });
   }
   if (rules.max !== undefined && number > rules.max) {
-    return fillIn(findText('pickers.problems.tooBig'), { max: String(rules.max) });
+    return fillWords(findText('pickers.problems.tooBig'), { max: rules.max });
   }
   if (rules.whole === true && !Number.isInteger(number)) {
     return findText('pickers.problems.notWhole');
@@ -37,7 +37,7 @@ export function findRuleProblem(
     const allowed = rules.allowed
       .map((item) => (typeof item === 'string' ? item : JSON.stringify(item)))
       .join(', ');
-    return fillIn(findText('pickers.problems.notAllowed'), { allowed });
+    return fillWords(findText('pickers.problems.notAllowed'), { allowed });
   }
   if (rules.notEmpty === true && typeof value === 'string' && value.trim() === '') {
     return findText('pickers.problems.empty');
