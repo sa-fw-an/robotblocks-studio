@@ -91,3 +91,42 @@ test('a rest filling a whole bar of 3/4 is one whole-bar rest', () => {
   expect(barRest?.isWholeBarRest).toBe(true);
   expect(barRest?.length).toEqual(makeFraction(3, 4));
 });
+
+const SIX_EIGHT = { beatsPerBar: 6, beatValue: makeFraction(1, 8) };
+const TWELVE_EIGHT = { beatsPerBar: 12, beatValue: makeFraction(1, 8) };
+
+test('a rest of a whole beat in 6/8 is one dotted quarter rest', () => {
+  const measures = layOutMeasures([note(3, 8), rest(3, 8)], SIX_EIGHT, undefined);
+
+  expect(describe(measures)).toEqual(['c1/4. r1/4.']);
+});
+
+test('a rest of the last two eighths of a 6/8 beat is two eighth rests, so the beat shows', () => {
+  const measures = layOutMeasures([note(1, 8), rest(1, 4), note(3, 8)], SIX_EIGHT, undefined);
+
+  expect(describe(measures)).toEqual(['c1/8 r1/8 r1/8 c1/4.']);
+});
+
+test('a rest of the first two eighths of a 6/8 beat is one quarter rest', () => {
+  const measures = layOutMeasures([rest(1, 4), note(1, 8), note(3, 8)], SIX_EIGHT, undefined);
+
+  expect(describe(measures)).toEqual(['r1/4 c1/8 c1/4.']);
+});
+
+test('a rest from the second eighth of 6/8 to the end of the bar fills its beat, then rests a dotted quarter', () => {
+  const measures = layOutMeasures([note(1, 8), rest(5, 8)], SIX_EIGHT, undefined);
+
+  expect(describe(measures)).toEqual(['c1/8 r1/8 r1/8 r1/4.']);
+});
+
+test('a rest of the second half of a 12/8 bar is one dotted half rest', () => {
+  const measures = layOutMeasures([note(3, 4), rest(3, 4)], TWELVE_EIGHT, undefined);
+
+  expect(describe(measures)).toEqual(['c1/2. r1/2.']);
+});
+
+test('a rest of beats 2 and 3 of 12/8 is two dotted quarter rests, not one across the middle', () => {
+  const measures = layOutMeasures([note(3, 8), rest(3, 4), note(3, 8)], TWELVE_EIGHT, undefined);
+
+  expect(describe(measures)).toEqual(['c1/4. r1/4. r1/4. c1/4.']);
+});

@@ -14,8 +14,13 @@ import {
 } from './tuplets';
 import type { ScoreEvent } from './tuplets';
 
-/** Bars being filled: the bars so far, and how far into the last one the next note starts. */
-type Bars = { measures: ScoreMeasure[]; position: Fraction; barLength: Fraction };
+/** Bars being filled: the bars so far, how far into the last one the next note starts, and the meter they are in. */
+type Bars = {
+  measures: ScoreMeasure[];
+  position: Fraction;
+  barLength: Fraction;
+  meter: ScoreMeter;
+};
 
 function lastMeasure(bars: Bars): ScoreMeasure {
   const last = bars.measures.at(-1);
@@ -48,7 +53,7 @@ function addPlainEvent(bars: Bars, event: ScoreEvent): void {
     const piece = isLess(left, room) ? left : room;
     left = subtractFractions(left, piece);
     const notes = isRest(event)
-      ? writeRest(piece, bars.position, bars.barLength)
+      ? writeRest(piece, bars.position, bars.barLength, bars.meter)
       : writeEvent(event, piece);
     const last = notes.at(-1);
     if (last !== undefined && left.top > 0) last.isTiedToNext = !isRest(event);
@@ -67,6 +72,7 @@ export function barLengthOf(meter: ScoreMeter): Fraction {
 // A new meter starts a new bar, even when the bar before it is not full, so the meter is written at a bar line.
 function changeMeter(bars: Bars, meter: ScoreMeter): void {
   bars.barLength = barLengthOf(meter);
+  bars.meter = meter;
   if (bars.position.top === 0) return;
   bars.measures.push({ notes: [] });
   bars.position = makeFraction(0, 1);
@@ -85,7 +91,7 @@ export function layOutMeasures(
   const barLength = barLengthOf(meter);
   // The pickup is the end of a bar, so the first bar starts that far before its end.
   const position = pickup === undefined ? makeFraction(0, 1) : subtractFractions(barLength, pickup);
-  const bars: Bars = { measures: [], position, barLength };
+  const bars: Bars = { measures: [], position, barLength, meter };
   let index = 0;
   while (index < events.length) {
     const event = events[index];

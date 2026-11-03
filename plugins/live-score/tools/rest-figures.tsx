@@ -72,14 +72,23 @@ export function Rest({ note, plan }: { note: PlannedNote; plan: WrittenStaffPlan
   const hangsFrom = plan.clef === 'line' ? middle : middle + 2;
   if (isWholeBar || bottom === 1) return <BlockRest x={x} y={stepY(plan.range, hangsFrom)} />;
   const y = stepY(plan.range, middle);
-  if (bottom === 2) return <BlockRest x={x} y={y - BLOCK_REST_HEIGHT} />;
+  const dot = written.dots > 0 && (
+    <circle className="live-score-rest" cx={REST_DOT_GAP} cy={-FLAG_GAP} r={DOT_RADIUS} />
+  );
+  // A dotted half rest is a beat of 6/4, or half a bar of 12/8.
+  if (bottom === 2) {
+    return (
+      <g transform={`translate(${String(x)} ${String(y)})`}>
+        <BlockRest x={0} y={-BLOCK_REST_HEIGHT} />
+        {dot}
+      </g>
+    );
+  }
   const flags = Math.round(Math.log2(bottom / 4));
   return (
     <g className="live-score-rest-figure" transform={`translate(${String(x)} ${String(y)})`}>
       {flags === 0 ? <path d={QUARTER_REST} /> : <FlaggedRest flags={flags} />}
-      {written.dots > 0 && (
-        <circle className="live-score-rest" cx={REST_DOT_GAP} cy={-FLAG_GAP} r={DOT_RADIUS} />
-      )}
+      {dot}
     </g>
   );
 }

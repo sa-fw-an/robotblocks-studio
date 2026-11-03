@@ -36,7 +36,11 @@ the same score. It adds no blocks and nothing on screen.
 - Rests side by side join into one silence, so a drum part writes a half rest, not two quarter
   rests. Tuplet rests stay in their tuplet.
 - A rest is split so it never hides a beat: each piece starts on a multiple of its own value, with
-  no dots, so in 4/4 a rest from beat 2 to the end is a quarter rest and a half rest. A rest
+  no dots, so in 4/4 a rest from beat 2 to the end is a quarter rest and a half rest. In a
+  compound meter (6/8, 9/8, 12/8, 6/4…) the beat is dotted: a whole beat of rest is one dotted
+  rest (a dotted quarter rest in 6/8), the two halves of a 12/8 bar may each be a dotted half
+  rest, and a part of a beat is split inside that beat by the same rule, so its last two eighths
+  are two eighth rests (Gould, "Behind Bars"). A rest
   filling a whole bar is one whole-bar rest in any meter (`R1*3/4` in LilyPond, a measure rest
   in MusicXML, `Z` in ABC).
 - Drums follow the standard drum key (the Percussive Arts Society's, as Gould's "Behind Bars"
