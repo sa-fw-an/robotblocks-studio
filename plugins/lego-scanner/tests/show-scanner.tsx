@@ -73,6 +73,12 @@ function fakeTools(record: ToolRecord): ToolsService {
   return {
     listSetup: () => [],
     addStackStep: (_project, _blocks, label) => ({ label, source: 'tool', changes: [], focus: [] }),
+    addStacksStep: (_project, _stacks, label) => ({
+      label,
+      source: 'tool',
+      changes: [],
+      focus: [],
+    }),
     addActionStep: (_project, word, blocks, label) => {
       record.written.push({ word, blocks: [...blocks] });
       return { label, source: 'tool', changes: [], focus: [] };

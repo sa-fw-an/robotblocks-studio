@@ -44,16 +44,30 @@ function placeBesideOthers(project: Project): { x: number; y: number } {
   return { x: rightmost + STACK_GAP_X, y: highest };
 }
 
-/** One edit step that adds the blocks as one new stack: one tool action is one undo (05 §4.3). */
+/** One edit step that adds each list of blocks as a new stack, side by side: one tool action is one undo (05 §4.3). */
+export function addStacksStep(
+  project: Project,
+  stacks: readonly (readonly NewBlock[])[],
+  label: string,
+): EditStep {
+  const changes: Change[] = [];
+  const makeId = makeIdMaker(project);
+  const place = placeBesideOthers(project);
+  const tops = stacks.map((blocks, index) => {
+    const top = addChain(blocks, makeId, changes);
+    if (top === undefined) throw new Error('A tool wrote an empty stack');
+    const stack = { top, x: place.x + index * STACK_GAP_X, y: place.y };
+    changes.push({ kind: 'addStack', index: project.stacks.length + index, stack });
+    return top;
+  });
+  return { label, source: 'tool', changes, focus: tops };
+}
+
+/** One edit step that adds the blocks as one new stack. */
 export function addStackStep(
   project: Project,
   blocks: readonly NewBlock[],
   label: string,
 ): EditStep {
-  const changes: Change[] = [];
-  const top = addChain(blocks, makeIdMaker(project), changes);
-  if (top === undefined) throw new Error('A tool wrote an empty stack');
-  const stack = { top, ...placeBesideOthers(project) };
-  changes.push({ kind: 'addStack', index: project.stacks.length, stack });
-  return { label, source: 'tool', changes, focus: [top] };
+  return addStacksStep(project, [blocks], label);
 }
