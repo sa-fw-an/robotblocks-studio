@@ -9,6 +9,24 @@ export default defineBlock({
   name: 'fill',
   palette: 'pen',
   shape: 'holder',
+  // Draws a filled triangle.
+  example: {
+    name: 'turtle.fill',
+    inside: {
+      do: [
+        {
+          name: 'logic.repeat',
+          slots: { times: 3 },
+          inside: {
+            do: [
+              { name: 'turtle.forward', slots: { steps: 100 } },
+              { name: 'turtle.right', slots: { degrees: 120 } },
+            ],
+          },
+        },
+      ],
+    },
+  },
   mouths: ['do'],
   *run(ctx) {
     const modes = ctx.memory(memory);
