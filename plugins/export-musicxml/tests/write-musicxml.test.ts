@@ -52,6 +52,27 @@ test('a tie across a bar line starts on one note and stops on the next', () => {
   expect(text).toContain('<measure number="2">');
 });
 
+test('a pitch two chords share is tied in the MusicXML file and the others are not', () => {
+  const E4 = { step: 'E', alter: 0, octave: 4 };
+  const G4 = { step: 'G', alter: 0, octave: 4 };
+  const notes = [
+    head(1, 4, { pitches: [C4, E4], tiedPitches: [0] }),
+    head(1, 4, { pitches: [C4, G4] }),
+  ];
+
+  const text = writeMusicXml(scoreOf({ measures: [{ notes }] }));
+
+  const quarter = '<voice>1</voice><type>quarter</type>';
+  const notesOf = (step: string) => text.split('<note>').filter((note) => note.includes(step));
+  expect(notesOf('<step>C</step>')).toEqual([
+    expect.stringContaining(`<tie type="start"/>${quarter}<notations><tied type="start"/>`),
+    expect.stringContaining(`<tie type="stop"/>${quarter}<notations><tied type="stop"/>`),
+  ]);
+  expect([...notesOf('<step>E</step>'), ...notesOf('<step>G</step>')].join('')).not.toContain(
+    'tie',
+  );
+});
+
 const SNARE: ScoreDrum = {
   instrument: 'drums.snare',
   name: 'snare drum',

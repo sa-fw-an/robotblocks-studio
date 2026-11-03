@@ -60,20 +60,47 @@ function notationsElement(note: WrittenNote, ties: readonly string[], isFirstSou
   return notations.length === 0 ? '' : `<notations>${notations.join('')}</notations>`;
 }
 
-/** How one `<note>` element of a note head is written: the note head, whether a tie ends on it, the part's divisions and drum ids, and the drum it sounds, if any. */
+/** How one `<note>` element of a note head is written: the note head, the sounds the head before ties into it,
+ * the part's divisions and drum ids, and the drum it sounds, if any. */
 type NoteWriting = {
   note: WrittenNote;
-  wasTied: boolean;
+  tiedBefore: readonly string[];
   divisions: number;
   drumIds: DrumIds;
   drum?: ScoreDrum;
 };
 
+/** One sound of a note head: its `<pitch>` or `<unpitched>` element, whether it is tied to the next head, and its drum, if any. */
+type HeadSound = { sound: string; isTiedOn: boolean; drum: ScoreDrum | undefined };
+
+// A whole head ties every sound; a chord's pitch tied on its own ties only that pitch.
+function soundsOf(note: WrittenNote): HeadSound[] {
+  const pitches = note.pitches.map((pitch, place) => ({
+    sound: pitchElement(pitch),
+    isTiedOn: note.isTiedToNext || note.tiedPitches?.includes(place) === true,
+    drum: undefined,
+  }));
+  const drums = note.drums.map((drum) => ({
+    sound: unpitchedElement(drum),
+    isTiedOn: note.isTiedToNext,
+    drum,
+  }));
+  return [...pitches, ...drums];
+}
+
+/** The sounds of a note head that are tied into the next head, by their element, so the next head can stop each tie. */
+export function tiedSounds(note: WrittenNote): string[] {
+  return soundsOf(note)
+    .filter((headSound) => headSound.isTiedOn)
+    .map((headSound) => headSound.sound);
+}
+
 // The order MusicXML asks for: duration, tie, instrument, voice, type, dots, time-modification,
-// notehead, then notations.
-function afterSound(writing: NoteWriting, isFirstSound: boolean): string {
+// notehead, then notations. A tie stops on the same sound it started on.
+function afterSound(writing: NoteWriting, headSound: HeadSound, isFirstSound: boolean): string {
   const { note, drum } = writing;
-  const ties = (writing.wasTied ? ['stop'] : []).concat(note.isTiedToNext ? ['start'] : []);
+  const wasTied = writing.tiedBefore.includes(headSound.sound);
+  const ties = (wasTied ? ['stop'] : []).concat(headSound.isTiedOn ? ['start'] : []);
   const instrumentId = drum === undefined ? undefined : writing.drumIds.get(drum.instrument);
   return [
     `<duration>${String(durationIn(note.length, writing.divisions))}</duration>`,
@@ -91,15 +118,16 @@ function afterSound(writing: NoteWriting, isFirstSound: boolean): string {
 /** The `<note>` elements of one note head: one for each pitch or drum, the later ones marked as a chord. */
 export function noteElements(writing: Omit<NoteWriting, 'drum'>): string[] {
   const { note } = writing;
-  const pitches = note.pitches.map((pitch) => ({ sound: pitchElement(pitch), drum: undefined }));
-  const drums = note.drums.map((drum) => ({ sound: unpitchedElement(drum), drum }));
-  const sounds = [...pitches, ...drums];
+  const sounds = soundsOf(note);
   if (sounds.length === 0) {
     const rest = note.isWholeBarRest === true ? '<rest measure="yes"/>' : '<rest/>';
-    return [`<note>${rest}${afterSound(writing, true)}</note>`];
+    const silence = { sound: rest, isTiedOn: false, drum: undefined };
+    return [`<note>${rest}${afterSound(writing, silence, true)}</note>`];
   }
-  return sounds.map(({ sound, drum }, index) => {
-    const details = afterSound(drum === undefined ? writing : { ...writing, drum }, index === 0);
+  return sounds.map((headSound, index) => {
+    const { sound, drum } = headSound;
+    const soundWriting = drum === undefined ? writing : { ...writing, drum };
+    const details = afterSound(soundWriting, headSound, index === 0);
     return `<note>${index === 0 ? '' : '<chord/>'}${sound}${details}</note>`;
   });
 }
