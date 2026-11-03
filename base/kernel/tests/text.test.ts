@@ -1,19 +1,12 @@
 import { expect, test } from 'vitest';
-import { makeBaseStandIns, startPlugins } from '../src/index';
-import { makePlugin } from './test-plugins';
+import { makeBaseStandIns } from '../src/index';
+import { makePlugin, startWithBase } from './test-plugins';
 
 const WORDS: Record<string, string> = { 'sea.title': 'Sea' };
 
 async function startBell() {
   const base = { ...makeBaseStandIns(), findText: (fullKey: string) => WORDS[fullKey] ?? fullKey };
-  const kernel = await startPlugins({
-    catalog: [makePlugin('bell'), makePlugin('sea')],
-    chosen: ['bell'],
-    base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  const kernel = await startWithBase([makePlugin('bell'), makePlugin('sea')], ['bell'], base);
   return kernel.apiFor('bell');
 }
 

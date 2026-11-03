@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { makeBaseStandIns, startPlugins } from '../src/index';
-import { makePlugin } from './test-plugins';
+import { makeBaseStandIns } from '../src/index';
+import { makePlugin, startWithBase } from './test-plugins';
 
 test("announce says the words for the plugin's own text key, as loud as asked", async () => {
   const heard: string[] = [];
@@ -9,14 +9,7 @@ test("announce says the words for the plugin's own text key, as loud as asked", 
     findText: (fullKey: string) => `words for ${fullKey}`,
     announce: (words: string, loudness?: string) => heard.push(`${loudness ?? 'polite'}: ${words}`),
   };
-  const kernel = await startPlugins({
-    catalog: [makePlugin('bell')],
-    chosen: ['bell'],
-    base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  const kernel = await startWithBase([makePlugin('bell')], ['bell'], base);
 
   kernel.apiFor('bell').announce('rang');
   kernel.apiFor('bell').announce('broke', 'assertive');

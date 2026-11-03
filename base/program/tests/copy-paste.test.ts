@@ -1,8 +1,7 @@
 import { expect, test } from 'vitest';
 import type { Project, ProjectAsset } from '@rbs/plugin-api';
 import { copyBlocks, createProgram, pasteFragment } from '../src/index';
-import type { PasteSetup } from '../src/index';
-import { makeProject, makeSetup, makeSmallProgram } from './test-setup';
+import { makePasteSetup, makeProject, makeSetup, makeSmallProgram } from './test-setup';
 
 const BELL: ProjectAsset = {
   id: 'a1',
@@ -12,23 +11,6 @@ const BELL: ProjectAsset = {
   hash: 'bell-hash',
   file: 'assets/a1.wav',
 };
-
-function makeIds(): () => string {
-  let count = 0;
-  return () => {
-    count += 1;
-    return `n${count}`;
-  };
-}
-
-function pasteSetup(storedAssetHashes: string[] = []): PasteSetup {
-  return {
-    label: 'Paste',
-    at: { x: 500, y: 300 },
-    makeId: makeIds(),
-    storedAssetHashes: new Set(storedAssetHashes),
-  };
-}
 
 // A project whose one block is a placeholder from a plugin that isn't on, holding a picture.
 function makeStampProject(): Project {
@@ -50,7 +32,7 @@ test('pasting into another project gives every block a new id and keeps the link
   const target = makeSmallProgram().program;
 
   const fragment = copyBlocks(source, ['b2'], setup);
-  const paste = pasteFragment(fragment, target.read(), setup, pasteSetup());
+  const paste = pasteFragment(fragment, target.read(), setup, makePasteSetup());
   if (paste === undefined) throw new Error('Expected a fragment');
   target.apply(paste.step);
 
@@ -65,7 +47,7 @@ test('a paste is one edit step that undoes as one', () => {
   const { program } = makeSmallProgram();
   const before = program.read();
 
-  const paste = pasteFragment(copyBlocks(before, ['b1'], setup), before, setup, pasteSetup());
+  const paste = pasteFragment(copyBlocks(before, ['b1'], setup), before, setup, makePasteSetup());
   if (paste === undefined) throw new Error('Expected a fragment');
   program.apply(paste.step);
   program.undo();
@@ -77,7 +59,7 @@ test('text that is not a fragment pastes nothing', () => {
   const { setup } = makeSetup();
   const target = makeSmallProgram().program.read();
 
-  expect(pasteFragment('hello there', target, setup, pasteSetup())).toBeUndefined();
+  expect(pasteFragment('hello there', target, setup, makePasteSetup())).toBeUndefined();
 });
 
 test('an asset with the same hash as one in the target project is reused', () => {
@@ -85,7 +67,7 @@ test('an asset with the same hash as one in the target project is reused', () =>
   const fragment = copyBlocks(makeStampProject(), ['s1'], setup);
   const target = { ...makeProject({}, []), assets: [{ ...BELL, id: 'mine' }] };
 
-  const paste = pasteFragment(fragment, target, setup, pasteSetup());
+  const paste = pasteFragment(fragment, target, setup, makePasteSetup());
 
   expect(paste?.step.changes).toEqual([
     {
@@ -110,7 +92,7 @@ test('a block and an asset with the same id each keep their own new id', () => {
   };
   const target = { ...makeProject({}, []), assets: [{ ...BELL, id: 'mine' }] };
 
-  const paste = pasteFragment(copyBlocks(source, ['a1'], setup), target, setup, pasteSetup());
+  const paste = pasteFragment(copyBlocks(source, ['a1'], setup), target, setup, makePasteSetup());
 
   expect(paste?.step.changes[0]).toEqual({
     kind: 'addBlock',
@@ -123,7 +105,7 @@ test('an asset whose bytes are stored in this browser is added to the target pro
   const { setup } = makeSetup();
   const fragment = copyBlocks(makeStampProject(), ['s1'], setup);
 
-  const paste = pasteFragment(fragment, makeProject({}, []), setup, pasteSetup(['bell-hash']));
+  const paste = pasteFragment(fragment, makeProject({}, []), setup, makePasteSetup(['bell-hash']));
 
   expect(paste?.step.changes[0]).toEqual({
     kind: 'addAsset',
@@ -136,7 +118,7 @@ test('an asset this browser does not have is left out and the report says so', (
   const { setup } = makeSetup();
   const fragment = copyBlocks(makeStampProject(), ['s1'], setup);
 
-  const paste = pasteFragment(fragment, makeProject({}, []), setup, pasteSetup());
+  const paste = pasteFragment(fragment, makeProject({}, []), setup, makePasteSetup());
 
   expect(paste?.step.changes.map((change) => change.kind)).toEqual(['addBlock', 'addStack']);
   expect(paste?.problems).toContainEqual({ kind: 'missingAsset', name: 'bell.wav' });
@@ -147,7 +129,7 @@ test('blocks from a plugin that is not on paste as placeholders, without its set
   const fragment = copyBlocks(makeStampProject(), ['s1'], setup);
   const target = createProgram(setup, makeProject({}, []));
 
-  const paste = pasteFragment(fragment, target.read(), setup, pasteSetup(['bell-hash']));
+  const paste = pasteFragment(fragment, target.read(), setup, makePasteSetup(['bell-hash']));
   if (paste === undefined) throw new Error('Expected a fragment');
   target.apply(paste.step);
 

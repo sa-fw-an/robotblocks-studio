@@ -1,17 +1,7 @@
 import { expect, test } from 'vitest';
 import { createEngine, createTestClock, LOOK_AHEAD_SECONDS } from '../src/index';
 import type { RunMessage } from '../src/index';
-import { makeLiveEngine, makeProject, makeRunParts, saidWords } from './test-program';
-
-const sayWaitSay = makeProject(
-  {
-    s1: { name: 'test.start', inside: { do: 'a1' } },
-    a1: { name: 'test.say', slots: { words: 'a' }, next: 'a2' },
-    a2: { name: 'test.wait', slots: { seconds: 0.2 }, next: 'a3' },
-    a3: { name: 'test.say', slots: { words: 'b' } },
-  },
-  ['s1'],
-);
+import { makeLiveEngine, makeProject, makeRunParts, saidWords, sayWaitSay } from './test-program';
 
 const twoSayers = makeProject(
   {

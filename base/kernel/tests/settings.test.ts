@@ -1,7 +1,7 @@
 import type { PlainValue, SettingDefinition } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import { makeBaseStandIns, startPlugins } from '../src/index';
-import { makePlugin } from './test-plugins';
+import { makeBaseStandIns } from '../src/index';
+import { makePlugin, startWithBase } from './test-plugins';
 
 const SEEN: SettingDefinition = {
   name: 'seen',
@@ -19,14 +19,7 @@ async function startBell(changed: string[]) {
       changed.push(`${fullName} = ${JSON.stringify(value)}`);
     },
   };
-  const kernel = await startPlugins({
-    catalog: [makePlugin('bell')],
-    chosen: ['bell'],
-    base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  const kernel = await startWithBase([makePlugin('bell')], ['bell'], base);
   return kernel.apiFor('bell');
 }
 
