@@ -1,4 +1,4 @@
-import { isPlainObject } from '@rbs/plugin-api';
+import { isList, isPlainObject } from '@rbs/plugin-api';
 import type { BlockCtx, PlainValue, SlotDefinition, Value } from '@rbs/plugin-api';
 import memory from './memory';
 import { isSameName, nameKey } from './names';
@@ -12,8 +12,12 @@ export const VARIABLE_NAME_SLOT = {
   options: { kind: 'logic.variable' },
 } satisfies SlotDefinition;
 
-function isPlainList(plain: PlainValue | undefined): plain is readonly PlainValue[] {
-  return Array.isArray(plain);
+// The variable list comes from a project file, so each entry is checked before use (05 §3.3).
+/** The saved variable list in logic's plugin data, or none when it isn't a list. */
+export function savedVariableList(logicData: PlainValue | undefined): readonly PlainValue[] {
+  if (!isPlainObject(logicData)) return [];
+  const variables = logicData.variables;
+  return isList(variables) ? variables : [];
 }
 
 export function readVariableInfo(entry: PlainValue): VariableInfo | undefined {
@@ -24,11 +28,8 @@ export function readVariableInfo(entry: PlainValue): VariableInfo | undefined {
   return { name, startingValue, isJustForThisThread: justForThisThread };
 }
 
-// The variable list comes from the project file, so each entry is checked before use (05 §3.3).
 function findVariableInfo(ctx: BlockCtx, name: string): VariableInfo | undefined {
-  const logicData = ctx.program.read().pluginData.logic;
-  if (!isPlainObject(logicData) || !isPlainList(logicData.variables)) return undefined;
-  for (const entry of logicData.variables) {
+  for (const entry of savedVariableList(ctx.program.read().pluginData.logic)) {
     const info = readVariableInfo(entry);
     if (info !== undefined && isSameName(info.name, name)) return info;
   }
