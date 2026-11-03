@@ -15,6 +15,8 @@ export type PressHandlers = {
   onDragMove: (event: PointerEvent) => void;
   onDragEnd: (event: PointerEvent) => void;
   onDragCancel: () => void;
+  // True where a long press picks the press up instead of ending it: the next move drags in any direction (08 §13.1).
+  doesHoldPickUp?: boolean;
 };
 
 /** The pointer that started a press: where it went down and what kind it is. */
@@ -30,7 +32,7 @@ export type PressStart = {
 type Press = {
   start: PressStart;
   handlers: PressHandlers;
-  stage: 'pressing' | 'dragging' | 'done';
+  stage: 'pressing' | 'held' | 'dragging' | 'done';
   longPressTimer: number;
   listen: (event: PointerEvent) => void;
 };
@@ -49,7 +51,8 @@ function finish(press: Press): void {
 
 function longPress(press: Press): void {
   if (press.stage !== 'pressing') return;
-  finish(press);
+  if (press.handlers.doesHoldPickUp === true) press.stage = 'held';
+  else finish(press);
   // A short buzz where the device has one; Safari has no vibrate (08 §13.1).
   if ('vibrate' in navigator) navigator.vibrate(LONG_PRESS_BUZZ_MILLISECONDS);
   press.handlers.onLongPress({ x: press.start.clientX, y: press.start.clientY });
@@ -59,7 +62,8 @@ function move(press: Press, event: PointerEvent): void {
   const { start } = press;
   const reach = start.pointerType === 'mouse' ? MOUSE_DRAG_DISTANCE : TOUCH_DRAG_DISTANCE;
   const distance = Math.hypot(event.clientX - start.clientX, event.clientY - start.clientY);
-  if (press.stage === 'pressing' && distance >= reach) {
+  const canStartDrag = press.stage === 'pressing' || press.stage === 'held';
+  if (canStartDrag && distance >= reach) {
     press.stage = 'dragging';
     window.clearTimeout(press.longPressTimer);
     press.handlers.onDragStart(event);
@@ -70,13 +74,15 @@ function move(press: Press, event: PointerEvent): void {
 // A cancel comes when the browser takes the pointer away, like a lost tab focus (08 §16).
 function end(press: Press, event: PointerEvent): void {
   const wasDragging = press.stage === 'dragging';
+  // A press held and let go without moving is neither a tap nor a drag.
+  const wasHeld = press.stage === 'held';
   finish(press);
   if (event.type === 'pointercancel') {
     if (wasDragging) press.handlers.onDragCancel();
     return;
   }
   if (wasDragging) press.handlers.onDragEnd(event);
-  else press.handlers.onTap();
+  else if (!wasHeld) press.handlers.onTap();
 }
 
 /** Ends the press now, as if the browser took the pointer away: a pinch starting takes over from it (08 §13.1). */
