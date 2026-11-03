@@ -9,7 +9,7 @@ import {
 } from './stage-pictures';
 import type { StageLook } from './stage-pictures';
 import { Menu, RunTray, WorkspaceButtons } from './window-parts';
-import type { PictureRow } from './window-parts';
+import type { Find, PictureRow } from './window-parts';
 import {
   KeyCaps,
   PaletteBar,
@@ -18,8 +18,6 @@ import {
   SettingsSection,
 } from './window-pictures';
 import './tour-pictures.css';
-
-type Find = (key: string) => string;
 
 /** What a slide's picture is drawn from: the tour's words and what other plugins give it. */
 export type PictureParts = { find: Find; look: StageLook };
