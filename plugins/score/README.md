@@ -16,6 +16,9 @@ the same score. It adds no blocks and nothing on screen.
   group until they add up to a plain value, and stay whole in the bar they start in.
 - A note that crosses a bar line is split there and tied. A length no single note head can show,
   like 5/16, becomes tied note heads. Rests are never tied.
+- A pitch a tie held on from the chord before (music's `heldHz`) is tied on its own: the chord
+  before ties only that pitch (`tiedPitches`, its places in `pitches`), and the other pitches
+  are struck fresh.
 - A part starts with the key, meter and tempo its thread set before its first note
   (`music.keyChanged`, `music.meterChanged`, `music.tempoChanged`), else the project's settings.
   The score's tempo is the first part's.

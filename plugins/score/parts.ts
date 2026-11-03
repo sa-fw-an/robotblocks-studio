@@ -5,7 +5,7 @@ import { marksOf } from './note-marks';
 import { isLess } from './note-heads';
 import { eventsOf } from './part-events';
 import type { PartState } from './part-events';
-import type { PlayedNote, PlayedThread } from './played-notes';
+import type { PlayedNote, PlayedPitch, PlayedThread } from './played-notes';
 import type { NoteSource, ScoreDrum, ScorePart, ScorePitch } from './services';
 import { spellPitch } from './spell-pitch';
 import type { ScoreEvent } from './tuplets';
@@ -55,6 +55,18 @@ function keptSource(
   return { source: { ...source, pitchBlocks, drumBlocks } };
 }
 
+// A pitch is tied to the next note when that note holds the same pitch on instead of striking it.
+function isTiedOn(pitch: PlayedPitch, next: PlayedNote | undefined): boolean {
+  if (pitch.hz === undefined || next === undefined) return false;
+  return next.pitches.some((held) => held.isHeld && held.hz === pitch.hz);
+}
+
+// The places, among the pitches the part writes, of those the next note holds on.
+function tiedPitchesOf(written: readonly PlayedPitch[], next: PlayedNote | undefined) {
+  const tiedPitches = written.flatMap((pitch, place) => (isTiedOn(pitch, next) ? [place] : []));
+  return tiedPitches.length === 0 ? {} : { tiedPitches };
+}
+
 /** A thread's pitches as one part, or undefined when it played none. */
 export function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart | undefined {
   const { key, meter } = frame.start;
@@ -64,6 +76,7 @@ export function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart |
   const events = eventsOf(thread.notes, frame.start, (note, index) => {
     const noteMarks = marks[index];
     const spelled = note.pitches.map((pitch) => spellPitch(pitch, spelling));
+    const written = note.pitches.filter((_pitch, place) => spelled[place] !== undefined);
     return {
       pitches: spelled.filter((pitch) => pitch !== undefined),
       drums: [],
@@ -74,6 +87,7 @@ export function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart |
         () => false,
       ),
       ...(noteMarks === undefined ? {} : { marks: noteMarks }),
+      ...tiedPitchesOf(written, thread.notes[index + 1]),
     };
   });
   const pitches = events.flatMap((event) => event.pitches);
