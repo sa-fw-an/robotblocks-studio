@@ -31,6 +31,8 @@ export type NoteBeingBuilt = {
   arpeggio: NoteBeingBuilt[];
   // The first pitch added, which becomes the thread's last pitch when the note plays.
   firstPitch: PitchValue | null;
+  // That pitch as written, before transpose, invert or set-octave moved it: scalar steps count from it.
+  firstWrittenPitch: PitchValue | null;
   // Every named pitch it plays, intervals too, in order, which `interval-number` and `current-interval` measure.
   namedPitches: PitchValue[];
 };
@@ -142,6 +144,8 @@ export type MusicThreadMemory = {
   building: NoteBeingBuilt | null;
   // The first pitch of the last note played, and of the note before it.
   lastPitch: PitchValue | null;
+  // The last note's first pitch as written, before the pitch Holders and set-octave moved it.
+  lastWrittenPitch: PitchValue | null;
   // The named pitches of the last note played that had any.
   lastNotePitches: PitchValue[];
   // The value of the last note this thread played, after swing and tie, which `note-value` gives outside a note.
@@ -227,6 +231,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     intervals: [],
     building: null,
     lastPitch: null,
+    lastWrittenPitch: null,
     lastNotePitches: [],
     lastNoteValue: null,
     drumForPitches: null,
