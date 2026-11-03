@@ -2,6 +2,7 @@ import { defineBlock } from '@rbs/plugin-api';
 import type { Tuning } from '../pitch-hertz';
 import { PITCH_SLOT } from '../block-slots';
 import musicMemory from '../memory';
+import { tuningForBlock } from '../pitch-for-blocks';
 import { pitchFromSemitone, semitoneFromHertz, semitoneOf } from '../pitch-hertz';
 import { pitchFact, PITCH_FACTS } from '../pitch-facts';
 import { letterNameOf } from '../letter-name';
@@ -9,10 +10,8 @@ import { pitchToText } from '../pitch-names';
 import type { PitchValue } from '../pitch-names';
 import { pitchNumberOf } from '../pitch-numbers';
 import { readPitch } from '../pitch-value';
-import { settingsOf } from '../player';
 import { placeOnScale } from '../scale-places';
 import { tunedHertz } from '../tuned-hertz';
-import { tuningOf } from '../thread-state';
 
 function semitoneOfPitch(pitch: PitchValue | number, tuning: Tuning): number | undefined {
   return typeof pitch === 'number'
@@ -46,7 +45,7 @@ export default defineBlock({
   run(ctx, { pitch, as }) {
     const read = readPitch(pitch);
     if (read === undefined) return ctx.fail('notPitch', { value: pitch });
-    const tuning = tuningOf(settingsOf(ctx), ctx.memory(musicMemory));
+    const tuning = tuningForBlock(ctx);
     const semitone = semitoneOfPitch(read, tuning);
     if (semitone === undefined) return ctx.fail('notPitch', { value: pitch });
     if (as === 'hertz') return typeof read === 'number' ? read : tunedHertz(read, tuning);
