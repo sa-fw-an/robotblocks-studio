@@ -53,24 +53,14 @@ function startItems({ project, saveStatus, parts }: ToolbarProps): BuiltInItem[]
   ];
 }
 
-// A moved piece stays on the page, so what it opened stays open; More presses its hidden button (toolbar.css).
-function pressPieceIn(header: HTMLElement | null) {
-  return (fullName: string): void => {
-    const item = header?.querySelector(`[data-rbs-target="${fullName}"]`);
-    item?.querySelector<HTMLButtonElement>(':scope > button')?.click();
-  };
-}
-
 // More shows only while some pieces don't fit (09 §3.2).
-function endItems(props: ToolbarProps, moved: PlacedPiece[], header: HTMLElement | null) {
+function endItems(props: ToolbarProps, moved: PlacedPiece[]) {
   const items: BuiltInItem[] = [
     { order: HELP_ORDER, name: 'help', view: props.helpButton },
     { order: SETTINGS_ORDER, name: 'settings', view: props.settingsButton },
   ];
   if (moved.length === 0) return items;
-  const more = (
-    <MoreButton findText={props.parts.findText} moved={moved} pressPiece={pressPieceIn(header)} />
-  );
+  const more = <MoreButton parts={props.parts} moved={moved} />;
   return [...items, { order: MORE_ORDER, name: 'more', view: more }];
 }
 
@@ -118,7 +108,7 @@ export function Toolbar(props: ToolbarProps): ReactNode {
       />
       <div className="rbs-toolbar-end">
         <SharedSpaceItems
-          builtIns={endItems(props, moved, header)}
+          builtIns={endItems(props, moved)}
           pieces={pieces.end}
           parts={parts}
           moved={movedNames}

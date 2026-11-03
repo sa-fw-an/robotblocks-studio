@@ -4,6 +4,8 @@ import { openApp, pickPreset } from './app-page';
 
 // Narrower than any phone the app is checked at, so the Studio preset's toolbar pieces can't all fit.
 const NARROW = { width: 320, height: 700 };
+// So narrow that both of the Studio preset's movable pieces, the tour and add-file, move into More.
+const NARROWEST = { width: 250, height: 700 };
 const WIDE = { width: 1440, height: 900 };
 
 function toolbar(page: Page) {
@@ -44,6 +46,23 @@ test('on a narrow window plugin pieces move into More, and every button stays in
   await expect(toolbar(page).getByRole('button', { name: 'Settings', exact: true })).toBeVisible();
   await expect(toolbar(page).getByRole('button', { name: 'Help' })).toBeVisible();
   expect(await buttonsOutside(page)).toEqual([]);
+});
+
+test('the add-file item in More opens the browser’s file picker, as its own button does', async ({
+  page,
+}) => {
+  await page.setViewportSize(NARROWEST);
+  await openApp(page);
+  await pickPreset(page, 'Studio');
+
+  await toolbar(page).getByRole('button', { name: 'More' }).click();
+  const fileChooser = page.waitForEvent('filechooser');
+  await page
+    .getByRole('menu', { name: 'More' })
+    .getByRole('menuitem', { name: 'Add a picture, sound or data file…' })
+    .click();
+
+  expect((await fileChooser).isMultiple()).toBe(false);
 });
 
 test('Take a tour in the More menu opens the tour, as its own button does', async ({ page }) => {
