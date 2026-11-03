@@ -1,16 +1,6 @@
 import { expect, test } from 'vitest';
 import { createEngine, createTestClock } from '../src/index';
-import { makeLiveEngine, makeProject, makeRunParts } from './test-program';
-
-const sayWaitSay = makeProject(
-  {
-    s1: { name: 'test.start', inside: { do: 'a1' } },
-    a1: { name: 'test.say', slots: { words: 'a' }, next: 'a2' },
-    a2: { name: 'test.wait', slots: { seconds: 0.2 }, next: 'a3' },
-    a3: { name: 'test.say', slots: { words: 'b' } },
-  },
-  ['s1'],
-);
+import { makeLiveEngine, makeProject, makeRunParts, sayWaitSay } from './test-program';
 
 // Its one thread ends at once, so the run never slides later while a test moves the clock (07 §4.3).
 const emptyStart = makeProject({ s1: { name: 'test.start' } }, ['s1']);
