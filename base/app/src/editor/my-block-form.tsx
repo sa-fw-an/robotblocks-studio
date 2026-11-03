@@ -1,18 +1,12 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { BlockId } from '@rbs/plugin-api';
-import type { KeyboardEvent, SyntheticEvent } from 'react';
+import type { SyntheticEvent } from 'react';
 import { useStore } from 'zustand';
 import type { BlockEditor } from './block-editor';
 import { saveMyBlock } from './my-blocks';
+import { closeOnEscape } from './workspace-panels';
 
 type NamingProps = { editor: BlockEditor; block: BlockId };
-
-// Escape closes the form only; it must not also stop the program (09 §7.1).
-function closeOnEscape(event: KeyboardEvent, close: () => void): void {
-  if (event.key !== 'Escape') return;
-  event.preventDefault();
-  close();
-}
 
 type NameFieldProps = { label: string; name: string; setName: (name: string) => void };
 
