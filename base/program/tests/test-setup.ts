@@ -9,7 +9,7 @@ import type {
   Value,
 } from '@rbs/plugin-api';
 import { createProgram, makeEmptyProject } from '../src/index';
-import type { InstalledPlugin, Program, ProgramSetup } from '../src/index';
+import type { InstalledPlugin, PasteSetup, Program, ProgramSetup } from '../src/index';
 
 function* doNothing(): MayPause<void> {
   yield* [];
@@ -103,4 +103,18 @@ export function makeSmallProgram(): { program: Program; sent: SentMessage[] } {
     [{ top: 'b1', x: 10, y: 20 }],
   );
   return { program: createProgram(setup, project), sent };
+}
+
+// What a paste or a merge needs from the App. New ids are n1, n2, … so tests can name the new blocks.
+export function makePasteSetup(storedAssetHashes: string[] = []): PasteSetup {
+  let count = 0;
+  return {
+    label: 'Paste',
+    at: { x: 500, y: 300 },
+    makeId: () => {
+      count += 1;
+      return `n${String(count)}`;
+    },
+    storedAssetHashes: new Set(storedAssetHashes),
+  };
 }

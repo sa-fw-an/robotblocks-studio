@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest';
 import type { Project, ProjectAsset } from '@rbs/plugin-api';
 import { createProgram, ProjectFileError } from '../src/index';
-import type { InstalledPlugin, PasteSetup } from '../src/index';
-import { makeProject, makeSetup, makeSmallProgram } from './test-setup';
+import type { InstalledPlugin } from '../src/index';
+import { makePasteSetup, makeProject, makeSetup, makeSmallProgram } from './test-setup';
 
 const BELL: ProjectAsset = {
   id: 'a1',
@@ -12,19 +12,6 @@ const BELL: ProjectAsset = {
   hash: 'bell-hash',
   file: 'assets/a1.wav',
 };
-
-function mergeSetup(storedAssetHashes: string[] = []): PasteSetup {
-  let count = 0;
-  return {
-    label: 'Merge',
-    at: { x: 500, y: 300 },
-    makeId: () => {
-      count += 1;
-      return `n${count}`;
-    },
-    storedAssetHashes: new Set(storedAssetHashes),
-  };
-}
 
 // Two stacks: start → print "sea" at 40, 60, and a repeat holding a print at 240, 20.
 function makeOtherProject(): Project {
@@ -46,7 +33,7 @@ function makeOtherProject(): Project {
 test('a merge adds every block of the other project with new ids, and keeps their links', () => {
   const { program } = makeSmallProgram();
 
-  program.merge(JSON.stringify(makeOtherProject()), mergeSetup());
+  program.merge(JSON.stringify(makeOtherProject()), makePasteSetup());
 
   const blocks = program.read().blocks;
   expect(Object.keys(blocks).toSorted()).toEqual(['b1', 'b2', 'b3', 'n1', 'n2', 'n3', 'n4']);
@@ -59,7 +46,7 @@ test('a merge adds every block of the other project with new ids, and keeps thei
 test('the merged stacks keep their layout, with their top-left corner at the given spot', () => {
   const { program } = makeSmallProgram();
 
-  program.merge(JSON.stringify(makeOtherProject()), mergeSetup());
+  program.merge(JSON.stringify(makeOtherProject()), makePasteSetup());
 
   expect(program.read().stacks).toEqual([
     { top: 'b1', x: 10, y: 20 },
@@ -72,7 +59,7 @@ test('one undo takes the whole merge back', () => {
   const { program } = makeSmallProgram();
   const before = program.read();
 
-  program.merge(JSON.stringify(makeOtherProject()), mergeSetup());
+  program.merge(JSON.stringify(makeOtherProject()), makePasteSetup());
   program.undo();
 
   expect(program.read()).toEqual(before);
@@ -82,7 +69,7 @@ test("a merge keeps this project's id, title and settings", () => {
   const { program } = makeSmallProgram();
   const before = program.read();
 
-  program.merge(JSON.stringify(makeOtherProject()), mergeSetup());
+  program.merge(JSON.stringify(makeOtherProject()), makePasteSetup());
 
   const { id, title, settings } = program.read();
   expect({ id, title, settings }).toEqual({
@@ -101,7 +88,7 @@ test("the other project's files come along, and a file this project has is used 
   });
   const other = { ...makeOtherProject(), assets: [BELL, horn] };
 
-  program.merge(JSON.stringify(other), mergeSetup(['bell-hash', 'horn-hash']));
+  program.merge(JSON.stringify(other), makePasteSetup(['bell-hash', 'horn-hash']));
 
   expect(program.read().assets.map((asset) => asset.name)).toEqual(['bell.wav', 'horn.wav']);
 });
@@ -111,7 +98,7 @@ test('a merge says what the open check found, as program.merged', () => {
   const program = createProgram(setup, makeProject({}, []));
   const other = makeProject({ s1: { name: 'paint.stamp' } }, [{ top: 's1', x: 0, y: 0 }]);
 
-  const problems = program.merge(JSON.stringify(other), mergeSetup());
+  const problems = program.merge(JSON.stringify(other), makePasteSetup());
 
   expect(problems).toEqual([{ kind: 'missingPlugin', block: 's1', plugin: 'paint' }]);
   expect(sent.at(-1)).toEqual({ name: 'program.merged', data: { problems } });
@@ -129,7 +116,7 @@ test('a merged project is upgraded first, the same way as opening it', () => {
     { top: 'b1', x: 0, y: 0 },
   ]);
 
-  program.merge(JSON.stringify(old), mergeSetup());
+  program.merge(JSON.stringify(old), makePasteSetup());
 
   expect(program.read().blocks.n1?.slots).toEqual({ words: 'old!' });
 });
@@ -139,7 +126,7 @@ test('a newer format is refused, and the project stays as it was', () => {
   const before = program.read();
   const newer = { ...makeOtherProject(), format: 2 };
 
-  expect(() => program.merge(JSON.stringify(newer), mergeSetup())).toThrow(
+  expect(() => program.merge(JSON.stringify(newer), makePasteSetup())).toThrow(
     new ProjectFileError('newerFormat'),
   );
   expect(program.read()).toBe(before);
