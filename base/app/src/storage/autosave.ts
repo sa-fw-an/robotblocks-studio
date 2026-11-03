@@ -13,7 +13,6 @@ export type Autosave = {
   /** Saves now if anything is waiting. Call it before opening another project or reloading (10 §6.2). */
   flush(): Promise<void>;
   onSaveState(listener: (state: SaveState) => void): () => void;
-  stop(): void;
 };
 
 export type AutosaveParts = {
@@ -63,19 +62,13 @@ function makeSaveTimers(save: () => Promise<void>) {
 }
 
 // Phones and tablets kill hidden tabs without warning (10 §7.2).
-function saveWhenPageHides(flush: () => Promise<void>): () => void {
-  function saveWhenHidden(): void {
+function saveWhenPageHides(flush: () => Promise<void>): void {
+  document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') void flush();
-  }
-  function saveOnPageHide(): void {
+  });
+  window.addEventListener('pagehide', () => {
     void flush();
-  }
-  document.addEventListener('visibilitychange', saveWhenHidden);
-  window.addEventListener('pagehide', saveOnPageHide);
-  return () => {
-    document.removeEventListener('visibilitychange', saveWhenHidden);
-    window.removeEventListener('pagehide', saveOnPageHide);
-  };
+  });
 }
 
 /** Starts autosave: 1 s after the last change, at least every 5 s while changes go on, and when the tab is hidden. */
@@ -103,17 +96,12 @@ export function startAutosave(parts: AutosaveParts): Autosave {
   }
 
   // Only edits are saved: opening or renaming a project must not change its last-changed time.
-  const stopListening = parts.source.subscribe((update) => {
+  parts.source.subscribe((update) => {
     if (update.kind === 'changed') timers.schedule();
   });
-  const stopPageListeners = saveWhenPageHides(flush);
+  saveWhenPageHides(flush);
   return {
     flush,
     onSaveState: (listener) => saveStates.listen(listener),
-    stop() {
-      timers.clear();
-      stopListening();
-      stopPageListeners();
-    },
   };
 }

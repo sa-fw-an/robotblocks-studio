@@ -1,11 +1,9 @@
 import { useRef } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { isRightToLeft, keyAsLeftToRight } from '../reading-direction';
+import { ARROW_STEP } from './arrow-steps';
 import { keepWidthInRange, NARROWEST_PX, WIDEST_PX } from './palette-width';
 import type { BarLayout } from './palette-width';
-
-// One arrow key press moves the edge this far.
-const KEY_STEP_PX = 16;
 
 type PaletteResizerProps = {
   width: number;
@@ -27,8 +25,8 @@ function widthAfterDrag(drag: Drag, pointerX: number): number {
 // The arrow pointing away from the bar makes it wider (WAI-ARIA window splitter pattern).
 function widthAfterKey(event: KeyboardEvent, width: number, layout: BarLayout): number | undefined {
   const key = keyAsLeftToRight(event);
-  if (key === 'ArrowRight') return keepWidthInRange(width + KEY_STEP_PX, layout);
-  if (key === 'ArrowLeft') return keepWidthInRange(width - KEY_STEP_PX, layout);
+  if (key === 'ArrowRight') return keepWidthInRange(width + ARROW_STEP, layout);
+  if (key === 'ArrowLeft') return keepWidthInRange(width - ARROW_STEP, layout);
   return undefined;
 }
 

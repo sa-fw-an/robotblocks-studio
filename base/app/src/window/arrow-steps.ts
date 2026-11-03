@@ -1,4 +1,4 @@
-/** How far one arrow key press moves or resizes a card or window, in pixels. */
+/** How far one arrow key press moves or resizes a card, a window or the palette bar's edge, in pixels. */
 export const ARROW_STEP = 16;
 
 /** Which way each arrow key goes, along and down. */

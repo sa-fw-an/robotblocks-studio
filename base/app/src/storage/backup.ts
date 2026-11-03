@@ -11,7 +11,7 @@ const PROJECTS_FOLDER = 'projects/';
 const SETTINGS_ENTRY = 'settings.json';
 const MEGABYTE = 1024 * 1024;
 const MAX_ENTRY_BYTES = 120 * MEGABYTE; // one save file at its limits (05 §12)
-// Not in the docs yet: the same entry limit as a save file, and a total a browser tab can hold.
+// The same entry limit as a save file, and a total a browser tab can hold (10 §7.5).
 const MAX_BACKUP_ENTRIES = 1000;
 const MAX_BACKUP_BYTES = 500 * MEGABYTE;
 
