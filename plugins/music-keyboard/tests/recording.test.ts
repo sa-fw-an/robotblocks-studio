@@ -20,12 +20,6 @@ test('keys read in solfège and write as letters', () => {
   expect(keyPitch(C4 + 8)).toEqual({ name: 'G#', octave: 4 });
 });
 
-test('the computer keys go by their place: A is the first key shown and W the black key after it', () => {
-  expect(semitoneOfComputerKey('KeyA', listKeys(4))).toBe(C4);
-  expect(semitoneOfComputerKey('KeyW', listKeys(4))).toBe(C4 + 1);
-  expect(semitoneOfComputerKey('Digit1', listKeys(4))).toBeUndefined();
-});
-
 test('a press of a quarter note at 90 is 4 sixteenths, written as 1/4', () => {
   expect(sixteenthsOf(QUARTER, 90)).toBe(4);
   expect(noteValueText(4)).toBe('1/4');
@@ -115,10 +109,11 @@ test('hertz and drum keys write hertz and drum blocks inside their note', () => 
   ]);
 });
 
-test('the computer keys follow the keys shown: A is the first white key, W the black key after it', () => {
+test('the computer keys go by their place among the keys shown: A is the first white key, W the black key after it', () => {
   const keys = [pianoKeyOf(C4 + 7), pianoKeyOf(C4 + 8), pianoKeyOf(C4 + 9)];
 
   expect(semitoneOfComputerKey('KeyA', keys)).toBe(C4 + 7);
   expect(semitoneOfComputerKey('KeyW', keys)).toBe(C4 + 8);
   expect(semitoneOfComputerKey('KeyS', keys)).toBe(C4 + 9);
+  expect(semitoneOfComputerKey('Digit1', keys)).toBeUndefined();
 });
