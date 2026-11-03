@@ -45,10 +45,14 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
   mode), each at its time.
 - **Parts:** each with a name, our instrument name (like `sound.violin`), whether it is drums, and
   its notes. A note has a start, a length, its MIDI key number (60 is middle C), and, when the file
-  spells it, its pitch name (like `mi♭ 4`). A drum note has its kit sound, like `snare`.
+  spells it, its pitch name (like `mi♭ 4`). A drum note has its kit sound, like `snare`. A note
+  the file ties into the next one says so (`isTiedToNext`).
 
 ## How a song becomes blocks
 
+- **Ties first:** a tied note and the note of its key that starts as it ends become one long note,
+  before anything else, so a tie across a bar line or a repeat is held once, and only the tied
+  pitch of a chord is joined. A tie into no note is dropped, and its note stays as it is.
 - **One Start stack for each voice of each part**, so all play together at Play. Most parts have
   one voice. The first voice's stack is named after the part, the next ones "Piano 2", "Piano 3".
   Every voice starts at the start of the song, with every tempo, meter and key change at its time,
@@ -94,6 +98,16 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
   exporter writes comes back as the instrument it came from; and `drumOf(key)`, the nearest kit
   sound for each General MIDI drum key, like `snare` for 38 and 40 (a key with no kit sound plays
   the kick). Both tables are in `general-midi.ts`.
+- `drumOnStaff(step, octave, head)`: the kit sound at a place on a drum staff, by the standard drum
+  key the sheet music exporters write (kick F4, snare C5, clap C5 with a cross, hi-hat G5 …). A
+  head the key doesn't use there reads as the first sound there; an unused place plays the kick.
+- `playOrder(bars)`: the bars in played order, for files with repeats. A repeat goes back to the
+  last forward repeat sign, or to just after the last repeat or last ending. Each ending (volta)
+  plays only on its own passes; with endings, the repeat plays as many times as the largest
+  ending number. A repeat marked to play more than 16 times plays 16 times.
+- `writtenPitch(letter, alter, octave)`: a written pitch, like F♯4, as its MIDI key and its
+  spelling (`fa#`, octave 4). B♯3 sounds as middle C but keeps its octave 3. A quarter tone or a
+  triple sharp sounds at the nearest key, spelled by the song's key.
 
 ## Messages it sends
 

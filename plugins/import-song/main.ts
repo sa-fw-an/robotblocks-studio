@@ -1,8 +1,11 @@
 import { definePlugin } from '@rbs/plugin-api';
 import importMusicBlock from './blocks/import-music';
 import { drumOf, instrumentOf } from './general-midi';
+import { playOrder } from './play-order';
 import type { ImportSongService, SongReader } from './services';
+import { drumOnStaff } from './staff-drums';
 import { ImportView } from './tools/import-view';
+import { writtenPitch } from './written-pitch';
 
 // A window opens at its smallest size, so this fits the buttons and a table of a few parts.
 const MIN_WIDTH = 480;
@@ -30,6 +33,9 @@ export default definePlugin({
       listReaders: () => [...readers],
       instrumentOf,
       drumOf,
+      drumOnStaff,
+      playOrder,
+      writtenPitch,
     };
     api.services.provide('import-song', service);
   },
