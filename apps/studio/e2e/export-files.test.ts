@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { chooseProjectAction, openApp, openFile, pickPreset } from './app-page';
+import { chooseProjectAction, openApp, openFile, pickPreset, turnOnPlugins } from './app-page';
 
 const EXPORT_TONES = readFileSync(new URL('../tests/projects/export-tones.json', import.meta.url));
 
@@ -18,15 +18,6 @@ const HEADER_BYTES = 44;
 const SOUNDING_RMS = 0.05;
 const SILENT_RMS = 0.001;
 const A4_KEY = 69;
-
-async function turnOnPlugin(page: Page, name: string): Promise<void> {
-  await chooseProjectAction(page, 'Plugins and presets…');
-  const screen = page.getByRole('dialog', { name: 'Plugins and presets' });
-  const pluginSwitch = screen.getByRole('switch', { name });
-  await pluginSwitch.click();
-  await expect(pluginSwitch).toBeChecked();
-  await page.keyboard.press('Escape');
-}
 
 async function exportFile(page: Page, label: RegExp): Promise<Buffer> {
   await chooseProjectAction(page, 'Export…');
@@ -52,8 +43,7 @@ function loudnessBetween(wav: Buffer, from: number, to: number): number {
 test.beforeEach(async ({ page }) => {
   await openApp(page);
   await pickPreset(page, 'Music');
-  await turnOnPlugin(page, 'MIDI export');
-  await turnOnPlugin(page, 'WAV export');
+  await turnOnPlugins(page, ['MIDI export', 'WAV export']);
   await openFile(page, {
     name: 'export-tones.json',
     mimeType: 'application/json',
