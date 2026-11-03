@@ -4,6 +4,7 @@ import { pitchFromSemitone, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
 import {
   isSolfege,
+  letterIndexOf,
   LETTERS,
   MOST_ACCIDENTALS,
   NAME_STEPS,
@@ -89,7 +90,7 @@ function spelledAbove(
   const name = readPitchName(pitch.name);
   if (name === undefined || (isSolfege(name) && tuning.isMovableDo)) return undefined;
   const names = isSolfege(name) ? SOLFEGE : LETTERS;
-  const letterSteps = names.indexOf(name.base) + letters;
+  const letterSteps = letterIndexOf(name.base) + letters;
   const letter = ((letterSteps % LETTERS.length) + LETTERS.length) % LETTERS.length;
   const octave = pitch.octave + Math.floor(letterSteps / LETTERS.length);
   const accidental = semitone - octave * SEMITONES_PER_OCTAVE - (NAME_STEPS[letter] ?? 0);
