@@ -1,3 +1,4 @@
+import { readFraction } from '@rbs/plugin-api';
 import type { PlainObject, SentMessage } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { countPlays, hearMessage, makeScore } from '../live-score';
@@ -181,4 +182,39 @@ test('a new meter starts a new bar at the next note and counts bars of its lengt
   ]);
 
   expect(score.threads[0]?.notes.map((note) => note.bar)).toEqual([1, 2, 3]);
+});
+
+function hearWithPickup(pickup: string, messages: SentMessage[]): LiveScore {
+  const score = hearAll([{ name: 'run.threadStarted', data: { stack: 's1' } }]);
+  const thread = score.threads[0];
+  if (thread !== undefined) thread.pickup = readFraction(pickup);
+  for (const message of messages) hearMessage(score, message);
+  return score;
+}
+
+test('notes in a pickup are in bar 0, and bar 1 starts at its end', () => {
+  const score = hearWithPickup('1/4', [
+    notePlayed(),
+    notePlayed({ wholeNotesPlayed: '1/4' }),
+    notePlayed({ wholeNotesPlayed: '5/4' }),
+  ]);
+
+  expect(score.threads[0]?.notes.map((note) => note.bar)).toEqual([0, 1, 2]);
+});
+
+test('a meter set before the first note keeps the pickup and counts bars of its length', () => {
+  const score = hearWithPickup('1/4', [
+    { name: 'music.meterChanged', data: { thread: 1, beatsPerBar: 3, beatValue: '1/4' } },
+    notePlayed(),
+    notePlayed({ wholeNotesPlayed: '1/4' }),
+    notePlayed({ wholeNotesPlayed: '1' }),
+  ]);
+
+  expect(score.threads[0]?.notes.map((note) => note.bar)).toEqual([0, 1, 2]);
+});
+
+test('a pickup as long as a bar is no pickup', () => {
+  const score = hearWithPickup('1', [notePlayed(), notePlayed({ wholeNotesPlayed: '1' })]);
+
+  expect(score.threads[0]?.notes.map((note) => note.bar)).toEqual([1, 2]);
 });

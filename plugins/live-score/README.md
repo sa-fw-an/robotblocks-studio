@@ -101,7 +101,10 @@ find the loop block round a note.
   a click or Enter shows its loop block.
 - **Bar lines** come from the written bars: one before the first note or rest of each bar. Every
   bar, the first too, has its number: a button in the keyboard order, its tooltip "Play bar 3".
-  A new meter starts a new bar at the thread's next note. A pickup is not counted.
+  A new meter starts a new bar at the thread's next note. A **pickup** (the stack's first
+  `music.pickup`, read from the project through the score's `pickupOf` as the thread starts) is a
+  short first bar, bar 0, with no number, as sheet music writes it; bar 1 starts at its end, as
+  music counts it. A pickup as long as a bar is no pickup.
 - **Playhead:** a thin line at the run time sounding now, from the audio clock, moved on every
   screen frame while the program runs. The view follows it until you scroll sideways; **Follow**
   brings it back.
@@ -122,14 +125,11 @@ The parts, each in its own file:
 - `path-strip-plan.ts`: which lines each square of the path strip draws;
 - `loop-brackets.ts`: which notes and moves came from one run of a loop, and its passes;
 - `note-labels.ts`, `note-keys.ts`: what each note reads out, and where the arrow keys go;
-- `timeline.ts`: where a run time goes along the timeline;
-- `score-playback.ts`: playing a note now, or a bar at its own timing;
+- `timeline.ts`, `score-playback.ts`: where a run time goes, and playing a note or a bar;
 - `slot-edits.ts`: reads a slot before an edit and builds the edit step that sets it;
-- `pitch-step.ts`, `edit-pitch.ts`: moving a pitch by written steps;
-- `note-value-snap.ts`, `edit-length.ts`: changing a note's value;
-- `edit-drum.ts`: moving a drum to another drum's line;
-- `edit-move.ts`: writing a turtle move's numbers;
-- `add-note.ts`: adding a note from the piano roll;
+- one edit each: `pitch-step.ts` and `edit-pitch.ts` (a pitch by written steps),
+  `note-value-snap.ts` and `edit-length.ts` (a note's value), `edit-drum.ts` (a drum's line),
+  `edit-move.ts` (a move's numbers), `add-note.ts` (a note from the piano roll);
 - `tools/`: the window's view; `tools/note-edits.ts` turns a drag or a key into an edit.
 
 ## Needs

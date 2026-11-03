@@ -1,4 +1,9 @@
-import { divideFractions, makeFraction, subtractFractions } from '@rbs/plugin-api';
+import {
+  divideFractions,
+  fractionToNumber,
+  makeFraction,
+  subtractFractions,
+} from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 
 /** How a thread counts bars: the whole notes played where its meter began, that bar's number, and how long a bar is. */
@@ -15,7 +20,13 @@ function barsSince(count: BarCount, wholeNotesPlayed: Fraction): Fraction {
   return divideFractions(subtractFractions(wholeNotesPlayed, count.from), count.barLength);
 }
 
-/** The bar, counted from 1, that a note starting after this many whole notes falls in. */
+/** How a thread counts bars from its first note, in its first meter: a pickup shorter than a bar comes before bar 1, as bar 0 (07 §7). */
+export function startBars(pickup: Fraction | undefined, barLength: Fraction): BarCount {
+  const isUsable = pickup !== undefined && fractionToNumber(pickup) < fractionToNumber(barLength);
+  return { from: isUsable ? pickup : makeFraction(0, 1), firstBar: 1, barLength };
+}
+
+/** The bar, counted from 1, that a note starting after this many whole notes falls in; 0 in a pickup. */
 export function barAt(count: BarCount, wholeNotesPlayed: Fraction): number {
   const bars = barsSince(count, wholeNotesPlayed);
   return count.firstBar + Math.floor(bars.top / bars.bottom);

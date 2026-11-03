@@ -1,3 +1,5 @@
+import { fractionToNumber, readFraction } from '@rbs/plugin-api';
+import type { Fraction, Project } from '@rbs/plugin-api';
 import type {
   HeardNote,
   HeardScore,
@@ -71,7 +73,17 @@ function writtenNote(heard: HeardNote, kind: PartKind): WrittenNote {
   };
 }
 
-function partOf(notes: readonly HeardNote[], kind: PartKind): ScorePart | undefined {
+// A pickup is the end of a bar, so the stand-in moves every note on by the rest of that bar.
+function barOf(note: HeardNote, pickup: Fraction | undefined): number {
+  const place = fractionToNumber(note.start);
+  return Math.floor(pickup === undefined ? place : place + 1 - fractionToNumber(pickup));
+}
+
+function partOf(
+  notes: readonly HeardNote[],
+  kind: PartKind,
+  pickup: Fraction | undefined,
+): ScorePart | undefined {
   const sounding = notes.filter((note) => {
     const { pitches, drums } = soundsOf(note, kind);
     return pitches.length + drums.length > 0;
@@ -79,7 +91,7 @@ function partOf(notes: readonly HeardNote[], kind: PartKind): ScorePart | undefi
   if (sounding.length === 0) return undefined;
   const measures: ScoreMeasure[] = [];
   for (const note of sounding) {
-    const bar = Math.floor(note.start.top / note.start.bottom);
+    const bar = barOf(note, pickup);
     while (measures.length <= bar) measures.push({ notes: [] });
     measures[bar]?.notes.push(writtenNote(note, kind));
   }
@@ -89,18 +101,31 @@ function partOf(notes: readonly HeardNote[], kind: PartKind): ScorePart | undefi
     line: 'percussion-line',
   };
   const clef = clefs[kind];
-  return { name: '', clef, key: C_MAJOR, meter: FOUR_FOUR, measures };
+  const part: ScorePart = { name: '', clef, key: C_MAJOR, meter: FOUR_FOUR, measures };
+  return pickup === undefined ? part : { ...part, pickup };
 }
 
 /** The stand-in's `writeHeard`. */
-export function writeHeard(_project: unknown, notes: readonly HeardNote[]): HeardScore {
-  const pitch = partOf(notes, 'pitch');
-  const kit = partOf(notes, 'kit');
-  const line = partOf(notes, 'line');
+export function writeHeard(
+  _project: unknown,
+  notes: readonly HeardNote[],
+  pickup: Fraction | undefined,
+): HeardScore {
+  const pitch = partOf(notes, 'pitch', pickup);
+  const kit = partOf(notes, 'kit', pickup);
+  const line = partOf(notes, 'line', pickup);
   return {
     ...(pitch === undefined ? {} : { pitch }),
     ...(kit === undefined ? {} : { kit }),
     ...(line === undefined ? {} : { line }),
     tempo: 90,
   };
+}
+
+/** The stand-in's `pickupOf`: the length of the stack's top block when it is a `music.pickup`. */
+export function pickupOf(project: Project, stack: string): Fraction | undefined {
+  const top = project.blocks[stack];
+  const length = top?.slots?.length;
+  if (top?.name !== 'music.pickup' || typeof length !== 'string') return undefined;
+  return readFraction(length);
 }

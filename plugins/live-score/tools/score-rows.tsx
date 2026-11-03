@@ -157,7 +157,7 @@ const NOTHING_WRITTEN: HeardScore = { tempo: 0 };
 function writeThread(api: PluginApi, thread: LiveThread): { written: HeardScore; bars: BarLine[] } {
   if (thread.notes.length === 0) return { written: NOTHING_WRITTEN, bars: [] };
   const score = api.services.get<ScoreService>('score');
-  const written = score.writeHeard(api.program.read(), heardNotes(thread.notes));
+  const written = score.writeHeard(api.program.read(), heardNotes(thread.notes), thread.pickup);
   const part = written.pitch ?? written.kit ?? written.line;
   const notes = part === undefined ? [] : planWrittenNotes(part);
   return { written, bars: barStarts(notes.map(({ at, bar }) => ({ start: at, bar }))) };
