@@ -7,7 +7,16 @@ import { addParts, songParts } from '../../../plugins/import-song/song-parts';
 import { openProject, startTestBase } from './test-base';
 import type { TestBase } from './test-base';
 
-const PLUGINS = ['logic', 'sound', 'music', 'drums', 'tools', 'import-song', 'import-midi'];
+const PLUGINS = [
+  'logic',
+  'sound',
+  'music',
+  'drums',
+  'tools',
+  'import-song',
+  'import-midi',
+  'import-abc',
+];
 
 const EMPTY_PROJECT = {
   format: 1,
