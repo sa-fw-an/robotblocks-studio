@@ -5,9 +5,8 @@ import '../rhythm-maker.css';
 import { ModeBar } from './mode-bar';
 import { RulerCircle } from './ruler-circle';
 import { RulerRow } from './ruler-row';
+import type { Words } from './ruler-row';
 import { useRhythmMaker } from './use-rhythm-maker';
-
-type Words = (key: string, values?: Record<string, string | number>) => string;
 
 /** Finds the tool's words, putting values into marks like `{drum}` (09 §9.4). */
 function makeWords(api: PluginApi): Words {
