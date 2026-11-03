@@ -1,14 +1,13 @@
 import { memo } from 'react';
 import type { BlockId } from '@rbs/plugin-api';
 import { useStackGroup } from '../access/access-hooks';
+import { overlaps, worldArea } from './area';
+import type { Area } from './area';
 import { BlockPicture } from './block-parts';
 import { BlockView } from './block-view';
 import type { BlockActions, SlotTarget } from './block-view';
 import type { BlockBox, StackLayout } from './layout-types';
 import type { Camera } from './workspace-view';
-
-/** The part of the world that is drawn: the view with one screen of margin on every side (08 §15). */
-export type DrawnArea = { left: number; top: number; right: number; bottom: number };
 
 /** The workspace's size on the page, in px. */
 export type Size = { width: number; height: number };
@@ -24,8 +23,9 @@ function stepUp(value: number): number {
   return Math.ceil(value / AREA_STEP) * AREA_STEP;
 }
 
-/** The drawn area for this camera and workspace size. Before the workspace is measured, everything is drawn, so nothing is ever missing. */
-export function findDrawnArea(camera: Camera, size: Size): DrawnArea | undefined {
+/** The part of the world that is drawn: the view with one screen of margin on every side (08 §15).
+ * Before the workspace is measured, everything is drawn, so nothing is ever missing. */
+export function findDrawnArea(camera: Camera, size: Size): Area | undefined {
   if (size.width === 0 || size.height === 0) return undefined;
   const width = size.width / camera.zoom;
   const height = size.height / camera.zoom;
@@ -53,7 +53,7 @@ export type WorkspaceStatus = {
 
 type StackViewProps = {
   layout: StackLayout;
-  area: DrawnArea | undefined;
+  area: Area | undefined;
   status: WorkspaceStatus;
   actions: BlockActions;
   // The blocks of this stack that are running now, and the slot here that a drop would fill.
@@ -61,19 +61,11 @@ type StackViewProps = {
   slotTarget: SlotTarget | undefined;
 };
 
-function isDrawn(area: DrawnArea | undefined, stack: StackLayout, box: BlockBox): boolean {
-  if (area === undefined) return true;
-  const left = stack.x + box.x;
-  const top = stack.y + box.y;
-  return (
-    left < area.right &&
-    left + box.width > area.left &&
-    top < area.bottom &&
-    top + box.height > area.top
-  );
+function isDrawn(area: Area | undefined, stack: StackLayout, box: BlockBox): boolean {
+  return area === undefined || overlaps(worldArea(stack, box), area);
 }
 
-function isSameArea(first: DrawnArea | undefined, second: DrawnArea | undefined): boolean {
+function isSameArea(first: Area | undefined, second: Area | undefined): boolean {
   if (first === undefined || second === undefined) return first === second;
   return (
     first.left === second.left &&
