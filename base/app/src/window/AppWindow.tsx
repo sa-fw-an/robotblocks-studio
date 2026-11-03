@@ -10,6 +10,7 @@ import { useFileActions } from '../storage/index';
 import type { ProjectStorage } from '../storage/index';
 import { listBaseSettings, readBaseSettings } from './base-settings';
 import { HelpButton } from './HelpButton';
+import type { InstallOffer } from './install-offer';
 import type { BaseSettingValues } from './base-settings';
 import { useDrawingFrames } from './due-visuals';
 import type { ExampleProject } from './ExamplesList';
@@ -97,6 +98,8 @@ export type AppWindowProps = {
   presets: PresetActions;
   // Where a merged project's blocks go: right of the blocks now, from the editor's layout (05 §11).
   mergeSpot: () => Position;
+  // The browser's offer to install the app, which Settings › Project shows (10 §9).
+  installOffer: InstallOffer;
 };
 
 function SkipLinks({ findText, hasStage }: { findText: FindText; hasStage: boolean }): ReactNode {
@@ -166,6 +169,7 @@ function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
       }}
       presets={props.presets}
       mergeSpot={props.mergeSpot}
+      installOffer={props.installOffer}
     />
   );
   return <SettingsScreen {...props} sections={sections} projectActions={projectActions} />;
