@@ -90,13 +90,3 @@ body {
 .rbs-skip-links a:focus {
   top: var(--rbs-gap);
 }
-
-.rbs-phone-message {
-  margin: 0;
-  padding: var(--rbs-gap);
-  color: var(--ui-muted);
-  font-size: var(--rbs-text-sm);
-  text-align: center;
-  background: var(--ui-panel);
-  border-block-end: 1px solid var(--ui-border);
-}
