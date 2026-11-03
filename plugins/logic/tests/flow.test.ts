@@ -180,34 +180,45 @@ function passStarted(pass: number) {
   return { name: 'logic.passStarted', data: { thread: 1, block: 'block1', pass } };
 }
 
-test('repeat says when each of its passes begins, counting from 1', () => {
+const LOOP_ENDED = { name: 'logic.loopEnded', data: { thread: 1, block: 'block1' } };
+
+test('repeat says when each of its passes begins, counting from 1, and when it ends', () => {
   const world = makeFakeWorld();
 
   runBlock(repeat, world, { times: 3 });
 
-  expect(world.sent).toEqual([passStarted(1), passStarted(2), passStarted(3)]);
+  expect(world.sent).toEqual([passStarted(1), passStarted(2), passStarted(3), LOOP_ENDED]);
 });
 
-test('forever says when each of its passes begins', () => {
+test('forever says when each of its passes begins, and that it ended when a pass breaks out', () => {
   const world = makeFakeWorld({ mouthSignals: [undefined, 'break'] });
 
   runBlock(forever, world);
 
-  expect(world.sent).toEqual([passStarted(1), passStarted(2)]);
+  expect(world.sent).toEqual([passStarted(1), passStarted(2), LOOP_ENDED]);
 });
 
-test('while says when each pass begins, and not once its test is no', () => {
+test('while says when each pass begins, and that it ended once its test is no', () => {
   const world = makeFakeWorld({ lazyValues: { test: [true, true, false] } });
 
   runBlock(whileBlock, world);
 
-  expect(world.sent).toEqual([passStarted(1), passStarted(2)]);
+  expect(world.sent).toEqual([passStarted(1), passStarted(2), LOOP_ENDED]);
 });
 
-test('until says when each pass begins, and not once its test is yes', () => {
+test('until says when each pass begins, and that it ended once its test is yes', () => {
   const world = makeFakeWorld({ lazyValues: { test: [false, true] } });
 
   runBlock(until, world);
 
-  expect(world.sent).toEqual([passStarted(1)]);
+  expect(world.sent).toEqual([passStarted(1), LOOP_ENDED]);
+});
+
+test('a repeat whose pass returns from an action still says it ended, and passes the signal on', () => {
+  const world = makeFakeWorld({ mouthSignals: [{ return: 5 }] });
+
+  const signal = runBlock(repeat, world, { times: 3 });
+
+  expect(signal).toEqual({ return: 5 });
+  expect(world.sent).toEqual([passStarted(1), LOOP_ENDED]);
 });
