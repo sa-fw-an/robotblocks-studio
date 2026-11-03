@@ -43,12 +43,29 @@ function bookPitches(
   for (const hz of hzs) player.sound.play(pitchBooking(player, note, hz, part));
 }
 
+// A pitch the notes after hold on sounds until the last of them ends (11 §5.5).
+function heldLength(note: PlannedNote, hz: number, notesAfter: readonly PlannedNote[]): number {
+  let last = note;
+  for (const next of notesAfter) {
+    if (!next.heldPitches.includes(hz)) break;
+    last = next;
+  }
+  return last.start - note.start + last.soundLength;
+}
+
 // A neighbour note is one note that sounds as three parts; staccato and slur don't change them.
-function bookPitchParts(player: Player, note: PlannedNote): void {
-  const hzs = note.pitches.map((pitch) => pitch.hz);
+function bookPitchParts(
+  player: Player,
+  note: PlannedNote,
+  notesAfter: readonly PlannedNote[],
+): void {
+  const hzs = note.pitches.map((pitch) => pitch.hz).filter((hz) => !note.heldPitches.includes(hz));
   const neighbour = note.neighbour;
   if (neighbour === null) {
-    bookPitches(player, note, hzs, { at: note.start, length: note.soundLength });
+    for (const hz of hzs) {
+      const length = heldLength(note, hz, notesAfter);
+      bookPitches(player, note, [hz], { at: note.start, length });
+    }
     return;
   }
   const part = neighbour.seconds;
@@ -61,9 +78,14 @@ function bookPitchParts(player: Player, note: PlannedNote): void {
   });
 }
 
-/** Books every pitch and drum of a planned note with the sound service, at the note's exact start (07 §4). */
-export function bookSounds(player: Player, note: PlannedNote): void {
-  bookPitchParts(player, note);
+/** Books every pitch and drum of a planned note with the sound service, at the note's exact start (07 §4).
+ * Inside a tie, `notesAfter` are the notes that follow it, which may hold its pitches on. */
+export function bookSounds(
+  player: Player,
+  note: PlannedNote,
+  notesAfter: readonly PlannedNote[],
+): void {
+  bookPitchParts(player, note, notesAfter);
   for (const { drum } of note.drums) {
     const hit: HitBooking = {
       channel: channelOf(player, drum),

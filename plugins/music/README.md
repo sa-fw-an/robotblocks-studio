@@ -46,6 +46,8 @@ Pitches are spelled by the key. A note of a seven-note scale keeps the letter th
 
 Each thread keeps its place in the music as an exact fraction of whole notes. A note's start and end in seconds are worked out fresh from the start of the current tempo stretch, so long songs never drift. The note books its sounds at its start and waits until its end.
 
+A `tie` joins back-to-back notes with the same pitches into one long note. When back-to-back chords share only some pitches, it ties each pitch on its own: a shared pitch is struck once and held, sounding like the note that struck it, and the other pitches start fresh. Each chord is still told as its own note.
+
 Holders that change note lengths (`dot`, `multiply-note-value`) multiply one exact length factor. Dots inside dots add up. A `tuplet` collects the notes inside, like a tie, then fits them all into its one value, each keeping its share, still exact. `swing` changes each pair of notes of one value, and the pair keeps its length. A `note-seconds` lasts a number of seconds, not a note value, so it leaves the place in the music where it was, like a wait in seconds; the next note starts a new tempo stretch.
 
 A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count` and `bar-count` give 0 while it plays. `on-strong-beat` and `on-weak-beat` are checked where a note starts, with the beat in fractions: a weak beat is any note start after beat 1 that isn't a strong beat. Until `on-strong-beat` names some, beat 1 is strong, and beat 3 of 4; a meter of 6, 9 or 12 is compound, strong every third pulse. `on-every-beat` starts on every beat inside the notes, at exact beat times. `free-time` only runs its blocks, since lost time is never caught up.

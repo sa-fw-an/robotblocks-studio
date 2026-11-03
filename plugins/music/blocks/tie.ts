@@ -9,7 +9,7 @@ export default defineBlock({
   palette: 'rhythm',
   shape: 'holder',
   mouths: ['do'],
-  // The notes inside are collected first, so back-to-back notes of the same pitch become one long note.
+  // The notes inside are collected first, so a pitch two back-to-back notes share is held, not struck again.
   // Inside a tuplet, the tie joins only its own part of the tuplet's list.
   *run(ctx) {
     const thread = ctx.memory(musicMemory);

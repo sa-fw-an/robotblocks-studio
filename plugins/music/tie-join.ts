@@ -37,8 +37,8 @@ function join(first: PlannedNote, second: PlannedNote): PlannedNote {
   };
 }
 
-/** Joins each run of back-to-back notes with the same pitches into one longer note, as `tie` does (11 §5.5). */
-export function joinTiedNotes(notes: readonly PlannedNote[]): PlannedNote[] {
+// Notes of the same pitches join into one longer note, which sheet music writes as one note.
+function joinSamePitches(notes: readonly PlannedNote[]): PlannedNote[] {
   const joined: PlannedNote[] = [];
   for (const note of notes) {
     const last = joined.at(-1);
@@ -49,4 +49,22 @@ export function joinTiedNotes(notes: readonly PlannedNote[]): PlannedNote[] {
     }
   }
   return joined;
+}
+
+// A pitch holds on only from a plain note that ends right where this one starts.
+function pitchesHeldFrom(before: PlannedNote | undefined, note: PlannedNote): number[] {
+  if (before === undefined || before.end !== note.start) return [];
+  if (before.neighbour !== null || note.neighbour !== null) return [];
+  const hzBefore = before.pitches.map((pitch) => pitch.hz);
+  return note.pitches.map((pitch) => pitch.hz).filter((hz) => hzBefore.includes(hz));
+}
+
+/** Joins back-to-back notes with the same pitches into one longer note, as `tie` does, then holds
+ * each pitch a note shares with the note right before it, like a tie on one note of a chord (11 §5.5). */
+export function joinTiedNotes(notes: readonly PlannedNote[]): PlannedNote[] {
+  const joined = joinSamePitches(notes);
+  return joined.map((note, index) => ({
+    ...note,
+    heldPitches: pitchesHeldFrom(joined[index - 1], note),
+  }));
 }
