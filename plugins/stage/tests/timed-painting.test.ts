@@ -4,7 +4,7 @@ import { startTimedPainting } from '../timed-painting';
 
 /** A run clock the test moves by hand, and the screen frames the painting asked for. */
 function startWorld(isAnimated: boolean) {
-  const run = { isPaused: false, runTime: 0 };
+  const run = { isPaused: false, runTime: 0, timesAsked: 0 };
   const paintedAt: number[] = [];
   const waitingFrames: (() => void)[] = [];
   vi.stubGlobal('requestAnimationFrame', (callback: () => void) => waitingFrames.push(callback));
@@ -15,8 +15,15 @@ function startWorld(isAnimated: boolean) {
       paintedAt.push(runTime);
       return isAnimated;
     },
+    isAnimated: () => isAnimated,
   };
-  const clock = { isPaused: () => run.isPaused, runTimeNow: () => run.runTime };
+  const clock = {
+    isPaused: () => run.isPaused,
+    runTimeNow: () => {
+      run.timesAsked += 1;
+      return run.runTime;
+    },
+  };
   const painting = startTimedPainting(clock, painter);
   const nextScreenFrame = () => {
     for (const callback of waitingFrames.splice(0)) callback();
@@ -65,4 +72,12 @@ test('stop lets go of the screen frame it asked for', () => {
   world.painting.stop();
 
   expect(world.waitingFrames).toHaveLength(0);
+});
+
+test('with only still pictures, the run time is never asked for, so a stage can paint while the app starts', () => {
+  const world = startWorld(false);
+
+  world.painting.paintNow();
+
+  expect(world.run.timesAsked).toBe(0);
 });

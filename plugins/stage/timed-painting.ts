@@ -12,7 +12,9 @@ export function startTimedPainting(clock: RunClock, painter: StagePainter): Time
   let runTime = 0;
   let frameRequest: number | undefined;
   const paintNow = () => {
-    if (!clock.isPaused()) runTime = clock.runTimeNow();
+    // Only a GIF needs the run time, and one shows only after a run began, so a stage
+    // painted while the app is still starting (a resize, a fresh project) never asks for it.
+    if (painter.isAnimated() && !clock.isPaused()) runTime = clock.runTimeNow();
     const isAnimated = painter.paint(runTime);
     if (!isAnimated || frameRequest !== undefined) return;
     frameRequest = requestAnimationFrame(() => {

@@ -22,6 +22,8 @@ export type StagePainter = {
   resize(width: number, height: number): void;
   /** Paints the picture as it shows at this run time. Gives back true while an animated GIF shows, so the caller paints again on the next screen frame. */
   paint(runTime: number): boolean;
+  /** True when an animated GIF is on the stage: only then does the picture depend on the run time. */
+  isAnimated(): boolean;
 };
 
 // What the drawing canvas shows now, so the next paint knows what is new.
@@ -69,5 +71,9 @@ export function makeStagePainter(parts: PainterParts): StagePainter {
       paint(lastRunTime);
     },
     paint,
+    isAnimated: () =>
+      [...dressedSprites(picture)].some(
+        ({ sprite }) => parts.findImage(sprite.image)?.animation !== undefined,
+      ),
   };
 }
