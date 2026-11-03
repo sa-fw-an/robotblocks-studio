@@ -5,6 +5,8 @@ export type OpenTool = {
   tool: string;
   openedFrom: BlockId | undefined;
   hasUnsavedWork: boolean;
+  // How many windows were open before it: its first place steps by this, so coming to the front never moves it.
+  openBefore: number;
   // True while the window asks "close without making blocks?" (09 §6.2).
   isAskingToClose: boolean;
 };
@@ -49,7 +51,8 @@ function update(open: readonly OpenTool[], tool: string, fields: Partial<OpenToo
 
 function openTool(open: readonly OpenTool[], tool: string, openedFrom?: BlockId): OpenTool[] {
   const shown = open.find((candidate) => candidate.tool === tool);
-  const fresh = { tool, openedFrom, hasUnsavedWork: false, isAskingToClose: false };
+  const openBefore = open.length;
+  const fresh = { tool, openedFrom, hasUnsavedWork: false, openBefore, isAskingToClose: false };
   return [...without(open, tool), shown === undefined ? fresh : { ...shown, openedFrom }];
 }
 

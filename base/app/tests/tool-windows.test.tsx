@@ -131,6 +131,18 @@ test('"several at once": two tools are open together, and the one clicked last i
   expect(Number(net.style.zIndex)).toBeGreaterThan(Number(crab.style.zIndex));
 });
 
+test('a window brought to the front stays where it is, so a finger on its close button still lands there', async () => {
+  const shown = await showWithTools();
+  shown.open('sea.net');
+  shown.open('sea.crab');
+  const net = screen.getByRole('dialog', { name: 'Net' });
+  const before = { top: net.style.top, start: net.style.insetInlineStart };
+
+  fireEvent.pointerDown(net);
+
+  expect({ top: net.style.top, start: net.style.insetInlineStart }).toEqual(before);
+});
+
 test('"crash contained": a tool that throws says so, with Reopen and Close, and the window keeps working', async () => {
   const shown = await showWithTools();
   vi.spyOn(console, 'error').mockImplementation(() => undefined);

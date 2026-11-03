@@ -75,7 +75,7 @@ function useToolFrames(parts: ToolParts, isDockedSpace: boolean): ReactNode[] {
         layer={layer + 1}
         isHidden={mode === 'sheet' && tool !== top}
         memory={memory}
-        place={memory.place ?? firstPlace(layer, smallestOf(tool))}
+        place={memory.place ?? firstPlace(tool.open.openBefore, smallestOf(tool))}
         remember={(next) => {
           memories.remember(tool.open.tool, next);
         }}
