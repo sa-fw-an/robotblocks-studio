@@ -25,7 +25,7 @@ function incomingWith(instrument: string): Project {
 }
 
 function adjust(project: Project, incoming: Project, way: IncomingWay = 'merge') {
-  return adjustIncoming({ way, project, incoming, findBlock }).slots;
+  return adjustIncoming({ way, project, incoming, assetIds: new Map(), findBlock }).slots;
 }
 
 test('an incoming timbre whose name the project uses gets the first free name, and its players follow', () => {

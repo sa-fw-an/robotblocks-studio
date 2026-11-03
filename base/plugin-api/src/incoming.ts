@@ -12,6 +12,9 @@ export type Incoming = {
   project: Project;
   // The pasted fragment or the merged project, after the open check, with its own ids.
   incoming: Project;
+  // Each incoming file's id and its id in the project: a new one, or the same file's id when the project has it.
+  // The base moves `{ asset }` slot values over; a plugin moves anything else of its own that names a file id.
+  assetIds: ReadonlyMap<string, string>;
   findBlock: (fullName: string) => BlockDefinition | undefined;
 };
 

@@ -1,4 +1,4 @@
-import type { Change, IncomingSlot, IncomingWay, Project } from '@rbs/plugin-api';
+import type { Change, Incoming, IncomingSlot, IncomingWay, Project } from '@rbs/plugin-api';
 import type { ProgramSetup } from './program-setup';
 
 /** The incoming project after the plugins' changes, and the plugin data changes for the project now. */
@@ -15,15 +15,24 @@ function setIncomingSlot(incoming: Project, { block, slot, value }: IncomingSlot
 export function adjustIncoming(
   incoming: Project,
   target: Project,
-  setup: ProgramSetup,
-  way: IncomingWay,
+  {
+    setup,
+    way,
+    assetIds,
+  }: { setup: ProgramSetup; way: IncomingWay; assetIds: Incoming['assetIds'] },
 ): Adjusted {
   const adjusted = structuredClone(incoming);
   const changes: Change[] = [];
   for (const plugin of setup.plugins) {
     if (plugin.adjustIncoming === undefined) continue;
     const findBlock = (fullName: string) => setup.findBlock(fullName);
-    const result = plugin.adjustIncoming({ way, project: target, incoming: adjusted, findBlock });
+    const result = plugin.adjustIncoming({
+      way,
+      project: target,
+      incoming: adjusted,
+      assetIds,
+      findBlock,
+    });
     for (const slot of result.slots ?? []) setIncomingSlot(adjusted, slot);
     if (result.pluginData === undefined) continue;
     const before = target.pluginData[plugin.name];
