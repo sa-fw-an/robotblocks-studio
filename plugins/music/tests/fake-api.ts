@@ -1,10 +1,26 @@
-import type { PlainValue, PluginApi } from '@rbs/plugin-api';
+import type { PlainValue, PluginApi, Project } from '@rbs/plugin-api';
 import { makeFakeSound } from './fake-world';
 import type { FakeSound } from './fake-world';
 
 /** The clock reads 10 s and the offset is 4 s, so "now" is run time 6. */
 const CLOCK_NOW = 10;
 const OFFSET = 4;
+
+// An empty project, with no saved settings: a test sets what it needs through `setup.settings`.
+const EMPTY_PROJECT: Project = {
+  format: 1,
+  id: '',
+  title: '',
+  created: '',
+  modified: '',
+  app: '',
+  plugins: [],
+  settings: {},
+  pluginData: {},
+  assets: [],
+  stacks: [],
+  blocks: {},
+};
 
 type FakeApiSetup = { settings?: Record<string, PlainValue>; sound?: FakeSound };
 
@@ -13,16 +29,18 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
   const sound = setup.sound ?? makeFakeSound();
   const sent: string[] = [];
   const api: PluginApi = {
+    // Cast: both give the sound service, the only service music asks this fake for, by its type.
     services: { provide: () => undefined, get: () => sound as never, find: () => sound as never },
     messages: { send: (name) => sent.push(name), on: () => undefined },
     settings: {
+      // Cast: a test sets each setting to a value of the type that setting holds.
       read: (setting) => (setup.settings?.[setting.name] ?? setting.default) as never,
       change: () => undefined,
     },
     text: { find: (key) => key, pluginTitle: (plugin) => plugin },
     announce: () => undefined,
     notify: () => undefined,
-    program: { read: () => ({}) as never, apply: () => undefined, findSlotValues: () => [] },
+    program: { read: () => EMPTY_PROJECT, apply: () => undefined, findSlotValues: () => [] },
     engine: {
       trigger: () => undefined,
       holdRunUntil: () => Promise.resolve(),
