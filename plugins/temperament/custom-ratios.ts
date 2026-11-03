@@ -4,7 +4,8 @@ const CENTS_PER_OCTAVE = 1200;
 // Six decimals keep a ratio typed in cents within a thousandth of a cent.
 const SAVED_DECIMALS = 6;
 
-function ratioOfCents(cents: number): number {
+/** The ratio this many cents above the base pitch makes. */
+export function ratioOfCents(cents: number): number {
   return 2 ** (cents / CENTS_PER_OCTAVE);
 }
 

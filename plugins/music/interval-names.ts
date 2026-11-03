@@ -1,6 +1,6 @@
+import { NOTES_PER_OCTAVE } from './pitch-names';
 import { SEMITONES_PER_OCTAVE } from './scales';
 
-const NOTES_PER_OCTAVE = 7;
 // Semitones in the major or perfect interval of each number, from a unison (1) to a seventh (7).
 const MAJOR_OR_PERFECT_SEMITONES = [0, 2, 4, 5, 7, 9, 11];
 const PERFECT_NUMBERS = [1, 4, 5];

@@ -7,6 +7,7 @@ import {
 } from './colors';
 import type { KeySign } from './key-signature';
 import { LETTERS } from './pitch-names';
+import { withinSteps } from './scales';
 import { BASS_CLEF, C_CLEF, TREBLE_CLEF } from './staff-clefs';
 
 /** The staffs `show-staff` can show. */
@@ -120,7 +121,7 @@ function labelMarks(label: Label, y: number, text: string): StageGridMark[] {
 // Each line and space shows its letter by the left edge and its height by the right edge.
 function stepLabels(step: number): StageGridMark[] {
   const y = heightOf(step);
-  const letter = LETTERS[((step % LETTERS.length) + LETTERS.length) % LETTERS.length] ?? 'C';
+  const letter = LETTERS[withinSteps(step, LETTERS.length)] ?? 'C';
   return [...labelMarks(NAME_LABEL, y, letter), ...labelMarks(NUMBER_LABEL, y, String(y))];
 }
 

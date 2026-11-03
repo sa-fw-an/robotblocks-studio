@@ -3,13 +3,12 @@ import type { InputNode, ToneAudioNode } from 'tone';
 import type { SynthName } from './services';
 import { RELEASE_SECONDS } from './sound-output';
 import type { VoiceRequest } from './sound-output';
-import { makeVoiceEffects } from './tone-effects';
+import { FULL_AMOUNT, makeVoiceEffects } from './tone-effects';
 import { makeFader } from './tone-voice';
 import type { ToneVoice } from './tone-voice';
 
 // Vibrato depth 100 wobbles the pitch a semitone up and down.
 const CENTS_AT_FULL_DEPTH = 100;
-const FULL_DEPTH = 100;
 
 /** A Tone synth that plays a pitch. */
 export type PitchedSynth = Synth | AMSynth | FMSynth | DuoSynth;
@@ -92,7 +91,7 @@ function makePitchedSynth(
 // Vibrato moves the synth's detune, so it needs no extra effect node (07 §9.3).
 function addVibrato(synth: PitchedSynth, request: VoiceRequest): LFO | undefined {
   if (request.vibrato === undefined) return undefined;
-  const cents = (request.vibrato.depth / FULL_DEPTH) * CENTS_AT_FULL_DEPTH;
+  const cents = (request.vibrato.depth / FULL_AMOUNT) * CENTS_AT_FULL_DEPTH;
   const wobble = new LFO({ frequency: request.vibrato.rateHz, min: -cents, max: cents });
   wobble.connect(synth.detune).start(request.at);
   return wobble;

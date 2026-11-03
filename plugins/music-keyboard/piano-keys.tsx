@@ -16,6 +16,10 @@ type KeysProps = {
   releaseKey: (semitone: number) => void;
 };
 
+function widthOf(key: PianoKey): number {
+  return key.isBlack ? BLACK_WIDTH : WHITE_WIDTH;
+}
+
 // A held key takes the accent colour; white keys are the panel and black keys the text colour, so both themes work.
 function keyStyle(key: PianoKey, isHeld: boolean, left: number): CSSProperties {
   const color = key.isBlack ? 'var(--ui-text)' : 'var(--ui-panel)';
@@ -23,7 +27,7 @@ function keyStyle(key: PianoKey, isHeld: boolean, left: number): CSSProperties {
     position: 'absolute',
     insetInlineStart: left,
     top: 0,
-    width: key.isBlack ? BLACK_WIDTH : WHITE_WIDTH,
+    width: widthOf(key),
     height: key.isBlack ? BLACK_HEIGHT : WHITE_HEIGHT,
     zIndex: key.isBlack ? 1 : 0,
     padding: 0,
@@ -35,10 +39,6 @@ function keyStyle(key: PianoKey, isHeld: boolean, left: number): CSSProperties {
     fontSize: 12,
     touchAction: 'none',
   };
-}
-
-function widthOf(key: PianoKey): number {
-  return key.isBlack ? BLACK_WIDTH : WHITE_WIDTH;
 }
 
 // Each black key sits over the line after the white key before it. A black key with no white key just before it,

@@ -2,9 +2,8 @@ import { fifthsAboveC } from './key-spelling';
 import type { Temperament, Tuning } from './pitch-hertz';
 import { LETTERS, NAME_STEPS, SOLFEGE, writePitchName } from './pitch-names';
 import type { PitchName, PitchValue } from './pitch-names';
+import { FIFTH_SEMITONES, SEMITONES_PER_OCTAVE } from './scales';
 
-const SEMITONES_PER_OCTAVE = 12;
-const FIFTH_SEMITONES = 7;
 const PURE_FIFTH_IN_OCTAVES = Math.log2(3 / 2);
 const EQUAL_PREFIX = 'equal-';
 

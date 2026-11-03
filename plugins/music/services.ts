@@ -55,7 +55,7 @@ export type MusicModesService = {
   listModes(): NamedMode[];
 };
 
-/** The `music.tuning` service:what a tool reads and changes of the project's temperaments (07 §8). */
+/** The `music.tuning` service: what a tool reads and changes of the project's temperaments (07 §8). */
 export type MusicTuningService = {
   /** The step ratios above the base pitch of a temperament by music's name, the custom one included. Undefined for an unknown name. */
   ratiosOf(name: string): readonly number[] | undefined;

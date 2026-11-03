@@ -5,12 +5,6 @@ export type ModeSteps = readonly boolean[];
 
 export const STEPS_PER_OCTAVE = 12;
 
-/** The semitone gaps between the notes of a mode, back round to the octave: major is 2 2 1 2 2 2 1. */
-export function gapsOf(steps: ModeSteps): number[] {
-  const inMode = steps.flatMap((isIn, step) => (isIn ? [step] : []));
-  return inMode.map((step, index) => (inMode[index + 1] ?? STEPS_PER_OCTAVE) - step);
-}
-
 /** Turns one step on or off. The tonic stays on. */
 export function toggleStep(steps: ModeSteps, step: number): boolean[] {
   return steps.map((isIn, index) => (index === step && step !== 0 ? !isIn : isIn));

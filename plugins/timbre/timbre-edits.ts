@@ -5,8 +5,6 @@ import { listMouth } from './mouth-chain';
 import type { ChainLink } from './mouth-chain';
 import { TIMBRE_BLOCKS } from './timbre-blocks';
 
-// Every tool action is one edit step, so one undo takes it back (05 §4.3).
-
 // Where the tool puts a new timbre block, when the project has none.
 const NEW_STACK_PLACE = { x: 40, y: 40 };
 const MOUTH = { kind: 'mouth', mouth: 'do' } as const;
@@ -24,13 +22,14 @@ function makeDesignBlock(name: string): ProjectBlock {
   // An effect block belongs to the music plugin, so its slots start as the Effects part starts them.
   if (definition === undefined) return { name, slots: effectStarts(name) };
   const slots = definition.slots ?? {};
-  const values = Object.entries(slots).map(([slot, definition]): [string, PlainValue] => [
+  const values = Object.entries(slots).map(([slot, slotDefinition]): [string, PlainValue] => [
     slot,
-    definition.default,
+    slotDefinition.default,
   ]);
   return { name, slots: Object.fromEntries(values) };
 }
 
+// Every tool action is one edit step, so one undo takes it back (05 §4.3).
 function makeStep(label: string, changes: Change[], focus: BlockId[]): EditStep {
   return { label: `timbre.edits.${label}`, source: 'tool', changes, focus };
 }
