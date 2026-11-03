@@ -209,7 +209,25 @@ function makeFakePresets(switched: string[]): PresetActions {
   };
 }
 
-// Everything the window is handed; the editor's spaces are plain words in these tests.
+// The editor's spaces are plain words in these tests.
+function editorStandIns(shownBlocks: string[]) {
+  return {
+    saveStatus: <Words text="Saved" />,
+    notices: <Words text="notices" />,
+    hiddenProblem: (showBlocks: () => void) => (
+      <button type="button" onClick={showBlocks}>
+        <Words text="Problem in swim — Show me" />
+      </button>
+    ),
+    showBlock: (block: string) => shownBlocks.push(block),
+    palettes: <Words text="palettes" />,
+    workspace: <Words text="workspace" />,
+    blockHelp: () => <Words text="every block's help" />,
+    isDragging: false,
+  };
+}
+
+// Everything the window is handed.
 function windowProps(
   parts: WindowParts,
   options: WindowOptions,
@@ -217,6 +235,7 @@ function windowProps(
 ) {
   const { kernel, fakeEngine, fakeStorage } = parts;
   return {
+    ...editorStandIns(noted.shownBlocks),
     kernel,
     messages: kernel.messages,
     engine: fakeEngine.engine,
@@ -232,18 +251,6 @@ function windowProps(
     projectStorage: parts.projectStorage,
     examples: options.examples ?? [],
     openPlugins: () => noted.openedPlugins.push('plugins'),
-    saveStatus: <Words text="Saved" />,
-    notices: <Words text="notices" />,
-    hiddenProblem: (showBlocks: () => void) => (
-      <button type="button" onClick={showBlocks}>
-        <Words text="Problem in swim — Show me" />
-      </button>
-    ),
-    showBlock: (block: string) => noted.shownBlocks.push(block),
-    palettes: <Words text="palettes" />,
-    workspace: <Words text="workspace" />,
-    blockHelp: () => <Words text="every block's help" />,
-    isDragging: false,
     toolStore: parts.toolStore,
     blocksPicture: () => '<svg>blocks</svg>',
     playerPage: () => Promise.resolve('<html>player</html>'),
