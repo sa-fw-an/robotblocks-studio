@@ -69,6 +69,8 @@ export type PlannedNote = {
   neighbour: PlannedNeighbour | null;
   // Inside a tie, the hertz of the pitches still sounding from the note before, which are not struck again.
   heldPitches: number[];
+  // For a note a tie joined from several: each pitch's block in every note joined, earlier first. Else empty.
+  tiedPitchBlocks: BlockId[][];
   // The semitones the Holders around the note block raise a written pitch; null when not one even shift.
   shift: number | null;
   start: number;

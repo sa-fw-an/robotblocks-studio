@@ -128,6 +128,8 @@ export function sendNotePlayed(player: Player, note: PlannedNote): void {
     hz: note.pitches.map((pitch) => pitch.hz),
     // Only inside a tie: the hertz of the pitches held on from the note before, so sheet music ties them.
     ...(note.heldPitches.length === 0 ? {} : { heldHz: note.heldPitches }),
+    // Only for a note a tie joined: each pitch's block in every note joined, so the Live score can change them all.
+    ...(note.tiedPitchBlocks.length === 0 ? {} : { tiedPitchBlocks: note.tiedPitchBlocks }),
     ...shiftFields(note),
   });
 }
