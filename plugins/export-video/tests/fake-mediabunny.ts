@@ -3,12 +3,13 @@
 /** What this browser can encode, set by each test. */
 export const encoders = { canEncodeVideo: true, canEncodeSound: true };
 
-/** What was put in the file: each frame as `frame <run time>` and each sound piece as `sound <time>` in `log`, the tracks, and the sound pieces. */
+/** What was put in the file: each frame as `frame <run time>` and each sound piece as `sound <time>` in `log`, the tracks, the sound pieces, and the file's Fast Start choice. */
 export const written = {
   log: [] as string[],
   frameLengths: [] as number[],
   tracks: [] as string[],
   sounds: [] as { timestamp: number }[],
+  fastStart: undefined as false | string | undefined,
 };
 
 /** The bytes of every finished file. */
@@ -21,6 +22,7 @@ export function resetFake(): void {
   written.frameLengths = [];
   written.tracks = [];
   written.sounds = [];
+  written.fastStart = undefined;
 }
 
 export class Quality {
@@ -41,6 +43,9 @@ export class BufferTarget {
 
 export class Mp4OutputFormat {
   readonly fileExtension = '.mp4';
+  constructor(options: { fastStart?: false | string } = {}) {
+    written.fastStart = options.fastStart;
+  }
 }
 
 export class Output {

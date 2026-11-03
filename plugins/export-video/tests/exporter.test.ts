@@ -159,6 +159,14 @@ test('sound that runs past the last frame still goes in whole', async () => {
   expect(written.log.at(-1)).toBe('sound 2');
 });
 
+test('the MP4 is written with its index at the end, so the video is not held twice', async () => {
+  const { exportRender } = await startVideo(false);
+
+  await exportRender(renderOf([LINE], 1));
+
+  expect(written.fastStart).toBe(false);
+});
+
 test('a browser that can make pictures but not AAC sound makes a silent video', async () => {
   encoders.canEncodeSound = false;
   const { exportRender, offlineRenders } = await startVideo(true);
