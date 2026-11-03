@@ -5,8 +5,9 @@ the same score. It adds no blocks and nothing on screen.
 
 ## How it reads a render
 
-- It takes one headless render: the `music.notePlayed` messages for what played, the `sound.note`
-  bookings for the hertz each pitch sounded at, and `run.threadStarted` for each thread's name.
+- It takes one headless render: the `music.notePlayed` messages for what played and the hertz
+  each pitch sounded at, the `sound.note` bookings for the volume, and `run.threadStarted` for
+  each thread's name.
 - Each thread gives up to three parts: one for its pitches, one for its drum kit, and one for its
   other sounds (the percussion line). A thread that played no notes gives none.
 - A pitch keeps its name (`sol 4` is G4, `mi♭ 5` is E♭5) when the name matches what sounded.
