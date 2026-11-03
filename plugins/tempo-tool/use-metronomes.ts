@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { SoundService } from '../sound/services';
+import type { Metronome } from './tempo-blocks';
 import { beatsGoneBy } from './tempo-model';
 
 // A short high synth note ticks, so the tool works without the drums plugin.
@@ -23,12 +24,12 @@ function playClick(api: PluginApi): void {
 /** While playing, gives the milliseconds since Play on every screen frame, and clicks each metronome on its beats. A preview, so page time is fine. */
 export function useMetronomes(
   api: PluginApi,
-  tempos: readonly number[],
+  metronomes: readonly Metronome[],
   isPlaying: boolean,
 ): number {
   const [elapsed, setElapsed] = useState(0);
-  const temposNow = useRef(tempos);
-  temposNow.current = tempos;
+  const metronomesNow = useRef(metronomes);
+  metronomesNow.current = metronomes;
   useEffect(() => {
     if (!isPlaying) return;
     const start = performance.now();
@@ -36,7 +37,7 @@ export function useMetronomes(
     let frame = 0;
     const showFrame = (now: number) => {
       const gone = now - start;
-      temposNow.current.forEach((bpm, index) => {
+      metronomesNow.current.forEach(({ bpm }, index) => {
         const beat = Math.floor(beatsGoneBy(gone, bpm));
         if (beat === lastBeats.get(index)) return;
         lastBeats.set(index, beat);

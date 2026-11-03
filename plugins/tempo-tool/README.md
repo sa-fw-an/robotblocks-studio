@@ -9,7 +9,8 @@ The Tempo tool: metronomes to hear, change and tap a tempo, then keep it as `set
 | Tools (`tools.tools`) | `tempo` (Start, trigger `tool`): a click opens the Tempo tool |
 
 Each `music.set-tempo` or `music.master-tempo` block inside `tempo` gives one metronome, at the
-tempo typed in its `bpm` slot. Without one there is a single metronome at 90.
+tempo typed in its `bpm` slot, counting beats of its `beat-value`. Without one there is a single
+metronome at 90 quarter notes a minute.
 
 ## The tool
 
@@ -19,8 +20,8 @@ tempo typed in its `bpm` slot. Without one there is a single metronome at 90.
   when it is left or Enter is pressed. Tempos stay from 30 to 1000, like music's tempo blocks.
 - **Tap**: tap twice or more; the tempo is a minute over the average gap between the last 5
   taps. A gap of more than 2 s starts again.
-- **Make blocks** writes one `music.set-tempo` per metronome, beat value 1/4, in one edit step:
-  one undo takes it back.
+- **Make blocks** writes one `music.set-tempo` per metronome, with the beat value its block had
+  (1/4 for the one at 90), in one edit step: one undo takes it back.
 
 ## Needs
 
