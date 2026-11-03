@@ -3,12 +3,10 @@ import type { InputNode } from 'tone';
 import type { SynthDesign } from './services';
 import { RELEASE_SECONDS } from './sound-output';
 import type { VoiceRequest } from './sound-output';
+import { FULL_AMOUNT } from './tone-effects';
 import { startPitchedVoice } from './tone-synths';
 import type { PitchedSynth } from './tone-synths';
 import type { ToneVoice } from './tone-voice';
-
-// The duo's vibrato depth comes as 0 to 100; Tone counts from 0 to 1.
-const FULL_DEPTH = 100;
 
 // Voices are counted as silent RELEASE_SECONDS after they end, so no release may be longer (07 §12.1).
 function envelopeOf(design: SynthDesign): SynthDesign['envelope'] {
@@ -32,7 +30,7 @@ function makeSynth(design: SynthDesign): PitchedSynth {
     case 'duo':
       return new DuoSynth({
         vibratoRate: synth.vibrato.rateHz,
-        vibratoAmount: synth.vibrato.depth / FULL_DEPTH,
+        vibratoAmount: synth.vibrato.depth / FULL_AMOUNT,
         voice0: { envelope },
         voice1: { envelope },
       });
