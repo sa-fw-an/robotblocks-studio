@@ -128,9 +128,10 @@ export function addProjectStep(
   paste: PasteSetup,
   join: Join,
 ): Paste {
-  const adjusted = adjustIncoming(opened.project, target, join.setup, join.way);
   const ids: IdMaps = { blocks: new Map(), assets: new Map() };
-  const assets = pasteAssets(adjusted.incoming, target, paste, ids);
+  // File ids come first, so plugins can follow them in what they keep about a file.
+  const assets = pasteAssets(opened.project, target, paste, ids);
+  const adjusted = adjustIncoming(opened.project, target, { ...join, assetIds: ids.assets });
   const blockChanges = pasteBlocks(adjusted.incoming, target, paste, ids);
   const shift = { x: paste.at.x - join.from.x, y: paste.at.y - join.from.y };
   const stackChanges = pasteStacks(adjusted.incoming, target, shift, ids);

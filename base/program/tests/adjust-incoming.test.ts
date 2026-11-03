@@ -70,3 +70,33 @@ test('a plugin can only change blocks that are coming in', () => {
     pasteFragment(copyBlocks(source, ['b3'], setup), source, setup, pasteSetup()),
   ).toThrow('Block mine is not coming in');
 });
+
+const BELL = {
+  id: 'a1',
+  name: 'bell.wav',
+  type: 'audio/wav',
+  size: 4,
+  hash: 'bell',
+  file: 'assets/a1.wav',
+};
+
+test("the plugin hears each incoming file's id in the project: a new one, or the same file's id", () => {
+  const { setup, heard } = setupWithHook({});
+  const horn = { ...BELL, id: 'a2', name: 'horn.wav', hash: 'horn', file: 'assets/a2.wav' };
+  const project = { ...makeProject({}, []), assets: [{ ...BELL, id: 'mine' }] };
+  const program = createProgram(setup, project);
+  const picture = { name: 'paint.stamp', slots: { picture: { asset: 'a2' } } };
+  const other = {
+    ...makeProject({ p1: picture }, [{ top: 'p1', x: 0, y: 0 }]),
+    assets: [BELL, horn],
+  };
+  const merge = { ...pasteSetup(), storedAssetHashes: new Set(['bell', 'horn']) };
+
+  program.merge(JSON.stringify(other), merge);
+
+  expect([...(heard[0]?.assetIds ?? [])]).toEqual([
+    ['a1', 'mine'],
+    ['a2', 'n1'],
+  ]);
+  expect(program.read().blocks.n2?.slots).toEqual({ picture: { asset: 'n1' } });
+});

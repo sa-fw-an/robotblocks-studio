@@ -44,6 +44,7 @@ test('followRenames sets each incoming slot of the type whose text was renamed, 
     way: 'merge' as const,
     project: EMPTY,
     incoming: { ...EMPTY, blocks },
+    assetIds: new Map<string, string>(),
     findBlock: () => USE_BLOCK,
   };
 

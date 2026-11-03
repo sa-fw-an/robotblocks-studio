@@ -37,6 +37,7 @@ test('an incoming sample whose name the project uses gets the first free name, a
     way: 'merge',
     project: voiceProject('My Voice', 'piano'),
     incoming,
+    assetIds: new Map(),
     findBlock,
   });
 
@@ -51,6 +52,7 @@ test('an incoming sample with a free name keeps it, and so do its players', () =
     way: 'merge',
     project: voiceProject('Drum', 'piano'),
     incoming: voiceProject('My Voice', 'sampler.my-voice'),
+    assetIds: new Map(),
     findBlock,
   });
 
