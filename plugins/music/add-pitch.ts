@@ -187,7 +187,7 @@ export function addHertz(player: Player, note: NoteBeingBuilt, hz: number): void
   const nearest = pitchFromSemitone(nearestSemitone, 'letters', tuning, 'flat');
   // Hertz keep their own octave, so a pitch people can't hear stays unheard (07 §8).
   const changed = movedPitch(thread, nearest, tuning);
-  note.firstPitch ??= nearest;
+  note.firstPitch ??= changed;
   note.firstWrittenPitch ??= nearest;
   const shift = isSamePitch(changed, nearest)
     ? 1
