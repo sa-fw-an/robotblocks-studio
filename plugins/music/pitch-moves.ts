@@ -14,7 +14,13 @@ import {
 } from './pitch-names';
 import type { PitchValue } from './pitch-names';
 import { pitchAtPlace, placeOnScale } from './scale-places';
-import { intervalInScale, scaleStepsBetween, SEMITONES_PER_OCTAVE, stepAlongScale } from './scales';
+import {
+  intervalInScale,
+  scaleStepsBetween,
+  SEMITONES_PER_OCTAVE,
+  stepAlongScale,
+  withinSteps,
+} from './scales';
 
 function styleOf(pitch: PitchValue): 'solfege' | 'letters' {
   const name = readPitchName(pitch.name);
@@ -91,7 +97,7 @@ function spelledAbove(
   if (name === undefined || (isSolfege(name) && tuning.isMovableDo)) return undefined;
   const names = isSolfege(name) ? SOLFEGE : LETTERS;
   const letterSteps = letterIndexOf(name.base) + letters;
-  const letter = ((letterSteps % LETTERS.length) + LETTERS.length) % LETTERS.length;
+  const letter = withinSteps(letterSteps, LETTERS.length);
   const octave = pitch.octave + Math.floor(letterSteps / LETTERS.length);
   const accidental = semitone - octave * SEMITONES_PER_OCTAVE - (NAME_STEPS[letter] ?? 0);
   if (Math.abs(accidental) > MOST_ACCIDENTALS) return undefined;
