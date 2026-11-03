@@ -14,6 +14,11 @@ export default defineBlock({
   name: 'plus',
   palette: 'number',
   shape: 'value',
+  // Prints 5.
+  example: {
+    name: 'logic.print',
+    plugged: { value: { name: 'logic.plus', slots: { left: 2, right: 3 } } },
+  },
   gives: 'anything',
   slots: {
     left: { type: 'anything', default: 1 },

@@ -5,6 +5,16 @@ export default defineBlock({
   name: 'get',
   palette: 'boxes',
   shape: 'value',
+  // Prints what is in the box.
+  example: {
+    name: 'logic.start',
+    inside: {
+      do: [
+        { name: 'logic.set', slots: { value: 5 } },
+        { name: 'logic.print', plugged: { value: { name: 'logic.get' } } },
+      ],
+    },
+  },
   gives: 'anything',
   slots: { name: VARIABLE_NAME_SLOT },
   run: (ctx, { name }) => readVariable(ctx, name),
