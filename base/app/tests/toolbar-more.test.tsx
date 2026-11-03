@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import type { PieceDefinition, PieceSpace } from '@rbs/plugin-api';
+import type { PieceDefinition, PieceSpace, PluginApi } from '@rbs/plugin-api';
 import { SEA_WITH_PIECES, showWindow } from './window-setup';
 
 // happy-dom lays nothing out, so every toolbar item is 50 px wide, the run tray 100 px, and the toolbar `room` px.
@@ -53,26 +53,35 @@ function buttonPiece(
   order: number,
   icon?: string,
 ): PieceDefinition {
+  // The button and the More item both call `act`; it notes the words its own plugin's api finds.
+  const press = (api: PluginApi) => pressed.push(`${name}: ${api.text.find(name)}`);
   return {
     name,
     space,
     order,
     label: `sea.${name}`,
     icon,
-    view: () => (
-      <button type="button" onClick={() => pressed.push(name)}>
+    act: press,
+    view: ({ api }) => (
+      <button type="button" onClick={() => press(api)}>
         {name}
       </button>
     ),
   };
 }
 
-// The base's title, undo and redo, Help and Settings take 200 px; with the tray, 300 px never move.
+// A piece with no `act` has no way to be pressed from More, so it never moves.
+function pieceWithoutAct(name: string, order: number): PieceDefinition {
+  return { ...buttonPiece(name, 'toolbar.end', order), act: undefined };
+}
+
+// The base's title, undo and redo, Help and Settings take 200 px; with the tray and crab, 350 px never move.
 const contents = {
   ...SEA_WITH_PIECES,
   pieces: [
     buttonPiece('boat', 'toolbar.start', 400, 'compass'),
     buttonPiece('net', 'toolbar.end', 500),
+    pieceWithoutAct('crab', 600),
     buttonPiece('harbour', 'toolbar.end', 700, 'book'),
   ],
 };
@@ -93,15 +102,15 @@ function openMore(): HTMLElement {
 }
 
 test('when every piece fits there is no More button', async () => {
-  await showToolbar(450);
+  await showToolbar(500);
 
   expect(screen.queryByRole('button', { name: 'More' })).toBeNull();
   expect(isMoved('harbour')).toBe(false);
 });
 
 test('pieces that don’t fit move into More, the highest order first', async () => {
-  // All shown takes 450 px; without harbour and with More, 444 px.
-  await showToolbar(449);
+  // All shown takes 500 px; without harbour and with More, 494 px.
+  await showToolbar(499);
 
   const items = within(openMore()).getAllByRole('menuitem');
   expect(items.map((item) => item.textContent)).toEqual(['Harbour']);
@@ -119,12 +128,20 @@ test('a moved piece shows its label and icon in More, or the plugin icon when it
   expect(net.querySelector('.rbs-icon-puzzle')).not.toBeNull();
 });
 
-test('picking a piece in More presses that piece’s own button', async () => {
+test('picking a piece in More calls its act with its own plugin’s api, as its button does', async () => {
   await showToolbar(100);
 
   fireEvent.click(within(openMore()).getByRole('menuitem', { name: 'Harbour' }));
 
-  expect(pressed).toEqual(['harbour']);
+  expect(pressed).toEqual(['harbour: Harbour']);
+});
+
+test('a piece with no act stays in the toolbar even when it doesn’t fit', async () => {
+  await showToolbar(100);
+
+  const items = within(openMore()).getAllByRole('menuitem');
+  expect(items.map((item) => item.textContent)).not.toContain('Crab');
+  expect(isMoved('crab')).toBe(false);
 });
 
 test('the base’s own buttons never move into More', async () => {

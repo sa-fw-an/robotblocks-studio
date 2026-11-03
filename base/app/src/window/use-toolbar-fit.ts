@@ -21,29 +21,38 @@ function readPixels(value: string): number {
   return Number.isNaN(pixels) ? 0 : pixels;
 }
 
-function measureBaseItems(side: Element | null): number[] {
+// Everything that stays put: the base's items and the pieces with no `act`, which can't move (09 §3.2).
+function measureFixedItems(side: Element | null, movable: readonly string[]): number[] {
   if (side === null) return [];
-  const items = [...side.querySelectorAll<HTMLElement>(':scope > [data-rbs-target^="base."]')];
+  const items = [...side.querySelectorAll<HTMLElement>(':scope > [data-rbs-target]')];
   return items
-    .filter((item) => item.dataset.rbsTarget !== MORE_TARGET)
+    .filter((item) => {
+      const target = item.dataset.rbsTarget ?? '';
+      return target !== MORE_TARGET && !movable.includes(target);
+    })
     .map((item) => item.offsetWidth);
 }
 
-function measureToolbar(header: HTMLElement): ToolbarRoom {
+function measureToolbar(header: HTMLElement, movable: readonly string[]): ToolbarRoom {
   const style = getComputedStyle(header);
   const start = header.querySelector('.rbs-toolbar-start');
   const run = header.querySelector<HTMLElement>('.rbs-run');
   const isRunOnOwnRow = window.matchMedia(OWN_ROW_RUN_QUERY).matches;
   return {
     room: header.clientWidth - readPixels(style.paddingLeft) - readPixels(style.paddingRight),
-    baseStart: measureBaseItems(start),
-    baseEnd: measureBaseItems(header.querySelector('.rbs-toolbar-end')),
+    baseStart: measureFixedItems(start, movable),
+    baseEnd: measureFixedItems(header.querySelector('.rbs-toolbar-end'), movable),
     run: run === null || isRunOnOwnRow ? 0 : run.offsetWidth,
     isRunCentered: window.matchMedia(CENTERED_RUN_QUERY).matches,
     sideGap: readPixels(style.columnGap),
     itemGap: start === null ? 0 : readPixels(getComputedStyle(start).columnGap),
     moreWidth: MORE_BUTTON_WIDTH,
   };
+}
+
+// Only a piece with an `act` can move: More presses it by that act (09 §3.2).
+function movableOf(pieces: PlacedPiece[]): PlacedPiece[] {
+  return pieces.filter((placed) => placed.piece.act !== undefined);
 }
 
 type SidePiece = { placed: PlacedPiece; side: ToolbarPieceRoom['side'] };
@@ -55,8 +64,8 @@ function measurePieces(
   widths: Map<string, number>,
 ): ToolbarPieceRoom[] {
   const sides = [
-    ...pieces.start.map((placed): SidePiece => ({ placed, side: 'start' })),
-    ...pieces.end.map((placed): SidePiece => ({ placed, side: 'end' })),
+    ...movableOf(pieces.start).map((placed): SidePiece => ({ placed, side: 'start' })),
+    ...movableOf(pieces.end).map((placed): SidePiece => ({ placed, side: 'end' })),
   ];
   return sides.map(({ placed, side }) => {
     const { fullName } = placed;
@@ -90,7 +99,8 @@ export function usePiecesToMove(header: HTMLElement | null, pieces: ToolbarPiece
   useLayoutEffect(() => {
     if (header === null) return;
     const shown = measurePieces(header, pieces, widths.current);
-    const next = choosePiecesToMove(measureToolbar(header), shown);
+    const movable = shown.map((piece) => piece.fullName);
+    const next = choosePiecesToMove(measureToolbar(header, movable), shown);
     setMoved((before) => (isSameList(before, next) ? before : next));
   });
   return moved;

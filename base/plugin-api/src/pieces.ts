@@ -15,8 +15,11 @@ export type PieceDefinition = {
   // A full text key, like `logic.title`.
   label: string;
   view: ComponentType<PieceProps>;
-  // A toolbar piece's icon, one of the base's icon names, shown when the piece moves into More. An unknown name shows the plain plugin icon (09 §3.2).
+  // A toolbar piece's icon, one of the base's icon names, shown in More. An unknown name shows the plain plugin icon (09 §3.2).
   icon?: string;
+  // What pressing a toolbar piece does, so it can move into More when the toolbar is too narrow. A piece without
+  // `act` always stays in the toolbar. A moved piece's view stays on the page, with its own top-level buttons hidden.
+  act?: (api: PluginApi) => void;
   // Only for the stage space: width ÷ height. The stage card keeps it and never stretches the view (09 §4.1).
   aspectRatio?: number;
 };

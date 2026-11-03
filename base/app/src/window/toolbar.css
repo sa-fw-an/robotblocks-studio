@@ -34,7 +34,7 @@
 }
 
 /* A piece moved into More stays on the page, so a tour or a file picker it opened stays open; only its own
-   toolbar button is hidden, and More presses it (09 §3.2). */
+   top-level buttons are hidden. More calls the piece's `act` instead (09 §3.2). */
 .rbs-space-item[data-moved] {
   display: contents;
 }

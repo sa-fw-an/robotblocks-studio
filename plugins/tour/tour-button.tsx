@@ -5,7 +5,7 @@ import type { PieceProps } from '@rbs/plugin-api';
 import { openAtStartOnce } from './open-at-start';
 import { TourCard } from './tour-card';
 import { TourSlides } from './tour-slides';
-import { findTour } from './tour-state';
+import { findTour, openTour } from './tour-state';
 
 /** The toolbar piece: a button that opens the welcome tour, and the tour itself while it shows (09 §11.3). */
 export function TourButton({ api }: PieceProps): ReactNode {
@@ -29,7 +29,9 @@ export function TourButton({ api }: PieceProps): ReactNode {
         className="rbs-icon-button"
         aria-label={label}
         data-tip={label}
-        onClick={tour.openSlides}
+        onClick={() => {
+          openTour(api);
+        }}
       >
         <Icon name="compass" />
       </button>

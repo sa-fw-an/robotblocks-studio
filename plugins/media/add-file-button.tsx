@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import type { ReactNode } from 'react';
 import { IconButton } from '@rbs/plugin-api';
 import type { PieceProps, PluginApi } from '@rbs/plugin-api';
@@ -29,22 +28,25 @@ export async function addFile(api: PluginApi, file: File): Promise<void> {
   api.announce('add-file.added');
 }
 
+// The toolbar button's file input, so the button and its More item both open the same browser picker.
+let fileInput: HTMLInputElement | null = null;
+
+/** Opens the browser's file picker: what the toolbar button and its More item do (09 §3.2). */
+export function pickFile(): void {
+  fileInput?.click();
+}
+
 /** A toolbar button that adds a picture, sound or data file to the project, for the blocks with a file slot to choose. */
 export function AddFileButton({ api }: PieceProps): ReactNode {
-  const inputRef = useRef<HTMLInputElement>(null);
   const label = api.text.find('add-file.label');
   // An icon with a tip, like the toolbar's other buttons, so it fits beside the title on a phone (09 §3.3).
   return (
     <>
-      <IconButton
-        icon="addImage"
-        label={label}
-        onClick={() => {
-          inputRef.current?.click();
-        }}
-      />
+      <IconButton icon="addImage" label={label} onClick={pickFile} />
       <input
-        ref={inputRef}
+        ref={(input) => {
+          fileInput = input;
+        }}
         type="file"
         accept={ACCEPTED}
         hidden

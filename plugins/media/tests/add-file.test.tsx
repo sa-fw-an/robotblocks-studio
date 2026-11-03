@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { AddFileButton, addFile } from '../add-file-button';
+import contents from '../main';
 import { startMedia } from './start-media';
 
 afterEach(cleanup);
@@ -73,4 +74,20 @@ test("the toolbar button draws the window's own add-picture icon", async () => {
   const button = screen.getByRole('button', { name: 'media.add-file.label' });
 
   expect(button.querySelector('svg')?.classList.contains('rbs-icon-addImage')).toBe(true);
+});
+
+test('the piece’s act opens the same file picker as its button, so it works from More', async () => {
+  const world = await startMedia();
+  render(<AddFileButton api={world.api} />);
+  const input = screen.getByLabelText<HTMLInputElement>('media.add-file.label', {
+    selector: 'input',
+  });
+  const opened: string[] = [];
+  input.addEventListener('click', () => opened.push('picker'));
+  const piece = contents.pieces?.find((placed) => placed.name === 'add-file');
+
+  piece?.act?.(world.api);
+  fireEvent.click(screen.getByRole('button', { name: 'media.add-file.label' }));
+
+  expect(opened).toEqual(['picker', 'picker']);
 });
