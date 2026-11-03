@@ -1,7 +1,7 @@
 import type { PlainValue } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import { makeBaseStandIns, startPlugins } from '../src/index';
-import { makePlugin } from './test-plugins';
+import { makeBaseStandIns } from '../src/index';
+import { makePlugin, startWithBase } from './test-plugins';
 
 type Recorded = { name: string; runTime: number; data: PlainValue };
 
@@ -16,14 +16,7 @@ async function startBell(recorded: Recorded[]) {
       },
     },
   };
-  return startPlugins({
-    catalog: [makePlugin('bell'), makePlugin('horn')],
-    chosen: ['bell', 'horn'],
-    base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  return startWithBase([makePlugin('bell'), makePlugin('horn')], ['bell', 'horn'], base);
 }
 
 test('a plugin records bookings under its own names', async () => {
