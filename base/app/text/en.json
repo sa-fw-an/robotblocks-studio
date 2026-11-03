@@ -436,6 +436,10 @@
     "blockMenu": "Block menu",
     "workspaceMenu": "Workspace menu",
     "help": "Help",
+    "example": {
+      "title": "Example: drag it out, or tap to add it",
+      "add": "Add the example for {block}"
+    },
     "duplicate": "Duplicate",
     "duplicateJustThis": "Duplicate just this block",
     "copy": "Copy",

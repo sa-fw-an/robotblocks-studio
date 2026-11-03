@@ -505,6 +505,10 @@
     "blockMenu": "Menú del bloque",
     "workspaceMenu": "Menú del área de trabajo",
     "help": "Ayuda",
+    "example": {
+      "title": "Ejemplo: arrástralo afuera, o tócalo para añadirlo",
+      "add": "Añadir el ejemplo de {block}"
+    },
     "duplicate": "Duplicar",
     "duplicateJustThis": "Duplicar solo este bloque",
     "copy": "Copiar",

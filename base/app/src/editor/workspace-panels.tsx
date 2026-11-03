@@ -1,9 +1,10 @@
 import './overlays.css';
 import { useEffect, useRef } from 'react';
-import type { KeyboardEvent } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import type { BlockId } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import type { BlockEditor } from './block-editor';
+import { BlockExample } from './block-example';
 import { useCloseOnPressOutside } from '../press-outside';
 import { Icon } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
@@ -111,11 +112,13 @@ type BubbleProps = {
   label: string;
   words: string;
   opener?: HTMLElement | null;
+  // A block's help shows its example under its words (04 §3).
+  example?: (hide: () => void) => ReactNode;
 };
 
 // The bubble takes focus when it opens. Escape or Close shuts it and gives focus back to its block (09 §13.1).
 // A press outside shuts it and leaves focus where the press put it (08 §10).
-function Bubble({ editor, block, label, words, opener }: BubbleProps) {
+function Bubble({ editor, block, label, words, opener, example }: BubbleProps) {
   const bubble = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -140,6 +143,7 @@ function Bubble({ editor, block, label, words, opener }: BubbleProps) {
       }}
     >
       <p>{words}</p>
+      {example?.(hide)}
       <button ref={closeButton} type="button" onClick={close}>
         {editor.findText('editor.close')}
       </button>
@@ -176,6 +180,7 @@ export function BlockBubble(props: { editor: BlockEditor }) {
         block={helpBlock}
         label={editor.findText('editor.help')}
         words={helpWords(editor, helpName)}
+        example={(hide) => <BlockExample editor={editor} fullName={helpName} onTakenOut={hide} />}
       />
     );
   }

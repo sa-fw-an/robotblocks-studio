@@ -250,7 +250,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       }}
       palettes={<PaletteBar editor={editor} userSettings={parts.userSettings} />}
       workspace={<Workspace editor={editor} />}
-      blockHelp={<BlockHelpList editor={editor} />}
+      blockHelp={(showBlocks) => <BlockHelpList editor={editor} showBlocks={showBlocks} />}
       isDragging={props.isDragging}
       toolStore={parts.toolStore}
       blocksPicture={() => drawEditorBlocks(editor, parts.source.read())}

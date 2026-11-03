@@ -47,8 +47,10 @@ function listItems(findText: FindText, open: (dialog: HelpDialog) => void): Menu
 
 type HelpButtonProps = {
   findText: FindText;
-  // The editor's list of every block with its help, which Block help shows.
-  blockHelp: ReactNode;
+  // The editor's list of every block with its help, which Block help shows. It closes Block help with `showBlocks`.
+  blockHelp: (showBlocks: () => void) => ReactNode;
+  // On a phone, an example taken out of Block help needs the Blocks tab to land in (09 §4).
+  showBlocks: () => void;
   // Shown in About.
   appVersion: string;
 };
@@ -62,7 +64,10 @@ function OpenDialog(props: HelpButtonProps & { dialog: HelpDialog; close: () => 
         closeLabel={findText('window.blockHelp.close')}
         close={close}
       >
-        {props.blockHelp}
+        {props.blockHelp(() => {
+          close();
+          props.showBlocks();
+        })}
       </WindowDialog>
     );
   }

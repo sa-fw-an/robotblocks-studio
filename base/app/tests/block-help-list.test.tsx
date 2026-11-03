@@ -15,7 +15,7 @@ async function showBlockHelp(isShown: (fullName: string) => boolean = () => true
     ...editor,
     palettes: listPalettes(kernel, editor.findText, isShown),
   };
-  const { container } = render(<BlockHelpList editor={shownEditor} />);
+  const { container } = render(<BlockHelpList editor={shownEditor} showBlocks={() => undefined} />);
   return container;
 }
 

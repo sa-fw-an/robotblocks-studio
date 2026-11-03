@@ -82,7 +82,8 @@ export type AppWindowProps = {
   palettes: ReactNode;
   workspace: ReactNode;
   // Every block the palettes show, with its help, for Help ▸ Block help (09 §11.1).
-  blockHelp: ReactNode;
+  // It gets a way to close Block help and show the Blocks tab, for an example dragged out of it.
+  blockHelp: (showBlocks: () => void) => ReactNode;
   // True while blocks are being dragged: on a phone the palette drawer then slides away (08 §13.2).
   isDragging: boolean;
   // The open tool windows, kept by the App across rebuilds (09 §6).
@@ -223,17 +224,24 @@ function drawStatusBar(
   );
 }
 
-function drawToolbar(props: AppWindowProps, parts: PieceParts, slowSeconds: number): ReactNode {
+function drawToolbar(
+  props: AppWindowProps,
+  parts: PieceParts,
+  settings: { slowSeconds: number; choosePhoneView: (view: PhoneView) => void },
+): ReactNode {
   return (
     <Toolbar
       {...props}
-      slowSeconds={slowSeconds}
+      slowSeconds={settings.slowSeconds}
       registry={props.kernel.registry}
       parts={parts}
       helpButton={
         <HelpButton
           findText={props.findText}
           blockHelp={props.blockHelp}
+          showBlocks={() => {
+            settings.choosePhoneView('blocks');
+          }}
           appVersion={props.appVersion}
         />
       }
@@ -267,7 +275,10 @@ export function AppWindow(props: AppWindowProps): ReactNode {
     <div ref={rootRef} className="rbs-window" {...phoneAttributes(isPhone, phone)}>
       <SkipLinks findText={findText} hasStage={hasStage} />
       {props.notices}
-      {drawToolbar(props, parts, settings.slowSpeed)}
+      {drawToolbar(props, parts, {
+        slowSeconds: settings.slowSpeed,
+        choosePhoneView: phone.choose,
+      })}
       <WindowMiddle
         {...props}
         registry={kernel.registry}

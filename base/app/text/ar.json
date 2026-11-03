@@ -505,6 +505,7 @@
     "blockMenu": "قائمة الكتلة",
     "workspaceMenu": "قائمة مساحة العمل",
     "help": "مساعدة",
+    "example": { "title": "مثال: اسحبه إلى الخارج، أو انقر لإضافته", "add": "أضف مثال {block}" },
     "duplicate": "تكرار",
     "duplicateJustThis": "كرر هذه الكتلة وحدها",
     "copy": "نسخ",
