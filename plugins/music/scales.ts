@@ -4,6 +4,9 @@ import { LETTERS, NAME_STEPS, readPitchName } from './pitch-names';
 export type Key = { tonic: string; mode: string };
 
 export const SEMITONES_PER_OCTAVE = 12;
+export const FIFTH_SEMITONES = 7;
+// An octave up is twice the hertz.
+export const OCTAVE_RATIO = 2;
 
 // The keys people can pick, C♭ and the minor keys G♯, D♯ and A♯ too.
 export const KEY_NAMES = [

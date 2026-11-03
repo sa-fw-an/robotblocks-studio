@@ -1,4 +1,4 @@
-import { LETTERS, NAME_STEPS, readPitchName, SOLFEGE } from './pitch-names';
+import { LETTERS, MOST_ACCIDENTALS, NAME_STEPS, readPitchName, SOLFEGE } from './pitch-names';
 import type { PitchName } from './pitch-names';
 import { withinOctave } from './scales';
 import type { Key, Scale } from './scales';
@@ -59,7 +59,6 @@ export function spellingOf(key: Key, offsets: readonly number[]): Spelling {
 
 const NOTES_IN_LETTER_SCALE = 7;
 const HALF_OCTAVE = 6;
-const MOST_ACCIDENTALS = 2;
 
 /** The letter names of a seven-note scale, each letter once from the tonic's: F♯ major has E♯, D harmonic minor C♯. Undefined for other scales. */
 export function spellScale(key: Key, scale: Scale): PitchName[] | undefined {

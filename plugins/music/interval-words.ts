@@ -1,3 +1,4 @@
+import { NOTES_PER_OCTAVE } from './pitch-names';
 import { SEMITONES_PER_OCTAVE } from './scales';
 
 // Interval names by semitones, then by letter steps.
@@ -27,7 +28,6 @@ const NAMES_BY_SEMITONES: Record<number, Record<number, string>> = {
   21: { 5: 'Major thirteenth', 6: 'Diminished seventh, plus an octave' },
 };
 const LARGEST_NAMED = 21;
-const NOTES_PER_OCTAVE = 7;
 const COUNT_WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 
 function countWord(octaves: number): string {

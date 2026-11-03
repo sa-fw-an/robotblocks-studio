@@ -5,6 +5,7 @@ import type { Tuning } from './pitch-hertz';
 import {
   isSolfege,
   LETTERS,
+  MOST_ACCIDENTALS,
   NAME_STEPS,
   readPitchName,
   SOLFEGE,
@@ -13,8 +14,6 @@ import {
 import type { PitchValue } from './pitch-names';
 import { pitchAtPlace, placeOnScale } from './scale-places';
 import { intervalInScale, scaleStepsBetween, SEMITONES_PER_OCTAVE, stepAlongScale } from './scales';
-
-const MOST_ACCIDENTALS = 2;
 
 function styleOf(pitch: PitchValue): 'solfege' | 'letters' {
   const name = readPitchName(pitch.name);
