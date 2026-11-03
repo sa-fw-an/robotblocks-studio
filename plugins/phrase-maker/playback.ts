@@ -11,7 +11,7 @@ const SECONDS_PER_MINUTE = 60;
 const INSTRUMENT = 'sound.electronic-synth';
 const VOLUME = 50;
 const CHANNEL = 'phrase-maker';
-const MILLISECONDS = 1000;
+const MILLISECONDS_PER_SECOND = 1000;
 
 /** What the preview plays with: the sound service, and music's reader for the pitch rows' names. */
 export type Voice = { sound: SoundService; pitches: MusicPitchesService };
@@ -73,14 +73,14 @@ export function playGrid(
         showColumn(index);
         playColumn(voice, grid, column, bpm);
       },
-      (times[index] ?? 0) * MILLISECONDS,
+      (times[index] ?? 0) * MILLISECONDS_PER_SECOND,
     ),
   );
   const end = setTimeout(
     () => {
       showColumn(undefined);
     },
-    (times.at(-1) ?? 0) * MILLISECONDS,
+    (times.at(-1) ?? 0) * MILLISECONDS_PER_SECOND,
   );
   return {
     stop() {
