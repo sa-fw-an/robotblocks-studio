@@ -1,5 +1,5 @@
 // Scala .scl files, the common file for tunings. A file is only read as text; nothing in it ever runs.
-import { writeRatio } from './custom-ratios';
+import { ratioOfCents, writeRatio } from './custom-ratios';
 import type { ShownTemperament, TemperamentStep } from './temperament-steps';
 
 /** A temperament read from a .scl file: its description, its step ratios as the custom list writes them, 1/1 first, and its octave. */
@@ -8,7 +8,6 @@ export type ScalaTemperament = { description: string; ratios: string[]; octave: 
 /** Why a .scl file can't be read: the key of its words, and the line or counts the words name. */
 export type ScalaProblem = { problem: string; params?: Record<string, string> };
 
-const CENTS_PER_OCTAVE = 1200;
 // A file with more pitches than this is refused, so a broken file can't make a huge table.
 const MOST_PITCHES = 500;
 const CENTS_DECIMALS = 6;
@@ -23,7 +22,7 @@ function readPitch(line: string): { text: string; ratio: number } | undefined {
   const word = line.split(/\s+/, 1)[0] ?? '';
   if (word.includes('.')) {
     if (!/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(word)) return undefined;
-    const ratio = 2 ** (Number(word) / CENTS_PER_OCTAVE);
+    const ratio = ratioOfCents(Number(word));
     return { text: writeRatio(ratio), ratio };
   }
   const match = /^(\d+)(?:\/(\d+))?$/.exec(word);
