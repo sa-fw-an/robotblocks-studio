@@ -2,8 +2,10 @@ import type { EditStep, Project, ProgramApi } from '@rbs/plugin-api';
 import { applyStep, isEmptyStep, reverseStep } from './apply-step';
 import { describeStep } from './changed-message';
 import type { ChangeSource } from './changed-message';
+import { mergeProjectFile } from './merge-project';
 import { openProjectFile } from './open-project-file';
 import type { OpenProblem } from './open-report';
+import type { PasteSetup } from './paste-fragment';
 import { listProjectPlugins } from './plugin-list';
 import type { ProgramSetup } from './program-setup';
 import { findSlotValues } from './slot-values';
@@ -20,6 +22,8 @@ export type Program = ProgramApi & {
   canRedo(): boolean;
   // Reads project.json text, replaces the project and clears the undo history (05 §4.5, §6).
   open(fileText: string): OpenProblem[];
+  // Adds another project's blocks and files as one edit step, then sends `program.merged` with what the open check found (05 §11).
+  merge(fileText: string, place: PasteSetup): OpenProblem[];
   // Gives project.json text (05 §7).
   save(): string;
   // The title and the last-changed time are not edit steps, so they change no history (05 §4.2).
@@ -107,6 +111,13 @@ function open(state: ProgramState, fileText: string): OpenProblem[] {
   return opened.problems;
 }
 
+function merge(state: ProgramState, fileText: string, place: PasteSetup): OpenProblem[] {
+  const merged = mergeProjectFile(fileText, state.project, state.setup, place);
+  applyNewStep(state, merged.step);
+  state.setup.send('program.merged', { problems: merged.problems });
+  return merged.problems;
+}
+
 function changeSetup(state: ProgramState, newSetup: ProgramSetup): void {
   // The old set's plugins stay listed, so a plugin turned off keeps its version (05 §9.2).
   const plugins = listProjectPlugins(state.project, state.setup.plugins);
@@ -137,6 +148,7 @@ export function createProgram(setup: ProgramSetup, firstProject: Project): Progr
     canUndo: () => state.undoSteps.length > 0,
     canRedo: () => state.redoSteps.length > 0,
     open: (fileText) => open(state, fileText),
+    merge: (fileText, place) => merge(state, fileText, place),
     save: () => writeProjectFile(state.project, state.setup),
     setTitle: (title) => {
       state.project = { ...state.project, title };
