@@ -153,6 +153,7 @@ export function addPitch(player: Player, note: NoteBeingBuilt, pitch: PitchValue
     return;
   }
   note.firstPitch ??= changed;
+  note.firstWrittenPitch ??= pitch;
   if (thread.arpeggio.length === 0) {
     addChangedPitch(target, changed);
     return;
@@ -165,6 +166,7 @@ export function addPitch(player: Player, note: NoteBeingBuilt, pitch: PitchValue
       neighbours: [],
       arpeggio: [],
       firstPitch: null,
+      firstWrittenPitch: null,
       namedPitches: [],
     };
     note.arpeggio[index] = part;
@@ -186,6 +188,7 @@ export function addHertz(player: Player, note: NoteBeingBuilt, hz: number): void
   // Hertz keep their own octave, so a pitch people can't hear stays unheard (07 §8).
   const changed = movedPitch(thread, nearest, tuning);
   note.firstPitch ??= nearest;
+  note.firstWrittenPitch ??= nearest;
   const shift = isSamePitch(changed, nearest)
     ? 1
     : tunedHertz(changed, tuning) / tunedHertz(nearest, tuning);

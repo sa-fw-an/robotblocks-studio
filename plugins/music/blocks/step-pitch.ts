@@ -7,18 +7,14 @@ import type { PitchValue } from '../pitch-names';
 import { addToNote } from '../play-note';
 import { playerForBlock } from '../player';
 import { tuningForBlock } from '../pitch-for-blocks';
-import { invertPitch, stepPitch } from '../pitch-moves';
+import { stepPitch } from '../pitch-moves';
 
-// Outside a note it steps from sol 4; inside, from the last note played, mirrored back when an invert is around.
+// Outside a note it steps from sol 4; inside, from the last note as written. Steps move through the scale
+// as written, and the pitch Holders around (transpose, invert) move the result, as every pitch block's.
 function startingPitch(ctx: BlockCtx): PitchValue {
   const thread = ctx.memory(musicMemory);
-  if (thread.building === null || thread.lastPitch === null) return FIRST_PITCH;
-  const tuning = tuningForBlock(ctx);
-  let pitch = thread.lastPitch;
-  for (const change of thread.pitchChanges) {
-    if (change.kind === 'invert') pitch = invertPitch(pitch, change.inversion, tuning);
-  }
-  return pitch;
+  if (thread.building === null) return FIRST_PITCH;
+  return thread.lastWrittenPitch ?? FIRST_PITCH;
 }
 
 export default defineBlock({
@@ -29,7 +25,7 @@ export default defineBlock({
     steps: { type: 'number', default: 1, rules: { whole: true }, quickPicks: [-2, -1, 1, 2] },
   },
   belongsInside: ['music.note'],
-  // Steps along the key's scale from the last note's pitch: one step up from sol is la.
+  // Steps along the key's scale from the last note's written pitch: one step up from sol is la.
   *run(ctx, { steps }) {
     const player = playerForBlock(ctx);
     const pitch = stepPitch(startingPitch(ctx), steps, tuningForBlock(ctx));
