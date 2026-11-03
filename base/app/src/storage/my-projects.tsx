@@ -7,8 +7,9 @@ import { downloadFile, Icon } from '@rbs/plugin-api';
 import { EmptyState } from '../window/EmptyState';
 import { FileButton } from '../window/FileButton';
 import type { ChooseForSameProject } from './project-files';
-import { OpenChoiceQuestion, openAsChosen, useOpenChoice } from './open-choice';
+import { OpenChoiceQuestion, openAsChosen, openProjectFile, useOpenChoice } from './open-choice';
 import type { OpenChoice } from './open-choice';
+import { PROJECT_FILE_TYPES } from './pick-file';
 import { ProjectRow } from './project-row';
 import type { ProjectStorage } from './project-storage';
 import type { ProjectSummary } from './project-store';
@@ -105,17 +106,6 @@ async function openStored({ props, askHowToOpen }: Asking, project: ProjectSumma
   return openAsChosen(choice, ways, props.mergeSpot);
 }
 
-async function openFile({ props, askHowToOpen }: Asking, file: File, choose: ChooseForSameProject) {
-  const { storage } = props;
-  const choice = await askHowToOpen(file.name);
-  const bytes = await readBytes(file);
-  const ways = {
-    replace: () => storage.openFromFile(bytes, choose),
-    merge: (at: Position) => storage.mergeFromFile(bytes, at),
-  };
-  return openAsChosen(choice, ways, props.mergeSpot);
-}
-
 // A new project counts as opened too, so whoever showed My Projects can close it. Cancel opens nothing.
 function openingActions(asking: Asking, attempt: Attempt) {
   const { storage, onOpened } = asking.props;
@@ -127,7 +117,13 @@ function openingActions(asking: Asking, attempt: Attempt) {
   return {
     openRow: (project: ProjectSummary) => openAndReport(() => openStored(asking, project)),
     openFile: (file: File, choose: ChooseForSameProject) =>
-      openAndReport(() => openFile(asking, file, choose)),
+      openAndReport(() =>
+        openProjectFile(
+          { storage, askHowToOpen: asking.askHowToOpen, mergeSpot: asking.props.mergeSpot },
+          file,
+          choose,
+        ),
+      ),
     startNewProject: () =>
       attempt(async () => {
         await storage.newProject();
@@ -153,7 +149,7 @@ export function MyProjects(props: MyProjectsProps) {
         <FileButton
           label={findText('storage.openFile')}
           icon="upload"
-          accept=".rbs,.json"
+          accept={PROJECT_FILE_TYPES}
           onFile={(file) => void openFile(file, choose)}
         />
       </div>

@@ -4,6 +4,7 @@ import type { Kernel } from '@rbs/kernel';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
+import type { FileActions } from '../storage/index';
 import { fillWords } from './language-files';
 import type { RunEngine, RunSource } from './run-source';
 import { togglePaletteBar } from './palette-bar-shown';
@@ -22,6 +23,7 @@ export type WindowKeyParts = {
   // Keys nothing else used go to plugins as base messages, like a sensors plugin's key blocks (11 §6.3).
   messages: Pick<Kernel['messages'], 'send'>;
   userSettings: Pick<UserSettings, 'read' | 'change'>;
+  files: Pick<FileActions, 'save' | 'open'>;
 };
 
 // Arriving in the workspace says how many blocks it holds, like "Workspace, 12 blocks" (09 §13.1).
@@ -34,11 +36,23 @@ function announceSpace(workspace: HTMLElement | undefined, parts: WindowKeyParts
   parts.announcer.announce(fillWords(words, { space, count }));
 }
 
+function playOrStop(parts: WindowKeyParts): void {
+  if (parts.run.read().status === 'stopped') void parts.run.play();
+  else parts.engine.stop();
+}
+
+function isFileAction(action: WindowKeyAction): action is 'save' | 'open' {
+  return action === 'save' || action === 'open';
+}
+
 function doAction(action: WindowKeyAction, parts: WindowKeyParts, root: HTMLElement): void {
+  if (isFileAction(action)) {
+    parts.files[action]();
+    return;
+  }
   switch (action) {
     case 'playOrStop':
-      if (parts.run.read().status === 'stopped') void parts.run.play();
-      else parts.engine.stop();
+      playOrStop(parts);
       return;
     case 'play':
       void parts.run.play();
@@ -72,9 +86,9 @@ function tellPlugins(event: KeyboardEvent, parts: WindowKeyParts, name: string):
 
 /** Listens on the whole page, so Stop and Undo work from anywhere, even with nothing focused (09 §5, §7.1). */
 export function useWindowKeys(rootRef: RefObject<HTMLElement | null>, parts: WindowKeyParts): void {
-  const { run, engine, project, announcer, findText, messages, userSettings } = parts;
+  const { run, engine, project, announcer, findText, messages, userSettings, files } = parts;
   useEffect(() => {
-    const keyParts = { run, engine, project, announcer, findText, messages, userSettings };
+    const keyParts = { run, engine, project, announcer, findText, messages, userSettings, files };
     function hearKey(event: KeyboardEvent): void {
       const root = rootRef.current;
       if (root === null) return;
@@ -101,5 +115,5 @@ export function useWindowKeys(rootRef: RefObject<HTMLElement | null>, parts: Win
       document.removeEventListener('keydown', hearKey);
       document.removeEventListener('keyup', hearKeyUp);
     };
-  }, [rootRef, run, engine, project, announcer, findText, messages, userSettings]);
+  }, [rootRef, run, engine, project, announcer, findText, messages, userSettings, files]);
 }

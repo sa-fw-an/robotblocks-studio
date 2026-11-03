@@ -345,6 +345,14 @@
           "keys": "Ctrl/Cmd+Mayús+Z, Ctrl+Y",
           "action": "Rehacer"
         },
+        "save": {
+          "keys": "Ctrl/Cmd+S",
+          "action": "Guardar en un archivo"
+        },
+        "open": {
+          "keys": "Ctrl/Cmd+O",
+          "action": "Abrir un archivo"
+        },
         "spaces": {
           "keys": "F6, Mayús+F6",
           "action": "Ir a la parte siguiente o anterior de la ventana"
@@ -450,6 +458,10 @@
     "sameProject": "Este proyecto ya está en Mis proyectos:",
     "replace": "Reemplazarlo",
     "keepBoth": "Guardar los dos",
+    "ok": "Aceptar",
+    "openFailed": "No se pudo abrir el archivo",
+    "saveFailed": "No se pudo guardar el archivo",
+    "saveFailedWords": "Tu proyecto sigue aquí. Inténtalo de nuevo o guárdalo en otro lugar.",
     "openChoice": {
       "title": "¿Reemplazar o combinar?",
       "words": "Reemplazar abre {title} en lugar de este proyecto. Combinar añade sus bloques a este proyecto; los ajustes de este proyecto se quedan.",
