@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, expect, test } from 'vitest';
 import type { PlainValue, WheelProps } from '@rbs/plugin-api';
 import { colorToCss } from '../color-model';
 import { ColorPicker } from '../color-picker';
+import { NAMED_COLORS } from '../named-colors';
 import { startStageWorld } from './stage-world';
 
 afterEach(cleanup);
@@ -44,6 +45,7 @@ function FakeWheel({ picker, rings, startText, onPick, read }: WheelProps) {
 async function showPicker(value: PlainValue) {
   const { api } = await startStageWorld();
   const previews: PlainValue[] = [];
+  const commits: PlainValue[] = [];
   render(
     <ColorPicker
       value={value}
@@ -56,11 +58,13 @@ async function showPicker(value: PlainValue) {
       preview={(previewed) => {
         previews.push(previewed);
       }}
-      commit={() => undefined}
+      commit={(committed) => {
+        commits.push(committed);
+      }}
       cancel={() => undefined}
     />,
   );
-  return previews;
+  return { previews, commits };
 }
 
 function swatchColor(): string {
@@ -87,7 +91,7 @@ test('the rings show the hue, shade and grey of the slot’s colour as picked', 
 });
 
 test('picking a shade previews the colour with only its shade changed', async () => {
-  const previews = await showPicker(70);
+  const { previews } = await showPicker(70);
 
   fireEvent.click(screen.getByLabelText('stage.picker.shade 25'));
 
@@ -95,7 +99,7 @@ test('picking a shade previews the colour with only its shade changed', async ()
 });
 
 test('picks add up: a hue, then a grey, keeps both', async () => {
-  const previews = await showPicker(70);
+  const { previews } = await showPicker(70);
 
   fireEvent.click(screen.getByLabelText('stage.picker.hue stage.picker.colors.red'));
   fireEvent.click(screen.getByLabelText('stage.picker.grey 0'));
@@ -114,9 +118,37 @@ test('the swatch shows each previewed colour, picked or typed', async () => {
 });
 
 test('typed text that is not a colour is not previewed', async () => {
-  const previews = await showPicker(70);
+  const { previews } = await showPicker(70);
 
   fireEvent.change(screen.getByRole('textbox'), { target: { value: 'blue-ish' } });
 
   expect(previews).toEqual([]);
+});
+
+test('the named colours each have a button, named by its colour', async () => {
+  await showPicker(70);
+
+  const names = within(screen.getByRole('group', { name: 'stage.picker.namedColors' }))
+    .getAllByRole('button')
+    .map((button) => button.getAttribute('aria-label'));
+  expect(names).toEqual(
+    Object.keys(NAMED_COLORS).map((name) => `stage.settings.background.${name}`),
+  );
+});
+
+test('picking a named colour sets the slot to it in one commit', async () => {
+  const { previews, commits } = await showPicker(70);
+
+  fireEvent.click(screen.getByLabelText('stage.settings.background.red'));
+
+  expect(commits).toEqual([NAMED_COLORS.red]);
+  expect(previews).toEqual([]);
+});
+
+test('each named colour button shows its own colour', async () => {
+  await showPicker(70);
+
+  const black = screen.getByLabelText('stage.settings.background.black');
+
+  expect(black.style.background).toBe(colorToCss(NAMED_COLORS.black));
 });

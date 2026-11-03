@@ -26,7 +26,7 @@ is bright at shade 50, and grey 100 is the most colour the screen can show. A co
 - text like `70, 50, 100` as hue, shade and grey;
 - text like `#ff0000` as the nearest hue, shade and grey, in whole numbers.
 
-The colour picker has rings for hue, shade and grey, a box for any colour, and a swatch.
+The colour picker has rings for hue, shade and grey, a box for any colour, a swatch, and a button for each named colour (white, grey, black and the six hues). A named colour sets the slot at once.
 
 ## Animated GIFs
 

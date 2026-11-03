@@ -31,7 +31,29 @@ function withPicked(color: StageColor, ring: number, key: string): StageColor {
   return { ...color, [part]: Number(key) };
 }
 
-/** The `stage.color` picker: rings for hue, shade and grey, a box for any colour, and a swatch of it. */
+// A button per named colour; picking one sets the slot at once, as a name list's choice does.
+function NamedColorPicks({ picker }: { picker: PickerProps }) {
+  const find = (key: string) => picker.api.text.find(key);
+  return (
+    <div role="group" aria-label={find('picker.namedColors')} className="rbs-picker-row">
+      {Object.entries(NAMED_COLORS).map(([name, color]) => (
+        <button
+          key={name}
+          type="button"
+          // The background setting already names every named colour, in every language.
+          aria-label={find(`settings.background.${name}`)}
+          className="rbs-picker-button"
+          style={{ background: colorToCss(color) }}
+          onClick={() => {
+            picker.commit(color);
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** The `stage.color` picker: rings for hue, shade and grey, a box for any colour, a swatch of it, and named colours. */
 export function ColorPicker(props: PickerProps): ReactNode {
   const { Wheel } = props.parts;
   const find = (key: string) => props.api.text.find(key);
@@ -65,6 +87,7 @@ export function ColorPicker(props: PickerProps): ReactNode {
         onPick={(ring, key) => colorToText(withPicked(color, ring, key))}
         read={colorFromText}
       />
+      <NamedColorPicks picker={props} />
     </div>
   );
 }
