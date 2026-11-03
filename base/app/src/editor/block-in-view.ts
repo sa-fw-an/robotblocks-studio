@@ -22,6 +22,10 @@ function heightOf(area: Area): number {
   return area.bottom - area.top;
 }
 
+function sizeOf(area: Area): number {
+  return widthOf(area) * heightOf(area);
+}
+
 // The page elements drawn over the blocks, like the stage card and the corner buttons, that show now (08 §12).
 function listCovers(workspace: HTMLElement, page: DOMRect): Area[] {
   const isMirrored = isRightToLeft(workspace);
@@ -57,16 +61,11 @@ function findClearArea(whole: Area, covers: readonly Area[]): Area {
   for (const cover of covers) {
     areas = areas.flatMap((area) => (overlaps(area, cover) ? stripsAround(area, cover) : [area]));
   }
-  let biggest: Area | undefined;
+  let biggest = areas[0] ?? whole;
   for (const area of areas) {
-    if (
-      biggest === undefined ||
-      widthOf(area) * heightOf(area) > widthOf(biggest) * heightOf(biggest)
-    ) {
-      biggest = area;
-    }
+    if (sizeOf(area) > sizeOf(biggest)) biggest = area;
   }
-  return biggest ?? whole;
+  return biggest;
 }
 
 // The block's box in the world, or undefined when it is not laid out (it was deleted, or a collapsed block hides it).
