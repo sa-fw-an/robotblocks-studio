@@ -1,6 +1,6 @@
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
 import type { NewBlock, ToolsService } from '../tools/services';
-import { readSetMeter } from './meter-model';
+import { beatValueSlot, readSetMeter } from './meter-model';
 import type { ToolMeter } from './meter-model';
 
 /** The meter of the first `set-meter` block inside the tool block, else 4/4 (04 §11.4). */
@@ -14,7 +14,7 @@ export function readSetupMeter(api: PluginApi, toolBlock: BlockId | undefined): 
 export function meterBlocks(meter: ToolMeter): NewBlock[] {
   const setMeter = {
     name: 'music.set-meter',
-    slots: { beats: meter.beats, value: `1/${meter.beatNote}` },
+    slots: { beats: meter.beats, value: beatValueSlot(meter.beatValue) },
   };
   const strongBeats = meter.strongBeats.map((beat) => ({
     name: 'music.on-strong-beat',
