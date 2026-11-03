@@ -46,6 +46,12 @@ async function readAll(database: IDBDatabase, store: StoreName): Promise<[string
   return keys.map((key, index) => [String(key), values[index]]);
 }
 
+async function readKeys(database: IDBDatabase, store: StoreName): Promise<string[]> {
+  const keys = await finished(database.transaction(store).objectStore(store).getAllKeys());
+  if (!Array.isArray(keys)) throw new Error('Storage gave back no list');
+  return keys.map(String);
+}
+
 // IndexedDB refuses a transaction on no stores, so writing nothing does nothing.
 function write(database: IDBDatabase, writes: readonly Write[]): Promise<void> {
   if (writes.length === 0) return Promise.resolve();
@@ -88,6 +94,7 @@ export async function openBrowserDatabase(name: string): Promise<Database> {
   return {
     read: (store, key) => finished(database.transaction(store).objectStore(store).get(key)),
     readAll: (store) => readAll(database, store),
+    readKeys: (store) => readKeys(database, store),
     write: (writes) => write(database, writes),
   };
 }

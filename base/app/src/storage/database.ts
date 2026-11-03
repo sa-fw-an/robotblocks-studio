@@ -21,6 +21,8 @@ export type Write =
 export type Database = {
   read(store: StoreName, key: string): Promise<unknown>;
   readAll(store: StoreName): Promise<[string, unknown][]>;
+  // Just the keys, so listing the stored files doesn't read every file's bytes.
+  readKeys(store: StoreName): Promise<string[]>;
   // All writes in one transaction, so a crash leaves either the old copy or the new one, never half (10 §7.2).
   write(writes: readonly Write[]): Promise<void>;
 };
