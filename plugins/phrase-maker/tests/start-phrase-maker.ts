@@ -7,7 +7,7 @@ import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
 import { makeProject } from './projects';
-import { PITCHES } from './pitches-stand-in';
+import { F_MAJOR_KEY, PITCHES } from './pitches-stand-in';
 
 /** Everything the plugin asked of its stand-ins, so tests can check it. */
 type Asked = {
@@ -56,12 +56,13 @@ function makeFakeSound(record: Asked, hasDrums: boolean): SoundService {
   };
 }
 
-// Music's stand-in gives the project tempo, which the preview plays at, and its pitch reader.
+// Music's stand-in gives the project tempo, which the preview plays at, its pitch reader and its key speller.
 function musicAt(bpm: number): CatalogEntry {
   return standIn('music', {
     start: (api) => {
       api.services.provide('music.tempo', { projectTempo: () => bpm });
       api.services.provide('music.pitches', PITCHES);
+      api.services.provide('music.key', F_MAJOR_KEY);
     },
   });
 }

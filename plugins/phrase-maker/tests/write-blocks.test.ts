@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import type { Grid } from '../grid';
-import { makeSaveStep, placeBeside } from '../write-blocks';
+import { makeSaveStep, placeBeside, spellPitchRows } from '../write-blocks';
+import { F_MAJOR_KEY, movableDoSemitones, PITCHES } from './pitches-stand-in';
 import { makeProject, makeToolProject } from './projects';
 
 // A melody, a chord with a drum, a silent column, and a note of a triplet.
@@ -86,4 +87,26 @@ test('a drawing row saves as its turtle block, with its numbers in the slots', (
     id: 'pm3',
     block: { name: 'turtle.set-xy', slots: { x: 10, y: -20 } },
   });
+});
+
+test('in F major a black-key row is saved as B flat, not A sharp or la sharp', () => {
+  const grid: Grid = {
+    rows: [{ kind: 'pitch', pitch: { name: 'la#', octave: 4 } }],
+    columns: [],
+    hasLyrics: false,
+  };
+
+  expect(spellPitchRows(grid, PITCHES, F_MAJOR_KEY).rows).toEqual([
+    { kind: 'pitch', pitch: { name: 'Bb', octave: 4 } },
+  ]);
+});
+
+test('with movable do on, each saved pitch row plays the pitch the tool previewed', () => {
+  const spelled = spellPitchRows(GRID, PITCHES, F_MAJOR_KEY);
+
+  const played = spelled.rows.flatMap((row) =>
+    row.kind === 'pitch' ? [movableDoSemitones(row.pitch)] : [],
+  );
+  // The tool previews sol 4 and mi 4 as fixed do: G4 and E4, 55 and 52 semitones above C0.
+  expect(played).toEqual([55, 52]);
 });

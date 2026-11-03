@@ -166,7 +166,8 @@ test("changing a row's pitch and octave renames the row, keeps its marks and sav
   const pitches = record.applied[0]?.changes.flatMap((change) =>
     change.kind === 'addBlock' && change.block.name === 'music.pitch' ? [change.block.slots] : [],
   );
-  expect(pitches).toEqual([{ pitch: { name: 'fa#', octave: 5 } }]);
+  // Saved in letters spelled for the stand-in's key, F major, which spells this black key G♭.
+  expect(pitches).toEqual([{ pitch: { name: 'Gb', octave: 5 } }]);
 });
 
 test('a drum row picks another drum, and a hertz row takes a typed number', async () => {
