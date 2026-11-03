@@ -1,11 +1,11 @@
 import { pitchFromSemitone } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
-import { LETTERS, pitchNameToText, readPitchName } from './pitch-names';
+import { LETTERS, NOTES_PER_OCTAVE, pitchNameToText, readPitchName } from './pitch-names';
 import { stepsAboveTonic, withinOctave } from './scales';
+import { STAFF_STEP_HEIGHT } from './staff-grid';
 
-// The staff: each line or space is 12.5 stage units, an octave 87.5, with C4 at 0.
-const STAFF_STEP_HEIGHT = 12.5;
-const STAFF_OCTAVE_HEIGHT = 87.5;
+// The staff has C4 at 0.
+const STAFF_OCTAVE_HEIGHT = NOTES_PER_OCTAVE * STAFF_STEP_HEIGHT;
 const STAFF_OCTAVE = 4;
 // The 12 pitch classes spread over the 0–100 colours, and the octaves over its shades.
 const COLOR_PER_SEMITONE = 8.33;
