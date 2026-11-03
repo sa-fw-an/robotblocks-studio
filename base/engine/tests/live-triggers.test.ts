@@ -45,10 +45,10 @@ test('an outside trigger with a home runs its stack as that home', async () => {
   );
   const { engine, clock, messages } = makeLiveEngine(makeRunParts(project));
   await engine.play(1);
-  engine.trigger('test.keyPressed', null, { home: 'turtle1' });
+  engine.trigger('test.keyPressed', null, { home: 'home1' });
   clock.advance(1);
 
-  expect(saidWords(messages)).toEqual(['turtle1']);
+  expect(saidWords(messages)).toEqual(['home1']);
 });
 
 test('triggers do nothing before Play', () => {
