@@ -13,6 +13,8 @@ import type { FakeWorld } from './fake-world';
 
 const SOL_4 = { name: 'sol', octave: 4 };
 const LA_4 = { name: 'la', octave: 4 };
+const MI_4 = { name: 'mi', octave: 4 };
+const DO_4 = { name: 'do', octave: 4 };
 // At the default 90 beats per minute: a whole note is 8/3 s, so 3/8 of one is 1 s and 7/16 is 7/6 s.
 const QUARTER_SECONDS = 2 / 3;
 const HALF_SECONDS = 4 / 3;
@@ -135,6 +137,44 @@ test("known limit: blocks inside a tie run at the tie's start, and only its note
 
   expect(timesSeen).toEqual([0]);
   expect(world.sound.notes.map((booking) => booking.at)).toEqual([0, QUARTER_SECONDS]);
+});
+
+test('a tie holds the pitch two chords share and strikes the others', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([note, { value: '1/4' }], [note, { value: '1/4' }]),
+      mouthOf([pitch, { pitch: SOL_4 }], [pitch, { pitch: MI_4 }]),
+      mouthOf([pitch, { pitch: SOL_4 }], [pitch, { pitch: DO_4 }]),
+    ],
+  });
+
+  runBlock(tie, world);
+
+  expect(world.sound.notes.map(({ at, length }) => [at, length])).toEqual([
+    [0, HALF_SECONDS],
+    [0, QUARTER_SECONDS],
+    [QUARTER_SECONDS, QUARTER_SECONDS],
+  ]);
+  expect(notesPlayed(world)).toMatchObject([
+    { pitches: ['sol 4', 'mi 4'], noteValue: '1/4' },
+    { pitches: ['sol 4', 'do 4'], noteValue: '1/4' },
+  ]);
+});
+
+test('a pitch three chords share in a tie is struck once and sounds until the last chord ends', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([note, { value: '1/4' }], [note, { value: '1/4' }], [note, { value: '1/4' }]),
+      mouthOf([pitch, { pitch: SOL_4 }], [pitch, { pitch: MI_4 }]),
+      mouthOf([pitch, { pitch: SOL_4 }], [pitch, { pitch: DO_4 }]),
+      mouthOf([pitch, { pitch: SOL_4 }], [pitch, { pitch: LA_4 }]),
+    ],
+  });
+
+  runBlock(tie, world);
+
+  expect(world.sound.notes).toHaveLength(4);
+  expect(world.sound.notes[0]).toMatchObject({ at: 0, length: 3 * QUARTER_SECONDS });
 });
 
 test('a tie inside a tie joins all the notes as one tie', () => {

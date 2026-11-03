@@ -64,6 +64,8 @@ export type PlannedNote = {
   effects: SoundEffect[];
   glide: PlannedGlide | null;
   neighbour: PlannedNeighbour | null;
+  // Inside a tie, the hertz of the pitches still sounding from the note before, which are not struck again.
+  heldPitches: number[];
   start: number;
   end: number;
   soundLength: number;
@@ -154,7 +156,7 @@ export type MusicThreadMemory = {
   instrumentsInUse: string[];
   // From `set-pan`: -100 is all the way left, 0 the middle, 100 all the way right.
   pan: number;
-  // Notes inside a `tie` wait here, so notes of the same pitch can join before they are booked.
+  // Notes inside a `tie` wait here, so pitches the notes share can be held before they are booked.
   tied: PlannedNote[] | null;
   beatHooks: BeatHook[];
   // From the rhythm, ornament and tone Holders. Each is only for the blocks inside its Holder.
