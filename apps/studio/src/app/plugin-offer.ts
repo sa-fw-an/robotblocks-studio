@@ -1,7 +1,7 @@
 import type { Kernel } from '@rbs/kernel';
 import type { Project } from '@rbs/plugin-api';
 
-/** The plugins the project just opened uses, until the user answers the offer to turn the off ones on (03 §11.4). */
+/** The plugins the project just opened or merged into uses, until the user answers the offer to turn the off ones on (03 §11.4). */
 export type PluginOffer = {
   read: () => readonly string[];
   subscribe: (listener: () => void) => () => void;
@@ -26,9 +26,11 @@ export function makePluginOffer(
     used = plugins;
     for (const listener of listeners) listener();
   }
-  messages.on('program.opened', () => {
-    show(listPluginsUsedBy(readProject()));
-  });
+  for (const name of ['program.opened', 'program.merged']) {
+    messages.on(name, () => {
+      show(listPluginsUsedBy(readProject()));
+    });
+  }
   return {
     read: () => used,
     subscribe(listener) {
