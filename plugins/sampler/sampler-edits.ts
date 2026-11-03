@@ -10,8 +10,6 @@ import type {
 import sampleInstrumentBlock from './blocks/sample-instrument';
 import { listInside } from './read-samples';
 
-// Every tool action is one edit step, so one undo takes it back (05 §4.3).
-
 const NEW_STACK_PLACE = { x: 40, y: 40 };
 
 // Ids only need to be unique inside the project (05 §3.1).
@@ -30,6 +28,7 @@ function newSampleBlock(): ProjectBlock {
   return { name: 'sampler.sample-instrument', slots: Object.fromEntries(slots) };
 }
 
+// Every tool action is one edit step, so one undo takes it back (05 §4.3).
 function makeStep(label: string, changes: Change[], focus: BlockId[]): EditStep {
   return { label: `sampler.edits.${label}`, source: 'tool', changes, focus };
 }
