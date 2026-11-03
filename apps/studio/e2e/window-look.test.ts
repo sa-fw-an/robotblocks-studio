@@ -44,7 +44,8 @@ test('a file box in a dialog has a button like the dialog’s other buttons', as
   await chooseProjectAction(page, 'My projects…');
   const myProjects = page.getByRole('dialog', { name: 'My projects' });
   const newProject = myProjects.getByRole('button', { name: 'New project' });
-  const openFile = myProjects.locator('label', { hasText: 'Open a file…' });
+  // Chrome opens project files with its own picker and a plain button, so the backup's file box is read.
+  const openFile = myProjects.locator('label', { hasText: 'Import backup…' });
 
   const buttonLook = await newProject.evaluate((button) => {
     const style = getComputedStyle(button);

@@ -4,6 +4,7 @@ export { storageName } from './database';
 export type { Database, StoreName, Write } from './database';
 export { downloadProject } from './download-file';
 export { useFileActions } from './file-actions';
+export { findFilePickers } from './file-pickers';
 export type { FileActions } from './file-actions';
 export { MyProjects } from './my-projects';
 export type { MyProjectsProps } from './my-projects';

@@ -1,6 +1,6 @@
-/** The stores in the browser database (10 §7.1). `appState` holds what the app keeps for itself, like the last opened project. */
+/** The stores in the browser database (10 §7.1). `appState` keeps the last opened project; `fileHandles` each project's device file. */
 export type StoreName =
-  'projectList' | 'projects' | 'blobs' | 'settings' | 'viewState' | 'appState';
+  'projectList' | 'projects' | 'blobs' | 'settings' | 'viewState' | 'appState' | 'fileHandles';
 
 export const STORE_NAMES: readonly StoreName[] = [
   'projectList',
@@ -9,6 +9,7 @@ export const STORE_NAMES: readonly StoreName[] = [
   'settings',
   'viewState',
   'appState',
+  'fileHandles',
 ];
 
 /** One write in a batch: put a value under a key, or take the key away. */

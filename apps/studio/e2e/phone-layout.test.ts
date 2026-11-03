@@ -111,7 +111,8 @@ async function checkEveryView(page: Page): Promise<void> {
 async function expectMyProjectsStyled(myProjects: Locator): Promise<void> {
   await expect(myProjects.getByRole('heading')).toHaveCount(1);
   for (const picker of ['Open a file…', 'Import backup…']) {
-    const button = myProjects.locator('label', { hasText: picker });
+    // Chrome opens project files with its own picker, from a plain button (10 §8).
+    const button = myProjects.locator('label, button', { hasText: picker });
     await expect(button).toHaveCSS('border-radius', '8px');
     expect((await roundedBox(button)).height).toBeGreaterThanOrEqual(44);
   }
