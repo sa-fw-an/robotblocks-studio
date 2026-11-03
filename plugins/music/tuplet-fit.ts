@@ -24,13 +24,13 @@ function fitNote(
   note: PlannedNote,
   place: { before: Fraction; after: Fraction },
   stretch: TempoStretch,
-) {
+): PlannedNote {
   const thread = player.ctx.memory(musicMemory);
   const start = secondsAt(stretch, place.before);
   const end = secondsAt(stretch, place.after);
   const scale = note.end === note.start ? 1 : (end - start) / (note.end - note.start);
   const meter = meterOf(player.settings, thread);
-  const fitted: PlannedNote = {
+  return {
     ...note,
     start,
     end,
@@ -43,7 +43,6 @@ function fitNote(
         : { ...note.neighbour, seconds: note.neighbour.seconds * scale },
     helperStarts: findHelperStarts(player.ctx, thread, { stretch, ...place, meter }),
   };
-  return fitted;
 }
 
 /** Fits the notes a `tuplet` collected into `total` whole notes from `startPlace`, each keeping its share. */

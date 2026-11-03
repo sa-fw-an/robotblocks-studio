@@ -3,7 +3,7 @@ const LOWEST_TEMPO = 30;
 const HIGHEST_TEMPO = 1000;
 // The faster and slower buttons change the tempo by a tenth.
 const STEP_PART = 0.1;
-// Taps further apart than this start a new count, and only the last few taps count (tempo.js tapTempo).
+// Taps further apart than this start a new count, and only the last few taps count.
 const TAP_RESET_MILLISECONDS = 2000;
 const TAPS_KEPT = 5;
 const MILLISECONDS_PER_MINUTE = 60_000;

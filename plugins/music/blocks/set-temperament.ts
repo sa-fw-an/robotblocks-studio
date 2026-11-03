@@ -1,8 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 import musicMemory from '../memory';
-import { pitchFromSemitone } from '../pitch-hertz';
-import { semitoneOfSlot, tuningForBlock } from '../pitch-for-blocks';
-import { readPitch } from '../pitch-value';
+import { pitchOfSlot, tuningForBlock } from '../pitch-for-blocks';
 import { settingsOf } from '../player';
 import { readCustomTemperament } from '../settings';
 import { ratiosOf, TEMPERAMENT_NAMES } from '../temperaments';
@@ -20,12 +18,7 @@ export default defineBlock({
     if (ratiosOf(temperament, readCustomTemperament(settingsOf(ctx))) === undefined) {
       return ctx.fail('notTemperament', { value: temperament });
     }
-    const tuning = tuningForBlock(ctx);
-    const read = readPitch(base);
-    const basePitch =
-      read === undefined || typeof read === 'number'
-        ? pitchFromSemitone(semitoneOfSlot(ctx, base, tuning), 'letters', tuning)
-        : read;
+    const basePitch = pitchOfSlot(ctx, base, tuningForBlock(ctx));
     ctx.memory(musicMemory).temperament = { name: temperament, base: basePitch };
   },
 });

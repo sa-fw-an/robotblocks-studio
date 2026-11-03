@@ -39,7 +39,8 @@ export function playAllSteps(
       return;
     }
     playHertz(api, steps.baseHz * ratio);
-    hear(steps.ratios.indexOf(ratio));
+    // The octave counts as the step above the last: -1 would say Play all has stopped.
+    hear(ratio === steps.octaveRatio ? steps.ratios.length : steps.ratios.indexOf(ratio));
     next += 1;
   };
   const timer = setInterval(playNext, NOTE_SECONDS * MILLISECONDS_PER_SECOND);

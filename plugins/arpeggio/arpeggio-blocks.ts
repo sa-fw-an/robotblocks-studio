@@ -1,13 +1,9 @@
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
-import type { MusicPitchesService, MusicTempoService } from '../music/services';
+import type { MusicPitchesService } from '../music/services';
 import type { NewBlock, ToolsService } from '../tools/services';
 import type { SetupNote } from './arpeggio-setup';
 import { readColumnCount, readSetupNotes } from './arpeggio-setup';
 import type { Marks } from './marks';
-
-const SECONDS_PER_MINUTE = 60;
-// The tempo counts quarter notes a minute (07 §7).
-const BEATS_PER_WHOLE_NOTE = 4;
 
 /** The notes in the tool block's mouth and how many steps its grid has; the defaults when Settings › Tools… opened it. */
 export function readArpeggioSetup(api: PluginApi, toolBlock: BlockId | undefined) {
@@ -18,12 +14,6 @@ export function readArpeggioSetup(api: PluginApi, toolBlock: BlockId | undefined
     notes: readSetupNotes(setup, pitches),
     columnCount: readColumnCount(project, toolBlock),
   };
-}
-
-/** How many seconds this many whole notes last at the project's tempo, for previews. */
-export function secondsOf(api: PluginApi, wholeNotes: number): number {
-  const tempo = api.services.get<MusicTempoService>('music.tempo').projectTempo();
-  return (wholeNotes * BEATS_PER_WHOLE_NOTE * SECONDS_PER_MINUTE) / tempo;
 }
 
 // A marked step is the note moved up by the music plugin's own `transpose`, which spells it to suit the key.

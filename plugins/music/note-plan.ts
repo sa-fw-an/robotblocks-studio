@@ -160,14 +160,18 @@ export function planNote(player: Player, built: NoteBeingBuilt): PlannedNote {
 }
 
 /** Works out a note that lasts a number of seconds (`note-seconds`). Like a wait in seconds, it leaves the place in the music where it was. */
-export function planSecondsNote(player: Player, built: NoteBeingBuilt, seconds: number) {
+export function planSecondsNote(
+  player: Player,
+  built: NoteBeingBuilt,
+  seconds: number,
+): PlannedNote {
   const thread = player.ctx.memory(musicMemory);
   const start = nextStartTime(player, thread);
   const bpm = tempoAt(player.ctx, player.settings, thread, start);
   const place = thread.wholeNotesPlayed;
   const stretch = { seconds: start, wholeNotes: place, bpm };
   const meter = meterOf(player.settings, thread);
-  const note: PlannedNote = {
+  return {
     ...soundsOf(player, thread, built, bpm),
     neighbour: null,
     heldPitches: [],
@@ -185,5 +189,4 @@ export function planSecondsNote(player: Player, built: NoteBeingBuilt, seconds: 
     }),
     notation: notationOf(thread),
   };
-  return note;
 }

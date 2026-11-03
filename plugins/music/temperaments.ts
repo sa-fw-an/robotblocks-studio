@@ -1,10 +1,8 @@
 import { fractionToNumber, readFraction } from '@rbs/plugin-api';
 import { INTERVAL_TEMPERAMENTS } from './interval-temperaments';
 import type { Temperament } from './pitch-hertz';
-import { SEMITONES_PER_OCTAVE, withinOctave } from './scales';
+import { FIFTH_SEMITONES, OCTAVE_RATIO, SEMITONES_PER_OCTAVE, withinOctave } from './scales';
 
-const OCTAVE_RATIO = 2;
-const FIFTH_SEMITONES = 7;
 const CUSTOM_TEMPERAMENT = 'custom';
 
 function equalRatios(stepsPerOctave: number): number[] {

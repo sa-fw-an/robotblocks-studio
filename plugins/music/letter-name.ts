@@ -1,6 +1,12 @@
 import { pitchFromSemitone, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
-import { LETTERS, pitchNameToText, readPitchName, SOLFEGE, writePitchName } from './pitch-names';
+import {
+  letterIndexOf,
+  LETTERS,
+  pitchNameToText,
+  readPitchName,
+  writePitchName,
+} from './pitch-names';
 import type { PitchValue } from './pitch-names';
 
 /** A named pitch's letter name, keeping its own spelling, like G♭ for sol♭. Movable solfège is spelled by the key. */
@@ -10,8 +16,7 @@ export function letterNameOf(pitch: PitchValue, tuning: Tuning): string {
     const letter = pitchFromSemitone(semitoneOf(pitch, tuning) ?? 0, 'letters', tuning);
     return pitchNameToText(letter.name);
   }
-  const solfegeIndex = SOLFEGE.indexOf(name.base);
-  const base = solfegeIndex === -1 ? name.base : (LETTERS[solfegeIndex] ?? name.base);
+  const base = LETTERS[letterIndexOf(name.base)] ?? name.base;
   return pitchNameToText(writePitchName({ base, accidental: name.accidental }));
 }
 

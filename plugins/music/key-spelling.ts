@@ -1,4 +1,4 @@
-import { LETTERS, NAME_STEPS, readPitchName, SOLFEGE } from './pitch-names';
+import { letterIndexOf, LETTERS, MOST_ACCIDENTALS, NAME_STEPS, readPitchName } from './pitch-names';
 import type { PitchName } from './pitch-names';
 import { withinOctave } from './scales';
 import type { Key, Scale } from './scales';
@@ -38,8 +38,7 @@ function otherModeFifths(offsets: readonly number[]): number {
 
 /** How many fifths above C a pitch name is, below 0 for fewer: G is 1, F -1, F♯ 6, B♭ -2. */
 export function fifthsAboveC(name: PitchName): number {
-  const letter = Math.max(LETTERS.indexOf(name.base), SOLFEGE.indexOf(name.base));
-  return (LETTER_FIFTHS[letter] ?? 0) + FIFTHS_PER_SHARP * name.accidental;
+  return (LETTER_FIFTHS[letterIndexOf(name.base)] ?? 0) + FIFTHS_PER_SHARP * name.accidental;
 }
 
 /** The key's signature in fifths: sharps above 0, flats below, like 1 for G major and -1 for D minor. */
@@ -59,13 +58,12 @@ export function spellingOf(key: Key, offsets: readonly number[]): Spelling {
 
 const NOTES_IN_LETTER_SCALE = 7;
 const HALF_OCTAVE = 6;
-const MOST_ACCIDENTALS = 2;
 
 /** The letter names of a seven-note scale, each letter once from the tonic's: F♯ major has E♯, D harmonic minor C♯. Undefined for other scales. */
 export function spellScale(key: Key, scale: Scale): PitchName[] | undefined {
   const tonic = readPitchName(key.tonic);
   if (tonic === undefined || scale.offsets.length !== NOTES_IN_LETTER_SCALE) return undefined;
-  const firstLetter = Math.max(LETTERS.indexOf(tonic.base), SOLFEGE.indexOf(tonic.base));
+  const firstLetter = letterIndexOf(tonic.base);
   const names = scale.offsets.map((offset, index) => {
     const letter = (firstLetter + index) % LETTERS.length;
     const fromNatural = scale.tonic + offset - (NAME_STEPS[letter] ?? 0);

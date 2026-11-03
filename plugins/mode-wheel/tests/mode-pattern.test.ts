@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import {
+  STEPS_PER_OCTAVE,
   findModeName,
-  gapsOf,
   invertSteps,
   rotateSteps,
   stepsOfMode,
@@ -13,6 +13,12 @@ import { MODES_STAND_IN } from './modes-stand-in';
 
 function major(): ModeSteps {
   return stepsOfMode('major', MODES_STAND_IN) ?? [];
+}
+
+// The semitone gaps between the notes of a mode, back round to the octave: major is 2 2 1 2 2 2 1.
+function gapsOf(steps: ModeSteps): number[] {
+  const inMode = steps.flatMap((isIn, step) => (isIn ? [step] : []));
+  return inMode.map((step, index) => (inMode[index + 1] ?? STEPS_PER_OCTAVE) - step);
 }
 
 test('major has the gaps 2 2 1 2 2 2 1', () => {

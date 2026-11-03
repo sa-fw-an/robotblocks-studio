@@ -33,7 +33,7 @@ function NoTimbre({ api }: { api: PluginApi }): ReactNode {
       <button
         type="button"
         onClick={() => {
-          makeApply(api)(addTimbreStep);
+          api.program.apply(addTimbreStep(api.program.read()));
         }}
       >
         {api.text.find('tool.addTimbre')}

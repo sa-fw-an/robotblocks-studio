@@ -14,7 +14,8 @@ export const EAST_INDIAN = ['sa', 're', 'ga', 'ma', 'pa', 'dha', 'ni'];
 // Semitones above C (or above do) for each of the seven names, in the same order.
 export const NAME_STEPS = [0, 2, 4, 5, 7, 9, 11];
 
-const MOST_ACCIDENTALS = 2;
+export const NOTES_PER_OCTAVE = LETTERS.length;
+export const MOST_ACCIDENTALS = 2;
 // A typed pitch with no octave, like `sol`, is in octave 4.
 const DEFAULT_OCTAVE = 4;
 const PITCH_WITH_OCTAVE = /^(.*?)\s*(-?\d+)$/;
@@ -81,6 +82,11 @@ export function readPitchText(text: string): PitchValue | undefined {
   const octave = match === null ? DEFAULT_OCTAVE : Number(match[2]);
   const name = readPitchName(nameText);
   return name === undefined ? undefined : { name: writePitchName(name), octave };
+}
+
+/** Which of the seven names a plain name is, from 0, for a letter or a syllable alike: `G` and `sol` are 4. -1 for neither. */
+export function letterIndexOf(base: string): number {
+  return Math.max(LETTERS.indexOf(base), SOLFEGE.indexOf(base));
 }
 
 export function isSolfege(name: PitchName): boolean {

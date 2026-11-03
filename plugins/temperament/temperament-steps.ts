@@ -6,6 +6,7 @@ export type TemperamentStep = { ratio: number; ratioText: string; cents: number 
 
 const CENTS_PER_OCTAVE = 1200;
 const CENTS_PER_SEMITONE = 100;
+const SEMITONES_PER_OCTAVE = 12;
 const RATIO_DECIMALS = 4;
 const OCTAVE_TEXT = '2/1';
 
@@ -65,12 +66,18 @@ function decimalStep(ratio: number): TemperamentStep {
   return { ratio, ratioText: ratio.toFixed(RATIO_DECIMALS), cents: centsOf(ratio) };
 }
 
+/** A count of semitones folded into one octave, 0 to 11, below 0 included. */
+export function wrapSemitone(semitone: number): number {
+  return ((semitone % SEMITONES_PER_OCTAVE) + SEMITONES_PER_OCTAVE) % SEMITONES_PER_OCTAVE;
+}
+
 // Each fifth up the chain, folded back into the octave, lands on one of the 12 semitones.
 function meantoneSteps(): TemperamentStep[] {
   const steps: TemperamentStep[] = [];
-  for (let fifths = MEANTONE_LOWEST_FIFTH; fifths < MEANTONE_LOWEST_FIFTH + 12; fifths++) {
+  const highestFifth = MEANTONE_LOWEST_FIFTH + SEMITONES_PER_OCTAVE;
+  for (let fifths = MEANTONE_LOWEST_FIFTH; fifths < highestFifth; fifths++) {
     const unfolded = MEANTONE_FIFTH ** fifths;
-    const semitone = (((fifths * SEMITONES_IN_FIFTH) % 12) + 12) % 12;
+    const semitone = wrapSemitone(fifths * SEMITONES_IN_FIFTH);
     steps[semitone] = decimalStep(unfolded / 2 ** Math.floor(Math.log2(unfolded)));
   }
   return steps;

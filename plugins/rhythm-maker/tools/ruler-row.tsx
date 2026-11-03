@@ -7,12 +7,15 @@ import type { Tapping } from './use-tapping';
 const WHOLE_NOTE_WIDTH_PX = 480;
 const NARROWEST_PIECE_PX = 28;
 
+/** The tool's words by key, with values put into marks like `{drum}`. */
+export type Words = (key: string, values?: Record<string, string | number>) => string;
+
 type RulerRowProps = {
   ruler: Ruler;
   index: number;
   litPiece: number | undefined;
   tapping: Tapping | undefined;
-  words: (key: string, values?: Record<string, string | number>) => string;
+  words: Words;
   onPlay: () => void;
   onPiece: (piece: number) => void;
 };

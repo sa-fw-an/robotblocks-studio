@@ -7,6 +7,7 @@ const TICK_RADIUS = 120;
 const TICK_LENGTH = 10;
 const DOT_RADIUS = 92;
 const DOT_SIZE = 8;
+const PICKED_DOT_SIZE = 12;
 const CENTS_PER_SEMITONE = 100;
 // 2/1 can work out a hair over 1200 cents; a tick that close to the octave would sit on the 0 tick.
 const TICK_ROOM_CENTS = 0.1;
@@ -70,7 +71,7 @@ export function TemperamentCircle({ shown, pickedStep, label, pick }: CircleProp
             key={index}
             cx={place.x}
             cy={place.y}
-            r={isPicked ? DOT_SIZE * 1.5 : DOT_SIZE}
+            r={isPicked ? PICKED_DOT_SIZE : DOT_SIZE}
             style={{ fill: isPicked ? 'var(--ui-warning)' : 'var(--ui-accent)', cursor: 'pointer' }}
             onClick={() => {
               pick(index);

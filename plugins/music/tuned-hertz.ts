@@ -4,12 +4,17 @@ import { INTERVAL_TEMPERAMENTS } from './interval-temperaments';
 import type { IntervalTemperament } from './interval-temperaments';
 import { hertzOf, pitchFromSemitone, semitoneFromHertz, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
-import { isSolfege, LETTERS, pitchNameToText, readPitchName, SOLFEGE } from './pitch-names';
+import {
+  isSolfege,
+  LETTERS,
+  NOTES_PER_OCTAVE,
+  pitchNameToText,
+  readPitchName,
+  SOLFEGE,
+} from './pitch-names';
 import type { PitchValue } from './pitch-names';
-import { SEMITONES_PER_OCTAVE } from './scales';
+import { OCTAVE_RATIO, SEMITONES_PER_OCTAVE } from './scales';
 
-const OCTAVE_RATIO = 2;
-const NOTES_PER_OCTAVE = 7;
 // Counting starts from A0, four octaves below A4.
 const OCTAVES_BELOW_A4 = 4;
 const A4_OCTAVE = 4;

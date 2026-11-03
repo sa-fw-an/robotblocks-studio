@@ -4,6 +4,7 @@ import { arcPath, pieceTurns, pointAt, ringOf } from '../circle-geometry';
 import type { PieceTurns, Ring } from '../circle-geometry';
 import type { Ruler } from '../rulers';
 import { pieceState } from './ruler-row';
+import type { Words } from './ruler-row';
 import type { Tapping } from './use-tapping';
 
 const SIZE = 320;
@@ -13,8 +14,6 @@ const THINNEST_LABELLED_RING = 20;
 // The start mark sits just outside the outer ring, at the top, pointing the way the rulers play.
 const START_MARK_GAP = 5;
 const START_MARK_SIZE = 4;
-
-type Words = (key: string, values?: Record<string, string | number>) => string;
 
 type RulerCircleProps = {
   rulers: Ruler[];

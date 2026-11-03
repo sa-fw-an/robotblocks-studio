@@ -1,20 +1,19 @@
 import type { BlockCtx } from '@rbs/plugin-api';
 import { pitchFromSemitone, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
-import { isSolfege, LETTERS, readPitchName, SOLFEGE } from './pitch-names';
+import { isSolfege, letterIndexOf, NOTES_PER_OCTAVE, readPitchName } from './pitch-names';
 import type { PitchValue } from './pitch-names';
 import { playedNotesMemory, tuningForBlock } from './pitch-for-blocks';
-
-const NOTES_PER_OCTAVE = 7;
 
 // A letter, or fixed solfège, names its own step; movable solfège is spelled as a letter by the key first.
 function letterSteps(pitch: PitchValue, tuning: Tuning): number {
   const name = readPitchName(pitch.name);
   if (name === undefined) return 0;
-  if (!isSolfege(name)) return pitch.octave * NOTES_PER_OCTAVE + LETTERS.indexOf(name.base);
-  if (!tuning.isMovableDo) return pitch.octave * NOTES_PER_OCTAVE + SOLFEGE.indexOf(name.base);
-  const letter = pitchFromSemitone(semitoneOf(pitch, tuning) ?? 0, 'letters', tuning);
-  return letterSteps(letter, tuning);
+  if (isSolfege(name) && tuning.isMovableDo) {
+    const letter = pitchFromSemitone(semitoneOf(pitch, tuning) ?? 0, 'letters', tuning);
+    return letterSteps(letter, tuning);
+  }
+  return pitch.octave * NOTES_PER_OCTAVE + letterIndexOf(name.base);
 }
 
 /** The interval the interval blocks measure: from the first to the second pitch of the last note played, or of the note being built before any note has played. */

@@ -5,7 +5,7 @@ import type { BarLine } from '../bars';
 import { SIGN_WIDTH, TIME_GAP, TIME_WIDTH } from '../change-room';
 import { keyChangeSigns } from '../key-signature-signs';
 import type { KeySign } from '../key-signature-signs';
-import { staffLines, stepY } from '../staff-layout';
+import { BASS_MIDDLE, staffLines, stepY, TREBLE_MIDDLE } from '../staff-layout';
 import type { Clef, StaffRange } from '../staff-layout';
 import { SIGNATURES_X, timeX } from '../timeline';
 import type { WrittenStaffPlan } from '../written-staff-plan';
@@ -13,8 +13,6 @@ import { barLineX } from './staff-frame';
 
 // A time signature's numbers each fill two spaces: the top one centred on the fourth line, the bottom on the second.
 const TOP_NUMBER_ABOVE_MIDDLE = 2;
-const BASS_MIDDLE = 22;
-const TREBLE_MIDDLE = 34;
 // A tempo mark sits above the staff, higher than the bar numbers.
 const TEMPO_ABOVE = 16;
 // A change in the middle of a bar ends just before its note's accidental.
