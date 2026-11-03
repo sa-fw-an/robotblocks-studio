@@ -64,6 +64,27 @@ test('the confirm button presses confirm', () => {
   expect(pressed).toEqual(['confirm']);
 });
 
+test('a dialog box with a second answer shows it between Cancel and confirm, and presses it', () => {
+  const pressed: string[] = [];
+  render(
+    <DialogBox
+      role="alertdialog"
+      title={TITLE}
+      confirm={{ words: 'Replace', press: () => pressed.push('confirm') }}
+      cancel={{ words: 'Cancel', press: () => pressed.push('cancel') }}
+      other={{ words: 'Merge', press: () => pressed.push('other') }}
+    >
+      <p>{WORDS}</p>
+    </DialogBox>,
+  );
+  const buttons = screen.getAllByRole('button').map((button) => button.textContent);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Merge' }));
+
+  expect(buttons).toEqual(['Cancel', 'Merge', 'Replace']);
+  expect(pressed).toEqual(['other']);
+});
+
 test('Escape in a dialog box with one button presses it', () => {
   const pressed: string[] = [];
   render(
