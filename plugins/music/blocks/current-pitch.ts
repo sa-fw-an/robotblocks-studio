@@ -8,9 +8,9 @@ export default defineBlock({
   shape: 'value',
   gives: 'music.pitch',
   // Inside a note it is that note's first pitch once one is added, since a note's drawing happens as the note plays.
-  // An on-every-beat helper reads its owner's notes.
+  // It is the pitch as written, so a pitch block given it inside a transpose isn't moved twice. A helper reads its owner's.
   run(ctx) {
     const thread = playedNotesMemory(ctx);
-    return thread.building?.firstPitch ?? thread.lastPitch ?? FIRST_PITCH;
+    return thread.building?.firstWrittenPitch ?? thread.lastWrittenPitch ?? FIRST_PITCH;
   },
 });

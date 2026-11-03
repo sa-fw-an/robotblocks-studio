@@ -144,8 +144,10 @@ export type MusicThreadMemory = {
   building: NoteBeingBuilt | null;
   // The first pitch of the last note played, and of the note before it.
   lastPitch: PitchValue | null;
-  // The last note's first pitch as written, before the pitch Holders and set-octave moved it.
+  // The last note's first pitch as written, before the pitch Holders and set-octave moved it, and the note's before it.
+  // Blocks that walk or measure the scale read these, so a transpose around them never moves a pitch twice.
   lastWrittenPitch: PitchValue | null;
+  writtenBeforeLast: PitchValue | null;
   // The named pitches of the last note played that had any.
   lastNotePitches: PitchValue[];
   // The value of the last note this thread played, after swing and tie, which `note-value` gives outside a note.
@@ -232,6 +234,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     building: null,
     lastPitch: null,
     lastWrittenPitch: null,
+    writtenBeforeLast: null,
     lastNotePitches: [],
     lastNoteValue: null,
     drumForPitches: null,
