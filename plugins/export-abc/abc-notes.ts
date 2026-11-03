@@ -51,13 +51,26 @@ function lengthText(note: WrittenNote): string {
     : `${String(units.top)}/${String(units.bottom)}`;
 }
 
+function isTiedPitch(note: WrittenNote, place: number): boolean {
+  return note.tiedPitches?.includes(place) === true;
+}
+
+// A pitch of a chord tied on its own carries its - inside the brackets, right after it: [C-E]2.
 function soundText(note: WrittenNote, key: ScoreKey, written: BarAccidentals): string {
   const sounds = [
     ...note.pitches.map((pitch) => pitchText(pitch, key, written)),
     ...note.drums.map((drum) => letterAndOctave(drum.step, drum.octave)),
   ];
   if (sounds.length === 0) return 'z';
-  return sounds.length === 1 ? (sounds[0] ?? 'z') : `[${sounds.join('')}]`;
+  if (sounds.length === 1) return sounds[0] ?? 'z';
+  const marked = sounds.map((sound, place) => (isTiedPitch(note, place) ? `${sound}-` : sound));
+  return `[${marked.join('')}]`;
+}
+
+// A single note's tie goes after its length, as a whole chord's does: B2-.
+function isTiedAfter(note: WrittenNote): boolean {
+  const isSingle = note.pitches.length + note.drums.length === 1;
+  return note.isTiedToNext || (isSingle && isTiedPitch(note, 0));
 }
 
 // A tuplet opens with `(3:2:3`: 3 notes in the time of 2, for the next 3 notes.
@@ -121,7 +134,7 @@ function marksAfter(marks: NoteMarks | undefined): string {
 function noteText(note: WrittenNote, place: PartPlace, written: BarAccidentals): string {
   // ABC's Z is a rest of one whole bar, in any meter.
   if (note.isWholeBarRest === true) return 'Z';
-  const tie = note.isTiedToNext ? '-' : '';
+  const tie = isTiedAfter(note) ? '-' : '';
   const sound = soundText(note, place.key, written) + lengthText(note) + tie;
   return lineName(note, place) + marksBefore(note.marks) + sound + marksAfter(note.marks);
 }

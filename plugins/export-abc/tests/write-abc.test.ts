@@ -50,6 +50,24 @@ test('a tuplet opens with its counts and a tie is a dash after the note', () => 
   expect(text).toContain('(3:2:3B2 B2 B2-');
 });
 
+test('a pitch two chords share is tied in the ABC file and the others are not', () => {
+  const D5 = { step: 'D', alter: 0, octave: 5 };
+  const F5 = { step: 'F', alter: 0, octave: 5 };
+  const notes = [eighth([B_FLAT, D5], { tiedPitches: [0] }), eighth([B_FLAT, F5])];
+
+  const text = writeAbc(scoreOf({ measures: [{ notes }] }));
+
+  expect(text).toContain('[B-d]2 [Bf]2');
+});
+
+test('a single pitch tied on its own to a chord is tied after its length', () => {
+  const notes = [eighth([B_FLAT], { tiedPitches: [0] }), eighth([B_FLAT])];
+
+  const text = writeAbc(scoreOf({ measures: [{ notes }] }));
+
+  expect(text).toContain('B2- B2');
+});
+
 test('the header names the voice, its clef and the key, and % in a title cannot start a comment', () => {
   const text = writeAbc(scoreOf({ measures: [{ notes: [eighth([])] }] }));
 
