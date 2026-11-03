@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import type { FoundBlock } from '../../tools/services';
 import { countProjectChange } from '../project-changes';
 import { showTemperament } from './show-temperament';
@@ -43,6 +43,25 @@ test('pressing a step plays it at its hertz from the base pitch', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Play step 9' }));
 
   expect(record.played.at(-1)?.hz).toBeCloseTo(440);
+});
+
+test('Stop still stops Play all while it plays the octave', async () => {
+  vi.useFakeTimers();
+  const record = await showTemperament();
+  fireEvent.click(screen.getByRole('button', { name: 'Play all' }));
+  // Equal temperament's 12 steps, 0.3 s each, reach the octave.
+  act(() => {
+    vi.advanceTimersByTime(12 * 300);
+  });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+  const playedAtStop = record.played.length;
+  act(() => {
+    vi.advanceTimersByTime(1000);
+  });
+
+  expect(record.played).toHaveLength(playedAtStop);
+  vi.useRealTimers();
 });
 
 test('"Every tool that writes blocks undoes in one step": Make blocks writes one set-temperament in one edit step', async () => {
