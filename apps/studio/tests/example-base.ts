@@ -1,9 +1,9 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createTestClock } from '@rbs/engine';
 import type { CatalogEntry } from '@rbs/kernel';
 import type { OpenProblem } from '@rbs/program';
 import { isPlainObject } from '@rbs/plugin-api';
-import type { SentMessage } from '@rbs/plugin-api';
+import type { ProjectAsset, SentMessage } from '@rbs/plugin-api';
 import type {
   HitBooking,
   NoteBooking,
@@ -38,6 +38,12 @@ export type ExampleRun = {
 
 export function readExampleFile(name: string): string {
   return readFileSync(new URL(`../examples/${name}`, import.meta.url), 'utf8');
+}
+
+// The examples' pictures ship beside them, as the app serves them, so an image block finds its file.
+function readExampleAsset(asset: ProjectAsset): Promise<Uint8Array | undefined> {
+  const url = new URL(`../examples/${asset.file}`, import.meta.url);
+  return Promise.resolve(existsSync(url) ? new Uint8Array(readFileSync(url)) : undefined);
 }
 
 /** The list of shipped examples. */
@@ -152,7 +158,7 @@ export async function runExample(fileText: string): Promise<ExampleRun> {
     presetSettings: {},
     ...NO_USER_SETTINGS,
     announce: () => undefined,
-    assets: NO_ASSETS,
+    assets: { ...NO_ASSETS, read: readExampleAsset },
     reportError: (error) => {
       throw error;
     },

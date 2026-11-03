@@ -20,7 +20,8 @@ export type PainterParts = {
 /** Paints the picture. Call `resize` with the canvases' size in device pixels, then `paint` after changes. */
 export type StagePainter = {
   resize(width: number, height: number): void;
-  paint(): void;
+  /** Paints the picture as it shows at this run time. Gives back true while an animated GIF shows, so the caller paints again on the next screen frame. */
+  paint(runTime: number): boolean;
 };
 
 // What the drawing canvas shows now, so the next paint knows what is new.
@@ -47,15 +48,17 @@ export function makeStagePainter(parts: PainterParts): StagePainter {
   const picture = parts.picture;
   let size = { width: 0, height: 0 };
   const painted: Painted = { repaintCount: undefined, drawingCount: 0 };
+  let lastRunTime = 0;
 
   function frameFor(context: StageContext): StageFrame {
     return { context, ...size, middle: picture.middle };
   }
 
-  function paint(): void {
+  function paint(runTime: number): boolean {
+    lastRunTime = runTime;
     paintDrawingCanvas(parts, frameFor(parts.drawingContext), painted);
-    const sprites = dressedSprites(picture).map((dressed) => dressed.sprite);
-    paintSprites(frameFor(parts.spriteContext), sprites, parts.findImage);
+    const sprites = dressedSprites(picture);
+    return paintSprites(frameFor(parts.spriteContext), sprites, parts.findImage, runTime);
   }
 
   return {
@@ -63,7 +66,7 @@ export function makeStagePainter(parts: PainterParts): StagePainter {
       size = { width, height };
       // A canvas forgets what was on it when its size changes, so everything is painted again.
       painted.repaintCount = undefined;
-      paint();
+      paint(lastRunTime);
     },
     paint,
   };

@@ -42,12 +42,12 @@ function replaySpriteBooking(picture: StagePicture, booking: Booking): void {
   switch (booking.name) {
     case 'stage.sprite': {
       const { id, sprite } = booking.data as StageBookings['stage.sprite'];
-      placeSprite(picture, id, sprite);
+      placeSprite(picture, id, sprite, booking.runTime);
       return;
     }
     case 'stage.costume': {
       const { id, costume } = booking.data as StageBookings['stage.costume'];
-      setCostume(picture, id, costume ?? undefined);
+      setCostume(picture, id, costume ?? undefined, booking.runTime);
       return;
     }
     case 'stage.spriteHidden':

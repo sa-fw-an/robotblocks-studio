@@ -61,9 +61,11 @@ function withoutReplaced(entries: CatalogEntry[], extraPlugins: CatalogEntry[]):
 }
 
 // Settings from outside the project: the preset's, grouped by owner, and the user's, by full name.
+// `assets` stands in for the files this browser keeps; by default it keeps none.
 type TestSettings = {
   presetSettings?: Record<string, PlainObject>;
   userValues?: Record<string, PlainValue>;
+  assets?: Base['assets'];
 };
 
 // The real Kernel, Program and Engine, with the real plugins but a quiet sound, on the test clock.
@@ -83,7 +85,7 @@ export async function startTestBase(
     clock,
     timer: clock,
     announce: () => undefined,
-    assets: NO_ASSETS,
+    assets: settings.assets ?? NO_ASSETS,
     reportError: (error) => errors.push(error),
   });
   return { ...base, clock, errors };
