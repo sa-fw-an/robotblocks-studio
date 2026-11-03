@@ -5,6 +5,8 @@ import { makeEditorView, makeFindText } from '../src/index';
 import { makeBlockEditor, makeEditorState } from '../src/editor/block-editor';
 import type { BlockEditor } from '../src/editor/block-editor';
 import { makeFragments } from '../src/editor/fragments';
+import { makeUserSettings } from '../src/storage/user-settings';
+import { makeMemoryDatabase } from './memory-database';
 import { TOY_TEXT, makeToyProject, makeToyWorld } from './editor-test-base';
 import type { ToyWorld } from './editor-test-base';
 
@@ -65,6 +67,7 @@ async function makeCountingEditor(): Promise<{
       messages: world.kernel.messages,
       takeDueHighlights: () => [],
       source: world.source,
+      viewStates: makeUserSettings(makeMemoryDatabase()),
     }),
   );
   return { world, editor, measured };

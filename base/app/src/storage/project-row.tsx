@@ -10,6 +10,8 @@ export type ProjectRowProps = {
   onOpen: () => void;
   onRename: (title: string) => void;
   onDelete: () => void;
+  /** Given only when the project has a backup from before an upgrade (05 §8.1). */
+  onDownloadOldVersion?: () => void;
 };
 
 type RowMode = 'normal' | 'renaming' | 'deleting';
@@ -104,11 +106,19 @@ function RowActions(props: {
   findText: FindText;
   onOpen: () => void;
   onMode: (mode: RowMode) => void;
+  onDownloadOldVersion?: () => void;
 }) {
-  const { titleId, findText, onMode } = props;
+  const { titleId, findText, onMode, onDownloadOldVersion } = props;
   return (
     <span className="rbs-project-buttons">
       <ActionButton label={findText('storage.open')} titleId={titleId} onClick={props.onOpen} />
+      {onDownloadOldVersion !== undefined && (
+        <ActionButton
+          label={findText('storage.downloadOldVersion')}
+          titleId={titleId}
+          onClick={onDownloadOldVersion}
+        />
+      )}
       <ActionButton
         label={findText('storage.rename')}
         titleId={titleId}
@@ -127,22 +137,20 @@ function RowActions(props: {
   );
 }
 
-/** One project in My Projects, with its actions: open, rename and delete. */
-export function ProjectRow({ project, findText, onOpen, onRename, onDelete }: ProjectRowProps) {
-  const [mode, setMode] = useState<RowMode>('normal');
-  const titleId = useId();
-  const title = project.title === '' ? findText('storage.untitled') : project.title;
+// The rename form or the delete question, while one of them is open.
+function RowChange(props: {
+  mode: RowMode;
+  onMode: (mode: RowMode) => void;
+  project: ProjectSummary;
+  title: string;
+  findText: FindText;
+  onRename: (title: string) => void;
+  onDelete: () => void;
+}) {
+  const { mode, project, title, findText, onRename, onDelete } = props;
+  const setMode = props.onMode;
   return (
-    <li className="rbs-project-row">
-      <span className="rbs-project-words">
-        <span id={titleId} className="rbs-project-title">
-          {title}
-        </span>{' '}
-        <time dateTime={project.modified}>{new Date(project.modified).toLocaleString()}</time>
-      </span>
-      {mode !== 'renaming' && (
-        <RowActions titleId={titleId} findText={findText} onOpen={onOpen} onMode={setMode} />
-      )}
+    <>
       {mode === 'renaming' && (
         <RenameForm
           title={project.title}
@@ -163,6 +171,34 @@ export function ProjectRow({ project, findText, onOpen, onRename, onDelete }: Pr
           }}
         />
       )}
+    </>
+  );
+}
+
+/** One project in My Projects, with its actions: open, rename and delete, and download its old version after an upgrade. */
+export function ProjectRow(props: ProjectRowProps) {
+  const { project, findText } = props;
+  const [mode, setMode] = useState<RowMode>('normal');
+  const titleId = useId();
+  const title = project.title === '' ? findText('storage.untitled') : project.title;
+  return (
+    <li className="rbs-project-row">
+      <span className="rbs-project-words">
+        <span id={titleId} className="rbs-project-title">
+          {title}
+        </span>{' '}
+        <time dateTime={project.modified}>{new Date(project.modified).toLocaleString()}</time>
+      </span>
+      {mode !== 'renaming' && (
+        <RowActions
+          titleId={titleId}
+          findText={findText}
+          onOpen={props.onOpen}
+          onMode={setMode}
+          onDownloadOldVersion={props.onDownloadOldVersion}
+        />
+      )}
+      <RowChange {...props} mode={mode} onMode={setMode} title={title} />
     </li>
   );
 }

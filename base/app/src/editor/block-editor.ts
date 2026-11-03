@@ -18,6 +18,7 @@ import type { Thumbnails } from './thumbnails';
 import type { RunFeedbackParts, RunFeedbackSource } from './run-feedback';
 import { makeTrash } from './trash';
 import type { Trash } from './trash';
+import type { ViewStates } from './trash-keeping';
 import { makeWorkspaceView } from './workspace-view';
 import type { WorkspaceViewStore } from './workspace-view';
 
@@ -28,11 +29,14 @@ export type EditorState = {
   feedback: RunFeedbackSource;
 };
 
+/** What the editor state needs: what run feedback listens to, and where each project's trash is kept. */
+type EditorStateParts = RunFeedbackParts & { viewStates: ViewStates };
+
 /** Makes the editor state. Make it once: it listens to the project and the run for as long as the app lives. */
-export function makeEditorState(parts: RunFeedbackParts): EditorState {
+export function makeEditorState(parts: EditorStateParts): EditorState {
   return {
     workspace: makeWorkspaceView(),
-    trash: makeTrash(parts.source),
+    trash: makeTrash(parts.source, parts.viewStates),
     feedback: makeRunFeedback(parts),
   };
 }

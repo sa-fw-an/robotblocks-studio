@@ -16,6 +16,8 @@ import { fileNameFor, makeSaveFile, newProjectId, settleSameProject } from './pr
 import type { ChooseForSameProject } from './project-files';
 import * as store from './project-store';
 import type { ProjectSummary } from './project-store';
+import { deleteUnusedFiles, whenOnlyTab } from './unused-files';
+import { keepUpgradeBackup, listUpgradeBackups, upgradeBackupFile } from './upgrade-backup';
 import { makeUserSettings } from './user-settings';
 
 /** Reads one of an example's asset files by its path in the project, like `assets/a1.png`. */
@@ -57,6 +59,12 @@ export type ProjectStorage = {
   ): Promise<OpenProblem[]>;
   exportAll(): Promise<Uint8Array>;
   importBackup(bytes: Uint8Array, choose: ChooseForSameProject): Promise<void>;
+  /** The ids of the projects that have a backup from before an upgrade (05 §8.1). */
+  listUpgradeBackups(): Promise<Set<string>>;
+  /** A project's backup from before its upgrade, as a save file to download. */
+  upgradeBackupFile(id: string, untitled: string): Promise<{ fileName: string; bytes: Uint8Array }>;
+  /** Deletes stored files nothing uses any more, if this is the only tab of the app. Call it once, after the last project opens. */
+  cleanUpUnusedFiles(): Promise<void>;
   /** Hashes of the assets stored in this browser, for `pasteFragment` (05 §10). */
   storedAssetHashes(): Promise<Set<string>>;
   /** Saves any waiting change now: before a reload or a plugin rebuild (10 §6.2, §7.2). */
@@ -80,7 +88,9 @@ async function openText(running: Running, projectText: string): Promise<OpenProb
 async function openProject(running: Running, id: string): Promise<OpenProblem[]> {
   const text = await store.readProjectText(running.database, id);
   if (text === undefined) throw new Error(`Project ${id} is not stored`);
-  return openText(running, text);
+  const problems = await openText(running, text);
+  await keepUpgradeBackup(running.database, text, running.program.read());
+  return problems;
 }
 
 // Asked when the first project is made, never on first load. Missing over plain http (10 §7.3, §13).
@@ -233,6 +243,12 @@ export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage 
       return exportAll(parts.database);
     },
     importBackup: (bytes, choose) => importBackupOver(running, bytes, choose),
+    listUpgradeBackups: () => listUpgradeBackups(parts.database),
+    upgradeBackupFile: (id, untitled) => upgradeBackupFile(parts.database, id, untitled),
+    cleanUpUnusedFiles: () =>
+      whenOnlyTab(parts.channelName, () =>
+        deleteUnusedFiles(parts.database, () => parts.program.read()),
+      ),
     storedAssetHashes: () => listBlobHashes(parts.database),
     flush: () => autosave.flush(),
   };

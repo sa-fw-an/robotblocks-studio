@@ -1,6 +1,7 @@
 import type { BlockId, EditStep, Position, Project, ProjectBlock } from '@rbs/plugin-api';
-import { copyBlocks, pasteFragment } from '@rbs/program';
-import type { OpenProblem, ProgramSetup } from '@rbs/program';
+import { copyBlocks, pasteFragment, ProjectFileError } from '@rbs/program';
+import type { Paste, PasteSetup, ProgramSetup } from '@rbs/program';
+import type { ReportedProblem } from '../window/open-report';
 
 const ID_LETTERS = 'abcdefghijklmnopqrstuvwxyz0123456789';
 const ID_LENGTH = 6;
@@ -41,8 +42,23 @@ export type FragmentParts = {
   readProject: () => Project;
   storedAssetHashes: () => Promise<ReadonlySet<string>>;
   // A paste runs the same open check as a file, so what it finds is shown the same way (05 §10).
-  reportProblems: (problems: readonly OpenProblem[]) => void;
+  reportProblems: (problems: readonly ReportedProblem[]) => void;
 };
+
+// Over the project's block limit the Program refuses the paste, so nothing is added (05 §13).
+function pasteWithinLimit(
+  setup: ProgramSetup,
+  incoming: { text: string; target: Project; pasteSetup: PasteSetup },
+  onRefused: () => void,
+): Paste | undefined {
+  try {
+    return pasteFragment(incoming.text, incoming.target, setup, incoming.pasteSetup);
+  } catch (error) {
+    if (!(error instanceof ProjectFileError) || error.problem !== 'tooManyBlocks') throw error;
+    onRefused();
+    return undefined;
+  }
+}
 
 /** Makes copy and paste for one workspace. The join makes it once. */
 export function makeFragments(parts: FragmentParts): Fragments {
@@ -53,11 +69,14 @@ export function makeFragments(parts: FragmentParts): Fragments {
       // Read after the wait, so the step fits the project as it is now.
       const target = parts.readProject();
       const pasteSetup = { label, at, makeId: makeBlockId, storedAssetHashes };
-      const pasted = pasteFragment(text, target, parts.setup, pasteSetup);
+      const pasted = pasteWithinLimit(parts.setup, { text, target, pasteSetup }, () => {
+        parts.reportProblems([{ kind: 'tooManyBlocks' }]);
+      });
       if (pasted !== undefined && pasted.problems.length > 0) parts.reportProblems(pasted.problems);
       return pasted?.step;
     },
     // Read like a paste, so upgrades and new ids work one way; a My Block keeps no pictures or sounds.
+    // It draws pictures too, so a project too full for it just shows none, without a report.
     toNewBlocks(text, project) {
       const pasteSetup = {
         label: '',
@@ -65,7 +84,11 @@ export function makeFragments(parts: FragmentParts): Fragments {
         makeId: makeBlockId,
         storedAssetHashes: new Set<string>(),
       };
-      const pasted = pasteFragment(text, project, parts.setup, pasteSetup);
+      const pasted = pasteWithinLimit(
+        parts.setup,
+        { text, target: project, pasteSetup },
+        () => undefined,
+      );
       return pasted === undefined ? undefined : newBlocksOf(pasted.step);
     },
   };

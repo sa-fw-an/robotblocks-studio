@@ -1,7 +1,8 @@
 import { STORE_NAMES } from './database';
 import type { Database, StoreName, Write } from './database';
 
-const DATABASE_VERSION = 2; // 2 added the appState store
+// 2 added the appState store; 3 added the backups store. Old stores are kept as they are.
+const DATABASE_VERSION = 3;
 
 function finished(request: IDBRequest): Promise<unknown> {
   return new Promise((resolve, reject) => {
@@ -43,6 +44,12 @@ async function readAll(database: IDBDatabase, store: StoreName): Promise<[string
   ]);
   if (!Array.isArray(keys) || !Array.isArray(values)) throw new Error('Storage gave back no list');
   return keys.map((key, index) => [String(key), values[index]]);
+}
+
+async function readKeys(database: IDBDatabase, store: StoreName): Promise<string[]> {
+  const keys = await finished(database.transaction(store).objectStore(store).getAllKeys());
+  if (!Array.isArray(keys)) throw new Error('Storage gave back no list');
+  return keys.map(String);
 }
 
 // IndexedDB refuses a transaction on no stores, so writing nothing does nothing.
@@ -87,6 +94,7 @@ export async function openBrowserDatabase(name: string): Promise<Database> {
   return {
     read: (store, key) => finished(database.transaction(store).objectStore(store).get(key)),
     readAll: (store) => readAll(database, store),
+    readKeys: (store) => readKeys(database, store),
     write: (writes) => write(database, writes),
   };
 }

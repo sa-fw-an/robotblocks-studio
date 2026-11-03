@@ -72,6 +72,8 @@ async function startStorage(
   });
   await storage.openLastProject();
   void keepLoadedFilesOffline();
+  // At start, before any edit, no undo step can still need a file the projects no longer use.
+  void storage.cleanUpUnusedFiles();
   return storage;
 }
 
@@ -135,6 +137,7 @@ async function startParts(
       source,
       messages: base.kernel.messages,
       takeDueHighlights: () => pluginSet.read().base.engine.takeDueHighlights(),
+      viewStates: storage.appStorage,
     }),
   };
 }

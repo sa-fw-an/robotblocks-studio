@@ -5,6 +5,8 @@ import { makeEditorView, makeFindText } from '../src/index';
 import { makeBlockEditor, makeEditorState } from '../src/editor/block-editor';
 import { drawBlocksPicture } from '../src/export/blocks-picture';
 import { makeFragments } from '../src/editor/fragments';
+import { makeUserSettings } from '../src/storage/user-settings';
+import { makeMemoryDatabase } from './memory-database';
 import { makeMemorySettings } from './editor-mount';
 import { TOY_TEXT, makeToyProject, makeToyWorld } from './editor-test-base';
 
@@ -58,6 +60,7 @@ async function layoutsOf() {
       messages: world.kernel.messages,
       takeDueHighlights: () => [],
       source: world.source,
+      viewStates: makeUserSettings(makeMemoryDatabase()),
     }),
   );
   return editor.layoutsFor(world.source.read());
