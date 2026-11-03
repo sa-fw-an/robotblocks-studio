@@ -6,7 +6,6 @@ import { readMoveStats } from '../move-stats';
 import type { MoveStats } from '../move-stats';
 import { readNoteStats } from '../note-stats';
 import type { NoteStats } from '../note-stats';
-import { pluginTitle } from '../plugin-title';
 
 /** What one silent run of the project played and drew, and how it ended. */
 export type PlayedStats = {
@@ -31,7 +30,7 @@ export function useStatistics(api: PluginApi): { statistics: Statistics; refresh
     // A newer count, or closing the window, makes this one's answer too late to show.
     let isLatest = true;
     const project = api.program.read();
-    const bars = countBlocksByPlugin(project, (plugin) => pluginTitle(api, plugin));
+    const bars = countBlocksByPlugin(project, (plugin) => api.text.pluginTitle(plugin));
     setStatistics({ bars, played: undefined });
     void api.engine.renderHeadless(project, { maxTime: LONGEST_SECONDS }).then((render) => {
       if (!isLatest) return;
