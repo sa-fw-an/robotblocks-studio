@@ -13,6 +13,7 @@ const CHORD_MILLISECONDS = 100;
 const MILLISECONDS_PER_MINUTE = 60_000;
 // Lengths round to the nearest sixteenth note, the shortest.
 const SIXTEENTHS_PER_BEAT = 4;
+const SIXTEENTHS_PER_WHOLE_NOTE = 16;
 
 /** How many sixteenth notes long a time is at this tempo (beats a minute, a beat being a quarter note). */
 export function sixteenthsOf(milliseconds: number, bpm: number): number {
@@ -55,8 +56,8 @@ function greatestDivisor(left: number, right: number): number {
 
 /** A note's value as a note value slot saves it: 4 sixteenths is `1/4`, 6 is `3/8`. */
 export function noteValueText(sixteenths: number): string {
-  const divisor = greatestDivisor(sixteenths, 16);
-  return `${String(sixteenths / divisor)}/${String(16 / divisor)}`;
+  const divisor = greatestDivisor(sixteenths, SIXTEENTHS_PER_WHOLE_NOTE);
+  return `${String(sixteenths / divisor)}/${String(SIXTEENTHS_PER_WHOLE_NOTE / divisor)}`;
 }
 
 // Each key writes the kind of block it came from.
