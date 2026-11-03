@@ -6,7 +6,7 @@ import clearMediaBlock from './blocks/clear-media';
 import speakBlock from './blocks/speak';
 import playSoundFileBlock from './blocks/play-sound-file';
 import stopSoundFileBlock from './blocks/stop-sound-file';
-import { AddFileButton } from './add-file-button';
+import { AddFileInput, pickFile } from './add-file';
 import colors from './colors';
 import {
   findMediaState,
@@ -43,7 +43,9 @@ export default definePlugin({
       space: 'toolbar.end',
       order: 200,
       label: 'media.add-file.label',
-      view: AddFileButton,
+      icon: 'addImage',
+      view: AddFileInput,
+      act: pickFile,
     },
   ],
   start(api) {

@@ -97,8 +97,9 @@ async function startPage(): Promise<void> {
     ...NO_USER_SETTINGS,
     clock: baseClock,
     timer: makeWorkerTimer(),
-    // This test page has no live regions, so what plugins announce goes nowhere.
+    // This test page has no live regions and no notifications, so what plugins say goes nowhere.
     announce: () => undefined,
+    notify: () => undefined,
     assets: NO_ASSETS,
     reportError: (error) => {
       window.reportError(error);

@@ -32,6 +32,7 @@ test('the sound check books a steady beat from two threads at exact run times', 
     clock,
     timer: clock,
     announce: () => undefined,
+    notify: () => undefined,
     assets: NO_ASSETS,
     reportError: (error) => {
       throw error;

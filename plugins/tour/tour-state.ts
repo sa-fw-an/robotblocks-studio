@@ -72,6 +72,11 @@ export function startTourState(api: PluginApi): TourState {
   return tour;
 }
 
+/** Opens the tour's slides: the toolbar button, its More item and Settings › Project all do this (09 §11.3). */
+export function openTour(api: PluginApi): void {
+  findTour(api).openSlides();
+}
+
 export function findTour(api: PluginApi): TourState {
   const tour = tours.get(api);
   if (tour === undefined) throw new Error('The tour plugin has not started');

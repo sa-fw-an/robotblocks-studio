@@ -24,6 +24,7 @@
   .rbs-bubble,
   .rbs-trash-panel,
   .rbs-notice,
+  .rbs-notification,
   .rbs-tool-window {
     animation: rbs-rise var(--rbs-motion-normal) var(--rbs-ease-out) both;
   }

@@ -7,7 +7,7 @@ import { afterEach, expect, test } from 'vitest';
 import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
-import { TourButton } from '../tour-button';
+import { TourPiece } from './show-tour';
 
 afterEach(() => {
   cleanup();
@@ -47,7 +47,7 @@ async function showTurtleSlide(isTurtleOn: boolean): Promise<HTMLElement> {
       throw error;
     },
   });
-  render(<TourButton api={kernel.apiFor(info.name)} />);
+  render(<TourPiece api={kernel.apiFor(info.name)} />);
   fireEvent.click(screen.getByRole('button', { name: 'tour.start' }));
   fireEvent.click(screen.getByRole('button', { name: 'tour.nextSlide' }));
   return screen.getByRole('dialog', { name: 'tour.slidesTitle' });

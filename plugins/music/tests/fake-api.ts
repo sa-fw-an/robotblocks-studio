@@ -21,6 +21,7 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
     },
     text: { find: (key) => key, pluginTitle: (plugin) => plugin },
     announce: () => undefined,
+    notify: () => undefined,
     program: { read: () => ({}) as never, apply: () => undefined, findSlotValues: () => [] },
     engine: {
       trigger: () => undefined,

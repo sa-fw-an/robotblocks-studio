@@ -33,6 +33,11 @@
   }
 }
 
+/* A piece moved into More has no button here, only what its view opens, so it takes no room in the row (09 §3.2). */
+.rbs-space-item[data-moved] {
+  display: contents;
+}
+
 .rbs-title {
   display: flex;
   flex-direction: column;
@@ -80,6 +85,11 @@
 .rbs-icon-stop,
 .rbs-icon-step {
   fill: currentColor;
+}
+
+/* More's three dots are drawn a little bolder, so they read as dots. */
+.rbs-icon-more {
+  stroke-width: 2.75;
 }
 
 /* Icons that point a way flip in right to left; Play and Step don't (09 §9.5). */

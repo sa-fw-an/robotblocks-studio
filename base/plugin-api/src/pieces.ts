@@ -14,7 +14,13 @@ export type PieceDefinition = {
   order: number;
   // A full text key, like `logic.title`.
   label: string;
-  view: ComponentType<PieceProps>;
+  // What the piece draws. A piece with `act` draws no toolbar button of its own, only what the button opens.
+  view?: ComponentType<PieceProps>;
+  // A toolbar piece's icon, one of the base's icon names. An unknown name shows the plain plugin icon (09 §3.2).
+  icon?: string;
+  // What pressing a toolbar piece does. With it, the base draws the piece's button from `label` and `icon`, and
+  // moves it into More when the toolbar is too narrow. A piece without `act` draws itself and always stays.
+  act?: (api: PluginApi) => void;
   // Only for the stage space: width ÷ height. The stage card keeps it and never stretches the view (09 §4.1).
   aspectRatio?: number;
 };
