@@ -25,6 +25,7 @@ async function showMyProjects() {
       findText={findText}
       announcer={announcer}
       onOpened={(problems) => reports.push(problems)}
+      mergeSpot={() => ({ x: 900, y: 40 })}
     />,
   );
   await screen.findByText('Untitled');

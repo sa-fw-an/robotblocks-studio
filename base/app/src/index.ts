@@ -73,6 +73,7 @@ export type { PluginOffer } from './window/OpenReportDialog';
 export type { UserSettings } from './window/user-settings';
 export { makeBlockEditor, makeEditorState } from './editor/block-editor';
 export { makeFragments } from './editor/fragments';
+export { findMergeSpot } from './editor/merge-spot';
 export { makeKeyboardParts } from './editor/keyboard-parts';
 export type { BlockEditor, BlockEditorParts, EditorState } from './editor/block-editor';
 export type { MeasureText } from './editor/layout-types';

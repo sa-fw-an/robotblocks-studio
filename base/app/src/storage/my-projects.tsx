@@ -1,4 +1,5 @@
 import './my-projects.css';
+import type { Position } from '@rbs/plugin-api';
 import type { OpenProblem } from '@rbs/program';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
@@ -6,6 +7,8 @@ import { downloadFile, Icon } from '@rbs/plugin-api';
 import { EmptyState } from '../window/EmptyState';
 import { FileButton } from '../window/FileButton';
 import type { ChooseForSameProject } from './project-files';
+import { OpenChoiceQuestion, openAsChosen, useOpenChoice } from './open-choice';
+import type { OpenChoice } from './open-choice';
 import { ProjectRow } from './project-row';
 import type { ProjectStorage } from './project-storage';
 import type { ProjectSummary } from './project-store';
@@ -16,8 +19,10 @@ export type MyProjectsProps = {
   storage: ProjectStorage;
   findText: FindText;
   announcer: Pick<Announcer, 'announce'>;
-  /** Called after a project opens or a new one starts, with what the open check found (05 §6). */
+  /** Called after a project opens, merges or a new one starts, with what the open check found (05 §6). */
   onOpened: (problems: OpenProblem[]) => void;
+  /** Where a merged project's blocks go: beside the open project's blocks, not on them. */
+  mergeSpot: () => Position;
 };
 
 async function readBytes(file: File): Promise<Uint8Array> {
@@ -61,7 +66,7 @@ function ProjectList(props: {
   findText: FindText;
   storage: ProjectStorage;
   attempt: Attempt;
-  openAndReport: (open: () => Promise<OpenProblem[]>) => Promise<void>;
+  openRow: (project: ProjectSummary) => Promise<void>;
 }) {
   const { storage, attempt } = props;
   if (props.projects.length === 0) {
@@ -74,7 +79,7 @@ function ProjectList(props: {
           key={project.id}
           project={project}
           findText={props.findText}
-          onOpen={() => void props.openAndReport(() => storage.openProject(project.id))}
+          onOpen={() => void props.openRow(project)}
           onRename={(title) => void attempt(() => storage.renameProject(project.id, title))}
           onDelete={() => void attempt(() => storage.deleteProject(project.id))}
         />
@@ -83,13 +88,46 @@ function ProjectList(props: {
   );
 }
 
-// A new project counts as opened too, so whoever showed My Projects can close it.
-function openingActions({ storage, onOpened }: MyProjectsProps, attempt: Attempt) {
+type Asking = {
+  props: MyProjectsProps;
+  askHowToOpen: (title: string) => Promise<OpenChoice | undefined>;
+};
+
+// The open project merged into itself would only copy its blocks, so it just opens again.
+async function openStored({ props, askHowToOpen }: Asking, project: ProjectSummary) {
+  const { storage } = props;
+  const isOpen = project.id === storage.currentProject().id;
+  const choice = isOpen ? 'replace' : await askHowToOpen(project.title);
+  const ways = {
+    replace: () => storage.openProject(project.id),
+    merge: (at: Position) => storage.mergeProject(project.id, at),
+  };
+  return openAsChosen(choice, ways, props.mergeSpot);
+}
+
+async function openFile({ props, askHowToOpen }: Asking, file: File, choose: ChooseForSameProject) {
+  const { storage } = props;
+  const choice = await askHowToOpen(file.name);
+  const bytes = await readBytes(file);
+  const ways = {
+    replace: () => storage.openFromFile(bytes, choose),
+    merge: (at: Position) => storage.mergeFromFile(bytes, at),
+  };
+  return openAsChosen(choice, ways, props.mergeSpot);
+}
+
+// A new project counts as opened too, so whoever showed My Projects can close it. Cancel opens nothing.
+function openingActions(asking: Asking, attempt: Attempt) {
+  const { storage, onOpened } = asking.props;
+  const openAndReport = (open: () => Promise<OpenProblem[] | undefined>) =>
+    attempt(async () => {
+      const problems = await open();
+      if (problems !== undefined) onOpened(problems);
+    });
   return {
-    openAndReport: (open: () => Promise<OpenProblem[]>) =>
-      attempt(async () => {
-        onOpened(await open());
-      }),
+    openRow: (project: ProjectSummary) => openAndReport(() => openStored(asking, project)),
+    openFile: (file: File, choose: ChooseForSameProject) =>
+      openAndReport(() => openFile(asking, file, choose)),
     startNewProject: () =>
       attempt(async () => {
         await storage.newProject();
@@ -102,7 +140,8 @@ function openingActions({ storage, onOpened }: MyProjectsProps, attempt: Attempt
 export function MyProjects(props: MyProjectsProps) {
   const { storage, findText } = props;
   const { projects, pendingChoice, problemText, choose, attempt } = useMyProjects(props);
-  const { openAndReport, startNewProject } = openingActions(props, attempt);
+  const { question, askHowToOpen } = useOpenChoice(storage);
+  const { openRow, openFile, startNewProject } = openingActions({ props, askHowToOpen }, attempt);
   // The dialog around it shows the title, so the area is named but has no second heading.
   return (
     <section className="rbs-my-projects" aria-label={findText('storage.myProjects')}>
@@ -115,9 +154,7 @@ export function MyProjects(props: MyProjectsProps) {
           label={findText('storage.openFile')}
           icon="upload"
           accept=".rbs,.json"
-          onFile={(file) =>
-            void openAndReport(async () => storage.openFromFile(await readBytes(file), choose))
-          }
+          onFile={(file) => void openFile(file, choose)}
         />
       </div>
       {problemText !== '' && <p className="rbs-my-projects-problem">{problemText}</p>}
@@ -126,7 +163,7 @@ export function MyProjects(props: MyProjectsProps) {
         findText={findText}
         storage={storage}
         attempt={attempt}
-        openAndReport={openAndReport}
+        openRow={openRow}
       />
       <BackupButtons storage={storage} findText={findText} attempt={attempt} choose={choose} />
       {pendingChoice !== undefined && (
@@ -136,6 +173,7 @@ export function MyProjects(props: MyProjectsProps) {
           onAnswer={pendingChoice.answer}
         />
       )}
+      {question !== undefined && <OpenChoiceQuestion question={question} findText={findText} />}
     </section>
   );
 }
