@@ -7,7 +7,7 @@ import type { Spot } from '../spots';
 import type { BlockEditor } from './block-editor';
 import { BlockPicture } from './block-parts';
 import { makeNewBlock } from './block-steps';
-import { cancelDrag, endDrag, findGrab, moveDrag, startDrag } from './drag-control';
+import { cancelDrag, clientPoint, endDrag, findGrab, moveDrag, startDrag } from './drag-control';
 import { makeMoveStep } from './move-step';
 import type { StackLayout } from './layout-types';
 import type { MovingBlocks } from './moving-blocks';
@@ -45,29 +45,35 @@ function isScrollingList(start: ReactPointerEvent, moved: PointerEvent): boolean
 }
 
 // Dragging a palette row out makes its new blocks, like a block with its slots' defaults (08 §5, §6.1).
+// A finger held still first picks the block up, so it then drags out in any direction, even up or down.
 function pressPaletteBlock(
   editor: BlockEditor,
   makeMoving: MakeMoving,
   event: ReactPointerEvent,
-  onDragStart: (isTakingOut: boolean) => void,
+  onPickUp: (isTakingOut: boolean) => void,
 ): void {
   if (event.button !== 0) return;
   // The grab is in world px, and the palette draws blocks at the block size (09 §8.1).
   // Measured from the drawn block, not from its row, which is indented in the tree.
   const drawn = event.currentTarget.querySelector('.rbs-palette-frame') ?? event.currentTarget;
   const grab = findGrab(event, drawn, editor.workspace.getState().blockScale);
+  let isHeld = false;
   followPress(event, {
+    doesHoldPickUp: true,
     onTap: () => undefined,
-    onLongPress: () => undefined,
+    onLongPress: () => {
+      isHeld = true;
+      onPickUp(true);
+    },
     onDragStart: (moved) => {
-      const isScrolling = isScrollingList(event, moved);
-      onDragStart(!isScrolling);
+      const isScrolling = !isHeld && isScrollingList(event, moved);
+      onPickUp(!isScrolling);
       if (isScrolling) return;
       const moving = makeMoving();
       if (moving !== undefined) startDrag(editor, moving, moved, grab);
     },
     onDragMove: (moved) => {
-      moveDrag(editor, moved);
+      moveDrag(editor, clientPoint(moved));
     },
     onDragEnd: (moved) => {
       endDrag(editor, moved);
@@ -85,7 +91,7 @@ export function usePaletteRowPress(
   makeMoving: MakeMoving,
   onTakenOut?: () => void,
 ) {
-  // A drag that ends on its own palette row also clicks it; that click must not add a second block.
+  // A drag or a long press that ends on its own palette row also clicks it; that click must not add a block.
   const wasDragged = useRef(false);
   return {
     onPointerDown: (event: ReactPointerEvent) => {

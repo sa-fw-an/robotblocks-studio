@@ -244,6 +244,45 @@ test('a finger moving up over a palette block scrolls the list: no drag starts a
   expect(Object.keys(mounted.source.read().blocks)).toHaveLength(0);
 });
 
+// A long press is 500 ms (08 §13.1).
+const LONG_PRESS_WAIT_MS = 550;
+
+test('a finger held on a palette block picks it up, so moving down then drags it out', async () => {
+  const mounted = await mountEditor(emptyProject);
+  const pointer = { pointerId: 2, pointerType: 'touch', button: 0, isPrimary: true };
+
+  fireEvent.pointerDown(row('step 0'), { ...pointer, clientX: 0, clientY: 0 });
+  await new Promise((resolve) => setTimeout(resolve, LONG_PRESS_WAIT_MS));
+  fireEvent.pointerMove(window, { ...pointer, clientX: 10, clientY: 150 });
+  fireEvent.pointerUp(window, { ...pointer, clientX: 10, clientY: 150 });
+
+  expect(mounted.source.read().stacks).toEqual([expect.objectContaining({ x: 10, y: 150 })]);
+});
+
+test('while a block is dragged out, a finger moving does not scroll the palette list', async () => {
+  await mountEditor(emptyProject);
+  const pointer = { pointerId: 2, pointerType: 'touch', button: 0, isPrimary: true };
+  fireEvent.pointerDown(row('step 0'), { ...pointer, clientX: 0, clientY: 0 });
+  fireEvent.pointerMove(window, { ...pointer, clientX: 200, clientY: 20 });
+
+  const scroll = new Event('touchmove', { cancelable: true });
+  window.dispatchEvent(scroll);
+
+  expect(scroll.defaultPrevented).toBe(true);
+  fireEvent.pointerUp(window, { ...pointer, clientX: 200, clientY: 20 });
+});
+
+test('a finger held on a palette block and let go without moving adds no block', async () => {
+  const mounted = await mountEditor(emptyProject);
+  const pointer = { pointerId: 2, pointerType: 'touch', button: 0, isPrimary: true };
+
+  fireEvent.pointerDown(row('step 0'), { ...pointer, clientX: 40, clientY: 100 });
+  await new Promise((resolve) => setTimeout(resolve, LONG_PRESS_WAIT_MS));
+  fireEvent.pointerUp(window, { ...pointer, clientX: 40, clientY: 100 });
+
+  expect(Object.keys(mounted.source.read().blocks)).toHaveLength(0);
+});
+
 test('a drag that ends on its own palette block adds no block', async () => {
   const mounted = await mountEditor(emptyProject);
   const block = row('step 0');
