@@ -87,6 +87,7 @@ async function startTurtles(
     presetSettings: {},
     ...NO_USER_SETTINGS,
     announce: () => undefined,
+    notify: () => undefined,
     assets: NO_ASSETS,
     reportError: (error) => {
       throw error;

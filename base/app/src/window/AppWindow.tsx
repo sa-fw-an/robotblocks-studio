@@ -4,6 +4,8 @@ import { useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
+import { Notifications } from '../notifications/Notifications';
+import type { NotificationStore } from '../notifications/notification-store';
 import type { ProjectSource } from '../project-source';
 import type { AppStorage } from '../storage';
 import type { ProjectStorage } from '../storage/index';
@@ -64,6 +66,8 @@ export type AppWindowProps = {
   languages: Readonly<Record<string, string>>;
   // The app's one screen-reader voice (09 §13.1).
   announcer: Announcer;
+  // What plugins and the App send with `notify`, shown under the toolbar (09 §10).
+  notifications: NotificationStore;
   // Settings' Project section saves and opens projects here (09 §5).
   projectStorage: ProjectStorage;
   // The example projects Settings' Project section offers; the join holds their files.
@@ -282,6 +286,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
         slowSeconds: settings.slowSpeed,
         choosePhoneView: phone.choose,
       })}
+      <Notifications store={props.notifications} findText={findText} />
       <WindowMiddle
         {...props}
         registry={kernel.registry}

@@ -158,6 +158,7 @@ export async function runExample(fileText: string): Promise<ExampleRun> {
     presetSettings: {},
     ...NO_USER_SETTINGS,
     announce: () => undefined,
+    notify: () => undefined,
     assets: { ...NO_ASSETS, read: readExampleAsset },
     reportError: (error) => {
       throw error;

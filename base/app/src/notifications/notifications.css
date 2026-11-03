@@ -1,0 +1,87 @@
+/* Notifications: banners under the toolbar and toasts over the top of the blocks (09 §10).
+   Colours come only from the theme's CSS variables (09 §8). Sides are start and end, so they flip in right to left. */
+
+.rbs-notification {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.25rem;
+  padding-inline: 1rem 0.25rem;
+  color: var(--ui-text);
+  font-size: var(--rbs-text-md);
+}
+
+.rbs-notification-words {
+  flex: 1;
+  margin: 0;
+  padding-block: 0.5rem;
+}
+
+.rbs-notification-count {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  font-weight: var(--rbs-weight-strong);
+  unicode-bidi: plaintext;
+}
+
+.rbs-notification-action {
+  flex: none;
+  min-height: var(--rbs-touch);
+  padding-inline: 0.875rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  font-weight: var(--rbs-weight-strong);
+  cursor: pointer;
+}
+
+/* A banner pushes the window down instead of covering it, so the run controls above it stay free. */
+.rbs-banners > .rbs-notification {
+  border-block-end: 1px solid var(--ui-border);
+  background: color-mix(in srgb, var(--ui-warning) 12%, var(--ui-panel));
+}
+
+.rbs-banners > .rbs-notification[data-kind='error'] {
+  border-block-end-color: var(--ui-error);
+  background: color-mix(in srgb, var(--ui-error) 10%, var(--ui-panel));
+}
+
+.rbs-notification[data-kind='error'] > .rbs-icon {
+  flex: none;
+  color: var(--ui-error);
+}
+
+/* Toasts hang from just under the toolbar and banners, over the blocks and tool windows but under a
+   full-screen stage. The layer takes no room and no presses; only the toasts do. */
+.rbs-toast-layer {
+  position: relative;
+  z-index: 14;
+  height: 0;
+}
+
+.rbs-toasts {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.rbs-toasts > .rbs-notification {
+  width: min(26rem, 100%);
+  box-sizing: border-box;
+  border-radius: var(--rbs-radius-panel);
+  border: 1px solid var(--ui-border);
+  background: var(--ui-panel);
+  box-shadow: var(--rbs-shadow);
+  pointer-events: auto;
+}
+
+/* The close button's tip would hang past a toast's edge, so it hangs toward the inside, as in headers. */
+.rbs-notification .rbs-icon-button[data-tip]::after {
+  inset-inline-end: 0;
+  transform-origin: var(--rbs-tip-end-origin);
+}
