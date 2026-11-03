@@ -3,6 +3,8 @@ import { createStore } from 'zustand/vanilla';
 import type { StoreApi } from 'zustand/vanilla';
 import type { ProjectSource } from '../project-source';
 import type { Fragments } from './fragments';
+import { keepTrash, readKeptTrash } from './trash-keeping';
+import type { ViewStates } from './trash-keeping';
 
 // The trash keeps the last 50 deletes per project; the oldest drop off (08 §9).
 const TRASH_LIMIT = 50;
@@ -20,15 +22,50 @@ export type TrashItem = {
   deletedAt: number;
 };
 
-/** The trash is editor view state, like zoom and pan: memory only for now, newest first (08 §3, §9). */
-export type Trash = StoreApi<{ items: TrashItem[] }>;
+type TrashState = {
+  items: TrashItem[];
+  // The project this trash belongs to; undefined while its kept trash is still loading.
+  projectId?: string;
+};
 
-/** Makes the trash. Undoing a delete takes it back out, and another project starts with an empty trash (08 §9). */
-export function makeTrash(source: Pick<ProjectSource, 'subscribe'>): Trash {
-  const trash = createStore<{ items: TrashItem[] }>()(() => ({ items: [] }));
+/** The trash is editor view state, like zoom and pan, kept per project in this browser, newest first (08 §3, §9). */
+export type Trash = StoreApi<TrashState>;
+
+// The open project may change while its trash loads; then the newer open loads its own.
+// A delete made while it loads is newer than the kept trash, so it goes first and is kept too.
+async function loadTrash(
+  trash: Trash,
+  source: Pick<ProjectSource, 'read'>,
+  viewStates: ViewStates,
+): Promise<void> {
+  const projectId = source.read().id;
+  trash.setState({ items: [], projectId: undefined });
+  const kept = await readKeptTrash(viewStates, projectId);
+  if (source.read().id !== projectId) return;
+  const items = [...trash.getState().items, ...kept].slice(0, TRASH_LIMIT);
+  trash.setState({ items, projectId });
+  if (items.length !== kept.length) await keepTrash(viewStates, projectId, items);
+}
+
+// Every change is kept at once. Loading a project's trash is not a change, so it is not written back.
+function keepEveryChange(trash: Trash, viewStates: ViewStates): void {
+  trash.subscribe((state, previous) => {
+    if (state.projectId === undefined || state.projectId !== previous.projectId) return;
+    if (state.items !== previous.items) void keepTrash(viewStates, state.projectId, state.items);
+  });
+}
+
+/** Makes the trash of the open project. Undoing a delete takes it back out, and each project has its own trash (08 §9). */
+export function makeTrash(
+  source: Pick<ProjectSource, 'read' | 'subscribe'>,
+  viewStates: ViewStates,
+): Trash {
+  const trash = createStore<TrashState>()(() => ({ items: [] }));
+  keepEveryChange(trash, viewStates);
+  void loadTrash(trash, source, viewStates);
   source.subscribe((update) => {
     if (update.kind === 'opened') {
-      trash.setState({ items: [] });
+      void loadTrash(trash, source, viewStates);
       return;
     }
     if (update.kind !== 'changed' || update.change.source !== 'undo') return;
