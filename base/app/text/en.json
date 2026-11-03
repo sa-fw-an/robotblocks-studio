@@ -463,7 +463,7 @@
     "help": "Help",
     "example": {
       "title": "Example: drag it out, or tap to add it",
-      "add": "Add the example for {block}"
+      "add": "Add the example for {block}: {words}"
     },
     "duplicate": "Duplicate",
     "duplicateJustThis": "Duplicate just this block",

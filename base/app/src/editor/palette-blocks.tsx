@@ -117,6 +117,14 @@ function paletteBlockName(layout: StackLayout): string {
   return [top?.label ?? '', ...(top?.slots.map((slot) => slot.fullText) ?? [])].join(' ').trim();
 }
 
+/** Every word a stack's picture shows, block by block, like "repeat 4 forward 100", so a button showing it can be named by what it shows. */
+export function stackWords(layout: StackLayout): string {
+  return layout.boxes
+    .flatMap((box) => [box.label, ...box.slots.map((slot) => slot.fullText)])
+    .join(' ')
+    .trim();
+}
+
 /** A palette block, drawn like the new block it adds, laid out once. Undefined for a block no plugin that is on adds. */
 export function usePaletteLayout(editor: BlockEditor, fullName: string) {
   return useMemo(() => {

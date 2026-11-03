@@ -349,8 +349,9 @@
   pointer-events: none;
 }
 
-/* The palette block's name, read by screen readers; the picture shows the same words (08 §14). */
-.rbs-palette-name {
+/* The palette block's name, and a help example's, read by screen readers; the picture shows the same words (08 §14). */
+.rbs-palette-name,
+.rbs-block-example-name {
   position: absolute;
   width: 1px;
   height: 1px;

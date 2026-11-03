@@ -6,7 +6,7 @@ import { listTemplateBlocks } from '@rbs/kernel';
 import type { TemplateBlock } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
 import type { BlockEditor } from './block-editor';
-import { PaletteFrame, usePaletteRowPress } from './palette-blocks';
+import { PaletteFrame, stackWords, usePaletteRowPress } from './palette-blocks';
 import { stackToMoving } from './template-blocks';
 
 // Every block the palettes show: their blocks, and the blocks inside their templates (03 §10.2, 04 §11.2).
@@ -67,13 +67,17 @@ export function BlockExample({ editor, fullName, onTakenOut }: BlockExampleProps
   return (
     <div className="rbs-block-example">
       <span className="rbs-block-example-title">{editor.findText('editor.example.title')}</span>
-      <button
-        type="button"
-        className="rbs-block-example-stack"
-        aria-label={fillWords(editor.findText('editor.example.add'), { block: label })}
-        {...press}
-      >
-        <PaletteFrame layout={layout} scale={scale} />
+      <button type="button" className="rbs-block-example-stack" {...press}>
+        {/* Named by its hidden words, which say what the picture shows, so the picture is not read again. */}
+        <span aria-hidden="true">
+          <PaletteFrame layout={layout} scale={scale} />
+        </span>
+        <span className="rbs-block-example-name">
+          {fillWords(editor.findText('editor.example.add'), {
+            block: label,
+            words: stackWords(layout),
+          })}
+        </span>
       </button>
     </div>
   );
