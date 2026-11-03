@@ -1,8 +1,8 @@
 # live-score plugin
 
 The Live score tool: the program drawn as sheet music while it plays, one timeline for every
-turtle (thread). It draws only what really played, from messages; the project is read only to
-find the loop block round a note.
+turtle (thread). It draws only what really played, from messages; the project is read only for
+a stack's pickup and for edits.
 
 ## Blocks
 
@@ -55,8 +55,7 @@ find the loop block round a note.
   order). Left and Right move from note to note in time; Up and Down move to the nearest note on
   the staff above or below. Each note reads out what it is and where, like "C 4, quarter note,
   bar 2, turtle 1"; a drum says its name, a move what it did and when. Picked shows in accent.
-- **Click to find:** clicking a note, drum or move (or Enter on it) shows the block that played
-  it in the editor, through `api.tools.showBlock`.
+- **Click to find:** a click on a note, drum or move (or Enter) shows its block (`showBlock`).
 - **Editing:** the score changes the blocks, never a copy, one edit step per change (source
   `tool`), so Undo works. A status line under the score says what changed, or why it couldn't;
   screen readers say it politely. Only a value typed into the slot can change; a value from a
@@ -92,12 +91,13 @@ find the loop block round a note.
   note, or P on it, plays it once (at most 0.4 s): its pitches at music's `hz` on its own
   instrument, or on the drum staff its drums. A bar's number (Enter, Space or a click) replays
   that bar of that thread at its own timing, booked on the sound clock.
-- **Loop brackets:** logic's loops send `logic.passStarted` as each pass begins. Each run of a
-  loop (its passes from 1 on) gets a thin bracket above the thread's staves, marked "×4", with a
-  light divider where each later pass starts. It spans the notes and moves after the run's first
-  pass, until that loop's next run, whose block sits in the loop's mouth (walking up the project's
-  links). Nested loops stack, the outer one higher. A bracket is a button in the keyboard order:
-  a click or Enter shows its loop block.
+- **Loop brackets:** logic's loops send `logic.passStarted` as each pass begins and
+  `logic.loopEnded` when they finish. Each run of a loop (its passes from 1 on) gets a thin
+  bracket above the thread's staves, marked "×4", with a light divider where each later pass
+  starts. A thread plays one thing after another, so it spans everything from the run's first
+  pass to its end, notes from an action called in the loop too (a run not ended yet spans all
+  since). Nested loops stack, the outer one higher. A bracket is a button: a click or Enter shows
+  its loop block.
 - **Bar lines** come from the written bars: one before the first note or rest of each bar. Every
   bar has its number: a button in the keyboard order, its tooltip "Play bar 3". A new meter
   starts a new bar at the thread's next note. A key or meter change at a bar line sits just after
@@ -138,7 +138,7 @@ The parts, each in its own file:
 - `music`: the notes it draws come from `music.notePlayed`, the bars from `music.meterChanged`.
 - `score`: writes the notes and places the drums, by the sheet music exporters' rules.
 - `drums`, `turtle` (optional): drums only play with drums on; moves come from `turtle.moved`.
-- `logic` (optional): the loop brackets come from `logic.passStarted`.
+- `logic` (optional): the loop brackets come from `logic.passStarted` and `logic.loopEnded`.
 - `sound` (optional): playback, and instrument names; without it, nothing plays.
 
 ## Services it gives

@@ -110,9 +110,9 @@ function percussionLine(parts: StaffParts, hasTempo: boolean): Staff | undefined
 
 // A thread's staves, top to bottom; a staff shows only once something lands on it (11 §6.4).
 function threadStaves(parts: StaffParts, isPianoRoll: boolean): Staff[] {
-  const { api, thread, bars, width, labels } = parts;
+  const { thread, bars, width, labels } = parts;
   const staves: Staff[] = [];
-  const brackets = findLoopBrackets(api.program.read(), thread);
+  const brackets = findLoopBrackets(thread);
   if (brackets.length > 0) {
     staves.push({
       kind: 'loops',
