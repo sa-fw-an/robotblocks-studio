@@ -1,4 +1,4 @@
-import type { Shape } from '@rbs/plugin-api';
+import type { Shape } from './blocks';
 import {
   ARM_WIDTH,
   CORNER_RADIUS,
