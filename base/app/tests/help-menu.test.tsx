@@ -1,0 +1,47 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { afterEach, expect, test } from 'vitest';
+import { showWindow } from './window-setup';
+
+afterEach(cleanup);
+
+function openHelpMenu(): HTMLElement {
+  fireEvent.click(screen.getByRole('button', { name: 'Help' }));
+  return screen.getByRole('menu', { name: 'Help' });
+}
+
+// The sea plugin's harbour piece sits at 850 too, so it comes after the base's Help, as a tie gives the base first place.
+test('the Help button sits at order 850 in the toolbar end, ahead of Settings (09 §3.2)', async () => {
+  await showWindow();
+
+  const toolbar = screen.getByRole('banner', { name: 'Toolbar' });
+  const endItems = [
+    ...toolbar.querySelectorAll<HTMLElement>('.rbs-toolbar-end > [data-rbs-target]'),
+  ];
+  const targets = endItems.map((item) => item.dataset.rbsTarget);
+  expect(targets.slice(-3)).toEqual(['base.help', 'sea.harbour', 'base.settings']);
+});
+
+test('the Help button opens the Help menu, and a second press closes it', async () => {
+  await showWindow();
+
+  const menu = openHelpMenu();
+  expect(within(menu).getByRole('menuitem', { name: 'Keyboard shortcuts' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Help' }).getAttribute('aria-expanded')).toBe('true');
+
+  fireEvent.pointerDown(screen.getByRole('button', { name: 'Help' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Help' }));
+  expect(screen.queryByRole('menu', { name: 'Help' })).toBeNull();
+});
+
+test('Help ▸ Keyboard shortcuts opens the list of keys, and closing it gives focus back to Help', async () => {
+  await showWindow();
+
+  fireEvent.click(within(openHelpMenu()).getByRole('menuitem', { name: 'Keyboard shortcuts' }));
+  const dialog = screen.getByRole('dialog', { name: 'Keyboard shortcuts' });
+  expect(within(dialog).getByRole('row', { name: /Redo/ })).toBeTruthy();
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Close keyboard shortcuts' }));
+  expect(screen.queryByRole('dialog', { name: 'Keyboard shortcuts' })).toBeNull();
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Help' }));
+});

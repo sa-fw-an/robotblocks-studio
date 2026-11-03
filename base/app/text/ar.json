@@ -142,6 +142,7 @@
     "seed": "البذرة {seed}",
     "pieceFailed": "توقف هذا الجزء عن العمل",
     "openSettings": "الإعدادات",
+    "help": { "open": "مساعدة", "shortcuts": "اختصارات لوحة المفاتيح" },
     "settings": {
       "title": "الإعدادات",
       "close": "أغلق الإعدادات",

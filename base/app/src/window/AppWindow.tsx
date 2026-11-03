@@ -8,6 +8,7 @@ import type { ProjectSource } from '../project-source';
 import type { AppStorage } from '../storage';
 import type { ProjectStorage } from '../storage/index';
 import { listBaseSettings, readBaseSettings } from './base-settings';
+import { HelpButton } from './HelpButton';
 import type { BaseSettingValues } from './base-settings';
 import { useDrawingFrames } from './due-visuals';
 import type { ExampleProject } from './ExamplesList';
@@ -218,6 +219,19 @@ function drawStatusBar(
   );
 }
 
+function drawToolbar(props: AppWindowProps, parts: PieceParts, slowSeconds: number): ReactNode {
+  return (
+    <Toolbar
+      {...props}
+      slowSeconds={slowSeconds}
+      registry={props.kernel.registry}
+      parts={parts}
+      helpButton={<HelpButton findText={props.findText} />}
+      settingsButton={<SettingsButton {...props} />}
+    />
+  );
+}
+
 /** The whole window: its nine named spaces, filled by the base, the editor and the plugins' pieces (09 §3). */
 export function AppWindow(props: AppWindowProps): ReactNode {
   const { kernel, findText } = props;
@@ -243,13 +257,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
     <div ref={rootRef} className="rbs-window" {...phoneAttributes(isPhone, phone)}>
       <SkipLinks findText={findText} hasStage={hasStage} />
       {props.notices}
-      <Toolbar
-        {...props}
-        slowSeconds={settings.slowSpeed}
-        registry={kernel.registry}
-        parts={parts}
-        settingsButton={<SettingsButton {...props} />}
-      />
+      {drawToolbar(props, parts, settings.slowSpeed)}
       <WindowMiddle
         {...props}
         registry={kernel.registry}

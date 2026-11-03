@@ -42,7 +42,14 @@ function useMenuSpot(list: RefObject<HTMLDivElement | null>, at: Position): CSSP
   return spot;
 }
 
-type MenuProps = { label: string; at: Position; items: MenuItem[]; close: () => void };
+type MenuProps = {
+  label: string;
+  at: Position;
+  items: MenuItem[];
+  close: () => void;
+  // The button that opened the menu toggles it, so a press on it is not a press outside.
+  opener?: HTMLElement | null;
+};
 
 /** A normal list with arrow-key focus at a point on the page; Escape or a press outside closes it (08 §10, 09 §7). */
 export function Menu(props: MenuProps) {
@@ -53,7 +60,7 @@ export function Menu(props: MenuProps) {
   useEffect(() => {
     list.current?.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus();
   }, []);
-  useCloseOnPressOutside(list, props.close);
+  useCloseOnPressOutside(list, props.close, props.opener);
   return (
     <div
       ref={list}
