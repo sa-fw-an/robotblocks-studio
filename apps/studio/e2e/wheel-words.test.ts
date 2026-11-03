@@ -1,8 +1,6 @@
 import { expect, test } from '@playwright/test';
-import type { Locator, Page } from '@playwright/test';
-import { openApp, workspace } from './app-page';
 import { smallControls } from './phone-page';
-import { openTestProject } from './stage-page';
+import { openPicker, openWheel } from './stage-page';
 
 // A laptop, and the narrowest window that still draws wheels; a phone shows lists instead (08 §11.2).
 const VIEWPORTS = [
@@ -64,26 +62,6 @@ function findWordsUnderMiddle(): string[] {
       return !isApart;
     })
     .map((word) => word.textContent);
-}
-
-// Opens the test project, then the picker of one of its slots.
-async function openPicker(page: Page, slot: RegExp): Promise<void> {
-  await openApp(page);
-  await openTestProject(page, 'every-picker.json');
-  // Settings closes with My Projects and hands focus back to its button, so wait for that first.
-  await expect(page.getByRole('dialog', { name: 'My Projects' })).toBeHidden();
-  // By keyboard, so no banner or card over the slot can take the press.
-  await workspace(page).getByRole('button', { name: slot }).focus();
-  await page.keyboard.press('Enter');
-}
-
-// Opens the wheel picker of one of the test project's slots.
-async function openWheel(page: Page, slot: RegExp): Promise<Locator> {
-  await openPicker(page, slot);
-  // Found by its class, as on a phone the Settings dialog can still be open behind it.
-  const wheel = page.locator('.rbs-picker-panel .rbs-wheel');
-  await expect(wheel).toBeVisible();
-  return wheel;
 }
 
 for (const viewport of VIEWPORTS) {
