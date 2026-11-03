@@ -55,16 +55,23 @@ export async function writeMp4({ canvas, film, seconds, sound }: VideoParts): Pr
   await output.start();
   const soundSeconds = sound === undefined ? 0 : soundLength(sound) / sound.sampleRate;
   let soundAddedUntil = 0;
-  for (const time of frameTimes(seconds)) {
-    // The file is written in time order, so each second of sound goes in just before its pictures:
-    // then neither track waits long in memory for the other.
-    if (sound !== undefined && soundAddedUntil < soundSeconds && soundAddedUntil <= time) {
+  // Adds the next pieces of sound, in time order, until one starts after `limit` or the sound ends.
+  const addSoundUntil = async (limit: number) => {
+    if (sound === undefined) return;
+    while (soundAddedUntil <= limit && soundAddedUntil < soundSeconds) {
       await audio.add(new mediabunny.AudioSample(soundPiece(sound, soundAddedUntil)));
       soundAddedUntil += SOUND_PIECE_SECONDS;
     }
+  };
+  for (const time of frameTimes(seconds)) {
+    // The file is written in time order, so each second of sound goes in just before its pictures:
+    // then neither track waits long in memory for the other.
+    await addSoundUntil(time);
     film.paintAt(time);
     await video.add(time, 1 / FRAMES_PER_SECOND);
   }
+  // The sound can run a little past the last frame's time.
+  await addSoundUntil(soundSeconds);
   await output.finalize();
   const file = output.target.buffer;
   if (file === null) throw new Error('The MP4 file was not finished');

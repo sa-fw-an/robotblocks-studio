@@ -149,6 +149,16 @@ test('each second of sound goes in just before the frames of that second', async
   ]);
 });
 
+test('sound that runs past the last frame still goes in whole', async () => {
+  const { exportRender } = await startVideo(true, written.log);
+
+  // A 1.9 s video: its last frame is at 1.87 s, but the stand-in sound lasts 2.5 s.
+  await exportRender(renderOf([NOTE], 0.4));
+
+  expect(written.sounds.map((piece) => piece.timestamp)).toEqual([0, 1, 2]);
+  expect(written.log.at(-1)).toBe('sound 2');
+});
+
 test('a browser that can make pictures but not AAC sound makes a silent video', async () => {
   encoders.canEncodeSound = false;
   const { exportRender, offlineRenders } = await startVideo(true);
