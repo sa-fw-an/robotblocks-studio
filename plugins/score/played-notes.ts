@@ -24,7 +24,7 @@ export type PlayedNote = {
   articulation?: 'staccato' | 'slur';
   hairpin?: HairpinKind;
   isAccented: boolean;
-  // The volume its first pitch sounded at, 0 to 100, when known.
+  // The volume its first booked sound played at, 0 to 100, when known.
   volume?: number;
   // What the thread changed since its note before: key, meter or tempo.
   change?: PlayedChange;
@@ -46,41 +46,40 @@ type NotePlayed = {
   articulation?: 'staccato' | 'slur';
   hairpin?: HairpinKind;
   isAccented: boolean;
+  // How high each pitch really sounds, in the order of `pitches`.
+  hz: number[];
 };
 
-/** The hertz each pitch of a note sounded at, in order, and the volume of the first. */
-type Sounded = { hz: number[]; volume?: number };
-
-// A note's sounds are booked at the same run time as its message's `start`, one per pitch, in order.
+// A note's sounds are booked at the same run time as its message's `start`.
 function soundingKey(thread: number, at: number): string {
   return `${String(thread)}@${at.toFixed(9)}`;
 }
 
-function soundedByNote(bookings: readonly Booking[]): Map<string, Sounded> {
-  const found = new Map<string, Sounded>();
+// The volume of the first sound each note books. A pitch a tie holds on is not booked again, so hertz come from the message.
+function volumeByNote(bookings: readonly Booking[]): Map<string, number> {
+  const found = new Map<string, number>();
   for (const booking of bookings) {
     if (booking.name !== 'sound.note') continue;
     // The sound plugin records exactly SoundBookings['sound.note'] under this name (07 §13.2).
     const note = booking.data as SoundBookings['sound.note'];
     const key = soundingKey(Number(note.channel.split('/')[0]), note.at);
-    const sofar = found.get(key);
-    found.set(key, { hz: [...(sofar?.hz ?? []), note.hz], volume: sofar?.volume ?? note.volume });
+    if (!found.has(key)) found.set(key, note.volume);
   }
   return found;
 }
 
-function readNote(played: NotePlayed, sounded: Map<string, Sounded>): PlayedNote {
+function readNote(played: NotePlayed, volumes: Map<string, number>): PlayedNote {
   const { articulation, hairpin, isAccented } = played;
-  const sounds = sounded.get(soundingKey(played.thread, played.start));
+  const volume = volumes.get(soundingKey(played.thread, played.start));
   return {
-    pitches: played.pitches.map((text, index) => ({ text, hz: sounds?.hz[index] })),
+    pitches: played.pitches.map((text, index) => ({ text, hz: played.hz[index] })),
     drums: played.drums,
     start: readFraction(played.wholeNotesPlayed) ?? { top: 0, bottom: 1 },
     value: readFraction(played.noteValue) ?? { top: 0, bottom: 1 },
     isAccented,
     ...(articulation === undefined ? {} : { articulation }),
     ...(hairpin === undefined ? {} : { hairpin }),
-    ...(sounds?.volume === undefined ? {} : { volume: sounds.volume }),
+    ...(volume === undefined ? {} : { volume }),
   };
 }
 
@@ -124,7 +123,8 @@ function readNotePlayed(data: PlainValue): NotePlayed | undefined {
   if (typeof wholeNotesPlayed !== 'string' || typeof noteValue !== 'string') return undefined;
   const pitches = textListIn(data, 'pitches');
   const drums = textListIn(data, 'drums');
-  return { thread, start, wholeNotesPlayed, noteValue, pitches, drums, ...readMarkings(data) };
+  const hz = Array.isArray(data.hz) ? data.hz.filter((item) => typeof item === 'number') : [];
+  return { thread, start, wholeNotesPlayed, noteValue, pitches, drums, hz, ...readMarkings(data) };
 }
 
 // Thread ids count up from 1 in the order threads start, one `run.threadStarted` each (06 §5).
@@ -145,7 +145,7 @@ function startedThreads(messages: readonly SentMessage[]): PlayedThread[] {
 /** Every thread that played at least one note, with its notes, from a headless render. */
 export function readPlayedThreads(render: HeadlessRender): PlayedThread[] {
   const threads = startedThreads(render.messages);
-  const sounded = soundedByNote(render.bookings);
+  const volumes = volumeByNote(render.bookings);
   // Each thread's changes wait for its next note, which is where sheet music writes them.
   const waiting = new Map<number, PlayedChange>();
   for (const message of render.messages) {
@@ -157,7 +157,7 @@ export function readPlayedThreads(render: HeadlessRender): PlayedThread[] {
     if (played === undefined) continue;
     const change = waiting.get(played.thread);
     waiting.delete(played.thread);
-    const note = readNote(played, sounded);
+    const note = readNote(played, volumes);
     threads[played.thread - 1]?.notes.push(change === undefined ? note : { ...note, change });
   }
   return threads.filter((thread) => thread.notes.length > 0);
