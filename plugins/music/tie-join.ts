@@ -1,4 +1,5 @@
 import { addFractions } from '@rbs/plugin-api';
+import type { BlockId } from '@rbs/plugin-api';
 import type { PlannedNote } from './memory';
 
 function isSameList<Item>(first: readonly Item[], second: readonly Item[]): boolean {
@@ -24,11 +25,27 @@ function joinDrums(first: PlannedNote, second: PlannedNote): PlannedNote['drums'
   return [...first.drums, ...second.drums.filter(({ drum }) => isNew(drum))];
 }
 
+function blocksOfPitch(note: PlannedNote, index: number): BlockId[] {
+  const tied = note.tiedPitchBlocks[index];
+  if (tied !== undefined) return tied;
+  const pitch = note.pitches[index];
+  return pitch === undefined ? [] : [pitch.block];
+}
+
+// Each pitch keeps the block that gave it in every note joined, so a tool can change them all at once.
+function joinPitchBlocks(first: PlannedNote, second: PlannedNote): BlockId[][] {
+  return [...second.pitches.keys()].map((index) => [
+    ...blocksOfPitch(first, index),
+    ...blocksOfPitch(second, index),
+  ]);
+}
+
 // The joined note starts with the first note but sounds like the second, with both notes' drums.
 function join(first: PlannedNote, second: PlannedNote): PlannedNote {
   return {
     ...second,
     drums: joinDrums(first, second),
+    tiedPitchBlocks: joinPitchBlocks(first, second),
     start: first.start,
     soundLength: second.start - first.start + second.soundLength,
     wholeNotesBefore: first.wholeNotesBefore,

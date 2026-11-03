@@ -11,8 +11,9 @@ export type TempoStretch = { seconds: number; wholeNotes: Fraction; bpm: number 
 /** How many beats make a bar, and the note value of one beat, like 4 and 1/4 for 4/4. */
 export type Meter = { beatsPerBar: number; beatValue: Fraction };
 
-/** One pitch ready to play: its hertz, the words the `music.notePlayed` message uses for it, and the block that gave it. */
-type SoundingPitch = { hz: number; text: string; block: BlockId };
+/** One pitch ready to play: its hertz, the words the `music.notePlayed` message uses for it, the block that gave it,
+ * and the semitones the Holders around that block raise its written pitch (null when not one even shift). */
+type SoundingPitch = { hz: number; text: string; block: BlockId; shift: number | null };
 
 /** One drum ready to play, by instrument name, and the block that gave it. */
 type SoundingDrum = { drum: string; block: BlockId };
@@ -68,6 +69,10 @@ export type PlannedNote = {
   neighbour: PlannedNeighbour | null;
   // Inside a tie, the hertz of the pitches still sounding from the note before, which are not struck again.
   heldPitches: number[];
+  // For a note a tie joined from several: each pitch's block in every note joined, earlier first. Else empty.
+  tiedPitchBlocks: BlockId[][];
+  // The semitones the Holders around the note block raise a written pitch; null when not one even shift.
+  shift: number | null;
   start: number;
   end: number;
   soundLength: number;
