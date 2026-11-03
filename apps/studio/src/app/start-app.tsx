@@ -6,13 +6,14 @@ import {
   loadUserSettings,
   makeAnnouncer,
   makeEditorState,
+  makeNotificationStore,
   makeEditorView,
   makeOpenReport,
   makeToolStore,
   readBaseSettings,
   showDueVisuals,
 } from '@rbs/app';
-import type { Announcer, ToolStore } from '@rbs/app';
+import type { ToolStore } from '@rbs/app';
 import {
   makeAssetStore,
   openBrowserDatabase,
@@ -101,7 +102,7 @@ function startToolStore(base: Base): ToolStore {
 async function startParts(
   first: PluginSetView,
   opened: Opened,
-  announcer: Announcer,
+  voices: Pick<AppParts, 'announcer' | 'notifications'>,
 ): Promise<AppParts> {
   const base = first.base;
   const source = connectProgram(base.program, base.kernel.messages);
@@ -122,7 +123,7 @@ async function startParts(
     userSettings,
     run: connectRunSource(base, pluginSet),
     view: makeEditorView(),
-    announcer,
+    ...voices,
     otherTab,
     openReport,
     offer,
@@ -163,8 +164,9 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   const preset = findPreset(choice.presetId ?? DEFAULT_PRESET_ID, readCustomPresets(firstValues));
   // The timer is made before the base and the editor state after it, so a tick finds the state here.
   const started: { parts?: AppParts } = {};
-  // Made before the base, so plugins can speak from their start (09 §13.1).
+  // Made before the base, so plugins can speak and notify from their start (09 §10, §13.1).
   const announcer = makeAnnouncer();
+  const notifications = makeNotificationStore(announcer);
   const base = await startBase({
     catalog,
     chosen: choosePlugins(preset, choice.changes),
@@ -176,6 +178,7 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
       showHiddenTabVisuals(started.parts);
     }),
     announce: announcer.announce,
+    notify: notifications.notify,
     assets: makeAssetStore(database),
     reportError: (error) => {
       window.reportError(error);
@@ -184,7 +187,7 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   const parts = await startParts(
     { base, preset, changes: choice.changes },
     { database, channelName },
-    announcer,
+    { announcer, notifications },
   );
   started.parts = parts;
   createRoot(rootElement).render(

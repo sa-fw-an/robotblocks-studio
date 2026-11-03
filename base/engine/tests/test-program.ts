@@ -38,6 +38,7 @@ export function makeApi(project: () => Project, services: Record<string, object>
     settings: { read: (setting) => setting.default, change: () => undefined },
     text: { find: (key) => key, pluginTitle: (plugin) => plugin },
     announce: () => undefined,
+    notify: () => undefined,
     program: { read: project, apply: () => undefined, findSlotValues: () => [] },
     engine: {
       trigger: () => undefined,

@@ -143,6 +143,10 @@
     "pieceFailed": "توقف هذا الجزء عن العمل",
     "openSettings": "الإعدادات",
     "more": "المزيد",
+    "notifications": {
+      "close": "إغلاق",
+      "count": "×{count}"
+    },
     "help": {
       "open": "مساعدة",
       "blockHelp": "مساعدة الكتل",

@@ -24,6 +24,7 @@ const NO_API: PluginApi = {
   settings: { read: notInThisTest, change: notInThisTest },
   text: { find: notInThisTest, pluginTitle: notInThisTest },
   announce: notInThisTest,
+  notify: notInThisTest,
   program: { read: notInThisTest, apply: notInThisTest, findSlotValues: notInThisTest },
   engine: {
     trigger: notInThisTest,

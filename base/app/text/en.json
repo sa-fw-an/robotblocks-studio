@@ -145,6 +145,10 @@
     "pieceFailed": "This part stopped working",
     "openSettings": "Settings",
     "more": "More",
+    "notifications": {
+      "close": "Close",
+      "count": "×{count}"
+    },
     "help": {
       "open": "Help",
       "blockHelp": "Block help",

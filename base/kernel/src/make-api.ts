@@ -2,6 +2,7 @@ import type {
   BlockId,
   EngineApi,
   MessagesApi,
+  NotificationKind,
   PlainValue,
   PluginApi,
   PluginContents,
@@ -18,6 +19,13 @@ import type { Registry } from './registry';
 // The base's own topics. Any plugin may listen to them; only the base sends them (03 §7).
 const BASE_TOPICS = ['run', 'time', 'program', 'app', 'settings', 'plugins', 'network'];
 
+/** A notification with its words found, as the window shows it (09 §10). */
+export type WindowNotification = {
+  kind: NotificationKind;
+  words: string;
+  action?: { words: string; act: () => void };
+};
+
 /** The parts of the upper layers that the entry hands the Kernel, so they show up on each `api` (02 §1). */
 export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time' | 'assets'> & {
   /** Opens a tool window by the tool's full name, like `phrase-maker.grid` (09 §6.2). */
@@ -32,6 +40,8 @@ export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time' | 'assets'
   findText(fullKey: string): string;
   /** Says words out loud through the app's one screen-reader announcer (09 §13.1). */
   announce(words: string, loudness?: 'polite' | 'assertive'): void;
+  /** Shows a notification in the window, which screen readers hear too (09 §10). */
+  notify(notification: WindowNotification): void;
 };
 
 /** A plugin whose `main.ts` has downloaded. `isStarting` is true only while its `start` runs. */
@@ -145,6 +155,19 @@ function findPluginTitle(base: BaseParts, plugin: string): string {
   return words === key ? plugin : words;
 }
 
+// A plugin names its words by its own text keys, for the notification and for its action button (09 §10.2).
+function makeNotify(plugin: LoadedPlugin, base: BaseParts): PluginApi['notify'] {
+  const find = (key: string) => base.findText(`${plugin.info.name}.${key}`);
+  return (key, options = {}) => {
+    const { action } = options;
+    base.notify({
+      kind: options.kind ?? 'info',
+      words: find(key),
+      action: action === undefined ? undefined : { words: find(action.label), act: action.act },
+    });
+  };
+}
+
 /** Makes the `api` object for one plugin. It knows who is calling, so it can check names (03 §4.3). */
 export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginApi {
   return {
@@ -172,5 +195,6 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
     announce: (key, loudness) => {
       parts.base.announce(parts.base.findText(`${plugin.info.name}.${key}`), loudness);
     },
+    notify: makeNotify(plugin, parts.base),
   };
 }
