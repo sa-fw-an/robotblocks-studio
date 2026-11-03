@@ -20,8 +20,8 @@ Music. A plugin can't see palettes, so the bars are by plugin, not by palette. E
 the plugin's title, most blocks first, ties A to Z. The chart is plain SVG; screen readers read the
 same numbers from a table that is not shown. Right to left, the bars grow from the right.
 
-A plugin can find only its own words, so this plugin keeps the titles of the shipped plugins that
-have blocks, in `text/` under `plugins`. Any other plugin shows its own name.
+The titles come from the plugins themselves, through `api.text.pluginTitle`. A plugin with no
+title, like one that isn't installed, shows its own name.
 
 **What it played.** It runs a headless render of the project (`api.engine.renderHeadless`), cut at
 600 seconds as the exporters are, and adds up its messages:

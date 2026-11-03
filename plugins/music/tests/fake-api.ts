@@ -19,7 +19,7 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
       read: (setting) => (setup.settings?.[setting.name] ?? setting.default) as never,
       change: () => undefined,
     },
-    text: { find: (key) => key },
+    text: { find: (key) => key, pluginTitle: (plugin) => plugin },
     announce: () => undefined,
     program: { read: () => ({}) as never, apply: () => undefined, findSlotValues: () => [] },
     engine: {
