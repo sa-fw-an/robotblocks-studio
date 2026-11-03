@@ -102,7 +102,7 @@ a stack's pickup and for edits.
   it, and the line moves left to make room, so the change never touches the bar's first note
   (every staff of a thread leaves the pitch staff's room). A grand staff writes its key on both
   staves, one above the other. A **pickup** (the stack's `music.pickup`, read through the score's
-  `pickupOf` as the thread starts) is a short bar 0 with no number, as sheet music writes it.
+  `pickupOf` as the thread starts) is a short bar 0 with no number; its notes read out "pickup".
 - **Playhead:** a thin line at the run time sounding now, from the audio clock, moved on every
   screen frame while the program runs. The view follows it until you scroll sideways; **Follow**
   brings it back.
