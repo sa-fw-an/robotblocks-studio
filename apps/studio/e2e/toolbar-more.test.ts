@@ -2,10 +2,9 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 
-// Narrower than any phone the app is checked at, so the Studio preset's toolbar pieces can't all fit.
-const NARROW = { width: 320, height: 700 };
 // So narrow that both of the Studio preset's movable pieces, the tour and add-file, move into More.
-const NARROWEST = { width: 250, height: 700 };
+// A 320 px phone still fits them all, as the base draws their buttons as compact icon buttons.
+const NARROW = { width: 250, height: 700 };
 const WIDE = { width: 1440, height: 900 };
 
 function toolbar(page: Page) {
@@ -51,7 +50,7 @@ test('on a narrow window plugin pieces move into More, and every button stays in
 test('the add-file item in More opens the browser’s file picker, as its own button does', async ({
   page,
 }) => {
-  await page.setViewportSize(NARROWEST);
+  await page.setViewportSize(NARROW);
   await openApp(page);
   await pickPreset(page, 'Studio');
 
