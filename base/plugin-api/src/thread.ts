@@ -22,7 +22,7 @@ export type RunState = 'stopped' | 'running' | 'paused';
 export type ThreadStatus = ThreadInfo & {
   // The run time it has reached, in seconds.
   time: number;
-  // A copy of each thread-memory field a plugin lists in `showInStatus`, by full name like `music.tempo`.
+  // A copy of each thread-memory field a plugin lists in `showInStatus`, by full name like `myplugin.speed`.
   fields: Record<string, PlainValue>;
 };
 

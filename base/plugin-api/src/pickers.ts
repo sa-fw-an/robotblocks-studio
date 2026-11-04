@@ -6,9 +6,9 @@ import type { SlotDefinition, SlotRules } from './slots';
 /** One wedge on the Wheel: the key its picker knows it by, and the word it shows and is read out as. */
 export type WheelWedge = { key: string; word: string };
 
-/** One ring of wedges, from the inside out, like note name, then accidental, then octave (08 §11.2). */
+/** One ring of wedges, from the inside out, like hour, then minute, then second (08 §11.2). */
 export type WheelRing = {
-  // Read out for the ring as a whole, like "octave".
+  // Read out for the ring as a whole, like "minute".
   label: string;
   wedges: readonly WheelWedge[];
   picked: string | undefined;
@@ -39,7 +39,7 @@ export type PickerProps = {
   options: SlotDefinition['options'];
   // The slot's own settings for its picker, like `{ order: 'fifths' }`. Empty when the slot gives none.
   pickerOptions: PlainObject;
-  // The api of the plugin that owns the slot type, so a preview can use a service, like playing a pitch.
+  // The api of the plugin that owns the slot type, so a preview can use a service, like showing a color.
   // A base slot type has no plugin, so its picker gets the api of the block's plugin.
   api: PluginApi;
   parts: PickerParts;

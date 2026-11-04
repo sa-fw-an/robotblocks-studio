@@ -60,7 +60,7 @@ function readFile(
   return asset?.name ?? wantedFileWords(slot, reading.findText);
 }
 
-// A plugin's slot type turns its own values into words, like "sol 4" for a pitch (04 §5.2).
+// A plugin's slot type turns its own values into words, like "red" for a color (04 §5.2).
 function readValue(
   reading: Reading,
   value: ProjectSlotValue | undefined,
@@ -115,7 +115,7 @@ function describeShape(reading: Reading, definition: BlockDefinition): string {
   const { findText } = reading;
   const shape = findText(`access.shapes.${definition.shape}`);
   if (definition.shape === 'value') {
-    // A plugin's value type has no words of its own yet, so it is read by its short name, like "pitch".
+    // A plugin's value type has no words of its own yet, so it is read by its short name, like "color".
     const type = BASE_TYPES.includes(definition.gives)
       ? findText(`access.types.${definition.gives}`)
       : definition.gives.slice(definition.gives.indexOf('.') + 1);

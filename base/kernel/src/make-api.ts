@@ -134,7 +134,7 @@ function makeMessages(plugin: LoadedPlugin, bus: MessageBus): MessagesApi {
   };
 }
 
-// A plugin records bookings only under its own names, like `sound.note` (07 §13.2).
+// A plugin records bookings only under its own names, like `stage.drawing` (07 §13.2).
 function makeEngine(plugin: LoadedPlugin, base: BaseParts): EngineApi {
   const me = plugin.info.name;
   return {
