@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import type { FoundBlock } from '../../tools/services';
 import { countProjectChange } from '../project-changes';
+import { G_MAJOR_KEY } from './pitches-stand-in';
 import { showTemperament } from './show-temperament';
 
 afterEach(cleanup);
@@ -78,6 +79,43 @@ test('"Every tool that writes blocks undoes in one step": Make blocks writes one
       },
     ],
   ]);
+});
+
+// The base pitch list's words for each of its 12 pitches, in order from C.
+function baseWords(): string[] {
+  const list = screen.getByRole('combobox', { name: 'Base pitch' });
+  return [...list.querySelectorAll('option')].map((option) => option.textContent);
+}
+
+// The words in the last column of each step's row: its nearest equal semitone and how far off it is.
+function nearestWords(): string[] {
+  const cells = screen.getAllByRole('row').map((row) => row.querySelector('td:last-child'));
+  return cells.flatMap((cell) => (cell === null ? [] : [cell.textContent]));
+}
+
+test('in F major the base pitch list names the black key below B ti flat, and Make blocks writes B flat', async () => {
+  const record = await showTemperament();
+
+  fireEvent.change(screen.getByRole('combobox', { name: 'Base pitch' }), {
+    target: { value: 'A#' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  expect(baseWords()[10]).toBe('ti♭ 4');
+  expect(record.written[0]?.[0]?.slots?.base).toEqual({ name: 'Bb', octave: 4 });
+});
+
+test('in F major the table names the nearest equal semitone of step 10 from C ti flat', async () => {
+  await showTemperament();
+
+  expect(nearestWords()[10]).toMatch(/^ti♭ 4 /);
+});
+
+test('in G major the base pitch list and the table still name the black key above F fa sharp', async () => {
+  await showTemperament([], undefined, undefined, G_MAJOR_KEY);
+
+  expect(baseWords()[6]).toBe('fa♯ 4');
+  expect(nearestWords()[6]).toMatch(/^fa♯ 4 /);
 });
 
 function choose(name: string): void {

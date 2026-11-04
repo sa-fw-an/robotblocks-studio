@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
-import type { MusicPitchesService, MusicTuningService } from '../music/services';
-import { BASE_NAMES, baseHertz } from './base-pitch';
+import type { MusicKeyService, MusicPitchesService, MusicTuningService } from '../music/services';
+import { BASE_NAMES, baseHertz, semitonesOfBase } from './base-pitch';
 import { EqualDivisionForm } from './equal-division-form';
 import { OctaveForm } from './octave-form';
 import { playHertz } from './play-steps';
@@ -25,6 +25,7 @@ type ChoiceProps = {
 };
 
 function ChoiceBoxes({ api, choice, change }: ChoiceProps): ReactNode {
+  const key = api.services.get<MusicKeyService>('music.key');
   return (
     <div className="rbs-tool-row">
       <label className="rbs-tool-row">
@@ -52,7 +53,7 @@ function ChoiceBoxes({ api, choice, change }: ChoiceProps): ReactNode {
         >
           {BASE_NAMES.map((name) => (
             <option key={name} value={name}>
-              {`${name.replace('#', '♯')}${String(choice.base.octave)}`}
+              {key.pitchWordsInProjectKey(semitonesOfBase({ ...choice.base, name }))}
             </option>
           ))}
         </select>
