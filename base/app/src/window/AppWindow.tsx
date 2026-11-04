@@ -13,6 +13,7 @@ import type { ProjectStorage } from '../storage/index';
 import { readBaseSettings } from './base-settings';
 import { HelpButton } from './HelpButton';
 import type { InstallOffer } from './install-offer';
+import type { OpenReport } from './open-report';
 import type { BaseSettingValues } from './base-settings';
 import { useDrawingFrames } from './due-visuals';
 import { useFileDrop } from './use-file-drop';
@@ -102,6 +103,8 @@ export type AppWindowProps = {
   mergeSpot: () => Position;
   // The browser's offer to install the app, which Settings › Project shows (10 §9).
   installOffer: InstallOffer;
+  // A file opener's own lines about the file it opened go in the open report (05 §11.3).
+  openReport: Pick<OpenReport, 'showPluginLines'>;
 };
 
 function SkipLinks({ findText, hasStage }: { findText: FindText; hasStage: boolean }): ReactNode {

@@ -8,7 +8,13 @@ import type {
   PlainValue,
   PluginContents,
 } from '@rbs/plugin-api';
-import { connectProgram, makeFindText, makeToolStore, watchInstallOffer } from '../src/index';
+import {
+  connectProgram,
+  makeFindText,
+  makeOpenReport,
+  makeToolStore,
+  watchInstallOffer,
+} from '../src/index';
 import type { ExampleProject, FindText, PresetActions, ToolStore } from '../src/index';
 import { makeAnnouncer } from '../src/access/announcer';
 import { makeNotificationStore } from '../src/notifications/notification-store';
@@ -266,7 +272,9 @@ export async function showWindow(options: WindowOptions = {}) {
   const openedPlugins: string[] = [];
   const switchedPresets: string[] = [];
   const shownBlocks: string[] = [];
-  const props = windowProps(parts, options, { openedPlugins, switchedPresets, shownBlocks });
+  const noted = { openedPlugins, switchedPresets, shownBlocks };
+  const openReport = makeOpenReport(parts.kernel.messages);
+  const props = { ...windowProps(parts, options, noted), openReport };
   render(<AppWindow {...props} />);
   return {
     kernel: parts.kernel,
@@ -280,6 +288,7 @@ export async function showWindow(options: WindowOptions = {}) {
     announcer: props.announcer,
     notifications: props.notifications,
     toolStore: props.toolStore,
+    openReport,
     ...parts.fakeEngine,
     ...parts.fakeStorage,
   };

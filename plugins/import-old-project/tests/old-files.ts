@@ -67,5 +67,9 @@ export async function openAsProject(name: string, text: string, kept: AddedFile[
   if (opened.kind !== 'project')
     throw new Error(`The file did not open: ${JSON.stringify(opened)}`);
   // A checked boundary: the opener writes this text from a Project.
-  return { project: JSON.parse(opened.text) as Project, title: opened.title, notes: opened.notes };
+  return {
+    project: JSON.parse(opened.text) as Project,
+    title: opened.title,
+    reportLines: opened.reportLines,
+  };
 }
