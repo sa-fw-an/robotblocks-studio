@@ -5,10 +5,11 @@ import type { BaseParts, CatalogEntry, Kernel } from '@rbs/kernel';
 import type { Clock, PlainObject, PlainValue, Project } from '@rbs/plugin-api';
 import { createProgram, makeEmptyProject } from '@rbs/program';
 import type { Program, ProgramSetup } from '@rbs/program';
+import studioPackage from '../package.json' with { type: 'json' };
 import { readJoinedSetting } from './joined-settings';
 
-/** The app's own version, written into every project it saves (05 §3). */
-export const APP_VERSION = '0.1.0';
+/** The app's own version, written into every project it saves and shown in Help ▸ About (05 §3). */
+export const APP_VERSION = studioPackage.version;
 
 /** Which plugins to switch on, and the preset's starting settings (03 §10). The Kernel adds their needs. */
 type PluginChoice = {
