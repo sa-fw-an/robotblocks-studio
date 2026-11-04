@@ -1,3 +1,6 @@
+/** At 100% the score is drawn this much bigger than its own pixels, so it reads comfortably. */
+export const DEFAULT_SCALE = 1.25;
+
 /** The smallest zoom: half size, to see a long run at once. */
 export const MIN_ZOOM = 0.5;
 /** The largest zoom: three times the size, to read small marks. */
@@ -25,6 +28,11 @@ export function zoomedOut(zoom: number): number {
 /** The zoom after a wheel turn with Ctrl or Cmd held: scrolling up (a negative delta) zooms in. */
 export function zoomedByWheel(zoom: number, deltaY: number): number {
   return clampZoom(zoom * Math.exp(-deltaY * WHEEL_ZOOM_PER_PIXEL));
+}
+
+/** How big the score is drawn at a zoom: 100% is the comfortable default size. */
+export function drawnScale(zoom: number): number {
+  return zoom * DEFAULT_SCALE;
 }
 
 /** A zoom as the percentage it shows, like 125. */
