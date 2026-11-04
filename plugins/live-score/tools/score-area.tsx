@@ -12,6 +12,7 @@ import type { useLiveScore } from './use-live-score';
 import { useNumberBox } from './use-number-box';
 import type { Playhead } from './use-playhead';
 import { useScoreInput } from './use-score-input';
+import { STEP_PIXELS } from '../staff-layout';
 
 type ScoreAreaProps = {
   api: PluginApi;
@@ -62,23 +63,20 @@ function ScoreDrawing({ api, isPianoRoll, isCondensed, score, changes, width }: 
   );
 }
 
-/** The score itself: every thread's staves and the playhead. It scrolls both ways; time flows left to right in every language, as sheet music is written. */
+/** The room left under the last staff: about one staff's height, so the score never feels cramped. */
+export const ROOM_BELOW_PIXELS = 8 * STEP_PIXELS;
+
+/** The score itself: every thread's staves and the playhead. Its frame is only as big as the music, up to the window's room, then it scrolls both ways; time flows left to right in every language, as sheet music is written. */
 export function ScoreArea(props: ScoreAreaProps) {
-  const { api, playhead, zoom, isEditing, isCondensed, liveScore, say, onPick } = props;
+  const { api, playhead, zoom, isEditing, liveScore } = props;
   const { score, changes } = liveScore;
   const contentRef = useRef<HTMLDivElement>(null);
-  const numberBox = useNumberBox(api, contentRef, say, zoom);
-  const { scrollRef } = playhead;
-  const parts = {
-    scrollRef,
-    say,
+  const numberBox = useNumberBox(api, contentRef, props.say, zoom);
+  const input = useScoreInput(api, {
+    ...props,
+    scrollRef: playhead.scrollRef,
     openNumbers: numberBox.open,
-    onPick,
-    zoom,
-    isEditing,
-    isCondensed,
-  };
-  const input = useScoreInput(api, parts);
+  });
   useChangedMarks(playhead.scrollRef, score.changedBlocks);
   const width = timelineWidth(score);
   return (
@@ -95,7 +93,7 @@ export function ScoreArea(props: ScoreAreaProps) {
       <div
         ref={contentRef}
         className="live-score-content"
-        style={{ width: NAME_WIDTH + width, zoom }}
+        style={{ width: NAME_WIDTH + width, zoom, paddingBottom: ROOM_BELOW_PIXELS }}
       >
         <ScoreDrawing {...props} score={score} changes={changes} width={width} />
         <PlayheadLine playhead={playhead} />

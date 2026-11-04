@@ -3,11 +3,15 @@ import type { Locator, Page } from '@playwright/test';
 import { openApp, pickPreset, workspace } from './app-page';
 import { openTestProject } from './stage-page';
 
-/** Opens a project that plays G4 then C3 in D major, opens its Live score and plays it, so a grand staff shows. */
-export async function playIntoLiveScore(page: Page): Promise<Locator> {
+/** Opens a test project with a Live score block, opens the score, plays the project and waits for `drawn` to show. The default plays G4 then C3 in D major, so a grand staff shows. */
+export async function playIntoLiveScore(
+  page: Page,
+  fileName = 'live-score.json',
+  drawn = '[data-clef="bass"]',
+): Promise<Locator> {
   await openApp(page);
   await pickPreset(page, 'Music');
-  await openTestProject(page, 'live-score.json');
+  await openTestProject(page, fileName);
   // The Music preset has no Live score, so the project offers to turn it on.
   const offer = page.getByRole('alertdialog', { name: 'Turn on plugins?' });
   await offer.getByRole('button', { name: 'Turn on' }).click();
@@ -16,6 +20,6 @@ export async function playIntoLiveScore(page: Page): Promise<Locator> {
     .click({ position: { x: 30, y: 12 } });
   const tool = page.getByRole('dialog', { name: 'Live score' });
   await page.getByRole('button', { name: 'Play', exact: true }).click();
-  await expect(tool.locator('[data-clef="bass"]')).toBeVisible();
+  await expect(tool.locator(drawn)).toBeVisible();
   return tool;
 }

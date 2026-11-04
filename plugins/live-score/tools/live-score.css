@@ -17,8 +17,12 @@
 }
 
 /* The score scrolls both ways inside a frame; the staff names stay in view on the left. */
+/* The frame wraps the music: as tall as its staves and as wide as its bars, then it scrolls. Below
+   it is the window's own background, never an empty frame; nothing is stretched to fill the room. */
 .live-score-scroll {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
+  align-self: flex-start;
+  max-width: 100%;
   min-height: 0;
   overflow: auto;
   /* Two fingers pinch the score's own zoom, not the page's (use-zoom-gestures.ts). */
@@ -30,7 +34,11 @@
 
 .live-score-content {
   position: relative;
-  min-height: 100%;
+}
+
+/* Before the first Play only the words show, not an empty frame. */
+.live-score-empty + .live-score-scroll {
+  display: none;
 }
 
 .live-score-row {
