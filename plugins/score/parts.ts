@@ -1,8 +1,8 @@
+import { compareFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import { scoreDrum } from './drum-names';
 import { barLengthOf, layOutMeasures } from './measures';
 import { marksOf } from './note-marks';
-import { isLess } from './note-heads';
 import { eventsOf } from './part-events';
 import type { PartState } from './part-events';
 import type { PlayedNote, PlayedPitch, PlayedThread } from './played-notes';
@@ -37,7 +37,9 @@ function withPickup(
   pickup: Fraction | undefined,
 ): ScorePart {
   const usable =
-    pickup !== undefined && isLess(pickup, barLengthOf(part.meter)) ? pickup : undefined;
+    pickup !== undefined && compareFractions(pickup, barLengthOf(part.meter)) < 0
+      ? pickup
+      : undefined;
   const measures = layOutMeasures(events, part.meter, usable);
   return usable === undefined ? { ...part, measures } : { ...part, measures, pickup: usable };
 }

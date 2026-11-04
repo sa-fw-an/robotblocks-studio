@@ -4,6 +4,7 @@ import type {
   EngineApi,
   ProgramApi,
   RenderOptions,
+  RunState,
   ThreadStatus,
   TimeApi,
 } from '@rbs/plugin-api';
@@ -21,7 +22,7 @@ import {
   stop,
   triggerFromOutside,
 } from './live-controls';
-import type { EngineParts, LiveRun, RunStatus } from './live-run';
+import type { EngineParts, LiveRun } from './live-run';
 import { dueRunTime } from './live-run';
 import { endThreadsOnRemovedBlocks } from './program-edits';
 import { holdRunUntil } from './run-hold';
@@ -36,7 +37,7 @@ import {
 import type { Highlight } from './visual-queue';
 
 export type Engine = {
-  status(): RunStatus;
+  status(): RunState;
   play(seed: number): Promise<void>;
   // The seed is used only when the click starts a new run (06 §3).
   clickStack(top: BlockId, seed: number): Promise<void>;

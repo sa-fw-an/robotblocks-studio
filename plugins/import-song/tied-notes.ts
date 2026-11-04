@@ -1,4 +1,4 @@
-import { addFractions, fractionToText } from '@rbs/plugin-api';
+import { addFractions, compareFractions, fractionToText } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import type { ImportedNote, ImportedSong } from './services';
 
@@ -17,7 +17,7 @@ function notesByPlace(notes: readonly ImportedNote[]): Map<string, ImportedNote[
 }
 
 function compareStarts(first: ImportedNote, second: ImportedNote): number {
-  return first.start.top * second.start.bottom - second.start.top * first.start.bottom;
+  return compareFractions(first.start, second.start);
 }
 
 // A tied note and the notes it ties into, one after another, as one note. A tie into nothing ends there.

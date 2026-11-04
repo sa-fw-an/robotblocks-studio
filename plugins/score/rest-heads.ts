@@ -1,12 +1,13 @@
 import {
   addFractions,
+  compareFractions,
   divideFractions,
   makeFraction,
   multiplyFractions,
   subtractFractions,
 } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
-import { isLess, restHeadsFor } from './note-heads';
+import { restHeadsFor } from './note-heads';
 import type { NoteHead } from './note-heads';
 import type { ScoreMeter } from './services';
 
@@ -33,7 +34,9 @@ function wholeBeatsRest(place: Fraction, left: Fraction, beat: Fraction, meter: 
   const twoBeats = multiplyFractions(beat, makeFraction(2, 1));
   const isOnHalf = isWholeNumber(divideFractions(place, twoBeats));
   const canJoin = meter.beatsPerBar / NOTES_PER_COMPOUND_BEAT === BEATS_IN_HALVED_BAR;
-  return canJoin && isOnHalf && !isLess(left, twoBeats) ? dottedRest(twoBeats) : dottedRest(beat);
+  return canJoin && isOnHalf && compareFractions(left, twoBeats) >= 0
+    ? dottedRest(twoBeats)
+    : dottedRest(beat);
 }
 
 // In a compound meter each dotted beat shows: whole beats are dotted rests, and the rest of a beat
@@ -52,9 +55,9 @@ function compoundRestHeads(start: Fraction, length: Fraction, meter: ScoreMeter)
     const intoBeat = subtractFractions(place, beatStart);
     const inBeat = subtractFractions(beat, intoBeat);
     const found =
-      intoBeat.top === 0 && !isLess(left, beat)
+      intoBeat.top === 0 && compareFractions(left, beat) >= 0
         ? [wholeBeatsRest(place, left, beat, meter)]
-        : restHeadsFor(intoBeat, isLess(left, inBeat) ? left : inBeat);
+        : restHeadsFor(intoBeat, compareFractions(left, inBeat) < 0 ? left : inBeat);
     for (const head of found) {
       heads.push(head);
       place = addFractions(place, head.length);

@@ -1,8 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
-import type { RunStatus } from '@rbs/engine';
 import { IconButton, RunButtons } from '@rbs/plugin-api';
-import type { RunButtonWords } from '@rbs/plugin-api';
+import type { RunButtonWords, RunState } from '@rbs/plugin-api';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import { fillWords } from './language-files';
@@ -17,7 +16,7 @@ type RunControlsProps = {
   findText: FindText;
 };
 
-type PauseButtonProps = { status: RunStatus; engine: RunEngine; findText: FindText };
+type PauseButtonProps = { status: RunState; engine: RunEngine; findText: FindText };
 
 // Pause shows only during a run. It turns into Resume in place, so keyboard focus stays on it (09 §5).
 function PauseButton({ status, engine, findText }: PauseButtonProps): ReactNode {

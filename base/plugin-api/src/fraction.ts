@@ -134,3 +134,8 @@ export function multiplyFractions(left: Fraction, right: Fraction): Fraction {
 export function divideFractions(left: Fraction, right: Fraction): Fraction {
   return makeFraction(left.top * right.bottom, left.bottom * right.top);
 }
+
+/** Compares two fractions exactly: negative when the left is smaller, 0 when equal, positive when larger. Works as a sort order. */
+export function compareFractions(left: Fraction, right: Fraction): number {
+  return left.top * right.bottom - right.top * left.bottom;
+}

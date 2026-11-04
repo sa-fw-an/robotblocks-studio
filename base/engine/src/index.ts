@@ -7,6 +7,6 @@ export type { EnginePlugin, RunMessage, RunParts } from './engine-state';
 export { runHeadless } from './headless';
 export type { HeadlessInput, HeadlessOptions, HeadlessResult } from './headless';
 export { LOOK_AHEAD_SECONDS } from './live-run';
-export type { EngineParts, RunStatus } from './live-run';
+export type { EngineParts } from './live-run';
 export { formatTrace } from './trace';
 export type { Highlight } from './visual-queue';

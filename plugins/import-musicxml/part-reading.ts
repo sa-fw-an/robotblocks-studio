@@ -1,4 +1,10 @@
-import { addFractions, fractionFromNumber, makeFraction, subtractFractions } from '@rbs/plugin-api';
+import {
+  addFractions,
+  compareFractions,
+  fractionFromNumber,
+  makeFraction,
+  subtractFractions,
+} from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import type { ImportedNote, ImportSongService, SongChange } from '../import-song/services';
 import { readKey, readTranspose } from './concert-pitch';
@@ -44,10 +50,6 @@ const BEAT_UNIT_QUARTERS: Record<string, number> = {
   '32nd': 1 / 8,
 };
 
-function isLater(first: Fraction, second: Fraction): boolean {
-  return first.top * second.bottom > second.top * first.bottom;
-}
-
 /** A duration counted in divisions, as whole notes. A duration that isn't a whole number of divisions
  * is the nearest fraction. */
 export function wholeNotes(reading: PartReading, duration: number | undefined): Fraction {
@@ -62,7 +64,7 @@ export function wholeNotes(reading: PartReading, duration: number | undefined): 
 /** Moves to a place in the measure, which reaches at least that far. */
 export function moveTo(reading: PartReading, at: Fraction): void {
   reading.at = at;
-  if (isLater(at, reading.music.length)) reading.music.length = at;
+  if (compareFractions(at, reading.music.length) > 0) reading.music.length = at;
 }
 
 function readMeter(time: Element): { beats: number; beatValue: Fraction } | undefined {

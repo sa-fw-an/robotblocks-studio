@@ -41,6 +41,7 @@ export type { PluginContents, TriggerDefinition, UpgradeStep } from './define-pl
 export type { Change, EditStep, LinkPlace, Position } from './edit-steps';
 export {
   addFractions,
+  compareFractions,
   divideFractions,
   exactFraction,
   fractionFromNumber,

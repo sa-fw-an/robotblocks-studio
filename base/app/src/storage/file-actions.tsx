@@ -1,8 +1,8 @@
-import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { DialogBox } from '@rbs/plugin-api';
 import type { Position } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
+import type { NotificationStore } from '../notifications/notification-store';
+import { fillWords } from '../window/language-files';
 import { OpenChoiceQuestion, openProjectFile, useOpenChoice } from './open-choice';
 import { pickProjectFile } from './pick-file';
 import { saveProjectFile } from './save-file';
@@ -15,7 +15,7 @@ import { fileProblemText, useSameProjectChoice } from './use-my-projects';
 export type FileActions = {
   save: (way: SaveWay) => void;
   open: () => void;
-  /** The questions and problems these actions show. Draw it somewhere in the window. */
+  /** The questions these actions ask. Draw it somewhere in the window. */
   dialogs: ReactNode;
 };
 
@@ -23,52 +23,37 @@ type FileActionsParts = {
   storage: ProjectStorage;
   findText: FindText;
   mergeSpot: () => Position;
+  notifications: Pick<NotificationStore, 'notify'>;
 };
 
-type FileProblem = { title: string; words: string };
-
-// A file that can't be opened says why; a save that fails says so. Other open errors go on to the app.
-function useFileProblem(findText: FindText) {
-  const [problem, setProblem] = useState<FileProblem>();
-  const dialog = problem !== undefined && (
-    <DialogBox
-      role="alertdialog"
-      title={problem.title}
-      confirm={{
-        words: findText('storage.ok'),
-        press: () => {
-          setProblem(undefined);
-        },
-      }}
-    >
-      <p>{problem.words}</p>
-    </DialogBox>
-  );
+// A file that can't be opened says why, and a save that fails says so, as an error notification (09 §10).
+// Other open errors go on to the app.
+function makeFileProblems({ findText, notifications }: FileActionsParts) {
+  function notifyProblem(title: string, problem: string): void {
+    const words = fillWords(findText('storage.fileProblem'), { title, problem });
+    notifications.notify({ kind: 'error', words });
+  }
   return {
-    dialog,
     showOpenProblem: (error: unknown) => {
-      const words = fileProblemText(error, findText);
-      setProblem({ title: findText('storage.openFailed'), words });
+      notifyProblem(findText('storage.openFailed'), fileProblemText(error, findText));
     },
     showSaveProblem: () => {
-      setProblem({
-        title: findText('storage.saveFailed'),
-        words: findText('storage.saveFailedWords'),
-      });
+      notifyProblem(findText('storage.saveFailed'), findText('storage.saveFailedWords'));
     },
   };
 }
 
 /** Saves the open project to a file, and opens a project file through the same questions as My Projects (05 §11.3). */
-export function useFileActions({ storage, findText, mergeSpot }: FileActionsParts): FileActions {
+export function useFileActions(parts: FileActionsParts): FileActions {
+  const { storage, findText, mergeSpot } = parts;
   const { question, askHowToOpen } = useOpenChoice(storage);
   const { pendingChoice, choose } = useSameProjectChoice();
-  const fileProblem = useFileProblem(findText);
+  const fileProblems = makeFileProblems(parts);
   async function open(): Promise<void> {
     const picked = await pickProjectFile(findText('storage.fileType'));
     if (picked === undefined) return;
     await openProjectFile({ storage, askHowToOpen, mergeSpot }, picked, choose).catch(
-      fileProblem.showOpenProblem,
+      fileProblems.showOpenProblem,
     );
   }
   const dialogs = (
@@ -81,7 +66,6 @@ export function useFileActions({ storage, findText, mergeSpot }: FileActionsPart
           onAnswer={pendingChoice.answer}
         />
       )}
-      {fileProblem.dialog}
     </>
   );
   return {
@@ -90,7 +74,7 @@ export function useFileActions({ storage, findText, mergeSpot }: FileActionsPart
         untitled: findText('storage.untitled'),
         fileType: findText('storage.fileType'),
       };
-      saveProjectFile(storage, words, way).catch(fileProblem.showSaveProblem);
+      saveProjectFile(storage, words, way).catch(fileProblems.showSaveProblem);
     },
     open: () => void open(),
     dialogs,
