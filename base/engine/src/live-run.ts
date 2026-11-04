@@ -1,11 +1,9 @@
-import type { Clock } from '@rbs/plugin-api';
+import type { Clock, RunState } from '@rbs/plugin-api';
 import type { WakeUpTimer } from './clock';
 import type { EngineState, RunMessage, RunParts } from './engine-state';
 import type { VisualQueue } from './visual-queue';
 
 export const LOOK_AHEAD_SECONDS = 0.1; // 07 §4.1
-
-export type RunStatus = 'stopped' | 'running' | 'paused';
 
 export type EngineParts = RunParts & {
   sendMessage(message: RunMessage): void;
@@ -18,7 +16,7 @@ export type EngineParts = RunParts & {
 export type LiveRun = {
   state: EngineState;
   parts: EngineParts;
-  status: RunStatus;
+  status: RunState;
   runClock: Clock;
   providedClock: Clock | undefined;
   // Clock time = run time + offset. Pause, Step and Slow only move this (07 §3.2).

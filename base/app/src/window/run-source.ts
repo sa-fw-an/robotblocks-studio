@@ -1,6 +1,6 @@
-import type { Engine, RunStatus } from '@rbs/engine';
+import type { Engine } from '@rbs/engine';
 import type { Kernel } from '@rbs/kernel';
-import type { BlockDefinition, BlockId, Project } from '@rbs/plugin-api';
+import type { BlockDefinition, BlockId, Project, RunState } from '@rbs/plugin-api';
 
 /** The parts of the Engine the run controls use (06 §11). */
 export type RunEngine = Pick<
@@ -9,7 +9,7 @@ export type RunEngine = Pick<
 >;
 
 /** What the run controls show: the run's status, and the seed of the last run (06 §10). */
-type RunView = { status: RunStatus; seed?: number };
+type RunView = { status: RunState; seed?: number };
 
 /** Run state for the window, read from the Engine's messages, plus Play and Step with a seed the App picks. */
 export type RunSource = {
