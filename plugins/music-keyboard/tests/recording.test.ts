@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { keyWords, listKeys, pianoKeyOf, semitoneOfComputerKey } from '../key-layout';
+import { listKeys, pianoKeyOf, semitoneOfComputerKey } from '../key-layout';
 import { noteValueText, recordNotes, recordingBlocks, sixteenthsOf } from '../recording';
 import { pitchKey } from '../tool-keys';
 import { F_MAJOR_KEY } from './pitches-stand-in';
@@ -18,10 +18,6 @@ test('two octaves of keys from C, with the black keys where a piano has them', (
   expect(keys).toHaveLength(24);
   expect(keys.slice(0, 5).map((key) => key.isBlack)).toEqual([false, true, false, true, false]);
   expect(keys[0]?.semitone).toBe(C4);
-});
-
-test('keys read in solfège', () => {
-  expect(keyWords(C4 + 8)).toBe('sol♯ 4');
 });
 
 test('a press of a quarter note at 90 is 4 sixteenths, written as 1/4', () => {

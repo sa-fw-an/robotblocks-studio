@@ -1,4 +1,5 @@
 import type { CSSProperties, PointerEvent, ReactNode } from 'react';
+import type { MusicKeyService } from '../music/services';
 import { keyId, keyText } from './tool-keys';
 import type { ToolKey } from './tool-keys';
 import type { KeyHands } from './use-midi';
@@ -12,6 +13,7 @@ type ExtraKeysProps = KeyHands & {
   heldKeys: readonly ToolKey[];
   label: string;
   hertzWords: string;
+  musicKey: MusicKeyService;
 };
 
 function keyStyle(isHeld: boolean): CSSProperties {
@@ -48,7 +50,7 @@ export function ExtraKeys(props: ExtraKeysProps): ReactNode {
             props.releaseKey(key);
           }}
         >
-          {keyText(key, props.hertzWords)}
+          {keyText(key, props.hertzWords, props.musicKey)}
         </button>
       ))}
     </div>

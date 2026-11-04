@@ -4,7 +4,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { isPlainObject } from '@rbs/plugin-api';
 import type { ProjectSlotValue } from '@rbs/plugin-api';
 import type { FoundBlock, NewBlock } from '../../tools/services';
-import { movableDoSemitones, PITCHES } from './pitches-stand-in';
+import { G_MAJOR_KEY, movableDoSemitones, PITCHES } from './pitches-stand-in';
 import { showKeyboard } from './show-keyboard';
 
 // The palette's music keyboard holds sol, fa, mi, re and do 4: the keyboard shows just those keys.
@@ -73,7 +73,7 @@ test('the computer keys play too, by their place on the keyboard', async () => {
 
   fireEvent.keyDown(screen.getByRole('group', { name: 'Piano keys' }), { code: 'KeyW' });
 
-  expect(screen.getByRole('button', { name: 'do♯ 4' }).getAttribute('aria-pressed')).toBe('true');
+  expect(screen.getByRole('button', { name: 're♭ 4' }).getAttribute('aria-pressed')).toBe('true');
   expect(record.played).toHaveLength(1);
 });
 
@@ -138,7 +138,7 @@ function asPitch(slot: ProjectSlotValue | undefined) {
 
 test('in F major a black key is written as B flat, not A sharp', async () => {
   const record = await showKeyboard();
-  pressAQuarterNote('la♯ 4');
+  pressAQuarterNote('ti♭ 4');
 
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
@@ -147,13 +147,29 @@ test('in F major a black key is written as B flat, not A sharp', async () => {
 
 test('with movable do on, the written pitch plays the hertz the key played', async () => {
   const record = await showKeyboard();
-  pressAQuarterNote('la♯ 4');
+  pressAQuarterNote('ti♭ 4');
 
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
   const pitch = asPitch(firstWrittenSlot(record.written)) ?? { name: '', octave: 0 };
   const semitones = movableDoSemitones(pitch) ?? 0;
   expect(PITCHES.hertzOfSemitones(semitones)).toBe(record.played[0]?.hz);
+});
+
+test('in F major the black key below B is named ti flat, as it is written, on the key and in the recording', async () => {
+  await showKeyboard();
+
+  pressAQuarterNote('ti♭ 4');
+
+  expect(pianoKeyNames()).toContain('ti♭ 4');
+  expect(pianoKeyNames()).not.toContain('la♯ 4');
+  expect(recordedNotes()).toEqual(['ti♭ 4 · 1/4']);
+});
+
+test('in G major the black key above F is still named fa sharp', async () => {
+  await showKeyboard([], 90, G_MAJOR_KEY);
+
+  expect(pianoKeyNames()).toContain('fa♯ 4');
 });
 
 test('with an empty mouth the keyboard shows two octaves of keys from do 4', async () => {
