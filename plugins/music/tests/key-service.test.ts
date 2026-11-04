@@ -157,3 +157,25 @@ test('a tool shows the black key above F as F sharp in G major', () => {
 
   expect(makeKeyService(api).pitchWordsInProjectKey(F4 + 1)).toBe('F♯ 4');
 });
+
+test('an open tool hears each project change, and the spelling text follows the key', () => {
+  const settings = { key: 'C', mode: 'major', 'pitch-names': 'letters' };
+  const { api } = makeFakeApi({ settings });
+  const programChanged: (() => void)[] = [];
+  api.messages.on = (_name, listener) => {
+    programChanged.push(() => {
+      listener({ name: 'program.changed', data: {} });
+    });
+  };
+  const service = makeKeyService(api);
+  const heard: string[] = [];
+  service.listenToKeyChanges(() => heard.push(service.spellingNow()));
+
+  settings.key = 'F';
+  programChanged.forEach((tell) => {
+    tell();
+  });
+
+  expect(heard).toHaveLength(1);
+  expect(heard[0]).toContain('B♭ 4');
+});

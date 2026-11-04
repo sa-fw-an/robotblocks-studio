@@ -4,7 +4,7 @@ import { C4_SEMITONE, pitchFromSemitone } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
 import { pitchToTextInStyle } from './pitch-names';
 import type { PitchValue } from './pitch-names';
-import { semitoneOfDegree, tonicStep } from './scales';
+import { SEMITONES_PER_OCTAVE, semitoneOfDegree, tonicStep } from './scales';
 import type { Key } from './scales';
 import type { MusicKeyService } from './services';
 import { PITCH_NAMES_SETTING } from './settings';
@@ -24,6 +24,35 @@ function letterInProjectKey(api: PluginApi, semitones: number): PitchValue {
   return pitchFromSemitone(semitones, 'letters', tuningInKey(tuning, tuning.key));
 }
 
+// The twelve names of octave 4 as a tool shows them: they change only when the spelling does.
+function spellingNow(api: PluginApi): string {
+  const octave = Array.from(
+    { length: SEMITONES_PER_OCTAVE },
+    (_unused, step) => C4_SEMITONE + step,
+  );
+  return octave.map((semitones) => pitchWords(api, semitones)).join(' ');
+}
+
+function pitchWords(api: PluginApi, semitones: number): string {
+  // Solfège here is fixed do, as a tool hears it: B♭ is ti♭ with movable do on or off.
+  const pitch = letterInProjectKey(api, semitones);
+  return pitchToTextInStyle(pitch, api.settings.read(PITCH_NAMES_SETTING));
+}
+
+// A tool view can't hear messages itself, so music hears each project change and tells the open tools.
+function listenToProjectChanges(api: PluginApi): MusicKeyService['listenToKeyChanges'] {
+  const redraws = new Set<() => void>();
+  api.messages.on('program.changed', () => {
+    redraws.forEach((redraw) => {
+      redraw();
+    });
+  });
+  return (redraw) => {
+    redraws.add(redraw);
+    return () => redraws.delete(redraw);
+  };
+}
+
 /** Makes the `music.key` service, which names the notes of the project's key for a tool's rows. */
 export function makeKeyService(api: PluginApi): MusicKeyService {
   return {
@@ -41,9 +70,9 @@ export function makeKeyService(api: PluginApi): MusicKeyService {
       return letterInProjectKey(api, semitones);
     },
     pitchWordsInProjectKey(semitones) {
-      // Solfège here is fixed do, as a tool hears it: B♭ is ti♭ with movable do on or off.
-      const pitch = letterInProjectKey(api, semitones);
-      return pitchToTextInStyle(pitch, api.settings.read(PITCH_NAMES_SETTING));
+      return pitchWords(api, semitones);
     },
+    listenToKeyChanges: listenToProjectChanges(api),
+    spellingNow: () => spellingNow(api),
   };
 }
