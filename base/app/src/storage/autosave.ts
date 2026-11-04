@@ -18,7 +18,8 @@ export type Autosave = {
 export type AutosaveParts = {
   database: Database;
   source: ProjectSource;
-  program: Pick<Program, 'save' | 'setModified'>;
+  program: Pick<Program, 'save' | 'setModified' | 'setAppVersion'>;
+  appVersion: string;
 };
 
 function isQuotaError(error: unknown): boolean {
@@ -81,6 +82,7 @@ export function startAutosave(parts: AutosaveParts): Autosave {
     timers.clear();
     saveStates.tell('saving');
     parts.program.setModified(new Date().toISOString());
+    parts.program.setAppVersion(parts.appVersion);
     try {
       await parts.database.write(projectWrites(parts.program.save()));
     } catch (error) {

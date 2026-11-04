@@ -43,7 +43,10 @@ function OpenReportWithOffer({ parts, findText }: NoticeProps): ReactNode {
       report={parts.openReport}
       offer={offer}
       findText={findText}
-      pluginTitle={(plugin) => listTitles(state, [plugin])}
+      plugins={{
+        title: (plugin) => listTitles(state, [plugin]),
+        isInCatalog: (plugin) => CATALOG_INFOS.some((info) => info.name === plugin),
+      }}
       announcer={parts.announcer}
     />
   );

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import type { BlockId, Project } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
+import { shortNameOf } from '../full-name';
 import { fillWords } from '../window/language-files';
 import type { BlockEditor } from './block-editor';
 import { findCameraShowing, isBlockInView } from './block-in-view';
@@ -83,7 +84,7 @@ export function HiddenProblemNotice({ editor, showBlocks }: NoticeProps): ReactN
   const problem = findUnseenProblem(editor, project, Object.keys(failed));
   if (problem === undefined) return null;
   const blockName = project.blocks[problem.block]?.name ?? '';
-  const label = editor.findLook(blockName)?.text.label ?? blockName;
+  const label = editor.findLook(blockName)?.text.label ?? shortNameOf(blockName);
   return (
     <span className="rbs-hidden-problem">
       {fillWords(editor.findText('editor.hiddenProblem'), { block: label })}{' '}

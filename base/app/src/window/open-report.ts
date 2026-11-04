@@ -74,12 +74,24 @@ export function makeOpenReport(messages: Pick<Kernel['messages'], 'on'>): OpenRe
 // Each line of the report: a text key and what fills it in. Lines with the same key and fill-ins are counted together.
 type Line = { key: string; fillIns: Record<string, string> };
 
+/** How the report names a plugin, and whether the app has it at all. */
+export type ReportPlugins = {
+  title: (plugin: string) => string;
+  isInCatalog: (plugin: string) => boolean;
+};
+
+// A plugin the app doesn't have can't be turned on, so its blocks are named as not in this app.
+function missingPluginLine(plugin: string | undefined, plugins: ReportPlugins): Line {
+  if (plugin === undefined || !plugins.isInCatalog(plugin)) return { key: 'notInApp', fillIns: {} };
+  return { key: 'needsPlugin', fillIns: { plugin: plugins.title(plugin) } };
+}
+
 // Repairs are counted together: a child needs to know the project changed, not each broken link (09 §10.2).
-function lineFor(problem: ReportedProblem, pluginTitle: (plugin: string) => string): Line {
-  const plugin = problem.plugin === undefined ? '' : pluginTitle(problem.plugin);
+function lineFor(problem: ReportedProblem, plugins: ReportPlugins): Line {
+  const plugin = problem.plugin === undefined ? '' : plugins.title(problem.plugin);
   switch (problem.kind) {
     case 'missingPlugin':
-      return { key: 'needsPlugin', fillIns: { plugin } };
+      return missingPluginLine(problem.plugin, plugins);
     case 'unknownBlock':
     case 'unknownMouth':
       return { key: 'unknown', fillIns: {} };
@@ -96,7 +108,7 @@ function lineFor(problem: ReportedProblem, pluginTitle: (plugin: string) => stri
 }
 
 // Only these lines count blocks or problems, so they have words for one and for many.
-const COUNTED_KEYS = ['fixed', 'needsPlugin', 'unknown'];
+const COUNTED_KEYS = ['fixed', 'needsPlugin', 'notInApp', 'unknown'];
 
 function wordsFor(line: Line, count: number, findText: FindText): string {
   if (!COUNTED_KEYS.includes(line.key)) {
@@ -110,11 +122,11 @@ function wordsFor(line: Line, count: number, findText: FindText): string {
 export function describeOpenReport(
   problems: readonly ReportedProblem[],
   findText: FindText,
-  pluginTitle: (plugin: string) => string,
+  plugins: ReportPlugins,
 ): string[] {
   const counts = new Map<string, { line: Line; count: number }>();
   for (const problem of problems) {
-    const line = lineFor(problem, pluginTitle);
+    const line = lineFor(problem, plugins);
     const id = JSON.stringify(line);
     const counted = counts.get(id) ?? { line, count: 0 };
     counts.set(id, { line, count: counted.count + 1 });

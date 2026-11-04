@@ -93,13 +93,13 @@ test('a plugged-in Value says which slot it is in', async () => {
   expect(describe(reading, places, 'v1')).toBe('depth, value, number, in how far of swim depth');
 });
 
-test('a placeholder is read by its full name as not available', async () => {
+test('a placeholder is read by its name without the plugin, as not available', async () => {
   const { reading, places } = await readSeaProject();
   const project = structuredClone(reading.project);
-  project.blocks.d1 = { name: 'ocean.kit' };
+  project.blocks.d1 = { name: 'old-app.openpalette' };
 
   expect(describe({ ...reading, project }, places, 'd1')).toBe(
-    'ocean.kit, not available, block 1 of 1',
+    'openpalette, not available, block 1 of 1',
   );
 });
 

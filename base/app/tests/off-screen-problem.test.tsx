@@ -59,6 +59,16 @@ test('a failure outside the view shows "Problem in say — Show me"', async () =
   expect(screen.getByRole('button', { name: 'Show me' })).toBeTruthy();
 });
 
+test('a placeholder outside the view is named without its plugin', async () => {
+  const project = makeProject();
+  project.blocks.a1 = { name: 'old-app.openpalette' };
+  const mounted = await mountWithNotice(project);
+
+  fail(mounted, 'a1');
+
+  expect(screen.getByText(/Problem in openpalette/)).toBeTruthy();
+});
+
 test('a failure in view shows no notice', async () => {
   const mounted = await mountWithNotice(makeProject());
 

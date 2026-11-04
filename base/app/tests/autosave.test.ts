@@ -19,7 +19,7 @@ async function startAutosaving() {
   const program = makeProgram(kernel);
   const source = connectProgram(program, kernel.messages);
   const database = makeMemoryDatabase();
-  const autosave = startAutosave({ database, source, program });
+  const autosave = startAutosave({ database, source, program, appVersion: '2.0.0' });
   const states: SaveState[] = [];
   autosave.onSaveState((state) => states.push(state));
   return { database, program, source, autosave, states };
@@ -74,6 +74,16 @@ test('each autosave updates the last-changed time and says Saving, then Saved', 
 
   expect(program.read().modified).toBe('2026-10-01T09:00:01.000Z');
   expect(states).toEqual(['saving', 'saved']);
+});
+
+test('each autosave writes the version of the app that saved it', async () => {
+  const { database, source } = await startAutosaving();
+
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+  await vi.advanceTimersByTimeAsync(1000);
+
+  expect(JSON.parse(String(storedText(database)))).toMatchObject({ app: '2.0.0' });
 });
 
 test('A quota error never loses the open project', async () => {
