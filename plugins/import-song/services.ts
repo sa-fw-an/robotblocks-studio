@@ -72,6 +72,10 @@ export type BarRepeat = {
   jumps: JumpMark[];
 };
 
+/** The grace notes before one main note: slashed (an acciaccatura) or not (an appoggiatura), and
+ * each one's written length in whole notes, when the file gives it. */
+export type GraceGroup = { isSlashed: boolean; written: (Fraction | undefined)[] };
+
 /** A written pitch's MIDI key and, when a pitch slot can spell it, its spelling. */
 export type WrittenPitch = { key: number; pitch?: SongPitch };
 
@@ -90,6 +94,8 @@ export type ImportSongService = {
   /** The bars' indexes in played order: each repeat played again, each ending only on its own pass,
    * then D.C. and D.S. jumps. Undefined when the bars would play too long, for a broken file. */
   playOrder(bars: readonly BarRepeat[]): number[] | undefined;
+  /** How long each grace note of a group plays, from the start of the main note, which plays the rest. */
+  graceLengths(mainLength: Fraction, group: GraceGroup): Fraction[];
   /** A pitch written as a letter, sharps (above 0) or flats (below 0) and octave, like F♯4, as a key and spelling. */
   writtenPitch(letter: string, alter: number, octave: number): WrittenPitch | undefined;
 };
