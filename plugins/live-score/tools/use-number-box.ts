@@ -14,11 +14,12 @@ export type MoveBox = MoveTarget & {
   top: number;
 };
 
-/** The small number box a turtle move opens with a double-click or F2: open it on a note, write what was typed, or close it (11 §6.4). */
+/** The small number box a turtle move opens with a double-click or F2: open it on a note, write what was typed, or close it (11 §6.4). `zoom` is how big the score is drawn. */
 export function useNumberBox(
   api: PluginApi,
   contentRef: RefObject<HTMLDivElement | null>,
   say: (words: string) => void,
+  zoom: number,
 ) {
   const [box, setBox] = useState<MoveBox | null>(null);
   const open = (note: Element | null) => {
@@ -33,7 +34,9 @@ export function useNumberBox(
     }
     const noteBox = note.getBoundingClientRect();
     const contentBox = content.getBoundingClientRect();
-    const place = { left: noteBox.left - contentBox.left, top: noteBox.top - contentBox.top };
+    // The page measures in zoomed pixels; the box sits in the score's own.
+    const left = (noteBox.left - contentBox.left) / zoom;
+    const place = { left, top: (noteBox.top - contentBox.top) / zoom };
     setBox({ ...target, numbers: read.numbers, note, ...place });
     const words = repeatWords(api, findScoreKeeper(api), note);
     if (words !== undefined) say(words);
