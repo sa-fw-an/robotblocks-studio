@@ -13,7 +13,7 @@ Plugged value blocks are skipped. Without rows or columns, the defaults fill in:
 
 Inside the tool, rows are added (pitch, hertz, drum, drawing, pen), changed with pickers and removed; a new row goes under the last row of its kind, or else under the last pitch, or else at the top. The arrow keys move around the grid, and Space marks the focused note. The Lyrics button shows a box under each note; saving ends each note with a `logic.print` of its words.
 
-Saving writes each pitch in letters spelled for the project's key setting, through music's `music.key` service: B♭ in F major, not la♯ or A♯. The tool previews a row's solfège as fixed do, and a letter sounds the same with movable do on or off, so the saved action plays what the tool played. The action can play anywhere, so the key setting is the only key the tool can know. The rows in the tool block's mouth keep their own names.
+Saving writes each pitch in letters spelled for the project's key setting, through music's `music.key` service: B♭ in F major, not la♯ or A♯. The tool previews a row's solfège as fixed do, and a letter sounds the same with movable do on or off, so the saved action plays what the tool played. The action can play anywhere, so the key setting is the only key the tool can know. The rows in the tool block's mouth keep their own names. On screen and in the exported page, a pitch row is named as it is saved, spelled for the project's key, in the person's pitch names (`music.key`): a row typed la♯ 4 shows ti♭ 4 in F major. A name music can't read shows as typed. A changed key shows when the grid draws again.
 
 Opened from a tool block, adding, changing, removing or sorting a row also changes the blocks in that block's mouth: one edit step per action, so one undo takes it back, and opening the tool again shows the same rows. The rows match the row blocks in order; other blocks, like rhythms, stay where they are. A new row block goes under the last one, or at the top of the mouth. A number box counts when Enter is pressed or the focus leaves it, so typing makes one step. Opened from Settings › Tools… without a tool block, row changes stay in the tool.
 
@@ -35,7 +35,7 @@ The parts, each in its own file:
 
 - `tools`: its block sits in the Tools palette.
 - `sound`: the preview plays through `playNow` and `hitNow`.
-- `music`: the saved blocks are its note, pitch and rest blocks; `music.pitches` reads the pitch rows and `music.key` spells the saved pitches.
+- `music`: the saved blocks are its note, pitch and rest blocks; `music.pitches` reads the pitch rows and `music.key` spells and names the saved pitches.
 - `logic`: the saved phrase is a `logic.action`.
 - `drums` (optional): drum rows. With drums off, drum blocks make no rows.
 - `turtle` (optional): drawing and pen rows. With the turtle off, drawing blocks make no rows.

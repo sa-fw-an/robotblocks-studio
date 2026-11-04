@@ -79,12 +79,14 @@ type ShownKeysProps = {
 /** The piano keys, then the tool block's hertz and drum keys. */
 function ShownKeys({ api, setupKeys, pianoKeys, recorder }: ShownKeysProps): ReactNode {
   const held = recorder.heldKeys;
+  const musicKey = api.services.get<MusicKeyService>('music.key');
   return (
     <>
       <PianoKeys
         keys={pianoKeys}
         heldKeys={held.flatMap((key) => (key.kind === 'pitch' ? [key.semitone] : []))}
         label={api.text.find('keys')}
+        musicKey={musicKey}
         pressKey={(semitone) => {
           recorder.pressKey(pitchKey(semitone));
         }}
@@ -97,6 +99,7 @@ function ShownKeys({ api, setupKeys, pianoKeys, recorder }: ShownKeysProps): Rea
         heldKeys={held}
         label={api.text.find('otherKeys')}
         hertzWords={api.text.find('hertzKey')}
+        musicKey={musicKey}
         pressKey={recorder.pressKey}
         releaseKey={recorder.releaseKey}
       />

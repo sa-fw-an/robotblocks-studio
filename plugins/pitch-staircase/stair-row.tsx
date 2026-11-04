@@ -1,7 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
+import type { MusicKeyService } from '../music/services';
+import { nearestSemitones } from './stair-pitch';
 import type { Ratio, Stair } from './stairs';
-import { nearestPitch, pitchLabel } from './stair-pitch';
 
 const ROW_STYLE: CSSProperties = { display: 'flex', gap: 8, alignItems: 'stretch' };
 // A higher stair is shorter, as a string that sounds higher is shorter; the shortest still fits its words.
@@ -32,7 +33,10 @@ function stairStyle(widthPercent: number, isSounding: boolean): CSSProperties {
 /** One stair: a button that plays it, and the stair itself, which adds a new stair the ratio away. */
 export function StairRow(props: StairRowProps): ReactNode {
   const { api, stair, ratio } = props;
-  const pitch = pitchLabel(nearestPitch(stair.hz));
+  // Named as a saved stair is written: spelled for the project's key, in the person's pitch names.
+  const pitch = api.services
+    .get<MusicKeyService>('music.key')
+    .pitchWordsInProjectKey(nearestSemitones(stair.hz).semitones);
   const facts = api.text
     .find('stair')
     .replace('{hertz}', stair.hz.toFixed(2))

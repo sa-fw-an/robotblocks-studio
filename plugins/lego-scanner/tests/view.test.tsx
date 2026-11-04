@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import { showScanner } from './show-scanner';
+import { LETTERS_KEY, showScanner } from './show-scanner';
 
 afterEach(() => {
   cleanup();
@@ -30,6 +30,14 @@ test("the rows are the key's eight notes, highest at the top, with 16 columns to
   expect(names[0]).toBe('do 5, column 1, off');
   expect(names[16]).toBe('ti 4, column 1, off');
   expect(names.at(-1)).toBe('do 4, column 16, off');
+});
+
+test('the rows are named in the pitch names music gives, like letters when a person picked them', async () => {
+  await showScanner(undefined, LETTERS_KEY);
+
+  const names = cellNames();
+  expect(names[0]).toBe('C 5, column 1, off');
+  expect(names.at(-1)).toBe('C 4, column 16, off');
 });
 
 test('clicking a cell switches it on, says so, and marks unsaved work; clicking again switches it off', async () => {

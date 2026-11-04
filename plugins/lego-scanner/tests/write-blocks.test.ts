@@ -99,6 +99,9 @@ const F_MAJOR_KEY: MusicKeyService = {
     name: F_MAJOR_LETTERS[semitones % 12] ?? 'C',
     octave: Math.floor(semitones / 12),
   }),
+  // In the letters style, as a person who picked letters reads it, like `B♭ 4`.
+  pitchWordsInProjectKey: (semitones) =>
+    `${(F_MAJOR_LETTERS[semitones % 12] ?? 'C').replace('b', '♭')} ${String(Math.floor(semitones / 12))}`,
 };
 
 test('in F major the row of ti flat is saved as B flat, in letters', () => {

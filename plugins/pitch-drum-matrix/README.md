@@ -26,15 +26,17 @@ re 4, and the kick drum, snare drum and ride bell.
   `music.key` service: B♭ in F major, not la♯. A letter sounds the same with movable do on or
   off, so the blocks play the pitch the matrix previewed. The blocks can go anywhere, so the key
   setting is the only key the tool can know.
-- Drum names come from this plugin's words (copied from the drums plugin's); pitch names are shown
-  as saved, like `sol 4`. Pitch previews read each name with `music.pitches`, in equal
+- Drum names come from this plugin's words (copied from the drums plugin's). Pitch names are shown
+  as they are written, spelled for the project's key, in the person's pitch names (`music.key`):
+  a row typed la♯ 4 shows ti♭ 4 in F major. A name music can't read shows as typed. A changed key
+  shows when the matrix draws again. Pitch previews read each name with `music.pitches`, in equal
   temperament from A4 = 440 Hz, as every tool previews.
 
 ## Needs
 
 - `tools`: the Tools palette and the `tools` service, to read the setup and write blocks.
 - `music`: the pitch and note blocks, `music.pitches` to read pitch names, and `music.key` to
-  spell the pitches it writes.
+  spell and name the pitches it writes.
 - `drums`: the drum blocks, and the kit sounds as `drums.<id>` instruments.
 - `sound`: plays the previews.
 

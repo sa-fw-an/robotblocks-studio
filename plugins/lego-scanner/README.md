@@ -42,8 +42,10 @@ The tool reads nothing from the block's mouth. Settings › Tools… opens it to
   across the cut, not struck again. Two notes of one row never touch (touching cells join), so the
   tie never joins two separate bricks.
   Each pitch is written in letters spelled for the project's key setting, through `music.key`:
-  B♭ in F major. The rows are named in fixed-do solfège, as the preview hears them, and a letter
-  sounds the same with movable do on or off, so the action plays what Play played.
+  B♭ in F major. The rows are read in fixed-do solfège, as the preview hears them, and a letter
+  sounds the same with movable do on or off, so the action plays what Play played. On screen a
+  row is named as it is written, spelled for the key, in the person's pitch names (`music.key`):
+  ti♭ 4, or B♭ 4 with letters, in F major.
 
 ## Needs
 

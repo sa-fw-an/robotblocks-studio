@@ -27,7 +27,11 @@ tool starts with. Without one it shows equal temperament from C4.
   custom octave for `custom`), then down, 0.3 s each, on the electronic synth. The base pitch's hertz is equal temperament from
   A4 = 440 Hz.
 - **Make blocks** writes `music.set-temperament` with the temperament and base pitch, in one
-  edit step: one undo takes it back.
+  edit step: one undo takes it back. The base pitch is written in letters spelled for the project's
+  key setting, through music's `music.key` service: B♭ in F major, not A♯.
+- The base pitch list and the table's nearest semitones are named as music names them: spelled for
+  the project's key, in the person's pitch names, like ti♭ 4 in F major. A changed key shows at
+  once, as the tool draws again after each project change.
 - **Edit as custom** copies the temperament shown into music's custom temperament and shows it.
 - For `custom`, each step's ratio (like `6/5` or `1.2`) and cents can be typed; the first step,
   1/1, stays. **Add step** puts a step halfway, in cents, after the picked step (or across the
@@ -64,7 +68,8 @@ tool starts with. Without one it shows equal temperament from C4.
 ## Needs
 
 - `tools`: the Tools palette and the `tools` service, to read the setup and write blocks.
-- `music`: the blocks it reads and writes, and the `music.tuning` service for its temperaments.
+- `music`: the blocks it reads and writes, the `music.tuning` service for its temperaments, and
+  `music.key` to spell and name pitches.
 - `sound`: plays the steps.
 
 ## Services it gives
