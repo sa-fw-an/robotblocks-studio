@@ -9,8 +9,8 @@ import {
   SHARP_OUTLINE,
   TREBLE_CLEF_OUTLINE,
 } from '../staff-glyphs';
-import { staffRange, stepY } from '../staff-layout';
-import { clefPlaces, dotStep, timeNumberFeet } from '../staff-symbols';
+import { staffRange, STEP_PIXELS, stepY } from '../staff-layout';
+import { clefPlaces, dotStep, grandStaffEnds, timeNumberFeet } from '../staff-symbols';
 
 const G4 = 32;
 const F3 = 24;
@@ -110,4 +110,23 @@ test('a time signature stands its top number on the middle line and its bottom o
 test('a dot after a head on a line sits in the space above; after a head in a space, beside it', () => {
   expect(dotStep(stepOf('G4'))).toBe(stepOf('A4'));
   expect(dotStep(stepOf('A4'))).toBe(stepOf('A4'));
+});
+
+test('a grand staff leaves two staff heights between its staves, with middle C on a ledger just under the treble', () => {
+  const grand = staffRange('grand', []);
+  const staffTall = stepY(grand, stepOf('E4')) - stepY(grand, stepOf('F5'));
+
+  const gap = stepY(grand, stepOf('A3')) - stepY(grand, stepOf('E4'));
+
+  expect(gap).toBe(2 * staffTall);
+  expect(stepY(grand, stepOf('C4')) - stepY(grand, stepOf('E4'))).toBe(2 * STEP_PIXELS);
+});
+
+test("a grand staff's brace and system line run from its top line to its bottom line", () => {
+  const grand = staffRange('grand', []);
+
+  expect(grandStaffEnds(grand)).toEqual({
+    top: stepY(grand, stepOf('F5')),
+    bottom: stepY(grand, stepOf('G2')),
+  });
 });

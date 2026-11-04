@@ -1,4 +1,4 @@
-import { stepY } from './staff-layout';
+import { STEP_PIXELS, stepY } from './staff-layout';
 import type { StaffRange } from './staff-layout';
 import { timeX } from './timeline';
 import type { PlannedNote } from './written-notes';
@@ -34,7 +34,8 @@ export function plainStem(note: PlannedNote, isUp: boolean, range: StaffRange): 
   return {
     x: timeX(note.at) + direction * STEM_SIDE,
     fromY: stepY(range, far),
-    tipY: stepY(range, near + direction * STEM_STEPS),
+    // Counted in pixels from the near head, so a stem never stretches over a grand staff's gap.
+    tipY: stepY(range, near) - direction * STEM_STEPS * STEP_PIXELS,
   };
 }
 

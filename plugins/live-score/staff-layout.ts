@@ -1,8 +1,8 @@
 /** A staff's clef: treble, bass, both joined as a grand staff, or the one line of a percussion line. */
 export type Clef = 'treble' | 'bass' | 'grand' | 'line';
 
-/** The steps a staff shows, top and bottom. A step is a line or a space: C4 is step 28, D4 is 29. */
-export type StaffRange = { top: number; bottom: number };
+/** The steps a staff shows, top and bottom, and the room in steps between a grand staff's two staves (0 for one staff). A step is a line or a space: C4 is step 28, D4 is 29. */
+export type StaffRange = { top: number; bottom: number; gap: number };
 
 /** Pixels from one step to the next: half the gap between two staff lines. */
 export const STEP_PIXELS = 4;
@@ -20,6 +20,9 @@ export const TREBLE_MIDDLE = 34;
 export const BASS_MIDDLE = 22;
 // Room above and below the outermost line or note, for stems and accidentals.
 const MARGIN_STEPS = 4;
+// A grand staff's bass staff sits this many steps lower than the pitches alone would put it, so
+// eight spaces part the two staves (two staff heights), with room for ledger lines round middle C.
+const GRAND_STAFF_GAP_STEPS = 12;
 
 /** Treble for notes from middle C up, bass for notes up to middle C, and a grand staff when they go below and above it. */
 export function chooseClef(steps: readonly number[]): Clef {
@@ -52,17 +55,20 @@ export function ledgerSteps(step: number, clef: Clef): number[] {
 /** The steps a staff shows: its lines and every note, with room for stems. */
 export function staffRange(clef: Clef, steps: readonly number[]): StaffRange {
   const shown = [...staffLines(clef), ...steps];
-  return { top: Math.max(...shown) + MARGIN_STEPS, bottom: Math.min(...shown) - MARGIN_STEPS };
+  const top = Math.max(...shown) + MARGIN_STEPS;
+  const gap = clef === 'grand' ? GRAND_STAFF_GAP_STEPS : 0;
+  return { top, bottom: Math.min(...shown) - MARGIN_STEPS, gap };
 }
 
-/** How far down from the top of the staff a step is drawn, in pixels. */
+/** How far down from the top of the staff a step is drawn, in pixels. On a grand staff, steps below middle C sit on the bass staff, below the gap. */
 export function stepY(range: StaffRange, step: number): number {
-  return (range.top - step) * STEP_PIXELS;
+  const gapAbove = step < MIDDLE_C ? range.gap : 0;
+  return (range.top - step + gapAbove) * STEP_PIXELS;
 }
 
 /** The staff's height in pixels. */
 export function staffHeight(range: StaffRange): number {
-  return (range.top - range.bottom) * STEP_PIXELS;
+  return (range.top - range.bottom + range.gap) * STEP_PIXELS;
 }
 
 /** The step a stem turns at: notes below it point their stems up. */

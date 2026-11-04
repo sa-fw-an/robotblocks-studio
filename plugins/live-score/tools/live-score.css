@@ -216,6 +216,19 @@
   fill: var(--ui-text);
 }
 
+/* A grand staff's brace and system line join its two staves. */
+.live-score-brace {
+  fill: none;
+  stroke: var(--ui-text);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.live-score-system-line {
+  stroke: var(--ui-muted);
+  stroke-width: 1;
+}
+
 /* A line's name sits on its line; a halo in the name cell's colour parts the line round it. */
 .live-score-line-name {
   font-size: 0.5625rem;

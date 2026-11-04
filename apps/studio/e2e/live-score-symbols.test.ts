@@ -73,3 +73,17 @@ test("the key signature's sharps sit on F5 and C5", async ({ page }) => {
   expect(Math.abs((middles[0] ?? 0) - f5)).toBeLessThan(space / 4);
   expect(Math.abs((middles[1] ?? 0) - c5)).toBeLessThan(space / 4);
 });
+
+test('a grand staff, separate or condensed, parts its two staves by two staff heights and braces them', async ({
+  page,
+}) => {
+  const tool = await playIntoLiveScore(page);
+
+  for (const view of ['Separate parts', 'Condensed']) {
+    await tool.getByRole('button', { name: view }).click();
+    const ys = await lineYs(tool);
+    const staffTall = (ys[4] ?? 0) - (ys[0] ?? 0);
+    expect((ys[5] ?? 0) - (ys[4] ?? 0)).toBeCloseTo(2 * staffTall, 0);
+    await expect(tool.locator('[data-staff="pitch"] .live-score-brace')).toBeVisible();
+  }
+});
