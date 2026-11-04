@@ -1,17 +1,13 @@
 import type { ReactNode } from 'react';
+import type { MusicKeyService } from '../../music/services';
 import { DRAWING_COMMANDS, startingValues } from '../drawing-rows';
 import type { DrawingValues } from '../drawing-rows';
 import type { GridRow } from '../grid';
-import { SOLFEGE, splitPitchName } from '../pitches';
-import type { Pitch } from '../pitches';
+import type { Pitch, PitchServices } from '../pitches';
 import { Choice, NumberBox } from './row-controls';
 
-// The pitch picker offers natural, sharp and flat, and octaves 1 to 8.
-const SIGNS = [
-  { sign: '', key: 'natural' },
-  { sign: '#', key: 'sharp' },
-  { sign: 'b', key: 'flat' },
-];
+// The pitch picker offers the 12 pitches of one octave, and octaves 1 to 8.
+const SEMITONES_PER_OCTAVE = 12;
 const LOWEST_OCTAVE = 1;
 const HIGHEST_OCTAVE = 8;
 const LOWEST_HERTZ = 1;
@@ -19,6 +15,7 @@ const LOWEST_HERTZ = 1;
 type RowEditorProps = {
   row: GridRow;
   drums: readonly string[];
+  music: PitchServices;
   words: (key: string) => string;
   onChange: (row: GridRow) => void;
 };
@@ -34,37 +31,51 @@ function readHertz(typed: string): number | undefined {
   return typed !== '' && hertz >= LOWEST_HERTZ ? hertz : undefined;
 }
 
+// The pitches written in this octave. C♭ is written an octave above the B it sounds as, and B♯
+// an octave below the C, so the search reaches one semitone past each end of the octave.
+function semitonesInOctave(key: MusicKeyService, octave: number): number[] {
+  const lowest = octave * SEMITONES_PER_OCTAVE - 1;
+  const candidates = Array.from(
+    { length: SEMITONES_PER_OCTAVE + 2 },
+    (_unused, step) => lowest + step,
+  );
+  return candidates.filter((semitones) => key.spellInProjectKey(semitones).octave === octave);
+}
+
+// A row is written as the grid names it: spelled for the project's key, so the editor, the grid
+// and the saved blocks agree. A name music can't read stays first in the list, as typed.
 function PitchPicker(props: RowEditorProps & { pitch: Pitch }): ReactNode {
   const { pitch, words } = props;
-  const parts = splitPitchName(pitch.name) ?? { name: 'sol', sign: '' };
-  const pick = (name: string, sign: string, octave: number) => {
-    props.onChange({ kind: 'pitch', pitch: { name: `${name}${sign}`, octave } });
+  const { pitches, key } = props.music;
+  const semitones = pitches.semitonesOf(pitch);
+  const octave = semitones === undefined ? pitch.octave : key.spellInProjectKey(semitones).octave;
+  const write = (picked: number) => {
+    props.onChange({ kind: 'pitch', pitch: key.spellInProjectKey(picked) });
   };
+  const changeOctave = (picked: number) => {
+    if (semitones !== undefined) write(semitones + SEMITONES_PER_OCTAVE * (picked - octave));
+    else props.onChange({ kind: 'pitch', pitch: { name: pitch.name, octave: picked } });
+  };
+  const options = semitonesInOctave(key, octave).map((each) => ({
+    value: String(each),
+    label: key.pitchWordsInProjectKey(each),
+  }));
+  const typed = { value: '', label: `${pitch.name} ${String(pitch.octave)}` };
   return (
     <>
       <Choice
-        label={words('pitchName')}
-        value={parts.name}
-        options={SOLFEGE.map((name) => ({ value: name, label: name }))}
-        onPick={(name) => {
-          pick(name, parts.sign, pitch.octave);
-        }}
-      />
-      <Choice
-        label={words('sign')}
-        value={parts.sign}
-        options={SIGNS.map(({ sign, key }) => ({ value: sign, label: words(key) }))}
-        onPick={(sign) => {
-          pick(parts.name, sign, pitch.octave);
+        label={words('pitch')}
+        value={semitones === undefined ? '' : String(semitones)}
+        options={semitones === undefined ? [typed, ...options] : options}
+        onPick={(picked) => {
+          write(Number(picked));
         }}
       />
       <NumberBox
         label={words('octave')}
-        start={pitch.octave}
+        start={octave}
         readNumber={readOctave}
-        onPick={(octave) => {
-          pick(parts.name, parts.sign, octave);
-        }}
+        onPick={changeOctave}
       />
     </>
   );
