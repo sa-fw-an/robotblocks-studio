@@ -1,16 +1,23 @@
 import type { ReactNode } from 'react';
+import { SIGN_WIDTH } from '../change-room';
 import { staffHeight, staffLines, stepY } from '../staff-layout';
 import type { Clef, StaffRange } from '../staff-layout';
 import { BASS_CLEF_DOTS, BASS_CLEF_OUTLINE, TREBLE_CLEF_OUTLINE } from '../staff-glyphs';
 import { clefPlaces, outlineTransform } from '../staff-symbols';
 import type { ClefPlace } from '../staff-symbols';
+import { SIGNATURES_X } from '../timeline';
 import { GrandBrace, SYSTEM_LINE_X } from './grand-brace';
+import { KeyInForce } from './key-in-force';
+import type { KeyPlace } from './staff-signatures';
 
+const CLEF_X = 82;
+// The key in force sits as far after the clef as the timeline's first key signature does, with room
+// for seven signs, the most a key signature has.
+const CLEF_TO_TIMELINE = 30;
+const KEY_X = CLEF_X + CLEF_TO_TIMELINE + SIGNATURES_X;
+const MOST_KEY_SIGNS = 7;
 /** How wide the column of staff names is, in pixels. It stays in view while the timeline scrolls. */
-export const NAME_WIDTH = 112;
-
-// The clef sits at the right of the name column, where the staff begins.
-const CLEF_X = NAME_WIDTH - 30;
+export const NAME_WIDTH = KEY_X + MOST_KEY_SIGNS * SIGN_WIDTH;
 // The pitch staff's instrument name sits under its lines, at the start of the name cell.
 const INSTRUMENT_X = 6;
 const INSTRUMENT_BELOW = 13;
@@ -77,9 +84,10 @@ export function PercussionSign({ clef, range }: { clef: 'treble' | 'line'; range
   );
 }
 
-/** The pitch staff's clef. */
-export function ClefSign(props: { clef: Clef; range: StaffRange; instrument?: string }) {
-  const { clef, range, instrument } = props;
+type ClefSignProps = { clef: Clef; range: StaffRange; keys: KeyPlace[]; instrument?: string };
+
+/** The pitch staff's clef, and the key in force where the view starts. */
+export function ClefSign({ clef, range, keys, instrument }: ClefSignProps) {
   const lowestLine = Math.min(...staffLines(clef));
   return (
     <svg className="live-score-clef" width={NAME_WIDTH} height={staffHeight(range)} aria-hidden>
@@ -97,6 +105,7 @@ export function ClefSign(props: { clef: Clef; range: StaffRange; instrument?: st
       {clefPlaces(clef, range).map(({ shape, y }) => (
         <ClefShape key={shape} shape={shape} y={y} />
       ))}
+      <KeyInForce places={keys} clef={clef} range={range} x={KEY_X} />
     </svg>
   );
 }

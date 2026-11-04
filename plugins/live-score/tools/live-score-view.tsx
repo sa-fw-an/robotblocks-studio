@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { Icon } from '@rbs/plugin-api';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import type { LiveScore } from '../live-score';
 import { drawnScale } from '../zoom';
@@ -10,7 +11,8 @@ import type { PickedNote } from './note-actions';
 import { usePartsView } from './parts-switch';
 import type { PartsView } from './parts-switch';
 import { ScoreArea } from './score-area';
-import { TwoWaySwitch } from './two-way-switch';
+import { ToolbarIcon } from './toolbar-icons';
+import { IconWordsButton, TwoWaySwitch } from './two-way-switch';
 import { useLiveScore } from './use-live-score';
 import { usePlayhead } from './use-playhead';
 import type { Playhead } from './use-playhead';
@@ -32,36 +34,33 @@ type ToolbarProps = {
 function Toolbar({ api, playhead, zoom, view, noteActions }: ToolbarProps) {
   const words = (key: string) => api.text.find(key);
   return (
-    <div role="toolbar" aria-label={words('title')} className="rbs-tool-row">
+    <div role="toolbar" aria-label={words('title')} className="rbs-tool-row live-score-toolbar">
       <TwoWaySwitch
         label={words('view')}
-        offWords={words('staff')}
-        onWords={words('pianoRoll')}
+        off={{ words: words('staff'), icon: <ToolbarIcon name="staff" /> }}
+        on={{ words: words('pianoRoll'), icon: <ToolbarIcon name="pianoRoll" /> }}
         isOn={view.isPianoRoll}
         setIsOn={view.showPianoRoll}
       />
       <TwoWaySwitch
         label={words('mode.label')}
-        offWords={words('mode.view')}
-        onWords={words('mode.edit')}
+        off={{ words: words('mode.view'), icon: <Icon name="eye" /> }}
+        on={{ words: words('mode.edit'), icon: <Icon name="pen" /> }}
         isOn={view.isEditing}
         setIsOn={view.setIsEditing}
       />
       <TwoWaySwitch
         label={words('condensed.parts')}
-        offWords={words('condensed.separate')}
-        onWords={words('condensed.condensed')}
+        off={{ words: words('condensed.separate'), icon: <ToolbarIcon name="separate" /> }}
+        on={{ words: words('condensed.condensed'), icon: <ToolbarIcon name="condensed" /> }}
         isOn={view.isCondensed}
         setIsOn={view.showCondensed}
       />
-      <button
-        type="button"
-        className="live-score-toggle"
-        aria-pressed={playhead.isFollowing}
-        onClick={playhead.follow}
-      >
-        {words('follow')}
-      </button>
+      <IconWordsButton
+        face={{ words: words('follow'), icon: <ToolbarIcon name="follow" /> }}
+        isPressed={playhead.isFollowing}
+        onPress={playhead.follow}
+      />
       <ZoomButtons zoom={zoom} words={words} />
       {noteActions}
     </div>

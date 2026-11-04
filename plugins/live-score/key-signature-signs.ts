@@ -18,7 +18,7 @@ function clefOffsets(clef: Clef): number[] {
 }
 
 /** The signs of a key signature on a staff of this clef, in the order they are written. */
-function keySignatureSigns(key: ScoreKey, clef: Clef): KeySign[] {
+export function keySignatureSigns(key: ScoreKey, clef: Clef): KeySign[] {
   const alter = Math.sign(key.fifths);
   const places = (key.fifths > 0 ? TREBLE_SHARPS : TREBLE_FLATS).slice(0, Math.abs(key.fifths));
   return clefOffsets(clef).flatMap((offset) =>

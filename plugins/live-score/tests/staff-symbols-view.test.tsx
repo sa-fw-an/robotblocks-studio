@@ -33,7 +33,7 @@ function drawStaff(notes: WrittenNote[]) {
 test('the drawn treble clef is anchored on the G line', () => {
   const range = staffRange('treble', []);
 
-  render(<ClefSign clef="treble" range={range} />);
+  render(<ClefSign clef="treble" range={range} keys={[]} />);
 
   const clef = document.querySelector('[data-clef="treble"]');
   expect(clef === null ? undefined : drawnPlace(clef).y).toBe(stepY(range, G4));
@@ -74,7 +74,7 @@ test('a dotted head on a line has its dot in the space above', () => {
 test('a grand staff draws a brace and a system line joining its two staves', () => {
   const range = staffRange('grand', []);
 
-  render(<ClefSign clef="grand" range={range} />);
+  render(<ClefSign clef="grand" range={range} keys={[]} />);
 
   const line = document.querySelector('.live-score-system-line');
   expect(document.querySelector('.live-score-brace')).not.toBeNull();

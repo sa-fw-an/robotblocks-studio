@@ -10,6 +10,7 @@ import { planWrittenStaff } from '../written-staff-plan';
 import { CondensedStaff } from './condensed-staff';
 import { threadName, writeThread } from './score-rows';
 import { ClefSign, PercussionSign, StaffRow } from './staff-name';
+import { keyPlaces } from './staff-signatures';
 import { WrittenStaff } from './written-staff';
 
 /** A thread with its written music and bar lines. */
@@ -27,12 +28,16 @@ type GrandRowProps = {
 function GrandRow({ api, grand, first, width, labelsOf }: GrandRowProps) {
   const name = api.text.find('condensed.name');
   const labels = { words: (key: string) => api.text.find(key), threadName: name };
+  // The key comes from the first part, as the grand staff's signatures do.
+  const keyPlan = { ...grand.plan, notes: grand.firstNotes };
   return (
     <StaffRow
       thread={first.thread.id}
       name={name}
       kind="pitch"
-      sign={<ClefSign clef="grand" range={grand.plan.range} />}
+      sign={
+        <ClefSign clef="grand" range={grand.plan.range} keys={keyPlaces(keyPlan, first.bars)} />
+      }
     >
       <CondensedStaff
         grand={grand}

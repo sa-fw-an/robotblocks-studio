@@ -103,6 +103,9 @@ function Signatures({ change, props }: { change: ChangeProps; props: SignaturePr
   );
 }
 
+/** A key signature written on a staff: the key, and the x along the timeline where its signs start. */
+export type KeyPlace = { key: ScoreKey; x: number };
+
 type StaffSignaturesProps = { plan: WrittenStaffPlan; barLines: BarLine[]; props: SignatureProps };
 
 // A change at a bar's start comes just after its bar line, which leaves room for it.
@@ -111,8 +114,8 @@ function barChangeX(barLines: readonly BarLine[], bar: number, at: number): numb
   return barLineX(at, line?.room ?? 0) + SIGN_WIDTH / 2;
 }
 
-/** What a written staff starts with, after its clef: the key and time signatures and the tempo, then each change where it happens. */
-export function StaffSignatures({ plan, barLines, props }: StaffSignaturesProps): ReactNode {
+// The staff's start, then each change where it happens, at the x its signatures start.
+function signatureChanges(plan: WrittenStaffPlan, barLines: BarLine[], clef: Clef): ChangeProps[] {
   const { key, meter, tempo } = plan.start;
   const startKey = plan.kind === 'pitch' ? key : { ...key, fifths: 0 };
   const start = { key: startKey, fromKey: { ...key, fifths: 0 }, meter, tempo, x: SIGNATURES_X };
@@ -121,7 +124,7 @@ export function StaffSignatures({ plan, barLines, props }: StaffSignaturesProps)
     if (change === undefined) return [];
     const fromKey = plan.notes[index - 1]?.key ?? key;
     const isBarStart = note.place.top === 0;
-    const staves = keySignsByStaff(fromKey, change.key, props.clef);
+    const staves = keySignsByStaff(fromKey, change.key, clef);
     const signCount = Math.max(0, ...staves.map((signs) => signs.length));
     const x = isBarStart
       ? barChangeX(barLines, note.bar, note.at)
@@ -129,7 +132,19 @@ export function StaffSignatures({ plan, barLines, props }: StaffSignaturesProps)
     const drumKey = plan.kind === 'pitch' ? change.key : undefined;
     return [{ ...change, key: drumKey, fromKey, x }];
   });
-  return [start, ...changes].map((change, index) => (
+  return [start, ...changes];
+}
+
+/** Where a staff's key signatures are written along the timeline: each key and the x it starts at, in order. */
+export function keyPlaces(plan: WrittenStaffPlan, barLines: BarLine[]): KeyPlace[] {
+  return signatureChanges(plan, barLines, plan.clef).flatMap(({ key, x }) =>
+    key === undefined ? [] : [{ key, x }],
+  );
+}
+
+/** What a written staff starts with, after its clef: the key and time signatures and the tempo, then each change where it happens. */
+export function StaffSignatures({ plan, barLines, props }: StaffSignaturesProps): ReactNode {
+  return signatureChanges(plan, barLines, props.clef).map((change, index) => (
     <Signatures key={index} change={change} props={props} />
   ));
 }

@@ -22,6 +22,7 @@ import { PianoKeys } from './piano-keys';
 import { PianoRoll } from './piano-roll';
 import { TurtleClef, TurtleClefSign } from './turtle-clef';
 import { ClefSign, PercussionSign, StaffRow } from './staff-name';
+import { keyPlaces } from './staff-signatures';
 import { WrittenStaff } from './written-staff';
 import type { InstrumentMark } from './written-staff';
 
@@ -82,7 +83,14 @@ function pitchStaff(parts: StaffParts, isPianoRoll: boolean): Staff | undefined 
     const { first, marks } = instrumentWords(parts);
     return {
       kind: 'pitch',
-      sign: <ClefSign clef={plan.clef} range={plan.range} instrument={first} />,
+      sign: (
+        <ClefSign
+          clef={plan.clef}
+          range={plan.range}
+          keys={keyPlaces(plan, bars)}
+          instrument={first}
+        />
+      ),
       drawing: writtenDrawing(parts, plan, true, marks),
     };
   }

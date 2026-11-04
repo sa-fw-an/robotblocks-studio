@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { openApp, turnOnPlugins } from './app-page';
+import { chooseEditMode } from './live-score-page';
 import { openTestProject, waitForRunToEnd } from './stage-page';
 import { showTool } from './tool-page';
 
@@ -17,6 +18,8 @@ test('Condensed puts the round on one grand staff, where a head finds its block 
   await waitForRunToEnd(page, ROUND_TIMEOUT_MS);
 
   await tool.getByRole('button', { name: 'Condensed' }).click();
+  // The window opens in View, and only Edit says why an edit can't happen here.
+  await chooseEditMode(tool);
 
   await expect(tool.locator('[data-staff="pitch"]')).toHaveCount(1);
   await expect(tool.getByText('All parts')).toBeVisible();
