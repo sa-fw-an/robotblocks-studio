@@ -1,18 +1,17 @@
 import type { ReactNode } from 'react';
 import type { ScoreKey, ScoreMeter } from '../../score/services';
-import { ACCIDENTAL_SIGNS } from '../accidentals';
 import type { BarLine } from '../bars';
 import { SIGN_WIDTH, TIME_GAP, TIME_WIDTH } from '../change-room';
 import { keyChangeSigns } from '../key-signature-signs';
 import type { KeySign } from '../key-signature-signs';
-import { BASS_MIDDLE, staffLines, stepY, TREBLE_MIDDLE } from '../staff-layout';
+import { staffLines, stepY } from '../staff-layout';
 import type { Clef, StaffRange } from '../staff-layout';
+import { TIME_NUMBER_FONT_SIZE, timeNumberFeet } from '../staff-symbols';
 import { SIGNATURES_X, timeX } from '../timeline';
 import type { WrittenStaffPlan } from '../written-staff-plan';
+import { AccidentalSign } from './accidental-sign';
 import { barLineX } from './staff-frame';
 
-// A time signature's numbers each fill two spaces: the top one centred on the fourth line, the bottom on the second.
-const TOP_NUMBER_ABOVE_MIDDLE = 2;
 // A tempo mark sits above the staff, higher than the bar numbers.
 const TEMPO_ABOVE = 16;
 // A change in the middle of a bar ends just before its note's accidental.
@@ -20,11 +19,6 @@ const BEFORE_NOTE = 14;
 
 /** What a staff's signatures need: its clef and steps, and how a tempo reads, like "♩ = 90"; no tempo when another staff of the thread shows it. */
 type SignatureProps = { clef: Clef; range: StaffRange; tempoWords?: (tempo: number) => string };
-
-function middles(clef: Clef): number[] {
-  if (clef === 'bass') return [BASS_MIDDLE];
-  return clef === 'grand' ? [TREBLE_MIDDLE, BASS_MIDDLE] : [TREBLE_MIDDLE];
-}
 
 // A grand staff writes its key on both staves, one above the other.
 function keySignsByStaff(from: ScoreKey, to: ScoreKey | undefined, clef: Clef): KeySign[][] {
@@ -35,18 +29,16 @@ function keySignsByStaff(from: ScoreKey, to: ScoreKey | undefined, clef: Clef): 
 
 function KeySigns({ signs, x, range }: { signs: KeySign[]; x: number; range: StaffRange }) {
   return signs.map((sign, index) => (
-    <text
+    <AccidentalSign
       key={index}
-      className="live-score-sign"
+      alter={sign.alter}
       x={x + index * SIGN_WIDTH}
       y={stepY(range, sign.step)}
-      dominantBaseline="central"
-    >
-      {ACCIDENTAL_SIGNS[sign.alter]}
-    </text>
+    />
   ));
 }
 
+// Each number stands on its line, so it fills the two spaces above it in any font.
 function TimeSignature({
   meter,
   x,
@@ -59,21 +51,18 @@ function TimeSignature({
   range: StaffRange;
 }) {
   const numbers = [String(meter.beatsPerBar), String(meter.beatValue.bottom)];
-  return middles(clef).flatMap((middle) =>
-    numbers.map((number, index) => {
-      const step = middle + (index === 0 ? TOP_NUMBER_ABOVE_MIDDLE : -TOP_NUMBER_ABOVE_MIDDLE);
-      return (
-        <text
-          key={`${String(middle)}-${String(index)}`}
-          className="live-score-time"
-          x={x}
-          y={stepY(range, step)}
-          dominantBaseline="central"
-        >
-          {number}
-        </text>
-      );
-    }),
+  return timeNumberFeet(clef, range).flatMap((feet) =>
+    [feet.top, feet.bottom].map((foot, index) => (
+      <text
+        key={`${String(foot)}-${String(index)}`}
+        className="live-score-time"
+        x={x}
+        y={foot}
+        fontSize={TIME_NUMBER_FONT_SIZE}
+      >
+        {numbers[index]}
+      </text>
+    )),
   );
 }
 

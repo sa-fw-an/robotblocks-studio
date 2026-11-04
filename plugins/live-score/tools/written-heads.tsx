@@ -1,12 +1,13 @@
 import type { DrumHead as DrumHeadShape } from '../../score/services';
-import { ACCIDENTAL_SIGNS } from '../accidentals';
 import { writtenLabel, writtenPitchName } from '../note-labels';
 import type { Labels } from '../note-labels';
 import { stepY } from '../staff-layout';
 import type { Clef, StaffRange } from '../staff-layout';
+import { dotStep } from '../staff-symbols';
 import { timeX } from '../timeline';
 import type { WrittenStaffPlan } from '../written-staff-plan';
 import type { PlannedNote, PlannedSound } from '../written-notes';
+import { AccidentalSign } from './accidental-sign';
 import { LedgerLines, NoteTail } from './staff-frame';
 
 // Half the width and height of an oval note head, in pixels.
@@ -51,7 +52,8 @@ function DrumHead({ head, x, y }: { head: DrumHeadShape; x: number; y: number })
   return <polygon className="live-score-head" points={points.join(' ')} />;
 }
 
-function OvalHead({ note, x, y }: { note: PlannedNote; x: number; y: number }) {
+// A head on a line has its dots in the space above it.
+function OvalHead({ note, x, y, dotY }: { note: PlannedNote; x: number; y: number; dotY: number }) {
   const isHollow = note.written.value.bottom < LONGEST_FILLED_BOTTOM;
   const dots = [...Array(note.written.dots).keys()].map((index) => index + 1);
   return (
@@ -68,7 +70,7 @@ function OvalHead({ note, x, y }: { note: PlannedNote; x: number; y: number }) {
           key={dot}
           className="live-score-head"
           cx={x + HEAD_RADIUS_X + dot * DOT_GAP}
-          cy={y}
+          cy={dotY}
           r={DOT_RADIUS}
         />
       ))}
@@ -108,11 +110,11 @@ function SoundHead({ note, sound, range, clef, labels }: SoundProps) {
     >
       <title>{name}</title>
       <LedgerLines x={x} step={sound.step} clef={clef} range={range} />
-      <text className="live-score-sign" x={x - ACCIDENTAL_GAP} y={y} dominantBaseline="central">
-        {sound.sign === undefined ? '' : ACCIDENTAL_SIGNS[sound.sign]}
-      </text>
+      {sound.sign !== undefined && (
+        <AccidentalSign alter={sound.sign} x={x - ACCIDENTAL_GAP} y={y} />
+      )}
       {sound.drum === undefined ? (
-        <OvalHead note={note} x={x} y={y} />
+        <OvalHead note={note} x={x} y={y} dotY={stepY(range, dotStep(sound.step))} />
       ) : (
         <DrumHead head={sound.drum.head} x={x} y={y} />
       )}

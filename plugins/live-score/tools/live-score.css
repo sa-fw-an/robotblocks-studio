@@ -91,10 +91,10 @@
   fill: var(--ui-accent);
 }
 
+/* Accidentals are outlines scaled by the staff's step, so a stroke would grow with them. */
 .live-score-sign {
-  font-size: 0.875rem;
   fill: var(--ui-text);
-  text-anchor: middle;
+  stroke-width: 0;
 }
 
 .live-score-head {
@@ -130,8 +130,8 @@
   text-anchor: middle;
 }
 
+/* Its font size comes from the staff's step, so its numbers fill two spaces. */
 .live-score-time {
-  font-size: 1rem;
   font-weight: 700;
   fill: var(--ui-text);
   text-anchor: middle;
@@ -212,7 +212,6 @@
 
 .live-score-clef-sign {
   fill: var(--ui-text);
-  text-anchor: middle;
 }
 
 /* A line's name sits on its line; a halo in the name cell's colour parts the line round it. */
