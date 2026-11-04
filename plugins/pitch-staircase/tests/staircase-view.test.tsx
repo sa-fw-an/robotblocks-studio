@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest';
 import type { ProjectSlotValue } from '@rbs/plugin-api';
 import type { FoundBlock, NewBlock } from '../../tools/services';
-import { movableDoSemitones, PITCHES } from './pitches-stand-in';
+import { G_MAJOR_KEY, movableDoSemitones, PITCHES } from './pitches-stand-in';
 import { showStaircase, TEMPO } from './show-staircase';
 
 afterEach(() => {
@@ -149,6 +149,22 @@ test('in F major a stair on a black key is saved as B flat, not A sharp', async 
   fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
 
   expect(firstSavedPitch(record.written)).toEqual({ name: 'Bb', octave: 4 });
+});
+
+test('in F major a stair on a black key is named ti flat, as it is saved, on screen and to a screen reader', async () => {
+  await showStaircase([{ id: 'b4', block: { name: 'music.hertz', slots: { hz: 466.16 } } }]);
+
+  expect(stairTexts()).toEqual(['Play466.16 Hz, ti♭ 4, ratio 1/1']);
+  expect(screen.getByRole('button', { name: 'Play ti♭ 4' })).not.toBeNull();
+});
+
+test('in G major a stair on the black key above F is still named fa sharp', async () => {
+  await showStaircase(
+    [{ id: 'b5', block: { name: 'music.hertz', slots: { hz: 369.99 } } }],
+    G_MAJOR_KEY,
+  );
+
+  expect(stairTexts()).toEqual(['Play369.99 Hz, fa♯ 4, ratio 1/1']);
 });
 
 test('with movable do on, a saved stair plays the hertz the stair played', async () => {

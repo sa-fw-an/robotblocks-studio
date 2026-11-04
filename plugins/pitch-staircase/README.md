@@ -16,7 +16,9 @@ gives one stair. Without one there is a single stair at sol 3.
 
 - The stairs are listed highest first. A higher stair is drawn shorter, as a string that sounds
   higher is shorter. Each stair shows its frequency, its nearest pitch and its ratio to the
-  block it came from.
+  block it came from. The pitch is named as it is saved, spelled for the project's key, in the
+  person's pitch names (`music.key`): ti♭ 4 in F major, never la♯ 4. A changed key shows
+  when the stairs draw again.
 - **Clicking a stair** adds a new stair at its frequency times the ratio in the two boxes (3/2 to
   start), and plays it. A stair outside 27.5 Hz to 16744.04 Hz is refused, with a
   message; a stair already there is not added twice.
@@ -36,7 +38,7 @@ gives one stair. Without one there is a single stair at sol 3.
 ## Needs
 
 - `tools`: the Tools palette and the `tools` service, to read the setup and write blocks.
-- `music`: the blocks it reads and writes, the project's tempo, and `music.key` to spell pitches.
+- `music`: the blocks it reads and writes, the project's tempo, and `music.key` to spell and name pitches.
 - `sound`: plays the stairs.
 - `logic`: the action it writes.
 
