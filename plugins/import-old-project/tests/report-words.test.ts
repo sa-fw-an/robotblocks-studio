@@ -9,11 +9,11 @@ test('the report names each kind of block this app lacks once, and counts every 
     [3, ['notecounter', {}], 0, 0, [2, null]],
   ];
 
-  const { notes } = await openAsProject('two-kinds.tb', JSON.stringify(blocks));
+  const { reportLines } = await openAsProject('two-kinds.tb', JSON.stringify(blocks));
 
-  expect(notes).toHaveLength(1);
-  expect(notes?.[0]).toContain("uses 3 blocks this app doesn't have");
-  expect(notes?.[0]).toMatch(/: notecounter, openpalette\.$/);
+  expect(reportLines).toHaveLength(1);
+  expect(reportLines?.[0]).toContain("uses 3 blocks this app doesn't have");
+  expect(reportLines?.[0]).toMatch(/: notecounter, openpalette\.$/);
 });
 
 test('the report says which save blocks were left out, and why', async () => {
@@ -23,15 +23,15 @@ test('the report says which save blocks were left out, and why', async () => {
     [2, ['text', { value: 'song.ly' }], 0, 0, [1]],
   ];
 
-  const { notes } = await openAsProject('save.tb', JSON.stringify(blocks));
+  const { reportLines } = await openAsProject('save.tb', JSON.stringify(blocks));
 
-  expect(notes).toHaveLength(1);
-  expect(notes?.[0]).toMatch(/^Left out: savelilypond\. /);
-  expect(notes?.[0]).toContain('from Export');
+  expect(reportLines).toHaveLength(1);
+  expect(reportLines?.[0]).toMatch(/^Left out: savelilypond\. /);
+  expect(reportLines?.[0]).toContain('from Export');
 });
 
 test('a project that converts fully has nothing to report', async () => {
-  const { notes } = await openAsProject('song.tb', JSON.stringify(SMALL_SONG));
+  const { reportLines } = await openAsProject('song.tb', JSON.stringify(SMALL_SONG));
 
-  expect(notes).toEqual([]);
+  expect(reportLines).toEqual([]);
 });
