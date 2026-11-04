@@ -133,7 +133,11 @@ function useBaseSettings(props: AppWindowProps): BaseSettingValues {
 // The keys save and open files, so the questions that opening asks are drawn here too.
 function useWindowSetup(rootRef: RefObject<HTMLDivElement | null>, props: AppWindowProps) {
   const settings = useBaseSettings(props);
-  const files = useFileActions({ ...props, storage: props.projectStorage });
+  const files = useFileActions({
+    ...props,
+    storage: props.projectStorage,
+    registry: props.kernel.registry,
+  });
   useWindowKeys(rootRef, { ...props, files });
   useDrawingFrames(props.engine);
   return { settings, fileDialogs: files.dialogs };

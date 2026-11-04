@@ -1,16 +1,20 @@
 import './my-projects.css';
 import type { Position } from '@rbs/plugin-api';
 import type { OpenProblem } from '@rbs/program';
+import { listFileOpeners } from '@rbs/kernel';
+import type { Registry } from '@rbs/kernel';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import { downloadFile, Icon } from '@rbs/plugin-api';
 import { EmptyState } from '../window/EmptyState';
 import { FileButton } from '../window/FileButton';
 import type { ChooseForSameProject } from './project-files';
-import { OpenChoiceQuestion, openAsChosen, openProjectFile, useOpenChoice } from './open-choice';
+import { openAnyFile } from './open-any-file';
+import type { AnyFileOpening } from './open-any-file';
+import { OpenChoiceQuestion, openAsChosen, useOpenChoice } from './open-choice';
 import type { OpenChoice } from './open-choice';
 import { findFilePickers } from './file-pickers';
-import { PROJECT_FILE_TYPES, pickProjectFile } from './pick-file';
+import { listOpenEndings, pickFileToOpen } from './pick-file';
 import type { PickedFile } from './pick-file';
 import { ProjectRow } from './project-row';
 import type { ProjectStorage } from './project-storage';
@@ -27,6 +31,8 @@ export type MyProjectsProps = {
   onOpened: (problems: OpenProblem[]) => void;
   /** Where a merged project's blocks go: beside the open project's blocks, not on them. */
   mergeSpot: () => Position;
+  /** The plugins' file openers, for files that aren't our projects (05 §11.3). */
+  registry: Pick<Registry, 'fileOpeners'>;
 };
 
 async function readBytes(file: File): Promise<Uint8Array> {
@@ -121,12 +127,17 @@ async function openStored({ props, askHowToOpen }: Asking, project: ProjectSumma
   return openAsChosen(choice, ways, props.mergeSpot);
 }
 
+type OpenFileButtonProps = {
+  findText: FindText;
+  endings: readonly string[];
+  open: (picked: PickedFile) => void;
+};
+
 // Where the browser has file pickers, the picker keeps the file, so Save can write back to it (10 §8).
-function OpenFileButton(props: { findText: FindText; open: (picked: PickedFile) => void }) {
-  const { findText, open } = props;
+function OpenFileButton({ findText, endings, open }: OpenFileButtonProps) {
   const label = findText('storage.openFile');
   async function pick(): Promise<void> {
-    const picked = await pickProjectFile(findText('storage.fileType'));
+    const picked = await pickFileToOpen(findText('storage.openableFiles'), endings);
     if (picked !== undefined) open(picked);
   }
   if (findFilePickers() !== undefined) {
@@ -141,7 +152,7 @@ function OpenFileButton(props: { findText: FindText; open: (picked: PickedFile) 
     <FileButton
       label={label}
       icon="upload"
-      accept={PROJECT_FILE_TYPES}
+      accept={endings.join(',')}
       onFile={(file) => {
         open({ file, handle: undefined });
       }}
@@ -149,7 +160,13 @@ function OpenFileButton(props: { findText: FindText; open: (picked: PickedFile) 
   );
 }
 
-// A new project counts as opened too, so whoever showed My Projects can close it. Cancel opens nothing.
+function anyFileOpening({ props, askHowToOpen }: Asking): AnyFileOpening {
+  const { storage, mergeSpot, findText } = props;
+  return { storage, askHowToOpen, mergeSpot, findText, openers: listFileOpeners(props.registry) };
+}
+
+// A new project, or a file a plugin showed itself, counts as opened too, so whoever showed My Projects can close it.
+// Cancel opens nothing.
 function openingActions(asking: Asking, attempt: Attempt) {
   const { storage, onOpened } = asking.props;
   const openAndReport = (open: () => Promise<OpenProblem[] | undefined>) =>
@@ -160,13 +177,7 @@ function openingActions(asking: Asking, attempt: Attempt) {
   return {
     openRow: (project: ProjectSummary) => openAndReport(() => openStored(asking, project)),
     openFile: (picked: PickedFile, choose: ChooseForSameProject) =>
-      openAndReport(() =>
-        openProjectFile(
-          { storage, askHowToOpen: asking.askHowToOpen, mergeSpot: asking.props.mergeSpot },
-          picked,
-          choose,
-        ),
-      ),
+      openAndReport(() => openAnyFile(anyFileOpening(asking), picked, choose)),
     startNewProject: () =>
       attempt(async () => {
         await storage.newProject();
@@ -189,7 +200,11 @@ export function MyProjects(props: MyProjectsProps) {
           <Icon name="newFile" />
           {findText('storage.newProject')}
         </button>
-        <OpenFileButton findText={findText} open={(picked) => void openFile(picked, choose)} />
+        <OpenFileButton
+          findText={findText}
+          endings={listOpenEndings(listFileOpeners(props.registry))}
+          open={(picked) => void openFile(picked, choose)}
+        />
       </div>
       {problemText !== '' && <p className="rbs-my-projects-problem">{problemText}</p>}
       <ProjectList

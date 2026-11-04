@@ -1,17 +1,23 @@
 import type { ReactNode } from 'react';
+import { listFileOpeners } from '@rbs/kernel';
+import type { Registry } from '@rbs/kernel';
 import type { Position } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import type { NotificationStore } from '../notifications/notification-store';
 import { fillWords } from '../window/language-files';
-import { OpenChoiceQuestion, openProjectFile, useOpenChoice } from './open-choice';
-import { pickProjectFile } from './pick-file';
+import { openAnyFile } from './open-any-file';
+import { OpenChoiceQuestion, useOpenChoice } from './open-choice';
+import type { OpenQuestion } from './open-choice';
+import { listOpenEndings, pickFileToOpen } from './pick-file';
+import type { PickedFile } from './pick-file';
 import { saveProjectFile } from './save-file';
 import type { SaveWay } from './save-file';
 import type { ProjectStorage } from './project-storage';
 import { SameProjectDialog } from './same-project-question';
 import { fileProblemText, useSameProjectChoice } from './use-my-projects';
+import type { PendingChoice } from './use-my-projects';
 
-/** Saving and opening project files from anywhere in the window, like Ctrl/Cmd+S and Ctrl/Cmd+O (09 §7.1). */
+/** Saving and opening files from anywhere in the window, like Ctrl/Cmd+S and Ctrl/Cmd+O (09 §7.1). */
 export type FileActions = {
   save: (way: SaveWay) => void;
   open: () => void;
@@ -24,6 +30,8 @@ type FileActionsParts = {
   findText: FindText;
   mergeSpot: () => Position;
   notifications: Pick<NotificationStore, 'notify'>;
+  // The plugins' file openers open files that aren't our projects (05 §11.3).
+  registry: Pick<Registry, 'fileOpeners'>;
 };
 
 // A file that can't be opened says why, and a save that fails says so, as an error notification (09 §10).
@@ -43,20 +51,15 @@ function makeFileProblems({ findText, notifications }: FileActionsParts) {
   };
 }
 
-/** Saves the open project to a file, and opens a project file through the same questions as My Projects (05 §11.3). */
-export function useFileActions(parts: FileActionsParts): FileActions {
-  const { storage, findText, mergeSpot } = parts;
-  const { question, askHowToOpen } = useOpenChoice(storage);
-  const { pendingChoice, choose } = useSameProjectChoice();
-  const fileProblems = makeFileProblems(parts);
-  async function open(): Promise<void> {
-    const picked = await pickProjectFile(findText('storage.fileType'));
-    if (picked === undefined) return;
-    await openProjectFile({ storage, askHowToOpen, mergeSpot }, picked, choose).catch(
-      fileProblems.showOpenProblem,
-    );
-  }
-  const dialogs = (
+type OpeningQuestionsProps = {
+  question: OpenQuestion | undefined;
+  pendingChoice: PendingChoice | undefined;
+  findText: FindText;
+};
+
+// "Replace or merge?" and "Replace it or keep both?", while one waits for an answer.
+function OpeningQuestions({ question, pendingChoice, findText }: OpeningQuestionsProps) {
+  return (
     <>
       {question !== undefined && <OpenChoiceQuestion question={question} findText={findText} />}
       {pendingChoice !== undefined && (
@@ -67,6 +70,27 @@ export function useFileActions(parts: FileActionsParts): FileActions {
         />
       )}
     </>
+  );
+}
+
+/** Saves the open project to a file, and opens any file through the same questions as My Projects (05 §11.3). */
+export function useFileActions(parts: FileActionsParts): FileActions {
+  const { storage, findText, mergeSpot } = parts;
+  const { question, askHowToOpen } = useOpenChoice(storage);
+  const { pendingChoice, choose } = useSameProjectChoice();
+  const fileProblems = makeFileProblems(parts);
+  const openers = () => listFileOpeners(parts.registry);
+  function openPicked(picked: PickedFile): void {
+    const opening = { storage, askHowToOpen, mergeSpot, findText, openers: openers() };
+    openAnyFile(opening, picked, choose).catch(fileProblems.showOpenProblem);
+  }
+  async function open(): Promise<void> {
+    const endings = listOpenEndings(openers());
+    const picked = await pickFileToOpen(findText('storage.openableFiles'), endings);
+    if (picked !== undefined) openPicked(picked);
+  }
+  const dialogs = (
+    <OpeningQuestions question={question} pendingChoice={pendingChoice} findText={findText} />
   );
   return {
     save: (way) => {
