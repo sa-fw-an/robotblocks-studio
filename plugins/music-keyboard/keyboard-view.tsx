@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService, MusicTempoService } from '../music/services';
@@ -80,6 +80,8 @@ type ShownKeysProps = {
 function ShownKeys({ api, setupKeys, pianoKeys, recorder }: ShownKeysProps): ReactNode {
   const held = recorder.heldKeys;
   const musicKey = api.services.get<MusicKeyService>('music.key');
+  // The key names draw again as soon as the project's key changes.
+  useSyncExternalStore(musicKey.listenToKeyChanges, musicKey.spellingNow);
   return (
     <>
       <PianoKeys
