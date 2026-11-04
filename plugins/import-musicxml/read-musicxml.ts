@@ -1,4 +1,4 @@
-import { addFractions, makeFraction } from '@rbs/plugin-api';
+import { addFractions, compareFractions, makeFraction } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import type { ImportedPart, ImportedSong, SongChange, SongsRead } from '../import-song/services';
 import { barRepeats } from './bar-repeats';
@@ -14,17 +14,13 @@ const DEFAULT_TEMPO = 120;
 const DEFAULT_PROGRAM = 0;
 const NO_TIME = makeFraction(0, 1);
 
-function isLater(first: Fraction, second: Fraction): boolean {
-  return first.top * second.bottom > second.top * first.bottom;
-}
-
 // Measure by measure, every part lasts as long as its longest, so the parts keep together.
 function measureLengths(parts: readonly PartMusic[]): Fraction[] {
   const lengths: Fraction[] = [];
   for (const part of parts) {
     part.measures.forEach((measure, index) => {
       const longest = lengths[index] ?? NO_TIME;
-      lengths[index] = isLater(measure.length, longest) ? measure.length : longest;
+      lengths[index] = compareFractions(measure.length, longest) > 0 ? measure.length : longest;
     });
   }
   return lengths;

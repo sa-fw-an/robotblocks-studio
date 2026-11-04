@@ -1,4 +1,10 @@
-import { addFractions, makeFraction, multiplyFractions, subtractFractions } from '@rbs/plugin-api';
+import {
+  addFractions,
+  compareFractions,
+  makeFraction,
+  multiplyFractions,
+  subtractFractions,
+} from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import type {
   BarRepeat,
@@ -50,10 +56,6 @@ type TupletToken = Extract<AbcToken, { kind: 'tuplet' }>;
 
 const NO_TIME = makeFraction(0, 1);
 
-function isLater(first: Fraction, second: Fraction): boolean {
-  return first.top * second.bottom > second.top * first.bottom;
-}
-
 /** A new, empty bar, in the voice's ending, that starts a repeat when `startsRepeat`. */
 export function newBar(endings: number[], startsRepeat: boolean): AbcBar {
   return {
@@ -81,7 +83,7 @@ function soundLength(voice: AbcVoice, written: Fraction): Fraction {
 
 function moveOn(voice: AbcVoice, notes: ImportedNote[], length: Fraction): void {
   voice.at = addFractions(voice.at, length);
-  if (isLater(voice.at, voice.bar.length)) voice.bar.length = voice.at;
+  if (compareFractions(voice.at, voice.bar.length) > 0) voice.bar.length = voice.at;
   voice.lastSound = { notes, length };
 }
 
