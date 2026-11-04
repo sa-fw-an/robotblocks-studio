@@ -4,7 +4,8 @@ import { playJump, shareJumps } from './abc-jumps';
 import { readVoiceField } from './abc-fields';
 import type { VoiceField } from './abc-fields';
 import type { TuneHeader } from './abc-header';
-import { playField } from './abc-music-fields';
+import { isMidiLine } from './abc-midi';
+import { playField, playMidi } from './abc-music-fields';
 import { scanMusic } from './abc-scan';
 import type { AbcToken } from './abc-tokens';
 import { isFieldLine } from './abc-text';
@@ -23,10 +24,13 @@ import type { AbcVoice, ReaderTools } from './abc-voice';
 /** A tune's voices while its music is read, by id in the order they start, and the one being written. */
 type TuneVoices = { header: TuneHeader; byId: Map<string, AbcVoice>; currentId: string };
 
+// A voice on MIDI's drum channel is a drum part, whatever its clef.
 function makeVoice(header: TuneHeader, field: VoiceField): AbcVoice {
+  const midi = header.voiceMidi.get(field.id) ?? header.midi;
   return {
     name: field.name,
-    isDrums: field.isDrums ?? header.isDrums,
+    isDrums: (field.isDrums ?? header.isDrums) || midi.isDrumChannel,
+    midi,
     signature: header.signature,
     meter: header.meter,
     unit: header.unit,
@@ -71,6 +75,7 @@ function playNotes(voice: AbcVoice, token: AbcToken, tools: ReaderTools): void {
 
 function playMarks(voice: AbcVoice, token: AbcToken): void {
   if (token.kind === 'field') playField(voice, token.name, token.value);
+  if (token.kind === 'midi') playMidi(voice, token.line);
   if (token.kind === 'bar') playBarLine(voice, token);
   if (token.kind === 'ending') startEnding(voice, token.numbers);
   if (token.kind === 'overlay') startOverlay(voice);
@@ -89,6 +94,7 @@ function playToken(voices: TuneVoices, token: AbcToken, tools: ReaderTools): voi
 
 // A field on its own line in the music is read as the same field inline; lyrics (`w:`) and others are left out.
 function lineTokens(line: string): AbcToken[] {
+  if (isMidiLine(line)) return [{ kind: 'midi', line }];
   if (!isFieldLine(line)) return scanMusic(line);
   return [{ kind: 'field', name: line[0] ?? '', value: line.slice(2) }];
 }

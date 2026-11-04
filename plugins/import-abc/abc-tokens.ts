@@ -30,4 +30,6 @@ export type AbcToken =
   // A decoration like `!D.C.!` or `!segno!` that makes play jump.
   | { kind: 'jump'; jump: JumpMark }
   // `{g}` grace notes before the next note, or `{/g}`, slashed: an acciaccatura.
-  | { kind: 'grace'; isSlashed: boolean; notes: AbcNote[] };
+  | { kind: 'grace'; isSlashed: boolean; notes: AbcNote[] }
+  // A `%%MIDI` line, like `%%MIDI program 40`.
+  | { kind: 'midi'; line: string };

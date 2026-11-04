@@ -14,12 +14,13 @@ import type {
 } from '../import-song/services';
 import type { Meter } from './abc-fields';
 import type { Signature } from './abc-key';
+import type { VoiceMidi } from './abc-midi';
 import type { AbcNote, AbcToken } from './abc-tokens';
 
 /** What the ABC reader uses of the `import-song` service. */
 export type ReaderTools = Pick<
   ImportSongService,
-  'writtenPitch' | 'drumOnStaff' | 'playOrder' | 'graceLengths'
+  'writtenPitch' | 'drumOnStaff' | 'drumOf' | 'instrumentOf' | 'playOrder' | 'graceLengths'
 >;
 
 /** One bar of a voice: its notes and changes, timed from the bar's start, how long it lasts, and its place in the repeats. */
@@ -34,6 +35,7 @@ export type AbcBar = {
 export type AbcVoice = {
   name: string;
   isDrums: boolean;
+  midi: VoiceMidi;
   signature: Signature;
   meter: Meter | 'none';
   unit: Fraction;
@@ -107,7 +109,8 @@ function alterOf(voice: AbcVoice, note: AbcNote, place: string): number {
   return voice.tiedAlters.get(place) ?? voice.barAccidentals.get(place) ?? signed;
 }
 
-// `alter` is the note's pitch after the bar's accidentals, a tie and the key signature.
+// `alter` is the note's pitch after the bar's accidentals, a tie and the key signature. On MIDI's
+// drum channel each pitch is a General MIDI drum key, as abc2midi plays it; else a drum is its staff place.
 function soundNote(
   voice: AbcVoice,
   note: AbcNote & { alter: number },
@@ -116,6 +119,10 @@ function soundNote(
 ): ImportedNote | undefined {
   const { alter } = note;
   const placed = { start, length, isTiedToNext: note.isTied };
+  if (voice.midi.isDrumChannel) {
+    const key = tools.writtenPitch(note.letter, alter, note.octave)?.key ?? 0;
+    return { ...placed, key, drum: tools.drumOf(key) };
+  }
   if (voice.isDrums) {
     const key = tools.writtenPitch(note.letter, 0, note.octave)?.key ?? 0;
     return { ...placed, key, drum: tools.drumOnStaff(note.letter, note.octave, 'normal') };

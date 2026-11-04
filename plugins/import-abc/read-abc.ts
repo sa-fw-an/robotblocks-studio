@@ -12,8 +12,8 @@ import { splitTunes } from './abc-text';
 import type { AbcTune } from './abc-text';
 import type { AbcVoice, ReaderTools } from './abc-voice';
 
-// ABC names no instrument, so every pitched part plays the piano.
-const DEFAULT_INSTRUMENT = 'sound.piano';
+// A voice that names no MIDI program plays the piano, General MIDI's program 0.
+const DEFAULT_PROGRAM = 0;
 
 /** A voice's notes and changes, in played order, timed from the start of the tune. */
 type TimedVoice = { voice: AbcVoice; notes: ImportedNote[]; changes: SongChange[] };
@@ -39,8 +39,8 @@ function timeVoice(voice: AbcVoice, tools: ReaderTools): TimedVoice | undefined 
   return timed;
 }
 
-function voicePart({ voice, notes }: TimedVoice): ImportedPart {
-  const instrument = voice.isDrums ? '' : DEFAULT_INSTRUMENT;
+function voicePart({ voice, notes }: TimedVoice, tools: ReaderTools): ImportedPart {
+  const instrument = voice.isDrums ? '' : tools.instrumentOf(voice.midi.program ?? DEFAULT_PROGRAM);
   return { name: voice.name, instrument, isDrums: voice.isDrums, notes };
 }
 
@@ -58,7 +58,9 @@ function readTune(tune: AbcTune, tools: ReaderTools): NamedSong | undefined {
     title: header.title,
     song: {
       changes: [...header.changes, ...timed.flatMap((voice) => voice.changes)],
-      parts: timed.filter((voice) => voice.notes.length > 0).map(voicePart),
+      parts: timed
+        .filter((voice) => voice.notes.length > 0)
+        .map((voice) => voicePart(voice, tools)),
     },
   };
 }
