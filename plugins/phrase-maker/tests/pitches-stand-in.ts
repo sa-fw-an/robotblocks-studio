@@ -132,3 +132,27 @@ export function movableDoSemitones(pitch: { name: string; octave: number }): num
   if (fixedDo === undefined) return undefined;
   return /^[A-G]/.test(pitch.name) ? fixedDo : fixedDo + MOVABLE_DO_SHIFT;
 }
+
+/** A `music.key` stand-in in G major whose key changes to F major while a tool is open, as an edit to the key setting does. */
+export function changingKey() {
+  let keyNow = G_MAJOR_KEY;
+  const redraws = new Set<() => void>();
+  const key: MusicKeyService = {
+    scaleNotes: (count) => keyNow.scaleNotes(count),
+    spellPitch: (semitones, tonic) => keyNow.spellPitch(semitones, tonic),
+    spellInProjectKey: (semitones) => keyNow.spellInProjectKey(semitones),
+    pitchWordsInProjectKey: (semitones) => keyNow.pitchWordsInProjectKey(semitones),
+    listenToKeyChanges: (redraw) => {
+      redraws.add(redraw);
+      return () => redraws.delete(redraw);
+    },
+    spellingNow: () => (keyNow === G_MAJOR_KEY ? 'G major' : 'F major'),
+  };
+  const changeToFMajor = () => {
+    keyNow = F_MAJOR_KEY;
+    redraws.forEach((redraw) => {
+      redraw();
+    });
+  };
+  return { key, changeToFMajor };
+}
