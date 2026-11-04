@@ -7,6 +7,7 @@ import type { ExportParts } from '../export/export-project';
 import type { FindText } from '../find-text';
 import { pluginOfName } from '../full-name';
 import type { NotificationStore } from '../notifications/notification-store';
+import type { OpenReport } from './open-report';
 import { findFilePickers, useFileActions } from '../storage/index';
 import type { FileActions, ProjectStorage } from '../storage/index';
 import type { PresetActions } from './PresetForms';
@@ -39,6 +40,8 @@ export type ProjectActionsProps = {
   installOffer: InstallOffer;
   // A file that can't be opened or saved says so here (09 §10).
   notifications: Pick<NotificationStore, 'notify'>;
+  // A file opener's own lines about the file it opened go in the open report (05 §11.3).
+  openReport: Pick<OpenReport, 'showPluginLines'>;
 };
 
 type ProjectAction = { words: string; icon: IconName; act: () => void };

@@ -7,6 +7,7 @@ import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import { downloadFile, Icon } from '@rbs/plugin-api';
 import { EmptyState } from '../window/EmptyState';
+import type { OpenReport } from '../window/open-report';
 import { FileButton } from '../window/FileButton';
 import type { ChooseForSameProject } from './project-files';
 import { openAnyFile } from './open-any-file';
@@ -33,6 +34,8 @@ export type MyProjectsProps = {
   mergeSpot: () => Position;
   /** The plugins' file openers, for files that aren't our projects (05 §11.3). */
   registry: Pick<Registry, 'fileOpeners'>;
+  /** Where the file openers' own lines are shown. */
+  openReport: Pick<OpenReport, 'showPluginLines'>;
 };
 
 async function readBytes(file: File): Promise<Uint8Array> {
@@ -161,8 +164,9 @@ function OpenFileButton({ findText, endings, open }: OpenFileButtonProps) {
 }
 
 function anyFileOpening({ props, askHowToOpen }: Asking): AnyFileOpening {
-  const { storage, mergeSpot, findText } = props;
-  return { storage, askHowToOpen, mergeSpot, findText, openers: listFileOpeners(props.registry) };
+  const { storage, mergeSpot, findText, openReport } = props;
+  const openers = listFileOpeners(props.registry);
+  return { storage, askHowToOpen, mergeSpot, findText, openReport, openers };
 }
 
 // A new project, or a file a plugin showed itself, counts as opened too, so whoever showed My Projects can close it.

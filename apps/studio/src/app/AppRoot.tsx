@@ -292,6 +292,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       playerPage={(project) => makePlayerFile(project, set.base.assets)}
       presets={presets}
       installOffer={parts.installOffer}
+      openReport={parts.openReport}
     />
   );
 }

@@ -3,7 +3,13 @@ export type OpenedFile = { name: string; bytes: Uint8Array };
 
 /** What a file opener made of a file: project file text to open like any project, 'handled' when the plugin showed it itself, or a problem. */
 export type OpenerResult =
-  | { kind: 'project'; text: string; title?: string }
+  | {
+      kind: 'project';
+      text: string;
+      title?: string;
+      /** Plain sentences in the plugin's own words for the open report. They stand in for its "needs the … plugin" lines. */
+      reportLines?: string[];
+    }
   | { kind: 'handled' }
   | { kind: 'problem'; key: string };
 
