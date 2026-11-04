@@ -1,5 +1,6 @@
 import { fractionToText } from '@rbs/plugin-api';
 import type { ReactNode } from 'react';
+import { duplicateColumn, findTuplet } from '../column-edits';
 import {
   addColumnAfter,
   canSplit,
@@ -13,6 +14,7 @@ import type { Grid } from '../grid';
 import type { PitchServices, PitchWords } from '../pitches';
 import { rowLabel } from '../export-grid';
 import { fillWords } from './fill-words';
+import { ColumnControls } from './column-controls';
 import type { Selection } from './grid-columns';
 import { RowEditor } from './row-editor';
 
@@ -52,6 +54,12 @@ function columnButtons(grid: Grid, index: number): EditButton[] {
       key: 'removeColumn',
       isOff: grid.columns.length <= 1,
       makeGrid: () => removeColumn(grid, index),
+    },
+    {
+      // A note of a tuplet copies its whole tuplet, so every tuplet still fills its time.
+      key: findTuplet(grid, index) === undefined ? 'duplicate' : 'duplicateTuplet',
+      isOff: false,
+      makeGrid: () => duplicateColumn(grid, index),
     },
   ];
 }
@@ -96,7 +104,7 @@ function PickedRowEditor(props: EditBarProps & { index: number }): ReactNode {
   );
 }
 
-/** The actions for the picked row or column: change a row, split, join, add and remove. */
+/** The actions for the picked row or column: change a row, split, join, add, remove, duplicate, and change a note's length or its tuplet's count. */
 export function EditBar(props: EditBarProps): ReactNode {
   const { selection } = props;
   if (selection === undefined) return null;
@@ -121,6 +129,17 @@ export function EditBar(props: EditBarProps): ReactNode {
           {props.words(button.key)}
         </button>
       ))}
+      {kind === 'column' && (
+        <ColumnControls
+          key={index}
+          grid={props.grid}
+          index={index}
+          words={props.words}
+          onChange={(changed) => {
+            props.onChange(changed, undefined);
+          }}
+        />
+      )}
     </div>
   );
 }
