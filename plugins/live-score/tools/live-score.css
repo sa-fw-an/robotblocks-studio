@@ -17,10 +17,16 @@
 }
 
 /* The score scrolls both ways inside a frame; the staff names stay in view on the left. */
+/* The frame wraps the music: as tall as its staves and as wide as its bars, then it scrolls. Below
+   it is the window's own background, never an empty frame; nothing is stretched to fill the room. */
 .live-score-scroll {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
+  align-self: flex-start;
+  max-width: 100%;
   min-height: 0;
   overflow: auto;
+  /* Two fingers pinch the score's own zoom, not the page's (use-zoom-gestures.ts). */
+  touch-action: pan-x pan-y;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);
   background: var(--ui-bg);
@@ -28,7 +34,11 @@
 
 .live-score-content {
   position: relative;
-  min-height: 100%;
+}
+
+/* Before the first Play only the words show, not an empty frame. */
+.live-score-empty + .live-score-scroll {
+  display: none;
 }
 
 .live-score-row {
@@ -91,10 +101,10 @@
   fill: var(--ui-accent);
 }
 
+/* Accidentals are outlines scaled by the staff's step, so a stroke would grow with them. */
 .live-score-sign {
-  font-size: 0.875rem;
   fill: var(--ui-text);
-  text-anchor: middle;
+  stroke-width: 0;
 }
 
 .live-score-head {
@@ -130,8 +140,8 @@
   text-anchor: middle;
 }
 
+/* Its font size comes from the staff's step, so its numbers fill two spaces. */
 .live-score-time {
-  font-size: 1rem;
   font-weight: 700;
   fill: var(--ui-text);
   text-anchor: middle;
@@ -174,8 +184,8 @@
   outline: none;
 }
 
-/* A note that can be dragged keeps the page from scrolling under a finger. */
-.live-score-note[data-edit] {
+/* In Edit, a note that can be dragged keeps the page from scrolling under a finger. */
+.live-score-scroll[data-mode='edit'] .live-score-note[data-edit] {
   cursor: grab;
   touch-action: none;
 }
@@ -212,7 +222,19 @@
 
 .live-score-clef-sign {
   fill: var(--ui-text);
-  text-anchor: middle;
+}
+
+/* A grand staff's brace and system line join its two staves. */
+.live-score-brace {
+  fill: none;
+  stroke: var(--ui-text);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.live-score-system-line {
+  stroke: var(--ui-muted);
+  stroke-width: 1;
 }
 
 /* A line's name sits on its line; a halo in the name cell's colour parts the line round it. */
@@ -311,8 +333,8 @@
   fill: var(--ui-accent);
 }
 
-/* A click on an empty spot of the piano roll adds a note there. */
-.live-score-roll {
+/* In Edit, a click on an empty spot of the piano roll adds a note there. */
+.live-score-scroll[data-mode='edit'] .live-score-roll {
   cursor: cell;
 }
 

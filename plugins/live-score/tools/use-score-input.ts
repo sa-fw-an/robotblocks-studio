@@ -22,17 +22,17 @@ function showNoteBlock(api: PluginApi, target: EventTarget): void {
   if (block !== null) api.tools.showBlock(block);
 }
 
-// A click on an empty piano-roll spot adds a note there; on a note, it shows the note's block and
-// gives the note, to be picked.
+// In Edit, a click on an empty piano-roll spot adds a note there; on a note, a click shows the
+// note's block and gives the note, to be picked.
 function clickScore(
   api: PluginApi,
   keeper: ScoreKeeper,
   event: MouseEvent,
-  say: (words: string) => void,
+  parts: ScoreInputParts,
 ): Element | null {
-  const spot = rollSpotAt(event.target, event.clientX, event.clientY);
+  const spot = parts.isEditing ? rollSpotAt(event.target, event, parts.zoom) : undefined;
   if (spot !== undefined) {
-    say(addNote(api, keeper, spot));
+    parts.say(addNote(api, keeper, spot));
     return null;
   }
   showNoteBlock(api, event.target);
@@ -52,15 +52,10 @@ function pickedNoteOf(note: Element | null): PickedNote | null {
   return { noteBlock, at: Number(note.getAttribute('data-start')) };
 }
 
-// Changing notes by keys or by dragging; starting to change a note whose block played more than once says so (11 §6.4).
+// Changing notes by keys or by dragging, only in Edit; starting to change a note whose block played more than once says so (11 §6.4).
 // Condensed is a view only, so a try at an edit there says to switch to Separate parts.
-function useNoteChanges(
-  api: PluginApi,
-  keeper: ScoreKeeper,
-  parts: ScoreInputParts,
-  isCondensed: boolean,
-) {
-  const { say, onPick } = parts;
+function useNoteChanges(api: PluginApi, keeper: ScoreKeeper, parts: ScoreInputParts) {
+  const { say, onPick, isEditing, isCondensed } = parts;
   const refusal = api.text.find('edit.condensed');
   const sayIfRepeated = (note: Element) =>
     !isCondensed && sayAny(say, repeatWords(api, keeper, note));
@@ -68,31 +63,40 @@ function useNoteChanges(
     (note, key) =>
       sayAny(say, isCondensed ? condensedKeyWords(refusal, key) : keyEdit(api, keeper, note, key)),
     (note) => {
-      if (note !== null) sayIfRepeated(note);
+      if (note !== null && isEditing) sayIfRepeated(note);
       onPick(pickedNoteOf(note));
     },
+    isEditing,
   );
   const { isClickAfterDrag, ...dragPointer } = useNoteDrag(
     (drop) => sayAny(say, isCondensed ? refusal : dropEdit(api, keeper, drop)),
     sayIfRepeated,
+    parts.zoom,
   );
-  return { editKeys, isClickAfterDrag, dragPointer };
+  return { editKeys, isClickAfterDrag, dragPointer: isEditing ? dragPointer : {} };
 }
 
-/** What the score does with input: where it scrolls, how it says what an edit did, how a move's numbers open, and who hears a note being picked. */
+/** What the score does with input: where it scrolls, how it says what an edit did, how a move's numbers open, who hears a note being picked, how big the score is drawn, and whether it is in Edit and in Condensed. */
 type ScoreInputParts = {
   scrollRef: RefObject<HTMLDivElement | null>;
   say: (words: string) => void;
   openNumbers: (note: Element | null) => void;
   onPick: (picked: PickedNote | null) => void;
+  zoom: number;
+  isEditing: boolean;
+  isCondensed: boolean;
 };
 
-/** Everything the pointer and the keys do on the score, as the score's event handlers (11 §6.4). A click or tap on a note shows its block and picks it; a double-click or F2 opens a move's numbers. In Condensed, nothing changes the blocks. */
-export function useScoreInput(api: PluginApi, parts: ScoreInputParts, isCondensed: boolean) {
-  const { scrollRef, say, openNumbers } = parts;
+/** Everything the pointer and the keys do on the score, as the score's event handlers (11 §6.4). A click or tap on a note shows its block and picks it; a double-click or F2 opens a move's numbers. Only Edit changes the blocks, and in Condensed nothing does. */
+export function useScoreInput(api: PluginApi, parts: ScoreInputParts) {
+  const { scrollRef, isEditing } = parts;
+  // Only Edit opens a move's numbers.
+  const openNumbers = (note: Element | null) => {
+    if (isEditing) parts.openNumbers(note);
+  };
   const keeper = findScoreKeeper(api);
   const noteKeys = useNoteKeys(scrollRef);
-  const changes = useNoteChanges(api, keeper, parts, isCondensed);
+  const changes = useNoteChanges(api, keeper, parts);
   const { editKeys, isClickAfterDrag, dragPointer } = changes;
   const playback = useScorePlayback(api);
   return {
@@ -102,7 +106,7 @@ export function useScoreInput(api: PluginApi, parts: ScoreInputParts, isCondense
     },
     onClick(event: MouseEvent) {
       if (isClickAfterDrag() || playback.playBarAt(event.target)) return;
-      const note = clickScore(api, keeper, event, say);
+      const note = clickScore(api, keeper, event, parts);
       if (note !== null) editKeys.pick(note);
     },
     onDoubleClick(event: MouseEvent) {

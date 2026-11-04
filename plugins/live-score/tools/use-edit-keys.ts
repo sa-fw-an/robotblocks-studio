@@ -5,11 +5,14 @@ import { NOTE } from './use-note-keys';
 /** Changes a picked note by a key, like `ArrowUp` or `Shift+ArrowLeft`; gives whether it used the key. */
 type KeyEdit = (note: Element, key: string) => boolean;
 
+/** Hears a note picked, or null when the pick is dropped. */
+type PickHeard = (note: Element | null) => void;
+
 // While a note is picked, Up and Down change it and never move to another staff (11 §6.4).
 const PICKED_KEYS = ['ArrowUp', 'ArrowDown'];
 
-/** Lets a note be picked, by Space or by `pick` (a click or a tap), so its keys and the toolbar's buttons change it. `onPick` hears each pick, and null when Escape or leaving the note drops it. */
-export function useEditKeys(edit: KeyEdit, onPick: (note: Element | null) => void) {
+/** Lets a note be picked, by Space or by `pick` (a click or a tap), so its keys and the toolbar's buttons change it. `onPick` hears each pick, and null when Escape or leaving the note drops it. Only in Edit (`isEditing`) do the keys change it; in View a pick only shows. */
+export function useEditKeys(edit: KeyEdit, onPick: PickHeard, isEditing: boolean) {
   const picked = useRef<Element | null>(null);
   const dropPick = () => {
     if (picked.current === null) return;
@@ -44,7 +47,7 @@ export function useEditKeys(edit: KeyEdit, onPick: (note: Element | null) => voi
       event.stopPropagation();
       return;
     }
-    if (picked.current !== note) return;
+    if (!isEditing || picked.current !== note) return;
     const isUsed = edit(note, event.shiftKey ? `Shift+${event.key}` : event.key);
     if (isUsed || PICKED_KEYS.includes(event.key)) event.preventDefault();
   };

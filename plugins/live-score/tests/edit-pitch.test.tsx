@@ -3,7 +3,7 @@ import { cleanup, fireEvent, screen } from '@testing-library/react';
 import type { PlainObject, ProjectBlock, SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { fakeProgram } from './fake-program';
-import { showLiveScore } from './show-live-score';
+import { chooseEditMode, showLiveScore } from './show-live-score';
 
 afterEach(() => {
   cleanup();
@@ -33,6 +33,7 @@ async function showPitch(pitchBlock: ProjectBlock, played = notePlayed()) {
   const liveScore = await showLiveScore((base) => {
     base.program = program;
   });
+  chooseEditMode();
   await liveScore.send(played);
   const head = document.querySelector('[data-block="p1"]') ?? document.body;
   return { liveScore, applied, head };
@@ -154,6 +155,7 @@ async function showTiedPitch(first: ProjectBlock) {
   const liveScore = await showLiveScore((base) => {
     base.program = program;
   });
+  chooseEditMode();
   await liveScore.send(notePlayed({ pitchBlocks: ['p2'], tiedPitchBlocks: [['p1', 'p2']] }));
   const head = document.querySelector('[data-block="p2"]') ?? document.body;
   fireEvent.keyDown(head, { key: ' ' });
@@ -191,6 +193,7 @@ async function showHeldSol(firstSol: ProjectBlock) {
   const liveScore = await showLiveScore((base) => {
     base.program = program;
   });
+  chooseEditMode();
   const first = { pitches: ['sol 4', 'mi 4'], pitchBlocks: ['p1', 'p3'], hz: [SOL_HZ, 330] };
   const second = {
     ...{ pitches: ['sol 4', 'do 4'], pitchBlocks: ['p2', 'p4'], hz: [SOL_HZ, 262] },

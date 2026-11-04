@@ -3,7 +3,7 @@ import { cleanup, fireEvent, screen } from '@testing-library/react';
 import type { ProjectBlock, SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { fakeProgram } from './fake-program';
-import { showLiveScore } from './show-live-score';
+import { chooseEditMode, showLiveScore } from './show-live-score';
 
 afterEach(() => {
   cleanup();
@@ -39,6 +39,7 @@ async function pressOnFirstNote(blocks: Record<string, ProjectBlock>, key: strin
   const liveScore = await showLiveScore((base) => {
     base.program = program;
   });
+  chooseEditMode();
   await liveScore.send(notePlayed(0, value), notePlayed(1, value), notePlayed(2, value));
   const head = document.querySelector('[data-block="p1"]') ?? document.body;
   fireEvent.keyDown(head, { key: ' ' });

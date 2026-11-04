@@ -52,6 +52,7 @@ TypeScript in this app's style; tables keep their values unless the file says wh
 | `plugins/music/interval-words.ts` | `SEMITONETOINTERVALMAP` in `js/utils/musicutils-i18n.js` |
 | `plugins/music/interval-temperaments.ts` | `TEMPERAMENT` in `js/utils/musicutils-temperament.js` (the ratios follow each tuning's definition) |
 | `plugins/music/staff-clefs.ts`, `staff-grid.ts`, staff colours in `colors.ts` | `TREBLE`, `ALTO`, `BASS`, `GRAND_G` in `js/artwork.js` |
+| `plugins/live-score/staff-glyphs.ts` (the treble and bass clef outlines, rescaled to staff steps) | `TREBLE`, `BASS` in `js/artwork.js` |
 | `plugins/oscilloscope/` | `js/widgets/oscilloscope.js` |
 | `plugins/phrase-maker/` | `js/widgets/phrasemaker.js` |
 | `plugins/pitch-drum-matrix/` | `js/widgets/pitchdrummatrix.js` |

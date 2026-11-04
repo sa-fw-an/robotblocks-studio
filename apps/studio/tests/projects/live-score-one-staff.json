@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "p_live_score_one_staff",
+  "title": "Live score, one staff",
+  "created": "2026-11-04T00:00:00Z",
+  "modified": "2026-11-04T00:00:00Z",
+  "app": "0.8.3",
+  "plugins": [
+    { "name": "logic", "version": 1 },
+    { "name": "music", "version": 1 },
+    { "name": "sound", "version": 1 },
+    { "name": "score", "version": 1 },
+    { "name": "tools", "version": 1 },
+    { "name": "live-score", "version": 1 }
+  ],
+  "settings": { "music": { "tempo": 120 } },
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    { "top": "s1", "x": 20, "y": 20 },
+    { "top": "ls", "x": 20, "y": 320 }
+  ],
+  "blocks": {
+    "s1": { "name": "logic.start", "inside": { "do": "n1" } },
+    "n1": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "p1" } },
+    "p1": { "name": "music.pitch", "slots": { "pitch": { "name": "sol", "octave": 4 } } },
+    "ls": { "name": "live-score.live-score" }
+  }
+}

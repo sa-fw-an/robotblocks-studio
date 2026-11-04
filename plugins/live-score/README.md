@@ -48,6 +48,7 @@ a stack's pickup and for edits.
   time, Up and Down to the nearest note on the staff above or below. Each note reads out what and
   where it is, like "C 4, quarter note, bar 2, turtle 1". Picked shows in accent.
 - **Click to find:** a click or tap on a note, drum or move (or Enter) shows its block.
+- **View and Edit:** a switch beside Staff/Piano roll. The window opens in **View**, so nothing changes by accident: a click or tap highlights a note and shows its block, and that is all. Only **Edit** turns on everything below: drags, the edit keys, the number box, adding notes, and the Tie and Tuplet… buttons.
 - **Editing:** the score changes the blocks, never a copy, one edit step per change (source
   `tool`), so Undo works. A polite status line under it says what changed, or why it couldn't.
   Only a value typed into a slot changes; a plugged one says "This comes from other blocks.
@@ -96,16 +97,11 @@ a stack's pickup and for edits.
   pass to its end, notes from an action called in the loop too (a run not ended yet spans all
   since). Nested loops stack, the outer one higher. A bracket is a button: a click or Enter shows
   its loop block.
-- **Bar lines** come from the written bars: one before the first note or rest of each bar. Every
-  bar has its number: a button in the keyboard order, its tooltip "Play bar 3". A new meter
-  starts a new bar at the thread's next note. A key or meter change at a bar line sits just after
-  it, and the line moves left to make room, so the change never touches the bar's first note
-  (every staff of a thread leaves the pitch staff's room). A grand staff writes its key on both
-  staves, one above the other. A **pickup** (the stack's `music.pickup`, read through the score's
-  `pickupOf` as the thread starts) is a short bar 0 with no number; its notes read out "pickup".
-- **Playhead:** a thin line at the run time sounding now, from the audio clock, moved on every
-  screen frame while the program runs. The view follows it until you scroll sideways; **Follow**
-  brings it back.
+- **Bar lines** come from the written bars: one before the first note or rest of each bar. Every bar has its number: a button in the keyboard order, its tooltip "Play bar 3". A new meter starts a new bar at the thread's next note. A key or meter change at a bar line sits just after it, and the line moves left to make room, so the change never touches the bar's first note (every staff of a thread leaves the pitch staff's room). A grand staff writes its key on both staves, one above the other. A **pickup** (the stack's `music.pickup`, read through the score's `pickupOf` as the thread starts) is a short bar 0 with no number; its notes read out "pickup".
+- **Playhead:** a thin line at the run time sounding now, from the audio clock, moved on every screen frame while the program runs. The view follows it until you scroll sideways; **Follow** brings it back.
+- **Fits its music:** the score's frame is only as tall as its staves, plus one staff of room below the last (`ROOM_BELOW_PIXELS`), and only as wide as its bars; it grows a staff at a time as turtles arrive, up to the window's room, then scrolls. Nothing is stretched to fill the window, the window never resizes itself, and before the first Play only the words show.
+- **Grand staff:** its bass staff sits two staff heights under its treble staff, with room for ledger lines round middle C; a brace and a system line join the two, and bar lines run through both, in Separate parts and in Condensed.
+- **Zoom:** − and + in the toolbar (a short glide, none with less motion), Ctrl or Cmd with the wheel, or a pinch zoom the staves and piano roll round the pointer or the view's middle, from 50% to 300%; the percentage button puts it back to 100%, which draws the score 1.25 times its own size (`DEFAULT_SCALE`), to read comfortably. The zoom lasts while the window is open and is never saved. A drag on a zoomed score counts in the score's own pixels.
 
 The parts, each in its own file:
 
@@ -116,6 +112,7 @@ The parts, each in its own file:
   `key-signature-signs.ts`, `instrument-names.ts`: the written notes and notation rules;
 - `score-keeper.ts`: listens to the messages and keeps the score for the window;
 - `read-pitch.ts`, `staff-layout.ts`, `note-heads.ts`, `drum-staff-plan.ts`: pitch names, the staves' lines and steps, a note value's head, a drum's step;
+- `staff-glyphs.ts`, `staff-symbols.ts`, `rest-place.ts`: the clefs and accidentals as outlines measured in steps (a music font's letters sit differently in every font), and where each clef, sign, time signature number, dot and rest sits on the lines;
 - `piano-roll-plan.ts`, `condensed-score.ts`, `condensed-voices.ts`: the piano roll, and Condensed;
 - `turtle-clef-plan.ts`, `move-words.ts`: where each move goes on the turtle clef, and its words;
 - `turtle-path.ts`: the lines a turtle's moves drew, and the square that fits them;
