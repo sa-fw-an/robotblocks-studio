@@ -46,6 +46,8 @@ export type MusicKeyService = {
   ): { name: string; octave: number };
   /** A pitch this many semitones above C0 in letters, spelled for the project's key and mode, like `{ name: 'Bb', octave: 4 }` in F major. Letters sound the same with movable do on or off, so a tool's blocks play what it previewed. */
   spellInProjectKey(semitones: number): { name: string; octave: number };
+  /** The words a tool shows for a pitch this many semitones above C0: spelled as `spellInProjectKey` writes it, in the person's pitch-names setting, like `B♭ 4`, `ti♭ 4` or `ni♭ 4` in F major. */
+  pitchWordsInProjectKey(semitones: number): string;
 };
 
 /** A mode by music's name, like `dorian`, and the semitones above its tonic of each of its notes. */

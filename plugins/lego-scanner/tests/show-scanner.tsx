@@ -40,6 +40,9 @@ const KEY: MusicKeyService = {
     name: C_MAJOR_LETTERS[semitones % 12] ?? 'C',
     octave: Math.floor(semitones / 12),
   }),
+  // In the letters style, as a person who picked letters reads it, like `F♯ 4`.
+  pitchWordsInProjectKey: (semitones) =>
+    `${(C_MAJOR_LETTERS[semitones % 12] ?? 'C').replace('#', '♯')} ${String(Math.floor(semitones / 12))}`,
 };
 // Semitones above C0 of each name, read as fixed do; hertz are the semitones, to keep checks short.
 const PITCHES: MusicPitchesService = {

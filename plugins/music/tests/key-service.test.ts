@@ -135,3 +135,25 @@ test('a pitch for a tool in D minor spells the leading note C sharp', () => {
 
   expect(makeKeyService(api).spellInProjectKey(C_SHARP_5)).toEqual({ name: 'C#', octave: 5 });
 });
+
+test('a tool shows B flat in F major as ti flat with the default solfège names', () => {
+  const { api } = makeFakeApi({ settings: { key: 'F', mode: 'major' } });
+
+  expect(makeKeyService(api).pitchWordsInProjectKey(B4 - 1)).toBe('ti♭ 4');
+});
+
+test('a tool shows B flat in F major in letters or East Indian names, as the pitch-names setting says', () => {
+  const letters = makeFakeApi({ settings: { key: 'F', mode: 'major', 'pitch-names': 'letters' } });
+  const eastIndian = makeFakeApi({
+    settings: { key: 'F', mode: 'major', 'pitch-names': 'east-indian' },
+  });
+
+  expect(makeKeyService(letters.api).pitchWordsInProjectKey(B4 - 1)).toBe('B♭ 4');
+  expect(makeKeyService(eastIndian.api).pitchWordsInProjectKey(B4 - 1)).toBe('ni♭ 4');
+});
+
+test('a tool shows the black key above F as F sharp in G major', () => {
+  const { api } = makeFakeApi({ settings: { key: 'G', mode: 'major', 'pitch-names': 'letters' } });
+
+  expect(makeKeyService(api).pitchWordsInProjectKey(F4 + 1)).toBe('F♯ 4');
+});
