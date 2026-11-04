@@ -97,6 +97,46 @@ test('[1 and [2 after a bar line, and ::, mark endings and a repeat both ends', 
   ]);
 });
 
+test('jump decorations mark their bars: segno, D.S. al Coda, Da Coda, coda and fine', () => {
+  handedBars.length = 0;
+
+  notesOf('X:1\nL:1/4\nK:C\n!segno! C | !dacoda! D | !D.S.alcoda! E | !coda! F !fine! |]\n');
+
+  expect(handedBars[0]?.map((bar) => bar.jumps)).toEqual([
+    ['segno'],
+    ['toCoda'],
+    ['dalSegno'],
+    ['coda', 'fine'],
+  ]);
+});
+
+test('!D.C.!, !dacapo! and the older +D.C.+ are a jump back to the start', () => {
+  handedBars.length = 0;
+
+  notesOf('X:1\nL:1/4\nK:C\nC !D.C.! | D !dacapo! | E +D.C.+ | F !trill! |\n');
+
+  expect(handedBars[0]?.map((bar) => bar.jumps)).toEqual([['daCapo'], ['daCapo'], ['daCapo'], []]);
+});
+
+test('a jump written after the last bar line is kept, in a bar of its own', () => {
+  handedBars.length = 0;
+
+  notesOf('X:1\nL:1/4\nK:C\nC | D |] !D.C.!\n');
+
+  expect(handedBars[0]?.map((bar) => bar.jumps)).toEqual([[], [], ['daCapo']]);
+});
+
+test('a jump written in one voice is given to every voice, so all jump together', () => {
+  handedBars.length = 0;
+
+  notesOf('X:1\nL:1/4\nK:C\nV:1\nC | D !D.C.! |]\nV:2\nE | F |]\n');
+
+  expect(handedBars.map((bars) => bars.map((bar) => bar.jumps))).toEqual([
+    [[], ['daCapo']],
+    [[], ['daCapo']],
+  ]);
+});
+
 test('a file of several tunes gives each tune with its title', () => {
   const songs = readSongs('X:1\nT:Jig\nK:C\nC\n\nX:2\nT:Reel\nK:G\nD\n');
 
