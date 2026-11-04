@@ -3,6 +3,7 @@ import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
 import type { EditStep, PlainValue, PluginContents, Project, ToolWindow } from '@rbs/plugin-api';
+import type { MusicKeyService } from '../../music/services';
 import type { HitBooking, NoteBooking } from '../../sound/services';
 import type { FoundBlock, NewBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
@@ -83,7 +84,7 @@ function fakeWindow(record: ToolRecord): ToolWindow {
   };
 }
 
-function startTool(setup: FoundBlock[], record: ToolRecord, bpm: number) {
+function startTool(setup: FoundBlock[], record: ToolRecord, bpm: number, key: MusicKeyService) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.program = {
@@ -104,7 +105,7 @@ function startTool(setup: FoundBlock[], record: ToolRecord, bpm: number) {
       standIn('music', (api) => {
         api.services.provide('music.tempo', { projectTempo: () => bpm });
         api.services.provide('music.pitches', PITCHES);
-        api.services.provide('music.key', F_MAJOR_KEY);
+        api.services.provide('music.key', key);
       }),
       standIn('sound', (api) => {
         api.services.provide('sound', sound);
@@ -118,10 +119,10 @@ function startTool(setup: FoundBlock[], record: ToolRecord, bpm: number) {
   });
 }
 
-/** Shows the Music Keyboard with only its needs as stand-ins, opened from a tool block holding `setup`, in a project at `bpm`. */
-export async function showKeyboard(setup: FoundBlock[] = [], bpm = 90) {
+/** Shows the Music Keyboard with only its needs as stand-ins, opened from a tool block holding `setup`, in a project at `bpm` in `key`. */
+export async function showKeyboard(setup: FoundBlock[] = [], bpm = 90, key = F_MAJOR_KEY) {
   const record: ToolRecord = { applied: [], written: [], played: [], hits: [], unsavedWork: [] };
-  const kernel = await startTool(setup, record, bpm);
+  const kernel = await startTool(setup, record, bpm, key);
   render(<KeyboardView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />);
   return record;
 }

@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
+import type { MusicKeyService } from '../music/services';
 import { LONGEST_SIXTEENTHS, canSplit, changeLength, deleteNote, splitNote } from './note-edits';
 import { noteValueText } from './recording';
 import type { RecordedNote } from './recording';
@@ -36,7 +37,8 @@ type NoteProps = {
 function noteWords(api: PluginApi, note: RecordedNote): string {
   if (note.keys.length === 0) return api.text.find('rest');
   const hertzWords = api.text.find('hertzKey');
-  return note.keys.map((key) => keyText(key, hertzWords)).join(' + ');
+  const musicKey = api.services.get<MusicKeyService>('music.key');
+  return note.keys.map((key) => keyText(key, hertzWords, musicKey)).join(' + ');
 }
 
 /** A note's length, picked from 1/16 to a whole note. */

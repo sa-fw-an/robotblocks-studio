@@ -18,7 +18,9 @@ and record them into note blocks.
   gives no key (04 §11.4).
 - With an empty mouth (or opened from Settings › Tools…) it shows two octaves of piano keys from
   C4. **Octave down** and **Octave up** move the piano keys (octaves 1 to 7), the mouth's keys too.
-  The keys scroll sideways on a narrow screen. Keys are named in solfège.
+  The keys scroll sideways on a narrow screen. Keys and recorded notes are named as they are
+  written, spelled for the project's key, in the person's pitch names (music's `music.key`):
+  ti♭ 4 in F major, never la♯ 4. A changed key shows when the keyboard draws again.
 - With the tool focused, the computer keys play too: A S D F G H J K L ; play the white keys
   shown, in order, and the key above and right of each (W E R T Y U I O P) plays the black key
   just after it. They go by the key's place (`event.code`), so every keyboard layout plays like a
@@ -46,7 +48,7 @@ and record them into note blocks.
 ## Needs
 
 - `tools`: the Tools palette and the `tools` service, to read the setup and write blocks.
-- `music`: the blocks it writes, `music.pitches` to read the setup, and `music.key` to spell pitches.
+- `music`: the blocks it writes, `music.pitches` to read the setup, and `music.key` to spell and name pitches.
 - `sound`: plays the keys. Drum keys appear only when the mouth holds `drums.play-drum`, so
   drums stay an optional need.
 
