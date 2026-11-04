@@ -100,3 +100,31 @@ test('typing 3 over 8 as the beat value writes a 3/8 beat', async () => {
 
   expect(record.written[0]?.[0]?.slots).toEqual({ beats: 3, value: '3/8' });
 });
+
+function setMeter(beats: number, value: string): FoundBlock[] {
+  return [{ id: 'b4', block: { name: 'music.set-meter', slots: { beats, value } } }];
+}
+
+test('a meter of 1 beat plays its one strong beat again every beat', async () => {
+  vi.useFakeTimers();
+  const record = await showMeter(setMeter(1, '1/4'));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  act(() => {
+    vi.advanceTimersByTime(1400);
+  });
+
+  expect(record.played.map((note) => note.hz)).toEqual([880, 880, 880]);
+});
+
+test('9/16 plays a sixteenth-note beat every sixth of a second at 90, nine in 1.4 seconds', async () => {
+  vi.useFakeTimers();
+  const record = await showMeter(setMeter(9, '1/16'));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  act(() => {
+    vi.advanceTimersByTime(1400);
+  });
+
+  expect(record.played).toHaveLength(9);
+});

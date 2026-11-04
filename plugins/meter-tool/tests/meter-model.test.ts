@@ -79,3 +79,30 @@ test('a quarter-note beat lasts two thirds of a second at 90 quarter notes a min
   expect(beatMilliseconds(EIGHTH, 90)).toBeCloseTo(333.33);
   expect(beatMilliseconds(DOTTED_QUARTER, 90)).toBeCloseTo(1000);
 });
+
+test('rare meters come back from set-meter to set-meter unchanged: 5/8, 7/8, 12/8 in four, 3/2, 2/2, 9/16 and 1 beat', () => {
+  for (const slots of [
+    { beats: 5, value: '1/8' },
+    { beats: 7, value: '1/8' },
+    { beats: 4, value: '3/8' },
+    { beats: 3, value: '1/2' },
+    { beats: 2, value: '1/2' },
+    { beats: 9, value: '1/16' },
+    { beats: 1, value: '1/4' },
+  ]) {
+    expect(meterBlocks(readSetMeter(slots))[0]?.slots).toEqual(slots);
+  }
+});
+
+test('a cut-time beat saved as the number 0.5 reads as 1/2 and is written back as 1/2', () => {
+  expect(meterBlocks(readSetMeter({ beats: 2, value: 0.5 }))[0]?.slots).toEqual({
+    beats: 2,
+    value: '1/2',
+  });
+});
+
+test('each beat lasts its note value: at 90, 1/8 a third of a second, 1/2 four thirds, 1/16 a sixth', () => {
+  expect(beatMilliseconds(EIGHTH, 90)).toBeCloseTo(333.33);
+  expect(beatMilliseconds({ top: 1, bottom: 2 }, 90)).toBeCloseTo(1333.33);
+  expect(beatMilliseconds({ top: 1, bottom: 16 }, 90)).toBeCloseTo(166.67);
+});
