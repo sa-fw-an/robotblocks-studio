@@ -88,10 +88,9 @@ export function PhraseMakerView({ api, toolWindow }: ToolProps): ReactNode {
   const phrase = usePhraseGrid(api, toolWindow);
   const { grid, preview } = phrase;
   const words = (key: string) => api.text.find(`tool.${key}`);
-  const pitches = api.services.get<MusicPitchesService>('music.pitches');
   return (
     <div className="phrase-maker rbs-tool-stack">
-      <Toolbar phrase={phrase} words={words} pitches={pitches} />
+      <Toolbar phrase={phrase} words={words} pitches={phrase.music.pitches} />
       {!phrase.isLinked && <UnlinkedNote words={words} />}
       <AddRowBar
         grid={grid}
@@ -116,6 +115,7 @@ export function PhraseMakerView({ api, toolWindow }: ToolProps): ReactNode {
         grid={grid}
         selection={phrase.selection}
         drums={phrase.optional.drums}
+        music={phrase.music}
         words={words}
         pitchWords={phrase.pitchWords}
         onChange={phrase.change}
