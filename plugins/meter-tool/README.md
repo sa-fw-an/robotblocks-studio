@@ -18,8 +18,10 @@ one it starts at 4/4.
   numbers (each a whole number from 1), so a beat can be any note value `set-meter` allows: 1/4
   for 3/4, 1/8 for 6/8 counted in six, or 3/8 (a dotted quarter note) for 6/8 counted in two. The
   beat value of the `set-meter` block is shown and written back exactly, so 2 beats of 3/8 stay 2
-  beats of 3/8. A new meter gets strong beats 1 and 3 in 4/4, 1 and 4 in 6/8 (six 1/8 beats), else
-  beat 1.
+  beats of 3/8. A new meter gets strong beats on the first of each three in a compound meter counted in
+  its 1/8 or 1/16 beats (1 and 4 in 6/8, 1, 4 and 7 in 9/8 or 9/16, 1, 4, 7 and 10 in 12/8), 1 and
+  3 in any meter of 4 beats (4/4, or 12/8 counted in four 3/8 beats), else beat 1 (3/8, 5/8, 7/8,
+  2/2, 3/2 and a meter of 1 beat).
 - Each beat is a button: pressed means strong. The beat sounding now has an outline.
 - **Play** goes round the bar at the project's tempo (from music's `music.tempo` service): a high note on
   strong beats, a low one on weak beats, each beat lasting its beat value. A preview in page time.
