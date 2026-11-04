@@ -1,7 +1,7 @@
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
-import type { MusicPitchesService } from '../music/services';
+import type { MusicKeyService, MusicPitchesService } from '../music/services';
 import type { ToolsService } from '../tools/services';
-import { readBasePitch } from './base-pitch';
+import { readBasePitch, semitonesOfBase } from './base-pitch';
 import type { BasePitch } from './base-pitch';
 import { TEMPERAMENT_NAMES } from './temperament-steps';
 
@@ -25,9 +25,11 @@ export function readSetupTemperament(
 /** Writes a `set-temperament` block for the choice, in one edit step, so one undo takes it back (05 §4.3). */
 export function makeTemperamentBlock(api: PluginApi, choice: TemperamentChoice): void {
   const tools = api.services.get<ToolsService>('tools');
+  // Spelled for the project's key, as the base pitch list names it: B♭ in F major, not A♯.
+  const key = api.services.get<MusicKeyService>('music.key');
   const block = {
     name: 'music.set-temperament',
-    slots: { temperament: choice.name, base: { ...choice.base } },
+    slots: { temperament: choice.name, base: key.spellInProjectKey(semitonesOfBase(choice.base)) },
   };
   api.program.apply(
     tools.addStackStep(api.program.read(), [block], 'temperament.steps.makeTemperament'),

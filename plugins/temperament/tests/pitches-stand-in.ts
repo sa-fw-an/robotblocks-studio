@@ -1,4 +1,4 @@
-import type { MusicPitchesService } from '../../music/services';
+import type { MusicKeyService, MusicPitchesService } from '../../music/services';
 
 // A plugin's tests may not import another plugin (03 §13), so this stands in for music's pitch reader:
 // solfège or a letter, then any sharps (#) or flats (b), in equal temperament with A4 (semitone 57) at 440 Hz.
@@ -31,3 +31,56 @@ export const PITCHES: MusicPitchesService = {
   },
   hertzOfSemitones: (semitones) => 440 * 2 ** ((semitones - 57) / 12),
 };
+
+// Music's key speller, with the project in F major: its own flat, B♭, and flats for the other black keys.
+const F_MAJOR_NAMES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+// The same pitches as music shows them in the app's default pitch names, solfège.
+const F_MAJOR_WORDS = [
+  'do',
+  're♭',
+  're',
+  'mi♭',
+  'mi',
+  'fa',
+  'sol♭',
+  'sol',
+  'la♭',
+  'la',
+  'ti♭',
+  'ti',
+];
+// In G major music spells the black keys with sharps, F♯ being the key's own.
+const G_MAJOR_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const G_MAJOR_WORDS = [
+  'do',
+  'do♯',
+  're',
+  're♯',
+  'mi',
+  'fa',
+  'fa♯',
+  'sol',
+  'sol♯',
+  'la',
+  'la♯',
+  'ti',
+];
+
+function keyStandIn(names: readonly string[], words: readonly string[]): MusicKeyService {
+  return {
+    scaleNotes: () => [],
+    spellPitch: () => ({ name: 'do', octave: 4 }),
+    spellInProjectKey: (semitones) => ({
+      name: names[semitones % 12] ?? 'C',
+      octave: Math.floor(semitones / 12),
+    }),
+    pitchWordsInProjectKey: (semitones) =>
+      `${words[semitones % 12] ?? 'do'} ${String(Math.floor(semitones / 12))}`,
+  };
+}
+
+/** The `music.key` stand-in the tests use: the project's key setting is F major. */
+export const F_MAJOR_KEY = keyStandIn(F_MAJOR_NAMES, F_MAJOR_WORDS);
+
+/** The `music.key` stand-in for a project in G major. */
+export const G_MAJOR_KEY = keyStandIn(G_MAJOR_NAMES, G_MAJOR_WORDS);
