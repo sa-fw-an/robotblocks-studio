@@ -40,13 +40,13 @@ export function MatrixGrid({ api, matrix, playingRow, mark }: GridProps): ReactN
       <tbody>
         {matrix.pitches.map((pitch, row) => (
           <tr key={row} style={row === playingRow ? PLAYING_ROW : undefined}>
-            <th scope="row">{pitchWords(pitch)}</th>
+            <th scope="row">{pitchWords(api, pitch)}</th>
             {matrix.drums.map((drum) => (
               <td key={drum}>
                 <button
                   type="button"
                   aria-pressed={matrix.drumOfRow[row] === drum}
-                  aria-label={`${pitchWords(pitch)}, ${drumWords(api, drum)}`}
+                  aria-label={`${pitchWords(api, pitch)}, ${drumWords(api, drum)}`}
                   style={CELL_STYLE}
                   onClick={() => {
                     mark(row, drum);

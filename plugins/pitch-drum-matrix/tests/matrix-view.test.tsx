@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import { PITCHES } from './pitches-stand-in';
+import { G_MAJOR_KEY, PITCHES } from './pitches-stand-in';
 import { showMatrix } from './show-matrix';
 
 afterEach(() => {
@@ -19,6 +19,24 @@ test('the columns are named by the drums’ words, and the rows by their pitches
     'mi 4',
     're 4',
   ]);
+});
+
+// A tool block holding one pitch row, as a person may have typed it.
+function pitchRow(name: string) {
+  return [{ id: 'p1', block: { name: 'music.pitch', slots: { pitch: { name, octave: 4 } } } }];
+}
+
+test('in F major a row typed la sharp is named ti flat, as its blocks are written', async () => {
+  await showMatrix(pitchRow('la#'));
+
+  expect(screen.getByRole('rowheader').textContent).toBe('ti♭ 4');
+  expect(screen.getByRole('button', { name: 'ti♭ 4, kick drum' })).not.toBeNull();
+});
+
+test('in G major a row of fa sharp is still named fa sharp', async () => {
+  await showMatrix(pitchRow('fa#'), G_MAJOR_KEY);
+
+  expect(screen.getByRole('rowheader').textContent).toBe('fa♯ 4');
 });
 
 test('pressing a cell marks it, plays the pitch, then the drum, and marks unsaved work', async () => {
