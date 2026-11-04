@@ -17,6 +17,12 @@ async function boxOf(locator: Locator) {
   return { top: box.y, bottom: box.y + box.height, height: box.height };
 }
 
+async function sidesOf(locator: Locator) {
+  const box = await locator.boundingBox();
+  if (box === null) throw new Error('Not drawn');
+  return { left: box.x, right: box.x + box.width };
+}
+
 test('the treble clef spans its staff, from below the bottom line to above the top line', async ({
   page,
 }) => {
@@ -78,6 +84,8 @@ test('a grand staff, separate or condensed, parts its two staves by two staff he
   page,
 }) => {
   const tool = await playIntoLiveScore(page);
+  // Following the playhead to the end must not hide the tempo mark under the staff names.
+  await expect(page.getByRole('contentinfo', { name: 'Status' })).toContainText('Stopped');
 
   for (const view of ['Separate parts', 'Condensed']) {
     await tool.getByRole('button', { name: view }).click();
@@ -85,5 +93,8 @@ test('a grand staff, separate or condensed, parts its two staves by two staff he
     const staffTall = (ys[4] ?? 0) - (ys[0] ?? 0);
     expect((ys[5] ?? 0) - (ys[4] ?? 0)).toBeCloseTo(2 * staffTall, 0);
     await expect(tool.locator('[data-staff="pitch"] .live-score-brace')).toBeVisible();
+    const tempo = await sidesOf(tool.locator('[data-staff="pitch"] .live-score-tempo'));
+    const names = await sidesOf(tool.locator('[data-staff="pitch"] .live-score-name'));
+    expect(tempo.left).toBeGreaterThanOrEqual(names.right);
   }
 });
