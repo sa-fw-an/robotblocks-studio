@@ -10,9 +10,12 @@ export type ReportedProblem = { kind: string; plugin?: string; name?: string };
 /** What the open check found in the project just opened or pasted, until the user closes it (05 §6). */
 export type OpenReport = {
   read: () => readonly ReportedProblem[];
+  readPluginLines: () => readonly string[];
   subscribe: (listener: () => void) => () => void;
-  /** Shows these problems in place of the last ones. An empty list hides the report. */
+  /** Shows these problems in place of the last ones, without a plugin's lines. An empty list hides the report. */
   show: (problems: readonly ReportedProblem[]) => void;
+  /** Adds a file opener's own lines under the report's lines (05 §11.3). */
+  showPluginLines: (lines: readonly string[]) => void;
 };
 
 function textOrNothing(value: PlainValue | undefined): string | undefined {
@@ -32,10 +35,22 @@ function readProblems(data: PlainValue): ReportedProblem[] {
 /** Makes the open report. Every opened or merged project replaces it, so a clean project hides an old report. */
 export function makeOpenReport(messages: Pick<Kernel['messages'], 'on'>): OpenReport {
   let problems: readonly ReportedProblem[] = [];
+  let pluginLines: readonly string[] = [];
   const listeners = new Set<() => void>();
+  function tellListeners(): void {
+    for (const listener of listeners) listener();
+  }
   function show(newProblems: readonly ReportedProblem[]): void {
     problems = newProblems;
-    for (const listener of listeners) listener();
+    pluginLines = [];
+    tellListeners();
+  }
+  // The opener made the blocks that no plugin here has, so its lines say better what they are (05 §11.3).
+  // A plugin that is off but can be turned on is still offered with the report.
+  function showPluginLines(newLines: readonly string[]): void {
+    problems = problems.filter((problem) => problem.kind !== 'missingPlugin');
+    pluginLines = newLines;
+    tellListeners();
   }
   for (const name of ['program.opened', 'program.merged']) {
     messages.on(name, (message) => {
@@ -44,6 +59,7 @@ export function makeOpenReport(messages: Pick<Kernel['messages'], 'on'>): OpenRe
   }
   return {
     read: () => problems,
+    readPluginLines: () => pluginLines,
     subscribe(listener) {
       listeners.add(listener);
       return () => {
@@ -51,6 +67,7 @@ export function makeOpenReport(messages: Pick<Kernel['messages'], 'on'>): OpenRe
       };
     },
     show,
+    showPluginLines,
   };
 }
 

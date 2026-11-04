@@ -40,6 +40,7 @@ function Settings(props: AppWindowProps & { close: () => void }): ReactNode {
       mergeSpot={props.mergeSpot}
       installOffer={props.installOffer}
       notifications={props.notifications}
+      openReport={props.openReport}
     />
   );
   return <SettingsScreen {...props} sections={sections} projectActions={projectActions} />;

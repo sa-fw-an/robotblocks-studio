@@ -29,6 +29,7 @@ async function showMyProjects(openers: FileOpener[] = []) {
       onOpened={(problems) => reports.push(problems)}
       mergeSpot={() => ({ x: 900, y: 40 })}
       registry={{ fileOpeners: new Map([['sea', openers]]) }}
+      openReport={{ showPluginLines: () => undefined }}
     />,
   );
   await screen.findByText('Untitled');

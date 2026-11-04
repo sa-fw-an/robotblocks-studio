@@ -50,7 +50,7 @@ function showNotice(offer?: PluginOffer) {
   const changeWords = (newFindText: typeof findText) => {
     rerender(showWith(newFindText));
   };
-  return { messages, heard, changeWords };
+  return { messages, report, heard, changeWords };
 }
 
 test('the open report counts repairs together and names the missing plugins by title, and files', () => {
@@ -117,6 +117,59 @@ test('new words for the report are shown but not said again', () => {
 
   expect(screen.getByText('Fixed one.')).toBeDefined();
   expect(heard).toHaveLength(1);
+});
+
+test("a file opener's own lines show under the report's lines, and are said too", () => {
+  const { messages, report, heard } = showNotice();
+  messages.sendOpened([{ kind: 'brokenLink', block: 'b1' }]);
+
+  act(() => {
+    report.showPluginLines(['This old project had 2 strange blocks.']);
+  });
+
+  const items = within(screen.getByRole('alertdialog')).getAllByRole('listitem');
+  expect(items.map((item) => item.textContent)).toEqual([
+    'We fixed 1 problem in this project.',
+    'This old project had 2 strange blocks.',
+  ]);
+  expect(heard.at(-1)?.words).toBe(
+    'We fixed 1 problem in this project. This old project had 2 strange blocks.',
+  );
+});
+
+test("a file opener's lines show the report even when the open check found nothing", () => {
+  const { messages, report } = showNotice();
+  messages.sendOpened([]);
+
+  act(() => {
+    report.showPluginLines(['This old project had 2 strange blocks.']);
+  });
+
+  const dialog = screen.getByRole('alertdialog', { name: 'What we changed when opening' });
+  expect(within(dialog).getByText('This old project had 2 strange blocks.')).toBeDefined();
+});
+
+test("an opener's lines take the place of the missing plugin lines", () => {
+  const { messages, report } = showNotice();
+  messages.sendOpened([{ kind: 'missingPlugin', block: 'b1', plugin: 'old' }]);
+
+  act(() => {
+    report.showPluginLines(['This old project had 1 strange block.']);
+  });
+
+  expect(screen.queryByText('1 block needs the old plugin.')).toBeNull();
+  expect(screen.getByText('This old project had 1 strange block.')).toBeDefined();
+});
+
+test("the next project opened leaves the last opener's lines out", () => {
+  const { messages, report } = showNotice();
+  act(() => {
+    report.showPluginLines(['This old project had 1 strange block.']);
+  });
+
+  messages.sendOpened([]);
+
+  expect(screen.queryByRole('alertdialog')).toBeNull();
 });
 
 test('a paste that finds problems puts them in the open report', async () => {

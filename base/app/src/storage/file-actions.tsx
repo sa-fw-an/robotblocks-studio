@@ -5,6 +5,7 @@ import type { Position } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import type { NotificationStore } from '../notifications/notification-store';
 import { fillWords } from '../window/language-files';
+import type { OpenReport } from '../window/open-report';
 import { openAnyFile } from './open-any-file';
 import { OpenChoiceQuestion, useOpenChoice } from './open-choice';
 import type { OpenQuestion } from './open-choice';
@@ -32,8 +33,9 @@ type FileActionsParts = {
   findText: FindText;
   mergeSpot: () => Position;
   notifications: Pick<NotificationStore, 'notify'>;
-  // The plugins' file openers open files that aren't our projects (05 §11.3).
+  // The plugins' file openers open files that aren't our projects (05 §11.3), and their own lines go in the open report.
   registry: Pick<Registry, 'fileOpeners'>;
+  openReport: Pick<OpenReport, 'showPluginLines'>;
 };
 
 // A file that can't be opened says why, and a save that fails says so, as an error notification (09 §10).
@@ -77,13 +79,13 @@ function OpeningQuestions({ question, pendingChoice, findText }: OpeningQuestion
 
 /** Saves the open project to a file, and opens any file through the same questions as My Projects (05 §11.3). */
 export function useFileActions(parts: FileActionsParts): FileActions {
-  const { storage, findText, mergeSpot } = parts;
+  const { storage, findText, mergeSpot, openReport } = parts;
   const { question, askHowToOpen } = useOpenChoice(storage);
   const { pendingChoice, choose } = useSameProjectChoice();
   const fileProblems = makeFileProblems(parts);
   const openers = () => listFileOpeners(parts.registry);
   function openPicked(picked: PickedFile): void {
-    const opening = { storage, askHowToOpen, mergeSpot, findText, openers: openers() };
+    const opening = { storage, askHowToOpen, mergeSpot, findText, openReport, openers: openers() };
     openAnyFile(opening, picked, choose).catch(fileProblems.showOpenProblem);
   }
   async function open(): Promise<void> {
