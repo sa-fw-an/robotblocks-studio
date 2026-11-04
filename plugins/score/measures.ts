@@ -1,6 +1,11 @@
-import { addFractions, makeFraction, multiplyFractions, subtractFractions } from '@rbs/plugin-api';
+import {
+  addFractions,
+  compareFractions,
+  makeFraction,
+  multiplyFractions,
+  subtractFractions,
+} from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
-import { isLess } from './note-heads';
 import type { ScoreMeasure, ScoreMeter, WrittenNote } from './services';
 import {
   isRest,
@@ -33,7 +38,7 @@ function lastMeasure(bars: Bars): ScoreMeasure {
 // A full bar starts the next one; a tuplet that runs over carries its extra into it.
 function moveOn(bars: Bars, length: Fraction): void {
   bars.position = addFractions(bars.position, length);
-  while (!isLess(bars.position, bars.barLength)) {
+  while (compareFractions(bars.position, bars.barLength) >= 0) {
     bars.position = subtractFractions(bars.position, bars.barLength);
     bars.measures.push({ notes: [] });
   }
@@ -50,7 +55,7 @@ function addPlainEvent(bars: Bars, event: ScoreEvent): void {
   let left = event.length;
   while (left.top > 0) {
     const room = subtractFractions(bars.barLength, bars.position);
-    const piece = isLess(left, room) ? left : room;
+    const piece = compareFractions(left, room) < 0 ? left : room;
     left = subtractFractions(left, piece);
     const notes = isRest(event)
       ? writeRest(piece, bars.position, bars.barLength, bars.meter)

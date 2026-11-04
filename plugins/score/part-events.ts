@@ -1,7 +1,6 @@
-import { addFractions, makeFraction, subtractFractions } from '@rbs/plugin-api';
+import { addFractions, compareFractions, makeFraction, subtractFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import { keySignature } from './key-signature';
-import { isLess } from './note-heads';
 import type { PlayedChange } from './played-changes';
 import type { PlayedNote } from './played-notes';
 import type { NoteSource, ScoreChange, ScoreKey, ScoreMeter } from './services';
@@ -88,7 +87,7 @@ export function eventsOf(
   const state = { ...start };
   let position: Fraction = makeFraction(0, 1);
   notes.forEach((note, index) => {
-    if (isLess(position, note.start)) {
+    if (compareFractions(position, note.start) < 0) {
       addEvent(events, gapRest(notes[index - 1], note, subtractFractions(note.start, position)));
     }
     // The first note's change is the part's start, written in its head.
