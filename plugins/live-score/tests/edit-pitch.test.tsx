@@ -178,5 +178,65 @@ test('a tied note whose blocks write its pitch differently is not changed', asyn
   });
 
   expect(applied).toEqual([]);
-  expect(screen.getByRole('status').textContent).toBe('This can only be changed in the blocks.');
+  expect(screen.getByRole('status').textContent).toBe(
+    "These tied notes are written differently, so they can't change together. Change them in the blocks.",
+  );
+});
+
+const SOL_HZ = 392;
+
+// Two different chords share sol, so a tie holds the first chord's sol on into the second.
+async function showHeldSol(firstSol: ProjectBlock) {
+  const { program, applied } = fakeProgram({ p1: firstSol, p2: SOL_4 });
+  const liveScore = await showLiveScore((base) => {
+    base.program = program;
+  });
+  const first = { pitches: ['sol 4', 'mi 4'], pitchBlocks: ['p1', 'p3'], hz: [SOL_HZ, 330] };
+  const second = {
+    ...{ pitches: ['sol 4', 'do 4'], pitchBlocks: ['p2', 'p4'], hz: [SOL_HZ, 262] },
+    ...{ start: 0.5, wholeNotesPlayed: '1/4', block: 'n2', heldHz: [SOL_HZ] },
+    heldFromBlocks: [['p1'], []],
+  };
+  await liveScore.send(notePlayed(first), notePlayed(second));
+  return applied;
+}
+
+function stepUp(pitchBlock: string) {
+  const head = document.querySelector(`[data-block="${pitchBlock}"]`) ?? document.body;
+  fireEvent.keyDown(head, { key: ' ' });
+  fireEvent.keyDown(head, { key: 'ArrowUp' });
+}
+
+test('a pitch a tie holds on into the next chord changes both chords in one edit step', async () => {
+  const applied = await showHeldSol(SOL_4);
+
+  stepUp('p2');
+
+  expect(applied).toHaveLength(1);
+  expect(applied[0]?.changes).toEqual([
+    { kind: 'setSlot', id: 'p2', slot: 'pitch', before: SOL_4.slots?.pitch, after: LA_4 },
+    { kind: 'setSlot', id: 'p1', slot: 'pitch', before: SOL_4.slots?.pitch, after: LA_4 },
+  ]);
+});
+
+test('the earlier chord of a held pitch changes the later chord too', async () => {
+  const applied = await showHeldSol(SOL_4);
+
+  stepUp('p1');
+
+  expect(applied[0]?.changes).toMatchObject([{ id: 'p1' }, { id: 'p2' }]);
+});
+
+test('a held pitch whose two blocks write it differently is not changed, and the score says why', async () => {
+  const applied = await showHeldSol({
+    name: 'music.pitch',
+    slots: { pitch: { name: 'G', octave: 4 } },
+  });
+
+  stepUp('p2');
+
+  expect(applied).toEqual([]);
+  expect(screen.getByRole('status').textContent).toBe(
+    "These tied notes are written differently, so they can't change together. Change them in the blocks.",
+  );
 });

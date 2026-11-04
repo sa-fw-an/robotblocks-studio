@@ -37,9 +37,14 @@ function headsOf(keeper: ScoreKeeper, blocks: BlockId[]) {
   return notes.flatMap((note) => note.pitches).filter((pitch) => blocks.includes(pitch.block));
 }
 
-// A tie joins notes of one pitch, so a tied head changes the block of every note it joined, or the tie breaks.
+// A tie joins notes of one pitch, so a tied head changes the block of every note the tie joins, before and after it,
+// or the tie breaks.
 function blocksOfHead(keeper: ScoreKeeper, pitchBlock: BlockId): BlockId[] {
-  const tied = headsOf(keeper, [pitchBlock]).flatMap((pitch) => pitch.tiedBlocks);
+  const notes = keeper.score.threads.flatMap((thread) => thread.notes);
+  const tied = notes
+    .flatMap((note) => note.pitches)
+    .filter((pitch) => pitch.block === pitchBlock || pitch.tiedBlocks.includes(pitchBlock))
+    .flatMap((pitch) => [pitch.block, ...pitch.tiedBlocks]);
   return [...new Set([pitchBlock, ...tied])];
 }
 
@@ -90,9 +95,11 @@ export function editPitch(
   const reading = readSlot(project, pitchBlock, 'music.pitch', 'pitch');
   if (reading.kind !== 'plain') return cantEditWords(api, reading);
   const pitch = readSavedPitch(reading.value);
+  if (pitch === undefined) return cantEditWords(api, { kind: 'other' });
   const blocks = blocksOfHead(keeper, pitchBlock);
-  if (pitch === undefined || !blocks.every((block) => writesPitch(project, block, pitch))) {
-    return cantEditWords(api, { kind: 'other' });
+  // Tied notes must stay one pitch, so they change together only when every block writes it the same way.
+  if (!blocks.every((block) => writesPitch(project, block, pitch))) {
+    return api.text.find('edit.tiedWrittenDifferently');
   }
   // Inside an invert a written step up sounds down, so the score can't move what played the way it was asked.
   if (headsOf(keeper, blocks).some((head) => head.shift === null)) {

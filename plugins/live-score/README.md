@@ -54,10 +54,10 @@ a stack's pickup and for edits.
   drops it. A changed note shows dashed until the next Play. Changing a note whose block played
   more than once (inside `repeat 4`, say) says "Changes all 4 places this block plays".
   - Drag a pitch head up or down (or Up and Down on a picked pitch): the `music.pitch` block's
-    pitch, with a tied note's other notes' (`tiedPitchBlocks`), moves one written step in its kind of
-    names (`sol` to `la`), keeping its accidental (`ti` up is `do` an octave up); a roll row is a step.
-    Heads rise as many semitones as the block (`mi` to `fa` in `transpose 2` shows `sol 4`). Hertz,
-    a scale degree, a null `pitchShifts` (`invert`) or unequal tied blocks change only in blocks.
+    pitch, and every block a tie joins to it (`tiedPitchBlocks`, `heldFromBlocks`), move one written step
+    in its kind of names (`sol` to `la`), keeping its accidental (`ti` up is `do` an octave up); a roll row
+    is a step. Heads rise as many semitones as the block (`mi` to `fa` in `transpose 2` shows `sol 4`).
+    Hertz, a scale degree, a null `pitchShifts` (`invert`) or tied blocks written differently change only in blocks.
   - Drag the end of a piano-roll bar (or Shift+Left and Shift+Right on a picked note or drum):
     the `music.note` block's value, snapped to 1, 1/2, 1/4, 1/8, 1/16 or 1/32, saved as the
     note value slot saves it (`1`, `1/2`…). Every note of that block grows or shrinks at once.
