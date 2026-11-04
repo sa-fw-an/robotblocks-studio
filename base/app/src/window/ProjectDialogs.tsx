@@ -136,6 +136,7 @@ export function ProjectDialog(props: ProjectDialogProps): ReactNode {
         onOpened={props.closeSettings}
         mergeSpot={props.mergeSpot}
         registry={props.exportParts.kernel.registry}
+        openReport={props.openReport}
       />
     </WindowDialog>
   );

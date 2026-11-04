@@ -18,18 +18,19 @@ type OpenReportDialogProps = {
   announcer: Pick<Announcer, 'announce'>;
 };
 
-// A new language redraws the words but must not say them again.
-function useHeardOnce(
-  problems: readonly ReportedProblem[],
-  lines: string[],
-  announcer: Pick<Announcer, 'announce'>,
-) {
-  const heardProblems = useRef<readonly ReportedProblem[]>([]);
+// A new language redraws the words but must not say them again. A plugin's new lines are new words, so they are said.
+type Heard = { problems: readonly ReportedProblem[]; pluginLines: readonly string[] };
+
+function useHeardOnce(heard: Heard, lines: string[], announcer: Pick<Announcer, 'announce'>) {
+  const { problems, pluginLines } = heard;
+  const lastHeard = useRef<Heard>({ problems: [], pluginLines: [] });
   useEffect(() => {
-    if (lines.length === 0 || heardProblems.current === problems) return;
-    heardProblems.current = problems;
+    const isHeard =
+      lastHeard.current.problems === problems && lastHeard.current.pluginLines === pluginLines;
+    if (lines.length === 0 || isHeard) return;
+    lastHeard.current = { problems, pluginLines };
     announcer.announce(lines.join(' '));
-  }, [problems, lines, announcer]);
+  }, [problems, pluginLines, lines, announcer]);
 }
 
 function ReportList({ lines }: { lines: string[] }): ReactNode {
@@ -77,12 +78,13 @@ function OfferDialog({ offer, lines, findText, close }: OfferDialogProps): React
   );
 }
 
-/** What the open check found, and any plugins to turn on, in one dialog until it is answered (05 §6, 09 §10). */
+/** What the open check found, a file opener's own lines, and any plugins to turn on, in one dialog until it is answered (05 §6, 09 §10). */
 export function OpenReportDialog(props: OpenReportDialogProps): ReactNode {
   const { report, offer, findText } = props;
   const problems = useSyncExternalStore(report.subscribe, report.read);
-  const lines = describeOpenReport(problems, findText, props.pluginTitle);
-  useHeardOnce(problems, lines, props.announcer);
+  const pluginLines = useSyncExternalStore(report.subscribe, report.readPluginLines);
+  const lines = [...describeOpenReport(problems, findText, props.pluginTitle), ...pluginLines];
+  useHeardOnce({ problems, pluginLines }, lines, props.announcer);
   const close = () => {
     report.show([]);
   };
