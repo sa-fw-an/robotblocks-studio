@@ -62,7 +62,7 @@ export function newBar(endings: number[], startsRepeat: boolean): AbcBar {
     notes: [],
     changes: [],
     length: NO_TIME,
-    repeat: { startsRepeat, endsRepeat: 0, endings },
+    repeat: { startsRepeat, endsRepeat: 0, endings, isRepeatedAfterJump: false, jumps: [] },
   };
 }
 

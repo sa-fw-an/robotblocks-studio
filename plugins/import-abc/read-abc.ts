@@ -18,9 +18,11 @@ const DEFAULT_INSTRUMENT = 'sound.piano';
 /** A voice's notes and changes, in played order, timed from the start of the tune. */
 type TimedVoice = { voice: AbcVoice; notes: ImportedNote[]; changes: SongChange[] };
 
-// Each bar is placed after the bars played before it, so a repeat plays its bars again.
-function timeVoice(voice: AbcVoice, tools: ReaderTools): TimedVoice {
+// Each bar is placed after the bars played before it, so a repeat plays its bars again. Undefined
+// when the voice's repeats would play too long.
+function timeVoice(voice: AbcVoice, tools: ReaderTools): TimedVoice | undefined {
   const order = tools.playOrder(voice.bars.map((bar) => bar.repeat));
+  if (order === undefined) return undefined;
   const timed: TimedVoice = { voice, notes: [], changes: [] };
   let barStart = makeFraction(0, 1);
   for (const index of order) {
@@ -43,10 +45,15 @@ function voicePart({ voice, notes }: TimedVoice): ImportedPart {
 }
 
 /** One ABC tune as a song: a part for each voice that plays notes, with the header's tempo, meter
- * and key, then every voice's changes, at their times. */
-function readTune(tune: AbcTune, tools: ReaderTools): NamedSong {
+ * and key, then every voice's changes, at their times. Undefined when it would play too long. */
+function readTune(tune: AbcTune, tools: ReaderTools): NamedSong | undefined {
   const header = readHeader(tune.headerLines);
-  const timed = readBody(header, tune.bodyLines, tools).map((voice) => timeVoice(voice, tools));
+  const timed: TimedVoice[] = [];
+  for (const voice of readBody(header, tune.bodyLines, tools)) {
+    const timedVoice = timeVoice(voice, tools);
+    if (timedVoice === undefined) return undefined;
+    timed.push(timedVoice);
+  }
   return {
     title: header.title,
     song: {
@@ -56,9 +63,15 @@ function readTune(tune: AbcTune, tools: ReaderTools): NamedSong {
   };
 }
 
-/** Reads an ABC file's bytes (UTF-8) as its tunes, or says it holds none. */
+/** Reads an ABC file's bytes (UTF-8) as its tunes, or says it holds none, or that one would play too long. */
 export function readAbcSongs(bytes: Uint8Array, tools: ReaderTools): SongsRead {
   const tunes = splitTunes(new TextDecoder().decode(bytes));
   if (tunes.length === 0) return { problem: 'noTune' };
-  return { songs: tunes.map((tune) => readTune(tune, tools)) };
+  const songs: NamedSong[] = [];
+  for (const tune of tunes) {
+    const song = readTune(tune, tools);
+    if (song === undefined) return { problem: 'tooLong' };
+    songs.push(song);
+  }
+  return { songs };
 }

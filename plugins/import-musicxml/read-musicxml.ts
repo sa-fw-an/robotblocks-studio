@@ -44,12 +44,14 @@ function timePart(music: PartMusic, order: readonly number[], lengths: readonly 
   return { notes, changes };
 }
 
-// The measures play in the first part's repeat order, which every part shares, as far as the longest part goes.
-function scoreSong(root: Element, tools: ReaderTools): ImportedSong {
+// The measures play in the first part's repeat order, which every part shares, as far as the
+// longest part goes. Undefined when the repeats would play too long.
+function scoreSong(root: Element, tools: ReaderTools): ImportedSong | undefined {
   const parts = scoreParts(root).map((part) => readPartMusic(part, tools));
   const lengths = measureLengths(parts);
   const firstMeasures = lengths.map((_length, index) => parts[0]?.part.measures[index]);
   const order = tools.playOrder(barRepeats(firstMeasures));
+  if (order === undefined) return undefined;
   const timed = parts.map((music) => ({ music, ...timePart(music, order, lengths) }));
   const startTempo: SongChange = { at: NO_TIME, kind: 'tempo', quartersPerMinute: DEFAULT_TEMPO };
   return {
@@ -74,5 +76,7 @@ export function readMusicXmlSongs(bytes: Uint8Array, tools: ReaderTools): SongsR
   if ('problem' in file) return file;
   const read = readScoreRoot(file.text);
   if ('problem' in read) return read;
-  return { songs: [{ title: scoreTitle(read.root), song: scoreSong(read.root, tools) }] };
+  const song = scoreSong(read.root, tools);
+  if (song === undefined) return { problem: 'tooLong' };
+  return { songs: [{ title: scoreTitle(read.root), song }] };
 }

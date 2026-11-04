@@ -3,5 +3,6 @@
   "description": "Lets Import Music read MusicXML sheet music files (.musicxml, .xml, and compressed .mxl).",
   "notXml": "That file is not a MusicXML file: it is not XML, or it is broken.",
   "notMusicXml": "That XML file is not MusicXML sheet music.",
-  "brokenMxl": "That compressed MusicXML file (.mxl) is broken, or holds no score."
+  "brokenMxl": "That compressed MusicXML file (.mxl) is broken, or holds no score.",
+  "tooLong": "That music would play for too long: its repeats or its D.C. and D.S. jumps go round too many times. The file may be broken."
 }
