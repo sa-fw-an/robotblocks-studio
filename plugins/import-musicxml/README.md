@@ -59,7 +59,8 @@ lyrics, da capo, dal segno, coda and fine jumps, and later program changes.
 
 ## Problems it says
 
-Not XML (or broken XML), XML that is not MusicXML, and a broken `.mxl` or one that holds no score.
+Not XML (or broken XML), XML that is not MusicXML, a broken `.mxl` or one that holds no score,
+and a score whose repeats would play too long (more than 20000 measures).
 
 ## Needs
 

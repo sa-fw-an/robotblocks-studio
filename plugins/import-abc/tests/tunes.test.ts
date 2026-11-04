@@ -76,11 +76,11 @@ test('repeat signs and endings mark each bar, so the bars can be played in order
   notesOf('X:1\nL:1/4\nK:C\n|: C :| D |1 E :|2 F |] G\n');
 
   expect(handedBars[0]).toEqual([
-    { startsRepeat: true, endsRepeat: 2, endings: [] },
-    { startsRepeat: false, endsRepeat: 0, endings: [] },
-    { startsRepeat: false, endsRepeat: 2, endings: [1] },
-    { startsRepeat: false, endsRepeat: 0, endings: [2] },
-    { startsRepeat: false, endsRepeat: 0, endings: [] },
+    { startsRepeat: true, endsRepeat: 2, endings: [], isRepeatedAfterJump: false, jumps: [] },
+    { startsRepeat: false, endsRepeat: 0, endings: [], isRepeatedAfterJump: false, jumps: [] },
+    { startsRepeat: false, endsRepeat: 2, endings: [1], isRepeatedAfterJump: false, jumps: [] },
+    { startsRepeat: false, endsRepeat: 0, endings: [2], isRepeatedAfterJump: false, jumps: [] },
+    { startsRepeat: false, endsRepeat: 0, endings: [], isRepeatedAfterJump: false, jumps: [] },
   ]);
 });
 

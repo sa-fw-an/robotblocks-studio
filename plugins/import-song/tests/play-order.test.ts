@@ -3,7 +3,14 @@ import { playOrder } from '../play-order';
 import type { BarRepeat } from '../services';
 
 function bar(more: Partial<BarRepeat> = {}): BarRepeat {
-  return { startsRepeat: false, endsRepeat: 0, endings: [], ...more };
+  return {
+    startsRepeat: false,
+    endsRepeat: 0,
+    endings: [],
+    isRepeatedAfterJump: false,
+    jumps: [],
+    ...more,
+  };
 }
 
 test('bars with no repeats play once, in order', () => {
@@ -54,4 +61,64 @@ test('a second repeat after an ending goes back only to the end of the first', (
 
 test('a repeat played more than 16 times in a broken file plays 16 times', () => {
   expect(playOrder([bar({ endsRepeat: 1000 })])).toHaveLength(16);
+});
+
+test('D.C. goes back to the start and plays to the end once more', () => {
+  expect(playOrder([bar(), bar({ jumps: ['daCapo'] })])).toEqual([0, 1, 0, 1]);
+});
+
+test('D.C. al Fine stops at Fine after the jump, but not before it', () => {
+  const bars = [bar(), bar({ jumps: ['fine'] }), bar({ jumps: ['daCapo'] })];
+
+  expect(playOrder(bars)).toEqual([0, 1, 2, 0, 1]);
+});
+
+test('D.S. goes back to the segno', () => {
+  const bars = [bar(), bar({ jumps: ['segno'] }), bar({ jumps: ['dalSegno'] }), bar()];
+
+  expect(playOrder(bars)).toEqual([0, 1, 2, 1, 2, 3]);
+});
+
+test('D.S. al Coda goes from To Coda to the coda after the jump', () => {
+  const bars = [
+    bar({ jumps: ['segno'] }),
+    bar({ jumps: ['toCoda'] }),
+    bar({ jumps: ['dalSegno'] }),
+    bar({ jumps: ['coda'] }),
+  ];
+
+  expect(playOrder(bars)).toEqual([0, 1, 2, 0, 1, 3]);
+});
+
+test('with no To Coda, the first of two coda signs is where play goes to the coda', () => {
+  const bars = [
+    bar({ jumps: ['coda'] }),
+    bar(),
+    bar({ jumps: ['daCapo'] }),
+    bar({ jumps: ['coda'] }),
+  ];
+
+  expect(playOrder(bars)).toEqual([0, 1, 2, 0, 3]);
+});
+
+test('after a jump back a repeat plays once, with its last ending', () => {
+  const bars = [
+    bar({ startsRepeat: true }),
+    bar({ endings: [1], endsRepeat: 2 }),
+    bar({ endings: [2], jumps: ['daCapo'] }),
+  ];
+
+  expect(playOrder(bars)).toEqual([0, 1, 0, 2, 0, 2]);
+});
+
+test('a repeat the file plays after the jump too is played again', () => {
+  const bars = [bar({ endsRepeat: 2, isRepeatedAfterJump: true }), bar({ jumps: ['daCapo'] })];
+
+  expect(playOrder(bars)).toEqual([0, 0, 1, 0, 0, 1]);
+});
+
+test('jumps that would play more than 20000 bars give no order', () => {
+  const bars = Array.from({ length: 300 }, () => bar({ jumps: ['daCapo'] }));
+
+  expect(playOrder(bars)).toBeUndefined();
 });

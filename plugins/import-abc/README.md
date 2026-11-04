@@ -63,7 +63,8 @@ fields, `P:` parts played in an order (the music plays as written), the multi-ba
 
 ## Problems it says
 
-A file with no `X:` line holds no tune. Anything else it can't read, it reads past.
+A file with no `X:` line holds no tune. A tune whose repeats would play too long (more than
+20000 bars) is a broken file. Anything else it can't read, it reads past.
 
 ## Needs
 

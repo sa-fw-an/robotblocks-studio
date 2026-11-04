@@ -37,6 +37,8 @@ export function barRepeats(measures: readonly (Element | undefined)[]): BarRepea
       startsRepeat: repeats.some((repeat) => repeat.getAttribute('direction') === 'forward'),
       endsRepeat: endsRepeat(repeats),
       endings,
+      isRepeatedAfterJump: false,
+      jumps: [],
     };
     if (endingMarks.some((ending) => ending.getAttribute('type') !== 'start')) endings = [];
     return bar;
