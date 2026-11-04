@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import type { SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { fakeProgram } from './fake-program';
-import { showLiveScore } from './show-live-score';
+import { chooseEditMode, showLiveScore } from './show-live-score';
 
 afterEach(() => {
   cleanup();
@@ -106,6 +106,7 @@ test('a drag on a zoomed score moves a pitch by the steps it covers on the drawn
   const liveScore = await showLiveScore((base) => {
     base.program = program;
   });
+  chooseEditMode();
   await liveScore.send(NOTE);
   await pressAndGlide('Zoom in');
   const head = document.querySelector('[data-block="p1"]') ?? document.body;

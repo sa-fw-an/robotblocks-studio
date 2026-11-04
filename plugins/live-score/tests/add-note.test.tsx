@@ -3,7 +3,7 @@ import { cleanup, fireEvent, screen } from '@testing-library/react';
 import type { PlainObject, ProjectBlock, SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { fakeProgram } from './fake-program';
-import { showLiveScore } from './show-live-score';
+import { chooseEditMode, showLiveScore } from './show-live-score';
 
 afterEach(() => {
   cleanup();
@@ -38,6 +38,7 @@ async function showRoll(...messages: SentMessage[]) {
   const liveScore = await showLiveScore((base) => {
     base.program = program;
   });
+  chooseEditMode();
   await liveScore.send(
     { name: 'run.threadStarted', data: { stack: 's1', name: '' }, runTime: 0 },
     ...messages,

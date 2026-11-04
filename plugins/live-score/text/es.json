@@ -18,6 +18,11 @@
   "view": "Vista",
   "staff": "Pentagrama",
   "pianoRoll": "Rollo de piano",
+  "mode": {
+    "label": "Modo",
+    "view": "Ver",
+    "edit": "Editar"
+  },
   "tempoMark": "♩ = {bpm}",
   "instrumentChange": "cambia a {instrument}",
   "centsFromKey": "{cents} cents de {key}",

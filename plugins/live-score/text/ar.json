@@ -18,6 +18,11 @@
   "view": "العرض",
   "staff": "مدرج",
   "pianoRoll": "لفافة البيانو",
+  "mode": {
+    "label": "الوضع",
+    "view": "عرض",
+    "edit": "تحرير"
+  },
   "tempoMark": "♩ = {bpm}",
   "instrumentChange": "إلى {instrument}",
   "centsFromKey": "{cents} سنت عن {key}",

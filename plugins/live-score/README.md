@@ -47,6 +47,7 @@ a stack's pickup and for edits.
   time, Up and Down to the nearest note on the staff above or below. Each note reads out what and
   where it is, like "C 4, quarter note, bar 2, turtle 1". Picked shows in accent.
 - **Click to find:** a click or tap on a note, drum or move (or Enter) shows its block.
+- **View and Edit:** a switch beside Staff/Piano roll. The window opens in **View**, so nothing changes by accident: a click or tap highlights a note and shows its block, and that is all. Only **Edit** turns on everything below: drags, the edit keys, the number box, adding notes, and the Tie and Tuplet… buttons.
 - **Editing:** the score changes the blocks, never a copy, one edit step per change (source
   `tool`), so Undo works. A polite status line under it says what changed, or why it couldn't.
   Only a value typed into a slot changes; a plugged one says "This comes from other blocks.

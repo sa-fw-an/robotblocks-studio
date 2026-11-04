@@ -21,15 +21,15 @@ function showNoteBlock(api: PluginApi, target: EventTarget): void {
   if (block !== null) api.tools.showBlock(block);
 }
 
-// A click on an empty piano-roll spot adds a note there; on a note, it shows the note's block and
-// gives the note, to be picked.
+// In Edit, a click on an empty piano-roll spot adds a note there; on a note, a click shows the
+// note's block and gives the note, to be picked.
 function clickScore(
   api: PluginApi,
   keeper: ScoreKeeper,
   event: MouseEvent,
   parts: ScoreInputParts,
 ): Element | null {
-  const spot = rollSpotAt(event.target, event, parts.zoom);
+  const spot = parts.isEditing ? rollSpotAt(event.target, event, parts.zoom) : undefined;
   if (spot !== undefined) {
     parts.say(addNote(api, keeper, spot));
     return null;
@@ -51,37 +51,43 @@ function pickedNoteOf(note: Element | null): PickedNote | null {
   return { noteBlock, at: Number(note.getAttribute('data-start')) };
 }
 
-// Changing notes by keys or by dragging; starting to change a note whose block played more than once says so (11 §6.4).
+// Changing notes by keys or by dragging, only in Edit; starting to change a note whose block played more than once says so (11 §6.4).
 function useNoteChanges(api: PluginApi, keeper: ScoreKeeper, parts: ScoreInputParts) {
-  const { say, onPick } = parts;
+  const { say, onPick, isEditing } = parts;
   const sayIfRepeated = (note: Element) => sayAny(say, repeatWords(api, keeper, note));
   const editKeys = useEditKeys(
     (note, key) => sayAny(say, keyEdit(api, keeper, note, key)),
     (note) => {
-      if (note !== null) sayIfRepeated(note);
+      if (note !== null && isEditing) sayIfRepeated(note);
       onPick(pickedNoteOf(note));
     },
+    isEditing,
   );
   const { isClickAfterDrag, ...dragPointer } = useNoteDrag(
     (drop) => sayAny(say, dropEdit(api, keeper, drop)),
     sayIfRepeated,
     parts.zoom,
   );
-  return { editKeys, isClickAfterDrag, dragPointer };
+  return { editKeys, isClickAfterDrag, dragPointer: isEditing ? dragPointer : {} };
 }
 
-/** What the score does with input: where it scrolls, how it says what an edit did, how a move's numbers open, who hears a note being picked, and how big the score is drawn. */
+/** What the score does with input: where it scrolls, how it says what an edit did, how a move's numbers open, who hears a note being picked, how big the score is drawn, and whether it is in Edit. */
 type ScoreInputParts = {
   scrollRef: RefObject<HTMLDivElement | null>;
   say: (words: string) => void;
   openNumbers: (note: Element | null) => void;
   onPick: (picked: PickedNote | null) => void;
   zoom: number;
+  isEditing: boolean;
 };
 
 /** Everything the pointer and the keys do on the score, as the score's event handlers (11 §6.4). A click or tap on a note shows its block and picks it; a double-click or F2 opens a move's numbers. */
 export function useScoreInput(api: PluginApi, parts: ScoreInputParts) {
-  const { scrollRef, openNumbers } = parts;
+  const { scrollRef, isEditing } = parts;
+  // Only Edit opens a move's numbers.
+  const openNumbers = (note: Element | null) => {
+    if (isEditing) parts.openNumbers(note);
+  };
   const keeper = findScoreKeeper(api);
   const noteKeys = useNoteKeys(scrollRef);
   const changes = useNoteChanges(api, keeper, parts);

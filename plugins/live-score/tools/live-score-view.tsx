@@ -1,8 +1,10 @@
 import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
+import type { LiveScore } from '../live-score';
 import './live-score.css';
 import './live-score-toolbar.css';
+import { ModeSwitch } from './mode-switch';
 import { NoteActions } from './note-actions';
 import type { PickedNote } from './note-actions';
 import { ScoreArea } from './score-area';
@@ -20,13 +22,15 @@ type ToolbarProps = {
   zoom: Zoom;
   isPianoRoll: boolean;
   setIsPianoRoll: (isPianoRoll: boolean) => void;
-  // The picked note's buttons, which show only while a note is picked.
+  // The View and Edit switch.
+  modeSwitch: ReactNode;
+  // The picked note's buttons, which show only while a note is picked in Edit.
   noteActions: ReactNode;
 };
 
 // Staff and Piano roll are two halves of one switch; the pressed half is the view shown.
 function Toolbar(props: ToolbarProps) {
-  const { api, playhead, zoom, isPianoRoll, setIsPianoRoll, noteActions } = props;
+  const { api, playhead, zoom, isPianoRoll, setIsPianoRoll } = props;
   return (
     <div role="toolbar" aria-label={api.text.find('title')} className="rbs-tool-row">
       <div role="group" aria-label={api.text.find('view')} className="live-score-switch">
@@ -49,6 +53,7 @@ function Toolbar(props: ToolbarProps) {
           {api.text.find('pianoRoll')}
         </button>
       </div>
+      {props.modeSwitch}
       <button
         type="button"
         className="live-score-toggle"
@@ -58,25 +63,35 @@ function Toolbar(props: ToolbarProps) {
         {api.text.find('follow')}
       </button>
       <ZoomButtons zoom={zoom} words={(key) => api.text.find(key)} />
-      {noteActions}
+      {props.noteActions}
     </div>
   );
 }
 
-/** The Live score: what the program plays and draws, as sheet music, while it runs (11 §6.4). */
-export function LiveScoreView({ api }: ToolProps): ReactNode {
-  const liveScore = useLiveScore(api);
+// The score's zoom, and its playhead, which follows at that zoom; both scroll the same view.
+function useZoomAndPlayhead(api: PluginApi) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const zoom = useZoom(scrollRef);
   const playhead = usePlayhead(api, scrollRef, zoom.level);
   useZoomGestures(scrollRef, zoom);
+  return { zoom, playhead };
+}
+
+function isEmptyScore(score: LiveScore): boolean {
+  return score.threads.every((thread) => thread.notes.length + thread.moves.length === 0);
+}
+
+/** The Live score: what the program plays and draws, as sheet music, while it runs (11 §6.4). It opens in View, so nothing changes by accident. */
+export function LiveScoreView({ api }: ToolProps): ReactNode {
+  const liveScore = useLiveScore(api);
+  const { zoom, playhead } = useZoomAndPlayhead(api);
   const [isPianoRoll, setIsPianoRoll] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
   // What the last edit did, or why it couldn't; a status line, so screen readers say it politely.
   const [status, setStatus] = useState('');
   const [picked, setPicked] = useState<PickedNote | null>(null);
-  const isEmpty = liveScore.score.threads.every(
-    (thread) => thread.notes.length + thread.moves.length === 0,
-  );
+  const words = (key: string) => api.text.find(key);
+  const modeSwitch = <ModeSwitch words={words} isEditing={isEditing} setIsEditing={setIsEditing} />;
   return (
     <div className="live-score rbs-tool-stack">
       <Toolbar
@@ -85,14 +100,18 @@ export function LiveScoreView({ api }: ToolProps): ReactNode {
         zoom={zoom}
         isPianoRoll={isPianoRoll}
         setIsPianoRoll={setIsPianoRoll}
-        noteActions={picked && <NoteActions api={api} picked={picked} say={setStatus} />}
+        modeSwitch={modeSwitch}
+        noteActions={
+          isEditing && picked !== null && <NoteActions api={api} picked={picked} say={setStatus} />
+        }
       />
-      {isEmpty && <p className="live-score-empty">{api.text.find('empty')}</p>}
+      {isEmptyScore(liveScore.score) && <p className="live-score-empty">{words('empty')}</p>}
       <ScoreArea
         api={api}
         playhead={playhead}
         zoom={zoom.level}
         isPianoRoll={isPianoRoll}
+        isEditing={isEditing}
         liveScore={liveScore}
         say={setStatus}
         onPick={setPicked}
