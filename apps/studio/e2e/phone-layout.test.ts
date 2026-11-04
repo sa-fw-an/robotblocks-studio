@@ -88,10 +88,21 @@ async function panForwardPastTopEdge(page: Page): Promise<void> {
   expect(panned?.y).toBeLessThan(area.y);
 }
 
+// Where the box is once it has stopped moving: a pan shows on the next screen frame, and a tap
+// at a place, unlike a tap on a locator, doesn't wait for that.
+async function settledBox(page: Page, target: Locator) {
+  let before = await target.boundingBox();
+  for (;;) {
+    await page.evaluate(() => new Promise(requestAnimationFrame));
+    const now = await target.boundingBox();
+    if (now !== null && now.x === before?.x && now.y === before.y) return now;
+    before = now;
+  }
+}
+
 // The lower half of the value box is on screen, so a finger taps there.
 async function tapLowerHalf(page: Page, target: Locator): Promise<void> {
-  const box = await target.boundingBox();
-  if (box === null) throw new Error('The value box is not on the page');
+  const box = await settledBox(page, target);
   await page.touchscreen.tap(box.x + box.width / 2, box.y + (box.height * 3) / 4);
 }
 
