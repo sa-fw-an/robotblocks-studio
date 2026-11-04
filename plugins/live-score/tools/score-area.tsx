@@ -1,6 +1,8 @@
 import { useRef } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
+import type { LiveScore } from '../live-score';
 import { timelineWidth, timeX } from '../timeline';
+import { CondensedRows } from './condensed-rows';
 import type { PickedNote } from './note-actions';
 import { NumberBox } from './number-box';
 import { ScoreRows } from './score-rows';
@@ -15,6 +17,7 @@ type ScoreAreaProps = {
   api: PluginApi;
   playhead: Playhead;
   isPianoRoll: boolean;
+  isCondensed: boolean;
   liveScore: ReturnType<typeof useLiveScore>;
   say: (words: string) => void;
   onPick: (picked: PickedNote | null) => void;
@@ -31,14 +34,33 @@ function PlayheadLine({ playhead }: { playhead: Playhead }) {
   );
 }
 
+type DrawingProps = {
+  api: PluginApi;
+  isPianoRoll: boolean;
+  isCondensed: boolean;
+  score: LiveScore;
+  changes: number;
+  width: number;
+};
+
+// Separate parts draws each thread's staves; Condensed, every pitched part on one grand staff.
+function ScoreDrawing({ api, isPianoRoll, isCondensed, score, changes, width }: DrawingProps) {
+  if (isCondensed) {
+    return <CondensedRows api={api} score={score} changes={changes} width={width} />;
+  }
+  return (
+    <ScoreRows api={api} score={score} changes={changes} width={width} isPianoRoll={isPianoRoll} />
+  );
+}
+
 /** The score itself: every thread's staves and the playhead. It scrolls both ways; time flows left to right in every language, as sheet music is written. */
 export function ScoreArea(props: ScoreAreaProps) {
-  const { api, playhead, isPianoRoll, liveScore, say, onPick } = props;
+  const { api, playhead, liveScore, say, onPick } = props;
   const { score, changes } = liveScore;
   const contentRef = useRef<HTMLDivElement>(null);
   const numberBox = useNumberBox(api, contentRef, say);
   const parts = { scrollRef: playhead.scrollRef, say, openNumbers: numberBox.open, onPick };
-  const input = useScoreInput(api, parts);
+  const input = useScoreInput(api, parts, props.isCondensed);
   useChangedMarks(playhead.scrollRef, score.changedBlocks);
   const width = timelineWidth(score);
   return (
@@ -52,13 +74,7 @@ export function ScoreArea(props: ScoreAreaProps) {
       {...input}
     >
       <div ref={contentRef} className="live-score-content" style={{ width: NAME_WIDTH + width }}>
-        <ScoreRows
-          api={api}
-          score={score}
-          changes={changes}
-          width={width}
-          isPianoRoll={isPianoRoll}
-        />
+        <ScoreDrawing {...props} score={score} changes={changes} width={width} />
         <PlayheadLine playhead={playhead} />
         {numberBox.box !== null && (
           <NumberBox
