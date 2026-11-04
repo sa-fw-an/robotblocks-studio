@@ -7,6 +7,7 @@ import type { PickedNote } from './note-actions';
 import { NumberBox } from './number-box';
 import { ScoreRows } from './score-rows';
 import { useChangedMarks } from './use-changed-marks';
+import { useFirstRowFloor } from './use-first-row-floor';
 import { NAME_WIDTH } from './staff-name';
 import type { useLiveScore } from './use-live-score';
 import { useNumberBox } from './use-number-box';
@@ -78,6 +79,7 @@ export function ScoreArea(props: ScoreAreaProps) {
     openNumbers: numberBox.open,
   });
   useChangedMarks(playhead.scrollRef, score.changedBlocks);
+  useFirstRowFloor(playhead.scrollRef, ROOM_BELOW_PIXELS * zoom);
   const width = timelineWidth(score);
   return (
     <div

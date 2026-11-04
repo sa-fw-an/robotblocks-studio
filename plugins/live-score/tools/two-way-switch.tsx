@@ -1,34 +1,56 @@
+import type { ReactNode } from 'react';
+
+// What one toolbar button says and shows: its words and its icon.
+type ButtonFace = { words: string; icon: ReactNode };
+
+type IconWordsButtonProps = { face: ButtonFace; isPressed: boolean; onPress: () => void };
+
+/** A small toolbar button that shows its icon. Its words are its name, shown as a tip on hover and on keyboard focus, and beside the icon on a touch screen, which has no hover. */
+export function IconWordsButton({ face, isPressed, onPress }: IconWordsButtonProps) {
+  return (
+    <button
+      type="button"
+      className="rbs-icon-button live-score-icon-button"
+      aria-label={face.words}
+      data-tip={face.words}
+      aria-pressed={isPressed}
+      onClick={onPress}
+    >
+      {face.icon}
+      <span className="live-score-words" aria-hidden="true">
+        {face.words}
+      </span>
+    </button>
+  );
+}
+
 type TwoWaySwitchProps = {
-  // The group's name, and the words on its off and on halves.
+  // The group's name.
   label: string;
-  offWords: string;
-  onWords: string;
+  off: ButtonFace;
+  on: ButtonFace;
   isOn: boolean;
   setIsOn: (isOn: boolean) => void;
 };
 
 /** Two halves of one framed switch, like Staff and Piano roll: the pressed half is the one chosen. */
-export function TwoWaySwitch({ label, offWords, onWords, isOn, setIsOn }: TwoWaySwitchProps) {
+export function TwoWaySwitch({ label, off, on, isOn, setIsOn }: TwoWaySwitchProps) {
   return (
     <div role="group" aria-label={label} className="live-score-switch">
-      <button
-        type="button"
-        aria-pressed={!isOn}
-        onClick={() => {
+      <IconWordsButton
+        face={off}
+        isPressed={!isOn}
+        onPress={() => {
           setIsOn(false);
         }}
-      >
-        {offWords}
-      </button>
-      <button
-        type="button"
-        aria-pressed={isOn}
-        onClick={() => {
+      />
+      <IconWordsButton
+        face={on}
+        isPressed={isOn}
+        onPress={() => {
           setIsOn(true);
         }}
-      >
-        {onWords}
-      </button>
+      />
     </div>
   );
 }

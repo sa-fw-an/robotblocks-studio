@@ -65,7 +65,11 @@ function useScrollBack(
     if (scroller === null || current === null) return;
     anchor.current = null;
     scroller.scrollLeft = scrollAfterZoom(current.left, current.centre.x, current.from, level);
-    scroller.scrollTop = scrollAfterZoom(current.top, current.centre.y, current.from, level);
+    const top = scrollAfterZoom(current.top, current.centre.y, current.from, level);
+    scroller.scrollTop = top;
+    // A frame kept one whole staff tall may not scroll that far, so the window scrolls the rest (use-first-row-floor.ts).
+    const windowBody = scroller.closest('.rbs-tool-body');
+    if (windowBody !== null) windowBody.scrollTop += top - scroller.scrollTop;
   }, [scrollRef, anchor, level]);
 }
 
