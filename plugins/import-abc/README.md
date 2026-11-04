@@ -43,6 +43,14 @@ The file is read as UTF-8 text, without any library.
 - **Bar lines and repeats:** `|`, `||`, `|]`, `[|`, `|:`, `:|`, `::` (end and start), `::|` (play
   three times), and endings `[1`, `|2`, `:|2`, `[1,3` and `[1-3`. An ending lasts until a repeat
   sign or a double bar line. The `import-song` service's `playOrder` plays the bars in order.
+- **Jumps** (`abc-jumps.ts`): the decorations `!segno!` and `!coda!` mark their bar's start, and
+  `!D.C.!` (or `!dacapo!`), `!D.S.!`, `!D.C.alfine!`, `!D.C.alcoda!`, `!D.S.alfine!`,
+  `!D.S.alcoda!`, `!fine!` and `!dacoda!` (To Coda) act at their bar's end, anywhere in the bar,
+  also written the older way, like `+D.C.+`. A jump written after the last bar line is kept in a
+  bar of its own. A jump written in one voice is given to every voice, bar by bar, so all jump
+  together. `playOrder` plays them: after the jump, repeats play once, with their last ending.
+  ABC writes the coda sign at both places, so the first of two `!coda!` is where play goes on to
+  the second, unless the tune writes `!dacoda!`.
 - **Voices** (`abc-body.ts`): each `V:` voice is a part, named by its `name=` or `nm=`, switched to
   by a `V:` line or an inline `[V:1]`. Music before any `V:` is the header's first voice. `&`
   starts more music from the start of the bar, in the same part; Import Music gives it a voice of
@@ -56,8 +64,9 @@ The file is read as UTF-8 text, without any library.
 
 ## Left out
 
-Grace notes `{…}` (they take no time in the written rhythm), decorations `!…!`, `+…+`, `.`, `~`
-and the letters H to W, annotations and chord names `"…"`, slurs, lyrics `w:` and `W:`, other
+Grace notes `{…}` (they take no time in the written rhythm), decorations other than jumps (`!…!`,
+`+…+`, `.`, `~` and the letters H to W), annotations and chord names `"…"` (so jumps written as
+words, like `"D.C."`, are left out too), slurs, lyrics `w:` and `W:`, other
 fields, `P:` parts played in an order (the music plays as written), the multi-bar overlay `(&…&)`,
 `transpose=` and `octave=`, and instruments: every pitched part plays the piano.
 

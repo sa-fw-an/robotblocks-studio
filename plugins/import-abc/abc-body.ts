@@ -1,5 +1,6 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { endVoice, playBarLine, startEnding } from './abc-bar-lines';
+import { playJump, shareJumps } from './abc-jumps';
 import { readVoiceField } from './abc-fields';
 import type { VoiceField } from './abc-fields';
 import type { TuneHeader } from './abc-header';
@@ -70,6 +71,7 @@ function playMarks(voice: AbcVoice, token: AbcToken): void {
   if (token.kind === 'bar') playBarLine(voice, token);
   if (token.kind === 'ending') startEnding(voice, token.numbers);
   if (token.kind === 'overlay') startOverlay(voice);
+  if (token.kind === 'jump') playJump(voice, token.jump);
 }
 
 function playToken(voices: TuneVoices, token: AbcToken, tools: ReaderTools): void {
@@ -101,5 +103,6 @@ export function readBody(
   }
   const all = [...voices.byId.values()];
   for (const voice of all) endVoice(voice);
+  shareJumps(all);
   return all;
 }

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { expect, test } from 'vitest';
-import { readFile, startEmpty } from './import-base';
+import { heardNotes, importInto, readFile, startEmpty } from './import-base';
 
 // 1300 bars each played 16 times is more than the 20000 bars a file may play.
 const BAR_COUNT = 1300;
@@ -8,6 +8,37 @@ const BAR_COUNT = 1300;
 function encode(text: string): Uint8Array {
   return new TextEncoder().encode(text);
 }
+
+// The hertz of each pitch heard. At 120 quarter notes a minute each quarter note lasts half a second.
+const C4 = '261.6';
+const D4 = '293.7';
+const E4 = '329.6';
+const F4 = '349.2';
+const G4 = '392.0';
+
+/** Each pitch heard, in time order, as its hertz, checking each is a quarter note after the last. */
+async function heardInOrder(fileName: string, text: string): Promise<string[]> {
+  const imported = await startEmpty();
+  importInto(imported, fileName, encode(text));
+  const heard = await heardNotes(imported);
+  heard.forEach((note, index) => {
+    expect(note.startsWith(`${(index * 0.5).toFixed(3)} 0.500 `)).toBe(true);
+  });
+  return heard.map((note) => note.split(' ')[2] ?? '');
+}
+
+test('an ABC tune with D.S. al Coda plays to the coda sign after going back to the segno', async () => {
+  const tune =
+    'X:1\nL:1/4\nQ:1/4=120\nK:C\nC | !segno! D | E !dacoda! | F !D.S.alcoda! | !coda! G |]\n';
+
+  expect(await heardInOrder('song.abc', tune)).toEqual([C4, D4, E4, F4, D4, E4, G4]);
+});
+
+test('an ABC tune with D.C. al Fine plays its repeat once after the jump, and stops at Fine', async () => {
+  const tune = 'X:1\nL:1/4\nQ:1/4=120\nK:C\n|: C :| D !fine! | E !D.C.alfine! |]\n';
+
+  expect(await heardInOrder('song.abc', tune)).toEqual([C4, C4, D4, E4, C4, D4]);
+});
 
 test('an ABC tune whose repeats would play too long is said kindly, not imported', async () => {
   const bars = `C ${':'.repeat(15)}| `.repeat(BAR_COUNT);

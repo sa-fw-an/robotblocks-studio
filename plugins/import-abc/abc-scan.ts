@@ -1,5 +1,7 @@
 import { makeFraction, multiplyFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
+import type { JumpMark } from '../import-song/services';
+import { JUMP_DECORATIONS } from './abc-jumps';
 
 /** A note as ABC writes it: its capital letter, its octave (C4 is middle C), its written accidental
  * (sharps above 0, flats below, 0 a natural) if it has one, its length in unit notes, and its tie. */
@@ -26,7 +28,9 @@ export type AbcToken =
   | { kind: 'ending'; numbers: number[] }
   | { kind: 'field'; name: string; value: string }
   // `&` starts another voice from the start of the bar.
-  | { kind: 'overlay' };
+  | { kind: 'overlay' }
+  // A decoration like `!D.C.!` or `!segno!` that makes play jump.
+  | { kind: 'jump'; jump: JumpMark };
 
 type Scanner = { text: string; at: number };
 
@@ -252,7 +256,17 @@ function readMarks(scanner: Scanner, written: string): AbcToken[] | undefined {
   return [{ kind: 'overlay' }];
 }
 
+// A decoration `!D.C.!` (or `+D.C.+`, the older way) is a jump when it names one; others are read past.
+function readDecoration(scanner: Scanner, mark: string): AbcToken[] {
+  const end = scanner.text.indexOf(mark, scanner.at + 1);
+  const jump =
+    end === -1 ? undefined : JUMP_DECORATIONS.get(scanner.text.slice(scanner.at + 1, end));
+  skipPast(scanner, mark);
+  return jump === undefined ? [] : [{ kind: 'jump', jump }];
+}
+
 function readTokens(scanner: Scanner, written: string): AbcToken[] {
+  if (written === '!' || written === '+') return readDecoration(scanner, written);
   const closing = SKIPPED_BETWEEN[written];
   if (closing !== undefined) {
     skipPast(scanner, closing);
