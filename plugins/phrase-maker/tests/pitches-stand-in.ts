@@ -106,6 +106,8 @@ function keyStandIn(names: readonly string[], words: readonly string[]): MusicKe
     }),
     pitchWordsInProjectKey: (semitones) =>
       `${words[semitones % 12] ?? 'do'} ${String(octaveOf(nameOf(semitones), semitones))}`,
+    listenToKeyChanges: () => () => undefined,
+    spellingNow: () => '',
   };
 }
 

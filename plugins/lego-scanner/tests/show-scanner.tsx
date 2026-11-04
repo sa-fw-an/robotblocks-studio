@@ -57,6 +57,8 @@ const KEY: MusicKeyService = {
   }),
   pitchWordsInProjectKey: (semitones) =>
     `${C_MAJOR_WORDS[semitones % 12] ?? 'do'} ${String(Math.floor(semitones / 12))}`,
+  listenToKeyChanges: () => () => undefined,
+  spellingNow: () => '',
 };
 
 /** The `music.key` stand-in for a person who picked letters as their pitch names. */

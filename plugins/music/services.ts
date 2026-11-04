@@ -48,6 +48,10 @@ export type MusicKeyService = {
   spellInProjectKey(semitones: number): { name: string; octave: number };
   /** The words a tool shows for a pitch this many semitones above C0: spelled as `spellInProjectKey` writes it, in the person's pitch-names setting, like `B♭ 4`, `ti♭ 4` or `ni♭ 4` in F major. */
   pitchWordsInProjectKey(semitones: number): string;
+  /** Calls `redraw` after each project change, so an open tool can spell its pitches again. Returns a function that stops it. */
+  listenToKeyChanges: (redraw: () => void) => () => void;
+  /** How the project's key spells pitches now, as one text: a tool draws its pitch names again when it changes. */
+  spellingNow: () => string;
 };
 
 /** A mode by music's name, like `dorian`, and the semitones above its tonic of each of its notes. */
