@@ -61,6 +61,7 @@ export function makeFakeApi(setup: FakeApiSetup = {}) {
       store: () => Promise.reject(new Error('Music keeps no assets')),
       read: () => Promise.resolve(undefined),
     },
+    files: { addOpener: () => () => undefined },
   };
   return { api, sound, sent };
 }

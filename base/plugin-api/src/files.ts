@@ -1,0 +1,22 @@
+/** A file to open, as the user chose or dropped it: its name and its bytes. */
+export type OpenedFile = { name: string; bytes: Uint8Array };
+
+/** What a file opener made of a file: project file text to open like any project, 'handled' when the plugin showed it itself, or a problem. */
+export type OpenerResult =
+  | { kind: 'project'; text: string; title?: string }
+  | { kind: 'handled' }
+  | { kind: 'problem'; key: string };
+
+/** A way to open a file that isn't a RobotBlocks project, like a MIDI file, from Open a file… or a drop (05 §11.3). */
+export type FileOpener = {
+  /** File endings this opener reads, lower case with the dot, like '.mid'. */
+  extensions: readonly string[];
+  /** Reads the file: gives back project file text to open like any project, 'handled' when the plugin showed it itself, or a problem (one of the plugin's own text keys). */
+  open(file: OpenedFile): Promise<OpenerResult>;
+};
+
+/** Opening other kinds of files through the app's one Open a file… (05 §11.3). */
+export type FilesApi = {
+  /** Adds a file opener. Gives back a function that removes it; it is removed anyway when the plugin stops. */
+  addOpener(opener: FileOpener): () => void;
+};

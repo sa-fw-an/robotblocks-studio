@@ -2,8 +2,9 @@
 
 Lets Import Music (the `import-song` plugin's tool) read MusicXML files, the sheet music files
 notation programs like MuseScore write: `.musicxml`, `.xml`, and compressed `.mxl`. In its
-`start` it adds a reader with the `import-song` service's `addReader`. The window and the writing
-of blocks are `import-song`'s.
+`start` it adds a reader with the `import-song` service's `addReader`, which adds a file opener
+too, so the app's Open a file… and a file dropped on the window open MusicXML files in
+Import Music. The window and the writing of blocks are `import-song`'s.
 
 ## Blocks
 

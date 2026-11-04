@@ -3,6 +3,7 @@ import type { PluginApi } from '@rbs/plugin-api';
 import { findScoreKeeper } from '../score-keeper';
 import type { ScoreKeeper } from '../score-keeper';
 import { addNote } from '../add-note';
+import { condensedKeyWords } from './condensed-edits';
 import { dropEdit, keyEdit, repeatWords, rollSpotAt } from './note-edits';
 import type { PickedNote } from './note-actions';
 import { useEditKeys } from './use-edit-keys';
@@ -52,11 +53,15 @@ function pickedNoteOf(note: Element | null): PickedNote | null {
 }
 
 // Changing notes by keys or by dragging, only in Edit; starting to change a note whose block played more than once says so (11 §6.4).
+// Condensed is a view only, so a try at an edit there says to switch to Separate parts.
 function useNoteChanges(api: PluginApi, keeper: ScoreKeeper, parts: ScoreInputParts) {
-  const { say, onPick, isEditing } = parts;
-  const sayIfRepeated = (note: Element) => sayAny(say, repeatWords(api, keeper, note));
+  const { say, onPick, isEditing, isCondensed } = parts;
+  const refusal = api.text.find('edit.condensed');
+  const sayIfRepeated = (note: Element) =>
+    !isCondensed && sayAny(say, repeatWords(api, keeper, note));
   const editKeys = useEditKeys(
-    (note, key) => sayAny(say, keyEdit(api, keeper, note, key)),
+    (note, key) =>
+      sayAny(say, isCondensed ? condensedKeyWords(refusal, key) : keyEdit(api, keeper, note, key)),
     (note) => {
       if (note !== null && isEditing) sayIfRepeated(note);
       onPick(pickedNoteOf(note));
@@ -64,14 +69,14 @@ function useNoteChanges(api: PluginApi, keeper: ScoreKeeper, parts: ScoreInputPa
     isEditing,
   );
   const { isClickAfterDrag, ...dragPointer } = useNoteDrag(
-    (drop) => sayAny(say, dropEdit(api, keeper, drop)),
+    (drop) => sayAny(say, isCondensed ? refusal : dropEdit(api, keeper, drop)),
     sayIfRepeated,
     parts.zoom,
   );
   return { editKeys, isClickAfterDrag, dragPointer: isEditing ? dragPointer : {} };
 }
 
-/** What the score does with input: where it scrolls, how it says what an edit did, how a move's numbers open, who hears a note being picked, how big the score is drawn, and whether it is in Edit. */
+/** What the score does with input: where it scrolls, how it says what an edit did, how a move's numbers open, who hears a note being picked, how big the score is drawn, and whether it is in Edit and in Condensed. */
 type ScoreInputParts = {
   scrollRef: RefObject<HTMLDivElement | null>;
   say: (words: string) => void;
@@ -79,9 +84,10 @@ type ScoreInputParts = {
   onPick: (picked: PickedNote | null) => void;
   zoom: number;
   isEditing: boolean;
+  isCondensed: boolean;
 };
 
-/** Everything the pointer and the keys do on the score, as the score's event handlers (11 §6.4). A click or tap on a note shows its block and picks it; a double-click or F2 opens a move's numbers. */
+/** Everything the pointer and the keys do on the score, as the score's event handlers (11 §6.4). A click or tap on a note shows its block and picks it; a double-click or F2 opens a move's numbers. Only Edit changes the blocks, and in Condensed nothing does. */
 export function useScoreInput(api: PluginApi, parts: ScoreInputParts) {
   const { scrollRef, isEditing } = parts;
   // Only Edit opens a move's numbers.

@@ -393,6 +393,7 @@
     "replace": "Replace it",
     "keepBoth": "Keep both",
     "fileType": "RobotBlocks project",
+    "openableFiles": "Files RobotBlocks can open",
     "openFailed": "Couldn't open the file",
     "saveFailed": "Couldn't save the file",
     "saveFailedWords": "Your project is still here. Try again, or save it somewhere else.",

@@ -92,8 +92,8 @@ type SoundProps = {
   labels: Labels;
 };
 
-// Each sound is a button carrying the block that gave it, so it can be found and changed (11 §6.4).
-function SoundHead({ note, sound, range, clef, labels }: SoundProps) {
+/** One sound's head: a button carrying the block that gave it, so it can be found and changed (11 §6.4). */
+export function SoundHead({ note, sound, range, clef, labels }: SoundProps) {
   const x = timeX(note.at);
   const y = stepY(range, sound.step);
   const name = sound.pitch === undefined ? (sound.drum?.name ?? '') : writtenPitchName(sound.pitch);

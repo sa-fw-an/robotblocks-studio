@@ -2,17 +2,12 @@ import { definePlugin } from '@rbs/plugin-api';
 import type { ImportSongService } from '../import-song/services';
 import { readMidiSongs } from './midi-song';
 
-// MIDI files open in Import Music, the import-song plugin's one window for every file type.
+// MIDI files open in Import Music, the import-song plugin's one window for every file type,
+// from its own file picker or from the app's Open a file…. Its problems are said in this plugin's words.
 export default definePlugin({
   start(api) {
     const importSong = api.services.get<ImportSongService>('import-song');
-    importSong.addReader({
-      extensions: ['.mid', '.midi'],
-      read: (bytes) => readMidiSongs(bytes, importSong),
-      findText: (key) => api.text.find(key),
-      announce: (key) => {
-        api.announce(key);
-      },
-    });
+    const read = (bytes: Uint8Array) => readMidiSongs(bytes, importSong);
+    importSong.addReader({ extensions: ['.mid', '.midi'], read }, api);
   },
 });

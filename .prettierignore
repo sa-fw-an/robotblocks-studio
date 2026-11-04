@@ -3,3 +3,5 @@ docs/
 pnpm-lock.yaml
 scripts/fixtures/
 *.md
+# Old-app files kept byte for byte, as the importer reads them.
+plugins/import-old-project/tests/files/

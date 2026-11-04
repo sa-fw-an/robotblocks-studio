@@ -57,32 +57,48 @@ export type FileOpening = {
   mergeSpot: () => Position;
 };
 
+/** Project file bytes to open, the name "Replace or merge?" shows, and the device file Save can write back to, if any. */
+export type ProjectBytes = {
+  bytes: Uint8Array;
+  title: string;
+  handle: FileSystemFileHandle | undefined;
+};
+
 // The project opened from a file keeps the file, so Save writes back to it (10 §8). A merged file stays apart.
 async function openInPlace(
   storage: ProjectStorage,
-  bytes: Uint8Array,
-  picked: PickedFile,
+  project: ProjectBytes,
   choose: ChooseForSameProject,
 ): Promise<OpenProblem[]> {
-  const problems = await storage.openFromFile(bytes, choose);
-  const { handle } = picked;
+  const problems = await storage.openFromFile(project.bytes, choose);
+  const { handle } = project;
   if (handle !== undefined) await storage.keepFileHandle(storage.currentProject().id, handle);
   return problems;
 }
 
-/** Opens a project file the way the user chooses. My Projects and Ctrl/Cmd+O both open files this way. */
-export async function openProjectFile(
+/** Opens project file bytes the way the user chooses: in place of the open project, or merged into it. */
+export async function openProjectBytes(
   { storage, askHowToOpen, mergeSpot }: FileOpening,
+  project: ProjectBytes,
+  choose: ChooseForSameProject,
+): Promise<OpenProblem[] | undefined> {
+  const choice = await askHowToOpen(project.title);
+  const ways = {
+    replace: () => openInPlace(storage, project, choose),
+    merge: (at: Position) => storage.mergeFromFile(project.bytes, at),
+  };
+  return openAsChosen(choice, ways, mergeSpot);
+}
+
+/** Opens one of our own project files the way the user chooses. */
+export async function openProjectFile(
+  opening: FileOpening,
   picked: PickedFile,
   choose: ChooseForSameProject,
 ): Promise<OpenProblem[] | undefined> {
-  const choice = await askHowToOpen(picked.file.name);
   const bytes = new Uint8Array(await picked.file.arrayBuffer());
-  const ways = {
-    replace: () => openInPlace(storage, bytes, picked, choose),
-    merge: (at: Position) => storage.mergeFromFile(bytes, at),
-  };
-  return openAsChosen(choice, ways, mergeSpot);
+  const project = { bytes, title: picked.file.name, handle: picked.handle };
+  return openProjectBytes(opening, project, choose);
 }
 
 type OpenChoiceQuestionProps = { question: OpenQuestion; findText: FindText };

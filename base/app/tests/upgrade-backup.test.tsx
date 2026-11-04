@@ -89,6 +89,7 @@ test('My Projects offers the old version only for a project that has a backup', 
       announcer={makeAnnouncer()}
       onOpened={() => undefined}
       mergeSpot={() => ({ x: 0, y: 0 })}
+      registry={{ fileOpeners: new Map() }}
     />,
   );
 

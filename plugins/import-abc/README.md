@@ -2,7 +2,9 @@
 
 Lets Import Music (the `import-song` plugin's tool) read ABC files, `.abc`: sheet music written as
 plain text, by the ABC 2.1 standard. In its `start` it adds a reader with the `import-song`
-service's `addReader`. The window and the writing of blocks are `import-song`'s.
+service's `addReader`, which adds a file opener too, so the app's Open a file… and a
+file dropped on the window open ABC files in Import Music. The window and the writing of blocks
+are `import-song`'s.
 
 ## Blocks
 

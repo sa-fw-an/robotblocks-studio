@@ -1,6 +1,7 @@
 import type {
   BlockId,
   EngineApi,
+  FilesApi,
   MessagesApi,
   NotificationKind,
   PlainValue,
@@ -168,6 +169,22 @@ function makeNotify(plugin: LoadedPlugin, base: BaseParts): PluginApi['notify'] 
   };
 }
 
+// The list is the plugin's own, made in load order by `register`, so openers keep that order.
+function makeFiles(plugin: LoadedPlugin, registry: Registry): FilesApi {
+  const me = plugin.info.name;
+  return {
+    addOpener(opener) {
+      const openers = registry.fileOpeners.get(me);
+      if (openers === undefined) throw new Error(`${me} added a file opener while it is off`);
+      openers.push(opener);
+      return () => {
+        const at = openers.indexOf(opener);
+        if (at !== -1) openers.splice(at, 1);
+      };
+    },
+  };
+}
+
 /** Makes the `api` object for one plugin. It knows who is calling, so it can check names (03 §4.3). */
 export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginApi {
   return {
@@ -183,6 +200,7 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
     engine: makeEngine(plugin, parts.base),
     time: parts.base.time,
     assets: parts.base.assets,
+    files: makeFiles(plugin, parts.registry),
     // A plugin opens only its own tools, by short name (03 §4.3).
     tools: {
       open: (name, options) => {

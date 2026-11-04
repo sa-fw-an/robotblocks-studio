@@ -468,6 +468,7 @@
     "replace": "استبدله",
     "keepBoth": "احتفظ بالاثنين",
     "fileType": "مشروع RobotBlocks",
+    "openableFiles": "ملفات يمكن لـ RobotBlocks فتحها",
     "openFailed": "تعذّر فتح الملف",
     "saveFailed": "تعذّر حفظ الملف",
     "saveFailedWords": "مشروعك ما زال هنا. حاول مرة أخرى، أو احفظه في مكان آخر.",

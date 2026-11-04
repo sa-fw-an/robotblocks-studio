@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
+import { onOpenedSongs, takeOpenedSongs } from '../opened-songs';
 import type { ImportSongService, NamedSong, SongReader } from '../services';
 import { addParts, songParts } from '../song-parts';
 import type { SongPart } from '../song-parts';
@@ -25,6 +26,19 @@ async function readFile(readers: readonly SongReader[], file: File): Promise<Fil
   return read;
 }
 
+// A file opened outside the window, like by Open a file…, shows here as if chosen in it. Run after every
+// draw, so it always shows with the newest `showSongs`; it shows a file only once.
+function useOpenedSongs(showSongs: (songs: NamedSong[]) => void): void {
+  useEffect(() => {
+    const showWaiting = () => {
+      const songs = takeOpenedSongs();
+      if (songs !== undefined) showSongs(songs);
+    };
+    showWaiting();
+    return onOpenedSongs(showWaiting);
+  });
+}
+
 function useMessage(api: PluginApi) {
   const [message, setMessage] = useState<ImportMessage>({ key: 'noFile' });
   const say = (said: ImportMessage) => {
@@ -33,6 +47,10 @@ function useMessage(api: PluginApi) {
     else said.reader.announce(said.key);
   };
   return { message, say };
+}
+
+function toggleChosen(parts: readonly SongPart[], index: number): SongPart[] {
+  return parts.map((part, at) => (at === index ? { ...part, isChosen: !part.isChosen } : part));
 }
 
 /** Import Music's songs, parts and message, and everything its buttons can do. */
@@ -61,10 +79,12 @@ export function useImport({ api, toolWindow }: ToolProps) {
     if ('songs' in read) showSong(read.songs, 0);
     else showParts([], read.problem);
   };
+  useOpenedSongs((opened) => {
+    setSongs(opened);
+    showSong(opened, 0);
+  });
   const toggle = (index: number) => {
-    setParts(
-      parts.map((part, at) => (at === index ? { ...part, isChosen: !part.isChosen } : part)),
-    );
+    setParts(toggleChosen(parts, index));
   };
   const add = () => {
     addParts(api, parts);

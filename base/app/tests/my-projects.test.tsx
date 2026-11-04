@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
+import type { FileOpener } from '@rbs/plugin-api';
 import type { OpenProblem } from '@rbs/program';
 import english from '../text/en.json' with { type: 'json' };
 import { makeAnnouncer, makeFindText } from '../src/index';
@@ -14,7 +15,8 @@ afterEach(() => {
   cleanup();
 });
 
-async function showMyProjects() {
+// No plugin adds a file opener unless a test gives one.
+async function showMyProjects(openers: FileOpener[] = []) {
   const started = await startStorage();
   await started.storage.openLastProject();
   const reports: OpenProblem[][] = [];
@@ -26,6 +28,7 @@ async function showMyProjects() {
       announcer={announcer}
       onOpened={(problems) => reports.push(problems)}
       mergeSpot={() => ({ x: 900, y: 40 })}
+      registry={{ fileOpeners: new Map([['sea', openers]]) }}
     />,
   );
   await screen.findByText('Untitled');
@@ -170,4 +173,28 @@ test('a backup that is too big shows a plain message', async () => {
   fireEvent.change(screen.getByLabelText('Import backup…'), { target: { files: [backup] } });
 
   expect(await screen.findByText(/This backup is too big to open/)).toBeDefined();
+});
+
+const WAVE_OPENER: FileOpener = {
+  extensions: ['.wave'],
+  open: () => Promise.resolve({ kind: 'handled' }),
+};
+
+test("Open a file… accepts our project files and every file opener's endings", async () => {
+  await showMyProjects([WAVE_OPENER]);
+
+  const picker = screen.getByLabelText('Open a file…');
+
+  expect(picker.getAttribute('accept')).toBe('.rbs,.json,.wave');
+});
+
+test('a file a plugin shows itself counts as opened, so whoever showed My Projects can close it', async () => {
+  const { reports } = await showMyProjects([WAVE_OPENER]);
+  const wave = new File([new Uint8Array([1])], 'big.wave');
+
+  fireEvent.change(screen.getByLabelText('Open a file…'), { target: { files: [wave] } });
+
+  await waitFor(() => {
+    expect(reports).toEqual([[]]);
+  });
 });
