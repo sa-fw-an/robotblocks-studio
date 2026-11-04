@@ -6,7 +6,7 @@ import type { VoiceField } from './abc-fields';
 import type { TuneHeader } from './abc-header';
 import { playField } from './abc-music-fields';
 import { scanMusic } from './abc-scan';
-import type { AbcToken } from './abc-scan';
+import type { AbcToken } from './abc-tokens';
 import { isFieldLine } from './abc-text';
 import {
   newBar,

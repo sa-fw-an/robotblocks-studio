@@ -1,5 +1,5 @@
 import { makeFraction } from '@rbs/plugin-api';
-import type { AbcToken } from './abc-scan';
+import type { AbcToken } from './abc-tokens';
 import { newBar } from './abc-voice';
 import type { AbcBar, AbcVoice } from './abc-voice';
 
