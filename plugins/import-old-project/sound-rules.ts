@@ -1,0 +1,42 @@
+import type { BlockRule } from './block-rule';
+import { asText, toIntervalId } from './old-values';
+
+/** Keys, intervals, tone, ornaments, volume and drums (11 §5.5, §5.6), by old block name. Set key is in music-specials.ts. */
+export const SOUND_RULES: Readonly<Record<string, BlockRule>> = {
+  movable: { name: 'music.movable-do', slots: ['on'] },
+  interval: { name: 'music.scalar-interval', slots: ['steps'], mouths: ['do'] },
+  semitoneinterval: { name: 'music.semitone-interval', slots: ['semitones'], mouths: ['do'] },
+  definemode: { name: 'music.define-mode', slots: ['name'], mouths: ['do'] },
+  modelength: { name: 'music.mode-length', isValue: true },
+  currentmode: { name: 'music.current-mode', isValue: true },
+  key: { name: 'music.key', isValue: true },
+  currentinterval: { name: 'music.current-interval', isValue: true },
+  intervalname: {
+    name: 'music.interval-name',
+    ownValue: 'interval',
+    readOwnValue: (value) => toIntervalId(asText(value)),
+    isValue: true,
+  },
+  settimbre: { name: 'music.set-instrument', slots: ['instrument'], mouths: ['do'] },
+  vibrato: { name: 'music.vibrato', slots: ['intensity', 'rate'], mouths: ['do'] },
+  tremolo: { name: 'music.tremolo', slots: ['rate', 'depth'], mouths: ['do'] },
+  chorus: { name: 'music.chorus', slots: ['rate', 'delay', 'depth'], mouths: ['do'] },
+  phaser: { name: 'music.phaser', slots: ['rate', 'octaves', 'base'], mouths: ['do'] },
+  dis: { name: 'music.distortion', slots: ['amount'], mouths: ['do'] },
+  harmonic2: { name: 'music.harmonic', slots: ['harmonic'], mouths: ['do'] },
+  newslur: { name: 'music.slur', slots: ['length'], mouths: ['do'] },
+  newstaccato: { name: 'music.staccato', slots: ['length'], mouths: ['do'] },
+  neighbor: { name: 'music.semitone-neighbour', slots: ['steps', 'value'], mouths: ['do'] },
+  neighbor2: { name: 'music.neighbour', slots: ['steps', 'value'], mouths: ['do'] },
+  crescendo: { name: 'music.crescendo', slots: ['change'], mouths: ['do'] },
+  decrescendo: { name: 'music.decrescendo', slots: ['change'], mouths: ['do'] },
+  setnotevolume: { name: 'music.set-master-volume', slots: ['volume'] },
+  setnotevolume2: { name: 'music.set-volume', slots: ['volume'], mouths: ['do'] },
+  setsynthvolume: { name: 'music.set-instrument-volume', slots: ['instrument', 'volume'] },
+  setpanning: { name: 'music.set-pan', slots: ['pan'] },
+  notevolumefactor: { name: 'music.volume', isValue: true },
+  playdrum: { name: 'drums.play-drum', slots: ['drum'] },
+  setdrum: { name: 'drums.set-drum', slots: ['drum'], mouths: ['do'] },
+  playeffect: { name: 'drums.play-effect', slots: ['effect'] },
+  playnoise: { name: 'drums.play-noise', slots: ['noise'] },
+};

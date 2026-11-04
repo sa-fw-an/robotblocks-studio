@@ -450,6 +450,16 @@ importers:
         specifier: ^21.0.4
         version: 21.0.4
 
+  plugins/import-old-project:
+    dependencies:
+      '@rbs/plugin-api':
+        specifier: workspace:*
+        version: link:../../base/plugin-api
+    devDependencies:
+      '@rbs/kernel':
+        specifier: workspace:*
+        version: link:../../base/kernel
+
   plugins/import-song:
     dependencies:
       '@rbs/plugin-api':
