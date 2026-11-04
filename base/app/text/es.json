@@ -261,6 +261,8 @@
       "fixedMany": "Arreglamos {count} problemas en este proyecto.",
       "needsPluginOne": "1 bloque necesita el complemento {plugin}.",
       "needsPluginMany": "{count} bloques necesitan el complemento {plugin}.",
+      "notInAppOne": "1 bloque no está disponible en esta app, así que se ve como un bloque gris y una pila se detiene al llegar a él.",
+      "notInAppMany": "{count} bloques no están disponibles en esta app, así que se ven como bloques grises y una pila se detiene al llegar a uno.",
       "unknownOne": "1 bloque es nuevo para esta versión de RobotBlocks Studio, así que no se puede usar.",
       "unknownMany": "{count} bloques son nuevos para esta versión de RobotBlocks Studio, así que no se pueden usar.",
       "newerPlugin": "Este proyecto usa un complemento {plugin} más nuevo, así que algunos bloques todavía no se pueden usar.",

@@ -77,10 +77,10 @@ test('slots down the right edge show their value, read as "slot: value"', async 
   expect(within(workspace()).getByRole('button', { name: 'left: yes' })).toBeTruthy();
 });
 
-test('a block whose plugin is off draws grey, labelled with its full name', async () => {
+test('a block whose plugin is off draws grey, labelled with its name without the plugin', async () => {
   await mountEditor(everyShape);
 
-  const placeholder = findBlock('gone.kit');
+  const placeholder = findBlock('kit');
   const path = placeholder.querySelector('path');
 
   expect(path?.style.fill).toBe('var(--ui-border)');

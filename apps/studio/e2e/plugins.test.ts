@@ -93,7 +93,7 @@ test('Switching preset keeps the project; blocks from turned-off plugins show as
 
   await expect(workspaceBlocks(page)).toHaveCount(TWO_COUNTERS_BLOCKS);
   await expect(
-    workspace(page).getByRole('treeitem', { name: /^logic\.repeat, not available/ }),
+    workspace(page).getByRole('treeitem', { name: /^repeat, not available/ }),
   ).toHaveCount(2);
 });
 

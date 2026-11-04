@@ -16,6 +16,7 @@ import { isSlotHidden, readBlockForm } from './block-form';
 import type { BlockForm } from './block-form';
 import { isSamePieces, moveBox } from './block-pieces';
 import type { HeldPiece, SavedPiece } from './block-pieces';
+import { shortNameOf } from '../full-name';
 import { fillWords } from '../window/language-files';
 import { BADGE_FONT_SIZE, BADGE_PADDING, SLOT_NAME_FONT_SIZE } from './geometry';
 import { countHiddenBlocks } from './hidden-blocks';
@@ -61,8 +62,8 @@ function readBlock(layout: Layout, id: BlockId, isInSlot: boolean): Reading {
   if (block === undefined) throw new Error(`There is no block with the id ${id}`);
   const look = layout.findLook(block.name);
   const form = readBlockForm((name) => layout.findLook(name)?.definition, block, isInSlot);
-  // A placeholder is labelled with its full name (08 §4.4).
-  const label = look?.text.label ?? block.name;
+  // A placeholder has no words of its own, so it shows its name without the plugin (08 §4.4).
+  const label = look?.text.label ?? shortNameOf(block.name);
   return { id, block, form, look, label, hiddenWords: readHiddenWords(layout, id, block) };
 }
 

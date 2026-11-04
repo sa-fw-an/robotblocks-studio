@@ -19,6 +19,7 @@ import { countHiddenBlocks } from '../editor/hidden-blocks';
 import type { FindSlotType } from '../editor/value-fit';
 import { listSlots } from './block-places';
 import type { BlockPlace, Holder } from './block-places';
+import { shortNameOf } from '../full-name';
 import { fillWords } from '../window/language-files';
 
 /** Gives a block's look by full name, or undefined for a placeholder. The join passes `lookUpBlock` here. */
@@ -90,8 +91,8 @@ export function nameBlock(reading: Reading, id: BlockId): string {
   const block = reading.project.blocks[id];
   if (block === undefined) return id;
   const look = reading.lookUp(block.name);
-  // A placeholder is named by its full name, like `extras.sparkle` (08 §4.4).
-  if (look === undefined) return block.name;
+  // A placeholder is named without its plugin, like `sparkle` for `extras.sparkle` (08 §4.4).
+  if (look === undefined) return shortNameOf(block.name);
   const slots = look.definition.slots ?? {};
   const values = listSlots(block, look.definition).map((slot) =>
     readSlotValue(reading, block.slots?.[slot], slots[slot]),

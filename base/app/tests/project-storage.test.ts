@@ -158,6 +158,18 @@ test('an example opens as a copy: a new project in My Projects, with a new id an
   expect(program.read().created).not.toBe('2020-01-01T00:00:00Z');
 });
 
+test('a file from an older app, opened and saved again, says this app saved it', async () => {
+  const { storage, program } = await startStorage();
+  await storage.openLastProject();
+  const projectText = JSON.stringify({ ...program.read(), id: 'p_old', app: '0.0.1' });
+  const file = writeSaveFile({ projectText, assetFiles: new Map() });
+
+  await storage.openFromFile(file, replace);
+  const saved = await storage.saveToFile('Untitled');
+
+  expect(JSON.parse(readSaveFile(saved.bytes).projectText)).toMatchObject({ app: '0.1.0' });
+});
+
 test('Save → reopen from a file keeps its sounds and pictures, byte for byte', async () => {
   const bell = new Uint8Array([1, 2, 3, 4]);
   const { storage, program } = await startStorage();
