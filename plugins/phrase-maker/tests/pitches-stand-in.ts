@@ -65,19 +65,47 @@ const G_MAJOR_WORDS = [
   'la♯',
   'ti',
 ];
+// In G♭ major music spells B as C♭, the key's own fourth.
+const G_FLAT_MAJOR_NAMES = [...F_MAJOR_NAMES.slice(0, 11), 'Cb'];
+const G_FLAT_MAJOR_WORDS = [...F_MAJOR_WORDS.slice(0, 11), 'do♭'];
+// In C♯ major music spells C as B♯, the key's own seventh, and F as E♯.
+const C_SHARP_MAJOR_NAMES = ['B#', 'C#', 'D', 'D#', 'E', 'E#', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const C_SHARP_MAJOR_WORDS = [
+  'ti♯',
+  'do♯',
+  're',
+  're♯',
+  'mi',
+  'mi♯',
+  'fa♯',
+  'sol',
+  'sol♯',
+  'la',
+  'la♯',
+  'ti',
+];
 // With movable do on in F major, do is F: a syllable sounds 5 semitones above its fixed-do pitch.
 const MOVABLE_DO_SHIFT = 5;
 
+// C♭ is written in the octave above the B it sounds as (semitone 47 is C♭ 4), and B♯ in the
+// octave below the C it sounds as (semitone 60 is B♯ 4).
+function octaveOf(name: string, semitones: number): number {
+  const octave = Math.floor(semitones / 12);
+  if (name === 'Cb') return octave + 1;
+  return name === 'B#' ? octave - 1 : octave;
+}
+
 function keyStandIn(names: readonly string[], words: readonly string[]): MusicKeyService {
+  const nameOf = (semitones: number) => names[semitones % 12] ?? 'C';
   return {
     scaleNotes: () => [],
     spellPitch: () => ({ name: 'do', octave: 4 }),
     spellInProjectKey: (semitones) => ({
-      name: names[semitones % 12] ?? 'C',
-      octave: Math.floor(semitones / 12),
+      name: nameOf(semitones),
+      octave: octaveOf(nameOf(semitones), semitones),
     }),
     pitchWordsInProjectKey: (semitones) =>
-      `${words[semitones % 12] ?? 'do'} ${String(Math.floor(semitones / 12))}`,
+      `${words[semitones % 12] ?? 'do'} ${String(octaveOf(nameOf(semitones), semitones))}`,
   };
 }
 
@@ -86,6 +114,15 @@ export const F_MAJOR_KEY = keyStandIn(F_MAJOR_NAMES, F_MAJOR_WORDS);
 
 /** The `music.key` stand-in for a project in G major. */
 export const G_MAJOR_KEY = keyStandIn(G_MAJOR_NAMES, G_MAJOR_WORDS);
+
+/** The `music.key` stand-in for a project in C major: its white keys keep their own letters, its black keys take sharps. */
+export const C_MAJOR_KEY = keyStandIn(G_MAJOR_NAMES, G_MAJOR_WORDS);
+
+/** The `music.key` stand-in for a project in G♭ major, where B is written C♭. */
+export const G_FLAT_MAJOR_KEY = keyStandIn(G_FLAT_MAJOR_NAMES, G_FLAT_MAJOR_WORDS);
+
+/** The `music.key` stand-in for a project in C♯ major, where C is written B♯. */
+export const C_SHARP_MAJOR_KEY = keyStandIn(C_SHARP_MAJOR_NAMES, C_SHARP_MAJOR_WORDS);
 
 /** How many semitones above C0 a saved pitch plays with movable do on in F major: letters stay, solfège moves. */
 export function movableDoSemitones(pitch: { name: string; octave: number }): number | undefined {

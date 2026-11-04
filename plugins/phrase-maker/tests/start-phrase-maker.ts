@@ -2,6 +2,7 @@ import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
 import type { EditStep, PlainValue, PluginContents, ProgramApi, Project } from '@rbs/plugin-api';
+import type { MusicKeyService } from '../../music/services';
 import type { HitBooking, NoteBooking, SoundService } from '../../sound/services';
 import contents from '../main';
 import info from '../plugin';
@@ -57,12 +58,12 @@ function makeFakeSound(record: Asked, hasDrums: boolean): SoundService {
 }
 
 // Music's stand-in gives the project tempo, which the preview plays at, its pitch reader and its key speller.
-function musicAt(bpm: number): CatalogEntry {
+function musicAt(bpm: number, musicKey: MusicKeyService): CatalogEntry {
   return standIn('music', {
     start: (api) => {
       api.services.provide('music.tempo', { projectTempo: () => bpm });
       api.services.provide('music.pitches', PITCHES);
-      api.services.provide('music.key', F_MAJOR_KEY);
+      api.services.provide('music.key', musicKey);
     },
   });
 }
@@ -88,7 +89,10 @@ export async function startPhraseMaker(
   project: Project = makeProject(),
   hasDrums = true,
   bpm = 90,
-  hasTurtle = false,
+  {
+    hasTurtle = false,
+    musicKey = F_MAJOR_KEY,
+  }: { hasTurtle?: boolean; musicKey?: MusicKeyService } = {},
 ) {
   const record: Asked = { applied: [], notes: [], hits: [], announced: [] };
   const base = makeBaseStandIns();
@@ -109,7 +113,7 @@ export async function startPhraseMaker(
           api.services.provide('sound', sound);
         },
       }),
-      musicAt(bpm),
+      musicAt(bpm, musicKey),
       standIn('logic', {}),
       ...(hasTurtle ? [TURTLE] : []),
     ],

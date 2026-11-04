@@ -117,10 +117,8 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const voice = { sound, pitches: api.services.get<MusicPitchesService>('music.pitches') };
   const optional = findOptional(api, sound);
   const preview = usePreview(voice, tempo);
-  const pitchWords = spelledPitchWords(
-    voice.pitches,
-    api.services.get<MusicKeyService>('music.key'),
-  );
+  const music = { pitches: voice.pitches, key: api.services.get<MusicKeyService>('music.key') };
+  const pitchWords = spelledPitchWords(music.pitches, music.key);
   const state = useGridState({ api, toolWindow, optional }, preview.stop);
   const { grid, change } = state;
   const toggle = (column: number, row: number) => {
@@ -135,5 +133,5 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const exportPage = () => {
     exportGrid(api, grid, pitchWords);
   };
-  return { ...state, optional, preview, pitchWords, toggle, save, exportPage };
+  return { ...state, optional, preview, music, pitchWords, toggle, save, exportPage };
 }

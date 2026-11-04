@@ -38,7 +38,7 @@ async function showPhraseMaker(
 }
 
 async function showWithTurtle() {
-  const started = await startPhraseMaker(makeProject(), true, undefined, true);
+  const started = await startPhraseMaker(makeProject(), true, undefined, { hasTurtle: true });
   render(<PhraseMakerView api={started.api} toolWindow={makeToolWindow().toolWindow} />);
   return started;
 }
@@ -52,6 +52,12 @@ function typeNumber(name: string, value: string): void {
   const box = screen.getByRole('spinbutton', { name });
   fireEvent.change(box, { target: { value } });
   fireEvent.blur(box);
+}
+
+// The pitch list is picked by what it shows, as a person picks it.
+function pickPitch(label: string): void {
+  const value = screen.getByRole('option', { name: label }).getAttribute('value') ?? '';
+  fireEvent.change(screen.getByRole('combobox', { name: 'Pitch' }), { target: { value } });
 }
 
 test('Save as action applies one edit step holding the whole phrase, then the window has no unsaved work', async () => {
@@ -153,12 +159,7 @@ test("changing a row's pitch and octave renames the row, keeps its marks and sav
   fireEvent.click(cell('sol 4', 1));
   fireEvent.click(screen.getByRole('button', { name: 'sol 4' }));
 
-  fireEvent.change(screen.getByRole('combobox', { name: 'Pitch name' }), {
-    target: { value: 'fa' },
-  });
-  fireEvent.change(screen.getByRole('combobox', { name: 'Sharp or flat' }), {
-    target: { value: '#' },
-  });
+  pickPitch('sol♭ 4');
   typeNumber('Octave', '5');
   fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
 
@@ -275,9 +276,7 @@ test('opened from a tool block, each row action writes one edit step into its mo
   fireEvent.click(screen.getByRole('button', { name: 'Hertz' }));
   fireEvent.click(screen.getByRole('button', { name: 'Sort' }));
   fireEvent.click(screen.getByRole('button', { name: 'do 5' }));
-  fireEvent.change(screen.getByRole('combobox', { name: 'Pitch name' }), {
-    target: { value: 're' },
-  });
+  pickPitch('re 5');
   fireEvent.click(screen.getByRole('button', { name: 'Remove row' }));
 
   expect(record.applied.map((step) => step.label)).toEqual([
