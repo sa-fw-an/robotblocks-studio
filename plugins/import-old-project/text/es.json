@@ -1,0 +1,9 @@
+{
+  "title": "Proyectos de Music Blocks",
+  "description": "Abre aquí los proyectos guardados con Music Blocks (archivos .tb y páginas guardadas como HTML). Los bloques que no tienen equivalente aquí quedan como bloques grises, así que el resto sigue funcionando.",
+  "notOldProject": "Ese archivo no es un proyecto de Music Blocks. Abre un archivo .tb o una página que Music Blocks guardó como HTML.",
+  "damaged": "Ese proyecto de Music Blocks está dañado: no se pueden leer sus bloques.",
+  "skippedOne": "Este proyecto de Music Blocks usa 1 bloque que esta aplicación no tiene. Se ve como un bloque gris, y su pila se detiene al llegar a él: {names}.",
+  "skippedMany": "Este proyecto de Music Blocks usa {count} bloques que esta aplicación no tiene. Se ven como bloques grises, y una pila se detiene al llegar a uno: {names}.",
+  "leftOut": "Se quitaron: {names}. Estos bloques de Music Blocks guardan un archivo mientras suena el proyecto; aquí, guarda el dibujo o la música desde Exportar."
+}
