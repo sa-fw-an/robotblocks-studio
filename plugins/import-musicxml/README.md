@@ -26,6 +26,12 @@ None. Import Music's tool block is `import-song`'s.
   it. `<backup>` goes back and `<forward>` goes on, so several voices of a part, or the two staves
   of a piano, are read into one part; Import Music gives each voice its own stack where needed.
   Rests take time; a cue note takes time but plays nothing.
+- **Grace notes** (`<grace/>`) play before the next note, in its time: they start where it would,
+  and it starts after them and plays the rest, so the measure keeps its length. `slash="yes"` is an
+  acciaccatura, else an appoggiatura, which plays its written `<type>` (and dots). How long they
+  play is the `import-song` service's `graceLengths`. A `<chord/>` grace note sounds with the one
+  before it. Grace notes before a rest, a backup or a forward are left out, and so are
+  `steal-time` and `make-time`.
 - **Pitches** keep their spelling, from `step`, `alter` and `octave`. A quarter-tone `alter` plays
   the nearest key, spelled by the key.
 - **Ties:** `<tie type="start"/>` on a note ties it to the next note of its pitch, so one pitch of
@@ -62,9 +68,8 @@ None. Import Music's tool block is `import-song`'s.
 
 ## Left out
 
-Grace notes (they take no time in the written rhythm), dynamics, articulations and other marks,
-lyrics, `time-only` (a sound for some passes only, read as for every pass), and later program
-changes.
+Dynamics, articulations and other marks, lyrics (there are no lyric blocks), `time-only` (a sound
+for some passes only, read as for every pass), and later program changes.
 
 ## Problems it says
 
@@ -74,7 +79,7 @@ and a score whose repeats would play too long (more than 20000 measures).
 ## Needs
 
 - `import-song`: the reader is added to its window; and its `playOrder`, `writtenPitch`,
-  `instrumentOf`, `drumOf` and `drumOnStaff`.
+  `instrumentOf`, `drumOf`, `drumOnStaff` and `graceLengths`.
 
 ## Services it gives
 

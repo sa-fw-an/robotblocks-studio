@@ -55,15 +55,45 @@ test('triplets last exactly their durations: three in a quarter note are 1/12 ea
   expect(notesOf(onePart([music]))).toEqual(['C4 0 1/12', 'C4 1/12 1/12', 'C4 1/6 1/12']);
 });
 
-test('a grace note takes no time and is left out; a cue note takes time but plays nothing', () => {
-  const grace = '<note><grace/><pitch><step>B</step><octave>3</octave></pitch></note>';
+test('a cue note takes time but plays nothing', () => {
   const cue =
     '<note><cue/><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration></note>';
 
-  expect(notesOf(onePart([DIVISIONS + grace + note('C4', 2) + cue + note('E4', 2)]))).toEqual([
+  expect(notesOf(onePart([DIVISIONS + note('C4', 2) + cue + note('E4', 2)]))).toEqual([
     'C4 0 1/4',
     'E4 1/2 1/4',
   ]);
+});
+
+// A grace `<note>` of a pitch like `D4`, with its `<grace>` and any other elements before the pitch.
+function grace(pitch: string, before: string, after = ''): string {
+  const place = `<step>${pitch[0] ?? 'C'}</step><octave>${pitch.at(-1) ?? '4'}</octave>`;
+  return `<note>${before}<pitch>${place}</pitch>${after}</note>`;
+}
+
+test('a slashed grace note plays at the start of its main note, which plays the rest', () => {
+  const music = DIVISIONS + grace('B3', '<grace slash="yes"/>') + note('C4', 2) + note('E4', 2);
+
+  expect(notesOf(onePart([music]))).toEqual(['B3 0 1/32', 'C4 1/32 7/32', 'E4 1/4 1/4']);
+});
+
+test('an unslashed grace note plays its written type, here a 16th note', () => {
+  const music = DIVISIONS + grace('D4', '<grace/>', '<type>16th</type>') + note('C4', 2);
+
+  expect(notesOf(onePart([music]))).toEqual(['D4 0 1/16', 'C4 1/16 3/16']);
+});
+
+test('a grace chord sounds together, and the main chord starts after it', () => {
+  const graceChord = grace('D4', '<grace/>') + grace('F4', '<grace/><chord/>');
+  const music = DIVISIONS + graceChord + note('C4', 4) + `${CHORD_E}</note>`;
+
+  expect(notesOf(onePart([music]))).toEqual(['D4 0 1/4', 'F4 0 1/4', 'C4 1/4 1/4', 'E4 1/4 1/4']);
+});
+
+test('grace notes before a rest are left out', () => {
+  const music = DIVISIONS + grace('D4', '<grace/>') + note('R', 2) + note('C4', 2);
+
+  expect(notesOf(onePart([music]))).toEqual(['C4 1/4 1/4']);
 });
 
 // Written in D major (two sharps) for a B flat clarinet, which sounds a letter and two semitones lower.
