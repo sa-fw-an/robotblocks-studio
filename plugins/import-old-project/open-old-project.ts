@@ -1,19 +1,10 @@
+import type { OpenedFile, OpenerResult } from '@rbs/plugin-api';
 import { keepFiles } from './kept-files';
 import type { StoreFile } from './kept-files';
 import { convertOldProject } from './old-project';
 import { readOldFile } from './read-old-file';
 import { describeConversion } from './report-words';
 import type { FindText } from './report-words';
-
-/** A file the user opened: its name and its bytes. */
-export type OpenedFile = { name: string; bytes: Uint8Array };
-
-/** What opening a file gives the app: our project file's text and title, or the text key of a problem.
- * `notes` are lines for the open report; the base's opener result doesn't have them yet. */
-export type OpenedProject =
-  | { kind: 'project'; text: string; title?: string; notes?: string[] }
-  | { kind: 'handled' }
-  | { kind: 'problem'; key: string };
 
 // Four random 32-bit numbers in hex make a project id like the app's own: p_ and 32 letters.
 const ID_PARTS = 4;
@@ -31,7 +22,7 @@ export async function openOldProject(
   file: OpenedFile,
   store: StoreFile,
   findText: FindText,
-): Promise<OpenedProject> {
+): Promise<OpenerResult> {
   const read = readOldFile(file.name, file.bytes);
   if ('problem' in read) return { kind: 'problem', key: `import-old-project.${read.problem}` };
   const files = await keepFiles(read.blocks, store);
@@ -42,6 +33,6 @@ export async function openOldProject(
     kind: 'project',
     text,
     title: read.title,
-    notes: describeConversion(converted, findText),
+    reportLines: describeConversion(converted, findText),
   };
 }

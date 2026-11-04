@@ -57,11 +57,15 @@ file. A file over 20 MB, a web address or any other type is left out.
 
 ## What it reports
 
-With the project, the opener gives `notes`: lines for the open report, in this plugin's words
+With the project, the opener gives `reportLines`: lines for the open report, in this plugin's words
 (`report-words.ts`). One line counts the placeholders and names each old block once, like
 "This Music Blocks project uses 3 blocks this app doesn't have … : notecounter, openpalette."
 Another names the save blocks that were left out, and says saving is in Export here. Each
 placeholder on the workspace shows its name, `old-app.<old name>`, so it is easy to find.
+
+The open check finds each placeholder's plugin, `old-app`, missing. When an opener gives lines,
+the app shows them in place of its own "needs the … plugin" lines, so the report says "uses 3 blocks
+this app doesn't have", not "3 blocks need the old-app plugin".
 
 ## The project it makes
 
