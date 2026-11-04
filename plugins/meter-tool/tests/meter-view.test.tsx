@@ -128,3 +128,29 @@ test('9/16 plays a sixteenth-note beat every sixth of a second at 90, nine in 1.
 
   expect(record.played).toHaveLength(9);
 });
+
+function onStrongBeat(id: string, beat: number): FoundBlock {
+  return { id, block: { name: 'music.on-strong-beat', slots: { beat, action: 'action' } } };
+}
+
+test('5/8 as 2+3 comes back: its on-strong-beat blocks give strong beats 1 and 3, and Make blocks writes them again', async () => {
+  const record = await showMeter([
+    ...setMeter(5, '1/8'),
+    onStrongBeat('b5', 1),
+    onStrongBeat('b6', 3),
+  ]);
+
+  expect(strongBeats()).toEqual(['1', '3']);
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+  expect(record.written[0]?.map((block) => block.slots)).toEqual([
+    { beats: 5, value: '1/8' },
+    { beat: 1, action: 'action' },
+    { beat: 3, action: 'action' },
+  ]);
+});
+
+test('an on-strong-beat block for a beat past the end of the bar is left out', async () => {
+  await showMeter([...setMeter(3, '1/4'), onStrongBeat('b7', 2), onStrongBeat('b8', 9)]);
+
+  expect(strongBeats()).toEqual(['2']);
+});
