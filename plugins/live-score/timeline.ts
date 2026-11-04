@@ -31,7 +31,12 @@ function lastTime(score: LiveScore): number {
   return last;
 }
 
+/** Where the music ends along the timeline: the last note's end or the last move, in pixels. */
+export function musicEndX(score: LiveScore): number {
+  return timeX(lastTime(score));
+}
+
 /** How wide the whole timeline is drawn, in pixels. */
 export function timelineWidth(score: LiveScore): number {
-  return timeX(lastTime(score)) + END_PIXELS;
+  return musicEndX(score) + END_PIXELS;
 }
