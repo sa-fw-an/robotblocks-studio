@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { openApp, openFile } from './app-page';
 
-// One block from a plugin that isn't on, and one link to a block that isn't there.
+// One block from a plugin this app doesn't have, and one link to a block that isn't there.
 const PROJECT_WITH_PROBLEMS = {
   format: 1,
   id: 'p_problems',
@@ -20,6 +20,9 @@ const PROJECT_WITH_PROBLEMS = {
   },
 };
 
+const NOT_IN_APP_LINE =
+  "1 block isn't available in this app, so it shows as a grey block and a stack stops when it gets to it.";
+
 test('a project opened with problems says so kindly in a dialog, once, and closes by keyboard', async ({
   page,
 }) => {
@@ -32,8 +35,8 @@ test('a project opened with problems says so kindly in a dialog, once, and close
   const report = page.getByRole('alertdialog', { name: 'What we changed when opening' });
 
   await expect(report).toContainText('We fixed 1 problem in this project.');
-  await expect(report).toContainText('1 block needs the paint plugin.');
-  await expect(page.getByRole('status').first()).toContainText('1 block needs the paint plugin.');
+  await expect(report).toContainText(NOT_IN_APP_LINE);
+  await expect(page.getByRole('status').first()).toContainText(NOT_IN_APP_LINE);
   // The dialog takes the focus on its one button, so Enter closes it.
   await expect(report.getByRole('button', { name: 'OK, close' })).toBeFocused();
   await page.keyboard.press('Enter');

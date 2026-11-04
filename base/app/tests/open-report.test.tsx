@@ -12,7 +12,12 @@ import { makeToyProject, makeToyWorld } from './editor-test-base';
 
 const findText = makeFindText({}, english);
 const PLUGIN_TITLES: Record<string, string> = { paint: 'Paint' };
-const pluginTitle = (plugin: string) => PLUGIN_TITLES[plugin] ?? plugin;
+const plugins = {
+  title: (plugin: string) => PLUGIN_TITLES[plugin] ?? plugin,
+  isInCatalog: (plugin: string) => plugin in PLUGIN_TITLES,
+};
+const NOT_IN_APP_LINE =
+  "1 block isn't available in this app, so it shows as a grey block and a stack stops when it gets to it.";
 
 afterEach(cleanup);
 
@@ -42,7 +47,7 @@ function showNotice(offer?: PluginOffer) {
       report={report}
       offer={offer}
       findText={words}
-      pluginTitle={pluginTitle}
+      plugins={plugins}
       announcer={announcer}
     />
   );
@@ -61,11 +66,32 @@ test('the open report counts repairs together and names the missing plugins by t
     { kind: 'missingAsset', name: 'meow.wav' },
   ];
 
-  expect(describeOpenReport(problems, findText, pluginTitle)).toEqual([
+  expect(describeOpenReport(problems, findText, plugins)).toEqual([
     'We fixed 2 problems in this project.',
     '1 block needs the Paint plugin.',
     'The file meow.wav is missing.',
   ]);
+});
+
+test('blocks from a plugin the app does not have are named as not in this app', () => {
+  const problems: ReportedProblem[] = [
+    { kind: 'missingPlugin', plugin: 'old-app' },
+    { kind: 'missingPlugin', plugin: 'old-app' },
+  ];
+
+  expect(describeOpenReport(problems, findText, plugins)).toEqual([
+    "2 blocks aren't available in this app, so they show as grey blocks and a stack stops when it gets to one.",
+  ]);
+});
+
+test('a plugin the app does not have is not called a plugin to turn on', () => {
+  const { messages } = showNotice();
+
+  messages.sendOpened([{ kind: 'missingPlugin', block: 'b1', plugin: 'old-app' }]);
+
+  const report = screen.getByRole('alertdialog', { name: 'What we changed when opening' });
+  expect(within(report).getByText(NOT_IN_APP_LINE)).toBeDefined();
+  expect(screen.queryByText('1 block needs the old-app plugin.')).toBeNull();
 });
 
 test('a project opened with problems shows the report once, politely, until it is closed', () => {
@@ -157,7 +183,7 @@ test("an opener's lines take the place of the missing plugin lines", () => {
     report.showPluginLines(['This old project had 1 strange block.']);
   });
 
-  expect(screen.queryByText('1 block needs the old plugin.')).toBeNull();
+  expect(screen.queryByText(NOT_IN_APP_LINE)).toBeNull();
   expect(screen.getByText('This old project had 1 strange block.')).toBeDefined();
 });
 

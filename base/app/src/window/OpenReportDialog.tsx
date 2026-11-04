@@ -4,7 +4,7 @@ import { DialogBox } from '@rbs/plugin-api';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import { describeOpenReport } from './open-report';
-import type { OpenReport, ReportedProblem } from './open-report';
+import type { OpenReport, ReportedProblem, ReportPlugins } from './open-report';
 import { fillWords } from './language-files';
 
 /** Plugins the opened project uses that are off but can be turned on, offered with the report (03 §11.4). */
@@ -14,7 +14,7 @@ type OpenReportDialogProps = {
   report: OpenReport;
   offer: PluginOffer | undefined;
   findText: FindText;
-  pluginTitle: (plugin: string) => string;
+  plugins: ReportPlugins;
   announcer: Pick<Announcer, 'announce'>;
 };
 
@@ -83,7 +83,7 @@ export function OpenReportDialog(props: OpenReportDialogProps): ReactNode {
   const { report, offer, findText } = props;
   const problems = useSyncExternalStore(report.subscribe, report.read);
   const pluginLines = useSyncExternalStore(report.subscribe, report.readPluginLines);
-  const lines = [...describeOpenReport(problems, findText, props.pluginTitle), ...pluginLines];
+  const lines = [...describeOpenReport(problems, findText, props.plugins), ...pluginLines];
   useHeardOnce({ problems, pluginLines }, lines, props.announcer);
   const close = () => {
     report.show([]);
