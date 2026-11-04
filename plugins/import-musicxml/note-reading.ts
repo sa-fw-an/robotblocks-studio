@@ -1,14 +1,27 @@
-import { addFractions } from '@rbs/plugin-api';
+import { addFractions, makeFraction, subtractFractions } from '@rbs/plugin-api';
+import type { Fraction } from '@rbs/plugin-api';
 import type { WrittenPitch } from '../import-song/services';
 import { concertPitch } from './concert-pitch';
 import { moveTo, wholeNotes } from './part-reading';
-import type { PartReading } from './part-reading';
+import type { NoteSound, PartReading } from './part-reading';
 import { childNamed, childNumber, childrenNamed, childText } from './xml-elements';
 
 type DrumSound = { key: number; drum: string };
 
 // Middle C's octave, for a pitch that leaves its octave out.
 const MIDDLE_OCTAVE = 4;
+const NO_TIME = makeFraction(0, 1);
+// The bottom of each written note `<type>`'s length in whole notes, like 8 for an eighth note.
+const TYPE_BOTTOMS: Record<string, number> = {
+  whole: 1,
+  half: 2,
+  quarter: 4,
+  eighth: 8,
+  '16th': 16,
+  '32nd': 32,
+  '64th': 64,
+  '128th': 128,
+};
 
 // `<tie>` says how the note sounds; `<tied>` only how it is drawn, but some files write only that.
 function isTiedOn(note: Element): boolean {
@@ -60,25 +73,70 @@ function drumSound(reading: PartReading, note: Element): DrumSound {
   return { key, drum: tools.drumOnStaff(step, octave, head) };
 }
 
-function noteSound(reading: PartReading, note: Element): WrittenPitch | DrumSound | undefined {
+function noteSound(reading: PartReading, note: Element): NoteSound | undefined {
   if (reading.isDrums) return drumSound(reading, note);
   const pitch = childNamed(note, 'pitch');
   return pitch === undefined ? undefined : pitchedSound(reading, pitch);
 }
 
+// A written `<type>` and its dots, like a dotted eighth's 3/16, or undefined when the note gives no type.
+function writtenLength(note: Element): Fraction | undefined {
+  const bottom = TYPE_BOTTOMS[childText(note, 'type')];
+  if (bottom === undefined) return undefined;
+  const dots = childrenNamed(note, 'dot').length;
+  return makeFraction(2 ** (dots + 1) - 1, bottom * 2 ** dots);
+}
+
+// A grace note waits for the note it leads to. A `<chord/>` grace sounds with the grace before it.
+function waitGrace(reading: PartReading, note: Element): void {
+  const isSlashed = childNamed(note, 'grace')?.getAttribute('slash') === 'yes';
+  const waiting = reading.graces ?? { isSlashed, graces: [] };
+  reading.graces = waiting;
+  const sound = noteSound(reading, note);
+  const sounds = sound === undefined ? [] : [sound];
+  const last = waiting.graces.at(-1);
+  if (childNamed(note, 'chord') !== undefined && last !== undefined) last.sounds.push(...sounds);
+  else waiting.graces.push({ sounds, written: writtenLength(note) });
+}
+
+// The waiting grace notes play from the main note's start, as `graceLengths` says. Gives the time they take.
+function playGraces(reading: PartReading, mainLength: Fraction): Fraction {
+  const waiting = reading.graces;
+  reading.graces = undefined;
+  if (waiting === undefined) return NO_TIME;
+  const written = waiting.graces.map((grace) => grace.written);
+  const lengths = reading.tools.graceLengths(mainLength, { isSlashed: waiting.isSlashed, written });
+  let start = reading.at;
+  waiting.graces.forEach((grace, index) => {
+    const length = lengths[index] ?? NO_TIME;
+    for (const sound of grace.sounds) reading.music.notes.push({ start, length, ...sound });
+    start = addFractions(start, length);
+  });
+  return subtractFractions(start, reading.at);
+}
+
+// A note that isn't a chord's later note starts where the measure has got to, after its grace
+// notes, and moves the measure on. Grace notes before a rest are left out.
+function startNote(reading: PartReading, length: Fraction, isSilent: boolean): void {
+  if (isSilent) reading.graces = undefined;
+  reading.graceTime = playGraces(reading, length);
+  reading.lastStart = addFractions(reading.at, reading.graceTime);
+  moveTo(reading, addFractions(reading.at, length));
+}
+
 /** Reads one `<note>`: a chord's later notes start with the note before; others start where the
- * measure has got to, and move it on. A rest or a cue note only takes time; a grace note takes none. */
+ * measure has got to, and move it on. A rest or a cue note only takes time; a grace note waits. */
 export function readNote(reading: PartReading, note: Element): void {
-  if (childNamed(note, 'grace') !== undefined) return;
-  const length = wholeNotes(reading, childNumber(note, 'duration'));
-  const isChord = childNamed(note, 'chord') !== undefined;
-  const start = isChord ? reading.lastStart : reading.at;
-  if (!isChord) {
-    reading.lastStart = reading.at;
-    moveTo(reading, addFractions(reading.at, length));
+  if (childNamed(note, 'grace') !== undefined) {
+    waitGrace(reading, note);
+    return;
   }
-  if (childNamed(note, 'rest') !== undefined || childNamed(note, 'cue') !== undefined) return;
+  const length = wholeNotes(reading, childNumber(note, 'duration'));
+  const isSilent = childNamed(note, 'rest') !== undefined || childNamed(note, 'cue') !== undefined;
+  if (childNamed(note, 'chord') === undefined) startNote(reading, length, isSilent);
+  if (isSilent) return;
   const sound = noteSound(reading, note);
   if (sound === undefined) return;
-  reading.music.notes.push({ start, length, ...sound, isTiedToNext: isTiedOn(note) });
+  const played = { start: reading.lastStart, length: subtractFractions(length, reading.graceTime) };
+  reading.music.notes.push({ ...played, ...sound, isTiedToNext: isTiedOn(note) });
 }

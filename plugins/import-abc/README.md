@@ -15,7 +15,7 @@ The file is read as UTF-8 text, without any library.
 - **Tunes** (`abc-text.ts`): each tune starts at an `X:` line and ends at an empty line. Lines
   before the first tune are the file's header, which every tune shares. A file of several tunes,
   a tune book, shows a Tune dropdown, each tune named by its first `T:` title. `%` starts a
-  comment, and `%%` lines (directives for other programs) are left out.
+  comment, and `%%` lines (directives for other programs) are left out, but for `%%MIDI`.
 - **Header** (`abc-header.ts`): `T:` title, `M:` meter (`C` is 4/4, `C|` 2/2, `2+3/8` adds its
   beats, `none` is free time), `L:` unit note length (without it, 1/16 for a meter under 3/4,
   else 1/8), `Q:` tempo (`1/4=120`, `3/8=40`, `"Allegro" 1/4=120`, or the old `120`, which counts
@@ -25,7 +25,7 @@ The file is read as UTF-8 text, without any library.
   and locrian, each with its own signature (D dorian has no sharps). `none` and `HP` have no
   signature; `Hp`, the bagpipes', has F♯ and C♯. Accidentals after the key, like `K:D =c`, change
   those letters; with `exp` they are the whole signature.
-- **Notes** (`abc-scan.ts`, `abc-voice.ts`): `^` sharp, `_` flat, `=` natural, `^^` and `__`
+- **Notes** (`abc-scan.ts` reads each line as the things in `abc-tokens.ts`; `abc-voice.ts`): `^` sharp, `_` flat, `=` natural, `^^` and `__`
   double; capitals are octave 4 (C is middle C), small letters octave 5, and each `'` goes up an
   octave and each `,` down. Lengths multiply the unit: `2`, `/2`, `3/2`, `/` (a half) and `//` (a
   quarter). Rests `z` and `x`; `Z4` and `X4` rest for 4 whole bars.
@@ -35,6 +35,12 @@ The file is read as UTF-8 text, without any library.
 - **Broken rhythm:** `A>B` plays A 3/2 long and B 1/2; `>>` 7/4 and 1/4; `>>>` 15/8 and 1/8; `<`
   the other way round.
 - **Chords** `[CEG]2` last as long as their first note, times the length after `]`.
+- **Grace notes** `{g}` (an appoggiatura) and `{/g}` (slashed, an acciaccatura) play before the
+  next note, in its time: they start where it would, and it starts after them and plays the rest,
+  so the bar keeps its length. How long they play is the `import-song` service's
+  `graceLengths`; ABC leaves grace lengths to the player, so the lengths written inside `{}` are
+  left out. They take the key and the bar's accidentals. Grace notes before a rest are left out,
+  and a `>` or `<` after the note changes them with it.
 - **Ties:** `-` after a note or chord ties it to the next note of its pitch. Inside a chord,
   `[C-E]` ties only C. Import Music joins each tie into one held note.
 - **Tuplets:** `(3abc` plays three in the time of two. `(p:q:r` plays the next r notes p in the
@@ -43,6 +49,14 @@ The file is read as UTF-8 text, without any library.
 - **Bar lines and repeats:** `|`, `||`, `|]`, `[|`, `|:`, `:|`, `::` (end and start), `::|` (play
   three times), and endings `[1`, `|2`, `:|2`, `[1,3` and `[1-3`. An ending lasts until a repeat
   sign or a double bar line. The `import-song` service's `playOrder` plays the bars in order.
+- **Jumps** (`abc-jumps.ts`): the decorations `!segno!` and `!coda!` mark their bar's start, and
+  `!D.C.!` (or `!dacapo!`), `!D.S.!`, `!D.C.alfine!`, `!D.C.alcoda!`, `!D.S.alfine!`,
+  `!D.S.alcoda!`, `!fine!` and `!dacoda!` (To Coda) act at their bar's end, anywhere in the bar,
+  also written the older way, like `+D.C.+`. A jump written after the last bar line is kept in a
+  bar of its own. A jump written in one voice is given to every voice, bar by bar, so all jump
+  together. `playOrder` plays them: after the jump, repeats play once, with their last ending.
+  ABC writes the coda sign at both places, so the first of two `!coda!` is where play goes on to
+  the second, unless the tune writes `!dacoda!`.
 - **Voices** (`abc-body.ts`): each `V:` voice is a part, named by its `name=` or `nm=`, switched to
   by a `V:` line or an inline `[V:1]`. Music before any `V:` is the header's first voice. `&`
   starts more music from the start of the bar, in the same part; Import Music gives it a voice of
@@ -53,22 +67,32 @@ The file is read as UTF-8 text, without any library.
 - **Drums:** a voice or key with `clef=perc` (or `perc`) is a drum part. Each note is a kit sound
   by its place on the staff, by the standard drum key the sheet music exporters write (F4 kick,
   C5 snare, G5 hi-hat …). ABC has no cross heads, so C5 is the snare, not the clap.
+- **Instruments** (`abc-midi.ts`): `%%MIDI program 40` (or `%%MIDI program 2 40`, its channel
+  first) gives a voice its General MIDI program, 0 to 127 as abc2midi counts, played as our nearest
+  instrument by the `import-song` service's `instrumentOf`. In the header, a `%%MIDI` line after a
+  `V:` field is that voice's, and one before any `V:` (or in the file's header) is every voice's;
+  in the music it is the voice being written's. A part plays one instrument, so a program after the
+  voice's first note is left out. A voice with no program plays the piano (program 0).
+- **Drum channel:** `%%MIDI channel 10` makes the voice a drum part, as General MIDI plays channel
+  10. There each pitch is a General MIDI drum key, as abc2midi plays it, played as our nearest kit
+  sound by `drumOf`: `^F,,` (key 42) is the hi-hat, `D,,` (38) the snare.
 
 ## Left out
 
-Grace notes `{…}` (they take no time in the written rhythm), decorations `!…!`, `+…+`, `.`, `~`
-and the letters H to W, annotations and chord names `"…"`, slurs, lyrics `w:` and `W:`, other
-fields, `P:` parts played in an order (the music plays as written), the multi-bar overlay `(&…&)`,
-`transpose=` and `octave=`, and instruments: every pitched part plays the piano.
+Decorations other than jumps (`!…!`, `+…+`, `.`, `~` and the letters H to W), annotations and
+chord names `"…"` (so jumps written as words, like `"D.C."`, are left out too), slurs, lyrics
+`w:` and `W:` (there are no lyric blocks), other fields and `%%` directives, `P:` parts played in
+an order (the music plays as written), the multi-bar overlay `(&…&)`, `transpose=` and `octave=`.
 
 ## Problems it says
 
-A file with no `X:` line holds no tune. Anything else it can't read, it reads past.
+A file with no `X:` line holds no tune. A tune whose repeats would play too long (more than
+20000 bars) is a broken file. Anything else it can't read, it reads past.
 
 ## Needs
 
-- `import-song`: the reader is added to its window; and its `playOrder`, `writtenPitch` and
-  `drumOnStaff`.
+- `import-song`: the reader is added to its window; and its `playOrder`, `writtenPitch`,
+  `drumOnStaff`, `drumOf`, `instrumentOf` and `graceLengths`.
 
 ## Services it gives
 

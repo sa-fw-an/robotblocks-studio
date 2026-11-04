@@ -26,6 +26,7 @@ function readMeasure(reading: PartReading, measure: Element | undefined): Measur
   reading.music = { notes: [], changes: [], length: NO_TIME };
   reading.at = NO_TIME;
   reading.lastStart = NO_TIME;
+  reading.graces = undefined;
   for (const child of measure?.children ?? []) {
     if (child.tagName === 'note') readNote(reading, child);
     else readMeasureMark(reading, child);
@@ -44,6 +45,8 @@ export function readPartMusic(part: ScorePart, tools: ReaderTools): PartMusic {
     transpose: undefined,
     at: NO_TIME,
     lastStart: NO_TIME,
+    graceTime: NO_TIME,
+    graces: undefined,
     music: { notes: [], changes: [], length: NO_TIME },
   };
   return { part, isDrums, measures: part.measures.map((measure) => readMeasure(reading, measure)) };

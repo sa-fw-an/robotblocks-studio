@@ -3,5 +3,6 @@
   "description": "Permite que Importar música lea archivos de partitura MusicXML (.musicxml, .xml y .mxl comprimido).",
   "notXml": "Ese archivo no es un archivo MusicXML: no es XML, o está dañado.",
   "notMusicXml": "Ese archivo XML no es una partitura MusicXML.",
-  "brokenMxl": "Ese archivo MusicXML comprimido (.mxl) está dañado, o no tiene ninguna partitura."
+  "brokenMxl": "Ese archivo MusicXML comprimido (.mxl) está dañado, o no tiene ninguna partitura.",
+  "tooLong": "Esa música sonaría demasiado tiempo: sus repeticiones o sus saltos D.C. y D.S. se repiten demasiadas veces. Puede que el archivo esté dañado."
 }

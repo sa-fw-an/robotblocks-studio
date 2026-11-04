@@ -1,32 +1,7 @@
 import { makeFraction, multiplyFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
-
-/** A note as ABC writes it: its capital letter, its octave (C4 is middle C), its written accidental
- * (sharps above 0, flats below, 0 a natural) if it has one, its length in unit notes, and its tie. */
-export type AbcNote = {
-  letter: string;
-  octave: number;
-  accidental?: number;
-  length: Fraction;
-  isTied: boolean;
-};
-
-/** One thing in a line of ABC music, in the order written. */
-export type AbcToken =
-  // A note, or a chord `[CEG]`, which lasts as long as its first note.
-  | { kind: 'sound'; notes: AbcNote[] }
-  | { kind: 'rest'; length: Fraction }
-  // `Z4` rests for 4 whole bars.
-  | { kind: 'barRest'; bars: number }
-  // `(p:q:r`: the next r notes play p (`actual`) in the time of q (`normal`); 0 when left out.
-  | { kind: 'tuplet'; actual: number; normal: number; noteCount: number }
-  // `>` dots the note before and halves the note after; `<` the other way round.
-  | { kind: 'broken'; before: Fraction; after: Fraction }
-  | { kind: 'bar'; endsRepeat: number; startsRepeat: boolean; endsSection: boolean }
-  | { kind: 'ending'; numbers: number[] }
-  | { kind: 'field'; name: string; value: string }
-  // `&` starts another voice from the start of the bar.
-  | { kind: 'overlay' };
+import { JUMP_DECORATIONS } from './abc-jumps';
+import type { AbcNote, AbcToken } from './abc-tokens';
 
 type Scanner = { text: string; at: number };
 
@@ -46,7 +21,8 @@ const ACCIDENTALS: [string, number][] = [
 const BAR_LINE = /(:*)(\[\||\|\]|\|+)(:*)|::+/y;
 const ENDING = /\[?(\d+(?:\s*[-,]\s*\d+)*)/y;
 const INLINE_FIELD = /\[([A-Za-z]):([^\]]*)\]/y;
-// Annotations "…", decorations !…! and +…+, and grace notes {…} are read past, up to their closing mark.
+// Inside a chord, annotations "…", decorations !…! and +…+, and grace notes {…} are read past, up to
+// their closing mark. Outside one, only annotations are; the others are read.
 const SKIPPED_BETWEEN: Record<string, string> = { '"': '"', '!': '!', '+': '+', '{': '}' };
 const LONGEST_BROKEN = 3;
 
@@ -252,7 +228,36 @@ function readMarks(scanner: Scanner, written: string): AbcToken[] | undefined {
   return [{ kind: 'overlay' }];
 }
 
+// A decoration `!D.C.!` (or `+D.C.+`, the older way) is a jump when it names one; others are read past.
+function readDecoration(scanner: Scanner, mark: string): AbcToken[] {
+  const end = scanner.text.indexOf(mark, scanner.at + 1);
+  const jump =
+    end === -1 ? undefined : JUMP_DECORATIONS.get(scanner.text.slice(scanner.at + 1, end));
+  skipPast(scanner, mark);
+  return jump === undefined ? [] : [{ kind: 'jump', jump }];
+}
+
+// The notes between `{` and `}`; the lengths written there are left out, as ABC leaves them to the player.
+function readGrace(scanner: Scanner): AbcToken[] {
+  const end = scanner.text.indexOf('}', scanner.at + 1);
+  const inside: Scanner = {
+    text: end === -1 ? '' : scanner.text.slice(scanner.at + 1, end),
+    at: 0,
+  };
+  skipPast(scanner, '}');
+  const notes: AbcNote[] = [];
+  while (inside.at < inside.text.length) {
+    const note = readNote(inside);
+    if (note === undefined) inside.at += 1;
+    else notes.push(note);
+  }
+  const isSlashed = inside.text.startsWith('/');
+  return notes.length === 0 ? [] : [{ kind: 'grace', isSlashed, notes }];
+}
+
 function readTokens(scanner: Scanner, written: string): AbcToken[] {
+  if (written === '!' || written === '+') return readDecoration(scanner, written);
+  if (written === '{') return readGrace(scanner);
   const closing = SKIPPED_BETWEEN[written];
   if (closing !== undefined) {
     skipPast(scanner, closing);

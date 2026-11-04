@@ -6,7 +6,12 @@ import {
   subtractFractions,
 } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
-import type { ImportedNote, ImportSongService, SongChange } from '../import-song/services';
+import type {
+  ImportedNote,
+  ImportSongService,
+  SongChange,
+  WrittenPitch,
+} from '../import-song/services';
 import { readKey, readTranspose } from './concert-pitch';
 import type { Transpose } from './concert-pitch';
 import type { PartInfo } from './score-parts';
@@ -15,8 +20,18 @@ import { childNamed, childNumber, childrenNamed, childText } from './xml-element
 /** What the MusicXML reader uses of the `import-song` service. */
 export type ReaderTools = Pick<
   ImportSongService,
-  'writtenPitch' | 'drumOnStaff' | 'drumOf' | 'instrumentOf' | 'playOrder'
+  'writtenPitch' | 'drumOnStaff' | 'drumOf' | 'instrumentOf' | 'playOrder' | 'graceLengths'
 >;
+
+/** What a note sounds: a pitch, or in a drum part a drum and its MIDI key. */
+export type NoteSound = WrittenPitch | { key: number; drum: string };
+
+/** Grace notes waiting for the note they lead to: slashed or not, and each one's sounds (a grace
+ * chord has several) and written length. */
+type WaitingGraces = {
+  isSlashed: boolean;
+  graces: { sounds: NoteSound[]; written: Fraction | undefined }[];
+};
 
 /** One measure of a part: its notes and changes, timed from the measure's start, and how far its music reaches. */
 export type MeasureMusic = { notes: ImportedNote[]; changes: SongChange[]; length: Fraction };
@@ -30,8 +45,11 @@ export type PartReading = {
   divisions: number;
   transpose: Transpose | undefined;
   at: Fraction;
-  // Where the last note started, so a `<chord/>` note starts with it.
+  // Where the last note started, after its grace notes, so a `<chord/>` note starts with it.
   lastStart: Fraction;
+  // How much of the last note its grace notes took, so a `<chord/>` note gives the same.
+  graceTime: Fraction;
+  graces: WaitingGraces | undefined;
   music: MeasureMusic;
 };
 
@@ -115,9 +133,11 @@ function readTempo(reading: PartReading, element: Element): void {
   reading.music.changes.push({ at: reading.at, kind: 'tempo', quartersPerMinute: tempo });
 }
 
-/** Reads what a measure's attributes, directions, backups and forwards say: all but its notes. */
+/** Reads what a measure's attributes, directions, backups and forwards say: all but its notes. Grace
+ * notes before a backup or forward lead to no note, so they are left out. */
 export function readMeasureMark(reading: PartReading, child: Element): void {
   const duration = wholeNotes(reading, childNumber(child, 'duration'));
+  if (child.tagName === 'backup' || child.tagName === 'forward') reading.graces = undefined;
   if (child.tagName === 'backup') {
     const back = subtractFractions(reading.at, duration);
     moveTo(reading, back.top < 0 ? NO_TIME : back);

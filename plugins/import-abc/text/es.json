@@ -1,5 +1,6 @@
 {
   "title": "Archivos ABC",
   "description": "Permite que Importar música lea archivos de partitura ABC (.abc), cada melodía de un cancionero por separado.",
-  "noTune": "Ese archivo no tiene ninguna melodía ABC. Cada melodía empieza con una línea como X:1."
+  "noTune": "Ese archivo no tiene ninguna melodía ABC. Cada melodía empieza con una línea como X:1.",
+  "tooLong": "Esa música sonaría demasiado tiempo: sus repeticiones o sus saltos D.C. y D.S. se repiten demasiadas veces. Puede que el archivo esté dañado."
 }

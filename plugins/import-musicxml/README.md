@@ -26,6 +26,12 @@ None. Import Music's tool block is `import-song`'s.
   it. `<backup>` goes back and `<forward>` goes on, so several voices of a part, or the two staves
   of a piano, are read into one part; Import Music gives each voice its own stack where needed.
   Rests take time; a cue note takes time but plays nothing.
+- **Grace notes** (`<grace/>`) play before the next note, in its time: they start where it would,
+  and it starts after them and plays the rest, so the measure keeps its length. `slash="yes"` is an
+  acciaccatura, else an appoggiatura, which plays its written `<type>` (and dots). How long they
+  play is the `import-song` service's `graceLengths`. A `<chord/>` grace note sounds with the one
+  before it. Grace notes before a rest, a backup or a forward are left out, and so are
+  `steal-time` and `make-time`.
 - **Pitches** keep their spelling, from `step`, `alter` and `octave`. A quarter-tone `alter` plays
   the nearest key, spelled by the key.
 - **Ties:** `<tie type="start"/>` on a note ties it to the next note of its pitch, so one pitch of
@@ -44,7 +50,15 @@ None. Import Music's tool block is `import-song`'s.
   empty measure keeps in time with the others.
 - **Repeats** (`bar-repeats.ts`): forward and backward `<repeat>` bar lines (with `times`), and
   endings (`<ending number="1, 2">`, from start to stop or discontinue), from the first part. The
-  `import-song` service's `playOrder` plays the measures in order.
+  `import-song` service's `playOrder` plays the measures in order. A backward repeat with
+  `after-jump="yes"` is repeated after a D.C. or D.S. jump too; others play once after it.
+- **Jumps** (`measure-jumps.ts`): a `<sound>`, in a `<direction>` or on its own in the measure,
+  says how play jumps, as the standard defines: `segno` and `coda` mark the measure's start, and
+  `dacapo="yes"`, `dalsegno`, `tocoda` and `fine` act at the measure's end, wherever they sit in
+  it. A direction with no such `<sound>` is read by its signs (`<segno/>`, `<coda/>`) and words
+  (D.C. or Da Capo, D.S. or Dal Segno, Fine, To Coda); a `<barline>`'s segno and coda signs count
+  too. A jump written in any part is given to every part. D.S. goes back to the nearest segno
+  before it, whatever its name. `playOrder` plays them.
 - **Drums:** a part on MIDI channel 10, with a percussion clef, or with `<unpitched>` notes is a
   drum part. A note's `<instrument>`, or the part's one instrument, names its General MIDI drum key
   (`midi-unpitched`), played as our nearest kit sound by `drumOf`. Without one, the drum is read
@@ -54,17 +68,18 @@ None. Import Music's tool block is `import-song`'s.
 
 ## Left out
 
-Grace notes (they take no time in the written rhythm), dynamics, articulations and other marks,
-lyrics, da capo, dal segno, coda and fine jumps, and later program changes.
+Dynamics, articulations and other marks, lyrics (there are no lyric blocks), `time-only` (a sound
+for some passes only, read as for every pass), and later program changes.
 
 ## Problems it says
 
-Not XML (or broken XML), XML that is not MusicXML, and a broken `.mxl` or one that holds no score.
+Not XML (or broken XML), XML that is not MusicXML, a broken `.mxl` or one that holds no score,
+and a score whose repeats would play too long (more than 20000 measures).
 
 ## Needs
 
 - `import-song`: the reader is added to its window; and its `playOrder`, `writtenPitch`,
-  `instrumentOf`, `drumOf` and `drumOnStaff`.
+  `instrumentOf`, `drumOf`, `drumOnStaff` and `graceLengths`.
 
 ## Services it gives
 

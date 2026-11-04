@@ -55,7 +55,11 @@ export type SongReader = {
   announce(key: string): void;
 };
 
-/** Where a bar (a measure) sits in a file's repeats, so a reader can play its bars in order. */
+/** A sign or words that make play jump: a segno or coda marks where its bar starts; the others,
+ * D.C. (da capo), D.S. (dal segno), Fine and To Coda, act at their bar's end. */
+export type JumpMark = 'segno' | 'coda' | 'toCoda' | 'fine' | 'daCapo' | 'dalSegno';
+
+/** Where a bar (a measure) sits in a file's repeats and jumps, so a reader can play its bars in order. */
 export type BarRepeat = {
   // A forward repeat sign at the bar's start.
   startsRepeat: boolean;
@@ -63,7 +67,14 @@ export type BarRepeat = {
   endsRepeat: number;
   // The numbers of the ending (volta) the bar is in, like [1] or [1, 2]; empty for a bar in no ending.
   endings: number[];
+  // The repeat that ends at the bar's end is played again after a D.C. or D.S. jump, when the file says so.
+  isRepeatedAfterJump: boolean;
+  jumps: JumpMark[];
 };
+
+/** The grace notes before one main note: slashed (an acciaccatura) or not (an appoggiatura), and
+ * each one's written length in whole notes, when the file gives it. */
+export type GraceGroup = { isSlashed: boolean; written: (Fraction | undefined)[] };
 
 /** A written pitch's MIDI key and, when a pitch slot can spell it, its spelling. */
 export type WrittenPitch = { key: number; pitch?: SongPitch };
@@ -80,8 +91,11 @@ export type ImportSongService = {
   drumOf(key: number): string;
   /** The kit sound at a place on a drum staff with a head (`normal`, `x`, `diamond`, `triangle`), by the standard drum key. */
   drumOnStaff(step: string, octave: number, head: string): string;
-  /** The bars' indexes in played order: each repeat played again, each ending only on its own pass. */
-  playOrder(bars: readonly BarRepeat[]): number[];
+  /** The bars' indexes in played order: each repeat played again, each ending only on its own pass,
+   * then D.C. and D.S. jumps. Undefined when the bars would play too long, for a broken file. */
+  playOrder(bars: readonly BarRepeat[]): number[] | undefined;
+  /** How long each grace note of a group plays, from the start of the main note, which plays the rest. */
+  graceLengths(mainLength: Fraction, group: GraceGroup): Fraction[];
   /** A pitch written as a letter, sharps (above 0) or flats (below 0) and octave, like F♯4, as a key and spelling. */
   writtenPitch(letter: string, alter: number, octave: number): WrittenPitch | undefined;
 };
