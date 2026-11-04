@@ -102,9 +102,8 @@ a stack's pickup and for edits.
   (every staff of a thread leaves the pitch staff's room). A grand staff writes its key on both
   staves, one above the other. A **pickup** (the stack's `music.pickup`, read through the score's
   `pickupOf` as the thread starts) is a short bar 0 with no number; its notes read out "pickup".
-- **Playhead:** a thin line at the run time sounding now, from the audio clock, moved on every
-  screen frame while the program runs. The view follows it until you scroll sideways; **Follow**
-  brings it back.
+- **Playhead:** a thin line at the run time sounding now, from the audio clock, moved on every screen frame while the program runs. The view follows it until you scroll sideways; **Follow** brings it back.
+- **Zoom:** − and + in the toolbar (a short glide, none with less motion), Ctrl or Cmd with the wheel, or a pinch zoom the staves and piano roll round the pointer or the view's middle, from 50% to 300%; the percentage button puts it back to 100%. The zoom lasts while the window is open and is never saved. A drag on a zoomed score counts in the score's own pixels.
 
 The parts, each in its own file:
 

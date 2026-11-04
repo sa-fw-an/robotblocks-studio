@@ -14,6 +14,7 @@ import { useScoreInput } from './use-score-input';
 type ScoreAreaProps = {
   api: PluginApi;
   playhead: Playhead;
+  zoom: number;
   isPianoRoll: boolean;
   liveScore: ReturnType<typeof useLiveScore>;
   say: (words: string) => void;
@@ -31,13 +32,20 @@ function PlayheadLine({ playhead }: { playhead: Playhead }) {
   );
 }
 
+// The number box shows over its move only while it is open.
+function OpenNumberBox(props: { api: PluginApi; numberBox: ReturnType<typeof useNumberBox> }) {
+  const { box, write, close } = props.numberBox;
+  if (box === null) return null;
+  return <NumberBox api={props.api} box={box} write={write} close={close} />;
+}
+
 /** The score itself: every thread's staves and the playhead. It scrolls both ways; time flows left to right in every language, as sheet music is written. */
 export function ScoreArea(props: ScoreAreaProps) {
-  const { api, playhead, isPianoRoll, liveScore, say, onPick } = props;
+  const { api, playhead, zoom, isPianoRoll, liveScore, say, onPick } = props;
   const { score, changes } = liveScore;
   const contentRef = useRef<HTMLDivElement>(null);
-  const numberBox = useNumberBox(api, contentRef, say);
-  const parts = { scrollRef: playhead.scrollRef, say, openNumbers: numberBox.open, onPick };
+  const numberBox = useNumberBox(api, contentRef, say, zoom);
+  const parts = { scrollRef: playhead.scrollRef, say, openNumbers: numberBox.open, onPick, zoom };
   const input = useScoreInput(api, parts);
   useChangedMarks(playhead.scrollRef, score.changedBlocks);
   const width = timelineWidth(score);
@@ -51,7 +59,11 @@ export function ScoreArea(props: ScoreAreaProps) {
       onScroll={playhead.onScroll}
       {...input}
     >
-      <div ref={contentRef} className="live-score-content" style={{ width: NAME_WIDTH + width }}>
+      <div
+        ref={contentRef}
+        className="live-score-content"
+        style={{ width: NAME_WIDTH + width, zoom }}
+      >
         <ScoreRows
           api={api}
           score={score}
@@ -60,14 +72,7 @@ export function ScoreArea(props: ScoreAreaProps) {
           isPianoRoll={isPianoRoll}
         />
         <PlayheadLine playhead={playhead} />
-        {numberBox.box !== null && (
-          <NumberBox
-            api={api}
-            box={numberBox.box}
-            write={numberBox.write}
-            close={numberBox.close}
-          />
-        )}
+        <OpenNumberBox api={api} numberBox={numberBox} />
       </div>
     </div>
   );

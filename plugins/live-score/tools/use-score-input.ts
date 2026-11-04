@@ -27,11 +27,11 @@ function clickScore(
   api: PluginApi,
   keeper: ScoreKeeper,
   event: MouseEvent,
-  say: (words: string) => void,
+  parts: ScoreInputParts,
 ): Element | null {
-  const spot = rollSpotAt(event.target, event.clientX, event.clientY);
+  const spot = rollSpotAt(event.target, event, parts.zoom);
   if (spot !== undefined) {
-    say(addNote(api, keeper, spot));
+    parts.say(addNote(api, keeper, spot));
     return null;
   }
   showNoteBlock(api, event.target);
@@ -52,12 +52,8 @@ function pickedNoteOf(note: Element | null): PickedNote | null {
 }
 
 // Changing notes by keys or by dragging; starting to change a note whose block played more than once says so (11 §6.4).
-function useNoteChanges(
-  api: PluginApi,
-  keeper: ScoreKeeper,
-  say: (words: string) => void,
-  onPick: (picked: PickedNote | null) => void,
-) {
+function useNoteChanges(api: PluginApi, keeper: ScoreKeeper, parts: ScoreInputParts) {
+  const { say, onPick } = parts;
   const sayIfRepeated = (note: Element) => sayAny(say, repeatWords(api, keeper, note));
   const editKeys = useEditKeys(
     (note, key) => sayAny(say, keyEdit(api, keeper, note, key)),
@@ -69,24 +65,26 @@ function useNoteChanges(
   const { isClickAfterDrag, ...dragPointer } = useNoteDrag(
     (drop) => sayAny(say, dropEdit(api, keeper, drop)),
     sayIfRepeated,
+    parts.zoom,
   );
   return { editKeys, isClickAfterDrag, dragPointer };
 }
 
-/** What the score does with input: where it scrolls, how it says what an edit did, how a move's numbers open, and who hears a note being picked. */
+/** What the score does with input: where it scrolls, how it says what an edit did, how a move's numbers open, who hears a note being picked, and how big the score is drawn. */
 type ScoreInputParts = {
   scrollRef: RefObject<HTMLDivElement | null>;
   say: (words: string) => void;
   openNumbers: (note: Element | null) => void;
   onPick: (picked: PickedNote | null) => void;
+  zoom: number;
 };
 
 /** Everything the pointer and the keys do on the score, as the score's event handlers (11 §6.4). A click or tap on a note shows its block and picks it; a double-click or F2 opens a move's numbers. */
 export function useScoreInput(api: PluginApi, parts: ScoreInputParts) {
-  const { scrollRef, say, openNumbers } = parts;
+  const { scrollRef, openNumbers } = parts;
   const keeper = findScoreKeeper(api);
   const noteKeys = useNoteKeys(scrollRef);
-  const changes = useNoteChanges(api, keeper, say, parts.onPick);
+  const changes = useNoteChanges(api, keeper, parts);
   const { editKeys, isClickAfterDrag, dragPointer } = changes;
   const playback = useScorePlayback(api);
   return {
@@ -96,7 +94,7 @@ export function useScoreInput(api: PluginApi, parts: ScoreInputParts) {
     },
     onClick(event: MouseEvent) {
       if (isClickAfterDrag() || playback.playBarAt(event.target)) return;
-      const note = clickScore(api, keeper, event, say);
+      const note = clickScore(api, keeper, event, parts);
       if (note !== null) editKeys.pick(note);
     },
     onDoubleClick(event: MouseEvent) {

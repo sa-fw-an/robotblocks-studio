@@ -108,20 +108,21 @@ export function repeatWords(
   return api.text.find('edit.changesAll').replace('{count}', String(count));
 }
 
-/** The empty spot of a piano roll under the pointer: its thread, the key of its row and its run time; undefined off a roll or on a note. */
+/** The empty spot of a piano roll under the pointer: its thread, the key of its row and its run time; undefined off a roll or on a note. `zoom` is how big the score is drawn. */
 export function rollSpotAt(
   target: EventTarget,
-  clientX: number,
-  clientY: number,
+  pointer: { clientX: number; clientY: number },
+  zoom: number,
 ): RollSpot | undefined {
   if (!(target instanceof Element) || target.closest(NOTE) !== null) return undefined;
   const roll = target.closest('[data-roll-thread]');
   if (roll === null) return undefined;
+  // The page measures in zoomed pixels; rows and run times are in the score's own.
   const box = roll.getBoundingClientRect();
-  const row = Math.floor((clientY - box.top) / ROW_PIXELS);
+  const row = Math.floor((pointer.clientY - box.top) / zoom / ROW_PIXELS);
   return {
     thread: Number(roll.getAttribute('data-roll-thread')),
     key: Number(roll.getAttribute('data-roll-top')) - row,
-    time: timeAt(clientX - box.left),
+    time: timeAt((pointer.clientX - box.left) / zoom),
   };
 }

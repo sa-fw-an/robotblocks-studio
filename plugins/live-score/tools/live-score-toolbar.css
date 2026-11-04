@@ -54,3 +54,27 @@
 .live-score button.live-score-count {
   min-width: var(--rbs-touch);
 }
+
+/* Zoom: −, the percentage (which puts it back to 100%) and +, framed like the switch. */
+.live-score .live-score-zoom {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+}
+
+.live-score button.live-score-zoom-reset {
+  min-width: 4rem;
+  border: none;
+  background: transparent;
+  color: var(--ui-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  .live-score button.live-score-zoom-reset:hover {
+    background: var(--rbs-surface-hover);
+    color: var(--ui-text);
+  }
+}
