@@ -26,7 +26,7 @@ export function isPaletteKey(key: string): boolean {
   return key.startsWith('palette:');
 }
 
-// Like `block:rhythm/music.rest` or `template:rhythm/music.note`.
+// Like `block:flow/logic.switch` or `template:flow/logic.switch`.
 function entryKey(palette: PaletteLook, entry: PaletteEntry): string {
   return `${entry.kind}:${palette.fullName}/${entry.fullName}`;
 }

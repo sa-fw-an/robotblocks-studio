@@ -44,7 +44,7 @@ function pluginOf(fullName: string): string {
   return fullName.split('.')[0] ?? fullName;
 }
 
-// A plugin's slot type, like `music.pitch`, has a dot; a base slot type has none (04 §5.2).
+// A plugin's slot type, like `stage.color`, has a dot; a base slot type has none (04 §5.2).
 function pickerPluginOf(openSlot: OpenSlot): string {
   const slotType = openSlot.definition.type;
   return slotType.includes('.') ? pluginOf(slotType) : pluginOf(openSlot.blockName);
