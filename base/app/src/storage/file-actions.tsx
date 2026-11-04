@@ -17,10 +17,12 @@ import { SameProjectDialog } from './same-project-question';
 import { fileProblemText, useSameProjectChoice } from './use-my-projects';
 import type { PendingChoice } from './use-my-projects';
 
-/** Saving and opening files from anywhere in the window, like Ctrl/Cmd+S and Ctrl/Cmd+O (09 §7.1). */
+/** Saving and opening files from anywhere in the window, like Ctrl/Cmd+S, Ctrl/Cmd+O and a dropped file (09 §7.1). */
 export type FileActions = {
   save: (way: SaveWay) => void;
   open: () => void;
+  /** Opens a file the user already has in hand, like one dropped on the window. */
+  openFile: (file: File) => void;
   /** The questions these actions ask. Draw it somewhere in the window. */
   dialogs: ReactNode;
 };
@@ -101,6 +103,9 @@ export function useFileActions(parts: FileActionsParts): FileActions {
       saveProjectFile(storage, words, way).catch(fileProblems.showSaveProblem);
     },
     open: () => void open(),
+    openFile: (file) => {
+      openPicked({ file, handle: undefined });
+    },
     dialogs,
   };
 }

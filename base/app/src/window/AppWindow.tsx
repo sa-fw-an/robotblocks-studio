@@ -15,6 +15,7 @@ import { HelpButton } from './HelpButton';
 import type { InstallOffer } from './install-offer';
 import type { BaseSettingValues } from './base-settings';
 import { useDrawingFrames } from './due-visuals';
+import { useFileDrop } from './use-file-drop';
 import type { ExampleProject } from './ExamplesList';
 import type { DrawingEngine } from './due-visuals';
 import { useLayoutSize } from './layout-size';
@@ -129,8 +130,8 @@ function useBaseSettings(props: AppWindowProps): BaseSettingValues {
   return settings;
 }
 
-// The window's settings, page-wide keys and drawing frames, which every layout has.
-// The keys save and open files, so the questions that opening asks are drawn here too.
+// The window's settings, page-wide keys, file drops and drawing frames, which every layout has.
+// The keys and drops open files, so the questions that opening asks are drawn here too.
 function useWindowSetup(rootRef: RefObject<HTMLDivElement | null>, props: AppWindowProps) {
   const settings = useBaseSettings(props);
   const files = useFileActions({
@@ -139,8 +140,9 @@ function useWindowSetup(rootRef: RefObject<HTMLDivElement | null>, props: AppWin
     registry: props.kernel.registry,
   });
   useWindowKeys(rootRef, { ...props, files });
+  const fileDrop = useFileDrop(files.openFile);
   useDrawingFrames(props.engine);
-  return { settings, fileDialogs: files.dialogs };
+  return { settings, fileDialogs: files.dialogs, fileDrop };
 }
 
 // The Stage tab shows only when a plugin fills the stage space (09 §3.2).
@@ -207,7 +209,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
   const rootRef = useRef<HTMLDivElement>(null);
   const isPhone = useLayoutSize() === 'phone';
   const phone = usePhoneView(props.isDragging);
-  const { settings, fileDialogs } = useWindowSetup(rootRef, props);
+  const { settings, fileDialogs, fileDrop } = useWindowSetup(rootRef, props);
   const parts: PieceParts = { kernel, findText };
   const hasStage = listPieces(kernel.registry, 'stage').length > 0;
   const statusBar = drawStatusBar(props, parts, phone.choose);
@@ -223,7 +225,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
   );
 
   return (
-    <div ref={rootRef} className="rbs-window" {...phoneAttributes(isPhone, phone)}>
+    <div ref={rootRef} className="rbs-window" {...phoneAttributes(isPhone, phone)} {...fileDrop}>
       <SkipLinks findText={findText} hasStage={hasStage} />
       {props.notices}
       {drawToolbar(props, parts, {
