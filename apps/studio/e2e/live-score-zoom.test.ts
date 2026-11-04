@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { middleOf } from './app-page';
-import { playIntoLiveScore } from './live-score-page';
+import { playIntoLiveScore, zoomInThrough } from './live-score-page';
 
 test('Zoom in draws the clef bigger, and the percentage button puts it back', async ({ page }) => {
   const tool = await playIntoLiveScore(page);
@@ -22,10 +22,7 @@ test('Ctrl with the wheel zooms round the pointer, keeping the note under it in 
 }) => {
   const tool = await playIntoLiveScore(page);
   // Bigger than its window first, so the score has room to scroll while it zooms.
-  for (const percent of ['125%', '156%', '195%']) {
-    await tool.getByRole('button', { name: 'Zoom in' }).click();
-    await expect(tool.getByRole('button', { name: /back to normal size/ })).toHaveText(percent);
-  }
+  await zoomInThrough(tool, ['125%', '156%', '195%']);
   const head = tool.locator('[data-staff="pitch"] ellipse.live-score-head').first();
   const before = await middleOf(head);
 

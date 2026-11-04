@@ -14,8 +14,9 @@ export type Zoom = {
   reset: () => void;
 };
 
-// Where the view was before a zoom, so the same point can be put back under the centre.
-type Anchor = { left: number; top: number; centre: ZoomCentre; from: number };
+// Where the view was before a zoom, so the same point can be put back under the centre, and
+// whether that centre is a pointer or fingers, not the view's middle.
+type Anchor = { left: number; top: number; centre: ZoomCentre; from: number; isAtPointer: boolean };
 
 // A press of + or − glides to its zoom in this long; with less motion asked for, it jumps.
 const GLIDE_MILLISECONDS = 150;
@@ -67,9 +68,11 @@ function useScrollBack(
     scroller.scrollLeft = scrollAfterZoom(current.left, current.centre.x, current.from, level);
     const top = scrollAfterZoom(current.top, current.centre.y, current.from, level);
     scroller.scrollTop = top;
-    // A frame kept one whole staff tall may not scroll that far, so the window scrolls the rest (use-first-row-floor.ts).
+    // A frame kept one staff tall may not scroll that far (use-first-row-floor.ts), so the window
+    // scrolls the rest, keeping the point under a pointer; + and − leave the toolbar in view.
     const windowBody = scroller.closest('.rbs-tool-body');
-    if (windowBody !== null) windowBody.scrollTop += top - scroller.scrollTop;
+    if (current.isAtPointer && windowBody !== null)
+      windowBody.scrollTop += top - scroller.scrollTop;
   }, [scrollRef, anchor, level]);
 }
 
@@ -79,12 +82,13 @@ export function useZoom(scrollRef: RefObject<HTMLDivElement | null>): Zoom {
   const levelRef = useRef(1);
   const anchor = useRef<Anchor | null>(null);
   const frame = useRef(0);
-  const zoomTo = (to: number, centre = middleOf(scrollRef.current)) => {
+  const zoomTo = (to: number, pointer?: ZoomCentre) => {
     const scroller = scrollRef.current;
     if (scroller === null) return;
     // Zooms faster than the screen draws keep the view from before the first of them.
     const before = { left: scroller.scrollLeft, top: scroller.scrollTop, from: levelRef.current };
-    anchor.current = { ...(anchor.current ?? before), centre };
+    const centre = pointer ?? middleOf(scroller);
+    anchor.current = { ...(anchor.current ?? before), centre, isAtPointer: pointer !== undefined };
     levelRef.current = to;
     setLevel(to);
   };
