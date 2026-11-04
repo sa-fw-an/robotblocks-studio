@@ -84,24 +84,30 @@ test('Ctrl+O over a project with blocks asks "Replace or merge?" first, like My 
   });
 });
 
-test('Ctrl+O with a file that is not a project says why, and keeps the project open', async () => {
+test('Ctrl+O with a file that is not a project says why in an error notification, and keeps the project open', async () => {
   const { program } = await showStoredProject('Song');
   pickFileWhenAsked(new File([new Uint8Array([0xff, 0xfe])], 'photo.rbs'));
 
   fireEvent.keyDown(document.body, { key: 'o', ctrlKey: true });
 
-  const problem = await screen.findByRole('alertdialog', { name: "Couldn't open the file" });
-  expect(problem.textContent).toContain("This isn't a RobotBlocks project.");
+  const words = "Couldn't open the file. This isn't a RobotBlocks project.";
+  const notification = (await screen.findByText(words)).closest('.rbs-notification');
+  expect(notification?.getAttribute('data-kind')).toBe('error');
+  expect(screen.queryByRole('alertdialog')).toBeNull();
   expect(program.read().title).toBe('Song');
 });
 
-test('a save that fails says so, and the project stays', async () => {
+test('a save that fails says so in an error notification, and the project stays', async () => {
   const { projectStorage } = await showStoredProject('Song');
   vi.spyOn(projectStorage, 'saveToFile').mockRejectedValue(new Error('The disk is full'));
 
   fireEvent.keyDown(document.body, { key: 's', ctrlKey: true });
 
-  expect(await screen.findByRole('alertdialog', { name: "Couldn't save the file" })).toBeTruthy();
+  const words =
+    "Couldn't save the file. Your project is still here. Try again, or save it somewhere else.";
+  const notification = (await screen.findByText(words)).closest('.rbs-notification');
+  expect(notification?.getAttribute('data-kind')).toBe('error');
+  expect(screen.queryByRole('alertdialog')).toBeNull();
 });
 
 test('Ctrl+S while typing in a text field is left to the text field', async () => {

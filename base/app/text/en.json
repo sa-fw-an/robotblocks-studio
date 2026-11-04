@@ -392,11 +392,11 @@
     "sameProject": "This project is already in My Projects:",
     "replace": "Replace it",
     "keepBoth": "Keep both",
-    "ok": "OK",
     "fileType": "RobotBlocks project",
     "openFailed": "Couldn't open the file",
     "saveFailed": "Couldn't save the file",
     "saveFailedWords": "Your project is still here. Try again, or save it somewhere else.",
+    "fileProblem": "{title}. {problem}",
     "openChoice": {
       "title": "Replace or merge?",
       "words": "Replace opens {title} in place of this project. Merge adds its blocks to this project; this project's settings stay.",
