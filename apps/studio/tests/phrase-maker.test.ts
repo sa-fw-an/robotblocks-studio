@@ -2,6 +2,7 @@ import { runHeadless } from '@rbs/engine';
 import { isPlainObject, makeFraction } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { splitColumn } from '../../../plugins/phrase-maker/grid';
 import type { Grid } from '../../../plugins/phrase-maker/grid';
 import { makeSaveStep, placeBeside } from '../../../plugins/phrase-maker/write-blocks';
 import { openProject, printedLines, startTestBase } from './test-base';
@@ -99,6 +100,19 @@ test('a saved phrase with lyrics and a drawing row runs: it prints the words and
 
   expect(result.errors).toEqual([]);
   expect(printedLines(result.messages)).toEqual(['twin', 'kle']);
+});
+
+test('a 1/4 note split into 5 saves five notes that play in the time of that one 1/4 note', async () => {
+  const base = await startWithPhraseMaker();
+  const split = splitColumn(MELODY, 0, 5);
+
+  savePhrase(base, split);
+  const result = await runHeadless(base.runParts, { seed: 1 });
+
+  const notes = result.messages.filter((message) => message.name === 'music.notePlayed');
+  const played = notes.map((message) => message.data).filter(isPlainObject);
+  expect(played.slice(0, 5).map((note) => note.noteValue)).toEqual(Array(5).fill('1/20'));
+  expect(played[5]?.wholeNotesPlayed).toBe('1/4');
 });
 
 test('"Every tool that writes blocks undoes in one step": one undo takes the whole phrase back, one redo brings it again', async () => {
