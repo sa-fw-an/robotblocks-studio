@@ -19,6 +19,8 @@ const TOOLS: ReaderTools = {
     return { key, pitch: { name: letter + signs, octave } };
   },
   drumOnStaff: (step, octave) => `drum on ${step}${String(octave)}`,
+  drumOf: (key) => `drum key ${String(key)}`,
+  instrumentOf: (program) => `program ${String(program)}`,
   playOrder: (bars) => {
     handedBars.push([...bars]);
     return bars.map((_bar, index) => index);

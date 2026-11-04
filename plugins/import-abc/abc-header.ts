@@ -5,6 +5,8 @@ import { defaultUnit, readMeter, readNoteLength, readTempo, readVoiceField } fro
 import type { Meter, VoiceField } from './abc-fields';
 import { readKeyField } from './abc-key';
 import type { Signature } from './abc-key';
+import { isMidiLine, readMidiLine } from './abc-midi';
+import type { VoiceMidi } from './abc-midi';
 
 /** What a tune's header sets for all its voices, and the voices it names. */
 export type TuneHeader = {
@@ -14,6 +16,9 @@ export type TuneHeader = {
   unit: Fraction;
   isDrums: boolean;
   voices: VoiceField[];
+  // How MIDI plays every voice, and each voice the header's `%%MIDI` lines name, by voice id.
+  midi: VoiceMidi;
+  voiceMidi: Map<string, VoiceMidi>;
   // The tempo, key and meter the tune starts with, at time 0.
   changes: SongChange[];
 };
@@ -26,13 +31,28 @@ type HeaderFields = {
   tempo?: string;
   key?: string;
   voices: VoiceField[];
+  midi: VoiceMidi;
+  voiceMidi: Map<string, VoiceMidi>;
 };
 
 const NO_SIGNATURE: Signature = { key: undefined, alters: {} };
 
+// A `%%MIDI` line after a `V:` field in the header is that voice's; before any, every voice's.
+function readHeaderMidi(fields: HeaderFields, line: string): void {
+  const voice = fields.voices.at(-1);
+  if (voice === undefined) {
+    fields.midi = readMidiLine(fields.midi, line);
+    return;
+  }
+  const before = fields.voiceMidi.get(voice.id) ?? fields.midi;
+  fields.voiceMidi.set(voice.id, readMidiLine(before, line));
+}
+
 function readFields(lines: readonly string[]): HeaderFields {
-  const fields: HeaderFields = { voices: [] };
+  const midi = { program: undefined, isDrumChannel: false };
+  const fields: HeaderFields = { voices: [], midi, voiceMidi: new Map() };
   for (const line of lines) {
+    if (isMidiLine(line)) readHeaderMidi(fields, line);
     const value = line.slice(2).trim();
     const name = line[0];
     if (name === 'T') fields.title ??= value;
@@ -77,6 +97,8 @@ export function readHeader(lines: readonly string[]): TuneHeader {
     unit,
     isDrums: key.isDrums ?? false,
     voices: fields.voices,
+    midi: fields.midi,
+    voiceMidi: fields.voiceMidi,
   };
   const tempo = fields.tempo === undefined ? undefined : readTempo(fields.tempo, unit);
   return { ...header, changes: startChanges(header, tempo) };

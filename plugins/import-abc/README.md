@@ -15,7 +15,7 @@ The file is read as UTF-8 text, without any library.
 - **Tunes** (`abc-text.ts`): each tune starts at an `X:` line and ends at an empty line. Lines
   before the first tune are the file's header, which every tune shares. A file of several tunes,
   a tune book, shows a Tune dropdown, each tune named by its first `T:` title. `%` starts a
-  comment, and `%%` lines (directives for other programs) are left out.
+  comment, and `%%` lines (directives for other programs) are left out, but for `%%MIDI`.
 - **Header** (`abc-header.ts`): `T:` title, `M:` meter (`C` is 4/4, `C|` 2/2, `2+3/8` adds its
   beats, `none` is free time), `L:` unit note length (without it, 1/16 for a meter under 3/4,
   else 1/8), `Q:` tempo (`1/4=120`, `3/8=40`, `"Allegro" 1/4=120`, or the old `120`, which counts
@@ -67,13 +67,22 @@ The file is read as UTF-8 text, without any library.
 - **Drums:** a voice or key with `clef=perc` (or `perc`) is a drum part. Each note is a kit sound
   by its place on the staff, by the standard drum key the sheet music exporters write (F4 kick,
   C5 snare, G5 hi-hat …). ABC has no cross heads, so C5 is the snare, not the clap.
+- **Instruments** (`abc-midi.ts`): `%%MIDI program 40` (or `%%MIDI program 2 40`, its channel
+  first) gives a voice its General MIDI program, 0 to 127 as abc2midi counts, played as our nearest
+  instrument by the `import-song` service's `instrumentOf`. In the header, a `%%MIDI` line after a
+  `V:` field is that voice's, and one before any `V:` (or in the file's header) is every voice's;
+  in the music it is the voice being written's. A part plays one instrument, so a program after the
+  voice's first note is left out. A voice with no program plays the piano (program 0).
+- **Drum channel:** `%%MIDI channel 10` makes the voice a drum part, as General MIDI plays channel
+  10. There each pitch is a General MIDI drum key, as abc2midi plays it, played as our nearest kit
+  sound by `drumOf`: `^F,,` (key 42) is the hi-hat, `D,,` (38) the snare.
 
 ## Left out
 
 Decorations other than jumps (`!…!`, `+…+`, `.`, `~` and the letters H to W), annotations and
 chord names `"…"` (so jumps written as words, like `"D.C."`, are left out too), slurs, lyrics
-`w:` and `W:` (there are no lyric blocks), other fields, `P:` parts played in an order (the music plays as written), the multi-bar overlay `(&…&)`,
-`transpose=` and `octave=`, and instruments: every pitched part plays the piano.
+`w:` and `W:` (there are no lyric blocks), other fields and `%%` directives, `P:` parts played in
+an order (the music plays as written), the multi-bar overlay `(&…&)`, `transpose=` and `octave=`.
 
 ## Problems it says
 
@@ -83,7 +92,7 @@ A file with no `X:` line holds no tune. A tune whose repeats would play too long
 ## Needs
 
 - `import-song`: the reader is added to its window; and its `playOrder`, `writtenPitch`,
-  `drumOnStaff` and `graceLengths`.
+  `drumOnStaff`, `drumOf`, `instrumentOf` and `graceLengths`.
 
 ## Services it gives
 

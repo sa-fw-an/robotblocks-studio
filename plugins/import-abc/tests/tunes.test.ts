@@ -137,6 +137,42 @@ test('a jump written in one voice is given to every voice, so all jump together'
   ]);
 });
 
+function instrumentsOf(text: string): string[] {
+  return (readSongs(text)[0]?.song.parts ?? []).map((part) => part.instrument);
+}
+
+test('a voice with no MIDI program plays the piano, program 0', () => {
+  expect(instrumentsOf('X:1\nK:C\nC\n')).toEqual(['program 0']);
+});
+
+test('%%MIDI program in the header plays every voice that names none', () => {
+  expect(instrumentsOf('X:1\n%%MIDI program 40\nK:C\nV:1\nC\nV:2\nE\n')).toEqual([
+    'program 40',
+    'program 40',
+  ]);
+});
+
+test('%%MIDI program after a V: field in the header sets that voice, even after its channel', () => {
+  const text =
+    'X:1\nV:1\n%%MIDI program 73\nV:2\n%%MIDI program 2 42 % cello\nK:C\n[V:1] c\n[V:2] C\n';
+
+  expect(instrumentsOf(text)).toEqual(['program 73', 'program 42']);
+});
+
+test('%%MIDI program in the music sets its voice before its first note, not after', () => {
+  const text = 'X:1\nK:C\nV:1\n%%MIDI program 24\nC\n%%MIDI program 56\nD\n';
+
+  expect(instrumentsOf(text)).toEqual(['program 24']);
+});
+
+test('%%MIDI channel 10 makes a drum part, each pitch a General MIDI drum key', () => {
+  const text = 'X:1\nL:1/4\nK:C\nV:1\n%%MIDI channel 10\n^F,, D,,\n';
+  const part = readSongs(text)[0]?.song.parts[0];
+
+  expect(part?.isDrums).toBe(true);
+  expect(notesOf(text)).toEqual(['drum key 42 0 1/4', 'drum key 38 1/4 1/4']);
+});
+
 test('a file of several tunes gives each tune with its title', () => {
   const songs = readSongs('X:1\nT:Jig\nK:C\nC\n\nX:2\nT:Reel\nK:G\nD\n');
 
