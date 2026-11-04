@@ -1,8 +1,9 @@
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
-import { BASE_NAMES } from './base-pitch';
+import type { MusicKeyService } from '../music/services';
+import { semitonesOfBase } from './base-pitch';
 import type { BasePitch } from './base-pitch';
-import { centsFromEqual, nearestSemitone, wrapSemitone } from './temperament-steps';
+import { centsFromEqual, nearestSemitone } from './temperament-steps';
 import type { TemperamentStep } from './temperament-steps';
 import type { CustomEdits } from './use-custom-edits';
 
@@ -70,10 +71,10 @@ function CentsCell({ api, index, step, edit }: CellProps): ReactNode {
   );
 }
 
-// The nearest semitone of equal temperament, by name from the base, and how far off it the step is, like `E +13.7`.
-function nearestText(base: BasePitch, cents: number): string {
-  const semitone = BASE_NAMES.indexOf(base.name) + nearestSemitone(cents);
-  const name = (BASE_NAMES[wrapSemitone(semitone)] ?? '').replace('#', '♯');
+// The nearest semitone of equal temperament, named as music names it for the project's key, and how far off it
+// the step is, like `mi 4 +13.7`.
+function nearestText(key: MusicKeyService, base: BasePitch, cents: number): string {
+  const name = key.pitchWordsInProjectKey(semitonesOfBase(base) + nearestSemitone(cents));
   const off = centsFromEqual(cents);
   return `${name} ${off >= 0 ? '+' : ''}${off.toFixed(CENTS_DECIMALS)}`;
 }
@@ -103,7 +104,7 @@ function StepRow(props: TableProps & { index: number; step: TemperamentStep }): 
         )}
       </td>
       <td>{(props.baseHz * step.ratio).toFixed(HERTZ_DECIMALS)}</td>
-      <td>{nearestText(props.base, step.cents)}</td>
+      <td>{nearestText(api.services.get<MusicKeyService>('music.key'), props.base, step.cents)}</td>
     </tr>
   );
 }

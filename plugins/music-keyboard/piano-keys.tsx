@@ -1,5 +1,5 @@
 import type { CSSProperties, PointerEvent, ReactNode } from 'react';
-import { keyWords } from './key-layout';
+import type { MusicKeyService } from '../music/services';
 import type { PianoKey } from './key-layout';
 
 // Even black keys are full touch targets (09 §8.1); the keys scroll sideways on a narrow screen.
@@ -12,6 +12,7 @@ type KeysProps = {
   keys: readonly PianoKey[];
   heldKeys: readonly number[];
   label: string;
+  musicKey: MusicKeyService;
   pressKey: (semitone: number) => void;
   releaseKey: (semitone: number) => void;
 };
@@ -55,7 +56,8 @@ function placeKeys(keys: readonly PianoKey[]): { key: PianoKey; left: number }[]
 }
 
 /** The piano keys shown. Pressing plays a key and holds it until it is let go, for recording. */
-export function PianoKeys({ keys, heldKeys, label, pressKey, releaseKey }: KeysProps): ReactNode {
+export function PianoKeys(props: KeysProps): ReactNode {
+  const { keys, heldKeys, musicKey, pressKey, releaseKey } = props;
   if (keys.length === 0) return null;
   const placed = placeKeys(keys);
   const width = Math.max(...placed.map(({ key, left }) => left + widthOf(key)));
@@ -63,13 +65,13 @@ export function PianoKeys({ keys, heldKeys, label, pressKey, releaseKey }: KeysP
     releaseKey(semitone);
   };
   return (
-    <div role="group" aria-label={label} style={{ overflowX: 'auto', paddingBlockEnd: 4 }}>
+    <div role="group" aria-label={props.label} style={{ overflowX: 'auto', paddingBlockEnd: 4 }}>
       <div style={{ position: 'relative', width, height: WHITE_HEIGHT }}>
         {placed.map(({ key, left }) => (
           <button
             key={key.semitone}
             type="button"
-            aria-label={keyWords(key.semitone)}
+            aria-label={musicKey.pitchWordsInProjectKey(key.semitone)}
             aria-pressed={heldKeys.includes(key.semitone)}
             style={keyStyle(key, heldKeys.includes(key.semitone), left)}
             onPointerDown={(event: PointerEvent<HTMLButtonElement>) => {
@@ -79,7 +81,7 @@ export function PianoKeys({ keys, heldKeys, label, pressKey, releaseKey }: KeysP
             onPointerUp={letGo(key.semitone)}
             onPointerCancel={letGo(key.semitone)}
           >
-            {key.isBlack ? '' : keyWords(key.semitone).split(' ')[0]}
+            {key.isBlack ? '' : musicKey.pitchWordsInProjectKey(key.semitone).split(' ')[0]}
           </button>
         ))}
       </div>

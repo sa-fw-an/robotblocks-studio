@@ -10,7 +10,7 @@ import type {
   Project,
   ToolWindow,
 } from '@rbs/plugin-api';
-import type { CustomTemperament, MusicTuningService } from '../../music/services';
+import type { CustomTemperament, MusicKeyService, MusicTuningService } from '../../music/services';
 import type { NoteBooking } from '../../sound/services';
 import type { FoundBlock, NewBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
@@ -18,7 +18,7 @@ import info from '../plugin';
 import { countProjectChange } from '../project-changes';
 import { TemperamentView } from '../temperament-view';
 import english from '../text/en.json' with { type: 'json' };
-import { PITCHES } from './pitches-stand-in';
+import { F_MAJOR_KEY, PITCHES } from './pitches-stand-in';
 
 /** What the tool did: the steps it applied, the blocks it asked the tools service to write, and what it played. `custom` and `octave` are music's custom temperament. */
 export type ToolRecord = {
@@ -145,7 +145,7 @@ function fakeWindow(record: ToolRecord): ToolWindow {
   };
 }
 
-function startTool(setup: FoundBlock[], record: ToolRecord) {
+function startTool(setup: FoundBlock[], record: ToolRecord, key: MusicKeyService) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.program = {
@@ -165,6 +165,7 @@ function startTool(setup: FoundBlock[], record: ToolRecord) {
       standIn('music', (api) => {
         api.services.provide('music.tuning', fakeTuning(record));
         api.services.provide('music.pitches', PITCHES);
+        api.services.provide('music.key', key);
       }),
       standIn('sound', (api) => {
         api.services.provide('sound', sound);
@@ -178,11 +179,12 @@ function startTool(setup: FoundBlock[], record: ToolRecord) {
   });
 }
 
-/** Shows the Temperament tool with only its needs as stand-ins, opened from a tool block holding `setup`. */
+/** Shows the Temperament tool with only its needs as stand-ins, opened from a tool block holding `setup`, in `key`. */
 export async function showTemperament(
   setup: FoundBlock[] = [],
   custom = ['1/1', '9/8', '5/4'],
   octave = '2/1',
+  key = F_MAJOR_KEY,
 ) {
   const record: ToolRecord = {
     applied: [],
@@ -192,7 +194,7 @@ export async function showTemperament(
     played: [],
     unsavedWork: [],
   };
-  const kernel = await startTool(setup, record);
+  const kernel = await startTool(setup, record, key);
   render(<TemperamentView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />);
   return record;
 }

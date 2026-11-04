@@ -34,18 +34,58 @@ export const PITCHES: MusicPitchesService = {
 
 // Music's key speller, with the project in F major: its own flat, B♭, and flats for the other black keys.
 const F_MAJOR_NAMES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+// The same pitches as music shows them in the app's default pitch names, solfège.
+const F_MAJOR_WORDS = [
+  'do',
+  're♭',
+  're',
+  'mi♭',
+  'mi',
+  'fa',
+  'sol♭',
+  'sol',
+  'la♭',
+  'la',
+  'ti♭',
+  'ti',
+];
+// In G major music spells the black keys with sharps, F♯ being the key's own.
+const G_MAJOR_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const G_MAJOR_WORDS = [
+  'do',
+  'do♯',
+  're',
+  're♯',
+  'mi',
+  'fa',
+  'fa♯',
+  'sol',
+  'sol♯',
+  'la',
+  'la♯',
+  'ti',
+];
 // With movable do on in F major, do is F: a syllable sounds 5 semitones above its fixed-do pitch.
 const MOVABLE_DO_SHIFT = 5;
 
+function keyStandIn(names: readonly string[], words: readonly string[]): MusicKeyService {
+  return {
+    scaleNotes: () => [],
+    spellPitch: () => ({ name: 'do', octave: 4 }),
+    spellInProjectKey: (semitones) => ({
+      name: names[semitones % 12] ?? 'C',
+      octave: Math.floor(semitones / 12),
+    }),
+    pitchWordsInProjectKey: (semitones) =>
+      `${words[semitones % 12] ?? 'do'} ${String(Math.floor(semitones / 12))}`,
+  };
+}
+
 /** The `music.key` stand-in the tests use: the project's key setting is F major. */
-export const F_MAJOR_KEY: MusicKeyService = {
-  scaleNotes: () => [],
-  spellPitch: () => ({ name: 'do', octave: 4 }),
-  spellInProjectKey: (semitones) => ({
-    name: F_MAJOR_NAMES[semitones % 12] ?? 'C',
-    octave: Math.floor(semitones / 12),
-  }),
-};
+export const F_MAJOR_KEY = keyStandIn(F_MAJOR_NAMES, F_MAJOR_WORDS);
+
+/** The `music.key` stand-in for a project in G major. */
+export const G_MAJOR_KEY = keyStandIn(G_MAJOR_NAMES, G_MAJOR_WORDS);
 
 /** How many semitones above C0 a saved pitch plays with movable do on in F major: letters stay, solfège moves. */
 export function movableDoSemitones(pitch: { name: string; octave: number }): number | undefined {

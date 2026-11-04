@@ -10,8 +10,6 @@ const OCTAVES_SHOWN = 2;
 export const LOWEST_OCTAVE = 1;
 export const HIGHEST_OCTAVE = 7;
 export const FIRST_OCTAVE = 4;
-// The words on each white key, in solfège like the app's default pitch names; the blocks get letters.
-const WHITE_WORDS = ['do', 're', 'mi', 'fa', 'sol', 'la', 'ti'];
 // The computer keys: the middle row plays the white keys shown, in order, and the row above plays the black key
 // just after each white key. By the key's place, not its letter, so every keyboard layout plays like a piano.
 const WHITE_CODES = [
@@ -48,20 +46,6 @@ export function showPianoKeys(setupKeys: readonly ToolKey[], octave: number): Pi
   return setupKeys.flatMap((key) =>
     key.kind === 'pitch' ? [pianoKeyOf(key.semitone + shift)] : [],
   );
-}
-
-// A black key is named as the sharp of the white key below it, like do♯.
-function nameOfStep(step: number, whiteNames: readonly string[], sharp: string): string {
-  const isBlack = BLACK_STEPS.includes(step);
-  const blackKeysBelow = BLACK_STEPS.filter((black) => black < step).length;
-  const whiteName = whiteNames[step - blackKeysBelow - (isBlack ? 1 : 0)] ?? '';
-  return isBlack ? `${whiteName}${sharp}` : whiteName;
-}
-
-/** The words for a key, like `sol♯ 4`. */
-export function keyWords(semitone: number): string {
-  const octave = Math.floor(semitone / SEMITONES_PER_OCTAVE);
-  return `${nameOfStep(semitone % SEMITONES_PER_OCTAVE, WHITE_WORDS, '♯')} ${String(octave)}`;
 }
 
 /** The key a computer key plays among the keys shown, by its `KeyboardEvent.code`; undefined for other keys. */

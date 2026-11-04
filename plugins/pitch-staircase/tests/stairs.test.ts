@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { nearestPitch } from '../stair-pitch';
+import { nearestSemitones } from '../stair-pitch';
 import { isInRange, nextStair, readRatioNumber, readSetupStairs } from '../stairs';
 import { chordSteps, scaleSteps } from '../use-stair-player';
 import { PITCHES } from './pitches-stand-in';
@@ -42,8 +42,8 @@ test('a stair is in range from A0 (27.5 Hz) to C10 (16744.04 Hz)', () => {
 test('a fifth above sol 3 is near re 4, two cents sharp', () => {
   const sol = PITCHES.hertzOfSemitones(43);
 
-  expect(nearestPitch(sol * 1.5)).toEqual({ name: 're', octave: 4, cents: 2 });
-  expect(nearestPitch(sol * 2)).toEqual({ name: 'sol', octave: 4, cents: 0 });
+  expect(nearestSemitones(sol * 1.5)).toEqual({ semitones: 50, cents: 2 });
+  expect(nearestSemitones(sol * 2)).toEqual({ semitones: 55, cents: 0 });
 });
 
 test('a pitch block whose name music cannot read gives no stair', () => {

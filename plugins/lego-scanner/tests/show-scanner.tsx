@@ -29,6 +29,21 @@ const C_MAJOR = ['do', 're', 'mi', 'fa', 'sol', 'la', 'ti'];
 const NAME_STEPS = [0, 2, 4, 5, 7, 9, 11];
 // Music's key speller for C major, the stand-in's key: letters, black keys as sharps.
 const C_MAJOR_LETTERS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+// The same pitches as music shows them in the app's default pitch names, solfège.
+const C_MAJOR_WORDS = [
+  'do',
+  'do♯',
+  're',
+  're♯',
+  'mi',
+  'fa',
+  'fa♯',
+  'sol',
+  'sol♯',
+  'la',
+  'la♯',
+  'ti',
+];
 const KEY: MusicKeyService = {
   scaleNotes: (count) =>
     Array.from({ length: count }, (_unused, degree) => ({
@@ -40,6 +55,15 @@ const KEY: MusicKeyService = {
     name: C_MAJOR_LETTERS[semitones % 12] ?? 'C',
     octave: Math.floor(semitones / 12),
   }),
+  pitchWordsInProjectKey: (semitones) =>
+    `${C_MAJOR_WORDS[semitones % 12] ?? 'do'} ${String(Math.floor(semitones / 12))}`,
+};
+
+/** The `music.key` stand-in for a person who picked letters as their pitch names. */
+export const LETTERS_KEY: MusicKeyService = {
+  ...KEY,
+  pitchWordsInProjectKey: (semitones) =>
+    `${(C_MAJOR_LETTERS[semitones % 12] ?? 'C').replace('#', '♯')} ${String(Math.floor(semitones / 12))}`,
 };
 // Semitones above C0 of each name, read as fixed do; hertz are the semitones, to keep checks short.
 const PITCHES: MusicPitchesService = {
@@ -105,7 +129,7 @@ function fakeWindow(record: ToolRecord): ToolWindow {
   };
 }
 
-function musicStandIns(record: ToolRecord): CatalogEntry[] {
+function musicStandIns(record: ToolRecord, key: MusicKeyService): CatalogEntry[] {
   const sound = { playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note) };
   return [
     standIn('tools', (api) => {
@@ -114,7 +138,7 @@ function musicStandIns(record: ToolRecord): CatalogEntry[] {
     standIn('music', (api) => {
       api.services.provide('music.tempo', { projectTempo: () => TEMPO });
       api.services.provide('music.pitches', PITCHES);
-      api.services.provide('music.key', KEY);
+      api.services.provide('music.key', key);
     }),
     standIn('sound', (api) => {
       api.services.provide('sound', sound);
@@ -123,7 +147,11 @@ function musicStandIns(record: ToolRecord): CatalogEntry[] {
   ];
 }
 
-function startTool(record: ToolRecord, camera: CameraPhotoService | undefined) {
+function startTool(
+  record: ToolRecord,
+  camera: CameraPhotoService | undefined,
+  key: MusicKeyService,
+) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.announce = (key) => record.announced.push(key);
@@ -138,7 +166,7 @@ function startTool(record: ToolRecord, camera: CameraPhotoService | undefined) {
   return startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
-      ...musicStandIns(record),
+      ...musicStandIns(record, key),
       cameraStandIn,
     ],
     chosen: camera === undefined ? [info.name] : [info.name, 'camera'],
@@ -150,7 +178,7 @@ function startTool(record: ToolRecord, camera: CameraPhotoService | undefined) {
 }
 
 /** Shows the Lego Scanner with its needs as stand-ins, and the camera only when one is handed in. */
-export async function showScanner(camera?: CameraPhotoService) {
+export async function showScanner(camera?: CameraPhotoService, key = KEY) {
   const record: ToolRecord = {
     applied: [],
     written: [],
@@ -158,7 +186,7 @@ export async function showScanner(camera?: CameraPhotoService) {
     announced: [],
     unsavedWork: [],
   };
-  const kernel = await startTool(record, camera);
+  const kernel = await startTool(record, camera, key);
   render(<ScannerView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />);
   return record;
 }

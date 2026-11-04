@@ -105,6 +105,7 @@ export function PhraseMakerView({ api, toolWindow }: ToolProps): ReactNode {
         selection={phrase.selection}
         playingColumn={preview.playingColumn}
         words={words}
+        pitchWords={phrase.pitchWords}
         onToggle={phrase.toggle}
         onSelect={phrase.setSelection}
         onLyric={(column, lyric) => {
@@ -116,6 +117,7 @@ export function PhraseMakerView({ api, toolWindow }: ToolProps): ReactNode {
         selection={phrase.selection}
         drums={phrase.optional.drums}
         words={words}
+        pitchWords={phrase.pitchWords}
         onChange={phrase.change}
         onChangeRows={phrase.changeRows}
       />
