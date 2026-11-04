@@ -14,6 +14,26 @@ test('a new meter gets strong beats 1 and 3 in 4/4, 1 and 4 in 6/8, else 1', () 
   expect(makeMeter(2, DOTTED_QUARTER).strongBeats).toEqual([1]);
 });
 
+test('a compound meter counted in small beats is strong on the first of each three: 9/8, 12/8 and 9/16', () => {
+  expect(makeMeter(9, EIGHTH).strongBeats).toEqual([1, 4, 7]);
+  expect(makeMeter(12, EIGHTH).strongBeats).toEqual([1, 4, 7, 10]);
+  expect(makeMeter(9, { top: 1, bottom: 16 }).strongBeats).toEqual([1, 4, 7]);
+});
+
+test('any meter of 4 beats is strong on 1 and 3, like 12/8 counted in four dotted quarter notes', () => {
+  expect(makeMeter(4, DOTTED_QUARTER).strongBeats).toEqual([1, 3]);
+  expect(makeMeter(4, { top: 1, bottom: 2 }).strongBeats).toEqual([1, 3]);
+});
+
+test('3/8 and 5/8, 7/8, 3/2, 2/2 and a 1-beat meter start strong only on 1', () => {
+  expect(makeMeter(3, EIGHTH).strongBeats).toEqual([1]);
+  expect(makeMeter(5, EIGHTH).strongBeats).toEqual([1]);
+  expect(makeMeter(7, EIGHTH).strongBeats).toEqual([1]);
+  expect(makeMeter(3, { top: 1, bottom: 2 }).strongBeats).toEqual([1]);
+  expect(makeMeter(2, { top: 1, bottom: 2 }).strongBeats).toEqual([1]);
+  expect(makeMeter(1, QUARTER).strongBeats).toEqual([1]);
+});
+
 test('beats stay from 1 to 16, and the beat value keeps any whole top and bottom from 1', () => {
   expect(makeMeter(40, { top: 3, bottom: 64 })).toMatchObject({
     beats: 16,
