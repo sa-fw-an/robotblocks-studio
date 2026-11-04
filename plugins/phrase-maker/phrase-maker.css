@@ -151,3 +151,15 @@
   margin-inline-end: 0.25rem;
   font-weight: 600;
 }
+
+/* A list and its button stay side by side, and wrap as one on a narrow phone. */
+.phrase-maker-pick {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.phrase-maker-reason {
+  color: var(--ui-muted);
+}

@@ -13,6 +13,8 @@ Plugged value blocks are skipped. Without rows or columns, the defaults fill in:
 
 Inside the tool, rows are added (pitch, hertz, drum, drawing, pen), changed with pickers and removed; a new row goes under the last row of its kind, or else under the last pitch, or else at the top. The arrow keys move around the grid, and Space marks the focused note. The Lyrics button shows a box under each note; saving ends each note with a `logic.print` of its words.
 
+A picked note can be split in 2 or 3, or into any number of parts from 2 to 10, joined with the next note, added after, removed or duplicated. A split into 2, 4 or 8 gives plain shorter notes; any other number gives a tuplet: that many equal notes in the time of the note, like five 1/20 notes in a 1/4. Each part keeps the marks, and the first keeps the words. A tuplet is the shortest run of tuplet notes that fills a plain note value, like three 1/12 notes in a 1/4. Duplicating a note of a tuplet copies the whole tuplet, so every tuplet still fills its time. A plain note can change its length to 1, 1/2, 1/4, 1/8, 1/16 or 1/32, plain or dotted, and keeps its marks. A note of a tuplet can't: its tuplet's count changes it instead, from 2 to 10 notes in the same time. New notes come empty; before notes are taken away, the tool says how many of them have marks. A count of 2, 4 or 8 gives plain notes. Like split and join, these changes stay in the tool until it saves.
+
 Saving writes each pitch in letters spelled for the project's key setting, through music's `music.key` service: B♭ in F major, not la♯ or A♯. The tool previews a row's solfège as fixed do, and a letter sounds the same with movable do on or off, so the saved action plays what the tool played. The action can play anywhere, so the key setting is the only key the tool can know. The rows in the tool block's mouth keep their own names until the row editor changes them. On screen and in the exported page, a pitch row is named as it is saved, spelled for the project's key, in the person's pitch names (`music.key`): a row typed la♯ 4 shows ti♭ 4 in F major. A name music can't read shows as typed. A changed key shows straight away (`listenToKeyChanges`).
 
 The row editor picks a pitch row's pitch from one list of the 12 pitches of its octave, each named as the grid names it, and an octave box. The octave is the written one: C♭ 4 sounds as B3 but is in octave 4, and its list runs from C♭ 4 to B♭ 4. Picking a pitch or an octave writes the row in letters spelled for the key, so the editor, the grid and the saved blocks agree. A name music can't read is listed first, as typed, until a pitch is picked.
@@ -23,7 +25,7 @@ The open tool follows its tool block. When the row blocks in its mouth change fo
 
 The parts, each in its own file:
 
-- `grid.ts`, `sort-rows.ts`: the grid model, plain data and plain functions;
+- `grid.ts`, `column-edits.ts`, `sort-rows.ts`: the grid model, plain data and plain functions;
 - `drawing-rows.ts`: the drawing blocks a drawing row can be, with their starting numbers;
 - `read-setup.ts`: the tool block's blocks into a grid;
 - `write-blocks.ts`: the grid into one edit step, so one undo takes a save back;
