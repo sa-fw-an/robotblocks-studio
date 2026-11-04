@@ -10,7 +10,9 @@ them; keep them as blocks.
 | Tools (`tools.tools`) | `meter` (Start, trigger `tool`): a click opens the Meter tool |
 
 The first `music.set-meter` block inside `meter` gives the meter the tool starts with. Without
-one it starts at 4/4.
+one it starts at 4/4. The `music.on-strong-beat` blocks inside give its strong beats; without any,
+the meter's own (below). `set-meter` holds only beats and a beat value, so a grouped meter like
+5/8 as 2+3 is 5 beats of 1/8 with strong beats 1 and 3, and comes back the same way.
 
 ## The tool
 
