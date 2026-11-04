@@ -1,3 +1,5 @@
+import type { MusicKeyService, MusicPitchesService } from '../music/services';
+
 /** A pitch as the `music.pitch` slot saves it, like `{ name: 'sol', octave: 4 }` (11 §9). */
 export type Pitch = { name: string; octave: number };
 
@@ -27,8 +29,14 @@ export function splitPitchName(name: string): { name: string; sign: string } | u
   return { name: solfege, sign: lowerName.slice(parts.typed.length) };
 }
 
-/** The pitch as people read it, with ♯ and ♭, like `fa♯ 4`. */
-export function pitchLabel(pitch: Pitch): string {
-  const name = pitch.name.replace(/#/g, '♯').replace(/(?<=.)b/g, '♭');
-  return `${name} ${pitch.octave}`;
+/** The words a pitch row shows, like `ti♭ 4`. */
+export type PitchWords = (pitch: Pitch) => string;
+
+/** Names pitch rows as their blocks are written: spelled for the project's key, in the person's pitch names, like `ti♭ 4` in F major. A name music can't read shows as typed. */
+export function spelledPitchWords(pitches: MusicPitchesService, key: MusicKeyService): PitchWords {
+  return (pitch) => {
+    const semitones = pitches.semitonesOf(pitch);
+    if (semitones === undefined) return `${pitch.name} ${String(pitch.octave)}`;
+    return key.pitchWordsInProjectKey(semitones);
+  };
 }

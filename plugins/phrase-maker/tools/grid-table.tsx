@@ -64,7 +64,7 @@ function GridRows(props: GridTableProps): ReactNode {
     columns: grid.columns.length,
   });
   return grid.rows.map((row, rowIndex) => {
-    const label = rowLabel(row, words);
+    const label = rowLabel(row, words, props.pitchWords);
     return (
       <tr key={rowIndex}>
         <th scope="row">
