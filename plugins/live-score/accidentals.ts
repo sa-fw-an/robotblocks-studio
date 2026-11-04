@@ -21,8 +21,8 @@ function keyAlter(key: ScoreKey, letter: string): number {
   return Math.floor((key.fifths - index + LETTERS_PER_FIFTH_CYCLE - 1) / LETTERS_PER_FIFTH_CYCLE);
 }
 
-// The sounds a tie ends on: those on the same step as a tied sound of the note before.
-function tieEndSounds(notes: readonly PlannedNote[]): Set<PlannedSound> {
+/** The sounds a tie ends on: those on the same step as a tied sound of the note before. */
+export function tieEndSounds(notes: readonly PlannedNote[]): Set<PlannedSound> {
   const ends = new Set<PlannedSound>();
   for (const [from, to] of findTies(notes)) {
     const tiedSteps = from.sounds.filter((sound) => sound.isTiedOn).map((sound) => sound.step);
@@ -32,9 +32,11 @@ function tieEndSounds(notes: readonly PlannedNote[]): Set<PlannedSound> {
 }
 
 // A note tied over a bar line needs none, and its sign doesn't carry on (Gould, "Behind Bars").
-/** Sets the accidental each pitch is drawn with: only where the key signature and the bar so far don't already give it, with a natural to cancel. */
-export function markAccidentals(notes: readonly PlannedNote[]): void {
-  const tieEnds = tieEndSounds(notes);
+/** Sets the accidental each pitch is drawn with: only where the key signature and the bar so far don't already give it, with a natural to cancel. Notes of several parts on one staff pass the ends of each part's own ties. */
+export function markAccidentals(
+  notes: readonly PlannedNote[],
+  tieEnds: ReadonlySet<PlannedSound> = tieEndSounds(notes),
+): void {
   let inForce = new Map<number, number>();
   notes.forEach((note, index) => {
     const before = notes[index - 1];

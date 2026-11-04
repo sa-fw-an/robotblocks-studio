@@ -29,8 +29,8 @@ export type WrittenStaffPlan = {
   start: { key: ScoreKey; meter: ScoreMeter; tempo: number };
 };
 
-// Room above the staff for tuplet numbers and tempo marks, in steps.
-const MARKS_ABOVE_STEPS = 6;
+/** Room above a staff for tuplet numbers and tempo marks, in steps. */
+export const MARKS_ABOVE_STEPS = 6;
 
 // A drum kit staff has the five lines of a treble staff, E4 to F5, as drum music writes it.
 function clefOf(kind: StaffKind, steps: readonly number[]): Clef {

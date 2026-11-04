@@ -12,6 +12,13 @@
   "view": "View",
   "staff": "Staff",
   "pianoRoll": "Piano roll",
+  "condensed": {
+    "parts": "Parts",
+    "separate": "Separate parts",
+    "condensed": "Condensed",
+    "name": "All parts",
+    "unavailable": "Condensed needs every part in the same meter, so their bar lines match. These parts are in different meters: switch to Separate parts to see them."
+  },
   "tempoMark": "♩ = {bpm}",
   "instrumentChange": "to {instrument}",
   "centsFromKey": "{cents} cents from {key}",
@@ -68,7 +75,8 @@
     "notTuplet": "These {count} notes add up to a plain note value, so they make no tuplet.",
     "inTuplet": "This note is already in a tuplet. Change it in the blocks.",
     "unevenShift": "Blocks like invert around this note move each pitch differently. Change it in the blocks.",
-    "tiedWrittenDifferently": "These tied notes are written differently, so they can't change together. Change them in the blocks."
+    "tiedWrittenDifferently": "These tied notes are written differently, so they can't change together. Change them in the blocks.",
+    "condensed": "Switch to Separate parts to edit."
   },
   "steps": {
     "pitch": "Change a pitch on the Live score",
