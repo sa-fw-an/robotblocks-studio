@@ -57,6 +57,8 @@ const KEY: MusicKeyService = {
   }),
   pitchWordsInProjectKey: (semitones) =>
     `${C_MAJOR_WORDS[semitones % 12] ?? 'do'} ${String(Math.floor(semitones / 12))}`,
+  listenToKeyChanges: () => () => undefined,
+  spellingNow: () => '',
 };
 
 /** The `music.key` stand-in for a person who picked letters as their pitch names. */
@@ -65,6 +67,28 @@ export const LETTERS_KEY: MusicKeyService = {
   pitchWordsInProjectKey: (semitones) =>
     `${(C_MAJOR_LETTERS[semitones % 12] ?? 'C').replace('#', '♯')} ${String(Math.floor(semitones / 12))}`,
 };
+
+/** A `music.key` stand-in in solfège that switches to letters while the tool is open, as a changed spelling does. */
+export function changingKey() {
+  let keyNow = KEY;
+  const redraws = new Set<() => void>();
+  const key: MusicKeyService = {
+    ...KEY,
+    pitchWordsInProjectKey: (semitones) => keyNow.pitchWordsInProjectKey(semitones),
+    listenToKeyChanges: (redraw) => {
+      redraws.add(redraw);
+      return () => redraws.delete(redraw);
+    },
+    spellingNow: () => (keyNow === KEY ? 'solfège' : 'letters'),
+  };
+  const changeToLetters = () => {
+    keyNow = LETTERS_KEY;
+    redraws.forEach((redraw) => {
+      redraw();
+    });
+  };
+  return { key, changeToLetters };
+}
 // Semitones above C0 of each name, read as fixed do; hertz are the semitones, to keep checks short.
 const PITCHES: MusicPitchesService = {
   semitonesOf: ({ name, octave }) => octave * 12 + (NAME_STEPS[C_MAJOR.indexOf(name)] ?? 0),

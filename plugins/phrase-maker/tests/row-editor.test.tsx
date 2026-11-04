@@ -1,10 +1,16 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { EditStep, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import type { MusicKeyService } from '../../music/services';
 import { PhraseMakerView } from '../tools/phrase-maker-view';
-import { C_MAJOR_KEY, C_SHARP_MAJOR_KEY, F_MAJOR_KEY, G_FLAT_MAJOR_KEY } from './pitches-stand-in';
+import {
+  C_MAJOR_KEY,
+  C_SHARP_MAJOR_KEY,
+  changingKey,
+  F_MAJOR_KEY,
+  G_FLAT_MAJOR_KEY,
+} from './pitches-stand-in';
 import { makeToolProject } from './projects';
 import { startPhraseMaker } from './start-phrase-maker';
 
@@ -119,4 +125,18 @@ test('a row name music cannot read is listed as typed, and picking a pitch fixes
   pickPitch('sol 4');
 
   expect(writtenPitches(record.applied)).toEqual([{ name: 'G', octave: 4 }]);
+});
+
+test('changing the key to F major while the tool is open names the row la♯ 4 again as ti♭ 4', async () => {
+  const { key, changeToFMajor } = changingKey();
+  const project = makeToolProject([
+    { name: 'music.pitch', slots: { pitch: { name: 'la#', octave: 4 } } },
+  ]);
+  const started = await startPhraseMaker(project, true, undefined, { musicKey: key });
+  render(<PhraseMakerView api={started.api} toolWindow={TOOL_WINDOW} />);
+  expect(screen.getByRole('rowheader').textContent).toBe('la♯ 4');
+
+  act(changeToFMajor);
+
+  expect(screen.getByRole('rowheader').textContent).toBe('ti♭ 4');
 });

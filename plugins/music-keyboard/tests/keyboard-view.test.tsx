@@ -4,7 +4,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { isPlainObject } from '@rbs/plugin-api';
 import type { ProjectSlotValue } from '@rbs/plugin-api';
 import type { FoundBlock, NewBlock } from '../../tools/services';
-import { G_MAJOR_KEY, movableDoSemitones, PITCHES } from './pitches-stand-in';
+import { changingKey, G_MAJOR_KEY, movableDoSemitones, PITCHES } from './pitches-stand-in';
 import { showKeyboard } from './show-keyboard';
 
 // The palette's music keyboard holds sol, fa, mi, re and do 4: the keyboard shows just those keys.
@@ -170,6 +170,18 @@ test('in G major the black key above F is still named fa sharp', async () => {
   await showKeyboard([], 90, G_MAJOR_KEY);
 
   expect(pianoKeyNames()).toContain('fa♯ 4');
+});
+
+test('changing the key to F major while the keyboard is open names the black key la♯ 4 again as ti♭ 4', async () => {
+  const { key, changeToFMajor } = changingKey();
+  await showKeyboard([], 90, key);
+  pressAQuarterNote('la♯ 4');
+
+  act(changeToFMajor);
+
+  expect(pianoKeyNames()).toContain('ti♭ 4');
+  expect(pianoKeyNames()).not.toContain('la♯ 4');
+  expect(recordedNotes()).toEqual(['ti♭ 4 · 1/4']);
 });
 
 test('with an empty mouth the keyboard shows two octaves of keys from do 4', async () => {

@@ -29,7 +29,7 @@ re 4, and the kick drum, snare drum and ride bell.
 - Drum names come from this plugin's words (copied from the drums plugin's). Pitch names are shown
   as they are written, spelled for the project's key, in the person's pitch names (`music.key`):
   a row typed la♯ 4 shows ti♭ 4 in F major. A name music can't read shows as typed. A changed key
-  shows when the matrix draws again. Pitch previews read each name with `music.pitches`, in equal
+  shows straight away (`listenToKeyChanges`). Pitch previews read each name with `music.pitches`, in equal
   temperament from A4 = 440 Hz, as every tool previews.
 
 ## Needs

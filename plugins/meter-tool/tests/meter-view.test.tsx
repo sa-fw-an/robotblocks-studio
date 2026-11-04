@@ -100,3 +100,57 @@ test('typing 3 over 8 as the beat value writes a 3/8 beat', async () => {
 
   expect(record.written[0]?.[0]?.slots).toEqual({ beats: 3, value: '3/8' });
 });
+
+function setMeter(beats: number, value: string): FoundBlock[] {
+  return [{ id: 'b4', block: { name: 'music.set-meter', slots: { beats, value } } }];
+}
+
+test('a meter of 1 beat plays its one strong beat again every beat', async () => {
+  vi.useFakeTimers();
+  const record = await showMeter(setMeter(1, '1/4'));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  act(() => {
+    vi.advanceTimersByTime(1400);
+  });
+
+  expect(record.played.map((note) => note.hz)).toEqual([880, 880, 880]);
+});
+
+test('9/16 plays a sixteenth-note beat every sixth of a second at 90, nine in 1.4 seconds', async () => {
+  vi.useFakeTimers();
+  const record = await showMeter(setMeter(9, '1/16'));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  act(() => {
+    vi.advanceTimersByTime(1400);
+  });
+
+  expect(record.played).toHaveLength(9);
+});
+
+function onStrongBeat(id: string, beat: number): FoundBlock {
+  return { id, block: { name: 'music.on-strong-beat', slots: { beat, action: 'action' } } };
+}
+
+test('5/8 as 2+3 comes back: its on-strong-beat blocks give strong beats 1 and 3, and Make blocks writes them again', async () => {
+  const record = await showMeter([
+    ...setMeter(5, '1/8'),
+    onStrongBeat('b5', 1),
+    onStrongBeat('b6', 3),
+  ]);
+
+  expect(strongBeats()).toEqual(['1', '3']);
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+  expect(record.written[0]?.map((block) => block.slots)).toEqual([
+    { beats: 5, value: '1/8' },
+    { beat: 1, action: 'action' },
+    { beat: 3, action: 'action' },
+  ]);
+});
+
+test('an on-strong-beat block for a beat past the end of the bar is left out', async () => {
+  await showMeter([...setMeter(3, '1/4'), onStrongBeat('b7', 2), onStrongBeat('b8', 9)]);
+
+  expect(strongBeats()).toEqual(['2']);
+});

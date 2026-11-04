@@ -8,15 +8,25 @@ export type ToolMeter = { beats: number; beatValue: Fraction; strongBeats: numbe
 export const MOST_BEATS = 16;
 const DEFAULT_BEATS = 4;
 const QUARTER_NOTE: Fraction = { top: 1, bottom: 4 };
+const BEATS_IN_A_GROUP = 3;
 
 function isBeatValue(beatValue: Fraction, top: number, bottom: number): boolean {
   return beatValue.top * bottom === top * beatValue.bottom;
 }
 
-/** The strong beats for a new meter: 1 and 3 in 4/4, 1 and 4 in 6/8 (six 1/8 beats), else only 1. */
+// A compound meter counted in its small beats, like 6/8, 9/8, 12/8 or 9/16: its beats come in threes.
+function isCompoundInSmallBeats(beats: number, beatValue: Fraction): boolean {
+  const isSmallBeat = isBeatValue(beatValue, 1, 8) || isBeatValue(beatValue, 1, 16);
+  return isSmallBeat && beats > BEATS_IN_A_GROUP && beats % BEATS_IN_A_GROUP === 0;
+}
+
+/** The strong beats for a new meter: the first of each group of three in a compound meter (1, 4 and 7 in 9/8), 1 and 3 in any 4-beat meter (4/4, or 12/8 counted in four), else only 1. */
 function defaultStrongBeats(beats: number, beatValue: Fraction): number[] {
-  if (beats === 4 && isBeatValue(beatValue, 1, 4)) return [1, 3];
-  if (beats === 6 && isBeatValue(beatValue, 1, 8)) return [1, 4];
+  if (isCompoundInSmallBeats(beats, beatValue)) {
+    const groups = beats / BEATS_IN_A_GROUP;
+    return Array.from({ length: groups }, (_unused, group) => group * BEATS_IN_A_GROUP + 1);
+  }
+  if (beats === 4) return [1, 3];
   return [1];
 }
 
