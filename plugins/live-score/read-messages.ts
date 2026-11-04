@@ -15,7 +15,7 @@ type LivePitch = {
   hz?: number;
   isHeld: boolean;
   shift: Shift;
-  // In a note a tie joined from several, its block in every note joined; else empty.
+  // Inside a tie, its block in every note the tie joins to it: notes held on from, then notes joined; else empty.
   tiedBlocks: string[];
 };
 
@@ -102,10 +102,17 @@ function shiftIn(value: PlainValue | undefined): Shift {
   return 0;
 }
 
-function tiedBlocksIn(data: PlainObject, index: number): string[] {
-  const lists = isList(data.tiedPitchBlocks) ? data.tiedPitchBlocks : [];
-  const blocks = lists[index];
+function blockListIn(data: PlainObject, field: string, index: number): string[] {
+  const lists = data[field];
+  const blocks = isList(lists) ? lists[index] : undefined;
   return isList(blocks) ? blocks.filter((block) => typeof block === 'string') : [];
+}
+
+function tiedBlocksIn(data: PlainObject, index: number): string[] {
+  return [
+    ...blockListIn(data, 'heldFromBlocks', index),
+    ...blockListIn(data, 'tiedPitchBlocks', index),
+  ];
 }
 
 function poseIn(data: PlainObject, field: string): Pose | undefined {
@@ -124,7 +131,7 @@ function fractionIn(data: PlainObject, field: string): Fraction | undefined {
 }
 
 // Each pitch pairs with the block and hertz at its place in `pitchBlocks` and `hz`, and each drum in `drumBlocks` (11 §6.4).
-// A pitch is held when its hertz is in `heldHz`; its shift and tied blocks are at its place in `pitchShifts` and `tiedPitchBlocks`.
+// A pitch is held when its hertz is in `heldHz`; its shift and tied blocks are at its place in the lists they name.
 function readPitches(data: PlainObject, noteBlock: string): LivePitch[] {
   const blocks = textListIn(data, 'pitchBlocks');
   const hertz = numberListIn(data, 'hz');

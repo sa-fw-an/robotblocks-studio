@@ -1,4 +1,10 @@
-import { addFractions, makeFraction, multiplyFractions, subtractFractions } from '@rbs/plugin-api';
+import {
+  addFractions,
+  divideFractions,
+  makeFraction,
+  multiplyFractions,
+  subtractFractions,
+} from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import type {
   ScoreDrum,
@@ -58,31 +64,57 @@ function soundsOf(written: WrittenNote): PlannedSound[] {
   return [...pitches, ...drums];
 }
 
+function barLengthOf(meter: ScoreMeter): Fraction {
+  return multiplyFractions(makeFraction(meter.beatsPerBar, 1), meter.beatValue);
+}
+
 // A pickup is the end of a bar, so its first note starts that far before the bar's end.
 function firstPlace(part: ScorePart): Fraction {
   const { pickup, meter } = part;
   if (pickup === undefined) return makeFraction(0, 1);
-  const barLength = multiplyFractions(makeFraction(meter.beatsPerBar, 1), meter.beatValue);
-  return subtractFractions(barLength, pickup);
+  return subtractFractions(barLengthOf(meter), pickup);
+}
+
+// The score keeps a tuplet whole in the bar it starts in, so a measure can run on past its bar into the next ones.
+/** How many bars on the next measure starts, and how far into its bar; a bar cut short by a meter change is one bar. */
+function nextMeasureStart(end: Fraction, meter: ScoreMeter): { bars: number; place: Fraction } {
+  const barLength = barLengthOf(meter);
+  const filled = divideFractions(end, barLength);
+  const wholeBars = Math.floor(filled.top / filled.bottom);
+  if (wholeBars === 0) return { bars: 1, place: makeFraction(0, 1) };
+  const place = subtractFractions(end, multiplyFractions(barLength, makeFraction(wholeBars, 1)));
+  return { bars: wholeBars, place };
+}
+
+// Where a written note sits: its bar, how far into it, and the key and meter in force.
+function planNote(
+  written: WrittenNote,
+  where: Pick<PlannedNote, 'bar' | 'place' | 'key' | 'meter'>,
+): PlannedNote {
+  const at = written.source?.at ?? 0;
+  const seconds = written.source?.seconds ?? 0;
+  return { written, at, seconds, ...where, sounds: soundsOf(written) };
 }
 
 /** A part's written notes and rests in order, each placed in its bar, with the key and meter in force. A pickup is bar 0, so bar 1 is the first full bar. */
 export function planWrittenNotes(part: ScorePart): PlannedNote[] {
   let key = part.key;
   let meter = part.meter;
-  const firstBar = part.pickup === undefined ? 1 : 0;
-  return part.measures.flatMap((measure, index) => {
-    let place = index === 0 ? firstPlace(part) : makeFraction(0, 1);
-    return measure.notes.map((written) => {
+  let bar = part.pickup === undefined ? 1 : 0;
+  let place = firstPlace(part);
+  const planned: PlannedNote[] = [];
+  for (const measure of part.measures) {
+    for (const written of measure.notes) {
       key = written.change?.key ?? key;
       meter = written.change?.meter ?? meter;
-      const at = written.source?.at ?? 0;
-      const seconds = written.source?.seconds ?? 0;
-      const note = { written, at, seconds, bar: firstBar + index, place, key, meter };
+      planned.push(planNote(written, { bar, place, key, meter }));
       place = addFractions(place, written.length);
-      return { ...note, sounds: soundsOf(written) };
-    });
-  });
+    }
+    const next = nextMeasureStart(place, meter);
+    bar += next.bars;
+    place = next.place;
+  }
+  return planned;
 }
 
 /** Each tie as the notes it joins: from a note with a sound tied to the next, to the next note with sounds. */
