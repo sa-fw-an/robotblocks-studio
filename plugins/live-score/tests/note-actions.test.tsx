@@ -3,7 +3,7 @@ import { cleanup, fireEvent, screen } from '@testing-library/react';
 import type { ProjectBlock, SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { fakeProgram } from './fake-program';
-import { showLiveScore } from './show-live-score';
+import { chooseEditMode, showLiveScore } from './show-live-score';
 
 afterEach(() => {
   cleanup();
@@ -40,6 +40,7 @@ async function tapFirstNote(secondPitch = 'C 4') {
     base.program = program;
     base.showBlock = () => undefined;
   });
+  chooseEditMode();
   await liveScore.send(notePlayed(0), notePlayed(1, secondPitch), notePlayed(2));
   fireEvent.click(document.querySelector('[data-block="p1"]') ?? document.body);
   return { applied, status: () => screen.getByRole('status').textContent };

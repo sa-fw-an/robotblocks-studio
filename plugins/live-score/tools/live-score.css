@@ -176,8 +176,8 @@
   outline: none;
 }
 
-/* A note that can be dragged keeps the page from scrolling under a finger. */
-.live-score-note[data-edit] {
+/* In Edit, a note that can be dragged keeps the page from scrolling under a finger. */
+.live-score-scroll[data-mode='edit'] .live-score-note[data-edit] {
   cursor: grab;
   touch-action: none;
 }
@@ -312,8 +312,8 @@
   fill: var(--ui-accent);
 }
 
-/* A click on an empty spot of the piano roll adds a note there. */
-.live-score-roll {
+/* In Edit, a click on an empty spot of the piano roll adds a note there. */
+.live-score-scroll[data-mode='edit'] .live-score-roll {
   cursor: cell;
 }
 

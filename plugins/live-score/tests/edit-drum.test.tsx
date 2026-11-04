@@ -5,7 +5,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { chooseDrum } from '../edit-drum';
 import { fakeProgram } from './fake-program';
 import { scoreDrumAt } from './score-drums';
-import { showLiveScore } from './show-live-score';
+import { chooseEditMode, showLiveScore } from './show-live-score';
 
 afterEach(() => {
   cleanup();
@@ -34,6 +34,7 @@ async function showSnareAndHiHat(snareBlock: ProjectBlock) {
   const liveScore = await showLiveScore((base) => {
     base.program = program;
   });
+  chooseEditMode();
   await liveScore.send(drumPlayed('drums.snare', 'd1', 0), drumPlayed('drums.hi-hat', 'd2', 0.5));
   const snare = document.querySelector('[data-block="d1"]') ?? document.body;
   return { liveScore, applied, snare };

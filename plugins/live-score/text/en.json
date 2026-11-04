@@ -18,6 +18,11 @@
   "view": "View",
   "staff": "Staff",
   "pianoRoll": "Piano roll",
+  "mode": {
+    "label": "Mode",
+    "view": "View",
+    "edit": "Edit"
+  },
   "tempoMark": "♩ = {bpm}",
   "instrumentChange": "to {instrument}",
   "centsFromKey": "{cents} cents from {key}",

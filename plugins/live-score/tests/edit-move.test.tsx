@@ -3,7 +3,7 @@ import { cleanup, fireEvent, screen } from '@testing-library/react';
 import type { PlainObject, ProjectBlock } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { fakeProgram } from './fake-program';
-import { showLiveScore } from './show-live-score';
+import { chooseEditMode, showLiveScore } from './show-live-score';
 
 afterEach(() => {
   cleanup();
@@ -15,6 +15,7 @@ async function showMove(moveBlock: ProjectBlock, moved: PlainObject) {
   const liveScore = await showLiveScore((base) => {
     base.program = program;
   });
+  chooseEditMode();
   const data = { thread: 1, block: 't1', ...moved };
   await liveScore.send({ name: 'turtle.moved', data, runTime: 0 });
   const move = document.querySelector('[data-block="t1"]') ?? document.body;

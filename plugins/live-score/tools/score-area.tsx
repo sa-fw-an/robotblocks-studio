@@ -16,6 +16,7 @@ type ScoreAreaProps = {
   playhead: Playhead;
   zoom: number;
   isPianoRoll: boolean;
+  isEditing: boolean;
   liveScore: ReturnType<typeof useLiveScore>;
   say: (words: string) => void;
   onPick: (picked: PickedNote | null) => void;
@@ -41,11 +42,12 @@ function OpenNumberBox(props: { api: PluginApi; numberBox: ReturnType<typeof use
 
 /** The score itself: every thread's staves and the playhead. It scrolls both ways; time flows left to right in every language, as sheet music is written. */
 export function ScoreArea(props: ScoreAreaProps) {
-  const { api, playhead, zoom, isPianoRoll, liveScore, say, onPick } = props;
+  const { api, playhead, zoom, isPianoRoll, isEditing, liveScore, say, onPick } = props;
   const { score, changes } = liveScore;
   const contentRef = useRef<HTMLDivElement>(null);
   const numberBox = useNumberBox(api, contentRef, say, zoom);
-  const parts = { scrollRef: playhead.scrollRef, say, openNumbers: numberBox.open, onPick, zoom };
+  const { scrollRef } = playhead;
+  const parts = { scrollRef, say, openNumbers: numberBox.open, onPick, zoom, isEditing };
   const input = useScoreInput(api, parts);
   useChangedMarks(playhead.scrollRef, score.changedBlocks);
   const width = timelineWidth(score);
@@ -53,6 +55,7 @@ export function ScoreArea(props: ScoreAreaProps) {
     <div
       ref={playhead.scrollRef}
       className="live-score-scroll"
+      data-mode={isEditing ? 'edit' : 'view'}
       dir="ltr"
       aria-label={api.text.find('title')}
       role="group"
