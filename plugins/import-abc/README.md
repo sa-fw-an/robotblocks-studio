@@ -35,6 +35,12 @@ The file is read as UTF-8 text, without any library.
 - **Broken rhythm:** `A>B` plays A 3/2 long and B 1/2; `>>` 7/4 and 1/4; `>>>` 15/8 and 1/8; `<`
   the other way round.
 - **Chords** `[CEG]2` last as long as their first note, times the length after `]`.
+- **Grace notes** `{g}` (an appoggiatura) and `{/g}` (slashed, an acciaccatura) play before the
+  next note, in its time: they start where it would, and it starts after them and plays the rest,
+  so the bar keeps its length. How long they play is the `import-song` service's
+  `graceLengths`; ABC leaves grace lengths to the player, so the lengths written inside `{}` are
+  left out. They take the key and the bar's accidentals. Grace notes before a rest are left out,
+  and a `>` or `<` after the note changes them with it.
 - **Ties:** `-` after a note or chord ties it to the next note of its pitch. Inside a chord,
   `[C-E]` ties only C. Import Music joins each tie into one held note.
 - **Tuplets:** `(3abc` plays three in the time of two. `(p:q:r` plays the next r notes p in the
@@ -64,10 +70,9 @@ The file is read as UTF-8 text, without any library.
 
 ## Left out
 
-Grace notes `{…}` (they take no time in the written rhythm), decorations other than jumps (`!…!`,
-`+…+`, `.`, `~` and the letters H to W), annotations and chord names `"…"` (so jumps written as
-words, like `"D.C."`, are left out too), slurs, lyrics `w:` and `W:`, other
-fields, `P:` parts played in an order (the music plays as written), the multi-bar overlay `(&…&)`,
+Decorations other than jumps (`!…!`, `+…+`, `.`, `~` and the letters H to W), annotations and
+chord names `"…"` (so jumps written as words, like `"D.C."`, are left out too), slurs, lyrics
+`w:` and `W:` (there are no lyric blocks), other fields, `P:` parts played in an order (the music plays as written), the multi-bar overlay `(&…&)`,
 `transpose=` and `octave=`, and instruments: every pitched part plays the piano.
 
 ## Problems it says
@@ -77,8 +82,8 @@ A file with no `X:` line holds no tune. A tune whose repeats would play too long
 
 ## Needs
 
-- `import-song`: the reader is added to its window; and its `playOrder`, `writtenPitch` and
-  `drumOnStaff`.
+- `import-song`: the reader is added to its window; and its `playOrder`, `writtenPitch`,
+  `drumOnStaff` and `graceLengths`.
 
 ## Services it gives
 
