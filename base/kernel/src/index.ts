@@ -2,8 +2,8 @@ export { makeBaseStandIns } from './base-stand-ins';
 export type { TurnedOff } from './load-order';
 export { checkCanSend } from './make-api';
 export type { BaseParts, WindowNotification } from './make-api';
-export { listTemplateBlocks } from './registry';
-export type { Registry } from './registry';
+export { listFileOpeners, listTemplateBlocks } from './registry';
+export type { ListedOpener, Registry } from './registry';
 export { findPluginsToOffer } from './plugins-to-offer';
 export {
   findNeedsThatAreOff,

@@ -163,7 +163,7 @@ async function startAll(state: KernelState, loaded: LoadedPlugin[]): Promise<Loa
   return started;
 }
 
-// Stops every plugin in reverse load order and gives back their names. Their registry entries stay.
+// Stops every plugin in reverse load order and gives back their names. Their registry entries stay, but their file openers go.
 function stopEach(state: KernelState, started: LoadedPlugin[]): string[] {
   const stopped = started.splice(0).reverse();
   for (const plugin of stopped) {
@@ -176,6 +176,7 @@ function stopEach(state: KernelState, started: LoadedPlugin[]): string[] {
     }
     state.bus.removeListeners(name);
     state.apis.delete(name);
+    state.registry.fileOpeners.delete(name);
   }
   return stopped.map((plugin) => plugin.info.name);
 }

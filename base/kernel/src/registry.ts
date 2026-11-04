@@ -1,6 +1,7 @@
 import type {
   BlockDefinition,
   ExporterDefinition,
+  FileOpener,
   PaletteDefinition,
   PieceDefinition,
   PluginContents,
@@ -37,10 +38,12 @@ export type Registry = {
   exporters: Map<string, ExporterDefinition>;
   settings: Map<string, SettingDefinition>;
   settingsActions: Map<string, SettingsActionDefinition>;
-  // These three are kept by plugin name, in load order.
+  // These four are kept by plugin name, in load order.
   memory: Map<string, PluginMemory>;
   upgrades: Map<string, UpgradeStep[]>;
   runHooks: Map<string, RunHooks>;
+  // Added with `api.files.addOpener`, while the plugin is on (05 §11.3).
+  fileOpeners: Map<string, FileOpener[]>;
 };
 
 export function makeEmptyRegistry(): Registry {
@@ -62,6 +65,7 @@ export function makeEmptyRegistry(): Registry {
     memory: new Map(),
     upgrades: new Map(),
     runHooks: new Map(),
+    fileOpeners: new Map(),
   };
 }
 
@@ -133,6 +137,8 @@ export function register(registry: Registry, plugin: string, contents: PluginCon
   if (contents.memory) registry.memory.set(plugin, contents.memory);
   if (contents.upgrades) registry.upgrades.set(plugin, contents.upgrades);
   if (contents.run) registry.runHooks.set(plugin, contents.run);
+  // Made empty now, so the plugins' openers stay in load order whenever they are added.
+  registry.fileOpeners.set(plugin, []);
 }
 
 /** Tells whether a full name, like `sound.mixer`, or a service name, like `sound`, is this plugin's. */
@@ -162,4 +168,15 @@ export function removePlugin(registry: Registry, plugin: string): void {
   registry.memory.delete(plugin);
   registry.upgrades.delete(plugin);
   registry.runHooks.delete(plugin);
+  registry.fileOpeners.delete(plugin);
+}
+
+/** A plugin's file opener, with the plugin's name, so its problem key finds the plugin's words. */
+export type ListedOpener = { plugin: string; opener: FileOpener };
+
+/** Every file opener, in load order, so the plugin loaded first is asked first (05 §11.3). */
+export function listFileOpeners(registry: Pick<Registry, 'fileOpeners'>): ListedOpener[] {
+  return [...registry.fileOpeners].flatMap(([plugin, openers]) =>
+    openers.map((opener) => ({ plugin, opener })),
+  );
 }

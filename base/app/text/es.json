@@ -468,6 +468,7 @@
     "replace": "Reemplazarlo",
     "keepBoth": "Guardar los dos",
     "fileType": "Proyecto de RobotBlocks",
+    "openableFiles": "Archivos que RobotBlocks puede abrir",
     "openFailed": "No se pudo abrir el archivo",
     "saveFailed": "No se pudo guardar el archivo",
     "saveFailedWords": "Tu proyecto sigue aquí. Inténtalo de nuevo o guárdalo en otro lugar.",

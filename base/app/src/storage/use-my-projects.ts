@@ -2,16 +2,18 @@ import { useCallback, useEffect, useState } from 'react';
 import { ProjectFileError } from '@rbs/program';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
+import { OpenerProblem } from './open-any-file';
 import type { ChooseForSameProject, SameProjectChoice } from './project-files';
 import type { ProjectStorage } from './project-storage';
 import type { ProjectSummary } from './project-store';
 
 /** A "Replace it or keep both?" question waiting for the user. */
-type PendingChoice = { title: string; answer: (choice: SameProjectChoice) => void };
+export type PendingChoice = { title: string; answer: (choice: SameProjectChoice) => void };
 
 /** The plain words for a file that can't be opened. Any other error goes on to the part that reports it. */
 export function fileProblemText(error: unknown, findText: FindText): string {
   if (error instanceof ProjectFileError) return findText(`storage.fileProblems.${error.problem}`);
+  if (error instanceof OpenerProblem) return error.words;
   throw error;
 }
 
