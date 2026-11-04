@@ -10,12 +10,14 @@ import type { ImportedPart, ImportSongService, SongsRead } from '../services';
 import english from '../text/en.json' with { type: 'json' };
 import { ImportView } from '../tools/import-view';
 
-/** What the tool did: the steps it applied, the stacks it asked the tools service to add, and what it said. */
+/** What the tool did: the steps it applied, the stacks it asked the tools service to add, what it said,
+ * and the tool windows it asked the app to open. */
 export type ToolRecord = {
   applied: EditStep[];
   added: NewBlock[][][];
   announced: string[];
   unsavedWork: boolean[];
+  openedTools: string[];
 };
 
 // A plugin's tests may not import another plugin, so each need is a stand-in (03 §13).
@@ -28,7 +30,10 @@ function standIn(
   return { info: { ...label, needs }, load: () => Promise.resolve({ start }) };
 }
 
+// The fake reader's words name the key, like "The fake reader says broken.".
 function findEnglish(fullKey: string): string {
+  const [plugin, key] = fullKey.split('.');
+  if (plugin === 'fake-reader') return `The fake reader says ${key ?? ''}.`;
   let found: PlainValue = { [info.name]: english };
   for (const part of fullKey.split('.')) {
     if (!isPlainObject(found)) return fullKey;
@@ -88,14 +93,13 @@ export function quarterNotes(name: string, count: number, isDrums = false): Impo
 }
 
 // A stand-in reader of `.fake` files: the file's text is a key of the `songs` it is handed, else a problem.
-function fakeReader(record: ToolRecord, songs: Record<string, SongsRead>): PluginContents['start'] {
+function fakeReader(songs: Record<string, SongsRead>): PluginContents['start'] {
   return (api) => {
-    api.services.get<ImportSongService>('import-song').addReader({
-      extensions: ['.fake'],
-      read: (bytes) => songs[new TextDecoder().decode(bytes)] ?? { problem: 'broken' },
-      findText: (key) => `The fake reader says ${key}.`,
-      announce: (key) => record.announced.push(`fake ${key}`),
-    });
+    const read = (bytes: Uint8Array) =>
+      songs[new TextDecoder().decode(bytes)] ?? { problem: 'broken' };
+    api.services
+      .get<ImportSongService>('import-song')
+      .addReader({ extensions: ['.fake'], read }, api);
   };
 }
 
@@ -103,6 +107,7 @@ function startTool(record: ToolRecord, songs: Record<string, SongsRead>) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.announce = (key) => record.announced.push(key);
+  base.openTool = (name) => record.openedTools.push(name);
   base.program = {
     ...base.program,
     read: () => PROJECT,
@@ -123,7 +128,7 @@ function startTool(record: ToolRecord, songs: Record<string, SongsRead>) {
       }),
       standIn('drums'),
       standIn('logic'),
-      standIn('fake-reader', fakeReader(record, songs), [info.name]),
+      standIn('fake-reader', fakeReader(songs), [info.name]),
     ],
     chosen: [info.name, 'fake-reader'],
     base,
@@ -133,12 +138,28 @@ function startTool(record: ToolRecord, songs: Record<string, SongsRead>) {
   });
 }
 
+/** Starts Import Music with its needs as stand-ins, and a reader of `.fake` files that gives these songs by the file's text. */
+export async function startImport(songs: Record<string, SongsRead>) {
+  const record: ToolRecord = {
+    applied: [],
+    added: [],
+    announced: [],
+    unsavedWork: [],
+    openedTools: [],
+  };
+  return { record, kernel: await startTool(record, songs) };
+}
+
+/** Draws Import Music's window, as the app does when the tool opens. */
+export function showImportWindow({ record, kernel }: Awaited<ReturnType<typeof startImport>>) {
+  render(<ImportView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />);
+}
+
 /** Shows Import Music with its needs as stand-ins, and a reader of `.fake` files that gives these songs by the file's text. */
 export async function showImport(songs: Record<string, SongsRead>) {
-  const record: ToolRecord = { applied: [], added: [], announced: [], unsavedWork: [] };
-  const kernel = await startTool(record, songs);
-  render(<ImportView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />);
-  return record;
+  const started = await startImport(songs);
+  showImportWindow(started);
+  return started.record;
 }
 
 /** Picks a file of this name and text in the window's file picker, and waits for it to be read. */

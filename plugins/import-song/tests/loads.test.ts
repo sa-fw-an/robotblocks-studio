@@ -1,11 +1,11 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { listFileOpeners, makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import type { PluginContents } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import contents from '../main';
 import info from '../plugin';
-import type { ImportSongService, SongReader } from '../services';
+import type { ImportSongService } from '../services';
 
 // A plugin's tests may not import another plugin, so each need is a stand-in (03 §13).
 function standIn(name: string, standInContents: PluginContents = {}): CatalogEntry {
@@ -38,17 +38,25 @@ test('the plugin loads and starts with only its needs, with its tool and tool bl
 
 test('a reader added to the service is listed for the window', async () => {
   const kernel = await startWithOnlyItsNeeds();
-  const service = kernel.apiFor(info.name).services.get<ImportSongService>('import-song');
-  const reader: SongReader = {
-    extensions: ['.abc'],
-    read: () => ({ songs: [] }),
-    findText: (key) => key,
-    announce: () => undefined,
-  };
+  const api = kernel.apiFor(info.name);
+  const service = api.services.get<ImportSongService>('import-song');
 
-  service.addReader(reader);
+  service.addReader({ extensions: ['.abc'], read: () => ({ songs: [] }) }, api);
 
-  expect(service.listReaders()).toEqual([reader]);
+  expect(service.listReaders().map((reader) => reader.extensions)).toEqual([['.abc']]);
+});
+
+test("an added reader's file opener is added with the reader plugin's own api", async () => {
+  const kernel = await startWithOnlyItsNeeds();
+  const api = kernel.apiFor(info.name);
+  const service = api.services.get<ImportSongService>('import-song');
+
+  service.addReader({ extensions: ['.abc'], read: () => ({ songs: [] }) }, api);
+
+  const openers = listFileOpeners(kernel.registry);
+  expect(openers.map(({ plugin, opener }) => [plugin, opener.extensions])).toEqual([
+    [info.name, ['.abc']],
+  ]);
 });
 
 test('stopping the plugin leaves nothing behind', async () => {
