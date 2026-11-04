@@ -25,7 +25,7 @@ The file is read as UTF-8 text, without any library.
   and locrian, each with its own signature (D dorian has no sharps). `none` and `HP` have no
   signature; `Hp`, the bagpipes', has F♯ and C♯. Accidentals after the key, like `K:D =c`, change
   those letters; with `exp` they are the whole signature.
-- **Notes** (`abc-scan.ts`, `abc-voice.ts`): `^` sharp, `_` flat, `=` natural, `^^` and `__`
+- **Notes** (`abc-scan.ts` reads each line as the things in `abc-tokens.ts`; `abc-voice.ts`): `^` sharp, `_` flat, `=` natural, `^^` and `__`
   double; capitals are octave 4 (C is middle C), small letters octave 5, and each `'` goes up an
   octave and each `,` down. Lengths multiply the unit: `2`, `/2`, `3/2`, `/` (a half) and `//` (a
   quarter). Rests `z` and `x`; `Z4` and `X4` rest for 4 whole bars.

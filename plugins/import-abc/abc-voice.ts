@@ -14,7 +14,7 @@ import type {
 } from '../import-song/services';
 import type { Meter } from './abc-fields';
 import type { Signature } from './abc-key';
-import type { AbcNote, AbcToken } from './abc-scan';
+import type { AbcNote, AbcToken } from './abc-tokens';
 
 /** What the ABC reader uses of the `import-song` service. */
 export type ReaderTools = Pick<
