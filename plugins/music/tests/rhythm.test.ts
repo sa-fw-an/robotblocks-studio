@@ -177,6 +177,25 @@ test('the note after a held pitch says which hertz it holds on, so sheet music c
   expect(second).toMatchObject({ heldHz: [world.sound.notes[0]?.hz] });
 });
 
+test('a pitch held through three chords names the pitch blocks it is held on from', () => {
+  const world = makeFakeWorld({
+    mouths: [
+      mouthOf([note, { value: '1/4' }], [note, { value: '1/4' }], [note, { value: '1/4' }]),
+      mouthOf([pitch, { pitch: SOL_4 }], [pitch, { pitch: MI_4 }]),
+      mouthOf([pitch, { pitch: SOL_4 }], [pitch, { pitch: DO_4 }]),
+      mouthOf([pitch, { pitch: SOL_4 }], [pitch, { pitch: LA_4 }]),
+    ],
+  });
+
+  runBlock(tie, world);
+
+  // The fake world names every block block1, so the third chord's sol is held on from two of them.
+  const [first, second, third] = notesPlayed(world);
+  expect(first).not.toHaveProperty('heldFromBlocks');
+  expect(second).toMatchObject({ heldFromBlocks: [['block1'], []] });
+  expect(third).toMatchObject({ heldFromBlocks: [['block1', 'block1'], []] });
+});
+
 test('a pitch three chords share in a tie is struck once and sounds until the last chord ends', () => {
   const world = makeFakeWorld({
     mouths: [
