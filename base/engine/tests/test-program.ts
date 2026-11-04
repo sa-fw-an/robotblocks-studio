@@ -60,6 +60,7 @@ export function makeApi(project: () => Project, services: Record<string, object>
       store: () => Promise.reject(new Error('No assets here')),
       read: () => Promise.resolve(undefined),
     },
+    files: { addOpener: () => () => undefined },
   };
 }
 
