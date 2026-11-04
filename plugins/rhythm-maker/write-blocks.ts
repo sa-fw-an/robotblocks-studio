@@ -1,4 +1,4 @@
-import { fractionToText, subtractFractions } from '@rbs/plugin-api';
+import { compareFractions, fractionToText, subtractFractions } from '@rbs/plugin-api';
 import type {
   BlockId,
   Change,
@@ -106,9 +106,7 @@ export function mergedValues(rulers: readonly Ruler[]): Fraction[] {
   for (const ruler of rulers) {
     for (const start of cellStarts(ruler)) places.set(fractionToText(start), start);
   }
-  const sorted = [...places.values()].toSorted(
-    (first, second) => first.top * second.bottom - second.top * first.bottom,
-  );
+  const sorted = [...places.values()].toSorted(compareFractions);
   return sorted.slice(1).map((place, index) => subtractFractions(place, sorted[index] ?? place));
 }
 
