@@ -1,8 +1,15 @@
-/* The Live score's toolbar: quiet buttons that show when they are on with a soft tint, not a
-   solid fill, so the score stays the loudest thing in the window (11 §6.4). */
+/* The Live score's toolbar: quiet square icon buttons that show when they are on with a soft tint,
+   not a solid fill, so the score stays the loudest thing in the window (11 §6.4). Every control fits
+   one row at the window's opening width; a narrow window wraps it. */
 
-.live-score .live-score-switch button,
-.live-score button.live-score-toggle {
+.live-score .live-score-toolbar {
+  gap: 0.375rem;
+}
+
+.live-score button.live-score-icon-button {
+  gap: 0.375rem;
+  padding: 0;
+  border: 1px solid transparent;
   color: var(--ui-muted);
   font-weight: 500;
   transition:
@@ -10,35 +17,57 @@
     color var(--rbs-motion-fast) var(--rbs-ease-out);
 }
 
-/* Staff and Piano roll: two halves of one framed switch. */
+/* The words are the button's name and its tip; they show beside the icon only where nothing hovers. */
+.live-score .live-score-words {
+  display: none;
+}
+
+@media (hover: none) {
+  .live-score .live-score-words {
+    display: inline;
+  }
+
+  .live-score button.live-score-icon-button {
+    padding-inline: 0.75rem;
+  }
+}
+
+/* Two halves of one framed switch, like Staff and Piano roll. */
 .live-score .live-score-switch {
   display: inline-flex;
-  overflow: hidden;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-control);
   background: var(--ui-panel);
 }
 
-.live-score .live-score-switch button {
+.live-score .live-score-switch button.live-score-icon-button {
   border: none;
   border-radius: 0;
-  background: transparent;
 }
 
-.live-score .live-score-switch button + button {
+.live-score .live-score-switch button:first-child {
+  border-start-start-radius: var(--rbs-radius-control);
+  border-end-start-radius: var(--rbs-radius-control);
+}
+
+.live-score .live-score-switch button:last-child {
   border-inline-start: 1px solid var(--ui-border);
+  border-start-end-radius: var(--rbs-radius-control);
+  border-end-end-radius: var(--rbs-radius-control);
 }
 
-.live-score .live-score-switch button[aria-pressed='true'],
-.live-score button.live-score-toggle[aria-pressed='true'] {
-  border-color: var(--ui-border);
+.live-score button.live-score-icon-button[aria-pressed='true'] {
   background: var(--rbs-surface-selected);
   color: var(--ui-text);
 }
 
+/* Follow stands alone, so it keeps a frame like the switches'. */
+.live-score .live-score-toolbar > button.live-score-icon-button {
+  border-color: var(--ui-border);
+}
+
 @media (hover: hover) {
-  .live-score .live-score-switch button:not([aria-pressed='true']):hover,
-  .live-score button.live-score-toggle:not([aria-pressed='true']):hover {
+  .live-score button.live-score-icon-button:not([aria-pressed='true']):hover {
     background: var(--rbs-surface-hover);
     color: var(--ui-text);
   }
@@ -65,7 +94,8 @@
 }
 
 .live-score button.live-score-zoom-reset {
-  min-width: 4rem;
+  min-width: 3.25rem;
+  padding-inline: 0.25rem;
   border: none;
   background: transparent;
   color: var(--ui-muted);

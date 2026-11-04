@@ -3,6 +3,21 @@ import type { Locator, Page } from '@playwright/test';
 import { openApp, pickPreset, workspace } from './app-page';
 import { openTestProject } from './stage-page';
 
+/** Turns on Edit in an open Live score, which opens in View. */
+export async function chooseEditMode(tool: Locator): Promise<void> {
+  const edit = tool.getByRole('button', { name: 'Edit', exact: true });
+  await edit.click();
+  await expect(edit).toHaveAttribute('aria-pressed', 'true');
+}
+
+/** Presses Zoom in once for each percentage, waiting for each to show. */
+export async function zoomInThrough(tool: Locator, percents: string[]): Promise<void> {
+  for (const percent of percents) {
+    await tool.getByRole('button', { name: 'Zoom in' }).click();
+    await expect(tool.getByRole('button', { name: /back to normal size/ })).toHaveText(percent);
+  }
+}
+
 /** Opens a test project with a Live score block, opens the score, plays the project and waits for `drawn` to show. The default plays G4 then C3 in D major, so a grand staff shows. */
 export async function playIntoLiveScore(
   page: Page,

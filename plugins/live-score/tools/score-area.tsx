@@ -4,9 +4,11 @@ import type { LiveScore } from '../live-score';
 import { timelineWidth, timeX } from '../timeline';
 import { CondensedRows } from './condensed-rows';
 import type { PickedNote } from './note-actions';
+import { ScrollEdgeContext, useScrollEdge } from './key-in-force';
 import { NumberBox } from './number-box';
 import { ScoreRows } from './score-rows';
 import { useChangedMarks } from './use-changed-marks';
+import { useFirstRowFloor } from './use-first-row-floor';
 import { NAME_WIDTH } from './staff-name';
 import type { useLiveScore } from './use-live-score';
 import { useNumberBox } from './use-number-box';
@@ -78,6 +80,8 @@ export function ScoreArea(props: ScoreAreaProps) {
     openNumbers: numberBox.open,
   });
   useChangedMarks(playhead.scrollRef, score.changedBlocks);
+  useFirstRowFloor(playhead.scrollRef, ROOM_BELOW_PIXELS * zoom);
+  const scrollEdge = useScrollEdge(playhead.scrollRef, zoom);
   const width = timelineWidth(score);
   return (
     <div
@@ -95,7 +99,9 @@ export function ScoreArea(props: ScoreAreaProps) {
         className="live-score-content"
         style={{ width: NAME_WIDTH + width, zoom, paddingBottom: ROOM_BELOW_PIXELS }}
       >
-        <ScoreDrawing {...props} score={score} changes={changes} width={width} />
+        <ScrollEdgeContext value={scrollEdge}>
+          <ScoreDrawing {...props} score={score} changes={changes} width={width} />
+        </ScrollEdgeContext>
         <PlayheadLine playhead={playhead} />
         <OpenNumberBox api={api} numberBox={numberBox} />
       </div>

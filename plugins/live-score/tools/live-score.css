@@ -18,9 +18,11 @@
 
 /* The score scrolls both ways inside a frame; the staff names stay in view on the left. */
 /* The frame wraps the music: as tall as its staves and as wide as its bars, then it scrolls. Below
-   it is the window's own background, never an empty frame; nothing is stretched to fill the room. */
+   it is the window's own background, never an empty frame; nothing is stretched to fill the room.
+   It never shrinks below its first staff row (use-first-row-floor.ts): a short window scrolls instead. */
 .live-score-scroll {
   flex: 0 1 auto;
+  box-sizing: border-box;
   align-self: flex-start;
   max-width: 100%;
   min-height: 0;
