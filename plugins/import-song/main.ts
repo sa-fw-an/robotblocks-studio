@@ -1,6 +1,7 @@
 import { definePlugin } from '@rbs/plugin-api';
 import importMusicBlock from './blocks/import-music';
 import { drumOf, instrumentOf } from './general-midi';
+import { graceLengths } from './grace-notes';
 import { playOrder } from './play-order';
 import type { ImportSongService, SongReader } from './services';
 import { drumOnStaff } from './staff-drums';
@@ -34,6 +35,7 @@ export default definePlugin({
       instrumentOf,
       drumOf,
       drumOnStaff,
+      graceLengths,
       playOrder,
       writtenPitch,
     };

@@ -115,6 +115,12 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
     the bar that ends the repeat says it is played again after the jump (`isRepeatedAfterJump`).
   - **Too long:** bars that would play more than 20000 bars, which only a broken file makes (like
     a D.C. in every bar), give no order, so the reader says the file plays too long.
+- `graceLengths(mainLength, group)`: how long each grace note before a main note plays. Grace
+  notes take their time from the start of the main note, which plays the rest, so the bar keeps
+  its length. A slashed group (acciaccatura) is crushed in: a 32nd note each, but at most half the
+  main note in all. An unslashed group (appoggiatura) leans on the beat: its written lengths when
+  the file gives every one and they are shorter than the main note, else half the main note (two
+  thirds of a dotted one), shared evenly.
 - `writtenPitch(letter, alter, octave)`: a written pitch, like F♯4, as its MIDI key and its
   spelling (`fa#`, octave 4). B♯3 sounds as middle C but keeps its octave 3. A quarter tone or a
   triple sharp sounds at the nearest key, spelled by the song's key.
