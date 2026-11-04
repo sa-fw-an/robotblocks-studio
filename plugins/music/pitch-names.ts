@@ -70,6 +70,22 @@ export function pitchNameToText(text: string): string {
   return `${name.base}${accidentalSigns(name.accidental, '♯', '♭')}`;
 }
 
+// The seven names each pitch-names setting shows, from C (do) up.
+const NAMES_OF_STYLE: Record<string, readonly string[]> = {
+  solfege: SOLFEGE,
+  letters: LETTERS,
+  'east-indian': EAST_INDIAN,
+};
+
+/** A pitch as people read it in a pitch-names setting's style, like `B♭ 4`, `ti♭ 4` or `ni♭ 4`. */
+export function pitchToTextInStyle(pitch: PitchValue, style: string): string {
+  const name = readPitchName(pitch.name);
+  if (name === undefined) return pitchToText(pitch);
+  const names = NAMES_OF_STYLE[style] ?? SOLFEGE;
+  const base = names[letterIndexOf(name.base)] ?? name.base;
+  return `${base}${accidentalSigns(name.accidental, '♯', '♭')} ${String(pitch.octave)}`;
+}
+
 /** The pitch as people read it, like `fa♯ 4`. */
 export function pitchToText(pitch: PitchValue): string {
   return `${pitchNameToText(pitch.name)} ${String(pitch.octave)}`;
