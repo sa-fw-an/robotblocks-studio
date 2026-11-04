@@ -1,5 +1,6 @@
 import type { KeyboardEvent, ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
+import type { MusicKeyService, MusicPitchesService } from '../../music/services';
 import type { Pitch } from '../write-blocks';
 import { columnSeconds } from './use-sweep-player';
 import type { Scanner } from './use-scanner';
@@ -14,10 +15,12 @@ const ARROW_MOVES: Record<string, Place> = {
 };
 const PERCENT = 100;
 
-/** The pitch as people read it, with ♯ and ♭, like `fa♯ 5`. */
-function pitchLabel(pitch: Pitch | undefined): string {
+// Named as it is written: spelled for the project's key, in the person's pitch names, like `ti♭ 4` in F major.
+function pitchLabel(api: PluginApi, pitch: Pitch | undefined): string {
   if (pitch === undefined) return '';
-  return `${pitch.name.replace(/#/g, '♯').replace(/(?<=.)b/g, '♭')} ${String(pitch.octave)}`;
+  const semitones = api.services.get<MusicPitchesService>('music.pitches').semitonesOf(pitch);
+  if (semitones === undefined) return `${pitch.name} ${String(pitch.octave)}`;
+  return api.services.get<MusicKeyService>('music.key').pitchWordsInProjectKey(semitones);
 }
 
 function keepInside(number: number, count: number): number {
@@ -46,7 +49,7 @@ type CellProps = PartProps & { place: Place; isOn: boolean };
 function Cell({ api, scanner, place, isOn }: CellProps): ReactNode {
   const name = api.text
     .find('cell')
-    .replace('{pitch}', pitchLabel(scanner.pitches[place.row]))
+    .replace('{pitch}', pitchLabel(api, scanner.pitches[place.row]))
     .replace('{column}', String(place.column + 1))
     .replace('{state}', api.text.find(isOn ? 'on' : 'off'));
   // Only the first cell is a Tab stop; the arrow keys reach the others.
@@ -112,7 +115,7 @@ export function NoteGrid({ api, scanner }: PartProps): ReactNode {
     <div className="lego-scanner-frame" dir="ltr">
       <ul className="lego-scanner-names" aria-hidden="true">
         {scanner.pitches.map((pitch, row) => (
-          <li key={row}>{pitchLabel(pitch)}</li>
+          <li key={row}>{pitchLabel(api, pitch)}</li>
         ))}
       </ul>
       <div className={picture === undefined ? 'lego-scanner-board is-empty' : 'lego-scanner-board'}>
