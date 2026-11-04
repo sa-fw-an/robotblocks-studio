@@ -1,5 +1,5 @@
 import { makeFraction } from '@rbs/plugin-api';
-import type { AbcToken } from './abc-scan';
+import type { AbcToken } from './abc-tokens';
 import { newBar } from './abc-voice';
 import type { AbcBar, AbcVoice } from './abc-voice';
 
@@ -8,7 +8,10 @@ type BarToken = Extract<AbcToken, { kind: 'bar' }>;
 const NO_TIME = makeFraction(0, 1);
 
 function isEmpty(bar: AbcBar): boolean {
-  return bar.notes.length === 0 && bar.changes.length === 0 && bar.length.top === 0;
+  const { notes, changes, length, repeat } = bar;
+  return (
+    notes.length === 0 && changes.length === 0 && length.top === 0 && repeat.jumps.length === 0
+  );
 }
 
 // A bar line with nothing before it, like the `|:` a tune starts with, makes no bar: its repeat

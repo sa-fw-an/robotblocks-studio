@@ -1,8 +1,10 @@
-import { fractionToText } from '@rbs/plugin-api';
+import { fractionToText, makeFraction, multiplyFractions } from '@rbs/plugin-api';
 import type { BarRepeat, ImportedNote, NamedSong, SongsRead } from '../../import-song/services';
 import type { ReaderTools } from '../abc-voice';
 import { readAbcSongs } from '../read-abc';
 
+// In the stand-ins, a slashed grace note plays a 32nd note; others share half the main note.
+const CRUSHED = makeFraction(1, 32);
 const LETTER_STEPS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 
 /** The bars each voice's repeats were handed over as, for the tests of repeat signs. */
@@ -17,10 +19,16 @@ const TOOLS: ReaderTools = {
     return { key, pitch: { name: letter + signs, octave } };
   },
   drumOnStaff: (step, octave) => `drum on ${step}${String(octave)}`,
+  drumOf: (key) => `drum key ${String(key)}`,
+  instrumentOf: (program) => `program ${String(program)}`,
   playOrder: (bars) => {
     handedBars.push([...bars]);
     return bars.map((_bar, index) => index);
   },
+  graceLengths: (main, { isSlashed, written }) =>
+    written.map(() =>
+      isSlashed ? CRUSHED : multiplyFractions(main, makeFraction(1, 2 * written.length)),
+    ),
 };
 
 /** What the reader makes of an ABC file's text. */

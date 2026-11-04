@@ -2,11 +2,14 @@
  * `X:` to `K:`) and its body, the music. Comments are taken out. */
 export type AbcTune = { headerLines: string[]; bodyLines: string[] };
 
+import { isMidiLine } from './abc-midi';
+
 const FIELD_LINE = /^[A-Za-z+]:/;
 
-// `%` starts a comment to the end of the line, and a line of `%%` is a directive for other programs.
+// `%` starts a comment to the end of the line, and a line of `%%` is a directive for other
+// programs, kept only when it says how MIDI plays a voice.
 function withoutComment(line: string): string {
-  if (line.startsWith('%%')) return '';
+  if (line.startsWith('%%')) return isMidiLine(line) ? line : '';
   const comment = line.indexOf('%');
   return comment === -1 ? line : line.slice(0, comment);
 }
@@ -45,5 +48,6 @@ export function splitTunes(text: string): AbcTune[] {
     else if (tune !== undefined) tune.push(line);
     else if (tunes.length === 0) fileHeader.push(line);
   }
-  return tunes.map((each) => splitTune(each, fileHeader.filter(isFieldLine)));
+  const sharedLines = fileHeader.filter((line) => isFieldLine(line) || isMidiLine(line));
+  return tunes.map((each) => splitTune(each, sharedLines));
 }

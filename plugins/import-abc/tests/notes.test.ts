@@ -124,8 +124,8 @@ test('& starts more notes from the start of the bar', () => {
   ]);
 });
 
-test('comments, decorations, annotations, chord names, slurs and grace notes take no time', () => {
-  const music = 'C !trill! D "Am" E {g}F (G A) .B ~c T d % a comment F F';
+test('comments, decorations, annotations, chord names and slurs take no time', () => {
+  const music = 'C !trill! D "Am" E F (G A) .B ~c T d % a comment F F';
 
   expect(notesOf(tune(music)).map((note) => note.split(' ')[0])).toEqual([
     'C4',
@@ -138,6 +138,27 @@ test('comments, decorations, annotations, chord names, slurs and grace notes tak
     'C5',
     'D5',
   ]);
+});
+
+test('a slashed grace note plays at the start of its main note, which plays the rest', () => {
+  expect(notesOf(tune('{/g}A2 B'))).toEqual(['G5 0 1/32', 'A4 1/32 7/32', 'B4 1/4 1/8']);
+});
+
+test('grace notes take the key signature, and may lead to a chord', () => {
+  expect(notesOf(tune('{gf}[AC]2', 'G'))).toEqual([
+    'G5 0 1/16',
+    'F#5 1/16 1/16',
+    'A4 1/8 1/8',
+    'C4 1/8 1/8',
+  ]);
+});
+
+test('grace notes before a rest are left out', () => {
+  expect(notesOf(tune('{g}z A'))).toEqual(['A4 1/8 1/8']);
+});
+
+test('a grace note stays inside its main note when > lengthens it', () => {
+  expect(notesOf(tune('{/g}A>B'))).toEqual(['G5 0 3/64', 'A4 3/64 9/64', 'B4 3/16 1/16']);
 });
 
 test('lyrics under the music are left out', () => {

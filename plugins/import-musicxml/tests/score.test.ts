@@ -72,10 +72,10 @@ test('repeat bar lines and endings mark each measure, so the measures can be pla
   );
 
   expect(handedBars[0]).toEqual([
-    { startsRepeat: true, endsRepeat: 0, endings: [] },
-    { startsRepeat: false, endsRepeat: 2, endings: [1] },
-    { startsRepeat: false, endsRepeat: 0, endings: [2] },
-    { startsRepeat: false, endsRepeat: 0, endings: [] },
+    { startsRepeat: true, endsRepeat: 0, endings: [], isRepeatedAfterJump: false, jumps: [] },
+    { startsRepeat: false, endsRepeat: 2, endings: [1], isRepeatedAfterJump: false, jumps: [] },
+    { startsRepeat: false, endsRepeat: 0, endings: [2], isRepeatedAfterJump: false, jumps: [] },
+    { startsRepeat: false, endsRepeat: 0, endings: [], isRepeatedAfterJump: false, jumps: [] },
   ]);
 });
 

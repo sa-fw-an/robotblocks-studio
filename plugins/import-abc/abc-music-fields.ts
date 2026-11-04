@@ -1,6 +1,7 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { readMeter, readNoteLength, readTempo } from './abc-fields';
 import { readKeyField } from './abc-key';
+import { readMidiLine } from './abc-midi';
 import type { AbcVoice } from './abc-voice';
 
 // A drum staff has no key, so its key fields change no key.
@@ -31,4 +32,13 @@ export function playField(voice: AbcVoice, name: string, value: string): void {
     if (quartersPerMinute === undefined) return;
     voice.bar.changes.push({ at: voice.at, kind: 'tempo', quartersPerMinute });
   }
+}
+
+/** A `%%MIDI` line in the music, for the voice being written. A part plays one instrument, so a
+ * program after the voice's first note is left out. Channel 10 makes it a drum part. */
+export function playMidi(voice: AbcVoice, line: string): void {
+  const midi = readMidiLine(voice.midi, line);
+  const hasPlayed = voice.bar.notes.length > 0 || voice.bars.some((bar) => bar.notes.length > 0);
+  voice.midi = hasPlayed ? { ...midi, program: voice.midi.program } : midi;
+  if (midi.isDrumChannel) voice.isDrums = true;
 }

@@ -2,7 +2,7 @@ import { runHeadless } from '@rbs/engine';
 import { isList, isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import { expect } from 'vitest';
-import type { ImportSongService } from '../../../plugins/import-song/services';
+import type { ImportSongService, SongsRead } from '../../../plugins/import-song/services';
 import { addParts, songParts } from '../../../plugins/import-song/song-parts';
 import { openProject, startTestBase } from './test-base';
 import type { TestBase } from './test-base';
@@ -41,12 +41,18 @@ export async function startEmpty(): Promise<TestBase> {
   return base;
 }
 
-/** Reads a file as Import Music does, by its name's ending, and adds every part of its first song. */
-export function importInto(base: TestBase, fileName: string, bytes: Uint8Array): void {
+/** Reads a file as Import Music does, with the reader of its name's ending. */
+export function readFile(base: TestBase, fileName: string, bytes: Uint8Array): SongsRead {
   const api = base.kernel.apiFor('import-song');
   const readers = api.services.get<ImportSongService>('import-song').listReaders();
   const reader = readers.find((each) => each.extensions.some((end) => fileName.endsWith(end)));
-  const read = reader?.read(bytes) ?? { problem: 'no reader' };
+  return reader?.read(bytes) ?? { problem: 'no reader' };
+}
+
+/** Reads a file as Import Music does, and adds every part of its first song. */
+export function importInto(base: TestBase, fileName: string, bytes: Uint8Array): void {
+  const api = base.kernel.apiFor('import-song');
+  const read = readFile(base, fileName, bytes);
   if ('problem' in read) throw new Error(`The file was not read: ${read.problem}`);
   const song = read.songs[0]?.song;
   if (song === undefined) throw new Error('The file has no song');

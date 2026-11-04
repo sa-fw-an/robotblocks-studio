@@ -105,6 +105,22 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
   last forward repeat sign, or to just after the last repeat or last ending. Each ending (volta)
   plays only on its own passes; with endings, the repeat plays as many times as the largest
   ending number. A repeat marked to play more than 16 times plays 16 times.
+  - **Jumps:** a bar may hold jump marks. D.C. (da capo) at a bar's end goes back to the start,
+    and D.S. (dal segno) to the nearest segno sign before it (or the start when there is none),
+    each once, after the bar's own repeat is done. After a jump back, Fine at a bar's end ends the
+    piece, and To Coda goes on to the next coda sign. A file with no To Coda may draw the coda
+    sign at both places, so then the first of two coda signs acts as To Coda. A plain D.C. with a
+    Fine in the music plays al Fine, and with a To Coda al Coda, as musicians read it.
+  - **Repeats after a jump** play once, as the standard rule is: only the last ending plays, unless
+    the bar that ends the repeat says it is played again after the jump (`isRepeatedAfterJump`).
+  - **Too long:** bars that would play more than 20000 bars, which only a broken file makes (like
+    a D.C. in every bar), give no order, so the reader says the file plays too long.
+- `graceLengths(mainLength, group)`: how long each grace note before a main note plays. Grace
+  notes take their time from the start of the main note, which plays the rest, so the bar keeps
+  its length. A slashed group (acciaccatura) is crushed in: a 32nd note each, but at most half the
+  main note in all. An unslashed group (appoggiatura) leans on the beat: its written lengths when
+  the file gives every one and they are shorter than the main note, else half the main note (two
+  thirds of a dotted one), shared evenly.
 - `writtenPitch(letter, alter, octave)`: a written pitch, like F♯4, as its MIDI key and its
   spelling (`fa#`, octave 4). B♯3 sounds as middle C but keeps its octave 3. A quarter tone or a
   triple sharp sounds at the nearest key, spelled by the song's key.

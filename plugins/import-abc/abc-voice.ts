@@ -14,10 +14,14 @@ import type {
 } from '../import-song/services';
 import type { Meter } from './abc-fields';
 import type { Signature } from './abc-key';
-import type { AbcNote, AbcToken } from './abc-scan';
+import type { VoiceMidi } from './abc-midi';
+import type { AbcNote, AbcToken } from './abc-tokens';
 
 /** What the ABC reader uses of the `import-song` service. */
-export type ReaderTools = Pick<ImportSongService, 'writtenPitch' | 'drumOnStaff' | 'playOrder'>;
+export type ReaderTools = Pick<
+  ImportSongService,
+  'writtenPitch' | 'drumOnStaff' | 'drumOf' | 'instrumentOf' | 'playOrder' | 'graceLengths'
+>;
 
 /** One bar of a voice: its notes and changes, timed from the bar's start, how long it lasts, and its place in the repeats. */
 export type AbcBar = {
@@ -31,6 +35,7 @@ export type AbcBar = {
 export type AbcVoice = {
   name: string;
   isDrums: boolean;
+  midi: VoiceMidi;
   signature: Signature;
   meter: Meter | 'none';
   unit: Fraction;
@@ -45,14 +50,20 @@ export type AbcVoice = {
   tuplet: { factor: Fraction; notesLeft: number } | undefined;
   // How much longer or shorter `>` or `<` makes the next note.
   broken: Fraction | undefined;
-  // The last note or rest, so a `>` after it can lengthen it.
-  lastSound: { notes: ImportedNote[]; length: Fraction } | undefined;
+  // The last note or rest, with its grace notes, so a `>` after it can lengthen it.
+  lastSound: { start: Fraction; notes: ImportedNote[]; length: Fraction } | undefined;
+  // Grace notes waiting for the note they lead to.
+  graces: GraceToken | undefined;
   // The ending the bars now being written are in, like [1].
   endings: number[];
 };
 
 type SoundToken = Extract<AbcToken, { kind: 'sound' }>;
 type TupletToken = Extract<AbcToken, { kind: 'tuplet' }>;
+type GraceToken = Extract<AbcToken, { kind: 'grace' }>;
+/** Where a note starts, from the bar's start, and how long it lasts. */
+type Placed = { start: Fraction; length: Fraction };
+type Graces = { notes: ImportedNote[]; end: Fraction };
 
 const NO_TIME = makeFraction(0, 1);
 
@@ -62,7 +73,7 @@ export function newBar(endings: number[], startsRepeat: boolean): AbcBar {
     notes: [],
     changes: [],
     length: NO_TIME,
-    repeat: { startsRepeat, endsRepeat: 0, endings },
+    repeat: { startsRepeat, endsRepeat: 0, endings, isRepeatedAfterJump: false, jumps: [] },
   };
 }
 
@@ -82,9 +93,9 @@ function soundLength(voice: AbcVoice, written: Fraction): Fraction {
 }
 
 function moveOn(voice: AbcVoice, notes: ImportedNote[], length: Fraction): void {
+  voice.lastSound = { start: voice.at, notes, length };
   voice.at = addFractions(voice.at, length);
   if (compareFractions(voice.at, voice.bar.length) > 0) voice.bar.length = voice.at;
-  voice.lastSound = { notes, length };
 }
 
 // A written accidental holds to the bar line for that letter and octave; a tie carries a pitch
@@ -98,15 +109,20 @@ function alterOf(voice: AbcVoice, note: AbcNote, place: string): number {
   return voice.tiedAlters.get(place) ?? voice.barAccidentals.get(place) ?? signed;
 }
 
-// `alter` is the note's pitch after the bar's accidentals, a tie and the key signature.
+// `alter` is the note's pitch after the bar's accidentals, a tie and the key signature. On MIDI's
+// drum channel each pitch is a General MIDI drum key, as abc2midi plays it; else a drum is its staff place.
 function soundNote(
   voice: AbcVoice,
   note: AbcNote & { alter: number },
-  length: Fraction,
+  { start, length }: Placed,
   tools: ReaderTools,
 ): ImportedNote | undefined {
   const { alter } = note;
-  const placed = { start: voice.at, length, isTiedToNext: note.isTied };
+  const placed = { start, length, isTiedToNext: note.isTied };
+  if (voice.midi.isDrumChannel) {
+    const key = tools.writtenPitch(note.letter, alter, note.octave)?.key ?? 0;
+    return { ...placed, key, drum: tools.drumOf(key) };
+  }
   if (voice.isDrums) {
     const key = tools.writtenPitch(note.letter, 0, note.octave)?.key ?? 0;
     return { ...placed, key, drum: tools.drumOnStaff(note.letter, note.octave, 'normal') };
@@ -115,26 +131,55 @@ function soundNote(
   return written === undefined ? undefined : { ...placed, ...written };
 }
 
-/** Writes a note or chord at the voice's place, with each pitch's accidental, and moves on. */
+// Grace notes take their time from the start of the note they lead to, as `graceLengths` says.
+// Gives them, and where they end, which is where the note now starts.
+function playGraces(voice: AbcVoice, mainLength: Fraction, tools: ReaderTools): Graces {
+  const graces = voice.graces;
+  voice.graces = undefined;
+  if (graces === undefined) return { notes: [], end: voice.at };
+  const written = graces.notes.map(() => undefined);
+  const lengths = tools.graceLengths(mainLength, { isSlashed: graces.isSlashed, written });
+  const notes: ImportedNote[] = [];
+  let start = voice.at;
+  graces.notes.forEach((note, index) => {
+    const length = lengths[index] ?? NO_TIME;
+    const alter = alterOf(voice, note, note.letter + String(note.octave));
+    const imported = soundNote(voice, { ...note, alter, isTied: false }, { start, length }, tools);
+    if (imported !== undefined) notes.push(imported);
+    start = addFractions(start, length);
+  });
+  return { notes, end: start };
+}
+
+/** Writes a note or chord at the voice's place, after its grace notes, with each pitch's accidental, and moves on. */
 export function playSound(voice: AbcVoice, token: SoundToken, tools: ReaderTools): void {
   const length = soundLength(voice, token.notes[0]?.length ?? makeFraction(1, 1));
+  const graces = playGraces(voice, length, tools);
+  const { end } = graces;
+  const placed = { start: end, length: subtractFractions(addFractions(voice.at, length), end) };
   const notes: ImportedNote[] = [];
   const tied = new Map<string, number>();
   for (const note of token.notes) {
     const place = note.letter + String(note.octave);
     const alter = alterOf(voice, note, place);
-    const imported = soundNote(voice, { ...note, alter }, length, tools);
+    const imported = soundNote(voice, { ...note, alter }, placed, tools);
     if (imported !== undefined) notes.push(imported);
     if (note.isTied) tied.set(place, alter);
   }
   voice.tiedAlters = tied;
-  voice.bar.notes.push(...notes);
-  moveOn(voice, notes, length);
+  voice.bar.notes.push(...graces.notes, ...notes);
+  moveOn(voice, [...graces.notes, ...notes], length);
+}
+
+/** `{g}`: grace notes, played before the next note, in its time. Before a rest they are left out. */
+export function playGrace(voice: AbcVoice, token: GraceToken): void {
+  voice.graces = token;
 }
 
 /** A rest of this many unit notes. */
 export function playRest(voice: AbcVoice, written: Fraction): void {
   voice.tiedAlters = new Map();
+  voice.graces = undefined;
   moveOn(voice, [], soundLength(voice, written));
 }
 
@@ -162,15 +207,19 @@ export function startTuplet(voice: AbcVoice, { actual, normal, noteCount }: Tupl
   voice.tuplet = { factor: makeFraction(inTimeOf, actual), notesLeft };
 }
 
-/** `>` or `<`: the last sound's length changes by `before`, and the next one's will by `after`. */
+/** `>` or `<`: the last sound's length changes by `before`, and the next one's will by `after`. Its
+ * grace notes change with it, so they stay inside its time. */
 export function playBroken(voice: AbcVoice, before: Fraction, after: Fraction): void {
   const last = voice.lastSound;
   voice.broken = after;
   if (last === undefined) return;
-  const length = multiplyFractions(last.length, before);
-  for (const note of last.notes) note.length = length;
-  voice.at = subtractFractions(voice.at, last.length);
-  moveOn(voice, last.notes, length);
+  for (const note of last.notes) {
+    const fromStart = subtractFractions(note.start, last.start);
+    note.start = addFractions(last.start, multiplyFractions(fromStart, before));
+    note.length = multiplyFractions(note.length, before);
+  }
+  voice.at = last.start;
+  moveOn(voice, last.notes, multiplyFractions(last.length, before));
 }
 
 /** `&`: the music after it starts again from the start of the bar, as another voice. */
