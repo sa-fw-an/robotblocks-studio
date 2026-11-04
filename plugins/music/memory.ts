@@ -71,6 +71,8 @@ export type PlannedNote = {
   heldPitches: number[];
   // For a note a tie joined from several: each pitch's block in every note joined, earlier first. Else empty.
   tiedPitchBlocks: BlockId[][];
+  // Inside a tie, for each pitch: its block in every earlier note it is held on from, earlier first. Else empty.
+  heldFromBlocks: BlockId[][];
   // The semitones the Holders around the note block raise a written pitch; null when not one even shift.
   shift: number | null;
   start: number;

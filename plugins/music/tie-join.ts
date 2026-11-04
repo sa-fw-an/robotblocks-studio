@@ -76,12 +76,25 @@ function pitchesHeldFrom(before: PlannedNote | undefined, note: PlannedNote): nu
   return note.pitches.map((pitch) => pitch.hz).filter((hz) => hzBefore.includes(hz));
 }
 
+// A held pitch continues the same pitch of the note before, and of every note that one held it from.
+function blocksHeldFrom(before: PlannedNote, hz: number): BlockId[] {
+  const index = before.pitches.findIndex((pitch) => pitch.hz === hz);
+  return [...(before.heldFromBlocks[index] ?? []), ...blocksOfPitch(before, index)];
+}
+
+function holdFrom(before: PlannedNote | undefined, note: PlannedNote): PlannedNote {
+  const heldPitches = pitchesHeldFrom(before, note);
+  if (before === undefined || heldPitches.length === 0) return { ...note, heldPitches };
+  const heldFromBlocks = note.pitches.map((pitch) =>
+    heldPitches.includes(pitch.hz) ? blocksHeldFrom(before, pitch.hz) : [],
+  );
+  return { ...note, heldPitches, heldFromBlocks };
+}
+
 /** Joins back-to-back notes with the same pitches into one longer note, as `tie` does, then holds
  * each pitch a note shares with the note right before it, like a tie on one note of a chord (11 §5.5). */
 export function joinTiedNotes(notes: readonly PlannedNote[]): PlannedNote[] {
-  const joined = joinSamePitches(notes);
-  return joined.map((note, index) => ({
-    ...note,
-    heldPitches: pitchesHeldFrom(joined[index - 1], note),
-  }));
+  const held: PlannedNote[] = [];
+  for (const note of joinSamePitches(notes)) held.push(holdFrom(held.at(-1), note));
+  return held;
 }

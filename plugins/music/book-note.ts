@@ -130,6 +130,8 @@ export function sendNotePlayed(player: Player, note: PlannedNote): void {
     ...(note.heldPitches.length === 0 ? {} : { heldHz: note.heldPitches }),
     // Only for a note a tie joined: each pitch's block in every note joined, so the Live score can change them all.
     ...(note.tiedPitchBlocks.length === 0 ? {} : { tiedPitchBlocks: note.tiedPitchBlocks }),
+    // Only inside a tie that holds a pitch: the blocks each pitch is held on from, so the Live score changes them too.
+    ...(note.heldFromBlocks.length === 0 ? {} : { heldFromBlocks: note.heldFromBlocks }),
     ...shiftFields(note),
   });
 }
