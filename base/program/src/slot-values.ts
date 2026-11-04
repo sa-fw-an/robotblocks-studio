@@ -9,7 +9,7 @@ function typedValuesIn(saved: ProjectSlotValue): PlainValue[] {
   return items.filter((item) => item !== null && pluggedBlockId(item) === undefined);
 }
 
-/** Every value typed into a slot of this type, each once, like every instrument a project names (07 §10.1). */
+/** Every value typed into a slot of this type, each once, like every picture a project names (07 §10.1). */
 export function findSlotValues(
   project: Project,
   setup: ProgramSetup,

@@ -27,7 +27,7 @@ export type ProgramApi = {
 export type EngineApi = {
   /** Starts every stack that matches this trigger, by full name, at the horizon or at the run time `at`, as the stack `home` if given. */
   trigger(name: string, data: PlainValue, options?: { at?: number; home?: BlockId }): void;
-  /** Holds the whole run until `ready` settles, like an instrument loading mid-run, then every thread carries on in step (07 §10.2). */
+  /** Holds the whole run until `ready` settles, like a picture loading mid-run, then every thread carries on in step (07 §10.2). */
   holdRunUntil(ready: Promise<unknown>): Promise<void>;
   /** Runs a project with no screen and no waiting, and gives back what it booked and sent. Its edit steps go to a throwaway copy (06 §15, §16). */
   renderHeadless(project: Project, options?: RenderOptions): Promise<HeadlessRender>;
@@ -37,7 +37,7 @@ export type EngineApi = {
   status(): RunState;
   /** Every thread running now, with the fields plugins list in `showInStatus`, for the Status tool (11 §6.1). */
   listThreads(): ThreadStatus[];
-  /** Records a booking in the headless render that is running, by a full name this plugin owns, like `sound.note`. Throws outside one. */
+  /** Records a booking in the headless render that is running, by a full name this plugin owns, like `stage.drawing`. Throws outside one. */
   record(name: string, runTime: number, data: PlainValue): void;
 };
 

@@ -2,15 +2,10 @@ import { useMemo } from 'react';
 import { useStore } from 'zustand';
 import { templateTextKey } from '../palette-list';
 import type { BlockEditor } from './block-editor';
-import type { BlockBox, StackLayout } from './layout-types';
-import { PaletteFrame, PaletteRow } from './palette-blocks';
+import type { StackLayout } from './layout-types';
+import { boxWords, PaletteFrame, PaletteRow } from './palette-blocks';
 import type { PaletteRowPlace } from './palette-blocks';
 import { templateToMoving } from './template-blocks';
-
-// A block's label and the values it shows, like "pitch sol 4".
-function boxWords(box: BlockBox): string {
-  return [box.label, ...box.slots.map((slot) => slot.fullText)].filter(Boolean).join(' ');
-}
 
 // The template's words, then each block it drops in: what a screen reader reads for the picture (08 §14).
 function templateName(words: string, layout: StackLayout): string {

@@ -3,7 +3,7 @@ import type { PlainValue } from './plain-value';
 
 /** One thing a plugin would have played or drawn, kept by a headless render instead (07 §13.2). */
 export type Booking = {
-  // A full name owned by the plugin that recorded it, like `sound.note`.
+  // A full name owned by the plugin that recorded it, like `stage.drawing`.
   name: string;
   runTime: number;
   data: PlainValue;

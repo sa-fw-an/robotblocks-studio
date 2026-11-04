@@ -9,7 +9,7 @@ import { BlockPicture } from './block-parts';
 import { makeNewBlock } from './block-steps';
 import { cancelDrag, clientPoint, endDrag, findGrab, moveDrag, startDrag } from './drag-control';
 import { makeMoveStep } from './move-step';
-import type { StackLayout } from './layout-types';
+import type { BlockBox, StackLayout } from './layout-types';
 import type { MovingBlocks } from './moving-blocks';
 import { followPress } from './pointer-press';
 import { toWorld } from './workspace-view';
@@ -111,18 +111,20 @@ export function usePaletteRowPress(
   };
 }
 
-// Named by its label and the values it shows, like "repeat 4": the words a screen reader reads for the picture (08 §14).
+/** A block's label and the values it shows, like "repeat 4", leaving out empty words: what a screen reader reads for its picture (08 §14). */
+export function boxWords(box: BlockBox): string {
+  return [box.label, ...box.slots.map((slot) => slot.fullText)].filter(Boolean).join(' ');
+}
+
+// A palette block is named by its top block's words, like "repeat 4".
 function paletteBlockName(layout: StackLayout): string {
   const top = layout.boxes.find((box) => box.id === layout.top);
-  return [top?.label ?? '', ...(top?.slots.map((slot) => slot.fullText) ?? [])].join(' ').trim();
+  return top === undefined ? '' : boxWords(top);
 }
 
 /** Every word a stack's picture shows, block by block, like "repeat 4 forward 100", so a button showing it can be named by what it shows. */
 export function stackWords(layout: StackLayout): string {
-  return layout.boxes
-    .flatMap((box) => [box.label, ...box.slots.map((slot) => slot.fullText)])
-    .join(' ')
-    .trim();
+  return layout.boxes.map(boxWords).filter(Boolean).join(' ');
 }
 
 /** A palette block, drawn like the new block it adds, laid out once. Undefined for a block no plugin that is on adds. */

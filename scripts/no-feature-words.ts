@@ -33,19 +33,36 @@ function findFeatureWord(name: string): string | undefined {
   return splitIntoWords(name).find((word) => FEATURE_WORDS.includes(word));
 }
 
+// A comment is checked one word at a time, so "BroadcastChannel" in a sentence still passes.
+function findFeatureWordInComment(comment: string): string | undefined {
+  for (const name of comment.split(/[^A-Za-z0-9]+/)) {
+    const featureWord = findFeatureWord(name);
+    if (featureWord !== undefined) return featureWord;
+  }
+  return undefined;
+}
+
 const noFeatureWords: Rule.RuleModule = {
   meta: { type: 'problem', schema: [] },
   create(context) {
-    function check(node: Rule.Node, name: string): void {
-      const featureWord = findFeatureWord(name);
+    function report(featureWord: string | undefined, where: Rule.ReportDescriptorLocation): void {
       if (featureWord === undefined) return;
       context.report({
-        node,
+        ...where,
         message: `"${featureWord}" is a feature word. The base never uses one: feature code belongs in a plugin (13 §5).`,
       });
     }
 
+    function check(node: Rule.Node, name: string): void {
+      report(findFeatureWord(name), { node });
+    }
+
     return {
+      Program() {
+        for (const comment of context.sourceCode.getAllComments()) {
+          if (comment.loc) report(findFeatureWordInComment(comment.value), { loc: comment.loc });
+        }
+      },
       Identifier(node) {
         check(node, node.name);
       },
