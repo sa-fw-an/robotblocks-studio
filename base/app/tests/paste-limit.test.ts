@@ -66,7 +66,8 @@ test('a restore refused at the block limit leaves the item in the trash', async 
 });
 
 test('the open report says the block limit in plain words', () => {
-  const words = describeOpenReport([{ kind: 'tooManyBlocks' }], makeFindText({}, english), String);
+  const plugins = { title: String, isInCatalog: () => true };
+  const words = describeOpenReport([{ kind: 'tooManyBlocks' }], makeFindText({}, english), plugins);
 
   expect(words).toEqual(['Nothing was added: a project can hold at most 50,000 blocks.']);
 });

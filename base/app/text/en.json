@@ -312,6 +312,8 @@
       "fixedMany": "We fixed {count} problems in this project.",
       "needsPluginOne": "1 block needs the {plugin} plugin.",
       "needsPluginMany": "{count} blocks need the {plugin} plugin.",
+      "notInAppOne": "1 block isn't available in this app, so it shows as a grey block and a stack stops when it gets to it.",
+      "notInAppMany": "{count} blocks aren't available in this app, so they show as grey blocks and a stack stops when it gets to one.",
       "unknownOne": "1 block is new to this version of RobotBlocks Studio, so it can't be used.",
       "unknownMany": "{count} blocks are new to this version of RobotBlocks Studio, so they can't be used.",
       "newerPlugin": "This project uses a newer {plugin} plugin, so some blocks can't be used yet.",
