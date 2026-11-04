@@ -40,6 +40,27 @@ test('an ABC tune with D.C. al Fine plays its repeat once after the jump, and st
   expect(await heardInOrder('song.abc', tune)).toEqual([C4, C4, D4, E4, C4, D4]);
 });
 
+function measure(step: string, more = ''): string {
+  const pitch = `<pitch><step>${step}</step><octave>4</octave></pitch>`;
+  return `<measure>${more}<note>${pitch}<duration>1</duration></note></measure>`;
+}
+
+test('a MusicXML score with D.S. al Coda plays to the coda after going back to the segno', async () => {
+  const sound = (attribute: string) => `<direction><sound ${attribute}/></direction>`;
+  const measures = [
+    measure('C', '<attributes><divisions>1</divisions></attributes>'),
+    measure('D', sound('segno="s"')),
+    measure('E', sound('tocoda="c"')),
+    measure('F', sound('dalsegno="s"')),
+    measure('G', sound('coda="c"')),
+  ];
+  const score =
+    '<score-partwise><part-list><score-part id="P1"><part-name>Piano</part-name></score-part></part-list>' +
+    `<part id="P1">${measures.join('')}</part></score-partwise>`;
+
+  expect(await heardInOrder('song.musicxml', score)).toEqual([C4, D4, E4, F4, D4, E4, G4]);
+});
+
 test('an ABC tune whose repeats would play too long is said kindly, not imported', async () => {
   const bars = `C ${':'.repeat(15)}| `.repeat(BAR_COUNT);
   const base = await startEmpty();

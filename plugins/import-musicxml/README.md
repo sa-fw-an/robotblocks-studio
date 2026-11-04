@@ -44,7 +44,15 @@ None. Import Music's tool block is `import-song`'s.
   empty measure keeps in time with the others.
 - **Repeats** (`bar-repeats.ts`): forward and backward `<repeat>` bar lines (with `times`), and
   endings (`<ending number="1, 2">`, from start to stop or discontinue), from the first part. The
-  `import-song` service's `playOrder` plays the measures in order.
+  `import-song` service's `playOrder` plays the measures in order. A backward repeat with
+  `after-jump="yes"` is repeated after a D.C. or D.S. jump too; others play once after it.
+- **Jumps** (`measure-jumps.ts`): a `<sound>`, in a `<direction>` or on its own in the measure,
+  says how play jumps, as the standard defines: `segno` and `coda` mark the measure's start, and
+  `dacapo="yes"`, `dalsegno`, `tocoda` and `fine` act at the measure's end, wherever they sit in
+  it. A direction with no such `<sound>` is read by its signs (`<segno/>`, `<coda/>`) and words
+  (D.C. or Da Capo, D.S. or Dal Segno, Fine, To Coda); a `<barline>`'s segno and coda signs count
+  too. A jump written in any part is given to every part. D.S. goes back to the nearest segno
+  before it, whatever its name. `playOrder` plays them.
 - **Drums:** a part on MIDI channel 10, with a percussion clef, or with `<unpitched>` notes is a
   drum part. A note's `<instrument>`, or the part's one instrument, names its General MIDI drum key
   (`midi-unpitched`), played as our nearest kit sound by `drumOf`. Without one, the drum is read
@@ -55,7 +63,8 @@ None. Import Music's tool block is `import-song`'s.
 ## Left out
 
 Grace notes (they take no time in the written rhythm), dynamics, articulations and other marks,
-lyrics, da capo, dal segno, coda and fine jumps, and later program changes.
+lyrics, `time-only` (a sound for some passes only, read as for every pass), and later program
+changes.
 
 ## Problems it says
 
