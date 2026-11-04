@@ -12,6 +12,13 @@
   "view": "Vista",
   "staff": "Pentagrama",
   "pianoRoll": "Rollo de piano",
+  "condensed": {
+    "parts": "Partes",
+    "separate": "Partes separadas",
+    "condensed": "Condensada",
+    "name": "Todas las partes",
+    "unavailable": "La vista condensada necesita todas las partes en el mismo compás, para que sus barras de compás coincidan. Estas partes están en compases distintos: cambia a Partes separadas para verlas."
+  },
   "tempoMark": "♩ = {bpm}",
   "instrumentChange": "cambia a {instrument}",
   "centsFromKey": "{cents} cents de {key}",
@@ -68,7 +75,8 @@
     "notTuplet": "Estas {count} notas suman una figura normal, así que no forman un grupo irregular.",
     "inTuplet": "Esta nota ya está en un grupo irregular. Cámbiala en los bloques.",
     "unevenShift": "Bloques como invertir alrededor de esta nota mueven cada altura de otra manera. Cámbialo en los bloques.",
-    "tiedWrittenDifferently": "Estas notas ligadas se escriben de otra manera, así que no pueden cambiar juntas. Cámbialas en los bloques."
+    "tiedWrittenDifferently": "Estas notas ligadas se escriben de otra manera, así que no pueden cambiar juntas. Cámbialas en los bloques.",
+    "condensed": "Cambia a Partes separadas para editar."
   },
   "steps": {
     "pitch": "Cambiar una altura en la Partitura en vivo",
