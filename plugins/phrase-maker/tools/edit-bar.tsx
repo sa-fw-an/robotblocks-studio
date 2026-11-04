@@ -10,7 +10,7 @@ import {
   splitColumn,
 } from '../grid';
 import type { Grid } from '../grid';
-import type { PitchWords } from '../pitches';
+import type { PitchServices, PitchWords } from '../pitches';
 import { rowLabel } from '../export-grid';
 import { fillWords } from './fill-words';
 import type { Selection } from './grid-columns';
@@ -20,6 +20,7 @@ type EditBarProps = {
   grid: Grid;
   selection: Selection;
   drums: readonly string[];
+  music: PitchServices;
   words: (key: string) => string;
   pitchWords: PitchWords;
   onChange: (grid: Grid, selection: Selection) => void;
@@ -86,6 +87,7 @@ function PickedRowEditor(props: EditBarProps & { index: number }): ReactNode {
       key={index}
       row={row}
       drums={props.drums}
+      music={props.music}
       words={props.words}
       onChange={(changed) => {
         props.onChangeRows(changeRow(grid, index, changed), 'changeRow', props.selection);
