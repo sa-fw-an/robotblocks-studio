@@ -146,7 +146,7 @@ function listActions(
 /** New project, My projects, Examples, Save to a file, Plugins and presets, Keyboard shortcuts and the plugins' actions: the Project section of Settings (09 §5, §7.1, §12). */
 export function ProjectActions(props: ProjectActionsProps): ReactNode {
   const [dialog, setDialog] = useState<OpenDialog>();
-  const files = useFileActions(props);
+  const files = useFileActions({ ...props, registry: props.exportParts.kernel.registry });
   const { installOffer } = props;
   const isInstallOffered = useSyncExternalStore(installOffer.subscribe, installOffer.isOffered);
   return (
