@@ -78,6 +78,12 @@ type Running = ProjectStorageParts & { autosave: Autosave; otherTabs: OtherTabs 
 
 const LAST_PROJECT_KEY = 'lastProject';
 
+// Every save says which version of the app saved it (05 §3.3).
+function saveProjectText(running: Running): string {
+  running.program.setAppVersion(running.appVersion);
+  return running.program.save();
+}
+
 // Anything waiting for the old project is saved before another one replaces it.
 async function openText(running: Running, projectText: string): Promise<OpenProblem[]> {
   await running.autosave.flush();
@@ -110,7 +116,7 @@ async function newProject(running: Running): Promise<void> {
     appVersion: running.appVersion,
   });
   await openText(running, JSON.stringify(project));
-  await running.database.write(store.projectWrites(running.program.save()));
+  await running.database.write(store.projectWrites(saveProjectText(running)));
 }
 
 // The last opened project if it is still stored, else the last changed one, else a new one.
@@ -129,7 +135,7 @@ async function renameProject(running: Running, id: string, title: string): Promi
     return;
   }
   running.program.setTitle(title);
-  await running.database.write(store.projectWrites(running.program.save()));
+  await running.database.write(store.projectWrites(saveProjectText(running)));
 }
 
 // Another project opens first, so a waiting autosave can't bring the deleted one back.
@@ -155,7 +161,7 @@ function keepFileHandle(database: Database, id: string, handle: FileSystemFileHa
 
 async function saveToFile(running: Running, untitled: string) {
   const project = running.program.read();
-  const bytes = await makeSaveFile(running.database, running.program.save(), project.assets);
+  const bytes = await makeSaveFile(running.database, saveProjectText(running), project.assets);
   return { fileName: fileNameFor(project.title, untitled, 'rbs'), bytes };
 }
 
@@ -170,7 +176,7 @@ async function openFromFile(
   const projectText = await settleSameProject(running.database, contents.projectText, choose);
   await running.database.write(await blobWrites(store.assetsOf(projectText), contents.assetFiles));
   const problems = await openText(running, projectText);
-  await running.database.write(store.projectWrites(running.program.save()));
+  await running.database.write(store.projectWrites(saveProjectText(running)));
   return problems;
 }
 
@@ -201,7 +207,7 @@ async function openExample(
     await blobWrites(assets, await readExampleAssets(assets, readAssetFile)),
   );
   const problems = await openText(running, copyText);
-  await running.database.write(store.projectWrites(running.program.save()));
+  await running.database.write(store.projectWrites(saveProjectText(running)));
   return problems;
 }
 

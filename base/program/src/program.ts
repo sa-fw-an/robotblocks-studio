@@ -26,10 +26,12 @@ export type Program = ProgramApi & {
   merge(fileText: string, place: PasteSetup): OpenProblem[];
   // Gives project.json text (05 §7).
   save(): string;
-  // The title and the last-changed time are not edit steps, so they change no history (05 §4.2).
+  // The title, the last-changed time and the app version are not edit steps, so they change no history (05 §4.2).
   // A new title sends `program.titleChanged`, so the title bar can show it.
   setTitle(title: string): void;
   setModified(modified: string): void;
+  // The version of the app that saves the project (05 §3.3).
+  setAppVersion(appVersion: string): void;
   // A rebuild hands over the new plugin set; the project and its undo history stay (03 §11.2).
   changeSetup(setup: ProgramSetup): void;
   // The run stopped or finished: its next edits start a new undo step (05 §4.4).
@@ -125,14 +127,12 @@ function changeSetup(state: ProgramState, newSetup: ProgramSetup): void {
   state.setup = newSetup;
 }
 
+function firstState(setup: ProgramSetup, firstProject: Project): ProgramState {
+  return { setup, project: firstProject, undoSteps: [], redoSteps: [], isRunGroupOpen: false };
+}
+
 export function createProgram(setup: ProgramSetup, firstProject: Project): Program {
-  const state: ProgramState = {
-    setup,
-    project: firstProject,
-    undoSteps: [],
-    redoSteps: [],
-    isRunGroupOpen: false,
-  };
+  const state = firstState(setup, firstProject);
   return {
     read: () => state.project,
     apply: (step) => {
@@ -157,6 +157,9 @@ export function createProgram(setup: ProgramSetup, firstProject: Project): Progr
     // Changed in place: views compare project objects, and the time is not something they show (05 §4.2).
     setModified: (modified) => {
       state.project.modified = modified;
+    },
+    setAppVersion: (appVersion) => {
+      state.project.app = appVersion;
     },
     changeSetup: (newSetup) => {
       changeSetup(state, newSetup);
