@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { findBadName, findLongReadme, findOldAppName } from '../check-files.ts';
+import { findBadName, findLongReadme, findOldAppName, mayNameOldApp } from '../check-files.ts';
 
 test('a file named after what it does is fine', () => {
   expect(findBadName('base/engine/load-order.ts')).toBeUndefined();
@@ -32,4 +32,12 @@ test('text that states its own rule is fine', () => {
 test('text naming the old app is caught', () => {
   expect(findOldAppName('// As in v3, dots add up.')).toContain('v3');
   expect(findOldAppName('Made with Music Blocks')).toContain('Music Blocks');
+});
+
+test('the words and README of the old-project importer may name the old app, but not its code', () => {
+  expect(mayNameOldApp('plugins/import-old-project/text/en.json')).toBe(true);
+  expect(mayNameOldApp('plugins/import-old-project/README.md')).toBe(true);
+  expect(mayNameOldApp('plugins/import-old-project/tests/files/pi.tb')).toBe(true);
+  expect(mayNameOldApp('plugins/import-old-project/read-old-file.ts')).toBe(false);
+  expect(mayNameOldApp('plugins/music/text/en.json')).toBe(false);
 });

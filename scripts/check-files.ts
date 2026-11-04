@@ -10,6 +10,12 @@ const MAY_NAME_OLD_APP = [
   CREDITS_FILE,
   'scripts/check-files.ts',
   'scripts/tests/check-files.test.ts',
+  'plugins/import-old-project/README.md',
+];
+// The importer of the old app's projects names that app to its users, and its tests keep two of its files.
+const MAY_NAME_OLD_APP_FOLDERS = [
+  'plugins/import-old-project/text/',
+  'plugins/import-old-project/tests/files/',
 ];
 const TEXT_FILE = /\.(ts|tsx|js|cjs|mjs|json|md|css|html|yaml|yml)$/;
 
@@ -27,7 +33,13 @@ export function findLongReadme(fileText: string): string | undefined {
   return `README has ${lineCount} lines; keep it under ${MAX_README_LINES}`;
 }
 
-// The app stands on its own: only NOTICE.md names the project some files came from.
+/** True for the few files that may name the old app: the credits, this check, and the old-project importer's words. */
+export function mayNameOldApp(path: string): boolean {
+  if (MAY_NAME_OLD_APP.includes(path)) return true;
+  return MAY_NAME_OLD_APP_FOLDERS.some((folder) => path.startsWith(folder));
+}
+
+// The app stands on its own: only NOTICE.md, and the importer of its projects, names the project some files came from.
 export function findOldAppName(fileText: string): string | undefined {
   const match = OLD_APP_NAME.exec(fileText);
   if (match === null) return undefined;
@@ -44,7 +56,7 @@ function listFiles(): string[] {
 function checkFile(path: string): string | undefined {
   const badName = findBadName(path);
   if (badName !== undefined) return badName;
-  if (!TEXT_FILE.test(path) || MAY_NAME_OLD_APP.includes(path)) return undefined;
+  if (!TEXT_FILE.test(path) || mayNameOldApp(path)) return undefined;
   const fileText = readFileSync(path, 'utf8');
   const oldAppName = findOldAppName(fileText);
   if (oldAppName !== undefined) return oldAppName;
