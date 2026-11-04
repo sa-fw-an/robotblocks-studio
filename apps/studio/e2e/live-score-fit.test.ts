@@ -38,3 +38,35 @@ test("a grand staff's frame wraps its two staves and the room below them, no mor
   // Taller than the window's room it would scroll instead, so it is never more than this.
   expect(frameHeight).toBeLessThan(rows + 60);
 });
+
+test('at its opening size the window shows every toolbar control in one row, and one staff without scrolling', async ({
+  page,
+}) => {
+  const tool = await playIntoLiveScore(page, 'live-score-one-staff.json', '[data-clef="treble"]');
+  const tops = await tool
+    .getByRole('toolbar')
+    .getByRole('button')
+    .evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect().top));
+  const body = tool.locator('.rbs-tool-body');
+
+  // Three two-way switches, Follow, and −, the percentage and +.
+  expect(tops).toHaveLength(10);
+  expect(new Set(tops).size).toBe(1);
+  expect(await body.evaluate((found) => found.scrollHeight - found.clientHeight)).toBe(0);
+});
+
+test('zoomed taller than the window, the frame keeps its whole first staff row and the window scrolls', async ({
+  page,
+}) => {
+  const tool = await playIntoLiveScore(page, 'live-score-one-staff.json', '[data-clef="treble"]');
+  for (const percent of ['125%', '156%', '195%', '244%', '300%']) {
+    await tool.getByRole('button', { name: 'Zoom in' }).click();
+    await expect(tool.getByRole('button', { name: /back to normal size/ })).toHaveText(percent);
+  }
+  const frame = tool.locator('.live-score-scroll');
+  const row = tool.locator('.live-score-row').first();
+
+  await expect.poll(async () => (await heightOf(frame)) - (await heightOf(row))).toBeGreaterThan(0);
+  const body = tool.locator('.rbs-tool-body');
+  expect(await body.evaluate((found) => found.scrollHeight > found.clientHeight)).toBe(true);
+});
