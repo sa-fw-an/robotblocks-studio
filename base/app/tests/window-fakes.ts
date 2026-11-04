@@ -1,5 +1,4 @@
-import type { RunStatus } from '@rbs/engine';
-import type { PlainObject, PlainValue, Project, SentMessage } from '@rbs/plugin-api';
+import type { PlainObject, PlainValue, Project, RunState, SentMessage } from '@rbs/plugin-api';
 import { makeEmptyProject } from '@rbs/program';
 import { vi } from 'vitest';
 import type { AppStorage, SaveState } from '../src/index';
@@ -32,10 +31,10 @@ type FakeMessages = ReturnType<typeof makeFakeMessages>;
 
 /** An Engine that only records calls, counts the times it was asked to show drawings, and sends the run messages a real one would. */
 export function makeFakeEngine(messages: FakeMessages) {
-  let status: RunStatus = 'stopped';
+  let status: RunState = 'stopped';
   const calls: (string | number | undefined)[][] = [];
   const drawings = { shown: 0 };
-  function become(call: (string | number)[], next: RunStatus, message: string): Promise<void> {
+  function become(call: (string | number)[], next: RunState, message: string): Promise<void> {
     calls.push(call);
     status = next;
     messages.send(message);
