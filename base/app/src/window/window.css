@@ -90,3 +90,15 @@ body {
 .rbs-skip-links a:focus {
   top: var(--rbs-gap);
 }
+
+/* A file held over the window: a calm accent line inside its edge and a faint tint, which take no presses (05 §11.3). */
+.rbs-window[data-file-over]::after {
+  content: '';
+  position: fixed;
+  inset: var(--rbs-gap);
+  z-index: 70;
+  border: 2px solid var(--ui-accent);
+  border-radius: var(--rbs-radius-panel);
+  background: color-mix(in srgb, var(--ui-accent) 6%, transparent);
+  pointer-events: none;
+}
