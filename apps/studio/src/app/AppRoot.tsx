@@ -51,11 +51,11 @@ import { downloadProject, SaveStatus } from '@rbs/app/storage';
 import type { ProjectStorage } from '@rbs/app/storage';
 import { isBlockShown } from '@rbs/kernel';
 import type { BlockId } from '@rbs/plugin-api';
-import studioPackage from '../../package.json' with { type: 'json' };
 import { SHIPPED_EXAMPLES } from '../examples/shipped-examples';
 import { keepLoadedFilesOffline } from '../offline/keep-files-offline';
 import { makePlayerFile } from '../player/player-file';
 import { PRESET_WORDS } from '../presets/preset-words';
+import { APP_VERSION } from '../start-base';
 import { snapshotKernel } from './kernel-snapshot';
 import type { KernelSnapshot } from './kernel-snapshot';
 import type { LanguageWords } from './language-words';
@@ -276,7 +276,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       storage={parts.storage.appStorage}
       userSettings={parts.userSettings}
       findText={findText}
-      appVersion={studioPackage.version}
+      appVersion={APP_VERSION}
       wordsLanguage={props.shownLanguage}
       languages={OFFERED_LANGUAGES}
       announcer={parts.announcer}

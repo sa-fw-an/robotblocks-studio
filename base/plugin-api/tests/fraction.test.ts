@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import {
   addFractions,
+  compareFractions,
   divideFractions,
   exactFraction,
   fractionFromNumber,
@@ -117,4 +118,18 @@ test('isFraction tells a fraction from a number, text or another object', () => 
   expect(isFraction(0.5)).toBe(false);
   expect(isFraction('1/3')).toBe(false);
   expect(isFraction({ hue: 50 })).toBe(false);
+});
+
+test('compareFractions says which fraction is smaller, so 1/3 comes before 1/2', () => {
+  expect(compareFractions(makeFraction(1, 3), makeFraction(1, 2))).toBeLessThan(0);
+  expect(compareFractions(makeFraction(1, 2), makeFraction(1, 3))).toBeGreaterThan(0);
+  expect(compareFractions(makeFraction(2, 4), makeFraction(1, 2))).toBe(0);
+});
+
+test('compareFractions sorts fractions from smallest to largest', () => {
+  const fractions = [makeFraction(3, 4), makeFraction(-1, 2), makeFraction(1, 8)];
+
+  const sorted = fractions.toSorted(compareFractions);
+
+  expect(sorted.map(fractionToText)).toEqual(['-1/2', '1/8', '3/4']);
 });
