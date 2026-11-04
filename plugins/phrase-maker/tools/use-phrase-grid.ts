@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useSyncExternalStore } from 'react';
 import { downloadFile } from '@rbs/plugin-api';
 import type { BlockId, PluginApi, ToolWindow } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService, MusicTempoService } from '../../music/services';
@@ -118,6 +118,8 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const optional = findOptional(api, sound);
   const preview = usePreview(voice, tempo);
   const music = { pitches: voice.pitches, key: api.services.get<MusicKeyService>('music.key') };
+  // The pitch rows are named again as soon as the project's key changes.
+  useSyncExternalStore(music.key.listenToKeyChanges, music.key.spellingNow);
   const pitchWords = spelledPitchWords(music.pitches, music.key);
   const state = useGridState({ api, toolWindow, optional }, preview.stop);
   const { grid, change } = state;
