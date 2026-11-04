@@ -4,6 +4,7 @@ import type { Clef, StaffRange } from '../staff-layout';
 import { BASS_CLEF_DOTS, BASS_CLEF_OUTLINE, TREBLE_CLEF_OUTLINE } from '../staff-glyphs';
 import { clefPlaces, outlineTransform } from '../staff-symbols';
 import type { ClefPlace } from '../staff-symbols';
+import { GrandBrace, SYSTEM_LINE_X } from './grand-brace';
 
 /** How wide the column of staff names is, in pixels. It stays in view while the timeline scrolls. */
 export const NAME_WIDTH = 112;
@@ -19,13 +20,13 @@ const PERCUSSION_BOTTOM = 32;
 const PERCUSSION_BAR_WIDTH = 3;
 const PERCUSSION_BARS_X = [CLEF_X + 8, CLEF_X + 14];
 
-// The staff's lines carry on into the name column, under the clef.
+// The staff's lines carry on into the name column, under the clef; a grand staff's start at its system line.
 function NameLines({ clef, range }: { clef: Clef; range: StaffRange }) {
   return staffLines(clef).map((line) => (
     <line
       key={line}
       className="live-score-line"
-      x1={0}
+      x1={clef === 'grand' ? SYSTEM_LINE_X : 0}
       x2={NAME_WIDTH}
       y1={stepY(range, line)}
       y2={stepY(range, line)}
@@ -83,6 +84,7 @@ export function ClefSign(props: { clef: Clef; range: StaffRange; instrument?: st
   return (
     <svg className="live-score-clef" width={NAME_WIDTH} height={staffHeight(range)} aria-hidden>
       <NameLines clef={clef} range={range} />
+      {clef === 'grand' && <GrandBrace range={range} />}
       {instrument !== undefined && (
         <text
           className="live-score-instrument"

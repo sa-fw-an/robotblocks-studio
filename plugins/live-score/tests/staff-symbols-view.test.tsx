@@ -70,3 +70,14 @@ test('a dotted head on a line has its dot in the space above', () => {
   const dot = document.querySelector('circle.live-score-head');
   expect(Number(dot?.getAttribute('cy'))).toBe(stepY(range, G4 + 1));
 });
+
+test('a grand staff draws a brace and a system line joining its two staves', () => {
+  const range = staffRange('grand', []);
+
+  render(<ClefSign clef="grand" range={range} />);
+
+  const line = document.querySelector('.live-score-system-line');
+  expect(document.querySelector('.live-score-brace')).not.toBeNull();
+  expect(Number(line?.getAttribute('y1'))).toBe(stepY(range, F5));
+  expect(Number(line?.getAttribute('y2'))).toBe(stepY(range, 18));
+});

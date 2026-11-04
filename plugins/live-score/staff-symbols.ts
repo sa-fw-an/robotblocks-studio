@@ -1,4 +1,11 @@
-import { BASS_MIDDLE, middleStep, STEP_PIXELS, stepY, TREBLE_MIDDLE } from './staff-layout';
+import {
+  BASS_MIDDLE,
+  middleStep,
+  staffLines,
+  STEP_PIXELS,
+  stepY,
+  TREBLE_MIDDLE,
+} from './staff-layout';
 import type { Clef, StaffRange } from './staff-layout';
 
 /** A clef drawn on a staff: which one, and the y of the line it names (G4 for treble, F3 for bass). */
@@ -35,6 +42,12 @@ export function timeNumberFeet(clef: Clef, range: StaffRange): { top: number; bo
     top: stepY(range, middle),
     bottom: stepY(range, middle - TIME_NUMBER_STEPS),
   }));
+}
+
+/** The y of a grand staff's top line (F5) and bottom line (G2), which its brace and system line join. */
+export function grandStaffEnds(range: StaffRange): { top: number; bottom: number } {
+  const lines = staffLines('grand');
+  return { top: stepY(range, Math.max(...lines)), bottom: stepY(range, Math.min(...lines)) };
 }
 
 /** The step a dot after a head sits on: a head on a line has its dot in the space above, as sheet music writes it. */
