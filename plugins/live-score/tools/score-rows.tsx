@@ -38,7 +38,7 @@ type StaffParts = {
 };
 
 // A thread is named by its Start block, or "turtle 2" when that has no name.
-function threadName(api: PluginApi, thread: LiveThread): string {
+export function threadName(api: PluginApi, thread: LiveThread): string {
   if (thread.name !== '') return thread.name;
   return api.text.find('turtleNumber').replace('{number}', String(thread.id));
 }
@@ -155,7 +155,10 @@ type ThreadRowsProps = { api: PluginApi; thread: LiveThread; width: number; isPi
 const NOTHING_WRITTEN: HeardScore = { tempo: 0 };
 
 // The score plugin writes the notes by the exporters' rules; its bars are the bar lines (11 §6.4).
-function writeThread(api: PluginApi, thread: LiveThread): { written: HeardScore; bars: BarLine[] } {
+export function writeThread(
+  api: PluginApi,
+  thread: LiveThread,
+): { written: HeardScore; bars: BarLine[] } {
   if (thread.notes.length === 0) return { written: NOTHING_WRITTEN, bars: [] };
   const score = api.services.get<ScoreService>('score');
   const written = score.writeHeard(api.program.read(), heardNotes(thread.notes), thread.pickup);

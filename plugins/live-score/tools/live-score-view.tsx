@@ -4,6 +4,7 @@ import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import './live-score.css';
 import './live-score-toolbar.css';
 import { NoteActions } from './note-actions';
+import { PartsSwitch, usePartsView } from './parts-switch';
 import type { PickedNote } from './note-actions';
 import { ScoreArea } from './score-area';
 import { useLiveScore } from './use-live-score';
@@ -15,12 +16,15 @@ type ToolbarProps = {
   playhead: Playhead;
   isPianoRoll: boolean;
   setIsPianoRoll: (isPianoRoll: boolean) => void;
+  // The Separate parts and Condensed switch.
+  partsSwitch: ReactNode;
   // The picked note's buttons, which show only while a note is picked.
   noteActions: ReactNode;
 };
 
 // Staff and Piano roll are two halves of one switch; the pressed half is the view shown.
-function Toolbar({ api, playhead, isPianoRoll, setIsPianoRoll, noteActions }: ToolbarProps) {
+function Toolbar(props: ToolbarProps) {
+  const { api, playhead, isPianoRoll, setIsPianoRoll, partsSwitch, noteActions } = props;
   return (
     <div role="toolbar" aria-label={api.text.find('title')} className="rbs-tool-row">
       <div role="group" aria-label={api.text.find('view')} className="live-score-switch">
@@ -43,6 +47,7 @@ function Toolbar({ api, playhead, isPianoRoll, setIsPianoRoll, noteActions }: To
           {api.text.find('pianoRoll')}
         </button>
       </div>
+      {partsSwitch}
       <button
         type="button"
         className="live-score-toggle"
@@ -60,7 +65,7 @@ function Toolbar({ api, playhead, isPianoRoll, setIsPianoRoll, noteActions }: To
 export function LiveScoreView({ api }: ToolProps): ReactNode {
   const liveScore = useLiveScore(api);
   const playhead = usePlayhead(api);
-  const [isPianoRoll, setIsPianoRoll] = useState(false);
+  const { isPianoRoll, isCondensed, showPianoRoll, showCondensed } = usePartsView();
   // What the last edit did, or why it couldn't; a status line, so screen readers say it politely.
   const [status, setStatus] = useState('');
   const [picked, setPicked] = useState<PickedNote | null>(null);
@@ -73,14 +78,20 @@ export function LiveScoreView({ api }: ToolProps): ReactNode {
         api={api}
         playhead={playhead}
         isPianoRoll={isPianoRoll}
-        setIsPianoRoll={setIsPianoRoll}
-        noteActions={picked && <NoteActions api={api} picked={picked} say={setStatus} />}
+        setIsPianoRoll={showPianoRoll}
+        partsSwitch={
+          <PartsSwitch api={api} isCondensed={isCondensed} setIsCondensed={showCondensed} />
+        }
+        noteActions={
+          picked && !isCondensed && <NoteActions api={api} picked={picked} say={setStatus} />
+        }
       />
       {isEmpty && <p className="live-score-empty">{api.text.find('empty')}</p>}
       <ScoreArea
         api={api}
         playhead={playhead}
         isPianoRoll={isPianoRoll}
+        isCondensed={isCondensed}
         liveScore={liveScore}
         say={setStatus}
         onPick={setPicked}
