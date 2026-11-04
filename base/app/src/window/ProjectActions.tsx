@@ -6,6 +6,7 @@ import type { Announcer } from '../access/announcer';
 import type { ExportParts } from '../export/export-project';
 import type { FindText } from '../find-text';
 import { pluginOfName } from '../full-name';
+import type { NotificationStore } from '../notifications/notification-store';
 import { findFilePickers, useFileActions } from '../storage/index';
 import type { FileActions, ProjectStorage } from '../storage/index';
 import type { PresetActions } from './PresetForms';
@@ -36,6 +37,8 @@ export type ProjectActionsProps = {
   mergeSpot: () => Position;
   // Install app shows only while the browser offers it (10 §9).
   installOffer: InstallOffer;
+  // A file that can't be opened or saved says so here (09 §10).
+  notifications: Pick<NotificationStore, 'notify'>;
 };
 
 type ProjectAction = { words: string; icon: IconName; act: () => void };

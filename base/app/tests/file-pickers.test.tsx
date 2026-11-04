@@ -173,7 +173,7 @@ test('a kept file that was moved away is saved as a new file', async () => {
   });
 });
 
-test('a write that fails says so in a dialog box', async () => {
+test('a write that fails says so in an error notification', async () => {
   await showStoredProject('Song');
   const full = new FakeFileHandle('Song.rbs');
   full.failsToWrite = true;
@@ -181,7 +181,10 @@ test('a write that fails says so in a dialog box', async () => {
 
   pressKey('s');
 
-  expect(await screen.findByRole('alertdialog', { name: "Couldn't save the file" })).toBeTruthy();
+  const words =
+    "Couldn't save the file. Your project is still here. Try again, or save it somewhere else.";
+  const notification = (await screen.findByText(words)).closest('.rbs-notification');
+  expect(notification?.getAttribute('data-kind')).toBe('error');
 });
 
 test('My Projects opens a file with the picker and keeps it for Save', async () => {
