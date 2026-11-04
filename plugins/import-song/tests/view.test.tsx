@@ -68,7 +68,7 @@ test("a reader's problem is said in the reader's own words", async () => {
 
   await chooseFile('song.FAKE', 'not music');
 
-  expect(record.announced).toEqual(['fake broken']);
+  expect(record.announced).toEqual(['The fake reader says broken.']);
   expect(screen.getByRole('status').textContent).toBe('The fake reader says broken.');
 });
 

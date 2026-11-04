@@ -43,6 +43,7 @@ const NO_API: PluginApi = {
   },
   tools: { open: notInThisTest, showBlock: notInThisTest },
   assets: { store: notInThisTest, read: notInThisTest },
+  files: { addOpener: notInThisTest },
 };
 
 type GivenProps = Partial<

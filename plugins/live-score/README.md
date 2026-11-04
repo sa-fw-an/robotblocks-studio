@@ -31,6 +31,7 @@ a stack's pickup and for edits.
   when a tie held it on (`heldHz`). A bar sits at the height it sounds (music's `hz`), so a pitch
   between two keys sits between their rows, its tooltip giving the cents; a pitch with no hertz
   sits by its name. The keys sounding now show in the theme's accent, never black.
+- **Condensed:** the Separate parts/Condensed switch puts every thread's pitches on one grand staff, a reduction: from C4 up on the treble staff, lower on the bass. Parts sharing a staff in a bar point their stems up (the higher half) or down (the lower half); parts of one direction and one rhythm merge into chords, otherwise later ones move a head right; a unison of one value shares a head, of two values the lower moves right. Rests are hidden. Bars, key, meter and tempo come from the first part; parts in different meters make it unavailable, and the score says why. Drums keep their own staves. A view only: an edit tried there says "Switch to Separate parts to edit."
 - **Drum staff:** the kit by the score's drum key and heads (× hi-hat, crash, clap; diamond ride
   bell, splash; triangle cowbell). Every other sound is on the one-line **percussion line** under
   it, named where the sound changes; its heads can't be dragged, as the line has one place.
@@ -96,13 +97,7 @@ a stack's pickup and for edits.
   pass to its end, notes from an action called in the loop too (a run not ended yet spans all
   since). Nested loops stack, the outer one higher. A bracket is a button: a click or Enter shows
   its loop block.
-- **Bar lines** come from the written bars: one before the first note or rest of each bar. Every
-  bar has its number: a button in the keyboard order, its tooltip "Play bar 3". A new meter
-  starts a new bar at the thread's next note. A key or meter change at a bar line sits just after
-  it, and the line moves left to make room, so the change never touches the bar's first note
-  (every staff of a thread leaves the pitch staff's room). A grand staff writes its key on both
-  staves, one above the other. A **pickup** (the stack's `music.pickup`, read through the score's
-  `pickupOf` as the thread starts) is a short bar 0 with no number; its notes read out "pickup".
+- **Bar lines** come from the written bars: one before the first note or rest of each bar. Every bar has its number: a button in the keyboard order, its tooltip "Play bar 3". A new meter starts a new bar at the thread's next note. A key or meter change at a bar line sits just after it, and the line moves left to make room, so the change never touches the bar's first note (every staff of a thread leaves the pitch staff's room). A grand staff writes its key on both staves, one above the other. A **pickup** (the stack's `music.pickup`, read through the score's `pickupOf` as the thread starts) is a short bar 0 with no number; its notes read out "pickup".
 - **Playhead:** a thin line at the run time sounding now, from the audio clock, moved on every screen frame while the program runs. The view follows it until you scroll sideways; **Follow** brings it back.
 - **Zoom:** − and + in the toolbar (a short glide, none with less motion), Ctrl or Cmd with the wheel, or a pinch zoom the staves and piano roll round the pointer or the view's middle, from 50% to 300%; the percentage button puts it back to 100%. The zoom lasts while the window is open and is never saved. A drag on a zoomed score counts in the score's own pixels.
 
@@ -116,7 +111,7 @@ The parts, each in its own file:
 - `score-keeper.ts`: listens to the messages and keeps the score for the window;
 - `read-pitch.ts`, `staff-layout.ts`, `note-heads.ts`, `drum-staff-plan.ts`: pitch names, the staves' lines and steps, a note value's head, a drum's step;
 - `staff-glyphs.ts`, `staff-symbols.ts`, `rest-place.ts`: the clefs and accidentals as outlines measured in steps (a music font's letters sit differently in every font), and where each clef, sign, time signature number, dot and rest sits on the lines;
-- `piano-roll-plan.ts`: where each pitch goes in the piano roll;
+- `piano-roll-plan.ts`, `condensed-score.ts`, `condensed-voices.ts`: the piano roll, and Condensed;
 - `turtle-clef-plan.ts`, `move-words.ts`: where each move goes on the turtle clef, and its words;
 - `turtle-path.ts`: the lines a turtle's moves drew, and the square that fits them;
 - `path-strip-plan.ts`: which lines each square of the path strip draws;

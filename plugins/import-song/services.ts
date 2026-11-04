@@ -1,4 +1,4 @@
-import type { Fraction } from '@rbs/plugin-api';
+import type { Fraction, PluginApi } from '@rbs/plugin-api';
 
 /** A pitch as the `music.pitch` slot saves it, like `{ name: 'fa#', octave: 4 }`. */
 export type SongPitch = { name: string; octave: number };
@@ -44,11 +44,15 @@ export type NamedSong = { title: string; song: ImportedSong };
 export type SongsRead = { songs: NamedSong[] } | { problem: string };
 
 /** A file type Import Music can read, added by the plugin that reads it, like MIDI files by `import-midi`. */
-export type SongReader = {
+export type SongFileType = {
   // The file name endings it reads, small letters with the dot, like `.mid`.
   extensions: string[];
   /** Reads a file's bytes. The file is the user's own, so a broken file gives a problem, never an error. */
   read(bytes: Uint8Array): SongsRead;
+};
+
+/** A file type with its reader plugin's words, so its problems are said in that plugin's own words. */
+export type SongReader = SongFileType & {
   /** The words of one of the reader plugin's text keys, for its problems. */
   findText(key: string): string;
   /** Says one of the reader plugin's text keys out loud, for its problems. */
@@ -81,8 +85,9 @@ export type WrittenPitch = { key: number; pitch?: SongPitch };
 
 /** The `import-song` service: the one Import Music window and the one way to write blocks, for every file type. */
 export type ImportSongService = {
-  /** Adds a file type to Import Music. Called in the reader plugin's `start`. */
-  addReader(reader: SongReader): void;
+  /** Adds a file type to Import Music. Called in the reader plugin's `start` with its own `api`: problems are said
+   * in its words, and it gets a file opener, so the app's Open a file… and a dropped file open here, already read. */
+  addReader(fileType: SongFileType, readerApi: PluginApi): void;
   /** Every file type added so far, for the window. */
   listReaders(): SongReader[];
   /** Our nearest instrument for a General MIDI program (0 to 127), like `sound.violin` for 40. */

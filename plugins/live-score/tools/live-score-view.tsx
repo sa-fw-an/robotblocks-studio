@@ -6,6 +6,7 @@ import './live-score.css';
 import './live-score-toolbar.css';
 import { ModeSwitch } from './mode-switch';
 import { NoteActions } from './note-actions';
+import { PartsSwitch, usePartsView } from './parts-switch';
 import type { PickedNote } from './note-actions';
 import { ScoreArea } from './score-area';
 import { useLiveScore } from './use-live-score';
@@ -22,8 +23,8 @@ type ToolbarProps = {
   zoom: Zoom;
   isPianoRoll: boolean;
   setIsPianoRoll: (isPianoRoll: boolean) => void;
-  // The View and Edit switch.
-  modeSwitch: ReactNode;
+  // The View and Edit switch, and the Separate parts and Condensed switch.
+  switches: ReactNode;
   // The picked note's buttons, which show only while a note is picked in Edit.
   noteActions: ReactNode;
 };
@@ -53,7 +54,7 @@ function Toolbar(props: ToolbarProps) {
           {api.text.find('pianoRoll')}
         </button>
       </div>
-      {props.modeSwitch}
+      {props.switches}
       <button
         type="button"
         className="live-score-toggle"
@@ -85,13 +86,20 @@ function isEmptyScore(score: LiveScore): boolean {
 export function LiveScoreView({ api }: ToolProps): ReactNode {
   const liveScore = useLiveScore(api);
   const { zoom, playhead } = useZoomAndPlayhead(api);
-  const [isPianoRoll, setIsPianoRoll] = useState(false);
+  const { isPianoRoll, isCondensed, showPianoRoll, showCondensed } = usePartsView();
   const [isEditing, setIsEditing] = useState(false);
   // What the last edit did, or why it couldn't; a status line, so screen readers say it politely.
   const [status, setStatus] = useState('');
   const [picked, setPicked] = useState<PickedNote | null>(null);
   const words = (key: string) => api.text.find(key);
-  const modeSwitch = <ModeSwitch words={words} isEditing={isEditing} setIsEditing={setIsEditing} />;
+  const switches = (
+    <>
+      <ModeSwitch words={words} isEditing={isEditing} setIsEditing={setIsEditing} />
+      <PartsSwitch api={api} isCondensed={isCondensed} setIsCondensed={showCondensed} />
+    </>
+  );
+  // Condensed is a view only, so its notes have no buttons.
+  const canAct = isEditing && !isCondensed;
   return (
     <div className="live-score rbs-tool-stack">
       <Toolbar
@@ -99,10 +107,10 @@ export function LiveScoreView({ api }: ToolProps): ReactNode {
         playhead={playhead}
         zoom={zoom}
         isPianoRoll={isPianoRoll}
-        setIsPianoRoll={setIsPianoRoll}
-        modeSwitch={modeSwitch}
+        setIsPianoRoll={showPianoRoll}
+        switches={switches}
         noteActions={
-          isEditing && picked !== null && <NoteActions api={api} picked={picked} say={setStatus} />
+          canAct && picked !== null && <NoteActions api={api} picked={picked} say={setStatus} />
         }
       />
       {isEmptyScore(liveScore.score) && <p className="live-score-empty">{words('empty')}</p>}
@@ -112,6 +120,7 @@ export function LiveScoreView({ api }: ToolProps): ReactNode {
         zoom={zoom.level}
         isPianoRoll={isPianoRoll}
         isEditing={isEditing}
+        isCondensed={isCondensed}
         liveScore={liveScore}
         say={setStatus}
         onPick={setPicked}

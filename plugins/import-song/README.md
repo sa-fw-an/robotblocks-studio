@@ -16,6 +16,9 @@ The tool reads nothing from the block's mouth. Settings › Tools… opens it to
 
 ## The tool
 
+- **Open from the app:** a music file chosen with the app's Open a file… or dropped on the window
+  opens Import Music with the file already read and its parts listed, as if chosen here. If the
+  window is open, the new file replaces what it showed.
 - **Choose a music file** opens the browser's file picker, which offers every file ending a reader
   reads. The ending chooses the reader, so `song.MID` is read as MIDI. The file is read at once,
   and its parts are listed in a table: a box to choose each, its name (or "Part 2"), its instrument
@@ -32,9 +35,15 @@ The tool reads nothing from the block's mouth. Settings › Tools… opens it to
 ## Readers
 
 A reader plugin needs `import-song` and, in its `start`, calls `addReader` with the file endings
-it reads, its `read(bytes)`, and its own `findText` and `announce`, so its problems are said in
-its own words. `read` gives the file's songs, each with a title, or the text key of a problem. It
-must never throw: the file is the user's own, so anything in it may be wrong.
+it reads, its `read(bytes)`, and its own `api`, so its problems are said in its own words. `read`
+gives the file's songs, each with a title, or the text key of a problem. It must never throw: the
+file is the user's own, so anything in it may be wrong.
+
+`addReader` also adds a file opener for those endings with the reader plugin's `api.files`, so
+the app's Open a file… and a dropped file open them in Import Music. It is the reader plugin's
+opener, so its problems are the reader's own text keys, and it goes when the reader plugin stops.
+The file opener reads the file, keeps its songs for the window (`opened-songs.ts`), opens the
+window, and says it handled the file.
 
 ## The imported song
 
