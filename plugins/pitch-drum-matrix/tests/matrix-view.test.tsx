@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import { G_MAJOR_KEY, PITCHES } from './pitches-stand-in';
+import { changingKey, G_MAJOR_KEY, PITCHES } from './pitches-stand-in';
 import { showMatrix } from './show-matrix';
 
 afterEach(() => {
@@ -37,6 +37,16 @@ test('in G major a row of fa sharp is still named fa sharp', async () => {
   await showMatrix(pitchRow('fa#'), G_MAJOR_KEY);
 
   expect(screen.getByRole('rowheader').textContent).toBe('fa♯ 4');
+});
+
+test('changing the key to F major while the matrix is open names the row la♯ 4 again as ti♭ 4', async () => {
+  const { key, changeToFMajor } = changingKey();
+  await showMatrix(pitchRow('la#'), key);
+  expect(screen.getByRole('rowheader').textContent).toBe('la♯ 4');
+
+  act(changeToFMajor);
+
+  expect(screen.getByRole('rowheader').textContent).toBe('ti♭ 4');
 });
 
 test('pressing a cell marks it, plays the pitch, then the drum, and marks unsaved work', async () => {

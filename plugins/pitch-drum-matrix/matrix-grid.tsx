@@ -1,5 +1,7 @@
+import { useSyncExternalStore } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
+import type { MusicKeyService } from '../music/services';
 import type { Matrix } from './matrix-model';
 import { pitchWords } from './matrix-sounds';
 
@@ -25,6 +27,9 @@ function drumWords(api: PluginApi, drum: string): string {
 
 /** The pitch-drum grid: a row for each pitch, a column for each drum, and a pressed cell where a pitch plays a drum. */
 export function MatrixGrid({ api, matrix, playingRow, mark }: GridProps): ReactNode {
+  // The rows are named again as soon as the project's key changes.
+  const musicKey = api.services.get<MusicKeyService>('music.key');
+  useSyncExternalStore(musicKey.listenToKeyChanges, musicKey.spellingNow);
   return (
     <table>
       <thead>
