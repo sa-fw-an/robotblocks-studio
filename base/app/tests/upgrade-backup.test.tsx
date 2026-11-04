@@ -90,6 +90,7 @@ test('My Projects offers the old version only for a project that has a backup', 
       onOpened={() => undefined}
       mergeSpot={() => ({ x: 0, y: 0 })}
       registry={{ fileOpeners: new Map() }}
+      openReport={{ showPluginLines: () => undefined }}
     />,
   );
 

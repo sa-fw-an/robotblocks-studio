@@ -3,6 +3,7 @@ import type { OpenedFile, OpenerResult } from '@rbs/plugin-api';
 import { ProjectFileError } from '@rbs/program';
 import type { OpenProblem } from '@rbs/program';
 import type { FindText } from '../find-text';
+import type { OpenReport } from '../window/open-report';
 import { openProjectBytes, openProjectFile } from './open-choice';
 import type { FileOpening } from './open-choice';
 import { PROJECT_ENDINGS } from './pick-file';
@@ -20,10 +21,11 @@ export class OpenerProblem extends Error {
   }
 }
 
-/** What opening any file needs: what opening a project needs, the plugins' file openers, and the words. */
+/** What opening any file needs: what opening a project needs, the plugins' file openers, the words, and the open report for their lines. */
 export type AnyFileOpening = FileOpening & {
   openers: readonly ListedOpener[];
   findText: FindText;
+  openReport: Pick<OpenReport, 'showPluginLines'>;
 };
 
 /** An opener's answer, with the plugin that gave it, so a problem key finds that plugin's words. */
@@ -57,15 +59,20 @@ function withTitle(projectText: string, title: string | undefined): string {
 }
 
 // Made from another kind of file, the project has no file of ours to write back to, so Save makes a new one.
-function openMadeProject(
+async function openMadeProject(
   opening: AnyFileOpening,
-  made: { text: string; title?: string },
+  made: { text: string; title?: string; reportLines?: string[] },
   fileName: string,
   choose: ChooseForSameProject,
 ): Promise<OpenProblem[] | undefined> {
   const bytes = new TextEncoder().encode(withTitle(made.text, made.title));
   const project = { bytes, title: made.title ?? fileName, handle: undefined };
-  return openProjectBytes(opening, project, choose);
+  const problems = await openProjectBytes(opening, project, choose);
+  // The open check's report came with the opened message, before this await ended, so the plugin's lines go under it.
+  if (problems !== undefined && made.reportLines !== undefined && made.reportLines.length > 0) {
+    opening.openReport.showPluginLines(made.reportLines);
+  }
+  return problems;
 }
 
 /** Opens any file the user chose or dropped: our own projects as always, other files through the plugins'
