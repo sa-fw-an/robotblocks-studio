@@ -45,7 +45,8 @@ The tool reads nothing from the block's mouth. Settings › Tools… opens it to
   B♭ in F major. The rows are read in fixed-do solfège, as the preview hears them, and a letter
   sounds the same with movable do on or off, so the action plays what Play played. On screen a
   row is named as it is written, spelled for the key, in the person's pitch names (`music.key`):
-  ti♭ 4, or B♭ 4 with letters, in F major.
+  ti♭ 4, or B♭ 4 with letters, in F major. A changed key renames the rows straight away
+  (`listenToKeyChanges`); the rows keep the notes of the key the tool opened in.
 
 ## Needs
 

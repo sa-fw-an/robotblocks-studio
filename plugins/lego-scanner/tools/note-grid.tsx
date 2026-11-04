@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../../music/services';
@@ -110,6 +111,9 @@ function Cells({ api, scanner }: PartProps): ReactNode {
 /** The picture with the grid over it: a row for each pitch of the key, high at the top, a column for each 1/8 note. */
 export function NoteGrid({ api, scanner }: PartProps): ReactNode {
   const { picture } = scanner;
+  // The rows are named again as soon as the project's key changes.
+  const musicKey = api.services.get<MusicKeyService>('music.key');
+  useSyncExternalStore(musicKey.listenToKeyChanges, musicKey.spellingNow);
   // A picture reads left to right in every language, so the grid is never mirrored.
   return (
     <div className="lego-scanner-frame" dir="ltr">
