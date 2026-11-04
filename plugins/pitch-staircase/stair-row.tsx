@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { MusicKeyService } from '../music/services';
@@ -34,9 +35,10 @@ function stairStyle(widthPercent: number, isSounding: boolean): CSSProperties {
 export function StairRow(props: StairRowProps): ReactNode {
   const { api, stair, ratio } = props;
   // Named as a saved stair is written: spelled for the project's key, in the person's pitch names.
-  const pitch = api.services
-    .get<MusicKeyService>('music.key')
-    .pitchWordsInProjectKey(nearestSemitones(stair.hz).semitones);
+  // The name changes as soon as the project's key does.
+  const musicKey = api.services.get<MusicKeyService>('music.key');
+  useSyncExternalStore(musicKey.listenToKeyChanges, musicKey.spellingNow);
+  const pitch = musicKey.pitchWordsInProjectKey(nearestSemitones(stair.hz).semitones);
   const facts = api.text
     .find('stair')
     .replace('{hertz}', stair.hz.toFixed(2))
