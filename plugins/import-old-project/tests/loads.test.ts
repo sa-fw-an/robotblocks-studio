@@ -46,3 +46,15 @@ test("the plugin's file opener gives the open report its own lines", async () =>
   const lines = opened?.kind === 'project' ? opened.reportLines : undefined;
   expect(lines).toEqual([findEnglish('skippedOne').replace('{names}', 'openpalette')]);
 });
+
+test("a damaged file gives one of the plugin's own text keys, as the app looks them up", async () => {
+  const kernel = await startWithOnlyItsNeeds();
+  const [opener] = kernel.registry.fileOpeners.get(info.name) ?? [];
+  const bytes = new TextEncoder().encode('[[0, ["start"');
+
+  const opened = await opener?.open({ name: 'broken.tb', bytes });
+
+  // The app finds a problem's words as `<plugin>.<key>` (05 §11.3).
+  const key = opened?.kind === 'problem' ? opened.key : '';
+  expect(findFullKey(`${info.name}.${key}`)).toBe(findEnglish('damaged'));
+});

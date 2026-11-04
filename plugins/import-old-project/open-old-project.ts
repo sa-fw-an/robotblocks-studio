@@ -24,7 +24,7 @@ export async function openOldProject(
   findText: FindText,
 ): Promise<OpenerResult> {
   const read = readOldFile(file.name, file.bytes);
-  if ('problem' in read) return { kind: 'problem', key: `import-old-project.${read.problem}` };
+  if ('problem' in read) return { kind: 'problem', key: read.problem };
   const files = await keepFiles(read.blocks, store);
   const details = { id: newProjectId(), title: read.title, now: new Date().toISOString() };
   const converted = convertOldProject(read.blocks, files, details);
