@@ -6,6 +6,8 @@ import type { SoundService } from '../../sound/services';
 import { gridAsHtml } from '../export-grid';
 import { toggleCell } from '../grid';
 import type { Grid } from '../grid';
+import { spelledPitchWords } from '../pitches';
+import type { PitchWords } from '../pitches';
 import { playRow, secondsOf } from '../playback';
 import type { Voice } from '../playback';
 import { readSetup } from '../read-setup';
@@ -66,9 +68,9 @@ function writeRows(api: PluginApi, grid: Grid, edit: RowsEdit): void {
   api.program.apply(makeRowsStep(project, grid.rows, { ...edit, label }));
 }
 
-function exportGrid(api: PluginApi, grid: Grid): void {
+function exportGrid(api: PluginApi, grid: Grid, pitchWords: PitchWords): void {
   const words = (key: string) => api.text.find(`tool.${key}`);
-  const page = gridAsHtml(grid, api.text.find('title'), words);
+  const page = gridAsHtml(grid, api.text.find('title'), words, pitchWords);
   downloadFile(`${api.text.find('tool.fileName')}.html`, page, 'text/html');
 }
 
@@ -115,6 +117,10 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const voice = { sound, pitches: api.services.get<MusicPitchesService>('music.pitches') };
   const optional = findOptional(api, sound);
   const preview = usePreview(voice, tempo);
+  const pitchWords = spelledPitchWords(
+    voice.pitches,
+    api.services.get<MusicKeyService>('music.key'),
+  );
   const state = useGridState({ api, toolWindow, optional }, preview.stop);
   const { grid, change } = state;
   const toggle = (column: number, row: number) => {
@@ -127,7 +133,7 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
     toolWindow.setUnsavedWork(false);
   };
   const exportPage = () => {
-    exportGrid(api, grid);
+    exportGrid(api, grid, pitchWords);
   };
-  return { ...state, optional, preview, toggle, save, exportPage };
+  return { ...state, optional, preview, pitchWords, toggle, save, exportPage };
 }

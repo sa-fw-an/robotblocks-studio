@@ -10,6 +10,7 @@ import {
   splitColumn,
 } from '../grid';
 import type { Grid } from '../grid';
+import type { PitchWords } from '../pitches';
 import { rowLabel } from '../export-grid';
 import { fillWords } from './fill-words';
 import type { Selection } from './grid-columns';
@@ -20,6 +21,7 @@ type EditBarProps = {
   selection: Selection;
   drums: readonly string[];
   words: (key: string) => string;
+  pitchWords: PitchWords;
   onChange: (grid: Grid, selection: Selection) => void;
   // A row change is also written into the tool block's mouth, as an edit step with this label.
   onChangeRows: (grid: Grid, label: string, selection: Selection) => void;
@@ -70,7 +72,7 @@ function heading(props: EditBarProps, kind: 'row' | 'column', index: number): st
   }
   const row = grid.rows[index];
   return fillWords(words('rowActions'), {
-    row: row === undefined ? '' : rowLabel(row, words),
+    row: row === undefined ? '' : rowLabel(row, words, props.pitchWords),
   });
 }
 

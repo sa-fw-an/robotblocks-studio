@@ -162,7 +162,8 @@ test("changing a row's pitch and octave renames the row, keeps its marks and sav
   typeNumber('Octave', '5');
   fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
 
-  expect(cell('fa♯ 5', 1).getAttribute('aria-pressed')).toBe('true');
+  // Named as it is saved: the stand-in's key, F major, spells this black key sol♭ (G♭).
+  expect(cell('sol♭ 5', 1).getAttribute('aria-pressed')).toBe('true');
   const pitches = record.applied[0]?.changes.flatMap((change) =>
     change.kind === 'addBlock' && change.block.name === 'music.pitch' ? [change.block.slots] : [],
   );
@@ -252,6 +253,16 @@ test('opened from a tool block, the rows come from the blocks inside it', async 
     'do 5, note 1',
     'do 5, note 2',
   ]);
+});
+
+test('in F major a row typed la sharp shows ti flat, on its button and in its cells', async () => {
+  const project = makeToolProject([
+    { name: 'music.pitch', slots: { pitch: { name: 'la#', octave: 4 } } },
+  ]);
+  await showPhraseMaker(project, true, 't1');
+
+  expect(screen.getByRole('button', { name: 'ti♭ 4' })).not.toBeNull();
+  expect(cell('ti♭ 4', 1)).not.toBeNull();
 });
 
 const DO_5_TOOL = makeToolProject([
