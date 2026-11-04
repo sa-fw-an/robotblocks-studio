@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Locator } from '@playwright/test';
-import { playIntoLiveScore } from './live-score-page';
+import { playIntoLiveScore, zoomInThrough } from './live-score-page';
 
 async function heightOf(locator: Locator): Promise<number> {
   const box = await locator.boundingBox();
@@ -59,14 +59,13 @@ test('zoomed taller than the window, the frame keeps its whole first staff row a
   page,
 }) => {
   const tool = await playIntoLiveScore(page, 'live-score-one-staff.json', '[data-clef="treble"]');
-  for (const percent of ['125%', '156%', '195%', '244%', '300%']) {
-    await tool.getByRole('button', { name: 'Zoom in' }).click();
-    await expect(tool.getByRole('button', { name: /back to normal size/ })).toHaveText(percent);
-  }
+  await zoomInThrough(tool, ['125%', '156%', '195%', '244%', '300%']);
   const frame = tool.locator('.live-score-scroll');
   const row = tool.locator('.live-score-row').first();
 
   await expect.poll(async () => (await heightOf(frame)) - (await heightOf(row))).toBeGreaterThan(0);
   const body = tool.locator('.rbs-tool-body');
   expect(await body.evaluate((found) => found.scrollHeight > found.clientHeight)).toBe(true);
+  // + zooms round the view's middle, so it leaves the toolbar in view.
+  expect(await body.evaluate((found) => found.scrollTop)).toBe(0);
 });
