@@ -3,7 +3,7 @@ import { keyChangeSigns } from './key-signature-signs';
 import type { PlannedNote } from './written-notes';
 
 /** How wide one sign of a key signature is drawn, in pixels. */
-export const SIGN_WIDTH = 7;
+export const SIGN_WIDTH = 8;
 /** The gap between a key signature and the time signature after it, in pixels. */
 export const TIME_GAP = 6;
 /** How wide a time signature is drawn, in pixels. */

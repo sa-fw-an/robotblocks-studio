@@ -3,7 +3,7 @@ import { cleanup, fireEvent, screen } from '@testing-library/react';
 import type { ProjectBlock, SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { fakeProgram } from './fake-program';
-import { showLiveScore } from './show-live-score';
+import { chooseEditMode, showLiveScore } from './show-live-score';
 
 afterEach(() => {
   cleanup();
@@ -33,6 +33,7 @@ async function showNote(noteBlock: ProjectBlock) {
   const liveScore = await showLiveScore((base) => {
     base.program = program;
   });
+  chooseEditMode();
   await liveScore.send(NOTE_PLAYED);
   return { liveScore, applied };
 }

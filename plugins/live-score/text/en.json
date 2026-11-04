@@ -8,10 +8,21 @@
   "empty": "Press Play to see the score here.",
   "turtleNumber": "turtle {number}",
   "follow": "Follow",
+  "zoom": {
+    "label": "Zoom",
+    "out": "Zoom out",
+    "in": "Zoom in",
+    "reset": "{percent}, back to normal size"
+  },
   "playBar": "Play bar {bar}",
   "view": "View",
   "staff": "Staff",
   "pianoRoll": "Piano roll",
+  "mode": {
+    "label": "Mode",
+    "view": "View",
+    "edit": "Edit"
+  },
   "condensed": {
     "parts": "Parts",
     "separate": "Separate parts",

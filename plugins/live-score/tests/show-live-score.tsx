@@ -1,4 +1,4 @@
-import { act, render } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { BaseParts, CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
@@ -98,4 +98,9 @@ export async function showLiveScore(changeBase: (base: BaseParts) => void = () =
       });
     },
   };
+}
+
+/** Presses Edit, so the score's drags, keys and clicks change the blocks; it opens in View. */
+export function chooseEditMode(): void {
+  fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
 }

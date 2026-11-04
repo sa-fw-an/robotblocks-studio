@@ -8,6 +8,7 @@ import { changeRoom } from '../change-room';
 import { timeX } from '../timeline';
 import { WrittenStaff } from '../tools/written-staff';
 import { planWrittenStaff } from '../written-staff-plan';
+import { drawnPlace } from './drawn-place';
 
 afterEach(cleanup);
 
@@ -54,12 +55,11 @@ test("a key and meter change at a bar line sit after the line and end before the
   drawStaff({ name: '', clef: 'treble', key: C_MAJOR, meter: FOUR_FOUR, measures });
 
   const barLine = Number(document.querySelector('.live-score-bar line')?.getAttribute('x1'));
-  const firstSign = Math.min(
-    ...[...document.querySelectorAll('.live-score-sign')]
-      .filter((sign) => sign.textContent !== '')
-      .map((sign) => Number(sign.getAttribute('x'))),
+  const signXs = [...document.querySelectorAll('.live-score-sign')].map(
+    (sign) => drawnPlace(sign).x,
   );
-  expect(firstSign).toBeGreaterThan(barLine);
+  expect(signXs.length).toBeGreaterThan(0);
+  expect(Math.min(...signXs)).toBeGreaterThan(barLine);
   expect(rightmost('.live-score-time')).toBeLessThan(timeX(2) - ACCIDENTAL_GAP);
 });
 
@@ -69,9 +69,9 @@ test('on a grand staff the key signs of both staves line up, one above the other
 
   drawStaff({ name: '', clef: 'treble', key: D_MAJOR, meter: FOUR_FOUR, measures });
 
-  const xs = [...document.querySelectorAll('.live-score-sign')]
-    .filter((sign) => sign.textContent === '♯')
-    .map((sign) => sign.getAttribute('x'));
+  const xs = [...document.querySelectorAll('.live-score-sign[data-alter="1"]')].map(
+    (sign) => drawnPlace(sign).x,
+  );
   expect(xs).toHaveLength(4);
   expect(new Set(xs).size).toBe(2);
 });

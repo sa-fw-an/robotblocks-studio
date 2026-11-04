@@ -8,10 +8,21 @@
   "empty": "اضغط تشغيل لترى النوتة هنا.",
   "turtleNumber": "السلحفاة {number}",
   "follow": "متابعة",
+  "zoom": {
+    "label": "التكبير",
+    "out": "تصغير",
+    "in": "تكبير",
+    "reset": "{percent}، العودة إلى الحجم العادي"
+  },
   "playBar": "تشغيل المازورة {bar}",
   "view": "العرض",
   "staff": "مدرج",
   "pianoRoll": "لفافة البيانو",
+  "mode": {
+    "label": "الوضع",
+    "view": "عرض",
+    "edit": "تحرير"
+  },
   "condensed": {
     "parts": "الأجزاء",
     "separate": "أجزاء منفصلة",

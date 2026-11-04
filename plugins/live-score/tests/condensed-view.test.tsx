@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import type { PlainObject, SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
-import { showLiveScore } from './show-live-score';
+import { chooseEditMode, showLiveScore } from './show-live-score';
 
 afterEach(() => {
   cleanup();
@@ -63,8 +63,9 @@ test('clicking a head in Condensed shows its block', async () => {
   expect(shown).toEqual(['p2']);
 });
 
-test('a key that would change a note in Condensed says to switch to Separate parts', async () => {
+test('in Edit, a key that would change a note in Condensed says to switch to Separate parts', async () => {
   const liveScore = await showLiveScore();
+  chooseEditMode();
   await liveScore.send(...TWO_PARTS);
   showCondensed();
   const head = document.querySelector('[data-block="p1"]') ?? document.body;

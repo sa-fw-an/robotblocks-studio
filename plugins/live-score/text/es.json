@@ -8,10 +8,21 @@
   "empty": "Pulsa Reproducir para ver la partitura aquí.",
   "turtleNumber": "tortuga {number}",
   "follow": "Seguir",
+  "zoom": {
+    "label": "Zoom",
+    "out": "Alejar",
+    "in": "Acercar",
+    "reset": "{percent}, volver al tamaño normal"
+  },
   "playBar": "Reproducir compás {bar}",
   "view": "Vista",
   "staff": "Pentagrama",
   "pianoRoll": "Rollo de piano",
+  "mode": {
+    "label": "Modo",
+    "view": "Ver",
+    "edit": "Editar"
+  },
   "condensed": {
     "parts": "Partes",
     "separate": "Partes separadas",
