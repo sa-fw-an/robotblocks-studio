@@ -50,6 +50,8 @@ export const F_MAJOR_KEY: MusicKeyService = {
   // In the letters style, as a person who picked letters reads it, like `B♭ 4`.
   pitchWordsInProjectKey: (semitones) =>
     `${(F_MAJOR_NAMES[semitones % 12] ?? 'C').replace('b', '♭')} ${String(Math.floor(semitones / 12))}`,
+  listenToKeyChanges: () => () => undefined,
+  spellingNow: () => '',
 };
 
 /** How many semitones above C0 a saved pitch slot plays with movable do on in F major: letters stay, solfège moves. */

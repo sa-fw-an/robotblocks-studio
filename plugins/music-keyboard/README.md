@@ -20,7 +20,7 @@ and record them into note blocks.
   C4. **Octave down** and **Octave up** move the piano keys (octaves 1 to 7), the mouth's keys too.
   The keys scroll sideways on a narrow screen. Keys and recorded notes are named as they are
   written, spelled for the project's key, in the person's pitch names (music's `music.key`):
-  ti♭ 4 in F major, never la♯ 4. A changed key shows when the keyboard draws again.
+  ti♭ 4 in F major, never la♯ 4. A changed key shows straight away (`listenToKeyChanges`).
 - With the tool focused, the computer keys play too: A S D F G H J K L ; play the white keys
   shown, in order, and the key above and right of each (W E R T Y U I O P) plays the black key
   just after it. They go by the key's place (`event.code`), so every keyboard layout plays like a

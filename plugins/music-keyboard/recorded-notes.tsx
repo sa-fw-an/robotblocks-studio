@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { MusicKeyService } from '../music/services';
@@ -102,6 +103,9 @@ export function RecordedNotes(props: {
   edit: (change: NotesEdit) => void;
 }): ReactNode {
   const { api, notes, edit } = props;
+  // The recorded notes are named again as soon as the project's key changes.
+  const musicKey = api.services.get<MusicKeyService>('music.key');
+  useSyncExternalStore(musicKey.listenToKeyChanges, musicKey.spellingNow);
   if (notes.length === 0) {
     return <p style={{ margin: 0, color: 'var(--ui-muted)' }}>{api.text.find('hint')}</p>;
   }

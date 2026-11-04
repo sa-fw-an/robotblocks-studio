@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest';
 import type { ProjectSlotValue } from '@rbs/plugin-api';
 import type { FoundBlock, NewBlock } from '../../tools/services';
-import { G_MAJOR_KEY, movableDoSemitones, PITCHES } from './pitches-stand-in';
+import { changingKey, G_MAJOR_KEY, movableDoSemitones, PITCHES } from './pitches-stand-in';
 import { showStaircase, TEMPO } from './show-staircase';
 
 afterEach(() => {
@@ -174,4 +174,18 @@ test('with movable do on, a saved stair plays the hertz the stair played', async
 
   const semitones = movableDoSemitones(firstSavedPitch(record.written)) ?? 0;
   expect(PITCHES.hertzOfSemitones(semitones)).toBeCloseTo(196, 1);
+});
+
+test('changing the key to F major while the staircase is open names the stair la♯ 4 again as ti♭ 4', async () => {
+  const TI_FLAT_4: FoundBlock = {
+    id: 'b3',
+    block: { name: 'music.pitch', slots: { pitch: { name: 'tib', octave: 4 } } },
+  };
+  const { key, changeToFMajor } = changingKey();
+  await showStaircase([TI_FLAT_4], key);
+  expect(stairTexts()).toEqual(['Play466.16 Hz, la♯ 4, ratio 1/1']);
+
+  act(changeToFMajor);
+
+  expect(stairTexts()).toEqual(['Play466.16 Hz, ti♭ 4, ratio 1/1']);
 });

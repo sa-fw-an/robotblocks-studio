@@ -78,6 +78,8 @@ function keyStandIn(names: readonly string[], words: readonly string[]): MusicKe
     }),
     pitchWordsInProjectKey: (semitones) =>
       `${words[semitones % 12] ?? 'do'} ${String(Math.floor(semitones / 12))}`,
+    listenToKeyChanges: () => () => undefined,
+    spellingNow: () => '',
   };
 }
 
@@ -94,4 +96,28 @@ export function movableDoSemitones(slot: ProjectSlotValue | undefined): number |
   if (typeof name !== 'string' || typeof octave !== 'number') return undefined;
   const fixedDo = PITCHES.semitonesOf({ name, octave }) ?? 0;
   return /^[A-G]/.test(name) ? fixedDo : fixedDo + MOVABLE_DO_SHIFT;
+}
+
+/** A `music.key` stand-in in G major whose key changes to F major while a tool is open, as an edit to the key setting does. */
+export function changingKey() {
+  let keyNow = G_MAJOR_KEY;
+  const redraws = new Set<() => void>();
+  const key: MusicKeyService = {
+    scaleNotes: (count) => keyNow.scaleNotes(count),
+    spellPitch: (semitones, tonic) => keyNow.spellPitch(semitones, tonic),
+    spellInProjectKey: (semitones) => keyNow.spellInProjectKey(semitones),
+    pitchWordsInProjectKey: (semitones) => keyNow.pitchWordsInProjectKey(semitones),
+    listenToKeyChanges: (redraw) => {
+      redraws.add(redraw);
+      return () => redraws.delete(redraw);
+    },
+    spellingNow: () => (keyNow === G_MAJOR_KEY ? 'G major' : 'F major'),
+  };
+  const changeToFMajor = () => {
+    keyNow = F_MAJOR_KEY;
+    redraws.forEach((redraw) => {
+      redraw();
+    });
+  };
+  return { key, changeToFMajor };
 }
