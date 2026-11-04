@@ -15,7 +15,7 @@ export async function holdRunUntil(live: LiveRun, ready: Promise<unknown>): Prom
     return;
   }
   const runNumber = live.runNumber;
-  // Freeze before counting the hold: only the first freeze notes the time, so two holds overlap cleanly.
+  // Freeze before counting the hold: only the first freeze keeps the time, so two holds overlap cleanly.
   freezeRunTime(live);
   live.holds += 1;
   live.state.blocksAllowed = 0;

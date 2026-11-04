@@ -56,7 +56,7 @@ Code lives in `apps/studio`, `base/*` and `plugins/*` (see `docs/10-browser-and-
 
 ## Architecture rules (lint checks most of these)
 
-- Each base layer imports only the layers below it: Plugin API → Kernel → Program → Engine → App. The base never imports a plugin and never uses a feature word. Lint fails the build on these whole words (and their plurals) inside any name or text in `base/`: note, pitch, tempo, beat, turtle, drum, instrument, music, broadcast. So `noteLength` fails, but `heartbeat`, `notebook` and the browser's `BroadcastChannel` pass.
+- Each base layer imports only the layers below it: Plugin API → Kernel → Program → Engine → App. The base never imports a plugin and never uses a feature word. Lint fails the build on these whole words (and their plurals) inside any name, text or comment in `base/`: note, pitch, tempo, beat, turtle, drum, instrument, music, broadcast. So `noteLength` fails, but `heartbeat`, `notebook` and the browser's `BroadcastChannel` pass.
 - A plugin imports only: `@rbs/plugin-api`, its own files, allowed libraries, and `import type` from another plugin's `services.ts`.
 - Plugins talk to each other through **services** ("do this for me") and **messages** ("this happened"). Nothing else.
 - The base reaches plugins through the `api` object (in `start` and the run hooks) and the `ctx` object (in a block's `run`).

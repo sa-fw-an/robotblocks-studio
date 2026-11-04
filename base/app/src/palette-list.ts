@@ -31,7 +31,7 @@ export function paletteOfBlock(blockFullName: string, palette: string): string {
   return `${blockFullName.slice(0, blockFullName.indexOf('.'))}.${palette}`;
 }
 
-/** The text key of a template's words, like `music.templates.fifth` for `music.fifth` (04 §11.2). */
+/** The text key of a template's words, like `logic.templates.switch` for `logic.switch` (04 §11.2). */
 export function templateTextKey(templateFullName: string): string {
   const dot = templateFullName.indexOf('.');
   return `${templateFullName.slice(0, dot)}.templates.${templateFullName.slice(dot + 1)}`;

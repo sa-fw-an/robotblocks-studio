@@ -7,7 +7,7 @@ import { PaletteFrame, PaletteRow } from './palette-blocks';
 import type { PaletteRowPlace } from './palette-blocks';
 import { templateToMoving } from './template-blocks';
 
-// A block's label and the values it shows, like "pitch sol 4".
+// A block's label and the values it shows, like "set color red".
 function boxWords(box: BlockBox): string {
   return [box.label, ...box.slots.map((slot) => slot.fullText)].filter(Boolean).join(' ');
 }

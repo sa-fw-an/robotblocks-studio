@@ -50,7 +50,7 @@ type OfferDialogProps = {
   close: () => void;
 };
 
-// "This project uses Drums. Turn on now?", with the report under it, so opening shows one dialog, not two.
+// "This project uses Camera. Turn on now?", with the report under it, so opening shows one dialog, not two.
 function OfferDialog({ offer, lines, findText, close }: OfferDialogProps): ReactNode {
   return (
     <DialogBox

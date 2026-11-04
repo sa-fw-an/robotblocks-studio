@@ -58,7 +58,7 @@ function actPiece(name: string, space: PieceSpace, order: number, icon?: string)
     order,
     label: `sea.${name}`,
     icon,
-    // The button and the More item both call `act`; it notes the words its own plugin's api finds.
+    // The button and the More item both call `act`; it keeps the words its own plugin's api finds.
     act: (api: PluginApi) => pressed.push(`${name}: ${api.text.find(name)}`),
     view: () => <span data-view={name} />,
   };
