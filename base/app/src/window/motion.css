@@ -65,6 +65,11 @@
     animation: rbs-contract var(--rbs-motion-fast) var(--rbs-ease-in) both;
   }
 
+  /* The drop highlight fades in while a file is held over the window. */
+  .rbs-window[data-file-over]::after {
+    animation: rbs-fade var(--rbs-motion-fast) var(--rbs-ease-out) both;
+  }
+
   /* As it closes, a menu or a picker contracts back into what opened it. What contracts is a copy that
      takes no presses, so focus and keys move on at once (close-motion.ts). */
   .rbs-menu.is-closing,
