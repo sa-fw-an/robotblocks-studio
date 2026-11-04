@@ -75,3 +75,16 @@ test('on a grand staff the key signs of both staves line up, one above the other
   expect(xs).toHaveLength(4);
   expect(new Set(xs).size).toBe(2);
 });
+
+test("on a grand staff the opening tempo mark starts inside the timeline, not under the staff's name", () => {
+  const low = { ...wholeNote(2), pitches: [{ step: 'C', alter: 0, octave: 3 }] };
+  const measures = [{ notes: [wholeNote(0)] }, { notes: [low] }];
+  const part: ScorePart = { name: '', clef: 'treble', key: D_MAJOR, meter: FOUR_FOUR, measures };
+  const plan = planWrittenStaff(part, 'pitch', 120);
+
+  render(<WrittenStaff plan={plan} barLines={[]} width={600} labels={LABELS} hasTempo={true} />);
+
+  const tempo = document.querySelector('.live-score-tempo');
+  expect(plan.clef).toBe('grand');
+  expect(Number(tempo?.getAttribute('x'))).toBeGreaterThanOrEqual(0);
+});

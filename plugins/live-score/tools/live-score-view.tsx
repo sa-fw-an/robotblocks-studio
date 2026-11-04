@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import type { LiveScore } from '../live-score';
+import { musicEndX } from '../timeline';
 import { drawnScale } from '../zoom';
 import './live-score.css';
 import './live-score-toolbar.css';
@@ -68,10 +69,10 @@ function Toolbar({ api, playhead, zoom, view, noteActions }: ToolbarProps) {
 }
 
 // The score's zoom, and its playhead, which follows at that zoom; both scroll the same view.
-function useZoomAndPlayhead(api: PluginApi) {
+function useZoomAndPlayhead(api: PluginApi, score: LiveScore) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const zoom = useZoom(scrollRef);
-  const playhead = usePlayhead(api, scrollRef, drawnScale(zoom.level));
+  const playhead = usePlayhead(api, scrollRef, musicEndX(score), drawnScale(zoom.level));
   useZoomGestures(scrollRef, zoom);
   return { zoom, playhead };
 }
@@ -83,7 +84,7 @@ function isEmptyScore(score: LiveScore): boolean {
 /** The Live score: what the program plays and draws, as sheet music, while it runs (11 §6.4). */
 export function LiveScoreView({ api }: ToolProps): ReactNode {
   const liveScore = useLiveScore(api);
-  const { zoom, playhead } = useZoomAndPlayhead(api);
+  const { zoom, playhead } = useZoomAndPlayhead(api, liveScore.score);
   const view = usePartsView();
   // What the last edit did, or why it couldn't; a status line, so screen readers say it politely.
   const [status, setStatus] = useState('');

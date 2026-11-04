@@ -1,11 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
+import { followScrollLeft } from '../follow-scroll';
 import { timeX } from '../timeline';
 import { NAME_WIDTH } from './staff-name';
 
-// While following, the playhead stays this far across the part of the timeline in view.
-const FOLLOW_PLACE = 0.75;
 // The browser may round a scroll position, so a smaller change than this is our own scroll.
 const SCROLL_SLACK = 1;
 
@@ -23,17 +22,23 @@ export function runTimeNow(api: PluginApi): number {
   return api.time.now() - api.time.toClockTime(0);
 }
 
-// Scrolls so the playhead, at x on the timeline, sits a little past the middle of the view; gives the new scroll.
-function scrollToPlayhead(scroller: HTMLElement, x: number, zoom: number): number {
+// Scrolls to follow the playhead, at x on the timeline; gives the new scroll.
+function scrollToPlayhead(
+  scroller: HTMLElement,
+  x: number,
+  musicEndX: number,
+  zoom: number,
+): number {
   const inView = scroller.clientWidth - NAME_WIDTH * zoom;
-  scroller.scrollLeft = x * zoom - inView * FOLLOW_PLACE;
+  scroller.scrollLeft = followScrollLeft(x, musicEndX, inView, zoom);
   return scroller.scrollLeft;
 }
 
-/** Moves the playhead to the sound now on every screen frame while the program runs, and scrolls to keep it in view until the user scrolls away. `zoom` is how big the score is drawn. */
+/** Moves the playhead to the sound now on every screen frame while the program runs, and scrolls to keep it in view until the user scrolls away. `musicEndX` is where the music ends on the timeline; `zoom` is how big the score is drawn. */
 export function usePlayhead(
   api: PluginApi,
   scrollRef: RefObject<HTMLDivElement | null>,
+  musicEndX: number,
   zoom: number,
 ): Playhead {
   const playheadRef = useRef<HTMLDivElement>(null);
@@ -47,7 +52,7 @@ export function usePlayhead(
       if (api.engine.status() === 'running' && scroller !== null && playhead !== null) {
         const x = timeX(runTimeNow(api));
         playhead.style.transform = `translateX(${x}px)`;
-        if (isFollowing) ownScrollLeft.current = scrollToPlayhead(scroller, x, zoom);
+        if (isFollowing) ownScrollLeft.current = scrollToPlayhead(scroller, x, musicEndX, zoom);
       }
       frame = requestAnimationFrame(showFrame);
     };
@@ -55,7 +60,7 @@ export function usePlayhead(
     return () => {
       cancelAnimationFrame(frame);
     };
-  }, [api, isFollowing, zoom]);
+  }, [api, isFollowing, musicEndX, zoom]);
   // Zooming scrolls the score itself, so it never stops the following.
   useLayoutEffect(() => {
     ownScrollLeft.current = scrollRef.current?.scrollLeft ?? 0;
