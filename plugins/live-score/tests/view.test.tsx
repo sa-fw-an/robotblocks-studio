@@ -64,10 +64,10 @@ test('notes from below and above middle C share a grand staff with both clefs', 
   await liveScore.send(notePlayed({ pitches: ['C 3'] }), notePlayed({ pitches: ['C 5'] }));
 
   expect(document.querySelectorAll('[data-staff="pitch"]')).toHaveLength(1);
-  const signs = [...document.querySelectorAll('.live-score-clef-sign')].map(
-    (sign) => sign.textContent,
+  const clefs = [...document.querySelectorAll('.live-score-clef-sign')].map((clef) =>
+    clef.getAttribute('data-clef'),
   );
-  expect(signs.join('')).toBe('𝄞𝄢');
+  expect(clefs).toEqual(['treble', 'bass']);
 });
 
 test('a bar line with its number goes before the note that starts bar 2; bar 1 has only its number', async () => {

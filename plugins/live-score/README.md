@@ -114,8 +114,8 @@ The parts, each in its own file:
 - `heard-notes.ts`, `written-*.ts`, `accidentals.ts`, `beams.ts`, `stem-lines.ts`,
   `key-signature-signs.ts`, `instrument-names.ts`: the written notes and notation rules;
 - `score-keeper.ts`: listens to the messages and keeps the score for the window;
-- `read-pitch.ts`, `staff-layout.ts`, `note-heads.ts`, `drum-staff-plan.ts`: pitch names, the
-  staves' lines and steps, a note value's head, a drum's step;
+- `read-pitch.ts`, `staff-layout.ts`, `note-heads.ts`, `drum-staff-plan.ts`: pitch names, the staves' lines and steps, a note value's head, a drum's step;
+- `staff-glyphs.ts`, `staff-symbols.ts`, `rest-place.ts`: the clefs and accidentals as outlines measured in steps (a music font's letters sit differently in every font), and where each clef, sign, time signature number, dot and rest sits on the lines;
 - `piano-roll-plan.ts`: where each pitch goes in the piano roll;
 - `turtle-clef-plan.ts`, `move-words.ts`: where each move goes on the turtle clef, and its words;
 - `turtle-path.ts`: the lines a turtle's moves drew, and the square that fits them;

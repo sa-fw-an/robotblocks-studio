@@ -1,18 +1,15 @@
 import type { ReactNode } from 'react';
 import { staffHeight, staffLines, stepY } from '../staff-layout';
 import type { Clef, StaffRange } from '../staff-layout';
+import { BASS_CLEF_DOTS, BASS_CLEF_OUTLINE, TREBLE_CLEF_OUTLINE } from '../staff-glyphs';
+import { clefPlaces, outlineTransform } from '../staff-symbols';
+import type { ClefPlace } from '../staff-symbols';
 
 /** How wide the column of staff names is, in pixels. It stays in view while the timeline scrolls. */
 export const NAME_WIDTH = 112;
 
-// Each clef sign is drawn centred on the line it names: G4 for treble, F3 for bass.
-const CLEF_SIGNS = [
-  { sign: '𝄞', line: 32, isTreble: true },
-  { sign: '𝄢', line: 24, isTreble: false },
-];
 // The clef sits at the right of the name column, where the staff begins.
-const CLEF_X = NAME_WIDTH - 18;
-const CLEF_FONT_SIZE = 30;
+const CLEF_X = NAME_WIDTH - 30;
 // The pitch staff's instrument name sits under its lines, at the start of the name cell.
 const INSTRUMENT_X = 6;
 const INSTRUMENT_BELOW = 13;
@@ -20,12 +17,7 @@ const INSTRUMENT_BELOW = 13;
 const PERCUSSION_TOP = 36;
 const PERCUSSION_BOTTOM = 32;
 const PERCUSSION_BAR_WIDTH = 3;
-const PERCUSSION_BARS_X = [CLEF_X - 4, CLEF_X + 2];
-
-function shownSigns(clef: Clef) {
-  if (clef === 'grand') return CLEF_SIGNS;
-  return CLEF_SIGNS.filter(({ isTreble }) => isTreble === (clef === 'treble'));
-}
+const PERCUSSION_BARS_X = [CLEF_X + 8, CLEF_X + 14];
 
 // The staff's lines carry on into the name column, under the clef.
 function NameLines({ clef, range }: { clef: Clef; range: StaffRange }) {
@@ -39,6 +31,29 @@ function NameLines({ clef, range }: { clef: Clef; range: StaffRange }) {
       y2={stepY(range, line)}
     />
   ));
+}
+
+// A clef drawn from its outline, anchored on the line it names, so it lines up at any size.
+function ClefShape({ shape, y }: ClefPlace) {
+  const transform = outlineTransform(CLEF_X, y);
+  if (shape === 'treble') {
+    return (
+      <path
+        className="live-score-clef-sign"
+        data-clef="treble"
+        d={TREBLE_CLEF_OUTLINE}
+        transform={transform}
+      />
+    );
+  }
+  return (
+    <g className="live-score-clef-sign" data-clef="bass" transform={transform}>
+      <path d={BASS_CLEF_OUTLINE} />
+      {BASS_CLEF_DOTS.ys.map((dotY) => (
+        <circle key={dotY} cx={BASS_CLEF_DOTS.x} cy={dotY} r={BASS_CLEF_DOTS.radius} />
+      ))}
+    </g>
+  );
 }
 
 /** The drum staff's percussion clef. */
@@ -77,17 +92,8 @@ export function ClefSign(props: { clef: Clef; range: StaffRange; instrument?: st
           {instrument}
         </text>
       )}
-      {shownSigns(clef).map(({ sign, line }) => (
-        <text
-          key={line}
-          className="live-score-clef-sign"
-          x={CLEF_X}
-          y={stepY(range, line)}
-          fontSize={CLEF_FONT_SIZE}
-          dominantBaseline="central"
-        >
-          {sign}
-        </text>
+      {clefPlaces(clef, range).map(({ shape, y }) => (
+        <ClefShape key={shape} shape={shape} y={y} />
       ))}
     </svg>
   );
