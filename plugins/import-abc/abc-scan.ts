@@ -30,7 +30,9 @@ export type AbcToken =
   // `&` starts another voice from the start of the bar.
   | { kind: 'overlay' }
   // A decoration like `!D.C.!` or `!segno!` that makes play jump.
-  | { kind: 'jump'; jump: JumpMark };
+  | { kind: 'jump'; jump: JumpMark }
+  // `{g}` grace notes before the next note, or `{/g}`, slashed: an acciaccatura.
+  | { kind: 'grace'; isSlashed: boolean; notes: AbcNote[] };
 
 type Scanner = { text: string; at: number };
 
@@ -50,7 +52,8 @@ const ACCIDENTALS: [string, number][] = [
 const BAR_LINE = /(:*)(\[\||\|\]|\|+)(:*)|::+/y;
 const ENDING = /\[?(\d+(?:\s*[-,]\s*\d+)*)/y;
 const INLINE_FIELD = /\[([A-Za-z]):([^\]]*)\]/y;
-// Annotations "…", decorations !…! and +…+, and grace notes {…} are read past, up to their closing mark.
+// Inside a chord, annotations "…", decorations !…! and +…+, and grace notes {…} are read past, up to
+// their closing mark. Outside one, only annotations are; the others are read.
 const SKIPPED_BETWEEN: Record<string, string> = { '"': '"', '!': '!', '+': '+', '{': '}' };
 const LONGEST_BROKEN = 3;
 
@@ -265,8 +268,27 @@ function readDecoration(scanner: Scanner, mark: string): AbcToken[] {
   return jump === undefined ? [] : [{ kind: 'jump', jump }];
 }
 
+// The notes between `{` and `}`; the lengths written there are left out, as ABC leaves them to the player.
+function readGrace(scanner: Scanner): AbcToken[] {
+  const end = scanner.text.indexOf('}', scanner.at + 1);
+  const inside: Scanner = {
+    text: end === -1 ? '' : scanner.text.slice(scanner.at + 1, end),
+    at: 0,
+  };
+  skipPast(scanner, '}');
+  const notes: AbcNote[] = [];
+  while (inside.at < inside.text.length) {
+    const note = readNote(inside);
+    if (note === undefined) inside.at += 1;
+    else notes.push(note);
+  }
+  const isSlashed = inside.text.startsWith('/');
+  return notes.length === 0 ? [] : [{ kind: 'grace', isSlashed, notes }];
+}
+
 function readTokens(scanner: Scanner, written: string): AbcToken[] {
   if (written === '!' || written === '+') return readDecoration(scanner, written);
+  if (written === '{') return readGrace(scanner);
   const closing = SKIPPED_BETWEEN[written];
   if (closing !== undefined) {
     skipPast(scanner, closing);
