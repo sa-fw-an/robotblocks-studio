@@ -53,11 +53,16 @@ export function hasMarks(grid: Grid): boolean {
   return grid.columns.some((column) => column.marked.length > 0);
 }
 
+/** Tells whether a note of this value is 1/256 or longer, so the grid can hold it. */
+export function isLongEnough(value: Fraction): boolean {
+  return value.bottom <= SHORTEST_NOTE_BOTTOM * value.top;
+}
+
 /** Tells whether a column can be split into this many parts without a note shorter than 1/256. */
 export function canSplit(grid: Grid, columnIndex: number, parts: number): boolean {
   const column = grid.columns[columnIndex];
   if (column === undefined) return false;
-  return column.value.bottom * parts <= SHORTEST_NOTE_BOTTOM * column.value.top;
+  return isLongEnough(multiplyFractions(column.value, makeFraction(1, parts)));
 }
 
 /** Splits a column into equal parts, each with the same marks; the first part keeps the words. Three parts make a triplet. */

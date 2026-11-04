@@ -164,3 +164,38 @@ test("an opener's project opens like a project file, asking Replace or merge, wi
   });
   expect(program.read().id).toBe('p_wave');
 });
+
+// Our own empty project's text, as an opener that made it would give it.
+function madeProjectText(): string {
+  const project = makeEmptyProject({ id: 'p_wave', title: '', now: '', appVersion: '0.1.0' });
+  return JSON.stringify(project);
+}
+
+test("an opener's own lines go in the open report once its project opens", async () => {
+  const reportLines = ['This wave had 2 strange blocks.'];
+  const wave = makeOpener('.wave', { kind: 'project', text: madeProjectText(), reportLines });
+  const { program, openReport } = await showWindowWithOpeners([wave.opener]);
+  pickFileWhenAsked(WAVE_FILE);
+
+  pressCtrlO();
+
+  await waitFor(() => {
+    expect(program.read().id).toBe('p_wave');
+  });
+  await waitFor(() => {
+    expect(openReport.readPluginLines()).toEqual(reportLines);
+  });
+});
+
+test('an opener without lines of its own leaves the open report as the open check made it', async () => {
+  const wave = makeOpener('.wave', { kind: 'project', text: madeProjectText() });
+  const { program, openReport } = await showWindowWithOpeners([wave.opener]);
+  pickFileWhenAsked(WAVE_FILE);
+
+  pressCtrlO();
+
+  await waitFor(() => {
+    expect(program.read().id).toBe('p_wave');
+  });
+  expect(openReport.readPluginLines()).toEqual([]);
+});
