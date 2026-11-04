@@ -1,4 +1,10 @@
-import { addFractions, makeFraction, multiplyFractions, subtractFractions } from '@rbs/plugin-api';
+import {
+  addFractions,
+  compareFractions,
+  makeFraction,
+  multiplyFractions,
+  subtractFractions,
+} from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 
 /** One piece of a ruler: how long it lasts, and whether it is silent. */
@@ -64,7 +70,7 @@ export function splitByTaps(ruler: Ruler, cellIndex: number, taps: readonly numb
   for (const tap of taps) {
     const gap = pieceUpToTap(used, tap);
     const after = addFractions(used, gap);
-    if (after.top * cell.value.bottom >= cell.value.top * after.bottom) break;
+    if (compareFractions(after, cell.value) >= 0) break;
     values.push(gap);
     used = after;
   }
