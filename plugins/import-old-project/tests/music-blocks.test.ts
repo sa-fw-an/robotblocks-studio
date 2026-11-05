@@ -26,6 +26,36 @@ test('an old noise name, saved as noise2, becomes our brown noise', async () => 
   expect(project.blocks.b0).toEqual({ name: 'drums.play-noise', slots: { noise: 'brown-noise' } });
 });
 
+// An old pitch block whose name is a number to pitch of 19 (G5), with this octave block.
+function pitchOfNumber(octaveBlock: unknown[]): unknown[] {
+  return [
+    [0, ['pitch', {}], 0, 0, [null, 1, 3, null]],
+    [1, ['number2pitch', {}], 0, 0, [0, 2]],
+    [2, ['number', { value: 19 }], 0, 0, [1]],
+    octaveBlock,
+  ];
+}
+
+test('an old number to pitch in a pitch gives only its name, so the pitch plays in the given octave', async () => {
+  const blocks = pitchOfNumber([3, ['number', { value: 4 }], 0, 0, [0]]);
+
+  const { project } = await openAsProject('number.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b0).toEqual({ name: 'music.pitch', slots: { pitch: { block: 'b1n' } } });
+  expect(project.blocks.b1n).toEqual({
+    name: 'music.pitch-as',
+    slots: { pitch: { block: 'b1' }, as: 'alphabet' },
+  });
+});
+
+test('an old number to pitch joins a worked-out octave by its name alone', async () => {
+  const blocks = pitchOfNumber([3, ['namedbox', { value: 'octave' }], 0, 0, [0]]);
+
+  const { project } = await openAsProject('number.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b1o?.slots).toEqual({ left: { block: 'b1n' }, right: { block: 'b3' } });
+});
+
 test('the older rhythm block still reads its second value as the bottom of a fraction', async () => {
   const blocks = [
     [0, ['rhythm', {}], 0, 0, [null, 1, 2, null]],
