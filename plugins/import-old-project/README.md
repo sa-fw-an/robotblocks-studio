@@ -29,7 +29,9 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
   `more-rules.ts`): our block's name, a slot for each argument and a mouth for each clamp. Literal
   blocks (numbers, words, solfège, drum and instrument names, colours) become slot values
   (`old-values.ts`): `sol♯` is `sol#`, `kick drum` is `kick`. A divide of two whole numbers in a note
-  value stays an exact fraction, `1/4`.
+  value stays an exact fraction, `1/4`. Music Blocks played its kick drum for a drum name it didn't
+  know, so a fixed drum name our kit lacks, like a text `box` in a drum block, becomes `kick`
+  (`unknown-drums.ts`). A drum name worked out while running stays as it is.
 - **A special rule** (`special-blocks.ts` and the files it gathers) where one block needs more:
   pitch (with octaves worked out while running, scale degrees with a sharp or flat, and "rest"),
   rhythm and tuplet values, the start block's turtle name, add-to and add-1 on a box or a turtle
@@ -60,7 +62,8 @@ file. A file over 20 MB, a web address or any other type is left out.
 With the project, the opener gives `reportLines`: lines for the open report, in this plugin's words
 (`report-words.ts`). One line counts the placeholders and names each old block once, like
 "This Music Blocks project uses 3 blocks this app doesn't have … : notecounter, openpalette."
-Another names the save blocks that were left out, and says saving is in Export here. Each
+Another names the save blocks that were left out, and says saving is in Export here. Another names
+the drum names that became the kick drum. Each
 placeholder on the workspace shows its name, `old-app.<old name>`, so it is easy to find.
 
 The open check finds each placeholder's plugin, `old-app`, missing. When an opener gives lines,

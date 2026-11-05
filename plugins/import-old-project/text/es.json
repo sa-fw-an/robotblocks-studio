@@ -5,5 +5,6 @@
   "damaged": "Ese proyecto de Music Blocks está dañado: no se pueden leer sus bloques.",
   "skippedOne": "Este proyecto de Music Blocks usa 1 bloque que esta aplicación no tiene. Se ve como un bloque gris, y su pila se detiene al llegar a él: {names}.",
   "skippedMany": "Este proyecto de Music Blocks usa {count} bloques que esta aplicación no tiene. Se ven como bloques grises, y una pila se detiene al llegar a uno: {names}.",
-  "leftOut": "Se quitaron: {names}. Estos bloques de Music Blocks guardan un archivo mientras suena el proyecto; aquí, guarda el dibujo o la música desde Exportar."
+  "leftOut": "Se quitaron: {names}. Estos bloques de Music Blocks guardan un archivo mientras suena el proyecto; aquí, guarda el dibujo o la música desde Exportar.",
+  "unknownDrums": "Music Blocks tocaba su bombo con los nombres de tambor que no conocía, así que aquí también suenan con el bombo: {names}."
 }
