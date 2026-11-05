@@ -5,7 +5,11 @@ import { definePlugin, PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import type { PlainValue, PluginApi } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import type { StageService } from '../../../plugins/stage/services';
-import { linesOn, makeFakeStage } from '../../../plugins/turtle/tests/fake-stage';
+import {
+  linesOn,
+  makeFakeStage,
+  OFF_STAGE_POINTER,
+} from '../../../plugins/turtle/tests/fake-stage';
 import type { FakeStage } from '../../../plugins/turtle/tests/fake-stage';
 import { catalog } from '../src/catalog';
 import { NO_ASSETS, NO_USER_SETTINGS, startBase } from '../src/start-base';
@@ -64,6 +68,7 @@ function catalogWithFakeStage(fake: FakeStage, makeStage: StageMaker): CatalogEn
   const fakeStagePlugin = definePlugin({
     start(api) {
       api.services.provide('stage', makeStage(fake, api));
+      api.services.provide('stage.pointer', OFF_STAGE_POINTER);
     },
   });
   return [

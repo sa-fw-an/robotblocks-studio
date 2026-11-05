@@ -3,6 +3,7 @@ import type {
   StageColor,
   StageDrawing,
   StageEdges,
+  StagePointerService,
   StageService,
   StageSprite,
   StageSpriteEffect,
@@ -71,6 +72,13 @@ export function lastSpriteOn(stage: FakeStage): StageSprite | undefined {
   );
   return shown.at(-1);
 }
+
+/** The `stage.pointer` service of a stage no one points at: nothing is ever clicked. */
+export const OFF_STAGE_POINTER: StagePointerService = {
+  read: () => undefined,
+  listen: () => () => undefined,
+  colorAt: () => ({ hue: 0, shade: 100, grey: 0 }),
+};
 
 /** The `stage.sprites` service on a fake stage: each effect is recorded with the rest, and a sprite is found from the bookings. */
 export function makeFakeSprites(stage: FakeStage): StageSpritesService {

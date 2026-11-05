@@ -39,11 +39,19 @@ reduce motion, the stage brightens the turtle instead and shows no ♪. Music te
 note through its `music.notes` service, because a headless render sends messages to no listener.
 A turtle not on the stage, and a note with no pitch or drum, show nothing.
 
+## Finding a turtle's stack
+
+While the program is stopped, clicking or tapping a turtle on the stage glides the editor to the
+turtle's stack and makes its top block glow (`api.tools.showBlock`, `stack-showing.ts`). While a run
+goes on, paused too, a click belongs to the program, so `when turtle clicked` stacks (sensors) work
+as before; a program that listens for clicks keeps running until Stop. The turtles are painted on
+the stage's canvas, so they can't take keyboard focus, and there is no key for this yet.
+
 ## Needs
 
 - `stage`: the turtles draw on it, booking each line and each move of their picture at its run time.
   The stage gives the edges for wrapping and reads colours. `stage.sprites` finds a turtle on the
-  stage and books its effects.
+  stage and books its effects. `stage.pointer` tells it of clicks on a turtle.
 
 ## Optional needs
 

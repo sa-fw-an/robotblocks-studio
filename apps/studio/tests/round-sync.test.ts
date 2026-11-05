@@ -1,6 +1,10 @@
 import { formatTrace } from '@rbs/engine';
 import { expect, test } from 'vitest';
-import { makeFakeSprites, makeFakeStage } from '../../../plugins/turtle/tests/fake-stage';
+import {
+  makeFakeSprites,
+  makeFakeStage,
+  OFF_STAGE_POINTER,
+} from '../../../plugins/turtle/tests/fake-stage';
 import type { FakeStage } from '../../../plugins/turtle/tests/fake-stage';
 import { catalog } from '../src/catalog';
 import { musicMessages, runMusicProject } from './music-base';
@@ -18,6 +22,7 @@ async function runRound(stage: FakeStage) {
     start(api) {
       api.services.provide('stage', stage);
       api.services.provide('stage.sprites', makeFakeSprites(stage));
+      api.services.provide('stage.pointer', OFF_STAGE_POINTER);
     },
   });
   return runMusicProject('frere-jacques-round.json', [fakeStage, ...turtle]);
