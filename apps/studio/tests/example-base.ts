@@ -10,6 +10,7 @@ import type {
   SoundMicService,
   SoundService,
 } from '../../../plugins/sound/services';
+import { readColor } from '../../../plugins/stage/color-reading';
 import type { StagePointerService, StageSpritesService } from '../../../plugins/stage/services';
 import { drawingsOn, makeFakeStage } from '../../../plugins/turtle/tests/fake-stage';
 import type { FakeStage } from '../../../plugins/turtle/tests/fake-stage';
@@ -115,8 +116,10 @@ function withFakeStage(stage: FakeStage): CatalogEntry {
       start(api) {
         // The stage's blocks and music's staffs also change the background, grid and view; the fake ignores those.
         const ignore = () => undefined;
+        // Colours are read as the real stage reads them, so a fraction or "70, 50, 100" works.
         api.services.provide('stage', {
           ...stage,
+          readColor,
           setBackground: ignore,
           showGrid: ignore,
           scroll: ignore,
