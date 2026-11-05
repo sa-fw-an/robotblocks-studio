@@ -38,10 +38,12 @@ import colors from './colors';
 import memory from './memory';
 import { showPlaying } from './playing-turtle';
 import { hideTurtles, showStartingTurtle } from './sprites';
+import { showStackOnClick } from './stack-showing';
 import { turtleService } from './turtle-service';
 
 // `stop` is handed no api, so this is its only way to reach what `start` began (03 §4.3).
 let stopHearingNotes: (() => void) | undefined;
+let stopHearingClicks: (() => void) | undefined;
 
 export default definePlugin({
   blocks: [
@@ -93,10 +95,13 @@ export default definePlugin({
     stopHearingNotes = notes?.listen((ctx, start) => {
       showPlaying(api, ctx, start);
     });
+    stopHearingClicks = showStackOnClick(api);
   },
   stop() {
     stopHearingNotes?.();
     stopHearingNotes = undefined;
+    stopHearingClicks?.();
+    stopHearingClicks = undefined;
   },
   run: {
     // Play makes fresh shared memory, so every turtle starts again at home; the old ones leave the stage (11 §5.3).

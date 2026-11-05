@@ -29,6 +29,12 @@ export function turtleSpriteOf(stack: BlockId): string {
   return `${TURTLE_SPRITE}${stack}`;
 }
 
+/** The stack whose turtle a sprite is, or undefined when the sprite is no turtle. */
+export function stackOfSprite(sprite: string | undefined): BlockId | undefined {
+  if (sprite?.startsWith(TURTLE_SPRITE) !== true) return undefined;
+  return sprite.slice(TURTLE_SPRITE.length);
+}
+
 /** Books the turtle's picture where the turtle is now, at this thread's run time (07 §5). */
 export function showTurtle(ctx: Pick<BlockCtx, 'service' | 'now'>, turtle: Turtle): void {
   const stage = ctx.service<StageService>('stage');
