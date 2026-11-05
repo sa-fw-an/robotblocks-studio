@@ -5,13 +5,16 @@ import type {
   StageEdges,
   StageService,
   StageSprite,
+  StageSpriteEffect,
+  StageSpritesService,
 } from '../../stage/services';
 
 /** One thing a plugin booked on the fake stage, with the run time it was booked for. */
 type StageBooking =
   | { at: number; kind: 'draw'; drawing: StageDrawing }
   | { at: number; kind: 'showSprite'; id: string; sprite: StageSprite }
-  | { at: number; kind: 'hideSprite'; id: string };
+  | { at: number; kind: 'hideSprite'; id: string }
+  | { at: number; kind: 'effect'; id: string; effect: StageSpriteEffect };
 
 /** A stage service that draws nothing: it only records each booking and its time (12 §7). */
 export type FakeStage = StageService & { bookings: StageBooking[] };
@@ -67,4 +70,22 @@ export function lastSpriteOn(stage: FakeStage): StageSprite | undefined {
     booking.kind === 'showSprite' ? [booking.sprite] : [],
   );
   return shown.at(-1);
+}
+
+/** The `stage.sprites` service on a fake stage: each effect is recorded with the rest, and a sprite is found from the bookings. */
+export function makeFakeSprites(stage: FakeStage): StageSpritesService {
+  return {
+    setCostume: () => undefined,
+    playEffect(at, id, effect) {
+      stage.bookings.push({ at, kind: 'effect', id, effect });
+    },
+    findSprite(id) {
+      let found: StageSprite | undefined;
+      for (const booking of stage.bookings) {
+        if (booking.kind === 'showSprite' && booking.id === id) found = booking.sprite;
+        if (booking.kind === 'hideSprite' && booking.id === id) found = undefined;
+      }
+      return found;
+    },
+  };
 }

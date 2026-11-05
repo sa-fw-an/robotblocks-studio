@@ -33,10 +33,15 @@ import penSizeBlock from './blocks/pen-size';
 import penRedBlock from './blocks/pen-red';
 import penGreenBlock from './blocks/pen-green';
 import penBlueBlock from './blocks/pen-blue';
+import type { MusicNotesService } from '../music/services';
 import colors from './colors';
 import memory from './memory';
+import { showPlaying } from './playing-turtle';
 import { hideTurtles, showStartingTurtle } from './sprites';
 import { turtleService } from './turtle-service';
+
+// `stop` is handed no api, so this is its only way to reach what `start` began (03 §4.3).
+let stopHearingNotes: (() => void) | undefined;
 
 export default definePlugin({
   blocks: [
@@ -84,6 +89,14 @@ export default definePlugin({
   memory,
   start(api) {
     api.services.provide('turtle', turtleService);
+    const notes = api.services.find<MusicNotesService>('music.notes');
+    stopHearingNotes = notes?.listen((ctx, start) => {
+      showPlaying(api, ctx, start);
+    });
+  },
+  stop() {
+    stopHearingNotes?.();
+    stopHearingNotes = undefined;
   },
   run: {
     // Play makes fresh shared memory, so every turtle starts again at home; the old ones leave the stage (11 §5.3).

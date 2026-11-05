@@ -1,4 +1,4 @@
-import type { BlockCtx, PluginApi, ThreadStartCtx } from '@rbs/plugin-api';
+import type { BlockCtx, BlockId, PluginApi, ThreadStartCtx } from '@rbs/plugin-api';
 import type { StageService } from '../stage/services';
 import memory from './memory';
 import type { Turtle } from './memory';
@@ -11,6 +11,9 @@ const TURTLE_START_BLOCK = 'logic.start';
 // In stage units. The picture must stay clear at 32–40 px (11 §5.3).
 const TURTLE_SIZE = 40;
 
+// A turtle's sprite id is this and its stack's top block id, like `turtle.s1` (11 §6.3).
+const TURTLE_SPRITE = 'turtle.';
+
 // The sprite ids each stage is showing, so `reset` can take the old turtles off it (11 §5.3).
 // A block reaches the stage through its ctx and `reset` through its api; both get the same service.
 const shownOnStage = new WeakMap<StageService, Set<string>>();
@@ -21,10 +24,15 @@ function shownSprites(stage: StageService): Set<string> {
   return shown;
 }
 
+/** The sprite id of a stack's turtle. */
+export function turtleSpriteOf(stack: BlockId): string {
+  return `${TURTLE_SPRITE}${stack}`;
+}
+
 /** Books the turtle's picture where the turtle is now, at this thread's run time (07 §5). */
 export function showTurtle(ctx: Pick<BlockCtx, 'service' | 'now'>, turtle: Turtle): void {
   const stage = ctx.service<StageService>('stage');
-  const id = `turtle.${turtle.stack}`;
+  const id = turtleSpriteOf(turtle.stack);
   shownSprites(stage).add(id);
   stage.showSprite(ctx.now(), id, {
     image: turtlePicture(turtle.shell),

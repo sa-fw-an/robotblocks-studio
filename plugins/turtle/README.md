@@ -21,10 +21,34 @@ One turtle for each stack, which moves and draws with its pen as its stack runs.
 A turtle's memory changes at once. Only the picture is booked, at the thread's run time, through the
 stage service, so drawing lines up with the sound.
 
+## Playing turtles
+
+When a thread plays a note or a drum hit, the turtle it drives shows it, so you can see which
+turtles are playing (`playing-turtle.ts`):
+
+- The turtle swells to 1.2 times its size and back over 0.25 s (the stage's `grow` effect). A fast
+  tune pulses on every note; a long note pulses once, as it starts.
+- A small ♪ in the turtle's shell colour (`note-mark-picture.ts`) appears up and to the right of the
+  turtle, clear of it so a click still finds the turtle, and floats up as it fades over 0.8 s (the
+  stage's `rise` effect), then leaves the stage. At most three ♪ float over one turtle at once, so
+  quick tunes and many turtles stay light.
+
+Both are booked at the note's run time, never on a page timer, so Pause holds them, Step moves them
+on, and a headless render records them for the Stage video and PNG exports. On a screen set to
+reduce motion, the stage brightens the turtle instead and shows no ♪. Music tells the turtle of each
+note through its `music.notes` service, because a headless render sends messages to no listener.
+A turtle not on the stage, and a note with no pitch or drum, show nothing.
+
 ## Needs
 
 - `stage`: the turtles draw on it, booking each line and each move of their picture at its run time.
-  The stage gives the edges for wrapping and reads colours.
+  The stage gives the edges for wrapping and reads colours. `stage.sprites` finds a turtle on the
+  stage and books its effects.
+
+## Optional needs
+
+- `music`: its `music.notes` service tells the turtle of each note played, so the turtle shows it
+  plays. Without music, turtles only move and draw.
 
 ## Services it gives
 
