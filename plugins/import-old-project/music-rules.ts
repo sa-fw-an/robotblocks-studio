@@ -49,7 +49,6 @@ export const MUSIC_RULES: Readonly<Record<string, BlockRule>> = {
   flat: { name: 'music.flat', mouths: ['do'] },
   sharp: { name: 'music.sharp', mouths: ['do'] },
   accidental: { name: 'music.accidental', slots: ['accidental'], mouths: ['do'] },
-  settransposition: { name: 'music.transpose', slots: ['semitones'], mouths: ['do'] },
   setscalartransposition: { name: 'music.scalar-transpose', slots: ['steps'], mouths: ['do'] },
   register: { name: 'music.set-octave', slots: ['octaves'] },
   mynotevalue: { name: 'music.note-value', isValue: true },

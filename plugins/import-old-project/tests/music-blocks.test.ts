@@ -56,6 +56,33 @@ test('an old number to pitch joins a worked-out octave by its name alone', async
   expect(project.blocks.b1o?.slots).toEqual({ left: { block: 'b1n' }, right: { block: 'b3' } });
 });
 
+test('the old 50 cents transpose moves by a ratio, since our semitone transpose takes whole semitones', async () => {
+  const blocks = [
+    [0, ['settransposition', {}], 0, 0, [null, 1, null, null]],
+    [1, ['divide', {}], 0, 0, [0, 2, 3]],
+    [2, ['number', { value: 50 }], 0, 0, [1]],
+    [3, ['number', { value: 100 }], 0, 0, [1]],
+  ];
+
+  const { project } = await openAsProject('cents.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b0).toEqual({
+    name: 'music.ratio-transpose',
+    slots: { ratio: 2 ** (0.5 / 12) },
+  });
+});
+
+test('an old transpose by whole semitones stays our semitone transpose', async () => {
+  const blocks = [
+    [0, ['settransposition', {}], 0, 0, [null, 1, null, null]],
+    [1, ['number', { value: 2 }], 0, 0, [0]],
+  ];
+
+  const { project } = await openAsProject('semitones.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b0).toEqual({ name: 'music.transpose', slots: { semitones: 2 } });
+});
+
 test('the older rhythm block still reads its second value as the bottom of a fraction', async () => {
   const blocks = [
     [0, ['rhythm', {}], 0, 0, [null, 1, 2, null]],

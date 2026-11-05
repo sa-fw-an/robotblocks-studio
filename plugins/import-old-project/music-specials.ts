@@ -9,6 +9,8 @@ import type { OldBlock } from './old-block';
 import { convertPitch, randomPitchName, readPitchPair } from './pitch-blocks';
 
 const SET_KEY_RULE: BlockRule = { name: 'music.set-key', slots: ['key', 'mode'] };
+const TRANSPOSE_RULE: BlockRule = { name: 'music.transpose', slots: ['semitones'], mouths: ['do'] };
+const SEMITONES_PER_OCTAVE = 12;
 const MILLISECONDS = 1000;
 // A note in seconds with no length given lasts half a second.
 const DEFAULT_SECONDS = 0.5;
@@ -85,6 +87,20 @@ function setKey(conversion: Conversion, block: OldBlock): Made {
   return made;
 }
 
+// The old transpose takes part semitones, like the old 50 cents block's 0.5; ours takes whole ones,
+// so a fixed part semitone moves the hertz by the same ratio instead.
+function semitoneTranspose(conversion: Conversion, block: OldBlock): Made {
+  const made = applyRule(conversion, block, TRANSPOSE_RULE);
+  const ours = conversion.blocks[ourId(block)];
+  const semitones = ours?.slots?.semitones;
+  if (ours === undefined || typeof semitones !== 'number' || Number.isInteger(semitones)) {
+    return made;
+  }
+  ours.name = 'music.ratio-transpose';
+  ours.slots = { ratio: 2 ** (semitones / SEMITONES_PER_OCTAVE) };
+  return made;
+}
+
 // Inside a pitch, the old plus joins a scale degree and an accidental, like 1♮; our pitch can't read that.
 function plus(conversion: Conversion, block: OldBlock): Made {
   const docks = docksOf(block);
@@ -122,6 +138,7 @@ function noteInMilliseconds(conversion: Conversion, block: OldBlock): Made {
 export const MUSIC_SPECIALS: Readonly<Record<string, SpecialRule>> = {
   pitch: convertPitch,
   setkey2: setKey,
+  settransposition: semitoneTranspose,
   mypitch: currentPitchNumber,
   rhythm,
   tuplet2: tuplet,
