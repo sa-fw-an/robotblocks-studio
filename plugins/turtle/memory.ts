@@ -38,6 +38,10 @@ type TurtleThreadMemory = {
 type TurtleSharedMemory = {
   // One turtle per stack, by the stack's top block id. Play makes this fresh, so every turtle goes home.
   turtles: Record<string, Turtle>;
+  // For each stack, the run times its floating ♪ marks end, so a turtle shows only a few at once.
+  noteMarkEnds: Record<string, number[]>;
+  // How many ♪ marks this run has made, so each gets its own sprite id.
+  noteMarksMade: number;
 };
 
 const memory: PluginMemory<TurtleThreadMemory, TurtleSharedMemory> = {
@@ -47,7 +51,7 @@ const memory: PluginMemory<TurtleThreadMemory, TurtleSharedMemory> = {
     isHollow: false,
     isWrapping: false,
   }),
-  shared: { turtles: {} },
+  shared: { turtles: {}, noteMarkEnds: {}, noteMarksMade: 0 },
   // Named after the `x`, `y` and `heading` blocks, so a Status tool holding them shows these (11 §6.1).
   // A turtle not made yet is at home: the centre, facing up.
   statusFields: (thread, shared) => {

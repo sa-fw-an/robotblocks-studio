@@ -1,6 +1,6 @@
 import { formatTrace } from '@rbs/engine';
 import { expect, test } from 'vitest';
-import { makeFakeStage } from '../../../plugins/turtle/tests/fake-stage';
+import { makeFakeSprites, makeFakeStage } from '../../../plugins/turtle/tests/fake-stage';
 import type { FakeStage } from '../../../plugins/turtle/tests/fake-stage';
 import { catalog } from '../src/catalog';
 import { musicMessages, runMusicProject } from './music-base';
@@ -17,6 +17,7 @@ async function runRound(stage: FakeStage) {
   const fakeStage = makeTestPlugin('stage', [], {
     start(api) {
       api.services.provide('stage', stage);
+      api.services.provide('stage.sprites', makeFakeSprites(stage));
     },
   });
   return runMusicProject('frere-jacques-round.json', [fakeStage, ...turtle]);

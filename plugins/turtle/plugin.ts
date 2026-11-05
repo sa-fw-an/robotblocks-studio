@@ -8,4 +8,5 @@ export default {
   description: 'turtle.description',
   icon: 'pen',
   needs: ['stage'],
+  optionalNeeds: ['music'],
 } satisfies PluginInfo;
