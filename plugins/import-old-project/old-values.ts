@@ -19,7 +19,8 @@ const DRUM_IDS: Record<string, string> = {
   'japanese drum': 'taiko',
 };
 
-// The old colour value blocks, as the hues our colour slots read (11 §7.1).
+// The old colour value blocks, as the hues our colour slots read (11 §7.1). The old app loads
+// white and black as the numbers 100 and 0, so they work as a shade too.
 const COLOR_HUES: Record<string, number> = {
   red: 0,
   orange: 10,
@@ -27,6 +28,8 @@ const COLOR_HUES: Record<string, number> = {
   green: 40,
   blue: 70,
   purple: 90,
+  white: 100,
+  black: 0,
 };
 
 function withDashes(text: string): string {
