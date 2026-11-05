@@ -29,7 +29,7 @@ function currentPitchNumber(conversion: Conversion, block: OldBlock): Made {
   return { id, nextDock: null };
 }
 
-// The old rhythm blocks give the note value as the bottom of a fraction: 8 means 1/8.
+// The older rhythm block gives the note value as the bottom of a fraction: 8 means 1/8.
 function rhythm(conversion: Conversion, block: OldBlock): Made {
   const [countDock = null, bottomDock = null, nextDock = null] = docksOf(block);
   const bottom = slotValue(conversion, bottomDock, '');
@@ -124,7 +124,6 @@ export const MUSIC_SPECIALS: Readonly<Record<string, SpecialRule>> = {
   setkey2: setKey,
   mypitch: currentPitchNumber,
   rhythm,
-  rhythm2: rhythm,
   tuplet2: tuplet,
   settemperament: withPitch('music.set-temperament', 'base', false),
   setpitchnumberoffset: withPitch('music.set-pitch-number-offset', 'pitch', true),
