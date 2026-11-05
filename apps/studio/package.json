@@ -2,7 +2,7 @@
   "name": "@rbs/studio",
   "license": "AGPL-3.0-or-later",
   "private": true,
-  "version": "0.8.5",
+  "version": "0.8.6",
   "type": "module",
   "scripts": {
     "dev": "vite",
