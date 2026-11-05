@@ -20,6 +20,8 @@ export const MUSIC_RULES: Readonly<Record<string, BlockRule>> = {
   sixteenthNote: { name: 'music.rhythm', fixed: { count: 1, value: '1/16' } },
   thirtysecondNote: { name: 'music.rhythm', fixed: { count: 1, value: '1/32' } },
   sixtyfourthNote: { name: 'music.rhythm', fixed: { count: 1, value: '1/64' } },
+  // Unlike the older rhythm, rhythm2 gives a note value, like 1/8.
+  rhythm2: { name: 'music.rhythm', slots: ['count', 'value'] },
   rhythmicdot2: { name: 'music.dot', slots: ['dots'], mouths: ['do'] },
   rhythmicdot: { name: 'music.dot', mouths: ['do'], fixed: { dots: 1 } },
   tie: { name: 'music.tie', mouths: ['do'] },
