@@ -12,6 +12,7 @@ import type { Conversion, Made } from './conversion';
 import { lookUp } from './look-up';
 import type { OldBlock } from './old-block';
 import { asText, isLiteral, readLiteral } from './old-values';
+import { withKnownDrum } from './unknown-drums';
 
 // Our blocks that end a stack: nothing may follow them (05 §3.5).
 const END_BLOCKS = new Set(['logic.forever', 'logic.stop', 'logic.return']);
@@ -89,9 +90,10 @@ function fillSlots(
   const docks = docksOf(block);
   const slots: Record<string, PlainValue> = { ...rule.fixed };
   (rule.slots ?? []).forEach((slotName, index) => {
-    const value = slotValue(conversion, docks[index] ?? null, `${rule.name} ${slotName}`);
+    const slotKey = `${rule.name} ${slotName}`;
+    const value = slotValue(conversion, docks[index] ?? null, slotKey);
     const typedValue = readNumberText(block, value);
-    if (typedValue !== undefined) slots[slotName] = typedValue;
+    if (typedValue !== undefined) slots[slotName] = withKnownDrum(conversion, slotKey, typedValue);
   });
   if (rule.ownValue !== undefined) {
     slots[rule.ownValue] = rule.readOwnValue?.(block.value) ?? asText(block.value);

@@ -5,11 +5,13 @@ import type { KeptFiles } from './kept-files';
 import type { OldBlock } from './old-block';
 import { SPECIAL_RULES } from './special-blocks';
 
-/** What one old project became: our project, the old blocks that became placeholders, with counts, and the old blocks left out on purpose. */
+/** What one old project became: our project, the old blocks that became placeholders, with counts, the old blocks left out on purpose,
+ * and the drum names our kit lacks. */
 export type ConvertedProject = {
   project: Project;
   unsupported: ReadonlyMap<string, number>;
   leftOut: ReadonlySet<string>;
+  unknownDrums: ReadonlySet<string>;
 };
 
 /** The new project's own details: its id, its title, and the time it was made, as ISO text in UTC. */
@@ -27,6 +29,7 @@ export function convertOldProject(
     stacks: [],
     unsupported: new Map(),
     leftOut: new Set(),
+    unknownDrums: new Set(),
     converted: new Set(),
     specials: SPECIAL_RULES,
     start: undefined,
@@ -52,5 +55,6 @@ export function convertOldProject(
     stacks: conversion.stacks,
     blocks: conversion.blocks,
   };
-  return { project, unsupported: conversion.unsupported, leftOut: conversion.leftOut };
+  const { unsupported, leftOut, unknownDrums } = conversion;
+  return { project, unsupported, leftOut, unknownDrums };
 }
