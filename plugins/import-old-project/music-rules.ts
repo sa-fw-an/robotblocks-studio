@@ -20,6 +20,8 @@ export const MUSIC_RULES: Readonly<Record<string, BlockRule>> = {
   sixteenthNote: { name: 'music.rhythm', fixed: { count: 1, value: '1/16' } },
   thirtysecondNote: { name: 'music.rhythm', fixed: { count: 1, value: '1/32' } },
   sixtyfourthNote: { name: 'music.rhythm', fixed: { count: 1, value: '1/64' } },
+  // Unlike the older rhythm, rhythm2 gives a note value, like 1/8.
+  rhythm2: { name: 'music.rhythm', slots: ['count', 'value'] },
   rhythmicdot2: { name: 'music.dot', slots: ['dots'], mouths: ['do'] },
   rhythmicdot: { name: 'music.dot', mouths: ['do'], fixed: { dots: 1 } },
   tie: { name: 'music.tie', mouths: ['do'] },
@@ -47,7 +49,6 @@ export const MUSIC_RULES: Readonly<Record<string, BlockRule>> = {
   flat: { name: 'music.flat', mouths: ['do'] },
   sharp: { name: 'music.sharp', mouths: ['do'] },
   accidental: { name: 'music.accidental', slots: ['accidental'], mouths: ['do'] },
-  settransposition: { name: 'music.transpose', slots: ['semitones'], mouths: ['do'] },
   setscalartransposition: { name: 'music.scalar-transpose', slots: ['steps'], mouths: ['do'] },
   register: { name: 'music.set-octave', slots: ['octaves'] },
   mynotevalue: { name: 'music.note-value', isValue: true },

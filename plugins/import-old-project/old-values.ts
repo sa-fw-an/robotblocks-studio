@@ -19,6 +19,13 @@ const DRUM_IDS: Record<string, string> = {
   'japanese drum': 'taiko',
 };
 
+// The old noise blocks save their noise by its sound's name, not its words.
+const NOISE_IDS: Record<string, string> = {
+  noise1: 'white-noise',
+  noise2: 'brown-noise',
+  noise3: 'pink-noise',
+};
+
 // The old colour value blocks, as the hues our colour slots read (11 §7.1). The old app loads
 // white and black as the numbers 100 and 0, so they work as a shade too.
 const COLOR_HUES: Record<string, number> = {
@@ -76,6 +83,7 @@ const LITERAL_READERS: Record<string, (value: PlainValue | undefined) => PlainVa
   notename: (value) => toPitchName(asText(value)),
   drumname: (value) => toDrumId(asText(value)),
   effectsname: (value) => toDrumId(asText(value)),
+  noisename: (value) => lookUp(NOISE_IDS, asText(value)) ?? withDashes(asText(value)),
   voicename: (value) => `sound.${withDashes(asText(value))}`,
   modename: (value) => withDashes(asText(value)),
   accidentalname: (value) => toAccidentalId(asText(value)),
