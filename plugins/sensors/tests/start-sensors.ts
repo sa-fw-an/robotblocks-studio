@@ -61,6 +61,7 @@ function makeFakeStage(): {
   };
   const sprites: StageSpritesService = {
     setCostume: () => undefined,
+    playEffect: () => undefined,
     findSprite: (id) => stage.sprites.get(id),
   };
   return { stage, pointer, sprites };

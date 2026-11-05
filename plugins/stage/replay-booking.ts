@@ -9,6 +9,7 @@ import {
   setCostume,
   setGrid,
   setMiddle,
+  startEffect,
 } from './stage-picture';
 import type { StagePicture } from './stage-picture';
 
@@ -53,5 +54,10 @@ function replaySpriteBooking(picture: StagePicture, booking: Booking): void {
     case 'stage.spriteHidden':
       removeSprite(picture, (booking.data as StageBookings['stage.spriteHidden']).id);
       return;
+    case 'stage.effect': {
+      const { id, effect } = booking.data as StageBookings['stage.effect'];
+      startEffect(picture, id, effect, booking.runTime);
+      return;
+    }
   }
 }

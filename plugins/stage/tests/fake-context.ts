@@ -16,15 +16,19 @@ function recordImages(drawnImages: unknown[], recordCall: (...args: unknown[]) =
   };
 }
 
-export function makeFakeContext(): FakeContext {
-  const calls: string[] = [];
-  const drawnImages: unknown[] = [];
-  const record = (name: string) => {
+function recorderFor(calls: string[]) {
+  return (name: string) => {
     return (...args: unknown[]) => {
       const shown = args.filter((arg) => typeof arg !== 'object').map((arg) => String(arg));
       calls.push(`${name}(${shown.join(', ')})`);
     };
   };
+}
+
+export function makeFakeContext(): FakeContext {
+  const calls: string[] = [];
+  const drawnImages: unknown[] = [];
+  const record = recorderFor(calls);
   return {
     calls,
     drawnImages,
@@ -51,6 +55,7 @@ export function makeFakeContext(): FakeContext {
     lineCap: 'butt',
     lineJoin: 'miter',
     globalAlpha: 1,
+    globalCompositeOperation: 'source-over',
     font: '',
     textAlign: 'start',
     direction: 'inherit',

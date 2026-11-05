@@ -35,6 +35,7 @@ function startPainter() {
     drawingContext,
     spriteContext,
     findDefaultBackground: () => WHITE,
+    isMotionReduced: () => false,
     findImage: () => ({ image, width: 40, height: 40 }),
   });
   painter.resize(1200, 900);

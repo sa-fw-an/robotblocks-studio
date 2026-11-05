@@ -164,7 +164,10 @@ test('a sprite is drawn at its point, turned to its heading, keeping its picture
   };
   const image = new Image();
 
-  paintSprites(frame, [{ sprite, shownAt: 0 }], () => ({ image, width: 100, height: 50 }), 0);
+  paintSprites(frame, [{ sprite, shownAt: 0 }], () => ({ image, width: 100, height: 50 }), {
+    runTime: 0,
+    isMotionReduced: false,
+  });
 
   expect(frame.context.calls).toContain('drawImage(-20, -10, 40, 20)');
   expect(frame.context.calls).toContain(`rotate(${Math.PI})`);
@@ -180,7 +183,10 @@ test('a sprite whose picture has not loaded yet is skipped', () => {
     layer: 'actor',
   };
 
-  paintSprites(frame, [{ sprite, shownAt: 0 }], () => undefined, 0);
+  paintSprites(frame, [{ sprite, shownAt: 0 }], () => undefined, {
+    runTime: 0,
+    isMotionReduced: false,
+  });
 
   expect(callNames(frame.context)).not.toContain('drawImage');
 });

@@ -5,7 +5,9 @@ import type {
   StagePoint,
   StageRowGrid,
   StageSprite,
+  StageSpriteEffect,
   StageSpriteLayer,
+  StageStartedEffect,
 } from './services';
 
 /** The grids the stage can show behind the drawing (11 §5.2). */
@@ -29,6 +31,8 @@ export type StagePicture = {
   costumes: Map<string, StageCostume>;
   // The picture each sprite shows and the run time it first showed, by sprite id, so an animated GIF starts at its first frame.
   pictureStarts: Map<string, { image: string; shownAt: number }>;
+  // The newest effect on each sprite, by sprite id. Only Play and taking the sprite off end it.
+  effects: Map<string, StageStartedEffect>;
   // Goes up whenever the whole picture must be painted again, not just its newest drawings.
   repaintCount: number;
   listeners: Set<() => void>;
@@ -44,6 +48,7 @@ export function makePicture(): StagePicture {
     sprites: new Map(),
     costumes: new Map(),
     pictureStarts: new Map(),
+    effects: new Map(),
     repaintCount: 0,
     listeners: new Set(),
     isChangeQueued: false,
@@ -120,6 +125,18 @@ export function placeSprite(
 export function removeSprite(picture: StagePicture, id: string): void {
   picture.sprites.delete(id);
   picture.pictureStarts.delete(id);
+  picture.effects.delete(id);
+  changed(picture);
+}
+
+/** Starts an effect on a sprite at this run time, in place of the one before. */
+export function startEffect(
+  picture: StagePicture,
+  id: string,
+  effect: StageSpriteEffect,
+  runTime: number,
+): void {
+  picture.effects.set(id, { effect, startedAt: runTime });
   changed(picture);
 }
 
@@ -136,8 +153,13 @@ export function setCostume(
   changed(picture);
 }
 
-/** A sprite by its id, in its costume if it wears one, with the run time its picture first showed. */
-export type DressedSprite = { id: string; sprite: StageSprite; shownAt: number };
+/** A sprite by its id, in its costume if it wears one, with the run time its picture first showed and its newest effect. */
+export type DressedSprite = {
+  id: string;
+  sprite: StageSprite;
+  shownAt: number;
+  effect?: StageStartedEffect;
+};
 
 // A shown picture is part of the scene and a turtle is the actor, so the turtle stays on top and is hit first.
 const LAYER_ORDER: readonly StageSpriteLayer[] = ['scene', 'actor'];
@@ -147,7 +169,13 @@ export function dressedSprites(picture: StagePicture): DressedSprite[] {
   const dressed = [...picture.sprites].map(([id, sprite]) => {
     const costume = picture.costumes.get(id);
     const shownAt = picture.pictureStarts.get(id)?.shownAt ?? 0;
-    return { id, sprite: costume === undefined ? sprite : { ...sprite, ...costume }, shownAt };
+    const effect = picture.effects.get(id);
+    return {
+      id,
+      sprite: costume === undefined ? sprite : { ...sprite, ...costume },
+      shownAt,
+      effect,
+    };
   });
   return dressed.toSorted(
     (first, second) =>
@@ -160,6 +188,7 @@ export function resetPicture(picture: StagePicture, isKeepingDrawing: boolean): 
   picture.sprites.clear();
   picture.costumes.clear();
   picture.pictureStarts.clear();
+  picture.effects.clear();
   if (!isKeepingDrawing) {
     picture.drawings = [];
     picture.background = undefined;

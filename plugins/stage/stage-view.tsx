@@ -14,6 +14,7 @@ import { startTimedPainting } from './timed-painting';
 import type { RunClock } from './timed-painting';
 
 const LAYER_STYLE = { position: 'absolute', inset: 0, width: '100%', height: '100%' } as const;
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 
 function findContext(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
   const context = canvas.getContext('2d');
@@ -53,6 +54,7 @@ function startPainting(api: PluginApi, { holder, drawing, sprites }: Canvases) {
     findImage: makeImageFinder(stage.pictures, () => {
       painting.paintNow();
     }),
+    isMotionReduced: () => window.matchMedia(REDUCED_MOTION).matches,
   });
   const painting = startTimedPainting(makeRunClock(api), painter);
   const resizeWatch = new ResizeObserver(() => {
