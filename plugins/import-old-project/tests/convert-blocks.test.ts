@@ -93,3 +93,17 @@ test('a block that saves a drawing while running is left out, and the blocks bel
   expect(project.blocks.b0).toEqual({ name: 'logic.start', inside: { do: 'b3' } });
   expect(project.blocks.b1).toBeUndefined();
 });
+
+test('an old set colour after shade 0 becomes our set colour, so the pen is coloured again, not black', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['setshade', {}], 0, 0, [0, 2, 3]],
+    [2, ['number', { value: 0 }], 0, 0, [1]],
+    [3, ['setcolor', {}], 0, 0, [1, 4, null]],
+    [4, ['number', { value: 70 }], 0, 0, [3]],
+  ];
+
+  const { project } = await openAsProject('colors.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b3).toEqual({ name: 'turtle.set-color', slots: { color: 70 } });
+});

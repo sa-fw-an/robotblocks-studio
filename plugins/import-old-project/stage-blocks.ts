@@ -29,9 +29,10 @@ const PEN_COLORS: Record<string, PlainValue> = {
   black: { hue: 0, shade: 0, grey: 0 },
 };
 
-// Printing anything but a grid is a plain print. The old set colour changes only the hue, like our set hue.
+// Printing anything but a grid is a plain print. The old set colour also resets shade and grey,
+// as our set colour does with a number, so a pen made black by shade 0 gets its colour back.
 const PRINT_RULE: BlockRule = { name: 'logic.print', slots: ['value'] };
-const SET_HUE_RULE: BlockRule = { name: 'turtle.set-hue', slots: ['hue'] };
+const SET_COLOR_RULE: BlockRule = { name: 'turtle.set-color', slots: ['color'] };
 
 // The old background with hue, shade and grey numbers fills the stage with that colour.
 function fillScreen(conversion: Conversion, block: OldBlock): Made {
@@ -104,7 +105,7 @@ function print(conversion: Conversion, block: OldBlock): Made {
 function setColor(conversion: Conversion, block: OldBlock): Made {
   const [colorDock = null, nextDock = null] = docksOf(block);
   const color = lookUp(PEN_COLORS, findBlock(conversion, colorDock)?.name ?? '');
-  if (color === undefined) return applyRule(conversion, block, SET_HUE_RULE);
+  if (color === undefined) return applyRule(conversion, block, SET_COLOR_RULE);
   addBlock(conversion, ourId(block), { name: 'turtle.set-color', slots: { color } });
   return { id: ourId(block), nextDock };
 }
