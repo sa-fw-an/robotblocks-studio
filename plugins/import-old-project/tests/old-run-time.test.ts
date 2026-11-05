@@ -1,3 +1,4 @@
+import type { PlainValue } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { openAsProject } from './old-files';
 
@@ -16,6 +17,31 @@ test('adding to the old color sets our colour, so shade and grey reset as the ol
     name: 'turtle.set-color',
     slots: { color: { block: 'b1p' } },
   });
+});
+
+test('the old background takes the whole pen colour, joined as the hue, shade, grey text ours reads', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['background', {}], 0, 0, [0, null]],
+  ];
+
+  const { project } = await openAsProject('background.tb', JSON.stringify(blocks));
+
+  const plus = (left: string, right: PlainValue) => ({
+    name: 'logic.plus',
+    slots: { left: { block: left }, right },
+  });
+  expect(project.blocks.b1).toEqual({
+    name: 'stage.set-background',
+    slots: { color: { block: 'b1j3' } },
+  });
+  expect(project.blocks.b1j0).toEqual(plus('b1h', ', '));
+  expect(project.blocks.b1j1).toEqual(plus('b1j0', { block: 'b1s' }));
+  expect(project.blocks.b1j2).toEqual(plus('b1j1', ', '));
+  expect(project.blocks.b1j3).toEqual(plus('b1j2', { block: 'b1g' }));
+  expect(project.blocks.b1h).toEqual({ name: 'turtle.color' });
+  expect(project.blocks.b1s).toEqual({ name: 'turtle.shade' });
+  expect(project.blocks.b1g).toEqual({ name: 'turtle.grey' });
 });
 
 test('the old int rounds to the nearest whole number, so a half is added before our round-down', async () => {

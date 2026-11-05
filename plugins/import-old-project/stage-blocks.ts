@@ -48,13 +48,20 @@ function fillScreen(conversion: Conversion, block: OldBlock): Made {
   return { id: ourId(block), nextDock: docks[3] ?? null };
 }
 
-// The old background fills the stage with the turtle's pen colour; ours takes its hue.
+// The old background fills the stage with the turtle's whole pen colour. Our colour slot reads
+// text like "70, 50, 100" as hue, shade and grey, so plus blocks join the pen's three numbers.
 function backgroundFromPen(conversion: Conversion, block: OldBlock): Made {
-  addBlock(conversion, ourId(block, 'c'), { name: 'turtle.color' });
-  addBlock(conversion, ourId(block), {
-    name: 'stage.set-background',
-    slots: { color: { block: ourId(block, 'c') } },
+  addBlock(conversion, ourId(block, 'h'), { name: 'turtle.color' });
+  addBlock(conversion, ourId(block, 's'), { name: 'turtle.shade' });
+  addBlock(conversion, ourId(block, 'g'), { name: 'turtle.grey' });
+  const parts = [', ', { block: ourId(block, 's') }, ', ', { block: ourId(block, 'g') }];
+  let joined: PlainValue = { block: ourId(block, 'h') };
+  parts.forEach((part, index) => {
+    const id = ourId(block, `j${String(index)}`);
+    addBlock(conversion, id, { name: 'logic.plus', slots: { left: joined, right: part } });
+    joined = { block: id };
   });
+  addBlock(conversion, ourId(block), { name: 'stage.set-background', slots: { color: joined } });
   return { id: ourId(block), nextDock: docksOf(block)[0] ?? null };
 }
 
