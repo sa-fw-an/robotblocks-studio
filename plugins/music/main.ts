@@ -113,6 +113,7 @@ import { makeTempoService } from './tempo-service';
 import { listModes } from './modes';
 import { makePitchesService } from './pitches-service';
 import { makeKeyService } from './key-service';
+import { makeNoteHearers } from './note-hearers';
 import { makeTuningService } from './tuning-service';
 import { MUSIC_SETTINGS } from './settings';
 import { MUSIC_TEMPLATES } from './templates';
@@ -252,6 +253,7 @@ export default definePlugin({
     api.services.provide('music.pitches', makePitchesService());
     api.services.provide('music.modes', { listModes });
     api.services.provide('music.key', makeKeyService(api));
+    api.services.provide('music.notes', makeNoteHearers());
     api.services.find<LogicService>('logic')?.addValueText(printedPitchText);
   },
 });
