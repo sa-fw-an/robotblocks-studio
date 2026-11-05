@@ -5,6 +5,7 @@ import { listen } from './event-blocks';
 import { FLOW_SPECIALS } from './flow-blocks';
 import { MEDIA_SPECIALS } from './media-blocks';
 import { MUSIC_SPECIALS } from './music-specials';
+import { roundToNearest } from './nearest-whole';
 import { connectBlocks, makeBlock } from './program-blocks';
 import { STAGE_SPECIALS } from './stage-blocks';
 
@@ -28,4 +29,5 @@ export const SPECIAL_RULES: Readonly<Record<string, SpecialRule>> = {
   listen,
   makeblock: makeBlock,
   dockblock: connectBlocks,
+  int: roundToNearest,
 };
