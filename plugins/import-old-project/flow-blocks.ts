@@ -11,8 +11,9 @@ import { asText } from './old-values';
 
 const REPEAT_RULE: BlockRule = { name: 'logic.repeat', slots: ['times'], mouths: ['do'] };
 // The old "add" blocks can change a turtle or volume value too; we have a block that sets each one.
+// The old color setter is set colour, which also resets shade and grey, as our set colour does.
 const VALUE_SETTERS: Record<string, { setter: string; slot: string }> = {
-  color: { setter: 'turtle.set-hue', slot: 'hue' },
+  color: { setter: 'turtle.set-color', slot: 'color' },
   shade: { setter: 'turtle.set-shade', slot: 'shade' },
   grey: { setter: 'turtle.set-grey', slot: 'grey' },
   pensize: { setter: 'turtle.set-pen-size', slot: 'size' },
