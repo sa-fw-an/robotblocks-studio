@@ -90,10 +90,11 @@ const OFF_STAGE_POINTER: StagePointerService = {
   colorAt: () => ({ hue: 0, shade: 100, grey: 0 }),
 };
 
-// Costumes need a picture, which a headless run never has; sprites are found from the fake's bookings.
+// Costumes and effects need a picture, which a headless run never has; sprites are found from the fake's bookings.
 function fakeSprites(stage: FakeStage): StageSpritesService {
   return {
     setCostume: () => undefined,
+    playEffect: () => undefined,
     findSprite: (id) => {
       const shown = stage.bookings.flatMap((booking) =>
         booking.kind === 'showSprite' && booking.id === id ? [booking.sprite] : [],

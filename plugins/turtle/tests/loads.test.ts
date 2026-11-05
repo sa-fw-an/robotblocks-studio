@@ -1,37 +1,18 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import contents from '../main';
-import info from '../plugin';
-
-// A plugin's tests may not import another plugin, so each need is an empty stand-in (03 §13).
-function standIn(name: string): CatalogEntry {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve({}) };
-}
-
-function startWithOnlyItsNeeds() {
-  return startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }, ...info.needs.map(standIn)],
-    chosen: [info.name],
-    base: makeBaseStandIns(),
-    reportError: (error) => {
-      throw error;
-    },
-  });
-}
+import { startTurtle } from './start-turtle';
 
 test('the plugin loads and starts with only its needs', async () => {
-  const kernel = await startWithOnlyItsNeeds();
+  const { kernel } = await startTurtle({ isMusicOn: false });
 
   expect(kernel.turnedOff).toEqual([]);
 });
 
-test('stopping the plugin leaves nothing behind', async () => {
-  const kernel = await startWithOnlyItsNeeds();
+test('stopping the plugin leaves nothing behind, and it stops hearing clicks', async () => {
+  const world = await startTurtle({ isMusicOn: false });
 
-  kernel.stopPlugins();
+  world.kernel.stopPlugins();
+  world.click('turtle.s1');
 
-  for (const added of Object.values(kernel.registry)) expect(added.size).toBe(0);
+  for (const added of Object.values(world.kernel.registry)) expect(added.size).toBe(0);
+  expect(world.shownBlocks).toEqual([]);
 });

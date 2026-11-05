@@ -109,7 +109,7 @@ function shiftFields(note: PlannedNote) {
   };
 }
 
-/** Tells everyone what played: the one record that tests and exporters read (07 §9.2). */
+/** Tells everyone what played: the one record that tests and exporters read (07 §9.2), and the note hearers if it sounds. */
 export function sendNotePlayed(player: Player, note: PlannedNote): void {
   player.send('music.notePlayed', {
     thread: player.ctx.thread.id,
@@ -134,4 +134,6 @@ export function sendNotePlayed(player: Player, note: PlannedNote): void {
     ...(note.heldFromBlocks.length === 0 ? {} : { heldFromBlocks: note.heldFromBlocks }),
     ...shiftFields(note),
   });
+  const isSounding = note.pitches.length > 0 || note.drums.length > 0;
+  if (isSounding) player.hearers.tell(player.ctx, note.start);
 }

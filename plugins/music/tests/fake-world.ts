@@ -13,6 +13,7 @@ import type {
   Signal,
 } from '@rbs/plugin-api';
 import type { HitBooking, NoteBooking, SoundService } from '../../sound/services';
+import { makeNoteHearers } from '../note-hearers';
 
 /** What `ctx.fail` throws in a test, so the test can check the code. */
 export class FakeFailure extends Error {
@@ -29,7 +30,7 @@ type FakeSetup = {
   mouths?: MouthRun[];
   settings?: Record<string, PlainValue>;
   stacks?: Record<string, FoundStack[]>;
-  // Services other than sound, by name, like `stage.grids`.
+  // Services other than sound, by name, like `stage.grids`. Music's own `music.notes` is a fresh one unless given here.
   services?: Record<string, object>;
 };
 
@@ -170,6 +171,10 @@ export function makeFakeWorld(setup: FakeSetup = {}): FakeWorld {
     sharedMemories: new Map(),
   };
   const mouths = [...(setup.mouths ?? [])];
+  const ownServices: Record<string, object> = {
+    sound: record.sound,
+    'music.notes': makeNoteHearers(),
+  };
   const ctx: BlockCtx = {
     ...timeParts(record),
     ...threadParts(record, setup),
@@ -187,8 +192,8 @@ export function makeFakeWorld(setup: FakeSetup = {}): FakeWorld {
     // Cast: a test sets each setting to a value of the type that setting holds.
     setting: <Setting extends SettingDefinition>(setting: Setting) =>
       (setup.settings?.[setting.name] ?? setting.default) as Setting['default'],
-    // Cast: music asks for the sound service by its type; a test hands in any other it needs, else it is off.
-    service: (name) => (name === 'sound' ? record.sound : setup.services?.[name]) as never,
+    // Cast: music asks for the sound service and its own note hearers by their types; a test hands in any other it needs, else it is off.
+    service: (name) => (setup.services?.[name] ?? ownServices[name]) as never,
     ...partsMusicNeverUses(),
   };
   return Object.assign(record, { ctx });
