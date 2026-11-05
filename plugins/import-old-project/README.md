@@ -37,8 +37,9 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
   rhythm and tuplet values, the start block's turtle name, add-to and add-1 on a box or a turtle
   value, do and calculate with inputs, listen (a turtle's click becomes a sensors Start), begin and
   end fill (our fill holder), print of a grid (our grid or staff), set key worked out while running,
-  random between two solfège names, note in milliseconds, make block and connect blocks, the heap
-  and dictionary loaders, and media.
+  random between two solfège names, note in milliseconds, a transpose by part of a semitone (our
+  transpose by ratio, as for the old 50 cents block), make block and connect blocks, the heap and
+  dictionary loaders, and media.
 - **Left out:** the layout blocks (`vspace`, `hidden` …) and the blocks that save a drawing or a score
   while running (`savesvg`, `savelilypond`, `saveabc`): saving is in the Export menu here. The blocks
   below move up.
