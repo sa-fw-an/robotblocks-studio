@@ -27,9 +27,9 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
 
 - **A plain rule** (`logic-rules.ts`, `art-rules.ts`, `music-rules.ts`, `sound-rules.ts`,
   `more-rules.ts`): our block's name, a slot for each argument and a mouth for each clamp. Literal
-  blocks (numbers, words, solfège, drum and instrument names, colours) become slot values
-  (`old-values.ts`): `sol♯` is `sol#`, `kick drum` is `kick`. A divide of two whole numbers in a note
-  value stays an exact fraction, `1/4`. Music Blocks played its kick drum for a drum name it didn't
+  blocks (numbers, words, solfège, drum, noise and instrument names, colours) become slot values
+  (`old-values.ts`): `sol♯` is `sol#`, `kick drum` is `kick`, `noise2` is `brown-noise`. A divide of
+  two whole numbers in a note value stays an exact fraction, `1/4`. Music Blocks played its kick drum for a drum name it didn't
   know, so a fixed drum name our kit lacks, like a text `box` in a drum block, becomes `kick`
   (`unknown-drums.ts`). A drum name worked out while running stays as it is.
 - **A special rule** (`special-blocks.ts` and the files it gathers) where one block needs more:
