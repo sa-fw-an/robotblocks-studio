@@ -1,4 +1,6 @@
 import type { PlainValue, PluginApi, Project } from '@rbs/plugin-api';
+import { makeNoteHearers } from '../note-hearers';
+import type { NoteHearers } from '../note-hearers';
 import { makeFakeSound } from './fake-world';
 import type { FakeSound } from './fake-world';
 
@@ -22,15 +24,21 @@ const EMPTY_PROJECT: Project = {
   blocks: {},
 };
 
-type FakeApiSetup = { settings?: Record<string, PlainValue>; sound?: FakeSound };
+type FakeApiSetup = {
+  settings?: Record<string, PlainValue>;
+  sound?: FakeSound;
+  hearers?: NoteHearers;
+};
 
 /** A fake of music's own api: its settings, its messages, its words, the clock and the sound service it needs. */
 export function makeFakeApi(setup: FakeApiSetup = {}) {
   const sound = setup.sound ?? makeFakeSound();
   const sent: string[] = [];
+  const hearers = setup.hearers ?? makeNoteHearers();
+  // Cast: music asks this fake only for the sound service and its own note hearers, by their types.
+  const findService = (name: string) => (name === 'music.notes' ? hearers : sound) as never;
   const api: PluginApi = {
-    // Cast: both give the sound service, the only service music asks this fake for, by its type.
-    services: { provide: () => undefined, get: () => sound as never, find: () => sound as never },
+    services: { provide: () => undefined, get: findService, find: findService },
     messages: { send: (name) => sent.push(name), on: () => undefined },
     settings: {
       // Cast: a test sets each setting to a value of the type that setting holds.
