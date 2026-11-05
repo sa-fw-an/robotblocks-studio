@@ -48,6 +48,23 @@ again. The frame painted is the one due that long after (`sprite-frames.ts`):
 The stage piece decodes each GIF once and keeps the frames until another project opens. A still
 GIF, any other picture, or a GIF the stage can't read is loaded by the browser as before.
 
+## Sprite effects
+
+A plugin may book a short effect on a sprite (`playEffect` on `stage.sprites`, booked as
+`stage.effect`), like the turtle swelling as it plays a note. It lasts the seconds the plugin gives:
+
+- `grow` makes the sprite up to 1.2 times its size and back, along half a sine wave, so it starts and
+  ends with no jump.
+- `brighten` lights the sprite up and back the same way, by painting a faint copy on top that adds
+  its light. Its size and place never change, so it suits reduced motion.
+- `rise` floats the sprite up 30 stage units as it fades away. It stays faded until the plugin takes
+  it off.
+
+Each sprite has only its newest effect. Moving the sprite keeps it; taking the sprite off, or Play,
+ends it. Like a GIF's frame, run time picks how an effect looks (`sprite-effects.ts`), so Pause and
+Step hold it, the stage paints on every screen frame only while one runs, a video shows each frame's
+look, and the PNG export shows the look at the render's end time.
+
 ## Needs
 
 Nothing.
@@ -56,7 +73,7 @@ Nothing.
 
 - `stage`: books drawings and sprites at run times, gives the stage edges, reads values as colours, and gives a colour's screen red, green and blue (`colorToRgb`). Types in `services.ts`. Every change is booked with `api.time.bookVisual`, never drawn at once. While a headless render runs blocks (`api.engine.isRendering()`, asked at each use, so a render never changes what a live run sees), every change is recorded instead, as the bookings listed in `StageBookings`, so picture exporters see what Play would have drawn. The render moves its own middle and sprites, so nothing changes on screen, even with `scroll`. Each sprite has a `layer`: `scene` sprites, like a shown picture, are painted under `actor` sprites, like turtles, each oldest first, and the pointer hits actors first.
 - `stage.picture`: the stage's own picture rules, for picture exporters. It gives the CSS colour of a stage colour, the picture a render's bookings end with (from a fresh stage, with the default background when no block set one), and paints that picture onto a canvas exactly as the stage piece does, sprites included, as they show at the render's end time. For a video, `startFilm` paints the stage frame by frame as live play shows it at each run time: each booking shows whole at its run time, as on screen. It keeps the stage piece's two layers, the drawing and the sprites on top, so each frame paints only the new drawings, then copies both layers onto the video's canvas.
-- `stage.sprites`: dresses a sprite in another picture by its id (a costume, like a turtle's avatar, booked as `stage.costume`), and says where a sprite was last booked, so another plugin can put things beside it. Play takes every costume off.
+- `stage.sprites`: dresses a sprite in another picture by its id (a costume, like a turtle's avatar, booked as `stage.costume`), books a short effect on a sprite (see Sprite effects), and says where a sprite was last booked, so another plugin can put things beside it. Play takes every costume and effect off.
 - `stage.grids`: shows a grid another plugin makes in place of the stage's own, like music's staffs. A row grid is plain data: lines across the whole view at fixed heights, then words, boxes and shapes (SVG path data) held to the left or right edge of the view, so after `scroll` the lines still reach across and the marks stay in view. Grid words are always written left to right, so `-12.5` reads the same on a right-to-left page. It is booked like any change (`stage.rowGrid` in a render), painted in the PNG export like the stage's own grids, and left out of the SVG export like them. A `show-grid` block puts a stage grid back.
 - `stage.pointer`: the pointer over the stage view, for the sensors plugin (11 §6.3). `read()` gives where it is in stage units and whether a button is down; `listen()` hears down, up, click, and entering or leaving a sprite (a sprite is hit within a square as wide as its size); `colorAt()` reads the painted picture, or the background where nothing is drawn. Only the stage view on screen moves it, so a headless run never sees it.
 

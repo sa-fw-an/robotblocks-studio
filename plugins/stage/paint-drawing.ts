@@ -32,6 +32,7 @@ export type StageContext = Pick<
   | 'lineCap'
   | 'lineJoin'
   | 'globalAlpha'
+  | 'globalCompositeOperation'
   | 'font'
   | 'textAlign'
   | 'direction'
