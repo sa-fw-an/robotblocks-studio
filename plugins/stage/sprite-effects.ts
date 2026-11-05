@@ -2,7 +2,7 @@ import type { StageStartedEffect } from './services';
 
 // At its fullest, `grow` makes a sprite this much bigger: 0.2 is 1.2 times its size.
 const MOST_GROWTH = 0.2;
-// At its fullest, `brighten` adds a copy of the sprite this see-through on top, lighting it up.
+// At its fullest, a `grow` with reduced motion adds a copy of the sprite this see-through on top, lighting it up instead.
 const MOST_BRIGHTNESS = 0.45;
 // In stage units: how far `rise` floats a sprite up by its end.
 const RISE_DISTANCE = 30;
@@ -23,19 +23,23 @@ export function isEffectRunning(started: StageStartedEffect, runTime: number): b
   return progressAt(started, runTime) < 1;
 }
 
-// `grow` and `brighten` swell up and back down along half a sine wave, so they start and end with no jump.
-/** How a sprite looks at this run time under its effect. With no effect it looks as booked. */
-export function effectLookAt(started: StageStartedEffect | undefined, runTime: number): EffectLook {
+// `grow` swells up and back down along half a sine wave, so it starts and ends with no jump.
+/** How a sprite looks at this run time under its effect, on a screen that may reduce motion. With no effect it looks as booked. */
+export function effectLookAt(
+  started: StageStartedEffect | undefined,
+  runTime: number,
+  isMotionReduced: boolean,
+): EffectLook {
   if (started === undefined) return NO_CHANGE;
   const progress = progressAt(started, runTime);
   // In floating point the sine of a whole half turn is a tiny bit above 0, so an ended effect is set to 0.
   const swell = progress < 1 ? Math.sin(Math.PI * progress) : 0;
   switch (started.effect.kind) {
     case 'grow':
+      if (isMotionReduced) return { ...NO_CHANGE, glow: MOST_BRIGHTNESS * swell };
       return { ...NO_CHANGE, scale: 1 + MOST_GROWTH * swell };
-    case 'brighten':
-      return { ...NO_CHANGE, glow: MOST_BRIGHTNESS * swell };
     case 'rise':
+      if (isMotionReduced) return { ...NO_CHANGE, opacity: 0 };
       return { ...NO_CHANGE, lift: RISE_DISTANCE * progress, opacity: 1 - progress };
   }
 }

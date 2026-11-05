@@ -42,6 +42,8 @@ export async function startFilm(
     spriteContext: sprites.context,
     findDefaultBackground: () => readDefaultBackground(api),
     findImage: await loadImages(spriteImagesIn(bookings)),
+    // A video is for anyone, so it shows effects in full, whatever this screen's motion setting.
+    isMotionReduced: () => false,
   });
   painter.resize(width, height);
   let nextIndex = 0;

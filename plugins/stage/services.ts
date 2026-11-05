@@ -42,8 +42,8 @@ export type StageSprite = {
   layer: StageSpriteLayer;
 };
 
-/** A short change in how a sprite looks, over `seconds` of run time from when it is booked: `grow` swells it and back, `brighten` lights it up and back, `rise` floats it up as it fades away. */
-export type StageSpriteEffect = { kind: 'grow' | 'brighten' | 'rise'; seconds: number };
+/** A short change in how a sprite looks, over `seconds` of run time from when it is booked: `grow` swells it and back, `rise` floats it up as it fades away. A screen set to reduce motion brightens a `grow` instead, and shows no `rise`. */
+export type StageSpriteEffect = { kind: 'grow' | 'rise'; seconds: number };
 
 /** An effect on a sprite, with the run time it started. */
 export type StageStartedEffect = { effect: StageSpriteEffect; startedAt: number };

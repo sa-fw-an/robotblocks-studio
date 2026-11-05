@@ -47,6 +47,7 @@ function startPainter(findImage: () => SpriteImage) {
     drawingContext: makeFakeContext(),
     spriteContext,
     findDefaultBackground: () => WHITE,
+    isMotionReduced: () => false,
     findImage,
   });
   return { picture, painter, spriteContext };

@@ -38,7 +38,8 @@ export function paintEndPicture(
 ): void {
   paintBackdrop(frame, picture.background, picture.grid);
   for (const drawing of picture.drawings) paintDrawing(frame.context, drawing);
-  paintSpritesOnTop(frame, picture.sprites, findImage, runTime);
+  // A saved picture is for anyone, so it shows effects in full, whatever this screen's motion setting.
+  paintSpritesOnTop(frame, picture.sprites, findImage, { runTime, isMotionReduced: false });
 }
 
 /** The `stage.picture` service, for picture exporters (11 §6.2). */

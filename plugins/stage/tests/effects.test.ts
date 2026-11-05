@@ -36,7 +36,7 @@ class FakeCanvas {
   }
 }
 
-function startPainter() {
+function startPainter(isMotionReduced = false) {
   const picture = makePicture();
   const spriteContext = makeFakeContext();
   const image = new Image();
@@ -45,6 +45,7 @@ function startPainter() {
     drawingContext: makeFakeContext(),
     spriteContext,
     findDefaultBackground: () => WHITE,
+    isMotionReduced: () => isMotionReduced,
     findImage: () => ({ image, width: 10, height: 10 }),
   });
   return { picture, painter, spriteContext };
@@ -56,13 +57,18 @@ function paintCalls(context: FakeContext | undefined): string[] {
   return calls.filter((call) => call.startsWith('drawImage') || call.startsWith('translate'));
 }
 
-function paintedAt(effect: StageSpriteEffect, runTime: number): string[] {
-  const { picture, painter, spriteContext } = startPainter();
+/** Paints one sprite whose effect started at run time 1, and gives back the context it painted on. */
+function paintAt(effect: StageSpriteEffect, runTime: number, isMotionReduced = false): FakeContext {
+  const { picture, painter, spriteContext } = startPainter(isMotionReduced);
   placeSprite(picture, 'turtle.s1', SPRITE, 0);
   startEffect(picture, 'turtle.s1', effect, 1);
   spriteContext.calls.length = 0;
   painter.paint(runTime);
-  return paintCalls(spriteContext);
+  return spriteContext;
+}
+
+function paintedAt(effect: StageSpriteEffect, runTime: number, isMotionReduced = false): string[] {
+  return paintCalls(paintAt(effect, runTime, isMotionReduced));
 }
 
 afterEach(() => {
@@ -74,21 +80,27 @@ test('grow paints the sprite 1.2 times its size halfway through, and its own siz
   expect(paintedAt(GROW, 2)).toEqual(['translate(0, 0)', 'drawImage(-20, -20, 40, 40)']);
 });
 
-test('brighten paints a lighter copy on top while it runs, and the size never changes', () => {
-  const brighten: StageSpriteEffect = { kind: 'brighten', seconds: 0.2 };
-
-  expect(paintedAt(brighten, 1.1)).toEqual([
+test('with reduced motion a grow keeps its size and paints a lighter copy on top instead', () => {
+  expect(paintedAt(GROW, 1.1, true)).toEqual([
     'translate(0, 0)',
     'drawImage(-20, -20, 40, 40)',
     'drawImage(-20, -20, 40, 40)',
   ]);
-  expect(paintedAt(brighten, 2)).toEqual(['translate(0, 0)', 'drawImage(-20, -20, 40, 40)']);
+  expect(paintedAt(GROW, 2, true)).toEqual(['translate(0, 0)', 'drawImage(-20, -20, 40, 40)']);
 });
 
-test('rise floats the sprite up as it goes', () => {
+test('rise floats the sprite up and fades it as it goes', () => {
   const rise: StageSpriteEffect = { kind: 'rise', seconds: 1 };
 
   expect(paintedAt(rise, 1.5)).toEqual(['translate(0, 15)', 'drawImage(-20, -20, 40, 40)']);
+  expect(paintAt(rise, 1.5).globalAlpha).toBe(0.5);
+});
+
+test('with reduced motion a rise never moves and never shows', () => {
+  const rise: StageSpriteEffect = { kind: 'rise', seconds: 1 };
+
+  expect(paintedAt(rise, 1.5, true)[0]).toBe('translate(0, 0)');
+  expect(paintAt(rise, 1.5, true).globalAlpha).toBe(0);
 });
 
 test('the painter asks for more screen frames only while an effect runs', () => {
