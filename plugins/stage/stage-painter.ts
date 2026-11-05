@@ -20,9 +20,9 @@ export type PainterParts = {
 /** Paints the picture. Call `resize` with the canvases' size in device pixels, then `paint` after changes. */
 export type StagePainter = {
   resize(width: number, height: number): void;
-  /** Paints the picture as it shows at this run time. Gives back true while an animated GIF shows, so the caller paints again on the next screen frame. */
+  /** Paints the picture as it shows at this run time. Gives back true while an animated GIF or a sprite effect shows, so the caller paints again on the next screen frame. */
   paint(runTime: number): boolean;
-  /** True when an animated GIF is on the stage: only then does the picture depend on the run time. */
+  /** True when an animated GIF or a sprite effect is on the stage: only then does the picture depend on the run time. */
   isAnimated(): boolean;
 };
 
@@ -72,7 +72,8 @@ export function makeStagePainter(parts: PainterParts): StagePainter {
     },
     paint,
     isAnimated: () =>
-      [...dressedSprites(picture)].some(
+      picture.effects.size > 0 ||
+      dressedSprites(picture).some(
         ({ sprite }) => parts.findImage(sprite.image)?.animation !== undefined,
       ),
   };

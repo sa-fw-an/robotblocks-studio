@@ -42,8 +42,18 @@ export type StageSprite = {
   layer: StageSpriteLayer;
 };
 
-/** A sprite as the stage shows it, with the run time its picture first showed, so an animated GIF plays from its first frame then. */
-export type StageShownSprite = { sprite: StageSprite; shownAt: number };
+/** A short change in how a sprite looks, over `seconds` of run time from when it is booked: `grow` swells it and back, `brighten` lights it up and back, `rise` floats it up as it fades away. */
+export type StageSpriteEffect = { kind: 'grow' | 'brighten' | 'rise'; seconds: number };
+
+/** An effect on a sprite, with the run time it started. */
+export type StageStartedEffect = { effect: StageSpriteEffect; startedAt: number };
+
+/** A sprite as the stage shows it, with the run time its picture first showed, so an animated GIF plays from its first frame then, and its newest effect. */
+export type StageShownSprite = {
+  sprite: StageSprite;
+  shownAt: number;
+  effect?: StageStartedEffect;
+};
 
 /** What the stage records in a headless render instead of drawing, by booking name, so exporters see the same picture as live play (07 §13.2). */
 export type StageBookings = {
@@ -58,6 +68,7 @@ export type StageBookings = {
   'stage.scroll': StagePoint;
   // Null puts the sprite back in its own picture.
   'stage.costume': { id: string; costume: StageCostume | null };
+  'stage.effect': { id: string; effect: StageSpriteEffect };
 };
 
 /** The name of one booking the stage records. */
@@ -127,6 +138,8 @@ export type StageCostume = { image: string; size: number };
 export type StageSpritesService = {
   /** Books dressing a sprite in another picture by its id, or back in its own picture with undefined. */
   setCostume(at: number, id: string, costume: StageCostume | undefined): void;
+  /** Books a short effect on a sprite by its id, like a turtle swelling as it plays. It replaces the sprite's effect before; moving the sprite keeps it. */
+  playEffect(at: number, id: string, effect: StageSpriteEffect): void;
   /** Where a sprite was last booked, so a plugin can put things beside it. Undefined when it isn't on the stage. */
   findSprite(id: string): StageSprite | undefined;
 };

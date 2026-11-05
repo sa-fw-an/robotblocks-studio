@@ -21,7 +21,11 @@ function pictureAfter(api: PluginApi, bookings: readonly Booking[]): StageEndPic
     grid: picture.grid,
     middle: picture.middle,
     drawings: picture.drawings,
-    sprites: dressedSprites(picture).map(({ sprite, shownAt }) => ({ sprite, shownAt })),
+    sprites: dressedSprites(picture).map(({ sprite, shownAt, effect }) => ({
+      sprite,
+      shownAt,
+      effect,
+    })),
   };
 }
 
