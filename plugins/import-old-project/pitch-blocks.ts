@@ -1,5 +1,5 @@
 import type { PlainValue } from '@rbs/plugin-api';
-import { placeholder, slotValue, valueBlock } from './convert-blocks';
+import { placeholder, slotValue } from './convert-blocks';
 import { addBlock, docksOf, findBlock, ourId } from './conversion';
 import type { Conversion, Made } from './conversion';
 import { lookUp } from './look-up';
@@ -31,6 +31,16 @@ function readOctave(conversion: Conversion, dock: number | null): number | undef
   return Number.isInteger(octave) ? octave : undefined;
 }
 
+// The old number to pitch gives only a name, like G; ours gives a pitch with its own octave, like G5.
+function pitchNameValue(conversion: Conversion, nameDock: number | null): PlainValue | undefined {
+  const nameBlock = findBlock(conversion, nameDock);
+  const name = slotValue(conversion, nameDock, '');
+  if (name === undefined || nameBlock?.name !== 'number2pitch') return name;
+  const id = ourId(nameBlock, 'n');
+  addBlock(conversion, id, { name: 'music.pitch-as', slots: { pitch: name, as: 'alphabet' } });
+  return { block: id };
+}
+
 // Our plus joins a name and an octave worked out while running, like "fa" and 3, into "fa3", which our pitch slot reads.
 function joinNameAndOctave(
   conversion: Conversion,
@@ -38,7 +48,7 @@ function joinNameAndOctave(
   octaveDock: number | null,
 ): PlainValue | undefined {
   const nameBlock = findBlock(conversion, nameDock);
-  const name = slotValue(conversion, nameDock, '');
+  const name = pitchNameValue(conversion, nameDock);
   const octave = slotValue(conversion, octaveDock, '') ?? DEFAULT_OCTAVE;
   if (nameBlock === undefined || name === undefined) return undefined;
   const id = `${ourId(nameBlock)}o`;
@@ -62,8 +72,7 @@ export function readPitchPair(
   if (isLiteral(nameBlock.name)) return undefined;
   // A name worked out while running fits octave 4 alone, where our pitch slot reads a name by itself.
   if (octave !== DEFAULT_OCTAVE) return joinNameAndOctave(conversion, nameDock, octaveDock);
-  const id = valueBlock(conversion, nameBlock);
-  return id === undefined ? undefined : { block: id };
+  return pitchNameValue(conversion, nameDock);
 }
 
 // A scale degree, inside a sharp or flat holder when it has one.

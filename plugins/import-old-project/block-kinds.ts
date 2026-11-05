@@ -25,6 +25,7 @@ export const NUMBERS_ONLY_BLOCKS: ReadonlySet<string> = new Set([
 /** Slots that keep a fraction exact, like a note value, so an old `1 ÷ 4` becomes `1/4`, by `block slot`. */
 export const FRACTION_SLOTS: ReadonlySet<string> = new Set([
   'music.note value',
+  'music.rhythm value',
   'music.set-tempo beat-value',
   'music.master-tempo beat-value',
   'music.set-meter value',

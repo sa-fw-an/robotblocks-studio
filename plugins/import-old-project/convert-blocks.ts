@@ -180,7 +180,7 @@ function convertBlock(conversion: Conversion, block: OldBlock, isInStack: boolea
 }
 
 /** Our id for an old Value block sitting in a slot. */
-export function valueBlock(conversion: Conversion, block: OldBlock): string | undefined {
+function valueBlock(conversion: Conversion, block: OldBlock): string | undefined {
   return convertBlock(conversion, block, false).id;
 }
 
