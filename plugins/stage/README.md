@@ -55,10 +55,13 @@ A plugin may book a short effect on a sprite (`playEffect` on `stage.sprites`, b
 
 - `grow` makes the sprite up to 1.2 times its size and back, along half a sine wave, so it starts and
   ends with no jump.
-- `brighten` lights the sprite up and back the same way, by painting a faint copy on top that adds
-  its light. Its size and place never change, so it suits reduced motion.
 - `rise` floats the sprite up 30 stage units as it fades away. It stays faded until the plugin takes
   it off.
+
+On a screen set to reduce motion (`prefers-reduced-motion`), the stage piece moves and resizes
+nothing: a `grow` lights the sprite up and back instead, by painting a faint copy on top that adds
+its light, and a `rise` doesn't show. A video and the PNG export are for anyone, so they always show
+the effects in full.
 
 Each sprite has only its newest effect. Moving the sprite keeps it; taking the sprite off, or Play,
 ends it. Like a GIF's frame, run time picks how an effect looks (`sprite-effects.ts`), so Pause and

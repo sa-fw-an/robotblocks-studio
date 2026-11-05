@@ -15,6 +15,8 @@ export type PainterParts = {
   // The "default background" setting, for a picture whose background no block has set.
   findDefaultBackground: () => StageColor;
   findImage: FindImage;
+  // True on a screen set to reduce motion, so sprite effects only brighten.
+  isMotionReduced: () => boolean;
 };
 
 /** Paints the picture. Call `resize` with the canvases' size in device pixels, then `paint` after changes. */
@@ -60,7 +62,8 @@ export function makeStagePainter(parts: PainterParts): StagePainter {
     lastRunTime = runTime;
     paintDrawingCanvas(parts, frameFor(parts.drawingContext), painted);
     const sprites = dressedSprites(picture);
-    return paintSprites(frameFor(parts.spriteContext), sprites, parts.findImage, runTime);
+    const moment = { runTime, isMotionReduced: parts.isMotionReduced() };
+    return paintSprites(frameFor(parts.spriteContext), sprites, parts.findImage, moment);
   }
 
   return {
