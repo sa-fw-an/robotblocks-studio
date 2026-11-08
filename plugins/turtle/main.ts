@@ -29,6 +29,7 @@ import writeBlock from './blocks/write';
 import colorBlock from './blocks/color';
 import shadeBlock from './blocks/shade';
 import greyBlock from './blocks/grey';
+import penColorBlock from './blocks/pen-color';
 import penSizeBlock from './blocks/pen-size';
 import penRedBlock from './blocks/pen-red';
 import penGreenBlock from './blocks/pen-green';
@@ -77,6 +78,7 @@ export default definePlugin({
     colorBlock,
     shadeBlock,
     greyBlock,
+    penColorBlock,
     penSizeBlock,
     penRedBlock,
     penGreenBlock,

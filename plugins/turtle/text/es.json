@@ -148,6 +148,10 @@
     "label": "gris",
     "help": "Da el gris del lápiz, de 0 (gris) a 100 (color pleno)."
   },
+  "pen-color": {
+    "label": "color del lápiz",
+    "help": "Da el color completo del lápiz: tono, claridad y gris juntos. Conéctalo a poner color o fondo."
+  },
   "pen-size": {
     "label": "grosor del lápiz",
     "help": "Da qué tan grueso dibuja el lápiz."
