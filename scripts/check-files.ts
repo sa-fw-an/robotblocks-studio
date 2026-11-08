@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { posix } from 'node:path';
 
 const GRAB_BAG_NAMES = ['utils', 'util', 'helpers', 'helper', 'common', 'manager', 'misc'];
 const MAX_README_LINES = 150;
@@ -18,6 +19,10 @@ const MAY_NAME_OLD_APP_FOLDERS = [
   'plugins/import-old-project/tests/files/',
 ];
 const TEXT_FILE = /\.(ts|tsx|js|cjs|mjs|json|md|css|html|yaml|yml)$/;
+const MARKDOWN_LINK = /\]\(([^)\s]+)\)/g;
+// Web and mail links start with a scheme, like `https:`; only links inside the repo are checked.
+const OUTSIDE_LINK = /^[a-z]+:/;
+const PLUGIN_LABEL = /^plugins\/[^/]+\/plugin\.ts$/;
 
 // No grab-bag file names (13 §3.1).
 export function findBadName(path: string): string | undefined {
@@ -46,6 +51,27 @@ export function findOldAppName(fileText: string): string | undefined {
   return `names "${match[0]}": say the rule itself; credits belong in ${CREDITS_FILE}`;
 }
 
+/** The links in a Markdown file that point to no file in the repo, like `[words](handbook/gone.md)`. */
+export function findBrokenLinks(
+  path: string,
+  fileText: string,
+  repoFiles: ReadonlySet<string>,
+): string[] {
+  const folder = posix.dirname(path);
+  return [...fileText.matchAll(MARKDOWN_LINK)]
+    .map((found) => (found[1] ?? '').split('#')[0] ?? '')
+    .filter((target) => target !== '' && !OUTSIDE_LINK.test(target))
+    .filter((target) => !repoFiles.has(posix.join(folder, target)));
+}
+
+/** The README each plugin folder is missing, found by the folder's `plugin.ts`. */
+export function findMissingPluginReadmes(repoFiles: ReadonlySet<string>): string[] {
+  return [...repoFiles]
+    .filter((path) => PLUGIN_LABEL.test(path))
+    .map((path) => path.replace(/plugin\.ts$/, 'README.md'))
+    .filter((readme) => !repoFiles.has(readme));
+}
+
 function listFiles(): string[] {
   const output = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], {
     encoding: 'utf8',
@@ -53,20 +79,28 @@ function listFiles(): string[] {
   return output.split('\n').filter((path) => path !== '' && !path.startsWith('scripts/fixtures/'));
 }
 
-function checkFile(path: string): string | undefined {
+function checkFile(path: string, repoFiles: ReadonlySet<string>): string | undefined {
   const badName = findBadName(path);
   if (badName !== undefined) return badName;
   if (!TEXT_FILE.test(path) || mayNameOldApp(path)) return undefined;
   const fileText = readFileSync(path, 'utf8');
   const oldAppName = findOldAppName(fileText);
   if (oldAppName !== undefined) return oldAppName;
+  if (!path.endsWith('.md')) return undefined;
+  const brokenLink = findBrokenLinks(path, fileText, repoFiles)[0];
+  if (brokenLink !== undefined) return `links to ${brokenLink}, which is not in the repo`;
   if (!path.endsWith('README.md')) return undefined;
   return findLongReadme(fileText);
 }
 
 function checkAllFiles(): void {
-  for (const path of listFiles()) {
-    const problem = checkFile(path);
+  const repoFiles = new Set(listFiles());
+  for (const readme of findMissingPluginReadmes(repoFiles)) {
+    process.stderr.write(`${readme}  every plugin needs a README\n`);
+    process.exitCode = 1;
+  }
+  for (const path of repoFiles) {
+    const problem = checkFile(path, repoFiles);
     if (problem === undefined) continue;
     process.stderr.write(`${path}  ${problem}\n`);
     process.exitCode = 1;
