@@ -1,13 +1,16 @@
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import languageNames from '../base/app/text/languages.json' with { type: 'json' };
 
 const TEMPLATE_FOLDER = join(import.meta.dirname, 'plugin-template');
 const PLUGINS_FOLDER = join(import.meta.dirname, '..', 'plugins');
 const NAME_PLACEHOLDER = /__name__/g;
 const PLUGIN_NAME = /^[a-z][a-z0-9-]*$/;
-// These names are the base's own topics on `api`, so a plugin can't use them (03 §13).
+// These names are the base's own topics on `api`, so a plugin can't use them.
 const BASE_TOPIC_NAMES = ['run', 'time', 'program', 'app', 'settings', 'plugins', 'network'];
+// A test wants every English key in these two, so they start as English copies to translate.
+const COMPLETE_LANGUAGES = ['es', 'ar'];
 
 export function findNameProblem(name: string): string | undefined {
   if (!PLUGIN_NAME.test(name)) {
@@ -15,6 +18,17 @@ export function findNameProblem(name: string): string | undefined {
   }
   if (BASE_TOPIC_NAMES.includes(name)) return `"${name}" is taken by the base`;
   return undefined;
+}
+
+// Every language the app offers needs a words file; the others start empty and fall back to English.
+function addLanguageFiles(pluginFolder: string): void {
+  const textFolder = join(pluginFolder, 'text');
+  const english = readFileSync(join(textFolder, 'en.json'), 'utf8');
+  for (const language of Object.keys(languageNames)) {
+    if (language === 'en') continue;
+    const words = COMPLETE_LANGUAGES.includes(language) ? english : '{}\n';
+    writeFileSync(join(textFolder, `${language}.json`), words);
+  }
 }
 
 export function createPlugin(name: string, pluginsFolder: string): string {
@@ -27,6 +41,7 @@ export function createPlugin(name: string, pluginsFolder: string): string {
     const path = join(file.parentPath, file.name);
     writeFileSync(path, readFileSync(path, 'utf8').replace(NAME_PLACEHOLDER, name));
   }
+  addLanguageFiles(pluginFolder);
   return pluginFolder;
 }
 
@@ -40,7 +55,9 @@ function main(): void {
   }
   const pluginFolder = createPlugin(name, PLUGINS_FOLDER);
   execFileSync('pnpm', ['install'], { stdio: 'inherit' });
-  process.stdout.write(`Made ${pluginFolder}. Next: fill in README.md and text/en.json.\n`);
+  process.stdout.write(
+    `Made ${pluginFolder}. Next: fill in README.md and text/en.json, then translate text/es.json and text/ar.json.\n`,
+  );
 }
 
 if (import.meta.main) main();

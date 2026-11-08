@@ -18,6 +18,7 @@ plugins/wiggle/
   tsconfig.json
   README.md
   text/en.json       the English words
+  text/*.json        one words file for each other language
   tests/
     label.test.ts    checks the label
     loads.test.ts    checks the plugin starts and stops cleanly
@@ -109,11 +110,10 @@ Every word a user sees lives in `text/`. Edit `text/en.json`:
 }
 ```
 
-Then add the other languages. A test checks this:
+`pnpm new-plugin` already made a words file for every other language. A test checks them:
 
-- Make one file for each language in `plugins/status/text/` (copy the file names).
-- `es.json` and `ar.json` must have **every** key `en.json` has.
-- Every other language may be `{}`. It falls back to English.
+- `es.json` and `ar.json` must have **every** key `en.json` has. They start as English copies: add each new key, and translate them.
+- Every other language starts as `{}` and falls back to English. Add translations if you can.
 - Keep each `{mark}` in a translation exactly as it is in English.
 
 ## 7. Test it
