@@ -14,7 +14,7 @@ const PREVIEW_SECONDS = 0.5;
 const PREVIEW_VOLUME = 50;
 const PREVIEW_CHANNEL = 'music-preview';
 
-// Picking a wedge plays the pitch at once, with the settings' key, temperament and instrument (08 §11.1).
+// Picking a wedge plays the pitch at once, with the settings' key, temperament and instrument.
 function playPreview(api: PluginApi, pitch: PitchValue): void {
   const tuning = defaultTuning(api.settings);
   if (semitoneOf(pitch, tuning) === undefined) return;
@@ -32,7 +32,7 @@ function startPitch(props: PickerProps): PitchValue {
   return pitch === undefined || typeof pitch === 'number' ? FIRST_PITCH : pitch;
 }
 
-/** The picker for a `music.pitch` slot: a wheel of names, sharps and flats, and octaves, with a box for any pitch or hertz (08 §11). */
+/** The picker for a `music.pitch` slot: a wheel of names, sharps and flats, and octaves, with a box for any pitch or hertz. */
 export function PitchWheel(props: PickerProps) {
   const { api } = props;
   const [pitch, setPitch] = useState(() => startPitch(props));

@@ -88,7 +88,7 @@ test('an example picked from Examples plays its notes and draws on Play', async 
   await expect.poll(() => countDrawnPixels(page)).toBeGreaterThan(0);
 });
 
-// Coin flip's avatars hold pictures, kept as files beside the example (05 §7.1).
+// Coin flip's avatars hold pictures, kept as files beside the example.
 // Studio has media on already, so the thumbnails are drawn the moment the example shows.
 test("an example's pictures open with it and show as thumbnails in their file slots", async ({
   page,
@@ -137,7 +137,7 @@ function overlaps(first: Box, second: Box): boolean {
   return across > 0 && down > 0;
 }
 
-// Each stack's box on the page, around the blocks drawn in it. Blocks far off screen are not drawn (08 §15).
+// Each stack's box on the page, around the blocks drawn in it. Blocks far off screen are not drawn.
 function readStackBoxes(page: Page): Promise<Box[]> {
   return page.locator('.rbs-stack').evaluateAll((stacks) =>
     stacks.flatMap((stack) => {

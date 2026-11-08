@@ -7,22 +7,22 @@ import type { SettingDefinition } from './settings';
 import type { AnySlotValues, SlotDefinitions, ValueOfSlot } from './slots';
 import type { MayPause, Signal, ThreadId, ThreadInfo, ThreadStatus } from './thread';
 
-/** A stack found by its Start block, with that block's worked-out slot values (06 §7.3). */
+/** A stack found by its Start block, with that block's worked-out slot values. */
 export type FoundStack = {
   id: BlockId;
   slots: AnySlotValues;
 };
 
-/** How to start a stack as a new thread from a block (06 §7.3). */
+/** How to start a stack as a new thread from a block. */
 export type StartThreadOptions = {
-  // A helper thread ends when this thread ends (06 §5.2).
+  // A helper thread ends when this thread ends.
   helper?: boolean;
   at?: number;
-  // The new thread's home stack, when it runs for another stack (06 §4).
+  // The new thread's home stack, when it runs for another stack.
   home?: BlockId;
 };
 
-/** How to run a mouth: backwards, or each block in it a number of times in a row (06 §7.3). */
+/** How to run a mouth: backwards, or each block in it a number of times in a row. */
 export type MouthOptions = {
   // Backwards, last block first; a stack run inside it with `runStack` runs backwards too.
   reverse?: boolean;
@@ -30,7 +30,7 @@ export type MouthOptions = {
   eachTimes?: number;
 };
 
-/** The object a block's run gets: its only way to wait, use memory, reach services or start threads (06 §7.3). */
+/** The object a block's run gets: its only way to wait, use memory, reach services or start threads. */
 export type BlockCtx<Slots extends SlotDefinitions = SlotDefinitions> = {
   /** Works out a lazy slot. It may pause inside. */
   value<Name extends keyof Slots & string>(slot: Name): MayPause<ValueOfSlot<Slots[Name]>>;
@@ -38,7 +38,7 @@ export type BlockCtx<Slots extends SlotDefinitions = SlotDefinitions> = {
   runMouth(mouth: string, options?: MouthOptions): MayPause<Signal | undefined>;
   /** Moves this thread's time forward by this many seconds. */
   wait(seconds: number): MayPause<void>;
-  /** Carries on at this exact run time, in seconds (07 §4.2). */
+  /** Carries on at this exact run time, in seconds. */
   waitUntil(runTime: number): MayPause<void>;
   /** Checks again every 1/60 s of run time until the check is true. */
   waitUntilTrue(check: () => boolean): MayPause<void>;
@@ -46,24 +46,24 @@ export type BlockCtx<Slots extends SlotDefinitions = SlotDefinitions> = {
   waitForThreads(ids: readonly ThreadId[]): MayPause<void>;
   /** This thread's run time, in seconds. */
   now(): number;
-  /** The seeded random source, from 0 up to (not including) 1 (06 §10). */
+  /** The seeded random source, from 0 up to (not including) 1. */
   random(): number;
   /** This thread's id, name and stack. */
   readonly thread: ThreadInfo;
-  /** The id of the block this run belongs to, so a message can say which block sent it (06 §7.3). */
+  /** The id of the block this run belongs to, so a message can say which block sent it. */
   readonly block: BlockId;
   /** A plugin's thread memory for this thread. Pass that plugin's memory.ts: only its own code holds it. */
   memory<Thread extends PlainObject>(definition: PluginMemory<Thread>): Thread;
-  /** Another running thread's memory of a plugin, or undefined once that thread has ended. For services that report on other threads, like ensemble's (11 §6.3). */
+  /** Another running thread's memory of a plugin, or undefined once that thread has ended. For services that report on other threads, like ensemble's. */
   memoryOf<Thread extends PlainObject>(
     thread: ThreadId,
     definition: PluginMemory<Thread>,
   ): Thread | undefined;
-  /** Every thread running now, this one included, in the order they started (11 §6.3). */
+  /** Every thread running now, this one included, in the order they started. */
   listThreads(): ThreadStatus[];
   /** A plugin's shared memory. Pass that plugin's memory.ts: only its own code holds it. */
   sharedMemory<Shared extends PlainObject>(definition: PluginMemory<PlainObject, Shared>): Shared;
-  /** One of this plugin's settings, as `api.settings.read` gives it (03 §12). */
+  /** One of this plugin's settings, as `api.settings.read` gives it. */
   setting<Setting extends SettingDefinition>(setting: Setting): Setting['default'];
   /** Another plugin's service. For an optional need, write `Service | undefined`: it is undefined when off. */
   service<Service>(name: ServiceName<Service>): Service;
@@ -81,10 +81,10 @@ export type BlockCtx<Slots extends SlotDefinitions = SlotDefinitions> = {
   startThread(top: BlockId, options?: StartThreadOptions): ThreadId;
   /** Ends another thread. */
   stopThread(id: ThreadId): void;
-  /** The project: read it, or change it with edit steps (06 §15). */
+  /** The project: read it, or change it with edit steps. */
   readonly program: ProgramApi;
-  /** Pauses the whole program, like a breakpoint (06 §11). */
+  /** Pauses the whole program, like a breakpoint. */
   pause(): void;
-  /** Stops this thread with a kind error. The code picks the words from the plugin's text files (06 §13). */
+  /** Stops this thread with a kind error. The code picks the words from the plugin's text files. */
   fail(code: string, params?: PlainObject): never;
 };

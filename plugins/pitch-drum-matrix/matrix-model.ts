@@ -23,7 +23,7 @@ function readPitch(value: ProjectSlotValue | undefined): MatrixPitch[] {
   return typeof name === 'string' && typeof octave === 'number' ? [{ name, octave }] : [];
 }
 
-/** The matrix from the tool block: its `pitch` blocks are the rows and its `play-drum` blocks the columns (04 §11.4). */
+/** The matrix from the tool block: its `pitch` blocks are the rows and its `play-drum` blocks the columns. */
 export function readMatrix(setup: readonly FoundBlock[]): Matrix {
   const pitches = setup
     .filter((found) => found.block.name === 'music.pitch')

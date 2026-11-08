@@ -5,7 +5,7 @@ import type { Member } from './members';
 import type { EnsembleService } from './services';
 
 // The new names `set-name` gave in the live run, by stack. Only a live run's messages reach
-// the plugins, so a headless render never changes them (07 §13.2).
+// the plugins, so a headless render never changes them.
 const liveNewNames = new WeakMap<PluginApi, Map<string, string>>();
 
 function startStacks(project: Project): Member[] {

@@ -1,6 +1,6 @@
 import type { BlockRule } from './block-rule';
 
-// Heap and dictionary (11 §6.3). Loading a heap and a turtle's own dictionary need special rules (data-blocks.ts).
+// Heap and dictionary. Loading a heap and a turtle's own dictionary need special rules (data-blocks.ts).
 const DATA_RULES: Record<string, BlockRule> = {
   push: { name: 'data.push', slots: ['value'] },
   pop: { name: 'data.pop', isValue: true },
@@ -22,7 +22,7 @@ const DATA_RULES: Record<string, BlockRule> = {
   setDictionary: { name: 'data.set-dictionary', slots: ['name', 'dictionary'] },
 };
 
-// The old mice and turtles become ensemble's turtles (11 §6.3).
+// The old mice and turtles become ensemble's turtles.
 const ENSEMBLE_RULES: Record<string, BlockRule> = {
   turtlename: { name: 'ensemble.name', isValue: true },
   turtlecount: { name: 'ensemble.thread-count', isValue: true },
@@ -42,14 +42,14 @@ const ENSEMBLE_RULES: Record<string, BlockRule> = {
   turtleheap: { name: 'ensemble.thread-heap', slots: ['name', 'index'], isValue: true },
 };
 
-// Blocks that build blocks (11 §6.3). Make block and connect blocks need special rules.
+// Blocks that build blocks. Make block and connect blocks need special rules.
 const PROGRAM_RULES: Record<string, BlockRule> = {
   runblock: { name: 'program-blocks.run-block', slots: ['block'] },
   deleteblock: { name: 'program-blocks.delete-block', slots: ['block'] },
   moveblock: { name: 'program-blocks.move-block', slots: ['block', 'x', 'y'] },
 };
 
-// The old widget blocks become the tools' Start blocks; a click opens the tool (11 §6.1).
+// The old widget blocks become the tools' Start blocks; a click opens the tool.
 const TOOL_RULES: Record<string, BlockRule> = {
   matrix: { name: 'phrase-maker.phrase-maker', mouths: ['do'] },
   status: { name: 'status.status', mouths: ['do'] },
@@ -58,7 +58,7 @@ const TOOL_RULES: Record<string, BlockRule> = {
   arpeggiomatrix: { name: 'arpeggio.arpeggio', slots: ['columns'], mouths: ['do'] },
 };
 
-// Sensors, microphone, media and camera (11 §6.3). The old keyboard gives a key code, like our key-code.
+// Sensors, microphone, media and camera. The old keyboard gives a key code, like our key-code.
 const SENSORS_MEDIA_RULES: Record<string, BlockRule> = {
   keyboard: { name: 'sensors.key-code', isValue: true },
   mousex: { name: 'sensors.mouse-x', isValue: true },

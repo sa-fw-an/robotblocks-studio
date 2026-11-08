@@ -32,7 +32,7 @@ function findLoopLink(
   return link;
 }
 
-// A loose block, or the top of a loose group, becomes its own stack (05 §6).
+// A loose block, or the top of a loose group, becomes its own stack.
 function rescueBlocksWithNoParent(
   project: Project,
   reached: Set<BlockId>,
@@ -48,7 +48,7 @@ function rescueBlocksWithNoParent(
   return problems;
 }
 
-// What is still not reached now hangs from a loop. Each loop is cut and becomes its own stack (05 §6).
+// What is still not reached now hangs from a loop. Each loop is cut and becomes its own stack.
 function breakLoops(
   project: Project,
   parentLinks: Map<BlockId, ParentLink>,

@@ -13,7 +13,7 @@ type ToolsListProps = {
   open: (tool: string) => void;
 };
 
-/** One button per tool the plugins add, with its icon, A to Z, under a search box. Picking one opens its window (09 §6.2). */
+/** One button per tool the plugins add, with its icon, A to Z, under a search box. Picking one opens its window. */
 export function ToolsList({ registry, findText, open }: ToolsListProps): ReactNode {
   const [search, setSearch] = useState('');
   const tools = [...registry.tools].map(([tool, definition]) => ({

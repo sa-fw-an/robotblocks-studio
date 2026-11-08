@@ -9,7 +9,7 @@ const VIDEO_HEIGHT = 720;
 // The last picture stays a moment, and the last notes and effects fade out, as in the WAV export.
 const TAIL_SECONDS = 1.5;
 // The whole video is held in memory, so it is cut like a WAV: at 10 minutes on computers and
-// 3 minutes on phones and tablets (07 §13.2). A `forever` program is cut there too.
+// 3 minutes on phones and tablets. A `forever` program is cut there too.
 const COMPUTER_LONGEST_SECONDS = 600;
 const TOUCH_LONGEST_SECONDS = 180;
 

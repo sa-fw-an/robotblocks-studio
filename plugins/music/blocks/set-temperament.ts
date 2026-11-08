@@ -13,7 +13,7 @@ export default defineBlock({
     temperament: { type: 'dropdown', default: 'equal', options: TEMPERAMENT_NAMES },
     base: { type: 'music.pitch', default: { name: 'C', octave: 4 } },
   },
-  // From here on, this thread's pitches are tuned in this temperament, counted from the base pitch (07 §8).
+  // From here on, this thread's pitches are tuned in this temperament, counted from the base pitch.
   run(ctx, { temperament, base }) {
     if (ratiosOf(temperament, readCustomTemperament(settingsOf(ctx))) === undefined) {
       return ctx.fail('notTemperament', { value: temperament });

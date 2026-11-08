@@ -18,7 +18,7 @@ import type { StepBuilder } from './step-builder';
 /** A few blocks outside the project, with their top: dragged from a palette. */
 export type LooseBlocks = { top: BlockId; blocks: Record<BlockId, ProjectBlock> };
 
-/** One new block as a palette gives it: every slot holds its default (08 §5). */
+/** One new block as a palette gives it: every slot holds its default. */
 export function makeNewBlock(
   fullName: string,
   definition: BlockDefinition,
@@ -45,14 +45,14 @@ function removeMoving(builder: StepBuilder, moving: MovingBlocks): void {
   for (const id of ids) removeBlock(builder, id);
 }
 
-/** Deletes the moving blocks as one edit step (08 §8). */
+/** Deletes the moving blocks as one edit step. */
 export function makeDeleteStep(project: Project, moving: MovingBlocks): EditStep {
   const builder = startStep(project);
   removeMoving(builder, moving);
   return finishStep(builder, 'editor.steps.delete', [movingTop(moving)]);
 }
 
-/** Deletes each block with the blocks below it, all as one edit step: a selection (08 §8). */
+/** Deletes each block with the blocks below it, all as one edit step: a selection. */
 export function makeDeleteManyStep(project: Project, tops: readonly BlockId[]): EditStep {
   const builder = startStep(project);
   for (const top of tops) {
@@ -61,7 +61,7 @@ export function makeDeleteManyStep(project: Project, tops: readonly BlockId[]): 
   return finishStep(builder, 'editor.steps.delete', [...tops]);
 }
 
-/** Moves each block, with the blocks below it, to a new stack at its new place, all as one edit step. Nothing snaps (08 §8). */
+/** Moves each block, with the blocks below it, to a new stack at its new place, all as one edit step. Nothing snaps. */
 export function makeGroupMoveStep(
   project: Project,
   moves: readonly { top: BlockId; to: Position }[],

@@ -20,9 +20,9 @@ import type { EngineState } from './engine-state';
 import { checkPluggedValue, readSavedValue } from './slot-value';
 import type { Thread } from './thread';
 
-const LOOP_GUARD_BLOCKS = 10_000; // 06 §12
-const LOOP_GUARD_WAIT_SECONDS = 1 / 60; // 06 §12
-// Low enough that the usual shapes of recursion reach it before the browser runs out of stack (06 §12).
+const LOOP_GUARD_BLOCKS = 10_000;
+const LOOP_GUARD_WAIT_SECONDS = 1 / 60;
+// Low enough that the usual shapes of recursion reach it before the browser runs out of stack.
 const MAX_STACK_DEPTH = 100;
 
 // One thread running the blocks of the stack whose top is `top`.
@@ -30,7 +30,7 @@ type StackRun = { state: EngineState; thread: Thread; top: BlockId };
 
 type EnteredBlock = { definition: BlockDefinition; ctx: BlockCtx; slots: AnySlotValues };
 
-// A run that never pauses gives back its result straight away instead of a generator (06 §7.1).
+// A run that never pauses gives back its result straight away instead of a generator.
 function* finishRun<Result>(result: RunResult<Result>): MayPause<Result> {
   if (isGenerator(result)) return yield* result;
   return result;
@@ -50,7 +50,7 @@ function* passLoopGuard({ thread }: StackRun): MayPause<void> {
 
 function* waitUntilAllowed({ state, thread }: StackRun): MayPause<void> {
   while (thread.hasEnded || state.blocksAllowed === 0) {
-    // A held thread keeps its time and turn, so Pause and Step don't change the order (06 §11).
+    // A held thread keeps its time and turn, so Pause and Step don't change the order.
     thread.isHeld = true;
     yield { kind: 'until', time: thread.time };
   }
@@ -86,7 +86,7 @@ function* workOutSlot(
   return values;
 }
 
-// A slot with no saved value yet holds its default. An empty slot is saved as null and stays empty (04 §5.1).
+// A slot with no saved value yet holds its default. An empty slot is saved as null and stays empty.
 function readSlot(block: ProjectBlock, name: string, slot: SlotDefinition): ProjectSlotValue {
   const saved = block.slots?.[name];
   return saved === undefined ? slot.default : saved;
@@ -96,7 +96,7 @@ function hasEmptyItem(saved: ProjectSlotValue): boolean {
   return saved === null || (isList(saved) && saved.includes(null));
 }
 
-// Slots are worked out in definition order, not label order (04 §8.1).
+// Slots are worked out in definition order, not label order.
 function* workOutSlots(
   run: StackRun,
   block: ProjectBlock,
@@ -199,7 +199,7 @@ function* runOneBlockTimes(
   return undefined;
 }
 
-// The project is read again after each block, so edits below a running block are used (06 §14).
+// The project is read again after each block, so edits below a running block are used.
 function* runBlocks(
   run: StackRun,
   first: BlockId | undefined,
@@ -228,7 +228,7 @@ function* runMouth(
   mouth: string,
   options: MouthOptions = {},
 ): MayPause<Signal | undefined> {
-  // Mouths count too, so `forever` with an empty mouth still gets the tiny wait (06 §12).
+  // Mouths count too, so `forever` with an empty mouth still gets the tiny wait.
   yield* passLoopGuard(run);
   const first = run.state.readProject().blocks[holder]?.inside?.[mouth];
   const eachTimes = options.eachTimes ?? 1;
@@ -266,7 +266,7 @@ function* runStackBackward(
   return yield* runBlocksBackward({ state, thread, top }, firstBlockOfStack(state, top), 1);
 }
 
-// A Start block's blocks sit in its `do` mouth; any other stack runs from its top (06 §4.1).
+// A Start block's blocks sit in its `do` mouth; any other stack runs from its top.
 export function* runStack(
   state: EngineState,
   thread: Thread,

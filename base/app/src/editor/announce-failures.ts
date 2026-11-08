@@ -3,7 +3,7 @@ import { useAccess } from '../access/access-provider';
 import type { BlockEditor } from './block-editor';
 import { failureSentence } from './run-feedback';
 
-/** Says each new red error out loud, through the app's one announcer. Errors cut in, so they are assertive (08 §14). */
+/** Says each new red error out loud, through the app's one announcer. Errors cut in, so they are assertive. */
 export function useAnnounceFailures(editor: BlockEditor): void {
   const { announcer } = useAccess().state;
   useEffect(

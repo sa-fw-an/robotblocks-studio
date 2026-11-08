@@ -63,7 +63,7 @@ function Bracket({ bracket, height, labels }: BracketProps) {
   );
 }
 
-/** The loop brackets above a thread's staves: one per run of notes a loop repeated, marked with its passes, nested loops stacked (11 §6.4). */
+/** The loop brackets above a thread's staves: one per run of notes a loop repeated, marked with its passes, nested loops stacked. */
 export function LoopBrackets(props: { brackets: LoopBracket[]; width: number; labels: Labels }) {
   const { brackets, width, labels } = props;
   const height = bracketsHeight(brackets);

@@ -30,7 +30,7 @@ export function playPitch(api: PluginApi, pitch: MatrixPitch): void {
   });
 }
 
-// The drums plugin adds each kit sound to the sound service as `drums.<id>` (11 §5.6).
+// The drums plugin adds each kit sound to the sound service as `drums.<id>`.
 export function playDrum(api: PluginApi, drum: string): void {
   const sound = api.services.get<SoundService>('sound');
   sound.hitNow({

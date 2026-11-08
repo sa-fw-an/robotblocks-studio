@@ -61,7 +61,7 @@ export function timbreProject(name: string, inside: ProjectBlock[] = []): Projec
   };
 }
 
-// A plugin's tests may not import another plugin, so each need is a stand-in (03 §13).
+// A plugin's tests may not import another plugin, so each need is a stand-in.
 function standIn(name: string, standInContents: PluginContents): CatalogEntry {
   const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
   return { info: { ...label, needs: [] }, load: () => Promise.resolve(standInContents) };

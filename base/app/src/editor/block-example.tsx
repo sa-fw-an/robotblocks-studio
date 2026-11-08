@@ -9,7 +9,7 @@ import type { BlockEditor } from './block-editor';
 import { PaletteFrame, stackWords, usePaletteRowPress } from './palette-blocks';
 import { stackToMoving } from './template-blocks';
 
-// Every block the palettes show: their blocks, and the blocks inside their templates (03 §10.2, 04 §11.2).
+// Every block the palettes show: their blocks, and the blocks inside their templates.
 function listShownBlocks(editor: BlockEditor): Set<string> {
   const entries = editor.palettes.flatMap((group) =>
     group.palettes.flatMap((palette) => palette.entries),
@@ -25,7 +25,7 @@ function listShownBlocks(editor: BlockEditor): Set<string> {
   );
 }
 
-// Like a template, an example shows only while every block it uses is on and shown (04 §11.2).
+// Like a template, an example shows only while every block it uses is on and shown.
 function findShownExample(editor: BlockEditor, fullName: string): TemplateBlock | undefined {
   const example = editor.findLook(fullName)?.definition.example;
   if (example === undefined) return undefined;
@@ -52,7 +52,7 @@ type BlockExampleProps = {
   onTakenOut: () => void;
 };
 
-/** A block's example in its help: a small stack to drag out, or tap to add, as one edit step (04 §3, 09 §11.1). */
+/** A block's example in its help: a small stack to drag out, or tap to add, as one edit step. */
 export function BlockExample({ editor, fullName, onTakenOut }: BlockExampleProps): ReactNode {
   const example = findShownExample(editor, fullName);
   const layout = useExampleLayout(editor, example);

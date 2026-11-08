@@ -10,13 +10,13 @@ import type { PluginState } from './toggle-question';
 
 type PluginListProps = {
   state: PluginState;
-  // The plugins the preset and the user chose. Any other plugin that is on was added as a need (03 §11.1).
+  // The plugins the preset and the user chose. Any other plugin that is on was added as a need.
   chosen: readonly string[];
   search: string;
   toggle: (plugin: string) => void;
 };
 
-// A need that was added by itself says who needs it; any other plugin says what it needs (09 §5.1).
+// A need that was added by itself says who needs it; any other plugin says what it needs.
 function tagFor(state: PluginState, chosen: readonly string[], info: PluginInfo): string {
   const needers = state.on.filter((name) => {
     const needer = state.catalog.find((candidate) => candidate.name === name);
@@ -61,7 +61,7 @@ function matchesSearch(state: PluginState, info: PluginInfo, search: string): bo
   return hasSearch(`${state.findText(info.title)} ${state.findText(info.description)}`, search);
 }
 
-/** One row per plugin, A to Z, with its name, what it adds, a tag about its needs, and an on/off switch (09 §5.1). */
+/** One row per plugin, A to Z, with its name, what it adds, a tag about its needs, and an on/off switch. */
 export function PluginList({ state, chosen, search, toggle }: PluginListProps): ReactNode {
   const shown = inWordOrder(state.catalog, (info) => state.findText(info.title)).filter((info) =>
     matchesSearch(state, info, search),

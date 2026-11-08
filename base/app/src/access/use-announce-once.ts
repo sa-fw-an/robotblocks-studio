@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { Announcer, Loudness } from './announcer';
 
-/** Says `words` through the one announcer each time `isShown` turns true. New words while it stays shown, like a new language, stay quiet (09 §13.1). */
+/** Says `words` through the one announcer each time `isShown` turns true. New words while it stays shown, like a new language, stay quiet. */
 export function useAnnounceOnce(
   isShown: boolean,
   words: string,

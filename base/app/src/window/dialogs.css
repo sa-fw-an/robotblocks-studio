@@ -1,4 +1,4 @@
-/* A dialog over the window, like My Projects; not modal, so Stop still works (09 §5). */
+/* A dialog over the window, like My Projects; not modal, so Stop still works. */
 .rbs-dialog {
   position: fixed;
   inset-block: 5vh;
@@ -11,7 +11,7 @@
   overflow-y: auto;
 }
 
-/* Buttons in a dialog, and a file picker drawn as one, are full touch targets (09 §8.1)
+/* Buttons in a dialog, and a file picker drawn as one, are full touch targets
    in the theme's colours, so their words keep contrast. */
 .rbs-dialog button:not(.rbs-icon-button),
 .rbs-file-button {
@@ -208,7 +208,7 @@
   font-size: 0.875em;
 }
 
-/* Export and Tools: one full-width button each, with the file type or the tool's icon (09 §6, §7). */
+/* Export and Tools: one full-width button each, with the file type or the tool's icon. */
 .rbs-export-list,
 .rbs-tools-list {
   display: grid;
@@ -238,7 +238,7 @@
   text-align: start;
 }
 
-/* About: the app's name stands out, its version is quiet, then short sections of plain words (09 §11). */
+/* About: the app's name stands out, its version is quiet, then short sections of plain words. */
 .rbs-about p {
   margin: 0 0 0.5rem;
 }
@@ -282,8 +282,8 @@
   padding: 0 0.75rem;
 }
 
-/* A dialog box (DialogBox in the Plugin API): a small card in the middle, over a soft dim (09 §10.1).
-   The dim takes no presses, so Stop still works while a question waits (09 §5). */
+/* A dialog box (DialogBox in the Plugin API): a small card in the middle, over a soft dim.
+   The dim takes no presses, so Stop still works while a question waits. */
 .rbs-dialog-layer {
   position: fixed;
   inset: 0;
@@ -374,7 +374,7 @@
   color: var(--ui-text);
 }
 
-/* On a phone the dialog box is a sheet across the bottom, like the pickers (09 §4). */
+/* On a phone the dialog box is a sheet across the bottom, like the pickers. */
 @media (max-width: 599px), (max-height: 499px) {
   .rbs-dialog-layer {
     place-items: end stretch;

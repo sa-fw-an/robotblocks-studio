@@ -72,25 +72,25 @@ export type AppParts = {
   pluginSet: PluginSet;
   source: ProjectSource;
   storage: ProjectStorage;
-  // The user's settings with the preset's values underneath (03 §12).
+  // The user's settings with the preset's values underneath.
   userSettings: UserSettings;
   run: RunSource;
   view: EditorViewStore;
   announcer: Announcer;
-  // The window's notifications, which plugins send with `api.notify` (09 §10).
+  // The window's notifications, which plugins send with `api.notify`.
   notifications: NotificationStore;
   otherTab: OtherTabWarning;
   openReport: OpenReport;
   offer: PluginOffer;
   languageWords: LanguageWords;
   editorState: EditorState;
-  // The open tool windows. Made once, so they stay open across rebuilds (09 §14).
+  // The open tool windows. Made once, so they stay open across rebuilds.
   toolStore: ToolStore;
-  // The browser's offer to install the app, heard from the very start (10 §9).
+  // The browser's offer to install the app, heard from the very start.
   installOffer: InstallOffer;
 };
 
-// Reads the App's own settings, and draws blocks at the block size setting, live (09 §8.1).
+// Reads the App's own settings, and draws blocks at the block size setting, live.
 function useBaseSettings(parts: AppParts): BaseSettingValues {
   const values = useSyncExternalStore(parts.userSettings.subscribe, parts.userSettings.read);
   const settings = readBaseSettings(values, Object.keys(OFFERED_LANGUAGES));
@@ -100,7 +100,7 @@ function useBaseSettings(parts: AppParts): BaseSettingValues {
   return settings;
 }
 
-// A newly chosen language shows once its words have loaded; until then the last one stays (10 §3.2).
+// A newly chosen language shows once its words have loaded; until then the last one stays.
 function useShownLanguage(parts: AppParts, chosen: string): string {
   const [shown, setShown] = useState(chosen);
   useEffect(() => {
@@ -116,7 +116,7 @@ function useShownLanguage(parts: AppParts, chosen: string): string {
   return shown;
 }
 
-// The words follow the language setting live, without a reload (09 §9.3).
+// The words follow the language setting live, without a reload.
 function useFindText(parts: AppParts, set: PluginSetView, language: string): FindText {
   return useMemo(() => {
     const { english: englishWords } = parts.languageWords;
@@ -133,7 +133,7 @@ function useFindText(parts: AppParts, set: PluginSetView, language: string): Fin
   }, [language, parts, set]);
 }
 
-// A click on a tool block opens its tool instead of running anything (04 §11.4).
+// A click on a tool block opens its tool instead of running anything.
 function runOrOpenTool(parts: AppParts, kernel: KernelSnapshot, top: BlockId): void {
   const findBlock = (fullName: string) => kernel.registry.blocks.get(fullName);
   const tool = findToolOfStack(parts.source.read(), findBlock, top);
@@ -141,7 +141,7 @@ function runOrOpenTool(parts: AppParts, kernel: KernelSnapshot, top: BlockId): v
   else parts.toolStore.open(tool, { openedFrom: top });
 }
 
-// A new language or a rebuild lays every block out again, so the editor is made again (08 §4.3, 03 §11.2).
+// A new language or a rebuild lays every block out again, so the editor is made again.
 // Its state is made once, in startApp, so the selection, trash, zoom and run feedback stay.
 function useEditor(
   parts: AppParts,
@@ -182,7 +182,7 @@ function useEditor(
   );
 }
 
-// The Plugins and presets screen sits here, beside the window, since it rebuilds the app (03 §11.2).
+// The Plugins and presets screen sits here, beside the window, since it rebuilds the app.
 function usePluginsDialog(parts: AppParts, findText: FindText) {
   const [isOpen, setIsOpen] = useState(false);
   const dialog = isOpen && (
@@ -203,7 +203,7 @@ function usePluginsDialog(parts: AppParts, findText: FindText) {
   };
 }
 
-// The save state under the project title; while storage is full a notification offers a download (10 §7.4).
+// The save state under the project title; while storage is full a notification offers a download.
 function SaveStatusUnderTitle({ parts, findText }: { parts: AppParts; findText: FindText }) {
   const { storage } = parts;
   const download = useCallback(() => {
@@ -219,7 +219,7 @@ function SaveStatusUnderTitle({ parts, findText }: { parts: AppParts; findText: 
   );
 }
 
-// On a phone the palette drawer slides away when a drag starts, so the window hears about drags (08 §13.2).
+// On a phone the palette drawer slides away when a drag starts, so the window hears about drags.
 function useIsDragging(parts: AppParts): boolean {
   const view = parts.editorState.workspace;
   return useSyncExternalStore(view.subscribe, () => view.getState().drag !== undefined);
@@ -297,7 +297,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
   );
 }
 
-/** The whole app: the window with the editor, saving and the keyboard layer joined in (12 §6). */
+/** The whole app: the window with the editor, saving and the keyboard layer joined in. */
 export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
   const set = useSyncExternalStore(parts.pluginSet.subscribe, parts.pluginSet.read);
   const kernel = useMemo(() => snapshotKernel(set.base.kernel), [set]);

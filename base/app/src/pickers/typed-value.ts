@@ -29,7 +29,7 @@ function readAndCheck(
   return problem === undefined ? { value } : { problem };
 }
 
-// A good value is previewed as you type; a bad one is never sent, so the last good value stays (04 §5.3).
+// A good value is previewed as you type; a bad one is never sent, so the last good value stays.
 export function useTypedValue(picker: PickerProps, startText: string, read: ReadText): TypedValue {
   const { findText } = useContext(PickerWordsContext);
   const [text, setText] = useState(startText);

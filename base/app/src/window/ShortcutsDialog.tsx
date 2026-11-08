@@ -48,7 +48,7 @@ function ShortcutTable({ findText, group }: { findText: FindText; group: Shortcu
   );
 }
 
-/** Keyboard shortcuts: the app's one list of keys, in a dialog over the window (09 §7.1). */
+/** Keyboard shortcuts: the app's one list of keys, in a dialog over the window. */
 export function ShortcutsDialog(props: { findText: FindText; close: () => void }): ReactNode {
   const { findText } = props;
   return (

@@ -13,7 +13,7 @@
   color: var(--ui-text);
 }
 
-/* The search row stays at the top while the palettes scroll under it (08 §5).
+/* The search row stays at the top while the palettes scroll under it.
    A ring of panel colour round it hides the rows passing behind its edges. */
 .rbs-search-row {
   position: sticky;
@@ -126,14 +126,14 @@
   height: 18px;
 }
 
-/* A finger still gets 44 px targets (08 §13.1). */
+/* A finger still gets 44 px targets. */
 @media (pointer: coarse) {
   .rbs-palettes {
     --rbs-search-height: 44px;
   }
 }
 
-/* The palette tree: plugins open to palettes, palettes open to blocks (08 §5). */
+/* The palette tree: plugins open to palettes, palettes open to blocks. */
 .rbs-palette-tree,
 .rbs-palette-tree ul {
   margin: 0;
@@ -265,7 +265,7 @@
   margin-inline: 4.5px;
 }
 
-/* A finger still gets a 44 px row (08 §13.1). */
+/* A finger still gets a 44 px row. */
 @media (pointer: coarse) {
   .rbs-tree-row,
   .rbs-tree-row[aria-level='1'] {
@@ -323,7 +323,7 @@
   outline-offset: -2px;
 }
 
-/* The palette list keeps normal scrolling; a block drag starts only after the pointer moves (08 §13.1). */
+/* The palette list keeps normal scrolling; a block drag starts only after the pointer moves. */
 .rbs-palette-block {
   position: relative;
   padding-block: 5px;
@@ -349,7 +349,7 @@
   pointer-events: none;
 }
 
-/* The palette block's name, and a help example's, read by screen readers; the picture shows the same words (08 §14). */
+/* The palette block's name, and a help example's, read by screen readers; the picture shows the same words. */
 .rbs-palette-name,
 .rbs-block-example-name {
   position: absolute;
@@ -360,7 +360,7 @@
   white-space: nowrap;
 }
 
-/* A My Block or a template shows its name above its blocks, since two stacks can look alike (08 §9, 04 §11.2). */
+/* A My Block or a template shows its name above its blocks, since two stacks can look alike. */
 .rbs-my-block-name,
 .rbs-template-name {
   display: block;
@@ -370,13 +370,13 @@
   letter-spacing: 0.01em;
 }
 
-/* Right to left the palette row is mirrored (editor.css), so these names are flipped back to read (08 §4.3). */
+/* Right to left the palette row is mirrored (editor.css), so these names are flipped back to read. */
 [dir='rtl'] .rbs-my-block-name,
 [dir='rtl'] .rbs-template-name {
   transform: scaleX(-1);
 }
 
-/* A My Block whose plugin is off is greyed out and can't be used (08 §9). */
+/* A My Block whose plugin is off is greyed out and can't be used. */
 .rbs-my-block-off {
   opacity: 0.6;
   cursor: not-allowed;

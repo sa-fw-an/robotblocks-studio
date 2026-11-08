@@ -6,19 +6,19 @@ import type { ReportedProblem } from '../window/open-report';
 const ID_LETTERS = 'abcdefghijklmnopqrstuvwxyz0123456789';
 const ID_LENGTH = 6;
 
-/** A short random block id. Ids only need to be unique inside one project, so callers skip taken ones (05 §3.1). */
+/** A short random block id. Ids only need to be unique inside one project, so callers skip taken ones. */
 export function makeBlockId(): BlockId {
   const numbers = crypto.getRandomValues(new Uint8Array(ID_LENGTH));
   return [...numbers].map((number) => ID_LETTERS[number % ID_LETTERS.length]).join('');
 }
 
-/** Copy and paste as the Program's fragment text, so ids, files and missing plugins are handled one way (05 §10). */
+/** Copy and paste as the Program's fragment text, so ids, files and missing plugins are handled one way. */
 export type Fragments = {
   /** Each block with everything below and inside it, as fragment text. A stack top keeps its place; any other block is at 0, 0. */
   copy(project: Project, tops: readonly BlockId[]): string;
   /** The one edit step that adds fragment text as new stacks with new ids, the first at `at`; undefined if it isn't a fragment. */
   paste(text: string, at: Position, label: string): Promise<EditStep | undefined>;
-  /** The fragment's blocks with new ids, ready to drag in like a palette's: a My Block (08 §9). Undefined if it isn't a fragment. */
+  /** The fragment's blocks with new ids, ready to drag in like a palette's: a My Block. Undefined if it isn't a fragment. */
   toNewBlocks(
     text: string,
     project: Project,
@@ -41,11 +41,11 @@ export type FragmentParts = {
   setup: ProgramSetup;
   readProject: () => Project;
   storedAssetHashes: () => Promise<ReadonlySet<string>>;
-  // A paste runs the same open check as a file, so what it finds is shown the same way (05 §10).
+  // A paste runs the same open check as a file, so what it finds is shown the same way.
   reportProblems: (problems: readonly ReportedProblem[]) => void;
 };
 
-// Over the project's block limit the Program refuses the paste, so nothing is added (05 §13).
+// Over the project's block limit the Program refuses the paste, so nothing is added.
 function pasteWithinLimit(
   setup: ProgramSetup,
   incoming: { text: string; target: Project; pasteSetup: PasteSetup },

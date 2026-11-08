@@ -5,7 +5,7 @@ import type { Project, ProjectAsset } from '@rbs/plugin-api';
 import contents from '../main';
 import info from '../plugin';
 
-// A plugin's tests may not import another plugin, so its need, logic, is an empty stand-in (03 §13).
+// A plugin's tests may not import another plugin, so its need, logic, is an empty stand-in.
 const logicStandIn: CatalogEntry = {
   info: {
     name: 'logic',

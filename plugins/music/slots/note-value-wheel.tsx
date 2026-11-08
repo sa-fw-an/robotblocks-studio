@@ -9,7 +9,7 @@ function startText(props: PickerProps): string {
     : '';
 }
 
-/** The picker for a `music.note-value` slot: a note wheel from 1/1 to 1/64, dotted or triplet, and a box for any fraction (11 §5.5). */
+/** The picker for a `music.note-value` slot: a note wheel from 1/1 to 1/64, dotted or triplet, and a box for any fraction. */
 export function NoteValueWheel(props: PickerProps) {
   const { api } = props;
   const [choice, setChoice] = useState(() => {

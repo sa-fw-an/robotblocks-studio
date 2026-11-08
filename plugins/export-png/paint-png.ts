@@ -1,7 +1,7 @@
 import type { HeadlessRender } from '@rbs/plugin-api';
 import type { StagePictureService } from '../stage/services';
 
-// One pixel per stage unit: the stage is 1200 by 900 stage units (11 §5.2).
+// One pixel per stage unit: the stage is 1200 by 900 stage units.
 const PICTURE_WIDTH = 1200;
 const PICTURE_HEIGHT = 900;
 

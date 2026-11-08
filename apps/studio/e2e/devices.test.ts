@@ -41,7 +41,7 @@ async function openMicAndCamera(page: Page): Promise<void> {
   const offer = page.getByRole('alertdialog', { name: 'Turn on plugins?' });
   await offer.getByRole('button', { name: 'Turn on' }).click();
   await expect(offer).toHaveCount(0);
-  // Turning plugins on rebuilds the app, and a rebuild stops any run (03 §11.2),
+  // Turning plugins on rebuilds the app, and a rebuild stops any run,
   // so Play must wait until the blocks are no longer placeholders.
   await expect(workspace(page).locator('[data-block="v2"]')).toHaveAttribute(
     'aria-label',

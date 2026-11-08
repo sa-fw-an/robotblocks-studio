@@ -8,12 +8,12 @@ type TypedValueBoxProps = {
   inputMode?: 'decimal' | 'text';
 };
 
-/** A text box with OK. Enter or OK commits; a problem shows below and keeps the last good value (08 §11.1). */
+/** A text box with OK. Enter or OK commits; a problem shows below and keeps the last good value. */
 export function TypedValueBox({ typed, label, inputMode = 'text' }: TypedValueBoxProps) {
   const { findText, announcer } = useContext(PickerWordsContext);
   const problemId = useId();
   const hasProblem = typed.problem !== undefined;
-  // The problem is said through the one announcer, not by a live region of its own (09 §13.1).
+  // The problem is said through the one announcer, not by a live region of its own.
   useEffect(() => {
     if (typed.problem !== undefined) announcer.announce(typed.problem, 'assertive');
   }, [typed.problem, announcer]);

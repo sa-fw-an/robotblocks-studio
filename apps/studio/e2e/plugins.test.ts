@@ -32,7 +32,7 @@ async function flipSwitch(screen: Locator, name: string): Promise<void> {
   await expect(pluginSwitch).toBeChecked({ checked: !wasOn });
 }
 
-test('Welcome picks a preset, once per user (09 §11.4)', async ({ page }) => {
+test('Welcome picks a preset, once per user', async ({ page }) => {
   await openApp(page);
   const welcome = page.getByRole('region', { name: 'Who is using RobotBlocks Studio today?' });
 
@@ -97,9 +97,7 @@ test('Switching preset keeps the project; blocks from turned-off plugins show as
   ).toHaveCount(2);
 });
 
-test('changing preset mid-edit keeps the project and its undo history (12 §7)', async ({
-  page,
-}) => {
+test('changing preset mid-edit keeps the project and its undo history', async ({ page }) => {
   await openApp(page);
   await openTwoCounters(page);
   await workspace(page).getByRole('button', { name: 'times: 3' }).first().click();
@@ -116,9 +114,7 @@ test('changing preset mid-edit keeps the project and its undo history (12 §7)',
   await expect(workspace(page).getByRole('button', { name: 'times: 3' })).toHaveCount(2);
 });
 
-test('Opening a project that uses a plugin that is off offers to turn it on (03 §11.4)', async ({
-  page,
-}) => {
+test('Opening a project that uses a plugin that is off offers to turn it on', async ({ page }) => {
   await openApp(page);
   const screen = await openPluginsScreen(page);
   await screen.getByRole('radio', { name: /Art/ }).click();

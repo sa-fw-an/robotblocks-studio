@@ -1,6 +1,6 @@
-/* The stage card. Colours come only from the theme's CSS variables (09 §8). */
+/* The stage card. Colours come only from the theme's CSS variables. */
 
-/* It starts in the top end corner of the workspace (card.css draws the panel, 09 §3.3). */
+/* It starts in the top end corner of the workspace (card.css draws the panel). */
 .rbs-stage-card {
   inset-inline-end: 1rem;
   width: min(32rem, 60%);
@@ -8,7 +8,7 @@
 }
 
 /* The card fits above the workspace buttons, so it never covers them: on a short workspace it gets narrower,
-   below 240 px if it must. Its height is its top gap, the header, two borders and the stage (09 §3.3, §4.1). */
+   below 240 px if it must. Its height is its top gap, the header, two borders and the stage. */
 .rbs-window:not([data-phone-view]) .rbs-stage-card[data-mode='card'] {
   --rbs-card-widest: calc(
     (100cqh - 1rem - var(--rbs-buttons-room) - var(--rbs-touch) - 3px) * var(--rbs-stage-ratio)
@@ -18,7 +18,7 @@
   min-width: min(15rem, var(--rbs-card-widest));
 }
 
-/* The body keeps the stage's aspect ratio; the piece fills it and is never stretched (09 §4.1). */
+/* The body keeps the stage's aspect ratio; the piece fills it and is never stretched. */
 .rbs-stage-body {
   position: relative;
   aspect-ratio: var(--rbs-stage-ratio);
@@ -33,14 +33,14 @@
 }
 
 /* The theme dims the stage in Dark, so a white drawing doesn't glare. Only the screen dims: the canvas keeps the
-   project's own colours, for exports and for blocks that read a colour (09 §8). */
+   project's own colours, for exports and for blocks that read a colour. */
 .rbs-stage-frame {
   width: 100%;
   height: 100%;
   filter: brightness(var(--stage-brightness));
 }
 
-/* Full screen fills the page with CSS, so the run controls can float on top (09 §4.1, §14). */
+/* Full screen fills the page with CSS, so the run controls can float on top. */
 .rbs-stage-card[data-mode='full'] {
   position: fixed;
   inset: 0;
@@ -62,7 +62,7 @@
   container-type: size;
 }
 
-/* Letterboxed: as big as fits, at the stage's own ratio, as a sheet with rounded corners (09 §4.1). */
+/* Letterboxed: as big as fits, at the stage's own ratio, as a sheet with rounded corners. */
 .rbs-stage-card[data-mode='full'] .rbs-stage-frame {
   width: min(100cqw, 100cqh * var(--rbs-stage-ratio));
   height: auto;

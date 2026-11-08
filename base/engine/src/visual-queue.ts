@@ -1,6 +1,6 @@
 import type { BlockId, ThreadId } from '@rbs/plugin-api';
 
-/** Which block a thread is running, or undefined once the thread has ended (07 §5, 08 §12). */
+/** Which block a thread is running, or undefined once the thread has ended. */
 export type Highlight = { thread: ThreadId; block: BlockId | undefined };
 
 type BookedHighlight = { runTime: number; highlight: Highlight };
@@ -8,7 +8,7 @@ type BookedHighlight = { runTime: number; highlight: Highlight };
 // A plugin's change to the picture, like a line on the stage. The engine only calls it when it is due.
 type BookedDrawing = { runTime: number; show: () => void };
 
-// Booked in run time, so Pause and Step, which only move the offset, move these too (07 §3.2).
+// Booked in run time, so Pause and Step, which only move the offset, move these too.
 export type VisualQueue = { highlights: BookedHighlight[]; drawings: BookedDrawing[] };
 
 export function makeVisualQueue(): VisualQueue {
@@ -29,7 +29,7 @@ export function bookDrawing(queue: VisualQueue, runTime: number, show: () => voi
   queue.drawings.push({ runTime, show });
 }
 
-// Takes out everything due by `dueRunTime`. Only the newest highlight per thread is kept (07 §5).
+// Takes out everything due by `dueRunTime`. Only the newest highlight per thread is kept.
 export function takeDueHighlights(queue: VisualQueue, dueRunTime: number): Highlight[] {
   const due = queue.highlights.filter((booked) => booked.runTime <= dueRunTime);
   queue.highlights = queue.highlights.filter((booked) => booked.runTime > dueRunTime);
@@ -40,7 +40,7 @@ export function takeDueHighlights(queue: VisualQueue, dueRunTime: number): Highl
   return [...newest.values()];
 }
 
-// Every due drawing is shown, oldest first, so no line is lost (07 §5). Equal times keep booking order.
+// Every due drawing is shown, oldest first, so no line is lost. Equal times keep booking order.
 export function showDueDrawings(queue: VisualQueue, dueRunTime: number): void {
   const due = queue.drawings.filter((booked) => booked.runTime <= dueRunTime);
   queue.drawings = queue.drawings.filter((booked) => booked.runTime > dueRunTime);

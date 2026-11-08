@@ -4,20 +4,20 @@ import { clamp } from './card-place';
 import type { AreaSize, CardPlace } from './card-place';
 import type { LayoutSize } from './layout-size';
 
-/** How the stage is shown: as a floating card, filling the screen, or folded into a small button (09 §4.1). */
+/** How the stage is shown: as a floating card, filling the screen, or folded into a small button. */
 export type StageMode = 'card' | 'full' | 'hidden';
 
-/** What the window remembers about the stage card for one layout size (09 §4.1). */
+/** What the window remembers about the stage card for one layout size. */
 export type StageCardMemory = { mode: StageMode; place?: CardPlace };
 
 const STAGE_MODES: readonly string[] = ['card', 'full', 'hidden'];
-const MIN_CARD_WIDTH = 240; // 09 §4.1
-const MAX_CARD_SHARE = 0.6; // 09 §4.1: at most 60% of the workspace
+const MIN_CARD_WIDTH = 240;
+const MAX_CARD_SHARE = 0.6; // at most 60% of the workspace
 
-/** The strip at the bottom of the workspace the card keeps clear: the trash, Home and zoom buttons, 12 px up, 44 px tall, plus a gap (09 §3.3). */
+/** The strip at the bottom of the workspace the card keeps clear: the trash, Home and zoom buttons, 12 px up, 44 px tall, plus a gap. */
 export const WORKSPACE_BUTTONS_ROOM = 64;
 
-/** The user setting that remembers the card. One per layout size, never in the project (09 §4.1). */
+/** The user setting that remembers the card. One per layout size, never in the project. */
 export function stageCardSetting(size: LayoutSize): string {
   return `app.stageCard.${size}`;
 }
@@ -47,11 +47,11 @@ export function storedStageCard(memory: StageCardMemory): PlainObject {
   return { mode: memory.mode, place: { ...memory.place } };
 }
 
-/** The card's height for a width: its header and borders, then the stage at its aspect ratio (09 §4.1). */
+/** The card's height for a width: its header and borders, then the stage at its aspect ratio. */
 export type CardShape = { headerHeight: number; ratio: number };
 
-/** The place moved and sized so the card fits: 240 px wide or more, at most 60% of the workspace, inside it (09 §4.1). */
-// It also stays above the workspace buttons; on a short workspace that wins over the 240 px (09 §3.3).
+/** The place moved and sized so the card fits: 240 px wide or more, at most 60% of the workspace, inside it. */
+// It also stays above the workspace buttons; on a short workspace that wins over the 240 px.
 export function keepInside(place: CardPlace, area: AreaSize, shape: CardShape): CardPlace {
   const room = area.height - WORKSPACE_BUTTONS_ROOM;
   const widestThatFits = (room - shape.headerHeight) * shape.ratio;

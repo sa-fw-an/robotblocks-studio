@@ -98,7 +98,7 @@ export function openProject(base: Base, fileText: string): void {
   if (problems.length > 0) throw new Error(`The project has problems: ${JSON.stringify(problems)}`);
 }
 
-// A plugin whose block sends logic's message, which it may not do (03 §7).
+// A plugin whose block sends logic's message, which it may not do.
 const impostor = definePlugin({
   blocks: [
     defineBlock({
@@ -127,7 +127,7 @@ export async function startWithProject(fileName: string): Promise<TestBase> {
   return base;
 }
 
-// Messages are delivered after the current step (03 §7), so tests wait one step.
+// Messages are delivered after the current step, so tests wait one step.
 export function messagesDelivered(): Promise<void> {
   return Promise.resolve();
 }

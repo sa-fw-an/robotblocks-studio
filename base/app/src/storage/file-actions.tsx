@@ -18,7 +18,7 @@ import { SameProjectDialog } from './same-project-question';
 import { fileProblemText, useSameProjectChoice } from './use-my-projects';
 import type { PendingChoice } from './use-my-projects';
 
-/** Saving and opening files from anywhere in the window, like Ctrl/Cmd+S, Ctrl/Cmd+O and a dropped file (09 §7.1). */
+/** Saving and opening files from anywhere in the window, like Ctrl/Cmd+S, Ctrl/Cmd+O and a dropped file. */
 export type FileActions = {
   save: (way: SaveWay) => void;
   open: () => void;
@@ -33,12 +33,12 @@ type FileActionsParts = {
   findText: FindText;
   mergeSpot: () => Position;
   notifications: Pick<NotificationStore, 'notify'>;
-  // The plugins' file openers open files that aren't our projects (05 §11.3), and their own lines go in the open report.
+  // The plugins' file openers open files that aren't our projects, and their own lines go in the open report.
   registry: Pick<Registry, 'fileOpeners'>;
   openReport: Pick<OpenReport, 'showPluginLines'>;
 };
 
-// A file that can't be opened says why, and a save that fails says so, as an error notification (09 §10).
+// A file that can't be opened says why, and a save that fails says so, as an error notification.
 // Other open errors go on to the app.
 function makeFileProblems({ findText, notifications }: FileActionsParts) {
   function notifyProblem(title: string, problem: string): void {
@@ -77,7 +77,7 @@ function OpeningQuestions({ question, pendingChoice, findText }: OpeningQuestion
   );
 }
 
-/** Saves the open project to a file, and opens any file through the same questions as My Projects (05 §11.3). */
+/** Saves the open project to a file, and opens any file through the same questions as My Projects. */
 export function useFileActions(parts: FileActionsParts): FileActions {
   const { storage, findText, mergeSpot, openReport } = parts;
   const { question, askHowToOpen } = useOpenChoice(storage);

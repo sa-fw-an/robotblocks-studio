@@ -1,6 +1,6 @@
 import type { SlotDefinitions } from '@rbs/plugin-api';
 
-// Fraction slots keep + − × ÷ exact, so 1/3 stays 1/3 (04 §6.2).
+// Fraction slots keep + − × ÷ exact, so 1/3 stays 1/3.
 export const TWO_FRACTIONS = {
   left: { type: 'fraction', default: 1 },
   right: { type: 'fraction', default: 1 },

@@ -6,7 +6,7 @@ import { TypedValueBox } from './typed-value-box';
 
 type RingListProps = { ring: WheelRing; onPick: (key: string) => void };
 
-// One ring as a group of choices under its label. Like a ring, it is one Tab stop and arrows move along it (08 §11.2).
+// One ring as a group of choices under its label. Like a ring, it is one Tab stop and arrows move along it.
 function RingList({ ring, onPick }: RingListProps) {
   const labelId = useId();
   const pickedIndex = ring.wedges.findIndex((wedge) => wedge.key === ring.picked);
@@ -53,7 +53,7 @@ type WheelListProps = {
   onPick: (ring: number, key: string) => void;
 };
 
-/** The Wheel's List mode, for a phone: the same choices, ring by ring, as rows of buttons, then the typed-value box (08 §11.2). */
+/** The Wheel's List mode, for a phone: the same choices, ring by ring, as rows of buttons, then the typed-value box. */
 export function WheelList({ label, rings, typed, onPick }: WheelListProps) {
   return (
     <div className="rbs-wheel-list" role="group" aria-label={label}>

@@ -8,7 +8,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-// Pretends the window is tablet-sized: narrower than a desktop, but not a phone (09 §4).
+// Pretends the window is tablet-sized: narrower than a desktop, but not a phone.
 function fakeTabletScreen(): void {
   vi.stubGlobal('matchMedia', (query: string) => ({
     matches: query === '(max-width: 1023px)',

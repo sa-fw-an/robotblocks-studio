@@ -25,7 +25,7 @@ export type TourState = {
 
 const CLOSED: TourView = { kind: 'closed' };
 
-// A piece's view gets only the plugin's `api`, so each start's state is found by it (09 §3.1).
+// A piece's view gets only the plugin's `api`, so each start's state is found by it.
 const tours = new WeakMap<PluginApi, TourState>();
 
 function makeTourState(): TourState {
@@ -71,7 +71,7 @@ export function startTourState(api: PluginApi): TourState {
   return tour;
 }
 
-/** Opens the tour's slides: the toolbar button, its More item and Settings › Project all do this (09 §11.3). */
+/** Opens the tour's slides: the toolbar button, its More item and Settings › Project all do this. */
 export function openTour(api: PluginApi): void {
   findTour(api).openSlides();
 }

@@ -42,7 +42,7 @@ export function editDrum(
   steps: number,
 ): string | undefined {
   const project = api.program.read();
-  // A drum made by `set-drum` names the pitch block it plays for, which is found, not moved (11 §6.4).
+  // A drum made by `set-drum` names the pitch block it plays for, which is found, not moved.
   if (project.blocks[drumBlock]?.name === 'music.pitch') return api.text.find('edit.setDrum');
   const reading = readSlot(project, drumBlock, 'drums.play-drum', 'drum');
   if (reading.kind !== 'plain') return cantEditWords(api, reading);

@@ -19,7 +19,7 @@ function OpenTour({ api, tour, view }: { api: PluginApi; tour: TourState; view: 
   return <TourCard api={api} steps={view.steps} end={tour.backToSlides} />;
 }
 
-/** The toolbar piece's view: the tour while it shows. The base draws the piece's button, which calls `openTour` (09 §11.3). */
+/** The toolbar piece's view: the tour while it shows. The base draws the piece's button, which calls `openTour`. */
 export function TourView({ api }: PieceProps): ReactNode {
   const tour = findTour(api);
   const view = useSyncExternalStore(tour.subscribe, tour.read);

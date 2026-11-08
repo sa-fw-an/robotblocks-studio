@@ -16,7 +16,7 @@ export function placeMenu(
 ): { left: number; top: number } {
   const hasRoomAfter = at.x + menu.width <= windowSize.width;
   const hasRoomBefore = at.x - menu.width >= 0;
-  // Right to left, a menu hangs to the left of the point (09 §9.5).
+  // Right to left, a menu hangs to the left of the point.
   const isHangingLeft = isMirrored
     ? hasRoomBefore || !hasRoomAfter
     : !hasRoomAfter && hasRoomBefore;

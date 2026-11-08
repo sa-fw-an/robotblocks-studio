@@ -2,7 +2,7 @@ import { mouthsOf } from '@rbs/plugin-api';
 import type { BlockId, Change, EditStep, Project } from '@rbs/plugin-api';
 import type { FindBlock } from './block-form';
 
-/** Whether a block can be collapsed: a block with a mouth that holds blocks, whose plugin is on (08 §7, §10). */
+/** Whether a block can be collapsed: a block with a mouth that holds blocks, whose plugin is on. */
 export function canCollapse(project: Project, findBlock: FindBlock, id: BlockId): boolean {
   const block = project.blocks[id];
   const definition = block === undefined ? undefined : findBlock(block.name);
@@ -24,14 +24,14 @@ function foldStep(changes: Change[], isCollapsing: boolean, focus: BlockId[]): E
   };
 }
 
-/** Collapses or expands one block, as one edit step (05 §4.2). */
+/** Collapses or expands one block, as one edit step. */
 export function makeFoldStep(project: Project, id: BlockId, isCollapsing: boolean): EditStep {
   const wasCollapsed = isCollapsed(project, id);
   const change: Change = { kind: 'setCollapsed', id, before: wasCollapsed, after: isCollapsing };
   return foldStep([change], isCollapsing, [id]);
 }
 
-/** Collapses the top block of every stack that can collapse, as one edit step (08 §7). */
+/** Collapses the top block of every stack that can collapse, as one edit step. */
 export function makeCollapseAllStep(project: Project, findBlock: FindBlock): EditStep {
   const changes: Change[] = project.stacks
     .map((stack) => stack.top)
@@ -40,7 +40,7 @@ export function makeCollapseAllStep(project: Project, findBlock: FindBlock): Edi
   return foldStep(changes, true, []);
 }
 
-/** Expands these collapsed blocks, as one edit step. "Show me" uses it to open every block hiding a problem (08 §12). */
+/** Expands these collapsed blocks, as one edit step. "Show me" uses it to open every block hiding a problem. */
 export function makeExpandStep(ids: readonly BlockId[], focus: BlockId[]): EditStep {
   const changes: Change[] = ids.map((id) => ({
     kind: 'setCollapsed',
@@ -51,7 +51,7 @@ export function makeExpandStep(ids: readonly BlockId[], focus: BlockId[]): EditS
   return foldStep(changes, false, focus);
 }
 
-/** Expands every collapsed block, so nothing stays hidden, as one edit step (08 §7). */
+/** Expands every collapsed block, so nothing stays hidden, as one edit step. */
 export function makeExpandAllStep(project: Project): EditStep {
   return makeExpandStep(
     Object.keys(project.blocks).filter((id) => isCollapsed(project, id)),

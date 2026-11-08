@@ -1,6 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 
-// The drum name block, a plain value block: it shows only its drum (04 §4.4).
+// The drum name block, a plain value block: it shows only its drum.
 export default defineBlock({
   name: 'fixed-drum',
   palette: 'drum',

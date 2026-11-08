@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { AssetsApi, ProjectAsset } from '@rbs/plugin-api';
 
-/** The project's pictures as page addresses for thumbnails, each read once from the asset store (08 §4.2). */
+/** The project's pictures as page addresses for thumbnails, each read once from the asset store. */
 export type Thumbnails = {
   /** The picture's address when it has been read already, so a redraw shows it at once. */
   readyAddress(asset: ProjectAsset): string | undefined;

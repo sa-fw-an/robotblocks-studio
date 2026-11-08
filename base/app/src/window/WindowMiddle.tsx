@@ -48,7 +48,7 @@ type WorkspaceSpaceProps = {
   palettes: ReactNode;
 };
 
-// The palettes come before the stage card, so F6 goes workspace, palettes, stage (09 §13.1).
+// The palettes come before the stage card, so F6 goes workspace, palettes, stage.
 function WorkspaceSpace(props: WorkspaceSpaceProps): ReactNode {
   const { parts } = props;
   return (
@@ -78,7 +78,7 @@ type WindowMiddleProps = {
   palettes: ReactNode;
   workspace: ReactNode;
   userSettings: UserSettings;
-  // On a phone the status items show in the Panels tab; elsewhere this is undefined (09 §4).
+  // On a phone the status items show in the Panels tab; elsewhere this is undefined.
   phoneStatusBar: ReactNode;
   toolParts: ToolParts;
 };
@@ -92,7 +92,7 @@ type OverWorkspaceProps = {
   findText: PieceParts['findText'];
 };
 
-// Floating, the palette bar is a card over the blocks; hidden, its header bar waits in the corner (08 §5).
+// Floating, the palette bar is a card over the blocks; hidden, its header bar waits in the corner.
 function PalettesOverWorkspace({ modes, buttons, palettes, findText }: OverWorkspaceProps) {
   const title = findText('window.spaces.palettes');
   if (modes.look === 'hidden') return <PaletteFold title={title} showButton={buttons.show} />;
@@ -111,7 +111,7 @@ function PalettesOverWorkspace({ modes, buttons, palettes, findText }: OverWorks
   );
 }
 
-/** The palette bar, the workspace with the stage card over it, and the side panels (09 §3). */
+/** The palette bar, the workspace with the stage card over it, and the side panels. */
 export function WindowMiddle(props: WindowMiddleProps): ReactNode {
   const { parts, palettes, userSettings } = props;
   const { findText } = parts;

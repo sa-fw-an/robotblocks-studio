@@ -17,7 +17,7 @@ type StageBooking =
   | { at: number; kind: 'hideSprite'; id: string }
   | { at: number; kind: 'effect'; id: string; effect: StageSpriteEffect };
 
-/** A stage service that draws nothing: it only records each booking and its time (12 §7). */
+/** A stage service that draws nothing: it only records each booking and its time. */
 export type FakeStage = StageService & { bookings: StageBooking[] };
 
 const TEST_EDGES: StageEdges = { left: -200, right: 200, top: 150, bottom: -150 };

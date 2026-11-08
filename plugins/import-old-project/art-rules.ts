@@ -1,6 +1,6 @@
 import type { BlockRule } from './block-rule';
 
-/** Graphics, pen and stage (11 §5.2, §5.3), by old block name. Set colour is in stage-blocks.ts. */
+/** Graphics, pen and stage, by old block name. Set colour is in stage-blocks.ts. */
 export const ART_RULES: Readonly<Record<string, BlockRule>> = {
   forward: { name: 'turtle.forward', slots: ['steps'] },
   back: { name: 'turtle.back', slots: ['steps'] },

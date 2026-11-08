@@ -12,7 +12,7 @@ import { cancelMove, dropMove, startMove, stepMove } from './move-mode';
 
 const TYPING_TAGS = ['INPUT', 'TEXTAREA', 'SELECT'];
 
-/** Keys are ignored while a text box, picker or search box has focus (08 §13.3). */
+/** Keys are ignored while a text box, picker or search box has focus. */
 export function isTyping(target: EventTarget): boolean {
   if (!(target instanceof HTMLElement)) return false;
   return TYPING_TAGS.includes(target.tagName) || target.isContentEditable;
@@ -49,7 +49,7 @@ function deleteBlock(state: AccessState, focus: Focus): void {
   state.announcer.announce(fillWords(state.findText('access.deleted'), { block: name }));
 }
 
-// Cut takes the blocks below too, as copy does, so focus goes up or out, never down (08 §8).
+// Cut takes the blocks below too, as copy does, so focus goes up or out, never down.
 function cutBlocks(state: AccessState, focus: Focus): void {
   const name = nameBlock(state.reading, focus.block);
   const nextFocus =
@@ -59,7 +59,7 @@ function cutBlocks(state: AccessState, focus: Focus): void {
   state.announcer.announce(fillWords(state.findText('access.cut'), { block: name }));
 }
 
-// With the keyboard, a duplicate goes straight into move mode (08 §8). Its spots are found in the project with the copy.
+// With the keyboard, a duplicate goes straight into move mode. Its spots are found in the project with the copy.
 async function duplicateIntoMove(state: AccessState, block: BlockId): Promise<void> {
   const copy = await state.actions.duplicateBlocks(block);
   if (copy === undefined) return;
@@ -67,7 +67,7 @@ async function duplicateIntoMove(state: AccessState, block: BlockId): Promise<vo
   startMove(withCopy, { kind: 'blocks', top: copy });
 }
 
-// U on a slot pulls its typed value out as a block beside the stack, then picks that up in move mode (08 §13.3).
+// U on a slot pulls its typed value out as a block beside the stack, then picks that up in move mode.
 function pullOutValue(state: AccessState, block: BlockId, slot: string): void {
   const slotWords = describeSlot(state.reading, block, slot);
   const pulled = state.actions.pullOutValue(block, slot);
@@ -80,7 +80,7 @@ function pullOutValue(state: AccessState, block: BlockId, slot: string): void {
   startMove(withPulled, { kind: 'blocks', top: pulled });
 }
 
-// C collapses or expands the focused block, and says which, as the menu's Collapse / Expand do (08 §10, §13.3).
+// C collapses or expands the focused block, and says which, as the menu's Collapse / Expand do.
 function toggleCollapsed(state: AccessState, block: BlockId): void {
   const project = state.source.read();
   const name = nameBlock(state.reading, block);
@@ -95,7 +95,7 @@ function toggleCollapsed(state: AccessState, block: BlockId): void {
   state.announcer.announce(fillWords(words, { block: name }));
 }
 
-// Enter on a slot opens its picker. A slot holding a Value has no picker: Enter goes to the Value (08 §11.3).
+// Enter on a slot opens its picker. A slot holding a Value has no picker: Enter goes to the Value.
 function enterSlot(state: AccessState, block: string, slot: string): void {
   const inside = findNextFocus(state.tree, { block, slot }, 'inside');
   if (inside !== undefined) {
@@ -103,7 +103,7 @@ function enterSlot(state: AccessState, block: string, slot: string): void {
     return;
   }
   const name = state.project.blocks[block]?.name ?? '';
-  // A placeholder can be moved and deleted, but not edited (08 §4.4).
+  // A placeholder can be moved and deleted, but not edited.
   if (state.lookUp(name) === undefined) return;
   state.view.setState({ openPicker: { block, slot } });
 }
@@ -120,7 +120,7 @@ type BlockKey =
   | 'collapse'
   | 'palettes';
 
-// Keys pressed without Ctrl, Cmd or Alt (08 §13.3). `?` is the app's help key (09 §11.1).
+// Keys pressed without Ctrl, Cmd or Alt. `?` is the app's help key.
 const PLAIN_KEYS: Record<string, BlockKey> = {
   Enter: 'enter',
   Delete: 'delete',
@@ -136,7 +136,7 @@ const PLAIN_KEYS: Record<string, BlockKey> = {
   '?': 'help',
 };
 
-// Keys pressed with Ctrl or Cmd (08 §13.3).
+// Keys pressed with Ctrl or Cmd.
 const COMMAND_KEYS: Record<string, BlockKey> = { x: 'cut', d: 'duplicate' };
 
 function readBlockKey(event: KeyboardEvent): BlockKey | undefined {
@@ -191,7 +191,7 @@ function doNavigateKey(state: AccessState, event: KeyboardEvent): boolean {
   }
   const focus = state.view.getState().focus;
   if (focus === undefined || !state.places.has(focus.block)) return false;
-  // Alt + arrows pans the view, which is the drawing's job (08 §13.3).
+  // Alt + arrows pans the view, which is the drawing's job.
   const step = event.altKey ? undefined : readFocusStep(event);
   if (step !== undefined) {
     const nextFocus = findNextFocus(state.tree, focus, step);
@@ -217,7 +217,7 @@ function doMoveKey(state: AccessState, event: KeyboardEvent, move: KeyboardMove)
       dropMove(state, move);
       return true;
     case 'Escape':
-      // Escape here only cancels the move, so it must not reach the app's Stop key (09 §7.1).
+      // Escape here only cancels the move, so it must not reach the app's Stop key.
       event.stopPropagation();
       cancelMove(state);
       return true;
@@ -226,7 +226,7 @@ function doMoveKey(state: AccessState, event: KeyboardEvent, move: KeyboardMove)
   }
 }
 
-/** Handles one key pressed anywhere in the workspace: move mode first, then navigate mode (08 §13.3). */
+/** Handles one key pressed anywhere in the workspace: move mode first, then navigate mode. */
 export function handleWorkspaceKey(state: AccessState, event: KeyboardEvent): void {
   if (isTyping(event.target) || state.view.getState().openPicker !== undefined) return;
   const move = state.moveStore.getState().move;

@@ -42,7 +42,7 @@ const bumperPlugin = definePlugin({
   ],
 });
 
-test("a plugin's service uses its own thread memory for the block that called it (06 §5.1)", async () => {
+test("a plugin's service uses its own thread memory for the block that called it", async () => {
   const project = makeProject(
     {
       s1: { name: 'test.start', inside: { do: 'a1' } },

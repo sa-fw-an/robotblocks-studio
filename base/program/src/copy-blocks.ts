@@ -5,10 +5,10 @@ import { pluginNameOf } from './placeholders';
 import type { ProgramSetup } from './program-setup';
 import { writeProjectFile } from './write-project-file';
 
-/** The field that tells fragment text from any other text on the clipboard (05 §10). */
+/** The field that tells fragment text from any other text on the clipboard. */
 export const FRAGMENT_MARKER = 'robotblocksFragment';
 
-/** The id of the asset a file slot value points to, if it is one (05 §3.4). */
+/** The id of the asset a file slot value points to, if it is one. */
 export function assetIdOf(value: ProjectSlotValue): string | undefined {
   if (typeof value !== 'object' || value === null || isList(value)) return undefined;
   if (!('asset' in value)) return undefined;
@@ -38,7 +38,7 @@ function copiedBlocks(project: Project, topIds: readonly BlockId[]): Project['bl
   return blocks;
 }
 
-/** Copies each block with everything below and inside it as fragment text, without settings, plugin data or asset bytes (05 §10). */
+/** Copies each block with everything below and inside it as fragment text, without settings, plugin data or asset bytes. */
 export function copyBlocks(
   project: Project,
   topIds: readonly BlockId[],
@@ -47,7 +47,7 @@ export function copyBlocks(
   const blocks = copiedBlocks(project, topIds);
   const assetIds = usedAssetIds(Object.values(blocks));
   const pluginNames = new Set(Object.values(blocks).map((block) => pluginNameOf(block.name)));
-  // Saved versions travel with the blocks, so a missing or newer plugin's blocks paste as placeholders (05 §9).
+  // Saved versions travel with the blocks, so a missing or newer plugin's blocks paste as placeholders.
   const fragment = {
     ...project,
     plugins: project.plugins.filter((entry) => pluginNames.has(entry.name)),

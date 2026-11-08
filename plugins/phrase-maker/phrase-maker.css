@@ -1,4 +1,4 @@
-/* The Phrase Maker. Colours come only from the theme's CSS variables (09 §8). */
+/* The Phrase Maker. Colours come only from the theme's CSS variables. */
 
 .phrase-maker {
   height: 100%;
@@ -12,7 +12,7 @@
   margin: 0;
 }
 
-/* The grid and its footer share one frame; only the grid scrolls up and down (09 §6.1). */
+/* The grid and its footer share one frame; only the grid scrolls up and down. */
 .phrase-maker-frame {
   display: flex;
   flex: 0 1 auto;

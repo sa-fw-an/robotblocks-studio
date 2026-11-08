@@ -1,5 +1,5 @@
 /* The slides' pictures: the window's own parts at their real size, shrunk a little to fit the slide.
-   Most of their look comes from the window's own class names; colours come only from theme variables (09 §8). */
+   Most of their look comes from the window's own class names; colours come only from theme variables. */
 
 .tour-picture-art {
   display: grid;
@@ -108,7 +108,7 @@
   stroke-width: 2;
 }
 
-/* Blocks, drawn like the block editor's: a soft shadow, 2 px outlines and its own font (08 §4.1). */
+/* Blocks, drawn like the block editor's: a soft shadow, 2 px outlines and its own font. */
 /* Words start at the block's left, as the block editor places them; right to left mirrors the whole block. */
 .tour-blocks {
   overflow: visible;
@@ -142,7 +142,7 @@
   text-anchor: middle;
 }
 
-/* Right to left the blocks are mirrored and their words flipped back, as on the workspace (08 §4.3). */
+/* Right to left the blocks are mirrored and their words flipped back, as on the workspace. */
 [dir='rtl'] .tour-blocks {
   scale: -1 1;
 }

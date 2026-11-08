@@ -44,7 +44,7 @@ function InstrumentMarks({ marks, plan }: { marks: InstrumentMark[]; plan: Writt
 }
 
 // A percussion line names its sound above the note, where the sound changes, as orchestral
-// percussion parts do (11 §6.4).
+// percussion parts do.
 function LineSoundNames({ plan }: { plan: WrittenStaffPlan }) {
   const top = stepY(plan.range, Math.max(...staffLines(plan.clef)));
   let shown = '';

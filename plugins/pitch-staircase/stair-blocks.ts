@@ -25,7 +25,7 @@ function stairBlock(stair: Stair, key: MusicKeyService): NewBlock {
   return { name: 'music.hertz', slots: { hz: Math.round(stair.hz * HUNDREDTHS) / HUNDREDTHS } };
 }
 
-/** Writes the "stair" action, holding a pitch or hertz block for each stair, highest first, in one edit step (05 §4.3). */
+/** Writes the "stair" action, holding a pitch or hertz block for each stair, highest first, in one edit step. */
 export function saveStairs(api: PluginApi, stairs: readonly Stair[]): void {
   const tools = api.services.get<ToolsService>('tools');
   const key = api.services.get<MusicKeyService>('music.key');

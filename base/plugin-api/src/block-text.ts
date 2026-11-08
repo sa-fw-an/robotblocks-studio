@@ -1,4 +1,4 @@
-/** One block's words in a plugin's text file, under its short name. The label holds only words: slots sit down the right edge (04 §10). */
+/** One block's words in a plugin's text file, under its short name. The label holds only words: slots sit down the right edge. */
 export type BlockText = {
   label: string;
   help: string;

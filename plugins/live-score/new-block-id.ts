@@ -1,6 +1,6 @@
 import type { BlockId, Project } from '@rbs/plugin-api';
 
-// A new block's id only needs to be new in this project (05 §3.1).
+// A new block's id only needs to be new in this project.
 const ID_START = 'score';
 
 /** An id no block of the project has, and none of the ids already `taken` for this edit. */

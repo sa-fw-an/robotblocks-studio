@@ -39,7 +39,7 @@ type MyProjectsParts = {
   announcer: Pick<Announcer, 'announce'>;
 };
 
-/** The stored projects, and the ids of those that have a backup from before an upgrade (05 §8.1). */
+/** The stored projects, and the ids of those that have a backup from before an upgrade. */
 export type ListedProjects = { projects: ProjectSummary[]; backupIds: ReadonlySet<string> };
 
 /** The My Projects list, and a way to run an action that refreshes it and shows file problems. */
@@ -61,7 +61,7 @@ export function useMyProjects({ storage, findText, announcer }: MyProjectsParts)
     try {
       await action();
     } catch (error) {
-      // The problem is said once through the one announcer, not by a live region of its own (09 §13.1).
+      // The problem is said once through the one announcer, not by a live region of its own.
       const problem = fileProblemText(error, findText);
       setProblemText(problem);
       announcer.announce(problem, 'assertive');

@@ -88,7 +88,7 @@ function NumberKeys({ typed }: { typed: TypedValue }) {
   );
 }
 
-/** The picker for a `number` slot: quick picks, a text box and big number keys (04 §5.2). */
+/** The picker for a `number` slot: quick picks, a text box and big number keys. */
 export function NumberPad(props: PickerProps) {
   const typed = useTypedValue(props, valueToText(props.value), readNumber);
   return (

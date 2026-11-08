@@ -8,7 +8,7 @@ export type Metronome = { bpm: number; beatValue: string | number };
 const TEMPO_BLOCKS = ['music.set-tempo', 'music.master-tempo'];
 const DEFAULT_BEAT_VALUE = '1/4';
 
-/** One metronome for each tempo block inside the tool block, at its tempo and beat value (04 §11.4). */
+/** One metronome for each tempo block inside the tool block, at its tempo and beat value. */
 export function readSetupMetronomes(api: PluginApi, toolBlock: BlockId | undefined): Metronome[] {
   const tools = api.services.get<ToolsService>('tools');
   const metronomes = tools
@@ -25,7 +25,7 @@ export function readSetupMetronomes(api: PluginApi, toolBlock: BlockId | undefin
     : [{ bpm: DEFAULT_TEMPO, beatValue: DEFAULT_BEAT_VALUE }];
 }
 
-/** Writes a `set-tempo` block for each metronome, in one edit step, so one undo takes it back (05 §4.3). */
+/** Writes a `set-tempo` block for each metronome, in one edit step, so one undo takes it back. */
 export function makeTempoBlocks(api: PluginApi, metronomes: readonly Metronome[]): void {
   const tools = api.services.get<ToolsService>('tools');
   const blocks = metronomes.map(({ bpm, beatValue }) => ({

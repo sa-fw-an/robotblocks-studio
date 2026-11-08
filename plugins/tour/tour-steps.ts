@@ -1,4 +1,4 @@
-/** One stop of the tour: the window part it points at, by tour target name, and its words' key (09 §11.3). */
+/** One stop of the tour: the window part it points at, by tour target name, and its words' key. */
 export type TourStep = { target: string; text: string };
 
 /** The tour's stops, in order: the palettes, the workspace, Play, the stage and Settings. */
@@ -21,12 +21,12 @@ export function readViewport(): Viewport {
   return { width: window.innerWidth, height: window.innerHeight };
 }
 
-/** The window part a tour target name points at, if it is on the page. Names, never page structure (09 §11.3). */
+/** The window part a tour target name points at, if it is on the page. Names, never page structure. */
 export function findTarget(name: string): HTMLElement | null {
   return document.querySelector<HTMLElement>(`[data-rbs-target="${name}"]`);
 }
 
-// A target counts only when someone can see it: present, not hidden, drawn, and on screen (09 §11.3).
+// A target counts only when someone can see it: present, not hidden, drawn, and on screen.
 function isTargetShown(target: HTMLElement | null, viewport: Viewport): boolean {
   if (target === null || target.closest('[hidden]') !== null) return false;
   if (target.getClientRects().length === 0) return false;

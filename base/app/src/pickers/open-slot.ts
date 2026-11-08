@@ -18,7 +18,7 @@ export type OpenSlot = {
   quickPicks: readonly PlainValue[];
 };
 
-/** The kind a name or file slot holds, from its options (04 §5.4). */
+/** The kind a name or file slot holds, from its options. */
 export function kindOf(slot: SlotDefinition): string | undefined {
   if (slot.options === undefined || !('kind' in slot.options)) return undefined;
   return slot.options.kind;
@@ -33,7 +33,7 @@ function namesInBlock(block: ProjectBlock, registry: Registry, kind: string): st
   });
 }
 
-// Every name of this kind the project's blocks hold, like each variable name (04 §5.4).
+// Every name of this kind the project's blocks hold, like each variable name.
 function namesOfKind(project: Project, registry: Registry, kind: string): string[] {
   const names = Object.values(project.blocks).flatMap((block) =>
     namesInBlock(block, registry, kind),
@@ -41,7 +41,7 @@ function namesOfKind(project: Project, registry: Registry, kind: string): string
   return [...new Set(names)].sort((first, second) => first.localeCompare(second));
 }
 
-// A file slot's kind is the first part of a media type, like `image` for `image/png` (04 §5.2).
+// A file slot's kind is the first part of a media type, like `image` for `image/png`.
 function filesOfKind(assets: readonly ProjectAsset[], kind: string | undefined): FileChoice[] {
   const typeStart = kind === undefined ? '' : `${kind}/`;
   return assets
@@ -58,7 +58,7 @@ function quickPicksFor(project: Project, registry: Registry, slot: SlotDefinitio
   return [...new Set([...names, ...ownPicks])];
 }
 
-// A slot holding a Value block has no picker (08 §11.3), and a slot that grows holds a list.
+// A slot holding a Value block has no picker, and a slot that grows holds a list.
 function isPickable(value: ProjectSlotValue): boolean {
   if (Array.isArray(value)) return false;
   return typeof value !== 'object' || value === null || !('block' in value);
@@ -74,7 +74,7 @@ export function findOpenSlot(
   if (block === undefined) return undefined;
   const definition = registry.blocks.get(block.name)?.slots?.[place.slot];
   if (definition === undefined) return undefined;
-  // An empty slot is saved as null and opens its picker with nothing picked (04 §5.1).
+  // An empty slot is saved as null and opens its picker with nothing picked.
   const saved = block.slots?.[place.slot];
   const value = saved === undefined ? definition.default : saved;
   if (!isPickable(value)) return undefined;

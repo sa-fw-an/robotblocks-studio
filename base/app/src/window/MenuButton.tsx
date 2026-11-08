@@ -18,7 +18,7 @@ type MenuButtonProps = {
   items: MenuItem[];
 };
 
-/** A toolbar icon button, like Help or More, and the menu it opens and closes (09 §7). */
+/** A toolbar icon button, like Help or More, and the menu it opens and closes. */
 export function MenuButton({ icon, label, items }: MenuButtonProps): ReactNode {
   const [button, setButton] = useState<HTMLButtonElement | null>(null);
   const [menuAt, setMenuAt] = useState<Position>();

@@ -7,7 +7,7 @@ export default defineBlock({
   palette: 'action',
   shape: 'command',
   slots: ACTION_CALL_SLOTS,
-  // The call ends at `stop` or `return` inside the action, so their signals stop here (06 §6.3).
+  // The call ends at `stop` or `return` inside the action, so their signals stop here.
   *run(ctx, { name, inputs }) {
     // A `do` given no inputs passes on the inputs of the action call it sits in.
     const callerInputs = ctx.memory(memory).calls.at(-1) ?? [];

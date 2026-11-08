@@ -37,7 +37,7 @@ export default definePlugin({
     });
   },
   run: {
-    // Each timbre's instrument is ready before run time 0, like any instrument the project names (07 §10.1).
+    // Each timbre's instrument is ready before run time 0, like any instrument the project names.
     async prepare(api) {
       const instruments = registerDesigns(api);
       await api.services.get<SoundService>('sound').load(instruments);

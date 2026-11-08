@@ -57,7 +57,7 @@ const CLEF_HEIGHT = LAST_LINE_Y + CLEF_MARGIN + POSE_BAND;
 // Each line's name sits level with its line, at the right of the name column, just before the staff.
 const NAME_RIGHT_GAP = 6;
 // The floor plan sits at the left of the name cell, centred on the middle line. The lines carry
-// into the name cell only after it, so it never covers a line or a line's name (11 §6.4).
+// into the name cell only after it, so it never covers a line or a line's name.
 const FLOOR_PLAN_SIZE = 44;
 const FLOOR_PLAN_LEFT = 6;
 const FLOOR_PLAN_GAP = 8;
@@ -93,7 +93,7 @@ function ClefLineNames({ words }: { words: (key: string) => string }) {
   );
 }
 
-/** The floor plan: the turtle's whole path so far in a small box, as a dance score shows each dancer's (11 §6.4). */
+/** The floor plan: the turtle's whole path so far in a small box, as a dance score shows each dancer's. */
 function FloorPlan({ moves }: { moves: readonly TurtleMoved[] }) {
   return (
     <div
@@ -124,7 +124,7 @@ function Arrow({ x, y, line }: { x: number; y: number; line: number }) {
 }
 
 // Forward and back go straight up; a turn bends sideways at the top, an arc curves there. The
-// arrows show the turtle's own left and right, so they never mirror in right to left (11 §6.4).
+// arrows show the turtle's own left and right, so they never mirror in right to left.
 function stemPath(move: TurtleMoved, armX: number): string {
   const tipY = String(-STEM_LENGTH);
   if (move.kind === 'arc') return `M 0 0 Q 0 ${tipY} ${String(armX)} ${tipY}`;

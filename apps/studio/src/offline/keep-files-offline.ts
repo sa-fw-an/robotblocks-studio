@@ -8,7 +8,7 @@ function isSaveDataOn(): boolean {
   );
 }
 
-/** After the first load, asks the service worker to keep the plugin files this page loaded, for offline use (10 §5.2). */
+/** After the first load, asks the service worker to keep the plugin files this page loaded, for offline use. */
 export async function keepLoadedFilesOffline(): Promise<void> {
   if (!('serviceWorker' in navigator) || isSaveDataOn()) return;
   const registration = await navigator.serviceWorker.ready;

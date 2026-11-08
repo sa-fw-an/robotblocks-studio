@@ -11,8 +11,8 @@ function keepInside(start: number, length: number, room: number): number {
   return Math.max(GAP_PX, Math.min(start, largestStart));
 }
 
-// Opens below the slot, or above it when there is no room below, and never off screen (08 §11.1).
-// Right to left, it lines up with the slot's right edge instead of its left (09 §9.5).
+// Opens below the slot, or above it when there is no room below, and never off screen.
+// Right to left, it lines up with the slot's right edge instead of its left.
 export function placePicker(
   slot: ScreenBox | undefined,
   picker: Size,

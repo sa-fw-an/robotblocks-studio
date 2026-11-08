@@ -3,13 +3,13 @@ import type { PlainValue, Project, ProjectSlotValue, SlotTypeName } from '@rbs/p
 import { pluggedBlockId } from './links';
 import type { ProgramSetup } from './program-setup';
 
-// A plugged block's value is only known when it runs, and an empty slot holds none, so both are left out (07 §10.2).
+// A plugged block's value is only known when it runs, and an empty slot holds none, so both are left out.
 function typedValuesIn(saved: ProjectSlotValue): PlainValue[] {
   const items = isList(saved) ? saved : [saved];
   return items.filter((item) => item !== null && pluggedBlockId(item) === undefined);
 }
 
-/** Every value typed into a slot of this type, each once, like every picture a project names (07 §10.1). */
+/** Every value typed into a slot of this type, each once, like every picture a project names. */
 export function findSlotValues(
   project: Project,
   setup: ProgramSetup,

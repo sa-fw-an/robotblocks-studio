@@ -5,7 +5,7 @@ import { pluginOfName } from '../full-name';
 /** A plugin's piece with its full name, like `sea.depth`, and the plugin that added it. */
 export type PlacedPiece = { fullName: string; plugin: string; piece: PieceDefinition };
 
-/** The pieces in one space: by `order`, then plugin load order, then full name (09 §3.2). */
+/** The pieces in one space: by `order`, then plugin load order, then full name. */
 export function listPieces(registry: Pick<Registry, 'pieces'>, space: PieceSpace): PlacedPiece[] {
   const loadOrder: string[] = [];
   const placed: PlacedPiece[] = [];

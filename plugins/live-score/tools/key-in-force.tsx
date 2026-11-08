@@ -43,7 +43,7 @@ function placeInForce(places: readonly KeyPlace[], edge: number): number {
 
 type KeyInForceProps = { places: KeyPlace[]; clef: Clef; range: StaffRange; x: number };
 
-/** The key in force at the view's left edge, after the clef in a staff's name cell: sheet music writes the key again at the start of every line, so a reader always knows the sharps and flats (11 §6.4). */
+/** The key in force at the view's left edge, after the clef in a staff's name cell: sheet music writes the key again at the start of every line, so a reader always knows the sharps and flats. */
 export function KeyInForce({ places, clef, range, x }: KeyInForceProps) {
   const edge = useContext(ScrollEdgeContext);
   const index = useSyncExternalStore(edge.subscribe, () => placeInForce(places, edge.read()));

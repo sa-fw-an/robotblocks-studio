@@ -1,9 +1,9 @@
 import light from './light.json' with { type: 'json' };
 
-/** One block colour name's colours in a theme (04 §9.1). */
+/** One block colour name's colours in a theme. */
 export type BlockColors = { fill: string; stroke: string; highlight: string };
 
-/** The window colour names every theme sets, like `ui.bg` (09 §8). */
+/** The window colour names every theme sets, like `ui.bg`. */
 export type UiColorName =
   | 'bg'
   | 'panel'
@@ -20,34 +20,34 @@ export type UiColorName =
   // The soft shadow under menus, pickers and dialogs.
   | 'shadow';
 
-/** A theme: the window colours, the colour of words on blocks, and the colours of each block colour name it lists (09 §8). */
+/** A theme: the window colours, the colour of words on blocks, and the colours of each block colour name it lists. */
 export type Theme = {
   ui: Record<UiColorName, string>;
   blockText: string;
-  // How much contrast words need in this theme: 4.5 in Light and Dark, 7 in High contrast (09 §8).
+  // How much contrast words need in this theme: 4.5 in Light and Dark, 7 in High contrast.
   minimumContrast: number;
   // How bright the stage shows, 1 for as drawn. Dark dims it, so a white drawing doesn't glare; the drawing's own
-  // colours, and every export, stay as the project made them (09 §8).
+  // colours, and every export, stay as the project made them.
   stageBrightness: number;
   // By colour name, like `logic.flow`: bright colours, the Classic block style. A name it doesn't list uses
-  // the fallback rule (09 §8).
+  // the fallback rule.
   blocks: Record<string, BlockColors>;
   // The Soft block style: the same hues, calmer. A theme without it, like High contrast, shows Classic for both.
   softBlocks?: Record<string, BlockColors>;
 };
 
-/** How blocks are coloured: Soft, calm colours, or Classic, bright ones (09 §8). */
+/** How blocks are coloured: Soft, calm colours, or Classic, bright ones. */
 export type BlockStyle = 'soft' | 'classic';
 
-/** The default theme (09 §8). */
+/** The default theme. */
 export const lightTheme: Theme = light;
 
-/** The CSS variable a theme sets for a window colour, like `--ui-bg`. Views use only these (08 §4.1). */
+/** The CSS variable a theme sets for a window colour, like `--ui-bg`. Views use only these. */
 export function uiColorVariable(name: UiColorName): string {
   return `--ui-${name}`;
 }
 
-/** The CSS variables a theme sets for a block colour name, like `--block-logic-flow-fill` (08 §4.1). */
+/** The CSS variables a theme sets for a block colour name, like `--block-logic-flow-fill`. */
 export function blockColorVariables(colorName: string): BlockColors {
   const start = `--block-${colorName.replaceAll('.', '-')}`;
   return { fill: `${start}-fill`, stroke: `${start}-stroke`, highlight: `${start}-highlight` };
@@ -56,5 +56,5 @@ export function blockColorVariables(colorName: string): BlockColors {
 /** The CSS variable a theme sets for the colour of words on blocks. */
 export const BLOCK_TEXT_VARIABLE = '--block-text';
 
-/** The CSS variable a theme sets for how bright the stage shows (09 §8). */
+/** The CSS variable a theme sets for how bright the stage shows. */
 export const STAGE_BRIGHTNESS_VARIABLE = '--stage-brightness';

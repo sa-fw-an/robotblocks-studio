@@ -8,25 +8,25 @@ import type { BlockBox, StackLayout } from './layout-types';
 
 type GhostProps = { chunk: StackLayout; grab: Position; zoom: number };
 
-// Below and right of the pointer, no more than one screen can show, so a tall stack stays a few pictures (08 §15).
+// Below and right of the pointer, no more than one screen can show, so a tall stack stays a few pictures.
 function canShow(box: BlockBox, { grab, zoom }: GhostProps): boolean {
   return box.y < grab.y + window.innerHeight / zoom && box.x < grab.x + window.innerWidth / zoom;
 }
 
-// The pictures are drawn once for the whole drag; following the pointer only changes the transform (08 §15).
+// The pictures are drawn once for the whole drag; following the pointer only changes the transform.
 const GhostBlocks = memo(function GhostBlocks(props: GhostProps) {
   return props.chunk.boxes
     .filter((box) => canShow(box, props))
     .map((box) => <BlockPicture key={box.id} box={box} />);
 });
 
-/** The dragged blocks, following the pointer anywhere on the page. It moves by a CSS transform only (08 §15). */
+/** The dragged blocks, following the pointer anywhere on the page. It moves by a CSS transform only. */
 export function DragGhost(props: { editor: BlockEditor }) {
   const { editor } = props;
   const drag = useStore(editor.workspace, (state) => state.drag);
   const zoom = useStore(editor.workspace, (state) => state.camera.zoom);
   if (drag === undefined) return null;
-  // Mirrored, the ghost hangs to the left of its top-right corner, like the workspace's blocks (08 §4.3).
+  // Mirrored, the ghost hangs to the left of its top-right corner, like the workspace's blocks.
   const isMirrored = isRightToLeft(editor.elements.workspace);
   const across = isMirrored ? -zoom : zoom;
   const corner = drag.pointer.x - drag.grab.x * across;

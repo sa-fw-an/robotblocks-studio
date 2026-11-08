@@ -66,11 +66,11 @@ function SheetTop({ closeLabel, onClose }: { closeLabel: string; onClose: () => 
   );
 }
 
-// The backdrop takes the closing tap, so it never lands on a block (08 §11.2).
+// The backdrop takes the closing tap, so it never lands on a block.
 export function PickerPanel(props: PickerPanelProps) {
   const { label, closeLabel, slotBox, onTapAway, onEscape, children } = props;
   const { panelRef, spot } = usePanelSpot(slotBox);
-  // On a phone the picker opens as a bottom sheet instead (08 §13.2).
+  // On a phone the picker opens as a bottom sheet instead.
   const isSheet = useLayoutSize() === 'phone';
   useContractOnClose(panelRef);
   useFocusReturn();
@@ -86,7 +86,7 @@ export function PickerPanel(props: PickerPanelProps) {
         style={isSheet ? undefined : spot}
         onKeyDown={(event) => {
           if (event.key !== 'Escape') return;
-          // Escape here closes the picker only; it must not also stop the program (09 §7.1).
+          // Escape here closes the picker only; it must not also stop the program.
           event.stopPropagation();
           onEscape();
         }}

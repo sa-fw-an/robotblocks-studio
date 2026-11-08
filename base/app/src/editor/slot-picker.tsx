@@ -5,7 +5,7 @@ import { PickerHost } from '../pickers/picker-host';
 import type { ScreenBox } from '../pickers/picker-place';
 import type { BlockEditor } from './block-editor';
 
-// The slot's value box as drawn now, so the picker opens next to it (08 §11.1).
+// The slot's value box as drawn now, so the picker opens next to it.
 // A hidden optional slot being added has no box yet, so its picker opens next to the block.
 function findSlotBox(editor: BlockEditor, place: SlotPlace): ScreenBox | undefined {
   const block = editor.elements.workspace?.querySelector(`[data-block="${place.block}"]`);
@@ -15,7 +15,7 @@ function findSlotBox(editor: BlockEditor, place: SlotPlace): ScreenBox | undefin
   return { left, top, width, height };
 }
 
-// One picked value is one "change value" edit step (08 §11.1).
+// One picked value is one "change value" edit step.
 function commitSlot(
   editor: BlockEditor,
   place: SlotPlace,
@@ -30,7 +30,7 @@ function commitSlot(
   });
 }
 
-/** The picker for the open slot, from the slot type's picker, next to the slot (08 §11). */
+/** The picker for the open slot, from the slot type's picker, next to the slot. */
 export function SlotPicker(props: { editor: BlockEditor }) {
   const { editor } = props;
   const { announcer } = useAccess().state;

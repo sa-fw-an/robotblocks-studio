@@ -1,4 +1,4 @@
-/* The welcome tour's window. Colours come only from the theme's CSS variables (09 §8). */
+/* The welcome tour's window. Colours come only from the theme's CSS variables. */
 
 .tour-slides {
   position: fixed;
@@ -167,7 +167,7 @@
   accent-color: var(--ui-accent);
 }
 
-/* On a phone the window is a full sheet (09 §4). */
+/* On a phone the window is a full sheet. */
 @media (max-width: 599px), (max-height: 499px) {
   .tour-slides {
     width: auto;

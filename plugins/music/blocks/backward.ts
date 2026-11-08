@@ -5,7 +5,7 @@ export default defineBlock({
   palette: 'rhythm',
   shape: 'holder',
   mouths: ['do'],
-  // Runs the blocks inside from the bottom up, in retrograde (06 §7.3).
+  // Runs the blocks inside from the bottom up, in retrograde.
   *run(ctx) {
     return yield* ctx.runMouth('do', { reverse: true });
   },

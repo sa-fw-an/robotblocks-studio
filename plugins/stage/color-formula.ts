@@ -122,7 +122,7 @@ function toChannel(part: number): number {
   return Math.round(clamp(part, 0, 1) * SCREEN_CHANNEL_MAX);
 }
 
-// Hue wraps around; shade and grey are clamped (11 §9).
+// Hue wraps around; shade and grey are clamped.
 /** The screen colour, each channel 0 to 255, for a colour's hue, shade and grey. */
 export function colorToRgb({ hue, shade, grey }: StageColor): RgbBytes {
   const wrappedHue = ((hue % COLOR_RANGE) + COLOR_RANGE) % COLOR_RANGE;

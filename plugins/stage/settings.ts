@@ -2,7 +2,7 @@ import type { PluginApi, SettingDefinition } from '@rbs/plugin-api';
 import { findNamedColor, NAMED_COLORS } from './named-colors';
 import type { StageColor } from './services';
 
-/** When on, Play keeps the old drawing instead of clearing it (11 §5.2). */
+/** When on, Play keeps the old drawing instead of clearing it. */
 export const keepDrawingSetting = {
   name: 'keepDrawing',
   label: 'stage.settings.keepDrawing.label',

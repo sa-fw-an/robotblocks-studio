@@ -22,7 +22,7 @@ export type BlockRegistry = Pick<Registry, 'blocks' | 'slotTypes'>;
 
 type SlotSpot = Extract<Spot, { kind: 'slot' }>;
 
-/** Blocks being moved: a block with every block under it (or just that block), or new blocks from a palette (08 §6.1).
+/** Blocks being moved: a block with every block under it (or just that block), or new blocks from a palette.
  * New blocks pulled out of a slot remember it in `from`: the slot is left empty when they are added. */
 export type MovingBlocks =
   | { kind: 'existing'; block: BlockId; justThis: boolean }
@@ -40,7 +40,7 @@ export function formOf(
   return readBlockForm((name) => registry.blocks.get(name), block, isInSlot);
 }
 
-/** The project as it would be copied for "just this block": the block without the blocks below it (08 §8). */
+/** The project as it would be copied for "just this block": the block without the blocks below it. */
 export function withoutBlocksBelow(project: Project, block: BlockId): Project {
   const found = project.blocks[block];
   if (found?.next === undefined) return project;
@@ -49,7 +49,7 @@ export function withoutBlocksBelow(project: Project, block: BlockId): Project {
   return { ...project, blocks: { ...project.blocks, [block]: alone } };
 }
 
-/** The ids of every block that moves. They are never spots for themselves (08 §16). */
+/** The ids of every block that moves. They are never spots for themselves. */
 export function listMovingIds(project: Project, moving: MovingBlocks): Set<BlockId> {
   if (moving.kind === 'new') return new Set(Object.keys(moving.blocks));
   const ids = new Set<BlockId>();
@@ -69,12 +69,12 @@ export function movingLast(blocks: Record<BlockId, ProjectBlock>, moving: Moving
   return listChain(blocks, top).at(-1) ?? top;
 }
 
-/** Leaves a slot empty, saved as null, as a change in the step. Undo puts its value back (04 §5.1). */
+/** Leaves a slot empty, saved as null, as a change in the step. Undo puts its value back. */
 export function emptySlot(builder: StepBuilder, place: SlotSpot): void {
   setSlot(builder, place, null);
 }
 
-// `below` is the block under a block that moves on its own: it takes that block's place (08 §6.1).
+// `below` is the block under a block that moves on its own: it takes that block's place.
 function detach(builder: StepBuilder, id: BlockId, below: BlockId | undefined): void {
   const place = findPlaces(builder.project).get(id);
   if (place?.kind === 'next') setLink(builder, place.block, { kind: 'next' }, below);
@@ -99,7 +99,7 @@ export function liftBlocks(builder: StepBuilder, moving: MovingBlocks): void {
   detach(builder, moving.block, below);
 }
 
-/** The project with the moving blocks lifted out, as it shows while they are dragged (08 §6.3). */
+/** The project with the moving blocks lifted out, as it shows while they are dragged. */
 export function projectWithoutMoving(project: Project, moving: MovingBlocks): Project {
   if (moving.kind === 'new' && moving.from === undefined) return project;
   const builder = startStep(project);

@@ -28,7 +28,7 @@ function playChoice(sound: SoundService, instrument: string, octave: number): vo
   sound.playNow({ ...preview, hz: MIDDLE_C_HZ * 2 ** (octave - MIDDLE_OCTAVE) });
 }
 
-/** Lets you play any instrument or drum, at C in octave 2, 4 or 6, to hear that each one sounds (12 §5). */
+/** Lets you play any instrument or drum, at C in octave 2, 4 or 6, to hear that each one sounds. */
 export function addTryASound(root: HTMLElement, base: Base): void {
   const sound = base.kernel.apiFor('sound').services.get<SoundService>('sound');
   const controls = addElement(root, 'p');

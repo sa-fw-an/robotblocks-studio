@@ -7,7 +7,7 @@ import { chooseProjectAction, openApp, openFile, pickPreset, turnOnPlugins } fro
 const EXPORT_TONES = readFileSync(new URL('../tests/projects/export-tones.json', import.meta.url));
 
 // Export tones plays A4 on a sine for 0.5 s, then rests 1 s, three times at 120 a minute:
-// 4.5 s, plus the WAV's 1.5 s tail (07 §13.2). These are the run times live play books.
+// 4.5 s, plus the WAV's 1.5 s tail. These are the run times live play books.
 const NOTE_STARTS = [0, 1.5, 3];
 const NOTE_SECONDS = 0.5;
 const WAV_SECONDS = 6;

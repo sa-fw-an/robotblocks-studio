@@ -17,18 +17,18 @@ import type { Highlight } from './visual-queue';
 export type EnginePlugin = {
   name: string;
   contents: PluginContents;
-  // From its plugin.ts: a service from these may be off (03 §6).
+  // From its plugin.ts: a service from these may be off.
   optionalNeeds?: readonly string[];
 };
 
 // What the engine needs from the layers around it. The Kernel and Program fill this in at the join.
 export type RunParts = {
-  // In load order (03 §8).
+  // In load order.
   plugins: readonly EnginePlugin[];
-  // The live project: the engine reads it fresh, so edits take effect while running (06 §14).
+  // The live project: the engine reads it fresh, so edits take effect while running.
   readProject(): Project;
   apiFor(plugin: string): PluginApi;
-  // Only a headless render has this: a throwaway copy, so its edit steps never reach the real project (06 §15).
+  // Only a headless render has this: a throwaway copy, so its edit steps never reach the real project.
   program?: ProgramApi;
 };
 
@@ -40,7 +40,7 @@ export type EngineState = RunParts & {
   sendMessage(message: RunMessage): void;
   // Called by a breakpoint block. A headless run never pauses.
   pauseRun(): void;
-  // A headless run has no screen, so it books nothing (07 §5).
+  // A headless run has no screen, so it books nothing.
   bookHighlight(runTime: number, highlight: Highlight): void;
   blocks: Map<string, FoundBlock>;
   outsideTriggers: Set<string>;
@@ -50,15 +50,15 @@ export type EngineState = RunParts & {
   nextThreadId: number;
   nextTurn: number;
   random: () => number;
-  // How many more blocks may run: Infinity normally, 0 while paused, 1 for a step (06 §11).
+  // How many more blocks may run: Infinity normally, 0 while paused, 1 for a step.
   blocksAllowed: number;
   // The run time of the thread that ran last.
   currentTime: number;
   latestTime: number;
   failureCounts: Map<string, number>;
-  // How many edit steps running blocks made in this run, against the limit (05 §4.4).
+  // How many edit steps running blocks made in this run, against the limit.
   runEdits: number;
-  // What plugins recorded instead of playing or drawing. Only a headless render records (07 §13.2).
+  // What plugins recorded instead of playing or drawing. Only a headless render records.
   bookings: Booking[];
 };
 
@@ -105,7 +105,7 @@ export function createEngineState(parts: StateParts): EngineState {
     blocks: listBlocks(parts.plugins),
     outsideTriggers: listOutsideTriggers(parts.plugins),
     memories,
-    // Shared memory is first made when the plugins start, so a clicked stack always has it (06 §3).
+    // Shared memory is first made when the plugins start, so a clicked stack always has it.
     sharedMemory: makeSharedMemory(memories),
     threads: new Map(),
     nextThreadId: 1,
@@ -120,7 +120,7 @@ export function createEngineState(parts: StateParts): EngineState {
   };
 }
 
-// A message about a thread carries that thread's run time (03 §7).
+// A message about a thread carries that thread's run time.
 export function sendRunMessage(
   state: EngineState,
   name: string,

@@ -2,7 +2,7 @@ import { NOTES_PER_OCTAVE } from './pitch-names';
 import { SEMITONES_PER_OCTAVE } from './scales';
 
 // Interval names by semitones, then by letter steps.
-// Fixed English words, the same in every language, so a program that compares them acts the same everywhere (04 §18).
+// Fixed English words, the same in every language, so a program that compares them acts the same everywhere.
 const NAMES_BY_SEMITONES: Record<number, Record<number, string>> = {
   0: { 0: 'Perfect unison', 1: 'Diminished second' },
   1: { 1: 'Minor second', 0: 'Augmented unison' },

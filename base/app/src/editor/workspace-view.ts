@@ -6,21 +6,21 @@ import type { MovingBlocks } from './moving-blocks';
 import type { SpotGrid } from './spot-grid';
 import type { SpotTarget } from './spot-targets';
 
-// Zoom goes from 25% to 300% (08 §7).
+// Zoom goes from 25% to 300%.
 const MIN_ZOOM = 0.25;
 const MAX_ZOOM = 3;
-// The block size setting raises the 100% size by these (08 §13.2, 09 §8.1).
+// The block size setting raises the 100% size by these.
 const BLOCK_SCALES: Record<string, number> = { normal: 1, large: 1.25, 'extra-large': 1.5 };
 
-/** Pan and zoom. A world point shows on screen at `world * zoom + (x, y)`, inside the workspace (08 §7). */
+/** Pan and zoom. A world point shows on screen at `world * zoom + (x, y)`, inside the workspace. */
 export type Camera = { x: number; y: number; zoom: number };
 
-/** A drag in progress. It lives only in the view: the project changes on the drop, as one edit step (08 §3). */
+/** A drag in progress. It lives only in the view: the project changes on the drop, as one edit step. */
 export type DragState = {
   moving: MovingBlocks;
   // The moving blocks laid out on their own, at 0, 0.
   chunk: StackLayout;
-  // The project with the moving blocks lifted out, as the workspace shows it away from any spot (08 §6.3).
+  // The project with the moving blocks lifted out, as the workspace shows it away from any spot.
   lifted: Project;
   // From the moving blocks' top-left corner to the pointer, in world px.
   grab: Position;
@@ -33,18 +33,18 @@ export type DragState = {
   group: GroupDrag | undefined;
 };
 
-/** Several selected blocks moving together: their tops, and the pressed block's world position (08 §8). */
+/** Several selected blocks moving together: their tops, and the pressed block's world position. */
 export type GroupDrag = { tops: BlockId[]; from: Position };
 
-/** The selection box being drawn, between two points on the page (08 §8). */
+/** The selection box being drawn, between two points on the page. */
 export type SelectionBox = { from: Position; to: Position };
 
-/** The open block menu, or the workspace menu, at a point on the page (08 §7, §10). */
+/** The open block menu, or the workspace menu, at a point on the page. */
 type MenuState =
   | { kind: 'block'; block: BlockId; at: Position }
   | { kind: 'workspace'; at: Position; world: Position };
 
-/** The workspace's own view state: memory only, never in the project, never undone (08 §3). */
+/** The workspace's own view state: memory only, never in the project, never undone. */
 type WorkspaceView = {
   camera: Camera;
   // The zoom that counts as 100%: 1, or more when the block size setting is large.
@@ -55,11 +55,11 @@ type WorkspaceView = {
   // A block whose "belongs inside" badge was tapped, so its message shows.
   warningBlock: BlockId | undefined;
   isTrashOpen: boolean;
-  // The block whose stack the "Save to My Blocks" form is naming (08 §9).
+  // The block whose stack the "Save to My Blocks" form is naming.
   savingBlock: BlockId | undefined;
-  // The last copy as fragment text, for when the browser blocks the system clipboard (08 §8).
+  // The last copy as fragment text, for when the browser blocks the system clipboard.
   clipboard: string | undefined;
-  // Select mode, from the Select button: a tap selects and a drag on empty space draws a box (08 §8).
+  // Select mode, from the Select button: a tap selects and a drag on empty space draws a box.
   isSelecting: boolean;
   selectionBox: SelectionBox | undefined;
 };
@@ -87,7 +87,7 @@ export function limitZoom(zoom: number): number {
   return Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom));
 }
 
-/** Zooms so the world point under `around` (workspace px) stays where it is (08 §7). */
+/** Zooms so the world point under `around` (workspace px) stays where it is. */
 export function zoomAround(camera: Camera, around: Position, zoom: number): Camera {
   const newZoom = limitZoom(zoom);
   const worldX = (around.x - camera.x) / camera.zoom;

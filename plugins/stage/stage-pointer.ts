@@ -20,7 +20,7 @@ export type StagePointer = {
   readPixel: ((at: StagePoint) => Pixel) | undefined;
 };
 
-// The view reaches its pointer through the plugin's `api`, like the stage itself (09 §3.1).
+// The view reaches its pointer through the plugin's `api`, like the stage itself.
 const pointers = new WeakMap<PluginApi, StagePointer>();
 
 export function findPointer(api: PluginApi): StagePointer {
@@ -36,7 +36,7 @@ function colorAt(pointer: StagePointer, at: StagePoint, background: () => StageC
   return colorFromRgb(pixel.red, pixel.green, pixel.blue);
 }
 
-/** Gives the `stage.pointer` service (11 §6.3). Call it in `start`, after `startStage`. */
+/** Gives the `stage.pointer` service. Call it in `start`, after `startStage`. */
 export function startPointer(api: PluginApi, findBackground: () => StageColor): void {
   const pointer: StagePointer = {
     at: undefined,

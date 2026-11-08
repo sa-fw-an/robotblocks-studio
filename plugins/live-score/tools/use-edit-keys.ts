@@ -8,7 +8,7 @@ type KeyEdit = (note: Element, key: string) => boolean;
 /** Hears a note picked, or null when the pick is dropped. */
 type PickHeard = (note: Element | null) => void;
 
-// While a note is picked, Up and Down change it and never move to another staff (11 §6.4).
+// While a note is picked, Up and Down change it and never move to another staff.
 const PICKED_KEYS = ['ArrowUp', 'ArrowDown'];
 
 /** Lets a note be picked, by Space or by `pick` (a click or a tap), so its keys and the toolbar's buttons change it. `onPick` hears each pick, and null when Escape or leaving the note drops it. Only in Edit (`isEditing`) do the keys change it; in View a pick only shows. */

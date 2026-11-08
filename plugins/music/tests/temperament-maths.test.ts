@@ -30,7 +30,7 @@ function hertzIn(name: string, pitchName: string, octave: number, base = C4): nu
   return tunedHertz({ name: pitchName, octave }, tuningIn(name, base));
 }
 
-test('the temperaments are the ones 07 §8 lists, with two meantones: 19 and 21 steps', () => {
+test('the temperaments are the ones we offer, with two meantones: 19 and 21 steps', () => {
   expect(TEMPERAMENT_NAMES).toEqual([
     'equal',
     'just',

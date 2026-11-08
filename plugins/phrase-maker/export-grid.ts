@@ -6,7 +6,7 @@ const MARK = '●';
 const TABLE_STYLE = 'border-collapse:collapse;font-family:sans-serif';
 const CELL_STYLE = 'border:1px solid;padding:4px 8px;text-align:center';
 
-// A drum id or a typed pitch name comes from the project, so it is escaped, never run (01 §7).
+// A drum id or a typed pitch name comes from the project, so it is escaped, never run.
 function escapeHtml(text: string): string {
   return text
     .replace(/&/g, '&amp;')

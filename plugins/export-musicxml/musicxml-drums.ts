@@ -42,7 +42,7 @@ export function noteheadElement(drum: ScoreDrum): string {
   return drum.head === 'normal' ? '' : `<notehead>${drum.head}</notehead>`;
 }
 
-// A percussion line names its sound above the note, small, where the sound changes (11 §6.4).
+// A percussion line names its sound above the note, small, where the sound changes.
 /** The words above each note of a percussion line: the first sound's name, then each new one. Empty for every note of another part. */
 export function lineNameDirections(part: ScorePart): string[][] {
   let shown = '';

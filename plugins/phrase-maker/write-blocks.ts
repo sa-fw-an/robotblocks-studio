@@ -4,7 +4,7 @@ import { drawingBlockName } from './drawing-rows';
 import type { MusicKeyService, MusicPitchesService } from '../music/services';
 import type { Grid, GridColumn, GridRow } from './grid';
 
-// Ids only need to be new inside this project (05 §3.1). Numbered ids keep the golden file the same each time.
+// Ids only need to be new inside this project. Numbered ids keep the golden file the same each time.
 const ID_START = 'pm';
 // In workspace units: far enough right that the new action doesn't cover the tool block.
 const GAP_BESIDE = 360;
@@ -94,7 +94,7 @@ export function placeBeside(project: Project, toolBlock: BlockId | undefined): P
   return { x: stack.x + GAP_BESIDE, y: stack.y };
 }
 
-/** The one edit step "save as action" applies: an action holding one note per column. One step, so one undo takes it back (05 §4.3). */
+/** The one edit step "save as action" applies: an action holding one note per column. One step, so one undo takes it back. */
 export function makeSaveStep(
   project: Project,
   grid: Grid,

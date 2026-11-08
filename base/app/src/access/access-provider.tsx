@@ -13,7 +13,7 @@ import { cancelMove } from './move-mode';
 
 type AccessContextValue = {
   state: AccessState;
-  // The one block or slot with tabIndex 0: the focus, or the first block when focus is gone (08 §13.3).
+  // The one block or slot with tabIndex 0: the focus, or the first block when focus is gone.
   tabStop: Focus | undefined;
   treeElement: RefObject<HTMLElement | null>;
   // Keyboard focus only follows the editor view while the user is in the workspace, so it is never stolen.
@@ -32,7 +32,7 @@ function listenToProject(parts: AccessParts, moveStore: MoveStore): () => void {
     const { source, label } = update.change;
     if (source !== 'undo' && source !== 'redo') return;
     const words = parts.findText(source === 'undo' ? 'access.undid' : 'access.redid');
-    // Step labels are text keys, like `editor.steps.move` (05 §4.5).
+    // Step labels are text keys, like `editor.steps.move`.
     parts.announcer.announce(fillWords(words, { label: parts.findText(label) }));
   });
 }
@@ -43,7 +43,7 @@ function useProject(source: ProjectSource): Project {
   return useSyncExternalStore(subscribe, read);
 }
 
-/** Gives the workspace its keyboard and screen-reader layer. Wrap the drawn workspace in it once (08 §13.3, §14). */
+/** Gives the workspace its keyboard and screen-reader layer. Wrap the drawn workspace in it once. */
 export function AccessProvider({ parts, children }: { parts: AccessParts; children: ReactNode }) {
   const project = useProject(parts.source);
   const [moveStore] = useState(makeMoveStore);

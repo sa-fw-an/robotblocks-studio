@@ -4,7 +4,7 @@ import { fillWords } from '../window/language-files';
 import type { BlockEditor } from './block-editor';
 import { listSelectedBlocks } from './selection';
 
-/** Says how many blocks are selected each time the selection grows or shrinks, through the app's one announcer (08 §14). */
+/** Says how many blocks are selected each time the selection grows or shrinks, through the app's one announcer. */
 export function useAnnounceSelection(editor: BlockEditor): void {
   const { announcer } = useAccess().state;
   useEffect(

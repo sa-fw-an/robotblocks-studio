@@ -1,6 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 
-// A plain value block: it shows only its words (04 §4.4).
+// A plain value block: it shows only its words.
 export default defineBlock({
   name: 'text',
   palette: 'extras',

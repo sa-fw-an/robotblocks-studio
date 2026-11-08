@@ -19,7 +19,7 @@ import type { Selection } from './grid-columns';
 import { usePreview } from './use-preview';
 import { useToolBlock } from './use-tool-block';
 
-// Drums are an optional need: the drums plugin is on when its sounds are in the sound service (11 §6.1).
+// Drums are an optional need: the drums plugin is on when its sounds are in the sound service.
 function listDrums(sound: SoundService): string[] {
   const prefix = 'drums.';
   return sound
@@ -48,7 +48,7 @@ function playIfMarked(sounds: Sounds, grid: Grid, column: number, row: number): 
   playRow(sounds.voice, found, secondsOf(marked.value, sounds.tempo.projectTempo()));
 }
 
-// One click is one edit step, so one undo takes the whole phrase back (05 §4.3). The action can
+// One click is one edit step, so one undo takes the whole phrase back. The action can
 // play anywhere, so its pitches are spelled for the project's key setting.
 function saveGrid(api: PluginApi, grid: Grid, openedFrom: BlockId | undefined): void {
   const project = api.program.read();

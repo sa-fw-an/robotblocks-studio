@@ -3,7 +3,7 @@ import type { OpenProblem } from './open-report';
 import { isAsset, isBlock, isFields, isPluginEntry } from './project-shape';
 import type { Fields } from './project-shape';
 
-// An empty title is shown as "Untitled" by the App (05 §13). An empty id gets a new one when stored (05 §11.3).
+// An empty title is shown as "Untitled" by the App. An empty id gets a new one when stored.
 const TEXT_FIELDS = ['id', 'title', 'created', 'modified', 'app'];
 
 function repairTextFields(data: Fields): OpenProblem[] {
@@ -83,7 +83,7 @@ function repairStacks(data: Fields): OpenProblem[] {
   return Array.isArray(stacks) ? [...problems, ...placeStacksWithoutPosition(stacks)] : problems;
 }
 
-// Gives every top-level field a usable value, so only unreadable files are refused (D15, 05 §6).
+// Gives every top-level field a usable value, so only unreadable files are refused.
 export function repairFields(data: Fields): OpenProblem[] {
   return [
     ...repairTextFields(data),

@@ -10,7 +10,7 @@ const LETTER_STEPS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 
 /** The bars each voice's repeats were handed over as, for the tests of repeat signs. */
 export const handedBars: BarRepeat[][] = [];
 
-// A plugin's tests may not use another plugin's code, so these stand in for import-song's (03 §13):
+// A plugin's tests may not use another plugin's code, so these stand in for import-song's:
 // a pitch is named by its letter, signs and octave, a drum by its staff place, and bars play once each.
 const TOOLS: ReaderTools = {
   writtenPitch: (letter, alter, octave) => {

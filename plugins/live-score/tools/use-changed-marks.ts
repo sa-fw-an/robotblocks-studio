@@ -3,7 +3,7 @@ import type { RefObject } from 'react';
 import type { BlockId } from '@rbs/plugin-api';
 import { NOTE } from './use-note-keys';
 
-/** Draws a note dashed while its block, or its note block, has been changed from the score since the last Play (11 §6.4). */
+/** Draws a note dashed while its block, or its note block, has been changed from the score since the last Play. */
 export function useChangedMarks(
   scrollRef: RefObject<HTMLDivElement | null>,
   changedBlocks: Set<BlockId>,

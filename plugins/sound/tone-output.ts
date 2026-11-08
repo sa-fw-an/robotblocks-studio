@@ -7,9 +7,9 @@ import { startSynthVoice } from './tone-synths';
 import { disposeToneVoice } from './tone-voice';
 import type { ToneVoice } from './tone-voice';
 
-// Without a click the browser never answers the unlock, so the run goes on silently (07 §11).
+// Without a click the browser never answers the unlock, so the run goes on silently.
 const UNLOCK_WAIT_SECONDS = 1;
-// Fades instead of cuts, because cutting a sound makes a click (07 §12.1).
+// Fades instead of cuts, because cutting a sound makes a click.
 const STEAL_FADE_SECONDS = 0.01;
 // A voice is let go a little after its fade-out ends, so it is silent by then.
 const LET_GO_MARGIN_SECONDS = 0.1;
@@ -17,7 +17,7 @@ const MILLISECONDS_PER_SECOND = 1000;
 // A gentle limiter at the end, so many loud voices together never clip and crackle.
 const LIMIT_DECIBELS = -3;
 // The limiter's compressor holds sound back by 6 ms to look ahead, in Chromium, WebKit and Firefox
-// alike (measured). outputLatency covers only the audio device, so it leaves this out (07 §3.1).
+// alike (measured). outputLatency covers only the audio device, so it leaves this out.
 const LIMITER_DELAY_SECONDS = 0.006;
 
 function waitSeconds(seconds: number): Promise<void> {
@@ -26,14 +26,14 @@ function waitSeconds(seconds: number): Promise<void> {
   });
 }
 
-// Tone's own times add its look-ahead, so we read the raw audio time (07 §3.1).
+// Tone's own times add its look-ahead, so we read the raw audio time.
 function rawNow(): number {
   return getContext().rawContext.currentTime;
 }
 
 function readOutputDelay(): number {
   const rawContext = getContext().rawContext;
-  // Safari doesn't report outputLatency yet, and then the browser's part is 0 (07 §3.1).
+  // Safari doesn't report outputLatency yet, and then the browser's part is 0.
   const browserDelay = 'outputLatency' in rawContext ? rawContext.outputLatency : 0;
   return browserDelay + LIMITER_DELAY_SECONDS;
 }
@@ -46,21 +46,21 @@ function hasAudioSession(browser: Navigator): browser is AudioSessionNavigator {
 }
 
 async function unlockSound(): Promise<boolean> {
-  // "Playback" sound plays even with the iPhone silent switch on, where Safari allows it (07 §11).
+  // "Playback" sound plays even with the iPhone silent switch on, where Safari allows it.
   if (hasAudioSession(navigator)) navigator.audioSession.type = 'playback';
   await Promise.race([start(), waitSeconds(UNLOCK_WAIT_SECONDS)]);
   return getContext().state === 'running';
 }
 
-// Every sound goes through one master volume, so Stop can fade them all at once (07 §12.3).
-// Each thread's voices meet in its own gain first, so the Oscilloscope can show each thread (11 §6.1).
+// Every sound goes through one master volume, so Stop can fade them all at once.
+// Each thread's voices meet in its own gain first, so the Oscilloscope can show each thread.
 type ToneVoices = {
   master: Gain;
   limiter: Limiter;
   threadOutputs: Map<ThreadId, Gain>;
   playing: Map<number, ToneVoice>;
   nextVoice: number;
-  // Decoded recordings by address. They stay in memory once loaded (07 §10.3).
+  // Decoded recordings by address. They stay in memory once loaded.
   recordings: Map<string, ToneAudioBuffer>;
 };
 
@@ -111,7 +111,7 @@ function startVoice(voices: ToneVoices, request: VoiceRequest): number {
   voices.nextVoice += 1;
   const voice = startToneVoice(voices, request);
   voices.playing.set(id, voice);
-  // An offline render runs every timer before it renders, so letting go would silence the voice (07 §13.2).
+  // An offline render runs every timer before it renders, so letting go would silence the voice.
   if (getContext().isOffline) return id;
   getContext().setTimeout(
     () => {

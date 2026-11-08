@@ -1,7 +1,7 @@
 import type { RunEngine } from '@rbs/app';
 import type { PluginSet } from './plugin-set';
 
-/** Run controls that always reach the Engine of the newest rebuild, since each rebuild makes a new one (03 §11.2). */
+/** Run controls that always reach the Engine of the newest rebuild, since each rebuild makes a new one. */
 export function followCurrentEngine(pluginSet: PluginSet): RunEngine {
   const engine = () => pluginSet.read().base.engine;
   return {

@@ -1,4 +1,4 @@
-// Block sizes in units, shown at 1.5 times and rounded to whole px, so edges stay crisp (04 §9.1).
+// Block sizes in units, shown at 1.5 times and rounded to whole px, so edges stay crisp.
 // They live here so a plugin's picture of a block, like the tour's, is the block editor's own shape.
 
 /** The height of one row of a block, in px. */
@@ -21,7 +21,7 @@ export const START_CAP_HEIGHT = 9;
 /** How far the point under a Start or End block reaches, in px. */
 export const END_POINT_DEPTH = 6;
 
-// A Value's plug is a T: a neck, then a wider head. A slot's socket has the same shape (04 §9.1).
+// A Value's plug is a T: a neck, then a wider head. A slot's socket has the same shape.
 /** How wide a Value's plug, and a slot's socket, is, in px. */
 export const PLUG_WIDTH = 12;
 export const PLUG_NECK_WIDTH = 6;

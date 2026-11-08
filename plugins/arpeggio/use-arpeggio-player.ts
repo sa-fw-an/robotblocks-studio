@@ -9,7 +9,7 @@ const PREVIEW_CHANNEL = 'arpeggio';
 const PREVIEW_VOLUME = 50;
 const MILLISECONDS_PER_SECOND = 1000;
 const SECONDS_PER_MINUTE = 60;
-// The tempo counts quarter notes a minute (07 §7).
+// The tempo counts quarter notes a minute.
 const BEATS_PER_WHOLE_NOTE = 4;
 
 // How many seconds this many whole notes last at the project's tempo.

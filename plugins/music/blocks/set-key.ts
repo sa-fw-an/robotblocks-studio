@@ -24,7 +24,7 @@ export default defineBlock({
     key: { type: 'dropdown', default: 'C', options: KEY_NAMES },
     mode: { type: 'dropdown', default: 'major', options: MODE_NAMES },
   },
-  // The key decides scale steps, intervals and, with movable do, what `do` means (11 §5.5).
+  // The key decides scale steps, intervals and, with movable do, what `do` means.
   run(ctx, { key, mode }) {
     ctx.memory(musicMemory).key = { tonic: key, mode };
     ctx.send('music.keyChanged', { thread: ctx.thread.id, key, mode });

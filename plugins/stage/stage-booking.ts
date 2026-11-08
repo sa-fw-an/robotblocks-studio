@@ -30,14 +30,14 @@ export type StageBlocksService = StageService & {
   scroll(at: number, by: StagePoint): void;
 };
 
-/** One started stage: the picture on screen, and what the run already knows (07 §5). */
+/** One started stage: the picture on screen, and what the run already knows. */
 export type Stage = {
   picture: StagePicture;
   // Moves at once when `scroll` runs, so `edges` is right straight away; the picture follows when due.
   middle: StagePoint;
   // Each sprite as it was last booked, by id, so other plugins can put things beside it.
   sprites: Map<string, StageSprite>;
-  // The newest render's own middle and sprites, used only while it runs blocks, so it changes nothing on screen (06 §16).
+  // The newest render's own middle and sprites, used only while it runs blocks, so it changes nothing on screen.
   rendered: RunningPart;
   // The sprite pictures the stage piece has loaded, kept until another project opens.
   pictures: PictureCache;
@@ -46,13 +46,13 @@ export type Stage = {
 /** What running blocks move: the middle and the sprites, of the screen or of a render. */
 type RunningPart = { middle: StagePoint; sprites: Map<string, StageSprite> };
 
-/** Books one picture change: recorded as data in a headless render, else `show` runs when due (07 §5, §13.2). */
+/** Books one picture change: recorded as data in a headless render, else `show` runs when due. */
 export type Book = (at: number, booking: [StageBookingName, PlainValue], show: () => void) => void;
 
-// A piece's view and the run hooks get only the plugin's `api`, so each stage is found by it (09 §3.1).
+// A piece's view and the run hooks get only the plugin's `api`, so each stage is found by it.
 const stages = new WeakMap<PluginApi, Stage>();
 
-// Asked at each use, never kept, so a render can't change what a live run sees (07 §13.2).
+// Asked at each use, never kept, so a render can't change what a live run sees.
 function runningPart(api: PluginApi, stage: Stage): RunningPart {
   return api.engine.isRendering() ? stage.rendered : stage;
 }
@@ -93,7 +93,7 @@ function makeSharedPart(api: PluginApi, stage: Stage, book: Book): StageService 
   };
 }
 
-// Every picture change is booked at its run time, never drawn now (07 §5).
+// Every picture change is booked at its run time, never drawn now.
 /** The one way the stage's services book a change. */
 export function makeBook(api: PluginApi): Book {
   return (at, [name, data], show) => {
@@ -117,7 +117,7 @@ function makeService(api: PluginApi, stage: Stage): StageBlocksService {
         setGrid(picture, grid);
       });
     },
-    // A render moves only its own middle, so the screen stays as it was (06 §16).
+    // A render moves only its own middle, so the screen stays as it was.
     scroll: (at, by) => {
       const part = runningPart(api, stage);
       const middle = { x: part.middle.x + by.x, y: part.middle.y + by.y };
@@ -129,7 +129,7 @@ function makeService(api: PluginApi, stage: Stage): StageBlocksService {
   };
 }
 
-/** Makes this start's stage and gives the `stage` service (03 §4.3). Call it once, in `start`. */
+/** Makes this start's stage and gives the `stage` service. Call it once, in `start`. */
 export function startStage(api: PluginApi): void {
   const stage: Stage = {
     picture: makePicture(),
@@ -151,7 +151,7 @@ export function findStage(api: PluginApi): Stage {
   return stage;
 }
 
-// The run is about to start, so this is not a run-time change and is not booked (06 §3).
+// The run is about to start, so this is not a run-time change and is not booked.
 /** Play: puts the stage back, keeping the drawing if `isKeepingDrawing`. */
 export function resetStage(stage: Stage, isKeepingDrawing: boolean): void {
   if (!isKeepingDrawing) stage.middle = { x: 0, y: 0 };

@@ -9,35 +9,35 @@ export type PlayedSoFar = {
   noteValue: Fraction | number;
 };
 
-/** The `music` service: what other plugins' blocks ask of the note their thread is building (11 §5.5). */
+/** The `music` service: what other plugins' blocks ask of the note their thread is building. */
 export type MusicService = {
-  /** Adds a drum or sound effect, by instrument name, to the note this thread is building. Outside a note it plays as a 1/4 note and waits for it (11 §5.6). */
+  /** Adds a drum or sound effect, by instrument name, to the note this thread is building. Outside a note it plays as a 1/4 note and waits for it. */
   playDrum(ctx: BlockCtx, drum: string): MayPause<void>;
-  /** From now on this thread plays each pitch as this drum, or as pitches again when undefined. Gives back the drum it replaced (`set-drum`, 11 §5.6). */
+  /** From now on this thread plays each pitch as this drum, or as pitches again when undefined. Gives back the drum it replaced (`set-drum`). */
   setDrumForPitches(ctx: BlockCtx, drum: string | undefined): string | undefined;
-  /** From now on this thread plays this drum, by instrument name, at this volume (0 to 100) instead of the note's volume (`set-drum-volume`, 11 §5.6). */
+  /** From now on this thread plays this drum, by instrument name, at this volume (0 to 100) instead of the note's volume (`set-drum-volume`). */
   setDrumVolume(ctx: BlockCtx, drum: string, volume: number): void;
-  /** What another running thread has played so far, for ensemble's blocks. Undefined once that thread has ended (11 §6.3). */
+  /** What another running thread has played so far, for ensemble's blocks. Undefined once that thread has ended. */
   readPlayed(ctx: BlockCtx, thread: ThreadId): PlayedSoFar | undefined;
 };
 
 /** Hears one note or drum hit: the ctx of the block that played it, and the run time it starts to sound. */
 export type NoteHearer = (ctx: BlockCtx, start: number) => void;
 
-// Messages reach no listener in a headless render (06 §16), so a plugin that books pictures for notes hears them here.
+// Messages reach no listener in a headless render, so a plugin that books pictures for notes hears them here.
 /** The `music.notes` service: hears each note as a thread plays it, in live play and in a headless render alike. */
 export type MusicNotesService = {
   /** Calls `hear` for each note that sounds, with a pitch or a drum, at the moment music books it. Gives back a function that stops it. */
   listen(hear: NoteHearer): () => void;
 };
 
-/** The `music.tempo` service: the tempo a tool's preview plays at, the master tempo (07 §7). */
+/** The `music.tempo` service: the tempo a tool's preview plays at, the master tempo. */
 export type MusicTempoService = {
   /** The project's starting tempo, in quarter notes a minute: the tempo setting, 90 unless changed. */
   projectTempo(): number;
 };
 
-/** The `music.pitches` service: how a tool reads the pitches saved in its blocks, so each tool reads them the same way (11 §9). */
+/** The `music.pitches` service: how a tool reads the pitches saved in its blocks, so each tool reads them the same way. */
 export type MusicPitchesService = {
   /** Semitones above C0 of a pitch as a pitch slot saves it, like `{ name: 'sol', octave: 4 }`, `fa#` or `Bb`, with solfège as fixed do. Undefined when the name isn't a pitch. */
   semitonesOf(pitch: { name: string; octave: number }): number | undefined;
@@ -45,7 +45,7 @@ export type MusicPitchesService = {
   hertzOfSemitones(semitones: number): number;
 };
 
-/** The `music.key` service: the notes of the project's key and mode, so a tool's rows follow the key settings (11 §9). */
+/** The `music.key` service: the notes of the project's key and mode, so a tool's rows follow the key settings. */
 export type MusicKeyService = {
   /** The first `count` notes of the project's key and mode, going up from its tonic in octave 4, named in fixed-do solfège as a pitch slot saves them, like `{ name: 'fa#', octave: 4 }`. */
   scaleNotes(count: number): { name: string; octave: number }[];
@@ -67,13 +67,13 @@ export type MusicKeyService = {
 /** A mode by music's name, like `dorian`, and the semitones above its tonic of each of its notes. */
 export type NamedMode = { name: string; semitones: readonly number[] };
 
-/** The `music.modes` service: the list of modes, so a tool shows the same modes `set-key` knows (11 §5.5). */
+/** The `music.modes` service: the list of modes, so a tool shows the same modes `set-key` knows. */
 export type MusicModesService = {
   /** Every mode a key can use, in the order of the mode picker, other names for the same mode included. */
   listModes(): NamedMode[];
 };
 
-/** The `music.tuning` service: what a tool reads and changes of the project's temperaments (07 §8). */
+/** The `music.tuning` service: what a tool reads and changes of the project's temperaments. */
 export type MusicTuningService = {
   /** The step ratios above the base pitch of a temperament by music's name, the custom one included. Undefined for an unknown name. */
   ratiosOf(name: string): readonly number[] | undefined;

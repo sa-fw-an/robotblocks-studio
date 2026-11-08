@@ -5,7 +5,7 @@ import './palette-space.css';
 
 type PaletteFoldProps = { title: string; showButton: CardButton };
 
-/** The hidden palette bar, folded into its header bar in the workspace corner, like a hidden stage card (08 §5). */
+/** The hidden palette bar, folded into its header bar in the workspace corner, like a hidden stage card. */
 export function PaletteFold({ title, showButton }: PaletteFoldProps): ReactNode {
   return (
     <div className="rbs-card rbs-palette-card" data-mode="hidden">

@@ -5,7 +5,7 @@ import type { BlockEditor } from './block-editor';
 import { moveDrag } from './drag-control';
 import { panView } from './pan-zoom';
 
-// Within this many screen px of a workspace edge, a drag pans the view (08 §6.5).
+// Within this many screen px of a workspace edge, a drag pans the view.
 const EDGE_SIZE = 40;
 // How far the view pans in one screen frame with the pointer right at the edge, in screen px.
 const FASTEST_STEP = 12;
@@ -41,7 +41,7 @@ export function autoScrollStep(workspace: Edges, point: Position): Position {
 // every edge. Each move makes a new drag state, but one drag keeps its `moving` blocks.
 type AutoScroll = { moving: object | undefined; isArmed: boolean };
 
-/** Called each screen frame: while blocks are dragged near a workspace edge, the view pans that way (08 §6.5). */
+/** Called each screen frame: while blocks are dragged near a workspace edge, the view pans that way. */
 export function scrollWhileDragging(editor: BlockEditor, state: AutoScroll): void {
   const drag = editor.workspace.getState().drag;
   const workspace = editor.elements.workspace;

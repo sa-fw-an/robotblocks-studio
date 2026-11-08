@@ -12,7 +12,7 @@ const EMPTY_SLOT_FILL_PERCENT = 60;
 // The red badge sits on the block's top right corner, half over its edge.
 const HIDDEN_FAILURE_INSET = 12;
 
-/** Colours come only from the theme's CSS variables. A placeholder is grey (08 §4.1, §4.4). */
+/** Colours come only from the theme's CSS variables. A placeholder is grey. */
 export function outlineStyle(look: BlockLook | undefined, isRunning: boolean): CSSProperties {
   if (look === undefined) {
     return {
@@ -26,13 +26,13 @@ export function outlineStyle(look: BlockLook | undefined, isRunning: boolean): C
 }
 
 // Words drawn on a block are a picture: the CSS shows `data-words`, and the block's own name says them,
-// so a block's name always holds the words a reader sees (08 §14, WCAG 2.5.3).
+// so a block's name always holds the words a reader sees (WCAG 2.5.3).
 function DrawnWords(props: { className: string; words: string; style: CSSProperties }) {
   const style = { lineHeight: `${ROW_HEIGHT}px`, ...props.style };
   return <span className={props.className} data-words={props.words} style={style} />;
 }
 
-/** A slot's short name, small beside it inside the block, when the block has two or more slots (04 §9.1). */
+/** A slot's short name, small beside it inside the block, when the block has two or more slots. */
 export function SlotName(props: { box: BlockBox; slot: SlotBox }) {
   const { box, slot } = props;
   if (slot.name === undefined) return null;
@@ -49,12 +49,12 @@ export function SlotName(props: { box: BlockBox; slot: SlotBox }) {
 type SlotProps = { box: BlockBox; slot: SlotBox; isTarget: boolean; actions: BlockActions };
 type SlotFocusProps = ReturnType<typeof useSlotKeyboard> | { tabIndex: -1 };
 
-// The keyboard stands on a whole slot, so only the first item of a slot that grows takes focus (08 §13.3).
+// The keyboard stands on a whole slot, so only the first item of a slot that grows takes focus.
 function takesFocus(slot: SlotBox): boolean {
   return slot.index === undefined || slot.index === 0;
 }
 
-/** A slot's place for the keyboard: its value box, or a small spot at the plug of a plugged-in Value (08 §11.3, §14). */
+/** A slot's place for the keyboard: its value box, or a small spot at the plug of a plugged-in Value. */
 export function SlotSpot(props: SlotProps) {
   const { box, slot } = props;
   const keyboard = useSlotKeyboard(box.id, slot.slot);
@@ -77,8 +77,8 @@ function valueBoxClass(slot: SlotBox, isTarget: boolean): string {
   return classes.join(' ');
 }
 
-/** A typed value as a value box: softly rounded corners, a plug, the value in the middle (04 §9.1).
- * A tap opens its picker; a drag pulls the value out as a block of its own (08 §6.1). */
+/** A typed value as a value box: softly rounded corners, a plug, the value in the middle.
+ * A tap opens its picker; a drag pulls the value out as a block of its own. */
 function ValueBox(props: SlotProps & { focusProps: SlotFocusProps }) {
   const { box, slot, isTarget, actions } = props;
   return (
@@ -110,7 +110,7 @@ function valueBoxPlace(box: BlockBox, slot: SlotBox): CSSProperties {
 // An empty file slot has words, "Choose a picture", so it is drawn like a filled box with a hint in it.
 function valueBoxColors(box: BlockBox, slot: SlotBox): CSSProperties {
   const stroke = outlineStyle(box.look, false).stroke;
-  // An empty slot is a hole: the window shows through it, inside a dashed outline (04 §5.1).
+  // An empty slot is a hole: the window shows through it, inside a dashed outline.
   if (slot.isEmpty) return { fill: `var(${uiColorVariable('bg')})`, stroke };
   const panel = { fill: `var(${uiColorVariable('panel')})`, stroke };
   if (slot.fullText !== '' || box.look === undefined) return panel;
@@ -119,7 +119,7 @@ function valueBoxColors(box: BlockBox, slot: SlotBox): CSSProperties {
   return { fill: dent, stroke };
 }
 
-// A plain value block draws its value on its own body, so its value box has no outline (04 §4.4).
+// A plain value block draws its value on its own body, so its value box has no outline.
 function ValueBoxDrawing(props: { box: BlockBox; slot: SlotBox }) {
   const { box, slot } = props;
   return (
@@ -173,7 +173,7 @@ export function BlockPicture(props: { box: BlockBox; isPreview?: boolean }) {
   );
 }
 
-/** The label on the left, and a label row for each mouth when there are two or more (08 §4.2). */
+/** The label on the left, and a label row for each mouth when there are two or more. */
 export function BlockWords(props: { box: BlockBox }) {
   const { box } = props;
   const isValue = box.shape === 'value' || box.shape === 'yes-no';
@@ -201,8 +201,8 @@ export function BlockWords(props: { box: BlockBox }) {
 
 type WarningBadgeProps = { id: string; box: BlockBox; words: string; actions: BlockActions };
 
-/** A small yellow badge; tapping it shows "This works best inside…" (08 §12). */
-// Out of the Tab order, so the workspace stays one Tab stop; the block's description reads it (08 §13.3, §14).
+/** A small yellow badge; tapping it shows "This works best inside…". */
+// Out of the Tab order, so the workspace stays one Tab stop; the block's description reads it.
 export function WarningBadge(props: WarningBadgeProps) {
   return (
     <button
@@ -221,19 +221,19 @@ export function WarningBadge(props: WarningBadgeProps) {
   );
 }
 
-/** Where the "…3" badge sits on a collapsed block: just after its label (08 §4.4). */
+/** Where the "…3" badge sits on a collapsed block: just after its label. */
 export function hiddenCountPlace(box: BlockBox): CSSProperties {
   return { left: box.hidden?.left, width: box.hidden?.width, top: box.labelY - box.y };
 }
 
-/** The badge's words, drawn as a picture like the label: the block's own name says how many blocks are hidden (08 §14). */
+/** The badge's words, drawn as a picture like the label: the block's own name says how many blocks are hidden. */
 export function HiddenCountWords(props: { box: BlockBox }) {
   return <span aria-hidden="true" data-words={props.box.hidden?.words} />;
 }
 
 type FailureBadgeProps = { id: string; box: BlockBox; words: string | undefined };
 
-/** A small red badge on a collapsed block that hides a failed block (08 §12). The block's description reads its words. */
+/** A small red badge on a collapsed block that hides a failed block. The block's description reads its words. */
 export function HiddenFailureBadge(props: FailureBadgeProps) {
   if (props.words === undefined) return null;
   return (

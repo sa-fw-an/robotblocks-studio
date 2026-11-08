@@ -33,7 +33,7 @@ function entryKey(palette: PaletteLook, entry: PaletteEntry): string {
 
 type EntryRowProps = PaletteRowPlace & { entry: PaletteEntry };
 
-// A block row or a template row: both add with a tap, a drag or Enter (04 §11.2, 08 §5).
+// A block row or a template row: both add with a tap, a drag or Enter.
 function EntryRow({ entry, ...props }: EntryRowProps) {
   if (entry.kind === 'template') return <PaletteTemplate {...props} fullName={entry.fullName} />;
   return <PaletteBlock {...props} fullName={entry.fullName} />;
@@ -45,7 +45,7 @@ export function everyOpeningRow(groups: PaletteGroup[], myBlocks: readonly MyBlo
   return myBlocks.length === 0 ? rows : [...rows, MY_BLOCKS_KEY];
 }
 
-// My Blocks come last, under their own heading, once there is one (08 §5, §9).
+// My Blocks come last, under their own heading, once there is one.
 function listMyBlockKeys(myBlocks: readonly MyBlock[], openKeys: string[]): string[] {
   if (myBlocks.length === 0) return [];
   if (!openKeys.includes(MY_BLOCKS_KEY)) return [MY_BLOCKS_KEY];
@@ -97,7 +97,7 @@ function OpeningRow({ rowKey, level, words, isOpen, tabKey, toggle, swatch }: Ro
 }
 
 // A small tile in the palette's block colour, with the palette's icon drawn in the block words' colour,
-// so a row is easy to find (08 §5).
+// so a row is easy to find.
 function Swatch({ palette }: { palette: PaletteLook }) {
   const colors = blockColorVariables(palette.colorName);
   const style = { background: `var(${colors.fill})`, borderColor: `var(${colors.stroke})` };
@@ -196,7 +196,7 @@ function myBlockRows(parts: RowsParts) {
   return [row, ...blocks];
 }
 
-/** The palettes as a tree: each plugin opens to its palettes, each palette opens to its blocks; My Blocks last (08 §5, §9, 09 §3.3). */
+/** The palettes as a tree: each plugin opens to its palettes, each palette opens to its blocks; My Blocks last. */
 export function PaletteTree(props: PaletteTreeProps) {
   const { groups, label, openKeys, toggle, myBlocks } = props;
   const shownKeys = [...listShownKeys(groups, openKeys), ...listMyBlockKeys(myBlocks, openKeys)];

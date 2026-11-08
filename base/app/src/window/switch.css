@@ -1,5 +1,5 @@
 /* An on/off switch, as in Settings and the Plugins screen. The browser's checkbox was 13 to 20 px, too small to tap.
-   The switch is a 44 px touch target (09 §8.1): its clear border is the extra room, and the track is drawn inside. */
+   The switch is a 44 px touch target: its clear border is the extra room, and the track is drawn inside. */
 .rbs-window input[role='switch'],
 .rbs-dialog input[role='switch'] {
   position: relative;

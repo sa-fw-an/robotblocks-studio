@@ -3,14 +3,14 @@ import type { PlainValue } from '@rbs/plugin-api';
 import type { AppStorage } from '../storage';
 import type { TrashItem } from './trash';
 
-/** Where each project's trash is kept: in its view state in this browser, never in the project (10 §7.1). */
+/** Where each project's trash is kept: in its view state in this browser, never in the project. */
 export type ViewStates = Pick<AppStorage, 'readViewState' | 'writeViewState'>;
 
 function isPosition(value: PlainValue | undefined): value is { x: number; y: number } {
   return isPlainObject(value) && typeof value.x === 'number' && typeof value.y === 'number';
 }
 
-// Stored data may come from an older or damaged app, so each item is checked like a file (13 §3.3).
+// Stored data may come from an older or damaged app, so each item is checked like a file.
 function readTrashItem(value: PlainValue): TrashItem | undefined {
   if (!isPlainObject(value)) return undefined;
   const { text, top, blockName, count, at, deletedAt } = value;

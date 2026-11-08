@@ -7,7 +7,7 @@ function isFileDrag(event: DragEvent): boolean {
 }
 
 /** The window's drop handlers: a dropped file opens, only the first when several are dropped, and
- * `data-file-over` is set while a file is held over the window, for the drop highlight (05 §11.3). */
+ * `data-file-over` is set while a file is held over the window, for the drop highlight. */
 export function useFileDrop(openFile: (file: File) => void) {
   const [isFileOver, setIsFileOver] = useState(false);
   return {

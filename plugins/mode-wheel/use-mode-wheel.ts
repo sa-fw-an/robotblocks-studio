@@ -16,7 +16,7 @@ function isSavedSteps(saved: PlainValue | undefined): saved is boolean[] {
   );
 }
 
-// A `set-key` block inside the tool block picks the mode to start from (04 §11.4); else the last mode, else major.
+// A `set-key` block inside the tool block picks the mode to start from; else the last mode, else major.
 function startSteps(api: PluginApi, toolWindow: ToolWindow): ModeSteps {
   const tools = api.services.get<ToolsService>('tools');
   const setup = tools.listSetup(api.program.read(), toolWindow.openedFrom);
@@ -28,7 +28,7 @@ function startSteps(api: PluginApi, toolWindow: ToolWindow): ModeSteps {
   return stepsOfMode('major', modes) ?? clearSteps();
 }
 
-/** Writes the mode as a `define-mode` block, in one edit step, so one undo takes it back (05 §4.3). */
+/** Writes the mode as a `define-mode` block, in one edit step, so one undo takes it back. */
 export function makeModeBlocks(api: PluginApi, steps: ModeSteps, name: string): void {
   const tools = api.services.get<ToolsService>('tools');
   const step = tools.addStackStep(

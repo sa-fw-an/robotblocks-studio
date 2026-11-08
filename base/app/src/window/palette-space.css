@@ -1,5 +1,5 @@
 /* The palette bar's header row, its scrolling palettes, and its folded header bar. Colours come only from the
-   theme (09 §8). */
+   theme. */
 
 .rbs-palette-slide {
   display: flex;
@@ -23,7 +23,7 @@
   overflow: auto;
 }
 
-/* Folded, the bar waits in the workspace's start corner, as the stage card waits in its end corner (09 §4.1). */
+/* Folded, the bar waits in the workspace's start corner, as the stage card waits in its end corner. */
 .rbs-palette-card {
   inset-inline-start: 1rem;
 }

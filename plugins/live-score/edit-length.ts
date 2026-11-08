@@ -17,7 +17,7 @@ import { cantEditWords, changedWords, readSlot, slotsStep } from './slot-edits';
 /** Picks a note block's new value from the one it has now; undefined to keep it. */
 type ChooseValue = (current: Fraction) => Fraction | undefined;
 
-// A note value slot is a fraction slot: a whole value is saved as a number, any other as text like `1/4` (05 §3.1).
+// A note value slot is a fraction slot: a whole value is saved as a number, any other as text like `1/4`.
 export function readSavedValue(value: PlainValue): Fraction | undefined {
   if (typeof value === 'number' && Number.isFinite(value)) return fractionFromNumber(value);
   return typeof value === 'string' ? readFraction(value) : undefined;

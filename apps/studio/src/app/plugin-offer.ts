@@ -1,14 +1,14 @@
 import type { Kernel } from '@rbs/kernel';
 import type { Project } from '@rbs/plugin-api';
 
-/** The plugins the project just opened or merged into uses, until the user answers the offer to turn the off ones on (03 §11.4). */
+/** The plugins the project just opened or merged into uses, until the user answers the offer to turn the off ones on. */
 export type PluginOffer = {
   read: () => readonly string[];
   subscribe: (listener: () => void) => () => void;
   dismiss: () => void;
 };
 
-/** Every plugin a project uses: the ones its file lists, and the ones its blocks come from (05 §3). */
+/** Every plugin a project uses: the ones its file lists, and the ones its blocks come from. */
 export function listPluginsUsedBy(project: Project): string[] {
   const used = new Set(project.plugins.map((plugin) => plugin.name));
   for (const block of Object.values(project.blocks)) used.add(block.name.split('.')[0] ?? '');

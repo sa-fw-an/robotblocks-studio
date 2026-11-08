@@ -65,7 +65,7 @@ function WedgeWord({
   );
 }
 
-// Colours come from pickers.css: a wedge's fill, its picked and focused looks (09 §8).
+// Colours come from pickers.css: a wedge's fill, its picked and focused looks.
 function WedgeView(props: WedgeViewProps) {
   const middle = wedgeMiddle(props.ring, props.index, props.count);
   return (
@@ -98,7 +98,7 @@ type RingViewProps = {
   onPick: (key: string) => void;
 };
 
-// One ring is one Tab stop, so Tab moves to the next ring; arrows move round its wedges (08 §11.2).
+// One ring is one Tab stop, so Tab moves to the next ring; arrows move round its wedges.
 function RingView({ layout, isAlternate, onPick }: RingViewProps) {
   const { ring } = layout;
   const roving = useRovingFocus(ring.wedges.length, 0);
@@ -137,7 +137,7 @@ function RingView({ layout, isAlternate, onPick }: RingViewProps) {
   );
 }
 
-/** Rings of wedges around a typed-value box with OK. A wedge previews; OK or Enter in the box commits (08 §11.2).
+/** Rings of wedges around a typed-value box with OK. A wedge previews; OK or Enter in the box commits.
     On a phone the same rings show as lists, which a finger hits more easily than small wedges. */
 export function Wheel({ picker, label, rings, startText, onPick, read }: WheelProps) {
   const typed = useTypedValue(picker, startText, read);

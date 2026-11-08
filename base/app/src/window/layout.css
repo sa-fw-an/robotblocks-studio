@@ -1,4 +1,4 @@
-/* The window's areas: palette bar, workspace, side panels and status bar, and their tablet sizes (09 §4). Colours come only from the theme (09 §8). */
+/* The window's areas: palette bar, workspace, side panels and status bar, and their tablet sizes. Colours come only from the theme. */
 
 .rbs-middle {
   position: relative;
@@ -59,7 +59,7 @@
   background: var(--ui-focus);
 }
 
-/* Hidden, the bar takes no room and its header folds into the workspace corner (PaletteFold.tsx, 09 §3.3).
+/* Hidden, the bar takes no room and its header folds into the workspace corner (PaletteFold.tsx).
    Its palettes keep their width while they slide out, and stay out of reach once hidden. */
 .rbs-palette-bar[data-closed] {
   border-inline-end-width: 0;
@@ -151,7 +151,7 @@
   font-weight: 700;
 }
 
-/* Tablet: a smaller card leaves room for blocks; the palette bar starts narrower too (palette-width.ts, 09 §4). */
+/* Tablet: a smaller card leaves room for blocks; the palette bar starts narrower too (palette-width.ts). */
 @media (max-width: 1023px) {
   .rbs-stage-card {
     width: min(22rem, 50%);
@@ -162,7 +162,7 @@
   }
 }
 
-/* Tablet, portrait: the card docks across the top of the workspace (09 §4). After the tablet rules, so its width wins. */
+/* Tablet, portrait: the card docks across the top of the workspace. After the tablet rules, so its width wins. */
 @media (max-width: 1023px) and (orientation: portrait) {
   .rbs-stage-card {
     position: static;

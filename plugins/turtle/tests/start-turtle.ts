@@ -54,7 +54,7 @@ function makeFakeNotes(hearers: Set<NoteHearer>): MusicNotesService {
   };
 }
 
-// A plugin's tests may not import another plugin, so the stage and music are stand-ins giving fake services (03 §13).
+// A plugin's tests may not import another plugin, so the stage and music are stand-ins giving fake services.
 function standIns(stage: FakeStage, listeners: Set<PointerListener>, hearers: Set<NoteHearer>) {
   return [
     standIn('stage', {

@@ -15,7 +15,7 @@ import { makeToneOutput } from './tone-output';
 import { makeSoundScope } from './tone-scope';
 import { unlockOnTouch } from './unlock';
 
-// `stop` is handed no api, so this is its only way to reach what `start` made (03 §4.3).
+// `stop` is handed no api, so this is its only way to reach what `start` made.
 let letGoOfSound: (() => void) | undefined;
 
 function addBuiltInInstruments(sound: SoundService): void {
@@ -28,12 +28,12 @@ function findSound(api: PluginApi): FullSoundService {
   return api.services.get<FullSoundService>('sound');
 }
 
-// Every instrument the project names loads before run time 0 (07 §10.1). A headless run only
-// records, and a WAV export loads its own instruments offline, so it loads nothing (07 §13.2).
+// Every instrument the project names loads before run time 0. A headless run only
+// records, and a WAV export loads its own instruments offline, so it loads nothing.
 async function loadProjectInstruments(api: PluginApi, run: RunInfo): Promise<void> {
   if (run.isHeadless) return;
   const sound = findSound(api);
-  // Play pressed during the Stop fade waits for the fade to end (07 §12.3).
+  // Play pressed during the Stop fade waits for the fade to end.
   await sound.untilQuiet();
   const values = api.program.findSlotValues('sound.instrument');
   const instruments = values.filter((value) => typeof value === 'string');
@@ -72,7 +72,7 @@ export default definePlugin({
   },
   run: {
     prepare: loadProjectInstruments,
-    // A run that ends by itself never calls `stopped`, so each Play starts at full volume here (06 §3).
+    // A run that ends by itself never calls `stopped`, so each Play starts at full volume here.
     reset(api, run) {
       if (run.isHeadless) return;
       findSound(api).setMasterVolume(LOUDEST_VOLUME, 0);

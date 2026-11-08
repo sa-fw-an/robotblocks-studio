@@ -10,7 +10,7 @@ function freeId(project: Project): string {
   return `added${number}`;
 }
 
-// One tool action is one edit step, however many changes it holds, so one undo takes it back (05 §4.3).
+// One tool action is one edit step, however many changes it holds, so one undo takes it back.
 function addSwimStep(project: Project): EditStep {
   const id = freeId(project);
   return {

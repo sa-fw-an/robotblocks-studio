@@ -28,7 +28,7 @@ function playClosing(copy: HTMLElement, parent: Node): void {
   });
 }
 
-/** Lets a popup contract back into what opened it as it closes. The real popup goes at once, so focus and keys never wait (09 §8.3). */
+/** Lets a popup contract back into what opened it as it closes. The real popup goes at once, so focus and keys never wait. */
 export function useContractOnClose(popupRef: RefObject<HTMLElement | null>): void {
   useLayoutEffect(() => {
     const popup = popupRef.current;

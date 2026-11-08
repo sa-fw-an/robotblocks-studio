@@ -7,7 +7,7 @@ type FailureBoundaryProps = {
   children: ReactNode;
 };
 
-/** Keeps a part that throws while drawing, like a plugin's piece or tool, from taking the window down (09 §14). */
+/** Keeps a part that throws while drawing, like a plugin's piece or tool, from taking the window down. */
 // React catches drawing errors only in a class component, so this one is a class.
 export class FailureBoundary extends Component<FailureBoundaryProps, { hasFailed: boolean }> {
   override state = { hasFailed: false };

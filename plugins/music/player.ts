@@ -32,7 +32,7 @@ export function playerForBlock(ctx: BlockCtx): Player {
   };
 }
 
-// Another plugin's ctx reads that plugin's settings and may not send music's messages, so music's api does (03 §7).
+// Another plugin's ctx reads that plugin's settings and may not send music's messages, so music's api does.
 /** A player for another plugin's block that plays through the `music` service. */
 export function playerForService(api: PluginApi, ctx: BlockCtx): Player {
   return {

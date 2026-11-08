@@ -2,7 +2,7 @@ import type { RunMessage } from './engine-state';
 
 const TIME_DECIMALS = 3;
 
-// One line per message, like `0.000 thread1 logic.printed "1"`, for golden traces (12 §11).
+// One line per message, like `0.000 thread1 logic.printed "1"`, for golden traces.
 export function formatTrace(messages: readonly RunMessage[]): string {
   return messages
     .map((message) => {

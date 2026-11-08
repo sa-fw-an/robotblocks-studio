@@ -4,7 +4,7 @@ import type { PlannedNote } from './memory';
 import { notationFields } from './note-notation';
 import type { Player } from './player';
 
-// One channel per thread and instrument, so one thread's sound never changes another's (07 §9.1).
+// One channel per thread and instrument, so one thread's sound never changes another's.
 function channelOf(player: Player, instrument: string): string {
   return `${String(player.ctx.thread.id)}/${instrument}`;
 }
@@ -43,7 +43,7 @@ function bookPitches(
   for (const hz of hzs) player.sound.play(pitchBooking(player, note, hz, part));
 }
 
-// A pitch the notes after hold on sounds until the last of them ends (11 §5.5).
+// A pitch the notes after hold on sounds until the last of them ends.
 function heldLength(note: PlannedNote, hz: number, notesAfter: readonly PlannedNote[]): number {
   let last = note;
   for (const next of notesAfter) {
@@ -78,7 +78,7 @@ function bookPitchParts(
   });
 }
 
-/** Books every pitch and drum of a planned note with the sound service, at the note's exact start (07 §4).
+/** Books every pitch and drum of a planned note with the sound service, at the note's exact start.
  * Inside a tie, `notesAfter` are the notes that follow it, which may hold its pitches on. */
 export function bookSounds(
   player: Player,
@@ -109,7 +109,7 @@ function shiftFields(note: PlannedNote) {
   };
 }
 
-/** Tells everyone what played: the one record that tests and exporters read (07 §9.2), and the note hearers if it sounds. */
+/** Tells everyone what played: the one record that tests and exporters read, and the note hearers if it sounds. */
 export function sendNotePlayed(player: Player, note: PlannedNote): void {
   player.send('music.notePlayed', {
     thread: player.ctx.thread.id,
@@ -124,7 +124,7 @@ export function sendNotePlayed(player: Player, note: PlannedNote): void {
     block: note.block,
     pitchBlocks: note.pitches.map((pitch) => pitch.block),
     drumBlocks: note.drums.map(({ block }) => block),
-    // How high each pitch really sounds, in the order of `pitches`, for the Live score's piano roll (11 §6.4).
+    // How high each pitch really sounds, in the order of `pitches`, for the Live score's piano roll.
     hz: note.pitches.map((pitch) => pitch.hz),
     // Only inside a tie: the hertz of the pitches held on from the note before, so sheet music ties them.
     ...(note.heldPitches.length === 0 ? {} : { heldHz: note.heldPitches }),

@@ -18,7 +18,7 @@ export type RunButtonsProps = {
   onStop: () => void;
   onStep: () => void;
   onSlowChange: (isSlow: boolean) => void;
-  // Pause or Resume, shown between Stop and Step during a run (09 §5).
+  // Pause or Resume, shown between Stop and Step during a run.
   pauseButton?: ReactNode;
 };
 
@@ -40,7 +40,7 @@ function SpeedButton({ words, isSlow, onSlowChange }: RunButtonsProps): ReactNod
   );
 }
 
-/** Play, Stop, Step and the Slow switch, as the toolbar's run tray and the welcome tour both show them (09 §5). */
+/** Play, Stop, Step and the Slow switch, as the toolbar's run tray and the welcome tour both show them. */
 export function RunButtons(props: RunButtonsProps): ReactNode {
   const { words } = props;
   return (

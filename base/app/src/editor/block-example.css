@@ -1,5 +1,5 @@
-/* A block's example in its help: a quiet line, then the small stack to drag out or tap (04 §3, 09 §11.1).
-   Colours come only from the theme's CSS variables (09 §8). */
+/* A block's example in its help: a quiet line, then the small stack to drag out or tap.
+   Colours come only from the theme's CSS variables. */
 .rbs-block-example {
   display: flex;
   flex-direction: column;
@@ -14,7 +14,7 @@
 }
 
 /* The stack is the button, in a quiet dashed frame. A drag starts only after the pointer moves, so the list keeps
-   normal scrolling (08 §13.1). Named this strongly so the dialog's own button look (dialogs.css) does not win. */
+   normal scrolling. Named this strongly so the dialog's own button look (dialogs.css) does not win. */
 .rbs-dialog .rbs-block-example > button.rbs-block-example-stack,
 .rbs-block-example > button.rbs-block-example-stack {
   max-width: 100%;

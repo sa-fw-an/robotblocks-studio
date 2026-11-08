@@ -70,7 +70,7 @@ export async function openBigProject(page: Page, title: string, text: string): P
 
 const DRAG_STEPS = 60;
 
-// A fast computer hides slow code, so the check runs 4 times slower, like a mid-range laptop (12 §11).
+// A fast computer hides slow code, so the check runs 4 times slower, like a mid-range laptop.
 const MID_LAPTOP_SLOWDOWN = 4;
 
 /** Makes the page's processor this many times slower, as on a mid-range laptop. Chromium only. */

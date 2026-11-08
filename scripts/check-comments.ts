@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
-const MAX_COMMENT_LINES = 2; // 13 §4.1 rule 3
+const MAX_COMMENT_LINES = 2;
 const FULL_LINE_COMMENT = /^(\/\/|\/\*|\*(\s|\/|$))/;
 const BANNER = /^(\/\/|\/?\*)\s*[=\-*#~]{4,}/;
 const COMMENTED_OUT_CODE = /^\/\/\s*(import |export |const |let |return |if \(|for \(|\}|.*;$)/;

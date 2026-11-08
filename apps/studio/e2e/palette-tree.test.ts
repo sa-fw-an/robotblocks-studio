@@ -15,7 +15,7 @@ const SIZES = [
   { name: 'laptop', width: 1280, height: 800, hasTouch: false },
 ];
 
-// On a phone the palettes are a drawer from the bottom bar (08 §13.2).
+// On a phone the palettes are a drawer from the bottom bar.
 async function showPalettes(page: Page, isPhone: boolean): Promise<void> {
   if (!isPhone) return;
   await page
@@ -309,7 +309,7 @@ async function swipeUpFrom(page: Page, row: Locator): Promise<void> {
   await touchSwipe(await page.context().newCDPSession(page), from, { x: from.x, y: from.y - 300 });
 }
 
-// A phone's real touches: a swipe up the drawer scrolls it and never closes it (08 §13.1, §13.2).
+// A phone's real touches: a swipe up the drawer scrolls it and never closes it.
 test.describe('phone, 390 × 844, scrolling the palette drawer', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 

@@ -7,7 +7,7 @@ export type NoteDrop = { note: Element; edit: string; dx: number; dy: number };
 
 type Drag = NoteDrop & { pointerId: number; startX: number; startY: number; hasMoved: boolean };
 
-// A smaller move is a click, which shows the block instead (11 §6.4).
+// A smaller move is a click, which shows the block instead.
 const DRAG_START_PIXELS = 4;
 // These drags move the note up or down while it is held.
 const UP_AND_DOWN_EDITS = ['pitch', 'roll-pitch', 'drum'];

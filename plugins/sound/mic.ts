@@ -25,7 +25,7 @@ export type MicDevices = {
   startRecorder(stream: MediaStream): ClipRecorder;
 };
 
-/** The real browser parts: a plain Web Audio analyser, outside Tone, as it only listens (07 §14). */
+/** The real browser parts: a plain Web Audio analyser, outside Tone, as it only listens. */
 export const browserMicDevices: MicDevices = {
   askForStream: () => navigator.mediaDevices.getUserMedia({ audio: true }),
   startRecorder: startBrowserRecorder,
@@ -87,7 +87,7 @@ async function ask(devices: MicDevices, state: MicState): Promise<boolean> {
   try {
     stream = await devices.askForStream();
   } catch {
-    // A refusal is an answer, not a fault: the blocks read 0 and the run goes on (04 §11.6).
+    // A refusal is an answer, not a fault: the blocks read 0 and the run goes on.
     return false;
   }
   if (!state.isWanted) {
@@ -99,7 +99,7 @@ async function ask(devices: MicDevices, state: MicState): Promise<boolean> {
   return true;
 }
 
-/** The `sound.mic` service: one microphone, opened on request and read at any moment (07 §14). */
+/** The `sound.mic` service: one microphone, opened on request and read at any moment. */
 export function makeMicService(
   devices: MicDevices,
   engine: Pick<EngineApi, 'isRendering'>,
@@ -121,7 +121,7 @@ export function makeMicService(
       return state.opening;
     },
     read() {
-      // An export must not depend on what the room sounds like now (07 §13.2).
+      // An export must not depend on what the room sounds like now.
       if (state.input === undefined || engine.isRendering()) return SILENT;
       return { loudness: readLoudness(state.input), ...readPitch(state.input) };
     },

@@ -27,7 +27,7 @@ function PathPolyline({ line, isNew }: { line: PathLine; isNew: boolean }) {
   );
 }
 
-/** A turtle's path in a small square, fitted to all its lines: pen-down lines solid, pen-up lines faint and dotted (11 §6.4). */
+/** A turtle's path in a small square, fitted to all its lines: pen-down lines solid, pen-up lines faint and dotted. */
 export function PathDrawing({ lines, newLines, size }: PathDrawingProps) {
   return (
     <svg

@@ -1,7 +1,7 @@
 import { defineBlock } from '@rbs/plugin-api';
 import { PITCH_SLOT } from '../block-slots';
 
-// Solfège and note names as one plain value block: it shows only its pitch (04 §4.4).
+// Solfège and note names as one plain value block: it shows only its pitch.
 export default defineBlock({
   name: 'fixed-pitch',
   palette: 'pitch',

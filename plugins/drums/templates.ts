@@ -1,6 +1,6 @@
 import type { TemplateDefinition } from '@rbs/plugin-api';
 
-/** Drums' templates (04 §11.2). */
+/** Drums' templates. */
 export const DRUMS_TEMPLATES: TemplateDefinition[] = [
   // Set drum shows with one whole note of rhythm inside.
   {

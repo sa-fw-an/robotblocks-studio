@@ -43,7 +43,7 @@ test('a plugin with no palettes adds no group', async () => {
   expect(listPalettes(kernel, findText, SHOW_ALL)).toEqual([]);
 });
 
-test('a block the preset hides is left off its palette (03 §10.2)', async () => {
+test('a block the preset hides is left off its palette', async () => {
   const kernel = await startSea();
 
   const groups = listPalettes(kernel, findText, (fullName) => fullName !== 'sea.swim');
@@ -52,7 +52,7 @@ test('a block the preset hides is left off its palette (03 §10.2)', async () =>
   expect(entries.map((entry) => entry.fullName)).toEqual(['sea.start', 'sea.if-wet']);
 });
 
-test("A palette whose blocks are all hidden isn't shown (03 §10.2)", async () => {
+test("A palette whose blocks are all hidden isn't shown", async () => {
   const kernel = await startSea();
 
   const groups = listPalettes(kernel, findText, () => false);

@@ -8,7 +8,7 @@ import { TEMPERAMENT_NAMES } from './temperament-steps';
 /** What the tool shows: a temperament by music's name, from a base pitch. */
 export type TemperamentChoice = { name: string; base: BasePitch };
 
-/** The temperament and base pitch of a `set-temperament` block inside the tool block, else equal from C4 (04 §11.4). */
+/** The temperament and base pitch of a `set-temperament` block inside the tool block, else equal from C4. */
 export function readSetupTemperament(
   api: PluginApi,
   toolBlock: BlockId | undefined,
@@ -22,7 +22,7 @@ export function readSetupTemperament(
   return { name: isKnown ? name : 'equal', base: readBasePitch(slots?.base, pitches) };
 }
 
-/** Writes a `set-temperament` block for the choice, in one edit step, so one undo takes it back (05 §4.3). */
+/** Writes a `set-temperament` block for the choice, in one edit step, so one undo takes it back. */
 export function makeTemperamentBlock(api: PluginApi, choice: TemperamentChoice): void {
   const tools = api.services.get<ToolsService>('tools');
   // Spelled for the project's key, as the base pitch list names it: B♭ in F major, not A♯.

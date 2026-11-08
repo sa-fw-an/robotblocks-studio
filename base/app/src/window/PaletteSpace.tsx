@@ -55,7 +55,7 @@ function Bar({ isPhone, isClosed, isDragging, width, label, children }: BarProps
       className="rbs-palette-bar"
       data-rbs-target="palette.bar"
       aria-label={label}
-      // A hidden bar is not a space F6 can go to (09 §13.1).
+      // A hidden bar is not a space F6 can go to.
       data-space={isClosed ? undefined : ''}
       data-closed={isClosed ? 'true' : undefined}
       data-resizing={isDragging ? 'true' : undefined}
@@ -68,7 +68,7 @@ function Bar({ isPhone, isClosed, isDragging, width, label, children }: BarProps
 }
 
 /** The `palette.bar` space beside the workspace: a header row, then the palettes. It slides fully away and back,
-    and its end edge resizes it; on a phone it is the bottom bar's drawer instead (08 §5, §13.2). */
+    and its end edge resizes it; on a phone it is the bottom bar's drawer instead. */
 export function PaletteSpace(props: PaletteSpaceProps): ReactNode {
   const { userSettings, findText, isPhone, isClosed, barLayout } = props;
   const sizing = usePaletteWidth(userSettings, barLayout);

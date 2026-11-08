@@ -5,13 +5,13 @@ import type { StoreApi } from 'zustand/vanilla';
 /** One slot on one block in the workspace, like the `times` slot of a `repeat`. */
 export type SlotPlace = { block: BlockId; slot: string };
 
-/** The view state that drawing and keyboard share. Memory only, never in the project, never undone (08 §3). */
+/** The view state that drawing and keyboard share. Memory only, never in the project, never undone. */
 export type EditorView = {
-  // The one block, or slot on it, with keyboard focus in the workspace (08 §13.3).
+  // The one block, or slot on it, with keyboard focus in the workspace.
   focus: { block: BlockId; slot?: string } | undefined;
   selection: BlockId[];
   openPicker: SlotPlace | undefined;
-  // A block a tool asked to show glows for a moment, like a running block (09 §6.2).
+  // A block a tool asked to show glows for a moment, like a running block.
   flashing: BlockId | undefined;
 };
 

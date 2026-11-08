@@ -6,7 +6,7 @@ function messagesFor(fileText: string): string[] {
 }
 
 test('a one-line why comment is fine', () => {
-  expect(messagesFor('// Same time → lower turn first (06 §8).\nrun();')).toEqual([]);
+  expect(messagesFor('// Same time → lower turn first.\nrun();')).toEqual([]);
 });
 
 test('a comment of three lines in a row is too long', () => {

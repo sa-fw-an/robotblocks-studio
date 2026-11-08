@@ -13,7 +13,7 @@ function isText(value: PlainValue): value is string {
   return typeof value === 'string';
 }
 
-// The host hands the names of this kind already in the project as the quick picks (04 §5.4).
+// The host hands the names of this kind already in the project as the quick picks.
 export function NameList(props: PickerProps) {
   const { findText } = useContext(PickerWordsContext);
   // A blank name can't be told apart from no name, so a new name must hold words.

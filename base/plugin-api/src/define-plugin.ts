@@ -15,29 +15,29 @@ import type { TemplateDefinition } from './templates';
 import type { ToolDefinition } from './tools';
 import type { ValueTypeDefinition } from './values';
 
-/** A trigger a plugin reports. An outside trigger, like a key press, keeps a run listening (06 §6.1). */
+/** A trigger a plugin reports. An outside trigger, like a key press, keeps a run listening. */
 export type TriggerDefinition = { name: string; outside?: boolean };
 
-/** One upgrade step: updates the plugin's old saved data to the version `to` (05 §8.1). */
+/** One upgrade step: updates the plugin's old saved data to the version `to`. */
 export type UpgradeStep = {
   to: number;
   // Runs on a copy of the project. It may change only this plugin's blocks, settings and plugin data.
   run(project: Project): void;
 };
 
-/** What a plugin's main.ts holds: everything it adds, plus its code (03 §4.1). */
+/** What a plugin's main.ts holds: everything it adds, plus its code. */
 export type PluginContents = {
   blocks?: BlockDefinition[];
-  // In the order the palette bar shows them (08 §5).
+  // In the order the palette bar shows them.
   palettes?: PaletteDefinition[];
-  // Each sits right after its top block on the palette, or in place of the block it is `insteadOf` (08 §5).
+  // Each sits right after its top block on the palette, or in place of the block it is `insteadOf`.
   templates?: TemplateDefinition[];
-  // From colors.ts. The theme decides the real colours; these are only for names it doesn't list (04 §9).
+  // From colors.ts. The theme decides the real colours; these are only for names it doesn't list.
   colors?: ColorDefaults;
   slotTypes?: SlotTypeDefinition[];
   valueTypes?: ValueTypeDefinition[];
   memory?: PluginMemory;
-  // Short names; the Kernel adds the plugin's name in front, like `logic.printed` (03 §7).
+  // Short names; the Kernel adds the plugin's name in front, like `logic.printed`.
   messages?: string[];
   triggers?: TriggerDefinition[];
   upgrades?: UpgradeStep[];
@@ -47,9 +47,9 @@ export type PluginContents = {
   settings?: SettingDefinition[];
   settingsActions?: SettingsActionDefinition[];
   run?: RunHooks;
-  /** Runs before a paste or a merge adds blocks: renames clashing names, combines plugin data (05 §10). */
+  /** Runs before a paste or a merge adds blocks: renames clashing names, combines plugin data. */
   adjustIncoming?: (incoming: Incoming) => IncomingChanges;
-  /** Runs once when the plugin is switched on: provide services, listen to messages (03 §4.3). */
+  /** Runs once when the plugin is switched on: provide services, listen to messages. */
   start?(api: PluginApi): void | Promise<void>;
   /** Runs once when the plugin is switched off: let go of devices. The Kernel removes the rest. */
   stop?(): void;

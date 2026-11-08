@@ -13,7 +13,7 @@ export default defineBlock({
       do: [{ name: 'turtle.set-color', slots: { color: 70 } }, { name: 'turtle.forward' }],
     },
   },
-  // A number is read as a hue, so 0 is red (04 §6.1).
+  // A number is read as a hue, so 0 is red.
   slots: { color: { type: 'stage.color', default: 0 } },
   run(ctx, { color }) {
     const read = ctx.service<StageService>('stage').readColor(color);

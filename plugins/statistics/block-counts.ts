@@ -3,7 +3,7 @@ import type { Project } from '@rbs/plugin-api';
 /** One bar of the chart: a plugin, its title in the language shown, and how many of its blocks the project holds. */
 export type PluginBar = { plugin: string; title: string; count: number };
 
-// A block's full name starts with its plugin's name: `music.note` belongs to `music` (03 §4.2).
+// A block's full name starts with its plugin's name: `music.note` belongs to `music`.
 function pluginOf(blockName: string): string {
   return blockName.split('.')[0] ?? blockName;
 }

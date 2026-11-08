@@ -9,7 +9,7 @@ const SECONDS_PER_WHOLE_NOTE_AT_ONE_BPM = 240; // 4 quarter notes × 60 seconds
 
 type Stretch = { startSeconds: number; bpm: number; noteValues: string[] };
 
-// The expected start of each note, from exact fractions: one stretch per tempo (07 §6.3).
+// The expected start of each note, from exact fractions: one stretch per tempo.
 function expectedStarts(stretches: Stretch[]): number[] {
   const starts: number[] = [];
   for (const stretch of stretches) {

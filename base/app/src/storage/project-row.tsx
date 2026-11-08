@@ -10,7 +10,7 @@ export type ProjectRowProps = {
   onOpen: () => void;
   onRename: (title: string) => void;
   onDelete: () => void;
-  /** Given only when the project has a backup from before an upgrade (05 §8.1). */
+  /** Given only when the project has a backup from before an upgrade. */
   onDownloadOldVersion?: () => void;
 };
 

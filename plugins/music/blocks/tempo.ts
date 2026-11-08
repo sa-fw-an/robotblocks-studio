@@ -8,6 +8,6 @@ export default defineBlock({
   palette: 'meter',
   shape: 'value',
   gives: 'number',
-  // The tempo this thread plays at now, in quarter notes per minute (07 §7).
+  // The tempo this thread plays at now, in quarter notes per minute.
   run: (ctx) => tempoAt(ctx, settingsOf(ctx), ctx.memory(musicMemory), ctx.now()),
 });

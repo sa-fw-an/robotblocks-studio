@@ -25,7 +25,7 @@ const NO_OUTLINE_STYLE: CSSProperties = { outline: 'none' };
 const LOWEST_TEMPO = 30;
 const HIGHEST_TEMPO = 1000;
 
-/** Writes the recording as blocks in one edit step, so one undo takes it back (05 §4.3). */
+/** Writes the recording as blocks in one edit step, so one undo takes it back. */
 function makeKeyboardBlocks(api: PluginApi, notes: readonly RecordedNote[], bpm: number): void {
   const tools = api.services.get<ToolsService>('tools');
   // The new stack can go anywhere, so its pitches are spelled for the project's key setting.
@@ -59,7 +59,7 @@ function computerKeyHandlers(hands: KeyHands, keys: readonly PianoKey[]) {
   };
 }
 
-// The pitch, hertz and drum blocks in the tool block's mouth pick the keys (04 §11.4).
+// The pitch, hertz and drum blocks in the tool block's mouth pick the keys.
 function useSetupKeys(api: PluginApi, toolWindow: ToolProps['toolWindow']): ToolKey[] {
   const [setupKeys] = useState(() => {
     const tools = api.services.get<ToolsService>('tools');

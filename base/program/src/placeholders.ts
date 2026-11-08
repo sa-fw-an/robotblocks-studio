@@ -7,7 +7,7 @@ export function pluginNameOf(fullName: string): string {
   return dot === -1 ? fullName : fullName.slice(0, dot);
 }
 
-// A plugin whose upgrade failed keeps its old saved version, so its blocks stay placeholders (05 §13).
+// A plugin whose upgrade failed keeps its old saved version, so its blocks stay placeholders.
 function isPluginUpToDate(project: Project, pluginName: string, setup: ProgramSetup): boolean {
   const installed = setup.plugins.find((plugin) => plugin.name === pluginName);
   if (installed === undefined) return false;
@@ -15,7 +15,7 @@ function isPluginUpToDate(project: Project, pluginName: string, setup: ProgramSe
   return saved === undefined || saved.version >= installed.version;
 }
 
-// Placeholder status is worked out, never saved, so the block's data stays exactly as it was (05 §9.2).
+// Placeholder status is worked out, never saved, so the block's data stays exactly as it was.
 export function findDefinition(
   project: Project,
   block: ProjectBlock,

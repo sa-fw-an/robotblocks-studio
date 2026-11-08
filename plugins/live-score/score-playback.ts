@@ -6,7 +6,7 @@ import type { LiveNote } from './live-score';
 export type NotePart = 'pitches' | 'drums';
 
 const CHANNEL = 'live-score';
-// A preview is quiet, and a pointed-at note is short, so sweeping the score stays calm (11 §6.4).
+// A preview is quiet, and a pointed-at note is short, so sweeping the score stays calm.
 const VOLUME = 30;
 const LONGEST_PREVIEW_SECONDS = 0.4;
 // A bar starts this long after the click, so its first note is booked ahead of the sound clock.
@@ -63,7 +63,7 @@ export function playNotesInTime(
   ]);
   // Every instrument is ready first, so no booking has to wait for one to load.
   void sound.load([...new Set(instruments)]).then(() => {
-    // Bookings take run times; this is the run time the sound clock is at now (07 §3.2).
+    // Bookings take run times; this is the run time the sound clock is at now.
     const runNow = time.now() - time.toClockTime(0);
     for (const note of notes) {
       bookNote(sound, note, runNow + LEAD_SECONDS + note.start - first.start);

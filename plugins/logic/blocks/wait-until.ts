@@ -7,7 +7,7 @@ export default defineBlock({
   shape: 'command',
   slots: { test: { type: 'yes-no', default: false, lazy: true } },
   *run(ctx) {
-    // The test is a lazy slot that may pause, so it is checked in a loop, not with waitUntilTrue (06 §7.3).
+    // The test is a lazy slot that may pause, so it is checked in a loop, not with waitUntilTrue.
     while (!(yield* ctx.value('test'))) {
       yield* ctx.wait(FRAME_SECONDS);
     }

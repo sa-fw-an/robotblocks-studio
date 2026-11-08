@@ -47,7 +47,7 @@ type Reading = {
   form: BlockForm;
   look: BlockLook | undefined;
   label: string;
-  // The "…3" badge's words on a collapsed block, saying how many blocks it hides (08 §4.4).
+  // The "…3" badge's words on a collapsed block, saying how many blocks it hides.
   hiddenWords: string | undefined;
 };
 
@@ -62,7 +62,7 @@ function readBlock(layout: Layout, id: BlockId, isInSlot: boolean): Reading {
   if (block === undefined) throw new Error(`There is no block with the id ${id}`);
   const look = layout.findLook(block.name);
   const form = readBlockForm((name) => layout.findLook(name)?.definition, block, isInSlot);
-  // A placeholder has no words of its own, so it shows its name without the plugin (08 §4.4).
+  // A placeholder has no words of its own, so it shows its name without the plugin.
   const label = look?.text.label ?? shortNameOf(block.name);
   return { id, block, form, look, label, hiddenWords: readHiddenWords(layout, id, block) };
 }
@@ -78,14 +78,14 @@ function placeHiddenBadge(
   return { words: hiddenWords, left, width };
 }
 
-// The words sit on the left and the block is as wide as they need, down to a minimum (08 §4.2).
+// The words sit on the left and the block is as wide as they need, down to a minimum.
 function measureBody(layout: Layout, reading: Reading): number {
   const { block, form, look, label } = reading;
   const shownSlots = Object.entries(form.slots).filter(
     ([slot, definition]) => !isSlotHidden(definition, block.slots?.[slot]),
   );
   const slotNames = shownSlots.map(([slot]) => look?.text.slots[slot] ?? slot);
-  // The slots' plugs reach a plug's width inside the body, so the words must end before them (04 §9.1).
+  // The slots' plugs reach a plug's width inside the body, so the words must end before them.
   const plugRoom = slotNames.length > 0 ? PLUG_WIDTH : 0;
   const nameWidth =
     slotNames.length >= 2 ? widest(layout, slotNames, SLOT_NAME_FONT_SIZE) + TEXT_PADDING : 0;
@@ -100,11 +100,11 @@ function measureBody(layout: Layout, reading: Reading): number {
   const mouthLabels = Object.values(look?.text.mouths ?? {});
   const mouthWidth = widest(layout, mouthLabels, BLOCK_FONT_SIZE) + 2 * TEXT_PADDING;
   const plug = form.shape === 'value' || form.shape === 'yes-no' ? PLUG_WIDTH : 0;
-  // Whole px keep the right edge and the slots on the pixel grid (04 §9.1).
+  // Whole px keep the right edge and the slots on the pixel grid.
   return plug + Math.ceil(Math.max(MIN_BODY_WIDTH, labelWidth, mouthWidth));
 }
 
-// Each mouth grows with the stack inside it; with two or more, each has its own label row (08 §4.2).
+// Each mouth grows with the stack inside it; with two or more, each has its own label row.
 function layoutMouths(layout: Layout, { block, form, look }: Reading, place: Place): MouthColumn {
   const column: MouthColumn = { places: [], plan: [], width: 0, bottom: place.y };
   const innerPlace = { ...place, x: place.x + ARM_WIDTH, depth: place.depth + 1 };
@@ -114,7 +114,7 @@ function layoutMouths(layout: Layout, { block, form, look }: Reading, place: Pla
     // A mouth below another always has its own row, so the bar between them has room for its corners.
     if (label !== undefined || column.places.length > 0) column.bottom += ROW_HEIGHT;
     const inner = layoutChain(layout, block.inside?.[mouth], { ...innerPlace, y: column.bottom });
-    // An empty mouth keeps a minimum height, so there is a place to drop (08 §4.2).
+    // An empty mouth keeps a minimum height, so there is a place to drop.
     const height = Math.max(ROW_HEIGHT, inner.height);
     column.places.push({ mouth, x: innerPlace.x, y: column.bottom, label, labelY });
     column.plan.push({ top: column.bottom, bottom: column.bottom + height });
@@ -124,7 +124,7 @@ function layoutMouths(layout: Layout, { block, form, look }: Reading, place: Pla
   return column;
 }
 
-// A foot closes the last mouth; Start and End end in a point (04 §4).
+// A foot closes the last mouth; Start and End end in a point.
 function heightBelowMouths(form: BlockForm): number {
   const foot = form.mouths.length > 0 ? FOOT_HEIGHT : 0;
   const point = form.shape === 'start' || form.shape === 'end' ? END_POINT_DEPTH : 0;
@@ -171,7 +171,7 @@ function makeBox(reading: Reading, place: Place, measured: Measured): BlockBox {
   };
 }
 
-// A plain value block is as wide as its value, and has no words of its own (04 §4.4).
+// A plain value block is as wide as its value, and has no words of its own.
 function measurePlainBlock(layout: Layout, reading: Reading, place: Place): Size {
   const slots = layoutPlainSlot(layout, reading, { left: place.x, top: place.y });
   const bodyWidth = slots.boxes[0]?.boxWidth ?? MIN_BODY_WIDTH;
@@ -206,7 +206,7 @@ function measureBlock(layout: Layout, id: BlockId, place: Place): Size {
   return size;
 }
 
-// A saved piece is reused only if its block's data and every block it holds are unchanged (08 §15).
+// A saved piece is reused only if its block's data and every block it holds are unchanged.
 function isStillGood(layout: Layout, saved: SavedPiece, data: string, isInSlot: boolean): boolean {
   return (
     saved.data === data &&
@@ -221,7 +221,7 @@ function makePiece(layout: Layout, id: BlockId, isInSlot: boolean, data: string)
   return { data, isInSlot, held: inner.held, piece: { ...size, boxes: inner.boxes } };
 }
 
-// Each block is measured once and kept as a piece; a changed block re-measures itself and its holders (08 §15).
+// Each block is measured once and kept as a piece; a changed block re-measures itself and its holders.
 function findPiece(layout: Layout, id: BlockId, isInSlot: boolean): Piece {
   const found = layout.pieces.next.get(id);
   if (found?.isInSlot === isInSlot) return found.piece;
@@ -253,7 +253,7 @@ function layoutChain(layout: Layout, first: BlockId | undefined, place: Place): 
   return size;
 }
 
-/** Lays out one stack at 100%: blocks are laid out once, and zoom is only a CSS scale (08 §7). Gives back `last` if nothing in the stack changed. */
+/** Lays out one stack at 100%: blocks are laid out once, and zoom is only a CSS scale. Gives back `last` if nothing in the stack changed. */
 export function layoutStack(
   parts: LayoutParts,
   stack: Stack,

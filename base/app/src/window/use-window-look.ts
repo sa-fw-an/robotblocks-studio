@@ -5,7 +5,7 @@ import { THEMES } from '../themes/theme-list';
 import { themeVariables } from '../themes/theme-variables';
 import { useMediaQuery } from './use-media-query';
 
-// Percent of the browser's own text size, so the window still follows browser zoom (09 §8.1).
+// Percent of the browser's own text size, so the window still follows browser zoom.
 const TEXT_SCALES: Record<string, string> = {
   small: '87.5%',
   normal: '100%',
@@ -23,7 +23,7 @@ export type WindowLook = {
   direction: string;
 };
 
-/** The theme a theme choice shows. "Follow system" picks High contrast for "more contrast", else Light or Dark from the device (09 §8). */
+/** The theme a theme choice shows. "Follow system" picks High contrast for "more contrast", else Light or Dark from the device. */
 export function themeShown(
   themeChoice: string,
   isDarkPreferred: boolean,
@@ -40,7 +40,7 @@ function useThemeName(themeChoice: string): string {
   return themeShown(themeChoice, isDarkPreferred, isMoreContrastPreferred);
 }
 
-/** Puts the theme's CSS variables, the text size, the language and its direction on the page. All switch live (09 §8, §13.2). */
+/** Puts the theme's CSS variables, the text size, the language and its direction on the page. All switch live. */
 export function useWindowLook(look: WindowLook): void {
   const theme = THEMES[useThemeName(look.themeChoice)] ?? lightTheme;
   const { blockStyle, textSize, colorDefaults, language, direction } = look;

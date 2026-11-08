@@ -5,7 +5,7 @@ import type { PartState } from './part-events';
 import type { PlayedNote } from './played-notes';
 import type { ScoreMeter } from './services';
 
-// The music plugin's own defaults, used when a project has no music settings (11 §5.5).
+// The music plugin's own defaults, used when a project has no music settings.
 const DEFAULT_TEMPO = 90;
 const DEFAULT_METER: ScoreMeter = { beatsPerBar: 4, beatValue: makeFraction(1, 4) };
 const DEFAULT_A4 = 440;

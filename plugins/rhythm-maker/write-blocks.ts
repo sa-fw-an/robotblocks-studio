@@ -11,7 +11,7 @@ import type {
 import { cellStarts } from './rulers';
 import type { Ruler, RulerCell } from './rulers';
 
-// Ids only need to be new inside this project (05 §3.1). Numbered ids keep the golden files the same each time.
+// Ids only need to be new inside this project. Numbered ids keep the golden files the same each time.
 const ID_START = 'rm';
 // In workspace units: the first action goes right of the tool block, and each drum's action right of the one before.
 const GAP_BESIDE_TOOL = 360;

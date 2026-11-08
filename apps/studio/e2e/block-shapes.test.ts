@@ -5,7 +5,7 @@ import { openApp, openFile } from './app-page';
 
 const SHAPE_GALLERY = new URL('../tests/projects/shape-gallery.json', import.meta.url);
 
-// Block sizes in whole px (04 §9.1).
+// Block sizes in whole px.
 const ARM_WIDTH = 12;
 const PLUG_WIDTH = 12;
 const ROW_HEIGHT = 32;
@@ -187,7 +187,7 @@ test('an empty slot is drawn as a dent in the block’s colour, not a white box'
 }) => {
   const blocks = await openGallery(page);
 
-  // A start's empty name is hidden (08 §4.2), so print's empty value is the empty slot here.
+  // A start's empty name is hidden, so print's empty value is the empty slot here.
   const emptyValue = find(blocks, 'pr3').valueBoxes[0];
   const filledName = find(blocks, 's3').valueBoxes[0];
   expect(emptyValue?.fill).toBeDefined();

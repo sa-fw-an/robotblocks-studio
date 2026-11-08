@@ -8,11 +8,11 @@ type ShownBlockParts = {
   toolStore: ToolStore;
   project: ProjectSource;
   showBlock: (block: BlockId) => void;
-  // Switches a phone to its Blocks tab (09 §4).
+  // Switches a phone to its Blocks tab.
   showBlocks: () => void;
 };
 
-/** Shows each block a tool asks for with `api.tools.showBlock`. A block not in the project does nothing (09 §6.2). */
+/** Shows each block a tool asks for with `api.tools.showBlock`. A block not in the project does nothing. */
 export function useShownBlocks(parts: ShownBlockParts): void {
   const { toolStore, project, showBlock, showBlocks } = parts;
   useEffect(

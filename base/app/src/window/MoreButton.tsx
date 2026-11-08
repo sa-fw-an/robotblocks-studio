@@ -21,7 +21,7 @@ function listItems({ parts, moved }: MoreButtonProps): MenuItem[] {
   }));
 }
 
-/** The toolbar's More (⋯) button and its menu of the plugin pieces that don't fit (09 §3.2). */
+/** The toolbar's More (⋯) button and its menu of the plugin pieces that don't fit. */
 export function MoreButton(props: MoreButtonProps): ReactNode {
   return (
     <MenuButton icon="more" label={props.parts.findText('window.more')} items={listItems(props)} />

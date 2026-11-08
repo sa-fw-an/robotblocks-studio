@@ -1,6 +1,6 @@
 import type { StageEdges, StagePoint } from './services';
 
-// Stage units, not pixels: the drawing scales with the card and never moves (11 §5.2, §9).
+// Stage units, not pixels: the drawing scales with the card and never moves.
 export const STAGE_WIDTH = 1200;
 export const STAGE_HEIGHT = 900;
 

@@ -3,10 +3,10 @@ import { letterIndexOf, NAME_STEPS, readPitchName } from './pitch-names';
 import { SEMITONES_PER_OCTAVE } from './scales';
 import type { MusicPitchesService } from './services';
 
-// Tools preview in equal temperament with A4 at 440 Hz, whatever the project's tuning (07 §8).
+// Tools preview in equal temperament with A4 at 440 Hz, whatever the project's tuning.
 const PREVIEW_A4_HZ = 440;
 
-/** Makes the `music.pitches` service, which reads the pitch names in a tool's blocks (11 §9). */
+/** Makes the `music.pitches` service, which reads the pitch names in a tool's blocks. */
 export function makePitchesService(): MusicPitchesService {
   return {
     semitonesOf(pitch) {

@@ -1,7 +1,7 @@
 import type { ColorDefaults } from '@rbs/plugin-api';
 import type { StageColor } from '../stage/services';
 
-// The default colour for each palette, in the light theme. Each theme has its own table (04 §9).
+// The default colour for each palette, in the light theme. Each theme has its own table.
 export default {
   rhythm: '#FF8700',
   meter: '#FE994F',

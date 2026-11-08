@@ -12,7 +12,7 @@ type WindowDialogProps = {
   children: ReactNode;
 };
 
-/** A dialog over the window, like My Projects. It takes focus when it opens; Escape or Close shuts it and gives focus back (09 §5, §13.1). */
+/** A dialog over the window, like My Projects. It takes focus when it opens; Escape or Close shuts it and gives focus back. */
 export function WindowDialog(props: WindowDialogProps): ReactNode {
   const { title, closeLabel, close, className } = props;
   const titleId = useId();
@@ -23,7 +23,7 @@ export function WindowDialog(props: WindowDialogProps): ReactNode {
   }, []);
   function closeOnEscape(event: KeyboardEvent): void {
     if (event.key !== 'Escape') return;
-    // Escape here closes the dialog only; it must not also stop the program (09 §7.1).
+    // Escape here closes the dialog only; it must not also stop the program.
     event.preventDefault();
     close();
   }

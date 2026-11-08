@@ -16,14 +16,14 @@ import { isToolStack } from './stack-lookup';
 import { clearVisualQueue } from './visual-queue';
 import { endThread, startThreadFromOutside, startTriggeredStacksFromOutside } from './threads';
 
-// The clock is picked at the start of each run; an audio clock that isn't ready falls back (07 §3.1).
+// The clock is picked at the start of each run; an audio clock that isn't ready falls back.
 async function chooseClock(live: LiveRun): Promise<Clock> {
   const provided = live.providedClock;
   if (provided !== undefined && (await provided.ready())) return provided;
   return live.parts.clock;
 }
 
-// Gives false when Stop was pressed while the plugins were getting ready (06 §17).
+// Gives false when Stop was pressed while the plugins were getting ready.
 async function getReady(live: LiveRun): Promise<boolean> {
   const runNumber = live.runNumber;
   live.isPreparing = true;
@@ -38,7 +38,7 @@ async function getReady(live: LiveRun): Promise<boolean> {
 function beginRun(live: LiveRun): void {
   live.status = 'running';
   live.holds = 0;
-  // Run time 0 is clock now plus the look-ahead (07 §3.2).
+  // Run time 0 is clock now plus the look-ahead.
   live.offset = live.runClock.now() + LOOK_AHEAD_SECONDS;
   live.state.blocksAllowed = freeBlocks(live);
   live.parts.timer.start(() => {
@@ -54,7 +54,7 @@ function runStoppedHooks(live: LiveRun): void {
 
 export function stop(live: LiveRun): void {
   live.runNumber += 1;
-  // A camera or microphone asked for during `prepare` must be let go too (04 §11.6).
+  // A camera or microphone asked for during `prepare` must be let go too.
   if (live.isPreparing) {
     live.isPreparing = false;
     runStoppedHooks(live);
@@ -68,7 +68,7 @@ export function stop(live: LiveRun): void {
   sendRunMessage(live.state, 'run.stopped', {});
 }
 
-// Play while running restarts the run (06 §3).
+// Play while running restarts the run.
 export async function play(live: LiveRun, seed: number): Promise<void> {
   stop(live);
   if (!(await getReady(live))) return;
@@ -78,14 +78,14 @@ export async function play(live: LiveRun, seed: number): Promise<void> {
   beginRun(live);
 }
 
-// A clicked stack joins a run at the horizon, or starts a new run that keeps shared memory (06 §3).
+// A clicked stack joins a run at the horizon, or starts a new run that keeps shared memory.
 export async function clickStack(live: LiveRun, top: BlockId, seed: number): Promise<void> {
   if (isToolStack(live.state, top)) return;
   if (live.status !== 'stopped') {
     startThreadFromOutside(live.state, { top, time: horizonRunTime(live) });
     return;
   }
-  // The newest start wins: this cancels a Play still getting ready, as Play cancels a click (06 §3).
+  // The newest start wins: this cancels a Play still getting ready, as Play cancels a click.
   live.runNumber += 1;
   if (!(await getReady(live))) return;
   clearVisualQueue(live.visuals);
@@ -111,7 +111,7 @@ export function resume(live: LiveRun): void {
   sendRunMessage(live.state, 'run.resumed', {});
 }
 
-// Step while stopped starts a run held before its first block (06 §11).
+// Step while stopped starts a run held before its first block.
 export async function step(live: LiveRun, seed: number): Promise<void> {
   if (live.status === 'stopped') {
     await play(live, seed);
@@ -120,7 +120,7 @@ export async function step(live: LiveRun, seed: number): Promise<void> {
     return;
   }
   pause(live);
-  // While something loads, Step only pauses, so no block runs before it is ready (07 §10.2).
+  // While something loads, Step only pauses, so no block runs before it is ready.
   if (live.holds > 0) return;
   runOneBlock(live);
   finishIfDone(live);
@@ -131,7 +131,7 @@ export function setSlow(live: LiveRun, secondsPerBlock: number | undefined): voi
   if (live.status === 'running') live.state.blocksAllowed = freeBlocks(live);
 }
 
-// Outside triggers start at the horizon; an earlier `at` becomes the current run time (07 §3.2).
+// Outside triggers start at the horizon; an earlier `at` becomes the current run time.
 export function triggerFromOutside(
   live: LiveRun,
   name: string,

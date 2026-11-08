@@ -6,7 +6,7 @@ import type { Ruler, RulerCell } from './rulers';
 const DEFAULT_DRUMS = ['snare', 'kick'];
 const WHOLE_NOTE = makeFraction(1, 1);
 
-// A slot holds plain data or a plugged block. Plugged blocks are skipped: working them out needs a run (04 §11.4).
+// A slot holds plain data or a plugged block. Plugged blocks are skipped: working them out needs a run.
 function readNoteValue(slot: ProjectSlotValue | undefined): Fraction | undefined {
   if (typeof slot === 'number') return slot > 0 ? fractionFromNumber(slot) : undefined;
   if (typeof slot !== 'string') return undefined;

@@ -27,7 +27,7 @@ function openBlockMenu(editor: BlockEditor, box: BlockBox, at: Position): void {
   editor.workspace.setState({ menu: { kind: 'block', block: box.id, at } });
 }
 
-// Shift-click, or a tap in select mode, selects; any other tap runs the stack (08 §6.1, §8).
+// Shift-click, or a tap in select mode, selects; any other tap runs the stack.
 function tapBlock(
   editor: BlockEditor,
   project: Project,
@@ -38,7 +38,7 @@ function tapBlock(
   else editor.runStack(findStackTop(findPlaces(project), box.id));
 }
 
-// Dragging a selected block moves every selected block, when there are two or more (08 §8).
+// Dragging a selected block moves every selected block, when there are two or more.
 function listGroupTops(editor: BlockEditor, project: Project, block: BlockId): BlockId[] {
   const { selection } = editor.view.getState();
   if (!listSelectedBlocks(project, selection).has(block)) return [];
@@ -66,11 +66,11 @@ function followDrag(editor: BlockEditor) {
 
 type BlockPress = { box: BlockBox; event: ReactPointerEvent; grab: Position; onTap: () => void };
 
-// A tap on the block body runs its stack; dragging it moves the block and the blocks below (08 §6.1).
+// A tap on the block body runs its stack; dragging it moves the block and the blocks below.
 // A tap on a value box opens its picker from its click instead, so `onTap` says what a tap does.
 function pressBlock(editor: BlockEditor, project: Project, press: BlockPress): void {
   const { box, event, grab } = press;
-  // Alt/Option-drag moves only this block (08 §6.1).
+  // Alt/Option-drag moves only this block.
   const moving: MovingBlocks = { kind: 'existing', block: box.id, justThis: event.altKey };
   followPress(event, {
     onTap: press.onTap,
@@ -86,7 +86,7 @@ function pressBlock(editor: BlockEditor, project: Project, press: BlockPress): v
   });
 }
 
-// A tap on a slot opens its picker (08 §6.1, §11).
+// A tap on a slot opens its picker.
 function tapSlot(editor: BlockEditor, box: BlockBox, slot: SlotBox): void {
   const place = { block: box.id, slot: slot.slot };
   editor.view.setState({ openPicker: place, focus: place });
@@ -95,7 +95,7 @@ function tapSlot(editor: BlockEditor, box: BlockBox, slot: SlotBox): void {
 type ValuePress = { box: BlockBox; slot: SlotBox; event: ReactPointerEvent };
 
 // A drag on a typed value pulls it out as a plain value block, and the slot goes back to its default.
-// A plain value block, or a value no plain block holds (like a dropdown's), drags the whole block (04 §4.4, 08 §6.1).
+// A plain value block, or a value no plain block holds (like a dropdown's), drags the whole block.
 function pressValue(editor: BlockEditor, project: Project, press: ValuePress): void {
   const { box, slot, event } = press;
   const from = { kind: 'slot' as const, block: box.id, slot: slot.slot, index: slot.index };

@@ -36,7 +36,7 @@ export function soundInstrumentOf(assetId: string): string {
   return `media.file-${assetId}`;
 }
 
-// Picture URLs are made from the bytes once; the stage loads a picture by its URL (05 §12).
+// Picture URLs are made from the bytes once; the stage loads a picture by its URL.
 async function loadAsset(api: PluginApi, state: MediaState, asset: ProjectAsset): Promise<void> {
   if (state.urls.has(asset.id)) return;
   const bytes = await api.assets.read(asset);
@@ -49,7 +49,7 @@ async function loadAsset(api: PluginApi, state: MediaState, asset: ProjectAsset)
   }
 }
 
-/** Loads every added file the project's file slots point to, before Play (07 §10.1). */
+/** Loads every added file the project's file slots point to, before Play. */
 export async function loadProjectFiles(api: PluginApi, state: MediaState): Promise<void> {
   const used = new Set(api.program.findSlotValues('file').flatMap((file) => assetIdOf(file) ?? []));
   const assets = api.program.read().assets.filter((asset) => used.has(asset.id));
@@ -66,7 +66,7 @@ export function forgetFiles(state: MediaState): void {
   state.urls.clear();
 }
 
-// A headless render says nothing, asked at each use so a render never silences a live run (07 §13.2).
+// A headless render says nothing, asked at each use so a render never silences a live run.
 // It still gives pictures: the stage records them, so a picture export shows what Play shows.
 function makeService(api: PluginApi, state: MediaState): MediaService {
   return {

@@ -15,7 +15,7 @@ function noteOf(target: EventTarget): Element | null {
   return target instanceof Element ? target.closest(NOTE) : null;
 }
 
-// Clicking a note, or Enter on it, shows the block that played it in the editor (11 §6.4).
+// Clicking a note, or Enter on it, shows the block that played it in the editor.
 function showNoteBlock(api: PluginApi, target: EventTarget): void {
   const note = noteOf(target);
   const block = note?.getAttribute('data-block') ?? null;
@@ -52,7 +52,7 @@ function pickedNoteOf(note: Element | null): PickedNote | null {
   return { noteBlock, at: Number(note.getAttribute('data-start')) };
 }
 
-// Changing notes by keys or by dragging, only in Edit; starting to change a note whose block played more than once says so (11 §6.4).
+// Changing notes by keys or by dragging, only in Edit; starting to change a note whose block played more than once says so.
 // Condensed is a view only, so a try at an edit there says to switch to Separate parts.
 function useNoteChanges(api: PluginApi, keeper: ScoreKeeper, parts: ScoreInputParts) {
   const { say, onPick, isEditing, isCondensed } = parts;
@@ -87,7 +87,7 @@ type ScoreInputParts = {
   isCondensed: boolean;
 };
 
-/** Everything the pointer and the keys do on the score, as the score's event handlers (11 §6.4). A click or tap on a note shows its block and picks it; a double-click or F2 opens a move's numbers. Only Edit changes the blocks, and in Condensed nothing does. */
+/** Everything the pointer and the keys do on the score, as the score's event handlers. A click or tap on a note shows its block and picks it; a double-click or F2 opens a move's numbers. Only Edit changes the blocks, and in Condensed nothing does. */
 export function useScoreInput(api: PluginApi, parts: ScoreInputParts) {
   const { scrollRef, isEditing } = parts;
   // Only Edit opens a move's numbers.

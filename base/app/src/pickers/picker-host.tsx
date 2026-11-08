@@ -23,11 +23,11 @@ type PickerHostProps = {
   findText: FindText;
   announcer: Pick<Announcer, 'announce'>;
   measureText: MeasureText;
-  // The api of a plugin that is on, handed to its pickers (08 §11.1).
+  // The api of a plugin that is on, handed to its pickers.
   apiFor: (plugin: string) => PluginApi;
   // Where the slot is drawn now, so the picker opens next to it.
   findSlotBox: (place: SlotPlace) => ScreenBox | undefined;
-  // Called once per committed change; the caller makes it one `setSlot` edit step (05 §4.3).
+  // Called once per committed change; the caller makes it one `setSlot` edit step.
   onCommit: (place: SlotPlace, before: PlainValue, after: PlainValue) => void;
 };
 
@@ -44,7 +44,7 @@ function pluginOf(fullName: string): string {
   return fullName.split('.')[0] ?? fullName;
 }
 
-// A plugin's slot type, like `stage.color`, has a dot; a base slot type has none (04 §5.2).
+// A plugin's slot type, like `stage.color`, has a dot; a base slot type has none.
 function pickerPluginOf(openSlot: OpenSlot): string {
   const slotType = openSlot.definition.type;
   return slotType.includes('.') ? pluginOf(slotType) : pluginOf(openSlot.blockName);
@@ -55,7 +55,7 @@ function isSameValue(first: PlainValue, second: PlainValue): boolean {
   return JSON.stringify(first) === JSON.stringify(second);
 }
 
-// A picker ends with a commit, a cancel, or a tap away (or the sheet's close) that commits what was last picked (08 §11.1).
+// A picker ends with a commit, a cancel, or a tap away (or the sheet's close) that commits what was last picked.
 function usePickerEnding({ place, openSlot, close, onCommit }: OpenPickerProps) {
   const lastPreview = useRef<{ value: PlainValue } | undefined>(undefined);
   function commit(value: PlainValue): void {
@@ -105,7 +105,7 @@ function OpenPicker(props: OpenPickerProps) {
   );
 }
 
-/** Shows the picker for the slot in the editor view's `openPicker`, next to that slot. One at a time (08 §11). */
+/** Shows the picker for the slot in the editor view's `openPicker`, next to that slot. One at a time. */
 export function PickerHost({ view, source, registry, ...host }: PickerHostProps) {
   const place = useStore(view, (state) => state.openPicker);
   const subscribe = useCallback((listener: () => void) => source.subscribe(listener), [source]);
@@ -118,7 +118,7 @@ export function PickerHost({ view, source, registry, ...host }: PickerHostProps)
   );
   const isGone = place !== undefined && (openSlot === undefined || Picker === undefined);
 
-  // The block was deleted, or its plugin turned off: the picker closes without saving (08 §16).
+  // The block was deleted, or its plugin turned off: the picker closes without saving.
   useEffect(() => {
     if (isGone) view.setState({ openPicker: undefined });
   }, [isGone, view]);

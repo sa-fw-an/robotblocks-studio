@@ -12,7 +12,7 @@ function viewMiddle(editor: BlockEditor): { x: number; y: number } {
   return toWorld(editor.workspace.getState().camera, middle);
 }
 
-/** Whether a drag, menu, bubble or picker is open. Escape closes it first; only then does Escape reach the app's Stop key (09 §7.1). */
+/** Whether a drag, menu, bubble or picker is open. Escape closes it first; only then does Escape reach the app's Stop key. */
 export function hasSomethingOpen(editor: BlockEditor): boolean {
   const view = editor.workspace.getState();
   const isOpen = [view.drag, view.menu, view.helpBlock, view.warningBlock].some(
@@ -27,7 +27,7 @@ function closeEverything(editor: BlockEditor): void {
   editor.view.setState({ openPicker: undefined });
 }
 
-// Gives back true when the key was copy or paste. A key the editor uses is marked as used (09 §7.1).
+// Gives back true when the key was copy or paste. A key the editor uses is marked as used.
 function pressCopyKey(editor: BlockEditor, event: KeyboardEvent): boolean {
   if (!event.ctrlKey && !event.metaKey) return false;
   const focused = editor.view.getState().focus?.block;
@@ -42,7 +42,7 @@ function pressCopyKey(editor: BlockEditor, event: KeyboardEvent): boolean {
   return true;
 }
 
-/** The editor's own keys in the workspace: copy, paste, the view keys and Escape. Ignored while a text box has focus (08 §13.3). */
+/** The editor's own keys in the workspace: copy, paste, the view keys and Escape. Ignored while a text box has focus. */
 export function pressWorkspaceKey(editor: BlockEditor, event: KeyboardEvent): void {
   if (isTyping(event.target) || pressCopyKey(editor, event) || pressViewKey(editor, event)) return;
   if (event.key !== 'Escape' || !hasSomethingOpen(editor)) return;

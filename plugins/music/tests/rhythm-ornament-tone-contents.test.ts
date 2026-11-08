@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import main from '../main';
 
-// Step 4's Rhythm, Ornament and Tone blocks from 11 §5.5. The synth design blocks wait for the Timbre tool.
+// The Rhythm, Ornament and Tone blocks. The synth design blocks wait for the Timbre tool.
 const RHYTHM_ORNAMENT_TONE = [
   'multiply-note-value',
   'swing',

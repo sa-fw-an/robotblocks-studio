@@ -1,10 +1,10 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import type { SoundOutput } from './sound-output';
 
-/** What the status bar says about sound: nothing, or one of the hints in 07 §10.1 and §11. */
+/** What the status bar says about sound: nothing, or one of its loading or audio hints. */
 type SoundHint = 'none' | 'loading' | 'tapToTurnOn' | 'pausedByDevice';
 
-// "Loading sounds…" shows only when loading takes longer than this (07 §10.1).
+// "Loading sounds…" shows only when loading takes longer than this.
 const LOADING_HINT_DELAY_MILLISECONDS = 300;
 
 type StatusFacts = { isLoading: boolean; isOn: boolean; wasOn: boolean };
@@ -17,13 +17,13 @@ type SoundStatus = {
   tell(): void;
 };
 
-// A piece's view gets only its plugin's `api`, so each started plugin's status is found by its `api` (09 §3.1).
+// A piece's view gets only its plugin's `api`, so each started plugin's status is found by its `api`.
 const statuses = new WeakMap<PluginApi, SoundStatus>();
 
 function hintFor(facts: StatusFacts): SoundHint {
   if (facts.isLoading) return 'loading';
   if (facts.isOn) return 'none';
-  // The system stopped sound that was on, as for a phone call or sleep (07 §11).
+  // The system stopped sound that was on, as for a phone call or sleep.
   return facts.wasOn ? 'pausedByDevice' : 'tapToTurnOn';
 }
 
@@ -40,7 +40,7 @@ export function startSoundStatus(api: PluginApi, output: SoundOutput): void {
       return () => listeners.delete(listener);
     },
     tell() {
-      // A new hint is said once through the app's one announcer, so the status bar needs no live region (09 §13.1).
+      // A new hint is said once through the app's one announcer, so the status bar needs no live region.
       const hint = hintFor(facts);
       if (hint !== saidHint && hint !== 'none') api.announce(`hints.${hint}`);
       saidHint = hint;
@@ -61,7 +61,7 @@ export function findSoundStatus(api: PluginApi): SoundStatus {
   return status;
 }
 
-/** Waits for `loading`, saying "Loading sounds…" if it takes a while (07 §10.1). */
+/** Waits for `loading`, saying "Loading sounds…" if it takes a while. */
 export async function showWhileLoading(api: PluginApi, loading: Promise<unknown>): Promise<void> {
   const status = findSoundStatus(api);
   const timer = setTimeout(() => {

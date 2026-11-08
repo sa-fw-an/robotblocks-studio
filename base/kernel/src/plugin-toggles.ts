@@ -5,7 +5,7 @@ function findInfo(catalog: readonly PluginInfo[], plugin: string): PluginInfo | 
   return catalog.find((info) => info.name === plugin);
 }
 
-/** The plugins this one needs, and their needs in turn, that are off: turning it on turns them on too (03 §11.1). */
+/** The plugins this one needs, and their needs in turn, that are off: turning it on turns them on too. */
 export function findNeedsThatAreOff(
   catalog: readonly PluginInfo[],
   on: readonly string[],
@@ -21,7 +21,7 @@ export function findNeedsThatAreOff(
   return found;
 }
 
-/** The plugins that are on and need this one, directly or through another: turning it off turns them off too (03 §11.1). */
+/** The plugins that are on and need this one, directly or through another: turning it off turns them off too. */
 export function findPluginsThatNeed(
   catalog: readonly PluginInfo[],
   on: readonly string[],
@@ -40,7 +40,7 @@ export function findPluginsThatNeed(
   return found;
 }
 
-/** The user's changes after turning these plugins on. Their needs are added when the set loads (03 §8.1). */
+/** The user's changes after turning these plugins on. Their needs are added when the set loads. */
 export function turnPluginsOn(
   preset: Preset,
   changes: PresetChanges,
@@ -53,7 +53,7 @@ export function turnPluginsOn(
   };
 }
 
-/** The user's changes after turning these plugins off. A need nothing chose any more goes off by itself (03 §11.1). */
+/** The user's changes after turning these plugins off. A need nothing chose any more goes off by itself. */
 export function turnPluginsOff(changes: PresetChanges, plugins: readonly string[]): PresetChanges {
   return {
     pluginsOn: changes.pluginsOn.filter((plugin) => !plugins.includes(plugin)),

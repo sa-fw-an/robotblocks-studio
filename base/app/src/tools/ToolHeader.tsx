@@ -3,7 +3,7 @@ import type { ToolWindowMode } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import { Icon, IconButton, isIconName } from '@rbs/plugin-api';
 
-/** What the header's buttons do to their window (09 §6.2). */
+/** What the header's buttons do to their window. */
 export type HeaderActions = {
   toggleRolledUp: () => void;
   toggleMaximized: () => void;
@@ -44,7 +44,7 @@ function FloatingButtons(props: ToolHeaderProps): ReactNode {
   );
 }
 
-/** A tool window's title bar: its icon and title, which drag it, and its buttons (09 §6.2). */
+/** A tool window's title bar: its icon and title, which drag it, and its buttons. */
 export function ToolHeader(props: ToolHeaderProps): ReactNode {
   const { findText, actions, mode, startDrag } = props;
   return (

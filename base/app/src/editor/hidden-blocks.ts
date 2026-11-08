@@ -3,7 +3,7 @@ import { markStack } from '@rbs/program';
 import { findPlaces } from './project-places';
 import type { Places } from './project-places';
 
-/** How many blocks a collapsed block hides: every block in its mouths. An expanded block hides none (08 §4.4). */
+/** How many blocks a collapsed block hides: every block in its mouths. An expanded block hides none. */
 export function countHiddenBlocks(project: Project, id: BlockId): number {
   const block = project.blocks[id];
   if (block?.collapsed !== true) return 0;
@@ -12,7 +12,7 @@ export function countHiddenBlocks(project: Project, id: BlockId): number {
   return hidden.size;
 }
 
-/** Every collapsed block that hides this one, outermost first. Empty when the block shows (08 §12). */
+/** Every collapsed block that hides this one, outermost first. Empty when the block shows. */
 function listHidingBlocks(project: Project, places: Places, id: BlockId): BlockId[] {
   const hiding: BlockId[] = [];
   for (let place = places.get(id); place !== undefined;) {
@@ -26,7 +26,7 @@ function listHidingBlocks(project: Project, places: Places, id: BlockId): BlockI
   return hiding;
 }
 
-/** A failed block that collapsed blocks hide, and those blocks, outermost first (08 §12). */
+/** A failed block that collapsed blocks hide, and those blocks, outermost first. */
 export type HiddenProblem = { block: BlockId; hiding: BlockId[] };
 
 /** The failed blocks that can't be seen because a collapsed block hides them, in the order they failed. */

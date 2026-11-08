@@ -2,7 +2,7 @@ import { definePlugin } from '@rbs/plugin-api';
 import type { ExporterDefinition } from '@rbs/plugin-api';
 import { svgToPng } from './svg-to-png';
 
-// The base draws the blocks, since only the editor knows how they look (11 §6.2).
+// The base draws the blocks, since only the editor knows how they look.
 const SVG_EXPORTER: ExporterDefinition = {
   name: 'svg',
   label: 'export-blocks-image.svgLabel',

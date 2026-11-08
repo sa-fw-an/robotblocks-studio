@@ -15,7 +15,7 @@ function between(from: Camera, to: Camera, share: number): Camera {
 }
 
 /** Moves the view calmly to `target`, then calls `whenDone`. The time is a theme variable: 0 under reduced motion,
- * so the view jumps (08 §14). A pan or zoom by the user stops the glide where it is. */
+ * so the view jumps. A pan or zoom by the user stops the glide where it is. */
 export function glideCamera(editor: BlockEditor, target: Camera, whenDone: () => void): void {
   const workspace = editor.elements.workspace;
   const duration =

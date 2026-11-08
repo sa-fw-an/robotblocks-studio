@@ -1,6 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 
-// A plain value block: it shows only its number (04 §4.4).
+// A plain value block: it shows only its number.
 export default defineBlock({
   name: 'number',
   palette: 'number',

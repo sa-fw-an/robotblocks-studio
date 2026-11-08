@@ -7,7 +7,7 @@ import { MenuButton } from './MenuButton';
 import { ShortcutsDialog } from './ShortcutsDialog';
 import { WindowDialog } from './WindowDialog';
 
-// The dialogs the Help menu opens (09 §11).
+// The dialogs the Help menu opens.
 type HelpDialog = 'blockHelp' | 'shortcuts' | 'about' | undefined;
 
 function listItems(findText: FindText, open: (dialog: HelpDialog) => void): MenuItem[] {
@@ -40,7 +40,7 @@ type HelpButtonProps = {
   findText: FindText;
   // The editor's list of every block with its help, which Block help shows. It closes Block help with `showBlocks`.
   blockHelp: (showBlocks: () => void) => ReactNode;
-  // On a phone, an example taken out of Block help needs the Blocks tab to land in (09 §4).
+  // On a phone, an example taken out of Block help needs the Blocks tab to land in.
   showBlocks: () => void;
   // Shown in About.
   appVersion: string;
@@ -69,7 +69,7 @@ function OpenDialog(props: HelpButtonProps & { dialog: HelpDialog; close: () => 
   return null;
 }
 
-/** The toolbar's Help button and the Help menu it opens: Block help, Keyboard shortcuts and About (09 §3.2, §7, §11). */
+/** The toolbar's Help button and the Help menu it opens: Block help, Keyboard shortcuts and About. */
 export function HelpButton(props: HelpButtonProps): ReactNode {
   const { findText } = props;
   const [dialog, setDialog] = useState<HelpDialog>();

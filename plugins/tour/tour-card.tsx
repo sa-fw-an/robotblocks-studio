@@ -112,7 +112,7 @@ type StepWordsProps = {
   count: number;
 };
 
-// The count and the words are read out at each step, as a polite live region (09 §13.1).
+// The count and the words are read out at each step, as a polite live region.
 function StepWords({ api, titleId, step, number, count }: StepWordsProps): ReactNode {
   const countWords = api.text
     .find('stepCount')
@@ -136,7 +136,7 @@ function StepWords({ api, titleId, step, number, count }: StepWordsProps): React
   );
 }
 
-// Escape here ends the tour only; it must not also stop the program (09 §7.1).
+// Escape here ends the tour only; it must not also stop the program.
 function endOnEscape(event: KeyboardEvent, end: () => void): void {
   if (event.key !== 'Escape') return;
   event.preventDefault();

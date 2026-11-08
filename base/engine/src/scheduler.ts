@@ -1,7 +1,7 @@
 import type { EngineState } from './engine-state';
 import type { Thread } from './thread';
 
-// Earliest time first, then lowest turn number, so every run gives the same order (06 §8).
+// Earliest time first, then lowest turn number, so every run gives the same order.
 function comesBefore(first: Thread, second: Thread): boolean {
   if (first.time !== second.time) return first.time < second.time;
   return first.turn < second.turn;

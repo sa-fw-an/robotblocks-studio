@@ -5,7 +5,7 @@ export default defineBlock({
   palette: 'sensors',
   shape: 'value',
   gives: 'number',
-  // The thread's run time, not the wall clock, so the same run always gives the same times (06 §10).
+  // The thread's run time, not the wall clock, so the same run always gives the same times.
   run(ctx) {
     return ctx.now();
   },

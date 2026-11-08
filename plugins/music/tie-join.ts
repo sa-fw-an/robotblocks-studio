@@ -92,7 +92,7 @@ function holdFrom(before: PlannedNote | undefined, note: PlannedNote): PlannedNo
 }
 
 /** Joins back-to-back notes with the same pitches into one longer note, as `tie` does, then holds
- * each pitch a note shares with the note right before it, like a tie on one note of a chord (11 §5.5). */
+ * each pitch a note shares with the note right before it, like a tie on one note of a chord. */
 export function joinTiedNotes(notes: readonly PlannedNote[]): PlannedNote[] {
   const held: PlannedNote[] = [];
   for (const note of joinSamePitches(notes)) held.push(holdFrom(held.at(-1), note));

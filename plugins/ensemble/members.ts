@@ -13,7 +13,7 @@ export const THREAD_NAME_SLOTS = {
 } satisfies SlotDefinitions;
 
 /** Names each start stack, in stack order: its new name from `set-name`, else its start block's.
- * A second stack with the same name is "name 2", a third "name 3" (11 §9). */
+ * A second stack with the same name is "name 2", a third "name 3". */
 export function nameMembers(
   starts: readonly Member[],
   newNames: Readonly<Record<string, string>>,

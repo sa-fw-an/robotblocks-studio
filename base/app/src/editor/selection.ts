@@ -7,14 +7,14 @@ function listExisting(project: Project, selection: readonly BlockId[]): BlockId[
   return selection.filter((id) => id in project.blocks);
 }
 
-/** Every block the selection covers: each selected block and everything below and inside it (08 §8). */
+/** Every block the selection covers: each selected block and everything below and inside it. */
 export function listSelectedBlocks(project: Project, selection: readonly BlockId[]): Set<BlockId> {
   const covered = new Set<BlockId>();
   for (const id of listExisting(project, selection)) markStack(project, id, covered);
   return covered;
 }
 
-/** The selected blocks that no other selected block covers. Each moves, copies and deletes with the blocks below it (08 §8). */
+/** The selected blocks that no other selected block covers. Each moves, copies and deletes with the blocks below it. */
 export function listSelectedTops(project: Project, selection: readonly BlockId[]): BlockId[] {
   const existing = listExisting(project, selection);
   const coveredByOthers = new Set<BlockId>();
@@ -27,7 +27,7 @@ export function listSelectedTops(project: Project, selection: readonly BlockId[]
   return existing.filter((id) => !coveredByOthers.has(id));
 }
 
-/** Shift-click, or a tap in select mode: adds the block to the selection, or takes it out (08 §8). */
+/** Shift-click, or a tap in select mode: adds the block to the selection, or takes it out. */
 export function toggleSelected(view: EditorViewStore, block: BlockId): void {
   const { selection } = view.getState();
   const isSelected = selection.includes(block);
@@ -36,7 +36,7 @@ export function toggleSelected(view: EditorViewStore, block: BlockId): void {
   });
 }
 
-/** `Ctrl/Cmd A`: selects every stack, so every block is covered (08 §8). */
+/** `Ctrl/Cmd A`: selects every stack, so every block is covered. */
 export function selectAll(view: EditorViewStore, project: Project): void {
   view.setState({ selection: project.stacks.map((stack) => stack.top) });
 }

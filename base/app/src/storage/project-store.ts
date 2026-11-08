@@ -3,7 +3,7 @@ import { isFields } from '@rbs/program';
 import type { Fields } from '@rbs/program';
 import type { Database, Write } from './database';
 
-/** One row of My Projects, read without opening the whole project (10 §7.1). */
+/** One row of My Projects, read without opening the whole project. */
 export type ProjectSummary = {
   id: string;
   title: string;
@@ -12,7 +12,7 @@ export type ProjectSummary = {
   plugins: string[];
 };
 
-const JSON_INDENT = 2; // the same layout the Program writes (05 §7.4)
+const JSON_INDENT = 2; // the same layout the Program writes
 
 function pluginNames(plugins: unknown): string[] {
   if (!Array.isArray(plugins)) return [];
@@ -21,7 +21,7 @@ function pluginNames(plugins: unknown): string[] {
   );
 }
 
-// Stored data may come from a damaged or newer app, so it is checked like a file (13 §3.3).
+// Stored data may come from a damaged or newer app, so it is checked like a file.
 function readFields(projectText: string): Fields | undefined {
   try {
     const data: unknown = JSON.parse(projectText);

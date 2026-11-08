@@ -49,14 +49,14 @@ type Opened = { database: Database; channelName: string };
 function connectRunSource(base: Base, pluginSet: PluginSet) {
   return connectRun({
     engine: followCurrentEngine(pluginSet),
-    // The base's listeners stay across rebuilds, so the first Kernel's messages always work (03 §11.2).
+    // The base's listeners stay across rebuilds, so the first Kernel's messages always work.
     messages: base.kernel.messages,
     readProject: () => base.program.read(),
     findBlock: (fullName) => pluginSet.read().base.kernel.registry.blocks.get(fullName),
   });
 }
 
-// Storage opens the last project once, before the window draws, so it never flashes an empty one (10 §7).
+// Storage opens the last project once, before the window draws, so it never flashes an empty one.
 async function startStorage(
   base: Base,
   opened: Opened,
@@ -87,7 +87,7 @@ function startPluginSet(
   return makePluginSet({
     first,
     userSettings: storedSettings,
-    // The rebuild stops the run itself; waiting changes are saved first (10 §7.2).
+    // The rebuild stops the run itself; waiting changes are saved first.
     beforeRebuild: () => storage.flush(),
     afterRebuild: () => void keepLoadedFilesOffline(),
   });
@@ -110,7 +110,7 @@ async function startParts(
   const base = first.base;
   const source = connectProgram(base.program, base.kernel.messages);
   const otherTab = makeOtherTabWarning();
-  // Made before storage opens the last project, so they hear what that open finds (05 §6, 03 §11.4).
+  // Made before storage opens the last project, so they hear what that open finds.
   const openReport = makeOpenReport(base.kernel.messages);
   const offer = makePluginOffer(base.kernel.messages, () => base.program.read());
   const storage = await startStorage(base, opened, { source, otherTab });
@@ -130,7 +130,7 @@ async function startParts(
     otherTab,
     openReport,
     offer,
-    // Every plugin's words, so the Plugins screen can name plugins that are off (09 §5.1).
+    // Every plugin's words, so the Plugins screen can name plugins that are off.
     languageWords: await startLanguageWords(
       catalog.map((entry) => entry.info.name),
       language,
@@ -144,7 +144,7 @@ async function startParts(
   };
 }
 
-// A plugin changes a user setting only once the app is drawn, since a user acts on it (03 §12).
+// A plugin changes a user setting only once the app is drawn, since a user acts on it.
 function changesUserSettings(started: { parts?: AppParts }) {
   return (name: string, value: PlainValue): void => {
     if (started.parts === undefined) throw new Error('The app is still starting');
@@ -152,7 +152,7 @@ function changesUserSettings(started: { parts?: AppParts }) {
   };
 }
 
-// The Engine of the newest rebuild, since each rebuild makes a new one (03 §11.2).
+// The Engine of the newest rebuild, since each rebuild makes a new one.
 function showHiddenTabVisuals(parts: AppParts | undefined): void {
   if (parts === undefined) return;
   showDueVisuals(parts.pluginSet.read().base.engine, parts.editorState.feedback);
@@ -160,17 +160,17 @@ function showHiddenTabVisuals(parts: AppParts | undefined): void {
 
 /** Reads the chosen preset, starts the base with its plugins, opens storage and the last project, then draws the app. */
 export async function startApp(rootElement: HTMLElement): Promise<void> {
-  // The browser may offer to install before anything else is ready, so the app listens first (10 §9).
+  // The browser may offer to install before anything else is ready, so the app listens first.
   const installOffer = watchInstallOffer(window);
   const channelName = storageName(location.href);
   const database = await openBrowserDatabase(channelName);
-  // The preset choice is stored with the user's settings, and picks the plugins to start (03 §11.3).
+  // The preset choice is stored with the user's settings, and picks the plugins to start.
   const firstValues = await readUserSettings(database);
   const choice = readPresetChoice(firstValues);
   const preset = findPreset(choice.presetId ?? DEFAULT_PRESET_ID, readCustomPresets(firstValues));
   // The timer is made before the base and the editor state after it, so a tick finds the state here.
   const started: { parts?: AppParts } = {};
-  // Made before the base, so plugins can speak and notify from their start (09 §10, §13.1).
+  // Made before the base, so plugins can speak and notify from their start.
   const announcer = makeAnnouncer();
   const notifications = makeNotificationStore(announcer);
   const base = await startBase({

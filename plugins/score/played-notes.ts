@@ -63,7 +63,7 @@ function volumeByNote(bookings: readonly Booking[]): Map<string, number> {
   const found = new Map<string, number>();
   for (const booking of bookings) {
     if (booking.name !== 'sound.note') continue;
-    // The sound plugin records exactly SoundBookings['sound.note'] under this name (07 §13.2).
+    // The sound plugin records exactly SoundBookings['sound.note'] under this name.
     const note = booking.data as SoundBookings['sound.note'];
     const key = soundingKey(Number(note.channel.split('/')[0]), note.at);
     if (!found.has(key)) found.set(key, note.volume);
@@ -139,7 +139,7 @@ function readNotePlayed(data: PlainValue): NotePlayed | undefined {
   return { ...fields, ...readMarkings(data) };
 }
 
-// Thread ids count up from 1 in the order threads start, one `run.threadStarted` each (06 §5).
+// Thread ids count up from 1 in the order threads start, one `run.threadStarted` each.
 function startedThreads(messages: readonly SentMessage[]): PlayedThread[] {
   return messages
     .filter((message) => message.name === 'run.threadStarted')

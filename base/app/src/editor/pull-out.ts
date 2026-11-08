@@ -19,7 +19,7 @@ import { finishStep, startStep } from './step-builder';
 
 type SlotSpot = Extract<Spot, { kind: 'slot' }>;
 
-// A value pulled out with a key lands where a popped-out Value does: this far right of and below its stack (08 §6.4).
+// A value pulled out with a key lands where a popped-out Value does: this far right of and below its stack.
 const BESIDE_STACK = 40;
 
 function onlySlotOf(definition: BlockDefinition): [string, SlotDefinition] | undefined {
@@ -27,7 +27,7 @@ function onlySlotOf(definition: BlockDefinition): [string, SlotDefinition] | und
   return slots.length === 1 ? slots[0] : undefined;
 }
 
-// An `anything` slot has no plain block of its own, so its value picks one by what it is (04 §6).
+// An `anything` slot has no plain block of its own, so its value picks one by what it is.
 function typeForValue(slot: SlotDefinition, value: ProjectSlotValue): SlotTypeName {
   if (slot.type !== 'anything') return slot.type;
   if (typeof value === 'number') return 'number';
@@ -35,7 +35,7 @@ function typeForValue(slot: SlotDefinition, value: ProjectSlotValue): SlotTypeNa
   return 'text';
 }
 
-/** The plain value block that holds a slot's value: one whose only slot has the same type and the same list (04 §4.4). */
+/** The plain value block that holds a slot's value: one whose only slot has the same type and the same list. */
 function findPlainBlock(
   registry: BlockRegistry,
   slot: SlotDefinition,
@@ -54,18 +54,18 @@ function findPlainBlock(
 }
 
 // The slot's definition and its typed value, or undefined when it can't be pulled out:
-// a plain value block's own slot, or a placeholder's, which can't be edited (05 §9.1).
+// a plain value block's own slot, or a placeholder's, which can't be edited.
 function readTypedValue(project: Project, registry: BlockRegistry, from: SlotSpot) {
   const holder = formOf(registry, project, findPlaces(project), from.block);
   const definition = holder.slots[from.slot];
   if (definition === undefined || holder.isPlain || holder.isPlaceholder) return undefined;
   const saved = project.blocks[from.block]?.slots?.[from.slot];
   const value = slotItems(saved === undefined ? definition.default : saved)[from.index ?? 0];
-  // An empty slot holds no value to pull out (04 §5.1).
+  // An empty slot holds no value to pull out.
   return value === undefined || value === null ? undefined : { definition, value };
 }
 
-/** A typed value pulled out of its slot, as a new plain value block that remembers the slot. Undefined if no plain block holds it (08 §6.1). */
+/** A typed value pulled out of its slot, as a new plain value block that remembers the slot. Undefined if no plain block holds it. */
 export function makePulledOut(
   project: Project,
   registry: BlockRegistry,
@@ -82,14 +82,14 @@ export function makePulledOut(
   return { kind: 'new', top: id, blocks: { [id]: block }, from };
 }
 
-/** The one edit step that leaves a slot empty: a pulled-out value dropped on the trash (08 §6.4). */
+/** The one edit step that leaves a slot empty: a pulled-out value dropped on the trash. */
 export function makeEmptySlotStep(project: Project, place: SlotSpot): EditStep {
   const builder = startStep(project);
   emptySlot(builder, place);
   return finishStep(builder, 'editor.steps.delete', [place.block]);
 }
 
-/** Pulls a typed value out as a loose plain value block beside its stack, as one edit step: the keyboard's way (08 §13.3). Gives back the new block. */
+/** Pulls a typed value out as a loose plain value block beside its stack, as one edit step: the keyboard's way. Gives back the new block. */
 export function pullOutBeside(
   source: ProjectSource,
   registry: BlockRegistry,

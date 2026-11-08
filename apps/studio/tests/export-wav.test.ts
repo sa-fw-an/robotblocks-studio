@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { exportWith, startExportBase } from './export-base';
 import { runLive } from './test-base';
 
-// Export song lasts 6 quarter notes at 100 a minute: 3.6 s, plus the 1.5 s tail (07 §13.2).
+// Export song lasts 6 quarter notes at 100 a minute: 3.6 s, plus the 1.5 s tail.
 const SONG_SECONDS = 5.1;
 const SAMPLE_RATE = 44100;
 const BYTES_PER_FRAME = 4;

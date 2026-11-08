@@ -6,8 +6,8 @@ import { runThread } from './run-thread';
 import { nextThread } from './scheduler';
 import { startTriggeredStacksFromOutside } from './threads';
 
-const DEFAULT_MAX_TIME_SECONDS = 600; // 06 §16
-const DEFAULT_MAX_BLOCKS = 5_000_000; // 06 §16
+const DEFAULT_MAX_TIME_SECONDS = 600;
+const DEFAULT_MAX_BLOCKS = 5_000_000;
 
 export type HeadlessInput = { at: number; trigger: string; data: PlainValue };
 
@@ -15,7 +15,7 @@ export type HeadlessOptions = {
   seed: number;
   maxTime?: number;
   maxBlocks?: number;
-  // Outside triggers only happen if they are listed here (06 §16).
+  // Outside triggers only happen if they are listed here.
   inputs?: readonly HeadlessInput[];
 };
 
@@ -30,7 +30,7 @@ export type HeadlessResult = {
 /** A headless run whose plugins are ready: what it has sent so far, and its engine state. */
 export type PreparedRun = { state: EngineState; messages: RunMessage[] };
 
-// No real clock: time jumps straight to the next waiting thread (06 §16).
+// No real clock: time jumps straight to the next waiting thread.
 function runToEnd(state: EngineState, options: HeadlessOptions): EndReason {
   const inputs = [...(options.inputs ?? [])].sort((first, second) => first.at - second.at);
   const maxTime = options.maxTime ?? DEFAULT_MAX_TIME_SECONDS;
@@ -50,7 +50,7 @@ function runToEnd(state: EngineState, options: HeadlessOptions): EndReason {
   }
 }
 
-/** The waiting part of a headless run: every plugin gets ready, like loading sounds (06 §3). */
+/** The waiting part of a headless run: every plugin gets ready, like loading sounds. */
 export async function prepareHeadless(parts: RunParts): Promise<PreparedRun> {
   const messages: RunMessage[] = [];
   const state = createEngineState({
@@ -63,7 +63,7 @@ export async function prepareHeadless(parts: RunParts): Promise<PreparedRun> {
   return { state, messages };
 }
 
-/** The rest of a headless run, with no waiting at all, so nothing else runs while it goes (06 §16). */
+/** The rest of a headless run, with no waiting at all, so nothing else runs while it goes. */
 export function finishHeadless(prepared: PreparedRun, options: HeadlessOptions): HeadlessResult {
   const { state, messages } = prepared;
   startPlayRun(state, options.seed, true);

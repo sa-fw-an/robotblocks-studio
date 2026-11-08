@@ -37,7 +37,7 @@ async function startWithProject() {
   return { kernel, api, names: api.services.get<EnsembleService>('ensemble') };
 }
 
-// Messages arrive after the current step (03 §7).
+// Messages arrive after the current step.
 const messagesDelivered = () => Promise.resolve();
 
 test('the ensemble service names turtles as the ensemble blocks do: the second Yertle is "Yertle 2"', async () => {

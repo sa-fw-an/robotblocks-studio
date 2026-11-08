@@ -1,10 +1,10 @@
 import type { BlockCtx } from '@rbs/plugin-api';
 import type { StageSprite, StageSpritesService } from '../stage/services';
 
-// A turtle that hasn't moved yet is at home, facing up (11 §5.3).
+// A turtle that hasn't moved yet is at home, facing up.
 const HOME = { at: { x: 0, y: 0 }, heading: 0 };
 
-/** The sprite id of this thread's turtle: `turtle.` and its home stack's top block id (11 §6.3). */
+/** The sprite id of this thread's turtle: `turtle.` and its home stack's top block id. */
 export function turtleSpriteId(ctx: BlockCtx): string {
   return `turtle.${ctx.thread.home}`;
 }

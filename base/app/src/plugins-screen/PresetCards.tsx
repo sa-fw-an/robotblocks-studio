@@ -2,7 +2,7 @@ import { useId } from 'react';
 import type { ReactNode } from 'react';
 import { Icon, isIconName } from '@rbs/plugin-api';
 
-/** One preset card: the preset's id, and its title and one line about who it is for, in the current language (09 §5.1).
+/** One preset card: the preset's id, and its title and one line about who it is for, in the current language.
     Its icon is one of the base's icon names; a preset from a file has none and shows the bookmark. */
 export type PresetCard = { id: string; title: string; about: string; icon?: string };
 
@@ -13,7 +13,7 @@ type PresetCardsProps = {
   choose: (id: string) => void;
 };
 
-// Radio buttons, so arrow keys move between cards and screen readers say which one is chosen (09 §13).
+// Radio buttons, so arrow keys move between cards and screen readers say which one is chosen.
 export function PresetCards({ legend, presets, chosen, choose }: PresetCardsProps): ReactNode {
   const groupName = useId();
   return (

@@ -74,7 +74,7 @@ function scalarInvertPitch(pitch: PitchValue, center: number, tuning: Tuning): P
   return pitchAtPlace(mirrored, styleOf(pitch), tuning);
 }
 
-// Even mirrors around the center; odd around the half step above it; scalar by steps of the scale (11 §5.5).
+// Even mirrors around the center; odd around the half step above it; scalar by steps of the scale.
 /** Mirrors a pitch around the center pitch of an `invert`: around sol 4, la 4 becomes fa 4. */
 export function invertPitch(pitch: PitchValue, inversion: Inversion, tuning: Tuning): PitchValue {
   const { center, style } = inversion;

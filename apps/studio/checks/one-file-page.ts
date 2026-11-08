@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { Plugin, Rolldown } from 'vite';
 import { withPlayerPolicy } from './page-security.ts';
 
-// Where the play-only page's build puts its one file, for the app's own build to ship (05 §11.4).
+// Where the play-only page's build puts its one file, for the app's own build to ship.
 const PLAYER_PAGE_FILE = 'dist/player/player.html';
 
 // Vite leaves its preload marker in code that has no other files to load; nothing to preload is `void 0`.

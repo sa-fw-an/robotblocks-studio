@@ -26,10 +26,10 @@ export type AccessParts = {
   announcer: Announcer;
 };
 
-/** Move mode: what is moving, the spots it may drop on, and which spot is chosen now (08 §13.3). */
+/** Move mode: what is moving, the spots it may drop on, and which spot is chosen now. */
 export type KeyboardMove = { moving: Moving; spots: Spot[]; index: number };
 
-/** Where move mode lives. Memory only, like the rest of the editor view (08 §3). */
+/** Where move mode lives. Memory only, like the rest of the editor view. */
 export type MoveStore = StoreApi<{ move: KeyboardMove | undefined }>;
 
 /** The parts, plus the project as it is now, worked out once for each new project object. */

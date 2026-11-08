@@ -48,7 +48,7 @@ type FrameLook = {
   setIsMaximized: (isMaximized: boolean) => void;
 };
 
-/** The state and handlers of one tool window: it takes focus, gives it back, moves, and answers its keys (09 §6.3). */
+/** The state and handlers of one tool window: it takes focus, gives it back, moves, and answers its keys. */
 export function useToolFrame(setup: FrameSetup) {
   const [frame, setFrame] = useState<HTMLElement | null>(null);
   const [isRolledUp, setIsRolledUp] = useState(false);
@@ -72,7 +72,7 @@ export function useToolFrame(setup: FrameSetup) {
   function hearKey(event: KeyboardEvent): void {
     if (event.defaultPrevented) return;
     if (event.key === 'Escape') {
-      // Escape closes this window only; it must not also stop the program (09 §7.1).
+      // Escape closes this window only; it must not also stop the program.
       event.preventDefault();
       actions.close();
     } else if (isMaximizeKey(event)) {

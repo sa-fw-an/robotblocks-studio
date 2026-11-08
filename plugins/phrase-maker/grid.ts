@@ -14,7 +14,7 @@ export type GridRow =
 /** One column: a note value, the rows marked in it, by row number, and the words sung on it, if any. Several marks make a chord. */
 export type GridColumn = { value: Fraction; marked: number[]; lyric?: string };
 
-/** The Phrase Maker's grid: pitches and drums down, notes across, and a row of lyrics when `hasLyrics` (11 §6.1). */
+/** The Phrase Maker's grid: pitches and drums down, notes across, and a row of lyrics when `hasLyrics`. */
 export type Grid = { rows: GridRow[]; columns: GridColumn[]; hasLyrics: boolean };
 
 // Notes shorter than 1/256 are refused.

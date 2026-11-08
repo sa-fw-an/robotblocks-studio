@@ -1,11 +1,11 @@
-/** True when the element sits in a right-to-left page. The window and the blocks are then mirrored (08 §4.3, 09 §9.5). */
+/** True when the element sits in a right-to-left page. The window and the blocks are then mirrored. */
 export function isRightToLeft(element: Element | null): boolean {
   return element?.closest('[dir]')?.getAttribute('dir') === 'rtl';
 }
 
 const MIRRORED_KEYS: Record<string, string> = { ArrowLeft: 'ArrowRight', ArrowRight: 'ArrowLeft' };
 
-/** The key as it would be in a left-to-right page: in right-to-left, Left and Right swap, so they follow the mirrored picture (08 §4.3). */
+/** The key as it would be in a left-to-right page: in right-to-left, Left and Right swap, so they follow the mirrored picture. */
 export function keyAsLeftToRight(event: {
   key: string;
   currentTarget: EventTarget | null;

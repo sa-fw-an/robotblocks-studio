@@ -56,7 +56,7 @@ function focusFirstAnswer(layer: HTMLElement): void {
   answer?.focus();
 }
 
-/** A small dialog in the middle of the window, over a soft dim; a sheet on a phone. Escape cancels (09 §10.1). */
+/** A small dialog in the middle of the window, over a soft dim; a sheet on a phone. Escape cancels. */
 export function DialogBox(props: DialogBoxProps): ReactNode {
   const titleId = useId();
   const bodyId = useId();

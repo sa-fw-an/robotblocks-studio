@@ -10,7 +10,7 @@ import {
 
 const NOTE_VALUE_PICKS = ['1', '1/2', '1/4', '1/8', '1/16', '1/32'];
 
-/** A note value slot with the note wheel. A note length must be more than 0 (11 §9). */
+/** A note value slot with the note wheel. A note length must be more than 0. */
 export function noteValueSlot(noteValue: string) {
   return {
     type: 'music.note-value',
@@ -31,7 +31,7 @@ export const MEASURE_SLOTS = {
   to: { type: 'music.pitch', default: { name: 'do', octave: 5 } },
 } satisfies Record<string, SlotDefinition>;
 
-// Volumes are 0 to 100; the quick picks are ppp to fff, but they are just numbers (11 §5.5).
+// Volumes are 0 to 100; the quick picks are ppp to fff, but they are just numbers.
 export const VOLUME_SLOT = {
   type: 'number',
   default: DEFAULT_VOLUME,
@@ -40,7 +40,7 @@ export const VOLUME_SLOT = {
   whenBroken: 'fix',
 } satisfies SlotDefinition;
 
-// A tempo outside the limits is kept to them when it comes from a plugged block (07 §7).
+// A tempo outside the limits is kept to them when it comes from a plugged block.
 export const TEMPO_SLOTS = {
   bpm: {
     type: 'number',

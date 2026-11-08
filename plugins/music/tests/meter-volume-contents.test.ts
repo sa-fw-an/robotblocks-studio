@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import main from '../main';
 
-// Step 4's Meter and Volume blocks from 11 §5.5.
+// The Meter and Volume blocks.
 const METER_VOLUME = [
   'pickup',
   'tempo-for',

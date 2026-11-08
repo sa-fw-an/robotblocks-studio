@@ -8,7 +8,7 @@ function letGoOfHold(live: LiveRun): void {
   thawRunTime(live);
 }
 
-// The whole run waits, not one thread, so threads stay in sync while something loads (07 §10.2).
+// The whole run waits, not one thread, so threads stay in sync while something loads.
 export async function holdRunUntil(live: LiveRun, ready: Promise<unknown>): Promise<void> {
   if (live.status === 'stopped') {
     await ready;

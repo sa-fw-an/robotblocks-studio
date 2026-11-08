@@ -16,7 +16,7 @@ import {
 import { listPaletteOverflows } from './label-fit';
 import { readsLeftToRight } from './letter-order';
 
-// The test languages are offered only when the page address asks for them (12 §8).
+// The test languages are offered only when the page address asks for them.
 const WITH_TEST_LANGUAGES = '/?pseudo-languages';
 // Some of the other languages too: one with long words (German, Tamil), one CJK (Japanese) and one right to left (Hebrew).
 const LANGUAGES = ['es', 'ar', 'de', 'ta', 'ja', 'he', 'en-x-reversed', 'en-x-rtl'];

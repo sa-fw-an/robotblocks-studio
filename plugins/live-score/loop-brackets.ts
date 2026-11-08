@@ -106,7 +106,7 @@ function levelsOf(found: readonly FoundRun[]): number[] {
   return levels;
 }
 
-/** The loop brackets of one thread: one per run of a loop block that sent passes, over the notes and moves played from its first pass to its end, nested loops stacked (11 §6.4). */
+/** The loop brackets of one thread: one per run of a loop block that sent passes, over the notes and moves played from its first pass to its end, nested loops stacked. */
 export function findLoopBrackets(thread: LiveThread): LoopBracket[] {
   const played = playedIn(thread);
   const found = findRuns(thread).flatMap((run) => {

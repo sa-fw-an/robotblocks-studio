@@ -10,7 +10,7 @@ import {
   runStacks,
 } from './music-rhythm-timing';
 
-// Each test is one of "Every music block in 11 has a golden timing test" (12 §8), for the Meter palette.
+// Each test is one of "Every music block in 11 has a golden timing test", for the Meter palette.
 // At the setting's 90 quarter notes a minute, one 1/4 beat lasts exactly 2/3 of a second.
 
 const PRINT_ACTION = (word: string) => [block('logic.print', { value: word })];
@@ -40,7 +40,7 @@ test('golden timing: tempo for plays the notes inside at 120, then the next note
     ],
   ]);
 
-  // The last start is worked out from the stretch that began at 1 second, as music does (07 §6.3).
+  // The last start is worked out from the stretch that began at 1 second, as music does.
   expect(notesPlayed(messages).map((data) => fieldOf(data, 'start'))).toEqual([
     0,
     (1 * 60) / 120,

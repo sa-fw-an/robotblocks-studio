@@ -8,7 +8,7 @@ import {
   runStacks,
 } from './music-rhythm-timing';
 
-// Each test is one of "Every music block in 11 has a golden timing test" (12 §8), for the Volume
+// Each test is one of "Every music block in 11 has a golden timing test", for the Volume
 // palette; none of them may move a note.
 
 test('golden timing: accent keeps every note in time and makes the notes inside 25% louder', async () => {

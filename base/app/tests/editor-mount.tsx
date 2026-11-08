@@ -101,7 +101,7 @@ function makeToyEditor(parts: ToyEditorParts, chosenWords: LanguageFiles): Block
   return makeBlockEditor(editorParts, parts.state);
 }
 
-/** User settings kept in memory, as the window keeps them between saves (09 §12). */
+/** User settings kept in memory, as the window keeps them between saves. */
 export function makeMemorySettings(): UserSettings {
   let values: Record<string, PlainValue> = {};
   const listeners = new Set<() => void>();

@@ -22,7 +22,7 @@ function closestTo(target: EventTarget, selector: string): Element | null {
   return target instanceof Element ? target.closest(selector) : null;
 }
 
-// While a run plays, previews stay silent; without the `sound` plugin, nothing plays (11 §6.4).
+// While a run plays, previews stay silent; without the `sound` plugin, nothing plays.
 function findSound(api: PluginApi): SoundService | undefined {
   if (api.engine.status() !== 'stopped') return undefined;
   return api.services.find<SoundService>('sound');
@@ -49,7 +49,7 @@ function playBar(api: PluginApi, score: LiveScore, number: Element): void {
   if (sound !== undefined) playNotesInTime(sound, api.time, notes);
 }
 
-/** The score plays back: a note pointed at for a moment or played with P, and a bar replayed from its number (11 §6.4). */
+/** The score plays back: a note pointed at for a moment or played with P, and a bar replayed from its number. */
 export function useScorePlayback(api: PluginApi) {
   const { score } = findScoreKeeper(api);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -61,7 +61,7 @@ export function useScorePlayback(api: PluginApi) {
     stopHover();
     const playable = closestTo(event.target, PLAYABLE);
     if (playable === null) return;
-    // A page timer is fine here: it is a preview in the tool, not program timing (13 §5).
+    // A page timer is fine here: it is a preview in the tool, not program timing.
     hoverTimer.current = setTimeout(() => {
       playNote(api, score, playable);
     }, HOVER_MILLISECONDS);

@@ -1,5 +1,5 @@
-/* My Projects: the actions on top, the stored projects as one list, the backup buttons under it (05 §11.2).
-   Colours come only from the theme's CSS variables (09 §8). */
+/* My Projects: the actions on top, the stored projects as one list, the backup buttons under it.
+   Colours come only from the theme's CSS variables. */
 .rbs-my-projects {
   display: flex;
   flex-direction: column;

@@ -145,7 +145,7 @@ const TOY_CONTENTS: PluginContents = {
     { name: 'sums', color: 'sums' },
   ],
   colors: { moves: 'orange', sums: 'pink' },
-  // A template right after its top block, repeat (04 §11.2).
+  // A template right after its top block, repeat.
   templates: [
     {
       name: 'repeat-step',

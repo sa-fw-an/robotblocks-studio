@@ -19,7 +19,7 @@ export type PlayedStats = {
 /** Everything the tool shows. `played` is undefined while the silent run is still going. */
 export type Statistics = { bars: PluginBar[]; played: PlayedStats | undefined };
 
-/** A program with `forever` is cut here, as the exporters cut it (07 §13.2). */
+/** A program with `forever` is cut here, as the exporters cut it. */
 export const LONGEST_SECONDS = 600;
 
 /** Counts the project's blocks at once, then plays it silently to count what it played; again on each refresh. */

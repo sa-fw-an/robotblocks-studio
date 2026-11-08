@@ -7,7 +7,7 @@ test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 
 // Where a press grabs a palette block, from its top-left corner.
 const GRAB = { x: 10, y: 10 };
-// A Start's mouth and a holder's mouth start this far in and down from the block's corner (08 §4.1).
+// A Start's mouth and a holder's mouth start this far in and down from the block's corner.
 const START_MOUTH = { x: 12, y: 40.5 };
 const HOLDER_MOUTH = { x: 12, y: 32 };
 

@@ -2,7 +2,7 @@ import type { PlainValue, ThreadStatus } from '@rbs/plugin-api';
 import type { EngineState } from './engine-state';
 import type { Thread } from './thread';
 
-// Copies, so a tool that shows them can never change a running thread (06 §5.1).
+// Copies, so a tool that shows them can never change a running thread.
 function listStatusFields(state: EngineState, thread: Thread): Record<string, PlainValue> {
   const fields: Record<string, PlainValue> = {};
   for (const [plugin, memory] of state.memories) {
@@ -20,7 +20,7 @@ function listStatusFields(state: EngineState, thread: Thread): Record<string, Pl
   return fields;
 }
 
-/** Every thread running now, in the order they started, with their `showInStatus` fields (11 §6.1). */
+/** Every thread running now, in the order they started, with their `showInStatus` fields. */
 export function listThreads(state: EngineState): ThreadStatus[] {
   return [...state.threads.values()].map((thread) => ({
     ...thread.info,

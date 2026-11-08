@@ -7,7 +7,7 @@ import { boxWords, PaletteFrame, PaletteRow } from './palette-blocks';
 import type { PaletteRowPlace } from './palette-blocks';
 import { templateToMoving } from './template-blocks';
 
-// The template's words, then each block it drops in: what a screen reader reads for the picture (08 §14).
+// The template's words, then each block it drops in: what a screen reader reads for the picture.
 function templateName(words: string, layout: StackLayout): string {
   return `${words}: ${layout.boxes.map(boxWords).join(', ')}`;
 }
@@ -21,7 +21,7 @@ function useTemplateLayout(editor: BlockEditor, fullName: string) {
   }, [editor, fullName]);
 }
 
-/** One template in the palette tree: its words over the stack it drops in, all as one edit step (04 §11.2, 08 §5). */
+/** One template in the palette tree: its words over the stack it drops in, all as one edit step. */
 export function PaletteTemplate(props: PaletteRowPlace & { fullName: string }) {
   const { editor, fullName } = props;
   const layout = useTemplateLayout(editor, fullName);

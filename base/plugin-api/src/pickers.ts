@@ -6,7 +6,7 @@ import type { SlotDefinition, SlotRules } from './slots';
 /** One wedge on the Wheel: the key its picker knows it by, and the word it shows and is read out as. */
 export type WheelWedge = { key: string; word: string };
 
-/** One ring of wedges, from the inside out, like hour, then minute, then second (08 §11.2). */
+/** One ring of wedges, from the inside out, like hour, then minute, then second. */
 export type WheelRing = {
   // Read out for the ring as a whole, like "minute".
   label: string;
@@ -14,7 +14,7 @@ export type WheelRing = {
   picked: string | undefined;
 };
 
-/** What a picker hands the Wheel: its rings, and how the typed-value box in the middle works (08 §11.2). */
+/** What a picker hands the Wheel: its rings, and how the typed-value box in the middle works. */
 export type WheelProps = {
   // The picker the Wheel belongs to: the Wheel checks its rules, previews good values and commits on OK.
   picker: PickerProps;
@@ -28,10 +28,10 @@ export type WheelProps = {
   read: (text: string) => PlainValue | undefined;
 };
 
-/** Parts of the base that a plugin's picker may use. A plugin imports only the Plugin API, so the App hands them over (08 §11.2). */
+/** Parts of the base that a plugin's picker may use. A plugin imports only the Plugin API, so the App hands them over. */
 export type PickerParts = { Wheel: ComponentType<WheelProps> };
 
-/** What the editor hands a slot type's picker. Preview makes no edit step; commit makes one (08 §11.1). */
+/** What the editor hands a slot type's picker. Preview makes no edit step; commit makes one. */
 export type PickerProps = {
   value: PlainValue;
   rules: SlotRules;

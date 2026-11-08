@@ -11,7 +11,7 @@ function openHelpMenu(): HTMLElement {
 }
 
 // The sea plugin's harbour piece sits at 850 too, so it comes after the base's Help, as a tie gives the base first place.
-test('the Help button sits at order 850 in the toolbar end, ahead of Settings (09 §3.2)', async () => {
+test('the Help button sits at order 850 in the toolbar end, ahead of Settings', async () => {
   await showWindow();
 
   const toolbar = screen.getByRole('banner', { name: 'Toolbar' });

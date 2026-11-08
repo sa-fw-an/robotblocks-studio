@@ -37,7 +37,7 @@ function NameField({ label, name, setName }: NameFieldProps) {
 function NamingForm({ editor, block }: NamingProps) {
   const blockName = editor.source.read().blocks[block]?.name ?? '';
   const [name, setName] = useState(editor.findLook(blockName)?.text.label ?? '');
-  // Closing gives focus back to the block, as the block's help does (09 §13.1).
+  // Closing gives focus back to the block, as the block's help does.
   function close(): void {
     editor.workspace.setState({ savingBlock: undefined });
     editor.elements.workspace?.querySelector<HTMLElement>(`[data-block="${block}"]`)?.focus();
@@ -71,7 +71,7 @@ function NamingForm({ editor, block }: NamingProps) {
   );
 }
 
-/** "Save to My Blocks" asks for a name, then keeps a copy of the stack in this browser (08 §9). */
+/** "Save to My Blocks" asks for a name, then keeps a copy of the stack in this browser. */
 export function SaveMyBlockForm({ editor }: { editor: BlockEditor }) {
   const block = useStore(editor.workspace, (state) => state.savingBlock);
   return block === undefined ? null : <NamingForm key={block} editor={editor} block={block} />;

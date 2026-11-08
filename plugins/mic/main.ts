@@ -7,7 +7,7 @@ import colors from './colors';
 
 const MIC_BLOCKS = new Set(['mic.loudness', 'mic.pitch-heard']);
 
-// `stop` is handed no api, so this is its only way to let go of the microphone (03 §15).
+// `stop` is handed no api, so this is its only way to let go of the microphone.
 let openMic: SoundMicService | undefined;
 
 function usesMic(api: PluginApi): boolean {
@@ -28,7 +28,7 @@ export default definePlugin({
     api.messages.on('run.finished', letGo);
   },
   run: {
-    // Play is the click that may ask for the microphone; a headless run never asks (04 §11.6, 07 §13.2).
+    // Play is the click that may ask for the microphone; a headless run never asks.
     async prepare(api, run) {
       if (run.isHeadless || !usesMic(api)) return;
       openMic = api.services.get<SoundMicService>('sound.mic');

@@ -5,14 +5,14 @@ import { KEY_NAMES } from './scales';
 import { TEMPERAMENT_NAMES } from './temperaments';
 import type { CustomTemperamentText } from './temperaments';
 
-// Every tempo, from a setting, a slot or a plugged block, is kept to 30–1000 quarter notes per minute (07 §7).
+// Every tempo, from a setting, a slot or a plugged block, is kept to 30–1000 quarter notes per minute.
 export const LOWEST_TEMPO = 30;
 export const HIGHEST_TEMPO = 1000;
 export const DEFAULT_TEMPO = 90;
-// A thread's volume, 0 to 100, until a volume block changes it (11 §5.5).
+// A thread's volume, 0 to 100, until a volume block changes it.
 export const DEFAULT_VOLUME = 50;
 
-// The starting values a thread uses until a block changes them (11 §5.5).
+// The starting values a thread uses until a block changes them.
 export const TEMPO_SETTING = {
   name: 'tempo',
   label: 'music.settings.tempo.label',
@@ -92,7 +92,7 @@ export const TEMPERAMENT_SETTING = {
   choices: TEMPERAMENT_NAMES,
 } satisfies SettingDefinition;
 
-// The ratios of each step above the base pitch; it starts as just intonation for people to change (07 §8).
+// The ratios of each step above the base pitch; it starts as just intonation for people to change.
 export const CUSTOM_TEMPERAMENT_SETTING = {
   name: 'custom-temperament',
   label: 'music.settings.custom-temperament.label',
@@ -101,7 +101,7 @@ export const CUSTOM_TEMPERAMENT_SETTING = {
   default: '1/1 16/15 9/8 6/5 5/4 4/3 45/32 3/2 8/5 5/3 9/5 15/8',
 } satisfies SettingDefinition;
 
-// The ratio the custom temperament repeats at, the octave space; every other temperament repeats at 2/1 (07 §8).
+// The ratio the custom temperament repeats at, the octave space; every other temperament repeats at 2/1.
 export const CUSTOM_OCTAVE_SETTING = {
   name: 'custom-octave',
   label: 'music.settings.custom-octave.label',

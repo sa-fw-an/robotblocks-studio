@@ -133,7 +133,7 @@ test('a pulled-out value block can be plugged into another slot', async () => {
   expect(mounted.source.read().blocks.b1?.slots?.times).toEqual({ block: pulled });
 });
 
-// A long press is 500 ms (08 §13.1).
+// A long press is 500 ms.
 const LONG_PRESS_WAIT_MS = 550;
 
 test('a long press on a value box opens the block menu, and the click after it opens no picker', async () => {

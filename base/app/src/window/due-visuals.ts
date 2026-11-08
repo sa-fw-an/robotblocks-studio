@@ -3,10 +3,10 @@ import type { Engine } from '@rbs/engine';
 import type { RunFeedbackSource } from '../editor/run-feedback';
 import { useScreenFrames } from '../screen-frames';
 
-/** The part of the Engine that shows the drawings plugins booked on the clock (07 §5). */
+/** The part of the Engine that shows the drawings plugins booked on the clock. */
 export type DrawingEngine = Pick<Engine, 'showDueDrawings'>;
 
-// The loop never stops while the window is open, so drawings booked ahead still show after the run ends (07 §5).
+// The loop never stops while the window is open, so drawings booked ahead still show after the run ends.
 export function useDrawingFrames(engine: DrawingEngine): void {
   const showFrame = useCallback(() => {
     engine.showDueDrawings();
@@ -14,7 +14,7 @@ export function useDrawingFrames(engine: DrawingEngine): void {
   useScreenFrames(showFrame);
 }
 
-/** Shows every due drawing and block glow at once. A hidden tab gets no screen frames, so its wake-up timer calls this (07 §5). */
+/** Shows every due drawing and block glow at once. A hidden tab gets no screen frames, so its wake-up timer calls this. */
 export function showDueVisuals(
   engine: DrawingEngine,
   feedback: Pick<RunFeedbackSource, 'showDueHighlights'>,

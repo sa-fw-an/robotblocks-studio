@@ -8,7 +8,7 @@ const PLUGIN_FOLDER = new URL('..', import.meta.url);
 const NAME_RULE = /^[a-z][a-z0-9-]*$/;
 const blocks = main.blocks ?? [];
 
-// The block names from 11 §6.3. Released names never change, so this list only grows.
+// The released block names. Released names never change, so this list only grows.
 const HEAP_BLOCKS = [
   'push',
   'pop',

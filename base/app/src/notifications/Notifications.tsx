@@ -8,7 +8,7 @@ import { fillWords } from '../window/language-files';
 import { isToast } from './notification-store';
 import type { NotificationStore, ShownNotification } from './notification-store';
 
-// Info stays 5 s and success 3 s; warnings and errors stay until closed (09 §10.1).
+// Info stays 5 s and success 3 s; warnings and errors stay until closed.
 const TOAST_MILLISECONDS: Partial<Record<NotificationKind, number>> = { info: 5000, success: 3000 };
 
 type CardProps = {
@@ -17,7 +17,7 @@ type CardProps = {
   dismiss: NotificationStore['dismiss'];
 };
 
-// A toast waits while the pointer or the focus is on it, then takes its full time again (09 §10.1).
+// A toast waits while the pointer or the focus is on it, then takes its full time again.
 function useToastTimer({ notification, dismiss }: CardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
@@ -50,7 +50,7 @@ function useToastTimer({ notification, dismiss }: CardProps) {
   };
 }
 
-// "×3" when the same notification came three times while it showed (09 §10.1).
+// "×3" when the same notification came three times while it showed.
 function Count({ count, findText }: { count: number; findText: FindText }): ReactNode {
   if (count === 1) return null;
   const words = fillWords(findText('window.notifications.count'), { count });
@@ -85,10 +85,10 @@ function NotificationCard(props: CardProps): ReactNode {
 
 type NotificationsProps = { store: NotificationStore; findText: FindText };
 
-/** The `notifications` space: banners under the toolbar, and toasts over the top of the blocks (09 §3, §10). */
+/** The `notifications` space: banners under the toolbar, and toasts over the top of the blocks. */
 export function Notifications({ store, findText }: NotificationsProps): ReactNode {
   const shown = useSyncExternalStore(store.subscribe, store.read);
-  // They never take the focus and add no live region: the one announcer speaks them (09 §13.1).
+  // They never take the focus and add no live region: the one announcer speaks them.
   const draw = (notification: ShownNotification) => (
     <NotificationCard
       key={notification.id}

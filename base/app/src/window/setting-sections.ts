@@ -8,7 +8,7 @@ import { inWordOrder } from './word-order';
 /** One setting in the settings screen, with its full name like `app.theme`. */
 export type SettingEntry = { fullName: string; definition: SettingDefinition };
 
-/** One section of the settings screen: the App's General or Look and size, or one plugin's (09 §12). */
+/** One section of the settings screen: the App's General or Look and size, or one plugin's. */
 export type SettingSection = {
   name: string;
   // A full text key for the section's title.
@@ -18,7 +18,7 @@ export type SettingSection = {
   entries: SettingEntry[];
 };
 
-/** The Project section holds actions, not settings: New project, My projects and the rest (09 §5). */
+/** The Project section holds actions, not settings: New project, My projects and the rest. */
 export const PROJECT_SECTION = 'project';
 
 const APP_SECTIONS: { name: string; icon: IconName; settings: string[] }[] = [
@@ -73,7 +73,7 @@ export function listSettingSections(
   return [...appSections, ...inWordOrder(pluginSections, (section) => findText(section.title))];
 }
 
-/** Where a setting's other words are: beside its label, like a block's `label` and `help` (04 §10). */
+/** Where a setting's other words are: beside its label, like a block's `label` and `help`. */
 export function nearbyTextKey(definition: SettingDefinition, word: string): string {
   const lastDot = definition.label.lastIndexOf('.');
   return `${definition.label.slice(0, lastDot)}.${word}`;

@@ -1,7 +1,7 @@
 /* A card over the workspace, like the stage card or the floating palette bar. Colours come only from the
-   theme's CSS variables (09 §8). */
+   theme's CSS variables. */
 
-/* A panel with no shadow in a top corner of the workspace; look.css gives its edge, corners and colour (09 §3.3). */
+/* A panel with no shadow in a top corner of the workspace; look.css gives its edge, corners and colour. */
 .rbs-card {
   position: absolute;
   top: 1rem;
@@ -9,7 +9,7 @@
   flex-direction: column;
 }
 
-/* Dragging the header moves the card, so the browser must not scroll the page (08 §13.1). */
+/* Dragging the header moves the card, so the browser must not scroll the page. */
 .rbs-card-header {
   display: flex;
   flex: none;
@@ -55,7 +55,7 @@
   margin-inline-start: auto;
 }
 
-/* Only a small mark of the resize corner shows (look.css draws the corner itself, 09 §8.1). */
+/* Only a small mark of the resize corner shows (look.css draws the corner itself). */
 .rbs-card-resize::after {
   --rbs-grip-lines: var(--ui-muted);
 
@@ -79,7 +79,7 @@
   );
 }
 
-/* Right to left the grip sits in the bottom-left corner, so it is drawn mirrored (09 §9.5). */
+/* Right to left the grip sits in the bottom-left corner, so it is drawn mirrored. */
 [dir='rtl'] .rbs-card-resize::after {
   scale: -1 1;
 }
@@ -90,7 +90,7 @@
   }
 }
 
-/* Hidden, a card folds into its header bar in the workspace corner: its name and a show button (09 §4.1). */
+/* Hidden, a card folds into its header bar in the workspace corner: its name and a show button. */
 .rbs-card[data-mode='hidden'] {
   width: auto;
   min-width: 0;

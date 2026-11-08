@@ -13,7 +13,7 @@ async function closeTool(tool: Locator): Promise<void> {
   await expect(tool).toHaveCount(0);
 }
 
-// Make blocks adds the tool's blocks; one Ctrl+Z inside the tool takes all of them back (09 §6.2).
+// Make blocks adds the tool's blocks; one Ctrl+Z inside the tool takes all of them back.
 async function makeBlocksThenUndo(page: Page, tool: Locator, added: number): Promise<void> {
   const before = await workspaceBlocks(page).count();
   await tool.getByRole('button', { name: 'Make blocks' }).click();

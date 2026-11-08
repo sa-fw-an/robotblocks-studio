@@ -1,4 +1,4 @@
-/* The Rhythm Maker. Colours come only from the theme's CSS variables (09 §8). */
+/* The Rhythm Maker. Colours come only from the theme's CSS variables. */
 
 /* The modes are one row of choices, joined like the window's other choice buttons, never pills. */
 .rhythm-maker-choice {
@@ -54,7 +54,7 @@
   font-weight: 600;
 }
 
-/* The rulers scroll sideways inside the window, so long rulers fit a phone's sheet too (09 §6.1). */
+/* The rulers scroll sideways inside the window, so long rulers fit a phone's sheet too. */
 .rhythm-maker-rulers {
   display: flex;
   flex-direction: column;

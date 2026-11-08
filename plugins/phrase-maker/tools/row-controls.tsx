@@ -33,7 +33,7 @@ type NumberBoxProps = {
   onPick: (number: number) => void;
 };
 
-// Only a number `readNumber` accepts reaches the row, on Enter or when the focus leaves: one edit step, not one per key (05 §4.3).
+// Only a number `readNumber` accepts reaches the row, on Enter or when the focus leaves: one edit step, not one per key.
 /** A box for one number of a row, like its octave or its hertz. */
 export function NumberBox(props: NumberBoxProps): ReactNode {
   const pick = (typed: string) => {

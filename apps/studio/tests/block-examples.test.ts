@@ -6,7 +6,7 @@ import { catalog } from '../src/catalog';
 import { runExample } from './example-base';
 import { startTestBase } from './test-base';
 
-// Enough for the beginner blocks of logic, music, drums and turtle (04 §3).
+// Enough for the beginner blocks of logic, music, drums and turtle.
 const FEWEST_EXAMPLES = 25;
 const VALUE_SHAPES = ['value', 'yes-no'];
 

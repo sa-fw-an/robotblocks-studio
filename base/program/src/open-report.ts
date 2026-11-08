@@ -4,7 +4,7 @@ import { sortedBlocks } from './block-order';
 import { findDefinition, pluginNameOf } from './placeholders';
 import type { ProgramSetup } from './program-setup';
 
-// One thing the open check found. The App turns each kind into plain words from its text files (05 §6).
+// One thing the open check found. The App turns each kind into plain words from its text files.
 export type OpenProblem =
   | { kind: 'badField'; field: string }
   | { kind: 'badBlock'; block: BlockId }
@@ -46,7 +46,7 @@ function findPlaceholderProblem(
     : { kind: 'unknownMouth', block: id, mouth: unknownMouth };
 }
 
-// Lists every placeholder and why it is one (05 §9).
+// Lists every placeholder and why it is one.
 export function findPlaceholderProblems(project: Project, setup: ProgramSetup): OpenProblem[] {
   return sortedBlocks(project).flatMap((entry) => {
     const problem = findPlaceholderProblem(project, entry, setup);

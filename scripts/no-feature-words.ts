@@ -19,7 +19,7 @@ const FEATURE_WORDS = [
   'broadcast',
 ];
 
-// Browser names that only look like feature words (13 §5).
+// Browser names that only look like feature words.
 const ALLOWED_NAMES = ['BroadcastChannel'];
 
 // "noteLength" and "NOTE_LENGTH" both become ["note", "length"].
@@ -49,7 +49,7 @@ const noFeatureWords: Rule.RuleModule = {
       if (featureWord === undefined) return;
       context.report({
         ...where,
-        message: `"${featureWord}" is a feature word. The base never uses one: feature code belongs in a plugin (13 §5).`,
+        message: `"${featureWord}" is a feature word. The base never uses one: feature code belongs in a plugin.`,
       });
     }
 

@@ -11,7 +11,7 @@ import type {
   Stack,
 } from '@rbs/plugin-api';
 
-// Builds one edit step. Each change is also made on a copy, so the next change knows its `before` (05 §4.1).
+// Builds one edit step. Each change is also made on a copy, so the next change knows its `before`.
 export type StepBuilder = { project: Project; changes: Change[] };
 
 export function startStep(project: Project): StepBuilder {
@@ -69,7 +69,7 @@ export function readSlot(block: ProjectBlock, slot: string, index?: number): Pro
   return item;
 }
 
-// A slot that grows is saved as one list, so changing one item sets the whole list (04 §5.5).
+// A slot that grows is saved as one list, so changing one item sets the whole list.
 export function setSlot(
   builder: StepBuilder,
   place: { block: BlockId; slot: string; index?: number },
@@ -98,7 +98,7 @@ export function removeBlock(builder: StepBuilder, id: BlockId): void {
   );
 }
 
-// A new stack goes at the end of the stack order unless a place is given (05 §3.2).
+// A new stack goes at the end of the stack order unless a place is given.
 export function addStack(builder: StepBuilder, stack: Stack, index?: number): void {
   const at = index ?? builder.project.stacks.length;
   builder.changes.push({ kind: 'addStack', index: at, stack: { ...stack } });

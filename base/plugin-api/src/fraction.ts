@@ -1,11 +1,11 @@
 import type { Value } from './values';
 
-/** An exact fraction, like 1/3: a whole-number top and bottom, always reduced, so it never rounds (07 §6). */
+/** An exact fraction, like 1/3: a whole-number top and bottom, always reduced, so it never rounds. */
 export type Fraction = { readonly top: number; readonly bottom: number };
 
-const LARGEST_PART = 1_000_000_000; // 07 §6.2
-const ROUNDING_STEPS = 100_000; // 07 §6.2: round to the nearest 1/100,000
-const LARGEST_BOTTOM_FROM_NUMBER = 10_000; // 07 §6.2
+const LARGEST_PART = 1_000_000_000;
+const ROUNDING_STEPS = 100_000; // round to the nearest 1/100,000
+const LARGEST_BOTTOM_FROM_NUMBER = 10_000;
 
 const WHOLE_OR_DECIMAL = /^(-?)(\d+)(?:\.(\d+))?$/;
 const PLAIN_OR_MIXED = /^(-?)(?:(\d+)\s+)?(\d+)\/(\d+)$/;
@@ -39,7 +39,7 @@ export function makeFraction(top: number, bottom: number): Fraction {
   return reduce(Math.round((top / bottom) * ROUNDING_STEPS), ROUNDING_STEPS);
 }
 
-/** Turns any number into the nearest fraction with a bottom of at most 10,000 (07 §6.2). */
+/** Turns any number into the nearest fraction with a bottom of at most 10,000. */
 export function fractionFromNumber(value: number): Fraction {
   if (!Number.isFinite(value)) throw new Error(`${value} can't be made into a fraction`);
   let bestTop = Math.round(value);
@@ -55,7 +55,7 @@ export function fractionFromNumber(value: number): Fraction {
   return makeFraction(bestTop, bestBottom);
 }
 
-/** The fraction with a bottom of at most 10,000 that equals this number exactly, if there is one (07 §6.2). */
+/** The fraction with a bottom of at most 10,000 that equals this number exactly, if there is one. */
 export function exactFraction(value: number): Fraction | undefined {
   if (!Number.isFinite(value) || Math.abs(value) > LARGEST_PART) return undefined;
   for (let bottom = 1; bottom <= LARGEST_BOTTOM_FROM_NUMBER; bottom++) {
@@ -65,7 +65,7 @@ export function exactFraction(value: number): Fraction | undefined {
   return undefined;
 }
 
-/** A fraction slot's value as a fraction: a plain number becomes its nearest fraction, for exact timing (07 §6.2). */
+/** A fraction slot's value as a fraction: a plain number becomes its nearest fraction, for exact timing. */
 export function nearestFraction(value: Fraction | number): Fraction {
   return typeof value === 'number' ? fractionFromNumber(value) : value;
 }
@@ -91,13 +91,13 @@ function readPlainOrMixed(text: string): Fraction | undefined {
   return makeFraction(sign * (Number(whole) * Number(bottom) + Number(top)), Number(bottom));
 }
 
-/** Reads text like `3`, `-2.5`, `1/4` or `1 1/2` exactly. Gives undefined if it doesn't read as a number (04 §6.1). */
+/** Reads text like `3`, `-2.5`, `1/4` or `1 1/2` exactly. Gives undefined if it doesn't read as a number. */
 export function readFraction(text: string): Fraction | undefined {
   const trimmed = text.trim();
   return readDecimal(trimmed) ?? readPlainOrMixed(trimmed);
 }
 
-/** Writes the fraction as text, like `1/3`, or `3` when it is whole. This is how project files save it (05 §3.1). */
+/** Writes the fraction as text, like `1/3`, or `3` when it is whole. This is how project files save it. */
 export function fractionToText(fraction: Fraction): string {
   if (fraction.bottom === 1) return String(fraction.top);
   return `${fraction.top}/${fraction.bottom}`;

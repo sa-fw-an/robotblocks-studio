@@ -46,7 +46,7 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
 - **A placeholder** for anything else: a block named `old-app.<old name>`, keeping its value as `value`,
   its arguments as `arg1`, `arg2` … and its clamps as `mouth1`, `mouth2` …. No plugin is called
   `old-app`, so it opens as a grey placeholder and a thread stops when it reaches it; the rest runs
-  (05 §9). Pictures written into a placeholder's value are left out.
+. Pictures written into a placeholder's value are left out.
 
 A broken file can't hang the importer: each block is converted once, and a loop of links stops.
 
@@ -73,7 +73,7 @@ this app doesn't have", not "3 blocks need the old-app plugin".
 
 ## The project it makes
 
-Our project file (05 §3): a new random id, the title, today's date, the old stacks where they were,
+Our project file: a new random id, the title, today's date, the old stacks where they were,
 the kept files as assets, and an empty plugin list. The plugin list stays empty so no upgrade step
 runs on blocks that are already in today's form; saving lists the plugins the blocks use.
 

@@ -16,7 +16,7 @@ export async function runStacks(stacks: TestBlock[][], actions: Record<string, T
   return result;
 }
 
-/** Where each note starts, in seconds, worked out from exact fractions at one tempo (07 §6.3). */
+/** Where each note starts, in seconds, worked out from exact fractions at one tempo. */
 export function exactStarts(noteValues: readonly string[], startSeconds = 0): number[] {
   let place = makeFraction(0, 1);
   return noteValues.map((noteValue) => {

@@ -9,7 +9,7 @@ import {
   workspaceBlocks,
 } from './app-page';
 
-test('dragging note from the palette drops a note with a pitch inside, and one undo takes both back (04 §11.2)', async ({
+test('dragging note from the palette drops a note with a pitch inside, and one undo takes both back', async ({
   page,
 }) => {
   await openApp(page);

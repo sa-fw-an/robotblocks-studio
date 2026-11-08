@@ -2,7 +2,7 @@ import { BASE_ENGLISH, makeFindText, makeLanguageFiles } from '@rbs/app';
 import type { FindText } from '@rbs/app';
 import type { PlainObject } from '@rbs/plugin-api';
 
-// Only English is built into the one-file page, so it stays small; every word falls back to it (09 §9.2).
+// Only English is built into the one-file page, so it stays small; every word falls back to it.
 const englishFiles = import.meta.glob<PlainObject>('../../../../plugins/*/text/en.json', {
   eager: true,
   import: 'default',

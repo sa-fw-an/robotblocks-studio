@@ -3,7 +3,7 @@ import { compareText } from './block-order';
 import { pluginNameOf } from './placeholders';
 import type { InstalledPlugin } from './program-setup';
 
-const BASE_SETTINGS_OWNER = 'app'; // 05 §3.3: the base's own settings are under `app`
+const BASE_SETTINGS_OWNER = 'app'; // the base's own settings are under `app`
 
 function usedPluginNames(project: Project): string[] {
   const names = new Set([
@@ -14,7 +14,7 @@ function usedPluginNames(project: Project): string[] {
   return [...names].toSorted(compareText);
 }
 
-// Saved entries stay as they are, so a missing or newer plugin keeps its version (05 §8.3, §9.2).
+// Saved entries stay as they are, so a missing or newer plugin keeps its version.
 export function listProjectPlugins(
   project: Project,
   installed: readonly InstalledPlugin[],

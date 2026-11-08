@@ -1,7 +1,7 @@
 const MIXING_STEP = 0x6d2b79f5;
 const TWO_TO_THE_32 = 2 ** 32;
 
-// Mulberry32: a tiny seeded random source, so the same seed always gives the same numbers (06 §10).
+// Mulberry32: a tiny seeded random source, so the same seed always gives the same numbers.
 export function createRandom(seed: number): () => number {
   let position = seed >>> 0;
   return () => {

@@ -1,4 +1,4 @@
-/** A pitch as the `music.pitch` value type holds it, like `{ name: 'sol', octave: 4 }`. Saved in this fixed form (11 §9). */
+/** A pitch as the `music.pitch` value type holds it, like `{ name: 'sol', octave: 4 }`. Saved in this fixed form. */
 export type PitchValue = { name: string; octave: number };
 
 /** A pitch name split into its plain name and its sharps (more than 0) or flats (less than 0): `sol#` is `sol` and 1. */

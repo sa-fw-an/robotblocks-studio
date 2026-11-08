@@ -19,10 +19,10 @@ import type { ProgramSetup } from './program-setup';
 import { isFields } from './project-shape';
 import { ProjectFileError } from './read-project-file';
 
-// The most blocks a project may hold (05 §12, not final). The editor's 1,000 and 5,000 are speed goals, not limits.
+// The most blocks a project may hold (not final). The editor's 1,000 and 5,000 are speed goals, not limits.
 const MAX_PROJECT_BLOCKS = 50_000;
 
-/** What a paste needs from the App: where it goes, new ids, and which asset bytes this browser has (05 §10). */
+/** What a paste needs from the App: where it goes, new ids, and which asset bytes this browser has. */
 export type PasteSetup = {
   label: string;
   at: Position;
@@ -45,7 +45,7 @@ function isFragment(text: string): boolean {
   }
 }
 
-// Ids only mean something inside one project, so every pasted id is new (05 §10).
+// Ids only mean something inside one project, so every pasted id is new.
 function newIdFor(taken: Set<string>, makeId: () => string): string {
   let id = makeId();
   while (taken.has(id)) id = makeId();
@@ -79,7 +79,7 @@ function fileFor(asset: ProjectAsset, id: string): string {
   return `assets/${id}${dot === -1 ? '' : asset.file.slice(dot)}`;
 }
 
-// Same hash: reuse it. Bytes in this browser: add it. Neither: the blocks show "missing file" (05 §10).
+// Same hash: reuse it. Bytes in this browser: add it. Neither: the blocks show "missing file".
 function pasteAssets(fragment: Project, target: Project, setup: PasteSetup, ids: IdMaps) {
   const taken = new Set(target.assets.map((asset) => asset.id));
   const changes: Change[] = [];
@@ -122,10 +122,10 @@ function pasteStacks(added: Project, target: Project, shift: Position, ids: IdMa
   }));
 }
 
-/** How the incoming blocks join: the point `from` lands at `at`, and the plugins hear which way they come (05 §10). */
+/** How the incoming blocks join: the point `from` lands at `at`, and the plugins hear which way they come. */
 export type Join = { from: Position; way: IncomingWay; setup: ProgramSetup };
 
-// Refused as a whole, so nothing changes (05 §13).
+// Refused as a whole, so nothing changes.
 function checkBlockLimit(incoming: Project, target: Project): void {
   const total = Object.keys(target.blocks).length + Object.keys(incoming.blocks).length;
   if (total > MAX_PROJECT_BLOCKS) throw new ProjectFileError('tooManyBlocks');
@@ -155,7 +155,7 @@ export function addProjectStep(
   return { step, problems: [...opened.problems, ...assets.problems] };
 }
 
-/** Turns fragment text into one edit step adding its blocks as new stacks, after the same open check as a file (05 §10). Undefined if it isn't a fragment. */
+/** Turns fragment text into one edit step adding its blocks as new stacks, after the same open check as a file. Undefined if it isn't a fragment. */
 export function pasteFragment(
   text: string,
   target: Project,

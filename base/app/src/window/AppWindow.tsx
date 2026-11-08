@@ -50,60 +50,60 @@ import './motion.css';
 /** Everything the join hands the window: the base's parts, the words, and the editor's views. */
 export type AppWindowProps = {
   kernel: Pick<Kernel, 'registry' | 'apiFor' | 'plugins'>;
-  // The base's own messages, like `app.keyPressed`, go out here (09 §7.1).
+  // The base's own messages, like `app.keyPressed`, go out here.
   messages: Pick<Kernel['messages'], 'send'>;
-  // The run controls drive it, and the window shows its booked drawings on every screen frame (07 §5).
+  // The run controls drive it, and the window shows its booked drawings on every screen frame.
   engine: RunEngine & DrawingEngine;
   run: RunSource;
   project: ProjectSource;
   storage: AppStorage;
   userSettings: UserSettings;
   findText: FindText;
-  // The app's release version, which Help ▸ About shows; the join knows it from its build (09 §11).
+  // The app's release version, which Help ▸ About shows; the join knows it from its build.
   appVersion: string;
-  // The language findText speaks: the setting's, once its words have arrived (10 §3.2).
+  // The language findText speaks: the setting's, once its words have arrived.
   wordsLanguage: string;
-  // Each language the base has words for, by code, with its name in that language (09 §9.1).
+  // Each language the base has words for, by code, with its name in that language.
   languages: Readonly<Record<string, string>>;
-  // The app's one screen-reader voice (09 §13.1).
+  // The app's one screen-reader voice.
   announcer: Announcer;
-  // What plugins and the App send with `notify`, shown under the toolbar (09 §10).
+  // What plugins and the App send with `notify`, shown under the toolbar.
   notifications: NotificationStore;
-  // Settings' Project section saves and opens projects here (09 §5).
+  // Settings' Project section saves and opens projects here.
   projectStorage: ProjectStorage;
   // The example projects Settings' Project section offers; the join holds their files.
   examples: readonly ExampleProject[];
-  // The Plugins and presets screen is the join's, since it rebuilds the app (03 §11.2).
+  // The Plugins and presets screen is the join's, since it rebuilds the app.
   openPlugins: () => void;
   // The save state under the title, the palette bar and the workspace come from other App parts.
   saveStatus: ReactNode;
-  // Warnings that stay while they apply, like an update or the project open in another tab (09 §10).
+  // Warnings that stay while they apply, like an update or the project open in another tab.
   notices: ReactNode;
-  // "Problem in a block — show me" in the status bar, from the editor (08 §12).
-  // It gets a way to show the Blocks tab, since on a phone the status bar sits in the Panels tab (09 §4).
+  // "Problem in a block — show me" in the status bar, from the editor.
+  // It gets a way to show the Blocks tab, since on a phone the status bar sits in the Panels tab.
   hiddenProblem: (showBlocks: () => void) => ReactNode;
-  // The editor glides to a block and makes it glow, for a plugin's `api.tools.showBlock` (09 §6.2).
+  // The editor glides to a block and makes it glow, for a plugin's `api.tools.showBlock`.
   showBlock: (block: BlockId) => void;
   palettes: ReactNode;
   workspace: ReactNode;
-  // Every block the palettes show, with its help, for Help ▸ Block help (09 §11.1).
+  // Every block the palettes show, with its help, for Help ▸ Block help.
   // It gets a way to close Block help and show the Blocks tab, for an example dragged out of it.
   blockHelp: (showBlocks: () => void) => ReactNode;
-  // True while blocks are being dragged: on a phone the palette drawer then slides away (08 §13.2).
+  // True while blocks are being dragged: on a phone the palette drawer then slides away.
   isDragging: boolean;
-  // The open tool windows, kept by the App across rebuilds (09 §6).
+  // The open tool windows, kept by the App across rebuilds.
   toolStore: ToolStore;
-  // Exporters get the blocks as an SVG; the editor that lays them out is the join's (11 §6.2).
+  // Exporters get the blocks as an SVG; the editor that lays them out is the join's.
   blocksPicture: () => string;
-  // The play-only page for the HTML exporter is the join's build, so the join fills it (05 §11.4).
+  // The play-only page for the HTML exporter is the join's build, so the join fills it.
   playerPage: (project: Project) => Promise<string>;
-  // Teachers' presets are the join's, since switching preset rebuilds the app (03 §11.5).
+  // Teachers' presets are the join's, since switching preset rebuilds the app.
   presets: PresetActions;
-  // Where a merged project's blocks go: right of the blocks now, from the editor's layout (05 §11).
+  // Where a merged project's blocks go: right of the blocks now, from the editor's layout.
   mergeSpot: () => Position;
-  // The browser's offer to install the app, which Settings › Project shows (10 §9).
+  // The browser's offer to install the app, which Settings › Project shows.
   installOffer: InstallOffer;
-  // A file opener's own lines about the file it opened go in the open report (05 §11.3).
+  // A file opener's own lines about the file it opened go in the open report.
   openReport: Pick<OpenReport, 'showPluginLines'>;
 };
 
@@ -148,12 +148,12 @@ function useWindowSetup(rootRef: RefObject<HTMLDivElement | null>, props: AppWin
   return { settings, fileDialogs: files.dialogs, fileDrop };
 }
 
-// The Stage tab shows only when a plugin fills the stage space (09 §3.2).
+// The Stage tab shows only when a plugin fills the stage space.
 function phoneViews(hasStage: boolean): PhoneView[] {
   return hasStage ? ['blocks', 'stage', 'panels'] : ['blocks', 'panels'];
 }
 
-// The phone CSS reads which tab shows and whether the palette drawer is open from these (09 §4).
+// The phone CSS reads which tab shows and whether the palette drawer is open from these.
 function phoneAttributes(isPhone: boolean, phone: { view: PhoneView; isPaletteOpen: boolean }) {
   if (!isPhone) return {};
   return {
@@ -162,7 +162,7 @@ function phoneAttributes(isPhone: boolean, phone: { view: PhoneView; isPaletteOp
   };
 }
 
-// On a phone the status bar sits in the Panels tab, so its "Show me" first switches to the Blocks tab (09 §4).
+// On a phone the status bar sits in the Panels tab, so its "Show me" first switches to the Blocks tab.
 function drawStatusBar(
   props: AppWindowProps,
   parts: PieceParts,
@@ -206,7 +206,7 @@ function drawToolbar(
   );
 }
 
-/** The whole window: its nine named spaces, filled by the base, the editor and the plugins' pieces (09 §3). */
+/** The whole window: its nine named spaces, filled by the base, the editor and the plugins' pieces. */
 export function AppWindow(props: AppWindowProps): ReactNode {
   const { kernel, findText } = props;
   const rootRef = useRef<HTMLDivElement>(null);
@@ -222,7 +222,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
       phone.choose('blocks');
     },
   });
-  // On a phone the one bottom bar is the tab bar, so the status items move into the Panels tab (09 §4).
+  // On a phone the one bottom bar is the tab bar, so the status items move into the Panels tab.
   const bottomBar = (
     <PhoneBar {...phone} views={phoneViews(hasStage)} chosen={phone.view} findText={findText} />
   );

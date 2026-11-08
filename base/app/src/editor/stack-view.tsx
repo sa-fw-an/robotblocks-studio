@@ -12,7 +12,7 @@ import type { Camera } from './workspace-view';
 /** The workspace's size on the page, in px. */
 export type Size = { width: number; height: number };
 
-// The drawn area grows out to whole steps of this many px, so a small pan or zoom redraws nothing (08 §15).
+// The drawn area grows out to whole steps of this many px, so a small pan or zoom redraws nothing.
 const AREA_STEP = 256;
 
 function stepDown(value: number): number {
@@ -23,7 +23,7 @@ function stepUp(value: number): number {
   return Math.ceil(value / AREA_STEP) * AREA_STEP;
 }
 
-/** The part of the world that is drawn: the view with one screen of margin on every side (08 §15).
+/** The part of the world that is drawn: the view with one screen of margin on every side.
  * Before the workspace is measured, everything is drawn, so nothing is ever missing. */
 export function findDrawnArea(camera: Camera, size: Size): Area | undefined {
   if (size.width === 0 || size.height === 0) return undefined;
@@ -42,7 +42,7 @@ export function findDrawnArea(camera: Camera, size: Size): Area | undefined {
 /** What every block in the workspace needs to know to draw its status. It changes only after an edit, a drag start or a new selection. */
 export type WorkspaceStatus = {
   failures: Record<BlockId, string>;
-  // Each collapsed block that hides a failed block, with that failure's words (08 §12).
+  // Each collapsed block that hides a failed block, with that failure's words.
   hiddenFailures: Record<BlockId, string>;
   misplaced: ReadonlySet<BlockId>;
   moving: ReadonlySet<BlockId>;
@@ -75,7 +75,7 @@ function isSameArea(first: Area | undefined, second: Area | undefined): boolean 
   );
 }
 
-// A stack is drawn again only when something it shows changed, so a pan or a glow skips the others (08 §15).
+// A stack is drawn again only when something it shows changed, so a pan or a glow skips the others.
 function isSameStack(before: StackViewProps, after: StackViewProps): boolean {
   return (
     before.layout === after.layout &&
@@ -87,7 +87,7 @@ function isSameStack(before: StackViewProps, after: StackViewProps): boolean {
   );
 }
 
-/** One stack as a group. Blocks outside the drawn area are skipped, but the group stays for screen readers (08 §15). */
+/** One stack as a group. Blocks outside the drawn area are skipped, but the group stays for screen readers. */
 export const StackView = memo(function StackView(props: StackViewProps) {
   const { layout, area, status, actions, running, slotTarget } = props;
   return (
@@ -99,7 +99,7 @@ export const StackView = memo(function StackView(props: StackViewProps) {
       {layout.boxes
         .filter((box) => isDrawn(area, layout, box))
         .map((box) =>
-          // The dragged blocks show faded where they would drop, as a picture: they are not there yet (08 §6.3).
+          // The dragged blocks show faded where they would drop, as a picture: they are not there yet.
           status.moving.has(box.id) ? (
             <BlockPicture key={box.id} box={box} isPreview />
           ) : (

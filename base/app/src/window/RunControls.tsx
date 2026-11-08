@@ -10,7 +10,7 @@ import type { RunEngine, RunSource } from './run-source';
 type RunControlsProps = {
   run: RunSource;
   engine: RunEngine;
-  // From the `app.slowSpeed` user setting (09 §12).
+  // From the `app.slowSpeed` user setting.
   slowSeconds: number;
   announcer: Announcer;
   findText: FindText;
@@ -18,7 +18,7 @@ type RunControlsProps = {
 
 type PauseButtonProps = { status: RunState; engine: RunEngine; findText: FindText };
 
-// Pause shows only during a run. It turns into Resume in place, so keyboard focus stays on it (09 §5).
+// Pause shows only during a run. It turns into Resume in place, so keyboard focus stays on it.
 function PauseButton({ status, engine, findText }: PauseButtonProps): ReactNode {
   if (status === 'stopped') return null;
   const isPaused = status === 'paused';
@@ -34,7 +34,7 @@ function PauseButton({ status, engine, findText }: PauseButtonProps): ReactNode 
   );
 }
 
-// Play with no Start stack shows a hint, also said out loud through the app's one announcer (09 §5, §13.1).
+// Play with no Start stack shows a hint, also said out loud through the app's one announcer.
 function usePlay({ run, announcer, findText }: RunControlsProps) {
   const [needsStartHint, setNeedsStartHint] = useState(false);
   async function pressPlay(): Promise<void> {
@@ -57,7 +57,7 @@ function runWords(findText: FindText, isSlow: boolean): RunButtonWords {
   };
 }
 
-/** Play, Stop, Pause or Resume, Step and the Slow switch: the `toolbar.run` space (09 §3, §5). */
+/** Play, Stop, Pause or Resume, Step and the Slow switch: the `toolbar.run` space. */
 export function RunControls(props: RunControlsProps): ReactNode {
   const { run, engine, slowSeconds, findText } = props;
   const { status } = useSyncExternalStore(run.subscribe, run.read);

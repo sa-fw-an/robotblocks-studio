@@ -6,7 +6,7 @@ import { colorFromText, colorToText, readColor } from './color-reading';
 import { findHueName, NAMED_COLORS } from './named-colors';
 import type { StageColor } from './services';
 
-// The colour wheels: a hue every 10, and shade and grey in quarters (11 §5.2).
+// The colour wheels: a hue every 10, and shade and grey in quarters.
 const HUES = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90];
 const QUARTERS = [0, 25, 50, 75, 100];
 const RING_PARTS = ['hue', 'shade', 'grey'] as const;

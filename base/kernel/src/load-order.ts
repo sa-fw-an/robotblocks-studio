@@ -1,7 +1,7 @@
 import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import type { PluginInfo } from '@rbs/plugin-api';
 
-/** Why a plugin is off: found while planning (03 §8.2) or while starting (03 §8.3). */
+/** Why a plugin is off: found while planning or while starting. */
 export type TurnedOff =
   | { plugin: string; reason: 'notInCatalog' }
   | { plugin: string; reason: 'missingNeed'; need: string }
@@ -23,7 +23,7 @@ function pluginsToStartFirst(info: PluginInfo): string[] {
 function indexByName(catalog: readonly PluginInfo[]): Map<string, PluginInfo> {
   const byNames = new Map<string, PluginInfo>();
   for (const info of catalog) {
-    // Two plugins with one name must fail the build, so reaching here is a bug (03 §8.2).
+    // Two plugins with one name must fail the build, so reaching here is a bug.
     if (byNames.has(info.name)) throw new Error(`Two plugins are called "${info.name}"`);
     byNames.set(info.name, info);
   }
@@ -92,7 +92,7 @@ function findProblems(set: readonly PluginInfo[], catalog: Map<string, PluginInf
   return problems;
 }
 
-// When several plugins are ready, the first by name goes next, so the order never changes (03 §8.1).
+// When several plugins are ready, the first by name goes next, so the order never changes.
 function sortByNeeds(set: readonly PluginInfo[]): PluginInfo[] {
   const names = new Set(set.map((info) => info.name));
   const placed = new Set<string>();
@@ -115,7 +115,7 @@ export function findNeedThatIsOff(info: PluginInfo, off: ReadonlySet<string>): s
   return info.needs.find((need) => off.has(need));
 }
 
-/** Adds needs, finds problems before any code downloads, and sorts the rest (03 §8.1). */
+/** Adds needs, finds problems before any code downloads, and sorts the rest. */
 export function planLoad(catalog: readonly PluginInfo[], chosen: readonly string[]): LoadPlan {
   const catalogByName = indexByName(catalog);
   const turnedOff: TurnedOff[] = chosen

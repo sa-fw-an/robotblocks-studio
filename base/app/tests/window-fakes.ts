@@ -61,7 +61,7 @@ export function makeFakeEngine(messages: FakeMessages) {
       drawings.shown += 1;
     },
   };
-  // A run that ends by itself: the Engine stops and sends `run.finished` (06 §3).
+  // A run that ends by itself: the Engine stops and sends `run.finished`.
   function finish(): void {
     status = 'stopped';
     messages.send('run.finished');

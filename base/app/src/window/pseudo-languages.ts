@@ -5,7 +5,7 @@ import type { LanguageFiles } from '../find-text';
 const REVERSED = 'en-x-reversed';
 const RIGHT_TO_LEFT = 'en-x-rtl';
 
-/** The codes of the test languages. They are made from English, so layout can be checked without a translator (12 §8). */
+/** The codes of the test languages. They are made from English, so layout can be checked without a translator. */
 export const PSEUDO_LANGUAGE_CODES: readonly string[] = [REVERSED, RIGHT_TO_LEFT];
 
 // Every text file holds only words and groups of words.
@@ -24,7 +24,7 @@ function reverseEveryFile(english: LanguageFiles): LanguageFiles {
   );
 }
 
-/** A test language: the English words in reversed order, or the English words laid out right to left (09 §9.4, §9.5). */
+/** A test language: the English words in reversed order, or the English words laid out right to left. */
 export function makePseudoLanguage(code: string, english: LanguageFiles): LanguageFiles {
   const window = english.window ?? {};
   if (code === REVERSED) {

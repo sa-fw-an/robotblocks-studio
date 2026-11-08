@@ -9,7 +9,7 @@ import { startTestBase } from './test-base';
 
 const EVERY_PLUGIN = catalog.map((entry) => entry.info.name);
 
-// Each plugin's English words, under its name, as the app loads them (09 §9.1).
+// Each plugin's English words, under its name, as the app loads them.
 const ENGLISH = import.meta.glob<PlainObject>('../../../plugins/*/text/en.json', {
   eager: true,
   import: 'default',

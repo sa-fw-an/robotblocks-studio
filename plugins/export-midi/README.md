@@ -16,7 +16,7 @@ music programs. It is written by our own small code, with no library.
   on the drum channel, 10.
 - Each instrument plays as a General MIDI program, and each drum as a General MIDI drum key, from
   the tables in `general-midi.ts`.
-- A pitch between two MIDI keys plays the nearest key with a pitch bend (07 §13.2). Bends assume
+- A pitch between two MIDI keys plays the nearest key with a pitch bend. Bends assume
   General MIDI's range of 2 semitones each way, and a bend belongs to the whole channel. So
   notes of one track that sound at the same time but need different bends share the newest
   bend, and tracks that share a channel after 15 tracks share their bends too.

@@ -18,7 +18,7 @@ async function startLogic() {
   return kernel.apiFor(info.name);
 }
 
-// Messages are delivered after the sender's current step (03 §7).
+// Messages are delivered after the sender's current step.
 function waitForMessages(): Promise<void> {
   return new Promise((resolve) => {
     queueMicrotask(resolve);

@@ -8,7 +8,7 @@ const VOICE = {
   slots: { name: 'My Voice', file: { asset: 'a1' }, pitch: 'A', octave: 3 },
 };
 
-// Messages arrive after the current step (03 §7), and reading a file's bytes takes one more.
+// Messages arrive after the current step, and reading a file's bytes takes one more.
 async function settle(): Promise<void> {
   for (let step = 0; step < 5; step += 1) await Promise.resolve();
 }

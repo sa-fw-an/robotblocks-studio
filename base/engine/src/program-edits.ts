@@ -17,7 +17,7 @@ function isStillInProject(project: Project, thread: Thread): boolean {
   return thread.activeBlocks.every(({ block, top }) => isInStack(project, top, block));
 }
 
-// A thread whose block was deleted or moved away ends quietly (06 §14).
+// A thread whose block was deleted or moved away ends quietly.
 export function endThreadsOnRemovedBlocks(state: EngineState): void {
   const project = state.readProject();
   for (const thread of [...state.threads.values()]) {

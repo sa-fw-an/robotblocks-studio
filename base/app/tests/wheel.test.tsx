@@ -20,7 +20,7 @@ function wedgesOf(words: readonly string[]) {
   return words.map((word) => ({ key: word, word }));
 }
 
-// A picker with two rings: a ring of names and a ring of octaves (08 §11.2).
+// A picker with two rings: a ring of names and a ring of octaves.
 function NameAndOctave(props: PickerProps) {
   const { Wheel } = props.parts;
   const [picked, setPicked] = useState<Picked>({ name: 'do', octave: '4' });

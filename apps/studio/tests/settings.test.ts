@@ -50,7 +50,7 @@ test("a plugin reads its project setting from the open project's settings", asyn
   expect(base.kernel.apiFor('snail').settings.read(SPEED)).toBe(4);
 });
 
-test("a saved value that breaks the setting's rules reads as its default (03 §12)", async () => {
+test("a saved value that breaks the setting's rules reads as its default", async () => {
   const base = await startWithSpeed(99);
 
   expect(base.kernel.apiFor('snail').settings.read(SPEED)).toBe(1);
@@ -79,13 +79,13 @@ function startWithSettings(settings: Parameters<typeof startTestBase>[2]) {
   return startTestBase(['snail'], [shellSnail], settings);
 }
 
-test("a project setting the project doesn't save reads the preset's value (03 §12)", async () => {
+test("a project setting the project doesn't save reads the preset's value", async () => {
   const base = await startWithSettings({ presetSettings: { snail: { speed: 3 } } });
 
   expect(base.kernel.apiFor('snail').settings.read(SPEED)).toBe(3);
 });
 
-test("the project's value wins over the preset's (03 §12)", async () => {
+test("the project's value wins over the preset's", async () => {
   const base = await startWithSpeed(4);
 
   const rebuilt = await base.rebuild({
@@ -96,7 +96,7 @@ test("the project's value wins over the preset's (03 §12)", async () => {
   expect(rebuilt.kernel.apiFor('snail').settings.read(SPEED)).toBe(4);
 });
 
-test("a user setting reads the user's value, else the preset's, else its default (03 §12)", async () => {
+test("a user setting reads the user's value, else the preset's, else its default", async () => {
   const preset = { snail: { shell: 'spotted' } };
   const withUser = await startWithSettings({
     presetSettings: preset,
@@ -110,7 +110,7 @@ test("a user setting reads the user's value, else the preset's, else its default
   expect(withNothing.kernel.apiFor('snail').settings.read(SHELL)).toBe('brown');
 });
 
-test("a broken user value is skipped for the preset's value (03 §12)", async () => {
+test("a broken user value is skipped for the preset's value", async () => {
   const base = await startWithSettings({
     presetSettings: { snail: { shell: 'spotted' } },
     userValues: { 'snail.shell': 'glowing' },

@@ -22,7 +22,7 @@ import type { ViewStates } from './trash-keeping';
 import { makeWorkspaceView } from './workspace-view';
 import type { WorkspaceViewStore } from './workspace-view';
 
-/** The editor's parts that outlive a change of language: pan and zoom, the trash and the run feedback (08 §3, §9, §12). */
+/** The editor's parts that outlive a change of language: pan and zoom, the trash and the run feedback. */
 export type EditorState = {
   workspace: WorkspaceViewStore;
   trash: Trash;
@@ -41,22 +41,22 @@ export function makeEditorState(parts: EditorStateParts): EditorState {
   };
 }
 
-/** What the block editor needs from the rest of the App (08 §17). */
+/** What the block editor needs from the rest of the App. */
 export type BlockEditorParts = {
   source: ProjectSource;
   registry: Registry;
-  /** The api of a plugin that is on, for its pickers (08 §11.1). */
+  /** The api of a plugin that is on, for its pickers. */
   apiFor: (plugin: string) => PluginApi;
   findText: FindText;
   palettes: PaletteGroup[];
   view: EditorViewStore;
   measureText: MeasureText;
-  /** Runs one stack, as a tap on it does (08 §6.1). */
+  /** Runs one stack, as a tap on it does. */
   runStack: (top: BlockId) => void;
   fragments: Fragments;
-  // My Blocks are kept per user, with the other user settings (08 §9).
+  // My Blocks are kept per user, with the other user settings.
   userSettings: UserSettings;
-  /** Reads a project file's bytes, for the thumbnail a picture's file slot shows (08 §4.2). */
+  /** Reads a project file's bytes, for the thumbnail a picture's file slot shows. */
   readAsset: AssetsApi['read'];
 };
 
@@ -88,7 +88,7 @@ function makeLookFinder(registry: Registry, findText: FindText): BlockEditor['fi
 
 type Layouts = Pick<BlockEditor, 'layoutsFor' | 'layoutMoving'>;
 
-// Blocks are kept as pieces between layouts, so an edit re-measures only what changed (08 §15).
+// Blocks are kept as pieces between layouts, so an edit re-measures only what changed.
 function makeLayouts(parts: BlockEditorParts, findLook: BlockEditor['findLook']): Layouts {
   const pieces = makePieceCache();
   const layoutParts = {

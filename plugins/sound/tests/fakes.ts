@@ -22,7 +22,7 @@ type RecordedEvent =
   | { kind: 'unlock' }
   | { kind: 'dispose' };
 
-/** A fake audio device: it records what the plugin asks of it, so tests never touch real audio (12 §11). */
+/** A fake audio device: it records what the plugin asks of it, so tests never touch real audio. */
 export type FakeOutput = {
   output: SoundOutput;
   events: RecordedEvent[];
@@ -109,7 +109,7 @@ function makeFakeFade(events: RecordedEvent[]) {
   };
 }
 
-// Clock time is run time + offset (07 §3.2). Tests move `clock.now` by hand.
+// Clock time is run time + offset. Tests move `clock.now` by hand.
 function makeFakeTime(clock: { now: number }, offset: number): TimeApi {
   return {
     now: () => clock.now,

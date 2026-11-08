@@ -1,14 +1,14 @@
 import { isPlainObject } from '@rbs/plugin-api';
 import type { PluginApi, SentMessage } from '@rbs/plugin-api';
 
-/** The last text a `print` block showed, which the status bar piece draws (11 §5.1). */
+/** The last text a `print` block showed, which the status bar piece draws. */
 export type PrintedLine = {
   read: () => string;
   subscribe: (listener: () => void) => () => void;
   show: (text: string) => void;
 };
 
-// A piece's view gets only its plugin's `api`, so each started plugin's line is found by its `api` (09 §3.1).
+// A piece's view gets only its plugin's `api`, so each started plugin's line is found by its `api`.
 const lines = new WeakMap<PluginApi, PrintedLine>();
 
 function makePrintedLine(): PrintedLine {

@@ -3,17 +3,17 @@ import type { Kernel } from '@rbs/kernel';
 import type { BlockId, EditStep, PlainObject, PlainValue, Project } from '@rbs/plugin-api';
 import type { ChangedMessage, ChangeSource, Program } from '@rbs/program';
 
-/** What happened to the project: an edit step, undo or redo changed it, a whole project was opened, or it got a new title (05 §5). */
+/** What happened to the project: an edit step, undo or redo changed it, a whole project was opened, or it got a new title. */
 export type ProjectUpdate =
   { kind: 'changed'; change: ChangedMessage } | { kind: 'opened' } | { kind: 'renamed' };
 
-/** The App's one way to the project: read it, hear about changes, and change it only with edit steps (08 §3). */
+/** The App's one way to the project: read it, hear about changes, and change it only with edit steps. */
 export type ProjectSource = {
   /** The project now. Never change it: each edit step makes a new project object, so a view can compare. */
   read(): Project;
   /** Calls `listener` after every change, whoever made it. Gives back a function that stops listening. */
   subscribe(listener: (update: ProjectUpdate) => void): () => void;
-  /** Applies one edit step. One user action, like a whole drag, is one step holding all its changes (05 §4.3). */
+  /** Applies one edit step. One user action, like a whole drag, is one step holding all its changes. */
   apply(step: EditStep): void;
   undo(): void;
   redo(): void;
@@ -28,7 +28,7 @@ function readIds(data: PlainObject, field: string): BlockId[] {
   return isList(ids) ? ids.filter((id) => typeof id === 'string') : [];
 }
 
-// Messages carry plain data, so the change is read back field by field (05 §5).
+// Messages carry plain data, so the change is read back field by field.
 function readChange(data: PlainValue): ChangedMessage {
   if (!isPlainObject(data)) throw new Error('program.changed carried no change');
   const source = CHANGE_SOURCES.find((known) => known === data.source);

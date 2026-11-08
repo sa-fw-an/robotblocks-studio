@@ -1,15 +1,15 @@
 import { settingValue, storedValue } from '@rbs/app';
 import type { PlainObject, PlainValue, Project, SettingDefinition } from '@rbs/plugin-api';
 
-/** Where a setting's value can come from, besides its default (03 §12). */
+/** Where a setting's value can come from, besides its default. */
 export type SettingSources = {
   userValues: Readonly<Record<string, PlainValue>>;
-  // Grouped by owner, like a project's settings (03 §10.1).
+  // Grouped by owner, like a project's settings.
   presetSettings: Readonly<Record<string, PlainObject>>;
   project: Project;
 };
 
-/** A setting's value: the project's or the user's, else the preset's, else the default. Broken values are skipped (03 §12). */
+/** A setting's value: the project's or the user's, else the preset's, else the default. Broken values are skipped. */
 export function readJoinedSetting(
   fullName: string,
   setting: SettingDefinition,
@@ -23,7 +23,7 @@ export function readJoinedSetting(
   return isStoredFine ? stored : fromPreset;
 }
 
-/** The preset's settings by full name, like `app.textSize`, as the user's values are kept (03 §12). */
+/** The preset's settings by full name, like `app.textSize`, as the user's values are kept. */
 export function presetValuesByFullName(
   presetSettings: Readonly<Record<string, PlainObject>>,
 ): Record<string, PlainValue> {

@@ -44,7 +44,7 @@ export const CHORD_SLOT = {
   options: Object.keys(CHORD_NOTES),
 } satisfies SlotDefinition;
 
-// A plugged-in block can give any text, so the name is checked here (04 §6.1).
+// A plugged-in block can give any text, so the name is checked here.
 /** The notes of a chord, the root included where the chord has it. Stops the thread when the name isn't a chord. */
 export function chordNotes(ctx: BlockCtx, name: string): readonly ChordNote[] {
   return CHORD_NOTES[name] ?? ctx.fail('notChoice', { value: name });

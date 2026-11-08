@@ -8,7 +8,7 @@ import { addButton, addElement } from '../page-elements';
 import { makeWorkerTimer } from '../wake-up-timer';
 import words from './text/en.json';
 
-// The same seed as the headless tests, so the printed lines match (12 §5).
+// The same seed as the headless tests, so the printed lines match.
 const SEED = 1;
 const RUN_MESSAGES = ['run.started', 'run.paused', 'run.resumed', 'run.stopped', 'run.finished'];
 

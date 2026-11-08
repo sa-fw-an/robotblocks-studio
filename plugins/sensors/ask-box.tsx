@@ -8,7 +8,7 @@ import type { Question, SensorState } from './sensor-state';
 type AskDialogProps = { state: SensorState; question: Question; findText: (key: string) => string };
 
 // A fresh dialog for each question, so the typed answer starts empty; the dialog gives its box the focus.
-// Cancel answers with nothing typed, so the waiting block goes on (09 §10.1).
+// Cancel answers with nothing typed, so the waiting block goes on.
 function AskDialog({ state, question, findText }: AskDialogProps): ReactNode {
   const [answer, setAnswer] = useState('');
   const inputId = useId();

@@ -1,5 +1,5 @@
-/* Block help: each block's picture beside its name and help words, one row per block (09 §11.1).
-   Colours come only from the theme's CSS variables (09 §8). */
+/* Block help: each block's picture beside its name and help words, one row per block.
+   Colours come only from the theme's CSS variables. */
 .rbs-block-help-section h3 {
   margin: 1rem 0 0.25rem;
   color: var(--ui-muted);

@@ -21,7 +21,7 @@ const EMPTY_PROJECT: Project = {
   blocks: {},
 };
 
-// A plugin's tests may not import another plugin, so `music` is an empty stand-in (03 §13).
+// A plugin's tests may not import another plugin, so `music` is an empty stand-in.
 const musicStandIn = {
   info: {
     name: 'music',

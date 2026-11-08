@@ -1,11 +1,11 @@
 import type { Project } from '@rbs/plugin-api';
 
-export const SAVE_FORMAT = 1; // 05 §7.3
+export const SAVE_FORMAT = 1;
 
 export type NewProjectDetails = {
   id: string;
   title: string;
-  // ISO date text in UTC, like `2026-09-30T10:00:00Z` (05 §3.3).
+  // ISO date text in UTC, like `2026-09-30T10:00:00Z`.
   now: string;
   appVersion: string;
 };

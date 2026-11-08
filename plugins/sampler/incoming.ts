@@ -33,7 +33,7 @@ function fileInstrumentRenames(assetIds: Incoming['assetIds']): Map<string, stri
 }
 
 /** An incoming sample whose instrument the project already has gets the first free name, and the
- *  incoming blocks that play it follow, so each keeps its own sound (05 §10). */
+ *  incoming blocks that play it follow, so each keeps its own sound. */
 export function adjustIncoming(incoming: Incoming): IncomingChanges {
   const { project } = incoming;
   const projectInstruments = new Set(sampleInstruments(project));

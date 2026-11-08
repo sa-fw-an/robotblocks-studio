@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { createEngine, createTestClock } from '../src/index';
 import { makeLiveEngine, makeProject, makeRunParts, sayWaitSay } from './test-program';
 
-// Its one thread ends at once, so the run never slides later while a test moves the clock (07 §4.3).
+// Its one thread ends at once, so the run never slides later while a test moves the clock.
 const emptyStart = makeProject({ s1: { name: 'test.start' } }, ['s1']);
 
 test('a highlight arrives only when the clock reaches the time its block ran', async () => {

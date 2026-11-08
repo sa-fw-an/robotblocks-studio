@@ -17,7 +17,7 @@ function areaBetween(first: Position, second: Position): Area {
   };
 }
 
-// The stacks' own blocks that the box touches; what is inside them comes with them (08 §8).
+// The stacks' own blocks that the box touches; what is inside them comes with them.
 function listBlocksInBox(editor: BlockEditor, box: SelectionBox): BlockId[] {
   const area = areaBetween(screenToWorld(editor, box.from), screenToWorld(editor, box.to));
   return editor
@@ -33,7 +33,7 @@ function setBox(editor: BlockEditor, box: SelectionBox | undefined): void {
   editor.workspace.setState({ selectionBox: box });
 }
 
-/** What a Shift-drag, or a drag in select mode, on empty space does: it draws a box and selects what it touches (08 §8). */
+/** What a Shift-drag, or a drag in select mode, on empty space does: it draws a box and selects what it touches. */
 export function makeBoxHandlers(
   editor: BlockEditor,
   from: Position,

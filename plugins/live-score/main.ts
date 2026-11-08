@@ -4,7 +4,7 @@ import { startScoreKeeper } from './score-keeper';
 import { LiveScoreView } from './tools/live-score-view';
 
 // Wide enough for every toolbar control in one row, and a few seconds of music beside the staff names
-// (09 §6.2); tall enough for the toolbar, one staff at the default size, its room below and the status line.
+//; tall enough for the toolbar, one staff at the default size, its room below and the status line.
 const MIN_WIDTH = 540;
 const MIN_HEIGHT = 340;
 

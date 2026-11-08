@@ -18,7 +18,7 @@ function freeName(timbre: ProjectBlock, taken: Set<string>): string {
 }
 
 /** An incoming timbre whose instrument the project already makes gets the first free name, and the
- *  incoming blocks that play it follow, so each keeps its own sound (05 §10). */
+ *  incoming blocks that play it follow, so each keeps its own sound. */
 export function adjustIncoming(incoming: Incoming): IncomingChanges {
   const projectInstruments = new Set(readDesigns(incoming.project).map((each) => each.instrument));
   const incomingTimbres = Object.entries(incoming.incoming.blocks).filter(

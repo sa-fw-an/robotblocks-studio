@@ -18,7 +18,7 @@ function readPitchObject(value: PlainValue): PitchValue | undefined {
   return pitchName === undefined ? undefined : { name: writePitchName(pitchName), octave };
 }
 
-// It comes from a project file or another block, so it is checked here (04 §6.1).
+// It comes from a project file or another block, so it is checked here.
 /** Reads a value as a named pitch (saved, or text like `C4`), or as a number of hertz. Undefined when it is neither. */
 export function readPitch(value: PlainValue): PitchValue | number | undefined {
   if (typeof value === 'number') return value;

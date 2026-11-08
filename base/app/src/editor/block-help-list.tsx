@@ -16,7 +16,7 @@ type HelpEntry = { fullName: string; label: string; help: string };
 /** One palette's blocks in Block help, under the palette's title. */
 type HelpSection = { palette: string; title: string; entries: HelpEntry[] };
 
-// The block a palette row stands for: the block itself, or the block a template is shown instead of (04 §11.2).
+// The block a palette row stands for: the block itself, or the block a template is shown instead of.
 function blockOfRow(editor: BlockEditor, entry: PaletteEntry): string | undefined {
   if (entry.kind === 'block') return entry.fullName;
   return editor.registry.templates.get(entry.fullName)?.insteadOf;
@@ -30,7 +30,7 @@ function listPaletteEntries(editor: BlockEditor, palette: PaletteLook): HelpEntr
   });
 }
 
-// Only the blocks the palettes show, so a block the preset hides has no help here either (03 §10.2).
+// Only the blocks the palettes show, so a block the preset hides has no help here either.
 function listSections(editor: BlockEditor): HelpSection[] {
   return editor.palettes
     .flatMap((group) => group.palettes)
@@ -55,7 +55,7 @@ function listMatches(sections: HelpSection[], search: string): HelpEntry[] {
 
 type HelpParts = {
   editor: BlockEditor;
-  // Block help closes, and a phone shows its blocks, once an example is taken out (09 §4).
+  // Block help closes, and a phone shows its blocks, once an example is taken out.
   showBlocks: () => void;
 };
 
@@ -96,7 +96,7 @@ function SearchResults(props: HelpParts & { matches: HelpEntry[] }) {
   return <HelpRows {...props} entries={props.matches} />;
 }
 
-/** Block help: every block the palettes show, with its picture and help words, by palette or A to Z while searching (09 §11.1). */
+/** Block help: every block the palettes show, with its picture and help words, by palette or A to Z while searching. */
 export function BlockHelpList(props: HelpParts): ReactNode {
   const { editor } = props;
   const [search, setSearch] = useState('');

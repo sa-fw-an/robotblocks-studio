@@ -6,7 +6,7 @@ const SAMPLE_RATE = 44100;
 // The sound plugin always renders left and right.
 const CHANNEL_COUNT = 2;
 
-/** The video's sound, played offline by the sound plugin as the WAV export plays it (07 §13.2). Undefined when the video must be silent. */
+/** The video's sound, played offline by the sound plugin as the WAV export plays it. Undefined when the video must be silent. */
 export async function renderVideoSound(
   ctx: ExportCtx,
   bookings: readonly Booking[],

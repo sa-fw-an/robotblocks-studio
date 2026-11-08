@@ -30,7 +30,7 @@ function EmptyTrashAsk(props: { editor: BlockEditor; done: () => void }) {
   );
 }
 
-// Empty trash asks first (08 §9).
+// Empty trash asks first.
 function EmptyTrashButton(props: { editor: BlockEditor }) {
   const { editor } = props;
   const [isAsking, setIsAsking] = useState(false);
@@ -89,7 +89,7 @@ function OpenTrash(props: { editor: BlockEditor }) {
   );
 }
 
-/** The open trash: a picture of each delete, newest first. A press outside or Escape closes it (08 §9). */
+/** The open trash: a picture of each delete, newest first. A press outside or Escape closes it. */
 export function TrashPanel(props: { editor: BlockEditor }) {
   const isOpen = useStore(props.editor.workspace, (state) => state.isTrashOpen);
   return isOpen ? <OpenTrash editor={props.editor} /> : null;

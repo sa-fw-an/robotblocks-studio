@@ -14,7 +14,7 @@ import { listChain } from '../editor/project-places';
 /** The block a block sits in: in one of its mouths, or plugged into one of its slots. */
 export type Holder = { block: BlockId; mouth: string } | { block: BlockId; slot: string };
 
-/** Where one block sits, for the keyboard and for screen readers (08 §13.3, §14). */
+/** Where one block sits, for the keyboard and for screen readers. */
 export type BlockPlace = {
   stackTop: BlockId;
   // Undefined for the blocks of a stack's own top row.
@@ -25,12 +25,12 @@ export type BlockPlace = {
   level: number;
 };
 
-/** A block's mouths, in definition order. A Start's one mouth is `do` (04 §4.3). */
+/** A block's mouths, in definition order. A Start's one mouth is `do`. */
 export function listMouths(block: ProjectBlock, definition: BlockDefinition | undefined): string[] {
   return definition === undefined ? Object.keys(block.inside ?? {}) : [...mouthsOf(definition)];
 }
 
-/** A block's slots, in definition order, without the optional ones that are hidden (04 §9.1, 08 §4.2). */
+/** A block's slots, in definition order, without the optional ones that are hidden. */
 export function listSlots(block: ProjectBlock, definition: BlockDefinition | undefined): string[] {
   if (definition === undefined) return Object.keys(block.slots ?? {});
   return Object.entries(definition.slots ?? {})
@@ -38,7 +38,7 @@ export function listSlots(block: ProjectBlock, definition: BlockDefinition | und
     .map(([slot]) => slot);
 }
 
-/** The Values plugged into one slot. A slot that grows can hold several (04 §5.5). */
+/** The Values plugged into one slot. A slot that grows can hold several. */
 export function listPlugged(block: ProjectBlock, slot: string): BlockId[] {
   const value = block.slots?.[slot];
   if (value === undefined) return [];
@@ -52,7 +52,7 @@ function addInside(walk: Walk, id: BlockId, place: BlockPlace): void {
   const block = walk.project.blocks[id];
   if (block === undefined) return;
   const definition = walk.findBlock(block.name);
-  // The blocks in a collapsed block's mouths are not drawn, so the keyboard can't stand on them (08 §4.4).
+  // The blocks in a collapsed block's mouths are not drawn, so the keyboard can't stand on them.
   const mouths = block.collapsed === true ? [] : listMouths(block, definition);
   for (const mouth of mouths) {
     const first = block.inside?.[mouth];

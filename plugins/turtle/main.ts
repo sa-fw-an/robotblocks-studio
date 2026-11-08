@@ -41,7 +41,7 @@ import { hideTurtles, showStartingTurtle } from './sprites';
 import { showStackOnClick } from './stack-showing';
 import { turtleService } from './turtle-service';
 
-// `stop` is handed no api, so this is its only way to reach what `start` began (03 §4.3).
+// `stop` is handed no api, so this is its only way to reach what `start` began.
 let stopHearingNotes: (() => void) | undefined;
 let stopHearingClicks: (() => void) | undefined;
 
@@ -104,7 +104,7 @@ export default definePlugin({
     stopHearingClicks = undefined;
   },
   run: {
-    // Play makes fresh shared memory, so every turtle starts again at home; the old ones leave the stage (11 §5.3).
+    // Play makes fresh shared memory, so every turtle starts again at home; the old ones leave the stage.
     // A headless run has no screen, so it leaves the screen's turtles alone, and an export never depends on the run before.
     reset(api, run) {
       if (!run.isHeadless) hideTurtles(api);

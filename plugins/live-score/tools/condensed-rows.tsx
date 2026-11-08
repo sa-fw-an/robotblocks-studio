@@ -24,7 +24,7 @@ type GrandRowProps = {
   labelsOf: (thread: number) => Labels;
 };
 
-// The grand staff takes its bar lines from the first part, as it takes its key and meter (11 §6.4).
+// The grand staff takes its bar lines from the first part, as it takes its key and meter.
 function GrandRow({ api, grand, first, width, labelsOf }: GrandRowProps) {
   const name = api.text.find('condensed.name');
   const labels = { words: (key: string) => api.text.find(key), threadName: name };

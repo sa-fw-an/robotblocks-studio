@@ -63,7 +63,7 @@ async function askForStream(devices: CameraDevices): Promise<MediaStream | undef
   try {
     return await devices.askForStream();
   } catch {
-    // A refusal is an answer, not a fault: snapshots are empty and the run goes on (04 §11.6).
+    // A refusal is an answer, not a fault: snapshots are empty and the run goes on.
     return undefined;
   }
 }
@@ -133,7 +133,7 @@ export function makeCamera(devices: CameraDevices, engine: Pick<EngineApi, 'isRe
     state.input = undefined;
   }
   function snapshot(): string {
-    // An export must not depend on what the camera sees now (07 §13.2).
+    // An export must not depend on what the camera sees now.
     if (engine.isRendering()) return '';
     return state.input?.snapshot() ?? '';
   }

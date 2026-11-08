@@ -34,7 +34,7 @@ function sortFieldsDeep(value: unknown): unknown {
   return sorted;
 }
 
-// Known fields first, in a fixed order; fields we don't know after them, sorted (05 §7.4, §9.2).
+// Known fields first, in a fixed order; fields we don't know after them, sorted.
 function orderFields(fields: Fields, knownFields: readonly string[]): Fields {
   const ordered: Record<string, unknown> = {};
   for (const field of knownFields) {
@@ -62,7 +62,7 @@ function orderBlocks(project: Project): Fields {
   return ordered;
 }
 
-// The same project always makes the same text, so tests can compare files (05 §7.4).
+// The same project always makes the same text, so tests can compare files.
 export function writeProjectFile(project: Project, setup: ProgramSetup): string {
   const ordered = orderFields(
     {

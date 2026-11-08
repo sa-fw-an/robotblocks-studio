@@ -83,7 +83,7 @@ function ChoiceList({ choices, value, label, choiceWords, isDisabled, change }: 
   );
 }
 
-// A number that breaks the setting's rules, like a slow speed of 9 s, is not kept (03 §12).
+// A number that breaks the setting's rules, like a slow speed of 9 s, is not kept.
 function NumberField(props: SettingControlProps): ReactNode {
   const { definition, value, label, isDisabled, change } = props;
   const rules = definition.type === 'number' ? definition.rules : undefined;
@@ -104,7 +104,7 @@ function NumberField(props: SettingControlProps): ReactNode {
   );
 }
 
-/** The control for one setting: a switch, a row of buttons, a dropdown, or a box to type in (09 §12). */
+/** The control for one setting: a switch, a row of buttons, a dropdown, or a box to type in. */
 export function SettingControl(props: SettingControlProps): ReactNode {
   const { definition, value, label, isDisabled, change } = props;
   switch (definition.type) {

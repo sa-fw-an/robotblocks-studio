@@ -60,7 +60,7 @@ function pluginsOn(pluginSet: PluginSet): string[] {
   return pluginSet.read().base.kernel.plugins.map(({ info }) => info.name);
 }
 
-test('choosing a preset rebuilds with its plugins and stores the choice (03 §11.3)', async () => {
+test('choosing a preset rebuilds with its plugins and stores the choice', async () => {
   const { pluginSet, userSettings } = await startPluginSet('music');
 
   void pluginSet.choosePreset('art');
@@ -70,7 +70,7 @@ test('choosing a preset rebuilds with its plugins and stores the choice (03 §11
   expect(readPresetChoice(userSettings.read()).presetId).toBe('art');
 });
 
-test("the user's changes stay on top when the preset changes (03 §11.3)", async () => {
+test("the user's changes stay on top when the preset changes", async () => {
   const { pluginSet, userSettings } = await startPluginSet('art');
   pluginSet.turnOn(['music']);
   await rebuilt(pluginSet);
@@ -82,7 +82,7 @@ test("the user's changes stay on top when the preset changes (03 §11.3)", async
   expect(pluginsOn(pluginSet)).toContain('music');
 });
 
-test('toggles made during a rebuild are all kept, in one more rebuild (03 §15)', async () => {
+test('toggles made during a rebuild are all kept, in one more rebuild', async () => {
   const { pluginSet, rebuilds } = await startPluginSet('art');
 
   pluginSet.turnOn(['sound']);
@@ -96,7 +96,7 @@ test('toggles made during a rebuild are all kept, in one more rebuild (03 §15)'
   expect(rebuilds()).toBe(1);
 });
 
-test('Reset to preset clears the changes (03 §11.3)', async () => {
+test('Reset to preset clears the changes', async () => {
   const { pluginSet, userSettings } = await startPluginSet('art');
   pluginSet.turnOn(['music']);
   await rebuilt(pluginSet);
@@ -127,7 +127,7 @@ test('choosing a preset settles once the app is built for it', async () => {
   expect(pluginsOn(pluginSet)).not.toContain('sound');
 });
 
-test('answering the welcome tells the plugins of the chosen preset, after the rebuild (09 §11.4)', async () => {
+test('answering the welcome tells the plugins of the chosen preset, after the rebuild', async () => {
   const { pluginSet } = await startPluginSet('music');
   const heardBy: string[][] = [];
   pluginSet.read().base.kernel.messages.on('app.welcomed', () => {

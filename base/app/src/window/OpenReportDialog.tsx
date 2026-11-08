@@ -7,7 +7,7 @@ import { describeOpenReport } from './open-report';
 import type { OpenReport, ReportedProblem, ReportPlugins } from './open-report';
 import { fillWords } from './language-files';
 
-/** Plugins the opened project uses that are off but can be turned on, offered with the report (03 §11.4). */
+/** Plugins the opened project uses that are off but can be turned on, offered with the report. */
 export type PluginOffer = { names: string; turnOn: () => void; dismiss: () => void };
 
 type OpenReportDialogProps = {
@@ -78,7 +78,7 @@ function OfferDialog({ offer, lines, findText, close }: OfferDialogProps): React
   );
 }
 
-/** What the open check found, a file opener's own lines, and any plugins to turn on, in one dialog until it is answered (05 §6, 09 §10). */
+/** What the open check found, a file opener's own lines, and any plugins to turn on, in one dialog until it is answered. */
 export function OpenReportDialog(props: OpenReportDialogProps): ReactNode {
   const { report, offer, findText } = props;
   const problems = useSyncExternalStore(report.subscribe, report.read);

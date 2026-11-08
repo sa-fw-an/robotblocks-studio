@@ -21,7 +21,7 @@ function seen(color: StageColor) {
   });
 }
 
-// Tests build CSS colours from channels, since colour values live only in colors.ts (04 §9).
+// Tests build CSS colours from channels, since colour values live only in colors.ts.
 function cssFrom(red: number, green: number, blue: number): string {
   return `#${[red, green, blue].map((part) => part.toString(16).padStart(2, '0')).join('')}`;
 }

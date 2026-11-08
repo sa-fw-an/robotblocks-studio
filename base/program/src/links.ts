@@ -2,7 +2,7 @@ import { isList } from '@rbs/plugin-api';
 import type { BlockId, Project, ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
 import { withoutField } from './without-field';
 
-// Where a link starts on its parent. `index` is set for one item of a slot that grows (04 §5.5).
+// Where a link starts on its parent. `index` is set for one item of a slot that grows.
 export type LinkSpot =
   | { kind: 'next' }
   | { kind: 'mouth'; mouth: string }
@@ -27,7 +27,7 @@ function slotLinks(slot: string, value: ProjectSlotValue): Link[] {
   });
 }
 
-// Only downward links are saved: the block below, the first block in each mouth, plugged blocks (05 §3.1).
+// Only downward links are saved: the block below, the first block in each mouth, plugged blocks.
 export function listLinks(block: ProjectBlock): Link[] {
   const links: Link[] = [];
   if (block.next !== undefined) links.push({ spot: { kind: 'next' }, child: block.next });

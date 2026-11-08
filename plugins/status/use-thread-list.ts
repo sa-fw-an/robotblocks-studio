@@ -4,7 +4,7 @@ import type { PluginApi, ThreadStatus } from '@rbs/plugin-api';
 // A few times a second is plenty to read; every screen frame would waste work.
 const REFRESH_MILLISECONDS = 250;
 
-/** The running threads and their status fields, read again a few times a second on a page timer (11 §6.1). */
+/** The running threads and their status fields, read again a few times a second on a page timer. */
 export function useThreadList(api: PluginApi): ThreadStatus[] {
   const [threads, setThreads] = useState(() => api.engine.listThreads());
   useEffect(() => {

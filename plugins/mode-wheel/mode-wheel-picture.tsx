@@ -19,7 +19,7 @@ type PictureProps = {
   toggle: (step: number) => void;
 };
 
-// Wedges are the panel tinted toward the text; steps in the mode take the accent, like the base's wheel (08 §11.2).
+// Wedges are the panel tinted toward the text; steps in the mode take the accent, like the base's wheel.
 function wedgeStyle(isIn: boolean): CSSProperties {
   return {
     fill: isIn ? 'var(--ui-accent)' : 'color-mix(in srgb, var(--ui-text) 6%, var(--ui-panel))',

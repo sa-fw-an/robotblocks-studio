@@ -2,7 +2,7 @@ import type { BlockDefinition } from './blocks';
 import type { PlainValue } from './plain-value';
 import type { BlockId, Project, ProjectSlotValue } from './project';
 
-/** A paste adds blocks inside this project, like paste, duplicate or restore; a merge joins another whole project (05 §10, §11). */
+/** A paste adds blocks inside this project, like paste, duplicate or restore; a merge joins another whole project. */
 export type IncomingWay = 'paste' | 'merge';
 
 /** Blocks about to come into the project, for a plugin's `adjustIncoming`. Read both projects; change nothing in them. */

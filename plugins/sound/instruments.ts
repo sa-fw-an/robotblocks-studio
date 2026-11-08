@@ -8,10 +8,10 @@ type BuiltInInstrument = { name: string; family: Family; source: InstrumentSourc
 // A pitched instrument's hit, which has no pitch of its own, plays middle C.
 export const MIDDLE_C_HZ = 261.63;
 
-// What an instrument that is unknown, or fails to load, plays instead (07 §10.3).
+// What an instrument that is unknown, or fails to load, plays instead.
 export const FALLBACK_SYNTH: SynthName = 'triangle';
 
-// The build copies each recording next to the app, with a hashed name (10 §3.3).
+// The build copies each recording next to the app, with a hashed name.
 function sampleUrl(file: string): string {
   return new URL(`./samples/${file}.mp3`, import.meta.url).href;
 }

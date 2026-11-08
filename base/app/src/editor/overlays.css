@@ -1,5 +1,5 @@
-/* What floats over the blocks: the workspace buttons, menus, bubbles and the "Save to My Blocks" form (08 §9).
-   Colours come only from the theme's CSS variables (09 §8). */
+/* What floats over the blocks: the workspace buttons, menus, bubbles and the "Save to My Blocks" form.
+   Colours come only from the theme's CSS variables. */
 
 /* The workspace buttons sit together on one small raised tray in the corner. With its edge it is 50 px tall,
    so 10 px up it stays inside the strip the stage card keeps clear (stage-card-place.ts). */
@@ -16,7 +16,7 @@
   box-shadow: var(--rbs-shadow);
 }
 
-/* Hit targets are at least 44 × 44 px (08 §13.1). */
+/* Hit targets are at least 44 × 44 px. */
 .rbs-square-button {
   display: grid;
   place-items: center;
@@ -66,7 +66,7 @@
   max-width: 320px;
 }
 
-/* The "Save to My Blocks" form: its name box on one line, then Save and Cancel (08 §9).
+/* The "Save to My Blocks" form: its name box on one line, then Save and Cancel.
    It sits on the starting side, clear of the stage card on the other side. */
 .rbs-my-block-form {
   inset-inline: 12px auto;

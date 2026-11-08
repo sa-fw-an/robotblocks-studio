@@ -9,7 +9,7 @@ import { repairLooseBlocks } from './repair-loose-blocks';
 import { repairSlots } from './repair-slots';
 import { runUpgrades } from './run-upgrades';
 
-// Every project goes through the same path: read, upgrade, then repair what we safely can (05 §6, §8).
+// Every project goes through the same path: read, upgrade, then repair what we safely can.
 export function openProjectFile(
   fileText: string,
   setup: ProgramSetup,

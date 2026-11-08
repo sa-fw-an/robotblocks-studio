@@ -54,7 +54,7 @@ async function addBlock(page: Page, where: Adding) {
   await dropAt(page, where.spot);
 }
 
-// start → note (the palette note brings its pitch, 04 §11.2), then forward after the note: sound and drawing.
+// start → note (the palette note brings its pitch), then forward after the note: sound and drawing.
 const PROGRAM: Adding[] = [
   { palette: 'Action', name: 'start', block: 'start', spot: 'new stack here' },
   { palette: 'Rhythm', name: 'note: note 1/4, pitch sol 4', block: 'note', spot: 'inside start' },
@@ -87,7 +87,7 @@ test('A whole program can be built, edited, run and deleted with the keyboard on
   await waitForRunToEnd(page, RUN_TIMEOUT_MS);
   expect((await readRecording(page)).noteStarts.length).toBeGreaterThan(0);
   expect(await countDrawnPixels(page)).toBeGreaterThan(0);
-  // Delete takes the block with its mouths, so the whole program goes (08 §8).
+  // Delete takes the block with its mouths, so the whole program goes.
   await page.keyboard.press('Delete');
   await expect(workspace(page).getByRole('treeitem')).toHaveCount(0);
 });

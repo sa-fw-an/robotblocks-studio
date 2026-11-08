@@ -3,12 +3,12 @@ import type { BlockDefinition, BlockText } from '@rbs/plugin-api';
 import type { FindText } from './find-text';
 import { paletteOfBlock } from './palette-list';
 
-/** One kind of block as the editor draws and reads it out: its form, its words and its colour name (08 §4.1). */
+/** One kind of block as the editor draws and reads it out: its form, its words and its colour name. */
 export type BlockLook = {
   fullName: string;
   definition: BlockDefinition;
   text: BlockText;
-  // Like `logic.flow`. The theme turns it into real colours (04 §9).
+  // Like `logic.flow`. The theme turns it into real colours.
   colorName: string;
 };
 
@@ -25,7 +25,7 @@ function readBlockText(
   definition: BlockDefinition,
 ): BlockText {
   const mouths = 'mouths' in definition ? (definition.mouths ?? []) : [];
-  // A block with one mouth shows no mouth label (04 §4.1).
+  // A block with one mouth shows no mouth label.
   const labelledMouths = mouths.length < 2 ? [] : mouths;
   return {
     label: findText(`${fullName}.label`),
@@ -38,7 +38,7 @@ function readBlockText(
 }
 
 // A block takes its palette's colour, even in another plugin's palette. A palette no plugin
-// lists still gives a colour name; the theme's fallback colours it (09 §8).
+// lists still gives a colour name; the theme's fallback colours it.
 function findColorName(registry: Registry, fullName: string, palette: string): string {
   const paletteFullName = paletteOfBlock(fullName, palette);
   const owner = paletteFullName.slice(0, paletteFullName.indexOf('.'));
@@ -47,7 +47,7 @@ function findColorName(registry: Registry, fullName: string, palette: string): s
   return `${owner}.${color}`;
 }
 
-/** Gives a registered block's look, or undefined for a block no plugin that is on adds (a placeholder, 05 §9). */
+/** Gives a registered block's look, or undefined for a block no plugin that is on adds (a placeholder). */
 export function lookUpBlock(
   registry: Registry,
   findText: FindText,

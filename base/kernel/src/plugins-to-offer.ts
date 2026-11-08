@@ -1,6 +1,6 @@
 import type { PluginInfo } from '@rbs/plugin-api';
 
-/** The plugins an opened project uses that are off: ones to offer to turn on, and ones the app doesn't have (03 §11.4). */
+/** The plugins an opened project uses that are off: ones to offer to turn on, and ones the app doesn't have. */
 export type PluginsToOffer = { canTurnOn: string[]; notInCatalog: string[] };
 
 /** Sorts the plugins a project uses, like its saved plugin list, by whether they are on, can be turned on, or are missing. */

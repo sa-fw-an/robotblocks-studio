@@ -17,7 +17,7 @@ export type ProjectFileProblem =
   | 'backupTooBig'
   | 'tooManyBlocks';
 
-// A file we can't open at all. The App shows words for `problem` from its text files (05 §12).
+// A file we can't open at all. The App shows words for `problem` from its text files.
 export class ProjectFileError extends Error {
   readonly problem: ProjectFileProblem;
 
@@ -27,7 +27,7 @@ export class ProjectFileError extends Error {
   }
 }
 
-// Only JSON.parse reads the file: nothing in it is ever run (05 §7.4).
+// Only JSON.parse reads the file: nothing in it is ever run.
 function parseJson(fileText: string): unknown {
   try {
     return JSON.parse(fileText);
@@ -40,16 +40,16 @@ function checkFormat(format: unknown): void {
   if (typeof format !== 'number' || !Number.isInteger(format) || format < 1) {
     throw new ProjectFileError('damaged');
   }
-  // We can't guess what a newer format changed, so we refuse it and leave the file alone (05 §8.3).
+  // We can't guess what a newer format changed, so we refuse it and leave the file alone.
   if (format > SAVE_FORMAT) throw new ProjectFileError('newerFormat');
 }
 
-// A file with neither blocks nor stacks has nothing we can repair from (D15).
+// A file with neither blocks nor stacks has nothing we can repair from.
 function checkHasProgram(data: Fields): void {
   if (!isFields(data.blocks) && !Array.isArray(data.stacks)) throw new ProjectFileError('damaged');
 }
 
-// The edge where a project file comes in: checks its shape before anything trusts it (13 §3.3).
+// The edge where a project file comes in: checks its shape before anything trusts it.
 export function readProjectFile(fileText: string): { project: Project; problems: OpenProblem[] } {
   const data = parseJson(fileText);
   if (!isFields(data) || data.format === undefined) throw new ProjectFileError('notAProject');

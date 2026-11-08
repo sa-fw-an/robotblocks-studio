@@ -5,7 +5,7 @@ import languageNames from '../../text/languages.json' with { type: 'json' };
 import { BASE_ENGLISH, makeLanguageFiles } from './language-files';
 import { PSEUDO_LANGUAGE_CODES, makePseudoLanguage } from './pseudo-languages';
 
-// Each language's words are a file of their own, fetched the first time the language is used (10 §3.2).
+// Each language's words are a file of their own, fetched the first time the language is used.
 const WORD_LOADERS: Readonly<Record<string, () => Promise<{ default: LanguageFiles }>>> = {
   es: () => import('../../text/es.json', { with: { type: 'json' } }),
   ar: () => import('../../text/ar.json', { with: { type: 'json' } }),
@@ -32,13 +32,13 @@ const WORD_LOADERS: Readonly<Record<string, () => Promise<{ default: LanguageFil
   'zh-TW': () => import('../../text/zh-TW.json', { with: { type: 'json' } }),
 };
 
-/** The base's own words for one language. English is in the code; another language's file is fetched (09 §9.1). */
+/** The base's own words for one language. English is in the code; another language's file is fetched. */
 export async function loadBaseWords(language: string): Promise<LanguageFiles> {
   const load = WORD_LOADERS[language];
   return load === undefined ? BASE_ENGLISH : (await load()).default;
 }
 
-/** Each offered language's code, with its name in that language. The test languages join only when asked for (12 §8). */
+/** Each offered language's code, with its name in that language. The test languages join only when asked for. */
 export function listLanguageNames(withPseudo: boolean): Record<string, string> {
   const names: Record<string, string> = { ...languageNames };
   if (!withPseudo) return names;
@@ -49,7 +49,7 @@ export function listLanguageNames(withPseudo: boolean): Record<string, string> {
   return names;
 }
 
-/** One language's words: the base's file joined with each plugin's file, or a test language made from English (09 §9.1). */
+/** One language's words: the base's file joined with each plugin's file, or a test language made from English. */
 export function chooseLanguageFiles(
   language: string,
   english: LanguageFiles,

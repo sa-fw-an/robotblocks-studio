@@ -8,13 +8,13 @@ import { turtleOfStack } from './turtles';
 // A stack topped by this block shows its turtle from the moment it starts.
 const TURTLE_START_BLOCK = 'logic.start';
 
-// In stage units. The picture must stay clear at 32–40 px (11 §5.3).
+// In stage units. The picture must stay clear at 32–40 px.
 const TURTLE_SIZE = 40;
 
-// A turtle's sprite id is this and its stack's top block id, like `turtle.s1` (11 §6.3).
+// A turtle's sprite id is this and its stack's top block id, like `turtle.s1`.
 const TURTLE_SPRITE = 'turtle.';
 
-// The sprite ids each stage is showing, so `reset` can take the old turtles off it (11 §5.3).
+// The sprite ids each stage is showing, so `reset` can take the old turtles off it.
 // A block reaches the stage through its ctx and `reset` through its api; both get the same service.
 const shownOnStage = new WeakMap<StageService, Set<string>>();
 
@@ -35,7 +35,7 @@ export function stackOfSprite(sprite: string | undefined): BlockId | undefined {
   return sprite.slice(TURTLE_SPRITE.length);
 }
 
-/** Books the turtle's picture where the turtle is now, at this thread's run time (07 §5). */
+/** Books the turtle's picture where the turtle is now, at this thread's run time. */
 export function showTurtle(ctx: Pick<BlockCtx, 'service' | 'now'>, turtle: Turtle): void {
   const stage = ctx.service<StageService>('stage');
   const id = turtleSpriteOf(turtle.stack);
@@ -49,7 +49,7 @@ export function showTurtle(ctx: Pick<BlockCtx, 'service' | 'now'>, turtle: Turtl
   });
 }
 
-/** Puts a start stack's turtle at home on the stage when its thread starts, unless it is already made (11 §5.3). */
+/** Puts a start stack's turtle at home on the stage when its thread starts, unless it is already made. */
 export function showStartingTurtle(ctx: ThreadStartCtx): void {
   const top = ctx.program.read().blocks[ctx.thread.stack];
   if (top?.name !== TURTLE_START_BLOCK) return;

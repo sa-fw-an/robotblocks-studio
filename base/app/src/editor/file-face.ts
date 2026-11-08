@@ -9,7 +9,7 @@ import type {
 import type { FindText } from '../find-text';
 import { kindOf } from '../pickers/open-slot';
 
-/** What a file slot shows: what it wants while empty, a picture's thumbnail, or the chosen file's name (08 §4.2). */
+/** What a file slot shows: what it wants while empty, a picture's thumbnail, or the chosen file's name. */
 export type FileFace =
   | { shows: 'wanted'; icon: IconName }
   | { shows: 'picture'; asset: ProjectAsset }
@@ -21,7 +21,7 @@ export const FILE_ICON_GAP = 4;
 /** A picture's thumbnail is a square that fits the slot's row, with a little room above and below. */
 export const THUMBNAIL_SIZE = ROW_HEIGHT - 8;
 
-// A file slot's kind is the first part of a media type, like `image` for `image/png` (04 §5.2).
+// A file slot's kind is the first part of a media type, like `image` for `image/png`.
 const KIND_ICONS: Record<string, IconName> = { image: 'image', audio: 'speaker' };
 const KIND_WORDS: Record<string, string> = {
   image: 'editor.choosePicture',

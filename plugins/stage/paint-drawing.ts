@@ -46,12 +46,12 @@ export type StageFrame = {
   middle: StagePoint;
 };
 
-/** How many device pixels one stage unit is. The card keeps the stage's shape, so both sides agree (09 §4.1). */
+/** How many device pixels one stage unit is. The card keeps the stage's shape, so both sides agree. */
 function pixelsPerUnit(frame: StageFrame): number {
   return Math.min(frame.width / STAGE_WIDTH, frame.height / STAGE_HEIGHT);
 }
 
-// Stage units with y going up, so everything after this is drawn in stage units (11 §5.2).
+// Stage units with y going up, so everything after this is drawn in stage units.
 /** Sets the context so that drawing at a stage point lands on the right pixel. */
 export function setStageUnits(frame: StageFrame): void {
   const scale = pixelsPerUnit(frame);

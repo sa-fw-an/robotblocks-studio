@@ -55,7 +55,7 @@ function useExampleOpen(props: ExamplesListProps) {
       if (problems === undefined) setIsOpening(false);
       else onOpened();
     } catch (error) {
-      // The problem is said once through the one announcer, not by a live region of its own (09 §13.1).
+      // The problem is said once through the one announcer, not by a live region of its own.
       const words = problemText(error, findText);
       setProblem(words);
       announcer.announce(words, 'assertive');

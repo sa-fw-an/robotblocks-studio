@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 import { choosePalette, paletteTree } from './app-page';
 
 // Runs in the page: each palette block's words, when they run past the block or under a slot on their row.
-// Right to left the blocks are mirrored, so the words run toward the left instead (08 §4.3).
+// Right to left the blocks are mirrored, so the words run toward the left instead.
 function findLabelOverflows(): string[] {
   const isMirrored = document.documentElement.dir === 'rtl';
   const farEdge = (box: DOMRect) => (isMirrored ? -box.left : box.right);

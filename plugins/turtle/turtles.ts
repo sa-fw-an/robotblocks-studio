@@ -15,7 +15,7 @@ const HOME_CONTROL_POINT_1 = { x: 100, y: 75 };
 const HOME_CONTROL_POINT_2 = { x: 100, y: 25 };
 const DEGREES_IN_A_TURN = 360;
 
-/** A turtle at home: centre, facing up, pen down, size 5, and a pen colour by turtle number (11 §5.3). */
+/** A turtle at home: centre, facing up, pen down, size 5, and a pen colour by turtle number. */
 export function makeTurtleAtHome(stack: string, number: number): Turtle {
   return {
     stack,

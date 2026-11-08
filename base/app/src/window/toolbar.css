@@ -1,4 +1,4 @@
-/* The toolbar: title, undo and redo, icon buttons and the run controls. Colours come only from the theme (09 §8). */
+/* The toolbar: title, undo and redo, icon buttons and the run controls. Colours come only from the theme. */
 
 .rbs-toolbar {
   display: flex;
@@ -33,7 +33,7 @@
   }
 }
 
-/* A piece moved into More has no button here, only what its view opens, so it takes no room in the row (09 §3.2). */
+/* A piece moved into More has no button here, only what its view opens, so it takes no room in the row. */
 .rbs-space-item[data-moved] {
   display: contents;
 }
@@ -48,7 +48,7 @@
 }
 
 /* The title is a quiet button that renames the project. It is a 44 px touch target that takes only one line
-   of room: the extra hangs under the words, over the save state, never above the toolbar's top edge (09 §8.1). */
+   of room: the extra hangs under the words, over the save state, never above the toolbar's top edge. */
 .rbs-title-name {
   display: flex;
   box-sizing: border-box;
@@ -70,7 +70,7 @@
   cursor: text;
 }
 
-/* A long title is cut with "…"; the whole title is in its tip (09 §14). */
+/* A long title is cut with "…"; the whole title is in its tip. */
 .rbs-title-words {
   min-width: 0;
   padding-inline: 0.25rem;
@@ -153,7 +153,7 @@
   stroke-width: 2.75;
 }
 
-/* Icons that point a way flip in right to left; Play and Step don't (09 §9.5). */
+/* Icons that point a way flip in right to left; Play and Step don't. */
 [dir='rtl'] .rbs-icon-undo,
 [dir='rtl'] .rbs-icon-redo,
 [dir='rtl'] .rbs-icon-popOut,
@@ -188,7 +188,7 @@
   }
 }
 
-/* An icon's words show on hover and on keyboard focus (09 §11.2). The tip is always there but hidden,
+/* An icon's words show on hover and on keyboard focus. The tip is always there but hidden,
    so it can grow out of its button and shrink back into it (motion.css). */
 .rbs-icon-button[data-tip]::after {
   content: attr(data-tip);
@@ -247,7 +247,7 @@
 }
 
 /* The run controls are one tray of square buttons: Play in the accent colour, then quiet Stop, Pause, Step and
-   the speed. The welcome tour shows the very same buttons (09 §5, §11.3). */
+   the speed. The welcome tour shows the very same buttons. */
 .rbs-run {
   display: flex;
   align-items: center;

@@ -40,7 +40,7 @@ function startHelperOrThread(
 ): ThreadId {
   const started = startThread(state, {
     top,
-    // A time earlier than this thread's is treated as this thread's time (06 §6.1).
+    // A time earlier than this thread's is treated as this thread's time.
     time: Math.max(options.at ?? thread.time, thread.time),
     starter: thread,
     helperOwner: options.helper === true ? thread.info.id : undefined,
@@ -65,7 +65,7 @@ function sendOnThread(
   state.sendMessage({ sender: plugin, ...message, runTime: thread.time, thread: thread.info.id });
 }
 
-// Each plugin gets its own api object, so the api says which plugin is sending (03 §4.3).
+// Each plugin gets its own api object, so the api says which plugin is sending.
 function ownerOfApi(state: EngineState, api: PluginApi): string {
   const owner = state.plugins.find((plugin) => state.apiFor(plugin.name) === api);
   if (owner === undefined) throw new Error('This api is not the api of a plugin that is on');
@@ -100,7 +100,7 @@ export function makeBlockCtx(
   runners: BlockRunners,
 ): BlockCtx {
   return {
-    // A block gets everything a threadStarted hook gets, made the same way (06 §4.1).
+    // A block gets everything a threadStarted hook gets, made the same way.
     ...makeThreadStartCtx(state, thread, place.plugin),
     ...makeThreadControls(state, thread, place.plugin),
     value: runners.value,

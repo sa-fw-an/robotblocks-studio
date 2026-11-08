@@ -40,7 +40,7 @@ function stepBlock(note: SetupNote, mark: number | undefined): NewBlock {
   return { name: 'music.transpose', slots: { semitones: mark }, inside: { do: [noteBlock] } };
 }
 
-/** Writes an action that plays each note once per step, as Play does, in one edit step (05 §4.3). */
+/** Writes an action that plays each note once per step, as Play does, in one edit step. */
 export function saveArpeggio(api: PluginApi, notes: readonly SetupNote[], marks: Marks): void {
   const tools = api.services.get<ToolsService>('tools');
   const word = api.text.find('actionName');

@@ -10,7 +10,7 @@ const STEPS: Record<string, CellPlace> = {
   ArrowRight: { row: 0, column: 1 },
 };
 
-// In right-to-left the grid is mirrored, so Left and Right swap to follow the picture (09 §9.5).
+// In right-to-left the grid is mirrored, so Left and Right swap to follow the picture.
 const MIRRORED_KEYS: Record<string, string> = { ArrowLeft: 'ArrowRight', ArrowRight: 'ArrowLeft' };
 
 function keepInside(number: number, count: number): number {

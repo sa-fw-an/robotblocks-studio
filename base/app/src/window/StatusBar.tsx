@@ -21,7 +21,7 @@ const RUN_STATUS_ORDER = 200;
 const SEED_ORDER = 300;
 const HIDDEN_PROBLEM_ORDER = 400;
 
-/** The thin line at the bottom: save state, run status, the seed of the last run, a hidden problem, then plugin items (09 §3.3). */
+/** The thin line at the bottom: save state, run status, the seed of the last run, a hidden problem, then plugin items. */
 export function StatusBar(props: StatusBarProps): ReactNode {
   const { run, storage, pieces, parts } = props;
   const { findText } = parts;

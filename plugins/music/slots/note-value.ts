@@ -9,7 +9,7 @@ function noteValueToText(value: PlainValue): string {
   return noteValue === undefined ? String(value) : fractionToText(noteValue);
 }
 
-/** The `music.note-value` slot type: an exact fraction of a whole note, with the note wheel (11 §5.5). */
+/** The `music.note-value` slot type: an exact fraction of a whole note, with the note wheel. */
 export const noteValueSlotType: SlotTypeDefinition = {
   name: 'note-value',
   holds: 'number',

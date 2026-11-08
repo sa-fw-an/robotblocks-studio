@@ -62,7 +62,7 @@ function makeProjectText(stacks: TestBlock[][], plugged: Record<string, TestBloc
   return JSON.stringify({ ...project, app: '0.1.0', ...contents });
 }
 
-// The real plugins, but the stage is a fake that records what turtle books (12 §7).
+// The real plugins, but the stage is a fake that records what turtle books.
 function catalogWithFakeStage(fake: FakeStage, makeStage: StageMaker): CatalogEntry[] {
   const label = { name: 'stage', version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
   const fakeStagePlugin = definePlugin({
@@ -270,7 +270,7 @@ const FRAME_SECONDS = 1 / 60;
 // Each frame a turtle draws a line and moves its sprite twice: once for forward, once for right.
 const BOOKINGS_PER_TURTLE_FRAME = 3;
 const BOOKINGS_PER_FRAME = TURTLES * BOOKINGS_PER_TURTLE_FRAME;
-// The engine books one look-ahead early (07 §4.1), plus the frame being worked out and the one shown.
+// The engine books one look-ahead early, plus the frame being worked out and the one shown.
 const FRAMES_BOOKED_AHEAD = Math.ceil(LOOK_AHEAD_SECONDS / FRAME_SECONDS) + 2;
 // A frame may show two frames' drawings when its time lands just past a wait.
 const MOST_FRAMES_SHOWN_AT_ONCE = 2;
@@ -282,7 +282,7 @@ function drawingFrames(): TestBlock[] {
   return [...Array(FRAMES).keys()].flatMap(() => [forward(2), right(3), wait(FRAME_SECONDS)]);
 }
 
-// Like the real stage: each booking waits in the engine's queue until it is due (07 §5).
+// Like the real stage: each booking waits in the engine's queue until it is due.
 function bookThroughQueue(count: BookingCount): StageMaker {
   return (fake, api) => ({
     ...fake,

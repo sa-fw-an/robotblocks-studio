@@ -56,7 +56,7 @@ test('a pitch is saved in one fixed form and shown with ♯ and ♭', () => {
   expect(pitchToText({ name: 'tib', octave: 3 })).toBe('ti♭ 3');
 });
 
-// Ported from the v4 singer tests (11 §12): sol 4, G4 and g4 are all 392 Hz.
+// Ported from the v4 singer tests: sol 4, G4 and g4 are all 392 Hz.
 test('The pitch maths passes the v4 singer tests, ported: sol 4, G4 and g4 are 392 Hz', () => {
   expect(Math.round(hertzOfPitch('sol', 4))).toBe(392);
   expect(Math.round(hertzOfPitch('G', 4))).toBe(392);

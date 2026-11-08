@@ -13,7 +13,7 @@ function unitsPerPixel(view: View): number {
   return 1 / Math.min(view.width / STAGE_WIDTH, view.height / STAGE_HEIGHT);
 }
 
-/** The stage point under a point on the screen. Stage y goes up; screen y goes down (11 §5.2). */
+/** The stage point under a point on the screen. Stage y goes up; screen y goes down. */
 export function toStagePoint(view: View, screenX: number, screenY: number): StagePoint {
   const units = unitsPerPixel(view);
   return {

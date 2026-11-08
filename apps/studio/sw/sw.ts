@@ -8,16 +8,16 @@ import { CacheFirst } from 'workbox-strategies';
 
 declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: (string | PrecacheEntry)[] };
 
-// Cache names carry the app's folder, so two copies on one site never share caches (10 §4).
+// Cache names carry the app's folder, so two copies on one site never share caches.
 const CACHE_PREFIX = `robotblocks:${new URL('./', self.location.href).pathname}`;
 
-// Plugin code, media, examples, words and the play-only page are kept the first time they are used, each in its own cache (10 §5.1).
+// Plugin code, media, examples, words and the play-only page are kept the first time they are used, each in its own cache.
 const KEPT_ON_FIRST_USE = ['plugins', 'media', 'examples', 'text', 'player'].map((kind) => ({
   folder: new URL(`./assets/${kind}/`, self.location.href).href,
   cacheName: `${CACHE_PREFIX}-${kind}`,
 }));
 
-// The list holds every built file. The files kept on first use are left out of the shell (10 §5.1).
+// The list holds every built file. The files kept on first use are left out of the shell.
 const BUILD_FILES = self.__WB_MANIFEST.map((entry) =>
   typeof entry === 'string' ? { url: entry } : entry,
 );
@@ -46,7 +46,7 @@ for (const { folder, cacheName } of KEPT_ON_FIRST_USE) {
     new CacheFirst({
       cacheName,
       matchOptions: MATCH_ANY_ASKER,
-      // Safari asks for byte ranges when it plays media; they are cut from the whole cached file (10 §5.1).
+      // Safari asks for byte ranges when it plays media; they are cut from the whole cached file.
       plugins: [new CacheableResponsePlugin({ statuses: [200] }), new RangeRequestsPlugin()],
     }),
   );
@@ -61,7 +61,7 @@ async function cacheFiles(addresses: readonly string[]): Promise<void> {
   }
 }
 
-// Old files are dropped once this version starts: only this build's files stay (10 §6.3).
+// Old files are dropped once this version starts: only this build's files stay.
 async function dropOldFiles(): Promise<void> {
   for (const { cacheName } of KEPT_ON_FIRST_USE) {
     const cache = await caches.open(cacheName);
@@ -78,7 +78,7 @@ function readAddresses(data: unknown): string[] {
     : [];
 }
 
-// The new version waits until the user says Reload: it never swaps in the middle of work (10 §6.1).
+// The new version waits until the user says Reload: it never swaps in the middle of work.
 self.addEventListener('message', (event: ExtendableMessageEvent) => {
   const data: unknown = event.data;
   if (typeof data !== 'object' || data === null || !('type' in data)) return;

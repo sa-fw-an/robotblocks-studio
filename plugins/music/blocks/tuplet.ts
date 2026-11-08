@@ -12,7 +12,7 @@ export default defineBlock({
   shape: 'holder',
   slots: { value: noteValueSlot('1/2') },
   mouths: ['do'],
-  // The notes inside are collected first, then all fit into this one value, each keeping its share (07 §6.2).
+  // The notes inside are collected first, then all fit into this one value, each keeping its share.
   *run(ctx, { value }) {
     const thread = ctx.memory(musicMemory);
     const total = multiplyFractions(noteValueOrFail(ctx, value), thread.lengthFactor);

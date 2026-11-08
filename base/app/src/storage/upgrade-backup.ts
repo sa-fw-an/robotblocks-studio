@@ -4,7 +4,7 @@ import type { Database } from './database';
 import { fileNameFor, makeSaveFile } from './project-files';
 import { assetsOf, summaryOf } from './project-store';
 
-// Upgrade steps change the saved format or a plugin's saved version, so a changed one means they ran (05 §8.1).
+// Upgrade steps change the saved format or a plugin's saved version, so a changed one means they ran.
 function wasUpgraded(storedText: string, opened: Project): boolean {
   const stored: unknown = JSON.parse(storedText);
   if (!isFields(stored)) return false;
@@ -19,7 +19,7 @@ function wasUpgraded(storedText: string, opened: Project): boolean {
   );
 }
 
-/** Keeps the stored text of a project that opening just upgraded, before the first save writes over it (05 §8.1). One backup per project: the newest upgrade's. */
+/** Keeps the stored text of a project that opening just upgraded, before the first save writes over it. One backup per project: the newest upgrade's. */
 export async function keepUpgradeBackup(
   database: Database,
   storedText: string,

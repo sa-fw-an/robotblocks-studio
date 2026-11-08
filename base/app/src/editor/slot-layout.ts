@@ -37,11 +37,11 @@ export type SlotColumn = {
   height: number;
 };
 
-// Slots go down the right edge in definition order; a slot that grows has one row per item (04 §5.5, §9.1).
+// Slots go down the right edge in definition order; a slot that grows has one row per item.
 function listSlotRows(form: BlockForm, block: ProjectBlock): SlotRow[] {
   return Object.entries(form.slots).flatMap(([slot, definition]) => {
     if (isSlotHidden(definition, block.slots?.[slot])) return [];
-    // An empty slot is saved as null, so only a slot with no saved value shows its default (04 §5.1).
+    // An empty slot is saved as null, so only a slot with no saved value shows its default.
     const saved = block.slots?.[slot] === undefined ? definition.default : block.slots[slot];
     const items = slotItems(saved);
     return items.map((value, index) => ({
@@ -55,7 +55,7 @@ function listSlotRows(form: BlockForm, block: ProjectBlock): SlotRow[] {
 
 type BoxContent = Pick<SlotBox, 'fullText' | 'file'> & { width: number };
 
-// A file slot shows what it wants while empty, or the chosen file's thumbnail or name (08 §4.2).
+// A file slot shows what it wants while empty, or the chosen file's thumbnail or name.
 function fileContent(parts: LayoutParts, row: SlotRow): BoxContent {
   const file = findFileFace(parts.project, row.definition, row.value);
   const asset = chosenAsset(parts.project, row.value);
@@ -132,7 +132,7 @@ export function layoutSlots(
   return column;
 }
 
-/** Lays out a plain value block's one slot at `corner`: the block is just its value, with no socket (04 §4.4). */
+/** Lays out a plain value block's one slot at `corner`: the block is just its value, with no socket. */
 export function layoutPlainSlot(
   parts: LayoutParts,
   { form, block }: { form: BlockForm; block: ProjectBlock },

@@ -14,10 +14,10 @@ import type { OldBlock } from './old-block';
 import { asText, isLiteral, readLiteral } from './old-values';
 import { withKnownDrum } from './unknown-drums';
 
-// Our blocks that end a stack: nothing may follow them (05 §3.5).
+// Our blocks that end a stack: nothing may follow them.
 const END_BLOCKS = new Set(['logic.forever', 'logic.stop', 'logic.return']);
 const START_BLOCKS = new Set(['logic.start', 'logic.action', 'logic.when-i-receive']);
-// A placeholder is named after a plugin that doesn't exist, so it keeps the old block as it was (05 §9).
+// A placeholder is named after a plugin that doesn't exist, so it keeps the old block as it was.
 const PLACEHOLDER_PLUGIN = 'old-app';
 
 function readNumberBlock(block: OldBlock | undefined): number | undefined {
@@ -131,13 +131,13 @@ export function isFileText(value: PlainValue | undefined): boolean {
   return typeof value === 'string' && /^(data:|https?:\/\/)/.test(value);
 }
 
-// A placeholder leaves out a file written into a value: it is large, and a web address would reach outside the app (10 §4).
+// A placeholder leaves out a file written into a value: it is large, and a web address would reach outside the app.
 function withoutFile(value: PlainValue | undefined): PlainValue {
   if (isFileText(value)) return '';
   return value ?? null;
 }
 
-/** A placeholder keeps the old block: its value, each argument as a slot and each clamp as a mouth (05 §9). */
+/** A placeholder keeps the old block: its value, each argument as a slot and each clamp as a mouth. */
 export function placeholder(conversion: Conversion, block: OldBlock, isInStack: boolean): Made {
   countUnsupported(conversion, block.name);
   const docks = docksOf(block);
@@ -223,7 +223,7 @@ export function convertStack(conversion: Conversion, top: OldBlock): void {
   if (id !== undefined) conversion.stacks.push({ top: id, x: top.x, y: top.y });
 }
 
-/** Keeps the old collapsed stack tops collapsed: a Start block shows only its top row (08 §4.4). */
+/** Keeps the old collapsed stack tops collapsed: a Start block shows only its top row. */
 export function copyCollapsed(conversion: Conversion): void {
   for (const oldBlock of conversion.oldBlocks.values()) {
     const block = conversion.blocks[ourId(oldBlock)];

@@ -14,7 +14,7 @@ import { RunControls } from './RunControls';
 import type { RunEngine, RunSource } from './run-source';
 import { usePiecesToMove } from './use-toolbar-fit';
 
-// The base's round order numbers, so plugins can fit pieces between them (09 §3.2).
+// The base's round order numbers, so plugins can fit pieces between them.
 const TITLE_ORDER = 200;
 const UNDO_REDO_ORDER = 300;
 const HELP_ORDER = 850;
@@ -28,15 +28,15 @@ export type ToolbarProps = {
   engine: RunEngine;
   slowSeconds: number;
   project: ProjectSource;
-  // The title renames the project through storage, like My Projects (05 §11.2).
+  // The title renames the project through storage, like My Projects.
   projectStorage: Pick<ProjectStorage, 'renameProject'>;
   announcer: Announcer;
   registry: Pick<Registry, 'pieces'>;
   parts: PieceParts;
   saveStatus: ReactNode;
-  // The Help button, with the Help menu it opens (09 §11).
+  // The Help button, with the Help menu it opens.
   helpButton: ReactNode;
-  // The gear button, which opens the settings screen (09 §12).
+  // The gear button, which opens the settings screen.
   settingsButton: ReactNode;
 };
 
@@ -64,7 +64,7 @@ function startItems({ project, projectStorage, saveStatus, parts }: ToolbarProps
   ];
 }
 
-// More shows only while some pieces don't fit (09 §3.2).
+// More shows only while some pieces don't fit.
 function endItems(props: ToolbarProps, moved: PlacedPiece[]) {
   const items: BuiltInItem[] = [
     { order: HELP_ORDER, name: 'help', view: props.helpButton },
@@ -88,7 +88,7 @@ function useToolbarPieces(registry: ToolbarProps['registry'], header: HTMLElemen
   return { pieces, movedNames, moved };
 }
 
-/** The toolbar: `toolbar.start`, the base's `toolbar.run`, then `toolbar.end` (09 §3). */
+/** The toolbar: `toolbar.start`, the base's `toolbar.run`, then `toolbar.end`. */
 export function Toolbar(props: ToolbarProps): ReactNode {
   const { parts } = props;
   const [header, setHeader] = useState<HTMLElement | null>(null);

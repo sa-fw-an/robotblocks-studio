@@ -7,7 +7,7 @@ import { playerForService } from './player';
 import type { MusicService } from './services';
 import { tuningOf } from './thread-state';
 
-/** Makes the `music` service. Each call acts on the calling block's thread, through that block's ctx (06 §5.1). */
+/** Makes the `music` service. Each call acts on the calling block's thread, through that block's ctx. */
 export function makeMusicService(api: PluginApi): MusicService {
   return {
     *playDrum(ctx, drum) {

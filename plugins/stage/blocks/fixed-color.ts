@@ -1,6 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 
-// A plain value block for a colour, with the colour picker (04 §4.4).
+// A plain value block for a colour, with the colour picker.
 export default defineBlock({
   name: 'fixed-color',
   palette: 'stage',

@@ -2,7 +2,7 @@ import type { ScorePitch } from './services';
 import type { PlayedPitch } from './played-notes';
 
 const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
-// Fixed do: do is always C, as music names pitches (11 §5.5).
+// Fixed do: do is always C, as music names pitches.
 const SOLFEGE = ['do', 're', 'mi', 'fa', 'sol', 'la', 'ti'];
 const EAST_INDIAN = ['sa', 're', 'ga', 'ma', 'pa', 'dha', 'ni'];
 const LETTER_STEPS = [0, 2, 4, 5, 7, 9, 11];

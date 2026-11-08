@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { isRightToLeft } from '../reading-direction';
 import type { CardMoves, PlaceChange } from './use-card-moves';
 
-// Right to left, the corner sits bottom-left, so the card grows to the left (09 §9.5).
+// Right to left, the corner sits bottom-left, so the card grows to the left.
 // A card with a height of its own grows taller too; the stage's height follows its width.
 function growFromCorner(isLeftwards: boolean): PlaceChange {
   return (start, moveX, moveY) => {
@@ -14,7 +14,7 @@ function growFromCorner(isLeftwards: boolean): PlaceChange {
   };
 }
 
-/** A card's resize corner. Pointer only: with the keyboard, Shift and arrow keys on the title resize the card (09 §4.1). */
+/** A card's resize corner. Pointer only: with the keyboard, Shift and arrow keys on the title resize the card. */
 export function CardCorner({ moves }: { moves: CardMoves }): ReactNode {
   return (
     <div

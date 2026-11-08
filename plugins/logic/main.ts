@@ -169,8 +169,8 @@ export default definePlugin({
     api.services.provide('logic', service);
   },
   run: {
-    // Each Play starts with an empty line, so old output is never mistaken for new (11 §5.1).
-    // A headless run, like an export, has no screen, so it leaves the line alone (06 §16).
+    // Each Play starts with an empty line, so old output is never mistaken for new.
+    // A headless run, like an export, has no screen, so it leaves the line alone.
     reset(api, run) {
       if (!run.isHeadless) findPrintedLine(api).show('');
     },

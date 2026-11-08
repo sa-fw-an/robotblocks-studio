@@ -10,11 +10,11 @@ import { askBeforeTurningAllOff, askBeforeTurningOff, askBeforeTurningOn } from 
 import type { PluginState, ToggleQuestion } from './toggle-question';
 import './plugins-screen.css';
 
-/** What the Plugins screen shows, and what it calls when the user changes the preset or a plugin (09 §5.1). */
+/** What the Plugins screen shows, and what it calls when the user changes the preset or a plugin. */
 export type PluginsScreenProps = PluginState & {
   presets: readonly PresetCard[];
   chosenPreset: string;
-  // The plugins the preset and the user chose; the Kernel adds their needs (03 §8.1).
+  // The plugins the preset and the user chose; the Kernel adds their needs.
   chosen: readonly string[];
   choosePreset: (id: string) => void;
   turnOn: (plugins: readonly string[]) => void;
@@ -23,7 +23,7 @@ export type PluginsScreenProps = PluginState & {
   close: () => void;
 };
 
-// A toggle with nothing to warn about happens at once; any other asks first (03 §11.1).
+// A toggle with nothing to warn about happens at once; any other asks first.
 function useToggles(props: PluginsScreenProps) {
   const [question, setQuestion] = useState<ToggleQuestion>();
   function carryOut(toggle: ToggleQuestion): void {
@@ -38,7 +38,7 @@ function useToggles(props: PluginsScreenProps) {
     if (asked === undefined) carryOut({ lines: [], plugins: [plugin], isTurningOn });
     else setQuestion(asked);
   }
-  // Every plugin that is off comes on in one change; their needs are among them (09 §5.1).
+  // Every plugin that is off comes on in one change; their needs are among them.
   function turnAllOn(): void {
     const off = props.catalog.map((info) => info.name).filter((name) => !props.on.includes(name));
     carryOut({ lines: [], plugins: off, isTurningOn: true });
@@ -139,13 +139,13 @@ function ToggleDialog({ question, findText, answer }: ToggleDialogProps): ReactN
   );
 }
 
-/** The Plugins and presets screen: preset cards on top, then every plugin with an on/off switch (09 §5.1). */
+/** The Plugins and presets screen: preset cards on top, then every plugin with an on/off switch. */
 export function PluginsScreen(props: PluginsScreenProps): ReactNode {
   const { findText } = props;
   const [search, setSearch] = useState('');
   const toggles = useToggles(props);
   const { question } = toggles;
-  // Not modal, so the toolbar's Stop still works while it is open (09 §5).
+  // Not modal, so the toolbar's Stop still works while it is open.
   return (
     <WindowDialog
       title={findText('plugins.title')}

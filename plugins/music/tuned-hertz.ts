@@ -103,7 +103,7 @@ function stepHertz(semitone: number, tuning: Tuning): number {
   return hertzOf(baseSemitone, tuning.a4) * octaveRatio ** octaves * ratio;
 }
 
-/** The hertz of a pitch in the thread's temperament and A4 tuning, worked out for each kind of tuning (07 §8). */
+/** The hertz of a pitch in the thread's temperament and A4 tuning, worked out for each kind of tuning. */
 export function tunedHertz(pitch: PitchValue, tuning: Tuning): number {
   const semitone = semitoneOf(pitch, tuning) ?? 0;
   const { name } = tuning.temperament;

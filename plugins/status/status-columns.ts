@@ -12,7 +12,7 @@ const FIELD_OF_BLOCK: Record<string, string> = {
   'music.current-meter': 'music.meter',
 };
 
-// Logic keeps each variable by its name key: trimmed, then lowercase (06 §6.2).
+// Logic keeps each variable by its name key: trimmed, then lowercase.
 function columnOf(project: Project, valueBlock: BlockId): StatusColumn | undefined {
   const block = project.blocks[valueBlock];
   if (block === undefined) return undefined;
@@ -27,7 +27,7 @@ function columnOf(project: Project, valueBlock: BlockId): StatusColumn | undefin
 export function pickColumns(project: Project, setup: readonly FoundBlock[]): StatusColumn[] {
   const columns: StatusColumn[] = [];
   for (const { block } of setup) {
-    // A plugged block is saved as `{ block: id }` in the slot (05 §3.1).
+    // A plugged block is saved as `{ block: id }` in the slot.
     const plugged = block.slots?.value;
     if (block.name !== 'logic.print' || !isPlainObject(plugged) || !('block' in plugged)) continue;
     if (typeof plugged.block !== 'string') continue;

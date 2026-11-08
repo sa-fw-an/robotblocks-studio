@@ -1,7 +1,7 @@
 import type { BlockDefinition, BlockId, Project } from '@rbs/plugin-api';
 import { pluginOfName } from '../full-name';
 
-/** The full name of the tool a stack's tool block opens, like `phrase-maker.grid`, or undefined for any other stack (04 §11.4). */
+/** The full name of the tool a stack's tool block opens, like `phrase-maker.grid`, or undefined for any other stack. */
 export function findToolOfStack(
   project: Project,
   findBlock: (fullName: string) => BlockDefinition | undefined,

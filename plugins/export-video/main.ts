@@ -8,7 +8,7 @@ export default definePlugin({
       label: 'export-video.label',
       extension: 'mp4',
       mimeType: 'video/mp4',
-      // One render gives every stage and sound booking; the video is made from them faster than real time (07 §13.2).
+      // One render gives every stage and sound booking; the video is made from them faster than real time.
       run: (_project, ctx) => makeVideo(ctx),
     },
   ],

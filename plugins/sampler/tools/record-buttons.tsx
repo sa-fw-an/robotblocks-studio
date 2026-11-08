@@ -6,7 +6,7 @@ import type { ControlProps } from './sample-controls';
 
 type RecordState = 'idle' | 'recording' | 'refused' | 'not-kept';
 
-// Keeps the clip's bytes in this browser, then makes it the sample's file with one edit step (05 §3.4).
+// Keeps the clip's bytes in this browser, then makes it the sample's file with one edit step.
 async function keepClip(props: ControlProps, clip: RecordedClip): Promise<void> {
   const { api, top } = props;
   const name = `recording.${clip.type.split('/')[1] ?? 'webm'}`;

@@ -23,7 +23,7 @@ type CardHeaderProps = {
 
 type CardTitleProps = Pick<CardHeaderProps, 'title' | 'handle'>;
 
-// The title is the card's handle: with keyboard focus on it, arrow keys move the card (09 §4.1).
+// The title is the card's handle: with keyboard focus on it, arrow keys move the card.
 function CardTitle({ title, handle }: CardTitleProps): ReactNode {
   const helpId = useId();
   if (handle === undefined) {
@@ -74,7 +74,7 @@ const moveCard: PlaceChange = (start, moveX, moveY) => ({
 });
 
 /** A card's header: its icon and name, which move the card, and its buttons. A hidden card folds into just this
-    bar (09 §4.1). The stage card and the floating palette bar share it. */
+    bar. The stage card and the floating palette bar share it. */
 export function CardHeader(props: CardHeaderProps): ReactNode {
   const { handle } = props;
 

@@ -15,11 +15,11 @@ export type SettingsScreenProps = {
   sections: SettingSection[];
   userSettings: UserSettings;
   project: ProjectSource;
-  // Each language the base has words for, by code, with its name in that language (09 §9.1).
+  // Each language the base has words for, by code, with its name in that language.
   languages: Readonly<Record<string, string>>;
   findText: FindText;
   close: () => void;
-  // New project, My projects and the rest: the Project section's page (09 §5).
+  // New project, My projects and the rest: the Project section's page.
   projectActions: ReactNode;
 };
 

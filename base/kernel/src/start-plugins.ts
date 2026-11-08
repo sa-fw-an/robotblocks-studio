@@ -20,18 +20,18 @@ import {
 } from './registry';
 import type { Registry } from './registry';
 
-const START_TIME_LIMIT_SECONDS = 10; // 03 §8.3
+const START_TIME_LIMIT_SECONDS = 10;
 
-/** One plugin the app could load: its `plugin.ts` info, and a function that downloads its `main.ts` (03 §4.2). */
+/** One plugin the app could load: its `plugin.ts` info, and a function that downloads its `main.ts`. */
 export type CatalogEntry = { info: PluginInfo; load: () => Promise<PluginContents> };
 
 /** What the entry hands the Kernel to load a set of plugins. */
 export type KernelInputs = {
   catalog: readonly CatalogEntry[];
-  // The plugins to switch on. Their needs are added by the Kernel (03 §8.1).
+  // The plugins to switch on. Their needs are added by the Kernel.
   chosen: readonly string[];
   base: BaseParts;
-  // Gets errors the Kernel skips past: a listener or a `stop` that threw, a message loop (03 §7, §8.3).
+  // Gets errors the Kernel skips past: a listener or a `stop` that threw, a message loop.
   reportError: (error: Error) => void;
 };
 
@@ -41,7 +41,7 @@ export type PluginOn = { info: PluginInfo; contents: PluginContents };
 /** The loaded plugins: what they added, which ones are off and why, and how to stop them all. */
 export type Kernel = {
   registry: Registry;
-  // In load order. The entry hands them to the Program and the Engine (02 §1).
+  // In load order. The entry hands them to the Program and the Engine.
   plugins: readonly PluginOn[];
   turnedOff: TurnedOff[];
   /** Gives the `api` object of a plugin that is on, for its run hooks. */
@@ -50,12 +50,12 @@ export type Kernel = {
   messages: {
     send(name: string, data: PlainValue): void;
     on(name: string, hear: (message: SentMessage) => void): void;
-    /** Sends a message from a run, with its run time. The Engine has checked who may send it (03 §7). */
+    /** Sends a message from a run, with its run time. The Engine has checked who may send it. */
     sendFromRun(message: SentMessage): void;
   };
-  /** Stops every plugin, in reverse load order, and removes everything they added (03 §11.2). */
+  /** Stops every plugin, in reverse load order, and removes everything they added. */
   stopPlugins(): void;
-  /** Stops every plugin, then loads a new set. The base's listeners and the old registry stay. Use the new Kernel from then on (03 §11.2). */
+  /** Stops every plugin, then loads a new set. The base's listeners and the old registry stay. Use the new Kernel from then on. */
   rebuild(chosen: readonly string[]): Promise<Kernel>;
 };
 
@@ -114,7 +114,7 @@ function registerAll(state: KernelState, downloads: Download[]): LoadedPlugin[] 
     if (need !== undefined) {
       turnOff(state, { plugin: info.name, reason: 'needOff', need });
     } else if (contents === undefined) {
-      // A failed download counts as a crash in start (03 §8.2).
+      // A failed download counts as a crash in start.
       turnOff(state, { plugin: info.name, reason: 'crashed', error });
     } else {
       registerOne(state, loaded, { info, contents, isStarting: false });
@@ -142,7 +142,7 @@ async function startWithTimeLimit(plugin: LoadedPlugin, api: PluginApi): Promise
   }
 }
 
-// One at a time, in load order: a plugin starts only after all its needs have started (03 §8.1).
+// One at a time, in load order: a plugin starts only after all its needs have started.
 async function startAll(state: KernelState, loaded: LoadedPlugin[]): Promise<LoadedPlugin[]> {
   const started: LoadedPlugin[] = [];
   for (const plugin of loaded) {
@@ -171,7 +171,7 @@ function stopEach(state: KernelState, started: LoadedPlugin[]): string[] {
     try {
       plugin.contents.stop?.();
     } catch (error) {
-      // It counts as stopped anyway, so the error is only reported (03 §8.3).
+      // It counts as stopped anyway, so the error is only reported.
       state.reportError(new Error(`${name} failed to stop`, { cause: error }));
     }
     state.bus.removeListeners(name);
@@ -206,7 +206,7 @@ function makeKernel(inputs: KernelInputs, state: KernelState, started: LoadedPlu
       for (const name of stopEach(state, started)) removePlugin(state.registry, name);
     },
     rebuild: (chosen) => {
-      // The old registry stays whole: the window draws from it until the new set is in (03 §11.2).
+      // The old registry stays whole: the window draws from it until the new set is in.
       stopEach(state, started);
       // The same bus, so the base's listeners keep hearing messages after the rebuild.
       return loadPlugins({ ...inputs, chosen }, state.bus);
@@ -227,14 +227,14 @@ async function loadPlugins(inputs: KernelInputs, bus: MessageBus): Promise<Kerne
     apis: new Map(),
     reportError: inputs.reportError,
   };
-  // Every main.ts downloads at the same time (03 §8.1).
+  // Every main.ts downloads at the same time.
   const downloads = await Promise.all(plan.order.map((info) => downloadOne(inputs.catalog, info)));
   const started = await startAll(state, registerAll(state, downloads));
   state.bus.send({ name: 'plugins.ready', data: null });
   return makeKernel(inputs, state, started);
 }
 
-/** Loads the chosen plugins and their needs, in load order, and starts them (03 §8.1). */
+/** Loads the chosen plugins and their needs, in load order, and starts them. */
 export function startPlugins(inputs: KernelInputs): Promise<Kernel> {
   return loadPlugins(inputs, makeMessageBus(inputs.reportError));
 }

@@ -1,4 +1,4 @@
-// Trim, then simple lowercase (not locale-aware), so names match the same on every computer (06 §6.2).
+// Trim, then simple lowercase (not locale-aware), so names match the same on every computer.
 export function nameKey(name: string): string {
   return name.trim().toLowerCase();
 }

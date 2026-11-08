@@ -19,14 +19,14 @@ import type {
   ValueTypeDefinition,
 } from '@rbs/plugin-api';
 
-/** Everything the plugins that are on have added (03 §5). Names are full names, like `logic.repeat`. */
+/** Everything the plugins that are on have added. Names are full names, like `logic.repeat`. */
 export type Registry = {
   blocks: Map<string, BlockDefinition>;
-  // In load order, then in the order each plugin lists them (08 §5).
+  // In load order, then in the order each plugin lists them.
   palettes: Map<string, PaletteDefinition>;
-  // In load order, then in the order each plugin lists them (04 §11.2).
+  // In load order, then in the order each plugin lists them.
   templates: Map<string, TemplateDefinition>;
-  // Each colour name's default colour, from the plugin's colors.ts (04 §9).
+  // Each colour name's default colour, from the plugin's colors.ts.
   colors: Map<string, string>;
   slotTypes: Map<string, SlotTypeDefinition>;
   valueTypes: Map<string, ValueTypeDefinition>;
@@ -42,7 +42,7 @@ export type Registry = {
   memory: Map<string, PluginMemory>;
   upgrades: Map<string, UpgradeStep[]>;
   runHooks: Map<string, RunHooks>;
-  // Added with `api.files.addOpener`, while the plugin is on (05 §11.3).
+  // Added with `api.files.addOpener`, while the plugin is on.
   fileOpeners: Map<string, FileOpener[]>;
 };
 
@@ -87,7 +87,7 @@ function addColors(registry: Registry, plugin: string, contents: PluginContents)
   }
 }
 
-/** Throws if a block sits in another plugin's palette, like `tools.tools`, without that plugin in its needs (03 §5). */
+/** Throws if a block sits in another plugin's palette, like `tools.tools`, without that plugin in its needs. */
 export function checkBlockPalettes(info: PluginInfo, contents: PluginContents): void {
   for (const block of contents.blocks ?? []) {
     const owner = block.palette.includes('.') ? (block.palette.split('.')[0] ?? '') : info.name;
@@ -105,7 +105,7 @@ export function listTemplateBlocks(block: TemplateBlock): TemplateBlock[] {
   return [block, ...[...plugged, ...inside].flatMap(listTemplateBlocks)];
 }
 
-/** Throws if a template sits in, or uses a block of, a plugin that is neither this one nor in its needs (04 §11.2). */
+/** Throws if a template sits in, or uses a block of, a plugin that is neither this one nor in its needs. */
 export function checkTemplates(info: PluginInfo, contents: PluginContents): void {
   for (const template of contents.templates ?? []) {
     const palette = template.palette.includes('.') ? template.palette : info.name;
@@ -174,7 +174,7 @@ export function removePlugin(registry: Registry, plugin: string): void {
 /** A plugin's file opener, with the plugin's name, so its problem key finds the plugin's words. */
 export type ListedOpener = { plugin: string; opener: FileOpener };
 
-/** Every file opener, in load order, so the plugin loaded first is asked first (05 §11.3). */
+/** Every file opener, in load order, so the plugin loaded first is asked first. */
 export function listFileOpeners(registry: Pick<Registry, 'fileOpeners'>): ListedOpener[] {
   return [...registry.fileOpeners].flatMap(([plugin, openers]) =>
     openers.map((opener) => ({ plugin, opener })),

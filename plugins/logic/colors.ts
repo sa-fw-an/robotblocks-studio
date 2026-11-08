@@ -1,6 +1,6 @@
 import type { ColorDefaults } from '@rbs/plugin-api';
 
-// The default colour for each palette, from the light theme. Each theme has its own table (04 §9).
+// The default colour for each palette, from the light theme. Each theme has its own table.
 export default {
   flow: '#D98A43',
   action: '#F3C800',

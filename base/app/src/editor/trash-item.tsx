@@ -9,7 +9,7 @@ import { PaletteFrame } from './palette-blocks';
 import { restoreFromTrash, takeOutOfTrash } from './trash';
 import type { TrashItem } from './trash';
 
-// The picture is drawn smaller than a block, so words stay readable; a tall stack shows its top part (08 §9).
+// The picture is drawn smaller than a block, so words stay readable; a tall stack shows its top part.
 const PICTURE_SCALE = 0.7;
 const PICTURE_MAX_HEIGHT = 112;
 const MINUTE_MS = 60_000;
@@ -112,7 +112,7 @@ function focusItem(element: Element | null | undefined): boolean {
   return true;
 }
 
-// Arrows move between items; Enter restores; Delete asks to delete forever (08 §9, §13.3).
+// Arrows move between items; Enter restores; Delete asks to delete forever.
 function pressItemKey(event: KeyboardEvent<HTMLElement>, actions: ItemActions): void {
   if (event.target !== event.currentTarget) return;
   const row = event.currentTarget;
@@ -156,7 +156,7 @@ function useItemActions(
 
 type TrashEntryProps = { editor: BlockEditor; item: TrashItem; isTabStop: boolean };
 
-/** One delete in the open trash: a picture of its blocks, what and when, Restore and Delete forever (08 §9). */
+/** One delete in the open trash: a picture of its blocks, what and when, Restore and Delete forever. */
 export function TrashEntry({ editor, item, isTabStop }: TrashEntryProps) {
   const row = useRef<HTMLLIElement>(null);
   const actions = useItemActions(editor, item, row);

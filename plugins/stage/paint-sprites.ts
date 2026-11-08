@@ -23,7 +23,7 @@ function paintOneSprite(
   const image = frameAt(loaded, runTime - shownAt);
   context.save();
   context.translate(sprite.at.x, sprite.at.y + look.lift);
-  // Pictures are drawn with y going down; a heading turns clockwise from up (11 §5.3).
+  // Pictures are drawn with y going down; a heading turns clockwise from up.
   context.scale(1, -1);
   context.rotate(sprite.heading * DEGREES_TO_RADIANS);
   context.globalAlpha = look.opacity;

@@ -3,7 +3,7 @@ import type { RefObject } from 'react';
 import type { BlockId, Position } from '@rbs/plugin-api';
 import type { StackLayout } from './layout-types';
 
-// Where each block was last drawn in the world. A block drawn somewhere new glides from here (08 §6.4).
+// Where each block was last drawn in the world. A block drawn somewhere new glides from here.
 // It is one map for the page: a block id is unique, and a block leaves it soon after it stops being drawn.
 const lastPlaces = new Map<BlockId, Position>();
 const MILLISECONDS_PER_SECOND = 1000;
@@ -35,7 +35,7 @@ function glide(element: HTMLElement, offset: Position): void {
   });
 }
 
-/** Makes a drawn block glide from where it was last drawn to `place`, its new place in the world (08 §6.4). */
+/** Makes a drawn block glide from where it was last drawn to `place`, its new place in the world. */
 export function useGlide(element: RefObject<HTMLElement | null>, id: BlockId, place: Position) {
   useLayoutEffect(() => {
     const before = lastPlaces.get(id);
@@ -64,7 +64,7 @@ function findPlaces(layouts: readonly StackLayout[]): Map<BlockId, Position> {
   return places;
 }
 
-/** Makes dropped blocks glide in from the drag ghost, whose top-left corner was at `ghost` in the world (08 §6.4). */
+/** Makes dropped blocks glide in from the drag ghost, whose top-left corner was at `ghost` in the world. */
 export function glideFromGhost(
   layouts: readonly StackLayout[],
   dropped: { top: BlockId; ids: ReadonlySet<BlockId> },

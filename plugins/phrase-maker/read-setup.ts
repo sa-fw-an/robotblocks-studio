@@ -27,7 +27,7 @@ const DEFAULT_RHYTHMS = [
 /** What the blocks in the tool block's mouth set up: the rows, the note value of each column, and whether there are lyrics. */
 type Setup = { rows: GridRow[]; values: Fraction[]; hasLyrics: boolean };
 
-// A slot holds plain data or a plugged block. Plugged blocks are skipped: working them out needs a run (04 §11.4).
+// A slot holds plain data or a plugged block. Plugged blocks are skipped: working them out needs a run.
 function readNoteValue(slot: ProjectSlotValue | undefined): Fraction | undefined {
   const value = typeof slot === 'number' ? fractionFromNumber(slot) : undefined;
   const fraction = typeof slot === 'string' ? readFraction(slot) : value;
@@ -74,7 +74,7 @@ function repeatValue(count: number, value: Fraction | undefined): Fraction[] {
   return value === undefined ? [] : Array.from({ length: count }, () => value);
 }
 
-// A tuplet fits the notes inside into its own value, each keeping its share, as the music plugin plays it (07 §6.2).
+// A tuplet fits the notes inside into its own value, each keeping its share, as the music plugin plays it.
 function fitIntoValue(values: Fraction[], total: Fraction | undefined): Fraction[] {
   if (total === undefined || values.length === 0) return [];
   const inside = values.reduce(addFractions);

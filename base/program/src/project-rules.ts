@@ -12,7 +12,7 @@ type ShapeProblem = Extract<
   { kind: 'startOrEndWithNext' | 'startNotAtTop' | 'wrongPlace' }
 >;
 
-// Rules 4 and 5 of 05 §3.5. Placeholders have no known shape, so they pass (05 §9.1).
+// The shape rules: each mouth and slot holds the right kind of block. Placeholders have no known shape, so they pass.
 export function findShapeProblem(
   parentId: BlockId,
   parent: BlockDefinition | undefined,
@@ -75,7 +75,7 @@ function checkEveryBlockIsInAStack(project: Project): void {
   if (lostId !== undefined) throw new Error(`Block ${lostId} is not in any stack, or is in a loop`);
 }
 
-// The rules in 05 §3.5. Throws a plain Error naming the first broken rule.
+// Every rule a project must keep. Throws a plain Error naming the first broken rule.
 export function checkProjectRules(project: Project, setup: ProgramSetup): void {
   const hasParent = findParents(project, setup);
   checkStackTops(project, hasParent);

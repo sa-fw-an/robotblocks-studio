@@ -13,7 +13,7 @@ import './tool-windows.css';
 /** What the tool windows need from the App: the store, the words, the user's settings and the plugins' tools. */
 export type ToolParts = ToolFrameParts & { kernel: Pick<Kernel, 'registry' | 'apiFor'> };
 
-// Only tools of plugins that are on show; a window whose plugin was turned off closes (09 §14).
+// Only tools of plugins that are on show; a window whose plugin was turned off closes.
 function useShownTools({ store, kernel }: ToolParts): ShownTool[] {
   const open = useSyncExternalStore(store.subscribe, store.read);
   const tools = kernel.registry.tools;
@@ -28,7 +28,7 @@ function useShownTools({ store, kernel }: ToolParts): ShownTool[] {
   });
 }
 
-/** Where each tool's window is, for this layout size, and a way to change one (09 §6.2). */
+/** Where each tool's window is, for this layout size, and a way to change one. */
 function useToolMemory({ userSettings }: ToolParts) {
   const values = useSyncExternalStore(userSettings.subscribe, userSettings.read);
   const setting = toolWindowsSetting(useLayoutSize());
@@ -44,7 +44,7 @@ function smallestOf({ definition }: ShownTool) {
   return { width: definition.minWidth, height: definition.minHeight };
 }
 
-// A phone shows every tool as a sheet; elsewhere a tool floats unless the user docked it (09 §6.1).
+// A phone shows every tool as a sheet; elsewhere a tool floats unless the user docked it.
 function modeOf(memory: ToolMemory, isPhone: boolean): ToolWindowMode {
   if (isPhone) return 'sheet';
   return memory.isDocked ? 'docked' : 'floating';
@@ -81,12 +81,12 @@ function useToolFrames(parts: ToolParts, isDockedSpace: boolean): ReactNode[] {
   });
 }
 
-/** The floating tool windows, over the workspace; on a phone, the sheets over every tab (09 §6.1). */
+/** The floating tool windows, over the workspace; on a phone, the sheets over every tab. */
 export function FloatingTools({ parts }: { parts: ToolParts }): ReactNode {
   return <div className="rbs-tool-layer">{useToolFrames(parts, false)}</div>;
 }
 
-/** The docked tool windows, stacked in their own panel beside the side panels (09 §6.1). */
+/** The docked tool windows, stacked in their own panel beside the side panels. */
 export function DockedTools({ parts }: { parts: ToolParts }): ReactNode {
   const frames = useToolFrames(parts, true);
   if (frames.length === 0) return null;

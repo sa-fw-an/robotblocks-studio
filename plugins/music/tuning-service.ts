@@ -17,7 +17,7 @@ function setSetting(api: PluginApi, setting: SettingDefinition, after: string): 
   return { kind: 'setSetting', plugin: info.name, setting: setting.name, before: saved, after };
 }
 
-/** Makes the `music.tuning` service, which reads and changes the project's custom temperament (07 §8). */
+/** Makes the `music.tuning` service, which reads and changes the project's custom temperament. */
 export function makeTuningService(api: PluginApi): MusicTuningService {
   return {
     ratiosOf: (name) => ratiosOf(name, readCustomTemperament(api.settings)),

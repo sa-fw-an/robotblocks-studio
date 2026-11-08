@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PREVIEW_PORT = 4173;
-const STATIC_PORT = 4174; // the plain static server for the subfolder checks (10 §4)
+const STATIC_PORT = 4174; // the plain static server for the subfolder checks
 const OTHER_BROWSER_TESTS = /(sound-check|every-sound|music-round|drawing|presets)\.test/;
 // Touch tests run only on touch phones: real touches in Chromium, and Safari's own engine.
 const TOUCH_TESTS = /touch-[a-z-]+\.test/;
@@ -13,7 +13,7 @@ export default defineConfig({
   use: { baseURL: `http://localhost:${PREVIEW_PORT}` },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] }, testIgnore: TOUCH_TESTS },
-    // Safari's audio quirks come back as sound grows, so sound and drawing run in WebKit and Firefox too (12 §7).
+    // Safari's audio quirks come back as sound grows, so sound and drawing run in WebKit and Firefox too.
     { name: 'webkit', use: { ...devices['Desktop Safari'] }, testMatch: OTHER_BROWSER_TESTS },
     { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testMatch: OTHER_BROWSER_TESTS },
     // A phone the size of a Galaxy S25 Ultra; its browsers, Chrome and Samsung Internet, are Chromium.

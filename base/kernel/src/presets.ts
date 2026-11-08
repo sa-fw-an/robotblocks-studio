@@ -4,21 +4,21 @@ import type { PlainObject, PlainValue } from '@rbs/plugin-api';
 const PRESET_FORMAT = 'rbs-preset';
 const PRESET_FORMAT_VERSION = 1;
 
-/** Which of one plugin's blocks a preset shows, by short name: only these, or all but these (03 §10.1). */
+/** Which of one plugin's blocks a preset shows, by short name: only these, or all but these. */
 export type BlockChoice = { only: string[] } | { hide: string[] };
 
-/** A preset: the plugins it picks, which of their blocks show, and starting settings. Only data, never code (03 §10). */
+/** A preset: the plugins it picks, which of their blocks show, and starting settings. Only data, never code. */
 export type Preset = {
   id: string;
   name: string;
   plugins: string[];
   // Plugins not listed show all their blocks.
   blocks: Record<string, BlockChoice>;
-  // Grouped by owner like a project's settings; the base's own are under `app` (05 §3.3).
+  // Grouped by owner like a project's settings; the base's own are under `app`.
   settings: Record<string, PlainObject>;
 };
 
-/** The user's own changes, kept on top of the preset, so a better shipped preset still reaches them (03 §11.3). */
+/** The user's own changes, kept on top of the preset, so a better shipped preset still reaches them. */
 export type PresetChanges = { pluginsOn: string[]; pluginsOff: string[] };
 
 function textList(value: PlainValue | undefined): string[] {
@@ -26,7 +26,7 @@ function textList(value: PlainValue | undefined): string[] {
   return value.filter((item): item is string => typeof item === 'string');
 }
 
-// A preset with both lists uses `only` (03 §10.2).
+// A preset with both lists uses `only`.
 function readBlockChoice(value: PlainValue): BlockChoice | undefined {
   if (!isPlainObject(value)) return undefined;
   if (value.only !== undefined) return { only: textList(value.only) };
@@ -53,7 +53,7 @@ function readSettings(value: PlainValue | undefined): Record<string, PlainObject
   return settings;
 }
 
-/** Reads a preset kept as plain data, like one in browser storage. Throws if it isn't a preset; drops parts it can't read, so an older app still opens it (03 §10.2). */
+/** Reads a preset kept as plain data, like one in browser storage. Throws if it isn't a preset; drops parts it can't read, so an older app still opens it. */
 export function readPreset(file: PlainValue): Preset {
   if (!isPlainObject(file)) throw new Error('A preset file must hold one JSON object');
   if (file.format !== PRESET_FORMAT || file.formatVersion !== PRESET_FORMAT_VERSION) {
@@ -71,13 +71,13 @@ export function readPreset(file: PlainValue): Preset {
   };
 }
 
-/** Reads a preset file's text. Throws if it isn't a preset file (03 §10.1). */
+/** Reads a preset file's text. Throws if it isn't a preset file. */
 export function readPresetFile(text: string): Preset {
   // JSON.parse only ever makes plain values; this is the file's checked boundary.
   return readPreset(JSON.parse(text) as PlainValue);
 }
 
-/** A preset as the plain data of its file: what a preset file and browser storage hold (03 §10.1). */
+/** A preset as the plain data of its file: what a preset file and browser storage hold. */
 export function presetFileData(preset: Preset): PlainObject {
   return {
     format: PRESET_FORMAT,
@@ -95,7 +95,7 @@ export function writePresetFile(preset: Preset): string {
   return `${JSON.stringify(presetFileData(preset), null, 2)}\n`;
 }
 
-/** A teacher's own preset: the chosen preset with the user's changes on top, as one complete preset (03 §11.5). */
+/** A teacher's own preset: the chosen preset with the user's changes on top, as one complete preset. */
 export function makeCustomPreset(preset: Preset, changes: PresetChanges, name: string): Preset {
   const words = name
     .toLowerCase()
@@ -110,20 +110,20 @@ export function makeCustomPreset(preset: Preset, changes: PresetChanges, name: s
   };
 }
 
-/** Reads the user's stored changes. A part that isn't a list of names is ignored (03 §12). */
+/** Reads the user's stored changes. A part that isn't a list of names is ignored. */
 export function readPresetChanges(value: PlainValue | undefined): PresetChanges {
   if (!isPlainObject(value)) return { pluginsOn: [], pluginsOff: [] };
   return { pluginsOn: textList(value.pluginsOn), pluginsOff: textList(value.pluginsOff) };
 }
 
-/** The plugins to switch on: the preset's, with the user's changes on top. The Kernel adds their needs (03 §8.1). */
+/** The plugins to switch on: the preset's, with the user's changes on top. The Kernel adds their needs. */
 export function choosePlugins(preset: Preset, changes: PresetChanges): string[] {
   const chosen = preset.plugins.filter((plugin) => !changes.pluginsOff.includes(plugin));
   const added = changes.pluginsOn.filter((plugin) => !chosen.includes(plugin));
   return [...chosen, ...added];
 }
 
-/** Whether a block shows in the palette. Hidden blocks still load and run (03 §10.2). */
+/** Whether a block shows in the palette. Hidden blocks still load and run. */
 export function isBlockShown(preset: Preset, fullName: string): boolean {
   const [plugin = '', ...rest] = fullName.split('.');
   const choice = preset.blocks[plugin];

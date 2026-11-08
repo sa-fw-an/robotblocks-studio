@@ -13,7 +13,7 @@ function isSamePitch(first: LiveNote['pitches'][number], second: LiveNote['pitch
   return first.text === second.text;
 }
 
-// A tie only joins a pitch both notes play: in a chord, only those pitches are held (11 §5.5).
+// A tie only joins a pitch both notes play: in a chord, only those pitches are held.
 function sharesPitch(first: LiveNote, second: LiveNote): boolean {
   return first.pitches.some((pitch) => second.pitches.some((other) => isSamePitch(pitch, other)));
 }

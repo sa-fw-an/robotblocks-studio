@@ -1,9 +1,9 @@
 import { useMediaQuery } from './use-media-query';
 
-/** The three layouts of 09 §4, chosen by the window's size, not by the device. */
+/** The three layouts (desktop, tablet, phone), chosen by the window's size, not by the device. */
 export type LayoutSize = 'desktop' | 'tablet' | 'phone';
 
-// A phone held sideways is wide but short, so a short window gets the phone layout too (09 §4).
+// A phone held sideways is wide but short, so a short window gets the phone layout too.
 const PHONE_QUERY = '(max-width: 599px), (max-height: 499px)';
 const TABLET_QUERY = '(max-width: 1023px)';
 

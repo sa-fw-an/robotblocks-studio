@@ -33,12 +33,12 @@ function measureArea(frame: HTMLElement): Size {
   return { width: area?.clientWidth ?? 0, height: area?.clientHeight ?? 0 };
 }
 
-// Right to left, a place counts from the right edge, so a pointer moving right moves along less (09 §9.5).
+// Right to left, a place counts from the right edge, so a pointer moving right moves along less.
 function along(frame: HTMLElement, moveX: number): number {
   return isRightToLeft(frame) ? -moveX : moveX;
 }
 
-// Alt and arrow keys move the window; Alt, Shift and arrow keys resize it (09 §6.3).
+// Alt and arrow keys move the window; Alt, Shift and arrow keys resize it.
 function placeAfterKey(start: ToolPlace, event: KeyboardEvent): ToolPlace | undefined {
   const move = ARROW_MOVES[keyAsLeftToRight(event)];
   if (!event.altKey || move === undefined) return undefined;
@@ -46,7 +46,7 @@ function placeAfterKey(start: ToolPlace, event: KeyboardEvent): ToolPlace | unde
   return change(start, move.x * ARROW_STEP, move.y * ARROW_STEP);
 }
 
-// When the window gets smaller, the tool window is pushed back inside; the remembered place stays (09 §6.2).
+// When the window gets smaller, the tool window is pushed back inside; the remembered place stays.
 function useKeepInside(parts: MoveParts, setLivePlace: (place: ToolPlace | undefined) => void) {
   const { frame, place, smallest } = parts;
   useEffect(() => {
@@ -64,7 +64,7 @@ function useKeepInside(parts: MoveParts, setLivePlace: (place: ToolPlace | undef
   }, [frame, place, smallest, setLivePlace]);
 }
 
-/** Moves and resizes a floating tool window by pointer and by keys, keeping it inside the window (09 §6.2, §6.3). */
+/** Moves and resizes a floating tool window by pointer and by keys, keeping it inside the window. */
 export function useToolMoves(parts: MoveParts) {
   const { frame, smallest, remember } = parts;
   // Differs from the remembered place during a drag, or while the window is too small for it.

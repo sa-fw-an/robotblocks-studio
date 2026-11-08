@@ -21,7 +21,7 @@ import {
 } from './step-builder';
 import type { StepBuilder } from './step-builder';
 
-// Where a Value that is pushed out of its slot lands, from the top-left of the stack it was in (08 §6.4).
+// Where a Value that is pushed out of its slot lands, from the top-left of the stack it was in.
 const POP_OUT_OFFSET = 40;
 
 /** A short text that names a spot, so two spots can be compared. */
@@ -45,7 +45,7 @@ function placeOf(project: Project, moving: MovingBlocks): Spot | undefined {
   return moving.kind === 'existing' ? findPlaces(project).get(moving.block) : moving.from;
 }
 
-// The value that was in the slot goes to a loose stack beside the stack (08 §6.4).
+// The value that was in the slot goes to a loose stack beside the stack.
 function popOut(builder: StepBuilder, spot: Extract<Spot, { kind: 'slot' }>): void {
   const old = pluggedBlockId(readSlot(getBlock(builder, spot.block), spot.slot, spot.index));
   if (old === undefined) return;
@@ -64,13 +64,13 @@ function placeAboveStack(
   const { index, stack } = removeStack(builder, below);
   const topBlock = getBlock(builder, top);
   const shape = readBlockForm((name) => registry.blocks.get(name), topBlock, false).shape;
-  // A moving Start takes the stack into its mouth (08 §6.2).
+  // A moving Start takes the stack into its mouth.
   if (shape === 'start') setLink(builder, top, { kind: 'mouth', mouth: START_MOUTH }, below);
   else setLink(builder, movingLast(builder.project.blocks, moving), { kind: 'next' }, below);
   addStack(builder, { top, x: stack.x, y: stack.y }, index);
 }
 
-// Between two blocks, the lower ones move down under the moving blocks (08 §6.2).
+// Between two blocks, the lower ones move down under the moving blocks.
 function placeUnder(
   builder: StepBuilder,
   moving: MovingBlocks,
@@ -102,14 +102,14 @@ function placeBlocks(
   if (spot.kind === 'newStack') addStack(builder, { top, x: spot.x, y: spot.y });
 }
 
-// A whole stack dropped on empty space only changes its position, never its place in the stack order (05 §3.2).
+// A whole stack dropped on empty space only changes its position, never its place in the stack order.
 function isWholeStackMove(project: Project, moving: MovingBlocks, spot: Spot): boolean {
   if (moving.kind !== 'existing' || spot.kind !== 'newStack') return false;
   if (placeOf(project, moving)?.kind !== 'newStack') return false;
   return !moving.justThis || project.blocks[moving.block]?.next === undefined;
 }
 
-// Builds the changes that move blocks to a spot, or undefined when they are already there (08 §6.4).
+// Builds the changes that move blocks to a spot, or undefined when they are already there.
 function buildMove(
   project: Project,
   registry: BlockRegistry,
@@ -128,7 +128,7 @@ function buildMove(
   return builder;
 }
 
-/** The one edit step that moves blocks to a spot, or undefined when they are already there (08 §6.4). */
+/** The one edit step that moves blocks to a spot, or undefined when they are already there. */
 export function makeMoveStep(
   project: Project,
   registry: BlockRegistry,
@@ -141,7 +141,7 @@ export function makeMoveStep(
   return finishStep(builder, label, [movingTop(moving)]);
 }
 
-/** The project as a drop on `spot` would leave it, for the drop preview. Nothing is applied (08 §6.3). */
+/** The project as a drop on `spot` would leave it, for the drop preview. Nothing is applied. */
 export function projectAfterMove(
   project: Project,
   registry: BlockRegistry,

@@ -1,11 +1,11 @@
 import type { BlockCtx, MayPause, Signal } from '@rbs/plugin-api';
 
-/** Says that a pass of this loop block begins, counting from 1, for the Live score's loop brackets (11 §5.1). */
+/** Says that a pass of this loop block begins, counting from 1, for the Live score's loop brackets. */
 export function sendPassStarted(ctx: BlockCtx, pass: number): void {
   ctx.send('logic.passStarted', { thread: ctx.thread.id, block: ctx.block, pass });
 }
 
-/** Runs a loop block's passes, then says the loop ended, so the Live score knows which notes played inside it, even through an action called there (11 §5.1). */
+/** Runs a loop block's passes, then says the loop ended, so the Live score knows which notes played inside it, even through an action called there. */
 export function* runLoop(
   ctx: BlockCtx,
   passes: MayPause<Signal | undefined>,

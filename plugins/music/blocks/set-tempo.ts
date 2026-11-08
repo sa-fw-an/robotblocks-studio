@@ -22,7 +22,7 @@ export default defineBlock({
     },
   },
   slots: TEMPO_SLOTS,
-  // Only this thread, from its next note on (11 §9).
+  // Only this thread, from its next note on.
   run(ctx, { bpm, 'beat-value': beatValue }) {
     const tempo = quarterNotesPerMinute(bpm, noteValueOrFail(ctx, beatValue));
     ctx.memory(musicMemory).tempo = tempo;

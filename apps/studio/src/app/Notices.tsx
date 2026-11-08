@@ -16,7 +16,7 @@ const CATALOG_INFOS = catalog.map((entry) => entry.info);
 
 type NoticeProps = { parts: AppParts; findText: FindText };
 
-// "This project uses Drums. Turn it on?" A plugin not in the catalog is not offered; its blocks stay placeholders (03 §11.4).
+// "This project uses Drums. Turn it on?" A plugin not in the catalog is not offered; its blocks stay placeholders.
 function usePluginOffer({ parts, findText }: NoticeProps): PluginOffer | undefined {
   const used = useSyncExternalStore(parts.offer.subscribe, parts.offer.read);
   const { base } = useSyncExternalStore(parts.pluginSet.subscribe, parts.pluginSet.read);
@@ -52,7 +52,7 @@ function OpenReportWithOffer({ parts, findText }: NoticeProps): ReactNode {
   );
 }
 
-// Shown until the user picks a preset or skips, once per user of this browser (09 §11.4).
+// Shown until the user picks a preset or skips, once per user of this browser.
 function WelcomeNotice({ parts, findText }: NoticeProps): ReactNode {
   const values = useSyncExternalStore(parts.userSettings.subscribe, parts.userSettings.read);
   if (readPresetChoice(values).presetId !== undefined) return null;
@@ -68,7 +68,7 @@ function WelcomeNotice({ parts, findText }: NoticeProps): ReactNode {
   );
 }
 
-// The other-tab warning stays at the top of the window while it applies; the rest are dialogs (09 §10).
+// The other-tab warning stays at the top of the window while it applies; the rest are dialogs.
 export function Notices({ parts, findText }: NoticeProps): ReactNode {
   const isOpenElsewhere = useSyncExternalStore(parts.otherTab.subscribe, parts.otherTab.read);
   const { status } = useSyncExternalStore(parts.run.subscribe, parts.run.read);
@@ -79,7 +79,7 @@ export function Notices({ parts, findText }: NoticeProps): ReactNode {
     parts.announcer,
     'assertive',
   );
-  // Stop the run and save any waiting change before the new version loads (10 §6.2).
+  // Stop the run and save any waiting change before the new version loads.
   async function beforeReload(): Promise<void> {
     parts.pluginSet.read().base.engine.stop();
     await parts.storage.flush();

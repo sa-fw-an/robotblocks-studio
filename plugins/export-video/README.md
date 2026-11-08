@@ -7,7 +7,7 @@ recorded from the screen.
 ## How it works
 
 - It asks for a headless render of the project. The render's bookings hold every stage drawing
-  and sprite, and every sound, each at its run time (07 §13.2).
+  and sprite, and every sound, each at its run time.
 - **Pictures:** 30 frames a second, 960 by 720 pixels (the stage's 4:3 shape; H.264 needs even
   sizes). Frame `n` is the stage at run time `n / 30`. The stage plugin's `stage.picture`
   service paints each frame with `startFilm`: every booking due by then shows, whole, as live

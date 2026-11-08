@@ -23,7 +23,7 @@ function isBaseSlotType(name: string): name is keyof BaseSlotValues {
   return Object.hasOwn(BASE_PICKERS, name);
 }
 
-/** Gives the picker for a slot type, or undefined when no plugin that is on adds that slot type (08 §11.1). */
+/** Gives the picker for a slot type, or undefined when no plugin that is on adds that slot type. */
 export function findPicker(
   slotTypeName: string,
   registry: Registry,

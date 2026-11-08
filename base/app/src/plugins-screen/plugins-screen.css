@@ -1,10 +1,10 @@
-/* The Plugins and presets screen. Colours come only from the theme's CSS variables (09 §8). */
+/* The Plugins and presets screen. Colours come only from the theme's CSS variables. */
 
 .rbs-plugins-screen {
   width: min(48rem, 94vw);
 }
 
-/* It opens outside the window, so the phone layout's rule for dialogs can't reach it; the same sizes choose it (09 §4). */
+/* It opens outside the window, so the phone layout's rule for dialogs can't reach it; the same sizes choose it. */
 @media (max-width: 599px), (max-height: 499px) {
   .rbs-dialog.rbs-plugins-screen {
     inset: 0;
@@ -28,7 +28,7 @@
   font-weight: var(--rbs-weight-strong);
 }
 
-/* A preset card has the welcome's card look and icon tile (look.css); the chosen one also gets a tick (09 §5.1). */
+/* A preset card has the welcome's card look and icon tile (look.css); the chosen one also gets a tick. */
 .rbs-preset-card {
   cursor: pointer;
 }

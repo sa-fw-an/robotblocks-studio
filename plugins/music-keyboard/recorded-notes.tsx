@@ -16,7 +16,7 @@ const LIST_STYLE: CSSProperties = {
   padding: 0,
   listStyle: 'none',
 };
-// Small rounded boxes, never pills (09 §8.3).
+// Small rounded boxes, never pills.
 const NOTE_STYLE: CSSProperties = {
   display: 'grid',
   gap: 4,

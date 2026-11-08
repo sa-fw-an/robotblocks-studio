@@ -4,7 +4,7 @@ import { PickerWordsContext } from './picker-words';
 import { readFractionValue, valueToText } from './read-typed';
 import { Wheel } from './wheel';
 
-/** The picker for a `fraction` slot: quick picks on a wheel, and a box for any exact fraction, like 1/3 (04 §5.2). */
+/** The picker for a `fraction` slot: quick picks on a wheel, and a box for any exact fraction, like 1/3. */
 export function FractionWheel(props: PickerProps) {
   const { findText } = useContext(PickerWordsContext);
   const [picked, setPicked] = useState(valueToText(props.value));

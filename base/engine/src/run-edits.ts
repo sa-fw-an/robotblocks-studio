@@ -2,7 +2,7 @@ import type { BlockId, Change, ProgramApi } from '@rbs/plugin-api';
 import { BlockFailure } from './block-failure';
 import type { EngineState } from './engine-state';
 
-const RUN_EDIT_LIMIT = 5000; // not final (05 §4.4)
+const RUN_EDIT_LIMIT = 5000; // not final
 
 function listRunningBlocks(state: EngineState): Set<BlockId> {
   const running = new Set<BlockId>();
@@ -20,7 +20,7 @@ function takesAway(change: Change, running: Set<BlockId>): boolean {
   return false;
 }
 
-/** The project as a running block sees it: its edit steps are the run's, and they may not take away a running block (06 §15). */
+/** The project as a running block sees it: its edit steps are the run's, and they may not take away a running block. */
 export function makeRunProgram(state: EngineState, program: ProgramApi): ProgramApi {
   return {
     read: () => program.read(),

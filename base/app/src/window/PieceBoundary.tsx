@@ -6,7 +6,7 @@ const FAILED_SIGN = '!';
 
 type PieceBoundaryProps = { failedLabel: string; children: ReactNode };
 
-/** Keeps a piece that throws from taking the window down: only that piece becomes a "!" (09 §14). */
+/** Keeps a piece that throws from taking the window down: only that piece becomes a "!". */
 export function PieceBoundary({ failedLabel, children }: PieceBoundaryProps): ReactNode {
   return (
     <FailureBoundary

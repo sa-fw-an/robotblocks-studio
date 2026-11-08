@@ -111,7 +111,7 @@ function PresetDialog(props: ProjectDialogProps) {
   );
 }
 
-// Escape or Close shuts only the dialog, not Settings (09 §7.1).
+// Escape or Close shuts only the dialog, not Settings.
 /** The dialog a project action opened over Settings, if any. */
 export function ProjectDialog(props: ProjectDialogProps): ReactNode {
   const { findText, close } = props;

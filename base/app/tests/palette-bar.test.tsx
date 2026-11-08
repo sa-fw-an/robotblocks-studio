@@ -104,7 +104,7 @@ test('search finds blocks by label and by full name', async () => {
 
   fireEvent.change(search, { target: { value: 'rep' } });
   const results = screen.getByRole('tree', { name: 'Search results' });
-  // The template built on repeat matches its top block's label too (04 §11.2).
+  // The template built on repeat matches its top block's label too.
   expect(shownBlocks(results)).toEqual(['repeat 4', 'repeat a step: repeat 2, step 0']);
 
   fireEvent.change(search, { target: { value: 'toy.both' } });
@@ -244,7 +244,7 @@ test('a finger moving up over a palette block scrolls the list: no drag starts a
   expect(Object.keys(mounted.source.read().blocks)).toHaveLength(0);
 });
 
-// A long press is 500 ms (08 §13.1).
+// A long press is 500 ms.
 const LONG_PRESS_WAIT_MS = 550;
 
 test('a finger held on a palette block picks it up, so moving down then drags it out', async () => {

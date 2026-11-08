@@ -4,7 +4,7 @@ import { findFreeSpace } from './free-space';
 import { writeMouth } from './links';
 import type { LinkSpot } from './links';
 
-// A slot that loses its plugged block is left empty, saved as null (04 §5.1).
+// A slot that loses its plugged block is left empty, saved as null.
 function unplugSlot(parent: ProjectBlock, spot: Extract<LinkSpot, { kind: 'slot' }>): void {
   const slots = parent.slots;
   if (slots === undefined) return;
@@ -22,7 +22,7 @@ export function cutLink(parent: ProjectBlock, spot: LinkSpot): void {
   else unplugSlot(parent, spot);
 }
 
-// A new stack goes at the end of the stack order (05 §3.2).
+// A new stack goes at the end of the stack order.
 export function makeOwnStack(project: Project, top: BlockId): void {
   const place = findFreeSpace(project.stacks.map((stack) => stack.y));
   project.stacks.push({ top, x: place.x, y: place.y });

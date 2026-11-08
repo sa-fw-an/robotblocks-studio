@@ -14,10 +14,10 @@ import type { BarLayout } from './palette-width';
 import type { UserSettings } from './user-settings';
 
 /** How the palette bar is shown: in its side bar, floating as a card over the workspace, or folded into a header
-    bar in the workspace corner (08 §5). */
+    bar in the workspace corner. */
 type PaletteLook = 'docked' | 'floating' | 'hidden';
 
-// Each change puts focus on the button that changes it back (09 §13.1).
+// Each change puts focus on the button that changes it back.
 const BUTTON_BACK: Record<PaletteLook, string> = {
   docked: 'popOut',
   floating: 'dockPalettes',
@@ -51,7 +51,7 @@ function startingPlace(barWidth: number): CardPlace {
   return firstPlace(barWidth, area);
 }
 
-/** How the palette bar is shown for this layout, kept per user (09 §12), and ways to change it. A phone shows it
+/** How the palette bar is shown for this layout, kept per user, and ways to change it. A phone shows it
     as a drawer instead, so it never floats or folds there. */
 export function usePaletteModes(userSettings: UserSettings) {
   const values = useSyncExternalStore(userSettings.subscribe, userSettings.read);

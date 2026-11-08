@@ -22,7 +22,7 @@ import './tour-pictures.css';
 /** What a slide's picture is drawn from: the tour's words and what other plugins give it. */
 export type PictureParts = { find: Find; look: StageLook };
 
-// The block menu's rows, as the block editor lists them (08 §10).
+// The block menu's rows, as the block editor lists them.
 const BLOCK_MENU: PictureRow[] = [
   { icon: 'help', words: 'help' },
   { icon: 'duplicate', words: 'duplicate' },

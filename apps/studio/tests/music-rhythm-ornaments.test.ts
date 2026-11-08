@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { block, noteOf, times, withPlug } from './music-rhythm-project';
 import { expectExactNotes, runStacks } from './music-rhythm-timing';
 
-// Each test is one of "Every music block in 11 has a golden timing test" (12 §8), for the Ornament palette.
+// Each test is one of "Every music block in 11 has a golden timing test", for the Ornament palette.
 
 // At 90 beats per minute: a 1/16 note lasts 1/6 s, a 1/32 note 1/12 s and a 1/4 note 2/3 s.
 const SIXTEENTH_SECONDS = 1 / 6;

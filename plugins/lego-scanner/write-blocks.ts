@@ -4,7 +4,7 @@ import type { MusicKeyService, MusicPitchesService } from '../music/services';
 import type { NewBlock, ToolsService } from '../tools/services';
 import type { GridNote } from './grid-notes';
 
-/** A pitch as the `music.pitch` slot saves it, like `{ name: 'sol', octave: 4 }` (11 §9). */
+/** A pitch as the `music.pitch` slot saves it, like `{ name: 'sol', octave: 4 }`. */
 export type Pitch = { name: string; octave: number };
 
 // Each column of the grid is one 1/8 note.
@@ -68,7 +68,7 @@ export function spellPitches(
   });
 }
 
-/** Writes a "bricks" action holding the grid's note blocks, in one edit step, so one undo takes it back (05 §4.3). */
+/** Writes a "bricks" action holding the grid's note blocks, in one edit step, so one undo takes it back. */
 export function saveNotes(
   api: PluginApi,
   notes: readonly GridNote[],

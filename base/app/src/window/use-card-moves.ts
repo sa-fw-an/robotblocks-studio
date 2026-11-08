@@ -30,7 +30,7 @@ function measurePlace(card: HTMLElement): CardPlace {
 }
 
 // A card with its own height grows taller with Shift and ↓. The stage's height follows its width,
-// so for it any arrow makes it wider or narrower (09 §4.1).
+// so for it any arrow makes it wider or narrower.
 function resizeByKey(start: CardPlace, move: { x: number; y: number }): CardPlace {
   if (start.height === undefined) {
     return { ...start, width: start.width + (move.x + move.y) * ARROW_STEP };
@@ -42,7 +42,7 @@ function resizeByKey(start: CardPlace, move: { x: number; y: number }): CardPlac
   };
 }
 
-// Arrow keys move the card; Shift and arrow keys resize it (09 §4.1).
+// Arrow keys move the card; Shift and arrow keys resize it.
 function placeAfterKey(start: CardPlace, event: KeyboardEvent): CardPlace | undefined {
   const move = ARROW_MOVES[event.key];
   if (move === undefined) return undefined;
@@ -50,7 +50,7 @@ function placeAfterKey(start: CardPlace, event: KeyboardEvent): CardPlace | unde
   return { ...start, x: start.x + move.x * ARROW_STEP, y: start.y + move.y * ARROW_STEP };
 }
 
-// When the workspace gets smaller, the card is pushed back inside it; the remembered place stays for later (09 §4.1).
+// When the workspace gets smaller, the card is pushed back inside it; the remembered place stays for later.
 function useKeepInside(
   { card, place, fit }: CardMoveParts,
   setLivePlace: (place: CardPlace | undefined) => void,
@@ -70,7 +70,7 @@ function useKeepInside(
   }, [card, place, fit, setLivePlace]);
 }
 
-/** Moves and resizes a card over the workspace by pointer and by keys, keeping it inside (09 §4.1). */
+/** Moves and resizes a card over the workspace by pointer and by keys, keeping it inside. */
 export function useCardMoves(parts: CardMoveParts) {
   const { card, fit, remember } = parts;
   // Differs from the remembered place during a drag, or while the workspace is too small for it.

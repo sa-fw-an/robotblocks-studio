@@ -16,7 +16,7 @@ export function barLineX(at: number, room: number): number {
   return timeX(at) - BEFORE_NOTE - room;
 }
 
-// A bar's number is a button in the keyboard order that replays its bar (11 §6.4).
+// A bar's number is a button in the keyboard order that replays its bar.
 function BarNumber({ x, top, bar, title }: { x: number; top: number; bar: number; title: string }) {
   return (
     <g

@@ -9,7 +9,7 @@ import type { PickedFile } from './pick-file';
 import type { ChooseForSameProject } from './project-files';
 import type { ProjectStorage } from './project-storage';
 
-/** How to open a project while another one with blocks is open: in its place, or merged into it (05 §11). */
+/** How to open a project while another one with blocks is open: in its place, or merged into it. */
 export type OpenChoice = 'replace' | 'merge';
 
 /** A "Replace or merge?" question waiting for the user. Undefined is Cancel. */
@@ -64,7 +64,7 @@ export type ProjectBytes = {
   handle: FileSystemFileHandle | undefined;
 };
 
-// The project opened from a file keeps the file, so Save writes back to it (10 §8). A merged file stays apart.
+// The project opened from a file keeps the file, so Save writes back to it. A merged file stays apart.
 async function openInPlace(
   storage: ProjectStorage,
   project: ProjectBytes,

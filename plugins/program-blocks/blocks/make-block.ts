@@ -18,7 +18,7 @@ function freshBlockId(project: Project, prefix: string): BlockId {
   return `${prefix}${String(count)}`;
 }
 
-// One edit step adds the blocks and their new stack, so one undo takes them all away (05 §4.1).
+// One edit step adds the blocks and their new stack, so one undo takes them all away.
 function stepFor(ctx: BlockCtx, project: Project, made: MadeBlocks, top: BlockId): EditStep {
   const own = project.stacks.find((stack) => stack.top === ctx.thread.stack);
   const at = { x: (own?.x ?? 0) + NEW_STACK_GAP, y: STACK_ROW * project.stacks.length };
@@ -52,7 +52,7 @@ export default defineBlock({
     name: { type: 'text', default: 'note' },
     inputs: { type: 'anything', default: 0, many: { min: 0, max: 4, count: 0 } },
   },
-  // Gives back the new block's id, so other program blocks can find it (04 §11.5).
+  // Gives back the new block's id, so other program blocks can find it.
   *run(ctx, { name, inputs }) {
     const made = blocksFor(name, inputs) ?? ctx.fail('unknownBlock', { name });
     const project = ctx.program.read();

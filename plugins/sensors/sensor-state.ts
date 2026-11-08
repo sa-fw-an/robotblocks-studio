@@ -25,7 +25,7 @@ export type SensorsService = {
   answerOf(questionId: number): string | undefined;
 };
 
-// A piece's view gets only the plugin's `api`, so it finds the state by it (09 §3.1).
+// A piece's view gets only the plugin's `api`, so it finds the state by it.
 const states = new WeakMap<PluginApi, SensorState>();
 
 export function findSensorState(api: PluginApi): SensorState {
@@ -75,7 +75,7 @@ function ask(state: SensorState, text: string, isRendering: boolean): number {
 }
 
 // A headless render gets the defaults: no key, no pointer, and the answer 0 at once.
-// Asked at each use, so a render never changes what a live run reads (07 §13.2).
+// Asked at each use, so a render never changes what a live run reads.
 function makeService(
   state: SensorState,
   pointer: StagePointerService,

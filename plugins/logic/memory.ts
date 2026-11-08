@@ -6,9 +6,9 @@ type SwitchState = {
 };
 
 type LogicThreadMemory = {
-  // "Just for this thread" variables, by name key (06 §6.2).
+  // "Just for this thread" variables, by name key.
   variables: Record<string, Value>;
-  // The inputs of each action call this thread is inside, newest last (06 §6.3).
+  // The inputs of each action call this thread is inside, newest last.
   calls: Value[][];
   // The `switch` blocks this thread is inside, newest last, so a switch can sit inside a case.
   switches: SwitchState[];

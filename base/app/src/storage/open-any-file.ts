@@ -37,7 +37,7 @@ function hasEnding(fileName: string, endings: readonly string[]): boolean {
 }
 
 /** Asks the openers for this file's ending in load order. The first answer that isn't a problem wins;
- * if all are problems, the first problem. Undefined when no opener reads this ending (05 §11.3). */
+ * if all are problems, the first problem. Undefined when no opener reads this ending. */
 async function askOpeners(
   openers: readonly ListedOpener[],
   file: OpenedFile,

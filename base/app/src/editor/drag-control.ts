@@ -18,7 +18,7 @@ import { findSpots } from './spots';
 import { screenToWorld } from './pan-zoom';
 import type { DragState, GroupDrag } from './workspace-view';
 
-// The snap distance is measured on screen, so it feels the same at any zoom (08 §6.2).
+// The snap distance is measured on screen, so it feels the same at any zoom.
 const MOUSE_SNAP_DISTANCE = 30;
 const TOUCH_SNAP_DISTANCE = 40;
 
@@ -42,14 +42,14 @@ function movingCorner(editor: BlockEditor, drag: DragState, point: Position): Po
   return { x: world.x - drag.grab.x, y: world.y - drag.grab.y };
 }
 
-/** Where the pointer holds the pressed block, in world px from the drawn block's top-left corner, or top-right when mirrored (08 §4.3). */
+/** Where the pointer holds the pressed block, in world px from the drawn block's top-left corner, or top-right when mirrored. */
 export function findGrab(event: ReactPointerEvent, drawn: Element, scale: number): Position {
   const rect = drawn.getBoundingClientRect();
   const across = distanceFromStart(rect, event.clientX, isRightToLeft(drawn));
   return { x: across / scale, y: (event.clientY - rect.top) / scale };
 }
 
-/** Follows the pointer at a point on the page: finds the closest valid spot, or notices the trash or palette under it (08 §6.2, §6.3). */
+/** Follows the pointer at a point on the page: finds the closest valid spot, or notices the trash or palette under it. */
 export function moveDrag(editor: BlockEditor, point: Position): void {
   const drag = editor.workspace.getState().drag;
   if (drag === undefined) return;
@@ -68,7 +68,7 @@ export function moveDrag(editor: BlockEditor, point: Position): void {
 type DragStart = Pick<DragState, 'moving' | 'chunk' | 'lifted' | 'grab' | 'targets' | 'group'>;
 
 function beginDrag(editor: BlockEditor, start: DragStart, event: PointerEvent): void {
-  // A drag that starts while a picker is open closes it first (08 §16).
+  // A drag that starts while a picker is open closes it first.
   editor.view.setState({ openPicker: undefined });
   const isTouch = event.pointerType !== 'mouse';
   const pointer = clientPoint(event);
@@ -79,7 +79,7 @@ function beginDrag(editor: BlockEditor, start: DragStart, event: PointerEvent): 
   moveDrag(editor, pointer);
 }
 
-/** Starts dragging blocks. Nothing in the project changes until the drop (08 §3). */
+/** Starts dragging blocks. Nothing in the project changes until the drop. */
 export function startDrag(
   editor: BlockEditor,
   moving: MovingBlocks,
@@ -90,7 +90,7 @@ export function startDrag(
   const chunk = editor.layoutMoving(project, moving);
   const lifted = projectWithoutMoving(project, moving);
   const spots = findSpots(project, editor.registry, moving, { x: 0, y: 0 });
-  // Spots are placed on the blocks as they show while dragging, so the snap matches the picture (08 §6.3).
+  // Spots are placed on the blocks as they show while dragging, so the snap matches the picture.
   const targets = makeSpotGrid(placeSpots(spots, editor.layoutsFor(lifted), chunk));
   beginDrag(editor, { moving, chunk, lifted, grab, targets, group: undefined }, event);
 }
@@ -108,7 +108,7 @@ function joinChunks(editor: BlockEditor, group: GroupDrag, pressed: MovingBlocks
   return { ...editor.layoutMoving(project, pressed), boxes };
 }
 
-/** Starts dragging the selected blocks `tops` together, held by the pressed block. They never snap, so there are no spots (08 §8). */
+/** Starts dragging the selected blocks `tops` together, held by the pressed block. They never snap, so there are no spots. */
 export function startGroupDrag(
   editor: BlockEditor,
   held: { pressed: BlockId; tops: BlockId[] },
@@ -130,7 +130,7 @@ function dropSpot(editor: BlockEditor, drag: DragState, point: Position): Spot |
     : { kind: 'newStack', x: Math.round(corner.x), y: Math.round(corner.y) };
 }
 
-// On the trash or the palette, existing blocks are deleted; new ones are just not added (08 §6.4).
+// On the trash or the palette, existing blocks are deleted; new ones are just not added.
 // A value pulled out of a slot is deleted from it: the slot is left empty.
 function dropOnTrash(editor: BlockEditor, drag: DragState): void {
   const { moving } = drag;
@@ -141,7 +141,7 @@ function dropOnTrash(editor: BlockEditor, drag: DragState): void {
   }
 }
 
-// Each selected block moves as far as the pressed block did (08 §8).
+// Each selected block moves as far as the pressed block did.
 function dropGroup(editor: BlockEditor, drag: DragState, group: GroupDrag, point: Position): void {
   const corner = movingCorner(editor, drag, point);
   if (corner === undefined) return;
@@ -166,7 +166,7 @@ function dropOnWorkspace(editor: BlockEditor, drag: DragState, point: Position):
   if (step !== undefined) editor.source.apply(step);
 }
 
-/** Drops the blocks: one edit step, or none when they land where they were. They glide in from the ghost (08 §6.4). */
+/** Drops the blocks: one edit step, or none when they land where they were. They glide in from the ghost. */
 export function endDrag(editor: BlockEditor, event: PointerEvent): void {
   const point = clientPoint(event);
   moveDrag(editor, point);
@@ -177,7 +177,7 @@ export function endDrag(editor: BlockEditor, event: PointerEvent): void {
     dropOnTrash(editor, drag);
     return;
   }
-  // Outside the workspace the drag is cancelled, and the blocks stay where they were (08 §6.4).
+  // Outside the workspace the drag is cancelled, and the blocks stay where they were.
   const ghost = movingCorner(editor, drag, point);
   if (ghost !== undefined && isOver(editor.elements.workspace, point)) {
     const dropped = listDroppedIds(editor, drag);

@@ -2,7 +2,7 @@ import type { WindowNotification } from '@rbs/kernel';
 import type { NotificationKind } from '@rbs/plugin-api';
 import type { Announcer } from '../access/announcer';
 
-/** A notification the window shows, with how many times it was sent while it showed: "×3" (09 §10.1). */
+/** A notification the window shows, with how many times it was sent while it showed: "×3". */
 export type ShownNotification = WindowNotification & { id: number; count: number };
 
 /** The window's notifications: plugins and the App add them, the window shows them, and each leaves when closed. */
@@ -14,10 +14,10 @@ export type NotificationStore = {
   subscribe: (listener: () => void) => () => void;
 };
 
-// At most 3 toasts at once; older ones leave first (09 §10.1).
+// At most 3 toasts at once; older ones leave first.
 const MOST_TOASTS = 3;
 
-/** Info and success are small toasts that leave by themselves; warnings and errors are banners that stay (09 §10.1). */
+/** Info and success are small toasts that leave by themselves; warnings and errors are banners that stay. */
 export function isToast(kind: NotificationKind): boolean {
   return kind === 'info' || kind === 'success';
 }
@@ -34,7 +34,7 @@ function addTo(shown: readonly ShownNotification[], added: ShownNotification): S
   return [...shown.filter((notification) => notification !== oldest), added];
 }
 
-/** Makes the store. Screen readers hear each new notification through the one announcer; errors cut in (09 §13.1). */
+/** Makes the store. Screen readers hear each new notification through the one announcer; errors cut in. */
 export function makeNotificationStore(announcer: Pick<Announcer, 'announce'>): NotificationStore {
   let shown: readonly ShownNotification[] = [];
   let lastId = 0;
@@ -47,7 +47,7 @@ export function makeNotificationStore(announcer: Pick<Announcer, 'announce'>): N
 
   return {
     notify: (notification) => {
-      // The same one sent again, even 100 times by a loop, counts up in place and is not heard again (09 §14).
+      // The same one sent again, even 100 times by a loop, counts up in place and is not heard again.
       const same = shown.find((showing) => isSame(showing, notification));
       if (same !== undefined) {
         const counted = { ...same, action: notification.action, count: same.count + 1 };

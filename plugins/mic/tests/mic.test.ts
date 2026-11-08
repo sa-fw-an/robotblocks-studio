@@ -88,7 +88,7 @@ test('a run that finishes by itself lets go of the microphone', async () => {
   await world.prepare(false);
 
   world.kernel.messages.send('run.finished', {});
-  await Promise.resolve(); // Messages arrive after the current step (03 §7).
+  await Promise.resolve(); // Messages arrive after the current step.
 
   expect(events).toEqual(['open', 'close']);
 });

@@ -34,7 +34,7 @@ function pathElement(at: { x: number; y: number }, outline: string, fill: string
   return `<path transform="translate(${at.x} ${at.y})" d="${outline}" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>`;
 }
 
-// A placeholder block is grey, like in the editor (08 §4.4).
+// A placeholder block is grey, like in the editor.
 function outlineColors(box: BlockBox, findColor: FindColor): { fill: string; stroke: string } {
   if (box.look === undefined) {
     return {
@@ -81,7 +81,7 @@ function slotElements(box: BlockBox, stroke: string, findColor: FindColor): stri
   });
 }
 
-// A collapsed block's "…3" badge, as words just after its label (08 §4.4).
+// A collapsed block's "…3" badge, as words just after its label.
 function hiddenCountElements(box: BlockBox, color: string): string[] {
   if (box.hidden === undefined) return [];
   const x = box.x + box.hidden.left + BADGE_PADDING;
@@ -131,7 +131,7 @@ function pictureBox(stacks: readonly StackLayout[]) {
   return { left, top, width: right - left, height: bottom - top };
 }
 
-/** Draws laid-out stacks as one SVG file: the same outlines, words and colours the editor shows (11 §6.2). */
+/** Draws laid-out stacks as one SVG file: the same outlines, words and colours the editor shows. */
 export function drawBlocksPicture(stacks: readonly StackLayout[], findColor: FindColor): string {
   const box = pictureBox(stacks);
   const opening = `<svg xmlns="http://www.w3.org/2000/svg" width="${box.width}" height="${box.height}" viewBox="${box.left} ${box.top} ${box.width} ${box.height}" font-family="sans-serif">`;
@@ -139,7 +139,7 @@ export function drawBlocksPicture(stacks: readonly StackLayout[], findColor: Fin
   return `${[opening, ...groups, '</svg>'].join('\n')}\n`;
 }
 
-// The window's look puts every theme variable on the page, so the picture has the colours on screen (09 §8).
+// The window's look puts every theme variable on the page, so the picture has the colours on screen.
 function readPageColor(variable: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
 }

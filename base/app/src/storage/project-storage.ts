@@ -33,7 +33,7 @@ export type ProjectStorageParts = {
   onOpenElsewhere: (projectId: string) => void;
 };
 
-/** Everything My Projects, the app menu and the update prompt need from browser storage (05 §11, 10 §7). */
+/** Everything My Projects, the app menu and the update prompt need from browser storage. */
 export type ProjectStorage = {
   appStorage: AppStorage;
   listProjects(): Promise<ProjectSummary[]>;
@@ -45,14 +45,14 @@ export type ProjectStorage = {
   deleteProject(id: string): Promise<void>;
   saveToFile(untitled: string): Promise<{ fileName: string; bytes: Uint8Array }>;
   openFromFile(bytes: Uint8Array, choose: ChooseForSameProject): Promise<OpenProblem[]>;
-  /** The device file a project was opened from or saved to, so Save can write back to it (10 §7.1, §8). */
+  /** The device file a project was opened from or saved to, so Save can write back to it. */
   fileHandleOf(id: string): Promise<FileSystemFileHandle | undefined>;
   keepFileHandle(id: string, handle: FileSystemFileHandle): Promise<void>;
   /** Opens a copy of an example as a new project in My Projects, with its asset files, so the example never changes. */
   openExample(projectText: string, readAssetFile: ReadAssetFile): Promise<OpenProblem[]>;
   /** The project open now, so opening another asks "Replace or merge?" only when it has blocks. */
   currentProject(): Project;
-  /** These add another project's blocks and files to the open one at `at`, as one edit step (05 §11). */
+  /** These add another project's blocks and files to the open one at `at`, as one edit step. */
   mergeProject(id: string, at: Position): Promise<OpenProblem[]>;
   mergeFromFile(bytes: Uint8Array, at: Position): Promise<OpenProblem[]>;
   mergeExample(
@@ -62,15 +62,15 @@ export type ProjectStorage = {
   ): Promise<OpenProblem[]>;
   exportAll(): Promise<Uint8Array>;
   importBackup(bytes: Uint8Array, choose: ChooseForSameProject): Promise<void>;
-  /** The ids of the projects that have a backup from before an upgrade (05 §8.1). */
+  /** The ids of the projects that have a backup from before an upgrade. */
   listUpgradeBackups(): Promise<Set<string>>;
   /** A project's backup from before its upgrade, as a save file to download. */
   upgradeBackupFile(id: string, untitled: string): Promise<{ fileName: string; bytes: Uint8Array }>;
   /** Deletes stored files nothing uses any more, if this is the only tab of the app. Call it once, after the last project opens. */
   cleanUpUnusedFiles(): Promise<void>;
-  /** Hashes of the assets stored in this browser, for `pasteFragment` (05 §10). */
+  /** Hashes of the assets stored in this browser, for `pasteFragment`. */
   storedAssetHashes(): Promise<Set<string>>;
-  /** Saves any waiting change now: before a reload or a plugin rebuild (10 §6.2, §7.2). */
+  /** Saves any waiting change now: before a reload or a plugin rebuild. */
   flush(): Promise<void>;
 };
 
@@ -78,7 +78,7 @@ type Running = ProjectStorageParts & { autosave: Autosave; otherTabs: OtherTabs 
 
 const LAST_PROJECT_KEY = 'lastProject';
 
-// Every save says which version of the app saved it (05 §3.3).
+// Every save says which version of the app saved it.
 function saveProjectText(running: Running): string {
   running.program.setAppVersion(running.appVersion);
   return running.program.save();
@@ -102,7 +102,7 @@ async function openProject(running: Running, id: string): Promise<OpenProblem[]>
   return problems;
 }
 
-// Asked when the first project is made, never on first load. Missing over plain http (10 §7.3, §13).
+// Asked when the first project is made, never on first load. Missing over plain http.
 function askToKeepStorageSafe(): void {
   if ('storage' in navigator) void navigator.storage.persist();
 }
@@ -165,7 +165,7 @@ async function saveToFile(running: Running, untitled: string) {
   return { fileName: fileNameFor(project.title, untitled, 'rbs'), bytes };
 }
 
-// Opening a file adds it to My Projects as its own entry, with its asset files (05 §11.3).
+// Opening a file adds it to My Projects as its own entry, with its asset files.
 // The files are stored first, so the editor's thumbnails find them as soon as the project shows.
 async function openFromFile(
   running: Running,

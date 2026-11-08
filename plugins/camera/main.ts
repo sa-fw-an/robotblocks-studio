@@ -10,7 +10,7 @@ import type { CameraPhotoService } from './services';
 
 const CAMERA_BLOCKS = new Set(['camera.camera', 'camera.video']);
 
-// `stop` is handed no api, so this is its only way to let go of the camera (03 §15).
+// `stop` is handed no api, so this is its only way to let go of the camera.
 let startedCamera: Camera | undefined;
 
 function usesCamera(api: PluginApi): boolean {
@@ -40,7 +40,7 @@ export function makeCameraPlugin(devices: CameraDevices) {
       startedCamera = undefined;
     },
     run: {
-      // Play is the click that may ask for the camera; a headless run never asks (04 §11.6, 07 §13.2).
+      // Play is the click that may ask for the camera; a headless run never asks.
       async prepare(api, run) {
         if (run.isHeadless || !usesCamera(api)) return;
         const isOpen = await api.services.get<Camera>('camera').open();

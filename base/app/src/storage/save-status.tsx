@@ -7,12 +7,12 @@ export type SaveStatusProps = {
   appStorage: Pick<AppStorage, 'onSaveState'>;
   findText: FindText;
   notifications: Pick<NotificationStore, 'notify' | 'dismiss'>;
-  /** Downloads the project as a save file, so nothing is lost while storage is full (10 §7.4). Keep it the same function between drawings. */
+  /** Downloads the project as a save file, so nothing is lost while storage is full. Keep it the same function between drawings. */
   onDownload: () => void;
 };
 
 // "Saving…" after every edit would talk over everything else, so only a failed save is shown and heard:
-// one error notification until a save works again, which then takes it away (09 §10.2).
+// one error notification until a save works again, which then takes it away.
 function useSaveStateWithFullNotice(props: SaveStatusProps): SaveState {
   const { appStorage, findText, notifications, onDownload } = props;
   const [saveState, setSaveState] = useState<SaveState>('saved');
@@ -35,7 +35,7 @@ function useSaveStateWithFullNotice(props: SaveStatusProps): SaveState {
   return saveState;
 }
 
-/** "Saved", "Saving…" or "Not saved" under the title; while the browser can't save, an error notification offers a download (09 §5, §10.2). */
+/** "Saved", "Saving…" or "Not saved" under the title; while the browser can't save, an error notification offers a download. */
 export function SaveStatus(props: SaveStatusProps) {
   const { findText } = props;
   const saveState = useSaveStateWithFullNotice(props);

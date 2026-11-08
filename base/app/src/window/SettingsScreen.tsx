@@ -79,7 +79,7 @@ function SettingsHeader({ titleId, findText, close }: SettingsHeaderProps): Reac
   );
 }
 
-/** The settings screen: the App's sections and one per plugin, with a search box; changes apply at once (09 §12). */
+/** The settings screen: the App's sections and one per plugin, with a search box; changes apply at once. */
 export function SettingsScreen(props: SettingsScreenProps): ReactNode {
   const { sections, findText, close } = props;
   const titleId = useId();
@@ -98,7 +98,7 @@ export function SettingsScreen(props: SettingsScreenProps): ReactNode {
     });
   }
 
-  // Not modal, so the toolbar's Stop still works while it is open (09 §5).
+  // Not modal, so the toolbar's Stop still works while it is open.
   function closeOnEscape(event: KeyboardEvent): void {
     // A dialog over Settings, like My Projects, takes its own Escape first.
     if (event.key !== 'Escape' || event.defaultPrevented) return;

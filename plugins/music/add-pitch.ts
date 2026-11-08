@@ -50,7 +50,7 @@ type PitchTarget = {
   block: BlockId;
 };
 
-// Inside the drums plugin's `set-drum`, every pitch plays that drum instead (11 §5.6).
+// Inside the drums plugin's `set-drum`, every pitch plays that drum instead.
 // Inside `harmonic`, the pitch plays as that harmonic instead, so its name becomes hertz.
 function addSound(target: PitchTarget, hz: number, text: string) {
   const { thread, note, block } = target;
@@ -188,7 +188,7 @@ export function addHertz(player: Player, note: NoteBeingBuilt, hz: number): void
   const { thread, tuning } = target;
   const nearestSemitone = semitoneFromHertz(hz, tuning.a4);
   const nearest = pitchFromSemitone(nearestSemitone, 'letters', tuning, 'flat');
-  // Hertz keep their own octave, so a pitch people can't hear stays unheard (07 §8).
+  // Hertz keep their own octave, so a pitch people can't hear stays unheard.
   const changed = movedPitch(thread, nearest, tuning);
   note.firstPitch ??= changed;
   note.firstWrittenPitch ??= nearest;

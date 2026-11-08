@@ -2,13 +2,13 @@ import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { middleOf } from './app-page';
 
-/** The two phone sizes the app is checked at, in portrait (12 §8). */
+/** The two phone sizes the app is checked at, in portrait. */
 export const PHONES = [
   { name: 'iPhone-size', width: 390, height: 844 },
   { name: 'Android-size', width: 360, height: 800 },
 ];
 
-/** The dialogs Settings › Project opens that fill a phone's screen (09 §4), by action and title. */
+/** The dialogs Settings › Project opens that fill a phone's screen, by action and title. */
 export const PROJECT_DIALOGS = [
   { action: 'Examples…', title: 'Examples' },
   { action: 'Export…', title: 'Export' },
@@ -18,7 +18,7 @@ export const PROJECT_DIALOGS = [
   { action: 'Keyboard shortcuts', title: 'Keyboard shortcuts' },
 ];
 
-/** The phone's one bottom bar (09 §4). */
+/** The phone's one bottom bar. */
 export function bottomBar(page: Page): Locator {
   return page.getByRole('navigation', { name: 'Views' });
 }
@@ -38,7 +38,7 @@ export async function tap(page: Page, target: Locator): Promise<void> {
   await page.touchscreen.tap(at.x, at.y);
 }
 
-/** Every button, text box, tab and switch on screen that is smaller than 44 px either way, by its name (09 §8.1). */
+/** Every button, text box, tab and switch on screen that is smaller than 44 px either way, by its name. */
 export function smallControls(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const SMALLEST_TOUCH_PX = 44;
@@ -48,7 +48,7 @@ export function smallControls(page: Page): Promise<string[]> {
     return (
       [...controls]
         .filter((control) => control.checkVisibility({ visibilityProperty: true }))
-        // Blocks in the workspace get their own invisible touch padding (08 §13.1).
+        // Blocks in the workspace get their own invisible touch padding.
         .filter((control) => control.closest('.rbs-surface') === null)
         .filter((control) => {
           const box = control.getBoundingClientRect();

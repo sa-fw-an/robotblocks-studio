@@ -1,4 +1,4 @@
-/** What a key press asks the window to do, from the base's reserved shortcuts (09 §7.1). */
+/** What a key press asks the window to do, from the base's reserved shortcuts. */
 export type WindowKeyAction =
   | 'playOrStop'
   | 'play'
@@ -37,7 +37,7 @@ function findCommandAction(press: KeyPress): WindowKeyAction | undefined {
   return undefined;
 }
 
-/** The action for a key press, or undefined. A press another part already used, or one made while typing, does nothing (09 §7.1). */
+/** The action for a key press, or undefined. A press another part already used, or one made while typing, does nothing. */
 export function findWindowKeyAction(press: KeyPress): WindowKeyAction | undefined {
   if (press.defaultPrevented) return undefined;
   if (press.key === 'F6') return press.shiftKey ? 'previousSpace' : 'nextSpace';
@@ -48,13 +48,13 @@ export function findWindowKeyAction(press: KeyPress): WindowKeyAction | undefine
   return undefined;
 }
 
-/** Whether a key press goes on to plugins as `app.keyPressed`: only one nothing else used, made while not typing, with no Ctrl or Cmd (09 §7.1, 11 §6.3). */
+/** Whether a key press goes on to plugins as `app.keyPressed`: only one nothing else used, made while not typing, with no Ctrl or Cmd. */
 export function isKeyForPlugins(press: KeyPress): boolean {
   if (press.defaultPrevented || press.ctrlKey || press.metaKey) return false;
   return !isInside(press.target, TYPING_FIELDS);
 }
 
-/** Whether Space goes to the running program instead of Play or Stop: only while a program that reads keys runs (09 §7.1). */
+/** Whether Space goes to the running program instead of Play or Stop: only while a program that reads keys runs. */
 export function isSpaceForProgram(press: KeyPress, isReadingKeys: () => boolean): boolean {
   // Asked last, because it looks at every block of the project.
   return press.key === ' ' && isKeyForPlugins(press) && isReadingKeys();

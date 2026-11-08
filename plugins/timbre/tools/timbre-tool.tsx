@@ -58,7 +58,7 @@ function InstrumentLine({ api, instrument }: { api: PluginApi; instrument: strin
   );
 }
 
-/** The Timbre tool: design an instrument by changing the blocks inside a timbre block (11 §6.1). */
+/** The Timbre tool: design an instrument by changing the blocks inside a timbre block. */
 export function TimbreTool({ api, toolWindow }: ToolProps): ReactNode {
   useProjectRevision();
   const project = api.program.read();

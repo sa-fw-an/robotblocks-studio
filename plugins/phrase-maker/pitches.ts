@@ -1,6 +1,6 @@
 import type { MusicKeyService, MusicPitchesService } from '../music/services';
 
-/** A pitch as the `music.pitch` slot saves it, like `{ name: 'sol', octave: 4 }` (11 §9). */
+/** A pitch as the `music.pitch` slot saves it, like `{ name: 'sol', octave: 4 }`. */
 export type Pitch = { name: string; octave: number };
 
 /** Music's pitch reader and key speller, which read and spell the pitch rows. */

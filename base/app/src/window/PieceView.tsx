@@ -10,7 +10,7 @@ export type PieceParts = { kernel: Pick<Kernel, 'apiFor'>; findText: FindText };
 
 type PieceViewProps = { placed: PlacedPiece; parts: PieceParts; isMoved?: boolean };
 
-/** One plugin piece. Its view gets its own plugin's `api` and nothing else (09 §3.1). A piece with `act` gets
+/** One plugin piece. Its view gets its own plugin's `api` and nothing else. A piece with `act` gets
     its toolbar button from the base, unless the button moved into More; its view stays either way. */
 export function PieceView({ placed, parts, isMoved = false }: PieceViewProps): ReactNode {
   const { act, icon, label, view: View } = placed.piece;
@@ -31,14 +31,14 @@ export function PieceView({ placed, parts, isMoved = false }: PieceViewProps): R
   );
 }
 
-/** One of the base's own items in a space that plugins share, with its order number (09 §3.2). */
+/** One of the base's own items in a space that plugins share, with its order number. */
 export type BuiltInItem = { order: number; name: string; view: ReactNode };
 
 type SharedSpaceProps = {
   builtIns: BuiltInItem[];
   pieces: PlacedPiece[];
   parts: PieceParts;
-  // The toolbar's pieces that moved into More, by full name (09 §3.2).
+  // The toolbar's pieces that moved into More, by full name.
   moved?: readonly string[];
 };
 

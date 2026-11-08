@@ -29,7 +29,7 @@ export function scaleSteps(stairCount: number): Steps {
   return [...lowestFirst, ...lowestFirst.toReversed().slice(1)].map((place) => [place]);
 }
 
-// Each stair sounds for one beat at the project's tempo (07 §7).
+// Each stair sounds for one beat at the project's tempo.
 function beatSeconds(api: PluginApi): number {
   return SECONDS_PER_MINUTE / api.services.get<MusicTempoService>('music.tempo').projectTempo();
 }
