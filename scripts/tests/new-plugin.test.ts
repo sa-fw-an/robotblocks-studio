@@ -41,3 +41,13 @@ test('making a plugin that already exists fails', () => {
 
   expect(() => createPlugin('demo', pluginsFolder)).toThrow('already exists');
 });
+
+test('a new plugin has a words file for every language, Spanish and Arabic with every English key', () => {
+  const pluginFolder = createPlugin('demo', makeEmptyFolder());
+  const english = readFileSync(join(pluginFolder, 'text/en.json'), 'utf8');
+
+  expect(readFileSync(join(pluginFolder, 'text/es.json'), 'utf8')).toBe(english);
+  expect(readFileSync(join(pluginFolder, 'text/ar.json'), 'utf8')).toBe(english);
+  expect(readFileSync(join(pluginFolder, 'text/de.json'), 'utf8')).toBe('{}\n');
+  expect(existsSync(join(pluginFolder, 'text/zh-TW.json'))).toBe(true);
+});
