@@ -23,8 +23,10 @@ const MARKDOWN_LINK = /\]\(([^)\s]+)\)/g;
 // Web and mail links start with a scheme, like `https:`; only links inside the repo are checked.
 const OUTSIDE_LINK = /^[a-z]+:/;
 const PLUGIN_LABEL = /^plugins\/[^/]+\/plugin\.ts$/;
+// A section sign and a number, like `07 \u00A73.1`: the design notes it points to are not in the repo.
+const NOTES_REFERENCE = /\u00A7\s*\d/;
 
-// No grab-bag file names (13 §3.1).
+// No grab-bag file names.
 export function findBadName(path: string): string | undefined {
   const nameParts = path.toLowerCase().split(/[/._-]/);
   const badPart = nameParts.find((part) => GRAB_BAG_NAMES.includes(part));
@@ -49,6 +51,13 @@ export function findOldAppName(fileText: string): string | undefined {
   const match = OLD_APP_NAME.exec(fileText);
   if (match === null) return undefined;
   return `names "${match[0]}": say the rule itself; credits belong in ${CREDITS_FILE}`;
+}
+
+/** A pointer to a section of the design notes, which readers of the repo can't open. */
+export function findNotesReference(fileText: string): string | undefined {
+  const match = NOTES_REFERENCE.exec(fileText);
+  if (match === null) return undefined;
+  return `points to a section of the design notes ("${match[0]}"): write the reason in plain words`;
 }
 
 /** The links in a Markdown file that point to no file in the repo, like `[words](handbook/gone.md)`. */
@@ -86,6 +95,8 @@ function checkFile(path: string, repoFiles: ReadonlySet<string>): string | undef
   const fileText = readFileSync(path, 'utf8');
   const oldAppName = findOldAppName(fileText);
   if (oldAppName !== undefined) return oldAppName;
+  const notesReference = findNotesReference(fileText);
+  if (notesReference !== undefined) return notesReference;
   if (!path.endsWith('.md')) return undefined;
   const brokenLink = findBrokenLinks(path, fileText, repoFiles)[0];
   if (brokenLink !== undefined) return `links to ${brokenLink}, which is not in the repo`;

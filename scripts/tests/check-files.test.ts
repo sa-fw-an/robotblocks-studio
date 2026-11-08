@@ -4,6 +4,7 @@ import {
   findBrokenLinks,
   findLongReadme,
   findMissingPluginReadmes,
+  findNotesReference,
   findOldAppName,
   mayNameOldApp,
 } from '../check-files.ts';
@@ -78,4 +79,19 @@ test('a plugin folder without a README is caught', () => {
   ]);
 
   expect(findMissingPluginReadmes(repoFiles)).toEqual(['plugins/wiggle/README.md']);
+});
+
+// Written with an escape, so this file doesn't trip the check it tests.
+const SECTION_SIGN = '\u00A7';
+
+test('a comment that says its reason in words is fine', () => {
+  expect(
+    findNotesReference('// Use the raw audio time, so notes stay on the beat.'),
+  ).toBeUndefined();
+});
+
+test('a pointer to a section of the design notes is caught', () => {
+  expect(findNotesReference(`// Use the raw audio time (07 ${SECTION_SIGN}3.1).`)).toContain(
+    'plain words',
+  );
 });
