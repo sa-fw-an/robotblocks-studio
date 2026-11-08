@@ -1,0 +1,96 @@
+# Change the UI
+
+## Where the UI lives
+
+| What | Where | Rules |
+|---|---|---|
+| A plugin's tool window, like Phrase Maker | `plugins/<name>/tools/` | this page |
+| A plugin's picker for its own slot type | `plugins/<name>/` | this page |
+| The app window, block editor, menus, settings | `base/app/src/` | this page, plus [change-the-base.md](change-the-base.md) |
+
+The UI is React. Editor view state may use zustand, and only inside `base/app`.
+
+## Add a tool window
+
+A tool is a window a user opens from a tool block or the Tools menu.
+
+1. Write a React component in `tools/wiggle-view.tsx`. It gets `api` and `toolWindow`:
+
+   ```tsx
+   import type { ToolProps } from '@rbs/plugin-api';
+   import './wiggle.css';
+
+   export function WiggleView({ api }: ToolProps) {
+     return <p className="wiggle-note">{api.text.find('nothingYet')}</p>;
+   }
+   ```
+
+2. List it in `main.ts`:
+
+   ```ts
+   tools: [
+     { name: 'view', title: 'wiggle.title', icon: 'table', view: WiggleView, minWidth: 320, minHeight: 200 },
+   ],
+   ```
+
+3. To open it from a block, add a Start block with `trigger: 'tool'` and `tool: 'view'` on the `tools.tools` palette. See `plugins/status/` for a small real one.
+
+A plugin that imports a `.css` file needs a `css-files.d.ts` with `declare module '*.css';`. Copy it from `plugins/rhythm-maker/`.
+
+## Words
+
+Every word on screen comes from `text/`. In a plugin, use `api.text.find('key')` with a key from your `text/en.json`. Add it to `es.json` and `ar.json` too.
+
+Never write words a user sees in a `.ts` or `.tsx` file.
+
+## Colours, sizes and motion
+
+Use the theme's CSS variables. Never write a colour value like `#FFAA00` or `rgb(…)` in CSS or code. Lint stops it in code; review stops it in CSS.
+
+| Use | Variables |
+|---|---|
+| backgrounds | `--ui-bg`, `--ui-panel` |
+| text | `--ui-text`, `--ui-muted`, `--ui-textOnColor` |
+| lines | `--ui-border`, `--rbs-border-strong` |
+| states | `--ui-accent`, `--ui-focus`, `--ui-error`, `--ui-warning`, `--ui-success` |
+| corners | `--rbs-radius-control`, `--rbs-radius-panel`, `--rbs-radius-badge` |
+| spacing and type | `--rbs-gap`, `--rbs-font` |
+| motion | `--rbs-motion-fast`, `--rbs-motion-normal`, `--rbs-motion-calm`, `--rbs-ease-out`, `--rbs-ease-in` |
+
+```css
+.wiggle-note {
+  color: var(--ui-muted);
+  border-radius: var(--rbs-radius-control);
+  transition: opacity var(--rbs-motion-normal) var(--rbs-ease-out);
+}
+```
+
+A block's colour comes from its palette's colour name. Its default lives in your plugin's `colors.ts`.
+
+## Look and feel
+
+- Calm, short motion. Things fade and slide a little. Nothing bounces or spins.
+- Use the radius variables. No pill-shaped buttons.
+- When a screen asks to reduce motion, show the change without movement.
+- Copy the look of an existing tool before you invent one.
+
+## Everyone must be able to use it
+
+- Every control works with the keyboard, in a sensible order.
+- Every button and input has a name a screen reader can say. Icons alone need an `aria-label` from `text/`.
+- Focus is always visible. Use `--ui-focus`.
+- Something that changes without a click, like a result, is said out loud with `api.announce('key')`.
+- Right-to-left languages (Arabic, Hebrew, Urdu) flip the layout. Use `margin-inline-start`, not `margin-left`.
+- Touch targets are big enough for a finger on a phone.
+
+The e2e accessibility test (`apps/studio/e2e/accessibility.test.ts`) checks pages with axe.
+
+## Dialogs and notices
+
+- A dialog: use `DialogBox` from `@rbs/plugin-api`.
+- A short notice: `api.notify('key')`.
+
+## Test it
+
+- Test what a user sees with React Testing Library: render the view, press a button, check the text. See `plugins/status/tests/status-view.test.tsx`.
+- An e2e test in `apps/studio/e2e/` for anything that needs a real browser.

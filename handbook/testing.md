@@ -1,0 +1,134 @@
+# Testing
+
+Every change comes with a test that fails without it.
+
+## Which test?
+
+| You changed | Write | Where |
+|---|---|---|
+| a plain function | a unit test | `plugins/<name>/tests/` or `base/<layer>/tests/` |
+| a block | a run in the real app | `apps/studio/tests/` |
+| a tool window or picker | a React test | `plugins/<name>/tests/*.test.tsx` |
+| something only a real browser shows (sound, drawing, touch, layout) | an e2e test | `apps/studio/e2e/` |
+
+## Run tests
+
+```sh
+pnpm vitest run plugins/wiggle            # one folder, while you work
+pnpm vitest run apps/studio/tests/wiggle  # one file
+pnpm test:changed                         # tests touched by your changes
+pnpm check                                # everything, before you commit
+```
+
+If a test can't see files you just added, clear the cache once: `pnpm vitest --clearCache`.
+
+## Write a good test
+
+- One idea per test: set up, do one thing, check.
+- Name it as a sentence: `'repeat runs its mouth 4 times'`.
+- Check what a user or another plugin can see, not private details.
+
+```ts
+test('repeat 0 never runs its mouth', () => {
+  const world = makeFakeWorld();
+
+  runBlock(repeat, world, { times: 0 });
+
+  expect(world.mouthRuns).toEqual([]);
+});
+```
+
+## Test a plain function
+
+Keep the real work of a block in a plain function in its own file. Test that function directly. It needs no fake `ctx`.
+
+```ts
+test('wrapIntoRange keeps 370 degrees as 10', () => {
+  expect(wrapIntoRange(370, 0, 360)).toBe(10);
+});
+```
+
+## Run a block in the real app
+
+This is the best test for a block: the real plugins, the real engine, no screen.
+
+1. Save a small project as `apps/studio/tests/projects/wiggle.json`:
+
+   ```json
+   {
+     "format": 1,
+     "id": "p_wiggle",
+     "title": "Wiggle",
+     "created": "2026-01-01T00:00:00Z",
+     "modified": "2026-01-01T00:00:00Z",
+     "app": "0.8.7",
+     "plugins": [{ "name": "logic", "version": 1 }, { "name": "wiggle", "version": 1 }],
+     "settings": {},
+     "pluginData": {},
+     "assets": [],
+     "stacks": [{ "top": "s1", "x": 20, "y": 20 }],
+     "blocks": {
+       "s1": { "name": "logic.start", "inside": { "do": "a1" } },
+       "a1": { "name": "logic.print", "slots": { "value": { "block": "a2" } } },
+       "a2": { "name": "wiggle.double", "slots": { "value": 21 } }
+     }
+   }
+   ```
+
+   A value block plugged into a slot is written `{ "block": "a2" }`.
+
+2. Write `apps/studio/tests/wiggle.test.ts`:
+
+   ```ts
+   import { runHeadless } from '@rbs/engine';
+   import { expect, test } from 'vitest';
+   import { openProject, printedLines, readTestFile, startTestBase } from './test-base';
+
+   test('a start stack prints double 21 as 42', async () => {
+     const base = await startTestBase(['logic', 'wiggle']);
+     openProject(base, readTestFile('projects/wiggle.json'));
+
+     const result = await runHeadless(base.runParts, { seed: 1 });
+
+     expect(result.errors).toEqual([]);
+     expect(printedLines(result.messages)).toEqual(['42']);
+   });
+   ```
+
+To check a block fails kindly:
+
+```ts
+expect(result.errors).toMatchObject([{ data: { code: 'tooLong' } }]);
+```
+
+`startTestBase` takes the plugins to switch on. Sound is quiet in these tests.
+
+## Test a block with a fake `ctx`
+
+Sometimes you need to test a block alone. Copy `tests/fake-ctx.ts` from the closest plugin (`plugins/stage/` or `plugins/sensors/` are small). Fill in only the parts of `ctx` your blocks use. Leave the rest throwing, so a test fails loudly if a block uses something new.
+
+## Golden traces
+
+Some tests compare a run with a saved `.trace` file in `apps/studio/tests/`. If your change alters one on purpose, update the file and say **why** in the commit message. Never update one just to make a test pass.
+
+## e2e tests
+
+e2e tests open the built app in a real browser with Playwright. Build first:
+
+```sh
+pnpm build
+pnpm test:e2e                                       # all of them
+pnpm exec playwright test apps/studio/e2e/my.test.ts  # one file
+```
+
+Use the helpers in `apps/studio/e2e/app-page.ts` (`openApp`, `openExample`, `pickPreset`). Find things by role and name, the way a screen reader does:
+
+```ts
+await page.getByRole('button', { name: 'Play' }).click();
+```
+
+## Don't
+
+- **Don't** weaken or delete a test to make it pass.
+- **Don't** wait with fixed sleeps in tests. Use the test clock, or wait for what you expect to see.
+- **Don't** test private details that can change without a user noticing.

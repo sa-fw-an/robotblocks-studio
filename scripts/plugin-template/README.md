@@ -1,6 +1,6 @@
 # __name__ plugin
 
-What this plugin adds, in one or two plain sentences.
+What this plugin adds, in one or two plain sentences. Follow `handbook/plugin-readme-template.md`.
 
 ## Needs
 

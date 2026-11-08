@@ -16,7 +16,7 @@ pnpm test:e2e    # opens the app in a real browser
 
 ## How we work
 
-The code rules are in [AGENTS.md](AGENTS.md).
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). The how-to pages are in the [handbook](handbook/README.md), and the code rules are in [AGENTS.md](AGENTS.md).
 
 Commit messages look like `type(scope): summary`, for example `feat(engine): add pause`.
 
