@@ -1,0 +1,32 @@
+# Rules for the studio app
+
+These add to the rules in the root [AGENTS.md](../../AGENTS.md). How-to pages: [handbook](../../handbook/README.md).
+
+## What lives here
+
+`apps/studio` is the **entry**: the small piece that creates every base layer, loads the plugins and builds the web page.
+
+| Path | What |
+|---|---|
+| `src/start-base.ts` | creates the Kernel, Program and Engine and wires them together |
+| `src/catalog.ts` | finds every `plugins/*/plugin.ts` by itself |
+| `src/app/` | starts the App layer: settings, languages, the plugin set |
+| `src/presets/` | the preset cards shown on first run |
+| `examples/` | the example projects, as plain project JSON, listed in `examples/examples.json` |
+| `sw/` | the offline service worker |
+| `tests/` | whole-app tests: real plugins, real engine, no screen |
+| `e2e/` | Playwright tests in a real browser |
+
+## Rules
+
+- No feature code here. A feature is a plugin. This folder only wires things together.
+- Don't add a plugin to any list. The catalog finds it.
+- Example projects are data. Never run or eval anything from them.
+- vite-plugin-pwa and its Workbox parts may be used only here.
+- The wake-up timer (`src/wake-up-timer.ts`) wakes the engine. It never decides when a block runs.
+
+## Tests
+
+- Test a block by running a small project: `tests/projects/*.json` with `startTestBase` from `tests/test-base.ts`. See [testing.md](../../handbook/testing.md#run-a-block-in-the-real-app).
+- A `.trace` file is a saved golden run. If you change one on purpose, say why in the commit message.
+- e2e tests need a build first (`pnpm build`). Lane agents write e2e tests but don't run them. The maintainer runs e2e.
